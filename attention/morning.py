@@ -92,6 +92,10 @@ def wait(start):
             if state:
                 print(f"{job} completed ({state})")
                 pending.remove(job)
+                # The marker dispatches Vol only after a successful Hybrid.
+                # Reuse the original deadline even when that dispatch is late.
+                if job == "hybrid" and state == "success":
+                    pending.add("vol")
         if pending:
             time.sleep(min(30, remaining(start)))
     if pending:

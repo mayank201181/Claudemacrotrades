@@ -278,7 +278,7 @@ def _ratios(o,book,t,publication_lag=0):
     return ent,ie,ivrv,rat
 
 
-def _snapshot(o,history,book,t,cut,asof,threshold,known_on):
+def _snapshot(o,history,book,t,cut,asof,threshold,known_on,*,samples=None):
     ent,ix,_,ratio=_ratios(o,book,t)
     publication_lag=max(0,known_on-asof)
     _,_,ivrv_hist,ratio_hist=_ratios(history,book,t,publication_lag)
@@ -322,7 +322,14 @@ def _snapshot(o,history,book,t,cut,asof,threshold,known_on):
     # A quote-derived percentile is one historical observation per actual valuation date.
     iv_cut=int(qd[i]) if i>=0 else asof
     avail=av<=known_on
-    pctl["iv"]=_percentiles(current,qd[avail],vals[avail],iv_cut)
+    iv_dates,iv_values=qd[avail],vals[avail]
+    pctl["iv"]=_percentiles(current,iv_dates,iv_values,iv_cut)
+    # Private, unrounded inputs to the exact same midranks. Collect only
+    # completed snapshots and keep these arrays out of all public payloads.
+    if samples is not None and i>=0:
+        samples["iv"]=(current,iv_dates,iv_values,iv_cut)
+        if t in (5,21) and np.isfinite(ratio_cur):
+            samples["ratio"]=(ratio_cur,history["end"],ratio_hist,cut)
     x["pct"]={k:pctl[k]["full"]["p"] for k in PERCENT_FIELDS}
     return x,pctl
 
@@ -521,7 +528,7 @@ def _one(row):
     # A retained outcome from a different fixing has no place in this generation.
     if (not len(f) or failed) and not row.get("fx_history"):
         old=_carried(sym)
-        if old is not None:return old
+        if old is not None:return (*old,{})
     last=day(f.index[-1]) if len(f) else None;stale=bool(row.get("stale") or failed or last is None or asof-last>max(7,int(row.get("expected_lag_days") or 0)))
     unit="bp" if row.get("unit") in ("bp","bps") or row.get("asset_class")=="rates" else "%"
     status=row.get("status") or ("current" if last is not None else "unavailable")
@@ -531,12 +538,14 @@ def _one(row):
     doc=dict(v=1,as_of=iso(asof),statistics_as_of=iso(native),symbol=sym,name=row.get("name") or sym,unit=unit,date=iso(last),stale=stale,status=status,
              source=(row.get("source") if row.get("fx_history") else row.get("provider") or row.get("source")),fixing=row.get("fixing") or None,tenors={})
     partial=None if stale else _partial(root,sym,f,asof,CTX["clock"])
-    ranks=[];chart=[];obs_by={};books={}
+    ranks=[];chart=[];obs_by={};books={};samples={}
     for t in TENORS:
         fixed=fix(t,row);book=_iv_book(CTX["iv"].get((sym,t),[]),asof)
         books[t]=book;o=outcomes(f,row,t);obs_by[t]=o
         cut=last if last is not None else asof
-        cur,pct=_snapshot(o,o,book,t,cut,asof,fixed,known)
+        inputs={} if CTX["collect_attention"] else None
+        cur,pct=_snapshot(o,o,book,t,cut,asof,fixed,known,samples=inputs)
+        if inputs:samples[t]=inputs
         if cur["end"] is None and last is not None:cur["end"]=iso(last)
         pp=None;ps=None
         if partial is not None:
@@ -556,10 +565,11 @@ def _one(row):
     doc["slopes"]=_slopes(obs_by,books,asof,known)
     doc["chart"]=dict(columns=list(CHART_COLS),codec="gzip+base64+json",data=pack(chart))
     dump(CTX["out"]/"assets"/(sym+".json"),doc)
-    return top,ranks
+    return top,ranks,samples
 
 
-def build(cache_root,metadata,iv_rows,as_of,out_dir,workers=3,previous=None,known_on=None,now_utc=None):
+def build(cache_root,metadata,iv_rows,as_of,out_dir,workers=3,previous=None,known_on=None,now_utc=None,
+          *,attention_samples=None):
     """Build per-series payloads and return compact snapshot and rank inputs.
 
     Input volatilities are annual percentage points (or annual bp for rates),
@@ -575,10 +585,13 @@ def build(cache_root,metadata,iv_rows,as_of,out_dir,workers=3,previous=None,know
         except (TypeError,KeyError,ValueError):continue
     clock=pd.Timestamp(now_utc).tz_convert("UTC") if now_utc is not None else pd.Timestamp.now(tz="UTC")
     CTX.update(root=root,out=out,iv=iv,asof=asof,clock=clock,known=max(asof,min(asof+1,day(known_on) if known_on else asof)),previous=Path(previous) if previous else None)
+    CTX["collect_attention"]=attention_samples is not None
     kernel()
     ordered=sorted(metadata,key=lambda r:r["symbol"])
     if workers>1 and len(ordered)>1:
         with get_context("fork").Pool(workers) as pool:
             rebuilt=list(pool.imap(_one,ordered,chunksize=1))
     else:rebuilt=list(map(_one,ordered))
-    return {"assets":[s for s,_ in rebuilt],"evolving":[r for _,rr in rebuilt for r in rr]}
+    if attention_samples is not None:
+        attention_samples.update({s["symbol"]:tapes for s,_,tapes in rebuilt if tapes})
+    return {"assets":[s for s,_,_ in rebuilt],"evolving":[r for _,rr,_ in rebuilt for r in rr]}

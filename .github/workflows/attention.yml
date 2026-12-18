@@ -41,7 +41,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 9
         run: python -m attention.morning --started "$STARTED" --prepare "$RUNNER_TEMP/feeds"
-      - name: Wait for this morning's Hybrid, Technicals and Trend workflows
+      - name: Wait for this morning's Hybrid, Vol, Technicals and Trend workflows
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m attention.morning --started "$STARTED"

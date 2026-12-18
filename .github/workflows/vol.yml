@@ -132,6 +132,7 @@ jobs:
           cd out
           git init -q -b vol-data
           git add -- vol.json brief.json freshness.json assets ranks snap swap term site/vercel.json
+          if test -s attention.json; then git add -- attention.json; fi
           git -c user.name='vol-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Vol outcomes $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/vol-data
       - name: Verify published market-session freshness

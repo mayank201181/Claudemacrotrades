@@ -41,7 +41,10 @@ def editions(root):
         if tab == "attention":
             # Desk copies predating C13 omitted some sign/leg fields. Rejoin
             # only exact native observations, never the latest by ticker alone.
-            rows = [dict(r, x={**native.get(identity(r), {}), **r["x"]}) for r in rows]
+            # C16 has no underlying-return mapping. Exclude Vol before catalog
+            # and coverage checks, preserving the original ranks of other rows.
+            rows = [dict(r, _desk_rank=i, x={**native.get(identity(r), {}), **r["x"]})
+                    for i, r in enumerate(rows, 1) if r["tab"] != "vol"]
         else:
             for r in rows:
                 native[identity(r)] = r["x"]
@@ -287,7 +290,7 @@ def build(ctx, names, output, *, check_coverage=True):
                 for outcome in (matched, *matched.get("others", [])):
                     identity = forward.group(r, outcome["role"], outcome["unit"], outcome["direction"])
                     samples = [outcome[f"h{h}"]["n"] for h in forward.HORIZONS]
-                    coverage.writerow([source, i, r["id"], r["obs_date"], r["score"], groups[identity],
+                    coverage.writerow([source, r.get("_desk_rank", i), r["id"], r["obs_date"], r["score"], groups[identity],
                                        *identity, *samples])
                     if outcome is matched:
                         counts["thin" if 0 < samples[1] < 20 else "empty" if not samples[1] else "full"] += 1

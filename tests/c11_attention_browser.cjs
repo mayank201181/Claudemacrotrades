@@ -158,6 +158,17 @@ async function run(browser, tab, width) {
   const docs = tab==='technicals' ? [tab,'technicals-h4'] : [tab];
   const inputs = docs.flatMap(rows);
   const n = Math.min(50,new Set(inputs.map(r=>r.id)).size), shown = Math.min(20,n);
+  const selector = p.locator('.at-tabs');
+  const tabsEnabled = tab !== 'trend';
+  if (tabsEnabled) {
+    await selector.waitFor();
+    assert.ok(await p.locator('.at-main').isVisible());
+    assert.ok(await strip.isHidden());
+    if (tab==='technicals') await p.screenshot({path:path.join(out,'studies-'+width+'.png')});
+    await selector.locator('[data-sub=attention]').press('Enter');
+    assert.ok(await p.locator('.at-main').isHidden());
+    assert.ok(await selector.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth));
+  }
   await strip.waitFor({state:'visible'});
   if (tab==='technicals') await p.waitForFunction(()=>{
     const text = document.querySelector('.at-info')?.textContent;
@@ -175,6 +186,7 @@ async function run(browser, tab, width) {
   };
   await checkWidth();
   await p.mouse.move(0,0);
+  if (tabsEnabled) await p.screenshot({path:path.join(out,tab+'-attention-'+width+'.png')});
   await strip.screenshot({path:path.join(out,tab+'-'+width+'.png')});
   if (n>20) {
     await p.locator('.at-more').press('Enter');
@@ -207,6 +219,10 @@ async function run(browser, tab, width) {
     jumps.add(frame);
     if (short) await item.press('Enter');
     else await item.click();
+    if (tabsEnabled) {
+      assert.ok(await p.locator('.at-main').isVisible());
+      assert.ok(await strip.isHidden());
+    }
     if (tab==='cftc') {
       await p.locator('tr.at-target').waitFor();
       assert.equal(await p.locator('tr.at-target').getAttribute('data-id'),r.id);
@@ -236,6 +252,7 @@ async function run(browser, tab, width) {
       assert.equal(await p.locator('[data-picker]').inputValue(),r.id);
       assert.equal(await p.locator('tr.at-target').getAttribute('data-card-study'),r.x.study);
     }
+    if (tabsEnabled) await selector.locator('[data-sub=attention]').click();
   }
   assert.deepEqual(errors,[]);
   console.log(tab,width+'px',n+' rows, '+await p.locator('.at-stale').count()+' stale,',

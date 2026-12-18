@@ -29,14 +29,14 @@
     let idx,assets=new Map(),serial=0,nonce=0;const cache=new Map();
     const html=x=>{if(alive())root.innerHTML=x;};
     const item=(v,t,z)=>'<option value="'+e(v)+'"'+(str(v)===str(z)?' selected':'')+'>'+e(t)+'</option>';
-    const select=(key,title,options)=>'<label>'+e(title)+'<select data-field="'+key+'">'+options.map(([v,t])=>item(v,t,state[key])).join('')+'</select></label>';
+    const select=(key,title,options,filters=state)=>'<label>'+e(title)+'<select data-field="'+key+'">'+options.map(([v,t])=>item(v,t,filters[key])).join('')+'</select></label>';
     const note=x=>'<p class="vd-note">'+x+'</p>';
     const empty=x=>'<p class="vd-empty" role="status">'+e(x)+'</p>';
     const error=x=>'<div class="vd-error" role="status">'+e(x)+' <button type="button" data-act="retry">Retry</button></div>';
     const button=(name,label,attr='')=>'<button type="button" data-act="'+name+'" '+attr+'>'+label+'</button>';
     const tenors=()=>Object.entries(TENORS);
     const tenorControl=()=>select('tenor','Tenor',tenors());
-    const lookControl=()=>select('look','Percentile history',[['full','Full'],['10Y','10Y'],['5Y','5Y'],['2Y','2Y'],['1Y','1Y']]);
+    const lookControl=filters=>select('look','Percentile history',[['full','Full'],['10Y','10Y'],['5Y','5Y'],['2Y','2Y'],['1Y','1Y']],filters);
     const markControl=()=>select('mark','Window',[['completed','Latest completed'],['provisional','In progress']]);
     const controls=(...xs)=>'<div class="vd-controls">'+xs.join('')+'</div>';
     const assetName=s=>assets.get(s)?.name||s;
@@ -62,13 +62,14 @@
       return '<div class="vd-wrap" tabindex="0" role="region" aria-label="'+e(caption)+'"><table data-table="'+e(id)+'"><caption>'+e(caption)+'</caption><thead><tr>'+cols.map(c=>{
         const sel=c.key===sort?.key;return '<th scope="col" aria-sort="'+(sel?(sort.dir==='asc'?'ascending':'descending'):'none')+'"><button type="button" data-sort="'+e(c.key)+'" data-table-id="'+e(id)+'">'+e(c.label)+(sel?' <span aria-hidden="true">'+(sort.dir==='asc'?'↑':'↓')+'</span>':'')+'</button></th>';}).join('')+'</tr></thead><tbody>'+sorted(rows,cols,id).map(r=>{
         const rowTone=state.colour==='row'&&shade?shade(r,state.shade):null;
-        return '<tr'+(r.symbol?' data-symbol="'+e(r.symbol)+'"':'')+'>'+cols.map(c=>{
+        return '<tr'+(r.symbol?' data-symbol="'+e(r.symbol)+'"':'')+(id==='dist'?' data-metric="'+e(r.k)+'"':'')+'>'+cols.map(c=>{
           const v=c.value(r),p=state.colour==='cells'&&c.percentile?c.percentile(r):rowTone,tip=c.tip?.(r);
           return '<td'+tint(p)+(tip?' title="'+e(tip)+'"':'')+(c.weak?.(r)?' class="vd-weak"':'')+'>'+c.format(v,r)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';
     }
-    function groups(){return '<div class="vd-chips" aria-label="Asset filters">'+[['all','All'],...GROUPS].map(([k,l])=>'<button type="button" data-chip="'+k+'" aria-pressed="'+(k==='all'?!state.groups.length:state.groups.includes(k))+'">'+l+'</button>').join('')+'</div>';}
-    function groupMatch(s){
-      const tags=assets.get(s)?.groups||assets.get(s)?.chips||[],selected=state.groups;
+    function groups(selected=state.groups){return '<div class="vd-chips" aria-label="Asset filters">'+[['all','All'],...GROUPS].map(([k,l])=>'<button type="button" data-chip="'+k+'" aria-pressed="'+(k==='all'?!selected.length:selected.includes(k))+'">'+l+'</button>').join('')+'</div>';}
+    const toggleGroup=(selected,c)=>c==='all'?[]:selected.includes(c)?selected.filter(x=>x!==c):[...selected,c];
+    function groupMatch(s,selected=state.groups){
+      const tags=assets.get(s)?.groups||assets.get(s)?.chips||[];
       const families=[['usd','cross'],['g10','em','asia','metals'],['eur','jpy','audnzd']];
       return families.every(f=>!selected.some(i=>f.includes(i))||selected.some(i=>f.includes(i)&&tags.includes(i)&&(!['eur','jpy'].includes(i)||tags.includes('cross'))));
     }
@@ -78,7 +79,9 @@
     async function read(path,version){
       const url=BASE+path+(version?'?v='+encodeURIComponent(version):'?index=1')+(nonce?'&fresh='+nonce:'');
       if(version&&cache.has(url))return cache.get(url);
-      const task=fetch(url,{credentials:'omit',cache:'no-cache'}).then(async r=>{
+      const options={credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer',redirect:'error'};
+      if(path==='attention.json'&&AbortSignal.timeout)options.signal=AbortSignal.timeout(8000);
+      const task=fetch(url,options).then(async r=>{
         if(!r.ok)throw Error('HTTP '+r.status+' for '+path);const d=await r.json();
         if(version&&(d.build_id!==version||d.as_of!==idx.as_of))throw new Mixed('Publication updated. Please retry.');
         if(d.codec==='gzip+base64+json'){d.rows=await unpackChart(d);delete d.data;}return d;
@@ -233,8 +236,13 @@
       const s=scope?'Cross-asset snapshot':'FX & metals snapshot';
       return controls(tenorControl(),lookControl(),markControl())+(scope?'':groups())+preferences()+'<div class="vd-title"><h2>'+s+'</h2><span>'+num(rows.length,0)+' instruments</span></div>'+note('Ratio = estimated ATM straddle cost at current IV (IV·√(T/252)·0.8) ÷ high-low range over the same tenor just past. The driftless ratio of expected cost to expected range is about 0.5. RV is annualised close-to-close RMS. IV/RV uses current IV. '+(scope?'IV uses Cboe option-strip indices. ':proxyNote+' ')+(state.mark==='provisional'?'Provisional marks use the latest observed partial session. ':'')+'Green marks lower historical percentiles and red marks higher ones. Tap an instrument for dates, both ratio bases and hit rates.')+(scope?'':sampleGuide())+table(scope?'cross':'snap',s,columns,rows,p);
     }
-    const scopeControl=()=>select('scope','Universe',[['all','All assets'],['fx','FX & metals'],['cross','Cross-asset']]);
-    function scoped(r){const c=assets.get(r.symbol)?.asset_class;return state.scope==='all'||(state.scope==='cross'?c!=='fx':(['fx','metals'].includes(c)&&groupMatch(r.symbol)));}
+    const scopeControl=filters=>select('scope','Universe',[['all','All assets'],['fx','FX & metals'],['cross','Cross-asset']],filters);
+    function inScope(symbol,filters){
+      const c=assets.get(symbol)?.asset_class;
+      return filters.scope==='all'||(filters.scope==='cross'?c!=='fx':
+        ['fx','metals'].includes(c)&&groupMatch(symbol,filters.groups));
+    }
+    const scoped=r=>inScope(r.symbol,state);
     function term(d){
       const hi=d.histories.indexOf(state.look),rs=d.rows.filter(scoped),names={short:'Short-dated',gamma:'Gamma',vega:'Vega'};
       const cols=[assetCol()];d.tenors.forEach((t,i)=>{['IV','RV','IV/RV'].forEach((name,j)=>{
@@ -300,16 +308,96 @@
         panel().innerHTML=body;panel().setAttribute('aria-busy','false');for(const d of panel().querySelectorAll('[data-disclosure]'))if(notices.has(d.dataset.disclosure))d.open=true;
       }catch(ex){if(!alive()||ticket!==serial)return;if(ex instanceof Mixed&&retry){nonce=Date.now();cache.clear();await start(false);return;}panel().setAttribute('aria-busy','false');panel().innerHTML=error(ex.message);}
     }
+    // The scanner has its own filters. Only a jump changes the monitor, and
+    // it always opens the completed distribution behind the selected rank.
+    const scanner={kind:'all',tenor:'all',scope:'all',look:'full',groups:[]};
+    const attention=window.MacroDeskAttention;
+    const list=attention?.create?.('vol',alive);
+    let panes,scanSerial=0;
+    async function showScanner(pane,showMain){
+      const version=idx.build_id,ticket=++scanSerial;
+      const live=()=>alive()&&pane.isConnected&&ticket===scanSerial&&idx.build_id===version;
+      pane.innerHTML=empty('Loading Vol attention…');
+      try{
+        const doc=await read('attention.json',version);
+        if(!live())return;
+        if(doc.v!==1||!doc.lookbacks)throw Error('Missing rankings');
+        pane.innerHTML='<div class="vd vd-scan">'+controls(
+          select('kind','Kind',[['all','All'],['Vega','Vega'],['Gamma','Gamma']],scanner),
+          select('tenor','Tenor',[['all','All'],...tenors()],scanner),scopeControl(scanner),lookControl(scanner))+
+          groups(scanner.groups)+note('Completed windows · Vega uses IV. Gamma compares ATM straddle cost with delivered range. A driftless path implies about 0.5. Filters apply to the top 50 in each history.')+
+          '</div><div data-vol-list></div>';
+        const slot=pane.querySelector('[data-vol-list]');
+        async function jump({x}){
+          if(!live()||pane.hidden)return;
+          showMain();
+          Object.assign(state,{view:'outcomes',asset:x.instrument,tenor:String(x.tenor),look:scanner.look,mark:'completed'});
+          save();
+          const request=paint(),expected=serial;
+          await request;
+          if(live()&&serial===expected&&pane.hidden)
+            attention.reveal(root.querySelector('[data-table="dist"] [data-metric="'+x.metric+'"]'));
+        }
+        function refresh(){
+          pane.querySelector('.vd-chips').hidden=scanner.scope!=='fx';
+          const look=scanner.look,part=look==='full'?doc:doc.lookbacks[look];
+          const source={
+            built:doc.built_at,day:idx.as_of,buildKey:version+'/'+look,
+            read:()=>part&&({...part,built_at:doc.built_at}),
+            match:({x,pctl})=>assets.has(x.instrument)&&Object.hasOwn(TENORS,x.tenor)&&
+              x.lookback===look&&valid(pctl)&&valid(x.value)&&x.value>0&&
+              ['current','stale','carried'].includes(x.iv_status)&&x.iv_date<=idx.as_of&&
+              Number.isFinite(Date.parse(x.stale_after))&&
+              (x.kind==='Vega'&&x.metric==='iv'||x.kind==='Gamma'&&x.metric==='ratio'&&
+               [5,21].includes(x.tenor)&&valid(x.straddle)&&x.straddle>0&&valid(x.range)&&x.range>0),
+            filter:({x})=>(scanner.kind==='all'||scanner.kind===x.kind)&&
+              (scanner.tenor==='all'||scanner.tenor===String(x.tenor))&&inScope(x.instrument,scanner),
+            lag:({x,obs_date,age})=>{
+              const first=x.iv_date<obs_date?x.iv_date:obs_date;
+              const label=window.MacroDeskLagLabel?.(first,x.instrument);
+              return label?.match(/stale by \d+ trading days?/)?.[0]||age||x.iv_status!=='current';
+            },
+            detail:({x})=>x.kind==='Gamma'?sizeFmt(x.straddle,x.unit)+' ATM ÷ '+sizeFmt(x.range,x.unit)+
+              ' delivered · from '+x.range_start:''
+          };
+          list(slot,[source],jump);
+        }
+        pane.onchange=event=>{
+          const key=event.target.dataset.field;
+          if(!live()||!['kind','tenor','scope','look'].includes(key))return;
+          scanner[key]=event.target.value;
+          refresh();
+        };
+        pane.onclick=event=>{
+          const b=event.target.closest('button[data-chip]');
+          if(!live()||!b)return;
+          scanner.groups=toggleGroup(scanner.groups,b.dataset.chip);
+          for(const chip of pane.querySelectorAll('[data-chip]')){
+            const key=chip.dataset.chip;
+            chip.setAttribute('aria-pressed',String(key==='all'?!scanner.groups.length:scanner.groups.includes(key)));
+          }
+          refresh();
+        };
+        refresh();
+      }catch{
+        if(!live())return;
+        pane.innerHTML=error('Vol attention is unavailable for this edition.');
+        pane.querySelector('button').onclick=()=>{nonce=Date.now();cache.clear();start();};
+      }
+    }
     async function start(retry=true){
       const ticket=++serial;html('<h1>Vol</h1>'+empty('Loading market snapshot…'));
       try{const data=await read('vol.json',null);if(!alive()||ticket!==serial)return;
-        if(!data.as_of||!data.build_id||!Array.isArray(data.universe))throw Error('Unsupported Vol snapshot.');idx=data;assets=new Map(data.universe.map(s=>[s.symbol,s]));if(!assets.has(state.asset))state.asset=assets.keys().next().value||'';await paint(retry);
+        if(!data.as_of||!data.build_id||!Array.isArray(data.universe))throw Error('Unsupported Vol snapshot.');idx=data;assets=new Map(data.universe.map(s=>[s.symbol,s]));if(!assets.has(state.asset))state.asset=assets.keys().next().value||'';
+        if(!panes&&list)panes=attention.subtabs?.(el,{tab:'vol',mainLabel:'Vol monitor',mount:showScanner});
+        else if(panes&&!panes.attention.hidden)showScanner(panes.attention,panes.showMain);
+        await paint(retry);
       }catch(ex){if(alive()&&ticket===serial)html('<h1>Vol</h1>'+error(ex.message));}
     }
     root.addEventListener('click',ev=>{
       const b=ev.target.closest('button');if(!b||!root.contains(b))return;
       if(b.dataset.view){state.view=b.dataset.view;}
-      else if(b.dataset.chip){const c=b.dataset.chip;state.groups=c==='all'?[]:state.groups.includes(c)?state.groups.filter(x=>x!==c):[...state.groups,c];}
+      else if(b.dataset.chip){state.groups=toggleGroup(state.groups,b.dataset.chip);}
       else if(b.dataset.sort){const k=b.dataset.sort,id=b.dataset.tableId,old=state.sorts[id];state.sorts[id]={key:k,dir:old?.key===k?(old.dir==='asc'?'desc':'asc'):['symbol','label','cohort','metric','structure','reading'].includes(k)?'asc':'desc'};}
       else if(b.dataset.act==='asset'){
         if(!assets.has(b.dataset.symbol))return;state.asset=b.dataset.symbol;

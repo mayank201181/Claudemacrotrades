@@ -1,5 +1,5 @@
 /* Macro Desk — Attention tab (17 Dec 2026, owner's ask). The combined desk list: the most unusual readings vs their
-   own history across CFTC, Trend, Technicals (D/W/4H), Countries, Analogs, Hybrid, the extremes scanner and the
+   own history across CFTC, Trend, Technicals (D/W/4H), Countries, Analogs, Hybrid, Vol, the extremes scanner and the
    angle-sweep moves. The GitHub job attention.yml writes attention-data/desk_attention.json (top 50; the first 20
    respect a per-tab cap of 8). This file only reads and draws it: 20 rows shown, "Show all" expands to 50, chips
    filter by source tab, a row click opens that tab. Potential trades reads the separately ranked potential_trades.json
@@ -10,7 +10,7 @@
   const VIEWS = {desk_attention:'Attention', potential_trades:'Potential trades'};
   const SHOWN = 20, MAX_HOURS = 20;
   const NAMES = {cftc:'CFTC', trend:'Trend', technicals:'Technicals', countries:'Countries', analogs:'Analogs',
-    hybrid:'Hybrid', scanner:'Extremes scanner', moves:'Angle sweep moves'};
+    hybrid:'Hybrid', vol:'Vol', scanner:'Extremes scanner', moves:'Angle sweep moves'};
   const KINDS = {meeting:'Meeting or speech',data:'Data release',seasonality:'Seasonal shift',momentum:'Momentum turn',
     leader:'Peer turned first',change:'Reading change',runup:'Run-up'};
   const SOURCE = {...NAMES, 'technicals-h4':'Technicals 4H'};
@@ -61,9 +61,13 @@
   }
 
   function open(row) {
-    const m = /^\?view=([a-z]+)$/.exec(row.link || '');
+    const vol = row.tab === 'vol' && row.link === '?view=vol&sub=attention';
+    const m = /^\?view=([a-z]+)$/.exec(vol ? '?view=vol' : row.link || '');
     const b = m && document.querySelector(`#mainTabs button[data-tab="${m[1]}"]`);
-    if (b && !b.hidden) { b.click(); window.scrollTo?.({top: 0}); }
+    if (b && !b.hidden) {
+      if (vol) window.MacroDeskAttention?.openAttention?.('vol');
+      b.click(); window.scrollTo?.({top: 0});
+    }
   }
 
   function missing(sources) {

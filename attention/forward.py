@@ -64,7 +64,7 @@ def direction(row, role="own"):
     tab, signal, x = row["tab"], row["signal"], row["x"]
     if role in ("leg_a", "leg_b"):
         return x["adir" if role == "leg_a" else "bdir"]
-    if tab == "analogs":
+    if tab in ("analogs", "vol"):
         return 0
     if x.get("direction") in (-1, 0, 1):
         return int(x["direction"])
@@ -271,6 +271,8 @@ def resolve(row, table):
 
 def lookup(row, table=None, *, as_of=None):
     """Resolve a C11 row without changing it. Empty samples retain n=0, never a zero return."""
+    if isinstance(row, dict) and row.get("tab") == "vol":
+        return None  # IV and straddle/range moves have no directional spot-return mapping.
     if table is None:
         table = load_table()
     if not table or (as_of and table["as_of"] > str(as_of)):

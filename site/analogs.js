@@ -240,7 +240,7 @@
       forward:saved('forward',H,'60'),complete:false,native:false,
       macro:'',panel:'broad',capex:'',caseId:'',archive:false};
     const alive = ()=>live && active() && root.isConnected;
-    const attention = window.MacroDeskAttention?.create('analogs',alive);
+    const attention = window.MacroDeskAttention?.create('analogs',alive,'Analogs');
     const updateAges = () => {
       if (!alive() || !index) return;
       for (const tag of root.querySelectorAll('[data-age]')) {
