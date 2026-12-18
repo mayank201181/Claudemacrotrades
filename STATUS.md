@@ -2508,7 +2508,11 @@ a compliance view). Details in `docs/history.md`.
     "Potential trades" sub-tab, attention-data/potential_trades.json/.txt, desk pack B2 INPUT) merged 18 Dec ~05:00 SGT,
     Codex review clear; Claude added a guard so a C14 failure never blocks the C11 edition. Result: catalysts don't make
     extremes directional (1 consistent split in 4,192, date-clustered); CB-meeting run-ups 1.5 sigma+ reversed 187/397
-    at 5d vs 1,276/2,614 smaller (recomputed, match). Seen card posted. OPEN: check the 06:40 SGT edition lands Fri 18
+    at 5d vs 1,276/2,614 smaller (recomputed, match). He tapped "Seen".
+    C15 (his ask 18 Dec 10:17 SGT; brief #718; Codex Persistent launched by Claude via Mac browser 10:51 SGT): research
+    #719 merged (research/c15/study.md). By period, regime (VIX, FX/rates vol, CPI, USD, drawdown, curve, Fed) and a
+    combined cross-tab score: no reliable direction; 3 regime survivors are fragile (timing, 2007-08 cluster, energy).
+    Live note PR #720 (regime history on Attention rows) kept DRAFT, not merged: fails the brief's bar; seen card asks. OPEN: check the 06:40 SGT edition lands Fri 18
     Dec with both desk files and the Takeaways treat sections B/B2 as input.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
