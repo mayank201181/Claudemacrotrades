@@ -2966,12 +2966,17 @@ def k_meetings(cal_csv):
     return {c: sorted(v) for c, v in out.items()}
 
 
-def k_meeting_flag(country, reading, meetings, today):
-    """'' or a flag when a scheduled meeting falls after the reading date (up to today), or is today."""
+def k_meeting_flag(country, reading, meetings, today, changed=None):
+    """'' or a flag when a scheduled meeting falls on or after the reading date (up to today), or is today.
+
+    A reading taken on the meeting day can still show the old rate (the ECB's decision of 17 Dec 2026 took effect
+    23 Dec), so a meeting on the reading date counts unless the series already changed on or after that meeting
+    (`changed`, the date the current level took effect, known for the direct series only)."""
     ms = meetings.get(country, [])
-    since = [m for m in ms if reading < m < today]
+    since = [m for m in ms if reading <= m < today and not (changed and changed >= m)]
     if since:
-        return f"MEETING SINCE: {since[-1].isoformat()} is after this reading; confirm the decision before citing"
+        return (f"MEETING SINCE: {since[-1].isoformat()} is on or after this reading (a decision can take effect days "
+                "later); confirm the decision before citing")
     if today in ms:
         return f"DECISION TODAY {today.isoformat()} (local): pending until the central bank publishes"
     if (today - reading).days > K_OLD_DAYS:
@@ -3090,7 +3095,7 @@ def section_k():
         try:
             lvl, asof, since, before, src = K_FETCH[key]()
             prev = "" if before is None else (f", from {before}" if isinstance(before, str) else f", from {before:.2f}%")
-            flag = k_meeting_flag(country, dt.date.fromisoformat(asof), meetings, today)
+            flag = k_meeting_flag(country, dt.date.fromisoformat(asof), meetings, today, dt.date.fromisoformat(since))
             L.append(f"{country} · {label} {lvl} · in force since {since}{prev} · read {asof} · {src}" + (f" · {flag}" if flag else ""))
             direct_done.add(country); nrate += 1
         except Exception as e:  # noqa: BLE001

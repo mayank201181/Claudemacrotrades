@@ -54,6 +54,14 @@ f = mp.k_meeting_flag("India", dt.date(2026, 10, 19), meet, dt.date(2026, 12, 13
 check("meeting since", f.startswith("MEETING SINCE: 2026-12-04"), f)
 check("no flag", mp.k_meeting_flag("Japan", dt.date(2026, 12, 8), meet, dt.date(2026, 12, 13)) == "")
 check("decision today", mp.k_meeting_flag("Japan", dt.date(2026, 12, 15), meet, dt.date(2026, 12, 18)).startswith("DECISION TODAY"))
+# ECB 17 Dec 2026: read on the decision day, new rate effective 23 Dec -> still flagged on 18 Dec
+meet_ea = mp.k_meetings("country,indicator,release_date\nEuro area,policy_rate,2026-12-17\nCanada,policy_rate,2026-12-10\n")
+f = mp.k_meeting_flag("Euro area", dt.date(2026, 12, 17), meet_ea, dt.date(2026, 12, 18), dt.date(2026, 9, 16))
+check("meeting on reading day", f.startswith("MEETING SINCE: 2026-12-17"), f)
+check("change on meeting day clears", mp.k_meeting_flag("Canada", dt.date(2026, 12, 10), meet_ea, dt.date(2026, 12, 14),
+                                                         dt.date(2026, 12, 10)) == "")
+check("change after meeting clears", mp.k_meeting_flag("Euro area", dt.date(2026, 12, 23), meet_ea, dt.date(2026, 12, 24),
+                                                        dt.date(2026, 12, 23)) == "")
 check("old reading", mp.k_meeting_flag("Taiwan", dt.date(2024, 3, 22), meet, dt.date(2026, 12, 13)).startswith("OLD READING"))
 
 # release calendar: local time -> SGT, OUT / DUE by the build clock
