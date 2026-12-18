@@ -1,0 +1,21 @@
+id,status,switched_on,analogue,analogue_n,analogue_hits,run_month_number,analogue_runs,analogue_runs_reaching_age,analogue_prior_open,analogue_current_run,later_opposite_turn,latest_turn_still_opposite,target_stale,state_stale,leg1_stale,leg2_stale
+Q09,fresh,True,fresh episodes,22,17,1,22,22,0,0,True,True,False,False,False,
+Q10,continuing,True,continuing months,156,81,8,26,12,69,5,True,False,False,False,False,
+Q12,continuing,True,continuing months,259,64,28,23,2,244,20,True,True,False,False,False,
+Q18,continuing,True,continuing months,25,16,2,14,14,7,0,True,True,False,False,False,
+Q19,continuing,True,continuing months,278,162,2,29,29,255,0,False,False,False,,False,
+Q01,continuing,True,continuing months,59,35,2,24,24,36,0,False,False,False,False,False,
+Q16,cooldown,True,cooldown months,6,0,1,6,6,0,0,True,True,False,,False,False
+Q02,unknown,,,,,,,,,,False,False,False,False,True,
+Q07,unknown,,,,,,,,,,True,True,False,False,True,True
+Q11,unknown,,,,,,,,,,True,True,False,False,False,True
+Q14,unknown,,,,,,,,,,False,False,False,False,True,
+Q15,unknown,,,,,,,,,,False,False,False,False,False,
+Q20,unknown,,,,,,,,,,True,True,False,False,True,
+Q05,unknown,,,,,,,,,,False,False,False,False,True,
+Q03,inactive,False,,,,,,,,,False,False,False,,False,
+Q08,inactive,False,,,,,,,,,False,False,False,False,False,
+Q13,inactive,False,,,,,,,,,False,False,False,False,False,
+Q17,inactive,False,,,,,,,,,False,False,False,,False,
+Q04,inactive,False,,,,,,,,,False,False,False,False,False,
+Q06,inactive,False,,,,,,,,,False,False,False,,False,False

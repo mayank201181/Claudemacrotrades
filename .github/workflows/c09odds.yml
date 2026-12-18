@@ -1,0 +1,93 @@
+name: C09 odds now
+# Daily recompute of the C09 odds map's 20 frozen US questions (owner's card 17 Dec 2026: "feed odds_now to both
+# books"; rule R98). scripts/c09_odds/refresh.py evaluates them at the last finished New York session and writes
+# odds_now.csv + odds_now.md; this job publishes them with the signed input cache to the public c09-data branch,
+# which bundle section 3m reads. Grades, hit counts and lifts are frozen; nothing here fits a model.
+# 22:15 UTC is after the 17:00 New York close in both DST regimes (06:15 SGT, before the 06:46 SGT bundle);
+# 23:15 UTC is a retry. A failed run publishes nothing, so the previous day's file stays.
+on:
+  schedule:
+    - cron: '15 22 * * 1-5'
+    - cron: '15 23 * * 1-5'
+  push:
+    branches: [main]
+    paths: ['scripts/c09_odds/**', 'tests/test_c09_*.py', 'tests/fixtures/c09_dec16.csv', '.github/workflows/c09odds.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c09-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned requirements
+        working-directory: code
+        run: python -m pip install -r scripts/c09_odds/requirements.txt pytest==9.2.0
+      - name: Offline tests and 16 Dec replay (code changes only)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        working-directory: code
+        run: python -m pytest -q scripts/c09_odds/test_compact.py tests/test_c09_refresh.py tests/test_c09_inputs.py
+      - name: Fetch the published data branch (separate directory; absent on the first run)
+        run: |
+          git clone -q --depth 1 --branch c09-data "https://github.com/${GITHUB_REPOSITORY}.git" data || mkdir -p data
+      - name: Refresh
+        working-directory: code
+        run: |
+          set -euo pipefail
+          DATA="$GITHUB_WORKSPACE/data"
+          stage="$RUNNER_TEMP/c09"
+          rm -rf "$stage" && mkdir -p "$stage/cache"
+          if [ -d "$DATA/c09/cache" ]; then
+            cp "$DATA/c09/cache/"{markets.json,releases.csv} "$stage/cache/"
+          fi
+          python scripts/c09_odds/refresh.py --cache "$stage/cache" --out "$stage/out"
+      - name: Check before publishing (20 rows, one close, not older than the published file)
+        run: |
+          python - <<'EOF'
+          import csv, os, sys
+          stage = os.path.join(os.environ["RUNNER_TEMP"], "c09")
+          rows = list(csv.DictReader(open(os.path.join(stage, "out", "odds_now.csv"))))
+          closes = {r["as_of"] for r in rows}
+          if len(rows) != 20 or len(closes) != 1:
+              sys.exit(f"refusing to publish: {len(rows)} rows, closes {sorted(closes)}")
+          new = closes.pop()
+          old_path = os.path.join("data", "c09", "odds_now.csv")
+          if os.path.exists(old_path):
+              old = {r["as_of"] for r in csv.DictReader(open(old_path))}
+              if old and new < max(old):
+                  sys.exit(f"refusing to publish: close {new} older than published {max(old)}")
+          md = open(os.path.join(stage, "out", "odds_now.md")).read(400)
+          if f"as of {new} close" not in md:
+              sys.exit("refusing to publish: Markdown as-of does not match the CSV")
+          print(f"ok: 20 rows at the {new} close")
+          EOF
+      - name: Publish to c09-data
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/c09"
+          pub="$RUNNER_TEMP/pub"
+          rm -rf "$pub" && mkdir -p "$pub/c09/cache" "$pub/site"
+          cp "$stage/out/odds_now.csv" "$stage/out/odds_now.md" "$pub/c09/"
+          cp "$stage/cache/markets.json" "$stage/cache/releases.csv" "$pub/c09/cache/"
+          # Data-only branch: turn Vercel deployments off for it (root directory is site/).
+          echo '{"git":{"deploymentEnabled":false}}' > "$pub/site/vercel.json"
+          cd "$pub"
+          git init -q -b c09-data
+          git add c09 site/vercel.json
+          git -c user.name='c09-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "C09 odds $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/c09-data
