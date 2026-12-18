@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>C15 · Attention by period and regime</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#182d37;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:18px}
+header{border-top:5px solid #086965;padding:16px 0 10px}
+small{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#176864;font-weight:700}
+h1,h2{line-height:1.18;letter-spacing:-.03em;margin:4px 0}
+h1{font-size:clamp(25px,4vw,37px);font-weight:630}
+h2{font-size:19px;font-weight:640}
+p{margin:6px 0;color:#465960;max-width:100ch}
+b,strong{font-weight:630;color:#183942}
+section{margin:15px 0}
+#panels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;border-radius:5px;overflow:hidden;background:#557077}
+#panels div{padding:12px 16px;background:#203f49;color:#d1e2e1;font-size:13px}
+#panels div:first-child{background:#0a635e}
+#panels b{display:block;font-size:21px;font-weight:550;color:white}
+#panels span{display:block;color:white;font-weight:600}
+summary,button{cursor:pointer}
+form,.tools{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+label{display:grid;gap:3px;color:#395465;font-size:13px;flex:1 1 125px;min-width:0}
+input,select,button{border:1px solid #aebfbd;border-radius:4px;color:#123540;background:white;font:15px/1.35 system-ui,sans-serif;padding:8px;max-width:100%;width:100%;height:40px}
+button{width:auto;padding:8px 14px;color:#086965;font-weight:600}
+button:hover{background:#e4f2ef}
+:focus-visible{outline:3px solid #b8611a;outline-offset:1px}
+.wide{flex:2.1 1 240px}
+#scope{font-weight:600;color:#086965}
+.tools{justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.tools p,.note,#method{font-size:13px}
+#method{margin-top:9px}
+#method summary{color:#086965;font-weight:600}
+#method p{max-width:108ch}
+#list{background:white;border-radius:4px;border:1px solid #cedad6;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:2.3fr 2.1fr 1.35fr 1.7fr 1.35fr 1fr;gap:10px;align-items:center;padding:10px 12px;font-size:13px}
+.head{background:#203f49;color:white;font-weight:520}
+#list summary{list-style:none;position:relative;padding-left:29px}
+#list summary::-webkit-details-marker{display:none}
+#list summary:before{content:"+";font-size:19px;position:absolute;left:9px;color:#086965}
+#list details[open] summary:before{content:"−"}
+#list details[open] summary{background:#e2f1ed}
+#list details{border-bottom:1px solid #d6dedb}
+#list details:last-child{border:0}
+#list summary:hover{background:#ecf6f2}
+.head{padding-left:29px}
+.row b,.row em{display:block;line-height:1.35;margin:2px 0}
+.row em{font-style:normal;color:#4e616a;font-size:12px}
+.row .value{font-size:16px}
+.row .badge{color:#086965}
+.row .chance{color:#795117}
+.mobile{display:none}
+.more{padding:6px 26px 12px;background:#f8fbfa;font-size:13px}
+.more p{max-width:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:right;padding:5px;border-bottom:1px solid #dbe5e2;font-weight:400}
+th{color:#45616a}
+td:first-child,th:first-child{text-align:left}
+td:nth-child(3){font-weight:650}
+.more div{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.more .caution{color:#795117}
+.empty{padding:15px}
+footer{border-top:1px solid #d6dedb;padding-top:10px}
+@media(max-width:920px){
+ .row{grid-template-columns:1.5fr 1.3fr 1fr}
+ .mobile{display:inline}.head{display:none}
+ #panels div{padding:10px}
+}
+@media(max-width:680px){
+ main{padding:12px}header{padding:10px 0 5px}
+ small{font-size:11px}
+ #panels{grid-template-columns:1fr 1fr}
+ #panels div:first-child{grid-column:1/-1}
+ #panels div{font-size:12px;padding:8px 10px}
+ #panels b{font-size:17px}
+ form{gap:7px}
+ label{flex:1 1 44%}.wide{flex:1 0 100%}
+ input,select{font-size:16px}
+ .row{grid-template-columns:1fr 1fr;gap:5px 8px;padding-right:7px}
+ #list summary{padding-left:23px}
+ #list summary:before{left:6px}
+ .more{padding:5px 8px 10px}
+ .more div{display:block}
+ table{font-size:12px}td,th{padding:5px 2px}
+ .desktop{display:none}
+ .tools{gap:1px}
+}
+</style>
+</head>
+<body><main>
+<header>
+<small>C15 &nbsp; / &nbsp; Public replay through 16 Dec 2026</small>
+<h1>Attention by period and regime</h1>
+<p><strong>No repeatable directional rule.</strong> Four-hour stretch lows rebounded with VIX above 25. Waiting for the daily close cut the five-session median from +0.98σ to +0.34σ. The other reversals that hold up by date cluster in older rates and energy observations.</p>
+</header>
+<div id="panels"></div>
+<p class="note">The counts above cover native scores ≥60, unconditional or with a usable comparator. A draw counts if it produces at least as many nominal labels in that panel. Windows and conditions can reuse the same paths. The filters below change the list only.</p>
+<details id="method"><summary>How to read a label</summary>
+<p><b>Direction.</b> The quote medians lie outside the matched daily interquartile range in the same direction across 2, 5 and 10 sessions. Continuation follows the signal arrow. Reversal runs against it. Each horizon has ≥20 observations and ≥10 entry dates. Daily starts count each contributing market-year once. Returns are scaled by horizon risk. Hybrid joint outcomes measure the weaker signed leg.</p>
+<p><b>Worth a look.</b> A nominal label requires ≥20 dates and both chronological medians matching the full sign at each horizon, plus a displacement above 95% of 500 shuffles. Ties at the middle date enter the second half. Equal-date results take the median of each date’s median. Other consistent reads are chance level.</p>
+<p><b>Timing.</b> Shuffle entry dates within instrument and year, retaining each forward path. Compare the minimum absolute gap from the daily median across horizons, set to zero when gap signs differ. A shared annual calendar rotation tests sensitivity to common shocks. Percentiles count strictly smaller gaps. These are descriptive checks across overlapping tests, without adjustment for multiple comparisons.</p>
+<p><b>Conditions.</b> Inclusive allows other catalysts. Exact requires all seven flags observed and only the named catalysts for singles or pairs. Both 3+ tests require at least three. A pair’s comparator lacks at least one. Exclusions include unknowns and, for exact tests, supersets. Regimes use prior information. FX and rates volatility use one-month realised G10 basket and US 10y proxies against their own trailing three years.</p>
+</details>
+<section aria-label="Choose labels">
+<form id="filters">
+<label class="wide">Sample<select id="scope"></select></label>
+<label>Type<select id="tab"></select></label>
+<label>Window or regime<select id="family"></select></label>
+<label>Cut<select id="cut"></select></label>
+<label>Condition<select id="test"></select></label>
+<label>Read<select id="consistent"></select></label>
+<label class="wide">Search labels<input type="search" id="search" placeholder="Series, leg, score, peer turn…" autocomplete="off"></label>
+<button type="button" id="reset">Reset</button>
+</form>
+</section>
+<section aria-labelledby="count">
+<div class="tools"><h2 id="count" aria-live="polite">Loading labels…</h2><p id="context"></p></div>
+<p class="note">Quote medians in σ. Arrows show the original signal. Expand a label for the matched daily range, comparator and timing checks.</p>
+<div id="list"></div>
+</section>
+<footer class="note"><p id="coverage"></p>
+<p>Offline extract from consistent.csv, diagnostics.csv, phase.csv and nominal_chance.csv. The follow-up notes use the H4, Hybrid, Scanner and combined-score audits. To see thin samples, mixed reads and empty cells, use the full grid with the series, cut and test identifiers.</p></footer>
+</main>
+<script type="application/json" id="results">/*RESULTS*/</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {rows,panels} = JSON.parse($("results").textContent);
+const esc = x => String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const num = x => (+x).toLocaleString("en-US");
+const val = x => x==="" ? "—" : ((+x<0?"−":+x>0?"+":"")+Math.abs(+x).toFixed(2));
+const pct = x => (+x).toFixed(1)+"%";
+const ratio = (x,y) => num(x)+" / "+num(y);
+const cap = s => s[0].toUpperCase()+s.slice(1);
+const sum = (arr,key) => arr.reduce((s,p)=>s+(+p[key]),0);
+const native = r => r.cohort==="extreme" && ["period","regime"].includes(r.sample);
+const nominal = r => r.assessment==="worth a look";
+const main = panels.filter(p=>native(p)&&p.scope==="comparable");
+const full = panels.filter(p=>p.scope==="positive");
+const cells = sum(main,"cells"), allCells = sum(full,"cells");
+const headline = rows.filter(r=>native(r)&&nominal(r)&&r.comparable);
+const worth = rows.filter(nominal);
+const groups = {headline,worth,rows};
+const family = {"10y":"10y fixed","5y":"5y fixed","2y":"2y fixed",rolling:"2y rolling",half:"Half sample",
+ pooled:"Pooled",vix:"VIX",vix_med:"VIX vs 1y median",usd:"DXY vs 200d",curve:"US 2s10s",fed:"Fed cycle",
+ drawdown:"S&P 500 drawdown",ratesvol:"US 10y vol",fxvol:"G10 FX vol",us_cpi:"US CPI",local_cpi:"Local CPI"};
+const ranges = {gt10:">10%",le10:"≤10%",below2:"<2%",above4:">4%","2to4":"2–4%",lt15:"<15",gt25:">25","15to25":"15–25"};
+const roles = {leg_a:"Leg A",leg_b:"Leg B",own:"Own",equity:"Equity",fx:"FX",joint:"Joint"};
+const cohorts = {extreme:"Native",low:"Native <60",combined:"Multi-tab",combo_low:"Combined <60",single:"Single tab",
+ pooled_multi:"Multi-tab pooled",pooled_low:"Pooled <60",change:"Change"};
+const tags = ["","Meeting / speech","Policy data","Seasonal shift","MA5 turn","Peer turn","Into event","Run-up"];
+const cut = r => family[r.family]+" · "+(ranges[r.label]||r.label)+(r.stub==="1"?" (stub)":"");
+const condition = r => r.test==="all" ? "Unconditional" : r.condition==="3+" ? "3+ catalysts" : r.condition.split("+").map(x=>tags[x]).join(" + ");
+const test = r => r.test==="all" ? "all" : r.test+" · "+r.mode;
+const source = r => [cap(r.tab),r.metric,r.signal,roles[r.role],r.unit,r.band,cohorts[r.cohort]];
+const fields = {tab:r=>cap(r.tab),family:r=>family[r.family],cut,test:r=>r.test+" · "+condition(r),consistent:r=>cap(r.consistent)};
+const text = r => [...source(r),r.series,r.cell,r.cut,r.family,r.label,r.sample,r.cohort,cut(r),test(r),condition(r),r.consistent,r.assessment,r.direction==="1"?"up":"down",r.comparable?"comparable":"thin"].join(" ").toLowerCase();
+
+$("panels").innerHTML = '<div><span>Native extremes · nominal / evaluated</span><b>'+ratio(headline.length,cells)+'</b>Periods and regimes · comparable samples</div>'+
+ ["period","regime"].map(sample=>{
+  const p = main.find(p=>p.sample===sample);
+  return '<div><span>'+cap(sample)+'s</span><b>'+ratio(p.observed,p.cells)+'</b>'+ratio(p.draws_at_least_observed,p.draws)+' draws matched or exceeded this count</div>';
+ }).join("");
+$("coverage").textContent = "Across "+num(allCells)+" eligible evaluations, "+rows.length+" have a consistent direction and "+worth.length+" are nominal. The broader sample includes reference periods, thin comparators, low bands, changes and combined scores. No pre-2005 archive label was nominal.";
+for(const [key,name] of Object.entries({headline:"Native · comparable",worth:"All nominal",rows:"All consistent"})){
+ $("scope").add(new Option(name+" ("+groups[key].length+")",key));
+}
+function filters(){
+ const pool = groups[$("scope").value];
+ for(const [field,label] of Object.entries(fields)){
+  const select = $(field);
+  select.replaceChildren(new Option("Any",""));
+  const choices = new Map(pool.map(r=>[r[field],label(r)]));
+  for(const [value,name] of [...choices].sort((a,b)=>a[1].localeCompare(b[1],"en",{numeric:true}))){
+   select.add(new Option(name,value));
+  }
+ }
+ $("search").value="";
+ render();
+}
+
+const notes = {
+ "11801/46/all":"At the same day’s close the 5d median falls to +0.34σ, inside the daily range. Only one bar could still have been fresh in the morning run. At 10d the original median clears the high-VIX upper quartile by 0.001σ.",
+ "11260/54/i5":"29 of 37 cases came from 2007–08. A one-session delay takes the 5d median inside the high-volatility daily range. The adjacent 75–90 band has no directional read.",
+ "11234/49/e2":"The measured legs include no FX. Remove the 18 energy cases and the 5d median flips to +0.44σ on just 11 dates. Allowing other catalysts also loses the reversal.",
+ "12911/46/i3+":"At the next close the five-session median stays positive at +0.64σ but falls inside the daily range. The two-session median shrinks to +0.08σ.",
+ "12930/64/i2+6":"Delaying entry until the next close cuts the five-session reversal to −0.23σ, inside the daily range.",
+ "12930/64/i2+7":"Delaying entry until the next close cuts the five-session reversal to −0.18σ, inside the daily range."
+};
+for(const test of ["i6","i6+7"]) notes["12930/64/"+test]="Cash VIX accounts for 12 of 25 entries. At the next close the five-session median shrinks to −0.26σ, inside the daily range.";
+for(const test of ["i1","i1+6"]) notes["13018/1/"+test]="Restoring three Treasury observations from before 2005 takes the five-session median to −0.56σ. Waiting for the next close in the 2005–26 sample gives −0.41σ. Both lose the directional read.";
+for(const test of ["i2+7","i3+7"]) notes["300123/52/"+test]="The two rates screens share 18 observations and include no CFTC or TM1 vote. Removing US 5s30s on 21 July 2014 breaks both three-horizon reversals.";
+const id = r => [r.series,r.cut,r.test].join("/");
+const repeated = r => worth.filter(other=>other.path_set===r.path_set && other!==r);
+function details(r){
+ const reasons = [];
+ if(!r.dates20) reasons.push("fewer than 20 dates");
+ if(!r.both_halves) reasons.push("halves disagree with full sign");
+ if(r.beats<=475) reasons.push("shuffle percentile ≤95%");
+ const conditional = r.test!=="all";
+ const med = key => val(r[key+"5"]);
+ let html = '<div class="more"><p><b>'+esc(r.assessment.toUpperCase())+'</b> · '+
+  (reasons.length ? reasons.join(" · ") : "≥20 dates and aligned halves at every horizon")+
+  ' · Equal-date read <b>'+esc(r.date_read)+'</b></p>';
+ if(notes[id(r)]) html+='<p class="caution"><b>Follow-up</b> · '+notes[id(r)]+'</p>';
+ if(nominal(r)){
+  const same = repeated(r);
+  html+='<p>'+esc(r.entry_first)+' to '+esc(r.entry_last)+' · Second half from '+esc(r.second_start)+
+   ' · '+num(r.markets)+' markets · '+num(r.year_n)+' observations in '+esc(r.top_year)+
+   (same.length?' · <b>Same paths as '+esc(same.map(id).join(", "))+'</b>':"")+'</p>';
+ }
+ html+='<table aria-label="Quote medians in horizon sigma"><thead><tr><th>Term</th><th>n / dates</th><th>Median</th><th>By date</th>'+
+  '<th>Halves</th><th class="desktop">Half n</th><th class="desktop">Daily IQR</th><th class="desktop">Daily median</th></tr></thead><tbody>';
+ for(const h of [2,5,10]){
+  const v = key=>val(r[key+h]);
+  html+='<tr><td>'+h+'d</td><td>'+ratio(r["n"+h],r["dates"+h])+'</td><td>'+v("median")+
+   '</td><td>'+v("date_median")+'</td><td>'+v("first_median")+' / '+v("second_median")+
+   '</td><td class="desktop">'+ratio(r["first_n"+h],r["second_n"+h])+
+   '</td><td class="desktop">'+v("base_q25_h")+" to "+v("base_q75_h")+
+   '</td><td class="desktop">'+v("base_median")+'</td></tr>';
+ }
+ html+='</tbody></table><div><p><b>5d outcomes</b> · '+num(r.up5)+' up, '+num(r.down5)+' down, '+
+  num(r.n5-r.up5-r.down5)+' flat · Mean '+med("mean")+'σ · Signal hit '+pct(r.hit_pct5)+
+  ' · MFE / MAE in signal direction '+med("mfe")+" / "+med("mae")+'σ.</p>';
+ html+='<p><b>5d daily starts</b> · '+num(r.base_n5)+' · Median '+med("base_median")+
+  'σ · IQR '+med("base_q25_h")+' to '+med("base_q75_h")+'σ.</p>';
+ if(conditional){
+  html+='<p><b>5d comparator</b> · '+ratio(r.without_n5,r.without_dates5)+' n / dates · Median '+med("without_median")+
+   (r.without_median5 ? 'σ':'')+' · Three-horizon read '+esc(r.without)+
+   (r.comparable?".":' · <span class="caution">Thin comparator. No contrast.</span>')+'</p>'+
+   '<p><b>5d before conditioning</b> · '+num(r.all_n5)+' observations · Median '+med("all_median")+
+   'σ · Three-horizon read '+esc(r.parent)+' · '+num(r.unknown_n5)+' outside both arms.</p>';
+ }
+ if(r.state_read){
+  html+='<p><b>Same regime</b> · 5d daily median '+med("state_med")+'σ · IQR '+med("state_q25_h")+' to '+med("state_q75_h")+
+   'σ · Three-horizon read '+esc(r.state_read)+'.</p>';
+ }
+ html+='<p><b>Shuffle</b> · Beat '+ratio(r.beats,r.draws)+' across horizons and '+ratio(r.beats5,r.draws)+' at 5d. '+
+  num(r.null_consistent)+' consistent draws, '+num(r.null_as_strong)+' at least as strong.'+
+  (r.phase_pct?' Shared annual rotation '+pct(r.phase_pct)+'.':'')+'</p>';
+ const panel = panels.find(p=>p.scope===(r.comparable?"comparable":"positive")&&p.cohort===r.cohort&&p.sample===r.sample);
+ html+='<p><b>'+esc(cohorts[r.cohort])+' · '+esc(r.sample)+'</b> · '+(r.comparable?"Comparable":"Including thin comparators")+
+  ' · '+ratio(panel.observed,panel.cells)+' nominal, '+(+panel.expected).toFixed(2)+' expected · '+
+  ratio(panel.draws_at_least_observed,panel.draws)+' draws matched or exceeded the count.</p>'+
+  '</div><p>Series / cut / test &nbsp; <b>'+esc(id(r))+'</b> · Cell '+esc(r.cell)+'</p></div>';
+ return html;
+}
+function row(r){
+ return '<details><summary class="row"><span><b>'+esc(cap(r.tab)+" · "+r.metric)+'</b><em>'+
+  esc(r.series+" · "+cohorts[r.cohort]+" · "+r.band)+'</em></span><span><b>'+esc(cut(r))+
+  '</b><em>'+esc((r.test==="all"?"":test(r)+" · ")+condition(r))+
+  '</em></span><span><b>'+esc(r.signal)+(r.direction==="1"?" ↑":" ↓")+'</b><em>'+esc(roles[r.role]+" · "+r.unit+" · "+r.consistent)+
+  '</em></span><span><b>'+[2,5,10].map(h=>val(r["median"+h])).join(" / ")+
+  '</b><em><span class="mobile">2 / 5 / 10d σ · </span>5d by date '+val(r.date_median5)+'</em></span><span><b>'+
+  ratio(r.n5,r.dates5)+'<span class="mobile"> n / dates</span></b><em>'+(r.comparable?(r.test==="all"?"Unconditional":"Both arms usable"):"Thin comparator")+
+  '</em></span><span><b>'+pct(100*r.beats/r.draws)+'<span class="mobile"> shuffle</span></b><em class="'+
+  (nominal(r)?"badge":"chance")+'">'+esc(r.assessment)+'</em></span></summary>'+details(r)+'</details>';
+}
+function render(){
+ const pool = groups[$("scope").value];
+ const words = $("search").value.trim().toLowerCase().split(/\s+/);
+ const shown = pool.filter(r=>Object.keys(fields).every(f=>!$(f).value || $(f).value===r[f]) && words.every(w=>text(r).includes(w)));
+ const priority = r=>100*nominal(r)+10*(r.date_read===r.consistent)+2*r.comparable+(r.test==="all");
+ shown.sort((a,b)=>priority(b)-priority(a)||b.dates5-a.dates5);
+ $("count").textContent = shown.length+" of "+pool.length+" labels";
+ $("context").textContent = shown.filter(nominal).length+" nominal · "+shown.filter(r=>r.date_read===r.consistent).length+
+  " retain direction by date · "+shown.filter(r=>!r.comparable).length+" thin comparators";
+ const head = '<div class="row head"><span>Type · series</span><span>Cut · condition</span><span>Signal · read</span>'+
+  '<span>2 / 5 / 10d median σ</span><span>5d n / dates</span><span>Shuffle</span></div>';
+ $("list").innerHTML = shown.length ? head+shown.map(row).join("") : '<p class="empty">No matching labels. Clear a filter or select a broader sample.</p>';
+}
+$("filters").onsubmit = e=>e.preventDefault();
+$("scope").onchange = filters;
+$("search").oninput = render;
+for(const f of Object.keys(fields)) $(f).onchange = render;
+$("reset").onclick = ()=>{$("scope").value="headline"; filters();};
+filters();
+</script>
+</body></html>
