@@ -501,6 +501,27 @@ def inline(root, pattern, title, now, max_age_h=30, limit=40000):
     return [head, txt.rstrip()]
 
 
+C09_RAW = "c09-data/c09/odds_now.md"
+C09_TITLE = "3m CODEX C09 ODDS NOW: CONDITIONS TILTING THE ODDS (fresh = cite holdout lift; R98)"
+
+
+def c09_odds(root, now, limit=40000):
+    """Section 3m: the daily C09 odds from the c09-data branch (c09odds.yml), project file only as a fallback."""
+    try:
+        txt = get_text(C09_RAW, timeout=30)
+    except Exception as e:  # noqa: BLE001
+        return inline(root, "codex/c09/odds_now.md", C09_TITLE + f" [c09-data unreachable ({type(e).__name__}): project-file fallback]", now, 24 * 10, limit)
+    m = re.search(r"as of (\d{4}-\d{2}-\d{2}) close", txt[:400])
+    if not m:
+        return [f"### {C09_TITLE}: c09-data copy has no as-of date, not inlined"]
+    asof = dt.date.fromisoformat(m.group(1))
+    if (now.date() - asof).days > 10:
+        return [f"### {C09_TITLE} [through {asof}]: OLDER THAN 10 DAYS, not inlined"]
+    if len(txt) > limit:
+        txt = txt[:limit] + f"\n[... cut at {limit} characters]"
+    return [f"### {C09_TITLE} [daily job, through {asof} close: {fresh(asof, now.date())}]", txt.rstrip()]
+
+
 def run_section(fn, *a):
     try:
         return fn(*a), "ok"
@@ -543,9 +564,10 @@ def build(root, now):
                                 ("codex/c03/upcoming.json", "3i REACTION TABLE: UPCOMING RELEASES (C03)", 24 * 8),
                                 ("codex/c03/reaction_table.csv", "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03)", 24 * 8),
                                 ("analogs_c04/phase*/synthesis.md", "3k CODEX C04 ANALOGS: SYNTHESIS (full Doc: analogs_latest)", 24 * 8),
-                                ("codex/c09/odds_now.md", "3m CODEX C09 ODDS NOW: CONDITIONS TILTING THE ODDS (fresh = cite holdout lift; R98)", 24 * 10),
                                 ("angle_sweep/sweeps/angle_sweep_*.txt", "3l ANGLE SWEEP: MACRO ANGLES + MOVES NOBODY EXPLAINED (R94 leads)", 30)):
         out += inline(root, pattern, title, now, age) + [""]
+        if title.startswith("3k "):
+            out += c09_odds(root, now) + [""]
     failed = [k for k, v in status.items() if v != "ok"]
     out.insert(1, "Section 2 status: " + ("all ok" if not failed else "FAILED " + ", ".join(failed)))
     out.append(f"END INPUT BUNDLE {now:%Y%m%d}")

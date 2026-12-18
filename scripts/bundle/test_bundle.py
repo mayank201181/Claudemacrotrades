@@ -155,3 +155,29 @@ def test_h4_digest_age_at_bundle_time():
         assert "STALE: 4H rows are old" in out[0]
     finally:
         bundle.get_text = old
+
+
+def test_c09_odds_data_branch_then_fallback():
+    md = "C09 ODDS NOW (Codex C09, snapshot as of 2026-12-17 close; grades A-D, no A exists)\nQ10 continuing\n"
+    old = bundle.get_text
+    now = dt.datetime(2026, 12, 18, 6, 46, tzinfo=bundle.SGT)
+    try:
+        bundle.get_text = lambda path, timeout=60: md
+        out = bundle.c09_odds("/nonexistent", now)
+        assert out[0].startswith("### 3m CODEX C09") and "through 2026-12-17 close: current" in out[0] and "Q10" in out[1]
+        out = bundle.c09_odds("/nonexistent", now + dt.timedelta(days=12))
+        assert "OLDER THAN 10 DAYS" in out[0] and len(out) == 1
+        bundle.get_text = lambda path, timeout=60: "no date here"
+        assert "no as-of date" in bundle.c09_odds("/nonexistent", now)[0]
+
+        def boom(path, timeout=60):
+            raise OSError("down")
+        bundle.get_text = boom
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "codex", "c09"))
+            with open(os.path.join(root, "codex", "c09", "odds_now.md"), "w") as f:
+                f.write(md)
+            out = bundle.c09_odds(root, dt.datetime.now(bundle.SGT))
+        assert "project-file fallback" in out[0] and "Q10" in out[1]
+    finally:
+        bundle.get_text = old

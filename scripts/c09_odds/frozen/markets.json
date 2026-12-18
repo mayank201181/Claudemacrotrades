@@ -1,0 +1,38 @@
+{
+  "2026-11-30": {
+    "DXY": "2026-11-30",
+    "DXY_above_ma": true,
+    "NDX": "2026-11-30",
+    "NDX_above_ma": false,
+    "RUT": "2026-11-30",
+    "RUT_above_ma": false,
+    "SPX": "2026-11-30",
+    "VIX": "2026-11-30",
+    "bull": false,
+    "dd10": false,
+    "fed_phase": "hiking",
+    "high_rv": true,
+    "prior_day_phase": "CLI+",
+    "slope_close": "2026-11-27",
+    "slope_pos": true,
+    "vix_high": true
+  },
+  "2026-12-16": {
+    "DXY": "2026-12-15",
+    "DXY_above_ma": true,
+    "NDX": "2026-12-16",
+    "NDX_above_ma": false,
+    "RUT": "2026-12-16",
+    "RUT_above_ma": false,
+    "SPX": "2026-12-16",
+    "VIX": "2026-12-16",
+    "bull": false,
+    "dd10": true,
+    "fed_phase": "hiking",
+    "high_rv": true,
+    "prior_day_phase": "CLI+",
+    "slope_close": "2026-12-15",
+    "slope_pos": true,
+    "vix_high": true
+  }
+}
