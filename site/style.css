@@ -945,3 +945,4 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .ti .ti-compare .ti-up { color:#1a7f37; } .ti .ti-compare .ti-down { color:#c62828; }
 :root[data-theme="dark"] .ti .ti-compare .ti-up { color:#4ac26b; } :root[data-theme="dark"] .ti .ti-compare .ti-down { color:#ff7b72; }
 .ti .ti-side-neutral, .ti .ti-side-mixed { color:var(--muted); }
+.ti .ti-compare + .ti-more, .ti [data-block="sorted"] > .ti-note { font-size:.82rem; color:var(--muted); }

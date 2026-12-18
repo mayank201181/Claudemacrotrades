@@ -181,7 +181,7 @@
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
     // Direction of each newly flagged study (owner's ask 18 Dec 2026: how many new signals are bullish vs bearish).
     // Sides come from the flag definitions in each study shard; loaded once per build, only for the Newly flagged list.
-    let sideMap = null, sideMapBuild = '', sideBuild = '';
+    let sideMap = null, sideMapBuild = '', sideBuild = '', newWin = 1, newOrder = 'consensus';
     async function loadSides() {
       const build = index.build_id;
       if (sideBuild === build) return;
@@ -194,15 +194,15 @@
           return cache.get(path);
         }));
         if (index.build_id !== build || shards.some((sh,i) => sh.build_id !== build || sh.study !== index.studies[i].id)) { sideBuild = ''; return; }
+        // Per asset, frame and study: [side, age in bars] of every flag (cell[3] ages run in study.flags order; 0 = latest bar).
         const map = new Map();
         shards.forEach((sh,i) => {
-          const st = index.studies[i];
+          const st = index.studies[i], keys = Object.keys(st.flags || {});
           for (const [id,row] of Object.entries(sh.rows || {})) for (const f of Object.keys(FRAMES)) {
-            const ids = row?.[f]?.[2];
-            if (!Array.isArray(ids) || !ids.length) continue;
-            const sides = new Set(ids.map(k => st.flags?.[k]?.side).filter(Boolean));
-            const side = sides.has('bull') && sides.has('bear') ? 'mixed' : sides.has('bull') ? 'bull' : sides.has('bear') ? 'bear' : sides.size ? 'neutral' : null;
-            if (side) map.set(id + '|' + f + '|' + st.id, side);
+            const ages = row?.[f]?.[3];
+            if (!Array.isArray(ages) || ages.length !== keys.length) continue;
+            const fl = keys.map((k,j) => [st.flags[k].side, ages[j]]).filter(([sd,age]) => sd && Number.isInteger(age) && age >= 0 && age < 5);
+            if (fl.length) map.set(id + '|' + f + '|' + st.id, fl);
           }
         });
         sideMap = map; sideMapBuild = build;
@@ -210,8 +210,36 @@
       } catch (err) { sideBuild = ''; }
     }
     // Directions are only read for the build they were computed from; a newer index shows plain names until its shards load.
-    const sideOf = (asset, frame, study) => sideMap && sideMapBuild === index.build_id ? sideMap.get(asset + '|' + frame + '|' + study) || null : null;
-    const SIDE_MARK = {bull:'↑', bear:'↓', neutral:'·', mixed:'↕'};
+    const sidesReady = () => !!sideMap && sideMapBuild === index.build_id;
+    // A study counts once per window: its most recent directional flag inside the last `win` bars sets the side
+    // (bull and bear on that same bar = mixed); only neutral flags in the window = neutral; nothing in the window = not new.
+    function sideOf(asset, frame, study, win = newWin) {
+      if (!sidesReady()) return null;
+      const fl = (sideMap.get(asset + '|' + frame + '|' + study) || []).filter(([,age]) => age < win);
+      if (!fl.length) return null;
+      const dir = fl.filter(([sd]) => sd === 'bull' || sd === 'bear');
+      if (!dir.length) return 'neutral';
+      const last = Math.min(...dir.map(([,age]) => age)), at = new Set(dir.filter(([,age]) => age === last).map(([sd]) => sd));
+      return at.size > 1 ? 'mixed' : [...at][0];
+    }
+    function newStudies(asset, frame, item) {
+      if (newWin === 1 && !sidesReady()) return item.new;
+      return index.studies.map(st => st.id).filter(id => sideOf(asset, frame, id));
+    }
+    function tally(asset, frame, ids) {
+      const n = {bull:0, bear:0, neutral:0, mixed:0, total:ids.length};
+      for (const id of ids) { const sd = sideOf(asset, frame, id); if (sd) n[sd]++; }
+      return n;
+    }
+    // Owner's ask 18 Dec 2026: rank by agreement, not by the raw count. Consensus = |bull - bear| first, then the share of
+    // directional new flags on the leading side, then the total. 4↑0↓ > 4↑2↓ > 1↑0↓ > 4↑3↓.
+    function consensusKey(n) {
+      const dir = n.bull + n.bear, net = n.bull - n.bear;
+      const lead = newOrder === 'bull' ? net : newOrder === 'bear' ? -net : Math.abs(net);
+      const share = !dir ? 0 : newOrder === 'bull' ? n.bull / dir : newOrder === 'bear' ? n.bear / dir : Math.max(n.bull, n.bear) / dir;
+      return [lead, share, n.total];
+    }
+    const SIDE_MARK = {bull:'↑', bear:'↓', neutral:'○', mixed:'↕'};
     let disposeChart;
     const expanded = new Set();
     function status(asset, frame) {
@@ -406,42 +434,55 @@
     }
     function newName(asset, id) {
       const side = sideOf(asset, tf, id), name = safe(studies.get(id).name);
+      if (!side && sidesReady()) return name;
       if (!side) return name;
       const cls = side === 'bull' ? 'ti-up' : side === 'bear' ? 'ti-down' : 'ti-side-' + side;
       return `<span class="${cls}" title="${SIDES[side] || 'Bullish and bearish flags'}">${name} ${SIDE_MARK[side]}</span>`;
     }
     function newSplit(asset, ids) {
-      if (!sideMap || sideMapBuild !== index.build_id || !ids.length) return '';
-      const n = {bull:0, bear:0, neutral:0, mixed:0};
-      for (const id of ids) { const sd = sideOf(asset, tf, id); if (sd) n[sd]++; }
+      if (!sidesReady() || !ids.length) return '';
+      const n = tally(asset, tf, ids);
       const parts = [n.bull ? `<b class="ti-up">${n.bull}↑</b>` : '', n.bear ? `<b class="ti-down">${n.bear}↓</b>` : '',
-        n.neutral ? `<span class="ti-side-neutral">${n.neutral}·</span>` : '', n.mixed ? `<span class="ti-side-mixed">${n.mixed}↕</span>` : ''].filter(Boolean);
-      return parts.length ? `<small class="ti-split" title="New flags: bullish ↑, bearish ↓, neutral ·, both ↕">${parts.join(' ')}</small>` : '';
+        n.neutral ? `<span class="ti-side-neutral">${n.neutral}○</span>` : '', n.mixed ? `<span class="ti-side-mixed">${n.mixed}↕</span>` : ''].filter(Boolean);
+      return parts.length ? `<small class="ti-split" title="New flags: bullish ↑, bearish ↓, neutral ○, both ↕">${parts.join(' ')}</small>` : '';
     }
     function ordered(rows, study) {
-      const newly = sort === 'new';
-      const title = newly ? 'Newly flagged · latest bar' : 'MA20 extension · ' + (sort === 'high' ? 'highest' : 'lowest') + ' percentile';
+      const newly = sort === 'new', windowed = newly && !study;
+      const span = newWin === 1 ? 'latest bar' : 'last ' + newWin + ' bars';
+      const title = newly ? 'Newly flagged · ' + (study ? 'latest bar' : span) : 'MA20 extension · ' + (sort === 'high' ? 'highest' : 'lowest') + ' percentile';
+      const controls = !windowed ? '' : `<div class="ti-groups" role="group" aria-label="New within">${[[1,'Last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) =>
+          `<button type="button" data-newwin="${n}" aria-pressed="${newWin === n}">${l}</button>`).join('')}</div>
+        <div class="ti-groups" role="group" aria-label="Order">${[['consensus','Consensus'],['bull','Most bullish'],['bear','Most bearish']].map(([k,l]) =>
+          `<button type="button" data-neworder="${k}" aria-pressed="${newOrder === k}">${l}</button>`).join('')}</div>
+        <p class="ti-note">${sidesReady() ? (newOrder === 'consensus' ? 'Consensus: net new signals |bull − bear| first, then the share on the leading side, then the total. 4↑0↓ ranks above 4↑2↓, then 1↑0↓, then 4↑3↓.'
+          : `Most ${newOrder === 'bull' ? 'bullish' : 'bearish'}: ${newOrder === 'bull' ? 'bull − bear' : 'bear − bull'} first, then the ${newOrder === 'bull' ? 'bullish' : 'bearish'} share, then the total.`) +
+          ' Each study counts once in the window, by its latest directional flag; neutral flags count in the total only.' : 'Loading flag directions…'}</p>`;
+      if (windowed && newWin > 1 && !sidesReady()) return block('sorted', title, controls + '<p class="ti-empty" role="status">Loading flag history…</p>');
       const selected = [];
       for (const row of rows) {
         const item = fields(row.asset,tf);
         if (!item) continue;
-        const value = !newly ? item.extension20[0] : study ? row.cell[2].length : item.new.length;
-        if (value != null && (!newly || value > 0)) selected.push({...row, item, value});
+        const ids = windowed ? newStudies(row.asset.id, tf, item) : null;
+        const value = !newly ? item.extension20[0] : study ? row.cell[2].length : ids.length;
+        const key = windowed && sidesReady() ? consensusKey(tally(row.asset.id, tf, ids)) : [value];
+        if (value != null && (!newly || value > 0)) selected.push({...row, item, value, ids, key});
       }
-      selected.sort((a,b) => (sort === 'low' ? 1 : -1) * (a.value - b.value) || compareId(a.asset.id,b.asset.id));
+      const cmp = (x,y) => { for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+      selected.sort((a,b) => (sort === 'low' ? 1 : -1) * cmp(a.key || [a.value], b.key || [b.value]) || compareId(a.asset.id,b.asset.id));
       if (!selected.length) {
         const why = !rows.length ? 'No current readings for this selection.' :
-          newly ? 'No new flags on the latest completed bar.' : 'No current readings with enough history for an extension percentile.';
-        return block('sorted', title, `<p class="ti-empty">${why}</p>`);
+          newly ? 'No new flags in the ' + (study ? 'latest bar' : span) + '.' : 'No current readings with enough history for an extension percentile.';
+        return block('sorted', title, controls + `<p class="ti-empty">${why}</p>`);
       }
       const show = expanded.has('sorted'), visible = show ? selected : selected.slice(0, 20);
       const more = selected.length > 20 ? `<button type="button" class="ti-more" data-more="sorted" aria-expanded="${show}">${show ? 'Show 20' : 'Show all ' + selected.length}</button>` : '';
       const table = study ? studyRows(visible,study,title) :
-        makeTable('ti-compare',title,['Asset','MA20 ext.','New','Net','Latest flags by study'],visible.map(({asset,vote,item}) =>
-          `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}</th><td>${prior(item.extension20,tf,'ext')}</td>
-            <td>${item.new.length}/${vote.available}${newSplit(asset.id,item.new)}</td><td>${signed(item.net)}${deltas(item,tf)}</td>
-            <td class="ti-agree">${item.new.map(id => newName(asset.id,id)).join(' · ') || DASH}</td></tr>`).join(''));
-      return block('sorted', `${title} · ${selected.length}/${rows.length}`, table + more);
+        makeTable('ti-compare',title,['Asset','MA20 ext.','New','Net','Latest flags by study'],visible.map(({asset,vote,item,ids}) => {
+          const list = ids || item.new;
+          return `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}</th><td>${prior(item.extension20,tf,'ext')}</td>
+            <td>${list.length}/${vote.available}${newSplit(asset.id,list)}</td><td>${signed(item.net)}${deltas(item,tf)}</td>
+            <td class="ti-agree">${list.map(id => newName(asset.id,id)).join(' · ') || DASH}</td></tr>`;}).join(''));
+      return block('sorted', `${title} · ${selected.length}/${rows.length}`, controls + table + more);
     }
     // Market overview (owner's ask, 15 Dec 2026, from his work Technical Scanner): every current market in one table,
     // confluence strength -100..+100 from raw study votes, bull/bear/neutral, fresh flips over 1/2/3/5 bars.
@@ -830,6 +871,14 @@
       }
       if ('retryH4' in data) { h4doc = undefined; h4err = ''; await draw(); return; }
       if ('retry' in data || 'refreshComparisons' in data) { await start(); return; }
+      if ('newwin' in data || 'neworder' in data) {
+        if ('newwin' in data) newWin = Number(data.newwin) || 1;
+        if ('neworder' in data) newOrder = data.neworder;
+        const k = 'newwin' in data ? 'newwin' : 'neworder';
+        await draw();
+        [...host.querySelectorAll('[data-' + k + ']')].find(b => b.dataset[k] === data[k])?.focus({preventScroll:true});
+        return;
+      }
       if ('ovsort' in data || 'ovside' in data || 'ovflip' in data || 'ovtf' in data) {
         if ('ovtf' in data) ovTf = data.ovtf;
         if ('ovsort' in data) { if (ovSort === data.ovsort) ovDir = -ovDir; else { ovSort = data.ovsort; ovDir = data.ovsort === 'name' ? 1 : -1; } }
