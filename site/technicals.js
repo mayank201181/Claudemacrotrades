@@ -179,6 +179,37 @@
         });
     }
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
+    // Direction of each newly flagged study (owner's ask 18 Dec 2026: how many new signals are bullish vs bearish).
+    // Sides come from the flag definitions in each study shard; loaded once per build, only for the Newly flagged list.
+    let sideMap = null, sideBuild = '';
+    async function loadSides() {
+      const build = index.build_id;
+      if (sideBuild === build) return;
+      sideBuild = build;
+      try {
+        const shards = await Promise.all(index.studies.map(st => {
+          const path = 'indicator-studies/' + encodeURIComponent(st.id) + '.json';
+          if (!cache.has(path)) cache.set(path, fetchFile(path, build));
+          return cache.get(path);
+        }));
+        if (index.build_id !== build || shards.some((sh,i) => sh.build_id !== build || sh.study !== index.studies[i].id)) { sideBuild = ''; return; }
+        const map = new Map();
+        shards.forEach((sh,i) => {
+          const st = index.studies[i];
+          for (const [id,row] of Object.entries(sh.rows || {})) for (const f of Object.keys(FRAMES)) {
+            const ids = row?.[f]?.[2];
+            if (!Array.isArray(ids) || !ids.length) continue;
+            const sides = new Set(ids.map(k => st.flags?.[k]?.side).filter(Boolean));
+            const side = sides.has('bull') && sides.has('bear') ? 'mixed' : sides.has('bull') ? 'bull' : sides.has('bear') ? 'bear' : sides.size ? 'neutral' : null;
+            if (side) map.set(id + '|' + f + '|' + st.id, side);
+          }
+        });
+        sideMap = map;
+        if (here() && !assetId && !currentStudy && sort) draw();
+      } catch (err) { sideBuild = ''; }
+    }
+    const sideOf = (asset, frame, study) => sideMap?.get(asset + '|' + frame + '|' + study) || null;
+    const SIDE_MARK = {bull:'↑', bear:'↓', neutral:'·', mixed:'↕'};
     let disposeChart;
     const expanded = new Set();
     function status(asset, frame) {
@@ -371,6 +402,20 @@
       return `<table class="${className}" aria-label="${safe(title)}"><thead><tr>${names.map(n =>
         `<th scope="col">${safe(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
     }
+    function newName(asset, id) {
+      const side = sideOf(asset, tf, id), name = safe(studies.get(id).name);
+      if (!side) return name;
+      const cls = side === 'bull' ? 'ti-up' : side === 'bear' ? 'ti-down' : 'ti-side-' + side;
+      return `<span class="${cls}" title="${SIDES[side] || 'Bullish and bearish flags'}">${name} ${SIDE_MARK[side]}</span>`;
+    }
+    function newSplit(asset, ids) {
+      if (!sideMap || !ids.length) return '';
+      const n = {bull:0, bear:0, neutral:0, mixed:0};
+      for (const id of ids) { const sd = sideOf(asset, tf, id); if (sd) n[sd]++; }
+      const parts = [n.bull ? `<b class="ti-up">${n.bull}↑</b>` : '', n.bear ? `<b class="ti-down">${n.bear}↓</b>` : '',
+        n.neutral ? `<span class="ti-side-neutral">${n.neutral}·</span>` : '', n.mixed ? `<span class="ti-side-mixed">${n.mixed}↕</span>` : ''].filter(Boolean);
+      return parts.length ? `<small class="ti-split" title="New flags: bullish ↑, bearish ↓, neutral ·, both ↕">${parts.join(' ')}</small>` : '';
+    }
     function ordered(rows, study) {
       const newly = sort === 'new';
       const title = newly ? 'Newly flagged · latest bar' : 'MA20 extension · ' + (sort === 'high' ? 'highest' : 'lowest') + ' percentile';
@@ -392,8 +437,8 @@
       const table = study ? studyRows(visible,study,title) :
         makeTable('ti-compare',title,['Asset','MA20 ext.','New','Net','Latest flags by study'],visible.map(({asset,vote,item}) =>
           `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}</th><td>${prior(item.extension20,tf,'ext')}</td>
-            <td>${item.new.length}/${vote.available}</td><td>${signed(item.net)}${deltas(item,tf)}</td>
-            <td class="ti-agree">${item.new.map(id => safe(studies.get(id).name)).join(' · ') || DASH}</td></tr>`).join(''));
+            <td>${item.new.length}/${vote.available}${newSplit(asset.id,item.new)}</td><td>${signed(item.net)}${deltas(item,tf)}</td>
+            <td class="ti-agree">${item.new.map(id => newName(asset.id,id)).join(' · ') || DASH}</td></tr>`).join(''));
       return block('sorted', `${title} · ${selected.length}/${rows.length}`, table + more);
     }
     // Market overview (owner's ask, 15 Dec 2026, from his work Technical Scanner): every current market in one table,
@@ -698,6 +743,7 @@
       host.querySelector('.ti-rail').scrollLeft = railOffset;
       if (!assetId && !currentStudy) {
         body(boards());
+        if (sort) loadSides();
         return;
       }
       const id = assetId || currentStudy, type = assetId ? 'asset' : 'study';

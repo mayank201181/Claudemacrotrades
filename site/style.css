@@ -938,3 +938,10 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .hy .hy-evtable .af-cell { padding: 0; min-width: 12rem; }
 .hy .af-detail td { padding: 0; border: 0; }
 .hy .af-panel { position: sticky; left: 0; max-width: min(46rem, calc(100vw - 3rem)); }
+
+/* Newly flagged: direction of each new study flag (owner's ask 18 Dec 2026). */
+.ti .ti-split { display:block; font-size:.78rem; margin-top:.15rem; white-space:nowrap; }
+.ti .ti-split b, .ti .ti-agree .ti-up, .ti .ti-agree .ti-down { font-weight:650; }
+.ti .ti-compare .ti-up { color:#1a7f37; } .ti .ti-compare .ti-down { color:#c62828; }
+:root[data-theme="dark"] .ti .ti-compare .ti-up { color:#4ac26b; } :root[data-theme="dark"] .ti .ti-compare .ti-down { color:#ff7b72; }
+.ti .ti-side-neutral, .ti .ti-side-mixed { color:var(--muted); }
