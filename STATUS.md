@@ -2536,7 +2536,8 @@ a compliance view). Details in `docs/history.md`.
     straddle / last week's / month's delivered range (engine `ratio`, ~0.5 fair) with percentile. Vol in desk SOURCES +
     2-row tab seat; no forward-return mapping (direction-neutral). First live run 13:42 SGT: 5 rows; top row USDJPY 1Y IV
     4.9% beside 6M 10.0% (DTCC print artefact) -> term-structure outlier guard added (vega row skipped outside 0.6-1.67x
-    the adjacent tenors' median). OPEN: vol rows are few (DTCC/Cboe print coverage); watch the desk list after 06:40 SGT.
+    the adjacent tenors' median, #731). Desk dedup keyed Vol rows on the instrument, so all three lost to spot rows
+    and their tab seat; Vol now has its own key (VOL:USDCHF), seats at 19-20 (this PR). OPEN: vol rows are few (DTCC/Cboe print coverage); watch the desk list after 06:40 SGT.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
