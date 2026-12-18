@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 import pandas as pd
 
-from .sources import ROOT, register, download, parse, Refused
+from .sources import ROOT, register, download, parse, Refused, Unavailable
 from . import diagnostics as diag
 import requests
 
@@ -63,8 +63,8 @@ def history(get=download, *, previous=None):
         for row in rows:
             try:
                 raw = get(row['url'])
-            except (PermissionError, requests.RequestException) as exc:
-                code = (exc.code if isinstance(exc, Refused) else
+            except (PermissionError, Unavailable, requests.RequestException) as exc:
+                code = (exc.code if isinstance(exc, (Refused, Unavailable)) else
                         'source_policy' if isinstance(exc, PermissionError) else 'source_transport')
                 if name == 'ssga':
                     raise diag.Fault(code) from None
