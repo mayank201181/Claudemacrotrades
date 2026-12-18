@@ -2,7 +2,7 @@
 // Run: npx -y tsx --test supabase/functions/_shared/parse.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTradeBook, sanitize } from './parse.ts';
+import { parseDigest, parseTradeBook, sanitize } from './parse.ts';
 import { type ConvexCard, cardFromMeta } from './convexity.ts';
 import { twinCard } from './twin.ts';
 
@@ -152,4 +152,13 @@ SECTION LOG
   const strip = (t: object) => JSON.stringify({ ...t, meta: { ...(t as { meta: object }).meta, size: undefined } });
   assert.equal(strip(sized('0.5')), strip(none));
   assert.equal(sized('0.5').meta.risk, '2.50'); assert.equal(sized('0.5').asset_class, 'equities'); assert.equal(sized('0.5').stop, 97.5);
+});
+
+test('R97 split edition: only part 1 is the digest (18 Dec 2026, part 2 replaced the complete edition)', () => {
+  const html = '<h2>THEMES</h2><h3>1 · A theme</h3><p>Lean: long.</p>';
+  const p1 = parseDigest({ id: 'a', subject: 'MACRO TAKEAWAYS [Fable 5.2] — Fri 18 Dec 2026 | x', date: '2026-12-18T00:04:01Z', htmlBody: html });
+  const p2 = parseDigest({ id: 'b', subject: 'MACRO TAKEAWAYS [Fable 5.2] — Fri 18 Dec 2026 · part 2 of 2 (AI INSIGHTS to FOOTER)', date: '2026-12-18T00:04:02Z', htmlBody: html });
+  const p1b = parseDigest({ id: 'c', subject: 'MACRO TAKEAWAYS [Fable 5.2] — Fri 18 Dec 2026 · part 1 of 2', date: '2026-12-18T00:04:01Z', htmlBody: html });
+  assert.ok(p1 && p1b, 'part 1 must parse');
+  assert.equal(p2, null);
 });
