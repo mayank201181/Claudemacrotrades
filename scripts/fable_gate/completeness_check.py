@@ -54,6 +54,7 @@ COMMON_FOOTER = [
     "Papers radar:",
     "Angle sweep:",           # R94 (in force 17 Dec 2026)
     "Alt data:",              # R93 (in force 16 Dec 2026; Opus left it out on 17 Dec)
+    "C09 odds:",              # R98 (in force 18 Dec 2026; Opus left it out on 18 Dec)
     "Exa:",
     "Bloomberg:",
     "Desk pack:",
