@@ -1,5 +1,5 @@
 {
-  "git": {"deploymentEnabled": {"astra/c11-*": false}},
+  "git": {"deploymentEnabled": false},
   "functions": {
     "api/history/*.mjs": {"regions": ["sin1"]},
     "api/countries/*.mjs": {"regions": ["sin1"]},
