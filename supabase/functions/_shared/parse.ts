@@ -214,6 +214,11 @@ export function parseDigest(msg: { id: string; subject: string; date: string; ht
   const model = modelFromText(msg.subject);
   const d = digestDate(msg.subject);
   if (!model || !d || !/^MACRO TAKEAWAYS/i.test(msg.subject)) return null;
+  // R97 (17 Dec 2026): an oversize edition goes out as "part 1 of 2" (with the complete edition attached, which the
+  // feeder ingests) and "part 2 of 2" (a tail only). Part 2 is sent a second later, so it used to replace the complete
+  // edition and leave Themes with a stub (18 Dec). Only part 1 is the digest.
+  const part = msg.subject.match(/\bpart\s+(\d+)\s+of\s+\d+/i);
+  if (part && Number(part[1]) > 1) return null;
   const body = html.replace(/^[\s\S]*?<body[^>]*>/i, '').replace(/<\/body>[\s\S]*$/i, '')
     .replace(/(?<!<\/h2>\s*)<p\b[^>]*>(?=\s*(?:<[^>]+>\s*)*TAPE\s*@)/gi, '<h2>TAPE</h2>$&');
   const h2s = splitBy(body, 'h2').flatMap((p, i) => {

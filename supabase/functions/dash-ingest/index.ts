@@ -126,7 +126,8 @@ async function writeThread(sql: Db, data: Json): Promise<string[]> {
       on conflict (model, d) do update set subject = excluded.subject, gmail_id = excluded.gmail_id, sent_at = excluded.sent_at,
         built = excluded.built, header = excluded.header, sixty = excluded.sixty, themes = excluded.themes,
         sections = excluded.sections, trade_block = excluded.trade_block, parsed_at = now()
-      where excluded.sent_at >= dash.digests.sent_at or dash.digests.gmail_id = excluded.gmail_id`;
+      where excluded.sent_at >= dash.digests.sent_at or dash.digests.gmail_id = excluded.gmail_id
+        or dash.digests.subject ~* '\\mpart\\s+([2-9]|[1-9][0-9])\\s+of\\s+[0-9]+'`;
     // A later copy of the same day's digest (a re-run) wins; an older one never overwrites it, neither its
     // parent row nor the tested lines and odds taken from it (EDGE-008).
     const [cur] = await sql`select gmail_id from dash.digests where model = ${dg.model} and d = ${dg.d}`;
