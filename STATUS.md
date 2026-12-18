@@ -1725,6 +1725,11 @@ a compliance view). Details in `docs/history.md`.
     Carbon Gemini task prompt: "FACTS BLOCK FIRST" paragraph at the top (pack outranks brief_state_current; mismatches
     to ADMIN FLAGS; footer "Facts block:"), read back. Neon and Pipeline unchanged. CHECKS 08:15 SGT Mon 14 to Fri 18
     Dec, log project files carbon_facts_check/log.tsv; report Fri 18 Dec with keep/revert.
+    18 Dec RESULT (project files carbon_facts_check/report_18dec2026.md + log.tsv): KEEP. 0 curve, policy-rate or
+    pre-release errors in 5 Carbon editions (baseline 22 Nov-12 Dec had misses on 8 mornings); controls Neon (2Y/2s10s
+    wrong 15-16 Dec) and Pipeline Neon (real yield 1-4bp off) kept erring. Caveats: CLOSES FILE (15 Dec) and INPUT
+    BUNDLE (16 Dec) prompt changes overlap, so only K items are credited; footer missing 16 and 18 Dec. Pack gap: ECB
+    17 Dec hike (effective 23 Dec) not flagged in K2 on 18 Dec; fix PR #706 (meeting on the reading day flags).
 
 58. **Astra round 14, restart prep (12 Dec; owner's "do all the above", thread "Run Astra round on restart prep").**
     Pasted ~20:50 SGT into GPT-6.3 Astra Ultra (prompts in project files `astra_tasks/`): A59 the 73 A57 high/medium
