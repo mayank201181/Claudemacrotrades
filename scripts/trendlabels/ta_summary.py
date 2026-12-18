@@ -17,6 +17,8 @@ from .breadth import build_breadth
 from .ratio_rows import SPECS
 from .divergence import build_divergence
 from .changes import build_changes, changes_text
+from .trend_grid import grid_fields
+from . import trend_stats
 
 LIMIT = 12_000
 STUDIES = {s["id"] for s in CATALOG}
@@ -94,6 +96,31 @@ def sentence(row):
     return ", ".join(parts) + "." if parts else "Insufficient completed history."
 
 
+def grid_row(panel, symbol, cls, f, hist, label, spread):
+    """Trend grid columns (owner's layout, 18 Dec 2026). Descriptive extra: never blocks the release."""
+    if not hist or symbol == "VIX":
+        return None
+    try:
+        native = symbol in panel.native
+        closes = [b[1] for b in panel.native[symbol]] if native else list(f.close)
+        if hist[-1]["level"] != closes[-1]:
+            raise ValueError("grid closes do not end on the state bar")
+        # Native TL1 yields are in % points (x100 to bp); Technicals yields and yield spreads are already bp.
+        bp_scale = 100 if native else 1 if (cls == "rates" or spread) else None
+        out = grid_fields(hist, closes, band=tl.BAND[m.spec(symbol, cls)["cls"]], bp_scale=bp_scale)
+        kind = "rates" if native else "bp" if bp_scale else cls
+        prev = hist[-2] if len(hist) > 1 else None
+        st = (label or {}).get("stats") or trend_stats.stats(hist, kind, tl.changes(prev, hist[-1]))
+        if st:
+            out["score"] = st.get("attention")
+            if st.get("kind") == "counter":
+                out["revert"] = dict(n=st["episodes"], realigned=st["realigned"],
+                                     pct=round(100 * st["realigned"] / st["episodes"]) if st["episodes"] else None)
+        return out
+    except Exception as e:  # noqa: BLE001
+        return dict(error=type(e).__name__)
+
+
 def row_for(panel, symbol, label):
     cls = panel.classes[symbol]
     ratio = SPECS[symbol] if cls == "ratio" else None
@@ -164,6 +191,7 @@ def row_for(panel, symbol, label):
                 ext["atr"] = None
         row["agreement"] = m.agreement(symbol, cls, f, hist[-1]["short"] if hist else None,
                                        calendar=ratio.calendar if ratio else None)
+        row["grid"] = grid_row(panel, symbol, cls, f, hist, label, spread)
     row["line"] = sentence(row)
     return row
 
