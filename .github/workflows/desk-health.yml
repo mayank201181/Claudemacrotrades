@@ -49,6 +49,24 @@ jobs:
           mkdir -p out
           curl -sf "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/health-data/health.json" -o prev.json || rm -f prev.json
           python -m scripts.desk_health --out out/health.json --previous prev.json --repair
+      # 18 Dec 2026: the clock's own schedule did not fire after it merged, so any Desk health run (these do land,
+      # via the data jobs' workflow_run) restarts the clock chain when no clock run is queued or running.
+      - name: Keep the Desk health clock running
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          live=0
+          for s in queued in_progress waiting pending; do
+            n=$(gh api "repos/$REPO/actions/workflows/desk-health-clock.yml/runs?status=$s&per_page=1" --jq .total_count) || n=1
+            live=$((live + n))
+          done
+          if [ "$live" -eq 0 ]; then
+            gh api -X POST "repos/$REPO/actions/workflows/desk-health-clock.yml/dispatches" -f ref=main \
+              && echo "clock restarted" || echo "::warning::could not start the clock"
+          else
+            echo "clock running ($live)"
+          fi
       - name: Publish to health-data
         env:
           PUBLISH_TOKEN: ${{ github.token }}
