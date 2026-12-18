@@ -2070,6 +2070,10 @@ a compliance view). Details in `docs/history.md`.
     direction barely separates post-decision FX (+1 falls 50.1% after up weeks vs 50.7%, n=1,816, 7 banks 2000-26);
     realised vol above its 1y median ranked first; run-up features add 0.22% Brier in-sample. My quick BoE 10/11 vs 5/9
     replicates only as 9/10 vs 6/11; the BoE fade turns on pricing vs delivery. C10 acked "Seen" (no re-run).
+    D04 18 Dec (prompt PR #705, output draft PR #708, 8 topics incl. pre-event splits as standard): BoJ hikes USDJPY up
+    to +1 in 7/9; hawkish-priced holds FX fell D0 13/16 but D0 to +5 only 6/16; KRW streak-end 5/6 lower to +5; Malaysia
+    CPI bridge 1.9% vs 2.0%. Bundle codex/daily/latest.json = D04. C03 upcoming refresh got 7 events (calendar mirrors
+    unavailable). C10 odds_now refresh launched 08:06 SGT for the correlations thread.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
