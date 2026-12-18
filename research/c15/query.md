@@ -49,3 +49,8 @@ chronological halves, equal-date medians and interpretation.
 The reader joins `keys.csv.gz`, `arms.csv.gz` or all `arms-*.csv.xz` shards,
 `base.csv.gz` and `null.csv.gz` in `grid/<part>/`. `review.csv.gz` omits
 thin two-session samples and is unnecessary for extraction.
+
+The read uses full precision. CSV statistics use ten significant digits.
+An apparent tie can hide a small strict crossing. For example, series 11288,
+cut 66, `e3+`, clears the 2d upper quartile by about 10⁻¹¹σ before rounding.
+Its three-horizon result is mixed and chance level.
