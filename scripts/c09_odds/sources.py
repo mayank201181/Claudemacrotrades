@@ -45,8 +45,12 @@ def download(url, deadline):
     remaining = deadline - time.monotonic()
     if remaining <= 0:
         raise TimeoutError("Download budget exhausted")
-    request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; C09 daily refresh)"})
-    with build_opener(NoRedirect).open(request, timeout=min(15, remaining)) as response:
+    # FRED/ALFRED stall browser-like agents from cloud runners (both timed out in the first job run on 18 Dec 2026)
+    # and answer a plain library agent, as drivers_live/build.py already does; FRED CSVs can take 10+ s.
+    fred = parts.netloc.endswith("stlouisfed.org")
+    agent = "python-requests/2.32.3" if fred else "Mozilla/5.0 (compatible; C09 daily refresh)"
+    request = Request(url, headers={"User-Agent": agent})
+    with build_opener(NoRedirect).open(request, timeout=min(40 if fred else 15, remaining)) as response:
         return response.read()
 
 
