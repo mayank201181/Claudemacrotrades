@@ -51,7 +51,15 @@ function syncMacroDesk() {
     if (!best) return;
     const stamp = best.getId() + '|' + best.getLastUpdated().getTime();
     if (props.getProperty('book_' + model) === stamp) return;
-    const text = DocumentApp.openById(best.getId()).getBody().getText();
+    // A run may write the book as a plain-text file instead of a Google Doc (Opus, 18 Dec 2026). DocumentApp throws on
+    // that, which stopped every later step (no digest reached the dashboard for two hours), so read non-Docs as text and
+    // never let one book stop the run.
+    let text;
+    try {
+      text = best.getMimeType() === MimeType.GOOGLE_DOCS
+        ? DocumentApp.openById(best.getId()).getBody().getText()
+        : best.getBlob().getDataAsString('UTF-8');
+    } catch (e) { console.log('book ' + model + ' unreadable: ' + e); return; }
     const res = post_(ENDPOINT, { kind: 'trade_book', fileId: best.getId(), data: { fileContent: text } });
     console.log('book ' + model + ' → ' + res.code + ' ' + res.text.slice(0, 200));
     if (res.code === 200) { props.setProperty('book_' + model, stamp); changed = true; }
