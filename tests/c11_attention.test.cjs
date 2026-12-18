@@ -512,3 +512,125 @@ test('Technicals combines two independently stamped feeds and jumps to the right
   assert.match(query('.ti-warning').textContent,/4-hour overview unavailable/);
   assert.equal(hits.filter(x=>x.endsWith('attention.json')).length,2);
 });
+
+// C16 synthetic edition. The clock is the morning after the last complete NY session.
+function volFixture(t) {
+  const ref=String(20261218), midnight=Date.UTC(+ref.slice(0,4),+ref.slice(4,6)-1,+ref.slice(6));
+  const when=n=>new Date(midnight+n*24*hour).toISOString();
+  const as_of=when(-1).slice(0,10), common={as_of,build_id:'abcd'}, files={};
+  const universe=Array.from({length:50},(_,i)=>({
+    symbol:'SAMPLE'+i, name:'Sample '+i, unit:i===0?'bp':'%', asset_class:'fx',
+    groups:i%3===0?['usd','asia']:i%3===1?['cross','eur']:['usd','g10']
+  }));
+  const make=(i,lookback='full')=>{
+    const {symbol,unit}=universe[i], gamma=i%2===0, tenor=i%4===0?5:21;
+    const kind=gamma?'Gamma':'Vega', metric=gamma?'ratio':'iv', stale=i===49;
+    const obs_date=stale?when(-2).slice(0,10):as_of;
+    const x={instrument:symbol, unit, kind, metric, tenor, lookback, n:210, first:when(-320).slice(0,10),
+      value:gamma?.25:12, iv_date:obs_date, iv_status:stale?'carried':'current', stale_after:when(1),
+      ...(gamma?{range:24,straddle:6,range_start:when(-8).slice(0,10)}:{})};
+    return row('vol',symbol+':'+tenor+':'+metric,x,{label:symbol+' '+(tenor===5?'1W':'1M')+' '+kind,
+      obs_date, score:100-i, age:stale?1:0, stale, signal:'EXTREME LOW', link:'?view=vol&sub=attention',
+      reason:(gamma?'0.25× last range · ~0.5 fair':'IV p1.2 vs 210 · -2.3 sd in 1w')+(stale?' · carried IV':'')});
+  };
+  const rows=universe.map((_,i)=>make(i));
+  const lookbacks=Object.fromEntries(['10Y','5Y','2Y','1Y'].map((k,i)=>[k,{as_of,count:1,rows:[make(i,k)]}]));
+  const doc=report(rows,{v:1,...common,built_at:when(0),count:70,lookbacks});
+  files['vol.json']={...common,universe,brief:{}};
+  files['attention.json']=doc;
+  files['snap/21.json']={...common,rows:[],histories:['full'],fields:['iv']};
+  files['assets/SAMPLE0.json']={...common, symbol:'SAMPLE0',unit:'bp',date:as_of,
+    tenors:{5:{current:{end:as_of,iv_date:as_of,ratio:.25},percentiles:{ratio:{'10Y':{p:1.2,n:210}}}}}};
+  files['desk_attention.json']=report([rows[0]],{as_of:when(0).slice(0,10),built_at:when(0)});
+  const ctx=setup(t,files);
+  ctx.advance(midnight-zero);
+  const change=async(k,v)=>{
+    const field=ctx.query('.at-attention select[data-field='+k+']');
+    field.value=v;
+    field.dispatchEvent(new ctx.w.Event('change',{bubbles:true}));
+    await settle();
+  };
+  return {...ctx,files,doc,change};
+}
+
+test('Vol lazily filters within independently ranked top 50s, ages IV and reveals completed Gamma',async t=>{
+  const {render,query,all,hits,change,advance,store}=volFixture(t);
+  const visible=()=>all('.at-row:not([hidden])');
+  store.set('vol.filters.v1',JSON.stringify({mark:'provisional'}));
+  await render('vol');
+  assert.deepEqual(hits,['vol.json','snap/21.json']);
+  query('[data-sub=attention]').click();
+  await settle();
+  assert.equal(visible().length,20);
+  assert.match(query('.at-info').textContent,/70 flagged/);
+  assert.equal(query('.at-attention .af-switch'),null);
+  assert.match(query('.at-row').textContent,/6.0 bp ATM ÷ 24.0 bp delivered/);
+  query('.at-more').click();
+  assert.equal(visible().length,50);
+  assert.match(visible().at(-1).textContent,/carried IV.*stale by 1 trading day/);
+  await change('kind','Gamma');
+  assert.equal(visible().length,25);
+  await change('tenor','5');
+  assert.equal(visible().length,13);
+  const chip=async k=>{query('.at-attention [data-chip='+k+']').click();await settle();};
+  await chip('usd');await chip('asia');
+  assert.equal(visible().length,5);
+  await change('kind','Vega');
+  assert.match(query('.at-info').textContent,/No matching alerts/);
+  await chip('all');await change('tenor','all');await change('kind','all');
+  await change('look','1Y');
+  assert.equal(visible().length,1);
+  assert.match(visible()[0].textContent,/SAMPLE3 1M Vega/);
+  await change('look','10Y');
+  visible()[0].click();
+  await settle();
+  assert.ok(query('.at-attention').hidden);
+  assert.equal(query('.at-main [data-field=mark]').value,'completed');
+  assert.equal(query('.at-main [data-field=look]').value,'10Y');
+  assert.equal(query('.at-main [data-field=tenor]').value,'5');
+  assert.equal(query('.at-target').dataset.metric,'ratio');
+  assert.match(query('.at-target').textContent,/0.25×/);
+  query('[data-sub=attention]').click();
+  await settle();
+  advance(24*hour);
+  assert.ok(query('.at-row.at-stale'));
+  assert.equal(hits.filter(f=>f==='attention.json').length,1);
+});
+
+test('Vol rejects wrong editions and unsourced readings without breaking the main view',async t=>{
+  const {files,doc,render,query,w}=volFixture(t);
+  w.history.replaceState({},'', '?view=vol&sub=attention');
+  for(const bad of [undefined,{...doc,build_id:'other'},{...doc,as_of:date(-4)},
+    {...doc,rows:doc.rows.map(r=>({...r,x:{...r.x,metric:'ratio_now'}}))}]){
+    files['attention.json']=bad;
+    await render('vol');
+    assert.match(query('.at-attention').textContent,/unavailable/i);
+    assert.equal(query('.at-row'),null);
+    assert.ok(query('.at-main .vd-nav'));
+  }
+  query('[data-sub=main]').click();
+  assert.equal(query('.at-main .vd-nav').closest('[hidden]'),null);
+});
+
+test('desk opens only the available Vol tab in Attention and ignores untrusted sub-links',async t=>{
+  const {w,desk,render,query,files}=volFixture(t);
+  w.document.body.insertAdjacentHTML('afterbegin','<nav id="mainTabs"><button data-tab="vol" hidden>Vol</button></nav>');
+  const button=w.document.querySelector('#mainTabs button');
+  let opened=0;
+  button.onclick=()=>{opened++;};
+  const doc=files['desk_attention.json'];
+  doc.rows.push({...doc.rows[0],link:'?view=vol&sub=attention&k=bad'});
+  doc.count++;
+  await desk();
+  assert.match(query('.att-table tbody').textContent,/Vol/);
+  query('.att-table tbody tr').click();
+  assert.equal(opened,0);
+  button.hidden=false;
+  query('.att-table tbody tr:nth-child(3)').click();
+  assert.equal(opened,0);
+  query('.att-table tbody tr').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+  assert.equal(opened,1);
+  await render('vol');
+  assert.equal(query('.at-tabs [aria-pressed=true]').dataset.sub,'attention');
+  assert.equal(query('.at-row').closest('[hidden]'),null);
+});

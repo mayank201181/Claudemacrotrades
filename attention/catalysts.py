@@ -43,6 +43,8 @@ def _proxy(row):
 def _legs(row):
     """Return the relevant (market, extreme direction) tuples in C13 quote order."""
     tab, x = row["tab"], row["x"]
+    if tab == "vol":
+        return []  # A high IV or straddle/range reading has no signed spot leg.
     if tab == "hybrid":
         return [(market(x[k]), x[k + "dir"]) for k in ("a", "b")
                 if isinstance(x.get(k), str) and x.get(k + "dir") in (-1, 1)]
@@ -108,7 +110,7 @@ def _candidates(desk_rows, peers, changes):
     cot = {_identity(r): r for r in changes}
     rows = {_identity(r): r for r in desk_rows}
     for peer in peers:
-        if _change(peer, cot):
+        if peer["tab"] != "vol" and _change(peer, cot):
             rows.setdefault(_identity(peer), peer)
     for key, change in cot.items():
         winner = rows.get(key)
@@ -204,7 +206,7 @@ def tag(rows, calendar, seasonality, trend, peer_rows=(), *, now, drivers=None, 
             chips.append(dict(kind=kind, what=what, when=when, lead=lead, hist=stats.get(kind)))
 
         # Preserve the calendar's intraday ordering on a shared Singapore date.
-        events = sorted(events_for(row, calendar, now), key=lambda e: e["when"])
+        events = [] if row["tab"] == "vol" else sorted(events_for(row, calendar, now), key=lambda e: e["when"])
         for event in events:
             add(**event)
         legs = _legs(row)

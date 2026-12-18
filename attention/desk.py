@@ -28,11 +28,11 @@ from .score import TOP, big_change, report, session_age, write_report
 SGT = ZoneInfo("Asia/Singapore")
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades"
 FEEDS = ("scanner", "moves")
-FLOOR_TABS, FLOOR = ("cftc", "trend", "technicals", "countries", "analogs", "hybrid"), 2
+FLOOR_TABS, FLOOR = ("cftc", "trend", "technicals", "countries", "analogs", "hybrid", "vol"), 2
 H4 = "technicals-h4"
-SOURCES = ("cftc", "trend", "technicals", H4, "countries", "analogs", "hybrid", *FEEDS)
+SOURCES = ("cftc", "trend", "technicals", H4, "countries", "analogs", "hybrid", "vol", *FEEDS)
 NAMES = dict(cftc="CFTC", trend="Trend", technicals="Technicals", countries="Countries",
-             analogs="Analogs", hybrid="Hybrid", scanner="Scanner", moves="Moves")
+             analogs="Analogs", hybrid="Hybrid", vol="Vol", scanner="Scanner", moves="Moves")
 # Fold equivalent desk keys only. Do not equate a fund with its index,
 # a curve with its long leg, or two different statistics from one country.
 ALIASES = {
@@ -47,6 +47,7 @@ ALIASES = {
 FIELDS = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason".split()
 EXTRAS = "instrument n z_plain depth rarity magnitude significance frame study metric group bar_end_utc stale_after original_signal pctl_metric".split()
 EXTRAS += "indicator country block flip direction event lead_pctl a b adir bdir tenor".split()
+VOL_FIELDS = "kind unit value iv_date iv_status lookback first straddle range range_start".split()
 MAX_BYTES = 2_000_000
 DIGEST = 20          # rows printed for the Takeaways (desk_attention.txt); the JSON keeps TOP
 BUDGET = 5000        # characters for those rows
@@ -117,6 +118,8 @@ def _row(r, source, day, built, now):
     tab = "technicals" if source == H4 else source
     item = {k: r[k] for k in FIELDS}
     extra = {k: r["x"][k] for k in EXTRAS if k in r["x"]}
+    if tab == "vol":
+        extra.update({k: r["x"][k] for k in VOL_FIELDS if k in r["x"]})
     if tab == "trend" and extra.get("metric") == "tm1" and r.get("signal") == "FLIP" and "tm1" in r["x"]:
         extra["direction"] = direction(r)
     obs = _date(item["obs_date"])
@@ -139,7 +142,10 @@ def _row(r, source, day, built, now):
             raise ValueError("Bar not complete")
         if _time(extra["stale_after"]) <= now:
             return None
-    elif tab in ("trend", "technicals", "countries", "analogs"):
+    elif tab in ("trend", "technicals", "countries", "analogs", "vol"):
+        if tab == "vol" and (extra["iv_status"] != "current" or r["age"] or day > last_close(built)
+                             or _date(extra["iv_date"]) > day or extra["lookback"] != "full"):
+            return None
         if source == "technicals" and extra["frame"] not in ("D", "W"):
             raise ValueError("Wrong technical frame")
         if _time(extra["stale_after"]) <= now:
@@ -149,6 +155,8 @@ def _row(r, source, day, built, now):
     if tab in ("cftc", "countries") or extra.get("study") == "CFTC":
         item["age"] += session_age(day, now.date())
     item["link"] = f"?view={tab}" if tab in ("cftc", "technicals", "countries", "analogs", "hybrid") else None
+    if tab == "vol":
+        item["link"] = "?view=vol&sub=attention"
     item["x"] = extra
     return item
 

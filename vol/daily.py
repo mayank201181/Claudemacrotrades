@@ -38,6 +38,19 @@ def generation(directory, index, brief):
     engine.dump(directory/'site/vercel.json',{'git':{'deploymentEnabled':False}})
 
 
+def optional_attention(stage, samples, previous):
+    """Omit the entire sidecar on failure. Never reuse yesterday's as today's."""
+    path = stage / 'attention.json'
+    try:
+        from .attention import build
+        from .audit import attention_report
+        engine.dump(path, build(stage, samples, previous))
+        attention_report(path, load_json(stage / 'vol.json'))
+    except Exception as exc:
+        path.unlink(missing_ok=True)
+        print(f"::warning::Vol attention omitted ({type(exc).__name__})", flush=True)
+
+
 def rebuild_hybrid_if_needed(directory, as_of, budget):
     from hybrid.collect import collect
     from .sources import ny_generation_ready
@@ -99,15 +112,19 @@ def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='vol-build-',dir=out.parent) as temp:
         stage=Path(temp)/'publication'
-        result=engine.build(private,metadata,ivs,as_of,stage,workers=workers,previous=previous,known_on=known_on)
+        samples={}
+        result=engine.build(private,metadata,ivs,as_of,stage,workers=workers,previous=previous,known_on=known_on,
+                            attention_samples=samples)
         stamp('statistics_ready_s')
-        samples=PrintMix(private,fx,as_of,known_on,routes)
-        universe,coverage,brief=publish.brief_and_coverage(stage,metadata,result,as_of,previous=previous,samples=samples)
+        mix=PrintMix(private,fx,as_of,known_on,routes)
+        universe,coverage,brief=publish.brief_and_coverage(stage,metadata,result,as_of,previous=previous,samples=mix)
         if not coverage['with_outcome']:raise ValueError('No completed window was available for publication')
         extra=write_views(stage,metadata,result)
         idx=dict(schema=1,as_of=as_of,fx_history="ny17-v1",universe=universe,coverage=coverage,cboe=publish.public_cboe(cb_rows),
                  dtcc=cvr,brief=brief,**extra)
         generation(stage,idx,brief)
+        optional_attention(stage,samples,previous)
+        stamp('attention_ready_s')
         checked=audit(stage)
         if audit_path: engine.dump(audit_path,checked)
         stamp('audited_s')

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import base64
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 import gzip
 import io
 import json
@@ -391,6 +391,54 @@ def expected_paths(symbols):
     return paths
 
 
+def attention_report(path, index):
+    """Bound all five rankings and reject any raw data or unrecognized nested value."""
+    from attention.score import TOP
+    from .attention import KIND, LINK
+    doc = read_json(path, ANCHOR_LIMIT)
+    symbols = {m['symbol'] for m in index['universe']}
+    envelope = 'as_of count rows'.split()
+    header = envelope + 'v build_id built_at lookbacks'.split()
+    fields(doc, header, header, ('rows', 'lookbacks'))
+    require(doc['v'] == 1 and doc['build_id'] == index['build_id']
+            and datetime.fromisoformat(doc['built_at']).tzinfo, 'wrong Vol attention generation')
+    exact_keys(doc['lookbacks'], views.HIST[1:])
+    row_keys = ('tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason link x').split()
+    stats = ('instrument tenor metric kind unit value iv_date iv_status stale_after lookback first '
+             'n z_plain depth rarity magnitude significance').split()
+    for look, part in {'full': doc, **doc['lookbacks']}.items():
+        if look != 'full':
+            fields(part, envelope, envelope, ('rows',))
+        rows = bounded_list(part['rows'], TOP)
+        require(part['as_of'] == index['as_of'] and type(part['count']) is int and
+                len(rows) == min(part['count'], TOP), 'inconsistent Vol attention ranking')
+        seen = set()
+        for row in rows:
+            record(row, row_keys, row_keys, ('x',))
+            x = row['x']
+            keys = stats + (['straddle','range','range_start'] if x.get('metric') == 'ratio' else [])
+            record(x, keys, keys)
+            require(row['tab'] == 'vol' and row['link'] == LINK and row['id'] not in seen and
+                    row['signal'] in ('EXTREME HIGH','EXTREME LOW','SURGE','DROP','FLIP','NEW') and
+                    x['instrument'] in symbols and x['tenor'] in TENORS and x['lookback'] == look and
+                    x['unit'] in ('%', 'bp') and x['kind'] == KIND[x['metric']], 'invalid Vol alert')
+            seen.add(row['id'])
+            require(x['first'] < row['obs_date'] <= part['as_of'] and x['iv_date'] <= part['as_of']
+                    and datetime.fromisoformat(x['stale_after']).tzinfo and
+                    x['iv_status'] in ('current', 'stale', 'carried') and
+                    (row['stale'] or x['iv_status'] == 'current' and row['age'] == 0), 'invalid alert dates')
+            require(all(numeric(v) and 0 <= v <= 100 for v in (row['pctl'], row['score']))
+                    and numeric(x['value']) and x['value'] > 0 and x['n'] >= 20, 'invalid alert statistic')
+            number(row['age'], 0, integer=True)
+            if x['metric'] == 'ratio':
+                valid_date(x['range_start'])
+                require(x['tenor'] in (5, 21) and x['range_start'] < row['obs_date']
+                        and x['straddle'] > 0 and x['range'] > 0, 'invalid delivered range')
+            else:
+                require(x['iv_date'] == row['obs_date'], 'wrong IV observation')
+    return doc
+
+
 def audit(out,sample=False):
     root=Path(out)
     require(root.is_dir() and not root.is_symlink(),'invalid publication root')
@@ -405,6 +453,9 @@ def audit(out,sample=False):
     require(public['build_id']==generation and {k:v for k,v in public.items() if k!='build_id'}==index['brief'],'inconsistent brief')
     names={p.relative_to(root).as_posix() for p in root.rglob('*.json')}
     expected=expected_paths(syms)
+    if 'attention.json' in names:
+        attention_report(root/'attention.json',index)
+        expected.add('attention.json')
     if 'freshness.json' in names:
         from scripts.freshness import validate_report
         validate_report(read_json(root/'freshness.json', INDEX_LIMIT), 'vol')
@@ -412,7 +463,7 @@ def audit(out,sample=False):
     require(names<=expected and (sample or names==expected),'missing or unexpected public files')
     nrows=0; month_rows=0;largest=0
     totals=Counter();audited_assets=set()
-    for rel in sorted(names-{'vol.json','brief.json','freshness.json'}):
+    for rel in sorted(names-{'vol.json','brief.json','freshness.json','attention.json'}):
         file=root/rel;largest=max(largest,file.stat().st_size)
         doc=read_json(file,ANCHOR_LIMIT)
         if rel=='site/vercel.json':
