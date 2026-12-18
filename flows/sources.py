@@ -48,6 +48,10 @@ class Refused(PermissionError):
         super().__init__(self.code)
 
 
+class Unavailable(diag.Fault):
+    """A server-side error (5xx) from an issuer, e.g. planned maintenance."""
+
+
 def download(url):
     host = urlsplit(url).netloc
     rule = robots(host)
@@ -58,6 +62,8 @@ def download(url):
     diag.record(host, 'files', r.status_code)
     if r.status_code in (401, 403, 429, 451):
         raise Refused(r.status_code)
+    if 500 <= r.status_code < 600:
+        raise Unavailable(f'source_http_{r.status_code}')
     if r.status_code != 200:
         raise diag.Fault(f'source_http_{r.status_code}')
     return r.content

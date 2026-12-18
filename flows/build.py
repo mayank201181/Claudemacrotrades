@@ -209,8 +209,11 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
         mu = cov['mufg']
         # MUFG joining for the first time revises Japan history once (coverage gained).
         joined = old_mu['registered'] and old_mu['failed'] == old_mu['registered'] and mu['failed'] == 0
+        # A publisher newly unavailable leaves with all its classes and is named
+        # in excluded_issuers and the scope line. Any other class loss fails.
+        dropped = set(excluded) - set(previous.get('excluded_issuers', []))
         if (old_mu['registered'] - old_mu['failed'] > mu['registered'] - mu['failed']
-                or previous['coverage']['classes'] > cov['classes']):
+                or (previous['coverage']['classes'] > cov['classes'] and not dropped)):
             raise diag.Fault('coverage_lost')
         for name in ([] if joined else ['daily','weekly']):
             rows = {r['date']: r for r in doc[name]}
