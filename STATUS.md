@@ -2548,6 +2548,11 @@ a compliance view). Details in `docs/history.md`.
     study's flag definition (`flags[id].side`) for the latest-bar flag ids in the study shards, loaded once per build only
     when a Sort list shows; directions read only for their own build (Codex P1 fixed). 18 Dec snapshot: 239 bull, 282
     bear, 76 neutral new flags. PR #736, Codex clear, merged 655d6fa. 0 Mac visits. DONE.
+110. **Technicals Newly flagged: Last bar/2/3/5 window + consensus order (18 Dec 2026 SGT; owner's ask, same thread).**
+    A study counts once per window by its latest directional flag (shard flag ages, 0 = latest bar). Order chips:
+    Consensus = |bull - bear|, then leading-side share, then total (4↑0↓ > 4↑2↓ > 1↑0↓ > 4↑3↓); Most bullish / Most
+    bearish = signed net, same tie-breaks. Neutral marker now ○. Asked him whether 7↑2↓ should beat 5↑0↓ (currently
+    the cleaner one wins the tie). PR #738, Codex clear, merged 9fc1b97. 0 Mac visits. DONE.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
