@@ -2543,6 +2543,11 @@ a compliance view). Details in `docs/history.md`.
     640px; Market and Strength pinned, sticky two-line headers, every header sorts, Drop one family in its own last
     column, daily/weekly rows hide the bar date (4-hour keeps its UTC stamp). Render + layout tests pass (layout test now
     measures the overview's scroll wrapper). PR #734, Codex clear, merged 47ce943. 0 Mac visits. DONE.
+109. **Technicals Newly flagged: bull/bear direction of each new signal (18 Dec 2026 SGT; owner's question, same thread).**
+    Each new study name green ↑ / red ↓ / grey · neutral / ↕ both, and a split under New (e.g. 7/23, 4↑ 3↓). Side = the
+    study's flag definition (`flags[id].side`) for the latest-bar flag ids in the study shards, loaded once per build only
+    when a Sort list shows; directions read only for their own build (Codex P1 fixed). 18 Dec snapshot: 239 bull, 282
+    bear, 76 neutral new flags. PR #736, Codex clear, merged 655d6fa. 0 Mac visits. DONE.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
