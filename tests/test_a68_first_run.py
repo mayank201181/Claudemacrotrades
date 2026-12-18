@@ -259,3 +259,25 @@ def test_carry_keeps_published_rows_before_a_rolled_fx_start():
     assert list(out.index.date.astype(str)) == ['2025-01-03', '2025-01-10', '2025-01-17']
     assert out.loc['2025-01-03', 'total'] == 2. and pd.isna(out.loc['2025-01-03', 'Japan'])
     assert out.loc['2025-01-10', 'total'] == 3.
+
+
+def test_one_japanese_publisher_down_publishes_the_rest(monkeypatch):
+    # Planned maintenance at one Japanese publisher (seen 17 Dec 2026) must not
+    # freeze the release. The publisher is left out whole and named; SSGA stays required.
+    idx = pd.bdate_range('2024-01-01', '2026-12-14')
+    frame = pd.DataFrame(index=idx, data={'nav': 1., 'shares': 1., 'assets': 1.})
+    monkeypatch.setattr(expansion, 'parse', lambda raw, row: frame.copy())
+    monkeypatch.setattr(expansion, 'add_optional', lambda funds, frames, optional, get:
+                        (funds, frames, {'registered': 41, 'failed': 41, 'refused': True}))
+    def down(name):
+        def get(url):
+            if diag.issuer(url) == name:
+                raise sources.Refused(503)
+            return b''
+        return get
+    funds, frames, _, omitted = expansion.history(down('smdam'), previous={'excluded_issuers': []})
+    assert omitted == ['smdam']
+    assert funds and not any(diag.issuer(f['url']) == 'smdam' for f in funds)
+    assert any(diag.issuer(f['url']) == 'amone' for f in funds)
+    with pytest.raises(diag.Fault, match='source_http_503'):
+        expansion.history(down('ssga'), previous={'excluded_issuers': []})

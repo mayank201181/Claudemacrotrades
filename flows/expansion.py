@@ -40,8 +40,10 @@ def check_first_mufg():
 def history(get=download, *, previous=None):
     """A refused Japanese publisher need not veto the first two-origin snapshot.
 
-    Keep an entire publisher together. An existing publication can only gain
-    publishers. Bad files, changed schemas or a lost origin still fail closed.
+    Keep an entire publisher together. A Japanese publisher that stops
+    answering (for example site maintenance) is left out of the whole history
+    and listed as unavailable, so the others still publish. SSGA, bad files,
+    changed schemas or a lost origin still fail closed.
     """
     with diag.stage('register'):
         baseline = register()
@@ -56,7 +58,6 @@ def history(get=download, *, previous=None):
     # any required publisher can stop collection. Never retry a refused host.
     funds, frames, status = add_optional([], {}, optional, get)
     omitted = {}
-    formerly_omitted = set((previous or {}).get('excluded_issuers', []))
     for name, rows in groups.items():
         local = {}
         for row in rows:
@@ -65,7 +66,7 @@ def history(get=download, *, previous=None):
             except (PermissionError, requests.RequestException) as exc:
                 code = (exc.code if isinstance(exc, Refused) else
                         'source_policy' if isinstance(exc, PermissionError) else 'source_transport')
-                if name == 'ssga' or (previous and name not in formerly_omitted):
+                if name == 'ssga':
                     raise diag.Fault(code) from None
                 omitted[name] = code
                 break
