@@ -516,13 +516,13 @@
     ['asset','Market','Ticker coloured by the 20/100 trend (MA20 vs MA100); small arrow = 5/35 trend (MA5 vs MA35) and days in it'],
     ['mom','Mom','Last close vs MA5 (↑ above, ↓ below); doubled when it also broke the prior 5-day high (⇈) or low (⇊). Amber = against the 5/35 arrow'],
     ['score','Score','Attention score: 6 short flip, 5 momentum turned, 4 long flip, 3/2 stretch at p95/p90, 2 high revert rate on 10+ episodes, + |MA5−MA35| ATR up to 3'],
-    ['g20','20/100 ATR','MA20 − MA100 in ATR20 (sorted by size, either sign)'],
-    ['g20p','20/100 pctl','Percentile of today’s |MA20 − MA100| gap vs this market’s own history (up to 5 years)'],
-    ['g5','5/35 ATR','MA5 − MA35 in ATR20 (sorted by size, either sign)'],
-    ['g5p','5/35 pctl','Percentile of today’s |MA5 − MA35| gap vs own history'],
-    ['rev','Revert % (n)','Counter-trend rows only: share of past counter moves at least this deep where the 5/35 realigned with the 20/100 before the 20/100 flipped; n = episodes'],
-    ['f5','Flip 5/35','Move that flips the 5/35 trend (with its ATR band) if price holds there for 5 sessions, in ATR20 (today) and % (bp for yields). "now" = holding today\'s close flips it'],
-    ['f20','Flip 20/100','Move that flips the 20/100 trend if price holds there for 20 sessions, in ATR20 (today) and % (bp for yields). "now" = holding today\'s close flips it'],
+    ['g20','20/100|ATR','MA20 − MA100 in ATR20 (sorted by size, either sign)'],
+    ['g20p','20/100|pctl','Percentile of today’s |MA20 − MA100| gap vs this market’s own history (up to 5 years)'],
+    ['g5','5/35|ATR','MA5 − MA35 in ATR20 (sorted by size, either sign)'],
+    ['g5p','5/35|pctl','Percentile of today’s |MA5 − MA35| gap vs own history'],
+    ['rev','Revert|% (n)','Counter-trend rows only: share of past counter moves at least this deep where the 5/35 realigned with the 20/100 before the 20/100 flipped; n = episodes'],
+    ['f5','Flip|5/35','Move that flips the 5/35 trend (with its ATR band) if price holds there for 5 sessions, in ATR20 (today) and % (bp for yields). "now" = holding today\'s close flips it'],
+    ['f20','Flip|20/100','Move that flips the 20/100 trend if price holds there for 20 sessions, in ATR20 (today) and % (bp for yields). "now" = holding today\'s close flips it'],
   ];
   const gridKey = {
     asset:r=>r.asset, mom:r=>r.grid?.mom, score:r=>r.grid?.score,
@@ -557,7 +557,7 @@
       ${flip('5_35')}${flip('20_100')}</tr>`;
   }
   function gridHtml(list, esc, active) {
-    const head=GRID_COLS.map(([k,label,tip],i)=>`<th class="tl-th${i<2?' tg-c'+(i+1):''}${ui.order===k?' tl-on':''}" data-gk="${k}" title="${esc(tip)}">${label}${ui.order===k?(ui.desc?' ↓':' ↑'):''}</th>`).join('');
+    const head=GRID_COLS.map(([k,label,tip],i)=>`<th class="tl-th${i<2?' tg-c'+(i+1):''}${ui.order===k?' tl-on':''}" data-gk="${k}" title="${esc(tip)}">${label.split('|').join('<br>')}${ui.order===k?(label.includes('|')?' ':'<br>')+(ui.desc?'↓':'↑'):''}</th>`).join('');
     return `<div class="tg-wrap"><table class="grid tg"><thead><tr>${head}</tr></thead><tbody>${
       list.map(r=>gridRow(r,esc,active(r))).join('')||'<tr><td colspan="10">No matching markets in this view.</td></tr>'}</tbody></table></div>`;
   }
@@ -567,12 +567,13 @@
     s.textContent=`
       .tg-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:6px; }
       table.tg { font-size:12.5px; border-collapse:separate; border-spacing:0; width:100%; }
-      table.tg th, table.tg td { padding:5px 7px; white-space:nowrap; border-bottom:1px solid var(--line); background:var(--panel); }
-      table.tg th { font-size:11px; cursor:pointer; user-select:none; position:sticky; top:0; z-index:2; }
+      table.tg th, table.tg td { padding:4px 5px; white-space:nowrap; border-bottom:1px solid var(--line); background:var(--panel); }
+      table.tg th { font-size:11px; line-height:1.25; vertical-align:bottom; text-align:center; cursor:pointer; user-select:none; position:sticky; top:0; z-index:2; }
       table.tg td small { display:block; font-size:10.5px; color:var(--muted); }
       table.tg .tg-c1 { position:sticky; left:0; z-index:1; width:108px; min-width:108px; max-width:108px; white-space:normal; overflow-wrap:anywhere; }
-      table.tg .tg-c2 { position:sticky; left:108px; z-index:1; min-width:44px; text-align:center; font-size:15px; font-weight:700; border-right:1px solid var(--line); }
-      table.tg th.tg-c1, table.tg th.tg-c2 { z-index:3; }
+      table.tg .tg-c2 { position:sticky; left:108px; z-index:1; min-width:36px; text-align:center; font-size:15px; font-weight:700; border-right:1px solid var(--line); }
+      table.tg th.tg-c1, table.tg th.tg-c2 { z-index:3; font-size:11px; font-weight:600; }
+      table.tg td.num { text-align:right; }
       table.tg .tg-s { font-size:11px; font-weight:600; }
       table.tg td.tg-amber { color:var(--warn); background:color-mix(in srgb, var(--warn) 16%, var(--panel)); }
       table.tg .tg-hot { color:var(--warn); font-weight:700; }
@@ -611,7 +612,7 @@
       net:['Net / 5',r=>r.confluence?.matched?r.confluence.net:null],
       residual:['Residual |z|',r=>greatest(['1d','5d'].map(w=>r.divergence?.[w]?.z),Math.max)],
       mtf:['Agreement',r=>r.agreement?.score],lag:['Sessions behind',r=>r.lag],
-      ...Object.fromEntries(GRID_COLS.filter(([k])=>k!=='asset').map(([k,label])=>[k,[label,gridKey[k]]])),
+      ...Object.fromEntries(GRID_COLS.filter(([k])=>k!=='asset').map(([k,label])=>[k,[label.replace('|',' '),gridKey[k]]])),
     };
     gridStyle();
     const showEvents=()=>{
