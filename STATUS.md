@@ -2527,6 +2527,16 @@ a compliance view). Details in `docs/history.md`.
     waits on its own cron (a manual dispatch from the thread was blocked by auto mode). OPEN: confirm a clock run
     appears by ~15:10 SGT; flows.yml (Drivers ⚠) fails since 17 Dec 23:42 SGT on one provider's HTTP 503, routed to
     the coordinator.
+107. **Attention as a sub-tab + Vol attention scanner, Codex C16 (18 Dec 2026 SGT; owner's ask, thread "Move attention
+    into sub-tabs, add Vol scanner").** Brief `astra_tasks/C16_attention_subtabs_and_vol_scanner.md` (#722); Codex run
+    12:47-13:33 SGT (draft #727 + #729, closed, integrated by Claude as #730, Codex clear, merged 72e8e51). Attention now a
+    sub-tab beside the main view (Main | Attention, like Hybrid Evolving) on Trend, Technicals, CFTC, Countries, Analogs;
+    `?view=<tab>&sub=attention` deep link; row click returns to the main view. Vol: `vol/attention.py` writes
+    vol-data/attention.json (optional in vol.yml): Vega = IV percentile extremes per tenor and lookback; Gamma = 1W/1M ATM
+    straddle / last week's / month's delivered range (engine `ratio`, ~0.5 fair) with percentile. Vol in desk SOURCES +
+    2-row tab seat; no forward-return mapping (direction-neutral). First live run 13:42 SGT: 5 rows; top row USDJPY 1Y IV
+    4.9% beside 6M 10.0% (DTCC print artefact) -> term-structure outlier guard added (vega row skipped outside 0.6-1.67x
+    the adjacent tenors' median). OPEN: vol rows are few (DTCC/Cboe print coverage); watch the desk list after 06:40 SGT.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 

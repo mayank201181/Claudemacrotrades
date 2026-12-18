@@ -239,3 +239,15 @@ def test_raw_nested_oversized_or_mixed_alerts_are_never_published(tmp_path, monk
     monkeypatch.setattr(attention, "build", unavailable)
     daily.optional_attention(stage, samples, None)
     assert not target.exists() and audit.audit(stage)["assets_in_universe"] == 2
+
+
+def test_vega_term_structure_outlier_is_skipped():
+    from vol.attention import _term_outlier
+    def asset(ivs):
+        return {"tenors": {str(t): {"current": {"iv": v, "iv_date": "2026-12-17"}} for t, v in ivs.items()}}
+    a = asset({63: 7.6, 126: 10.0, 252: 4.86})
+    assert _term_outlier(a, 252, 4.86)          # 1Y far below 6M: print artefact
+    assert not _term_outlier(a, 126, 10.0)      # within range of its neighbours
+    assert not _term_outlier(asset({5: 7.8}), 5, 7.8)  # no neighbour: keep
+    b = asset({5: 14.0, 10: 9.5, 21: 8.0})      # event week 1W spike vs 2W
+    assert not _term_outlier(b, 5, 14.0)
