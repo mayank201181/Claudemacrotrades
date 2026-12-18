@@ -322,3 +322,4 @@ def publish(edition, peers, root, out):
     write_report(out / "potential_trades.json", report)
     (out / "potential_trades.txt").write_text(text, encoding="utf-8")
     print(text.splitlines()[0])
+    return data  # share this validated edition with optional C15 history

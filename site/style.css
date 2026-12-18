@@ -834,6 +834,8 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .att-table th:nth-child(10) { width: 16%; }
 .att-table th:nth-child(11) { width: 8.5%; }
 .att-table tr:not(.af-detail) td.af-cell { padding: 0; }
+.att-table .att-regime { border-top: 1px solid var(--line); margin-top: .35rem; padding-top: .3rem; }
+.att-table .att-regime strong span { display: inline-block; max-width: 100%; }
 .att-table tr:not(.af-detail) .num { text-align: right; }
 .att-table tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .att-table tr[tabindex]:hover { background: var(--panel-2); }

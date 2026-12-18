@@ -350,13 +350,24 @@ def main():
     (args.out / "desk_attention.txt").write_text(text, encoding="utf-8")
     print(text.splitlines()[0])
     # C14 must never cost the C11 edition: report and carry on without it.
+    inputs = None
     try:
         from .catalysts import publish
-        publish(doc, peers, args.root, args.out)
+        inputs = publish(doc, peers, args.root, args.out)
     except Exception as exc:  # noqa: BLE001
         for name in ("potential_trades.json", "potential_trades.txt"):
             (args.out / name).unlink(missing_ok=True)
         print(f"POTENTIAL TRADES skipped: {type(exc).__name__}: {exc}")
+
+    # The original desk and digest are complete. Add history only after
+    # selection, using the same catalyst inputs and an atomic JSON replace.
+    try:
+        from .regimes import annotate
+        annotated = annotate(doc, peers, args.root, args.feeds, inputs)
+        if annotated is not doc:
+            write_report(args.out / "desk_attention.json", annotated)
+    except Exception as exc:  # noqa: BLE001
+        print(f"REGIME HISTORY skipped: {type(exc).__name__}")
 
 
 if __name__ == "__main__":

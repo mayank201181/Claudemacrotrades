@@ -36,8 +36,9 @@
 
   const day = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && fin(Date.parse(s)) &&
     new Date(s).toISOString().slice(0,10) === s;
-  const stamp = s => typeof s === 'string' && day(s.slice(0,10)) &&
-    /^T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(s.slice(10)) && ageH(s) >= 0;
+  const instant = s => typeof s === 'string' && day(s.slice(0,10)) &&
+    /^T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(s.slice(10)) && fin(Date.parse(s));
+  const stamp = s => instant(s) && ageH(s) >= 0;
   const count = v => Number.isSafeInteger(v) && v >= 0;
   // A published daily or 4H reading can expire before the next morning edition.
   const expired = r => r.stale || (r.x?.stale_after && !(Date.parse(r.x.stale_after) > Date.now()));
@@ -70,6 +71,30 @@
     const down = Object.entries(sources || {}).filter(([, v]) => v?.state !== 'ok')
       .map(([k, v]) => `${SOURCE[k] || k} ${v?.state || 'missing'}`);
     return down.length ? ' Not in this edition: ' + down.join(', ') + '.' : '';
+  }
+
+  // The optional C15 sample is always five sessions, independent of the C13 selector.
+  function regimeNote(cell, r, d) {
+    const h = r.regime, label = s => text(s) && s.length <= 128 && !/[\x00-\x1f\x7f]/.test(s);
+    if (!h || r.stale !== false || !Object.hasOwn(NAMES,r.tab) ||
+        (r.x?.stale_after !== undefined && !instant(r.x.stale_after)) ||
+        !day(d.as_of) || d.as_of !== sgt(d.built_at).slice(0,10) || ageH(d.built_at) > MAX_HOURS ||
+        !day(h.as_of) || h.as_of > d.as_of || !day(r.obs_date) || !day(h.known_date) ||
+        !day(h.last_entry) || h.last_entry > h.as_of || h.as_of > h.known_date ||
+        h.known_date < r.obs_date || h.known_date > d.as_of ||
+        !label(h.regime) || !label(h.outcome) || !(h.condition === '' || label(h.condition)) ||
+        !['continuation','reversal'].includes(h.read) || !fin(h.median) || !h.median || Math.abs(h.median) >= 1e6 ||
+        !count(h.n) || !count(h.dates) || h.dates < 20 || h.dates > h.n) return;
+    const note = node('div','att-regime');
+    note.title = 'Regime known on ' + h.known_date;
+    if (r.x?.stale_after) note.dataset.expires = r.x.stale_after;
+    const med = Math.abs(h.median) < .005 ? h.median.toPrecision(1) : h.median.toFixed(2);
+    const result = node('strong','',h.outcome + ' · ');
+    result.append(node('span','','5d median ' + (h.median > 0 ? '+' : '') + med + 'σ'));
+    note.append(node('div','','In this regime · ' + h.regime + (h.condition ? ' + ' + h.condition : '')),
+      result,node('div','',h.read + ' · n ' + h.n + ' on ' + h.dates + ' dates'),
+      node('div','muted','Pooled before desk filters · last entry ' + h.last_entry + ' · study through ' + h.as_of));
+    cell.append(note);
   }
 
   function draw(box, d) {
@@ -121,10 +146,12 @@
       const similar = node('td');
       if (after) after.tableCell(similar, r, panel, stale, d.as_of);
       else similar.textContent = '—';
+      const why = node('td', 'small', r.reason);
+      if (!stale) regimeNote(why, r, d);
       tr.append(node('td', 'num', rank), node('td', '', (NAMES[r.tab] || r.tab) + frame), sig,
         node('td', '', r.label), node('td', 'num', fin(r.score) ? r.score.toFixed(1) : '—'),
         node('td', 'num', fin(r.pctl) ? r.pctl.toFixed(0) : '—'), node('td', 'num', sd(r.chg_1w_sd)),
-        node('td', 'num', sd(r.chg_1m_sd)), similar, node('td', 'small', r.reason),
+        node('td', 'num', sd(r.chg_1m_sd)), similar, why,
         node('td', 'small', r.obs_date + time + (stale ? ' (expired, check the tab)' : '')),
         node('td', 'small', (r.also_flagged_by || []).map(k => NAMES[k] || k).join(', ')));
       tr.children[3].style.fontWeight = '600';
@@ -341,9 +368,15 @@
           meta.textContent = (view === 'desk_attention' ? 'Unusual vs own history' : scope) +
             ' · built ' + sgt(d.built_at) + (old > MAX_HOURS ? ` · STALE (${Math.floor(old)}h old)` : '');
           if (old > MAX_HOURS) meta.className = 'small warn';
-          if (view === 'desk_attention') return draw(box, d);
-          drawPotential(box, d);
-          // A phone left on this page must retire watch prompts even without another request.
+          if (view === 'desk_attention') {
+            if (!box.firstChild) draw(box, d);
+            if (!d.rows.some(r => r.regime)) return;
+            // Expire notes in place so a reader's C13 disclosure stays open.
+            for (const note of box.querySelectorAll('.att-regime')) {
+              if (old > MAX_HOURS || Date.parse(note.dataset.expires) <= now) note.remove();
+            }
+          } else drawPotential(box, d);
+          // Retire prompts and regime notes even on a phone left open between editions.
           const cutoff = Date.parse(d.built_at) + MAX_HOURS * 3600e3 + 1;
           if (cutoff > now) {
             const ends = d.rows.map(r => Date.parse(r.x?.stale_after)).filter(t => t > now);
