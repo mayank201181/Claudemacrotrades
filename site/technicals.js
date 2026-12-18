@@ -181,11 +181,12 @@
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
     // Direction of each newly flagged study (owner's ask 18 Dec 2026: how many new signals are bullish vs bearish).
     // Sides come from the flag definitions in each study shard; loaded once per build, only for the Newly flagged list.
-    let sideMap = null, sideBuild = '';
+    let sideMap = null, sideMapBuild = '', sideBuild = '';
     async function loadSides() {
       const build = index.build_id;
       if (sideBuild === build) return;
       sideBuild = build;
+      if (sideMapBuild !== build) { sideMap = null; sideMapBuild = ''; }
       try {
         const shards = await Promise.all(index.studies.map(st => {
           const path = 'indicator-studies/' + encodeURIComponent(st.id) + '.json';
@@ -204,11 +205,12 @@
             if (side) map.set(id + '|' + f + '|' + st.id, side);
           }
         });
-        sideMap = map;
+        sideMap = map; sideMapBuild = build;
         if (here() && !assetId && !currentStudy && sort) draw();
       } catch (err) { sideBuild = ''; }
     }
-    const sideOf = (asset, frame, study) => sideMap?.get(asset + '|' + frame + '|' + study) || null;
+    // Directions are only read for the build they were computed from; a newer index shows plain names until its shards load.
+    const sideOf = (asset, frame, study) => sideMap && sideMapBuild === index.build_id ? sideMap.get(asset + '|' + frame + '|' + study) || null : null;
     const SIDE_MARK = {bull:'↑', bear:'↓', neutral:'·', mixed:'↕'};
     let disposeChart;
     const expanded = new Set();
@@ -409,7 +411,7 @@
       return `<span class="${cls}" title="${SIDES[side] || 'Bullish and bearish flags'}">${name} ${SIDE_MARK[side]}</span>`;
     }
     function newSplit(asset, ids) {
-      if (!sideMap || !ids.length) return '';
+      if (!sideMap || sideMapBuild !== index.build_id || !ids.length) return '';
       const n = {bull:0, bear:0, neutral:0, mixed:0};
       for (const id of ids) { const sd = sideOf(asset, tf, id); if (sd) n[sd]++; }
       const parts = [n.bull ? `<b class="ti-up">${n.bull}↑</b>` : '', n.bear ? `<b class="ti-down">${n.bear}↓</b>` : '',
