@@ -711,9 +711,10 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   .ti .ti-overview .ti-fresh { opacity:1; }
 }
 /* Hybrid Evolving: Rankings table + Attention Scanner (15 Dec 2026) */
-.hy .hy-seg { display: inline-flex; gap: .18rem; padding: .2rem; margin: .5rem .4rem .3rem 0; background: var(--panel-2); border-radius: 8px; flex-wrap: wrap; }
-.hy .hy-seg button { border: 0; background: transparent; color: var(--muted); padding: .45rem .8rem; font-size: .88rem; border-radius: 6px; min-height: 38px; }
-.hy .hy-seg [aria-pressed="true"] { color: #fff; background: var(--accent); font-weight: 650; }
+.hy .hy-seg, .hy-seg.at-tabs { display: inline-flex; gap: .18rem; padding: .2rem; margin: .5rem .4rem .3rem 0; background: var(--panel-2); border-radius: 8px; flex-wrap: wrap; }
+.hy .hy-seg button, .hy-seg.at-tabs button { border: 0; background: transparent; color: var(--muted); padding: .45rem .8rem; font-size: .88rem; border-radius: 6px; min-height: 38px; }
+.hy .hy-seg [aria-pressed="true"], .hy-seg.at-tabs [aria-pressed="true"] { color: #fff; background: var(--accent); font-weight: 650; }
+.hy-seg.at-tabs { margin: 0 0 .65rem; max-width: 100%; }
 .hy .hy-evtable { max-height: 75vh; overflow: auto; border: 1px solid var(--line); border-radius: 7px; }
 .hy .hy-evtable table { font-size: .83rem; }
 .hy .hy-evtable thead th { position: sticky; top: 0; background: var(--panel-2); z-index: 1; white-space: nowrap; }

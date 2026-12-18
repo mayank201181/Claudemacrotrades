@@ -308,31 +308,88 @@
     set();
   }
 
+  // Only select a pane inside a tab the app has already opened. A link wins
+  // on first render, then user choices survive redraws even without storage.
+  const choices = new Map();
+  function openAttention(tab) {
+    choices.set(tab,'attention');
+  }
+  function subtabs(host, {tab, mainLabel, slot = node('div',''), mount}) {
+    const key = 'macrodesk.attention.pane.' + tab;
+    const main = node('div','at-main'), attention = node('div','at-attention');
+    const bar = node('div','hy-seg at-tabs');
+    bar.setAttribute('role','group');
+    bar.setAttribute('aria-label',mainLabel + ' views');
+    // Retain the original nodes and listeners. An existing slot can still
+    // hide both the selector and scanner (for example a historical edition).
+    slot.remove();
+    main.append(...host.childNodes);
+    slot.replaceChildren(bar,attention);
+    host.append(slot,main);
+    const showMain = () => show('main',true);
+    function show(name, persist) {
+      choices.set(tab,name);
+      if (persist) {
+        try { localStorage.setItem(key,name); } catch {}
+      }
+      main.hidden = name !== 'main';
+      attention.hidden = !main.hidden;
+      for (const b of bar.children) b.setAttribute('aria-pressed',String(name === b.dataset.sub));
+      if (main.hidden) mount?.(attention,showMain);
+    }
+    for (const [name,label,pane] of [['main',mainLabel,main],['attention','Attention',attention]]) {
+      const b = node('button','',label);
+      pane.id = 'at-pane-' + (++panelId);
+      b.setAttribute('aria-controls',pane.id);
+      b.dataset.sub = name;
+      b.onclick = () => show(name,true);
+      bar.append(b);
+    }
+    if (!choices.has(tab)) {
+      const query = new URLSearchParams(location.search);
+      let saved;
+      try { saved = localStorage.getItem(key); } catch {}
+      if (saved === 'attention' || query.get('view') === tab && query.get('sub') === 'attention') openAttention(tab);
+    }
+    show(choices.get(tab) || 'main',false);
+    return {main,attention,showMain,slot};
+  }
+
   // The caller owns the tab's lifetime. Preserve expansion, outstanding reads
   // and the rendered DOM through filtering and re-draws within that tab.
-  function create(tab, active) {
+  function create(tab, active, mainLabel) {
     const box = node('section','at-strip');
     box.setAttribute('aria-label','Attention Scanner');
     box.hidden = true;
     const expanded = {on:false}, pending = new Map();
-    let generation = 0, stop;
+    let generation = 0, stop, panes;
     return (slot, sources, jump) => {
       if (!slot?.isConnected || !active()) return;
       stop?.();
+      if (mainLabel && panes?.slot !== slot) panes = subtabs(slot.parentElement,{tab,mainLabel,slot});
       const ticket = ++generation;
       const live = () => ticket === generation && active() && box.isConnected;
       const feeds = [];
       let previous, timer;
-      slot.replaceChildren(box);
+      const status = node('p','muted','Loading attention readings…');
+      status.setAttribute('role','status');
+      if (panes) panes.attention.replaceChildren(status,box);
+      else slot.replaceChildren(box);
+      status.hidden = !box.hidden;
       function paint() {
         if (!live()) return;
         try {
           const result = rank(tab,feeds);
           const key = JSON.stringify(result);
           if (key === previous) return;
-          draw(box,tab,result,r => { if (live()) jump(r); },expanded);
+          draw(box,tab,result,r => {
+            if (!live()) return;
+            panes?.showMain();
+            jump(r);
+          },expanded);
           previous = key;
         } catch { box.hidden = true; }
+        status.hidden = !box.hidden;
       }
       function tick() {
         if (!live()) return cleanup();
@@ -361,6 +418,11 @@
         document.addEventListener('visibilitychange',paint);
         tick();
       } else box.hidden = true;
+      if (panes) Promise.all([...pending.values()].map(r => r.request)).then(() => {
+        if (!live()) return;
+        status.textContent = 'Attention unavailable for this edition.';
+        status.hidden = !box.hidden;
+      });
     };
   }
 
@@ -379,5 +441,5 @@
     const delta = el.getBoundingClientRect().top - top - 6;
     if (top > 0 && delta < 0) window.scrollBy?.({top:delta,behavior:'instant'});
   }
-  window.MacroDeskAttention = {create,reveal,forward};
+  window.MacroDeskAttention = {create,reveal,forward,subtabs,openAttention};
 })();

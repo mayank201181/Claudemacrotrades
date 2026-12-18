@@ -171,6 +171,83 @@ test('Potential trades keeps the published ordering through expansion and source
   assert.match(visible()[0].textContent,/#25.*Joint.*Weaker signed leg vs strike/);
 });
 
+test('the two panes preserve nodes, isolate preferences and resolve the deep link only on entry', t=>{
+  const {w,el,query,all} = setup(t);
+  const api = () => w.MacroDeskAttention;
+  const reload = () => w.eval(readFileSync(path.join(__dirname,'../site/attention-strip.js'),'utf8'));
+  function render(tab) {
+    const input = w.document.createElement('input');
+    input.value = 'in progress';
+    el.replaceChildren(input);
+    return api().subtabs(el,{tab,mainLabel:'Studies',mount:(pane,showMain)=>{
+      const button = w.document.createElement('button');
+      button.onclick = () => {
+        showMain();
+        assert.equal(input.closest('[hidden]'),null);
+        api().reveal(input);
+      };
+      pane.replaceChildren(button);
+    }});
+  }
+  const pressed = () => query('.at-tabs [aria-pressed=true]').dataset.sub;
+  const panes = render('technicals');
+  assert.deepEqual(all('.hy-seg button').map(b=>b.textContent),['Studies','Attention']);
+  assert.equal(pressed(),'main');
+  assert.ok(!panes.main.hidden && panes.attention.hidden && !panes.attention.children.length);
+  const input = query('input');
+  query('[data-sub=attention]').click();
+  assert.ok(panes.main.hidden && !panes.attention.hidden);
+  query('[data-sub=main]').click();
+  assert.equal(query('input'),input);
+  assert.equal(input.value,'in progress');
+  query('[data-sub=attention]').click();
+  reload();
+  render('countries');
+  assert.equal(pressed(),'main');
+  render('technicals');
+  assert.equal(pressed(),'attention');
+  query('.at-attention button').click();
+  assert.equal(w.document.activeElement,query('input'));
+  reload();
+  render('technicals');
+  assert.equal(pressed(),'main');
+  w.history.replaceState({},'', '?view=technicals&sub=attention');
+  reload();
+  render('countries');
+  assert.equal(pressed(),'main');
+  render('technicals');
+  assert.equal(pressed(),'attention');
+  query('.at-attention button').click();
+  render('technicals');
+  assert.equal(pressed(),'main');
+  assert.equal(all('.at-tabs').length,1);
+});
+
+test('blocked storage still allows toggles and a jump before the main view redraws',async t=>{
+  const {w,el,query} = setup(t);
+  Object.defineProperty(w,'localStorage',{get:()=>{ throw Error('blocked'); }});
+  const mount = w.MacroDeskAttention.create('example',()=>true,'Overview');
+  let jumped;
+  function draw() {
+    el.innerHTML = '<div data-attention></div><button id="target">Item</button>';
+    mount(query('[data-attention]'),[source([row('example')])],r=>{
+      assert.equal(query('.at-main').hidden,false);
+      jumped=r.id;
+      draw();
+      w.MacroDeskAttention.reveal(query('#target'));
+    });
+  }
+  draw();
+  query('[data-sub=attention]').click();
+  draw();
+  await settle();
+  assert.ok(query('.at-main').hidden);
+  query('.at-row').click();
+  assert.equal(jumped,'TEST');
+  assert.equal(w.document.activeElement,query('#target'));
+  assert.ok(query('.at-attention').hidden);
+});
+
 test('strip starts at twenty, all values are text, stale rows follow current and expand survives filtering',async t=>{
   const {el,create,query,all,advance} = setup(t);
   const rows = Array.from({length:30},(_,i)=>row('trend','A'+i,{},{
@@ -336,6 +413,10 @@ test('an unavailable Countries sidecar leaves the original table usable',async t
   assert.ok(hits.includes('attention.json'));
   assert.ok(query('.cty-row'));
   assert.ok(query('.at-strip').hidden);
+  query('[data-sub=attention]').click();
+  assert.match(query('.at-attention').textContent,/unavailable for this edition/);
+  query('[data-sub=main]').click();
+  assert.equal(query('.cty-row').closest('[hidden]'),null);
 });
 
 for (const valid of [true,false]) test('Analogs validates its optional digest and preserves the chart · '+(valid?'matched':'mixed'),async t=>{
@@ -359,9 +440,13 @@ for (const valid of [true,false]) test('Analogs validates its optional digest an
   assert.match(query('.at-stale').textContent,/stale by 1 day/);
   query('[data-set=edition][data-value=archive]').click();
   assert.equal(query('[data-attention]').hidden,true);
+  assert.equal(query('.at-tabs').closest('[hidden]'),query('[data-attention]'));
+  assert.equal(query('.ag-stage').closest('[hidden]'),null);
   query('[data-set=edition][data-value=weekly]').click();
   assert.equal(query('[data-attention]').hidden,false);
+  query('[data-sub=attention]').click();
   query('.at-row').click();
+  assert.equal(query('.ag-stage').closest('[hidden]'),null);
   assert.equal(query('.ag-picker > select').value,target.symbol);
 });
 
@@ -392,6 +477,15 @@ test('Technicals combines two independently stamped feeds and jumps to the right
   };
   const {render,query,all,hits,advance} = setup(t,files);
   await render('technicals');
+  assert.equal(query('.at-tabs [aria-pressed=true]').textContent,'Studies');
+  assert.ok(query('.at-attention').hidden);
+  assert.equal(query('.ti-nav').closest('[hidden]'),null);
+  const scan = ()=>{
+    query('[data-sub=attention]').click();
+    assert.ok(query('.at-main').hidden);
+    assert.equal(query('.at-row').closest('[hidden]'),null);
+  };
+  scan();
   const labels=()=>all('.at-row .at-label').map(b=>b.textContent);
   assert.deepEqual(labels(),['NDX 4H','RTY 4H','SPX daily']);
   assert.match(query('.at-row .at-date').textContent,/08:00 UTC/);
@@ -401,10 +495,14 @@ test('Technicals combines two independently stamped feeds and jumps to the right
   await settle();
   assert.equal(query('[data-picker]').value,'SPX');
   assert.equal(query('.at-target').dataset.cardStudy,'rsi');
+  assert.equal(query('.at-target').closest('[hidden]'),null);
+  scan();
   query('.at-row').click();
   await settle();
   assert.equal(query('[data-ovtf=H4]').getAttribute('aria-pressed'),'true');
   assert.equal(query('.at-target').dataset.row,'NDX');
+  assert.equal(query('.at-target').closest('[hidden]'),null);
+  scan();
   advance(4*hour);
   assert.deepEqual(labels(),['RTY daily','SPX daily','NDX 4H']);
   assert.match(query('.at-stale').textContent,/stale · 4h old/);

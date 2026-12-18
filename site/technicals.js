@@ -148,7 +148,7 @@
     host.innerHTML = '<p role="status">Loading technical studies…</p>';
     el.replaceChildren(host);
     const here = () => el.contains(host) && active();
-    const attention = window.MacroDeskAttention?.create('technicals',here);
+    const attention = window.MacroDeskAttention?.create('technicals',here,'Studies');
     const safe = value => esc(String(value ?? ''));
     let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All', freshWin = 2;
     let comparisons, issue, sort = '';

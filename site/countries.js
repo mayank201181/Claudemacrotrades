@@ -561,7 +561,7 @@
       return;
     }
     if (my !== gen || !active()) return;
-    const attention = window.MacroDeskAttention?.create('countries',() => my === gen && active());
+    const attention = window.MacroDeskAttention?.create('countries',() => my === gen && active(),'Indicators');
     let view = 'country', sel = 'United States', ind = 'cpi_yoy';
     try { view = localStorage.getItem('md.cty.view') || view; sel = localStorage.getItem('md.cty.sel') || sel; ind = localStorage.getItem('md.cty.ind') || ind; } catch (_) {}
     const indicators = [...new Set(d.rows.map((r) => r.i))];

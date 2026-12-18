@@ -273,7 +273,7 @@
       persist(key,value);
     }
     const my = ++gen; const live = () => gen === my && active();
-    const attention = window.MacroDeskAttention?.create('cftc',live);
+    const attention = window.MacroDeskAttention?.create('cftc',live,'Positioning');
     let pending = false, historyError = false, shown;
     const draw = () => {
       if (!live() || !data) return;
