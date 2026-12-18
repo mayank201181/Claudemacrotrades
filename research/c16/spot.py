@@ -25,6 +25,42 @@ NATIVE = [i for i in cboe.INDICES if i.sessions]
 SYMBOLS = sorted({i.symbol for i in NATIVE})
 
 
+def check_reference(publication, index):
+    """Compare every completed scanner input with the actual published Vol tables, including FX."""
+    assets = {m["symbol"]: json.loads((publication / "assets" / (m["symbol"] + ".json")).read_bytes())
+              for m in index["universe"]}
+    for tenor in engine.TENORS:
+        snap = json.loads((publication / "snap" / f"{tenor}.json").read_bytes())
+        assert snap["build_id"] == index["build_id"]
+        seen = set()
+        vega = gamma = 0
+        for values in audit.decode(snap, views.SNAP_COLS, 2 * len(assets)):
+            row = dict(zip(views.SNAP_COLS, values, strict=True))
+            if row["mark"] != "completed":
+                continue
+            symbol = row["symbol"]
+            assert symbol not in seen and assets[symbol]["build_id"] == index["build_id"]
+            seen.add(symbol)
+            d = assets[symbol]["tenors"][str(tenor)]
+            cur = d["current"]
+            assert row["iv_status"] == d["iv_info"]["status"] and row["iv_date"] == cur["iv_date"]
+            for metric in (("iv", "ratio") if tenor in (5, 21) else ("iv",)):
+                pos = snap["fields"].index(metric)
+                assert cur[metric] == row["values"][pos]
+                for i, look in enumerate(snap["histories"]):
+                    rank = d["percentiles"][metric][look]
+                    assert (rank["p"], rank["n"]) == (row["ranks"][i][pos], row["counts"][i][pos])
+            vega += cur["iv"] is not None
+            if tenor in (5, 21) and cur["ratio"] is not None:
+                assert d["hits"]["basis"] == "IV" and cur["range"] > 0
+                # Both factors and the breakeven are already rounded to eight places.
+                tolerance = 1e-8 * (1 + cur["range"] + cur["ratio"])
+                assert abs(cur["ratio"] * cur["range"] - d["hits"]["breakeven"]) <= tolerance
+                gamma += 1
+        assert seen == set(assets)
+        print(publish.MATURITY[tenor], "completed assets", len(seen), "IV marks", vega, "Gamma inputs", gamma)
+
+
 def fetch(root, cutoff):
     for folder, symbol, ticker, start in [
         *(("vol", s, sources.MARKETS[s][1], source_bars.START) for s in SYMBOLS),
@@ -120,6 +156,7 @@ def main():
     index = json.loads((args.publication / "vol.json").read_bytes())
     cutoff = date.fromisoformat(index["as_of"])
     print("Reference", index["build_id"], cutoff, "seed", SEED)
+    check_reference(args.publication, index)
     if args.fetch:
         fetch(args.cache, cutoff)
     with TemporaryDirectory() as tmp:
