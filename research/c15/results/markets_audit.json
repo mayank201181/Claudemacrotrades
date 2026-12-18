@@ -1,0 +1,63 @@
+{
+  "available": {
+    "curve": 8020,
+    "drawdown": 8020,
+    "fxvol": 8020,
+    "ratesvol": 8020,
+    "usd": 8020,
+    "vix": 8020,
+    "vix_med": 8020
+  },
+  "calendar_days": 8020,
+  "ecb_sha256": "8e56bccb0a95fdb02b7a7b59e642e41fd580e5c3d5dbf325850cfbf64946d1b9",
+  "ecb_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CHF+CAD+AUD+NZD+NOK+SEK.EUR.SP00.A?startPeriod=2000-01-01&endPeriod=2026-12-16&format=csvdata",
+  "inputs": {
+    "DXY": {
+      "first": "2000-01-03",
+      "last": "2026-12-16",
+      "n": 6809,
+      "sha256": "129c1a44103a06283707ac7306eca07f2f8db410976c25e1a50a60489495694f"
+    },
+    "SPX": {
+      "first": "2000-01-03",
+      "last": "2026-12-16",
+      "n": 6780,
+      "sha256": "1632fb501fcf877d9a2caa167256b840d2d37daa18387b87933e5d915e223ee7"
+    },
+    "fx_log": {
+      "first": "2000-01-03",
+      "last": "2026-12-16",
+      "n": 6900,
+      "sha256": "abf8b6eb093cdc6310a060ac79a662feef02bbc4ce764951b000c797042fcaae"
+    },
+    "tech:US10Y": {
+      "first": "2000-01-03",
+      "last": "2026-12-16",
+      "n": 6742,
+      "sha256": "1f7e881e1c1981f40ba183a86706a77863f2594a74a889ecb70d62d2681a83e3"
+    },
+    "tech:US2Y": {
+      "first": "2000-01-03",
+      "last": "2026-12-16",
+      "n": 6742,
+      "sha256": "3cad33f3336a9d67d6d6bfad9897fbc4b7b971170485882c8152a2995b6de8d5"
+    },
+    "tech:VIX": {
+      "first": "2000-01-03",
+      "last": "2026-12-16",
+      "n": 6783,
+      "sha256": "a65485bbfc4ec60ad70b0db936b8499937421d1f1c73f87d04f12824fe85ace3"
+    }
+  },
+  "max_age_days": {
+    "curve": 4,
+    "drawdown": 5,
+    "fxvol": 5,
+    "ratesvol": 4,
+    "usd": 5,
+    "vix": 5,
+    "vix_med": 5
+  },
+  "start": "2005-01-01",
+  "through": "2026-12-16"
+}

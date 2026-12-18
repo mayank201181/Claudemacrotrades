@@ -1,0 +1,124 @@
+{
+  "US": {
+    "bis_c01": 261,
+    "bis_c13": 237,
+    "sa_disagree": [
+      "2007-08",
+      "2008-02",
+      "2023-05"
+    ],
+    "sa_n": 261
+  },
+  "available": {
+    "AR": 8020,
+    "AT": 8020,
+    "AU": 8020,
+    "BE": 8020,
+    "BR": 8020,
+    "CA": 8020,
+    "CH": 8020,
+    "CL": 8020,
+    "CN": 8020,
+    "CO": 8020,
+    "DE": 8020,
+    "DK": 8020,
+    "EA": 8020,
+    "ES": 8020,
+    "FI": 8020,
+    "FR": 8020,
+    "GB": 8020,
+    "HK": 8020,
+    "HU": 8020,
+    "ID": 8020,
+    "IL": 8020,
+    "IN": 5383,
+    "IT": 8020,
+    "JP": 8020,
+    "KR": 8020,
+    "MX": 8020,
+    "MY": 8020,
+    "NL": 8020,
+    "NO": 8020,
+    "NZ": 8020,
+    "PH": 8020,
+    "PL": 8020,
+    "SA": 8020,
+    "SE": 8020,
+    "SG": 8020,
+    "TH": 8020,
+    "TR": 8020,
+    "TW": 7215,
+    "US": 7990,
+    "ZA": 8020,
+    "fed": 8020
+  },
+  "calendar_days": 8020,
+  "sources": {
+    "alfred_cpi.csv": {
+      "sha256": "5854d7717b1c6c257936ff6f7c119a222a70b20b3ba0bf5eacd2621fe0787aaa",
+      "url": "https://raw.githubusercontent.com/junpyolee2003/CME-Financial-Market-Analysis/669ad77f2d136cd1efe9f98fe9e353af3c642961/data/raw/alfred/CPIAUCSL_all_releases.csv"
+    },
+    "bis_all.csv": {
+      "sha256": "6cbe1b17af9137e9390e38b743fc36041d9274ae8fddc3187053ea900b9a332e",
+      "url": "https://stats.bis.org/api/v1/data/WS_LONG_CPI/..771?format=csv&startPeriod=2004-01"
+    },
+    "c03.csv": {
+      "sha256": "ab7f365eaf3c551650914ae726ff15ad7c2db65b84331ce91845bbb19c18ee1b",
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/9d8052a742960f610468e3fbab950ae261984177/research/c03/events.csv"
+    },
+    "countries_tw.json": {
+      "sha256": "b0147aed564950cba847f004ee864deda1bde20ed67b627db93708465560c239",
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/31eec526e0b4af0b930dad6e19c6b8de36cb4e89/hist/taiwan.json"
+    },
+    "countries_us.json": {
+      "sha256": "2643d881fe53f768d77f732e2038088d062be6ae6e7e1bcffae8d926272554d3",
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/31eec526e0b4af0b930dad6e19c6b8de36cb4e89/hist/united_states.json"
+    },
+    "fed.html": {
+      "sha256": "486f7ae68e915a0f9fe5c5ee1e3dded4088421aa8cc6d7dda176289c6cdbf016",
+      "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    },
+    "macro_cpi_events.csv": {
+      "sha256": "012688c10ca2a86fb565cefd64de848a34146f46fdbe61ea84de078bd02c2e7b",
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/c6cfd84df28b3c2a50497035727c343dff599985/research/c01/macro_cpi_events.csv"
+    },
+    "meetings.csv": {
+      "sha256": "570b42bda295be2ba968583576e216574e917a7e6107737d99a369f5ca688e68",
+      "url": "C14/results/meetings.csv"
+    },
+    "oecd0.csv": {
+      "sha256": "f5859ac2c050d75d5f01bc042c0ff2f14d53403cc6ce50c3892660756a15aed4",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES_REVISIONS@DF_STES_REVISIONS,4.0/AUS+NZL+AUT+BEL..CP.IX._Z.?format=csvfile&startPeriod=2003-01"
+    },
+    "oecd1.csv": {
+      "sha256": "09b220b2d922a3b79581e060669226c5297cf91ed87b4df2959b1fcdf4095b76",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES_REVISIONS@DF_STES_REVISIONS,4.0/BRA+CAN+CHE+COL..CP.IX._Z.?format=csvfile&startPeriod=2003-01"
+    },
+    "oecd2.csv": {
+      "sha256": "6005bd7e30a0119e24cc80a35018691a46615b44088f04cc9adc686c3aa676a2",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES_REVISIONS@DF_STES_REVISIONS,4.0/DEU+DNK+ESP+FIN..CP.IX._Z.?format=csvfile&startPeriod=2003-01"
+    },
+    "oecd3.csv": {
+      "sha256": "90b377c3e75279765bccb876cb5671ead62c8a7554bc90c09b869f1a16370dda",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES_REVISIONS@DF_STES_REVISIONS,4.0/FRA+HUN+ISR+ITA..CP.IX._Z.?format=csvfile&startPeriod=2003-01"
+    },
+    "oecd4.csv": {
+      "sha256": "a7dabb29408836b488ad6e88cf138092560e49bff477b85762935198557d563d",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES_REVISIONS@DF_STES_REVISIONS,4.0/JPN+MEX+NLD+NOR..CP.IX._Z.?format=csvfile&startPeriod=2003-01"
+    },
+    "oecd5.csv": {
+      "sha256": "183c664f69674cb7d43897f75ff840aea0dc9a697a17263082f4cd3139127cba",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES_REVISIONS@DF_STES_REVISIONS,4.0/POL+SWE+TUR+ZAF..CP.IX._Z.?format=csvfile&startPeriod=2003-01"
+    },
+    "oecd_asia.csv": {
+      "sha256": "791c7a50bb2efbc39851bac7f0c814f5e72ace8e8ca63d63f55681a8ffb59861",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES_REVISIONS@DF_STES_REVISIONS,4.0/KOR+IDN..CP.IX._Z.?format=csvfile&startPeriod=2003-01"
+    },
+    "ons.csv.gz": {
+      "sha256": "1646fd2d89149d22e8918282576a71e867b86456b464810ea882d3b01c1f6b4f",
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/129a27a53f0e26708a1ac8dec02e5ee4936073f6/uk/mm23.csv.gz"
+    }
+  },
+  "start": "2005-01-01",
+  "through": "2026-12-16"
+}
