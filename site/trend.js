@@ -744,7 +744,7 @@
     const my = ++gen;
     const live = () => gen === my && active();
     const want = store('trenddate') || ''; // '' = the latest run
-    const attention = !want && window.MacroDeskAttention?.create('trend',live);
+    const attention = !want && window.MacroDeskAttention?.create('trend',live,'Trend');
     // The summary's late flag is fixed at build time. An already expanded
     // detail can cross the Wednesday or Friday release before the next build.
     function reportTick() {
