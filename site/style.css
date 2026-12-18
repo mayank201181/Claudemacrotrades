@@ -681,35 +681,47 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .ti-fresh { text-align:center !important; opacity:.45; } .ti-fresh.ti-on { opacity:1; background:rgba(255,193,7,.18); }
 /* Keep each market and its dates together when H4 and statistics are present. */
 @media(max-width:640px) {
-  #tlBox .tl-grid,.ti table.ti-overview,
-  #tlBox .tl-grid :is(thead,tbody),.ti .ti-overview :is(thead,tbody) { display:block; min-width:0; }
-  #tlBox .tl-grid thead tr,.ti .ti-overview thead tr { display:flex; flex-wrap:wrap; gap:4px; padding:6px; }
-  #tlBox table.tl-grid thead th,.ti .ti-overview thead th { position:static; border:none; padding:0; }
+  #tlBox .tl-grid,
+  #tlBox .tl-grid :is(thead,tbody) { display:block; min-width:0; }
+  #tlBox .tl-grid thead tr { display:flex; flex-wrap:wrap; gap:4px; padding:6px; }
+  #tlBox table.tl-grid thead th { position:static; border:none; padding:0; }
   #tlBox table.tl-grid thead th:not([data-k]) { display:none; }
-  #tlBox table.tl-grid thead th[data-k],.ti .ti-overview .ti-sort {
+  #tlBox table.tl-grid thead th[data-k] {
     display:inline-flex; align-items:center; padding:5px 8px; border:1px solid var(--line);
     border-radius:8px; font:600 12px var(--sans); min-height:32px; box-sizing:border-box;
   }
-  #tlBox .tl-grid tbody tr,.ti .ti-overview tbody tr {
+  #tlBox .tl-grid tbody tr {
     display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:5px;
     border-top:1px solid var(--line); align-items:start;
   }
-  #tlBox table.tl-grid tbody td,.ti .ti-overview tbody :is(th,td) {
+  #tlBox table.tl-grid tbody td {
     min-width:0; padding:4px; border:none; text-align:left; white-space:normal;
     overflow-wrap:anywhere; font-size:13px; line-height:1.35;
   }
-  #tlBox .tl-grid [data-field]::before,.ti .ti-overview [data-field]::before {
+  #tlBox .tl-grid [data-field]::before {
     display:block; content:attr(data-field); color:var(--muted); font:12px var(--sans); margin-bottom:2px;
   }
-  #tlBox .tl-grid tbody :is(td:first-child,.tl-tag,.tl-hourly),.ti .ti-overview tbody th { grid-column:span 2; }
+  #tlBox .tl-grid tbody :is(td:first-child,.tl-tag,.tl-hourly) { grid-column:span 2; }
   #tlBox .tl-grid tbody td.tl-stats { grid-column:1 / -1; order:1; }
-  .ti .ti-overview tbody td.ti-raw { grid-column:1 / -1; order:1; }
-  .ti .ti-overview .ti-sensitivity { max-width:none; font-size:12px; }
-  .ti .ti-overview .ti-sensitivity summary { padding:.2rem 0; }
-  .ti .ti-overview tbody td:last-child { grid-column:4; grid-row:1; }
-  .ti .ti-overview .ti-sbar { display:block; margin:4px 0; }
-  .ti .ti-overview .ti-fresh { opacity:1; }
 }
+/* Market overview as a sortable table on every screen, Market and Strength pinned (owner's ask 18 Dec 2026, like Trend). */
+.ti .ti-ov-wrap { max-height:80vh; overflow:auto; border:1px solid var(--line); border-radius:7px; }
+.ti table.ti-overview { min-width:0; border-collapse:separate; border-spacing:0; font-size:12.5px; }
+.ti .ti-overview :is(th,td) { padding:4px 5px; background:var(--panel); }
+.ti .ti-overview thead th { position:sticky; top:0; z-index:2; vertical-align:bottom; text-align:center; background:var(--panel-2,var(--panel)); }
+.ti .ti-overview .ti-sort { font-size:11px; line-height:1.25; }
+.ti .ti-overview .ti-hfam { font-size:11px; font-weight:600; text-align:left; }
+.ti .ti-overview .ti-c1 { position:sticky; left:0; z-index:1; width:112px; min-width:112px; max-width:112px; white-space:normal; overflow-wrap:anywhere; }
+.ti .ti-overview .ti-c2 { position:sticky; left:112px; z-index:1; min-width:58px; border-right:1px solid var(--line); text-align:right; }
+.ti .ti-overview thead :is(.ti-c1,.ti-c2) { z-index:3; }
+.ti .ti-overview .ti-c1 :is(small,.ti-stamp,.ti-class,.ti-warning) { display:block; font-size:10.5px; line-height:1.3; }
+/* Daily/weekly rows are all on their current bar, so the bar date is left to the asset card; 4-hour keeps its UTC stamp. */
+.ti .ti-overview:not([data-frame="H4"]) .ti-c1 .ti-stamp { display:none; }
+.ti .ti-overview .ti-c1 .ti-chart-button { width:26px; min-height:26px; }
+.ti .ti-overview .ti-c2 .ti-sbar { display:block; width:100%; margin:3px 0 0; }
+.ti .ti-overview .ti-num { text-align:right; }
+.ti .ti-overview .ti-raw { white-space:normal; min-width:11rem; font-family:var(--sans); }
+.ti .ti-overview .ti-sensitivity { margin-top:0; max-width:16rem; }
 /* Hybrid Evolving: Rankings table + Attention Scanner (15 Dec 2026) */
 .hy .hy-seg, .hy-seg.at-tabs { display: inline-flex; gap: .18rem; padding: .2rem; margin: .5rem .4rem .3rem 0; background: var(--panel-2); border-radius: 8px; flex-wrap: wrap; }
 .hy .hy-seg button, .hy-seg.at-tabs button { border: 0; background: transparent; color: var(--muted); padding: .45rem .8rem; font-size: .88rem; border-radius: 6px; min-height: 38px; }

@@ -19,7 +19,8 @@ def fits(page):
     """The chip rail may scroll; the document, controls and data tables must fit."""
     metrics = page.evaluate("""() => ({
         outer: document.documentElement.scrollWidth, width: innerWidth,
-        sections: [...document.querySelectorAll('.ti table,.ti-heading,.ti-nav,.ti-tallies')]
+        // Wide tables that scroll inside their own wrapper (Market overview) are measured by the wrapper.
+        sections: [...document.querySelectorAll('.ti table:not(.ti-ov-wrap table),.ti-ov-wrap,.ti-heading,.ti-nav,.ti-tallies')]
             .map(el => [el.getBoundingClientRect().left, el.getBoundingClientRect().right])
     })""")
     assert metrics["outer"] <= metrics["width"], metrics

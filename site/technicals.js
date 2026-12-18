@@ -398,8 +398,9 @@
     }
     // Market overview (owner's ask, 15 Dec 2026, from his work Technical Scanner): every current market in one table,
     // confluence strength -100..+100 from raw study votes, bull/bear/neutral, fresh flips over 1/2/3/5 bars.
-    const OV_COLS = [['name','Market'],['abs','Strength'],['raw','Raw votes'],['bull','Bull'],['bear','Bear'],
-      ['neutral','Neutral'],['f1','Fresh 1'],['f2','2'],['f3','3'],['f5','5'],['avail','Studies']];
+    // Table on every screen like the Trend grid (owner's ask 18 Dec 2026): Market and Strength pinned, two-line headers.
+    const OV_COLS = [['name','Market'],['abs','Strength'],['raw','Raw<br>votes'],['bull','Bull'],['bear','Bear'],
+      ['neutral','Neu-<br>tral'],['f1','Fresh<br>1'],['f2','Fresh<br>2'],['f3','Fresh<br>3'],['f5','Fresh<br>5'],['avail','Stu-<br>dies']];
     function familyRange(v) {
       if (!v.without_family) return '';
       const raw = v.bull_raw - v.bear_raw;
@@ -416,7 +417,7 @@
       const note = (changes.length ? ' · reverses without ' + changes.join(', ') : '') +
         (flat.length ? ' · flat without ' + flat.join(', ') : '') +
         (breaks.length ? ' · breaks tie without ' + breaks.join(', ') : '');
-      return `<details class="ti-sensitivity"><summary>Drop one family · ${range(0)} votes · ${range(1)} strength${safe(note)}</summary>
+      return `<details class="ti-sensitivity"><summary>${range(0)} votes · ${range(1)} strength${safe(note)}</summary>
         Votes / strength excluding each family · ${safe(list)}</details>`;
     }
 
@@ -511,18 +512,19 @@
       const bar = st => `<span class="ti-sbar" aria-hidden="true"><i style="${st >= 0 ? 'left:50%' : 'right:50%'};width:${Math.abs(st) / 2}%" class="${st >= 0 ? 'ti-up' : 'ti-down'}"></i></span>`;
       const fc = n => `<td class="ti-fresh${n ? ' ti-on' : ''}">${n}</td>`;
       const show = expanded.has('overview'), visible = show ? rows : rows.slice(0, 25);
-      const body = visible.map(({asset,v,h}) => `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,frame,h)}<small class="ti-class">${safe(asset.group)}</small></th>
-        <td class="ti-net ${v.strength > 0 ? 'ti-up' : v.strength < 0 ? 'ti-down' : ''}">${v.bull_raw + v.bear_raw ? signed(Number(v.strength.toFixed(1))) + ' ' + bar(v.strength) : DASH}</td>
-        <td class="ti-raw">${v.bull_raw + v.bear_raw ? signed(v.bull_raw - v.bear_raw) + familyRange(v) : 'No directional votes'}</td>
-        <td>${v.bull_raw}</td><td>${v.bear_raw}</td><td>${neutral(v)}</td>${fc(v.fresh_s1)}${fc(v.fresh_s2)}${fc(v.fresh_s3)}${fc(v.fresh_s5)}<td>${v.available} / ${index.studies.length}</td></tr>`).join('');
-      const head = `<thead><tr>${OV_COLS.map(([id,label]) => `<th scope="col"><button type="button" class="ti-sort" data-ovsort="${id}" aria-pressed="${ovSort === id}">${safe(label)}${ovSort === id ? (ovDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead>`;
+      const body = visible.map(({asset,v,h}) => `<tr data-row="${safe(asset.id)}"><th scope="row" class="ti-c1">${assetLabel(asset,frame,h)}<small class="ti-class">${safe(asset.group)}</small></th>
+        <td class="ti-c2 ti-net ${v.strength > 0 ? 'ti-up' : v.strength < 0 ? 'ti-down' : ''}">${v.bull_raw + v.bear_raw ? signed(Number(v.strength.toFixed(1))) + bar(v.strength) : DASH}</td>
+        <td class="ti-num">${v.bull_raw + v.bear_raw ? signed(v.bull_raw - v.bear_raw) : DASH}</td>
+        <td class="ti-num">${v.bull_raw}</td><td class="ti-num">${v.bear_raw}</td><td class="ti-num">${neutral(v)}</td>${fc(v.fresh_s1)}${fc(v.fresh_s2)}${fc(v.fresh_s3)}${fc(v.fresh_s5)}<td class="ti-num">${v.available}/${index.studies.length}</td>
+        <td class="ti-raw">${v.bull_raw + v.bear_raw ? familyRange(v) || DASH : 'No directional votes'}</td></tr>`).join('');
+      const head = `<thead><tr>${OV_COLS.map(([id,label],i) => `<th scope="col"${i < 2 ? ` class="ti-c${i+1}"` : ''}><button type="button" class="ti-sort" data-ovsort="${id}" aria-pressed="${ovSort === id}">${label}${ovSort === id ? (ovDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}<th scope="col" class="ti-hfam">Drop one family</th></tr></thead>`;
       const filters = `<div class="ti-groups" role="group" aria-label="Side">${[['all','All signals'],['bull','Bullish'],['bear','Bearish']].map(([id,l]) => `<button type="button" data-ovside="${id}" aria-pressed="${ovSide === id}">${l}</button>`).join('')}</div>
         <div class="ti-groups" role="group" aria-label="Flagged in">${[[0,'Any candle'],[1,'Flagged last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) => `<button type="button" data-ovflip="${n}" aria-pressed="${ovFlip === n}">${l}</button>`).join('')}</div>`;
       const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
       const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100. Neutral studies do not dilute it. A tie is flat. Without directional votes there is no score. Drop one family recalculates both net raw votes and strength on the same bar, omitting cases with no votes left. Fresh counts studies flagged in the last 1, 2, 3 or 5 bars, including neutral flags. Only opposition on the latest bar suppresses an earlier directional flag. Descriptive only.</p></details>';
       const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rates excluded. The momentum vote uses 1,512 bars. Its calendar span varies by market and short histories omit it. The separate 1Y check compares the same completed bar with the last scheduled local close on or before its session anniversary. A missing close stays blank. XAUUSD and XAGUSD repeat the COMEX futures in GOLD_FUT and SILVER_FUT. Rows open the daily asset card.</p>${gaps}` : '';
       return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current rows${sample.n ? ' · '+sample.distinct+' distinct before signal filters' : ''}`, frameBtns + h4note + filters + note +
-        `<div class="ti-ov-wrap"><table class="ti-overview" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
+        `<div class="ti-ov-wrap"><table class="ti-overview" data-frame="${frame}" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
     }
     function boards() {
       const rows = index.assets.filter(a => status(a,tf) === 'fresh' && (group === 'All' || a.group === group))
@@ -696,9 +698,6 @@
       host.querySelector('.ti-rail').scrollLeft = railOffset;
       if (!assetId && !currentStudy) {
         body(boards());
-        host.querySelectorAll('.ti-overview tbody tr').forEach(tr => Array.from(tr.cells).forEach((td,i) => {
-          if (i) td.dataset.field = OV_COLS[i][1].replace(/^(2|3|5)$/, 'Fresh $1');
-        }));
         return;
       }
       const id = assetId || currentStudy, type = assetId ? 'asset' : 'study';
