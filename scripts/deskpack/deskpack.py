@@ -119,6 +119,54 @@ def sample_line(doc, today, kind, label=fresh_label, now=None):
         return invalid
 
 
+def rmb_line(doc, now):
+    """Use the Drivers cut for both legs. No earlier release or undated prior can supply the fixing gap."""
+    from zoneinfo import ZoneInfo
+
+    def day(value):
+        d = dt.date.fromisoformat(value)
+        if d.isoformat() != value:
+            raise ValueError
+        return d
+
+    def number(x, cap):
+        return type(x) in (int, float) and abs(x) <= cap
+
+    try:
+        r = doc["rmb"]
+        end = day(r["as_of"])
+        ny = ZoneInfo("America/New_York")
+        mark = dt.datetime.combine(end, dt.time(17), ny)
+        built = dt.datetime.fromisoformat(doc["built_at"])
+        expiry = dt.datetime.fromisoformat(r["next_close"])
+        due = expiry.astimezone(ny)
+        if (expiry.utcoffset() != dt.timedelta() or not mark <= built <= now
+                or due.time() != dt.time(17) or due.weekday() >= 5
+                or not 0 < (due.date()-end).days <= 15 or end.weekday() >= 5
+                or not all(end <= day(doc["input_dates"][k]) for k in ("USDCNH", "USDCNY"))):
+            raise ValueError
+        label = f"USDCNH − USDCNY {end} NY17"
+        if now >= due:
+            return f"{label} · STALE by {(now.astimezone(ny).date()-due.date()).days+1} NY calendar day(s), withheld"
+        if (type(r["n"]) is not int or not 60 <= r["n"] <= 252 or not day(r["first"]) < day(r["last"]) < end
+                or not number(r["basis"], 120000) or not number(r["pct"], 100) or r["pct"] < 0):
+            raise ValueError
+        line = f"{label} · {r['basis']:+.1f} pips P{r['pct']:.1f} vs {r['n']} prior"
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return "USDCNH − USDCNY · comparison unavailable"
+    try:
+        q = r["fix"]
+        days = (end-day(q["base"])).days
+        if (q["d"] != r["as_of"] or days not in (7, 28) or r[f"w{days//7}"]["base"] != q["base"]
+                or not all(number(q[k], 240000) for k in ("cnh", "cny", "cnh_change", "cny_change"))
+                or abs(q["cnh"]-q["cny"]-r["basis"]) > .101):
+            raise ValueError
+        return (line + f" · spot − PBoC 09:15 Shanghai fix (CNH then CNY) {q['cnh']:+.1f}/{q['cny']:+.1f} pips "
+                f"(Δ{days//7}w {q['cnh_change']:+.1f}/{q['cny_change']:+.1f} vs {q['base']})")
+    except (KeyError, TypeError, ValueError):
+        return line + " · matched PBoC gap unavailable"
+
+
 def fmt(x, nd=2):
     if x is None:
         return "n/a"
@@ -177,6 +225,8 @@ def driver_comparisons(today, now=None):
                    f"rolling / frozen {pair(m['resid_1m'], q['residual'], 1000)} pp")
     except Exception:
         out.append("SPX refit comparison unavailable")
+    if targets and d.get("rmb") is not None:
+        out.append(rmb_line(d, now))
     try:
         d = get("flows-data/flows.json", timeout=10)
         m = d["matched_4w"]
