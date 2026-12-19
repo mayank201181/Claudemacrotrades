@@ -2614,6 +2614,12 @@ a compliance view). Details in `docs/history.md`.
     the end of "Compile daily macro event preview" (06:05). Saved + verified by reload; text in project files
     `gemini_coverage_upgrade/`. Rollback = delete those paragraphs + Save. Pipeline Neon and Fable untouched. Check:
     footer + items in `dash.feeds` Tue 22 Dec, verdict after ten common dates (~Wed 30 Dec).
+    Same day, his ask ("a common set of files on facts for all models"): `input_bundle_latest` gained section 0b KEY
+    FACTS at the top (FX expiries $1bn+ within 1% of spot, FUNDING/CREDIT lines, K3 releases due, pointers to
+    gfeed_flows for the CNY fix vs estimate and Asia flow streaks); PR #760, Codex clear, live copy in project files
+    `bundle/` = main. All five editions read the bundle (Neon from 20 Dec, Pipeline Neon via macro-pipeline-digest #12).
+    Found: FRED fredgraph.csv 403s from the cloud on 19 Dec, so the pack's CREDIT/FUNDING lines were n/a (NY Fed API
+    works); passed to the market-pack owner.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
