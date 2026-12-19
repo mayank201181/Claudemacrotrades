@@ -82,7 +82,7 @@ def invert(option,forward):
     return iv,metrics(iv)[1]
 
 
-def from_report(archive,bars):
+def from_report(archive,bars,*,wing_samples=None):
     cutoff=date.fromisoformat(re.search(r"(\d{4}_\d\d_\d\d)",Path(archive).name)[1].replace("_","-"))
     points=defaultdict(list);options=[];seen=set()
     clock={pair:[int(ts) for ts,v in seq] for pair,seq in bars.items()}
@@ -155,6 +155,9 @@ def from_report(archive,bars):
         pts=[v for d in range(desc[1]-5,desc[1]+6) for when,v in points[p,d] if when<=ts]
         res=invert(desc,s+(median(pts) if len(pts)>=3 else 0.))
         if res is not None and .35<=res[1]<=.65:samples[p].append((res[0],uid))
+        if wing_samples is not None and res is not None and .20<=round(res[1],6)<=.30:
+            # Private, independent Brent-solver sample. Never include in the CSV.
+            wing_samples.append((p, desc[1], len(pts)>=3, res[0]*100, desc[2]*res[1]))
     return {p:dict(pair=p,date=str(cutoff),count=len(values),iv=median(v for v,i in values),
                    file=Path(archive).name) for p,values in samples.items()}
 

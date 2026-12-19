@@ -227,8 +227,88 @@ def check_samples(row, compare):
                     x['matched'] <= min(x['n'], x['prior_n']), 'invalid weekly match')
 
 
+def options(doc, compare, symbols, *, compact=False):
+    """Allow only current derived cells with internally consistent support."""
+    from .fx_options import CURRENCY, MIN_HISTORY, MIN_N, schedule, weekdays_back
+    keys = 'due_date report_date history_days week_days calendar events smile moves'.split()
+    exact_keys(doc, keys)
+    for k in ('report_date', 'due_date'):
+        require(compare and doc[k] == compare.get(k), 'mismatched option report')
+    stamp = doc['report_date']
+    end = date.fromisoformat(stamp) if stamp else None
+    number(doc['history_days'], 0, 524, True)
+    number(doc['week_days'], 0, 5, True)
+    require(doc['history_days'] is not None and doc['week_days'] is not None and
+            doc['week_days'] <= doc['history_days'] and (end or not doc['history_days']), 'invalid option history')
+    state, events, tail = schedule(end) if end else ('unverified', [], [])
+    require(doc['calendar'] == state and doc['events'] == events, 'wrong event calendar')
+    common = 'symbol date ndo basis value p prior_n change state'.split()
+    smile = 'metric tenor start n n_call n_put n_atm'.split()
+    moves = 'events week_n week_min week_max month_n month_min month_max'.split()
+    seen = set()
+    for key in ('smile', 'moves'):
+        move = key == 'moves'
+        limit = 3 if compact else len(symbols)*(4 if move else len(TENORS)*8)
+        for r in bounded_list(doc[key], limit):
+            exact_keys(r, common + (moves if move else smile))
+            sym = r['symbol']
+            require(end and stamp == doc['due_date'] and doc['week_days'] and sym in symbols and re.fullmatch('[A-Z]{6}', sym)
+                    and r['date'] == stamp and type(r['ndo']) is bool and r['basis'] in ('spot', 'forward'),
+                    'invalid option sample')
+            ident = (sym, r['ndo'], r['basis'], r.get('tenor'), r.get('metric'))
+            require(ident not in seen, 'duplicate option sample')
+            seen.add(ident)
+            for k in (('week_n', 'month_n') if move else ('n', 'n_call', 'n_put')):
+                number(r[k], 0 if move else 1, 1_000_000, True)
+                require(r[k] is not None, 'missing option count')
+            if move:
+                targets = [e for e in events if CURRENCY[e['name']] in (sym[:3], sym[3:])]
+                require(targets and r['events'] == [e['name'] for e in targets], 'incorrect event set')
+                after = max((date.fromisoformat(e['date'])-end).days for e in targets)
+                before = min(((date.fromisoformat(e['date'])-end).days for e in tail
+                              if CURRENCY[e['name']] in (sym[:3], sym[3:])), default=11)
+                for name, tenor in (('week', 5), ('month', 21)):
+                    low, high = r[name+'_min'], r[name+'_max']
+                    if not r[name+'_n']:
+                        require(low is None and high is None, 'unsupported expiry')
+                    else:
+                        require(type(low) is int and type(high) is int and
+                                BUCKETS[tenor][0] <= low <= high <= BUCKETS[tenor][1] and
+                                (tenor != 5 or after < low <= high < before), 'wrong event exposure')
+                support = min(r['week_n'], r['month_n'])
+                require(max(r['week_n'], r['month_n']) > 0, 'no expiry evidence')
+            else:
+                require(r['metric'] in ('rr', 'bf') and type(r['tenor']) is int and r['tenor'] in TENORS
+                        and r['start'] in weekdays_back(end, 5), 'invalid smile label')
+                support = r['n']
+                require(support <= min(r['n_call'], r['n_put']), 'unmatched wings')
+                if r['metric'] == 'bf':
+                    number(r['n_atm'], support, 1_000_000, True)
+                    require(r['n_atm'] is not None, 'butterfly lacks centre')
+                else:
+                    require(r['n_atm'] is None, 'unexpected RR centre')
+            n = r['prior_n']
+            number(n, 0, min(doc['history_days'] - 1, 523 if move else 104), True)
+            require(n is not None, 'missing comparison count')
+            if r['state'] == 'ok':
+                number(r['value'], 0 if move else -150, 150)
+                number(r['p'], 0, 100)
+                number(r['change'], -300, 300)
+                require(support >= MIN_N and r['value'] is not None and (r['p'] is not None) == (n >= MIN_HISTORY)
+                        and (r['p'] is not None or r['change'] is not None and n > 0), 'unsupported option statistic')
+            else:
+                require(not compact and all(r[k] is None for k in ('value','p','change')) and
+                        (r['state'] == 'thin' and support < MIN_N or
+                         r['state'] == 'history' and support >= MIN_N and n < MIN_HISTORY or
+                         move and (r['state'] == 'elapsed' or
+                                   r['state'] in ('inverted','negative') and support >= MIN_N)),
+                        'inconsistent missing option estimate')
+
+
 def brief(doc,universe,stamped):
-    record(doc,'as_of build_id dtcc_compare '+' '.join(BRIEFS),BRIEFS,[*BRIEFS,'dtcc_compare'])
+    record(doc,'as_of build_id dtcc_compare fx_options '+' '.join(BRIEFS),BRIEFS,[*BRIEFS,'dtcc_compare','fx_options'])
+    if 'fx_options' in doc:
+        options(doc['fx_options'], doc.get('dtcc_compare'), universe, compact=True)
     if 'dtcc_compare' in doc:
         c = doc['dtcc_compare']
         counts = 'pairs unsupported checked prior_checked observed prior_observed matched unverified'.split()
@@ -261,7 +341,7 @@ def brief(doc,universe,stamped):
 
 def catalog(index):
     nested=('universe','coverage','cboe','dtcc','brief','views')
-    record(index,['schema','as_of','build_id','fx_history',*nested],nested,nested)
+    record(index,['schema','as_of','build_id','fx_history','fx_options',*nested],nested,(*nested,'fx_options'))
     require(index.get('fx_history') in (None, 'ny17-v1'), 'unknown FX history convention')
     require(index['schema']==1,'unknown index version')
     symbols=set()
@@ -311,6 +391,11 @@ def catalog(index):
         elif name=='complete':require(type(v) is bool,'invalid DTCC completion status')
         else:number(v,0,integer=True)
     brief(index['brief'],symbols,False)
+    if 'fx_options' in index or 'fx_options' in index['brief']:
+        from .fx_options import digest
+        fx = {a['symbol'] for a in index['universe'] if a.get('asset_class') == 'fx' and not a['stale']}
+        options(index.get('fx_options'), index['brief'].get('dtcc_compare'), fx)
+        require(index['brief'].get('fx_options') == digest(index['fx_options']), 'inconsistent option brief')
     if 'dtcc_compare' in index['brief']:
         actual = coverage_counts(index['universe'])
         require(all(index['brief']['dtcc_compare'][k] == v for k,v in actual.items()), 'wrong DTCC coverage')

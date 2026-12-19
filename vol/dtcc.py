@@ -132,7 +132,7 @@ def extract_day(path,day,lookup):
             else:options.append((typ,sym,e,ts,v))
         except (tape.Rejected,OverflowError):continue
     for refs in fwds.values():refs.sort()
-    accepted=defaultdict(list)
+    accepted=defaultdict(list);wings=defaultdict(list)
     for typ,sym,e,ts,(k,spot,side,premium,days) in options:
         span=5 if days<=40 else 15
         points=[]
@@ -145,9 +145,12 @@ def extract_day(path,day,lookup):
         f=spot+median(points) if use_forward else spot
         try:iv,delta=tape._invert(f,k,days,premium,side)
         except tape.Rejected:continue
-        if .35<=abs(delta)<=.65:
-            accepted[sym].append([iv*100,days,int(typ=='NDO'),int(use_forward),delta])
-    return dict(version=VERSION,date=day,raw=raw,atm=dict(accepted),
+        # Keep the ATM schema and population unchanged. Wings stay in the
+        # encrypted cache and never enter the existing ATM or triangle jobs.
+        if .35<=abs(delta)<=.65 or tape.wing_25(delta):
+            book=accepted if .35<=abs(delta)<=.65 else wings
+            book[sym].append([iv*100,days,int(typ=='NDO'),int(use_forward),delta])
+    return dict(version=VERSION,date=day,raw=raw,atm=dict(accepted),wings=dict(wings),
                 spot_gaps=sorted(gaps) if dated and not malformed else None)
 
 
@@ -258,6 +261,18 @@ def raw_name(day):
     return 'CFTC_CUMULATIVE_FOREX_'+day.replace('-','_')+'.zip'
 
 
+def wing_replay(base, day):
+    """Upgrade old ATM-only days separately. Never replace a good ATM receipt.
+
+    Keep both groups from a single pass over the archive with the same spot
+    history. Never splice off-centre trades onto an old or revised ATM mark.
+    """
+    name=day+'.json.gz'
+    path=base/'days'/name
+    return (path.is_file() and not (base/'wing_replay'/name).exists()
+            and 'wings' not in read_json(path))
+
+
 def replay(cache,archives,bars,as_of,workers=3,start=None):
     root=Path(cache)/'vol'/'dtcc'/'days';root.mkdir(parents=True,exist_ok=True)
     lower=start or (date.fromisoformat(as_of)-timedelta(days=731)).isoformat()
@@ -265,8 +280,12 @@ def replay(cache,archives,bars,as_of,workers=3,start=None):
     jobs=[]
     for p in paths:
         d=p.name[-14:-4].replace('_','-')
-        if lower<=d<=as_of and date.fromisoformat(d).weekday()<5 and not(root/(d+'.json.gz')).exists():
-            jobs.append((p,d,root/(d+'.json.gz')))
+        if lower<=d<=as_of and date.fromisoformat(d).weekday()<5:
+            target=root/(d+'.json.gz')
+            if not target.exists():
+                jobs.append((p,d,target))
+            elif wing_replay(root.parent,d):
+                jobs.append((p,d,root.parent/'wing_replay'/target.name))
     with ProcessPoolExecutor(workers,initializer=init_worker,initargs=(bars,)) as pool:
         for i,(day,n,kept,err) in enumerate(pool.map(reprocess,jobs,chunksize=1)):
             if err or i%20==0:print(day,n,kept,err or '',flush=True)
@@ -344,6 +363,16 @@ def refresh(cache,as_of,budget=210,workers=2,*,force=False):
         latest_due=False
     pending=(recent[::-1] if latest_due else [])+sorted(missing,key=lambda d:(attempted.get(d,0),-date.fromisoformat(d).toordinal()))
     jobs=list(dict.fromkeys(pending))[:28]
+    # Piggyback on scheduled work only, after all normal refreshes. Use spare
+    # slots in the same time and request budget. A failed upgrade must not
+    # affect core coverage, retry order, weekly verification or ATM history.
+    wing_attempts=state.get('wing_attempts',{})
+    upgrades=set()
+    if jobs and len(jobs)<28:
+        for d in sorted(reversed(dates),key=lambda x:wing_attempts.get(x,0)):
+            if d not in jobs and d not in partial and wing_replay(base,d):
+                jobs.append(d);upgrades.add(d)
+                if len(jobs)==28:break
     processed=0;errors={} if jobs else dict(state.get('errors',{}));old_deadline=SHARED.deadline
     if jobs:
         deadline=started+max(1,budget)
@@ -373,11 +402,17 @@ def refresh(cache,as_of,budget=210,workers=2,*,force=False):
                         if time.monotonic()>=deadline:break
                         sources=[]
                         for p,d,dest in download.map(load,jobs[off:off+max(1,workers)*2]):
-                            attempted[d]=int(time.time())
-                            if p is None:errors[d]=dest
-                            else:sources.append((p,d,dest))
+                            (wing_attempts if d in upgrades else attempted)[d]=int(time.time())
+                            if p is not None:sources.append((p,d,dest))
+                            elif d not in upgrades:errors[d]=dest
                         for (p,d,dest),(_,_,_,err) in zip(sources,parse.map(reprocess,sources),strict=True):
                             target=days/(d+'.json.gz')
+                            if d in upgrades:
+                                if not err and not failures and read_json(dest).get('spot_gaps') is not None:
+                                    replay_dir=base/'wing_replay'
+                                    replay_dir.mkdir(exist_ok=True)
+                                    os.replace(dest,replay_dir/target.name)
+                                continue
                             if err:errors[d]=err;continue
                             if failures:
                                 # Record genuine observed marks on first acquisition, but retry the
@@ -394,6 +429,7 @@ def refresh(cache,as_of,budget=210,workers=2,*,force=False):
         rows=aggregate(cache,as_of)
     else:rows=int(state.get('rows',0))
     state.update(as_of=as_of,rows=rows,partial=sorted(partial.intersection(dates)),
+                 wing_attempts={d:v for d,v in wing_attempts.items() if d in dates},
                  attempted={d:v for d,v in attempted.items() if d in dates},errors=errors)
     put_state(state_path,state)
     result=status_snapshot(cache,dates,rows,processed,len(errors),time.monotonic()-started,partial)

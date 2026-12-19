@@ -244,6 +244,11 @@ def vol(today, now=None):
     out = [f"### 2c VOL (Vol tab) built as of {d.get('as_of')} ({fresh(d.get('as_of'), today)}); IV rows carry their own observation date"]
     if d.get("dtcc_compare"):
         out.append(_sample_line(d, today, "dtcc_compare", now))
+    if d.get("fx_options"):
+        try:
+            out.append(_deskpack_module().fx_option_line(d, today, fresh, now))
+        except Exception:  # An older project-files copy must not cost the rest of 2c.
+            out.append(f"FX options · DTCC unavailable on {today}")
     for key, title in (("iv_high", "IV high vs own history"), ("iv_low", "IV low"), ("iv_rv_high", "IV/RV high"),
                        ("iv_rv_low", "IV/RV low"), ("travelling_more", "Ranges travelling MORE than usual"),
                        ("travelling_less", "Ranges travelling LESS than usual")):
