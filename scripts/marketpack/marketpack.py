@@ -3209,7 +3209,8 @@ R_BOARD = [("US", ("2Y", "5Y", "10Y", "30Y")), ("DE", ("2Y", "5Y", "10Y", "30Y")
            ("CA", ("2Y", "5Y", "10Y", "30Y")), ("KR", ("3Y", "10Y")), ("IN", ("2Y", "10Y")), ("SG", ("2Y", "10Y")),
            ("CN", ("2Y", "10Y")), ("TW", ("10Y",)), ("TH", ("10Y",)), ("MY", ("10Y",)), ("ID", ("10Y",)),
            ("PH", ("10Y",)), ("HK", ("10Y",))]
-# Normal publication lag in weekdays: BoE, RBA F2 and BoC files arrive one to two business days after the close.
+# Normal publication lag in weekdays (BoE, RBA F2 and BoC files arrive one to two business days after the close):
+# printed beside a BEHIND row as information; a row is BEHIND whenever the last completed close is missing.
 R_LAG = {"BoE": 2, "RBA F2": 2, "Bank of Canada": 2}
 R_NAME = {"US": "UST", "DE": "Bund", "UK": "Gilt", "JP": "JGB", "AU": "ACGB", "NZ": "NZGB", "CA": "GoC", **GOV_NAME}
 R_CURVES = [("US", "2Y", "10Y"), ("US", "5Y", "30Y"), ("DE", "2Y", "10Y"), ("UK", "2Y", "10Y"), ("JP", "2Y", "10Y"),
@@ -3295,16 +3296,36 @@ def _r_official(H, short):
     except Exception as e:  # noqa: BLE001
         failed.append(f"CA BoC ({type(e).__name__})")
     # New Zealand (RBNZ refuses cloud clients) and the UK 2Y: Trading Economics, levels to 0.01
+    # TE prints the live quote. A session still open at build time (NZ at 06:38 SGT is mid-morning) is never stored as
+    # a close: its previous close (quote minus TE's own day change) goes in under the previous weekday instead.
     for mkt, slug, keep in (("NZ", "new-zealand", ("2Y", "5Y", "10Y")), ("UK", "united-kingdom", ("2Y",))):
         try:
             for ten, y, d1, _m1, ds in _te_page(mkt, slug):
                 d = _te_date(ds)
-                if d and ten in keep:
+                if not (d and ten in keep):
+                    continue
+                if _r_session_closed(mkt, d):
                     _put(H, "gov", mkt, ten, d, y, "TE")
                     _put(H, "gov_d1", mkt, ten, d, d1, "TE")
+                else:
+                    prev = dt.date.fromisoformat(d) - dt.timedelta(days=1)
+                    while prev.weekday() >= 5:
+                        prev -= dt.timedelta(days=1)
+                    _put(H, "gov", mkt, ten, prev.isoformat(), round(y - d1, 4), "TE")
         except Exception as e:  # noqa: BLE001
             failed.append(f"{mkt} TE ({type(e).__name__})")
     return failed
+
+
+R_CLOSE = {"NZ": ("Pacific/Auckland", 17, 0), "UK": ("Europe/London", 16, 30)}
+
+
+def _r_session_closed(mkt, date_iso, now=None):
+    """True once the market's local session for `date_iso` has closed (TE rows only)."""
+    tz, hh, mm = R_CLOSE[mkt]
+    z = ZoneInfo(tz)
+    close = dt.datetime.combine(dt.date.fromisoformat(date_iso), dt.time(hh, mm), z)
+    return (now or NOW) >= close
 
 
 def _r_stats(ser):
@@ -3372,8 +3393,10 @@ def section_r(outdir):
             stats[code] = s
             dp = 3 if mkt == "JP" else 2
             od = _r_overdue(s["date"])
-            if od > R_LAG.get(s["src"], 1):
-                stale.append(f"{code} (last {s['date']}, {od} sessions behind)")
+            if od >= 1:
+                lag = R_LAG.get(s["src"], 0)
+                stale.append(f"{code} (last {s['date']}, {od} session{'s' if od > 1 else ''} behind"
+                             + (", within the publisher's normal lag" if od <= lag else "") + ")")
             trend = ("n/a" if s["ma100"] is None else "up" if s["ma20"] > s["ma100"] else "down")
             def fm(x, f):
                 return "n/a" if x is None else format(x, f)
@@ -3382,7 +3405,7 @@ def section_r(outdir):
                      f"{_bp(s['m1'])} | {_bp(s['m3'])} | {fm(s['sig'], '+.1f')} | {trend} | {s['turn']} | "
                      f"{fm(s['mad'], '.1f')} | {fm(floor, '.1f')} | {fm(s['pct'], '.0f')} | {s['src']}")
             marks.append(f"YLD|{code}|{s['date']}|{s['last']:.3f}|{s['src']}")
-            if s["sig"] is not None and abs(s["sig"]) >= 1.5 and od <= 1:
+            if s["sig"] is not None and abs(s["sig"]) >= 1.5 and od == 0:
                 movers.append((abs(s["sig"]), f"{code} 1w {_bp(s['w1'])}bp (sig {s['sig']:+.1f})"))
     L.append("MOVERS (|sig| >= 1.5, current rows): " + (", ".join(m for _a, m in sorted(movers, reverse=True)) or "none"))
     L.append("### R2. CURVES AND SPREADS TO UST 10Y (bp; changes over the same windows, on dates both legs printed)")
@@ -3407,11 +3430,12 @@ def section_r(outdir):
              "fill, stop and target are tested on these daily closes only; a code not listed has no mark today)")
     L += marks
     if stale:
-        L.append("STALE beyond the publisher's normal lag (BoE, RBA, BoC: 2 weekdays; others 1): cite the level with its "
-                 "date, never as today's; a YLD card on it is filled or marked only at a newer close: " + ", ".join(stale))
+        L.append("BEHIND (no close yet for the last completed weekday session; BoE, RBA F2 and BoC normally publish one "
+                 "to two weekdays late): cite the level with its date, never as today's; a YLD card on it is filled, "
+                 "stopped or marked only at a newer close: " + ", ".join(stale))
     if failed:
         L.append("Not loaded: " + "; ".join(failed))
-    status = f"{len(marks)} yields" + (f", {len(stale)} stale" if stale else "") + (f", {len(failed)} failed" if failed else "")
+    status = f"{len(marks)} yields" + (f", {len(stale)} behind" if stale else "") + (f", {len(failed)} failed" if failed else "")
     return L, status
 
 
@@ -3431,7 +3455,7 @@ HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026
 12. Footer line: "Market pack: <build time> · A <n> assets · B <n> futures · D <DTCC date> · E <n> headlines · G <fund pack date> · H <credit state>/<cycle stage> · I <tag> · J <status> · K <status> · L <status> · R <status>", or "Market pack: not found / stale (<date>)" if the file is missing or built more than 20 hours before the run; then fall back to web-searched TAPE levels and skip items 2 to 11.
 13. FACTS BLOCK (added 13 Dec 2026): section K holds the US curve and real yields from the Treasury, policy rates in force and which releases are out or still due by the build clock, with its own HOW TO USE (K4). Where K and a web figure differ, K wins unless you cite the publisher.
 14. LAGGARD SCAN (added 14 Dec 2026, owner's ask, rule R90): section L lists markets whose 1w, 1m or 3m move lags what their beta to a peer basket implied (1Y/2Y swap/OIS rates from DTCC prints, USD pairs at 17:00 New York), the catch-up direction, and the momentum-turn trigger (a close beyond MA5 or the prior 5-day close range that way) with its levels and ARMED/TRIGGERED status. The rule of that name says where it prints. Copy the levels from L; a THIN row (fewer than 10 DTCC prints in 5 days) is named as thin; a STALE L is not cited.
-15. RATES BOARD AND YIELD MARKS (added 19 Dec 2026, owner's ask, rule R99): section R prints one board of government yields for the R99 universe (US, Bund, Gilt, JGB, ACGB, NZGB, Canada, KTB, IGB, SGS, CGB and other Asia 10Y) with 1d/1w/1m/3m changes, sig, MA20 vs MA100 trend, the 5-day turn, MAD20 and R99's stop floor, curves and 10Y spreads to UST (R2), and R3 YIELD MARKS: the official daily closes that YLD:<code> cards fill, mark, stop and target on. Copy levels and dates from R; a STALE row is cited with its date and a YLD card on it waits; a code R3 does not list has no mark today."""
+15. RATES BOARD AND YIELD MARKS (added 19 Dec 2026, owner's ask, rule R99): section R prints one board of government yields for the R99 universe (US, Bund, Gilt, JGB, ACGB, NZGB, Canada, KTB, IGB, SGS, CGB and other Asia 10Y) with 1d/1w/1m/3m changes, sig, MA20 vs MA100 trend, the 5-day turn, MAD20 and R99's stop floor, curves and 10Y spreads to UST (R2), and R3 YIELD MARKS: the official daily closes that YLD:<code> cards fill, mark, stop and target on. Copy levels and dates from R; a BEHIND row is cited with its date and a YLD card on it waits; MOVERS lists current rows only; a code R3 does not list has no mark today."""
 
 
 def main():

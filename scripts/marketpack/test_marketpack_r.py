@@ -36,6 +36,16 @@ def test_overdue_counts_weekdays():
     assert m._r_overdue((m.NOW.date() + dt.timedelta(days=3)).isoformat()) == 0
 
 
+def test_te_session_closed():
+    utc = dt.timezone.utc
+    # 06:38 SGT Fri 18 Dec = 11:38 NZDT: the NZ session of 18 Dec is still open, the UK session of 17 Dec is closed
+    now = dt.datetime(2026, 12, 17, 22, 38, tzinfo=utc)
+    assert not m._r_session_closed("NZ", "2026-12-18", now)
+    assert m._r_session_closed("NZ", "2026-12-17", now)
+    assert m._r_session_closed("UK", "2026-12-17", now)
+    assert not m._r_session_closed("UK", "2026-12-18", now)
+
+
 def test_lag_table():
     assert m.R_LAG["BoE"] == 2 and m.R_LAG.get("Bundesbank", 1) == 1
 
