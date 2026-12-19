@@ -707,6 +707,46 @@ def build(out_dir):
     return doc
 
 
+def haven_risk(ch, hist_start):
+    """DXY % per -1% SPX. Both betas describe co-movement, not a causal response.
+
+    The original R37 slope has its own down-day intercept. The continuous
+    fit pools all sessions at zero: y = a + b*x + c*min(x, 0). A separate
+    down-day intercept would simply reproduce the two split-sample fits.
+    This assumes continuity, not that conditioning on x alone biases OLS.
+    """
+    if ch.empty:
+        return {}
+    x, y = ch["SPX"].to_numpy(), ch["DXY"].to_numpy()
+
+    def estimate(win, end):
+        a, b = x[max(0, end-win):end], y[max(0, end-win):end]
+        down = a < 0
+        if down.sum() < 6 or not np.isfinite([a, b]).all():
+            return None, None
+        var = np.var(a[down], ddof=1)
+        old = -float(np.cov(a[down], b[down])[0, 1] / var) if var else None
+        if len(a) < win or (a > 0).sum() < 6:
+            return old, None
+        beta, _, full = fit_model(b, np.column_stack([a, np.minimum(a, 0)]))
+        return old, -float(beta[1] + beta[2]) if full else None
+
+    out = {"to": ch.index[-1].isoformat()}
+    for win in (SHORT, LONG):
+        old, hinge = estimate(win, len(ch))
+        # Same cadence as the original 60d rank. Only earlier end dates qualify.
+        hist = [estimate(win, i) for i in range(win, len(ch), 5) if ch.index[i - 1] >= hist_start]
+        old_hist = [v for v, _ in hist if v is not None]
+        hinge_hist = [v for _, v in hist if v is not None]
+        out[f"hedge{win}"] = rnd(old)
+        out[f"hinge{win}"] = rnd(hinge)
+        out[f"hinge{win}_pct5y"] = pct_rank(hinge_hist, hinge)
+        if win == LONG:
+            out["hedge60_pct5y"] = pct_rank(old_hist, old)
+            out["hedge60_med5y"] = rnd(np.median(old_hist)) if old_hist else None
+    return out
+
+
 def dollar_block(levels, kinds, rates_note, hist_start):
     out = {"rates": [], "risk": {}, "sell_america": None}
     for key, pair, usd_base in (("DIFF_EUR", "EURUSD", False), ("DIFF_JPY", "USDJPY", True)):
@@ -737,18 +777,7 @@ def dollar_block(levels, kinds, rates_note, hist_start):
                              "spread_pct_spark": weekly_spark(spread_percentiles)})
     # DXY on SPX down days, 20d and 60d, with 5y percentile of the 60d read
     if "DXY" in levels and "SPX" in levels:
-        ch = aligned(levels, kinds, ["DXY", "SPX"])
-        def hedge(win, end):
-            w = ch.iloc[max(0, end - win):end]
-            dn = w[w["SPX"] < 0]
-            if len(dn) < 6 or dn["SPX"].var() == 0:
-                return None
-            return -float(np.cov(dn["SPX"], dn["DXY"])[0, 1] / dn["SPX"].var())
-        h20, h60 = hedge(20, len(ch)), hedge(60, len(ch))
-        hist = [hedge(60, i) for i in range(60, len(ch), 5) if ch.index[i - 1] >= hist_start]
-        out["risk"] = {"hedge20": rnd(h20, 3), "hedge60": rnd(h60, 3), "hedge60_pct5y": pct_rank([v for v in hist if v is not None], h60),
-                       "hedge60_med5y": rnd(float(np.median([v for v in hist if v is not None])), 3) if hist else None,
-                       "to": ch.index[-1].isoformat()}
+        out["risk"] = haven_risk(aligned(levels, kinds, ["DXY", "SPX"]), hist_start)
     if all(k in levels for k in ("DXY", "SPX", "UST10")):
         df = pd.DataFrame({k: levels[k] for k in ("DXY", "SPX", "UST10")}).dropna()
         sa = (df["SPX"] < df["SPX"].shift(1) * 0.995) & (df["UST10"] > df["UST10"].shift(1)) & (df["DXY"] < df["DXY"].shift(1))

@@ -86,7 +86,20 @@
         + `<br><span class="small">USD vs ${esc(r.ccy)} 1m ${mv(r.usd_1m, '%')}, of which the rate model explains ${mv(r.rate_model_1m, '%')} <span class="muted">(daily fit over 120 sessions, corr ${f(r.corr120)})</span>${ok(r.usd_1m) && ok(r.rate_model_1m) && Math.abs(r.usd_1m) >= 0.3 ? (Math.sign(r.usd_1m) === Math.sign(r.rate_model_1m) && Math.abs(r.rate_model_1m) >= Math.abs(r.usd_1m) / 2 ? ' · <b>rates explain most of it</b>' : ' · <b>most of the move is not rates</b>') : ''}</span>`);
     }
     const rk = D.risk || {};
-    if (ok(rk.hedge60) || ok(rk.hedge20)) L.push(`<b>Haven test</b>: DXY per −1% S&P on S&P down days ${s(rk.hedge20)}% (20d), ${s(rk.hedge60)}% (60d) <span class="muted small">· ${through(rk.to, esc, 'SPX', 'DXY')} · 60d is the ${ord(rk.hedge60_pct5y)} of 5y, 5y median ${s(rk.hedge60_med5y)}% · + = dollar acts as a haven</span>`);
+    if ('hinge60' in rk && !window.MacroDeskLag?.published?.(d.built_at, rk.to)) {
+      L.push('<b>Haven test</b> · comparison withheld pending valid publication and observation dates');
+    } else if (rk.to && (ok(rk.hedge60) || ok(rk.hedge20) || 'hinge60' in rk)) {
+      const slope = n => ok(rk['hinge' + n])
+        ? `${mv(rk['hinge' + n], '%', 3)} (${n}d · ${ord(rk['hinge' + n + '_pct5y'])} of 5y)`
+        : `${n}d unavailable`;
+      const hinge = 'hinge60' in rk
+        ? `<br><b>Full-sample down slope</b> ${slope(20)}, ${slope(60)}
+           <span class="muted small">· assumes up and down fits meet at zero · requires six moves each way · descriptive only</span>`
+        : '';
+      L.push(`<b>Haven test</b> · DXY per −1% S&amp;P move · + means a stronger dollar ${through(rk.to, esc, 'SPX', 'DXY')}
+        <br><b>Down days only (R37)</b> ${mv(rk.hedge20, '%', 3)} (20d), ${mv(rk.hedge60, '%', 3)} (60d)
+        <span class="muted small">· 60d ${ord(rk.hedge60_pct5y)} of 5y, median ${mv(rk.hedge60_med5y, '%', 3)}</span>${hinge}`);
+    }
     const sa = D.sell_america;
     if (sa) L.push(`<b>Sell-America days</b> (S&P down more than 0.5%, UST 10y yield up, DXY down) in the last 20 sessions: ${sa.count20}${sa.dates?.length ? ` <span class="muted small">(${esc(sa.dates.join(', '))})</span>` : ''} <span class="muted small">${through(sa.to, esc, 'SPX', 'UST10', 'DXY')} · 5y average ${f(sa.avg5y, 1)}, ${ord(sa.pct5y)}</span>`);
     const cf = D.cftc || {};
@@ -99,7 +112,7 @@
       <div class="row"><b>What's driving the dollar</b> <span class="muted small">DXY to ${esc(dxy?.last_date || '—')} · built ${esc(sgt(d.built_at))}</span></div>
       <div class="dv-tag">${esc(R.tag || '—')}</div>
       <ul class="dv-lines">${L.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <p class="note" style="margin:8px 0 0">The tag uses R37 thresholds. Rates-led means the 2y spread moved with USD over 1m (USD move ≥0.3%). The haven tests use ±0.10% per −1% S&amp;P over 60 and 20 sessions respectively. Sell-America requires 3 of 20 days. CFTC extremes use the bottom and top deciles. Here both official rate legs must share a date. Market pack I can carry or extend a leg with a live change.</p>
+      <p class="note" style="margin:8px 0 0">The tag uses R37 thresholds. Rates-led means the 2y spread moved with USD over 1m (USD move ≥0.3%). The tag uses the down-day regressions (+0.10% over 60 sessions or −0.10% over 20 per −1% S&amp;P). Sell-America requires 3 of 20 days. CFTC extremes use the bottom and top deciles. Here both official rate legs must share a date. Market pack I can carry or extend a leg with a live change.</p>
     </div>`;
   }
 

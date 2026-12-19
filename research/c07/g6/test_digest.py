@@ -31,9 +31,10 @@ def test_digest_comparisons(monkeypatch):
     monkeypatch.setattr(deskpack, "get", get)
     monkeypatch.setattr(bundle, "get", get)
     lines = deskpack.driver_comparisons(today, now)
-    assert len(lines) == 4 and all(len(s) < 180 and "unavailable" not in s for s in lines)
+    assert len(lines) == 5 and all(len(s) < 180 and "unavailable" not in s for s in lines)
     assert all(str(now.date()) in s for s in lines[:2])
-    assert all(docs["flows"]["week_end"] in s for s in lines[2:])
+    assert all(docs["flows"]["week_end"] in s for s in lines[2:4])
+    assert "DXY %" in lines[4] and str(now.date()) in lines[4]
     assert any("Peer check" in s and "class changed" in s for s in bundle.laggards(today, now))
     row = dict(docs["laggards"]["rates"]["1Y"][0], key="CNY repo 1Y")
     assert "CNY repo 1Y" in bundle.peer_comparison([row], today)
