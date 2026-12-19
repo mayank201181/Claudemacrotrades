@@ -2106,6 +2106,9 @@ a compliance view). Details in `docs/history.md`.
     D05 week-ahead 19 Dec (prompt PR #745, output draft PR #749; Saturday 08:13 run missed, Mac app closed, 12:00 retry ran):
     USDKRW below its 200d fell into ~30 Dec in 12/13 years; after a BoJ-day USDJPY rise, +5 fell only 2/6; SET fell after
     9/10 surprise BoT cuts; Nov core PCE implied 0.193% m/m vs 0.2%. Bundle latest.json = D05.
+    19 Dec: R100 (both books, in force same day; live rule only, no repo copy) makes every run re-judge open and
+    pending cards against research that landed since they were written. New Research tab (PR #784) reads it from the
+    database; the daily batch appends each run there. Seasonality-story study and Sources tab regrouping: own threads.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
