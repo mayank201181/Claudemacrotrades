@@ -345,6 +345,7 @@
       else if (state.tab === 'themes') await renderThemes();
       else if (state.tab === 'trades') await renderTrades();
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
+      else if (state.tab === 'cftc' || state.tab === 'seasonality') await scannerBox(state.tab === 'cftc' ? 'cftc' : 'seasonal');
     } finally {
       refreshing = false;
     }
