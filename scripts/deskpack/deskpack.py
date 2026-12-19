@@ -17,7 +17,7 @@ import datetime as dt
 import hashlib
 import json
 import re
-from statistics import median
+from statistics import median, stdev
 import urllib.request
 
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
@@ -528,7 +528,7 @@ def seasonality(today):
         raise ValueError("mixed editions")
     data = json.loads(text)
     h = meta["horizons"].index(5)
-    hits, eligible = [], 0
+    hits, ranked, eligible = [], [], 0
     # At 5/5 a qualifying sample has the median absolute magnitude. Reuse
     # a single bit for observations rolled into the same calendar year.
     universe, candidates = set(), []
@@ -553,6 +553,11 @@ def seasonality(today):
         mid = median(recent)
         if abs(mid) < floor or any(v*mid <= 0 for v in recent):
             continue
+        # Same unit-free comparison as seasonality.build.summary, restricted
+        # to this digest's confirmed inputs and selected entry date.
+        sd = stdev(recent)
+        if sd:
+            ranked.append((-abs(mid)/sd, ident, mid/scale, unit))
         older = [x for x in sample[5:10] if type(x) is int]
         early = [x for x in sample[10:] if type(x) is int]
         same = f"{sum(v*mid > 0 for v in older)}/{len(older)}" if older else "n/a"
@@ -583,6 +588,10 @@ def seasonality(today):
             f"|median| ≥0.4 units (4 bp for yields and spreads). "
             f"{len(flips)} shared annual sign flips incl. size, median {median(flips):g} names ({min(flips)}–{max(flips)}). "
             "Up to six by earlier sample depth then ID. Only confirmed inputs current at the stated cut.")
+    if ranked:
+        neg, ident, mid, unit = min(ranked)
+        note += (f" Highest |median| / 5-year sample SD through {cut} is {ident} "
+                 f"{-neg:.2f}x (median {mid:+.2f} {unit}).")
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
 
 

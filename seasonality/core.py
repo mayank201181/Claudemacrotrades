@@ -8,6 +8,7 @@ Conventions (owner's screenshots of 15 Dec 2026, a Bloomberg seasonality dashboa
 """
 from __future__ import annotations
 
+from bisect import bisect_right
 from datetime import date, timedelta
 
 import numpy as np
@@ -146,6 +147,36 @@ def _complete_through(s: Series, asof: date, slack: int):
 
 def calendar_years(s: Series, asof: date, years=YEARS):
     """Completed calendar-month and ISO-week moves, per year (newest year first)."""
+    # Share the month-end calendar, including official overrides and joint
+    # sessions. Import locally because alignment also consumes Series.
+    from .alignment import _month
+
+    calendar = s.meta.get("calendar")
+
+    def week_close(sunday):
+        # Resolve the scheduled close first. A missing quote on an open day
+        # must not turn the preceding observation into a holiday close.
+        if calendar:
+            sessions = _month(calendar, sunday.year, sunday.month)
+            if not sessions:
+                return None
+            end = bisect_right(sessions, sunday)
+            if not end:  # The first week can finish during a month-opening closure.
+                prev = sunday.replace(day=1) - timedelta(days=1)
+                sessions = _month(calendar, prev.year, prev.month)
+                if not sessions:
+                    return None
+                end = len(sessions)
+            close = sessions[end - 1]
+        else:
+            close = sunday - timedelta(days=2)  # weekday-only synthetic series
+        if close > asof:
+            return None
+        # Only trade-driven tapes can lack a print on a scheduled session.
+        # Preserve their four-day Sunday tolerance plus the actual close.
+        slack = max(0, 4 - (sunday - close).days) if s.meta.get("cadence") == "print" else 0
+        return s.at_or_before(close, slack)
+
     through = _complete_through(s, asof, 4)
     months, weeks = {}, {}
     y0 = asof.year
@@ -160,20 +191,18 @@ def calendar_years(s: Series, asof: date, years=YEARS):
             i, j = s.at_or_before(start, 10), s.at_or_before(min(end, asof), 10)
             mrow.append(None if i is None or j is None or j <= i else s.q(s.move(i, j)))
         months[y] = mrow
+
+    # A December close can already complete ISO week 1 of the next year.
+    iso = asof.isocalendar().year
+    for y in range(max(y0, iso), min(y0 - years, iso) - 1, -1):
         wrow = []
         nweeks = date(y, 12, 28).isocalendar()[1]
-        for w in range(1, 54):
-            if w > nweeks:
-                wrow.append(None)
-                continue
-            sunday = date.fromisocalendar(y, w, 7)
-            prev = sunday - timedelta(days=7)
-            if sunday > through:
-                wrow.append(None)
-                continue
-            i, j = s.at_or_before(prev, 4), s.at_or_before(min(sunday, asof), 4)
+        i = week_close(date.fromisocalendar(y, 1, 7) - timedelta(days=7))
+        for w in range(1, nweeks + 1):
+            j = week_close(date.fromisocalendar(y, w, 7))
             wrow.append(None if i is None or j is None or j <= i else s.q(s.move(i, j)))
-        weeks[y] = wrow
+            i = j
+        weeks[y] = wrow + [None] * (53 - nweeks)
     return months, weeks
 
 
