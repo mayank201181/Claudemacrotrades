@@ -1,0 +1,613 @@
+outcome,feature,bucket,n,mean,median,up,down,flat,asset,sample
+d1,w,>,68,0.0984350395,0.0531634156,38,30,0,USDTHB,all
+d1,w,<=,58,-0.0134541204,-0.0261937314,26,32,0,USDTHB,all
+d1,w,<,58,-0.0134541204,-0.0261937314,26,32,0,USDTHB,all
+d1,w,=,0,,,0,0,0,USDTHB,all
+d5,w,>,68,0.0768438546,-0.0254092857,33,35,0,USDTHB,all
+d5,w,<=,58,-0.0422658645,0.0423507187,31,27,0,USDTHB,all
+d5,w,<,58,-0.0422658645,0.0423507187,31,27,0,USDTHB,all
+d5,w,=,0,,,0,0,0,USDTHB,all
+follow5,w,>,68,0.0430861213,0.0518200391,36,32,0,USDTHB,all
+follow5,w,<=,58,-0.0183493031,0.039474626,32,26,0,USDTHB,all
+follow5,w,<,58,-0.0183493031,0.039474626,32,26,0,USDTHB,all
+follow5,w,=,0,,,0,0,0,USDTHB,all
+d1,m,>,56,0.0580408363,-0.0184198684,27,29,0,USDTHB,all
+d1,m,<=,70,0.038042241,0.0521657046,37,33,0,USDTHB,all
+d1,m,<,70,0.038042241,0.0521657046,37,33,0,USDTHB,all
+d1,m,=,0,,,0,0,0,USDTHB,all
+d5,m,>,56,0.173828978,0.12270352,32,24,0,USDTHB,all
+d5,m,<=,70,-0.0994351541,-0.0463095807,32,38,0,USDTHB,all
+d5,m,<,70,-0.0994351541,-0.0463095807,32,38,0,USDTHB,all
+d5,m,=,0,,,0,0,0,USDTHB,all
+follow5,m,>,56,0.144079847,0.100423081,33,23,0,USDTHB,all
+follow5,m,<=,70,-0.088612497,-0.0121306832,35,35,0,USDTHB,all
+follow5,m,<,70,-0.088612497,-0.0121306832,35,35,0,USDTHB,all
+follow5,m,=,0,,,0,0,0,USDTHB,all
+d1,zw,>,67,0.100861822,0.0672659451,39,28,0,USDTHB,all
+d1,zw,<=,59,-0.0143135319,-0.0309249367,25,34,0,USDTHB,all
+d1,zw,<-1,15,0.103102112,0.0715168064,8,7,0,USDTHB,all
+d1,zw,-1..+1,86,-6.45835001e-05,-0.0215713346,40,46,0,USDTHB,all
+d1,zw,>+1,25,0.174890648,0.0775891499,16,9,0,USDTHB,all
+d5,zw,>,67,0.0567504765,-0.0214901913,33,34,0,USDTHB,all
+d5,zw,<=,59,-0.0174291518,0.0418706519,31,28,0,USDTHB,all
+d5,zw,<-1,15,-0.279071481,-0.32477032,7,8,0,USDTHB,all
+d5,zw,-1..+1,86,0.0262513594,0.0380987427,46,40,0,USDTHB,all
+d5,zw,>+1,25,0.188096691,-0.0550357733,11,14,0,USDTHB,all
+follow5,zw,>,67,0.0165906384,0.0368154625,35,32,0,USDTHB,all
+follow5,zw,<=,59,0.0127800661,0.0432766615,33,26,0,USDTHB,all
+follow5,zw,<-1,15,-0.259007569,-0.344760294,6,9,0,USDTHB,all
+follow5,zw,-1..+1,86,0.0565242597,0.0501983353,49,37,0,USDTHB,all
+follow5,zw,>+1,25,0.0355849544,0.199560966,13,12,0,USDTHB,all
+d1,zm,>,65,0.0663225961,0.0541874887,35,30,0,USDTHB,all
+d1,zm,<=,61,0.0262668026,-0.0116110305,29,32,0,USDTHB,all
+d1,zm,<-1,23,0.0462676309,-0.0127991809,10,13,0,USDTHB,all
+d1,zm,-1..+1,80,0.030420435,0.0492115171,41,39,0,USDTHB,all
+d1,zm,>+1,23,0.105019713,0.0142433911,13,10,0,USDTHB,all
+d5,zm,>,65,0.17455738,0.0668246158,36,29,0,USDTHB,all
+d5,zm,<=,61,-0.140528979,-0.0660938533,28,33,0,USDTHB,all
+d5,zm,<-1,23,-0.0939132452,0.0114187839,12,11,0,USDTHB,all
+d5,zm,-1..+1,80,-0.00390326944,-0.0306795648,38,42,0,USDTHB,all
+d5,zm,>+1,23,0.228096877,0.21773555,14,9,0,USDTHB,all
+follow5,zm,>,65,0.145011673,0.0668246158,36,29,0,USDTHB,all
+follow5,zm,<=,61,-0.123937083,0.0267857143,32,29,0,USDTHB,all
+follow5,zm,<-1,23,-0.0614708809,0.0571200091,12,11,0,USDTHB,all
+follow5,zm,-1..+1,80,-0.0188547442,-0.00667612325,40,40,0,USDTHB,all
+follow5,zm,>+1,23,0.208165498,0.231047833,16,7,0,USDTHB,all
+d1,ma50,>,58,0.109060359,0.0302635414,31,27,0,USDTHB,all
+d1,ma50,<=,68,-0.00606260475,-0.00642959532,33,35,0,USDTHB,all
+d5,ma50,>,58,0.190904187,0.198158988,33,25,0,USDTHB,all
+d5,ma50,<=,68,-0.122036484,-0.0463095807,31,37,0,USDTHB,all
+follow5,ma50,>,58,0.13323851,0.103267534,37,21,0,USDTHB,all
+follow5,ma50,<=,68,-0.086209366,-0.0697777551,31,37,0,USDTHB,all
+d1,ma200,>,57,-0.00302925641,-0.0118659152,27,30,0,USDTHB,all
+d1,ma200,<=,69,0.0882016133,0.0643169539,37,32,0,USDTHB,all
+d5,ma200,>,57,0.0450746918,0.0454737389,29,28,0,USDTHB,all
+d5,ma200,<=,69,0.00296673244,0.00613402852,35,34,0,USDTHB,all
+follow5,ma200,>,57,0.045916016,0.0832742189,33,24,0,USDTHB,all
+follow5,ma200,<=,69,-0.0108929891,0.00668114248,35,34,0,USDTHB,all
+d1,y5,>,62,0.0709431831,-0.00905363945,30,32,0,USDTHB,all
+d1,y5,<=,64,0.0236682243,0.0682998936,34,30,0,USDTHB,all
+d5,y5,>,62,0.0679603639,-0.000106782869,31,31,0,USDTHB,all
+d5,y5,<=,64,-0.0224934468,0.022392742,33,31,0,USDTHB,all
+follow5,y5,>,62,0.0149949748,0.0550506386,34,28,0,USDTHB,all
+follow5,y5,<=,64,0.0146235661,0.0309064821,34,30,0,USDTHB,all
+d1,y21,>,66,0.0263768612,-0.012332548,30,36,0,USDTHB,all
+d1,y21,<=,60,0.0695395144,0.0646999674,34,26,0,USDTHB,all
+d5,y21,>,66,0.130892565,0.0444732997,35,31,0,USDTHB,all
+d5,y21,<=,60,-0.0977491222,-0.0254092857,29,31,0,USDTHB,all
+follow5,y21,>,66,0.0906596458,0.0674993434,37,29,0,USDTHB,all
+follow5,y21,<=,60,-0.0686323326,0.0362440265,31,29,0,USDTHB,all
+d1,net,>,0,,,0,0,0,USDTHB,all
+d1,net,<=,0,,,0,0,0,USDTHB,all
+d5,net,>,0,,,0,0,0,USDTHB,all
+d5,net,<=,0,,,0,0,0,USDTHB,all
+follow5,net,>,0,,,0,0,0,USDTHB,all
+follow5,net,<=,0,,,0,0,0,USDTHB,all
+d1,pctile,>,0,,,0,0,0,USDTHB,all
+d1,pctile,<=,0,,,0,0,0,USDTHB,all
+d5,pctile,>,0,,,0,0,0,USDTHB,all
+d5,pctile,<=,0,,,0,0,0,USDTHB,all
+follow5,pctile,>,0,,,0,0,0,USDTHB,all
+follow5,pctile,<=,0,,,0,0,0,USDTHB,all
+d1,change,>,0,,,0,0,0,USDTHB,all
+d1,change,<=,0,,,0,0,0,USDTHB,all
+d5,change,>,0,,,0,0,0,USDTHB,all
+d5,change,<=,0,,,0,0,0,USDTHB,all
+follow5,change,>,0,,,0,0,0,USDTHB,all
+follow5,change,<=,0,,,0,0,0,USDTHB,all
+d1,rv,>,63,-0.0492383076,-0.0309249367,27,36,0,USDTHB,all
+d1,rv,<=,63,0.143099319,0.0856408792,37,26,0,USDTHB,all
+d5,rv,>,63,-0.00949610097,-0.0214901913,30,33,0,USDTHB,all
+d5,rv,<=,63,0.0535272433,0.0431518081,34,29,0,USDTHB,all
+follow5,rv,>,63,0.0833801481,0.082592122,35,28,0,USDTHB,all
+follow5,rv,<=,63,-0.0537675026,0.0261403738,33,30,0,USDTHB,all
+d1,w,>,6,0.630648862,0.611973943,6,0,0,USDTHB,below expectation
+d1,w,<=,4,-0.0303959601,0.0582545104,3,1,0,USDTHB,below expectation
+d1,w,<,4,-0.0303959601,0.0582545104,3,1,0,USDTHB,below expectation
+d1,w,=,0,,,0,0,0,USDTHB,below expectation
+d5,w,>,6,0.365011138,0.18045513,3,3,0,USDTHB,below expectation
+d5,w,<=,4,0.908801696,0.934799489,4,0,0,USDTHB,below expectation
+d5,w,<,4,0.908801696,0.934799489,4,0,0,USDTHB,below expectation
+d5,w,=,0,,,0,0,0,USDTHB,below expectation
+follow5,w,>,6,0.162770819,0.0609973879,3,3,0,USDTHB,below expectation
+follow5,w,<=,4,0.956449357,1.00551126,4,0,0,USDTHB,below expectation
+follow5,w,<,4,0.956449357,1.00551126,4,0,0,USDTHB,below expectation
+follow5,w,=,0,,,0,0,0,USDTHB,below expectation
+d1,m,>,5,0.410048191,0.39116218,4,1,0,USDTHB,below expectation
+d1,m,<=,5,0.322413674,0.0650829808,5,0,0,USDTHB,below expectation
+d1,m,<,5,0.322413674,0.0650829808,5,0,0,USDTHB,below expectation
+d1,m,=,0,,,0,0,0,USDTHB,below expectation
+d5,m,>,5,0.843135028,0.445534965,4,1,0,USDTHB,below expectation
+d5,m,<=,5,0.321919694,0.234864301,3,2,0,USDTHB,below expectation
+d5,m,<,5,0.321919694,0.234864301,3,2,0,USDTHB,below expectation
+d5,m,=,0,,,0,0,0,USDTHB,below expectation
+follow5,m,>,5,0.657418247,0.361290323,4,1,0,USDTHB,below expectation
+follow5,m,<=,5,0.303066221,0.0356725905,3,2,0,USDTHB,below expectation
+follow5,m,<,5,0.303066221,0.0356725905,3,2,0,USDTHB,below expectation
+follow5,m,=,0,,,0,0,0,USDTHB,below expectation
+d1,zw,>,6,0.630648862,0.611973943,6,0,0,USDTHB,below expectation
+d1,zw,<=,4,-0.0303959601,0.0582545104,3,1,0,USDTHB,below expectation
+d1,zw,<-1,0,,,0,0,0,USDTHB,below expectation
+d1,zw,-1..+1,7,0.279689127,0.0650829808,6,1,0,USDTHB,below expectation
+d1,zw,>+1,3,0.568161812,0.39116218,3,0,0,USDTHB,below expectation
+d5,zw,>,6,0.365011138,0.18045513,3,3,0,USDTHB,below expectation
+d5,zw,<=,4,0.908801696,0.934799489,4,0,0,USDTHB,below expectation
+d5,zw,<-1,0,,,0,0,0,USDTHB,below expectation
+d5,zw,-1..+1,7,0.506285282,0.380735438,5,2,0,USDTHB,below expectation
+d5,zw,>+1,3,0.760425544,0.427004114,2,1,0,USDTHB,below expectation
+follow5,zw,>,6,0.162770819,0.0609973879,3,3,0,USDTHB,below expectation
+follow5,zw,<=,4,0.956449357,1.00551126,4,0,0,USDTHB,below expectation
+follow5,zw,<-1,0,,,0,0,0,USDTHB,below expectation
+follow5,zw,-1..+1,7,0.52224625,0.361290323,5,2,0,USDTHB,below expectation
+follow5,zw,>+1,3,0.382232864,0.333188018,2,1,0,USDTHB,below expectation
+d1,zm,>,8,0.379387592,0.247008593,7,1,0,USDTHB,below expectation
+d1,zm,<=,2,0.313604295,0.313604295,2,0,0,USDTHB,below expectation
+d1,zm,<-1,0,,,0,0,0,USDTHB,below expectation
+d1,zm,-1..+1,8,0.36381537,0.22812258,7,1,0,USDTHB,below expectation
+d1,zm,>+1,2,0.375893184,0.375893184,2,0,0,USDTHB,below expectation
+d5,zm,>,8,0.707062895,0.43626954,6,2,0,USDTHB,below expectation
+d5,zm,<=,2,0.0843852237,0.0843852237,1,1,0,USDTHB,below expectation
+d5,zm,<-1,0,,,0,0,0,USDTHB,below expectation
+d5,zm,-1..+1,8,0.619091816,0.307799869,5,3,0,USDTHB,below expectation
+d5,zm,>+1,2,0.43626954,0.43626954,2,0,0,USDTHB,below expectation
+follow5,zm,>,8,0.57810513,0.34723917,6,2,0,USDTHB,below expectation
+follow5,zm,<=,2,0.0887906508,0.0887906508,1,1,0,USDTHB,below expectation
+follow5,zm,<-1,0,,,0,0,0,USDTHB,below expectation
+follow5,zm,-1..+1,8,0.513493,0.212223567,5,3,0,USDTHB,below expectation
+follow5,zm,>+1,2,0.34723917,0.34723917,2,0,0,USDTHB,below expectation
+d1,ma50,>,4,0.5883542,0.520046771,4,0,0,USDTHB,below expectation
+d1,ma50,<=,6,0.218148755,0.0646999674,5,1,0,USDTHB,below expectation
+d5,ma50,>,4,0.6817029,0.43626954,3,1,0,USDTHB,below expectation
+d5,ma50,<=,6,0.516410335,0.307799869,4,2,0,USDTHB,below expectation
+follow5,ma50,>,4,0.376997229,0.34723917,3,1,0,USDTHB,below expectation
+follow5,ma50,<=,6,0.549072238,0.212223567,4,2,0,USDTHB,below expectation
+d1,ma200,>,4,0.5883542,0.520046771,4,0,0,USDTHB,below expectation
+d1,ma200,<=,6,0.218148755,0.0646999674,5,1,0,USDTHB,below expectation
+d5,ma200,>,4,0.6817029,0.43626954,3,1,0,USDTHB,below expectation
+d5,ma200,<=,6,0.516410335,0.307799869,4,2,0,USDTHB,below expectation
+follow5,ma200,>,4,0.376997229,0.34723917,3,1,0,USDTHB,below expectation
+follow5,ma200,<=,6,0.549072238,0.212223567,4,2,0,USDTHB,below expectation
+d1,y5,>,3,0.551274166,0.39116218,3,0,0,USDTHB,below expectation
+d1,y5,<=,7,0.28692669,0.102855006,6,1,0,USDTHB,below expectation
+d5,y5,>,3,0.69637894,0.234864301,2,1,0,USDTHB,below expectation
+d5,y5,<=,7,0.533733827,0.427004114,5,2,0,USDTHB,below expectation
+follow5,y5,>,3,0.400761706,0.388774543,2,1,0,USDTHB,below expectation
+follow5,y5,<=,7,0.514305318,0.333188018,5,2,0,USDTHB,below expectation
+d1,y21,>,3,0.221000954,0.39116218,2,1,0,USDTHB,below expectation
+d1,y21,<=,7,0.428472353,0.102855006,7,0,0,USDTHB,below expectation
+d5,y21,>,3,0.442678366,-0.0660938533,1,2,0,USDTHB,below expectation
+d5,y21,<=,7,0.642462645,0.427004114,6,1,0,USDTHB,below expectation
+follow5,y21,>,3,0.354234956,-0.211193242,1,2,0,USDTHB,below expectation
+follow5,y21,<=,7,0.534245354,0.361290323,6,1,0,USDTHB,below expectation
+d1,net,>,0,,,0,0,0,USDTHB,below expectation
+d1,net,<=,0,,,0,0,0,USDTHB,below expectation
+d5,net,>,0,,,0,0,0,USDTHB,below expectation
+d5,net,<=,0,,,0,0,0,USDTHB,below expectation
+follow5,net,>,0,,,0,0,0,USDTHB,below expectation
+follow5,net,<=,0,,,0,0,0,USDTHB,below expectation
+d1,pctile,>,0,,,0,0,0,USDTHB,below expectation
+d1,pctile,<=,0,,,0,0,0,USDTHB,below expectation
+d5,pctile,>,0,,,0,0,0,USDTHB,below expectation
+d5,pctile,<=,0,,,0,0,0,USDTHB,below expectation
+follow5,pctile,>,0,,,0,0,0,USDTHB,below expectation
+follow5,pctile,<=,0,,,0,0,0,USDTHB,below expectation
+d1,change,>,0,,,0,0,0,USDTHB,below expectation
+d1,change,<=,0,,,0,0,0,USDTHB,below expectation
+d5,change,>,0,,,0,0,0,USDTHB,below expectation
+d5,change,<=,0,,,0,0,0,USDTHB,below expectation
+follow5,change,>,0,,,0,0,0,USDTHB,below expectation
+follow5,change,<=,0,,,0,0,0,USDTHB,below expectation
+d1,rv,>,4,0.31638308,0.356624158,3,1,0,USDTHB,below expectation
+d1,rv,<=,6,0.399462835,0.247008593,6,0,0,USDTHB,below expectation
+d5,rv,>,4,0.748622773,0.967199253,3,1,0,USDTHB,below expectation
+d5,rv,<=,6,0.471797086,0.307799869,4,2,0,USDTHB,below expectation
+follow5,rv,>,4,0.860617464,0.991769147,3,1,0,USDTHB,below expectation
+follow5,rv,<=,6,0.226658747,0.184430304,4,2,0,USDTHB,below expectation
+d1,w,>,4,-0.240929719,0.0425968862,2,2,0,USDTHB,in-line cut
+d1,w,<=,4,-0.11090804,-0.120629559,1,3,0,USDTHB,in-line cut
+d1,w,<,4,-0.11090804,-0.120629559,1,3,0,USDTHB,in-line cut
+d1,w,=,0,,,0,0,0,USDTHB,in-line cut
+d5,w,>,4,0.0556619727,0.121869126,2,2,0,USDTHB,in-line cut
+d5,w,<=,4,-1.12163371,-1.36977487,0,4,0,USDTHB,in-line cut
+d5,w,<,4,-1.12163371,-1.36977487,0,4,0,USDTHB,in-line cut
+d5,w,=,0,,,0,0,0,USDTHB,in-line cut
+follow5,w,>,4,0.329273898,0.190679668,2,2,0,USDTHB,in-line cut
+follow5,w,<=,4,-1.04554418,-1.39157168,1,3,0,USDTHB,in-line cut
+follow5,w,<,4,-1.04554418,-1.39157168,1,3,0,USDTHB,in-line cut
+follow5,w,=,0,,,0,0,0,USDTHB,in-line cut
+d1,m,>,3,-0.571920151,-0.47731178,1,2,0,USDTHB,in-line cut
+d1,m,<=,5,0.0616818827,-0.00636294222,2,3,0,USDTHB,in-line cut
+d1,m,<,5,0.0616818827,-0.00636294222,2,3,0,USDTHB,in-line cut
+d1,m,=,0,,,0,0,0,USDTHB,in-line cut
+d5,m,>,3,-0.53631585,-1.57704488,1,2,0,USDTHB,in-line cut
+d5,m,<=,5,-0.530987878,-0.22246941,1,4,0,USDTHB,in-line cut
+d5,m,<,5,-0.530987878,-0.22246941,1,4,0,USDTHB,in-line cut
+d5,m,=,0,,,0,0,0,USDTHB,in-line cut
+follow5,m,>,3,-0.244491322,-0.323960088,1,2,0,USDTHB,in-line cut
+follow5,m,<=,5,-0.426321431,-0.311795758,2,3,0,USDTHB,in-line cut
+follow5,m,<,5,-0.426321431,-0.311795758,2,3,0,USDTHB,in-line cut
+follow5,m,=,0,,,0,0,0,USDTHB,in-line cut
+d1,zw,>,4,-0.154428381,0.215599563,3,1,0,USDTHB,in-line cut
+d1,zw,<=,4,-0.197409379,-0.152981397,0,4,0,USDTHB,in-line cut
+d1,zw,<-1,2,-0.241837361,-0.241837361,0,2,0,USDTHB,in-line cut
+d1,zw,-1..+1,5,-0.215987341,-0.0710666172,2,3,0,USDTHB,in-line cut
+d1,zw,>+1,1,0.15626039,0.15626039,1,0,0,USDTHB,in-line cut
+d5,zw,>,4,-0.316071102,-0.555418609,2,2,0,USDTHB,in-line cut
+d5,zw,<=,4,-0.749900632,-0.687080977,0,4,0,USDTHB,in-line cut
+d5,zw,<-1,2,-1.36977487,-1.36977487,0,2,0,USDTHB,in-line cut
+d5,zw,-1..+1,5,-0.616058345,-0.22246941,1,4,0,USDTHB,in-line cut
+d5,zw,>+1,1,1.55595452,1.55595452,1,0,0,USDTHB,in-line cut
+follow5,zw,>,4,0.0166446027,0.184597503,2,2,0,USDTHB,in-line cut
+follow5,zw,<=,4,-0.732914883,-0.766313089,1,3,0,USDTHB,in-line cut
+follow5,zw,<-1,2,-1.44502032,-1.44502032,0,2,0,USDTHB,in-line cut
+follow5,zw,-1..+1,5,-0.246947365,-0.311795758,2,3,0,USDTHB,in-line cut
+follow5,zw,>+1,1,1.25969635,1.25969635,1,0,0,USDTHB,in-line cut
+d1,zm,>,4,-0.34249101,-0.160525695,2,2,0,USDTHB,in-line cut
+d1,zm,<=,4,-0.00934674972,-0.0387147797,1,3,0,USDTHB,in-line cut
+d1,zm,<-1,3,-0.104108578,-0.0710666172,0,3,0,USDTHB,in-line cut
+d1,zm,-1..+1,3,0.0478077896,0.274938736,2,1,0,USDTHB,in-line cut
+d1,zm,>+1,2,-0.619224336,-0.619224336,1,1,0,USDTHB,in-line cut
+d5,zm,>,4,-0.285684972,-0.555418609,2,2,0,USDTHB,in-line cut
+d5,zm,<=,4,-0.780286763,-0.687080977,0,4,0,USDTHB,in-line cut
+d5,zm,<-1,3,-0.47058178,-0.22246941,0,3,0,USDTHB,in-line cut
+d5,zm,-1..+1,3,-0.943683745,-1.58785719,1,2,0,USDTHB,in-line cut
+d5,zm,>+1,2,-0.010545181,-0.010545181,1,1,0,USDTHB,in-line cut
+follow5,zm,>,4,-0.0100797182,0.184597503,2,2,0,USDTHB,in-line cut
+follow5,zm,<=,4,-0.706190562,-0.766313089,1,3,0,USDTHB,in-line cut
+follow5,zm,<-1,3,-0.420816435,-0.311795758,1,2,0,USDTHB,in-line cut
+follow5,zm,-1..+1,3,-0.846122691,-1.56231294,1,2,0,USDTHB,in-line cut
+follow5,zm,>+1,2,0.467868129,0.467868129,1,1,0,USDTHB,in-line cut
+d1,ma50,>,3,-0.571920151,-0.47731178,1,2,0,USDTHB,in-line cut
+d1,ma50,<=,5,0.0616818827,-0.00636294222,2,3,0,USDTHB,in-line cut
+d5,ma50,>,3,-0.53631585,-1.57704488,1,2,0,USDTHB,in-line cut
+d5,ma50,<=,5,-0.530987878,-0.22246941,1,4,0,USDTHB,in-line cut
+follow5,ma50,>,3,-0.244491322,-0.323960088,1,2,0,USDTHB,in-line cut
+follow5,ma50,<=,5,-0.426321431,-0.311795758,2,3,0,USDTHB,in-line cut
+d1,ma200,>,4,-0.544495909,-0.356103978,0,4,0,USDTHB,in-line cut
+d1,ma200,<=,4,0.192658149,0.215599563,3,1,0,USDTHB,in-line cut
+d5,ma200,>,4,-0.856238717,-0.899757145,0,4,0,USDTHB,in-line cut
+d5,ma200,<=,4,-0.209733018,-0.34274244,2,2,0,USDTHB,in-line cut
+follow5,ma200,>,4,-0.5086973,-0.317877923,1,3,0,USDTHB,in-line cut
+follow5,ma200,<=,4,-0.20757298,-0.263837663,2,2,0,USDTHB,in-line cut
+d1,y5,>,3,-0.130706003,-0.0710666172,1,2,0,USDTHB,in-line cut
+d1,y5,<=,5,-0.203046606,-0.00636294222,2,3,0,USDTHB,in-line cut
+d5,y5,>,3,-0.0847906935,-0.22246941,1,2,0,USDTHB,in-line cut
+d5,y5,<=,5,-0.801902971,-1.15169254,1,4,0,USDTHB,in-line cut
+follow5,y5,>,3,-0.240436546,-0.311795758,1,2,0,USDTHB,in-line cut
+follow5,y5,<=,5,-0.428754297,-0.323960088,2,3,0,USDTHB,in-line cut
+d1,y21,>,2,0.0425968862,0.0425968862,1,1,0,USDTHB,in-line cut
+d1,y21,<=,6,-0.248757469,-0.120629559,2,4,0,USDTHB,in-line cut
+d5,y21,>,2,0.666742554,0.666742554,1,1,0,USDTHB,in-line cut
+d5,y21,<=,6,-0.932895341,-1.36436871,1,5,0,USDTHB,in-line cut
+follow5,y21,>,2,0.473950294,0.473950294,1,1,0,USDTHB,in-line cut
+follow5,y21,<=,6,-0.635496951,-0.772395254,2,4,0,USDTHB,in-line cut
+d1,net,>,0,,,0,0,0,USDTHB,in-line cut
+d1,net,<=,0,,,0,0,0,USDTHB,in-line cut
+d5,net,>,0,,,0,0,0,USDTHB,in-line cut
+d5,net,<=,0,,,0,0,0,USDTHB,in-line cut
+follow5,net,>,0,,,0,0,0,USDTHB,in-line cut
+follow5,net,<=,0,,,0,0,0,USDTHB,in-line cut
+d1,pctile,>,0,,,0,0,0,USDTHB,in-line cut
+d1,pctile,<=,0,,,0,0,0,USDTHB,in-line cut
+d5,pctile,>,0,,,0,0,0,USDTHB,in-line cut
+d5,pctile,<=,0,,,0,0,0,USDTHB,in-line cut
+follow5,pctile,>,0,,,0,0,0,USDTHB,in-line cut
+follow5,pctile,<=,0,,,0,0,0,USDTHB,in-line cut
+d1,change,>,0,,,0,0,0,USDTHB,in-line cut
+d1,change,<=,0,,,0,0,0,USDTHB,in-line cut
+d5,change,>,0,,,0,0,0,USDTHB,in-line cut
+d5,change,<=,0,,,0,0,0,USDTHB,in-line cut
+follow5,change,>,0,,,0,0,0,USDTHB,in-line cut
+follow5,change,<=,0,,,0,0,0,USDTHB,in-line cut
+d1,rv,>,5,-0.302377667,-0.0710666172,2,3,0,USDTHB,in-line cut
+d1,rv,<=,3,0.0348457647,-0.00636294222,1,2,0,USDTHB,in-line cut
+d5,rv,>,5,-0.708163734,-1.57704488,1,4,0,USDTHB,in-line cut
+d5,rv,<=,3,-0.241022756,-0.0375833881,1,2,0,USDTHB,in-line cut
+follow5,rv,>,5,-0.521516533,-0.323960088,1,4,0,USDTHB,in-line cut
+follow5,rv,<=,3,-0.085832818,0.270176872,2,1,0,USDTHB,in-line cut
+d1,w,>,68,0.155266825,0.252702722,42,26,0,SET,all
+d1,w,<=,58,0.185321533,0.146697815,32,26,0,SET,all
+d1,w,<,58,0.185321533,0.146697815,32,26,0,SET,all
+d1,w,=,0,,,0,0,0,SET,all
+d5,w,>,68,-0.0279058778,0.0310218721,34,34,0,SET,all
+d5,w,<=,58,0.260592885,0.386657239,34,24,0,SET,all
+d5,w,<,58,0.260592885,0.386657239,34,24,0,SET,all
+d5,w,=,0,,,0,0,0,SET,all
+follow5,w,>,68,-0.148398866,-0.040814745,34,34,0,SET,all
+follow5,w,<=,58,0.178719348,0.326282775,32,26,0,SET,all
+follow5,w,<,58,0.178719348,0.326282775,32,26,0,SET,all
+follow5,w,=,0,,,0,0,0,SET,all
+d1,m,>,76,0.249411687,0.309120057,46,30,0,SET,all
+d1,m,<=,50,0.0470300951,0.0841195721,28,22,0,SET,all
+d1,m,<,50,0.0470300951,0.0841195721,28,22,0,SET,all
+d1,m,=,0,,,0,0,0,SET,all
+d5,m,>,76,0.311064873,0.2501066,41,35,0,SET,all
+d5,m,<=,50,-0.208482855,0.0550125669,27,23,0,SET,all
+d5,m,<,50,-0.208482855,0.0550125669,27,23,0,SET,all
+d5,m,=,0,,,0,0,0,SET,all
+follow5,m,>,76,0.198068901,0.162417308,41,35,0,SET,all
+follow5,m,<=,50,-0.295572743,0.010030645,25,25,0,SET,all
+follow5,m,<,50,-0.295572743,0.010030645,25,25,0,SET,all
+follow5,m,=,0,,,0,0,0,SET,all
+d1,zw,>,64,0.135728554,0.226801314,38,26,0,SET,all
+d1,zw,<=,62,0.203551057,0.237475263,36,26,0,SET,all
+d1,zw,<-1,22,0.324698565,0.219627117,12,10,0,SET,all
+d1,zw,-1..+1,86,0.135778988,0.266305154,52,34,0,SET,all
+d1,zw,>+1,18,0.138135089,0.107474214,10,8,0,SET,all
+d5,zw,>,64,0.160730079,0.111238828,33,31,0,SET,all
+d5,zw,<=,62,0.0472590744,0.357519115,35,27,0,SET,all
+d5,zw,<-1,22,-0.380608334,-0.501996851,11,11,0,SET,all
+d5,zw,-1..+1,86,0.233273827,0.257059724,46,40,0,SET,all
+d5,zw,>+1,18,0.0849234385,0.467559427,11,7,0,SET,all
+follow5,zw,>,64,0.095865127,0.143544242,35,29,0,SET,all
+follow5,zw,<=,62,-0.0945285293,-0.0540896637,31,31,0,SET,all
+follow5,zw,<-1,22,-0.657557282,-1.00415739,9,13,0,SET,all
+follow5,zw,-1..+1,86,0.239340099,0.326282775,49,37,0,SET,all
+follow5,zw,>+1,18,-0.324577167,-0.241360304,8,10,0,SET,all
+d1,zm,>,64,0.232166243,0.324429694,39,25,0,SET,all
+d1,zm,<=,62,0.104002474,0.0841195721,35,27,0,SET,all
+d1,zm,<-1,23,-0.00284833897,0.0461103426,12,11,0,SET,all
+d1,zm,-1..+1,89,0.191665939,0.265541387,52,37,0,SET,all
+d1,zm,>+1,14,0.308145441,0.334828356,10,4,0,SET,all
+d5,zm,>,64,0.239196957,0.241417003,34,30,0,SET,all
+d5,zm,<=,62,-0.033738994,0.123562817,34,28,0,SET,all
+d5,zm,<-1,23,-0.15154143,0.0472484023,13,10,0,SET,all
+d5,zm,-1..+1,89,0.204334786,0.336698198,48,41,0,SET,all
+d5,zm,>+1,14,-0.105968243,0.0794839682,7,7,0,SET,all
+follow5,zm,>,64,0.0680616079,0.120920705,34,30,0,SET,all
+follow5,zm,<=,62,-0.0658281224,0.145212679,32,30,0,SET,all
+follow5,zm,<-1,23,-0.144264681,0.135816148,12,11,0,SET,all
+follow5,zm,-1..+1,89,0.130787279,0.15460921,48,41,0,SET,all
+follow5,zm,>+1,14,-0.574812918,-0.156039471,6,8,0,SET,all
+d1,ma50,>,77,0.245409809,0.265541387,48,29,0,SET,all
+d1,ma50,<=,49,0.0491885236,0.112302912,26,23,0,SET,all
+d5,ma50,>,77,0.301622992,0.315864299,43,34,0,SET,all
+d5,ma50,<=,49,-0.204248627,0.0300449368,25,24,0,SET,all
+follow5,ma50,>,77,0.181996153,0.216394885,43,34,0,SET,all
+follow5,ma50,<=,49,-0.280389886,-0.479808945,23,26,0,SET,all
+d1,ma200,>,76,0.150295091,0.156359483,43,33,0,SET,all
+d1,ma200,<=,50,0.197687322,0.311591029,31,19,0,SET,all
+d5,ma200,>,76,0.275103068,0.559198398,47,29,0,SET,all
+d5,ma200,<=,50,-0.15382091,-0.48103052,21,29,0,SET,all
+follow5,ma200,>,76,0.207801137,0.40665691,45,31,0,SET,all
+follow5,ma200,<=,50,-0.310365742,-0.595315722,21,29,0,SET,all
+d1,y5,>,63,0.109234372,0.0461103426,33,30,0,SET,all
+d1,y5,<=,63,0.228968691,0.301657197,41,22,0,SET,all
+d5,y5,>,63,-0.000422938358,0.0627767315,33,30,0,SET,all
+d5,y5,<=,63,0.210213218,0.34248313,35,28,0,SET,all
+follow5,y5,>,63,-0.12607645,0.132479275,33,30,0,SET,all
+follow5,y5,<=,63,0.13043517,0.216394885,33,30,0,SET,all
+d1,y21,>,67,0.199454942,0.301657197,41,26,0,SET,all
+d1,y21,<=,59,0.134632405,0.112302912,33,26,0,SET,all
+d5,y21,>,67,0.0108541848,0.0627767315,35,32,0,SET,all
+d5,y21,<=,59,0.211687411,0.394974445,33,26,0,SET,all
+follow5,y21,>,67,-0.134637741,-0.269458821,31,36,0,SET,all
+follow5,y21,<=,59,0.157547932,0.37383893,35,24,0,SET,all
+d1,net,>,0,,,0,0,0,SET,all
+d1,net,<=,0,,,0,0,0,SET,all
+d5,net,>,0,,,0,0,0,SET,all
+d5,net,<=,0,,,0,0,0,SET,all
+follow5,net,>,0,,,0,0,0,SET,all
+follow5,net,<=,0,,,0,0,0,SET,all
+d1,pctile,>,0,,,0,0,0,SET,all
+d1,pctile,<=,0,,,0,0,0,SET,all
+d5,pctile,>,0,,,0,0,0,SET,all
+d5,pctile,<=,0,,,0,0,0,SET,all
+follow5,pctile,>,0,,,0,0,0,SET,all
+follow5,pctile,<=,0,,,0,0,0,SET,all
+d1,change,>,0,,,0,0,0,SET,all
+d1,change,<=,0,,,0,0,0,SET,all
+d5,change,>,0,,,0,0,0,SET,all
+d5,change,<=,0,,,0,0,0,SET,all
+follow5,change,>,0,,,0,0,0,SET,all
+follow5,change,<=,0,,,0,0,0,SET,all
+d1,rv,>,65,0.240989005,0.440834203,40,25,0,SET,all
+d1,rv,<=,61,0.0925001255,0.112302912,34,27,0,SET,all
+d5,rv,>,65,-0.0351828309,0.0300449368,33,32,0,SET,all
+d5,rv,<=,61,0.254158552,0.34248313,35,26,0,SET,all
+follow5,rv,>,65,-0.154125209,-0.0893008461,32,33,0,SET,all
+follow5,rv,<=,61,0.168733408,0.278726619,34,27,0,SET,all
+d1,w,>,4,1.72237507,1.56355143,4,0,0,SET,below expectation
+d1,w,<=,6,0.474653603,0.415073447,4,2,0,SET,below expectation
+d1,w,<,6,0.474653603,0.415073447,4,2,0,SET,below expectation
+d1,w,=,0,,,0,0,0,SET,below expectation
+d5,w,>,4,-1.26119575,-0.510334499,1,3,0,SET,below expectation
+d5,w,<=,6,-0.640428038,0.0386466695,4,2,0,SET,below expectation
+d5,w,<,6,-0.640428038,0.0386466695,4,2,0,SET,below expectation
+d5,w,=,0,,,0,0,0,SET,below expectation
+follow5,w,>,4,-2.19678793,-1.09301024,0,4,0,SET,below expectation
+follow5,w,<=,6,-1.35241782,-1.09490461,1,5,0,SET,below expectation
+follow5,w,<,6,-1.35241782,-1.09490461,1,5,0,SET,below expectation
+follow5,w,=,0,,,0,0,0,SET,below expectation
+d1,m,>,5,1.46780795,1.84234441,4,1,0,SET,below expectation
+d1,m,<=,5,0.479676431,0.774210662,4,1,0,SET,below expectation
+d1,m,<,5,0.479676431,0.774210662,4,1,0,SET,below expectation
+d1,m,=,0,,,0,0,0,SET,below expectation
+d5,m,>,5,-1.42619373,-0.72101643,1,4,0,SET,below expectation
+d5,m,<=,5,-0.351276513,0.0472484023,4,1,0,SET,below expectation
+d5,m,<,5,-0.351276513,0.0472484023,4,1,0,SET,below expectation
+d5,m,=,0,,,0,0,0,SET,below expectation
+follow5,m,>,5,-2.07745818,-1.39050359,0,5,0,SET,below expectation
+follow5,m,<=,5,-1.30287355,-0.799305628,1,4,0,SET,below expectation
+follow5,m,<,5,-1.30287355,-0.799305628,1,4,0,SET,below expectation
+follow5,m,=,0,,,0,0,0,SET,below expectation
+d1,zw,>,4,1.72237507,1.56355143,4,0,0,SET,below expectation
+d1,zw,<=,6,0.474653603,0.415073447,4,2,0,SET,below expectation
+d1,zw,<-1,5,0.201115442,0.0559362327,3,2,0,SET,below expectation
+d1,zw,-1..+1,4,1.96767046,1.94470073,4,0,0,SET,below expectation
+d1,zw,>+1,1,0.861162846,0.861162846,1,0,0,SET,below expectation
+d5,zw,>,4,-1.26119575,-0.510334499,1,3,0,SET,below expectation
+d5,zw,<=,6,-0.640428038,0.0386466695,4,2,0,SET,below expectation
+d5,zw,<-1,5,-0.922301248,0.0300449368,3,2,0,SET,below expectation
+d5,zw,-1..+1,4,-0.88870714,0.234642722,2,2,0,SET,below expectation
+d5,zw,>+1,1,-0.72101643,-0.72101643,0,1,0,SET,below expectation
+follow5,zw,>,4,-2.19678793,-1.09301024,0,4,0,SET,below expectation
+follow5,zw,<=,6,-1.35241782,-1.09490461,1,5,0,SET,below expectation
+follow5,zw,<-1,5,-1.5631141,-1.39050359,1,4,0,SET,below expectation
+follow5,zw,-1..+1,4,-2.13528352,-0.970001411,0,4,0,SET,below expectation
+follow5,zw,>+1,1,-0.544954095,-0.544954095,0,1,0,SET,below expectation
+d1,zm,>,4,1.37417383,1.45410995,3,1,0,SET,below expectation
+d1,zm,<=,6,0.70678776,0.821450612,5,1,0,SET,below expectation
+d1,zm,<-1,4,0.329584086,0.415073447,3,1,0,SET,below expectation
+d1,zm,-1..+1,5,1.1035702,1.08004581,4,1,0,SET,below expectation
+d1,zm,>+1,1,2.90123457,2.90123457,1,0,0,SET,below expectation
+d5,zm,>,4,-1.97497667,-1.34742979,0,4,0,SET,below expectation
+d5,zm,<=,6,-0.164574093,0.408093207,5,1,0,SET,below expectation
+d5,zm,<-1,4,-0.659415772,0.0386466695,3,1,0,SET,below expectation
+d5,zm,-1..+1,5,-0.268858723,-0.299652567,2,3,0,SET,below expectation
+d5,zm,>+1,1,-4.90539452,-4.90539452,0,1,0,SET,below expectation
+follow5,zm,>,4,-2.52208862,-1.51578499,0,4,0,SET,below expectation
+follow5,zm,<=,6,-1.1355507,-0.54912103,1,5,0,SET,below expectation
+follow5,zm,<-1,4,-1.60626673,-1.38166948,1,3,0,SET,below expectation
+follow5,zm,-1..+1,5,-0.79295227,-0.544954095,0,5,0,SET,below expectation
+follow5,zm,>+1,1,-6.5118304,-6.5118304,0,1,0,SET,below expectation
+d1,ma50,>,3,2.26354534,2.04705706,3,0,0,SET,below expectation
+d1,ma50,<=,7,0.420969409,0.774210662,5,2,0,SET,below expectation
+d5,ma50,>,3,-1.47870303,-0.299652567,1,2,0,SET,below expectation
+d5,ma50,<=,7,-0.635891735,0.0300449368,4,3,0,SET,below expectation
+follow5,ma50,>,3,-2.81727774,-1.64106639,0,3,0,SET,below expectation
+follow5,ma50,<=,7,-1.20711792,-0.799305628,1,6,0,SET,below expectation
+d1,ma200,>,4,1.60253373,1.94470073,3,1,0,SET,below expectation
+d1,ma200,<=,6,0.554547829,0.817686754,5,1,0,SET,below expectation
+d5,ma200,>,4,-2.11786375,-2.16749924,1,3,0,SET,below expectation
+d5,ma200,<=,6,-0.0693160377,0.0386466695,4,2,0,SET,below expectation
+follow5,ma200,>,4,-3.09247838,-2.77957335,0,4,0,SET,below expectation
+follow5,ma200,<=,6,-0.755290854,-0.672129861,1,5,0,SET,below expectation
+d1,y5,>,3,1.93899406,2.04705706,3,0,0,SET,below expectation
+d1,y5,<=,7,0.560062815,0.774210662,5,2,0,SET,below expectation
+d5,y5,>,3,-1.72500072,-0.299652567,1,2,0,SET,below expectation
+d5,y5,<=,7,-0.530335582,0.0472484023,4,3,0,SET,below expectation
+follow5,y5,>,3,-2.98406747,-1.64106639,0,3,0,SET,below expectation
+follow5,y5,<=,7,-1.13563661,-0.544954095,1,6,0,SET,below expectation
+d1,y21,>,4,1.40481372,1.35551748,4,0,0,SET,below expectation
+d1,y21,<=,6,0.68636117,0.415073447,4,2,0,SET,below expectation
+d5,y21,>,4,-0.0554215123,-0.134803815,2,2,0,SET,below expectation
+d5,y21,<=,6,-1.44427753,-0.963297374,3,3,0,SET,below expectation
+follow5,y21,>,4,-0.821065636,-0.672129861,0,4,0,SET,below expectation
+follow5,y21,<=,6,-2.26956602,-1.67726846,1,5,0,SET,below expectation
+d1,net,>,0,,,0,0,0,SET,below expectation
+d1,net,<=,0,,,0,0,0,SET,below expectation
+d5,net,>,0,,,0,0,0,SET,below expectation
+d5,net,<=,0,,,0,0,0,SET,below expectation
+follow5,net,>,0,,,0,0,0,SET,below expectation
+follow5,net,<=,0,,,0,0,0,SET,below expectation
+d1,pctile,>,0,,,0,0,0,SET,below expectation
+d1,pctile,<=,0,,,0,0,0,SET,below expectation
+d5,pctile,>,0,,,0,0,0,SET,below expectation
+d5,pctile,<=,0,,,0,0,0,SET,below expectation
+follow5,pctile,>,0,,,0,0,0,SET,below expectation
+follow5,pctile,<=,0,,,0,0,0,SET,below expectation
+d1,change,>,0,,,0,0,0,SET,below expectation
+d1,change,<=,0,,,0,0,0,SET,below expectation
+d5,change,>,0,,,0,0,0,SET,below expectation
+d5,change,<=,0,,,0,0,0,SET,below expectation
+follow5,change,>,0,,,0,0,0,SET,below expectation
+follow5,change,<=,0,,,0,0,0,SET,below expectation
+d1,rv,>,7,0.889788792,0.861162846,6,1,0,SET,below expectation
+d1,rv,<=,3,1.16963345,1.84234441,2,1,0,SET,below expectation
+d5,rv,>,7,-0.760184393,0.0300449368,4,3,0,SET,below expectation
+d5,rv,<=,3,-1.18868683,-0.299652567,1,2,0,SET,below expectation
+follow5,rv,>,7,-1.57765365,-0.799305628,1,6,0,SET,below expectation
+follow5,rv,<=,3,-1.95269438,-1.64106639,0,3,0,SET,below expectation
+d1,w,>,6,1.31975138,0.711749377,6,0,0,SET,in-line cut
+d1,w,<=,2,-1.60167364,-1.60167364,0,2,0,SET,in-line cut
+d1,w,<,2,-1.60167364,-1.60167364,0,2,0,SET,in-line cut
+d1,w,=,0,,,0,0,0,SET,in-line cut
+d5,w,>,6,2.16485868,2.43696766,4,2,0,SET,in-line cut
+d5,w,<=,2,-2.41080788,-2.41080788,1,1,0,SET,in-line cut
+d5,w,<,2,-2.41080788,-2.41080788,1,1,0,SET,in-line cut
+d5,w,=,0,,,0,0,0,SET,in-line cut
+follow5,w,>,6,1.47464891,1.43766358,5,1,0,SET,in-line cut
+follow5,w,<=,2,-1.72953613,-1.72953613,1,1,0,SET,in-line cut
+follow5,w,<,2,-1.72953613,-1.72953613,1,1,0,SET,in-line cut
+follow5,w,=,0,,,0,0,0,SET,in-line cut
+d1,m,>,6,0.529641822,0.55861106,5,1,0,SET,in-line cut
+d1,m,<=,2,0.768655017,0.768655017,1,1,0,SET,in-line cut
+d1,m,<,2,0.768655017,0.768655017,1,1,0,SET,in-line cut
+d1,m,=,0,,,0,0,0,SET,in-line cut
+d5,m,>,6,0.600883518,1.09456521,3,3,0,SET,in-line cut
+d5,m,<=,2,2.2811176,2.2811176,2,0,0,SET,in-line cut
+d5,m,<,2,2.2811176,2.2811176,2,0,0,SET,in-line cut
+d5,m,=,0,,,0,0,0,SET,in-line cut
+follow5,m,>,6,0.462644955,1.15572375,4,2,0,SET,in-line cut
+follow5,m,<=,2,1.30647574,1.30647574,2,0,0,SET,in-line cut
+follow5,m,<,2,1.30647574,1.30647574,2,0,0,SET,in-line cut
+follow5,m,=,0,,,0,0,0,SET,in-line cut
+d1,zw,>,7,1.01098557,0.603620132,6,1,0,SET,in-line cut
+d1,zw,<=,1,-2.36173799,-2.36173799,0,1,0,SET,in-line cut
+d1,zw,<-1,1,-2.36173799,-2.36173799,0,1,0,SET,in-line cut
+d1,zw,-1..+1,5,0.818871901,0.513601987,4,1,0,SET,in-line cut
+d1,zw,>+1,2,1.49126973,1.49126973,2,0,0,SET,in-line cut
+d5,zw,>,7,2.02160333,2.18986342,5,2,0,SET,in-line cut
+d5,zw,<=,1,-5.98368703,-5.98368703,0,1,0,SET,in-line cut
+d5,zw,<-1,1,-5.98368703,-5.98368703,0,1,0,SET,in-line cut
+d5,zw,-1..+1,5,2.32399094,2.18986342,4,1,0,SET,in-line cut
+d5,zw,>+1,2,1.26563432,1.26563432,1,1,0,SET,in-line cut
+follow5,zw,>,7,1.47403371,1.47034252,6,1,0,SET,in-line cut
+follow5,zw,<=,1,-4.92941478,-4.92941478,0,1,0,SET,in-line cut
+follow5,zw,<-1,1,-4.92941478,-4.92941478,0,1,0,SET,in-line cut
+follow5,zw,-1..+1,5,2.29385896,1.7327182,5,0,0,SET,in-line cut
+follow5,zw,>+1,2,-0.575529399,-0.575529399,1,1,0,SET,in-line cut
+d1,zm,>,6,0.529641822,0.55861106,5,1,0,SET,in-line cut
+d1,zm,<=,2,0.768655017,0.768655017,1,1,0,SET,in-line cut
+d1,zm,<-1,0,,,0,0,0,SET,in-line cut
+d1,zm,-1..+1,6,0.60927045,0.666740304,4,2,0,SET,in-line cut
+d1,zm,>+1,2,0.529769136,0.529769136,2,0,0,SET,in-line cut
+d5,zm,>,6,0.600883518,1.09456521,3,3,0,SET,in-line cut
+d5,zm,<=,2,2.2811176,2.2811176,2,0,0,SET,in-line cut
+d5,zm,<-1,0,,,0,0,0,SET,in-line cut
+d5,zm,-1..+1,6,1.5061941,2.43696766,5,1,0,SET,in-line cut
+d5,zm,>+1,2,-0.434814142,-0.434814142,0,2,0,SET,in-line cut
+follow5,zm,>,6,0.462644955,1.15572375,4,2,0,SET,in-line cut
+follow5,zm,<=,2,1.30647574,1.30647574,2,0,0,SET,in-line cut
+follow5,zm,<-1,0,,,0,0,0,SET,in-line cut
+follow5,zm,-1..+1,6,1.18395994,1.60153036,5,1,0,SET,in-line cut
+follow5,zm,>+1,2,-0.857469226,-0.857469226,1,1,0,SET,in-line cut
+d1,ma50,>,6,0.529641822,0.55861106,5,1,0,SET,in-line cut
+d1,ma50,<=,2,0.768655017,0.768655017,1,1,0,SET,in-line cut
+d5,ma50,>,6,0.600883518,1.09456521,3,3,0,SET,in-line cut
+d5,ma50,<=,2,2.2811176,2.2811176,2,0,0,SET,in-line cut
+follow5,ma50,>,6,0.462644955,1.15572375,4,2,0,SET,in-line cut
+follow5,ma50,<=,2,1.30647574,1.30647574,2,0,0,SET,in-line cut
+d1,ma200,>,3,-0.896581765,-0.84160929,1,2,0,SET,in-line cut
+d1,ma200,<=,5,1.48098125,0.819878621,5,0,0,SET,in-line cut
+d5,ma200,>,3,-0.877250783,1.16207126,2,1,0,SET,in-line cut
+d5,ma200,<=,5,2.15985773,2.68407191,3,2,0,SET,in-line cut
+follow5,ma200,>,3,-0.19501548,1.47034252,2,1,0,SET,in-line cut
+follow5,ma200,<=,5,1.19477353,1.14260896,4,1,0,SET,in-line cut
+d1,y5,>,3,0.596466249,0.513601987,3,0,0,SET,in-line cut
+d1,y5,<=,5,0.585152444,0.603620132,3,2,0,SET,in-line cut
+d5,y5,>,3,1.62440078,2.18986342,2,1,0,SET,in-line cut
+d5,y5,<=,5,0.658866795,1.16207126,3,2,0,SET,in-line cut
+follow5,y5,>,3,1.7284911,1.7327182,3,0,0,SET,in-line cut
+follow5,y5,<=,5,0.0406695791,1.14260896,3,2,0,SET,in-line cut
+d1,y21,>,2,-0.952909926,-0.952909926,1,1,0,SET,in-line cut
+d1,y21,<=,6,1.1034968,0.711749377,5,1,0,SET,in-line cut
+d5,y21,>,2,-2.99221001,-2.99221001,0,2,0,SET,in-line cut
+d5,y21,<=,6,2.35865939,2.43696766,5,1,0,SET,in-line cut
+follow5,y21,>,2,-2.17534274,-2.17534274,1,1,0,SET,in-line cut
+follow5,y21,<=,6,1.62325111,1.60153036,5,1,0,SET,in-line cut
+d1,net,>,0,,,0,0,0,SET,in-line cut
+d1,net,<=,0,,,0,0,0,SET,in-line cut
+d5,net,>,0,,,0,0,0,SET,in-line cut
+d5,net,<=,0,,,0,0,0,SET,in-line cut
+follow5,net,>,0,,,0,0,0,SET,in-line cut
+follow5,net,<=,0,,,0,0,0,SET,in-line cut
+d1,pctile,>,0,,,0,0,0,SET,in-line cut
+d1,pctile,<=,0,,,0,0,0,SET,in-line cut
+d5,pctile,>,0,,,0,0,0,SET,in-line cut
+d5,pctile,<=,0,,,0,0,0,SET,in-line cut
+follow5,pctile,>,0,,,0,0,0,SET,in-line cut
+follow5,pctile,<=,0,,,0,0,0,SET,in-line cut
+d1,change,>,0,,,0,0,0,SET,in-line cut
+d1,change,<=,0,,,0,0,0,SET,in-line cut
+d5,change,>,0,,,0,0,0,SET,in-line cut
+d5,change,<=,0,,,0,0,0,SET,in-line cut
+follow5,change,>,0,,,0,0,0,SET,in-line cut
+follow5,change,<=,0,,,0,0,0,SET,in-line cut
+d1,rv,>,5,0.917450027,0.819878621,4,1,0,SET,in-line cut
+d1,rv,<=,3,0.0426369455,0.45591814,2,1,0,SET,in-line cut
+d5,rv,>,5,0.963266925,2.68407191,3,2,0,SET,in-line cut
+d5,rv,<=,3,1.11706723,1.16207126,2,1,0,SET,in-line cut
+follow5,rv,>,5,0.0931447139,1.14260896,3,2,0,SET,in-line cut
+follow5,rv,<=,3,1.64103255,1.47034252,3,0,0,SET,in-line cut
