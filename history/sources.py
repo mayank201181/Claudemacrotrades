@@ -508,6 +508,11 @@ def _load(ctx, spec, feed, symbol, start, end, *, warnings=None):
         return _closes(values)
     if feed in ("sdr", "dtcc"):
         from .feed_tapes import observations
+        if sym == "USD5YSPREAD" and feed == "sdr":
+            from .curves import treasury_panel
+            swaps = observations(ctx, feed, "USDSOFR", str(start), str(end))
+            par = treasury_panel(ctx, False, str(start), str(end))[5]
+            return _closes({d: rate - par[d] for d, rate in swaps.items() if d in par})
         key = (symbol, int(spec["tenor"])) if feed == "dtcc" else symbol
         return _closes(observations(ctx, feed, key, str(start), str(end)))
     if feed == "eia":
