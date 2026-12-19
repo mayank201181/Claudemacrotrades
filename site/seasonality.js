@@ -2,7 +2,7 @@
    Data: seasonality/build.py runs inside the History job over every History series and the Seasonality workflow
    publishes derived statistics (per-year window moves, month and ISO-week moves, analog dates, a 1-year
    walk-forward check) to the public seasonality-data branch. No price levels. This file only reads and draws.
-   Views: Briefing (entries at the latest close), Upcoming (entries over the next 10 weekdays), Multi-table (month and
+   Views: Attention (seasonal windows open now or opening soon, from the whole-year screen), Briefing (entries at the latest close), Upcoming (entries over the next 10 weekdays), Multi-table (month and
    week heatmaps), Alignment (month + week agree), Analogs (path shape matches), Stories (whole-year screen + researched reasons), Deep dive (one instrument).
    Honesty columns the screenshots do not have: "Luck" = chance a coin flip gives at least this hit rate in either
    direction, and the expected count of signals by luck alone at the chosen filter. app.js calls
@@ -10,9 +10,9 @@
 (() => {
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/';
   let gen = 0, stop = () => {};
-  const st = { view: 'briefing', group: 'FX', h: 5, lb: 3, hit: 100, med: 0.2, next: 10, metric: 'med', clb: 3,
-    period: 'mw', month: null, week: null, path: 42, dist: 0.2, sid: '', dh: 5, sort: null, fs: 0.5, sv: 'all', soon: 0 };
-  const VIEWS = [['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
+  const st = { view: 'attention', group: 'FX', h: 5, lb: 3, hit: 100, med: 0.2, next: 10, metric: 'med', clb: 3,
+    period: 'mw', month: null, week: null, path: 42, dist: 0.2, sid: '', dh: 5, sort: null, fs: 0.5, sv: 'all', soon: 0, ahead: 14 };
+  const VIEWS = [['attention', 'Attention'], ['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
     ['analogs', 'Analogs'], ['stories', 'Stories'], ['deep', 'Deep dive']];
   // Reasons behind strong seasonals: Gemini web research, verified by Claude before it lands on this branch.
   const STORIES = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-stories/stories.json';
@@ -532,6 +532,36 @@
     let t = Date.UTC(a.getUTCFullYear(), m - 1, d); if (t < a.getTime()) t = Date.UTC(a.getUTCFullYear() + 1, m - 1, d);
     return Math.round((t - a.getTime()) / 864e5);
   }
+  // Attention: windows open now or opening within st.ahead calendar days, strongest first (luck share, then breadth).
+  function attentionView(el, meta, sc, stories, esc) {
+    const known = stories && stories.episodes ? stories.episodes : {};
+    const byId = new Map(meta.series.map((s) => [s.id, s]));
+    const u = (e) => (e.unit === '%' ? '%' : ' ' + e.unit);
+    const num = (v, e) => (fin(v) ? (v > 0 ? '+' : '') + v.toFixed(e.unit === 'bp' ? 1 : 2) + u(e) : '—');
+    const nVar = sc.horizons.length * sc.lookbacks.length;
+    const rows = [];
+    for (const e of sc.episodes) {
+      if (st.group !== 'All' && e.group !== st.group) continue;
+      if (e.false_share > st.fs) continue;
+      const toStart = daysUntil(meta.asof, e.start), toEnd = daysUntil(meta.asof, e.end);
+      const open = toEnd < toStart; // inside the window today
+      if (!open && toStart > st.ahead) continue;
+      rows.push({ e, open, toStart, toEnd });
+    }
+    rows.sort((a, b) => a.e.false_share - b.e.false_share || b.e.combos.length - a.e.combos.length || a.e.best.p_drift - b.e.best.p_drift);
+    el.innerHTML = `<div class="ss-bar">${groupSeg(meta)}${seg('ahead', [[5, 'Next 5d'], [14, 'Next 14d'], [30, 'Next 30d']], st.ahead, 'Opening within')}
+      ${seg('fs', [[0.1, '≤10%'], [0.25, '≤25%'], [0.5, '≤50%'], [1, 'All']], st.fs, 'Luck share')}</div>
+      <div class="ss-lead">Seasonal windows open today or opening soon, from the whole-year screen (${nVar} variations: forward ${sc.horizons.join('/')}D × last ${sc.lookbacks.join('/')} years; bars ${Object.entries(sc.bars).map(([k, v]) => k + 'Y ' + Math.round(v * 100) + '%').join(', ')}). Sorted by <b>luck share</b> (placebo windows as strong, per real one; lower is better), then by how many of the ${nVar} variations pass. <b>Base</b> = how often the market moves that way in any window of the same years: a hit rate near base is trend, not season. Screen as of ${esc(sc.asof)}. ${rows.length} windows.</div>
+      <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Way</th><th>Window</th><th>Best entry</th><th class="num">Hit</th><th class="num">Median</th><th class="num">Base</th><th class="num">Luck share</th><th class="num">Variations</th><th>Story</th></tr></thead><tbody>
+      ${rows.slice(0, 150).map(({ e, open, toStart }) => { const k = known[e.id]; const b = e.best; const s = byId.get(e.series); return `<tr>
+        <td><span class="ss-id" data-sid="${esc(e.series)}">${esc(e.series)}</span> <span class="small muted">${esc(e.group)} · through</span>${s ? behind(s, meta, esc) : ' <span class="pill missed">not in this edition</span>'}</td>
+        <td class="${e.dir === 'UP' ? 'pos' : 'neg'}">${e.dir}</td>
+        <td class="small">${mmdd(e.start)} → ${mmdd(e.end)} <b>${open ? 'open now' : 'opens in ' + toStart + 'd'}</b></td>
+        <td class="small">${mmdd(b.entry)} · ${b.h}D · ${b.years}Y</td>
+        <td class="num">${b.hit}/${b.years}</td><td class="num">${num(b.med, e)}</td><td class="num">${Math.round(b.base * 100)}%</td>
+        <td class="num">${Math.round(e.false_share * 100)}%</td><td class="num">${e.combos.length}/${nVar}</td>
+        <td class="small">${k ? `<b>${esc(k.verdict)}</b> · ${esc(k.mechanism || '')}` : '<span class="muted">queued</span>'}</td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>`;
+  }
   function storiesView(el, meta, sc, stories, esc) {
     const known = stories && stories.episodes ? stories.episodes : {};
     const byId = new Map(meta.series.map((s) => [s.id, s]));
@@ -544,7 +574,7 @@
     const nStory = Object.values(known).filter((x) => x.verdict === 'STORY').length;
     el.innerHTML = `<div class="ss-bar">${groupSeg(meta)}${seg('fs', [[0.1, '≤10%'], [0.25, '≤25%'], [0.5, '≤50%'], [1, 'All']], st.fs, 'Luck share')}
       ${seg('sv', [['all', 'All'], ['done', 'Researched'], ['story', 'Has a story']], st.sv, 'Story')}${seg('soon', [[0, 'Any time'], [10, 'Next 10d'], [30, 'Next 30d']], st.soon, 'Window')}</div>
-      <div class="ss-lead">Every series and calendar day, forward 5/10/20 sessions over the last 5/10/20 completed years (bars: 5Y ≥ 80%, 10Y and 20Y ≥ 70% of years the same way). Passing days next to each other form one window. <b>Base</b> = share of all windows in those years moving that way (drift); <b>luck share</b> = placebo windows (calendar shifted at random each year) as strong or stronger, per real one. Screen as of ${esc(sc.asof)}: ${sc.n_episodes} windows from ${sc.tests.toLocaleString()} tests. Researched ${Object.keys(known).length}, with a story ${nStory}${stories && stories.updated ? ' · stories updated ' + esc(stories.updated) : ''}. Showing ${shown.length} of ${rows.length}.</div>
+      <div class="ss-lead">Every series and calendar day, forward 3/5/10/20 sessions over the last 3/5/10/20 completed years (bars: 3Y = 100%, 5Y/10Y/20Y ≥ 80% of years the same way). Passing days next to each other form one window. <b>Base</b> = share of all windows in those years moving that way (drift); <b>luck share</b> = placebo windows (calendar shifted at random each year) as strong or stronger, per real one. Screen as of ${esc(sc.asof)}: ${sc.n_episodes} windows from ${sc.tests.toLocaleString()} tests. Researched ${Object.keys(known).length}, with a story ${nStory}${stories && stories.updated ? ' · stories updated ' + esc(stories.updated) : ''}. Showing ${shown.length} of ${rows.length}.</div>
       <div class="tablewrap"><table class="grid"><thead><tr><th class="num">#</th><th>Instrument</th><th>Way</th><th>Window</th><th>Best entry</th><th class="num">Hit</th><th class="num">Median</th><th class="num">Base</th><th class="num">Luck share</th><th>Story</th></tr></thead><tbody>
       ${shown.map((e) => { const k = known[e.id]; const b = e.best; return `<tr><td class="num">${e.rank}</td><td><span class="ss-id" data-pick="${esc(e.id)}">${esc(e.series)}</span> <span class="small muted">${esc(e.group)} · through</span>${byId.get(e.series) ? behind(byId.get(e.series), meta, esc) : ' <span class="pill missed">not in this edition</span>'}</td>
         <td class="${e.dir === 'UP' ? 'pos' : 'neg'}">${e.dir}</td><td class="small">${mmdd(e.start)} → ${mmdd(e.end)}</td><td class="small">${mmdd(b.entry)} · ${b.h}D · ${b.years}Y</td>
@@ -683,11 +713,11 @@
             if (live() && body.isConnected) analogsView(body, meta, an, esc);
           }).catch(e => { if (live() && body.isConnected) body.textContent = 'Analogs unavailable · ' + e.message; });
         }
-        else if (st.view === 'stories') {
+        else if (st.view === 'stories' || st.view === 'attention') {
           body.innerHTML = '<div class="muted">Loading…</div>';
           const sp = fetch(STORIES + '?t=' + Date.now(), { credentials: 'omit', cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
           Promise.all([read('screen.json'), sp]).then(([sc, stories]) => {
-            if (live() && body.isConnected) storiesView(body, meta, sc, stories, esc);
+            if (live() && body.isConnected) (st.view === 'attention' ? attentionView : storiesView)(body, meta, sc, stories, esc);
           }).catch(e => { if (live() && body.isConnected) body.textContent = 'Stories unavailable · ' + e.message + ' (the screen arrives with the next History run)'; });
         }
         else deep(body, meta, esc, read);
@@ -712,5 +742,5 @@
     });
   }
 
-  window.MacroDeskSeasonality = { render, _test: { storiesView, stats, luck, passLuck, dueClose, breadth, signMasks, disjoint, monthEnd } };
+  window.MacroDeskSeasonality = { render, _test: { storiesView, attentionView, stats, luck, passLuck, dueClose, breadth, signMasks, disjoint, monthEnd } };
 })();

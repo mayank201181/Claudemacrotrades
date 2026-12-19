@@ -50,12 +50,12 @@ and refreshes on re-entry, manually or after 15 minutes open in the foreground. 
 can reflect a market closure or publication lag. A History source mismatch is flagged separately.
 
 **Whole-year story screen** (`seasonality/screen.py`, owner's ask 19 Dec 2026). Every built series, every calendar
-day, H = 5/10/20 sessions, last 5/10/20 completed years (all required). Passes the owner's bars at 5Y >= 80%,
-10Y >= 70%, 20Y >= 70% of years moving the same way. Neighbouring passing days (gap <= 2 calendar days) in one
+day, H = 3/5/10/20 sessions, last 3/5/10/20 completed years (all required, 16 variations). Passes the owner's
+bars (19 Dec 2026) at 3Y = 100%, 5Y/10Y/20Y >= 80% of years moving the same way. Neighbouring passing days (gap <= 2 calendar days) in one
 series and direction merge into an episode with its best day, the combinations that passed and the per-year moves.
 Each episode carries `base` (share of all H-session windows in those years moving that way: drift, not season),
 `p_drift` (binomial chance at that base), `p_coin` (at 50%) and `false_share` (placebo episodes, made by shifting each
 year's calendar by a random 30-330 days, at or below its `p_drift`, divided by real ones at or below it). On a fair
-coin 37.5%/34.4%/11.5% of single 5Y/10Y/20Y tests clear the bars, so read by `p_drift` and `false_share`.
+coin 25%/37.5%/10.9%/1.2% of single 3Y/5Y/10Y/20Y tests clear the bars, so read by `p_drift` and `false_share`.
 Published as `screen.json` on seasonality-data. Gemini researches the reason behind each episode in rank order; the
 verified stories live on the separate branch `seasonality-stories` (the data branch is force-replaced each build).

@@ -1,16 +1,16 @@
 """Whole-year seasonal screen for the story study (owner's ask 19 Dec 2026).
 
 For every series and every calendar day, the move from the close on or before that day to H sessions later
-(H = 5/10/20) is taken in each of the last L completed years (L = 5/10/20, all required). A combination passes
-the owner's bars when the share of years moving the same way is at least:
-    5 years: 80% (4/5)      10 years: 70% (7/10)      20 years: 70% (14/20)
+(H = 3/5/10/20) is taken in each of the last L completed years (L = 3/5/10/20, all required). A combination
+passes the owner's bars (his 19 Dec 2026 message, 16 variations) when the share of years moving the same way is:
+    3 years: 100% (3/3)     5 years: 80% (4/5)     10 years: 80% (8/10)     20 years: 80% (16/20)
 Passing days next to each other (gap of two calendar days or less) in one series and one direction are merged into
 an episode. Each episode keeps its best day (lowest chance against the series' own drift), every combination that
 passed anywhere in it, and the per-year moves at the best day. These are the candidates whose reason (exporter
 flows, fiscal year-end, dividends, index rebalances, ...) Gemini looks up on the web.
 
-Honesty: on a fair coin 37.5% of 5Y tests, 34.4% of 10Y tests and 11.5% of 20Y tests clear these bars by luck,
-and the screen runs ~1,000 tests per series. So every episode also carries:
+Honesty: on a fair coin 25% of 3Y tests, 37.5% of 5Y, 10.9% of 10Y and 1.2% of 20Y tests clear these bars by
+luck, and the screen runs ~5,800 tests per series. So every episode also carries:
 - base: share of ALL H-session windows in the same years that moved the same way (trend, not season),
 - p_drift: chance of at least this many same-way years if each year were a draw at that base rate,
 - p_coin: the same at 50%.
@@ -26,9 +26,9 @@ import numpy as np
 
 from .core import Series
 
-H = (5, 10, 20)
-L = (5, 10, 20)
-BAR = {5: 0.80, 10: 0.70, 20: 0.70}
+H = (3, 5, 10, 20)
+L = (3, 5, 10, 20)
+BAR = {3: 1.00, 5: 0.80, 10: 0.80, 20: 0.80}
 GAP = 2           # calendar days that may separate two passing days inside one episode
 MAX_YEARS = 21    # anchor year plus 20 prior
 
@@ -124,6 +124,10 @@ def episodes(s: Series, meta, passing):
             cur.append(r)
             last = r[0]
         groups.append(cur)
+        # A window that runs over New Year is one window (late December joins early January).
+        nd = len(DAYS)
+        if len(groups) > 1 and groups[0][0][0] + nd - groups[-1][-1][0] <= GAP:
+            groups[-1] = groups[-1] + groups.pop(0)
         for g in groups:
             scored = []
             for (di, h, n, sg, k, med, base, ys, block) in g:
@@ -139,7 +143,7 @@ def episodes(s: Series, meta, passing):
                 id=f"{meta['id']}|{'UP' if sign > 0 else 'DN'}|{m0:02d}-{d0:02d}",
                 series=meta["id"], name=meta.get("name") or meta["id"], group=meta.get("asset_class") or "",
                 region=meta.get("region") or "", unit=s.label, dir="UP" if sign > 0 else "DOWN",
-                start=f"{m0:02d}-{d0:02d}", end=f"{m1:02d}-{d1:02d}", days=g[-1][0] - g[0][0] + 1,
+                start=f"{m0:02d}-{d0:02d}", end=f"{m1:02d}-{d1:02d}", days=(g[-1][0] - g[0][0]) % nd + 1,
                 best=dict(entry=f"{mb:02d}-{db:02d}", h=h, years=n, hit=k, med=round(med, 3),
                           base=round(base, 3), p_drift=round(p_drift, 5), p_coin=round(p_coin, 5),
                           first_year=int(ys[-1]), last_year=int(ys[0]),
