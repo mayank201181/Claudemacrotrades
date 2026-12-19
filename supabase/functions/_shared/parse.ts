@@ -290,6 +290,42 @@ const num = (s: string | undefined | null): number | null => {
 
 const YIELD_PROXY = /^\^(TNX|TYX|FVX|IRX)$/i;
 
+// Yahoo's three-letter proxies below quote local currency per USD. Invert
+// only when the trade object is the local currency or the inverse pair.
+// The ledger's explicit "proxy long/short" override bypasses this inference.
+const LOCAL_FX: Record<string, RegExp> = {
+  JPY: /^(?:jpy|(?:japanese )?yen)\b/,
+  KRW: /^(?:krw|(?:(?:south )?korean )?won)\b/,
+  INR: /^(?:inr|(?:indian )?rupees?)\b/,
+  TWD: /^(?:twd|(?:new )?taiwan(?:ese)? dollars?)\b/,
+  IDR: /^(?:idr|(?:indonesian )?rupiah)\b/,
+  SGD: /^(?:sgd|singapore dollars?)\b/,
+  CAD: /^(?:cad|canadian dollars?|loonie)\b/,
+  CHF: /^(?:chf|swiss francs?|swissie)\b/,
+  CNH: /^(?:cnh|(?:offshore |chinese )?(?:yuan|renminbi|rmb))\b/,
+};
+
+function isLocalCurrency(object: string, proxy?: string | null): boolean {
+  const code = proxy?.trim().toUpperCase().match(/^([A-Z]{3})=X$/)?.[1];
+  if (!code || !LOCAL_FX[code]) return false;
+  const asset = object.replace(/^the\s+/, '').replace(/\s+/g, ' ');
+  const inverse = asset.startsWith(code.toLowerCase() + 'usd') && /^[a-z]{6}\b/.test(asset);
+  const local = asset.match(LOCAL_FX[code]);
+  if (!local && !inverse) return false;
+  let tail = asset.slice(inverse ? 6 : local![0].length).trimStart();
+  // A literal proxy and an unrelated cross have their own side. Allow
+  // both "JPY/USD" and two-sided notation such as "JPY / short USD".
+  if (!inverse && tail.startsWith('=')) return false;
+  if (tail.startsWith('/')) {
+    const usd = tail.match(/^\/\s*(?:(?:long|short|buy|sell)\s+)?usd\b/);
+    if (!usd) return false;
+    tail = tail.slice(usd[0].length).trimStart();
+  }
+  // A put on the currency benefits from a rising USD/CCY quote. Avoid
+  // treating a currency qualifier on a rates trade as the trade itself.
+  return !/^(?:\d+[- ]?(?:y(?:ear|r)?s?|m(?:onth)?s?|w(?:eek)?s?|d(?:ay)?s?)\s+)?(?:puts?|rates?|yields?|bonds?|swaps?|ois)\b/.test(tail);
+}
+
 export function ideaDirection(idea: string, proxy?: string | null): number | null {
   const s = idea.toLowerCase();
   const m = s.match(/\b(long|short|buy|sell|receive|pay|steepener|flattener|widener|tightener)\b/);
@@ -300,6 +336,7 @@ export function ideaDirection(idea: string, proxy?: string | null): number | nul
   // "buy 10Y Treasuries as the yield falls" is a bond position. Curve words anywhere keep it, as before.
   // A16 TS10: 'u.s.' is the same object word as 'us' (its dots ended the word list, so the yield was missed).
   const object = s.slice((m.index ?? 0) + m[0].length).trimStart().replace(/\bu\.s\.(?=\s)/g, 'us');
+  if (['long', 'short', 'buy', 'sell'].includes(m[1]) && isLocalCurrency(object, proxy)) dir = -dir;
   const explicitYield = /^(?:the\s+)?(?:(?:us|ust|treasury|bond|\d+[- ]?(?:year|yr|y)s?)\s+)*yields?\b/.test(object);
   if (proxy && YIELD_PROXY.test(proxy.trim()) && !/steepener|flattener|widener|tightener/.test(s) && !explicitYield) dir = -dir;
   return dir;
