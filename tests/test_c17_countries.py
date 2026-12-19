@@ -114,3 +114,53 @@ def test_pre_fix_retained_quincena(monkeypatch, base):
     result = feeds.refresh([row], previous, at[:10], 1, None, at)[0]['series'][key]
     assert result['state'] == 'retained' and result['value'] == 2.
     assert result['three_month_change'] == (1. if base == '2023-11-15' else None)
+
+
+def test_singapore_receipts_level_and_growth_have_distinct_units_and_history(monkeypatch, tmp_path):
+    import json
+    import subprocess
+    import sys
+    from countries import market_history, attention_scan
+    key = 'government_operating_revenue_yoy'
+    row = next(r for r in feeds.read_map() if r['country'] == 'Singapore' and r['indicator'] == 'monthly_fiscal')
+    at = '2026-12-19T00:00:00+00:00'
+    def refresh(values, previous=None):
+        columns = [dict(key=k, value=str(v)) for k, v in values.items()]
+        body = json.dumps({'Data': {'row': [
+            {'rowText': 'Other', 'columns': []},
+            {'rowText': 'Total Government Operating Revenue', 'columns': columns}
+        ]}}).encode()
+        monkeypatch.setattr(feeds, 'get_batches', lambda keys, *_: {
+            k: (body, dict(http=200, fetch_utc=at)) for k in keys})
+        return feeds.refresh([row], previous or {}, at[:10], 1, None, at)[0]
+    values = {'2025 Jul': 50, '2025 Oct': 100, '2026 Jul': 55, '2026 Oct': 80}
+    snap = refresh(values)
+    raw = snap['series']['Singapore/monthly_fiscal']
+    assert raw['unit'] == 'SGD millions' and raw['value'] == 80.
+    yoy = snap['series']['Singapore/' + key]
+    assert yoy['unit'].startswith('% y/y') and yoy['value'] == -20.
+    assert yoy['three_month_change'] == -30. and yoy['comparison_date'] == '2026-07-31'
+    assert yoy['observation_date'] == '2026-10-31' and yoy['state'] == 'ok'
+    feeds.write_history(snap, tmp_path / 'hist')
+    hist = json.loads((tmp_path / 'hist/singapore.json').read_text())
+    assert hist['monthly_fiscal']['p'][-1][1] == 80 and hist[key]['p'][-1][1] == -20
+    assert ('singapore', key) in market_history.macro_keys()
+    src, dest = tmp_path / 'snapshot.json', tmp_path / 'countries.json'
+    src.write_text(json.dumps(snap))
+    subprocess.run([sys.executable, feeds.ROOT / 'slim.py', src, dest], check=True)
+    slim = {r['i']: r for r in json.loads(dest.read_text())['rows']}
+    assert slim[key]['b'] == 'fiscal' and slim[key]['v'] == -20
+    assert slim[key]['src'] == slim['monthly_fiscal']['src'] and slim[key]['src'].startswith('https://')
+    assert 'operating revenue' in attention_scan.identity(slim['monthly_fiscal'])[0].lower()
+    # Missing/zero denominators and gaps at the latest print never yield a raw level under a y/y key.
+    for base in (0, None):
+        sparse = dict(values)
+        if base is None:
+            del sparse['2025 Oct']
+        else:
+            sparse['2025 Oct'] = base
+        assert 'Singapore/' + key not in refresh(sparse)['series']
+        kept = refresh(sparse, snap)['series']['Singapore/' + key]
+        assert kept['value'] == -20 and kept['state'] == 'retained'
+    non_sg = {('Canada', 'monthly_fiscal'): [('2025-10-31', 1.), ('2026-10-31', 2.)]}
+    assert ('Canada', key) not in feeds.derive.derive(non_sg, ['Canada'], {})

@@ -38,6 +38,8 @@ def identity(r):
         return "Global FAO food prices y/y", "FAO_FOOD"
     if i.endswith(("_gdp", "_gdp_chg12m")):
         title = title.replace(" GDP", "/GDP")
+    if c == "Singapore" and i == "monthly_fiscal":
+        title = "government operating revenue"
     if i == "fx_reserves":
         title = "FX reserves, 3m % change"
     if r["f"].lower().startswith("monthly"):
@@ -195,8 +197,8 @@ def candidates(r, source, hist, doc):
     if abs((row["pctl"] * n + 50) / (n + 1) - r["pcts"][str(years)]) > .011:
         return
     yield row
-    # The tab's monthly anchor can be the other half of a semimonthly
-    # release. Keep its same-half 1m comparison above and avoid mixing cuts.
+    # Preserve the scanner's print-only rule for semimonthly series.
+    # Older snapshots can carry a cross-half three-month comparison.
     if freq == "semimonthly" or not valid(source.get("three_month_change")):
         return
     deltas = [triple for triple in moves(tape, freq) if triple[0] > start]
