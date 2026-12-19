@@ -69,6 +69,33 @@ test('a shared strip is clipped to the selected horizon, independent of the plot
   }
 });
 
+test('packed ties with the terminal quote keep their first dates on both plot scales',()=>{
+  for (const bp of [false,true]) for (const sign of [-1,1]) {
+    const symbol=bp?'US10Y':'SYN', unit=bp?'bp':'%', step=bp?1e-6:1e-8;
+    const data=Buffer.alloc(193*4), code=sign*(bp?7000000:1000000);
+    const move=bp?code*step:Number((100*Math.expm1(code*step)).toFixed(6));
+    // A distinct near miss, two identical extremes, and an opposite excursion.
+    for (const [j,v] of [[1,code-sign],[2,code],[3,-code],[20,code]]) data.writeInt32LE(v,(60+j)*4);
+    const dates={count:193,start:'2024-01-01',breaks:[],gaps:Buffer.alloc(96,0x11).toString('base64')};
+    const meta={symbol,packed:true,n:193,first:dates.start,last:'2024-07-11'};
+    const strip={sigma:3,moves:{20:move}};
+    const book={units:[unit],legs:[symbol],dates,groups:{20:{vol:{60:{refs:[[60,1,60]]}}}},
+      history:{codec:bp?'bp':'log',step,data:data.toString('base64')},
+      traces:{60:{legs:[strip],past:20},192:{legs:[{sigma:3,moves:{}}],past:20}}};
+    const results=[false,true].map(native=>{
+      const view=dailyPage(book,meta,{win:20,method:'vol',forward:20,native});
+      return pathResult(view.lines[1],20);
+    });
+    for (const r of results) {
+      assert.equal(r.move,move);
+      assert.equal(r.low,sign<0?2:3);
+      assert.equal(r.high,sign>0?2:3);
+      assert.equal(sign<0?r.mae:r.mfe,move);
+    }
+    assert.deepEqual(...results);
+  }
+});
+
 test('drawer excludes partial tails and the reference and uses actual match dates',()=>{
   const p={clock:'Sessions from match',h:2,native:'bp',daily:true,
     lines:[{end:'2025-03-01'},line([0,-2,3]),line([0,null,4]),{...line([0,0,0]),move:null}]};

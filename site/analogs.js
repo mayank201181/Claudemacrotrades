@@ -85,12 +85,20 @@
       const count = Math.min(limit,h);
       const x = Array.from({length:w+1+count}, (_,j)=>j-w);
       const move = count===h ? strip.moves[h] : null;
-      const factor=levels ? (unit==='bp'?1:100/Math.abs(levels[i]))/(state.native?1:strip.sigma) : 0;
-      const y = x.map(step=>levels ? (levels[i+step]-levels[i])*factor
-        : view.getInt16((ref.past+step)*2,true)*strip.step*(state.native?strip.sigma:1));
-      if (state.native && finite(move)) y[y.length-1] = move;
-      const nativePath=y.slice(w).map(v=>state.native?v:v*strip.sigma);
-      if (finite(move)) nativePath[count]=move;
+      const factor=levels && unit!=='bp' ? 100/Math.abs(levels[i]) : 1;
+      const raw=x.map(step=>levels ? (levels[i+step]-levels[i])*factor
+        : view.getInt16((ref.past+step)*2,true)*strip.step*strip.sigma);
+      const y=state.native?raw:raw.map(v=>v/strip.sigma);
+      const nativePath=raw.slice(w);
+      if (finite(move)) {
+        if (state.native) y[y.length-1]=move;
+        nativePath[count]=move;
+        // The saved endpoint and the packed levels round independently.
+        // Give identical quotes the same move so the first extreme wins.
+        if (levels) for (let j=1;j<count;j++) {
+          if (levels[i+j]===levels[i+count]) nativePath[j]=move;
+        }
+      }
       return {label:rank?'#'+rank:'Reference', start:isoDay(labels[i-w]), end:isoDay(labels[i]), through:isoDay(labels[i+count]),
         x,y,zero:w,dates:labels.subarray(i-w,i+count+1),move,distance,nativePath,
         sigma:strip.sigma,extrema:strip.extrema?.[h],precision:strip.step*strip.sigma*.501+1e-6,
