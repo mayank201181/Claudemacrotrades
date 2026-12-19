@@ -9,6 +9,7 @@ from .indicators import CATALOG, format_reading
 from .indicator_publish import LIMIT, META_KEYS, build_token, confluence, leaders
 from .indicator_retention import date_bounds
 from .yield_feed import BONDS
+from .real_rates import valid_moves
 from .publish import TIMEFRAMES, encoded
 from .release_clock import CLOCK_KEYS, clock_matches, row_clock
 
@@ -137,9 +138,10 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
     sizes = []
     for meta, original in zip(idx["assets"], legacy["assets"]):
         asset = original["id"]
-        require(type(meta) is dict and set(meta) - {"historyWarning", "retained", "bar_note", "underlying", "lineage_id", "input_change"} == {*META_KEYS, "weeklySession", *keys}
+        require(type(meta) is dict and set(meta) - {"rate_move", "historyWarning", "retained", "bar_note", "underlying", "lineage_id", "input_change"} == {*META_KEYS, "weeklySession", *keys}
                 and meta.get("bar_note") == original.get("bar_note"),
                 "indicator asset metadata")
+        require(valid_moves(meta), "invalid rate comparison")
         if not allow_legacy or "underlying" in meta:
             require(meta.get("underlying") == YAHOO.get(asset, asset), "unrecognized underlying")
         clocks[asset] = row_clock(idx["as_of"], asset, meta["daily"], original.get("expected"))

@@ -44,7 +44,7 @@
   // Regenerate with python -m scripts.lag_calendars before the final covered year ends.
   // BEGIN SESSION DATA
   const firstYear = 2026, lastYear = 2028;
-  const venues = {"ASX200": "XASX", "AU10Y": "AUD", "BOVESPA": "BVMF", "BRENT": "XCME", "BRENT_FUT": "XCME", "BRENT_SPOT": "XFED", "COPPER": "XCME", "CPER": "XNYS", "CSI300": "XSHG", "DAX": "XETR", "DE10Y": "DE", "DE2Y": "DE", "DIFF_EUR": "XSIF+XECB", "DIFF_JPY": "XSIF+JPY", "DJI": "XNYS", "DXY": "FX", "EEM": "XNYS", "EU10Y": "XECB", "EU2Y": "XECB", "EWZ": "XNYS", "FTSE": "XLON", "FTXIN9": "XSHG", "FXI": "XNYS", "GLD": "XNYS", "GOLD": "XCME", "GOLD_FUT": "XCME", "HSCEI": "XHKG", "HSI": "XHKG", "HSTECH": "XHKG", "JP10Y": "JPY", "KOSPI": "XKRX", "MOVE": "XNYS", "N225": "XJPX", "NATGAS": "XCME", "NATGAS_FUT": "XCME", "NATGAS_SPOT": "XFED", "NDX": "XNYS", "NIFTY": "XNSE", "NKY": "XJPX", "OVX": "XNYS", "RTY": "XNYS", "SET": "THB", "SILVER_FUT": "XCME", "SOX": "XNYS", "SPX": "XNYS", "STI": "XSES", "SX5E": "XETR", "TAIEX": "XTAI", "TLT": "XNYS", "UK10Y": "GBP", "USO": "XNYS", "UST10": "XSIF", "VIX": "XNYS", "VXN": "XNYS", "WTI": "XCME", "WTI_FUT": "XCME", "WTI_SPOT": "XFED", "XAGUSD": "FX", "XAUUSD": "FX"};
+  const venues = {"ASX200": "XASX", "AU10Y": "AUD", "BOVESPA": "BVMF", "BRENT": "XCME", "BRENT_FUT": "XCME", "BRENT_SPOT": "XFED", "COPPER": "XCME", "CPER": "XNYS", "CSI300": "XSHG", "DAX": "XETR", "DE10Y": "DE", "DE2Y": "DE", "DFII10": "XSIF", "DIFF_EUR": "XSIF+XECB", "DIFF_JPY": "XSIF+JPY", "DJI": "XNYS", "DXY": "FX", "EEM": "XNYS", "EU10Y": "XECB", "EU2Y": "XECB", "EWZ": "XNYS", "FTSE": "XLON", "FTXIN9": "XSHG", "FXI": "XNYS", "GLD": "XNYS", "GOLD": "XCME", "GOLD_FUT": "XCME", "HSCEI": "XHKG", "HSI": "XHKG", "HSTECH": "XHKG", "JP10Y": "JPY", "KOSPI": "XKRX", "MOVE": "XNYS", "N225": "XJPX", "NATGAS": "XCME", "NATGAS_FUT": "XCME", "NATGAS_SPOT": "XFED", "NDX": "XNYS", "NIFTY": "XNSE", "NKY": "XJPX", "OVX": "XNYS", "RTY": "XNYS", "SET": "THB", "SILVER_FUT": "XCME", "SOX": "XNYS", "SPX": "XNYS", "STI": "XSES", "SX5E": "XETR", "T10YIE": "XSIF", "TAIEX": "XTAI", "TLT": "XNYS", "UK10Y": "GBP", "USD5YSPREAD": "XSIF", "USO": "XNYS", "UST10": "XSIF", "VIX": "XNYS", "VXN": "XNYS", "WTI": "XCME", "WTI_FUT": "XCME", "WTI_SPOT": "XFED", "XAGUSD": "FX", "XAUUSD": "FX"};
   const local = new Set(["CNY", "IDR", "INR", "KRW", "MYR", "PHP", "THB", "TWD"]);
   const changes = {
     AUD: '260101 260126 260403 260406 260608 260803 261005 261225 261228 270101 270126 270326 270329 270614 270802 271004 271227 271228 280103 280126 280414 280417 280425 280612 280807 281002 281225 281226',
@@ -147,7 +147,7 @@
   });
   function bell(id) {
     if (/^(SPX|SOX|DJI|NDX|RTY|GLD|TLT|CPER|EWZ|USO|EEM|FXI)$/.test(id)) return 16;
-    if (/^(FX|DXY|VIX|XAUUSD|XAGUSD|GOLD|BRENT|COPPER|WTI|NATGAS|(?:WTI|BRENT|GOLD|SILVER|NATGAS)_FUT|DIFF_EUR|DIFF_JPY|UST10|US\d+Y(?:\d+Y)?)$/.test(id)) return 17;
+    if (/^(FX|DXY|VIX|XAUUSD|XAGUSD|GOLD|BRENT|COPPER|WTI|NATGAS|(?:WTI|BRENT|GOLD|SILVER|NATGAS)_FUT|DIFF_EUR|DIFF_JPY|UST10|DFII10|T10YIE|USD5YSPREAD|US\d+Y(?:\d+Y)?)$/.test(id)) return 17;
     if (/^[A-Z]{6}$/.test(id) && !Object.hasOwn(venues,id)) return 17;
     return 0;
   }
