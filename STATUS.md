@@ -2602,7 +2602,9 @@ a compliance view). Details in `docs/history.md`.
     Trend row card opens the existing Technicals chart sheet (`MacroDeskCharts.open`, 1M-20Y + Max, D/W); 131/150 Trend
     ids are Technicals ids, the alias maps in `site/trend.js` cover 11 more, 8 ratio/spread rows get a computed
     close-only line; longer History-tab bars spliced past the Technicals range. Draft PRs `astra/a71-*` only; we verify,
-    `@codex review`, merge. Waiting on: paste into a new Astra chat.
+    `@codex review`, merge. DONE 19 Dec ~14:10 SGT: Astra PR #768 merged 9ef61fa (Codex clear), live. 149/150
+    rows chart (MYR5YKLIBOR3M has no daily bars: disabled with reason; US_JP_2Y needs sign-in for the JP2Y History leg).
+    Claude removed Astra's unrequested phone restack of the Trend grid (his 18 Dec layout kept; restack can return on his ask).
 
 115. **Gemini Carbon and Neon coverage upgrade (19 Dec 2026 SGT; owner's ask, thread "Improve Gemini Carbon and Neon
     coverage", from Astra's 31-day Fable vs Carbon/Neon comparison).** Spot-checked 5 of Astra's claims in `dash.feeds`,
