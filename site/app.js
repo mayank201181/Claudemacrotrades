@@ -323,6 +323,7 @@
     try {
       if (state.index) {
         try {
+          clearDeskCache();
           const next = await rpc('dash_index');
           if (!Array.isArray(next?.digests)) throw new Error();
           if (state.date === datesFor(state.model)[0]) state.date = null;
@@ -945,11 +946,14 @@
   // has no digest access, so these tabs are hidden there.
   const DESK_SUBS = { leads: 'viewLeads', armed: 'viewArmed', washout: 'viewWashout', book: 'viewBook' };
   const deskCache = {};
+  const clearDeskCache = () => { for (const k of Object.keys(deskCache)) delete deskCache[k]; };
   async function deskEdition(model, day) {
     const key = `${model}|${day}`;
-    if (!(key in deskCache)) deskCache[key] = rpc('dash_digest', { p_model: model, p_d: day })
+    // Ten minutes at most, and cleared on every index refresh: a same-day replacement edition must show (Codex, PR #788).
+    if (deskCache[key] && Date.now() - deskCache[key].at > 600000) delete deskCache[key];
+    if (!(key in deskCache)) deskCache[key] = Object.assign(rpc('dash_digest', { p_model: model, p_d: day })
       .then((g) => (g?.trade_block || g?.sections ? { d: day, g, p: window.MacroDeskTradeDesk.parse(g.trade_block || '') } : null))
-      .catch(() => { delete deskCache[key]; return null; });
+      .catch(() => { delete deskCache[key]; return null; }), { at: Date.now() });
     return deskCache[key];
   }
   // The newest edition on or before the day (the book date picker, else today).
