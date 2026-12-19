@@ -2602,6 +2602,17 @@ a compliance view). Details in `docs/history.md`.
     close-only line; longer History-tab bars spliced past the Technicals range. Draft PRs `astra/a71-*` only; we verify,
     `@codex review`, merge. Waiting on: paste into a new Astra chat.
 
+115. **Gemini Carbon and Neon coverage upgrade (19 Dec 2026 SGT; owner's ask, thread "Improve Gemini Carbon and Neon
+    coverage", from Astra's 31-day Fable vs Carbon/Neon comparison).** Spot-checked 5 of Astra's claims in `dash.feeds`,
+    all held (no CNY fix-vs-estimate in either edition 15-19 Dec; Carbon dropped core PCE 19 Dec; neither had Korea's
+    1-20 day exports; Neon 18 Dec called the US-China truce extension "confirmed"). Did NOT paste Astra's ~3,000-word
+    brief: a ~3.1k-char COVERAGE CHECK paragraph went at the top of the Carbon and Neon Gemini app prompts (comparator
+    list: CNY fix vs estimate, flow streaks, poll vintage vs pricing, status words, FX expiries, SOFR-IORB; calendar
+    keep; final check after trimming; footer "Coverage check:"), plus a LOCAL ASIA CALENDAR AND EXPIRIES paragraph at
+    the end of "Compile daily macro event preview" (06:05). Saved + verified by reload; text in project files
+    `gemini_coverage_upgrade/`. Rollback = delete those paragraphs + Save. Pipeline Neon and Fable untouched. Check:
+    footer + items in `dash.feeds` Tue 22 Dec, verdict after ten common dates (~Wed 30 Dec).
+
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 17 Dec: email over budget: theme detail goes to the attachment first, every other section stays whole in the body (R97, owner's ask); the condensed whole-edition copy is never sent again.
