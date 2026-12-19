@@ -1830,7 +1830,9 @@ a compliance view). Details in `docs/history.md`.
     between 21:16 and 00:52 UTC (still 200 from a Claude cloud container), so about 25 Countries lines (US block; AU, MX,
     ZA, KR 10y yields and spreads), History (11 series) and Alt data claims/WEI keep their last values. No key-free
     official route covers all of them; the 17:37 SGT run checks whether the block persists after the next runs and, if
-    it does, repoints the lines with an official original (Treasury par curve, DOL claims, NY Fed WEI) one PR at a time.
+    it does, repoints the lines with an official original (Treasury par curve, DOL claims, NY Fed WEI) one PR at a time. Include the market pack (`scripts/marketpack/marketpack.py`):
+    19 Dec its CREDIT and FUNDING lines printed "not available" from the same 403s; SOFR can come from the NY Fed
+    markets API (`markets.newyorkfed.org`, reachable).
     Trend's USDCAD error at 01:28 UTC cleared on the 01:39 UTC run; SPX_UTEN remains the known intermittent gap.
 63. **Peter Brandt Factor trade study (13 Dec 2026; owner's ask, thread on Brandt's trades).** Done in-house, not by
     Astra. Source: the Factor site's media archive (2,057 PDFs, 2016 to Dec 2026, readable without login; the owner
@@ -2092,6 +2094,9 @@ a compliance view). Details in `docs/history.md`.
     to +1 in 7/9; hawkish-priced holds FX fell D0 13/16 but D0 to +5 only 6/16; KRW streak-end 5/6 lower to +5; Malaysia
     CPI bridge 1.9% vs 2.0%. Bundle codex/daily/latest.json = D04. C03 upcoming refresh got 7 events (calendar mirrors
     unavailable). C10 odds_now refresh launched 08:06 SGT for the correlations thread.
+    D05 week-ahead 19 Dec (prompt PR #745, output draft PR #749; Saturday 08:13 run missed, Mac app closed, 12:00 retry ran):
+    USDKRW below its 200d fell into ~30 Dec in 12/13 years; after a BoJ-day USDJPY rise, +5 fell only 2/6; SET fell after
+    9/10 surprise BoT cuts; Nov core PCE implied 0.193% m/m vs 0.2%. Bundle latest.json = D05.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
@@ -2598,6 +2603,23 @@ a compliance view). Details in `docs/history.md`.
     ids are Technicals ids, the alias maps in `site/trend.js` cover 11 more, 8 ratio/spread rows get a computed
     close-only line; longer History-tab bars spliced past the Technicals range. Draft PRs `astra/a71-*` only; we verify,
     `@codex review`, merge. Waiting on: paste into a new Astra chat.
+
+115. **Gemini Carbon and Neon coverage upgrade (19 Dec 2026 SGT; owner's ask, thread "Improve Gemini Carbon and Neon
+    coverage", from Astra's 31-day Fable vs Carbon/Neon comparison).** Spot-checked 5 of Astra's claims in `dash.feeds`,
+    all held (no CNY fix-vs-estimate in either edition 15-19 Dec; Carbon dropped core PCE 19 Dec; neither had Korea's
+    1-20 day exports; Neon 18 Dec called the US-China truce extension "confirmed"). Did NOT paste Astra's ~3,000-word
+    brief: a ~3.1k-char COVERAGE CHECK paragraph went at the top of the Carbon and Neon Gemini app prompts (comparator
+    list: CNY fix vs estimate, flow streaks, poll vintage vs pricing, status words, FX expiries, SOFR-IORB; calendar
+    keep; final check after trimming; footer "Coverage check:"), plus a LOCAL ASIA CALENDAR AND EXPIRIES paragraph at
+    the end of "Compile daily macro event preview" (06:05). Saved + verified by reload; text in project files
+    `gemini_coverage_upgrade/`. Rollback = delete those paragraphs + Save. Pipeline Neon and Fable untouched. Check:
+    footer + items in `dash.feeds` Tue 22 Dec, verdict after ten common dates (~Wed 30 Dec).
+    Same day, his ask ("a common set of files on facts for all models"): `input_bundle_latest` gained section 0b KEY
+    FACTS at the top (FX expiries $1bn+ within 1% of spot, FUNDING/CREDIT lines, K3 releases due, pointers to
+    gfeed_flows for the CNY fix vs estimate and Asia flow streaks); PR #760, Codex clear, live copy in project files
+    `bundle/` = main. All five editions read the bundle (Neon from 20 Dec, Pipeline Neon via macro-pipeline-digest #12).
+    Found: FRED fredgraph.csv 403s from the cloud on 19 Dec, so the pack's CREDIT/FUNDING lines were n/a (NY Fed API
+    works); passed to the market-pack owner.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
