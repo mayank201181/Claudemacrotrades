@@ -82,6 +82,17 @@ OPUS_SECTIONS = [
 
 OPUS_FOOTER = list(COMMON_FOOTER)
 
+# R102 (19 Dec 2026, owner's "go ahead"): the Fable EMAIL BODY is a short one-email view and the complete edition is
+# the attached macro_takeaways_fable_<date>_full.html, which the run gates with the full lists above before sending.
+# A body that says so ("gate on full file: PASS") and carries no READ FIRST box is checked as a body: the two kept
+# sections and that footer line; the time, skip and placeholder checks still run on it. The full file is never a body.
+BODY_MARK = re.compile(r"gate on full file:\s*PASS\b", re.I)
+BODY_SECTIONS = ["THE LAST 24H IN 60 SECONDS", "WHAT COULD THE MARKET BE GETTING WRONG?"]
+
+
+def is_body(text: str, book: str) -> bool:
+    return book == "fable" and bool(BODY_MARK.search(text)) and "READ FIRST" not in text
+
 # A "not run" / "skipped" note is acceptable only when it names a data outage.
 OUTAGE = re.compile(
     r"error|fail|unreachable|\bdown\b|outage|time[d ]?out|http|\b[45]\d\d\b|"
@@ -137,6 +148,8 @@ def footer_label_rx(label: str):
 
 def check(text: str, book: str = "fable"):
     sections, footer_req = (OPUS_SECTIONS, OPUS_FOOTER) if book == "opus" else (REQUIRED_SECTIONS, REQUIRED_FOOTER)
+    if is_body(text, book):
+        sections, footer_req = BODY_SECTIONS, []
     problems = []
     # the footer label "dropped (late):" is itself not a skip; mask it
     text = re.sub(r"dropped \(late\):", "DROPLATE:", text, flags=re.I)
@@ -145,6 +158,8 @@ def check(text: str, book: str = "fable"):
             problems.append(f"MISSING SECTION: {s}")
     fpos = text.rfind("FOOTER")
     footer = text[fpos:] if fpos >= 0 else ""
+    if is_body(text, book):
+        footer = text[BODY_MARK.search(text).start() - 400:] if BODY_MARK.search(text).start() > 400 else text
     for s in footer_req:
         if not footer_label_rx(s).search(footer):
             problems.append(f"MISSING FOOTER LINE: {s}")
@@ -166,6 +181,9 @@ def check(text: str, book: str = "fable"):
             snip = " ".join(footer[max(0, m.start() - 60):m.start() + 120].split())
             problems.append(f"SKIP WITHOUT A NAMED OUTAGE: ...{snip}...")
     for m in PLACEHOLDER.finditer(text):
+        # the footer's reply instructions ("Reply with the [numbers] ... add: <question> ...") are meant for the reader
+        if "Reply with" in text[max(0, m.start() - 160):m.start()]:
+            continue
         snip = " ".join(text[max(0, m.start() - 60):m.end() + 20].split())
         problems.append(f"UNFILLED PLACEHOLDER {m.group(0)}: fill it (catalyst: the dated event, or 'no catalyst') "
                         f"or drop the clause: ...{snip}...")
@@ -201,6 +219,9 @@ def main(argv):
         for p in problems:
             print(p)
         n = (len(OPUS_SECTIONS) + len(OPUS_FOOTER)) if book == "opus" else (len(REQUIRED_SECTIONS) + len(REQUIRED_FOOTER))
+        if is_body(to_text(raw), book):
+            n = len(BODY_SECTIONS) + 1
+            print("R102 one-email body: checked as a body (the run gates the attached full edition before sending)")
         print(f"COMPLETENESS: {'PASS' if not problems else 'FAIL'} "
               f"({len(problems)} problem(s); {n} required items checked)")
     return 0 if not problems else 2

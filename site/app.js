@@ -858,6 +858,16 @@
   $('#nextDay').onclick = () => step(-1);
   function step(k) { const ds = datesFor(state.model); const i = ds.indexOf(state.date); const j = i + k; if (j >= 0 && j < ds.length) { state.date = ds[j]; renderThemes(); } }
 
+  // Theme card body (owner's ask 19 Dec 2026): source links on the card, full theme opens in place.
+  const LINK_KIND = { x: 'X', sub: 'Substack', yt: 'YouTube', pod: 'Podcast', slack: 'Slack', press: 'Press' };
+  function themeBody(html) {
+    const parts = window.MacroDeskThemes?.split ? window.MacroDeskThemes.split(html) : { groups: [], body: html };
+    const links = parts.groups.map((g) => `<span class="tl-group"><span class="tl-lab">${esc(g.label)}</span>${g.links.map((l) =>
+      `<a class="tl k-${esc(l.kind)}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer" title="${esc(LINK_KIND[l.kind] || '')}">${esc(l.text)}</a>`).join('')}</span>`).join('');
+    return `${links ? `<div class="tlinks">${links}</div>` : ''}
+          <details class="tfull"><summary>Open the full theme: what happened, voices, positioning, expressions</summary><div class="rich">${parts.body}</div></details>`;
+  }
+
   async function renderThemes() {
     const my = ++seq;
     const active = () => my === seq && state.tab === 'themes' && !feedTab();
@@ -889,18 +899,25 @@
     $('#themesBody').innerHTML = `
       ${sub ? `<div class="subject">Odds moved: ${esc(sub)}</div>` : ''}
       <div class="card sixty"><h2 class="sec">The last 24h in 60 seconds</h2>${(g.sections || []).filter((s) => s.key === 'sixty_intro').map((s) => `<div class="rich small">${s.html}</div>`).join('')}<ol class="rich">${(g.sixty || []).map((li) => `<li>${li}</li>`).join('')}</ol></div>
-      <h2 class="sec">Themes</h2>
+      <h2 class="sec">Themes <button type="button" id="themesExpand" class="linkbtn">Open all</button></h2>
       ${!SHARE ? (g.sections || []).filter(s => s.key === 'themes_intro').map(s => `<div class="card rich">${s.html}</div>`).join('') : ''}
       ${(g.themes || []).map((t) => `
         <article class="card theme">
           <h3>${t.n}. ${esc(t.title)}</h3>
           ${t.breadth ? `<div class="breadth">${esc(t.breadth)}</div>` : ''}
           ${t.lean_html ? `<div class="lean rich">${t.lean_html}</div>` : ''}
-          <details><summary>Full theme — what happened, voices, positioning, sources</summary><div class="rich">${t.html}</div></details>
+          ${themeBody(t.html)}
         </article>`).join('')}
       <div class="section-grid">
         ${secs.map((s) => `<div class="card"><details ${s.key === 'synthesis' || /ODDS BOARD/i.test(s.title || '') ? 'open' : ''}><summary><b>${esc(nameOf[s.key] || s.title)}</b></summary><div class="rich">${s.html}</div></details></div>`).join('')}
       </div>`;
+    const ex = $('#themesExpand');
+    if (ex) ex.onclick = () => {
+      const all = [...document.querySelectorAll('#themesBody details.tfull')];
+      const open = !all.every((d) => d.open);
+      all.forEach((d) => { d.open = open; });
+      ex.textContent = open ? 'Close all' : 'Open all';
+    };
   }
 
   // ---------- trades ----------
