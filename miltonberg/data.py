@@ -1,6 +1,6 @@
 """Public inputs for the Milton Berg-style model: Yahoo daily bars, NYSE breadth (Unicorn 1965 to Feb 2020, then the
 WSJ markets diary collected daily from the first run), FRED 3-month T-bill rate for the cash leg."""
-import io, json, datetime as dt
+import io, json, pathlib, datetime as dt
 from zoneinfo import ZoneInfo
 import pandas as pd, requests
 
@@ -79,19 +79,30 @@ def live_breadth():
     return b
 
 
+SEED = pathlib.Path(__file__).with_name('tb3ms_seed.csv')
+
+
 def tbill():
-    # FRED's graph CSV answers 403 to GitHub runners since 19 Dec 2026 (and can drop the connection from cloud hosts);
-    # ALFRED, the St. Louis Fed's vintage service, serves the current vintage of the same series with the header
-    # "observation_date,TB3MS_YYYYMMDD" (same route as altdata/sources/fred.py). Anything else is refused.
+    """3-month T-bill rate (TB3MS, monthly) for the cash leg. FRED's graph CSV answers 403 to GitHub runners since
+    19 Dec 2026 and ALFRED (St. Louis Fed's vintage service, same values) can time out, so: FRED, then ALFRED twice,
+    then the copy in tb3ms_seed.csv (ALFRED vintage 11 Dec 2026). A monthly rate a month old only moves the cash leg."""
     try:
         r = requests.get('https://fred.stlouisfed.org/graph/fredgraph.csv', params={'id': 'TB3MS'}, headers=UA, timeout=60)
         r.raise_for_status()
         text = r.text
     except requests.RequestException:
-        r = requests.get('https://alfred.stlouisfed.org/graph/alfredgraph.csv', params={'id': 'TB3MS'}, headers=UA, timeout=60)
-        r.raise_for_status()
-        text = r.text
-        if not text.lstrip('\ufeff').startswith('observation_date,TB3MS_'):
-            raise ValueError('ALFRED TB3MS answer has an unexpected header')
+        text = None
+        for _ in range(2):
+            try:
+                r = requests.get('https://alfred.stlouisfed.org/graph/alfredgraph.csv', params={'id': 'TB3MS'}, headers=UA, timeout=90)
+                r.raise_for_status()
+                if r.text.lstrip('\ufeff').startswith('observation_date,TB3MS_'):
+                    text = r.text
+                    break
+            except requests.RequestException:
+                pass
+        if text is None:
+            print('tbill: FRED and ALFRED unavailable, using', SEED.name, flush=True)
+            text = SEED.read_text()
     t = pd.read_csv(io.StringIO(text.lstrip('\ufeff')))
     return pd.Series(t.iloc[:, 1].astype(float).values, index=pd.to_datetime(t.iloc[:, 0]))
