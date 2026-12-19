@@ -181,3 +181,32 @@ def test_c09_odds_data_branch_then_fallback():
         assert "project-file fallback" in out[0] and "Q10" in out[1]
     finally:
         bundle.get_text = old
+
+
+def test_key_facts():
+    with tempfile.TemporaryDirectory() as root:
+        os.makedirs(os.path.join(root, "marketpack"))
+        with open(os.path.join(root, "marketpack/market_pack_latest.md"), "w") as f:
+            f.write("MARKET PACK — built Sat 19 Dec 2026 06:38 SGT · A 60\n"
+                    "USDJPY 162.5 exp 2026-12-22: $1,471m · spot 161.78, +0.4% away\n"
+                    "EURUSD 1.074 exp 2026-12-18: $3,181m · spot 1.0671, +0.6% away\n"
+                    "USDJPY 159.5 exp 2026-12-23: $1,470m · spot 161.78, -1.4% away\n"
+                    "AUDUSD 0.649 exp 2026-12-30: $510m · spot 0.6462, +0.4% away\n"
+                    "EURGBP 0.8365 exp 2026-12-21: $1,401m\n"
+                    "CREDIT: not available (HTTPError)\n"
+                    "FUNDING: SOFR n/a% (n/a) vs IORB n/a%\n"
+                    "CREDIT 2: IG OAS n/a% · HY 1m +28bp\n"
+                    "DUE Mon 21 Dec 08:00 SGT · South Korea · Exports 1-20 Dec\n")
+        now = dt.datetime(2026, 12, 19, 6, 46, tzinfo=bundle.SGT)
+        out = "\n".join(bundle.key_facts(root, now))
+        assert "USDJPY 162.5 exp 2026-12-22" in out
+        assert "EURUSD 1.074" not in out      # expired
+        assert "159.5" not in out             # too far from spot
+        assert "AUDUSD" not in out            # too small
+        assert "EURGBP" not in out            # no spot distance
+        assert "FUNDING: not available" in out and "CREDIT: not available" in out
+        assert "HY 1m +28bp" in out           # partial line kept
+        assert "Exports 1-20 Dec" in out and "STALE" not in out
+        assert "gfeed_flows_current" in out
+        stale = "\n".join(bundle.key_facts(root, dt.datetime(2026, 12, 21, 6, 46, tzinfo=bundle.SGT)))
+        assert "STALE" in stale
