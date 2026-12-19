@@ -121,6 +121,7 @@
     </section>
 
     <section id="view-scores" hidden>
+      <div id="scanBox" hidden></div>
       <div id="scoresBody"></div>
       <div id="visitorsBox"></div>
     </section>
@@ -139,6 +140,10 @@
         <div class="seg" id="tradeSeg">
           <button data-sub="entered" class="active">Entered</button>
           <button data-sub="tested">Not entered (tested)</button>
+          <button data-sub="leads" title="Study leads tested in the chosen edition, with the reason each was or was not carded">Study leads</button>
+          <button data-sub="armed" title="Setups waiting for a trigger level; not cards">Armed</button>
+          <button data-sub="washout" title="Stretched, crowded markets watched for a washout">Washout watch</button>
+          <button data-sub="book" title="Whole-book risk, changes, reviews and conflicts">Book check</button>
         </div>
         <select id="tradeDate" aria-label="Book as of"></select>
         <span id="tradeMeta" class="muted small"></span>
@@ -151,6 +156,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="ytd.js"></script>
+<script src="trade-desk.js"></script>
 <script src="lag.js"></script>
 <script src="rate-context.js"></script>
 <script src="attention-strip.js"></script>
