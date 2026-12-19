@@ -2571,8 +2571,8 @@ a compliance view). Details in `docs/history.md`.
     Market pack section R (rates board G7 + Asia, curves, 10Y spreads to UST, R3 YIELD MARKS from US Treasury,
     Bundesbank, BoE, RBA F2, BoC, TE for NZ/UK 2Y, Asia from J; history `g7_rates_history.csv` seeded in project
     files). PR #743 (Codex: 2 P1 fixed, then clear) merged 162f0c5; pack and gate copied to project files, Drive `fable_completeness_check.py` new copy 19 Dec 11:12 SGT. 0 Mac visits. Gemini: rules doc section 23.14 added; Pipeline Neon synthesis rule 13
-    (macro-pipeline-digest PR #13, merged). OPEN: Gemini Neon and Carbon app task prompts not yet edited (no browser
-    reachable 19 Dec; they read the rules doc, but Neon ignored appended sections before, see item 73); dash-mark does
+    (macro-pipeline-digest PR #13, merged). Gemini Neon and Carbon app task prompts: MULTI-ASSET IDEAS paragraph inserted at the top 19 Dec ~12:10 SGT
+    via the built-in browser, saved, verified after reload (Neon 27,672 chars, Carbon 28,561). OPEN: dash-mark does
     not price `YLD:` proxies (the run marks them from pack R3; the app shows no live R for them). Check the first
     editions (Sun 20 / Mon 21 Dec) for the three-asset line and the Multi-asset footer.
 
