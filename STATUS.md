@@ -2092,6 +2092,9 @@ a compliance view). Details in `docs/history.md`.
     to +1 in 7/9; hawkish-priced holds FX fell D0 13/16 but D0 to +5 only 6/16; KRW streak-end 5/6 lower to +5; Malaysia
     CPI bridge 1.9% vs 2.0%. Bundle codex/daily/latest.json = D04. C03 upcoming refresh got 7 events (calendar mirrors
     unavailable). C10 odds_now refresh launched 08:06 SGT for the correlations thread.
+    D05 week-ahead 19 Dec (prompt PR #745, output draft PR #749; Saturday 08:13 run missed, Mac app closed, 12:00 retry ran):
+    USDKRW below its 200d fell into ~30 Dec in 12/13 years; after a BoJ-day USDJPY rise, +5 fell only 2/6; SET fell after
+    9/10 surprise BoT cuts; Nov core PCE implied 0.193% m/m vs 0.2%. Bundle latest.json = D05.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
