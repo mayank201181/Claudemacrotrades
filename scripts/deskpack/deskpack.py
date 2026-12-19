@@ -143,7 +143,8 @@ def rmb_line(doc, now):
         if (expiry.utcoffset() != dt.timedelta() or not mark <= built <= now
                 or due.time() != dt.time(17) or due.weekday() >= 5
                 or not 0 < (due.date()-end).days <= 15 or end.weekday() >= 5
-                or not all(end <= day(doc["input_dates"][k]) for k in ("USDCNH", "USDCNY"))):
+                or not all(mark <= dt.datetime.combine(day(doc["input_dates"][k]), dt.time(17), ny) <= built
+                           for k in ("USDCNH", "USDCNY"))):
             raise ValueError
         label = f"USDCNH − USDCNY {end} NY17"
         if now >= due:

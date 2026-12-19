@@ -403,9 +403,9 @@
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
     mountReportClock(el, d.dollar, deps.active);
-    window.MacroDeskRMB?.mount(el.querySelector('[data-rmb]'), {drivers:d, expanded:grp === 'asia'});
     mountLaggards(el.querySelector('#dvLaggards'), lagCache, deps);
     window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
+    window.MacroDeskRMB?.mount(el.querySelector('[data-rmb]'), {drivers:d, expanded:grp === 'asia'});
     el.querySelector('#dvRefresh').onclick = () => { cache = null; window.MacroDeskFlows?.reset(); render(el, deps); };
   }
 

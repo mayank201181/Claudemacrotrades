@@ -36,7 +36,7 @@ function page(t, docs) {
     return {ok:true,json:async()=>url.includes('drivers.json') ? docs.drivers :
       url.includes('indicators.json') ? docs.index : url.includes('indicator-assets/') ? docs.shard : null};
   };
-  for (const name of ['lag','rmb','drivers','technicals']) w.eval(fs.readFileSync(script(name+'.js'),'utf8'));
+  for (const name of ['lag','drivers','rmb','technicals']) w.eval(fs.readFileSync(script(name+'.js'),'utf8'));
   let selection;
   const deps = {active:()=>true,esc:String,store:(_,s)=>s===undefined ? selection : selection=s};
   return {el,w,deps,calls};
@@ -96,6 +96,7 @@ test('No basis for invalid dates, early build, future release or unavailable leg
     assert.equal(el.querySelector('b'),null);
   }
   for (const patch of [{built_at:asof+'T21:59:59Z'},{built_at:expires},{input_dates:{USDCNH:asof}},
+      {input_dates:{USDCNH:stamp(2),USDCNY:asof}},
       {rmb:null},{rmb:undefined}]) {
     await w.MacroDeskRMB.mount(el,{drivers:{...documents().drivers,...patch}});
     assert.match(el.textContent,/unavailable/);
@@ -139,7 +140,7 @@ test('Comparison fits a phone and supports dark mode on both tabs', async t=>{
     const p=await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true,colorScheme:theme});
     await p.setContent('<meta name="viewport" content="width=device-width, initial-scale=1"><main style="padding:12px"></main>');
     await p.addStyleTag({path:script('style.css')});
-    for (const f of ['lag','rmb','drivers','technicals']) await p.addScriptTag({path:script(f+'.js')});
+    for (const f of ['lag','drivers','rmb','technicals']) await p.addScriptTag({path:script(f+'.js')});
     await p.evaluate(({docs,seed})=>{
       Date.now=()=>seed;
       window.fetch=async u=>({ok:true,json:async()=>u.includes('drivers.json')?docs.drivers:

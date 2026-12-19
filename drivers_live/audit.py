@@ -33,8 +33,10 @@ def audit_rmb(doc):
         return d
 
     day, n = session(row["as_of"]), row["n"]
-    require(rmb.close(day) <= datetime.fromisoformat(doc["built_at"]) and row["next_close"] == rmb.expiry(day)
-            and all(row["as_of"] <= doc["input_dates"][k] for k in rmb.PAIR), "RMB cut mismatch")
+    built = datetime.fromisoformat(doc["built_at"])
+    require(row["next_close"] == rmb.expiry(day) and all(
+        rmb.close(day) <= rmb.close(date.fromisoformat(doc["input_dates"][k])) <= built
+        for k in rmb.PAIR), "RMB cut mismatch")
     require(type(n) is int and 0 <= n <= rmb.MAX_PRIOR, "bad RMB sample")
     if n < rmb.MIN_PRIOR:
         require(set(row) == set(keys), "RMB rank with insufficient history")

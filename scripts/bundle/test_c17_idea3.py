@@ -41,6 +41,8 @@ def test_rmb_forwards_in_the_embedded_deskpack(monkeypatch):
 def test_gaps_and_basis_age_independently():
     doc = fixture()
     assert "unavailable" in deskpack.rmb_line(doc, NOW-dt.timedelta(seconds=1))
+    future = dict(doc, input_dates={**doc["input_dates"], "USDCNH": str(NEXT.date())})
+    assert "unavailable" in deskpack.rmb_line(future, NOW)
     late = deskpack.rmb_line(doc, NEXT)
     assert "STALE by 1" in late and "pips" not in late
     assert "PBoC" in deskpack.rmb_line(doc, NEXT-dt.timedelta(seconds=1))
