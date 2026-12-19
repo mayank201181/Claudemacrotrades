@@ -39,7 +39,7 @@
   }
 
   function compare(b, q) {
-    if (!q || q.reason || q.pair !== b?.pair || q.as_of !== b.last_date ||
+    if (!b || !q || q.reason || q.pair !== b.pair || q.as_of !== b.last_date ||
         !positive(b.spot) || !positive(b.barrier) || !finite(b.p_adj) || !finite(b.fair_per100)) return null;
     const p0 = touch(b, 0);
     const distance = (b.side === 'up' ? 1 : -1) * Math.log(b.barrier / b.spot);
@@ -67,5 +67,108 @@
       carry_r_week: value || 0, carry_r_week_change_1w: delta || 0};
   }
 
-  window.MacroDeskFXCarry = {touch, compare, forTrade};
+  // The same published policy rows and, only around a change, the same public
+  // charts as Countries. No cross-origin credentials or request containing a card.
+  const ROOT = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/countries-data/';
+  const area = {USD:'United States', JPY:'Japan', EUR:'Euro area', GBP:'United Kingdom',
+    CAD:'Canada', CHF:'Switzerland', AUD:'Australia', NZD:'New Zealand', KRW:'South Korea',
+    TWD:'Taiwan', INR:'India', IDR:'Indonesia', MXN:'Mexico', ZAR:'South Africa', BRL:'Brazil'};
+  const DAY = 86400000;
+  const isoDay = t => new Date(t).toISOString().slice(0, 10);
+  const validDay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) &&
+    finite(Date.parse(s)) && isoDay(Date.parse(s)) === s;
+  const one = rows => rows.length === 1 ? rows[0] : null;
+  const clean = r => r?.st === 'ok' && !r.pending && !r.policy_check && !r.lag && !r.e;
+  const percent = s => /^% p\.a\.(,|$)/.test(s || '');
+  const clock = doc => {
+    const ms = Date.parse(doc?.fetch_utc);
+    if (!finite(ms) || !/(Z|[+-]\d\d:\d\d)$/.test(doc.fetch_utc) ||
+        isoDay(ms + 8 * 3600000) !== doc.as_of || !Array.isArray(doc.rows)) return 'policy feed invalid';
+    if (ms > Date.now()) return 'future policy feed';
+    if (Date.now() - ms > 36 * 3600000) return 'stale policy feed';
+    return null;
+  };
+
+  async function read(name) {
+    const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 8000);
+    try {
+      const res = await fetch(ROOT + name, {credentials:'omit', cache:'no-cache', signal:abort.signal});
+      if (!res.ok) throw Error('missing policy feed');
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  async function leg(ccy, day, prior, docs, chart) {
+    const c = area[ccy];
+    const fail = why => ({reason:ccy + ' ' + why});
+    if (!c) return fail('no short rate');
+    const row = i => one(docs.rows.filter(r => r?.c === c && r.i === i));
+    const r = row('policy_rate'), chg = row('last_rate_change');
+    if (!r) return fail('policy missing');
+    if (r.pending || r.policy_check) return fail('decision pending');
+    if (!clean(r) || !finite(r.v) || !percent(r.u) || !validDay(r.d) || r.d > docs.as_of)
+      return fail('policy unverified');
+    const event = /^on (change|MPC decision)$/i.test(r.f);
+    if (!event && !/^daily observations/.test(r.f)) return fail('frequency unknown');
+    const age = (Date.parse(day) - Date.parse(r.d)) / DAY;
+    // A change-only row remains effective between decisions in a fresh snapshot.
+    if (age > (event ? 120 : 7)) return fail('stale ' + r.d);
+    const out = (now, before, stamp) => ({now, before, stamp});
+    if (event && r.d <= prior) return out(r.v, r.v, r.d);
+    if (event && r.d <= day && validDay(r.prev?.date) && r.prev.date <= prior && finite(r.prev.change))
+      return out(r.v, r.v - r.prev.change, r.d);
+    // Only use the shortcut when the source confirms no change across the
+    // entire comparison interval. Never attribute a later decision to an earlier cut.
+    if (!event && clean(chg) && validDay(chg.d) && chg.v === chg.d && chg.d <= prior && chg.d <= r.d)
+      return out(r.v, r.v, r.d > day ? day : r.d);
+
+    // Missing or recent change marker. Require matching chart endpoints, units,
+    // strictly increasing dates and exact effective daily observations.
+    const h = await chart(c);
+    const p = h?.p, end = p?.at?.(-1);
+    if (!Array.isArray(p) || !percent(h.u) || end?.[0] !== r.d || end[1] !== r.v ||
+        !p.every((v, i) => Array.isArray(v) && validDay(v[0]) && finite(v[1]) && (!i || p[i-1][0] < v[0])))
+      return fail('history unverified');
+    // A publisher splice may have just the effective observation and a
+    // current confirmation. Require both and a flat intervening chart.
+    const flat = !event && validDay(r.sj) && r.sj <= prior && r.d >= day &&
+      p.some(v => v[0] === r.sj) && p.every(v => v[0] < r.sj || v[1] === r.v);
+    if (flat) return out(r.v, r.v, r.sj);
+    const at = d => p.findLast(v => event ? v[0] <= d : v[0] === d);
+    const current = at(r.d > day ? day : r.d), before = at(prior);
+    if (!current || !before) return fail('no 1w pair');
+    return out(current[1], before[1], current[0]);
+  }
+
+  async function open() {
+    const docs = await read('countries.json').catch(() => null);
+    const charts = new Map(), legs = new Map();
+    const chart = c => {
+      const slug = c.toLowerCase().replace(/[^a-z]+/g, '_');
+      if (!charts.has(c)) charts.set(c, read('hist/' + slug + '.json').then(s => s.policy_rate).catch(() => null));
+      return charts.get(c);
+    };
+    // A latest-run overlay from current public data, never an archived vintage.
+    return async function quote(pair, day) {
+      if (!docs) return {reason:'policy unavailable'};
+      const problem = clock(docs);
+      if (problem) return {reason:problem};
+      if (typeof pair !== 'string' || !/^[A-Z]{6}$/.test(pair) || !validDay(day) || day > docs.as_of || day > isoDay(Date.now()) ||
+          Date.now() - Date.parse(day) > 4 * DAY) return {reason:'stale or invalid spot date'};
+      const prior = isoDay(Date.parse(day) - 7 * DAY);
+      const ccys = [pair.slice(0, 3), pair.slice(3)];
+      if (ccys[0] === ccys[1]) return {reason:'invalid pair'};
+      const [base, terms] = await Promise.all(ccys.map(ccy => {
+        const key = ccy + day;
+        if (!legs.has(key)) legs.set(key, leg(ccy, day, prior, docs, chart));
+        return legs.get(key);
+      }));
+      if (base.reason || terms.reason) return {reason:[base.reason, terms.reason].filter(Boolean).join(' · ')};
+      return {pair, as_of:day, comparison_date:prior, source_utc:docs.fetch_utc,
+        rate_dates:[base.stamp, terms.stamp], drift_bp:100 * (terms.now - base.now),
+        prior_drift_bp:100 * (terms.before - base.before)};
+    };
+  }
+
+  window.MacroDeskFXCarry = {touch, compare, forTrade, open};
 })();
