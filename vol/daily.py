@@ -38,6 +38,25 @@ def generation(directory, index, brief):
     engine.dump(directory/'site/vercel.json',{'git':{'deploymentEnabled':False}})
 
 
+def optional_fx_options(index, mix):
+    """Preflight both public copies. Preserve ATM and all existing rows on failure."""
+    try:
+        from .fx_options import build, digest
+        from .audit import BRIEF_LIMIT, INDEX_LIMIT, catalog
+        doc = build(mix, index['universe'], datetime.now(timezone.utc))
+        candidate = dict(index, fx_options=doc, brief=dict(index['brief'], fx_options=digest(doc)))
+        for item, limit in ((candidate, INDEX_LIMIT), (candidate['brief'], BRIEF_LIMIT)):
+            packed = json.dumps(item, separators=(',', ':'), ensure_ascii=False, allow_nan=False).encode()
+            if item is candidate:
+                catalog(json.loads(packed))
+            if len(packed) + 64 > limit:  # allow the generation stamp and newline
+                raise ValueError('Oversize option snapshot')
+        index['fx_options'] = doc
+        index['brief']['fx_options'] = candidate['brief']['fx_options']
+    except Exception as exc:
+        print(f"::warning::Vol FX options omitted ({type(exc).__name__})", flush=True)
+
+
 def optional_attention(stage, samples, previous):
     """Omit the entire sidecar on failure. Never reuse yesterday's as today's."""
     path = stage / 'attention.json'
@@ -122,6 +141,7 @@ def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,
         extra=write_views(stage,metadata,result)
         idx=dict(schema=1,as_of=as_of,fx_history="ny17-v1",universe=universe,coverage=coverage,cboe=publish.public_cboe(cb_rows),
                  dtcc=cvr,brief=brief,**extra)
+        optional_fx_options(idx, mix)
         generation(stage,idx,brief)
         optional_attention(stage,samples,previous)
         stamp('attention_ready_s')
