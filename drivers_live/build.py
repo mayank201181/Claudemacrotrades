@@ -191,6 +191,10 @@ def yahoo(sym):
     if sym.endswith("=X"):
         first = datetime.combine(FX_NATIVE_FROM, datetime.min.time(), tzinfo=NY)
         interval = f"period1={int(first.timestamp())}&period2={int(NOW.timestamp())}&interval=60m"
+        # Match both RMB request windows. Keep the fixed onshore native
+        # cutover and reject mismatched metadata on either hourly series.
+        if sym == "CNY=X":
+            interval = "range=2y&interval=60m"
         hourly = yahoo_chart(sym, interval, timeout=20, tries=2)
         series = completed_fx_series(res, hourly, NOW, symbol=sym)
         if series.empty or series.index[-1] < FX_NATIVE_FROM:

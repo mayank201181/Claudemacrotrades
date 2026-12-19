@@ -199,3 +199,24 @@ def test_cfets_closed_dates_and_adjusted_weekends_are_never_paired(last, resume)
     assert before["as_of"] == str(last) and before["basis"] == 0 and before["pct"] == 50
     after = compare(levels, now=rmb.close(resume))
     assert after["as_of"] == str(resume) and after["last"] == str(last) and after["pct"] == 50
+
+
+def test_both_rmb_hours_same_range_with_onshore_native_boundary(monkeypatch):
+    # Older hours can extend the separate CNH target, never the shared sample.
+    starts = [rmb.close(d)-timedelta(hours=1)
+              for d in (build.FX_NATIVE_FROM-timedelta(days=7), END, NEXT)]
+    calls = []
+
+    def chart(symbol, query, **kw):
+        if query == "range=10y&interval=1d":
+            assert symbol == "CNY=X"
+            return dict(meta={}, timestamp=[int(NOW.timestamp())],
+                        indicators={"quote": [{"open": [6]}]})
+        calls.append((symbol, query))
+        return hours(symbol, starts, [5, 6, 7])
+
+    monkeypatch.setattr(build, "NOW", NOW)
+    monkeypatch.setattr(build, "yahoo_chart", chart)
+    assert list(build.yahoo("CNH=X").values) == [5, 6]
+    assert build.yahoo("CNY=X").to_dict() == {END: 6}
+    assert calls == [(s, "range=2y&interval=60m") for s in ("CNH=X", "CNY=X")]
