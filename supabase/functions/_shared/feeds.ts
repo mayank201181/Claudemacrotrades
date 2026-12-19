@@ -13,6 +13,10 @@ export interface Feed {
 }
 
 export function feedFamily(subject: string): Family | null {
+  // Alert and status emails that name a digest are never the digest (19 Dec 2026: a 12:45 SGT "WATCHDOG — 1 missed:
+  // Daily Podcast Digest [Opus] — 2026-12-19" filled the Opus Podcast slot). Every digest subject starts with its own
+  // name or a sender tag, so a leading alert word, or a "Re:"/"Fwd:", is enough to drop it.
+  if (NOT_A_DIGEST.test(subject)) return null;
   // The Gemini Takeaways editions are kept whole like a feed; the Fable and Opus ones are parsed as digests (parse.ts).
   if (/^MACRO TAKEAWAYS/i.test(subject)) return /^MACRO TAKEAWAYS \[(Gemini|Pipeline)/i.test(subject) ? 'takeaways' : null;
   // The intraday top lists (16 Dec 2026, his ask): Pre-London 13:00 and Pre-New York 19:00 SGT, Themes > Pre-London / Pre-NY.
@@ -26,6 +30,8 @@ export function feedFamily(subject: string): Family | null {
   if (/Email Digest/i.test(subject) && !/source alert/i.test(subject)) return 'substack';
   return null;
 }
+
+const NOT_A_DIGEST = /^\s*(?:(?:re|fwd?)\s*:|(?:watchdog|alert|status|health|sample|missed|missing|failed|failure|test)\b)/i;
 
 export function feedSource(subject: string): string {
   if (/^MACRO TAKEAWAYS/i.test(subject)) {
