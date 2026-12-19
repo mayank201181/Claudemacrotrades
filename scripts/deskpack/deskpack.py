@@ -129,7 +129,7 @@ def fmt(x, nd=2):
 
 
 def driver_comparisons(today, now=None):
-    """At most four dated comparisons. Embedded once by bundle 2g."""
+    """At most five dated comparisons. Embedded once by bundle 2g."""
     now = now or dt.datetime.now(dt.timezone.utc)
     out = []
 
@@ -156,8 +156,9 @@ def driver_comparisons(today, now=None):
         d = get("drivers-data/drivers.json", timeout=10)
         issued = published(d["built_at"])
         targets = {t["key"]: t for t in d["targets"]}
+        risk = d.get("dollar", {}).get("risk", {})
     except Exception:
-        targets = {}
+        targets, risk = {}, {}
     try:
         p = targets["NKY"]["tokyo"]
         r = next(k for k in p["rows"] if k["key"] == "SPX")
@@ -198,6 +199,16 @@ def driver_comparisons(today, now=None):
                        f"{pair(q['prior']['pct'], q['latest']['pct'], 10000)} % of opening assets")
     except Exception:
         out.append("Matched flows unavailable or incomplete")
+    try:
+        end = stamp(risk["to"])
+        pct = risk["hinge60_pct5y"]
+        if end > issued or type(pct) is not int or not 0 <= pct <= 100:
+            raise ValueError
+        slopes = pair(risk["hedge60"], risk["hinge60"], 100)
+        out.append(f"DXY % per −1% SPX, 60d to {end} ({fresh_label(end, today)}), down-only (R37) / "
+                   f"full sample (shared intercept) {slopes}, latter p{pct} vs 5y")
+    except Exception:
+        out.append("DXY haven comparison unavailable")
     return out
 
 

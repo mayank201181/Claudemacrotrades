@@ -41,7 +41,17 @@ def audit(path):
                     'corr120 pair source us_last other_last us_2y other_2y spread_pct_spark',
                ('ccy', 'as_of', 'spread_pct_spark'), ('spread_pct_spark',))
         spark(row['spread_pct_spark'], 0, 100)
-    fields(dollar['risk'], 'hedge20 hedge60 hedge60_pct5y hedge60_med5y to')
+    risk = dollar['risk']
+    fields(risk, 'hedge20 hedge60 hedge60_pct5y hedge60_med5y to hinge20 hinge60 hinge20_pct5y hinge60_pct5y')
+    if any(k.startswith('hinge') for k in risk):
+        require({'hinge20', 'hinge60', 'hinge20_pct5y', 'hinge60_pct5y'} <= risk.keys(), 'partial haven statistic')
+        day = risk.get('to')
+        require(isinstance(day, str) and date.fromisoformat(day).isoformat() == day and day <= doc['as_of'],
+                'invalid haven date')
+        for win in (20, 60):
+            beta, pct = risk[f'hinge{win}'], risk[f'hinge{win}_pct5y']
+            require((beta is None or numeric(beta)) and
+                    (pct is None or (numeric(beta) and numeric(pct) and 0 <= pct <= 100)), 'invalid haven statistic')
     if dollar.get('sell_america') is not None:
         sell = dollar['sell_america']
         fields(sell, 'count20 dates pct5y avg5y to', ('dates',), ('dates',))

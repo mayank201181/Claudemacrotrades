@@ -144,3 +144,21 @@ if (process.env.C07_PHONE) test('expanded comparisons fit at 390 px in each them
     await page.close();
   }
 });
+
+test('Haven fits share dated lag labels, distinguish R37 and withhold future fits', async t => {
+  const docs = structuredClone(source);
+  const risk = docs.drivers.dollar.risk;
+  Object.assign(risk, {hedge60: -.123, hinge60: .345, hinge20: null, hinge60_pct5y: 72});
+  const el = await replay(t, docs, now+10*86400000);
+  const line = [...el.querySelectorAll('.dv-lines li')].find(li => li.textContent.includes('Haven test'));
+  assert.match(line.textContent, /Down days only .*−0.123%.*Full-sample down slope 20d unavailable, \+0.345% .*72nd pct/s);
+  assert.ok(line.textContent.includes(risk.to));
+  assert.match(line.textContent, /stale by/);
+  assert.doesNotMatch(line.textContent, /NaN|undefined|—%/);
+  const later = await replay(t, docs, now-1);
+  assert.match(later.querySelector('.dv-box').textContent, /Haven test · comparison withheld/);
+  for (const key of Object.keys(risk)) if (key.startsWith('hinge')) delete risk[key];
+  const legacy = await replay(t, docs);
+  assert.match(legacy.querySelector('.dv-box').textContent, /Down days only/);
+  assert.doesNotMatch(legacy.querySelector('.dv-box').textContent, /Full-sample/);
+});
