@@ -3,6 +3,7 @@ datetime.date, then add one entry here. kind picks the comparison set in core.py
   daily   - one row per day with a weekly travel pattern (day-of-week aligned and holiday-adjusted YoY)
   weekly  - one row per week (4- and 13-week averages against the same weeks a year earlier)
   level   - an index or rate whose level already means something (YoY or change, percentile, distance from a base)
+  flash   - one dated customs bulletin and its previous-month match (fetch receives an aware cutoff)
 max_lag  - calendar days from the latest observation to today (SGT) before the panel shows STALE; set from the
            publisher's own schedule.
 better   - "up" or "down": which way is stronger activity (claims: down).
@@ -106,6 +107,27 @@ for _end in (10, 20):
                 "Working days, Lunar New Year, chip and energy prices distort nominal totals. "
                 "First 20 days include days 1–10. USD millions, rounded to the nearest 100m "
                 "where KCS publishes only a headline. Level alerts off."))
+
+
+from .sources import jp_flash, kr_exports  # noqa: E402
+
+# Publication timestamps override the generic calendar-day lag. Keep these
+# separate from the four original KCS level series and their historical study.
+for _end in (10, 20):
+    SERIES.extend([
+        dict(id=f"kr_flash{_end}", name=f"Korea Customs exports, days 1–{_end}", country="KOR",
+             group="Korea", kind="flash", unit="USD", better="up", max_lag=36,
+             fetch=lambda now, end=_end: kr_exports.fetch(end, now),
+             source="Korea Customs Service (KOGL Type 1)", url=kcs_flash.BOARD, touches=TOUCH["KOR"],
+             why="Only exports per workday adjust for KCS working days. Semiconductors and destinations "
+                 "are cumulative nominal exports. The categories overlap. The 20-day figure includes days 1–10."),
+        dict(id=f"jp_flash{_end}", name=f"Japan Customs trade, days 1–{_end}", country="JPN",
+             group="Japan", kind="flash", unit="JPY", better="up", max_lag=54,
+             fetch=lambda now, end=_end: jp_flash.fetch(end, now),
+             source="Japan Ministry of Finance, Trade Statistics", url=jp_flash.BOARD, touches=TOUCH["JPN"],
+             why="Provisional exports and imports in yen, unadjusted for working days. Net is exports minus "
+                 "imports. The 20-day figure includes days 1–10. Monthly releases can revise the totals."),
+    ])
 
 
 ASIA_LNY = {"CHN", "KOR", "TWN", "SGP", "HKG", "VNM", "MYS", "IDN"}

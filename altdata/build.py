@@ -13,6 +13,7 @@ import sys
 import traceback
 
 from . import core
+from .sources import customs
 from .registry import SERIES
 
 SGT = dt.timezone(dt.timedelta(hours=8))
@@ -42,6 +43,8 @@ def read(spec, res):
     """One plain sentence per series: the comparison, never a raw level alone."""
     L = res["latest"]
     k = spec["kind"]
+    if k == "flash":
+        return customs.summary(L, spec["unit"])
     if k == "daily" and spec.get("compact"):
         flip = f"; 28-day YoY turned {L['flip28']} in the last {L['flip_days']} days" if L.get("flip28") else ""
         return (f"28-day YoY {pc(L['yoy28_adj'])} ({ordinal_pct(L.get('pct_yoy28_adj'))} since {L['pct_start'][:4]}), "
@@ -86,7 +89,15 @@ def read(spec, res):
             f"{ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
 
 
-def one(spec, today):
+def one(spec, today, now=None):
+    if spec["kind"] == "flash":
+        cutoff = min(now or dt.datetime.now(SGT), dt.datetime.combine(today, dt.time.max, SGT))
+        latest = spec["fetch"](cutoff)
+        day = dt.date.fromisoformat(latest["date"])
+        due = dt.datetime.fromisoformat(latest["expires_at"])
+        st = "current" if cutoff < due else f"STALE by {1 + (today - due.date()).days} days"
+        return dict(latest=latest, state=st, age_days=(today - day).days,
+                    max_lag=(due.date() - day).days, read=read(spec, {"latest": latest}))
     s = spec["fetch"]()
     k = spec["kind"]
     if k == "daily":
@@ -153,12 +164,16 @@ def build(today=None):
         meta["touches"] = spec.get("touches", "")
         meta["alert"] = bool(spec.get("alert"))
         try:
-            res = one(spec, today)
+            res = one(spec, today, now)
             panels.append(dict(meta, as_of=res["latest"]["date"], **res))
         except Exception as e:  # noqa: BLE001
-            traceback.print_exc()
+            if spec["kind"] == "flash":
+                message = "No verified pair of consecutive releases"
+            else:
+                traceback.print_exc()
+                message = str(e)[:160]
             errors.append(spec["id"])
-            panels.append(dict(meta, error=f"{type(e).__name__}: {str(e)[:160]}"))
+            panels.append(dict(meta, error=f"{type(e).__name__}: {message}"))
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels, errors=errors)
     lines = [f"ALT DATA {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | one line per series: id | name | as of | "
              "max lag | state at build | comparison read. Descriptive context, no tested edge; recompute STALE from "

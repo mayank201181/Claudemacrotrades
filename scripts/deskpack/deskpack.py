@@ -781,7 +781,12 @@ def asia_cash(today, now=None):
 def alt_data(today):
     """Alt data tab summary (altdata/build.py). Each line carries 'as of' and the series' own 'max lag'; the state is
     recomputed here against today's Singapore date, never taken from the build."""
+    zone = dt.timezone(dt.timedelta(hours=8))
+    now = (today.astimezone(zone) if isinstance(today, dt.datetime)
+           else dt.datetime.combine(today, dt.time.max, zone))
+    today = now.date()
     txt = get("alt-data/alt_summary.txt", as_json=False)
+    head = txt.splitlines()[0].split()
     out, n_stale = [], 0
     pat = r"^(\S+) \| (.+?) \| as of (\S+) \| max lag (\d+)d \| (?:current|STALE by \d+ days) \| (.*)$"
     stale_ids = set()
@@ -793,6 +798,14 @@ def alt_data(today):
                 stale_ids.add(m.group(1))
     for ln in txt.splitlines()[1:]:
         m = re.match(pat, ln)
+        if re.match(r"^(?:kr|jp)_flash(?:10|20) ", ln):
+            if not m:
+                out.append("- " + ln.split(" | ", 2)[1] + " unavailable" if " | " in ln else "- Customs unavailable")
+                continue
+            label, stale = _customs_line(m, head, now)
+            n_stale += stale
+            out.append(label)
+            continue
         if not m:
             if ln.startswith("! ") and ln[2:].split(" | ")[0] in stale_ids:
                 ln += " [STALE today: ignore this alert]"
@@ -802,8 +815,30 @@ def alt_data(today):
         st = "current" if age is not None and age <= int(m.group(4)) else f"STALE by {age - int(m.group(4)) if age is not None else '?'} days"
         n_stale += st != "current"
         out.append(f"- {m.group(2)}, as of {m.group(3)} ({st}): {m.group(5)}")
-    head = txt.splitlines()[0].split()
     return out, n_stale, head[2] if len(head) > 2 else "?"
+
+
+def _customs_line(m, head, now):
+    """The morning edition can precede today's release in Seoul or Tokyo."""
+    name = f"- {m[2]}, as of {m[3]}"
+    try:
+        day = dt.date.fromisoformat(m[3])
+        prior = (day.replace(day=1) - dt.timedelta(days=1)).replace(day=day.day)
+        built = dt.datetime.fromisoformat(head[2].replace("Z", "+00:00"))
+        start, end, body = m[5].split(" | ", 2)
+        released = dt.datetime.fromisoformat(start.removeprefix("released "))
+        until = dt.datetime.fromisoformat(end.removeprefix("until "))
+        if not (day.day == int(m[1][-2:]) and day < released.date()
+                and released <= built <= now and released < until
+                and (until.date() - day).days == int(m[4]) <= 63
+                and f"Δ vs {prior}" in body and len(body) <= 300):
+            raise ValueError
+        if now >= until:
+            days = 1 + (now.date() - until.date()).days
+            return f"{name} (STALE by {days} day{'s' if days != 1 else ''}, withheld)", True
+        return f"{name} (released {released.date()}) · {body}", False
+    except (ValueError, TypeError, IndexError, OverflowError):
+        return f"{name} (unverified release, withheld)", True
 
 
 def seasonality(today):
@@ -1147,7 +1182,7 @@ def main(cutoff=None):
         index.append(f"technicals-h4-data/h4_digest.txt: FAILED ({type(e).__name__})")
     alt = None
     try:
-        alt, alt_stale, alt_head = alt_data(today)
+        alt, alt_stale, alt_head = alt_data(cutoff)
         index.append(f"alt-data/alt_summary.txt: built {alt_head}, {len(alt)} series, {alt_stale} past their publication lag")
     except Exception as e:
         index.append(f"alt-data/alt_summary.txt: FAILED ({type(e).__name__})")

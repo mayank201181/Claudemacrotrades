@@ -205,6 +205,21 @@ def alt_tab(doc, now):
     for p in doc.get("series", []):
         if p.get("error") or not p.get("as_of"):
             late.append(f'{p["id"]} unavailable')
+        elif p.get("kind") == "flash":
+            # The 06:15 SGT edition can precede the next customs release by
+            # under two hours. A missed print is a warning only, like any lag.
+            try:
+                item = p["latest"]
+                release = datetime.fromisoformat(item["released_at"])
+                expiry = datetime.fromisoformat(item["expires_at"])
+                observed = date.fromisoformat(p["as_of"])
+                current = (item["date"] == p["as_of"] and observed < release.date()
+                           and release <= built <= now < expiry
+                           and (expiry.date() - observed).days == p["max_lag"] <= 63)
+            except (KeyError, TypeError, ValueError):
+                current = False
+            if not current:
+                late.append(f'{p["id"]} {p["as_of"]}')
         elif (day - iso(p["as_of"])).days > p["max_lag"]:
             late.append(f'{p["id"]} {p["as_of"]}')
     behind = now - built > timedelta(hours=30) or len(doc.get("errors", [])) == len(doc["series"])
