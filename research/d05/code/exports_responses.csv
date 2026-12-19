@@ -1,0 +1,55 @@
+sample,asset,surprise,horizon,n,median_pct,mean_pct,up,down,flat
+Jan 2012 to Dec 2026 releases,KOSPI,beat,d0,93,0.0481897341,0.09370113627,49,44,0
+Jan 2012 to Dec 2026 releases,KOSPI,beat,d1,93,0.179883518,0.2420136927,54,39,0
+Jan 2012 to Dec 2026 releases,KOSPI,beat,d5,92,0.147643458,0.6208376235,49,43,0
+Jan 2012 to Dec 2026 releases,KOSPI,flat,d0,4,0.05086965867,0.2782929802,3,1,0
+Jan 2012 to Dec 2026 releases,KOSPI,flat,d1,4,0.3786748353,0.6493451028,2,2,0
+Jan 2012 to Dec 2026 releases,KOSPI,flat,d5,4,1.39917418,1.051580081,3,1,0
+Jan 2012 to Dec 2026 releases,KOSPI,miss,d0,83,0.1896588057,0.1425346526,47,36,0
+Jan 2012 to Dec 2026 releases,KOSPI,miss,d1,83,0.08621558939,0.0474574893,42,41,0
+Jan 2012 to Dec 2026 releases,KOSPI,miss,d5,83,-0.2623870209,-0.4824938466,36,47,0
+Jan 2012 to Dec 2026 releases,USDKRW,beat,d0,93,0.009172881294,0.04030707233,49,41,3
+Jan 2012 to Dec 2026 releases,USDKRW,beat,d1,93,0.04861627086,0.02672708996,50,42,1
+Jan 2012 to Dec 2026 releases,USDKRW,beat,d5,93,-0.1967177032,-0.06530893207,43,50,0
+Jan 2012 to Dec 2026 releases,USDKRW,flat,d0,4,0.1916119978,0.08779762936,3,1,0
+Jan 2012 to Dec 2026 releases,USDKRW,flat,d1,4,-0.04349895871,-0.02749086123,2,2,0
+Jan 2012 to Dec 2026 releases,USDKRW,flat,d5,4,-0.01063314127,-0.2136299904,2,2,0
+Jan 2012 to Dec 2026 releases,USDKRW,miss,d0,83,0.1116201583,0.05737798198,49,33,1
+Jan 2012 to Dec 2026 releases,USDKRW,miss,d1,83,0.06961077844,0.06296809798,43,39,1
+Jan 2012 to Dec 2026 releases,USDKRW,miss,d5,83,0.2813555083,0.3500410184,53,30,0
+Pre-release quotes,KOSPI,beat,d0,14,0.1778805408,0.324867923,9,5,0
+Pre-release quotes,KOSPI,beat,d1,14,1.480056189,0.6297633764,10,4,0
+Pre-release quotes,KOSPI,beat,d5,13,1.972134979,3.248194974,9,4,0
+Pre-release quotes,KOSPI,miss,d0,4,0.2159826271,0.1757152755,2,2,0
+Pre-release quotes,KOSPI,miss,d1,4,0.5532580052,0.4196607697,3,1,0
+Pre-release quotes,KOSPI,miss,d5,4,0.6221438029,-0.8170018677,3,1,0
+Pre-release quotes,USDKRW,beat,d0,14,0.004074998259,0.06334844398,7,7,0
+Pre-release quotes,USDKRW,beat,d1,14,-0.05353347287,0.0464725837,7,7,0
+Pre-release quotes,USDKRW,beat,d5,14,-0.04589402689,-0.05159207408,7,7,0
+Pre-release quotes,USDKRW,miss,d0,4,0.0810659345,0.07214932531,2,2,0
+Pre-release quotes,USDKRW,miss,d1,4,-0.03966367213,-0.1669418915,1,3,0
+Pre-release quotes,USDKRW,miss,d5,4,0.0621425689,0.3895192165,2,2,0
+Dec reference months,KOSPI,beat,d0,8,0.005792509376,0.2018418059,4,4,0
+Dec reference months,KOSPI,beat,d1,8,0.8883224734,1.168485661,5,3,0
+Dec reference months,KOSPI,beat,d5,8,2.781829747,3.16914026,6,2,0
+Dec reference months,KOSPI,flat,d0,1,-0.01480414121,-0.01480414121,0,1,0
+Dec reference months,KOSPI,flat,d1,1,0.8640683754,0.8640683754,1,0,0
+Dec reference months,KOSPI,flat,d5,1,1.101428106,1.101428106,1,0,0
+Dec reference months,KOSPI,miss,d0,6,0.4331286711,-0.09529630899,4,2,0
+Dec reference months,KOSPI,miss,d1,6,-0.5900630674,-0.5703550178,3,3,0
+Dec reference months,KOSPI,miss,d5,6,-0.9863981181,-1.001942152,2,4,0
+Dec reference months,USDKRW,beat,d0,8,-0.1841279251,-0.03364911601,3,5,0
+Dec reference months,USDKRW,beat,d1,8,0.07172920929,0.2600607883,5,3,0
+Dec reference months,USDKRW,beat,d5,8,-0.07646352058,-0.05131377525,4,4,0
+Dec reference months,USDKRW,flat,d0,1,0.2907628787,0.2907628787,1,0,0
+Dec reference months,USDKRW,flat,d1,1,-0.4702051124,-0.4702051124,0,1,0
+Dec reference months,USDKRW,flat,d5,1,-0.5624184826,-0.5624184826,0,1,0
+Dec reference months,USDKRW,miss,d0,6,0.3990464495,0.4483075665,5,1,0
+Dec reference months,USDKRW,miss,d1,6,0.7476262357,0.6615454469,4,2,0
+Dec reference months,USDKRW,miss,d5,6,0.6612914677,1.04639913,5,1,0
+Jan to Nov 2026 reference months,KOSPI,beat,d0,11,1.214478747,0.2920012417,7,4,0
+Jan to Nov 2026 reference months,KOSPI,beat,d1,11,1.219670926,-1.050978097,6,5,0
+Jan to Nov 2026 reference months,KOSPI,beat,d5,11,-4.473965185,-1.493725942,5,6,0
+Jan to Nov 2026 reference months,USDKRW,beat,d0,11,0.1168661785,0.1462337035,7,4,0
+Jan to Nov 2026 reference months,USDKRW,beat,d1,11,-0.1299114302,0.115310394,4,7,0
+Jan to Nov 2026 reference months,USDKRW,beat,d5,11,-0.9270526805,-0.514418519,4,7,0

@@ -1,0 +1,37 @@
+asset,group,start,end,n,dates,seasons,continued,reversed,flat,median_signed_pct,median_post_pct,min_signed_pct,max_signed_pct
+DXY,all,shock close,fifth subsequent close,0,0,0,0,0,0,,,,
+DXY,up shock,shock close,fifth subsequent close,0,0,0,0,0,0,,,,
+DXY,down shock,shock close,fifth subsequent close,0,0,0,0,0,0,,,,
+DXY,first per season,shock close,fifth subsequent close,0,0,0,0,0,0,,,,
+DXY,same day other asset,shock close,fifth subsequent close,0,0,0,0,0,0,,,,
+DXY,single asset day,shock close,fifth subsequent close,0,0,0,0,0,0,,,,
+DXY,pre RV above median,shock close,fifth subsequent close,0,0,0,0,0,0,,,,
+DXY,pre RV at/below median,shock close,fifth subsequent close,0,0,0,0,0,0,,,,
+USDJPY,all,shock close,fifth subsequent close,8,8,5,4,4,0,-0.1002796868,0.1989099453,-1.568149148,2.768748497
+USDJPY,up shock,shock close,fifth subsequent close,3,3,2,2,1,0,0.09863025843,0.09863025843,-1.568149148,1.87313154
+USDJPY,down shock,shock close,fifth subsequent close,5,5,3,2,3,0,-0.2991896321,0.2991896321,-0.7574312934,2.768748497
+USDJPY,first per season,shock close,fifth subsequent close,5,5,5,4,1,0,0.7662323042,0.09863025843,-0.2991896321,2.768748497
+USDJPY,same day other asset,shock close,fifth subsequent close,6,6,4,2,4,0,-0.3251454065,0.3251454065,-1.568149148,1.87313154
+USDJPY,single asset day,shock close,fifth subsequent close,2,2,2,2,0,0,1.767490401,-1.767490401,0.7662323042,2.768748497
+USDJPY,pre RV above median,shock close,fifth subsequent close,7,7,4,3,4,0,-0.2991896321,0.09863025843,-1.568149148,2.768748497
+USDJPY,pre RV at/below median,shock close,fifth subsequent close,1,1,1,1,0,0,1.87313154,1.87313154,1.87313154,1.87313154
+Brent,all,shock close,fifth subsequent close,77,77,21,43,34,0,0.8484811494,1.001178333,-28.13438696,29.3197819
+Brent,up shock,shock close,fifth subsequent close,43,43,19,27,16,0,1.171872002,1.171872002,-10.00536391,29.3197819
+Brent,down shock,shock close,fifth subsequent close,34,34,17,16,18,0,-0.4127841012,0.4127841012,-28.13438696,11.71389507
+Brent,first per season,shock close,fifth subsequent close,21,21,21,11,10,0,0.07299901488,1.503352156,-8.797302396,6.704513192
+Brent,same day other asset,shock close,fifth subsequent close,9,9,5,4,5,0,-0.6312786319,-3.136306907,-8.797302396,4.485779657
+Brent,single asset day,shock close,fifth subsequent close,68,68,21,39,29,0,0.924829741,1.263672316,-28.13438696,29.3197819
+Brent,pre RV above median,shock close,fifth subsequent close,39,39,9,24,15,0,1.503352156,0.6596522212,-28.13438696,29.3197819
+Brent,pre RV at/below median,shock close,fifth subsequent close,38,38,14,19,19,0,-0.07056932258,1.086525168,-7.286697555,6.05482304
+Brent,excluding final Dec print,shock close,fifth subsequent close,67,67,21,39,28,0,1.001178333,1.171872002,-28.13438696,29.3197819
+Brent,excluding final Dec and first Jan prints,shock close,fifth subsequent close,59,59,20,35,24,0,1.001178333,1.223514974,-28.13438696,29.3197819
+Brent,same EIA dates,shock close,fifth subsequent close,58,58,18,30,28,0,0.3095753797,0.4127841012,-28.13438696,29.3197819
+Brent,"same EIA dates, sign and threshold",shock close,fifth subsequent close,44,44,18,20,24,0,-0.297615407,1.067614086,-28.13438696,24.61158996
+SPX,all,shock close,fifth subsequent close,4,4,3,0,4,0,-2.625577525,-0.4492538006,-6.759811367,-0.09573339929
+SPX,up shock,shock close,fifth subsequent close,3,3,3,0,3,0,-0.802774202,-0.802774202,-4.448380849,-0.09573339929
+SPX,down shock,shock close,fifth subsequent close,1,1,1,0,1,0,-6.759811367,6.759811367,-6.759811367,-6.759811367
+SPX,first per season,shock close,fifth subsequent close,3,3,3,0,3,0,-4.448380849,-0.09573339929,-6.759811367,-0.09573339929
+SPX,same day other asset,shock close,fifth subsequent close,4,4,3,0,4,0,-2.625577525,-0.4492538006,-6.759811367,-0.09573339929
+SPX,single asset day,shock close,fifth subsequent close,0,0,0,0,0,0,,,,
+SPX,pre RV above median,shock close,fifth subsequent close,3,3,2,0,3,0,-4.448380849,-0.802774202,-6.759811367,-0.802774202
+SPX,pre RV at/below median,shock close,fifth subsequent close,1,1,1,0,1,0,-0.09573339929,-0.09573339929,-0.09573339929,-0.09573339929

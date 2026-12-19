@@ -1,0 +1,5 @@
+pair,centres,trade,spot,far,crosses_year,points_status
+USDJPY,JPTO_USNY,2026-12-18,2026-12-22,2026-12-29,False,unavailable
+USDJPY,JPTO_USNY,2026-12-23,2026-12-28,2027-01-04,True,unavailable
+EURUSD,EUTA_USNY,2026-12-18,2026-12-22,2026-12-29,False,unavailable
+EURUSD,EUTA_USNY,2026-12-23,2026-12-28,2027-01-04,True,unavailable

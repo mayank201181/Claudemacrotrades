@@ -1,0 +1,2 @@
+asset,date,wire_date,source,headline,cause,url,status,archive_file,archive_day,source_id,metadata,pre,end,alt_gap_pct,alt_post5_pct
+BrentAlt,2016-12-30,2016-12-30,Reuters,"Oil down, but ends year with biggest gain since 2009","Reuters reported oil down. Only the alternate nearby series breached 1%, consistent with different rolls.",http://www.reuters.com/article/global-oil-idUSL4N1EP0GC,context,headlines.zip,2016-12-30,adb40eff7c76dde34832198ca5aa509f2c79f9ed8e6b864036c0f60e7bb27d80,exact_string_from_quarantined_metadata,2016-12-29,2017-01-09,1.21125757,-3.308694122
