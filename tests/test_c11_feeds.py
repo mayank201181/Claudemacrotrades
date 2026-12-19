@@ -74,10 +74,14 @@ def test_cot_matches_weekly_tab_and_preserves_default_event_filter(monkeypatch):
     reports = scanner.cftc_scan(cache, {}, samples)
     assert reports == scanner.cftc_scan(cache, {})
     row, = extremes([], reports, samples, NOW + dt.timedelta(days=7))["rows"]
-    prior = nets[:-3][-154:] + [15]  # Wednesdays for prior dispersion, Monday for this delta.
-    assert row["x"]["n"] == len(prior) and row["x"]["week_from"] == days[-3]
+    prior = nets[:-3][-154:]  # Tuesdays only, leaving out the transition.
+    assert row["x"]["n"] == 155 and row["x"]["week_from"] == days[-3]
     assert row["chg_1w_sd"] == round(65 / stdev(b - a for a, b in zip(prior, prior[1:])), 3)
-    assert row["chg_1m_sd"] == round((100 - prior[-4]) / stdev(b - a for a, b in zip(prior, prior[4:])), 3)
+    assert row["chg_1m_sd"] is None and row["x"]["month_from"] is None
+    assert "Mon vs Mon" in row["reason"]
+    del raw[days[-3]]  # A Wednesday cannot stand in for a missing Monday.
+    unmatched, = extremes([], scanner.cftc_scan(cache, {}, samples), samples, NOW + dt.timedelta(days=7))["rows"]
+    assert unmatched["chg_1w_sd"] is None and unmatched["x"]["week_from"] is None
     del raw[days[-10]]
     assert not extremes([], scanner.cftc_scan(cache, {}, samples), samples, NOW + dt.timedelta(days=7))["rows"]
 

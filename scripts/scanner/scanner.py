@@ -861,6 +861,7 @@ def us_federal_holidays(year):
     return out
 
 
+CFTC_SEMIWEEKLY_FROM = "2026-12-14"
 # Report dates whose release ran late beyond the holiday rule: US government shutdowns (Oct 2013, Dec 2018 to Jan 2019,
 # Oct to Nov 2025) and the ION incident (Feb 2023). Windows are generous (each runs to the end of the catch-up as
 # best known); an event inside one has no known publication date and gives no forward return (A16 PY01).
@@ -875,7 +876,7 @@ def cftc_release(report_date):
     d = dt.date.fromisoformat(report_date)
     if any(a <= report_date <= b for a, b in CFTC_DELAYED):
         return None
-    if report_date >= "2026-12-14":
+    if report_date >= CFTC_SEMIWEEKLY_FROM:
         # Twice weekly from 14 Dec 2026: Monday positions out Wednesday, Wednesday positions out Friday, 15:30 New
         # York; a federal holiday from the position date to the release day pushes it one business day each.
         due = d + dt.timedelta(days=2)
@@ -930,11 +931,21 @@ def cftc_scan(cache, series, samples=None):
                 last_true = i
         if samples is not None and flags[-1]:
             # Prior Mondays disappear from the weekly chart once Wednesdays land.
-            # Keep the original reports for the optional strip's nearest-week move.
+            # Keep the original reports for same-weekday changes in the optional strip.
             samples[label, "CFTC"] = dates, net, d
         s = series.get(px)
+        # This scanner can run as a standalone file. Match the tab's 4w
+        # date without importing it or substituting a Wednesday for Monday.
+        target = dt.date.fromisoformat(dates[-1]) - dt.timedelta(weeks=4)
+        prior = target.isoformat()
+        if dates[-1] < CFTC_SEMIWEEKLY_FROM:
+            if len(dates) >= 5 and dt.date.fromisoformat(dates[-5]).isocalendar()[:2] == target.isocalendar()[:2]:
+                prior = dates[-5]
+        elif prior < CFTC_SEMIWEEKLY_FROM:
+            prior = None
+        change = net[-1] - d[prior][0] if prior in d and d[prior][0] is not None else None
         res = {"label": label, "px": px, "asof": dates[-1], "net": net[-1], "oi": d[dates[-1]][1], "pct": pcts[-1],
-               "chg4": net[-1] - net[-5] if len(net) > 5 else None, "flag": flags[-1], "evs": 0}
+               "chg4": change, "chg4_from": prior if change is not None else None, "flag": flags[-1], "evs": 0}
         if s and pcts[-1] is not None:
             closes = [r[1] for r in s["rows"]]
             pdates = [r[0] for r in s["rows"]]
@@ -1097,7 +1108,7 @@ def build(outdir, fetch, attention_out=None):
                 br = c["br"][near]
                 brs = ("record after past crowded " + ("longs" if near > 0 else "shorts") + ": " + fmt_br(br, c["kind"]))
                 v = verdict(br)
-        chg = f"{c['chg4']:+,.0f}" if c["chg4"] is not None else "n/a"
+        chg = f"{c['chg4']:+,.0f} vs {c['chg4_from']}" if c["chg4"] is not None else "n/a"
         pct_text = f"{c['pct'] * 100:.0f}" if c['pct'] is not None else "n/a"
         L.append(f"{c['label']} | {c['asof']} | {fmt_num(c['net'])} | {chg} | {pct_text} | {state} | {brs or '-'} | {v or '-'}")
     L.append("")

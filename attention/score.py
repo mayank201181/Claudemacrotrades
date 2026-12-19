@@ -117,13 +117,14 @@ def _rounded(v, places=3):
 
 def score(value, history, *, tab, item_id, label, obs_date, as_of, x=None,
           link=None, stale=None, age=None, signal=None, reason=None, flip=False,
-          new=False, min_n=20, lags=(5, 21), lookback=None, deltas=None):
+          new=False, min_n=20, lags=(5, 21), lookback=None, deltas=None, change_slots=None):
     """Describe a reading. Invalid, future or insufficient readings return None.
 
     History is a mapping or iterable of (date, value). Only dates strictly
     before obs_date count. Latest supplied vintage wins on a repeated date.
     Lags default to daily sessions. Use (1,4) weekly, (None,1) monthly.
-    deltas optionally supplies exact current numerators (e.g. semiweekly COT).
+    deltas optionally supplies exact current numerators. change_slots may
+    supply a matched prior series for changes only (e.g. same-weekday COT).
     Callers decide where transitions are meaningful, e.g. a TL1 label flip.
     A valid non-event has signal=None and is omitted by report().
     """
@@ -145,12 +146,12 @@ def score(value, history, *, tab, item_id, label, obs_date, as_of, x=None,
     slots = [prior[k] for k in sorted(prior)]
     return _score_slots(current, slots, tab=tab, item_id=item_id, label=label, obs=obs, cutoff=cutoff,
                         x=x, link=link, stale=stale, age=age, signal=signal, reason=reason, flip=flip,
-                        new=new, min_n=min_n, lags=lags, lookback=lookback, deltas=deltas)
+                        new=new, min_n=min_n, lags=lags, lookback=lookback, deltas=deltas, change_slots=change_slots)
 
 
 def _score_slots(current, slots, *, tab, item_id, label, obs, cutoff, x=None,
                  link=None, stale=None, age=None, signal=None, reason=None, flip=False,
-                 new=False, min_n=20, lags=(5, 21), lookback=None, deltas=None):
+                 new=False, min_n=20, lags=(5, 21), lookback=None, deltas=None, change_slots=None):
     """Shared calculation after date, uniqueness and value checks.
 
     The C13 replay can validate an ordered tape once, then pass its prior
@@ -175,8 +176,9 @@ def _score_slots(current, slots, *, tab, item_id, label, obs, cutoff, x=None,
     z = _number((current - center) / (1.4826 * mad)) if mad > resolution else None
     mean, sd = _mean_sd(values)
     plain = _number((current - mean) / sd) if sd > resolution else None
-    week, zw = _change(slots, lags[0], current, deltas, 0, resolution)
-    month, zm = _change(slots, lags[1], current, deltas, 1, resolution)
+    prior = slots if change_slots is None else change_slots
+    week, zw = _change(prior, lags[0], current, deltas, 0, resolution)
+    month, zm = _change(prior, lags[1], current, deltas, 1, resolution)
     move, period = max(((week, '1w'), (month, '1m')), key=lambda pair: abs(pair[0] or 0))
     if not signal:
         if new:

@@ -3,7 +3,7 @@ const test = require('node:test');
 const fs = require('node:fs');
 const {JSDOM} = require('../../../tests/node_modules/jsdom');
 
-const date = '2026-12-14', prev = '2026-12-08';
+const date = '2026-12-08', prev = '2026-12-01';
 const change = {from:prev,long:5,short:-3,spread:90,oi:0,net_pp:4,legs_pp:4,oi_pp:0,long_p:89,short_p:10};
 const row = (key, gap, grp='US') => ({
   key,name:key,asset:'Equities',grp,d:date,prev,wk_ago:prev,oi:200,report:'tff',
@@ -11,7 +11,7 @@ const row = (key, gap, grp='US') => ({
   g:{lev:{net:8,attribution:{n:150,last:{...change},week:{...change}}},am:{net:null}}
 });
 const fixture = () => ({
-  meta:{report_date:date,generated:'2026-12-16T21:00Z',source:'fixture',
+  meta:{report_date:date,generated:'2026-12-11T21:00Z',source:'fixture',
     nikkei:{d:date,last:prev,n:12,contracts:{
       NKY:{d:prev,n:12,reports:12,oi:200,median_oi:250,lev_p:33},
       NKY_JPY:{d:date,n:156,reports:156,covered:true,lev_p:88}}}},
@@ -29,7 +29,7 @@ async function run(data, now=Date.parse(data.meta.generated) + 1000) {
 }
 test('a premature edition stays unverified even after the scheduled release', async () => {
   const data = fixture();
-  data.meta.generated = '2026-12-16T20:29Z';
+  data.meta.generated = '2026-12-11T20:29Z';
   for (const minutes of [0,2]) {
     const {el,w} = await run(data,Date.parse(data.meta.generated)+minutes*60000);
     assert.equal(el.querySelector('.cf-compare'),null);

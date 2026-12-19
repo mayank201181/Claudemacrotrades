@@ -20,7 +20,13 @@ def test_legs_reconcile_and_do_not_mix_wednesday_with_monday():
                     v+[108,105], v+[99,95], v+[300,200])
     assert a["n"] == 156
     assert (a["week"]["long"], a["week"]["short"], a["week"]["spread"]) == (5,-5,100)
-    assert a["week"]["long_p"] == 100 and a["week"]["short_p"] == 0
+    # Tue→Wed and Mon→Wed amounts reconcile but neither is a weekly flow.
+    assert a["week"]["long_p"] is None and a["week"]["short_p"] is None
+    assert a["last"]["long_p"] is None and a["last"]["short_p"] is None
+    full = d + ["2026-12-21", "2026-12-23"]
+    weekly = b.decompose(full, b.weekly_idx(full), b.week_ago(full), [500]*len(full),
+                         [100]*len(d)+[108,105], [100]*len(d)+[99,95], [])
+    assert weekly["week"]["long_p"] == 100 and weekly["week"]["short_p"] == 0
     assert (a["last"]["long"], a["last"]["short"], a["last"]["spread"]) == (-3,-4,-100)
     assert a["last"]["from"] == d[-2] and a["week"]["from"] == d[-3]
     assert a["last"]["oi"] == -200 and a["last"]["net_pp"] == 1

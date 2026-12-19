@@ -62,7 +62,10 @@ def verify(path, frames):
                 # Before the cadence switch there was exactly one release per week.
                 # Recheck the two ranks directly from adjacent, complete weekly prints.
                 tail = x.loc[w.index].iloc[-158:-1]
-                if (len(tail) == 157 and tail.index.max().date() < b.SEMIWEEKLY_FROM and
+                if x.index[-1].date() >= b.SEMIWEEKLY_FROM:
+                    if (x.index[-1] - old).days != 7:
+                        assert a["long_p"] is None and a["short_p"] is None
+                elif (len(tail) == 157 and
                         tail.index.to_series().diff().dropna().dt.days.between(6,8).all() and
                         tail[[long,short]].notna().all().all() and g["attribution"]["n"] == 156):
                     for name,col in (("long",long),("short",short)):

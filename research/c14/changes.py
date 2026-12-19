@@ -12,12 +12,12 @@ from dataclasses import dataclass
 from datetime import date, datetime, time
 from math import isfinite
 from pathlib import Path
-from statistics import stdev
 
 import pandas as pd
 
 from attention.score import _score_slots
-from cftc_live.build import GROUPS, MARKETS, WIN, week, week_ago
+from cftc_live import legs
+from cftc_live.build import GROUPS, MARKETS, WIN, week
 from cftc_live.schedule import NY, expected_report
 from research.c13 import cftc
 from research.c13.aggregate import IDENTITY
@@ -31,30 +31,15 @@ FIRST_CELL = 100001
 FIRST_EVENT = 1000001
 
 
-def net_change(values, last_delta, week_delta):
-    """Mirror the C14 desk detector on a complete latest-per-week prefix.
-
-    The most recent report can be a second print that week. Both the
-    previous-report and nearest-week net can differ from the chart. The
-    current change never enters its own same-horizon SD denominator.
-    """
+def net_change(values, prior=None):
+    """Match C14 on a full chart prefix with same-weekday changes."""
     if len(values) != N or any(v is None or not isfinite(v) for v in values):
         raise ValueError("Expected a complete three-year CFTC window")
-    net, prior = values[-1], values[:-1]
-    for move in (last_delta, week_delta):
-        if move is not None and isfinite(move) and net * (net - move) < 0:
-            return "net_flip", "FLIP", 1 if net > 0 else -1
-    largest, weeks = 0., None
-    for lag in (1, 2, 3):
-        move = week_delta if lag == 1 else net - prior[-lag]
-        if move is None or not isfinite(move):
-            continue
-        sd = stdev(b - a for a, b in zip(prior, prior[lag:]))
-        if sd and abs(move / sd) > abs(largest):
-            largest, weeks = move / sd, lag
-    if abs(largest) >= 2:
-        positive = largest > 0
-        return f"net_{weeks}w", "SURGE" if positive else "DROP", 1 if positive else -1
+    change = legs.classify(values[-1], values[:-1] if prior is None else prior)
+    if change:
+        signal, side, lag, _ = change
+        kind = "net_flip" if signal == "FLIP" else f"net_{lag}w"
+        return kind, signal, side
     return None
 
 
@@ -89,17 +74,14 @@ def readings(contract, asset, dataset, history, as_of, source):
         if not expected or day < expected:
             continue  # Match C13's delayed-report / holiday handling.
         available = cftc._available(release, cftc._TARGETS[contract], asset, source)
-        w = week_ago(dates[:i+1])
         for group in groups:
             raw = history[group]
             values = [raw[j] for j in latest]
             if None in values:
                 continue
             net = values[-1]
-            last = net - raw[i-1] if raw[i-1] is not None else None
-            delta = (net - raw[w] if w is not None and raw[w] is not None
-                     and week(day) - week(dates[w]) == 1 else None)
-            change = net_change(values, last, delta)
+            prior = legs.week_slots(dates[:i+1], raw[:i+1])[:-1]
+            change = net_change(values, prior)
             fields = contract, group, day, release.isoformat(), available
             if not change:
                 yield Reading(*fields)
@@ -108,7 +90,7 @@ def readings(contract, asset, dataset, history, as_of, source):
             # A decile transition changes the original label but not that score.
             score = _score_slots(net, values[:-1], tab="cftc", item_id=contract, label=contract,
                                  obs=date.fromisoformat(day), cutoff=release, stale=False,
-                                 lags=(1, 4), deltas=(delta, net - values[-5]))["score"]
+                                 lags=(1, 4), change_slots=prior)["score"]
             yield Reading(*fields, *change, score)
 
 

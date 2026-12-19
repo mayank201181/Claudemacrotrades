@@ -4,8 +4,9 @@ Cadence: weekly (Tuesday positions, released Friday) until 8 Dec 2026; from the 
 twice a week: Monday positions on Wednesday and Wednesday positions on Friday, 15:30 New York (CFTC press release
 Oct 2026, release schedule page). History stays comparable because every statistic is computed on a WEEKLY series:
 the last report of each Monday-Sunday week, so a Tuesday before the switch and a Wednesday after it each count once,
-and the newest report (a Monday one too) is always the last point. "chg" stays the one-week change (the report
-nearest seven days earlier); "chg_last" is the change since the previous report, whatever its gap.
+and the newest report (a Monday one too) is always the last point. "chg" compares the same weekday, with the
+first Mon/Wed vs the old Tuesday retained as raw transition context only. "chg_last" is since the previous
+report. Neither a transition nor an adjacent Mon/Wed change enters a weekly score.
 
 Source: CFTC Public Reporting API (Socrata, public domain), futures-only reports:
   TFF   gpe5-46if  financial futures: dealers, asset managers, leveraged funds
@@ -33,6 +34,7 @@ import time
 import pandas as pd
 import requests
 
+from cftc_live import legs
 from cftc_live.schedule import RELEASE_SHIFT, SEMIWEEKLY_FROM, WIN, expected_report, release_utc, week  # noqa: F401
 
 BASE = "https://publicreporting.cftc.gov/resource/"
@@ -204,8 +206,11 @@ def report_spans(dates, windows=WIN):
 
 
 def week_ago(dates):
-    """Index of the report nearest seven days before the newest (4 to 10 days back), or None."""
+    """Same weekday from week two onward. Keep the initial raw Tuesday comparison."""
     last = dt.date.fromisoformat(dates[-1])
+    if last >= SEMIWEEKLY_FROM + dt.timedelta(weeks=1):
+        target = (last - dt.timedelta(weeks=1)).isoformat()
+        return next((i for i in range(len(dates)-2, -1, -1) if dates[i] == target), None)
     best = None
     for i in range(len(dates) - 2, -1, -1):
         gap = (last - dt.date.fromisoformat(dates[i])).days
@@ -243,33 +248,38 @@ def decompose(dates, wi, wa, oi, longs, shorts, spreads):
 
     if not valid(-1):
         return {}
-    # Only prior weeks enter the reference sample. Same nearest-week rule at each historical date.
+    # Keep the same weekday in the historical sample after the switch.
     weekly = []
-    for i in wi[:-1][-156:]:
+    dow = dt.date.fromisoformat(dates[-1]).weekday()
+    old = {i for i in wi if dates[i] < legs.START}
+    for i in range(len(dates)-2, -1, -1):
         if week(dates[-1]) - week(dates[i]) > 156:
+            break
+        if i not in old and (dates[i] < legs.START or dt.date.fromisoformat(dates[i]).weekday() != dow):
             continue
         # A bounded slice suffices since there is at most one report per date.
         start = max(0, i - 10)
         j = week_ago(dates[start:i+1])
         if j is not None:
             j += start
-            if valid(i) and valid(j) and week(dates[i]) == week(dates[j]) + 1:
+            if valid(i) and valid(j) and legs.matched(dates[i], dates[j]):
                 weekly.append((longs[i] - longs[j], shorts[i] - shorts[j]))
     out = {"n": len(weekly)}
     for label, j in (("last", len(dates)-2 if len(dates) > 1 else None), ("week", wa)):
         if not valid(j):
             continue
         dl, ds = longs[-1] - longs[j], shorts[-1] - shorts[j]
-        legs = 100 * (dl - ds) / oi[j]
+        contribution = 100 * (dl - ds) / oi[j]
         denominator = 100 * (longs[-1] - shorts[-1]) * (1/oi[-1] - 1/oi[j])
+        rank = len(weekly) >= 125 and legs.matched(dates[-1], dates[j])
         out[label] = {
             "from": dates[j], "long": dl, "short": ds, "oi": oi[-1] - oi[j],
             "spread": (spreads[-1] - spreads[j] if spreads and
                        spreads[-1] is not None and spreads[j] is not None else None),
-            "net_pp": round(legs + denominator, 4), "legs_pp": round(legs, 4),
+            "net_pp": round(contribution + denominator, 4), "legs_pp": round(contribution, 4),
             "oi_pp": round(denominator, 4),
-            "long_p": pct_rank([l for l, _ in weekly] + [dl]) if len(weekly) >= 125 else None,
-            "short_p": pct_rank([s for _, s in weekly] + [ds]) if len(weekly) >= 125 else None,
+            "long_p": pct_rank([l for l, _ in weekly] + [dl]) if rank else None,
+            "short_p": pct_rank([s for _, s in weekly] + [ds]) if rank else None,
         }
     return out
 
@@ -377,7 +387,10 @@ def build(out_dir):
                 continue
             net = net_all.iloc[wi]
             s = [float(v) for v in net.dropna()]
-            chg = [b - a for a, b in zip(s[:-1], s[1:])]
+            raw = net_all.tolist()
+            alternate = legs.replaced(dates, raw, wi)
+            if alternate:
+                h.setdefault("same_weekday", {})[gk] = alternate
             last_oi = oi[-1] or None
             nl = net_all.iloc[-1]
 
@@ -396,10 +409,16 @@ def build(out_dir):
             g.update(stats(s if pd.notna(nl) else []))
             valid_dates = list(net.dropna().index)
             g["spans"] = report_spans(valid_dates)
-            w = chg[-156:]
-            # flow z: the one-week change against the 3y spread of week-on-week changes of the weekly series
+            # Keep the existing inclusive Flow z, but compare only true weekly
+            # pairs. Never subtract across missing weeks or the cadence switch.
+            window = WIN["3y"]
+            slots = legs.week_slots(dates, raw, window + 1)
+            # The one deliberate break costs one pair and is not a data outage.
+            expected_pairs = window - 1 if len(slots) > window + 1 else window
+            w = legs.deltas(slots, 1)
+            g["flow_n"] = len(w)
             g["fz"] = None
-            if len(w) >= 100 and g["chg"] is not None:
+            if len(w) >= 100 and g["chg"] is not None and slots[-2] is not None:
                 m = sum(w) / len(w)
                 sd = math.sqrt(sum((v - m) ** 2 for v in w) / (len(w) - 1))
                 g["fz"] = round((g["chg"] - m) / sd, 2) if sd else None
@@ -409,6 +428,9 @@ def build(out_dir):
                 flow = report_spans(valid_dates, {"3y": WIN["3y"] + 1})
                 if flow:
                     g["flow_span"] = flow["3y"]
+                elif len(w) < expected_pairs:
+                    # A missing Monday need not leave a gap in the weekly chart.
+                    g["flow_span"] = {"reports": sum(v is not None for v in slots), "weeks": window + 1}
             pois = [(d, 100 * float(a) / b) for d, a, b in zip(wdates, net, oi) if pd.notna(a) and b]
             g["poi_p3y"] = None
             if g["poi"] is not None and len(pois) >= 125:
@@ -432,6 +454,7 @@ def build(out_dir):
             "key": key, "name": name, "code": code, "asset": asset, "grp": grp, "report": report, "note": note,
             "d": dates[-1], "prev": dates[-2] if len(dates) > 1 else None,
             "wk_ago": dates[wa] if wa is not None else None,
+            "flow_leg": legs.label(dates[-1]),
             "oi": oi_all[-1], "oi_chg": oi_diff(wa), "oi_chg_last": oi_diff(-2 if len(oi_all) > 1 else None),
             "oi_p1y": pct_rank(oi_present[-52:]), "oi_p3y": pct_rank(oi_present[-156:]) if len(oi_present) >= 125 else None,
             "oi_p5y": pct_rank(oi_present[-260:]) if len(oi_present) >= 208 else None,
@@ -462,7 +485,8 @@ def build(out_dir):
         "schedule": ("Monday positions released Wednesday, Wednesday positions released Friday, 15:30 New York "
                      "(Tuesday positions released Friday until 8 Dec 2026)"),
         "series": "statistics and charts use one report per week (the last of each Monday-Sunday week); "
-                  "chg = one-week change, chg_last = change since the previous report",
+                  "chg = one-week change (first Mon/Wed vs Tue for context only), chg_last = previous report; "
+                  "Flow z and alerts compare like weekdays and omit changes across the switch",
     }
     # Preserve the existing fields even if an unscheduled edition arrives.
     # New comparisons require a release known at generation time.
