@@ -43,6 +43,10 @@
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
+  // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
+  const TAB_BUTTONS = '#mainTabs button, #sourceTabs button';
+  const SOURCE_TABS = ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review'];
+
   // ---------- helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const n = (v) => (v == null || v === '' ? null : Number(v));
@@ -259,7 +263,7 @@
       }
       syncChrome(); render(); return;
     }
-    document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
+    document.querySelectorAll(TAB_BUTTONS).forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
     // The Trades link shows all three books (Gemini added 1 Dec 2026); the other links have no Gemini view.
     // The Themes-only code link (?view=th) shows Gemini too (16 Dec 2026): migration 044 serves its editions stripped.
     if (SHARE !== 'trades' && !TH) document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
@@ -362,10 +366,13 @@
     if (state.model === 'intraday' && (state.tab !== 'themes' || (SHARE && !ALL))) state.model = 'fable';
     const ib = document.querySelector('#modelSeg button[data-model="intraday"]');
     if (ib) ib.hidden = (!!SHARE && !ALL) || state.tab !== 'themes';
-    document.querySelectorAll('#mainTabs button').forEach((b) => {
+    // Source feeds sit under one Sources button with a sub-tab row (19 Dec 2026, his ask to shrink the top bar).
+    const inSources = SOURCE_TABS.includes(state.tab);
+    $('#sourceTabs').hidden = !inSources;
+    document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
-      b.classList.toggle('active', b.dataset.tab === state.tab);
+      b.classList.toggle('active', b.dataset.group === 'sources' ? inSources : b.dataset.tab === state.tab);
     });
     document.querySelectorAll('#modelSeg button').forEach((b) => b.classList.toggle('active', b.dataset.model === state.model));
     document.querySelectorAll('#tradeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.sub === state.sub));
@@ -385,10 +392,16 @@
       $('#freshness').textContent = '';
     }
   }
-  document.querySelectorAll('#mainTabs button').forEach((b) => (b.onclick = () => {
+  document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
     if (b.dataset.tab === 'history' && SHARE) return;
-    state.tab = b.dataset.tab;
+    // The Sources button opens the source tab used last (YouTube the first time).
+    if (b.dataset.group === 'sources') {
+      if (SOURCE_TABS.includes(state.tab)) return;
+      const last = store('sourceTab');
+      state.tab = SOURCE_TABS.includes(last) ? last : SOURCE_TABS[0];
+    } else state.tab = b.dataset.tab;
+    if (SOURCE_TABS.includes(state.tab)) store('sourceTab', state.tab);
     if (state.tab !== 'history') store('tab', state.tab);
     syncChrome(); render();
   }));

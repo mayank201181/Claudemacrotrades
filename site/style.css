@@ -1015,3 +1015,8 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 :root[data-theme="dark"] .ti .ti-compare .ti-up { color:#4ac26b; } :root[data-theme="dark"] .ti .ti-compare .ti-down { color:#ff7b72; }
 .ti .ti-side-neutral, .ti .ti-side-mixed { color:var(--muted); }
 .ti .ti-compare + .ti-more, .ti [data-block="sorted"] > .ti-note { font-size:.82rem; color:var(--muted); }
+
+/* Sources sub-tab row (19 Dec 2026): YouTube, Podcast, Grok, Substack, Voices and Review sit under one Sources tab. */
+#sourceTabs { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 2px; padding-top: 6px; border-top: 1px solid var(--line); }
+#sourceTabs[hidden] { display: none; }
+#mainTabs button[data-group="sources"]::after { content: ' ▾'; font-size: 10px; }

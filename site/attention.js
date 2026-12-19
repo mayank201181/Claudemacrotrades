@@ -63,7 +63,7 @@
   function open(row) {
     const vol = row.tab === 'vol' && row.link === '?view=vol&sub=attention';
     const m = /^\?view=([a-z]+)$/.exec(vol ? '?view=vol' : row.link || '');
-    const b = m && document.querySelector(`#mainTabs button[data-tab="${m[1]}"]`);
+    const b = m && document.querySelector(`#mainTabs button[data-tab="${m[1]}"], #sourceTabs button[data-tab="${m[1]}"]`);
     if (b && !b.hidden) {
       if (vol) window.MacroDeskAttention?.openAttention?.('vol');
       b.click(); window.scrollTo?.({top: 0});
