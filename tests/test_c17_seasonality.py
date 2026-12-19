@@ -4,8 +4,10 @@ import hashlib
 import json
 
 import numpy as np
+import pytest
 
 from scripts.deskpack import deskpack
+from scripts.freshness import prior_close
 from seasonality import build, core
 
 
@@ -60,3 +62,54 @@ def test_summary_rescaling_ties_zero_dispersion_and_inclusive_threshold(tmp_path
     assert [r.split()[0] for r in rows] == ["A", "B", "ZERO"]
     assert rows[0].split()[-1] == rows[1].split()[-1]
     assert "threshold 0.40 pips" in rows[1] and "n/a (zero SD)" in rows[-1]
+
+
+def week(series, sunday, asof):
+    iso = sunday.isocalendar()
+    rows = core.calendar_years(series, asof, years=1)[1]
+    assert len(rows[iso.year]) == 53
+    return rows[iso.year][iso.week - 1]
+
+
+@pytest.mark.parametrize("cal, sunday", [
+    ("XSHG", "2025-10-05"), ("FX+CNY", "2024-10-06"), ("XTAI", "2024-02-11"),
+    ("XJPX", "2023-05-07"), ("XJPX", "2026-01-04"),
+])
+def test_short_week_and_reopening_use_both_scheduled_endpoints(cal, sunday):
+    sunday = date.fromisoformat(sunday)
+    before, close, after = [prior_close(sunday + n*DAY, cal, "daily") for n in (-6, 1, 8)]
+    assert before < close < sunday - 4*DAY < after
+    s = core.Series(dict(calendar=cal, unit="bp", asset_class="Rates"),
+                    [before, close, after], [0, 3, 1])
+    assert week(s, sunday, close-DAY) is None
+    assert week(s, sunday, close) == 30  # week complete even at the last available close
+    assert week(s, sunday, after) == 30
+    assert week(s, sunday+7*DAY, after) == -20
+
+
+def test_all_closed_week_is_blank_and_reopening_uses_preclosure_session():
+    sunday = date(2026, 2, 22)
+    before, close, after = [prior_close(sunday+n*DAY, "XSHG", "daily") for n in (-6, 1, 8)]
+    assert before == close < sunday - 7*DAY
+    s = core.Series(dict(calendar="XSHG", unit="bp", asset_class="Rates"), [before, after], [4, 0])
+    assert week(s, sunday, after) is None
+    assert week(s, sunday+7*DAY, after) == -40
+
+
+def test_missing_scheduled_close_does_not_substitute_a_quote_on_either_side():
+    sunday = CUT + 2*DAY
+    meta = dict(calendar="XNYS", unit="bp", asset_class="Rates")
+    dates = [CUT-7*DAY, CUT-DAY, CUT, prior_close(sunday+8*DAY, "XNYS", "daily")]
+    missing = core.Series(meta, dates, [1, 3, np.nan, 8])
+    assert week(missing, sunday, dates[-1]) is None
+    assert week(missing, sunday+7*DAY, dates[-1]) is None
+    tape = core.Series(dict(meta, cadence="print"), dates, [1, 3, np.nan, 8])
+    assert week(tape, sunday, CUT-DAY) is None
+    assert week(tape, sunday, CUT) == 20
+    assert week(tape, sunday+7*DAY, dates[-1]) == 50
+
+
+def test_no_weekly_inference_across_unverified_calendar_year():
+    sunday = date(2017, 3, 12)
+    s = core.Series(dict(calendar="FX+INR"), [sunday-9*DAY, sunday-2*DAY], [3, 6])
+    assert week(s, sunday, sunday) is None

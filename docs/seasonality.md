@@ -14,10 +14,11 @@ sessions later in that market's own calendar (H = 3/5/10/20). Lookback nY = the 
 % for strictly positive prices, bp for yields and spreads (History's declared rate unit determines the conversion),
 points for vols and prices with a nonpositive observation, pips for forwards. The minimum magnitude uses the same
 numeric cutoff in %, points and pips and ten times that number in bp.
-Months and ISO weeks run from the previous period's last close to this period's last close. At the end of a series,
-the calendar and year paths stop before the next unobserved History market session. A scheduled closure can complete
-a period. Trade-driven series still use the latest print, since a session can pass without a trade. Existing
-nearest-prior-close tolerances still apply.
+Months and ISO weeks run from the previous period's last close to this period's last close. ISO weeks take the
+last scheduled session on or before each Sunday, even across month boundaries and long exchange closures.
+Missing scheduled closes, unsupported calendar years and weeks with no session leave the move blank. A reopened
+week uses the last pre-closure session. Trade-driven series alone may use an earlier print within four days of
+Sunday. The monthly and annual path tolerances are unchanged.
 
 **Honesty columns** (not on the Bloomberg screens): *Luck* = chance a fair coin gives at least this hit rate in
 either direction (3/3 = 25%, 5/5 = 6.25%). The banner gives a sign-only expectation before any size filter.
