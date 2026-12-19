@@ -72,6 +72,10 @@ def test_kcs_split_guards():
     for bad in ("수입", "수출(1.1.~20.)"):
         changed = [[s if not s.startswith("수출(") else bad for s in row] for row in rows]
         assert kr.splits(text, changed, JAN) == {}
+    before_country = next(i for i, row in enumerate(rows) if row[0] == "주요국가") - 1
+    for bad in ([], [["수입", "수출"]], [["", "수입(1.1.~10.)", "수출(1.1.~10.)"]]):
+        changed = rows[:before_country] + bad + rows[before_country + 1:]
+        assert kr.splits(text, changed, JAN) == {"chips": -2.4}
     with pytest.raises(ValueError):
         kr.splits(text.replace("전년동기대비", "비중"), rows, JAN)
     with pytest.raises(ValueError):
@@ -213,3 +217,25 @@ def test_health_rechecks_release_clock(korea):
                    {"released_at": expiry.isoformat()}, {"date": "2026-01-20"}):
         bad = dict(panel, latest={**panel["latest"], **broken})
         assert alt_tab(dict(doc, series=[bad]), built)["status"] == "warn"
+
+
+def test_smoke_check(monkeypatch, japan, korea, capsys):
+    from research.c17.customs_check import check
+    rows, docs = korea
+    for month, key in ((JAN, "d"), (DEC, "e")):
+        day = month.replace(day=20)
+        page = kcs_page(day, key)
+        rows[day] = (*kcs.parse(page, day), page, kcs.BOARD)
+        docs[kr.FILE + key*32] = annex(day)
+
+    class History:
+        def __init__(self, end):
+            self.index = [JAN.replace(day=end)]
+
+    monkeypatch.setattr(kcs, "fetch", lambda end, side: History(end))
+    now = dt.datetime(2026, 2, 9, 10, tzinfo=c.SGT)
+    assert check(now)
+    assert capsys.readouterr().out.count(" OK ") == 4
+    docs.clear()
+    assert not check(now)
+    assert "missing ['china', 'chips', 'us']" in capsys.readouterr().out

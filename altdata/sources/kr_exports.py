@@ -107,11 +107,15 @@ def splits(text, rows, day):
         if not cells:
             continue
         if cells[0].startswith(("수출(", "수입(")):
-            valid = (re.fullmatch("수출" + dates, cells[0]) and
-                     any(re.fullmatch("수입" + dates, s) for s in cells[1:]))
+            right = [s for s in cells[1:] if s]
+            valid = (len(right) == 1 and re.fullmatch("수출" + dates, cells[0])
+                     and re.fullmatch("수입" + dates, right[0]))
             section = {}
         elif cells[0] in groups:
+            # Each table needs its own dated export-left heading. Never
+            # reuse the product header for the country table or vice versa.
             section = groups[cells[0]] if valid and cells == [cells[0], "금액", "증감률"] * 2 else {}
+            valid = False
         elif section and len(cells) == 6 and cells[0] in section:
             key = section[cells[0]]
             if key in values or not re.fullmatch(r"\d{1,3}(?:,\d{3})*", cells[1]):
