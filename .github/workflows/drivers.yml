@@ -54,6 +54,8 @@ jobs:
           cache-dependency-path: hybrid/requirements.txt
       - run: python -m pip install numpy==2.3.5 pandas==2.2.3 -r scripts/freshness_requirements.txt
       - name: Build drivers.json (derived statistics only)
+        env:
+          NY17_CHECK: drivers
         run: python -m drivers_live.build --out out
       - name: Validate public Drivers schema and derived-only sparklines
         run: python -m drivers_live.audit out/drivers.json
@@ -87,6 +89,21 @@ jobs:
           if [ -f laggards.json ]; then git add -- laggards.json; fi
           git -c user.name='drivers-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Drivers live $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/drivers-data
+      - name: Compute keyed close comparisons outside the checkout
+        id: ny17_receipt
+        continue-on-error: true
+        env:
+          HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
+        run: python -I -S scripts/close_receipt.py drivers
+      - name: Keep only the derived NY17 equality receipt
+        if: steps.ny17_receipt.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ny17-drivers-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ny17-receipt.json
+          retention-days: 7
+          if-no-files-found: error
 
   freshness:
     needs: [push_scope, refresh]

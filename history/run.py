@@ -324,6 +324,12 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     if health:
         from .coverage import stage
         stage(index, latest)
+        if os.environ.get("NY17_CHECK") == "history":
+            try:
+                from scripts.close_inputs import history
+                history(specs, latest, selected, results)
+            except Exception:
+                safe_note("NY17 receipt unavailable")
         summary["issues"] = issue_marker(specs, series, results)
     return summary
 

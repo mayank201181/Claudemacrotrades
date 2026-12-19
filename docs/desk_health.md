@@ -111,3 +111,45 @@ can proceed. A missing previously published prospective record fails the compari
 A class refusal from MUFG stops the remaining requests to that host. See the aggregate coverage status for
 registration, failures and refusals. A successful run may still have incomplete issuer coverage. No new key
 or login is required by the code. Access and deployment are untested until the first approved main run.
+
+## NY 17:00 FX close comparison
+
+The Health tab compares the last completed, published FX close and its **observation date** across
+Technicals, Hybrid, Vol, History and Drivers. The minimum overlap on 18 December 2026 was 106 FX pairs.
+Eleven spanned all five tabs. New shared pairs in the pinned files are included automatically.
+An absent observation is distinct from a pair outside a tab's universe.
+
+- The cutoff is 17:00 America/New_York. Weekends, 1 January and 25 December are closed. During the
+  normal Singapore morning publication window the previous, just-ended edition reads **Updating**.
+  Local currency holidays can explain differences in session dates. A stale or missing close never
+  votes with a fresh one. Noon substitutions, intraday marks and unverified or masked rows are excluded.
+- A/B/C labels identify equal values at nine significant digits **within one date**. A small difference
+  is visible even when it falls within five log bp on a 0.1 bp grid. A wider difference in **any** pair
+  of observations raises a flag. Five bp is an operational tolerance for differences in quote source.
+  Several calculations share the same inputs, so the largest group is not proof of a correct close.
+- A date split, stale close or wide difference feeds the existing warning list. The canary never
+  dispatches a repair. The weekly change compares flag counts for the same membership exactly seven
+  calendar days earlier. Only complete observations enter the comparison. The desk pack and bundle 2g
+  carry a dated count with up to six affected symbols. Checks expire after two hours or a new NY close.
+
+### Receipt boundary
+
+Each main-only producer selects one close from its final inputs into an owner-only file under RUNNER_TEMP.
+History uses the accepted private index and selected columns. Drivers uses its completed hourly observations.
+Technicals reads the daily state used by the indicators. Hybrid and Vol use the same final series loaders as
+their calculations. The private file is removed by an isolated standard-library step. That step derives a
+domain-separated HMAC key from the existing 32-byte vault secret, then scopes comparisons by symbol and date.
+Separate tags cover quote equality and membership in an unordered tolerance band. A key change disables
+price comparisons until all runs agree on the version. There is no unkeyed low-entropy price digest.
+
+Only the derived receipt is uploaded as a separate seven-day Actions artifact. Its tab, run and attempt
+must match the successful main workflow. Each public producer is also bound to the exact bytes of the
+primary publication. History uses the successful run selected by the existing count receipt. The Health
+job has no access to the cache key or raw inputs. It validates artifact provenance, contents and timing,
+then publishes only status codes, dates, counts, ids and group letters. Existing publication permissions,
+schedules and data-branch file lists are unchanged. A missing, failed, outdated or mismatched receipt
+shows incomplete coverage. Until each producer runs the new step, expect partial results.
+
+Run `python -m research.c17.close_replay` to verify the current public overlap without private inputs.
+Run `python -m pytest -q tests/test_c17_close_health.py` and `node --test tests/c17_close_health.test.cjs`
+for generated marks and offline UI checks.

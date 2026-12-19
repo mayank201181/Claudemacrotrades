@@ -74,6 +74,7 @@ jobs:
       - name: Publish to private Blob with short-lived workflow identity
         id: publish
         env:
+          NY17_CHECK: history
           MODE: ${{ inputs.mode || 'full' }}
           HISTORY_URL: https://macro-desk-lake.vercel.app/api/history/ingest
         run: |
@@ -115,6 +116,21 @@ jobs:
         run: |
           pattern='^(0|[1-9][0-9]*( [a-z_]+=[1-9][0-9]*){1,3})$'
           [[ "$ISSUES" =~ $pattern ]]
+      - name: Compute keyed close comparisons outside the checkout
+        id: ny17_receipt
+        continue-on-error: true
+        env:
+          HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
+        run: python -I -S scripts/close_receipt.py history
+      - name: Keep only the derived NY17 equality receipt
+        if: steps.ny17_receipt.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ny17-history-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ny17-receipt.json
+          retention-days: 7
+          if-no-files-found: error
       # Seasonality tab (seasonality/build.py): read-only pass over the index just published, derived moves, hit
       # counts and dates only. Never fails History. The Seasonality workflow publishes the artifact to the public
       # seasonality-data branch (this job keeps contents: read).
