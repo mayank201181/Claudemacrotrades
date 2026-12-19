@@ -1,0 +1,227 @@
+TA 2026-12-19T07:43:54+00:00 | + quote/yield up, - down. . unavailable or unmatched. Ranks vs prior history (up to 5y). ~ provisional, thin or unverified. * unadjusted front, rolls included. CFTC as of 2026-12-16.
+Changes 73/73 as of 2026-12-19T07:43:54+00:00 | YYMMDD bars
+261218 FTSE Primary trend down to up
+261218 HSI_SPX Short trend up to down
+261218 US5Y30Y Short trend down to up
+261218 BRENT Momentum turned up against short trend
+261218 COPPER_GOLD Momentum turned up against short trend
+261218 EUR5YESTR Momentum turned up against short trend
+261218 EUR5YEURIBOR6M Momentum turned up against short trend
+261218 EURAUD Momentum turned down against short trend
+261218 EURCHF Momentum turned down against short trend
+261218 EURNZD Momentum turned down against short trend
+261218 GBPAUD Momentum turned down against short trend
+261218 GBPNOK Momentum turned down against short trend
+261218 GBPNZD Momentum turned down against short trend
+261218 GOLD_SILVER Momentum turned down against short trend
+261218 HUF5YIRS Momentum turned up against short trend
+261218 NATGAS Momentum turned down against short trend
+261218 NKY Momentum turned up against short trend
+261218 PLN5YWIBOR6M Momentum turned up against short trend
+261218 RTY Momentum turned up against short trend
+261218 SPX Momentum turned up against short trend
+261218 SX5E Momentum turned up against short trend
+261218 TWD5YTAIBOR3M Momentum turned up against short trend
+261218 TWSE Momentum turned up against short trend
+261218 VIX Momentum turned down against short trend
+261218 EURCNH New 52w low, close at 0.18% of range
+261218 USDMXN New 52w high, close at 98.58% of range
+261218 USDTHB New 52w high, close at 98% of range
+261218 USDTRY New 52w high, close at 99.62% of range
+261218 USDZAR New 52w high, close at 95.03% of range
+261218 GBPSGD Confluence +1 to -4 (-5)
+261218 GBPUSD Confluence +0 to -4 (-4)
+261218 AUDSGD Confluence +0 to -3 (-3)
+261218 DXY Confluence +1 to +4 (+3)
+261218 EURSGD Confluence -1 to -4 (-3)
+261218 EURUSD Confluence -1 to -4 (-3)
+261218 NZDSEK Confluence +1 to +4 (+3)
+261218 SEKJPY Confluence +0 to -3 (-3)
+261218 USDSGD Confluence +1 to +4 (+3)
+261218 AUDJPY Confluence +0 to -2 (-2)
+261218 AUDSEK Confluence +0 to +2 (+2)
+261218 AUDUSD Confluence -1 to -3 (-2)
+261218 CADCHF Confluence +2 to +4 (+2)
+261218 CADSEK Confluence +1 to +3 (+2)
+261218 CHFJPY Confluence -1 to -3 (-2)
+261218 EURCAD Confluence -1 to -3 (-2)
+261218 EURGBP Confluence +1 to -1 (-2)
+261218 EURINR Confluence -2 to -4 (-2)
+261218 EURJPY Confluence -1 to -3 (-2)
+261218 EURZAR Confluence +0 to -2 (-2)
+261218 FTXIN9 Confluence -2 to +0 (+2)
+261218 GBP5YSONIA Confluence +2 to +0 (-2)
+261218 GBPAUD Confluence +1 to -1 (-2)
+261218 GBPCAD Confluence -1 to -3 (-2)
+261218 GBPJPY Confluence -3 to -1 (+2)
+261218 MOVE Confluence +0 to -2 (-2)
+261218 NZDCHF Confluence +0 to +2 (+2)
+261218 NZDUSD Confluence +0 to -2 (-2)
+261218 SET Confluence -1 to +1 (+2)
+261218 SGDCNH Confluence -1 to -3 (-2)
+261218 USDCHF Confluence +2 to +4 (+2)
+261218 USDHUF Confluence +1 to +3 (+2)
+261218 USDJPY Confluence +1 to +3 (+2)
+261218 USDSEK Confluence +1 to +3 (+2)
+261218 EURCAD MA200 extension -7.12 ATR, p7.0635 to p3.4921
+261218 EURGBP MA200 extension -6.53 ATR, p6.0317 to p3.7302
+261218 USDZAR MA200 extension +6.13 ATR, p94.5238 to p95.7143
+261218 CADCHF MA100 extension +3.69 ATR, p93.8889 to p95.5556
+261218 GLD MA200 extension -7.27 ATR, p6.2898 to p4.4551
+261218 OVX MA20 extension -1.93 ATR, p13.5714 to p4.5238
+261218 GBPUSD MA200 extension -7.60 ATR, p5.2381 to p5
+261218 TWSE 1d residual vs drivers -0.92 ATR (z -2.39)
+261218 AUDNZD 5d residual vs drivers -1.91 ATR (z -2.10)
+261218 USDMXN 1d residual vs drivers +0.93 ATR (z +2.02)
+Asset YYMMDD/lag primary/short/mom shortDays@rank net/d1/d5 MA20_ATR@rank
+AS51 261218/0 -/-/-1 3@4 +0/+1/-2 -1.3@21
+AU10Y 261216/2 -/-/-1 44@87 . -4.0@0
+AUDCAD 261218/0 -/-/-1 46@74 -1/+0/+0 -1.1@18
+AUDCHF 261218/0 -/-/-1 53@77 +1/+0/+0 +0.3@60
+AUDCNH 261218/0 -/-/-1 66@86 -2/-1/-1 -1.3@22
+AUDJPY 261218/0 -/-/-1 74@97 -2/-2/-1 -0.9@20
+AUDNOK 261218/0 -/-/-1 105@80 -3/+1/-3 -0.7@21
+AUDNZD 261218/0 -/-/-1 28@54 +0/-1/-1 -1.0@21
+AUDSEK 261218/0 -/-/-1 44@71 +2/+2/+1 -0.0@46
+AUDSGD 261218/0 -/-/+1 31@53 -3/-3/-3 -1.3@18
+AUDUSD 261218/0 -/-/-1 64@86 -3/-2/-3 -1.9@12
+BOVESPA 261218/0 -/-/+1 36@78 -2/+0/-1 -1.1@25
+BRENT 261218/0* -/-/+2 31@48 . -0.2@45
+CAD5YCORRA 261217/0 +/-/+1 6@20 +0/-1/+0 -1.3@26
+CADCHF 261218/0 +/+/+1 22@33 +4/+2/+2 +1.6@92
+CADJPY 261218/0 -/+/-1 11@18 -1/+0/-1 -0.2@38
+CADNOK 261218/0 +/+/-1 24@50 -1/-1/+0 +0.1@62
+CADSEK 261218/0 +/+/+1 23@25 +3/+2/+1 +0.8@78
+CHFJPY 261218/0 -/-/-2 23@49 -3/-2/-2 -1.9@6
+CHFNOK 261218/0 +/+/-1 27@71 -2/-1/-1 -0.9@26
+CHFSEK 261218/0 +/+/+1 21@14 +0/-1/+1 -0.5@29
+CLP5YICP 261217/0 -/-/+2 35@93 +1/+0/+0 +1.5@72
+COP5YIBR 261217/0 +/+/-2 4@0 +0/+0/+0 -1.3@24
+COPPER 261218/0* -/-/+1 43@88 . -0.5@34
+COPPER_GOLD 261218/0* -/-/+2 29@74 . -0.8@41
+CPER 261218/0 -/-/+1 43@96 . -0.6@31
+CSI300 261218/0 -/-/-1 7@17 -2/+0/-1 -0.0@56
+DAX 261218/0 -/-/+1 20@54 +0/+0/+0 +0.1@44
+DE10Y 261203/11 ././. .@. . .@.
+DE2Y 261203/11 ././. .@. . .@.
+DXY 261218/0 +/+/+2 66@86 +4/+3/+2 +2.1@88
+EU2Y 261217/1 +/-/+1 7@13 . -0.8@33
+EUR10Y_AAA 261217/1 -/-/+2 19@44 . -1.7@23
+EUR5YESTR 261218/0 -/-/+2 44@100 +0/+0/+1 -1.2@29
+EUR5YEURIBOR6M 261218/0 -/-/+2 45@100 +0/+0/+0 -1.3@30
+EURAUD 261218/0 +/+/-2 30@60 -1/+0/+1 +0.0@52
+EURBRL 261218/0 +/-/-2 2@0 -1/+0/+1 -1.4@20
+EURCAD 261218/0 -/-/-2 76@100 -3/-2/-3 -1.5@11
+EURCHF 261218/0 -/+/-2 9@15 +1/-1/+1 +0.6@69
+EURCNH 261218/0 -/-/-2 69@88 -3/-1/-1 -1.7@20
+EURGBP 261218/0 -/+/+1 2@0 -1/-2/+1 -0.0@54
+EURHUF 261218/0 +/+/-2 22@20 -2/+0/-1 -1.2@23
+EURINR 261218/0 -/-/-1 75@. -4/-2/-2 -2.2@8
+EURJPY 261218/0 -/-/-1 76@91 -3/-2/-3 -1.4@10
+EURKRW 261218/0 -/-/+1 118@. -2/-1/+0 -0.7@33
+EURMXN 261218/0 +/+/-1 19@33 +1/-1/+0 +0.2@61
+EURNOK 261218/0 -/+/-1 22@21 -1/-1/+0 -0.7@29
+EURNZD 261218/0 +/+/-2 31@34 -1/-1/-1 -1.1@19
+EURSEK 261218/0 +/+/-1 21@9 +1/+0/+0 -0.1@43
+EURSGD 261218/0 -/-/-1 77@85 -4/-3/-2 -1.9@7
+EURUSD 261218/0 -/-/-1 68@81 -4/-3/-2 -2.4@7
+EURZAR 261218/0 +/+/-1 23@25 -2/-2/+1 -0.3@46
+EWZ 261218/0 -/-/+1 38@75 . -0.9@33
+FTSE 261218/0 +/-/+1 2@0 +1/+1/-1 -0.4@29
+FTXIN9 261218/0 -/-/-1 8@27 +0/+2/+1 -0.5@43
+GBP5YSONIA 261218/0 +/-/-2 18@58 +0/-2/+1 -4.8@7
+GBPAUD 261218/0 +/+/-2 57@69 -1/-2/-2 +0.1@53
+GBPCAD 261218/0 -/-/-1 19@47 -3/-2/-3 -1.6@13
+GBPCHF 261218/0 +/+/-2 10@19 +2/+0/+0 +0.5@66
+GBPJPY 261218/0 -/-/-1 21@45 -1/+2/+0 -1.3@12
+GBPNOK 261218/0 +/+/-2 27@67 -1/+0/+0 -0.7@32
+GBPNZD 261218/0 +/+/-2 74@95 +0/+0/-1 -1.0@16
+GBPSEK 261218/0 +/+/-1 24@. +0/+0/-1 -0.0@45
+GBPSGD 261218/0 -/-/-1 23@11 -4/-5/-2 -1.9@7
+GBPUSD 261218/0 -/-/-1 25@37 -4/-4/-3 -2.6@5
+GBPZAR 261218/0 +/+/-1 55@94 +1/+1/+2 -0.3@47
+GLD 261218/0 -/-/-1 68@96 . -0.3@36
+GOLD 261218/0* -/-/-1 67@91 . -0.1@39
+GOLD_SILVER 261218/0* +/+/-2 57@93 . +0.4@53
+HSCEI 261218/0 -/-/-1 23@39 -1/+0/+0 -0.2@50
+HSI 261218/0 -/-/-1 23@42 -3/+0/-1 -0.9@32
+HSI_SPX 261218/0 -/-/-2 1@0 . -2.2@26
+HSTECH 261218/0 -/-/+1 83@98 -1/+0/-1 +0.1@60
+HUF5YIRS 261218/0 -/-/+2 33@67 -1/+1/+2 +0.4@54
+INR5YMIBOR 261218/0 -/-/+1 29@83 +0/-1/-1 -2.5@23
+JGB10Y 261217/1 -/-/+2 42@88 . -0.6@26
+KOSPI 261218/0 -/-/+1 50@81 +0/-1/+0 +0.1@48
+KOSPI_SPX 261218/0 -/+/-2 11@39 . -0.3@47
+KRW5YCD91D 261218/0 -/-/+1 9@59 -1/-1/-1 -2.1@14
+MOVE 261218/0 +/-/-1 29@80 -2/-2/-1 -1.3@33
+MXN5YFTIIE 261217/0 -/-/+2 44@89 +0/+1/+0 -0.3@58
+MYR5YKLIBOR3M . unavailable
+NATGAS 261218/0* +/+/-2 28@63 . -0.1@44
+NDX 261218/0 -/-/+2 44@85 +1/+0/+1 +1.5@72
+NDX_SPX 261218/0 -/+/+2 4@8 . +3.6@84
+NIFTY 261218/0 +/+/-1 32@62 +0/+0/-2 -0.2@41
+NKY 261218/0 -/-/+2 42@91 +0/+0/+2 +0.9@59
+NOKJPY 261218/0 -/-/+1 23@33 -1/-1/+0 -0.3@31
+NOKSEK 261218/0 +/-/-1 27@. +3/+1/+2 +0.6@73
+NZDCAD 261218/0 -/-/+1 77@89 -1/+0/+0 -0.4@46
+NZDCHF 261218/0 -/+/+1 5@5 +2/+2/+2 +1.0@87
+NZDJPY 261218/0 -/-/-1 34@70 -2/-1/-1 -0.3@35
+NZDNOK 261218/0 -/+/-1 20@8 +0/+0/+0 -0.1@62
+NZDSEK 261218/0 +/+/+1 18@33 +4/+3/+1 +0.7@83
+NZDUSD 261218/0 -/-/-1 72@95 -2/-2/-1 -1.2@28
+OVX 261218/0 -/-/-1 25@60 +0/-1/+1 -1.9@5
+PLN5YWIBOR6M 261218/0 -/-/+2 32@50 +1/+1/+1 -1.1@41
+RTY 261218/0 -/-/+2 23@58 -1/+1/+1 -0.1@44
+SEKJPY 261218/0 -/-/-1 23@20 -3/-3/-2 -1.0@19
+SET 261218/0 -/-/-1 63@88 +1/+2/+0 -0.6@38
+SGD5YSORA 261218/0 -/-/+1 45@83 +0/-1/-1 -0.6@53
+SGDCNH 261218/0 -/-/+1 67@. -3/-2/-2 -0.4@50
+SGDJPY 261218/0 +/+/-2 45@61 +1/-1/-1 +0.0@33
+SILVER 261218/0* -/-/+1 67@96 . -0.2@42
+SPX 261218/0 -/-/+2 37@78 +1/+1/+1 +0.7@52
+SPX_UTEN 261218/0 -/-/+2 41@94 . +1.0@47
+STI 261218/0 -/-/-1 67@100 -1/+0/+1 -3.2@4
+SX5E 261218/0 -/-/+2 5@16 +0/+0/-1 +0.3@51
+THB5YTHOR 261218/0 -/-/+1 42@80 -1/+0/-1 -3.0@22
+TLT 261218/0 +/+/-2 5@4 . -1.0@39
+TWD5YTAIBOR3M 261218/0 -/-/+2 35@. +0/+0/+1 +0.3@47
+TWSE 261218/0 -/-/+2 42@86 +0/+1/+1 -0.3@32
+UK10Y 261216/2 -/-/-2 36@75 . -3.8@0
+US2Y10Y 261218/0 -/-/+1 42@78 -1/+0/+1 -2.0@28
+US2Y30Y 261218/0 -/-/+1 26@56 -1/+0/+1 -1.1@37
+US5Y30Y 261218/0 -/+/-1 1@0 +0/+0/+2 +0.0@49
+USD5YSOFR 261217/0 +/-/+2 4@0 +0/+0/-1 +0.6@53
+USDBRL 261218/0 +/+/-2 39@90 +0/+0/-1 -0.6@37
+USDCAD 261218/0 +/+/+1 27@45 +2/+1/+0 +1.4@78
+USDCHF 261218/0 +/+/+1 25@37 +4/+2/+2 +2.4@94
+USDCNH 261218/0 -/+/+1 6@2 +0/+1/+0 +2.5@95
+USDCNY 261218/0 -/+/+1 5@. +0/+1/+0 +1.3@95
+USDHKD 261218/0 -/-/-1 39@72 +1/+0/+1 +0.1@46
+USDHUF 261218/0 +/+/+1 68@100 +3/+2/+1 +0.9@82
+USDIDR 261218/0 +/+/+1 62@50 +2/+1/+1 +0.4@41
+USDINR 261218/0 -/-/-1 45@83 +0/+0/+0 -0.5@26
+USDJPY 261218/0 +/+/+1 53@65 +3/+2/+2 +1.4@70
+USDKRW 261218/0 -/-/+2 12@17 +1/+1/+4 +0.9@73
+USDMXN 261218/0 +/+/+2 67@100 +2/+1/+0 +1.6@89
+USDMYR 261218/0 +/+/+1 24@67 +3/+1/+1 +1.7@87
+USDNOK 261218/0 +/+/-1 26@31 +2/+1/+0 +0.8@70
+USDPHP 261218/0 +/+/-1 88@100 +1/+0/+0 +0.7@64
+USDSEK 261218/0 +/+/+1 25@21 +3/+2/+1 +1.5@82
+USDSGD 261218/0 +/+/+2 64@90 +4/+3/+3 +1.9@91
+USDTHB 261218/0 +/+/+2 68@100 +3/+0/+4 +1.2@84
+USDTRY 261218/0 +/+/+2 859@100 +2/+0/-1 +4.1@78
+USDTWD 261218/0 +/+/+1 51@78 +2/+0/+0 +0.6@58
+USDZAR 261218/0 +/+/+2 67@97 +2/+1/+1 +1.4@85
+USO 261218/0 -/-/+1 30@63 . +0.0@47
+UST10Y 261218/0 +/-/+1 6@16 +1/+1/+1 +0.7@52
+UST2Y 261218/0 +/+/+1 13@39 +1/+0/+0 +1.6@68
+UST30Y 261218/0 -/-/+1 6@9 +1/+1/+1 +1.1@58
+UST5Y 261218/0 +/-/+1 5@17 +0/+0/+0 +0.8@57
+US_DE_10Y 261218/0 +/+/+1 13@27 . +2.0@85
+US_JP_10Y 261217/1 +/+/+1 13@23 . +1.4@74
+US_JP_2Y 261217/1 +/+/+1 23@61 . +0.4@61
+VIX 261218/0 +/+/-2 4@4 -1/+0/+1 VIXp47
+VXN 261218/0 +/-/-2 11@31 -1/+0/+0 -1.6@7
+WTI 261218/0* -/-/+1 30@35 . -0.2@46
+XAGUSD 261218/0 -/-/-1 68@91 -2/-1/-2 -0.3@40
+XAUUSD 261218/0 -/-/-1 69@96 -1/-1/-2 -0.2@38
