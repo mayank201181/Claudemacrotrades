@@ -585,21 +585,7 @@
       table.tg tr.tg-stale td b, table.tg tr.tg-stale td .tg-s { color:var(--muted); }
       table.tg tr.tg-open td { background:var(--accent-soft); }
       table.tg td.tg-detail { white-space:normal; padding:8px 10px; background:var(--panel-2, var(--panel)); }
-      table.tg td.tg-detail > div { position:sticky; left:8px; max-width:min(92vw, 900px); }
-      /* Stack related sortable cells in the same column on a phone. */
-      @media (max-width:640px) {
-        table.tg, table.tg thead, table.tg tbody, table.tg tr.tg-more, table.tg td.tg-detail { display:block; }
-        table.tg thead tr, table.tg tr.tg-row { display:grid; grid-auto-flow:column;
-          grid-template-rows:auto auto; grid-template-columns:min(24%,108px) .8fr .95fr .95fr 1fr 1.2fr 1.2fr; }
-        table.tg :is(th,td):is(.tg-c1,:nth-child(n+8)) { grid-row:span 2; }
-        table.tg :is(th,td):is(.tg-c1,.tg-c2) { position:static; min-width:0; width:auto; }
-        table.tg :is(th,td):not(.tg-detail) { padding:3px 2px; white-space:normal; overflow-wrap:anywhere;
-          display:flex; flex-direction:column; justify-content:center; min-width:0; }
-        table.tg th { font-size:10px; }
-        table.tg td.num { font-size:11px; }
-        table.tg td.tg-detail { padding:4px; }
-        table.tg td.tg-detail > div { position:static; max-width:100%; }
-      }`;
+      table.tg td.tg-detail > div { position:sticky; left:8px; max-width:min(92vw, 900px); }`;
     document.head.appendChild(s);
   }
 
