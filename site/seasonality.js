@@ -534,6 +534,7 @@
   }
   function storiesView(el, meta, sc, stories, esc) {
     const known = stories && stories.episodes ? stories.episodes : {};
+    const byId = new Map(meta.series.map((s) => [s.id, s]));
     const u = (e) => (e.unit === '%' ? '%' : ' ' + e.unit);
     const num = (v, e) => (fin(v) ? (v > 0 ? '+' : '') + v.toFixed(e.unit === 'bp' ? 1 : 2) + u(e) : '—');
     const rows = sc.episodes.filter((e) => (st.group === 'All' || e.group === st.group) && e.false_share <= st.fs
@@ -545,7 +546,7 @@
       ${seg('sv', [['all', 'All'], ['done', 'Researched'], ['story', 'Has a story']], st.sv, 'Story')}${seg('soon', [[0, 'Any time'], [10, 'Next 10d'], [30, 'Next 30d']], st.soon, 'Window')}</div>
       <div class="ss-lead">Every series and calendar day, forward 5/10/20 sessions over the last 5/10/20 completed years (bars: 5Y ≥ 80%, 10Y and 20Y ≥ 70% of years the same way). Passing days next to each other form one window. <b>Base</b> = share of all windows in those years moving that way (drift); <b>luck share</b> = placebo windows (calendar shifted at random each year) as strong or stronger, per real one. Screen as of ${esc(sc.asof)}: ${sc.n_episodes} windows from ${sc.tests.toLocaleString()} tests. Researched ${Object.keys(known).length}, with a story ${nStory}${stories && stories.updated ? ' · stories updated ' + esc(stories.updated) : ''}. Showing ${shown.length} of ${rows.length}.</div>
       <div class="tablewrap"><table class="grid"><thead><tr><th class="num">#</th><th>Instrument</th><th>Way</th><th>Window</th><th>Best entry</th><th class="num">Hit</th><th class="num">Median</th><th class="num">Base</th><th class="num">Luck share</th><th>Story</th></tr></thead><tbody>
-      ${shown.map((e) => { const k = known[e.id]; const b = e.best; return `<tr><td class="num">${e.rank}</td><td><span class="ss-id" data-pick="${esc(e.id)}">${esc(e.series)}</span> <span class="small muted">${esc(e.group)}</span></td>
+      ${shown.map((e) => { const k = known[e.id]; const b = e.best; return `<tr><td class="num">${e.rank}</td><td><span class="ss-id" data-pick="${esc(e.id)}">${esc(e.series)}</span> <span class="small muted">${esc(e.group)} · through</span>${byId.get(e.series) ? behind(byId.get(e.series), meta, esc) : ' <span class="pill missed">not in this edition</span>'}</td>
         <td class="${e.dir === 'UP' ? 'pos' : 'neg'}">${e.dir}</td><td class="small">${mmdd(e.start)} → ${mmdd(e.end)}</td><td class="small">${mmdd(b.entry)} · ${b.h}D · ${b.years}Y</td>
         <td class="num">${b.hit}/${b.years}</td><td class="num">${num(b.med, e)}</td><td class="num">${Math.round(b.base * 100)}%</td><td class="num">${Math.round(e.false_share * 100)}%</td>
         <td class="small">${k ? `<b>${esc(k.verdict)}</b> · ${esc(k.mechanism || '')}` : '<span class="muted">queued</span>'}</td></tr>
