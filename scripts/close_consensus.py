@@ -12,10 +12,21 @@ from scripts.close_inputs import manifest, pair
 from scripts.close_receipt import NY, RADIUS, SOURCES, TABS, clean_day
 from scripts.freshness import PRIMARY, is_session, prior_close, symbol_calendar
 
+# Drivers gained an offshore RMB target separately. Use its dependency-light
+# declaration when installed, even if the current feed failed to produce a row.
+# The Health runner does not import the full Drivers build or its analytics.
+try:
+    from drivers_live.rmb import PAIR as RMB_PAIR
+except ModuleNotFoundError as exc:
+    if exc.name != "drivers_live.rmb":
+        raise
+    RMB_PAIR = ()
+
 # Minimum overlapping FX universes at the 18 Dec 2026 public cuts. Tests
 # check them against the independent tab registries. A disappearing symbol
 # must not turn five-way coverage into a silent four-way agreement.
 CORE = set("""AUDUSD EURUSD GBPUSD USDCAD USDCNY USDIDR USDINR USDJPY USDKRW USDSGD USDTWD""".split())
+CORE.update(RMB_PAIR)
 HYBRID = CORE | set("""AUDCAD AUDCHF AUDCNH AUDJPY AUDNZD AUDSGD CADCHF CADJPY CHFJPY EURAUD EURBRL EURCAD EURCHF
 EURCNH EURGBP EURHUF EURINR EURJPY EURKRW EURMXN EURNOK EURNZD EURSEK EURSGD EURZAR GBPAUD
 GBPCAD GBPCHF GBPJPY GBPNZD GBPSGD GBPZAR NOKJPY NOKSEK NZDCAD NZDCHF NZDJPY NZDUSD SEKJPY

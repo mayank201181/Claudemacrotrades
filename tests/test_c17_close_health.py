@@ -51,11 +51,21 @@ def test_registry_minimums_cover_all_existing_pairs():
     from hybrid.collect import inventory
     from technicals.feeds import assets
     from vol.sources import fx_universe
-    assert cc.CORE <= set(YAHOO)
+    assert cc.CORE == {key for key in YAHOO if ci.pair(key)}
     assert cc.HYBRID <= set(inventory())
     assert cc.TECH <= set(assets())
     assert cc.VOL <= fx_universe()
     assert cc.VOL <= {s["id"] for s in universe() if s["feed"] in ("duka", "nyhour", "cross")}
+
+
+def test_missing_drivers_target_is_partial_even_if_absent_from_both_inputs():
+    for symbol in cc.CORE:
+        snapshots, receipts = documents()
+        del snapshots["drivers"][1][symbol], receipts["drivers"]["rows"][symbol]
+        report = cc.report(NOW, CLOSE, snapshots, receipts)
+        row = next(p for p in report["pairs"] if p["id"] == symbol)
+        assert not report["complete"] and not report["daily"]
+        assert row["status"] == "partial" and row["members"]["drivers"]["state"] == "missing"
 
 
 def test_same_date_comparison_worst_pair_not_chained_and_no_price_leak():
