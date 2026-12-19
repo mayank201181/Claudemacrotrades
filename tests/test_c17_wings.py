@@ -10,7 +10,7 @@ from zipfile import ZipFile
 import pytest
 
 from hybrid import dtcc_tape as tape
-from vol import dtcc
+from vol import dtcc, verify_fx_options
 
 DAY = date.fromisoformat("20261219") - timedelta(days=1)
 STAMP = datetime.combine(DAY, datetime.min.time(), timezone.utc) + timedelta(hours=15)
@@ -37,9 +37,12 @@ def archive(root, rows):
     path = root / dtcc.raw_name(str(DAY))
     stream = StringIO()
     writer = csv.writer(stream)
-    writer.writerow([names[0] for names in tape.FIELDS.values()])
+    # Match the native first four fields used by the independent verifier.
+    fields = list(tape.FIELDS)
+    fields.insert(1, "original dissemination identifier")
+    writer.writerow([tape.FIELDS.get(name, (name,))[0] for name in fields])
     for i, row in enumerate(rows, 1):
-        writer.writerow([dict({"id": str(i)}, **row).get(k, "") for k in tape.FIELDS])
+        writer.writerow([dict({"id": str(i)}, **row).get(k, "") for k in fields])
     with ZipFile(path, "w") as z:
         z.writestr(path.stem + ".csv", stream.getvalue())
     return path
@@ -72,6 +75,8 @@ def test_signed_delta_inversion_and_separation(tmp_path, monkeypatch, pair, spot
     assert len(doc["atm"][pair]) == len(doc["wings"][pair]) == 2
     for v, (delta, iv) in zip(doc["wings"][pair] + doc["atm"][pair], inputs):
         assert v == pytest.approx([iv * 100, 28, 0, int(use_forward), delta], abs=1e-5)
+    bars = {pair: {int(STAMP.timestamp()-3600): spot, int(STAMP.timestamp()): spot}}
+    assert verify_fx_options.compare(path, DAY, bars) == {"calls": 1, "puts": 1}
     assert all(tape.wing_25(d) for d in (.20, -.30, .25))
     assert not any(tape.wing_25(d) for d in (.199, -.301, .35, .5))
 
