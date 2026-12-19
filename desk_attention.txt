@@ -1,0 +1,21 @@
+DESK ATTENTION | 2026-12-19T19:24:41+08:00 | 20 items
+1. 2026-12-18 Technicals · STI · 4H Gap to prior 52w high / ATR · EXTREME LOW 100.0/100 · 10:00 UTC · p0 vs 473 prior same-hour bars · -3.1 sd in 1m · 6/19 studies in the outer 2% across 2 families · also flagged by Scanner · 5d after similar +0.1σ med 16↑13↓
+2. 2026-11-30 Countries · France · spread 10y Bund · 3m change · EXTREME HIGH 99.9/100 · Move since 2026-08-31 at 100.0 pctl vs prior 10y, +0.1 sd in 1m
+3. 2026-12-18 Technicals · EURJPY · Weekly Extreme count · CONFLUENCE 99.9/100 · p99.78 vs 232 prior bars · +2.6 sd in 1w · 10/19 studies in the outer 2% across 3 families · Donchian (55) p0.19 · also flagged by Analogs · 5d after similar +0.1σ med 1↑0↓
+4. 2026-12-18 Technicals · USDJPY · 4H Outside reversal bar · RARE EVENT 99.6/100 · 22:00 UTC · Bullish outside bar (9 in 504 prior same-hour bars) · also flagged by Analogs · 5d after similar +0.0σ med 63↑69↓
+5. 2026-11-30 Countries · South Korea · trade balance · EXTREME HIGH 99.5/100 · 99.2 pctl vs prior 10y, +1.6 sd in 1m · 5d after similar -0.6σ med 5↑9↓
+6. 2026-12-18 Technicals · CHFJPY · Daily Gap to prior 52w high / ATR · EXTREME LOW 99.4/100 · p0 vs 1260 prior bars · -1.8 sd in 1w · 5/19 studies in the outer 2% across 2 families · also flagged by Analogs · 5d after similar +0.1σ med 28↑28↓
+7. 2026-10-31 Countries · Taiwan · monetary base/GDP 12m change · EXTREME LOW 98.2/100 · 0.0 pctl vs prior 10y, -0.7 sd in 1m · 5d after similar -0.4σ med 1↑2↓
+8. 2026-12-18 Analogs · OVX · Path disagreement · EXTREME HIGH 97.9/100 · Five paths through +60, spread 22.41 vs 3.79σ median (156 prior weeks), +3.8 sd in 1w · also flagged by Moves, Technicals · 5d after similar +0.2σ med 108↑76↓
+9. 2026-11-30 Countries · Japan · 3m interbank rate (monthly avg) · EXTREME HIGH 97.6/100 · 100.0 pctl vs prior 10y, +2.0 sd in 1m · 5d after similar +0.1σ med 13↑11↓
+10. 2026-10-31 Countries · Singapore · PPI y/y · EXTREME HIGH 97.0/100 · 100.0 pctl vs prior 10y, +0.4 sd in 1m · 5d after similar -0.2σ med 4↑4↓
+11. 2026-12-18 Technicals · CADCHF · Weekly Extreme count · CONFLUENCE 96.5/100 · p100 vs 209 prior bars · +4.1 sd in 1m · 9/19 studies in the outer 2% across 3 families · Supertrend gap / ATR p98.46
+12. 2026-12-18 Analogs · USDNOK · Path disagreement · EXTREME HIGH 94.1/100 · Five paths through +60, spread 12.78 vs 4.06σ median (156 prior weeks), +3.2 sd in 1w · 5d after similar +0.1σ med 196↑162↓
+13. 2026-12-18 Hybrid · BRENT_FUT up / SX5E up · 3M (1Y) · FLIP 90.8/100 · excess p2.0 · tab floor · Sign flip: excess +4.0 → -16.4 pp · joint 3.2% vs 19.6% independent · 5d after similar -0.5σ med 412↑1018↓
+14. 2026-12-18 Hybrid · DAX up / BRENT_FUT up · 1M (1Y) · FLIP 89.4/100 · excess p4.1 · tab floor · Daily ρ +0.22 → -0.52 · joint 4.9% → 0.4% · excess -4.5 pp · 5d after similar -0.5σ med 90↑287↓
+15. 2026-12-16 CFTC · PLAT · Legacy commercial · EXTREME HIGH 74.3/100 · tab floor · 3y net p99.4 (net short) · Wed vs Tue (transition only) · 5d after similar +0.0σ med 57↑71↓
+16. 2026-12-16 CFTC · NATGAS · Managed money · EXTREME LOW 73.3/100 · tab floor · 3y net p1.9 (net short) · Wed vs Tue (transition only) · also flagged by Scanner, Trend · 5d after similar +0.1σ med 35↑28↓
+17. 2026-12-18 Trend · TWSE · TM1 ensemble · FLIP 72.0/100 · tab floor · Momentum turned up against the short trend. TM1 replay (TL1 index) DOWN → NEUTRAL. 7.2 pctl vs 959 prior observations, +0.8 sd in 1w · 5d after similar +0.1σ med 47↑37↓
+18. 2026-12-18 Trend · SPX_UTEN · momentum vs MA5 · SURGE 61.2/100 · tab floor · +2.29 ATR, 96.8 pctl vs 1061 prior observations, +2.1 sd in 1m · 5d after similar +0.1σ med 153↑125↓
+19. 2026-12-18 Vol · USDZAR 1M Gamma · SURGE 59.1/100 · tab floor · 1M straddle 0.75× last month’s range · p79.6 vs 499 prior observations · ~0.5 fair
+20. 2026-12-18 Vol · NDX 1M Vega · DROP 53.3/100 · tab floor · 1M IV 23.53% · p69.5 vs 4,345 prior observations · -2.3 sd in 1w · -1.7 sd in 1m
