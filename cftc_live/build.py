@@ -19,6 +19,8 @@ included; (below + half of ties - 1/2) / (n - 1), so the window high is 100 and 
 z-score of net over the same windows, and a flow z (this week's change over the 3y standard
 deviation of weekly changes). Open interest with its weekly change and 3y percentile.
 
+Optional current-release meta.exposures cross-checks against CFTC *_All and adds
+matched wedges, Treasury risk and FX notionals (see cftc_live/exposures.py).
 Writes out/cftc.json (table) and out/hist.json (5y weekly history for the charts).
 Run: python -m cftc_live.build --out out
 """
@@ -475,6 +477,15 @@ def build(out_dir):
                 row["joint"] = {}
             for g in row["g"].values():
                 g["attribution"] = {}
+    elif report_date == exp and release and release <= now and next_release and now < next_release:
+        # A supplemental source can never block the futures-only publication.
+        try:
+            from .exposures import exposures
+            extra = exposures(data, rows, GROUPS, SPREAD, report_date, now)
+            if extra:
+                meta["exposures"] = extra
+        except Exception as exc:
+            print(f"COT exposures withheld ({type(exc).__name__})", file=sys.stderr)
     import os
     os.makedirs(out_dir, exist_ok=True)
     with open(f"{out_dir}/cftc.json", "w") as f:
