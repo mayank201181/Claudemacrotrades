@@ -614,14 +614,74 @@ def freshness(path, label, today, index, out, note):
         out.append(f"{label}: unavailable. {note}")
 
 
+# One public Asia file serves the cash ratios and these separately timed observations.
+_ASIA_ROWS = {
+    "tx": ("tw_foreign", "TAIFEX TX foreign incl Mainland net OI contracts", 0, {"contracts": ""}),
+    "hk_balance": ("hk_southbound", "HKMA closing balance HKD bn", 3, {"hkd_bn": ""}),
+    "hibor_sofr": ("hk_southbound", "1M HIBOR−O/N SOFR bp", 2, {"bp": ""}),
+    "hibor_sofrai": ("hk_southbound", "1M HIBOR−30d compounded SOFR bp", 2, {"bp": ""}),
+    "in_equity": ("in_fpi_equity", "NSDL equity USD mn", 2, {"secondary": "secondary ", "primary": "primary & others "}),
+    "in_debt": ("in_fpi_debt", "NSDL debt USD mn", 2, {"far": "FAR ", "general": "general ", "vrr": "VRR "}),
+}
+
+
+def _asia_observation(p, row, built, now, today):
+    parent, label, digits, names = _ASIA_ROWS[row["id"]]
+    d, base = (dt.date.fromisoformat(row[k]) for k in ("as_of", "compared_to"))
+    issued, expires = (dt.datetime.fromisoformat(row[k]) for k in ("available_at", "expires_at"))
+    sgt = dt.timezone(dt.timedelta(hours=8))
+    if (p.get("id") != parent or row.get("status") != "current" or row.get("expected") != str(d)
+            or not (d <= today and 7 <= (d - base).days <= 21 and issued <= built <= now < expires)
+            or not 0 <= (issued.astimezone(sgt).date() - d).days <= 7 or expires - issued > dt.timedelta(days=21)):
+        return None
+    fields = row["metrics"]
+    if set(names) != set(fields):
+        return None
+    values = []
+    for k in names:
+        val, change = fields[k]["value"], fields[k]["change"]
+        if not all(type(x) in (int, float) and abs(x) < 1e9 and (digits or int(x) == x) for x in (val, change)):
+            return None
+        values.append(f"{names[k]}{val:,.{digits}f} ({change:+,.{digits}f})")
+    if parent.startswith("in_") and (
+            p.get("as_of") != str(d) or p.get("expected") != str(d) or p.get("overdue") != 0
+            or type(p.get("last")) not in (int, float)
+            or not abs(p["last"] - sum(fields[k]["value"] for k in names)) <= 0.011):
+        return None
+    return f"{label} {d} vs {base} " + ", ".join(values)
+
+
+def _asia_context(panels, built, now, today):
+    parts, missing = [], []
+    for p in panels:
+        rows = p.get("context")
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            key = row.get("id") if isinstance(row, dict) else None
+            if not isinstance(key, str) or key not in _ASIA_ROWS:
+                continue
+            try:
+                line = _asia_observation(p, row, built, now, today)
+            except (ValueError, KeyError, TypeError, OverflowError):
+                line = None
+            if line:
+                parts.append(line)
+            else:
+                missing.append(_ASIA_ROWS[key][1])
+    if missing:
+        parts.append("Stale or incomplete, withheld " + ", ".join(missing[:6]))
+    return f"- Asia flows · {today} SGT · latest (weekly Δ) · " + " · ".join(parts[:7]) if parts else ""
+
+
 def asia_cash(today, now=None):
-    """One line in A and bundle 2g. All denominators are local, one-sided and session-matched."""
+    """Section A and bundle 2g. Cash ratios and dated context share one retrieval."""
     doc = get("asiaflows-data/asiaflows.json", timeout=10)
     stamp = dt.datetime.fromisoformat(doc["built_at"])
     now = now or dt.datetime.now(dt.timezone.utc)
     hours = (now - stamp).total_seconds() / 3600
     if not 0 <= hours < 12:
-        return f"- Asia turnover snapshot {stamp:%Y-%m-%d %H:%M %z} stale or future. Ratios withheld."
+        return f"- Asia turnover snapshot {stamp:%Y-%m-%d %H:%M %z} stale or future. Ratios and comparisons withheld."
     boards = {"kr_foreign_kospi": "KOSPI", "kr_foreign_kosdaq": "KOSDAQ", "tw_foreign": "TWSE", "ph_foreign":"PSE"}
     lines = []
     for p in doc["series"]:
@@ -638,8 +698,10 @@ def asia_cash(today, now=None):
         if (w.get("share") is not None and w.get("pct") is not None and 2 <= w["valid"] <= w["possible"]
                 and -1 <= w["share"] <= 1 and 0 <= w["pct"] <= 100):
             lines.append(f"{boards[p['id']]} {d} {w['share']:+.3%} (pct {w['pct']:.1f}, n={w['valid']})")
-    return ("- 5-session foreign net / cash turnover (same venues, local currency, settlement unknown) · "
+    cash = ("- 5-session foreign net / cash turnover (same venues, local currency, settlement unknown) · "
             + " · ".join(lines[:4])) if lines else ""
+    context = _asia_context(doc["series"], stamp, now, today)
+    return "\n".join(s for s in (cash, context) if s)
 
 
 def alt_data(today):
@@ -993,7 +1055,7 @@ def main(cutoff=None):
     print("  ALERTS first = extremes and turns; 'touches' = markets each bears on; use under R93)")
     print("\n".join(alt) if alt else "unavailable this run")
     try:
-        cash = asia_cash(today)
+        cash = asia_cash(today, cutoff)
         if cash:
             print(cash)
     except Exception:

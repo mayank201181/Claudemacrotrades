@@ -227,66 +227,130 @@ DATE_RE = re.compile(r"^\d{2}-[A-Z][a-z]{2}-\d{4}$")
 
 def _tokens(html):
     t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    t = re.sub(r"</?(?:br|font|span|b|strong)\b[^>]*>", " ", t, flags=re.I)
     t = re.sub(r"<[^>]+>", "|", t).replace("&nbsp;", " ")
     return [x.strip() for x in t.split("|") if x.strip()]
 
 
+# These are categories. "Debt schemes" is a route inside Mutual Funds. Matching
+# a prefix used to add the *entire* funds subtotal to bond flows.
+DEBT = {"Debt", "Debt-General Limit", "Debt-VRR", "Debt-FAR"}
+ROUTES = {"Stock Exchange": "secondary", "Primary market & others": "primary"}
+
+
+def _fpi_amount(values):
+    """(purchases, sales, net in INR crore, net USD mn). Missing is never flat."""
+    if len(values) != 4 or not all(re.fullmatch(r"[+-]?[\d,]+(?:\.\d+)?|\([\d,]+(?:\.\d+)?\)", v)
+                                   for v in values):
+        return None
+    amounts = tuple(map(num, values))
+    if any(v is None or not abs(v) < 1e9 for v in amounts):
+        return None
+    buy, sell, net, usd = amounts
+    if min(buy, sell) < 0 or abs(buy - sell - net) > 0.011 or net * usd < 0:
+        return None
+    return amounts
+
+
+def _fpi_day(categories, total, reference):
+    """Require a dated subtotal. Retain valid aggregates even if the split is unavailable."""
+    if reference is not None:
+        for leg in categories.values():
+            for k, amounts in leg.items():
+                # NSDL publishes the conversion alongside the report. Allow
+                # rounding but quarantine a sign or factor-of-ten error.
+                if amounts and not math.isclose(amounts[2] * 10, amounts[3] * reference,
+                                                abs_tol=0.02 * reference, rel_tol=0.001):
+                    leg[k] = None
+    equity = categories.get("Equity", {}).get("subtotal")
+    debt = {k: v.get("subtotal") for k, v in categories.items() if k in DEBT}
+    if (("Debt" in debt and "Debt-General Limit" in debt)
+            or any(k.startswith("Debt-") and k not in DEBT for k in categories)
+            or any(v is None for v in debt.values())):
+        debt = {}
+    # Current reports separate funds and all three debt routes. A missing
+    # category is not a reported zero. Check the whole table to within
+    # half a last decimal per printed subtotal (including the grand total).
+    if "Mutual Funds" in categories or "AIFs" in categories:
+        subs = [leg.get("subtotal") for leg in categories.values()]
+        tolerance = (len(subs) + 1) * 0.005 + 1e-8
+        if (set(debt) != DEBT - {"Debt"} or None in subs
+                or any(abs(sum(column) - t) > tolerance for column, t in zip(zip(*subs), total))):
+            debt = {}
+    row = dict(equity=equity[3] if equity else None, equity_inr=equity[2] if equity else None,
+               debt=round(sum(v[3] for v in debt.values()), 2) if debt else None,
+               debt_inr=round(sum(v[2] for v in debt.values()), 2) if debt else None,
+               total=total[3], nsdl_v2=True)
+    # The splits are transient inputs. Only the dated comparisons leave the build.
+    a, b = (categories.get("Equity", {}).get(k) for k in ("secondary", "primary"))
+    if equity and a and b and all(abs(x + y - z) < 0.011 for x, y, z in zip(a, b, equity)):
+        row["_equity"] = dict(secondary=a[3], primary=b[3])
+    if set(debt) == DEBT - {"Debt"}:
+        row["_debt"] = dict(far=debt["Debt-FAR"][3], general=debt["Debt-General Limit"][3], vrr=debt["Debt-VRR"][3])
+    return row
+
+
 def parse_nsdl(html):
-    """Daily FPI net investment (USD mn as NSDL converts it, and INR crore) per reporting date: equity, debt
-    (every Debt* category: General limit, VRR, FAR), and total. NSDL reports T-1 trades on date T."""
-    tok = _tokens(html)
-    out, cur, cat = {}, None, None
-    i = 0
-    while i < len(tok):
-        x = tok[i]
+    """Daily custodian-confirmed FPI net, dated by report. Exclude month totals and derivatives."""
+    from html import unescape
+
+    tok = [" ".join(unescape(x).split()) for x in _tokens(html)]
+    out, duplicates, cur, cat = {}, set(), None, None
+    for i, x in enumerate(tok):
         if x.startswith("Daily Trends in FPI Derivative"):
             break
-        if x.lower().startswith("total for"):          # archive month summary: not a reporting date
-            cur, cat = None, None
-            i += 1
-            continue
-        if DATE_RE.match(x) and i + 1 < len(tok) and tok[i + 1] in ("Equity", "Debt", "Debt-General Limit"):
+        # Exclude an unexpected unit, e.g. crore replacing the final USD
+        # column. The archive can split the header across HTML elements.
+        if x == "Reporting Date" and "Net Investment" in " ".join(tok[i:i + 12]):
+            if not re.search(r"US\s*(?:\(?\$\)?|D)\s*(?:millions?|mn)\b", " ".join(tok[i:i + 12]), re.I):
+                raise ValueError("Unrecognised NSDL investment unit")
+        if x.lower().startswith("total for"):
+            cur = None
+        elif DATE_RE.match(x) and i + 1 < len(tok) and tok[i + 1] in {"Equity", *DEBT}:
             cur = dt.datetime.strptime(x, "%d-%b-%Y").date().isoformat()
-            out[cur] = dict(equity=0.0, debt=0.0, total=None, equity_inr=0.0, debt_inr=0.0)
-            cat = None
-        elif cur and (x in ("Equity", "Hybrid", "Mutual Funds", "AIFs") or x.startswith("Debt")):
+            categories, cat, reference = {}, None, None
+        elif cur and (m := re.fullmatch(r"Rs\.?\s*(\d+(?:\.\d+)?)", x)):
+            reference = float(m[1])
+            if not 0 < reference < 1e4:
+                raise ValueError("Invalid NSDL conversion")
+        elif cur and (x in ("Equity", "Hybrid", "Mutual Funds", "AIFs", "Debt") or x.startswith("Debt-")):
             cat = x
-        elif cur and x in ("Sub-total", "Total"):
-            nums = [num(v) for v in tok[i + 1:i + 5]]
-            if len(nums) == 4 and all(v is not None for v in nums):
-                if x == "Total":
-                    out[cur]["total"] = nums[3]
-                    cat = None
-                elif cat == "Equity":
-                    out[cur]["equity"] += nums[3]
-                    out[cur]["equity_inr"] += nums[2]
-                elif cat and cat.startswith("Debt"):
-                    out[cur]["debt"] += nums[3]
-                    out[cur]["debt_inr"] += nums[2]
-                i += 4
-        i += 1
-    return {d: v for d, v in out.items() if v["total"] is not None}
+            categories.setdefault(cat, {})
+        elif cur and x == "Total":
+            total = _fpi_amount(tok[i + 1:i + 5])
+            if cur in out:
+                duplicates.add(cur)
+            if total:
+                out[cur] = _fpi_day(categories, total, reference)
+            cur = None
+        elif cur and cat and (x == "Sub-total" or x in ROUTES):
+            k = ROUTES.get(x, "subtotal")
+            leg = categories[cat]
+            leg[k] = None if k in leg else _fpi_amount(tok[i + 1:i + 5])
+    return {d: row for d, row in out.items() if d not in duplicates}
 
 
 def nsdl_latest():
     return parse_nsdl(get(NSDL + "Latest.aspx", timeout=60, tries=4).text)
 
 
-def nsdl_month(day):
+def nsdl_month(day, *, recheck=False):
     """NSDL archive: every reporting date of day's month up to day (one postback per month)."""
     s = requests.Session()
     u = NSDL + "Archive.aspx"
-    h = get(u, session=s, timeout=60, tries=4).text
+    h = get(u, session=s, timeout=10 if recheck else 60, tries=1 if recheck else 4).text
     form = dict(re.findall(r'name="(__[A-Z]+)" id="__[A-Z]+" value="([^"]*)"', h))
     d = day.strftime("%d-%b-%Y")
     form.update(__EVENTTARGET="btnSubmit1", __EVENTARGUMENT="", hdnDate=d, txtDate=d)
     err = None
-    for k in range(3):
+    for k in range(1 if recheck else 3):
         try:
-            r = s.post(u, data=form, headers=UA, timeout=90)
+            r = s.post(u, data=form, headers=UA, timeout=10 if recheck else 90)
             r.raise_for_status()
             return parse_nsdl(r.text)
         except Exception as e:  # noqa: BLE001
+            if recheck:
+                raise
             err = e
             time.sleep(4 * (k + 1))
     raise err
