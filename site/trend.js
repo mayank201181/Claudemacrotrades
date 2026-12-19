@@ -132,27 +132,28 @@
   const tl = { sort: 'act', dir: -1, cls: 'all', win: 1, unrev: false, x4: 'any' };
   const H4_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-h4-data/h4.json';
   // TL1-to-Technicals aliases for the same instruments, including front metals futures.
-  const h4ids = {AS51:'ASX200', NKY:'N225', TWSE:'TAIEX', GOLD:'GOLD_FUT', SILVER:'SILVER_FUT'};
+  const venues = {AS51:'ASX200', NKY:'N225', TWSE:'TAIEX', GOLD:'GOLD_FUT', SILVER:'SILVER_FUT',
+    JGB10Y:'JP10Y', EUR10Y_AAA:'EU10Y', UST2Y:'US2Y', UST5Y:'US5Y', UST10Y:'US10Y', UST30Y:'US30Y'};
+  const technicalId = r => r.technical_id || venues[r.asset] || r.asset;
+  // Both legs in calculation order. A shared calendar alone cannot identify a tenor.
+  const joint = {US_JP_2Y:['US2Y','JP2Y'], US_JP_10Y:['US10Y','JP10Y'], US_DE_10Y:['US10Y','DE10Y'],
+    COPPER_GOLD:['COPPER',venues.GOLD], GOLD_SILVER:[venues.GOLD,venues.SILVER], NDX_SPX:['NDX','SPX'],
+    HSI_SPX:['HSI','SPX'], KOSPI_SPX:['KOSPI','SPX'], SPX_UTEN:['SP500TR','UTEN_TR']};
+  const calendars = ids => ids.map(id => id === 'JP2Y' ? 'JPY' : id === 'SP500TR' || id === 'UTEN_TR' ? 'SPX' : id);
 
   // The source counts lags at its cutoff. Keep that floor as time advances.
   const num = (x, d=0) => Number.isFinite(x) ? fnum(x,d) : '—';
   const isDay = s => /^\d{4}-\d\d-\d\d$/.test(s || '') && Number.isFinite(Date.parse(s));
-  const venues = {AS51:'ASX200',TWSE:'TAIEX',JGB10Y:'JP10Y',EUR10Y_AAA:'EU10Y',
-    SILVER:'SILVER_FUT',UST2Y:'US2Y',UST5Y:'US5Y',UST10Y:'US10Y',UST30Y:'US30Y'};
-  const joint = {US_JP_2Y:['US2Y','JP10Y'],US_JP_10Y:['US10Y','JP10Y'],US_DE_10Y:['US10Y','DE10Y'],
-    COPPER_GOLD:['COPPER'],GOLD_SILVER:['GOLD'],NDX_SPX:['SPX'],HSI_SPX:['HSI','SPX'],
-    KOSPI_SPX:['KOSPI','SPX'],SPX_UTEN:['SPX']};
   const nyClock = () => Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
     timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',year:'numeric',month:'2-digit',day:'2-digit',
   }).formatToParts(Date.now()).map(p=>[p.type,p.value]));
   function liveLag(r) {
     const day = r.last_bar_date || r.last_date, floor = r.sessions_behind;
     if (!isDay(day) || !window.MacroDeskLag) return floor ?? null;
-    const id = r.asset, markets = joint[id] || [r.technical_id || venues[id] || id];
+    const code = technicalId(r), markets = joint[r.asset] ? calendars(joint[r.asset]) : [code];
     let count = window.MacroDeskLag(day, ...markets);
     // The prior Singapore date can include an unfinished NY session.
     const clock = nyClock(), key = `${clock.year}-${clock.month}-${clock.day}`;
-    const code = r.technical_id || venues[id] || id;
     const bell = code==='MOVE' ? 18 : /^(SPX|NDX|RTY|EWZ|CPER|TLT|GLD|USO|NDX_SPX|HSI_SPX|KOSPI_SPX|SPX_UTEN)$/.test(code) ? 16 :
       r.cls==='fx' || r.cls?.endsWith('_fx') || r.cls==='commodities' || r.roll_sensitive ||
       /^(DXY|VIX|VXN|OVX|COPPER_GOLD|GOLD_SILVER|US_.*|US\d+Y(?:\d+Y)?)$/.test(code) ? 17 : 0;
@@ -232,7 +233,7 @@
     const hasStats = rows.some((x) => x.r.stats);
     let h4;
     const h4of = x => {
-      const a = h4?.assets?.[h4ids[x.r.asset] || x.r.asset];
+      const a = h4?.assets?.[technicalId(x.r)];
       return a?.current && a.trend && !h4.expired ? a : null;
     };
     const market = id => [...box.querySelectorAll('.tl-name')].find(el => el.dataset.full === id);
@@ -465,7 +466,9 @@
     });
     const age=r.ages||{};
     const time=a ? `Daily ${arrow(a.daily)} · weekly ${arrow(a.weekly)} ${esc(a.weekly_date||'—')} · monthly ${arrow(a.monthly)} ${esc(a.monthly_date||'—')} · sum ${signed(a.score,0)} / 3` : '';
-    return `<p><strong>${esc(r.line)}</strong></p>
+    const chart = window.MacroDeskTechnicals?.chartButton?.({id:r.asset},esc,true) || '';
+    return `<header class="dr-chart-head"><h4>${esc(r.asset)}</h4>${chart}<span role="status"></span></header>
+      <p><strong>${esc(r.line)}</strong></p>
       ${notes.length?`<p class="warn">${notes.map(x=>esc(x)).join(' · ')}</p>`:''}
       <p>${esc(r.read?shortRead(r.read):'No read')} · read age ${num(age.read?.days)}d · ${rank(age.read?.pct)} vs ${num(age.read?.n)} prior spells</p>
       <p>${esc(({tl1:'TL1',technicals:'Technicals',technicals_then_tl1:'Technicals + TL1',ratio:'Ratio'})[r.origin]||'No history')} · ${num(r.bars)} bars · ${esc(sgt(r.as_of))}</p>
@@ -582,7 +585,21 @@
       table.tg tr.tg-stale td b, table.tg tr.tg-stale td .tg-s { color:var(--muted); }
       table.tg tr.tg-open td { background:var(--accent-soft); }
       table.tg td.tg-detail { white-space:normal; padding:8px 10px; background:var(--panel-2, var(--panel)); }
-      table.tg td.tg-detail > div { position:sticky; left:8px; max-width:min(92vw, 900px); }`;
+      table.tg td.tg-detail > div { position:sticky; left:8px; max-width:min(92vw, 900px); }
+      /* Stack related sortable cells in the same column on a phone. */
+      @media (max-width:640px) {
+        table.tg, table.tg thead, table.tg tbody, table.tg tr.tg-more, table.tg td.tg-detail { display:block; }
+        table.tg thead tr, table.tg tr.tg-row { display:grid; grid-auto-flow:column;
+          grid-template-rows:auto auto; grid-template-columns:min(24%,108px) .8fr .95fr .95fr 1fr 1.2fr 1.2fr; }
+        table.tg :is(th,td):is(.tg-c1,:nth-child(n+8)) { grid-row:span 2; }
+        table.tg :is(th,td):is(.tg-c1,.tg-c2) { position:static; min-width:0; width:auto; }
+        table.tg :is(th,td):not(.tg-detail) { padding:3px 2px; white-space:normal; overflow-wrap:anywhere;
+          display:flex; flex-direction:column; justify-content:center; min-width:0; }
+        table.tg th { font-size:10px; }
+        table.tg td.num { font-size:11px; }
+        table.tg td.tg-detail { padding:4px; }
+        table.tg td.tg-detail > div { position:static; max-width:100%; }
+      }`;
     document.head.appendChild(s);
   }
 
@@ -671,6 +688,52 @@
       }
       pane.innerHTML=`<p class="dr-guide">${legend}</p>`+(list.map(r=>stripHtml(r,doc,esc)).join('')||'<p>No matching markets in this view.</p>');
     }
+    // The grid needs no Technicals fetch. Prepare the public index only on
+    // expansion and keep the private reads behind the second tap.
+    let snapshot;
+    function bindChart(card, row) {
+      const trigger = card.querySelector('[data-chart]');
+      if (!trigger) return;
+      const tech = window.MacroDeskTechnicals, message = card.querySelector('.dr-chart-head span');
+      const unavailable = reason => {
+        trigger.disabled = true;
+        trigger.title = message.textContent = reason;
+      };
+      async function prepare() {
+        snapshot ||= tech.chartIndex().catch(() => { snapshot = null; return null; });
+        const release = await snapshot;
+        if (!trigger.isConnected) return;
+        if (!release) {
+          message.textContent = 'Chart index unavailable. Tap Chart to retry.';
+          return;
+        }
+        message.textContent = '';
+        const find = id => release.assets.find(a => a.id === id);
+        const ids = joint[row.asset];
+        let asset = find(technicalId(row));
+        if (ids) {
+          const legs = ids.map(id => find(id) || {id});
+          // The Japanese two-year tenor is held only by signed-in History.
+          const missing = legs.filter(a => !a.daily && !(a.id === 'JP2Y' && !window.MacroDeskChartData?.shared?.()));
+          if (missing.length) return unavailable('Missing leg: ' + missing.map(a => a.id).join(', '));
+          const spread = row.asset.startsWith('US_');
+          asset = {id:row.asset, name:ids.join(spread ? ' − ' : ' / '), legs, spread,
+            group:spread ? 'Rates' : 'Ratio', calendars:calendars(ids)};
+        }
+        if (!asset?.daily && !ids) return unavailable('No Technicals bars for ' + technicalId(row));
+        return {release, asset};
+      }
+      prepare();
+      trigger.onclick = async () => {
+        const target = await prepare();
+        if (!target) return;
+        if (!trigger.isConnected || trigger.disabled) return;
+        const {release, asset} = target;
+        window.MacroDeskCharts.open(asset, {...tech.chartOptions(release,asset,card),
+          trigger, frame:'D', unavailable});
+      };
+    }
+
     // Tap a grid row to open the full statistics below it.
     function toggleRow(tr) {
       const next=tr.nextElementSibling;
@@ -679,6 +742,7 @@
       const more=document.createElement('tr'); more.className='tg-more';
       more.innerHTML=`<td class="tg-detail" colspan="${tr.cells.length}"><div class="dr-expand">${deskDetails(row,doc,esc)}</div></td>`;
       tr.after(more); tr.classList.add('tg-open');
+      bindChart(more, row);
     }
     pane.addEventListener('click',e=>{
       const tr=e.target.closest('tr.tg-row');
@@ -693,8 +757,11 @@
       if (!el.open) return;
       if (el.matches('[data-desk-asset]')) {
         const detail=el.querySelector('.dr-expand');
-        if (!detail.innerHTML) detail.innerHTML=deskDetails(index.get(el.dataset.deskAsset),doc,esc);
-        else updateCot(detail);
+        if (!detail.innerHTML) {
+          const row=index.get(el.dataset.deskAsset);
+          detail.innerHTML=deskDetails(row,doc,esc);
+          bindChart(detail,row);
+        } else updateCot(detail);
       } else if (el.matches('[data-context]')) {
         const host=el.closest('[data-desk-asset]')||el.closest('tr.tg-more')?.previousElementSibling;
         const root=el.querySelector('div'),row=index.get(host.dataset.deskAsset);
