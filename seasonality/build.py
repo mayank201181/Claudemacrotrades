@@ -188,6 +188,8 @@ def build(index, rows, out: Path):
     # The public branch can advance while a reader has an older edition open.
     # Hash only the derived files for this edition, never any History inputs.
     files = ["upcoming.json", "bt.json", "analogs.json"]
+    if (out / "screen.json").exists():
+        files.append("screen.json")
     files.extend(g["file"] for g in meta["groups"])
     files.extend(f"deep/{slug(s['id'])}.json" for s in series_meta)
     meta["sha256"] = {p: hashlib.sha256((out / p).read_bytes()).hexdigest() for p in files}
