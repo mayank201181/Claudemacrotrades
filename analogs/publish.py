@@ -12,7 +12,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from . import packed
+from . import packed, regimes
 from .paths import BASKET, HORIZONS, RISK
 
 
@@ -77,6 +77,10 @@ def build(now, universe, books, clocks, report, sections):
                universe=items, clocks=clocks, sections=tabs, summary=report)
     if "BASKET" in books:
         idx["analog_context"] = context(books["BASKET"],sections["macro"])
+        states = regimes.calendar(books, idx["as_of"])
+        if states:
+            idx["regimes"] = states
+            idx["analog_context"]["regimes"] = regimes.basket_line(books["BASKET"], states)
     idx["build_id"] = sha256(encode(idx)).hexdigest()[:24]
     files["index.json"] = encode(idx)
     return files
@@ -280,7 +284,7 @@ def verify(folder, previous=None):
                 "Invalid envelope")
         return obj["data"]
 
-    ready = {}
+    ready, sources = {}, {}
     symbols = set()
     for item in idx["universe"]:
         sym = item["symbol"]
@@ -297,6 +301,8 @@ def verify(folder, previous=None):
         check_book(item, book)
         if sym == "BASKET":
             basket = book
+        if sym in regimes.AXES:
+            sources[sym] = book
         ready[sym] = item["last"]
 
     require(set(BASKET) | {"BASKET", "EURUSD", "GBPUSD", "USDJPY"} <= ready.keys(), "Core input missing")
@@ -306,6 +312,7 @@ def verify(folder, previous=None):
             lag = (date.fromisoformat(r["expected"])-date.fromisoformat(r["last"])).days
             require(lag <= (0 if r["symbol"] == "SPX" else 7), "Core data too old")
 
+    require("regimes" not in idx or "analog_context" in idx, "Missing regime context")
     require(set(idx["sections"]) == {"cases", "macro", "capex"}, "Missing view")
     page_ids = {}
     for kind, section in idx["sections"].items():
@@ -313,7 +320,12 @@ def verify(folder, previous=None):
         if kind == "macro":
             check_state_clocks(pages, stamp)
             if "analog_context" in idx:
-                require(context(basket,pages) == idx["analog_context"],"Mismatched digest context")
+                expected = context(basket, pages)
+                if "regimes" in idx:
+                    states = regimes.calendar(sources, idx["as_of"])
+                    require(states and encode(states) == encode(idx["regimes"]), "Regime clock mismatch")
+                    expected["regimes"] = regimes.basket_line(basket, states)
+                require(encode(expected) == encode(idx["analog_context"]), "Mismatched digest context")
         require(len(pages) == section["pages"] > 0, "Missing chart pages")
         for page in pages:
             check_page(page)
