@@ -529,6 +529,57 @@ def run_section(fn, *a):
         return [f"### {fn.__name__}: FAILED ({type(e).__name__}: {str(e)[:120]})"], "failed"
 
 
+# ---------- section 0b (owner, 19 Dec 2026) ----------
+STRIKE = re.compile(r"^(\w+) ([\d.]+) exp (\d{4}-\d\d-\d\d): \$([\d,]+)m(?: · spot ([\d.,]+), ([+-][\d.]+)% away)?")
+KEY_POINTERS = [
+    "- PBoC fix vs estimate (fix, pre-fix estimate, signed pips = 10,000 x (fix - estimate), + = weaker CNY, prior day's "
+    f"gap) and Asia foreign equity flows (latest day, streak, 5-session total, cash vs futures): Doc gfeed_flows_current in {GFEED}. "
+    "This script cannot read Gemini Docs; every edition opens that Doc and carries both comparisons when it holds them.",
+    "- Newest central-bank polls with date and count, against pricing: Doc gfeed_cbwatch_current. Forward calendar "
+    "(next 72 h, Korea 1-10/1-20 day exports, JGB auctions, Asia expiries): the Gemini event preview (DESK INPUT email) and gfeed_week_current.",
+]
+
+
+def key_facts(root, now, max_away=1.0, min_m=1000, limit=12):
+    """0b KEY FACTS: the comparators a 31-day review found most often dropped from finished editions (Astra, 19 Dec
+    2026), copied from their one writer so every Takeaways sees them in the first screen. Never rebuilds a number."""
+    out = ["## 0b KEY FACTS (copied from their one writer; carry the comparator, not only the fact)"]
+    path = os.path.join(root, "marketpack/market_pack_latest.md")
+    try:
+        txt = open(path, encoding="utf-8").read()
+    except OSError:
+        return out + ["- market pack: not found", *KEY_POINTERS]
+    first = txt.split("\n", 1)[0]
+    stale = now.strftime("%d %b %Y").lstrip("0") not in first and now.strftime("%d %b %Y") not in first
+    out.append(f"Source: market pack ({first[:60]}){' STALE: not today' if stale else ''}")
+    today = now.date().isoformat()
+    keep = []
+    for line in txt.splitlines():
+        m = STRIKE.match(line.strip())
+        if not m:
+            continue
+        pair, k, exp, size, spot, away = m.groups()
+        size = int(size.replace(",", ""))
+        if exp < today or size < min_m or away is None or abs(float(away)) > max_away:
+            continue
+        keep.append((exp, -size, line.strip()))
+    keep.sort()
+    out.append(f"FX OPTION EXPIRIES $1bn+ within {max_away:g}% of spot, expiring today or later (market pack D, DTCC sample, "
+               "USD floors; size and distance only, no pin or dealer-side claim):")
+    out += [f"- {x[2]}" for x in keep[:limit]] or ["- none in the pack today"]
+    for tag in ("FUNDING:", "CREDIT:", "CREDIT 2:"):
+        line = next((l for l in txt.splitlines() if l.startswith(tag)), None)
+        if line is None:
+            continue
+        if "not available" in line or line.startswith("FUNDING: SOFR n/a"):
+            line = f"{tag} not available in today's pack (source unreachable); fetch it in your own run or print n/a"
+        out.append(line if len(line) < 600 else line[:600] + " …")
+    due = [l for l in txt.splitlines() if l.startswith("DUE ")]
+    out.append(f"RELEASES DUE (market pack K3, {len(due)}): " + ("; ".join(d[4:] for d in due[:15]) if due else
+               "none listed; K3 only looks back, so the forward calendar comes from the pointers below"))
+    return out + ["POINTERS (comparators that live in Gemini Docs):", *KEY_POINTERS]
+
+
 HOW = """## 0 HOW TO USE (all five Takeaways: Fable, Opus, Gemini Carbon, Gemini Neon, Pipeline Neon; owner, 15 Dec 2026)
 - Same facts for every model; the models differ only in macro and trading judgment. Read this file first.
 - Section 1 lists every input of the desk with its one writer and where it lives. Read every row your run does not
@@ -541,6 +592,8 @@ HOW = """## 0 HOW TO USE (all five Takeaways: Fable, Opus, Gemini Carbon, Gemini
 
 def build(root, now):
     out = [f"INPUT BUNDLE — built {now:%a %d %b %Y %H:%M} SGT · same facts for all five Takeaways", "", HOW, ""]
+    lines, st = run_section(key_facts, root, now)
+    out += lines + [""]
     out += read_list(root, now)
     today = now.date()
     status = {}
