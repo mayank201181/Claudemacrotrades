@@ -635,12 +635,44 @@ def h4_digest(now=None):
     return _h4_edition(txt, now or dt.datetime.now(dt.timezone.utc))
 
 
+def close_health_line(now):
+    """Operational comparison only, shared once with bundle 2g. No levels."""
+    from zoneinfo import ZoneInfo
+    label = "NY17 FX close check"
+    try:
+        doc = get("health-data/health.json", timeout=10)
+        checked = dt.datetime.fromisoformat(doc["checked_utc"])
+        local = now.astimezone(ZoneInfo("America/New_York"))
+        d = local.date() - dt.timedelta(days=int(local.hour < 17))
+        while d.weekday() >= 5 or (d.month, d.day) in ((1, 1), (12, 25)):
+            d -= dt.timedelta(days=1)
+        c = doc["ny17"]
+        if not dt.timedelta() <= now - checked <= dt.timedelta(hours=2) or c["session"] != str(d):
+            return f"{label} · STALE or pending {d}, comparison withheld"
+        rows, status = c["pairs"], c["status"]
+        if (not rows or len(rows) > 180 or status not in {"ok", "warn", "partial"}
+                or not all(re.fullmatch("[A-Z]{6}", p["id"]) for p in rows)):
+            raise ValueError
+        flags = [p["id"] for p in rows if p["status"] in {"dates", "stale", "wide"}]
+        if c["alerts"] != len(flags):
+            raise ValueError
+        change = c.get("change_1w")
+        age = f"{checked.astimezone(dt.timezone.utc):%H:%M} UTC"
+        state = "" if c.get("complete") is True else " · coverage incomplete"
+        week = f" · {change:+d} vs 1w" if not state and type(change) is int and abs(change) <= 180 else ""
+        names = " · " + ", ".join(flags[:6]) if flags else ""
+        return f"{label} · {d} checked {age} · {len(flags)}/{len(rows)} date or >5 bp flags{week}{state}{names}"
+    except Exception:
+        return f"{label} · unavailable"
+
+
 def main(cutoff=None):
     today = (cutoff.astimezone(dt.timezone.utc) + dt.timedelta(hours=8)).date() if cutoff else sgt_today()
     cutoff = cutoff or dt.datetime.now(dt.timezone.utc)
     index, body = [], []
     sec1, sec2, sec3, sec4 = [], [], [], []
     countries(today, sec1, index)
+    index.append(close_health_line(cutoff))
     vol(today, sec2, index, cutoff)
     freshness("hybrid-data/brief.json", "Hybrid brief", today, index, sec3, "Read and printed under R55 and R58 once in force.")
     freshness("hybrid-data/evolving/corr_shift.json", "Correlation shifts", today, index, sec3, "Read and printed under R59 once in force.")

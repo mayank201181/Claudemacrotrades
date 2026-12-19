@@ -372,10 +372,10 @@
     const ft = feedTab();
     $('#view-themes').hidden = state.tab !== 'themes' || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'asiaflows', 'seasonality', 'miltonberg', 'history', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'asiaflows', 'seasonality', 'miltonberg', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'asiaflows', 'seasonality', 'miltonberg', 'history', 'technicals'].includes(state.tab);
-    if (state.tab !== 'trades') $('#freshness').textContent = bookHeading(state.index?.book?.[state.model]);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'asiaflows', 'seasonality', 'miltonberg', 'history', 'health', 'technicals'].includes(state.tab);
+    if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert(state.index, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
     // This view has its own approval and exchange-specific freshness checks.
@@ -458,6 +458,7 @@
       return window.MacroDeskTechnicals.render($('#scoresBody'), { esc, store, active: () => state.tab === 'technicals' });
     }
     if (state.tab === 'history') return renderHistory();
+    if (state.tab === 'health') return window.MacroDeskCloseHealth.render($('#scoresBody'), { active: () => state.tab === 'health' });
     // CFTC lives in cftc.js (public CFTC data from the cftc-data branch, no database call).
     if (state.tab === 'cftc') return window.MacroDeskCftc.render($('#scoresBody'), { esc, store, active: () => state.tab === 'cftc' });
     // Alternative data lives in altdata.js (public series from the alt-data branch, no database call).

@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 
 from history import coverage
 from history.diagnostics import PUBLISHERS
+from scripts import close_consensus
 from scripts.freshness import BRANCHES, build, prior_close, remote  # noqa: F401  (remote used by --all style fetch)
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "mayank201181/Claudemacrotrades")
@@ -370,7 +371,7 @@ def _history_issues(steps, total, stale, failed):
     return dict(affected=affected, top_sources=sources)
 
 
-def history_tab(token, expected, now, meta=None):
+def history_tab(token, expected, now, meta=None, *, witness=None):
     """Read only the date and counts from the last successful main run.
 
     A failed or missed run is red even when yesterday's stale count was zero.
@@ -404,6 +405,8 @@ def history_tab(token, expected, now, meta=None):
         return dict(tab, error="Last History run failed")
     if failed == total:
         return dict(tab, error="Every History series failed")
+    if witness is not None:
+        witness.update(success)  # Private receipt lookup only. Never serialize the run object.
     if iso(as_of) < expected:
         return tab
     return dict(tab, status="warn" if stale or failed else "ok", repair=None)
@@ -476,7 +479,7 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
     import tempfile
     expected = expected_session(now)
     day = now.astimezone(SGT).date()
-    tabs = []
+    tabs, snapshots, history_run = [], {}, {}
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(work or tmp)
         for branch in ("technicals", "hybrid", "vol", "drivers", "countries"):
@@ -487,6 +490,10 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                     tabs.append(countries_tab(doc, report, now, expected))
                 else:
                     tabs.append(market_tab(branch, report, expected))
+                    try:
+                        snapshots[branch] = close_consensus.snapshot(root, branch)
+                    except Exception:
+                        pass  # Invalid evidence never changes a job's dispatch state.
             except Exception as e:  # noqa: BLE001
                 tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=expected.isoformat(),
                                  error=f"Check unavailable ({type(e).__name__})", repair=None))
@@ -520,7 +527,7 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                              expected=flow_run_due(now).isoformat(timespec="minutes"),
                              error="Flows receipt missing or invalid", repair=WORKFLOW["flows"]))
     try:
-        tabs.append(history_tab(token, expected, now, meta))
+        tabs.append(history_tab(token, expected, now, meta, witness=history_run))
     except Exception as e:  # noqa: BLE001  keep checking other jobs even during a GitHub API outage
         tabs.append(dict(tab=TAB["history"], branch="history", status="fail", as_of=None, expected=expected.isoformat(),
                          stale=None, failed=None, rows=None, repair=None,
@@ -528,19 +535,25 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
     coverage.remember(tabs[-1], previous, now)
     repairs = repair(tabs, now, token, previous) if do_repair and token else (previous or {}).get("repairs", [])
     jobs = failing_runs(token) if token else []
+    try:
+        ny17 = close_consensus.check(now, expected, snapshots, history_run, previous, API, token, get)
+    except Exception:
+        ny17 = {"status": "unavailable"}  # No provider messages or signed URLs in public data.
     worst = "fail" if any(t["status"] == "fail" for t in tabs) or jobs else (
-        "warn" if any(t["status"] == "warn" for t in tabs) else "ok")
+        "warn" if ny17["status"] == "warn" or any(t["status"] == "warn" for t in tabs) else "ok")
     # Every warning gets the Singapore date it was first seen, so the morning email can name only what is new.
     # A fetch that fails one run and works the next must not read as new every morning, so an issue is
     # remembered for 3 days after it was last seen.
     today = day.isoformat()
     seen = {k: v for k, v in (previous or {}).get("seen", {}).items()
             if isinstance(v, dict) and v.get("last", "") >= (day - timedelta(days=3)).isoformat()}
-    for k in issue_ids(tabs):
+    alerts = [f"NY17: {row['id']} {row['status']}" for row in ny17.get("pairs", ())
+              if row["status"] in {"wide", "dates", "stale"}]
+    for k in issue_ids(tabs) + alerts:
         seen[k] = dict(first=seen.get(k, {}).get("first", today), last=today)
     return dict(schema=1, checked_utc=now.isoformat(timespec="seconds"),
                 checked_sgt=now.astimezone(SGT).strftime("%Y-%m-%d %H:%M"), expected_session=expected.isoformat(),
-                status=worst, tabs=tabs, failing_jobs=jobs, repairs=repairs, seen=seen,
+                status=worst, tabs=tabs, ny17=ny17, failing_jobs=jobs, repairs=repairs, seen=seen,
                 monitored=[name for branch, name in TAB.items() if branch != "flows" or flows_enabled()],
                 new_today=sorted(k for k, v in seen.items() if v["first"] == today and v["last"] == today))
 
