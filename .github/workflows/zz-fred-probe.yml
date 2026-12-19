@@ -1,0 +1,21 @@
+name: zz fred probe
+on:
+  push:
+    branches: [claude/fred-probe-1219]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          probe(){ printf "%s %s\n" "$(curl -s -o /tmp/b -w '%{http_code}' --max-time 40 "${@:2}")" "$1"; head -c 120 /tmp/b | tr '\n' ' '; echo; }
+          for i in 1 2 3; do probe fredgraph "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA&cosd=2026-10-01"; done
+          probe fredgraph-accept -H "Accept: text/csv" "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA&cosd=2026-10-01"
+          probe alfredgraph "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=ICSA&cosd=2026-10-01"
+          probe fred-data-txt "https://fred.stlouisfed.org/data/ICSA.txt"
+          probe fred-series "https://fred.stlouisfed.org/series/ICSA"
+          probe fed-ddp "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=5&from=&to=&filetype=csv&label=include&layout=seriescolumn"
+          probe treasury "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+          probe dol "https://oui.doleta.gov/unemploy/csv/ar539.csv"
+          probe nyfed-wei "https://www.newyorkfed.org/medialibrary/research/interactives/wei/downloads/weekly-economic-index_data.xlsx"
+          probe bls "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0"
+          python3 -c "import requests;print('py-requests',[requests.get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-12-01',timeout=40).status_code for _ in range(3)])"
