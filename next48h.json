@@ -1,0 +1,86 @@
+{
+ "built_sgt": "2026-12-20T04:32+08:00",
+ "calendar_as_of": "2026-12-20",
+ "events": [
+  {
+   "date": "2026-12-21",
+   "time_sgt": "16:00",
+   "country": "Switzerland",
+   "kind": "data",
+   "event": "Economic data, December 2026",
+   "period": "",
+   "source": "https://data.snb.ch/json/announcement/getTopicAnnouncements?lang=en&topicId=uvo&pageViewTime=20261203_033613&pastAnnouncements=false",
+   "status": "DUE"
+  },
+  {
+   "date": "2026-12-21",
+   "time_sgt": null,
+   "country": "Italy",
+   "kind": "data",
+   "event": "Nonperforming Loans Net Of Provisions To Capital",
+   "period": "Q3/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FITA%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=ITA&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-21",
+   "time_sgt": null,
+   "country": "South Korea",
+   "kind": "data",
+   "event": "Merchandise trade",
+   "period": "Nov/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds%2Fcountry%2FKOR%2Fadvance-release-calendar-base&countryType=SDDS&CountryCode=KOR&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-22",
+   "time_sgt": null,
+   "country": "Euro area",
+   "kind": "data",
+   "event": "Consolidated weekly financial statement",
+   "period": "2026-12-18",
+   "source": "https://www.ecb.europa.eu/press/annual-reports-financial-statements/wfs/html/index.en.html",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-22",
+   "time_sgt": null,
+   "country": "Mexico",
+   "kind": "data",
+   "event": "External debt",
+   "period": "Q3/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds%2Fcountry%2FMEX%2Fadvance-release-calendar-base&countryType=SDDS&CountryCode=MEX&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-22",
+   "time_sgt": null,
+   "country": "South Korea",
+   "kind": "data",
+   "event": "Price index: producer prices",
+   "period": "Nov/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds%2Fcountry%2FKOR%2Fadvance-release-calendar-base&countryType=SDDS&CountryCode=KOR&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-22",
+   "time_sgt": null,
+   "country": "United Kingdom",
+   "kind": "data",
+   "event": "External Debt",
+   "period": "Q3/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FGBR%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=GBR&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-22",
+   "time_sgt": null,
+   "country": "United Kingdom",
+   "kind": "data",
+   "event": "Balance Of Payments",
+   "period": "Q3/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FGBR%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=GBR&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  }
+ ]
+}

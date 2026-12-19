@@ -1,0 +1,20 @@
+MACRO DESK EVENT TRACKER — next 48 hours (Singapore time, SGT = UTC+8)
+Built Sun 20 Dec 2026 04:32 SGT. Window 19 Dec 16:32 to 22 Dec 04:32 SGT. Calendar as of 2026-12-20.
+Dates with a time are Singapore dates; "time?" lines sit on the issuer's local date.
+8 events. CB = central bank decision (tier 1, always report). Prior and consensus are not held here:
+take both from the publisher release and consensus sources at release time.
+Status: DUE = not out yet; CHECK OUTCOME = scheduled time has passed, report actual vs consensus and prior;
+TIME NOT HELD, CHECK IF OUT = due that day (issuer local date) at a time this calendar does not hold: look up the time, report it if already out, else track it.
+
+=== Mon 21 Dec 2026 ===
+16:00 SGT  DATA  Switzerland: Economic data, December 2026  | DUE
+time? SGT  DATA  Italy: Nonperforming Loans Net Of Provisions To Capital [Q3/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  South Korea: Merchandise trade [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+=== Tue 22 Dec 2026 ===
+time? SGT  DATA  Euro area: Consolidated weekly financial statement [2026-12-18]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Mexico: External debt [Q3/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  South Korea: Price index: producer prices [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  United Kingdom: External Debt [Q3/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  United Kingdom: Balance Of Payments [Q3/26]  | TIME NOT HELD, CHECK IF OUT
+
+Source: Macro Desk calendar (publisher release calendars and central bank schedules).
