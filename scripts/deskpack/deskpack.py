@@ -147,7 +147,8 @@ def rmb_line(doc, now):
             raise ValueError
         label = f"USDCNH − USDCNY {end} NY17"
         if now >= due:
-            return f"{label} · STALE by {(now.astimezone(ny).date()-due.date()).days+1} NY calendar day(s), withheld"
+            days = (now.astimezone(dt.timezone.utc)-expiry).days + 1
+            return f"{label} · STALE by {days} calendar day{'s' if days != 1 else ''}, withheld"
         if (type(r["n"]) is not int or not 60 <= r["n"] <= 252 or not day(r["first"]) < day(r["last"]) < end
                 or not number(r["basis"], 120000) or not number(r["pct"], 100) or r["pct"] < 0):
             raise ValueError

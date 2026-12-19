@@ -157,3 +157,21 @@ test('Comparison fits a phone and supports dark mode on both tabs', async t=>{
     await p.close();
   }
 });
+
+test('A mainland holiday cannot age the last matched mark before the next CFETS session', async t=>{
+  const {el,w}=page(t,documents());
+  const {drivers}=documents();
+  const end='2027-02-04', reopens='2027-02-15T22:00:00+00:00';
+  drivers.input_dates={USDCNH:end,USDCNY:end};
+  drivers.built_at=end+'T22:40:00+00:00';
+  Object.assign(drivers.rmb,{as_of:end,next_close:reopens,last:'2027-02-03'});
+  let now=Date.parse(reopens)-1;
+  w.Date.now=()=>now;
+  w.MacroDeskLagLabel=()=>'stale by 7 trading days';
+  await w.MacroDeskRMB.mount(el,{drivers});
+  const tag=el.querySelector('[data-rmb-age]');
+  assert.equal(tag.textContent,'');
+  now++;
+  w.document.dispatchEvent(new w.Event('visibilitychange'));
+  assert.match(tag.textContent,/stale by 1/);
+});

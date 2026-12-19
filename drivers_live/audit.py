@@ -28,7 +28,7 @@ def audit_rmb(doc):
 
     def session(stamp):
         d = date.fromisoformat(stamp)
-        require(d.isoformat() == stamp and d >= FX_NATIVE_FROM and rmb.is_session(rmb.CALENDAR, d),
+        require(d.isoformat() == stamp and d >= FX_NATIVE_FROM and rmb.joint_day(d),
                 "invalid RMB session")
         return d
 

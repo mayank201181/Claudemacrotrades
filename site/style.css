@@ -87,6 +87,7 @@ details > summary::before { content: '▸ '; } details[open] > summary::before {
 .rich tr:has(> td:only-child) { display: block; } .rich tr:has(> td:only-child) > td { display: block; }
 .rmb-panel { margin: .65rem 0 1rem; padding: .55rem .8rem; border-left: 3px solid var(--accent); background: var(--panel-2); font-size: .9rem; }
 .rmb-panel summary { margin: 0; font-variant-numeric: tabular-nums; }
+.rmb-body { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap: 0 1.4rem; align-items: center; }
 .rmb-panel table { margin: .5rem 0; width: 100%; max-width: 40rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .rmb-panel th, .rmb-panel td { padding: .3rem .15rem; border-top: 1px solid var(--line); text-align: right; }
 .rmb-panel th:first-child { text-align: left; }

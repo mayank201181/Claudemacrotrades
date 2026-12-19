@@ -3,16 +3,39 @@ from datetime import UTC, date, datetime, time, timedelta
 import json
 from zoneinfo import ZoneInfo
 
-from scripts.freshness import is_session, prior_close
+from scripts.freshness import is_session
 
 NY = ZoneInfo("America/New_York")
 CN = ZoneInfo("Asia/Shanghai")
 COUNTRIES = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/countries-data/countries.json"
 CFETS = "https://www.chinamoney.org.cn/r/cms/www/chinamoney/data/fx/ccpr-chrt-usd.xml"
 PAIR = ("USDCNH", "USDCNY")
-CALENDAR = "FX+CNY"
 DAY = timedelta(days=1)
 MIN_PRIOR, MAX_PRIOR = 60, 252
+
+# China.IB in QuantLib 1.44 and XSHG in holidays 0.110 lack 2027 closures.
+# CFETS weekday closures, matching the official calendar used for Seasonality.
+# https://www.chinamoney.com.cn/chinese/rdgz/20261218/3468757.html
+# https://www.gov.cn/zhengce/content/202611/content_7085101.htm
+CFETS_2027 = frozenset("0101 0205 0208 0209 0210 0211 0212 0405 0503 0504 0505 0609 0915 "
+                     "1001 1004 1005 1006 1007".split())
+
+
+def parity_day(day):
+    # Adjusted interbank working weekends are not weekday FX fixing dates.
+    return day.weekday() < 5 and (day.strftime("%m%d") not in CFETS_2027 if day.year == 2027
+                                  else is_session("CNY", day))
+
+
+def joint_day(day):
+    return is_session("FX", day) and parity_day(day)
+
+
+def previous_parity(day):
+    prior = day - DAY
+    while not parity_day(prior):
+        prior -= DAY
+    return prior
 
 
 def price(value):
@@ -33,7 +56,7 @@ def close(day):
 
 def expiry(day):
     nxt = day + DAY
-    while not is_session(CALENDAR, nxt):
+    while not joint_day(nxt):
         nxt += DAY
     return close(nxt).isoformat()
 
@@ -49,19 +72,19 @@ def fixing(doc, day, now):
             or not price(row["v"]) or round(row["v"], 4) != row["v"]
             or not datetime.combine(latest, time(9, 15), CN) <= issued <= now
             or not latest <= date.fromisoformat(doc["as_of"]) <= now.astimezone(CN).date()
-            or not is_session("CNY", latest)):
+            or not parity_day(latest)):
         return None
     # Never subtract the next day's fix from an earlier NY mark. Both changes
     # come from the very edition that supplied the latest parity, including revisions.
     current = latest == day
-    if not current and not (latest > day and prior_close(latest, "CNY", "daily") == day):
+    if not current and not (latest > day and previous_parity(latest) == day):
         return None
     change = row["fix_changes"]["latest" if current else "previous"]
     offset = 0 if current else change["to_latest"]
     base = date.fromisoformat(change["base"])
     delta = change["pips"]
     if (change["d"] != day.isoformat() or (day-base).days not in (7, 28)
-            or not is_session(CALENDAR, base) or type(offset) is not int or type(delta) is not int):
+            or not joint_day(base) or type(offset) is not int or type(delta) is not int):
         return None
     at = (round(row["v"] * 10000) - offset) / 10000
     before = at - delta / 10000
@@ -93,7 +116,7 @@ def compare(levels, native_from, now, fetch):
         return None
     h, y = (levels[key].to_dict() for key in PAIR)
     pairs = {d: (h[d], y[d]) for d in sorted(h.keys() & y.keys())
-             if native_from <= d and close(d) <= now and is_session(CALENDAR, d) and price(h[d]) and price(y[d])}
+             if native_from <= d and close(d) <= now and joint_day(d) and price(h[d]) and price(y[d])}
     if not pairs:
         return None
     days = list(pairs)

@@ -9,12 +9,13 @@ import pytest
 
 from countries import comparisons
 from drivers_live import audit, build, rmb
+from scripts.freshness import prior_close
 
 SEED = 20261219
 TODAY = datetime.strptime(str(SEED), "%Y%m%d").date()
-END = rmb.prior_close(TODAY, rmb.CALENDAR, "daily")
+END = prior_close(TODAY, "FX+CNY", "daily")
 NOW = rmb.close(END) + timedelta(minutes=40)
-DATES = [d for d in pd.date_range(build.FX_NATIVE_FROM, END).date if rmb.is_session(rmb.CALENDAR, d)]
+DATES = [d for d in pd.date_range(build.FX_NATIVE_FROM, END).date if rmb.joint_day(d)]
 NEXT = date.fromisoformat(rmb.expiry(END)[:10])
 
 
@@ -103,7 +104,7 @@ def test_pair_rank_excludes_proxy_weekends_next_mark_and_self():
 
 
 def test_sign_scale_zero_and_own_history_window():
-    idx = [d for d in pd.date_range(END-timedelta(days=520), END).date if rmb.is_session(rmb.CALENDAR, d)]
+    idx = [d for d in pd.date_range(END-timedelta(days=520), END).date if rmb.joint_day(d)]
     levels = {k: pd.Series(5., index=idx) for k in rmb.PAIR}
     for n, pct in [(0, 50), (1, 100), (-1, 0)]:
         levels["USDCNH"].loc[END] = 5 + n/10000
@@ -180,3 +181,21 @@ def test_drivers_publication(monkeypatch, tmp_path):
         path.write_text(json.dumps(bad))
         with pytest.raises(ValueError):
             audit.audit(path)
+
+
+@pytest.mark.parametrize(("last", "resume"), [
+    ("2026-12-31", "2027-01-04"), ("2027-02-04", "2027-02-15"),
+    ("2027-04-30", "2027-05-06"), ("2027-09-30", "2027-10-08")])
+def test_cfets_closed_dates_and_adjusted_weekends_are_never_paired(last, resume):
+    last, resume = map(date.fromisoformat, (last, resume))
+    assert len(rmb.CFETS_2027) == 18
+    assert rmb.previous_parity(resume) == last
+    assert rmb.expiry(last) == rmb.close(resume).isoformat()
+    days = pd.date_range(DATES[0], resume).date
+    levels = {k: pd.Series(5., index=days) for k in rmb.PAIR}
+    for d in pd.date_range(last+timedelta(days=1), resume-timedelta(days=1)).date:
+        levels["USDCNH"].loc[d] += 1
+    before = compare(levels, now=rmb.close(resume)-timedelta(seconds=1))
+    assert before["as_of"] == str(last) and before["basis"] == 0 and before["pct"] == 50
+    after = compare(levels, now=rmb.close(resume))
+    assert after["as_of"] == str(resume) and after["last"] == str(last) and after["pct"] == 50
