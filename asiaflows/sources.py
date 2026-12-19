@@ -260,6 +260,15 @@ def _fpi_day(categories, total):
             or any(k.startswith("Debt-") and k not in DEBT for k in categories)
             or any(v is None for v in debt.values())):
         debt = {}
+    # Current reports separate funds and all three debt routes. A missing
+    # category is not a reported zero. Check the whole table to within
+    # half a last decimal per printed subtotal (including the grand total).
+    if "Mutual Funds" in categories or "AIFs" in categories:
+        subs = [leg.get("subtotal") for leg in categories.values()]
+        tolerance = (len(subs) + 1) * 0.005 + 1e-8
+        if (set(debt) != DEBT - {"Debt"} or None in subs
+                or any(abs(sum(column) - t) > tolerance for column, t in zip(zip(*subs), total))):
+            debt = {}
     row = dict(equity=equity[3] if equity else None, equity_inr=equity[2] if equity else None,
                debt=round(sum(v[3] for v in debt.values()), 2) if debt else None,
                debt_inr=round(sum(v[2] for v in debt.values()), 2) if debt else None,

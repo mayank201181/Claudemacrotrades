@@ -23,7 +23,7 @@ import urllib.request
 
 import holidays
 
-from . import sources as S
+from . import context as C, sources as S
 
 SGT = dt.timezone(dt.timedelta(hours=8))
 PREV_URL = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/asiaflows-data/asiaflows_state.json"
@@ -79,8 +79,8 @@ SERIES = [
     dict(id="in_fpi_equity", name="FPI into Indian equity", country="India", ccy="INR", src="nsdl", key="equity",
          freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (USD as NSDL converts)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
-         why="Foreign portfolio flow into Indian stocks incl. primary market (IPOs, blocks). NSDL dates are the "
-             "reporting day, one trading day after the trade."),
+         why="NSDL reports custodian-confirmed trades through the prior trading day. Primary market and others "
+             "include off-exchange activity. The date is the reporting day."),
     dict(id="in_fpi_debt", name="FPI into Indian debt", country="India", ccy="INR", src="nsdl", key="debt",
          freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (General, VRR, FAR)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
@@ -342,6 +342,9 @@ def ph_fill(raw, done, today):
 
 def fetch_all(prev, today):
     raw = {k: dict(v) for k, v in (prev.get("raw") or {}).items()}
+    # Only the new NSDL pull may supply route splits.
+    raw["nsdl"] = {d: {k: v for k, v in row.items() if k not in ("_equity", "_debt")}
+                   for d, row in raw.get("nsdl", {}).items()}
     for d in prev.get("twse_proof", {}):
         if d in raw.get("twse", {}):
             raw["twse"][d] = dict(raw["twse"][d], _scope=True)
@@ -689,10 +692,16 @@ def cash_days(src, rows, cash):
     return sorted(days | {d for d in prints if str(start) <= d <= str(end)})
 
 
-def build(prev, today=None):
+def build(prev, today=None, *, load_context=None):
     now = now_sgt().astimezone(dt.timezone.utc)
+    if today is None and load_context is None:
+        load_context = C.download  # dated replays must inject their own publisher snapshots
     today = today or now.astimezone(SGT).date()
     raw, closed, months, fx, errors, backlog = fetch_all(prev, today)
+    cutoff = min(now, dt.datetime.combine(today, dt.time.max, SGT))
+    context = {}
+    if any(s["id"] in C.PANELS for s in SERIES):
+        context = C.collect(cutoff, raw.get("nsdl", {}), errors, CASH_CLOSURES["twse"], load_context)
     proofs = dict(prev.get("twse_proof", {}))
     cash, checked = collect_cash(raw, today, proofs)
     if "twse" in closed:
@@ -700,6 +709,8 @@ def build(prev, today=None):
     panels, derived = [], {}
     for spec in SERIES:
         meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "source", "url", "why")}
+        if spec["id"] in context:
+            meta["context"] = context[spec["id"]]
         failed_fx = errors.get(f"fx_{spec['ccy']}")
         needs_fx = spec["src"] != "nsdl"
         err = "; ".join(e for e in (errors.get(spec["src"]), failed_fx) if e) or None
