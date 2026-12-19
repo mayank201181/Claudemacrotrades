@@ -54,7 +54,12 @@
   // Direction is on the *quoted proxy* in the Trades ledger. Do not invert it again.
   // 1R is the original linear entry-to-stop distance. Keep convexity premium R separate.
   function forTrade(t, q) {
-    if (!t || !q || q.reason || !finite(q.drift_bp) || !finite(q.prior_drift_bp) ||
+    if (!t || !q || q.reason || !validDay(q.as_of) || !validDay(q.comparison_date) ||
+        Date.parse(q.as_of) - Date.parse(q.comparison_date) !== 7 * DAY ||
+        !Array.isArray(q.rate_dates) || q.rate_dates.length !== 2 ||
+        q.rate_dates.some(d => !validDay(d) || d > q.as_of) ||
+        (q.valid_until != null && !(q.valid_until > Date.now())) ||
+        !finite(q.drift_bp) || !finite(q.prior_drift_bp) ||
         t.asset_class !== 'fx' || t.tclass === 'convexity' || ![1, -1].includes(t.direction) ||
         !positive(t.entry) || !positive(t.stop) || (t.entry - t.stop) * t.direction <= 0) return null;
     const proxy = String(t.proxy || '').trim().toUpperCase();
@@ -64,6 +69,7 @@
     const value = scale * q.drift_bp, delta = scale * (q.drift_bp - q.prior_drift_bp);
     if (!finite(value) || !finite(delta)) return null;
     return {pair, as_of: q.as_of, rate_dates: q.rate_dates, comparison_date: q.comparison_date,
+      source_utc: q.source_utc, valid_until: q.valid_until,
       carry_r_week: value || 0, carry_r_week_change_1w: delta || 0};
   }
 
@@ -82,7 +88,7 @@
   const percent = s => /^% p\.a\.(,|$)/.test(s || '');
   const clock = doc => {
     const ms = Date.parse(doc?.fetch_utc);
-    if (!finite(ms) || !/(Z|[+-]\d\d:\d\d)$/.test(doc.fetch_utc) ||
+    if (!finite(ms) || !validDay(doc.fetch_utc?.slice?.(0,10)) || !/(Z|[+-]\d\d:\d\d)$/.test(doc.fetch_utc) ||
         isoDay(ms + 8 * 3600000) !== doc.as_of || !Array.isArray(doc.rows)) return 'policy feed invalid';
     if (ms > Date.now()) return 'future policy feed';
     if (Date.now() - ms > 36 * 3600000) return 'stale policy feed';
@@ -140,6 +146,20 @@
     return out(current[1], before[1], current[0]);
   }
 
+  // The public calendar expresses timed decisions in Singapore. A decision
+  // crossing while this view is open invalidates a pre-release snapshot.
+  function expiry(docs, ccys, day) {
+    const built = Date.parse(docs.fetch_utc);
+    let expires = Math.min(built + 36 * 3600000, Date.parse(day) + 4 * DAY);
+    for (const e of Array.isArray(docs.cal) ? docs.cal : []) {
+      if (e?.k !== 'cb' || !ccys.some(code => area[code] === e.c) || !validDay(e.d)) continue;
+      const exact = /^([01]\d|2[0-3]):[0-5]\d$/.test(e.t);
+      const release = Date.parse(e.d + 'T' + (exact ? e.t : '00:00') + ':00+08:00');
+      if (built < release) expires = Math.min(expires, release);
+    }
+    return expires;
+  }
+
   async function open() {
     const docs = await read('countries.json').catch(() => null);
     const charts = new Map(), legs = new Map();
@@ -158,13 +178,16 @@
       const prior = isoDay(Date.parse(day) - 7 * DAY);
       const ccys = [pair.slice(0, 3), pair.slice(3)];
       if (ccys[0] === ccys[1]) return {reason:'invalid pair'};
+      const until = expiry(docs, ccys, day);
+      if (Date.now() >= until) return {reason:'refresh after policy decision'};
       const [base, terms] = await Promise.all(ccys.map(ccy => {
         const key = ccy + day;
         if (!legs.has(key)) legs.set(key, leg(ccy, day, prior, docs, chart));
         return legs.get(key);
       }));
       if (base.reason || terms.reason) return {reason:[base.reason, terms.reason].filter(Boolean).join(' · ')};
-      return {pair, as_of:day, comparison_date:prior, source_utc:docs.fetch_utc,
+      if (Date.now() >= until) return {reason:'refresh policy'};
+      return {pair, as_of:day, comparison_date:prior, source_utc:docs.fetch_utc, valid_until:until,
         rate_dates:[base.stamp, terms.stamp], drift_bp:100 * (terms.now - base.now),
         prior_drift_bp:100 * (terms.before - base.before)};
     };

@@ -190,3 +190,18 @@ test('an unavailable policy source does not cost a barrier or a zero-drift value
   assert.deepEqual(probs(),Array(4).fill('—'));
   for (const e of el.querySelectorAll('[data-tr-prob]')) assert.ok(Number(e.previousElementSibling.textContent)>0);
 });
+
+test('a cached pre-decision feed and its reusable R/week field expire at the scheduled Singapore minute',async t=>{
+  const doc=feed();
+  doc.cal=[{c:'Japan',d:day,t:'12:01',k:'cb'}];
+  const {fx,w}=setup(t,doc), quote=await fx.open();
+  const before=await quote('USDJPY',date(1));
+  const tfx={asset_class:'fx',proxy:'JPY=X',direction:1,tclass:'linear',entry:100,stop:99};
+  assert.ok(fx.forTrade(tfx,before));
+  assert.equal(fx.forTrade(tfx,{...before,rate_dates:[date(1),day]}),null);
+  assert.equal(fx.forTrade(tfx,{...before,comparison_date:date(3)}),null);
+  w.Date.now=()=>time+60000;
+  assert.equal(fx.forTrade(tfx,before),null);
+  assert.match((await quote('USDJPY',date(1))).reason,/decision/);
+  assert.equal((await quote('EURUSD',date(1))).drift_bp,500);
+});
