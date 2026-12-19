@@ -117,6 +117,40 @@ def rate_context(s, points, spec, last):
         return
 
 
+def parity_changes(s, points):
+    """Changes only, against the same CFETS release. The Asia run can be one fixing ahead of NY."""
+    url = 'https://www.chinamoney.org.cn/r/cms/www/chinamoney/data/fx/ccpr-chrt-usd.xml'
+    if (s.get('source_url') != url or s.get('unit') != 'CNY per USD' or not points
+            or tuple(points[-1]) != (s.get('observation_date'), s.get('value'))):
+        return
+    readings = dict(points)
+    if len(readings) != len(points):
+        return
+    def ticks(value):
+        if valid(value) and 3 < value < 15 and abs(value - round(value, 4)) < 1e-9:
+            return round(value * 10000)
+    latest = ticks(s['value'])
+    if latest is None:
+        return
+    moves = {}
+    for name, (stamp, value) in zip(('latest', 'previous'), reversed(points[-2:])):
+        here = ticks(value)
+        if here is None:
+            continue
+        # Keep the dates exact. On a mainland holiday try four weeks before this print.
+        for days in (7, 28):
+            base = (date.fromisoformat(stamp) - timedelta(days=days)).isoformat()
+            old = ticks(readings.get(base))
+            if old is not None:
+                move = dict(d=stamp, base=base, pips=here-old)
+                if name == 'previous':
+                    move['to_latest'] = latest-here
+                moves[name] = move
+                break
+    if moves:
+        s['fix_changes'] = moves
+
+
 def capture(series, histories, specs, previous):
     for key, spec in specs.items():
         c, i = key
@@ -126,6 +160,8 @@ def capture(series, histories, specs, previous):
             continue
         last = previous.get(code, {})
         rate_context(s, histories.get(key), spec, last)
+        if key == ('China', 'fx_fix'):
+            parity_changes(s, histories.get(key))
         if (i in PROFILE and s['unit'] == last.get('unit') == PROFILE[i] and valid(last.get('value'))
                 and s.get('module') == 'fd_fm_pdf' and last.get('module') == 'fd_fm_pdf'):
             # Preserve the prior edition through same-edition rereads and revisions.
@@ -166,6 +202,8 @@ def attach(rows, snap, meta):
         s = series[c + '/' + i]
         # A retained pre-upgrade row has a verifiable frequency but no accepted comparison.
         context = s.copy()
+        if (c, i) == ('China', 'fx_fix') and s.get('state') == 'ok' and s.get('fix_changes'):
+            row['fix_changes'] = s['fix_changes']
         if not context.get('rate_context') and context.get('indicator') and context.get('frequency'):
             rate_context(context, [], meta.get((c, i), {}), {})
         if context.get('rate_context'):
