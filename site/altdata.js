@@ -9,6 +9,7 @@
   let focus = ''; let studyOpen = false;
   let data = null; let dataAt = 0; let gen = 0; const open = new Set(['tsa', 'pw_exp_wld']);
 
+  const tradeValues = new Set(['kr_exp10', 'kr_imp10', 'kr_exp20', 'kr_imp20', 'tw_orders']);
   const fin = (v) => v != null && Number.isFinite(Number(v));
   const pc = (v, nd = 1) => (fin(v) ? `${v > 0 ? '+' : ''}${(v * 100).toFixed(nd)}%` : '—');
   const big = (v) => (fin(v) ? (Math.abs(v) >= 1e6 ? `${(v / 1e6).toFixed(2)}m` : Math.abs(v) >= 1e4 ? `${(v / 1e3).toFixed(0)}k` : Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 })) : '—');
@@ -77,7 +78,7 @@
       `<td class="small">${p.level ? `4w level pct ${pctl(p.level.latest.pct)} since ${p.level.latest.pct_start.slice(0, 4)}` : !fin(L.seasonal_rank) ? '4w rank unavailable' : `rank ${L.seasonal_rank}/${(L.seasonal_years || []).length} this week of year`}</td>`];
     const isIdx = fin(L.vs_base);
     const unit = isIdx ? 'pts' : p.id === 'wei' ? 'pp' : esc(p.unit || 'units');
-    return [isIdx ? vcell(L.yoy, b) : vcell(L.yoy_diff, b, (v) => (fin(v) ? `${v > 0 ? '+' : ''}${v.toFixed(2)} ${unit}` : '—')), pcell(L.pct),
+    return [isIdx || tradeValues.has(p.id) ? vcell(L.yoy, b) : vcell(L.yoy_diff, b, (v) => (fin(v) ? `${v > 0 ? '+' : ''}${v.toFixed(2)} ${unit}` : '—')), pcell(L.pct),
       vcell(L.chg, b, (v) => (fin(v) ? `${v > 0 ? '+' : ''}${v.toFixed(isIdx ? 1 : 2)} ${unit}` : '—')), '<td class="num">—</td>', '<td class="num">—</td>',
       `<td class="small">${isIdx ? `vs Feb 2020 ${pc(L.vs_base)}` : `${fin(L.value) ? L.value.toFixed(2) : '—'} now`}</td>`];
   }
@@ -94,10 +95,10 @@
         ${L.holiday ? ` Inside the ${esc(L.holiday)} window: each day is compared with the same day relative to last year's holiday.` : ''}
         7-day average ${big(L.avg7)}, 91-day ${big(L.avg91)}. 28d pct ${pctl(L.pct_yoy28_adj)}. YoY ranks since ${esc(L.pct_start)} (7d n=${L.pct_n}${fin(L.pct_n_28) ? ` · 28d n=${L.pct_n_28} · 91d n=${L.pct_n_91}` : ''}).</div>` + chart;
     } else if (p.kind === 'weekly') {
-      chart = `<div class="small" style="margin:4px 0">Week ending ${esc(L.date)} · ${big(L.value)} ${esc(p.unit)} (${pc(L.wk_yoy)} YoY). 4-week average ${big(L.avg4)}. YoY ranks since ${esc(L.pct_start)} (4w n=${L.pct_n}${fin(L.pct_n_13) ? ` · 13w n=${L.pct_n_13}` : ''}).</div>`
+      chart = `<div class="small" style="margin:4px 0">Week ending ${esc(L.date)} · ${big(L.value)} ${esc(p.unit)} (${pc(L.wk_yoy)} YoY${L.week_comp ? ` vs week ending ${esc(L.week_comp)}` : ''}). 4-week average ${big(L.avg4)}. YoY ranks since ${esc(L.pct_start)} (4w n=${L.pct_n}${fin(L.pct_n_13) ? ` · 13w n=${L.pct_n_13}` : ''}).</div>`
         + lines(p.hist, ['yoy4', 'yoy13'], ['4-week avg YoY', '13-week avg YoY'], { zero: true, pct: true });
     } else {
-      chart = `<div class="small" style="margin:4px 0">${esc(L.date)}: ${fin(L.value) ? L.value.toFixed(2) : '—'} ${esc(p.unit)}; a year earlier (${esc(L.yoy_date || '—')}) ${fin(L.value) && fin(L.yoy_diff) ? (L.value - L.yoy_diff).toFixed(2) : '—'}; percentile since ${esc(L.pct_start)} (pandemic left out, n=${L.pct_n}).</div>`
+      chart = `<div class="small" style="margin:4px 0">${esc(L.date)}: ${fin(L.value) ? L.value.toFixed(2) : '—'} ${esc(p.unit)}${tradeValues.has(p.id) ? ` · YoY ${pc(L.yoy)}` : ''} · a year earlier (${esc(L.yoy_date || '—')}) ${fin(L.value) && fin(L.yoy_diff) ? (L.value - L.yoy_diff).toFixed(2) : '—'} · percentile since ${esc(L.pct_start)} (pandemic left out, n=${L.pct_n}).</div>`
         + lines(p.hist, ['v'], [esc(p.unit)], {});
     }
     return `${chart}<p class="note">${esc(p.why)}${p.touches ? ` <b>Touches:</b> ${esc(p.touches)}.` : ''} <span class="muted">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p>`;
@@ -336,6 +337,9 @@
       const byId = Object.fromEntries(data.series.map((p) => [p.id, p]));
       const alerts = (data.alerts || []).filter((a) => { const s = byId[a.replace(/^! /, '').split(' | ')[0]]; return s && (!focus || economy(s) === focus) && fresh(s).ok; });
       const built = new Date(data.built_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' });
+      const weeklyRule = data.series.some(p => p.kind === 'weekly' && p.latest?.week_comp)
+        ? 'Weekly comparisons match ISO week and weekday (week 53 uses week 52 when needed).'
+        : 'This edition uses fixed 52-week lags for weekly comparisons.';
       function head(kind) {
         const labels = {
           daily: ['7d YoY', 'YoY pct', '28d YoY', '91d YoY', 'YoY pct'],
@@ -348,7 +352,7 @@
         <div class="toolbar"><label>Economy &nbsp;<select id="altCountry"><option value="">All economies</option>
           ${all.map((g) => `<option value="${esc(g)}" ${focus === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></label>
           <span class="muted small">${selected.length} of ${data.series.length} series</span></div>
-        <p class="note">Daily 7d and 28d YoY align by weekday and adjust for the series’ holiday calendar where applicable. The 91d comparison uses weekdays. Weekly series use 52 weeks or the nearest holiday-aligned week for China MoT. Percentiles rank YoY for daily and weekly series, and the level for indexes, customs and orders. Ranks exclude comparisons touching Mar 2020 to Mar 2022. Green indicates stronger activity and red weaker. Amber marks the highest and lowest deciles. Tap a row for charts and definitions.</p>
+        <p class="note">Daily 7d and 28d YoY align by weekday and adjust for the series’ holiday calendar where applicable. The 91d comparison uses weekdays. ${weeklyRule} China MoT holiday windows use the nearest holiday-aligned week. Percentiles rank YoY for daily and weekly series, and the level for indexes, customs and orders. Ranks exclude comparisons touching Mar 2020 to Mar 2022. Green indicates stronger activity and red weaker. Amber marks the highest and lowest deciles. Tap a row for charts and definitions.</p>
         ${heat(byId, focus, esc)}
         ${alerts.length ? `<div class="card" style="margin:8px 0;padding:8px 10px;border-left:3px solid var(--warn)"><b>Alerts today (${alerts.length})</b> <span class="muted small">Daily 28d YoY reaches the top or bottom 5% with 91d in the corresponding 20%, or changes sign in 14 days to at least 2% from zero. Weekly 4w YoY and the WEI level use the outer deciles. Descriptive only (R93).</span><ul class="small" style="margin:4px 0 0 16px;padding:0">${alerts.map((a) => { const f = a.replace(/^! /, '').split(' | '); return `<li><b>${esc(f[1] || '')}</b> (${esc((f[2] || '').replace('as of ', 'as of '))}): ${esc(f[3] || '')}${f[4] ? ` <span class="muted">${esc(f[4])}</span>` : ''}</li>`; }).join('')}</ul></div>` : ''}
         <div class="toolbar" style="margin-top:6px"><span class="muted small">${data.series.length} series · built ${esc(built)} SGT${data.errors && data.errors.length ? ` · <span class="pill missed">failed: ${esc(data.errors.join(', '))}</span>` : ''}</span> <button id="altRefresh" class="ghost small">Refresh</button></div>
