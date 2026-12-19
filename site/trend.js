@@ -780,6 +780,7 @@
     injectStyle();
     unsubscribe?.();
     const refreshAge = () => {
+      if (live() && !want && !document.hidden) ratesTick?.();
       const built = cache.latest?.at || 0;
       if (live() && !want) updateCot(el);
       if (live() && !want && !document.hidden && (Date.now()-built > 300000 ||
@@ -789,7 +790,12 @@
       }
     };
     document.addEventListener?.('visibilitychange',refreshAge);
-    let reportTimer;
+    let reportTimer, policy, policyAt, ratesTick, rateVersion = 0;
+    const lastDue = () => {
+      const due = new Date(Date.now() - 30 * 60000);
+      while (due.getUTCDay() < 2) due.setUTCDate(due.getUTCDate() - 1);
+      return due.toISOString().slice(0, 10);
+    };
     unsubscribe = () => {
       document.removeEventListener?.('visibilitychange',refreshAge);
       window.clearTimeout?.(reportTimer);
@@ -803,9 +809,10 @@
     function reportTick() {
       if (!live()) return;
       updateCot(el);
+      ratesTick?.();
       reportTimer = window.setTimeout(reportTick, 60000 - Date.now() % 60000);
     }
-    if (!want && window.MacroDeskCftc?.freshness && window.setTimeout) reportTick();
+    if (!want && (window.MacroDeskCftc?.freshness || window.MacroDeskFXCarry) && window.setTimeout) reportTick();
     // Memoize only for this render. Refresh must also fetch a new H4 release.
     let h4Request;
     const loadH4 = () => h4Request ||= fetch(H4_URL, {cache:'no-cache', credentials:'omit'})
@@ -848,9 +855,7 @@
       const asOf = CLASSES.map((c) => `${CLASS_NAME[c]} ${esc(run.as_of?.[c] || 'NA')}`).join(' · ');
       const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
       // The latest usable run survives a failed attempt. Flag missed 08:30 SGT Tue–Sat runs.
-      const due = new Date(Date.now() - 30 * 60000);
-      while (due.getUTCDay() < 2) due.setUTCDate(due.getUTCDate() - 1);
-      const expected = due.toISOString().slice(0, 10);
+      const expected = lastDue();
       const missed = !want && (!run.run_date || run.run_date < expected);
       const stale = states.filter((r) => r.status === 'STALE' || r.delay), susp = states.filter((r) => r.status === 'SUSPECT' || r.status === 'REJECTED');
 
@@ -876,20 +881,59 @@
           <td>${r ? statusPill(r.status, esc) : ''}</td></tr>`;
       }).join('');
 
+      const fx = window.MacroDeskFXCarry, fxRows = [];
       const cell = (b, dp) => {
         if (!b) return '<td class="num">—</td>';
         const adj = Number(b.vol_mult) !== 1;
         const t = `barrier ${fnum(b.barrier, dp)} (${b.side} ${fnum(b.k, 1)} sigma over 21 sessions); touch probability ${fnum(b.p_model, 3)} on rv60, ${fnum(b.p_adj, 3)} with vol_mult ${fnum(b.vol_mult, 2)}${b.lookup_hit === 'Y' ? '' : ' (no lookup line)'}`;
-        return `<td class="num" title="${esc(t)}">${esc(fnum(b.barrier, dp))}<div class="muted small">${esc(fnum(b.fair_per100, 1))}${adj ? ` <span class="tr-mark" title="vol_mult ${esc(fnum(b.vol_mult, 2))}">×${esc(fnum(b.vol_mult, 2))}</span>` : ''}</div></td>`;
+        return `<td class="num" title="${esc(t)}"><div>${esc(fnum(b.barrier, dp))}${adj ? ` <span class="tr-mark">×${esc(fnum(b.vol_mult, 2))}</span>` : ''}</div>
+          <div class="small"><span title="Zero log drift" class="muted">${esc(fnum(b.fair_per100, 1))}</span> → <b data-tr-prob>—</b><div class="muted" data-tr-delta></div></div></td>`;
       };
-      const rowsOf = (bars, dpOf, ref) => [...new Set(bars.map((b) => b.pair))].map((p) => {
+      const rowsOf = (bars, dpOf, ref, errors) => [...new Set(bars.map((b) => b.pair))].map((p) => {
         const bs = bars.filter((b) => b.pair === p), dp = dpOf[p] ?? 4, b0 = bs[0];
         const f = (side, k) => bs.find((b) => b.side === side && Number(b.k) === k);
-        return `<tr><td><b>${esc(p)}</b><div class="muted small">${esc(b0.last_date || '')}</div></td><td class="num">${esc(fnum(b0.spot, dp))}<div class="muted small">${sgn(ref[p]?.dist200_sig,2)}σ vs MA200</div></td><td class="num">${esc(fnum(b0.rv60, 1))}<div class="muted small">vs ${fnum(ref[p]?.rv20,1)} 20d</div></td>
+        const legs = [f('up', 1), f('up', 2), f('down', 1), f('down', 2)].filter(Boolean);
+        const idx = fxRows.push({p, b0, legs, state:ref[p], delay:errors?.['_lag_' + p],
+          fallback:/17:00 New York close failed|Yahoo daily bars used/i.test(errors?.[p])}) - 1;
+        return `<tr data-tr-row="${idx}"><td><b>${esc(p)}</b><div class="muted small">${esc(b0.last_date || '')}</div></td><td class="num">${esc(fnum(b0.spot, dp))}<div class="muted small">${sgn(ref[p]?.dist200_sig,2)}σ vs MA200</div></td><td class="num">${esc(fnum(b0.rv60, 1))}<div class="muted small">vs ${fnum(ref[p]?.rv20,1)} 20d</div></td>
+          <td class="num"><div data-tr-drift class="small muted">${want ? 'Archived' : 'Loading…'}</div></td>
           ${cell(f('up', 1), dp)}${cell(f('up', 2), dp)}${cell(f('down', 1), dp)}${cell(f('down', 2), dp)}</tr>`;
       }).join('');
-      const barHead = '<thead><tr><th>Pair</th><th class="num">Spot</th><th class="num" title="60-session realised vol, % a year">rv60</th><th class="num">UP 1σ</th><th class="num">UP 2σ</th><th class="num">DN 1σ</th><th class="num">DN 2σ</th></tr></thead>';
-      const barRows = rowsOf(barriers, Object.fromEntries(states.map((r) => [r.asset_id, r.px_dp])),byId);
+      const barHead = '<thead><tr><th>Pair</th><th class="num">Spot</th><th class="num" title="60-session realised vol, % a year">rv60</th><th class="num" title="Terms less base policy rate, bp per year">Fwd drift</th><th class="num">UP 1σ</th><th class="num">UP 2σ</th><th class="num">DN 1σ</th><th class="num">DN 2σ</th></tr></thead>';
+      const barRows = rowsOf(barriers, Object.fromEntries(states.map((r) => [r.asset_id, r.px_dp])), byId, run.fetch_errors);
+
+      // Leave the stored board usable while optional public rates arrive. A late
+      // response can update only its own connected nodes and generation.
+      const paintRates = async (row, version) => {
+        const {p, b0, legs, state, delay, fallback} = fxRows[row.dataset.trRow];
+        const d = b0.last_date;
+        let q;
+        if (!fx) q = {reason:'policy unavailable'};
+        else if (fallback) q = {reason:'NY close unavailable · daily fallback'};
+        else if (run.run_date < lastDue() || !isDay(run.run_date) || !(Date.parse(run.run_utc) <= Date.now()) ||
+            !isDay(d) || d >= run.run_date || state?.asset_class !== 'fx' || state.status !== 'OK' || delay ||
+            state.bar_final !== 'Y' || d !== state.last_date || state.level !== b0.spot || state.rv60 !== b0.rv60 ||
+            liveLag({asset:p, cls:'fx', last_date:d}) > 0)
+          q = {reason:'stale or unverified spot'};
+        else {
+          try { q = await (await (policy ||= fx.open()))(p, d); }
+          catch { q = {reason:'policy unavailable'}; }
+        }
+        if (!live() || version !== rateVersion || !row.isConnected) return;
+        const host = row.querySelector('[data-tr-drift]');
+        host.textContent = q.reason || `${sgn(q.drift_bp, 1)} bp`;
+        if (!q.reason) {
+          const [a,b] = q.rate_dates;
+          host.title = `${p.slice(0,3)} ${a} · ${p.slice(3)} ${b} · vs ${q.comparison_date} · Countries ${q.source_utc}`;
+          host.innerHTML += `<div>1w ${sgn(q.drift_bp-q.prior_drift_bp, 1)} bp</div><div>${a}${a===b ? '' : '<br>' + b}</div>`;
+        } else host.removeAttribute('title');
+        row.querySelectorAll('[data-tr-prob]').forEach((v,i) => {
+          const b = legs[i], cmp = b.spot === b0.spot && b.rv60 === b0.rv60 && fx?.compare(b, q);
+          v.textContent = cmp ? fnum(100 * cmp.p_carry, 1) : '—';
+          v.title = cmp ? 'With policy drift' : (q.reason || 'Barrier inputs do not reconcile');
+          v.nextElementSibling.textContent = cmp ? `1w ${sgn(cmp.change_1w_pp, 2)} pp` : '';
+        });
+      };
 
       // TM1.1 shadow (FX at the 17:00 New York close), shown beside TM1 until a switch is decided.
       const sh = d.shadow;
@@ -916,7 +960,7 @@
         <div class="tablewrap"><table class="grid"><thead><tr><th>Pair</th><th>${esc(run.params_version)} state</th><th class="num">${esc(run.params_version)} spot</th><th>${esc(sh.params_version)} state</th><th class="num">${esc(sh.params_version)} spot</th><th class="num" title="${esc(sh.params_version)} spot vs ${esc(run.params_version)} spot, basis points">Δ bp</th></tr></thead>
           <tbody>${cmpRows}</tbody></table></div>
         <div class="tablewrap" style="margin-top:10px"><table class="grid">${barHead}
-          <tbody>${rowsOf(sh.barriers || [], Object.fromEntries(sh.states.map((r) => [r.asset_id, r.px_dp])),sById) || '<tr><td colspan="7" class="muted">No usable FX pair in the shadow run.</td></tr>'}</tbody></table></div>
+          <tbody>${rowsOf(sh.barriers || [], Object.fromEntries(sh.states.map((r) => [r.asset_id, r.px_dp])), sById, sh.fetch_errors) || '<tr><td colspan="8" class="muted">No usable FX pair in the shadow run.</td></tr>'}</tbody></table></div>
         <p class="note">The ${esc(sh.params_version)} barrier board, from the 17:00 New York spot; same formulas as above.</p>
         ${shEvents ? `<details><summary>${esc(sh.params_version)} events (${(sh.events || []).length})</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">${shEvents}</ul></details>` : ''}
         ${shErrs.length ? `<details><summary>${esc(sh.params_version)} fetch notes (${shErrs.length})</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">${shErrs.map(([k, v]) => `<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></details>` : ''}`;
@@ -944,13 +988,25 @@
         <h2 class="sec" style="margin-top:16px">Events (${esc(String(events.length))})</h2>
         <div class="tablewrap"><table class="grid"><thead><tr><th>Asset</th><th>Event</th><th class="num">Prev → now</th><th>State</th><th class="num hide-sm">dist200</th><th class="num hide-sm" title="rv20 percentile of 3 years">rv20 pct</th><th>Status</th></tr></thead>
           <tbody>${evRows || '<tr><td colspan="7" class="muted">No events in this run.</td></tr>'}</tbody></table></div>
-        <h2 class="sec" style="margin-top:16px">FX barrier board <span style="text-transform:none;letter-spacing:0">(21 sessions, rv60, zero drift)</span></h2>
+        <h2 class="sec" style="margin-top:16px">FX barrier board <span style="text-transform:none;letter-spacing:0">(21 sessions, rv60)</span></h2>
         <div class="tablewrap"><table class="grid">${barHead}
-          <tbody>${barRows || '<tr><td colspan="7" class="muted">No usable FX pair in this run.</td></tr>'}</tbody></table></div>
-        <p class="note">Each cell: the one-touch barrier, and below it the fair value per 100 paid at touch: 100 × 2Φ(−k ÷ vol_mult). <span class="tr-mark">×1.15</span> marks a cell where the touch lookup scales the rv60 vol (vol_mult ≠ 1). Zero drift: the forward is ignored, so USDINR and USDIDR are not dealer-comparable without a forward adjustment.</p>
+          <tbody>${barRows || '<tr><td colspan="8" class="muted">No usable FX pair in this run.</td></tr>'}</tbody></table></div>
+        <p class="note"><b>Zero drift → with policy drift</b> · one-touch probability in % below each barrier. Both use the same rv60 multiplier and continuous monitoring. The 1w changes hold today's barrier and vol fixed.</p>
+        <details><summary>Drift, dates and missing rates</summary><p class="note">Annual log drift uses the Countries policy rate of the terms currency less the base rate in bp. Long-base carry has the opposite sign. Dates below drift follow pair order. The comparison uses the rates in force seven days before the spot date. USDINR and USDIDR retain their TM1 daily quote date. A failed 17:00 New York cut on other pairs disables the overlay. Inputs use the latest published history and can be revised. Archived runs keep only the stored probabilities.</p>
+        <p class="note">The zero-drift probability is 2Φ(−k ÷ vol_mult). The second uses the same log-distance and 21/252 horizon with forward drift added. Both are undiscounted. Policy rates omit offshore basis, NDF pricing, curve shape and meeting paths. A dash means missing or unverified inputs, including a pending policy decision or an unavailable short rate.</p></details>
         ${shadowHtml}
         <details style="margin-top:6px"><summary>Text report</summary><pre class="tr-report mono">${esc(run.report || '')}</pre></details></div>`;
       mount(byId);
+      if (!want && fxRows.length) {
+        ratesTick = (initial) => {
+          if (document.visibilityState === 'hidden' && !initial) return;
+          if (policy && Date.now() - policyAt > 15 * 60000) policy = null;
+          if (!policy) policyAt = Date.now();
+          const version = ++rateVersion;
+          for (const row of el.querySelectorAll('[data-tr-row]')) paintRates(row, version);
+        };
+        ratesTick(true);
+      }
       el.querySelectorAll('.dr-stored table').forEach(table=>{
         const heads = Array.from(table.querySelectorAll('thead th'),h=>h.textContent);
         table.querySelectorAll('tbody tr').forEach(tr=>Array.from(tr.cells).forEach((c,i)=>{
