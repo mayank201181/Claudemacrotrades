@@ -220,7 +220,7 @@ def http(url, timeout=40, tries=3):
             err = e
             if i + 1 < tries:
                 time.sleep(2 * 2 ** i)
-    raise RuntimeError(f"{url.split('/')[2]}: {err}")
+    raise RuntimeError(f"{url.split('/')[2]}: {err}") from err
 
 
 def _num(x):
@@ -405,14 +405,23 @@ def yahoo_fx_ny(sym, now_utc):
 
 def treasury(now_utc):
     """US Treasury daily par yield curve, the four years to date: {column: [(date, yield)]}."""
-    y = now_utc.astimezone(NY).year
+    # No new annual file is due before the first completed SIFMA session.
+    last = expected_session(_ust("UST10Y", "10 Yr"), now_utc)
     rows = {}
-    for yr in range(y - 3, y + 1):
-        txt = http("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates"
-                   f".csv/{yr}/all?type=daily_treasury_yield_curve&field_tdr_date_value={yr}&page&_format=csv").decode()
+    for yr in range(last.year - 3, last.year + 1):
+        try:
+            txt = http("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates"
+                       f".csv/{yr}/all?type=daily_treasury_yield_curve&field_tdr_date_value={yr}&page&_format=csv").decode()
+        except (RuntimeError, urllib.error.HTTPError) as exc:
+            # A late January file leaves December's dated close visibly stale.
+            # Keep access denials, missing history and other errors fatal.
+            if yr != last.year or last.month != 1 or getattr(exc.__cause__ or exc, "code", None) != 404:
+                raise
+            continue
         for r in csv.DictReader(io.StringIO(txt)):
             d = dt.datetime.strptime(r["Date"], "%m/%d/%Y").date()
-            rows[d] = r
+            if d <= last:
+                rows[d] = r
     out = {}
     for col in ("2 Yr", "5 Yr", "10 Yr", "30 Yr"):
         out[col] = [(d, float(rows[d][col]), None, None) for d in sorted(rows) if (rows[d].get(col) or "").strip()]
