@@ -103,9 +103,11 @@
     </div>`;
   }
 
+  const historyWindow = k => k === 'USDCNH' ? '≤2y' : '5y';
+
   function cell(r, esc, target) {
     if (!r) return '<span class="muted">—</span>';
-    return `<span class="dv-cell"><b>${esc(r.name)}</b> ${through(r.last_common, esc, target, r.key)} <span class="${tone(r.corr60)}">${s(r.corr60)}</span></span><span class="dv-cell">${usual(r.strength_pct5y)} <span class="muted">5y med ${s(r.corr60_med5y)}</span></span>`;
+    return `<span class="dv-cell"><b>${esc(r.name)}</b> ${through(r.last_common, esc, target, r.key)} <span class="${tone(r.corr60)}">${s(r.corr60)}</span></span><span class="dv-cell">${usual(r.strength_pct5y)} <span class="muted">${historyWindow(target)} med ${s(r.corr60_med5y)}</span></span>`;
   }
 
   const dayLabel = (d, esc) => `<time>${esc(d)}</time>`;
@@ -184,14 +186,14 @@
       const parts = m.parts.concat([{ name: 'Not explained (residual)', contrib: m.resid_1m, unit: '' }]);
       const big = Math.max(0.01, Math.abs(m.act_1m || 0), ...parts.map((p) => Math.abs(p.contrib || 0)));
       const bar = (x) => (ok(x) ? `<span class="dv-bar" style="width:${Math.max(2, Math.round((Math.abs(x) / big) * 110))}px;background:var(${x >= 0 ? '--pos' : '--neg'})"></span>` : '');
-      model = `<div class="dv-sec"><b class="small">What explained the last ${m.sessions} sessions</b> <span class="muted small">(60-session regression on ${esc(m.parts.map((p) => p.name).join(', '))}, ${through(m.to, esc, t.key, ...m.drivers)} · R² ${f(m.r2_60)}, ${ord(m.r2_pct5y)} of 5y, 5y median ${f(m.r2_med5y)}) ${spark(m.r2_spark, 70, 18)}</span>
+      model = `<div class="dv-sec"><b class="small">What explained the last ${m.sessions} sessions</b> <span class="muted small">(60-session regression on ${esc(m.parts.map((p) => p.name).join(', '))}, ${through(m.to, esc, t.key, ...m.drivers)} · R² ${f(m.r2_60)}, ${ord(m.r2_pct5y)} of ${historyWindow(t.key)}, median ${f(m.r2_med5y)}) ${spark(m.r2_spark, 70, 18)}</span>
         <div class="tablewrap"><table class="grid" style="margin-top:4px"><thead><tr><th>Piece</th><th class="num">Driver move</th><th class="num">Beta</th><th class="num">Contribution</th><th></th></tr></thead><tbody>
         <tr><td><b>Actual ${esc(t.name)} move</b></td><td></td><td></td><td class="num"><b>${mv(m.act_1m, t.unit)}</b></td><td>${bar(m.act_1m)}</td></tr>
         ${parts.map((p) => `<tr><td>${esc(p.name)}</td><td class="num">${p.unit !== '' ? mv(p.driver_move, p.unit) : ''}</td><td class="num">${p.unit !== '' && ok(p.beta) ? s(p.beta, 3) : ''}</td><td class="num">${mv(p.contrib, t.unit)}</td><td>${bar(p.contrib)}</td></tr>`).join('')}
         </tbody></table></div></div>`;
     }
     return `<tr class="dv-detail"><td colspan="6">
-      <div class="tablewrap"><table class="grid"><thead><tr><th>Driver</th><th class="num" title="correlation of daily changes, last 20 sessions">Corr 20d</th><th class="num" title="last 60 sessions">Corr 60d</th><th class="num" title="the 60d correlation a month ago">1m ago</th><th class="num" title="median 60d correlation over five years">5y median</th><th class="num" title="where today's strength (corr²) sits in its five-year history">Strength vs 5y</th><th class="num" title="60d beta: % (or bp) move of the market per unit move of the driver">Beta 60d</th><th class="num">Driver 1m</th><th title="60d correlation, weekly, last year">1y path</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="tablewrap"><table class="grid"><thead><tr><th>Driver</th><th class="num" title="correlation of daily changes, last 20 sessions">Corr 20d</th><th class="num" title="last 60 sessions">Corr 60d</th><th class="num" title="the 60d correlation a month ago">1m ago</th><th class="num" title="median 60d correlation over available history">${historyWindow(t.key)} median</th><th class="num" title="where today's strength (corr²) sits in available history">Strength vs ${historyWindow(t.key)}</th><th class="num" title="60d beta: % (or bp) move of the market per unit move of the driver">Beta 60d</th><th class="num">Driver 1m</th><th title="60d correlation, weekly, last year">1y path</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${model}${tokyoView(t, esc, report.built_at)}${freezeView(t, esc, report.built_at)}</td></tr>`;
   }
 
@@ -374,24 +376,25 @@
         <td class="num">${mv(t.moves['1m'], t.unit)}<div class="muted small">1w ${mv(t.moves['1w'], t.unit)}</div></td>
         <td>${cell(t.drivers[0], esc, t.key)}</td><td>${cell(t.drivers[1], esc, t.key)}</td>
         <td class="hide-sm">${cell(t.drivers[2], esc, t.key)}</td>
-        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">5y med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc, d) : ''}`;
+        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">${historyWindow(t.key)} med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc, d) : ''}`;
     }).join('');
     const fails = (d.failures || []).length ? `<p class="note" style="color:var(--warn)">Not loaded this run: ${esc(d.failures.join('; '))}. Rows that need it are left out.</p>` : '';
     el.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2><button id="dvRefresh" class="ghost small">Refresh</button></div>
       ${dollarBox(d, null, esc)}
+      <div data-rmb></div>
       <section id="dvFlows" aria-label="Foreign flows into US equity funds"></section>
       <section id="dvLaggards" aria-label="Laggards"></section>
       <h2 class="sec dv-sec">What's moving each market</h2>
-      <p class="note" style="margin:0 0 6px">Ranked by absolute correlation over 60 common changes. The sign follows the quoted pair. Strength compares squared correlation with its five-year history (80th percentile or above, 20th or below). Tap a row for the regression and contributions. Separate driver moves use each market’s own dates. Fits use common dates, so 21 changes can span different periods.</p>
+      <p class="note" style="margin:0 0 6px">Ranked by absolute correlation over 60 common changes. The sign follows the quoted pair. Strength compares squared correlation with up to five years of history (two for USDCNH, 80th percentile or above, 20th or below). Tap a row for the regression and contributions. Separate driver moves use each market’s own dates. Fits use common dates, so 21 changes can span different periods.</p>
       ${chips}
       <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th class="num">1m move</th><th>Driver 1 (corr 60d)</th><th>Driver 2</th><th class="hide-sm">Driver 3</th><th class="num" title="R² of the 60-session regression">Model R²</th></tr></thead>
       <tbody>${rows || '<tr><td colspan="6" class="muted">No rows.</td></tr>'}</tbody></table></div>
       ${fails}
       <details style="margin-top:10px"><summary class="small">How this is built</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">
         <li>The market correlations, betas and regressions of daily changes are descriptive. The flows study has its own tests. Nothing here moves a card.</li>
-        <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the same statistic over the last ${d.windows?.history_years ?? 5} years.</li>
+        <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the available history up to ${d.windows?.history_years ?? 5} years (two for USDCNH).</li>
         <li>From 1 June 2026 FX uses completed Yahoo hourly bars ending at 17:00 New York. Earlier history uses the next calendar day’s open as a proxy when available (no Monday open for Friday). Other daily inputs use completed venue sessions. Same-date fits can pair a Tokyo close with a later US move. They measure association across those different cuts.</li>
-        <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNY is Yahoo's onshore series (no daily CNH history there).</li>
+        <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNH uses only offshore Yahoo hourly closes. USDCNY uses the onshore CNY=X series. The paired panel uses exact calendar weeks and excludes all proxy bars.</li>
         <li>Each market is excluded from its own basket. G10 rates use G10 peers, Asia and EM rates use G10 and Asia, and FX uses the other available USD pairs. Divide each move by its own trailing two-year standard deviation before averaging. Fit β on non-overlapping weeks, bounded at 0 and 3. Multiply β by the basket mean and the market’s own horizon volatility to get the expected move. Divide the residual by its trailing standard deviation for z.</li>
         <li>Laggards use 5, 21 and 63 weekdays. Earlier marks can carry for one weekday in FX and two in rates. A carried latest mark cannot flag. Thin DTCC days pool up to three report days. The market table counts observed closes, so gaps can change the period. The weak historical catch-up results in docs/laggard_scan.md used the earlier unscaled basket.</li>
         <li>CFTC: net USD of leveraged funds and asset managers against seven G10 futures, USD bn at weekly spot.</li>
@@ -400,6 +403,7 @@
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
     mountReportClock(el, d.dollar, deps.active);
+    window.MacroDeskRMB?.mount(el.querySelector('[data-rmb]'), {drivers:d, expanded:grp === 'asia'});
     mountLaggards(el.querySelector('#dvLaggards'), lagCache, deps);
     window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
     el.querySelector('#dvRefresh').onclick = () => { cache = null; window.MacroDeskFlows?.reset(); render(el, deps); };

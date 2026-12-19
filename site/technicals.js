@@ -740,7 +740,16 @@
         historyNote: frame => [historyNote(asset, frame), frameDate(asset,frame) === asset.daily && asset.bar_note].filter(Boolean).join(' ')};
     }
     function body(html) {
-      host.querySelector('[data-content]').innerHTML = html;
+      const content = host.querySelector('[data-content]');
+      content.innerHTML = html;
+      const card = ['USDCNH','USDCNY'].includes(assetId);
+      if (!window.MacroDeskRMB || !(card || (!assetId && !currentStudy && ['All','FX Asia/EM'].includes(group)))) return;
+      const intro = content.querySelector('.ti-intro');
+      if (intro && (!card || content.querySelector('[data-card-title]'))) {
+        const panel = document.createElement('div');
+        intro.after(panel);
+        window.MacroDeskRMB.mount(panel,{technical:true, expanded:card || group === 'FX Asia/EM'});
+      }
     }
     function errorPanel(message, retry) {
       return `<div class="ti-error" role="status"><p>${safe(message)}</p><button type="button" data-retry="${retry}">Retry</button></div>`;
