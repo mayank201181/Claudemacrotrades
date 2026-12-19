@@ -41,7 +41,8 @@
       if (x.family !== target.family) continue;
       // The four older bp series are entry points to their publisher's
       // curve. Prefer a complete, consistently sourced CRV family.
-      if (inflation.has(x.meta.id) && same.some(y => y.family === x.family && y.meta.id.startsWith('CRV_'))) continue;
+      if (inflation.has(x.meta.id) && same.some(y => y.family === x.family && y.tenor === x.tenor &&
+          y.meta.id.startsWith('CRV_') && y.meta.rows)) continue;
       const rank = (x.meta.id === meta.id ? 4 : 0) + (x.meta.rows ? 2 : 0) + Number(x.meta.id.startsWith('CRV_'));
       if (!unique.has(x.tenor) || unique.get(x.tenor).rank < rank) unique.set(x.tenor, {...x, rank});
     }
@@ -75,13 +76,14 @@
       return {label, target, day, values:legs.map(leg => bp(leg,day))};
     });
   }
-  function derived(legs, name) {
+  function derived(legs, name, asOf) {
     const {weights,formula} = structures[name];
     const required = Object.keys(weights).map(t => legs.find(x => x.tenor === t));
     if (required.some(x => !x?.data)) return null;
     const [base] = required;
     const d = [], c = [];
     for (const day of base.data.d) {
+      if (asOf && day > asOf) break;
       const values = required.map(x => bp(x,day));
       if (values.some(v => v === null)) continue;
       const value = values.reduce((sum,v,j) => sum + v * weights[required[j].tenor], 0);
@@ -403,6 +405,15 @@
         if (api) chart = plot(api,$('[data-curve-plot]'),legs,columns,colors,readout);
       } catch { /* the table and exports still work without chart support */ }
       if (!chart) $('[data-curve-plot]').textContent = 'Chart unavailable. See the dated comparison below.';
+      for (const button of sheet.querySelectorAll('[data-shape]')) {
+        const item = derived(legs,button.dataset.shape,picker.value);
+        button.disabled = !item;
+        button.onclick = () => {
+          if (!item) return;
+          close();
+          showDerived(item);
+        };
+      }
       $('section').setAttribute('data-curve-ready','');
     }
     picker.onchange = () => draw(picker.value || meta.last);
@@ -411,17 +422,10 @@
       chart?.timeScale().fitContent();
     };
     for (const [key, definition] of Object.entries(structures)) {
-      const item = derived(legs,key);
       const button = document.createElement('button');
       button.dataset.shape = key;
       button.textContent = key + (key === '2s5s10s' ? ' fly' : '');
       button.title = definition.formula;
-      button.disabled = !item;
-      button.onclick = () => {
-        if (!item) return;
-        close();
-        showDerived(item);
-      };
       $('.curve-links').append(button);
     }
     $('[data-formulas]').textContent = Object.values(structures).map(x => x.formula).join(' · ') +

@@ -32,9 +32,9 @@ def _bp(cell):
 
 def _csv(raw):
     rows = csv.reader(StringIO(raw.decode("utf-8-sig")))
-    header = [v.strip().lower() for v in next(rows)]
-    if len(set(header)) != len(header):
-        raise ValueError("Duplicate rate column")
+    header = [v.strip().lower() for v in next(rows, [])]
+    if not header or len(set(header)) != len(header):
+        raise ValueError("Missing or duplicate rate column")
     return header, rows
 
 
@@ -45,7 +45,10 @@ def fred(raw, symbol, end):
         raise ValueError("Wrong FRED series")
     out = {}
     for day, cell in rows:
-        if date.fromisoformat(day) <= end and (bp := _bp(cell)) is not None:
+        parsed = date.fromisoformat(day)
+        if day != parsed.isoformat():
+            raise ValueError("Invalid FRED observation date")
+        if parsed <= end and (bp := _bp(cell)) is not None:
             if day in out:
                 raise ValueError("Duplicate FRED observation")
             out[day] = bp
@@ -81,7 +84,8 @@ def treasury(get, real, start, end):
             day = datetime.strptime(row[0], "%m/%d/%Y").date()
             if not start <= day <= end:
                 continue
-            if day in seen or (day.year != period if isinstance(period, int) else day.year > 2023):
+            valid_year = day.year == period if isinstance(period, int) else day.year <= 2023
+            if day in seen or not valid_year:
                 raise ValueError("Unexpected Treasury observation date")
             seen.add(day)
             for t, j in columns.items():

@@ -49,14 +49,14 @@ def _boe_archive(raw, kind):
                 header = next(r for r in rows if str(r[0]).strip() == "years:")
                 cols = [(j, round(t * 2) / 2) for j, t in enumerate(header) if type(t) in (float, int)
                         and 0 < t <= 40 and abs(t * 2 - round(t * 2)) < 1e-8]
-                if not cols:
-                    raise ValueError("No labelled BoE spot nodes")
+                if not cols or len({t for _, t in cols}) != len(cols):
+                    raise ValueError("Ambiguous or missing BoE spot maturities")
                 for row in rows:
                     if not isinstance(row[0], datetime):
                         continue
                     day = row[0].date().isoformat()
                     for j, t in cols:
-                        if j < len(row) and _number(row[j]):
+                        if j < len(row) and type(row[j]) is not bool and _number(row[j]):
                             panel[t][day] = float(row[j])
             finally:
                 book.close()
@@ -72,7 +72,7 @@ def _boe_files(ctx, kind):
         for label, path in (("archive", url), ("latest", official_yields.BOE_BOOK)):
             try:
                 part = _boe_archive(_get(ctx, path), kind)
-                if not part:
+                if not part and kind in ("REAL", "BE"):
                     raise ValueError("Missing BoE spot curve workbook")
             except Exception:
                 if kind not in ("REAL", "BE"):
@@ -208,7 +208,10 @@ def universe():
             else:
                 continue
             out.append(_record(cc, t, "GOV", primary, second, prefix))
-    for cc, ts in (("US", us_inflation.TENORS), ("UK", (3, 5, 7, 10, 20, 30, 40))):
+    # BoE extends nominal gilts to 40Y. Its published real and inflation
+    # spot grid runs to 25Y. Keep matching nominal nodes for the audit.
+    out.extend(_record("UK", t, "GOV", _publisher("UK", t, "GOV")) for t in (15, 25))
+    for cc, ts in (("US", us_inflation.TENORS), ("UK", (3, 5, 7, 10, 15, 20, 25))):
         for kind in ("REAL", "BE"):
             out.extend(_record(cc, t, kind, _publisher(cc, t, kind)) for t in ts)
     for cc, kind, ts in (("UK", "OIS", (1, 2, 3, 5, 7, 10, 20)), ("HU", "IRS", (2, 3, 5, 7, 10, 20))):

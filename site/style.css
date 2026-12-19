@@ -350,7 +350,7 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .ti .ti-jumps button { font-size:.85rem; text-decoration:underline; text-underline-offset:.2em; }
 .ti-block { margin:1.2rem 0; }
 .ti table.ti-us-rates { width:100%; min-width:0; max-width:45rem; table-layout:fixed; font-size:.9rem; }
-.ti .ti-us-rates :is(th,td) { padding:.35rem .2rem; text-align:right; font-variant-numeric:tabular-nums; white-space:normal; }
+.ti .ti-us-rates :is(th,td) { vertical-align:top; padding:.35rem .2rem; text-align:right; font-variant-numeric:tabular-nums; white-space:normal; }
 .ti .ti-us-rates th:first-child { text-align:left; width:44%; }
 .ti .ti-us-rates small { display:block; color:var(--muted); font-size:.72rem; font-weight:400; }
 .ti .ti-us-rates button { text-align:left; white-space:normal; padding-left:0; }

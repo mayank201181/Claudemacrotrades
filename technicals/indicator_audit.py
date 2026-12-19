@@ -141,7 +141,7 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
         require(type(meta) is dict and set(meta) - {"rate_move", "historyWarning", "retained", "bar_note", "underlying", "lineage_id", "input_change"} == {*META_KEYS, "weeklySession", *keys}
                 and meta.get("bar_note") == original.get("bar_note"),
                 "indicator asset metadata")
-        require(valid_moves(meta), "invalid rate comparison")
+        require(valid_moves(meta, idx["snapshot_utc"]), "invalid rate comparison")
         if not allow_legacy or "underlying" in meta:
             require(meta.get("underlying") == YAHOO.get(asset, asset), "unrecognized underlying")
         clocks[asset] = row_clock(idx["as_of"], asset, meta["daily"], original.get("expected"))

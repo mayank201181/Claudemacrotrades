@@ -32,7 +32,8 @@ _LOCK = Lock()
 
 def clock(now):
     local = sdr_feed.cutoff(now).tz_convert(NY)
-    return prior_close(local.date() + (DAY if local.hour >= 17 else 0 * DAY), "XSIF", "daily")
+    day = local.date() + DAY if local.hour >= 17 else local.date()
+    return prior_close(day, "XSIF", "daily")
 
 
 def _download(end):
@@ -55,6 +56,12 @@ def _download(end):
 
 
 @lru_cache(maxsize=4)
+def _acquire(directory, stamp):
+    # Include the vault in the key. Readers of a previous replay must not
+    # hide a subsequent acquisition under that same wall-clock cutoff.
+    return _download(clock(stamp))
+
+
 def _snapshot(directory, stamp, replay):
     """One point-in-time download per run. No I/O to the network during replay."""
     name = stamp.strftime("%Y%m%dT%H%M%S%f.json.gz")
@@ -62,7 +69,7 @@ def _snapshot(directory, stamp, replay):
     prior = sdr_feed._read_json(previous) if previous else {}
     if replay:
         return prior
-    fresh = _download(clock(stamp))
+    fresh = _acquire(directory, stamp).copy()
     for key, old in prior.items():
         if old and not fresh[key]:
             fresh[key] = old
@@ -86,7 +93,8 @@ def _swaps(root, now):
     out = {}
     for day, _, _, _, close, count in rows["records"]:
         if begin <= date.fromisoformat(day) <= end and type(count) is int and count >= 3:
-            if day in out or type(close) not in (float, int) or not math.isfinite(close):
+            if (day in out or type(close) not in (float, int) or not math.isfinite(close)
+                    or abs(close) > 3000 or not sdr_feed.sdr_calendars.is_business_day("USD", date.fromisoformat(day))):
                 raise ValueError("Invalid USD SOFR observation")
             out[day] = close
     return out
@@ -95,6 +103,8 @@ def _swaps(root, now):
 def get_closes(symbol, root, now, mode):
     from .chart_archive import private_dir
 
+    if mode not in ("replay", "refresh", "backfill"):
+        raise ValueError("Invalid US rates acquisition mode")
     stamp = sdr_feed.cutoff(now)
     directory = private_dir(Path(root) / "raw" / "us-real-rates" / "v1")
     with _LOCK:
@@ -157,20 +167,25 @@ def moves(symbol, source, daily):
     return move
 
 
-def valid_moves(meta):
+def valid_moves(meta, snapshot_utc=None):
     """Strict scalar allowlist. Never allow outright yields or a history array."""
     sym = meta["id"]
     if sym not in SYMBOLS or not meta.get("daily"):
         return "rate_move" not in meta
     move = meta.get("rate_move")
     day = date.fromisoformat(meta["daily"])
+    if snapshot_utc:
+        stamp = sdr_feed.cutoff(snapshot_utc)
+        if day > clock(stamp) or (sym == SPREAD and day + 2 * DAY > stamp.date()):
+            return False
     sources = (TAPE,) if sym == SPREAD else ("FRED", "US Treasury")
     if (type(move) is not dict or move.get("source") not in sources
             or move.get("as_of") != meta["daily"] or move.get("expires_utc") != expiry(day)):
         return False
 
     def valid(v):
-        return type(v) in (float, int) and math.isfinite(v) and abs(v) <= 6000 and round(v, 2) == v
+        return (type(v) in (float, int) and abs(v) <= 6000
+                and round(v, 2 if sym == SPREAD else 0) == v)
 
     keys = {"as_of", "source", "expires_utc"}
     observed = False

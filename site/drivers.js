@@ -38,6 +38,7 @@
       .dv-pos { color: var(--pos); } .dv-neg { color: var(--neg); }
       .dv-hi { color: var(--warn); font-weight: 600; } .dv-lo { color: var(--muted); font-style: italic; }
       .dv-box { border-left: 3px solid var(--accent); }
+      [data-dv-rates] time { white-space:nowrap; }
       .dv-tag { font-weight: 600; font-size: 15px; margin: 2px 0 8px; }
       .dv-lines { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
       .dv-lines li { margin: 3px 0; }
@@ -423,8 +424,8 @@
     if (cache && Date.now() - cache.at < 15 * 60 * 1000) return draw(el, cache.d, deps);
     el.innerHTML = '<div class="muted">Loading…</div>';
     const bust = '?t=' + Math.floor(Date.now() / 300000);
-    // The optional daily rates context has its own cut. Never hold the
-    // dollar regime hostage to a separate, slower Technicals download.
+    // Daily rates have their own cut. Render the
+    // existing dollar report while waiting for Technicals.
     const ratesP = window.MacroDeskRealRates && fetch(RATES_URL + bust, {credentials:'omit', cache:'no-cache'})
       .then(r => r.ok ? r.json() : null).catch(() => null);
     const lagP = fetch(LAG_URL + bust, { credentials: 'omit', cache: 'no-cache' })

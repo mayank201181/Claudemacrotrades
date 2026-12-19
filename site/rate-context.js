@@ -35,8 +35,9 @@
           !(tape ? m.source === 'DTCC + US Treasury' : ['FRED','US Treasury'].includes(m.source))) return null;
       const nextTape = stamp(m.next_tape_utc);
       if (tape && !(through + 3*DAY <= nextTape && nextTape <= through + 8*DAY && nextTape % DAY === 0)) return null;
+      const lag = window.MacroDeskLagLabel?.(a.daily,id);
       const stale = a.status === 'stale' || a.sessions_behind > 0 || Date.now() >= expiry ||
-        !!window.MacroDeskLagLabel?.(a.daily,id);
+        !!lag;
       for (const n of [5,21]) {
         const base = m['base_'+n], change = m['change_'+n+'_bp'];
         const span = (through - Date.parse(base)) / DAY;
@@ -45,7 +46,6 @@
       }
       const comparable = [5,21].some(n => number(m['change_'+n+'_bp']));
       if (tape && comparable && !number(m.spread_bp)) return null;
-      const lag = window.MacroDeskLagLabel?.(a.daily,id);
       const tapeAge = !tape ? '' : Date.now() < nextTape ? 'latest eligible DTCC day' : 'older than latest eligible DTCC day';
       return {...m, stale, comparable, tapeAge, lag};
     };
@@ -56,7 +56,8 @@
     }
     return rows;
   }
-  const dated = m => [m.as_of, m.source, m.stale && ((m.lag || '<b class="ti-lag">stale</b>') + ' vs NY cash'),
+  const dateTag = value => '<time>' + value + '</time>';
+  const dated = m => [dateTag(m.as_of), m.source, m.stale && ((m.lag || '<b class="ti-lag">stale</b>') + ' vs NY cash'),
     m.tapeAge].filter(Boolean).join(' · ');
   function drivers(doc) {
     const [real,be,swap] = read(doc);
@@ -65,14 +66,16 @@
       const k = 'change_'+n+'_bp', b = 'base_'+n;
       const label = n === 5 ? '1w' : '1m';
       if (number(real?.[k]) && number(be?.[k])) {
-        pair.push(label + ' ' + bp(real[k]+be[k]) + 'bp (' + bp(real[k]) + ' real, ' + bp(be[k]) +
-          ' breakeven) <span class="muted small">vs ' + real[b] + '</span>');
+        pair.push(label + ' ' + bp(real[k]+be[k]) + 'bp (' + bp(real[k]) + ' TIPS real, ' + bp(be[k]) +
+          ' breakeven) <span class="muted small">vs ' + dateTag(real[b]) + '</span>');
       }
-      if (number(swap?.[k])) tape.push(label + ' ' + bp(swap[k]) + 'bp vs ' + swap[b]);
+      if (number(swap?.[k])) tape.push(label + ' ' + bp(swap[k]) + 'bp <span class="muted small">vs ' + dateTag(swap[b]) + '</span>');
     }
-    return '<b>US 10Y</b> ' + (pair.length ? pair.join(' · ') + ' · ' + dated(real) : 'real / breakeven split unavailable') +
-      '<br><b>USD 5Y swap spread</b> ' + (tape.length ? bp(swap.spread_bp) + 'bp · ' + tape.join(' · ') +
-        ' · ' + dated(swap) + ' <span class="muted small">· SOFR OIS print median less par, different cuts</span>' : 'unavailable');
+    return '<b>US 10Y nominal</b> ' + (pair.length ? '<span class="muted small">· ' + dated(real) +
+      '</span><br>' + pair.join('<br>') : 'real / breakeven split unavailable') +
+      '<br><b>USD 5Y swap spread</b> ' + (tape.length ? bp(swap.spread_bp) + 'bp <span class="muted small">· ' +
+        dated(swap) + '</span><br>' + tape.join(' · ') +
+        '<br><span class="muted small">SOFR OIS print median less Treasury par, different cuts.</span>' : 'unavailable');
   }
   function technicals(doc, only) {
     if ((only && !ids.includes(only)) || !doc.assets.some(a => ids.includes(a.id))) return '';
