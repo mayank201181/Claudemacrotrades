@@ -2583,6 +2583,15 @@ a compliance view). Details in `docs/history.md`.
     are Gemini-shaped; persistent threads (Codex batch ~$16/day, top list ~$11/day) re-read big contexts each wake;
     19 Dec Podcast digest run stuck "requires action". Table in project files
     `usage_audit/who_does_what_19dec2026.md`. Nothing switched: his card answer 19 Dec 12:41 SGT was "Hold for now".
+113. **Gemini Carbon second-opinion audit of every tab (19 Dec 2026 SGT; owner's ask, thread "Audit dashboard tabs
+    with Gemini"; read-only).** 10 Gemini Carbon chats, one per tab group, code bundles from main a3eb415c with the
+    Codex C06/C05 findings listed as already known. Back: 147 errors, 99 gaps, 99 ideas. Claude checked ~35 top errors
+    against the code: ~29 hold, 3 false/overstated (Gemini's "critical" label unreliable). Time-critical: seasonality
+    Asian month-end alignment off from 1 Jan 2027 (holiday tables end 2026); Milton Berg Zweig EMA carries Feb-2020
+    across the breadth gap (false thrust possible now); CFTC flow z mixes 5-day and 2-day legs since twice-weekly COT;
+    24 Dec early-close diary; YTD carried trades 1-5 Jan; new-year URL rollovers. Verdict + per-group notes in project
+    files `gemini_audit/` (verdict.md, verify/G01-G10.md). Build list (fixes + top 10 ideas) waits on his card; Astra
+    builds, Claude verifies + Codex review + merges. India RBI items go to the India policy-line owner.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
