@@ -19,6 +19,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from statistics import stdev
 
 import numpy as np
 
@@ -186,33 +187,43 @@ def write(path: Path, obj):
 
 def summary(out, meta, upcoming):
     """Plain-text top list for the desk pack: 3Y and 5Y 100% hit, 5D from today, |median| >= 0.4 (x10 for bp)."""
-    lines = [f"SEASONALITY as of {meta['asof']} (entry at that close, per-year windows, own-history only)"]
+    lines = [f"SEASONALITY as of {meta['asof']} (entry at that close, per-year windows, own-history only). "
+             "Top 25 by score = |median| / sample SD of the five annual 5D moves. Zero SD ranks last. Ties by ID."]
+    h = meta.get("horizons", core.HORIZONS).index(5)
     hits = []
     eligible = 0
     for x in meta["series"]:
         r = upcoming.get(x["id"])
         if not r:
             continue
-        vals5 = [v for v in r[0][1][:5] if v is not None]
-        vals3 = [v for v in r[0][1][:3] if v is not None]
+        vals5 = [v for v in r[0][h][:5] if v is not None]
+        vals3 = [v for v in r[0][h][:3] if v is not None]
         st5, st3 = core.stats(vals5), core.stats(vals3)
         if not st5 or st5["n"] < 5 or not st3 or st3["n"] < 3:
             continue
         eligible += 1
         thr = core.threshold(x["unit"], 0.4) * x["scale"]
         if st5["hit"] == 5 and st3["sign"] == st5["sign"] and abs(st5["med"]) >= thr:
-            hits.append((abs(st5["med"]) / x["scale"], x, st5))
-    hits.sort(key=lambda t: -t[0])
-    for _, x, st in hits[:25]:
+            # Both terms use the same stored ticks. Keep the economic size
+            # filter separate from the cross-series ordering.
+            sd = stdev(vals5)
+            score = abs(st5["med"]) / sd if sd else 0
+            hits.append((score, x, st5, thr))
+    hits.sort(key=lambda t: (-t[0], t[1]["id"]))
+    for score, x, st, thr in hits[:25]:
         u = x["unit"]
+        unit = "%" if u == "%" else " " + u
+        rank = f"{score:.2f}x" if score else "n/a (zero SD)"
         flags = []
         if x['last'] < meta['asof']:
             flags.append('older close')
+        if x.get("stale"):
+            flags.append(f"stale by {x['stale']} session{'s' if x['stale'] != 1 else ''}")
         if x['status'] != 'ok':
             flags.append(x['status'] or 'unconfirmed')
         suffix = ', '.join([x['last'], *flags])
         lines.append(f"{x['id']} {'UP' if st['sign'] > 0 else 'DOWN'} 5D: 5/5 years, median {st['med'] / x['scale']:+.2f}"
-                     f"{'%' if u == '%' else ' ' + u} ({suffix})")
+                     f"{unit} ({suffix}) | threshold {thr / x['scale']:.2f}{unit} | score {rank}")
     lines.append(f"{len(hits)} of {eligible} eligible series pass both filters. "
                  f"Fair signs alone imply ~{eligible * 2 / 32:.0f} at 5/5 before the magnitude filter.")
     (out / "seasonality_summary.txt").write_text("\n".join(lines) + "\n")
