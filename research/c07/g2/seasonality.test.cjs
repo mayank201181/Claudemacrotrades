@@ -218,3 +218,14 @@ test('G2-14 · manual local pairs, mixed samples, future exits and mixed edition
   assert.match(compare({...deep,month_end:{unavailable:'Unknown calendar'}}), /Unknown calendar/);
   assert.match(api.monthEnd(deep,fx,meta,0,0,[10,10,10],3,String), /0\/3 years paired/);
 });
+
+test('C17 A1 · unsupported upcoming calendar visible without opening a drawer', async t => {
+  const files = book();
+  files['meta.json'].month_end_unsupported = [{calendar:'FX+INR', year:'2027'}];
+  const {main, click} = await fixture(t, files);
+  for (const view of ['briefing', 'upcoming']) {
+    click('[data-view=' + view + ']');
+    assert.match(main.querySelector('[role=status]').textContent,
+      /Month-end alignment unavailable · FX\+INR 2027 · unsupported calendar year/);
+  }
+});

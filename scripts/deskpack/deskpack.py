@@ -479,6 +479,11 @@ def seasonality(today):
     idx = entries.index(target.isoformat())
     if idx:
         state += " (STALE by one weekday, Upcoming calendar only)"
+    missing = sorted({x["calendar"] for x in meta.get("month_end_unsupported", [])
+                      if isinstance(x, dict) and x.get("year") == str(target.year)
+                      and isinstance(x.get("calendar"), str) and re.fullmatch(r"[A-Z0-9+]{2,32}", x["calendar"])})
+    if missing:
+        state += f" (month-end alignment unavailable {target.year} for {', '.join(missing)})"
     digest = meta.get("sha256", {}).get("upcoming.json")
     if not digest:
         return state + " (unverified edition, rows withheld)", []

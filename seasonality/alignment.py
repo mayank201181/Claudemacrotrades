@@ -11,7 +11,7 @@ from statistics import median
 
 from history.publication import policy
 from scripts.freshness import ISO, is_session
-from . import core
+from . import core, sessions_2027
 
 
 # QuantLib 1.44 ql/time/calendars, including years omitted inside a table.
@@ -30,6 +30,8 @@ _BOT = {int(year): frozenset(days.split()) for year, days in
 @lru_cache(maxsize=2048)
 def supported(market, year):
     import holidays
+    if year == 2027 and market in sessions_2027.CLOSED:
+        return True
     if market == 'THB' and year in _BOT:
         return True
     if market in TABLES:
@@ -55,12 +57,28 @@ def _month(calendar, year, month):
     if not all(supported(k, year) for k in parts):
         return ()
     def open_day(market, day):
+        if year == 2027 and market in sessions_2027.CLOSED:
+            return sessions_2027.is_open(market, day)
         # Bank of Thailand annual circulars and special Bangkok closings.
         if market == 'THB' and year in _BOT:
             return day.weekday() < 5 and day.strftime('%m%d') not in _BOT[year]
         return is_session(market, day)
     dates = (date(year, month, i) for i in range(1, monthrange(year, month)[1] + 1))
     return tuple(day for day in dates if all(open_day(k, day) for k in parts))
+
+
+def load_india_2027():
+    """Run once per live build. Failed or prior-year replies leave INR visibly unsupported."""
+    import requests
+    try:
+        response = requests.get(sessions_2027.NSE_URL, timeout=10, allow_redirects=False)
+        if response.status_code != 200:
+            raise ValueError("NSE calendar not returned in full")
+        sessions_2027.CLOSED["INR"] = sessions_2027.india_closures(response.json())
+    except (requests.RequestException, KeyError, ValueError, TypeError):
+        sessions_2027.CLOSED.pop("INR", None)
+    supported.cache_clear()
+    _month.cache_clear()
 
 
 def _offset(calendar, target):

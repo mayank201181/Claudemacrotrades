@@ -60,10 +60,14 @@ def verify(folder):
         years = {int(x) for x in re.findall(pattern,text)}
         assert years
         for y in range(2005,2029):
+            if y == 2027 and key in alignment.sessions_2027.CLOSED:
+                assert alignment.supported(key, y)
+                continue
             if key == 'THB' and y in BULLETINS:
                 continue
             assert alignment.supported(key,y) == (y in years), (file,y)
-    assert alignment.supported('CNH',2026) and not alignment.supported('CNH',2027)
+    assert alignment.supported('CNH',2026) and alignment.supported('CNH',2027)
+    assert not alignment.supported('CNH',2028)
 
 
 if __name__ == '__main__':

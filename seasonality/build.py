@@ -108,6 +108,7 @@ def build(index, rows, out: Path):
     out.mkdir(parents=True, exist_ok=True)
     (out / "deep").mkdir(exist_ok=True)
     series_meta, upcoming, bt, analog, calendars = [], {}, {}, {}, {}
+    unsupported = set()
     skipped = dict(short=0, error=0)
     short_ids = []
     for m, d, c in rows:
@@ -143,6 +144,10 @@ def build(index, rows, out: Path):
                                     stale=m.get("stale") or 0, years=full_years,
                                     year_rolls=alignment.year_rolls(s, entries),
                                     month_end_5d=alignment.digest5(deep["month_end"])))
+            control = deep["month_end"]
+            for row in control.get("entries", []):
+                if row and row.get("unsupported"):
+                    unsupported.add((control["calendar"], row["entry"][:4]))
             upcoming[sid], bt[sid], analog[sid] = windows, replay, matches
             calendars.setdefault(g, {})[sid] = dict(m={str(k): v for k, v in months.items()},
                                                    w={str(k): v for k, v in weeks.items()})
@@ -156,6 +161,7 @@ def build(index, rows, out: Path):
                 hits=core.HITS, meds=core.MEDS, bt_sessions=core.BT_SESSIONS, paths=core.PATHS,
                 analog_fwd=core.ANALOG_FWD, years=core.YEARS,
                 coverage=dict(index=len(index.get("series", [])), loaded=len(rows), built=len(series_meta), **skipped),
+                month_end_unsupported=[dict(calendar=k, year=y) for k, y in sorted(unsupported)],
                 short=sorted(short_ids),
                 groups=[dict(name=g, file=f"calendar_{slug(g)}.json",
                              count=sum(x["group"] == g for x in series_meta)) for g in groups],
@@ -224,6 +230,8 @@ def main():
     ap.add_argument("--demo", action="store_true")
     a = ap.parse_args()
     index, rows = demo_history() if a.demo else load_history()
+    if not a.demo and any(d.year == 2027 for d in core.weekdays_after(date.fromisoformat(index["asof"]), core.OFFSETS)):
+        alignment.load_india_2027()
     meta = build(index, rows, Path(a.out))
     print(json.dumps(dict(asof=meta["asof"], **meta["coverage"], seconds=meta["seconds"])))
 
