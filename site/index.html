@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="analogs.css">
 <link rel="stylesheet" href="flows.css">
+<link rel="stylesheet" href="close-health.css">
 </head>
 <body>
 <div id="login" class="login" hidden>
@@ -57,7 +58,9 @@
       <button data-tab="themes" class="active">Themes</button>
       <button data-tab="trades">Trades</button>
       <button data-tab="attention">Attention</button>
+      <button data-tab="next48">Next 48h</button>
       <button data-tab="deepdive">Deep dives</button>
+      <button data-tab="research">Research</button>
       <button data-tab="positioning">Positioning</button>
       <button data-tab="cftc">CFTC</button>
       <button data-tab="history" hidden>Historical data</button>
@@ -71,14 +74,8 @@
       <button data-tab="altdata">Alt data</button>
       <button data-tab="asiaflows">Asia flows</button>
       <button data-tab="seasonality">Seasonality</button>
-      <button data-tab="miltonberg">Milton Berg</button>
-      <button data-tab="youtube">YouTube</button>
-      <button data-tab="podcast">Podcast</button>
-      <button data-tab="grok">Grok</button>
-      <button data-tab="substack">Substack</button>
-      <button data-tab="questions">Questions</button>
-      <button data-tab="voices">Voices</button>
-      <button data-tab="review">Review</button>
+      <button data-group="sources">Sources</button>
+      <button data-tab="health">Health</button>
     </nav>
     <div class="seg" id="modelSeg">
       <button data-model="fable" class="active">Fable 5.2</button>
@@ -90,6 +87,16 @@
     <span id="freshness" class="muted small"></span>
     <button id="themeToggle" class="ghost icon" title="Toggle light/dark">◐</button>
     <button id="signout" class="ghost small">Sign out</button>
+    <nav class="tabs subtabs" id="sourceTabs" aria-label="Sources" hidden>
+      <button data-tab="youtube">YouTube</button>
+      <button data-tab="podcast">Podcast</button>
+      <button data-tab="grok">Grok</button>
+      <button data-tab="substack">Substack</button>
+      <button data-tab="voices">Voices</button>
+      <button data-tab="review">Review</button>
+      <button data-tab="questions">Questions</button>
+      <button data-tab="miltonberg">Milton Berg</button>
+    </nav>
   </header>
 
   <main>
@@ -115,6 +122,7 @@
     </section>
 
     <section id="view-scores" hidden>
+      <div id="scanBox" hidden></div>
       <div id="scoresBody"></div>
       <div id="visitorsBox"></div>
     </section>
@@ -133,6 +141,11 @@
         <div class="seg" id="tradeSeg">
           <button data-sub="entered" class="active">Entered</button>
           <button data-sub="tested">Not entered (tested)</button>
+          <button data-sub="leads" title="Study leads tested in the chosen edition, with the reason each was or was not carded">Study leads</button>
+          <button data-sub="armed" title="Setups waiting for a trigger level; not cards">Armed</button>
+          <button data-sub="washout" title="Stretched, crowded markets watched for a washout">Washout watch</button>
+          <button data-sub="book" title="Whole-book risk, changes, reviews and conflicts">Book check</button>
+          <button data-sub="odds" title="Open questions and their odds moves">Odds board</button>
         </div>
         <select id="tradeDate" aria-label="Book as of"></select>
         <span id="tradeMeta" class="muted small"></span>
@@ -145,12 +158,16 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="ytd.js"></script>
+<script src="trade-desk.js"></script><script src="themes-view.js"></script>
 <script src="lag.js"></script>
+<script src="rate-context.js"></script>
 <script src="attention-strip.js"></script>
 <script src="positioning.js"></script>
+<script src="fx-carry.js"></script>
 <script src="trend.js"></script>
 <script src="flows.js"></script>
 <script src="drivers.js"></script>
+<script src="rmb.js"></script>
 <script src="countries.js"></script>
 <script src="hybrid.js"></script>
 <script src="vol.js"></script>
@@ -163,6 +180,8 @@
 <script src="asiaflows.js"></script>
 <script src="seasonality.js"></script>
 <script src="miltonberg.js"></script>
+<script src="research.js"></script>
+<script src="close-health.js"></script>
 <script src="health.js"></script>
 <script src="chart-data.js"></script>
 <script src="technical-chart-studies.js"></script>

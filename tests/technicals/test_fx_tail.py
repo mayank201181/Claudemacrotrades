@@ -4,7 +4,7 @@ import json
 import pandas as pd
 import pytest
 
-from hybrid import ny_fx
+from hybrid import collect, ny_fx
 from technicals import data, fx_tail, publish
 
 
@@ -39,7 +39,10 @@ def raw(root, *, monday=False, native_friday=False, bad=None):
         (folder / "fixture.json.gz").write_bytes(gzip.compress(blob.encode()))
 
 
-def test_friday_persists_until_its_observed_native_replacement(tmp_path):
+def test_friday_persists_until_its_observed_native_replacement(tmp_path, monkeypatch):
+    # USDTRY left the desk universe on 19 Dec 2026 (collect.DROPPED); the supplement path is kept and
+    # tested with the pair restored, so bringing it back needs no code change.
+    monkeypatch.setattr(collect, "DROPPED", set())
     raw(tmp_path)
     # Even when a Hybrid vault is adjacent, its noon or derived rates can
     # never supply the private Technicals session.

@@ -13,8 +13,12 @@ input bundle carries it inside 2g (Gemini Carbon, Neon, Pipeline Neon). Desk hea
   a day is compared with the same day relative to last year's holiday, `altdata/holidays.py`); 91-day YoY; month to
   date against last year; percentiles of the YoY against every day since 2023; seasonal rank of the 7-day average
   against the same aligned week of 2019 and 2023 onwards; vs 2019.
-- **Weekly** (EIA product supplied, claims): 4- and 13-week averages against the same weeks a year earlier,
-  percentiles since 2010, rank against the same week of earlier years (claims: level percentile since 2000).
+- **Weekly** comparisons match the reporting weekday and ISO week in each prior ISO year, including the
+  4- and 13-week average YoYs and the 4-week rank over up to ten previous years. Week 53 uses the last
+  week of a 52-week year. A missing report removes that comparison. China MoT holiday windows still
+  take the nearest holiday-aligned Sunday. The tab and digest give the prior week end used for YoY.
+- **Korea Customs** first 10 and 20 days and **Taiwan export orders** use nominal USD growth versus the same
+  period last year. The 91-day change remains in USD millions and the percentile ranks the level.
 - **Level** (Indeed postings, NY Fed WEI): YoY or change, change over 91 days, percentile of the level, distance
   from a base (Indeed 1 Feb 2020 = 100).
 - Comparisons touching Mar 2020 to Mar 2022 are left out of every percentile.
@@ -50,12 +54,44 @@ input bundle carries it inside 2g (Gemini Carbon, Neon, Pipeline Neon). Desk hea
   verified: rerouting after the Hormuz closure or a model change); Hormuz transits are a few a day against about 100
   before the 2026 war, so its YoY is pinned near -100%.
 
+## Provisional customs trade
+
+The two windows cover days 1–10 and 1–20. They overlap. Each panel compares its growth rate with the
+previous month's release at the same cutoff. Changes use percentage points. A missing pair stays blank.
+New fields in `alt.json` carry only paired comparisons, period dates, publication clocks and source links.
+The four existing Korean trade levels and the A69 study keep their original definitions.
+
+- **Korea** uses the [KCS press board](https://www.customs.go.kr/kcs/na/ntt/selectNttList.do?mi=2891&bbsId=1362)
+  and each release's own working days, including half-days. Divide the two USD export amounts by their
+  respective workday counts before computing YoY. The base in today's release can revise the earlier flash.
+  Check the result against the stated daily growth. In the same post's HWPX annex take the **export** YoY
+  columns for semiconductors, China and the US. These are nominal cumulative changes. The product and
+  destinations overlap. The [KCS print for 1–20 November](https://www.customs.go.kr/common/nttFileDownload.do?fileKey=fa00a25831d63c24e0802fc340a638b6)
+  illustrates the units and column order. A missing attachment leaves independently verified daily growth available.
+- **Japan** uses the [MOF provisional archive](https://www.customs.go.jp/toukei/shinbun/happyou.htm).
+  Check [上旬](https://www.customs.go.jp/toukei/shinbun/trade-st/2026/2026111.xml) and
+  [上中旬](https://www.customs.go.jp/toukei/shinbun/trade-st/2026/2026112.xml) against their own observation
+  windows and release dates. Verify both growth rates against the current and revised prior-year values
+  and reconcile both balances within one [million yen](https://www.customs.go.jp/toukei/shinbun/junbun_kako.pdf).
+  The net balance and its change use JPY billions.
+
+KCS readings expire on the first weekday after next month's matching cutoff at 09:00 KST. This can
+flag early over a local holiday. Japan follows the [release calendar](https://www.customs.go.jp/toukei/calendar/calend.htm)
+at 08:50 JST. A missing calendar expires a print conservatively ten days after the next cutoff.
+The tab, desk pack A, bundle 2g and Desk Health check the release clock separately from the age of the build.
+Expiry withholds values and raises a warning. The next regular job checks for the new bulletin.
+
+On a host with access to the two public Customs sites, run `python -m research.c17.customs_check`.
+It checks both windows and the original Korean feeds, prints dates and coverage only, and exits nonzero
+on a missing or expired comparison or unavailable Japanese calendar. Offline checks use synthetic HTML, HWPX
+and XML in `tests/test_c17_customs.py`, the embedded pack in `scripts/bundle/test_c17_idea9.py`
+and the expiry tests in `tests/c17_customs.test.cjs`.
+
 ## Candidates (free unless marked; each to be checked before it is added)
 
 | Series | Why | Source and access |
 |---|---|---|
 | Chicago Fed CARTS (advance retail sales) | weekly nowcast of retail sales ex autos | Chicago Fed site, free |
-| Korea first-10/20-day exports | earliest monthly trade read in Asia (KRW, KOSPI, chips) | Korea Customs Service release |
 | Box office (US daily) | discretionary leisure spending | Box Office Mojo pages |
 | OpenTable seated diners | restaurant demand | public page; not confirmed it still updates |
 | Redbook same-store sales | weekly US retail | **paid** (Redbook Research); headline only in press |

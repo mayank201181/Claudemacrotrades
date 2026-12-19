@@ -42,6 +42,10 @@ export async function readRequest(req) {
 }
 
 function windowSelection(shard, frame, requested) {
+  // The archive lists only full calendar windows. ALL usually has no starts
+  // entry, so it must select index zero for candles and their studies alike.
+  if (requested === 'ALL' && shard.bars[frame].length)
+    return {horizon: 'ALL', index: 0, visibleFrom: shard.bars[frame][0][0]};
   const options = shard.available[frame];
   const eligible = HORIZONS.indexOf(requested);
   const horizon = options.includes(requested) ? requested

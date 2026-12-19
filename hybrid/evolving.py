@@ -170,6 +170,7 @@ def _fresh(a,b):
     groups=[left[5][ia],right[5][ib]]
     refs=[left,right]
     israte=[left[2],right[2]]
+    eligible=[scanner._valid_levels(p,rate) for p,rate in zip(levels,israte)]
     cutoffs=CTX["cutoffs"]
     mstart,mend,months=CTX["months"]
     # Stop the chart at the last month with an actual paired observation.
@@ -184,9 +185,8 @@ def _fresh(a,b):
     for ti,t in enumerate(TENORS):
         if len(days)<t+50: continue
         covered=(groups[0][:-t]==groups[0][t:])&(groups[1][:-t]==groups[1][t:])
-        p0=[v[:-t][covered] for v in levels]
-        p1=[v[t:][covered] for v in levels]
-        valid=(p0[0]!=0)&(p0[1]!=0)&(p1[0]!=0)&(p1[1]!=0)
+        entries=[v[:-t][covered] for v in eligible]
+        valid=entries[0] & entries[1] & (eligible[0][t:] & eligible[1][t:])[covered]
         start,expiry=days[:-t][covered][valid],days[t:][covered][valid]
         if len(start)<50: continue
         # Daily observations and selected terminal windows share observation dates, but
@@ -213,7 +213,7 @@ def _fresh(a,b):
             legs=(dm[order][valid],dm[oi][valid])
             for di,adir in enumerate((1,-1)):
                 target=float(targets[di*2+(0 if israte[order] else 1)])
-                side,strike=_calibrate(dm[oi],p0[oi]!=0,israte[oi],target)
+                side,strike=_calibrate(dm[oi],entries[oi],israte[oi],target)
                 if side is None: continue
                 aevent=adir*legs[0]>=cut
                 cevent=side*legs[1]>=(strike/100 if israte[oi] else strike)

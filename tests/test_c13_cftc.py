@@ -18,16 +18,16 @@ def _series():
     days = [start + dt.timedelta(days=1, weeks=-i) for i in range(258, 0, -1)]
     days += [start + dt.timedelta(days=n) for n in (0, 2, 7, 9)]
     return {"d": [d.isoformat() for d in days],
-            "lev": [(i*31) % 97 - 48 for i in range(258)] + [80, 38, -7, 25]}
+            "lev": [(i*31) % 97 - 48 for i in range(258)] + [80, -38, -7, 25]}
 
 
-@pytest.mark.parametrize("day,delta", [("2026-12-21", -87), ("2026-12-23", -13)])
+@pytest.mark.parametrize("day,delta", [("2026-12-21", -87), ("2026-12-23", 63)])
 def test_prefix_matches_tab_even_after_monday_is_replaced(day, delta):
     s = _series()
     i = s["d"].index(day)
     d, v = s["d"], s["lev"]
     # Independent tab input. Only last week's Wednesday and today's
-    # observation enter the chart. Both intervening reports inform deltas.
+    # observation enter the chart. Only the matching weekday informs the flip.
     dates = d[:258] + [d[259], day]
     values = v[:258] + [v[259], v[i]]
     table = dict(key="JPY", d=day, prev=d[i-1], wk_ago=d[i-2],
@@ -127,17 +127,17 @@ def test_missing_full_archive_never_invents_a_monday_delta(tmp_path, monkeypatch
 def test_replay_does_not_drop_tab_seats_or_score_an_unreleased_report(tmp_path, monkeypatch):
     market = next(m for m in cftc.MARKETS if m[0] == "JPY")
     s = _series()
-    # Small sign flip on the first Monday, known Wednesday after 15:30 ET.
-    s["lev"][257:259] = [-1, 1]
-    s = {k: v[:259] for k, v in s.items()}
+    # First Monday with a prior Monday. Last Wednesday is the opposite sign.
+    s["lev"][258:261] = [-1, 10, 1]
+    s = {k: v[:261] for k, v in s.items()}
     monkeypatch.setattr(cftc, "MARKETS", [market])
     monkeypatch.setattr(cftc, "histories", lambda ctx: {market[2]: s})
-    for day in ("2026-12-15", "2026-12-16"):
+    for day in ("2026-12-22", "2026-12-23"):
         ctx = Replay(tmp_path / "inputs", tmp_path / "cache", day)
         cftc.replay(ctx)
         ctx.save("synthetic")
-        rows = [r for r in ctx.load("synthetic") if r[4] == "2026-12-14"]
-        if day == "2026-12-15":
+        rows = [r for r in ctx.load("synthetic") if r[4] == "2026-12-21"]
+        if day == "2026-12-22":
             assert not rows
         else:
             row, = rows

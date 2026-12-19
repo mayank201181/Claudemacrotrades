@@ -4,8 +4,8 @@ site/asiaflows.js draws.
 
 Run: python -m asiaflows.build --out out [--previous prev.json]
 The previous published file is the carry: each run refreshes the latest days and backfills older days in capped
-batches (per-day sources: Naver, TWSE), so the first runs fill history over a few passes. A source that fails keeps
-its carried rows and is listed in errors; the job fails only when every source failed and nothing was carried.
+batches. An unreadable carry stops the job before any refresh or publication. A source that fails during
+the refresh keeps its carried rows and is listed in errors.
 
 Descriptive only: none of these has been tested here as a trading signal.
 """
@@ -13,6 +13,7 @@ import argparse
 import bisect
 import datetime as dt
 import hashlib
+import http.client
 import json
 import math
 import pathlib
@@ -23,7 +24,7 @@ import urllib.request
 
 import holidays
 
-from . import sources as S
+from . import context as C, sources as S
 
 SGT = dt.timezone(dt.timedelta(hours=8))
 PREV_URL = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/asiaflows-data/asiaflows_state.json"
@@ -79,8 +80,8 @@ SERIES = [
     dict(id="in_fpi_equity", name="FPI into Indian equity", country="India", ccy="INR", src="nsdl", key="equity",
          freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (USD as NSDL converts)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
-         why="Foreign portfolio flow into Indian stocks incl. primary market (IPOs, blocks). NSDL dates are the "
-             "reporting day, one trading day after the trade."),
+         why="NSDL reports custodian-confirmed trades through the prior trading day. Primary market and others "
+             "include off-exchange activity. The date is the reporting day."),
     dict(id="in_fpi_debt", name="FPI into Indian debt", country="India", ccy="INR", src="nsdl", key="debt",
          freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (General, VRR, FAR)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
@@ -205,15 +206,39 @@ def weekdays(a, b):
         d += dt.timedelta(days=1)
 
 
+def _parse_previous(body):
+    """Reject an empty response or a different JSON file, even on HTTP 200."""
+    state = json.loads(body)
+    raw = state.get("raw") if isinstance(state, dict) else None
+    # These histories are refreshed in batches. Rebuilding from an empty
+    # source map could silently discard older sessions on a successful run.
+    if not isinstance(raw, dict) or not all(raw.get(src) for src in ("twse", "ph", "nsdl")):
+        raise ValueError("Missing incremental history")
+    for rows in raw.values():
+        if not isinstance(rows, dict) or any(not isinstance(row, dict) for row in rows.values()):
+            raise ValueError("Invalid source history")
+    if (not isinstance(state.get("closed_days"), dict) or not isinstance(state.get("nsdl_months"), list)
+            or not isinstance(state.get("panels"), dict)):
+        raise ValueError("Invalid Asia flows carry")
+    return state
+
+
 def load_previous(path):
-    try:
-        if path:
-            return json.loads(pathlib.Path(path).read_text())
-        with urllib.request.urlopen(urllib.request.Request(PREV_URL, headers=S.UA), timeout=60) as r:
-            return json.loads(r.read())
-    except Exception as e:  # noqa: BLE001
-        print(f"no previous file ({type(e).__name__}: {e}); starting fresh", file=sys.stderr)
-        return {}
+    """Retry the published carry only. A local replay must use its specified file."""
+    attempts = 1 if path is not None else 3
+    for attempt in range(attempts):
+        try:
+            if path is not None:
+                return _parse_previous(pathlib.Path(path).read_bytes())
+            with urllib.request.urlopen(urllib.request.Request(PREV_URL, headers=S.UA), timeout=60) as r:
+                return _parse_previous(r.read())
+        except (OSError, http.client.HTTPException, ValueError) as exc:
+            reason = type(exc).__name__
+            if attempt + 1 == attempts:
+                raise RuntimeError(f"Asia flows carry unavailable ({reason}). Publication stopped.") from None
+            delay = 2 ** (attempt + 1)
+            print(f"Asia flows carry read failed ({reason}). Retrying in {delay}s.", file=sys.stderr)
+            time.sleep(delay)
 
 
 def per_day(name, raw, done, today, fetch):
@@ -277,18 +302,36 @@ def nsdl_fill(raw, today, months_done):
     while m <= today:
         months.append(m)
         m = dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
-    for m in months:
+    legacy = {d[:7]: str(row.get("nsdl_recheck", "")) for d, row in raw.items() if row.get("nsdl_v2") is not True}
+    revisit = []
+    for m in reversed(months):
         key = m.strftime("%Y-%m")
         recent = m >= dt.date(today.year, today.month, 1) - dt.timedelta(days=31)
-        if key in months_done and not recent:
-            continue
         last = min(today, dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1) - dt.timedelta(days=1))
-        got = S.nsdl_month(last)
+        if key in months_done and not recent:
+            if key in legacy:
+                revisit.append(last)
+            continue
+        got = {d: v for d, v in S.nsdl_month(last).items() if d[:7] == key and d <= str(last)}
         raw.update(got)
         if got and not recent:
             months_done.add(key)
         time.sleep(1.0)
-    raw.update(S.nsdl_latest())
+    raw.update({d: v for d, v in S.nsdl_latest().items() if d <= str(today)})
+    # Older carries may include the mutual-funds subtotal in debt. Re-read
+    # bounded batches after refreshing today's inputs. Never infer the split.
+    # A month with withdrawn dates must not monopolise every later batch.
+    for last in sorted(revisit, key=lambda d: legacy[str(d)[:7]])[:4]:
+        try:
+            time.sleep(1)
+            got = S.nsdl_month(last, recheck=True)
+            raw.update({d: v for d, v in got.items() if d[:7] == str(last)[:7] and d <= str(last)})
+            for d, row in raw.items():
+                if d[:7] == str(last)[:7] and row.get("nsdl_v2") is not True:
+                    row["nsdl_recheck"] = str(today)
+        except Exception as exc:
+            print(f"NSDL archive recheck deferred ({type(exc).__name__})", file=sys.stderr)
+            break
 
 
 def ph_fill(raw, done, today):
@@ -328,6 +371,9 @@ def ph_fill(raw, done, today):
 
 def fetch_all(prev, today):
     raw = {k: dict(v) for k, v in (prev.get("raw") or {}).items()}
+    # Only the new NSDL pull may supply route splits.
+    raw["nsdl"] = {d: {k: v for k, v in row.items() if k not in ("_equity", "_debt")}
+                   for d, row in raw.get("nsdl", {}).items()}
     for d in prev.get("twse_proof", {}):
         if d in raw.get("twse", {}):
             raw["twse"][d] = dict(raw["twse"][d], _scope=True)
@@ -366,7 +412,8 @@ def fetch_all(prev, today):
         traceback.print_exc()
         errors["ph"] = f"{type(e).__name__}: {str(e)[:160]}"
     try:
-        nsdl_fill(raw.setdefault("nsdl", {}), today, nsdl_months)
+        through = min(today, expected_asof("nsdl", now_sgt(), set()))
+        nsdl_fill(raw.setdefault("nsdl", {}), through, nsdl_months)
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         errors["nsdl"] = f"{type(e).__name__}: {str(e)[:160]}"
@@ -412,6 +459,8 @@ def to_usd(spec, raw, fx):
     rows = raw.get(spec["src"]) or {}
     out = []
     for d in sorted(rows):
+        if spec["src"] == "nsdl" and spec["key"] == "debt" and rows[d].get("nsdl_v2") is not True:
+            continue
         v = rows[d].get(spec["key"]) if isinstance(rows[d], dict) else None
         if v is None:
             continue
@@ -433,13 +482,18 @@ def to_usd(spec, raw, fx):
     return out
 
 
-def align(spec, rows, closed):
+def align(spec, rows, closed, nsdl_dates=()):
     """Codex P1 (16 Dec): put each series on its publisher's session calendar from its first to its last row, with
     None where a session is missing (a failed request, a failed FX conversion), so rolling windows never treat the
-    remaining rows as consecutive. NSDL comes in whole months and is left as is. Returns (rows, n_missing)."""
-    if not rows or spec["src"] == "nsdl":
+    remaining rows as consecutive. NSDL uses reported dates, including unverified rows. Returns (rows, n_missing)."""
+    if not rows:
         return rows, 0
     have = dict(rows)
+    if spec["src"] == "nsdl":
+        # Preserve a missing subtotal or an unchecked legacy report as a
+        # gap. A rolling window or YTD cannot jump over an affected date.
+        days = sorted(d for d in set(nsdl_dates) | set(have) if d <= rows[-1][0])
+        return [(d, have.get(d)) for d in days], len(days) - len(have)
     a, b = dt.date.fromisoformat(rows[0][0]), dt.date.fromisoformat(rows[-1][0])
     if spec["src"] == "mof":
         # The MOF weekly file includes the Saturday straddling New Year.
@@ -521,7 +575,8 @@ def stats(spec, rows, fx, today, closed=frozenset()):
         pct_short=pct_rank(shorts, r_short[-1]) if r_short[-1] is not None else None,
         pct_mid=pct_rank(mids, r_mid[-1]) if r_mid[-1] is not None else None,
         pct_long=pct_rank(longs, r_long[-1]) if r_long[-1] is not None else None,
-        pct_last=pct_rank([x for x in v if x is not None], v[-1]), hist_start=d[0], n_obs=sum(1 for x in v if x is not None), ytd=ytd, ytd_prev=ytd_prev,
+        pct_last=pct_rank([x for x in v if x is not None], v[-1]), hist_start=next(day for day, x in rows if x is not None),
+        n_obs=sum(1 for x in v if x is not None), ytd=ytd, ytd_prev=ytd_prev,
         streak=streak * sign, fx_chg_mid=fxc,
         fx_window_start=start, fx_window_end=end,
         fx_conversion_date=end if spec["src"] != "nsdl" else None,
@@ -666,10 +721,16 @@ def cash_days(src, rows, cash):
     return sorted(days | {d for d in prints if str(start) <= d <= str(end)})
 
 
-def build(prev, today=None):
+def build(prev, today=None, *, load_context=None):
     now = now_sgt().astimezone(dt.timezone.utc)
+    if today is None and load_context is None:
+        load_context = C.download  # dated replays must inject their own publisher snapshots
     today = today or now.astimezone(SGT).date()
     raw, closed, months, fx, errors, backlog = fetch_all(prev, today)
+    cutoff = min(now, dt.datetime.combine(today, dt.time.max, SGT))
+    context = {}
+    if any(s["id"] in C.PANELS for s in SERIES):
+        context = C.collect(cutoff, raw.get("nsdl", {}), errors, CASH_CLOSURES["twse"], load_context)
     proofs = dict(prev.get("twse_proof", {}))
     cash, checked = collect_cash(raw, today, proofs)
     if "twse" in closed:
@@ -677,6 +738,8 @@ def build(prev, today=None):
     panels, derived = [], {}
     for spec in SERIES:
         meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "source", "url", "why")}
+        if spec["id"] in context:
+            meta["context"] = context[spec["id"]]
         failed_fx = errors.get(f"fx_{spec['ccy']}")
         needs_fx = spec["src"] != "nsdl"
         err = "; ".join(e for e in (errors.get(spec["src"]), failed_fx) if e) or None
@@ -685,7 +748,16 @@ def build(prev, today=None):
             st, n_miss, recent = prior["stats"], prior["missing"], prior["recent"]
             err += f"; FX unavailable, carried panel through {st['as_of']}"
         else:
-            rows, n_miss = align(spec, to_usd(spec, raw, fx), set(closed.get(spec["src"], [])))
+            amounts = to_usd(spec, raw, fx)
+            if spec["src"] == "nsdl":
+                through = min(today, expected_asof("nsdl", now.astimezone(SGT), set()))
+                amounts = [(d, v) for d, v in amounts if d <= str(through)]
+                if spec["key"] == "debt":
+                    unverified = sum(row.get("nsdl_v2") is not True for row in raw.get("nsdl", {}).values())
+                    if unverified:
+                        gap = f"NSDL debt recheck pending for {unverified} reports. Excluded from comparisons."
+                        err = f"{err}. {gap}" if err else gap
+            rows, n_miss = align(spec, amounts, set(closed.get(spec["src"], [])), raw.get("nsdl", {}))
             recent = sum(1 for _, x in rows[-(60 if spec["freq"] == "daily" else 13):] if x is None)
             st = stats(spec, rows, fx, today, closed=set(closed.get(spec["src"], [])))
         if recent:                     # a hole inside the longest window: the headline numbers are affected
@@ -715,6 +787,9 @@ def build(prev, today=None):
                errors=sorted(errors), error_text=errors, gaps=GAPS, backlog=backlog)
     # The public carry can retain the same derived panel as the tab. Keep the
     # legacy map empty so no raw vendor prices leave the build.
+    for row in raw.get("nsdl", {}).values():
+        row.pop("_equity", None)
+        row.pop("_debt", None)
     state = dict(built_at=doc["built_at"], raw=raw, closed_days=closed, nsdl_months=months, fx={}, panels=derived,
                  twse_verified=checked, twse_proof=proofs)
     lines = [f"ASIA FLOWS {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | USD mn | id | name | as of | state | "
@@ -732,9 +807,14 @@ def main():
     ap.add_argument("--out", default="out")
     ap.add_argument("--previous", default=None, help="path of a previous asiaflows_state.json (default: the published one)")
     a = ap.parse_args()
+    try:
+        previous = load_previous(a.previous)
+    except RuntimeError as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    doc, state, txt = build(previous)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    doc, state, txt = build(load_previous(a.previous))
     (out / "asiaflows.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
     (out / "asiaflows_state.json").write_text(json.dumps(state, separators=(",", ":")) + "\n")
     (out / "asiaflows_summary.txt").write_text(txt)

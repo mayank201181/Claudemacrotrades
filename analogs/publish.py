@@ -12,7 +12,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from . import packed
+from . import packed, regimes
 from .paths import BASKET, HORIZONS, RISK
 
 
@@ -77,6 +77,10 @@ def build(now, universe, books, clocks, report, sections):
                universe=items, clocks=clocks, sections=tabs, summary=report)
     if "BASKET" in books:
         idx["analog_context"] = context(books["BASKET"],sections["macro"])
+        states = regimes.calendar(books, idx["as_of"])
+        if states:
+            idx["regimes"] = states
+            idx["analog_context"]["regimes"] = regimes.basket_line(books["BASKET"], states)
     idx["build_id"] = sha256(encode(idx)).hexdigest()[:24]
     files["index.json"] = encode(idx)
     return files
@@ -126,7 +130,7 @@ def check_book(item, book):
             continue
         tail = None
         for strip in trace["legs"]:
-            require(set(strip) == {"sigma", "step", "data", "moves"}, "Unexpected trace fields")
+            require(set(strip) - {"extrema"} == {"sigma", "step", "data", "moves"}, "Unexpected trace fields")
             require(strip["sigma"] > 0 and strip["step"] > 0, "Scale must be positive")
             y = np.frombuffer(b64decode(strip["data"], validate=True), "<i2")
             require(len(y) > past and y[past] == 0, "Incorrect match alignment")
@@ -134,8 +138,18 @@ def check_book(item, book):
             tail = len(y)-past-1
             scale = strip["sigma"]*strip["step"]
             require(set(strip["moves"]) == {str(h) for h in HORIZONS if h <= tail}, "Missing continuation")
+            if "extrema" in strip:
+                require(set(strip["extrema"]) == set(strip["moves"]), "Missing excursion")
             for h, move in strip["moves"].items():
                 require(abs(y[past+int(h)]*scale-move) <= scale*.501+1e-6, "Move and strip disagree")
+                if "extrema" in strip:
+                    raw = y[past:past+int(h)+1] * scale
+                    lo, hi = strip["extrema"][h]
+                    require(lo[1] <= min(0, move) and hi[1] >= max(0, move), "Bad excursion sign")
+                    for (day, value), extreme in ((lo, raw.min()), (hi, raw.max())):
+                        require(type(day) is int and 0 <= day <= int(h) and type(value) in (int, float)
+                                and abs(extreme-value) <= scale*.501+1e-6
+                                and abs(raw[day]-value) <= scale*.501+1e-6, "Excursion and strip disagree")
         require(past <= i and i+tail <= t and tail <= max(HORIZONS), "Path out of bounds")
         require((np.diff(ix[i-past:i+tail+1]) <= np.timedelta64(14, "D")).all(), "Unmarked date break")
         bounds[i] = (past, tail)
@@ -280,7 +294,7 @@ def verify(folder, previous=None):
                 "Invalid envelope")
         return obj["data"]
 
-    ready = {}
+    ready, sources = {}, {}
     symbols = set()
     for item in idx["universe"]:
         sym = item["symbol"]
@@ -297,6 +311,8 @@ def verify(folder, previous=None):
         check_book(item, book)
         if sym == "BASKET":
             basket = book
+        if sym in regimes.AXES:
+            sources[sym] = book
         ready[sym] = item["last"]
 
     require(set(BASKET) | {"BASKET", "EURUSD", "GBPUSD", "USDJPY"} <= ready.keys(), "Core input missing")
@@ -306,6 +322,7 @@ def verify(folder, previous=None):
             lag = (date.fromisoformat(r["expected"])-date.fromisoformat(r["last"])).days
             require(lag <= (0 if r["symbol"] == "SPX" else 7), "Core data too old")
 
+    require("regimes" not in idx or "analog_context" in idx, "Missing regime context")
     require(set(idx["sections"]) == {"cases", "macro", "capex"}, "Missing view")
     page_ids = {}
     for kind, section in idx["sections"].items():
@@ -313,7 +330,12 @@ def verify(folder, previous=None):
         if kind == "macro":
             check_state_clocks(pages, stamp)
             if "analog_context" in idx:
-                require(context(basket,pages) == idx["analog_context"],"Mismatched digest context")
+                expected = context(basket, pages)
+                if "regimes" in idx:
+                    states = regimes.calendar(sources, idx["as_of"])
+                    require(states and encode(states) == encode(idx["regimes"]), "Regime clock mismatch")
+                    expected["regimes"] = regimes.basket_line(basket, states)
+                require(encode(expected) == encode(idx["analog_context"]), "Mismatched digest context")
         require(len(pages) == section["pages"] > 0, "Missing chart pages")
         for page in pages:
             check_page(page)

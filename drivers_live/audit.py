@@ -1,6 +1,6 @@
 """Validate the public, derived-only Drivers document before git publication."""
 import argparse
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from hybrid.audit_output import bounded_list, check_string, fields, numeric, read_json, require
@@ -18,11 +18,53 @@ def labels(values, limit):
         check_string(label)
 
 
+def audit_rmb(doc):
+    from . import rmb
+    from .build import FX_NATIVE_FROM
+
+    row = doc["rmb"]
+    keys = ("as_of", "n", "next_close")
+    fields(row, (*keys, "basis", "pct", "first", "last", "w1", "w4", "fix"), keys, ("w1", "w4", "fix"))
+
+    def session(stamp):
+        d = date.fromisoformat(stamp)
+        require(d.isoformat() == stamp and d >= FX_NATIVE_FROM and rmb.joint_day(d),
+                "invalid RMB session")
+        return d
+
+    day, n = session(row["as_of"]), row["n"]
+    built = datetime.fromisoformat(doc["built_at"])
+    require(row["next_close"] == rmb.expiry(day) and all(
+        rmb.close(day) <= rmb.close(date.fromisoformat(doc["input_dates"][k])) <= built
+        for k in rmb.PAIR), "RMB cut mismatch")
+    require(type(n) is int and 0 <= n <= rmb.MAX_PRIOR, "bad RMB sample")
+    if n < rmb.MIN_PRIOR:
+        require(set(row) == set(keys), "RMB rank with insufficient history")
+        return
+    first, last = session(row["first"]), session(row["last"])
+    require(first < last < day and (last-first).days + 1 >= n and numeric(row["pct"]) and 0 <= row["pct"] <= 100
+            and numeric(row["basis"]) and abs(row["basis"]) < 120000, "bad RMB basis")
+    for weeks in (1, 4):
+        if f"w{weeks}" not in row:
+            continue
+        move = row[f"w{weeks}"]
+        fields(move, "base cnh cny", ("base", "cnh", "cny"))
+        require((day-session(move["base"])).days == 7*weeks
+                and all(numeric(move[k]) and -100 < move[k] < 400 for k in ("cnh", "cny")), "bad RMB move")
+    if row["fix"] is not None:
+        fix = row["fix"]
+        names = ("cnh", "cny", "cnh_change", "cny_change")
+        fields(fix, ("d", "base", *names), ("d", "base", *names))
+        require(fix["d"] == row["as_of"] and any(row.get(k, {}).get("base") == fix["base"] for k in ("w1", "w4"))
+                and all(numeric(fix[k]) and abs(fix[k]) <= 240000 for k in names)
+                and abs(fix["cnh"] - fix["cny"] - row["basis"]) <= .101, "bad RMB fixing comparison")
+
+
 def audit(path):
     require(path.is_file() and not path.is_symlink(), 'expected drivers document')
     doc = read_json(path, 4_000_000)
-    fields(doc, 'schema built_at as_of windows dollar targets failures input_dates',
-           ('schema', 'as_of', 'windows', 'dollar', 'targets', 'failures'), ('windows', 'dollar', 'targets', 'failures', 'input_dates'))
+    fields(doc, 'schema built_at as_of windows dollar targets failures input_dates rmb',
+           ('schema', 'as_of', 'windows', 'dollar', 'targets', 'failures'), ('windows', 'dollar', 'targets', 'failures', 'input_dates', 'rmb'))
     require(doc['schema'] == 1, 'unknown Drivers schema')
     if 'input_dates' in doc:
         from .build import DRIVER_NAME, YAHOO
@@ -31,6 +73,8 @@ def audit(path):
         for day in inputs.values():
             require(isinstance(day, str) and date.fromisoformat(day).isoformat() == day,
                     'invalid Drivers input date')
+    if doc.get('rmb') is not None:
+        audit_rmb(doc)
     fields(doc['windows'], 'short long history_years')
     labels(doc['failures'], 120)
     dollar = doc['dollar']
@@ -41,7 +85,17 @@ def audit(path):
                     'corr120 pair source us_last other_last us_2y other_2y spread_pct_spark',
                ('ccy', 'as_of', 'spread_pct_spark'), ('spread_pct_spark',))
         spark(row['spread_pct_spark'], 0, 100)
-    fields(dollar['risk'], 'hedge20 hedge60 hedge60_pct5y hedge60_med5y to')
+    risk = dollar['risk']
+    fields(risk, 'hedge20 hedge60 hedge60_pct5y hedge60_med5y to hinge20 hinge60 hinge20_pct5y hinge60_pct5y')
+    if any(k.startswith('hinge') for k in risk):
+        require({'hinge20', 'hinge60', 'hinge20_pct5y', 'hinge60_pct5y'} <= risk.keys(), 'partial haven statistic')
+        day = risk.get('to')
+        require(isinstance(day, str) and date.fromisoformat(day).isoformat() == day and day <= doc['as_of'],
+                'invalid haven date')
+        for win in (20, 60):
+            beta, pct = risk[f'hinge{win}'], risk[f'hinge{win}_pct5y']
+            require((beta is None or numeric(beta)) and
+                    (pct is None or (numeric(beta) and numeric(pct) and 0 <= pct <= 100)), 'invalid haven statistic')
     if dollar.get('sell_america') is not None:
         sell = dollar['sell_america']
         fields(sell, 'count20 dates pct5y avg5y to', ('dates',), ('dates',))

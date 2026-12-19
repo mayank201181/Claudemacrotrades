@@ -13,9 +13,11 @@ import sys
 import traceback
 
 from . import core
+from .sources import customs
 from .registry import SERIES
 
 SGT = dt.timezone(dt.timedelta(hours=8))
+TRADE_VALUES = {"kr_exp10", "kr_imp10", "kr_exp20", "kr_imp20", "tw_orders"}
 
 
 def pc(x, nd=1, signed=True):
@@ -41,6 +43,8 @@ def read(spec, res):
     """One plain sentence per series: the comparison, never a raw level alone."""
     L = res["latest"]
     k = spec["kind"]
+    if k == "flash":
+        return customs.summary(L, spec["unit"])
     if k == "daily" and spec.get("compact"):
         flip = f"; 28-day YoY turned {L['flip28']} in the last {L['flip_days']} days" if L.get("flip28") else ""
         return (f"28-day YoY {pc(L['yoy28_adj'])} ({ordinal_pct(L.get('pct_yoy28_adj'))} since {L['pct_start'][:4]}), "
@@ -65,22 +69,35 @@ def read(spec, res):
             lvl = f"; 4-week level at the {ordinal_pct(lv['pct'])} since {lv['pct_start'][:4]} (pandemic excluded)"
         rank = (f"4-week average ranks {L['seasonal_rank']} of {len(L['seasonal_years'])} for this week of the year"
                 if L.get("seasonal_rank") else "4-week rank unavailable")
+        base = f" vs week ending {L['week_comp']}" if L.get("week_comp") else ""
         return (f"4-week avg YoY {pc(L['yoy4'])} ({ordinal_pct(L['pct_yoy4'])} since {L['pct_start'][:4]}), "
-                f"13-week {pc(L['yoy13'])} ({ordinal_pct(L['pct_yoy13'])}); week YoY {pc(L['wk_yoy'])}; "
+                f"13-week {pc(L['yoy13'])} ({ordinal_pct(L['pct_yoy13'])}); week YoY {pc(L['wk_yoy'])}{base}; "
                 f"{rank}{lvl}")
     p = spec.get("params", {})
     if p.get("base"):
         change = f"{L['chg']:+.1f} pts" if L["chg"] is not None else "n/a"
         return (f"{pc(L['vs_base'])} vs 1 Feb 2020; YoY {pc(L['yoy'])}; {change} over {L['chg_days']} days; "
                 f"level at the {ordinal_pct(L['pct'])} since Feb 2020 (pandemic excluded)")
-    prior = f"{L['value'] - L['yoy_diff']:.2f}" if L["yoy_diff"] is not None else "n/a"
     unit = "pp" if spec.get("id") == "wei" else spec.get("unit", "units")
     change = f"{L['chg']:+.2f} {unit}" if L["chg"] is not None else "n/a"
+    if spec.get("id") in TRADE_VALUES:
+        base = f" vs {L['yoy_date']}" if L.get("yoy_date") else ""
+        return (f"YoY {pc(L['yoy'])}{base} · {change} over {L['chg_days']} days · "
+                f"level at the {ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
+    prior = f"{L['value'] - L['yoy_diff']:.2f}" if L["yoy_diff"] is not None else "n/a"
     return (f"{L['value']:.2f} vs {prior} a year ago; {change} over {L['chg_days']} days; "
             f"{ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
 
 
-def one(spec, today):
+def one(spec, today, now=None):
+    if spec["kind"] == "flash":
+        cutoff = min(now or dt.datetime.now(SGT), dt.datetime.combine(today, dt.time.max, SGT))
+        latest = spec["fetch"](cutoff)
+        day = dt.date.fromisoformat(latest["date"])
+        due = dt.datetime.fromisoformat(latest["expires_at"])
+        st = "current" if cutoff < due else f"STALE by {1 + (today - due.date()).days} days"
+        return dict(latest=latest, state=st, age_days=(today - day).days,
+                    max_lag=(due.date() - day).days, read=read(spec, {"latest": latest}))
     s = spec["fetch"]()
     k = spec["kind"]
     if k == "daily":
@@ -147,12 +164,16 @@ def build(today=None):
         meta["touches"] = spec.get("touches", "")
         meta["alert"] = bool(spec.get("alert"))
         try:
-            res = one(spec, today)
+            res = one(spec, today, now)
             panels.append(dict(meta, as_of=res["latest"]["date"], **res))
         except Exception as e:  # noqa: BLE001
-            traceback.print_exc()
+            if spec["kind"] == "flash":
+                message = "No verified pair of consecutive releases"
+            else:
+                traceback.print_exc()
+                message = str(e)[:160]
             errors.append(spec["id"])
-            panels.append(dict(meta, error=f"{type(e).__name__}: {str(e)[:160]}"))
+            panels.append(dict(meta, error=f"{type(e).__name__}: {message}"))
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels, errors=errors)
     lines = [f"ALT DATA {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | one line per series: id | name | as of | "
              "max lag | state at build | comparison read. Descriptive context, no tested edge; recompute STALE from "

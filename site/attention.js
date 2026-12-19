@@ -1,5 +1,5 @@
 /* Macro Desk — Attention tab (17 Dec 2026, owner's ask). The combined desk list: the most unusual readings vs their
-   own history across CFTC, Trend, Technicals (D/W/4H), Countries, Analogs, Hybrid, the extremes scanner and the
+   own history across CFTC, Trend, Technicals (D/W/4H), Countries, Analogs, Hybrid, Vol, the extremes scanner and the
    angle-sweep moves. The GitHub job attention.yml writes attention-data/desk_attention.json (top 50; the first 20
    respect a per-tab cap of 8). This file only reads and draws it: 20 rows shown, "Show all" expands to 50, chips
    filter by source tab, a row click opens that tab. Potential trades reads the separately ranked potential_trades.json
@@ -10,7 +10,7 @@
   const VIEWS = {desk_attention:'Attention', potential_trades:'Potential trades'};
   const SHOWN = 20, MAX_HOURS = 20;
   const NAMES = {cftc:'CFTC', trend:'Trend', technicals:'Technicals', countries:'Countries', analogs:'Analogs',
-    hybrid:'Hybrid', scanner:'Extremes scanner', moves:'Angle sweep moves'};
+    hybrid:'Hybrid', vol:'Vol', scanner:'Extremes scanner', moves:'Angle sweep moves'};
   const KINDS = {meeting:'Meeting or speech',data:'Data release',seasonality:'Seasonal shift',momentum:'Momentum turn',
     leader:'Peer turned first',change:'Reading change',runup:'Run-up'};
   const SOURCE = {...NAMES, 'technicals-h4':'Technicals 4H'};
@@ -61,9 +61,13 @@
   }
 
   function open(row) {
-    const m = /^\?view=([a-z]+)$/.exec(row.link || '');
-    const b = m && document.querySelector(`#mainTabs button[data-tab="${m[1]}"]`);
-    if (b && !b.hidden) { b.click(); window.scrollTo?.({top: 0}); }
+    const vol = row.tab === 'vol' && row.link === '?view=vol&sub=attention';
+    const m = /^\?view=([a-z]+)$/.exec(vol ? '?view=vol' : row.link || '');
+    const b = m && document.querySelector(`#mainTabs button[data-tab="${m[1]}"], #sourceTabs button[data-tab="${m[1]}"]`);
+    if (b && !b.hidden) {
+      if (vol) window.MacroDeskAttention?.openAttention?.('vol');
+      b.click(); window.scrollTo?.({top: 0});
+    }
   }
 
   function missing(sources) {
@@ -72,12 +76,78 @@
     return down.length ? ' Not in this edition: ' + down.join(', ') + '.' : '';
   }
 
+  const models = new Map(Object.entries({ma20:'MA20', ma50:'MA50', ma100:'MA100', ma200:'MA200',
+    ma5_35:'MA5/35', donchian20:'Donchian 20', donchian55:'Donchian 55'}));
+  const arrow = side => side === 1 ? '↑' : '↓';
+  const utcClock = t => typeof t === 'string' && day(t.slice(0,10)) && fin(Date.parse(t)) &&
+    /^T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|\+00:00)$/.test(t.slice(10));
+
+  function crowdNote(box, sources) {
+    const omitted = ['cftc','trend','technicals-h4'].filter(k => sources?.[k] !== true);
+    const gaps = omitted.length ? ' Stale or unavailable at publication · ' + omitted.map(k => SOURCE[k]).join(', ') + '.' : '';
+    box.append(node('p','small muted',
+      'Crowding · CFTC futures net vs 3y (|z| ≥ 1.8, p ≥ 90 or p ≤ 10) with an opposing TL1 momentum turn or CTA proxy flip after release. ' +
+      'Matched markets only. A relative tail differs from the net side.' + gaps));
+  }
+
+  function markCrowd(sig, why, r, d) {
+    if (!Array.isArray(r.squeezes) || d.squeeze_sources?.cftc !== true) return;
+    const built = Date.parse(d.built_at);
+    for (const f of r.squeezes.slice(0, 2)) {
+      if (!f || ![f.asset,f.contract].every(k => typeof k === 'string' && /^[A-Z][A-Z0-9_]{1,11}$/.test(k)) ||
+          !['lev','mm'].includes(f.group) || ![-1,0,1].includes(f.net_side) || ![1,-1].includes(f.tail) ||
+          !day(f.obs_date) || !utcClock(f.release_utc) || f.obs_date >= f.release_utc.slice(0,10) ||
+          !fin(f.z) || Math.abs(f.z) > 13 || !fin(f.pctl) || f.pctl < 0 || f.pctl > 100 ||
+          f.tail !== Number(f.z >= 1.8 || f.pctl >= 90) - Number(f.z <= -1.8 || f.pctl <= 10) ||
+          f.quote_side !== f.tail * (/^(USD[A-Z]{3}|UST\d+Y)$/.test(f.asset) ? -1 : 1) ||
+          !Array.isArray(f.confirmations)) continue;
+      const live = [], ended = [];
+      for (const c of f.confirmations.slice(0, 2)) {
+        if (!['D','H4'].includes(c?.frame) || d.squeeze_sources[c.frame === 'D' ? 'trend' : 'technicals-h4'] !== true ||
+            !utcClock(c.bar_end_utc) || Date.parse(c.bar_end_utc) <= Date.parse(f.release_utc) ||
+            Date.parse(c.bar_end_utc) > built || !utcClock(c.stale_after) || Date.parse(c.stale_after) <= built ||
+            typeof c.momentum !== 'boolean' || !Array.isArray(c.cta) || c.cta.length > models.size ||
+            c.cta.some(m => !models.has(m)) || (!c.momentum && !c.cta.length) || (c.frame === 'H4' && c.cta.length)) continue;
+        const day = c.bar_end_utc.slice(0,10);
+        const timed = c.frame === 'H4' || day === f.release_utc.slice(0,10);
+        const label = (c.frame === 'D' ? 'Daily ' : '4H ') +
+          (timed ? c.bar_end_utc.slice(0,16).replace('T',' ') + ' UTC' : day);
+        if (expired(r) || ageH(d.built_at) >= MAX_HOURS || Date.now() >= Date.parse(c.stale_after)) {
+          ended.push(label);
+          continue;
+        }
+        const terms = [];
+        if (c.momentum) terms.push('TL1 momentum turned ' + arrow(-f.quote_side));
+        if (c.cta.length) terms.push('CTA proxy flipped ' + arrow(f.quote_side) + ' → ' + arrow(-f.quote_side) + ' · ' + c.cta.map(m => models.get(m)).join(', '));
+        live.push(label + ' · ' + terms.join(' · '));
+      }
+      if (live.length) {
+        const panel = node('div','att-crowd');
+        const relative = f.net_side !== f.tail;
+        const group = f.group === 'lev' ? 'leveraged funds' : 'managed money';
+        const balance = f.net_side === 0 ? 'flat' : f.net_side > 0 ? 'long' : 'short';
+        const tag = node('span','pill att-squeeze',relative ? 'Relative tail' : 'Crowded squeeze');
+        sig.append(tag);
+        const quote = f.asset + (/^UST\d+Y$/.test(f.asset) ? ' yield' : '');
+        const released = f.release_utc.slice(0,16).replace('T',' ') + ' UTC';
+        panel.append(node('strong','',f.contract + (f.tail > 0 ? ' upper' : ' lower') + ' tail → ' + quote + ' ' + arrow(f.quote_side)),
+          node('div','',`CFTC ${f.obs_date} · ${group} net ${balance}`),
+          node('div','',`3y p${f.pctl.toFixed(1)} · z ${f.z >= 0 ? '+' : ''}${f.z.toFixed(2)}`),
+          node('div','muted','Released ' + released));
+        for (const text of live) panel.append(node('div','',text));
+        why.append(panel);
+      }
+      if (ended.length) why.append(node('div','muted',f.asset + ' crowd check expired · ' + ended.join(', ')));
+    }
+  }
+
   function draw(box, d) {
     box.replaceChildren();
     const line = node('p', 'muted small', 'Score 0-100: 35% magnitude, 30% significance, 20% rarity, 15% depth. ' +
       'Top 20: the best 2 from each tab are always in (marked "tab seat" when the score alone would not have made it), the rest by score, at most 8 from one tab; ranks 21-50 follow by score.' +
       missing(d.sources));
     box.append(line);
+    if (d.squeeze_sources) crowdNote(box, d.squeeze_sources);
 
     const counts = {};
     for (const r of d.rows) counts[r.tab] = (counts[r.tab] || 0) + 1;
@@ -127,6 +197,7 @@
         node('td', 'num', sd(r.chg_1m_sd)), similar, node('td', 'small', r.reason),
         node('td', 'small', r.obs_date + time + (stale ? ' (expired, check the tab)' : '')),
         node('td', 'small', (r.also_flagged_by || []).map(k => NAMES[k] || k).join(', ')));
+      markCrowd(sig, tr.children[9], r, d);
       tr.children[3].style.fontWeight = '600';
       if (/^\?view=/.test(r.link || '')) {
         tr.style.cursor = 'pointer';
@@ -341,14 +412,23 @@
           meta.textContent = (view === 'desk_attention' ? 'Unusual vs own history' : scope) +
             ' · built ' + sgt(d.built_at) + (old > MAX_HOURS ? ` · STALE (${Math.floor(old)}h old)` : '');
           if (old > MAX_HOURS) meta.className = 'small warn';
-          if (view === 'desk_attention') return draw(box, d);
-          drawPotential(box, d);
-          // A phone left on this page must retire watch prompts even without another request.
-          const cutoff = Date.parse(d.built_at) + MAX_HOURS * 3600e3 + 1;
-          if (cutoff > now) {
-            const ends = d.rows.map(r => Date.parse(r.x?.stale_after)).filter(t => t > now);
-            expiryTimer = setTimeout(paint, Math.max(1, Math.min(cutoff,...ends) - Date.now()));
+          // Retire a 4H comparison or watch prompt even on a phone left on the page.
+          const ends = [];
+          if (view === 'desk_attention') {
+            draw(box, d);
+            for (const r of d.rows) if (Array.isArray(r.squeezes)) {
+              ends.push(Date.parse(r.x?.stale_after));
+              for (const f of r.squeezes.slice(0,2)) if (Array.isArray(f?.confirmations))
+                for (const c of f.confirmations.slice(0,2)) if (typeof c?.stale_after === 'string') ends.push(Date.parse(c.stale_after));
+            }
+            if (!ends.length) return;
+          } else {
+            drawPotential(box, d);
+            for (const r of d.rows) ends.push(Date.parse(r.x?.stale_after));
           }
+          const cutoff = Date.parse(d.built_at) + MAX_HOURS * 3600e3 + 1;
+          if (cutoff > now)
+            expiryTimer = setTimeout(paint, Math.max(1, Math.min(cutoff,...ends.filter(t => t > now)) - Date.now()));
         }
         paint();
       } catch {

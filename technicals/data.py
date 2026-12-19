@@ -13,7 +13,7 @@ import exchange_calendars as xc
 import numpy as np
 import pandas as pd
 from . import feeds as f
-from . import sdr_feed, swap_calendar, swap_feed, yield_feed
+from . import real_rates, sdr_feed, swap_calendar, swap_feed, yield_feed
 
 OHLC = f.OHLC
 CLOCKS = {
@@ -126,6 +126,7 @@ def clock(s, now):
 
 WEEK_CALENDARS = {
     **EXCHANGES,
+    **{s: "XSIF" for s in real_rates.SYMBOLS},
     **{s: "CMES" for s in f.FUTURES},  # BZ=F is the NYMEX financial contract.
     "DXY": "ICE",
     "HUF5YIRS": "MNB_VIBER",
@@ -138,6 +139,8 @@ def scheduled_dates(name, first_year, last_year):
     last = pd.Timestamp(year=last_year, month=12, day=31)
     if name and name.startswith("SDR:"):
         return pd.DatetimeIndex(sdr_feed.sdr_calendars.business_dates(name[4:], first.date(), last.date()))
+    if name == "XSIF":
+        return pd.DatetimeIndex([d for d in pd.bdate_range(first, last) if real_rates.is_session(name, d.date())])
     if name == "MNB_VIBER":
         return swap_calendar.sessions(first, last)
     if name:
@@ -330,14 +333,16 @@ def get(s, root, now, mode):
     target, week = clock(s, now)
     swap = s in swap_feed.SWAPS
     prints = s in sdr_feed.ASSETS
-    fixing_only = prints or swap or s in f.ECB_CURVE or s in f.CASH_ENERGY or s in f.SLOPES
+    fixing_only = s in real_rates.SYMBOLS or prints or swap or s in f.ECB_CURVE or s in f.CASH_ENERGY or s in f.SLOPES
     state_start = state_last = ""
     state_rows = 0
     try:
         if fixing_only:
             from .fixing_feed import get_closes
 
-            if prints:
+            if s in real_rates.SYMBOLS:
+                loader = real_rates.get_closes
+            elif prints:
                 loader = sdr_feed.get_closes
             elif swap:
                 loader = swap_feed.get_closes
@@ -575,9 +580,9 @@ def get(s, root, now, mode):
         kind, unit = "par_swap_rate", "bp"
     elif s in yield_feed.BONDS:
         kind, unit = "yield", "bp"
-    elif s in f.SLOPES:
+    elif s in f.SLOPES or s in (real_rates.SPREAD, "T10YIE"):
         kind, unit = "curve_spread", "bp"
-    elif s in f.ECB_CURVE:
+    elif s in f.ECB_CURVE or s == "DFII10":
         kind, unit = "fitted_yield", "bp"
     elif s in f.CASH_ENERGY:
         kind, unit = "spot_fixing", "USD/MMBtu" if s == "NATGAS_SPOT" else "USD/bbl"
@@ -622,22 +627,22 @@ def run(root, now, mode, symbols=None, workers=6):
     symbols = symbols or sorted(f.assets())
     logs = []
     rows = []
-    prints = [s for s in symbols if s in sdr_feed.ASSETS]
+    prints = [s for s in symbols if s in sdr_feed.ASSETS or s == real_rates.SPREAD]
     refresh = bool(prints and mode != "replay")
     with ThreadPoolExecutor(workers + int(refresh)) as pool:
         # Fetch new cumulative reports just once while the independent assets refresh.
         warming = pool.submit(sdr_feed.prepare, root, now, mode=mode) if refresh else None
 
         def collect(symbol):
-            if symbol not in sdr_feed.ASSETS or warming is None:
+            if symbol not in prints or warming is None:
                 return get(symbol, root, now, mode)
             error = warming.exception()
-            row, log = get(symbol, root, now, "replay")
+            row, log = get(symbol, root, now, mode if symbol == real_rates.SPREAD else "replay")
             if error is not None:
                 row["reason"] = f"DTCC refresh failed ({type(error).__name__}); " + row["reason"]
             return row, log
 
-        ordered = [s for s in symbols if s not in sdr_feed.ASSETS] + prints
+        ordered = [s for s in symbols if s not in prints] + prints
         results = dict(zip(ordered, pool.map(collect, ordered)))
     for symbol in symbols:
         row, log = results[symbol]

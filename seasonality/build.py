@@ -19,10 +19,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from statistics import stdev
 
 import numpy as np
 
-from . import alignment, core
+from . import alignment, core, screen
 
 SKIP_STATUS = {"source_blocked", "blocked", "unavailable"}
 
@@ -108,8 +109,10 @@ def build(index, rows, out: Path):
     out.mkdir(parents=True, exist_ok=True)
     (out / "deep").mkdir(exist_ok=True)
     series_meta, upcoming, bt, analog, calendars = [], {}, {}, {}, {}
+    unsupported = set()
     skipped = dict(short=0, error=0)
     short_ids = []
+    screened = []
     for m, d, c in rows:
         try:
             s = core.Series(m, d, c)
@@ -143,7 +146,12 @@ def build(index, rows, out: Path):
                                     stale=m.get("stale") or 0, years=full_years,
                                     year_rolls=alignment.year_rolls(s, entries),
                                     month_end_5d=alignment.digest5(deep["month_end"])))
+            control = deep["month_end"]
+            for row in control.get("entries", []):
+                if row and row.get("unsupported"):
+                    unsupported.add((control["calendar"], row["entry"][:4]))
             upcoming[sid], bt[sid], analog[sid] = windows, replay, matches
+            screened.append((m, s))
             calendars.setdefault(g, {})[sid] = dict(m={str(k): v for k, v in months.items()},
                                                    w={str(k): v for k, v in weeks.items()})
         except Exception as exc:  # noqa: BLE001
@@ -156,6 +164,7 @@ def build(index, rows, out: Path):
                 hits=core.HITS, meds=core.MEDS, bt_sessions=core.BT_SESSIONS, paths=core.PATHS,
                 analog_fwd=core.ANALOG_FWD, years=core.YEARS,
                 coverage=dict(index=len(index.get("series", [])), loaded=len(rows), built=len(series_meta), **skipped),
+                month_end_unsupported=[dict(calendar=k, year=y) for k, y in sorted(unsupported)],
                 short=sorted(short_ids),
                 groups=[dict(name=g, file=f"calendar_{slug(g)}.json",
                              count=sum(x["group"] == g for x in series_meta)) for g in groups],
@@ -163,6 +172,15 @@ def build(index, rows, out: Path):
     if not series_meta:
         raise ValueError("No complete seasonality series")
     write(out / "upcoming.json", upcoming)
+    # Whole-year screen for the seasonal story study (seasonality/screen.py). Never fails the tab.
+    try:
+        t1 = time.time()
+        doc = screen.run(screened, asof)
+        doc["seconds"] = round(time.time() - t1)
+        write(out / "screen.json", doc)
+        print(f"screen: {doc['n_episodes']} episodes from {doc['tests']} tests in {doc['seconds']} s", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001
+        print(f"screen failed: {type(exc).__name__}: {exc}", file=sys.stderr)
     write(out / "bt.json", bt)
     write(out / "analogs.json", analog)
     for g in groups:
@@ -170,6 +188,8 @@ def build(index, rows, out: Path):
     # The public branch can advance while a reader has an older edition open.
     # Hash only the derived files for this edition, never any History inputs.
     files = ["upcoming.json", "bt.json", "analogs.json"]
+    if (out / "screen.json").exists():
+        files.append("screen.json")
     files.extend(g["file"] for g in meta["groups"])
     files.extend(f"deep/{slug(s['id'])}.json" for s in series_meta)
     meta["sha256"] = {p: hashlib.sha256((out / p).read_bytes()).hexdigest() for p in files}
@@ -186,33 +206,43 @@ def write(path: Path, obj):
 
 def summary(out, meta, upcoming):
     """Plain-text top list for the desk pack: 3Y and 5Y 100% hit, 5D from today, |median| >= 0.4 (x10 for bp)."""
-    lines = [f"SEASONALITY as of {meta['asof']} (entry at that close, per-year windows, own-history only)"]
+    lines = [f"SEASONALITY as of {meta['asof']} (entry at that close, per-year windows, own-history only). "
+             "Top 25 by score = |median| / sample SD of the five annual 5D moves. Zero SD ranks last. Ties by ID."]
+    h = meta.get("horizons", core.HORIZONS).index(5)
     hits = []
     eligible = 0
     for x in meta["series"]:
         r = upcoming.get(x["id"])
         if not r:
             continue
-        vals5 = [v for v in r[0][1][:5] if v is not None]
-        vals3 = [v for v in r[0][1][:3] if v is not None]
+        vals5 = [v for v in r[0][h][:5] if v is not None]
+        vals3 = [v for v in r[0][h][:3] if v is not None]
         st5, st3 = core.stats(vals5), core.stats(vals3)
         if not st5 or st5["n"] < 5 or not st3 or st3["n"] < 3:
             continue
         eligible += 1
         thr = core.threshold(x["unit"], 0.4) * x["scale"]
         if st5["hit"] == 5 and st3["sign"] == st5["sign"] and abs(st5["med"]) >= thr:
-            hits.append((abs(st5["med"]) / x["scale"], x, st5))
-    hits.sort(key=lambda t: -t[0])
-    for _, x, st in hits[:25]:
+            # Both terms use the same stored ticks. Keep the economic size
+            # filter separate from the cross-series ordering.
+            sd = stdev(vals5)
+            score = abs(st5["med"]) / sd if sd else 0
+            hits.append((score, x, st5, thr))
+    hits.sort(key=lambda t: (-t[0], t[1]["id"]))
+    for score, x, st, thr in hits[:25]:
         u = x["unit"]
+        unit = "%" if u == "%" else " " + u
+        rank = f"{score:.2f}x" if score else "n/a (zero SD)"
         flags = []
         if x['last'] < meta['asof']:
             flags.append('older close')
+        if x.get("stale"):
+            flags.append(f"stale by {x['stale']} session{'s' if x['stale'] != 1 else ''}")
         if x['status'] != 'ok':
             flags.append(x['status'] or 'unconfirmed')
         suffix = ', '.join([x['last'], *flags])
         lines.append(f"{x['id']} {'UP' if st['sign'] > 0 else 'DOWN'} 5D: 5/5 years, median {st['med'] / x['scale']:+.2f}"
-                     f"{'%' if u == '%' else ' ' + u} ({suffix})")
+                     f"{unit} ({suffix}) | threshold {thr / x['scale']:.2f}{unit} | score {rank}")
     lines.append(f"{len(hits)} of {eligible} eligible series pass both filters. "
                  f"Fair signs alone imply ~{eligible * 2 / 32:.0f} at 5/5 before the magnitude filter.")
     (out / "seasonality_summary.txt").write_text("\n".join(lines) + "\n")
@@ -224,6 +254,8 @@ def main():
     ap.add_argument("--demo", action="store_true")
     a = ap.parse_args()
     index, rows = demo_history() if a.demo else load_history()
+    if not a.demo and any(d.year == 2027 for d in core.weekdays_after(date.fromisoformat(index["asof"]), core.OFFSETS)):
+        alignment.load_india_2027()
     meta = build(index, rows, Path(a.out))
     print(json.dumps(dict(asof=meta["asof"], **meta["coverage"], seconds=meta["seconds"])))
 

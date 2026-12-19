@@ -121,3 +121,10 @@ The 15 December 03:07 UTC [public Drivers receipt](https://github.com/mayank2011
 ## MUFG relay (17 Dec 2026)
 
 MUFG AM refuses GitHub-hosted runners (robots.txt request answered 403), so the 41 registered MUFG classes never reached the job. A scheduled Claude cloud routine, whose network MUFG answers, runs `python -m flows.mufg_relay` before each job. It downloads every class, runs this same engine (anchors, review flags, weekly exclusions, global US weights) at a constant ¥150 conversion so the $25m review threshold keeps about its size, and publishes only three yen bucket totals (unhedged US, hedged US, US share of global funds) with summed yen assets to `flows-mufg/mufg.json`. When the job's own MUFG request is refused, it reads that file and treats each bucket as one Japanese class converted at the desk USDJPY close. Replaying the relay against the direct calculation under a varying USDJPY path gave identical daily totals (max difference 0.0). Only a redemption the issuer confirms (listed in `mufg_closed.csv` with its evidence) is zero-filled after its last report; any other class that stops publishing holds the whole relay at its last report. Relay buckets never count as matched classes in the four-week comparison, because their constituents' launches and quarantines are not visible; they fall under excluded. A stale relay holds back the Japanese as-of date, so the panel shows it rather than guessing. MUFG joining for the first time revises published Japanese history once.
+
+## One publisher down (18 Dec 2026)
+
+A Japanese publisher that stops answering (Sumitomo Mitsui DS planned maintenance from 17 Dec 2026 returned
+HTTP 503) no longer freezes the release. Its classes leave the whole history for that run, it is listed in
+`excluded_issuers`, and the scope line on the Drivers tab says coverage is incomplete. It rejoins on the first
+run it answers. SSGA (the only Europe source), a lost origin, bad files and any other class loss still fail closed.

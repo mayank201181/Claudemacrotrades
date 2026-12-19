@@ -80,7 +80,8 @@ def panel():
 def test_union_and_yield_scale():
     f, doc, _, bars = fixture("UST10Y")
     frames, groups, origins = src.canonical({"US10Y": f}, {"UST10Y": bars}, doc)
-    assert set(groups) == {m.ALIASES.get(k, k) for k in src.feeds.assets()} | {r["id"] for r in tl.ASSETS}
+    trend_keys = src.feeds.assets().keys() - {"DFII10", "T10YIE", "USD5YSPREAD"}
+    assert set(groups) == {m.ALIASES.get(k, k) for k in trend_keys} | {r["id"] for r in tl.ASSETS}
     assert "US10Y" not in frames and origins["UST10Y"] == "tl1"
     assert np.allclose(frames["UST10Y"].close, 100*f.close)
     assert groups["USDKRW"] == "asia_fx" and groups["USDMXN"] == "em_fx"

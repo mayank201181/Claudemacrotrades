@@ -16,14 +16,16 @@ ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness
 import datetime as dt
 import hashlib
 import json
+import math
 import re
-from statistics import median
+from statistics import median, stdev
 import urllib.request
 
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
 UA = {"User-Agent": "MacroDesk/DeskPack"}
 ATTENTION_PATH = "attention-data/desk_attention.txt"
 ATTENTION_LIMIT = 5000
+SQUEEZE_PATH = "attention-data/desk_attention.json"
 POTENTIAL_PATH = "attention-data/potential_trades.txt"
 EDITION_LIMITS = {ATTENTION_PATH: ATTENTION_LIMIT, POTENTIAL_PATH: 3000}
 # Daily market series are already in the market pack; the Countries section keeps the macro releases.
@@ -34,7 +36,12 @@ SLOW = ("annual", "semiannual", "fiscal monitor", "triennial", "budget", "event"
 def get(path, as_json=True, timeout=60):
     with urllib.request.urlopen(urllib.request.Request(RAW + path, headers=UA), timeout=timeout) as r:
         # Bound both ranked feeds before decoding (up to four UTF-8 bytes per character).
-        b = r.read(4 * EDITION_LIMITS[path] + 1) if path in EDITION_LIMITS else r.read()
+        if path == SQUEEZE_PATH:
+            b = r.read(2_000_001)
+            if len(b) > 2_000_000:
+                raise ValueError("Oversized desk edition")
+        else:
+            b = r.read(4 * EDITION_LIMITS[path] + 1) if path in EDITION_LIMITS else r.read()
     return json.loads(b) if as_json else b.decode("utf-8")
 
 
@@ -119,6 +126,56 @@ def sample_line(doc, today, kind, label=fresh_label, now=None):
         return invalid
 
 
+def rmb_line(doc, now):
+    """Use the Drivers cut for both legs. No earlier release or undated prior can supply the fixing gap."""
+    from zoneinfo import ZoneInfo
+
+    def day(value):
+        d = dt.date.fromisoformat(value)
+        if d.isoformat() != value:
+            raise ValueError
+        return d
+
+    def number(x, cap):
+        return type(x) in (int, float) and abs(x) <= cap
+
+    try:
+        r = doc["rmb"]
+        end = day(r["as_of"])
+        ny = ZoneInfo("America/New_York")
+        mark = dt.datetime.combine(end, dt.time(17), ny)
+        built = dt.datetime.fromisoformat(doc["built_at"])
+        expiry = dt.datetime.fromisoformat(r["next_close"])
+        due = expiry.astimezone(ny)
+        if (expiry.utcoffset() != dt.timedelta() or not mark <= built <= now
+                or due.time() != dt.time(17) or due.weekday() >= 5
+                or not 0 < (due.date()-end).days <= 15 or end.weekday() >= 5
+                or not all(mark <= dt.datetime.combine(day(doc["input_dates"][k]), dt.time(17), ny) <= built
+                           for k in ("USDCNH", "USDCNY"))):
+            raise ValueError
+        label = f"USDCNH − USDCNY {end} NY17"
+        if now >= due:
+            days = (now.astimezone(dt.timezone.utc)-expiry).days + 1
+            return f"{label} · STALE by {days} calendar day{'s' if days != 1 else ''}, withheld"
+        if (type(r["n"]) is not int or not 60 <= r["n"] <= 252 or not day(r["first"]) < day(r["last"]) < end
+                or not number(r["basis"], 120000) or not number(r["pct"], 100) or r["pct"] < 0):
+            raise ValueError
+        line = f"{label} · {r['basis']:+.1f} pips P{r['pct']:.1f} vs {r['n']} prior"
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return "USDCNH − USDCNY · comparison unavailable"
+    try:
+        q = r["fix"]
+        days = (end-day(q["base"])).days
+        if (q["d"] != r["as_of"] or days not in (7, 28) or r[f"w{days//7}"]["base"] != q["base"]
+                or not all(number(q[k], 240000) for k in ("cnh", "cny", "cnh_change", "cny_change"))
+                or abs(q["cnh"]-q["cny"]-r["basis"]) > .101):
+            raise ValueError
+        return (line + f" · spot − PBoC 09:15 Shanghai fix (CNH then CNY) {q['cnh']:+.1f}/{q['cny']:+.1f} pips "
+                f"(Δ{days//7}w {q['cnh_change']:+.1f}/{q['cny_change']:+.1f} vs {q['base']})")
+    except (KeyError, TypeError, ValueError):
+        return line + " · matched PBoC gap unavailable"
+
+
 def fmt(x, nd=2):
     if x is None:
         return "n/a"
@@ -129,7 +186,7 @@ def fmt(x, nd=2):
 
 
 def driver_comparisons(today, now=None):
-    """At most four dated comparisons. Embedded once by bundle 2g."""
+    """At most five dated comparisons. Embedded once by bundle 2g."""
     now = now or dt.datetime.now(dt.timezone.utc)
     out = []
 
@@ -156,8 +213,9 @@ def driver_comparisons(today, now=None):
         d = get("drivers-data/drivers.json", timeout=10)
         issued = published(d["built_at"])
         targets = {t["key"]: t for t in d["targets"]}
+        risk = d.get("dollar", {}).get("risk", {})
     except Exception:
-        targets = {}
+        targets, risk = {}, {}
     try:
         p = targets["NKY"]["tokyo"]
         r = next(k for k in p["rows"] if k["key"] == "SPX")
@@ -177,6 +235,8 @@ def driver_comparisons(today, now=None):
                    f"rolling / frozen {pair(m['resid_1m'], q['residual'], 1000)} pp")
     except Exception:
         out.append("SPX refit comparison unavailable")
+    if targets and d.get("rmb") is not None:
+        out.append(rmb_line(d, now))
     try:
         d = get("flows-data/flows.json", timeout=10)
         m = d["matched_4w"]
@@ -198,7 +258,81 @@ def driver_comparisons(today, now=None):
                        f"{pair(q['prior']['pct'], q['latest']['pct'], 10000)} % of opening assets")
     except Exception:
         out.append("Matched flows unavailable or incomplete")
+    try:
+        end = stamp(risk["to"])
+        pct = risk["hinge60_pct5y"]
+        if end > issued or type(pct) is not int or not 0 <= pct <= 100:
+            raise ValueError
+        slopes = pair(risk["hedge60"], risk["hinge60"], 100)
+        out.append(f"DXY % per −1% SPX, 60d to {end} ({fresh_label(end, today)}), down-only (R37) / "
+                   f"full sample (shared intercept) {slopes}, latter p{pct} vs 5y")
+    except Exception:
+        out.append("DXY haven comparison unavailable")
     return out
+
+
+def cftc_exposures(data, date):
+    """Called inside the CFTC release gate. Keep the three risk comparisons independent."""
+    x = data["meta"].get("exposures")
+    if not x:  # Older publication
+        return ""
+    withheld = f"C RISK · {date} · incomplete or mismatched data, comparisons withheld\n"
+    try:
+        day = dt.date.fromisoformat(date)
+        switch = dt.date(2026, 12, 14)
+        prior = day - dt.timedelta(weeks=1)
+        transition = prior < switch <= day
+        if transition:
+            prior = switch - dt.timedelta(days=6)
+        if (day.weekday() not in ((0, 2) if day >= switch else (1,))
+                or x["d"] != date or x["from"] != prior.isoformat()):
+            return withheld
+        stamp = f"{day:%a} {date} vs {prior:%a} {prior}" + (" transition" if transition else "")
+        valid = {r["key"] for r in data["rows"] if r["d"] == date and r.get("report") == "tff"
+                 and type(r["g"].get("lev", {}).get("net")) is int}
+
+        def valid_numbers(obj, fields, types=(int, float)):
+            return all(type(obj.get(f)) in types and abs(obj[f]) < 1e16 for f in fields)
+
+        def pair(obj, field, change="chg", scale=1):
+            if not valid_numbers(obj, (field, change), (int,) if scale == 1 else (int, float)):
+                return "—"
+
+            def show(v):
+                if not v:
+                    return "0" if scale == 1 else "0.00"
+                if scale == 1:
+                    return f"{v:+,}"
+                if 0 < abs(v/scale) < .005:
+                    return "+<0.01" if v > 0 else "−<0.01"
+                return f"{v/scale:+.2f}"
+            return f"{show(obj[field])} (Δ {show(obj[change])})"
+
+        fx = x["usd"]["lev"]
+        g10, em = set("EUR JPY GBP CHF CAD AUD NZD".split()), set("MXN BRL ZAR".split())
+        covered = valid - set(fx["missing"]) if isinstance(fx["missing"], list) else set()
+        for name, basket in (("G10", g10), ("EM", em)):
+            if not valid_numbers(fx.get(name, {}), ("usd", "chg"), (int,)):
+                covered -= basket
+        usd = " · ".join(f"{k} " + (pair(fx.get(k, {}), "usd", scale=1e9) if keys <= covered else "—")
+                         for k, keys in (("G10", g10), ("EM", em), ("total", g10 | em)))
+        rates = x["ust"]["lev"]
+        keys = {"UST2", "UST5", "UST10", "ULTRA10", "BOND", "ULTRA"}
+        complete = keys <= valid and all(valid_numbers(rates.get(k, {}), ("dv01", "dv01_chg", "ty", "ty_chg"))
+                                         for k in keys | {"total"})
+        total = rates["total"] if complete else {}
+        risk = ("$m/bp " + pair(total, "dv01", "dv01_chg", 1e6) + " · TY k (6½y proxy) "
+                + pair(total, "ty", "ty_chg", 1e3))
+        options = " · ".join(k + " " + (pair(x["wedge"].get(k, {}).get("lev", {}), "net") if k in valid else "—")
+                             for k in ("EUR", "JPY", "UST10"))
+        lines = [
+            f"C USD · {stamp} · lev FX futures $bn (+ long USD, NY17, ex DXY) · {usd}",
+            f"C UST · {stamp} · lev 6 futures est. DV01 (+ duration, includes basis) · {risk}",
+            f"C WEDGE · {stamp} · lev combined less futures net, delta-equiv contracts · {options}",
+        ]
+        return "".join(s + "\n" for s in lines) if all(len(s) <= 240 for s in lines) else withheld
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+        return withheld
 
 
 def pct10(row):
@@ -206,7 +340,31 @@ def pct10(row):
     return row.get("pct") if p is None else p
 
 
-def cftc_line(now):
+def cftc_flow(rows, date):
+    """One same-weekday, non-Treasury speculative flow from a verified release."""
+    day = dt.date.fromisoformat(date)
+    prior = (day - dt.timedelta(weeks=1)).isoformat()
+    leg = {0: "Mon vs Mon", 1: "weekly", 2: "Wed vs Wed"}.get(day.weekday())
+    candidates = []
+    for r in rows:
+        if (not leg or r.get("flow_leg") != leg or r.get("d") != date or r.get("wk_ago") != prior
+                or r.get("grp") == "UST" or not re.fullmatch("[A-Z0-9_]{1,16}", r.get("key", ""))):
+            continue
+        group = "lev" if r.get("report") == "tff" else "mm"
+        g = r.get("g", {}).get(group, {})
+        z, n = g.get("fz"), g.get("flow_n")
+        if (not g.get("flow_span") and type(z) in (int, float) and abs(z) <= 13
+                and type(n) is int and 100 <= n <= 156):
+            candidates.append((abs(z), r["key"], group, z, n))
+    title = f"C FLOW · {date}"
+    if not candidates:
+        return title + " · no complete weekly comparison"
+    _, key, group, z, n = max(candidates)
+    return (f"{title} · largest absolute non-Treasury speculative flow z · {key} {group} {z:+.2f} "
+            f"({leg} from {prior}, {n} weekly changes)")
+
+
+def cftc_line(now, *, include_flow=False):
     """One non-Treasury gap. Print matched ranks only before the next scheduled release."""
     try:
         data = get("cftc-data/cftc.json", timeout=12)
@@ -218,7 +376,9 @@ def cftc_line(now):
                 dt.datetime.fromisoformat(m["generated"].replace("Z", "+00:00")) <= now <
                 dt.datetime.fromisoformat(m["next_release_utc"])):
             return title + " · stale or unverified release, comparisons withheld"
+        flow = "\n" + cftc_flow(data["rows"], date) if include_flow else ""
         eligible = []
+        title = cftc_exposures(data, date) + title
         for r in data["rows"]:
             j = r.get("joint", {})
             if (r.get("grp") == "UST" or r["d"] != date or j.get("d") != date or
@@ -228,11 +388,11 @@ def cftc_line(now):
             if all(0 <= x <= 100 for x in p + [j["gap"]]) and -100 <= j["chg4"] <= 100:
                 eligible.append((j["gap"], r["key"], p, j["chg4"], dt.date.fromisoformat(j["prev_d"])))
         if not eligible:
-            return title + " · no complete joint comparison"
+            return title + " · no complete joint comparison" + flow
         gap, key, p, delta, prev = max(eligible)
         return (f"{title} · widest non-Treasury net/OI rank gap with Δ4w · {key} {gap:.1f} pts "
                 f"({delta:+.1f} vs {prev}) · lev/AM/Legacy NC {'/'.join(f'{v:.1f}' for v in p)} "
-                "on 156 common weeks, categories overlap")
+                "on 156 common weeks, categories overlap" + flow)
     except Exception:
         return f"C CFTC · unavailable as of {now.date()} UTC"
 
@@ -240,9 +400,75 @@ def cftc_line(now):
 ATTENTION_MAX_AGE_H = 20
 
 
-def attention_section(now):
+def squeeze_line(now, built):
+    """First active matched leg in desk order, with both observation clocks."""
+    label = f"B0 CROWD CHECK · {built:%Y-%m-%d %H:%M} SGT"
+    unavailable = label + " · unavailable or stale"
+    try:
+        doc = get(SQUEEZE_PATH, timeout=8)
+        if (doc["built_at"] != built.isoformat() or doc["as_of"] != str(built.date())
+                or not dt.timedelta() <= now - built < dt.timedelta(hours=ATTENTION_MAX_AGE_H)
+                or not isinstance(doc["rows"], list) or not len(doc["rows"]) == doc["count"] <= 50):
+            return unavailable
+        sources = doc["squeeze_sources"]
+        if sources["cftc"] is not True or not (sources["trend"] is True or sources["technicals-h4"] is True):
+            return unavailable
+        retired = False
+        for row in doc["rows"]:
+            expiry = row["x"].get("stale_after")
+            if row["stale"] is not False or (expiry and dt.datetime.fromisoformat(expiry) <= now):
+                retired |= bool(row.get("squeezes"))
+                continue
+            for f in row.get("squeezes", []):
+                p, z, net, side = f["pctl"], f["z"], f["net_side"], f["quote_side"]
+                asset, contract = f["asset"], f["contract"]
+                release = dt.datetime.fromisoformat(f["release_utc"])
+                day = dt.date.fromisoformat(f["obs_date"])
+                if (not all(re.fullmatch(r"[A-Z][A-Z0-9_]{1,11}", v) for v in (asset, contract))
+                        or not all(type(v) in (int, float) for v in (p, z))
+                        or not 0 <= p <= 100 or not abs(z) <= 13
+                        or not all(type(v) is int and v in (-1, 0, 1) for v in (side, net, f["tail"]))
+                        or not day < release.date() or release > built or release.utcoffset() != dt.timedelta()):
+                    return unavailable
+                tail = int(z >= 1.8 or p >= 90) - int(z <= -1.8 or p <= 10)
+                inverted = re.fullmatch(r"USD[A-Z]{3}|UST\d+Y", asset)
+                if not tail or f["tail"] != tail or side != (-tail if inverted else tail):
+                    return unavailable
+                group = {"lev": "leveraged funds", "mm": "managed money"}[f["group"]]
+                balance = {1: "long", 0: "flat", -1: "short"}[net]
+                kind = "crowded squeeze" if net == tail else "relative tail only"
+                for c in f["confirmations"]:
+                    end = dt.datetime.fromisoformat(c["bar_end_utc"])
+                    frame = c["frame"]
+                    source = {"D": "trend", "H4": "technicals-h4"}[frame]
+                    stale = dt.datetime.fromisoformat(c["stale_after"])
+                    if (sources[source] is not True or not release < end <= built
+                            or end.utcoffset() != dt.timedelta() or stale.utcoffset() != dt.timedelta() or stale <= now
+                            or type(c["momentum"]) is not bool or not isinstance(c["cta"], list)
+                            or (frame == "H4" and c["cta"])):
+                        retired = True
+                        continue
+                    if c["momentum"] is True:
+                        event = "TL1 momentum turn"
+                    elif (frame == "D" and c["cta"] and c["cta"][0] in
+                          {"ma20", "ma50", "ma100", "ma200", "ma5_35", "donchian20", "donchian55"}):
+                        event = "CTA proxy flip " + c["cta"][0].upper().replace("_", "/")
+                    else:
+                        continue
+                    stamp = "4H " if frame == "H4" else "daily "
+                    stamp += f"{end:%Y-%m-%d %H:%M} UTC" if frame == "H4" or end.date() == release.date() else str(end.date())
+                    return (f"{label} · first {kind} by desk rank · CFTC {contract} {day} {group} net {balance}, "
+                            f"3y p{p:.1f} z{z:+.2f} · {asset} tail {'↑' if side > 0 else '↓'} vs "
+                            f"{stamp} {event} {'↓' if side > 0 else '↑'}")
+        return label + (" · expired or unverified matches withheld" if retired else " · no active match on available inputs")
+    except Exception:
+        return unavailable
+
+
+def attention_section(now, *, include_crowd=False):
     return _ranked_section(now, ATTENTION_PATH, "DESK ATTENTION", "B DESK ATTENTION",
-                           "INPUT ONLY: use for commentary and ideas, do not reprint the list (Attention tab has it)")
+                           "INPUT ONLY: use for commentary and ideas, do not reprint the list (Attention tab has it)",
+                           include_crowd=include_crowd)
 
 
 def potential_section(now):
@@ -250,7 +476,7 @@ def potential_section(now):
                            "INPUT: judge, may card as a run-up or event trade with the catalyst named, do not reprint the list")
 
 
-def _ranked_section(now, path, label, title, usage):
+def _ranked_section(now, path, label, title, usage, *, include_crowd=False):
     """Use each publication's own clock and ranked rows in both the pack and bundle section 2g."""
     try:
         text = get(path, as_json=False, timeout=12)
@@ -279,9 +505,30 @@ def _ranked_section(now, path, label, title, usage):
             if (not item or item[1] != str(i) or not row.isprintable()
                     or dt.date.fromisoformat(item[2]) > built.date()):
                 raise ValueError("Invalid rank or observation")
+        if include_crowd:
+            heading = squeeze_line(now, built) + "\n" + heading
         return "\n".join([heading, *rows]) if rows else heading + " · 0 items"
     except Exception:
         return f"{title} · unavailable at {now.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M} UTC"
+
+
+def sg_revenue(today, row, fetch_age):
+    """One dated receipts comparison for both the desk pack and bundle section 2g."""
+    name = "Singapore government operating revenue"
+    day, value = row.get("d"), row.get("v")
+    age = age_days(day, today)
+    if (age is None or age < 0 or row.get("u") != "% y/y" or
+            type(value) not in (int, float) or not math.isfinite(value)):
+        return f"{name} y/y unavailable on {today}"
+    if (fetch_age not in (0, 1) or row.get("st") != "ok" or row.get("lag") or age > 75):
+        return f"{name} y/y · {day} · STALE, reading withheld"
+    change = row.get("chg")
+    context = (f" · {change:+.2f} pp over 3m" if type(change) in (int, float)
+               and math.isfinite(change) else "")
+    rank = pct10(row)
+    if type(rank) in (int, float) and 0 <= rank <= 100:
+        context += f" · 10y pct {rank:.0f}"
+    return f"{name} · {day} · {value:+.2f}% y/y{context}"
 
 
 def countries(today, out, index):
@@ -297,6 +544,10 @@ def countries(today, out, index):
     rows = d.get("rows") or []
     by = {(r.get("c"), r.get("i")): r for r in rows}
     cal = d.get("cal") or []
+    sg_level = ("Singapore", "monthly_fiscal")
+    sg_growth = ("Singapore", "government_operating_revenue_yoy")
+    if sg_level in by or sg_growth in by:
+        out.append(sg_revenue(today, by.get(sg_growth, {}), a))
 
     out.append("1a RELEASES DUE YESTERDAY OR TODAY (Countries calendar) with the latest value on the page. A period older than "
                "the release means the page has not caught the print yet: get the actual from the feeds or the source.")
@@ -312,6 +563,9 @@ def countries(today, out, index):
             if not r:
                 continue
             n += 1
+            if (c["c"], i) in (sg_level, sg_growth):
+                out.append(f"- Singapore {c['d']} {c.get('ev')} ({c.get('per')}), see operating revenue above")
+                continue
             out.append(f"- {c['c']} {c.get('d')} {c.get('t') or ''} {c.get('ev')} ({c.get('per')}): {i} {fmt(r.get('v'))} "
                        f"[{r.get('u', '')[:60]}] period {r.get('d')}, change {fmt(r.get('chg'))} ({r.get('dir')}), "
                        f"10y pct {fmt(pct10(r), 0)}")
@@ -323,6 +577,8 @@ def countries(today, out, index):
                "at most 75 days old (market series excluded, the market pack has them). Evidence for themes, never a signal.")
     ext = []
     for r in rows:
+        if (r.get("c"), r.get("i")) in (sg_level, sg_growth):
+            continue  # receipts compared once above, never rank the trending level
         if r.get("st") != "ok" or r.get("b") in MARKET_BLOCKS:
             continue
         f = str(r.get("f") or "").lower()
@@ -362,6 +618,81 @@ def countries(today, out, index):
         out.append("- none")
 
 
+def fx_option_line(doc, today, label=fresh_label, now=None):
+    """One checked smile and event read. Also used by bundle 2c."""
+    def finite(x, lo, hi):
+        return type(x) in (int, float) and lo <= x <= hi
+
+    def count(x, lo, hi=1_000_000):
+        return type(x) is int and lo <= x <= hi
+
+    def day(stamp):
+        d = dt.date.fromisoformat(stamp)
+        if stamp != d.isoformat():
+            raise ValueError
+        return d
+
+    invalid = f"FX options · DTCC unavailable on {today}"
+    try:
+        clock = (now or dt.datetime.combine(today, dt.time(), dt.timezone.utc)).astimezone(dt.timezone.utc)
+        x, context = doc["fx_options"], doc["dtcc_compare"]
+        report, due = day(x["report_date"]), day(x["due_date"])
+        if not (x["report_date"] == context["report_date"] and x["due_date"] == context["due_date"]
+                and report <= due < min(clock.date(), today) and due <= day(doc["as_of"]) <= today):
+            return invalid
+        prefix = f"FX options · DTCC {report} ({label(str(report), today)})"
+        if report < due:
+            return prefix + f" · report late vs {due}, estimates withheld"
+        if not count(x["week_days"], 1, 5):
+            return prefix + " · wing history pending or unavailable"
+        terms = {5: "1W", 10: "2W", 21: "1M", 42: "2M", 63: "3M", 126: "6M", 252: "1Y"}
+        currencies = {"FOMC": "USD", "US CPI": "USD", "BoJ": "JPY", "ECB": "EUR"}
+        result = []
+        for key in ("smile", "moves"):
+            move = key == "moves"
+            for r in x[key]:
+                symbol, v, n = r["symbol"], r["value"], r["prior_n"]
+                if not (re.fullmatch("[A-Z]{6}", symbol) and r["state"] == "ok" and r["date"] == str(report)
+                        and r["basis"] in ("forward", "spot") and type(r["ndo"]) is bool
+                        and finite(v, 0 if move else -150, 150) and count(n, 1, 523 if move else 104)):
+                    return invalid
+                basis = (" NDO" if r["ndo"] else "") + (" F=spot" if r["basis"] == "spot" else "")
+                if n >= 20 and finite(r["p"], 0, 100):
+                    ref = f"p{r['p']:.0f}/{n}"
+                elif n < 20 and r["p"] is None and finite(r["change"], -300, 300):
+                    ref = f"Δ1W {r['change']:+.2f}" + ("pp" if move else "v")
+                else:
+                    return invalid
+                if move:
+                    events = [e for e in x["events"] if currencies[e["name"]] in (symbol[:3], symbol[3:])]
+                    if not (x["calendar"] == "verified" and events and [e["name"] for e in events] == r["events"]
+                            and count(r["week_n"], 3) and count(r["month_n"], 3)
+                            and count(r["week_min"], 3, 10) and count(r["month_min"], 20, 40)):
+                        return invalid
+                    for event in events:
+                        gap = (day(event["date"])-report).days
+                        if not 1 <= gap <= 7 or gap >= r["week_min"]:
+                            return invalid
+                    if any(dt.datetime.fromisoformat(e["cutoff_utc"]) <= clock for e in events):
+                        continue
+                    names = "+".join(f"{e['name']} {e['date'][5:]}" for e in events)
+                    size = "<0.01" if 0 < v < .005 else f"{v:.2f}"
+                    result.append(f"{symbol}{basis} {names} excess 1σ {size}% {ref} n {r['week_n']}/{r['month_n']} W/M")
+                else:
+                    bf = r["metric"] == "bf"
+                    if not (r["metric"] in ("rr", "bf") and count(r["n"], 3)
+                            and count(r["n_call"], r["n"]) and count(r["n_put"], r["n"])
+                            and (not bf or count(r["n_atm"], r["n"])) and 0 <= (report-day(r["start"])).days <= 6):
+                        return invalid
+                    name = "smile BF25" if bf else "RR25 base C−P"
+                    result.append(f"{symbol}{basis} {terms[r['tenor']]} {x['week_days']}/5d {name} {v:+.2f}v {ref} n {r['n']}")
+                if move or len(result) == 2:
+                    break
+        return prefix + " · " + (" · ".join(result) if result else "no matched 25Δ or event comparison")
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+        return invalid
+
+
 def vol(today, out, index, now=None):
     try:
         v = get("vol-data/brief.json")
@@ -372,6 +703,8 @@ def vol(today, out, index, now=None):
     index.append(f"vol-data/brief.json: as of {v.get('as_of')} ({fresh_label(v.get('as_of'), today)})")
     if v.get("dtcc_compare"):
         out.append(sample_line(v, today, "dtcc_compare", now=now))
+    if v.get("fx_options"):
+        out.append(fx_option_line(v, today, now=now))
     def observed(stamp, ratio=None):
         if ratio:
             # Older briefs put the two dates only in the reading.
@@ -381,7 +714,7 @@ def vol(today, out, index, now=None):
                 return (f" [through {stamp or 'undated'} RV: {fresh_label(stamp, today)}"
                         f" | IV {iv or 'undated'}: {fresh_label(iv, today)}]")
         return f" [through {stamp or 'undated'}: {fresh_label(stamp, today)}]"
-    out.append("Only rankings over at least 60 prior observations. Percentiles are the asset's own history; IV from DTCC "
+    out.append("IV and IV/RV rankings below require at least 60 prior observations. Percentiles are the asset's own history; IV from DTCC "
                "or the listed index, RV realised. Use beside the pricer and R18 twins; never a trade by itself.")
     for key, title in (("iv_high", "IV HIGH"), ("iv_low", "IV LOW"), ("iv_rv_high", "IV/RV RICH"), ("iv_rv_low", "IV/RV CHEAP")):
         items = [x for x in v.get(key) or [] if (x.get("n") or 0) >= 60][:4]
@@ -407,14 +740,74 @@ def freshness(path, label, today, index, out, note):
         out.append(f"{label}: unavailable. {note}")
 
 
+# One public Asia file serves the cash ratios and these separately timed observations.
+_ASIA_ROWS = {
+    "tx": ("tw_foreign", "TAIFEX TX foreign incl Mainland net OI contracts", 0, {"contracts": ""}),
+    "hk_balance": ("hk_southbound", "HKMA closing balance HKD bn", 3, {"hkd_bn": ""}),
+    "hibor_sofr": ("hk_southbound", "1M HIBOR−O/N SOFR bp", 2, {"bp": ""}),
+    "hibor_sofrai": ("hk_southbound", "1M HIBOR−30d compounded SOFR bp", 2, {"bp": ""}),
+    "in_equity": ("in_fpi_equity", "NSDL equity USD mn", 2, {"secondary": "secondary ", "primary": "primary & others "}),
+    "in_debt": ("in_fpi_debt", "NSDL debt USD mn", 2, {"far": "FAR ", "general": "general ", "vrr": "VRR "}),
+}
+
+
+def _asia_observation(p, row, built, now, today):
+    parent, label, digits, names = _ASIA_ROWS[row["id"]]
+    d, base = (dt.date.fromisoformat(row[k]) for k in ("as_of", "compared_to"))
+    issued, expires = (dt.datetime.fromisoformat(row[k]) for k in ("available_at", "expires_at"))
+    sgt = dt.timezone(dt.timedelta(hours=8))
+    if (p.get("id") != parent or row.get("status") != "current" or row.get("expected") != str(d)
+            or not (d <= today and 7 <= (d - base).days <= 21 and issued <= built <= now < expires)
+            or not 0 <= (issued.astimezone(sgt).date() - d).days <= 7 or expires - issued > dt.timedelta(days=21)):
+        return None
+    fields = row["metrics"]
+    if set(names) != set(fields):
+        return None
+    values = []
+    for k in names:
+        val, change = fields[k]["value"], fields[k]["change"]
+        if not all(type(x) in (int, float) and abs(x) < 1e9 and (digits or int(x) == x) for x in (val, change)):
+            return None
+        values.append(f"{names[k]}{val:,.{digits}f} ({change:+,.{digits}f})")
+    if parent.startswith("in_") and (
+            p.get("as_of") != str(d) or p.get("expected") != str(d) or p.get("overdue") != 0
+            or type(p.get("last")) not in (int, float)
+            or not abs(p["last"] - sum(fields[k]["value"] for k in names)) <= 0.011):
+        return None
+    return f"{label} {d} vs {base} " + ", ".join(values)
+
+
+def _asia_context(panels, built, now, today):
+    parts, missing = [], []
+    for p in panels:
+        rows = p.get("context")
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            key = row.get("id") if isinstance(row, dict) else None
+            if not isinstance(key, str) or key not in _ASIA_ROWS:
+                continue
+            try:
+                line = _asia_observation(p, row, built, now, today)
+            except (ValueError, KeyError, TypeError, OverflowError):
+                line = None
+            if line:
+                parts.append(line)
+            else:
+                missing.append(_ASIA_ROWS[key][1])
+    if missing:
+        parts.append("Stale or incomplete, withheld " + ", ".join(missing[:6]))
+    return f"- Asia flows · {today} SGT · latest (weekly Δ) · " + " · ".join(parts[:7]) if parts else ""
+
+
 def asia_cash(today, now=None):
-    """One line in A and bundle 2g. All denominators are local, one-sided and session-matched."""
+    """Section A and bundle 2g. Cash ratios and dated context share one retrieval."""
     doc = get("asiaflows-data/asiaflows.json", timeout=10)
     stamp = dt.datetime.fromisoformat(doc["built_at"])
     now = now or dt.datetime.now(dt.timezone.utc)
     hours = (now - stamp).total_seconds() / 3600
     if not 0 <= hours < 12:
-        return f"- Asia turnover snapshot {stamp:%Y-%m-%d %H:%M %z} stale or future. Ratios withheld."
+        return f"- Asia turnover snapshot {stamp:%Y-%m-%d %H:%M %z} stale or future. Ratios and comparisons withheld."
     boards = {"kr_foreign_kospi": "KOSPI", "kr_foreign_kosdaq": "KOSDAQ", "tw_foreign": "TWSE", "ph_foreign":"PSE"}
     lines = []
     for p in doc["series"]:
@@ -431,14 +824,21 @@ def asia_cash(today, now=None):
         if (w.get("share") is not None and w.get("pct") is not None and 2 <= w["valid"] <= w["possible"]
                 and -1 <= w["share"] <= 1 and 0 <= w["pct"] <= 100):
             lines.append(f"{boards[p['id']]} {d} {w['share']:+.3%} (pct {w['pct']:.1f}, n={w['valid']})")
-    return ("- 5-session foreign net / cash turnover (same venues, local currency, settlement unknown) · "
+    cash = ("- 5-session foreign net / cash turnover (same venues, local currency, settlement unknown) · "
             + " · ".join(lines[:4])) if lines else ""
+    context = _asia_context(doc["series"], stamp, now, today)
+    return "\n".join(s for s in (cash, context) if s)
 
 
 def alt_data(today):
     """Alt data tab summary (altdata/build.py). Each line carries 'as of' and the series' own 'max lag'; the state is
     recomputed here against today's Singapore date, never taken from the build."""
+    zone = dt.timezone(dt.timedelta(hours=8))
+    now = (today.astimezone(zone) if isinstance(today, dt.datetime)
+           else dt.datetime.combine(today, dt.time.max, zone))
+    today = now.date()
     txt = get("alt-data/alt_summary.txt", as_json=False)
+    head = txt.splitlines()[0].split()
     out, n_stale = [], 0
     pat = r"^(\S+) \| (.+?) \| as of (\S+) \| max lag (\d+)d \| (?:current|STALE by \d+ days) \| (.*)$"
     stale_ids = set()
@@ -450,6 +850,14 @@ def alt_data(today):
                 stale_ids.add(m.group(1))
     for ln in txt.splitlines()[1:]:
         m = re.match(pat, ln)
+        if re.match(r"^(?:kr|jp)_flash(?:10|20) ", ln):
+            if not m:
+                out.append("- " + ln.split(" | ", 2)[1] + " unavailable" if " | " in ln else "- Customs unavailable")
+                continue
+            label, stale = _customs_line(m, head, now)
+            n_stale += stale
+            out.append(label)
+            continue
         if not m:
             if ln.startswith("! ") and ln[2:].split(" | ")[0] in stale_ids:
                 ln += " [STALE today: ignore this alert]"
@@ -459,8 +867,30 @@ def alt_data(today):
         st = "current" if age is not None and age <= int(m.group(4)) else f"STALE by {age - int(m.group(4)) if age is not None else '?'} days"
         n_stale += st != "current"
         out.append(f"- {m.group(2)}, as of {m.group(3)} ({st}): {m.group(5)}")
-    head = txt.splitlines()[0].split()
     return out, n_stale, head[2] if len(head) > 2 else "?"
+
+
+def _customs_line(m, head, now):
+    """The morning edition can precede today's release in Seoul or Tokyo."""
+    name = f"- {m[2]}, as of {m[3]}"
+    try:
+        day = dt.date.fromisoformat(m[3])
+        prior = (day.replace(day=1) - dt.timedelta(days=1)).replace(day=day.day)
+        built = dt.datetime.fromisoformat(head[2].replace("Z", "+00:00"))
+        start, end, body = m[5].split(" | ", 2)
+        released = dt.datetime.fromisoformat(start.removeprefix("released "))
+        until = dt.datetime.fromisoformat(end.removeprefix("until "))
+        if not (day.day == int(m[1][-2:]) and day < released.date()
+                and released <= built <= now and released < until
+                and (until.date() - day).days == int(m[4]) <= 63
+                and f"Δ vs {prior}" in body and len(body) <= 300):
+            raise ValueError
+        if now >= until:
+            days = 1 + (now.date() - until.date()).days
+            return f"{name} (STALE by {days} day{'s' if days != 1 else ''}, withheld)", True
+        return f"{name} (released {released.date()}) · {body}", False
+    except (ValueError, TypeError, IndexError, OverflowError):
+        return f"{name} (unverified release, withheld)", True
 
 
 def seasonality(today):
@@ -479,6 +909,11 @@ def seasonality(today):
     idx = entries.index(target.isoformat())
     if idx:
         state += " (STALE by one weekday, Upcoming calendar only)"
+    missing = sorted({x["calendar"] for x in meta.get("month_end_unsupported", [])
+                      if isinstance(x, dict) and x.get("year") == str(target.year)
+                      and isinstance(x.get("calendar"), str) and re.fullmatch(r"[A-Z0-9+]{2,32}", x["calendar"])})
+    if missing:
+        state += f" (month-end alignment unavailable {target.year} for {', '.join(missing)})"
     digest = meta.get("sha256", {}).get("upcoming.json")
     if not digest:
         return state + " (unverified edition, rows withheld)", []
@@ -487,7 +922,7 @@ def seasonality(today):
         raise ValueError("mixed editions")
     data = json.loads(text)
     h = meta["horizons"].index(5)
-    hits, eligible = [], 0
+    hits, ranked, eligible = [], [], 0
     # At 5/5 a qualifying sample has the median absolute magnitude. Reuse
     # a single bit for observations rolled into the same calendar year.
     universe, candidates = set(), []
@@ -512,6 +947,11 @@ def seasonality(today):
         mid = median(recent)
         if abs(mid) < floor or any(v*mid <= 0 for v in recent):
             continue
+        # Same unit-free comparison as seasonality.build.summary, restricted
+        # to this digest's confirmed inputs and selected entry date.
+        sd = stdev(recent)
+        if sd:
+            ranked.append((-abs(mid)/sd, ident, mid/scale, unit))
         older = [x for x in sample[5:10] if type(x) is int]
         early = [x for x in sample[10:] if type(x) is int]
         same = f"{sum(v*mid > 0 for v in older)}/{len(older)}" if older else "n/a"
@@ -542,7 +982,93 @@ def seasonality(today):
             f"|median| ≥0.4 units (4 bp for yields and spreads). "
             f"{len(flips)} shared annual sign flips incl. size, median {median(flips):g} names ({min(flips)}–{max(flips)}). "
             "Up to six by earlier sample depth then ID. Only confirmed inputs current at the stated cut.")
+    if ranked:
+        neg, ident, mid, unit = min(ranked)
+        note += (f" Highest |median| / 5-year sample SD through {cut} is {ident} "
+                 f"{-neg:.2f}x (median {mid:+.2f} {unit}).")
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
+
+
+def us_rate_line(doc, now):
+    """Dated market context. Use the Technicals release already loaded here."""
+    from zoneinfo import ZoneInfo
+
+    symbols = ("DFII10", "T10YIE", "USD5YSPREAD")
+    universe = [a for a in doc.get("assets", []) if a.get("id") in symbols]
+    if not universe:
+        return ""
+    try:
+        built = dt.datetime.fromisoformat(doc["snapshot_utc"])
+        if (doc.get("schema") != 1 or not re.fullmatch("[0-9a-f]{20}", doc.get("build_id", ""))
+                or built.utcoffset() != dt.timedelta() or built > now or str(built.date()) != doc["as_of"]):
+            return "US rate split unavailable"
+    except (KeyError, TypeError, ValueError):
+        return "US rate split unavailable"
+    ny = ZoneInfo("America/New_York")
+    day = dt.timedelta(days=1)
+
+    def scalar(v):
+        return type(v) in (float, int) and abs(v) <= 6000 and round(v, 2) == v
+
+    def read(symbol):
+        try:
+            row, = (a for a in universe if a["id"] == symbol)
+            tape = symbol == "USD5YSPREAD"
+            move = row["rate_move"]
+            end = dt.date.fromisoformat(move["as_of"])
+            cutoff = dt.datetime.combine(end, dt.time(17), ny)
+            expires = dt.datetime.fromisoformat(move["expires_utc"])
+            if (row["underlying"] != symbol or row["group"] != "Rates" or row["barType"] != "close-only"
+                    or row.get("retained") or row["status"] not in ("fresh", "stale")
+                    or type(row["sessions_behind"]) is not int or row["sessions_behind"] < 0
+                    or row["as_of"] != doc["as_of"] or not str(end) == row["daily"] == row["last_bar_date"] == move["as_of"]
+                    or cutoff > built or expires.utcoffset() != dt.timedelta()
+                    or not cutoff < expires <= cutoff + 6 * day or expires.astimezone(ny).time() != dt.time(17)
+                    or move["source"] not in (("DTCC + US Treasury",) if tape else ("FRED", "US Treasury"))):
+                return None
+            if tape:
+                following = dt.datetime.fromisoformat(move["next_tape_utc"])
+                if (end + 2 * day > built.date() or following.utcoffset() != dt.timedelta() or following.time() != dt.time()
+                        or not end + 3 * day <= following.date() <= end + 8 * day or not scalar(move.get("spread_bp"))):
+                    return None
+            for n, limit in ((5, 13), (21, 40)):
+                change = move[f"change_{n}_bp"]
+                start = dt.date.fromisoformat(move[f"base_{n}"])
+                if (str(start) != move[f"base_{n}"] or not n <= (end - start).days <= limit
+                        or (change is not None and (not scalar(change) or (not tape and round(change) != change)))):
+                    return None
+            stale = row["status"] == "stale" or row["sessions_behind"] > 0 or now >= expires
+            # Standalone deskpack has no holiday package. Show the calendar
+            # age explicitly and use the publisher's US-session expiry.
+            age = (now.astimezone(ny).date() - end).days
+            label = f" STALE by {age} NY calendar day{'s' if age != 1 else ''}"
+            return dict(move, lag=label if stale else "")
+        except (KeyError, TypeError, ValueError, OverflowError):
+            return None
+
+    real, be, spread = map(read, symbols)
+    result = []
+    if real and be and all(real[k] == be[k] for k in ("as_of", "source", "lag", "expires_utc", "base_5", "base_21")):
+        changes = []
+        for n, label in ((5, "1w"), (21, "1m")):
+            r, b = real[f"change_{n}_bp"], be[f"change_{n}_bp"]
+            if r is not None and b is not None:
+                changes.append(f"{label} {r+b:+g} ({r:+g} real, {b:+g} BE) vs {real[f'base_{n}']}")
+        if changes:
+            result.append(f"US 10Y Δbp {real['as_of']} {real['source']}{real['lag']} · " + " · ".join(changes))
+    if not result:
+        result.append("US 10Y split unavailable")
+    if spread:
+        tape = "latest eligible DTCC day" if now < dt.datetime.fromisoformat(spread["next_tape_utc"]) else "older DTCC day"
+        for n, label in ((5, "1w"), (21, "1m")):
+            change = spread[f"change_{n}_bp"]
+            if change is not None:
+                result.append(f"5Y SOFR median − UST par {spread['as_of']} {spread['spread_bp']:+g}bp, "
+                              f"{label} {change:+g}bp vs {spread[f'base_{n}']} · {tape}, mixed cuts{spread['lag']}")
+                break
+    if len(result) == 1:
+        result.append("5Y swap spread unavailable")
+    return " | ".join(result)
 
 
 def technical_checks(today, now=None):
@@ -602,6 +1128,8 @@ def technical_checks(today, now=None):
     lines = ["Raw sign reversals excluding one family · largest same-date group, non-flat only · " + " · ".join(out)] if out else []
     if changes:
         lines.append("Sovereign inputs · daily revisions, first two by ID · " + " · ".join(sorted(changes)[:2]))
+    if rates := us_rate_line(doc, now or dt.datetime.now(dt.timezone.utc)):
+        lines.append(rates)
     return "\n".join(lines)
 
 
@@ -635,12 +1163,44 @@ def h4_digest(now=None):
     return _h4_edition(txt, now or dt.datetime.now(dt.timezone.utc))
 
 
+def close_health_line(now):
+    """Operational comparison only, shared once with bundle 2g. No levels."""
+    from zoneinfo import ZoneInfo
+    label = "NY17 FX close check"
+    try:
+        doc = get("health-data/health.json", timeout=10)
+        checked = dt.datetime.fromisoformat(doc["checked_utc"])
+        local = now.astimezone(ZoneInfo("America/New_York"))
+        d = local.date() - dt.timedelta(days=int(local.hour < 17))
+        while d.weekday() >= 5 or (d.month, d.day) in ((1, 1), (12, 25)):
+            d -= dt.timedelta(days=1)
+        c = doc["ny17"]
+        if not dt.timedelta() <= now - checked <= dt.timedelta(hours=2) or c["session"] != str(d):
+            return f"{label} · STALE or pending {d}, comparison withheld"
+        rows, status = c["pairs"], c["status"]
+        if (not rows or len(rows) > 180 or status not in {"ok", "warn", "partial"}
+                or not all(re.fullmatch("[A-Z]{6}", p["id"]) for p in rows)):
+            raise ValueError
+        flags = [p["id"] for p in rows if p["status"] in {"dates", "stale", "wide"}]
+        if c["alerts"] != len(flags):
+            raise ValueError
+        change = c.get("change_1w")
+        age = f"{checked.astimezone(dt.timezone.utc):%H:%M} UTC"
+        state = "" if c.get("complete") is True else " · coverage incomplete"
+        week = f" · {change:+d} vs 1w" if not state and type(change) is int and abs(change) <= 180 else ""
+        names = " · " + ", ".join(flags[:6]) if flags else ""
+        return f"{label} · {d} checked {age} · {len(flags)}/{len(rows)} date or >5 bp flags{week}{state}{names}"
+    except Exception:
+        return f"{label} · unavailable"
+
+
 def main(cutoff=None):
     today = (cutoff.astimezone(dt.timezone.utc) + dt.timedelta(hours=8)).date() if cutoff else sgt_today()
     cutoff = cutoff or dt.datetime.now(dt.timezone.utc)
     index, body = [], []
     sec1, sec2, sec3, sec4 = [], [], [], []
     countries(today, sec1, index)
+    index.append(close_health_line(cutoff))
     vol(today, sec2, index, cutoff)
     freshness("hybrid-data/brief.json", "Hybrid brief", today, index, sec3, "Read and printed under R55 and R58 once in force.")
     freshness("hybrid-data/evolving/corr_shift.json", "Correlation shifts", today, index, sec3, "Read and printed under R59 once in force.")
@@ -674,7 +1234,7 @@ def main(cutoff=None):
         index.append(f"technicals-h4-data/h4_digest.txt: FAILED ({type(e).__name__})")
     alt = None
     try:
-        alt, alt_stale, alt_head = alt_data(today)
+        alt, alt_stale, alt_head = alt_data(cutoff)
         index.append(f"alt-data/alt_summary.txt: built {alt_head}, {len(alt)} series, {alt_stale} past their publication lag")
     except Exception as e:
         index.append(f"alt-data/alt_summary.txt: FAILED ({type(e).__name__})")
@@ -695,7 +1255,7 @@ def main(cutoff=None):
     print()
     print("0 INDEX (data branches; the Drive and email inputs are checked by the run's own searches)")
     print("\n".join("- " + x for x in index))
-    print(cftc_line(cutoff.astimezone(dt.timezone.utc)))
+    print(cftc_line(cutoff.astimezone(dt.timezone.utc), include_flow=True))
     print()
     print("1 COUNTRIES (20-country page, Astra A29-A46)")
     print("\n".join(sec1))
@@ -740,13 +1300,13 @@ def main(cutoff=None):
     print("  ALERTS first = extremes and turns; 'touches' = markets each bears on; use under R93)")
     print("\n".join(alt) if alt else "unavailable this run")
     try:
-        cash = asia_cash(today)
+        cash = asia_cash(today, cutoff)
         if cash:
             print(cash)
     except Exception:
         print(f"- Asia turnover comparison unavailable on {today}")
     print()
-    print(attention_section(cutoff))
+    print(attention_section(cutoff, include_crowd=True))
     print()
     print(potential_section(cutoff))
     print()
@@ -761,8 +1321,55 @@ def main(cutoff=None):
     except Exception:
         pass
     print()
-    print(analog_line(dt.datetime.now(dt.timezone.utc)))
+    print(analog_line(cutoff))
     print("END OF DESK PACK")
+
+
+def _analog_regimes(idx, now, day, lag):
+    """Optional Basket → SPX → vol-scaled 120 → 60 common sessions."""
+    try:
+        report = idx["analog_context"]["regimes"]
+        states = idx["regimes"]
+        if not (report and report["day"] == day.isoformat()
+                and 0 <= lag <= 7 and states["through"] == idx["as_of"]
+                and idx["as_of"] == (dt.datetime.fromisoformat(idx["cutoff"]).astimezone(
+                    dt.timezone.utc) + dt.timedelta(hours=8)).date().isoformat()):
+            return ""
+        paths = report["split"]
+        n = report["n"]
+        if type(paths) is not list or len(paths) != 12 or type(n) is not int or not 1 <= n <= 5:
+            return ""
+
+        def outcome(size, median):
+            if type(size) is int and size == 0 and median is None:
+                return "—/0"
+            if (type(size) is not int or not 1 <= size <= n
+                    or type(median) not in (int, float) or not abs(median) < 1e6):
+                raise ValueError("Invalid regime estimate")
+            return f"{median:+.2f}/{size}"
+
+        axes = []
+        for key, name, pos in (("VIX", "VIX", 0), ("US10Y", "UST10y RV21", 6)):
+            obs = dt.date.fromisoformat(states["observed"][key])
+            market, = (r for r in idx["universe"] if r["symbol"] == key)
+            due = max(dt.date.fromisoformat(d) for stamp,d in idx["clocks"][market["clock"]]
+                      if stamp <= now.timestamp())
+            if not (day <= obs <= dt.date.fromisoformat(market["last"]) <= due <= now.date()):
+                return ""
+            lag = max(lag, (due-obs).days)
+            pairs = [paths[i:i+2] for i in range(pos, pos+6, 2)]
+            if not 0 < sum(size for size, _ in pairs) <= n:
+                return ""
+            axes.append(name + " " + " ".join(outcome(*pair) for pair in pairs))
+        if lag > 7:
+            return ""
+        stale = f" (max stale by {lag}d)" if lag else ""
+        text = (f"P2 ANALOGS · {day}{stale} · Basket 120 vol-scaled, SPX +60 sessions · "
+                f"median σ/n {outcome(n, report['median'])} · prior 3y calm/mid/stress · " +
+                " · ".join(axes))
+        return text if len(text) <= 240 else ""
+    except (KeyError, TypeError, ValueError, OverflowError, IndexError):
+        return ""
 
 
 def analog_line(now):
@@ -796,7 +1403,10 @@ def analog_line(now):
                 raise ValueError("invalid block comparison")
             text += (f" · Broad {state} ({(now.date()-state).days}d old, revised, oldest daily {oldest or 'unknown'})"
                      f" · {lo}–{hi}/{base} dates retained dropping one of {b} blocks")
-        return text if len(text)<=280 else heading + " · comparison withheld"
+        if len(text) > 280:
+            return heading + " · comparison withheld"
+        split = _analog_regimes(idx, now, day, lag)
+        return text + ("\n" + split if split else "")
     except Exception:
         return f"{heading} · unavailable as of {now.date()} UTC"
 

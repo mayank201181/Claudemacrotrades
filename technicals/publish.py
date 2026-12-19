@@ -17,6 +17,7 @@ import pandas as pd
 from hybrid.audit_output import public_error
 from scripts.trendlabels.trendlabels import PROVISIONAL, UNVERIFIED
 
+from . import real_rates
 from .data import weekly_bars
 from .release_clock import CLOCK_KEYS, due, row_clock
 from .signals import catalogue, compute
@@ -460,6 +461,8 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=
             meta, shard, live, ended = generate_shard(root, row, internal, stats, as_of, frames)
             recovered = retained_card(private, meta, as_of, snapshot_utc)
             asset_meta, card = recovered if recovered is not None else completed_asset(meta, frames)
+            if meta["id"] in real_rates.SYMBOLS and asset_meta["daily"]:
+                asset_meta["rate_move"] = real_rates.moves(meta["id"], row["source"], frames["D"])
             if meta["id"] in lineage.SOVEREIGN and asset_meta["daily"]:
                 reports[meta["id"]] = lineage.describe(private, asset_meta, frames, card,
                                                         snapshot_utc or as_of, pending)

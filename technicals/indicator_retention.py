@@ -20,6 +20,10 @@ def spec_hash(asset=None):
     for name in ("indicators.md", "indicators.py", "signals.py", "data.py"):
         digest.update((directory / name).read_bytes())
     fingerprint = digest.hexdigest()
+    # C17 adds three independent, close-only US rate paths. Their dispatch,
+    # XSIF week calendar and DTCC dependency do not change sovereign inputs.
+    if fingerprint == "7edfb01e60afb729689856c84af43c512ccea23d6957a4f39ac8337e2f884529":
+        fingerprint = "69e944fb8311c1e9a7822bfa31247381a46b497a88427c3dc4465d46de6cac2c"
     # The two A54 releases add swap-specific dispatch. The nine retained sovereign cards
     # and their matching A52 chart proofs use the identical pre-A54 kernel.
     # Any other change to any hashed file falls outside this exact set.

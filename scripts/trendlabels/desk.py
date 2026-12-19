@@ -54,14 +54,24 @@ def publish(out, panel):
     ta_summary.write(out, panel, summary, digest)
     publish_labels(out, panel.labels)
     print("TA summary", len(summary["rows"]), "rows,", len(digest.encode()), "bytes of text")
+    return summary
 
 
-def publish_attention(out, labels, bars, panel):
+def publish_attention(out, labels, bars, panel, summary=None):
     path = out / "attention.json"
     try:
         from attention.score import write_report
         from .attention_strip import build
-        write_report(path, build(labels, bars, panel))
+        doc = build(labels, bars, panel)
+        if summary is not None:
+            try:
+                from .squeeze import reversals
+                events = reversals(panel, summary)
+                ta_summary.guard(events)
+                doc["reversals"] = events
+            except Exception as exc:  # Keep C11 independent of this optional input.
+                print("Trend reversal check skipped:", type(exc).__name__)
+        write_report(path, doc)
     except Exception as exc:
         path.unlink(missing_ok=True)
         print("Trend attention skipped:", type(exc).__name__)
@@ -79,7 +89,7 @@ def main():
     if doc["n_rows"] < 30:
         raise RuntimeError("Insufficient TL1 coverage")
     args.out.mkdir(parents=True, exist_ok=True)
-    panel = None
+    panel = summary = None
     try:
         as_of = doc["generated_utc"]
         inputs = ta_sources.overlays(as_of)
@@ -88,13 +98,13 @@ def main():
         panel = ta_summary.Panel.from_inputs(doc, bars, data, inputs)
         add_ratios(panel)
         add_drivers(panel)
-        publish(args.out, panel)
+        summary = publish(args.out, panel)
     except Exception as exc:  # never withhold TL1 (live rules read labels.json) for a summary fault
         for name in ("ta_summary.json", "ta_summary.txt", "ta_context.json"):
             (args.out / name).unlink(missing_ok=True)
         publish_labels(args.out, doc)
         print("TA summary skipped:", type(exc).__name__)  # type only: messages may carry values
-    publish_attention(args.out, doc, bars, panel)
+    publish_attention(args.out, doc, bars, panel, summary)
 
 
 if __name__ == "__main__":

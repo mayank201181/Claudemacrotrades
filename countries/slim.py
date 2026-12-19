@@ -117,6 +117,8 @@ for code, s in sorted(snap['series'].items()):
         stale += 1
         continue
     m = meta.get((s['country'], s['indicator'])) or s.get('meta') or {}
+    if s['country'] == 'Singapore' and s['indicator'] == derive.SG_REVENUE_YOY:
+        m = dict(m, fallback=meta[('Singapore', 'monthly_fiscal')]['fallback'])
     # Owner's rule (29 Nov 2026): a trending level whose source gives no year-ago value is not shown at all.
     if meta.get((s['country'], s['indicator'])) and derive.planned(m) and '(from' not in (s.get('unit') or ''):
         skipped += 1
@@ -330,6 +332,8 @@ for row in rows:
         if (decision and not row.get('pending') and through and through < decision
                 and 'weekly publication' in policy.get('frequency', '').lower()):
             row['policy_check'] = decision
+    if key == ('Singapore', derive.SG_REVENUE_YOY):
+        key = ('Singapore', 'monthly_fiscal')  # same SingStat release
     if key in lag:
         scheduled, period = lag[key]
         row['lag'] = f'{period} due {scheduled}'

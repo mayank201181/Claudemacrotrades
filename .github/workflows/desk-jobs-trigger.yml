@@ -69,6 +69,19 @@ jobs:
             sleep 20
           done
           echo "::error::flows.yml failed to dispatch"; exit 1
+      - name: Start the C09 odds refresh on main (bundle 3m reads it at 06:46 SGT; its own cron ran 3 h late on 19 Dec)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for _ in 1 2 3 4; do
+            if gh api -X POST "repos/$REPO/actions/workflows/c09odds.yml/dispatches" -f ref=main; then
+              echo "c09odds.yml dispatched"; exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::c09odds.yml failed to dispatch"; exit 1
       # A run dispatched with GITHUB_TOKEN starts no workflow_run, so Vol never followed a dispatched Hybrid
       # (found 13 Dec 2026). Wait for today's Hybrid run, then start Vol, and run the desk health check.
       - name: Start Vol once Hybrid is done, then the desk health check

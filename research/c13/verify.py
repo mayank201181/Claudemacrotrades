@@ -74,6 +74,12 @@ def verify(folder):
     keys = {i: forward.key(r) for i, r in zip(labels.index, labels.itertuples(index=False, name=None))}
     require(set(data["cells"]) == {keys[i] for i in cases.cell.unique()}, "Wrong live cell set")
 
+    if "regimes" in data:
+        classified = cases.vix_tercile.ne(0) | cases.rates_tercile.ne(0)
+        require(cases[["vix_tercile", "rates_tercile"]].isin(range(4)).all().all(), "Bad regime labels")
+        require((cases.public_day[classified] <= cases.entry_date[classified]).all(),
+                "Regime clock later than entry")
+
     for slot, days in enumerate(forward.HORIZONS):
         stats = rows[rows.h == days].set_index("cell", verify_integrity=True).sort_index()
         for column in IDENTITY:
@@ -90,6 +96,20 @@ def verify(folder):
         frame = pd.DataFrame(dict(cell=cases.cell, entry=cases.entry_date, ret=ret, sigma=ret/scale,
                                   mfe=mfe, mae=mae, best=mfe/scale, worst=mae/scale,
                                   up=ret>0, down=ret<0))[valid]
+        if "regimes" in data:
+            # Recreate each disjoint sample directly on the retained paths,
+            # independently of the build's ordering and median calculation.
+            for axis, offset in (("vix_tercile", 0), ("rates_tercile", 6)):
+                summary = frame.groupby(["cell", cases[axis]])["sigma"].agg(["size", "median"])
+                for level in (1, 2, 3):
+                    group = summary.reindex(pd.MultiIndex.from_product([stats.index, [level]]))
+                    j = offset + (level-1)*2
+                    pairs = [data["regimes"]["cells"][keys[i]][slot][j:j+2]
+                             if keys[i] in data["cells"] else [0, None] for i in stats.index]
+                    n, med = np.array(pairs, dtype=float).T
+                    require(np.array_equal(n, group["size"].fillna(0)), "Wrong regime sample")
+                    require(np.isclose(med, group["median"], rtol=5e-6, atol=.000501,
+                                       equal_nan=True).all(), "Wrong regime median")
         groups = frame.groupby("cell")
         require((groups.size().reindex(stats.index, fill_value=0) == stats.n).all(), "Wrong n")
         require((stats.thin == (stats.n < 20)).all(), "Wrong thin flag")

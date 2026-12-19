@@ -1,6 +1,19 @@
 """Read future sovereign auction dates. The value is ISO date text; the observation date is the schedule-check day."""
 import csv,json,re,html,datetime as dt,calendar,xml.etree.ElementTree as ET
 from urllib.parse import urljoin
+from zoneinfo import ZoneInfo
+
+# Keep in sync with auctionZone in site/countries.js. Schedules use civil
+# dates, so today's auction remains eligible through local midnight.
+ZONES = {
+ 'us_xml':'America/New_York', 'us':'America/New_York', 'ca':'America/Toronto',
+ 'de':'Europe/Berlin', 'es':'Europe/Madrid', 'fr':'Europe/Paris',
+ 'jp':'Asia/Tokyo', 'tw':'Asia/Taipei', 'nz':'Pacific/Auckland',
+}
+
+def issuer_day(mode, now):
+ return now.astimezone(ZoneInfo(ZONES[mode])).date()
+
 def clean(x):return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]*>',' ',x))).strip()
 def rows(body):
  s=body.decode('utf-8',errors='replace')
@@ -9,7 +22,7 @@ def rows(body):
 def links(body):
  return [(html.unescape(l),clean(t)) for l,t in re.findall(r'''(?si)<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>''',body.decode(errors='replace'))]
 def discover(body,row):
- p=row['params'];ref=dt.datetime.now(dt.timezone.utc).date()
+ p=row['params'];ref=issuer_day(p['mode'],dt.datetime.now(dt.timezone.utc))
  if p['mode']=='nz':
   matches={m[1].lower()+' '+m[2]:urljoin(row['url'],l) for l,t in links(body) for m in [re.search(r'Government Bond Tender Schedule\s*[-–]\s*([A-Za-z]+) (\d{4})',t,re.I)] if m}
   getkey=lambda day:day.strftime('%B %Y').lower()
@@ -66,6 +79,9 @@ def events(body,mode):
   if x:out.append(dt.datetime.strptime(x,fmt).date().isoformat())
  return sorted(set(out))
 def parse(body,row):
- p=row['params'];today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+ p=row['params'];now=dt.datetime.now(dt.timezone.utc)
+ today=issuer_day(p['mode'],now).isoformat()
  values=sorted({v for v in events(body,p['mode'])+p.get('_current',[]) if v>=today})
- return [(today,values[0])] if values else []
+ # Keep the published UTC check date (source_map.csv). The local auction
+ # date can already be a day ahead of fetch_all's Singapore cutoff.
+ return [(now.date().isoformat(),values[0])] if values else []

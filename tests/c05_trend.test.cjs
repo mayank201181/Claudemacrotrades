@@ -47,9 +47,9 @@ async function render(t, mode='normal') {
 
 test('the live scan survives a missing TM1 run, sorts and cannot promote delayed changes',async t=>{
   const {el,query,hits} = await render(t);
-  const order = ()=>Array.from(el.querySelectorAll('.dr-row'),r=>r.dataset.deskAsset);
+  const order = ()=>Array.from(el.querySelectorAll('#trendDesk [data-desk-asset]'),r=>r.dataset.deskAsset);
   assert.deepEqual(order(),['EURUSD','SPX','USDJPY']);
-  assert.equal(query('.dr-delayed').dataset.deskAsset,'USDJPY');
+  assert.equal(query('#trendDesk .dr-delayed, #trendDesk .tg-stale').dataset.deskAsset,'USDJPY');
   assert.doesNotMatch(query('.dr-events').textContent,/USDJPY/);
   assert.match(query('.dr-events').textContent,/EURUSD/);
   query('[data-class=equities]').click();
@@ -61,7 +61,7 @@ test('the live scan survives a missing TM1 run, sorts and cannot promote delayed
   assert.deepEqual(order(),['SPX','EURUSD','USDJPY']);
   assert.deepEqual(hits.filter(x=>x!=='h4.json'),['labels.json','ta_summary.json']);
   assert.ok(hits.filter(x=>x==='h4.json').length<=1);
-  query('.dr-row').open=true;
+  query('#trendDesk .dr-row > summary, #trendDesk tr.tg-row').click();
   await new Promise(r=>setTimeout(r,10));
   query('[data-context]').open=true;
   await new Promise(r=>setTimeout(r,10));
@@ -73,7 +73,7 @@ for(const mode of ['mixed','duplicates']) test(mode+' summary keeps the original
   const {query} = await render(t,mode);
   assert.match(query('#trendDesk').textContent,/Desk read unavailable/);
   assert.ok(query('#tlBox table'));
-  assert.equal(query('.dr-row'),null);
+  assert.equal(query('#trendDesk [data-desk-asset]'),null);
 });
 
 test('a stored run never requests the live summary',async t=>{

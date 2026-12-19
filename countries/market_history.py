@@ -38,6 +38,7 @@ def macro_keys():
         rows = list(csv.DictReader(f))
     allowed = {(slug(r["country"]), r["indicator"]) for r in rows
                if r["block"] in MACRO_BLOCKS or r["indicator"] in PUBLIC_MIXED}
+    allowed.add(("singapore", "government_operating_revenue_yoy"))
     # The A46 list comprises money/credit macro indicators built by the desk.
     with (ROOT / "a46_derived.csv").open() as f:
         allowed.update((slug(r["country"]),r["indicator"]) for r in csv.DictReader(f))

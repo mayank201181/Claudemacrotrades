@@ -1,6 +1,11 @@
 """Parsers and statistics of the Asia flows tab (asiaflows/). Offline: fixtures are trimmed copies of the
 publishers' own layouts as read on 16 Dec 2026."""
 import datetime as dt
+import io
+import json
+import sys
+
+import pytest
 
 from asiaflows import build as B
 from asiaflows import sources as S
@@ -200,7 +205,7 @@ def test_thin_fx_uses_last_bar_before_close_only_after_close():
 
 
 def test_nxt_null_day_is_kept_as_gap(monkeypatch):
-    """Codex P1 16 Dec: an all-zero NXT day must not abort the Korean refresh; the combined day becomes a gap."""
+    """An empty NXT day must not abort the Korean refresh. The combined day becomes a gap."""
     from asiaflows import sources as S
 
     def page(venue, n):
@@ -283,3 +288,76 @@ def test_naver_null_investor_and_missing_nxt(monkeypatch):
         raise AssertionError("empty NXT feed must fail")
     except RuntimeError:
         pass
+
+
+# C17: generated dates and amounts, no request leaves the process.
+DAY = dt.datetime.strptime("20261219", "%Y%m%d").date() - dt.timedelta(days=1)
+
+
+def _carry():
+    raw = {src: {str(DAY): {"foreign": 0.0}} for src in ("twse", "ph")}
+    raw["nsdl"] = {str(DAY): {"equity": 0.0, "debt": 0.0}}
+    return dict(built_at=dt.datetime.combine(DAY, dt.time(), B.SGT).isoformat(), raw=raw,
+                closed_days={"twse": [], "ph": []}, nsdl_months=[], fx={}, panels={})
+
+
+def test_previous_retries_timeout_and_truncated_body_before_success(monkeypatch):
+    prior = _carry()
+    replies = iter([TimeoutError(), b'{"raw":', json.dumps(prior).encode()])
+    sleeps = []
+
+    def fetch(request, timeout):
+        assert request.full_url == B.PREV_URL and timeout > 0
+        response = next(replies)
+        if isinstance(response, Exception):
+            raise response
+        return io.BytesIO(response)
+
+    monkeypatch.setattr(B.urllib.request, "urlopen", fetch)
+    monkeypatch.setattr(B.time, "sleep", sleeps.append)
+    assert B.load_previous(None) == prior
+    assert len(sleeps) == 2 and 0 < sleeps[0] < sleeps[1]
+
+
+def test_unreadable_carry_stops_before_build_or_writes(tmp_path, monkeypatch, capsys):
+    prior = _carry()
+    state = tmp_path / "asiaflows_state.json"
+    state.write_text(json.dumps(prior))
+    original = state.read_bytes()
+    monkeypatch.setattr(sys, "argv", ["asiaflows.build", "--out", str(tmp_path)])
+    monkeypatch.setattr(B, "build", lambda *_: pytest.fail("must not build without carry"))
+    sleeps = []
+    monkeypatch.setattr(B.time, "sleep", sleeps.append)
+    for response in (b"{}", b"[]", b'{"raw":{}}', b'{"raw":{"twse":[]}}',
+                     json.dumps(dict(prior, raw={"twse": prior["raw"]["twse"]})).encode()):
+        sleeps.clear()
+        monkeypatch.setattr(B.urllib.request, "urlopen", lambda *a, **kw: io.BytesIO(response))
+        assert B.main() != 0
+        assert len(sleeps) == 2 and "carry" in capsys.readouterr().err.lower()
+        assert list(tmp_path.iterdir()) == [state] and state.read_bytes() == original
+
+
+def test_explicit_carry_never_falls_back_to_network_or_empty(tmp_path, monkeypatch):
+    monkeypatch.setattr(B.urllib.request, "urlopen", lambda *a, **kw: pytest.fail("offline"))
+    state = tmp_path / "previous.json"
+    with pytest.raises(RuntimeError, match="carry"):
+        B.load_previous(state)
+    state.write_text("{}")
+    with pytest.raises(RuntimeError, match="carry"):
+        B.load_previous(state)
+    state.write_text(json.dumps(_carry()))
+    assert B.load_previous(state) == _carry()
+
+
+def test_naver_reported_zero_survives_null_and_missing_buckets():
+    codes = ("9000", "9001", "8000") + S.INST_CODES
+    legs = [{"investorGubun": code, "diffValue": 0.0} for code in codes]
+
+    def parse(amounts):
+        row = {"bizdate": DAY.strftime("%Y%m%d"), "netAmounts": amounts}
+        return S.parse_naver_trend({"content": [row]})[str(DAY)]
+
+    assert parse(legs) == {"foreign": 0.0, "personal": 0.0, "institutional": 0.0}
+    assert parse(legs[1:]) == {"foreign": None, "personal": 0.0, "institutional": 0.0}
+    assert parse([dict(legs[0], diffValue=None), *legs[1:]]) == parse(legs[1:])
+    assert parse([]) == {"foreign": None, "personal": None, "institutional": None}

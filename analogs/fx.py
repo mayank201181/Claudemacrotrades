@@ -19,6 +19,8 @@ CORE = ("EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCNH", "USDKRW", "E
 PAIRS = CORE + tuple(sorted(s for s, (group, _) in feeds.assets().items()
                             if group.startswith("FX ") and len(s) == 6 and s not in CORE))
 REFUSED = {401, 403, 429, 451}
+BACKUP_SPAN = pd.Timedelta(days=730)
+SOURCE_TOLERANCE = .01
 
 
 def expected_dates(now: pd.Timestamp) -> str:
@@ -82,7 +84,31 @@ def _yahoo(root, pair):
     return feeds.yahoo_frame(pair, root, hourly=True, carry_quiet=False)[0]
 
 
-def _load(root, pair, now, expected, failures):
+def _check_depth(pair, dates, previous):
+    """Protect the previous native interval before any backup can hide a regression."""
+    if not previous or not previous.get("n"):
+        return
+    if "native_last" in previous:
+        last = pd.Timestamp(previous["native_last"])
+        count = previous["native_n"]
+    elif previous["source"].startswith("Dukascopy BID through "):
+        # Legacy mixed editions recorded the cut but only a combined count.
+        # Bound the Yahoo share by its maximum possible number of weekdays.
+        last = pd.Timestamp(previous["source"].split("through ")[1].split(",")[0])
+        end = pd.Timestamp(previous["last"])
+        capacity = len(pd.bdate_range(max(last, end-BACKUP_SPAN), end, inclusive="right"))
+        count = max(1, previous["n"] - capacity)
+    elif previous["source"].startswith("Yahoo hourly"):
+        return  # historically backup-only
+    else:
+        last = pd.Timestamp(previous["last"])
+        count = previous["n"]
+    first = pd.Timestamp(previous["first"])
+    if first not in dates or last not in dates or ((dates >= first) & (dates <= last)).sum() < count:
+        raise ValueError(f"{pair} native FX history shorter than previous edition through {last.date()}")
+
+
+def _load(root, pair, now, expected, failures, *, previous=None):
     hourly, daily = [], []
     names = ("Dukascopy BID", "Yahoo")
     for i, read in enumerate((_native, _yahoo)):
@@ -90,7 +116,7 @@ def _load(root, pair, now, expected, failures):
             h = read(root, pair)
             h = h.loc[h.index + pd.Timedelta(hours=1) <= now]
             if i:
-                h = h.loc[now - pd.Timedelta(days=730):]
+                h = h.loc[now - BACKUP_SPAN:]
             h = h.loc[np.isfinite(h).all(axis=1) & (h.index == h.index.floor("h"))]
             log = []
             bars = data.ny_daily(h, pair, now, log)
@@ -102,25 +128,38 @@ def _load(root, pair, now, expected, failures):
         hourly.append(h.close)
         daily.append(close)
     native, backup = daily
-    # Guard wrong-instrument charts before selecting either complete tape.
+    # Guard wrong-instrument charts before admitting any backup.
     joint = pd.concat(hourly, axis=1, join="inner").dropna()
-    if len(joint) >= 20 and (joint.iloc[:, 0]/joint.iloc[:, 1]-1).abs().median() > .01:
+    if len(joint) >= 20 and (joint.iloc[:, 0]/joint.iloc[:, 1]-1).abs().median() > SOURCE_TOLERANCE:
         native = native.iloc[:0]
         failures[0][pair] = "instrument mismatch"
+    _check_depth(pair, native.index, previous)
     source, series = names[0], native
-    stale = native.empty or native.index[-1] < expected - pd.Timedelta(days=7)
-    if stale and not backup.empty and (native.empty or backup.index[-1] > native.index[-1]):
+    withheld = False
+    if native.empty:
         source, series = names[1], backup
-        # Preserve an older independent segment only across a mandatory break.
-        if not native.empty and (backup.index[0] - native.index[-1]).days > 14:
-            source = f"{names[0]} through {native.index[-1].date()}, then {names[1]}"
-            series = pd.concat([native, backup])
+    elif native.index[-1] < expected - pd.Timedelta(days=7):
+        last = native.index[-1]
+        tail = backup.loc[backup.index > last]
+        if not tail.empty:
+            # A return can cross the cut only if both observed the same NY
+            # roll and agree there. Gaps >14 days already break all paths.
+            separate = (tail.index[0] - last).days > 14
+            if separate or (last in backup.index and abs(native.at[last]/backup.at[last]-1) <= SOURCE_TOLERANCE):
+                source = f"{names[0]} through {last.date()}, then {names[1]}"
+                series = pd.concat([native, tail])
+            else:
+                withheld = True
     label = f"{source} hourly · 17:00 New York"
+    if withheld:
+        label += " · unverified backup withheld"
     if any(name in source and pair in err for name, err in zip(names, failures)):
         label += " · incomplete source refresh"
     info = dict(name=pair[:3] + "/" + pair[3:], group="FX", unit="%", calendar="FX",
                 expected=expected.date().isoformat(), series=series.astype(float).rename(pair),
                 source=label)
+    if not native.empty:
+        info.update(native_n=len(native), native_last=native.index[-1].date().isoformat())
     if series.empty:
         info["source"] = "Dukascopy BID and Yahoo hourly · 17:00 New York"
         reason = ", ".join(f"{name} {err[pair]}" for name, err in zip(names, failures) if pair in err)
@@ -128,10 +167,11 @@ def _load(root, pair, now, expected, failures):
     return info
 
 
-def collect(cache: Path, now: pd.Timestamp, *, offline=False) -> dict[str, dict]:
+def collect(cache: Path, now: pd.Timestamp, *, offline=False, previous=None) -> dict[str, dict]:
     """Load all direct pairs into memory. The raw cache is private and never published."""
     now = pd.Timestamp(now).tz_convert("UTC")
     expected = pd.Timestamp(expected_dates(now))
+    prior = {row["symbol"]: row for row in previous["universe"]} if previous is not None else {}
     root = Path(cache) / "fx"
     failures = [{}, {}]
     if not offline:
@@ -139,10 +179,11 @@ def collect(cache: Path, now: pd.Timestamp, *, offline=False) -> dict[str, dict]
             failures = list(pool.map(lambda yahoo: _download(root, now, yahoo), (False, True)))
     result = {}
     for pair in PAIRS:
-        row = _load(root, pair, now, expected, failures)
+        row = _load(root, pair, now, expected, failures, previous=prior.get(pair))
         result[pair] = row
-        if not offline and not row["series"].empty and all(pair not in e for e in failures):
-            # Technicals uses this date marker to size the next incremental request.
-            marker = pd.DataFrame({"date": [row["series"].index[-1]]})
+        if not offline and "native_last" in row and all(pair not in e for e in failures):
+            # The next incremental request must repair the native outage,
+            # even if a later backup close was available this time.
+            marker = pd.DataFrame({"date": [row["native_last"]]})
             data.atomic_csv(marker, root / "bars" / f"{pair}.csv")
     return result

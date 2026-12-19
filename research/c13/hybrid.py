@@ -91,7 +91,7 @@ def _asset(symbol, series, rate, source=""):
             continue
         covered = groups[t:] == groups[:-t]
         delta = scanner._changes(levels, t, rate)
-        valid = covered & (levels[:-t] != 0)
+        valid = covered & scanner._valid_levels(levels[:-t], rate)
         cut = .25 if rate else 5
         count = covered.cumsum()
         hit = np.column_stack([(valid & (d * delta >= cut)).cumsum() for d in (1, -1)])
@@ -175,6 +175,7 @@ def _pair(symbols, assets, last, floors=None, structural=False, covered_slots=No
     released = np.maximum(*(s.available[k] for s, k in zip(assets, indices)))
     sessions, eligible = _entries(days, groups, released)
     rates = [s.rate for s in assets]
+    usable = [scanner._valid_levels(p, r) for p, r in zip(px, rates)]
     first, prior, mstart, mend = _calendar(last)
     recent_start = prior[days - first]
     corr = evolving._corr_series(days, *px, *groups, *rates, i, j)
@@ -190,8 +191,8 @@ def _pair(symbols, assets, last, floors=None, structural=False, covered_slots=No
         # 6M can never fit two 126-session samples inside the 1Y cohort.
         if not np.any(np.arange(1, len(end)+1) - recent >= 2*t):
             continue
-        entry = [(p[:-t][covered] != 0) for p in px]
-        valid = entry[0] & entry[1] & (px[0][t:][covered] != 0) & (px[1][t:][covered] != 0)
+        entry = [v[:-t][covered] for v in usable]
+        valid = entry[0] & entry[1] & (usable[0][t:] & usable[1][t:])[covered]
         changes = [scanner._changes(p, t, r)[covered] for p, r in zip(px, rates)]
         chart_end = end[valid].searchsorted(mend, side="right")
         chart_start = np.minimum(start[valid].searchsorted(mstart), chart_end)
@@ -322,8 +323,8 @@ def _targets(ctx, meta):
             if native in ctx.prices:
                 key = native
         if info["unit"] == "bp" and ctx.sources.get(key, "").startswith("Analogs"):
-            # Live Hybrid excludes windows touching zero. Rebasing a yield
-            # to its final quote changes that test and leaks future data.
+            # Preserve the original replay universe. A yield rebased to its
+            # final quote is not an as-of observation of the level.
             continue
         if key in ctx.prices and ctx.units[key] == info["unit"]:
             out[symbol] = key

@@ -357,8 +357,203 @@ async function marketOverview(base) {
   ctx.dom.window.close();report.push('Market overview: abs-strength order, tiles, bearish and flipped-last-bar filters, name sort, 4-hour frame from its own branch');
 }
 
+// Cross-check the real private window selector and both client loaders with
+// generated sessions. The synthetic archive does not advertise ALL.
+async function chartTapes() {
+  const {selectWindow,selectStudyWindow}=await import(require('node:url').pathToFileURL(path.join(site,'lib/chart-read.mjs')));
+  const dom=new JSDOM('',{runScripts:'outside-only'}),w=dom.window;
+  for(const name of ['chart-data','chart-tapes']) w.eval(fs.readFileSync(path.join(site,name+'.js'),'utf8'));
+  const client=w.MacroDeskChartData, dates=Array.from({length:420},(_,i)=>new Date(Date.UTC(2000,0,3+i)))
+    .filter(d=>![0,6].includes(d.getUTCDay())).map(d=>d.toISOString().slice(0,10));
+  const [first,cut,last]=[dates[0],dates[40],dates.at(-1)];
+  const asset={id:'EURUSD',group:'FX G10',daily:last,weekly:last};
+  const daily=dates.slice(40).map(d=>[d,8,10,6,8]), weekly=daily.filter((r,i)=>i%5===4);
+  const q={asset:asset.id,build:'fixture',frame:'D',horizon:'ALL'};
+  const shard={asset:q.asset,unit:'USD/EUR',status:{D:'fresh',W:'fresh'},available:{D:['1M'],W:['1M']},
+    starts:{D:{'1M':[240,dates[280]]},W:{'1M':[48,weekly[48][0]]}},bars:{D:daily,W:weekly}};
+  const tape={reading:daily.map((_,i)=>i),lines:{},events:{test:[1]}};
+  assert.equal(selectWindow(shard,q,'D','ALL').bars.length,daily.length);
+  assert.equal(selectStudyWindow(shard,q,'D','ALL','rsi',tape).dates[0],cut);
+  assert.ok(selectWindow(shard,q,'D','1M').bars.length<daily.length);
+  const meta={id:asset.id,asset_class:'FX',source:'Dukascopy bid, NY 17:00',unit:'price',sha256:'d'.repeat(64),
+    rows:dates.length,first,last,prefix:'Fed H.10 · noon NY',primary_first:dates[5],prefix_last:dates[4],
+    quarantine:[{date:dates[8],action:'quarantine'}]};
+  const raw={id:asset.id,d:dates,o:dates.map(()=>8),h:dates.map(()=>10),l:dates.map(()=>6),c:dates.map(()=>8)};
+  const session={user:{id:'fixture'},access_token:'fixture'}, auth={getSession:async()=>({data:{session}})};
+  let history=0;
+  w.fetch=async (url,opts)=>{
+    assert.ok(opts.headers.Authorization && opts.cache==='no-store');
+    if(url==='/api/technicals/candles'){
+      const input=JSON.parse(opts.body);
+      return {ok:true,json:async()=>selectWindow(shard,q,input.frame,input.horizon)};
+    }
+    history++;
+    assert.ok(url.startsWith('/api/history/read') && opts.credentials==='omit' && opts.redirect==='error');
+    const index=url==='/api/history/read';
+    if(!index) assert.equal(url,'/api/history/read?id='+asset.id+'&sha='+meta.sha256);
+    return {ok:true,json:async()=>index?{version:1,series:[meta]}:raw};
+  };
+  client.configure({auth},null,{shared:true});
+  assert.equal((await client.chart(asset,q)).bars.length,daily.length);
+  client.configure({auth});
+  await client.chart(asset,{...q,horizon:'1M'});
+  assert.equal(history,0);
+  raw.c[40]=10; // Exactly half of the preceding mean true range.
+  const joined=await client.chart(asset,{...q,horizon:'20Y'});
+  assert.equal(joined.horizon,'20Y');
+  assert.equal(joined.splices[0],cut);
+  assert.equal(joined.bars[0][0],dates[5]);
+  assert.ok(!joined.bars.some(r=>r[0]===dates[8]));
+  assert.equal(joined.bars.filter(r=>r[0]===cut).length,1);
+  assert.ok(joined.bars.find(r=>r[0]===cut)[4]===daily[0][4]);
+  const weeklyJoin=await client.chart(asset,{...q,frame:'W'});
+  assert.equal(weeklyJoin.bars[0][0],dates[14]); // First eligible week has a withheld day.
+  assert.equal(weeklyJoin.splices[0],weekly[0][0]);
+  raw.c[40]=5;
+  raw.l[40]=4;
+  const rejected=async()=>{const r=await client.chart(asset,q);
+    assert.equal(r.bars.length,daily.length);assert.match(r.note,/longer history in Historical data/);};
+  await rejected();
+  raw.c[40]=8;
+  meta.source='Fed H.10 · noon NY';
+  await rejected();
+  meta.source='Yahoo hourly, NY 17:00';
+  meta.quarantine.push({date:cut,action:'quarantine'});
+  await rejected();
+  meta.rows++;
+  assert.match((await client.chart(asset,q)).note,/could not be verified/);
+  await assert.rejects(client.chart(asset,{...q,build:'other'}),/release/);
+
+  const compute=w.MacroDeskChartTapes.computed;
+  const pair={id:'NDX_SPX',name:'NDX / SPX',legs:[{id:'NDX'},{id:'SPX'}]};
+  function leg(id,values,unit='points') {
+    return {...q,asset:id,unit,status:'fresh',bars:values.flatMap((c,i)=>c===null?[]:[[dates[i],null,null,null,c]])};
+  }
+  const legs={NDX:leg('NDX',[6,2,null,4,8,1]),SPX:leg('SPX',[3,0,5,1,null,2])};
+  const ratio=frame=>compute(pair,{...q,frame},async id=>legs[id],async()=>null);
+  const aligned=await ratio('D');
+  assert.deepEqual(Array.from(aligned.bars,r=>r[0]),[first,dates[3],dates[5]]);
+  assert.ok(aligned.bars.every(r=>r.slice(1,4).every(x=>x===null)) && aligned.bars[0][4]===2);
+  const week=await ratio('W');
+  assert.ok(week.bars.length===1 && week.bars[0][0]===dates[4] && week.bars[0][4]===4);
+  const spread={id:'US_JP_2Y',name:'US2Y − JP2Y',spread:true,legs:[{id:'US2Y',daily:dates[1]},{id:'JP2Y'}]};
+  const id='CRV_JP_GOV_2Y',jp={id,source:'Japan MoF',unit:'%',asset_class:'Rates',rows:2,first,last:dates[1],sha256:'j'};
+  const swap=read=>compute(spread,q,async id=>leg(id,[0,10],'bp'),async()=>({series:new Map([[id,jp]]),read}));
+  const diff=await swap(async()=>({id,d:dates.slice(0,2),c:[-.1,.25],o:[null,null],h:[null,null],l:[null,null]}));
+  assert.ok(diff.unit==='bp' && diff.bars[0][4]===10 && diff.bars[1][4]===-15);
+  assert.match((await swap(async()=>{throw {status:404};})).unavailable,/JP2Y/);
+  dom.window.close();
+  report.push('Max windows, matching study dates, splice threshold, clocks, quarantine, authorization, ratios and spreads');
+}
+
+// Generated observations only. Exercise the real card, modal and request
+// code. The canvas library and browser dialog methods are stubbed in jsdom.
+async function trendChart() {
+  const files=fixture(), idx=files['indicators.json'];
+  const ctx=setup(key=>files[key],'light'), {w,d,host}=ctx;
+  const as_of=idx.as_of+'T23:00:00Z';
+  const rows=['UST10Y','GOLD','HSI_SPX','NDX_SPX','US_JP_2Y','NEW'].map(asset=>({
+    asset,cls:'rates',as_of,last_bar_date:idx.as_of,sessions_behind:0,status:'fresh',line:'Generated row',
+  }));
+  idx.assets.push(...['GOLD_FUT','NDX','US2Y'].map(id=>({id, daily:id==='NDX'?'1999-11-23':idx.as_of, status:'fresh'})));
+  files['labels.json']={generated_utc:as_of,run_date:idx.as_of,rows:[]};
+  files['ta_summary.json']={schema:1,as_of,rows,n_rows:rows.length};
+  const calls=[], layers=[];
+  let signedOut=false;
+  w.matchMedia=()=>({addEventListener(){},removeEventListener(){}});
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  w.HTMLDialogElement.prototype.close=function(){this.open=false;};
+  w.LightweightCharts={
+    ColorType:{Solid:'solid'},CrosshairMode:{Normal:0},
+    createChart:()=>({
+      addSeries(_,options){
+        const layer={options,applyOptions(){},setData(data){this.data=data;}};
+        layers.push(layer);return layer;
+      },
+      applyOptions(){}, remove(){layers.length=0;}, removeSeries(s){layers.splice(layers.indexOf(s),1);},
+      subscribeCrosshairMove(){},unsubscribeCrosshairMove(){},
+      timeScale:()=>({fitContent(){},subscribeVisibleLogicalRangeChange(){},unsubscribeVisibleLogicalRangeChange(){},
+        getVisibleLogicalRange(){return {from:0,to:1};}})
+    })
+  };
+  w.fetch=async (url,opts)=>{
+    if (url==='/api/technicals/candles') {
+      const q=JSON.parse(opts.body);
+      calls.push(q);
+      assert.equal(q.build,idx.build_id);
+      if (signedOut) return {ok:false,status:401,json:async()=>({})};
+      const data=Array.from({length:220},(_,i)=>[
+        new Date(Date.parse(idx.as_of)-(219-i)*86400000).toISOString().slice(0,10),i+2,i+4,i+1,i+3]);
+      if(q.asset==='NDX') for(const row of data) row[0]='1999'+row[0].slice(4);
+      return {ok:true,json:async()=>({...q,bars:data,unit:q.asset==='US10Y'?'bp':'points',
+        available:{D:['6M'],W:[]},status:'fresh'})};
+    }
+    assert.equal(opts.credentials,'omit');
+    const file=new URL(url).pathname.split('/').at(-1);
+    ctx.requests.push(file);
+    return {ok:!!files[file],json:async()=>files[file]};
+  };
+  for (const name of ['chart-data','chart-tapes','technical-chart-studies','technical-charts','trend'])
+    w.eval(fs.readFileSync(path.join(site,name+'.js'),'utf8'));
+  w.MacroDeskTrend.render(host,{rpc:async()=>({}),esc:safe,active:()=>true,store:()=>''});
+  await until(()=>q(ctx,'.tg-row'),'Trend grid');
+  assert.ok(!ctx.requests.includes('indicators.json'));
+  const expand=id=>click(ctx,`tr[data-desk-asset="${id}"]`);
+  const sheet=()=>d.querySelector('dialog.tc-sheet[open]');
+  const back=async()=>{w.history.back();await until(()=>!sheet(),'Chart history back');};
+  expand('UST10Y');
+  const button=q(ctx,'.tg-more .ti-chart-button');
+  assert.equal(button.textContent,'Chart');
+  assert.ok(button.querySelector('svg'));
+  assert.ok(!sheet() && !calls.length);
+  button.click();
+  await until(()=>sheet()?.querySelector('[data-state=ready]'),'Trend sheet');
+  assert.equal(calls.length,1);
+  assert.deepEqual([calls[0].asset,calls[0].frame,calls[0].horizon],['US10Y','D','6M']);
+  assert.equal(sheet().querySelectorAll('[data-tc-horizon]').length,9);
+  assert.equal(sheet().querySelector('[data-tc-horizon=ALL]').textContent,'Max');
+  assert.ok(layers[0].options.priceFormat.formatter(100).endsWith('%'));
+  assert.match(sheet().querySelector('.tc-quote').textContent,/ bp/);
+  const toggle=sheet().querySelector('[data-tc-overlay=trend]');
+  assert.equal(toggle.getAttribute('aria-pressed'),'false');
+  toggle.click();
+  assert.equal(layers.length,6);
+  for(const [i,n] of [5,20,35,100,200].entries())
+    assert.ok(layers[i+1].data.at(-1).value===layers[0].data.at(-1).close-(n-1)/2);
+  sheet().querySelector('[data-tc-overlay=sma20]').click();
+  toggle.click();
+  assert.equal(layers.length,2);
+  assert.equal(calls.length,1);
+  await back();
+  assert.ok(button.isConnected && q(ctx,'.tg-open'));
+  assert.equal(d.activeElement,button);
+  expand('HSI_SPX');expand('NEW');
+  await until(()=>q(ctx,'[data-chart=HSI_SPX]').disabled && q(ctx,'[data-chart=NEW]').disabled,'missing legs');
+  assert.match(q(ctx,'[data-chart=HSI_SPX]').title,/HSI/);
+  assert.equal(all(ctx,'.tg-row').length,rows.length);
+  expand('NDX_SPX');click(ctx,'[data-chart=NDX_SPX]');
+  await until(()=>q(ctx,'[data-chart=NDX_SPX]').disabled,'unmatched dates');
+  assert.match(q(ctx,'[data-chart=NDX_SPX]').title,/NDX and SPX/);
+  await back();
+  w.MacroDeskChartData.configure(null,null,{shared:true});
+  expand('US_JP_2Y');
+  await until(()=>q(ctx,'[data-chart=US_JP_2Y]').disabled,'missing share leg');
+  assert.match(q(ctx,'[data-chart=US_JP_2Y]').title,/JP2Y/);
+  signedOut=true;
+  expand('GOLD');click(ctx,'[data-chart=GOLD]');
+  await until(()=>sheet()?.querySelector('[data-state=signin]'),'Chart sign-in');
+  assert.equal(calls.at(-1).asset,'GOLD_FUT');
+  assert.match(sheet().querySelector('.tc-message').textContent,/sign-in/i);
+  assert.ok(!sheet().querySelector('[data-tc-retry]'));
+  await back();
+  assert.equal(ctx.requests.filter(k=>k==='indicators.json').length,1);
+  ctx.dom.window.close();
+  report.push('Trend chart aliases, private build, horizons, MA set, Back, missing legs and sign-in');
+}
+
 (async()=>{
   const files=fixture();
+  await chartTapes();await trendChart();
   await marketOverview(files);
   await runData(k=>files[k],'synthetic');
   await chartOrigins(files);await failurePaths(files);await shareGate(files);

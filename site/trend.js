@@ -132,27 +132,28 @@
   const tl = { sort: 'act', dir: -1, cls: 'all', win: 1, unrev: false, x4: 'any' };
   const H4_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-h4-data/h4.json';
   // TL1-to-Technicals aliases for the same instruments, including front metals futures.
-  const h4ids = {AS51:'ASX200', NKY:'N225', TWSE:'TAIEX', GOLD:'GOLD_FUT', SILVER:'SILVER_FUT'};
+  const venues = {AS51:'ASX200', NKY:'N225', TWSE:'TAIEX', GOLD:'GOLD_FUT', SILVER:'SILVER_FUT',
+    JGB10Y:'JP10Y', EUR10Y_AAA:'EU10Y', UST2Y:'US2Y', UST5Y:'US5Y', UST10Y:'US10Y', UST30Y:'US30Y'};
+  const technicalId = r => r.technical_id || venues[r.asset] || r.asset;
+  // Both legs in calculation order. A shared calendar alone cannot identify a tenor.
+  const joint = {US_JP_2Y:['US2Y','JP2Y'], US_JP_10Y:['US10Y','JP10Y'], US_DE_10Y:['US10Y','DE10Y'],
+    COPPER_GOLD:['COPPER',venues.GOLD], GOLD_SILVER:[venues.GOLD,venues.SILVER], NDX_SPX:['NDX','SPX'],
+    HSI_SPX:['HSI','SPX'], KOSPI_SPX:['KOSPI','SPX'], SPX_UTEN:['SP500TR','UTEN_TR']};
+  const calendars = ids => ids.map(id => id === 'JP2Y' ? 'JPY' : id === 'SP500TR' || id === 'UTEN_TR' ? 'SPX' : id);
 
   // The source counts lags at its cutoff. Keep that floor as time advances.
   const num = (x, d=0) => Number.isFinite(x) ? fnum(x,d) : '—';
   const isDay = s => /^\d{4}-\d\d-\d\d$/.test(s || '') && Number.isFinite(Date.parse(s));
-  const venues = {AS51:'ASX200',TWSE:'TAIEX',JGB10Y:'JP10Y',EUR10Y_AAA:'EU10Y',
-    SILVER:'SILVER_FUT',UST2Y:'US2Y',UST5Y:'US5Y',UST10Y:'US10Y',UST30Y:'US30Y'};
-  const joint = {US_JP_2Y:['US2Y','JP10Y'],US_JP_10Y:['US10Y','JP10Y'],US_DE_10Y:['US10Y','DE10Y'],
-    COPPER_GOLD:['COPPER'],GOLD_SILVER:['GOLD'],NDX_SPX:['SPX'],HSI_SPX:['HSI','SPX'],
-    KOSPI_SPX:['KOSPI','SPX'],SPX_UTEN:['SPX']};
   const nyClock = () => Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
     timeZone:'America/New_York',hourCycle:'h23',hour:'2-digit',year:'numeric',month:'2-digit',day:'2-digit',
   }).formatToParts(Date.now()).map(p=>[p.type,p.value]));
   function liveLag(r) {
     const day = r.last_bar_date || r.last_date, floor = r.sessions_behind;
     if (!isDay(day) || !window.MacroDeskLag) return floor ?? null;
-    const id = r.asset, markets = joint[id] || [r.technical_id || venues[id] || id];
+    const code = technicalId(r), markets = joint[r.asset] ? calendars(joint[r.asset]) : [code];
     let count = window.MacroDeskLag(day, ...markets);
     // The prior Singapore date can include an unfinished NY session.
     const clock = nyClock(), key = `${clock.year}-${clock.month}-${clock.day}`;
-    const code = r.technical_id || venues[id] || id;
     const bell = code==='MOVE' ? 18 : /^(SPX|NDX|RTY|EWZ|CPER|TLT|GLD|USO|NDX_SPX|HSI_SPX|KOSPI_SPX|SPX_UTEN)$/.test(code) ? 16 :
       r.cls==='fx' || r.cls?.endsWith('_fx') || r.cls==='commodities' || r.roll_sensitive ||
       /^(DXY|VIX|VXN|OVX|COPPER_GOLD|GOLD_SILVER|US_.*|US\d+Y(?:\d+Y)?)$/.test(code) ? 17 : 0;
@@ -232,7 +233,7 @@
     const hasStats = rows.some((x) => x.r.stats);
     let h4;
     const h4of = x => {
-      const a = h4?.assets?.[h4ids[x.r.asset] || x.r.asset];
+      const a = h4?.assets?.[technicalId(x.r)];
       return a?.current && a.trend && !h4.expired ? a : null;
     };
     const market = id => [...box.querySelectorAll('.tl-name')].find(el => el.dataset.full === id);
@@ -350,7 +351,7 @@
   const names = { all:'All', g10_fx:'G10 FX', asia_fx:'Asia FX', em_fx:'EM FX', rates:'Rates',
     equities:'Indices', commodities:'Commodities', ratio:'Ratios', volatility:'Vol', other:'Other' };
   const views = { read:'Desk read', breadth:'Breadth', strength:'FX strength', divergence:'Divergence' };
-  const ui = { view:'read', group:'all', search:'', order:'change', desc:true, more:false };
+  const ui = { view:'read', group:'all', search:'', order:'score', desc:true, more:false };
   const readFile = name => fetch(TL_URL.replace('labels.json',name),{cache:'no-cache',credentials:'omit'})
     .then(r=>{ if (!r.ok) throw Error(name); return r.json(); });
   const signed = (x,d=1) => Number.isFinite(x) ? sgn(x,d) : '—';
@@ -465,7 +466,9 @@
     });
     const age=r.ages||{};
     const time=a ? `Daily ${arrow(a.daily)} · weekly ${arrow(a.weekly)} ${esc(a.weekly_date||'—')} · monthly ${arrow(a.monthly)} ${esc(a.monthly_date||'—')} · sum ${signed(a.score,0)} / 3` : '';
-    return `<p><strong>${esc(r.line)}</strong></p>
+    const chart = window.MacroDeskTechnicals?.chartButton?.({id:r.asset},esc,true) || '';
+    return `<header class="dr-chart-head"><h4>${esc(r.asset)}</h4>${chart}<span role="status"></span></header>
+      <p><strong>${esc(r.line)}</strong></p>
       ${notes.length?`<p class="warn">${notes.map(x=>esc(x)).join(' · ')}</p>`:''}
       <p>${esc(r.read?shortRead(r.read):'No read')} · read age ${num(age.read?.days)}d · ${rank(age.read?.pct)} vs ${num(age.read?.n)} prior spells</p>
       <p>${esc(({tl1:'TL1',technicals:'Technicals',technicals_then_tl1:'Technicals + TL1',ratio:'Ratio'})[r.origin]||'No history')} · ${num(r.bars)} bars · ${esc(sgt(r.as_of))}</p>
@@ -508,6 +511,84 @@
       <summary class="${gap?'dr-gap':''}">${gap?top+gapHtml(d,esc):main}</summary>
       <div class="dr-expand"></div></details>`;
   }
+  // Trend grid (owner's layout, 18 Dec 2026): one sortable row per market. Column 1 = market coloured by the
+  // 20/100 trend with the 5/35 arrow and days; column 2 = the raw momentum ladder (amber when it opposes 5/35).
+  const MOM = {2:'⇈',1:'↑',0:'•','-1':'↓','-2':'⇊'};
+  const GRID_LEGEND = 'Market colour = 20/100 trend; small arrow = 5/35 trend and its days. Mom: ↑/↓ close above/below MA5, ⇈/⇊ also broke the prior 5-day high/low, amber = against the 5/35. Gaps in ATR20 with their percentile vs own history (size, either sign). Revert % = past counter moves this deep that realigned with the 20/100 (n episodes). Flips: how far price must move, and hold for 5 sessions (5/35) or 20 sessions (20/100), to flip that trend; "now" = holding here flips it. Grey rows are behind the latest session. Tap a header to sort, a row for details. Rates are yields.';
+  const GRID_COLS = [
+    ['asset','Market','Ticker coloured by the 20/100 trend (MA20 vs MA100); small arrow = 5/35 trend (MA5 vs MA35) and days in it'],
+    ['mom','Mom','Last close vs MA5 (↑ above, ↓ below); doubled when it also broke the prior 5-day high (⇈) or low (⇊). Amber = against the 5/35 arrow'],
+    ['score','Score','Attention score: 6 short flip, 5 momentum turned, 4 long flip, 3/2 stretch at p95/p90, 2 high revert rate on 10+ episodes, + |MA5−MA35| ATR up to 3'],
+    ['g20','20/100|ATR','MA20 − MA100 in ATR20 (sorted by size, either sign)'],
+    ['g20p','20/100|pctl','Percentile of today’s |MA20 − MA100| gap vs this market’s own history (up to 5 years)'],
+    ['g5','5/35|ATR','MA5 − MA35 in ATR20 (sorted by size, either sign)'],
+    ['g5p','5/35|pctl','Percentile of today’s |MA5 − MA35| gap vs own history'],
+    ['rev','Revert|% (n)','Counter-trend rows only: share of past counter moves at least this deep where the 5/35 realigned with the 20/100 before the 20/100 flipped; n = episodes'],
+    ['f5','Flip|5/35','Move that flips the 5/35 trend (with its ATR band) if price holds there for 5 sessions, in ATR20 (today) and % (bp for yields). "now" = holding today\'s close flips it'],
+    ['f20','Flip|20/100','Move that flips the 20/100 trend if price holds there for 20 sessions, in ATR20 (today) and % (bp for yields). "now" = holding today\'s close flips it'],
+  ];
+  const gridKey = {
+    asset:r=>r.asset, mom:r=>r.grid?.mom, score:r=>r.grid?.score,
+    g20:r=>abs(r.grid?.gaps?.['20_100']?.atr), g20p:r=>r.grid?.gaps?.['20_100']?.pct,
+    g5:r=>abs(r.grid?.gaps?.['5_35']?.atr), g5p:r=>r.grid?.gaps?.['5_35']?.pct,
+    rev:r=>r.grid?.revert?.pct, f5:r=>abs(r.grid?.flips?.['5_35']?.atr), f20:r=>abs(r.grid?.flips?.['20_100']?.atr),
+  };
+  function abs(x) { return Number.isFinite(x) ? Math.abs(x) : null; }
+  const sideOf = r => r.primary==='Up'?1:r.primary==='Down'?-1:0;
+  const shortOf = r => r.short==='Trend up'?1:r.short==='Trend down'?-1:0;
+  function gridRow(r, esc, live) {
+    const g=r.grid||{}, p=sideOf(r), s=shortOf(r), mom=g.mom, days=r.ages?.short?.days;
+    const cls=x=>x>0?'pos':x<0?'neg':'';
+    const gap=k=>{const x=g.gaps?.[k];return [`<td class="num ${cls(x?.atr)}">${signed(x?.atr,1)}</td>`,
+      `<td class="num${x?.pct>=90?' tg-hot':''}">${rank(x?.pct)}</td>`];};
+    const flip=k=>{
+      const f=g.flips?.[k];
+      if (!f) return '<td class="num">—</td>';
+      const unit=f.bp!=null?signed(f.bp,0)+' bp':f.pct!=null?signed(f.pct,2)+'%':'';
+      return `<td class="num ${cls(f.to)}">${f.to>0?'↑':'↓'} ${f.now?'now':num(Math.abs(f.atr),1)}<small>${f.now?'':esc(unit)}</small></td>`;
+    };
+    const against = mom && s && Math.sign(mom)===-s;
+    const rv=g.revert;
+    const name=`<b class="${cls(p)}">${esc(r.asset)}</b>${r.bar_note?'<span class="warn">~</span>':''}`+
+      (s?` <span class="tg-s ${cls(s)}">${s>0?'↑':'↓'}${days!=null?num(days)+'d':''}</span>`:'');
+    return `<tr class="tg-row${live?'':' tg-stale'}" data-desk-asset="${esc(r.asset)}" tabindex="0" title="${esc(r.line||'')}">
+      <td class="tg-c1">${name}${live?'':`<small class="warn">${esc(r.last_bar_date||'no bar')} · ${r.lag>0?num(r.lag)+' behind':esc(r.status)}</small>`}</td>
+      <td class="tg-c2 ${against?'tg-amber':cls(mom)}">${mom==null?'—':MOM[mom]}</td>
+      <td class="num"><b>${g.score!=null?num(g.score,1):'—'}</b></td>
+      ${gap('20_100').join('')}${gap('5_35').join('')}
+      <td class="num">${rv?.pct!=null?pct(rv.pct)+` <small>(${num(rv.n)})</small>`:rv?`— <small>(0)</small>`:'—'}</td>
+      ${flip('5_35')}${flip('20_100')}</tr>`;
+  }
+  function gridHtml(list, esc, active) {
+    const head=GRID_COLS.map(([k,label,tip],i)=>`<th class="tl-th${i<2?' tg-c'+(i+1):''}${ui.order===k?' tl-on':''}" data-gk="${k}" title="${esc(tip)}">${label.split('|').join('<br>')}${ui.order===k?(label.includes('|')?' ':'<br>')+(ui.desc?'↓':'↑'):''}</th>`).join('');
+    return `<div class="tg-wrap"><table class="grid tg"><thead><tr>${head}</tr></thead><tbody>${
+      list.map(r=>gridRow(r,esc,active(r))).join('')||'<tr><td colspan="10">No matching markets in this view.</td></tr>'}</tbody></table></div>`;
+  }
+  function gridStyle() {
+    if (document.getElementById('tg-css')) return;
+    const s=document.createElement('style'); s.id='tg-css';
+    s.textContent=`
+      .tg-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:6px; }
+      table.tg { font-size:12.5px; border-collapse:separate; border-spacing:0; width:100%; }
+      table.tg th, table.tg td { padding:4px 5px; white-space:nowrap; border-bottom:1px solid var(--line); background:var(--panel); }
+      table.tg th { font-size:11px; line-height:1.25; vertical-align:bottom; text-align:center; cursor:pointer; user-select:none; position:sticky; top:0; z-index:2; }
+      table.tg td small { display:block; font-size:10.5px; color:var(--muted); }
+      table.tg .tg-c1 { position:sticky; left:0; z-index:1; width:108px; min-width:108px; max-width:108px; white-space:normal; overflow-wrap:anywhere; }
+      table.tg .tg-c2 { position:sticky; left:108px; z-index:1; min-width:36px; text-align:center; font-size:15px; font-weight:700; border-right:1px solid var(--line); }
+      table.tg th.tg-c1, table.tg th.tg-c2 { z-index:3; font-size:11px; font-weight:600; }
+      table.tg td.num { text-align:right; }
+      table.tg .tg-s { font-size:11px; font-weight:600; }
+      table.tg td.tg-amber { color:var(--warn); background:color-mix(in srgb, var(--warn) 16%, var(--panel)); }
+      table.tg .tg-hot { color:var(--warn); font-weight:700; }
+      table.tg tr.tg-row { cursor:pointer; }
+      table.tg tr.tg-stale td { color:var(--muted); background:var(--panel-2, var(--panel)); }
+      table.tg tr.tg-stale td b, table.tg tr.tg-stale td .tg-s { color:var(--muted); }
+      table.tg tr.tg-open td { background:var(--accent-soft); }
+      table.tg td.tg-detail { white-space:normal; padding:8px 10px; background:var(--panel-2, var(--panel)); }
+      table.tg td.tg-detail > div { position:sticky; left:8px; max-width:min(92vw, 900px); }`;
+    document.head.appendChild(s);
+  }
+
   function mountDesk(box,data,esc) {
     if (!box) return;
     const doc=data.summary;
@@ -534,7 +615,9 @@
       net:['Net / 5',r=>r.confluence?.matched?r.confluence.net:null],
       residual:['Residual |z|',r=>greatest(['1d','5d'].map(w=>r.divergence?.[w]?.z),Math.max)],
       mtf:['Agreement',r=>r.agreement?.score],lag:['Sessions behind',r=>r.lag],
+      ...Object.fromEntries(GRID_COLS.filter(([k])=>k!=='asset').map(([k,label])=>[k,[label.replace('|',' '),gridKey[k]]])),
     };
+    gridStyle();
     const showEvents=()=>{
       box.querySelector('ol').innerHTML=eventHtml();
       const b=box.querySelector('[data-more]');
@@ -580,17 +663,94 @@
       box.querySelector('.dr-tools span').textContent=list.length+' / '+rows.length;
       const legend=ui.view==='read'?'↑ = quote or yield up. Flips are price proxies. Actual CTA positions are unknown. ~ marks a bar note. Tap a row for details.':
         'Actual vs implied · signed residual in ATR. A flag requires more than 2σ vs prior residuals. The fit ends before the measured move.';
+      if (ui.view==='read') {
+        pane.innerHTML=`<p class="dr-guide">${GRID_LEGEND}</p>`+gridHtml(list,esc,active);
+        pane.querySelectorAll('th[data-gk]').forEach(th=>th.onclick=()=>{
+          const k=th.dataset.gk;
+          if (ui.order===k) ui.desc=!ui.desc; else { ui.order=k; ui.desc=k!=='asset'; }
+          draw();
+        });
+        return;
+      }
       pane.innerHTML=`<p class="dr-guide">${legend}</p>`+(list.map(r=>stripHtml(r,doc,esc)).join('')||'<p>No matching markets in this view.</p>');
     }
+    // The grid needs no Technicals fetch. Prepare the public index only on
+    // expansion and keep the private reads behind the second tap.
+    let snapshot;
+    function bindChart(card, row) {
+      const trigger = card.querySelector('[data-chart]');
+      if (!trigger) return;
+      const tech = window.MacroDeskTechnicals, message = card.querySelector('.dr-chart-head span');
+      const unavailable = reason => {
+        trigger.disabled = true;
+        trigger.title = message.textContent = reason;
+      };
+      async function prepare() {
+        snapshot ||= tech.chartIndex().catch(() => { snapshot = null; return null; });
+        const release = await snapshot;
+        if (!trigger.isConnected) return;
+        if (!release) {
+          message.textContent = 'Chart index unavailable. Tap Chart to retry.';
+          return;
+        }
+        message.textContent = '';
+        const find = id => release.assets.find(a => a.id === id);
+        const ids = joint[row.asset];
+        let asset = find(technicalId(row));
+        if (ids) {
+          const legs = ids.map(id => find(id) || {id});
+          // The Japanese two-year tenor is held only by signed-in History.
+          const missing = legs.filter(a => !a.daily && !(a.id === 'JP2Y' && !window.MacroDeskChartData?.shared?.()));
+          if (missing.length) return unavailable('Missing leg: ' + missing.map(a => a.id).join(', '));
+          const spread = row.asset.startsWith('US_');
+          asset = {id:row.asset, name:ids.join(spread ? ' − ' : ' / '), legs, spread,
+            group:spread ? 'Rates' : 'Ratio', calendars:calendars(ids)};
+        }
+        if (!asset?.daily && !ids) return unavailable('No Technicals bars for ' + technicalId(row));
+        return {release, asset};
+      }
+      prepare();
+      trigger.onclick = async () => {
+        const target = await prepare();
+        if (!target) return;
+        if (!trigger.isConnected || trigger.disabled) return;
+        const {release, asset} = target;
+        window.MacroDeskCharts.open(asset, {...tech.chartOptions(release,asset,card),
+          trigger, frame:'D', unavailable});
+      };
+    }
+
+    // Tap a grid row to open the full statistics below it.
+    function toggleRow(tr) {
+      const next=tr.nextElementSibling;
+      if (next?.classList.contains('tg-more')) { next.remove(); tr.classList.remove('tg-open'); return; }
+      const row=index.get(tr.dataset.deskAsset);
+      const more=document.createElement('tr'); more.className='tg-more';
+      more.innerHTML=`<td class="tg-detail" colspan="${tr.cells.length}"><div class="dr-expand">${deskDetails(row,doc,esc)}</div></td>`;
+      tr.after(more); tr.classList.add('tg-open');
+      bindChart(more, row);
+    }
+    pane.addEventListener('click',e=>{
+      const tr=e.target.closest('tr.tg-row');
+      if (tr && !e.target.closest('a,button,summary')) toggleRow(tr);
+    });
+    pane.addEventListener('keydown',e=>{
+      const tr=e.target.closest?.('tr.tg-row');
+      if (tr && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); toggleRow(tr); }
+    });
     pane.addEventListener('toggle',async e=>{
       const el=e.target;
       if (!el.open) return;
       if (el.matches('[data-desk-asset]')) {
         const detail=el.querySelector('.dr-expand');
-        if (!detail.innerHTML) detail.innerHTML=deskDetails(index.get(el.dataset.deskAsset),doc,esc);
-        else updateCot(detail);
+        if (!detail.innerHTML) {
+          const row=index.get(el.dataset.deskAsset);
+          detail.innerHTML=deskDetails(row,doc,esc);
+          bindChart(detail,row);
+        } else updateCot(detail);
       } else if (el.matches('[data-context]')) {
-        const root=el.querySelector('div'),row=index.get(el.closest('[data-desk-asset]').dataset.deskAsset);
+        const host=el.closest('[data-desk-asset]')||el.closest('tr.tg-more')?.previousElementSibling;
+        const root=el.querySelector('div'),row=index.get(host.dataset.deskAsset);
         root.textContent='Loading context…';
         try {
           context ||= readFile('ta_context.json');
@@ -620,6 +780,7 @@
     injectStyle();
     unsubscribe?.();
     const refreshAge = () => {
+      if (live() && !want && !document.hidden) ratesTick?.();
       const built = cache.latest?.at || 0;
       if (live() && !want) updateCot(el);
       if (live() && !want && !document.hidden && (Date.now()-built > 300000 ||
@@ -629,7 +790,12 @@
       }
     };
     document.addEventListener?.('visibilitychange',refreshAge);
-    let reportTimer;
+    let reportTimer, policy, policyAt, ratesTick, rateVersion = 0;
+    const lastDue = () => {
+      const due = new Date(Date.now() - 30 * 60000);
+      while (due.getUTCDay() < 2) due.setUTCDate(due.getUTCDate() - 1);
+      return due.toISOString().slice(0, 10);
+    };
     unsubscribe = () => {
       document.removeEventListener?.('visibilitychange',refreshAge);
       window.clearTimeout?.(reportTimer);
@@ -637,15 +803,16 @@
     const my = ++gen;
     const live = () => gen === my && active();
     const want = store('trenddate') || ''; // '' = the latest run
-    const attention = !want && window.MacroDeskAttention?.create('trend',live);
+    const attention = !want && window.MacroDeskAttention?.create('trend',live,'Trend');
     // The summary's late flag is fixed at build time. An already expanded
     // detail can cross the Wednesday or Friday release before the next build.
     function reportTick() {
       if (!live()) return;
       updateCot(el);
+      ratesTick?.();
       reportTimer = window.setTimeout(reportTick, 60000 - Date.now() % 60000);
     }
-    if (!want && window.MacroDeskCftc?.freshness && window.setTimeout) reportTick();
+    if (!want && (window.MacroDeskCftc?.freshness || window.MacroDeskFXCarry) && window.setTimeout) reportTick();
     // Memoize only for this render. Refresh must also fetch a new H4 release.
     let h4Request;
     const loadH4 = () => h4Request ||= fetch(H4_URL, {cache:'no-cache', credentials:'omit'})
@@ -688,9 +855,7 @@
       const asOf = CLASSES.map((c) => `${CLASS_NAME[c]} ${esc(run.as_of?.[c] || 'NA')}`).join(' · ');
       const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
       // The latest usable run survives a failed attempt. Flag missed 08:30 SGT Tue–Sat runs.
-      const due = new Date(Date.now() - 30 * 60000);
-      while (due.getUTCDay() < 2) due.setUTCDate(due.getUTCDate() - 1);
-      const expected = due.toISOString().slice(0, 10);
+      const expected = lastDue();
       const missed = !want && (!run.run_date || run.run_date < expected);
       const stale = states.filter((r) => r.status === 'STALE' || r.delay), susp = states.filter((r) => r.status === 'SUSPECT' || r.status === 'REJECTED');
 
@@ -716,20 +881,59 @@
           <td>${r ? statusPill(r.status, esc) : ''}</td></tr>`;
       }).join('');
 
+      const fx = window.MacroDeskFXCarry, fxRows = [];
       const cell = (b, dp) => {
         if (!b) return '<td class="num">—</td>';
         const adj = Number(b.vol_mult) !== 1;
         const t = `barrier ${fnum(b.barrier, dp)} (${b.side} ${fnum(b.k, 1)} sigma over 21 sessions); touch probability ${fnum(b.p_model, 3)} on rv60, ${fnum(b.p_adj, 3)} with vol_mult ${fnum(b.vol_mult, 2)}${b.lookup_hit === 'Y' ? '' : ' (no lookup line)'}`;
-        return `<td class="num" title="${esc(t)}">${esc(fnum(b.barrier, dp))}<div class="muted small">${esc(fnum(b.fair_per100, 1))}${adj ? ` <span class="tr-mark" title="vol_mult ${esc(fnum(b.vol_mult, 2))}">×${esc(fnum(b.vol_mult, 2))}</span>` : ''}</div></td>`;
+        return `<td class="num" title="${esc(t)}"><div>${esc(fnum(b.barrier, dp))}${adj ? ` <span class="tr-mark">×${esc(fnum(b.vol_mult, 2))}</span>` : ''}</div>
+          <div class="small"><span title="Zero log drift" class="muted">${esc(fnum(b.fair_per100, 1))}</span> → <b data-tr-prob>—</b><div class="muted" data-tr-delta></div></div></td>`;
       };
-      const rowsOf = (bars, dpOf, ref) => [...new Set(bars.map((b) => b.pair))].map((p) => {
+      const rowsOf = (bars, dpOf, ref, errors) => [...new Set(bars.map((b) => b.pair))].map((p) => {
         const bs = bars.filter((b) => b.pair === p), dp = dpOf[p] ?? 4, b0 = bs[0];
         const f = (side, k) => bs.find((b) => b.side === side && Number(b.k) === k);
-        return `<tr><td><b>${esc(p)}</b><div class="muted small">${esc(b0.last_date || '')}</div></td><td class="num">${esc(fnum(b0.spot, dp))}<div class="muted small">${sgn(ref[p]?.dist200_sig,2)}σ vs MA200</div></td><td class="num">${esc(fnum(b0.rv60, 1))}<div class="muted small">vs ${fnum(ref[p]?.rv20,1)} 20d</div></td>
+        const legs = [f('up', 1), f('up', 2), f('down', 1), f('down', 2)].filter(Boolean);
+        const idx = fxRows.push({p, b0, legs, state:ref[p], delay:errors?.['_lag_' + p],
+          fallback:/17:00 New York close failed|Yahoo daily bars used/i.test(errors?.[p])}) - 1;
+        return `<tr data-tr-row="${idx}"><td><b>${esc(p)}</b><div class="muted small">${esc(b0.last_date || '')}</div></td><td class="num">${esc(fnum(b0.spot, dp))}<div class="muted small">${sgn(ref[p]?.dist200_sig,2)}σ vs MA200</div></td><td class="num">${esc(fnum(b0.rv60, 1))}<div class="muted small">vs ${fnum(ref[p]?.rv20,1)} 20d</div></td>
+          <td class="num"><div data-tr-drift class="small muted">${want ? 'Archived' : 'Loading…'}</div></td>
           ${cell(f('up', 1), dp)}${cell(f('up', 2), dp)}${cell(f('down', 1), dp)}${cell(f('down', 2), dp)}</tr>`;
       }).join('');
-      const barHead = '<thead><tr><th>Pair</th><th class="num">Spot</th><th class="num" title="60-session realised vol, % a year">rv60</th><th class="num">UP 1σ</th><th class="num">UP 2σ</th><th class="num">DN 1σ</th><th class="num">DN 2σ</th></tr></thead>';
-      const barRows = rowsOf(barriers, Object.fromEntries(states.map((r) => [r.asset_id, r.px_dp])),byId);
+      const barHead = '<thead><tr><th>Pair</th><th class="num">Spot</th><th class="num" title="60-session realised vol, % a year">rv60</th><th class="num" title="Terms less base policy rate, bp per year">Fwd drift</th><th class="num">UP 1σ</th><th class="num">UP 2σ</th><th class="num">DN 1σ</th><th class="num">DN 2σ</th></tr></thead>';
+      const barRows = rowsOf(barriers, Object.fromEntries(states.map((r) => [r.asset_id, r.px_dp])), byId, run.fetch_errors);
+
+      // Leave the stored board usable while optional public rates arrive. A late
+      // response can update only its own connected nodes and generation.
+      const paintRates = async (row, version) => {
+        const {p, b0, legs, state, delay, fallback} = fxRows[row.dataset.trRow];
+        const d = b0.last_date;
+        let q;
+        if (!fx) q = {reason:'policy unavailable'};
+        else if (fallback) q = {reason:'NY close unavailable · daily fallback'};
+        else if (run.run_date < lastDue() || !isDay(run.run_date) || !(Date.parse(run.run_utc) <= Date.now()) ||
+            !isDay(d) || d >= run.run_date || state?.asset_class !== 'fx' || state.status !== 'OK' || delay ||
+            state.bar_final !== 'Y' || d !== state.last_date || state.level !== b0.spot || state.rv60 !== b0.rv60 ||
+            liveLag({asset:p, cls:'fx', last_date:d}) > 0)
+          q = {reason:'stale or unverified spot'};
+        else {
+          try { q = await (await (policy ||= fx.open()))(p, d); }
+          catch { q = {reason:'policy unavailable'}; }
+        }
+        if (!live() || version !== rateVersion || !row.isConnected) return;
+        const host = row.querySelector('[data-tr-drift]');
+        host.textContent = q.reason || `${sgn(q.drift_bp, 1)} bp`;
+        if (!q.reason) {
+          const [a,b] = q.rate_dates;
+          host.title = `${p.slice(0,3)} ${a} · ${p.slice(3)} ${b} · vs ${q.comparison_date} · Countries ${q.source_utc}`;
+          host.innerHTML += `<div>1w ${sgn(q.drift_bp-q.prior_drift_bp, 1)} bp</div><div>${a}${a===b ? '' : '<br>' + b}</div>`;
+        } else host.removeAttribute('title');
+        row.querySelectorAll('[data-tr-prob]').forEach((v,i) => {
+          const b = legs[i], cmp = b.spot === b0.spot && b.rv60 === b0.rv60 && fx?.compare(b, q);
+          v.textContent = cmp ? fnum(100 * cmp.p_carry, 1) : '—';
+          v.title = cmp ? 'With policy drift' : (q.reason || 'Barrier inputs do not reconcile');
+          v.nextElementSibling.textContent = cmp ? `1w ${sgn(cmp.change_1w_pp, 2)} pp` : '';
+        });
+      };
 
       // TM1.1 shadow (FX at the 17:00 New York close), shown beside TM1 until a switch is decided.
       const sh = d.shadow;
@@ -756,7 +960,7 @@
         <div class="tablewrap"><table class="grid"><thead><tr><th>Pair</th><th>${esc(run.params_version)} state</th><th class="num">${esc(run.params_version)} spot</th><th>${esc(sh.params_version)} state</th><th class="num">${esc(sh.params_version)} spot</th><th class="num" title="${esc(sh.params_version)} spot vs ${esc(run.params_version)} spot, basis points">Δ bp</th></tr></thead>
           <tbody>${cmpRows}</tbody></table></div>
         <div class="tablewrap" style="margin-top:10px"><table class="grid">${barHead}
-          <tbody>${rowsOf(sh.barriers || [], Object.fromEntries(sh.states.map((r) => [r.asset_id, r.px_dp])),sById) || '<tr><td colspan="7" class="muted">No usable FX pair in the shadow run.</td></tr>'}</tbody></table></div>
+          <tbody>${rowsOf(sh.barriers || [], Object.fromEntries(sh.states.map((r) => [r.asset_id, r.px_dp])), sById, sh.fetch_errors) || '<tr><td colspan="8" class="muted">No usable FX pair in the shadow run.</td></tr>'}</tbody></table></div>
         <p class="note">The ${esc(sh.params_version)} barrier board, from the 17:00 New York spot; same formulas as above.</p>
         ${shEvents ? `<details><summary>${esc(sh.params_version)} events (${(sh.events || []).length})</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">${shEvents}</ul></details>` : ''}
         ${shErrs.length ? `<details><summary>${esc(sh.params_version)} fetch notes (${shErrs.length})</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">${shErrs.map(([k, v]) => `<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></details>` : ''}`;
@@ -784,13 +988,25 @@
         <h2 class="sec" style="margin-top:16px">Events (${esc(String(events.length))})</h2>
         <div class="tablewrap"><table class="grid"><thead><tr><th>Asset</th><th>Event</th><th class="num">Prev → now</th><th>State</th><th class="num hide-sm">dist200</th><th class="num hide-sm" title="rv20 percentile of 3 years">rv20 pct</th><th>Status</th></tr></thead>
           <tbody>${evRows || '<tr><td colspan="7" class="muted">No events in this run.</td></tr>'}</tbody></table></div>
-        <h2 class="sec" style="margin-top:16px">FX barrier board <span style="text-transform:none;letter-spacing:0">(21 sessions, rv60, zero drift)</span></h2>
+        <h2 class="sec" style="margin-top:16px">FX barrier board <span style="text-transform:none;letter-spacing:0">(21 sessions, rv60)</span></h2>
         <div class="tablewrap"><table class="grid">${barHead}
-          <tbody>${barRows || '<tr><td colspan="7" class="muted">No usable FX pair in this run.</td></tr>'}</tbody></table></div>
-        <p class="note">Each cell: the one-touch barrier, and below it the fair value per 100 paid at touch: 100 × 2Φ(−k ÷ vol_mult). <span class="tr-mark">×1.15</span> marks a cell where the touch lookup scales the rv60 vol (vol_mult ≠ 1). Zero drift: the forward is ignored, so USDINR and USDIDR are not dealer-comparable without a forward adjustment.</p>
+          <tbody>${barRows || '<tr><td colspan="8" class="muted">No usable FX pair in this run.</td></tr>'}</tbody></table></div>
+        <p class="note"><b>Zero drift → with policy drift</b> · one-touch probability in % below each barrier. Both use the same rv60 multiplier and continuous monitoring. The 1w changes hold today's barrier and vol fixed.</p>
+        <details><summary>Drift, dates and missing rates</summary><p class="note">Annual log drift uses the Countries policy rate of the terms currency less the base rate in bp. Long-base carry has the opposite sign. Dates below drift follow pair order. The comparison uses the rates in force seven days before the spot date. USDINR and USDIDR retain their TM1 daily quote date. A failed 17:00 New York cut on other pairs disables the overlay. Inputs use the latest published history and can be revised. Archived runs keep only the stored probabilities.</p>
+        <p class="note">The zero-drift probability is 2Φ(−k ÷ vol_mult). The second uses the same log-distance and 21/252 horizon with forward drift added. Both are undiscounted. Policy rates omit offshore basis, NDF pricing, curve shape and meeting paths. A dash means missing or unverified inputs, including a pending policy decision or an unavailable short rate.</p></details>
         ${shadowHtml}
         <details style="margin-top:6px"><summary>Text report</summary><pre class="tr-report mono">${esc(run.report || '')}</pre></details></div>`;
       mount(byId);
+      if (!want && fxRows.length) {
+        ratesTick = (initial) => {
+          if (document.visibilityState === 'hidden' && !initial) return;
+          if (policy && Date.now() - policyAt > 15 * 60000) policy = null;
+          if (!policy) policyAt = Date.now();
+          const version = ++rateVersion;
+          for (const row of el.querySelectorAll('[data-tr-row]')) paintRates(row, version);
+        };
+        ratesTick(true);
+      }
       el.querySelectorAll('.dr-stored table').forEach(table=>{
         const heads = Array.from(table.querySelectorAll('thead th'),h=>h.textContent);
         table.querySelectorAll('tbody tr').forEach(tr=>Array.from(tr.cells).forEach((c,i)=>{

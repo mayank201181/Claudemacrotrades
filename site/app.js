@@ -43,7 +43,13 @@
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
+  // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
+  const TAB_BUTTONS = '#mainTabs button, #sourceTabs button';
+  const SOURCE_TABS = ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg'];
+
   // ---------- helpers ----------
+  // The trade-block sub-tabs need dash_digest, which the standalone Trades share link does not carry.
+  const DESK_OK = () => SHARE !== 'trades' && !!window.MacroDeskTradeDesk;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const n = (v) => (v == null || v === '' ? null : Number(v));
   const fmt = (v, d = 2) => (n(v) == null || Number.isNaN(n(v)) ? '—' : n(v).toFixed(d));
@@ -259,7 +265,7 @@
       }
       syncChrome(); render(); return;
     }
-    document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
+    document.querySelectorAll(TAB_BUTTONS).forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
     // The Trades link shows all three books (Gemini added 1 Dec 2026); the other links have no Gemini view.
     // The Themes-only code link (?view=th) shows Gemini too (16 Dec 2026): migration 044 serves its editions stripped.
     if (SHARE !== 'trades' && !TH) document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
@@ -317,6 +323,7 @@
     try {
       if (state.index) {
         try {
+          clearDeskCache();
           const next = await rpc('dash_index');
           if (!Array.isArray(next?.digests)) throw new Error();
           if (state.date === datesFor(state.model)[0]) state.date = null;
@@ -338,6 +345,8 @@
       else if (state.tab === 'themes') await renderThemes();
       else if (state.tab === 'trades') await renderTrades();
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
+      else if (state.tab === 'cftc' || state.tab === 'seasonality') await scannerBox(state.tab === 'cftc' ? 'cftc' : 'seasonal');
+      else if (state.tab === 'next48') await renderNext48();
     } finally {
       refreshing = false;
     }
@@ -362,20 +371,25 @@
     if (state.model === 'intraday' && (state.tab !== 'themes' || (SHARE && !ALL))) state.model = 'fable';
     const ib = document.querySelector('#modelSeg button[data-model="intraday"]');
     if (ib) ib.hidden = (!!SHARE && !ALL) || state.tab !== 'themes';
-    document.querySelectorAll('#mainTabs button').forEach((b) => {
+    // Source feeds sit under one Sources button with a sub-tab row (19 Dec 2026, his ask to shrink the top bar).
+    const inSources = SOURCE_TABS.includes(state.tab);
+    $('#sourceTabs').hidden = !inSources;
+    document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
-      b.classList.toggle('active', b.dataset.tab === state.tab);
+      b.classList.toggle('active', b.dataset.group === 'sources' ? inSources : b.dataset.tab === state.tab);
     });
     document.querySelectorAll('#modelSeg button').forEach((b) => b.classList.toggle('active', b.dataset.model === state.model));
-    document.querySelectorAll('#tradeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.sub === state.sub));
+    if (!DESK_OK() && !['entered', 'tested'].includes(state.sub)) state.sub = 'entered';
+    document.querySelectorAll('#tradeSeg button').forEach((b) => { b.classList.toggle('active', b.dataset.sub === state.sub); if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = !DESK_OK(); });
     const ft = feedTab();
     $('#view-themes').hidden = state.tab !== 'themes' || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'asiaflows', 'seasonality', 'miltonberg', 'history', 'technicals'].includes(state.tab));
+    if ($('#scanBox') && !['cftc', 'seasonality'].includes(state.tab)) { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'asiaflows', 'seasonality', 'miltonberg', 'history', 'technicals'].includes(state.tab);
-    if (state.tab !== 'trades') $('#freshness').textContent = bookHeading(state.index?.book?.[state.model]);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
+    if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert(state.index, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
     // This view has its own approval and exchange-specific freshness checks.
@@ -385,14 +399,21 @@
       $('#freshness').textContent = '';
     }
   }
-  document.querySelectorAll('#mainTabs button').forEach((b) => (b.onclick = () => {
+  document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
     if (b.dataset.tab === 'history' && SHARE) return;
-    state.tab = b.dataset.tab;
+    // The Sources button opens the source tab used last (YouTube the first time).
+    if (b.dataset.group === 'sources') {
+      if (SOURCE_TABS.includes(state.tab)) return;
+      const last = store('sourceTab');
+      state.tab = SOURCE_TABS.includes(last) ? last : SOURCE_TABS[0];
+    } else state.tab = b.dataset.tab;
+    if (SOURCE_TABS.includes(state.tab)) store('sourceTab', state.tab);
     if (state.tab !== 'history') store('tab', state.tab);
     syncChrome(); render();
   }));
   document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => { state.model = b.dataset.model; if (!SHARE) store('model', state.model); state.date = null; state.open.clear(); syncChrome(); render(); }));
+  if (!DESK_OK()) document.querySelectorAll('#tradeSeg button').forEach((b) => { if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = true; });
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
 
   // Owner view only: who opened the Countries share link (names typed at the name box, newest first).
@@ -449,25 +470,32 @@
     if (SCORES[state.tab]) return renderScores(state.tab);
     // Positioning lives in positioning.js and draws into the scores panel.
     if (state.tab === 'positioning') return window.MacroDeskPositioning.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'positioning' });
-    // Trend lives in trend.js and draws into the same panel.
+    // Either tab can be the first one opened. History always excludes share views.
+    if (state.tab === 'trend' || state.tab === 'technicals') {
+      window.MacroDeskChartData?.configure(sb, cfg, {shared:!!SHARE,
+        shareKey: ALL || SCAN ? shareKey : '', device: ALL || SCAN ? tradesDevice : ''});
+    }
     if (state.tab === 'trend') return window.MacroDeskTrend.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'trend' });
     // Drivers lives in drivers.js and draws into the same panel.
     if (state.tab === 'drivers') return window.MacroDeskDrivers.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'drivers' });
     if (state.tab === 'technicals') {
-      window.MacroDeskChartData?.configure(sb, cfg, {shareKey: ALL || SCAN ? shareKey : '', device: ALL || SCAN ? tradesDevice : ''});
       return window.MacroDeskTechnicals.render($('#scoresBody'), { esc, store, active: () => state.tab === 'technicals' });
     }
     if (state.tab === 'history') return renderHistory();
+    if (state.tab === 'health') return window.MacroDeskCloseHealth.render($('#scoresBody'), { active: () => state.tab === 'health' });
     // CFTC lives in cftc.js (public CFTC data from the cftc-data branch, no database call).
-    if (state.tab === 'cftc') return window.MacroDeskCftc.render($('#scoresBody'), { esc, store, active: () => state.tab === 'cftc' });
+    if (state.tab === 'cftc') { scannerBox('cftc'); return window.MacroDeskCftc.render($('#scoresBody'), { esc, store, active: () => state.tab === 'cftc' }); }
     // Alternative data lives in altdata.js (public series from the alt-data branch, no database call).
     // Attention (combined desk list) lives in attention.js (attention-data branch, no database call).
+    if (state.tab === 'next48') return renderNext48();
     if (state.tab === 'attention') return window.MacroDeskAttentionTab.render($('#scoresBody'), { active: () => state.tab === 'attention' });
     if (state.tab === 'altdata') return window.MacroDeskAlt.render($('#scoresBody'), { esc, store, active: () => state.tab === 'altdata' });
     // Asia flows live in asiaflows.js (public flows from the asiaflows-data branch, no database call).
     if (state.tab === 'asiaflows') return window.MacroDeskAsiaFlows.render($('#scoresBody'), { esc, store, active: () => state.tab === 'asiaflows' });
     // Seasonality lives in seasonality.js (derived statistics from the seasonality-data branch, no database call).
-    if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality' });
+    if (state.tab === 'seasonality') { scannerBox('seasonal'); return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality' }); }
+    // Research (19 Dec 2026): every verified Codex study and daily scan item (research.js, rpc dash_research, migration 047).
+    if (state.tab === 'research') return window.MacroDeskResearch.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
     // Milton Berg is an independent project tab (miltonberg.js, milton-data branch); nothing else reads it.
     if (state.tab === 'miltonberg') return window.MacroDeskMilton.render($('#scoresBody'), { esc, store, active: () => state.tab === 'miltonberg' });
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });
@@ -830,6 +858,16 @@
   $('#nextDay').onclick = () => step(-1);
   function step(k) { const ds = datesFor(state.model); const i = ds.indexOf(state.date); const j = i + k; if (j >= 0 && j < ds.length) { state.date = ds[j]; renderThemes(); } }
 
+  // Theme card body (owner's ask 19 Dec 2026): source links on the card, full theme opens in place.
+  const LINK_KIND = { x: 'X', sub: 'Substack', yt: 'YouTube', pod: 'Podcast', slack: 'Slack', press: 'Press' };
+  function themeBody(html) {
+    const parts = window.MacroDeskThemes?.split ? window.MacroDeskThemes.split(html) : { groups: [], body: html };
+    const links = parts.groups.map((g) => `<span class="tl-group"><span class="tl-lab">${esc(g.label)}</span>${g.links.map((l) =>
+      `<a class="tl k-${esc(l.kind)}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer" title="${esc(LINK_KIND[l.kind] || '')}">${esc(l.text)}</a>`).join('')}</span>`).join('');
+    return `${links ? `<div class="tlinks">${links}</div>` : ''}
+          <details class="tfull"><summary>Open the full theme: what happened, voices, positioning, expressions</summary><div class="rich">${parts.body}</div></details>`;
+  }
+
   async function renderThemes() {
     const my = ++seq;
     const active = () => my === seq && state.tab === 'themes' && !feedTab();
@@ -861,18 +899,25 @@
     $('#themesBody').innerHTML = `
       ${sub ? `<div class="subject">Odds moved: ${esc(sub)}</div>` : ''}
       <div class="card sixty"><h2 class="sec">The last 24h in 60 seconds</h2>${(g.sections || []).filter((s) => s.key === 'sixty_intro').map((s) => `<div class="rich small">${s.html}</div>`).join('')}<ol class="rich">${(g.sixty || []).map((li) => `<li>${li}</li>`).join('')}</ol></div>
-      <h2 class="sec">Themes</h2>
+      <h2 class="sec">Themes <button type="button" id="themesExpand" class="linkbtn">Open all</button></h2>
       ${!SHARE ? (g.sections || []).filter(s => s.key === 'themes_intro').map(s => `<div class="card rich">${s.html}</div>`).join('') : ''}
       ${(g.themes || []).map((t) => `
         <article class="card theme">
           <h3>${t.n}. ${esc(t.title)}</h3>
           ${t.breadth ? `<div class="breadth">${esc(t.breadth)}</div>` : ''}
           ${t.lean_html ? `<div class="lean rich">${t.lean_html}</div>` : ''}
-          <details><summary>Full theme — what happened, voices, positioning, sources</summary><div class="rich">${t.html}</div></details>
+          ${themeBody(t.html)}
         </article>`).join('')}
       <div class="section-grid">
         ${secs.map((s) => `<div class="card"><details ${s.key === 'synthesis' || /ODDS BOARD/i.test(s.title || '') ? 'open' : ''}><summary><b>${esc(nameOf[s.key] || s.title)}</b></summary><div class="rich">${s.html}</div></details></div>`).join('')}
       </div>`;
+    const ex = $('#themesExpand');
+    if (ex) ex.onclick = () => {
+      const all = [...document.querySelectorAll('#themesBody details.tfull')];
+      const open = !all.every((d) => d.open);
+      all.forEach((d) => { d.open = open; });
+      ex.textContent = open ? 'Close all' : 'Open all';
+    };
   }
 
   // ---------- trades ----------
@@ -912,10 +957,105 @@
     }
     syncPeriod(data);
     renderAnalytics(data);
-    if (state.sub === 'entered') renderEntered(data); else renderTested(data);
+    if (state.sub === 'entered') renderEntered(data); else if (state.sub === 'tested') renderTested(data); else { deskTrades = data.trades || []; renderDesk(state.sub, my); }
+  }
+
+  // ---------- trade sub-tabs read from the edition's trade block (owner's ask 19 Dec 2026) ----------
+  // Study leads, Armed, Washout watch and Book check, and the full card under a trade, come from the stored
+  // edition (dash_digest) of the chosen day; the email keeps only short lines. The standalone Trades share link
+  // has no digest access, so these tabs are hidden there.
+  const DESK_SUBS = { leads: 'viewLeads', armed: 'viewArmed', washout: 'viewWashout', book: 'viewBook', odds: 'odds' };
+  // A whole section of the edition (already sanitised by dash-ingest, shown the same way the Themes page shows it).
+  const sectionHtml = (e, re) => ((e?.g?.sections || []).find((x) => re.test(x?.title || '')) || {}).html || '';
+  const deskCache = {};
+  const clearDeskCache = () => { for (const k of Object.keys(deskCache)) delete deskCache[k]; };
+  async function deskEdition(model, day) {
+    const key = `${model}|${day}`;
+    // Ten minutes at most, and cleared on every index refresh: a same-day replacement edition must show (Codex, PR #788).
+    if (deskCache[key] && Date.now() - deskCache[key].at > 600000) delete deskCache[key];
+    if (!(key in deskCache)) deskCache[key] = Object.assign(rpc('dash_digest', { p_model: model, p_d: day })
+      .then((g) => (g?.trade_block || g?.sections ? { d: day, g, p: window.MacroDeskTradeDesk.parse(g.trade_block || '') } : null))
+      .catch(() => { delete deskCache[key]; return null; }), { at: Date.now() });
+    return deskCache[key];
+  }
+  // The newest edition on or before the day (the book date picker, else today).
+  async function deskLatest(model, day) {
+    const known = (state.index?.digests || []).filter((x) => x?.model === model).map((x) => d10(x.d)).filter((d) => d <= day).sort();
+    const tries = known.length ? known.slice(-3).reverse() : [0, 1, 2, 3].map((k) => new Date(Date.parse(day + 'T00:00:00Z') - k * 86400000).toISOString().slice(0, 10));
+    for (const d of tries) { const e = await deskEdition(model, d); if (e) return e; }
+    return null;
+  }
+  // Name each card the first time it appears, so "P64" reads "P64 (long EURUSD 1.0800 digital call)".
+  function nameCards(el, trades) {
+    const titles = Object.fromEntries((trades || []).filter((t) => t.model === state.model || !t.model).map((t) => [t.pid, t.title]));
+    const seen = new Set();
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      node.nodeValue = node.nodeValue.replace(/\b([A-Z]\d{1,3})\b(?! \()/g, (m) => {
+        if (seen.has(m) || !titles[m]) return m;
+        seen.add(m); return `${m} (${titles[m]})`;
+      });
+    }
+  }
+  // The Fable edition's CONDITIONAL SETUPS lines (extremes scanner: seasonal windows, CFTC crowding) shown above the
+  // Seasonality and CFTC tabs, in full colour (owner's ask 19 Dec 2026: the email's grey CFTC lines were hard to read).
+  async function scannerBox(kind) {
+    const box = $('#scanBox'); if (!box) return;
+    box.innerHTML = ''; box.hidden = true;
+    if (!DESK_OK()) return;
+    const tab = state.tab, e = await deskLatest('fable', sgtToday());
+    if (state.tab !== tab || !e?.g?.sections) return;
+    const ls = window.MacroDeskTradeDesk.scannerLines(e.g.sections, kind);
+    if (!ls.length) return;
+    box.innerHTML = `<div class="card" style="margin-bottom:12px"><details open><summary><b>${kind === 'cftc' ? 'CFTC crowding in today\'s Takeaways' : 'Seasonal windows in today\'s Takeaways'}</b>
+      <span class="muted small">· extremes scanner, Fable edition of ${esc(dayLabel(e.d))}</span></summary>
+      <ul class="small" style="margin:6px 0 0;padding-left:18px">${ls.map((l) => `<li>${l.html}</li>`).join('')}</ul>
+      <p class="note">${kind === 'cftc' ? 'Crowded = the positioning series at a 3-year extreme. The rate is how often price moved against the crowd over the next 20 days after past extremes, against the base rate; THIN means too few cases to act on alone.' : 'A window clears placebo when the hit rate beats the same test on shifted calendars. The tab below holds the full whole-year screen.'}</p></details></div>`;
+    box.hidden = false;
+  }
+  // Next 48h (owner's ask 19 Dec 2026): the Fable edition's RADAR (SGT) section, out of the email and onto its own tab.
+  async function renderNext48() {
+    const el = $('#scoresBody');
+    el.innerHTML = '<div class="muted">Loading…</div>';
+    const e = DESK_OK() ? await deskLatest('fable', sgtToday()) : null;
+    if (state.tab !== 'next48') return;
+    const h = sectionHtml(e, /^RADAR/i);
+    el.innerHTML = h ? `<p class="muted small">Calendar for the next 48 hours and beyond, Singapore time, from the Fable edition of ${esc(dayLabel(e.d))}: consensus, what is priced and which trades each event touches.</p><div class="card rich">${h}</div>`
+      : '<div class="card empty">No radar in the latest edition.</div>';
+  }
+  async function renderDesk(sub, my) {
+    const active = () => my === seq && state.tab === 'trades' && state.sub === sub;
+    $('#tradesBody').innerHTML = '<div class="muted">Loading the edition…</div>';
+    const e = await deskLatest(state.model, state.asof || sgtToday());
+    if (!active()) return;
+    if (!e) { $('#tradesBody').innerHTML = '<div class="card empty">No edition with a trade block on or before this day.</div>'; return; }
+    const D = window.MacroDeskTradeDesk;
+    if (sub === 'odds') {
+      const h = sectionHtml(e, /ODDS BOARD/i);
+      $('#tradesBody').innerHTML = `<p class="muted small">Open questions and how their odds moved, from the edition of ${esc(dayLabel(e.d))}. Scored history is under Sources, Questions.</p>${h ? `<div class="card rich">${h}</div>` : '<div class="card empty">No odds board in this edition.</div>'}`;
+      return;
+    }
+    $('#tradesBody').innerHTML = `<p class="muted small">From the ${esc(state.model === 'opus' ? 'Opus' : state.model === 'gemini' ? 'Gemini' : 'Fable')} edition of ${esc(dayLabel(e.d))}.</p>${D[DESK_SUBS[sub]](e.p, esc)}`;
+    nameCards($('#tradesBody'), deskTrades);
+  }
+  let deskTrades = [];
+  // The detail row under a trade: the card in full from the day it was carded, and the latest daily note.
+  async function fillCardExtras() {
+    for (const el of document.querySelectorAll('#tradesBody [data-cardextra]')) {
+      const pid = el.dataset.cardextra, opened = el.dataset.opened;
+      const [first, latest] = await Promise.all([opened ? deskEdition(state.model, opened) : null, deskLatest(state.model, state.asof || sgtToday())]);
+      if (!el.isConnected) continue;
+      const D = window.MacroDeskTradeDesk;
+      const full = first ? D.cardFull(first.p, pid) : '', note = latest ? D.cardNote(latest.p, pid) : '';
+      el.innerHTML = (note ? `<h4>Latest note · ${esc(dayLabel(latest.d))}</h4>${note}` : '')
+        + (full ? `<h4 style="margin-top:10px">The card in full · carded ${esc(dayLabel(first.d))}</h4>${full}` : '')
+        || '<div class="muted small">No fuller card text in the stored editions.</div>';
+    }
   }
   function annualValue(t) {
     const sleeve = isConvex(t) ? 'Premium' : isDurable(t) ? 'Durable' : 'Linear';
+    if (t.carryMark) return {sleeve, r:curR(t), d:t.carryMark.d, stale:t.carryMark.stale, now:Date.now()};
     const live = t.status === 'open' && !t.asofOpen && hasLiveR(t);
     const d = isClosed(t) ? window.MacroDeskYTD.annualDay(t.closed || t.last_seen)
       : live ? d10(sgtTime(t.live.as_of)) : d10(t.marks?.at(-1)?.d);
@@ -1062,12 +1202,14 @@
   };
   const weeklyMark = t => {
     if (t.status !== 'open' || t.asofOpen || t.tclass !== 'macro' || hasLiveR(t)) return null;
+    if (t.carryMark) return t.carryMark.frozen ? null : t.carryMark;
     const m = t.marks?.at(-1);
     return weeklyDate(t, m) && markedR(m.r) ? m : null;
   };
   const curR = (t) => {
     if (isClosed(t)) return n(t.result_r);
     if (t.status !== 'open') return null; // pending, missed, void, vetoed carry no R
+    if (t.carryMark) return t.carryMark.r;
     if (hasLiveR(t)) return n(t.live.r);
     // Only a historical view or the weekly sleeve can use a book mark.
     if (!t.asofOpen) return n(weeklyMark(t)?.r);
@@ -1103,8 +1245,18 @@
   }
   // The hourly mark of an open trade in the latest book; a frozen convexity mark (touched or settled) does not age.
   const liveAsOf = (t) => (t.status === 'open' && hasLiveR(t) && t.live.touched_at == null && t.live.settled_px == null ? Date.parse(t.live.as_of) : NaN);
-  const staleTxt = (t) => markAgeLabel(liveAsOf(t), Date.now(), t);
-  const staleTag = (t) => { const s = staleTxt(t); return s ? ` <b class="ti-lag" title="Hourly mark of ${esc(sgtTime(t.live.as_of))}; expected within the last 2 market hours">${s}</b>` : ''; };
+  function staleTxt(t) {
+    if (!t.carryMark?.stale) return markAgeLabel(liveAsOf(t), Date.now(), t);
+    const age = (Date.parse(viewDay()) - Date.parse(t.carryMark.d)) / 86400000;
+    return age > 0 ? `stale by ${age} day${age === 1 ? '' : 's'}` : 'stale · no hourly mark';
+  }
+  function staleTag(t) {
+    const label = staleTxt(t);
+    if (!label) return '';
+    const title = t.carryMark ? (t.carryMark.frozen ? 'Awaiting the first mark of the new year' : 'Book value only')
+      : `Hourly mark of ${sgtTime(t.live?.as_of)}; expected within the last 2 market hours`;
+    return ` <b class="ti-lag" title="${esc(title)}">${label}</b>`;
+  }
   function staleBanner(data) {
     if (data.asof) return '';
     const rows = (data.trades || []).filter((t) => Number.isFinite(liveAsOf(t)));
@@ -1192,7 +1344,9 @@
     const unmarked = rows.filter((t) => curR(t) == null).length;
     const total = unmarked || !fresh.length ? null : fresh.reduce((a, t) => a + curR(t), 0);
     const weekly = fresh.map(t => d10(weeklyMark(t)?.d)).filter(Boolean).sort();
+    const frozen = fresh.filter(t => t.carryMark?.frozen).map(t => t.carryMark.d).sort();
     const note = (stale ? ` <b class="ti-lag">(${stale} stale excluded)</b>` : '')
+      + (frozen.length ? ` · ${frozen.length} at year-end freeze (oldest ${esc(frozen[0])})` : '')
       + (weekly.length ? ` · ${weekly.length > 1 ? 'oldest ' : ''}weekly mark ${esc(weekly[0])}` : '');
     return { fresh, unmarked, total, note };
   }
@@ -1222,7 +1376,7 @@
         || +t.entry !== Math.round(+t.meta.spot_ref * 1e6) / 1e6));
     for (const t of open) {
       const live = !data.asof && hasLiveR(t) && t.live;
-      const m = t.marks?.at(-1);
+      const m = t.carryMark || t.marks?.at(-1);
       const frozen = live && (live.touched_at != null || live.settled_px != null);
       const fx = /^(?:[A-Z]{3}){1,2}=X$/i.test(t.proxy?.trim());
       let ms = live && Date.parse(live.touched_at || live.as_of);
@@ -1241,17 +1395,18 @@
       const fill = d10(t.filled), stampFill = cardInstant(t.filled);
       if (unmapped(t) || !Number.isFinite(curR(t)) || !markDay(on) || on > date || !markDay(fill)
           || (t.filled !== fill && !Number.isFinite(stampFill)) || stampFill > Date.now() ||
-          (live ? fill > on || stampFill > ms : !weeklyDate(t, m) || !markedR(m.r))) {
+          (live ? fill > on || stampFill > ms : (!t.carryMark?.frozen && !weeklyDate(t, m)) || !markedR(m.r))) {
         unpriced.push(t); continue;
       }
       // Keep the original total and its explicit full-R fallback intact. No ITD in YTD components.
-      if (t.carry?.missing || on < start || (start && !markDay(fill) && !t.carry)) { missing.push(t); continue; }
-      const basis = isConvex(t) ? (live ? 'Modeled' : 'Modeled book') : live ? 'Hourly'
+      if (t.carry?.missing || (on < start && !t.carryMark?.frozen) || (start && !markDay(fill) && !t.carry)) { missing.push(t); continue; }
+      const basis = t.carryMark?.frozen ? 'Year-end freeze' : isConvex(t) ? (live ? 'Modeled' : 'Modeled book') : live ? 'Hourly'
         : t.tclass === 'macro' ? 'Weekly' : 'Book';
       if (!groups.has(basis)) groups.set(basis, []);
       const row = { t, at: stamp || on, frozen };
       groups.get(basis).push(row);
       included++;
+      if (t.carryMark?.frozen) continue;
       // Require a unique identity, an earlier session after the fill, and no intervening roll.
       const prev = live ? { d: live.daily_close_d, r: live.daily_r } : t.marks.at(-2);
       if (markDay(prev?.d) && prev.d >= start && prev.d < on) priorDates.add(prev.d);
@@ -1466,7 +1621,9 @@
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
           <td class="num hide-sm">${fmt(t.rr)}</td>
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
-          <td class="num">${weekly ? lvl(weekly.mark) : t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}<div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div></td>
+          <td class="num">${t.carryMark ? carryCell(t) : `
+            ${weekly ? lvl(weekly.mark) : t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}
+            <div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div>`}</td>
           <td class="num ${cls(r)}">${rCell(t, r)}</td>
         </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
@@ -1479,6 +1636,8 @@
       ${state.model !== 'gemini' ? '<p class="note">Daily linear exits use a target touch and a stop on an hourly close. If both occur in the same bar the stop takes precedence. The flags show what the marker observed. The book records the exit.</p>' : ''}
       ${anyCx ? '<p class="note">For convexity, 1R is the premium. Open R uses the model mark.</p>' : ''}`;
     bindRows(data);
+    deskTrades = all;
+    if (DESK_OK()) fillCardExtras();
     document.querySelectorAll('#tfilterSeg button').forEach((b) => (b.onclick = () => { state.tfilter = b.dataset.f; store('tfilter', state.tfilter); state.open.clear(); renderEntered(data); }));
   }
 
@@ -1507,12 +1666,18 @@
         <td class="num">${esc(g.strike || '—')}${mark != null ? `<div class="muted small">(${esc(awayTxt(t, mark))})</div>` : ''}</td>
         <td class="num hide-sm">${fmt(t.rr)}</td>
         <td class="num hide-sm">${pTxt} / ${fmtR(t.ev)}${thinTag(t)}</td>
-        <td class="num">${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}<div class="muted small">${live ? `${ago(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div></td>
+        <td class="num">${t.carryMark ? carryCell(t) : `
+          ${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}
+          <div class="muted small">${live ? `${ago(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div>`}</td>
         <td class="num ${cls(r)}">${rCell(t, r)}</td>
       </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
   }
 
   // A trade carried into the year (YTD view): the mark it counts from.
+  function carryCell(t) {
+    const m = t.carryMark;
+    return `${lvl(m.mark)}<div class="small muted">${m.frozen ? 'frozen' : 'book'} ${esc(m.d)}${m.stale ? ' ·' + staleTag(t) : ''}</div>`;
+  }
   function carryTag(t) {
     const c = t.carry;
     if (!c) return '';
@@ -1561,7 +1726,7 @@
       </div></div>
       <div><h4>Marks (book)</h4>${marks ? `<table class="grid"><tbody>${marks}</tbody></table>` : '<div class="muted">—</div>'}
         ${log ? `<h4 style="margin-top:10px">Log</h4><ul class="small" style="margin:0;padding-left:16px">${log}</ul>` : ''}</div>
-    </div>`;
+    </div>${t.model !== 'gemini' && DESK_OK() ? `<div class="cardextra" data-cardextra="${esc(t.pid)}" data-opened="${esc(d10(t.opened || t.first_seen))}"><div class="muted small">Loading the full card…</div></div>` : ''}`;
   }
 
   // The card's fixed terms (R01 item 1 and META): never edited after proposal.

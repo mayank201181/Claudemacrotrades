@@ -507,7 +507,17 @@ def _load(ctx, spec, feed, symbol, start, end, *, warnings=None):
         values = swap_feed._birs_observations(transport.get_bytes(swap_feed.BIRS_URL, timeout=20))
         return _closes(values)
     if feed in ("sdr", "dtcc"):
-        from .feed_tapes import observations
+        from .feed_tapes import NoPrints, observations
+        if sym == "USD5YSPREAD" and feed == "sdr":
+            from .curves import treasury_panel
+            try:
+                swaps = observations(ctx, feed, "USDSOFR", str(start), str(end))
+            except NoPrints as exc:
+                # The derived spread is due against daily cash. Only a raw
+                # print series can publish no_prints or below_depth status.
+                raise ValueError("No qualifying USD SOFR spread leg") from exc
+            par = treasury_panel(ctx, False, str(start), str(end))[5]
+            return _closes({d: rate - par[d] for d, rate in swaps.items() if d in par})
         key = (symbol, int(spec["tenor"])) if feed == "dtcc" else symbol
         return _closes(observations(ctx, feed, key, str(start), str(end)))
     if feed == "eia":

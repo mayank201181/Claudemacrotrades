@@ -1,6 +1,6 @@
 /* Macro Desk — behind-tab marker (13 Dec 2026). The GitHub job "Desk health" (scripts/desk_health.py, twice an
    hour) checks every GitHub-fed tab against the session it should carry, re-runs a job that is behind and publishes
-   health-data/health.json (dates, counts and series ids only). The owner asked for no extra tab: this file only
+   health-data/health.json (dates, counts and series ids only). The marker
    puts "⚠" on the button if its job failed, its publication is behind or its check is unavailable.
    Lines lagging inside a current tab are labelled by the tab itself. */
 (() => {
@@ -190,6 +190,7 @@
       }
     }
     if (changed) revealTab();
+    window.MacroDeskCloseHealth?.update(d, nySession);
   }
 
   let request = 0;

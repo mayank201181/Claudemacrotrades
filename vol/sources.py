@@ -43,7 +43,7 @@ def fx_universe():
     orig.update(fx_sources.H10);orig.add("USDCNH")
     for a,c in combinations(G10,2):
         if c+a not in orig:orig.add(a+c)
-    return orig|EXTRA_FX|SYNTH_FX
+    return (orig|EXTRA_FX|SYNTH_FX)-collect.DROPPED
 
 def groups(s):
     if s in METALS:return ["metals"]

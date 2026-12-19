@@ -38,6 +38,62 @@ The daily TIPS yield and CP spread enter the state through the Treasury session 
 
 The weekly index adds `analog_context` for a single dated line in the desk pack and bundle. It compares Basket +60 appearances and overlaps, plus the range of retained Broad dates across omissions when available. Portfolio inputs and results stay in the browser.
 
+## After each match
+
+Open **MAE / MFE and regimes** below the chart. The daily reader uses the selected
++20, +60, +120 or +250 observed closes. Changing the plot scale or hiding a line
+leaves the calculation alone. A shorter path contributes nothing to that horizon.
+The reference, lead-in and any continuation beyond the selected horizon stay out.
+
+- **MAE** is the minimum and **MFE** the maximum change from the match, including
+  zero and the terminal close. The date beneath each is the first occurrence.
+  These are close observations, so intraday highs and lows are outside the measure.
+  Price moves use % of the absolute match quote. Yield and spread moves use bp.
+  An increase in the quote counts as favourable, even for a yield. For Multi and
+  Portfolio use the signed leg or portfolio return, including the chosen bond
+  duration, direction and rescaling. Portfolio inputs and outputs stay local.
+- Daily σ divides each move by that path’s 60-return sample SD at the match times
+  √h. Portfolio uses ex-ante portfolio risk on the same basis where measurable.
+  The int16 Basket and projected-credit strips preserve independently measured
+  extremes. Older strips have display precision only. The projected path and
+  its date belong to SPX. The credit spread only selects the episode.
+- The weekly SPX cases show the displayed group, which **already conditions on
+  the ending move**. Months-from-match overlays use their own monthly points
+  and units. Unscaled monthly panels use the sample SD of changes over the
+  lead-in in those same chart units. Gaps prevent a complete path. Fixed company
+  accounts have reporting periods and levels, so they keep their separate
+  reported-level table.
+- **Calm, mid, stress** split the same complete cases twice, by VIX and by
+  21-session realised volatility of the US 10y Treasury yield. Each bucket shows
+  the median finish and n. An unclassified case stays in the full sample. Counts
+  are small, observations can overlap and there is no directional score.
+
+The [shared calculation](regimes.py) reads only the two rebased, verified books
+already used by the atlas. VIX ordering survives a common positive rescaling.
+The rate measure uses the sample SD of 21 daily **bp changes**, following
+[C15](../research/c15/markets.md). This is realised risk and says nothing about
+the level of implied premium. The [C13 inventory](../research/c13/README.md)
+records the missing verified long public ICE MOVE history.
+
+For each match use the scheduled US session strictly before its date, at most
+four calendar days earlier. Use XNYS for VIX and SIFMA for Treasuries, with the
+US federal holiday calendar before SIFMA coverage. A missed session stays blank
+and a gap in yields restarts the 21-change window. Compare each observation
+with the 1/3 and 2/3 quantiles of the preceding three calendar years, excluding
+that observation. Require three years and 660 valid observations. Ties go to mid.
+The Treasury calculation starts with the Treasury par segment. Earlier H.15
+publication times are uncertain. Historical inputs can include revisions and
+reconstructed index history.
+
+The optional index field `regimes` carries one byte per calendar day from
+`first` through `through`. Low and high nibbles refer to VIX and US 10y RV.
+Zero means unavailable. Otherwise the value is four times the zero-based
+tercile plus age in days (1–4). This contains no prices. The publisher
+recomputes it and the dated **P2 ANALOGS** comparison from the same books
+before publication. P2 uses the Basket’s SPX leg, 120-session vol-scaled
+selection and +60 common-session return in horizon σ. The pack withholds it
+on a missing axis or a lag over seven days. The same line reaches bundle 2g.
+
 ## Daily comparison rules
 
 Each candidate ends at an observed close in any calendar month. Gaps over 14 days break the tape. A price path is the signed change from its match close divided by the absolute match quote, in percent. Yields and curve moves are differences in bp. Divide each path by its own trailing 60-change sample standard deviation at the match. These are daily volatility units, with no horizon adjustment on the plotted line.
@@ -74,6 +130,8 @@ python -m research.c11.check_analogs --edition "$work/with-attention" --full
 - `markets.py` lists each public ticker, instrument type and market clock. US equities include predecessor history where labelled. ETF returns are price changes. NYMEX crude and gas use linked EIA curves, then omit roll gaps when linking the later history. Other futures retain front-series rolls. Early Nikkei weekday quotes conflict with the Saturday-inclusive source. The daily tab starts after that transition. No change to the original research history.
 - When a successful exchange response still lacks a verified index or ETF close, the collector can check the same intraday fields once more after the batch. It can only append the due close, preserving all earlier values. The previous edition guard still rejects receding dates. Three mainland ETF feeds omit the closing auction on prior-day intraday charts. For those, require the next trading session’s prior close to match the change calculation and lie within the observed range on both one- and five-minute feeds ending within five minutes of the auction. Both resolutions come from the same provider.
 - `fx.py` uses the existing Technicals hourly feeds. It checks native bid data against the independent hourly source and requires observed complete 17:00 New York rolls. No daily vendor FX bars, invented crosses or imputed inactive hours. DXY is an exchange index.
+  - When Dukascopy is over seven calendar days behind, the builder can append Yahoo closes strictly after the last native date. A continuous join requires the same complete roll on both feeds within the desk’s 1% instrument tolerance. Without that check the native endpoint stays visible as stale. Gaps over 14 days already split the two histories into independent segments.
+  - The weekly job passes the previous index to the collector. Both native endpoints and the observation count inside the old interval must survive, even when the new last date advances. A shorter native history stops the build before any derived views. The index stores `native_last` and `native_n` separately so the rolling Yahoo window can change length. For older mixed editions the first check uses both endpoints and a lower bound on the native count based on the maximum possible weekdays in the backup. An initial build or a previously Yahoo-only pair has no prior native depth to check.
 - `rates.py` reads Treasury, Federal Reserve, Japan MoF, RBA and Bank of England series. Later publication cutoffs can make the last released observation stale. Long minus short for slopes, twice the belly less both wings for flies. Missing tenors stay unavailable. UK par and zero yields are separate.
 - `credit.py` uses ICE Data Indices and Moody’s public FRED tables and H.15. These five searches select dates only. The chart shows SPX on or before those dates, with an extra no-overlap constraint on its display clock. Projected SPX paths may overlap each other even at 60 sessions. The output contains no spread estimates, distances, quotes or paths. HYG and LQD are separate traded funds.
 - `macro.py` uses the public Countries release, Federal Reserve, OECD and the Shiller public mirror. It compares complete monthly states using equal blocks and either robust scales (IQR/1.349) or midranks. The broad panel has up to 16 fields. The long panel uses inflation, its change, a real-rate proxy, CAPE and earnings growth. The available overlap and any omissions appear on each chart. Current market months can be partial. Missing historical outcomes leave holes in the ranks. The source histories include revisions and use publication-lag assumptions. They differ from the original research panel, especially the shorter country history and quarterly GDP denominator.
@@ -90,6 +148,8 @@ node tests/analogs_worker.cjs
 node tests/analogs_portfolio.cjs
 node tests/analogs_render.cjs
 ```
+
+The optional read-only command `python -m research.c17.check_analog_fx` checks representative public books and simulates a truncated native interval on their published dates.
 
 The worker test compares every eligible distance, rank, date and path to Python on generated histories with different calendars. The absolute tolerance is 1e−9 for floating-point summation order. The portfolio tests include hand-calculated examples. The render test uses a real browser worker and mocked access checks at 320, 390 and 1,280 px. Set `PYTHON` or `CHROMIUM` to select another interpreter or installed browser.
 

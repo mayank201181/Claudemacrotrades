@@ -1522,12 +1522,17 @@ MONTH_CODES = "FGHJKMNQUVXZ"
 
 def fred_series(sid, start):
     # FRED stalls (no answer, no error) on a request without an Accept header, so it gets its own headers and a short timeout
-    req = urllib.request.Request(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}", headers={"User-Agent": "curl/8.5.0", "Accept": "*/*"})
+    # FRED's graph CSV answers 403 to cloud addresses since 19 Dec 2026 (CREDIT and FUNDING were n/a); the last two
+    # tries ask ALFRED, the St. Louis Fed's vintage service, for the same series (current vintage, same values).
+    hosts = ("fred.stlouisfed.org/graph/fredgraph", "fred.stlouisfed.org/graph/fredgraph", "alfred.stlouisfed.org/graph/alfredgraph")
     last = None
     for i in range(3):
         try:
+            req = urllib.request.Request(f"https://{hosts[i]}.csv?id={sid}&cosd={start}", headers={"User-Agent": "curl/8.5.0", "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=12) as r:
                 t = r.read().decode()
+            if not t.startswith("observation_date,"):
+                raise ValueError(f"{sid}: unexpected answer from {hosts[i]}")
             break
         except Exception as e:  # noqa: BLE001
             last = e
@@ -3194,6 +3199,251 @@ def section_l():
     return L, (f"{n} laggards" + (f", {len(stale)} stale" if stale else "") if age <= 30 else "stale")
 
 
+# ---------------------------------------------------------------- R. G7 + Asia government yield board (R99)
+G7_HIST = "g7_rates_history.csv"   # same layout as ASIA_HIST: date,kind,market,tenor,source,value (kind gov | gov_d1)
+BUNDESBANK = "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R{t:02d}XX.R.A.A._Z._Z.A?format=csv&lastNObservations={n}"
+BOE_IADB = ("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom={f}"
+            "&Dateto=now&SeriesCodes=IUDSNPY,IUDMNPY,IUDLNPY&CSVF=TN&UsingCodes=Y")
+RBA_F2 = "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv"
+BOC_VALET = "https://www.bankofcanada.ca/valet/observations/{codes}/json?recent={n}"
+BOC_CODES = {"BD.CDN.2YR.DQ.YLD": "2Y", "BD.CDN.5YR.DQ.YLD": "5Y", "BD.CDN.10YR.DQ.YLD": "10Y", "BD.CDN.LONG.DQ.YLD": "30Y"}
+# Board rows: (market, tenors). G7+ from official publishers (NZ and UK 2Y from Trading Economics); Asia rows come
+# from section J's history (official JP/KR/CN, TE for the rest).
+R_BOARD = [("US", ("2Y", "5Y", "10Y", "30Y")), ("DE", ("2Y", "5Y", "10Y", "30Y")), ("UK", ("2Y", "5Y", "10Y", "20Y")),
+           ("JP", ("2Y", "5Y", "10Y", "30Y")), ("AU", ("2Y", "3Y", "5Y", "10Y")), ("NZ", ("2Y", "5Y", "10Y")),
+           ("CA", ("2Y", "5Y", "10Y", "30Y")), ("KR", ("3Y", "10Y")), ("IN", ("2Y", "10Y")), ("SG", ("2Y", "10Y")),
+           ("CN", ("2Y", "10Y")), ("TW", ("10Y",)), ("TH", ("10Y",)), ("MY", ("10Y",)), ("ID", ("10Y",)),
+           ("PH", ("10Y",)), ("HK", ("10Y",))]
+# Normal publication lag in weekdays (BoE, RBA F2 and BoC files arrive one to two business days after the close):
+# printed beside a BEHIND row as information; a row is BEHIND whenever the last completed close is missing.
+R_LAG = {"BoE": 2, "RBA F2": 2, "Bank of Canada": 2}
+R_NAME = {"US": "UST", "DE": "Bund", "UK": "Gilt", "JP": "JGB", "AU": "ACGB", "NZ": "NZGB", "CA": "GoC", **GOV_NAME}
+R_CURVES = [("US", "2Y", "10Y"), ("US", "5Y", "30Y"), ("DE", "2Y", "10Y"), ("UK", "2Y", "10Y"), ("JP", "2Y", "10Y"),
+            ("JP", "10Y", "30Y"), ("AU", "3Y", "10Y"), ("NZ", "2Y", "10Y"), ("CA", "2Y", "10Y"), ("KR", "3Y", "10Y"),
+            ("IN", "2Y", "10Y"), ("SG", "2Y", "10Y")]
+
+
+def _r_official(H, short):
+    """Official G7+ closes into H; `short` = history too short, so fetch about a year back. Returns failures."""
+    failed = []
+    # US Treasury par curve (month files)
+    try:
+        first = NOW.astimezone(NY).date().replace(day=1)
+        months = [first]
+        for _ in range(13 if short else 1):
+            months.append((months[-1] - dt.timedelta(days=1)).replace(day=1))
+        for m in months:
+            for day, row in _treasury_month("daily_treasury_yield_curve", f"{m:%Y%m}").items():
+                for ten, col in (("2Y", "2YR"), ("5Y", "5YR"), ("10Y", "10YR"), ("30Y", "30YR")):
+                    if col in row:
+                        _put(H, "gov", "US", ten, day.isoformat(), row[col], "US Treasury")
+    except Exception as e:  # noqa: BLE001
+        failed.append(f"US Treasury ({type(e).__name__})")
+    # Germany: Bundesbank daily yields of listed Federal securities (term structure, residual maturity)
+    for ten in (2, 5, 10, 30):
+        try:
+            raw = get(BUNDESBANK.format(t=ten, n=300 if short else 15), timeout=40).decode("utf-8", "replace")
+            for ln in raw.splitlines():
+                m = re.match(r"(\d{4}-\d{2}-\d{2});(-?\d+,\d+)", ln)
+                if m:
+                    _put(H, "gov", "DE", f"{ten}Y", m[1], float(m[2].replace(",", ".")), "Bundesbank")
+        except Exception as e:  # noqa: BLE001
+            failed.append(f"DE {ten}Y Bundesbank ({type(e).__name__})")
+    # UK: Bank of England nominal par yields 5Y/10Y/20Y (published about two days late)
+    try:
+        f = (NOW - dt.timedelta(days=400 if short else 20)).strftime("%d/%b/%Y")
+        raw = get(BOE_IADB.format(f=f), timeout=40).decode("utf-8", "replace")
+        for r in csv.DictReader(io.StringIO(raw)):
+            try:
+                d = dt.datetime.strptime(r["DATE"].strip(), "%d %b %Y").date().isoformat()
+            except (KeyError, ValueError):
+                continue
+            for code, ten in (("IUDSNPY", "5Y"), ("IUDMNPY", "10Y"), ("IUDLNPY", "20Y")):
+                try:
+                    _put(H, "gov", "UK", ten, d, float(r[code]), "BoE")
+                except (KeyError, TypeError, ValueError):
+                    pass
+    except Exception as e:  # noqa: BLE001
+        failed.append(f"UK BoE ({type(e).__name__})")
+    # Australia: RBA F2 (interpolated benchmark yields, published next business day)
+    try:
+        raw = get(RBA_F2, timeout=60).decode("utf-8-sig", "replace")
+        cut = (NOW - dt.timedelta(days=400)).date()
+        ids = None
+        for c in csv.reader(io.StringIO(raw)):
+            if c and c[0] == "Series ID":
+                ids = c
+                continue
+            if not (ids and c):
+                continue
+            try:
+                d = dt.datetime.strptime(c[0], "%d-%b-%Y").date()
+            except ValueError:
+                continue
+            if d < cut:
+                continue
+            for sid, ten in (("FCMYGBAG2D", "2Y"), ("FCMYGBAG3D", "3Y"), ("FCMYGBAG5D", "5Y"), ("FCMYGBAG10D", "10Y")):
+                try:
+                    _put(H, "gov", "AU", ten, d.isoformat(), float(c[ids.index(sid)]), "RBA F2")
+                except (ValueError, IndexError):
+                    pass
+    except Exception as e:  # noqa: BLE001
+        failed.append(f"AU RBA ({type(e).__name__})")
+    # Canada: Bank of Canada Valet benchmark bond yields
+    try:
+        d = json.loads(get(BOC_VALET.format(codes=",".join(BOC_CODES), n=300 if short else 15), timeout=40))
+        for o in d.get("observations") or []:
+            for code, ten in BOC_CODES.items():
+                try:
+                    _put(H, "gov", "CA", ten, o["d"], float(o[code]["v"]), "Bank of Canada")
+                except (KeyError, TypeError, ValueError):
+                    pass
+    except Exception as e:  # noqa: BLE001
+        failed.append(f"CA BoC ({type(e).__name__})")
+    # New Zealand (RBNZ refuses cloud clients) and the UK 2Y: Trading Economics, levels to 0.01
+    # TE prints the live quote. A session still open at build time (NZ at 06:38 SGT is mid-morning) is never stored as
+    # a close: its previous close (quote minus TE's own day change) goes in under the previous weekday instead.
+    for mkt, slug, keep in (("NZ", "new-zealand", ("2Y", "5Y", "10Y")), ("UK", "united-kingdom", ("2Y",))):
+        try:
+            for ten, y, d1, _m1, ds in _te_page(mkt, slug):
+                d = _te_date(ds)
+                if not (d and ten in keep):
+                    continue
+                if _r_session_closed(mkt, d):
+                    _put(H, "gov", mkt, ten, d, y, "TE")
+                    _put(H, "gov_d1", mkt, ten, d, d1, "TE")
+                else:
+                    prev = dt.date.fromisoformat(d) - dt.timedelta(days=1)
+                    while prev.weekday() >= 5:
+                        prev -= dt.timedelta(days=1)
+                    _put(H, "gov", mkt, ten, prev.isoformat(), round(y - d1, 4), "TE")
+        except Exception as e:  # noqa: BLE001
+            failed.append(f"{mkt} TE ({type(e).__name__})")
+    return failed
+
+
+R_CLOSE = {"NZ": ("Pacific/Auckland", 17, 0), "UK": ("Europe/London", 16, 30)}
+
+
+def _r_session_closed(mkt, date_iso, now=None):
+    """True once the market's local session for `date_iso` has closed (TE rows only)."""
+    tz, hh, mm = R_CLOSE[mkt]
+    z = ZoneInfo(tz)
+    close = dt.datetime.combine(dt.date.fromisoformat(date_iso), dt.time(hh, mm), z)
+    return (now or NOW) >= close
+
+
+def _r_stats(ser):
+    """Board statistics of a {date: (value, src)} series (values in %)."""
+    ds = sorted(ser)
+    v = [ser[d][0] for d in ds]
+    out = {"last": v[-1], "date": ds[-1], "src": ser[ds[-1]][1], "n": len(v)}
+    out["d1"] = (v[-1] - v[-2]) * 100 if len(v) > 1 else None
+    out["w1"], out["m1"], out["m3"] = _chg(ser, days=7), _chg(ser, days=30), _chg(ser, days=91)
+    out["sig"] = _sig(ser)
+    ch = [abs(v[i] - v[i - 1]) * 100 for i in range(max(1, len(v) - 20), len(v))]
+    out["mad"] = sum(ch) / len(ch) if len(ch) >= 10 else None
+    out["ma20"] = sum(v[-20:]) / 20 if len(v) >= 20 else None
+    out["ma100"] = sum(v[-100:]) / 100 if len(v) >= 100 else None
+    yr = v[-250:]
+    out["pct"] = (100 * sum(1 for x in yr if x <= v[-1]) / len(yr)) if len(yr) >= 120 else None
+    if len(v) >= 6:
+        lo, hi = min(v[-6:-1]), max(v[-6:-1])
+        out["turn"] = "above prior 5d high" if v[-1] > hi else "below prior 5d low" if v[-1] < lo else "inside prior 5d range"
+    else:
+        out["turn"] = "n/a"
+    return out
+
+
+def _r_overdue(date_iso):
+    """Weekdays between a close and the last completed weekday before the build (SGT)."""
+    exp = NOW.astimezone(SGT).date() - dt.timedelta(days=1)
+    while exp.weekday() >= 5:
+        exp -= dt.timedelta(days=1)
+    try:
+        d = dt.date.fromisoformat(date_iso)
+    except (TypeError, ValueError):
+        return 99
+    return sum(1 for i in range(1, (exp - d).days + 1) if (d + dt.timedelta(days=i)).weekday() < 5)
+
+
+def section_r(outdir):
+    """R: one board of government yields for the R99 universe and the YIELD MARKS that daily-close YLD:<code> cards
+    are filled and marked on. US/DE/UK/AU/CA official; NZ and UK 2Y Trading Economics; Asia from section J's history."""
+    L = ["## R. RATES BOARD G7 + ASIA AND YIELD MARKS (added 19 Dec 2026, rule R99; official closes: US Treasury par curve, "
+         "Bundesbank, Bank of England par yields (about two days late), RBA F2, Bank of Canada; NZ and UK 2Y Trading "
+         "Economics; Asia rows from section J (MOF, BOK ECOS, ChinaMoney, Trading Economics). Yield %, changes bp; "
+         "evidence, never a gate)"]
+    path = os.path.join(outdir, G7_HIST)
+    H = _asia_hist_load(path)
+    short = len(H.get(("gov", "DE", "10Y"), {})) < 120
+    failed = _r_official(H, short)
+    _asia_hist_save(path, H)
+    A = _asia_hist_load(os.path.join(outdir, ASIA_HIST))
+    for (kind, mkt, ten), ser in A.items():
+        if kind == "gov" and any(m == mkt for m, _t in R_BOARD) and mkt not in ("US", "DE", "UK", "AU", "NZ", "CA"):
+            H[(kind, mkt, ten)] = ser
+    L.append("### R1. BOARD (1w/1m/3m = vs the last close 7/30/91 days before; sig = 1w change in units of its own 1w "
+             "changes; trend = MA20 vs MA100 of the yield; turn = close vs the prior 5 closes; MAD20 = mean absolute daily "
+             "change over 20 closes, bp; floor = R99's stop floor 1.5 x MAD20; pct = 1y percentile of the level)")
+    L.append("code | yield | as of | 1d | 1w | 1m | 3m | sig | trend | turn | MAD20 | floor | pct | src")
+    marks, stats, stale, movers = [], {}, [], []
+    for mkt, tens in R_BOARD:
+        for ten in tens:
+            ser = H.get(("gov", mkt, ten), {})
+            if not ser:
+                continue
+            s = _r_stats(ser)
+            code = f"{mkt}{ten}"
+            stats[code] = s
+            dp = 3 if mkt == "JP" else 2
+            od = _r_overdue(s["date"])
+            if od >= 1:
+                lag = R_LAG.get(s["src"], 0)
+                stale.append(f"{code} (last {s['date']}, {od} session{'s' if od > 1 else ''} behind"
+                             + (", within the publisher's normal lag" if od <= lag else "") + ")")
+            trend = ("n/a" if s["ma100"] is None else "up" if s["ma20"] > s["ma100"] else "down")
+            def fm(x, f):
+                return "n/a" if x is None else format(x, f)
+            floor = None if s["mad"] is None else 1.5 * s["mad"]
+            L.append(f"{code} {R_NAME.get(mkt, mkt)} | {s['last']:.{dp}f} | {s['date']} | {_bp(s['d1'])} | {_bp(s['w1'])} | "
+                     f"{_bp(s['m1'])} | {_bp(s['m3'])} | {fm(s['sig'], '+.1f')} | {trend} | {s['turn']} | "
+                     f"{fm(s['mad'], '.1f')} | {fm(floor, '.1f')} | {fm(s['pct'], '.0f')} | {s['src']}")
+            marks.append(f"YLD|{code}|{s['date']}|{s['last']:.3f}|{s['src']}")
+            if s["sig"] is not None and abs(s["sig"]) >= 1.5 and od == 0:
+                movers.append((abs(s["sig"]), f"{code} 1w {_bp(s['w1'])}bp (sig {s['sig']:+.1f})"))
+    L.append("MOVERS (|sig| >= 1.5, current rows): " + (", ".join(m for _a, m in sorted(movers, reverse=True)) or "none"))
+    L.append("### R2. CURVES AND SPREADS TO UST 10Y (bp; changes over the same windows, on dates both legs printed)")
+
+    def spread(a, b):
+        sa, sb = H.get(a, {}), H.get(b, {})
+        common = {d: ((sa[d][0] - sb[d][0]), "x") for d in sa if d in sb}
+        return common
+    for mkt, t1, t2 in R_CURVES:
+        sp = spread(("gov", mkt, t2), ("gov", mkt, t1))
+        if len(sp) >= 2:
+            s = _r_stats(sp)
+            L.append(f"{mkt} {t1}{t2.rstrip('Y')} | {s['last'] * 100:+.0f} | {s['date']} | 1w {_bp(s['w1'], 0)} | 1m {_bp(s['m1'], 0)} | 3m {_bp(s['m3'], 0)}")
+    for mkt, _t in R_BOARD:
+        if mkt == "US":
+            continue
+        sp = spread(("gov", mkt, "10Y"), ("gov", "US", "10Y"))
+        if len(sp) >= 2:
+            s = _r_stats(sp)
+            L.append(f"{mkt}10Y-US10Y | {s['last'] * 100:+.0f} | {s['date']} | 1w {_bp(s['w1'], 0)} | 1m {_bp(s['m1'], 0)} | 3m {_bp(s['m3'], 0)}")
+    L.append("### R3. YIELD MARKS (machine lines for R99 YLD:<code> cards: YLD|code|close date|close %|publisher; "
+             "fill, stop and target are tested on these daily closes only; a code not listed has no mark today)")
+    L += marks
+    if stale:
+        L.append("BEHIND (no close yet for the last completed weekday session; BoE, RBA F2 and BoC normally publish one "
+                 "to two weekdays late): cite the level with its date, never as today's; a YLD card on it is filled, "
+                 "stopped or marked only at a newer close: " + ", ".join(stale))
+    if failed:
+        L.append("Not loaded: " + "; ".join(failed))
+    status = f"{len(marks)} yields" + (f", {len(stale)} behind" if stale else "") + (f", {len(failed)} failed" if failed else "")
+    return L, status
+
+
 # ---------------------------------------------------------------- assemble
 HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026 at Mayank's request; this file is data from a pre-run script, its numbers carry their sources)
 1. TAPE: take the TAPE strip levels from section A with the quote times printed there; web-search only a level that is missing here or flagged "stale by N d" or SELF-CHECK FAIL (a closed market's last close is not stale). Reconcile source-quoted levels against A as before.
@@ -3207,9 +3457,10 @@ HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026
 9. CREDIT AND CYCLE (added 16 Nov 2026, rule R22): section H gives one CREDIT line (HY OAS, its 6-month change, the VIX z-score and a state) and one CYCLE line (Fed target, last move, what fed funds futures price, a stage and the book prior for it). R22 says where they print. Evidence lines only: never a gate, never a reason by themselves to raise or lower p. Since 14 Dec 2026 section H also carries a FUNDING line (SOFR vs IORB, SOFR99 tail, ON RRP, standing repo take-up, reserves, 3m CP-bill) and a CREDIT 2 line (IG and EM corporate OAS, HY 1m, KRE and BIZD against SPY over a week) with a calm/watch/stress state: the Fable run's daily CREDIT, FUNDING AND LIQUIDITY check (R82 part C) starts from them; copy, never rebuild.
 10. DOLLAR DRIVERS (added 23 Nov 2026): section I gives the inputs of the DOLLAR DRIVERS block that the rule of that name prints: 2y differentials of USD against EUR and JPY with their changes and how much of USD's 1m move a rate model explains, USD's sign on SPX and SOX down days over 20 and 60 sessions, sell-America days, KRW and TWD against SOX, CFTC net USD and the DTCC skew signed to USD, and a mechanical TAG. The run makes the regime call; the TAG is where it starts, and the call says where it departs from it.
 11. ASIA RATES (added 26 Nov 2026, owner's ask): section J gives Asia government bond yields (JGB, KTB, CGB, SGS, IGB, INDOGB, MGS, ThaiGB, TGB, RPGB, HKGB) and swap rates from DTCC prints (JPY TONA, SGD SORA, KRW CD, TWD TAIBOR, CNY repo, THB THOR, MYR KLIBOR, HKD HIBOR), each with 1d | 3d | 1w changes in bp, a MOVERS line, curve changes, swap-minus-govvy spreads and a commentary list (central banks, ING Think, press). The rule of that name says where the block prints. Cite levels and changes from J only, with its as-of dates; a commentary line is a lead, checked at its source before it carries a claim; "n/a" stays n/a, never filled from the web. A swap row marked thin or CHECK is never cited, in MOVERS or anywhere else.
-12. Footer line: "Market pack: <build time> · A <n> assets · B <n> futures · D <DTCC date> · E <n> headlines · G <fund pack date> · H <credit state>/<cycle stage> · I <tag> · J <status> · K <status>", or "Market pack: not found / stale (<date>)" if the file is missing or built more than 20 hours before the run; then fall back to web-searched TAPE levels and skip items 2 to 11.
+12. Footer line: "Market pack: <build time> · A <n> assets · B <n> futures · D <DTCC date> · E <n> headlines · G <fund pack date> · H <credit state>/<cycle stage> · I <tag> · J <status> · K <status> · L <status> · R <status>", or "Market pack: not found / stale (<date>)" if the file is missing or built more than 20 hours before the run; then fall back to web-searched TAPE levels and skip items 2 to 11.
 13. FACTS BLOCK (added 13 Dec 2026): section K holds the US curve and real yields from the Treasury, policy rates in force and which releases are out or still due by the build clock, with its own HOW TO USE (K4). Where K and a web figure differ, K wins unless you cite the publisher.
-14. LAGGARD SCAN (added 14 Dec 2026, owner's ask, rule R90): section L lists markets whose 1w, 1m or 3m move lags what their beta to a peer basket implied (1Y/2Y swap/OIS rates from DTCC prints, USD pairs at 17:00 New York), the catch-up direction, and the momentum-turn trigger (a close beyond MA5 or the prior 5-day close range that way) with its levels and ARMED/TRIGGERED status. The rule of that name says where it prints. Copy the levels from L; a THIN row (fewer than 10 DTCC prints in 5 days) is named as thin; a STALE L is not cited."""
+14. LAGGARD SCAN (added 14 Dec 2026, owner's ask, rule R90): section L lists markets whose 1w, 1m or 3m move lags what their beta to a peer basket implied (1Y/2Y swap/OIS rates from DTCC prints, USD pairs at 17:00 New York), the catch-up direction, and the momentum-turn trigger (a close beyond MA5 or the prior 5-day close range that way) with its levels and ARMED/TRIGGERED status. The rule of that name says where it prints. Copy the levels from L; a THIN row (fewer than 10 DTCC prints in 5 days) is named as thin; a STALE L is not cited.
+15. RATES BOARD AND YIELD MARKS (added 19 Dec 2026, owner's ask, rule R99): section R prints one board of government yields for the R99 universe (US, Bund, Gilt, JGB, ACGB, NZGB, Canada, KTB, IGB, SGS, CGB and other Asia 10Y) with 1d/1w/1m/3m changes, sig, MA20 vs MA100 trend, the 5-day turn, MAD20 and R99's stop floor, curves and 10Y spreads to UST (R2), and R3 YIELD MARKS: the official daily closes that YLD:<code> cards fill, mark, stop and target on. Copy levels and dates from R; a BEHIND row is cited with its date and a YLD card on it waits; MOVERS lists current rows only; a code R3 does not list has no mark today."""
 
 
 def main():
@@ -3263,11 +3514,17 @@ def main():
         except Exception as e:  # noqa: BLE001  (a new section never stops the pack)
             sec, status["L"] = [f"## L. LAGGARD SCAN: failed ({type(e).__name__}: {e})"], "failed"
         parts += [""] + sec
+    if "R" not in skip:
+        try:
+            sec, status["R"] = section_r(a.out)
+        except Exception as e:  # noqa: BLE001  (a new section never stops the pack)
+            sec, status["R"] = [f"## R. RATES BOARD: failed ({type(e).__name__}: {e})"], "failed"
+        parts += [""] + sec
     if "G" not in skip:
         sec, status["G"] = section_g(a.fund); parts += [""] + sec
     head = [f"MARKET PACK — built {built:%a %d %b %Y %H:%M} SGT · A {status.get('A', 0)} assets · "
-            f"B {status.get('B', 0)} futures · D {status.get('D') or 'n/a'} · E {status.get('E', 0)} headlines · F {status.get('F', 0)} short names · G {status.get('G') or 'n/a'} · H {status.get('H') or 'n/a'} · I {status.get('I') or 'n/a'} · J {status.get('J') or 'n/a'} · K {status.get('K') or 'n/a'} · L {status.get('L') or 'n/a'}",
-            "Sources: Yahoo Finance (delayed quotes and daily bars), DTCC public swap data (CFTC FX), public RSS, QuiVad (JFSA/ASIC short registers), fundamentals pack (IMF, OECD, Eurostat, BIS, FRED; weekly), FRED daily (HY OAS, Fed target, EFFR), US Treasury, ECB and Japan MOF 2y yields, CFTC TFF; Asia rates from Japan MOF, Bank of Korea ECOS, ChinaMoney, Trading Economics, DTCC rates prints, BOJ/RBI/ING RSS and Google News. "
+            f"B {status.get('B', 0)} futures · D {status.get('D') or 'n/a'} · E {status.get('E', 0)} headlines · F {status.get('F', 0)} short names · G {status.get('G') or 'n/a'} · H {status.get('H') or 'n/a'} · I {status.get('I') or 'n/a'} · J {status.get('J') or 'n/a'} · K {status.get('K') or 'n/a'} · L {status.get('L') or 'n/a'} · R {status.get('R') or 'n/a'}",
+            "Sources: Yahoo Finance (delayed quotes and daily bars), DTCC public swap data (CFTC FX), public RSS, QuiVad (JFSA/ASIC short registers), fundamentals pack (IMF, OECD, Eurostat, BIS, FRED; weekly), FRED daily (HY OAS, Fed target, EFFR), US Treasury, ECB and Japan MOF 2y yields, CFTC TFF; Asia rates from Japan MOF, Bank of Korea ECOS, ChinaMoney, Trading Economics, DTCC rates prints, BOJ/RBI/ING RSS and Google News. G7 yields (section R) from the US Treasury, Bundesbank, Bank of England, RBA, Bank of Canada and Trading Economics. "
             "Built by scripts/marketpack/marketpack.py in mayank201181/Claudemacrotrades.", "", HOW_TO]
     if "A" not in skip:  # fix 5: every 1d in A against an independent 5-day fetch; failures go to the top of the pack
         fails, n = self_check()

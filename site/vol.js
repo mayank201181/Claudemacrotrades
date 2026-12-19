@@ -3,7 +3,7 @@
   'use strict';
   const BASE='https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/vol-data/';
   const TENORS={5:'1W',10:'2W',21:'1M',42:'2M',63:'3M',126:'6M',252:'1Y'};
-  const VIEWS={snapshot:'Snapshot',cross:'Cross-Asset',signals:'Vol-Swap Signals',short:'1W / 2W',gamma:'Gamma',vega:'Vega',outcomes:'Outcomes & hits',evolving:'Evolving'};
+  const VIEWS={snapshot:'Snapshot',options:'FX smile & events',cross:'Cross-Asset',signals:'Vol-Swap Signals',short:'1W / 2W',gamma:'Gamma',vega:'Vega',outcomes:'Outcomes & hits',evolving:'Evolving'};
   const METRICS={ratio:'Ratio',range:'Range',iv:'IV',rv:'RV',ivrv:'IV/RV'};
   const GROUPS=[['usd','USD pairs'],['cross','Crosses'],['g10','G10'],['em','EM'],['asia','Asia'],['eur','EUR crosses'],['jpy','JPY crosses'],['audnzd','AUD/NZD block'],['metals','Metals']];
   const ORDER=Object.keys(METRICS).flatMap(k=>[k,k+'_p']);
@@ -29,14 +29,14 @@
     let idx,assets=new Map(),serial=0,nonce=0;const cache=new Map();
     const html=x=>{if(alive())root.innerHTML=x;};
     const item=(v,t,z)=>'<option value="'+e(v)+'"'+(str(v)===str(z)?' selected':'')+'>'+e(t)+'</option>';
-    const select=(key,title,options)=>'<label>'+e(title)+'<select data-field="'+key+'">'+options.map(([v,t])=>item(v,t,state[key])).join('')+'</select></label>';
+    const select=(key,title,options,filters=state)=>'<label>'+e(title)+'<select data-field="'+key+'">'+options.map(([v,t])=>item(v,t,filters[key])).join('')+'</select></label>';
     const note=x=>'<p class="vd-note">'+x+'</p>';
     const empty=x=>'<p class="vd-empty" role="status">'+e(x)+'</p>';
     const error=x=>'<div class="vd-error" role="status">'+e(x)+' <button type="button" data-act="retry">Retry</button></div>';
     const button=(name,label,attr='')=>'<button type="button" data-act="'+name+'" '+attr+'>'+label+'</button>';
     const tenors=()=>Object.entries(TENORS);
     const tenorControl=()=>select('tenor','Tenor',tenors());
-    const lookControl=()=>select('look','Percentile history',[['full','Full'],['10Y','10Y'],['5Y','5Y'],['2Y','2Y'],['1Y','1Y']]);
+    const lookControl=filters=>select('look','Percentile history',[['full','Full'],['10Y','10Y'],['5Y','5Y'],['2Y','2Y'],['1Y','1Y']],filters);
     const markControl=()=>select('mark','Window',[['completed','Latest completed'],['provisional','In progress']]);
     const controls=(...xs)=>'<div class="vd-controls">'+xs.join('')+'</div>';
     const assetName=s=>assets.get(s)?.name||s;
@@ -62,13 +62,14 @@
       return '<div class="vd-wrap" tabindex="0" role="region" aria-label="'+e(caption)+'"><table data-table="'+e(id)+'"><caption>'+e(caption)+'</caption><thead><tr>'+cols.map(c=>{
         const sel=c.key===sort?.key;return '<th scope="col" aria-sort="'+(sel?(sort.dir==='asc'?'ascending':'descending'):'none')+'"><button type="button" data-sort="'+e(c.key)+'" data-table-id="'+e(id)+'">'+e(c.label)+(sel?' <span aria-hidden="true">'+(sort.dir==='asc'?'↑':'↓')+'</span>':'')+'</button></th>';}).join('')+'</tr></thead><tbody>'+sorted(rows,cols,id).map(r=>{
         const rowTone=state.colour==='row'&&shade?shade(r,state.shade):null;
-        return '<tr'+(r.symbol?' data-symbol="'+e(r.symbol)+'"':'')+'>'+cols.map(c=>{
+        return '<tr'+(r.symbol?' data-symbol="'+e(r.symbol)+'"':'')+(id==='dist'?' data-metric="'+e(r.k)+'"':'')+'>'+cols.map(c=>{
           const v=c.value(r),p=state.colour==='cells'&&c.percentile?c.percentile(r):rowTone,tip=c.tip?.(r);
           return '<td'+tint(p)+(tip?' title="'+e(tip)+'"':'')+(c.weak?.(r)?' class="vd-weak"':'')+'>'+c.format(v,r)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';
     }
-    function groups(){return '<div class="vd-chips" aria-label="Asset filters">'+[['all','All'],...GROUPS].map(([k,l])=>'<button type="button" data-chip="'+k+'" aria-pressed="'+(k==='all'?!state.groups.length:state.groups.includes(k))+'">'+l+'</button>').join('')+'</div>';}
-    function groupMatch(s){
-      const tags=assets.get(s)?.groups||assets.get(s)?.chips||[],selected=state.groups;
+    function groups(selected=state.groups){return '<div class="vd-chips" aria-label="Asset filters">'+[['all','All'],...GROUPS].map(([k,l])=>'<button type="button" data-chip="'+k+'" aria-pressed="'+(k==='all'?!selected.length:selected.includes(k))+'">'+l+'</button>').join('')+'</div>';}
+    const toggleGroup=(selected,c)=>c==='all'?[]:selected.includes(c)?selected.filter(x=>x!==c):[...selected,c];
+    function groupMatch(s,selected=state.groups){
+      const tags=assets.get(s)?.groups||assets.get(s)?.chips||[];
       const families=[['usd','cross'],['g10','em','asia','metals'],['eur','jpy','audnzd']];
       return families.every(f=>!selected.some(i=>f.includes(i))||selected.some(i=>f.includes(i)&&tags.includes(i)&&(!['eur','jpy'].includes(i)||tags.includes('cross'))));
     }
@@ -78,7 +79,9 @@
     async function read(path,version){
       const url=BASE+path+(version?'?v='+encodeURIComponent(version):'?index=1')+(nonce?'&fresh='+nonce:'');
       if(version&&cache.has(url))return cache.get(url);
-      const task=fetch(url,{credentials:'omit',cache:'no-cache'}).then(async r=>{
+      const options={credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer',redirect:'error'};
+      if(path==='attention.json'&&AbortSignal.timeout)options.signal=AbortSignal.timeout(8000);
+      const task=fetch(url,options).then(async r=>{
         if(!r.ok)throw Error('HTTP '+r.status+' for '+path);const d=await r.json();
         if(version&&(d.build_id!==version||d.as_of!==idx.as_of))throw new Mixed('Publication updated. Please retry.');
         if(d.codec==='gzip+base64+json'){d.rows=await unpackChart(d);delete d.data;}return d;
@@ -99,7 +102,98 @@
     const uv=(s,x)=>{const a=assets.get(s);return x?.unit||a?.unit||'%';};
     const dtccPrint=(symbol,tenor)=>assets.get(symbol)?.dtcc_last_print?.[tenor];
     const printLabel=date=>'last DTCC print '+date;
-    const proxyNote='FX IV is a DTCC trade median within the tenor bucket (35–65 absolute forward delta, unadjusted). Expiries can differ. It measures near-ATM vol only. No skew or risk reversal is inferred.';
+    const proxyNote='FX IV is a DTCC trade median within the tenor bucket (35–65 absolute forward delta, unadjusted). Expiries can differ. It measures near-ATM vol only. No skew or risk reversal is inferred from this ATM bucket. See FX smile & events for matched wings.';
+    let stopClock=()=>{};
+    function watchEvents(events,now){
+      // Recheck on foregrounding too. Mobile browsers suspend timers in hidden tabs.
+      const next=Math.min(...events.map(x=>Date.parse(x.cutoff_utc)).filter(t=>t>now));
+      if(!valid(next)||next-now>8*86400000)return;
+      const check=()=>{
+        if(!alive()||!root.isConnected||state.view!=='options')stopClock();
+        else if(Date.now()>=next)paint();
+      };
+      const timer=window.setTimeout(check,next-now+25);
+      document.addEventListener('visibilitychange',check);
+      stopClock=()=>{
+        window.clearTimeout(timer);document.removeEventListener('visibilitychange',check);stopClock=()=>{};
+      };
+    }
+    function options(){
+      const d=idx.fx_options,c=idx.brief?.dtcc_compare,stamp=d?.report_date,now=Date.now(),day=86400000;
+      const validDay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&valid(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+      const head='<h2>FX smile &amp; events</h2>';
+      if(!d||!c||!validDay(stamp)||stamp!==c.report_date||d.due_date!==c.due_date||
+        !validDay(d.due_date)||stamp>d.due_date||d.due_date>idx.as_of||Date.parse(d.due_date)+day>now||
+        ![d.events,d.smile,d.moves].every(Array.isArray))
+        return head+empty('No verified DTCC option report available for this edition.');
+      const lag=window.MacroDeskLagLabel?.(stamp,'FX');
+      let body=head+note('DTCC · UTC report '+e(stamp)+(lag?' · '+lag:'')+
+        (stamp<d.due_date?' · '+tag('Report lag · due '+d.due_date,true):'')+
+        ' · '+num(d.week_days,0)+'/5 reports this window · '+num(d.history_days,0)+' checked in two years. US-reported premiums only.');
+      if(stamp<d.due_date)return body+empty('Awaiting the due report. Estimates withheld.');
+      if(!d.week_days)return body+empty('Wing history pending or incomplete. No estimate from legacy ATM-only samples.');
+      const count=x=>Number.isSafeInteger(x)&&x>=0;
+      const checked=(r,move)=>{
+        if(!assets.has(r?.symbol)||assets.get(r.symbol).stale||r.date!==stamp||!groupMatch(r.symbol)||
+           !['forward','spot'].includes(r.basis)||typeof r.ndo!=='boolean')return [];
+        const detail={...r};
+        if(move){
+          const events=d.events.filter(x=>r.events?.includes(x.name));
+          if(!events.length||events.length!==r.events.length||d.calendar!=='verified'||
+             events.some(x=>!validDay(x.date)||x.date<=stamp||Date.parse(x.date)>Date.parse(stamp)+7*day||
+             !valid(Date.parse(x.cutoff_utc))||Date.parse(x.cutoff_utc)<=now))detail.state='elapsed';
+          if(detail.state==='ok'&&(![r.week_n,r.month_n].every(n=>count(n)&&n>=3)||
+            !(r.week_min>=3&&r.week_min<=r.week_max&&r.week_max<=10&&r.month_min>=20&&
+              r.month_min<=r.month_max&&r.month_max<=40&&r.value>=0)||
+            events.some(x=>Date.parse(stamp)+r.week_min*day<=Date.parse(x.date))))return [];
+        }else{
+          if(!Object.hasOwn(TENORS,r.tenor)||!['rr','bf'].includes(r.metric)||!validDay(r.start)||r.start>stamp||
+             Date.parse(stamp)-Date.parse(r.start)>6*day||!count(r.n)||![r.n_call,r.n_put].every(n=>count(n)&&n>=r.n)||
+             (r.metric==='bf'&&(!count(r.n_atm)||r.n_atm<r.n)))return [];
+          if(r.n<3)detail.state='thin';
+        }
+        if(detail.state==='ok'&&(!valid(r.value)||!count(r.prior_n)||r.prior_n<1||
+           !(r.prior_n>=20?valid(r.p)&&r.p>=0&&r.p<=100:r.p===null&&valid(r.change))))return [];
+        if(detail.state!=='ok')Object.assign(detail,{value:null,p:null,change:null});
+        return [detail];
+      };
+      const rows=(list,move)=>list.flatMap(r=>checked(r,move)).sort((a,b)=>
+        Number(b.state==='ok')-Number(a.state==='ok')||a.symbol.localeCompare(b.symbol)||(a.tenor||0)-(b.tenor||0));
+      const states={elapsed:'Event window closed',thin:'Too few prints',history:'No comparison',
+        negative:'No positive excess',inverted:'Negative forward variance'};
+      const asset=descriptor('symbol','Pair',(v,r)=>button('asset',e(v),'data-symbol="'+e(v)+'" data-fx-tenor="'+(r.tenor||5)+'"')+
+        sub((r.ndo?'NDO':'Vanilla')+' · '+(r.basis==='forward'?'Fwd':'F = spot')));
+      const estimate=move=>descriptor('value',move?'Excess 1σ':'Vol pts',(v,r)=>{
+        const support=move?num(r.week_n,0)+'/'+num(r.month_n,0)+' W/M':num(r.n,0);
+        const value=move?v>0&&v<.005?'&lt;0.01%':percent(v,2):signed(v);
+        return (valid(v)?value:sub(e(states[r.state]||'Unavailable')))+sub('n '+support);
+      },undefined,{percentile:r=>r.p});
+      const ranks=[descriptor('p','Rank',(v,r)=>(valid(v)?'p'+num(v,1):'—')+sub('Prior n '+num(r.prior_n,0))),
+        descriptor('change','Δ 1W',v=>signed(v))];
+      body+=groups()+'<h3>Event window · 1W vs 1M</h3>';
+      if(d.calendar!=='verified')body+=empty('Event calendar unavailable for this window.');
+      else if(!d.events.length)body+=note('No scheduled FOMC, US CPI, BoJ or ECB event in the next seven days from this report.');
+      else{
+        watchEvents(d.events,now);
+        const expiry=(r,l)=>r[l+'_n']?num(r[l+'_n'],0)+sub(r[l+'_min']===r[l+'_max']?
+          num(r[l+'_min'],0)+'d':num(r[l+'_min'],0)+'–'+num(r[l+'_max'],0)+'d'):'—';
+        const events=d.events.map(x=>e(x.name)+' '+e(x.date)+(x.timing==='date_only'?' · date only':'')+
+          (Date.parse(x.cutoff_utc)<=now?' · window closed':'')).join(' &nbsp; / &nbsp; ');
+        body+=note(events)+note('Combined excess volatility for the named events on each pair, in % of spot. This is a one-standard-deviation move. The 1W change is in percentage points.')+
+          table('event_move','Event moves · '+stamp,[asset,estimate(true),descriptor('events','Catalysts',e,r=>r.events.join(' + ')),
+            ...ranks,...['week','month'].map((l,i)=>descriptor(l+'_n',(i?'1M':'1W')+' n · DTE',(_,r)=>expiry(r,l)))],rows(d.moves,true));
+      }
+      body+='<h3>25Δ smile · five weekdays</h3>'+note('RR is base-call minus base-put IV. Smile BF is their average less near-ATM IV. Both are in annual vol points. F = spot rows assume zero forward points.')+
+        table('smile','Matched 25Δ proxies · '+stamp,[asset,descriptor('tenor','Term',v=>TENORS[v]),
+          descriptor('metric','Metric',v=>v==='rr'?'RR25':'BF25'),estimate(false),...ranks,
+          descriptor('n','Matched n',(v,r)=>num(v,0)+sub(num(r.n_call,0)+' C / '+num(r.n_put,0)+' P'+(r.metric==='bf'?' / '+num(r.n_atm,0)+' ATM':''))),
+          descriptor('start','Sample',(_,r)=>e(r.start)+(r.start===stamp?'':sub('to '+e(stamp))))],rows(d.smile,false));
+      return body+'<details class="vd-method"><summary>Sample, comparison and expiry rules</summary>'+
+        note('Black-76 · ACT/365 · unit discount factor · unadjusted forward delta. Prior same-day forward points or hourly spot, kept separate. Asynchronous prints, rounded amounts and the spot fallback can distort skew. Estimates from trades only.')+
+        note('Use 20–30 absolute delta wings and a 40–60 centre. Match daily medians by expiry, instrument type and forward treatment. Each group has the weight of its thinnest leg. Require at least three matched sets and a match on the report date. BF uses the arithmetic smile convention.')+
+        note('Event moves use at least three 35–65 delta prints on each tenor in one report. For each expiry pair, solve σ²T = bT + J². Median J² and b are weighted by the product of print counts. Report √J² only for nonnegative excess and baseline. Expiry must follow all named events. Date-only decisions drop at local midnight. Later catalysts can raise the baseline.')+
+        note('Ranks need 20 earlier matched observations within two years. Smile ranks use non-overlapping weeks. Event ranks compare signed excess variance on all eligible earlier days, including non-event days. With fewer observations, only an exact one-week change permits a reading. Missing values stay blank.')+'</details>';
+    }
     function sampleGuide(){
       const c=idx.brief?.dtcc_compare;
       if(!c)return '';
@@ -233,8 +327,13 @@
       const s=scope?'Cross-asset snapshot':'FX & metals snapshot';
       return controls(tenorControl(),lookControl(),markControl())+(scope?'':groups())+preferences()+'<div class="vd-title"><h2>'+s+'</h2><span>'+num(rows.length,0)+' instruments</span></div>'+note('Ratio = estimated ATM straddle cost at current IV (IV·√(T/252)·0.8) ÷ high-low range over the same tenor just past. The driftless ratio of expected cost to expected range is about 0.5. RV is annualised close-to-close RMS. IV/RV uses current IV. '+(scope?'IV uses Cboe option-strip indices. ':proxyNote+' ')+(state.mark==='provisional'?'Provisional marks use the latest observed partial session. ':'')+'Green marks lower historical percentiles and red marks higher ones. Tap an instrument for dates, both ratio bases and hit rates.')+(scope?'':sampleGuide())+table(scope?'cross':'snap',s,columns,rows,p);
     }
-    const scopeControl=()=>select('scope','Universe',[['all','All assets'],['fx','FX & metals'],['cross','Cross-asset']]);
-    function scoped(r){const c=assets.get(r.symbol)?.asset_class;return state.scope==='all'||(state.scope==='cross'?c!=='fx':(['fx','metals'].includes(c)&&groupMatch(r.symbol)));}
+    const scopeControl=filters=>select('scope','Universe',[['all','All assets'],['fx','FX & metals'],['cross','Cross-asset']],filters);
+    function inScope(symbol,filters){
+      const c=assets.get(symbol)?.asset_class;
+      return filters.scope==='all'||(filters.scope==='cross'?c!=='fx':
+        ['fx','metals'].includes(c)&&groupMatch(symbol,filters.groups));
+    }
+    const scoped=r=>inScope(r.symbol,state);
     function term(d){
       const hi=d.histories.indexOf(state.look),rs=d.rows.filter(scoped),names={short:'Short-dated',gamma:'Gamma',vega:'Vega'};
       const cols=[assetCol()];d.tenors.forEach((t,i)=>{['IV','RV','IV/RV'].forEach((name,j)=>{
@@ -284,6 +383,7 @@
       const version=idx.build_id;
       if(!['full','10Y','5Y','2Y','1Y'].includes(state.look))state.look='full';
       const detail=()=>read('assets/'+encodeURIComponent(state.asset)+'.json',version);
+      if(v==='options')return options();
       if(v==='snapshot'||v==='cross')return snapshot(await read('snap/'+state.tenor+'.json',version));
       if(v==='signals')return swaps(await read('swap/'+state.tenor+'.json',version));
       if(['short','gamma','vega'].includes(v))return term(await read('term/'+v+'.json',version));
@@ -293,6 +393,7 @@
       return ranks(await read('ranks/'+state.tenor+'_'+state.evSpan+'.json',version));
     }
     async function paint(retry=true){
+      stopClock();
       const ticket=++serial;if(!alive())return;
       for(const d of root.querySelectorAll('details[data-disclosure]')){if(d.open)notices.add(d.dataset.disclosure);else notices.delete(d.dataset.disclosure);}
       html(header()+'<div class="vd-content" aria-busy="true"><p role="status">Loading '+e(VIEWS[state.view])+'…</p></div>');
@@ -300,19 +401,102 @@
         panel().innerHTML=body;panel().setAttribute('aria-busy','false');for(const d of panel().querySelectorAll('[data-disclosure]'))if(notices.has(d.dataset.disclosure))d.open=true;
       }catch(ex){if(!alive()||ticket!==serial)return;if(ex instanceof Mixed&&retry){nonce=Date.now();cache.clear();await start(false);return;}panel().setAttribute('aria-busy','false');panel().innerHTML=error(ex.message);}
     }
+    // The scanner has its own filters. Only a jump changes the monitor, and
+    // it always opens the completed distribution behind the selected rank.
+    const scanner={kind:'all',tenor:'all',scope:'all',look:'full',groups:[]};
+    const attention=window.MacroDeskAttention;
+    const list=attention?.create?.('vol',alive);
+    let panes,scanSerial=0;
+    async function showScanner(pane,showMain){
+      const version=idx.build_id,ticket=++scanSerial;
+      const live=()=>alive()&&pane.isConnected&&ticket===scanSerial&&idx.build_id===version;
+      pane.innerHTML=empty('Loading Vol attention…');
+      try{
+        const doc=await read('attention.json',version);
+        if(!live())return;
+        if(doc.v!==1||!doc.lookbacks)throw Error('Missing rankings');
+        pane.innerHTML='<div class="vd vd-scan">'+controls(
+          select('kind','Kind',[['all','All'],['Vega','Vega'],['Gamma','Gamma']],scanner),
+          select('tenor','Tenor',[['all','All'],...tenors()],scanner),scopeControl(scanner),lookControl(scanner))+
+          groups(scanner.groups)+note('Completed windows · Vega uses IV. Gamma compares ATM straddle cost with delivered range. A driftless path implies about 0.5. Filters apply to the top 50 in each history.')+
+          '</div><div data-vol-list></div>';
+        const slot=pane.querySelector('[data-vol-list]');
+        async function jump({x}){
+          if(!live()||pane.hidden)return;
+          showMain();
+          Object.assign(state,{view:'outcomes',asset:x.instrument,tenor:String(x.tenor),look:scanner.look,mark:'completed'});
+          save();
+          const request=paint(),expected=serial;
+          await request;
+          if(live()&&serial===expected&&pane.hidden)
+            attention.reveal(root.querySelector('[data-table="dist"] [data-metric="'+x.metric+'"]'));
+        }
+        function refresh(){
+          pane.querySelector('.vd-chips').hidden=scanner.scope!=='fx';
+          const look=scanner.look,part=look==='full'?doc:doc.lookbacks[look];
+          const source={
+            built:doc.built_at,day:idx.as_of,buildKey:version+'/'+look,
+            read:()=>part&&({...part,built_at:doc.built_at}),
+            match:({x,pctl})=>assets.has(x.instrument)&&Object.hasOwn(TENORS,x.tenor)&&
+              x.lookback===look&&valid(pctl)&&valid(x.value)&&x.value>0&&
+              ['current','stale','carried'].includes(x.iv_status)&&x.iv_date<=idx.as_of&&
+              Number.isFinite(Date.parse(x.stale_after))&&
+              (x.kind==='Vega'&&x.metric==='iv'||x.kind==='Gamma'&&x.metric==='ratio'&&
+               [5,21].includes(x.tenor)&&valid(x.straddle)&&x.straddle>0&&valid(x.range)&&x.range>0),
+            filter:({x})=>(scanner.kind==='all'||scanner.kind===x.kind)&&
+              (scanner.tenor==='all'||scanner.tenor===String(x.tenor))&&inScope(x.instrument,scanner),
+            lag:({x,obs_date,age})=>{
+              const first=x.iv_date<obs_date?x.iv_date:obs_date;
+              const label=window.MacroDeskLagLabel?.(first,x.instrument);
+              return label?.match(/stale by \d+ trading days?/)?.[0]||age||x.iv_status!=='current';
+            },
+            detail:({x})=>x.kind==='Gamma'?sizeFmt(x.straddle,x.unit)+' ATM ÷ '+sizeFmt(x.range,x.unit)+
+              ' delivered · from '+x.range_start:''
+          };
+          list(slot,[source],jump);
+        }
+        pane.onchange=event=>{
+          const key=event.target.dataset.field;
+          if(!live()||!['kind','tenor','scope','look'].includes(key))return;
+          scanner[key]=event.target.value;
+          refresh();
+        };
+        pane.onclick=event=>{
+          const b=event.target.closest('button[data-chip]');
+          if(!live()||!b)return;
+          scanner.groups=toggleGroup(scanner.groups,b.dataset.chip);
+          for(const chip of pane.querySelectorAll('[data-chip]')){
+            const key=chip.dataset.chip;
+            chip.setAttribute('aria-pressed',String(key==='all'?!scanner.groups.length:scanner.groups.includes(key)));
+          }
+          refresh();
+        };
+        refresh();
+      }catch{
+        if(!live())return;
+        pane.innerHTML=error('Vol attention is unavailable for this edition.');
+        pane.querySelector('button').onclick=()=>{nonce=Date.now();cache.clear();start();};
+      }
+    }
     async function start(retry=true){
       const ticket=++serial;html('<h1>Vol</h1>'+empty('Loading market snapshot…'));
       try{const data=await read('vol.json',null);if(!alive()||ticket!==serial)return;
-        if(!data.as_of||!data.build_id||!Array.isArray(data.universe))throw Error('Unsupported Vol snapshot.');idx=data;assets=new Map(data.universe.map(s=>[s.symbol,s]));if(!assets.has(state.asset))state.asset=assets.keys().next().value||'';await paint(retry);
+        if(!data.as_of||!data.build_id||!Array.isArray(data.universe))throw Error('Unsupported Vol snapshot.');idx=data;assets=new Map(data.universe.map(s=>[s.symbol,s]));if(!assets.has(state.asset))state.asset=assets.keys().next().value||'';
+        if(!panes&&list)panes=attention.subtabs?.(el,{tab:'vol',mainLabel:'Vol monitor',mount:showScanner});
+        else if(panes&&!panes.attention.hidden)showScanner(panes.attention,panes.showMain);
+        await paint(retry);
       }catch(ex){if(alive()&&ticket===serial)html('<h1>Vol</h1>'+error(ex.message));}
     }
     root.addEventListener('click',ev=>{
       const b=ev.target.closest('button');if(!b||!root.contains(b))return;
       if(b.dataset.view){state.view=b.dataset.view;}
-      else if(b.dataset.chip){const c=b.dataset.chip;state.groups=c==='all'?[]:state.groups.includes(c)?state.groups.filter(x=>x!==c):[...state.groups,c];}
+      else if(b.dataset.chip){state.groups=toggleGroup(state.groups,b.dataset.chip);}
       else if(b.dataset.sort){const k=b.dataset.sort,id=b.dataset.tableId,old=state.sorts[id];state.sorts[id]={key:k,dir:old?.key===k?(old.dir==='asc'?'desc':'asc'):['symbol','label','cohort','metric','structure','reading'].includes(k)?'asc':'desc'};}
       else if(b.dataset.act==='asset'){
         if(!assets.has(b.dataset.symbol))return;state.asset=b.dataset.symbol;
+        if(state.view==='options'&&Object.hasOwn(TENORS,b.dataset.fxTenor)){
+          state.tenor=b.dataset.fxTenor;state.mark='completed';
+        }
         if(state.view==='evolving')state.evUniverse='asset';else state.view='outcomes';
       }else if(b.dataset.act==='retry'){nonce=Date.now();cache.clear();start();return;}
       else if(b.dataset.act==='resetcols')state.column=ORDER.slice();

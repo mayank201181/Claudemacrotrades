@@ -67,12 +67,12 @@ def test_unobserved_intermediate_session_and_future_close_withheld():
 def test_unsupported_calendar_years_are_local_to_the_affected_window():
     assert not alignment._month("XSTO", 2023, 12)
     assert alignment._month("XSTO", 2024, 12)
-    for calendar,year in [('FX+TWD',2027), ('HUF',2012), ('FX+CNY',2027), ('FX+INR',2017)]:
+    for calendar,year in [('FX+TWD',2028), ('HUF',2012), ('FX+CNY',2028), ('FX+INR',2017)]:
         assert not alignment._month(calendar, year, 1)
     study = alignment.month_end(fixture(calendar='XSTO'),[CUT],CUT)['entries'][0]
     assert 'unsupported' not in study['years'][1]
     assert study['years'][2]['unsupported']
-    assert alignment.month_end(fixture(calendar='FX+TWD'), [date(2027,1,6)],CUT)['entries'][0]['unsupported']
+    assert alignment.month_end(fixture(calendar='FX+TWD'), [date(2028,1,6)],CUT)['entries'][0]['unsupported']
     for year,days in alignment._BOT.items():
         for month in range(1,13):
             joint = alignment._month('FX+THB',year,month)

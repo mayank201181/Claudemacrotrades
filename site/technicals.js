@@ -59,15 +59,14 @@
     }
     return rollDate - (localHour < bell ? DAY : 0);
   }
-  function sessionLag(asset, frame) {
-    const date = frameDate(asset, frame);
+  function sessionLag(asset, frame, date = frameDate(asset, frame)) {
     if (!date || !Number.isFinite(Date.parse(date))) return null;
     const floor = frame === 'D' && Number.isInteger(asset.sessions_behind) ? asset.sessions_behind : 0;
     const fx = asset.group?.startsWith('FX') && asset.id !== 'DXY';
     let due = sgtToday() - DAY;
-    const bell = asset.id === 'MOVE' ? 18 :
+    const bell = asset.calendars ? (asset.calendars.includes('SPX') ? 16 : 17) : asset.id === 'MOVE' ? 18 :
       /^(SPX|NDX|RTY|EWZ|CPER|TLT|GLD|USO)$/.test(asset.id) ? 16 :
-      fx || /^(DXY|XAUUSD|XAGUSD|WTI|BRENT|NATGAS|GOLD_FUT|SILVER_FUT|COPPER|VIX|VXN|OVX|US\d+Y(?:\d+Y)?)$/.test(asset.id) ? 17 : 0;
+      fx || /^(DXY|XAUUSD|XAGUSD|WTI|BRENT|NATGAS|GOLD_FUT|SILVER_FUT|COPPER|VIX|VXN|OVX|DFII10|T10YIE|USD5YSPREAD|US\d+Y(?:\d+Y)?)$/.test(asset.id) ? 17 : 0;
     if (bell) due = Math.min(due, nyClose(bell));
     if (frame === 'W') {
       due -= ((new Date(due).getUTCDay() + 2) % 7) * DAY;
@@ -76,7 +75,7 @@
     if (window.MacroDeskLag?.calendar) {
       // Difference through the Friday label counts the actual last session
       // for each venue, including weeks with a Thursday close.
-      const lag = d => window.MacroDeskLag(d, asset.id);
+      const lag = d => window.MacroDeskLag(d, ...(asset.calendars || [asset.id]));
       return Math.max(0, floor, lag(date) - lag(iso(due)));
     }
     // Standalone or rolling deployment with an older shared helper.
@@ -142,13 +141,45 @@
     }).slice(0, 20);
   }
 
+  // Trend uses the same release, clock, warnings, icon and private chart loader.
+  async function chartIndex() {
+    const snapshot = await fetchFile('indicators.json');
+    if (snapshot.schema !== 1 || !snapshot.build_id || !Array.isArray(snapshot.assets) || !Array.isArray(snapshot.studies)) {
+      throw Error('Unsupported snapshot');
+    }
+    return snapshot;
+  }
+
+  function chartStatus(index, asset, frame) {
+    const state = frame === 'D' ? asset.status : asset.weeklyStatus;
+    if (!frameDate(asset, frame)) return 'unavailable';
+    if (asset.retained || (frame === 'D' && asset.sessions_behind > 0)) return 'stale';
+    // Offline snapshots without the dashboard clock retain their as-of ranking.
+    if (state !== 'fresh' || !index.snapshot_utc || !window.MacroDeskLag) return state;
+    const n = sessionLag(asset, frame);
+    return n === null ? 'unavailable' : n ? 'stale' : 'fresh';
+  }
+
+  function chartButton(asset, safe, labelled = false) {
+    return `<button type="button" class="ti-chart-button" data-chart="${safe(asset.id)}" aria-label="Open ${safe(asset.id)} chart" title="Open chart"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v4m0 6v5m7-13v6m0 5v5m7-19v5m0 5v6"/><path d="M3 7h4v6H3zM10 11h4v5h-4zM17 7h4v5h-4z"/></svg>${labelled ? 'Chart' : ''}</button>`;
+  }
+
+  function chartOptions(index, asset, owner, loadChart) {
+    const shared = {load:loadChart || (q => window.MacroDeskChartData.chart(asset, q)),
+      build:index.build_id, owner, catalog:index.studies};
+    if (asset.legs) return {...shared, sessionLag:(frame, last) => sessionLag(asset,frame,last)};
+    return {...shared,
+      sessionLag: frame => sessionLag(asset,frame), barStatus: frame => chartStatus(index,asset,frame),
+      historyNote: frame => [historyNote(asset, frame), frameDate(asset,frame) === asset.daily && asset.bar_note].filter(Boolean).join(' ')};
+  }
+
   async function render(el, {esc, active, loadChart}) {
     const host = document.createElement('article');
     host.className = 'ti';
     host.innerHTML = '<p role="status">Loading technical studies…</p>';
     el.replaceChildren(host);
     const here = () => el.contains(host) && active();
-    const attention = window.MacroDeskAttention?.create('technicals',here);
+    const attention = window.MacroDeskAttention?.create('technicals',here,'Studies');
     const safe = value => esc(String(value ?? ''));
     let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All', freshWin = 2;
     let comparisons, issue, sort = '';
@@ -179,17 +210,70 @@
         });
     }
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
+    // Direction of each newly flagged study (owner's ask 18 Dec 2026: how many new signals are bullish vs bearish).
+    // Sides come from the flag definitions in each study shard; loaded once per build, only for the Newly flagged list.
+    let sideMap = null, sideMapBuild = '', sideBuild = '', newWin = 1, newOrder = 'consensus';
+    async function loadSides() {
+      const build = index.build_id;
+      if (sideBuild === build) return;
+      sideBuild = build;
+      if (sideMapBuild !== build) { sideMap = null; sideMapBuild = ''; }
+      try {
+        const shards = await Promise.all(index.studies.map(st => {
+          const path = 'indicator-studies/' + encodeURIComponent(st.id) + '.json';
+          if (!cache.has(path)) cache.set(path, fetchFile(path, build));
+          return cache.get(path);
+        }));
+        if (index.build_id !== build || shards.some((sh,i) => sh.build_id !== build || sh.study !== index.studies[i].id)) { sideBuild = ''; return; }
+        // Per asset, frame and study: [side, age in bars] of every flag (cell[3] ages run in study.flags order; 0 = latest bar).
+        const map = new Map();
+        shards.forEach((sh,i) => {
+          const st = index.studies[i], keys = Object.keys(st.flags || {});
+          for (const [id,row] of Object.entries(sh.rows || {})) for (const f of Object.keys(FRAMES)) {
+            const ages = row?.[f]?.[3];
+            if (!Array.isArray(ages) || ages.length !== keys.length) continue;
+            const fl = keys.map((k,j) => [st.flags[k].side, ages[j]]).filter(([sd,age]) => sd && Number.isInteger(age) && age >= 0 && age < 5);
+            if (fl.length) map.set(id + '|' + f + '|' + st.id, fl);
+          }
+        });
+        sideMap = map; sideMapBuild = build;
+        if (here() && !assetId && !currentStudy && sort) draw();
+      } catch (err) { sideBuild = ''; }
+    }
+    // Directions are only read for the build they were computed from; a newer index shows plain names until its shards load.
+    const sidesReady = () => !!sideMap && sideMapBuild === index.build_id;
+    // A study counts once per window: its most recent directional flag inside the last `win` bars sets the side
+    // (bull and bear on that same bar = mixed); only neutral flags in the window = neutral; nothing in the window = not new.
+    function sideOf(asset, frame, study, win = newWin) {
+      if (!sidesReady()) return null;
+      const fl = (sideMap.get(asset + '|' + frame + '|' + study) || []).filter(([,age]) => age < win);
+      if (!fl.length) return null;
+      const dir = fl.filter(([sd]) => sd === 'bull' || sd === 'bear');
+      if (!dir.length) return 'neutral';
+      const last = Math.min(...dir.map(([,age]) => age)), at = new Set(dir.filter(([,age]) => age === last).map(([sd]) => sd));
+      return at.size > 1 ? 'mixed' : [...at][0];
+    }
+    function newStudies(asset, frame, item) {
+      if (newWin === 1 && !sidesReady()) return item.new;
+      return index.studies.map(st => st.id).filter(id => sideOf(asset, frame, id));
+    }
+    function tally(asset, frame, ids) {
+      const n = {bull:0, bear:0, neutral:0, mixed:0, total:ids.length};
+      for (const id of ids) { const sd = sideOf(asset, frame, id); if (sd) n[sd]++; }
+      return n;
+    }
+    // Owner's ask 18 Dec 2026: rank by agreement, not by the raw count. Consensus = |bull - bear| first, then the share of
+    // directional new flags on the leading side, then the total. 4↑0↓ > 4↑2↓ > 1↑0↓ > 4↑3↓.
+    function consensusKey(n) {
+      const dir = n.bull + n.bear, net = n.bull - n.bear;
+      const lead = newOrder === 'bull' ? net : newOrder === 'bear' ? -net : Math.abs(net);
+      const share = !dir ? 0 : newOrder === 'bull' ? n.bull / dir : newOrder === 'bear' ? n.bear / dir : Math.max(n.bull, n.bear) / dir;
+      return [lead, share, n.total];
+    }
+    const SIDE_MARK = {bull:'↑', bear:'↓', neutral:'○', mixed:'↕'};
+    const status = (asset, frame) => chartStatus(index, asset, frame);
     let disposeChart;
     const expanded = new Set();
-    function status(asset, frame) {
-      const state = frame === 'D' ? asset.status : asset.weeklyStatus;
-      if (!frameDate(asset, frame)) return 'unavailable';
-      if (asset.retained || (frame === 'D' && asset.sessions_behind > 0)) return 'stale';
-      // Offline snapshots without the dashboard clock retain their as-of ranking.
-      if (state !== 'fresh' || !index.snapshot_utc || !window.MacroDeskLag) return state;
-      const n = sessionLag(asset, frame);
-      return n === null ? 'unavailable' : n ? 'stale' : 'fresh';
-    }
 
     const fields = (a, frame) => a.retained ? null : comparisons?.[a.id]?.[frame];
     const pickerStatus = a => {
@@ -226,9 +310,6 @@
       const n = s === 'stale' && sessionLag(asset, timeframe);
       const label = s === 'fresh' ? '' : n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : s === 'stale' ? 'source stale' : 'unavailable';
       return `<small class="ti-stamp"><time>${safe(frameDate(asset, timeframe) || DASH)}</time>${label ? ' · <b class="ti-lag">' + safe(label) + '</b>' : ''}</small>`;
-    }
-    function chartButton(asset) {
-      return `<button type="button" class="ti-chart-button" data-chart="${safe(asset.id)}" aria-label="Open ${safe(asset.id)} chart" title="Open chart"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v4m0 6v5m7-13v6m0 5v5m7-19v5m0 5v6"/><path d="M3 7h4v6H3zM10 11h4v5h-4zM17 7h4v5h-4z"/></svg></button>`;
     }
     // Older releases may omit the clock. Keep their original rows, but
     // require a dated bar for the new comparisons and market totals.
@@ -307,7 +388,7 @@
       const note = historyNote(a,timeframe);
       const warning = note ? '<small class="ti-warning" title="' + safe(note) + '">History caution</small>' : '';
       const bar = a.bar_note && frameDate(a,timeframe) === a.daily ? `<small class="ti-warning">${safe(a.bar_note)}</small>` : '';
-      return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} asset card">${safe(a.id)}</button>${chartButton(a)}${barStamp(a,timeframe)}${warning}${bar}`;
+      return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} asset card">${safe(a.id)}</button>${chartButton(a,safe)}${barStamp(a,timeframe)}${warning}${bar}`;
     }
     function badge(state) {
       return state && SIDES[state] ? `<span class="ti-badge ti-${safe(state)}">${SIDES[state]}</span>` : '<span class="ti-muted">Unavailable</span>';
@@ -371,35 +452,63 @@
       return `<table class="${className}" aria-label="${safe(title)}"><thead><tr>${names.map(n =>
         `<th scope="col">${safe(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
     }
+    function newName(asset, id) {
+      const side = sideOf(asset, tf, id), name = safe(studies.get(id).name);
+      if (!side && sidesReady()) return name;
+      if (!side) return name;
+      const cls = side === 'bull' ? 'ti-up' : side === 'bear' ? 'ti-down' : 'ti-side-' + side;
+      return `<span class="${cls}" title="${SIDES[side] || 'Bullish and bearish flags'}">${name} ${SIDE_MARK[side]}</span>`;
+    }
+    function newSplit(asset, ids) {
+      if (!sidesReady() || !ids.length) return '';
+      const n = tally(asset, tf, ids);
+      const parts = [n.bull ? `<b class="ti-up">${n.bull}↑</b>` : '', n.bear ? `<b class="ti-down">${n.bear}↓</b>` : '',
+        n.neutral ? `<span class="ti-side-neutral">${n.neutral}○</span>` : '', n.mixed ? `<span class="ti-side-mixed">${n.mixed}↕</span>` : ''].filter(Boolean);
+      return parts.length ? `<small class="ti-split" title="New flags: bullish ↑, bearish ↓, neutral ○, both ↕">${parts.join(' ')}</small>` : '';
+    }
     function ordered(rows, study) {
-      const newly = sort === 'new';
-      const title = newly ? 'Newly flagged · latest bar' : 'MA20 extension · ' + (sort === 'high' ? 'highest' : 'lowest') + ' percentile';
+      const newly = sort === 'new', windowed = newly && !study;
+      const span = newWin === 1 ? 'latest bar' : 'last ' + newWin + ' bars';
+      const title = newly ? 'Newly flagged · ' + (study ? 'latest bar' : span) : 'MA20 extension · ' + (sort === 'high' ? 'highest' : 'lowest') + ' percentile';
+      const controls = !windowed ? '' : `<div class="ti-groups" role="group" aria-label="New within">${[[1,'Last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) =>
+          `<button type="button" data-newwin="${n}" aria-pressed="${newWin === n}">${l}</button>`).join('')}</div>
+        <div class="ti-groups" role="group" aria-label="Order">${[['consensus','Consensus'],['bull','Most bullish'],['bear','Most bearish']].map(([k,l]) =>
+          `<button type="button" data-neworder="${k}" aria-pressed="${newOrder === k}">${l}</button>`).join('')}</div>
+        <p class="ti-note">${sidesReady() ? (newOrder === 'consensus' ? 'Consensus: net new signals |bull − bear| first, then the share on the leading side, then the total. 4↑0↓ ranks above 4↑2↓, then 1↑0↓, then 4↑3↓.'
+          : `Most ${newOrder === 'bull' ? 'bullish' : 'bearish'}: ${newOrder === 'bull' ? 'bull − bear' : 'bear − bull'} first, then the ${newOrder === 'bull' ? 'bullish' : 'bearish'} share, then the total.`) +
+          ' Each study counts once in the window, by its latest directional flag; neutral flags count in the total only.' : 'Loading flag directions…'}</p>`;
+      if (windowed && newWin > 1 && !sidesReady()) return block('sorted', title, controls + '<p class="ti-empty" role="status">Loading flag history…</p>');
       const selected = [];
       for (const row of rows) {
         const item = fields(row.asset,tf);
         if (!item) continue;
-        const value = !newly ? item.extension20[0] : study ? row.cell[2].length : item.new.length;
-        if (value != null && (!newly || value > 0)) selected.push({...row, item, value});
+        const ids = windowed ? newStudies(row.asset.id, tf, item) : null;
+        const value = !newly ? item.extension20[0] : study ? row.cell[2].length : ids.length;
+        const key = windowed && sidesReady() ? consensusKey(tally(row.asset.id, tf, ids)) : [value];
+        if (value != null && (!newly || value > 0)) selected.push({...row, item, value, ids, key});
       }
-      selected.sort((a,b) => (sort === 'low' ? 1 : -1) * (a.value - b.value) || compareId(a.asset.id,b.asset.id));
+      const cmp = (x,y) => { for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+      selected.sort((a,b) => (sort === 'low' ? 1 : -1) * cmp(a.key || [a.value], b.key || [b.value]) || compareId(a.asset.id,b.asset.id));
       if (!selected.length) {
         const why = !rows.length ? 'No current readings for this selection.' :
-          newly ? 'No new flags on the latest completed bar.' : 'No current readings with enough history for an extension percentile.';
-        return block('sorted', title, `<p class="ti-empty">${why}</p>`);
+          newly ? 'No new flags in the ' + (study ? 'latest bar' : span) + '.' : 'No current readings with enough history for an extension percentile.';
+        return block('sorted', title, controls + `<p class="ti-empty">${why}</p>`);
       }
       const show = expanded.has('sorted'), visible = show ? selected : selected.slice(0, 20);
       const more = selected.length > 20 ? `<button type="button" class="ti-more" data-more="sorted" aria-expanded="${show}">${show ? 'Show 20' : 'Show all ' + selected.length}</button>` : '';
       const table = study ? studyRows(visible,study,title) :
-        makeTable('ti-compare',title,['Asset','MA20 ext.','New','Net','Latest flags by study'],visible.map(({asset,vote,item}) =>
-          `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}</th><td>${prior(item.extension20,tf,'ext')}</td>
-            <td>${item.new.length}/${vote.available}</td><td>${signed(item.net)}${deltas(item,tf)}</td>
-            <td class="ti-agree">${item.new.map(id => safe(studies.get(id).name)).join(' · ') || DASH}</td></tr>`).join(''));
-      return block('sorted', `${title} · ${selected.length}/${rows.length}`, table + more);
+        makeTable('ti-compare',title,['Asset','MA20 ext.','New','Net','Latest flags by study'],visible.map(({asset,vote,item,ids}) => {
+          const list = ids || item.new;
+          return `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}</th><td>${prior(item.extension20,tf,'ext')}</td>
+            <td>${list.length}/${vote.available}${newSplit(asset.id,list)}</td><td>${signed(item.net)}${deltas(item,tf)}</td>
+            <td class="ti-agree">${list.map(id => newName(asset.id,id)).join(' · ') || DASH}</td></tr>`;}).join(''));
+      return block('sorted', `${title} · ${selected.length}/${rows.length}`, controls + table + more);
     }
     // Market overview (owner's ask, 15 Dec 2026, from his work Technical Scanner): every current market in one table,
     // confluence strength -100..+100 from raw study votes, bull/bear/neutral, fresh flips over 1/2/3/5 bars.
-    const OV_COLS = [['name','Market'],['abs','Strength'],['raw','Raw votes'],['bull','Bull'],['bear','Bear'],
-      ['neutral','Neutral'],['f1','Fresh 1'],['f2','2'],['f3','3'],['f5','5'],['avail','Studies']];
+    // Table on every screen like the Trend grid (owner's ask 18 Dec 2026): Market and Strength pinned, two-line headers.
+    const OV_COLS = [['name','Market'],['abs','Strength'],['raw','Raw<br>votes'],['bull','Bull'],['bear','Bear'],
+      ['neutral','Neu-<br>tral'],['f1','Fresh<br>1'],['f2','Fresh<br>2'],['f3','Fresh<br>3'],['f5','Fresh<br>5'],['avail','Stu-<br>dies']];
     function familyRange(v) {
       if (!v.without_family) return '';
       const raw = v.bull_raw - v.bear_raw;
@@ -416,7 +525,7 @@
       const note = (changes.length ? ' · reverses without ' + changes.join(', ') : '') +
         (flat.length ? ' · flat without ' + flat.join(', ') : '') +
         (breaks.length ? ' · breaks tie without ' + breaks.join(', ') : '');
-      return `<details class="ti-sensitivity"><summary>Drop one family · ${range(0)} votes · ${range(1)} strength${safe(note)}</summary>
+      return `<details class="ti-sensitivity"><summary>${range(0)} votes · ${range(1)} strength${safe(note)}</summary>
         Votes / strength excluding each family · ${safe(list)}</details>`;
     }
 
@@ -511,18 +620,19 @@
       const bar = st => `<span class="ti-sbar" aria-hidden="true"><i style="${st >= 0 ? 'left:50%' : 'right:50%'};width:${Math.abs(st) / 2}%" class="${st >= 0 ? 'ti-up' : 'ti-down'}"></i></span>`;
       const fc = n => `<td class="ti-fresh${n ? ' ti-on' : ''}">${n}</td>`;
       const show = expanded.has('overview'), visible = show ? rows : rows.slice(0, 25);
-      const body = visible.map(({asset,v,h}) => `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,frame,h)}<small class="ti-class">${safe(asset.group)}</small></th>
-        <td class="ti-net ${v.strength > 0 ? 'ti-up' : v.strength < 0 ? 'ti-down' : ''}">${v.bull_raw + v.bear_raw ? signed(Number(v.strength.toFixed(1))) + ' ' + bar(v.strength) : DASH}</td>
-        <td class="ti-raw">${v.bull_raw + v.bear_raw ? signed(v.bull_raw - v.bear_raw) + familyRange(v) : 'No directional votes'}</td>
-        <td>${v.bull_raw}</td><td>${v.bear_raw}</td><td>${neutral(v)}</td>${fc(v.fresh_s1)}${fc(v.fresh_s2)}${fc(v.fresh_s3)}${fc(v.fresh_s5)}<td>${v.available} / ${index.studies.length}</td></tr>`).join('');
-      const head = `<thead><tr>${OV_COLS.map(([id,label]) => `<th scope="col"><button type="button" class="ti-sort" data-ovsort="${id}" aria-pressed="${ovSort === id}">${safe(label)}${ovSort === id ? (ovDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead>`;
+      const body = visible.map(({asset,v,h}) => `<tr data-row="${safe(asset.id)}"><th scope="row" class="ti-c1">${assetLabel(asset,frame,h)}<small class="ti-class">${safe(asset.group)}</small></th>
+        <td class="ti-c2 ti-net ${v.strength > 0 ? 'ti-up' : v.strength < 0 ? 'ti-down' : ''}">${v.bull_raw + v.bear_raw ? signed(Number(v.strength.toFixed(1))) + bar(v.strength) : DASH}</td>
+        <td class="ti-num">${v.bull_raw + v.bear_raw ? signed(v.bull_raw - v.bear_raw) : DASH}</td>
+        <td class="ti-num">${v.bull_raw}</td><td class="ti-num">${v.bear_raw}</td><td class="ti-num">${neutral(v)}</td>${fc(v.fresh_s1)}${fc(v.fresh_s2)}${fc(v.fresh_s3)}${fc(v.fresh_s5)}<td class="ti-num">${v.available}/${index.studies.length}</td>
+        <td class="ti-raw">${v.bull_raw + v.bear_raw ? familyRange(v) || DASH : 'No directional votes'}</td></tr>`).join('');
+      const head = `<thead><tr>${OV_COLS.map(([id,label],i) => `<th scope="col"${i < 2 ? ` class="ti-c${i+1}"` : ''}><button type="button" class="ti-sort" data-ovsort="${id}" aria-pressed="${ovSort === id}">${label}${ovSort === id ? (ovDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}<th scope="col" class="ti-hfam">Drop one family</th></tr></thead>`;
       const filters = `<div class="ti-groups" role="group" aria-label="Side">${[['all','All signals'],['bull','Bullish'],['bear','Bearish']].map(([id,l]) => `<button type="button" data-ovside="${id}" aria-pressed="${ovSide === id}">${l}</button>`).join('')}</div>
         <div class="ti-groups" role="group" aria-label="Flagged in">${[[0,'Any candle'],[1,'Flagged last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) => `<button type="button" data-ovflip="${n}" aria-pressed="${ovFlip === n}">${l}</button>`).join('')}</div>`;
       const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
       const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100. Neutral studies do not dilute it. A tie is flat. Without directional votes there is no score. Drop one family recalculates both net raw votes and strength on the same bar, omitting cases with no votes left. Fresh counts studies flagged in the last 1, 2, 3 or 5 bars, including neutral flags. Only opposition on the latest bar suppresses an earlier directional flag. Descriptive only.</p></details>';
       const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rates excluded. The momentum vote uses 1,512 bars. Its calendar span varies by market and short histories omit it. The separate 1Y check compares the same completed bar with the last scheduled local close on or before its session anniversary. A missing close stays blank. XAUUSD and XAGUSD repeat the COMEX futures in GOLD_FUT and SILVER_FUT. Rows open the daily asset card.</p>${gaps}` : '';
       return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current rows${sample.n ? ' · '+sample.distinct+' distinct before signal filters' : ''}`, frameBtns + h4note + filters + note +
-        `<div class="ti-ov-wrap"><table class="ti-overview" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
+        `<div class="ti-ov-wrap"><table class="ti-overview" data-frame="${frame}" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
     }
     function boards() {
       const rows = index.assets.filter(a => status(a,tf) === 'fresh' && (group === 'All' || a.group === group))
@@ -545,8 +655,11 @@
         const picker = fresh ? `<div class="ti-groups" role="group" aria-label="Fresh window" style="margin:.3rem 0 .5rem">${windows.map(n => `<button type="button" data-fresh="${n}" aria-pressed="${n === win}">${n} bar${n > 1 ? 's' : ''}</button>`).join('')}</div>` : '';
         return block(side, label, picker + (body ? makeTable('ti-leaders',label,['Asset','Net','Bull','Bear','Fresh',fresh ? `New flags by study (${win} bar${win > 1 ? 's' : ''})` : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>'));
       }).join('');
+      const rates = ['All','Rates'].includes(group) ? window.MacroDeskRealRates?.technicals(index) : '';
+      const panel = rates ? group === 'Rates' ? rates :
+        '<details class="ti-guide"><summary>US rates · 10Y real vs breakeven and 5Y swap spread</summary>' + rates + '</details>' : '';
       const ov = overview();
-      return top + jumpLinks([...(ov ? [['overview','Market overview']] : []), ...Object.entries(TITLES)]) + ov + sections;
+      return top + panel + jumpLinks([...(ov ? [['overview','Market overview']] : []), ...Object.entries(TITLES)]) + ov + sections;
     }
     function studyRows(entries, study, title) {
       if (!entries.length) return '<p class="ti-empty">No matching assets.</p>';
@@ -636,30 +749,32 @@
       }
       const rows = index.studies.map(study => `<tr data-card-study="${safe(study.id)}"><th scope="row">${safe(study.name)}<small>${safe(study.unit)}</small></th>${detail(study,'D')}${detail(study,'W')}</tr>`).join('');
       return `<button type="button" class="ti-back" data-back>← Back to ${safe(studies.get(currentStudy)?.name || 'Confluence')}</button><div class="ti-intro">
-        <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2>${chartButton(asset)}<p>${safe(asset.group)}</p>${dataNote ? '<p>' + safe(dataNote) + '</p>' : ''}${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
+        <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2>${chartButton(asset,safe)}<p>${safe(asset.group)}</p>${dataNote ? '<p>' + safe(dataNote) + '</p>' : ''}${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
         ${asset.bar_note ? `<p class="ti-warning">${safe(asset.bar_note)}</p>` : ''}
         ${asset.retained ? '<p class="ti-warning">Retained readings. Source history unavailable.</p>' : ''}
+        ${window.MacroDeskRealRates?.technicals(index,asset.id) || ''}
         ${inputHistory(asset,shard.lineage)}
         <div data-asset-chart></div><div class="ti-tallies">${totals}</div>${guide(true)}
         ${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
     }
 
-    function chartOptions(asset) {
-      return {load:loadChart, build:index.build_id, owner:host, catalog:index.studies,
-        sessionLag: frame => sessionLag(asset,frame), barStatus: frame => status(asset,frame),
-        historyNote: frame => [historyNote(asset, frame), frameDate(asset,frame) === asset.daily && asset.bar_note].filter(Boolean).join(' ')};
-    }
     function body(html) {
-      host.querySelector('[data-content]').innerHTML = html;
+      const content = host.querySelector('[data-content]');
+      content.innerHTML = html;
+      const card = ['USDCNH','USDCNY'].includes(assetId);
+      if (!window.MacroDeskRMB || !(card || (!assetId && !currentStudy && ['All','FX Asia/EM'].includes(group)))) return;
+      const intro = content.querySelector('.ti-intro');
+      if (intro && (!card || content.querySelector('[data-card-title]'))) {
+        const panel = document.createElement('div');
+        intro.after(panel);
+        window.MacroDeskRMB.mount(panel,{technical:true, expanded:card || group === 'FX Asia/EM'});
+      }
     }
     function errorPanel(message, retry) {
       return `<div class="ti-error" role="status"><p>${safe(message)}</p><button type="button" data-retry="${retry}">Retry</button></div>`;
     }
     async function loadIndex(stillCurrent) {
-      const snapshot = await fetchFile('indicators.json');
-      if (snapshot.schema !== 1 || !snapshot.build_id || !Array.isArray(snapshot.assets) || !Array.isArray(snapshot.studies)) {
-        throw Error('Unsupported snapshot');
-      }
+      const snapshot = await chartIndex();
       if (!stillCurrent()) return;
       let rows, notice;
       // Legacy releases predate both the row clocks and the comparison file.
@@ -696,9 +811,7 @@
       host.querySelector('.ti-rail').scrollLeft = railOffset;
       if (!assetId && !currentStudy) {
         body(boards());
-        host.querySelectorAll('.ti-overview tbody tr').forEach(tr => Array.from(tr.cells).forEach((td,i) => {
-          if (i) td.dataset.field = OV_COLS[i][1].replace(/^(2|3|5)$/, 'Fresh $1');
-        }));
+        if (sort) loadSides();
         return;
       }
       const id = assetId || currentStudy, type = assetId ? 'asset' : 'study';
@@ -725,7 +838,7 @@
         body(assetId ? assetCard(shard) : studyView(shard));
         if (assetId && window.MacroDeskCharts) {
           const asset = assets.get(assetId);
-          disposeChart = window.MacroDeskCharts.mount(host.querySelector('[data-asset-chart]'), asset, chartOptions(asset));
+          disposeChart = window.MacroDeskCharts.mount(host.querySelector('[data-asset-chart]'), asset, chartOptions(index,asset,host,loadChart));
         }
       } catch (err) {
         cache.delete(path);
@@ -762,7 +875,7 @@
         const asset = assets.get(data.chart);
         if (asset) {
           const origin = !assetId && currentStudy ? {study:currentStudy, frame:tf} : {};
-          window.MacroDeskCharts?.open(asset, {...chartOptions(asset), ...origin, trigger:button});
+          window.MacroDeskCharts?.open(asset, {...chartOptions(index,asset,host,loadChart), ...origin, trigger:button});
         }
         return;
       }
@@ -783,6 +896,14 @@
       }
       if ('retryH4' in data) { h4doc = undefined; h4err = ''; await draw(); return; }
       if ('retry' in data || 'refreshComparisons' in data) { await start(); return; }
+      if ('newwin' in data || 'neworder' in data) {
+        if ('newwin' in data) newWin = Number(data.newwin) || 1;
+        if ('neworder' in data) newOrder = data.neworder;
+        const k = 'newwin' in data ? 'newwin' : 'neworder';
+        await draw();
+        [...host.querySelectorAll('[data-' + k + ']')].find(b => b.dataset[k] === data[k])?.focus({preventScroll:true});
+        return;
+      }
       if ('ovsort' in data || 'ovside' in data || 'ovflip' in data || 'ovtf' in data) {
         if ('ovtf' in data) ovTf = data.ovtf;
         if ('ovsort' in data) { if (ovSort === data.ovsort) ovDir = -ovDir; else { ovSort = data.ovsort; ovDir = data.ovsort === 'name' ? 1 : -1; } }
@@ -817,7 +938,8 @@
         else if (assetId) { assetId = ''; draw(); }
       }
     });
-    const clock = () => [sgtToday(), nyClose(16), nyClose(17), nyClose(18)].join('/');
+    // DTCC eligibility rolls at UTC midnight, independently of cash and SGT.
+    const clock = () => [Math.floor(Date.now()/DAY), sgtToday(), nyClose(16), nyClose(17), nyClose(18)].join('/');
     let checked = clock();
     function resume() {
       if (!here()) document.removeEventListener('visibilitychange', resume);
@@ -828,7 +950,11 @@
     }
     document.addEventListener('visibilitychange', resume);
     await start();
+    if (index?.assets.some(a => a.rate_move)) {
+      // Roll an open rates overview on both clocks.
+      const timer = window.setInterval(() => { if (here()) resume(); else window.clearInterval(timer); }, 60000);
+    }
   }
 
-  window.MacroDeskTechnicals = {render};
+  window.MacroDeskTechnicals = {render, chartButton, chartIndex, chartOptions};
 })();

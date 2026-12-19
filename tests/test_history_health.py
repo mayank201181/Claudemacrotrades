@@ -173,8 +173,17 @@ def test_history_workflow_is_private_and_dispatch_is_main_only():
     assert "default: full" in job and "inputs.mode || 'full'" in job
     assert "contents: read" in job and "persist-credentials: false" in job
     assert all(x not in job for x in ("git push", "actions/cache/save", "contents: write"))
-    # Only the guarded derived Seasonality directory may leave the runner.
-    assert job.count("upload-artifact") == 1
+    # Only guarded derived outputs. Never upload a raw directory, input or index.
+    assert job.count("upload-artifact") == 2
+    assert """        if: steps.ny17_receipt.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ny17-history-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ny17-receipt.json
+          retention-days: 7
+          if-no-files-found: error
+""" in job
     assert """        if: steps.seasonality.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:

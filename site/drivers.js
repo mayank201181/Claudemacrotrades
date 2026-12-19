@@ -12,6 +12,13 @@
   const LAG_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/drivers-data/laggards.json';
   const GROUPS = [['all', 'All'], ['usd', 'Dollar'], ['g10', 'G10'], ['asia', 'Asia'], ['other', 'Gold & equities']];
   let gen = 0, cache = null, openKey = null, lagCache = null, stopLagClock, stopReportClock;
+  const RATES_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-data/indicators.json';
+  function showRates(el) {
+    const box = el.querySelector('[data-dv-rates]');
+    if (!box || !window.MacroDeskRealRates) return;
+    const html = window.MacroDeskRealRates.drivers(cache?.rates);
+    if (box.innerHTML !== html) box.innerHTML = html;
+  }
   const LAG_TTL = 30 * 3600000, DAY = 86400000;
 
   const ok = (x) => typeof x === 'number' && Number.isFinite(x);
@@ -31,6 +38,7 @@
       .dv-pos { color: var(--pos); } .dv-neg { color: var(--neg); }
       .dv-hi { color: var(--warn); font-weight: 600; } .dv-lo { color: var(--muted); font-style: italic; }
       .dv-box { border-left: 3px solid var(--accent); }
+      [data-dv-rates] time { white-space:nowrap; }
       .dv-tag { font-weight: 600; font-size: 15px; margin: 2px 0 8px; }
       .dv-lines { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
       .dv-lines li { margin: 3px 0; }
@@ -80,13 +88,27 @@
     const D = d.dollar || {}, R = D.regime || {}, L = [];
     const dxy = (d.targets || []).find((x) => x.key === 'DXY');
     if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span> ${ageBadge(dxy.last_date, dxy.key)}`);
+    if (window.MacroDeskRealRates) L.push('<span data-dv-rates></span>');
     for (const r of D.rates || []) {
       L.push(`<b>2y USD−${esc(r.ccy)}</b> ${f(r.diff_bp, 0)}bp <span class="muted small">(US ${f(r.us_2y)}%, ${esc(r.ccy)} ${f(r.other_2y)}% ${esc(r.source || '')})</span> ${through(r.as_of, esc, 'DIFF_' + r.ccy)}
         <span class="small">Separate releases · US through ${esc(r.us_last)} ${ageBadge(r.us_last, 'US2Y')} · ${esc(r.ccy)} through ${esc(r.other_last)} ${ageBadge(r.other_last, r.ccy === 'EUR' ? 'XECB' : 'JPY')}</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp ${through(r.fit_to, esc, 'DIFF_' + r.ccy, 'FX')} · ${ord(r.pct_1y)} of 1y <span title="Spread percentile in its trailing year">${spark(r.spread_pct_spark, 70, 18)}</span>`
         + `<br><span class="small">USD vs ${esc(r.ccy)} 1m ${mv(r.usd_1m, '%')}, of which the rate model explains ${mv(r.rate_model_1m, '%')} <span class="muted">(daily fit over 120 sessions, corr ${f(r.corr120)})</span>${ok(r.usd_1m) && ok(r.rate_model_1m) && Math.abs(r.usd_1m) >= 0.3 ? (Math.sign(r.usd_1m) === Math.sign(r.rate_model_1m) && Math.abs(r.rate_model_1m) >= Math.abs(r.usd_1m) / 2 ? ' · <b>rates explain most of it</b>' : ' · <b>most of the move is not rates</b>') : ''}</span>`);
     }
     const rk = D.risk || {};
-    if (ok(rk.hedge60) || ok(rk.hedge20)) L.push(`<b>Haven test</b>: DXY per −1% S&P on S&P down days ${s(rk.hedge20)}% (20d), ${s(rk.hedge60)}% (60d) <span class="muted small">· ${through(rk.to, esc, 'SPX', 'DXY')} · 60d is the ${ord(rk.hedge60_pct5y)} of 5y, 5y median ${s(rk.hedge60_med5y)}% · + = dollar acts as a haven</span>`);
+    if ('hinge60' in rk && !window.MacroDeskLag?.published?.(d.built_at, rk.to)) {
+      L.push('<b>Haven test</b> · comparison withheld pending valid publication and observation dates');
+    } else if (rk.to && (ok(rk.hedge60) || ok(rk.hedge20) || 'hinge60' in rk)) {
+      const slope = n => ok(rk['hinge' + n])
+        ? `${mv(rk['hinge' + n], '%', 3)} (${n}d · ${ord(rk['hinge' + n + '_pct5y'])} of 5y)`
+        : `${n}d unavailable`;
+      const hinge = 'hinge60' in rk
+        ? `<br><b>Full-sample down slope</b> ${slope(20)}, ${slope(60)}
+           <span class="muted small">· assumes up and down fits meet at zero · requires six moves each way · descriptive only</span>`
+        : '';
+      L.push(`<b>Haven test</b> · DXY per −1% S&amp;P move · + means a stronger dollar ${through(rk.to, esc, 'SPX', 'DXY')}
+        <br><b>Down days only (R37)</b> ${mv(rk.hedge20, '%', 3)} (20d), ${mv(rk.hedge60, '%', 3)} (60d)
+        <span class="muted small">· 60d ${ord(rk.hedge60_pct5y)} of 5y, median ${mv(rk.hedge60_med5y, '%', 3)}</span>${hinge}`);
+    }
     const sa = D.sell_america;
     if (sa) L.push(`<b>Sell-America days</b> (S&P down more than 0.5%, UST 10y yield up, DXY down) in the last 20 sessions: ${sa.count20}${sa.dates?.length ? ` <span class="muted small">(${esc(sa.dates.join(', '))})</span>` : ''} <span class="muted small">${through(sa.to, esc, 'SPX', 'UST10', 'DXY')} · 5y average ${f(sa.avg5y, 1)}, ${ord(sa.pct5y)}</span>`);
     const cf = D.cftc || {};
@@ -99,13 +121,15 @@
       <div class="row"><b>What's driving the dollar</b> <span class="muted small">DXY to ${esc(dxy?.last_date || '—')} · built ${esc(sgt(d.built_at))}</span></div>
       <div class="dv-tag">${esc(R.tag || '—')}</div>
       <ul class="dv-lines">${L.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <p class="note" style="margin:8px 0 0">The tag uses R37 thresholds. Rates-led means the 2y spread moved with USD over 1m (USD move ≥0.3%). The haven tests use ±0.10% per −1% S&amp;P over 60 and 20 sessions respectively. Sell-America requires 3 of 20 days. CFTC extremes use the bottom and top deciles. Here both official rate legs must share a date. Market pack I can carry or extend a leg with a live change.</p>
+      <p class="note" style="margin:8px 0 0">The tag uses R37 thresholds. Rates-led means the 2y spread moved with USD over 1m (USD move ≥0.3%). The tag uses the down-day regressions (+0.10% over 60 sessions or −0.10% over 20 per −1% S&amp;P). Sell-America requires 3 of 20 days. CFTC extremes use the bottom and top deciles. Here both official rate legs must share a date. Market pack I can carry or extend a leg with a live change.</p>
     </div>`;
   }
 
+  const historyWindow = k => k === 'USDCNH' ? '≤2y' : '5y';
+
   function cell(r, esc, target) {
     if (!r) return '<span class="muted">—</span>';
-    return `<span class="dv-cell"><b>${esc(r.name)}</b> ${through(r.last_common, esc, target, r.key)} <span class="${tone(r.corr60)}">${s(r.corr60)}</span></span><span class="dv-cell">${usual(r.strength_pct5y)} <span class="muted">5y med ${s(r.corr60_med5y)}</span></span>`;
+    return `<span class="dv-cell"><b>${esc(r.name)}</b> ${through(r.last_common, esc, target, r.key)} <span class="${tone(r.corr60)}">${s(r.corr60)}</span></span><span class="dv-cell">${usual(r.strength_pct5y)} <span class="muted">${historyWindow(target)} med ${s(r.corr60_med5y)}</span></span>`;
   }
 
   const dayLabel = (d, esc) => `<time>${esc(d)}</time>`;
@@ -184,14 +208,14 @@
       const parts = m.parts.concat([{ name: 'Not explained (residual)', contrib: m.resid_1m, unit: '' }]);
       const big = Math.max(0.01, Math.abs(m.act_1m || 0), ...parts.map((p) => Math.abs(p.contrib || 0)));
       const bar = (x) => (ok(x) ? `<span class="dv-bar" style="width:${Math.max(2, Math.round((Math.abs(x) / big) * 110))}px;background:var(${x >= 0 ? '--pos' : '--neg'})"></span>` : '');
-      model = `<div class="dv-sec"><b class="small">What explained the last ${m.sessions} sessions</b> <span class="muted small">(60-session regression on ${esc(m.parts.map((p) => p.name).join(', '))}, ${through(m.to, esc, t.key, ...m.drivers)} · R² ${f(m.r2_60)}, ${ord(m.r2_pct5y)} of 5y, 5y median ${f(m.r2_med5y)}) ${spark(m.r2_spark, 70, 18)}</span>
+      model = `<div class="dv-sec"><b class="small">What explained the last ${m.sessions} sessions</b> <span class="muted small">(60-session regression on ${esc(m.parts.map((p) => p.name).join(', '))}, ${through(m.to, esc, t.key, ...m.drivers)} · R² ${f(m.r2_60)}, ${ord(m.r2_pct5y)} of ${historyWindow(t.key)}, median ${f(m.r2_med5y)}) ${spark(m.r2_spark, 70, 18)}</span>
         <div class="tablewrap"><table class="grid" style="margin-top:4px"><thead><tr><th>Piece</th><th class="num">Driver move</th><th class="num">Beta</th><th class="num">Contribution</th><th></th></tr></thead><tbody>
         <tr><td><b>Actual ${esc(t.name)} move</b></td><td></td><td></td><td class="num"><b>${mv(m.act_1m, t.unit)}</b></td><td>${bar(m.act_1m)}</td></tr>
         ${parts.map((p) => `<tr><td>${esc(p.name)}</td><td class="num">${p.unit !== '' ? mv(p.driver_move, p.unit) : ''}</td><td class="num">${p.unit !== '' && ok(p.beta) ? s(p.beta, 3) : ''}</td><td class="num">${mv(p.contrib, t.unit)}</td><td>${bar(p.contrib)}</td></tr>`).join('')}
         </tbody></table></div></div>`;
     }
     return `<tr class="dv-detail"><td colspan="6">
-      <div class="tablewrap"><table class="grid"><thead><tr><th>Driver</th><th class="num" title="correlation of daily changes, last 20 sessions">Corr 20d</th><th class="num" title="last 60 sessions">Corr 60d</th><th class="num" title="the 60d correlation a month ago">1m ago</th><th class="num" title="median 60d correlation over five years">5y median</th><th class="num" title="where today's strength (corr²) sits in its five-year history">Strength vs 5y</th><th class="num" title="60d beta: % (or bp) move of the market per unit move of the driver">Beta 60d</th><th class="num">Driver 1m</th><th title="60d correlation, weekly, last year">1y path</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="tablewrap"><table class="grid"><thead><tr><th>Driver</th><th class="num" title="correlation of daily changes, last 20 sessions">Corr 20d</th><th class="num" title="last 60 sessions">Corr 60d</th><th class="num" title="the 60d correlation a month ago">1m ago</th><th class="num" title="median 60d correlation over available history">${historyWindow(t.key)} median</th><th class="num" title="where today's strength (corr²) sits in available history">Strength vs ${historyWindow(t.key)}</th><th class="num" title="60d beta: % (or bp) move of the market per unit move of the driver">Beta 60d</th><th class="num">Driver 1m</th><th title="60d correlation, weekly, last year">1y path</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${model}${tokyoView(t, esc, report.built_at)}${freezeView(t, esc, report.built_at)}</td></tr>`;
   }
 
@@ -324,7 +348,7 @@
     const box = el.querySelector('.dv-box');
     const cf = dollar?.cftc || {}, tag = dollar?.regime?.tag || '—';
     const bits = tag.split('; '), isCot = bit => bit.startsWith('CFTC ');
-    if (!box?.isConnected || (!el.querySelector('[data-dv-age]') && !cf.lev && !cf.am && !bits.some(isCot))) return;
+    if (!box?.isConnected || (!el.querySelector('[data-dv-age], [data-dv-rates]') && !cf.lev && !cf.am && !bits.some(isCot))) return;
     let timer;
     function stop() {
       window.clearTimeout(timer);
@@ -335,6 +359,7 @@
     function check() {
       if (!box.isConnected || !active()) return stop();
       const now = Date.now();
+      showRates(el);
       for (const node of el.querySelectorAll('[data-dv-age]')) {
         const keys = node.dataset.dvAge.split(' ').map(decodeURIComponent);
         const badge = window.MacroDeskLagLabel?.(...keys) || '';
@@ -374,24 +399,25 @@
         <td class="num">${mv(t.moves['1m'], t.unit)}<div class="muted small">1w ${mv(t.moves['1w'], t.unit)}</div></td>
         <td>${cell(t.drivers[0], esc, t.key)}</td><td>${cell(t.drivers[1], esc, t.key)}</td>
         <td class="hide-sm">${cell(t.drivers[2], esc, t.key)}</td>
-        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">5y med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc, d) : ''}`;
+        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">${historyWindow(t.key)} med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc, d) : ''}`;
     }).join('');
     const fails = (d.failures || []).length ? `<p class="note" style="color:var(--warn)">Not loaded this run: ${esc(d.failures.join('; '))}. Rows that need it are left out.</p>` : '';
     el.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2><button id="dvRefresh" class="ghost small">Refresh</button></div>
       ${dollarBox(d, null, esc)}
+      <div data-rmb></div>
       <section id="dvFlows" aria-label="Foreign flows into US equity funds"></section>
       <section id="dvLaggards" aria-label="Laggards"></section>
       <h2 class="sec dv-sec">What's moving each market</h2>
-      <p class="note" style="margin:0 0 6px">Ranked by absolute correlation over 60 common changes. The sign follows the quoted pair. Strength compares squared correlation with its five-year history (80th percentile or above, 20th or below). Tap a row for the regression and contributions. Separate driver moves use each market’s own dates. Fits use common dates, so 21 changes can span different periods.</p>
+      <p class="note" style="margin:0 0 6px">Ranked by absolute correlation over 60 common changes. The sign follows the quoted pair. Strength compares squared correlation with up to five years of history (two for USDCNH, 80th percentile or above, 20th or below). Tap a row for the regression and contributions. Separate driver moves use each market’s own dates. Fits use common dates, so 21 changes can span different periods.</p>
       ${chips}
       <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th class="num">1m move</th><th>Driver 1 (corr 60d)</th><th>Driver 2</th><th class="hide-sm">Driver 3</th><th class="num" title="R² of the 60-session regression">Model R²</th></tr></thead>
       <tbody>${rows || '<tr><td colspan="6" class="muted">No rows.</td></tr>'}</tbody></table></div>
       ${fails}
       <details style="margin-top:10px"><summary class="small">How this is built</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">
         <li>The market correlations, betas and regressions of daily changes are descriptive. The flows study has its own tests. Nothing here moves a card.</li>
-        <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the same statistic over the last ${d.windows?.history_years ?? 5} years.</li>
+        <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the available history up to ${d.windows?.history_years ?? 5} years (two for USDCNH).</li>
         <li>From 1 June 2026 FX uses completed Yahoo hourly bars ending at 17:00 New York. Earlier history uses the next calendar day’s open as a proxy when available (no Monday open for Friday). Other daily inputs use completed venue sessions. Same-date fits can pair a Tokyo close with a later US move. They measure association across those different cuts.</li>
-        <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNY is Yahoo's onshore series (no daily CNH history there).</li>
+        <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNH uses only offshore Yahoo hourly closes. USDCNY uses the onshore CNY=X series. The paired panel uses exact calendar weeks and excludes all proxy bars.</li>
         <li>Each market is excluded from its own basket. G10 rates use G10 peers, Asia and EM rates use G10 and Asia, and FX uses the other available USD pairs. Divide each move by its own trailing two-year standard deviation before averaging. Fit β on non-overlapping weeks, bounded at 0 and 3. Multiply β by the basket mean and the market’s own horizon volatility to get the expected move. Divide the residual by its trailing standard deviation for z.</li>
         <li>Laggards use 5, 21 and 63 weekdays. Earlier marks can carry for one weekday in FX and two in rates. A carried latest mark cannot flag. Thin DTCC days pool up to three report days. The market table counts observed closes, so gaps can change the period. The weak historical catch-up results in docs/laggard_scan.md used the earlier unscaled basket.</li>
         <li>CFTC: net USD of leveraged funds and asset managers against seven G10 futures, USD bn at weekly spot.</li>
@@ -399,9 +425,12 @@
       </ul></details>`;
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
+    // The user can leave and reopen the cached view before rates arrive.
+    if (cache?.d === d) cache.refreshRates = () => { if (deps.active()) showRates(el); };
     mountReportClock(el, d.dollar, deps.active);
     mountLaggards(el.querySelector('#dvLaggards'), lagCache, deps);
     window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
+    window.MacroDeskRMB?.mount(el.querySelector('[data-rmb]'), {drivers:d, expanded:grp === 'asia'});
     el.querySelector('#dvRefresh').onclick = () => { cache = null; window.MacroDeskFlows?.reset(); render(el, deps); };
   }
 
@@ -414,6 +443,9 @@
     if (cache && Date.now() - cache.at < 15 * 60 * 1000) return draw(el, cache.d, deps);
     el.innerHTML = '<div class="muted">Loading…</div>';
     const bust = '?t=' + Math.floor(Date.now() / 300000);
+    // Keep the dollar report independent of the Technicals response time.
+    const ratesP = window.MacroDeskRealRates && fetch(RATES_URL + bust, {credentials:'omit', cache:'no-cache'})
+      .then(r => r.ok ? r.json() : null).catch(() => null);
     const lagP = fetch(LAG_URL + bust, { credentials: 'omit', cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null)).catch(() => null);
     fetch(URL + '?t=' + Math.floor(Date.now() / 300000), { credentials: 'omit', cache: 'no-cache' })
@@ -422,6 +454,11 @@
         if (!live()) return;
         lagCache = l;
         cache = { d, at: Date.now() };
+        const entry = cache;
+        ratesP?.then(rates => {
+          entry.rates = rates;
+          if (entry === cache) entry.refreshRates?.();
+        });
         draw(el, d, deps);
       }))
       .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the live drivers: ${esc(e.message || e)}</div>`; });

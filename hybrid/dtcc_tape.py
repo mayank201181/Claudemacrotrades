@@ -309,6 +309,16 @@ def _invert(f, k, days, target, side):
     return iv, _black(f, k, rt, iv, sign)[1]
 
 
+def wing_25(delta):
+    """Observed wing band, signed unadjusted Black forward delta on the pair's base.
+
+    The Hybrid parser returns *all* solved deltas before its weekly ATM filter.
+    Vol uses the same units but only forward references available at execution.
+    Rounding here stabilises the band edges against inversion tolerance.
+    """
+    return .20 <= round(abs(delta), 6) <= .30
+
+
 def _package_value(raw, notation, spread=False):
     value = raw.strip().upper().replace(",", "")
     if value in MISSING or value in {"NONE", "NOT APPLICABLE"}:

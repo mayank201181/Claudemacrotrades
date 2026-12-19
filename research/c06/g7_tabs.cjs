@@ -29,7 +29,7 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 const dependencies = {esc: String, active: () => true, store: () => null};
 const sample = (date, net) => {
   const g = Object.fromEntries(['lev','am','dealer','nc','cm'].map(k => [k,{net,p3y:95,fz:3}]));
-  const r = {key:'UNIT', name:'Synthetic', code:'T', asset:'FX', report:'tff', d:date, oi:500, g};
+  const r = {key:'UNIT', name:'Synthetic', code:'T', asset:'FX', report:'tff', d:date, oi:500, g, flow_leg:'Mon vs Tue (transition only)'};
   return {meta:{generated:date+'T21:00Z',report_date:date,source:'synthetic'},rows:[r]};
 };
 const series = (date,net) => ({UNIT:{d:['2026-12-01',date],oi:[400,500],

@@ -76,19 +76,31 @@ No trade or theme data lives in this repository (it is public); it all sits in S
 
 ### Attention Scanner
 
-[The shared score](research/c11/README.md) ranks each observation against its own prior history. The five
-strips read optional `attention.json` files from `cftc-data`, `trend-data`, `technicals-data`,
-`technicals-h4-data`, `countries-data` and `analogs-data`. The two Technicals clocks feed one list.
-Hybrid keeps its default 1Y shortlist. Expired rows remain visible on the tabs with their age.
+[The shared score](research/c11/README.md) ranks each observation against its own prior history.
+Technicals, CFTC, Countries, Analogs and Vol have a separate Attention pane. The choice persists
+per tab. A matching `?view=vol&sub=attention` opens it after the normal access checks. The tabs
+read optional `attention.json` files on their respective data branches. Technicals combines daily
+and weekly with `technicals-h4-data`. Trend retains its own strip and Hybrid its 1Y shortlist.
+Expired rows remain visible with their age.
+
+Vol ranks completed IV readings (Vega) and 1W/1M ATM straddle cost divided by the same trailing
+range (Gamma). The scanner takes unrounded samples from the existing snapshot engine. Missing
+sessions retain their place in the 5- and 21-session changes. Each history has an independent
+top 50. The full-history rows enter the desk competition. Vol has no directional spot mapping,
+so the forward-return coverage check and catalyst prompts exclude it. See the
+[public replay script](research/c16/spot.py) for a check using named Cboe indices via Yahoo Finance.
 
 The 06:07 Singapore marker also dispatches `attention.yml` on main. It collects the public extremes
 and moves comparisons in temporary storage while the morning jobs run. It waits for the Hybrid,
-Technicals and Trend dispatches until 06:35 at the latest, leaving time for publication before 06:40.
+Technicals and Trend dispatches and for Vol after Hybrid succeeds, until 06:35 at the latest.
 A direct dispatch with a blank start time refreshes immediately from available tab editions.
 
 The workflow writes `desk_attention.json` and `desk_attention.txt` on `attention-data`.
 Only current observations qualify. The strongest score per instrument wins, with other tabs named
-on the same row. The best 2 rows of each dashboard tab (CFTC, Trend, Technicals, Countries, Analogs, Hybrid) always take seats in the top 20 (floor=true where the score alone would not have made it); the rest go by score. Each tab gets at most 8 of the top 20 and 20 of the 50 kept. Missing or expired sources are listed in the heading.
+on the same row. The best 2 eligible rows of each dashboard tab (CFTC, Trend, Technicals, Countries,
+Analogs, Hybrid and Vol) take seats in the top 20. A row carries `floor=true` if needed to qualify.
+The remaining seats go by score. Each tab gets at most 8 of the top 20 and 20 of the 50 kept.
+The heading lists missing or expired sources.
 If all sources fail, the previous edition retains its original date. Desk pack B and bundle section 2g
 read the same text and withhold it when over 20 hours old (so a failed morning publish never passes yesterday's rows on). Sync the project-folder copies of
 `scripts/deskpack/deskpack.py` and `scripts/bundle/bundle.py` together after review and merge.

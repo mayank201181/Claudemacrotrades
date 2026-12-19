@@ -65,7 +65,7 @@ extern "C" int screen(int n, int tenor, int x_rate, int y_rate, int seed, int dr
     while (n && threshold[n-1] > 100) --n;
     // Calibrator::fit uses sorted signed moves and the native target. The
     // calibration denominator includes all covered windows, unlike the
-    // chart and block samples, which exclude either leg's zero endpoints.
+    // chart and block samples, which exclude zero price endpoints (zero yields are valid).
     Calibrator fit(y, entry, 0, 0, y_rate);
     const double cut = x_rate ? .25 : 5., floor = y_rate ? .01/100 : .01;
     int up=0, down=0, keep=0;

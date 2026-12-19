@@ -1,4 +1,4 @@
-/* Render only inside an already open tab. Never read share parameters or follow feed URLs. */
+/* Render only inside an already open tab. Never use share keys or follow feed URLs. */
 (() => {
   'use strict';
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/';
@@ -19,7 +19,7 @@
     if (tag === 'button') el.type = 'button';
     return el;
   };
-  const names = {cftc:'Market', trend:'Market', technicals:'Market', countries:'Indicator', analogs:'Market'};
+  const names = {cftc:'Market', trend:'Market', technicals:'Market', countries:'Indicator', analogs:'Market', vol:'Asset · tenor · kind'};
 
   // The desk and tab strips share one horizon and one disclosure. Keep
   // navigation and disclosure as distinct buttons even on a narrow screen.
@@ -51,6 +51,59 @@
           measures.every(k => Number.isFinite(h[k]) && Number.isFinite(h[k+'_raw']) &&
             Math.abs(h[k]) < 1e6 && Math.abs(h[k+'_raw']) < 1e9)));
     });
+  function regimePanel(box,o) {
+    const h = o['h'+selected], split = o.regimes;
+    box.replaceChildren();
+    if (!h.n) return;
+    box.append(node('div','af-note','Regime split unavailable for this edition.'));
+    if (!split) return;
+    const ny = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',
+      year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'})
+      .formatToParts(new Date(Date.now())).map(p=>[p.type,p.value]));
+    const close = new Date(ny.year+'-'+ny.month+'-'+ny.day+'T00:00:00Z');
+    if (+ny.hour < 17) close.setUTCDate(close.getUTCDate()-1);
+    while ([0,6].includes(close.getUTCDay())) close.setUTCDate(close.getUTCDate()-1);
+    const states = ['VIX','US10Y'], levels = ['Calm','Mid','Stress'];
+    const paths = split.paths?.[horizons.indexOf(selected)];
+    const obs = split.observed;
+    if (!Array.isArray(paths) || paths.length !== 12 || !obs || !day(o.as_of) ||
+        Date.parse(o.as_of) > +close || !Object.keys(obs).length ||
+        Object.keys(obs).some(s=>!states.includes(s) || !day(obs[s]) || obs[s]>o.as_of)) return;
+    const grid = node('div','af-regimes');
+    grid.append(node('strong','',selected+'d median'), ...levels.map(k=>node('b','',k)));
+    const sources=[];
+    for (const [i,s] of states.entries()) {
+      const name = i ? 'US 10y RV' : s, label = node('b','',name);
+      grid.append(label);
+      let used=0;
+      for (let j=i*6;j<i*6+6;j+=2) {
+        const n=paths[j], med=paths[j+1];
+        if (!count(n) || (n ? !Number.isFinite(med) || Math.abs(med)>=1e6 : med!==null)) return;
+        used+=n;
+        const cell=node('span',n<20?'af-thin':'',n?signed(med,2)+'σ':'—');
+        cell.append(node('small','','n '+n));
+        grid.append(cell);
+      }
+      if (used>h.n || (used && !obs[s])) return;
+      label.append(node('small','',h.n-used+' unknown'));
+      // Remove unfinished sessions from both venue-specific counts. A
+      // SIFMA closure can still be a regular VIX trading day.
+      let age = '';
+      if (obs[s] && window.MacroDeskLag?.calendar) {
+        const countSince = day => window.MacroDeskLag(day,s);
+        const lag = countSince(obs[s])-countSince(close.toISOString().slice(0,10));
+        if (lag>0) age = ' (stale by '+lag+' session'+(lag===1?'':'s')+')';
+      } else if (obs[s]) {
+        const days = (+close-Date.parse(obs[s]))/86400000;
+        if (days>0) age = ' ('+days+'d before NY cutoff)';
+      }
+      sources.push(name+' '+(obs[s] || 'unavailable')+age);
+    }
+    box.replaceChildren(grid, node('div','af-note','Each case uses the preceding US close and its own prior 3y terciles. '+
+      'Rates use 21 daily changes in the 10y Treasury yield. Separate samples, grey below 20. '+
+      'Source histories through '+sources.join(' · ')+'.'));
+  }
+
   function details(panel, r, outcomes) {
     const top = node('div','af-meta');
     let pick;
@@ -74,7 +127,8 @@
       return el;
     };
     const note = node('div','af-note');
-    panel.append(top, content, note);
+    const split = node('div','af-split');
+    panel.append(top, content, note, split);
     function show(o) {
       label.textContent = ['Score ' + o.band, 'through ' + o.as_of].join(' · ');
       const labels = node('div','af-labels');
@@ -115,8 +169,11 @@
       note.textContent = 'Pooled by row type and band.' + quote + ' ' + side +
         ' Median excursions use daily closes. σ = 60d SD × √h. Grey below 20.' + joint;
     }
-    if (pick) pick.onchange = () => show(outcomes[pick.selectedIndex]);
+    const chosen = () => outcomes[pick?.selectedIndex || 0];
+    const update = () => regimePanel(split,chosen());
+    if (pick) pick.onchange = () => { show(chosen()); update(); };
     show(outcomes[0]);
+    return update;
   }
 
   function forward() {
@@ -146,6 +203,7 @@
       panel.id = 'af-panel-' + (++panelId);
       b.setAttribute('aria-controls',panel.id);
       b.setAttribute('aria-expanded','false');
+      let refreshSplit;
       function update() {
         const h = f['h'+selected];
         const summary = h.n ? signed(h.median) + 'σ med · ' + h.up + '↑ ' + h.down + '↓' : 'No matches';
@@ -159,11 +217,12 @@
         b.title = initial.join(' · ');
         b.textContent = summary;
         b.setAttribute('aria-label',r.label + ' · After similar ' + selected+'d · ' + summary + ' · n ' + h.n);
+        refreshSplit?.();
         panel.querySelectorAll('.af-period').forEach(el => el.classList.toggle('af-chosen',+el.dataset.days === selected));
       }
       b.onclick = event => {
         event.stopPropagation();
-        if (!panel.childNodes.length) details(panel, r, outcomes);
+        if (!panel.childNodes.length) refreshSplit = details(panel, r, outcomes);
         panel.hidden = !panel.hidden;
         const detail = panel.closest('tr.af-detail');
         if (detail) detail.hidden = panel.hidden;
@@ -232,13 +291,15 @@
       const rows = [];
       for (const r of doc.rows) {
         if (valid(r,tab,doc,source) && source.match(r,doc))
-          rows.push({r, note:warning(r,source,doc), edition:doc.as_of});
+          rows.push({r, note:warning(r,source,doc), edition:doc.as_of, detail:source.detail?.(r)});
       }
       if (doc.count && !rows.length) continue;
-      list.push(...rows);
+      const shown = source.filter ? rows.filter(({r}) => source.filter(r)) : rows;
+      list.push(...shown);
       const count = source.name ? source.name + ' ' + doc.count : doc.count + ' flagged';
       if (!notes.includes(doc.as_of)) notes.push(doc.as_of);
       notes.push(count);
+      if (source.filter) notes.push(shown.length ? shown.length + ' of ' + doc.rows.length + ' match' : 'No matching alerts');
       if (tab === 'trend' && doc.class_counts) {
         const classes = Object.entries(doc.class_counts).filter(([,v])=>Number.isInteger(v) && v>0);
         notes.push(...classes.map(([k,v])=>k.toUpperCase() + ' ' + v));
@@ -265,19 +326,21 @@
     head.append(title, info);
     box.append(head);
     if (!rows.length) return;
-    const after = forward();
-    head.append(after.controls);
+    const after = tab === 'vol' ? null : forward();
+    if (after) head.append(after.controls);
     const labels = node('div','at-grid at-keys');
     labels.setAttribute('aria-hidden','true');
     ['Signal',names[tab],'Score','Pctl','Why it stands out','Observed'].forEach((label,i) =>
       labels.append(node('span',['at-chip','at-label','at-score','at-pctl','at-why','at-date'][i],label)));
-    const columns = node('div','at-item at-columns');
-    columns.append(labels, node('span','af-heading','After similar'));
+    const columns = node('div',after ? 'at-item at-columns' : 'at-columns');
+    columns.append(labels);
+    if (after) columns.append(node('span','af-heading','After similar'));
     box.append(columns);
-    for (const {r,note,edition} of rows) {
+    for (const {r,note,edition,detail} of rows) {
       const button = node('button','at-grid at-row' + (note ? ' at-stale' : ''));
       const chip = node('span','at-chip hy-pill',r.signal);
-      const score = r.score.toFixed(1), pctl = r.pctl == null ? '—' : r.pctl.toFixed(1);
+      const score = r.score.toFixed(1), pctl = r.pctl == null ? '—' : tab === 'vol'
+        ? r.pctl.toLocaleString('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1}) : r.pctl.toFixed(1);
       const time = r.x.bar_end_utc ? r.x.bar_end_utc.slice(11,16) + ' UTC' : '';
       const observed = time ? r.obs_date + ' ' + time : r.obs_date;
       const reason = time && r.reason.startsWith(time + ' · ') ? r.reason.slice(time.length+3) : r.reason;
@@ -286,14 +349,19 @@
       if (note) date.append(node('span','',note));
       chip.dataset.signal = r.signal;
       button.setAttribute('aria-label', [r.label,r.signal,'Score ' + score + ' of 100','Percentile ' + pctl,
-        reason,observed,note].filter(Boolean).join(' · '));
+        reason,detail,observed,note].filter(Boolean).join(' · '));
+      const why = node('span','at-why',reason);
+      if (detail) why.append(node('small','at-detail',detail));
       button.append(chip, node('strong','at-label',r.label), node('strong','at-score',score),
-        node('span','at-pctl',pctl), node('span','at-why',reason), date);
+        node('span','at-pctl',pctl), why, date);
       button.onclick = () => jump(r);
-      const item = node('div','at-item');
-      const panel = node('div','af-panel');
-      panel.hidden = true;
-      item.append(button, after.cell(r, panel, Boolean(note), edition), panel);
+      const item = node('div',after ? 'at-item' : '');
+      item.append(button);
+      if (after) {
+        const panel = node('div','af-panel');
+        panel.hidden = true;
+        item.append(after.cell(r, panel, Boolean(note), edition), panel);
+      }
       box.append(item);
     }
     if (rows.length <= SHOWN) return;
@@ -308,31 +376,88 @@
     set();
   }
 
+  // Only select a pane inside a tab the app has already opened. A link wins
+  // on first render, then user choices survive redraws even without storage.
+  const choices = new Map();
+  function openAttention(tab) {
+    choices.set(tab,'attention');
+  }
+  function subtabs(host, {tab, mainLabel, slot = node('div',''), mount}) {
+    const key = 'macrodesk.attention.pane.' + tab;
+    const main = node('div','at-main'), attention = node('div','at-attention');
+    const bar = node('div','hy-seg at-tabs');
+    bar.setAttribute('role','group');
+    bar.setAttribute('aria-label',mainLabel + ' views');
+    // Retain the original nodes and listeners. An existing slot can still
+    // hide both the selector and scanner (for example a historical edition).
+    slot.remove();
+    main.append(...host.childNodes);
+    slot.replaceChildren(bar,attention);
+    host.append(slot,main);
+    const showMain = () => show('main',true);
+    function show(name, persist) {
+      choices.set(tab,name);
+      if (persist) {
+        try { localStorage.setItem(key,name); } catch {}
+      }
+      main.hidden = name !== 'main';
+      attention.hidden = !main.hidden;
+      for (const b of bar.children) b.setAttribute('aria-pressed',String(name === b.dataset.sub));
+      if (main.hidden) mount?.(attention,showMain);
+    }
+    for (const [name,label,pane] of [['main',mainLabel,main],['attention','Attention',attention]]) {
+      const b = node('button','',label);
+      pane.id = 'at-pane-' + (++panelId);
+      b.setAttribute('aria-controls',pane.id);
+      b.dataset.sub = name;
+      b.onclick = () => show(name,true);
+      bar.append(b);
+    }
+    if (!choices.has(tab)) {
+      const query = new URLSearchParams(location.search);
+      let saved;
+      try { saved = localStorage.getItem(key); } catch {}
+      if (saved === 'attention' || query.get('view') === tab && query.get('sub') === 'attention') openAttention(tab);
+    }
+    show(choices.get(tab) || 'main',false);
+    return {main,attention,showMain,slot};
+  }
+
   // The caller owns the tab's lifetime. Preserve expansion, outstanding reads
   // and the rendered DOM through filtering and re-draws within that tab.
-  function create(tab, active) {
+  function create(tab, active, mainLabel) {
     const box = node('section','at-strip');
     box.setAttribute('aria-label','Attention Scanner');
     box.hidden = true;
     const expanded = {on:false}, pending = new Map();
-    let generation = 0, stop;
+    let generation = 0, stop, panes;
     return (slot, sources, jump) => {
       if (!slot?.isConnected || !active()) return;
       stop?.();
+      if (mainLabel && panes?.slot !== slot) panes = subtabs(slot.parentElement,{tab,mainLabel,slot});
       const ticket = ++generation;
       const live = () => ticket === generation && active() && box.isConnected;
       const feeds = [];
       let previous, timer;
-      slot.replaceChildren(box);
+      const status = node('p','muted','Loading attention readings…');
+      status.setAttribute('role','status');
+      if (panes || tab === 'vol') (panes?.attention || slot).replaceChildren(status,box);
+      else slot.replaceChildren(box);
+      status.hidden = !box.hidden;
       function paint() {
         if (!live()) return;
         try {
           const result = rank(tab,feeds);
           const key = JSON.stringify(result);
           if (key === previous) return;
-          draw(box,tab,result,r => { if (live()) jump(r); },expanded);
+          draw(box,tab,result,r => {
+            if (!live()) return;
+            panes?.showMain();
+            jump(r);
+          },expanded);
           previous = key;
         } catch { box.hidden = true; }
+        status.hidden = !box.hidden;
       }
       function tick() {
         if (!live()) return cleanup();
@@ -361,6 +486,11 @@
         document.addEventListener('visibilitychange',paint);
         tick();
       } else box.hidden = true;
+      if (status.isConnected) Promise.all([...pending.values()].map(r => r.request)).then(() => {
+        if (!live()) return;
+        status.textContent = 'Attention unavailable for this edition.';
+        status.hidden = !box.hidden;
+      });
     };
   }
 
@@ -379,5 +509,5 @@
     const delta = el.getBoundingClientRect().top - top - 6;
     if (top > 0 && delta < 0) window.scrollBy?.({top:delta,behavior:'instant'});
   }
-  window.MacroDeskAttention = {create,reveal,forward};
+  window.MacroDeskAttention = {create,reveal,forward,subtabs,openAttention};
 })();

@@ -73,7 +73,7 @@ def test_scanner_position_release_clock_chart_and_sign():
     first, = replay._cot(data, jpy, "2026-12-16")
     assert first[1:] == ("2026-12-16", "2026-12-16", -1)
     assert first[0]["x"]["n"] == 155
-    assert first[0]["x"]["week_from"] == dates[-1]
+    assert first[0]["x"]["week_from"] is None and first[0]["chg_1w_sd"] is None
     assert first[0]["obs_date"] == "2026-12-14"
     before, after = replay._cot(data, jpy, "2026-12-18")
     assert before == first and after[1:] == ("2026-12-18", "2026-12-18", 1)

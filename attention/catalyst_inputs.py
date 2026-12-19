@@ -191,7 +191,10 @@ def _season(meta, upcoming, weekly, day):
             for lag in range(1, 11):
                 # ISO years can differ across January. Leave week 53 blank
                 # when absent, never silently replace it with week 52.
-                pair = [history.get(str(year - lag), [None]*53)[week-1] for year, week in weeks[:h//5]]
+                pair = []
+                for year, week in weeks[:h//5]:
+                    row = history.get(str(year - lag)) or []
+                    pair.append(row[week-1] if week <= len(row) else None)
                 if all(number(x) for x in pair):
                     past.append(sum(pair))
             shifts[h] = (_strength(past), later)

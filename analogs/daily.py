@@ -11,12 +11,13 @@ import pandas as pd
 from . import capex, fx, macro, markets, packed, paths, publish, rates, summary
 
 
-def collect(cache, now, *, offline=False):
+def collect(cache, now, *, offline=False, previous=None):
     from . import credit
 
     rows = {}
     for module in (markets, rates, fx, credit):
-        current = module.collect(cache, now, offline=offline)
+        options = {"previous": previous} if module is fx else {}
+        current = module.collect(cache, now, offline=offline, **options)
         if rows.keys() & current.keys():
             raise ValueError("Duplicate asset ID")
         rows.update(current)
@@ -90,6 +91,8 @@ def prepare(rows, now):
         project = symbol in publish.CREDIT
         item = dict(symbol=symbol, name=row["name"], group=row["group"], source=row["source"],
                     expected=row["expected"], clock=venue, n=len(frame), projected=project)
+        if "native_last" in row:
+            item.update(native_last=row["native_last"], native_n=row["native_n"])
         if len(frame):
             item.update(first=frame.index[0].date().isoformat(), last=frame.index[-1].date().isoformat())
         view = paths.daily(frame, {s: rows[s]["unit"] for s in group},
@@ -126,9 +129,9 @@ def run(cache, destination, now, *, offline=False, previous=None):
     now = pd.Timestamp(now).tz_convert("UTC").floor("s")
     if now > pd.Timestamp.now(tz="UTC"):
         raise ValueError("The cutoff is in the future")
-    rows = collect(cache, now, offline=offline)
-    files = generate(rows, now, cache, offline=offline)
     prior = json.loads(Path(previous).read_text()) if previous else None
+    rows = collect(cache, now, offline=offline, previous=prior)
+    files = generate(rows, now, cache, offline=offline)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".analogs-", dir=destination.parent) as tmp:
         folder = Path(tmp)/"ready"

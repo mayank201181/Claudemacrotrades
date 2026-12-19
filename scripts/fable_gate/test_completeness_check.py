@@ -15,7 +15,7 @@ FOOTER = ("<h2>FOOTER</h2><p>Completeness: 31 of 31 steps done · not run (outag
           "Must run: 5 of 5 run · dropped (late): none · Completeness sweep: 8 searches · 3 items · "
           "Primary pages: 25/25 fetched · Accuracy gate: 300 numbers checked · "
           "Grok consolidated: Grok Bot landed 07:00 · Study leads: file 19 leads · "
-          "Opus strengths (R82): Consensus vs priced: 5 events · Market pack: 06:38 · Asia radar: H1 M29 · Papers radar: file H 2 M 3 L 9; printed 5; 60s bullets 1 · Angle sweep: 06:24 · angles 7/9 · blind spots 2 (explained 2) · leads 3 tested 3 carded 1 · Alt data: 15 alerts, 2 cited in themes, 1 cards with an Alt clause, 3 TESTED · C09 odds: Q09 (snapshot 16 Dec) · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p>")
+          "Opus strengths (R82): Consensus vs priced: 5 events · Market pack: 06:38 · Asia radar: H1 M29 · Papers radar: file H 2 M 3 L 9; printed 5; 60s bullets 1 · Angle sweep: 06:24 · angles 7/9 · blind spots 2 (explained 2) · leads 3 tested 3 carded 1 · Alt data: 15 alerts, 2 cited in themes, 1 cards with an Alt clause, 3 TESTED · C09 odds: Q09 (snapshot 16 Dec) · Multi-asset: rates 2 / none · equities 1 / none · FX 4 / P70 · R board 19 Dec · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p>")
 
 
 def page(body_extra="", footer_extra=""):
@@ -33,6 +33,11 @@ def run(html, extra=()):
 
 cases = [
     ("clean edition passes", page(), 0),
+    ("unfilled catalyst placeholder fails",
+     page(body_extra="<p>STI up in 93% of 15 years · CLEARS PLACEBO · catalyst: &lt;orchestrator&gt;</p>"), 2),
+    ("two-word placeholder fails", page(body_extra="<p>catalyst: &lt;dated event&gt;</p>"), 2),
+    ("comparisons and real tags pass",
+     page(body_extra="<p>p&lt;0.05, n &lt; 20, USDJPY &lt;160, a&lt;b&gt;c in <b>bold</b> and <span class='x'>tags</span></p>"), 0),
     ("step number before the colon passes",
      page().replace("Completeness sweep: 8 searches", "Completeness sweep 2.2: done, 8 searches"), 0),
     ("flagged data rows dropped passes", page(footer_extra=" · Gemini maker feeds: all 5 read, flagged rows dropped"), 0),
@@ -52,11 +57,25 @@ OPUS = ("<div>" + "".join(f"<h2>{x}</h2><p>text</p>" for x in [
     "ASIA RADAR", "DOLLAR DRIVERS", "ASIA RATES", "ADMIN FLAGS", "OPEN QUESTIONS · ODDS BOARD"]) +
     "<h2>FOOTER</h2><p>Completeness: 28 of 28 steps done · not run (outage): none · Must run: 5 of 5 run · "
     "dropped (late): none · Completeness sweep: 8 searches · Accuracy gate: 120 numbers checked · "
-    "Grok consolidated: Grok Bot landed 06:58 · Study leads: 19 leads · Market pack: 06:38 · Asia radar: H1 M29 · Papers radar: file H 2 M 3 L 9; printed 5; 60s bullets 1 · Angle sweep: 06:24 · angles 7/9 · blind spots 2 (explained 2) · leads 3 tested 3 carded 1 · Alt data: 15 alerts, 2 cited in themes, 1 cards with an Alt clause, 3 TESTED · C09 odds: Q09 (snapshot 16 Dec) · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p></div>")
+    "Grok consolidated: Grok Bot landed 06:58 · Study leads: 19 leads · Market pack: 06:38 · Asia radar: H1 M29 · Papers radar: file H 2 M 3 L 9; printed 5; 60s bullets 1 · Angle sweep: 06:24 · angles 7/9 · blind spots 2 (explained 2) · leads 3 tested 3 carded 1 · Alt data: 15 alerts, 2 cited in themes, 1 cards with an Alt clause, 3 TESTED · C09 odds: Q09 (snapshot 16 Dec) · Multi-asset: rates 2 / none · equities 1 / none · FX 4 / P70 · R board 19 Dec · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p></div>")
 cases += [
     ("opus clean passes", OPUS, 0, ["--book", "opus"]),
     ("opus skip fails", OPUS.replace("Study leads: 19 leads", "Study leads: 19 leads · Scanner: not read"), 2, ["--book", "opus"]),
     ("opus page fails the fable list", OPUS, 2, []),
+]
+BODY = ("<div><p>Built 07:40 SGT</p><h2>TRADES</h2><p>long USDKRW filled</p><h2>THE LAST 24H IN 60 SECONDS</h2><p>news</p>"
+        "<h2>WHAT COULD THE MARKET BE GETTING WRONG?</h2><p>x</p><p>Email: 40 KB of 95 · themes in attachment: all</p>"
+        "<p>Full edition attached · gate on full file: PASS (36 items) · dashboard: Trades, Next 48h, Attention, Themes.</p></div>")
+cases += [
+    ("R102 one-email body passes", BODY, 0, []),
+    ("footer reply instructions are not a placeholder",
+     page(footer_extra=" · Reply with the [numbers] that mattered · drop Qnn · add: &lt;question&gt; · drop Tnn"), 0),
+    ("R102 body without its 60 seconds fails", BODY.replace("THE LAST 24H IN 60 SECONDS", "NEWS"), 2, []),
+    ("R102 body with a time cut fails", BODY.replace("<p>x</p>", "<p>Asia radar left out today for time.</p>"), 2, []),
+    ("R102 body with a placeholder fails", BODY.replace("<p>x</p>", "<p>catalyst: &lt;orchestrator&gt;</p>"), 2, []),
+    ("full edition carrying the mark is still checked in full",
+     page(body_extra="<p>gate on full file: PASS</p>").replace("<h2>CREDIT & FUNDING</h2>", ""), 2),
+    ("body mark does not relax the opus list", BODY, 2, ["--book", "opus"]),
 ]
 bad = 0
 for case in cases:

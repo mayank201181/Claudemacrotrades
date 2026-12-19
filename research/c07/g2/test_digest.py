@@ -94,3 +94,16 @@ def test_public_digest_against_explicit_sign_flips(monkeypatch):
     assert f"median {median(draws):g} names ({min(draws)}–{max(draws)})" in note
     assert all(meta["asof"] in line for line in rows)
     print(note)
+
+
+def test_calendar_warning_survives_deskpack_and_bundle(monkeypatch):
+    cut = date(2027, 1, 4)
+    row = dict(id="AAA", status="ok", stale=0, last=str(cut), unit="bp", scale=10, year_rolls={"0":0})
+    data = json.dumps({"AAA": [[[40]*5]]})
+    meta = dict(asof=str(cut), entries=[str(cut)], horizons=[5],
+                month_end_unsupported=[dict(calendar="FX+INR", year="2027"), dict(calendar="TWD", year="2028")],
+                sha256={"upcoming.json":hashlib.sha256(data.encode()).hexdigest()}, series=[row])
+    run(monkeypatch, meta, data)
+    block = next(line for line in bundle.deskpack() if line.startswith("S SEASONALITY"))
+    assert "history through 2027-01-04" in block and "unavailable 2027 for FX+INR" in block
+    assert "2028" not in block

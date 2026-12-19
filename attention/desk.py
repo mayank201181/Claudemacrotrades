@@ -28,11 +28,11 @@ from .score import TOP, big_change, report, session_age, write_report
 SGT = ZoneInfo("Asia/Singapore")
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades"
 FEEDS = ("scanner", "moves")
-FLOOR_TABS, FLOOR = ("cftc", "trend", "technicals", "countries", "analogs", "hybrid"), 2
+FLOOR_TABS, FLOOR = ("cftc", "trend", "technicals", "countries", "analogs", "hybrid", "vol"), 2
 H4 = "technicals-h4"
-SOURCES = ("cftc", "trend", "technicals", H4, "countries", "analogs", "hybrid", *FEEDS)
+SOURCES = ("cftc", "trend", "technicals", H4, "countries", "analogs", "hybrid", "vol", *FEEDS)
 NAMES = dict(cftc="CFTC", trend="Trend", technicals="Technicals", countries="Countries",
-             analogs="Analogs", hybrid="Hybrid", scanner="Scanner", moves="Moves")
+             analogs="Analogs", hybrid="Hybrid", vol="Vol", scanner="Scanner", moves="Moves")
 # Fold equivalent desk keys only. Do not equate a fund with its index,
 # a curve with its long leg, or two different statistics from one country.
 ALIASES = {
@@ -47,6 +47,7 @@ ALIASES = {
 FIELDS = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason".split()
 EXTRAS = "instrument n z_plain depth rarity magnitude significance frame study metric group bar_end_utc stale_after original_signal pctl_metric".split()
 EXTRAS += "indicator country block flip direction event lead_pctl a b adir bdir tenor".split()
+VOL_FIELDS = "kind unit value iv_date iv_status lookback first straddle range range_start".split()
 MAX_BYTES = 2_000_000
 DIGEST = 20          # rows printed for the Takeaways (desk_attention.txt); the JSON keeps TOP
 BUDGET = 5000        # characters for those rows
@@ -117,6 +118,8 @@ def _row(r, source, day, built, now):
     tab = "technicals" if source == H4 else source
     item = {k: r[k] for k in FIELDS}
     extra = {k: r["x"][k] for k in EXTRAS if k in r["x"]}
+    if tab == "vol":
+        extra.update({k: r["x"][k] for k in VOL_FIELDS if k in r["x"]})
     if tab == "trend" and extra.get("metric") == "tm1" and r.get("signal") == "FLIP" and "tm1" in r["x"]:
         extra["direction"] = direction(r)
     obs = _date(item["obs_date"])
@@ -139,7 +142,10 @@ def _row(r, source, day, built, now):
             raise ValueError("Bar not complete")
         if _time(extra["stale_after"]) <= now:
             return None
-    elif tab in ("trend", "technicals", "countries", "analogs"):
+    elif tab in ("trend", "technicals", "countries", "analogs", "vol"):
+        if tab == "vol" and (extra["iv_status"] != "current" or r["age"] or day > last_close(built)
+                             or _date(extra["iv_date"]) > day or extra["lookback"] != "full"):
+            return None
         if source == "technicals" and extra["frame"] not in ("D", "W"):
             raise ValueError("Wrong technical frame")
         if _time(extra["stale_after"]) <= now:
@@ -149,6 +155,8 @@ def _row(r, source, day, built, now):
     if tab in ("cftc", "countries") or extra.get("study") == "CFTC":
         item["age"] += session_age(day, now.date())
     item["link"] = f"?view={tab}" if tab in ("cftc", "technicals", "countries", "analogs", "hybrid") else None
+    if tab == "vol":
+        item["link"] = "?view=vol&sub=attention"
     item["x"] = extra
     return item
 
@@ -219,6 +227,13 @@ def _source(source, doc, now, *, peer_rows=None):
     return valid, meta
 
 
+def _key(row):
+    """Desk dedup key. Implied vol is a different statistic from the spot-based tabs' readings on the same
+    instrument, so a Vol row never folds into (and loses its tab seat to) a Trend/Technicals row."""
+    key = canonical(row["x"]["instrument"])
+    return "VOL:" + key if row["tab"] == "vol" else key
+
+
 def _size(r):
     """Largest absolute own-history z or standardized change on the row (0 when none is published)."""
     vals = [r.get(k) for k in ("z", "chg_1w_sd", "chg_1m_sd")] + [r["x"].get("z_plain")]
@@ -244,7 +259,7 @@ def build(docs, now, *, peer_rows=None):
     flags, best, counts, result = defaultdict(set), {}, Counter(), []
     # Ties (Technicals confluence often caps at 100) break on the size of the move, not on the id.
     for row in sorted(candidates, key=lambda r: (-r["score"], -_size(r), r["tab"], r["id"], r["label"])):
-        key = canonical(row["x"]["instrument"])
+        key = _key(row)
         flags[key].add(row["tab"])
         best.setdefault(key, row)
     # Fix the winner *before* applying the cap: no lower-ranked duplicate can
@@ -274,7 +289,7 @@ def build(docs, now, *, peer_rows=None):
                 continue
             take(key, row)
         if size == DIGEST:
-            result.sort(key=lambda r: order[canonical(r["x"]["instrument"])])
+            result.sort(key=lambda r: order[_key(r)])
     return dict(as_of=str(now.date()), built_at=now.isoformat(timespec="seconds"),
                 sources=sources, count=len(result), rows=attach(result, now.date()))
 
@@ -346,7 +361,15 @@ def main():
     peers = []
     doc = build(docs, _time(args.now) if args.now else datetime.now(SGT), peer_rows=peers)
     text = render(doc)
-    write_report(args.out / "desk_attention.json", doc)
+    # Only the live desk JSON gets the current C4 flag. It cannot take a
+    # seat, enter the C13 reference sample or become its own C14 catalyst.
+    try:
+        from .squeeze import enrich
+        annotated = enrich(doc, docs)
+    except Exception as exc:
+        print("Crowding comparison skipped:", type(exc).__name__)
+        annotated = dict(doc, squeeze_sources={})
+    write_report(args.out / "desk_attention.json", annotated)
     (args.out / "desk_attention.txt").write_text(text, encoding="utf-8")
     print(text.splitlines()[0])
     # C14 must never cost the C11 edition: report and carry on without it.

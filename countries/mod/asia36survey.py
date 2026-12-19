@@ -35,6 +35,11 @@ def number(s):
     if re.fullmatch(r'-?\d+(?:\.\d+)?',s):return float(s)
     return None
 
+def ios_column(header, measure):
+    # Expanded tables insert two BAI change columns before the BEI level.
+    if measure=='bai':return 1
+    return 4 if 'change over previous' in header.lower() else 2
+
 def extract(body,kind,measure):
     result={};components={}
     for t in tables(body):
@@ -56,13 +61,12 @@ def extract(body,kind,measure):
                         d=fiscal(x[0]);i=cols[0]
                         if d and len(x)>i and number(x[i]) is not None:result[d]=float(x[i])
         if kind=='rbi_ios' and 'Business Expectation Index' in title and ('ASSESSMENT' in text.upper()):
-            head=next((x for x in t if 'Quarter' in x[0] and len(x)>2),[])
-            col=1 if measure=='bai' else (4 if any('Change over previous' in str(v) for v in t[:3]) else 2)
+            col=ios_column(text,measure)
             for x in t:
                 d=fiscal(x[0])
                 if d and len(x)>col and number(x[col]) is not None:result[d]=float(x[col])
-        if kind=='rbi_ios' and ('Business Assessment Index' in text or 'BAI' in text) and ('Business Expectations Index' in text or 'BEI' in text):
-            col=1 if measure=='bai' else 2
+        elif kind=='rbi_ios' and ('Business Assessment Index' in text or 'BAI' in text) and ('Business Expectations Index' in text or 'BEI' in text):
+            col=ios_column(text,measure)
             for x in t:
                 d=fiscal(x[0])
                 if d and len(x)>col and number(x[col]) is not None:result[d]=float(x[col])

@@ -11,7 +11,7 @@ import pandas as pd
 from hybrid import collect, market_sources, transport, duka_guard
 from scripts.trendlabels.trendlabels import checked_overnight, dated_contract, hourly_url
 from vol import source_bars
-from . import sdr_feed
+from . import real_rates, sdr_feed
 from .swap_feed import SWAPS
 
 UTC = timezone.utc
@@ -56,6 +56,8 @@ def assets():
     inv["CPER"] = dict(
         name="United States Copper Index Fund", asset_class="commodities"
     )
+    for symbol, name in real_rates.SYMBOLS.items():
+        inv[symbol] = dict(name=name, asset_class="rates")
     for symbol in sdr_feed.ASSETS:
         inv[symbol] = dict(name=sdr_feed.name(symbol), asset_class="rates")
     for symbol, name in SWAPS.items():

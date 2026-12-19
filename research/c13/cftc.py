@@ -20,6 +20,7 @@ import requests
 from analogs.markets import _calendar
 from attention.forward import direction
 from attention.score import report
+from cftc_live import legs
 from cftc_live.attention import MARKET, N, _candidate, _crowd
 from cftc_live.build import (BASE, CODE, DATE, DS, GROUPS, MARKETS, S, WIN,
                             checked, counts, pct_rank, week_ago, weekly_idx)
@@ -174,9 +175,10 @@ def _winner(key, series, i, release):
         values = h[group] = [raw[j] for j in weekly]
         if any(v is None for v in values[-N:]):
             continue
+        if alternate := legs.replaced(dates, raw, weekly):
+            h.setdefault("same_weekday", {})[group] = alternate
         g = dict(net=raw[i], p3y=pct_rank(values[-N:]),
-                 chg=raw[i]-raw[w] if w is not None and raw[w] is not None else None,
-                 chg_last=raw[i]-raw[i-1] if raw[i-1] is not None else None)
+                 chg=raw[i]-raw[w] if w is not None and raw[w] is not None else None)
         rows.append(_candidate(m, h, group, g, as_of, expected))
     winners = report(rows, as_of)["rows"]
     return winners[0] if winners else None
@@ -249,5 +251,8 @@ def replay(ctx):
             row = _winner(key, possible, i, release)
             if row and not row["stale"]:
                 start = _available(release, target, asset, ctx.sources.get(target, ""))
+                # A settlement can be later than the public report. Freeze
+                # the volatility split at publication, before the entry roll.
+                row["x"]["public_day"] = release.isoformat()
                 ctx.emit(row, target, available=start, note=note,
                          direction=direction(row) if row["signal"] == "FLIP" else None)

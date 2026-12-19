@@ -37,7 +37,7 @@ import comparisons
 # FRED times out when sixteen of its CSVs are asked for at once (28 Nov 2026, 39 rows lost): at most two at a time.
 from threading import BoundedSemaphore
 HOST_LIMIT = {host: BoundedSemaphore(limit) for host, limit in {
-    'fred.stlouisfed.org': 2, 'stats.bis.org': 4, 'api.imf.org': 5,
+    'fred.stlouisfed.org': 2, 'alfred.stlouisfed.org': 2, 'stats.bis.org': 4, 'api.imf.org': 5,
     'comtradeapi.un.org': 1, 'sdmx.oecd.org': 1, 'eng.stat.gov.tw': 2,
     'wits.worldbank.org': 4, 'ec.europa.eu': 5, 'api.worldbank.org': 4,
 }.items()}
@@ -54,7 +54,7 @@ def _space(host):
         if wait > 0: sleep(wait)
         _last_call[host] = monotonic()
 # FRED's CSV endpoint stalls any custom or browser User-Agent but answers the requests default in 0.3 s (28 Nov 2026).
-PLAIN_UA = {'fred.stlouisfed.org', 'data.bnm.gov.my'}
+PLAIN_UA = {'fred.stlouisfed.org', 'alfred.stlouisfed.org', 'data.bnm.gov.my'}
 class _Free:
     def __enter__(self): pass
     def __exit__(self, *a): pass
@@ -63,6 +63,9 @@ def shift_months(d, amount):
     last = calendar.monthrange(y, m + 1)[1]
     day = last if d.day == calendar.monthrange(d.year, d.month)[1] else min(d.day,last)
     return date(y, m + 1, day)
+def quincena(d):
+    # INEGI dates primera quincena on the 15th and segunda at month-end.
+    return d.year, d.month, d.day <= 15
 def metrics(points, row):
     dates = [date.fromisoformat(d) for d, v in points]
     latest, value = dates[-1], points[-1][1]
@@ -73,7 +76,9 @@ def metrics(points, row):
         return out
     target = shift_months(latest,-3)
     f = row['frequency'].lower()
-    if 'quarter' in f or 'month' in f:
+    if 'semimonthly' in f:
+        opts = [i for i, d in enumerate(dates) if quincena(d) == quincena(target)]
+    elif 'quarter' in f or 'month' in f:
         opts = [i for i, d in enumerate(dates) if d.year==target.year and d.month==target.month]
     else:
         opts = [i for i,d in enumerate(dates) if timedelta() <= target-d <= timedelta(days=7)]
@@ -258,6 +263,37 @@ class LegacyTLSAdapter(requests.adapters.HTTPAdapter):
         k['ssl_context']=_legacy_ctx();return super().init_poolmanager(*a,**k)
     def proxy_manager_for(self,proxy,**k):
         k['ssl_context']=_legacy_ctx();return super().proxy_manager_for(proxy,**k)
+# FRED's graph CSV answers HTTP 403 to GitHub's runners and often to cloud addresses since 18-19 Dec 2026 (21:16-00:52
+# UTC); ALFRED, the St. Louis Fed's own vintage service, serves the same series' current vintage from the same address.
+# A fredgraph URL is asked again there one series at a time (ALFRED answers several ids with a zip); each header
+# "observation_date,ID_YYYYMMDD" must match and becomes "observation_date,ID", and several series are joined on the
+# date into FRED's own multi-series layout (empty cell where a series has no observation). Anything else is refused.
+def alfred_url(url):
+    from urllib.parse import urlsplit, parse_qs, urlencode, urlunsplit
+    p = urlsplit(url)
+    q = parse_qs(p.query, keep_blank_values=True)
+    ids = (q.get("id") or [""])[0].split(",")
+    if p.netloc != "fred.stlouisfed.org" or p.path != "/graph/fredgraph.csv" or not all(re.fullmatch(r"[A-Za-z0-9_]+", i) for i in ids):
+        return None
+    rest = [(k, v) for k, vs in q.items() if k != "id" for v in vs]
+    return [(i, urlunsplit((p.scheme, "alfred.stlouisfed.org", "/graph/alfredgraph.csv", urlencode([("id", i)] + rest), "")))
+            for i in ids]
+def alfred_body(body, sid):
+    head, _, rest = body.removeprefix(b"\xef\xbb\xbf").partition(b"\n")
+    if not re.fullmatch(b"observation_date," + re.escape(sid.encode()) + rb"_\d{8}\r?", head):
+        return None
+    return b"observation_date," + sid.encode() + b"\n" + rest
+def alfred_join(parts):
+    """parts: [(sid, body)] in FRED's column order -> one CSV in FRED's layout."""
+    if len(parts) == 1:
+        return parts[0][1]
+    cols, dates = [], set()
+    for sid, body in parts:
+        rows = dict(ln.split(",", 1) for ln in body.decode().splitlines()[1:] if "," in ln)
+        cols.append(rows); dates |= set(rows)
+    lines = ["observation_date," + ",".join(s for s, _ in parts)]
+    lines += [d + "," + ",".join(c.get(d, "") for c in cols) for d in sorted(dates)]
+    return ("\n".join(lines) + "\n").encode()
 def request_body(key, raw=None):
     method,url,header_string,payload_string=key
     headers=json.loads(header_string); payload=json.loads(payload_string)
@@ -279,12 +315,22 @@ def request_body(key, raw=None):
                     method,payload='GET',None
             response=resp
         body=response.content
-        info=dict(http=response.status_code,url=response.url,sha256=hashlib.sha256(body).hexdigest(),fetch_utc=utc())
+        status=response.status_code
+        if status==403 and method=='GET' and alfred_url(url):
+            parts=[]
+            for sid,alt_url in alfred_url(url):
+                alt,alt_info=request_body((method,alt_url,header_string,payload_string))
+                fixed=alfred_body(alt,sid) if alt_info.get('http')==200 else None
+                if fixed is None: break
+                parts.append((sid,fixed))
+            else:
+                body,status=alfred_join(parts),200
+        info=dict(http=status,url=response.url,sha256=hashlib.sha256(body).hexdigest(),fetch_utc=utc())
         if raw:
             raw.mkdir(parents=True,exist_ok=True)
             path=raw/(info['sha256']+'.body')
             if not path.exists():path.write_bytes(body)
-        if response.status_code!=200: info['error']='HTTP '+str(response.status_code)
+        if status!=200: info['error']='HTTP '+str(status)
         if (urlsplit(url).netloc=='eng.stat.gov.tw' and urlsplit(url).path.lower()=='/point.aspx'
                 and urlsplit(response.url).path.lower()=='/default.aspx'):
             info.update(error='DGBAS redirected its indicator to the home page',retryable=True)
@@ -362,7 +408,8 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
     changed={(w['country'],w['indicator']):w['since_utc'] for w in csv.DictReader(cf.open(encoding='utf-8'))} if cf.exists() else {}
     for r in sorted(rows,key=spec):
         k=(r['country'],r['indicator']); code='/'.join(k)
-        body,meta=known[finals.get(k) or resolved.get(k) or spec(r)]
+        request = finals.get(k) or resolved.get(k) or spec(r)
+        body,meta=known[request]
         last=prior.get(code) or {}
         horizon = cutoff
         # SGS 432 can include the next local policy day after midnight SGT.
@@ -377,7 +424,11 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         # and its date never blocks the new one (30 Nov 2026: five A36 lines showed the old aggregator value).
         if (last.get('module') and last['module']!=r['module']) or last.get('last_success_utc','')<changed.get(k,''): last={}
         try:
-            if k in errors or meta.get('error'):raise ValueError(errors.get(k) or meta['error'])
+            # Only an unpublished January file may use December on its own.
+            # A refused request or malformed curve must still fail closed.
+            missing = request in prior_year and (
+                meta['http'] == 404 or (not meta.get('error') and not body.removeprefix(b'\xef\xbb\xbf').strip()))
+            if not missing and (k in errors or meta.get('error')):raise ValueError(errors.get(k) or meta['error'])
             parsed_row = {**r, 'indicator': r.get('parser_indicator') or r['indicator']}
             if (r['country'] != 'India' and r['indicator'] == 'interbank_3m'
                     and urlsplit(r['url']).netloc == 'sdmx.oecd.org'):
@@ -389,13 +440,15 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 local = datetime.fromisoformat(meta['fetch_utc']).astimezone(ZoneInfo('Europe/London'))
                 if not modules[r['module']].released(r['_survey'], cutoff, local):
                     raise ValueError('Survey publication not yet due')
-            data=modules[r['module']].parse(body, parsed_row)
+            data = [] if missing else modules[r['module']].parse(body, parsed_row)
             previous_hash = None
-            if spec(r) in prior_year and data:
-                prior_body, receipt = base[prior_year[spec(r)]]
+            if request in prior_year:
+                prior_body, receipt = base[prior_year[request]]
                 if not receipt.get('error'):
-                    tail = modules[r['module']].parse(prior_body, parsed_row)
+                    tail = modules[r['module']].parse(prior_body, dict(parsed_row, _fetched_utc=receipt['fetch_utc']))
                     if tail and all(d.startswith(str(ny.year - 1)) for d, _ in tail):
+                        if not data:  # Includes a header-only CSV or a print before the NY close.
+                            request, meta = prior_year[request], receipt
                         data = (tail + data)[-90:]
                         previous_hash = receipt.get('sha256')
             points={}
@@ -411,7 +464,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             if previous_hash:
                 out['prior_year_sha256'] = previous_hash
             if last.get('observation_date','')>out['observation_date']:
-                source=(finals.get(k) or resolved.get(k) or spec(r))[1]
+                source=request[1]
                 # Compare a previously spliced release with the *merged* series.
                 # Never waive an independently observed aggregator reversal.
                 if (k in targets and last.get('splice_date') and
@@ -425,10 +478,20 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 out['weo_year'] = parsed_row['_weo_year']
         except Exception as e:
             out=dict(last);out.update(state='retained' if last.get('observation_date') else 'unavailable',error=str(e))
+            # A pre-fix snapshot can carry a cross-half comparison through an
+            # outage. Retain the reading but suppress that unverifiable change.
+            if 'semimonthly' in r['frequency'].lower() and out.get('observation_date'):
+                target = shift_months(date.fromisoformat(out['observation_date']), -3)
+                try:
+                    base = date.fromisoformat(out.get('comparison_date') or '')
+                except (TypeError, ValueError):
+                    base = None
+                if not base or quincena(base) != quincena(target):
+                    out.update(three_month_change=None, three_month_direction=None, comparison_date=None)
         # A retained line keeps the unit it was computed in, so an old raw level is never shown under a new y/y unit.
         out.update(country=r['country'],indicator=r['indicator'],unit=out.get('unit') or r['unit'],frequency=r['frequency'],as_of=cutoff,
                    observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days if out.get('observation_date') else None,
-                   last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
+                   last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=request[1])
         # A failed request for a new appendix must not move the old print's link.
         preserve_edition = r['module'] == 'fd_fm_pdf' and r['country'] != 'India'
         if out['state'] == 'retained' and last.get('source_url') and (last.get('source_agency') or preserve_edition):
