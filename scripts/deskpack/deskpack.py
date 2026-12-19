@@ -213,6 +213,70 @@ def driver_comparisons(today, now=None):
     return out
 
 
+def cftc_exposures(data, date):
+    """Called inside the CFTC release gate. Keep the three risk comparisons independent."""
+    x = data["meta"].get("exposures")
+    if not x:  # Older publication
+        return ""
+    withheld = f"C RISK · {date} · incomplete or mismatched data, comparisons withheld\n"
+    try:
+        day = dt.date.fromisoformat(date)
+        switch = dt.date(2026, 12, 14)
+        prior = day - dt.timedelta(weeks=1)
+        transition = prior < switch <= day
+        if transition:
+            prior = switch - dt.timedelta(days=6)
+        if (day.weekday() not in ((0, 2) if day >= switch else (1,))
+                or x["d"] != date or x["from"] != prior.isoformat()):
+            return withheld
+        stamp = f"{day:%a} {date} vs {prior:%a} {prior}" + (" transition" if transition else "")
+        valid = {r["key"] for r in data["rows"] if r["d"] == date and r.get("report") == "tff"
+                 and type(r["g"].get("lev", {}).get("net")) is int}
+
+        def valid_numbers(obj, fields, types=(int, float)):
+            return all(type(obj.get(f)) in types and abs(obj[f]) < 1e16 for f in fields)
+
+        def pair(obj, field, change="chg", scale=1):
+            if not valid_numbers(obj, (field, change), (int,) if scale == 1 else (int, float)):
+                return "—"
+
+            def show(v):
+                if not v:
+                    return "0" if scale == 1 else "0.00"
+                if scale == 1:
+                    return f"{v:+,}"
+                if 0 < abs(v/scale) < .005:
+                    return "+<0.01" if v > 0 else "−<0.01"
+                return f"{v/scale:+.2f}"
+            return f"{show(obj[field])} (Δ {show(obj[change])})"
+
+        fx = x["usd"]["lev"]
+        g10, em = set("EUR JPY GBP CHF CAD AUD NZD".split()), set("MXN BRL ZAR".split())
+        covered = valid - set(fx["missing"]) if isinstance(fx["missing"], list) else set()
+        for name, basket in (("G10", g10), ("EM", em)):
+            if not valid_numbers(fx.get(name, {}), ("usd", "chg"), (int,)):
+                covered -= basket
+        usd = " · ".join(f"{k} " + (pair(fx.get(k, {}), "usd", scale=1e9) if keys <= covered else "—")
+                         for k, keys in (("G10", g10), ("EM", em), ("total", g10 | em)))
+        rates = x["ust"]["lev"]
+        keys = {"UST2", "UST5", "UST10", "ULTRA10", "BOND", "ULTRA"}
+        complete = keys <= valid and all(valid_numbers(rates.get(k, {}), ("dv01", "dv01_chg", "ty", "ty_chg"))
+                                         for k in keys | {"total"})
+        total = rates["total"] if complete else {}
+        risk = ("$m/bp " + pair(total, "dv01", "dv01_chg", 1e6) + " · TY k (6½y proxy) "
+                + pair(total, "ty", "ty_chg", 1e3))
+        options = " · ".join(k + " " + (pair(x["wedge"].get(k, {}).get("lev", {}), "net") if k in valid else "—")
+                             for k in ("EUR", "JPY", "UST10"))
+        lines = [
+            f"C USD · {stamp} · lev FX futures $bn (+ long USD, NY17, ex DXY) · {usd}",
+            f"C UST · {stamp} · lev 6 futures est. DV01 (+ duration, includes basis) · {risk}",
+            f"C WEDGE · {stamp} · lev combined less futures net, delta-equiv contracts · {options}",
+        ]
+        return "".join(s + "\n" for s in lines) if all(len(s) <= 240 for s in lines) else withheld
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+        return withheld
+
+
 def pct10(row):
     p = (row.get("pcts") or {}).get("10")
     return row.get("pct") if p is None else p
@@ -256,6 +320,7 @@ def cftc_line(now, *, include_flow=False):
             return title + " · stale or unverified release, comparisons withheld"
         flow = "\n" + cftc_flow(data["rows"], date) if include_flow else ""
         eligible = []
+        title = cftc_exposures(data, date) + title
         for r in data["rows"]:
             j = r.get("joint", {})
             if (r.get("grp") == "UST" or r["d"] != date or j.get("d") != date or

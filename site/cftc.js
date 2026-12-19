@@ -254,8 +254,86 @@
       }).join(''));
   }
 
+  // Risk units take precedence for Treasuries. The original contract table and chart remain below.
+  function exposures(rows, slot, m, f, esc, expanded) {
+    const x = m.exposures, date = m.report_date;
+    if (!x) return '';
+    const prior = Date.parse(date) - 7 * 86400000;
+    const transition = date >= SEMI && prior < Date.parse(SEMI);
+    const baseline = new Date(transition ? Date.parse(SEMI) - 6 * 86400000 : prior).toISOString().slice(0,10);
+    if (f.state !== 'ok' || x.d !== date || m.expected_report !== date || x.from !== baseline ||
+        !(Date.parse(m.expected_release_utc) <= Date.parse(m.generated) && Date.parse(m.generated) <= Date.now() &&
+          Date.now() < Date.parse(m.next_release_utc))) {
+      return '<p class="note">Treasury risk, USD and options wedge withheld · stale or unverified release.</p>';
+    }
+    const label = `${dow(date)} ${esc(date)} vs ${dow(baseline)} ${esc(baseline)}${transition ? ' · transition' : ''}`;
+    const group = SLOTS[slot].tff;
+    const hasNet = (key,k) => rows.some(r => r.key === key && r.d === date && Number.isFinite(r.g[k]?.net));
+    const scaled = (n, unit) => n && Math.abs(n/unit) < 0.005 ? (n < 0 ? '−<0.01' : '+<0.01') : signed(n/unit,2);
+    const pair = (n, chg, unit) => [n,chg].every(Number.isFinite)
+      ? `<b>${scaled(n,unit)}</b> <span class="muted">Δ ${scaled(chg,unit)}</span>` : '—';
+    const blocks = [];
+    if (rows.some(r => r.grp === 'UST')) {
+      const keys = ['UST2','UST5','UST10','ULTRA10','BOND','ULTRA'];
+      const risk = x.ust?.[group];
+      const eligible = key => hasNet(key,group) &&
+        ['dv01','dv01_chg','ty','ty_chg'].every(field => Number.isFinite(risk?.[key]?.[field]));
+      const body = ['total',...keys].map(key => {
+        const v = (key === 'total' ? keys.every(eligible) : eligible(key)) ? risk[key] : null;
+        return `<tr><th>${key === 'total' ? 'All six' : key}</th><td>${pair(v?.dv01,v?.dv01_chg,1e6)}</td>
+          <td>${pair(v?.ty,v?.ty_chg,1e3)}</td></tr>`;
+      }).join('');
+      blocks.push(`<article id="cf-duration"><b>Treasury futures · estimated</b>
+        <table><thead><tr><th>Net</th><th>DV01 · $m/bp</th><th>TY equiv · k</th></tr></thead><tbody>${body}</tbody></table>
+        <div class="muted">Positive gains as yields fall. One TY = one UST10 future (6½y proxy). Includes cash–futures basis exposure.</div>
+        <div class="muted">Model uses each day's US Treasury par curve, shortest eligible half-year maturity and a conversion factor priced at 6% yield. Actual cheapest-to-deliver bonds and rolls can differ.</div>
+      </article>`);
+    }
+    if (rows.some(r => r.asset === 'FX')) {
+      const g10 = ['EUR','JPY','GBP','CHF','CAD','AUD','NZD'], em = ['MXN','BRL','ZAR'];
+      const usd = x.usd?.[group];
+      const missing = [...g10,...em].filter(k => !hasNet(k,group) || !Array.isArray(usd?.missing) || usd.missing.includes(k));
+      const valid = k => ['usd','chg'].every(field => Number.isSafeInteger(usd?.[k]?.[field]));
+      const body = [['total','All ten',[...g10,...em]],['G10','G10',g10],['EM','EM',em]].map(([k,name,keys]) => {
+        const ok = valid(k) && (k !== 'total' || (valid('G10') && valid('EM'))) && !keys.some(c => missing.includes(c));
+        const v = ok ? usd[k] : null;
+        return `<tr><th>${name}</th><td>${pair(v?.usd,v?.chg,1e9)}</td></tr>`;
+      }).join('');
+      blocks.push(`<article id="cf-usd"><b>Net USD via FX futures · positive = long USD</b>
+        <table><thead><tr><th>Basket</th><th>USD bn</th></tr></thead><tbody>${body}</tbody></table>
+        <div class="muted">G10 · ${g10.join(' ')}<br>EM · ${em.join(' ')}<br>DXY excluded. Only complete baskets count.</div>
+        ${missing.length ? `<div class="cf-missing">Missing position, units or close on either date · ${missing.join(', ')}</div>` : ''}
+        <div class="muted">Long foreign futures reduce USD. Multiply by contract size and USD per unit at each 17:00 New York close (Yahoo hourly). USD/JPY, USD/CHF, USD/CAD, USD/MXN, USD/BRL and USD/ZAR are inverted.</div>
+      </article>`);
+    }
+    const risk = blocks.length ? `<section class="cf-risk"><b>${SHORT[group]}</b> · ${label}
+      <div class="muted small">Changes include revaluation. A dash means an incomplete comparison. Contract counts remain in the table below.</div>
+      ${cards(blocks.join(''))}</section>` : '';
+    const wedges = rows.map(r => {
+      const order = Object.keys(SLOTS).map(s => gk(r,s));
+      const body = order.map(k => {
+        const w = r.d === date && Number.isFinite(r.g[k]?.net) ? x.wedge?.[r.key]?.[k] : null;
+        const ok = Number.isSafeInteger(w?.net) && Number.isSafeInteger(w?.chg);
+        return `<tr${gk(r,slot) === k ? ' class="cf-picked"' : ''}><th>${SHORT[k]}</th>
+          <td>${ok ? signed(w.net) : '—'}</td><td>${ok ? signed(w.chg) : '—'}</td></tr>`;
+      }).join('');
+      return `<article><b>${esc(r.key)}</b> · ${esc(r.d)}${r.d !== date ? ' · late' : ''}
+        <table><thead><tr><th>Group</th><th>Wedge</th><th>Δ</th></tr></thead><tbody>${body}</tbody></table></article>`;
+    });
+    return risk + `<details class="cf-compare cf-risk" id="cf-options" ${expanded.has('cf-options') ? 'open' : ''}>
+      <summary>Options wedge · ${label}</summary>
+      <p class="note">CFTC combined net less futures-only net, in delta-equivalent contracts. Positive adds long exposure.
+      Both reports must match the contract, group and dates. A dash means missing data. Trader classification can shift.
+      Legacy overlaps TFF and Disaggregated groups. The selected group is highlighted.</p>
+      ${cards(wedges.join(''))}</details>`;
+  }
+
   function comparisons(rows, slot, m, f, esc, expanded) {
     if (f.state === 'unverified') return '';
+    return exposures(rows, slot, m, f, esc, expanded) + detailsPanels(rows, slot, m, f, esc, expanded);
+  }
+
+  function detailsPanels(rows, slot, m, f, esc, expanded) {
     const date = m.report_date, tff = rows.filter(r => r.report === 'tff');
     if (!m.nikkei && !rows.some(r => r.joint)) return ''; // pre-upgrade publication
     const panel = (id, name, html) => `<details class="cf-compare" id="${id}" ${expanded.has(id) ? 'open' : ''}>
