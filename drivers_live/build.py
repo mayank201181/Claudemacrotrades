@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from drivers_live import rmb
 from scripts.freshness import is_session, prior_close, symbol_calendar
 
 NOW = datetime.now(timezone.utc)
@@ -40,7 +41,8 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari
 YAHOO = {
     "DXY": ("DXY", "DX-Y.NYB", "px"), "EURUSD": ("EURUSD", "EURUSD=X", "px"), "USDJPY": ("USDJPY", "JPY=X", "px"),
     "GBPUSD": ("GBPUSD", "GBPUSD=X", "px"), "AUDUSD": ("AUDUSD", "AUDUSD=X", "px"), "USDCAD": ("USDCAD", "CAD=X", "px"),
-    "USDCNY": ("USDCNY", "CNY=X", "px"), "USDKRW": ("USDKRW", "KRW=X", "px"), "USDTWD": ("USDTWD", "TWD=X", "px"),
+    "USDCNY": ("USDCNY", "CNY=X", "px"), "USDCNH": ("USDCNH", "CNH=X", "px"),
+    "USDKRW": ("USDKRW", "KRW=X", "px"), "USDTWD": ("USDTWD", "TWD=X", "px"),
     "USDSGD": ("USDSGD", "SGD=X", "px"), "USDINR": ("USDINR", "INR=X", "px"), "USDIDR": ("USDIDR", "IDR=X", "px"),
     "GOLD": ("Gold", "GC=F", "px"), "SPX": ("S&P 500", "^GSPC", "px"), "SOX": ("SOX semis", "^SOX", "px"),
     "NKY": ("Nikkei 225", "^N225", "px"),
@@ -52,7 +54,8 @@ YAHOO = {
 TARGETS = [
     ("DXY", "Dollar index", "usd"), ("EURUSD", "EURUSD", "g10"), ("USDJPY", "USDJPY", "g10"),
     ("GBPUSD", "GBPUSD", "g10"), ("AUDUSD", "AUDUSD", "g10"), ("USDCAD", "USDCAD", "g10"),
-    ("USDCNY", "USDCNY", "asia"), ("USDKRW", "USDKRW", "asia"), ("USDTWD", "USDTWD", "asia"),
+    ("USDCNY", "USDCNY", "asia"), ("USDCNH", "USDCNH", "asia"),
+    ("USDKRW", "USDKRW", "asia"), ("USDTWD", "USDTWD", "asia"),
     ("USDSGD", "USDSGD", "asia"), ("USDINR", "USDINR", "asia"), ("USDIDR", "USDIDR", "asia"),
     ("GOLD", "Gold", "other"), ("SPX", "S&P 500", "other"), ("NKY", "Nikkei 225", "other"),
 ]
@@ -60,7 +63,8 @@ TARGETS = [
 BASE_DRIVERS = ["US2Y", "UST10", "SPX", "SOX", "VIX", "BRENT", "GOLD", "COPPER"]
 EXTRA = {
     "DXY": ["DIFF_EUR", "DIFF_JPY"], "EURUSD": ["DIFF_EUR"], "USDJPY": ["DIFF_JPY", "NKY"],
-    "USDCNY": ["DXY"], "USDKRW": ["DXY", "USDCNY"], "USDTWD": ["DXY", "USDCNY"], "USDSGD": ["DXY", "USDCNY"],
+    "USDCNY": ["DXY"], "USDCNH": ["DXY"],
+    "USDKRW": ["DXY", "USDCNY"], "USDTWD": ["DXY", "USDCNY"], "USDSGD": ["DXY", "USDCNY"],
     "USDINR": ["DXY"], "USDIDR": ["DXY", "USDCNY"], "AUDUSD": ["USDCNY"], "GBPUSD": [], "USDCAD": [],
     "GOLD": ["DXY"], "SPX": ["DXY"], "NKY": ["USDJPY"],
 }
@@ -69,7 +73,8 @@ EXTRA = {
 MODEL = {
     "DXY": ["DIFF_EUR|US2Y", "SPX", "BRENT"], "EURUSD": ["DIFF_EUR|US2Y", "SPX", "BRENT"], "USDJPY": ["DIFF_JPY|US2Y", "SPX", "BRENT"],
     "GBPUSD": ["US2Y", "SPX", "BRENT"], "AUDUSD": ["US2Y", "SPX", "COPPER", "USDCNY"], "USDCAD": ["US2Y", "SPX", "BRENT"],
-    "USDCNY": ["US2Y", "SPX", "DXY"], "USDKRW": ["SOX", "USDCNY", "DXY"], "USDTWD": ["SOX", "USDCNY", "DXY"],
+    "USDCNY": ["US2Y", "SPX", "DXY"], "USDCNH": ["US2Y", "SPX", "DXY"],
+    "USDKRW": ["SOX", "USDCNY", "DXY"], "USDTWD": ["SOX", "USDCNY", "DXY"],
     "USDSGD": ["USDCNY", "DXY", "SPX"], "USDINR": ["DXY", "BRENT", "SPX"], "USDIDR": ["DXY", "USDCNY", "SPX"],
     "GOLD": ["UST10", "DXY", "SPX"], "SPX": ["UST10", "VIX", "BRENT"], "NKY": ["USDJPY", "SPX", "SOX"],
 }
@@ -111,8 +116,7 @@ FX_NATIVE_FROM = date(2026, 6, 1)
 NY = ZoneInfo("America/New_York")
 
 
-def completed_fx_series(daily, hourly, now):
-    zone = NY
+def completed_fx_series(daily, hourly, now, *, symbol=None):
     # Before the fixed cutover only, use the following calendar day's open.
     # A Monday open cannot stand in for Friday.
     q = daily["indicators"]["quote"][0]
@@ -126,17 +130,28 @@ def completed_fx_series(daily, hourly, now):
         d: opens.get(d + timedelta(days=1))
         for d in opens.index if d < FX_NATIVE_FROM and is_session("FX", d)
     }, dtype="float64").dropna().rename_axis("date")
+    observed = observed_fx_series(hourly, now, FX_NATIVE_FROM, symbol)
+    return pd.concat([historical, observed]).sort_index()
+
+
+def observed_fx_series(hourly, now, first, symbol):
+    is_rmb = symbol in ("CNH=X", "CNY=X")
+    if is_rmb:
+        rmb.validate_hourly(hourly, symbol)
     closes = {}
     quote = hourly.get("indicators", {}).get("quote", [{}])[0]
     for ts, close in zip(hourly.get("timestamp", []), quote.get("close", []), strict=True):
-        start = datetime.fromtimestamp(ts, timezone.utc).astimezone(zone)
+        start = datetime.fromtimestamp(ts, timezone.utc).astimezone(NY)
         closing_hour = (start.hour, start.minute, start.second) == (16, 0, 0)
         finished = start + timedelta(hours=1) <= now
-        if (closing_hour and finished and start.date() >= FX_NATIVE_FROM and is_session("FX", start.date())
+        if (closing_hour and finished and start.date() >= first and is_session("FX", start.date())
                 and close is not None and np.isfinite(close)):
+            if is_rmb and not rmb.price(close):
+                continue
+            if is_rmb and start.date() in closes and close != closes[start.date()]:
+                raise ValueError("Conflicting RMB closing hour")
             closes[start.date()] = close
-    observed = pd.Series(closes, dtype="float64", name="close").rename_axis("date")
-    return pd.concat([historical, observed]).sort_index()
+    return pd.Series(closes, dtype="float64", name="close").rename_axis("date").sort_index()
 
 
 def venue_close(key):
@@ -165,12 +180,23 @@ def completed_day(key, now, meta=None):
 
 
 def yahoo(sym):
+    if sym == "CNH=X":
+        # The offshore target has no daily proxy and never borrows onshore history.
+        hourly = yahoo_chart(sym, "range=2y&interval=60m", timeout=20, tries=2)
+        series = observed_fx_series(hourly, NOW, date.min, sym)
+        if series.empty:
+            raise ValueError("No verified offshore close")
+        return series
     res = yahoo_chart(sym, "range=10y&interval=1d")
     if sym.endswith("=X"):
         first = datetime.combine(FX_NATIVE_FROM, datetime.min.time(), tzinfo=NY)
         interval = f"period1={int(first.timestamp())}&period2={int(NOW.timestamp())}&interval=60m"
+        # Match both RMB request windows. Keep the fixed onshore native
+        # cutover and reject mismatched metadata on either hourly series.
+        if sym == "CNY=X":
+            interval = "range=2y&interval=60m"
         hourly = yahoo_chart(sym, interval, timeout=20, tries=2)
-        series = completed_fx_series(res, hourly, NOW)
+        series = completed_fx_series(res, hourly, NOW, symbol=sym)
         if series.empty or series.index[-1] < FX_NATIVE_FROM:
             raise ValueError("No verified NY close in hourly FX history")
         return series
@@ -699,6 +725,11 @@ def build(out_dir):
            "windows": {"short": SHORT, "long": LONG, "history_years": HIST_YEARS},
            "dollar": dollar, "targets": targets_out, "failures": failures,
            "input_dates": {k: values.index[-1].isoformat() for k, values in levels.items() if len(values)}}
+    try:
+        doc["rmb"] = rmb.compare(levels, FX_NATIVE_FROM, NOW, get)
+    except Exception as error:
+        log("RMB comparison unavailable", type(error).__name__)
+        doc["rmb"] = None
     import os
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "drivers.json"), "w") as f:
