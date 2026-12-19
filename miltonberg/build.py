@@ -6,7 +6,7 @@ import argparse, datetime as dt, json, pathlib, time
 import exchange_calendars as xcals
 import numpy as np, pandas as pd
 
-from . import data, engine
+from . import data, engine, thrust
 from .components import index_components, breadth_components, vix_components, lagged
 from .labels import label
 
@@ -155,6 +155,7 @@ def main(out):
         'generated': dt.datetime.now(SGT).strftime('%Y-%m-%d %H:%M SGT'),
         'state': state, 'today': today_on, 'recent': recent, 'history': hist, 'trades': trades[-40:],
         'backtest': bt, 'study': study,
+        'thrust': thrust.study(bars['SP500'].close),
         'curves': {'d': [str(x.date()) for x in curves.index], 'wf': curves.wf.round(4).tolist(),
                    'is': curves['is'].round(4).tolist(), 'bh': curves.bh.round(4).tolist()},
         'price': {'d': [str(x.date()) for x in px.index], 'c': px.round(2).tolist()},

@@ -72,6 +72,26 @@
       · 60-day low ${lvl(s.low60)} on ${esc(s.low60_date)}, ${s.days_since_low} session(s) ago, <span style="${tone(s.from_low)}">${pc(s.from_low)}</span> off it</div>
       <div class="small muted">Independent project: not read by the Takeaways. Built ${esc(d.generated)} from public data; NYSE breadth runs 1965 to Feb 2020 (Unicorn) and again from ${esc(s.breadth_live_from || '—')} (WSJ diary), so breadth models are silent in the gap.</div></div>`;
 
+
+    const th = d.thrust;
+    const thT = !th ? '' : `<h3>Is a sharp rebound off a 10%+ low a sign the low is not final? (Report 035 check)</h3>
+      <div class="small">Milton Berg (Report 035, 18 Dec 2026) read the 15-17 Dec rebound as short of a buy signal: a handful of precedents for an 11% decline
+      that held two days with a big day-2 gain went on to lower lows. Tested here on every S&P 500 decline since 1928. Outcomes from the day-2 close, price only;
+      "low broken" = a close below the reaction low within 250 sessions. 1928-1949 is a holdout the rule was never fitted on.</div>
+      ${th.latest ? `<div class="card"><b>Latest:</b> ${th.latest.kind === 'retest' ? `retest of the ${esc(th.latest.prior_low_date)} low (${lvl(th.latest.prior_low)})` : 'first 10%+ low of the decline'}
+        · low ${lvl(th.latest.low)} on ${esc(th.latest.low_date)} (<span style="${tone(th.latest.dd)}">${pc(th.latest.dd)}</span> from the 250-session high)
+        · day 2 ${esc(th.latest.day2)}, <span style="${tone(th.latest.g2)}">${pc(th.latest.g2)}</span> off the low · ${pc(th.latest.since)} since</div>` : ''}
+      ${(th.tables || []).map((t) => `<div class="small" style="margin-top:6px"><b>${esc(t.kind)}</b> · ${esc(t.period)}</div>
+        <table class="grid"><thead><tr><th>Set</th><th class="num">n</th><th class="num">60 sessions, median</th><th class="num">250 sessions, median</th><th class="num">% up after 250</th><th class="num">Worst close in 250, median</th><th class="num">Low broken</th></tr></thead><tbody>
+        ${t.rows.map((r) => `<tr><td>${esc(r.set)}</td><td class="num">${r.n}</td><td class="num" style="${tone(r.f60)}">${pc(r.f60)}</td><td class="num" style="${tone(r.f250)}">${pc(r.f250)}</td><td class="num">${pcu(r.hit250, 0)}</td><td class="num" style="color:var(--neg)">${pc(r.worst)}</td><td class="num">${pcu(r.broken, 0)}</td></tr>`).join('')}
+        </tbody></table>`).join('')}
+      ${(th.ladder || []).length ? `<div class="small" style="margin-top:6px"><b>Does waiting for the lower low pay?</b> First 10%+ low: buy at the day-2 close, or rest an order 5% lower (bought at session 120 if never filled), both held 250 sessions.</div>
+        <table class="grid"><thead><tr><th>Period</th><th class="num">n</th><th class="num">Buy at day 2: median / mean</th><th class="num">Wait 5% lower: median / mean</th><th class="num">Order filled</th></tr></thead><tbody>
+        ${th.ladder.map((r) => `<tr><td>${esc(r.period)}</td><td class="num">${r.n}</td><td class="num">${pc(r.now)} / ${pc(r.now_mean)}</td><td class="num">${pc(r.wait5)} / ${pc(r.wait5_mean)}</td><td class="num">${pcu(r.fill, 0)}</td></tr>`).join('')}
+        </tbody></table>` : ''}
+      <div class="small muted">Reading: almost every first 10%+ low is broken later, with or without a sharp rebound, yet the S&P 500 is usually higher a year on.
+      "Not the final low" is the base rate, not a sell signal; the size of the day-2 rebound does not separate outcomes consistently across the two samples.</div>`;
+
     const bt = d.backtest || [];
     const btT = `<h3>Does it work? Backtest since ${d.library.wf_start}</h3>
       <div class="small">The rebuild reproduces Milton Berg's published record only with hindsight. Chosen year by year with what was known at the time, it trails buy and hold.</div>
@@ -114,7 +134,7 @@
       Today's library: ${d.library.live_models} models. Walk-forward: models are re-chosen each 1 January using only trades already closed.</p>
       <p>Returns are price only (no dividends) for every line, with 3-month T-bills while out. Signals act at the signal day's close.</p></div></details>`;
 
-    el.innerHTML = `<div class="mb-tab">${head}${priceSvg(d.price, d.history, tr)}${btT}${stT}${tdT}${rcT}${trT}${how}</div>`;
+    el.innerHTML = `<div class="mb-tab">${head}${priceSvg(d.price, d.history, tr)}${thT}${btT}${stT}${tdT}${rcT}${trT}${how}</div>`;
   }
 
   async function render(el, deps) {
