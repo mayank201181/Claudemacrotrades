@@ -23,19 +23,28 @@ const rule = {lb:5, h:5, group:'All', med:0.4, hit:100};
 // (including average middles), and select the largest passing date.
 function brute(meta, ups, K, f) {
   const years = meta.entries.slice(0,K).map(d=>+d.slice(0,4));
-  const newest = Math.max(...years);
-  const span = newest - Math.min(...years) + f.lb;
-  const masks = span <= 11 ? Array.from({length:2**(span-1)},(_,i)=>i) : api.signMasks(span);
   const rows = meta.series.filter(s=>f.group==='All'||s.group===f.group);
+  // Enumerate the actual entry-close years. An early January target can
+  // share a December close with the preceding slot, even in a 5Y grid.
+  const closeYear = (s,k,i) => years[k]-1-i-(((s.year_rolls?.[k] || 0) >>> i) & 1);
+  const seen = new Set();
+  for (const s of rows) for (let k=0; k<K; k++) {
+    const values = ups[s.id][k][meta.horizons.indexOf(f.h)].slice(0,f.lb);
+    if (values.length===f.lb && values.every(Number.isFinite))
+      values.forEach((_,i)=>seen.add(closeYear(s,k,i)));
+  }
+  const grid = [...seen].sort((a,b)=>b-a);
+  const span = grid.length;
+  const masks = span <= 11 ? Array.from({length:2**(span-1)},(_,i)=>i) : api.signMasks(span);
   const counts = [];
   for(const mask of masks) {
     let hits = 0;
     for (const s of rows) {
       let best = null;
-      for (const [k,year] of years.entries()) {
+      for (let k=0; k<years.length; k++) {
         const v = ups[s.id][k][meta.horizons.indexOf(f.h)].slice(0,f.lb);
         if(v.length!==f.lb || !v.every(Number.isFinite)) continue;
-        const u = v.map((x,i)=>mask & 2**(newest-year+i) ? -x : x).sort((a,b)=>a-b);
+        const u = v.map((x,i)=>mask & 2**grid.indexOf(closeYear(s,k,i)) ? -x : x).sort((a,b)=>a-b);
         const m = (u[Math.floor((u.length-1)/2)] + u[Math.floor(u.length/2)]) / 2;
         const n = u.filter(x=>x*m>0).length;
         if(n*100 < f.hit*f.lb || Math.abs(m) < f.med*(s.unit==='bp'?10:1)*s.scale) continue;
@@ -76,6 +85,7 @@ test('G2-12 · identical rolled closes share signs and repeated years keep both 
   const single = api.breadth(years,values,1,rule);
   const both = api.breadth(years,values,2,rule);
   assert.deepEqual([...both.counts],[...single.counts]);
+  assert.deepEqual([...both.counts],brute(years,values,2,rule).counts);
   assert.deepEqual([both.span,both.first,both.last],[5,2021,2025]);
   years.series[0].year_rolls[1]=1;
   values[id][0][0][0]=null;
@@ -217,4 +227,15 @@ test('G2-14 · manual local pairs, mixed samples, future exits and mixed edition
   assert.match(compare({...deep,id:'OTHER'}), /withheld/);
   assert.match(compare({...deep,month_end:{unavailable:'Unknown calendar'}}), /Unknown calendar/);
   assert.match(api.monthEnd(deep,fx,meta,0,0,[10,10,10],3,String), /0\/3 years paired/);
+});
+
+test('C17 A1 · unsupported upcoming calendar visible without opening a drawer', async t => {
+  const files = book();
+  files['meta.json'].month_end_unsupported = [{calendar:'FX+INR', year:'2027'}];
+  const {main, click} = await fixture(t, files);
+  for (const view of ['briefing', 'upcoming']) {
+    click('[data-view=' + view + ']');
+    assert.match(main.querySelector('[role=status]').textContent,
+      /Month-end alignment unavailable · FX\+INR 2027 · unsupported calendar year/);
+  }
 });

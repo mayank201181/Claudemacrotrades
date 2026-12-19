@@ -3,6 +3,7 @@
 Run: python -m miltonberg.build --out out
 Independent project tab (owner's ask 17 Dec 2026): not read by the Takeaways or the desk pack."""
 import argparse, datetime as dt, json, pathlib, time
+import exchange_calendars as xcals
 import numpy as np, pandas as pd
 
 from . import data, engine
@@ -28,7 +29,11 @@ def load():
     try:
         rec, stamp = data.wsj_diary()
         m = pd.to_datetime(stamp.replace(' EST', '').replace(' EDT', ''), format='%I:%M %p %m/%d/%y', errors='coerce')
-        if pd.notna(m) and m.hour >= 16 and all(v for v in rec.values()):
+        # WSJ timestamps are New York wall time, including early-close sessions.
+        nyse = xcals.get_calendar('XNYS')
+        if (pd.notna(m) and nyse.is_session(m.normalize())
+                and m.tz_localize(nyse.tz) >= nyse.session_close(m.normalize())
+                and all(v for v in rec.values())):
             live.loc[m.normalize()] = rec
             log('breadth diary', m.date(), rec)
         else:

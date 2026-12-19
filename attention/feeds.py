@@ -7,6 +7,7 @@ from the private digest comparison is copied into the public schema.
 import datetime as dt
 from zoneinfo import ZoneInfo
 
+from cftc_live import legs
 from cftc_live.schedule import expected_report, release_utc
 from .score import report, score, session_age
 
@@ -55,17 +56,20 @@ def extremes(flags, positioning, samples, now):
         weeks = [(dt.date.fromisoformat(d).toordinal() - 1) // 7 for d in dates]
         if len(weeks) != 156 or dates[-1] != c["asof"] or weeks != list(range(weeks[-1] - 155, weeks[-1] + 1)):
             continue
-        # At this cadence the nearest prior report is the same weekday if
-        # available, otherwise the last observation of the preceding week.
-        prior = (obs - dt.timedelta(days=7)).isoformat()
-        week_from = prior if prior in raw else dates[-2]
-        change = c["net"] - raw[week_from][0]
+        # Keep the native chart for levels, the matched tape for all changes.
+        days = sorted(d for d in raw if d <= c["asof"])
+        if not days or days[-1] != c["asof"] or raw[days[-1]][0] != c["net"]:
+            continue
+        prior = legs.week_slots(days, [raw[d][0] for d in days])[:-1]
+        leg = legs.label(c["asof"])
         r = score(c["net"], zip(dates[:-1], values[:-1]),
                   tab="scanner", item_id=c["px"], label=f"{c['label']} · CFTC net",
                   obs_date=obs, as_of=now.date(), lags=(1, 4), stale=c["asof"] < cot,
-                  deltas=(change, c["net"] - values[-5]), lookback="3y", min_n=155,
-                  x=dict(instrument=c["px"], study="CFTC", week_from=week_from, month_from=dates[-5]))
+                  change_slots=prior, lookback="3y", min_n=155,
+                  x=dict(instrument=c["px"], study="CFTC", flow_leg=leg,
+                         week_from=legs.baseline(dates, prior, 1), month_from=legs.baseline(dates, prior, 4)))
         if r:
+            r["reason"] += f" · {leg}"
             r["signal"] = r["signal"] or ("HIGH" if c["flag"] > 0 else "LOW")
             rows.append(r)
     return report(rows, now.date(), built_at=now.isoformat(timespec="seconds"))

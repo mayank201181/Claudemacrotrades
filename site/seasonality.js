@@ -134,9 +134,11 @@
     const late = meta.asof < dueIso;
     const stale = meta.series.filter((s) => s.last < meta.asof).length;
     const cov = meta.coverage || {};
+    const missing = (meta.month_end_unsupported || []).map(x => esc(x.calendar) + ' ' + esc(x.year));
     return `<div class="toolbar" style="margin:0 0 4px"><span class="small">Closes through <b>${esc(meta.asof)}</b> (History database, FX at the 17:00 New York close) · built ${esc(built)} SGT ·
       ${meta.series.length} instruments with 3+ years${cov.short ? ` · <details style="display:inline"><summary style="display:inline;cursor:pointer">${cov.short} below the 3Y + 7d / 500-row minimum</summary><span class="small muted">${(meta.short || []).map(([id, first]) => `${esc(id)} (from ${esc(first)})`).join(', ')}</span></details>` : ''}${cov.error ? ` · ${cov.error} failed` : ''}${stale ? ` · ${stale} behind the latest close` : ''}</span>
       ${late ? `<span class="pill missed">STALE by ${missed} session${missed > 1 ? 's' : ''}: last close ${esc(meta.asof)}, due ${esc(dueIso)}</span>` : ''}
+      ${missing.length ? `<span class="warn" role="status">Month-end alignment unavailable · ${missing.join(', ')} · unsupported calendar year</span>` : ''}
       <button class="ghost small" data-ss-refresh>Refresh</button></div>`;
   }
 
@@ -299,7 +301,7 @@
     const data = d.month_end;
     if (!data || data.unavailable) return esc(data?.unavailable || 'No month-end comparison in this edition.');
     const row = data.entries?.[k];
-    if (row?.unsupported) return esc(data.calendar) + ' · schedule unavailable for this year.';
+    if (row?.unsupported) return esc(data.calendar) + ' · schedule unavailable for ' + esc(String(row.entry || meta.entries[k]).slice(0, 4)) + '.';
     if (!row) return 'No scheduled close yet in the target month.';
     const entry = meta.entries[k];
     if (row.entry !== entry || d.asof !== meta.asof || d.id !== s.id ||

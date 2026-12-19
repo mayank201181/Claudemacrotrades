@@ -919,6 +919,7 @@
   }
   function annualValue(t) {
     const sleeve = isConvex(t) ? 'Premium' : isDurable(t) ? 'Durable' : 'Linear';
+    if (t.carryMark) return {sleeve, r:curR(t), d:t.carryMark.d, stale:t.carryMark.stale, now:Date.now()};
     const live = t.status === 'open' && !t.asofOpen && hasLiveR(t);
     const d = isClosed(t) ? window.MacroDeskYTD.annualDay(t.closed || t.last_seen)
       : live ? d10(sgtTime(t.live.as_of)) : d10(t.marks?.at(-1)?.d);
@@ -1065,12 +1066,14 @@
   };
   const weeklyMark = t => {
     if (t.status !== 'open' || t.asofOpen || t.tclass !== 'macro' || hasLiveR(t)) return null;
+    if (t.carryMark) return t.carryMark.frozen ? null : t.carryMark;
     const m = t.marks?.at(-1);
     return weeklyDate(t, m) && markedR(m.r) ? m : null;
   };
   const curR = (t) => {
     if (isClosed(t)) return n(t.result_r);
     if (t.status !== 'open') return null; // pending, missed, void, vetoed carry no R
+    if (t.carryMark) return t.carryMark.r;
     if (hasLiveR(t)) return n(t.live.r);
     // Only a historical view or the weekly sleeve can use a book mark.
     if (!t.asofOpen) return n(weeklyMark(t)?.r);
@@ -1106,8 +1109,18 @@
   }
   // The hourly mark of an open trade in the latest book; a frozen convexity mark (touched or settled) does not age.
   const liveAsOf = (t) => (t.status === 'open' && hasLiveR(t) && t.live.touched_at == null && t.live.settled_px == null ? Date.parse(t.live.as_of) : NaN);
-  const staleTxt = (t) => markAgeLabel(liveAsOf(t), Date.now(), t);
-  const staleTag = (t) => { const s = staleTxt(t); return s ? ` <b class="ti-lag" title="Hourly mark of ${esc(sgtTime(t.live.as_of))}; expected within the last 2 market hours">${s}</b>` : ''; };
+  function staleTxt(t) {
+    if (!t.carryMark?.stale) return markAgeLabel(liveAsOf(t), Date.now(), t);
+    const age = (Date.parse(viewDay()) - Date.parse(t.carryMark.d)) / 86400000;
+    return age > 0 ? `stale by ${age} day${age === 1 ? '' : 's'}` : 'stale · no hourly mark';
+  }
+  function staleTag(t) {
+    const label = staleTxt(t);
+    if (!label) return '';
+    const title = t.carryMark ? (t.carryMark.frozen ? 'Awaiting the first mark of the new year' : 'Book value only')
+      : `Hourly mark of ${sgtTime(t.live?.as_of)}; expected within the last 2 market hours`;
+    return ` <b class="ti-lag" title="${esc(title)}">${label}</b>`;
+  }
   function staleBanner(data) {
     if (data.asof) return '';
     const rows = (data.trades || []).filter((t) => Number.isFinite(liveAsOf(t)));
@@ -1195,7 +1208,9 @@
     const unmarked = rows.filter((t) => curR(t) == null).length;
     const total = unmarked || !fresh.length ? null : fresh.reduce((a, t) => a + curR(t), 0);
     const weekly = fresh.map(t => d10(weeklyMark(t)?.d)).filter(Boolean).sort();
+    const frozen = fresh.filter(t => t.carryMark?.frozen).map(t => t.carryMark.d).sort();
     const note = (stale ? ` <b class="ti-lag">(${stale} stale excluded)</b>` : '')
+      + (frozen.length ? ` · ${frozen.length} at year-end freeze (oldest ${esc(frozen[0])})` : '')
       + (weekly.length ? ` · ${weekly.length > 1 ? 'oldest ' : ''}weekly mark ${esc(weekly[0])}` : '');
     return { fresh, unmarked, total, note };
   }
@@ -1225,7 +1240,7 @@
         || +t.entry !== Math.round(+t.meta.spot_ref * 1e6) / 1e6));
     for (const t of open) {
       const live = !data.asof && hasLiveR(t) && t.live;
-      const m = t.marks?.at(-1);
+      const m = t.carryMark || t.marks?.at(-1);
       const frozen = live && (live.touched_at != null || live.settled_px != null);
       const fx = /^(?:[A-Z]{3}){1,2}=X$/i.test(t.proxy?.trim());
       let ms = live && Date.parse(live.touched_at || live.as_of);
@@ -1244,17 +1259,18 @@
       const fill = d10(t.filled), stampFill = cardInstant(t.filled);
       if (unmapped(t) || !Number.isFinite(curR(t)) || !markDay(on) || on > date || !markDay(fill)
           || (t.filled !== fill && !Number.isFinite(stampFill)) || stampFill > Date.now() ||
-          (live ? fill > on || stampFill > ms : !weeklyDate(t, m) || !markedR(m.r))) {
+          (live ? fill > on || stampFill > ms : (!t.carryMark?.frozen && !weeklyDate(t, m)) || !markedR(m.r))) {
         unpriced.push(t); continue;
       }
       // Keep the original total and its explicit full-R fallback intact. No ITD in YTD components.
-      if (t.carry?.missing || on < start || (start && !markDay(fill) && !t.carry)) { missing.push(t); continue; }
-      const basis = isConvex(t) ? (live ? 'Modeled' : 'Modeled book') : live ? 'Hourly'
+      if (t.carry?.missing || (on < start && !t.carryMark?.frozen) || (start && !markDay(fill) && !t.carry)) { missing.push(t); continue; }
+      const basis = t.carryMark?.frozen ? 'Year-end freeze' : isConvex(t) ? (live ? 'Modeled' : 'Modeled book') : live ? 'Hourly'
         : t.tclass === 'macro' ? 'Weekly' : 'Book';
       if (!groups.has(basis)) groups.set(basis, []);
       const row = { t, at: stamp || on, frozen };
       groups.get(basis).push(row);
       included++;
+      if (t.carryMark?.frozen) continue;
       // Require a unique identity, an earlier session after the fill, and no intervening roll.
       const prev = live ? { d: live.daily_close_d, r: live.daily_r } : t.marks.at(-2);
       if (markDay(prev?.d) && prev.d >= start && prev.d < on) priorDates.add(prev.d);
@@ -1469,7 +1485,9 @@
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
           <td class="num hide-sm">${fmt(t.rr)}</td>
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
-          <td class="num">${weekly ? lvl(weekly.mark) : t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}<div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div></td>
+          <td class="num">${t.carryMark ? carryCell(t) : `
+            ${weekly ? lvl(weekly.mark) : t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}
+            <div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div>`}</td>
           <td class="num ${cls(r)}">${rCell(t, r)}</td>
         </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
@@ -1510,12 +1528,18 @@
         <td class="num">${esc(g.strike || '—')}${mark != null ? `<div class="muted small">(${esc(awayTxt(t, mark))})</div>` : ''}</td>
         <td class="num hide-sm">${fmt(t.rr)}</td>
         <td class="num hide-sm">${pTxt} / ${fmtR(t.ev)}${thinTag(t)}</td>
-        <td class="num">${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}<div class="muted small">${live ? `${ago(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div></td>
+        <td class="num">${t.carryMark ? carryCell(t) : `
+          ${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}
+          <div class="muted small">${live ? `${ago(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div>`}</td>
         <td class="num ${cls(r)}">${rCell(t, r)}</td>
       </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
   }
 
   // A trade carried into the year (YTD view): the mark it counts from.
+  function carryCell(t) {
+    const m = t.carryMark;
+    return `${lvl(m.mark)}<div class="small muted">${m.frozen ? 'frozen' : 'book'} ${esc(m.d)}${m.stale ? ' ·' + staleTag(t) : ''}</div>`;
+  }
   function carryTag(t) {
     const c = t.carry;
     if (!c) return '';

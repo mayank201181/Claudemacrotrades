@@ -66,9 +66,15 @@ def breadth_components(b):
     upd = b['upv'] / b['dnv'].where(b['dnv'] > 0)
     out['NYSE_10to1_UpVolDay'] = upd >= 10
     out['NYSE_9to1_DownVolDay'] = (b['dnv'] / b['upv'].where(b['upv'] > 0)) >= 9
-    out['NYSE_Two10to1_in10'] = (upd >= 10).astype(int).rolling(10).sum() >= 2
+    # Preserve missing ratios through the comparison so a gap resets the count.
+    up10 = (upd >= 10).astype(float).where(upd.notna())
+    out['NYSE_Two10to1_in10'] = up10.rolling(10).sum() >= 2
     ad = b['adv'] / (b['adv'] + b['dec'])
-    ema = ad.ewm(span=10, adjust=False).mean()
+    # Pandas EWM carries its last value across missing rows. Seed each
+    # contiguous run separately so the minimum needs ten fresh sessions.
+    missing = ad.isna()
+    runs = missing.ne(missing.shift()).cumsum()
+    ema = ad.groupby(runs).transform(lambda run: run.ewm(span=10, adjust=False).mean())
     out['NYSE_ZweigThrust'] = (ema >= 0.615) & (ema.rolling(10).min() <= 0.40)
     trin = (b['adv'] / b['dec']) / (b['upv'] / b['dnv'])
     t10 = trin.rolling(10).mean()

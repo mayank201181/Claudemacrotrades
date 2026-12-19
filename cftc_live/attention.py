@@ -8,10 +8,10 @@ import datetime as dt
 import json
 import math
 from pathlib import Path
-from statistics import stdev
 from zoneinfo import ZoneInfo
 
 from attention.score import percentile, report, score, write_report
+from . import legs
 from .schedule import WIN, expected_report, release_utc, week
 
 LABEL = {"lev": "Leveraged funds", "am": "Asset managers", "dealer": "Dealers",
@@ -35,23 +35,25 @@ def _crowd(p):
     return "top decile" if p >= 90 else "bottom decile" if p <= 10 else "middle"
 
 
-def _flip(m, g, dates, nets, rank):
-    # A Wednesday report replaces Monday on the chart. Its sign or decile
-    # can still have changed since Monday. Compare the two prints against
-    # identical prior weeks in that case, rolling back a week otherwise.
-    for prior, delta in ((m["prev"], g["chg_last"]), (m["wk_ago"], g["chg"])):
-        if not prior or prior >= m["d"] or delta is None or not math.isfinite(delta):
-            continue
-        lag = week(m["d"]) - week(prior)
-        if lag > 1:
-            continue
-        previous = nets[-1] - delta
-        if previous * nets[-1] < 0:
-            return ("short to long" if nets[-1] > 0 else "long to short"), prior
-        if _complete(dates, nets, N + lag):
-            before = _crowd(percentile(nets[-N-lag:-1-lag], previous))
-            if before != _crowd(rank):
-                return f"{before} to {_crowd(rank)}", prior
+def _prior(m, h, group, g):
+    # The table has the true 1w net even when the chart has replaced a
+    # Monday. Older Monday comparators for 2–4w moves come from the same build.
+    prior = legs.week_slots(h["d"], h[group], extra=h.get("same_weekday", {}).get(group))[:-1]
+    delta = g["chg"]
+    prior[-1] = (g["net"] - delta if legs.matched(m["d"], m["wk_ago"])
+                 and delta is not None and math.isfinite(delta) else None)
+    return prior
+
+
+def _flip(m, previous, dates, nets, rank):
+    if previous is None:
+        return None, None
+    if previous * nets[-1] < 0:
+        return ("short to long" if nets[-1] > 0 else "long to short"), m["wk_ago"]
+    if _complete(dates, nets, N + 1):
+        before = _crowd(percentile(nets[-N-1:-2], previous))
+        if before != _crowd(rank):
+            return f"{before} to {_crowd(rank)}", m["wk_ago"]
     return None, None
 
 
@@ -61,25 +63,11 @@ def net_change(m, h, group, g):
     day, net = m["d"], g["net"]
     if not _complete(dates, values, N) or dates[-1] != day or net != values[-1]:
         return None
-    # Wednesday replaces Monday on the chart. A decile transition alone
-    # does not qualify, and must not mask a genuine change since last week.
-    for prior, delta in ((m["prev"], g["chg_last"]), (m["wk_ago"], g["chg"])):
-        if (prior and prior < day and week(day) - week(prior) <= 1
-                and delta is not None and math.isfinite(delta) and net * (net - delta) < 0):
-            return "FLIP", 1 if net > 0 else -1, "CFTC flip"
-    history, largest, weeks = values[-N:-1], 0, None
-    for lag in (1, 2, 3):
-        move = net - values[-lag-1]
-        if lag == 1:
-            if not m["wk_ago"] or week(day) - week(m["wk_ago"]) != 1 or g["chg"] is None:
-                continue
-            move = g["chg"]
-        sd = stdev(b - a for a, b in zip(history, history[lag:]))
-        if sd and math.isfinite(move) and abs(move / sd) > abs(largest):
-            largest, weeks = move / sd, lag
-    if abs(largest) >= 2:
-        signal, side = ("SURGE", 1) if largest > 0 else ("DROP", -1)
-        return signal, side, f"CFTC {weeks}w {largest:+.1f}σ"
+    move = legs.classify(net, _prior(m, h, group, g))
+    if move:
+        signal, side, weeks, size = move
+        text = "flip" if signal == "FLIP" else f"{weeks}w {size:+.1f}σ"
+        return signal, side, f"CFTC {text} · {legs.label(day)}"
     return None
 
 
@@ -94,23 +82,20 @@ def _candidate(m, h, group, g, as_of, expected, *, include_quiet=False):
     if g["p3y"] != ranks["p3y"]:
         return None
 
-    # A Monday's nearest-week baseline may be last Monday, which the weekly
-    # chart has already replaced with Wednesday. Use the table's Δ wk, never
-    # Δ last, over the sd of past weekly changes. Four weeks use the chart.
-    prior = m["wk_ago"]
-    change = g["chg"] if prior and week(prior) == week(obs) - 1 else None
-    flip, flip_from = _flip(m, g, dates, nets, ranks["p3y"])
-
+    prior = _prior(m, h, group, g)
+    flip, flip_from = _flip(m, prior[-1], dates, nets, ranks["p3y"])
     row = score(net, zip(dates[-N:-1], nets[-N:-1]), tab="cftc", item_id=key,
                 label=f"{key} · {LABEL[group]}", obs_date=obs, as_of=as_of,
                 stale=obs < expected, flip=bool(flip), lags=(1, 4),
-                deltas=(change, net - nets[-5]), lookback="3y",
+                change_slots=prior, lookback="3y",
                 x=dict(instrument=MARKET.get(key, key), group=group, flip=flip,
-                       flip_from=flip_from, week_from=prior, month_from=dates[-5], **ranks))
+                       flip_from=flip_from, week_from=legs.baseline(dates, prior, 1),
+                       month_from=legs.baseline(dates, prior, 4),
+                       flow_leg=legs.label(obs), **ranks))
     if not row or (not row["signal"] and not include_quiet):
         return None
     side = "long" if net > 0 else "short" if net < 0 else "flat"
-    parts = [f"3y net p{ranks['p3y']:g} (net {side})"]
+    parts = [f"3y net p{ranks['p3y']:g} (net {side})", legs.label(obs)]
     if flip:
         parts.append(f"{flip} vs {flip_from}")
     for tag, field in (("1w", "chg_1w_sd"), ("4w", "chg_1m_sd")):

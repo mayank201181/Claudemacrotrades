@@ -362,7 +362,8 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
     changed={(w['country'],w['indicator']):w['since_utc'] for w in csv.DictReader(cf.open(encoding='utf-8'))} if cf.exists() else {}
     for r in sorted(rows,key=spec):
         k=(r['country'],r['indicator']); code='/'.join(k)
-        body,meta=known[finals.get(k) or resolved.get(k) or spec(r)]
+        request = finals.get(k) or resolved.get(k) or spec(r)
+        body,meta=known[request]
         last=prior.get(code) or {}
         horizon = cutoff
         # SGS 432 can include the next local policy day after midnight SGT.
@@ -377,7 +378,11 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         # and its date never blocks the new one (30 Nov 2026: five A36 lines showed the old aggregator value).
         if (last.get('module') and last['module']!=r['module']) or last.get('last_success_utc','')<changed.get(k,''): last={}
         try:
-            if k in errors or meta.get('error'):raise ValueError(errors.get(k) or meta['error'])
+            # Only an unpublished January file may use December on its own.
+            # A refused request or malformed curve must still fail closed.
+            missing = request in prior_year and (
+                meta['http'] == 404 or (not meta.get('error') and not body.removeprefix(b'\xef\xbb\xbf').strip()))
+            if not missing and (k in errors or meta.get('error')):raise ValueError(errors.get(k) or meta['error'])
             parsed_row = {**r, 'indicator': r.get('parser_indicator') or r['indicator']}
             if (r['country'] != 'India' and r['indicator'] == 'interbank_3m'
                     and urlsplit(r['url']).netloc == 'sdmx.oecd.org'):
@@ -389,13 +394,15 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 local = datetime.fromisoformat(meta['fetch_utc']).astimezone(ZoneInfo('Europe/London'))
                 if not modules[r['module']].released(r['_survey'], cutoff, local):
                     raise ValueError('Survey publication not yet due')
-            data=modules[r['module']].parse(body, parsed_row)
+            data = [] if missing else modules[r['module']].parse(body, parsed_row)
             previous_hash = None
-            if spec(r) in prior_year and data:
-                prior_body, receipt = base[prior_year[spec(r)]]
+            if request in prior_year:
+                prior_body, receipt = base[prior_year[request]]
                 if not receipt.get('error'):
-                    tail = modules[r['module']].parse(prior_body, parsed_row)
+                    tail = modules[r['module']].parse(prior_body, dict(parsed_row, _fetched_utc=receipt['fetch_utc']))
                     if tail and all(d.startswith(str(ny.year - 1)) for d, _ in tail):
+                        if not data:  # Includes a header-only CSV or a print before the NY close.
+                            request, meta = prior_year[request], receipt
                         data = (tail + data)[-90:]
                         previous_hash = receipt.get('sha256')
             points={}
@@ -411,7 +418,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             if previous_hash:
                 out['prior_year_sha256'] = previous_hash
             if last.get('observation_date','')>out['observation_date']:
-                source=(finals.get(k) or resolved.get(k) or spec(r))[1]
+                source=request[1]
                 # Compare a previously spliced release with the *merged* series.
                 # Never waive an independently observed aggregator reversal.
                 if (k in targets and last.get('splice_date') and
@@ -428,7 +435,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         # A retained line keeps the unit it was computed in, so an old raw level is never shown under a new y/y unit.
         out.update(country=r['country'],indicator=r['indicator'],unit=out.get('unit') or r['unit'],frequency=r['frequency'],as_of=cutoff,
                    observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days if out.get('observation_date') else None,
-                   last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
+                   last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=request[1])
         # A failed request for a new appendix must not move the old print's link.
         preserve_edition = r['module'] == 'fd_fm_pdf' and r['country'] != 'India'
         if out['state'] == 'retained' and last.get('source_url') and (last.get('source_agency') or preserve_edition):

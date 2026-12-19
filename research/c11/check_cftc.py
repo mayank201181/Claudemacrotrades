@@ -8,6 +8,9 @@ import json
 from pathlib import Path
 from statistics import median, stdev
 
+from attention.score import TOP
+from cftc_live import legs
+
 
 def check(source, output):
     doc = json.loads(output.read_text())
@@ -15,7 +18,7 @@ def check(source, output):
     charts = json.loads((source / "hist.json").read_text())
     meta = table["meta"]
     assert doc["built_at"] == meta["generated"]
-    assert len(doc["rows"]) == min(10, doc["count"]) > 0
+    assert len(doc["rows"]) == min(TOP, doc["count"]) > 0
     markets = {r["key"]: r for r in table["rows"]}
     for r in doc["rows"]:
         key, group = r["id"], r["x"]["group"]
@@ -33,10 +36,14 @@ def check(source, output):
         mad = median(abs(x - center) for x in prior)
         if mad:
             assert abs((g["net"] - center) / (1.4826 * mad) - r["z"]) <= .00051
-        for lag, field, change in ((1, "chg_1w_sd", g["chg"]), (4, "chg_1m_sd", g["net"] - prior[-4])):
-            sd = stdev(b - a for a, b in zip(prior, prior[lag:]))
-            if sd and change is not None:
-                assert abs(change / sd - r[field]) <= .00051
+        h = charts[key]
+        slots = legs.week_slots(h["d"], h[group], extra=h.get("same_weekday", {}).get(group))[:-1]
+        for lag, field in ((1, "chg_1w_sd"), (4, "chg_1m_sd")):
+            samples = legs.deltas(slots, lag)
+            if slots[-lag] is None or len(samples) < 10 or not stdev(samples):
+                assert r[field] is None
+            else:
+                assert abs((g["net"] - slots[-lag]) / stdev(samples) - r[field]) <= .00051
         print(r["obs_date"], r["label"], r["signal"], r["score"], r["reason"])
 
 

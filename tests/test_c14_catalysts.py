@@ -7,6 +7,7 @@ import pytest
 from attention import catalysts as c
 from attention import catalyst_inputs as inputs
 from cftc_live.attention import net_change
+from cftc_live.schedule import SEMIWEEKLY_FROM, release_utc
 from scripts.deskpack import deskpack
 
 NOW = datetime.fromisoformat("2026-12-18T06:30:00+08:00")
@@ -181,13 +182,14 @@ def test_drivers_leader_is_only_a_candidate_not_proof_of_a_turn():
 def cot_fixture():
     # Weekly chart ending on a Wednesday. A previous Monday no longer
     # appears in the chart but was the participant's last published net.
-    start = date(2026, 12, 16)
-    days = [str(start - timedelta(weeks=w)) for w in range(155, -1, -1)]
-    values = [(i*13) % 73 - 36 for i in range(155)] + [1]
+    start = SEMIWEEKLY_FROM + timedelta(weeks=5, days=2)
+    days = [str(d if d >= SEMIWEEKLY_FROM else d - timedelta(days=1))
+            for d in (start - timedelta(weeks=w) for w in range(155, -1, -1))]
+    values = [(i*13) % 73 - 36 for i in range(154)] + [-1, 1]
     from attention.score import percentile
     g = dict(net=1, chg_last=2, chg=1-values[-2], p3y=round(percentile(values[:-1], 1), 1))
-    contract = dict(key="JPY", d=days[-1], wk_ago=days[-2], prev="2026-12-14", g={"lev": g, "am": g.copy()})
-    meta = dict(generated="2026-12-18T20:30:00+00:00", report_date=days[-1])
+    contract = dict(key="JPY", d=days[-1], wk_ago=days[-2], prev=str(start - timedelta(days=2)), g={"lev": g, "am": g.copy()})
+    meta = dict(generated=release_utc(start).isoformat(), report_date=days[-1])
     return dict(meta=meta, rows=[contract]), {"JPY": dict(d=days, lev=values, am=values.copy())}
 
 
@@ -201,7 +203,8 @@ def test_cftc_sign_and_all_group_change_histories_only_after_release():
     assert all(r["x"]["direction"] == 1 and r["signal"] == "FLIP" for r in rows)
     assert not any({"net", "chg", "chg_last"} & (set(r) | set(r["x"])) for r in rows)
     focus = dict(rows[0], score=80, x=dict(instrument="USDJPY", group="lev", flip="short to long"))
-    tagged = c.tag([focus], [event()], {}, {"JPYUSD": dict(turn=-1)}, changes=rows,
+    upcoming = event(when=str(cutoff.date() + timedelta(days=3)))
+    tagged = c.tag([focus], [upcoming], {}, {"JPYUSD": dict(turn=-1)}, changes=rows,
                    now=cutoff, history=None)
     assert len(tagged) == 2 and "change_only" not in tagged[0]["x"]
     assert tagged[1]["x"]["change_only"] and tagged[1]["desk_rank"] is None
@@ -232,10 +235,12 @@ def test_cftc_three_week_move_uses_prior_dispersion_and_no_gap():
     from statistics import stdev
     prior = values[:-1]
     moves = [1, values[-1]-values[-3], values[-1]-values[-4]]
-    largest, lag = max((d / stdev(b-a for a, b in zip(prior, prior[k:])), k)
+    # Exclude all changes crossing the reporting switch.
+    largest, lag = max((d / stdev(b-a for part in (prior[:-5], prior[-5:])
+                                  for a, b in zip(part, part[k:])), k)
                        for k, d in enumerate(moves, 1))
     assert lag == 3 and largest >= 2
-    assert net_change(m, h, "lev", g) == ("SURGE", 1, f"CFTC 3w {largest:+.1f}σ")
+    assert net_change(m, h, "lev", g) == ("SURGE", 1, f"CFTC 3w {largest:+.1f}σ · Wed vs Wed")
     h["d"][-3] = h["d"][-4]
     assert net_change(m, h, "lev", g) is None
 

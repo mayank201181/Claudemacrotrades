@@ -28,8 +28,8 @@ def edition(current=120, monday=80, wednesday=False):
     return dict(meta=meta, rows=[m]), {"JPY": dict(d=dates, lev=nets)}
 
 
-def test_monday_uses_nearest_week_and_strictly_prior_dispersion():
-    table, hist = edition()
+def test_monday_uses_matching_week_and_strictly_prior_dispersion():
+    table, hist = edition(monday=17)
     doc = build(table, hist)
     row, = doc["rows"]
     assert doc["count"] == 1 and row["x"]["instrument"] == "USDJPY"
@@ -37,19 +37,21 @@ def test_monday_uses_nearest_week_and_strictly_prior_dispersion():
     assert row["x"]["n"] == 155 and row["age"] == 3 and not row["stale"]
     assert row["obs_date"] == table["meta"]["report_date"]
     assert all(row["x"][k] == 100 for k in ("p1y", "p3y", "p5y"))
-    prior = hist["JPY"]["lev"][-156:-1]
-    for field, lag, delta in (("chg_1w_sd", 1, 120 - 80), ("chg_1m_sd", 4, 120 - prior[-4])):
-        std = stdev(b - a for a, b in zip(prior, prior[lag:]))
-        assert row[field] == pytest.approx(delta / std, abs=.00051)
+    prior = hist["JPY"]["lev"][-156:-2]  # all Tuesdays, omit the cadence transition
+    std = stdev(b - a for a, b in zip(prior, prior[1:]))
+    assert row["chg_1w_sd"] == pytest.approx((120 - 17) / std, abs=.00051)
+    assert row["chg_1m_sd"] is None and row["x"]["month_from"] is None
     assert not {"net", "long", "short", "oi"} & row["x"].keys()
     json.dumps(doc, allow_nan=False)
 
 
-def test_wednesday_sign_flip_since_monday_without_double_counting_the_week():
+def test_wednesday_flip_requires_previous_wednesday_even_when_monday_disagrees():
     table, hist = edition(current=25, monday=-7, wednesday=True)
+    assert not build(table, hist)["rows"]
+    table, hist = edition(current=-25, monday=-7, wednesday=True)
     row, = build(table, hist)["rows"]
-    assert row["signal"] == "FLIP" and row["x"]["flip"] == "short to long"
-    assert row["x"]["flip_from"] == table["rows"][0]["prev"]
+    assert row["signal"] == "FLIP" and row["x"]["flip"] == "long to short"
+    assert row["x"]["flip_from"] == table["rows"][0]["wk_ago"]
     assert row["chg_1w_sd"] < 0 and row["x"]["n"] == 155
 
 

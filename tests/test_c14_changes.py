@@ -16,21 +16,20 @@ from research.c14 import changes as ch, changes_weekly as wk
 
 def test_strict_net_flip_precedes_a_large_move_and_can_follow_a_second_report():
     values = [10 + i % 5 for i in range(155)] + [1]
-    assert ch.net_change(values, 2, 0) == ("net_flip", "FLIP", 1)
-    assert ch.net_change(values, 0, 2) == ("net_flip", "FLIP", 1)
-    assert ch.net_change(values[:-1] + [-100], -111, -111) == ("net_flip", "FLIP", -1)
-    assert ch.net_change([1] * 155 + [0], -1, -1) is None
-    assert ch.net_change([1] * 156, 0, 0) is None
+    assert ch.net_change(values, values[:-2] + [-1]) == ("net_flip", "FLIP", 1)
+    assert ch.net_change(values[:-1] + [-100]) == ("net_flip", "FLIP", -1)
+    assert ch.net_change([1] * 155 + [0]) is None
+    assert ch.net_change([1] * 156) is None
     for invalid in ([], [1] * 155, [1] * 155 + [np.nan]):
         with pytest.raises(ValueError, match="complete"):
-            ch.net_change(invalid, 0, 0)
+            ch.net_change(invalid)
 
 
 @pytest.mark.parametrize("lag", [2, 3])
 def test_largest_lag_can_reverse_the_weekly_change(lag):
     prior = [50 + 10 * (i % lag) + i % (5 - lag) for i in range(155)]
     delta = 55 - prior[-1]
-    assert ch.net_change(prior + [55], delta, delta) == (f"net_{lag}w", "DROP", -1)
+    assert ch.net_change(prior + [55]) == (f"net_{lag}w", "DROP", -1)
     # The two-week case rises over one week, but falls by more than
     # two prior two-week standard deviations over the chosen span.
     assert (delta > 0) == (lag == 2)
@@ -42,23 +41,30 @@ def test_cftc_threshold_is_not_applied_to_rounded_fields():
     sd = stdev(b - a for a, b in zip(prior, prior[1:]))
     delta = int(2 * sd)
     assert delta / sd < 2 and round(delta / sd, 3) == 2
-    assert ch.net_change(prior + [prior[-1] + delta], delta, delta) is None
+    assert ch.net_change(prior + [prior[-1] + delta]) is None
     delta += 1
-    assert ch.net_change(prior + [prior[-1] + delta], delta, delta) == ("net_1w", "SURGE", 1)
+    assert ch.net_change(prior + [prior[-1] + delta]) == ("net_1w", "SURGE", 1)
 
 
 def history():
-    monday = date(2026, 12, 14)
-    days = [monday + timedelta(days=1, weeks=-k) for k in range(155, 0, -1)]
+    monday = date(2027, 1, 11)
+    # Include earlier observations of *both* weekdays. A short Monday
+    # follows a long Monday, a long Wednesday follows a short Wednesday.
+    days = [monday + timedelta(days=1, weeks=-k) for k in range(155, 4, -1)]
+    positions = [i % 21 + 1 for i in range(len(days))]
+    for k in range(4, 0, -1):
+        days.extend(monday + timedelta(days=d, weeks=-k) for d in (0, 2))
+        positions.extend([k, -k])
     days.extend((monday, monday + timedelta(days=2)))
-    return {"d": [d.isoformat() for d in days],
-            "lev": [i % 21 + 1 for i in range(155)] + [-10, 100]}
+    return {"d": [d.isoformat() for d in days], "lev": positions + [-10, 100]}
 
 
 def test_quiet_native_row_can_have_a_three_week_drop():
-    hist = {"d": history()["d"][:-1], "lev": [50 + 10 * (i % 3) + i % 2 for i in range(155)] + [55]}
-    assert cftc._winner("JPY", hist, 155, date(2026, 12, 16)) is None
-    row, = ch.readings("JPY", "FX", "tff", hist, "2026-12-16", "NY roll")
+    # Ordinary weekly history before the switch.
+    hist = {"d": [str(date(2026, 12, 8) - timedelta(weeks=i)) for i in range(155, -1, -1)],
+            "lev": [50 + 10 * (i % 3) + i % 2 for i in range(155)] + [55]}
+    assert cftc._winner("JPY", hist, 155, date(2026, 12, 11)) is None
+    row, = ch.readings("JPY", "FX", "tff", hist, "2026-12-11", "NY roll")
     assert row.score < 60
     assert (row.kind, row.signal, row.direction) == ("net_3w", "DROP", -1)
 
@@ -69,18 +75,18 @@ def test_release_clock_and_replacement_do_not_leak_into_monday():
     def replay(as_of, key="JPY", asset="FX"):
         return list(ch.readings(key, asset, "tff", hist, as_of, "NY roll"))
 
-    assert not replay("2026-12-15")
-    first, = replay("2026-12-16")
-    assert first.obs == "2026-12-14" and first.available == first.release == "2026-12-16"
+    assert not replay("2027-01-12")
+    first, = replay("2027-01-13")
+    assert first.obs == "2027-01-11" and first.available == first.release == "2027-01-13"
     assert first.direction == -1
-    assert first.score == cftc._winner("JPY", hist, 155, date(2026, 12, 16))["score"]
-    assert replay("2026-12-16", "UST10", "Rates")[0].available == "2026-12-17"
-    a, b = replay("2026-12-18")
+    assert first.score == cftc._winner("JPY", hist, len(hist["d"])-2, date(2027, 1, 13))["score"]
+    assert replay("2027-01-13", "UST10", "Rates")[0].available == "2027-01-14"
+    a, b = replay("2027-01-15")
     assert a == first and b.kind == "net_flip" and b.direction == 1
     hist["lev"][-1] = -10_000
-    assert replay("2026-12-16") == [first]
+    assert replay("2027-01-13") == [first]
     hist["lev"][50] = None
-    assert not replay("2026-12-18")
+    assert not replay("2027-01-15")
 
 
 def test_cooldown_distinguishes_groups_and_caps_roll():
@@ -96,7 +102,7 @@ def test_cooldown_distinguishes_groups_and_caps_roll():
 
 
 def test_c13_extreme_is_not_duplicated_and_nonwinner_uses_own_sign(tmp_path, monkeypatch):
-    ctx = Replay(tmp_path / "inputs", tmp_path / "cache", "2026-12-31")
+    ctx = Replay(tmp_path / "inputs", tmp_path / "cache", "2027-01-31")
     prices = pd.Series(100 + np.sin(np.arange(100)), index=pd.bdate_range(end=ctx.as_of, periods=100))
     ctx.add_price("JPYUSD", prices, "%", "NY roll")
     market = next(x for x in ch.MARKETS if x[0] == "JPY")
@@ -111,7 +117,7 @@ def test_c13_extreme_is_not_duplicated_and_nonwinner_uses_own_sign(tmp_path, mon
     assert original.group == "lev" and original.score >= 60
     native = pd.DataFrame([dict(id="JPY", metric="lev", obs_date=original.obs, event=123, score=original.score)])
     overlay, added = ch.cot(ctx, native, mapping)
-    assert overlay.values.tolist() == [[123, "net_flip", "2026-12-16"]]
+    assert overlay.values.tolist() == [[123, "net_flip", "2027-01-13"]]
     r, = added.itertuples(index=False)
     assert (r.metric, r.direction, r.entry_date) == ("nc", 1, original.release)
     i = prices.index.get_loc(r.entry_date)

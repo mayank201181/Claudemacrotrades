@@ -206,7 +206,31 @@ def pct10(row):
     return row.get("pct") if p is None else p
 
 
-def cftc_line(now):
+def cftc_flow(rows, date):
+    """One same-weekday, non-Treasury speculative flow from a verified release."""
+    day = dt.date.fromisoformat(date)
+    prior = (day - dt.timedelta(weeks=1)).isoformat()
+    leg = {0: "Mon vs Mon", 1: "weekly", 2: "Wed vs Wed"}.get(day.weekday())
+    candidates = []
+    for r in rows:
+        if (not leg or r.get("flow_leg") != leg or r.get("d") != date or r.get("wk_ago") != prior
+                or r.get("grp") == "UST" or not re.fullmatch("[A-Z0-9_]{1,16}", r.get("key", ""))):
+            continue
+        group = "lev" if r.get("report") == "tff" else "mm"
+        g = r.get("g", {}).get(group, {})
+        z, n = g.get("fz"), g.get("flow_n")
+        if (not g.get("flow_span") and type(z) in (int, float) and abs(z) <= 13
+                and type(n) is int and 100 <= n <= 156):
+            candidates.append((abs(z), r["key"], group, z, n))
+    title = f"C FLOW · {date}"
+    if not candidates:
+        return title + " · no complete weekly comparison"
+    _, key, group, z, n = max(candidates)
+    return (f"{title} · largest absolute non-Treasury speculative flow z · {key} {group} {z:+.2f} "
+            f"({leg} from {prior}, {n} weekly changes)")
+
+
+def cftc_line(now, *, include_flow=False):
     """One non-Treasury gap. Print matched ranks only before the next scheduled release."""
     try:
         data = get("cftc-data/cftc.json", timeout=12)
@@ -218,6 +242,7 @@ def cftc_line(now):
                 dt.datetime.fromisoformat(m["generated"].replace("Z", "+00:00")) <= now <
                 dt.datetime.fromisoformat(m["next_release_utc"])):
             return title + " · stale or unverified release, comparisons withheld"
+        flow = "\n" + cftc_flow(data["rows"], date) if include_flow else ""
         eligible = []
         for r in data["rows"]:
             j = r.get("joint", {})
@@ -228,11 +253,11 @@ def cftc_line(now):
             if all(0 <= x <= 100 for x in p + [j["gap"]]) and -100 <= j["chg4"] <= 100:
                 eligible.append((j["gap"], r["key"], p, j["chg4"], dt.date.fromisoformat(j["prev_d"])))
         if not eligible:
-            return title + " · no complete joint comparison"
+            return title + " · no complete joint comparison" + flow
         gap, key, p, delta, prev = max(eligible)
         return (f"{title} · widest non-Treasury net/OI rank gap with Δ4w · {key} {gap:.1f} pts "
                 f"({delta:+.1f} vs {prev}) · lev/AM/Legacy NC {'/'.join(f'{v:.1f}' for v in p)} "
-                "on 156 common weeks, categories overlap")
+                "on 156 common weeks, categories overlap" + flow)
     except Exception:
         return f"C CFTC · unavailable as of {now.date()} UTC"
 
@@ -479,6 +504,11 @@ def seasonality(today):
     idx = entries.index(target.isoformat())
     if idx:
         state += " (STALE by one weekday, Upcoming calendar only)"
+    missing = sorted({x["calendar"] for x in meta.get("month_end_unsupported", [])
+                      if isinstance(x, dict) and x.get("year") == str(target.year)
+                      and isinstance(x.get("calendar"), str) and re.fullmatch(r"[A-Z0-9+]{2,32}", x["calendar"])})
+    if missing:
+        state += f" (month-end alignment unavailable {target.year} for {', '.join(missing)})"
     digest = meta.get("sha256", {}).get("upcoming.json")
     if not digest:
         return state + " (unverified edition, rows withheld)", []
@@ -695,7 +725,7 @@ def main(cutoff=None):
     print()
     print("0 INDEX (data branches; the Drive and email inputs are checked by the run's own searches)")
     print("\n".join("- " + x for x in index))
-    print(cftc_line(cutoff.astimezone(dt.timezone.utc)))
+    print(cftc_line(cutoff.astimezone(dt.timezone.utc), include_flow=True))
     print()
     print("1 COUNTRIES (20-country page, Astra A29-A46)")
     print("\n".join(sec1))
