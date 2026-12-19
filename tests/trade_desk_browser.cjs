@@ -25,7 +25,7 @@ const TB = [
   `<p>${B('ARMED')} (not cards)<br>ARMED ${B('short FFF · trigger a close below 1.234')} · expires 31 Dec<br>ARMED ${B('long GGG')} (fired 8 Dec; ${B('not carded: cap full')})<br>${B('dropped: long HHH')}</p>`,
   `<p>${B('WASHOUT WATCH')}<br>AB=X down ext -2.4 · boundary made-up date · crowding made up — ${B('X07 holds the other side')}<br>CC=X up ext +1.1 · boundary later · crowding price only · DX-Y.NYB up ext +2.0 · boundary later · crowding price only</p>`,
 ].join('\n');
-const SECTIONS = [{ title: 'CONDITIONAL SETUPS', html: `<p>${B('Made-up equities, seasonal window UP:')} 90% vs 50% · CLEARS PLACEBO · catalyst: &lt;orchestrator&gt;.</p><p><span style="color:#999">CFTC, made-up futures: CROWDED SHORT, pct 1 · THIN.</span></p><p style="color:#999">Scanner: made up</p>` }];
+const SECTIONS = [{ title: 'RADAR (SGT)', html: '<p>Mon 21 Dec 08:00 made-up export print</p>' }, { title: 'OPEN QUESTIONS · ODDS BOARD', html: '<table><tr><td>Q1 made-up question</td><td>40% to 55%</td></tr></table>' }, { title: 'CONDITIONAL SETUPS', html: `<p>${B('Made-up equities, seasonal window UP:')} 90% vs 50% · CLEARS PLACEBO · catalyst: &lt;orchestrator&gt;.</p><p><span style="color:#999">CFTC, made-up futures: CROWDED SHORT, pct 1 · THIN.</span></p><p style="color:#999">Scanner: made up</p>` }];
 const trades = [
   { model: 'fable', pid: 'X07', title: 'long AAABBB', tclass: 'tactical', status: 'pending', opened: DAY, entry: 1, stop: 0.99, target: 1.01, marks: [], log: [], meta: {}, thesis: 'made-up reason', invalidation: 'made up' },
   { model: 'fable', pid: 'X05', title: 'short DDD', tclass: 'tactical', status: 'open', opened: '2026-12-01', filled: '2026-12-02', entry: 1, stop: 1.1, target: 0.9, marks: [], log: [], meta: {} },
@@ -33,7 +33,7 @@ const trades = [
 const real = process.env.TD_REAL ? (() => { // optional local check on a real edition file; never committed
   const h = fs.readFileSync(process.env.TD_REAL, 'utf8');
   const sec = (n) => { const i = h.indexOf('>' + n); const s = h.indexOf('</h2>', i) + 5; return h.slice(s, h.indexOf('<h2', s)); };
-  return { trade_block: sec('TRADE BOOK [Fable 5.2]'), sections: [{ title: 'CONDITIONAL SETUPS', html: sec('CONDITIONAL SETUPS') }] };
+  return { trade_block: sec('TRADE BOOK [Fable 5.2]'), sections: ['CONDITIONAL SETUPS', 'RADAR (SGT)', 'OPEN QUESTIONS · ODDS BOARD'].map((t) => ({ title: t, html: sec(t) })) };
 })() : null;
 const digest = real ? { model: 'fable', d: DAY, ...real } : { model: 'fable', d: DAY, trade_block: TB, sections: SECTIONS };
 
@@ -63,9 +63,9 @@ async function open(browser, sub, tab = 'trades', share = '') {
   const browser = await chromium.launch();
   const shots = process.env.TD_SHOTS;
   try {
-    for (const [sub, want] of [['leads', /made-up reason one/], ['armed', /a close below 1\.234/], ['washout', /DXY|DX-Y/], ['book', /LOPSIDED/]]) {
+    for (const [sub, want] of [['odds', /made-up question/], ['leads', /made-up reason one/], ['armed', /a close below 1\.234/], ['washout', /DXY|DX-Y/], ['book', /LOPSIDED/]]) {
       const { page, errors, close } = await open(browser, sub);
-      await page.waitForFunction(() => /edition of/.test(document.querySelector('#tradesBody').textContent) || document.querySelector('#tradesBody .empty'));
+      await page.waitForFunction(() => /edition of|Open questions and how/.test(document.querySelector('#tradesBody').textContent) || document.querySelector('#tradesBody .empty'));
       const txt = await page.evaluate(() => document.querySelector('#tradesBody').innerText);
       if (!real) {
         assert.match(txt, want, sub);
@@ -101,11 +101,19 @@ async function open(browser, sub, tab = 'trades', share = '') {
       await close();
       void errors; // the tab itself fetches public branches, aborted here
     }
+    { // Next 48h tab
+      const { page, errors, close } = await open(browser, 'entered', 'next48');
+      await page.waitForFunction(() => /Calendar for the next 48 hours|No radar/.test(document.querySelector('#scoresBody').textContent));
+      if (!real) assert.match(await page.evaluate(() => document.querySelector('#scoresBody').innerText), /made-up export print/);
+      if (shots) await page.screenshot({ path: path.join(shots, 'next48.png'), fullPage: true });
+      assert.deepEqual(errors, []);
+      await close();
+    }
     { // the standalone Trades share link has no digest access: the four sub-tabs stay hidden
       const { page, close } = await open(browser, 'armed', 'trades', '?view=trades&k=test');
       await page.waitForTimeout(800);
       const hidden = await page.evaluate(() => [...document.querySelectorAll('#tradeSeg button')].filter((b) => b.hidden).map((b) => b.dataset.sub));
-      assert.deepEqual(hidden.sort(), ['armed', 'book', 'leads', 'washout']);
+      assert.deepEqual(hidden.sort(), ['armed', 'book', 'leads', 'odds', 'washout']);
       await close();
     }
     console.log('trade desk browser: all checks passed');

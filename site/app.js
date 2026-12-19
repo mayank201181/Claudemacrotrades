@@ -385,9 +385,9 @@
     $('#view-themes').hidden = state.tab !== 'themes' || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && !['cftc', 'seasonality'].includes(state.tab)) { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert(state.index, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
@@ -486,6 +486,7 @@
     if (state.tab === 'cftc') { scannerBox('cftc'); return window.MacroDeskCftc.render($('#scoresBody'), { esc, store, active: () => state.tab === 'cftc' }); }
     // Alternative data lives in altdata.js (public series from the alt-data branch, no database call).
     // Attention (combined desk list) lives in attention.js (attention-data branch, no database call).
+    if (state.tab === 'next48') return renderNext48();
     if (state.tab === 'attention') return window.MacroDeskAttentionTab.render($('#scoresBody'), { active: () => state.tab === 'attention' });
     if (state.tab === 'altdata') return window.MacroDeskAlt.render($('#scoresBody'), { esc, store, active: () => state.tab === 'altdata' });
     // Asia flows live in asiaflows.js (public flows from the asiaflows-data branch, no database call).
@@ -945,7 +946,9 @@
   // Study leads, Armed, Washout watch and Book check, and the full card under a trade, come from the stored
   // edition (dash_digest) of the chosen day; the email keeps only short lines. The standalone Trades share link
   // has no digest access, so these tabs are hidden there.
-  const DESK_SUBS = { leads: 'viewLeads', armed: 'viewArmed', washout: 'viewWashout', book: 'viewBook' };
+  const DESK_SUBS = { leads: 'viewLeads', armed: 'viewArmed', washout: 'viewWashout', book: 'viewBook', odds: 'odds' };
+  // A whole section of the edition (already sanitised by dash-ingest, shown the same way the Themes page shows it).
+  const sectionHtml = (e, re) => ((e?.g?.sections || []).find((x) => re.test(x?.title || '')) || {}).html || '';
   const deskCache = {};
   const clearDeskCache = () => { for (const k of Object.keys(deskCache)) delete deskCache[k]; };
   async function deskEdition(model, day) {
@@ -993,6 +996,16 @@
       <p class="note">${kind === 'cftc' ? 'Crowded = the positioning series at a 3-year extreme. The rate is how often price moved against the crowd over the next 20 days after past extremes, against the base rate; THIN means too few cases to act on alone.' : 'A window clears placebo when the hit rate beats the same test on shifted calendars. The tab below holds the full whole-year screen.'}</p></details></div>`;
     box.hidden = false;
   }
+  // Next 48h (owner's ask 19 Dec 2026): the Fable edition's RADAR (SGT) section, out of the email and onto its own tab.
+  async function renderNext48() {
+    const el = $('#scoresBody');
+    el.innerHTML = '<div class="muted">Loading…</div>';
+    const e = DESK_OK() ? await deskLatest('fable', sgtToday()) : null;
+    if (state.tab !== 'next48') return;
+    const h = sectionHtml(e, /^RADAR/i);
+    el.innerHTML = h ? `<p class="muted small">Calendar for the next 48 hours and beyond, Singapore time, from the Fable edition of ${esc(dayLabel(e.d))}: consensus, what is priced and which trades each event touches.</p><div class="card rich">${h}</div>`
+      : '<div class="card empty">No radar in the latest edition.</div>';
+  }
   async function renderDesk(sub, my) {
     const active = () => my === seq && state.tab === 'trades' && state.sub === sub;
     $('#tradesBody').innerHTML = '<div class="muted">Loading the edition…</div>';
@@ -1000,6 +1013,11 @@
     if (!active()) return;
     if (!e) { $('#tradesBody').innerHTML = '<div class="card empty">No edition with a trade block on or before this day.</div>'; return; }
     const D = window.MacroDeskTradeDesk;
+    if (sub === 'odds') {
+      const h = sectionHtml(e, /ODDS BOARD/i);
+      $('#tradesBody').innerHTML = `<p class="muted small">Open questions and how their odds moved, from the edition of ${esc(dayLabel(e.d))}. Scored history is under Sources, Questions.</p>${h ? `<div class="card rich">${h}</div>` : '<div class="card empty">No odds board in this edition.</div>'}`;
+      return;
+    }
     $('#tradesBody').innerHTML = `<p class="muted small">From the ${esc(state.model === 'opus' ? 'Opus' : state.model === 'gemini' ? 'Gemini' : 'Fable')} edition of ${esc(dayLabel(e.d))}.</p>${D[DESK_SUBS[sub]](e.p, esc)}`;
     nameCards($('#tradesBody'), deskTrades);
   }
