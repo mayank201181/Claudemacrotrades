@@ -101,3 +101,29 @@ test('Missing leg disables only dependent spreads and browser back tears down ch
   assert.ok(charts[0].removed);
   assert.equal($('.history-curves'),null);
 });
+
+test('Legacy real and inflation entry points use the labelled official family and retain the earlier date',async t => {
+  const {api,args,$,w,make,days,shown} = setup(t);
+  const universe = [...args.universe,make('DFII10','bp','US rates'),make('T10YIE','bp','US rates'),
+    make('UKREAL10Y','bp','UK rates'),make('UKBE10Y','bp','UK rates')];
+  for (const cc of ['US','UK']) for (const kind of ['REAL','BE']) {
+    universe.push(...[5,10,20,cc==='US' ? 30 : 25].map(n=>make('CRV_'+cc+'_'+kind+'_'+n+'Y')));
+  }
+  for (const [id,family] of [['DFII10','US_REAL'],['T10YIE','US_BE'],['UKREAL10Y','UK_REAL'],['UKBE10Y','UK_BE']]) {
+    const group = api.members(universe.find(m => m.id === id),universe);
+    assert.deepEqual(Array.from(group,m=>m.meta.id),[5,10,20,family.startsWith('US_') ? 30 : 25].map(n=>'CRV_'+family+'_'+n+'Y'));
+  }
+  await api.open({...args,universe,meta:universe.find(m=>m.id==='UKBE10Y'),asOf:'1990-01-01'});
+  assert.match($('[data-convention]').textContent,/RPI-linked.*spot/);
+  assert.equal($('[data-asof]').value,'1990-01-01');
+  assert.match($('[data-issue]').textContent,/No observed nodes/);
+  assert.doesNotMatch($('.curve-legend').textContent,/1995-02-28/);
+  assert.equal($('[data-shape="5s30s"]').disabled,true);
+  api.close();
+  await api.open({...args,universe,meta:universe.find(m=>m.id==='DFII10'),asOf:'1990-01-01'});
+  assert.equal($('[data-shape="5s30s"]').disabled,true);
+  $('[data-asof]').value = days[3];
+  $('[data-asof]').dispatchEvent(new w.Event('change'));
+  $('[data-shape="5s30s"]').click();
+  assert.equal(shown[0].data.d.at(-1),days[3]);
+});
