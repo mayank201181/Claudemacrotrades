@@ -95,7 +95,7 @@ def test_projected_clocks_match_recomputation_after_a_missed_run():
             assert recalculated["raw_lag"] == original["raw_lag"] + i
     print_ids = {r["id"] for r in registry().values() if policy(r)[0] == "print"}
     tw = {"TW2Y", "TW5Y", "TW10Y", "TW30Y"}
-    assert tw <= print_ids and len(print_ids - tw) == 440  # 445 less the five USDTRY tenors dropped 19 Dec 2026
+    assert tw <= print_ids and len(print_ids - tw) == 445
 
 
 @pytest.mark.parametrize("key", ["USDJPY_IV_1M", "MYR5YKLIBOR3M", "CRV_US_SWAP_2Y", "FWD_USDKRW_1Y_T"])

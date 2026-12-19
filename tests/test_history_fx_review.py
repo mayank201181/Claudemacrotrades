@@ -137,8 +137,7 @@ def test_all_live_direct_keys_included_and_missing_registry_legs_excluded():
              and s.get("feed") in {"duka", "nyhour"}}
     book = Book(spots, {}, {}, asof="2001-01-05")
     accuracy_fx.run(book)
-    # USDTRY left the desk on 19 Dec 2026, so the TRY crosses have no USD leg to review against.
-    assert {r["pair"] for r in book.fx_review} == {k for k in spots if "USD" not in k and "TRY" not in k}
+    assert {r["pair"] for r in book.fx_review} == {k for k in spots if "USD" not in k}
     assert all(r["left"] in spots and r["right"] in spots for r in book.fx_review)
     assert all(r["close"]["n"] == 0 for r in book.fx_review)
     missing = Book({"EURGBP": spots["EURGBP"]}, {}, {}, asof=book.asof)

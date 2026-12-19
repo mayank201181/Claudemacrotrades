@@ -10,7 +10,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from hybrid import fx_sources, market_sources as markets
+from hybrid import collect, fx_sources, market_sources as markets
 from scripts.freshness import symbol_calendar
 from technicals import feeds, sdr_feed
 from vol import cboe, sources as vol
@@ -78,7 +78,9 @@ def item(key, name, cls, sub, area, feed, symbol, *, aliases="", cal="", unit="p
 
 def fx(coverage):
     h10 = {s for pair in fx_sources.H10 | fx_sources.H10_EXTRA for s in (pair[:3], pair[3:])}
-    for key in sorted(vol.fx_universe() | {"USDCLP", "USDCOP", "USDPEN"}):
+    # collect.DROPPED pairs (USDTRY, 19 Dec 2026) leave the analysis tabs but keep their archived bars here:
+    # History refuses to drop a published series (replacements.reconcile).
+    for key in sorted(vol.fx_universe() | {"USDCLP", "USDCOP", "USDPEN"} | collect.DROPPED):
         a, b = key[:3], key[3:]
         yahoo = feeds.yahoo_ticker(key)
         if key in vol.SYNTH_FX:
