@@ -211,3 +211,32 @@ test('a cached pre-decision feed and its reusable R/week field expire at the sch
   assert.match((await quote('USDJPY',date(1))).reason,/decision/);
   assert.equal((await quote('EURUSD',date(1))).drift_bp,500);
 });
+
+test('cached card and board rates expire at the next NY17 close across both UTC offsets and the January holiday', async t=>{
+  const year=Number(day.slice(0,4));
+  const card={asset_class:'fx',proxy:'JPY=X',direction:1,tclass:'linear',entry:100,stop:99};
+  for (const [month,hour] of [[6,21],[11,22],[0,22]]) {
+    let end = Date.UTC(year,month,14,hour);
+    while (new Date(end).getUTCDay()!==3) end+=86400000;
+    if (!month) end=Date.UTC(year+1,0,4,hour);
+    const d=n=>new Date(end-n*86400000).toISOString().slice(0,10);
+    const doc=feed();
+    doc.fetch_utc=new Date(end-3600000).toISOString();
+    doc.as_of=d(-1);
+    const stamp=d(month?1:4);
+    for (const r of doc.rows) {
+      r.d=stamp;
+      if (r.i==='last_rate_change') r.d=r.v=d(15);
+    }
+    const {fx,w}=setup(t,doc);
+    w.Date.now=()=>end-1;
+    const quote=await fx.open(), q=await quote('USDJPY',stamp);
+    assert.equal(q.valid_until,end);
+    assert.ok(fx.forTrade(card,q));
+    assert.ok((await quote('USDJPY',d(0))).reason);
+    w.Date.now=()=>end;
+    assert.equal(fx.forTrade(card,q),null);
+    assert.equal(fx.compare({...barrier(fx),last_date:stamp},q),null);
+    assert.ok((await quote('USDJPY',stamp)).reason);
+  }
+});

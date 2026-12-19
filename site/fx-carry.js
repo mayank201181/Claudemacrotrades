@@ -39,7 +39,8 @@
   }
 
   function compare(b, q) {
-    if (!b || !q || q.reason || q.pair !== b.pair || q.as_of !== b.last_date ||
+    if (!b || !q || q.reason || (q.valid_until != null && !(q.valid_until > Date.now())) ||
+        q.pair !== b.pair || q.as_of !== b.last_date ||
         !positive(b.spot) || !positive(b.barrier) || !finite(b.p_adj) || !finite(b.fair_per100)) return null;
     const p0 = touch(b, 0);
     const distance = (b.side === 'up' ? 1 : -1) * Math.log(b.barrier / b.spot);
@@ -149,11 +150,24 @@
     return out(current[1], before[1], current[0]);
   }
 
+  // Same global FX sessions as scripts/freshness.py. The reusable Trades
+  // field can be read without the board or its additional local lag checks.
+  const nyHour = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', hour:'2-digit', hourCycle:'h23'});
+  const session = ms => ![0,6].includes(new Date(ms).getUTCDay()) && !['01-01','12-25'].includes(isoDay(ms).slice(5));
+  function cut(ms) {
+    const hour = 3600000, anchor = ms + 22 * hour;
+    return anchor + (17 - Number(nyHour.format(anchor))) * hour;
+  }
+  function nextCut(ms) {
+    do ms += DAY; while (!session(ms));
+    return cut(ms);
+  }
+
   // The public calendar expresses timed decisions in Singapore. A decision
   // crossing while this view is open invalidates a pre-release snapshot.
-  function expiry(docs, ccys, day) {
+  function expiry(docs, ccys, next) {
     const built = Date.parse(docs.fetch_utc);
-    let expires = Math.min(built + 36 * 3600000, Date.parse(day) + 4 * DAY);
+    let expires = Math.min(built + 36 * 3600000, next);
     for (const e of Array.isArray(docs.cal) ? docs.cal : []) {
       if (e?.k !== 'cb' || !ccys.some(code => area[code] === e.c) || !validDay(e.d)) continue;
       const exact = /^([01]\d|2[0-3]):[0-5]\d$/.test(e.t);
@@ -176,12 +190,16 @@
       if (!docs) return {reason:'policy unavailable'};
       const problem = clock(docs);
       if (problem) return {reason:problem};
-      if (typeof pair !== 'string' || !/^[A-Z]{6}$/.test(pair) || !validDay(day) || day > docs.as_of || day > isoDay(Date.now()) ||
-          Date.now() - Date.parse(day) > 4 * DAY) return {reason:'stale or invalid spot date'};
-      const prior = isoDay(Date.parse(day) - 7 * DAY);
+      if (typeof pair !== 'string' || !/^[A-Z]{6}$/.test(pair) || !validDay(day) || day > docs.as_of)
+        return {reason:'invalid quote or spot date'};
+      const ms = Date.parse(day);
+      if (!session(ms) || Date.now() < cut(ms)) return {reason:'spot not final'};
+      const next = nextCut(ms);
+      if (Date.now() >= next) return {reason:'stale spot date'};
+      const prior = isoDay(ms - 7 * DAY);
       const ccys = [pair.slice(0, 3), pair.slice(3)];
       if (ccys[0] === ccys[1]) return {reason:'invalid pair'};
-      const until = expiry(docs, ccys, day);
+      const until = expiry(docs, ccys, next);
       if (Date.now() >= until) return {reason:'refresh after policy decision'};
       const [base, terms] = await Promise.all(ccys.map(ccy => {
         const key = ccy + day;
