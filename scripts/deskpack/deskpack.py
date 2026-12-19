@@ -545,6 +545,81 @@ def seasonality(today):
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
 
 
+def us_rate_line(doc, now):
+    """Dated market context. Use the Technicals release already loaded here."""
+    from zoneinfo import ZoneInfo
+
+    symbols = ("DFII10", "T10YIE", "USD5YSPREAD")
+    universe = [a for a in doc.get("assets", []) if a.get("id") in symbols]
+    if not universe:
+        return ""
+    built = dt.datetime.fromisoformat(doc["snapshot_utc"])
+    if (doc.get("schema") != 1 or not re.fullmatch("[0-9a-f]{20}", doc.get("build_id", ""))
+            or built.utcoffset() != dt.timedelta() or built > now or str(built.date()) != doc["as_of"]):
+        return "US rate split unavailable"
+    ny = ZoneInfo("America/New_York")
+    day = dt.timedelta(days=1)
+
+    def scalar(v):
+        return type(v) in (float, int) and abs(v) <= 6000 and round(v, 2) == v
+
+    def read(symbol):
+        try:
+            row, = (a for a in universe if a["id"] == symbol)
+            tape = symbol == "USD5YSPREAD"
+            move = row["rate_move"]
+            end = dt.date.fromisoformat(move["as_of"])
+            cutoff = dt.datetime.combine(end, dt.time(17), ny)
+            expires = dt.datetime.fromisoformat(move["expires_utc"])
+            if (row["underlying"] != symbol or row["group"] != "Rates" or row["barType"] != "close-only"
+                    or row.get("retained") or row["status"] not in ("fresh", "stale")
+                    or type(row["sessions_behind"]) is not int or row["sessions_behind"] < 0
+                    or row["as_of"] != doc["as_of"] or not str(end) == row["daily"] == row["last_bar_date"] == move["as_of"]
+                    or cutoff > built or expires.utcoffset() != dt.timedelta()
+                    or not cutoff < expires <= cutoff + 6 * day or expires.astimezone(ny).time() != dt.time(17)
+                    or move["source"] not in (("DTCC + US Treasury",) if tape else ("FRED", "US Treasury"))):
+                return None
+            if tape:
+                following = dt.datetime.fromisoformat(move["next_tape_utc"])
+                if (end + 2 * day > built.date() or following.utcoffset() != dt.timedelta() or following.time() != dt.time()
+                        or not end + 3 * day <= following.date() <= end + 8 * day or not scalar(move.get("spread_bp"))):
+                    return None
+            for n, limit in ((5, 13), (21, 40)):
+                change = move[f"change_{n}_bp"]
+                start = dt.date.fromisoformat(move[f"base_{n}"])
+                if (str(start) != move[f"base_{n}"] or not n <= (end - start).days <= limit
+                        or (change is not None and (not scalar(change) or (not tape and round(change) != change)))):
+                    return None
+            stale = row["status"] == "stale" or row["sessions_behind"] > 0 or now >= expires
+            return dict(move, lag=" STALE vs NY cash" if stale else "")
+        except (KeyError, TypeError, ValueError, OverflowError):
+            return None
+
+    real, be, spread = map(read, symbols)
+    result = []
+    if real and be and all(real[k] == be[k] for k in ("as_of", "source", "lag", "expires_utc", "base_5", "base_21")):
+        changes = []
+        for n, label in ((5, "1w"), (21, "1m")):
+            r, b = real[f"change_{n}_bp"], be[f"change_{n}_bp"]
+            if r is not None and b is not None:
+                changes.append(f"{label} {r+b:+g} ({r:+g} real, {b:+g} BE) vs {real[f'base_{n}']}")
+        if changes:
+            result.append(f"US 10Y Δbp {real['as_of']} {real['source']}{real['lag']} · " + " · ".join(changes))
+    if not result:
+        result.append("US 10Y split unavailable")
+    if spread:
+        tape = "latest eligible DTCC day" if now < dt.datetime.fromisoformat(spread["next_tape_utc"]) else "older DTCC day"
+        for n, label in ((5, "1w"), (21, "1m")):
+            change = spread[f"change_{n}_bp"]
+            if change is not None:
+                result.append(f"5Y SOFR median − UST par {spread['as_of']} {spread['spread_bp']:+g}bp, "
+                              f"{label} {change:+g}bp vs {spread[f'base_{n}']} · {tape}, mixed cuts{spread['lag']}")
+                break
+    if len(result) == 1:
+        result.append("5Y swap spread unavailable")
+    return " | ".join(result)
+
+
 def technical_checks(today, now=None):
     """Largest common-close cohort before side filters. The bundle embeds section 4 once."""
     doc = get("technicals-data/indicators.json")
@@ -602,6 +677,8 @@ def technical_checks(today, now=None):
     lines = ["Raw sign reversals excluding one family · largest same-date group, non-flat only · " + " · ".join(out)] if out else []
     if changes:
         lines.append("Sovereign inputs · daily revisions, first two by ID · " + " · ".join(sorted(changes)[:2]))
+    if rates := us_rate_line(doc, now or dt.datetime.now(dt.timezone.utc)):
+        lines.append(rates)
     return "\n".join(lines)
 
 

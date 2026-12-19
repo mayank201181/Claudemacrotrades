@@ -67,7 +67,7 @@
     let due = sgtToday() - DAY;
     const bell = asset.id === 'MOVE' ? 18 :
       /^(SPX|NDX|RTY|EWZ|CPER|TLT|GLD|USO)$/.test(asset.id) ? 16 :
-      fx || /^(DXY|XAUUSD|XAGUSD|WTI|BRENT|NATGAS|GOLD_FUT|SILVER_FUT|COPPER|VIX|VXN|OVX|US\d+Y(?:\d+Y)?)$/.test(asset.id) ? 17 : 0;
+      fx || /^(DXY|XAUUSD|XAGUSD|WTI|BRENT|NATGAS|GOLD_FUT|SILVER_FUT|COPPER|VIX|VXN|OVX|DFII10|T10YIE|USD5YSPREAD|US\d+Y(?:\d+Y)?)$/.test(asset.id) ? 17 : 0;
     if (bell) due = Math.min(due, nyClose(bell));
     if (frame === 'W') {
       due -= ((new Date(due).getUTCDay() + 2) % 7) * DAY;
@@ -635,8 +635,11 @@
         const picker = fresh ? `<div class="ti-groups" role="group" aria-label="Fresh window" style="margin:.3rem 0 .5rem">${windows.map(n => `<button type="button" data-fresh="${n}" aria-pressed="${n === win}">${n} bar${n > 1 ? 's' : ''}</button>`).join('')}</div>` : '';
         return block(side, label, picker + (body ? makeTable('ti-leaders',label,['Asset','Net','Bull','Bear','Fresh',fresh ? `New flags by study (${win} bar${win > 1 ? 's' : ''})` : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>'));
       }).join('');
+      const rates = ['All','Rates'].includes(group) ? window.MacroDeskRealRates?.technicals(index) : '';
+      const panel = rates ? group === 'Rates' ? rates :
+        '<details class="ti-guide"><summary>US rates · 10Y real vs breakeven and 5Y swap spread</summary>' + rates + '</details>' : '';
       const ov = overview();
-      return top + jumpLinks([...(ov ? [['overview','Market overview']] : []), ...Object.entries(TITLES)]) + ov + sections;
+      return top + panel + jumpLinks([...(ov ? [['overview','Market overview']] : []), ...Object.entries(TITLES)]) + ov + sections;
     }
     function studyRows(entries, study, title) {
       if (!entries.length) return '<p class="ti-empty">No matching assets.</p>';
@@ -729,6 +732,7 @@
         <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2>${chartButton(asset)}<p>${safe(asset.group)}</p>${dataNote ? '<p>' + safe(dataNote) + '</p>' : ''}${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
         ${asset.bar_note ? `<p class="ti-warning">${safe(asset.bar_note)}</p>` : ''}
         ${asset.retained ? '<p class="ti-warning">Retained readings. Source history unavailable.</p>' : ''}
+        ${window.MacroDeskRealRates?.technicals(index,asset.id) || ''}
         ${inputHistory(asset,shard.lineage)}
         <div data-asset-chart></div><div class="ti-tallies">${totals}</div>${guide(true)}
         ${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
@@ -924,6 +928,10 @@
     }
     document.addEventListener('visibilitychange', resume);
     await start();
+    if (index?.assets.some(a => a.rate_move)) {
+      // Roll an open rates overview at the next New York close as well.
+      const timer = window.setInterval(() => { if (here()) resume(); else window.clearInterval(timer); }, 60000);
+    }
   }
 
   window.MacroDeskTechnicals = {render};
