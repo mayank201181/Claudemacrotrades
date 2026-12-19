@@ -2608,8 +2608,15 @@ a compliance view). Details in `docs/history.md`.
     Asian month-end alignment off from 1 Jan 2027 (holiday tables end 2026); Milton Berg Zweig EMA carries Feb-2020
     across the breadth gap (false thrust possible now); CFTC flow z mixes 5-day and 2-day legs since twice-weekly COT;
     24 Dec early-close diary; YTD carried trades 1-5 Jan; new-year URL rollovers. Verdict + per-group notes in project
-    files `gemini_audit/` (verdict.md, verify/G01-G10.md). Build list (fixes + top 10 ideas) waits on his card; Astra
-    builds, Claude verifies + Codex review + merges. India RBI items go to the India policy-line owner.
+    files `gemini_audit/` (verdict.md, verify/G01-G10.md). India RBI items go to the India policy-line owner.
+    BUILT (his card 13:13 SGT "fixes + top 10 ideas"): Codex C17 (astra_tasks/C17_gemini_audit_fixes_and_ideas.md,
+    13:15-14:52 SGT) opened 20 PRs; all Codex-review clear; all merged 19 Dec ~15:40 SGT (#754 urgent A1-A6, #756-767
+    bug fixes B2-B17, #769-779 ideas C1-C10; last b350983f). Main after merge: 2,089 Py + 136 TS pass; JS 4 local-only
+    package failures, same as before. B1 (4H expiry) disproven by Codex (overwrite only runs with build_id, which
+    the 4H publisher never sets). OPEN: (a) dash-ingest re-pin to b350983f for #764 (USD/CCY proxy direction) waits
+    on his card; (b) INR 2027 seasonality calendar switches on by itself once NSE publishes 2027; (c) C8 Korea KRX
+    foreign futures and C1/C5 live-source checks (FRED/BoE/DTCC 403/503 from Codex) unverified; watch the next data
+    job runs for the new fields.
 114. **Trend tab: candlestick chart from every row (19 Dec 2026 SGT; owner's ask, thread "Add candlestick charts to
     Trend rows"; "give it to Astra").** Prompt `astra_tasks/A71_trend_tab_candlestick_charts.md`: a Chart button in the
     Trend row card opens the existing Technicals chart sheet (`MacroDeskCharts.open`, 1M-20Y + Max, D/W); 131/150 Trend
