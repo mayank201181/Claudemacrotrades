@@ -45,7 +45,7 @@
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
   const TAB_BUTTONS = '#mainTabs button, #sourceTabs button';
-  const SOURCE_TABS = ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review'];
+  const SOURCE_TABS = ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg'];
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

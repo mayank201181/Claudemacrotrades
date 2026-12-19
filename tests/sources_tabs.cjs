@@ -30,7 +30,7 @@ function load(url, session, storage = {}) {
     rpc: async (k, v) => { calls.push([k, v]); return { data: k === 'dash_index' ? { digests: [], book: {} } : [], error: null }; },
     auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session } }) },
   }) };
-  w.MacroDeskTrend = { render() {} };
+  w.MacroDeskTrend = { render() {} }; w.MacroDeskMiltonBerg = { render() {} };
   w.eval(app);
   return { dom, w, d, calls, errors };
 }
@@ -43,7 +43,7 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   const { d } = o;
   await until(() => !d.querySelector('#app').hidden, 'owner app');
   const top = visible(d, '#mainTabs button');
-  for (const t of ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review']) assert.ok(!top.includes(t), t + ' left the top bar');
+  for (const t of ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg']) assert.ok(!top.includes(t), t + ' left the top bar');
   assert.ok(top.includes('sources') && top.includes('trend') && top.includes('seasonality') && top.includes('health'));
   assert.ok(d.querySelector('#sourceTabs').hidden, 'sub-tab row hidden on Themes');
 
@@ -57,6 +57,15 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   assert.ok(d.querySelector('#sourceTabs [data-tab="voices"]').classList.contains('active'));
   assert.equal(d.querySelector('#view-scores').hidden, false, 'Voices uses the scores view');
   assert.equal(o.w.localStorage.getItem('sourceTab'), 'voices');
+
+  // Questions keeps the Fable/Opus/Gemini switch; Gemini shows the Gemini editions feed.
+  d.querySelector('#sourceTabs [data-tab="questions"]').click();
+  assert.equal(d.querySelector('#modelSeg').hidden, false, 'book switch on Questions');
+  d.querySelector('#modelSeg [data-model="gemini"]').click();
+  assert.equal(d.querySelector('#view-feed').hidden, false, 'Gemini editions on Questions');
+  d.querySelector('#modelSeg [data-model="fable"]').click();
+  assert.equal(d.querySelector('#view-scores').hidden, false);
+  d.querySelector('#sourceTabs [data-tab="voices"]').click();
 
   d.querySelector('#mainTabs [data-tab="trend"]').click();
   assert.ok(d.querySelector('#sourceTabs').hidden, 'row hides on an analytics tab');
