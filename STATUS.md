@@ -2583,6 +2583,12 @@ a compliance view). Details in `docs/history.md`.
     are Gemini-shaped; persistent threads (Codex batch ~$16/day, top list ~$11/day) re-read big contexts each wake;
     19 Dec Podcast digest run stuck "requires action". Table in project files
     `usage_audit/who_does_what_19dec2026.md`. Nothing switched: his card answer 19 Dec 12:41 SGT was "Hold for now".
+113. **Trend tab: candlestick chart from every row (19 Dec 2026 SGT; owner's ask, thread "Add candlestick charts to
+    Trend rows"; "give it to Astra").** Prompt `astra_tasks/A71_trend_tab_candlestick_charts.md`: a Chart button in the
+    Trend row card opens the existing Technicals chart sheet (`MacroDeskCharts.open`, 1M-20Y + Max, D/W); 131/150 Trend
+    ids are Technicals ids, the alias maps in `site/trend.js` cover 11 more, 8 ratio/spread rows get a computed
+    close-only line; longer History-tab bars spliced past the Technicals range. Draft PRs `astra/a71-*` only; we verify,
+    `@codex review`, merge. Waiting on: paste into a new Astra chat.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
