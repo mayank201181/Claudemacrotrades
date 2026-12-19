@@ -33,6 +33,9 @@ def test_nsdl_route_reconciliation_and_funds_classification():
     assert S.parse_nsdl(fpi() + fpi()) == {}
     assert "_equity" not in S.parse_nsdl(fpi(primary="(10)"))[str(END)]
     assert "_equity" not in S.parse_nsdl(fpi().replace("Stock Exchange", "Other"))[str(END)]
+    wrong_unit = S.parse_nsdl(fpi().replace("Rs.100", "Rs.10"))[str(END)]
+    assert wrong_unit["equity"] is wrong_unit["debt"] is None
+    assert "_equity" not in wrong_unit and "_debt" not in wrong_unit
     with pytest.raises(ValueError):
         S.parse_nsdl("<td>Reporting Date</td><td>Net Investment (USD bn)</td>" + fpi())
 
@@ -46,6 +49,9 @@ def test_nsdl_missing_category_or_unbalanced_total_is_not_a_debt_print():
         assert row["debt"] is row["debt_inr"] is None and "_debt" not in row
     altered = page.replace("<td>72</td>", "<td>74</td>")
     assert S.parse_nsdl(altered)[str(END)]["debt"] is None
+    abbreviated = (page[:page.index("Debt-VRR")] + page[page.index("Debt-FAR"):page.index("Mutual Funds")]
+                   + page[page.index("Total"):])
+    assert "_debt" not in S.parse_nsdl(abbreviated)[str(END)]
 
 
 @pytest.mark.parametrize("bad", ["", "--", "na", "nan", "Inf", "(-1)", "3e5"])
@@ -66,6 +72,8 @@ def test_legacy_carry_never_in_debt_rank_or_window():
     stats = B.stats(spec, rows, {}, TODAY)
     assert stats["n_obs"] == 1 and stats["hist_start"] == str(END)
     assert stats["sum_short"] is stats["ytd"] is None
+    raw[str(END-WEEK)]["nsdl_v2"] = "false"
+    assert B.to_usd(spec, {"nsdl": raw}, {}) == amounts
 
 
 def test_legacy_month_rechecked_after_fresh_reports(monkeypatch):
@@ -88,6 +96,34 @@ def test_legacy_month_rechecked_after_fresh_reports(monkeypatch):
     B.nsdl_fill(raw, END, done)
     assert [m for m, old in calls if old][-4:] == [6, 5, 4, 3]
     assert raw[str(months[0])]["debt"] == 999 and raw[str(months[2])]["debt"] == -2
+    # A successful archive response that withdraws one or more reports
+    # must leave all older, unexamined months eligible for refresh.
+    raw = {str(m): {"equity": 1, "debt": 999} for m in months}
+    monkeypatch.setattr(S, "nsdl_month", lambda *args, **kwargs: {})
+    B.nsdl_fill(raw, END, done)
+    B.nsdl_fill(raw, END, done)
+    assert sum("nsdl_recheck" in row for row in raw.values()) == 8
+    assert B.to_usd(next(s for s in B.SERIES if s["id"] == "in_fpi_debt"), {"nsdl": raw}, {}) == [(str(END), -2)]
+
+
+def test_optional_legacy_recheck_cannot_block_current_report(monkeypatch, capsys):
+    calls = []
+    old = END.replace(month=1)
+    raw = {str(old): {"debt": 999}}
+    monkeypatch.setattr(B, "START", old)
+    monkeypatch.setattr(B.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(S, "nsdl_latest", lambda: S.parse_nsdl(fpi()))
+
+    def fetch(d, recheck=False):
+        if recheck:
+            calls.append(d)
+            raise PermissionError("must not log response")
+        return {}
+
+    monkeypatch.setattr(S, "nsdl_month", fetch)
+    B.nsdl_fill(raw, END, {str(old)[:7]})
+    assert len(calls) == 1 and "must not log" not in capsys.readouterr().err
+    assert raw[str(old)] == {"debt": 999} and raw[str(END)]["debt"] == -2
 
 
 def tx_row(day, long=111, short=100, net=11, investor="外資及陸資", product="臺股期貨"):
@@ -176,9 +212,17 @@ def test_overdue_date_no_future_or_missing_week_fallback():
     assert balance["status"] == "current"
     assert C.collect(NOW, S.parse_nsdl(fpi() + fpi(END-WEEK)), {"nsdl": "down"}, (),
                      None)["in_fpi_equity"][0]["status"] == "unavailable"
+    incomplete = S.parse_nsdl(fpi() + fpi(END-WEEK))
+    del incomplete[str(END)]["_debt"]["vrr"]
+    assert C.collect(NOW, incomplete, {}, ())["in_fpi_debt"][0]["status"] == "behind"
 
 
 def test_publisher_cutoffs_overnight_us_only_lag_and_holidays():
+    assert C.release("tx", END).time() == dt.time(15)
+    # https://www.newyorkfed.org/markets/opolicy/operating_policy_260312a
+    good_friday = dt.date(2026, 4, 3)
+    assert C.release("hibor_sofr", good_friday-C.DAY) == dt.datetime.combine(
+        good_friday+3*C.DAY, dt.time(8), C.NY)
     for key in C.VENUES:
         now = C.release(key, END)
         prev = C.schedule(key, now-dt.timedelta(seconds=1))

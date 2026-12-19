@@ -277,7 +277,7 @@ def nsdl_fill(raw, today, months_done):
     while m <= today:
         months.append(m)
         m = dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
-    legacy = {d[:7] for d, row in raw.items() if not row.get("nsdl_v2")}
+    legacy = {d[:7]: str(row.get("nsdl_recheck", "")) for d, row in raw.items() if row.get("nsdl_v2") is not True}
     revisit = []
     for m in reversed(months):
         key = m.strftime("%Y-%m")
@@ -295,11 +295,15 @@ def nsdl_fill(raw, today, months_done):
     raw.update({d: v for d, v in S.nsdl_latest().items() if d <= str(today)})
     # Older carries may include the mutual-funds subtotal in debt. Re-read
     # bounded batches after refreshing today's inputs. Never infer the split.
-    for last in revisit[:4]:
+    # A month with withdrawn dates must not monopolise every later batch.
+    for last in sorted(revisit, key=lambda d: legacy[str(d)[:7]])[:4]:
         try:
             time.sleep(1)
             got = S.nsdl_month(last, recheck=True)
             raw.update({d: v for d, v in got.items() if d[:7] == str(last)[:7] and d <= str(last)})
+            for d, row in raw.items():
+                if d[:7] == str(last)[:7] and row.get("nsdl_v2") is not True:
+                    row["nsdl_recheck"] = str(today)
         except Exception as exc:
             print(f"NSDL archive recheck deferred ({type(exc).__name__})", file=sys.stderr)
             break
@@ -430,7 +434,7 @@ def to_usd(spec, raw, fx):
     rows = raw.get(spec["src"]) or {}
     out = []
     for d in sorted(rows):
-        if spec["src"] == "nsdl" and spec["key"] == "debt" and not rows[d].get("nsdl_v2"):
+        if spec["src"] == "nsdl" and spec["key"] == "debt" and rows[d].get("nsdl_v2") is not True:
             continue
         v = rows[d].get(spec["key"]) if isinstance(rows[d], dict) else None
         if v is None:
@@ -724,7 +728,7 @@ def build(prev, today=None, *, load_context=None):
                 through = min(today, expected_asof("nsdl", now.astimezone(SGT), set()))
                 amounts = [(d, v) for d, v in amounts if d <= str(through)]
                 if spec["key"] == "debt":
-                    unverified = sum(not row.get("nsdl_v2") for row in raw.get("nsdl", {}).values())
+                    unverified = sum(row.get("nsdl_v2") is not True for row in raw.get("nsdl", {}).values())
                     if unverified:
                         gap = f"NSDL debt recheck pending for {unverified} reports. Excluded from comparisons."
                         err = f"{err}. {gap}" if err else gap

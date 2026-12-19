@@ -228,6 +228,7 @@ DATE_RE = re.compile(r"^\d{2}-[A-Z][a-z]{2}-\d{4}$")
 
 def _tokens(html):
     t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    t = re.sub(r"</?(?:br|font|span|b|strong)\b[^>]*>", " ", t, flags=re.I)
     t = re.sub(r"<[^>]+>", "|", t).replace("&nbsp;", " ")
     return [x.strip() for x in t.split("|") if x.strip()]
 
@@ -244,7 +245,7 @@ def _fpi_amount(values):
                                    for v in values):
         return None
     amounts = tuple(map(num, values))
-    if any(v is None or not math.isfinite(v) for v in amounts):
+    if any(v is None or not abs(v) < 1e9 for v in amounts):
         return None
     buy, sell, net, usd = amounts
     if min(buy, sell) < 0 or abs(buy - sell - net) > 0.011 or net * usd < 0:
@@ -252,8 +253,16 @@ def _fpi_amount(values):
     return amounts
 
 
-def _fpi_day(categories, total):
+def _fpi_day(categories, total, reference):
     """Require a dated subtotal. Retain valid aggregates even if the split is unavailable."""
+    if reference is not None:
+        for leg in categories.values():
+            for k, amounts in leg.items():
+                # NSDL publishes the conversion alongside the report. Allow
+                # rounding but quarantine a sign or factor-of-ten error.
+                if amounts and not math.isclose(amounts[2] * 10, amounts[3] * reference,
+                                                abs_tol=0.02 * reference, rel_tol=0.001):
+                    leg[k] = None
     equity = categories.get("Equity", {}).get("subtotal")
     debt = {k: v.get("subtotal") for k, v in categories.items() if k in DEBT}
     if (("Debt" in debt and "Debt-General Limit" in debt)
@@ -277,10 +286,8 @@ def _fpi_day(categories, total):
     a, b = (categories.get("Equity", {}).get(k) for k in ("secondary", "primary"))
     if equity and a and b and all(abs(x + y - z) < 0.011 for x, y, z in zip(a, b, equity)):
         row["_equity"] = dict(secondary=a[3], primary=b[3])
-    if "Debt-FAR" in debt and "Debt-General Limit" in debt:
-        row["_debt"] = dict(far=debt["Debt-FAR"][3], general=debt["Debt-General Limit"][3])
-        if "Debt-VRR" in debt:
-            row["_debt"]["vrr"] = debt["Debt-VRR"][3]
+    if set(debt) == DEBT - {"Debt"}:
+        row["_debt"] = dict(far=debt["Debt-FAR"][3], general=debt["Debt-General Limit"][3], vrr=debt["Debt-VRR"][3])
     return row
 
 
@@ -296,13 +303,17 @@ def parse_nsdl(html):
         # Exclude an unexpected unit, e.g. crore replacing the final USD
         # column. The archive can split the header across HTML elements.
         if x == "Reporting Date" and "Net Investment" in " ".join(tok[i:i + 12]):
-            if not re.search(r"US\s*\(?\$\)?\s*million", " ".join(tok[i:i + 12]), re.I):
+            if not re.search(r"US\s*(?:\(?\$\)?|D)\s*(?:millions?|mn)\b", " ".join(tok[i:i + 12]), re.I):
                 raise ValueError("Unrecognised NSDL investment unit")
         if x.lower().startswith("total for"):
             cur = None
         elif DATE_RE.match(x) and i + 1 < len(tok) and tok[i + 1] in {"Equity", *DEBT}:
             cur = dt.datetime.strptime(x, "%d-%b-%Y").date().isoformat()
-            categories, cat = {}, None
+            categories, cat, reference = {}, None, None
+        elif cur and (m := re.fullmatch(r"Rs\.?\s*(\d+(?:\.\d+)?)", x)):
+            reference = float(m[1])
+            if not 0 < reference < 1e4:
+                raise ValueError("Invalid NSDL conversion")
         elif cur and (x in ("Equity", "Hybrid", "Mutual Funds", "AIFs", "Debt") or x.startswith("Debt-")):
             cat = x
             categories.setdefault(cat, {})
@@ -311,7 +322,7 @@ def parse_nsdl(html):
             if cur in out:
                 duplicates.add(cur)
             if total:
-                out[cur] = _fpi_day(categories, total)
+                out[cur] = _fpi_day(categories, total, reference)
             cur = None
         elif cur and cat and (x == "Sub-total" or x in ROUTES):
             k = ROUTES.get(x, "subtotal")

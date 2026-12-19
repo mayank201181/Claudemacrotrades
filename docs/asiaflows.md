@@ -57,3 +57,54 @@ purchase abroad is an outflow. Korean domestic flows have no FX comparison. USD/
 completed NY observation at or before each endpoint of the middle flow window, up to five calendar days earlier.
 Rows give the actual dates and omit directional agreement for missing or flat flows or flat FX. These comparisons
 describe historical transactions. No predictive relationship has been established.
+
+## Dated comparisons beside cash flows
+
+The tab, desk pack and bundle 2g use the same optional `series[].context` rows. Each row shows the latest
+eligible observation and its change from one calendar week earlier, moving the comparison back to the
+preceding eligible session for a holiday. Both dates appear. A missing print on either date suppresses
+both numbers. Genuine zeros remain visible. A rate spread requires both fixings on each effective date.
+
+| Row | Definition | Publication cutoff |
+|---|---|---|
+| Taiwan | [TAIFEX](https://www.taifex.com.tw/enl/eng3/futContractsDate) standard TAIEX futures (TX), foreign and Mainland investors. Long open contracts less short, checked against reported net open interest. Excludes trades, options and smaller contracts. Expiry can change the position. | 15:00 Taipei, XTAI plus known weather closures. See [TAIFEX circular 1100201981 §2(6)](https://activity.taifex.com.tw/file/taifex/event/cht/newrule2021q4/file/%E5%8F%B0%E6%9C%9F%E4%BA%A4%E5%AD%97%E7%AC%AC1100201981%E5%87%BD-%E4%BA%A4%E6%98%93%E9%9D%A2%E6%B3%95%E8%A6%8F.pdf). TWSE cash keeps its own cutoff. |
+| India | [NSDL](https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx) net USD mn on the [custodian report date](https://www.fpi.nsdl.co.in/web/Reports/FIINote.htm). Stock Exchange and Primary market & others sum to equity within rounding. The latter includes off-exchange activity. General Limit, Fully Accessible Route (FAR) and Voluntary Retention Route (VRR) remain separate. | Existing 21:00 SGT, XNSE. A split requires a fresh report, all components and the matching parent total. |
+| Hong Kong | [HKMA closing Aggregate Balance](https://apidocs.hkma.gov.hk/documentation/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity/) in HKD mn divided by 1,000 for HKD bn. Uses the actual close, excludes projections. | [19:00 HKT](https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/), XHKG alone. Southbound also requires Shanghai to be open. |
+| Hong Kong funding | HKAB 1M HIBOR from HKMA less [NY Fed](https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates) overnight SOFR and, separately, its trailing 30-day compounded average. Annual percentage-point difference × 100 gives bp. Neither series uses forward Term SOFR. | Joint XHKG and XSIF dates. Overnight SOFR prints at 08:00 New York the next US repo business day. The 30-day average prints at 08:00 on its effective date. Includes DST and the [Good Friday 2026 exception](https://www.newyorkfed.org/markets/opolicy/operating_policy_260312a). |
+
+**NSDL debt correction.** The previous prefix match treated the mutual-fund route “Debt schemes” as a
+bond category. It added the whole funds subtotal to direct debt. In a check against the [monthly
+report](https://www.fpi.nsdl.co.in/Reports/Monthly.aspx) through 18 Dec 2026, all 14 reported equity
+totals matched the earlier carry and all 14 direct debt totals differed. The parser now checks exact
+category names, gross and net amounts, the conversion where supplied, and modern tables against their
+grand total. No field was renamed. Rows without the `nsdl_v2` parser marker remain in the carry pending
+recheck. They contribute no debt observations or ranks, and rolling sums and YTD spanning them are
+unavailable. The normal monthly and Latest refresh runs first, followed by up to four older months per
+run, newest first. If a refreshed archive omits an earlier report, that date stays excluded and
+`nsdl_recheck` records the attempt so other months get a turn. Only aggregate flows and these
+verification markers persist between runs.
+
+Each context entry has `expected`, `compared_to`, `available_at` and `expires_at` from its own publication
+calendar. The timestamps are cutoff estimates in SGT with UTC offset. Only `current` entries carry
+`metrics` with `value` and `change`. Other statuses are `behind`, `comparison_unavailable`, `blocked`
+and `unavailable`. The tab and pack withhold numbers once the next release is due or the file is 12 hours
+old. A failed international source leaves the other publishers and cash calculations independent.
+The carry excludes individual NSDL legs, futures history and benchmark fixings.
+
+**UNFINISHED — Korea.** [KRX market statistics](https://data.krx.co.kr/contents/MDC/EASY/main/MDCEASY012.jsp)
+give market-wide open interest and [investor data](https://data.krx.co.kr/contents/MDC/DATA/datasale/index.cmd?prodType=FF&viewNm=dataProdList)
+give trading. No anonymous KRX, [FSC](https://www.data.go.kr/en/data/15094802/openapi.do) or KOFIA feed
+for foreign KOSPI 200 net **open** contracts was verified. The [KRX API](https://openapi.krx.co.kr/contents/OPP/INFO/OPPINFO003.jsp)
+requires approval. Accumulating daily purchases would miss the starting positions and expiries.
+
+Public publisher extracts were replayed on 19 Dec 2026. Direct connections from the research shell
+were blocked by its gateway, which does not establish a publisher IP refusal. Reachability of the new
+endpoints from the scheduled runner remains unverified. A refusal suppresses the affected observations.
+For a read-only check, `python -m research.c17.check_asia_context` prints dates and coverage only.
+It uses the current NSDL month, so a prior-month weekly anchor can be unavailable early in a month.
+The production job uses both months. Run the offline checks from the repo root.
+
+```sh
+python -m pytest -q tests/test_asiaflows*.py scripts/bundle/test_c17_idea8.py
+node research/c17/asia_context.cjs
+```

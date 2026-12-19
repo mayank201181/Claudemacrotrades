@@ -16,6 +16,9 @@ from .sources import UA
 SGT = ZoneInfo("Asia/Singapore")
 NY = ZoneInfo("America/New_York")
 DAY = dt.timedelta(days=1)
+# Good Friday was an XSIF early close but a full holiday for the repo fixings.
+# https://www.newyorkfed.org/markets/opolicy/operating_policy_260312a
+NO_SOFR = {dt.date(2026, 4, 3)}
 TAIFEX = ("https://www.taifex.com.tw/cht/3/futContractsDateDown?"
           "queryStartDate={start}&queryEndDate={end}&commodityId=TXF")
 HKMA = ("https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/"
@@ -33,7 +36,8 @@ def _closed(venue, year):
 
 
 def _open(d, *venues):
-    return d.weekday() < 5 and all(d not in _closed(v, d.year) for v in venues)
+    return (d.weekday() < 5 and not ("XSIF" in venues and d in NO_SOFR)
+            and all(d not in _closed(v, d.year) for v in venues))
 
 
 def release(key, day):
@@ -44,7 +48,9 @@ def release(key, day):
             while not _open(day, "XSIF"):
                 day += DAY
         return dt.datetime.combine(day, dt.time(8), NY).astimezone(SGT)
-    at = {"tx": dt.time(16, 30), "hk_balance": dt.time(19)}.get(key, dt.time(21))
+    # TAIFEX circular 1100201981, section 2(6). TX closes at 13:45 and
+    # publishes open interest around 15:00. The TWSE cash report is separate.
+    at = {"tx": dt.time(15), "hk_balance": dt.time(19)}.get(key, dt.time(21))
     return dt.datetime.combine(day, at, SGT)
 
 
@@ -68,7 +74,10 @@ def schedule(key, now, taiwan_closed=()):
 def _contracts(x):
     if not re.fullmatch(r"[+-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)", x.strip()):
         raise ValueError("Missing contract count")
-    return int(x.replace(",", ""))
+    value = int(x.replace(",", ""))
+    if abs(value) >= 1_000_000_000:
+        raise ValueError("Invalid contract count")
+    return value
 
 
 def parse_tx(data):
@@ -194,7 +203,7 @@ def compare(clock, rows):
         last = max((day for day in rows if day < d and rows[day]), default=None)
         return dict(clock, as_of=last, status="behind" if last else "unavailable")
     if (not rows.get(base) or rows[base].keys() != rows[d].keys()
-            or any(type(x) not in (int, float) or not math.isfinite(x)
+            or any(type(x) not in (int, float) or not abs(x) < 1e9
                    for stamp in (d, base) for x in rows[stamp].values())):
         return dict(clock, as_of=d, status="comparison_unavailable")
     measurements = {k: dict(value=v, change=round(v - rows[base][k], 3)) for k, v in rows[d].items()}
@@ -205,8 +214,9 @@ def collect(now, nsdl, errors, taiwan_closed, load=None):
     """Re-use the NSDL refresh. The other three publishers have independent clocks."""
     clocks = {key: schedule(key, now, taiwan_closed) for key in VENUES}
     data = international(dt.date.fromisoformat(clocks["tx"]["expected"]), load) if load else {}
-    for key in ("equity", "debt"):
+    for key, required in (("equity", {"secondary", "primary"}), ("debt", {"far", "general", "vrr"})):
         field = "_" + key
         data["in_" + key] = {d: row[field] for d, row in nsdl.items()
-                             if "nsdl" not in errors and row.get(field) and row.get("nsdl_v2") is True}
+                             if "nsdl" not in errors and row.get("nsdl_v2") is True and isinstance(row.get(field), dict)
+                             and set(row[field]) == required}
     return {panel: [compare(clocks[k], data.get(k)) for k in ids] for panel, ids in PANELS.items()}
