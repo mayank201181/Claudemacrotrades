@@ -265,22 +265,35 @@ class LegacyTLSAdapter(requests.adapters.HTTPAdapter):
         k['ssl_context']=_legacy_ctx();return super().proxy_manager_for(proxy,**k)
 # FRED's graph CSV answers HTTP 403 to GitHub's runners and often to cloud addresses since 18-19 Dec 2026 (21:16-00:52
 # UTC); ALFRED, the St. Louis Fed's own vintage service, serves the same series' current vintage from the same address.
-# A single-series fredgraph URL is asked again there; the header "observation_date,ID_YYYYMMDD" becomes
-# "observation_date,ID" so the parsers see FRED's layout. Anything else in the answer is refused.
+# A fredgraph URL is asked again there one series at a time (ALFRED answers several ids with a zip); each header
+# "observation_date,ID_YYYYMMDD" must match and becomes "observation_date,ID", and several series are joined on the
+# date into FRED's own multi-series layout (empty cell where a series has no observation). Anything else is refused.
 def alfred_url(url):
-    from urllib.parse import urlsplit, parse_qs, urlunsplit
+    from urllib.parse import urlsplit, parse_qs, urlencode, urlunsplit
     p = urlsplit(url)
-    ids = parse_qs(p.query).get("id") or [""]
-    if p.netloc != "fred.stlouisfed.org" or p.path != "/graph/fredgraph.csv" or not re.fullmatch(r"[A-Za-z0-9_]+", ids[0]):
+    q = parse_qs(p.query, keep_blank_values=True)
+    ids = (q.get("id") or [""])[0].split(",")
+    if p.netloc != "fred.stlouisfed.org" or p.path != "/graph/fredgraph.csv" or not all(re.fullmatch(r"[A-Za-z0-9_]+", i) for i in ids):
         return None
-    return urlunsplit((p.scheme, "alfred.stlouisfed.org", "/graph/alfredgraph.csv", p.query, ""))
-def alfred_body(body, url):
-    from urllib.parse import urlsplit, parse_qs
-    sid = parse_qs(urlsplit(url).query)["id"][0]
+    rest = [(k, v) for k, vs in q.items() if k != "id" for v in vs]
+    return [(i, urlunsplit((p.scheme, "alfred.stlouisfed.org", "/graph/alfredgraph.csv", urlencode([("id", i)] + rest), "")))
+            for i in ids]
+def alfred_body(body, sid):
     head, _, rest = body.removeprefix(b"\xef\xbb\xbf").partition(b"\n")
     if not re.fullmatch(b"observation_date," + re.escape(sid.encode()) + rb"_\d{8}\r?", head):
         return None
     return b"observation_date," + sid.encode() + b"\n" + rest
+def alfred_join(parts):
+    """parts: [(sid, body)] in FRED's column order -> one CSV in FRED's layout."""
+    if len(parts) == 1:
+        return parts[0][1]
+    cols, dates = [], set()
+    for sid, body in parts:
+        rows = dict(ln.split(",", 1) for ln in body.decode().splitlines()[1:] if "," in ln)
+        cols.append(rows); dates |= set(rows)
+    lines = ["observation_date," + ",".join(s for s, _ in parts)]
+    lines += [d + "," + ",".join(c.get(d, "") for c in cols) for d in sorted(dates)]
+    return ("\n".join(lines) + "\n").encode()
 def request_body(key, raw=None):
     method,url,header_string,payload_string=key
     headers=json.loads(header_string); payload=json.loads(payload_string)
@@ -304,9 +317,14 @@ def request_body(key, raw=None):
         body=response.content
         status=response.status_code
         if status==403 and method=='GET' and alfred_url(url):
-            alt,alt_info=request_body((method,alfred_url(url),header_string,payload_string))
-            fixed=alfred_body(alt,url) if alt_info.get('http')==200 else None
-            if fixed is not None: body,status=fixed,200
+            parts=[]
+            for sid,alt_url in alfred_url(url):
+                alt,alt_info=request_body((method,alt_url,header_string,payload_string))
+                fixed=alfred_body(alt,sid) if alt_info.get('http')==200 else None
+                if fixed is None: break
+                parts.append((sid,fixed))
+            else:
+                body,status=alfred_join(parts),200
         info=dict(http=status,url=response.url,sha256=hashlib.sha256(body).hexdigest(),fetch_utc=utc())
         if raw:
             raw.mkdir(parents=True,exist_ok=True)
