@@ -227,10 +227,13 @@ def test_isolate_partial_conflicting_or_misdated_sources(monkeypatch, tmp_path):
     row("GBP", side="FutOnly")[build.GROUPS["lev"][1]] += 1
     row("UST5", OLD, "FutOnly")[e.UNITS] = "(CONTRACTS OF $200,000 FACE VALUE)"
     extra["tff"].append(dict(row("BRL"), open_interest_all=6000))
+    for r in extra["disagg"]:
+        if r[e.CODE] == codes["GOLD"] and r[e.DATE] == OLD:
+            r[e.UNITS] = "prior multiplier"
     x = run()["meta"]["exposures"]
     assert "lev" not in x["wedge"]["EUR"] and "am" in x["wedge"]["EUR"]
     assert "am" not in x["wedge"]["CAD"] and "lev" in x["wedge"]["CAD"]
-    for key in ("JPY", "CHF", "AUD", "BRL", "UST5"):
+    for key in ("JPY", "CHF", "AUD", "BRL", "UST5", "GOLD"):
         assert set(x["wedge"][key]) == {"nc", "cm"}
     assert x["usd"]["lev"]["missing"] == ["GBP"]
     assert set(x["usd"]["lev"]) == {"missing", "EM"}
@@ -267,3 +270,19 @@ def test_outages_and_release_boundaries_do_not_change_futures(monkeypatch, tmp_p
         clock.when = t
         assert "exposures" not in run()["meta"]
     assert len(calls) == 1
+
+
+def test_cross_year_fetch_requests_both_report_years(monkeypatch):
+    dates = ("2026-12-28", "2027-01-04")
+    calls = []
+
+    def get(url):
+        year = url.split(".csv/")[1].split("/")[0]
+        calls.append(year)
+        d, = [dt.date.fromisoformat(s) for s in dates if s.startswith(year)]
+        header = "Date," + ",".join(f"{n} Yr" for n in e.NODES)
+        return SimpleNamespace(text=header+"\n"+d.strftime("%m/%d/%Y")+",6"*len(e.NODES))
+
+    monkeypatch.setattr(e, "_get", get)
+    assert set(e._treasury(dates)) == set(e.UST)
+    assert calls == ["2026", "2027"]

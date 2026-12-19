@@ -120,6 +120,18 @@ tr.detail td { background: var(--panel-2); }
 .cf-cards article { padding:12px; border-radius:8px; background:var(--panel-2); font-size:12.5px;
   font-variant-numeric:tabular-nums; line-height:1.65; overflow-wrap:anywhere; }
 .cf-cards .muted { margin-top:5px; }
+.cf-risk { margin:10px 0; font-size:13px; }
+.cf-risk table { width:100%; border-collapse:collapse; margin:5px 0; }
+.cf-risk td, .cf-risk th { text-align:right; padding:3px 1px; line-height:1.5; }
+.cf-risk tr > th:first-child { text-align:left; }
+.cf-risk thead { color:var(--muted); font-size:12px; }
+.cf-risk tbody tr { border-top:1px solid var(--line); }
+.cf-risk tbody td { font-variant-numeric:tabular-nums; }
+.cf-risk .cf-picked { color:var(--accent); font-weight:600; }
+.cf-risk .cf-missing { color:var(--warn); margin-top:6px; }
+@media (max-width:850px) {
+  .cf-risk td .muted { display:block; font-size:11.5px; margin-top:0; }
+}
 .cf-timing { width:min(100%, 390px, calc(100vw - 80px)); padding:10px; margin-bottom:10px;
   border-left:3px solid var(--accent); font-size:13px; line-height:1.65; white-space:normal; overflow-wrap:anywhere; }
 .cf-move { margin-top:8px; font-variant-numeric:tabular-nums; }

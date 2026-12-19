@@ -160,11 +160,12 @@ def _supplement(report, codes, dates, fields):
     response = _get("https://publicreporting.cftc.gov/resource/" + ALL[report] + ".csv",
                     {"$select": ",".join(sorted(fields | {KIND, UNITS})), "$where": filt, "$limit": 1000})
     pairs = {}
+    date_keys = {d+suffix: d for d in dates for suffix in ("", "T00:00:00", "T00:00:00.000")}
     for row in csv.DictReader(io.StringIO(response.text)):
         if row[CODE] not in codes or row[KIND] not in ("FutOnly", "Combined"):
             continue
-        date = row[DATE].split("T")[0]
-        if date not in dates:
+        date = date_keys.get(row[DATE])
+        if not date:
             continue
         key = row[CODE], date, row[KIND]
         pairs[key] = row if key not in pairs or pairs[key] == row else None
@@ -263,7 +264,9 @@ def exposures(data, rows, groups, spreads, day, now):
                 continue
             cuts = frame[frame[DATE].isin(dates)]
             primary[report] = {(r[CODE], r[DATE]): r for r in cuts.to_dict("records")}
-            reports[report] = pool.submit(_supplement, report, set(cuts[CODE]), dates, cols)
+            codes = {r["code"] for r in active if report in (r["report"], "legacy")}
+            if codes:
+                reports[report] = pool.submit(_supplement, report, codes, dates, cols)
         if not reports:
             return {}
         keys = {r["key"] for r in active}
@@ -287,7 +290,10 @@ def exposures(data, rows, groups, spreads, day, now):
             if None not in net and g in nets:
                 nets[g][key] = net
             if None not in wedge:
-                wedges.setdefault(key, {})[g] = dict(net=wedge[1], chg=wedge[1]-wedge[0])
+                # Equity and commodity contract multipliers must also match across dates.
+                units = {combined[rep][row["code"], d, "FutOnly"][UNITS] for d in dates}
+                if len(units) == 1:
+                    wedges.setdefault(key, {})[g] = dict(net=wedge[1], chg=wedge[1]-wedge[0])
     return {"d": day, "from": prior, "leg": leg, "wedge": wedges,
             "ust": {g: _risk(n, factors) for g, n in nets.items()},
             "usd": {g: _dollars(n, spots) for g, n in nets.items()}}
