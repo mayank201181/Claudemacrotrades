@@ -112,6 +112,12 @@ TIME_REASON = [
 ]
 
 
+# A template slot the run never filled, e.g. "catalyst: <orchestrator>" (19 Dec 2026, owner: "fix the bug").
+# Checked on the visible text, after HTML tags are stripped and entities decoded, so only literal angle-bracketed
+# words remain: one to four words (the first of 3+ letters) of letters, spaces, "_", "/" or "-", no digits (so "p<0.05" never matches).
+PLACEHOLDER = re.compile(r"<\s*([A-Za-z][A-Za-z_/-]{2,}(?:\s[A-Za-z_/-]+){0,3})\s*>")
+
+
 def to_text(raw: str) -> str:
     if "<" in raw and ">" in raw:
         raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
@@ -159,6 +165,10 @@ def check(text: str, book: str = "fable"):
         if not OUTAGE.search(clause):
             snip = " ".join(footer[max(0, m.start() - 60):m.start() + 120].split())
             problems.append(f"SKIP WITHOUT A NAMED OUTAGE: ...{snip}...")
+    for m in PLACEHOLDER.finditer(text):
+        snip = " ".join(text[max(0, m.start() - 60):m.end() + 20].split())
+        problems.append(f"UNFILLED PLACEHOLDER {m.group(0)}: fill it (catalyst: the dated event, or 'no catalyst') "
+                        f"or drop the clause: ...{snip}...")
     # one entry per distinct snippet
     out, dup = [], set()
     for p in problems:

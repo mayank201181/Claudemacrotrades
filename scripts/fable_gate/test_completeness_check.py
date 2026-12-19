@@ -33,6 +33,11 @@ def run(html, extra=()):
 
 cases = [
     ("clean edition passes", page(), 0),
+    ("unfilled catalyst placeholder fails",
+     page(body_extra="<p>STI up in 93% of 15 years · CLEARS PLACEBO · catalyst: &lt;orchestrator&gt;</p>"), 2),
+    ("two-word placeholder fails", page(body_extra="<p>catalyst: &lt;dated event&gt;</p>"), 2),
+    ("comparisons and real tags pass",
+     page(body_extra="<p>p&lt;0.05, n &lt; 20, USDJPY &lt;160, a&lt;b&gt;c in <b>bold</b> and <span class='x'>tags</span></p>"), 0),
     ("step number before the colon passes",
      page().replace("Completeness sweep: 8 searches", "Completeness sweep 2.2: done, 8 searches"), 0),
     ("flagged data rows dropped passes", page(footer_extra=" · Gemini maker feeds: all 5 read, flagged rows dropped"), 0),
