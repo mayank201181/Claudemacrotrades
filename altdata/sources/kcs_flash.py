@@ -50,7 +50,7 @@ def links(page):
     return out
 
 
-def parse(page, expected):
+def release(page, expected):
     title = re.search(r"<title>(.*?)</title>", page, re.S | re.I)
     match = title and WINDOW.search(_text(title[1]))
     if not match or _date(match) != expected:
@@ -59,6 +59,16 @@ def parse(page, expected):
     stamp = re.search(r"등록일(\d{4}\.\d{2}\.\d{2})", body)
     if not stamp or not 1 <= (dt.date.fromisoformat(stamp[1].replace(".", "-")) - expected).days <= 14:
         raise ValueError("KCS invalid posting date")
+    return body, dt.date.fromisoformat(stamp[1].replace(".", "-"))
+
+
+def tables(page):
+    for row in re.findall(r"<tr\b[^>]*>((?:(?!<tr\b).)*?)</tr>", page, re.I | re.S):
+        yield [_text(c) for c in re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.I | re.S)]
+
+
+def parse(page, expected):
+    body, _ = release(page, expected)
     # The first paired headline is cumulative merchandise trade. 억 달러 = USD 100m.
     pair = re.search(r"수출(?:은)?([\d,]+)억달러.{0,80}?수입(?:은)?([\d,]+)억달러", body)
     if not pair:
@@ -71,8 +81,7 @@ def parse(page, expected):
     # Last column is year to date. Only use the penultimate column when confirmed
     # by the monthly heading and when it agrees with the rounded current-period lead.
     amounts, header = {}, False
-    for row in re.findall(r"<tr\b[^>]*>((?:(?!<tr\b).)*?)</tr>", page, re.I | re.S):
-        cells = [_text(c) for c in re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.I | re.S)]
+    for cells in tables(page):
         if len(cells) == 5 and cells[-2].startswith("당월") and cells[-1].startswith("연간누계"):
             header = True
         if header and len(cells) == 6 and re.fullmatch(r"수[출입](?:\(전년동기대비증감률\))?", cells[0]):
@@ -120,7 +129,14 @@ def _collect():
     with cf.ThreadPoolExecutor(max_workers=3) as pool:
         jobs = {d: pool.submit(read, listings[d]) for d in dates}
         try:
-            return {d: parse(job.result(), d) for d, job in jobs.items()}
+            # Keep only the latest two pages per cut for the daily-average
+            # comparison and attachment links. No second archive traversal.
+            recent = {d for end in (10, 20) for d in [x for x in dates if x.day == end][:2]}
+            rows = {}
+            for d, job in jobs.items():
+                page = job.result()
+                rows[d] = (*parse(page, d), page if d in recent else None, listings[d])
+            return rows
         finally:
             for job in jobs.values():
                 job.cancel()
