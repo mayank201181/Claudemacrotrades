@@ -118,7 +118,6 @@ USDPHP,FX Asia/EM,USD/PHP,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2
 USDSEK,FX G10,USD/SEK,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,5997,fresh,,2026-12-02,2026-11-27,spot_fx,SEK/USD,ohlc,2003-08-04,2026-12-02,5997
 USDSGD,FX Asia/EM,USD/SGD,Dukascopy BID hourly -> 17:00 America/New_York,2004-11-17,2026-12-02,5685,fresh,,2026-12-02,2026-11-27,spot_fx,SGD/USD,ohlc,2004-11-17,2026-12-02,5685
 USDTHB,FX Asia/EM,USD/THB,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-12-01,367,stale,"native Dukascopy path ends 2017-09-28; using continuous single-source Yahoo history; observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fx,THB/USD,ohlc,2024-12-04,2026-12-01,367
-USDTRY,FX Asia/EM,USD/TRY,Dukascopy BID hourly -> 17:00 America/New_York,2010-01-04,2026-12-02,3440,fresh,,2026-12-02,2026-11-27,spot_fx,TRY/USD,ohlc,2010-01-04,2026-12-02,3440
 USDTWD,FX Asia/EM,USD/TWD,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-12-01,302,stale,"observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fx,TWD/USD,ohlc,2024-12-04,2026-12-01,302
 USDZAR,FX Asia/EM,USD/ZAR,Dukascopy BID hourly -> 17:00 America/New_York,2004-11-19,2026-12-02,5500,fresh,,2026-12-02,2026-11-27,spot_fx,ZAR/USD,ohlc,2004-11-19,2026-12-02,5500
 USO,Commodities,USO (Oil ETF),Yahoo chart | USO exchange daily OHLC,2006-04-10,2026-12-02,5195,fresh,,2026-12-02,2026-11-27,etf,USD/share,ohlc,2006-04-10,2026-12-02,5195

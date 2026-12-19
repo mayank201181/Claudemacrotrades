@@ -25,7 +25,8 @@ def test_history_union_and_distinct_exposures():
     energy = dict(WTI_FUT="WTI", BRENT_FUT="BRENT", NATGAS_FUT="NATGAS")
     aliases = {**collect.ALIASES, **energy, "COPPER": "CPER"}
     assert {aliases.get(k,k) for k in collect.inventory()} <= ids
-    original = [row["id"] for row in catalog.read_csv(catalog.ROOT / "hybrid/original_catalog.csv")]
+    original = [row["id"] for row in catalog.read_csv(catalog.ROOT / "hybrid/original_catalog.csv")
+                if row["id"] not in collect.DROPPED]
     assert {aliases.get(k,k) for k in original} <= ids
     assert sources.fx_universe() | sources.RATES | sources.METALS <= ids
     assert {energy.get(k,k) for k in sources.MARKETS} <= ids

@@ -218,8 +218,6 @@ USDSGD,source,duka,USDSGD,https://www.dukascopy.com/api/data/get/historical-data
 USDSGD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXSIUS,DEXSIUS is the Fed H.10 noon New York fixing.
 USDTHB,second_source,h10,USDTHB,https://fred.stlouisfed.org/series/DEXTHUS,DEXTHUS is the Fed H.10 noon New York fixing.
 USDTHB,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXTHUS,DEXTHUS is the Fed H.10 noon New York fixing.
-USDTRY,source,duka,USDTRY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/TRY, BID and hourly bars. Desk closes at 17:00 New York."
-USDTRY,prefix,ECB reference fixing,ECB reference fixing,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.TRY.EUR.SP00.A,Divide EXR.D.TRY.EUR.SP00.A by EXR.D.USD.EUR.SP00.A on each shared date. Other leg · https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A
 USDTWD,second_source,h10,USDTWD,https://fred.stlouisfed.org/series/DEXTAUS,DEXTAUS is the Fed H.10 noon New York fixing.
 USDTWD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXTAUS,DEXTAUS is the Fed H.10 noon New York fixing.
 USDZAR,source,duka,USDZAR,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/ZAR, BID and hourly bars. Desk closes at 17:00 New York."

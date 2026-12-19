@@ -10,9 +10,15 @@ from .cache import read_meta
 ALIASES={"NASDAQ":"NDX","NIKKEI":"N225","NIFTY50":"NIFTY","FTSE100":"FTSE","GOLD":"XAUUSD","SILVER":"XAGUSD"}
 
 
+# Owner's ask 19 Dec 2026: USDTRY is of no use to the desk (managed, one-way pair), so it leaves every
+# analysis built from this inventory (Hybrid, Vol, Technicals, Analogs and the Attention views that read them).
+# The Historical data archive keeps its bars. To bring it back, empty this set.
+DROPPED={"USDTRY"}
+
+
 def inventory():
     with fx_sources.CATALOG.open() as file:
-        rows=[r for r in csv.DictReader(file) if r["asset_class"]]
+        rows=[r for r in csv.DictReader(file) if r["asset_class"] and r["id"] not in DROPPED]
     assets={ALIASES.get(r["id"],r["id"]):{"name":r["display"],"asset_class":r["asset_class"]} for r in rows if r["id"] not in market_sources.ENERGY}
     for symbol,(name,_) in market_sources.ENERGY_FUTURES.items():
         assets[symbol]={"name":name,"asset_class":"commodities"}

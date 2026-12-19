@@ -255,7 +255,6 @@ USDPLN,second_source,nyhour,USDPLN=X,https://finance.yahoo.com/quote/USDPLN%3DX/
 USDSEK,second_source,nyhour,USDSEK=X,https://finance.yahoo.com/quote/USDSEK%3DX/,Hourly USDSEK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
 USDSGD,second_source,nyhour,USDSGD=X,https://finance.yahoo.com/quote/USDSGD%3DX/,Hourly USDSGD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
 USDTHB,source,nyhour,USDTHB=X,https://finance.yahoo.com/quote/USDTHB%3DX/,Hourly USDTHB=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
-USDTRY,second_source,nyhour,USDTRY=X,https://finance.yahoo.com/quote/USDTRY%3DX/,Hourly USDTRY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
 USDTWD,source,nyhour,USDTWD=X,https://finance.yahoo.com/quote/USDTWD%3DX/,Hourly USDTWD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
 USDZAR,second_source,nyhour,USDZAR=X,https://finance.yahoo.com/quote/USDZAR%3DX/,Hourly USDZAR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
 AU10Y,source,investing,23878,https://www.investing.com/rates-bonds/australia-10-year-bond-yield-historical-data,Daily history · instrument 23878.
