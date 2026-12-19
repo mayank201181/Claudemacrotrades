@@ -1522,12 +1522,17 @@ MONTH_CODES = "FGHJKMNQUVXZ"
 
 def fred_series(sid, start):
     # FRED stalls (no answer, no error) on a request without an Accept header, so it gets its own headers and a short timeout
-    req = urllib.request.Request(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}", headers={"User-Agent": "curl/8.5.0", "Accept": "*/*"})
+    # FRED's graph CSV answers 403 to cloud addresses since 19 Dec 2026 (CREDIT and FUNDING were n/a); the last two
+    # tries ask ALFRED, the St. Louis Fed's vintage service, for the same series (current vintage, same values).
+    hosts = ("fred.stlouisfed.org/graph/fredgraph", "fred.stlouisfed.org/graph/fredgraph", "alfred.stlouisfed.org/graph/alfredgraph")
     last = None
     for i in range(3):
         try:
+            req = urllib.request.Request(f"https://{hosts[i]}.csv?id={sid}&cosd={start}", headers={"User-Agent": "curl/8.5.0", "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=12) as r:
                 t = r.read().decode()
+            if not t.startswith("observation_date,"):
+                raise ValueError(f"{sid}: unexpected answer from {hosts[i]}")
             break
         except Exception as e:  # noqa: BLE001
             last = e

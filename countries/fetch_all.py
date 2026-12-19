@@ -37,7 +37,7 @@ import comparisons
 # FRED times out when sixteen of its CSVs are asked for at once (28 Nov 2026, 39 rows lost): at most two at a time.
 from threading import BoundedSemaphore
 HOST_LIMIT = {host: BoundedSemaphore(limit) for host, limit in {
-    'fred.stlouisfed.org': 2, 'stats.bis.org': 4, 'api.imf.org': 5,
+    'fred.stlouisfed.org': 2, 'alfred.stlouisfed.org': 2, 'stats.bis.org': 4, 'api.imf.org': 5,
     'comtradeapi.un.org': 1, 'sdmx.oecd.org': 1, 'eng.stat.gov.tw': 2,
     'wits.worldbank.org': 4, 'ec.europa.eu': 5, 'api.worldbank.org': 4,
 }.items()}
@@ -54,7 +54,7 @@ def _space(host):
         if wait > 0: sleep(wait)
         _last_call[host] = monotonic()
 # FRED's CSV endpoint stalls any custom or browser User-Agent but answers the requests default in 0.3 s (28 Nov 2026).
-PLAIN_UA = {'fred.stlouisfed.org', 'data.bnm.gov.my'}
+PLAIN_UA = {'fred.stlouisfed.org', 'alfred.stlouisfed.org', 'data.bnm.gov.my'}
 class _Free:
     def __enter__(self): pass
     def __exit__(self, *a): pass
@@ -263,6 +263,24 @@ class LegacyTLSAdapter(requests.adapters.HTTPAdapter):
         k['ssl_context']=_legacy_ctx();return super().init_poolmanager(*a,**k)
     def proxy_manager_for(self,proxy,**k):
         k['ssl_context']=_legacy_ctx();return super().proxy_manager_for(proxy,**k)
+# FRED's graph CSV answers HTTP 403 to GitHub's runners and often to cloud addresses since 18-19 Dec 2026 (21:16-00:52
+# UTC); ALFRED, the St. Louis Fed's own vintage service, serves the same series' current vintage from the same address.
+# A single-series fredgraph URL is asked again there; the header "observation_date,ID_YYYYMMDD" becomes
+# "observation_date,ID" so the parsers see FRED's layout. Anything else in the answer is refused.
+def alfred_url(url):
+    from urllib.parse import urlsplit, parse_qs, urlunsplit
+    p = urlsplit(url)
+    ids = parse_qs(p.query).get("id") or [""]
+    if p.netloc != "fred.stlouisfed.org" or p.path != "/graph/fredgraph.csv" or not re.fullmatch(r"[A-Za-z0-9_]+", ids[0]):
+        return None
+    return urlunsplit((p.scheme, "alfred.stlouisfed.org", "/graph/alfredgraph.csv", p.query, ""))
+def alfred_body(body, url):
+    from urllib.parse import urlsplit, parse_qs
+    sid = parse_qs(urlsplit(url).query)["id"][0]
+    head, _, rest = body.removeprefix(b"\xef\xbb\xbf").partition(b"\n")
+    if not re.fullmatch(b"observation_date," + re.escape(sid.encode()) + rb"_\d{8}\r?", head):
+        return None
+    return b"observation_date," + sid.encode() + b"\n" + rest
 def request_body(key, raw=None):
     method,url,header_string,payload_string=key
     headers=json.loads(header_string); payload=json.loads(payload_string)
@@ -284,12 +302,17 @@ def request_body(key, raw=None):
                     method,payload='GET',None
             response=resp
         body=response.content
-        info=dict(http=response.status_code,url=response.url,sha256=hashlib.sha256(body).hexdigest(),fetch_utc=utc())
+        status=response.status_code
+        if status==403 and method=='GET' and alfred_url(url):
+            alt,alt_info=request_body((method,alfred_url(url),header_string,payload_string))
+            fixed=alfred_body(alt,url) if alt_info.get('http')==200 else None
+            if fixed is not None: body,status=fixed,200
+        info=dict(http=status,url=response.url,sha256=hashlib.sha256(body).hexdigest(),fetch_utc=utc())
         if raw:
             raw.mkdir(parents=True,exist_ok=True)
             path=raw/(info['sha256']+'.body')
             if not path.exists():path.write_bytes(body)
-        if response.status_code!=200: info['error']='HTTP '+str(response.status_code)
+        if status!=200: info['error']='HTTP '+str(status)
         if (urlsplit(url).netloc=='eng.stat.gov.tw' and urlsplit(url).path.lower()=='/point.aspx'
                 and urlsplit(response.url).path.lower()=='/default.aspx'):
             info.update(error='DGBAS redirected its indicator to the home page',retryable=True)
