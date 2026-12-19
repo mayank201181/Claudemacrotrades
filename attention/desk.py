@@ -361,7 +361,15 @@ def main():
     peers = []
     doc = build(docs, _time(args.now) if args.now else datetime.now(SGT), peer_rows=peers)
     text = render(doc)
-    write_report(args.out / "desk_attention.json", doc)
+    # Only the live desk JSON gets the current C4 flag. It cannot take a
+    # seat, enter the C13 reference sample or become its own C14 catalyst.
+    try:
+        from .squeeze import enrich
+        annotated = enrich(doc, docs)
+    except Exception as exc:
+        print("Crowding comparison skipped:", type(exc).__name__)
+        annotated = dict(doc, squeeze_sources={})
+    write_report(args.out / "desk_attention.json", annotated)
     (args.out / "desk_attention.txt").write_text(text, encoding="utf-8")
     print(text.splitlines()[0])
     # C14 must never cost the C11 edition: report and carry on without it.
