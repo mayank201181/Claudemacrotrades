@@ -2592,6 +2592,12 @@ a compliance view). Details in `docs/history.md`.
     24 Dec early-close diary; YTD carried trades 1-5 Jan; new-year URL rollovers. Verdict + per-group notes in project
     files `gemini_audit/` (verdict.md, verify/G01-G10.md). Build list (fixes + top 10 ideas) waits on his card; Astra
     builds, Claude verifies + Codex review + merges. India RBI items go to the India policy-line owner.
+114. **Trend tab: candlestick chart from every row (19 Dec 2026 SGT; owner's ask, thread "Add candlestick charts to
+    Trend rows"; "give it to Astra").** Prompt `astra_tasks/A71_trend_tab_candlestick_charts.md`: a Chart button in the
+    Trend row card opens the existing Technicals chart sheet (`MacroDeskCharts.open`, 1M-20Y + Max, D/W); 131/150 Trend
+    ids are Technicals ids, the alias maps in `site/trend.js` cover 11 more, 8 ratio/spread rows get a computed
+    close-only line; longer History-tab bars spliced past the Technicals range. Draft PRs `astra/a71-*` only; we verify,
+    `@codex review`, merge. Waiting on: paste into a new Astra chat.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
