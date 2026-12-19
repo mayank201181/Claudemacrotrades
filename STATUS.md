@@ -2708,10 +2708,18 @@ a compliance view). Details in `docs/history.md`.
     missed: Daily Podcast Digest [Opus]"; the feeder then stored that alert as the Opus podcast feed. FIXED: `feedFamily`
     drops subjects that start with an alert word or Re:/Fwd: (PR #799, Codex clear); dash-ingest v26 stub at 73f3b4f =
     d5274aa + that fix only (PR #764's parse.ts is NOT in the pin; rollback stub d5274aa). OPEN: the stored alert row
-    (`1a28c9eb...`) is still under 19 Dec (delete/update blocked by auto mode, needs the owner's yes); the owner's card on
-    a dead-run watchdog (re-fire once when no email by the deadline, an early ~06:45 SGT check, hourly alerts until he
-    replies "ack", carry-over of late feed copies into the next Takeaways, covering the Takeaways inputs). Today's late
-    Opus copy is read by no Takeaways unless that carry-over lands before the 20 Dec editions.
+    (`1a28c9eb...`) is still under 19 Dec (delete/update blocked by auto mode, needs the owner's yes); nothing else.
+    BUILT 19 Dec ~22:10 SGT on the owner's card yes ("build all of it"): (a) spec 1.3a LATE FEED COPIES in both Drive specs
+    (`fable_mt_spec_v1` 1bGmMTks..., `opus_mt_spec_v1` 1q85RyrR...; one paragraph inserted after 1.3, rest byte-identical):
+    a YouTube/Podcast/Email/Slack digest copy dated an earlier day that landed after the previous edition is read as part
+    of today's feed, footer "Carried late copies:"; first editions 20 Dec carry the 19 Dec Opus podcast catch-up. (b) The
+    Schedule watchdog prompt rewritten (J1-J8 kept): slots 06:43/07:43/12:43/23:43 SGT; DEAD-RUN TEST (REQUIRES_ACTION,
+    disconnected, idle without output, 0 tokens after 20 min = dead) instead of waiting on "pending"; J9 critical outputs
+    with deadlines (Opus YouTube 06:35, Opus Podcast 06:40, transcripts 05:40, closes/inbox sweep 06:40, market pack/input
+    bundle/Grok 07:30, both Takeaways 09:30 alert only); one catch-up fire per task per day with a no-delete note; alert
+    email then hourly replies in the same thread via its own send_later chain until he replies "ack" (max 12, stops 23:30).
+    First run 23:43 SGT 19 Dec; check its last line and that no stray re-check chain runs. OPEN: alert-row delete (Supabase
+    asks him to confirm; two 60-second prompts timed out).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
