@@ -163,3 +163,155 @@ def test_h4_producer_requires_fresh_real_turn_and_preserves_audit(tmp_path):
                    dict(last_hour_end_utc=(END-timedelta(hours=4)).isoformat()),
                    dict(last_trade_utc=(END+timedelta(hours=1)).isoformat())]:
         assert not technical._h4_reversals(dict(source, assets={"EURUSD": dict(row, **broken)}))
+
+
+def desk_row(asset, tab="trend", **extra):
+    return dict(id=asset, tab=tab, label="sample", signal="FLIP", obs_date=str(DAY), score=80,
+                pctl=2, z=-5, age=0, chg_1w_sd=None, chg_1m_sd=None, stale=False,
+                reason="template", x=dict(instrument=asset, metric="momentum", direction=-1,
+                                         stale_after=(CUT+timedelta(days=1)).isoformat(), **extra))
+
+
+def sources(asset="USDJPY", key="JPY", *, cut=CUT, end=END, side=1, z=1.8, pctl=50, net=1):
+    due, released = expected_report(cut)
+    def doc(built=cut, **kw):
+        return dict(as_of=str(built.date()), built_at=built.isoformat(), rows=[], count=0) | kw
+    prior = end - timedelta(hours=4)
+    daily = dict(obs_date=str(end.date()), previous=str(end.date()-timedelta(days=1)),
+                 bar_end_utc=end.isoformat(), stale_after=(end+timedelta(days=1)).isoformat(), momentum=side, cta=[])
+    intraday = dict(daily, previous=prior.isoformat(), observed_utc=end.isoformat(),
+                    stale_after=(end+timedelta(hours=4)).isoformat())
+    del intraday["cta"]
+    pos = dict(group=squeeze._group(key), obs_date=due, net_side=net, z=z, pctl=pctl)
+    row = desk_row(asset)
+    row["obs_date"] = str(end.date())
+    row["x"]["stale_after"] = (cut + timedelta(days=1)).isoformat()
+    return {"trend": doc(rows=[row], count=1, reversals={asset: daily}),
+            "technicals-h4": doc(reversals={asset: intraday}),
+            "cftc": doc(datetime.fromisoformat(released), report_date=due, positioning={key: pos})}
+
+
+def run(docs, cut=CUT):
+    from attention import desk
+    clean = desk.build(docs, cut)
+    result = squeeze.enrich(clean, docs)
+    assert all("squeezes" not in r for r in clean["rows"])
+    assert desk.render(clean) == desk.render(result)
+    json.dumps(result, allow_nan=False)
+    return result
+
+
+def flags(docs, cut=CUT):
+    return run(docs, cut)["rows"][0].get("squeezes", [])
+
+
+@pytest.mark.parametrize("asset,key,factor", [
+    ("EURUSD", "EUR", 1), ("DXY", "DXY", 1), ("USDJPY", "JPY", -1), ("USDCAD", "CAD", -1),
+    ("USDMXN", "MXN", -1), ("USDCHF", "CHF", -1), ("USDBRL", "BRL", -1), ("USDZAR", "ZAR", -1),
+    ("UST2Y", "UST2", -1), ("UST5Y", "UST5", -1), ("UST10Y", "UST10", -1), ("UST30Y", "ULTRA", -1),
+    ("SPX", "SPX", 1), ("NATGAS", "NATGAS", 1), ("GOLD", "GOLD", 1), ("XAUUSD", "GOLD", 1)])
+@pytest.mark.parametrize("tail", [-1, 1])
+def test_sign_of_quoted_moves_and_tails(asset, key, factor, tail):
+    # Thursday's trigger follows Wednesday's release, even for rates and settlements.
+    cut, end = CUT - timedelta(days=1), END - timedelta(days=1)
+    docs = sources(asset, key, cut=cut, end=end, z=1.8*tail, pctl=50, net=tail, side=-factor*tail)
+    docs["trend"]["rows"][0]["obs_date"] = str(end.date())
+    h4 = docs["technicals-h4"]["reversals"][asset]
+    h4.update(stale_after=(cut+timedelta(minutes=12)).isoformat())
+    h4["momentum"] = factor * tail
+    item, = flags(docs, cut)
+    assert (item["asset"], item["contract"], item["tail"], item["quote_side"]) == (asset, key, tail, factor*tail)
+    check, = item["confirmations"]
+    assert check["frame"] == "D" and check["momentum"]
+    docs["trend"]["reversals"][asset]["momentum"] = factor * tail
+    assert not flags(docs, cut)
+
+
+@pytest.mark.parametrize("z,p,expected", [
+    (1.8, 88, 1), (-1.8, 12, -1), (1.7999999, 89.99999, 0), (-1.799999, 10.00001, 0),
+    (0, 90, 1), (0, 10, -1), (0, 0, -1), (0, 100, 1), (1.8, 10, 0),
+    (True, 99, 0), (None, 90, 0), (float("nan"), 50, 0), (0, 101, 0)])
+def test_inclusive_unrounded_extremes(z, p, expected):
+    assert squeeze.tail(z, p) == expected
+
+
+def test_fresh_cta_or_h4_can_qualify_alone_or_together_and_net_is_distinct():
+    docs = sources(z=.5, pctl=90, side=0, net=-1)
+    assert not flags(docs)
+    d = docs["trend"]["reversals"]["USDJPY"]
+    d["cta"] = [{"model": "ma20", "side": 1}, {"model": "ma50", "side": -1}, {"model": "unknown", "side": 1}]
+    item, = flags(docs)
+    assert item["net_side"] == -1 and item["tail"] == 1
+    event, = item["confirmations"]
+    assert event["cta"] == ["ma20"] and not event["momentum"]
+    h = docs["technicals-h4"]["reversals"]["USDJPY"]
+    h["momentum"] = 1
+    assert [c["frame"] for c in flags(docs)[0]["confirmations"]] == ["D", "H4"]
+    d["stale_after"] = CUT.isoformat()
+    assert [c["frame"] for c in flags(docs)[0]["confirmations"]] == ["H4"]
+    h["stale_after"] = CUT.isoformat()
+    assert not flags(docs)
+
+
+def test_missing_sources_bad_cuts_or_mismatched_contracts_fail_independently():
+    docs = sources()
+    for change in ({"net_side": None}, {"group": "am"}, {"obs_date": str(DAY)}, {"z": float("inf")}):
+        pos = docs["cftc"]["positioning"]["JPY"]
+        c = dict(docs["cftc"], positioning={"JPY": dict(pos, **change)})
+        assert not flags(dict(docs, cftc=c))
+    for fail in [None, {}, dict(docs["cftc"], built_at=(CUT+timedelta(seconds=1)).isoformat()),
+                 dict(docs["cftc"], report_date=str(DAY))]:
+        d = run(dict(docs, cftc=fail))
+        assert d["squeeze_sources"]["cftc"] is False and "squeezes" not in d["rows"][0]
+    docs["technicals-h4"]["reversals"]["USDJPY"]["bar_end_utc"] = (CUT+timedelta(hours=1)).isoformat()
+    assert [c["frame"] for c in flags(docs)[0]["confirmations"]] == ["D"]
+    docs["trend"]["reversals"]["USDJPY"]["obs_date"] = str(DAY - timedelta(days=1))
+    assert not flags(docs)
+    docs = sources("EURJPY", "JPY")
+    assert not flags(docs)
+    assert not list(squeeze._markets(desk_row("USDJPY", tab="vol")))
+    assert list(squeeze._markets(desk_row("USDJPY__BRENT_FUT", tab="hybrid"))) == [("USDJPY", "JPY"), ("BRENT", "BRENT")]
+    assert list(squeeze._markets(desk_row("ULTRA10", tab="cftc"))) == [("UST10Y", "ULTRA10")]
+    assert list(squeeze._markets(desk_row("BOND", tab="cftc"))) == [("UST30Y", "BOND")]
+
+
+def test_release_barrier_including_holiday_collision_and_next_release_retirement():
+    from cftc_live.schedule import release_utc
+    # The last hourly print may have preceded the release, despite a later NY grid end.
+    docs = sources()
+    released = expected_report(CUT)[1]
+    docs["technicals-h4"]["reversals"]["USDJPY"]["observed_utc"] = released
+    assert [c["frame"] for c in flags(docs)[0]["confirmations"]] == ["D"]
+    assert not flags(sources("UST10Y", "UST10", side=1, cut=CUT, end=END)
+                     | {"technicals-h4": None})
+    monday = SEMIWEEKLY_FROM + timedelta(days=14)
+    assert release_utc(monday) == release_utc(monday - timedelta(days=5))
+    cut = release_utc(monday) + timedelta(hours=2)
+    docs = sources(cut=cut, end=cut-timedelta(minutes=30))
+    assert flags(docs, cut)[0]["obs_date"] == str(monday)
+    next_report = release_utc(monday + timedelta(days=2))
+    before = next_report - timedelta(minutes=30)
+    docs = sources(cut=before, end=before-timedelta(minutes=30))
+    docs["trend"]["rows"][0]["x"]["stale_after"] = (before + timedelta(hours=8)).isoformat()
+    assert all(c["stale_after"] == next_report.isoformat() for c in flags(docs, before)[0]["confirmations"])
+    assert not flags(docs, next_report)
+
+
+def test_desk_cli_reads_only_three_public_comparisons_after_ranking(tmp_path, monkeypatch):
+    from attention import desk
+    from attention.score import write_report
+    import sys
+    root, out = tmp_path / "root", tmp_path / "desk"
+    for source, d in sources().items():
+        write_report(root / source / "attention.json", d)
+    monkeypatch.setattr(sys, "argv", ["desk", "--root", str(root), "--out", str(out), "--now", CUT.isoformat()])
+    desk.main()
+    report = json.loads((out / "desk_attention.json").read_text())
+    assert report["rows"][0]["squeezes"] and report["count"] == 1
+    assert "squeezes" not in (out / "potential_trades.json").read_text()
+    def fail(*args):
+        raise RuntimeError("do not echo")
+    monkeypatch.setattr(squeeze, "enrich", fail)
+    desk.main()
+    fallback = json.loads((out / "desk_attention.json").read_text())
+    assert "squeezes" not in fallback["rows"][0] and fallback["count"] == 1
