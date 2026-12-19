@@ -362,6 +362,81 @@ def countries(today, out, index):
         out.append("- none")
 
 
+def fx_option_line(doc, today, label=fresh_label, now=None):
+    """One checked smile and event read. Also used by bundle 2c."""
+    def finite(x, lo, hi):
+        return type(x) in (int, float) and lo <= x <= hi
+
+    def count(x, lo, hi=1_000_000):
+        return type(x) is int and lo <= x <= hi
+
+    def day(stamp):
+        d = dt.date.fromisoformat(stamp)
+        if stamp != d.isoformat():
+            raise ValueError
+        return d
+
+    invalid = f"FX options · DTCC unavailable on {today}"
+    try:
+        clock = (now or dt.datetime.combine(today, dt.time(), dt.timezone.utc)).astimezone(dt.timezone.utc)
+        x, context = doc["fx_options"], doc["dtcc_compare"]
+        report, due = day(x["report_date"]), day(x["due_date"])
+        if not (x["report_date"] == context["report_date"] and x["due_date"] == context["due_date"]
+                and report <= due < min(clock.date(), today) and due <= day(doc["as_of"]) <= today):
+            return invalid
+        prefix = f"FX options · DTCC {report} ({label(str(report), today)})"
+        if report < due:
+            return prefix + f" · report late vs {due}, estimates withheld"
+        if not count(x["week_days"], 1, 5):
+            return prefix + " · wing history pending or unavailable"
+        terms = {5: "1W", 10: "2W", 21: "1M", 42: "2M", 63: "3M", 126: "6M", 252: "1Y"}
+        currencies = {"FOMC": "USD", "US CPI": "USD", "BoJ": "JPY", "ECB": "EUR"}
+        result = []
+        for key in ("smile", "moves"):
+            move = key == "moves"
+            for r in x[key]:
+                symbol, v, n = r["symbol"], r["value"], r["prior_n"]
+                if not (re.fullmatch("[A-Z]{6}", symbol) and r["state"] == "ok" and r["date"] == str(report)
+                        and r["basis"] in ("forward", "spot") and type(r["ndo"]) is bool
+                        and finite(v, 0 if move else -150, 150) and count(n, 1, 523 if move else 104)):
+                    return invalid
+                basis = (" NDO" if r["ndo"] else "") + (" F=spot" if r["basis"] == "spot" else "")
+                if n >= 20 and finite(r["p"], 0, 100):
+                    ref = f"p{r['p']:.0f}/{n}"
+                elif n < 20 and r["p"] is None and finite(r["change"], -300, 300):
+                    ref = f"Δ1W {r['change']:+.2f}" + ("pp" if move else "v")
+                else:
+                    return invalid
+                if move:
+                    events = [e for e in x["events"] if currencies[e["name"]] in (symbol[:3], symbol[3:])]
+                    if not (x["calendar"] == "verified" and events and [e["name"] for e in events] == r["events"]
+                            and count(r["week_n"], 3) and count(r["month_n"], 3)
+                            and count(r["week_min"], 3, 10) and count(r["month_min"], 20, 40)):
+                        return invalid
+                    for event in events:
+                        gap = (day(event["date"])-report).days
+                        if not 1 <= gap <= 7 or gap >= r["week_min"]:
+                            return invalid
+                    if any(dt.datetime.fromisoformat(e["cutoff_utc"]) <= clock for e in events):
+                        continue
+                    names = "+".join(f"{e['name']} {e['date'][5:]}" for e in events)
+                    size = "<0.01" if 0 < v < .005 else f"{v:.2f}"
+                    result.append(f"{symbol}{basis} {names} excess 1σ {size}% {ref} n {r['week_n']}/{r['month_n']} W/M")
+                else:
+                    bf = r["metric"] == "bf"
+                    if not (r["metric"] in ("rr", "bf") and count(r["n"], 3)
+                            and count(r["n_call"], r["n"]) and count(r["n_put"], r["n"])
+                            and (not bf or count(r["n_atm"], r["n"])) and 0 <= (report-day(r["start"])).days <= 6):
+                        return invalid
+                    name = "smile BF25" if bf else "RR25 base C−P"
+                    result.append(f"{symbol}{basis} {terms[r['tenor']]} {x['week_days']}/5d {name} {v:+.2f}v {ref} n {r['n']}")
+                if move or len(result) == 2:
+                    break
+        return prefix + " · " + (" · ".join(result) if result else "no matched 25Δ or event comparison")
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+        return invalid
+
+
 def vol(today, out, index, now=None):
     try:
         v = get("vol-data/brief.json")
@@ -372,6 +447,8 @@ def vol(today, out, index, now=None):
     index.append(f"vol-data/brief.json: as of {v.get('as_of')} ({fresh_label(v.get('as_of'), today)})")
     if v.get("dtcc_compare"):
         out.append(sample_line(v, today, "dtcc_compare", now=now))
+    if v.get("fx_options"):
+        out.append(fx_option_line(v, today, now=now))
     def observed(stamp, ratio=None):
         if ratio:
             # Older briefs put the two dates only in the reading.
@@ -381,7 +458,7 @@ def vol(today, out, index, now=None):
                 return (f" [through {stamp or 'undated'} RV: {fresh_label(stamp, today)}"
                         f" | IV {iv or 'undated'}: {fresh_label(iv, today)}]")
         return f" [through {stamp or 'undated'}: {fresh_label(stamp, today)}]"
-    out.append("Only rankings over at least 60 prior observations. Percentiles are the asset's own history; IV from DTCC "
+    out.append("IV and IV/RV rankings below require at least 60 prior observations. Percentiles are the asset's own history; IV from DTCC "
                "or the listed index, RV realised. Use beside the pricer and R18 twins; never a trade by itself.")
     for key, title in (("iv_high", "IV HIGH"), ("iv_low", "IV LOW"), ("iv_rv_high", "IV/RV RICH"), ("iv_rv_low", "IV/RV CHEAP")):
         items = [x for x in v.get(key) or [] if (x.get("n") or 0) >= 60][:4]

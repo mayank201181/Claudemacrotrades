@@ -3,7 +3,7 @@
   'use strict';
   const BASE='https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/vol-data/';
   const TENORS={5:'1W',10:'2W',21:'1M',42:'2M',63:'3M',126:'6M',252:'1Y'};
-  const VIEWS={snapshot:'Snapshot',cross:'Cross-Asset',signals:'Vol-Swap Signals',short:'1W / 2W',gamma:'Gamma',vega:'Vega',outcomes:'Outcomes & hits',evolving:'Evolving'};
+  const VIEWS={snapshot:'Snapshot',options:'FX smile & events',cross:'Cross-Asset',signals:'Vol-Swap Signals',short:'1W / 2W',gamma:'Gamma',vega:'Vega',outcomes:'Outcomes & hits',evolving:'Evolving'};
   const METRICS={ratio:'Ratio',range:'Range',iv:'IV',rv:'RV',ivrv:'IV/RV'};
   const GROUPS=[['usd','USD pairs'],['cross','Crosses'],['g10','G10'],['em','EM'],['asia','Asia'],['eur','EUR crosses'],['jpy','JPY crosses'],['audnzd','AUD/NZD block'],['metals','Metals']];
   const ORDER=Object.keys(METRICS).flatMap(k=>[k,k+'_p']);
@@ -102,7 +102,98 @@
     const uv=(s,x)=>{const a=assets.get(s);return x?.unit||a?.unit||'%';};
     const dtccPrint=(symbol,tenor)=>assets.get(symbol)?.dtcc_last_print?.[tenor];
     const printLabel=date=>'last DTCC print '+date;
-    const proxyNote='FX IV is a DTCC trade median within the tenor bucket (35–65 absolute forward delta, unadjusted). Expiries can differ. It measures near-ATM vol only. No skew or risk reversal is inferred.';
+    const proxyNote='FX IV is a DTCC trade median within the tenor bucket (35–65 absolute forward delta, unadjusted). Expiries can differ. It measures near-ATM vol only. No skew or risk reversal is inferred from this ATM bucket. See FX smile & events for matched wings.';
+    let stopClock=()=>{};
+    function watchEvents(events,now){
+      // Recheck on foregrounding too. Mobile browsers suspend timers in hidden tabs.
+      const next=Math.min(...events.map(x=>Date.parse(x.cutoff_utc)).filter(t=>t>now));
+      if(!valid(next)||next-now>8*86400000)return;
+      const check=()=>{
+        if(!alive()||!root.isConnected||state.view!=='options')stopClock();
+        else if(Date.now()>=next)paint();
+      };
+      const timer=window.setTimeout(check,next-now+25);
+      document.addEventListener('visibilitychange',check);
+      stopClock=()=>{
+        window.clearTimeout(timer);document.removeEventListener('visibilitychange',check);stopClock=()=>{};
+      };
+    }
+    function options(){
+      const d=idx.fx_options,c=idx.brief?.dtcc_compare,stamp=d?.report_date,now=Date.now(),day=86400000;
+      const validDay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&valid(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+      const head='<h2>FX smile &amp; events</h2>';
+      if(!d||!c||!validDay(stamp)||stamp!==c.report_date||d.due_date!==c.due_date||
+        !validDay(d.due_date)||stamp>d.due_date||d.due_date>idx.as_of||Date.parse(d.due_date)+day>now||
+        ![d.events,d.smile,d.moves].every(Array.isArray))
+        return head+empty('No verified DTCC option report available for this edition.');
+      const lag=window.MacroDeskLagLabel?.(stamp,'FX');
+      let body=head+note('DTCC · UTC report '+e(stamp)+(lag?' · '+lag:'')+
+        (stamp<d.due_date?' · '+tag('Report lag · due '+d.due_date,true):'')+
+        ' · '+num(d.week_days,0)+'/5 reports this window · '+num(d.history_days,0)+' checked in two years. US-reported premiums only.');
+      if(stamp<d.due_date)return body+empty('Awaiting the due report. Estimates withheld.');
+      if(!d.week_days)return body+empty('Wing history pending or incomplete. No estimate from legacy ATM-only samples.');
+      const count=x=>Number.isSafeInteger(x)&&x>=0;
+      const checked=(r,move)=>{
+        if(!assets.has(r?.symbol)||assets.get(r.symbol).stale||r.date!==stamp||!groupMatch(r.symbol)||
+           !['forward','spot'].includes(r.basis)||typeof r.ndo!=='boolean')return [];
+        const detail={...r};
+        if(move){
+          const events=d.events.filter(x=>r.events?.includes(x.name));
+          if(!events.length||events.length!==r.events.length||d.calendar!=='verified'||
+             events.some(x=>!validDay(x.date)||x.date<=stamp||Date.parse(x.date)>Date.parse(stamp)+7*day||
+             !valid(Date.parse(x.cutoff_utc))||Date.parse(x.cutoff_utc)<=now))detail.state='elapsed';
+          if(detail.state==='ok'&&(![r.week_n,r.month_n].every(n=>count(n)&&n>=3)||
+            !(r.week_min>=3&&r.week_min<=r.week_max&&r.week_max<=10&&r.month_min>=20&&
+              r.month_min<=r.month_max&&r.month_max<=40&&r.value>=0)||
+            events.some(x=>Date.parse(stamp)+r.week_min*day<=Date.parse(x.date))))return [];
+        }else{
+          if(!Object.hasOwn(TENORS,r.tenor)||!['rr','bf'].includes(r.metric)||!validDay(r.start)||r.start>stamp||
+             Date.parse(stamp)-Date.parse(r.start)>6*day||!count(r.n)||![r.n_call,r.n_put].every(n=>count(n)&&n>=r.n)||
+             (r.metric==='bf'&&(!count(r.n_atm)||r.n_atm<r.n)))return [];
+          if(r.n<3)detail.state='thin';
+        }
+        if(detail.state==='ok'&&(!valid(r.value)||!count(r.prior_n)||r.prior_n<1||
+           !(r.prior_n>=20?valid(r.p)&&r.p>=0&&r.p<=100:r.p===null&&valid(r.change))))return [];
+        if(detail.state!=='ok')Object.assign(detail,{value:null,p:null,change:null});
+        return [detail];
+      };
+      const rows=(list,move)=>list.flatMap(r=>checked(r,move)).sort((a,b)=>
+        Number(b.state==='ok')-Number(a.state==='ok')||a.symbol.localeCompare(b.symbol)||(a.tenor||0)-(b.tenor||0));
+      const states={elapsed:'Event window closed',thin:'Too few prints',history:'No comparison',
+        negative:'No positive excess',inverted:'Negative forward variance'};
+      const asset=descriptor('symbol','Pair',(v,r)=>button('asset',e(v),'data-symbol="'+e(v)+'" data-fx-tenor="'+(r.tenor||5)+'"')+
+        sub((r.ndo?'NDO':'Vanilla')+' · '+(r.basis==='forward'?'Fwd':'F = spot')));
+      const estimate=move=>descriptor('value',move?'Excess 1σ':'Vol pts',(v,r)=>{
+        const support=move?num(r.week_n,0)+'/'+num(r.month_n,0)+' W/M':num(r.n,0);
+        const value=move?v>0&&v<.005?'&lt;0.01%':percent(v,2):signed(v);
+        return (valid(v)?value:sub(e(states[r.state]||'Unavailable')))+sub('n '+support);
+      },undefined,{percentile:r=>r.p});
+      const ranks=[descriptor('p','Rank',(v,r)=>(valid(v)?'p'+num(v,1):'—')+sub('Prior n '+num(r.prior_n,0))),
+        descriptor('change','Δ 1W',v=>signed(v))];
+      body+=groups()+'<h3>Event window · 1W vs 1M</h3>';
+      if(d.calendar!=='verified')body+=empty('Event calendar unavailable for this window.');
+      else if(!d.events.length)body+=note('No scheduled FOMC, US CPI, BoJ or ECB event in the next seven days from this report.');
+      else{
+        watchEvents(d.events,now);
+        const expiry=(r,l)=>r[l+'_n']?num(r[l+'_n'],0)+sub(r[l+'_min']===r[l+'_max']?
+          num(r[l+'_min'],0)+'d':num(r[l+'_min'],0)+'–'+num(r[l+'_max'],0)+'d'):'—';
+        const events=d.events.map(x=>e(x.name)+' '+e(x.date)+(x.timing==='date_only'?' · date only':'')+
+          (Date.parse(x.cutoff_utc)<=now?' · window closed':'')).join(' &nbsp; / &nbsp; ');
+        body+=note(events)+note('Combined excess volatility for the named events on each pair, in % of spot. This is a one-standard-deviation move. The 1W change is in percentage points.')+
+          table('event_move','Event moves · '+stamp,[asset,estimate(true),descriptor('events','Catalysts',e,r=>r.events.join(' + ')),
+            ...ranks,...['week','month'].map((l,i)=>descriptor(l+'_n',(i?'1M':'1W')+' n · DTE',(_,r)=>expiry(r,l)))],rows(d.moves,true));
+      }
+      body+='<h3>25Δ smile · five weekdays</h3>'+note('RR is base-call minus base-put IV. Smile BF is their average less near-ATM IV. Both are in annual vol points. F = spot rows assume zero forward points.')+
+        table('smile','Matched 25Δ proxies · '+stamp,[asset,descriptor('tenor','Term',v=>TENORS[v]),
+          descriptor('metric','Metric',v=>v==='rr'?'RR25':'BF25'),estimate(false),...ranks,
+          descriptor('n','Matched n',(v,r)=>num(v,0)+sub(num(r.n_call,0)+' C / '+num(r.n_put,0)+' P'+(r.metric==='bf'?' / '+num(r.n_atm,0)+' ATM':''))),
+          descriptor('start','Sample',(_,r)=>e(r.start)+(r.start===stamp?'':sub('to '+e(stamp))))],rows(d.smile,false));
+      return body+'<details class="vd-method"><summary>Sample, comparison and expiry rules</summary>'+
+        note('Black-76 · ACT/365 · unit discount factor · unadjusted forward delta. Prior same-day forward points or hourly spot, kept separate. Asynchronous prints, rounded amounts and the spot fallback can distort skew. Estimates from trades only.')+
+        note('Use 20–30 absolute delta wings and a 40–60 centre. Match daily medians by expiry, instrument type and forward treatment. Each group has the weight of its thinnest leg. Require at least three matched sets and a match on the report date. BF uses the arithmetic smile convention.')+
+        note('Event moves use at least three 35–65 delta prints on each tenor in one report. For each expiry pair, solve σ²T = bT + J². Median J² and b are weighted by the product of print counts. Report √J² only for nonnegative excess and baseline. Expiry must follow all named events. Date-only decisions drop at local midnight. Later catalysts can raise the baseline.')+
+        note('Ranks need 20 earlier matched observations within two years. Smile ranks use non-overlapping weeks. Event ranks compare signed excess variance on all eligible earlier days, including non-event days. With fewer observations, only an exact one-week change permits a reading. Missing values stay blank.')+'</details>';
+    }
     function sampleGuide(){
       const c=idx.brief?.dtcc_compare;
       if(!c)return '';
@@ -292,6 +383,7 @@
       const version=idx.build_id;
       if(!['full','10Y','5Y','2Y','1Y'].includes(state.look))state.look='full';
       const detail=()=>read('assets/'+encodeURIComponent(state.asset)+'.json',version);
+      if(v==='options')return options();
       if(v==='snapshot'||v==='cross')return snapshot(await read('snap/'+state.tenor+'.json',version));
       if(v==='signals')return swaps(await read('swap/'+state.tenor+'.json',version));
       if(['short','gamma','vega'].includes(v))return term(await read('term/'+v+'.json',version));
@@ -301,6 +393,7 @@
       return ranks(await read('ranks/'+state.tenor+'_'+state.evSpan+'.json',version));
     }
     async function paint(retry=true){
+      stopClock();
       const ticket=++serial;if(!alive())return;
       for(const d of root.querySelectorAll('details[data-disclosure]')){if(d.open)notices.add(d.dataset.disclosure);else notices.delete(d.dataset.disclosure);}
       html(header()+'<div class="vd-content" aria-busy="true"><p role="status">Loading '+e(VIEWS[state.view])+'…</p></div>');
@@ -401,6 +494,9 @@
       else if(b.dataset.sort){const k=b.dataset.sort,id=b.dataset.tableId,old=state.sorts[id];state.sorts[id]={key:k,dir:old?.key===k?(old.dir==='asc'?'desc':'asc'):['symbol','label','cohort','metric','structure','reading'].includes(k)?'asc':'desc'};}
       else if(b.dataset.act==='asset'){
         if(!assets.has(b.dataset.symbol))return;state.asset=b.dataset.symbol;
+        if(state.view==='options'&&Object.hasOwn(TENORS,b.dataset.fxTenor)){
+          state.tenor=b.dataset.fxTenor;state.mark='completed';
+        }
         if(state.view==='evolving')state.evUniverse='asset';else state.view='outcomes';
       }else if(b.dataset.act==='retry'){nonce=Date.now();cache.clear();start();return;}
       else if(b.dataset.act==='resetcols')state.column=ORDER.slice();
