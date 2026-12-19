@@ -2575,6 +2575,14 @@ a compliance view). Details in `docs/history.md`.
     via the built-in browser, saved, verified after reload (Neon 27,672 chars, Carbon 28,561). OPEN: dash-mark does
     not price `YLD:` proxies (the run marks them from pack R3; the app shows no live R for them). Check the first
     editions (Sun 20 / Mon 21 Dec) for the three-asset line and the Multi-asset footer.
+112. **Claude usage map: who does what, cost per job (19 Dec 2026 SGT; owner's ask, thread "Map who does what to cut
+    Claude usage"; read-only).** Measured from each job's session meter (list price): the Fable Takeaways run cost
+    $159.94 on 19 Dec (57% of ~$280/day); every other Claude job is $1-10 a run, and a project-thread job costs at least
+    ~$1 just to start (~120K tokens of context). Findings: the "Haiku" feeder thread actually runs Opus 5.5 1M with a
+    366K context; seven jobs only run a script and upload (candidates for GitHub Actions/Apps Script); six search jobs
+    are Gemini-shaped; persistent threads (Codex batch ~$16/day, top list ~$11/day) re-read big contexts each wake;
+    19 Dec Podcast digest run stuck "requires action". Table in project files
+    `usage_audit/who_does_what_19dec2026.md`. Nothing switched; moves wait on his yes.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
