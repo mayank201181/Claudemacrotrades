@@ -80,7 +80,18 @@ def live_breadth():
 
 
 def tbill():
-    r = requests.get('https://fred.stlouisfed.org/graph/fredgraph.csv', params={'id': 'TB3MS'}, timeout=60)
-    r.raise_for_status()
-    t = pd.read_csv(io.StringIO(r.text))
+    # FRED's graph CSV answers 403 to GitHub runners since 19 Dec 2026 (and can drop the connection from cloud hosts);
+    # ALFRED, the St. Louis Fed's vintage service, serves the current vintage of the same series with the header
+    # "observation_date,TB3MS_YYYYMMDD" (same route as altdata/sources/fred.py). Anything else is refused.
+    try:
+        r = requests.get('https://fred.stlouisfed.org/graph/fredgraph.csv', params={'id': 'TB3MS'}, headers=UA, timeout=60)
+        r.raise_for_status()
+        text = r.text
+    except requests.RequestException:
+        r = requests.get('https://alfred.stlouisfed.org/graph/alfredgraph.csv', params={'id': 'TB3MS'}, headers=UA, timeout=60)
+        r.raise_for_status()
+        text = r.text
+        if not text.lstrip('\ufeff').startswith('observation_date,TB3MS_'):
+            raise ValueError('ALFRED TB3MS answer has an unexpected header')
+    t = pd.read_csv(io.StringIO(text.lstrip('\ufeff')))
     return pd.Series(t.iloc[:, 1].astype(float).values, index=pd.to_datetime(t.iloc[:, 0]))
