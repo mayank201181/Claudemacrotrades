@@ -2647,7 +2647,7 @@ a compliance view). Details in `docs/history.md`.
     works); passed to the market-pack owner.
 
 116. **Sources tab groups the source feeds (19 Dec 2026 SGT; owner's ask, thread "Group source tabs under Sources").**
-    Top bar loses YouTube, Podcast, Grok, Substack, Voices, Review (and from 19 Dec 16:40 SGT, his follow-up, Questions and Milton Berg, PR #785; Questions keeps the book switch); one `Sources ▾` button (before Health) opens a
+    Top bar loses YouTube, Podcast, Grok, Substack, Voices, Review (and from 19 Dec 16:40 SGT, his follow-up, Questions and Milton Berg, PR #786; Questions keeps the book switch); one `Sources ▾` button (before Health) opens a
     sub-tab row (`#sourceTabs`, shown only while a source tab is open), reopening the last source used. Analytics tabs
     and the Research tab (PR #784) stay top level.
     Every tab keeps its `data-tab`, so `?view=grok`, `?view=all` and Attention jumps are unchanged; the group button
