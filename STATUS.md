@@ -2582,7 +2582,7 @@ a compliance view). Details in `docs/history.md`.
     366K context; seven jobs only run a script and upload (candidates for GitHub Actions/Apps Script); six search jobs
     are Gemini-shaped; persistent threads (Codex batch ~$16/day, top list ~$11/day) re-read big contexts each wake;
     19 Dec Podcast digest run stuck "requires action". Table in project files
-    `usage_audit/who_does_what_19dec2026.md`. Nothing switched; moves wait on his yes.
+    `usage_audit/who_does_what_19dec2026.md`. Nothing switched: his card answer 19 Dec 12:41 SGT was "Hold for now".
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
