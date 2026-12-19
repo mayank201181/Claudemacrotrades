@@ -52,7 +52,8 @@
   }
 
   // Direction is on the *quoted proxy* in the Trades ledger. Do not invert it again.
-  // 1R is the original linear entry-to-stop distance. Keep convexity premium R separate.
+  // R17 matches _shared/marks.ts oneR. A gapped fill changes carry on
+  // the filled notional but must not resize the original unit of risk.
   function forTrade(t, q) {
     if (!t || !q || q.reason || !validDay(q.as_of) || !validDay(q.comparison_date) ||
         Date.parse(q.as_of) - Date.parse(q.comparison_date) !== 7 * DAY ||
@@ -65,7 +66,9 @@
     const proxy = String(t.proxy || '').trim().toUpperCase();
     const pair = /^[A-Z]{3}=X$/.test(proxy) ? 'USD' + proxy.slice(0, 3) : proxy.replace(/=X$/, '');
     if (!/^[A-Z]{6}$/.test(pair) || pair !== q.pair) return null;
-    const scale = -t.direction * 7 / 365 / 10000 * t.entry / Math.abs(t.entry - t.stop);
+    const plan = String(t.meta?.risk ?? '').replace(/[−–]/g, '-').replace(/,/g, '').match(/[+-]?(?:\d+(?:\.\d*)?|\.\d+)/);
+    const risk = plan && positive(+plan[0]) ? +plan[0] : Math.abs(t.entry - t.stop);
+    const scale = -t.direction * 7 / 365 / 10000 * t.entry / risk;
     const value = scale * q.drift_bp, delta = scale * (q.drift_bp - q.prior_drift_bp);
     if (!finite(value) || !finite(delta)) return null;
     return {pair, as_of: q.as_of, rate_dates: q.rate_dates, comparison_date: q.comparison_date,

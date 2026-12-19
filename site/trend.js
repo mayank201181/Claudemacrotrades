@@ -840,7 +840,8 @@
         const bs = bars.filter((b) => b.pair === p), dp = dpOf[p] ?? 4, b0 = bs[0];
         const f = (side, k) => bs.find((b) => b.side === side && Number(b.k) === k);
         const legs = [f('up', 1), f('up', 2), f('down', 1), f('down', 2)].filter(Boolean);
-        const idx = fxRows.push({p, b0, legs, state:ref[p], delay:errors?.['_lag_' + p]}) - 1;
+        const idx = fxRows.push({p, b0, legs, state:ref[p], delay:errors?.['_lag_' + p],
+          fallback:/17:00 New York close failed|Yahoo daily bars used/i.test(errors?.[p])}) - 1;
         return `<tr data-tr-row="${idx}"><td><b>${esc(p)}</b><div class="muted small">${esc(b0.last_date || '')}</div></td><td class="num">${esc(fnum(b0.spot, dp))}<div class="muted small">${sgn(ref[p]?.dist200_sig,2)}σ vs MA200</div></td><td class="num">${esc(fnum(b0.rv60, 1))}<div class="muted small">vs ${fnum(ref[p]?.rv20,1)} 20d</div></td>
           <td class="num"><div data-tr-drift class="small muted">${want ? 'Archived' : 'Loading…'}</div></td>
           ${cell(f('up', 1), dp)}${cell(f('up', 2), dp)}${cell(f('down', 1), dp)}${cell(f('down', 2), dp)}</tr>`;
@@ -851,10 +852,11 @@
       // Leave the stored board usable while optional public rates arrive. A late
       // response can update only its own connected nodes and generation.
       const paintRates = async (row, version) => {
-        const {p, b0, legs, state, delay} = fxRows[row.dataset.trRow];
+        const {p, b0, legs, state, delay, fallback} = fxRows[row.dataset.trRow];
         const d = b0.last_date;
         let q;
         if (!fx) q = {reason:'policy unavailable'};
+        else if (fallback) q = {reason:'NY close unavailable · daily fallback'};
         else if (run.run_date < lastDue() || !isDay(run.run_date) || !(Date.parse(run.run_utc) <= Date.now()) ||
             !isDay(d) || d >= run.run_date || state?.asset_class !== 'fx' || state.status !== 'OK' || delay ||
             state.bar_final !== 'Y' || d !== state.last_date || state.level !== b0.spot || state.rv60 !== b0.rv60 ||
@@ -937,7 +939,7 @@
         <div class="tablewrap"><table class="grid">${barHead}
           <tbody>${barRows || '<tr><td colspan="8" class="muted">No usable FX pair in this run.</td></tr>'}</tbody></table></div>
         <p class="note"><b>Zero drift → with policy drift</b> · one-touch probability in % below each barrier. Both use the same rv60 multiplier and continuous monitoring. The 1w changes hold today's barrier and vol fixed.</p>
-        <details><summary>Drift, dates and missing rates</summary><p class="note">Annual log drift uses the Countries policy rate of the terms currency less the base rate in bp. Long-base carry has the opposite sign. Dates below drift follow pair order. The comparison uses the rates in force seven days before the spot date. Inputs use the latest published history and can be revised. Archived runs keep only the stored probabilities.</p>
+        <details><summary>Drift, dates and missing rates</summary><p class="note">Annual log drift uses the Countries policy rate of the terms currency less the base rate in bp. Long-base carry has the opposite sign. Dates below drift follow pair order. The comparison uses the rates in force seven days before the spot date. USDINR and USDIDR retain their TM1 daily quote date. A failed 17:00 New York cut on other pairs disables the overlay. Inputs use the latest published history and can be revised. Archived runs keep only the stored probabilities.</p>
         <p class="note">The zero-drift probability is 2Φ(−k ÷ vol_mult). The second uses the same log-distance and 21/252 horizon with forward drift added. Both are undiscounted. Policy rates omit offshore basis, NDF pricing, curve shape and meeting paths. A dash means missing or unverified inputs, including a pending policy decision or an unavailable short rate.</p></details>
         ${shadowHtml}
         <details style="margin-top:6px"><summary>Text report</summary><pre class="tr-report mono">${esc(run.report || '')}</pre></details></div>`;

@@ -84,6 +84,12 @@ test('simple weekly carry uses quote direction, entry risk and the opposite sign
   const r=fx.forTrade(card,q);
   near(r.carry_r_week,4*7/365);
   near(r.carry_r_week_change_1w,-.25*7/365);
+  // R17 planned risk governs even when the fill is a different distance from the stop.
+  for (const [raw, denom] of [['2',2],['.0025',.0025],['1,250',1250],['–2',1],['−2',1],['-',1],[0,1]]) {
+    const gapped=fx.forTrade({...card,meta:{risk:raw}},q);
+    near(gapped.carry_r_week,4*7/365/denom);
+    near(gapped.carry_r_week_change_1w,-.25*7/365/denom);
+  }
   near(fx.forTrade({...card,proxy:'USDJPY=X',direction:-1,stop:101},q).carry_r_week,-r.carry_r_week);
   for (const patch of [{tclass:'convexity'},{entry:0},{stop:100},{stop:101},{stop:null},{direction:0},
     {asset_class:'rates'},{proxy:'EURUSD=X'},{proxy:'JPY=X/CAD=X'}])
@@ -132,7 +138,7 @@ test('a recent policy move needs matched prior history and never leaks a later e
   assert.ok((await (await fx.open())('USDJPY',date(1))).reason);
 });
 
-async function render(t,{doc,archive,lag,patch={},late,missing}={}) {
+async function render(t,{doc,archive,lag,patch={},late,missing,fallback}={}) {
   const ctx=setup(t,doc===undefined ? feed() : doc), {w,el,fx,load}=ctx;
   load('lag');
   if (!missing) load('trend');
@@ -140,7 +146,7 @@ async function render(t,{doc,archive,lag,patch={},late,missing}={}) {
   const state={asset_id:'USDJPY',asset_class:'fx',status:'OK',bar_final:'Y',last_date:date(1),
     px_dp:3,level:100,rv60:8,state:'UP',...patch};
   const base={run:{run_date:date(late?1:0),run_utc:new Date(time-3600000).toISOString(),
-      status:'OK',n_assets:1,n_events:0,params_version:'TM1',fetch_errors:lag?{_lag_USDJPY:'late'}:{}},
+      status:'OK',n_assets:1,n_events:0,params_version:'TM1',fetch_errors:lag?{_lag_USDJPY:'late'}:fallback?{USDJPY:'17:00 New York close failed (time), Yahoo daily bars used'}:{}},
     events:[],states:[state],barriers:bars};
   const snapshot=JSON.stringify(base);
   let selected=archive?date(1):'';
@@ -175,7 +181,7 @@ test('latest TM1 keeps all stored probabilities, drift dates, changes and mobile
 });
 
 test('no live policy reads on archived, late, unconfirmed, stale or mismatched runs',async t=>{
-  for (const opts of [{archive:true},{late:true},{lag:true},{missing:true},{patch:{bar_final:'N'}},
+  for (const opts of [{archive:true},{late:true},{lag:true},{fallback:true},{missing:true},{patch:{bar_final:'N'}},
     {patch:{status:'STALE'}},{patch:{status:'SUSPECT'}},{patch:{last_date:date(2)}},{patch:{level:101}}]) {
     const {probs,calls,text}=await render(t,opts);
     assert.deepEqual(probs(),Array(4).fill('—'));
