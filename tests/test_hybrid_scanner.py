@@ -28,7 +28,7 @@ def test_joint_conditional_and_regime_counts_by_hand():
 
 
 def test_bp_scoring_at_zero_and_fractional_boundary():
-    # The original app omits zero entry/exit observations from paired hit counts.
+    # An explicitly masked observation stays excluded regardless of the move.
     # Keep source arithmetic for strikes in basis points at the 25bp boundary.
     x=np.tile([.25,.2499999999999,-.25,-.5],20).astype(float)
     y=np.tile([.25,-.5,.5,-.25],20).astype(float)

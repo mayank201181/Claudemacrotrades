@@ -120,7 +120,9 @@ def get_windows(left,right,h,as_of,unit_a,unit_b,anchor_side,partner_side,ka,kb,
     levels=levels.loc["2005-01-01":as_of].dropna()
     dates=levels.index
     x,y=levels.a.to_numpy(),levels.b.to_numpy()
-    eligible=(x[:-h]!=0)&(x[h:]!=0)&(y[:-h]!=0)&(y[h:]!=0)
+    eligible=np.ones(len(dates[:-h]),dtype=bool)
+    if unit_a!="bp":eligible&=(x[:-h]!=0)&(x[h:]!=0)
+    if unit_b!="bp":eligible&=(y[:-h]!=0)&(y[h:]!=0)
     delta_a=thresholds(x,h,unit_a);delta_b=thresholds(y,h,unit_b)
     eligible&=np.isfinite(delta_a)&np.isfinite(delta_b)
     entries=dates[:-h][eligible];ends=dates[h:][eligible]

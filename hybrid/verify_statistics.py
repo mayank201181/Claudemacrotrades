@@ -66,7 +66,7 @@ def rate_change(a,b):
 
 def changes(x,t,rate):
     def change(a,b):
-        if a==0:
+        if a==0 and not rate:
             return None
         return rate_change(a,b) if rate else (b-a)/abs(a)*100.
     return [change(a,b) for a,b in zip(x,x[t:])]
@@ -126,7 +126,7 @@ def scalar(frame,regime,h,r):
     ax,bx=changes(aa,t,ar),changes(cc,t,cr)
     evidence=[]
     for i,(a,b) in enumerate(zip(ax,bx)):
-        if not all((aa[i],aa[i+t],cc[i],cc[i+t])):continue
+        if (not ar and 0 in (aa[i],aa[i+t])) or (not cr and 0 in (cc[i],cc[i+t])):continue
         evidence.append((joined.index[i],hit(a,sg,k,ar),hit(b,side,strike,cr),b*(100 if cr else 1)))
     def counts(events):
         return len(events),sum(a for _,a,_,_ in events),sum(b for _,_,b,_ in events),sum(a and b for _,a,b,_ in events)
