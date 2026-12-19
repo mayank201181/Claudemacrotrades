@@ -148,3 +148,23 @@ jobs:
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/hybrid-data
       - name: Verify published market-session freshness
         run: python -m scripts.published_freshness hybrid out "$FRESHNESS_AS_OF"
+      - name: Select completed NY17 observations outside the public tree
+        id: ny17_input
+        continue-on-error: true
+        run: python -m scripts.close_inputs hybrid "$PRIVATE_CACHE"
+      - name: Compute keyed close comparisons outside the checkout
+        id: ny17_receipt
+        continue-on-error: true
+        if: steps.ny17_input.outcome == 'success'
+        env:
+          HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
+        run: python -I -S scripts/close_receipt.py hybrid
+      - name: Keep only the derived NY17 equality receipt
+        if: steps.ny17_receipt.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ny17-hybrid-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ny17-receipt.json
+          retention-days: 7
+          if-no-files-found: error

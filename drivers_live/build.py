@@ -703,6 +703,13 @@ def build(out_dir):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "drivers.json"), "w") as f:
         json.dump(doc, f, separators=(",", ":"), allow_nan=False, default=lambda o: None)
+    if os.environ.get("NY17_CHECK") == "drivers":
+        try:
+            from pathlib import Path
+            from scripts.close_inputs import public
+            public("drivers", Path(out_dir), levels=levels)
+        except Exception:
+            log("NY17 receipt unavailable")
     log("wrote", len(targets_out), "targets;", "failures:", failures)
     return doc
 
