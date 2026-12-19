@@ -313,10 +313,13 @@
         const scale=s.native?factor:Math.sign(factor)/line.sigma[k];
         const y=book?path.y:x.map((_,j)=>line.moves[k][j]*scale);
         const move=n===h?(book?y.at(-1):line.moves[k][w+h]*factor):null;
+        const nativePath=book?y.slice(w):x.slice(w).map(j=>line.moves[k][w+j]*factor);
+        const annual=book?.comparisons?.[i-1]?.[s.rescale?'rescaled':'historical'];
+        const sigma=book?annual/Math.sqrt(252):Math.abs(factor)*line.sigma[k];
         const partial=i && n<h?`Stops at +${n}. `:'';
         const dd=path && i?`Max drawdown ${signed(path.drawdown)} through +${n}.`:'';
         return {label:i?'#'+i:'Reference',start:isoDay(dates[0]),end:isoDay(dates[w]),through:isoDay(dates.at(-1)),
-          x,y,zero:w,dates,move,distance:line.distance,note:partial+dd};
+          x,y,zero:w,dates,move,nativePath,sigma,distance:line.distance,note:partial+dd};
       });
       const title=book?'Portfolio':(l.direction<0?'Short ':'Long ')+nickname(l);
       const mode=book?(s.rescale?'Rescaled to reference vol':'Historical %')+' · % NAV':

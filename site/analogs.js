@@ -89,8 +89,11 @@
       const y = x.map(step=>levels ? (levels[i+step]-levels[i])*factor
         : view.getInt16((ref.past+step)*2,true)*strip.step*(state.native?strip.sigma:1));
       if (state.native && finite(move)) y[y.length-1] = move;
+      const nativePath=y.slice(w).map(v=>state.native?v:v*strip.sigma);
+      if (finite(move)) nativePath[count]=move;
       return {label:rank?'#'+rank:'Reference', start:isoDay(labels[i-w]), end:isoDay(labels[i]), through:isoDay(labels[i+count]),
-        x,y,zero:w,dates:labels.subarray(i-w,i+count+1),move,distance,
+        x,y,zero:w,dates:labels.subarray(i-w,i+count+1),move,distance,nativePath,
+        sigma:strip.sigma,extrema:strip.extrema?.[h],precision:strip.step*strip.sigma*.501+1e-6,
         note:rank && count<h ? `Stops at +${count}. Full history would cross a gap or the reference window.` : ''};
     }
     const lines = [line(lead,0,null,0), ...group.refs.map(([j,d,l],r)=>line(j,r+1,d,l))];
@@ -319,6 +322,17 @@
       `<div class="ag-seg" role="group" aria-label="${e(label)}">${Object.entries(menu).map(([k,text])=>
         `<button data-set="${key}" data-value="${e(k)}" aria-pressed="${k===selection}">${e(text)}</button>`).join('')}</div>`;
     const retry = msg=>`<div class="ag-empty" role="alert">${e(msg)} <button data-action="retry">Retry</button></div>`;
+    let pathsOpen=false;
+    const plot=(box,page,esc,joint)=>{
+      const stop=drawPlot(box,page,esc,joint,index);
+      const drawer=box.querySelector('.ag-paths');
+      if (drawer) {
+        drawer.open=pathsOpen;
+        drawer.ontoggle=()=>{ if (drawer.isConnected) pathsOpen=drawer.open; };
+      }
+      updateAges();
+      return stop;
+    };
     const multi = window.AnalogsPortfolio && window.AnalogsMulti?.create({e,day,isoDay,signed,ageTag,updateAges,plot,read,
       historyLeg,windows:W,methods:METHODS,horizons:H,scrollToSection,episodeList,focusRank,refresh:()=>show()});
     if (multi?.linked || location.hash.startsWith('#legs=')) state.view='multi';
@@ -717,7 +731,151 @@
       <div><table><thead><tr><th>Match</th>${heading}</tr></thead><tbody>${body}</tbody></table></div></details>`;
   }
 
-  function plot(box,p,e,joint=null) {
+  const isoDate = d=>typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d) &&
+    finite(Date.parse(d)) && isoDay(Date.parse(d))===d;
+  const stateName = ['Calm','Mid','Stress'];
+  const validCut = index=>isoDate(index?.as_of) && Date.parse(index.cutoff)<=Date.now() &&
+    index.as_of===isoDay(Date.parse(index.cutoff)+8*3600000);
+
+  // One byte for each possible match day. A missing state is never calm.
+  // A bad extension must not affect the chart or its measured excursions.
+  function pastStates(index) {
+    const s=index?.regimes, missing=()=>[null,null];
+    if (!s || !isoDate(s.first) || !isoDate(s.through) || s.through!==index.as_of ||
+        !validCut(index) || typeof s.codes!=='string' || s.codes.length>60000)
+      return missing;
+    let codes;
+    try { codes=bytes(s.codes); } catch { return missing; }
+    const start=Date.parse(s.first);
+    if (codes.length!==(Date.parse(s.through)-start)/86400000+1) return missing;
+    const observed={};
+    for (const key of ['VIX','US10Y']) {
+      const d=s.observed?.[key], meta=index.universe?.find(r=>r.symbol===key);
+      if (isoDate(d) && d<=s.through && (!index.universe ||
+          (meta?.packed && d<=meta.last && meta.last<=meta.expected))) observed[key]=d;
+    }
+    const lookup = match=>{
+      const t=Date.parse(match), code=codes[(t-start)/86400000];
+      return ['VIX','US10Y'].map((axis,i)=>{
+        const n=(code>>(4*i))&15;
+        if (!n || n>12 || !observed[axis]) return null;
+        const stamp=isoDay(t-((n-1)%4+1)*86400000);
+        return stamp<s.first || stamp>observed[axis] ? null : {state:Math.floor((n-1)/4),stamp};
+      });
+    };
+    lookup.observed=observed;
+    return lookup;
+  }
+
+  // Use all and only the closes in this view, starting at the match.
+  // Preserve signs on yields, short legs and the local portfolio overlay.
+  function pathResult(l,h) {
+    const y=l.nativePath || l.y.slice(l.zero), last=l.zero+h;
+    if (l.x[last]!==h || y.length!==h+1 || y[0]!==0 || !y.every(finite) ||
+        !isoDate(l.end) || !isoDate(l.through) || l.through<=l.end) return null;
+    let prev;
+    for (let j=0;j<=h;j++) {
+      if (l.x[l.zero+j]!==j) return null;
+      if (!l.dates) continue; // Fixed SPX archive has offsets only.
+      const v=l.dates[l.zero+j], d=finite(v)?isoDay(v):v;
+      if (!isoDate(d) || (j ? d<=prev : d!==l.end) || (j===h && d!==l.through)) return null;
+      prev=d;
+    }
+    let mae=Math.min(...y), mfe=Math.max(...y);
+    let low=y.indexOf(mae), high=y.indexOf(mfe);
+    if (l.extrema) {
+      // Int16 plots store independently measured native extremes. The strip
+      // can round two different observations to the same displayed point.
+      const ok=Array.isArray(l.extrema) && l.extrema.length===2 &&
+        l.extrema.every(pair=>Array.isArray(pair) && pair.length===2 &&
+          Number.isInteger(pair[0]) && pair[0]>=0 && pair[0]<=h && finite(pair[1]) &&
+          Math.abs(pair[1]-y[pair[0]])<=l.precision);
+      if (!ok || l.extrema[0][1]>Math.min(0,y[h]) || l.extrema[1][1]<Math.max(0,y[h]) ||
+          Math.abs(mae-l.extrema[0][1])>l.precision || Math.abs(mfe-l.extrema[1][1])>l.precision) return null;
+      [[low,mae],[high,mfe]]=l.extrema;
+    }
+    const scale=l.sigma*Math.sqrt(h);
+    return {mae,mfe,low,high,move:y[h],scale:finite(scale)&&scale>0?scale:null};
+  }
+
+  function pathDrawer(p,e,index) {
+    if (p.clock==='Months from period end' || !p.lines?.[1]) return '';
+    const monthly=p.clock.startsWith('Months'), h=p.h || p.lines[1].x.at(-1);
+    if (!Number.isInteger(h) || h<1 || h>250 || !validCut(index) ||
+        !isoDate(p.lines[0].end) || p.lines[0].end>index.as_of) return '';
+    const units=p.daily?p.native:p.unit, isDailyVol=units.toLowerCase().includes('daily volatility');
+    const value=x=>signed(x,units==='%'?'%':units==='bp'?' bp':isDailyVol?' daily σ':
+      units==='Monthly SD'?' monthly σ':' '+e(units),units==='bp'?1:2);
+    const states=pastStates(index), axis=['VIX','US 10y RV'];
+    const rows=p.lines.slice(1).map((line,i)=>{
+      const r=pathResult(line,h);
+      if (!r || (p.daily && (!finite(line.move) || line.move!==r.move)) ||
+          line.through>=p.lines[0].end) return null;
+      if (!p.daily && (isDailyVol || units==='Monthly SD')) r.scale=Math.sqrt(h);
+      else if (monthly && line.zero>1 && line.y.slice(0,line.zero+1).every(finite)) {
+        // For an unscaled macro panel, dispersion of monthly differences in
+        // the chart's own units. Keep the anchor fixed even for a price path.
+        const deltas=line.y.slice(1,line.zero+1).map((v,j)=>v-line.y[j]);
+        const mean=deltas.reduce((a,b)=>a+b)/deltas.length;
+        const sd=Math.sqrt(deltas.reduce((a,b)=>a+(b-mean)**2,0)/(deltas.length-1));
+        if (sd>1e-10 && finite(sd)) r.scale=sd*Math.sqrt(h);
+      }
+      return {...r,i:i+1,line,labels:states(line.end)};
+    }).filter(Boolean);
+    const period='+'+h+(monthly?' months':' sessions');
+    const heading='MAE / MFE and regimes · '+period+' · n '+rows.length;
+    if (!rows.length) return '<p>'+heading+' · no complete paths</p>';
+    const label=(d,offset)=>{
+      if (finite(d)) return e(isoDay(d));
+      return isoDate(d)?e(d):offset?'+'+offset:'Match';
+    };
+    const info=rows.map(r=>{
+      const l=r.line;
+      const amount=(v,k)=>'<td>'+value(v)+(r.scale?'<small>'+signed(v/r.scale,'σ')+'</small>':'')+
+        '<small>'+label(l.dates?.[l.zero+k],k)+'</small></td>';
+      const labels=r.labels.map((s,i)=>axis[i]+' '+(s?stateName[s.state]+' '+s.stamp:'unknown'));
+      const rank=(/^#\d+/.exec(l.label)||[])[0] || '#'+r.i;
+      return '<tr class="ag-line'+r.i+'"><th scope="row">'+rank+'<small>'+e(l.end)+'</small></th>'+
+        amount(r.move,h)+amount(r.mae,r.low)+amount(r.mfe,r.high)+'</tr>'+
+        '<tr><td colspan="4">'+labels.join(' · ')+'</td></tr>';
+    });
+    const finish=group=>value(median(group.map(r=>r.move)));
+    const normalized=group=>group.length && group.every(r=>r.scale) ?
+      signed(median(group.map(r=>r.move/r.scale)),'σ'):'';
+    const summary=group=>{
+      const scale=normalized(group);
+      return '<td>'+finish(group)+(scale?'<small>'+scale+'</small>':'')+'<small>n '+group.length+'</small></td>';
+    };
+    const split=axis.map((name,i)=>{
+      const unknown=rows.filter(r=>!r.labels[i]).length;
+      return '<tr><th scope="row">'+name+'<small>'+unknown+' unknown</small></th>'+
+        stateName.map((_,j)=>summary(rows.filter(r=>r.labels[i]?.state===j))).join('')+'</tr>';
+    });
+    const signedPath=p.clock.startsWith('Common')?'Positive signed returns count as favourable.':
+      'An increase in the plotted quote counts as favourable, including a rise in yield.';
+    const anchor=p.daily?'60-session risk at each match':monthly && units!=='Monthly SD'?
+      'the lead-in SD of monthly chart changes':'the chart’s own risk scale';
+    const scaling=rows.some(r=>r.scale)?' σ uses '+anchor+' × √'+h+'.':'';
+    const stale=axis.map((name,i)=>{
+      const key=i?'US10Y':'VIX', d=states.observed?.[key];
+      return isoDate(d)&&d<=index.as_of?name+' '+d+' <span class="ag-stale" data-age="'+key+'" data-close="'+d+'"></span>':'';
+    }).filter(Boolean);
+    const scenario=!p.daily && !monthly?' This page is grouped by final move.':'';
+    const pooled=normalized(rows);
+    return '<details class="ag-paths"><summary>'+heading+'</summary>'+
+      '<p>Worst and best '+(monthly?'monthly observations':'closes')+' from match, including zero. '+
+      signedPath+scaling+' Complete paths only.'+scenario+'</p>'+
+      '<table><thead><tr><th>Match</th><th>End</th><th>MAE</th><th>MFE</th></tr></thead>'+
+      '<tbody>'+info.join('')+'</tbody></table>'+
+      '<p>Median finish (n '+rows.length+') <b>'+finish(rows)+(pooled?' · '+pooled:'')+'</b>. '+
+      'Small samples can overlap. Each split uses the preceding US session and its own prior 3y terciles. '+
+      '10y RV uses 21 daily Treasury yield changes.</p>'+
+      '<table><thead><tr><th>Finish</th><th>Calm</th><th>Mid</th><th>Stress</th></tr></thead>'+
+      '<tbody>'+split.join('')+'</tbody></table><p>'+(stale.length?'Histories through '+stale.join(' · '):
+        'Regime history unavailable in this edition.')+'</p></details>';
+  }
+
+  function drawPlot(box,p,e,joint=null,index) {
     const lines=p.lines, $=s=>box.querySelector(s);
     const fullLeft=Math.min(...lines.map(l=>l.x[0])), fullRight=p.h||Math.max(...lines.map(l=>l.x.at(-1)));
     const total=fullRight-fullLeft, hidden=new Set(), pointers=new Map();
@@ -766,6 +924,7 @@
          <button data-jump="inputs">Settings ↑</button>
          <button data-jump="pairs">Correlations ↓</button>
          <button data-jump="pnl">${joint.band?'Contributions':'Moves'} ↓</button></div>`:outcomes(p,e)}
+       ${pathDrawer(p,e,index)}
        <div class="ag-leghead"><span>Start to match · tap to hide</span>
        <span>${p.daily?'+'+p.h+' move':'Calendar dates'}</span></div>
        <div class="ag-legend">${rows}</div>
@@ -984,6 +1143,6 @@
     watch.observe(svg);
     return ()=>{ watch.disconnect(); box.removeEventListener('click',click); };
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports={dailyEpisodes,episodeGroups};
+  if (typeof module !== 'undefined' && module.exports) module.exports={dailyEpisodes,episodeGroups,pastStates,pathResult,pathDrawer,dailyPage};
   else window.MacroDeskAnalogs={render,unmount};
 })();

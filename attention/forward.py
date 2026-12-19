@@ -297,7 +297,8 @@ def load_table():
         except (OSError, ValueError, TypeError, OverflowError, HTTPException, RecursionError):
             pass
     today = datetime.now(timezone.utc).date().isoformat()
-    return max((t for t in tables if t["as_of"] <= today), key=lambda t: t["as_of"], default=None)
+    return max((t for t in tables if t["as_of"] <= today),
+               key=lambda t: (t["as_of"], "regimes" in t), default=None)
 
 
 def legacy_key(row):

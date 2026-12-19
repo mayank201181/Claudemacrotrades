@@ -108,13 +108,13 @@ def by_date(calendar):
             for i, v in enumerate(codes)}
 
 
-def summarize(tags, moves):
+def summarize(tags, moves, *, digits=3):
     """Pair each independent tercile count with its median signed endpoint."""
     out = []
     for axis in range(2):
         for level in (1, 2, 3):
             sample = [v for tag, v in zip(tags, moves, strict=True) if tag[axis] == level]
-            out.extend([len(sample), round(float(np.median(sample)), 3) if sample else None])
+            out.extend([len(sample), round(float(np.median(sample)), digits) if sample else None])
     return out
 
 
@@ -134,5 +134,5 @@ def basket_line(book, states):
         moves.append(strip["moves"]["60"] / (strip["sigma"] * np.sqrt(60)))
     if not moves:
         return None
-    return dict(day=str(days[-1]), n=len(moves), median=round(float(np.median(moves)), 3),
-                split=summarize(tags, moves))
+    return dict(day=str(days[-1]), n=len(moves), median=round(float(np.median(moves)), 9),
+                split=summarize(tags, moves, digits=9))

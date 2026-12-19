@@ -161,7 +161,7 @@ def build(ctx, names, output, *, check_coverage=True):
         # GitHub blob limit. No full historical prices or candles are exported.
         events = csv.writer(log, lineterminator="\n")
         events.writerow(["event", "cell", "map", "obs_date", "entry_date", "bar_utc", "score", "sd60",
-                         *[f"r{h}" for h in forward.HORIZONS], "public_day", "vix", "rates_rv"])
+                         *[f"r{h}" for h in forward.HORIZONS], "public_day", "vix_tercile", "rates_tercile"])
         excursions = csv.writer(paths, lineterminator="\n")
         excursions.writerow(["event", *[f"{k}{h}" for h in forward.HORIZONS for k in ("mfe", "mae")]])
         joint = csv.writer(pairs, lineterminator="\n")

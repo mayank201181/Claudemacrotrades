@@ -75,8 +75,8 @@ def verify(folder):
     require(set(data["cells"]) == {keys[i] for i in cases.cell.unique()}, "Wrong live cell set")
 
     if "regimes" in data:
-        classified = cases.vix.ne(0) | cases.rates_rv.ne(0)
-        require(cases[["vix", "rates_rv"]].isin(range(4)).all().all(), "Bad regime labels")
+        classified = cases.vix_tercile.ne(0) | cases.rates_tercile.ne(0)
+        require(cases[["vix_tercile", "rates_tercile"]].isin(range(4)).all().all(), "Bad regime labels")
         require((cases.public_day[classified] <= cases.entry_date[classified]).all(),
                 "Regime clock later than entry")
 
@@ -99,7 +99,7 @@ def verify(folder):
         if "regimes" in data:
             # Recreate each disjoint sample directly on the retained paths,
             # independently of the build's ordering and median calculation.
-            for axis, offset in (("vix", 0), ("rates_rv", 6)):
+            for axis, offset in (("vix_tercile", 0), ("rates_tercile", 6)):
                 summary = frame.groupby(["cell", cases[axis]])["sigma"].agg(["size", "median"])
                 for level in (1, 2, 3):
                     group = summary.reindex(pd.MultiIndex.from_product([stats.index, [level]]))

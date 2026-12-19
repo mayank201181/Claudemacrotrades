@@ -85,9 +85,10 @@ def select(ctx, name, attrs, missing):
         attrs.add(label[:-1])
         instrument = x["instrument"]
         leg_spec = tuple(tuple(leg) for leg in legs) if legs else None
+        cot = tab == "cftc" or (tab == "scanner" and x.get("study") == "CFTC")
         c = Event(label, instrument, item, obs, when, x.get("bar_end_utc", ""), score,
                   target, entry, leg_spec, tenor=x.get("tenor"),
-                  public_day=x.get("public_day", when if tab != "cftc" else None))
+                  public_day=x.get("public_day") if cot else when)
         candidates[tab, instrument, role].append(c)
     calendars = {s: v.index.to_numpy(dtype="datetime64[D]").astype(np.int64) for s, v in ctx.prices.items()}
     for owner in sorted(candidates):

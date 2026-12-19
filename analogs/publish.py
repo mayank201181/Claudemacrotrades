@@ -130,7 +130,7 @@ def check_book(item, book):
             continue
         tail = None
         for strip in trace["legs"]:
-            require(set(strip) == {"sigma", "step", "data", "moves"}, "Unexpected trace fields")
+            require(set(strip) - {"extrema"} == {"sigma", "step", "data", "moves"}, "Unexpected trace fields")
             require(strip["sigma"] > 0 and strip["step"] > 0, "Scale must be positive")
             y = np.frombuffer(b64decode(strip["data"], validate=True), "<i2")
             require(len(y) > past and y[past] == 0, "Incorrect match alignment")
@@ -138,8 +138,18 @@ def check_book(item, book):
             tail = len(y)-past-1
             scale = strip["sigma"]*strip["step"]
             require(set(strip["moves"]) == {str(h) for h in HORIZONS if h <= tail}, "Missing continuation")
+            if "extrema" in strip:
+                require(set(strip["extrema"]) == set(strip["moves"]), "Missing excursion")
             for h, move in strip["moves"].items():
                 require(abs(y[past+int(h)]*scale-move) <= scale*.501+1e-6, "Move and strip disagree")
+                if "extrema" in strip:
+                    raw = y[past:past+int(h)+1] * scale
+                    lo, hi = strip["extrema"][h]
+                    require(lo[1] <= min(0, move) and hi[1] >= max(0, move), "Bad excursion sign")
+                    for (day, value), extreme in ((lo, raw.min()), (hi, raw.max())):
+                        require(type(day) is int and 0 <= day <= int(h) and type(value) in (int, float)
+                                and abs(extreme-value) <= scale*.501+1e-6
+                                and abs(raw[day]-value) <= scale*.501+1e-6, "Excursion and strip disagree")
         require(past <= i and i+tail <= t and tail <= max(HORIZONS), "Path out of bounds")
         require((np.diff(ix[i-past:i+tail+1]) <= np.timedelta64(14, "D")).all(), "Unmarked date break")
         bounds[i] = (past, tail)

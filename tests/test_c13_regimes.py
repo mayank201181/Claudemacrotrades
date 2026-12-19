@@ -58,13 +58,20 @@ def test_replay_roundtrip_regime_n_median_and_unfinished_outcomes(tmp_path, monk
     cases = pd.read_csv(out / "events.csv")
     assert cases.entry_date.max() == str(dates[n-4].date())
     for i, h in enumerate(forward.HORIZONS):
-        for axis, offset in (("vix", 0), ("rates_rv", 6)):
+        for axis, offset in (("vix_tercile", 0), ("rates_tercile", 6)):
             assert 0 < sum(split[i][offset:offset+6:2]) < f[f"h{h}"]["n"]
             for k in (1, 2, 3):
                 group = cases[(cases[axis] == k) & cases[f"r{h}"].notna()]
                 n0, med = split[i][offset+2*k-2:offset+2*k]
                 assert n0 == len(group)
                 assert med == pytest.approx(np.median(group[f"r{h}"] / group.sd60 / np.sqrt(h)), abs=.00051)
+    # A future increase in group count must not break the pooled publication.
+    with monkeypatch.context() as limits:
+        limits.setattr(forward, "MAX_BYTES", (out / "forward_table.json").stat().st_size - 1)
+        small = tmp_path / "budget"
+        fallback = aggregate.build(ctx, ["one"], small, check_coverage=False)
+        assert "regimes" not in fallback and fallback["cells"] == data["cells"]
+        verify.verify(small)
     data["regimes"]["cells"][next(iter(data["cells"]))][1][1] += 1
     (out / "forward_table.json").write_text(json.dumps(data))
     with pytest.raises(ValueError, match="regime median"):
@@ -120,3 +127,20 @@ def test_reject_invalid_counts_future_or_extra_field(i, value):
     with pytest.raises(ValueError):
         forward.validate_table(doc)
     assert "regimes" not in forward.lookup(row(), table())
+
+
+def test_cot_tab_and_scanner_stop_on_release_even_after_a_settlement_roll(tmp_path):
+    from research.c13.outcomes import select
+
+    ctx = model.Replay(tmp_path/"input", tmp_path/"cache", "2025-01-31")
+    dates = pd.bdate_range("2024-07-01", "2025-01-31")
+    ctx.add_price("XYZ", pd.Series(np.arange(len(dates)), index=dates), "bp", "Synthetic")
+    for tab, meta in (("cftc", {"group": "lev"}), ("scanner", {"study": "CFTC"})):
+        r = row(tab=tab, **meta)
+        r.update(obs_date="2025-01-07")
+        r["x"]["public_day"] = "2025-01-10"
+        ctx.emit(r, "XYZ", available="2025-01-11")
+    ctx.save("cot")
+    selected = list(select(ctx, "cot", set(), set()))
+    assert len(selected) == 2
+    assert all(e.available == "2025-01-13" and regimes.known(e) == "2025-01-10" for e in selected)

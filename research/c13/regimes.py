@@ -19,7 +19,10 @@ def known(event):
     if event.stamp:
         # A Tokyo session or a Globex label can be ahead of New York.
         # Use only the session strictly before the bar's NY calendar date.
-        stamp = datetime.fromisoformat(event.stamp)
+        try:
+            stamp = datetime.fromisoformat(event.stamp)
+        except (TypeError, ValueError):
+            return None
         if stamp.tzinfo is None:
             return None
         day = min(day, stamp.astimezone(NY).date().isoformat())
@@ -29,18 +32,20 @@ def known(event):
 def calendar(ctx):
     """No extra downloads. A missing optional history cannot stop C13."""
     root = ctx.inputs / "analogs-data"
-    if not (root / "index.json").is_file():
+    try:
+        index = json.loads((root / "index.json").read_bytes())
+    except (OSError, ValueError):
         return None
-    index = json.loads((root / "index.json").read_bytes())
     books = {}
-    for symbol in regimes.AXES:
+    for symbol, unit in zip(regimes.AXES, regimes.UNITS):
         try:
             item, = (r for r in index["universe"] if r["symbol"] == symbol)
             raw = (root / "assets" / (symbol + ".json")).read_bytes()
             doc = json.loads(raw)
             if (sha256(raw).hexdigest() != item["rev"] or doc["id"] != "assets/"+symbol
                     or doc["cutoff"] != index["cutoff"] or doc["schema"] != publish.SCHEMA
-                    or item["last"] > item["expected"] or item["last"] > index["as_of"]):
+                    or doc["data"]["units"] != [unit] or item["last"] > item["expected"]
+                    or item["last"] > index["as_of"]):
                 raise ValueError("Mismatched regime input")
             publish.check_book(item, doc["data"])
             books[symbol] = doc["data"]

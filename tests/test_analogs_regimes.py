@@ -105,3 +105,35 @@ def test_verified_edition_and_basket_context_recomputed_on_corruption(tmp_path):
         (tmp_path / "index.json").write_bytes(publish.encode(idx))
         with pytest.raises(ValueError, match=msg):
             publish.verify(tmp_path)
+
+
+def test_native_excursions_follow_full_close_path_on_both_units():
+    rng = np.random.default_rng(20261219)
+    t = pd.bdate_range(end="2025-12-31", periods=820)
+    frame = pd.DataFrame({"SPX": np.exp(rng.normal(0, .02, len(t)).cumsum()),
+                          "US10Y": rng.normal(0, 3, len(t)).cumsum()}, index=t)
+    book = paths.daily(frame, {"SPX": "%", "US10Y": "bp"})
+    seen = set()
+    for key, trace in book["traces"].items():
+        for symbol, leg in zip(frame, trace["legs"]):
+            for horizon, (lo, hi) in leg["extrema"].items():
+                i, h = int(key), int(horizon)
+                x = frame[symbol].iloc[i:i+h+1].to_numpy()
+                path = x - x[0]
+                if symbol == "SPX":
+                    path *= 100/abs(x[0])
+                assert lo[0] == np.argmin(path) and hi[0] == np.argmax(path)
+                assert lo[1] == pytest.approx(path.min(), abs=.000000501)
+                assert hi[1] == pytest.approx(path.max(), abs=.000000501)
+                seen.add((symbol, h))
+    assert seen == {(symbol, h) for symbol in frame for h in paths.HORIZONS}
+
+
+def test_public_verification_catches_relabelled_excursion():
+    files = make_edition()
+    row = next(r for r in json.loads(files["index.json"])["universe"] if r["symbol"] == "BASKET")
+    book = json.loads(files["assets/BASKET.json"])["data"]
+    trace = next(r for r in book["traces"].values() if r["legs"][0]["extrema"])
+    trace["legs"][0]["extrema"]["20"][0][0] = 21
+    with pytest.raises(ValueError, match="Excursion"):
+        publish.check_book(row, book)

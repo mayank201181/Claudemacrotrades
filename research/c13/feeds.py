@@ -366,6 +366,7 @@ def replay(ctx):
         if code in history:
             source = ctx.sources.get(keys[price], "")
             for row, day, available, direction in _cot(history[code], spec, ctx.as_of, source):
+                row["x"]["public_day"] = day
                 grouped[day].append((row, keys[price], dict(note=note, available=available, direction=direction)))
         else:
             ctx.missing.add(f"Scanner CFTC {code} net history")

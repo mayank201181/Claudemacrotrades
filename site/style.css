@@ -830,6 +830,12 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .af-chosen { border-radius: 4px; background: var(--panel); }
 .af-chosen .af-median { font-weight: 700; }
 .af-period span[title] { cursor: help; }
+.af-split { max-width: 43rem; margin-left: auto; white-space: normal; }
+.af-regimes { display: grid; grid-template-columns: 1.2fr repeat(3,minmax(0,1fr)); text-align: right;
+  align-items: center; gap: .35rem; border-top: 1px solid var(--line); margin: .55rem 0; padding-top: .45rem;
+  font-size: clamp(.75rem, 2.7vw, .85rem); overflow-wrap: anywhere; }
+.af-regimes > :nth-child(4n+1) { text-align: left; }
+.af-regimes small { display: block; font-size: .9em; color: var(--muted); font-weight: 400; }
 .att-filters { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
   margin: .75rem 0; gap: .55rem; }
 .att-filters .seg { flex-wrap: wrap; min-width: 0; }
