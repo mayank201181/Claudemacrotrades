@@ -224,3 +224,34 @@ def test_technical_replay_chart_and_release_audit(tmp_path, monkeypatch):
     public.write_text(json.dumps(doc))
     with pytest.raises(ValueError, match="invalid rate comparison"):
         audit.audit_output(out)
+
+
+@pytest.mark.parametrize("warm", [False, True])
+def test_trend_refresh_and_retry_preserve_its_previous_universe(tmp_path, monkeypatch, warm):
+    from scripts.trendlabels import ta_sources as src
+
+    if warm:
+        (tmp_path / "raw" / "sdr-prints").mkdir(parents=True)
+    calls = []
+
+    def empty(*args, symbols, **kwargs):
+        calls.append(set(symbols))
+        return []
+
+    # All-dark first pass forces the missing-classes retry. Neither pass
+    # may initiate a second year's worth of DTCC reports on a cold cache.
+    monkeypatch.setattr(src.data, "run", empty)
+    monkeypatch.setattr(src.time, "sleep", lambda _: None)
+    monkeypatch.setattr(src.fx_tail, "complete", lambda *args: None)
+    monkeypatch.setattr(src.sovereign_tail, "complete", lambda *args: None)
+    assert src.histories(tmp_path, STAMP, set()) == {}
+    assert len(calls) == 2
+    for keys in calls:
+        assert "US10Y" in keys and keys.isdisjoint(rates.SYMBOLS)
+        assert bool(set(sdr_feed.ASSETS) & keys) is warm
+    # Even a shared cache carrying all three rows must not change Trend.
+    cache = {key: object() for key in (*rates.SYMBOLS, "US10Y")}
+    frames, classes, origins = src.canonical(cache, {}, {"rows": []})
+    assert frames == {"UST10Y": cache["US10Y"]}
+    assert origins == {"UST10Y": "technicals"}
+    assert set(classes).isdisjoint(rates.SYMBOLS)

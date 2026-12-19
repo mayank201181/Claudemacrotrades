@@ -32,3 +32,10 @@ node --test tests/c17_idea1.cjs tests/history_curves.cjs
 On 19 December 2026, Treasury supplied 27,799 same-date tenor observations through 18 December. [Fed H.15](https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip) ended on 17 December. All 27,794 overlapping real and breakeven pairs matched exactly, including 5,994 shared 10Y dates. The five latest Treasury-only points lay outside that check. The five-year breakeven history contained one true zero and 57 negatives.
 
 Direct FRED downloads returned HTTP 503 and the BoE and DTCC downloads returned HTTP 403 from the verification environment. FRED pairs, UK archive schemas and the A54 tape were exercised with deterministic fixtures. A live end-to-end check of those three paths remains outstanding. Treasury fallback, signed calculations, private replay, release audits and mobile views were exercised locally.
+
+### Trend boundary
+
+Trend keeps its previous rates cohort. The three new Technicals rows serve the
+rates comparison in Drivers. Adding them to Trend's denominator would mix
+outright yields with inflation and swap spreads. Trend also skips SDR refreshes
+on a cold cache, including its missing-class retry. Technicals owns the archive.

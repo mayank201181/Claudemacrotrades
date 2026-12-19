@@ -63,6 +63,13 @@ def stale(symbol, last, now):
     return freshness.lag(freshness.symbol_calendar(symbol, "technicals"), last, expected)
 
 
+def _inventory():
+    # These three close-only Technicals rows are context for Drivers. They
+    # must not alter Trend's outright rates breadth or spread flip units.
+    return {key: entry for key, entry in feeds.assets().items()
+            if key not in data.real_rates.SYMBOLS}
+
+
 def histories(root, now, originals, *, live=True, workers=6):
     """Read only public-market observations from the existing local Technicals cache.
 
@@ -76,7 +83,7 @@ def histories(root, now, originals, *, live=True, workers=6):
     if (root / "coverage.csv").is_file():
         with (root / "coverage.csv").open() as stream:
             manifest = {r["asset"]: r for r in csv.DictReader(stream)}
-    inventory = feeds.assets()
+    inventory = _inventory()
     selected = set(inventory)
     frames = {}
     for key in sorted(selected & manifest.keys()):
@@ -96,12 +103,14 @@ def histories(root, now, originals, *, live=True, workers=6):
     # Do not start a second year's worth of cumulative DTCC zip downloads
     # in a cold Trend job. Technicals owns that ledger. A sealed warm cache
     # can still be advanced. The public comparisons remain separately dated.
-    if not (root / "raw" / "sdr-prints").is_dir():
-        refresh.difference_update(data.sdr_feed.ASSETS)
+    cold = not (root / "raw" / "sdr-prints").is_dir()
     previous = SHARED.deadline
     try:
         SHARED.deadline = min(previous or math.inf, time.monotonic() + 600)
         for attempt in range(2):
+            # A completely dark cohort can reintroduce SDR on the retry.
+            if cold:
+                refresh.difference_update(data.sdr_feed.ASSETS)
             if not refresh:
                 break
             if attempt:
@@ -135,7 +144,7 @@ def canonical(tech, bars_by_id, labels):
     """TL1 always owns its close. Earlier A51 observations can lengthen clean history."""
     frames, classes, sources = {}, {}, {}
     doc = {r["asset"]: r for r in labels["rows"]}
-    for key, (category, _) in feeds.assets().items():
+    for key, (category, _) in _inventory().items():
         asset = m.ALIASES.get(key, key)
         classes[asset] = m.group(key, category)
         if key in tech:
