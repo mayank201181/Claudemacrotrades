@@ -16,6 +16,7 @@ ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness
 import datetime as dt
 import hashlib
 import json
+import math
 import re
 from statistics import median, stdev
 import urllib.request
@@ -320,6 +321,25 @@ def _ranked_section(now, path, label, title, usage):
         return f"{title} · unavailable at {now.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M} UTC"
 
 
+def sg_revenue(today, row, fetch_age):
+    """One dated receipts comparison for both the desk pack and bundle section 2g."""
+    name = "Singapore government operating revenue"
+    day, value = row.get("d"), row.get("v")
+    age = age_days(day, today)
+    if (age is None or age < 0 or row.get("u") != "% y/y" or
+            type(value) not in (int, float) or not math.isfinite(value)):
+        return f"{name} y/y unavailable on {today}"
+    if (fetch_age not in (0, 1) or row.get("st") != "ok" or row.get("lag") or age > 75):
+        return f"{name} y/y · {day} · STALE, reading withheld"
+    change = row.get("chg")
+    context = (f" · {change:+.2f} pp over 3m" if type(change) in (int, float)
+               and math.isfinite(change) else "")
+    rank = pct10(row)
+    if type(rank) in (int, float) and 0 <= rank <= 100:
+        context += f" · 10y pct {rank:.0f}"
+    return f"{name} · {day} · {value:+.2f}% y/y{context}"
+
+
 def countries(today, out, index):
     try:
         d = get("countries-data/countries.json", timeout=120)
@@ -333,6 +353,10 @@ def countries(today, out, index):
     rows = d.get("rows") or []
     by = {(r.get("c"), r.get("i")): r for r in rows}
     cal = d.get("cal") or []
+    sg_level = ("Singapore", "monthly_fiscal")
+    sg_growth = ("Singapore", "government_operating_revenue_yoy")
+    if sg_level in by or sg_growth in by:
+        out.append(sg_revenue(today, by.get(sg_growth, {}), a))
 
     out.append("1a RELEASES DUE YESTERDAY OR TODAY (Countries calendar) with the latest value on the page. A period older than "
                "the release means the page has not caught the print yet: get the actual from the feeds or the source.")
@@ -348,6 +372,9 @@ def countries(today, out, index):
             if not r:
                 continue
             n += 1
+            if (c["c"], i) in (sg_level, sg_growth):
+                out.append(f"- Singapore {c['d']} {c.get('ev')} ({c.get('per')}), see operating revenue above")
+                continue
             out.append(f"- {c['c']} {c.get('d')} {c.get('t') or ''} {c.get('ev')} ({c.get('per')}): {i} {fmt(r.get('v'))} "
                        f"[{r.get('u', '')[:60]}] period {r.get('d')}, change {fmt(r.get('chg'))} ({r.get('dir')}), "
                        f"10y pct {fmt(pct10(r), 0)}")
@@ -359,6 +386,8 @@ def countries(today, out, index):
                "at most 75 days old (market series excluded, the market pack has them). Evidence for themes, never a signal.")
     ext = []
     for r in rows:
+        if (r.get("c"), r.get("i")) in (sg_level, sg_growth):
+            continue  # receipts compared once above, never rank the trending level
         if r.get("st") != "ok" or r.get("b") in MARKET_BLOCKS:
             continue
         f = str(r.get("f") or "").lower()

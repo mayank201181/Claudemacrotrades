@@ -21,7 +21,7 @@
     'policy_rate', 'real_policy_rate', 'next_meeting', 'last_rate_change', 'cb_balance_sheet',
     'yield_2y', 'y2_less_policy', 'yield_10y', 'curve_2s10s', 'spread_10y_ust', 'spread_10y_bund', 'fx_usd', 'equity_index',
     'current_account_gdp', 'current_account', 'trade_balance', 'fx_reserves', 'portfolio_bop', 'foreign_equity_flow', 'foreign_bond_flow',
-    'budget_balance_gdp', 'monthly_fiscal', 'budget_forecast_gdp', 'government_debt_gdp',
+    'budget_balance_gdp', 'government_operating_revenue_yoy', 'monthly_fiscal', 'budget_forecast_gdp', 'government_debt_gdp',
     'broad_money_headline_yoy', 'broad_money_3m_ann', 'real_broad_money_yoy', 'excess_money_growth', 'broad_money_gdp', 'broad_money_gdp_chg12m',
     'monetary_base_yoy', 'monetary_base_3m_ann', 'monetary_base_gdp', 'monetary_base_gdp_chg12m', 'base_less_broad', 'cb_balance_sheet_yoy', 'cb_assets_3m_ann', 'cb_assets_gdp',
     'private_credit_yoy_monthly', 'private_credit_3m_ann', 'credit_impulse', 'private_credit_stock_gdp', 'private_credit_gdp_chg12m',
@@ -54,6 +54,7 @@
     ppi: 'Producer prices', inflation_expectations: 'Inflation expectations', wages: 'Wages', policy_rate: 'Policy rate',
     last_rate_change: 'Last rate change', next_meeting: 'Next decision', cb_balance_sheet: 'Central bank balance sheet',
     budget_balance_gdp: 'Budget balance, % GDP', budget_forecast_gdp: 'Budget forecast, % GDP', government_debt_gdp: 'Government debt, % GDP',
+    government_operating_revenue: 'Government operating revenue', government_operating_revenue_yoy: 'Government operating revenue y/y',
     monthly_fiscal: 'Monthly fiscal balance', current_account_gdp: 'Current account, % GDP', current_account: 'Current account',
     trade_balance: 'Trade balance', fx_reserves: 'FX reserves', portfolio_bop: 'Portfolio inflows (BoP)', foreign_equity_flow: 'Foreign equity flow',
     foreign_bond_flow: 'Foreign bond flow', private_credit_gdp: 'Private credit, % GDP', household_credit_gdp: 'Household credit, % GDP',
@@ -87,11 +88,14 @@
   const weo = (r) => r.c !== 'India' && /^imf_.*_(this|next)_year$/.test(r.i);
   const hasTarget = (r) => Number.isInteger(r.weo_year) && r.weo_year >= 1900 && r.weo_year <= 9999;
   const weoTarget = (r) => hasTarget(r) ? 'WEO ' + r.weo_year : 'WEO target year unverified';
+  // The published key and history stay intact. Keep Singapore receipts
+  // out of the cross-country comparison of signed fiscal balances.
+  const displayIndicator = r => r.c === 'Singapore' && r.i === 'monthly_fiscal' ? 'government_operating_revenue' : r.i;
   const rowLabel = (r) => {
     if (r.i === 'interbank_3m' && /^monthly\b/i.test(r.f)) return lbl(r.i) + ' (monthly avg)';
     if (weo(r)) return lbl(r.i.replace(/_(this|next)_year$/, '')) + ' · ' + weoTarget(r);
     if (r.i === 'main_commodity_export' && r.c !== 'India') return 'Commodity in top five exports';
-    return r.i === 'core_cpi_mom' ? (/^quarter/i.test(r.f) ? 'Core CPI q/q' : 'Core CPI m/m') : lbl(r.i);
+    return r.i === 'core_cpi_mom' ? (/^quarter/i.test(r.f) ? 'Core CPI q/q' : 'Core CPI m/m') : lbl(displayIndicator(r));
   };
   let data = null, loading = null, gen = 0, win = '10';
   try { win = localStorage.getItem('md.cty.win') || win; } catch (_) {}
@@ -258,7 +262,9 @@
       : r.st === 'unavailable' && !r.session ? 'unavailable' : '';
     const decision = r.pending ? `decision of ${ddate(r.pending)} not in source yet` : r.policy_check ? `Historical · verify ${ddate(r.policy_check)} decision` : '';
     const scheduled = r.lag ? `newer period scheduled: ${r.lag}` : '';
-    return [decision, state, base, sessionWarning(r), scheduled, sarbBasis(r)].filter(Boolean).join(' · ');
+    const age = r.i === 'government_operating_revenue_yoy' && r.d ? -daysTo(r.d) : 0;
+    const late = age > staleDays(r.f) ? `stale · observation ${age}d old` : '';
+    return [decision, state, base, sessionWarning(r), scheduled, late, sarbBasis(r)].filter(Boolean).join(' · ');
   };
   const sessionBadge = (r, esc) => {
     const warning = warningText(r);
@@ -333,7 +339,8 @@
     const previous = r.chg == null && r.prev && Number.isFinite(r.prev.change) && r.prev.date < r.d;
     const rate = r.i === 'policy_rate';
     const delta = previous ? r.prev.change * (rate ? 100 : 1) : r.chg;
-    const suffix = !previous ? '' : rate ? ' bp' : /%|percent/i.test(r.u) ? ' pp' : '';
+    const suffix = r.i === 'government_operating_revenue_yoy' ? ' pp'
+      : !previous ? '' : rate ? ' bp' : /%|percent/i.test(r.u) ? ' pp' : '';
     const chg = delta == null ? '' : `${arrow} ${delta > 0 ? '+' : ''}${fmt(delta)}${suffix}`;
     const p = pctOf(r);
     const alt = WINS.slice().reverse().find((w) => r.pcts?.[w] != null);
@@ -501,7 +508,7 @@
   const upcoming = (e) => e.d >= todaySgt() && (!e.t || Date.parse(e.d + 'T' + e.t + ':00+08:00') > Date.now());
   const daysTo = (d) => Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(todaySgt() + 'T00:00:00Z')) / 864e5);
   const dayName = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const shortEv = (e) => (e.k === 'cb' ? 'policy decision' : e.i.map(lbl).slice(0, 2).join(', ') + (e.i.length > 2 ? ' +' + (e.i.length - 2) : ''));
+  const shortEv = (e) => (e.k === 'cb' ? 'policy decision' : e.i.map(i => lbl(displayIndicator({c:e.c, i}))).slice(0, 2).join(', ') + (e.i.length > 2 ? ' +' + (e.i.length - 2) : ''));
   function nowLine(d, e, esc) {
     const parts = e.i.filter((i) => !HIDE.has(i)).slice(0, 3).map((i) => {
       const r = d.rows.find((x) => x.c === e.c && x.i === i);
@@ -564,12 +571,12 @@
     const attention = window.MacroDeskAttention?.create('countries',() => my === gen && active(),'Indicators');
     let view = 'country', sel = 'United States', ind = 'cpi_yoy';
     try { view = localStorage.getItem('md.cty.view') || view; sel = localStorage.getItem('md.cty.sel') || sel; ind = localStorage.getItem('md.cty.ind') || ind; } catch (_) {}
-    const indicators = [...new Set(d.rows.map((r) => r.i))];
+    const indicators = [...new Set(d.rows.map(displayIndicator))];
     const draw = () => {
       const head = `<div data-attention></div><div class="toolbar"><div class="seg" id="ctyView"><button data-v="country" class="${view === 'country' ? 'active' : ''}">By country</button>
         <button data-v="indicator" class="${view === 'indicator' ? 'active' : ''}">By indicator</button>
         <button data-v="calendar" class="${view === 'calendar' ? 'active' : ''}">Calendar</button></div>
-        ${view === 'indicator' ? `<select id="ctyInd">${BLOCKS.map(([b, n]) => `<optgroup label="${esc(n)}">${indicators.filter((i) => !HIDE.has(i) && d.rows.some((r) => r.i === i && r.b === b))
+        ${view === 'indicator' ? `<select id="ctyInd">${BLOCKS.map(([b, n]) => `<optgroup label="${esc(n)}">${indicators.filter((i) => !HIDE.has(i) && d.rows.some((r) => displayIndicator(r) === i && r.b === b))
           .map((i) => `<option value="${esc(i)}"${i === ind ? ' selected' : ''}>${esc(lbl(i))}</option>`).join('')}</optgroup>`).join('')}</select>` : ''}
         <div class="seg" id="ctyWin" title="Percentile window">${WINS.map((w) => `<button data-w="${w}" class="${w === win ? 'active' : ''}">${w}y</button>`).join('')}</div>
         <span class="small muted">as of ${esc(d.as_of)} · ${d.ok} of ${d.total} lines fetched · ${d.rows.filter(sessionWarning).length} daily alerts
@@ -592,7 +599,7 @@
       } else if (view === 'calendar') {
         body = calendarHtml(d, esc);
       } else {
-        const rs = COUNTRIES.map((c) => d.rows.find((r) => r.c === c && r.i === ind)).filter(Boolean);
+        const rs = COUNTRIES.map((c) => d.rows.find((r) => r.c === c && displayIndicator(r) === ind)).filter(Boolean);
         const missing = COUNTRIES.filter((c) => !rs.some((r) => r.c === c));
         const title = rs.some(weo) ? lbl(ind.replace(/_(this|next)_year$/, '')) + ' · check each WEO target' : lbl(ind);
         body = `<div class="card cty-block"><h3>${esc(title)}</h3>${colHead('Economy')}${rs.map((r) => rowHtml(r, esc, true)).join('')}
@@ -646,7 +653,7 @@
         if (wasFailed !== failed || previous.as_of !== next.as_of || previous.fetch_utc !== next.fetch_utc ||
             previous.as_of !== todaySgt()) {
           d = next;
-          indicators.splice(0, indicators.length, ...new Set(d.rows.map((r) => r.i)));
+          indicators.splice(0, indicators.length, ...new Set(d.rows.map(displayIndicator)));
           draw();
         }
       }, refreshMs);

@@ -63,6 +63,9 @@ def shift_months(d, amount):
     last = calendar.monthrange(y, m + 1)[1]
     day = last if d.day == calendar.monthrange(d.year, d.month)[1] else min(d.day,last)
     return date(y, m + 1, day)
+def quincena(d):
+    # INEGI dates primera quincena on the 15th and segunda at month-end.
+    return d.year, d.month, d.day <= 15
 def metrics(points, row):
     dates = [date.fromisoformat(d) for d, v in points]
     latest, value = dates[-1], points[-1][1]
@@ -73,7 +76,9 @@ def metrics(points, row):
         return out
     target = shift_months(latest,-3)
     f = row['frequency'].lower()
-    if 'quarter' in f or 'month' in f:
+    if 'semimonthly' in f:
+        opts = [i for i, d in enumerate(dates) if quincena(d) == quincena(target)]
+    elif 'quarter' in f or 'month' in f:
         opts = [i for i, d in enumerate(dates) if d.year==target.year and d.month==target.month]
     else:
         opts = [i for i,d in enumerate(dates) if timedelta() <= target-d <= timedelta(days=7)]
@@ -432,6 +437,16 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 out['weo_year'] = parsed_row['_weo_year']
         except Exception as e:
             out=dict(last);out.update(state='retained' if last.get('observation_date') else 'unavailable',error=str(e))
+            # A pre-fix snapshot can carry a cross-half comparison through an
+            # outage. Retain the reading but suppress that unverifiable change.
+            if 'semimonthly' in r['frequency'].lower() and out.get('observation_date'):
+                target = shift_months(date.fromisoformat(out['observation_date']), -3)
+                try:
+                    base = date.fromisoformat(out.get('comparison_date') or '')
+                except (TypeError, ValueError):
+                    base = None
+                if not base or quincena(base) != quincena(target):
+                    out.update(three_month_change=None, three_month_direction=None, comparison_date=None)
         # A retained line keeps the unit it was computed in, so an old raw level is never shown under a new y/y unit.
         out.update(country=r['country'],indicator=r['indicator'],unit=out.get('unit') or r['unit'],frequency=r['frequency'],as_of=cutoff,
                    observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days if out.get('observation_date') else None,

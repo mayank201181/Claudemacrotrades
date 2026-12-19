@@ -8,8 +8,13 @@ core CPI 3-month annualised. Standard library only.
 from datetime import date, timedelta
 from mod import a46_money_calc as money
 
+# SingStat M130501 is receipts only. Preserve monthly_fiscal in SGD millions
+# and publish growth under a separate key with its own history.
+SG_REVENUE_YOY = 'government_operating_revenue_yoy'
+
 # Indicator -> transform, applied only when the row's own unit is a level (no %, percent, y/y in it).
 LEVEL_TRANSFORMS = {
+    SG_REVENUE_YOY: 'yoy',
     'employment': 'yoy', 'industrial_production': 'yoy', 'retail_sales': 'yoy', 'exports': 'yoy',
     'ppi': 'yoy', 'wages': 'yoy', 'cb_balance_sheet': 'yoy', 'fast_tracker': 'yoy', 'fx_reserves': 'pct3m',
 }
@@ -212,7 +217,9 @@ def _sa_mom(points):
     s = _ser(points)
     out = []
     for i, (d, v) in enumerate(s):
-        prior = [(dd, vv) for dd, vv in s[:i] if dd.year >= d.year - 5]
+        # Use calendar months, so a missing release never extends the window
+        # and month-end conventions (including leap February) don't shift it.
+        prior = [(dd, vv) for dd, vv in s[:i] if 1 <= (d.year - dd.year) * 12 + d.month - dd.month <= 60]
         if len(prior) < 48:
             continue
         overall = sum(vv for _, vv in prior) / len(prior)
@@ -225,6 +232,8 @@ def _sa_mom(points):
 
 DERIVED = [
     # indicator, block, frequency, unit, note
+    (SG_REVENUE_YOY, 'fiscal', 'monthly', '% y/y',
+     'SingStat M130501, Total Government Operating Revenue. Monthly receipts compared with the same month one year earlier.'),
     ('real_policy_rate', 'policy', 'monthly', 'pp, policy rate less core CPI y/y',
      'Policy rate on the CPI date less core CPI y/y (headline where no core is fetched). Positive = restrictive in real terms. Computed by the desk from the two lines on this page.'),
     ('y2_less_policy', 'markets', 'daily', 'bp, 2y yield less policy rate',
@@ -258,6 +267,14 @@ def derive(pts, countries, adjustments, money_pts=None, money_rows=None, spread_
     us10 = _ser(pts.get(('United States', 'yield_10y'), []))
     de10 = _ser(pts.get(('Germany', 'yield_10y'), []))
     for c in countries:
+        if c == 'Singapore' and (receipts := pts.get((c, 'monthly_fiscal'))):
+            source = (money_rows or {}).get((c, 'monthly_fiscal'), {})
+            level = dict(indicator=SG_REVENUE_YOY, frequency='monthly', unit=source.get('unit', 'SGD millions'))
+            growth, unit = apply(receipts, level)
+            # apply() falls back to the raw series if no base exists. A gap in
+            # the latest base must not make an older rate look freshly updated.
+            if unit != level['unit'] and growth[-1][0] == receipts[-1][0]:
+                out[(c, SG_REVENUE_YOY)] = growth
         # Euro members run on the ECB rate.
         pol = _ser(pts.get((c, 'policy_rate'), [])) or (_ser(pts.get(('Euro area', 'policy_rate'), [])) if c in EURO else [])
         core = _ser(pts.get((c, 'core_cpi_yoy'), []))

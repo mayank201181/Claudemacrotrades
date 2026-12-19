@@ -1,0 +1,52 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const {JSDOM} = require('jsdom');
+
+test('Singapore operating receipts stay separate from balances, including calendar and older editions', async t => {
+  const {window} = new JSDOM('<main></main>', {url:'https://example.org/', runScripts:'outside-only'});
+  t.after(() => window.close());
+  const root = window.document.querySelector('main');
+  const raw = {c:'Singapore', i:'monthly_fiscal', b:'fiscal', v:80, u:'SGD millions', f:'Monthly',
+               d:'2026-10-31', st:'ok', age:49, chg:25};
+  const growth = {...raw, i:'government_operating_revenue_yoy', v:-20, u:'% y/y', chg:-30};
+  const other = {...raw, c:'Canada', v:-15, u:'CAD millions'};
+  let rows = [raw, other, growth];
+  const cal = [{c:'Singapore', i:['monthly_fiscal'], d:'2026-12-31', ev:'Central government operations', k:'data'}];
+  let now = Date.parse('2026-12-19T01:00:00Z');
+  window.Date.now = () => now;
+  window.fetch = async () => ({ok:true, json:async () => ({as_of:'2026-12-19', rows, cal})});
+  window.localStorage.setItem('md.cty.sel','Singapore');
+  window.eval(readFileSync('site/countries.js', 'utf8'));
+  const render = () => window.MacroDeskCountries.render(root, {esc:String, active:()=>true});
+  await render();
+  const level = () => root.querySelector('[data-k="Singapore|monthly_fiscal"]');
+  assert.match(level().textContent, /Government operating revenue/);
+  assert.doesNotMatch(root.textContent, /Monthly fiscal balance/);
+  assert.match(root.querySelector('[data-k="Singapore|government_operating_revenue_yoy"]').textContent,
+               /Government operating revenue y\/y.*-20.*% y\/y/s);
+  root.querySelector('[data-v="indicator"]').click();
+  const pick = value => { const el = root.querySelector('#ctyInd'); el.value = value; el.onchange(); };
+  pick('monthly_fiscal');
+  assert.ok(root.querySelector('[data-k="Canada|monthly_fiscal"]'));
+  assert.equal(level(), null);
+  pick('government_operating_revenue');
+  assert.ok(level());
+  assert.match(root.querySelector('h3').textContent, /Government operating revenue/);
+  root.querySelector('[data-v="country"]').click();
+  assert.doesNotMatch(root.textContent, /Monthly fiscal balance/);
+  root.querySelector('[data-v="calendar"]').click();
+  assert.match(root.querySelector('.now').textContent, /Government operating revenue/);
+  root.querySelector('[data-v="country"]').click();
+  rows = [raw, other, {...growth, d:'2026-09-30', age:80}];
+  now += 3600e3;
+  await render();
+  const stale = root.querySelector('[data-k="Singapore|government_operating_revenue_yoy"]');
+  assert.match(stale.textContent, /stale · observation 80d old/);
+  assert.match(stale.querySelector('.chg').textContent, /-30.00 pp/);
+  rows = [raw, other];
+  now += 3600e3;
+  await render();
+  assert.match(level().textContent, /Government operating revenue/);
+  assert.doesNotMatch(level().textContent, /y\/y|balance/i);
+});
