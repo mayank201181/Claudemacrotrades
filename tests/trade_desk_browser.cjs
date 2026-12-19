@@ -35,7 +35,12 @@ const real = process.env.TD_REAL ? (() => { // optional local check on a real ed
   const sec = (n) => { const i = h.indexOf('>' + n); const s = h.indexOf('</h2>', i) + 5; return h.slice(s, h.indexOf('<h2', s)); };
   return { trade_block: sec('TRADE BOOK [Fable 5.2]'), sections: ['CONDITIONAL SETUPS', 'RADAR (SGT)', 'OPEN QUESTIONS · ODDS BOARD'].map((t) => ({ title: t, html: sec(t) })) };
 })() : null;
-const digest = real ? { model: 'fable', d: DAY, ...real } : { model: 'fable', d: DAY, trade_block: TB, sections: SECTIONS };
+const THEMES = [{ n: 1, title: 'Made-up theme', breadth: '3 of 5 feeds', lean_html: '<p><b>Lean:</b> made-up lean</p>',
+  html: '<p><b>What happened.</b> made-up event</p><p style="color:#999">EXPRESSIONS (tested) made-up grey line</p>'
+    + '<p style="background-color:#f7f6f2;color:#999"><b>Sources — Theme 1</b> Official/press: <a href="https://example.com/a">Made-up press</a> | '
+    + 'Tweets/Substack: <a href="https://x.com/someone/status/1">@someone</a> · <a href="https://example.substack.com/p/x">A substack</a> | '
+    + 'YouTube: <a href="https://www.youtube.com/watch?v=abc">A video</a> · <a href="javascript:alert(1)">bad</a> | Podcasts: <a href="https://www.youtube.com/watch?v=pod">A podcast</a> | Slack: none.</p>' }];
+const digest = real ? { model: 'fable', d: DAY, ...real } : { model: 'fable', d: DAY, trade_block: TB, sections: SECTIONS, themes: THEMES, sixty: ['made-up news'] };
 
 async function open(browser, sub, tab = 'trades', share = '') {
   const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
@@ -100,6 +105,27 @@ async function open(browser, sub, tab = 'trades', share = '') {
       if (shots) await page.screenshot({ path: path.join(shots, `${tab}_box.png`) });
       await close();
       void errors; // the tab itself fetches public branches, aborted here
+    }
+    if (!real) { // Themes tab: source links on the card, full theme opens in place, grey made readable
+      const { page, errors, close } = await open(browser, 'entered', 'themes');
+      await page.waitForSelector('#themesBody .theme');
+      const r = await page.evaluate(() => ({
+        chips: [...document.querySelectorAll('#themesBody .theme a.tl')].map((a) => a.className.replace('tl ', '') + ':' + a.textContent),
+        hrefs: [...document.querySelectorAll('#themesBody .theme a.tl')].map((a) => a.getAttribute('href')),
+        bodyHasSources: /Sources — Theme/.test(document.querySelector('#themesBody details.tfull').textContent),
+        grey: document.querySelector('#themesBody details.tfull').innerHTML.includes('#999'),
+        open: document.querySelector('#themesBody details.tfull').open,
+      }));
+      assert.deepEqual(r.chips, ['k-press:Made-up press', 'k-x:@someone', 'k-sub:A substack', 'k-yt:A video', 'k-pod:A podcast']);
+      assert.ok(r.hrefs.every((h) => h.startsWith('https://')), 'only https links');
+      assert.equal(r.bodyHasSources, false);
+      assert.equal(r.grey, false);
+      assert.equal(r.open, false);
+      await page.click('#themesExpand');
+      assert.equal(await page.evaluate(() => document.querySelector('#themesBody details.tfull').open), true);
+      if (shots) await page.screenshot({ path: path.join(shots, 'themes.png'), fullPage: true });
+      assert.deepEqual(errors, []);
+      await close();
     }
     { // Next 48h tab
       const { page, errors, close } = await open(browser, 'entered', 'next48');

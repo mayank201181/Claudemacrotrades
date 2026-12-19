@@ -63,6 +63,20 @@ cases += [
     ("opus skip fails", OPUS.replace("Study leads: 19 leads", "Study leads: 19 leads · Scanner: not read"), 2, ["--book", "opus"]),
     ("opus page fails the fable list", OPUS, 2, []),
 ]
+BODY = ("<div><p>Built 07:40 SGT</p><h2>TRADES</h2><p>long USDKRW filled</p><h2>THE LAST 24H IN 60 SECONDS</h2><p>news</p>"
+        "<h2>WHAT COULD THE MARKET BE GETTING WRONG?</h2><p>x</p><p>Email: 40 KB of 95 · themes in attachment: all</p>"
+        "<p>Full edition attached · gate on full file: PASS (36 items) · dashboard: Trades, Next 48h, Attention, Themes.</p></div>")
+cases += [
+    ("R102 one-email body passes", BODY, 0, []),
+    ("footer reply instructions are not a placeholder",
+     page(footer_extra=" · Reply with the [numbers] that mattered · drop Qnn · add: &lt;question&gt; · drop Tnn"), 0),
+    ("R102 body without its 60 seconds fails", BODY.replace("THE LAST 24H IN 60 SECONDS", "NEWS"), 2, []),
+    ("R102 body with a time cut fails", BODY.replace("<p>x</p>", "<p>Asia radar left out today for time.</p>"), 2, []),
+    ("R102 body with a placeholder fails", BODY.replace("<p>x</p>", "<p>catalyst: &lt;orchestrator&gt;</p>"), 2, []),
+    ("full edition carrying the mark is still checked in full",
+     page(body_extra="<p>gate on full file: PASS</p>").replace("<h2>CREDIT & FUNDING</h2>", ""), 2),
+    ("body mark does not relax the opus list", BODY, 2, ["--book", "opus"]),
+]
 bad = 0
 for case in cases:
     name, html, want = case[:3]

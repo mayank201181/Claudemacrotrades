@@ -1024,3 +1024,16 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .cardextra { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line, #e5e7eb); }
 .cardextra h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
 .cardextra li, .cardfull li { margin: 2px 0; }
+
+/* Themes: source links on each theme card, full theme in place (19 Dec 2026) */
+.theme .tlinks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 4px; font-size: 13px; }
+.theme .tl-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.theme .tl-lab { font-weight: 600; color: var(--muted); margin-right: 2px; }
+.theme a.tl { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--hl-blue); color: var(--ink); text-decoration: none; border: 1px solid var(--line); }
+.theme a.tl:hover { border-color: var(--accent); }
+.theme a.tl.k-x { background: var(--panel-2); }
+.theme a.tl.k-yt { background: var(--hl-red); }
+.theme a.tl.k-pod { background: var(--accent-soft); }
+.theme a.tl.k-sub { background: var(--hl-yellow); }
+.theme details.tfull > summary { cursor: pointer; color: var(--accent); margin-top: 6px; }
+.linkbtn { font-size: 12px; font-weight: 500; margin-left: 10px; padding: 2px 10px; border-radius: 10px; }
