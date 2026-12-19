@@ -78,7 +78,7 @@ def test_us_history_matched_nodes_in_percent_and_swap_spread_in_bp(registry, mon
     spread = sources.fetch(ctx, registry[rates.SPREAD], str(START), str(END))["primary"]
     assert spread == [["2026-12-17", None, None, None, -7.75]]
     ctx.tapes["sdr"].below_depth = {"USDSOFR"}
-    with pytest.raises(feed_tapes.NoPrints):
+    with pytest.raises(ValueError, match="No qualifying USD SOFR spread leg"):
         sources.fetch(ctx, registry[rates.SPREAD], str(START), str(END))
 
 

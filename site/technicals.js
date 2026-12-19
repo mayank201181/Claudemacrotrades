@@ -917,7 +917,8 @@
         else if (assetId) { assetId = ''; draw(); }
       }
     });
-    const clock = () => [sgtToday(), nyClose(16), nyClose(17), nyClose(18)].join('/');
+    // DTCC eligibility rolls at UTC midnight, independently of cash and SGT.
+    const clock = () => [Math.floor(Date.now()/DAY), sgtToday(), nyClose(16), nyClose(17), nyClose(18)].join('/');
     let checked = clock();
     function resume() {
       if (!here()) document.removeEventListener('visibilitychange', resume);
@@ -929,7 +930,7 @@
     document.addEventListener('visibilitychange', resume);
     await start();
     if (index?.assets.some(a => a.rate_move)) {
-      // Roll an open rates overview at the next New York close as well.
+      // Roll an open rates overview on both clocks.
       const timer = window.setInterval(() => { if (here()) resume(); else window.clearInterval(timer); }, 60000);
     }
   }

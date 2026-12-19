@@ -409,6 +409,8 @@
       </ul></details>`;
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
+    // The user can leave and reopen the cached view before rates arrive.
+    if (cache?.d === d) cache.refreshRates = () => { if (deps.active()) showRates(el); };
     mountReportClock(el, d.dollar, deps.active);
     mountLaggards(el.querySelector('#dvLaggards'), lagCache, deps);
     window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
@@ -424,8 +426,7 @@
     if (cache && Date.now() - cache.at < 15 * 60 * 1000) return draw(el, cache.d, deps);
     el.innerHTML = '<div class="muted">Loading…</div>';
     const bust = '?t=' + Math.floor(Date.now() / 300000);
-    // Daily rates have their own cut. Render the
-    // existing dollar report while waiting for Technicals.
+    // Keep the dollar report independent of the Technicals response time.
     const ratesP = window.MacroDeskRealRates && fetch(RATES_URL + bust, {credentials:'omit', cache:'no-cache'})
       .then(r => r.ok ? r.json() : null).catch(() => null);
     const lagP = fetch(LAG_URL + bust, { credentials: 'omit', cache: 'no-cache' })
@@ -439,7 +440,7 @@
         const entry = cache;
         ratesP?.then(rates => {
           entry.rates = rates;
-          if (entry === cache && live()) showRates(el);
+          if (entry === cache) entry.refreshRates?.();
         });
         draw(el, d, deps);
       }))

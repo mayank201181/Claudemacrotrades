@@ -26,7 +26,7 @@ function fixture() {
 }
 
 function setup(t) {
-  const {window:w} = new JSDOM('<main></main>',{url:'https://desk.test/',runScripts:'outside-only'});
+  const {window:w} = new JSDOM('<main></main>',{url:'https://desk.test/',runScripts:'outside-only',pretendToBeVisual:true});
   t.after(() => w.close());
   Object.defineProperty(w,'innerWidth',{value:390});
   w.Date.now = () => Date.parse(utc);
@@ -51,6 +51,7 @@ test('Drivers keeps the base regime live while optional rates arrive and roll', 
   assert.equal(host.querySelector('.dv-tag').textContent,'Unchanged');
   const text = () => host.querySelector('.dv-box [data-dv-rates]').textContent;
   assert.match(text(),/split unavailable/);
+  w.MacroDeskDrivers.render(host,deps);  // Reopen the cached report before the rates request finishes.
   accept({ok:true,json:async()=>fixture()});
   await tick();
   assert.match(text(),/US 10Y nominal.*2026-12-18.*FRED/);
@@ -79,6 +80,10 @@ test('Technicals has three dated rows even when the spread lags cash', async t =
   assert.match(rows[0].textContent,/10Y TIPS real yield.*−4.*2026-12-11/);
   assert.match(rows[1].textContent,/10Y breakeven.*2026-12-18/);
   assert.match(rows[2].textContent,/−3.75bp.*2026-12-17.*latest eligible DTCC day.*0vs 2026-12-10/);
+  w.Date.now = () => Date.parse('2026-12-20T00:00:00Z');
+  w.document.dispatchEvent(new w.Event('visibilitychange'));
+  await tick();
+  assert.match(host.querySelector('.ti-us-rates').textContent,/older than latest eligible DTCC day/);
 });
 
 test('Differing dates, missing baselines, malformed source and partial UTC reports fail closed', t => {

@@ -38,7 +38,7 @@ def test_standalone_technical_checks_and_bundle_use_one_dated_line(monkeypatch):
     line = deskpack.technical_checks(NOW.date(), NOW)
     assert len(line) <= 280 and "2026-12-18 FRED" in line
     assert "1w -2 (-4 real, +2 BE) vs 2026-12-11" in line and "1m +0 (+0 real, +0 BE)" in line
-    assert "2026-12-17 -3.75bp, 1w +0bp" in line and "latest eligible DTCC day" in line and "STALE vs NY cash" in line
+    assert "2026-12-17 -3.75bp, 1w +0bp" in line and "latest eligible DTCC day" in line and "STALE by 1 NY calendar day" in line
     published = bundle.deskpack(NOW)
     assert published.count("- " + line) == 1
 
@@ -46,6 +46,7 @@ def test_standalone_technical_checks_and_bundle_use_one_dated_line(monkeypatch):
 def test_rate_line_gates_stamps_sources_and_baselines_independently():
     doc = snapshot()
     assert "older DTCC day" in deskpack.us_rate_line(doc, NOW + dt.timedelta(days=1))
+    assert deskpack.us_rate_line(dict(doc, build_id=None), NOW) == "US rate split unavailable"
     assert deskpack.us_rate_line(doc, NOW - dt.timedelta(hours=2)) == "US rate split unavailable"
     doc["assets"][0]["rate_move"]["base_5"] = "2026-12-10"
     line = deskpack.us_rate_line(doc, NOW)

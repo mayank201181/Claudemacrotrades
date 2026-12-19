@@ -553,9 +553,12 @@ def us_rate_line(doc, now):
     universe = [a for a in doc.get("assets", []) if a.get("id") in symbols]
     if not universe:
         return ""
-    built = dt.datetime.fromisoformat(doc["snapshot_utc"])
-    if (doc.get("schema") != 1 or not re.fullmatch("[0-9a-f]{20}", doc.get("build_id", ""))
-            or built.utcoffset() != dt.timedelta() or built > now or str(built.date()) != doc["as_of"]):
+    try:
+        built = dt.datetime.fromisoformat(doc["snapshot_utc"])
+        if (doc.get("schema") != 1 or not re.fullmatch("[0-9a-f]{20}", doc.get("build_id", ""))
+                or built.utcoffset() != dt.timedelta() or built > now or str(built.date()) != doc["as_of"]):
+            return "US rate split unavailable"
+    except (KeyError, TypeError, ValueError):
         return "US rate split unavailable"
     ny = ZoneInfo("America/New_York")
     day = dt.timedelta(days=1)
@@ -591,7 +594,11 @@ def us_rate_line(doc, now):
                         or (change is not None and (not scalar(change) or (not tape and round(change) != change)))):
                     return None
             stale = row["status"] == "stale" or row["sessions_behind"] > 0 or now >= expires
-            return dict(move, lag=" STALE vs NY cash" if stale else "")
+            # Standalone deskpack has no holiday package. Show the calendar
+            # age explicitly and use the publisher's US-session expiry.
+            age = (now.astimezone(ny).date() - end).days
+            label = f" STALE by {age} NY calendar day{'s' if age != 1 else ''}"
+            return dict(move, lag=label if stale else "")
         except (KeyError, TypeError, ValueError, OverflowError):
             return None
 
