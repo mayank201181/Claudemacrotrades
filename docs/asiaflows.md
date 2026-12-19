@@ -40,6 +40,11 @@ The public carry stores flow data and derived panels only. The legacy `fx` map s
 reuse the previous dated panel only when the underlying rows and closures through its endpoint are unchanged.
 Later flows remain unconverted until a successful FX refresh. NSDL already supplies USD amounts.
 
+The builder requires the previous state before refreshing. It retries a failed download after 2 and 4 seconds.
+If the carry remains unreadable or lacks the TWSE, Philippines or NSDL history, it exits before writing output.
+An explicit `--previous` file is read locally once. Korean investor buckets with a reported zero count as observations.
+Absent or null buckets still invalidate the affected total.
+
 **History:** Korea, Hong Kong and Vietnam from 2 Jan 2019, fetched whole every run; Taiwan and India from 2 Jan 2024, Taiwan filled over the first runs (70 days a run); MOF weekly since
 2005, including weeks straddling New Year. MOF amounts enter YTD by the Saturday ending each reporting week. Percentiles rank the latest observation and the rolling sums (5 days / 1 week, 20 days / 4 weeks, 60 days / 13 weeks) against every same-length window
 in that history.

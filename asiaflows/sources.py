@@ -96,8 +96,7 @@ def parse_naver_trend(doc):
         v = {a["investorGubun"]: (None if a.get("diffValue") in (None, "") else float(a["diffValue"]) / 1e8)
              for a in r.get("netAmounts") or []}
         d = r["bizdate"]
-        if not any(v.values()):
-            v = {}
+        # _sum tests each required code for None. A day of reported zeros is valid.
         day = f"{d[:4]}-{d[4:6]}-{d[6:]}"
         cash = naver_cash(r.get("netAmounts") or [])
         duplicate = day in out
