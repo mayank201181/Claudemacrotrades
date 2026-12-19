@@ -261,7 +261,7 @@ def scan(meta, tf, frame, tapes, stamp):
 
 def _h4_reversals(source):
     """Keep a TL1 transition only across adjacent, completed NY grid bars."""
-    from attention.squeeze import QUOTES
+    from attention.squeeze import QUOTES, h4_grid
 
     out = {}
     built = pd.Timestamp(source["generated_utc"])
@@ -272,13 +272,15 @@ def _h4_reversals(source):
             continue
         try:
             t = row["trend"]
-            if (row["id"] != asset or row["current"] is not True or row["calendar_year"].get("blocked")
+            if (row["id"] != asset or row["current"] is not True or row.get("reversal_window_ok") is not True
+                    or row["calendar_year"].get("blocked")
                     or not t or type(t["s"]) is not int or abs(t["s"]) != 1
                     or any(type(t[k]) is not int or abs(t[k]) > 2 for k in ("m", "prev_m"))):
                 continue
             end, previous, hour, trade = (pd.Timestamp(row[k]) for k in
                 ("last_bar_end_utc", "prior_bar_end_utc", "last_hour_end_utc", "last_trade_utc"))
-            if (not previous < end <= built or _h4_expiry(asset, previous) != end
+            if (not previous < end <= built or not h4_grid(previous) or not h4_grid(end)
+                    or _h4_expiry(asset, previous) != end
                     or not end - 4 * HOUR < hour <= end or not end - 4 * HOUR < trade <= built):
                 continue
             expires = _h4_expiry(asset, end, row)

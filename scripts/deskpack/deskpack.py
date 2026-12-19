@@ -274,7 +274,7 @@ def squeeze_line(now, built):
                         or not all(type(v) in (int, float) for v in (p, z))
                         or not 0 <= p <= 100 or not abs(z) <= 13
                         or not all(type(v) is int and v in (-1, 0, 1) for v in (side, net, f["tail"]))
-                        or not day < release.date() or release > built):
+                        or not day < release.date() or release > built or release.utcoffset() != dt.timedelta()):
                     return unavailable
                 tail = int(z >= 1.8 or p >= 90) - int(z <= -1.8 or p <= 10)
                 inverted = re.fullmatch(r"USD[A-Z]{3}|UST\d+Y", asset)
@@ -287,8 +287,11 @@ def squeeze_line(now, built):
                     end = dt.datetime.fromisoformat(c["bar_end_utc"])
                     frame = c["frame"]
                     source = {"D": "trend", "H4": "technicals-h4"}[frame]
+                    stale = dt.datetime.fromisoformat(c["stale_after"])
                     if (sources[source] is not True or not release < end <= built
-                            or end.utcoffset() != dt.timedelta() or dt.datetime.fromisoformat(c["stale_after"]) <= now):
+                            or end.utcoffset() != dt.timedelta() or stale.utcoffset() != dt.timedelta() or stale <= now
+                            or type(c["momentum"]) is not bool or not isinstance(c["cta"], list)
+                            or (frame == "H4" and c["cta"])):
                         retired = True
                         continue
                     if c["momentum"] is True:
@@ -298,7 +301,8 @@ def squeeze_line(now, built):
                         event = "CTA proxy flip " + c["cta"][0].upper().replace("_", "/")
                     else:
                         continue
-                    stamp = f"4H {end:%Y-%m-%d %H:%M} UTC" if frame == "H4" else f"daily {end.date()}"
+                    stamp = "4H " if frame == "H4" else "daily "
+                    stamp += f"{end:%Y-%m-%d %H:%M} UTC" if frame == "H4" or end.date() == release.date() else str(end.date())
                     return (f"{label} · first {kind} by desk rank · CFTC {contract} {day} {group} net {balance}, "
                             f"3y p{p:.1f} z{z:+.2f} · {asset} tail {'↑' if side > 0 else '↓'} vs "
                             f"{stamp} {event} {'↓' if side > 0 else '↑'}")

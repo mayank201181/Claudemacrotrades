@@ -15,7 +15,7 @@ CUT = BUILT + timedelta(minutes=16)
 def edition():
     pos, released = expected_report(BUILT)
     end = BUILT.astimezone(UTC) - timedelta(minutes=30)
-    event = dict(frame="H4", bar_end_utc=end.isoformat(), stale_after=(BUILT+timedelta(hours=1)).isoformat(),
+    event = dict(frame="H4", bar_end_utc=end.isoformat(), stale_after=(BUILT+timedelta(hours=1)).astimezone(UTC).isoformat(),
                  momentum=True, cta=[])
     f = dict(asset="USDJPY", contract="JPY", group="lev", net_side=1, obs_date=pos, release_utc=released,
              pctl=93.2, z=1.6, tail=1, quote_side=-1, confirmations=[event])

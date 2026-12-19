@@ -79,6 +79,8 @@
   const models = new Map(Object.entries({ma20:'MA20', ma50:'MA50', ma100:'MA100', ma200:'MA200',
     ma5_35:'MA5/35', donchian20:'Donchian 20', donchian55:'Donchian 55'}));
   const arrow = side => side === 1 ? '↑' : '↓';
+  const utcClock = t => typeof t === 'string' && day(t.slice(0,10)) && fin(Date.parse(t)) &&
+    /^T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|\+00:00)$/.test(t.slice(10));
 
   function crowdNote(box, sources) {
     const omitted = ['cftc','trend','technicals-h4'].filter(k => sources?.[k] !== true);
@@ -94,7 +96,7 @@
     for (const f of r.squeezes.slice(0, 2)) {
       if (!f || ![f.asset,f.contract].every(k => typeof k === 'string' && /^[A-Z][A-Z0-9_]{1,11}$/.test(k)) ||
           !['lev','mm'].includes(f.group) || ![-1,0,1].includes(f.net_side) || ![1,-1].includes(f.tail) ||
-          !day(f.obs_date) || !stamp(f.release_utc) || f.obs_date >= f.release_utc.slice(0,10) ||
+          !day(f.obs_date) || !utcClock(f.release_utc) || f.obs_date >= f.release_utc.slice(0,10) ||
           !fin(f.z) || Math.abs(f.z) > 13 || !fin(f.pctl) || f.pctl < 0 || f.pctl > 100 ||
           f.tail !== Number(f.z >= 1.8 || f.pctl >= 90) - Number(f.z <= -1.8 || f.pctl <= 10) ||
           f.quote_side !== f.tail * (/^(USD[A-Z]{3}|UST\d+Y)$/.test(f.asset) ? -1 : 1) ||
@@ -102,12 +104,14 @@
       const live = [], ended = [];
       for (const c of f.confirmations.slice(0, 2)) {
         if (!['D','H4'].includes(c?.frame) || d.squeeze_sources[c.frame === 'D' ? 'trend' : 'technicals-h4'] !== true ||
-            !stamp(c.bar_end_utc) || Date.parse(c.bar_end_utc) <= Date.parse(f.release_utc) ||
-            Date.parse(c.bar_end_utc) > built || typeof c.stale_after !== 'string' || !(Date.parse(c.stale_after) > built) ||
+            !utcClock(c.bar_end_utc) || Date.parse(c.bar_end_utc) <= Date.parse(f.release_utc) ||
+            Date.parse(c.bar_end_utc) > built || !utcClock(c.stale_after) || Date.parse(c.stale_after) <= built ||
             typeof c.momentum !== 'boolean' || !Array.isArray(c.cta) || c.cta.length > models.size ||
             c.cta.some(m => !models.has(m)) || (!c.momentum && !c.cta.length) || (c.frame === 'H4' && c.cta.length)) continue;
-        const label = c.frame === 'D' ? 'Daily ' + c.bar_end_utc.slice(0,10)
-          : '4H ' + c.bar_end_utc.slice(0,16).replace('T',' ') + ' UTC';
+        const day = c.bar_end_utc.slice(0,10);
+        const timed = c.frame === 'H4' || day === f.release_utc.slice(0,10);
+        const label = (c.frame === 'D' ? 'Daily ' : '4H ') +
+          (timed ? c.bar_end_utc.slice(0,16).replace('T',' ') + ' UTC' : day);
         if (expired(r) || ageH(d.built_at) >= MAX_HOURS || Date.now() >= Date.parse(c.stale_after)) {
           ended.push(label);
           continue;

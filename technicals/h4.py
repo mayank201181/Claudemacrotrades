@@ -146,13 +146,15 @@ def is_current(cls, now, last_trade, last_end, asset_id=None):
     return now - last_trade <= MAX_QUIET.get(cls, MAX_QUIET["fx"])
 
 
-def trend_states(bars, cls):
+def trend_states(bars, cls, *, history=None):
     from scripts.trendlabels import trendlabels as tl
     rows = [(t.to_pydatetime(), float(c), float(h), float(l)) for t, c, h, l in
             zip(bars.index, bars.close, bars.high, bars.low)]
     if len(rows) < 140:
         return None
     hist, _ = tl.compute({"cls": cls}, rows)
+    if history is not None:
+        history.extend(hist)
     r, prev = hist[-1], hist[-2]
     return dict(p=r["primary"], s=r["short"], s_bars=r["short_days"], m=r["mom"], prev_m=prev["mom"],
                 momentum=tl.mom_label(r["short"], r["mom"]), spread_atr=round(r["spread_atr"], 2),
@@ -173,6 +175,51 @@ def h4_readings(bars, *, keep=None):
     return {info["id"]: _latest_cell(info, tapes.get(info["id"])) for info in CATALOG}
 
 
+def _reversal_window(asset, symbol, hours, bars, depth=36):
+    """Guard only C4. A missing hour can move a prior turn across the COT release.
+
+    Two adjacent TL1 states require at least 36 bars for MA35. Check
+    scheduled hourly starts, allowing cash half-hours and exchange breaks.
+    """
+    from .data import WEEK_CALENDARS, exchange_calendar
+    from .h4_calendar import HOUR, _schedule
+
+    venue = "FX" if symbol.endswith("=X") else WEEK_CALENDARS.get(asset)
+    if not venue or len(bars) < depth or hours.index.has_duplicates or not hours.index.is_monotonic_increasing:
+        return False
+    first, last = bars.index[-depth] - 4 * HOUR, bars.index[-1]
+    closes = _schedule(venue, last.year, "VIX" if asset == "VIX" else None)
+    closes = closes[(closes > first) & (closes <= last + 24 * HOUR)]
+    if venue == "FX":
+        opens = closes - 24 * HOUR
+    else:
+        opens = exchange_calendar(venue, last.year).schedule.open.loc[closes.index]
+        if asset == "VIX":  # The C1 feed is on the hour, unlike the cash indices.
+            opens = opens.dt.floor("h")
+    required = {t for a, b in zip(opens, closes) for t in pd.date_range(a, b, freq="h", inclusive="left")
+                if first < t + HOUR <= last}
+    actual = hours.loc[hours.index + HOUR > first]
+    if (not np.isfinite(actual[["high", "low", "close"]]).all().all()
+            or not actual.close.between(actual.low, actual.high).all()):
+        return False
+    observed = set(actual.index)
+    if venue == "FX":
+        # Yahoo need not print until Sunday 19:00 NY (see weekend).
+        # Every regular hour, including that grid's close, is required.
+        return (len(required) == depth * 4 and observed <= required
+                and all(weekend(t) for t in required - observed))
+    if venue == "XNYS":
+        for bell in closes:
+            # On half days the cash tape can use the bell itself in
+            # place of the short final candle starting at 12:30 ET.
+            if bell.tz_convert("America/New_York").hour == 13 and bell in observed:
+                required.discard(bell - HOUR / 2)
+    if not required <= observed:
+        return False
+    # Do not infer an overnight or pre-market turn from an isolated print.
+    return all(any(end - 4 * HOUR < t + HOUR <= end for t in required) for end in bars.index[-2:])
+
+
 def one(asset, now, *, scanner=None):
     from .h4_calendar import compare
 
@@ -191,7 +238,8 @@ def one(asset, now, *, scanner=None):
     cls = {"FX G10": "fx", "FX Asia/EM": "fx", "Metals": "commodities", "Commodities": "commodities",
            "Indices": "equities"}.get(asset.get("group"), "fx")
     try:
-        trend = trend_states(bars, cls)
+        history = []
+        trend = trend_states(bars, cls, history=history)
     except Exception:  # noqa: BLE001
         trend = None
     # Keep this diagnostic separate from the fixed 1,512-bar vote and its rank.
@@ -206,6 +254,16 @@ def one(asset, now, *, scanner=None):
                 confluence={k: v for k, v in conf.items() if not k.endswith("_studies")},
                 bull_studies=conf["bull_studies"], bear_studies=conf["bear_studies"],
                 fresh_studies=conf["fresh_studies"], trend=trend)
+    if trend:
+        try:
+            from attention.squeeze import QUOTES
+            from scripts.trendlabels.ta_metrics import ALIASES
+            if ALIASES.get(asset["id"], asset["id"]) in QUOTES:
+                from scripts.trendlabels.squeeze import tl1_window
+                depth = tl1_window(history, cls) if trend["turned"] else 36
+                row["reversal_window_ok"] = _reversal_window(asset["id"], sym, hours, bars, depth)
+        except Exception:  # Keep the existing H4 vote and clock if C4 cannot verify this venue.
+            row["reversal_window_ok"] = False
     if scanner:
         scanner.observe(row, "H4", bars, keep, now.isoformat())
     return row

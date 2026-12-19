@@ -70,6 +70,8 @@ test('a flat net or conflicting balance is identified only as a relative tail',a
 test('wrong sign, future bar and malformed inputs leave the desk intact',async t=>{
   for (const item of [flag({quote_side:1}), flag({pctl:89.9,z:1.799999}), flag({asset:'<script>'}),
       flag({confirmations:[entry('D',100,{bar_end_utc:stamp(40)})]}), flag({confirmations:[null]}),
+      flag({confirmations:[entry('D',100,{stale_after:stamp(100).slice(0,-1)})]}),
+      flag({release_utc:stamp(-90).replace('Z','+01:00')}),
       flag({confirmations:[entry('H4',100,{cta:['<img>']})]})]) {
     const {box} = await setup(t,[item]);
     assert.equal(box.querySelector('.att-squeeze,img,script'),null);

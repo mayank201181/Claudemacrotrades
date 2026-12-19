@@ -74,7 +74,19 @@ def test_bad_chart_or_release_gets_no_position(fault):
     assert squeeze.positioning(table, hist) == {}
 
 
-def daily_inputs(asset="EURUSD", *, down=True, continued=False, gap=0):
+def test_cot_display_rounding_cannot_create_an_extreme():
+    table, hist = cot_inputs()
+    # Midrank below 90 and z just below 1.8, with display z rounded to 1.80.
+    values = hist["JPY"]["lev"]
+    values[-156:] = [0] * 138 + [1000] * 17 + [681]
+    group = table["rows"][0]["g"]["lev"]
+    group.update(net=values[-1], **stats(values))
+    assert group["z3y"] == 1.8
+    pos = squeeze.positioning(table, hist)["JPY"]
+    assert pos["z"] < 1.8 and not squeeze.tail(pos["z"], pos["pctl"])
+
+
+def daily_inputs(asset="EURUSD", *, down=True, continued=False, gap=0, path=None):
     spec = next(x for x in tl.ASSETS if x["id"] == asset)
     days = [DAY]
     for _ in range(259):
@@ -84,6 +96,8 @@ def daily_inputs(asset="EURUSD", *, down=True, continued=False, gap=0):
         raw[-1] -= .026
     if continued:
         raw[-2] -= .024
+    if path is not None:
+        raw = path
     bars = [(d, float(x), None, None) for i, (d, x) in enumerate(zip(days[::-1], raw))
             if not gap or i != len(days)-gap-1]
     label = tl.make_row(spec, bars, "test", None, CUT)
@@ -133,13 +147,74 @@ def test_stale_or_nonconsecutive_daily_closes_cannot_turn():
         assert not trend.reversals(p, dict(s, rows=[dict(s["rows"][0], **overrides)]))
 
 
+def test_no_sticky_short_or_channel_crosses_an_older_missing_session():
+    levels = 1 + np.arange(260) * .001
+    levels[-205:] = levels[-205] + np.tile([.01, 0, .004, .004, .003], 41)
+    levels[-63] -= .03
+    levels[-1] -= .014
+    panel, summary, _ = daily_inputs(path=levels, gap=62)
+    assert summary["rows"][0]["mom_state"] == -2
+    r = trend.reversals(panel, summary)["EURUSD"]
+    assert not r["momentum"] and not r["cta"]
+    # A later, fully observed prior 20-bar break reinstates only this model.
+    levels[-25] += .04
+    panel, summary, _ = daily_inputs(path=levels, gap=62)
+    assert cta(trend.reversals(panel, summary)["EURUSD"]) == {"donchian20": -1}
+
+
+def test_missing_prior_terminal_hour_cannot_move_a_turn_past_release(monkeypatch):
+    end = pd.Timestamp(END)
+    now = end + pd.Timedelta(minutes=30)
+    hours = pd.date_range(end=end - technical.HOUR, periods=1000, freq="h")
+    # Include the same Sunday quiet period the public hourly source uses.
+    hours = hours[[not h4.weekend(t) for t in hours]]
+    values = 1 + np.arange(len(hours)) * .001
+
+    def check(values, drop=None):
+        df = pd.DataFrame({k: values for k in ("open", "close", "high", "low")}, index=hours)
+        if drop is not None:
+            df.drop(index=hours[drop], inplace=True)
+        monkeypatch.setattr(h4, "hourly", lambda sym: (df, end - pd.Timedelta(seconds=5), sym))
+        row = h4.one(dict(id="EURUSD", group="FX G10"), now)
+        source = dict(frame="H4", assets={"EURUSD": row}, generated_utc=now.isoformat())
+        return row["trend"]["turned"], technical._h4_reversals(source).get("EURUSD")
+
+    old = values.copy()
+    old[-5:] -= .042
+    old[-4:] -= .01
+    assert not check(old)[0]
+    # The existing H4 tape would date it one bar later. C4 suppresses it.
+    assert check(old, -5) == (True, None)
+    values[-4:] -= .042
+    assert check(values)[1]["momentum"] == -1
+    assert check(values, -44)[1] is None
+
+
+def test_exchange_window_allows_scheduled_cash_half_days_only():
+    from technicals.data import exchange_calendar
+    end = pd.Timestamp(END)
+    sessions = exchange_calendar("XNYS", end.year).schedule
+    sessions = sessions[sessions.close <= end].tail(20)
+    times = []
+    for a, b in zip(sessions.open, sessions.close):
+        half = b.tz_convert(tl.NY).hour == 13
+        times.extend(b if half and t + technical.HOUR > b else t
+                     for t in pd.date_range(a, b, freq="h", inclusive="left"))
+    assert any(t.tz_convert(tl.NY).hour == 13 and not t.minute for t in times)
+    levels = 1 + np.arange(len(times)) * .001
+    hours = pd.DataFrame({k: levels for k in ("open", "close", "high", "low")}, index=times)
+    bars = h4.four_hour(hours, end)
+    assert h4._reversal_window("SPX", "index", hours, bars)
+    assert not h4._reversal_window("SPX", "index", hours.drop(index=times[-5]), bars)
+
+
 def h4_source():
     end = pd.Timestamp(END)
     price = 1 + np.arange(160) * .001
     price[-1] -= .026
     frame = pd.DataFrame(dict(close=price, high=price, low=price),
                          index=pd.date_range(end=end, periods=len(price), freq="4h"))
-    row = dict(id="EURUSD", trend=h4.trend_states(frame, "fx"), current=True, calendar_year={},
+    row = dict(id="EURUSD", trend=h4.trend_states(frame, "fx"), current=True, calendar_year={}, reversal_window_ok=True,
                last_bar_end_utc=END.isoformat(), prior_bar_end_utc=(END-timedelta(hours=4)).isoformat(),
                last_trade_utc=(END-timedelta(minutes=1)).isoformat(), last_hour_end_utc=END.isoformat())
     return dict(frame="H4", generated_utc=(END+timedelta(minutes=40)).isoformat(), assets={"EURUSD": row})
@@ -158,7 +233,8 @@ def test_h4_producer_requires_fresh_real_turn_and_preserves_audit(tmp_path):
     assert not technical._h4_reversals(source)
     row["trend"]["turned"] = False
     assert technical._h4_reversals(source)["EURUSD"]["momentum"] == 0
-    for broken in [dict(current=False), dict(calendar_year={"blocked": True}),
+    for broken in [dict(current=False), dict(reversal_window_ok=False), dict(calendar_year={"blocked": True}),
+                   dict(prior_bar_end_utc=(END-timedelta(hours=3, minutes=59)).isoformat()),
                    dict(prior_bar_end_utc=(END-timedelta(hours=8)).isoformat()),
                    dict(last_hour_end_utc=(END-timedelta(hours=4)).isoformat()),
                    dict(last_trade_utc=(END+timedelta(hours=1)).isoformat())]:
@@ -273,6 +349,15 @@ def test_missing_sources_bad_cuts_or_mismatched_contracts_fail_independently():
     assert list(squeeze._markets(desk_row("USDJPY__BRENT_FUT", tab="hybrid"))) == [("USDJPY", "JPY"), ("BRENT", "BRENT")]
     assert list(squeeze._markets(desk_row("ULTRA10", tab="cftc"))) == [("UST10Y", "ULTRA10")]
     assert list(squeeze._markets(desk_row("BOND", tab="cftc"))) == [("UST30Y", "BOND")]
+
+
+def test_misaligned_4h_bar_cannot_confirm_a_fresh_tail():
+    for field in ("previous", "bar_end_utc"):
+        docs = sources(side=0)
+        intraday = docs["technicals-h4"]["reversals"]["USDJPY"]
+        intraday["momentum"] = 1
+        intraday[field] = (datetime.fromisoformat(intraday[field]) + timedelta(minutes=1)).isoformat()
+        assert not flags(docs)
 
 
 def test_release_barrier_including_holiday_collision_and_next_release_retirement():

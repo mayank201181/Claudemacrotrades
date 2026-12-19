@@ -8,7 +8,7 @@ from datetime import UTC, date, datetime, timedelta
 import math
 from statistics import mean, stdev
 
-from cftc_live.schedule import WIN, expected_report, release_utc, week
+from cftc_live.schedule import NY, WIN, expected_report, release_utc, week
 
 from .score import percentile
 
@@ -149,14 +149,20 @@ def tail(z, p):
     return int(upper) - int(lower)
 
 
+def h4_grid(t):
+    local = t.astimezone(NY)
+    return local.hour % 4 == 1 and not (local.minute or local.second or local.microsecond)
+
+
 def _confirmation(asset, event, frame, side, built, released, now, expiry):
     end, stale = _time(event["bar_end_utc"]), _time(event["stale_after"])
     if event["obs_date"] != str(end.date()) or not released < end <= built <= now < stale:
         return None
     models = []
     if frame == "H4":
-        observed = _time(event["observed_utc"])
-        if (not _time(event["previous"]) < end or not end - timedelta(hours=4) < observed <= end
+        observed, prior = _time(event["observed_utc"]), _time(event["previous"])
+        if (not h4_grid(end) or not h4_grid(prior) or not prior < end
+                or not end - timedelta(hours=4) < observed <= end
                 or observed <= released):
             return None
         weekend = now.weekday() == 5 or now.weekday() == 6 and now.hour < 23
