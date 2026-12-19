@@ -12,6 +12,13 @@
   const LAG_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/drivers-data/laggards.json';
   const GROUPS = [['all', 'All'], ['usd', 'Dollar'], ['g10', 'G10'], ['asia', 'Asia'], ['other', 'Gold & equities']];
   let gen = 0, cache = null, openKey = null, lagCache = null, stopLagClock, stopReportClock;
+  const RATES_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-data/indicators.json';
+  function showRates(el) {
+    const box = el.querySelector('[data-dv-rates]');
+    if (!box || !window.MacroDeskRealRates) return;
+    const html = window.MacroDeskRealRates.drivers(cache?.rates);
+    if (box.innerHTML !== html) box.innerHTML = html;
+  }
   const LAG_TTL = 30 * 3600000, DAY = 86400000;
 
   const ok = (x) => typeof x === 'number' && Number.isFinite(x);
@@ -31,6 +38,7 @@
       .dv-pos { color: var(--pos); } .dv-neg { color: var(--neg); }
       .dv-hi { color: var(--warn); font-weight: 600; } .dv-lo { color: var(--muted); font-style: italic; }
       .dv-box { border-left: 3px solid var(--accent); }
+      [data-dv-rates] time { white-space:nowrap; }
       .dv-tag { font-weight: 600; font-size: 15px; margin: 2px 0 8px; }
       .dv-lines { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
       .dv-lines li { margin: 3px 0; }
@@ -80,6 +88,7 @@
     const D = d.dollar || {}, R = D.regime || {}, L = [];
     const dxy = (d.targets || []).find((x) => x.key === 'DXY');
     if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span> ${ageBadge(dxy.last_date, dxy.key)}`);
+    if (window.MacroDeskRealRates) L.push('<span data-dv-rates></span>');
     for (const r of D.rates || []) {
       L.push(`<b>2y USD−${esc(r.ccy)}</b> ${f(r.diff_bp, 0)}bp <span class="muted small">(US ${f(r.us_2y)}%, ${esc(r.ccy)} ${f(r.other_2y)}% ${esc(r.source || '')})</span> ${through(r.as_of, esc, 'DIFF_' + r.ccy)}
         <span class="small">Separate releases · US through ${esc(r.us_last)} ${ageBadge(r.us_last, 'US2Y')} · ${esc(r.ccy)} through ${esc(r.other_last)} ${ageBadge(r.other_last, r.ccy === 'EUR' ? 'XECB' : 'JPY')}</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp ${through(r.fit_to, esc, 'DIFF_' + r.ccy, 'FX')} · ${ord(r.pct_1y)} of 1y <span title="Spread percentile in its trailing year">${spark(r.spread_pct_spark, 70, 18)}</span>`
@@ -337,7 +346,7 @@
     const box = el.querySelector('.dv-box');
     const cf = dollar?.cftc || {}, tag = dollar?.regime?.tag || '—';
     const bits = tag.split('; '), isCot = bit => bit.startsWith('CFTC ');
-    if (!box?.isConnected || (!el.querySelector('[data-dv-age]') && !cf.lev && !cf.am && !bits.some(isCot))) return;
+    if (!box?.isConnected || (!el.querySelector('[data-dv-age], [data-dv-rates]') && !cf.lev && !cf.am && !bits.some(isCot))) return;
     let timer;
     function stop() {
       window.clearTimeout(timer);
@@ -348,6 +357,7 @@
     function check() {
       if (!box.isConnected || !active()) return stop();
       const now = Date.now();
+      showRates(el);
       for (const node of el.querySelectorAll('[data-dv-age]')) {
         const keys = node.dataset.dvAge.split(' ').map(decodeURIComponent);
         const badge = window.MacroDeskLagLabel?.(...keys) || '';
@@ -412,6 +422,8 @@
       </ul></details>`;
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
+    // The user can leave and reopen the cached view before rates arrive.
+    if (cache?.d === d) cache.refreshRates = () => { if (deps.active()) showRates(el); };
     mountReportClock(el, d.dollar, deps.active);
     mountLaggards(el.querySelector('#dvLaggards'), lagCache, deps);
     window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
@@ -427,6 +439,9 @@
     if (cache && Date.now() - cache.at < 15 * 60 * 1000) return draw(el, cache.d, deps);
     el.innerHTML = '<div class="muted">Loading…</div>';
     const bust = '?t=' + Math.floor(Date.now() / 300000);
+    // Keep the dollar report independent of the Technicals response time.
+    const ratesP = window.MacroDeskRealRates && fetch(RATES_URL + bust, {credentials:'omit', cache:'no-cache'})
+      .then(r => r.ok ? r.json() : null).catch(() => null);
     const lagP = fetch(LAG_URL + bust, { credentials: 'omit', cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null)).catch(() => null);
     fetch(URL + '?t=' + Math.floor(Date.now() / 300000), { credentials: 'omit', cache: 'no-cache' })
@@ -435,6 +450,11 @@
         if (!live()) return;
         lagCache = l;
         cache = { d, at: Date.now() };
+        const entry = cache;
+        ratesP?.then(rates => {
+          entry.rates = rates;
+          if (entry === cache) entry.refreshRates?.();
+        });
         draw(el, d, deps);
       }))
       .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the live drivers: ${esc(e.message || e)}</div>`; });

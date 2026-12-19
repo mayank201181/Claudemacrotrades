@@ -356,6 +356,7 @@ US5Y,second_source,fred,DGS5,https://fred.stlouisfed.org/series/DGS5,FRED series
 US5Y,prefix,FRED,FRED,https://fred.stlouisfed.org/series/DGS5,FRED series DGS5.
 US5Y30Y,source,slope,US5Y30Y,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,Subtract 5 yr from 30 yr and multiply by 100 for bp. Open View Daily Treasury Archives for longer history.
 USD5YSOFR,source,sdr,USDSOFR,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on USD SOFR. Desk median.
+USD5YSPREAD,source,sdr,USDSOFR-UST5Y,https://pddata.dtcc.com/ppd/cftcdashboard,DTCC spot-start USD SOFR 5Y full NY day notional-weighted median minus same-date US Treasury 5Y par near 15:30 NY. First complete at 00:00 UTC on D+2. See CRV_US_GOV_5Y. Indicative.
 GVZ,source,cboe,GVZ,https://www.cboe.com/us/indices/dashboard/gvz/,Cboe GVZ index dashboard.
 OVX,second_source,cboe,OVX,https://www.cboe.com/us/indices/dashboard/ovx/,Cboe OVX index dashboard.
 OVX,prefix,Cboe,Cboe,https://www.cboe.com/us/indices/dashboard/ovx/,Cboe OVX index dashboard.

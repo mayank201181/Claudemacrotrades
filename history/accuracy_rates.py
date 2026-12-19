@@ -34,7 +34,7 @@ REASONS = {"rate_identity": "leg_mismatch", "benchmark_curve": "benchmark_basis"
 
 def _node(key, row):
     """Identify only priced annual tenors, keeping bond and swap families separate."""
-    match = re.fullmatch(r"CRV_([A-Z]{2})_(GOV|SWAP|SWAP6M|OIS|IRS)_(\d+)Y", key)
+    match = re.fullmatch(r"CRV_([A-Z]{2})_(GOV|REAL|BE|SWAP|SWAP6M|OIS|IRS)_(\d+)Y", key)
     if match:
         return match[1], match[2], int(match[3])
     match = re.fullmatch(r"([A-Z]{2})(\d+)Y", key)
@@ -187,6 +187,8 @@ def run(book):
             a, b = SPREADS[key]
             legs = [(f"CRV_{leg[:2]}_GOV_{leg[2:]}", w) for leg, w in ((a, 1), (b, -1))]
             _identity(book, key, legs, bp, inputs=True)
+        elif key == "USD5YSPREAD":
+            _identity(book, key, [("USD5YSOFR", 1), ("CRV_US_GOV_5Y", -1)], bp, inputs=True)
         elif key == "T10YIE":
             nominal = "CRV_US_GOV_10Y"
             if (all(meta.get(k, {}).get("source") == "FRED" and meta[k].get("symbol") == k
@@ -210,7 +212,10 @@ def run(book):
             government = groups[market, "GOV"].get(tenor)
             if family == "BENCH":
                 _benchmark(book, key, government, market, meta, bp)
-            elif family != "GOV":
+            elif family == "BE":
+                real = groups[market, "REAL"].get(tenor)
+                _identity(book, key, [(government, 1), (real, -1)], bp, inputs=True)
+            elif family in {"SWAP", "SWAP6M", "OIS", "IRS"}:
                 # UK OIS and nominal spot curves share the BoE convention.
                 # A par swap requires a cash benchmark or a par curve.
                 if not government or market in ZERO and family != "OIS":

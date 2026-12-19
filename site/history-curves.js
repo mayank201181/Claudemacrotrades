@@ -13,9 +13,15 @@
     SGD:'SG', INR:'IN', MYR:'MY', CNY:'CN', SEK:'SE', NOK:'NO', ZAR:'ZA', HKD:'HK',
   };
   const months = t => parseFloat(t) * ({D:12/365, W:12/52, M:1, Y:12}[t.at(-1)]);
+  const inflation = new Map([['DFII10','US_REAL'], ['T10YIE','US_BE'],
+    ['UKREAL10Y','UK_REAL'], ['UKBE10Y','UK_BE']]);
   function identity(m) {
     if (m.asset_class !== 'Rates' || !['bp','%'].includes(m.unit)) return null;
-    const curve = /^CRV_([A-Z]{2,3})_(GOV|SWAP(?:\d+M)?|IRS|OIS)_(\d+(?:\.\d+)?[DWMY])$/.exec(m.id);
+    if (inflation.has(m.id)) {
+      const [market,family] = inflation.get(m.id).split('_');
+      return {market,family,tenor:'10Y'};
+    }
+    const curve = /^CRV_([A-Z]{2,3})_(GOV|REAL|BE|SWAP(?:\d+M)?|IRS|OIS)_(\d+(?:\.\d+)?[DWMY])$/.exec(m.id);
     if (curve) return {market:regions[curve[1]] || curve[1], family:curve[2], tenor:curve[3]};
     const gov = /^([A-Z]{2})(\d+[MY])$/.exec(m.id);
     if (gov && m.sub_class === 'Government') return {market:gov[1], family:'BENCH', tenor:gov[2]};
@@ -33,6 +39,10 @@
     const unique = new Map();
     for (const x of same) {
       if (x.family !== target.family) continue;
+      // The four older bp series are entry points to their publisher's
+      // curve. Prefer a complete, consistently sourced CRV family.
+      if (inflation.has(x.meta.id) && same.some(y => y.family === x.family && y.tenor === x.tenor &&
+          y.meta.id.startsWith('CRV_') && y.meta.rows)) continue;
       const rank = (x.meta.id === meta.id ? 4 : 0) + (x.meta.rows ? 2 : 0) + Number(x.meta.id.startsWith('CRV_'));
       if (!unique.has(x.tenor) || unique.get(x.tenor).rank < rank) unique.set(x.tenor, {...x, rank});
     }
@@ -66,13 +76,14 @@
       return {label, target, day, values:legs.map(leg => bp(leg,day))};
     });
   }
-  function derived(legs, name) {
+  function derived(legs, name, asOf) {
     const {weights,formula} = structures[name];
     const required = Object.keys(weights).map(t => legs.find(x => x.tenor === t));
     if (required.some(x => !x?.data)) return null;
     const [base] = required;
     const d = [], c = [];
     for (const day of base.data.d) {
+      if (asOf && day > asOf) break;
       const values = required.map(x => bp(x,day));
       if (values.some(v => v === null)) continue;
       const value = values.reduce((sum,v,j) => sum + v * weights[required[j].tenor], 0);
@@ -191,6 +202,7 @@
     if (active) return;
     const group = members(meta,universe);
     if (!group.length) throw Error('No compatible tenors.');
+    if (inflation.has(meta.id)) meta = group.find(x => x.tenor === '10Y')?.meta || meta;
     const sheet = document.createElement('dialog');
     sheet.className = 'tc-sheet history-curves';
     sheet.setAttribute('aria-labelledby','curve-title');
@@ -231,6 +243,7 @@
           <input type="date" data-asof aria-label="Curve date">
           <button data-reset>Reset</button><button data-curve-xlsx>Excel</button><button data-curve-csv>CSV</button>
         </div>
+        <p data-convention hidden></p>
         <p data-issue role="alert"></p>
         <div class="curve-legend"></div>
         <div class="tc-plot" data-curve-plot></div>
@@ -261,7 +274,14 @@
     }
     active = close;
     const {market,family} = identity(meta);
-    const labels = {GOV:'government',BENCH:'benchmark',SWAP:'DTCC swap',SWAP6M:'DTCC 6M swap'};
+    const labels = {GOV:'government',BENCH:'benchmark',SWAP:'DTCC swap',SWAP6M:'DTCC 6M swap',
+      REAL:'real yield',BE:'breakeven'};
+    if (family === 'REAL' || family === 'BE') {
+      const info = $('[data-convention]');
+      info.hidden = false;
+      info.textContent = market === 'UK' ? 'BoE GLC · RPI-linked gilts · continuously compounded spot'
+        : 'US constant maturities · ' + (family === 'BE' ? 'same-date nominal par less TIPS real par' : 'TIPS real par');
+    }
     $('#curve-title').textContent = market + ' ' + (labels[family] || family) + ' curve';
     $('.tc-heading p').textContent = meta.id + ' · as of ' + meta.last;
     document.body.append(sheet);
@@ -304,7 +324,7 @@
     for (const item of universe) {
       const id = identity(item);
       if (!item.rows || id?.market !== market || id.family === family) continue;
-      if (!choices.has(id.family) || id.tenor === target) choices.set(id.family,item);
+      if (!choices.has(id.family) || (id.tenor === target && !inflation.has(item.id))) choices.set(id.family,item);
     }
     if (choices.size > 1) {
       $('#curve-title').textContent = market + ' curve';
@@ -349,6 +369,7 @@
         const stored = clock?.note || leg.meta.last || 'unavailable';
         $('[data-observed="' + i + '"]').textContent = !leg.data && leg.meta.rows ? 'Load failed · ' + stored : stored;
       });
+      if (picker.value && picker.value < picker.min) warnings.unshift('No observed nodes on or before ' + picker.value);
       issue.textContent = warnings.join(' · ');
     }
     $('details div').innerHTML = legs.map(({meta:m},i) => {
@@ -365,7 +386,8 @@
       sheet.querySelectorAll('tbody tr').forEach((row,j) => row.setAttribute('aria-current',i === j));
     }
     function draw(day) {
-      picker.value = day < picker.min ? picker.min : day > picker.max ? picker.max : day;
+      // Switching to a later-starting family must never advance the as-of date.
+      picker.value = day > picker.max ? picker.max : day;
       columns = snapshots(legs,days,picker.value);
       const fallback = columns.filter(c => c.day && c.target !== c.day);
       updateClocks();
@@ -383,6 +405,15 @@
         if (api) chart = plot(api,$('[data-curve-plot]'),legs,columns,colors,readout);
       } catch { /* the table and exports still work without chart support */ }
       if (!chart) $('[data-curve-plot]').textContent = 'Chart unavailable. See the dated comparison below.';
+      for (const button of sheet.querySelectorAll('[data-shape]')) {
+        const item = derived(legs,button.dataset.shape,picker.value);
+        button.disabled = !item;
+        button.onclick = () => {
+          if (!item) return;
+          close();
+          showDerived(item);
+        };
+      }
       $('section').setAttribute('data-curve-ready','');
     }
     picker.onchange = () => draw(picker.value || meta.last);
@@ -391,17 +422,10 @@
       chart?.timeScale().fitContent();
     };
     for (const [key, definition] of Object.entries(structures)) {
-      const item = derived(legs,key);
       const button = document.createElement('button');
       button.dataset.shape = key;
       button.textContent = key + (key === '2s5s10s' ? ' fly' : '');
       button.title = definition.formula;
-      button.disabled = !item;
-      button.onclick = () => {
-        if (!item) return;
-        close();
-        showDerived(item);
-      };
       $('.curve-links').append(button);
     }
     $('[data-formulas]').textContent = Object.values(structures).map(x => x.formula).join(' · ') +
@@ -432,7 +456,7 @@
       link.remove();
       setTimeout(() => URL.revokeObjectURL(link.href),30000);
     };
-    draw(asOf || meta.last);
+    draw(asOf || meta.last || picker.max);
   }
   window.MacroDeskCurves = {open,close:() => active?.(),members,snapshots,derived,workbookItems};
 })();

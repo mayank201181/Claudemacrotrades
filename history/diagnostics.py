@@ -39,6 +39,7 @@ PUBLISHERS = {
     "ChinaBond": "chinabond",
     "DTCC CFTC FX forward prints": "dtcc_forwards",
     "DTCC FX ATM estimate": "dtcc_vol",
+    "DTCC + US Treasury": "dtcc_swaps",
     "DTCC SDR 5Y median": "dtcc_swaps",
     "DTCC public CFTC Part 43": "dtcc_swaps",
     "Dukascopy bid, NY 17:00": "dukascopy",

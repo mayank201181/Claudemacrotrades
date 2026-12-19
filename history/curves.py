@@ -14,7 +14,7 @@ from zipfile import ZipFile
 import openpyxl
 import xlrd
 
-from hybrid import market_sources as market, official_yields, transport
+from hybrid import market_sources as market, official_yields, transport, us_inflation
 from technicals.swap_feed import BIRS_URL
 from . import catalog
 from .country_feed import mapping
@@ -36,10 +36,11 @@ def _number(v):
 
 def _boe_archive(raw, kind):
     panel = defaultdict(dict)
-    prefix = "OIS daily" if kind == "OIS" else "GLC Nominal daily"
+    prefix = {"OIS": "OIS daily", "GOV": "GLC Nominal daily",
+              "REAL": "GLC Real", "BE": "GLC Inflation"}[kind]
     with ZipFile(BytesIO(raw)) as archive:
         for name in sorted(archive.namelist()):
-            if not name.startswith(prefix) or not name.endswith(".xlsx"):
+            if not name.rsplit("/", 1)[-1].startswith(prefix) or not name.endswith(".xlsx"):
                 continue
             book = openpyxl.load_workbook(BytesIO(archive.read(name)), read_only=True, data_only=True)
             try:
@@ -48,31 +49,49 @@ def _boe_archive(raw, kind):
                 header = next(r for r in rows if str(r[0]).strip() == "years:")
                 cols = [(j, round(t * 2) / 2) for j, t in enumerate(header) if type(t) in (float, int)
                         and 0 < t <= 40 and abs(t * 2 - round(t * 2)) < 1e-8]
-                if not cols:
-                    raise ValueError("No labelled BoE spot nodes")
+                if not cols or len({t for _, t in cols}) != len(cols):
+                    raise ValueError("Ambiguous or missing BoE spot maturities")
                 for row in rows:
                     if not isinstance(row[0], datetime):
                         continue
                     day = row[0].date().isoformat()
                     for j, t in cols:
-                        if j < len(row) and _number(row[j]):
+                        if j < len(row) and type(row[j]) is not bool and _number(row[j]):
                             panel[t][day] = float(row[j])
             finally:
                 book.close()
     return panel
 
 
-def boe(ctx, kind="OIS"):
+def _boe_files(ctx, kind):
     """Continuously compounded zero yields, keyed by maturity in years and ISO date."""
     def load():
-        slug = {"GOV": "glcnominal", "OIS": "ois"}[kind]
+        slug = {"GOV": "glcnominal", "OIS": "ois", "REAL": "glcreal", "BE": "glcinflation"}[kind]
         url = official_yields.BOE_BOOK.rsplit("/", 1)[0] + "/" + slug + "ddata.zip"
-        panel = _boe_archive(_get(ctx, url), kind)
-        current = _boe_archive(_get(ctx, official_yields.BOE_BOOK), kind)
-        for tenor, points in current.items():
-            panel[tenor].update(points)
-        return panel
+        panel, warnings = defaultdict(dict), []
+        for label, path in (("archive", url), ("latest", official_yields.BOE_BOOK)):
+            try:
+                part = _boe_archive(_get(ctx, path), kind)
+                if not part and kind in ("REAL", "BE"):
+                    raise ValueError("Missing BoE spot curve workbook")
+            except Exception:
+                if kind not in ("REAL", "BE"):
+                    raise
+                warnings.append("boe_" + label + "_unavailable")
+                continue
+            for tenor, points in part.items():
+                panel[tenor].update(points)
+        return panel, warnings
     return ctx.once(("boe-spot", kind), load)
+
+
+def boe(ctx, kind="OIS"):
+    return _boe_files(ctx, kind)[0]
+
+
+def treasury_panel(ctx, real, start, end):
+    return ctx.once(("treasury-panel", real, start, end), lambda: us_inflation.treasury(
+        lambda url: _get(ctx, url), real, date.fromisoformat(start), date.fromisoformat(end)))
 
 
 MARKETS = {row["code"]: row["country"] for row in catalog.read_csv(catalog.HERE / "benchmarks.csv")}
@@ -102,11 +121,16 @@ def _adb(cc):
 def _publisher(cc, t, kind):
     """Label the quote convention, including when no precise time is in the dataset."""
     if cc == "UK":
-        label = "SONIA OIS" if kind == "OIS" else "nominal gilt"
+        label = {"OIS": "SONIA OIS", "GOV": "nominal gilt",
+                 "REAL": "GLC Real gilt", "BE": "GLC Inflation (RPI-linked)"}[kind]
         return "Bank of England", f"{label} spot {t}Y", UK, "London close, continuously compounded spot. Open daily archive, spot curve sheet."
     if kind == "IRS":
         return "MNB", f"BIRS {t}Y", BIRS_URL, "11:00 Budapest BIRS vs 6M BUBOR. Use the annual sheets."
     if cc == "US":
+        if kind in ("REAL", "BE"):
+            label = "TIPS par" if kind == "REAL" else "nominal par − TIPS par"
+            return ("US Treasury", f"{t} yr {label}", market.TREASURY,
+                    "Daily constant maturities near 15:30 New York. Same-date par curves in percent.")
         return "US Treasury", f"{t} yr", TREASURY, "Daily par yield, indicative bid near 15:30 New York."
     if cc == "JP":
         return "Japan MoF", f"{t}Y", market.MOF+"historical/jgbcme_all.csv", "Daily JGB constant maturity at 15:00 Tokyo."
@@ -142,15 +166,20 @@ def _record(cc, t, kind, primary, alternate=None, prefix=False):
     code = f"CRV_{cc}_{kind}_{t}Y"
     source, symbol, url, note = primary
     second, check, second_url, second_note = alternate or ("", "", "", "")
-    name = {"GOV": "government", "IRS": "BIRS swap", "OIS": "SONIA OIS spot"}[kind]
+    name = {"GOV": "government", "IRS": "BIRS swap", "OIS": "SONIA OIS spot",
+            "REAL": "TIPS real par yield" if cc == "US" else "real gilt spot yield",
+            "BE": "par breakeven" if cc == "US" else "RPI-linked spot breakeven"}[kind]
+    sub = {"GOV": "Government curve", "REAL": "Real yield curve",
+           "BE": "Breakeven curve"}.get(kind, "Swap curve")
     if kind == "GOV" and cc in {"DE", "UK", "EU", "CH"}:
         name = "AAA government spot" if cc == "EU" else "government spot"
     # The Confederation curve follows SIX sessions, including the Dec 31 closure.
     cal = "XSWX" if cc == "CH" else CAL[cc]
     conv = "Same US constant maturity, reporting dates differ" if cc == "US" else (
         "Different fixing times or benchmark construction" if second else "")
-    s = catalog.item(code, f"{MARKETS[cc]} {t}Y {name}", "Rates",
-                     "Government curve" if kind == "GOV" else "Swap curve",
+    if kind in ("REAL", "BE"):
+        conv = "US Treasury par" if cc == "US" else "BoE GLC continuously compounded spot · RPI-linked gilts"
+    s = catalog.item(code, f"{MARKETS[cc]} {t}Y {name}", "Rates", sub,
                      "LatAm" if cc in {"CO", "CL"} else catalog.region(cal),
                      "curve", symbol, cal=cal, aliases=f"{cc}{t}Y {CAL[cc]} {source} {kind}",
                      unit="%", bar="close", tenor=f"{t}Y", source=source,
@@ -179,6 +208,12 @@ def universe():
             else:
                 continue
             out.append(_record(cc, t, "GOV", primary, second, prefix))
+    # BoE extends nominal gilts to 40Y. Its published real and inflation
+    # spot grid runs to 25Y. Keep matching nominal nodes for the audit.
+    out.extend(_record("UK", t, "GOV", _publisher("UK", t, "GOV")) for t in (15, 25))
+    for cc, ts in (("US", us_inflation.TENORS), ("UK", (3, 5, 7, 10, 15, 20, 25))):
+        for kind in ("REAL", "BE"):
+            out.extend(_record(cc, t, kind, _publisher(cc, t, kind)) for t in ts)
     for cc, kind, ts in (("UK", "OIS", (1, 2, 3, 5, 7, 10, 20)), ("HU", "IRS", (2, 3, 5, 7, 10, 20))):
         out.extend(_record(cc, t, kind, _publisher(cc, t, kind)) for t in ts)
     return out
@@ -247,6 +282,12 @@ def _domestic(ctx, s, cc, t, start, end):
     if cc == "JP":
         return _japan(ctx, code, start)
     if cc == "US":
+        kind = s["id"].split("_")[2]
+        if kind in ("REAL", "BE"):
+            values = treasury_panel(ctx, True, start, end)[t]
+            if kind == "BE":
+                values = us_inflation.breakeven(treasury_panel(ctx, False, start, end)[t], values)
+            return {day: v / 100 for day, v in values.items()}
         return market._treasury(f"US{t}Y", date.fromisoformat(start), date.fromisoformat(end))[0]
     if cc == "UK":
         return boe(ctx, s["id"].split("_")[2])[t]
@@ -323,6 +364,8 @@ def fetch(ctx, spec, start, end):
     if not primary:
         raise ValueError("No dated curve observations")
     other, prefix, warnings = [], [], []
+    if cc == "UK" and kind in ("REAL", "BE"):
+        warnings.extend(_boe_files(ctx, kind)[1])
     if spec["second"]:
         try:
             if spec.get("hk_reference"):

@@ -1219,7 +1219,7 @@
       view.innerHTML = `
         <div class="hist-identity">
           <div><h2>${esc(m.id)}</h2><span>${m.name === m.id ? esc(m.asset_class) : esc(m.name)}</span></div>
-          ${curvesAvailable && m.asset_class === 'Rates' && (/^(Government|Swap|OIS|IRS)/i.test(m.sub_class) || m.id.startsWith('CRV_')) ? '<button data-curve>Curve</button>' : ''}
+          ${curvesAvailable && m.asset_class === 'Rates' && (/^(Government|Swap|OIS|IRS)/i.test(m.sub_class) || m.id.startsWith('CRV_') || /^(DFII10|T10YIE|UKREAL10Y|UKBE10Y)$/.test(m.id)) ? '<button data-curve>Curve</button>' : ''}
           <button data-chart>Chart ↗</button>
         </div>
         <div class="hist-caption">

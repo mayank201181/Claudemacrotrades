@@ -193,6 +193,9 @@ def rates():
     for k,v in sdr_feed.ASSETS.items():
         yield item(k, sdr_feed.name(k), "Rates", "Swap", region(k[:3]), "sdr", v,
                    aliases="5Y IRS OIS", bar="close", unit="bp", conv="Trade-driven median, no high/low")
+    yield item("USD5YSPREAD", "USD 5Y SOFR swap spread", "Rates", "Spread", "North America",
+               "sdr", "USDSOFR-UST5Y", source="DTCC + US Treasury", aliases="SOFR OIS UST 5Y par",
+               cal="XSIF", bar="close", unit="bp", conv="Same NY date · print median less Treasury par · different cuts")
     yield item("HUF5YIRS", "HUF 5Y BIRS", "Rates", "Swap", "EMEA", "swap", "HUF5YIRS",
                aliases="Budapest 6M BUBOR", bar="close", unit="bp")
     for k,v in (markets.SLOPES | {"DIFF_EUR":("US2Y","EU2Y"),"DIFF_JPY":("US2Y","JP2Y")}).items():

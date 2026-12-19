@@ -154,3 +154,37 @@ def test_successful_dry_tape_is_not_an_outage_and_preserves_prior_file():
     assert current[0]["sha256"] == rows[0]["sha256"] and current[0]["raw_lag"] > 60
     assert store.receipt["series_updated"] == 0
     assert [i["id"] for i in store.receipt["series"] if "failure" in i] == ["NZON","CRV_US_SWAP_2Y"]
+
+
+def test_sparse_swap_tape_keeps_prior_daily_spread_and_allows_publication(monkeypatch):
+    from history import feed_tapes, sources
+    from technicals.real_rates import SPREAD
+    ctx = sources.Context([], "2026-01-01", "2026-12-11", True)
+    ctx.tapes = {"sdr": feed_tapes._Tape({"USDSOFR": {"2026-12-10": 91}})}
+    ctx.tape_warnings = {"sdr": []}
+    monkeypatch.setattr(sources, "prepare", lambda *args: ctx)
+    monkeypatch.setattr("history.curves.treasury_panel", lambda *args: {5: {"2026-12-10": 100}})
+    class PairedStore(Store):
+        def __init__(self):
+            self.shards = {}
+
+        def transfer(self, payload=None, **params):
+            if "id" in params:
+                self.shards[params["id"]] = payload
+            else:
+                return super().transfer(payload, **params)
+
+        def load(self, item):
+            return unpack(self.shards[item["id"]])
+
+    specs, store = [registry()[SPREAD], registry()["USD5YSOFR"]], PairedStore()
+    first = refresh(store, specs, sources, "full", "1-1", SUNDAY)
+    prior, _ = unpack(store.index)["series"]
+    assert first["failed"] == 0 and prior["cadence"] == "daily" and prior["stale"] == 1
+    for i, (values, below) in enumerate(((ctx.tapes["sdr"].values, {"USDSOFR"}), ({"USDSOFR": {}}, set()))):
+        ctx.tapes["sdr"] = feed_tapes._Tape(values, below)
+        summary = refresh(store, specs, sources, "append", f"{i+2}-1", SUNDAY+timedelta(days=i+1))
+        current, raw = unpack(store.index)["series"]
+        assert raw["cadence"] == "print" and raw["stale"] == 0
+        assert summary["failed"] == 1 and current["status"] == "failed"
+        assert current["stale"] >= prior["stale"] and current["sha256"] == prior["sha256"]
