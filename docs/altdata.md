@@ -13,8 +13,12 @@ input bundle carries it inside 2g (Gemini Carbon, Neon, Pipeline Neon). Desk hea
   a day is compared with the same day relative to last year's holiday, `altdata/holidays.py`); 91-day YoY; month to
   date against last year; percentiles of the YoY against every day since 2023; seasonal rank of the 7-day average
   against the same aligned week of 2019 and 2023 onwards; vs 2019.
-- **Weekly** (EIA product supplied, claims): 4- and 13-week averages against the same weeks a year earlier,
-  percentiles since 2010, rank against the same week of earlier years (claims: level percentile since 2000).
+- **Weekly** comparisons match the reporting weekday and ISO week in each prior ISO year, including the
+  4- and 13-week average YoYs and the 4-week rank over up to ten previous years. Week 53 uses the last
+  week of a 52-week year. A missing report removes that comparison. China MoT holiday windows still
+  take the nearest holiday-aligned Sunday. The tab and digest give the prior week end used for YoY.
+- **Korea Customs** first 10 and 20 days and **Taiwan export orders** use nominal USD growth versus the same
+  period last year. The 91-day change remains in USD millions and the percentile ranks the level.
 - **Level** (Indeed postings, NY Fed WEI): YoY or change, change over 91 days, percentile of the level, distance
   from a base (Indeed 1 Feb 2020 = 100).
 - Comparisons touching Mar 2020 to Mar 2022 are left out of every percentile.

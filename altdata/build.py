@@ -16,6 +16,7 @@ from . import core
 from .registry import SERIES
 
 SGT = dt.timezone(dt.timedelta(hours=8))
+TRADE_VALUES = {"kr_exp10", "kr_imp10", "kr_exp20", "kr_imp20", "tw_orders"}
 
 
 def pc(x, nd=1, signed=True):
@@ -65,17 +66,22 @@ def read(spec, res):
             lvl = f"; 4-week level at the {ordinal_pct(lv['pct'])} since {lv['pct_start'][:4]} (pandemic excluded)"
         rank = (f"4-week average ranks {L['seasonal_rank']} of {len(L['seasonal_years'])} for this week of the year"
                 if L.get("seasonal_rank") else "4-week rank unavailable")
+        base = f" vs week ending {L['week_comp']}" if L.get("week_comp") else ""
         return (f"4-week avg YoY {pc(L['yoy4'])} ({ordinal_pct(L['pct_yoy4'])} since {L['pct_start'][:4]}), "
-                f"13-week {pc(L['yoy13'])} ({ordinal_pct(L['pct_yoy13'])}); week YoY {pc(L['wk_yoy'])}; "
+                f"13-week {pc(L['yoy13'])} ({ordinal_pct(L['pct_yoy13'])}); week YoY {pc(L['wk_yoy'])}{base}; "
                 f"{rank}{lvl}")
     p = spec.get("params", {})
     if p.get("base"):
         change = f"{L['chg']:+.1f} pts" if L["chg"] is not None else "n/a"
         return (f"{pc(L['vs_base'])} vs 1 Feb 2020; YoY {pc(L['yoy'])}; {change} over {L['chg_days']} days; "
                 f"level at the {ordinal_pct(L['pct'])} since Feb 2020 (pandemic excluded)")
-    prior = f"{L['value'] - L['yoy_diff']:.2f}" if L["yoy_diff"] is not None else "n/a"
     unit = "pp" if spec.get("id") == "wei" else spec.get("unit", "units")
     change = f"{L['chg']:+.2f} {unit}" if L["chg"] is not None else "n/a"
+    if spec.get("id") in TRADE_VALUES:
+        base = f" vs {L['yoy_date']}" if L.get("yoy_date") else ""
+        return (f"YoY {pc(L['yoy'])}{base} · {change} over {L['chg_days']} days · "
+                f"level at the {ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
+    prior = f"{L['value'] - L['yoy_diff']:.2f}" if L["yoy_diff"] is not None else "n/a"
     return (f"{L['value']:.2f} vs {prior} a year ago; {change} over {L['chg_days']} days; "
             f"{ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
 

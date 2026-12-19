@@ -7,7 +7,7 @@ the same with holiday-shift adjustment (holidays.comparator), month to date agai
 the 7-day average against the same week of every clean year, and percentiles of the YoY readings against their own
 post-pandemic history.
 Weekly series (EIA product supplied, jobless claims): 4- and 13-week averages against the same weeks a year
-earlier (52 weeks back, so the week of year lines up), seasonal rank against the same week of earlier years.
+earlier (ISO week and weekday, with holiday overrides), seasonal rank against the same week of earlier years.
 Level/index series (Indeed postings, NY Fed WEI): YoY or change, plus percentile of the level since a stated start.
 
 Percentile = (below + half of ties) / n * 100 over the stated sample, today included.
@@ -167,7 +167,7 @@ def weekly(s, pct_start=dt.date(2010, 1, 1), holidays=None):
     """s: Series of floats indexed by week-ending datetime.date (one row per week)."""
     s = s.dropna().sort_index()
     # Opt-in weekly calendars only. Keep a missing report missing, rather than moving all
-    # following 52-week matches forward by one row. A weekly anchor maps to the closest
+    # following matches forward by one row. A weekly anchor maps to the closest
     # same weekday relative to the previous holiday (at most three days off).
     if holidays is not None:
         first, final = s.index[0], s.index[-1]
@@ -177,7 +177,6 @@ def weekly(s, pct_start=dt.date(2010, 1, 1), holidays=None):
         pct_start = max(first + dt.timedelta(weeks=65), pct_start)
     values = {d: float(t) for d, t in s.items()}
     last = max(values)
-    lag = dt.timedelta(weeks=52)
 
     def prior(end, years=1):
         if holidays is not None:
@@ -185,7 +184,14 @@ def weekly(s, pct_start=dt.date(2010, 1, 1), holidays=None):
             if name:
                 # Nearest week-end on this series' actual reporting weekday.
                 return end + dt.timedelta(weeks=((match - end).days + 3) // 7)
-        return end - years * lag
+        # Do not compound 364-day lags. Use the ISO year even on a January
+        # date that belongs to last December's week. Dec 28 is always in the
+        # final ISO week. Clamp W53 to W52 only in a 52-week target year.
+        year, week, weekday = end.isocalendar()
+        target = year - years
+        if week == 53:
+            week = dt.date(target, 12, 28).isocalendar().week
+        return dt.date.fromisocalendar(target, week, weekday)
 
     def mean(end, k):
         window = [values.get(end - dt.timedelta(weeks=i)) for i in reversed(range(k))]
@@ -209,20 +215,22 @@ def weekly(s, pct_start=dt.date(2010, 1, 1), holidays=None):
             hist["d"].append(d.isoformat())
             hist["yoy4"].append(_r(y4))
             hist["yoy13"].append(_r(y13))
+    season = last.isocalendar().year
     same = {}
     for k in range(1, 11):
         earlier = prior(last, k)
         a = mean(earlier, 4)
         if a is not None and clean(earlier, 4):
-            same[earlier.year] = a
+            same[season - k] = a
     a4 = mean(last, 4)
     y4, y13 = yoy(last, 4), yoy(last, 13)
     latest = dict(date=last.isoformat(), value=values[last], wk_yoy=_r(yoy(last, 1)),
+                  week_comp=prior(last).isoformat(),
                   avg4=_r(a4, 1), yoy4=_r(y4), yoy13=_r(y13),
                   pct_yoy4=pct_rank(p4, y4), pct_yoy13=pct_rank(p13, y13), pct_start=pct_start.isoformat(),
                   pct_n=len(p4), pct_n_13=len(p13),
-                  seasonal_rank=1 + sum(a > a4 for a in same.values()) if a4 is not None and (same or holidays is None) else None,
-                  seasonal_years=sorted(same) + [last.year])
+                  seasonal_rank=1 + sum(a > a4 for a in same.values()) if a4 is not None and same and clean(last, 4) else None,
+                  seasonal_years=sorted(same) + [season])
     return dict(latest=latest, hist=hist)
 
 
