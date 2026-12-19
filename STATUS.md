@@ -1839,8 +1839,12 @@ a compliance view). Details in `docs/history.md`.
     from a GitHub runner showed `alfred.stlouisfed.org/graph/alfredgraph.csv` (St. Louis Fed's vintage service, current
     vintage = FRED values) answers 200; 48 of 51 series ids used are there (IRLTLT01 BR/ID/IN are 404 on FRED too).
     PR #791 (Codex clear, merged): a 403 on a single-series fredgraph URL is asked again at ALFRED, header renamed to FRED's layout, in
-    Countries, Hybrid/History (`hybrid/transport.get_bytes`), Alt data and the market pack. Next run: confirm US
-    Countries lines, History FRED rows, Alt claims/WEI and pack CREDIT/FUNDING are back. Leftover branch
+    Countries, Hybrid/History (`hybrid/transport.get_bytes`), Alt data and the market pack. Alt claims/WEI back at
+    once (as of 12 Dec). Countries then still had 22 US lines 403 on multi-series fredgraph URLs (ALFRED answers
+    several ids with a zip): PR #793 (Codex clear, merged) asks ALFRED one id at a time and joins them in FRED's
+    layout; 10:35 UTC run: all 39 FRED-sourced lines ok, US errors 58 -> 8 (CBO/IMF PDF 403, World Bank 502, money
+    inputs; not FRED). Next run: confirm History's FRED rows (next History run) and the pack's CREDIT/FUNDING lines
+    (20 Dec pack) are back. Leftover branch
     `claude/fred-probe-1219` (probe workflow, fires only on push to itself) could not be deleted from here; harmless.
 63. **Peter Brandt Factor trade study (13 Dec 2026; owner's ask, thread on Brandt's trades).** Done in-house, not by
     Astra. Source: the Factor site's media archive (2,057 PDFs, 2016 to Dec 2026, readable without login; the owner
