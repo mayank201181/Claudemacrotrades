@@ -1824,6 +1824,13 @@ a compliance view). Details in `docs/history.md`.
     was fixed by hand). PR #715 (Codex clear) merged: part N>1 is not a digest, and a part-2 row can be replaced by an
     older copy; `dash-ingest` v25 stub at d5274aa (rollback the stub at 54f1bfd); part 1 replayed from `dash.raw`, Fable
     themes 59 KB. Flows tab behind: SMD AM site maintenance, handled by its own thread (check 20:55 SGT).
+    19 Dec 09:37 SGT repair: all database tabs current (both Themes editions, Grok, books, marks, positioning, trend run);
+    no GitHub tab past due. NEW, WATCH: `fred.stlouisfed.org/graph/fredgraph.csv` answers 403 to GitHub runners since
+    between 21:16 and 00:52 UTC (still 200 from a Claude cloud container), so about 25 Countries lines (US block; AU, MX,
+    ZA, KR 10y yields and spreads), History (11 series) and Alt data claims/WEI keep their last values. No key-free
+    official route covers all of them; the 17:37 SGT run checks whether the block persists after the next runs and, if
+    it does, repoints the lines with an official original (Treasury par curve, DOL claims, NY Fed WEI) one PR at a time.
+    Trend's USDCAD error at 01:28 UTC cleared on the 01:39 UTC run; SPX_UTEN remains the known intermittent gap.
 63. **Peter Brandt Factor trade study (13 Dec 2026; owner's ask, thread on Brandt's trades).** Done in-house, not by
     Astra. Source: the Factor site's media archive (2,057 PDFs, 2016 to Dec 2026, readable without login; the owner
     signed in once in the app browser, saved). 984 trade tranches parsed; yearly round-turn counts and win rates match
