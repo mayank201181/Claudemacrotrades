@@ -1830,7 +1830,9 @@ a compliance view). Details in `docs/history.md`.
     between 21:16 and 00:52 UTC (still 200 from a Claude cloud container), so about 25 Countries lines (US block; AU, MX,
     ZA, KR 10y yields and spreads), History (11 series) and Alt data claims/WEI keep their last values. No key-free
     official route covers all of them; the 17:37 SGT run checks whether the block persists after the next runs and, if
-    it does, repoints the lines with an official original (Treasury par curve, DOL claims, NY Fed WEI) one PR at a time.
+    it does, repoints the lines with an official original (Treasury par curve, DOL claims, NY Fed WEI) one PR at a time. Include the market pack (`scripts/marketpack/marketpack.py`):
+    19 Dec its CREDIT and FUNDING lines printed "not available" from the same 403s; SOFR can come from the NY Fed
+    markets API (`markets.newyorkfed.org`, reachable).
     Trend's USDCAD error at 01:28 UTC cleared on the 01:39 UTC run; SPX_UTEN remains the known intermittent gap.
 63. **Peter Brandt Factor trade study (13 Dec 2026; owner's ask, thread on Brandt's trades).** Done in-house, not by
     Astra. Source: the Factor site's media archive (2,057 PDFs, 2016 to Dec 2026, readable without login; the owner
