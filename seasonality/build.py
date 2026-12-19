@@ -23,7 +23,7 @@ from statistics import stdev
 
 import numpy as np
 
-from . import alignment, core
+from . import alignment, core, screen
 
 SKIP_STATUS = {"source_blocked", "blocked", "unavailable"}
 
@@ -112,6 +112,7 @@ def build(index, rows, out: Path):
     unsupported = set()
     skipped = dict(short=0, error=0)
     short_ids = []
+    screened = []
     for m, d, c in rows:
         try:
             s = core.Series(m, d, c)
@@ -150,6 +151,7 @@ def build(index, rows, out: Path):
                 if row and row.get("unsupported"):
                     unsupported.add((control["calendar"], row["entry"][:4]))
             upcoming[sid], bt[sid], analog[sid] = windows, replay, matches
+            screened.append((m, s))
             calendars.setdefault(g, {})[sid] = dict(m={str(k): v for k, v in months.items()},
                                                    w={str(k): v for k, v in weeks.items()})
         except Exception as exc:  # noqa: BLE001
@@ -170,6 +172,15 @@ def build(index, rows, out: Path):
     if not series_meta:
         raise ValueError("No complete seasonality series")
     write(out / "upcoming.json", upcoming)
+    # Whole-year screen for the seasonal story study (seasonality/screen.py). Never fails the tab.
+    try:
+        t1 = time.time()
+        doc = screen.run(screened, asof)
+        doc["seconds"] = round(time.time() - t1)
+        write(out / "screen.json", doc)
+        print(f"screen: {doc['n_episodes']} episodes from {doc['tests']} tests in {doc['seconds']} s", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001
+        print(f"screen failed: {type(exc).__name__}: {exc}", file=sys.stderr)
     write(out / "bt.json", bt)
     write(out / "analogs.json", analog)
     for g in groups:
