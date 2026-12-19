@@ -86,8 +86,18 @@
       }
       if (used>h.n || (used && !obs[s])) return;
       label.append(node('small','',h.n-used+' unknown'));
-      const lag = (+close-Date.parse(obs[s]))/86400000;
-      sources.push(name+' '+(obs[s] || 'unavailable')+(lag>0?' (stale by '+lag+'d)':''));
+      // Remove unfinished sessions from both venue-specific counts. A
+      // SIFMA closure can still be a regular VIX trading day.
+      let age = '';
+      if (obs[s] && window.MacroDeskLag?.calendar) {
+        const countSince = day => window.MacroDeskLag(day,s);
+        const lag = countSince(obs[s])-countSince(close.toISOString().slice(0,10));
+        if (lag>0) age = ' (stale by '+lag+' session'+(lag===1?'':'s')+')';
+      } else if (obs[s]) {
+        const days = (+close-Date.parse(obs[s]))/86400000;
+        if (days>0) age = ' ('+days+'d before NY cutoff)';
+      }
+      sources.push(name+' '+(obs[s] || 'unavailable')+age);
     }
     box.replaceChildren(grid, node('div','af-note','Each case uses the preceding US close and its own prior 3y terciles. '+
       'Rates use 21 daily changes in the 10y Treasury yield. Separate samples, grey below 20. '+

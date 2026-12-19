@@ -207,7 +207,9 @@ three-year terciles for VIX and 21-session realised volatility of 10y yield
 changes. The conditioning date is the public signal day **before** rolling
 entry over a holiday. For both CFTC sources this means the estimated
 release day. For a 4H bar, the cut is also bounded by the New York date of
-the completed bar, even if its exchange session label is ahead.
+the completed bar, even if its exchange session label is ahead. Hybrid
+uses the first common session on which C13 ranks the pair. That can be later
+than the release date of a lagged input.
 
 The split is descriptive. It never enters the score, selection, spacing,
 direction or continuation/reversal label. For each outcome role and horizon
@@ -215,7 +217,7 @@ the panel shows n and the median signed terminal return in horizon σ.
 The six buckets refer to calm/mid/stress for each axis separately. An unknown
 state reduces only that axis’s classified n. The pooled comparison still uses
 all measurable paths. Horizons missing even one required close never enter
-their bucket. Dates and stale-day counts identify the last usable inputs,
+their bucket. Dates and venue-specific session counts identify the last usable inputs,
 which can lag the monthly table cutoff.
 
 The optional `fwd.regimes` holds `observed` source dates and `paths` in 2, 5, 10

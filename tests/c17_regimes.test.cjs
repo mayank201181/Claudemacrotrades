@@ -138,7 +138,7 @@ test('After similar switches horizon and outcome without borrowing another role 
   b.click();
   const grid=()=>panel.querySelector('.af-regimes');
   assert.match(grid().textContent,/5d median.*-5.00σ.*n 5.*—n 0.*0.00σ.*n 25/);
-  assert.match(panel.textContent,/stale by 2d/);
+  assert.match(panel.textContent,/2d before NY cutoff/);
   const selector=panel.querySelector('select');
   selector.selectedIndex=1;
   selector.dispatchEvent(new w.Event('change'));
@@ -151,5 +151,33 @@ test('After similar switches horizon and outcome without borrowing another role 
   f.others[0].regimes.observed.US10Y='2025-02-06';
   after.controls.lastElementChild.click();
   assert.equal(grid(),null);
+  w.close();
+});
+
+test('regime source age uses the separate Treasury and VIX calendars at the completed NY cut',()=>{
+  const dom=new JSDOM('<main></main>',{runScripts:'outside-only',url:'https://desk.invalid/'});
+  const w=dom.window, date='2026-11-10';
+  // SIFMA is closed on Veterans Day, XNYS is open.
+  for (const name of ['lag','attention-strip']) {
+    w.eval(readFileSync(path.join(__dirname,'../site/'+name+'.js'),'utf8'));
+  }
+  function draw(t) {
+    w.Date.now=()=>Date.parse(t);
+    const f=outcome('fx');
+    f.as_of=date;
+    f.regimes.observed={VIX:date,US10Y:date};
+    const panel=w.document.createElement('div');
+    const after=w.MacroDeskAttention.forward();
+    after.cell({fwd:f,tab:'countries',label:'ABC',score:65},panel,false,'2026-11-12').click();
+    assert.ok(panel.querySelector('.af-regimes'));
+    return panel.textContent;
+  }
+  assert.doesNotMatch(draw('2026-11-11T21:59:00Z'),/stale by/);
+  const close=draw('2026-11-11T22:00:00Z');
+  assert.match(close,/VIX 2026-11-10 \(stale by 1 session\)/);
+  assert.doesNotMatch(close,/US 10y RV 2026-11-10 \(stale/);
+  const next=draw('2026-11-12T22:00:00Z');
+  assert.match(next,/VIX 2026-11-10 \(stale by 2 sessions\)/);
+  assert.match(next,/US 10y RV 2026-11-10 \(stale by 1 session\)/);
   w.close();
 });
