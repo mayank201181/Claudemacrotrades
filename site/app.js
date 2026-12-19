@@ -449,12 +449,15 @@
     if (SCORES[state.tab]) return renderScores(state.tab);
     // Positioning lives in positioning.js and draws into the scores panel.
     if (state.tab === 'positioning') return window.MacroDeskPositioning.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'positioning' });
-    // Trend lives in trend.js and draws into the same panel.
+    // Either tab can be the first one opened. History always excludes share views.
+    if (state.tab === 'trend' || state.tab === 'technicals') {
+      window.MacroDeskChartData?.configure(sb, cfg, {shared:!!SHARE,
+        shareKey: ALL || SCAN ? shareKey : '', device: ALL || SCAN ? tradesDevice : ''});
+    }
     if (state.tab === 'trend') return window.MacroDeskTrend.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'trend' });
     // Drivers lives in drivers.js and draws into the same panel.
     if (state.tab === 'drivers') return window.MacroDeskDrivers.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'drivers' });
     if (state.tab === 'technicals') {
-      window.MacroDeskChartData?.configure(sb, cfg, {shareKey: ALL || SCAN ? shareKey : '', device: ALL || SCAN ? tradesDevice : ''});
       return window.MacroDeskTechnicals.render($('#scoresBody'), { esc, store, active: () => state.tab === 'technicals' });
     }
     if (state.tab === 'history') return renderHistory();

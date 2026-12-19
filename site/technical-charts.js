@@ -5,7 +5,9 @@
   const VENDOR = '/vendor/lightweight-charts-5.3.0/lightweight-charts.standalone.production.js';
   const HORIZONS = ['1M', '3M', '6M', '1Y', '2Y', '5Y', '10Y', '20Y', 'ALL'];
   const WINDOWS = [20, 50, 100, 200];
-  const OVERLAYS = {...Object.fromEntries(WINDOWS.map(n => ['sma'+n, 'SMA '+n])),
+  const TREND_MAS = ['sma5','sma20','sma35','sma100','sma200'];
+  const MA_PERIODS = [...WINDOWS,5,35];
+  const OVERLAYS = {trend:'Trend MAs', ...Object.fromEntries(WINDOWS.map(n => ['sma'+n, 'SMA '+n])),
     bollinger:'Bollinger', ichimoku:'Ichimoku cloud'};
   const HISTORY_KEY = 'macroDeskPriceChart';
   const iso = value => {
@@ -239,9 +241,14 @@
     };
   }
 
-  function priceFormat(rows, unit, group) {
+  function priceFormat(rows, unit, asset) {
+    // Keep the native values and all arithmetic in bp. Only the yield axis
+    // converts to percent. Curve slopes and cross-market spreads stay in bp.
+    if (unit === 'bp' && !asset.spread && !/^US\d+Y\d+Y$/.test(asset.id))
+      return {type:'custom', precision:2, minMove:.01, formatter:v => (v/100).toFixed(4) + '%'};
+    const group = asset.group;
     const last = Math.abs(rows.at(-1)?.[4]);
-    let precision = 2;
+    let precision = unit === 'ratio' ? 5 : 2;
     if (group?.startsWith('FX')) precision = last >= 50 ? 3 : 5;
     if (last > 0 && last < 1 && unit !== 'bp') precision = Math.max(precision, Math.min(8, 4 - Math.floor(Math.log10(last))));
     return {type:'price', precision, minMove:10 ** -precision};
@@ -262,6 +269,8 @@
       '<div class="tc-study-status" role="status" hidden></div>' +
       '<div class="tc-stage"><div class="tc-plot" aria-label="Interactive chart"></div><div class="tc-message" role="status"></div></div>' +
       '<div class="tc-meta"><span class="tc-window"></span><span class="tc-unit"></span></div>' +
+      '<div class="tc-source-note" hidden></div>' +
+      '<details class="tc-coverage" hidden><summary>Daily coverage</summary><div data-ranges></div></details>' +
       '<div class="tc-overlay" role="group" aria-label="Chart overlays"></div>' +
       '<div class="tc-flips" hidden></div>' +
       '<details class="tc-caution" hidden><summary>History caution</summary><p></p></details>' +
@@ -276,8 +285,10 @@
     const loaded = new Map(), pending = new Map(), errors = new Set(), localBands = new Set();
     const load = options.load || (q => window.MacroDeskChartData.load(q.asset,q.frame,q.horizon,q.signal,q.build,q.study));
     const picker = find('.tc-study-picker'), studyQuote = find('.tc-study-quote'), studyStatus = find('.tc-study-status');
-    studies.populatePicker(find('.tc-study-list'));
-    let unsubscribeRange, unsubscribeCrosshair, lastReadout = null, precision = 2;
+    picker.hidden = !!asset.legs;
+    if (!picker.hidden) studies.populatePicker(find('.tc-study-list'));
+    const sourceNote = find('.tc-source-note'), ranges = find('.tc-coverage');
+    let unsubscribeRange, unsubscribeCrosshair, onResize, lastReadout = null, precision = 2;
     const frames = find('[data-frames]'), horizons = find('.tc-horizons'), overlayGroup = find('.tc-overlay');
     const reset = find('[data-tc-reset]');
     const color = name => getComputedStyle(root).getPropertyValue('--' + name).trim();
@@ -380,7 +391,7 @@
         const value = overlay.values.get(date);
         name.className = 'tc-component';
         name.style.setProperty('--tc-swatch',color(overlay.color));
-        name.textContent = OVERLAYS[id] + ' · ' + (finite(value) ? value.toFixed(precision) : '—');
+        name.textContent = (OVERLAYS[id] || 'SMA ' + id.slice(3)) + ' · ' + (finite(value) ? value.toFixed(precision) : '—');
         row.dataset.quoteStudy = id; row.append(name);
         if (finite(value)) row.append(reference(value));
         studyQuote.append(row);
@@ -393,10 +404,11 @@
       const labels = feed.printSessions ? (frame === 'W'
         ? ['First','Max P90','Min P10','Last median','Prints in valid days']
         : ['First','P90','P10','Median','Prints']) : ['O','H','L','C'];
-      const fields = quoteNums.slice(0, labels.length);
+      const fields = quoteNums.slice(asset.legs ? 3 : 0, labels.length);
       const prior = previous.get(row[0]);
       comparison.textContent = prior ? 'Δ vs ' + prior[0] + (feed.printSessions ? ' median' : ' close') : 'No prior observation';
-      fields.forEach(({caption,n,delta}, i) => {
+      fields.forEach(({caption,n,delta}, pos) => {
+        const i = asset.legs ? 3 : pos;
         caption.textContent = labels[i] + ' ';
         const value = row[i + 1];
         n.textContent = finite(value) ? (i === 4 ? String(value) : value.toFixed(precision)) : '—';
@@ -421,10 +433,15 @@
         const b = button(f === 'D' ? 'Daily' : 'Weekly', 'tcFrame', f, f === frame);
         b.disabled = !available || !(available[f]?.length); return b;
       }));
-      horizons.replaceChildren(...HORIZONS.filter(h => available?.[frame]?.includes(h)).map(h =>
-        button(h === 'ALL' ? 'All' : h, 'tcHorizon', h, h === horizon)));
-      overlayGroup.replaceChildren(...Object.entries(OVERLAYS).map(([k, label]) => {
+      horizons.replaceChildren(...HORIZONS.map(h => {
+        const b = button(h === 'ALL' ? 'Max' : h, 'tcHorizon', h, h === horizon);
+        b.disabled = !available;
+        return b;
+      }));
+      overlayGroup.replaceChildren(...Object.entries(OVERLAYS).filter(([k]) =>
+        !asset.legs || k === 'trend' || standalone(k)).map(([k, label]) => {
         const b = button(label, 'tcOverlay', k, selected.has(k));
+        if (k === 'trend') b.title = 'SMA 5, 20, 35, 100 and 200 · ' + (frame === 'D' ? 'daily' : 'weekly') + ' closes';
         b.disabled = !chart; return b;
       }));
       flipButton.disabled = !chart || frame !== 'D' || !!feed.printSessions || feed.bars.length < 21;
@@ -459,15 +476,19 @@
       if (chart) {
         if (unsubscribeRange) chart.timeScale().unsubscribeVisibleLogicalRangeChange(unsubscribeRange);
         if (unsubscribeCrosshair) chart.unsubscribeCrosshairMove(unsubscribeCrosshair);
+        if (onResize) chart.timeScale().unsubscribeSizeChange(onResize);
         chart.remove();
       }
-      chart = base = studyChart = undefined; unsubscribeRange = unsubscribeCrosshair = undefined;
+      chart = base = studyChart = undefined; unsubscribeRange = unsubscribeCrosshair = onResize = undefined;
       for (const c of pending.values()) c.abort();
       pending.clear(); loaded.clear(); errors.clear(); localBands.clear();
       previous.clear(); flipChoices.clear(); flipLines.clear(); flipSeries = undefined;
       latestVisible = false; flipPanel.hidden = true; flipPanel.replaceChildren();
       overlays = new Map(); dates = []; breaksAfter.clear(); quote.replaceChildren(); studyQuote.replaceChildren(); lastReadout = null;
       find('.tc-window').textContent = ''; find('.tc-unit').textContent = '';
+      sourceNote.hidden = true; sourceNote.textContent = '';
+      ranges.hidden = true; ranges.open = false; find('[data-ranges]').textContent = '';
+      root.querySelectorAll('[data-splice]').forEach(el => el.remove());
     }
     function textStatus(text, action) {
       message.replaceChildren(document.createTextNode(text));
@@ -493,12 +514,13 @@
     }
     // The standalone SMA toggles only need the existing 199-bar candle
     // warm-up. A51 study selections always use the engine's full-history result.
-    function standalone(id) { return WINDOWS.some(n => id === 'sma'+n); }
+    function standalone(id) { return MA_PERIODS.some(n => id === 'sma'+n); }
     function addStandalone(id) {
-      const n = Number(id.slice(3)), rows = feed.bars, ink = 'tc-line-' + (WINDOWS.indexOf(n)+1);
+      if (overlays.has(id)) return;
+      const n = Number(id.slice(3)), rows = feed.bars, ink = 'tc-line-' + (MA_PERIODS.indexOf(n)+1);
       const series = chart.addSeries(api.LineSeries, {color:color(ink),
         lineWidth:1, priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false,
-        priceFormat:priceFormat(rows, feed.unit, asset.group)});
+        priceFormat:priceFormat(rows, feed.unit, asset)});
       let sum = 0;
       const points = [];
       for (let i = 0; i < rows.length; i++) {
@@ -511,7 +533,22 @@
       }
       series.setData(points); overlays.set(id,{series, color:ink, values:new Map(points.map(p => [p.time, p.value]))});
     }
+    // The saved study is authoritative only on its native dates. Never
+    // shift events onto earlier History bars or seed a study with invented values.
+    function alignStudy(data) {
+      if (!feed.splices?.length) return data;
+      const n = dates.length - data.dates.length;
+      if (n < 0 || dates[n] !== feed.splices[0]) throw Error('Invalid study boundary');
+      const pad = values => Array(n).fill(null).concat(values);
+      return {...data, dates:dates.slice(0,n).concat(data.dates), reading:pad(data.reading),
+        lines:Object.fromEntries(Object.entries(data.lines).map(([k,v]) => [k,pad(v)])),
+        events:Object.fromEntries(Object.entries(data.events).map(([k,v]) => [k,v.map(i => {
+          if (!Number.isInteger(i) || i < 0 || i >= data.dates.length) throw Error('Invalid study event');
+          return i+n;
+        })]))};
+    }
     async function addStudy(id) {
+      if (id === 'trend') { TREND_MAS.forEach(addStandalone); return; }
       if (standalone(id)) { addStandalone(id); return; }
       const c = new AbortController();
       pending.set(id,c); errors.delete(id); updateStudyControls();
@@ -521,13 +558,14 @@
           localBands.add(id);
           showStudyQuote();
         }
-        const data = loaded.get(id) || await load({asset:asset.id, frame, horizon,
+        const native = feed.nativeHorizon || horizon;
+        const data = loaded.get(id) || await load({asset:asset.id, frame, horizon:native,
           build:options.build, study:id, signal:c.signal});
         if (c.signal.aborted || pending.get(id) !== c) return;
-        if (data.asset !== asset.id || data.frame !== frame || data.horizon !== horizon ||
+        if (data.asset !== asset.id || data.frame !== frame || data.horizon !== native ||
             data.build !== options.build || data.study !== id) throw Error('Mismatched study response');
         if (localBands.delete(id)) studyChart.remove(id);
-        studyChart.add(id, data);
+        studyChart.add(id, alignStudy(data));
         loaded.set(id, data);
       } catch (err) {
         if (c.signal.aborted) return;
@@ -540,8 +578,14 @@
     function removeStudy(id) {
       selected.delete(id); errors.delete(id); localBands.delete(id);
       pending.get(id)?.abort(); pending.delete(id);
-      if (overlays.has(id)) { chart.removeSeries(overlays.get(id).series); overlays.delete(id); }
-      else studyChart?.remove(id);
+      if (id === 'trend' || standalone(id)) {
+        // An individually selected SMA survives removal of the set, and vice versa.
+        for (const key of id === 'trend' ? TREND_MAS : [id]) {
+          if (selected.has(key) || (selected.has('trend') && TREND_MAS.includes(key))) continue;
+          if (overlays.has(key)) chart.removeSeries(overlays.get(key).series);
+          overlays.delete(key);
+        }
+      } else studyChart?.remove(id);
     }
     function selectStudy(id) {
       if (selected.has(id)) removeStudy(id);
@@ -571,14 +615,15 @@
       });
       if (!timeline.length) {
         root.dataset.state = 'empty';
-        textStatus(asset.retained ? 'Matching private chart history is unavailable for this saved reading.'
-          : 'No completed bars are available for this interval.');
+        if (data.unavailable) options.unavailable?.(data.unavailable);
+        textStatus(data.unavailable || (asset.retained ? 'Matching private chart history is unavailable for this saved reading.'
+          : 'No completed bars are available for this interval.'));
         updateControls(); return;
       }
       dates = visible.map(row => row[0]);
       const candle = row => row.slice(1,4).every(finite);
       lineMode = !visible.some(candle);
-      const format = priceFormat(bars, data.unit, asset.group);
+      const format = priceFormat(bars, data.unit, asset);
       precision = format.precision;
       chart = api.createChart(plot,{
         autoSize:true, localization:{locale:'en-US',timeFormatter:iso},
@@ -598,7 +643,12 @@
       mixed = undefined;
       if (data.printSessions) {
         base.setData(timeline.map(([time,first,p90,p10,value]) =>
-          finite(value) ? {time,first,p90,p10,value} : {time}));
+          finite(value) && finite(first) ? {time,first,p90,p10,value} : {time}));
+        // History may have the median alone, never synthetic print ranges.
+        if (data.splices?.length) {
+          mixed = chart.addSeries(api.LineSeries,{...style,lineWidth:2,lastValueVisible:false});
+          mixed.setData(visible.filter(r => r[0] < data.splices[0]).map(r => ({time:r[0],value:r[4]})));
+        }
       } else base.setData(visible.map(row => lineMode ? {time:row[0], value:row[4]} : candle(row) ?
         {time:row[0],open:row[1],high:row[2],low:row[3],close:row[4]} : {time:row[0]}));
       if (!data.printSessions && !lineMode && !visible.every(candle)) {
@@ -607,14 +657,36 @@
       }
       flipSeries = labelOnPoint ? mixed : base;
       studyChart = studies.renderer(chart, api, base, dates, format, catalog, color, cloudFill,
-        i => mixed && !candle(visible[i]) ? mixed : base, breaksAfter);
+        i => mixed && (data.printSessions ? dates[i] < data.splices[0] : !candle(visible[i])) ? mixed : base, breaksAfter);
       onTheme();
       selected.forEach(addStudy);
       const rowsByDate = new Map(timeline.map(row => [row[0],row]));
       unsubscribeCrosshair = e => showQuote(rowsByDate.get(iso(e.time)) || timeline.at(-1));
       chart.subscribeCrosshairMove(unsubscribeCrosshair);
+      const scale = chart.timeScale();
+      const markers = (data.splices || []).filter(d => rowsByDate.has(d)).map(date => {
+        const el = document.createElement('div');
+        el.dataset.splice = date;
+        el.innerHTML = '<span>Splice</span>';
+        find('.tc-stage').append(el);
+        return {date,el};
+      });
+      function positionSplices() {
+        for (const {date,el} of markers) {
+          const x = scale.timeToCoordinate(date);
+          el.hidden = x == null || x < 0 || x > scale.width();
+          if (el.hidden) continue;
+          el.style.left = x + 'px';
+          el.firstChild.style.transform = 'translateX(' + (x < 60 ? 0 : x > scale.width()-60 ? -100 : -50) + '%)';
+        }
+      }
+      if (markers.length) {
+        onResize = positionSplices;
+        scale.subscribeSizeChange(onResize);
+      }
       unsubscribeRange = range => {
         if (!range) return;
+        positionSplices();
         const left = timeline[Math.max(0,Math.min(timeline.length - 1, Math.ceil(range.from)))][0];
         const right = timeline[Math.max(0,Math.min(timeline.length - 1, Math.floor(range.to)))][0];
         find('.tc-window').textContent = left === right ? left : left + ' – ' + right;
@@ -629,13 +701,18 @@
         : 'Weekly range of daily P10–P90, first left, last median right';
       // A trailing DTCC gap has a date but is not a valid median.
       const lastBar = bars.at(-1)?.[0];
-      const behind = options.sessionLag?.(frame) ?? (frame === 'D' ?
+      const behind = options.sessionLag?.(frame,lastBar) ?? (frame === 'D' ?
         Math.max(window.MacroDeskLag?.(lastBar,asset.id) ?? 0,asset.sessions_behind ?? 0) : null);
       const status = options.barStatus?.(frame) || data.status;
       const stale = behind > 0 || Boolean(status && status !== 'fresh');
       const lagLabel = (stale ? 'STALE · ' : '') + 'Last bar ' + (lastBar || 'unavailable') +
         (finite(behind) ? ' · ' + behind + ' session' + (behind === 1 ? '' : 's') + ' behind' : '');
-      find('.tc-unit').textContent = [data.printSessions ? 'DTCC 5Y print median, not a dealer close · ' + distributionLabel : lineMode ? 'Close only' : mixed ? 'Candles + close-only points' : 'OHLC', data.unit, lagLabel].filter(Boolean).join(' · ');
+      find('.tc-unit').textContent = [data.printSessions ? 'DTCC 5Y print median, not a dealer close · ' + distributionLabel : lineMode ? 'Close only' : mixed ? 'Candles + close-only points' : 'OHLC',
+        format.formatter ? 'Yield axis % · quotes and changes in bp' : data.unit, lagLabel].filter(Boolean).join(' · ');
+      sourceNote.hidden = !data.note;
+      sourceNote.textContent = data.note || '';
+      ranges.hidden = !data.coverage;
+      find('[data-ranges]').textContent = data.coverage || '';
       find('.tc-unit').classList.toggle('tc-lag', stale);
       textStatus(''); updateControls(); chart.timeScale().fitContent();
       unsubscribeRange(chart.timeScale().getVisibleLogicalRange());
@@ -663,6 +740,7 @@
         if (disposed || sequence !== request || err?.name === 'AbortError') return;
         clearChart(); feed = undefined; root.dataset.state = 'error'; updateControls();
         if (err?.status === 401 || err?.status === 403) {
+          root.dataset.state = 'signin';
           const link = document.createElement('a'); link.href = '/'; link.textContent = 'Open desk sign-in';
           textStatus('A desk session is required for chart history. ', link);
         } else if (err?.status === 409) {
