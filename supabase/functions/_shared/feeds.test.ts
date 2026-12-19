@@ -23,6 +23,10 @@ test('family and date come from the subject; the Fable/Opus takeaways and alert 
   assert.equal(feedFamily('GROK CROWDING CHECK — 11 Nov 2026'), 'grok');
   assert.equal(feedFamily('ChatGPT Work — Email Digest — 11 Nov 2026: 140 emails'), 'substack');
   assert.equal(feedFamily('Email Digest — source alert'), null);
+  assert.equal(feedFamily('WATCHDOG — 1 missed: Daily Podcast Digest [Opus] — 2026-12-19'), null);
+  assert.equal(feedFamily('SAMPLE new layout (not ingested): YouTube Digest [Opus 5.5] — 2026-12-19'), null);
+  assert.equal(feedFamily('Re: Podcast Digest [Opus 5.5] — 2026-12-19: 6 new episodes'), null);
+  assert.equal(feedFamily('Podcast Digest [Opus 5.5] — 2026-12-19: 6 new episodes'), 'podcast');
   assert.equal(feedFamily('MACRO TAKEAWAYS [Gemini] — Wed 11 Nov 2026'), 'takeaways'); // since 28 Nov 2026
   assert.equal(feedFamily('MACRO TAKEAWAYS [Fable 5.2] — Wed 11 Nov 2026'), null);
   assert.equal(feedDate('GROK CROWDING CHECK — 11 Nov 2026'), '2026-11-11');
