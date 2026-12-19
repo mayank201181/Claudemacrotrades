@@ -2457,6 +2457,10 @@ a compliance view). Details in `docs/history.md`.
     block (mb.json `thrust`): first 10%+ low of each S&P decline and retests of it, split by a 2.5%+ two-day rebound,
     1950-last year vs 1928-1949 holdout, plus buy-now vs wait-5%-lower. Result: 88% of first lows are broken within 250
     sessions yet 78% are higher a year on; the rebound size flips sign between samples; waiting does not pay. No rule.
+    Double-bottom follow-up (lows within 0.5%, 10-60 sessions apart, then +5%): n=8 since 1950, 7/8 up a year on,
+    low broken 4/8 vs 65% base; median return no better; holdout too small. Job had failed since 19 Dec 01:28 UTC
+    (FRED 403, then ALFRED read timeout): PRs #803/#804 fall back to ALFRED then `miltonberg/tb3ms_seed.csv`; run
+    18:10 UTC green, tab current to the 18 Dec close. The tab is still not in the Desk health watchdog.
 
 99. **One direction across the book and the durable sleeve, R96 (17 Dec 2026 SGT; owner's ask, thread "Stop tactical
     cards opposing durable trades").** a pending Fable card on 17 Dec opposed an open sleeve card on the same underlying; R24 item 3 and R27 item 4 had made a daily-vs-sleeve conflict information only. DONE: the card vetoed
