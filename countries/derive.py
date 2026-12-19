@@ -212,7 +212,9 @@ def _sa_mom(points):
     s = _ser(points)
     out = []
     for i, (d, v) in enumerate(s):
-        prior = [(dd, vv) for dd, vv in s[:i] if dd.year >= d.year - 5]
+        # Use calendar months, so a missing release never extends the window
+        # and month-end conventions (including leap February) don't shift it.
+        prior = [(dd, vv) for dd, vv in s[:i] if 1 <= (d.year - dd.year) * 12 + d.month - dd.month <= 60]
         if len(prior) < 48:
             continue
         overall = sum(vv for _, vv in prior) / len(prior)
