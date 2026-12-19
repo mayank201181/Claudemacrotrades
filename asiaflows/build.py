@@ -4,8 +4,8 @@ site/asiaflows.js draws.
 
 Run: python -m asiaflows.build --out out [--previous prev.json]
 The previous published file is the carry: each run refreshes the latest days and backfills older days in capped
-batches (per-day sources: Naver, TWSE), so the first runs fill history over a few passes. A source that fails keeps
-its carried rows and is listed in errors; the job fails only when every source failed and nothing was carried.
+batches. An unreadable carry stops the job before any refresh or publication. A source that fails during
+the refresh keeps its carried rows and is listed in errors.
 
 Descriptive only: none of these has been tested here as a trading signal.
 """
@@ -13,6 +13,7 @@ import argparse
 import bisect
 import datetime as dt
 import hashlib
+import http.client
 import json
 import math
 import pathlib
@@ -205,15 +206,39 @@ def weekdays(a, b):
         d += dt.timedelta(days=1)
 
 
+def _parse_previous(body):
+    """Reject an empty response or a different JSON file, even on HTTP 200."""
+    state = json.loads(body)
+    raw = state.get("raw") if isinstance(state, dict) else None
+    # These histories are refreshed in batches. Rebuilding from an empty
+    # source map could silently discard older sessions on a successful run.
+    if not isinstance(raw, dict) or not all(raw.get(src) for src in ("twse", "ph", "nsdl")):
+        raise ValueError("Missing incremental history")
+    for rows in raw.values():
+        if not isinstance(rows, dict) or any(not isinstance(row, dict) for row in rows.values()):
+            raise ValueError("Invalid source history")
+    if (not isinstance(state.get("closed_days"), dict) or not isinstance(state.get("nsdl_months"), list)
+            or not isinstance(state.get("panels"), dict)):
+        raise ValueError("Invalid Asia flows carry")
+    return state
+
+
 def load_previous(path):
-    try:
-        if path:
-            return json.loads(pathlib.Path(path).read_text())
-        with urllib.request.urlopen(urllib.request.Request(PREV_URL, headers=S.UA), timeout=60) as r:
-            return json.loads(r.read())
-    except Exception as e:  # noqa: BLE001
-        print(f"no previous file ({type(e).__name__}: {e}); starting fresh", file=sys.stderr)
-        return {}
+    """Retry the published carry only. A local replay must use its specified file."""
+    attempts = 1 if path is not None else 3
+    for attempt in range(attempts):
+        try:
+            if path is not None:
+                return _parse_previous(pathlib.Path(path).read_bytes())
+            with urllib.request.urlopen(urllib.request.Request(PREV_URL, headers=S.UA), timeout=60) as r:
+                return _parse_previous(r.read())
+        except (OSError, http.client.HTTPException, ValueError) as exc:
+            reason = type(exc).__name__
+            if attempt + 1 == attempts:
+                raise RuntimeError(f"Asia flows carry unavailable ({reason}). Publication stopped.") from None
+            delay = 2 ** (attempt + 1)
+            print(f"Asia flows carry read failed ({reason}). Retrying in {delay}s.", file=sys.stderr)
+            time.sleep(delay)
 
 
 def per_day(name, raw, done, today, fetch):
@@ -732,9 +757,14 @@ def main():
     ap.add_argument("--out", default="out")
     ap.add_argument("--previous", default=None, help="path of a previous asiaflows_state.json (default: the published one)")
     a = ap.parse_args()
+    try:
+        previous = load_previous(a.previous)
+    except RuntimeError as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    doc, state, txt = build(previous)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    doc, state, txt = build(load_previous(a.previous))
     (out / "asiaflows.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
     (out / "asiaflows_state.json").write_text(json.dumps(state, separators=(",", ":")) + "\n")
     (out / "asiaflows_summary.txt").write_text(txt)
