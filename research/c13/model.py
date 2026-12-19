@@ -18,7 +18,7 @@ import pandas as pd
 
 KEYS = ("instrument", "frame", "study", "metric", "group", "indicator", "country", "block",
         "direction", "flip", "lead_pctl", "event", "atr_units", "bar_end_utc", "original_signal",
-        "pctl_metric", "a", "b", "adir", "bdir", "tenor", "drho")
+        "pctl_metric", "a", "b", "adir", "bdir", "tenor", "drho", "public_day")
 
 
 def _native(v):

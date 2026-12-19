@@ -251,5 +251,8 @@ def replay(ctx):
             row = _winner(key, possible, i, release)
             if row and not row["stale"]:
                 start = _available(release, target, asset, ctx.sources.get(target, ""))
+                # A settlement can be later than the public report. Freeze
+                # the volatility split at publication, before the entry roll.
+                row["x"]["public_day"] = release.isoformat()
                 ctx.emit(row, target, available=start, note=note,
                          direction=direction(row) if row["signal"] == "FLIP" else None)

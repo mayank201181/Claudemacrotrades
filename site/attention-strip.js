@@ -51,6 +51,59 @@
           measures.every(k => Number.isFinite(h[k]) && Number.isFinite(h[k+'_raw']) &&
             Math.abs(h[k]) < 1e6 && Math.abs(h[k+'_raw']) < 1e9)));
     });
+  function regimePanel(box,o) {
+    const h = o['h'+selected], split = o.regimes;
+    box.replaceChildren();
+    if (!h.n) return;
+    box.append(node('div','af-note','Regime split unavailable for this edition.'));
+    if (!split) return;
+    const ny = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',
+      year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'})
+      .formatToParts(new Date(Date.now())).map(p=>[p.type,p.value]));
+    const close = new Date(ny.year+'-'+ny.month+'-'+ny.day+'T00:00:00Z');
+    if (+ny.hour < 17) close.setUTCDate(close.getUTCDate()-1);
+    while ([0,6].includes(close.getUTCDay())) close.setUTCDate(close.getUTCDate()-1);
+    const states = ['VIX','US10Y'], levels = ['Calm','Mid','Stress'];
+    const paths = split.paths?.[horizons.indexOf(selected)];
+    const obs = split.observed;
+    if (!Array.isArray(paths) || paths.length !== 12 || !obs || !day(o.as_of) ||
+        Date.parse(o.as_of) > +close || !Object.keys(obs).length ||
+        Object.keys(obs).some(s=>!states.includes(s) || !day(obs[s]) || obs[s]>o.as_of)) return;
+    const grid = node('div','af-regimes');
+    grid.append(node('strong','',selected+'d median'), ...levels.map(k=>node('b','',k)));
+    const sources=[];
+    for (const [i,s] of states.entries()) {
+      const name = i ? 'US 10y RV' : s, label = node('b','',name);
+      grid.append(label);
+      let used=0;
+      for (let j=i*6;j<i*6+6;j+=2) {
+        const n=paths[j], med=paths[j+1];
+        if (!count(n) || (n ? !Number.isFinite(med) || Math.abs(med)>=1e6 : med!==null)) return;
+        used+=n;
+        const cell=node('span',n<20?'af-thin':'',n?signed(med,2)+'σ':'—');
+        cell.append(node('small','','n '+n));
+        grid.append(cell);
+      }
+      if (used>h.n || (used && !obs[s])) return;
+      label.append(node('small','',h.n-used+' unknown'));
+      // Remove unfinished sessions from both venue-specific counts. A
+      // SIFMA closure can still be a regular VIX trading day.
+      let age = '';
+      if (obs[s] && window.MacroDeskLag?.calendar) {
+        const countSince = day => window.MacroDeskLag(day,s);
+        const lag = countSince(obs[s])-countSince(close.toISOString().slice(0,10));
+        if (lag>0) age = ' (stale by '+lag+' session'+(lag===1?'':'s')+')';
+      } else if (obs[s]) {
+        const days = (+close-Date.parse(obs[s]))/86400000;
+        if (days>0) age = ' ('+days+'d before NY cutoff)';
+      }
+      sources.push(name+' '+(obs[s] || 'unavailable')+age);
+    }
+    box.replaceChildren(grid, node('div','af-note','Each case uses the preceding US close and its own prior 3y terciles. '+
+      'Rates use 21 daily changes in the 10y Treasury yield. Separate samples, grey below 20. '+
+      'Source histories through '+sources.join(' · ')+'.'));
+  }
+
   function details(panel, r, outcomes) {
     const top = node('div','af-meta');
     let pick;
@@ -74,7 +127,8 @@
       return el;
     };
     const note = node('div','af-note');
-    panel.append(top, content, note);
+    const split = node('div','af-split');
+    panel.append(top, content, note, split);
     function show(o) {
       label.textContent = ['Score ' + o.band, 'through ' + o.as_of].join(' · ');
       const labels = node('div','af-labels');
@@ -115,8 +169,11 @@
       note.textContent = 'Pooled by row type and band.' + quote + ' ' + side +
         ' Median excursions use daily closes. σ = 60d SD × √h. Grey below 20.' + joint;
     }
-    if (pick) pick.onchange = () => show(outcomes[pick.selectedIndex]);
+    const chosen = () => outcomes[pick?.selectedIndex || 0];
+    const update = () => regimePanel(split,chosen());
+    if (pick) pick.onchange = () => { show(chosen()); update(); };
     show(outcomes[0]);
+    return update;
   }
 
   function forward() {
@@ -146,6 +203,7 @@
       panel.id = 'af-panel-' + (++panelId);
       b.setAttribute('aria-controls',panel.id);
       b.setAttribute('aria-expanded','false');
+      let refreshSplit;
       function update() {
         const h = f['h'+selected];
         const summary = h.n ? signed(h.median) + 'σ med · ' + h.up + '↑ ' + h.down + '↓' : 'No matches';
@@ -159,11 +217,12 @@
         b.title = initial.join(' · ');
         b.textContent = summary;
         b.setAttribute('aria-label',r.label + ' · After similar ' + selected+'d · ' + summary + ' · n ' + h.n);
+        refreshSplit?.();
         panel.querySelectorAll('.af-period').forEach(el => el.classList.toggle('af-chosen',+el.dataset.days === selected));
       }
       b.onclick = event => {
         event.stopPropagation();
-        if (!panel.childNodes.length) details(panel, r, outcomes);
+        if (!panel.childNodes.length) refreshSplit = details(panel, r, outcomes);
         panel.hidden = !panel.hidden;
         const detail = panel.closest('tr.af-detail');
         if (detail) detail.hidden = panel.hidden;

@@ -1321,8 +1321,55 @@ def main(cutoff=None):
     except Exception:
         pass
     print()
-    print(analog_line(dt.datetime.now(dt.timezone.utc)))
+    print(analog_line(cutoff))
     print("END OF DESK PACK")
+
+
+def _analog_regimes(idx, now, day, lag):
+    """Optional Basket → SPX → vol-scaled 120 → 60 common sessions."""
+    try:
+        report = idx["analog_context"]["regimes"]
+        states = idx["regimes"]
+        if not (report and report["day"] == day.isoformat()
+                and 0 <= lag <= 7 and states["through"] == idx["as_of"]
+                and idx["as_of"] == (dt.datetime.fromisoformat(idx["cutoff"]).astimezone(
+                    dt.timezone.utc) + dt.timedelta(hours=8)).date().isoformat()):
+            return ""
+        paths = report["split"]
+        n = report["n"]
+        if type(paths) is not list or len(paths) != 12 or type(n) is not int or not 1 <= n <= 5:
+            return ""
+
+        def outcome(size, median):
+            if type(size) is int and size == 0 and median is None:
+                return "—/0"
+            if (type(size) is not int or not 1 <= size <= n
+                    or type(median) not in (int, float) or not abs(median) < 1e6):
+                raise ValueError("Invalid regime estimate")
+            return f"{median:+.2f}/{size}"
+
+        axes = []
+        for key, name, pos in (("VIX", "VIX", 0), ("US10Y", "UST10y RV21", 6)):
+            obs = dt.date.fromisoformat(states["observed"][key])
+            market, = (r for r in idx["universe"] if r["symbol"] == key)
+            due = max(dt.date.fromisoformat(d) for stamp,d in idx["clocks"][market["clock"]]
+                      if stamp <= now.timestamp())
+            if not (day <= obs <= dt.date.fromisoformat(market["last"]) <= due <= now.date()):
+                return ""
+            lag = max(lag, (due-obs).days)
+            pairs = [paths[i:i+2] for i in range(pos, pos+6, 2)]
+            if not 0 < sum(size for size, _ in pairs) <= n:
+                return ""
+            axes.append(name + " " + " ".join(outcome(*pair) for pair in pairs))
+        if lag > 7:
+            return ""
+        stale = f" (max stale by {lag}d)" if lag else ""
+        text = (f"P2 ANALOGS · {day}{stale} · Basket 120 vol-scaled, SPX +60 sessions · "
+                f"median σ/n {outcome(n, report['median'])} · prior 3y calm/mid/stress · " +
+                " · ".join(axes))
+        return text if len(text) <= 240 else ""
+    except (KeyError, TypeError, ValueError, OverflowError, IndexError):
+        return ""
 
 
 def analog_line(now):
@@ -1356,7 +1403,10 @@ def analog_line(now):
                 raise ValueError("invalid block comparison")
             text += (f" · Broad {state} ({(now.date()-state).days}d old, revised, oldest daily {oldest or 'unknown'})"
                      f" · {lo}–{hi}/{base} dates retained dropping one of {b} blocks")
-        return text if len(text)<=280 else heading + " · comparison withheld"
+        if len(text) > 280:
+            return heading + " · comparison withheld"
+        split = _analog_regimes(idx, now, day, lag)
+        return text + ("\n" + split if split else "")
     except Exception:
         return f"{heading} · unavailable as of {now.date()} UTC"
 

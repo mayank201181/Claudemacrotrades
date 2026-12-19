@@ -231,15 +231,27 @@ def _dates(index):
                 gaps=b64encode((v[::2]*16 + v[1::2]).tobytes()).decode("ascii"))
 
 
-def _leg(tape, j, past, tail, k):
+def _leg(tape, j, past, tail, k, keep_extrema=False):
     """Int16 strip for drawing only. Preserve native moves separately."""
     q = tape.values[j-past:j+tail+1, k]
     y = (q - q[past]) * tape.multiplier[j, k]
     sigma = float(tape.sigma[j, k])
     step = float(np.max(abs(y))) / 32767 or 1.
-    return dict(step=step, sigma=sigma,
-                moves={str(h): round(float(y[h+past]*sigma), 6) for h in HORIZONS if h <= tail},
-                data=b64encode(np.rint(y/step).astype("<i2").tobytes()).decode("ascii"))
+    # Preserve the true worst and best closes for int16 display strips.
+    # Unrestricted singles reconstruct the full path from the packed book.
+    extrema = {}
+    if keep_extrema:
+        for h in HORIZONS:
+            if h <= tail:
+                path = y[past:past+h+1] * sigma
+                extrema[str(h)] = [[int(i), round(float(path[i]), 6)]
+                                   for i in (np.argmin(path), np.argmax(path))]
+    leg = dict(step=step, sigma=sigma,
+               moves={str(h): round(float(y[h+past]*sigma), 6) for h in HORIZONS if h <= tail},
+               data=b64encode(np.rint(y/step).astype("<i2").tobytes()).decode("ascii"))
+    if keep_extrema:
+        leg["extrema"] = extrema
+    return leg
 
 
 def daily(frame, units, *, spx=None):
@@ -311,7 +323,8 @@ def daily(frame, units, *, spx=None):
     if not groups:
         return None
 
-    traces = {str(j): dict(past=past, legs=[_leg(draw, j, past, tail, k)
+    keep_extrema = spx is not None or len(draw.names) > 1
+    traces = {str(j): dict(past=past, legs=[_leg(draw, j, past, tail, k, keep_extrema)
                                              for k in range(len(draw.names))])
               for j, (past, tail) in sorted(spans.items())}
     return dict(dates=_dates(draw.dates), legs=list(draw.names),

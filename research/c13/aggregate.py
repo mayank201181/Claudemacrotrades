@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+from analogs import regimes
 from attention import forward
 from attention.hybrid import normalized
 from .outcomes import Outcomes, compact, day_num, select, statistics
@@ -144,6 +145,11 @@ def build(ctx, names, output, *, check_coverage=True):
     table = dict(v=1, as_of=ctx.as_of, basis={"hybrid": assets}, cells={}, yields=set(), signs=event_signs())
     groups, mapping, attrs, missing = {}, {}, set(), set()
     totals = Counter()
+    from .regimes import calendar, known
+    states = calendar(ctx)
+    lookup = regimes.by_date(states) if states else {}
+    if states:
+        table["regimes"] = dict(observed=states["observed"], cells={})
     event_id = 0
     with (
         (output / "events.csv").open("w", newline="", encoding="utf-8") as log,
@@ -155,7 +161,7 @@ def build(ctx, names, output, *, check_coverage=True):
         # GitHub blob limit. No full historical prices or candles are exported.
         events = csv.writer(log, lineterminator="\n")
         events.writerow(["event", "cell", "map", "obs_date", "entry_date", "bar_utc", "score", "sd60",
-                         *[f"r{h}" for h in forward.HORIZONS]])
+                         *[f"r{h}" for h in forward.HORIZONS], "public_day", "vix_tercile", "rates_tercile"])
         excursions = csv.writer(paths, lineterminator="\n")
         excursions.writerow(["event", *[f"{k}{h}" for h in forward.HORIZONS for k in ("mfe", "mae")]])
         joint = csv.writer(pairs, lineterminator="\n")
@@ -172,6 +178,7 @@ def build(ctx, names, output, *, check_coverage=True):
 
         for name in names:
             samples = defaultdict(list)
+            tags = defaultdict(list)
             bases = defaultdict(set)
             kept = set()
             for e, sd, measures in _cohorts(ctx, name, attrs, missing):
@@ -194,6 +201,8 @@ def build(ctx, names, output, *, check_coverage=True):
                 # large opposing moves can have a very small sample mean.
                 row = [event_id, cell, link, e.obs, e.available, e.stamp, e.score, format(sd, ".9g")]
                 path = [event_id]
+                day = known(e)
+                tag = lookup.get(day, (0, 0))
                 for h in forward.HORIZONS:
                     m = measures.get(h)
                     if m is None:
@@ -201,6 +210,8 @@ def build(ctx, names, output, *, check_coverage=True):
                         path.extend(["", ""])
                         continue
                     samples[identity, h].append((day_num(e.available), *m))
+                    if states:
+                        tags[identity, h].append(tag)
                     bases[identity, h].add((e.legs or e.asset, e.year))
                     # The exported endpoint must distinguish both strikes hit
                     # from a sub-threshold move that rounds up to exactly 100.
@@ -209,7 +220,7 @@ def build(ctx, names, output, *, check_coverage=True):
                         raw = str(float(m[0]))
                     row.append(raw)
                     path.extend((format(m[2], ".9g"), format(m[4], ".9g")))
-                events.writerow(row)
+                events.writerow([*row, day, *tag])
                 excursions.writerow(path)
 
             print(f"{name}: {len(kept)} populated groups, {sum(totals.values())} cumulative outcomes", flush=True)
@@ -223,7 +234,7 @@ def build(ctx, names, output, *, check_coverage=True):
                     for h, included in years.items():
                         if (asset, y) in included:
                             controls[h].append(outcomes.baseline(asset, y, h))
-                summaries = []
+                summaries, splits = [], []
                 for h in forward.HORIZONS:
                     points = samples.pop((identity, h), [])
                     if points:
@@ -232,8 +243,14 @@ def build(ctx, names, output, *, check_coverage=True):
                             raise ValueError(f"Missing baseline {identity}")
                     else:
                         control = None
+                    # statistics() sorts in place. Join states before that
+                    # sort, to the same observed and complete horizon paths.
+                    if states:
+                        splits.append(regimes.summarize(tags.pop((identity, h), []), [r[2] for r in points]))
                     summaries.append(statistics(points, control, identity[3], identity[4] == "joint"))
                 record(identity, summaries)
+                if states:
+                    table["regimes"]["cells"][forward.key(identity)] = splits
 
         _catalog(ctx, table, live, missing)
         table["yields"] = sorted(table["yields"])
@@ -299,6 +316,11 @@ def build(ctx, names, output, *, check_coverage=True):
             print(f"{source}: {counts['mapped']}/{len(rows)} primary 5d rows mapped, "
                   f"{counts['empty']} empty, {counts['thin']} thin, {counts['full']} n>=20", flush=True)
     data = json.dumps(table, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")) + "\n"
+    if len(data.encode()) > forward.MAX_BYTES and "regimes" in table:
+        # Preserve the original publication if new coverage consumes the budget.
+        del table["regimes"]
+        print("Regime split withheld: reader budget", flush=True)
+        data = json.dumps(table, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")) + "\n"
     if len(data.encode()) > forward.MAX_BYTES:
         raise ValueError("Forward table exceeded its reader limit")
     (output / "forward_table.json").write_text(data, encoding="utf-8")

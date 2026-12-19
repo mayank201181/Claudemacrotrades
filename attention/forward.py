@@ -171,10 +171,44 @@ def _check_h(h, joint):
         raise ValueError("Invalid share up")
 
 
+def _regime_dates(observed, as_of):
+    if (type(observed) is not dict or not observed or not observed.keys() <= {"VIX", "US10Y"}
+            or any(type(s) is not str or date.fromisoformat(s).isoformat() != s or s > as_of
+                   for s in observed.values())):
+        raise ValueError("Invalid historical regime dates")
+
+
+def _regime_paths(split, counts, observed):
+    # Each horizon has three [n, median σ] pairs per independent axis.
+    # The residual n is unclassified. All subsets must shrink with horizon.
+    if type(split) is not list or len(split) != len(HORIZONS):
+        raise ValueError("Invalid regime horizons")
+    previous = None
+    for n, values in zip(counts, split):
+        if type(values) is not list or len(values) != 12:
+            raise ValueError("Invalid regime columns")
+        sizes = []
+        for axis, offset in (("VIX", 0), ("US10Y", 6)):
+            classified = 0
+            for i in range(offset, offset + 6, 2):
+                size, median = values[i:i+2]
+                if not _count(size) or not (number(median) and abs(median) < 1e6 if size else median is None):
+                    raise ValueError("Invalid regime count or median")
+                classified += size
+                sizes.append(size)
+            if classified > n or (classified and axis not in observed):
+                raise ValueError("Invalid regime coverage")
+            sizes.append(n - classified)
+        if previous and any(x > y for x, y in zip(sizes, previous)):
+            raise ValueError("Inconsistent regime windows")
+        previous = sizes
+
+
 def validate(fwd, as_of=None, *, nested=False):
     """Whitelist the optional field recursively before it reaches a public file."""
     required = {"h2", "h5", "h10", "n", "read", "role", "unit", "direction", "band", "as_of"}
-    if not isinstance(fwd, dict) or set(fwd) - required - (set() if nested else {"others"}) or required - set(fwd):
+    optional = {"regimes"} if nested else {"regimes", "others"}
+    if not isinstance(fwd, dict) or set(fwd) - required - optional or required - set(fwd):
         raise ValueError("Unknown or missing forward fields")
     if (fwd["unit"] not in UNITS or type(fwd["role"]) is not str or fwd["role"] not in ROLES
             or fwd["band"] not in BANDS or type(fwd["as_of"]) is not str
@@ -187,6 +221,12 @@ def validate(fwd, as_of=None, *, nested=False):
         _check_h(fwd[f"h{days}"], fwd["role"] == "joint")
     if not _count(fwd["n"]) or fwd["n"] != fwd["h5"]["n"] or fwd["read"] != fwd["h5"]["read"]:
         raise ValueError("Wrong default horizon")
+    if "regimes" in fwd:
+        split = fwd["regimes"]
+        if type(split) is not dict or set(split) != {"observed", "paths"}:
+            raise ValueError("Invalid regime outcome")
+        _regime_dates(split["observed"], fwd["as_of"])
+        _regime_paths(split["paths"], [fwd[f"h{h}"]["n"] for h in HORIZONS], split["observed"])
     others = fwd.get("others", [])
     if type(others) is not list or len(others) > 2:
         raise ValueError("Unexpected outcomes")
@@ -194,13 +234,15 @@ def validate(fwd, as_of=None, *, nested=False):
     for outcome in others:
         validate(outcome, as_of, nested=True)
         if (outcome["role"] in seen or outcome["band"] != fwd["band"]
-                or outcome["as_of"] != fwd["as_of"]):
+                or outcome["as_of"] != fwd["as_of"]
+                or ("regimes" in outcome and "regimes" in fwd
+                    and outcome["regimes"]["observed"] != fwd["regimes"]["observed"])):
             raise ValueError("Mixed forward editions")
         seen.add(outcome["role"])
 
 
 def validate_table(table):
-    if (type(table) is not dict or set(table) != {"v", "as_of", "cells", "basis", "yields", "signs"}
+    if (type(table) is not dict or set(table) - {"regimes"} != {"v", "as_of", "cells", "basis", "yields", "signs"}
             or type(table["v"]) is not int or table["v"] != 1
             or type(table["basis"]) is not dict or not table["basis"].keys() <= TABS
             or type(table["yields"]) is not list or not all(type(i) is str for i in table["yields"])
@@ -210,6 +252,12 @@ def validate_table(table):
             or type(table["cells"]) is not dict or not table["cells"]
             or date.fromisoformat(table["as_of"]).isoformat() != table["as_of"]):
         raise ValueError("Invalid forward table")
+    if "regimes" in table:
+        split = table["regimes"]
+        if (type(split) is not dict or set(split) != {"observed", "cells"}
+                or type(split["cells"]) is not dict or split["cells"].keys() != table["cells"].keys()):
+            raise ValueError("Invalid regime table")
+        _regime_dates(split["observed"], table["as_of"])
     for assets in table["basis"].values():
         if type(assets) is not dict or not all(u in ("%", "bp") for u in assets.values()):
             raise ValueError("Invalid instrument units")
@@ -222,6 +270,8 @@ def validate_table(table):
             raise ValueError("Invalid forward cell")
         for v in values:
             _check_h(_expand(v, role == "joint"), role == "joint")
+        if "regimes" in table:
+            _regime_paths(split["cells"][name], [v[0] if v else 0 for v in values], split["observed"])
     return table
 
 
@@ -247,7 +297,8 @@ def load_table():
         except (OSError, ValueError, TypeError, OverflowError, HTTPException, RecursionError):
             pass
     today = datetime.now(timezone.utc).date().isoformat()
-    return max((t for t in tables if t["as_of"] <= today), key=lambda t: t["as_of"], default=None)
+    return max((t for t in tables if t["as_of"] <= today),
+               key=lambda t: (t["as_of"], "regimes" in t), default=None)
 
 
 def legacy_key(row):
@@ -288,6 +339,9 @@ def lookup(row, table=None, *, as_of=None):
             result = {f"h{h}": _expand(v, role == "joint") for h, v in zip(HORIZONS, values)}
             result.update(n=result["h5"]["n"], read=result["h5"]["read"], as_of=table["as_of"],
                           band=parts[-1], role=role, unit=unit, direction=parts[3])
+            if "regimes" in table and key(parts) in table["regimes"]["cells"]:
+                split = table["regimes"]
+                result["regimes"] = dict(observed=split["observed"], paths=split["cells"][key(parts)])
             outcomes.append(result)
         if not outcomes:
             return None

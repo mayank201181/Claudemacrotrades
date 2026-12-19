@@ -125,6 +125,16 @@
 .ag-joint tr > :first-child { text-align: left; }
 .ag-joint th i { display: block; width: 17px; background: var(--trace); height: 3px; margin-left: auto; }
 .ag-joint .ag-current { background: var(--accent-soft); }
+.ag-paths { margin: 5px 0; border-block: 1px solid var(--line); }
+.ag-paths table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 7px 0 10px; }
+.ag-paths :is(td,th) { text-align: right; padding: 5px 2px; border-top: 1px solid var(--line);
+  font-size: clamp(11px, 2.7vw, 13px); vertical-align: top; }
+.ag-paths :is(th:first-child,td[colspan]) { text-align: left; }
+.ag-paths td[colspan] { color: var(--muted); padding: 0 2px 6px; border-top: 0; }
+.ag-paths th[scope] { color: var(--trace, var(--ink)); }
+.ag-paths thead th { color: var(--muted); }
+.ag-paths small { font-size: clamp(10px, 2.4vw, 12px); margin-top: 2px; font-weight: 400; }
+.ag-paths p:last-child { margin-bottom: 8px; }
 .ag-legend { margin: 0 0 8px; }
 .ag-entry i, .ag-tip i { display: block; width: 18px; height: 3px; border-radius: 2px; background: var(--trace); }
 .ag-tip i { width: 10px; }
