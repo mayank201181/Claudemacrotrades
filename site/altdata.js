@@ -3,7 +3,7 @@
    economies and seven chokepoints (IMF PortWatch), Hong Kong Mainland arrivals, US withheld taxes). The GitHub job altdata/build.py publishes derived
    comparisons to the alt-data branch (alt.json); this file only reads and draws them. Owner's rule: no raw level on
    its own, every number sits next to a comparison. New series are added in altdata/registry.py only: this file
-   draws any panel by its kind (daily, weekly, level). app.js calls MacroDeskAlt.render(el, deps). */
+   draws any panel by its kind (daily, weekly, level, flash). app.js calls MacroDeskAlt.render(el, deps). */
 (() => {
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/alt-data/alt.json';
   let focus = ''; let studyOpen = false;
@@ -21,6 +21,26 @@
   // Freshness against today's Singapore date and the series' own publication lag (set in the registry).
   function fresh(p) {
     if (!p.as_of) return { ok: false, txt: 'no data' };
+    if (p.kind === 'flash') {
+      const x = p.latest || {}, now = Date.now(), built = Date.parse(data?.built_at);
+      const released = Date.parse(x.released_at), expires = Date.parse(x.expires_at);
+      const observation = new Date(x.date);
+      const prior = new Date(x.date);
+      prior.setUTCMonth(prior.getUTCMonth() - 1);
+      const lag = (Date.parse(String(x.expires_at).slice(0, 10)) - observation) / 86400000;
+      if (!(typeof x.released_at === 'string' && /^\d{4}-\d{2}-(10|20)$/.test(x.date)
+            && x.date === p.as_of && String(p.id).endsWith(x.date.slice(-2))
+            && observation < released && released <= built && built <= now && released < expires
+            && lag === p.max_lag && lag <= 63 && x.previous_date === prior.toISOString().slice(0, 10))) {
+        return { ok: false, txt: 'unverified release' };
+      }
+      if (now >= expires) {
+        const sgtDay = ms => Math.floor((ms + 8 * 3600000) / 86400000);
+        const days = 1 + sgtDay(now) - sgtDay(expires);
+        return { ok: false, txt: `STALE by ${days} day${days === 1 ? '' : 's'} (as of ${x.date})` };
+      }
+      return { ok: true, txt: `as of ${x.date}` };
+    }
     const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Singapore' }));
     const t0 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
     const age = Math.round((t0 - Date.parse(p.as_of + 'T00:00:00Z')) / 86400000);
@@ -323,11 +343,62 @@
       ${grid(keys.slice(0, 12), false)}${grid(keys.slice(12), true)}</details>`;
   }
 
+  // A tab left open over the morning release must stop displaying the last
+  // print even before the next Alt data job runs. No polling or network read.
+  let stopClock = () => {};
+  function watchReleases(doc, panels, draw, now) {
+    stopClock();
+    const deadline = Math.min(...panels.filter(p => p.kind === 'flash')
+      .map(p => Date.parse(p.latest?.expires_at)).filter(ms => ms > now));
+    if (!doc || !Number.isFinite(deadline)) return;
+    let timer;
+    const check = () => {
+      window.clearTimeout(timer);
+      const left = deadline - Date.now();
+      if (left > 0) timer = window.setTimeout(check, Math.min(left, 2147480000));
+      else { stopClock(); draw(); }
+    };
+    doc.addEventListener('visibilitychange', check);
+    stopClock = () => {
+      window.clearTimeout(timer);
+      doc.removeEventListener('visibilitychange', check);
+      stopClock = () => {};
+    };
+    check();
+  }
+
+  function flashTable(p, esc) {
+    const x = p.latest || {};
+    const status = fresh(p);
+    const fallback = (msg) => `<p class="note"><b>${esc(p.name)}</b> · ${esc(msg)}</p>`;
+    if (p.error || !Array.isArray(x.stats) || !x.stats.length || x.stats.some(s => !s)) return fallback('No verified pair of releases');
+    if (!status.ok) return fallback(status.txt + ' · comparison withheld');
+    const rows = x.stats.map((s) => {
+      const pct = s.unit === '% YoY';
+      const complete = [s.value, s.prior, s.change].every(Number.isFinite)
+        && (pct || s.unit === 'JPY bn') && Math.abs(s.value - s.prior - s.change) < 0.00001;
+      const fmt = (v, suffix) => complete ? `${v > 0 ? '+' : ''}${v.toFixed(1)}${suffix}` : '—';
+      const suffix = pct ? '%' : '';
+      return `<tr><td>${esc(s.label)}${pct ? '' : ' (¥bn)'}</td>
+        <td class="num">${fmt(s.value, suffix)}</td><td class="num muted">${fmt(s.prior, suffix)}</td>
+        <td class="num">${fmt(s.change, pct ? 'pp' : 'bn')}</td></tr>`;
+    }).join('');
+    const source = /^https:\/\/www\.customs\.go\.(jp|kr)\//.test(x.url)
+      ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>` : esc(p.source);
+    return `<section data-id="${esc(p.id)}">
+      <b>${esc(p.name)}</b><div class="small muted">Provisional · released ${esc(x.released_at.slice(0, 16).replace('T', ' '))} SGT · ${source}</div>
+      <div class="tablewrap" style="margin-top:4px"><table class="grid" aria-label="${esc(p.name)}"><thead>
+        <tr><th>${esc(p.unit)} YoY</th><th>${esc(x.date)}</th><th>${esc(x.previous_date)}</th><th>1m Δ</th></tr>
+        </thead><tbody>${rows}</tbody></table></div>
+    </section>`;
+  }
+
   function render(el, deps) {
     const { esc, active } = deps;
     const my = ++gen; const live = () => gen === my && active();
     const draw = () => {
       if (!live() || !data) return;
+      const asOf = Date.now();
       const all = [...new Set(data.series.map(economy))].sort();
       if (!all.includes(focus)) focus = '';
       const groups = focus ? [focus] : all;
@@ -355,8 +426,12 @@
         ${groups.map((g) => `<h3 style="margin:14px 0 4px">${esc(g)}</h3>${tables(g)}`).join('')}`;
 
       function tables(g) {
-        const items = selected.filter((p) => economy(p) === g);
-        return [...new Set(items.map((p) => p.kind))].map((kind) => `
+        const panels = selected.filter((p) => economy(p) === g);
+        const flashes = panels.filter(p => p.kind === 'flash');
+        const releases = flashes.length ? `<div class="alt-flashes">${flashes.map(p => flashTable(p, esc)).join('')}</div>
+          <p class="small muted" style="margin:4px 0 10px">${esc(flashes[0].why || '')} A dash means no verified pair.</p>` : '';
+        const items = panels.filter(p => p.kind !== 'flash');
+        return releases + [...new Set(items.map((p) => p.kind))].map((kind) => `
           <div class="tablewrap"><table class="grid"><thead><tr>${head(kind)}</tr></thead><tbody>
           ${items.filter((p) => p.kind === kind).map((p) => {
             const f = fresh(p); const isOpen = open.has(p.id);
@@ -367,6 +442,7 @@
               ${isOpen ? `<tr class="detail"><td colspan="8">${detail(p, esc)}</td></tr>` : ''}`;
           }).join('')}</tbody></table></div>`).join('');
       }
+      watchReleases(el.ownerDocument, selected, draw, asOf);
       const selector = el.querySelector('#altCountry');
       selector.onchange = () => { focus = selector.value; draw(); el.querySelector('#altCountry').focus(); };
       const study = el.querySelector('#altStudy');

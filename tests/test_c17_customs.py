@@ -144,3 +144,72 @@ def test_release_calendar():
         令和8年 (2026年) 1月分 1月29日 2月6日 2月18日 2月分 2月26日 3月6日"""
     assert jp.calendar(cal)[D(2025, 12, 20)] == posted.date()
     assert jp.calendar(cal)[D(2026, 2, 10)] == D(2026, 2, 26)
+
+
+@pytest.fixture
+def japan(monkeypatch):
+    jan20 = JAN.replace(day=20)
+    days = {JAN: D(2026, 1, 29), DEC: D(2025, 12, 25), jan20: D(2026, 2, 6),
+            DEC.replace(day=20): D(2026, 1, 9)}
+    dates = {day: dt.datetime.combine(d, jp.CLOCK) for day, d in days.items()}
+    calendar = {D(2026, 2, 10): D(2026, 2, 26), D(2026, 2, 20): D(2026, 3, 6)}
+    xml = {jp.url(day): jp_xml(day, d) for day, d in days.items()}
+    xml[jp.url(DEC)] = jp_xml(DEC, days[DEC], "4,000,000 4,000,000 0.0 4,400,000 4,000,000 10.0 △400,000 0 -")
+    monkeypatch.setattr(jp, "_dates", lambda: (dates, calendar))
+    monkeypatch.setattr(jp, "download", xml.__getitem__)
+    return dates, calendar, xml
+
+
+def test_mof_latest_eligible_release_and_gap(japan):
+    dates, calendar, xml = japan
+    now = dt.datetime(2026, 2, 5, tzinfo=c.SGT)
+    latest = jp.fetch(10, now)
+    assert latest["date"] == str(JAN)
+    assert latest["expires_at"] == "2026-02-26T07:50+08:00"
+    assert [item["change"] for item in latest["stats"]] == [10, -15, 1000]
+    with pytest.raises(ValueError):
+        jp.fetch(20, now)  # January 20 figures are not out, no prior Nov fixture either
+    assert jp.fetch(20, now + dt.timedelta(days=2))["date"] == "2026-01-20"
+    calendar.clear()
+    assert jp.fetch(10, now)["expires_at"] == "2026-02-20T07:50+08:00"
+    dates.pop(DEC)
+    with pytest.raises(ValueError):
+        jp.fetch(10, now)
+
+
+def test_build_comparisons_are_optional(monkeypatch, japan, korea):
+    from altdata import build
+    specs = [s for s in build.SERIES if s["kind"] == "flash"]
+    assert {s["id"] for s in specs} == {"kr_flash10", "kr_flash20", "jp_flash10", "jp_flash20"}
+    monkeypatch.setattr(build, "SERIES", specs)
+    doc, summary = build.build(today=D(2026, 2, 9))
+    assert doc["errors"] == ["kr_flash20"] and not doc["alerts"]
+    assert "USD YoY (Δ vs 2025-12-10) · Exports/workday +10.0% (+20.0pp)" in summary
+    assert "To China +0.0% (+0.0pp)" in summary
+    assert "Net +600.0 JPY bn (+1000.0bn)" in summary
+    out = json.dumps(doc, allow_nan=False)
+    assert all(needle not in out for needle in ("<tr>", "15,000", "4,400,000", ".hwpx", "fileKey="))
+    spec = next(s for s in specs if s["id"] == "jp_flash10")
+    due = dt.datetime(2026, 2, 26, 7, 50, tzinfo=c.SGT)
+    before = due - dt.timedelta(minutes=1)
+    assert build.one(spec, due.date(), before)["state"] == "current"
+    assert build.one(spec, due.date(), due)["state"] == "STALE by 1 days"
+
+
+def test_health_rechecks_release_clock(korea):
+    from altdata import build
+    from scripts.desk_health import alt_tab
+    spec = next(s for s in build.SERIES if s["id"] == "kr_flash10")
+    built = dt.datetime(2026, 2, 11, 6, 15, tzinfo=c.SGT)
+    result = build.one(spec, built.date(), built)
+    panel = dict(id=spec["id"], kind=spec["kind"], as_of=str(JAN), **result)
+    doc = dict(series=[panel], built_at=built.isoformat())
+    expiry = dt.datetime.fromisoformat(panel["latest"]["expires_at"])
+    assert alt_tab(doc, expiry - dt.timedelta(seconds=1))["status"] == "ok"
+    warned = alt_tab(doc, expiry.astimezone(dt.timezone.utc))
+    assert warned["status"] == "warn" and warned["repair"] is None
+    assert warned["stale"] == ["kr_flash10 2026-01-10"]
+    for broken in ({"expires_at": None}, {"expires_at": "2029-01-04T08:00+08:00"},
+                   {"released_at": expiry.isoformat()}, {"date": "2026-01-20"}):
+        bad = dict(panel, latest={**panel["latest"], **broken})
+        assert alt_tab(dict(doc, series=[bad]), built)["status"] == "warn"

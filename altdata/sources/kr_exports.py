@@ -1,6 +1,7 @@
 """KCS release detail. Workdays and YoY denominators may include revisions."""
 import datetime as dt
 import io
+import math
 import re
 import unicodedata
 from zipfile import ZipFile
@@ -22,7 +23,7 @@ def _rate(raw):
     if not re.fullmatch(RATE, raw):
         raise ValueError("KCS invalid YoY")
     rate = float(re.sub("[△▲−]", "-", raw).replace(",", ""))
-    if rate < -100:
+    if not math.isfinite(rate) or rate < -100:
         raise ValueError("KCS invalid decrease")
     return rate
 
@@ -57,7 +58,7 @@ def daily(text, rows, day):
             published = re.search(r"일평균수출액\[[^\]]+\](" + RATE + r")%(증가|감소|보합)", text)
             if published:
                 reported = _rate(published[1])
-                if abs(reported - value) > .08 or (reported < 0) != (published[2] == "감소"):
+                if abs(reported - value) > .08 or (reported != 0 and (reported < 0) != (published[2] == "감소")):
                     raise ValueError("KCS conflicting daily growth")
                 return reported
             return round(value, 1)
