@@ -24,6 +24,7 @@ RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
 UA = {"User-Agent": "MacroDesk/DeskPack"}
 ATTENTION_PATH = "attention-data/desk_attention.txt"
 ATTENTION_LIMIT = 5000
+SQUEEZE_PATH = "attention-data/desk_attention.json"
 POTENTIAL_PATH = "attention-data/potential_trades.txt"
 EDITION_LIMITS = {ATTENTION_PATH: ATTENTION_LIMIT, POTENTIAL_PATH: 3000}
 # Daily market series are already in the market pack; the Countries section keeps the macro releases.
@@ -34,7 +35,12 @@ SLOW = ("annual", "semiannual", "fiscal monitor", "triennial", "budget", "event"
 def get(path, as_json=True, timeout=60):
     with urllib.request.urlopen(urllib.request.Request(RAW + path, headers=UA), timeout=timeout) as r:
         # Bound both ranked feeds before decoding (up to four UTF-8 bytes per character).
-        b = r.read(4 * EDITION_LIMITS[path] + 1) if path in EDITION_LIMITS else r.read()
+        if path == SQUEEZE_PATH:
+            b = r.read(2_000_001)
+            if len(b) > 2_000_000:
+                raise ValueError("Oversized desk edition")
+        else:
+            b = r.read(4 * EDITION_LIMITS[path] + 1) if path in EDITION_LIMITS else r.read()
     return json.loads(b) if as_json else b.decode("utf-8")
 
 
@@ -240,9 +246,71 @@ def cftc_line(now):
 ATTENTION_MAX_AGE_H = 20
 
 
-def attention_section(now):
+def squeeze_line(now, built):
+    """First active matched leg in desk order, with both observation clocks."""
+    label = f"B0 CROWD CHECK · {built:%Y-%m-%d %H:%M} SGT"
+    unavailable = label + " · unavailable or stale"
+    try:
+        doc = get(SQUEEZE_PATH, timeout=8)
+        if (doc["built_at"] != built.isoformat() or doc["as_of"] != str(built.date())
+                or not dt.timedelta() <= now - built < dt.timedelta(hours=ATTENTION_MAX_AGE_H)
+                or not isinstance(doc["rows"], list) or not len(doc["rows"]) == doc["count"] <= 50):
+            return unavailable
+        sources = doc["squeeze_sources"]
+        if sources["cftc"] is not True or not (sources["trend"] is True or sources["technicals-h4"] is True):
+            return unavailable
+        retired = False
+        for row in doc["rows"]:
+            expiry = row["x"].get("stale_after")
+            if row["stale"] is not False or (expiry and dt.datetime.fromisoformat(expiry) <= now):
+                retired |= bool(row.get("squeezes"))
+                continue
+            for f in row.get("squeezes", []):
+                p, z, net, side = f["pctl"], f["z"], f["net_side"], f["quote_side"]
+                asset, contract = f["asset"], f["contract"]
+                release = dt.datetime.fromisoformat(f["release_utc"])
+                day = dt.date.fromisoformat(f["obs_date"])
+                if (not all(re.fullmatch(r"[A-Z][A-Z0-9_]{1,11}", v) for v in (asset, contract))
+                        or not all(type(v) in (int, float) for v in (p, z))
+                        or not 0 <= p <= 100 or not abs(z) <= 13
+                        or not all(type(v) is int and v in (-1, 0, 1) for v in (side, net, f["tail"]))
+                        or not day < release.date() or release > built):
+                    return unavailable
+                tail = int(z >= 1.8 or p >= 90) - int(z <= -1.8 or p <= 10)
+                inverted = re.fullmatch(r"USD[A-Z]{3}|UST\d+Y", asset)
+                if not tail or f["tail"] != tail or side != (-tail if inverted else tail):
+                    return unavailable
+                group = {"lev": "leveraged funds", "mm": "managed money"}[f["group"]]
+                balance = {1: "long", 0: "flat", -1: "short"}[net]
+                kind = "crowded squeeze" if net == tail else "relative tail only"
+                for c in f["confirmations"]:
+                    end = dt.datetime.fromisoformat(c["bar_end_utc"])
+                    frame = c["frame"]
+                    source = {"D": "trend", "H4": "technicals-h4"}[frame]
+                    if (sources[source] is not True or not release < end <= built
+                            or end.utcoffset() != dt.timedelta() or dt.datetime.fromisoformat(c["stale_after"]) <= now):
+                        retired = True
+                        continue
+                    if c["momentum"] is True:
+                        event = "TL1 momentum turn"
+                    elif (frame == "D" and c["cta"] and c["cta"][0] in
+                          {"ma20", "ma50", "ma100", "ma200", "ma5_35", "donchian20", "donchian55"}):
+                        event = "CTA proxy flip " + c["cta"][0].upper().replace("_", "/")
+                    else:
+                        continue
+                    stamp = f"4H {end:%Y-%m-%d %H:%M} UTC" if frame == "H4" else f"daily {end.date()}"
+                    return (f"{label} · first {kind} by desk rank · CFTC {contract} {day} {group} net {balance}, "
+                            f"3y p{p:.1f} z{z:+.2f} · {asset} tail {'↑' if side > 0 else '↓'} vs "
+                            f"{stamp} {event} {'↓' if side > 0 else '↑'}")
+        return label + (" · expired or unverified matches withheld" if retired else " · no active match on available inputs")
+    except Exception:
+        return unavailable
+
+
+def attention_section(now, *, include_crowd=False):
     return _ranked_section(now, ATTENTION_PATH, "DESK ATTENTION", "B DESK ATTENTION",
-                           "INPUT ONLY: use for commentary and ideas, do not reprint the list (Attention tab has it)")
+                           "INPUT ONLY: use for commentary and ideas, do not reprint the list (Attention tab has it)",
+                           include_crowd=include_crowd)
 
 
 def potential_section(now):
@@ -250,7 +318,7 @@ def potential_section(now):
                            "INPUT: judge, may card as a run-up or event trade with the catalyst named, do not reprint the list")
 
 
-def _ranked_section(now, path, label, title, usage):
+def _ranked_section(now, path, label, title, usage, *, include_crowd=False):
     """Use each publication's own clock and ranked rows in both the pack and bundle section 2g."""
     try:
         text = get(path, as_json=False, timeout=12)
@@ -279,6 +347,8 @@ def _ranked_section(now, path, label, title, usage):
             if (not item or item[1] != str(i) or not row.isprintable()
                     or dt.date.fromisoformat(item[2]) > built.date()):
                 raise ValueError("Invalid rank or observation")
+        if include_crowd:
+            heading = squeeze_line(now, built) + "\n" + heading
         return "\n".join([heading, *rows]) if rows else heading + " · 0 items"
     except Exception:
         return f"{title} · unavailable at {now.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M} UTC"
@@ -746,7 +816,7 @@ def main(cutoff=None):
     except Exception:
         print(f"- Asia turnover comparison unavailable on {today}")
     print()
-    print(attention_section(cutoff))
+    print(attention_section(cutoff, include_crowd=True))
     print()
     print(potential_section(cutoff))
     print()

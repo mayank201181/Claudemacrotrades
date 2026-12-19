@@ -838,6 +838,9 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .att-table th, .att-table tr:not(.af-detail) td { padding: .55rem .35rem; border-bottom: 1px solid var(--line);
   text-align: left; overflow-wrap: anywhere; }
 .att-table .pill { white-space: normal; display: inline-block; max-width: 100%; }
+.att-table .att-squeeze { color: var(--warn); border-color: currentColor; margin: .25rem 0 0; font-weight: 600; }
+.att-crowd { margin-top: .35rem; border-left: 2px solid var(--warn); padding: .15rem 0 .15rem .45rem; }
+.att-crowd > div { margin-top: .15rem; }
 .att-table th { background: var(--panel-2); font-size: .81rem; color: var(--muted); font-weight: 600; }
 .att-table th:first-child { width: 3%; }
 .att-table th:nth-child(2) { width: 8%; }
