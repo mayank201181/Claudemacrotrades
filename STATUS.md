@@ -2396,7 +2396,8 @@ a compliance view). Details in `docs/history.md`.
     UTC weekdays (+23:15 retry) publishes `c09/odds_now.{csv,md}` + signed cache to branch `c09-data`; bundle 3m reads it
     (project file fallback). First runs: 17 Dec close, Q09 now INACTIVE (SPX back to -8% from high), 0 fresh, 7 unknown
     (stale claims/ISM legs, same as C09's own cut; ISM prices-paid leg goes stale 2 Feb 2027). 18 Dec Opus left out the
-    "C09 odds:" footer: gate requires it (PR #710; Drive gate copy 1OVkP31i2Ov6ybJrofUowLgJSva8GxFLi). CHECK 19 Dec footers.
+    "C09 odds:" footer: gate requires it (PR #710; Drive gate copy 1OVkP31i2Ov6ybJrofUowLgJSva8GxFLi). 19 Dec: both books printed
+    it; GitHub cron ran 3 h late so bundle 3m showed 17 Dec as STALE: the 06:07 SGT desk dispatcher now starts c09odds (PR #740).
     R59 email: every evolving line now "joint x% to y% (d) = legs + correl", new section 5 Attention Scanner (PR #642,
     `hybrid/`); R59 body updated in place 17 Dec 11:40 SGT (5-line Takeaways block incl. joint hit rate, legs- vs
     correl-driven read), `supabase/rules/R59_evolving_correlations.sql` notes it. CHECK 18 Dec email + both editions.
