@@ -2652,6 +2652,14 @@ a compliance view). Details in `docs/history.md`.
     and the Research tab (PR #784) stay top level.
     Every tab keeps its `data-tab`, so `?view=grok`, `?view=all` and Attention jumps are unchanged; the group button
     is hidden on single-tab share links. Test `tests/sources_tabs.cjs`. PR #782, Codex clear, merged. 0 Mac visits. DONE.
+117. **Slim the Fable Takeaways email (19 Dec 2026 SGT; owner's walk-through of the Sat 19 Dec edition, thread "Slim the
+    Fable Takeaways email").** Dashboard side LIVE (PR #788): Trades tap shows "Latest note" and "The card in full" from the
+    edition the card was carded in; sub-tabs Study leads, Armed, Washout watch, Book check parse `dash.digests.trade_block`
+    (`site/trade-desk.js`, test `tests/trade_desk_browser.cjs`); CONDITIONAL SETUPS seasonal/CFTC lines on top of the
+    Seasonality and CFTC tabs. Hidden on the standalone Trades share link. EMAIL CHANGES HELD: list E0-E12 (one rule each,
+    revertible alone) in project files `email_slim/fable_email_changes_part1.md`; key fact: the dashboard ingests the attached
+    `_full.html` (Code.gs bodyOf_), so body cuts lose nothing once E0 makes the attachment daily. Waits on his part 2 and his
+    confirmation of the full list. Gemini and Opus unchanged.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
@@ -2812,12 +2820,3 @@ a compliance view). Details in `docs/history.md`.
 - Migrations: the next number is 043 (14 Dec 2026: 001 to 041 applied, 040 and 041 pasted 13 Dec, 042 pasted and read back 14 Dec, Open items 11); older notes: the next number was 040 (038 is in A59 draft PR #357, 039 is the A60 calendar load); the next number was 032 (files 001 to 031 are in `supabase/migrations/`, `ls` 9 Dec). `019_gemini_source.sql` and `020_audit_a14.sql` are not applied yet (Open items 1 and 0c; the live functions still carry the pre-020 bodies, md5 read 9 Dec). `015` exists twice
   (`015_drivers.sql`, `015_grokbot_source.sql`); both are applied, so neither is renamed. 006 to 009 and 015 to 017
   were applied through the SQL editor or `execute_sql`, so the database's own migration list does not show them all.
-
-117. **Slim the Fable Takeaways email (19 Dec 2026 SGT; owner's walk-through of the Sat 19 Dec edition, thread "Slim the
-    Fable Takeaways email").** Dashboard side LIVE (PR #788): Trades tap shows "Latest note" and "The card in full" from the
-    edition the card was carded in; sub-tabs Study leads, Armed, Washout watch, Book check parse `dash.digests.trade_block`
-    (`site/trade-desk.js`, test `tests/trade_desk_browser.cjs`); CONDITIONAL SETUPS seasonal/CFTC lines on top of the
-    Seasonality and CFTC tabs. Hidden on the standalone Trades share link. EMAIL CHANGES HELD: list E0-E12 (one rule each,
-    revertible alone) in project files `email_slim/fable_email_changes_part1.md`; key fact: the dashboard ingests the attached
-    `_full.html` (Code.gs bodyOf_), so body cuts lose nothing once E0 makes the attachment daily. Waits on his part 2 and his
-    confirmation of the full list. Gemini and Opus unchanged.
