@@ -137,8 +137,14 @@ def build(table, history):
         if h:
             for k, g in m["g"].items():
                 rows.append(_candidate(m, h, k, g, as_of, expected))
-    return report(rows, as_of, built_at=meta["generated"], report_date=meta["report_date"],
-                  next_release_utc=meta.get("next_release_utc"))
+    doc = report(rows, as_of, built_at=meta["generated"], report_date=meta["report_date"],
+                 next_release_utc=meta.get("next_release_utc"))
+    try:
+        from attention.squeeze import positioning
+        doc["positioning"] = positioning(table, history)
+    except Exception as exc:  # An optional desk comparison must not cost the tab edition.
+        print("CFTC positioning comparison skipped:", type(exc).__name__)
+    return doc
 
 
 if __name__ == "__main__":

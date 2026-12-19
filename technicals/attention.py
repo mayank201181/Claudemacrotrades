@@ -259,11 +259,47 @@ def scan(meta, tf, frame, tapes, stamp):
                  lambda sid: scored(_breadth(continuous, window, minimum), sid))
 
 
+def _h4_reversals(source):
+    """Keep a TL1 transition only across adjacent, completed NY grid bars."""
+    from attention.squeeze import QUOTES
+
+    out = {}
+    built = pd.Timestamp(source["generated_utc"])
+    for asset, row in source["assets"].items():
+        symbol = ALIASES.get(asset, asset)
+        # The spot metal stand-ins repeat the COMEX futures.
+        if symbol not in QUOTES or asset in {"XAUUSD", "XAGUSD"}:
+            continue
+        try:
+            t = row["trend"]
+            if (row["id"] != asset or row["current"] is not True or row["calendar_year"].get("blocked")
+                    or not t or type(t["s"]) is not int or abs(t["s"]) != 1
+                    or any(type(t[k]) is not int or abs(t[k]) > 2 for k in ("m", "prev_m"))):
+                continue
+            end, previous, hour, trade = (pd.Timestamp(row[k]) for k in
+                ("last_bar_end_utc", "prior_bar_end_utc", "last_hour_end_utc", "last_trade_utc"))
+            if (not previous < end <= built or _h4_expiry(asset, previous) != end
+                    or not end - 4 * HOUR < hour <= end or not end - 4 * HOUR < trade <= built):
+                continue
+            expires = _h4_expiry(asset, end, row)
+            turned = t["m"] == -2 * t["s"] and t["prev_m"] != t["m"]
+            if built >= expires or t["turned"] is not turned:
+                continue
+            out[symbol] = dict(obs_date=str(end.date()), previous=previous.isoformat(),
+                               bar_end_utc=end.isoformat(), observed_utc=min(hour, trade).isoformat(),
+                               stale_after=expires.isoformat(), momentum=t["m"] // 2 if turned else 0)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError, OverflowError):
+            continue
+    return out
+
+
 def audit(doc, source):
     """No tapes, OHLC, unknown strings or mixed releases in the optional file."""
     intraday = source.get("frame") == "H4"
     keys = "as_of built_at count rows" + ("" if intraday else " build_id")
-    fields(doc, keys + " extra_changes", keys.split(), ("rows", "extra_changes"))
+    fields(doc, keys + " extra_changes reversals", keys.split(), ("rows", "extra_changes", "reversals"))
+    if "reversals" in doc:
+        require(intraday and doc["reversals"] == _h4_reversals(source), "Invalid intraday reversals")
     stamp = source["generated_utc" if intraday else "snapshot_utc"]
     require(doc["built_at"] == stamp and doc["as_of"] == stamp[:10] and
             doc.get("build_id") == source.get("build_id"), "Wrong study edition")
@@ -342,6 +378,11 @@ class Scanner:
                 doc["build_id"] = source["build_id"]
                 for item in doc["rows"] + doc.get("extra_changes", []):
                     item["x"]["stale_after"] = _expiry(item["id"], item["x"]["frame"], stamp)
+            if source.get("frame") == "H4":
+                try:
+                    doc["reversals"] = _h4_reversals(source)
+                except Exception as exc:
+                    print("::warning::4H reversal check skipped", type(exc).__name__)
             audit(doc, source)
             write_report(public / "attention.json", doc)
         except Exception as exc:
