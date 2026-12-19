@@ -10,10 +10,10 @@ from .cache import read_meta
 ALIASES={"NASDAQ":"NDX","NIKKEI":"N225","NIFTY50":"NIFTY","FTSE100":"FTSE","GOLD":"XAUUSD","SILVER":"XAGUSD"}
 
 
-# Owner's ask 19 Dec 2026: USDTRY is of no use to the desk (managed, one-way pair), so it leaves every
-# analysis built from this inventory (Hybrid, Vol, Technicals, Analogs and the Attention views that read them).
-# The Historical data archive keeps its bars. To bring it back, empty this set.
-DROPPED={"USDTRY"}
+# Owner's ask 19 Dec 2026: the TRY pairs are of no use to the desk (managed, one-way), so they leave every
+# analysis built from this inventory or Vol's FX list (Hybrid, Vol, Technicals, Analogs and the Attention views
+# that read them). The Historical data archive keeps their bars. To bring one back, take it out of this set.
+DROPPED={"USDTRY","EURTRY","GBPTRY"}
 
 
 def inventory():
