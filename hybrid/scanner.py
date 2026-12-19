@@ -189,12 +189,17 @@ def _sizes(rate):
     return np.array([25.,50.] if rate else [2.,5.])
 
 
+def _valid_levels(x, rate):
+    """A finite zero yield is a valid bp endpoint. Preserve percentage exclusions."""
+    return np.isfinite(x) if rate else np.isfinite(x) & (x != 0)
+
+
 def _targets(x,t,rate,groups):
     ok = groups[:-t]==groups[t:]
     delta = _changes(x,t,rate)[ok]
-    nonzero = x[:-t][ok]!=0
+    valid_entry = _valid_levels(x[:-t][ok], rate)
     cut = _sizes(rate) / (100 if rate else 1)
-    return np.array([np.mean((direction*delta>=k)&nonzero) if len(delta) else np.nan
+    return np.array([np.mean((direction*delta>=k)&valid_entry) if len(delta) else np.nan
                      for direction in (1,-1) for k in cut])
 
 
@@ -219,6 +224,7 @@ def _pair_rows(left, right, recent, ci, kernel):
     x, y, i = np.intersect1d(left[0],right[0],assume_unique=True,return_indices=True)
     pa,pc = left[1][y],right[1][i]
     sizes = _sizes(left[2])
+    va, vc = _valid_levels(pa,left[2]), _valid_levels(pc,right[2])
     by_side = [[],[]]
     for ti,t in enumerate(TENORS):
         if len(x)<t+50:
@@ -228,8 +234,8 @@ def _pair_rows(left, right, recent, ci, kernel):
         if len(starts)<50:
             continue
         at = int(starts.searchsorted(recent))
-        ok_c = (pc[:-t]!=0).astype("u1")
-        ok = ((pa[:-t]!=0)&(pa[t:]!=0)&(pc[t:]!=0)&(ok_c!=0)).astype("u1")
+        ok_c = vc[:-t].astype("u1")
+        ok = (va[:-t] & va[t:] & vc[:-t] & vc[t:]).astype("u1")
         arguments = np.full((2,2,2,len(COLS)-4), np.nan)
         kernel(len(starts),t,at,int(left[2]),int(right[2]),_changes(pa,t,left[2])[covered],_changes(pc,t,right[2])[covered],
                ok[covered],ok_c[covered],left[4][y[:-t]][covered],expiry,sizes,
