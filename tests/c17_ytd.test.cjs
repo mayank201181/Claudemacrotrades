@@ -134,3 +134,13 @@ test('a January book mark beats the old December hourly, never masquerading as a
   assert.deepEqual(malformedFill.r, [null]);
   assert.doesNotMatch(malformedFill.rows, /frozen/);
 });
+
+test('an empty hourly response has no valuation and cannot displace a verified opening', async t => {
+  const replay = desk(t);
+  for (const live of [{}, {as_of: at(1,'02:00'), r: null}, {as_of: at(1,'02:00'), r:' '}]) {
+    const v = await replay([sample('A', {live})], at(2,'03:00'));
+    assert.deepEqual(v.r, [0]);
+    assert.equal(v.sleeves[0].total, 0);
+    assert.match(v.rows, /frozen 2026-12-31/);
+  }
+});

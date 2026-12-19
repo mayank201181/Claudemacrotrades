@@ -85,7 +85,8 @@
   // bar. The final December bar can already say 1 Jan on a Singapore clock.
   function datedMark(t, start, day, ye) {
     if (t.status !== 'open' || day.endsWith('-12-31') ||
-        (t.live && (!(Date.parse(t.live.as_of) < Date.parse(start)) || t.live.daily_close_d >= start))) return null;
+        (amount(t.live?.r) && !(Date.parse(t.live.as_of) < Date.parse(start))) ||
+        (amount(t.live?.daily_r) && t.live.daily_close_d >= start)) return null;
     let latest = null;
     for (const m of t.marks || []) {
       if (valid(m?.d) && m.d >= start && m.d <= day && amount(m.r) && (!latest || m.d >= latest.d)) latest = m;
