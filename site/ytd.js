@@ -81,6 +81,27 @@
     return risk > 0 && Number.isFinite(risk) && Math.round(10000 * (move / risk)) / 10000 === +m.r;
   }
 
+  // A verified opening is a valuation in its own right, never a new hourly
+  // bar. The final December bar can already say 1 Jan on a Singapore clock.
+  function datedMark(t, start, day, ye) {
+    if (t.status !== 'open' || day.endsWith('-12-31') ||
+        (t.live && (!(Date.parse(t.live.as_of) < Date.parse(start)) || t.live.daily_close_d >= start))) return null;
+    let latest = null;
+    for (const m of t.marks || []) {
+      if (valid(m?.d) && m.d >= start && m.d <= day && amount(m.r) && (!latest || m.d >= latest.d)) latest = m;
+    }
+    return latest || ye;
+  }
+
+  // The first NY 17:00 after the New Year holiday is 22:00 UTC on the
+  // next weekday. After that the dated freeze may still be shown, but
+  // cannot certify a current total if the feed has yet to resume.
+  function firstClose(start) {
+    const d = new Date(start + 'T22:00:00Z');
+    do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() % 6 === 0);
+    return +d;
+  }
+
   // Same card on each side, before and after rebasing. Re-read both valuations
   // independently so the residual can expose drift, including rounding.
   function reconcile(pairs, observe, day, start, prevEnd) {
@@ -90,7 +111,11 @@
     const cards = pairs.filter(([,t]) => t.status === 'open' || /^closed/.test(t.status));
     for (const [,t] of cards) keys.set(id(t),(keys.get(id(t)) || 0) + 1);
     for (const [raw, t] of cards) {
-      const before = observe(raw), after = observe(t), name = after.sleeve;
+      const original = observe(raw), after = observe(t), name = after.sleeve;
+      const ye = raw.meta?.['ye'+prevEnd.slice(0,4)];
+      const dated = t.carryMark && t.carry?.src === 'year-end mark' && datedMark(raw,start,day,ye);
+      const openingOnly = dated && dated === ye;
+      const before = dated ? {sleeve:original.sleeve, now:original.now, d:dated.d, r:num(dated.r)} : original;
       if (!sleeves.has(name)) sleeves.set(name, {name, n:0, paired:0, missing:0, stale:0, unpriced:0,
         inception:0, opening:0, realised:bucket(), marked:bucket(), freezes:bucket(), books:bucket(), closingBooks:bucket()});
       const s = sleeves.get(name);
@@ -106,7 +131,7 @@
       const duplicate = d => raw.marks?.filter(m => d10(m?.d) === d).length > 1;
       if (raw.duplicateBookClose || (!freeze && c?.d && duplicate(c.d)) ||
           (t.status === 'open' && before.bar == null && duplicate(before.d))) { s.duplicate = true; continue; }
-      const opening = !c || c.missing ? null : freeze ? raw.meta?.['ye'+prevEnd.slice(0,4)]
+      const opening = !c || c.missing ? null : freeze ? ye
         : raw.marks?.findLast(m => d10(m?.d) === c.d && usable(m,prevEnd));
       const basis = c ? valid(fd) && fd <= prevEnd && !c.missing && valid(c.d) && c.d <= prevEnd &&
         amount(opening?.r) && Number(opening.r) === c.r &&
@@ -126,13 +151,14 @@
         s.closingBooks.dates.push(before.d);
         s.closingBooks.r += before.r;
       }
-      const stale = before.stale || after.stale || (older && !yearClose &&
+      const stale = before.stale || after.stale || (older && !yearClose && !openingOnly &&
         (t.tclass !== 'macro' || Date.parse(day)-Date.parse(after.d) > 7*86400000));
       if (stale) s.stale++;
       const priced = ordered && Number.isFinite(before.r) && Number.isFinite(after.r) &&
-        valid(after.d) && after.d === before.d && after.d >= start && after.d <= day &&
-        (yearClose ? end.d === before.d && +end.r === before.r && verified(raw,end,day,fill,now)
-          : valid(fd) && fd <= after.d) && before.sleeve === name;
+        valid(after.d) && after.d === before.d && after.d <= day && before.sleeve === name &&
+        (openingOnly ? basis && after.d === c.d && after.r === 0
+          : after.d >= start && (yearClose ? end.d === before.d && +end.r === before.r && verified(raw,end,day,fill,now)
+            : valid(fd) && fd <= after.d));
       if (!priced) s.unpriced++;
       if (!basis || stale || !priced) continue;
       s.paired++;
@@ -180,8 +206,23 @@
         result_r: less(t.result_r),
         live: t.live ? { ...t.live, r: less(t.live.r), daily_r: less(t.live.daily_r) } : t.live,
         // Only marks from the new year: an earlier mark minus the base would be a figure nobody booked.
-        marks: (t.marks || []).filter((m) => d10(m.d) >= B).map((m) => ({ ...m, r: less(m.r) })),
+        marks: (t.marks || []).filter((m) => d10(m?.d) >= B).map((m) => ({ ...m, r: less(m.r) })),
       };
+      const dated = hasYe && valid(fd) && fd <= prevEnd && datedMark(t, B, d10(day), ye);
+      if (dated) {
+        // Bound replays to the end of the selected Singapore date.
+        const now = Math.min(observe?.(t).now ?? Date.now(), Date.parse(d10(day) + 'T16:00:00Z') - 1);
+        const fill = tradeTime(t.filled);
+        if ((fill == null || fill <= now) && verified(t, ye, prevEnd, fill, now)) {
+          v.live = null;
+          // A January book value supersedes the freeze. Only the weekly
+          // sleeve can count it in live totals without an hourly quote.
+          const frozen = dated === ye;
+          const stale = frozen ? now >= firstClose(B) : !t.asofOpen &&
+            (t.tclass !== 'macro' || Date.parse(d10(day)) - Date.parse(dated.d) > 7*86400000);
+          v.carryMark = {d:dated.d, mark:num(dated.mark), r:less(dated.r), frozen, stale};
+        }
+      }
       carried.push(v);
       keep(v);
     }
