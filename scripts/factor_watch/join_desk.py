@@ -194,6 +194,7 @@ def main(argv=None):
     ap.add_argument("--now", default="")
     ap.add_argument("--sources", default="", help="one line naming the Factor documents read")
     ap.add_argument("--cache")
+    ap.add_argument("--pending", help="unapplied Factor documents (default: seen_pending.txt beside --positions)")
     ap.add_argument("--list-markets", action="store_true", help="print the market keys and exit")
     a = ap.parse_args(argv)
     if a.list_markets:
@@ -212,6 +213,8 @@ def main(argv=None):
         for k in ("weekly_class", "daily_class"):
             if r.get(k) and r[k] not in CLASSES:
                 problems.append(f"{r.get('id')}: {k} {r[k]!r}")
+    pend_file = a.pending or os.path.join(os.path.dirname(os.path.abspath(a.positions)), "seen_pending.txt")
+    pending = [l.strip() for l in open(pend_file, encoding="utf-8") if l.strip()] if os.path.exists(pend_file) else []
     pri = priors_table(a.priors)
     ta_doc = load_json("trend-data", "ta_summary.json", a.cache, "ta_summary.json")
     ta_rows = {r["asset"]: r for r in (ta_doc or {}).get("rows", [])}
@@ -303,7 +306,9 @@ def main(argv=None):
             "is watching (WATCH). Votes: + agrees with his side, - against. Positioning votes against when the crowd is already on his side.",
             "Prior = his own 2016-2024 record for that pattern / asset class (R79). Rule R105: every POSITION or PENDING row on a market we",
             "cover ends in a card tagged [factor <id>] or a TESTED line ending [factor <id>]; a CONFLICTS row against an open card gets a review line.",
-            ""] + (["INPUT PROBLEMS (rows kept): " + "; ".join(problems), ""] if problems else []) + out + ["", f"END FACTOR WATCH {a.today}"]
+            ""] + (["STATE NOT CURRENT: " + str(len(pending)) + " Factor document(s) found but not yet applied ("
+                     + "; ".join(pending[:5]) + "). His positions may have changed: use these rows as context only, "
+                     "no new [factor] card from this file until they are applied.", ""] if pending else []) + (["INPUT PROBLEMS (rows kept): " + "; ".join(problems), ""] if problems else []) + out + ["", f"END FACTOR WATCH {a.today}"]
     open(a.out, "w", encoding="utf-8").write("\n".join(body) + "\n")
     print(head)
     return 0

@@ -117,6 +117,14 @@ with tempfile.TemporaryDirectory() as d:
     json.dump(bad, open(mj, "w"))
     r4 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--out", os.path.join(d, "docs"),
                          "--media-json", mj, "--days", "36500"], capture_output=True, text=True, timeout=120)
+    pf = os.path.join(d, "seen_pending.txt")
+    check("fetch: failed and held-back documents listed as pending", os.path.exists(pf) and len(open(pf).read().splitlines()) == 2)
+    r5 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "join_desk.py"), "--positions", pos, "--priors", pri,
+                         "--out", out + ".pend", "--today", "2026-12-20", "--now", "06:24", "--cache", cache], capture_output=True, text=True)
+    check("join: pending documents flag STATE NOT CURRENT", r5.returncode == 0 and "STATE NOT CURRENT: 2 Factor document(s)" in open(out + ".pend").read())
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--ack", "factor-update-a.pdf", "interim-b.pdf"],
+                   capture_output=True, text=True)
+    check("ack clears pending", open(pf).read().strip() == "")
     check("fetch: failed download holds back later documents", "FAILED factor-update-a.pdf" in r4.stdout
           and "interim-b" not in r4.stdout.split("FAILED")[1] and "new documents: 0" in r4.stdout)
 

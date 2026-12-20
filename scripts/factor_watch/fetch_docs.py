@@ -43,6 +43,11 @@ def fetch(url: str, timeout=60) -> bytes:
         return r.read()
 
 
+def pending_path(seen_path: str) -> str:
+    """Documents found but not yet applied to positions.tsv (join_desk reads it beside positions.tsv)."""
+    return os.path.join(os.path.dirname(os.path.abspath(seen_path)), "seen_pending.txt")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seen", required=True)
@@ -57,11 +62,16 @@ def main(argv=None):
     seen = set()
     if os.path.exists(a.seen):
         seen = {l.strip() for l in open(a.seen, encoding="utf-8") if l.strip()}
+    pend = pending_path(a.seen)
     if a.ack:
         add = [n.strip().lower() for n in a.ack if n.strip() and n.strip().lower() not in seen]
         with open(a.seen, "a", encoding="utf-8") as f:
             for n in dict.fromkeys(add):
                 f.write(n + "\n")
+        done = seen | set(add)
+        if os.path.exists(pend):
+            keep = [l for l in open(pend, encoding="utf-8") if l.strip() and l.split("|")[-1].strip() not in done]
+            open(pend, "w", encoding="utf-8").writelines(keep)
         print(f"acknowledged: {len(set(add))}")
         return
     if not a.out:
@@ -79,6 +89,10 @@ def main(argv=None):
         names.add(name)
         docs.append({"date": m["date"][:16], "name": name, "url": url, "kind": kind_of(name)})
 
+    # Every unseen document is pending until --ack, whether or not it downloads today.
+    with open(pend, "w", encoding="utf-8") as f:
+        for d in docs:
+            f.write(f"{d['date'][:10]}|{d['kind']}|{d['name']}\n")
     os.makedirs(a.out, exist_ok=True)
     new = []
     for d in docs:
