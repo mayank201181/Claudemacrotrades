@@ -1,0 +1,232 @@
+friday,key,use,source_day,reported_NY,origin
+2019-05-10,W9e65ed2742,source,2019-05-12,,reuters · exact_string_from_quarantined_metadata
+2019-06-14,Wfd4e3af16c,source,2019-06-14,,reuters · exact_string_from_attributed_metadata
+2019-08-16,Wcd4a6aa83b,source,2019-08-17,,reuters · exact_string_from_attributed_metadata
+2019-08-16,W1cbbba3252,source,2019-08-17,,reuters · exact_string_from_quarantined_metadata
+2019-09-13,W016f90ebc4,source,2019-09-14,,reuters · exact_string_from_attributed_metadata
+2019-09-13,Wc051acbb2b,source,2019-09-14,,reuters · exact_string_from_attributed_metadata
+2019-09-13,E41413,source,2019-09-14,,EIA incident-day check only
+2019-10-11,W96aca1f517,source,2019-10-11,,reuters · exact_string_from_quarantined_metadata
+2019-10-11,Wa99fe47ff1,source,2019-10-12,,reuters · exact_string_from_attributed_metadata
+2020-02-21,W32f9e7f7aa,source,2020-02-23,,reuters · exact_string_from_attributed_metadata
+2020-03-27,Wcfab337fc2,source,2020-03-28,,reuters · exact_string_from_attributed_metadata
+2020-05-15,Wc615d668dd,source,2020-05-17,,reuters · exact_string_from_attributed_metadata
+2020-08-28,W8afb2a6676,source,2020-08-30,,reuters · exact_string_from_attributed_metadata
+2020-12-04,W853e7755dd,source,2020-12-05,,reuters · exact_string_from_attributed_metadata
+2021-02-26,W45d8f4922b,source,2021-02-26,,reuters · exact_string_from_attributed_metadata
+2021-02-26,Wbaeb115e08,source,2021-02-27,,reuters · exact_string_from_attributed_metadata
+2021-03-05,Wac00648a01,source,2021-03-07,,reuters · exact_string_from_attributed_metadata
+2021-03-05,W05100597c7,source,2021-03-07,,reuters · exact_string_from_attributed_metadata
+2021-04-02,Wab6e988921,source,2021-04-03,,reuters · exact_string_from_attributed_metadata
+2021-05-28,W74613821c6,source,2021-05-29,,reuters · exact_string_from_attributed_metadata
+2021-07-02,W7983e6591a,source,2021-07-03,,reuters · exact_string_from_attributed_metadata
+2021-07-02,Wa62cea57d5,source,2021-07-03,,reuters · exact_string_from_attributed_metadata
+2021-07-30,Wb32d7e8e2f,source,2021-07-30,,reuters · exact_string_from_attributed_metadata
+2021-07-30,W70c3820a5b,source,2021-07-31,,reuters · exact_string_from_attributed_metadata
+2021-09-03,W020936fc5c,source,2021-09-05,,reuters · exact_string_from_attributed_metadata
+2021-09-03,Wb1efe0a5d4,source,2021-09-05,,reuters · exact_string_from_attributed_metadata
+2021-11-19,W83186bb990,source,2021-11-20,,reuters · exact_string_from_attributed_metadata
+2021-11-19,W3b7b9b5c70,source,2021-11-20,,bloomberg · exact_string_from_attributed_metadata
+2022-03-18,W40b6728f90,source,2022-03-20,,reuters · exact_string_from_attributed_metadata
+2022-03-18,W8b59da8f94,source,2022-03-20,,reuters · exact_string_from_attributed_metadata
+2022-03-18,W81f1559e40,source,2022-03-20,,bloomberg · exact_string_from_attributed_metadata
+2022-03-25,W9b07c688f5,source,2022-03-25,,reuters · exact_string_from_attributed_metadata
+2022-03-25,W7d4761c934,source,2022-03-25,,reuters · exact_string_from_attributed_metadata
+2022-03-25,W1145d0261c,source,2022-03-26,,reuters · exact_string_from_attributed_metadata
+2023-02-17,Wcb358336b3,source,2023-02-18,,reuters · exact_string_from_attributed_metadata
+2023-10-27,W0403d11be8,source,2023-10-27,,reuters · exact_string_from_attributed_metadata
+2023-10-27,W8bb9492bc3,source,2023-10-28,,reuters · exact_string_from_quarantined_metadata
+2023-11-17,B67469584,source,2023-11-19,,BBC feed sample
+2023-11-17,C287,source,2023-11-19,,english.news.cn
+2023-11-17,Q20231119,source,2023-11-19,,Incident-day check only
+2023-11-24,C440,source,2023-11-26,,theguardian.com
+2023-12-01,C516,source,2023-12-03,,nbcsandiego.com
+2023-12-01,C519,source,2023-12-03,,houstonchronicle.com
+2023-12-01,Q20231203,source,2023-12-03,,Incident-day check only
+2023-12-08,Q20231210,source,2023-12-10,,Incident-day check only
+2023-12-15,B67738032,source,2023-12-16,,BBC feed sample
+2023-12-15,C627,source,2023-12-16,,stripes.com
+2023-12-22,Wa9df511f6e,source,2023-12-24,,reuters · exact_string_from_attributed_metadata
+2023-12-22,Q20231223,source,2023-12-23,,Incident-day check only
+2023-12-29,Wd789b62429,source,2023-12-31,,bloomberg · exact_string_from_attributed_metadata
+2023-12-29,W8cbcc3124d,source,2023-12-31,,reuters · exact_string_from_quarantined_metadata
+2023-12-29,B67851897,source,2023-12-31,,BBC feed sample
+2023-12-29,Q20231230,source,2023-12-30,,Incident-day check only
+2024-01-12,W27b0d35f3e,source,2024-01-13,,reuters · exact_string_from_quarantined_metadata
+2024-01-12,B67967233,source,2024-01-13,,BBC feed sample
+2024-01-12,W4b84ae1698,crosscheck,2024-01-12,,reuters · exact_string_from_quarantined_metadata
+2024-01-19,W258a48be35,source,2024-01-19,,reuters · exact_string_from_quarantined_metadata
+2024-01-19,Wbc0c0df822,source,2024-01-20,,reuters · exact_string_from_quarantined_metadata
+2024-01-26,W62528a444d,source,2024-01-28,,reuters · exact_string_from_quarantined_metadata
+2024-01-26,B68122944,source,2024-01-28,,BBC feed sample
+2024-01-26,W68a9f21539,crosscheck,2024-01-26,,reuters · exact_string_from_quarantined_metadata
+2024-02-02,W8754b00008,source,2024-02-03,,reuters · exact_string_from_quarantined_metadata
+2024-02-02,C1758,source,2024-02-03,,news.yahoo.com
+2024-02-09,C1955,source,2024-02-11,,china.org.cn
+2024-02-09,C1958,source,2024-02-11,,voanews.com
+2024-02-16,Wdb50981092,source,2024-02-16,,reuters · exact_string_from_quarantined_metadata
+2024-02-16,W9a52c958e2,source,2024-02-17,,reuters · exact_string_from_quarantined_metadata
+2024-02-16,Q20240218,source,2024-02-18,,Incident-day check only
+2024-02-23,Wdecad13bcb,source,2024-02-24,,reuters · exact_string_from_quarantined_metadata
+2024-02-23,W6ada0936c9,source,2024-02-24,,reuters · exact_string_from_quarantined_metadata
+2024-02-23,Q20240224,source,2024-02-24,,Incident-day check only
+2024-03-01,W25260c7653,source,2024-03-02,,reuters · exact_string_from_quarantined_metadata
+2024-03-01,W0db0353a03,crosscheck,2024-03-02,,reuters · exact_string_from_quarantined_metadata
+2024-03-08,W7a180277ee,source,2024-03-09,,reuters · exact_string_from_quarantined_metadata
+2024-03-08,Wce4d6ff814,source,2024-03-09,,reuters · exact_string_from_quarantined_metadata
+2024-03-08,B68524596,source,2024-03-09,,BBC feed sample
+2024-03-15,Wf0549d3713,source,2024-03-16,,reuters · exact_string_from_quarantined_metadata
+2024-03-15,W04ebd84dde,source,2024-03-17,,reuters · exact_string_from_quarantined_metadata
+2024-03-15,W3854c1c60a,crosscheck,2024-03-15,,reuters · exact_string_from_quarantined_metadata
+2024-03-22,W4a9ed569e2,source,2024-03-23,,reuters · exact_string_from_quarantined_metadata
+2024-03-22,W2f784a60d3,source,2024-03-24,,reuters · exact_string_from_quarantined_metadata
+2024-03-22,Q20240323,source,2024-03-23,,Incident-day check only
+2024-04-05,W982443fdf7,source,2024-04-06,,reuters · exact_string_from_quarantined_metadata
+2024-04-05,W8bb980165d,source,2024-04-07,,reuters · exact_string_from_quarantined_metadata
+2024-04-05,C2148,source,2024-04-06,,swissinfo.ch
+2024-04-05,Q20240406,source,2024-04-06,,Incident-day check only
+2024-04-12,W89c45b98fe,source,2024-04-13,,reuters · exact_string_from_quarantined_metadata
+2024-04-12,Wf1feb891cb,source,2024-04-13,,reuters · exact_string_from_quarantined_metadata
+2024-04-26,W2876fdb75d,source,2024-04-26,,reuters · exact_string_from_quarantined_metadata
+2024-04-26,W75db475a0b,source,2024-04-27,,reuters · exact_string_from_quarantined_metadata
+2024-04-26,B68909912,source,2024-04-27,,BBC feed sample
+2024-04-26,Q20240427,source,2024-04-27,,Incident-day check only
+2024-05-17,W1087dc3723,source,2024-05-18,,bloomberg · exact_string_from_attributed_metadata
+2024-05-17,Q20240518,source,2024-05-18,,Incident-day check only
+2024-05-24,Q20240525,source,2024-05-25,,Incident-day check only
+2024-05-31,W7e4951932d,source,2024-06-01,,reuters · exact_string_from_quarantined_metadata
+2024-05-31,W59ee80d4e0,source,2024-06-01,,reuters · exact_string_from_quarantined_metadata
+2024-05-31,Q20240601,source,2024-06-01,,Incident-day check only
+2024-05-31,Wcd15206d6e,crosscheck,2024-05-31,,reuters · exact_string_from_quarantined_metadata
+2024-06-07,W62cceb6fe1,source,2024-06-09,,reuters · exact_string_from_quarantined_metadata
+2024-06-07,C2458,source,2024-06-09,,mymotherlode.com
+2024-06-07,Q20240609,source,2024-06-09,,Incident-day check only
+2024-06-07,W958df50a9d,crosscheck,2024-06-07,,reuters · exact_string_from_quarantined_metadata
+2024-06-14,W40d46de0db,source,2024-06-16,,reuters · exact_string_from_quarantined_metadata
+2024-06-14,Q20240616,source,2024-06-16,,Incident-day check only
+2024-06-21,W3b0b9124b6,source,2024-06-23,,reuters · exact_string_from_quarantined_metadata
+2024-06-21,W1e8af92681,source,2024-06-23,,reuters · exact_string_from_quarantined_metadata
+2024-06-21,Q20240623,source,2024-06-23,,Incident-day check only
+2024-06-21,W3ee0995f15,crosscheck,2024-06-21,,reuters · exact_string_from_quarantined_metadata
+2024-06-28,W30332cebee,source,2024-06-28,,reuters · exact_string_from_quarantined_metadata
+2024-06-28,W53c3090164,source,2024-06-29,,reuters · exact_string_from_quarantined_metadata
+2024-07-05,W297fc9a6e0,source,2024-07-07,,reuters · exact_string_from_quarantined_metadata
+2024-07-19,W3924bc92bb,source,2024-07-20,,reuters · exact_string_from_quarantined_metadata
+2024-07-19,W3858dae218,source,2024-07-20,,reuters · exact_string_from_quarantined_metadata
+2024-07-19,Q20240720,source,2024-07-20,,Incident-day check only
+2024-08-02,W82fff42aff,source,2024-08-04,,reuters · exact_string_from_quarantined_metadata
+2024-08-02,Waed4111e85,source,2024-08-04,,reuters · exact_string_from_quarantined_metadata
+2024-08-02,Q20240803,source,2024-08-03,,Incident-day check only
+2024-08-30,We252709c33,source,2024-08-31,,reuters · exact_string_from_quarantined_metadata
+2024-08-30,W759a643437,source,2024-08-31,,reuters · exact_string_from_quarantined_metadata
+2024-09-27,W4477fff4e3,source,2024-09-29,,reuters · exact_string_from_quarantined_metadata
+2024-09-27,Wbbcd0bf11e,source,2024-09-29,,reuters · exact_string_from_quarantined_metadata
+2024-10-18,W8256a38cb1,source,2024-10-19,,reuters · exact_string_from_quarantined_metadata
+2024-10-25,W6aa7415962,source,2024-10-26,,reuters · exact_string_from_quarantined_metadata
+2024-11-15,W9838bf33ea,source,2024-11-17,,reuters · exact_string_from_quarantined_metadata
+2024-11-15,Q20241117,source,2024-11-17,,Incident-day check only
+2024-12-20,Wf6c0b79373,source,2024-12-21,,reuters · exact_string_from_quarantined_metadata
+2024-12-20,Wef79203d6c,source,2024-12-22,,reuters · exact_string_from_quarantined_metadata
+2025-03-14,T114167864888304754,source,2025-03-15,2025-03-15T14:29:28.047000-04:00,Presidential post
+2025-03-14,W768f944cc7,source,2025-03-16,,reuters · exact_string_from_quarantined_metadata
+2025-04-25,Wb73e32e63d,source,2025-04-26,,reuters · exact_string_from_quarantined_metadata
+2025-05-16,Wa982d7530e,source,2025-05-16,,reuters · exact_string_from_quarantined_metadata
+2025-05-16,W69122400b9,source,2025-05-17,,reuters · exact_string_from_quarantined_metadata
+2025-06-13,W00a23e91d1,source,2025-06-14,,bloomberg · exact_string_from_attributed_metadata
+2025-06-13,W730f58378b,source,2025-06-15,,reuters · exact_string_from_quarantined_metadata
+2025-06-13,W3ff195e1fa,crosscheck,2025-06-13,,bloomberg · exact_string_from_attributed_metadata
+2025-06-20,T114724035571020048,source,2025-06-21,2025-06-21T19:50:59.225000-04:00,Presidential post
+2025-06-20,W36acbb684f,source,2025-06-22,,bloomberg · exact_string_from_attributed_metadata
+2025-07-04,Wd29eb06674,source,2025-07-06,,reuters · exact_string_from_quarantined_metadata
+2025-07-04,W6d4d23a909,source,2025-07-06,,reuters · exact_string_from_quarantined_metadata
+2025-08-15,W728096e660,source,2025-08-17,,reuters · exact_string_from_quarantined_metadata
+2025-10-17,We949ad60cd,source,2025-10-18,,reuters · exact_string_from_quarantined_metadata
+2025-10-17,W71bbe850dc,source,2025-10-18,,reuters · exact_string_from_quarantined_metadata
+2025-12-05,C4341,source,2025-12-07,,theguardian.com
+2026-02-27,W080ef453a3,source,2026-02-28,,reuters · exact_string_from_quarantined_metadata
+2026-02-27,Wbbac893827,source,2026-03-01,,reuters · exact_string_from_quarantined_metadata
+2026-02-27,U5,source,2026-03-01,2026-03-01T09:12:12-05:00,Attack · Gulf of Oman
+2026-02-27,U6,source,2026-03-01,2026-03-01T09:14:13-05:00,Attack · Strait of Hormuz
+2026-02-27,C4947,source,2026-03-01,,worldoil.com
+2026-03-06,U15,source,2026-03-08,2026-03-08T14:18:38-04:00,Attack · Strait of Hormuz
+2026-03-13,T116224324444349237,source,2026-03-13,2026-03-13T18:54:10.624000-04:00,Presidential post
+2026-03-13,W3bd81c620d,source,2026-03-14,,reuters · exact_string_from_quarantined_metadata
+2026-03-13,Wb1a9b36580,source,2026-03-14,,bloomberg · exact_string_from_attributed_metadata
+2026-03-20,U26,source,2026-03-21,2026-03-21T20:27:14-04:00,Suspicious Activity · Southern Arabian Gulf
+2026-03-20,Wd4ee097a1c,source,2026-03-22,,reuters · exact_string_from_quarantined_metadata
+2026-03-27,W4714edf68e,source,2026-03-28,,reuters · exact_string_from_quarantined_metadata
+2026-03-27,W009bb825e9,source,2026-03-28,,reuters · exact_string_from_attributed_metadata
+2026-04-03,We5c816f10d,source,2026-04-04,,reuters · exact_string_from_quarantined_metadata
+2026-04-03,W3a887f7491,source,2026-04-05,,bloomberg · exact_string_from_attributed_metadata
+2026-04-10,U34,source,2026-04-12,2026-04-12T09:12:08-04:00,Suspicious Activity · Southern Red Sea
+2026-04-10,C5852,source,2026-04-12,,aninews.in
+2026-04-17,U37,source,2026-04-18,2026-04-18T06:51:03-04:00,Attack · Strait of Hormuz
+2026-04-17,U38,source,2026-04-18,2026-04-18T08:45:12-04:00,Attack · Strait of Hormuz
+2026-04-17,W33f5f145df,source,2026-04-18,,reuters · exact_string_from_attributed_metadata
+2026-04-17,T116433000897070863,source,2026-04-19,2026-04-19T15:23:20.602000-04:00,Presidential post
+2026-05-01,U50,source,2026-05-03,2026-05-03T10:47:55-04:00,Attack · Strait of Hormuz
+2026-05-08,U56,source,2026-05-10,2026-05-10T01:32:17-04:00,Attack · Persian Gulf
+2026-05-08,W9f2c08dad8,source,2026-05-10,,bloomberg · exact_string_from_attributed_metadata
+2026-06-05,C6137,source,2026-06-06,,khaama.com
+2026-06-05,W496fd045e6,source,2026-06-06,,reuters · exact_string_from_quarantined_metadata
+2026-06-05,W87f3062b96,crosscheck,2026-06-05,,reuters · exact_string_from_quarantined_metadata
+2026-06-12,U68,source,2026-06-13,2026-06-13T07:19:02-04:00,Attack · Strait of Hormuz
+2026-06-19,W323ccb6207,source,2026-06-20,,reuters · exact_string_from_quarantined_metadata
+2026-06-26,U76,source,2026-06-27,2026-06-27T05:38:40-04:00,Attack · Strait of Hormuz
+2026-06-26,W2cf929595f,source,2026-06-27,,bloomberg · exact_string_from_attributed_metadata
+2026-06-26,T116824603632739697,source,2026-06-27,2026-06-27T19:13:04.138000-04:00,Presidential post
+2026-07-03,U79,source,2026-07-05,2026-07-05T04:57:50-04:00,Attack · Southern Red Sea
+2026-07-10,U83,source,2026-07-11,2026-07-11T19:42:19-04:00,Attack · Strait of Hormuz
+2026-07-10,W93878df53e,source,2026-07-12,,reuters · exact_string_from_quarantined_metadata
+2026-07-10,W519e4e16ff,source,2026-07-12,,bloomberg · exact_string_from_attributed_metadata
+2026-07-17,F9683964,source,2026-07-18,2026-07-18T06:01:43-04:00,FinancialJuice
+2026-07-17,We93eaf9fcf,source,2026-07-18,,bloomberg · exact_string_from_attributed_metadata
+2026-07-24,F9693650,source,2026-07-25,2026-07-25T08:01:51-04:00,FinancialJuice
+2026-07-24,F9694044,source,2026-07-26,2026-07-26T08:12:01-04:00,FinancialJuice
+2026-07-24,W4b50b72f9d,source,2026-07-25,,reuters · exact_string_from_quarantined_metadata
+2026-07-24,F9693080,crosscheck,2026-07-24,2026-07-24T15:37:01-04:00,FinancialJuice
+2026-07-31,U101,source,2026-07-31,2026-07-31T22:50:24-04:00,Attack · Strait of Hormuz
+2026-07-31,F9703493,source,2026-07-31,2026-07-31T22:54:16-04:00,FinancialJuice
+2026-07-31,Wadd3f1cb03,source,2026-08-01,,reuters · exact_string_from_quarantined_metadata
+2026-08-07,U108,source,2026-08-08,2026-08-08T09:20:37-04:00,Attack · Strait of Hormuz
+2026-08-07,F9713379,source,2026-08-08,2026-08-08T09:09:19-04:00,FinancialJuice
+2026-08-07,W81c7192319,source,2026-08-09,,reuters · exact_string_from_quarantined_metadata
+2026-08-14,U113,source,2026-08-15,2026-08-15T01:46:38-04:00,Attack · Strait of Hormuz
+2026-08-14,F9722664,source,2026-08-15,2026-08-15T01:53:54-04:00,FinancialJuice
+2026-08-28,U122,source,2026-08-30,2026-08-30T12:26:13-04:00,Attack · Strait of Hormuz
+2026-08-28,F9741967,source,2026-08-30,2026-08-30T12:24:07-04:00,FinancialJuice
+2026-09-04,F9751356,source,2026-09-05,2026-09-05T09:40:44-04:00,FinancialJuice
+2026-09-04,F9751456,source,2026-09-05,2026-09-05T15:37:58-04:00,FinancialJuice
+2026-09-11,U134,source,2026-09-12,2026-09-12T20:57:09-04:00,Attack · Strait of Hormuz
+2026-09-11,F9760652,source,2026-09-12,2026-09-12T21:00:40-04:00,FinancialJuice
+2026-09-11,F9759757,crosscheck,2026-09-11,2026-09-11T12:32:32-04:00,FinancialJuice
+2026-09-18,F9770529,source,2026-09-19,2026-09-19T13:01:05-04:00,FinancialJuice
+2026-09-18,F9770574,source,2026-09-19,2026-09-19T15:39:08-04:00,FinancialJuice
+2026-10-02,U149,source,2026-10-02,2026-10-02T19:13:20-04:00,Attack · Strait of Hormuz
+2026-10-02,U150,source,2026-10-04,2026-10-04T02:00:00-04:00,Attack · Strait of Hormuz
+2026-10-02,F9790845,source,2026-10-04,2026-10-04T09:02:44-04:00,FinancialJuice
+2026-10-09,U162,source,2026-10-10,2026-10-10T18:07:56-04:00,Attack · Strait of Hormuz
+2026-10-09,U164,source,2026-10-11,2026-10-11T09:04:49-04:00,Attack · Strait of Hormuz
+2026-10-09,F9800609,source,2026-10-11,2026-10-11T11:41:50-04:00,FinancialJuice
+2026-10-09,F9800627,source,2026-10-11,2026-10-11T12:03:37-04:00,FinancialJuice
+2026-10-16,U176,source,2026-10-17,2026-10-17T09:19:07-04:00,Attack · Gulf of Aden
+2026-10-16,U177,source,2026-10-18,2026-10-18T00:29:16-04:00,Attack · Strait of Hormuz
+2026-10-16,F9810170,source,2026-10-18,2026-10-18T00:22:52-04:00,FinancialJuice
+2026-10-23,F9820030,source,2026-10-24,2026-10-24T15:02:01-04:00,FinancialJuice
+2026-10-23,F9819821,source,2026-10-24,2026-10-24T04:56:17-04:00,FinancialJuice
+2026-10-30,U191,source,2026-11-01,2026-11-01T13:15:34-05:00,Attack · Strait of Hormuz
+2026-10-30,F9831589,source,2026-11-01,2026-11-01T15:03:06-05:00,FinancialJuice
+2026-11-06,U200,source,2026-11-08,2026-11-08T05:39:57-05:00,Attack · Strait of Hormuz
+2026-11-06,F9842031,source,2026-11-07,2026-11-07T10:33:59-05:00,FinancialJuice
+2026-11-06,F9842446,source,2026-11-08,2026-11-08T11:43:57-05:00,FinancialJuice
+2026-11-13,U205,source,2026-11-15,2026-11-15T06:52:00-05:00,Attack · Southern Arabian Gulf
+2026-11-13,F9852173,source,2026-11-14,2026-11-14T05:14:45-05:00,FinancialJuice
+2026-11-20,U216,source,2026-11-21,2026-11-21T03:17:15-05:00,Attack · Strait of Hormuz
+2026-11-20,F9863491,source,2026-11-22,2026-11-22T11:35:42-05:00,FinancialJuice
+2026-11-27,F9871499,source,2026-11-28,2026-11-28T14:41:20-05:00,FinancialJuice
+2026-11-27,F9871510,source,2026-11-28,2026-11-28T16:27:13-05:00,FinancialJuice
+2026-12-04,U231,source,2026-12-05,2026-12-05T03:26:07-05:00,Attack · Gulf of Oman
+2026-12-04,U234,source,2026-12-06,2026-12-06T07:00:38-05:00,Attack · Gulf of Oman
+2026-12-04,F9881325,source,2026-12-05,2026-12-05T03:39:15-05:00,FinancialJuice
+2026-12-11,U240,source,2026-12-11,2026-12-11T19:22:16-05:00,Attack · Strait of Hormuz
+2026-12-11,F9891786,source,2026-12-12,2026-12-12T15:33:47-05:00,FinancialJuice
