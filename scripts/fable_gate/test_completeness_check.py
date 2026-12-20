@@ -68,6 +68,8 @@ BODY = ("<div><p>Built 07:40 SGT</p><h2>TRADES</h2><p>long USDKRW filled</p><h2>
         "<p>Full edition attached · gate on full file: PASS (36 items) · dashboard: Trades, Next 48h, Attention, Themes.</p></div>")
 cases += [
     ("R102 one-email body passes", BODY, 0, []),
+    ("R104 body without the market-wrong block passes",
+     BODY.replace("<h2>WHAT COULD THE MARKET BE GETTING WRONG?</h2>", "<h2>CORRELATION SHIFTS</h2>"), 0, []),
     ("footer reply instructions are not a placeholder",
      page(footer_extra=" · Reply with the [numbers] that mattered · drop Qnn · add: &lt;question&gt; · drop Tnn"), 0),
     ("R102 body without its 60 seconds fails", BODY.replace("THE LAST 24H IN 60 SECONDS", "NEWS"), 2, []),

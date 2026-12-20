@@ -87,7 +87,8 @@ OPUS_FOOTER = list(COMMON_FOOTER)
 # A body that says so ("gate on full file: PASS") and carries no READ FIRST box is checked as a body: the two kept
 # sections and that footer line; the time, skip and placeholder checks still run on it. The full file is never a body.
 BODY_MARK = re.compile(r"gate on full file:\s*PASS\b", re.I)
-BODY_SECTIONS = ["THE LAST 24H IN 60 SECONDS", "WHAT COULD THE MARKET BE GETTING WRONG?"]
+# R104 (20 Dec 2026, owner): "What could the market be getting wrong?" no longer prints in the body; the full file keeps it.
+BODY_SECTIONS = ["THE LAST 24H IN 60 SECONDS"]
 
 
 def is_body(text: str, book: str) -> bool:
