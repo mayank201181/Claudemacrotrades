@@ -134,6 +134,15 @@ with tempfile.TemporaryDirectory() as d:
     subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--out", os.path.join(d, "docs"),
                     "--media-json", mj, "--days", "36500"], capture_output=True, text=True)
     check("fetch: next good discovery clears the marker", open(pf).read().strip() == "")
+    # A pending document that drops out of the media list stays pending and is retried from its stored URL.
+    open(pf, "w").write("2026-11-01T00:00|WEEKLY|old-weekly.pdf|http://127.0.0.1:9/old-weekly.pdf\n")
+    r7 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--out", os.path.join(d, "docs"),
+                         "--media-json", mj, "--days", "1"], capture_output=True, text=True, timeout=120)
+    check("fetch: pending outside the window is kept and retried", "FAILED old-weekly.pdf" in r7.stdout
+          and "old-weekly.pdf" in open(pf).read())
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--ack", "old-weekly.pdf"],
+                   capture_output=True, text=True)
+    check("ack clears the kept pending entry", open(pf).read().strip() == "")
     check("fetch: failed download holds back later documents", "FAILED factor-update-a.pdf" in r4.stdout
           and "interim-b" not in r4.stdout.split("FAILED")[1] and "new documents: 0" in r4.stdout)
 

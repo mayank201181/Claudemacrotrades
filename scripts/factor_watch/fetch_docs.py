@@ -70,7 +70,7 @@ def main(argv=None):
                 f.write(n + "\n")
         done = seen | set(add)
         if os.path.exists(pend):
-            keep = [l for l in open(pend, encoding="utf-8") if l.strip() and l.split("|")[-1].strip() not in done]
+            keep = [l for l in open(pend, encoding="utf-8") if l.strip() and l.split("|")[2].strip() not in done]
             open(pend, "w", encoding="utf-8").writelines(keep)
         print(f"acknowledged: {len(set(add))}")
         return
@@ -101,11 +101,20 @@ def main(argv=None):
             continue
         names.add(name)
         docs.append({"date": m["date"][:16], "name": name, "url": url, "kind": kind_of(name)})
+    # A document still pending from an earlier run stays pending even if it has left the window or the API page:
+    # retry it from the URL kept in the pending file until it is acknowledged.
+    if os.path.exists(pend):
+        for l in open(pend, encoding="utf-8"):
+            f = l.rstrip("\n").split("|")
+            if len(f) >= 4 and f[1] != "DISCOVERY" and f[2] not in seen and f[2] not in names:
+                names.add(f[2])
+                docs.append({"date": f[0], "name": f[2], "url": "|".join(f[3:]), "kind": f[1]})
+    docs.sort(key=lambda d: d["date"])
 
     # Every unseen document is pending until --ack, whether or not it downloads today.
     with open(pend, "w", encoding="utf-8") as f:
         for d in docs:
-            f.write(f"{d['date'][:10]}|{d['kind']}|{d['name']}\n")
+            f.write(f"{d['date']}|{d['kind']}|{d['name']}|{d['url']}\n")
     os.makedirs(a.out, exist_ok=True)
     new = []
     for d in docs:

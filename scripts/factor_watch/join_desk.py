@@ -307,7 +307,7 @@ def main(argv=None):
             "Prior = his own 2016-2024 record for that pattern / asset class (R79). Rule R105: every POSITION or PENDING row on a market we",
             "cover ends in a card tagged [factor <id>] or a TESTED line ending [factor <id>]; a CONFLICTS row against an open card gets a review line.",
             ""] + (["STATE NOT CURRENT: " + str(len(pending)) + " Factor document(s) found but not yet applied ("
-                     + "; ".join(pending[:5]) + "). His positions may have changed: use these rows as context only, "
+                     + "; ".join("|".join(x.split("|")[:3]) for x in pending[:5]) + "). His positions may have changed: use these rows as context only, "
                      "no new [factor] card from this file until they are applied.", ""] if pending else []) + (["INPUT PROBLEMS (rows kept): " + "; ".join(problems), ""] if problems else []) + out + ["", f"END FACTOR WATCH {a.today}"]
     open(a.out, "w", encoding="utf-8").write("\n".join(body) + "\n")
     print(head)
