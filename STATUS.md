@@ -2772,6 +2772,8 @@ a compliance view). Details in `docs/history.md`.
     project-files copy: subscription content stays out of this public repo). `docs/factor_watch.md`.
     Not done: Gemini Carbon/Neon prompts get no R105 paragraph (they see bundle 3n only). CHECK Mon 21 Dec: task ran
     (status.csv), bundle 3n present, both Takeaways print the FACTOR WATCH table and footer, gate PASS. Review 31 Jan 2027.
+    Codex (PR #812): eight P1s fixed (overdue CFTC, unmatched confluence, stale snapshots, ack after apply, ordered
+    downloads, STATE NOT CURRENT for unapplied/failed documents, no Factor positions in the repo); clear on 15a5af2.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
