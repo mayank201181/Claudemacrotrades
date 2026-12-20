@@ -2689,8 +2689,9 @@ a compliance view). Details in `docs/history.md`.
     "Reply with ... add: <question>" no longer trips R101 (Drive copy 1o5wxkmr..., project files `fable_gate/`). Themes tab:
     each theme shows its source links (press, X, Substack, YouTube, podcasts, Slack) as chips and opens in place, grey text
     made readable, "Open all" button (`site/themes-view.js`). He kept the "what could the market be getting wrong" block in
-    the body (card, 19 Dec). CHECK Sun 20 Dec: body layout, attachment present, dashboard row full, backstop
-    PASS. Gemini and Opus unchanged.
+    the body (card, 19 Dec). CHECKED Sun 20 Dec 09:30 SGT: first R102 edition sent 07:44 SGT
+    as one email (30-item 60 seconds, plain trade names, one trade table incl. the 3-month book, no READ FIRST, no themes),
+    `_full.html` attached, dashboard row full (6 themes with sources, trade block), backstop PASS in body mode. Gemini and Opus unchanged.
 
 118. **Seasonal stories: whole-year 4x4 screen + Gemini research (19 Dec 2026 SGT; owner's ask, thread "Explain strong
     seasonals with Gemini web research").** LIVE: `seasonality/screen.py` runs inside the History job (PR #783): forward
