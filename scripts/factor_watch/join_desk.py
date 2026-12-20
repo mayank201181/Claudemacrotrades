@@ -24,7 +24,7 @@ other side votes for). CONFIRMS: score >= 3 and positioning not against. CONFLIC
 These are descriptions of the desk's own reads, not a model; the Takeaways decide (R85 judgment, R105).
 Standard library only. Never prints Brandt's text beyond the short note the run wrote.
 """
-import argparse, base64, csv, json, math, os, statistics, struct, sys, urllib.request
+import argparse, base64, csv, datetime as dt, json, math, os, statistics, struct, sys, urllib.request
 
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/{branch}/{path}"
 UA = {"User-Agent": "desk-factor-watch/1.0"}
@@ -58,6 +58,10 @@ MARKETS = {
 STATUSES = {"POSITION", "PENDING", "WATCH", "EXITED", "NO_VIEW"}
 CLASSES = {"hs_top", "hs_bottom", "cont_hs", "rectangle", "sym_tri", "asc_tri", "desc_tri", "wedge_channel", "cup_handle",
            "double", "flag_pennant", "rounding", "broadening", "trend_line", "retest", "other"}
+# Freshness: ta_summary runs every day (weekends too); analogs cut at the last US close, so a long weekend
+# plus a holiday leaves up to 4-5 calendar days. Older inputs cast no vote and are named in INPUT PROBLEMS.
+TA_MAX_AGE = 2
+ANALOG_MAX_AGE = 5
 WEAK = {"sym_tri", "desc_tri", "retest", "broadening"}  # R79 low-hit-rate classes (weekly)
 
 
@@ -70,6 +74,13 @@ def load_json(branch, path, cache, cache_name):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read())
     except Exception:
+        return None
+
+
+def age_days(iso, today):
+    try:
+        return (today - dt.date.fromisoformat(iso[:10])).days
+    except (TypeError, ValueError):
         return None
 
 
@@ -197,6 +208,14 @@ def main(argv=None):
     ta_doc = load_json("trend-data", "ta_summary.json", a.cache, "ta_summary.json")
     ta_rows = {r["asset"]: r for r in (ta_doc or {}).get("rows", [])}
     ta_asof = (ta_doc or {}).get("run_date", "FAILED")
+    today = dt.date.fromisoformat(a.today)
+    ta_age = age_days(ta_asof, today)
+    if ta_rows and (ta_age is None or ta_age > TA_MAX_AGE):
+        # An old snapshot keeps status "fresh" from its own run day: never vote with it.
+        problems.append(f"ta_summary run_date {ta_asof} is {ta_age if ta_age is not None else '?'} days old "
+                        f"(max {TA_MAX_AGE}): Trend/Technicals/CFTC votes dropped")
+        ta_rows = {}
+    stale_analogs = []
 
     out, counts, notes = [], {"CONFIRMS": 0, "MIXED": 0, "CONFLICTS": 0, "NO DESK DATA": 0}, []
     analog_dates = set()
@@ -206,6 +225,11 @@ def main(argv=None):
         ta_id, an_id, cls = MARKETS.get(mk, (mk if mk in ta_rows else None, None, ""))
         ta = ta_rows.get(ta_id) if ta_id else None
         an_book = load_json("analogs-data", f"assets/{an_id}.json", a.cache, f"analogs/{an_id}.json") if an_id else None
+        if an_book:
+            an_age = age_days((an_book.get("cutoff") or "")[:10], today)
+            if an_age is None or an_age > ANALOG_MAX_AGE:
+                stale_analogs.append(f"{an_id} cutoff {(an_book.get('cutoff') or '?')[:10]}")
+                an_book = None
         an = analog_read(an_book) if an_book else None
         px = proxy_trend(an_book) if (an_book and not ta) else None
         if an_book and an_book.get("cutoff"):
@@ -261,6 +285,8 @@ def main(argv=None):
         if r.get("note"):
             out.append(f"   his note: {r['note'][:200]}")
 
+    if stale_analogs:
+        problems.append(f"analogs older than {ANALOG_MAX_AGE} days, no analog/proxy vote: " + ", ".join(sorted(set(stale_analogs))))
     head = (f"FACTOR WATCH built {a.today} {a.now} SGT | rows {len(rows)} | CONFIRMS {counts['CONFIRMS']} · "
             f"MIXED {counts['MIXED']} · CONFLICTS {counts['CONFLICTS']} · NO DESK DATA {counts['NO DESK DATA']}")
     body = [head,

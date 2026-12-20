@@ -75,6 +75,14 @@ with tempfile.TemporaryDirectory() as d:
     ta["cftc"]["late"] = False
     v2, _, votes2 = judge({"dir": "1"}, ta, None)
     check("fresh CFTC against crowd still votes", votes2["pos"] == 1)
+    # Stale snapshots: an old ta_summary or analogs book casts no vote and is named.
+    r3 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "join_desk.py"), "--positions", pos, "--priors", pri,
+                         "--out", out + ".stale", "--today", "2027-01-20", "--now", "06:24", "--cache", cache],
+                        capture_output=True, text=True)
+    t3 = open(out + ".stale").read() if r3.returncode == 0 else ""
+    check("stale ta_summary: votes dropped and named", "ta_summary run_date 2026-12-20 is 31 days old" in t3
+          and "CONFIRMS 0" in t3.splitlines()[0])
+    check("stale analogs named", "analogs older than 5 days" in t3)
     check("header + end", t.startswith("FACTOR WATCH built 2026-12-20 06:24 SGT") and "END FACTOR WATCH 2026-12-20" in t)
 
     media = [{"date": "2026-12-18T18:41:57", "source_url": "https://www.peterlbrandt.com/wp-content/uploads/2026/12/Factor-Update-December-19-2026.pdf"},

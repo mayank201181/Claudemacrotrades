@@ -25,4 +25,5 @@ review scores `[factor]` cards and the CONFLICTS rows that were skipped.
 
 First file, 20 Dec 2026: 18 rows; 3 CONFIRMS, 7 MIXED, 1 CONFLICTS, 4 NO DESK DATA. Which markets and sides they are
 stays in the private project-files copy: Factor positions are subscription content and never go in this public repo.
-CFTC reads flagged `late` (report overdue) cast no positioning vote and print their age.
+CFTC reads flagged `late` (report overdue) cast no positioning vote and print their age. A ta_summary older than 2 days
+or an analogs book cut more than 5 days back casts no vote and is named under INPUT PROBLEMS.
