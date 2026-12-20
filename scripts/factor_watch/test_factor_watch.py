@@ -28,12 +28,12 @@ with tempfile.TemporaryDirectory() as d:
     ta = {"run_date": "2026-12-20", "rows": [
         {"asset": "CHFJPY", "status": "fresh", "primary": "Down", "short": "Trend down", "mom_state": -1, "momentum": "Momentum down",
          "read": "Trend intact", "agreement": {"daily": -1, "weekly": -1, "monthly": 1, "score": -1},
-         "confluence": {"net": -1}, "cftc": None, "extension": {"100": {"pct": 30}}},
+         "confluence": {"matched": True, "net": -1}, "cftc": None, "extension": {"100": {"pct": 30}}},
         {"asset": "UST10Y", "status": "fresh", "primary": "Down", "short": "Trend down", "mom_state": 1, "momentum": "x",
-         "read": "x", "agreement": {"score": 1}, "confluence": {"net": 1},
+         "read": "x", "agreement": {"score": 1}, "confluence": {"matched": True, "net": 1},
          "cftc": {"contract": "TN", "group": "lev", "quote_z3y": 1.8, "report_date": "2026-12-16"}, "extension": {"100": {"pct": 50}}},
         {"asset": "USDCAD", "status": "fresh", "primary": "Up", "short": "Trend up", "mom_state": 1, "momentum": "x", "read": "x",
-         "agreement": {"score": 2}, "confluence": {"net": 3}, "cftc": {"contract": "CAD", "group": "lev", "quote_z3y": 2.0,
+         "agreement": {"score": 2}, "confluence": {"matched": True, "net": 3}, "cftc": {"contract": "CAD", "group": "lev", "quote_z3y": 2.0,
          "report_date": "2026-12-16"}, "extension": {"100": {"pct": 99}}}]}
     json.dump(ta, open(os.path.join(cache, "ta_summary.json"), "w"))
     json.dump(book([100 - i * 0.1 for i in range(200)], [-1, -2, -3, -1, 2]), open(os.path.join(cache, "analogs/CHFJPY.json"), "w"))
@@ -67,7 +67,7 @@ with tempfile.TemporaryDirectory() as d:
     # Overdue CFTC report: no positioning vote (ta_summary suppresses it too), age printed.
     sys.path.insert(0, HERE)
     from join_desk import judge
-    ta = {"primary": "Up", "short": "Trend up", "mom_state": 1, "agreement": {"score": 0}, "confluence": {"net": 0},
+    ta = {"primary": "Up", "short": "Trend up", "mom_state": 1, "agreement": {"score": 0}, "confluence": {"matched": True, "net": 0},
           "cftc": {"contract": "X", "group": "lev", "quote_z3y": -2.0, "report_date": "2026-11-24",
                    "late": True, "sessions_behind": 3}}
     v, _, votes = judge({"dir": "1"}, ta, None)
@@ -83,6 +83,10 @@ with tempfile.TemporaryDirectory() as d:
     check("stale ta_summary: votes dropped and named", "ta_summary run_date 2026-12-20 is 31 days old" in t3
           and "CONFIRMS 0" in t3.splitlines()[0])
     check("stale analogs named", "analogs older than 5 days" in t3)
+    ta2 = {"primary": "Up", "short": "Trend up", "mom_state": 0, "agreement": {"score": 0},
+           "confluence": {"matched": False, "net": 5, "last_bar_date": "2026-12-17"}, "cftc": None}
+    v3, _, votes3 = judge({"dir": "1"}, ta2, None)
+    check("unmatched confluence casts no vote", votes3["tech"] == 0 and v3 == "MIXED")
     check("header + end", t.startswith("FACTOR WATCH built 2026-12-20 06:24 SGT") and "END FACTOR WATCH 2026-12-20" in t)
 
     media = [{"date": "2026-12-18T18:41:57", "source_url": "https://www.peterlbrandt.com/wp-content/uploads/2026/12/Factor-Update-December-19-2026.pdf"},

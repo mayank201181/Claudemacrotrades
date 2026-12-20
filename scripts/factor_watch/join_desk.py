@@ -77,6 +77,12 @@ def load_json(branch, path, cache, cache_name):
         return None
 
 
+def cfl_text(c):
+    if not c:
+        return "n/a"
+    return f"{c.get('net')}" if c.get("matched") else f"unmatched (Technicals bar {c.get('last_bar_date')}, no vote)"
+
+
 def age_days(iso, today):
     try:
         return (today - dt.date.fromisoformat(iso[:10])).days
@@ -144,7 +150,9 @@ def judge(row, ta, an, px=None):
         votes["short"] = sgn({"Trend up": 1, "Trend down": -1}.get(ta.get("short"), 0))
         votes["mom"] = sgn(ta.get("mom_state"))
         agr = (ta.get("agreement") or {}).get("score") or 0
-        con = (ta.get("confluence") or {}).get("net") or 0
+        cfl = ta.get("confluence") or {}
+        # Unmatched Technicals (behind Trend or another bar date): ta_summary hides it, so no vote either.
+        con = (cfl.get("net") or 0) if cfl.get("matched") else 0
         votes["tech"] = sgn(agr + con)
         cf = ta.get("cftc") or {}
         z = cf.get("quote_z3y")
@@ -260,7 +268,7 @@ def main(argv=None):
         if ta:
             desk.append(f"TL1 {ta.get('primary')}/{ta.get('short')}/{ta.get('momentum')}, read '{ta.get('read')}'")
             agr = ta.get("agreement") or {}
-            desk.append(f"TA d/w/m {agr.get('daily')}/{agr.get('weekly')}/{agr.get('monthly')} confluence {(ta.get('confluence') or {}).get('net')}")
+            desk.append(f"TA d/w/m {agr.get('daily')}/{agr.get('weekly')}/{agr.get('monthly')} confluence {cfl_text(ta.get('confluence'))}")
             cf = ta.get("cftc") or {}
             if cf.get("quote_z3y") is not None:
                 stale = f", LATE: {cf.get('sessions_behind', '?')} report(s) overdue, no vote" if cf.get("late") else ""
