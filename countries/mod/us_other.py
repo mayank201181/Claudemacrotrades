@@ -50,9 +50,9 @@ def parse(body,row):
         j=json.loads(body)[0];period=period_end(j['periodoInformacion'])
         title=j['tituloIngles'];summary=text(j['resumenNoticia'])
         if p['tag']=='IOAE':
-            m=re.search(r'(?:a |an )?(\d+(?:[.,]\d+)?)\s*% annual (increase|decrease|decline|contraction|growth)',title,re.I)
+            m=re.search(r'(?:a |an )?(\d+(?:[.,]\d+)?)\s*% (?:annual|year-on-year|year-over-year|yearly) (increase|decrease|decline|contraction|growth)',title,re.I)
             if not m:
-                m=re.search(r'(?:an? )?(annual (?:increase|decrease|decline|growth)) of (\d+(?:[.,]\d+)?)\s*%',title,re.I)
+                m=re.search(r'(?:an? )?((?:annual|year-on-year|year-over-year|yearly) (?:increase|decrease|decline|contraction|growth)) of (\d+(?:[.,]\d+)?)\s*%',title,re.I)
                 if not m:raise ValueError('Unrecognized IOAE annual change sentence')
                 num,sign=m[2],m[1]
             else:num,sign=m[1],m[2]
