@@ -76,7 +76,20 @@ def main(argv=None):
         return
     if not a.out:
         ap.error("--out is required unless --ack is given")
-    media = json.load(open(a.media_json)) if a.media_json else json.loads(fetch(API.format(n=a.limit)))
+    try:
+        media = json.load(open(a.media_json)) if a.media_json else json.loads(fetch(API.format(n=a.limit)))
+        if not isinstance(media, list):
+            raise ValueError("media list is not a JSON list")
+    except Exception as e:
+        # Discovery failed: we cannot know whether he exited or reversed anything. Leave a marker that join_desk
+        # prints as STATE NOT CURRENT; the next successful discovery rewrites the pending file and clears it.
+        keep = [l for l in open(pend, encoding="utf-8")] if os.path.exists(pend) else []
+        keep = [l for l in keep if "|DISCOVERY|" not in l]
+        today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+        open(pend, "w", encoding="utf-8").writelines(keep + [f"{today}|DISCOVERY|media list failed ({type(e).__name__})\n"])
+        print(f"FAILED media list: {e} (marked STATE NOT CURRENT)")
+        print("new documents: 0")
+        return
     cutoff = (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%S")
     docs, names = [], set()
     for m in sorted(media, key=lambda m: m.get("date", "")):

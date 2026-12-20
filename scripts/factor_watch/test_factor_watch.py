@@ -125,6 +125,15 @@ with tempfile.TemporaryDirectory() as d:
     subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--ack", "factor-update-a.pdf", "interim-b.pdf"],
                    capture_output=True, text=True)
     check("ack clears pending", open(pf).read().strip() == "")
+    open(mj, "w").write("<html>not json")
+    r6 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--out", os.path.join(d, "docs"),
+                         "--media-json", mj, "--days", "36500"], capture_output=True, text=True)
+    check("fetch: failed discovery leaves a STATE NOT CURRENT marker", "FAILED media list" in r6.stdout
+          and "|DISCOVERY|" in open(pf).read())
+    json.dump([], open(mj, "w"))
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--out", os.path.join(d, "docs"),
+                    "--media-json", mj, "--days", "36500"], capture_output=True, text=True)
+    check("fetch: next good discovery clears the marker", open(pf).read().strip() == "")
     check("fetch: failed download holds back later documents", "FAILED factor-update-a.pdf" in r4.stdout
           and "interim-b" not in r4.stdout.split("FAILED")[1] and "new documents: 0" in r4.stdout)
 
