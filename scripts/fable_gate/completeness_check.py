@@ -40,7 +40,7 @@ REQUIRED_SECTIONS = [
 ]
 
 # Footer lines both books must print: one per rule input read (R40 Exa, R61 Bloomberg,
-# R62 desk pack, R63 AI feed, R64 aids, R77 Asia radar, R88 papers radar, R94 angle sweep, R93 alt data, R99 multi-asset, R81 study leads, R12 odds, R04 attention).
+# R62 desk pack, R63 AI feed, R64 aids, R77 Asia radar, R88 papers radar, R94 angle sweep, R93 alt data, R99 multi-asset, R105 factor watch, R81 study leads, R12 odds, R04 attention).
 COMMON_FOOTER = [
     "Completeness:",          # R83/R84's own footer line
     "Must run:",
@@ -56,6 +56,7 @@ COMMON_FOOTER = [
     "Alt data:",              # R93 (in force 16 Dec 2026; Opus left it out on 17 Dec)
     "C09 odds:",              # R98 (in force 18 Dec 2026; Opus left it out on 18 Dec)
     "Multi-asset:",           # R99 (in force 19 Dec 2026): rates, equities and FX tested/carded
+    "Factor watch:",          # R105 (in force 20 Dec 2026): Brandt Factor rows carded/tested
     "Exa:",
     "Bloomberg:",
     "Desk pack:",

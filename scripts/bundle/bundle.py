@@ -63,6 +63,9 @@ READ_LIST = [
      "angle_sweep/sweeps/angle_sweep_*.txt"),
     ("Prediction-market odds (Polymarket, Kalshi)", "Claude feeder", "06:20", f"Drive predmkt_latest in {DRIVE}; inline in section 3",
      "predmkt/predmkt_latest.md"),
+    ("Factor watch (Peter Brandt's Factor positions and setups vs the desk's Trend, Technicals, analogs, CFTC; R105)",
+     "Claude task", "06:24", f"Drive factor_watch_latest in {DRIVE}; inline in section 3",
+     "factor_watch/runs/factor_watch_*.txt"),
     ("Study leads (desk studies, scanner, seasonals, CFTC, analogs)", "Claude task", "06:31",
      f"Drive study_leads_latest in {DRIVE}; inline in section 3", "study_leads/leads/study_leads_*.txt"),
     ("Desk attention top 20 of 50 (unusual vs own history)", "GitHub attention.yml", "before 06:40",
@@ -622,7 +625,8 @@ def build(root, now):
                                 ("codex/c03/upcoming.json", "3i REACTION TABLE: UPCOMING RELEASES (C03)", 24 * 8),
                                 ("codex/c03/reaction_table.csv", "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03)", 24 * 8),
                                 ("analogs_c04/phase*/synthesis.md", "3k CODEX C04 ANALOGS: SYNTHESIS (full Doc: analogs_latest)", 24 * 8),
-                                ("angle_sweep/sweeps/angle_sweep_*.txt", "3l ANGLE SWEEP: MACRO ANGLES + MOVES NOBODY EXPLAINED (R94 leads)", 30)):
+                                ("angle_sweep/sweeps/angle_sweep_*.txt", "3l ANGLE SWEEP: MACRO ANGLES + MOVES NOBODY EXPLAINED (R94 leads)", 30),
+                                ("factor_watch/runs/factor_watch_*.txt", "3n FACTOR WATCH: PETER BRANDT'S POSITIONS AND SETUPS VS THE DESK (R105)", 30)):
         out += inline(root, pattern, title, now, age) + [""]
         if title.startswith("3k "):
             out += c09_odds(root, now) + [""]
