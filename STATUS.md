@@ -2121,6 +2121,10 @@ a compliance view). Details in `docs/history.md`.
     19 Dec: R100 (both books, in force same day; live rule only, no repo copy) makes every run re-judge open and
     pending cards against research that landed since they were written. New Research tab (PR #784) reads it from the
     database; the daily batch appends each run there. Seasonality-story study and Sources tab regrouping: own threads.
+    D06 daily 20 Dec (prompt PR #806, output draft PR #807, scope checked): year-end seasonals by 200-day trend for
+    the book's underlyings, threat follow-through (US action on 7/28 demands within 60 days), core PCE, Brent gaps,
+    LPR, holiday ranges, Singapore CPI. Logged to project files (findings_log, latest.json = D06) and the Research
+    tab (18 runs, 53 scans). The Sun 20 Dec Fable edition withdrew P67 on its own under R100. Seen card posted.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
