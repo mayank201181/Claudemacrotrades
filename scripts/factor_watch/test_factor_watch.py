@@ -105,7 +105,13 @@ with tempfile.TemporaryDirectory() as d:
     check("fetch: weekly kind", all("| WEEKLY |" in l for l in news))
     r2 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--out", os.path.join(d, "docs"),
                          "--media-json", mj, "--no-download", "--days", "36500"], capture_output=True, text=True)
-    check("fetch: second run finds nothing new", "new documents: 0" in r2.stdout)
+    check("fetch: unacknowledged documents come back", "new documents: 2" in r2.stdout)
+    names = [l.split(" | ")[3] for l in news]
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--ack"] + names,
+                   capture_output=True, text=True)
+    r3 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--out", os.path.join(d, "docs"),
+                         "--media-json", mj, "--no-download", "--days", "36500"], capture_output=True, text=True)
+    check("fetch: after --ack nothing new", "new documents: 0" in r3.stdout)
 
 print(f"factor watch tests: {'all passed' if not fails else str(fails) + ' failed'}")
 sys.exit(1 if fails else 0)

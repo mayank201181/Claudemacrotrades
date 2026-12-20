@@ -2760,7 +2760,7 @@ a compliance view). Details in `docs/history.md`.
 
 121. **Factor watch: Peter Brandt's Factor trades set against the desk (20 Dec 2026 SGT; owner's ask, thread "Bring Peter
     Brandt's Factor trades into the desk").** The Factor emails are only "new report" links; the PDFs are public on his
-    site. Daily 06:24 SGT task `trig_01GACxMWKTemJmViBX82iTSU` (fresh session; model is the project default, the tools
+    site. Daily 06:24 SGT task `trig_01DcmHTyoi9TYLJVARnTcgpi` (fresh session, a loader that reads the project-files prompt copy, so a prompt edit is a file copy; model is the project default, the tools
     cannot set it on this kind of task) fetches new Factor documents, rewrites project files `factor_watch/positions.tsv`
     and runs `scripts/factor_watch/join_desk.py`: per Brandt row six desk votes (TL1 primary/short/momentum, technicals,
     analogs, CFTC with a crowd on his side counting against) -> CONFIRMS / MIXED / CONFLICTS, plus his own pattern record

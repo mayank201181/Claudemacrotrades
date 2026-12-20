@@ -4,12 +4,14 @@
 The Factor site is WordPress; its media list (wp-json/wp/v2/media) is public and the PDFs sit in public uploads, so a
 cloud run needs no sign-in. This script lists the newest PDFs, skips ones already in the seen file, downloads the
 rest, writes the text (pdftotext -layout) and one small PNG per page (pdftoppm) so the run can read the chart
-annotations, and prints one manifest line per new document.
+annotations, and prints one manifest line per new document. It does NOT mark them seen: the run acknowledges them
+with --ack only after positions.tsv is written, so a run that dies mid-way re-reads the same documents next time.
 
 Private: the PDFs and their text are the owner's subscription content. Write them under project files, never into
 this public repo. Standard library + poppler-utils only.
 
 Usage: python3 -I fetch_docs.py --seen SEEN.txt --out DIR [--days 21] [--limit 40] [--media-json FILE]
+       python3 -I fetch_docs.py --seen SEEN.txt --ack NAME [NAME ...]   (after positions.tsv is updated)
 """
 import argparse, datetime as dt, json, os, re, subprocess, sys, urllib.parse, urllib.request
 
@@ -44,7 +46,8 @@ def fetch(url: str, timeout=60) -> bytes:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seen", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
+    ap.add_argument("--ack", nargs="+", metavar="NAME", help="mark these document names seen, then exit")
     ap.add_argument("--days", type=int, default=21)
     ap.add_argument("--limit", type=int, default=40)
     ap.add_argument("--media-json", help="offline: read the media list from this file (tests)")
@@ -54,6 +57,15 @@ def main(argv=None):
     seen = set()
     if os.path.exists(a.seen):
         seen = {l.strip() for l in open(a.seen, encoding="utf-8") if l.strip()}
+    if a.ack:
+        add = [n.strip().lower() for n in a.ack if n.strip() and n.strip().lower() not in seen]
+        with open(a.seen, "a", encoding="utf-8") as f:
+            for n in dict.fromkeys(add):
+                f.write(n + "\n")
+        print(f"acknowledged: {len(set(add))}")
+        return
+    if not a.out:
+        ap.error("--out is required unless --ack is given")
     media = json.load(open(a.media_json)) if a.media_json else json.loads(fetch(API.format(n=a.limit)))
     cutoff = (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%S")
     docs, names = [], set()
@@ -86,10 +98,9 @@ def main(argv=None):
                 continue
         new.append(d)
         print(f"NEW | {d['date']} | {d['kind']} | {d['name']} | {pdf[:-4]}.txt | pages {pages}")
-    with open(a.seen, "a", encoding="utf-8") as f:
-        for d in new:
-            f.write(d["name"] + "\n")
     print(f"new documents: {len(new)}")
+    if new:
+        print("ACK AFTER STEP 3: --ack " + " ".join(d["name"] for d in new))
 
 
 if __name__ == "__main__":
