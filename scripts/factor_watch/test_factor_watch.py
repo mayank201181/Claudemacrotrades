@@ -112,6 +112,13 @@ with tempfile.TemporaryDirectory() as d:
     r3 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--out", os.path.join(d, "docs"),
                          "--media-json", mj, "--no-download", "--days", "36500"], capture_output=True, text=True)
     check("fetch: after --ack nothing new", "new documents: 0" in r3.stdout)
+    bad = [{"date": "2026-12-10T00:00:00", "source_url": "http://127.0.0.1:9/Factor-Update-A.pdf"},
+           {"date": "2026-12-11T00:00:00", "source_url": "http://127.0.0.1:9/Interim-B.pdf"}]
+    json.dump(bad, open(mj, "w"))
+    r4 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "fetch_docs.py"), "--seen", seen, "--out", os.path.join(d, "docs"),
+                         "--media-json", mj, "--days", "36500"], capture_output=True, text=True, timeout=120)
+    check("fetch: failed download holds back later documents", "FAILED factor-update-a.pdf" in r4.stdout
+          and "interim-b" not in r4.stdout.split("FAILED")[1] and "new documents: 0" in r4.stdout)
 
 print(f"factor watch tests: {'all passed' if not fails else str(fails) + ' failed'}")
 sys.exit(1 if fails else 0)

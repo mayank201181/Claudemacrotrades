@@ -93,9 +93,11 @@ def main(argv=None):
                 os.makedirs(pngdir, exist_ok=True)
                 subprocess.run(["pdftoppm", "-r", "60", "-png", pdf, os.path.join(pngdir, "p")], check=True, timeout=300)
                 pages = len([f for f in os.listdir(pngdir) if f.endswith(".png")])
-            except Exception as e:  # one bad file never stops the run
-                print(f"FAILED {d['name']}: {e}", file=sys.stderr)
-                continue
+            except Exception as e:
+                # Stop here: later documents must not be applied (and acknowledged) before this one, or a weekly
+                # retried tomorrow would overwrite them. They all come back on the next run.
+                print(f"FAILED {d['name']}: {e} (later documents held back until it downloads)")
+                break
         new.append(d)
         print(f"NEW | {d['date']} | {d['kind']} | {d['name']} | {pdf[:-4]}.txt | pages {pages}")
     print(f"new documents: {len(new)}")
