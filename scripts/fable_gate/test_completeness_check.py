@@ -15,7 +15,7 @@ FOOTER = ("<h2>FOOTER</h2><p>Completeness: 31 of 31 steps done · not run (outag
           "Must run: 5 of 5 run · dropped (late): none · Completeness sweep: 8 searches · 3 items · "
           "Primary pages: 25/25 fetched · Accuracy gate: 300 numbers checked · "
           "Grok consolidated: Grok Bot landed 07:00 · Study leads: file 19 leads · "
-          "Opus strengths (R82): Consensus vs priced: 5 events · Market pack: 06:38 · Asia radar: H1 M29 · Papers radar: file H 2 M 3 L 9; printed 5; 60s bullets 1 · Angle sweep: 06:24 · angles 7/9 · blind spots 2 (explained 2) · leads 3 tested 3 carded 1 · Alt data: 15 alerts, 2 cited in themes, 1 cards with an Alt clause, 3 TESTED · C09 odds: Q09 (snapshot 16 Dec) · Multi-asset: rates 2 / none · equities 1 / none · FX 4 / P70 · R board 19 Dec · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p>")
+          "Opus strengths (R82): Consensus vs priced: 5 events · Market pack: 06:38 · Asia radar: H1 M29 · Papers radar: file H 2 M 3 L 9; printed 5; 60s bullets 1 · Angle sweep: 06:24 · angles 7/9 · blind spots 2 (explained 2) · leads 3 tested 3 carded 1 · Alt data: 15 alerts, 2 cited in themes, 1 cards with an Alt clause, 3 TESTED · C09 odds: Q09 (snapshot 16 Dec) · Multi-asset: rates 2 / none · equities 1 / none · FX 4 / P70 · R board 19 Dec · Factor watch: 18 rows, 0 carded, 6 tested, 0 conflicts · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p>")
 
 
 def page(body_extra="", footer_extra=""):
@@ -57,7 +57,7 @@ OPUS = ("<div>" + "".join(f"<h2>{x}</h2><p>text</p>" for x in [
     "ASIA RADAR", "DOLLAR DRIVERS", "ASIA RATES", "ADMIN FLAGS", "OPEN QUESTIONS · ODDS BOARD"]) +
     "<h2>FOOTER</h2><p>Completeness: 28 of 28 steps done · not run (outage): none · Must run: 5 of 5 run · "
     "dropped (late): none · Completeness sweep: 8 searches · Accuracy gate: 120 numbers checked · "
-    "Grok consolidated: Grok Bot landed 06:58 · Study leads: 19 leads · Market pack: 06:38 · Asia radar: H1 M29 · Papers radar: file H 2 M 3 L 9; printed 5; 60s bullets 1 · Angle sweep: 06:24 · angles 7/9 · blind spots 2 (explained 2) · leads 3 tested 3 carded 1 · Alt data: 15 alerts, 2 cited in themes, 1 cards with an Alt clause, 3 TESTED · C09 odds: Q09 (snapshot 16 Dec) · Multi-asset: rates 2 / none · equities 1 / none · FX 4 / P70 · R board 19 Dec · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p></div>")
+    "Grok consolidated: Grok Bot landed 06:58 · Study leads: 19 leads · Market pack: 06:38 · Asia radar: H1 M29 · Papers radar: file H 2 M 3 L 9; printed 5; 60s bullets 1 · Angle sweep: 06:24 · angles 7/9 · blind spots 2 (explained 2) · leads 3 tested 3 carded 1 · Alt data: 15 alerts, 2 cited in themes, 1 cards with an Alt clause, 3 TESTED · C09 odds: Q09 (snapshot 16 Dec) · Multi-asset: rates 2 / none · equities 1 / none · FX 4 / P70 · R board 19 Dec · Factor watch: 18 rows, 0 carded, 6 tested, 0 conflicts · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p></div>")
 cases += [
     ("opus clean passes", OPUS, 0, ["--book", "opus"]),
     ("opus skip fails", OPUS.replace("Study leads: 19 leads", "Study leads: 19 leads · Scanner: not read"), 2, ["--book", "opus"]),
