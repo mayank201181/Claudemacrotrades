@@ -236,7 +236,7 @@
     root.className = 'ag';
     host.replaceChildren(root);
     document.body.classList.add('ag-open');
-    const tabs = document.getElementById('mainTabs');
+    const tabs = document.getElementById('analyticsTabs') || document.getElementById('mainTabs');
     const activeButton = tabs?.querySelector('[data-tab="analogs"]');
     if (tabs && activeButton) tabs.scrollLeft = activeButton.offsetLeft-tabs.offsetLeft-tabs.clientWidth/2;
     const $ = selector=>root.querySelector(selector);

@@ -31,6 +31,7 @@ function load(url, session, storage = {}) {
     auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session } }) },
   }) };
   w.MacroDeskTrend = { render() {} }; w.MacroDeskMiltonBerg = { render() {} };
+  for (const k of ['Alt', 'Analogs', 'AsiaFlows', 'AttentionTab', 'Cftc', 'Countries', 'Drivers', 'History', 'Hybrid', 'Milton', 'Positioning', 'Research', 'Seasonality', 'Technicals', 'Vol']) w['MacroDesk' + k] = { render() {}, unmount() {} };
   w.eval(app);
   return { dom, w, d, calls, errors };
 }
@@ -43,14 +44,39 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   const { d } = o;
   await until(() => !d.querySelector('#app').hidden, 'owner app');
   const top = visible(d, '#mainTabs button');
-  for (const t of ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg']) assert.ok(!top.includes(t), t + ' left the top bar');
-  assert.ok(top.includes('sources') && top.includes('trend') && top.includes('seasonality') && top.includes('health'));
-  assert.ok(d.querySelector('#sourceTabs').hidden, 'sub-tab row hidden on Themes');
+  for (const t of ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'next48',
+    'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'deepdive', 'altdata']) assert.ok(!top.includes(t), t + ' left the top bar');
+  // 21 Dec 2026: Themes, Trades, Attention, Analytics, Research, Countries, Asia flows, Sources, Health.
+  assert.deepEqual(top, ['themes', 'trades', 'attention', 'analytics', 'research', 'countries', 'asiaflows', 'sources', 'health']);
+  for (const r of ['#sourceTabs', '#analyticsTabs', '#researchTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');
+
+  // Analytics opens its first visible tab, Research its own row; each row shows only with its group.
+  d.querySelector('#mainTabs [data-group="analytics"]').click();
+  assert.equal(d.querySelector('#analyticsTabs').hidden, false);
+  assert.ok(d.querySelector('#analyticsTabs [data-tab="positioning"]').classList.contains('active'));
+  assert.ok(d.querySelector('#mainTabs [data-group="analytics"]').classList.contains('active'));
+  d.querySelector('#analyticsTabs [data-tab="vol"]').click();
+  assert.equal(o.w.localStorage.getItem('analyticsTab'), 'vol');
+  d.querySelector('#mainTabs [data-group="research"]').click();
+  assert.ok(d.querySelector('#analyticsTabs').hidden && !d.querySelector('#researchTabs').hidden);
+  assert.ok(d.querySelector('#researchTabs [data-tab="research"]').classList.contains('active'));
+  d.querySelector('#researchTabs [data-tab="deepdive"]').click();
+  assert.ok(d.querySelector('#researchTabs [data-tab="deepdive"]').classList.contains('active'));
+  d.querySelector('#mainTabs [data-group="analytics"]').click();
+  assert.ok(d.querySelector('#analyticsTabs [data-tab="vol"]').classList.contains('active'), 'Analytics reopens the last tab');
+
+  // A warning on a tab in a row shows on its group button.
+  d.querySelector('#analyticsTabs [data-tab="trend"]').textContent = 'Trend ⚠';
+  await until(() => /⚠/.test(d.querySelector('#mainTabs [data-group="analytics"]').textContent), 'group warning');
+  d.querySelector('#analyticsTabs [data-tab="trend"]').textContent = 'Trend';
+  await until(() => !/⚠/.test(d.querySelector('#mainTabs [data-group="analytics"]').textContent), 'group warning cleared');
+  d.querySelector('#mainTabs [data-tab="themes"]').click();
 
   d.querySelector('#mainTabs [data-group="sources"]').click();
   assert.equal(d.querySelector('#sourceTabs').hidden, false);
   assert.ok(d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
-  assert.ok(d.querySelector('#sourceTabs [data-tab="youtube"]').classList.contains('active'), 'YouTube first time');
+  assert.ok(d.querySelector('#sourceTabs [data-tab="next48"]').classList.contains('active'), 'Next 48h first time');
+  d.querySelector('#sourceTabs [data-tab="youtube"]').click();
   assert.equal(d.querySelector('#view-feed').hidden, false, 'feed view shown');
 
   d.querySelector('#sourceTabs [data-tab="voices"]').click();
@@ -67,7 +93,7 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   assert.equal(d.querySelector('#view-scores').hidden, false);
   d.querySelector('#sourceTabs [data-tab="voices"]').click();
 
-  d.querySelector('#mainTabs [data-tab="trend"]').click();
+  d.querySelector('#mainTabs [data-group="analytics"]').click();
   assert.ok(d.querySelector('#sourceTabs').hidden, 'row hides on an analytics tab');
   assert.ok(!d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
 

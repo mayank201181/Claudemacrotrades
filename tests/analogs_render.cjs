@@ -89,7 +89,7 @@ async function gateChecks(){
     await p.evaluate(()=>window.release());
     await p.waitForSelector('.ag-svg');
     assert.deepEqual(await p.evaluate(()=>window.calls),['dash_all_access']);
-    assert.deepEqual(await p.locator('#mainTabs button:visible').allTextContents(),['Analogs']);
+    assert.deepEqual(await p.locator('#mainTabs button:visible, .subtabs button:visible').allTextContents(),['Analogs']);
     await p.evaluate(()=>document.querySelector('[data-tab=trades]').click());
     assert.equal(await p.locator('.ag-svg').isVisible(),true);
     await p.reload();

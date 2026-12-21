@@ -58,22 +58,10 @@
       <button data-tab="themes" class="active">Themes</button>
       <button data-tab="trades">Trades</button>
       <button data-tab="attention">Attention</button>
-      <button data-tab="next48">Next 48h</button>
-      <button data-tab="deepdive">Deep dives</button>
-      <button data-tab="research">Research</button>
-      <button data-tab="positioning">Positioning</button>
-      <button data-tab="cftc">CFTC</button>
-      <button data-tab="history" hidden>Historical data</button>
-      <button data-tab="trend">Trend</button>
+      <button data-group="analytics">Analytics</button>
+      <button data-group="research">Research</button>
       <button data-tab="countries">Countries</button>
-      <button data-tab="hybrid">Hybrid</button>
-      <button data-tab="vol">Vol</button>
-      <button data-tab="analogs" hidden>Analogs</button>
-      <button data-tab="technicals">Technicals</button>
-      <button data-tab="drivers">Drivers</button>
-      <button data-tab="altdata">Alt data</button>
       <button data-tab="asiaflows">Asia flows</button>
-      <button data-tab="seasonality">Seasonality</button>
       <button data-group="sources">Sources</button>
       <button data-tab="health">Health</button>
     </nav>
@@ -87,7 +75,26 @@
     <span id="freshness" class="muted small"></span>
     <button id="themeToggle" class="ghost icon" title="Toggle light/dark">◐</button>
     <button id="signout" class="ghost small">Sign out</button>
+    <!-- Grouped tabs (owner's asks 19 and 21 Dec 2026): a group button on the top row opens its own sub-tab row. -->
+    <nav class="tabs subtabs" id="analyticsTabs" aria-label="Analytics" hidden>
+      <button data-tab="positioning">Positioning</button>
+      <button data-tab="cftc">CFTC</button>
+      <button data-tab="history" hidden>Historical data</button>
+      <button data-tab="trend">Trend</button>
+      <button data-tab="hybrid">Hybrid</button>
+      <button data-tab="vol">Vol</button>
+      <button data-tab="analogs" hidden>Analogs</button>
+      <button data-tab="technicals">Technicals</button>
+      <button data-tab="drivers">Drivers</button>
+      <button data-tab="seasonality">Seasonality</button>
+    </nav>
+    <nav class="tabs subtabs" id="researchTabs" aria-label="Research" hidden>
+      <button data-tab="research">Research</button>
+      <button data-tab="deepdive">Deep dives</button>
+      <button data-tab="altdata">Alt data</button>
+    </nav>
     <nav class="tabs subtabs" id="sourceTabs" aria-label="Sources" hidden>
+      <button data-tab="next48">Next 48h</button>
       <button data-tab="youtube">YouTube</button>
       <button data-tab="podcast">Podcast</button>
       <button data-tab="grok">Grok</button>
@@ -128,12 +135,13 @@
     </section>
 
     <section id="view-trades" hidden>
-      <!-- Three tabs (owner's ask, 21 Dec 2026): ITD and YTD show the stats, Trades shows the list. -->
+      <!-- Tabs (owner's asks, 21 Dec 2026): ITD and YTD show the stats, Trades the list with its status chips, Others the rest. -->
       <div class="toolbar period">
         <div class="seg" id="periodSeg" aria-label="Trades view">
           <button data-p="itd" class="active" title="Stats for every trade since the book began">ITD</button>
           <button data-p="ytd" title="Stats for this year only; a trade carried over from 31 Dec counts from its year-end mark">YTD</button>
           <button data-v="list" title="The trade list, R on the ITD or YTD basis picked last">Trades</button>
+          <button data-v="others" title="Not entered (tested), study leads, armed setups, washout watch and book check">Others</button>
         </div>
         <select id="tradeDate" aria-label="Book as of"></select>
         <span id="periodNote" class="muted small"></span>
@@ -144,9 +152,8 @@
         <div id="annualBridge"></div>
       </div>
       <div id="tradeList" hidden>
-        <div class="toolbar">
+        <div class="toolbar" id="tradeSegBar">
           <div class="seg" id="tradeSeg">
-            <button data-sub="entered" class="active">Entered</button>
             <button data-sub="tested">Not entered (tested)</button>
             <button data-sub="leads" title="Study leads tested in the chosen edition, with the reason each was or was not carded">Study leads</button>
             <button data-sub="armed" title="Setups waiting for a trigger level; not cards">Armed</button>
