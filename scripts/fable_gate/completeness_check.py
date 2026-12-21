@@ -7,6 +7,7 @@ The only allowed reason for a step not to run is a named data-source outage.
 
 Usage:
     python3 -I completeness_check.py <draft.html or .txt> [--book fable|opus] [--json]
+    python3 -I completeness_check.py <full.html> --match-body <body.html>   (R106, Fable)
 
 Exit 0 = PASS (the email may be sent). Exit 2 = FAIL: every problem is listed;
 do the missing steps, rebuild the draft and run the check again.
@@ -92,6 +93,52 @@ BODY_MARK = re.compile(r"gate on full file:\s*PASS\b", re.I)
 BODY_SECTIONS = ["THE LAST 24H IN 60 SECONDS"]
 
 
+# R106 (21 Dec 2026, owner: "both should be same ... ensure nothing is missed"): ONE 60 seconds. The run writes it once
+# in the full file and the body prints it verbatim, so email and dashboard carry the same items. A body must say so in
+# its footer; --match-body compares the two blocks line by line (visible text, so Gmail's link rewriting is harmless).
+SIXTY_HEAD = "THE LAST 24H IN 60 SECONDS"
+SIXTY_END = ["ATTENTION TOP 3", "SEASONAL & POSITIONING", "ASIA RADAR", "PAPERS RADAR", "DOLLAR DRIVERS",
+             "CREDIT & FUNDING", "AI INSIGHTS", "WHAT COULD THE MARKET BE GETTING WRONG?", "THEMES", "FOOTER"]
+SIXTY_MIN = 20
+SIXTY_MATCH_MARK = re.compile(r"60 seconds same as (?:the )?full file:\s*PASS\b", re.I)
+NUMBERED = re.compile(r"^\s*(\d{1,3})\.\s+\S")
+
+
+def sixty_lines(text: str):
+    """Visible lines of THE LAST 24H IN 60 SECONDS block, whitespace collapsed, blank lines dropped."""
+    i = text.find(SIXTY_HEAD)
+    if i < 0:
+        return None
+    rest = text[i + len(SIXTY_HEAD):]
+    ends = [rest.find(h) for h in SIXTY_END]
+    ends = [e for e in ends if e >= 0]
+    block = rest[:min(ends)] if ends else rest
+    return [" ".join(l.split()) for l in block.split("\n") if l.strip()]
+
+
+def match_sixty(full_text: str, body_text: str):
+    problems = []
+    full, body = sixty_lines(full_text), sixty_lines(body_text)
+    if full is None or body is None:
+        return [f"60 SECONDS MATCH: no '{SIXTY_HEAD}' block in the {'full file' if full is None else 'body'}"]
+    n = sum(1 for l in full if NUMBERED.match(l))
+    if n < SIXTY_MIN:
+        problems.append(f"60 SECONDS TOO SHORT: {n} numbered items in the full file, at least {SIXTY_MIN} (R106; no upper cap)")
+    if full != body:
+        fs, bs = set(full), set(body)
+        only_f = [l for l in full if l not in bs]
+        only_b = [l for l in body if l not in fs]
+        for l in only_f[:5]:
+            problems.append(f"60 SECONDS DIFFER, in the full file (dashboard) but not the email: {l[:160]}")
+        for l in only_b[:5]:
+            problems.append(f"60 SECONDS DIFFER, in the email but not the full file (dashboard): {l[:160]}")
+        if not only_f and not only_b:
+            problems.append("60 SECONDS DIFFER: same lines in a different order; copy the full file's block verbatim")
+        elif len(only_f) + len(only_b) > 10:
+            problems.append(f"60 SECONDS DIFFER: {len(only_f)} + {len(only_b)} lines in all; copy the full file's block verbatim")
+    return problems
+
+
 def is_body(text: str, book: str) -> bool:
     return book == "fable" and bool(BODY_MARK.search(text)) and "READ FIRST" not in text
 
@@ -165,6 +212,9 @@ def check(text: str, book: str = "fable"):
     for s in footer_req:
         if not footer_label_rx(s).search(footer):
             problems.append(f"MISSING FOOTER LINE: {s}")
+    if is_body(text, book) and not SIXTY_MATCH_MARK.search(text):
+        problems.append("MISSING BODY FOOTER: '60 seconds same as full file: PASS (<n> items)' (R106: run "
+                        "completeness_check.py <full.html> --match-body <body.html> and print its result)")
     seen = set()
     for rx, why in TIME_REASON:
         for m in rx.finditer(text):
@@ -215,6 +265,24 @@ def main(argv):
             pass
     book = "opus" if "--book" in argv and argv[argv.index("--book") + 1] == "opus" else "fable"
     problems = check(to_text(raw), book)
+    if "--match-body" in argv:
+        bpath = argv[argv.index("--match-body") + 1]
+        try:
+            braw = open(bpath, encoding="utf-8", errors="replace").read()
+        except OSError as e:
+            print(f"COMPLETENESS: cannot read {bpath}: {e}")
+            return 1
+        if braw.lstrip().startswith("{"):
+            try:
+                d = json.loads(braw)
+                braw = d.get("htmlBody") or d.get("plaintextBody") or braw
+            except ValueError:
+                pass
+        mp = match_sixty(to_text(raw), to_text(braw))
+        problems += mp
+        if not mp and "--json" not in argv:
+            n = sum(1 for l in sixty_lines(to_text(raw)) if NUMBERED.match(l))
+            print(f"R106: 60 seconds same as full file: PASS ({n} items)")
     if "--json" in argv:
         print(json.dumps({"pass": not problems, "problems": problems}, indent=1))
     else:

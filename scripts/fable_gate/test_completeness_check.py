@@ -65,7 +65,7 @@ cases += [
 ]
 BODY = ("<div><p>Built 07:40 SGT</p><h2>TRADES</h2><p>long USDKRW filled</p><h2>THE LAST 24H IN 60 SECONDS</h2><p>news</p>"
         "<h2>WHAT COULD THE MARKET BE GETTING WRONG?</h2><p>x</p><p>Email: 40 KB of 95 · themes in attachment: all</p>"
-        "<p>Full edition attached · gate on full file: PASS (36 items) · dashboard: Trades, Next 48h, Attention, Themes.</p></div>")
+        "<p>Full edition attached · gate on full file: PASS (36 items) · 60 seconds same as full file: PASS (24 items) · dashboard: Trades, Next 48h, Attention, Themes.</p></div>")
 cases += [
     ("R102 one-email body passes", BODY, 0, []),
     ("R104 body without the market-wrong block passes",
@@ -78,6 +78,31 @@ cases += [
     ("full edition carrying the mark is still checked in full",
      page(body_extra="<p>gate on full file: PASS</p>").replace("<h2>CREDIT & FUNDING</h2>", ""), 2),
     ("body mark does not relax the opus list", BODY, 2, ["--book", "opus"]),
+]
+cases += [
+    ("R106 body without the 60s match line fails", BODY.replace(" · 60 seconds same as full file: PASS (24 items)", ""), 2, []),
+]
+ITEMS = "".join(f"<p>{i}. Story {i} happened, a source link.</p>" for i in range(1, 25))
+SIX = "<h2>THE LAST 24H IN 60 SECONDS</h2><p>Times are SGT.</p>" + ITEMS + "<p>Key data prints: none.</p>"
+FULL = page().replace("<h2>THE LAST 24H IN 60 SECONDS</h2><p>text. China's readout dropped the line on the yuan.</p>", SIX)
+BODY106 = ("<div><h2>TRADES</h2><p>t</p><table><tr><td>" + SIX.replace("<h2>", "<p><b>").replace("</h2>", "</b></p>")
+           + "</td></tr></table><h2>ATTENTION TOP 3</h2><p>a</p>"
+           "<p>gate on full file: PASS (36 items) · 60 seconds same as full file: PASS (24 items)</p></div>")
+tmpb = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False)
+tmpb.write(BODY106); tmpb.close()
+tmps = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False)
+tmps.write(BODY106.replace("<p>7. Story 7 happened, a source link.</p>", "")); tmps.close()
+tmpx = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False)
+tmpx.write(BODY106.replace("<p>24. Story", "<p>24. Another story")); tmpx.close()
+cases += [
+    ("R106 identical 60 seconds pass", FULL, 0, ["--match-body", tmpb.name]),
+    ("R106 item missing from the email fails", FULL, 2, ["--match-body", tmps.name]),
+    ("R106 item worded differently fails", FULL, 2, ["--match-body", tmpx.name]),
+    ("R106 fewer than 20 items fails", FULL.replace("<p>3. Story 3 happened, a source link.</p>", "")
+     .replace("<p>4. Story 4 happened, a source link.</p>", "").replace("<p>5. Story 5 happened, a source link.</p>", "")
+     .replace("<p>6. Story 6 happened, a source link.</p>", "").replace("<p>8. Story 8 happened, a source link.</p>", ""),
+     2, ["--match-body", tmpb.name]),
+    ("R106 body file alone still checks as a body", BODY106, 0, []),
 ]
 bad = 0
 for case in cases:
