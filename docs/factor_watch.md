@@ -17,11 +17,11 @@ folder, never in this repository.
 | Priors | `scripts/factor_watch/build_priors.py` -> project files `factor_watch/priors.tsv` from the private study table `brandt_study/data/trades_enriched.csv` |
 | Task | `trig_01DcmHTyoi9TYLJVARnTcgpi`, 06:24 SGT daily, fresh session (project thread), loader reads the project-files copy of `scripts/factor_watch/factor_watch_prompt.txt` (edit = copy the file there, no task change) |
 | Output | project files `factor_watch/runs/factor_watch_<date>.txt` (inlined in the input bundle, section 3n) + Drive `factor_watch_latest` (folder `1LLeu…`), `factor_watch/status.csv` |
-| Rule | R105, both books, in force 20 Dec 2026 (first editions Mon 21 Dec): every POSITION/PENDING row on a market we trade ends in a card tagged `[factor <id>]` or a TESTED line; conflicts with an open card get a review line; footer "Factor watch:" (completeness gate) |
+| Rule | R105, both books, in force 20 Dec 2026, revised 21 Dec: Brandt is one input among many, never copied; no Factor table in the email; his moves (MOVES SINCE HIS PREVIOUS UPDATE, from `positions_prev.tsv`) are cross-checked against our own trend, momentum, technicals, analogs, Hybrid and Vol; a card that leans on him is tagged `[factor <id>]`; footer "Factor watch:" (completeness gate) |
 | Tests | `python3 -I scripts/factor_watch/test_factor_watch.py` (synthetic inputs only) |
 
 The verdict is a tally of the desk's own reads, not a model with tested weights; R85 judgment decides. The 31 Jan 2027
-review scores `[factor]` cards and the CONFLICTS rows that were skipped.
+review scores `[factor]` cards and whether his moves led our own signals or followed them.
 
 First file, 20 Dec 2026: 18 rows; 3 CONFIRMS, 7 MIXED, 1 CONFLICTS, 4 NO DESK DATA. Which markets and sides they are
 stays in the private project-files copy: Factor positions are subscription content and never go in this public repo.

@@ -2779,13 +2779,23 @@ a compliance view). Details in `docs/history.md`.
     (R79 prior) and flags. Output: project files `factor_watch/runs/`, input bundle section 3n (all five Takeaways),
     Drive `factor_watch_latest`. R105 IN FORCE 20 Dec, both books (`supabase/rules/R105_factor_watch.sql`): every
     POSITION/PENDING row on a market we trade becomes a `[factor <id>]` card or a TESTED line, a conflict with an open card
-    gets a review line, FX rows prefer the R18 option twin, footer "Factor watch:" checked by the completeness gate.
+    gets a review line, FX rows prefer the R18 option twin, footer "Factor watch:" checked by the completeness gate
+    (superseded 21 Dec, see below).
     First file 20 Dec: 18 rows, 3 CONFIRMS, 7 MIXED, 1 CONFLICTS, 4 NO DESK DATA (markets and sides only in the private
     project-files copy: subscription content stays out of this public repo). `docs/factor_watch.md`.
     Not done: Gemini Carbon/Neon prompts get no R105 paragraph (they see bundle 3n only). CHECK Mon 21 Dec: task ran
     (status.csv), bundle 3n present, both Takeaways print the FACTOR WATCH table and footer, gate PASS. Review 31 Jan 2027.
     Codex (PR #812): eight P1s fixed (overdue CFTC, unmatched confluence, stale snapshots, ack after apply, ordered
     downloads, STATE NOT CURRENT for unapplied/failed documents, no Factor positions in the repo); clear on 15a5af2.
+    Mon 21 Dec check PASSED (06:24 run, 18 rows, bundle 3n, both editions carried table + footer). SAME DAY HIS REVISION
+    (10:57 SGT): no Factor table in the email; Brandt is one input among many (like a podcast or X trader), never copied,
+    weight is the models' call; his MOVES are the signal, cross-checked against our trend/momentum, technicals, analogs,
+    Hybrid, Vol. R105 body/title rewritten in force same day (`supabase/rules/R105_amend_21dec2026_input_not_table.sql`,
+    md5 b599f4d5...), no card/TESTED owed per row, footer "Factor watch: read, <m> moves ..., used in <ids>".
+    `join_desk.py` now prints MOVES SINCE HIS PREVIOUS UPDATE (new / changed / dropped, desk read beside each) from
+    `positions_prev.tsv`, which the run copies before applying a new document; first moves after his next weekly (~26 Dec).
+    IDEA (his, later): trackers for other traders who post trades honestly and regularly on X (e.g. Aksel Kibar, a woman
+    technician whose name he did not recall); not started.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 

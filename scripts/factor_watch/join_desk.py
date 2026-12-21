@@ -185,6 +185,49 @@ def fmt_votes(votes, d):
     return " ".join(f"{k}{lab[v * d]}" for k, v in votes.items())
 
 
+def changes(prev, rows, desk_by_mk):
+    """What Brandt did between the previous positions file and this one, with today's desk read beside each move."""
+    def key(r):
+        return (r.get("market") or "").upper()
+    def side(r):
+        try:
+            return int((r.get("dir") or "0").strip())
+        except ValueError:
+            return 0
+    def desk(mk):
+        v = desk_by_mk.get(mk)
+        if not v:
+            return "desk: no row"
+        verdict, score, votes, d = v
+        return f"desk now: {'; '.join(d)}" + (f" | verdict {verdict} {score:+d}" if verdict != "INFO" else "")
+    old = {key(r): r for r in prev}
+    new = {key(r): r for r in rows}
+    out = []
+    for mk, r in new.items():
+        st, o = (r.get("status") or "").upper(), old.get(mk)
+        sd = {1: "up", -1: "down", 0: "no side"}.get(side(r), "?")
+        if o is None:
+            if st in ("POSITION", "PENDING", "EXITED"):
+                out.append(f"  NEW {mk}: {st} {r.get('units') or ''} with series {sd} ({r.get('id')}) | {desk(mk)}")
+            continue
+        ost = (o.get("status") or "").upper()
+        what = []
+        if ost != st:
+            what.append(f"{ost} -> {st}")
+        if side(o) != side(r) and st not in ("EXITED", "NO_VIEW"):
+            what.append(f"side {side(o):+d} -> {side(r):+d}")
+        if (o.get("units") or "") != (r.get("units") or "") and st == ost == "POSITION":
+            what.append(f"units {o.get('units') or '-'} -> {r.get('units') or '-'}")
+        if (o.get("level") or "") != (r.get("level") or "") and r.get("level") and st in ("POSITION", "PENDING"):
+            what.append(f"level {o.get('level') or '-'} -> {r.get('level')}")
+        if what:
+            out.append(f"  CHANGED {mk}: {', '.join(what)} ({r.get('id')}) | {desk(mk)}")
+    for mk, o in old.items():
+        if mk not in new and (o.get("status") or "").upper() in ("POSITION", "PENDING"):
+            out.append(f"  DROPPED {mk}: was {(o.get('status') or '').upper()} {o.get('units') or ''}, not named in his newest update | {desk(mk)}")
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--positions")
@@ -195,6 +238,7 @@ def main(argv=None):
     ap.add_argument("--sources", default="", help="one line naming the Factor documents read")
     ap.add_argument("--cache")
     ap.add_argument("--pending", help="unapplied Factor documents (default: seen_pending.txt beside --positions)")
+    ap.add_argument("--prev", help="positions before the newest applied document (default: positions_prev.tsv beside --positions)")
     ap.add_argument("--list-markets", action="store_true", help="print the market keys and exit")
     a = ap.parse_args(argv)
     if a.list_markets:
@@ -215,6 +259,8 @@ def main(argv=None):
                 problems.append(f"{r.get('id')}: {k} {r[k]!r}")
     pend_file = a.pending or os.path.join(os.path.dirname(os.path.abspath(a.positions)), "seen_pending.txt")
     pending = [l.strip() for l in open(pend_file, encoding="utf-8") if l.strip()] if os.path.exists(pend_file) else []
+    prev_file = a.prev or os.path.join(os.path.dirname(os.path.abspath(a.positions)), "positions_prev.tsv")
+    prev = list(csv.DictReader(open(prev_file, encoding="utf-8"), delimiter="\t")) if os.path.exists(prev_file) else None
     pri = priors_table(a.priors)
     ta_doc = load_json("trend-data", "ta_summary.json", a.cache, "ta_summary.json")
     ta_rows = {r["asset"]: r for r in (ta_doc or {}).get("rows", [])}
@@ -230,6 +276,7 @@ def main(argv=None):
 
     out, counts, notes = [], {"CONFIRMS": 0, "MIXED": 0, "CONFLICTS": 0, "NO DESK DATA": 0}, []
     analog_dates = set()
+    desk_by_mk = {}
     for r in rows:
         st = (r.get("status") or "").upper()
         mk = (r.get("market") or "").upper()
@@ -290,12 +337,14 @@ def main(argv=None):
         side = {1: "with series up", -1: "with series down", 0: "no side"}.get(d, "?")
         line = (f"{r.get('id')} | {mk} | {st} {r.get('units') or ''} | Brandt {side} | wk {wk or '-'} / day {dy or '-'} | "
                 f"level {r.get('level') or '-'} | VERDICT {verdict}" + (f" (score {score:+d}: {fmt_votes(votes, d)})" if votes else ""))
+        desk_by_mk[mk] = (verdict, score, votes, desk)
         out.append(line)
         out.append(f"   desk: {'; '.join(desk)}")
         out.append(f"   prior: {prior}" + (f" | FLAGS: {', '.join(flags)}" if flags else ""))
         if r.get("note"):
             out.append(f"   his note: {r['note'][:200]}")
 
+    moves = changes(prev, rows, desk_by_mk) if prev is not None else None
     if stale_analogs:
         problems.append(f"analogs older than {ANALOG_MAX_AGE} days, no analog/proxy vote: " + ", ".join(sorted(set(stale_analogs))))
     head = (f"FACTOR WATCH built {a.today} {a.now} SGT | rows {len(rows)} | CONFIRMS {counts['CONFIRMS']} · "
@@ -304,9 +353,11 @@ def main(argv=None):
             f"Sources: {a.sources or 'see positions file'} | desk: ta_summary {ta_asof}, analogs cutoff {', '.join(sorted(analog_dates)) or 'n/a'}",
             "How to read: Brandt = Peter Brandt's Factor positions (POSITION), orders and setups he says he will take (PENDING) and charts he",
             "is watching (WATCH). Votes: + agrees with his side, - against. Positioning votes against when the crowd is already on his side.",
-            "Prior = his own 2016-2024 record for that pattern / asset class (R79). Rule R105: every POSITION or PENDING row on a market we",
-            "cover ends in a card tagged [factor <id>] or a TESTED line ending [factor <id>]; a CONFLICTS row against an open card gets a review line.",
-            ""] + (["STATE NOT CURRENT: " + str(len(pending)) + " Factor document(s) found but not yet applied ("
+            "Prior = his own 2016-2024 record for that pattern / asset class (R79). Rule R105: Brandt is one input among many, never copied;",
+            "his MOVES (new trade, exit, side or size change) are the signal: check whether our own trend, momentum, technicals, analogs,",
+            "Hybrid or Vol reads have turned the same way. Not printed in the email body.",
+            ""] + (["MOVES SINCE HIS PREVIOUS UPDATE:"] + (moves or ["  none"]) + [""] if moves is not None else
+                   ["MOVES SINCE HIS PREVIOUS UPDATE: no earlier positions file kept yet", ""]) + (["STATE NOT CURRENT: " + str(len(pending)) + " Factor document(s) found but not yet applied ("
                      + "; ".join("|".join(x.split("|")[:3]) for x in pending[:5]) + "). His positions may have changed: use these rows as context only, "
                      "no new [factor] card from this file until they are applied.", ""] if pending else []) + (["INPUT PROBLEMS (rows kept): " + "; ".join(problems), ""] if problems else []) + out + ["", f"END FACTOR WATCH {a.today}"]
     open(a.out, "w", encoding="utf-8").write("\n".join(body) + "\n")
