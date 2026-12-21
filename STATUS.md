@@ -2656,8 +2656,8 @@ a compliance view). Details in `docs/history.md`.
     13:15-14:52 SGT) opened 20 PRs; all Codex-review clear; all merged 19 Dec ~15:40 SGT (#754 urgent A1-A6, #756-767
     bug fixes B2-B17, #769-779 ideas C1-C10; last b350983f). Main after merge: 2,089 Py + 136 TS pass; JS 4 local-only
     package failures, same as before. B1 (4H expiry) disproven by Codex (overwrite only runs with build_id, which
-    the 4H publisher never sets). OPEN: (a) dash-ingest re-pin to b350983f for #764 (USD/CCY proxy direction) waits
-    on his card; (b) INR 2027 seasonality calendar switches on by itself once NSE publishes 2027; (c) C8 Korea KRX
+    the 4H publisher never sets). DONE 21 Dec 12:33 SGT on his card yes: dash-ingest v27 = stub at 9b478c9 (adds #764 USD/CCY
+    proxy direction; boots, 403 to an untokened call; rollback stub 73f3b4f). OPEN: (b) INR 2027 seasonality calendar switches on by itself once NSE publishes 2027; (c) C8 Korea KRX
     foreign futures and C1/C5 live-source checks (FRED/BoE/DTCC 403/503 from Codex) unverified; watch the next data
     job runs for the new fields.
 114. **Trend tab: candlestick chart from every row (19 Dec 2026 SGT; owner's ask, thread "Add candlestick charts to
