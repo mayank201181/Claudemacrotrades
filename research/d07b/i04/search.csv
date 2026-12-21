@@ -1,0 +1,32 @@
+purpose,url,fetched_utc,status,sha256
+paper search,https://arxiv.org/search/?query=KOSPI+foreign+investors&searchtype=all,2026-12-21T03:03:35.646210+00:00,200,5e67acebdd40fbbbb28b9de3bb67cb3fd88dc4a99b9f66c6da9d033a1911c0bb
+paper search,https://arxiv.org/search/?query=Korean+stock+market+foreign&searchtype=all,2026-12-21T03:03:47.319250+00:00,200,62cf763bc90cf91f18723b1db4f2ece52aefe6b82c418f426cbf390ec809f96e
+paper search,https://www.bis.org/search?keywords=Korea%20foreign%20investors%20stock,2026-12-21T03:03:46.375682+00:00,200,c1006852217dc17f084391fd850fcf539f34bb98e80eb87a71d12894257a5e9d
+paper search,https://www.bis.org/search?keywords=foreign+equity+flows+Asian+markets,2026-12-21T03:04:23.521837+00:00,200,7591b99ab15952dc678c968cfe351d2477b3a2d212b3b6cb4659afa03e6ff32e
+paper search,https://www.nber.org/search?page=1&perPage=20&q=foreign%20investors%20Korean%20stock%20market,2026-12-21T03:03:18.185695+00:00,403,5f856f88332dc6cbb3bca432e08f331052e6dd8f71d922c07d2c8281dc286af3
+paper search,https://papers.ssrn.com/sol3/results.cfm?txtKey_Words=Korea%20foreign%20investors%20stock,2026-12-21T03:03:29.736550+00:00,500,f394b88765c9c0213b952fa2f43512fb298891cf23751d3897d3e66ede396bdf
+unavailable page,https://www.nber.org/papers/w6661,2026-12-21T03:03:18.182324+00:00,403,61dccad85d78ba8ff8f4d78d90739b08aff7092e2a26f7a0c23bb652ac8b3612
+unavailable page,https://www.nber.org/papers/w6687,2026-12-21T03:03:18.179092+00:00,403,e78962a8690c3ac9ce460e2cee91eeba1ba12ad572e590b7ba45b32bbf3fbdd5
+unavailable page,https://www.bis.org/search/index.htm?m=1%7C154&q=korea%20foreign%20investors%20stock,2026-12-21T03:03:18.708901+00:00,404,f5296b581687cd078fe4ad56bbdf0e4fd85ecff91647df617b2b75ec80f580e1
+repository search,https://api.github.com/search/repositories?q=KOSPI+foreign+investors,2026-12-21T03:03:18.748588+00:00,200,2f20441faabcb96a9b4b3751f629ab745629a8539be7ccf41ee671c593d707c1
+repository search,https://api.github.com/search/repositories?q=KOSPI+%EC%99%B8%EA%B5%AD%EC%9D%B8+%EC%97%B0%EC%86%8D,2026-12-21T03:03:18.712827+00:00,200,4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f
+repository search,https://api.github.com/search/repositories?q=KOSPI+foreign+flows,2026-12-21T03:03:18.770191+00:00,200,8db6409cd709da784fb6920d7f075840f4cb2a5f757711308065dbfb33bbad08
+repository search,https://api.github.com/search/repositories?q=Korea+foreign+investors+KOSPI+in%3Areadme+streak,2026-12-21T03:03:47.738294+00:00,200,d20345b084967520053d359e06c9795763e9d9be654b790f80037866889e623c
+repository search,https://api.github.com/repos/doyeon1007/kospi-foreign-flow/commits?per_page=1,2026-12-21T03:03:29.776450+00:00,409,3219c624a5654c384fdc372f69b58a3942d6e803c23f6a877a656adc805c436f
+repository search,https://api.github.com/search/repositories?q=%22KOSPI%22+%22foreign%22+%22net%22+%221999%22+in%3Areadme,2026-12-21T03:06:47.937972+00:00,200,614fbd072b20a8d4ac15bdaa758161d215d5379c5e6d1d2d273761af735228b8
+repository search,https://api.github.com/search/repositories?q=%22KOSPI%22+%22foreign%22+%22flow%22+%222000%22+in%3Areadme,2026-12-21T03:06:48.782100+00:00,200,79e99e541f44a612c9c3345e62047ffc8645d930578f33bd73904a5077a5eb19
+repository search,https://api.github.com/search/repositories?q=%22%EC%BD%94%EC%8A%A4%ED%94%BC%22+%22%EC%99%B8%EA%B5%AD%EC%9D%B8%22+%22%EC%88%9C%EB%A7%A4%EB%8F%84%22+%222000%22+in%3Areadme,2026-12-21T03:06:48.005831+00:00,200,822a4377006565051ab9253675007876c2b280fa1ef037f0486743fd9fa06739
+repository search,https://api.github.com/search/repositories?q=%22KOSPI%22+%22foreign%22+%22flows%22+%222004%22+in%3Areadme,2026-12-21T03:06:47.946329+00:00,200,4d726a0637067f8dd02444525c19f9168e7ba256c39ac032300262633b1dc4a3
+presample check,https://raw.githubusercontent.com/DongGyuJU/ride-the-whale/main/README.md,2026-12-21T03:07:03.151118+00:00,200,48fa762789811364cdc4b870e52ccb9bb4c6b83f3f9319cb4426a39c0a7c7eec
+presample check,https://raw.githubusercontent.com/primenumbersam/naver-denoised/main/README.md,2026-12-21T03:07:03.232242+00:00,200,ee30139ea72678725753a847a26b878d558c02e2fd5708a25e360ab2ae92a501
+presample check,https://raw.githubusercontent.com/deximple/glostat/main/README.md,2026-12-21T03:07:03.118383+00:00,200,56d19cd375161137d6147117b3cda1c1afae2ed8f4e156f5c18513e5cb7c8343
+presample check,https://raw.githubusercontent.com/Isaac-Lee/market-indicator-tracker/main/README.md,2026-12-21T03:07:03.203507+00:00,200,db157ddcfd4390d372b4605dea5ce30a2e594d893274dc4d9a351ad94308f739
+presample check,https://raw.githubusercontent.com/AsiaDecoded/Asia-vitals/main/README.md,2026-12-21T03:07:03.597337+00:00,200,e2f3f92b9485a5072e84b3d671274ed2ed68369bd1dd9801b3c1a8d845c07de3
+presample check,https://raw.githubusercontent.com/investingbunny/OGN/master/README.md,2026-12-21T03:07:03.652111+00:00,200,6d7a0dd78bc9ea142eea18c58014cdb7fa2a2f941b020e203e02337d6336bcf0
+prior evidence,https://www.bis.org/publications/working-paper-245-understanding-asian-equity-flows-market-returns-and-exchange-rates.pdf,2026-12-21T03:04:48.597949+00:00,200,cba5cdc5cb1b34dc2d9001bfdadcd66b46f4846e3239fd6530e7e6dd93b5aae4
+prior evidence,https://arxiv.org/abs/2601.05716,2026-12-21T03:04:22.518414+00:00,200,57011a75989fa1011044ac99ee7b33ec27e2b5fe5094dbb95a5514908d8eae43
+prior evidence,https://arxiv.org/abs/2512.18648,2026-12-21T03:04:22.854611+00:00,200,240b2702c0fc4d1f2b7f8dc5ccd71c81f760405b1cd1a451071b00000b278656
+prior evidence,https://raw.githubusercontent.com/DongGyuJU/ride-the-whale/290b6fbe61c692aefa0ace4b88ef86f9cadfd778/README.md,2026-12-21T03:07:22.786245+00:00,200,48fa762789811364cdc4b870e52ccb9bb4c6b83f3f9319cb4426a39c0a7c7eec
+prior evidence,https://raw.githubusercontent.com/80portisfound/foreign-flow-insights/c86503b76b2e4fab1849cbc2e03fa09a95700c66/README.md,2026-12-21T03:03:46.988336+00:00,200,220a8157bc58584deb6bca91195d4ecfd5df4944b5c18a68d3048a84bd82a501
+costs,https://raw.githubusercontent.com/sqine/kospi200-ga-strategy/4fd3c114163a8ae3841300bb010715e8c0d7d468/README.md,2026-12-21T03:06:35.617125+00:00,200,84663d79ca7e5d7d582272d07df392a2f8f6fcc6de993fb5bd7cd50cb7c2472d
+costs,https://www.bis.org/publications/markets-non-deliverable-forwards-asian-currencies_1.pdf,2026-12-21T03:06:22.756630+00:00,200,41b9f55d01950640dd7edf8fa68f7a514f24929cb701678d4e824e09a907d7d0
