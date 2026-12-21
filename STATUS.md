@@ -2141,6 +2141,9 @@ a compliance view). Details in `docs/history.md`.
     holdout + matched/shuffled nulls + BH over 114 tests, no A. B: EURGBP after UK GDP upgrades, gold to end-Jan
     after real-yield rise (only BH survivor), KOSPI after foreign-selling streaks. C: WTI late-Dec EIA, TAIEX year-end.
     D: DXY fade vs 2y spreads (withdrawn). Daily task now runs up to 20 topics plus a same-day confirm run.
+    D07c deeper pass on the B leads (his "push further", prompt PR #826, output draft PR #828): selection-aware null
+    fails all three. EURGBP-GDP stays B (pass on +0.8% alone), gold-Jan down to C (plain December beats the filter),
+    KOSPI rebound stays B (triggered 17 Dec, capped premium only, 37% worst drawdown).
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
