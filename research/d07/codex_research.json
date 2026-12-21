@@ -1,0 +1,157 @@
+[
+  {
+    "topic": "USDCNH year-end and official appreciation remarks",
+    "headline": "Last close before 22 Dec to the last on or before 30 Dec, 2011–25. USDCNH fell in all 8 years below both means with a down month. Friday matched 0 of 15.",
+    "n": 15,
+    "caveat": "21 Dec NY close pending. The sole PBoC-attributed headline followed a down month and has uncertain timing.",
+    "assets": [
+      "USDCNH",
+      "USDCNY"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "US chip controls and Asian tech",
+    "headline": "TAIEX rose in 14/15 years from the last close before 21 Dec to December’s last close (median +1.68%, 2011–25). From the first close on or after 21 Dec to 20 marks later in January, it rose in 13/15 (median +2.46%).",
+    "n": 15,
+    "caveat": "No prior tightening matched a positive 21-session TAIEX move below both means. Only one earlier tightening fell in 18–31 Dec. Event windows overlap.",
+    "assets": [
+      "TAIEX",
+      "KOSPI",
+      "SOX",
+      "USDTWD",
+      "USDKRW"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "KOSPI after sustained foreign selling",
+    "headline": "With day 10 below the 50- and 200-day means, KOSPI rose 14/16 times from sale 11 to +60 KRX sessions, median +6.20%.",
+    "n": 16,
+    "caveat": "Five fell at least 5% along the way. None matched Friday’s sale size and trend together.",
+    "assets": [
+      "KOSPI",
+      "USDKRW"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "CFTC crowding extremes",
+    "headline": "EURUSD fell in 31/47 four-week windows from the Tuesday position close after a bottom-5% EUR net and prior four-week decline, median −1.30%.",
+    "n": 47,
+    "caveat": "15 runs. Week three, as now, had a +0.01% median (7). After publication, −0.83% (7). No 15 December report.",
+    "assets": [
+      "NDX",
+      "DXY",
+      "EURUSD",
+      "USDJPY",
+      "GBPUSD",
+      "USDMXN",
+      "WTI",
+      "Brent",
+      "Gold"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Oil export attacks and late-December EIA reports",
+    "headline": "WTI rose on 12/14 EIA releases on 18–24 Dec 2011–25 (+1.29% median prior close to issue-date close) versus 9/16 on 25–31 Dec.",
+    "n": 14,
+    "caveat": "Only 6/8 up after a WTI up week. Nearby rolls and overnight moves matter. One late report likely arrived after the close.",
+    "assets": [
+      "Brent",
+      "WTI"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Dollar highs with limited support from two-year spreads",
+    "headline": "16 Dec spread contribution 18.1%. After qualifying 52-week highs with a lower +2 close, median DXY from +2 to +10 sessions was −0.36% (n=64).",
+    "n": 64,
+    "caveat": "26 runs. The daily index differs from 17:00 NY. 25/64 closed above the high between +3 and +10.",
+    "assets": [
+      "DXY",
+      "EURUSD",
+      "US2Y",
+      "EU2Y",
+      "JP2Y",
+      "UK2Y",
+      "CA2Y"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Bank Indonesia hikes during rupiah weakness",
+    "headline": "USDIDR fell 18/21 from the last ECB mark before 22 Dec to the final December mark in 2005–25, median −0.31%.",
+    "n": 21,
+    "caveat": "No earlier December hike qualified. After 21-mark IDR weakness, USDIDR rose 17/26 from the pre-hike mark to D0+20. Windows overlap.",
+    "assets": [
+      "USDIDR",
+      "ID10Y"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Asian central-bank hike clusters",
+    "headline": "From the last marks before cluster completion, Asia FX moved opposite DXY in 16/19 cases at +20 common sessions and 16/19 at +60.",
+    "n": 19,
+    "caveat": "Same-window moves and overlapping paths. No earlier four-bank first completion under the 14-date rule.",
+    "assets": [
+      "Asia FX",
+      "USDIDR",
+      "USDPHP",
+      "USDTWD",
+      "USDKRW",
+      "USDMYR",
+      "USDTHB",
+      "USDINR",
+      "DXY"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "USDINR · low-volatility breakouts",
+    "headline": "With 18 Dec 2026 history fixed, no low-RV USDINR breakout is possible in the next five marks. The median +20 move from 189 qualifying marks since 2 Feb 1999 was 0.00%.",
+    "n": 189,
+    "caveat": "Overlapping noon NY proxies. The 14–18 Dec Yahoo inputs may change when H.10 updates.",
+    "assets": [
+      "USDINR"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Taiwan export orders and Malaysia CPI",
+    "headline": "The calendar proxy beat the Taiwan orders fit on MAE, 4.94 vs 6.39 pp, Jan 2017–Oct 2026. November model 64.9% y/y vs MOEA 57.6–62.7%. Due 22 Dec at 16:00 SGT.",
+    "n": 102,
+    "caveat": "No verified November survey. Historical calendar forecasts can change. Malaysia November CPI was released 18 Dec.",
+    "assets": [
+      "USDTWD",
+      "USDMYR"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Gold into year-end and January by US real yields",
+    "headline": "With US 10y real yields up over the preceding 63 marks, nearby gold gained 14/15 from the last close before 22 Dec to the final January close in 2000–25, median +5.70%.",
+    "n": 15,
+    "caveat": "All four 21-down / 63-up yield matches had 21-session gold z above +1. Friday’s was −0.12. Nearby quotes can include roll gaps.",
+    "assets": [
+      "Gold",
+      "US10R"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "UK GDP revisions and RBA minutes",
+    "headline": "EURGBP fell 18/23 times from 30 minutes after a UK GDP upgrade to that day’s 17:00 NY close, median −0.12%.",
+    "n": 23,
+    "caveat": "All 23 had simultaneous current account data. Ordinary +0.1pp revisions gave −0.08% (12/17 down), only three on the current schedule.",
+    "assets": [
+      "EURGBP",
+      "GBPUSD",
+      "UK2Y",
+      "AUDUSD"
+    ],
+    "as_of": "2026-12-18"
+  }
+]
