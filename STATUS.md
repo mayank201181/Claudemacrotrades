@@ -2799,6 +2799,7 @@ a compliance view). Details in `docs/history.md`.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
+- 21 Dec: Themes 60s list prints the edition's own numbers when its bullets carry them (Fable writes "1.", group headings and "·" lines since 20 Dec); auto-numbering only for unmarked lists (`sixtyList` in `site/app.js`, PR #819, Codex clear, live).
 - 20 Dec: USD drivers and evolving-correlations side emails stopped, compact tables in both Takeaways bodies; Gemini editions read a verified error ledger (R103, owner's card yes).
 - 19 Dec: USDTRY removed from every analysis tab (owner's ask, "not of much use"; it was topping Attention > Potential trades as a Hybrid pair): `collect.DROPPED` in `hybrid/collect.py` feeds Hybrid, Vol, Technicals, Analogs and Attention; History keeps the archive because it refuses to drop a published series (Codex P1); empty the set to bring it back. EURTRY/GBPTRY followed the same day on his yes (Vol's FX list now subtracts `collect.DROPPED`; History keeps them). PRs #794, #797.
 - 17 Dec: email over budget: theme detail goes to the attachment first, every other section stays whole in the body (R97, owner's ask); the condensed whole-edition copy is never sent again.
