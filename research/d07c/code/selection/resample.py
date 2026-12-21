@@ -5,6 +5,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
 
+from archived_controls import ORIGINAL
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "selection"
 N = 1000
@@ -116,6 +118,26 @@ def best(panel, ids):
     return x, y
 
 
+def coverage_effect(mode, old_peak, top, chosen, plain, eligible):
+    """Re-score the first inventory on the same draws. No changes to the null."""
+    old = np.nanmax(np.stack(old_peak), axis=0)[1:]
+    now = top[0, 1:]
+    assert np.isfinite(old).all() and np.all(now >= old)
+    rows = []
+    tests = [(lead["name"], lead["t"]) for lead in chosen] + [("Gold_plain", plain)]
+    for label, score in tests:
+        row = dict(mode=mode, name=label, score=score,
+                   labels_before=ORIGINAL, labels_after=len(eligible),
+                   eligible_before=eligible[:ORIGINAL].sum(), eligible_after=eligible.sum(),
+                   stronger_winners=int((now > old).sum()), draws=N)
+        for key, maxima in [("before", old), ("after", now)]:
+            result = evaluate(score, maxima)
+            for column in ("above", "ties", "rank_pct", "p"):
+                row[f"{column}_{key}"] = result[column]
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def run(mode, menu, events):
     total, count, names = panels(menu, events, mode)
     weights = generate(mode, names)
@@ -124,10 +146,12 @@ def run(mode, menu, events):
     scores_all[np.flatnonzero(menu.exclude != "")] = np.nan
     eligible = np.isfinite(scores_all[:-1, 0])
     targets = {lead: int(menu.index[menu.lead == lead][0]) for lead in DIRECTION}
-    topics, columns, scores_by_topic = [], {}, []
+    topics, columns, scores_by_topic, old_peak = [], {}, [], []
     for topic in TOPICS:
         pool = menu.index[menu.topic == topic]
         ids, signed = best(scores_all, pool)
+        _, before = best(scores_all, pool[pool < ORIGINAL])
+        old_peak.append(np.abs(before))
         columns[f"id_{topic:02}"], columns[f"s_{topic:02}"] = ids, signed
         scores_by_topic.append(np.abs(signed))
         topics.append(dict(mode=mode, topic=topic, labels=len(pool), eligible=eligible[pool].sum(),
@@ -210,7 +234,8 @@ def run(mode, menu, events):
         signature = tuple(np.round(z, 12))
         aliases.append(first.setdefault(signature, j))
     observed["same_wild_test_as"] = aliases
-    return pd.DataFrame(rows), pd.DataFrame(topics), frame, plans, observed
+    audit = coverage_effect(mode, old_peak, top, chosen + [direct], scores_all[11975, 0], eligible)
+    return pd.DataFrame(rows), pd.DataFrame(topics), frame, plans, observed, audit
 
 
 def exact_fixed(menu, events):
@@ -255,7 +280,8 @@ def main():
         if i == 3:
             frame.iloc[:, 2:] = frame.iloc[:, 2:].fillna(0)
         save(frame, name, zipped=i >= 2)
-    ranks = results[0][-1]
+    save(pd.concat([result[5] for result in results], ignore_index=True), "impact")
+    ranks = results[0][4]
     save(ranks, "ranked", zipped=True)
     selected = ranks.merge(m, on="id")
     bullets = selected[selected.headline.gt(0)].sort_values("headline")

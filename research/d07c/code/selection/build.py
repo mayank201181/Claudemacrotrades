@@ -18,6 +18,8 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
+import archived_controls
+
 ROOT = Path(__file__).resolve().parents[2]
 REPO = ROOT.parents[1]
 OUT = ROOT / "selection"
@@ -58,7 +60,7 @@ def read(file):
 
 def stage():
     """Import only the original Python helpers for the observed-label calculations."""
-    global WORK, CODE, common, original, t02, t03, t04, t05, t06, t07, t12
+    global WORK, CODE, shared, common, original, t02, t03, t04, t05, t06, t07, t12
     assert __debug__ and Path.cwd() == ROOT
     for data in (git("cat-file", "blob", f"{BASE}:{BRIEF}"), (REPO / BRIEF).read_bytes()):
         assert sha256(data).hexdigest() == CHECKSUM, "Brief mismatch. Stop."
@@ -69,7 +71,7 @@ def stage():
         (WORK / sub).mkdir(exist_ok=True, parents=True)
     materialize(D07, "research/d07/code", "research/d07/stands_out.md")
     materialize(D07B, *[f"research/d07b/i0{i}/events.csv" for i in (1, 3, 4)])
-    materialize(C12, *[f"research/c12/code/{name}.py" for name in ("fx", "early_fx", "tff")])
+    materialize(C12, *[f"research/c12/code/{name}.py" for name in ("fx", "early_fx", "tff", "rates")])
     CODE = WORK / "refs/research/d07/code"
     os.environ["D07_WORK"] = str(WORK)
     sys.path.insert(0, str(CODE))
@@ -123,6 +125,7 @@ class Menu:
     def __init__(self):
         self.cells, self.observations = [], []
         self.verified = Counter()
+        self.slope_panels = []
 
     def add(self, origin, sample, bucket, field, d, expected=None, *, values=None,
             headline=0, lead="", exclude=""):
@@ -539,6 +542,9 @@ def t12_extra(m, d):
             if origin == "t12_reactions":
                 m.add(origin, sample, label, h, z, r)
             else:
+                # The slope table also prints the unconditional directional
+                # median for this exact subgroup. Preserve older IDs by appending.
+                m.slope_panels.append((sample, label, h, z, {"n": r["n"], "median": r["median"]}))
                 # Sum of these contributions equals the re-estimated OLS slope
                 # under any sign flip. The regressor and intercept are fixed.
                 x = z["surprise_pp" if r["sample"] == "calendar surprise" else "revision_pp"] * 10
@@ -583,6 +589,8 @@ def main():
             standard(m, i, x)
         extra(m, x)
         print("T%02d" % i, len(m.cells), "cumulative labels", flush=True)
+    archived_controls.append(m, read, CODE, shared)
+    archived_controls.asia(m, read, OUT)
     m.publish()
 
 

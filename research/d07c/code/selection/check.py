@@ -1,6 +1,8 @@
 """Offline, independent D07 replay check. Uses memberships, never the producer's scores."""
+import gzip
+from hashlib import sha256
+from itertools import islice, product
 from pathlib import Path
-from itertools import product
 
 import numpy as np
 import pandas as pd
@@ -20,8 +22,29 @@ def near(x, y):
 
 
 def memberships():
+    # Original menu and memberships retain the same prefix and IDs. These
+    # hashes are for uncompressed CSV bytes, including the column headings.
+    for filename, rows, expected in [
+        ("menu", 13447, "70548e241c6ed31dc782107aa74b1634f26996364aefe74f2aa069589e0d9554"),
+        ("observations", 260916, "9e8466811c8d66c75212c022d36c8642fab9714f2bf1fc5d22cc4591c2c3d4b7"),
+        ("weights", 4000, "732478295c1b32fcd94f2cb02881d8ec62058c4de91dab1cf183e2d76e09c72c")
+    ]:
+        with gzip.open(OUT / (filename + ".csv.gz"), "rb") as f:
+            assert sha256(b"".join(islice(f, rows + 1))).hexdigest() == expected
+            if filename == "weights":
+                assert not f.read()
     menu = read("menu.csv.gz").set_index("id", verify_integrity=True)
     e = read("observations.csv.gz")
+    assert (len(menu), len(e)) == (13676, 296605)
+    assert menu.loc[13447:].groupby("topic").size().to_dict() == {
+        1: 3, 2: 5, 3: 7, 5: 29, 6: 2, 7: 5, 8: 4, 10: 3, 11: 2, 12: 169}
+    for group, sizes in {
+        "t03_checks": [12, 1425, 1410, 1382, 1367, 1352, 1331],
+        "t08_baseline": [5280, 5280, 5240, 5240],
+        "t12_other_finals": [52], "t11_paired_january": [20, 20],
+        "t10_auxiliary": [102, 102, 53],
+    }.items():
+        assert menu.loc[menu.origin == group, "n"].tolist() == sizes
     assert menu.index.equals(pd.RangeIndex(len(menu)))
     assert not e.duplicated(["id", "date"]).any() and e.date.max() <= "2026-12-18"
     assert np.isfinite(e.y).all()
@@ -150,11 +173,13 @@ def check_mode(mode, menu, e):
     special = calculate(np.array(fixed), total, count, plan, drawn)
     by_id = dict(zip(fixed, special, strict=True))
     eligible_scores = np.full(len(menu), np.nan)
+    prefix = np.full(M+1, -np.inf)
     order_diffs = 0
     for t in range(1, 13):
         ids = menu.index[(menu.topic == t) & valid].to_numpy()
         assert len(ids) == checks.at[t, "eligible"]
         x = calculate(ids, total, count, plan, drawn)
+        prefix = np.fmax(prefix, np.fmax.reduce(np.abs(x[ids < 13447]), axis=0))
         eligible_scores[ids] = x[:, 0]
         keys = replay[f"id_{t:02}"].to_numpy()
         score = replay[f"s_{t:02}"].to_numpy()
@@ -167,6 +192,26 @@ def check_mode(mode, menu, e):
     maxima = np.take_along_axis(ordered, expected, axis=1)
     near(maxima, replay[["top1", "top2", "top3"]])
     near(maxima.sum(axis=1), replay.top3_sum)
+    assert np.isfinite(prefix).all()
+    audit = read("impact.csv")
+    audit = audit[audit["mode"] == mode]
+    target = {"Gold_plain": 11975, "EURGBP_direct": len(menu)}
+    target.update({menu.at[i, "lead"]: i for i in menu.index[menu.lead.notna()]})
+    assert set(target) == set(audit.name)
+    for r in audit.itertuples():
+        assert (r.labels_before, r.labels_after, r.draws) == (13447, len(menu), M)
+        assert (r.eligible_before, r.eligible_after) == (valid.iloc[:13447].sum(), valid.sum())
+        # A candidate with the same score after independent floating-point
+        # rounding does not count as a stronger winner.
+        assert r.stronger_winners == np.count_nonzero(maxima[1:, 0] > prefix[1:] + 1e-11)
+        key = target[r.name]
+        threshold = by_id[key][0] if key == len(menu) else eligible_scores[key]
+        near(r.score, threshold * (-1 if r.name.startswith("EURGBP") else 1))
+        for k, v in [("before", prefix[1:]), ("after", maxima[1:, 0])]:
+            above, ties = (v > r.score+1e-11).sum(), (abs(v-r.score) < 1e-11).sum()
+            assert above == getattr(r, "above_" + k) and ties == getattr(r, "ties_" + k)
+            near(getattr(r, "rank_pct_" + k), 100 * (M - above - .5 * ties)/M)
+            near(getattr(r, "p_" + k), (above + ties + 1)/(M+1))
     for _, row in checks.iterrows():
         ties = np.sum(np.abs(maxima[1:, 0]-row.score) < 1e-11)
         above = np.sum(maxima[1:, 0] > row.score+1e-11)
