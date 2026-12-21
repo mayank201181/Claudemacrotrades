@@ -2137,6 +2137,10 @@ a compliance view). Details in `docs/history.md`.
     KOSPI foreign-selling streaks, CFTC extremes, late-December EIA days, DXY highs vs 2y spreads, BI defensive hikes,
     Asian hike clusters, USDINR breakouts, Taiwan orders nowcast, gold by real yields, UK GDP revisions. Logged to
     project files (latest.json = D07) and the Research tab (19 runs, 65 scans). Seen card posted.
+    D07b confirm run 21 Dec (his ask: push more work to Codex, Claude usage short; prompt PR #817, output draft PR #820):
+    holdout + matched/shuffled nulls + BH over 114 tests, no A. B: EURGBP after UK GDP upgrades, gold to end-Jan
+    after real-yield rise (only BH survivor), KOSPI after foreign-selling streaks. C: WTI late-Dec EIA, TAIEX year-end.
+    D: DXY fade vs 2y spreads (withdrawn). Daily task now runs up to 20 topics plus a same-day confirm run.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
