@@ -2594,9 +2594,12 @@ a compliance view). Details in `docs/history.md`.
     holding today's close flips it. Data: `scripts/trendlabels/trend_grid.py`, `row.grid` in ta_summary.json.
     Red tabs at 12:30 SGT: GitHub schedules fire 2-4x/day, so health.json was 2 h+ old and health.js marked every
     button. New `desk-health-clock.yml` dispatches Desk health every 30 min for 5.5 h, then itself; its first start
-    waits on its own cron (a manual dispatch from the thread was blocked by auto mode). OPEN: confirm a clock run
-    appears by ~15:10 SGT; flows.yml (Drivers ⚠) fails since 17 Dec 23:42 SGT on one provider's HTTP 503, routed to
-    the coordinator.
+    waits on its own cron (a manual dispatch from the thread was blocked by auto mode). Its cron did not fire after the
+    merge, so PR #733 (Codex clear, his card yes 21 Dec, merged 6b4f987) makes every Desk health run start the clock
+    when no clock run is queued or running; clock runs seen 20-21 Dec. Two-line headers PR #728 merged 18 Dec. flows.yml
+    (Drivers ⚠, one provider's HTTP 503 since 17 Dec) was routed to the coordinator. NEXT (proposed 18 Dec, waits on his
+    go): Technicals overview kept as a table on the phone like Trend (pinned Market + Strength, two-line headers, Drop
+    one family in the row detail, Fresh optionally split by direction).
 107. **Attention as a sub-tab + Vol attention scanner, Codex C16 (18 Dec 2026 SGT; owner's ask, thread "Move attention
     into sub-tabs, add Vol scanner").** Brief `astra_tasks/C16_attention_subtabs_and_vol_scanner.md` (#722); Codex run
     12:47-13:33 SGT (draft #727 + #729, closed, integrated by Claude as #730, Codex clear, merged 72e8e51). Attention now a
