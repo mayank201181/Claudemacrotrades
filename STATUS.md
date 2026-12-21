@@ -2133,6 +2133,10 @@ a compliance view). Details in `docs/history.md`.
     the book's underlyings, threat follow-through (US action on 7/28 demands within 60 days), core PCE, Brent gaps,
     LPR, holiday ranges, Singapore CPI. Logged to project files (findings_log, latest.json = D06) and the Research
     tab (18 runs, 53 scans). The Sun 20 Dec Fable edition withdrew P67 on its own under R100. Seen card posted.
+    D07 daily 21 Dec (prompt PR #814, output draft PR #815, scope checked): USDCNH recheck, chip controls vs Asian tech,
+    KOSPI foreign-selling streaks, CFTC extremes, late-December EIA days, DXY highs vs 2y spreads, BI defensive hikes,
+    Asian hike clusters, USDINR breakouts, Taiwan orders nowcast, gold by real yields, UK GDP revisions. Logged to
+    project files (latest.json = D07) and the Research tab (19 runs, 65 scans). Seen card posted.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
