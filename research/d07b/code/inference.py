@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from math import sqrt
 from pathlib import Path
+import os
 import re
 
 import numpy as np
@@ -213,6 +214,16 @@ def evaluate(variant, events, controls, *, direction, unit='%', lag_days=7, desc
     c = _rows(controls, direction, False)
     if not e[['era', 'date']].merge(c[['era', 'date']]).empty:
         raise ValueError(f'{variant}: event anchors in non-event pool')
+    # Optional finite-pool audit. Keep the eligible dates in external scratch only.
+    if variant in os.getenv('D07_AUDIT_VARIANTS', '').split(','):
+        work = Path(os.environ['D07_WORK']).resolve() / 'pools'
+        if work.is_relative_to(ROOT.parent.parent):
+            raise ValueError('Keep non-event panels outside the repository')
+        work.mkdir(parents=True, exist_ok=True)
+        held, other = panel(e, c, 'holdout', boundary)
+        fields = ['date', 'entry', 'exit', 'stratum', 'net']
+        sample = pd.concat([held[fields].assign(event=True), other[fields].assign(event=False)])
+        sample.to_csv(work / f'{variant}.csv', index=False, float_format='%.17g')
     e['variant'] = variant
     e['unit'] = unit
     e['direction'] = direction

@@ -6,6 +6,7 @@ No scan output or cached observation is used as a price input.
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+import importlib
 from io import BytesIO
 import os
 from pathlib import Path
@@ -80,6 +81,7 @@ def prepare():
         filename = prog + '.py'
         (code / filename).write_bytes(d07(filename))
     sys.path.insert(0, str(code))
+    importlib.invalidate_caches()  # d07code may not exist at interpreter launch
     import sources
     assert sources.PINS['c12'] == C12 and sources.PINS['inputs'] == HISTORY
     assert sources.WORK == work
@@ -166,5 +168,19 @@ if __name__ == '__main__':
     sources = prepare()
     receipts = fetch(sources)
     panels = build(sources)
-    receipts.to_csv(ROOT / 'code' / 'market_sources.csv')
-    panels.to_csv(ROOT / 'code' / 'panels.csv', float_format='%.12g')
+    log = ROOT / 'code' / 'market_sources.csv'
+    normalized = ROOT / 'code' / 'panels.csv'
+    if log.exists():
+        # Preserve original retrieval times. A moving endpoint can change metadata.
+        prior = pd.read_csv(log).set_index('file', verify_integrity=True)
+        assert prior.url.equals(receipts.url)
+        changed = list(prior.index[prior.sha256.ne(receipts.sha256)])
+        if changed:
+            print('New payloads with identical normalized panels:', ', '.join(changed))
+    else:
+        receipts.to_csv(log)
+    comparison = panels.to_csv(float_format='%.12g')
+    if normalized.exists():
+        assert comparison == normalized.read_text()
+    else:
+        normalized.write_text(comparison)
