@@ -265,6 +265,22 @@ def archive_crosscheck(z, x):
         b, = z.loc[z.date.eq(stamp) & z.market.eq("JP" if ccy == "JPY" else "AU_prior")].itertuples()
         assert pd.Timestamp(row.DateTime) == b.release_utc
         assert num(row.Actual) == b.current_actual and num(row.Previous) == b.displayed_previous
+    # Survey discrepancies affect descriptions of consensus, never a trade.
+    # XAU's Japanese current-account releases were on separate dates in March.
+    for date, key, ccy, ff_survey, xau_survey in [
+        ("2024-03-11", "JP", "JPY", .3, -.1),
+        ("2024-12-09", "JP", "JPY", .3, .2),
+        ("2024-06-27", "US_AUD", "USD", 1.4, 1.3),
+    ]:
+        r, = z.loc[z.market.eq(key) & z.date.eq(date)].itertuples()
+        other, = x.loc[x.currency.eq(ccy) & x.Date.eq(date) & x.Event.str.startswith("GDP (QoQ)")].itertuples()
+        assert r.current_forecast == ff_survey and other.forecast == xau_survey
+        assert xau_survey < r.current_actual == other.actual <= ff_survey
+    for date in ["2024-03-08", "2026-03-09"]:
+        month = pd.read_csv(SHARED / f"xau{date[:4]}.csv")
+        release = month.loc[month["Cur."].eq("JPY") & month.Date.str.startswith(date[:7])
+                            & month.Event.str.contains("Current Account"), "Date"]
+        assert set(release) == {date}
     return z
 
 
