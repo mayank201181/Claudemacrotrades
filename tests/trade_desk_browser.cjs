@@ -48,7 +48,7 @@ async function open(browser, sub, tab = 'trades', share = '') {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.clock.install({ time: new Date(Date.parse(DAY + 'T10:00:00+08:00')) });
-  await page.addInitScript(([t, s]) => { localStorage.setItem('tab', t); localStorage.setItem('model', 'fable'); localStorage.setItem('sub', s); }, [tab, sub]);
+  await page.addInitScript(([t, s]) => { localStorage.setItem('tab', t); localStorage.setItem('model', 'fable'); localStorage.setItem('sub', s); localStorage.setItem('tview', 'list'); }, [tab, sub]);
   const data = { dash_index: { digests: [{ model: 'fable', d: DAY }], book: {} }, dash_trades: { trades: real ? [] : trades, tested: [], book: null } };
   const stub = `window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{email:'t@example.com'}}}}),onAuthStateChange(){},signOut:async()=>({})},
     rpc:async(fn,a)=>{const d=${JSON.stringify(data)};if(fn==='dash_digest')return {data:a.p_d===${JSON.stringify(DAY)}?${JSON.stringify(digest)}:null,error:null};return {data:fn in d?d[fn]:null,error:null};}})};`;
@@ -86,11 +86,11 @@ async function open(browser, sub, tab = 'trades', share = '') {
     if (!real) { // the full card under a trade
       const { page, errors, close } = await open(browser, 'entered');
       await page.waitForSelector('#tradesBody tr.click');
-      await page.click('#tradesBody tr.click[data-id="fable-X07"]');
+      await page.click('#tradesBody tr.click:not(.why-row)[data-id="fable-X07"]');
       await page.waitForFunction(() => /The card in full/.test(document.querySelector('#tradesBody').textContent));
       const txt = await page.evaluate(() => document.querySelector('.cardextra').innerText);
       assert.match(txt, /stop floor 1\.5 ATR/); assert.match(txt, /LIVE ORDER/);
-      await page.click('#tradesBody tr.click[data-id="fable-X05"]');
+      await page.click('#tradesBody tr.click:not(.why-row)[data-id="fable-X05"]');
       await page.waitForFunction(() => /Latest note/.test([...document.querySelectorAll('.cardextra')].map((e) => e.textContent).join(' ')));
       if (shots) await page.screenshot({ path: path.join(shots, 'trades_detail.png'), fullPage: true });
       assert.deepEqual(errors, []);

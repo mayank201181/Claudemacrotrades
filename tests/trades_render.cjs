@@ -49,7 +49,7 @@ async function render(browser, { now, fixture, index, appPath }) {
   const out = await page.evaluate(() => ({
     html: document.querySelector('#view-trades').innerHTML, text: document.querySelector('#view-trades').innerText,
     alert: document.querySelector('#alertBar').hidden ? '' : document.querySelector('#alertBar').textContent,
-    rows: Object.fromEntries([...document.querySelectorAll('#tradesBody tr.click')].map((r) => [r.children[0].textContent, { mark: r.children[9].innerText, r: r.children[10].textContent, lag: r.querySelector('.ti-lag')?.textContent || '' }])),
+    rows: Object.fromEntries([...document.querySelectorAll('#tradesBody tr.click:not(.why-row)')].map((r) => [r.children[0].textContent, { mark: r.children[9].innerText, r: r.children[10].textContent, lag: r.querySelector('.ti-lag')?.textContent || '' }])),
     stats: Object.fromEntries([...document.querySelectorAll('#analytics .stat')].map((s) => [s.querySelector('.k').textContent, { v: s.querySelector('.v').textContent, s: s.querySelector('.s').textContent }])),
     banner: document.querySelector('#analytics .stale-marks')?.textContent || '',
   }));
