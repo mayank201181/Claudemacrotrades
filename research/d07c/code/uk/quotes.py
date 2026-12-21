@@ -105,6 +105,23 @@ def calendar():
     now = pd.read_csv(OUT / 'calendar.csv')
     now['mfb_recheck_utc'] = new['updated_at']
     now['mfb_recheck_qoq'] = t12.num(next_gdp['consensus'])
+    # A second 21 December Trading Economics bulletin was published after the UK push.
+    latest = json.loads((CROSS/'te_updated.json').read_text())
+    assert latest['timezone'] == 'UTC' and latest['generatedAt'] == '2026-12-21T06:13:49+0000'
+    rows = {v['Event']: v for v in latest['sheets']['Recent']
+            if v['CountryCode']=='GB' and v['Date']=='2026-12-22'}
+    for name, expected in [('GDP Growth Rate QoQ Final','0.7%'), ('Current Account','£-20.1B'),
+                           ('Business Investment QoQ Final','0.4%'),
+                           ('Public Sector Net Borrowing Ex Banks','£-10.9B')]:
+        row = rows[name]
+        assert row['Consensus'] == expected and row['Time'] == '07:00 AM' and not row['Actual']
+    assert rows['GDP Growth Rate QoQ Final']['Previous'] == '0.5%'
+    checks = pd.read_csv(ROOT/'sources/checks.csv').set_index('file')
+    for feed in ['myfx','fxstreet']:
+        assert checks.at[feed+'_now.json','sha256'] == checks.at[feed+'_final.json','sha256']
+    now['te_recheck_utc'] = latest['generatedAt']
+    now['te_recheck_commit'] = checks.at['te_updated.json','url'].split('/')[5]
+    now['last_check_utc'] = checks.at['te_updated.json','fetched_utc']
     save(now, 'calendar.csv')
     daily = (t12.price('EURUSD')/t12.price('GBPUSD')).dropna()
     vol = np.log(daily).diff().rolling(20).std(ddof=1) * np.sqrt(252)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Sterling and common selection replay. Run from anywhere in the checkout.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 unset PYTHONOPTIMIZE
 export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg

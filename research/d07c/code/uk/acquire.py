@@ -47,6 +47,9 @@ def main():
     assert not DEST.is_relative_to(ROOT.parent.parent)
     DEST.mkdir(exist_ok=True, parents=True)
     rows = [fetch(('cross_tree.json', TREE, None)), fetch(('myfx_new.json', MFB, None))]
+    follow = pd.read_csv(ROOT/'sources/checks.csv').set_index('file').loc['te_updated.json']
+    updated = fetch(('te_updated.json', follow.url, None))
+    assert updated['sha256'] == follow.sha256 and updated['bytes'] == follow.bytes
     tree = json.loads((DEST/'cross_tree.json').read_text())
     assert not tree['truncated']
     table = {r['path']: r['sha'] for r in tree['tree']}
