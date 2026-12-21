@@ -10,7 +10,7 @@ const fixture={trades:Array.from({length:25},(_,i)=>t(i)),tested:[],book:null};
 for(const [name,opt] of [['phone',devices['iPhone 13']],['desktop',{viewport:{width:1400,height:900}}]]){
 const ctx=await b.newContext(opt);const page=await ctx.newPage();const errs=[];page.on('pageerror',e=>errs.push(String(e)));
 await page.clock.install({time:new Date(now)});
-await page.addInitScript(()=>{localStorage.setItem('tab','trades');localStorage.setItem('model','fable');localStorage.setItem('sub','entered');});
+await page.addInitScript(()=>{localStorage.setItem('tab','trades');localStorage.setItem('model','fable');localStorage.setItem('sub','entered');localStorage.setItem('tview','list');});
 const stub=`window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{email:'t@example.com'}}}}),onAuthStateChange(){},signOut:async()=>({})},rpc:async(fn)=>{const d=${JSON.stringify({dash_index:{digests:[],book:{}},dash_trades:fixture})};return {data:fn in d?d[fn]:null,error:null};}})};`;
 await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname!=='desk.test')return /supabase/.test(u.pathname)?r.fulfill({contentType:'text/javascript',body:stub}):r.abort();const n=u.pathname==='/'?'index.html':u.pathname.slice(1);const f=path.join(site,n);if(!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({contentType:/\.html$/.test(n)?'text/html':/\.css$/.test(n)?'text/css':'text/javascript',body:fs.readFileSync(f)});});
 await page.goto('https://desk.test/');await page.waitForSelector('#tradesBody table');

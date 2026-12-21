@@ -128,29 +128,36 @@
     </section>
 
     <section id="view-trades" hidden>
+      <!-- Three tabs (owner's ask, 21 Dec 2026): ITD and YTD show the stats, Trades shows the list. -->
       <div class="toolbar period">
-        <div class="seg" id="periodSeg" aria-label="Period">
-          <button data-p="itd" class="active" title="Every trade since the book began">ITD</button>
-          <button data-p="ytd" title="This year only; a trade carried over from 31 Dec counts from its year-end mark">YTD</button>
-        </div>
-        <span id="periodNote" class="muted small"></span>
-      </div>
-      <div id="analytics" class="analytics"></div>
-      <div id="annualBridge"></div>
-      <div class="toolbar">
-        <div class="seg" id="tradeSeg">
-          <button data-sub="entered" class="active">Entered</button>
-          <button data-sub="tested">Not entered (tested)</button>
-          <button data-sub="leads" title="Study leads tested in the chosen edition, with the reason each was or was not carded">Study leads</button>
-          <button data-sub="armed" title="Setups waiting for a trigger level; not cards">Armed</button>
-          <button data-sub="washout" title="Stretched, crowded markets watched for a washout">Washout watch</button>
-          <button data-sub="book" title="Whole-book risk, changes, reviews and conflicts">Book check</button>
-          <button data-sub="odds" title="Open questions and their odds moves">Odds board</button>
+        <div class="seg" id="periodSeg" aria-label="Trades view">
+          <button data-p="itd" class="active" title="Stats for every trade since the book began">ITD</button>
+          <button data-p="ytd" title="Stats for this year only; a trade carried over from 31 Dec counts from its year-end mark">YTD</button>
+          <button data-v="list" title="The trade list, R on the ITD or YTD basis picked last">Trades</button>
         </div>
         <select id="tradeDate" aria-label="Book as of"></select>
-        <span id="tradeMeta" class="muted small"></span>
+        <span id="periodNote" class="muted small"></span>
       </div>
-      <div id="tradesBody"></div>
+      <div id="tradeStats">
+        <div id="analytics" class="analytics"></div>
+        <div id="scorecard"></div>
+        <div id="annualBridge"></div>
+      </div>
+      <div id="tradeList" hidden>
+        <div class="toolbar">
+          <div class="seg" id="tradeSeg">
+            <button data-sub="entered" class="active">Entered</button>
+            <button data-sub="tested">Not entered (tested)</button>
+            <button data-sub="leads" title="Study leads tested in the chosen edition, with the reason each was or was not carded">Study leads</button>
+            <button data-sub="armed" title="Setups waiting for a trigger level; not cards">Armed</button>
+            <button data-sub="washout" title="Stretched, crowded markets watched for a washout">Washout watch</button>
+            <button data-sub="book" title="Whole-book risk, changes, reviews and conflicts">Book check</button>
+            <button data-sub="odds" title="Open questions and their odds moves">Odds board</button>
+          </div>
+          <span id="tradeMeta" class="muted small"></span>
+        </div>
+        <div id="tradesBody"></div>
+      </div>
     </section>
   </main>
 </div>

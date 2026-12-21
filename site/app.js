@@ -49,7 +49,7 @@
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
-  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', asof: null, index: null, date: null, trades: {}, open: new Set() };
+  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: store('tview') === 'list' ? 'list' : 'stats', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
   const TAB_BUTTONS = '#mainTabs button, #sourceTabs button';
@@ -942,6 +942,7 @@
     $('#freshness').textContent = '';
     $('#tradeMeta').textContent = '';
     $('#analytics').innerHTML = '';
+    if ($('#scorecard')) $('#scorecard').innerHTML = '';
     if ($('#annualBridge')) $('#annualBridge').textContent = '';
     if ($('#periodNote')) $('#periodNote').textContent = '';
     $('#tradesBody').innerHTML = '<div class="muted">Loading…</div>';
@@ -1167,16 +1168,30 @@
       <div>${cards}</div></details>`;
   }
   function syncPeriod(data) {
-    document.querySelectorAll('#periodSeg button').forEach((b) => b.classList.toggle('active', b.dataset.p === state.period));
+    syncTradeView();
     const p = data.period;
     if ($('#annualBridge')) $('#annualBridge').innerHTML = annualBridge(p?.bridge, data.asof || sgtToday());
+    if (state.tview === 'list') { $('#periodNote').textContent = `R ${p ? 'year to date' : 'inception to date'}`; return; }
     $('#periodNote').innerHTML = !p ? 'inception to date: every trade since the book began'
       : `year to date: ${p.year} only${p.carried ? ` · ${p.carried} trade${p.carried === 1 ? '' : 's'} carried in from ${p.year - 1}` : ''}`
       + (data.asof?.endsWith('-12-31') ? ' · frozen year-end marks where available. Timed fills and exits before 08:00 SGT on 1 Jan count here.' : '')
       + (p.fallback?.length ? ` · <b class="ti-lag">book mark used for ${esc(p.fallback.join(', '))} (see dates below)</b>` : '')
       + (p.unmarked.length ? ` · <b class="ti-lag">no year-end mark: ${esc(p.unmarked.join(', '))} (full R shown)</b>` : '');
   }
-  document.querySelectorAll('#periodSeg button').forEach((b) => (b.onclick = () => { state.period = b.dataset.p; store('period', state.period); state.open.clear(); renderTrades(); }));
+  // ITD | YTD | Trades (owner's ask, 21 Dec 2026): the first two show the stats for that period, Trades shows the list,
+  // its R on the period picked last.
+  function syncTradeView() {
+    const list = state.tview === 'list';
+    document.querySelectorAll('#periodSeg button').forEach((b) => b.classList.toggle('active', list ? b.dataset.v === 'list' : b.dataset.p === state.period));
+    if ($('#tradeStats')) $('#tradeStats').hidden = list;
+    if ($('#tradeList')) $('#tradeList').hidden = !list;
+  }
+  document.querySelectorAll('#periodSeg button').forEach((b) => (b.onclick = () => {
+    if (b.dataset.v === 'list') { state.tview = 'list'; store('tview', 'list'); syncTradeView(); renderTrades(); return; }
+    state.tview = 'stats'; store('tview', 'stats');
+    state.period = b.dataset.p; store('period', state.period); state.open.clear(); renderTrades();
+  }));
+  syncTradeView();
   $('#tradeDate').onchange = (e) => { state.asof = e.target.value || null; state.open.clear(); renderTrades(); };
 
   // ---------- the book as it stood on a past day (owner's ask, 1 Dec 2026) ----------
@@ -1632,7 +1647,21 @@
       stat('Near-misses (EV ≥ +0.15R)', avg(near, (x) => n(x.outcome.ret5)) == null ? '—' : `${fmt(avg(near, (x) => n(x.outcome.ret5)))} ATR`, `n=${near.length} vs rest ${avg(far, (x) => n(x.outcome.ret5)) == null ? '—' : fmt(avg(far, (x) => n(x.outcome.ret5)))} ATR (n=${far.length})`),
     ].join('');
     const bk = data.book;
-    $('#tradeMeta').textContent = bk?.scorecard ? `Book scorecard: ${bk.scorecard}` : '';
+    if ($('#scorecard')) $('#scorecard').innerHTML = scorecardHtml(bk?.scorecard);
+  }
+
+  // The book's scorecard line, one row per part (owner's ask, 21 Dec 2026: stats cleaner). The line is "a · b · by
+  // class: c · d · calibration: e · ..."; a part starts where an item carries a short lower-case label and a colon.
+  function scorecardHtml(line) {
+    const items = String(line || '').split(/\s+·\s+/).map((x) => x.trim()).filter(Boolean);
+    if (!items.length) return '';
+    const parts = [{ k: 'Book', v: [] }];
+    for (const it of items) {
+      const m = it.match(/^([a-z][a-z ]{1,20}):\s*(.+)$/);
+      if (m) parts.push({ k: m[1], v: [m[2]] }); else parts[parts.length - 1].v.push(it);
+    }
+    return `<div class="card scorecard"><h4>Book scorecard</h4><dl>${parts.filter((x) => x.v.length).map((x) =>
+      `<div><dt>${esc(x.k.charAt(0).toUpperCase() + x.k.slice(1))}</dt><dd>${x.v.map(esc).join('<span class="sep"> · </span>')}</dd></div>`).join('')}</dl></div>`;
   }
 
   // Status filter on the Entered list (owner's ask, 1 Dec 2026). Won and lost go by booked R; durable is the 3-month class.
@@ -1676,9 +1705,10 @@
       const r = curR(t); const lv = liveMark(t), weekly = weeklyMark(t);
       const flags = lv && t.status === 'open' ? [lv.stop_closed_h ? '<span class="neg">stop closed (hourly)</span>' : lv.stop_closed ? '<span class="neg">stop closed (daily)</span>' : lv.stop_touched ? '<span class="warn">stop touched intraday</span>' : '', lv.target_touched ? '<span class="pos">target touched</span>' : lv.target_closed ? '<span class="pos">target closed</span>' : ''].filter(Boolean).join(' · ') : '';
       const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
-      return `<tr class="click" data-id="${id}">
+      const sub = `${esc(t.asset_class || '')} · ${isDurable(t) ? '<b>durable</b> (3-month' + (t.meta?.horizon ? ', to ' + esc(t.meta.horizon) : '') + ')' : esc(t.tclass || '')}${flags ? ' · ' + flags : ''}${carryTag(t)}`;
+      return `<tr class="click has-why" data-id="${id}">
           <td class="mono">${esc(t.pid)}</td>
-          <td><b>${esc(t.title)}</b><div class="muted small">${esc(t.asset_class || '')} · ${isDurable(t) ? '<b>durable</b> (3-month' + (t.meta?.horizon ? ', to ' + esc(t.meta.horizon) : '') + ')' : esc(t.tclass || '')}${flags ? ' · ' + flags : ''}${carryTag(t)}</div>${whyLine(t)}</td>
+          <td class="tt"><b>${esc(t.title)}</b></td>
           <td>${statusPill(t)}${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
           <td class="num hide-sm">${esc(startOf(t))}</td>
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
@@ -1688,7 +1718,7 @@
             ${weekly ? lvl(weekly.mark) : t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}
             <div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div>`}</td>
           <td class="num ${cls(r)}">${rCell(t, r)}</td>
-        </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
+        </tr>${whyRow(t, id, sub)}${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
     const asofNote = data.asof ? `<div class="card asof-note"><b>Book as it stood on ${dayLabel(data.asof)}</b> <span class="muted small">· rebuilt from each card's opened, filled and closed dates and the daily marks up to that day; open R is the last daily mark on or before it. Twin valuations are unavailable here. Rolled levels and card text may reflect later edits. Pick "latest" above to return.</span></div>` : '';
     $('#tradesBody').innerHTML = `${asofNote}${chips}${trades.length ? '' : '<div class="card empty">No trades in this group.</div>'}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
@@ -1720,9 +1750,10 @@
     const left = live && lv.left_n != null && lv.settled_px == null && lv.touched_at == null ? ` · left ${Math.floor(n(lv.left_n))}` : '';
     const pTxt = t.p == null ? '—' : `${fmt(t.p, isSpreadCard(t) ? 1 : 0)}%`;
     const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
-    return `<tr class="click" data-id="${id}">
+    const sub = `C · ${esc(g.factor || '—')}${flags ? ' · ' + flags : ''}${carryTag(t)}`;
+    return `<tr class="click has-why" data-id="${id}">
         <td class="mono">${esc(t.pid)}</td>
-        <td><b>${esc(t.title)}</b><div class="muted small">C · ${esc(g.factor || '—')}${flags ? ' · ' + flags : ''}${carryTag(t)}</div>${whyLine(t)}</td>
+        <td class="tt"><b>${esc(t.title)}</b></td>
         <td>${statusPill(t)}<div class="muted small">cut ${esc(dMon(cutDate(t)))}${left}</div>${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
         <td class="num hide-sm">${esc(startOf(t))}</td>
         <td class="num">${lvl(t.entry)}</td><td class="num">—</td>
@@ -1733,7 +1764,7 @@
           ${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}
           <div class="muted small">${live ? `${ago(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div>`}</td>
         <td class="num ${cls(r)}">${rCell(t, r)}</td>
-      </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
+      </tr>${whyRow(t, id, sub)}${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
   }
 
   // A trade carried into the year (YTD view): the mark it counts from.
@@ -1752,8 +1783,15 @@
   // is flagged, since it cannot be evaluated later.
   function whyLine(t) {
     const why = String(t.thesis || '').trim();
-    if (why) return `<div class="small why" title="${esc(why)}"><b>Why:</b> ${esc(why.length > 140 ? why.slice(0, 137) + '…' : why)}</div>`;
-    return isClosed(t) ? '' : '<div class="small neg"><b>No rationale recorded</b></div>';
+    if (why) return `<span class="why" title="${esc(why)}"><b>Why:</b> ${esc(why)}</span>`;
+    return isClosed(t) ? '' : '<b class="neg">No rationale recorded</b>';
+  }
+  // The class line and the rationale sit on their own row under the trade, across every column (owner's ask,
+  // 21 Dec 2026), so a long reason no longer stretches the trade's row to eight lines. Clamped to three lines;
+  // the full thesis is in the card that opens with the row.
+  function whyRow(t, id, sub) {
+    const why = whyLine(t);
+    return `<tr class="click why-row" data-id="${id}"><td colspan="11"><div class="why-line small"><span class="muted">${sub}</span>${why ? ' · ' + why : ''}</div></td></tr>`;
   }
 
   function tradeDetail(t) {
