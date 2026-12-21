@@ -49,7 +49,7 @@
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
-  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
+  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
   const TAB_BUTTONS = '#mainTabs button, .subtabs button';
@@ -1700,18 +1700,15 @@
 
   // Status filter on the Entered list (owner's ask, 1 Dec 2026). Won and lost go by booked R; durable is the 3-month class.
   const viewDay = () => state.asof || sgtToday();
+  // Four chips (owner's ask 21 Dec 2026): Open (open and pending), Today (carded, filled or closed on the day),
+  // Closed (won, lost, flat, missed, void, vetoed) and All. Durable cards say "durable" on their own row.
+  const closedOn = (t) => isFinal(t) && (endOf(t) === viewDay() ||
+    (state.period === 'ytd' && window.MacroDeskYTD?.annualDay?.(t.closed || t.last_seen) === viewDay()));
   const TFILTERS = {
-    all: { label: 'All', test: () => true },
-    newday: { label: 'New today', test: (t) => startOf(t) === viewDay() },
-    closedday: { label: 'Closed today', test: (t) => isFinal(t) && (endOf(t) === viewDay() ||
-      (state.period === 'ytd' && window.MacroDeskYTD?.annualDay?.(t.closed || t.last_seen) === viewDay())) },
-    open: { label: 'Open', test: (t) => t.status === 'open' },
-    pending: { label: 'Pending', test: (t) => t.status === 'pending' },
-    won: { label: 'Won', test: t => closeClass(t) === 'won' },
-    lost: { label: 'Lost', test: t => closeClass(t) === 'lost' },
-    flat: { label: 'Flat', test: t => closeClass(t) === 'flat' },
-    missed: { label: 'Missed / void / vetoed', test: (t) => /missed|void|vetoed/.test(t.status || '') },
-    durable: { label: 'Durable (3-month)', test: (t) => isDurable(t) },
+    open: { label: 'Open', test: (t) => isActive(t), tip: 'Open and pending (resting orders) cards' },
+    today: { label: 'Today', test: (t) => startOf(t) === viewDay() || d10(t.filled) === viewDay() || closedOn(t), tip: 'Carded, filled or closed on the day' },
+    closed: { label: 'Closed', test: (t) => isFinal(t), tip: 'Won, lost, flat, missed, void and vetoed' },
+    all: { label: 'All', test: () => true, tip: 'Every card in the book' },
   };
   // Sort keys for the Entered table's column headers (owner's ask 21 Dec 2026).
   const numOr = (x) => (n(x) == null ? null : n(x));
@@ -1735,10 +1732,10 @@
   function renderEntered(data) {
     const all = data.trades || [];
     if (!all.length) { $('#tradesBody').innerHTML = '<div class="card empty">No trades in the book yet.</div>'; return; }
-    const f = TFILTERS[state.tfilter] ? state.tfilter : 'all';
+    const f = TFILTERS[state.tfilter] ? state.tfilter : 'open';
     const counts = Object.fromEntries(Object.entries(TFILTERS).map(([k, v]) => [k, all.filter(v.test).length]));
-    const chips = `<div class="seg filterseg" id="tfilterSeg">${Object.entries(TFILTERS).map(([k, v]) => counts[k] || ['all', 'newday', 'closedday'].includes(k) || k === f
-      ? `<button data-f="${k}" class="${k === f ? 'active' : ''}">${state.asof && /day$/.test(k) ? v.label.replace('today', 'on ' + dMon(state.asof)) : v.label} <span class="muted small">${counts[k]}</span></button>` : '').join('')}</div>`;
+    const chips = `<div class="seg filterseg" id="tfilterSeg">${Object.entries(TFILTERS).map(([k, v]) =>
+      `<button data-f="${k}" class="${k === f ? 'active' : ''}" title="${esc(v.tip)}">${state.asof && k === 'today' ? 'On ' + dMon(state.asof) : v.label} <span class="muted small">${counts[k]}</span></button>`).join('')}</div>`;
     const trades = all.filter(TFILTERS[f].test);
     // Open and pending first (newest first), then closed (latest close first), then missed, void and vetoed.
     const rank = (t) => (isActive(t) ? 0 : isClosed(t) ? 1 : 2);
