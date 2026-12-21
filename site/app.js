@@ -1750,8 +1750,12 @@
   const prevTag = (t) => {
     const pc = t.status === 'pending' && !state.asof ? t.prev_close : null, c = n(pc?.c), e = n(t.entry);
     if (c == null) return '';
-    const gap = e != null && c ? `<div>entry ${e >= c ? '+' : '−'}${fmt(Math.abs(e / c - 1) * 100, 2)}%</div>` : '';
-    return `<div class="muted small prev-close" title="Previous close (${esc(dMon(pc.d))}) and how far the entry rests from it">(prev ${lvlT(c, t)})${gap}</div>`;
+    // The archive keeps a symbol's last bar even when nothing refreshes it (Codex P1 on #835): a close more than four
+    // calendar days before today (a weekend plus a holiday) is shown as stale with its date and no distance.
+    const age = Math.round((Date.parse(sgtToday() + 'T00:00:00Z') - Date.parse(String(pc.d).slice(0, 10) + 'T00:00:00Z')) / 86400000);
+    if (!(age >= 0) || age > 4) return `<div class="small prev-close warn" title="Last close on file is ${esc(dMon(pc.d))}; the feed has not refreshed it">(close ${lvlT(c, t)} is stale: ${esc(dMon(pc.d))})</div>`;
+    const gap = e != null && c ? ` · entry ${e >= c ? '+' : '−'}${fmt(Math.abs(e / c - 1) * 100, 2)}%` : '';
+    return `<div class="muted small prev-close" title="Previous session close and how far the entry rests from it">(prev ${lvlT(c, t)})<div>${esc(dMon(pc.d))}${gap}</div></div>`;
   };
   // Entry and exit dates under the status, so they show on a phone too (his ask 1 Dec 2026).
   const datesTxt = (t) => { const a = startOf(t), b = endOf(t); return a ? `in ${dMon(a)}${b ? ' · out ' + dMon(b) : ''}` : (b ? `out ${dMon(b)}` : ''); };
