@@ -1070,3 +1070,6 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   .topbar { gap: 6px; }
   #freshness { font-size: 11px; }
 }
+/* Sortable Trades columns (21 Dec 2026). */
+#tradesBody th.sortable { cursor: pointer; user-select: none; }
+#tradesBody th.sorted { color: var(--ink); }

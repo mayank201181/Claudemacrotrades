@@ -49,7 +49,7 @@
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
-  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', asof: null, index: null, date: null, trades: {}, open: new Set() };
+  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
   const TAB_BUTTONS = '#mainTabs button, .subtabs button';
@@ -1713,6 +1713,21 @@
     missed: { label: 'Missed / void / vetoed', test: (t) => /missed|void|vetoed/.test(t.status || '') },
     durable: { label: 'Durable (3-month)', test: (t) => isDurable(t) },
   };
+  // Sort keys for the Entered table's column headers (owner's ask 21 Dec 2026).
+  const numOr = (x) => (n(x) == null ? null : n(x));
+  const TSORT = {
+    pid: { get: (t) => String(t.pid || ''), first: 'asc', tip: 'Sort by card id' },
+    title: { get: (t) => String(t.title || '').toLowerCase(), first: 'asc', tip: 'Sort by trade name' },
+    status: { get: (t) => (startOf(t) ? startOf(t) + '|' + (endOf(t) || '') : ''), first: 'desc', tip: 'Sort by entry date (the "in" date), newest first; click again for oldest first, a third time for the book order' },
+    opened: { get: (t) => startOf(t) || '', first: 'desc', tip: 'Sort by entry date' },
+    entry: { get: (t) => numOr(t.entry), first: 'desc', tip: 'Sort by entry level' },
+    stop: { get: (t) => numOr(t.stop), first: 'desc', tip: 'Sort by stop level' },
+    target: { get: (t) => numOr(t.target), first: 'desc', tip: 'Sort by target level' },
+    rr: { get: (t) => numOr(t.rr), first: 'desc', tip: 'Sort by reward to risk' },
+    p: { get: (t) => numOr(t.ev), first: 'desc', tip: 'Sort by EV' },
+    mark: { get: (t) => { const lv = liveMark(t), w = weeklyMark(t); return w ? d10(w.d) : lv?.as_of ? d10(lv.as_of) : endOf(t) || ''; }, first: 'desc', tip: 'Sort by mark date' },
+    r: { get: (t) => numOr(curR(t)), first: 'desc', tip: 'Sort by R' },
+  };
   // Entry and exit dates under the status, so they show on a phone too (his ask 1 Dec 2026).
   const datesTxt = (t) => { const a = startOf(t), b = endOf(t); return a ? `in ${dMon(a)}${b ? ' · out ' + dMon(b) : ''}` : (b ? `out ${dMon(b)}` : ''); };
   function statusPill(t) { const s = t.status || ''; const c = s === 'open' || s === 'pending' ? 'open' : /missed|void|vetoed/.test(s) ? 'missed' : 'closed'; return `<span class="pill ${c}">${esc(s || '—')}</span>`; }
@@ -1731,7 +1746,18 @@
     trades.sort((a, b) => rank(a) - rank(b) || when(b).localeCompare(when(a)) || String(b.pid).localeCompare(String(a.pid)));
     // OPEN AND PENDING (R01 item 7): convexity rows come after the linear rows.
     const anyCx = trades.some(isConvex);
-    const ordered = trades.some((t) => isConvex(t) && isActive(t))
+    // A clicked column header sorts the list (owner's ask 21 Dec 2026); Status sorts by date. Click again to flip.
+    const srt = TSORT[state.tsort?.k] ? state.tsort : null;
+    if (srt) {
+      const get = TSORT[srt.k].get, dir = srt.dir === 'asc' ? 1 : -1;
+      trades.sort((a, b) => {
+        const x = get(a), y = get(b);
+        if (x == null || x === '') return y == null || y === '' ? 0 : 1;
+        if (y == null || y === '') return -1;
+        return dir * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)));
+      });
+    }
+    const ordered = !srt && trades.some((t) => isConvex(t) && isActive(t))
       ? [...trades.filter((t) => isActive(t) && !isConvex(t)), ...trades.filter((t) => isActive(t) && isConvex(t)), ...trades.filter((t) => !isActive(t))]
       : trades;
     const rows = ordered.map((t) => {
@@ -1756,7 +1782,8 @@
     }).join('');
     const asofNote = data.asof ? `<div class="card asof-note"><b>Book as it stood on ${dayLabel(data.asof)}</b> <span class="muted small">· rebuilt from each card's opened, filled and closed dates and the daily marks up to that day; open R is the last daily mark on or before it. Twin valuations are unavailable here. Rolled levels and card text may reflect later edits. Pick "latest" above to return.</span></div>` : '';
     $('#tradesBody').innerHTML = `${asofNote}${chips}${trades.length ? '' : '<div class="card empty">No trades in this group.</div>'}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
-      <th>P</th><th>Trade</th><th>Status</th><th class="hide-sm">Opened</th><th>Entry</th><th>Stop</th><th>Target</th><th class="hide-sm">R:R</th><th class="hide-sm">p / EV</th><th>Mark</th><th>R</th>
+      ${[['pid', 'P'], ['title', 'Trade'], ['status', 'Status'], ['opened', 'Opened', 'hide-sm'], ['entry', 'Entry'], ['stop', 'Stop'], ['target', 'Target'], ['rr', 'R:R', 'hide-sm'], ['p', 'p / EV', 'hide-sm'], ['mark', 'Mark'], ['r', 'R']].map(([k, label, c]) =>
+        `<th class="sortable${c ? ' ' + c : ''}${srt?.k === k ? ' sorted' : ''}" data-sort="${k}" title="${esc(TSORT[k].tip)}">${label}${srt?.k === k ? (srt.dir === 'asc' ? ' ▲' : ' ▼') : ''}</th>`).join('')}
       </tr></thead><tbody>${rows}</tbody></table></div>
       ${state.model === 'gemini' ? '<p class="note">The Gemini book reads Carbon and Pipeline Neon. A pending order waits for the edition reporting its fill. Hourly R uses desk prices. Imported history keeps its original booked R. Forward and NDF levels shift to spot when the card supplies a spot reference. A dropped open card needs a recent mark to record a result. Wins and losses use the sign of the selected period’s R.</p>' : `<p class="note">Daily linear cards use the selected period’s R. A win starts at +0.10R and a loss at −0.10R. Closes inside the band are flat. Durable and convexity filters use the sign of R.</p>`}
       ${all.some((t) => t.tclass === 'macro') ? '<p class="note">Durable (Mnn): the three-month sleeve, carded by the Sunday task from the fundamentals base and loaded each week from its Drive file. Stop and target are judged on daily closes; R is the hourly mark where a Yahoo price exists, else the sleeve\'s own weekly mark. Never in the daily book\'s totals.</p>' : ''}
@@ -1765,6 +1792,13 @@
     bindRows(data);
     deskTrades = all;
     if (DESK_OK()) fillCardExtras();
+    document.querySelectorAll('#tradesBody th[data-sort]').forEach((th) => (th.onclick = () => {
+      const k = th.dataset.sort, cur = state.tsort;
+      // First click: dates and R newest/highest first; second flips; third returns to the book's own order.
+      state.tsort = cur?.k !== k ? { k, dir: TSORT[k].first } : cur.dir === TSORT[k].first ? { k, dir: TSORT[k].first === 'asc' ? 'desc' : 'asc' } : null;
+      store('tsort', state.tsort ? JSON.stringify(state.tsort) : '');
+      renderEntered(data);
+    }));
     document.querySelectorAll('#tfilterSeg button').forEach((b) => (b.onclick = () => { state.tfilter = b.dataset.f; store('tfilter', state.tfilter); state.open.clear(); renderEntered(data); }));
   }
 
