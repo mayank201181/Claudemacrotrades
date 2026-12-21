@@ -99,7 +99,7 @@
   // Native title covers mouse users. A second tap on the active tab or
   // keyboard focus opens the same text without changing the tab label.
   function historyTip() {
-    const b = document.querySelector('#mainTabs button[data-tab="history"]');
+    const b = document.querySelector('#mainTabs button[data-tab="history"], .subtabs button[data-tab="history"]');
     if (!b) return;
     const tip = document.createElement('div');
     tip.id = 'historyHealthTip';
@@ -135,7 +135,7 @@
   // Narrow History and Analogs use a horizontal scroller. Late style or
   // warning updates can move the selected button past its visible edge.
   function revealTab() {
-    const button = document.querySelector('#mainTabs [data-tab="history"].active, #mainTabs [data-tab="analogs"].active');
+    const button = document.querySelector('#mainTabs [data-tab="history"].active, #mainTabs [data-tab="analogs"].active, .subtabs [data-tab="history"].active, .subtabs [data-tab="analogs"].active');
     if (!button || button.hidden) return;
     const strip = button.parentElement;
     if (strip.scrollWidth <= strip.clientWidth) return;
@@ -156,7 +156,7 @@
     const monitored = new Set(Array.isArray(d?.monitored) ? d.monitored : []);
     let changed = false;
     for (const [key,names] of Object.entries(BUTTONS)) {
-      const b = document.querySelector(`#mainTabs button[data-tab="${key}"]`);
+      const b = document.querySelector(`#mainTabs button[data-tab="${key}"], .subtabs button[data-tab="${key}"]`);
       if (!b) continue;
       if (b.dataset.label == null) b.dataset.label = b.textContent;
       const issues = unknown ? [unknown + ' Freshness unknown.'] : [];

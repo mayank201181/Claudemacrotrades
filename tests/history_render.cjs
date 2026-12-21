@@ -188,7 +188,7 @@ for (const [path, loggedIn, visible] of [
     w.eval(source('app.js'));
     await settle();
     assert.equal(!!$('.hist'), visible);
-    const button = $('#mainTabs [data-tab=history]');
+    const button = $('#analyticsTabs [data-tab=history]');
     if (!visible && path !== '/') {
       assert.equal(button.hidden, true);
       button.click();

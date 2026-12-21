@@ -49,11 +49,19 @@
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
-  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: store('tview') === 'list' ? 'list' : 'stats', asof: null, index: null, date: null, trades: {}, open: new Set() };
+  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
-  const TAB_BUTTONS = '#mainTabs button, #sourceTabs button';
-  const SOURCE_TABS = ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg'];
+  const TAB_BUTTONS = '#mainTabs button, .subtabs button';
+  // Groups (owner's asks 19 and 21 Dec 2026): each group button on the top row opens its own sub-tab row and reopens
+  // the tab used last in it. Next 48h sits first under Sources; Deep dives and Alt data under Research.
+  const GROUPS = {
+    analytics: { row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality'] },
+    research: { row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
+    sources: { row: 'sourceTabs', tabs: ['next48', 'youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg'] },
+  };
+  const SOURCE_TABS = GROUPS.sources.tabs;
+  const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
 
   // ---------- helpers ----------
   // The trade-block sub-tabs need dash_digest, which the standalone Trades share link does not carry.
@@ -379,14 +387,15 @@
     if (state.model === 'intraday' && (state.tab !== 'themes' || (SHARE && !ALL))) state.model = 'fable';
     const ib = document.querySelector('#modelSeg button[data-model="intraday"]');
     if (ib) ib.hidden = (!!SHARE && !ALL) || state.tab !== 'themes';
-    // Source feeds sit under one Sources button with a sub-tab row (19 Dec 2026, his ask to shrink the top bar).
-    const inSources = SOURCE_TABS.includes(state.tab);
-    $('#sourceTabs').hidden = !inSources;
+    // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
+    const grp = groupOf(state.tab);
+    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
-      b.classList.toggle('active', b.dataset.group === 'sources' ? inSources : b.dataset.tab === state.tab);
+      b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
+    groupWarnings();
     document.querySelectorAll('#modelSeg button').forEach((b) => b.classList.toggle('active', b.dataset.model === state.model));
     if (!DESK_OK() && !['entered', 'tested'].includes(state.sub)) state.sub = 'entered';
     document.querySelectorAll('#tradeSeg button').forEach((b) => { b.classList.toggle('active', b.dataset.sub === state.sub); if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = !DESK_OK(); });
@@ -407,16 +416,35 @@
       $('#freshness').textContent = '';
     }
   }
+  // A group button carries ⚠ when any tab in its row does (Desk health marks the tab buttons themselves).
+  function groupWarnings() {
+    for (const [g, x] of Object.entries(GROUPS)) {
+      const gb = document.querySelector(`#mainTabs [data-group="${g}"]`);
+      if (!gb) continue;
+      if (gb.dataset.label == null) gb.dataset.label = gb.textContent;
+      const warn = [...document.querySelectorAll(`#${x.row} button`)].filter((c) => !c.hidden && /⚠/.test(c.textContent));
+      gb.textContent = gb.dataset.label + (warn.length ? ' ⚠' : '');
+      gb.classList?.toggle('warn', warn.length > 0);
+      gb.title = warn.length ? 'Behind: ' + warn.map((c) => c.textContent.replace(/\s*⚠/, '')).join(', ') : '';
+    }
+  }
+  if (typeof MutationObserver === 'function') {
+    const mo = new MutationObserver(() => groupWarnings());
+    document.querySelectorAll('.subtabs').forEach((r) => mo.observe(r, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] }));
+  }
   document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
     if (b.dataset.tab === 'history' && SHARE) return;
-    // The Sources button opens the source tab used last (YouTube the first time).
-    if (b.dataset.group === 'sources') {
-      if (SOURCE_TABS.includes(state.tab)) return;
-      const last = store('sourceTab');
-      state.tab = SOURCE_TABS.includes(last) ? last : SOURCE_TABS[0];
+    // A group button opens the tab used last in that group (its first visible tab the first time).
+    const g = b.dataset.group;
+    if (g) {
+      if (groupOf(state.tab) === g) return;
+      const last = store(g === 'sources' ? 'sourceTab' : g + 'Tab');
+      const open = (t) => { const x = document.querySelector(`#${GROUPS[g].row} [data-tab="${t}"]`); return x && !x.hidden; };
+      state.tab = GROUPS[g].tabs.includes(last) && open(last) ? last : GROUPS[g].tabs.find(open) || GROUPS[g].tabs[0];
     } else state.tab = b.dataset.tab;
-    if (SOURCE_TABS.includes(state.tab)) store('sourceTab', state.tab);
+    const ng = groupOf(state.tab);
+    if (ng) store(ng === 'sources' ? 'sourceTab' : ng + 'Tab', state.tab);
     if (state.tab !== 'history') store('tab', state.tab);
     syncChrome(); render();
   }));
@@ -1171,7 +1199,7 @@
     syncTradeView();
     const p = data.period;
     if ($('#annualBridge')) $('#annualBridge').innerHTML = annualBridge(p?.bridge, data.asof || sgtToday());
-    if (state.tview === 'list') { $('#periodNote').textContent = `R ${p ? 'year to date' : 'inception to date'}`; return; }
+    if (state.tview !== 'stats') { $('#periodNote').textContent = `R ${p ? 'year to date' : 'inception to date'}`; return; }
     $('#periodNote').innerHTML = !p ? 'inception to date: every trade since the book began'
       : `year to date: ${p.year} only${p.carried ? ` · ${p.carried} trade${p.carried === 1 ? '' : 's'} carried in from ${p.year - 1}` : ''}`
       + (data.asof?.endsWith('-12-31') ? ' · frozen year-end marks where available. Timed fills and exits before 08:00 SGT on 1 Jan count here.' : '')
@@ -1180,14 +1208,20 @@
   }
   // ITD | YTD | Trades (owner's ask, 21 Dec 2026): the first two show the stats for that period, Trades shows the list,
   // its R on the period picked last.
+  // Others (21 Dec 2026): Not entered, Study leads, Armed, Washout watch and Book check; Trades opens the Entered list
+  // and its status chips directly.
   function syncTradeView() {
-    const list = state.tview === 'list';
-    document.querySelectorAll('#periodSeg button').forEach((b) => b.classList.toggle('active', list ? b.dataset.v === 'list' : b.dataset.p === state.period));
+    const list = state.tview !== 'stats';
+    if (state.tview === 'list') state.sub = 'entered';
+    else if (state.tview === 'others' && (state.sub === 'entered' || !$(`#tradeSeg [data-sub="${state.sub}"]`) || $(`#tradeSeg [data-sub="${state.sub}"]`).hidden)) state.sub = 'tested';
+    document.querySelectorAll('#tradeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.sub === state.sub));
+    document.querySelectorAll('#periodSeg button').forEach((b) => b.classList.toggle('active', list ? b.dataset.v === state.tview : b.dataset.p === state.period));
     if ($('#tradeStats')) $('#tradeStats').hidden = list;
     if ($('#tradeList')) $('#tradeList').hidden = !list;
+    if ($('#tradeSegBar')) $('#tradeSegBar').hidden = state.tview !== 'others';
   }
   document.querySelectorAll('#periodSeg button').forEach((b) => (b.onclick = () => {
-    if (b.dataset.v === 'list') { state.tview = 'list'; store('tview', 'list'); syncTradeView(); renderTrades(); return; }
+    if (b.dataset.v) { state.tview = b.dataset.v; store('tview', b.dataset.v); state.open.clear(); syncTradeView(); renderTrades(); return; }
     state.tview = 'stats'; store('tview', 'stats');
     state.period = b.dataset.p; store('period', state.period); state.open.clear(); renderTrades();
   }));

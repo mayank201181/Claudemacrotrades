@@ -1018,9 +1018,9 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .ti .ti-compare + .ti-more, .ti [data-block="sorted"] > .ti-note { font-size:.82rem; color:var(--muted); }
 
 /* Sources sub-tab row (19 Dec 2026): YouTube, Podcast, Grok, Substack, Voices and Review sit under one Sources tab. */
-#sourceTabs { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 2px; padding-top: 6px; border-top: 1px solid var(--line); }
-#sourceTabs[hidden] { display: none; }
-#mainTabs button[data-group="sources"]::after { content: ' ▾'; font-size: 10px; }
+.subtabs { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 2px; padding-top: 6px; border-top: 1px solid var(--line); }
+.subtabs[hidden] { display: none; }
+#mainTabs button[data-group]::after { content: ' ▾'; font-size: 10px; }
 /* Full card under a trade (trade-desk.js, 19 Dec 2026). */
 .cardextra { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line, #e5e7eb); }
 .cardextra h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
@@ -1063,3 +1063,10 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 /* The sub-tab row scrolls inside the page on a phone instead of widening it. */
 #tradeList > .toolbar { flex-wrap: wrap; }
 #tradeSeg { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#mainTabs button[data-group].warn { color: var(--warn); }
+/* Phone: tighter tab rows so the top bar takes about a third of the screen and the frozen trade list gets the rest (21 Dec 2026). */
+@media (max-width: 640px) {
+  #mainTabs button, .subtabs button { padding: 5px 7px; font-size: 14px; }
+  .topbar { gap: 6px; }
+  #freshness { font-size: 11px; }
+}
