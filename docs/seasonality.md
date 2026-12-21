@@ -34,6 +34,12 @@ match of the last 1M/2M/3M against paths ending over a year ago, with what follo
 average paths up to 5/10/20 available years vs this year, the window by lookback, every year's move, monthly table).
 The scanner uses calendar years, whereas the calendar tables use completed occurrences. Week 53 is sparse.
 
+**Commentary** (owner's ask 21 Dec 2026). The seasonal lines each Takeaways edition wrote in its CONDITIONAL SETUPS
+section, read from the stored editions (`dash_digest`) by `seasonCommentary` in `site/app.js` and drawn inside this tab
+(`site/seasonality.js` has no database access, so `app.js` passes the view in). Fable or Opus, any day since 23 Nov,
+one day or the last 7 editions, seasonal lines only or the whole section. Lines come from `scannerLines` in
+`site/trade-desk.js`. Signed-in dashboard only.
+
 **Five-session digest.** The summary keeps the latest five annual moves with a common sign and an absolute
 median of at least 0.40 units (4 bp for yields and spreads). It ranks qualifying series by absolute median
 divided by the sample standard deviation of those same five moves. The top 25 retain signed medians, thresholds

@@ -2,7 +2,7 @@
    Data: seasonality/build.py runs inside the History job over every History series and the Seasonality workflow
    publishes derived statistics (per-year window moves, month and ISO-week moves, analog dates, a 1-year
    walk-forward check) to the public seasonality-data branch. No price levels. This file only reads and draws.
-   Views: Attention (seasonal windows open now or opening soon, from the whole-year screen), Briefing (entries at the latest close), Upcoming (entries over the next 10 weekdays), Multi-table (month and
+   Views: Attention (seasonal windows open now or opening soon, from the whole-year screen), Commentary (the seasonal lines each day's Takeaways edition printed, any past day), Briefing (entries at the latest close), Upcoming (entries over the next 10 weekdays), Multi-table (month and
    week heatmaps), Alignment (month + week agree), Analogs (path shape matches), Stories (whole-year screen + researched reasons), Deep dive (one instrument).
    Honesty columns the screenshots do not have: "Luck" = chance a coin flip gives at least this hit rate in either
    direction, and the expected count of signals by luck alone at the chosen filter. app.js calls
@@ -12,7 +12,7 @@
   let gen = 0, stop = () => {};
   const st = { view: 'attention', group: 'FX', h: 5, lb: 3, hit: 100, med: 0.2, next: 10, metric: 'med', clb: 3,
     period: 'mw', month: null, week: null, path: 42, dist: 0.2, sid: '', dh: 5, sort: null, fs: 0.5, sv: 'all', soon: 0, ahead: 14 };
-  const VIEWS = [['attention', 'Attention'], ['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
+  const VIEWS = [['attention', 'Attention'], ['commentary', 'Commentary'], ['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
     ['analogs', 'Analogs'], ['stories', 'Stories'], ['deep', 'Deep dive']];
   // Reasons behind strong seasonals: Gemini web research, verified by Claude before it lands on this branch.
   const STORIES = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-stories/stories.json';
@@ -703,6 +703,11 @@
             complete({});
             body.insertAdjacentHTML('afterbegin', `<div class="pill missed">Walk-forward unavailable · ${esc(e.message)}</div>`);
           });
+        }
+        else if (st.view === 'commentary') {
+          // The seasonal lines from each day's Takeaways edition (app.js reads the editions; this file has no database access).
+          if (deps.commentary) deps.commentary(body, () => live() && body.isConnected);
+          else body.innerHTML = '<div class="card empty">Commentary is not available here.</div>';
         }
         else if (st.view === 'upcoming') upcoming(body, meta, ups, esc);
         else if (st.view === 'multi') multi(body, meta, calP, esc);

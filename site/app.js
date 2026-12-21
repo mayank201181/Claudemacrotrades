@@ -345,7 +345,7 @@
       else if (state.tab === 'themes') await renderThemes();
       else if (state.tab === 'trades') await renderTrades();
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
-      else if (state.tab === 'cftc' || state.tab === 'seasonality') await scannerBox(state.tab === 'cftc' ? 'cftc' : 'seasonal');
+      else if (state.tab === 'cftc') await scannerBox('cftc');
       else if (state.tab === 'next48') await renderNext48();
     } finally {
       refreshing = false;
@@ -385,7 +385,7 @@
     const ft = feedTab();
     $('#view-themes').hidden = state.tab !== 'themes' || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
-    if ($('#scanBox') && !['cftc', 'seasonality'].includes(state.tab)) { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
+    if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
     $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
     $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
@@ -493,7 +493,7 @@
     // Asia flows live in asiaflows.js (public flows from the asiaflows-data branch, no database call).
     if (state.tab === 'asiaflows') return window.MacroDeskAsiaFlows.render($('#scoresBody'), { esc, store, active: () => state.tab === 'asiaflows' });
     // Seasonality lives in seasonality.js (derived statistics from the seasonality-data branch, no database call).
-    if (state.tab === 'seasonality') { scannerBox('seasonal'); return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality' }); }
+    if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
     // Research (19 Dec 2026): every verified Codex study and daily scan item (research.js, rpc dash_research, migration 047).
     if (state.tab === 'research') return window.MacroDeskResearch.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
     // Milton Berg is an independent project tab (miltonberg.js, milton-data branch); nothing else reads it.
@@ -1020,6 +1020,54 @@
       <ul class="small" style="margin:6px 0 0;padding-left:18px">${ls.map((l) => `<li>${l.html}</li>`).join('')}</ul>
       <p class="note">${kind === 'cftc' ? 'Crowded = the positioning series at a 3-year extreme. The rate is how often price moved against the crowd over the next 20 days after past extremes, against the base rate; THIN means too few cases to act on alone.' : 'A window clears placebo when the hit rate beats the same test on shifted calendars. The tab below holds the full whole-year screen.'}</p></details></div>`;
     box.hidden = false;
+  }
+  // Seasonality > Commentary (owner's ask 21 Dec 2026): the seasonal lines each Takeaways edition printed, for any day,
+  // so a past day's commentary can be read again and compared. It replaces the box that sat above the Seasonality tab.
+  const CM_FIRST = '2026-11-23'; // first edition with a CONDITIONAL SETUPS section
+  const cm = { model: 'fable', day: null, mode: 'day', whole: false }; let cmSeq = 0;
+  async function seasonCommentary(el, alive) {
+    const my = ++cmSeq;
+    if (!DESK_OK()) { el.innerHTML = '<div class="card empty">Commentary reads the Takeaways editions, so it shows on the signed-in dashboard only.</div>'; return; }
+    const models = [...new Set((state.index?.digests || []).map((x) => x?.model).filter(Boolean))].sort();
+    if (!models.includes(cm.model) && models.length) cm.model = models.includes('fable') ? 'fable' : models[0];
+    const days = [...new Set((state.index?.digests || []).filter((x) => x?.model === cm.model).map((x) => d10(x.d))
+      .filter((d) => d >= CM_FIRST && d <= sgtToday()))].sort().reverse();
+    if (!cm.day || !days.includes(cm.day)) cm.day = days[0] || null;
+    const i = days.indexOf(cm.day);
+    const btn = (k, v, l, on) => `<button data-cm="${k}" data-cmv="${esc(v)}" class="${on ? 'active' : ''}">${l}</button>`;
+    const cap = (m) => m.charAt(0).toUpperCase() + m.slice(1);
+    const bar = `<div class="ss-bar">
+      <div class="ss-f"><span>Book</span><div class="seg">${models.map((m) => btn('model', m, esc(cap(m)), m === cm.model)).join('')}</div></div>
+      <div class="ss-f"><span>Show</span><div class="seg">${btn('mode', 'day', 'One day', cm.mode === 'day')}${btn('mode', 'hist', 'Last 7 editions', cm.mode === 'hist')}</div></div>
+      <div class="ss-f"><span>Lines</span><div class="seg">${btn('whole', '0', 'Seasonal only', !cm.whole)}${btn('whole', '1', 'Whole setups section', cm.whole)}</div></div>
+      <div class="ss-f"><span>Day</span><div class="seg">${btn('step', '1', '‹ older', false)}${btn('step', '-1', 'newer ›', false)}</div>
+        <select data-cmday>${days.map((d) => `<option value="${d}" ${d === cm.day ? 'selected' : ''}>${esc(dayLabel(d))} ${d.slice(0, 4)}</option>`).join('')}</select></div></div>
+      <p class="note">The seasonal windows each ${esc(cap(cm.model))} Takeaways edition wrote in its CONDITIONAL SETUPS section (extremes scanner, built 06:10 SGT), as sent that morning. A window clears placebo when its hit rate beats the same test on shifted calendars. The Attention and Stories views hold the full whole-year screen.</p>`;
+    const wire = () => {
+      el.querySelectorAll('[data-cm]').forEach((b) => (b.onclick = (ev) => {
+        ev.preventDefault();
+        const k = b.dataset.cm, v = b.dataset.cmv;
+        if (k === 'model') { cm.model = v; cm.day = null; } else if (k === 'mode') cm.mode = v; else if (k === 'whole') cm.whole = v === '1';
+        else if (k === 'step') { const j = i + +v; if (j >= 0 && j < days.length) cm.day = days[j]; }
+        seasonCommentary(el, alive);
+      }));
+      const sel = el.querySelector('[data-cmday]'); if (sel) sel.onchange = () => { cm.day = sel.value; seasonCommentary(el, alive); };
+    };
+    if (!days.length) { el.innerHTML = bar + '<div class="card empty">No editions with seasonal lines yet.</div>'; wire(); return; }
+    el.innerHTML = bar + '<div class="muted">Loading…</div>'; wire();
+    const show = cm.mode === 'hist' ? days.slice(i, i + 7) : [cm.day];
+    const eds = await Promise.all(show.map((d) => deskEdition(cm.model, d)));
+    if (my !== cmSeq || !alive()) return;
+    const block = (d, e) => {
+      const lines = e?.g?.sections ? window.MacroDeskTradeDesk.scannerLines(e.g.sections, 'seasonal') : [];
+      const whole = cm.whole ? sectionHtml(e, /CONDITIONAL SETUPS/i) : '';
+      const inner = cm.whole ? (whole ? `<div class="rich small">${whole}</div>` : '<p class="muted small">No CONDITIONAL SETUPS section in this edition.</p>')
+        : lines.length ? `<ul class="small" style="margin:6px 0 0;padding-left:18px">${lines.map((l) => `<li>${l.html}</li>`).join('')}</ul>`
+        : '<p class="muted small">No seasonal lines in this edition.</p>';
+      return `<div class="card" style="margin-bottom:10px"><b>${esc(dayLabel(d))} ${d.slice(0, 4)}</b> <span class="muted small">· ${esc(cap(cm.model))} edition${e ? '' : ' · not found'}</span>${inner}</div>`;
+    };
+    el.innerHTML = bar + show.map((d, k) => block(d, eds[k])).join('');
+    wire();
   }
   // Next 48h (owner's ask 19 Dec 2026): the Fable edition's RADAR (SGT) section, out of the email and onto its own tab.
   async function renderNext48() {

@@ -149,8 +149,15 @@
     const s = (sections || []).find((x) => /CONDITIONAL SETUPS/i.test(x?.title || ''));
     if (!s) return [];
     const root = parseHtml(s.html);
-    return [...root.querySelectorAll('p')].map((p) => ({ text: text(p), html: clean(p, p.ownerDocument) }))
-      .filter((p) => kind === 'cftc' ? /^CFTC\b/.test(p.text) : /seasonal/i.test(p.text) && !/^CFTC\b|^Scanner:/.test(p.text))
+    // One line per paragraph or list item; a paragraph of <br>-separated lines (some Opus editions) splits into its lines.
+    const nodes = [];
+    for (const n of root.querySelectorAll('p, li')) {
+      if (n.querySelector('p, li')) continue;
+      if (!n.querySelector('br')) { nodes.push(n); continue; }
+      for (const part of n.innerHTML.split(/<br\s*\/?>/i)) { const x = parseHtml(part); if (text(x)) nodes.push(x); }
+    }
+    return nodes.map((p) => ({ text: text(p), html: clean(p, p.ownerDocument) }))
+      .filter((p) => kind === 'cftc' ? /^CFTC\b/.test(p.text) : (/seasonal|CLEARS PLACEBO/i.test(p.text) || /\b(UP|DOWN) \d+% vs \d+%/.test(p.text)) && !/^CFTC\b|^Scanner:/.test(p.text))
       .map((p) => {
         let h = p.html.replace(/\s*·\s*catalyst:\s*&lt;orchestrator&gt;\.?/g, '').replace(/catalyst:\s*&lt;orchestrator&gt;\s*/g, '');
         if (kind === 'cftc') h = h.replace(/^(<span>)?(CFTC, [^:<]+:)/, '$1<b>$2</b>').replace(/CROWDED (SHORT|LONG)/g, '<b style="color:#b45309">CROWDED $1</b>')
