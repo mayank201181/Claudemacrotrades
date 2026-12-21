@@ -1,11 +1,39 @@
 [
   {
     "topic": "EURGBP after UK quarterly GDP upgrades",
-    "headline": "Pass on +0.8% alone. The delayed short won 6/7 held trades at +0.319% net, but the one-tenth upgrade earned only 5.0 pips on six holds.",
+    "headline": "Pass on +0.8% alone. The delayed short won 6/7 held trades at +0.319% net, but one-tenth upgrades earned just 5.0 pips on average in six holds.",
     "n": 7,
-    "caveat": "All seven were summer quarter-ends. Matching the month and current-account surprise sign gives p = .078. Every full-scan null winner beat this rule.",
-    "assets": ["EURGBP", "GBPUSD"],
+    "caveat": "All seven fell on quarter-ends during British Summer Time. Matching the month and current-account surprise sign gives p = .078. Every full-scan null winner beat this rule.",
+    "assets": [
+      "EURGBP",
+      "GBPUSD"
+    ],
     "as_of": "2026-12-18",
+    "grade": "B"
+  },
+  {
+    "topic": "Gold through January after rising US 10y real yields",
+    "headline": "The 63-session yield test is met. Five held trades averaged +6.19% versus +4.06% for all nine Decembers. Pass at the modeled 1.63% debit.",
+    "n": 5,
+    "caveat": "Matched December p = .0845, joint BH q = .141. Filtered gold ranked at the 86th percentile against scan winners, below plain gold at the 94th. Allowing 35 yield choices lifts the conditional tail to .249.",
+    "assets": [
+      "Gold",
+      "US10R",
+      "Silver"
+    ],
+    "as_of": "2026-12-18",
+    "grade": "C"
+  },
+  {
+    "topic": "KOSPI after ten foreign selling sessions below both moving averages",
+    "headline": "Triggered 17 Dec. KOSPI closed at 5,290.34 on 21 Dec. Provisional foreign sales of KRW 426.83bn extended the streak to 12 sessions. All six held trades won, averaging +15.76% net over 60 sessions. Cap risk at premium.",
+    "n": 6,
+    "caveat": "Slower selling still admitted the 37.48% peak drawdown. Both earlier trades lost. Every simulated scan winner beat this rule. The 100/110 spread costs 3.81% in the model.",
+    "assets": [
+      "KOSPI",
+      "KOSPI 200"
+    ],
+    "as_of": "2026-12-21",
     "grade": "B"
   }
 ]
