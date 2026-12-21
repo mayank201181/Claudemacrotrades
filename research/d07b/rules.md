@@ -1,0 +1,34 @@
+# D07b · Confirmation protocol, 21 December 2026
+
+**Decision rule** · Grade the primary specified for each item. Never promote the best secondary result. This is a chronological re-test of hypotheses chosen from a scan that already saw the recent years. The split measures stability. It cannot remove the original selection or substitute for forward evidence.
+
+[Brief](../../astra_tasks/D07b_confirm_2026-12-21.md) at `59425d4720aa91c9181aea97653483c23a5b48f5` · [D07 code](https://github.com/mayank201181/Claudemacrotrades/tree/f580dbf56997dcdec98ad019a99623f5df4f688e/research/d07/code) · [C12](https://github.com/mayank201181/Claudemacrotrades/tree/ba4d863e9534369c48c5da76053eee7df9c95d18/research/c12/code). Verify the brief against SHA-256 `9d07e79f286265c5e8ed5ea7f9fad69a53d8efe74d276f3210156e74a666f665`. Use public sources only. The cut is the last complete close available at the start of the exercise, 21 December at 03:00 UTC. The common NY mark is 18 December at 17:00 ET. Flag earlier marks. Exclude active, unfinished and unobserved windows. Never fill a missing endpoint from the future.
+
+## Specifications fixed before joining returns
+
+Each item file is part of these rules. It identifies the hypothesis, clocks, filters, admissible alternatives and cost basis. The prior-work table precedes the rule for each item. All directional tests point toward a positive **net** result.
+
+| Item | D07 topic | Rule | Earlier evidence |
+|---|---|---|---|
+| 1 | 12 | [UK GDP revisions](i01/rules.md) | [Papers and code](i01/prior_research.csv) |
+| 2 | 6 | [Unexplained dollar highs](i02/rules.md) | [Papers and code](i02/prior_research.csv) |
+| 3 | 11 | [Gold and real yields](i03/rules.md) | [Papers and code](i03/prior_research.csv) |
+| 4 | 3 | [Korean foreign selling](i04/rules.md) | [Papers and code](i04/prior_research.csv) |
+| 5 | 5 | [EIA releases](i05/rules.md) | [Papers and code](i05/prior_research.csv) |
+| 6 | 2 | [Taiwan into year-end](i06/rules.md) | [Papers and code](i06/prior_research.csv) |
+
+## Common measurement
+
+1. **Split.** Within each declared series, order completed events by event date. Reserve the last ⌈0.30 × n⌉ as holdout. The rest are in sample. Report the combined main period as a description only. Keep older tests separate and label any proxy. The split applies within each variant unless the item explicitly pins a common event calendar. Horizons or filters can change eligibility and cut dates. Exposure to overlapping events on either side of a cut is a limitation.
+2. **Payoff.** Use the item’s simple return or change in stated units. Multiply by the fixed trade sign and subtract the full round trip once. Count strictly positive net results as hits. Zero is a miss. Report mean, median, number of hits, hit rate, n, estimated SE and t on net results. Only a separately identified gross statistic omits costs. A historical index mark remains an indication even with an execution allowance.
+3. **Overlap.** For centered net outcomes u and entry dates t, use a Bartlett HAC variance for the mean, ΣᵢΣⱼ uᵢuⱼ max(0, 1 − |tᵢ − tⱼ|/(L+1)) / [n(n−1)]. Distances are in calendar days. L is at least the stated bandwidth and the longest observed holding span in that sample. Thus separated annual events reduce to the usual sample-variance case. Report the maximum count of mutually disjoint windows by earliest finish. With n below two or zero variance there is no t. Treat small or clustered samples as fragile.
+4. **Nulls.** Compare the mean net result with two sets of 1,000 draws. For each event preserve its instrument, costs, clock, holding rule and any explicit stratum. Draw matched non-events in the same calendar month and weekday. Sample without replacement within a cell when possible, with replacement for a short cell, and report missing cells without broadening the match. Separately permute event labels over the eligible dates including actual events, without weekday or month matching, preserving the count per stratum. Draw without replacement for the permutation. A fixed-width event gets the same width on random dates. A stopped variant always reapplies its stop. Do not move an event and its observed return together.
+5. **Pool.** Keep historical extensions separate. For a split test partition the main non-events at 1 January of the first holdout year, or on the first held date if that year also contains training events. Use the combined pool for the descriptive main-period test. Exact event dates are excluded from matched pools. Alternative windows may overlap in calendar time. A missing non-event pool gives no null pass. Use deterministic, variant-specific random streams seeded from 20261221. Rank = 100 × (fraction below the observed mean + half the fraction tied). Higher favours the stated direction. One-sided Monte Carlo p = (1 + draws at least as favourable) / 1,001.
+6. **Multiplicity.** Test each registered direction against zero with its holdout HAC t and a one-sided Student reference with n−1 degrees of freedom. Apply Benjamini–Hochberg at 10% across **all six items together**, including controls and secondary variants. Keep untestable rows and n below three at p = 1 for this adjustment. A leave-one-out or a mandated descriptive split has no separate trading claim. If treated as a candidate rule it must also be registered. The correction covers this exercise, not the search that led to D07. Correlated variants, event clusters and very small samples weaken the reference distribution.
+7. **Sensitivity.** Within each sample drop the single largest net payoff, breaking ties by earliest date. Split the untrimmed sample by event decade, sign of the five-mark move and position above versus at or below each 50- and 200-mark mean, including joint states. State data end at the last close before the event as in D07. A known calendar entry may itself be that close. Missing state is unclassified and cannot change the baseline. No choice of filter after observing a result.
+
+## Grades
+
+- **H** requires ≥3 held events with positive net mean and median. **N** requires ≥3 and both held-out null p values ≤0.05. **F** requires global BH q ≤0.10.
+- **A** needs H, N and F, plus a positive training mean, at least three disjoint held windows, positive main and held means after removing the best event and no nonpositive mean in a material main-period decade, five-mark or trend subgroup (n ≥3) or comparable direct pre-sample (n ≥3). A proxy cannot establish a direct replication.
+- **B** needs two of the three gates, or all three with a robustness failure. **D** means no gate passed with at least three holds and a nonpositive held mean. **C** covers the remaining unconfirmed scans and coverage gaps. The primary grade is unchanged by a stronger secondary specification. A blocked instrument or different clock cannot establish the missing result.
