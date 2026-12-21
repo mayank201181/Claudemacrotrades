@@ -896,9 +896,16 @@
     const secs = (g.sections || []).filter((s) => s.key !== 'themes_intro' &&
       (['radar', 'tape', 'ledger', 'synthesis', 'stances', 'odds'].includes(s.key) || /ODDS BOARD/i.test(s.title || '')));
     const nameOf = { radar: 'Radar', tape: 'Tape', ledger: 'Ledger', synthesis: 'Cross-theme synthesis & caveats', stances: 'Stance shifts', odds: 'Open questions · odds board' };
+    // An edition whose 60s bullets already carry their own numbers (or group headings and · bullets) prints them as
+    // written; auto-numbering on top gave "2. 1." on the phone (21 Dec 2026).
+    const sixtyList = (items) => {
+      const own = items.some((li) => /^\s*(?:<[^>]+>\s*)*(?:\d{1,2}[.)]\s|[·•▪-]\s)/.test(li));
+      return own ? `<ol class="rich ownnum">${items.map((li) => `<li>${li}</li>`).join('')}</ol>`
+        : `<ol class="rich">${items.map((li) => `<li>${li}</li>`).join('')}</ol>`;
+    };
     $('#themesBody').innerHTML = `
       ${sub ? `<div class="subject">Odds moved: ${esc(sub)}</div>` : ''}
-      <div class="card sixty"><h2 class="sec">The last 24h in 60 seconds</h2>${(g.sections || []).filter((s) => s.key === 'sixty_intro').map((s) => `<div class="rich small">${s.html}</div>`).join('')}<ol class="rich">${(g.sixty || []).map((li) => `<li>${li}</li>`).join('')}</ol></div>
+      <div class="card sixty"><h2 class="sec">The last 24h in 60 seconds</h2>${(g.sections || []).filter((s) => s.key === 'sixty_intro').map((s) => `<div class="rich small">${s.html}</div>`).join('')}${sixtyList(g.sixty || [])}</div>
       <h2 class="sec">Themes <button type="button" id="themesExpand" class="linkbtn">Open all</button></h2>
       ${!SHARE ? (g.sections || []).filter(s => s.key === 'themes_intro').map(s => `<div class="card rich">${s.html}</div>`).join('') : ''}
       ${(g.themes || []).map((t) => `
