@@ -48,7 +48,7 @@ async function open(browser, sub, tab = 'trades', share = '') {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.clock.install({ time: new Date(Date.parse(DAY + 'T10:00:00+08:00')) });
-  await page.addInitScript(([t, s]) => { localStorage.setItem('tab', t); localStorage.setItem('model', 'fable'); localStorage.setItem('sub', s); localStorage.setItem('tview', s === 'entered' ? 'list' : 'others'); }, [tab, sub]);
+  await page.addInitScript(([t, s]) => { localStorage.setItem('tab', t); localStorage.setItem('model', 'fable'); localStorage.setItem('sub', s); localStorage.setItem('tfilter', 'all'); localStorage.setItem('tview', s === 'entered' ? 'list' : 'others'); }, [tab, sub]);
   const data = { dash_index: { digests: [{ model: 'fable', d: DAY }], book: {} }, dash_trades: { trades: real ? [] : trades, tested: [], book: null } };
   const stub = `window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{email:'t@example.com'}}}}),onAuthStateChange(){},signOut:async()=>({})},
     rpc:async(fn,a)=>{const d=${JSON.stringify(data)};if(fn==='dash_digest')return {data:a.p_d===${JSON.stringify(DAY)}?${JSON.stringify(digest)}:null,error:null};return {data:fn in d?d[fn]:null,error:null};}})};`;
