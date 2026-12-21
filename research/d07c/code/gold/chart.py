@@ -169,6 +169,45 @@ def path_and_price():
     finish(fig, "gold_paths.png")
 
 
+def yield_search():
+    data = pd.read_csv(OUT / "yield_search.csv")
+    all_perms = data[data.method.eq("all")].reset_index(drop=True)
+    rotate = data[data.method.eq("rotate")].reset_index(drop=True)
+    assert all_perms.trials.tolist() == [1, 35, 1225, 6125]
+    assert rotate.menu.equals(all_perms.menu)
+    fig = plt.figure(figsize=(13.6, 6.2))
+    txt(fig, .043, .941, "GOLD    /    THE INCREMENTAL YIELD TEST", 11, TEAL, True)
+    txt(fig, .965, .941, "2017–25   ·   NINE DECEMBERS", 10, SOFT, True, "right")
+    txt(fig, .043, .859, "The yield result becomes common once timing is flexible", 21, INK, True)
+    txt(fig, .043, .781,
+        "Share of yield-history assignments with at least one result as unusual as the 63-session rule, holding gold returns fixed.",
+        11.9)
+    rule(fig, .727)
+    labels = ["63 sessions, rise > 0", "Choose lag and threshold",
+              "Also choose entry and exit", "Also allow price screens"]
+    for x, label, align in [(.043, "CHOICE AVAILABLE", "left"), (.338, "RULES", "right"),
+                            (.378, "ALL 362,880 ASSIGNMENTS", "left"), (.946, "ROTATIONS", "right")]:
+        txt(fig, x, .664, label, 9.9, SOFT, True, align)
+    for i, v in all_perms.iterrows():
+        mid = .563 - .105*i
+        txt(fig, .043, mid, labels[i], 11.6, INK, i == 0)
+        txt(fig, .338, mid, f"{int(v.trials):,}", 11.6, TEXT, False, "right")
+        txt(fig, .946, mid,
+            f"{int(rotate.at[i, 'as_good_as_fixed'])} of {int(rotate.at[i, 'assignments'])}", 11.6,
+            TEXT, False, "right")
+        col = TEAL if i == 0 else GOLD if i == 1 else TEXT
+        fig.add_artist(plt.Rectangle((.378, mid-.025), .386, .05, color="#EEF2F5", lw=0,
+                                     transform=fig.transFigure))
+        fig.add_artist(plt.Rectangle((.378, mid-.025), .386*v.fixed_adjusted, .05, color=col, lw=0,
+                                     transform=fig.transFigure))
+        txt(fig, .829, mid, f"{v.fixed_adjusted:.1%}", 12, col, True, "right")
+    rule(fig, .176)
+    txt(fig, .043, .115, "Benchmark   ·   Five of 126 possible five-year subsets matched the +6.19% net return. Each search uses that same tail threshold.", 10.1, SOFT)
+    txt(fig, .043, .057, "D07c   ·   Joint year permutations preserve gold seasonality. Nine circular shifts also retain runs of yield signals. Post hoc diagnostic.", 10.1, SOFT)
+    finish(fig, "gold_search.png")
+
+
 if __name__ == "__main__":
     conditional()
     path_and_price()
+    yield_search()

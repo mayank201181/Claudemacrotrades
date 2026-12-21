@@ -1,18 +1,20 @@
 # Reproduce the gold evidence
 
-[PM note](section.md) · [Original protocol](definitions.md) · [Additional survey timing](long_survey.md)
+[PM note](section.md) · [Original protocol](definitions.md) · [Additional survey timing](long_survey.md) · [Year permutations](search_design.md)
 
 Use the shared D07c Python environment and start in `research/d07c`. With the output files present these commands are offline.
 
 ```bash
 python code/gold/chart.py
 python code/gold/check.py
+python code/gold/search.py
 ```
 
 For a full replay, first rebuild D07b’s shared price and positioning cache as described in the [D07c instructions](../README.md). The previous D07b checkout at `a7d86398af3d2053e7af209682407a7fab6d71f4` supplies `inputs_d07`, `i03` and `inference` on `PYTHONPATH`, followed by `$D07_WORK/d07code` at D07 commit `f580dbf56997dcdec98ad019a99623f5df4f688e`. Keep `D07_WORK` outside the checkout.
 
 ```bash
 python code/gold/study.py
+python code/gold/search.py --build
 python code/gold/chart.py
 python code/gold/check.py
 ```

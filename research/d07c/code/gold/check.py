@@ -38,7 +38,7 @@ def verify_inputs():
     assert pd.to_datetime(receipts.fetched_utc, utc=True).dt.date.eq(date(2026, 12, 21)).all()
     assert receipts.url.str.match(r"^https://(query1\.finance\.yahoo\.com|raw\.githubusercontent\.com|cdn\.cboe\.com)/").all()
     assert set(receipts.loc[receipts.status != 200, "file"]) == {"gvz.csv"}
-    for f in ["gold.png", "gold_paths.png"]:
+    for f in ["gold.png", "gold_paths.png", "gold_search.png"]:
         with Image.open(ROOT / "charts" / f) as picture:
             assert picture.width > 1300 and picture.height > 850
             picture.verify()
