@@ -88,6 +88,23 @@ with tempfile.TemporaryDirectory() as d:
     v3, _, votes3 = judge({"dir": "1"}, ta2, None)
     check("unmatched confluence casts no vote", votes3["tech"] == 0 and v3 == "MIXED")
     check("header + end", t.startswith("FACTOR WATCH built 2026-12-20 06:24 SGT") and "END FACTOR WATCH 2026-12-20" in t)
+    check("no previous file named", "no earlier positions file kept yet" in t)
+    prev = os.path.join(d, "positions_prev.tsv")
+    open(prev, "w").write("id\tdoc_date\tmarket\tstatus\tdir\tunits\tweekly_class\tdaily_class\tlevel\tnote\n"
+                          "P-CHFJPY\t2026-12-11\tCHFJPY\tPENDING\t-1\t\ths_top\ths_top\t\t\n"
+                          "P-CAD\t2026-12-11\tUSDCAD\tPOSITION\t1\t1\trounding\tother\t\t\n"
+                          "P-GOLD\t2026-12-11\tGOLD\tPOSITION\t1\t1\tflag_pennant\tother\t\t\n"
+                          "P-SMI\t2026-12-11\tSMI\tPENDING\t1\t\tsym_tri\tflag_pennant\t\t\n")
+    rm = subprocess.run([sys.executable, "-I", os.path.join(HERE, "join_desk.py"), "--positions", pos, "--priors", pri,
+                         "--out", out + ".mv", "--today", "2026-12-20", "--now", "06:24", "--cache", cache], capture_output=True, text=True)
+    tm = open(out + ".mv").read() if rm.returncode == 0 else ""
+    mv = tm.split("MOVES SINCE HIS PREVIOUS UPDATE:")[1].split("\n\n")[0] if "MOVES SINCE" in tm else ""
+    check("moves: pending -> position", "CHANGED CHFJPY: PENDING -> POSITION" in mv and "desk now: TL1 Down" in mv)
+    check("moves: units cut", "CHANGED USDCAD: units 1 -> 1/2" in mv)
+    check("moves: dropped position", "DROPPED GOLD" in mv)
+    check("moves: new pending", "NEW UST10Y: PENDING" in mv)
+    check("moves: unchanged and watch rows not listed", "SMI" not in mv and "LIVECATTLE" not in mv)
+    os.remove(prev)
 
     media = [{"date": "2026-12-18T18:41:57", "source_url": "https://www.peterlbrandt.com/wp-content/uploads/2026/12/Factor-Update-December-19-2026.pdf"},
              {"date": "2026-12-13T22:14:44", "source_url": "https://www.peterlbrandt.com/wp-content/uploads/2026/12/httpswww.peterlbrandt.comwp-contentuploads202612Factor-Update-December-12-2026.pdf"},
