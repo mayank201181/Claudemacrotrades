@@ -34,6 +34,22 @@ def test_calendar():
     assert d.loc[d.revision_pp.gt(0), "current_account_row"].all()
     assert list(d.loc[d.revision_pp.gt(0) & d.date.ge("2021"), "ca_surprise_bn"]) == [
         6.7, 7., 10.3, 10., 15.1, -3.3, 4.768]
+    news = read("large_news.csv")
+    assert not d.revision_pp.eq(.2).any()
+    cols = list(d.columns.intersection(news.columns))
+    pd.testing.assert_frame_equal(news[cols], d.loc[d.revision_pp.ge(.3), cols].reset_index(drop=True))
+    assert len(news) == 6 and news.clock.eq("07:00").all()
+    assert news.inv_clock.between("07:00", "07:29").all()
+    close(news.inv_actual, news.check_actual)
+    overlap = news.check_forecast.notna()
+    assert overlap.sum() == 3
+    close(news.inv_forecast[overlap], news.check_forecast[overlap])
+    close(news.inv_surprise_pp, news.inv_actual - news.inv_forecast)
+    assert news.inv_surprise_pp.ge(0).all()
+    assert news.both_news_conditions.equals(news.ca_surprise_bn.gt(0))
+    assert news.both_news_conditions.equals(news.ff_surprise_bn.gt(0))
+    assert news.loc[news.both_news_conditions, "date"].tolist() == [
+        "2021-03-31", "2021-09-30", "2022-03-31", "2022-09-30"]
     h = read("early_months.csv")
     assert len(h) == 32 and not h.verified_release_day.any()
     close(h.subsequent_pp - h.prior_pp, h.change_pp)

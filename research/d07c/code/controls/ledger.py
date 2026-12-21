@@ -186,11 +186,33 @@ def early():
     return pd.DataFrame(records)
 
 
+def investment_calendar(ca, ff, xau):
+    """News overlap for Tuesday's discretionary scenario. No price or P&L join."""
+    fields = ["date", "quarter", "clock", "clock_sgt", "revision_pp", "surprise_pp",
+              "ca_surprise_bn", "ff_surprise_bn", "summer", "quarter_end", "source"]
+    gdp = ca.loc[ca.revision_pp.ge(.3), fields].copy()
+    f = ff.loc[ff.label.eq("Revised Business Investment q/q")].copy()
+    x = xau.loc[xau.label.eq("Business Investment (QoQ)")].copy()
+    f["inv_clock"] = f.clock
+    for col in ("actual", "forecast"):
+        f["inv_" + col] = numeric(f[col])
+        x["check_" + col] = numeric(x[col.title()])
+    joined = gdp.merge(f[["date", "inv_clock", "inv_actual", "inv_forecast"]],
+                       how="left", on="date", validate="1:1")
+    joined = joined.merge(x[["date", "Time", "check_actual", "check_forecast"]],
+                          how="left", on="date", validate="1:1")
+    assert joined.Time.eq(joined.clock_sgt).all()
+    joined["inv_surprise_pp"] = (joined.inv_actual - joined.inv_forecast).round(3)
+    joined["both_news_conditions"] = joined.ca_surprise_bn.gt(0) & joined.inv_surprise_pp.ge(0)
+    return joined.drop(columns=["Time"])
+
+
 def run():
     fetch()
     ff, xau = ff_uk(), xau_uk()
     ca = ca_panel(ff, xau)
     export(ca, "ca.csv")
+    export(investment_calendar(ca, ff, xau), "large_news.csv")
     export(early(), "early_months.csv")
     m = monthly(ff, xau)
     export(verify_vintages(m), "vintage_check.csv.gz")
