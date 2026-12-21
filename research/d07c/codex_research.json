@@ -1,0 +1,11 @@
+[
+  {
+    "topic": "EURGBP after UK quarterly GDP upgrades",
+    "headline": "Pass on +0.8% alone. The delayed short won 6/7 held trades at +0.319% net, but the one-tenth upgrade earned only 5.0 pips on six holds.",
+    "n": 7,
+    "caveat": "All seven were summer quarter-ends. Matching the month and current-account surprise sign gives p = .078. Every full-scan null winner beat this rule.",
+    "assets": ["EURGBP", "GBPUSD"],
+    "as_of": "2026-12-18",
+    "grade": "B"
+  }
+]
