@@ -15,6 +15,14 @@
   const cfg = window.DASH_CONFIG;
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { persistSession: true } });
   const $ = (s) => document.querySelector(s);
+  // --topbar-h: height of the sticky top bar, so frozen table headers (Trades) size their scroll box below it.
+  (() => {
+    const bar = document.querySelector('.topbar');
+    if (!bar || typeof bar.getBoundingClientRect !== 'function' || !document.documentElement?.style) return;
+    const set = () => document.documentElement.style.setProperty('--topbar-h', `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(bar); else window.addEventListener('resize', set);
+  })();
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 
   // Share links: ?view=countries (public data, no sign-in) and ?view=themes&k=<key> (themes only, key-gated RPCs).
