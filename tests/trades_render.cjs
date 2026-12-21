@@ -33,7 +33,7 @@ async function render(browser, { now, fixture, index, appPath }) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.clock.install({ time: new Date(now) });
-  await page.addInitScript(() => { try { localStorage.setItem('tab', 'trades'); localStorage.setItem('model', 'fable'); localStorage.setItem('sub', 'entered'); } catch { /* opaque origin */ } });
+  await page.addInitScript(() => { try { localStorage.setItem('tab', 'trades'); localStorage.setItem('model', 'fable'); localStorage.setItem('sub', 'entered'); localStorage.setItem('tview', 'list'); localStorage.setItem('tfilter', 'all'); } catch { /* opaque origin */ } });
   const stub = `window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{email:'t@example.com'}}}}),onAuthStateChange(){},signOut:async()=>({})},
     rpc:async(fn)=>{const d=${JSON.stringify({ dash_index: index || { digests: [], book: {} }, dash_trades: fixture })};return {data:fn in d?d[fn]:null,error:null};}})};`;
   await page.route('**/*', (route) => {
