@@ -73,6 +73,26 @@
   const cls = (v) => (n(v) == null ? '' : n(v) > 0 ? 'pos' : n(v) < 0 ? 'neg' : '');
   // Carded levels print exactly as written; only computed prices (live marks) are rounded.
   const lvl = (v) => { const x = n(v); if (x == null) return '—'; return String(+x.toPrecision(10)); };
+  // A trade's price at the instrument's own quoting precision (owner's ask 21 Dec 2026: no 7583.97998). US Treasury
+  // futures in 32nds (106-06+), FX at pip precision (5 dp, 3 for JPY pairs and other big figures), yields 3 dp,
+  // everything else 2 dp. Off-grid bond levels fall back to 3 dp rather than a wrong tick.
+  const T32 = /^(ZN|ZB|ZF|ZT|UB|TN)[A-Z]\d{2}(\.CBT)?$|^(ZN|ZB|ZF|ZT|UB|TN)=F$/i;
+  const in32 = (x) => {
+    const w = Math.floor(x + 1e-9), f = (x - w) * 32, k = Math.floor(f + 1e-9), e = Math.round((f - k) * 8);
+    if (Math.abs((f - k) * 8 - e) > 1e-6 || e === 8) return null;
+    return `${w}-${String(k).padStart(2, '0')}${['', '1', '2', '3', '+', '5', '6', '7'][e]}`;
+  };
+  const pxDp = (x, t) => {
+    const p = String(t?.proxy || '').trim(), a = Math.abs(x), fx = /=X$/i.test(p) || /^fx/i.test(String(t?.asset_class || ''));
+    if (fx) return /JPY/i.test(p) || a >= 20 ? (a >= 1000 ? 2 : 3) : 5;
+    if (/rates|yield|10y|2y|bund|jgb/i.test(String(t?.asset_class || '') + ' ' + p) && a < 20) return 3;
+    return a < 10 ? 3 : 2;
+  };
+  const lvlT = (v, t) => {
+    const x = n(v); if (x == null) return '—'; if (!Number.isFinite(x)) return esc(String(v));
+    if (T32.test(String(t?.proxy || '').trim())) { const q = in32(x); if (q) return q; return x.toFixed(3); }
+    return x.toFixed(pxDp(x, t));
+  };
   const px = (v) => { const x = n(v); if (x == null) return '—'; const a = Math.abs(x); return a >= 1000 ? x.toFixed(1) : a >= 10 ? x.toFixed(2) : a >= 1 ? x.toFixed(3) : x.toFixed(4); };
   const avg = (arr, f) => (arr.length ? arr.reduce((a, x) => a + f(x), 0) / arr.length : null);
   let seq = 0; // guards against a slow response overwriting a newer view
@@ -1700,13 +1720,13 @@
 
   // Status filter on the Entered list (owner's ask, 1 Dec 2026). Won and lost go by booked R; durable is the 3-month class.
   const viewDay = () => state.asof || sgtToday();
-  // Four chips (owner's ask 21 Dec 2026): Open (open and pending), Today (carded, filled or closed on the day),
+  // Four chips (owner's ask 21 Dec 2026): Open (filled cards), Today (pending orders, and cards carded, filled or closed on the day),
   // Closed (won, lost, flat, missed, void, vetoed) and All. Durable cards say "durable" on their own row.
   const closedOn = (t) => isFinal(t) && (endOf(t) === viewDay() ||
     (state.period === 'ytd' && window.MacroDeskYTD?.annualDay?.(t.closed || t.last_seen) === viewDay()));
   const TFILTERS = {
-    open: { label: 'Open', test: (t) => isActive(t), tip: 'Open and pending (resting orders) cards' },
-    today: { label: 'Today', test: (t) => startOf(t) === viewDay() || d10(t.filled) === viewDay() || closedOn(t), tip: 'Carded, filled or closed on the day' },
+    open: { label: 'Open', test: (t) => t.status === 'open', tip: 'Filled cards still running' },
+    today: { label: 'Today', test: (t) => t.status === 'pending' || startOf(t) === viewDay() || d10(t.filled) === viewDay() || closedOn(t), tip: 'Pending orders (with the previous close beside the entry), and cards carded, filled or closed on the day' },
     closed: { label: 'Closed', test: (t) => isFinal(t), tip: 'Won, lost, flat, missed, void and vetoed' },
     all: { label: 'All', test: () => true, tip: 'Every card in the book' },
   };
@@ -1724,6 +1744,14 @@
     p: { get: (t) => numOr(t.ev), first: 'desc', tip: 'Sort by EV' },
     mark: { get: (t) => { const lv = liveMark(t), w = weeklyMark(t); return w ? d10(w.d) : lv?.as_of ? d10(lv.as_of) : endOf(t) || ''; }, first: 'desc', tip: 'Sort by mark date' },
     r: { get: (t) => numOr(curR(t)), first: 'desc', tip: 'Sort by R' },
+  };
+  // Pending order: the previous session's close beside the entry and how far the entry sits from it (owner's ask
+  // 21 Dec 2026), so a glance says whether it is likely to fill today. Only on the latest book (prev_close is today's).
+  const prevTag = (t) => {
+    const pc = t.status === 'pending' && !state.asof ? t.prev_close : null, c = n(pc?.c), e = n(t.entry);
+    if (c == null) return '';
+    const gap = e != null && c ? `<div>entry ${e >= c ? '+' : '−'}${fmt(Math.abs(e / c - 1) * 100, 2)}%</div>` : '';
+    return `<div class="muted small prev-close" title="Previous close (${esc(dMon(pc.d))}) and how far the entry rests from it">(prev ${lvlT(c, t)})${gap}</div>`;
   };
   // Entry and exit dates under the status, so they show on a phone too (his ask 1 Dec 2026).
   const datesTxt = (t) => { const a = startOf(t), b = endOf(t); return a ? `in ${dMon(a)}${b ? ' · out ' + dMon(b) : ''}` : (b ? `out ${dMon(b)}` : ''); };
@@ -1768,11 +1796,11 @@
           <td class="tt"><b>${esc(t.title)}</b></td>
           <td>${statusPill(t)}${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
           <td class="num hide-sm">${esc(startOf(t))}</td>
-          <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
+          <td class="num">${lvlT(t.entry, t)}${prevTag(t)}</td><td class="num">${lvlT(t.stop, t)}</td><td class="num">${lvlT(t.target, t)}</td>
           <td class="num hide-sm">${fmt(t.rr)}</td>
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
           <td class="num">${t.carryMark ? carryCell(t) : `
-            ${weekly ? lvl(weekly.mark) : t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}
+            ${weekly ? lvlT(weekly.mark, t) : t.status === 'open' && lv ? lvlT(lv.price, t) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvlT(t.marks[t.marks.length - 1].mark, t) : '—'}
             <div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div>`}</td>
           <td class="num ${cls(r)}">${rCell(t, r)}</td>
         </tr>${whyRow(t, id, sub)}${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
@@ -1821,7 +1849,7 @@
         <td class="tt"><b>${esc(t.title)}</b></td>
         <td>${statusPill(t)}<div class="muted small">cut ${esc(dMon(cutDate(t)))}${left}</div>${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
         <td class="num hide-sm">${esc(startOf(t))}</td>
-        <td class="num">${lvl(t.entry)}</td><td class="num">—</td>
+        <td class="num">${lvlT(t.entry, t)}</td><td class="num">—</td>
         <td class="num">${esc(g.strike || '—')}${mark != null ? `<div class="muted small">(${esc(awayTxt(t, mark))})</div>` : ''}</td>
         <td class="num hide-sm">${fmt(t.rr)}</td>
         <td class="num hide-sm">${pTxt} / ${fmtR(t.ev)}${thinTag(t)}</td>
@@ -1835,13 +1863,13 @@
   // A trade carried into the year (YTD view): the mark it counts from.
   function carryCell(t) {
     const m = t.carryMark;
-    return `${lvl(m.mark)}<div class="small muted">${m.frozen ? 'frozen' : 'book'} ${esc(m.d)}${m.stale ? ' ·' + staleTag(t) : ''}</div>`;
+    return `${lvlT(m.mark, t)}<div class="small muted">${m.frozen ? 'frozen' : 'book'} ${esc(m.d)}${m.stale ? ' ·' + staleTag(t) : ''}</div>`;
   }
   function carryTag(t) {
     const c = t.carry;
     if (!c) return '';
     if (c.missing) return ' · <b class="ti-lag">carried, no year-end mark: full R</b>';
-    return ` · <span class="warn" title="${esc(c.src)}: ${esc(c.basis)}">carried from ${esc(dMon(c.d))} at ${lvl(c.mark)} (${fmtR(c.r)} booked in ${esc(c.d.slice(0, 4))})</span>`;
+    return ` · <span class="warn" title="${esc(c.src)}: ${esc(c.basis)}">carried from ${esc(dMon(c.d))} at ${lvlT(c.mark, t)} (${fmtR(c.r)} booked in ${esc(c.d.slice(0, 4))})</span>`;
   }
 
   // R66 (7 Dec 2026, owner's ask): the one-line reason for the trade shows on the row itself; a live card without one
@@ -1861,7 +1889,7 @@
 
   function tradeDetail(t) {
     const visibleMarks = t.tclass === 'macro' && !t.asofOpen ? (t.marks || []).filter(m => weeklyDate(t, m)) : t.marks;
-    const marks = (visibleMarks || []).slice().reverse().map((m) => `<tr><td class="mono">${esc(m.d)}</td><td class="num">${lvl(m.mark)}</td><td class="num ${cls(m.r)}">${fmtR(m.r)}</td><td>${esc(m.note || '')}</td></tr>`).join('');
+    const marks = (visibleMarks || []).slice().reverse().map((m) => `<tr><td class="mono">${esc(m.d)}</td><td class="num">${lvlT(m.mark, t)}</td><td class="num ${cls(m.r)}">${fmtR(m.r)}</td><td>${esc(m.note || '')}</td></tr>`).join('');
     const log = (t.log || []).slice().reverse().map((l) => `<li><span class="mono">${esc(l.d)}</span> — ${esc(l.text)}</li>`).join('');
     const meta = t.meta || {};
     const lv = liveMark(t);
@@ -1876,7 +1904,7 @@
       <div><h4>Card</h4><div class="kv">
         <div>Direction</div><div>${dirTxt(t.direction)}</div><div>Proxy</div><div class="mono">${esc(t.proxy || '—')}</div>
         <div>Opened</div><div>${esc(startOf(t) || '—')}${endOf(t) ? ' · closed ' + esc(endOf(t)) : ''}</div>
-        <div>Ref / entry</div><div class="mono">${lvl(t.ref)} / ${lvl(t.entry)}</div><div>Filled</div><div>${esc(t.filled || '—')}</div>
+        <div>Ref / entry</div><div class="mono">${lvlT(t.ref, t)} / ${lvlT(t.entry, t)}</div><div>Filled</div><div>${esc(t.filled || '—')}</div>
         <div>p vs p0</div><div>${t.p != null ? fmt(t.p, isConvex(t) && isSpreadCard(t) ? 1 : 0) + '%' : '—'} vs ${t.p0 != null ? fmt(t.p0, isConvex(t) ? 1 : 0) + '%' : '—'}</div>
         ${isConvex(t) ? convexDetail(t) : ''}
         <div>Factor</div><div>${esc(meta.factor || '—')}</div><div>Crowd / priced</div><div>${esc(meta.crowd || '—')} / ${esc(meta.priced || '—')}</div>
