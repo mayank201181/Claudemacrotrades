@@ -2855,6 +2855,9 @@ a compliance view). Details in `docs/history.md`.
     Same day: the status chips are four (`TFILTERS`): Open (open + pending, the default), Today (carded, filled or
     closed on the day; "On <date>" with the as-of picker), Closed (won, lost, flat, missed, void, vetoed), All. The
     Durable chip is gone; every durable row (Fable Mnn and Gemini Sxx structural) says "durable" on its Why row.
+    Later same day (PR #835): Open is filled cards only; pending orders sit under Today with the previous session
+    close and the entry's distance from it under the entry (`prev_close` from `dash.bars`, migration 048); levels print
+    at instrument precision (`lvlT`: FX 5 dp, JPY 3, UST futures in 32nds, yields 3, others 2).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
