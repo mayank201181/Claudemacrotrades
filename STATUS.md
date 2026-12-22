@@ -3095,15 +3095,18 @@ a compliance view). Details in `docs/history.md`.
     (ECB), VSTOXX, Singapore (MAS), Korea (Bank of Korea), 2s10s for Hong Kong, Indonesia, Philippines and Thailand (ADB, whole
     bp), LME 3-month (Westmetall), iron ore and rubber (SGX), dated futures and Cboe indices (Yahoo), five more FRED spreads.
     Italy 10Y and 2Y and Switzerland 10Y come from Eurex bond futures, because their central banks release daily yields once a
-    month. `moves_kept.json` beside the file keeps daily yield changes for Eurex and Korea; without it the next runs start
+    month. Australia 3Y, 10Y and 3s10s come from ASX futures, because the Reserve Bank posts its file once a week (daily changes
+    of the two: correlation 0.999). Policy pricing for December 2027: fed funds, Australian and New Zealand 90-day bills.
+    `moves_kept.json` beside the file keeps the daily yield changes for Eurex, ASX and Korea; without it the next runs start
     again from `seasonality/moves_seed.json`.
-    LIMITS: a futures yield also drifts toward spot, 2 to 3bp a month for Italy; UK, Australian and euro AAA yields arrive one to
-    three sessions late from their official sources and say so; no free daily source for New Zealand yields, MOVE, LNG or palm
-    oil; Indonesian, Thai and Philippine outright yields and the SET appear once enough closes are stored (from January).
+    LIMITS: a futures yield also drifts toward spot, 2 to 3bp a month for Italy; UK and euro AAA yields and Australia's 2Y and 5Y
+    arrive one to six sessions late from their official sources and say so; no free daily source for New Zealand bond yields,
+    MOVE, LNG or palm oil; Indonesian, Thai and Philippine outright yields and the SET appear once enough closes are stored
+    (from January).
     BEFORE 2 FEB 2027, for every tab: the shared holiday tables know no Lunar New Year or other lunar holidays in 2027 for China,
     Taiwan, Hong Kong, India and Indonesia (QuantLib 1.44 and 1.44.1 both), so stale flags would fire through the closures.
     `holidays` 0.111 holds the official dates (China shut 5 to 12 Feb); the two pinned files still take 0.110. Moves already adds
-    the exchanges' tables itself (`EXCHANGE` in `seasonality/moves.py`); the lasting fix is the same step in
+    the exchanges' tables itself (`EXCHANGE` in `seasonality/moves_feeds.py`); the lasting fix is the same step in
     `scripts/freshness.py`, the 0.111 pin and a fresh `site/lag.js`.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)

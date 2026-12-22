@@ -143,14 +143,16 @@
       node('p', '', 'σ = the move divided by the market’s usual day, scaled by the square root of the number of days so the ' +
         'five columns compare. The usual day is the average daily move over the month (1, 2, 5 days) or three months (10, ' +
         '20 days) before the move began, times 1.25 to turn an average move into a standard deviation.'),
-      node('p', '', 'Yields, swaps, curves and spreads are in basis points: up means a higher yield or a wider spread. Volatility ' +
-        'indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses are built from the dollar ' +
-        'pairs at that close. Each commodity stays on one futures contract throughout, except the London Metal Exchange metals, ' +
-        'which are the official 3-month price set at midday. Bond and equity funds are adjusted for dividends.'),
+      node('p', '', 'Yields, swaps, curves, spreads, fed funds and bank bills are in basis points: up means a higher yield or a ' +
+        'wider spread. Volatility indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses ' +
+        'are built from the dollar pairs at that close. Each commodity stays on one futures contract throughout, except the ' +
+        'London Metal Exchange metals, which are the official 3-month price set at midday. Bond and equity funds are adjusted ' +
+        'for dividends.'),
       node('p', '', 'Italy and Switzerland are read from Eurex bond futures, because their central banks release daily yields ' +
-        'only once a month: the settlement price is turned into the yield of the contract’s own notional bond. The Hong Kong, ' +
-        'Indonesia, Philippines and Thailand curves are the Asian Development Bank’s, in whole basis points. No free daily ' +
-        'source was found for New Zealand yields or the MOVE index.'),
+        'only once a month: the settlement price is turned into the yield of the contract’s own notional bond. Australia’s 3 ' +
+        'and 10 year yields are the Sydney futures, because the Reserve Bank posts its file once a week: each day’s change is ' +
+        'the most held contract’s own. The Hong Kong, Indonesia, Philippines and Thailand curves are the Asian Development ' +
+        'Bank’s, in whole basis points. No free daily source was found for New Zealand bond yields or the MOVE index.'),
       node('p', '', 'A dash means a session is missing, there is too little history, or the market did not move at all on most ' +
         'days. The 1 and 2 day columns allow no gap. The longer ones allow one missing close, and swaps two, because they ' +
         'print only when they trade. “Second source differs” names a close used here that is more than 2bp (yields), 0.25% ' +

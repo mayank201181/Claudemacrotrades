@@ -3,12 +3,15 @@
 Each reader yields (id, group, name, meta, dates, values, calendar) in the publisher's unit. The values stay inside
 the job: what is published are moves and dates only.
 
-Two sources give only a few days a call, so a run asks for the days it has not seen and the rest is kept between runs
+Three sources give only a few days a call, so a run asks for the days it has not seen and the rest is kept between runs
 (moves_seed.json at first, then moves_kept.json beside moves.json), as daily changes in yield and never a price:
-Eurex, one product and one day a call with 30 seconds between calls, and the Bank of Korea, ten rows a call.
+Eurex, one product and one day a call with 30 seconds between calls; the Bank of Korea, ten rows a call; ASX, one
+report a day.
 
 Italy and Switzerland have no free daily yield (their central banks release the month's days in one batch), so their
 rows come from Eurex bond futures: each settlement is turned into the yield of the contract's own notional 6% bond.
+The Reserve Bank of Australia posts its yields once a week and New Zealand's bank none to download, so Australia's bond
+rows and both countries' bill rows come from ASX futures, which are quoted as 100 minus the yield.
 """
 from __future__ import annotations
 
@@ -187,6 +190,56 @@ def korea(kept):
             {day: round(b - a, 2) for (_, a), (day, b) in zip(closes, closes[1:])})
 
 
+# ---- ASX rate futures ----------------------------------------------------------------------------------------------
+ASX = "https://www.asx.com.au/data/futures/reports/EODWebMarketSummary{:%y%m%d}{}FT.htm"
+ASX_REPORTS = dict(S=(("YT", "XT"), "IR"), Z=((), "BB"))      # 3 and 10 year bond futures, 90-day bill future
+
+
+def asx_report(day, market):
+    """{product: {delivery: (change in yield in bp, open interest)}} for one trading day."""
+    page = fetch(ASX.format(day, market), waits=(0, 3)).decode("latin-1")
+    if f"close of trade date {day:%d/%m/%y}" not in page:
+        raise ValueError("Unexpected ASX report")
+    number = lambda x: 0.0 if x == "-" else float(x.replace(",", ""))  # noqa: E731
+    out = {}
+    for part in page.split('class="Headbold"')[1:]:
+        # expiry, open, high, low, last, settlement, its change, open interest, its change, volume; "-" is nil
+        rows = re.findall('<TD align="left">([A-Z][a-z]{2} [0-9]{4})</TD>' + '<TD align="right">([-0-9.,]+)</TD>' * 9, part)
+        out[re.search(r">(\w\w) - ", part)[1]] = {
+            f"{datetime.strptime(r[0], '%b %Y'):%Y%m}": (round(-100 * number(r[6]), 2) + 0.0, number(r[7]))
+            for r in rows if r[5] != "-"}
+    return out
+
+
+def policy_year(today):
+    """The December whose rate futures say where policy is heading: 6 to 18 months away."""
+    return today.year + (today.month > 6)
+
+
+def asx(kept, read=asx_report, today=None, reports=12):
+    """Add the trading days not seen yet, newest first. A day's change is always one contract's own: for bonds the
+    contract most held that day, for bills each of the next two Decembers."""
+    today = today or date.today()
+    ends = [f"{policy_year(today) + i}12" for i in (0, 1)]
+    # There is a settlement, and a report, on every day that Sydney or Auckland is open: Australia Day too.
+    days = [d for d in (today - timedelta(days=i) for i in range(170)) if is_session("XASX", d) or is_session("XNZE", d)]
+    for market, (bonds, bill) in ASX_REPORTS.items():
+        follow = {p: kept["moves"].setdefault(p, {}).setdefault("front", {}) for p in bonds}
+        bills = {k: kept["moves"].setdefault(bill, {}).setdefault(k, {}) for k in ends}
+        for day in [d for d in days if str(d) not in bills[ends[0]]][:reports]:
+            try:
+                book = read(day, market)
+                fronts = {p: max(book[p], key=lambda k: book[p][k][1]) for p in bonds}
+                changes = {k: book[bill][k][0] for k in ends if k in book[bill]}
+            except FAILED:
+                continue            # not out yet, or none that day
+            for p, front in fronts.items():
+                follow[p][str(day)] = book[p][front][0]
+                kept["front"][p] = max(front, kept["front"].get(p, front))
+            for k, change in changes.items():
+                bills[k][str(day)] = change
+
+
 # ---- metals and SGX -----------------------------------------------------------------------------------------------
 METALS = dict(Al="Aluminium", Zn="Zinc", Ni="Nickel", Pb="Lead", Sn="Tin")
 
@@ -312,8 +365,11 @@ def refresh(kept, read=settlements, pause=PAUSE, calls=CALLS):
 
 
 def renew(kept):
-    korea(kept)
-    refresh(kept)
+    for source in (korea, asx, refresh):
+        try:
+            source(kept)
+        except Exception as exc:  # noqa: BLE001 - its rows keep their last close and say how old it is
+            print(f"Moves: {source.__name__} stopped ({type(exc).__name__})")
 
 
 def path(moves, calendar="XETR"):
@@ -327,8 +383,13 @@ def path(moves, calendar="XETR"):
     return out
 
 
-def kept_rows(kept):
-    """Korea; Italy and Switzerland from the contract most held; Italy against Germany over the same settlements."""
+def delivery(product, k):
+    return product + {"03": "H", "06": "M", "09": "U", "12": "Z"}.get(k[4:6], "") + k[2:4]
+
+
+def kept_rows(kept, today=None):
+    """Korea; Australia and New Zealand; Italy and Switzerland from the contract most held; Italy against Germany over
+    the same settlements."""
     def less(a, b):
         days = sorted(a.keys() & b)
         return days, [a[d] - b[d] for d in days]
@@ -339,8 +400,22 @@ def kept_rows(kept):
         yield f"KTB{tenor}", "Bonds", f"Korea {tenor} yield", BP, list(line), list(line.values()), "KRW"
     if {"2Y", "10Y"} <= won.keys():
         yield "KTB2s10s", "Rates", "Korea 2s10s curve", BP, *less(won["10Y"], won["2Y"]), "KRW"
-    follow = {p: path(store.get(p, {}).get(k, {})) for p, k in front.items()}
-    name = {p: p + {"03": "H", "06": "M", "09": "U", "12": "Z"}.get(k[4:6], "") + k[2:4] for p, k in front.items()}
+    name = {p: delivery(p, k) for p, k in front.items()}
+    # Named like the Reserve Bank's own row, which then stands in only when this one is missing or older.
+    aussie = {p: path(store.get(p, {}).get("front", {}), "XASX") for p in ("YT", "XT")}
+    for p, sid, title in (("YT", "AU3YF", "Australia 3Y yield"), ("XT", "AU10YF", "Australia 10Y yield")):
+        if aussie[p]:
+            yield sid, "Bonds", title, BP, list(aussie[p]), list(aussie[p].values()), "XASX", name[p]
+    if all(aussie.values()):
+        yield ("AU3s10s", "Rates", "Australia 3s10s curve", BP, *less(aussie["XT"], aussie["YT"]), "XASX",
+               f"{name['YT']} {name['XT']}")
+    year = policy_year(today or date.today())
+    for p, calendar, title in (("IR", "XASX", "Australia 90-day bill"), ("BB", "XNZE", "New Zealand 90-day bill")):
+        line = path(store.get(p, {}).get(f"{year}12", {}), calendar)
+        if line:
+            yield (p + "Z", "Rates", f"{title}, December {year}", BP, list(line), list(line.values()), calendar,
+                   delivery(p, f"{year}12"))
+    follow = {p: path(store.get(p, {}).get(front[p], {})) for p in EUREX if p in front}
     for product, sid, title in (("FBTP", "IT10YF", "Italy 10Y yield, BTP future"),
                                 ("FBTS", "IT2YF", "Italy 2Y yield, short BTP future"),
                                 ("CONF", "CH10YF", "Switzerland 10Y yield, Conf future")):

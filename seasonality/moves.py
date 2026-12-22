@@ -297,6 +297,13 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
         return got and made(root + "Z", "Commodities", f"{FUTURES[root][2]}, December {today.year + 1}",
                             dict(asset_class="Commodities", unit="price"), *got[:2], "XCME", symbol)
 
+    def policy(root):
+        for year in (feeds.policy_year(today), today.year):     # Yahoo lists fourteen months ahead
+            symbol = f"{root}Z{year % 100:02d}"
+            if got := load(symbol + ".CBT"):
+                return made(root + "Z", "Rates", f"US fed funds, December {year}", feeds.BP, got[0],
+                            [-100 * x for x in got[1]], "XCME", symbol)
+
     def fund(symbol):
         got = load(symbol, True, False)
         return got and made(symbol, *FUNDS[symbol], dict(asset_class=FUNDS[symbol][0], unit="price"), *got[:2], "XNYS")
@@ -315,7 +322,7 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
     def bonds(_):
         kept.update(feeds.last_kept())
         renew(kept)                 # adds to it in place, so a failure here still keeps what was there
-        return [r for x in feeds.kept_rows(kept) for r in made(*x)]
+        return [r for x in feeds.kept_rows(kept, today) for r in made(*x)]
 
     def safe(job):
         try:
@@ -324,7 +331,8 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
             print(f"Moves: {job[2]} did not load ({type(exc).__name__})")
             return None
 
-    jobs = [(bonds, "", "Korea, Italy and Switzerland yields"), *((bank, k, k) for k in official),
+    jobs = [(bonds, "", "Korea, Australia, New Zealand, Italy and Switzerland rates"),
+            (policy, "ZQ", "US fed funds"), *((bank, k, k) for k in official),
             *((future, k, v[2]) for k, v in FUTURES.items()), *((far, k, f"{FUTURES[k][2]}, next December") for k in FAR),
             *((fund, k, v[1]) for k, v in FUNDS.items()),
             *((spread, k, v) for k, v in MORE_OAS.items()), *((vol, k, v) for k, v in MORE_VOLS.items())]

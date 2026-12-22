@@ -20,10 +20,12 @@ It also found what PR #885 fixes. The dollar index came from a Yahoo close struc
 the index stood, so the index and the crosses are now built from the dollar pairs. A closed session inside a 1 or 2 day window
 passed as a longer move, so those columns allow no gap. Closes that History's own second source disputes now carry the date of
 the dispute. The same PR adds the markets he would miss first: Spain, Italy, Switzerland, the euro spreads, Singapore, Korea,
-Asian curves, iron ore, rubber, the LME metals and the December 2027 oil contracts. Italy and Switzerland had no free daily
-yield. Eurex settlements turned into the notional bond's yield track the end-of-day French yield with a 0.77 correlation and no
-lead or lag. The Bank of Italy benchmark is read earlier in the day (0.65), and on 7 October it stepped about 16bp away from the
-future and stayed there, as a change of benchmark bond would.
+Asian curves, iron ore, rubber, the LME metals, the December 2027 oil contracts and what fed funds and the Australian and New
+Zealand bills price for December 2027. Italy and Switzerland had no free daily yield. Eurex settlements turned into the notional
+bond's yield track the end-of-day French yield with a 0.77 correlation and no lead or lag. The Bank of Italy benchmark is read
+earlier in the day (0.65), and on 7 October it stepped about 16bp away from the future and stayed there, as a change of
+benchmark bond would. The Reserve Bank of Australia posts its yields once a week, so the 3Y and 10Y now come from the ASX
+futures, whose daily changes match the bank's with a 0.999 correlation.
 
 **17 Dec 2026, 12:47 SGT — one direction across the daily book and the durable sleeve (R96).** He asked whether a new
 Fable card conflicted with a durable sleeve card on the same underlying. It did. R14 already forbade both sides inside one
