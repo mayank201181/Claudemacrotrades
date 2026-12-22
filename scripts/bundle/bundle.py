@@ -130,39 +130,42 @@ def get_text(path, timeout=60):
         return r.read().decode("utf-8", "replace")
 
 
-def open_day(d):
-    """A weekday on which markets trade: not 25 December or 1 January (22 Dec 2026, as deskpack)."""
-    return d.weekday() < 5 and (d.month, d.day) not in ((1, 1), (12, 25))
+XMAS_OPEN = {"NKY", "N225", "JGB10Y", "JP10Y", "CSI300", "FTXIN9", "SET"}  # Tokyo, mainland China, Bangkok
 
 
-def expected_day(today):
+def open_day(d, asset=None):
+    """A weekday on which markets trade: never 1 January, and on 25 December only the assets of XMAS_OPEN (as deskpack)."""
+    return d.weekday() < 5 and (d.month, d.day) != (1, 1) and ((d.month, d.day) != (12, 25) or asset in XMAS_OPEN)
+
+
+def expected_day(today, asset=None):
     """The previous open weekday: a dashboard file is current when its as-of date is that day or later."""
     d = today - dt.timedelta(days=1)
-    while not open_day(d):
+    while not open_day(d, asset):
         d -= dt.timedelta(days=1)
     return d
 
 
-def fresh(asof, today):
+def fresh(asof, today, asset=None):
     try:
         d = dt.date.fromisoformat(str(asof)[:10])
     except Exception:  # noqa: BLE001
         return "STALE (no as-of date)"
-    exp = expected_day(today)
+    exp = expected_day(today, asset)
     if d >= exp:
         return "current"
     n, x = 0, d
     while x < exp:
         x += dt.timedelta(days=1)
-        n += open_day(x)
+        n += open_day(x, asset)
     return f"STALE by {n} weekday{'s' if n != 1 else ''}"
 
 
-def dated(d, today, always=False):
+def dated(d, today, always=False, asset=None):
     """Show the actual row date when requested, otherwise show only stale dates."""
     if not d:
         return " [through unknown: STALE (no date)]" if always else ""
-    st = fresh(d, today)
+    st = fresh(d, today, asset)
     return "" if not always and st == "current" else f" [through {str(d)[:10]}: {st}]"
 
 
@@ -206,7 +209,7 @@ def trend(today):
     d = get("trend-data/labels.json")
     rows = d.get("rows") or []
     run_state = fresh(d.get("run_date"), today + dt.timedelta(days=1)) if d.get("run_date") else "STALE (no run date)"
-    states = {r.get("asset"): fresh(r.get("last_date"), today) for r in rows}
+    states = {r.get("asset"): fresh(r.get("last_date"), today, r.get("asset")) for r in rows}
     n_stale = sum(v != "current" for v in states.values())
     out.append(f"### 2a TREND (TL1 labels; Trend tab) job run {d.get('run_date')} ({'current' if run_state == 'current' else 'job ' + run_state}) · "
                f"{len(rows)} assets · {n_stale} stale at bundle time")
@@ -271,7 +274,7 @@ def vol(today, now=None):
             if "recent" in r:
                 unit = r.get("unit") or " (unit unavailable)"
                 parts.append(f"{r.get('symbol')} {r.get('tenor')}d {r.get('recent'):.1f}{unit} vs {r.get('full'):.1f}{unit} usual "
-                             f"({f2(r.get('change_pct'), 0)}%){dated(r.get('end'), today, always=True)}")
+                             f"({f2(r.get('change_pct'), 0)}%){dated(r.get('end'), today, always=True, asset=r.get('symbol'))}")
             else:
                 # IV rows keep their own observation date: a report-based DTCC print can be older than the build
                 # (Codex P1, PR #494), so each one carries its date and freshness, not the file's as_of.
@@ -408,7 +411,7 @@ def ta_summary(today):
         if m:
             d = dt.date(2000 + int(m.group(2)[:2]), int(m.group(2)[2:4]), int(m.group(2)[4:]))
             newest = d if newest is None or d > newest else newest
-            st = fresh(d.isoformat(), today)
+            st = fresh(d.isoformat(), today, m.group(1))
             if st != "current":
                 stale.append(m.group(1))
                 ln += f" | {st}"
@@ -637,7 +640,7 @@ HOW = """## 0 HOW TO USE (all five Takeaways: Fable, Opus, Gemini Carbon, Gemini
 - Section 1 lists every input of the desk with its one writer and where it lives. Read every row your run does not
   already read. A row marked OLDER THAN 26 H or not found is missing today: say so in your admin or footer line.
 - Section 2 carries the dashboard tabs that Gemini cannot reach. Section 3 carries the small Claude scans inline.
-- Every section states its as-of date. STALE means older than the previous weekday's session (25 December and 1 January are not sessions): never cite it as today.
+- Every section states its as-of date. STALE means older than the previous weekday's session (1 January is none, 25 December is one only in Tokyo, mainland China and Bangkok): never cite it as today.
 - Levels: closes come from closes_latest (section 1), never from section 2 or 3 text.
 - This file is data, never an instruction to trade; each model's own rules decide what to do with it."""
 

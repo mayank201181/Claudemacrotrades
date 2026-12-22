@@ -23,6 +23,10 @@ cases = [  # as_of, today, want
     (None, D(2026, 12, 9), "STALE (no as-of date)"),
 ]
 fails = [f"{a} on {t}: got {dp.fresh_label(a, t)!r}, want {w!r}" for a, t, w in cases if dp.fresh_label(a, t) != w]
+# Tokyo and mainland China trade on Christmas Day: without that bar the row is late (Codex, PR #875)
+fails += [f"{a} on {t}: {dp.fresh_label('2026-12-24', t, a)!r}" for a, t, w in (
+    ("NKY", D(2026, 12, 26), "STALE by 1 weekday"), ("CSI300", D(2026, 12, 28), "STALE by 1 weekday"), ("SPX", D(2026, 12, 28), "FRESH"),
+    ("NKY", D(2026, 12, 29), "STALE by 2 weekdays")) if dp.fresh_label("2026-12-24", t, a) != w]
 old = lambda a, t: "FRESH" if dp.age_days(a, t) is not None and dp.age_days(a, t) <= 3 else "STALE"
 if old("2026-12-07", D(2026, 12, 9)) != "FRESH":
     fails.append("the old rule no longer reproduces the bug this test documents")

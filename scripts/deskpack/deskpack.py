@@ -56,12 +56,15 @@ def age_days(iso, today):
         return None
 
 
-def open_day(d):
-    """A weekday on which markets trade: 25 December and 1 January are closed everywhere that matters here."""
-    return d.weekday() < 5 and (d.month, d.day) not in ((1, 1), (12, 25))
+XMAS_OPEN = {"NKY", "N225", "JGB10Y", "JP10Y", "CSI300", "FTXIN9", "SET"}  # Tokyo, mainland China, Bangkok
 
 
-def fresh_label(iso, today):
+def open_day(d, asset=None):
+    """A weekday on which markets trade: never 1 January, and on 25 December only the assets of XMAS_OPEN."""
+    return d.weekday() < 5 and (d.month, d.day) != (1, 1) and ((d.month, d.day) != (12, 25) or asset in XMAS_OPEN)
+
+
+def fresh_label(iso, today, asset=None):
     """FRESH only when as_of is the previous open weekday or later (owner rule, 6 Dec 2026); otherwise how many of
     them it is behind. The old test (up to 3 calendar days) called a Monday file FRESH on Thursday."""
     try:
@@ -69,14 +72,14 @@ def fresh_label(iso, today):
     except Exception:
         return "STALE (no as-of date)"
     exp = today - dt.timedelta(days=1)
-    while not open_day(exp):
+    while not open_day(exp, asset):
         exp -= dt.timedelta(days=1)
     if d >= exp:
         return "FRESH"
     n = 0
     while d < exp:
         d += dt.timedelta(days=1)
-        n += open_day(d)
+        n += open_day(d, asset)
     return f"STALE by {n} weekday{'s' if n != 1 else ''}"
 
 
@@ -710,7 +713,7 @@ def vol(today, out, index, now=None):
         out.append(sample_line(v, today, "dtcc_compare", now=now))
     if v.get("fx_options"):
         out.append(fx_option_line(v, today, now=now))
-    def observed(stamp, ratio=None):
+    def observed(stamp, ratio=None, asset=None):
         if ratio:
             # Older briefs put the two dates only in the reading.
             match = re.search(r"\bIV (\d{4}-\d\d-\d\d), realised through (\d{4}-\d\d-\d\d)\.", ratio.get("reading") or "")
@@ -718,7 +721,7 @@ def vol(today, out, index, now=None):
             if iv != stamp:
                 return (f" [through {stamp or 'undated'} RV: {fresh_label(stamp, today)}"
                         f" | IV {iv or 'undated'}: {fresh_label(iv, today)}]")
-        return f" [through {stamp or 'undated'}: {fresh_label(stamp, today)}]"
+        return f" [through {stamp or 'undated'}: {fresh_label(stamp, today, asset)}]"
     out.append("IV and IV/RV rankings below require at least 60 prior observations. Percentiles are the asset's own history; IV from DTCC "
                "or the listed index, RV realised. Use beside the pricer and R18 twins; never a trade by itself.")
     for key, title in (("iv_high", "IV HIGH"), ("iv_low", "IV LOW"), ("iv_rv_high", "IV/RV RICH"), ("iv_rv_low", "IV/RV CHEAP")):
@@ -729,7 +732,7 @@ def vol(today, out, index, now=None):
     for key, title in (("travelling_more", "RANGES WIDER THAN USUAL"), ("travelling_less", "RANGES NARROWER THAN USUAL")):
         items = [x for x in v.get(key) or [] if x.get("sig")][:4]
         out.append(f"{title}: " + ("; ".join(f"{x.get('symbol')} {x.get('tenor')}d median range {fmt(x.get('recent'))}{x.get('unit', '')} "
-                                             f"vs {fmt(x.get('full'))}{x.get('unit', '')} ({x.get('cohort')}){observed(x.get('end'))}" for x in items) if items else "none"))
+                                             f"vs {fmt(x.get('full'))}{x.get('unit', '')} ({x.get('cohort')}){observed(x.get('end'), asset=x.get('symbol'))}" for x in items) if items else "none"))
 
 
 def freshness(path, label, today, index, out, note):
@@ -1223,7 +1226,7 @@ def main(cutoff=None):
         bars = {m.group(1): m.group(2) for m in re.finditer(r"(?m)^(\S+) (\d{6})/\d+[~*]* ", tas.split("\nAsset ", 1)[-1])}
         def _iso(s):
             return f"20{s[:2]}-{s[2:4]}-{s[4:]}"
-        stale = sorted([a for a, b in bars.items() if fresh_label(_iso(b), today) != "FRESH"]
+        stale = sorted([a for a, b in bars.items() if fresh_label(_iso(b), today, a) != "FRESH"]
                        + re.findall(r"(?m)^(\S+) \. unavailable", tas.split("\nAsset ", 1)[-1]))
         newest = max(bars.values()) if bars else None
         tas_state = (f"newest bar {_iso(newest)} ({fresh_label(_iso(newest), today)}), {len(stale)} of {len(bars)} assets stale"

@@ -2761,7 +2761,7 @@ def section_j(outdir):
             if m1 is None and te_row:
                 m1 = te_row[3] * 100
             sg = _sig(ser)
-            stale = (NOW.astimezone(SGT).date() - dt.date.fromisoformat(last)).days > 4 and _r_overdue(last, mkt) > 1
+            stale = _gov_stale(last, mkt)
             L.append(f"{GOV_NAME[mkt]} | {ten} | {v:.3f} | {_bp(d1)} | {_bp(d3)} | {_bp(w1)} | {_bp(m1)} | "
                      f"{'n/a' if sg is None else f'{sg:+.1f}'} | {last}{' STALE' if stale else ''} | {src}")
             as_of_max = max(as_of_max, last)
@@ -3506,6 +3506,11 @@ def _r_overdue(date_iso, mkt=None):
     except (TypeError, ValueError):
         return 99
     return weekdays_between(d, prev_weekday(NOW.astimezone(SGT).date(), cal), cal)
+
+
+def _gov_stale(last, mkt):
+    """Older than four days with a session of its own market missing since: a long holiday alone is not late data."""
+    return (NOW.astimezone(SGT).date() - dt.date.fromisoformat(last)).days > 4 and _r_overdue(last, mkt) > 0
 
 
 def section_r(outdir):
