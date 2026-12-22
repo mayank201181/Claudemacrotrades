@@ -3085,7 +3085,7 @@ a compliance view). Details in `docs/history.md`.
       3 and 4 of the sleeve's year-end prompt, which are skipped until its answer line says YES).
     Undo: "revert R112"; the older prompts are in project files `notes/audit_22dec2026/rollback/`.
 135. **Attention > Moves (22 Dec 2026 SGT; owner's ask, thread "Add Moves subtab to Attention").** Third view beside Attention
-    and Potential trades: about 330 markets with the move over 1, 2, 5, 10 and 20 sessions and its sigma, sortable on each.
+    and Potential trades: about 340 markets with the move over 1, 2, 5, 10 and 20 sessions and its sigma, sortable on each.
     LIVE: the view since 23:04 SGT 22 Dec (PR #877, Codex clear), data since 00:03 SGT 23 Dec, more markets with PR #885.
     σ = move / (1.2533 x usual day x √sessions). Usual day = mean absolute daily move over the month (1, 2, 5) or three months
     (10, 20) that ended before the move began, his definition; 1.2533 turns it into a standard deviation.
@@ -3107,10 +3107,20 @@ a compliance view). Details in `docs/history.md`.
     without it the next runs start again from `seasonality/moves_seed.json`. In the seed, days before the futures' own history
     are official daily changes, and Switzerland from 1 to 16 Dec 2026 is its future's path fitted to the bank's levels at both
     ends (the bank's December file replaces it in early January).
+    SWAPS TO THE SESSION JUST ENDED (`seasonality/moves_swaps.py`): DTCC posts the full report of a UTC day after midnight UTC, so
+    in the morning edition History's swaps stand one session behind and those of the Americas two. Moves reads the day that is
+    ending from DTCC's intraday files through History's own parser. Checked on 21 Dec 2026: 132 of 132 medians equal to the full
+    report's; a New York day read at 18:26 sat within 0.03bp of its final median at US 2, 5 and 10 years. If the read fails the
+    rows keep History's last session and show its date. History and the other tabs are not changed.
     FOUND ON THE WAY, for every other tab: History's German yields are the Bundesbank's midday fixings, so an afternoon move is
     booked a day late. The ECB day of 17 Dec 2026 shows it: Bund 10Y +4bp that day and +4bp the next, against +8 and -1 at the
     close; the two-day move to 21 Dec read +7bp against +2. Refinitiv's end-of-day 5Y and 10Y (Riksbank) are already in History
     as the second source. Not changed there.
+    UK GILTS UNTIL 4 JAN 2027 (every tab that reads the Bank of England): the Bank publishes no yield curves between Fri 18 Dec
+    and Mon 4 Jan (its page calls this an annual arrangement), so UK 2Y, 30Y, the curves, breakevens and real yields stop at
+    17 Dec. They leave Moves' list after five sessions and return by themselves; UK 5Y and 10Y (Refinitiv, Riksbank) carry on.
+    From the 18 Dec curve the Bank also changes its price sources (LSEG and Tullett Prebon; 0.5 to 2bp apart in its own tests).
+    WATCHED: Desk health holds `moves.json` to its session after 20:00 New York and marks the Attention button (PR #889).
     LIMITS: a futures yield follows the cheapest bond, not the cash benchmark, and drifts toward spot (about 2bp a month
     for Italy and France): France 10Y over the 20 days to 21 Dec reads -27.5bp against -21.8 for Refinitiv's benchmark,
     Germany 10Y -8.6 on both; UK and euro AAA yields and Australia's 2Y and 5Y arrive one to six sessions late from their

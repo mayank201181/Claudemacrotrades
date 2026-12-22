@@ -28,7 +28,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
 
-from . import core, moves_feeds as feeds
+from . import core, moves_feeds as feeds, moves_swaps
 from .moves_feeds import sessions_between
 
 HORIZONS = (1, 2, 5, 10, 20)
@@ -67,8 +67,8 @@ SWAP5 = dict(USD5YSOFR="US 5Y SOFR swap", CAD5YCORRA="Canada 5Y CORRA swap", EUR
              SGD5YSORA="Singapore 5Y SORA swap", INR5YMIBOR="India 5Y OIS", THB5YTHOR="Thailand 5Y THOR swap",
              MYR5YKLIBOR3M="Malaysia 5Y swap", MXN5YFTIIE="Mexico 5Y TIIE swap", CLP5YICP="Chile 5Y swap",
              COP5YIBR="Colombia 5Y swap")
-SWAP_CURVE = {"US": (2, 10), "EU": (2,), "JP": (2, 10, 30), "KR": (2, 10), "IN": (2,), "AU": (10,), "MX": (2, 10),
-              "PL": (2,), "CL": (2, 10), "CO": (2, 10)}
+SWAP_CURVE = {"US": (1, 2, 10), "EU": (2,), "JP": (1, 2, 10, 30), "KR": (1, 2, 10), "IN": (2,), "AU": (10,),
+              "MX": (1, 2, 10), "PL": (2,), "CL": (2, 10), "CO": (2, 10)}
 SWAP_NAME = dict(COUNTRY, EU="Euro", MX="Mexico", PL="Poland", CL="Chile", CO="Colombia")
 SLOPES = {c: ((2, 10), (5, 30), (10, 30)) for c in ("US", "DE", "UK", "JP", "CN")} | {"AU": ((2, 10),), "CA": ((2, 10),)}
 OAS = dict(BAMLC0A0CM="US investment grade spread", BAMLH0A0HYM2="US high yield spread",
@@ -128,6 +128,7 @@ def universe():
             out[f"{c}{t}Y"] = ("Bonds", f"{name} {t}Y yield")
     out.update({k: ("Rates", v) for k, v in SWAP5.items()})
     out.update({f"CRV_{c}_SWAP_{t}Y": ("Rates", f"{SWAP_NAME[c]} {t}Y swap") for c, ts in SWAP_CURVE.items() for t in ts})
+    out.update({f"CRV_EU_SWAP6M_{t}Y": ("Rates", f"Euro {t}Y Euribor swap") for t in (10, 30)})
     out.update({f"CRV_{c}_{k}_{t}Y": ("Rates", f"{c} {t}Y {n}") for c in ("US", "UK")
                 for k, n in (("REAL", "real yield"), ("BE", "breakeven")) for t in (5, 10, 30)})
     out["USD5YSPREAD"] = ("Rates", "US 5Y swap spread")
@@ -352,10 +353,14 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
 
 
 # ---- build ------------------------------------------------------------------------------------------------------
-def build(index, rows, extra=outside_rows):
+def build(index, rows, extra=outside_rows, swaps=moves_swaps.extend):
     """(moves.json, what the next run needs from this one)."""
     asof = date.fromisoformat(index["asof"])
     history = {m["id"]: (m, d, c) for m, d, c in rows}
+    try:
+        swaps(history)
+    except Exception as exc:  # noqa: BLE001 - the swaps then keep History's last session and show its date
+        print(f"Moves: the day's swap trades did not load ({type(exc).__name__})")
     items = []
 
     def add(meta, group, name, d, c, doubt):
@@ -400,8 +405,8 @@ def build(index, rows, extra=outside_rows):
                 missing=[x for x in missing if not any(r["name"] == x for r in ranked)]), kept
 
 
-def write(index, rows, out: Path, extra=outside_rows):
-    doc, kept = build(index, rows, extra)
+def write(index, rows, out: Path, extra=outside_rows, swaps=moves_swaps.extend):
+    doc, kept = build(index, rows, extra, swaps)
     out.mkdir(parents=True, exist_ok=True)
     for name, body in (("moves.json", doc), ("moves_kept.json", kept)):
         (out / name).write_text(json.dumps(body, separators=(",", ":"), allow_nan=False))
