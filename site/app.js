@@ -955,8 +955,12 @@
     // An edition whose 60s bullets already carry their own numbers (or group headings and · bullets) prints them as
     // written; auto-numbering on top gave "2. 1." on the phone (21 Dec 2026).
     const sixtyList = (items) => {
-      const own = items.some((li) => /^\s*(?:<[^>]+>\s*)*(?:\d{1,2}[.)]\s|[·•▪-]\s)/.test(li));
-      return own ? `<ol class="rich ownnum">${items.map((li) => `<li>${li}</li>`).join('')}</ol>`
+      // Read the marker from the text with tags removed, so "1. x", "<b>1.</b> x" and "<b>1. x</b>" all count (22 Dec 2026).
+      const plain = (li) => String(li).replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ').replace(/\s+/g, ' ').trim();
+      const own = items.some((li) => /^(?:\(?\d{1,3}[.)]|[·•▪◦‣–—-])(?:\s|$)/.test(plain(li)));
+      // In such a list a short unmarked line ("Energy and commodities") is a group heading: print it bold.
+      const head = (li) => { const t = plain(li); return t.length <= 45 && !/[.:;]$/.test(t) && !/^(?:\(?\d{1,3}[.)]|[·•▪◦‣–—-])(?:\s|$)/.test(t); };
+      return own ? `<ol class="rich ownnum">${items.map((li) => `<li${head(li) ? ' class="sub"' : ''}>${li}</li>`).join('')}</ol>`
         : `<ol class="rich">${items.map((li) => `<li>${li}</li>`).join('')}</ol>`;
     };
     $('#themesBody').innerHTML = `
