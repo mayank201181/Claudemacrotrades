@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Completeness gate for the Macro Takeaways: Fable (rule R83) and Opus (rule R84), owner's ask 14 Dec 2026.
+"""Completeness gate for the Macro Takeaways: Fable (rule R83) and Opus (rules R83 + R107), owner's ask 14 Dec 2026.
 
 The owner's order of priorities: completeness, accuracy, macro nuance, then time.
 No step may be skipped, dropped, shortened or deferred because of the clock.
@@ -7,7 +7,7 @@ The only allowed reason for a step not to run is a named data-source outage.
 
 Usage:
     python3 -I completeness_check.py <draft.html or .txt> [--book fable|opus] [--json]
-    python3 -I completeness_check.py <full.html> --match-body <body.html>   (R106, Fable)
+    python3 -I completeness_check.py <full.html> --match-body <body.html> [--book fable|opus]   (R106)
 
 Exit 0 = PASS (the email may be sent). Exit 2 = FAIL: every problem is listed;
 do the missing steps, rebuild the draft and run the check again.
@@ -22,7 +22,7 @@ import json
 import re
 import sys
 
-# Fable book (R83). The Opus book (R84) uses OPUS_SECTIONS / OPUS_FOOTER below.
+# Fable book (R83). The Opus book uses the same lists with its own trade book heading (R107, below).
 REQUIRED_SECTIONS = [
     "READ FIRST",
     "TRADE BOOK [Fable",
@@ -69,23 +69,13 @@ COMMON_FOOTER = [
 
 REQUIRED_FOOTER = COMMON_FOOTER + ["Opus strengths (R82):"]
 
-OPUS_SECTIONS = [
-    "READ FIRST",
-    "TRADE BOOK",
-    "THE LAST 24H IN 60 SECONDS",
-    "ASIA RADAR",
-    "CROSS-THEME SYNTHESIS",
-    "DOLLAR DRIVERS",
-    "ASIA RATES",
-    "ADMIN FLAGS",
-    "ODDS BOARD",
-    "FOOTER",
-]
+# R107 (22 Dec 2026, owner: the Opus 5.6 Takeaways is identical to Fable's): one standard for both books.
+# Before R107 the Opus list was shorter (R84). Only the trade book heading differs.
+OPUS_SECTIONS = [s.replace("[Fable", "[Opus") for s in REQUIRED_SECTIONS]
+OPUS_FOOTER = list(REQUIRED_FOOTER)
 
-OPUS_FOOTER = list(COMMON_FOOTER)
-
-# R102 (19 Dec 2026, owner's "go ahead"): the Fable EMAIL BODY is a short one-email view and the complete edition is
-# the attached macro_takeaways_fable_<date>_full.html, which the run gates with the full lists above before sending.
+# R102 (19 Dec 2026, owner's "go ahead"): the EMAIL BODY (both books since R107) is a short one-email view and the complete edition is
+# the attached macro_takeaways_<fable|opus>_<date>_full.html, which the run gates with the full lists above before sending.
 # A body that says so ("gate on full file: PASS") and carries no READ FIRST box is checked as a body: the two kept
 # sections and that footer line; the time, skip and placeholder checks still run on it. The full file is never a body.
 BODY_MARK = re.compile(r"gate on full file:\s*PASS\b", re.I)
@@ -139,8 +129,8 @@ def match_sixty(full_text: str, body_text: str):
     return problems
 
 
-def is_body(text: str, book: str) -> bool:
-    return book == "fable" and bool(BODY_MARK.search(text)) and "READ FIRST" not in text
+def is_body(text: str) -> bool:
+    return bool(BODY_MARK.search(text)) and "READ FIRST" not in text
 
 # A "not run" / "skipped" note is acceptable only when it names a data outage.
 OUTAGE = re.compile(
@@ -197,7 +187,7 @@ def footer_label_rx(label: str):
 
 def check(text: str, book: str = "fable"):
     sections, footer_req = (OPUS_SECTIONS, OPUS_FOOTER) if book == "opus" else (REQUIRED_SECTIONS, REQUIRED_FOOTER)
-    if is_body(text, book):
+    if is_body(text):
         sections, footer_req = BODY_SECTIONS, []
     problems = []
     # the footer label "dropped (late):" is itself not a skip; mask it
@@ -207,12 +197,12 @@ def check(text: str, book: str = "fable"):
             problems.append(f"MISSING SECTION: {s}")
     fpos = text.rfind("FOOTER")
     footer = text[fpos:] if fpos >= 0 else ""
-    if is_body(text, book):
+    if is_body(text):
         footer = text[BODY_MARK.search(text).start() - 400:] if BODY_MARK.search(text).start() > 400 else text
     for s in footer_req:
         if not footer_label_rx(s).search(footer):
             problems.append(f"MISSING FOOTER LINE: {s}")
-    if is_body(text, book) and not SIXTY_MATCH_MARK.search(text):
+    if is_body(text) and not SIXTY_MATCH_MARK.search(text):
         problems.append("MISSING BODY FOOTER: '60 seconds same as full file: PASS (<n> items)' (R106: run "
                         "completeness_check.py <full.html> --match-body <body.html> and print its result)")
     seen = set()
@@ -289,7 +279,7 @@ def main(argv):
         for p in problems:
             print(p)
         n = (len(OPUS_SECTIONS) + len(OPUS_FOOTER)) if book == "opus" else (len(REQUIRED_SECTIONS) + len(REQUIRED_FOOTER))
-        if is_body(to_text(raw), book):
+        if is_body(to_text(raw)):
             n = len(BODY_SECTIONS) + 1
             print("R102 one-email body: checked as a body (the run gates the attached full edition before sending)")
         print(f"COMPLETENESS: {'PASS' if not problems else 'FAIL'} "

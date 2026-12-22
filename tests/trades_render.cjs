@@ -138,16 +138,18 @@ async function render(browser, { now, fixture, index, appPath }) {
     assert.strictEqual(await al([], '2026-12-09T07:49:00'), '');
     assert.strictEqual(await al(both, '2026-12-09T07:50:00'), '');
     assert.strictEqual(await al(both.slice(1), '2026-12-09T07:50:00'), 'No Fable Macro Takeaways for Wed 9 Dec in the dashboard (checked 07:50 SGT). Latest: Tue 8 Dec.');
-    assert.strictEqual(await al([both[0], both[2], both[3]], '2026-12-09T08:05:00'), 'No Opus Macro Takeaways for Wed 9 Dec in the dashboard (checked 08:05 SGT). Latest: Tue 8 Dec.');
+    assert.strictEqual(await al([both[0], both[2], both[3]], '2026-12-09T09:05:00'), 'No Opus Macro Takeaways for Wed 9 Dec in the dashboard (checked 09:05 SGT). Latest: Tue 8 Dec.');
     assert.strictEqual(await al([both[2]], '2026-12-09T12:00:00'), 'No Fable or Opus Macro Takeaways for Wed 9 Dec in the dashboard (checked 12:00 SGT). Latest: Fable Tue 8 Dec, Opus none.');
     assert.strictEqual(await al([{ model: 'fable', d: '2026-12-09T00:00:00' }, d('opus', '2026-12-09'), d('gemini', '2026-12-08')], '2026-12-09T23:59:00'), '');
+    const await0855 = await al([both[0], both[2], both[3]], '2026-12-09T08:55:00'); // Opus is due by 09:00 (R107)
     await base.close();
-    const T0755 = sgt('2026-12-09T07:55:00');
-    const shown = await render(browser, { now: T0755, fixture: book(T0755), index: { digests: [d('fable', '2026-12-09')], book: {} } });
-    assert.strictEqual(shown.alert, 'No Opus Macro Takeaways for Wed 9 Dec in the dashboard (checked 07:55 SGT). Latest: none.'); await shown.close();
+    assert.strictEqual(await0855, '');
+    const T0905 = sgt('2026-12-09T09:05:00');
+    const shown = await render(browser, { now: T0905, fixture: book(T0905), index: { digests: [d('fable', '2026-12-09')], book: {} } });
+    assert.strictEqual(shown.alert, 'No Opus Macro Takeaways for Wed 9 Dec in the dashboard (checked 09:05 SGT). Latest: none.'); await shown.close();
     // Share views stay quiet: the call site is `SHARE ? '' : digestAlert(...)`.
     assert.match(fs.readFileSync(path.join(site, 'app.js'), 'utf8'), /const al = SHARE \? '' : digestAlert\(state\.index, Date\.now\(\)\);/);
-    ok('digestAlert: quiet before 07:50, names Fable, Opus or both, shown in the bar');
+    ok('digestAlert: Fable from 07:50, Opus from 09:00, names Fable, Opus or both, shown in the bar');
     console.log('trades_render: all ' + n + ' checks passed');
   } finally { await browser.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });
