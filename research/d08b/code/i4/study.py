@@ -40,7 +40,8 @@ def describe(samples, variants):
             for label, frame in groups + [('drop best', q.drop(q[f'long{h}'].idxmax()))]:
                 info = stats(frame, h)
                 rows.append(dict(grid=name, cut=label, h=h, **info))
-                if label == 'original' or (name != '5y round' and label.startswith('level ')):
+                if (label == 'original' or (name != '5y round' and label.startswith('level '))
+                        or (name, label, h) == ('10y round', 'holdout', 20)):
                     continue
                 cuts.append(dict(variant=f'{name} / {label} / +{h}', role='diagnostic', n=info['n']))
     for h in HORIZONS:
@@ -111,6 +112,7 @@ def report(samples, variants, diagnostics, wider, matching, costs, net, rank):
     e, _ = samples['10y round']
     q = complete(e)
     r = variants[variants.role == 'primary'].iloc[0]
+    tail = variants[variants.variant == '10y round / holdout / +20'].iloc[0]
     assert int(r.n) == len(q) == 9 and r.p_shuffled > .1 and r.p_selected > .1
     h = d.loc['10y round', 'holdout', 20]
     live = e[e['sample'].eq('open')].iloc[0]
@@ -152,7 +154,7 @@ Both controls require an upward day, the same mixed trend, no round cross and pr
 
 ![Completed 10y signals and paths after the four 5% crossings](charts/i4.png)
 
-- **Selection.** At +20 the mean beat {r.rank_pct:.1f}% of 1,000 disjoint date shuffles (p {r.p_shuffled:.3f}). Repeating the best of {variants.p_shuffled.count()} measurable comparisons gave p {r.p_selected:.3f}. Shifting the wider [D08 search](code/i4/scan_menu.csv) together gave p {wider['p']:.3f} across {wider['unique']} distinct windows and groups. Even the unadjusted p exceeds 10%.
+- **Selection.** At +20 the full mean beat {r.rank_pct:.1f}% of 1,000 disjoint date shuffles (p {r.p_shuffled:.3f}). The final three draw slots alone gave p {tail.p_shuffled:.3f} against the holdout. Repeating the best of {variants.p_selected.count()} full-period comparisons gave p {r.p_selected:.3f}. Shifting the wider [D08 search](code/i4/scan_menu.csv) together gave p {wider['p']:.3f} across {wider['unique']} distinct windows and groups.
 - **Matching.** Exact weekday, calendar month and trend controls exist separately for all nine, but the two October slots conflict. Across {matches.assignments:.0f} maximum assignments only {matches.max_matched:.0f}/9 can be matched without overlap. The average gap was {fmt(matches.gap_bp)} bp. Removing controls sharing any signal exposure leaves {purge.max_matched:.0f}/9 and {fmt(purge.gap_bp)} bp. No full-support pass.
 - **Concentration.** Drop the best event and +20 averages {fmt(d.loc['10y round', 'drop best', 20]['mean'])} bp. Exclude 4.50% and it falls to +7.0, close to the +5.8 all-days control. The 2000s supplied the entire fit and the 2020s the entire holdout. Prior-week up versus flat/down gave +18.5/+11.3 bp (n = 2, 7). Rising versus non-rising prior 50-mark mean gave +16.1/+1.5 bp (n = 7, 2). Earlier history had one win and two flats. The 5y transfer averaged −14.8 bp in fit and +29.3 in holdout.
 - **Execution.** Gross +20 break-even drag was {fmt(r.mean_bp)} bp per entry DV01, just {fmt(r.mean_bp-d.loc['10y round', 'all non-crossing rises', 20]['mean'])} bp incremental to other rises. [Treasury Fig. 4.7](https://home.treasury.gov/system/files/276/joint-staff-report-the-us-treasury-market-on-10-15-2014.pdf#page=72) suggests about 4.5/256 price points round trip, 8/256 stressed, or {recent.spread_bp.mean():.2f}/{recent.stress_spread_bp.mean():.2f} bp on model DV01. Indicative par accrual less effective fed funds averaged {recent.carry_bp.mean():+.2f} bp. Financing is unsecured here. Actual repo, roll effects, fees and fills remain unmeasured.

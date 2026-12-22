@@ -1,13 +1,15 @@
 | Item | Grade | Holdout result | Null rank | BH survive | Today’s state | PM read |
 | --- | --- | --- | --- | --- | --- | --- |
-| [1. Brent M2](code/t05_audit.md) | **C** | 2/3 · mean +1.58 USD/bbl gross | 92.2% · selection p 0.855 | No · q 0.293 | Proxy on · Feb–Mar 2.02, Mar 88.59 · ICE unverified | Pass. Worst adverse close 27.93/bbl, no prior match below both averages. |
-| [2. EM carry](code/t18_carry.md) | **B** | Spot 5/7 · median +1.62 USD per 100/side | 100th · selection p 0.004 | Yes · q 0.048 | Provisional 22 Dec rank, 23 Dec entry · verify Jakarta | Pass on fixed weights. The recent median flips negative without BRL. |
-| [3. USDJPY](code/t10_states.md) | **D** | −0.07% spot · 2/3 up | 96.2% · selection p 0.532 | No · q 0.210 | 161.646 · qualifies provisionally, decide 23 Dec | Skip the calendar long. Two winners touched −1%. |
-| [4. US 10y](code/t16_states.md) | **C** | 3/3 · +24.0 bp mean, +26.0 median, CMT | 87.2% · selection p 0.756 | No · q 0.391 | 5.02% · 21 Dec cross inside 1 Dec proxy window | Pass even if flat. Most of the gain came at 4.50%. |
+| [1. Brent M2](code/t05_audit.md) | **C** | 2/3 · mean +1.58 USD/bbl gross | 92.2% · selection p 0.855 | No · q 0.288 | Proxy on · Feb–Mar 2.02, Mar 88.59 · ICE unverified | Pass. Worst adverse close 27.93/bbl, no prior match below both averages. |
+| [2. EM carry](code/t18_carry.md) | **B** | Spot 5/7 · median +1.62 USD per 100/side | 100.0% · selection p 0.004 | Yes · q 0.048 | Provisional 22 Dec rank, 23 Dec entry · verify Jakarta | Pass on fixed weights. The recent median flips negative without BRL. |
+| [3. USDJPY](code/t10_states.md) | **D** | −0.07% spot · 2/3 up | 96.2% · selection p 0.532 | No · q 0.211 | 161.646 · qualifies provisionally, decide 23 Dec | Skip the calendar long. Two winners touched −1%. |
+| [4. US 10y](code/t16_states.md) | **C** | 3/3 · +24.0 bp mean, +26.0 median, CMT | 87.2% · selection p 0.756 | No · q 0.387 | 5.02% · 21 Dec cross inside 1 Dec proxy window | Pass even if flat. Most of the gain came at 4.50%. |
 | [5. Bund vs swap](code/t09_evidence.md) | **B** | 2/2 · mean +7.05 bp gross proxy | 99.7% · selection p 0.044 | Yes · q 0.061 | 28 Dec conditional · +11.99 bp · no borrow quote | Pass. The 2025 same-bond move of 0.715 bp barely covers swap costs. |
 | [6. ES wings](code/t14_measurement.md) | **C** | 149.9 bp required · 2/3 at cap | 32.1% · selection p 0.985 | No · q 1.000 | H27 7,414.75 · high RV implied for 23 Dec | Pass. Both upside and downside jumps exhausted the wing. |
 
-**22 December 2026 · Singapore.** The original scan saw the full sample. The latest 30% is not a clean holdout. 2 of six primary comparisons and 13 of 167 tests overall clear the pooled 10% Benjamini–Hochberg threshold. Grades apply to the measurements shown. Missing executable legs preclude a net claim.
+**22 December 2026 · Singapore. Stand aside on all six.** EM re-ranking and Bund cheapening are the two B grades on gross prices. Today’s EM weights lost money on the recent median. Last year’s fixed Bund moved less than estimated round-trip costs. None of the six has complete execution evidence.
+
+**The scan saw the latest 30%.** This is not a clean holdout. At 10% Benjamini–Hochberg, 2 of six full-period comparisons and 13 of 168 tests overall survive. **None of the six primary holdouts survives on its own.** [Full sample vs holdout](code/comparison.md) · [Recomputed statistics](code/scorecard.csv)
 
 **Reading the table.** Holdout figures use the latest events by date. Null rank is the share of 1,000 full-period date shuffles beaten in the intended direction. Selection p repeats the choice of best standardised variant within each item. The original 18-topic search was broader. All current indications use completed closes through 21 December unless dated earlier.
 
@@ -173,7 +175,7 @@ Both controls require an upward day, the same mixed trend, no round cross and pr
 
 ![Completed 10y signals and paths after the four 5% crossings](charts/i4.png)
 
-- **Selection.** At +20 the mean beat 87.2% of 1,000 disjoint date shuffles (p 0.129). Repeating the best of 16 measurable comparisons gave p 0.756. Shifting the wider [D08 search](code/i4/scan_menu.csv) together gave p 0.962 across 286 distinct windows and groups. Even the unadjusted p exceeds 10%.
+- **Selection.** At +20 the full mean beat 87.2% of 1,000 disjoint date shuffles (p 0.129). The final three draw slots alone gave p 0.062 against the holdout. Repeating the best of 16 full-period comparisons gave p 0.756. Shifting the wider [D08 search](code/i4/scan_menu.csv) together gave p 0.962 across 286 distinct windows and groups.
 - **Matching.** Exact weekday, calendar month and trend controls exist separately for all nine, but the two October slots conflict. Across 216 maximum assignments only 8/9 can be matched without overlap. The average gap was +9.5 bp. Removing controls sharing any signal exposure leaves 5/9 and +4.3 bp. No full-support pass.
 - **Concentration.** Drop the best event and +20 averages +9.8 bp. Exclude 4.50% and it falls to +7.0, close to the +5.8 all-days control. The 2000s supplied the entire fit and the 2020s the entire holdout. Prior-week up versus flat/down gave +18.5/+11.3 bp (n = 2, 7). Rising versus non-rising prior 50-mark mean gave +16.1/+1.5 bp (n = 7, 2). Earlier history had one win and two flats. The 5y transfer averaged −14.8 bp in fit and +29.3 in holdout.
 - **Execution.** Gross +20 break-even drag was +12.9 bp per entry DV01, just +7.1 bp incremental to other rises. [Treasury Fig. 4.7](https://home.treasury.gov/system/files/276/joint-staff-report-the-us-treasury-market-on-10-15-2014.pdf#page=72) suggests about 4.5/256 price points round trip, 8/256 stressed, or 0.22/0.39 bp on model DV01. Indicative par accrual less effective fed funds averaged +0.90 bp. Financing is unsecured here. Actual repo, roll effects, fees and fills remain unmeasured.

@@ -120,6 +120,20 @@ def tests(samples):
     for row in rows:
         if 'z' in row:
             row['p_selected'] = upper_tail(best, row['z'])
+    # Additional tail check for the six-item comparison. Use the same three
+    # labelled slots in exactly the same disjoint panels. It is not a candidate
+    # in the original 16-way search and cannot change any of its p-values.
+    e, b = samples['10y round']
+    q = complete(e)
+    selected = q['sample'].eq('holdout').to_numpy()
+    case = q[selected]
+    schedules = uniform_windows(b.ix.to_numpy(), len(q), u)
+    other = b.long20.to_numpy()[schedules[:, selected]].mean(axis=1)
+    avg = case.long20.mean()
+    rows.append(dict(variant='10y round / holdout / +20', role='test', n=len(case), controls=len(b),
+                     mean_bp=avg, shuffle_mean_bp=other.mean(), p_shuffled=upper_tail(other, avg),
+                     rank_pct=100*(other < avg).mean(),
+                     **matched(case, b, match_calendar(case, b), 20, v)))
     frame = pd.DataFrame(rows)
     fields = ['variant', 'role', 'n', 'p_shuffled', 'p_matched', 'p_selected']
     return frame[fields + [c for c in frame if c not in fields]], pd.DataFrame(support)

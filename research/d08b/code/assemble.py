@@ -30,6 +30,10 @@ LABELS = {
 }
 DIGEST = ("topic", "headline", "n", "caveat", "assets", "as_of", "grade")
 COLS = ("variant", "role", "n", "p_shuffled", "p_matched", "p_selected")
+TAIL = {
+    1: "holdout_Brent_rally_narrow_20", 2: "rank_15_holdout", 3: "USDJPY | quiet up | holdout J10",
+    4: "10y round / holdout / +20", 5: "annual_holdout", 6: "ES high · holdout",
+}
 LOCAL = re.compile(r"(\]\()(?!https?://|#)([^)]+)(\))")
 
 
@@ -122,6 +126,50 @@ def output(path, text, check):
         path.write_text(text, encoding="utf-8")
 
 
+def comparison(tested, one, summary, check):
+    """Separate six rule results from repeated tests on the selected tail."""
+    def pretty(r, key):
+        return f"{float(r[key]):.3f}" if r[key] else "—"
+    records = []
+    by_name = {(r['item'], r['variant']): r for r in tested}
+    for i, row in one.items():
+        tail = by_name[i, TAIL[i]]
+        group = [r for r in tested if r['item'] == i]
+        matched = pretty(row, "p_matched")
+        if i == 2:
+            matched += "¹"
+        elif i == 4:
+            matched = "8/9 only"
+        elif i == 5:
+            matched += "²"
+        records.append([f"[{LABELS[i][0]}]({LABELS[i][2]})", row["n"], pretty(row, "p_shuffled"),
+                        matched, pretty(row, "p_selected"), pretty(row, "q_bh"), tail["n"],
+                        pretty(tail, "p_shuffled"), pretty(tail, "q_bh"),
+                        f"{sum(r['survive_10pct']=='yes' for r in group)}/{len(group)}",
+                        summary[i]['grade']])
+    columns = ["Price test", "n", "Shuffle p", "Match p", "Selection p", "BH q", "Tail n",
+               "Tail p", "Tail BH q", "All passes / tests", "Grade"]
+    text = f"""# What survives a change of sample
+
+**No primary holdout clears pooled BH.** Two full-period results survive. Removing BRL from the EM universe or keeping December’s weights fixed reverses the recent median. In the Bund test, keeping the original 2025 issue cuts that year’s move to 0.715 bp before costs. The first table in [verdicts](../verdicts.md) reports BH on the full-period comparison, alongside the holdout performance.
+
+{table(columns, records)}
+
+¹ EM matching permits dates shifted within a turn. Of the 21 slots, at most 17 can be matched simultaneously after excluding all shared daily returns. [Support by event](i2/support.csv)
+
+² Bund matching reuses December dates. Only four non-overlapping control windows are available for six slots. The 10y full-period match fails for lack of a ninth compatible window. The three-event 10y tail has just one joint matched assignment. Repeating it 1,000 times supplies no additional evidence.
+
+## How to read the tests
+
+- **Direction.** The [event reconstruction](scorecard.csv) shows the most recent 30% by count, rounded up. For items 1–5 require both positive mean and positive median. Item 6 measures the credit needed to cover the realised payoff. Inside a wing is not an option profit.
+- **Nulls.** Each full-period one-sided p compares the mean with 1,000 shuffled calendars. Match p conditions on month, weekday and pre-event trend. Selection p takes the largest standardised result in each shuffled draw. Both the matched and selection tests must pass at 10%, subject to support. The individual [methods](README.md) specify how scarce matches, ties and joint dates are handled.
+- **Multiplicity.** Apply the 10% Benjamini–Hochberg step-up once to the {len(tested)} testable one-sided shuffle probabilities, including the separate holdout rows. Matching and selection are checks on the same hypotheses. Every measurable comparison has its own [row](tests.csv). The 13 passes comprise eight EM specifications, four Bund specifications and the low-RV ES comparator. They share data and cannot be counted as independent replications.
+- **Grading.** EM clears the nominal full-period p thresholds and the direction test, but concentration, overlapping control dates and missing forward prices preclude A. Bund clears direction and pooled BH only. Brent and US 10y clear direction alone. USDJPY fails direction on the mean, selection and BH. ES is capped at C with no executable credit. [Frozen protocol](design.md)
+- **Limits.** D08 used the entire sample to choose these rules. The within-item replay cannot undo selection across 18 topics. Tail p compares the same rule and exit on the selected recent subset, using each item's stated control population. The supplementary Treasury check was added after the first report. A nominal p of 0.001 means zero exceedances in 1,000 draws after rounding with the plus-one correction. It cannot establish a zero chance of a false positive.
+"""
+    output(CODE / "comparison.md", text, check)
+
+
 def build(items, check=False):
     items = sorted(set(items))
     assert items and set(items) <= set(LABELS)
@@ -145,10 +193,16 @@ def build(items, check=False):
     if complete:
         passes = sum(r["survive_10pct"] == "yes" for r in tested)
         primary_passes = sum(r["survive_10pct"] == "yes" for r in one.values())
-        verdict.append(f"**22 December 2026 · Singapore.** The original scan saw the full sample. "
-                       f"The latest 30% is not a clean holdout. {primary_passes} of six primary comparisons "
-                       f"and {passes} of {len(tested)} tests overall clear the pooled 10% Benjamini–Hochberg threshold. "
-                       "Grades apply to the measurements shown. Missing executable legs preclude a net claim.")
+        comparison(tested, one, summary, check)
+        verdict.append("**22 December 2026 · Singapore. Stand aside on all six.** "
+                       "EM re-ranking and Bund cheapening are the two B grades on gross prices. "
+                       "Today’s EM weights lost money on the recent median. Last year’s fixed Bund moved less "
+                       "than estimated round-trip costs. None of the six has complete execution evidence.")
+        verdict.append(f"**The scan saw the latest 30%.** This is not a clean holdout. "
+                       f"At 10% Benjamini–Hochberg, {primary_passes} of six full-period comparisons and "
+                       f"{passes} of {len(tested)} tests overall survive. "
+                       "**None of the six primary holdouts survives on its own.** "
+                       "[Full sample vs holdout](code/comparison.md) · [Recomputed statistics](code/scorecard.csv)")
     else:
         verdict.append(f"**Interim · 22 December 2026.** {len(items)} of six reviews complete. "
                        "Grades are provisional until the pooled test includes all six. The original scan saw "

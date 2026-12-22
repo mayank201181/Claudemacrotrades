@@ -110,7 +110,7 @@ def publish(core,pre,live,clock,stats,nulls,old,support):
         caveat='B for spot only. The scan saw the holdout. Zero complete simultaneous forward or NDF trades. Confirm Jakarta’s 24 Dec closure.',
         assets=['USD'+CCY[c] for c in CORE], as_of=ASOF.date().isoformat(), grade='B',
         holdout=f"Spot {int(h.up)}/{int(h.n)} · median {signed(h['median'])} USD per 100/side",
-        null_rank=f'{sh["rank"]:.0f}th · selection p {sh.p_selected:.3f}',
+        null_rank=f'{sh["rank"]:.1f}% · selection p {sh.p_selected:.3f}',
         state='Provisional 22 Dec rank, 23 Dec entry · verify Jakarta',
         pm='Pass on fixed weights. The recent median flips negative without BRL.')
     (HERE/'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False)+'\n')

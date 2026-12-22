@@ -107,12 +107,17 @@ class CrossChecks(unittest.TestCase):
     def test_registered_families(self):
         v = pd.read_csv(HERE / 'variants.csv')
         self.assertTrue(v.variant.is_unique)
-        self.assertEqual(v.p_shuffled.count(), 16)
+        self.assertEqual(v.p_shuffled.count(), 17)
+        self.assertEqual(v.p_selected.count(), 16)
         self.assertEqual(v.role.eq('primary').sum(), 1)
         row = v[v.role == 'primary'].iloc[0]
         self.assertEqual(row.match_n, 8)
         self.assertTrue(np.isnan(row.p_matched))
-        self.assertTrue((v.p_selected.dropna() >= v.p_shuffled.dropna()).all())
+        menu = v.dropna(subset=['p_selected'])
+        self.assertTrue((menu.p_selected >= menu.p_shuffled).all())
+        tail = v.loc[v.variant.eq('10y round / holdout / +20')].iloc[0]
+        self.assertEqual((tail.n, tail.mean_bp, tail.match_n), (3, 24, 3))
+        self.assertTrue(np.isnan(tail.p_selected))
         held = pd.read_csv(HERE / 'events.csv')
         held = held.loc[held.grid.eq('10y round') & held['sample'].eq('holdout')]
         self.assertEqual(held.long20.tolist(), [38, 26, 8])
