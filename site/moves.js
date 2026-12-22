@@ -151,10 +151,10 @@
         'only once a month: the settlement price is turned into the yield of the contract’s own notional bond. The Hong Kong, ' +
         'Indonesia, Philippines and Thailand curves are the Asian Development Bank’s, in whole basis points. No free daily ' +
         'source was found for New Zealand yields or the MOVE index.'),
-      node('p', '', 'A dash means a session is missing or there is too little history. The 1 and 2 day columns allow no gap. The ' +
-        'longer ones allow one missing close, and swaps two, because they print only when they trade. “Second source ' +
-        'differs” names a close used here that is more than 2bp (yields), 0.25% (prices) or 0.1% (FX) away from another ' +
-        'source, with nothing yet to say which is right.'));
+      node('p', '', 'A dash means a session is missing, there is too little history, or the market did not move at all on most ' +
+        'days. The 1 and 2 day columns allow no gap. The longer ones allow one missing close, and swaps two, because they ' +
+        'print only when they trade. “Second source differs” names a close used here that is more than 2bp (yields), 0.25% ' +
+        '(prices) or 0.1% (FX) away from another source, with nothing yet to say which is right.'));
     const list = (title, items) => {
       if (items?.length) notes.append(node('p', '', title + ' ' + items.map(x => typeof x === 'string' ? x :
         `${x.name} (${day(x.last)})`).join(', ') + '.'));

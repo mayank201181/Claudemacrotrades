@@ -61,6 +61,12 @@ def test_missing_sessions_are_not_a_one_day_move():
     assert moves.measure(two)[5] is None and moves.measure(two, loose=True)[5] is not None
 
 
+def test_lunar_new_year_2027_is_not_a_gap():
+    count = lambda calendar: moves.sessions_between(calendar, date(2027, 2, 1), date(2027, 2, 10))  # noqa: E731
+    assert [count(x) for x in ("", "CNY", "TWD", "CNY+INR")] == [7, 3, 0, 3]
+    assert moves.sessions_between("CNY", date(2026, 12, 18), date(2026, 12, 22)) == 2
+
+
 def test_no_sigma_when_the_market_does_not_move():
     s = series([7.8] * 100 + [7.9])
     assert moves.measure(s)[1][1] is None and moves.measure(s)[1][0] > 0
@@ -185,7 +191,10 @@ def today(y, m, d):
 
 def test_singapore_and_adb_curves(monkeypatch):
     head = "SGS Prices and Yields\n\n,,,2-Year,5-Year,10-Year,30-Year\n"
-    page = '<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="a+/=" />'
+    page = ('<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="a+/=" />'
+            '<select name="x$StartYearDropDownList"><option selected="selected" value="2025">2025</option></select>'
+            '<select name="x$EndYearDropDownList"><option value="2025">2025</option>\n<option selected="selected" '
+            'value="2026">2026</option></select><select name="x$EndMonthDropDownList"><option selected="selected" value="11">')
     sent = {}
 
     def fetch(url, form=None, **k):
@@ -198,7 +207,8 @@ def test_singapore_and_adb_curves(monkeypatch):
     monkeypatch.setattr(feeds, "date", today(2027, 1, 5))
     monkeypatch.setattr(feeds, "fetch", fetch)
     got = {x[2]: x for x in feeds.singapore(date(2026, 12, 1))}
-    assert sent["__VIEWSTATE"] == "a+/=" and sent["ctl00$ContentPlaceHolder1$StartMonthDropDownList"] == 12
+    assert sent["__VIEWSTATE"] == "a+/=" and {k.split("$")[-1][:-12]: str(v) for k, v in sent.items() if "Month" in k or
+        "YearDrop" in k} == dict(StartYear="2026", StartMonth="12", EndYear="2026", EndMonth="11")
     assert got["Singapore 10Y yield"][4] == [date(2026, 12, 31), date(2027, 1, 4)]
     assert got["Singapore 10Y yield"][5] == pytest.approx([215, 220])
     assert got["Singapore 2s10s curve"][5] == pytest.approx([12, 15]) and len(got) == 5
@@ -303,6 +313,17 @@ def test_eurex_asks_only_for_days_it_has_not_seen(monkeypatch):
     assert feeds.refresh(json.loads(json.dumps(kept)), blocked, pause=0) == kept
     read, asked = eurex(levels, dict(a=900, b=5))
     assert list(feeds.refresh(dict(front={}, moves={}), read, pause=0, calls=2)["moves"]["FBTP"]["a"]) == ["2026-12-21"]
+    # A day without settlements is passed over; a site that stops answering is left for the next run.
+    for error, days, calls in ((ValueError, ["2026-12-17"], 5), (OSError, [], 2)):
+        read, asked = eurex(levels, dict(a=900, b=5))
+
+        def failing(product, day="", read=read, error=error):
+            got = read(product, day)
+            if day == "2026-12-18":
+                raise error
+            return got
+        kept = feeds.refresh(dict(front={}, moves={}), failing, pause=0)
+        assert list(kept["moves"]["FBTP"].get("a", {})) == days and len(asked) == calls
 
 
 def test_a_missing_settlement_ends_the_futures_history_there():

@@ -137,8 +137,13 @@ def universe():
 
 
 # ---- arithmetic -----------------------------------------------------------------------------------------------
+# These currencies' settlement tables hold no lunar holidays after 2026. Their exchanges' tables do.
+EXCHANGE = dict(CNY="XSHG", HKD="XHKG", IDR="XIDX", INR="XNSE", TWD="XTAI")
+
+
 def sessions_between(calendar, a: date, b: date):
     """Sessions after a, up to and including b; weekdays when the calendar is unknown."""
+    calendar = "+".join(x for c in calendar.split("+") for x in (c, EXCHANGE.get(c)) if x)
     n, d = 0, a
     while d < b:
         d += timedelta(days=1)

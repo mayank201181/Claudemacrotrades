@@ -3100,6 +3100,11 @@ a compliance view). Details in `docs/history.md`.
     LIMITS: a futures yield also drifts toward spot, 2 to 3bp a month for Italy; UK, Australian and euro AAA yields arrive one to
     three sessions late from their official sources and say so; no free daily source for New Zealand yields, MOVE, LNG or palm
     oil; Indonesian, Thai and Philippine outright yields and the SET appear once enough closes are stored (from January).
+    BEFORE 2 FEB 2027, for every tab: the shared holiday tables know no Lunar New Year or other lunar holidays in 2027 for China,
+    Taiwan, Hong Kong, India and Indonesia (QuantLib 1.44 and 1.44.1 both), so stale flags would fire through the closures.
+    `holidays` 0.111 holds the official dates (China shut 5 to 12 Feb); the two pinned files still take 0.110. Moves already adds
+    the exchanges' tables itself (`EXCHANGE` in `seasonality/moves.py`); the lasting fix is the same step in
+    `scripts/freshness.py`, the 0.111 pin and a fresh `site/lag.js`.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 

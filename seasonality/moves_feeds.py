@@ -112,11 +112,14 @@ def vstoxx(start):
 def singapore(start):
     """MAS benchmark yields, the average of the primary dealers' closing bids."""
     url = "https://eservices.mas.gov.sg/statistics/fdanet/BenchmarkPricesAndYields.aspx"
-    page, today, name = fetch(url).decode("utf-8", "replace"), date.today(), "ctl00$ContentPlaceHolder1$"
+    page, name = fetch(url).decode("utf-8", "replace"), "ctl00$ContentPlaceHolder1$"
     form = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', page))
+    # The end is the latest month the page itself offers: it refuses any other, such as a new year without data yet.
+    year, month = (re.search(k + r'DropDownList".*?selected="selected" value="(\d+)"', page, re.S)[1]
+                   for k in ("EndYear", "EndMonth"))
     form |= {name + k: v for k, v in dict(
-        StartYearDropDownList=start.year, StartMonthDropDownList=start.month, EndYearDropDownList=today.year,
-        EndMonthDropDownList=today.month, FrequencyDropDownList="D", DownloadButton="Download",
+        StartYearDropDownList=start.year, StartMonthDropDownList=start.month, EndYearDropDownList=year,
+        EndMonthDropDownList=month, FrequencyDropDownList="D", DownloadButton="Download",
         **{f"{n}YearBondYieldCheckBox": "on" for n in ("Two", "Five", "Ten", "Thirty")}).items()}
     closes, year, month = {}, "", ""
     for r in csv.reader(io.StringIO(fetch(url, form=form).decode("utf-8-sig"))):
@@ -275,8 +278,10 @@ def refresh(kept, read=settlements, pause=PAUSE, calls=CALLS):
         try:
             for d in need:
                 levels[d] = ask(product, d)[1]
+        except (OSError, HTTPException):
+            break                   # down, or refusing: the next run asks again
         except FAILED:
-            continue
+            continue                # nothing settled that day
         for delivery in levels[day].keys() & levels[before]:
             store[product].setdefault(delivery, {})[day] = round(
                 levels[day][delivery][0] - levels[before][delivery][0], 2)
