@@ -87,6 +87,8 @@ READ_LIST = [
     ("Gemini maker feeds FLOWS, DATA, CROWD, CBWATCH, WEEK", "Gemini tasks", "by ~05:30",
      f"Docs gfeed_flows_current, gfeed_data_current, gfeed_crowd_current, gfeed_cbwatch_current, gfeed_week_current in {GFEED}; checker gfeed_check_latest", None),
     ("Gemini AI insights and theme log", "Gemini task", "by ~05:45", f"Doc ai_insights_latest in {GFEED}", None),
+    ("Equity event analogs (own counts of past setups, eight indices, split by Fed hiking) + SPX path matches",
+     "GitHub job event_analogs.yml", "06:10", "branch event-analogs-data; inline in section 3o", None),
     ("Gemini trade aids: ANALOGS, SCENARIOS, REDTEAM, INTRADAY", "Gemini tasks", "04:00-05:00 (INTRADAY 15:00, 17:00, 23:00)",
      f"Docs gaid_analogs_current, gaid_scenarios_current, gaid_redteam_current, gaid_intraday_current in {GAID}", None),
     ("Gemini research desk (TRIAL to 24 Dec): top-down and bottom-up topic of the day", "Gemini tasks 'GRES ...'",
@@ -530,6 +532,43 @@ def c09_odds(root, now, limit=40000):
     return [f"### {C09_TITLE} [daily job, through {asof} close: {fresh(asof, now.date())}]", txt.rstrip()]
 
 
+def event_analogs(today, now):
+    """Section 3o: our own daily counts of past equity setups, plus the Analogs tab's current SPX path matches."""
+    title = "3o EQUITY EVENT ANALOGS: OUR OWN COUNTS (use these beside, or instead of, commentators' counts)"
+    try:
+        txt = get_text("event-analogs-data/event_analogs.txt", timeout=30)
+        m = re.search(r"built \w{3} (\d\d \w{3} \d{4} \d\d:\d\d) SGT", txt[:300])
+        built = dt.datetime.strptime(m.group(1), "%d %b %Y %H:%M")
+        age = (now.replace(tzinfo=None) - built).total_seconds() / 3600
+        # Friday night's edition serves the weekend and Monday morning.
+        limit = 80 if today.weekday() in (5, 6, 0) else 30
+        body, *blocks = txt.rstrip().split("\n\n")
+        keep, old = [], []
+        for block in blocks:  # A build that failed this morning leaves yesterday's file: judge each market's closes.
+            due = re.search(r"next close due (\d{4}-\d\d-\d\dT\d\d:\d\d)Z", block.split("\n")[0])
+            late = due is None or now.replace(tzinfo=None) >= (
+                dt.datetime.strptime(due.group(1), "%Y-%m-%dT%H:%M") + dt.timedelta(hours=8))
+            (old if late else keep).append(block)
+        if old:
+            body += "\nSTALE, WITHHELD (a newer close is due): " + "; ".join(b.split(" · last")[0] for b in old)
+        out = [f"### {title}", "\n\n".join([body] + keep)] if 0 <= age + .1 <= limit else [
+            f"### {title}: built {m.group(1)} SGT, OLDER THAN {limit} H, not inlined"]
+    except Exception as e:  # noqa: BLE001
+        out = [f"### {title}: not available ({type(e).__name__})"]
+    try:
+        s = get("analogs-data/index.json")["summary"]
+        day = s["as_of"]
+        if not s["n"]:
+            raise ValueError("no matches")
+        split = "; ".join(f"{c['label']} {c['n']} (median {f2(c['final'])}%)" for c in s["cases"] if c["n"])
+        out.append(f"SPX PATH MATCHES (Analogs tab, {day} close: {fresh(day, today)}): {s['n']} past dates, "
+                   f"{s['sessions']} sessions ahead to {s['through']}, median {f2(s['median'])}%, median low "
+                   f"{f2(s['low'])}%. {split}. {s['note']}")
+    except Exception as e:  # noqa: BLE001
+        out.append(f"SPX PATH MATCHES: not available ({type(e).__name__})")
+    return out
+
+
 def run_section(fn, *a):
     try:
         return fn(*a), "ok"
@@ -630,6 +669,8 @@ def build(root, now):
         out += inline(root, pattern, title, now, age) + [""]
         if title.startswith("3k "):
             out += c09_odds(root, now) + [""]
+    lines, _ = run_section(event_analogs, today, now)
+    out += lines + [""]
     failed = [k for k, v in status.items() if v != "ok"]
     out.insert(1, "Section 2 status: " + ("all ok" if not failed else "FAILED " + ", ".join(failed)))
     out.append(f"END INPUT BUNDLE {now:%Y%m%d}")
