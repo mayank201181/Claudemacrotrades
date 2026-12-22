@@ -2144,6 +2144,11 @@ a compliance view). Details in `docs/history.md`.
     D07c deeper pass on the B leads (his "push further", prompt PR #826, output draft PR #828): selection-aware null
     fails all three. EURGBP-GDP stays B (pass on +0.8% alone), gold-Jan down to C (plain December beats the filter),
     KOSPI rebound stays B (triggered 17 Dec, capped premium only, 37% worst drawdown).
+    D08 daily 22 Dec (prompt PR #837, output draft PR #848, 18 topics, scope checked: 264 files, research/d08 only).
+    Logged to project files (latest.json = D08) and the Research tab (22 runs, 92 scans). D08b confirm run on its six
+    frozen rules (Brent second contract, EM carry over the turn, USDJPY quiet uptrend, 10y round levels, Bund swap
+    spread, ES holiday vol): prompt `astra_tasks/D08b_confirm_2026-12-22.md`, results pending. This thread runs on
+    Opus 5.6 since 22 Dec.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
