@@ -1,0 +1,116 @@
+// Gemini's Themes grouped by the age of the news (23 Dec 2026). Made-up text only; no digest text here.
+// Run: cd tests && npm ci && node gemini_themes_view.test.cjs
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+const site = path.join(__dirname, '..', 'site');
+const read = (f) => fs.readFileSync(path.join(site, f), 'utf8');
+// Arrays made inside jsdom belong to its own realm, so compare them as JSON.
+const same = (a, b, m) => assert.equal(JSON.stringify(a), JSON.stringify(b), m);
+const page = read('index.html').replace(/<script[^>]*><\/script>/g, '');
+
+const NEW_THEMES = `<p><b>THEMES OF THE DAY</b></p>
+<h3 style="color:#1e3a8a">NEW (last 24 hours)</h3>
+<h4 style="color:#0f172a">THEME 1: Alpha bank raised its rate by 25bp</h4>
+<p style="color:#1a1a1a">First sentence. As said in <b>Theme 2</b>, more follows.</p>
+<p style="color:#64748b">Why here: new today · Next: 24 Dec, 09:00 SGT · Also in Attention: ALPHA, two-year high · Sources: <a href="https://news.test/a">News A</a></p>
+<h4>THEME 2: Beta exports beat the forecast</h4><p>Body two.<br><span style="color:#64748b">Why here: new today</span></p>
+<h3>SECOND DAY (1)</h3>
+<p><b>THEME 3: Gamma talks go on.</b> Body three in the same paragraph.</p>
+<h3>THIRD TO FIFTH DAY</h3>
+<p>THEME 4: ${'Delta sentence without a bold headline. '.repeat(14)}</p>
+<h3>RUNNING LONGER</h3>
+<p><b>THEME 5:</b> <b>Epsilon strike</b> Body five. <b>New:</b> nothing.</p>
+<p><b>Moved without a clear reason:</b> Zeta +2%</p>
+<h4>ASIA RADAR</h4><p>KR | Eta item</p>`;
+const OLD_THEMES = '<h3>Theme 1: Old one</h3><p><b>1. Mechanism:</b> m</p><h3>Theme 2: Old two</h3><p>n</p>';
+const feed = (source, d, themes, extra = {}) => ({ family: 'takeaways', source, d, subject: `Edition ${source} ${d}`, sent_at: `${d}T00:00:00Z`, parsed_at: `${d}T00:05:00Z`,
+  intro: '<p style="color:#0f172a">MACRO TAKEAWAYS header line</p><p><b>TOP LINE:</b> Alpha moved.</p>',
+  sections: [{ title: '1. TRADE BOOK', html: '<p>Book text</p>' }, { title: '2. THE LAST 24H IN 60 SECONDS', html: extra.sixty || '<p>All of today&#39;s themes are in section 3: 2 new.</p>' },
+    { title: '3. THEMES', html: themes }, { title: '8. CROSS-THEME SYNTHESIS & HONEST CAVEATS', html: '<p>Links</p>' }] });
+
+function load(url, rows, storage = {}) {
+  const dom = new JSDOM(page, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
+  const w = dom.window;
+  for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
+  w.matchMedia = () => ({ matches: false, addEventListener() {} });
+  w.scrollTo = () => {};
+  w.fetch = async () => ({ ok: false, status: 404, json: async () => null, text: async () => '' });
+  w.DASH_CONFIG = { supabaseUrl: 'https://example.test', supabaseKey: 'test' };
+  w.supabase = { createClient: () => ({
+    rpc: async (k, a) => {
+      if (k === 'dash_index') return { data: { digests: [], book: {} }, error: null };
+      if (k === 'dash_feed_index') return { data: rows.map((x) => ({ d: x.d, source: x.source, family: x.family, sent_at: x.sent_at, parsed_at: x.parsed_at })), error: null };
+      if (k === 'dash_feed') return { data: rows.filter((x) => x.d === a.p_d), error: null };
+      return { data: [], error: null };
+    },
+    auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session: { user: { email: 'owner@example.test' } } } }) },
+  }) };
+  for (const f of ['themes-view.js', 'gemini-themes.js', 'app.js']) w.eval(read(f));
+  return { w, d: w.document };
+}
+async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 5)); } throw new Error(`timed out: ${label}`); }
+
+(async () => {
+  const { w, d } = load('https://desk.test/', []);
+  const G = w.MacroDeskGeminiThemes;
+  // --- the parser on its own ---
+  const p = G.parse(NEW_THEMES);
+  same([...p.groups].map((g) => [g.id, g.items.length]), [['new', 2], ['second', 1], ['third', 1], ['running', 1]]);
+  const items = p.groups.flatMap((g) => [...g.items]);
+  same(items.map((x) => x.n), ['1', '2', '3', '4', '5']);
+  same(items.map((x) => x.title), ['Alpha bank raised its rate by 25bp', 'Beta exports beat the forecast', 'Gamma talks go on.', '', 'Epsilon strike']);
+  assert.match(items[0].body.textContent, /As said in Theme 2, more follows/, 'a mention of another theme is not a heading');
+  assert.equal(items[2].body.textContent.trim(), 'Body three in the same paragraph.');
+  assert.match(items[3].body.textContent, /^Delta sentence/, 'the badge goes, the text stays');
+  assert.match(items[4].body.textContent, /Body five\. New: nothing\./, 'a bold "New:" inside a sentence is not a group');
+  assert.doesNotMatch(items[4].body.textContent, /Zeta|Eta/);
+  same([...p.tail].map((x) => x.textContent.replace(/\s+/g, ' ').trim()), ['Moved without a clear reason: Zeta +2%', 'ASIA RADARKR | Eta item']);
+  assert.equal(p.lead.textContent.trim(), '', 'the section label is not repeated');
+  // Every word of the section is still on the page once, bar the labels that became headings.
+  const out = d.createElement('div'); out.innerHTML = G.html(feed('neon', '2026-12-23', NEW_THEMES), { canGo: true });
+  for (const word of ['Alpha bank', 'First sentence', 'Body two', 'Body three', 'Delta sentence', 'Body five', 'Zeta', 'Eta item', 'News A', 'Links', 'Book text', 'Alpha moved']) assert.ok(out.textContent.includes(word), word);
+  assert.equal(out.textContent.split('Epsilon strike').length, 2, 'a headline prints once');
+  assert.equal(out.querySelectorAll('.gt-body [style]').length, 0, "the email's own colours are dropped");
+  assert.equal(out.querySelector('.gt-body a').getAttribute('href'), 'https://news.test/a');
+  assert.equal(out.querySelectorAll('.gt-meta').length, 2);
+  assert.doesNotMatch(out.textContent, /60 SECONDS|MACRO TAKEAWAYS header/, 'the one-line summary section and the mail header are left out');
+  assert.equal([...out.querySelectorAll('.section-grid summary')].map((x) => x.textContent).join(' | '), '8. CROSS-THEME SYNTHESIS & HONEST CAVEATS | 1. TRADE BOOK');
+  // Layouts it must leave to the old view.
+  assert.equal(G.html(feed('neon', '2026-12-22', OLD_THEMES)), null);
+  assert.equal(G.html(feed('neon', '2026-12-22', '<h3>NEW (last 24 hours)</h3><p>No theme headings</p>')), null);
+  assert.equal(G.html({ source: 'neon', sections: [] }), null);
+  // Wording older editions really use: a "New:" label after another label, and a table cell that says "new".
+  assert.equal(G.html(feed('neon', '2026-12-22', `${OLD_THEMES}<p><b>New vs echo.</b> <i>New:</i> x</p><table><tr><td><span>new</span></td></tr></table>`)), null);
+  // A long 60-second section is kept, closed.
+  const long = d.createElement('div'); long.innerHTML = G.html(feed('neon', '2026-12-23', NEW_THEMES, { sixty: `<p>${'Long item. '.repeat(60)}</p>` }));
+  assert.ok([...long.querySelectorAll('.section-grid summary')].some((x) => /60 SECONDS/.test(x.textContent)));
+  assert.equal(long.querySelector('[data-gt-go]'), null, 'no Attention button where that tab is not on the page');
+  // Wrapped headings, other tags, a repeated group list on top and a missing first heading.
+  const q = G.parse(`<div><p>NEW: 1</p><p>SECOND DAY: 1</p></div><div><p><b><span>NEW (LAST 24 HOURS):</span></b></p><div><p><strong>THEME 1 — Kappa</strong></p><p>k</p></div><p><b>SECOND DAY</b><br><b>THEME 2. Lambda</b><br>l</p></div>`);
+  same([...q.groups].map((g) => [g.id, [...g.items].map((x) => `${x.n} ${x.title} ${x.body.textContent.trim()}`)]), [['new', ['1 Kappa k']], ['second', ['2 Lambda l']]]);
+  const m = G.parse('<h4>THEME 1: Mu</h4><p>m</p><h3>SECOND DAY</h3><h4>THEME 2: Nu</h4><p>n</p>');
+  same([...m.groups].map((g) => [g.label, g.items.length]), [['Themes', 1], ['Second day', 1]]);
+  // --- in the app: the new edition by age, the older one as before ---
+  const o = load('https://desk.test/', [feed('neon', '2026-12-23', NEW_THEMES), feed('neon', '2026-12-22', OLD_THEMES)], { 'md:model': 'gemini', model: 'gemini', tab: 'themes', 'md:tab': 'themes' });
+  await until(() => !o.d.querySelector('#app').hidden, 'owner app');
+  o.d.querySelector('#modelSeg [data-model="gemini"]').click();
+  await until(() => o.d.querySelector('#feedBody .tt-group'), 'new layout drawn');
+  const jumps = [...o.d.querySelectorAll('#feedBody [data-gt-jump]')];
+  same(jumps.map((b) => b.textContent), ['New 2', 'Second day 1', 'Third to fifth day 1', 'Running longer 1']);
+  let to = null; o.w.scrollTo = (x) => { to = x.top; };
+  const third = o.d.getElementById('gt-neon-0-2'); third.getBoundingClientRect = () => ({ top: 700 });
+  Object.defineProperty(o.d.querySelector('.topbar'), 'offsetHeight', { value: 105 });
+  jumps[2].click(); assert.equal(to, 585, 'a jump stops below the top bar');
+  o.d.querySelector('#feedPrev').click();
+  await until(() => o.d.querySelector('#feedBody article.theme'), 'old layout drawn');
+  assert.equal(o.d.querySelector('#feedBody .tt-group'), null);
+  assert.match(o.d.querySelector('#feedBody').textContent, /The last 24h in 60 seconds[\s\S]*1\. Old one/);
+  o.d.querySelector('#feedNext').click();
+  await until(() => o.d.querySelector('#feedBody [data-gt-go]'), 'back on the new edition');
+  o.d.querySelector('#feedBody [data-gt-go]').click();
+  assert.ok(o.d.querySelector('#mainTabs [data-tab="attention"]').classList.contains('active'), 'the tag opens Attention');
+  console.log('ok gemini themes by age');
+  process.exit(0);
+})().catch((e) => { console.error(e); process.exit(1); });

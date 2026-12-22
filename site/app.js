@@ -813,7 +813,7 @@
       $('#feedBody').innerHTML = `<div class="card empty">${qOnly ? 'No questions section' : 'No displayable sections'} in this edition.</div>`;
       return;
     }
-    if (family === 'takeaways' && state.tab === 'themes') { $('#feedBody').innerHTML = parts.map((r) => geminiThemes(r, parts.length > 1)).join('') || '<div class="card empty">Nothing for this date.</div>'; return; }
+    if (family === 'takeaways' && state.tab === 'themes') { $('#feedBody').innerHTML = parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>'; return; }
     $('#feedBody').innerHTML = (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r) => `
       ${parts.length > 1 ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
       ${r.intro && !qOnly ? `<div class="card rich small" style="margin-bottom:12px">${r.intro}</div>` : ''}
@@ -895,7 +895,13 @@
     });
     return { lead: lead.textContent.trim() ? lead.innerHTML : '', themes: out };
   }
-  function geminiThemes(r, many) {
+  function geminiThemes(r, many, i) {
+    // From 23 Dec 2026 an edition groups its themes by the age of the news; older ones return null here (gemini-themes.js).
+    // If its layout ever breaks that reader, the older view below still shows every section.
+    try {
+      const byAge = window.MacroDeskGeminiThemes?.html(r, { many, uid: i, canGo: !SHARE || ALL });
+      if (byAge) return byAge;
+    } catch (e) { console.error('Gemini themes by age', e); }
     const secs = r.sections || [];
     const pick = (re) => secs.filter((s) => re.test(s.title || ''));
     const sixty = pick(/24\s*H.*60\s*SECONDS|60\s*SECONDS|TOP LINE/i);
