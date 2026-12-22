@@ -2825,7 +2825,10 @@ a compliance view). Details in `docs/history.md`.
     the body footer must carry that phrase or the body check (09:12 backstop) fails. Checker copies: repo, project files
     `fable_gate/`, Drive (newest by title). 21 Dec dashboard row back-filled: the email's 30 items appended under "Same
     morning, email version" (`dash.digests` fable 2026-12-21, sixty 17 -> 58 elements; undo = keep the first 17).
-    CHECK Tue 22 Dec: body and dashboard 60 seconds identical, >= 20 items, footer phrase present, backstop PASS.
+    CHECKED Tue 22 Dec 09:20 SGT: Fable email body and full file identical (40 items), footer phrase present, backstop
+    PASS. One dashboard gap found and fixed: a private term in `dash.config.private_terms` matched the start of a longer
+    news word ("Revolutionary"), so item 37 lost its headline sentence; the term now needs a word end (scrub and drop),
+    item 37 restored. When a dashboard sentence is missing but the full file has it, look at `scrubPersonal` first.
 
 123. **Seasonality Commentary sub-tab (21 Dec 2026 SGT; owner's ask, thread "Add Seasonality commentary history sub-tab").**
     The seasonal lines each Takeaways edition prints in CONDITIONAL SETUPS used to sit in a box above the Seasonality tab
