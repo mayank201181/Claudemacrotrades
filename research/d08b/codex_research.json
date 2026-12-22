@@ -13,6 +13,21 @@
     "grade": "C"
   },
   {
+    "topic": "EM carry over the turn",
+    "headline": "Re-ranking won 5/7 recent turns in spot, median +1.62 USD per 100 each side. The 21 Dec weights won 3/7, median −0.78.",
+    "n": 21,
+    "caveat": "B for spot only. The scan saw the holdout. Zero complete simultaneous forward or NDF trades. Confirm Jakarta’s 24 Dec closure.",
+    "assets": [
+      "USDBRL",
+      "USDMXN",
+      "USDZAR",
+      "USDINR",
+      "USDIDR"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "B"
+  },
+  {
     "topic": "USDJPY in a quiet uptrend over the turn",
     "headline": "USDJPY gained in 7 of 8 turns, but the last three averaged −0.07% before carry and costs.",
     "n": 8,

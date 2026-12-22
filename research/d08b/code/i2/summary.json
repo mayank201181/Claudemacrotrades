@@ -1,0 +1,19 @@
+{
+  "topic": "EM carry over the turn",
+  "headline": "Re-ranking won 5/7 recent turns in spot, median +1.62 USD per 100 each side. The 21 Dec weights won 3/7, median −0.78.",
+  "n": 21,
+  "caveat": "B for spot only. The scan saw the holdout. Zero complete simultaneous forward or NDF trades. Confirm Jakarta’s 24 Dec closure.",
+  "assets": [
+    "USDBRL",
+    "USDMXN",
+    "USDZAR",
+    "USDINR",
+    "USDIDR"
+  ],
+  "as_of": "2026-12-21",
+  "grade": "B",
+  "holdout": "Spot 5/7 · median +1.62 USD per 100/side",
+  "null_rank": "100th · selection p 0.004",
+  "state": "Provisional 22 Dec rank, 23 Dec entry · verify Jakarta",
+  "pm": "Pass on fixed weights. The recent median flips negative without BRL."
+}

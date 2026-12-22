@@ -1,9 +1,10 @@
 | Item | Grade | Holdout result | Null rank | BH survive | Today’s state | PM read |
 | --- | --- | --- | --- | --- | --- | --- |
 | [1. Brent M2](code/t05_audit.md) | **C** | 2/3 · mean +1.58 USD/bbl gross | 92.2% · selection p 0.855 | Pending | Proxy on · Feb–Mar 2.02, Mar 88.59 · ICE unverified | Pass. Worst adverse close 27.93/bbl, no prior match below both averages. |
+| [2. EM carry](code/t18_carry.md) | **B** | Spot 5/7 · median +1.62 USD per 100/side | 100th · selection p 0.004 | Pending | Provisional 22 Dec rank, 23 Dec entry · verify Jakarta | Pass on fixed weights. The recent median flips negative without BRL. |
 | [3. USDJPY](code/t10_states.md) | **D** | −0.07% spot · 2/3 up | 96.2% · selection p 0.532 | Pending | 161.646 · qualifies provisionally, decide 23 Dec | Skip the calendar long. Two winners touched −1%. |
 
-**Interim · 22 December 2026.** 2 of six reviews complete. Grades are provisional until the pooled test includes all six. The original scan saw the latest 30%, so this is not a clean holdout.
+**Interim · 22 December 2026.** 3 of six reviews complete. Grades are provisional until the pooled test includes all six. The original scan saw the latest 30%, so this is not a clean holdout.
 
 **Reading the table.** Holdout figures use the latest events by date. Null rank is the share of 1,000 full-period date shuffles beaten in the intended direction. Selection p repeats the choice of best standardised variant within each item. The original 18-topic search was broader. All current indications use completed closes through 21 December unless dated earlier.
 
@@ -45,10 +46,52 @@
 The nine-event mean beats both simple nulls at 10%. Repeating the choice among 48 populated oil screens and horizons removes that distinction. The 2026 holdout was already visible when the rule was chosen. [All variants and exclusions](code/i1/README.md) include the four empty cells and four separate holdout checks.
 
 - **[Decade means](code/i1/robustness.csv)** ran +4.54 in the 1990s (1), −4.38 in the 2010s (2) and +4.29 in the 2020s (6). No trades in the 2000s. Prior weekly rallies up to 5% averaged +3.25 (7), larger ones −0.64 (2). The two rallies below the 50-session mean but above the 200 averaged +16.42. Above both means averaged −1.22 (6), above 50 only −4.00 (1).
-- **[Middle East supply headlines](code/i1/headlines.csv)** appeared in all five wire-covered windows, which averaged +4.17. Four windows lacked wire coverage. The archive gives no clean no-news comparison. Restricting the search to EIA titles finds one positive flag (+19.06) and seven without a match (−0.30 mean), missing four known positives. These are ex-post tags.
+- **[Middle East supply headlines](code/i1/headlines.csv)** appeared in all five wire-covered windows, which averaged +4.17. Separate [13 Oct 2026 metadata](https://raw.githubusercontent.com/qweeqw231/macro-news/c8fd729e81c9467f81239b790a384a9bf2165774/data/archive/2026-10-13.json) adds the October trade. The six confirmed cases (+4.29 mean) are exactly the six trades in the 2020s. The other three (−1.41) have incomplete coverage. There is no verified quiet group. EIA titles alone find one case (+19.06) and seven without a match (−0.30 mean), missing five known positives.
 - **Costs** use the [2 Nov 2026 public configuration](code/i1/sources.csv) of 1¢ per side for Brent execution plus USD 1.05 per 1,000 barrels per side. At 2.21¢ round trip, the holdout mean falls to +1.55. The gross break-even is +1.58. WTI and NYMEX Brent each model 1.2¢ and USD 2.37 per side, 2.874¢ round trip. Fixed delivery incurs zero rolls. Curve convergence is in the marks. Margin funding and live settlement slippage remain unobserved.
 - **[Prior research](prior_research.csv)** shows large spot–futures gaps sometimes improve forecasts. Those studies leave the timing of a short in the second delivery open. Upgrade only with fresh ICE trades that survive reselection, multiplicity and removal of the best outcome.
 - **Sources wanted.** Direct ICE settlements, historical expiry and holiday files, executable quotes and fees, intraday paths and continuous supply news. The D08 reconstruction infers older rolls and uses NYMEX from 9 Sep 2026, which can miss ICE sessions. NBER papers w13249, w16974, w12076, w10595 and w15002 returned HTTP 403.
+
+## 2. EM carry over the turn · B for the spot comparison
+
+**Pass on the provisional basket.** Annual re-ranking earned a median +1.62 over the last seven turns. Applying 21 December’s weights retrospectively gave −0.78. No historical allocation matched today’s exactly. Amounts below are USD per 100 on each side before tie netting.
+
+**The rank may be due today.** QuantLib’s Jakarta exchange and the holidays package’s Indonesia government list both flag 24 December. The [joint calendar](code/i2/clock.csv) puts the 16:00 London rank on **22 Dec**, entry on **23 Dec** and exit on 15 Jan 2027. Verify local FX hours, including Mumbai on 15 January. A different holiday calendar moves the clock. Re-rank on effective announced rates at cutoff. Skip the whole basket if any joint day or required firm leg is unverified.
+
+| Local leg | Weight | USD pair, 21 Dec | Cut | Policy | Stamp · age | LF net / OI |
+|---|---:|---:|---|---:|---|---:|
+| BRL | +50% | 5.6416 | 16:45 NY | 13.75% | 15 Dec · 6d | +10.7% |
+| MXN | -25% | 19.9490 | 16:59 NY | 6.25% | 17 Dec · 4d | +8.5% |
+| ZAR | +50% | 17.7133 | 16:59 NY | 7.25% | 11 Dec · 10d | −4.1% |
+| INR | -50% | 92.3600 | 14:49 NY | 6.00% | 04 Dec · 17d | — |
+| IDR | -25% | 18,380.25 | 14:15 CET ECB | 6.25% | 16 Dec · 5d | — |
+
+- Policy marks are stale by the days shown versus 21 December. The common US midpoint was 4.125% on 15 December, stale by 6 days. CFTC leveraged funds on 16 December, published 18 December, were long BRL and MXN and short ZAR. A BRL unwind into MXN strength hurts both sides. The futures data cover three legs and cannot establish NDF consensus.
+- **Break-even.** At unchanged spot, flat ACT/365 policy rates imply +0.275 USD over 23 days, or 13.75 bp of gross for the full round trip. The fixed basket’s recent mean needs 0.48 USD of forward benefit just to offset spot. On historical re-ranked weights the holdout mean cost budget is 1.38 with zero points or 1.63 under static policy accrual. Offshore basis, residual-tenor marks and bid/offer are unknown. **Zero** complete one-month forward trades, including BRL, INR and IDR NDFs, qualify for net P&L.
+
+| Window or basket | Wins/n · hit | Median | Mean | t | Shuffle p | Match p | Selection p |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fit 2005–18 | 13/14 · 93% | +1.59 | +1.98 | 4.75 | — | — | — |
+| Holdout 2019–25 | 5/7 · 71% | +1.62 | +1.38 | 2.33 | 0.058 | 0.219 | 0.311 |
+| All turns | 18/21 · 86% | +1.62 | +1.78 | 5.26 | 0.001 | 0.001 | 0.004 |
+| Other months | 118/225 · 52% | +0.06 | +0.03 | 0.18 | — | — | — |
+| By 8 Jan · holdout | 5/7 · 71% | +0.42 | +0.94 | 1.36 | 0.088 | 0.149 | 0.401 |
+| Ex-BRL · holdout | 3/7 · 43% | −0.13 | +0.45 | 0.87 | 0.330 | 0.711 | 0.848 |
+| Today fixed · holdout | 3/7 · 43% | −0.78 | −0.48 | -0.53 | 0.703 | 0.543 | 0.995 |
+| Nine EM · holdout | 5/7 · 71% | +0.89 | +0.76 | 1.55 | 0.162 | 0.378 | 0.617 |
+| Ex-BRL · all | 13/21 · 62% | +0.95 | +0.98 | 2.60 | 0.019 | 0.145 | 0.116 |
+| Today fixed · all | 10/21 · 48% | −0.37 | +0.09 | 0.19 | 0.400 | 0.284 | 0.889 |
+| Nine EM · all | 14/21 · 67% | +0.89 | +0.92 | 1.79 | 0.018 | 0.135 | 0.123 |
+
+![Annual EM spot performance of the re-ranked basket and current weights](charts/i2.png)
+
+- **Concentration.** Adding KRW, PLN, HUF and CZK weakens the result. Excluding BRL on the original calendar flips the recent median, though the [D08 marks](code/i2/scan_comparison.csv) give +0.27 ex-BRL. The new calendar changes 6 entries and 1 exit versus D08. All allocations agree. The original five’s recent median was +1.61 on D08 marks.
+- **Risk.** Worst joint-session loss −3.15 on 09 Jan 2009. Worst cumulative mark −2.18 on 04 Jan 2023. Both omit intraday risk. Removing the best turn leaves +1.63 mean. Median for the 2000s, 2010s and 2020s was +0.45, +1.67, +1.75. After a positive versus nonpositive five-session move it was +0.75 versus +1.63. Above both 50/200 means, mixed and below both gave +0.75, +1.72 and +1.62.
+- **What survives.** The original scan saw the holdout. The full mean beats the other-month mean by 1.75 USD. Matching on entry weekday, month and prior basket trend leaves 15–27 controls per turn. 79% of shifted matched windows share days with a turn. The tail fails the matched and selection tests. Reselecting among 13 variants cannot undo the wider D08 search. A needs independent replication after actual forwards and fees, including a less BRL-dependent result.
+- **Evidence and gaps.** [Prior studies](prior_research.csv) document carry crash risk, segmented NDF prices and prefunding. None establishes this calendar premium. BIS daily USD spot and effective rates approximate the London cut. IDR policy begins 5 July 2005, leaving no earlier five-leg December. Of 231 other windows, three lack a verifiable cutoff rank and three signal before the previous position clears. November 2026 uses an Indian observation 31 days old.
+
+[Events and skipped controls](code/i2/events.csv) · [Nine EM](code/i2/transfer.csv) · [Cuts](code/i2/stats.csv) · [Nulls](code/i2/variants.csv) · [Dated sources](code/i2/sources.csv) · [Methods](code/i2/README.md)
+
+**Sources wanted** — simultaneous London bids and offers at entry and for the same delivery at exit, daily marks, fees, archived announcement times and local FX business-day notices. NBER 14082 and 14473 PDFs returned HTTP 403. The public abstracts were available.
 
 ## 3. USDJPY in a quiet uptrend over the turn
 

@@ -1,10 +1,10 @@
-signal,entry,exit,pnl,wire,eia,wire_date,provider,article_id,evidence,eia_date,eia_link
-1990-10-09,1990-10-10,1990-11-06,4.54,unknown,unknown,,,,,,
-2011-06-15,2011-06-16,2011-07-13,-4.76,unknown,none detected,,,,,,
-2011-10-14,2011-10-17,2011-11-11,-4,unknown,none detected,,,,,,
-2022-03-28,2022-03-29,2022-04-26,2.72,yes,none detected,2022-04-01,reuters,c90c74a6b5752ea29c480617b228ddcd0baffc24d1135931d943bf862ab5aa90,Iraqi export volumes,,
-2022-06-30,2022-07-01,2022-07-28,4.49,yes,none detected,2022-07-13,reuters,7656a597ed817d28a83f9f171917f873f73b23a98b95c4bae2bf4e0723794b4d,Delay to Iraqi export expansion,,
-2022-08-29,2022-08-30,2022-09-26,13.78,yes,none detected,2022-09-16,reuters,252e7018344b9b9e473ebec60101bb762e7d1803ecd7627f07ace2c186c04377,Basra export halt after spill,,
-2026-04-16,2026-04-17,2026-05-14,-19.21,yes,none detected,2026-04-24,bloomberg,7c5996c5c9cb90403cdf0f3004c506d79b1d69b20c9a4c012f1b948a117d94cf,Saudi bypass export constraints,,
-2026-06-04,2026-06-05,2026-07-02,19.06,yes,yes,2026-06-11,bloomberg,d9a873ba3cd14cf49b9269875fbe487499521069d4d48e2e84c3d1be5d21824d,Hormuz oil flow rebound,2026-06-23,https://www.eia.gov/todayinenergy/detail.php?id=67804
-2026-10-09,2026-10-12,2026-11-06,4.88,unknown,none detected,,,,,,
+signal,entry,exit,pnl,wire,eia,expanded,wire_date,provider,article_id,evidence,eia_date,eia_link,additional_source,additional_id,additional_utc,additional_subject,corroborating_source,corroborating_id,corroborating_utc,corroborating_subject
+1990-10-09,1990-10-10,1990-11-06,4.54,unknown,unknown,unknown,,,,,,,,,,,,,,
+2011-06-15,2011-06-16,2011-07-13,-4.76,unknown,none detected,unknown,,,,,,,,,,,,,,
+2011-10-14,2011-10-17,2011-11-11,-4,unknown,none detected,unknown,,,,,,,,,,,,,,
+2022-03-28,2022-03-29,2022-04-26,2.72,yes,none detected,yes,2022-04-01,reuters,c90c74a6b5752ea29c480617b228ddcd0baffc24d1135931d943bf862ab5aa90,Iraqi export volumes,,,,,,,,,,
+2022-06-30,2022-07-01,2022-07-28,4.49,yes,none detected,yes,2022-07-13,reuters,7656a597ed817d28a83f9f171917f873f73b23a98b95c4bae2bf4e0723794b4d,Delay to Iraqi export expansion,,,,,,,,,,
+2022-08-29,2022-08-30,2022-09-26,13.78,yes,none detected,yes,2022-09-16,reuters,252e7018344b9b9e473ebec60101bb762e7d1803ecd7627f07ace2c186c04377,Basra export halt after spill,,,,,,,,,,
+2026-04-16,2026-04-17,2026-05-14,-19.21,yes,none detected,yes,2026-04-24,bloomberg,7c5996c5c9cb90403cdf0f3004c506d79b1d69b20c9a4c012f1b948a117d94cf,Saudi bypass export constraints,,,,,,,,,,
+2026-06-04,2026-06-05,2026-07-02,19.06,yes,yes,yes,2026-06-11,bloomberg,d9a873ba3cd14cf49b9269875fbe487499521069d4d48e2e84c3d1be5d21824d,Hormuz oil flow rebound,2026-06-23,https://www.eia.gov/todayinenergy/detail.php?id=67804,,,,,,,,
+2026-10-09,2026-10-12,2026-11-06,4.88,unknown,none detected,yes,,,,,,,Wallstreetcn,1l32nkk,2026-10-13T17:19:37Z,Iranian crude exports,Sina Finance,17rqrfb,2026-10-13T16:22:23Z,Gulf export risk
