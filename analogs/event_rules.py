@@ -62,20 +62,31 @@ def closes(symbol, shut, zone, now=None):
     return s
 
 
+def sessions(code, start, end):
+    """Exchange sessions, or plain weekdays where the holidays are not published yet (Mumbai's 2027 list).
+
+    A weekday that turns out to be a holiday only withholds that market for a day; it never passes an old close.
+    """
+    try:
+        return xc.get_calendar(code, start=start, end=end).sessions
+    except ValueError:
+        return pd.bdate_range(start, end)
+
+
 def expected_session(code, shut, zone, now=None):
     """Last session of the exchange whose close, plus the same buffer closes() uses, has passed."""
     local = pd.Timestamp(now or datetime.now(timezone.utc)).tz_convert(zone)
     day = local.tz_localize(None).normalize()
     if local.strftime("%H:%M") < shut:
         day -= pd.Timedelta(days=1)
-    cal = xc.get_calendar(code, start=day - pd.Timedelta(days=30), end=day + pd.Timedelta(days=5))
-    return cal.date_to_session(day, direction="previous")
+    days = sessions(code, day - pd.Timedelta(days=30), day)
+    return days[days <= day][-1]
 
 
 def next_due(code, shut, zone, last):
     """UTC time at which the session after `last` is complete, so readers can tell when these closes expire."""
-    cal = xc.get_calendar(code, start=last - pd.Timedelta(days=10), end=last + pd.Timedelta(days=30))
-    day = cal.next_session(last)
+    days = sessions(code, last, last + pd.Timedelta(days=15))
+    day = days[days > last][0]
     return pd.Timestamp(f"{day:%Y-%m-%d} {shut}", tz=zone).tz_convert("UTC").strftime("%Y-%m-%dT%H:%MZ")
 
 

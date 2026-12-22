@@ -105,3 +105,11 @@ def test_stale_history_is_withheld(monkeypatch):
 
 def test_next_due_skips_the_holiday():
     assert er.next_due("XNYS", "16:30", "America/New_York", pd.Timestamp("2026-12-24")) == "2026-12-28T21:30Z"
+
+
+def test_unpublished_holidays_fall_back_to_weekdays():
+    mumbai = ("XBOM", "16:15", "Asia/Kolkata")
+    assert er.next_due(*mumbai, pd.Timestamp("2026-12-22")) == "2026-12-23T10:45Z"
+    assert er.next_due("XBOM", "16:15", "Asia/Kolkata", pd.Timestamp("2049-12-31")) == "2050-01-03T10:45Z"
+    late = dt.datetime(2050, 1, 3, 12, tzinfo=dt.timezone.utc)
+    assert str(er.expected_session(*mumbai, late).date()) == "2050-01-03"
