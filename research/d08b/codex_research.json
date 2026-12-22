@@ -37,5 +37,17 @@
     ],
     "as_of": "2026-12-21",
     "grade": "D"
+  },
+  {
+    "topic": "US 10y · mixed-trend round-level crossings",
+    "headline": "All three recent longs gained on CMT, averaging +24 bp. The 21 Dec recross falls inside the 1 Dec window.",
+    "n": 9,
+    "caveat": "Nine completed CMT proxies. Earlier mean −4.6 bp, selection p 0.756. No same-CUSIP net test.",
+    "assets": [
+      "US10Y",
+      "US5Y"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "C"
   }
 ]

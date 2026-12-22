@@ -117,3 +117,129 @@ item,variant,role,n,p_shuffled,p_matched,p_selected,bh_rank,q_bh,survive_10pct,d
 3,USDJPY | same-state other months,diagnostic,68,,,,,,,i3/variants.csv
 3,"USDJPY | path lows by J5, before and through J10 at −1, −2 and −3%",diagnostic,8,,,,,,,i3/variants.csv
 3,"USDJPY | drop best, decades, week direction, MA order, fit split",diagnostic,8,,,,,,,i3/variants.csv
+4,10y round / pooled / +12,test,9,0.204795204795,,0.889110889111,,,,i4/variants.csv
+4,10y round / pooled / +20,primary,9,0.128871128871,,0.756243756244,,,,i4/variants.csv
+4,10y round / 4.00% / +12,test,2,0.731268731269,0.502497502498,1,,,,i4/variants.csv
+4,10y round / 4.00% / +20,test,2,0.541458541459,0.420579420579,0.998001998002,,,,i4/variants.csv
+4,10y round / 4.50% / +12,test,4,0.0529470529471,0.000999000999001,0.393606393606,,,,i4/variants.csv
+4,10y round / 4.50% / +20,test,4,0.0779220779221,0.000999000999001,0.556443556444,,,,i4/variants.csv
+4,10y round / 5.00% / +12,test,3,0.515484515485,0.505494505495,0.997002997003,,,,i4/variants.csv
+4,10y round / 5.00% / +20,test,3,0.456543456543,0.323676323676,0.989010989011,,,,i4/variants.csv
+4,10y round / 5.50% / +12,unavailable,0,,,,,,,i4/variants.csv
+4,10y round / 5.50% / +20,unavailable,0,,,,,,,i4/variants.csv
+4,10y placebo / pooled / +12,test,6,0.569430569431,,0.998001998002,,,,i4/variants.csv
+4,10y placebo / pooled / +20,test,6,0.902097902098,,1,,,,i4/variants.csv
+4,10y placebo / 4.15% / +12,test,4,0.291708291708,,0.956043956044,,,,i4/variants.csv
+4,10y placebo / 4.15% / +20,test,4,0.85014985015,,1,,,,i4/variants.csv
+4,10y placebo / 4.65% / +12,unavailable,0,,,,,,,i4/variants.csv
+4,10y placebo / 4.65% / +20,unavailable,0,,,,,,,i4/variants.csv
+4,10y placebo / 5.15% / +12,test,2,0.836163836164,0.661338661339,1,,,,i4/variants.csv
+4,10y placebo / 5.15% / +20,test,2,0.74025974026,0.661338661339,1,,,,i4/variants.csv
+4,10y placebo / 5.65% / +12,unavailable,0,,,,,,,i4/variants.csv
+4,10y placebo / 5.65% / +20,unavailable,0,,,,,,,i4/variants.csv
+4,5y round / pooled / +12,test,7,0.578421578422,,0.998001998002,,,,i4/variants.csv
+4,5y round / pooled / +20,test,7,0.440559440559,,0.995004995005,,,,i4/variants.csv
+4,10y round / earlier / +12,diagnostic,5,,,,,,,i4/variants.csv
+4,10y round / fit / +12,diagnostic,6,,,,,,,i4/variants.csv
+4,10y round / holdout / +12,diagnostic,3,,,,,,,i4/variants.csv
+4,10y round / all non-crossing rises / +12,diagnostic,142,,,,,,,i4/variants.csv
+4,10y round / spaced non-crossing rises / +12,diagnostic,35,,,,,,,i4/variants.csv
+4,10y round / prior week up / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,10y round / prior week flat or down / +12,diagnostic,7,,,,,,,i4/variants.csv
+4,10y round / prior MA50 slope up / +12,diagnostic,7,,,,,,,i4/variants.csv
+4,10y round / prior MA50 slope flat or down / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,10y round / 2000s / +12,diagnostic,6,,,,,,,i4/variants.csv
+4,10y round / 2020s / +12,diagnostic,3,,,,,,,i4/variants.csv
+4,10y round / earlier level 400 / +12,diagnostic,1,,,,,,,i4/variants.csv
+4,10y round / earlier level 500 / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,10y round / earlier level 550 / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,10y round / non-crossing rises since holdout began / +12,diagnostic,46,,,,,,,i4/variants.csv
+4,10y round / excluding 4.50% / +12,diagnostic,5,,,,,,,i4/variants.csv
+4,10y round / drop best / +12,diagnostic,8,,,,,,,i4/variants.csv
+4,10y round / earlier / +20,diagnostic,5,,,,,,,i4/variants.csv
+4,10y round / fit / +20,diagnostic,6,,,,,,,i4/variants.csv
+4,10y round / holdout / +20,diagnostic,3,,,,,,,i4/variants.csv
+4,10y round / all non-crossing rises / +20,diagnostic,142,,,,,,,i4/variants.csv
+4,10y round / spaced non-crossing rises / +20,diagnostic,35,,,,,,,i4/variants.csv
+4,10y round / prior week up / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,10y round / prior week flat or down / +20,diagnostic,7,,,,,,,i4/variants.csv
+4,10y round / prior MA50 slope up / +20,diagnostic,7,,,,,,,i4/variants.csv
+4,10y round / prior MA50 slope flat or down / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,10y round / 2000s / +20,diagnostic,6,,,,,,,i4/variants.csv
+4,10y round / 2020s / +20,diagnostic,3,,,,,,,i4/variants.csv
+4,10y round / earlier level 400 / +20,diagnostic,1,,,,,,,i4/variants.csv
+4,10y round / earlier level 500 / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,10y round / earlier level 550 / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,10y round / non-crossing rises since holdout began / +20,diagnostic,46,,,,,,,i4/variants.csv
+4,10y round / excluding 4.50% / +20,diagnostic,5,,,,,,,i4/variants.csv
+4,10y round / drop best / +20,diagnostic,8,,,,,,,i4/variants.csv
+4,10y placebo / earlier / +12,diagnostic,3,,,,,,,i4/variants.csv
+4,10y placebo / fit / +12,diagnostic,4,,,,,,,i4/variants.csv
+4,10y placebo / holdout / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / all non-crossing rises / +12,diagnostic,148,,,,,,,i4/variants.csv
+4,10y placebo / spaced non-crossing rises / +12,diagnostic,36,,,,,,,i4/variants.csv
+4,10y placebo / prior week up / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / prior week flat or down / +12,diagnostic,4,,,,,,,i4/variants.csv
+4,10y placebo / prior MA50 slope up / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / prior MA50 slope flat or down / +12,diagnostic,4,,,,,,,i4/variants.csv
+4,10y placebo / 1990s / +12,diagnostic,1,,,,,,,i4/variants.csv
+4,10y placebo / 2000s / +12,diagnostic,3,,,,,,,i4/variants.csv
+4,10y placebo / 2020s / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / earlier level 415 / +12,diagnostic,1,,,,,,,i4/variants.csv
+4,10y placebo / earlier level 565 / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / non-crossing rises since holdout began / +12,diagnostic,42,,,,,,,i4/variants.csv
+4,10y placebo / drop best / +12,diagnostic,5,,,,,,,i4/variants.csv
+4,10y placebo / earlier / +20,diagnostic,3,,,,,,,i4/variants.csv
+4,10y placebo / fit / +20,diagnostic,4,,,,,,,i4/variants.csv
+4,10y placebo / holdout / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / all non-crossing rises / +20,diagnostic,148,,,,,,,i4/variants.csv
+4,10y placebo / spaced non-crossing rises / +20,diagnostic,36,,,,,,,i4/variants.csv
+4,10y placebo / prior week up / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / prior week flat or down / +20,diagnostic,4,,,,,,,i4/variants.csv
+4,10y placebo / prior MA50 slope up / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / prior MA50 slope flat or down / +20,diagnostic,4,,,,,,,i4/variants.csv
+4,10y placebo / 1990s / +20,diagnostic,1,,,,,,,i4/variants.csv
+4,10y placebo / 2000s / +20,diagnostic,3,,,,,,,i4/variants.csv
+4,10y placebo / 2020s / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / earlier level 415 / +20,diagnostic,1,,,,,,,i4/variants.csv
+4,10y placebo / earlier level 565 / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,10y placebo / non-crossing rises since holdout began / +20,diagnostic,42,,,,,,,i4/variants.csv
+4,10y placebo / drop best / +20,diagnostic,5,,,,,,,i4/variants.csv
+4,5y round / earlier / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / fit / +12,diagnostic,4,,,,,,,i4/variants.csv
+4,5y round / holdout / +12,diagnostic,3,,,,,,,i4/variants.csv
+4,5y round / all non-crossing rises / +12,diagnostic,113,,,,,,,i4/variants.csv
+4,5y round / spaced non-crossing rises / +12,diagnostic,25,,,,,,,i4/variants.csv
+4,5y round / prior week up / +12,diagnostic,1,,,,,,,i4/variants.csv
+4,5y round / prior week flat or down / +12,diagnostic,6,,,,,,,i4/variants.csv
+4,5y round / prior MA50 slope up / +12,diagnostic,6,,,,,,,i4/variants.csv
+4,5y round / prior MA50 slope flat or down / +12,diagnostic,1,,,,,,,i4/variants.csv
+4,5y round / 1990s / +12,diagnostic,1,,,,,,,i4/variants.csv
+4,5y round / 2000s / +12,diagnostic,4,,,,,,,i4/variants.csv
+4,5y round / 2020s / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / level 400 / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / level 450 / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / level 500 / +12,diagnostic,3,,,,,,,i4/variants.csv
+4,5y round / earlier level 550 / +12,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / non-crossing rises since holdout began / +12,diagnostic,42,,,,,,,i4/variants.csv
+4,5y round / drop best / +12,diagnostic,6,,,,,,,i4/variants.csv
+4,5y round / earlier / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / fit / +20,diagnostic,4,,,,,,,i4/variants.csv
+4,5y round / holdout / +20,diagnostic,3,,,,,,,i4/variants.csv
+4,5y round / all non-crossing rises / +20,diagnostic,113,,,,,,,i4/variants.csv
+4,5y round / spaced non-crossing rises / +20,diagnostic,25,,,,,,,i4/variants.csv
+4,5y round / prior week up / +20,diagnostic,1,,,,,,,i4/variants.csv
+4,5y round / prior week flat or down / +20,diagnostic,6,,,,,,,i4/variants.csv
+4,5y round / prior MA50 slope up / +20,diagnostic,6,,,,,,,i4/variants.csv
+4,5y round / prior MA50 slope flat or down / +20,diagnostic,1,,,,,,,i4/variants.csv
+4,5y round / 1990s / +20,diagnostic,1,,,,,,,i4/variants.csv
+4,5y round / 2000s / +20,diagnostic,4,,,,,,,i4/variants.csv
+4,5y round / 2020s / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / level 400 / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / level 450 / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / level 500 / +20,diagnostic,3,,,,,,,i4/variants.csv
+4,5y round / earlier level 550 / +20,diagnostic,2,,,,,,,i4/variants.csv
+4,5y round / non-crossing rises since holdout began / +20,diagnostic,42,,,,,,,i4/variants.csv
+4,5y round / drop best / +20,diagnostic,6,,,,,,,i4/variants.csv
+4,10y executable same issue / +12,unavailable,0,,,,,,,i4/variants.csv
+4,10y executable same issue / +20,unavailable,0,,,,,,,i4/variants.csv

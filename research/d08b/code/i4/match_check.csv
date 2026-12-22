@@ -1,0 +1,5 @@
+pool,h,available,max_matched,assignments,signal_bp,control_bp,gap_bp,min_gap,max_gap
+ordinary,12,142,8,216,10.84375,4.05902777778,6.78472222222,-2.5,16.375
+ordinary,20,142,8,216,14.125,4.66435185185,9.46064814815,0.875,19.375
+exclude all signal overlap,12,90,5,7,11,12.3142857143,-1.31428571429,-4.8,3.6
+exclude all signal overlap,20,90,5,7,13.4,9.05714285714,4.34285714286,0.4,7.6
