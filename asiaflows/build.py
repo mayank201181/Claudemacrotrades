@@ -80,13 +80,13 @@ SERIES = [
     dict(id="in_fpi_equity", name="FPI into Indian equity", country="India", ccy="INR", src="nsdl", key="equity",
          freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (USD as NSDL converts)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
-         why="NSDL reports custodian-confirmed trades through the prior trading day. Primary market and others "
-             "include off-exchange activity. The date is the reporting day."),
+         why="Custodian-confirmed trades, dated by the day they were done. NSDL prints them in the next session's report, "
+             "so its own date is one session later. Primary market and others include off-exchange activity."),
     dict(id="in_fpi_debt", name="FPI into Indian debt", country="India", ccy="INR", src="nsdl", key="debt",
          freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (General, VRR, FAR)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
          why="Foreign flow into Indian bonds, mostly FAR (index-eligible G-secs): the index-inclusion channel. "
-             "Lumpy around index rebalances and coupon dates."),
+             "Lumpy around index rebalances and coupon dates. Dated by trading day, one session before NSDL's report."),
     dict(id="jp_nonres_equity", name="Foreigners in Japanese stocks", country="Japan", ccy="JPY", src="mof",
          key="nonres_equity", freq="weekly", fx_sign=1,
          source="MOF weekly international transactions in securities (designated major investors)",
@@ -485,7 +485,8 @@ def to_usd(spec, raw, fx):
 def align(spec, rows, closed, nsdl_dates=()):
     """Codex P1 (16 Dec): put each series on its publisher's session calendar from its first to its last row, with
     None where a session is missing (a failed request, a failed FX conversion), so rolling windows never treat the
-    remaining rows as consecutive. NSDL uses reported dates, including unverified rows. Returns (rows, n_missing)."""
+    remaining rows as consecutive. NSDL uses the trading days it reported, including unverified rows. Returns
+    (rows, n_missing)."""
     if not rows:
         return rows, 0
     have = dict(rows)
@@ -751,13 +752,13 @@ def build(prev, today=None, *, load_context=None):
             amounts = to_usd(spec, raw, fx)
             if spec["src"] == "nsdl":
                 through = min(today, expected_asof("nsdl", now.astimezone(SGT), set()))
-                amounts = [(d, v) for d, v in amounts if d <= str(through)]
+                amounts = [(C.trade_day(d), v) for d, v in amounts if d <= str(through)]
                 if spec["key"] == "debt":
                     unverified = sum(row.get("nsdl_v2") is not True for row in raw.get("nsdl", {}).values())
                     if unverified:
                         gap = f"NSDL debt recheck pending for {unverified} reports. Excluded from comparisons."
                         err = f"{err}. {gap}" if err else gap
-            rows, n_miss = align(spec, amounts, set(closed.get(spec["src"], [])), raw.get("nsdl", {}))
+            rows, n_miss = align(spec, amounts, set(closed.get(spec["src"], [])), map(C.trade_day, raw.get("nsdl", {})))
             recent = sum(1 for _, x in rows[-(60 if spec["freq"] == "daily" else 13):] if x is None)
             st = stats(spec, rows, fx, today, closed=set(closed.get(spec["src"], [])))
         if recent:                     # a hole inside the longest window: the headline numbers are affected
@@ -770,6 +771,8 @@ def build(prev, today=None, *, load_context=None):
         if needs_fx:
             derived[spec["id"]] = dict(stats=st, missing=n_miss, recent=recent)
         exp = expected_asof(spec["src"], now.astimezone(SGT), set(closed.get(spec["src"], [])))
+        if spec["src"] == "nsdl":
+            exp = dt.date.fromisoformat(C.trade_day(str(exp)))
         late = overdue(spec["src"], st["as_of"], exp, set(closed.get(spec["src"], [])))
         src = spec["src"]
         closures = CASH_CLOSURES.get(src, set())

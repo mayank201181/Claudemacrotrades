@@ -242,6 +242,18 @@ def test_publisher_cutoffs_overnight_us_only_lag_and_holidays():
     assert C.schedule("tx", NOW, {str(END)})["expected"] == str(THU)
 
 
+def test_nsdl_report_belongs_to_the_session_before_it():
+    # The report of Monday 21 December holds Friday's trades; that of Monday 28 December holds Thursday's (Christmas).
+    assert [C.trade_day(d) for d in ("2026-12-18", "2026-12-21", "2026-12-28")] == ["2026-12-17", "2026-12-18", "2026-12-24"]
+    monday = dt.datetime(2026, 12, 21, 21, tzinfo=C.SGT)
+    for key in ("in_equity", "in_debt"):
+        clock = C.schedule(key, monday)
+        assert (clock["expected"], clock["compared_to"], clock["next_as_of"]) == ("2026-12-18", "2026-12-11", "2026-12-21")
+        assert clock["expires_at"] == (monday + C.DAY).isoformat()
+        assert C.schedule(key, monday - dt.timedelta(minutes=1))["expected"] == "2026-12-17"
+    assert C.release("in_equity", dt.date(2026, 12, 24)) == dt.datetime(2026, 12, 28, 21, tzinfo=C.SGT)
+
+
 def test_publisher_refusal_or_malformed_data_isolated(monkeypatch):
     calls = []
     def load(url):
@@ -276,5 +288,9 @@ def test_publish_only_snapshots_no_input_rates_or_routes(monkeypatch):
     panels = {p["id"]: p for p in doc["series"]}
     for panel in C.PANELS:
         assert all(metric["status"] == "current" for metric in panels[panel]["context"])
+    for panel in ("in_fpi_equity", "in_fpi_debt"):         # Friday's report, Thursday's trades
+        assert panels[panel]["as_of"] == panels[panel]["expected"] == panels[panel]["context"][0]["as_of"] == str(THU)
+        assert panels[panel]["overdue"] == 0 and panels[panel]["hist"]["d"] == [str(THU-WEEK), str(THU)]
+    assert sorted(state["raw"]["nsdl"]) == [str(END-WEEK), str(END)]          # the carry keeps the report dates
     # Missing cash prices cannot cause a wrong as-of on an independent publisher's row.
     assert panels["tw_foreign"]["error"] and panels["tw_foreign"]["context"][0]["as_of"] == str(END)

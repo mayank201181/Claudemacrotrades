@@ -754,8 +754,8 @@ _ASIA_ROWS = {
     "hk_balance": ("hk_southbound", "HKMA closing balance HKD bn", 3, {"hkd_bn": ""}),
     "hibor_sofr": ("hk_southbound", "1M HIBOR−O/N SOFR bp", 2, {"bp": ""}),
     "hibor_sofrai": ("hk_southbound", "1M HIBOR−30d compounded SOFR bp", 2, {"bp": ""}),
-    "in_equity": ("in_fpi_equity", "NSDL equity USD mn", 2, {"secondary": "secondary ", "primary": "primary & others "}),
-    "in_debt": ("in_fpi_debt", "NSDL debt USD mn", 2, {"far": "FAR ", "general": "general ", "vrr": "VRR "}),
+    "in_equity": ("in_fpi_equity", "NSDL equity USD mn by trading day (NSDL's own report date is one session later)", 2, {"secondary": "secondary ", "primary": "primary & others "}),
+    "in_debt": ("in_fpi_debt", "NSDL debt USD mn by trading day", 2, {"far": "FAR ", "general": "general ", "vrr": "VRR "}),
 }
 
 

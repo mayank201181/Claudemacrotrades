@@ -85,7 +85,7 @@
   const contextNotes = {
     tw_foreign: 'Foreign and Mainland investors’ long minus short open contracts. Standard TX only. A position can change at expiry.',
     hk_southbound: 'HKAB fixing and NY Fed rates use the same effective date. Overnight SOFR prints the next US business day. The 30-day average is backward-looking. Hong Kong and Stock Connect holidays can differ.',
-    in_fpi_equity: 'Reporting dates for confirmed trades through earlier sessions. Secondary covers the stock exchange. Primary & others includes off-exchange activity.',
+    in_fpi_equity: 'Confirmed trades by trading day. NSDL prints them in the next session’s report, so its own date is one session later. Secondary covers the stock exchange. Primary & others includes off-exchange activity.',
   };
   const dayMs = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s)) &&
     new Date(s).toISOString().slice(0, 10) === s ? Date.parse(s) : NaN;

@@ -40,8 +40,21 @@ def _open(d, *venues):
             and all(d not in _closed(v, d.year) for v in venues))
 
 
+def trade_day(report):
+    """NSDL files confirmed trades "on and up to the previous trading day(s)" (its note on Latest.aspx), so a report's
+    flow belongs to the NSE session before the date printed on it."""
+    d = dt.date.fromisoformat(report) - DAY
+    while not _open(d, "XNSE"):
+        d -= DAY
+    return str(d)
+
+
 def release(key, day):
     """Regular publication cutoffs, Singapore time. SOFR T+1 refers to the US calendar alone."""
+    if key.startswith("in_"):             # a session's trades come out in the next session's report
+        day += DAY
+        while not _open(day, "XNSE"):
+            day += DAY
     if key.startswith("hibor_"):
         if key == "hibor_sofr":
             day += DAY
@@ -216,7 +229,7 @@ def collect(now, nsdl, errors, taiwan_closed, load=None):
     data = international(dt.date.fromisoformat(clocks["tx"]["expected"]), load) if load else {}
     for key, required in (("equity", {"secondary", "primary"}), ("debt", {"far", "general", "vrr"})):
         field = "_" + key
-        data["in_" + key] = {d: row[field] for d, row in nsdl.items()
+        data["in_" + key] = {trade_day(d): row[field] for d, row in nsdl.items()
                              if "nsdl" not in errors and row.get("nsdl_v2") is True and isinstance(row.get(field), dict)
                              and set(row[field]) == required}
     return {panel: [compare(clocks[k], data.get(k)) for k in ids] for panel, ids in PANELS.items()}
