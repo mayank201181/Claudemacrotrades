@@ -1,0 +1,32 @@
+name: Moves settlements
+# Attention > Moves. Eurex posts the day's settlements late in the evening, on some days after the morning build, and
+# the euro area's bonds then show the midday fixing or the session before. This waits for the settlements and adds them
+# to the edition already published (seasonality/moves_late.py). It ends at once when none are missing. The Seasonality
+# publisher starts it after every new edition. Moves and dates only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: moves-late
+  cancel-in-progress: true
+jobs:
+  add:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/freshness_requirements.txt
+      - run: python -m pip install numpy -r scripts/freshness_requirements.txt
+      - name: Wait for the settlements and add them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/moves_late.sh

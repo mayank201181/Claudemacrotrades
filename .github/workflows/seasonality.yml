@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  actions: read
+  actions: write
 concurrency:
   group: seasonality-data
   cancel-in-progress: false
@@ -61,3 +61,9 @@ jobs:
           git add -A
           git -c user.name='seasonality bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Seasonality $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/seasonality-data
+      - name: Start the wait for Eurex's settlements (Attention > Moves)
+        if: steps.find.outputs.skip == '0'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/moves_late.yml/dispatches" -f ref=main
