@@ -60,6 +60,15 @@ def test_christmas_and_new_year_are_no_sessions():
                               ("2026-12-24", (2026, 12, 29), "STALE by 1 weekday"), ("2026-12-23", (2026, 12, 28), "STALE by 1 weekday"),
                               ("2026-12-31", (2027, 1, 4), "current"), ("2026-12-30", (2027, 1, 5), "STALE by 2 weekdays")):
         assert bundle.fresh(asof, dt.date(*today)) == want, (asof, today)
+    # Tokyo and Shanghai trade on Christmas Day: a row without that bar is late, and New York's is not (Codex, PR #875)
+    row = DATA["trend-data/labels.json"]["rows"][0]
+    data = {"trend-data/labels.json": dict(DATA["trend-data/labels.json"], run_date="2026-12-26", rows=[
+        dict(row, asset=a, last_date=d) for a, d in (("NKY", "2026-12-24"), ("CSI300", "2026-12-25"), ("SPX", "2026-12-24"))])}
+    bundle.get = lambda path, timeout=60: data[path]
+    for day in (26, 27, 28):
+        text = "\n".join(bundle.trend(dt.date(2026, 12, day)))
+        assert "3 assets · 1 stale at bundle time" in text and "2026-12-24 STALE by 1 weekday" in text.split("NKY |")[1].split("\n")[0], day
+    assert bundle.fresh("2026-12-24", dt.date(2026, 12, 29), "N225") == "STALE by 2 weekdays"
 
 
 def test_build():

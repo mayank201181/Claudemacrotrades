@@ -344,6 +344,12 @@ check("11 curve of the 23rd is one day late", mp.k_stale(dt.date(2026, 12, 23), 
 mp.NOW = at(2026, 12, 27, 22, 38)
 check("11 yields on Monday 28 December", [mp._r_overdue("2026-12-24", "US"), mp._r_overdue("2026-12-23", "DE"), mp._r_overdue("2026-12-24", "JP"),
                                          mp._r_overdue("2026-12-23", "US"), mp._r_overdue("2026-12-24", "CA")], [0, 0, 1, 1, 0])
+# Tuesday 12 January 2027: Tokyo was shut on Monday, so Friday's yield is current and Thursday's is late; after Golden
+# Week, 30 April is the last session on the morning of 6 May
+mp.NOW = at(2027, 1, 11, 22, 38)
+check("11 JGB rows on 12 January", [mp._gov_stale(d, "JP") for d in ("2027-01-07", "2027-01-08")], [True, False])
+mp.NOW = at(2027, 5, 5, 22, 38)
+check("11 JGB rows on 6 May", [mp._gov_stale(d, "JP") for d in ("2027-04-28", "2027-04-30")], [True, False])
 mp.NOW = real_now
 
 print("FAILED: " + "; ".join(fails) if fails else "test_marketpack_sessions: all checks passed")
