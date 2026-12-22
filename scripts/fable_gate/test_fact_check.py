@@ -112,7 +112,7 @@ def edition(tmp_path, body=BODY, full=FULL):
     (tmp_path / "in" / "market_pack.md").write_text(PACK)
     (tmp_path / "in" / "news.txt").write_text("Treasury par yields 21 Dec: 10-year 5.02 vs 4.98 on Friday\nRuritania widget exports rose 12.3% on the year\n")
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    (tmp_path / "ck" / "live.tsv").write_text("".join(f"A{i}\t5.02\t5.03\t{now}\tfeed\n" for i in range(8)))
+    (tmp_path / "ck" / "live.tsv").write_text("".join(f"{a}\t5.02\t5.03\t{now}\tfeed\n" for a in ["US10Y"] + [f"A{i}" for i in range(7)]))
     (tmp_path / "ck" / "coverage.tsv").write_text("news.txt\tyields\tIN\titem 1\nmarket_pack.md\tprices\tLEFT OUT\tnothing new\n")
     return ["fact_check.py", "gate", "--body", str(tmp_path / "b.html"), "--full", str(tmp_path / "f.html"), "--pack",
             str(tmp_path / "in" / "market_pack.md"), "--inputs", str(tmp_path / "in"), "--out", str(tmp_path / "ck"), "--date", "2026-12-22"]
@@ -228,3 +228,19 @@ def test_a_headline_with_a_number_is_a_claim():
     got = fc.claims(fc.lines_of("<h2>USDJPY one-year implied volatility is now 4.94%</h2><h2>THE LAST 24H IN 60 SECONDS</h2>"
                                 "<h2>TRADE BOOK [Opus 5.6]</h2>"), "body")
     assert len(got) == 1 and fc.rule_vol(got[0], VOLS)
+
+
+def test_every_market_in_the_email_needs_its_own_live_row(tmp_path, monkeypatch, capsys):
+    argv = edition(tmp_path)
+    verdict(tmp_path)
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    live = tmp_path / "ck" / "live.tsv"
+    live.write_text(f"USDJPY\t5.02\t5.02\t{now}\tfeed\n" * 8)
+    out = run(argv, monkeypatch, capsys)[1]
+    assert "1 different assets" in out and "no row for US10Y" in out and "USDJPY 5.02 is not printed" in out
+    others = "".join(f"A{i}\t5.02\t5.03\t{now}\tfeed\n" for i in range(7))
+    live.write_text(others + f"US 10-year\t-\t5.03\t{now}\tfeed\n")
+    assert "the email prints 5.02" in run(argv, monkeypatch, capsys)[1]
+    live.write_text(others + f"US 10-year\t5.02\t5.03\t{now}\tfeed\n")
+    assert run(argv, monkeypatch, capsys)[0] == 0
+    assert fc.assets_in("dollar-yen, EUR/USD, Bund 10Y and the Nasdaq") == {"USDJPY", "EURUSD", "DE10Y", "Nasdaq 100"}

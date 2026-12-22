@@ -23,6 +23,8 @@ A web page counts only when its text was saved in CHECK_DIR/src/ first and the n
 Logic verdicts go in CHECK_DIR/logic_<name>.tsv:  id <tab> OK|FIX <tab> reason in words
 Coverage goes in CHECK_DIR/coverage.tsv:  input file <tab> item <tab> IN|ADDED|LEFT OUT <tab> line id or reason
 Live prices go in CHECK_DIR/live.tsv:  asset <tab> price printed <tab> price now <tab> time, ISO with offset <tab> source <tab> note
+  One row for every asset the email names beside a number (prep lists them in live_assets.txt), eight different assets at least.
+  "price printed" is "-" when the email gives that asset no level. Name assets as in that list.
   A price that moved more than 0.5% fails until the line is corrected, or the note says "still true: <why>" (a dated close, say)
 
 Exit 0 = PASS, 2 = FAIL (every problem listed), 1 = an input could not be read.
@@ -685,6 +687,8 @@ def prep(a):
     think = [c for c in everything if c["need_logic"] and c["id"] not in logic]
     with open(os.path.join(a.out, "check_logic.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(card(c) for c in think))
+    with open(os.path.join(a.out, "live_assets.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(sorted(live_needed(everything))) + "\n")
     fails = [(c, h) for c in everything for h in c["hard"]]
     with open(os.path.join(a.out, "rules.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(f"{c['id']} [{c['where']}] {h} :: {c['text'][:300]}" for c, h in fails) + "\n")
@@ -752,23 +756,57 @@ def coverage(out, inputs):
     return problems
 
 
+MARKETS = [(key, re.compile(rx, re.I)) for key, rx in {
+    "Brent": r"\bbrent\b", "WTI": r"\bWTI\b", "Gold": r"\bgold\b", "Silver": r"\bsilver\b", "Copper": r"\bcopper\b",
+    "S&P 500": r"\bS&P(?: 500)?\b|\bSPX\b", "Nasdaq 100": r"\bnasdaq\b|\bNDX\b", "Euro Stoxx 50": r"\bstoxx\b|\bSX5E\b",
+    "Nikkei": r"\bnikkei\b|\bN225\b", "KOSPI": r"\bkospi\b", "Hang Seng": r"\bhang seng\b|\bHSI\b", "VIX": r"\bVIX\b",
+    "DXY": r"\bDXY\b|\bdollar index\b", "Bitcoin": r"\bbitcoin\b|\bBTC\b"}.items()]
+TEN_YEAR = re.compile(r"\b(US|DE|UK|JP|German|Bund|Gilt|JGB|Treasury|Japan(?:ese)?)[ -]?(2|5|10|30)(?:Y|[ -]years?)\b", re.I)
+ISSUER = {"german": "DE", "bund": "DE", "gilt": "UK", "jgb": "JP", "japan": "JP", "japanese": "JP", "treasury": "US"}
+
+
+def assets_in(text):
+    """The markets a line names, under one name each: 'dollar-yen' and 'USD/JPY' are both USDJPY."""
+    found = {(PAIR.get((m[1] or "").lower()) or m[0].replace("/", "").upper()) for m in PAIR_RX.findall(text)}
+    found |= {key for key, rx in MARKETS if rx.search(text)}
+    return found | {ISSUER.get(who.lower(), who.upper()) + n + "Y" for who, n in TEN_YEAR.findall(text)}
+
+
+def live_needed(everything):
+    return {x for c in everything if c["where"] == "body" and numbers(c["text"]) for x in assets_in(c["text"])}
+
+
 def live(out, everything):
     rows = list(tsv(os.path.join(out, "live.tsv"), 6))
-    if len(rows) < 8:
-        return [f"LIVE PRICES: {len(rows)} rows in live.tsv, at least 8 (every open or new trade, and the front page's levels)"]
+    names = {x for _, cells in rows for x in (assets_in(cells[0]) or {norm(cells[0]).lower()})}
     problems, now = [], dt.datetime.now(dt.timezone.utc)
-    printed_values = {n.value for c in everything for n in numbers(c["text"])}
+    if len(names) < 8:
+        problems.append(f"LIVE PRICES: {len(names)} different assets in live.tsv, at least 8 (every open or new trade, and the front page's levels)")
+    missing = live_needed(everything) - names
+    if missing:
+        problems.append("LIVE PRICES: no row for " + ", ".join(sorted(missing)) + ", named beside a number in the email")
     for where, (asset, printed, current, stamp, _, note) in rows:
         try:
             t = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-            was, latest = float(printed.replace(",", "")), float(current.replace(",", ""))
+            latest = float(current.replace(",", ""))
+            was = None if printed == "-" else float(printed.replace(",", ""))
             age = (now - t).total_seconds() / 60
         except (ValueError, TypeError):
             problems.append(f"LIVE PRICES: {asset}: prices or time not readable ({where})")
             continue
         if not -2 <= age <= LIVE_MAX_MIN:
             problems.append(f"LIVE PRICES: {asset} quote is {age:.0f} minutes old, at most {LIVE_MAX_MIN} ({where})")
-        if was not in printed_values:
+        # A known market is compared only with the lines that name it: another asset's number proves nothing.
+        mine = assets_in(asset)
+        about = [c for c in everything if not mine or mine & assets_in(" ".join((c["section"], c["head"], c["text"])))]
+        values = {n.value for c in about for n in numbers(c["text"])}
+        if was is None:
+            near = sorted({n.value for c in about if c["where"] == "body" for n in numbers(c["text"])
+                           if latest and abs(n.value - latest) <= .02 * abs(latest)})
+            if near:
+                problems.append(f"LIVE PRICES: {asset} is marked as having no printed level, but the email prints {near[0]:g} beside it ({where})")
+            continue
+        if was not in values:
             problems.append(f"LIVE PRICES: {asset} {printed} is not printed in the edition: record the price the edition prints now ({where})")
         if abs(latest - was) > LIVE_MAX_MOVE * abs(was) and not re.match(r"still true: \S.{7,}", note, re.I):
             problems.append(f"LIVE PRICES: {asset} is printed at {printed} and trades at {current}: correct the line, or note 'still true: <why>' ({where})")
