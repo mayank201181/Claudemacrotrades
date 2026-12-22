@@ -147,11 +147,13 @@ function cardTexts(sectionHtml: string): string[] {
 // A trade Gemini has closed, with the price it left at (22 Dec 2026: new Gemini trades are paused and the open ones run
 // off, so every one of them ends here). Two forms are printed: in prose the morning after, "P41 Long ABC/XYZ exited at
 // 1.2345 (-0.19R/-0.09R ...)", or as a row whose Entry is followed by "Exit 1.2345 (Thu 10 Dec 17:00 ET ...)".
-interface PrintedExit { entry: number | null; exit: number; closed: string | null; printed_r: number | null; reason: 'stop' | 'target' | 'time' | null }
+// `basis`: the word right after the level, asked for on a forward or NDF: "Exit 1.2345 spot (-0.19R)".
+interface PrintedExit { entry: number | null; exit: number; basis: 'spot' | 'forward' | null; closed: string | null; printed_r: number | null; reason: 'stop' | 'target' | 'time' | null }
 // `live`: the edition also lists the trade as open or pending somewhere, before or after the exit.
 export interface GeminiExit extends PrintedExit { pid: string; direction: number; live: boolean }
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const STATUS_LIVE = /\b(?:OPEN|HOLD|PENDING)\b/;
+const PRICED_ON = String.raw`(?:(?:on|at|the)\s+)*(?:\d{1,2}[ -]?[MWY]\s+)?(spot|forwards?|fwd|NDF|outright)\b`;
 const shiftDay = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 // The first day printed in `text`; a day and month without a year is the latest such day not after the edition.
 function printedDay(text: string, editionDate?: string | null): string | null {
@@ -186,10 +188,14 @@ function printedExit(seg: string, editionDate?: string | null): PrintedExit | nu
   // Prose in the past tense is done, unless the card said it was live before. A row is done when it says CLOSED before
   // any live status, or prints the day it left and no live status at all: "Exit 1.04 at target | ... | OPEN" is a plan.
   if (prose ? live >= 0 && live < x.index! : said ? live >= 0 && live < said.index! : live >= 0 || !day) return null;
-  const r = near.match(/^\s*\(?\s*([+−–-]?\d+(?:\.\d+)?)R\b/)?.[1] ?? seg.slice(end).match(/\bRealized:?\s*([+−–-]\d+(?:\.\d+)?)R\b/i)?.[1];
+  // "97.10 NDF (spot 96.30)" left on the NDF; "97.10 (spot 96.30)" gives the other price without naming its own.
+  const word = near.match(new RegExp(String.raw`^\s*(?:${PRICED_ON}|\(\s*${PRICED_ON}(?!\s*(?:ref:?\s*)?\$?\d))`, 'i'));
+  const on = (word?.[1] ?? word?.[2])?.toLowerCase();
+  const r = near.slice(word?.[0].length ?? 0).match(/^\s*[(,]?\s*([+−–-]?\d+(?:\.\d+)?)R\b/)?.[1] ?? seg.slice(end).match(/\bRealized:?\s*([+−–-]\d+(?:\.\d+)?)R\b/i)?.[1];
   const how = said?.[1] ?? '';
   return {
-    entry: prose ? null : num(x[1]), exit, closed: day ?? (editionDate ? dayBefore(editionDate) : null), printed_r: num(r?.replace(/[−–]/, '-').replace('+', '')),
+    entry: prose ? null : num(x[1]), exit, basis: !on ? null : on === 'spot' ? 'spot' : 'forward',
+    closed: day ?? (editionDate ? dayBefore(editionDate) : null), printed_r: num(r?.replace(/[−–]/, '-').replace('+', '')),
     reason: /\btime\b/i.test(how) ? 'time' : /\btarget\b/i.test(how) ? 'target' : /\bstop/i.test(how) ? 'stop' : null,
   };
 }
@@ -205,25 +211,24 @@ export function parseGeminiExits(sectionHtml: string, editionDate?: string | nul
   return [...out.values()].map((x) => ({ ...x, live: listed.has(x.pid) }));
 }
 // The result of a held trade at its printed exit, on the entry and stop it was marked with (meta.gemini_entry is the
-// printed one, `spot` our last price). Refused when the line cannot be this trade's: another side, another entry, a
-// result no stop or target allows, or an R that is not the one Gemini prints beside it. The trade then stays as held.
-export interface HeldCard { direction: number | null; entry: unknown; stop: unknown; target: unknown; meta?: Record<string, unknown> | null; spot?: unknown }
+// printed one). Refused when the line cannot be this trade's: another side, another entry, a result no stop or target
+// allows, or an R that is not the one Gemini prints beside it. The trade then stays as held.
+export interface HeldCard { direction: number | null; entry: unknown; stop: unknown; target: unknown; meta?: Record<string, unknown> | null }
 export interface Settled { status: string; exit_reason: string; result_r: number; exit_px: number }
 export function settleGeminiExit(h: HeldCard, x: GeminiExit): Settled | { refused: string } {
   const n = (v: unknown) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
-  const entry = n(h.entry), stop = n(h.stop), target = n(h.target), dir = Number(h.direction), spot = n(h.spot);
+  const entry = n(h.entry), stop = n(h.stop), target = n(h.target), dir = Number(h.direction);
   if (entry == null || stop == null || entry === stop) return { refused: `${x.pid}: exit ${x.exit} printed, but no entry and stop held` };
   if (dir !== x.direction) return { refused: `${x.pid}: exit printed for the other side` };
   const risk = Math.abs(entry - stop), printed = n(h.meta?.gemini_entry) ?? entry;
   const rr = (from: number, to: number) => Math.round(((to - from) * dir / risk) * 100) / 100;
   if (x.entry != null && Math.min(Math.abs(x.entry - entry), Math.abs(x.entry - printed)) > risk / 2) return { refused: `${x.pid}: exit printed beside entry ${x.entry}, held ${entry}` };
-  // A forward card is held on spot, shifted by its spot ref. Its exit is printed on the forward, or on spot beside the
-  // forward entry, as Gemini prints such a card's mark: the reading nearer our own spot price counts. Without that price
-  // (an old edition posted again after the trade left our marks) nothing says which one it is.
-  const shift = h.meta?.gemini_forward && Math.abs(entry - printed) > risk / 100 ? entry - printed : 0;
-  if (shift && spot == null) return { refused: `${x.pid}: exit ${x.exit} of a forward, no spot price of ours from that day to tell its basis` };
-  const onSpot = !!shift && Math.abs(x.exit - spot!) < Math.abs(x.exit + shift - spot!);
-  const exit = Math.round((x.exit + (onSpot ? 0 : shift)) * 1e6) / 1e6, r = rr(entry, exit);
+  // Every card is held on spot, a forward's levels shifted there by its spot ref. Gemini prints a forward's exit on the
+  // forward or on spot, and only the word beside it says which: our own price of about that day cannot (22 Dec 2026).
+  const forward = !!h.meta?.gemini_forward, basis = x.basis ?? (forward ? null : 'spot'), shift = forward ? entry - printed : 0;
+  if (!basis) return { refused: `${x.pid}: exit ${x.exit} of a forward, without the word spot or forward beside it` };
+  if (basis === 'forward' && Math.abs(shift) < 1e-6) return { refused: `${x.pid}: exit ${x.exit} is on a forward, and no spot ref is held to convert it` };
+  const exit = Math.round((x.exit + (basis === 'forward' ? shift : 0)) * 1e6) / 1e6, r = rr(entry, exit);
   if (r < -3 || r > (target != null ? rr(entry, target) : 3) + 2) return { refused: `${x.pid}: exit ${x.exit} gives ${r}R, outside its stop and target` };
   // Gemini's R runs from the entry it prints, and may be the sized one.
   const size = n(h.meta?.size_r) ?? 1, own = [r, rr(printed, x.exit), rr(x.entry ?? printed, x.exit)].flatMap((v) => [v, v * size]);

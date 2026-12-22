@@ -162,10 +162,9 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
   for (const x of parseGeminiExits(bookHtml, d)) {
     // A close is final here, so an edition that also lists the trade as live waits for the next one.
     if (x.live) { warnings.push(`${x.pid}: exit printed, but the same edition also lists it as live`); refused.add(x.pid); continue; }
-    const [h] = await sql`select t.direction, t.entry, t.stop, t.target, t.meta, (select lm.price from dash.live_marks lm where lm.model = t.model
-        and lm.pid = t.pid and lm.as_of >= (${d}::date - 3)::timestamptz and lm.as_of < (${d}::date + 1)::timestamptz) spot
-      from dash.trades t where t.model = 'gemini' and t.pid = ${x.pid} and t.filled is not null and (t.status in ('open', 'pending')
-        or (t.status like 'closed%' and (t.result_r is null or t.meta->>'close_basis' like 'dropped from the Gemini book%')))`;
+    const [h] = await sql`select direction, entry, stop, target, meta from dash.trades where model = 'gemini' and pid = ${x.pid}
+      and filled is not null and (status in ('open', 'pending')
+        or (status like 'closed%' and (result_r is null or meta->>'close_basis' like 'dropped from the Gemini book%')))`;
     if (!h) continue;
     const s = settleGeminiExit(h as unknown as HeldCard, x);
     if ('refused' in s) { warnings.push(s.refused); refused.add(x.pid); continue; }

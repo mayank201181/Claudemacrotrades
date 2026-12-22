@@ -11,7 +11,7 @@ create table dash.feeds (gmail_id text primary key, family text not null check (
 create table dash.trades (model text not null, pid text not null, title text, status text, asset_class text, direction smallint, tclass text, proxy text, opened text,
   filled text, closed text, ref numeric, entry numeric, stop numeric, target numeric, rr numeric, p numeric, p0 numeric, ev numeric, result_r numeric, exit_reason text,
   review text, thesis text, invalidation text, structure text, meta jsonb not null default '{}', first_seen date, last_seen date, updated_at timestamptz default now(), primary key (model, pid));
-create table dash.live_marks (model text, pid text, r numeric, as_of timestamptz, price numeric, primary key (model, pid));
+create table dash.live_marks (model text, pid text, r numeric, as_of timestamptz, primary key (model, pid));
 create table dash.book_state (model text primary key, updated text, scorecard text, rules text, ingested_at timestamptz not null default now());
 insert into dash.config values ('ingest_token', '"t0k"'), ('private_terms', '{"scrub": "zzqqnomatch", "drop": "zzqqnomatch"}');`;
 
@@ -127,9 +127,9 @@ Deno.test({ name: 'gemini editions against local PostgreSQL', ignore: !url, sani
   await post({ kind: 'gmail_thread', data: { messages: [dec('d02g', '2', '2026-12-02T00:30:00Z', `${P1} P58 Long USD/XYZ exited at 9.90 (-0.10R)`)] } });
   const p58 = await trade('P58');
   ok(p58.status === 'closed-view' && Number(p58.result_r) === -0.2 && p58.closed === '2026-12-01' && !('exit_note' in p58.meta) && !('close_mark_stale' in p58.meta), `P58 at its printed exit: ${JSON.stringify(p58)}`);
-  // S21 is a forward and our spot price of that day is gone: forward or spot exit cannot be told, so our mark stands.
+  // S21 is a forward and the line does not say which price it left at: our mark stands.
   r = await post({ kind: 'gmail_thread', data: { messages: [msg('c27', '27', '2026-11-26T23:40:00Z', `${P1} S21 Long USD/XYZ 3M NDF exited at 97.00 (-0.75R)`)] } });
-  ok(Number((await trade('S21')).result_r) === 0.4 && /S21: exit 97 of a forward, no spot price/.test(JSON.stringify(r)), `S21 stays at our mark: ${JSON.stringify(r)}`);
+  ok(Number((await trade('S21')).result_r) === 0.4 && /S21: exit 97 of a forward, without the word spot or forward/.test(JSON.stringify(r)), `S21 stays at our mark: ${JSON.stringify(r)}`);
   // The exit is settled on the held fill, not on a level a later edition reprinted (P55 filled at 19.90, reprinted 19.95);
   // a forward keeps the printed levels it was filled on, so a drifting reprint cannot move its spot shift.
   await post({ kind: 'gmail_thread', data: { messages: [dec('d06', '6', '2026-12-05T23:40:00Z', `${P4} OPEN P55 Short USD/XYZ exited at 18.00 (+1.73R)`)] } });
@@ -137,14 +137,12 @@ Deno.test({ name: 'gemini editions against local PostgreSQL', ignore: !url, sani
   const S2 = 'S22: Short USD/XYZ 3M NDF (0.5R, opened 2026-12-05) Entry: 100.00 (Spot ref 99.00) | Fri wStop: 104.00 | Target: 90.00 |';
   await post({ kind: 'gmail_thread', data: { messages: [dec('d06b', '6', '2026-12-05T23:50:00Z', `${S2} OPEN`)] } });
   await post({ kind: 'gmail_thread', data: { messages: [dec('d07', '7', '2026-12-06T23:40:00Z', `${S2.replace('Entry: 100.00', 'Entry: 100.60')} OPEN`)] } });
-  await db`insert into dash.live_marks (model, pid, r, as_of, price) values ('gemini', 'S22', 0.5, '2026-12-07T21:00:00Z', 97.1)`;
-  await post({ kind: 'gmail_thread', data: { messages: [dec('d08', '8', '2026-12-07T23:40:00Z', `${P4} OPEN S22 · SHORT USD/XYZ 3M NDF · 0.5R · CLOSED 2026-12-07 at the time limit · Entry 100.00 · Exit 98.00 (+0.50R)`)] } });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d08', '8', '2026-12-07T23:40:00Z', `${P4} OPEN S22 · SHORT USD/XYZ 3M NDF · 0.5R · CLOSED 2026-12-07 at the time limit · Entry 100.00 · Exit 98.00 forward (+0.50R)`)] } });
   const s22 = await trade('S22');
   ok(Number(s22.entry) === 99 && Number(s22.meta.gemini_entry) === 100 && s22.status === 'closed-time' && Number(s22.result_r) === 0.5 && s22.closed === '2026-12-07', `S22 on its forward: ${JSON.stringify(s22)}`);
-  // Such a card printed out on spot beside its forward entry: our own mark (98.20) tells, and its spot result is kept.
+  // The same card left on spot: no shift, and the R Gemini runs from the forward entry is not ours.
   await post({ kind: 'gmail_thread', data: { messages: [dec('d08b', '8', '2026-12-07T23:45:00Z', `${P4} OPEN ${S2.replace('S22', 'S23')} OPEN`)] } });
-  await db`insert into dash.live_marks (model, pid, r, as_of, price) values ('gemini', 'S23', 0.2, '2026-12-08T21:00:00Z', 98.2)`;
-  await post({ kind: 'gmail_thread', data: { messages: [dec('d09a', '9', '2026-12-08T23:35:00Z', `${P4} OPEN S23 · SHORT USD/XYZ 3M NDF · 0.5R · CLOSED 2026-12-08 at the kill · Entry 100.00 · Exit 98.00 (+0.50R)`)] } });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d09a', '9', '2026-12-08T23:35:00Z', `${P4} OPEN S23 · SHORT USD/XYZ 3M NDF · 0.5R · CLOSED 2026-12-08 at the kill · Entry 100.00 · Exit 98.00 spot (+0.50R)`)] } });
   const s23 = await trade('S23');
   ok(s23.status === 'closed-view' && Number(s23.result_r) === 0.25 && Number(s23.meta.exit_px) === 98 && Number(s22.meta.exit_px) === 97 && Number(s22.meta.gemini_exit) === 98, `S23 on spot: ${JSON.stringify(s23)}`);
   // A planned exit on an open row leaves the trade open.
