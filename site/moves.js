@@ -147,8 +147,13 @@
       node('p', '', 'Yields, swaps, curves, spreads, fed funds and bank bills are in basis points: up means a higher yield or a ' +
         'wider spread. Volatility indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses ' +
         'are built from the dollar pairs at that close. Each commodity stays on one futures contract throughout, except the ' +
-        'London Metal Exchange metals, which are the official 3-month price set at midday. Swap rates are the median of the ' +
-        'day’s reported trades, not a close. Bond and equity funds are adjusted for dividends.'),
+        'London Metal Exchange metals, which are the official 3-month price set at midday. Bond and equity funds are ' +
+        'adjusted for dividends.'),
+      node('p', '', 'Swap rates come from the trades reported to DTCC: the median of those done on trading venues from 15:00 to ' +
+        '17:00 where the swap trades, or of the last three before 17:00. Large private trades at old prices are left out; they ' +
+        'can pull a whole-day median 30 to 80bp off the market. Against official yields over the past year the daily change ' +
+        'was good to about 1bp for the main dollar and euro swaps, and to 2 to 4bp for thin ones such as the UK 2 year and ' +
+        'Canada. A row that says “median trade” is that whole-day median, used only when the trades could not be read.'),
       node('p', '', 'German yields, the French, Italian and Spanish 10 years and the Italian 2 year come from Eurex bond ' +
         'futures at the 17:15 Frankfurt settlement, so an ECB afternoon counts on its own day. The change is that of the most ' +
         'held contract, as the yield of the bond that is cheapest to deliver into it; over a month that can differ from the ' +
@@ -158,9 +163,10 @@
         'Development Bank’s, in whole basis points. No free daily source was found for New Zealand bond yields or the MOVE ' +
         'index.'),
       node('p', '', 'A dash means a session is missing, there is too little history, or the market did not move at all on most ' +
-        'days. The 1 and 2 day columns allow no gap. The longer ones allow one missing close, and swaps two, because they ' +
-        'print only when they trade. “Second source differs” names a close used here that is more than 2bp (yields), 0.25% ' +
-        '(prices) or 0.1% (FX) away from another source, with nothing yet to say which is right.'));
+        'days. The 1 and 2 day columns allow no gap and the longer ones allow one missing close. A swap has a rate only on ' +
+        'days it trades, so its 5, 10 and 20 day moves may start up to two sessions early, with σ scaled for the extra days. ' +
+        '“Second source differs” names a close used here that is more than 2bp (yields), 0.25% (prices) or 0.1% (FX) away ' +
+        'from another source, with nothing yet to say which is right.'));
     const list = (title, items) => {
       if (items?.length) notes.append(node('p', '', title + ' ' + items.map(x => typeof x === 'string' ? x :
         `${x.name} (${day(x.last)})`).join(', ') + '.'));

@@ -108,7 +108,7 @@ See the [offline replay](research/c11/desk.md) for checks and coverage rules.
 
 ### Attention > Moves
 
-`seasonality/moves.py` runs inside the History job and writes `moves.json` to `seasonality-data`: about 300 markets, each
+`seasonality/moves.py` runs inside the History job and writes `moves.json` to `seasonality-data`: about 350 markets, each
 with its move over 1, 2, 5, 10 and 20 sessions and that move divided by the market's own usual day. Its docstring holds
 the formula. The file carries moves, dates and counts, never a level. `seasonality/moves_feeds.py` reads the official
 files that History does not store (central banks, the ADB, the LME price table, SGX, Eurex, ASX). Germany, France, Italy and
@@ -116,8 +116,10 @@ Spain come from Eurex bond futures at the 17:15 Frankfurt settlement, priced off
 the Bundesbank's yields are midday fixings; Australia's 3Y and 10Y and the Australian and New Zealand bills from ASX futures.
 Eurex answers one product and day a call, 30 seconds apart (about eight minutes a run), the Bank of Korea ten rows a call, ASX
 one report a day and the Swiss National Bank five days, so `moves_kept.json` beside `moves.json` keeps the daily changes and a
-run asks only for new days. `site/moves.js` draws it. To add a market, add its History id to the lists at the top of
-`moves.py`, a reader to `OFFICIAL` in `moves_feeds.py`, or a future to `EUREX` there.
+run asks only for new days. `seasonality/moves_swaps.py` reads the swaps from DTCC's trades instead of taking History's
+medians, which a few large private trades can pull 30bp or more off the market. `site/moves.js` draws it. To add a market, add
+its History id to the lists at the top of `moves.py` (a swap to `SWAP_CURVE`), a reader to `OFFICIAL` in `moves_feeds.py`, or a
+future to `EUREX` there.
 `tests/moves_browser.cjs` checks the page at three widths.
 
 ### Technicals asset charts
