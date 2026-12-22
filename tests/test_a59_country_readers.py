@@ -9,7 +9,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'countries' / 'mod'
 import a35_au_accounts as au
 import jp35_rank
 import national_semis as kr
+import national_series
 import supplement
+import ukza36_sarb
 import us35_partners
 
 
@@ -101,3 +103,25 @@ def test_arcgis_quota_error_inside_http_200_is_a_429():
     assert fetch_all.arcgis_status('example.org', 200, quota) == 200
     assert fetch_all.arcgis_status(host, 200, b'{"features":[]}') == 200
     assert fetch_all.arcgis_status(host, 200, b'{"error":"text"}') == 200
+
+
+def test_canada_gdp_release_list_picks_the_monthly_bulletin():
+    page = (b'<a href="/daily-quotidien/270503/dq270503a-eng.htm">Gross domestic product by industry: '
+            b'Provinces and territories <span>2026</span></a>'
+            b'<a href="/daily-quotidien/261130/dq261130b-eng.htm">Gross domestic product by industry '
+            b'<span>September 2026</span></a>')
+    row = dict(url='https://www150.statcan.gc.ca/n1/dai-quo/ssi/homepage/rel-com/theme36-eng.htm',
+               params=dict(kind='ca'))
+    assert national_series.discover(page, row) == (
+        'https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm')
+
+
+def test_sarb_current_account_reads_the_api_in_rand_billions():
+    name = 'Current account balance (R millions, seasonally adjusted at annual rate)'
+    body = json.dumps([dict(Period='2026-09-30T00:00:00', Timeseries=name, Value=-1500),
+                       dict(Period='2026-06-30T00:00:00', Timeseries=name, Value=-205000),
+                       dict(Period='2026-12-31T00:00:00', Timeseries=name, Value=None)]).encode()
+    row = dict(params=dict(api=True))
+    assert ukza36_sarb.parse(body, row) == [('2026-06-30', -205), ('2026-09-30', -1.5)]
+    with pytest.raises(ValueError):
+        ukza36_sarb.parse(b'[]', row)

@@ -13,6 +13,11 @@ def discover(content,row):
     return row["params"]["release_template"].format(year=year,month=name)
 
 def parse(content,row):
+    if row["params"].get("api"):
+        # The release workbook is not posted for every quarter (none for Q3 2026), the API is.
+        points={x["Period"][:10]:float(x["Value"])/1000 for x in json.loads(content) if x.get("Value") is not None and x.get("Timeseries","").startswith("Current account balance (R millions, seasonally adjusted at annual rate)")}
+        if not points:raise ValueError("No quarterly current account observations")
+        return sorted(points.items())
     rows=fiscal_xlsx.rows(content,"Quarterly")
     dates=next(r for r in rows if r.get("B","").strip()=="R millions, seasonally adjusted and annualised")
     levels=next(r for r in rows if r.get("B","").strip()=="Current account balance")
