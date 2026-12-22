@@ -9,6 +9,10 @@ Usage:
     python3 -I completeness_check.py <draft.html or .txt> [--book fable|opus] [--json]
     python3 -I completeness_check.py <full.html> --match-body <body.html> [--book fable|opus]   (R106)
 
+R109: when the second form passes, it also rewrites <full.html> in place so the attachment opens like the email: the
+email's sections first, then the full edition. The file as it was is kept beside it as <name>_build.html. Take the
+file's hash or size only after this step. --no-arrange leaves the file alone.
+
 Exit 0 = PASS (the email may be sent). Exit 2 = FAIL: every problem is listed;
 do the missing steps, rebuild the draft and run the check again.
 Exit 1 = the file could not be read.
@@ -19,7 +23,9 @@ same-morning complete edition.
 """
 import html
 import json
+import os
 import re
+import shutil
 import sys
 
 # Fable book (R83). The Opus book uses the same lists with its own trade book heading (R107, below).
@@ -87,7 +93,7 @@ BODY_SECTIONS = ["THE LAST 24H IN 60 SECONDS"]
 # in the full file and the body prints it verbatim, so email and dashboard carry the same items. A body must say so in
 # its footer; --match-body compares the two blocks line by line (visible text, so Gmail's link rewriting is harmless).
 SIXTY_HEAD = "THE LAST 24H IN 60 SECONDS"
-SIXTY_END = ["ATTENTION TOP 3", "SEASONAL & POSITIONING", "ASIA RADAR", "PAPERS RADAR", "DOLLAR DRIVERS",
+SIXTY_END = ["READ FIRST", "ATTENTION TOP 3", "SEASONAL & POSITIONING", "ASIA RADAR", "PAPERS RADAR", "DOLLAR DRIVERS",
              "CREDIT & FUNDING", "AI INSIGHTS", "WHAT COULD THE MARKET BE GETTING WRONG?", "THEMES", "FOOTER"]
 SIXTY_MIN = 20
 SIXTY_MATCH_MARK = re.compile(r"60 seconds same as (?:the )?full file:\s*PASS\b", re.I)
@@ -127,6 +133,110 @@ def match_sixty(full_text: str, body_text: str):
         elif len(only_f) + len(only_b) > 10:
             problems.append(f"60 SECONDS DIFFER: {len(only_f)} + {len(only_b)} lines in all; copy the full file's block verbatim")
     return problems
+
+
+# R109 (22 Dec 2026, owner: "make the attachment also similar to the email kind of format"). The attachment is the
+# complete edition with the email's own sections on top. What this adds sits between VIEW markers, so the gate drops it
+# before checking: a short email section can never stand in for a missing full one. Every full section is moved whole.
+VIEW_ON, VIEW_OFF = "<!--R109 view-->", "<!--/R109 view-->"
+VIEW_RX = re.compile(re.escape(VIEW_ON) + r".*?" + re.escape(VIEW_OFF), re.S)
+H2_RX = re.compile(r"<h2\b[^>]*>(.*?)</h2>", re.S | re.I)
+READ_FIRST_RX = re.compile(r"<table\b[^>]*>(?:(?!<table\b|</table>).)*?READ FIRST(?:(?!<table\b|</table>).)*</table>", re.S | re.I)
+# After the email's sections: themes and the desk's view of them, then the rest in the order the edition was built.
+DETAIL_FIRST = ["THEMES", "CROSS-THEME SYNTHESIS", "WHAT COULD THE MARKET BE GETTING WRONG?"]
+DETAIL_TITLE = "THE FULL EDITION"
+
+
+def strip_view(raw: str) -> str:
+    return VIEW_RX.sub("", raw)
+
+
+def title_of(section: str) -> str:
+    m = H2_RX.match(section)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).split()) if m else ""
+
+
+def split_h2(raw: str):
+    """(everything before the first h2, [each h2 with the text up to the next one])"""
+    at = [m.start() for m in H2_RX.finditer(raw)]
+    if not at:
+        return raw, []
+    return raw[:at[0]], [raw[a:b] for a, b in zip(at, at[1:] + [len(raw)])]
+
+
+def arrange(full: str, body: str) -> str:
+    """The full edition laid out like the email. Raises ValueError when either file is not in the expected shape."""
+    full = re.sub(r'(<h2) id="mt-\d+"', r"\1", strip_view(full))
+    tail_m = re.search(r"(?:\s*</div>)?\s*(?:</body>)?\s*(?:</html>)?\s*$", full, re.I)
+    full, tail = full[:tail_m.start()], full[tail_m.start():]
+    box = READ_FIRST_RX.search(full)
+    if not box:
+        raise ValueError("no READ FIRST box in the full file")
+    full = full[:box.start()] + full[box.end():]
+    head, sections = split_h2(full)
+    sixty = [x for x in sections if title_of(x) == SIXTY_HEAD]
+    if len(sixty) != 1:
+        raise ValueError(f"{len(sixty)} '{SIXTY_HEAD}' sections in the full file")
+    rest = [x for x in sections if x is not sixty[0]]
+    first = [x for name in DETAIL_FIRST for x in rest if title_of(x).upper().startswith(name)]
+    rest = first + [x for x in rest if not any(x is y for y in first)]
+
+    body = re.sub(r"(?:\s*</div>)?\s*(?:</body>)?\s*(?:</html>)?\s*$", "", body, flags=re.I)
+    if SIXTY_HEAD in body and SIXTY_HEAD not in map(title_of, split_h2(body)[1]):
+        # some emails print this heading inside the box instead of as a section title
+        at = body.index(SIXTY_HEAD)
+        table = body.rfind("<table", 0, at)
+        start = table if table > body.rfind("</table>", 0, at) else body.rfind("<p", 0, at)
+        end = H2_RX.search(body, at)
+        body = body[:max(start, 0)] + f"<h2>{SIXTY_HEAD}</h2>" + (body[end.start():] if end else "")
+    view = split_h2(body)[1]
+    names = [title_of(x) for x in view]
+    if SIXTY_HEAD not in names or names.index(SIXTY_HEAD) == 0:
+        raise ValueError("the email has no trades section before its 60 seconds")
+    k = names.index(SIXTY_HEAD)
+    after = [x for x, n in zip(view[k + 1:], names[k + 1:]) if n != "THEMES"]
+    # the email's closing lines (themes pointer, size, gate result) describe the email, not this file
+    after = [re.split(r"<p\b[^>]*>\s*(?:<[^>]+>\s*)*(?:Themes:|Email:\s*[\d.]+\s*KB|Full edition attached)", x)[0] for x in after]
+
+    style = re.search(r'<h2\b([^>]*)>', sixty[0], re.I).group(1)
+    links = []
+    for n, x in enumerate(rest, 1):
+        rest[n - 1] = re.sub(r"^<h2\b", f'<h2 id="mt-{n}"', x, flags=re.I)
+        name = re.split(r"\s+[\[—@]|\s*\(", title_of(x))[0]
+        links.append(f'<a href="#mt-{n}">{html.escape(re.sub(r'^Ai\b', 'AI', name.capitalize()))}</a>')
+    out = [head, VIEW_ON, "".join(view[:k]), VIEW_OFF, sixty[0], VIEW_ON, "".join(after),
+           f"<h2{style}>{DETAIL_TITLE}</h2>",
+           '<p style="margin:0 0 8px">Everything above is the email. Below is the same edition in full. Go to: '
+           + " · ".join(links) + "</p>", VIEW_OFF, box.group(0), "".join(rest), tail]
+    new = "".join(out)
+    # without these a phone shows the file at desktop width, in tiny type, and may garble the punctuation
+    if 'name="viewport"' not in new:
+        meta = ('<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+                '<style>@media(max-width:600px){table{display:block;overflow-x:auto}}</style>')
+        if re.search(r"<head\b[^>]*>", new, re.I):
+            new = re.sub(r"(<head\b[^>]*>)", lambda m: m.group(1) + meta, new, count=1, flags=re.I)
+        else:
+            new = re.sub(r"(<body\b)", lambda m: f"<head>{meta}</head>" + m.group(1), new, count=1, flags=re.I)
+    return new
+
+
+def arrange_file(path: str, body: str) -> str:
+    """Rewrite the full file in place; on any doubt leave it as it is (layout never holds up an edition)."""
+    raw = open(path, encoding="utf-8", newline="").read()
+    try:
+        new = arrange(raw, body)
+        # same words in the full edition before and after, whatever the order
+        words = lambda t: sorted(to_text(strip_view(t)).split())
+        if words(raw) != words(new):
+            raise ValueError("the text changed")
+    except ValueError as e:
+        return f"R109: attachment layout NOT applied ({e}); send the file as it is"
+    root, ext = os.path.splitext(path)
+    if VIEW_ON not in raw:
+        shutil.copyfile(path, f"{root}_build{ext}")
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(new)
+    return f"R109: attachment laid out like the email: {path} (attach this file; take its hash now)"
 
 
 def is_body(text: str) -> bool:
@@ -254,6 +364,7 @@ def main(argv):
         except ValueError:
             pass
     book = "opus" if "--book" in argv and argv[argv.index("--book") + 1] == "opus" else "fable"
+    from_file, raw = raw, strip_view(raw)
     problems = check(to_text(raw), book)
     if "--match-body" in argv:
         bpath = argv[argv.index("--match-body") + 1]
@@ -273,6 +384,10 @@ def main(argv):
         if not mp and "--json" not in argv:
             n = sum(1 for l in sixty_lines(to_text(raw)) if NUMBERED.match(l))
             print(f"R106: 60 seconds same as full file: PASS ({n} items)")
+        if not problems and "--no-arrange" not in argv and from_file.lstrip().startswith("<"):
+            note = arrange_file(argv[1], braw)
+            if "--json" not in argv:
+                print(note)
     if "--json" in argv:
         print(json.dumps({"pass": not problems, "problems": problems}, indent=1))
     else:

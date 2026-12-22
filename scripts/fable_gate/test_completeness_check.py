@@ -1,5 +1,6 @@
 """Offline tests for completeness_check.py: python3 -I test_completeness_check.py"""
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -109,5 +110,49 @@ for case in cases:
     ok = code == want
     bad += not ok
     print(("ok  " if ok else "FAIL") + f" {name}: exit {code}" + ("" if ok else "\n" + out))
-print(f"completeness_check tests: {len(cases) - bad} passed, {bad} failed")
+
+# R109 (22 Dec 2026): the attachment opens like the email, keeps every word of the full edition, and still gates in full.
+RF = "<table><tr><td><p>READ FIRST · today in 30 seconds</p><p>BOOK: none</p></td></tr></table>"
+FULL109 = ("<html><body>" + FULL.replace("<h2>READ FIRST · today in 30 seconds</h2>", "<p>Built 07:43 SGT</p>" + RF)
+           .replace("<h2>DOLLAR DRIVERS</h2>", "<h2>THEMES</h2><h3>1. Yen</h3><p>theme text</p><h2>DOLLAR DRIVERS</h2>") + "</body></html>")
+BODY109 = ("<div><p>Built</p><h2>TRADES</h2><p>email trades</p>" + SIX + "<h2>DOLLAR DRIVERS</h2><p>email dollar</p>"
+           "<p><b>Themes:</b> 1 today</p><p>Full edition attached · gate on full file: PASS (36 items) · "
+           "60 seconds same as full file: PASS (24 items)</p></div>")
+
+
+def layout(full, body, *extra):
+    d = tempfile.mkdtemp()
+    f, b = os.path.join(d, "x_full.html"), os.path.join(d, "b.html")
+    open(f, "w").write(full); open(b, "w").write(body)
+    r = subprocess.run([sys.executable, "-I", CHK, f, "--match-body", b, *extra], capture_output=True, text=True)
+    return r.returncode, r.stdout, open(f).read(), f, b
+
+
+def expect(name, ok, detail=""):
+    global bad, extra_n
+    extra_n += 1
+    bad += not ok
+    print(("ok  " if ok else "FAIL") + " " + name + ("" if ok else f"\n{detail}"))
+
+
+extra_n = 0
+rc, out, new, f, b = layout(FULL109, BODY109)
+order = [new.find(x) for x in ("email trades", "Story 1 ", "email dollar", "THE FULL EDITION", "READ FIRST", "theme text", "TRADE BOOK [", ">FOOTER<")]
+expect("R109 email sections first, then the full edition", rc == 0 and -1 not in order and order == sorted(order), out + str(order))
+expect("R109 60 seconds printed once, email footer left out", new.count("Story 1 ") == 1 and "Full edition attached" not in new)
+expect("R109 phone width set, build copy kept", 'name="viewport"' in new and os.path.exists(f.replace("_full.html", "_full_build.html")))
+subprocess.run([sys.executable, "-I", CHK, f, "--match-body", b], capture_output=True)
+expect("R109 running it twice changes nothing", open(f).read() == new)
+rc, out, new, f, b = layout(FULL109, BODY109.replace("<h2>THE LAST 24H IN 60 SECONDS</h2>", "<table><tr><td><p><b>THE LAST 24H IN 60 SECONDS</b></p>")
+                            .replace("<h2>DOLLAR DRIVERS</h2>", "</td></tr></table><h2>DOLLAR DRIVERS</h2>"))
+expect("R109 heading inside the box is handled", "laid out like the email" in out and new.count("Story 1 ") == 1, out)
+rc, out, new, f, b = layout(FULL109, BODY109, "--no-arrange")
+expect("R109 --no-arrange leaves the file alone", new == FULL109)
+rc, out, new, f, b = layout(FULL109.replace("READ FIRST · today", "READ FIRST today").replace("<table>", "<div>").replace("</table>", "</div>"), BODY109)
+expect("R109 unexpected shape: file unchanged, edition not held up", rc == 0 and "NOT applied" in out and "THE FULL EDITION" not in new, out)
+gone = layout(FULL109, BODY109)[2]
+gone = re.sub(r'<h2 id="mt-\d+">DOLLAR DRIVERS</h2>', "", gone)
+code, out = run(gone)
+expect("R109 an email section never stands in for a missing full one", code == 2 and "DOLLAR DRIVERS" in out, out)
+print(f"completeness_check tests: {len(cases) + extra_n - bad} passed, {bad} failed")
 sys.exit(1 if bad else 0)
