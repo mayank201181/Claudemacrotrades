@@ -31,7 +31,10 @@ def discover(b,r):
     elif p['kind']=='ppac':
         u=next(u for u,label in links if label=='Current' and u.lower().endswith('.pdf') and 'dailyprice' in u.lower())
     elif p['kind']=='ca':
-        u=next(u for u,label in links if '/daily-quotidien/' in u and re.match('Gross domestic product by industry',label,re.I))
+        # Monthly bulletin only: the list also holds the yearly 'by industry: Provinces and territories' one.
+        u=next(u for u,label in links if '/daily-quotidien/' in u and re.match(r'Gross domestic product by industry,?\s+(?:'+'|'.join(calendar.month_name[1:])+r')\b',label,re.I))
+        # The release list links from the /n1 root without naming it.
+        if u.startswith('/daily-quotidien/'):u='/n1'+u
     else:
         u=next(u for u,label in links if label.lower()=='statistical tables' and re.search(r'\.xlsx(?:$|\?)',u,re.I))
     return urljoin(r['url'],u)
