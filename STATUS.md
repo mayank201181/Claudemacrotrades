@@ -2873,8 +2873,13 @@ a compliance view). Details in `docs/history.md`.
     watchdog and the weekly STATUS digest switched themselves and served 5.6.
     `trig_017iUMxgjqf6dxQzZ5GQzXCm` (Fable) not touched. `trig_01CWYwDisnMpHgVryxcx8ZDy` (Opus Takeaways) belongs to the
     thread "Make Opus Takeaways identical to Fable".
-    Not changed: switched-off tasks (set the model before switching one back on), and the "[Opus 5.5]" wording in the
-    Podcast, YouTube, deep dive and desk study subjects, the dashboard button and README. Labels only: those jobs run on 5.6.
+    Not changed: switched-off tasks (set the model before switching one back on).
+    SUBJECT LINES (owner's ask, 22 Dec): Podcast and YouTube digests say "[Opus 5.6]" from 23 Dec, deep dive from 24 Dec,
+    desk study from 27 Dec (PR #840). YouTube prompt read back byte-identical to the scripted text; the Podcast read-back
+    was checked by eye only. Pipeline Neon matched "[opus 5.5]" exactly, so `macro-pipeline-digest` PR #15 (owner's card
+    yes) now accepts any "[Opus ...]" tag; the Gemini rules docs on Drive accept both versions.
+    At the next model change: search every reader for the old subject tag before relabelling.
+    CHECK 23 Dec: Pipeline Neon's edition counts the Podcast and YouTube Opus copies.
     CHECK 22 Dec: the 09:12, 09:37 and 09:57 SGT runs served 5.6.
 129. **Opus Takeaways on Opus 5.6, identical to Fable (22 Dec 2026 SGT; owner's ask, thread "Make Opus Takeaways identical to
     Fable").** Task `trig_01CWYwDisnMpHgVryxcx8ZDy` runs claude-opus-5-6 with a loader ported from Fable's; subject and labels
