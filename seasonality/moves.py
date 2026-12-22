@@ -67,9 +67,11 @@ SWAP5 = dict(USD5YSOFR="US 5Y SOFR swap", CAD5YCORRA="Canada 5Y CORRA swap", EUR
              SGD5YSORA="Singapore 5Y SORA swap", INR5YMIBOR="India 5Y OIS", THB5YTHOR="Thailand 5Y THOR swap",
              MYR5YKLIBOR3M="Malaysia 5Y swap", MXN5YFTIIE="Mexico 5Y TIIE swap", CLP5YICP="Chile 5Y swap",
              COP5YIBR="Colombia 5Y swap")
-SWAP_CURVE = {"US": (1, 2, 10), "EU": (2,), "JP": (1, 2, 10, 30), "KR": (1, 2, 10), "IN": (2,), "AU": (10,),
-              "MX": (1, 2, 10), "PL": (2,), "CL": (2, 10), "CO": (2, 10)}
-SWAP_NAME = dict(COUNTRY, EU="Euro", MX="Mexico", PL="Poland", CL="Chile", CO="Colombia")
+SWAP_CURVE = {"US": (1, 2, 10, 30), "EU": (1, 2), "UK": (2, 10, 30), "JP": (1, 2, 5, 10, 30), "KR": (1, 2, 10), "IN": (1, 2),
+              "AU": (5, 10), "NZ": (2,), "MX": (1, 2, 10), "PL": (2,), "CZ": (2, 5), "HU": (2,), "ZA": (5,), "CL": (2, 10),
+              "CO": (2, 10)}
+SWAP_NAME = dict(COUNTRY, EU="Euro", MX="Mexico", PL="Poland", CZ="Czech", HU="Hungary", ZA="South Africa", CL="Chile",
+                 CO="Colombia")
 SLOPES = {c: ((2, 10), (5, 30), (10, 30)) for c in ("US", "DE", "UK", "JP", "CN")} | {"AU": ((2, 10),), "CA": ((2, 10),)}
 OAS = dict(BAMLC0A0CM="US investment grade spread", BAMLH0A0HYM2="US high yield spread",
            BAMLEMCBPIOAS="EM corporate spread")
@@ -192,7 +194,7 @@ def struck(name):
     if name == "Hungary 5Y swap":
         return "11:00 fixing"
     if "swap" in name or name.endswith(" OIS"):
-        return "median trade"       # of the day's trades reported to DTCC
+        return "median trade"       # of the whole day, History's: only when moves_swaps could not read the trades
     # The Bundesbank's yields. They stand in only until the day's futures settlement is out.
     return "midday fixing" if name.startswith("Germany ") else ""
 
@@ -353,21 +355,21 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
 
 
 # ---- build ------------------------------------------------------------------------------------------------------
-def build(index, rows, extra=outside_rows, swaps=moves_swaps.extend):
+def build(index, rows, extra=outside_rows, swaps=moves_swaps.replace):
     """(moves.json, what the next run needs from this one)."""
     asof = date.fromisoformat(index["asof"])
     history = {m["id"]: (m, d, c) for m, d, c in rows}
     try:
-        swaps(history)
-    except Exception as exc:  # noqa: BLE001 - the swaps then keep History's last session and show its date
-        print(f"Moves: the day's swap trades did not load ({type(exc).__name__})")
+        swaps(history, universe())
+    except Exception as exc:  # noqa: BLE001 - History's own medians then stand, and the rows say so
+        print(f"Moves: the swap trades did not load ({type(exc).__name__})")
     items = []
 
     def add(meta, group, name, d, c, doubt):
         s = core.Series(meta, d, c)
         if s.n >= 2:
-            items.append(row(meta["id"], group, name, s, meta.get("calendar", ""), asof, contract=struck(name),
-                             loose=meta.get("cadence") == "print", doubt=doubt))
+            items.append(row(meta["id"], group, name, s, meta.get("calendar", ""), asof,
+                             contract=meta.get("struck") or struck(name), loose=meta.get("cadence") == "print", doubt=doubt))
 
     for sid, (group, name) in universe().items():
         powers = DXY if sid == "DXY" else dollar_legs(sid) if group == "FX crosses" else None
@@ -405,7 +407,7 @@ def build(index, rows, extra=outside_rows, swaps=moves_swaps.extend):
                 missing=[x for x in missing if not any(r["name"] == x for r in ranked)]), kept
 
 
-def write(index, rows, out: Path, extra=outside_rows, swaps=moves_swaps.extend):
+def write(index, rows, out: Path, extra=outside_rows, swaps=moves_swaps.replace):
     doc, kept = build(index, rows, extra, swaps)
     out.mkdir(parents=True, exist_ok=True)
     for name, body in (("moves.json", doc), ("moves_kept.json", kept)):

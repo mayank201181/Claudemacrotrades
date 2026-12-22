@@ -3085,7 +3085,7 @@ a compliance view). Details in `docs/history.md`.
       3 and 4 of the sleeve's year-end prompt, which are skipped until its answer line says YES).
     Undo: "revert R112"; the older prompts are in project files `notes/audit_22dec2026/rollback/`.
 135. **Attention > Moves (22 Dec 2026 SGT; owner's ask, thread "Add Moves subtab to Attention").** Third view beside Attention
-    and Potential trades: about 340 markets with the move over 1, 2, 5, 10 and 20 sessions and its sigma, sortable on each.
+    and Potential trades: about 350 markets with the move over 1, 2, 5, 10 and 20 sessions and its sigma, sortable on each.
     LIVE: the view since 23:04 SGT 22 Dec (PR #877, Codex clear), data since 00:03 SGT 23 Dec, more markets with PR #885.
     σ = move / (1.2533 x usual day x √sessions). Usual day = mean absolute daily move over the month (1, 2, 5) or three months
     (10, 20) that ended before the move began, his definition; 1.2533 turns it into a standard deviation.
@@ -3094,7 +3094,7 @@ a compliance view). Details in `docs/history.md`.
     RULES: a commodity stays on one futures contract; the dollar index and the crosses are products of the dollar pairs at one
     17:00 New York close (Yahoo's own index close of 18 Dec sat 14bp away); no gap inside the 1 and 2 day columns; a close
     older than the edition's prints its date, more than five sessions old drops out; "second source differs on ..." names a
-    close that History's own checks dispute; a rate that is not a close says so ("median trade" for DTCC swaps, "11:00 fixing"
+    close that History's own checks dispute; a rate that is not a close says so ("late trades" for DTCC swaps, "11:00 fixing"
     for Hungary, "midday fixing" for Germany, which stands in only until the day's futures settlement is out).
     BEYOND HISTORY (`seasonality/moves_feeds.py`): all-issuer euro curve (ECB), VSTOXX, Singapore (MAS), Korea (Bank of Korea),
     2s10s for Hong Kong, Indonesia, Philippines and Thailand (ADB, whole bp), LME 3-month (Westmetall), iron ore and rubber
@@ -3107,11 +3107,20 @@ a compliance view). Details in `docs/history.md`.
     without it the next runs start again from `seasonality/moves_seed.json`. In the seed, days before the futures' own history
     are official daily changes, and Switzerland from 1 to 16 Dec 2026 is its future's path fitted to the bank's levels at both
     ends (the bank's December file replaces it in early January).
-    SWAPS TO THE SESSION JUST ENDED (`seasonality/moves_swaps.py`): DTCC posts the full report of a UTC day after midnight UTC, so
-    in the morning edition History's swaps stand one session behind and those of the Americas two. Moves reads the day that is
-    ending from DTCC's intraday files through History's own parser. Checked on 21 Dec 2026: 132 of 132 medians equal to the full
-    report's; a New York day read at 18:26 sat within 0.03bp of its final median at US 2, 5 and 10 years. If the read fails the
-    rows keep History's last session and show its date. History and the other tabs are not changed.
+    SWAP RATES (`seasonality/moves_swaps.py`) are read from DTCC's trades on every run, 140 days of reports in about 45 seconds,
+    not from History's medians: trades on trading venues only (bilateral ones within 5bp of them), one vote per venue and second,
+    strays more than 10bp from their neighbours in time out, then the median from 15:00 to 17:00 local or of the last three
+    before 17:00. Against the official curves of the US, UK, Japan, euro area and Canada (25 maturities, a year to 21 Dec 2026)
+    the daily change is off by 1.8bp (standard deviation, average of the 25; correlation 0.90) against 6.8bp and 0.51 for the
+    whole-day median. That made US 30Y, UK 2Y, 10Y and 30Y, Japan and Australia 5Y, euro and India 1Y, New Zealand 2Y, Czech 2Y
+    and 5Y, Hungary 2Y and South Africa 5Y usable. The day that is ending comes from DTCC's intraday files (the full report is
+    posted after midnight UTC; on 21 Dec both hold the same 1,059 trades), so swaps reach the session just ended. If the read
+    fails the rows fall back to History's medians and say "median trade".
+    FOUND ON THE WAY, for every tab that reads DTCC swap medians (History, Technicals, Drivers, laggards): the close is weighted
+    by notional over all trades, so a few large bilateral trades at old prices move it 30 to 130bp on some days. Days in the
+    year on which its change was more than 10bp off the official curve's: US 1Y 27, US 2Y 7, US 20Y 11, UK 5Y 19, Japan 10Y 14,
+    Japan 20Y 16. US 1Y on 17 Dec 2026 is one of them (68bp too low). Not changed there; the rule above
+    can be lifted from `moves_swaps.close`.
     FOUND ON THE WAY, for every other tab: History's German yields are the Bundesbank's midday fixings, so an afternoon move is
     booked a day late. The ECB day of 17 Dec 2026 shows it: Bund 10Y +4bp that day and +4bp the next, against +8 and -1 at the
     close; the two-day move to 21 Dec read +7bp against +2. Refinitiv's end-of-day 5Y and 10Y (Riksbank) are already in History

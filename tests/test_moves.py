@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from scripts.marketpack import marketpack
-from seasonality import core, moves, moves_feeds as feeds
+from seasonality import core, moves, moves_feeds as feeds, moves_swaps
 
 
 def series(closes, end="2026-12-21", **meta):
@@ -120,17 +120,27 @@ def enough_rows():
             for s in [series(100 + np.random.default_rng(i).normal(size=120).cumsum())]]
 
 
-def no_new_swaps(history):
+def no_new_swaps(history, ids):
     pass
 
 
-def test_the_table_is_built_without_the_days_swap_trades_when_they_do_not_load(capsys):
-    def down(history):
+def test_swaps_say_whether_they_are_the_late_trades_or_historys_median(capsys):
+    walk = series(zigzag(100, 1.0))
+    days, closes = [str(x) for x in walk.d], list(walk.c)
+    rows = [*enough_rows(), (dict(id="USD5YSOFR", unit="bp", asset_class="Rates", calendar=""), days, closes)]
+
+    def down(history, ids):
         raise OSError
 
-    rows = enough_rows()
-    doc, _ = moves.build(dict(asof="2026-12-21"), rows, lambda asof: ([], [], {}), down)
-    assert doc["count"] == len(rows) + 1 and "swap trades did not load (OSError)" in capsys.readouterr().out
+    def read(history, ids):
+        moves_swaps.replace(history, ids, lambda ids: {k: ("USD", dict(zip(days, closes))) for k in ("USD5YSOFR", "CRV_US_SWAP_30Y")})
+
+    def swaps(reader):
+        doc, _ = moves.build(dict(asof="2026-12-21"), rows, lambda asof: ([], [], {}), reader)
+        return {x["name"]: x["contract"] for x in doc["rows"] if "swap" in x["name"]}
+
+    assert swaps(read) == {"US 5Y SOFR swap": "late trades", "US 30Y swap": "late trades"}
+    assert swaps(down) == {"US 5Y SOFR swap": "median trade"} and "trades did not load (OSError)" in capsys.readouterr().out
 
 
 def test_a_row_that_can_be_ranked_beats_a_newer_one_that_cannot():
@@ -160,7 +170,7 @@ def test_the_midday_fixing_stands_in_only_until_the_settlement_is_out():
     assert german("2026-12-21") == curve | settled | {"30Y yield": ("2026-12-21", "FGBXH27")}
     assert german("2026-12-22") == curve | settled | {"30Y yield": ("2026-12-22", "midday fixing")}
     assert {n: moves.struck(n) for _, n in moves.universe().values() if moves.struck(n) and "Germany" not in n} == {
-        n: "11:00 fixing" if n.startswith("Hungary") else "median trade" for n in
+        n: "11:00 fixing" if n == "Hungary 5Y swap" else "median trade" for n in
         [*moves.SWAP5.values(), "US 5Y swap spread", "Euro 10Y Euribor swap", "Euro 30Y Euribor swap",
          *(f"{moves.SWAP_NAME[c]} {t}Y swap" for c, ts in moves.SWAP_CURVE.items() for t in ts)]}
 
