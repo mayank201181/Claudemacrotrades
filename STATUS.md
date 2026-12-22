@@ -2941,8 +2941,10 @@ a compliance view). Details in `docs/history.md`.
     spec paragraph 4.0, live on Drive `16JWnMloVfB7OcyXuBctpbgboV18teMlN`. Cards closed before 22 Dec stay in the record but never
     lower a probability, skip an idea or add a caveat; cards opened from 22 Dec 2026 are counted on their own line, and
     every Fable comparison uses the same dates. Entry gate and risk rules unchanged. To undo, upload `1vQURr8Er2llSg-Xcu9bcsEd8-ujqcLQe` again. A Fable
-    spec copy must keep 0.8 and 4.0. The book brake is the same rule in both books, each on its own record; whether Opus's
-    is measured from 22 Dec is on a card to the owner, unchanged until answered.
+    spec copy must keep 0.8 and 4.0. The book brake is the same rule in both books, each on its own record; on the
+    owner's card yes (22 Dec 12:13 SGT) R108 (opus scope, in force, `supabase/rules/R108_opus_brake_from_22dec.sql`) counts
+    Opus's only on cards opened from 22 Dec, same thresholds. Undo: "revert R108". The newest `opus_mt_spec_v1` on Drive
+    carries it.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
