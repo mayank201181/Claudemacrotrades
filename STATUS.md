@@ -2683,8 +2683,8 @@ a compliance view). Details in `docs/history.md`.
     Claude removed Astra's unrequested phone restack of the Trend grid (his 18 Dec layout kept; restack can return on his ask).
 
 115. **Gemini Carbon and Neon coverage upgrade (19 Dec 2026 SGT; owner's ask, thread "Improve Gemini Carbon and Neon
-    coverage", from Astra's 31-day Fable vs Carbon/Neon comparison).** Spot-checked 5 of Astra's claims in `dash.feeds`,
-    all held (no CNY fix-vs-estimate in either edition 15-19 Dec; Carbon dropped core PCE 19 Dec; neither had Korea's
+    coverage", from Astra's 31-day Fable vs Carbon/Neon comparison).** Checked 4 of Astra's claims in `dash.feeds`,
+    all held; its 128-item count was not verified (no CNY fix-vs-estimate in either edition 15-19 Dec; Carbon dropped core PCE 19 Dec; neither had Korea's
     1-20 day exports; Neon 18 Dec called the US-China truce extension "confirmed"). Did NOT paste Astra's ~3,000-word
     brief: a ~3.1k-char COVERAGE CHECK paragraph went at the top of the Carbon and Neon Gemini app prompts (comparator
     list: CNY fix vs estimate, flow streaks, poll vintage vs pricing, status words, FX expiries, SOFR-IORB; calendar
@@ -2698,6 +2698,10 @@ a compliance view). Details in `docs/history.md`.
     `bundle/` = main. All five editions read the bundle (Neon from 20 Dec, Pipeline Neon via macro-pipeline-digest #12).
     Found: FRED fredgraph.csv 403s from the cloud on 19 Dec, so the pack's CREDIT/FUNDING lines were n/a (NY Fed API
     works); passed to the market-pack owner.
+    22 Dec check (editions 20-22 Dec, text search only, figures not checked against outside sources): CNY fix vs
+    estimate, KOSPI foreign streak and core PCE are in both editions on all three days; Korea 1-20 day exports flagged
+    ahead, then reported, in both. Misses: Carbon had no "Coverage check:" footer on 20-21 Dec; Neon left out SOFR-IORB
+    on 22 Dec though the bundle carried it. No prompt change. OPEN: keep/adjust verdict Wed 30 Dec.
 
 116. **Sources tab groups the source feeds (19 Dec 2026 SGT; owner's ask, thread "Group source tabs under Sources").**
     Top bar loses YouTube, Podcast, Grok, Substack, Voices, Review (and from 19 Dec 16:40 SGT, his follow-up, Questions and Milton Berg, PR #786; Questions keeps the book switch); one `Sources ▾` button (before Health) opens a
