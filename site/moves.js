@@ -151,11 +151,12 @@
         'day’s reported trades, not a close. Bond and equity funds are adjusted for dividends.'),
       node('p', '', 'German yields, the French, Italian and Spanish 10 years and the Italian 2 year come from Eurex bond ' +
         'futures at the 17:15 Frankfurt settlement, so an ECB afternoon counts on its own day. The change is that of the most ' +
-        'held contract, as the yield of the bond that is cheapest to deliver into it. Until that settlement is out, German ' +
-        'rows are the Bundesbank’s and say “midday fixing”. Australia’s 3 and 10 year yields are the Sydney futures, which ' +
-        'quote a yield. The Swiss 10 year is the National Bank’s, set at 13:00 in Zurich. The Hong Kong, Indonesia, ' +
-        'Philippines and Thailand curves are the Asian Development Bank’s, in whole basis points. No free daily source was ' +
-        'found for New Zealand bond yields or the MOVE index.'),
+        'held contract, as the yield of the bond that is cheapest to deliver into it; over a month that can differ from the ' +
+        'cash benchmark by a few basis points. Until that settlement is out, German rows are the Bundesbank’s and say “midday ' +
+        'fixing”. Australia’s 3 and 10 year yields are the Sydney futures, which quote a yield. The Swiss 10 year is the ' +
+        'National Bank’s, set at 13:00 in Zurich. The Hong Kong, Indonesia, Philippines and Thailand curves are the Asian ' +
+        'Development Bank’s, in whole basis points. No free daily source was found for New Zealand bond yields or the MOVE ' +
+        'index.'),
       node('p', '', 'A dash means a session is missing, there is too little history, or the market did not move at all on most ' +
         'days. The 1 and 2 day columns allow no gap. The longer ones allow one missing close, and swaps two, because they ' +
         'print only when they trade. “Second source differs” names a close used here that is more than 2bp (yields), 0.25% ' +

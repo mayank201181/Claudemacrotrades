@@ -3107,10 +3107,11 @@ a compliance view). Details in `docs/history.md`.
     booked a day late. The ECB day of 17 Dec 2026 shows it: Bund 10Y +4bp that day and +4bp the next, against +8 and -1 at the
     close; the two-day move to 21 Dec read +7bp against +2. Refinitiv's end-of-day 5Y and 10Y (Riksbank) are already in History
     as the second source. Not changed there.
-    LIMITS: a futures yield also drifts toward spot, about 2bp a month for Italy; UK and euro AAA yields and Australia's 2Y and 5Y
-    arrive one to six sessions late from their official sources and say so; no free daily source for New Zealand bond yields,
-    MOVE, LNG or palm oil; Indonesian, Thai and Philippine outright yields and the SET appear once enough closes are stored
-    (from January).
+    LIMITS: a futures yield follows the cheapest bond, not the cash benchmark, and drifts toward spot (about 2bp a month
+    for Italy and France): France 10Y over the 20 days to 21 Dec reads -27.5bp against -21.8 for Refinitiv's benchmark,
+    Germany 10Y -8.6 on both; UK and euro AAA yields and Australia's 2Y and 5Y arrive one to six sessions late from their
+    official sources and say so; no free daily source for New Zealand bond yields, MOVE, LNG or palm oil; Indonesian, Thai
+    and Philippine outright yields and the SET appear once enough closes are stored (from January).
     BEFORE 2 FEB 2027, for every tab: the shared holiday tables know no Lunar New Year or other lunar holidays in 2027 for China,
     Taiwan, Hong Kong, India and Indonesia (QuantLib 1.44 and 1.44.1 both), so stale flags would fire through the closures.
     `holidays` 0.111 holds the official dates (China shut 5 to 12 Feb); the two pinned files still take 0.110. Moves already adds
