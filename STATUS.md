@@ -2988,6 +2988,13 @@ a compliance view). Details in `docs/history.md`.
     number, logic, coverage and live-price checkers, and the program must print PASS; footer "Fact check:" is required
     by the completeness check for Opus. Every claim line gets a reader (word-for-word copies of an input excepted).
     Limit: a checker can still misjudge a source. Fable's process untouched. "revert R111" removes the checkers.
+    DEEPER CAUSE found the same evening: with no forward print nearby, `vol/dtcc.py` inverts the premium at SPOT, so the
+    carry lands in the vol (USDJPY 1M 5.12 vs 6.2 and 1Y 4.94 vs 8.1 in the market pack). Such marks are now tagged on
+    the tab and never ranked. OPEN: take the forward from put-call parity or rate differentials and rebuild the history,
+    because the percentiles still compare against older marks priced the same way.
+    LIVE COPIES HAD DRIFTED: `deskpack.py` (17 Dec), `predmkt.py` (9 Dec), `scanner.py` and `marketpack.py` in project
+    files were behind main; all four synced 22 Dec 18:45 SGT (old copies in project files `backups/pre-r111-22dec/`).
+    `feeder.py` now brings each feed's scripts level with main before every build.
     CHECK Wed 23 Dec after 09:00 SGT: footer tally, send time, and an independent sample of numbers.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)

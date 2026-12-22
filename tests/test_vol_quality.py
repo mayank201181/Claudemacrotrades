@@ -29,3 +29,11 @@ def test_event_week_front_end_passes():
 def test_listed_index_vol_is_left_alone():
     assert problem(asset({126: (10.1, 1), 252: (4.94, 1)}, "Cboe VIX"), 252) is None
     assert problem(asset({252: (None, None)}), 252) is None
+
+
+def test_a_mark_inverted_at_spot_is_not_ranked():
+    a = asset({10: (5.3, 6), 21: (5.12, 9), 42: (6.25, 8)})
+    a["tenors"]["21"]["iv_info"].update(n=9, n_forward=0)
+    assert problem(a, 21) == "priced off spot, no forward"
+    a["tenors"]["21"]["iv_info"].update(n=9, n_forward=8)
+    assert problem(a, 21) is None
