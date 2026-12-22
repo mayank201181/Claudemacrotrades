@@ -52,6 +52,10 @@ Absent or null buckets still invalidate the affected total.
 2005, including weeks straddling New Year. MOF amounts enter YTD by the Saturday ending each reporting week. Percentiles rank the latest observation and the rolling sums (5 days / 1 week, 20 days / 4 weeks, 60 days / 13 weeks) against every same-length window
 in that history.
 
+**Chart sums:** `hist.sums` carries the rolling sums a reader can tick under a chart: 5 and 10 sessions, 3 months (60, the
+table's long window), 6 months (120), 1 year (250) and YTD from 1 January; weekly series have 2, 13, 26 and 52 weeks and
+YTD. The 20-session (4-week) line stays in `hist.mid`. A missing session breaks a line. Ticked lines share one scale.
+
 **Freshness:** each series is compared with the latest print its publisher should have made by now: Korea after
 19:30 SGT (Nextrade's after-market ends 19:00 SGT), Taiwan after 16:30 SGT, Hong Kong southbound after 17:30 SGT (HK
 and Shanghai both open), Vietnam after 17:00 SGT, the Philippines through the last session up to the latest Friday after 19:00 SGT (weekly

@@ -383,3 +383,21 @@ def test_flow_tables_do_not_share_the_attention_grid_class():
     # .af-grid in style.css is the Attention outcome grid (43rem, right-aligned): sharing it hid half this tab.
     page = (pathlib.Path(__file__).resolve().parents[1] / "site" / "asiaflows.js").read_text()
     assert not re.search(r"""["' ]af-(grid|toolbar|context|notice)""", page)
+
+
+def test_chart_sums_follow_the_table_and_restart_each_year():
+    d = [str(x) for x in B.weekdays(dt.date(2024, 1, 1), dt.date(2026, 12, 18))]
+    v = [float(i % 7 - 3) for i in range(len(d))]
+    spec = dict(id="x", src="nsdl", key="equity", ccy="INR", freq="daily", fx_sign=1)
+    st = B.stats(spec, list(zip(d, v)), {}, dt.date(2026, 12, 18))
+    h = st["hist"]
+    assert {len(x) for x in h["sums"].values()} == {len(h["d"])} == {260}
+    assert (h["sums"]["s5"][-1], h["sums"]["m3"][-1], h["sums"]["ytd"][-1]) == (st["sum_short"], st["sum_long"], st["ytd"])
+    assert h["sums"]["y1"][-1] == sum(v[-250:]) and None not in h["sums"]["y1"]
+    first = next(i for i, x in enumerate(h["d"]) if x >= "2026")
+    assert h["sums"]["ytd"][first] == h["v"][first]
+
+
+def test_running_ytd_never_bridges_a_gap_or_a_late_start():
+    d = ["2025-06-02", "2025-06-03", "2026-01-01", "2026-01-02", "2026-01-05", "2027-01-01"]
+    assert B.running_ytd(d, [1, 2, 3, None, 5, 6]) == [None, None, 3, None, None, 6]
