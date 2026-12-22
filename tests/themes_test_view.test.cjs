@@ -18,9 +18,9 @@ const DAY = {
       item(1, { b: 'See [the <b>paper</b>](https://a.test/x?y=1&z="2") and [bad](javascript:alert(1)).', mv: ['Aaa +1%, 2.0 times normal'],
         att: [{ go: 'technicals', t: 'Aaa at a high' }, { go: 'nowhere', t: 'Not a tab' }], late: 'It moved.',
         src: [{ k: 'News', who: 'Wire', t: 'one', u: 'javascript:alert(1)' }, { k: 'YouTube', who: 'A & B', t: 'two', u: 'https://v.test/1' }, { k: 'YouTube', who: 'C', t: 'three', u: null }],
-        fresh: 'New: this.', priced: 'Priced: that.' }),
+        more: 'Detail with [a link](https://m.test/1) and <i>tags</i>.', fresh: 'New: this.', priced: 'Priced: that.' }),
       item(2, { g: '<img src=x>' })] },
-    { id: 'd2', label: 'Second day', items: [item(3, { day: 'Day 2' })] },
+    { id: 'd2', label: 'Second day', items: [item(3, { day: 'Day 2', more: 'Only a detail.' })] },
     { id: 'empty', label: 'Nothing here', items: [] }],
   key: 'Key line',
 };
@@ -70,7 +70,12 @@ function load(url, storage = {}, days = [DAY]) {
   assert.equal(one.querySelector('.tt-text a').textContent, 'the <b>paper</b>');
   assert.ok(one.textContent.includes('[bad](javascript:alert(1))'), 'a link that is not a web address shows as typed');
   // Sources by kind in a fixed order, what is new and what is priced, and the morning number.
-  assert.match(one.querySelector('.tt-src summary').textContent, /Sources \(3\)\s+YouTube 2 · News/);
+  assert.match(one.querySelector('.tt-src summary').textContent, /More, and sources \(3\)\s+YouTube 2 · News/);
+  // The detail stands first behind the button, escaped, with its link; an item can have a detail and no source.
+  const more = one.querySelector('.tt-src .rich').firstElementChild;
+  assert.equal(more.tagName, 'P'); assert.equal(more.textContent, 'Detail with a link and <i>tags</i>.');
+  assert.equal(more.querySelector('a').getAttribute('href'), 'https://m.test/1');
+  assert.equal(body.querySelector('#tt-3 .tt-src summary .tt-btn').textContent, 'More');
   assert.deepEqual([...one.querySelectorAll('.tt-src h4')].map((x) => x.textContent), ['YouTube', 'News', 'New against repeated', 'Priced and positioned']);
   assert.match(one.querySelector('.tt-src').textContent, /Item 11 in this morning's edition/);
   assert.equal(body.querySelector('#tt-2 .tt-src'), null, 'no empty Sources button');

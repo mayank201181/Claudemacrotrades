@@ -12,6 +12,19 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+**23 Dec 2026, 03:03 SGT — Gemini writes themes, not trade ideas.** On 22 Dec he set trade ideas aside for the Claude books
+and asked for the same in Gemini: take the idea generation out, let the themes part do more, and do not copy the Claude
+prompt over. Each Gemini prompt was therefore edited where it stood (Carbon, Neon, Marker, the Sunday structural book and the
+three intraday tasks, seven in all): the paragraphs that ask for proposals went out, one paragraph on the list of themes by
+age of the news went in, and the rest was left alone. Every prompt was read back from the page after saving. Pipeline Neon is
+code, so it got a themes edition of its own (`macro-pipeline-digest` PR #16): eight batches read every feed to its end into
+numbered stories, one call merges them into themes, and a second look goes over every story left out. Three full runs without
+email on the inputs of 22 Dec gave 75 to 82 themes from 260 to 303 stories; the last passed all send checks, the accuracy
+check and the dashboard parser. Those runs also showed three older faults, all fixed: tactical trades missing since the Marker
+changed its row format, CFTC positioning dropped since the CFTC went to two reports a week, and Friday's US yields printed as
+Monday's closes because the Marker now refreshes only the JSON block of its state file. The dashboard fix that records how
+Gemini's trades close (PR #882) is built and reviewed, and waits for his yes because it changes the record.
+
 **23 Dec 2026, SGT night of 22 to 23 Dec: Moves view in Attention.** He asked at 22:47 SGT for the biggest vol-adjusted moves
 across about 200 markets, on 1, 2, 5, 10 and 20 days, with volatility taken from the average daily move of the last month or
 three. PR #877 put the view live at 23:04 SGT and the first edition landed at 00:03 SGT with 285 markets. Rebuilding that

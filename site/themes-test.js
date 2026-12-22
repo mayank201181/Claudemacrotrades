@@ -5,7 +5,7 @@
 // Payload: { date, title, basis, evening: { asof, levels: [[name, level, change]] }, next48: [{ day, rows: [[time, text]] }],
 //   check: { note, groups: [{ h, rows: [[market, move, times normal, note]] }] }, groups: [{ id, label, sub, items }], key,
 //   cov: [{ s: source, given, full, skim, finds, items, note }], left: [{ t, who, why, topic, u }] }
-// Item: { n, was, g: first line, b: body, day, age, why, mv: [text], att: [{ go: tab, t }], late, src: [{ k, who, t, u }], fresh, priced }
+// Item: { n, was, g: first line, b: body, day, age, why, mv: [text], att: [{ go: tab, t }], late, src: [{ k, who, t, u }], more, fresh, priced }
 // Compare payload: { title, basis, note, versions: [{ id, name, note, page: 'fable' | 'opus' }],
 //   groups: [{ h, sub, rows: [{ s: story, big, note, have: { [version id]: its place there, '' missed, 'later' not out yet } }] }] }
 (function () {
@@ -34,10 +34,10 @@
   }
   function sources(it) {
     const src = arr(it.src), kinds = countKinds(src);
-    if (!src.length && !it.fresh && !it.priced) return '';
+    if (!src.length && !it.more && !it.fresh && !it.priced) return '';
     const one = (s) => `<li>${web(s.u) ? `<a href="${esc(web(s.u))}" target="_blank" rel="noopener noreferrer"><b>${esc(s.who)}</b></a>` : `<b>${esc(s.who)}</b>`}: ${text(s.t)}</li>`;
-    return `<details class="tt-src"><summary><span class="tt-btn">Sources${src.length ? ` (${src.length})` : ''}</span> <span class="muted small">${kinds.map(([k, c]) => `${esc(k)}${c > 1 ? ` ${c}` : ''}`).join(' · ')}</span></summary>
-      <div class="rich">${kinds.map(([k]) => `<h4>${esc(k)}</h4><ul>${src.filter((s) => s.k === k).map(one).join('')}</ul>`).join('')}
+    return `<details class="tt-src"><summary><span class="tt-btn">${it.more ? (src.length ? 'More, and sources' : 'More') : 'Sources'}${src.length ? ` (${src.length})` : ''}</span> <span class="muted small">${kinds.map(([k, c]) => `${esc(k)}${c > 1 ? ` ${c}` : ''}`).join(' · ')}</span></summary>
+      <div class="rich">${it.more ? `<p>${text(it.more)}</p>` : ''}${kinds.map(([k]) => `<h4>${esc(k)}</h4><ul>${src.filter((s) => s.k === k).map(one).join('')}</ul>`).join('')}
       ${it.fresh ? `<h4>New against repeated</h4><p>${text(it.fresh)}</p>` : ''}
       ${it.priced ? `<h4>Priced and positioned</h4><p>${text(it.priced)}</p>` : ''}
       ${it.was ? `<p class="muted small">Item ${esc(it.was)} in this morning's edition.</p>` : ''}</div></details>`;
