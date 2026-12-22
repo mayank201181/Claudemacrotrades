@@ -12,6 +12,27 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+**23 Dec 2026, SGT night of 22 to 23 Dec: Moves view in Attention.** He asked at 22:47 SGT for the biggest vol-adjusted moves
+across about 200 markets, on 1, 2, 5, 10 and 20 days, with volatility taken from the average daily move of the last month or
+three. PR #877 put the view live at 23:04 SGT and the first edition landed at 00:03 SGT with 285 markets. Rebuilding that
+edition from outside sources matched the indices, Treasuries, gilts, JGBs, volatility indices and all but 12 of 290 cross moves.
+It also found what PR #885 fixes. The dollar index came from a Yahoo close struck hours before 17:00 New York, 14bp from where
+the index stood, so the index and the crosses are now built from the dollar pairs. A closed session inside a 1 or 2 day window
+passed as a longer move, so those columns allow no gap. Closes that History's own second source disputes now carry the date of
+the dispute. The same PR adds the markets he would miss first: Spain, Italy, Switzerland, the euro spreads, Singapore, Korea,
+Asian curves, iron ore, rubber, the LME metals, the December 2027 oil contracts and what fed funds and the Australian and New
+Zealand bills price for December 2027.
+
+Euro area yields took the most work. The Bundesbank fixes at midday: its yields catch about 60% of a day's move on the day
+and the rest on the next, so the ECB afternoon of 17 December landed on the 18th. The Bank of Spain reads early too (it
+missed the payrolls rally of 4 December), and the Bank of Italy releases a month at a time. Germany, France, Italy and Spain
+therefore come from the Eurex bond futures at the 17:15 settlement. A first version priced each future as its own 6%
+notional bond, which put the Bund 31bp under the official 10Y and made its moves a tenth too large. Eurex's list of
+deliverable bonds and conversion factors settles it: the cheapest bond to deliver gave 3.19% on 21 December against the
+Bundesbank's 3.20%. Switzerland reads the National Bank's own feed of the last five days. The Reserve Bank of Australia
+posts its yields once a week, so the 3Y and 10Y come from the ASX futures, whose daily changes match the bank's with a 0.999
+correlation.
+
 **17 Dec 2026, 12:47 SGT — one direction across the daily book and the durable sleeve (R96).** He asked whether a new
 Fable card conflicted with a durable sleeve card on the same underlying. It did. R14 already forbade both sides inside one
 book, but R24 item 3 said R14 applied "inside each book, not across them" and R27 made a sleeve conflict "information

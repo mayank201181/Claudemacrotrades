@@ -106,6 +106,20 @@ read the same text and withhold it when over 20 hours old (so a failed morning p
 `scripts/deskpack/deskpack.py` and `scripts/bundle/bundle.py` together after review and merge.
 See the [offline replay](research/c11/desk.md) for checks and coverage rules.
 
+### Attention > Moves
+
+`seasonality/moves.py` runs inside the History job and writes `moves.json` to `seasonality-data`: about 300 markets, each
+with its move over 1, 2, 5, 10 and 20 sessions and that move divided by the market's own usual day. Its docstring holds
+the formula. The file carries moves, dates and counts, never a level. `seasonality/moves_feeds.py` reads the official
+files that History does not store (central banks, the ADB, the LME price table, SGX, Eurex, ASX). Germany, France, Italy and
+Spain come from Eurex bond futures at the 17:15 Frankfurt settlement, priced off the bond that is cheapest to deliver, because
+the Bundesbank's yields are midday fixings; Australia's 3Y and 10Y and the Australian and New Zealand bills from ASX futures.
+Eurex answers one product and day a call, 30 seconds apart (about eight minutes a run), the Bank of Korea ten rows a call, ASX
+one report a day and the Swiss National Bank five days, so `moves_kept.json` beside `moves.json` keeps the daily changes and a
+run asks only for new days. `site/moves.js` draws it. To add a market, add its History id to the lists at the top of
+`moves.py`, a reader to `OFFICIAL` in `moves_feeds.py`, or a future to `EUREX` there.
+`tests/moves_browser.cjs` checks the page at three widths.
+
 ### Technicals asset charts
 
 The chart uses the vendored TradingView Lightweight Charts 5.3.0 (Apache-2.0, 62,346 bytes gzipped) for candlesticks, touch zoom and drag. Apache ECharts also supported both gestures at 368,202 bytes. uPlot needs extra candle and gesture code, and Plotly Finance panned without scaling in the pinch test.

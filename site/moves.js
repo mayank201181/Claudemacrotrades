@@ -22,6 +22,7 @@
   const day = s => dateText.format(new Date(s)).replace(',', '');
   const signed = (v, d) => (Number(v.toFixed(d)) > 0 ? '+' : '') + (Number(v.toFixed(d)) === 0 ? (0).toFixed(d) : v.toFixed(d));
   const sigma = v => fin(v) ? signed(v, 1) + 'σ' : '—';
+  const big = v => fin(v) && Number(Math.abs(v).toFixed(1)) >= 2;      // whatever the table prints as 2.0
   const move = (v, unit) => !fin(v) ? '' : unit === '%' ? signed(v, Math.abs(v) >= 9.995 ? 1 : 2) + '%'
     : signed(v, 1) + (unit === 'bp' ? 'bp' : ' pts');
 
@@ -81,7 +82,7 @@
     const count = g => d.rows.filter(r => g ? r.group === g : r.group !== 'FX crosses').length;
     const rows = pick(d.rows, ui), h = HORIZONS[ui.h];
     const scope = pick(d.rows, {...ui, way: 0}).filter(r => fin(r.sigma[ui.h]));
-    const big = scope.filter(r => Math.abs(r.sigma[ui.h]) >= 2).length;
+    const many = scope.filter(r => big(r.sigma[ui.h])).length;
 
     const filters = node('div', 'att-filters mv-filters');
     filters.append(
@@ -110,11 +111,12 @@
       if (small) name.append(node('small', 'muted', small));
       if (r.last < d.asof) name.append(node('small', 'warn', `${day(r.last)} close` +
         (r.behind ? `, stale by ${r.behind} session${r.behind === 1 ? '' : 's'}` : ' (market closed since)')));
-      if (r.note) name.append(node('small', 'warn', r.note));
+      if (r.last > d.asof) name.append(node('small', 'muted', `${day(r.last)} close`)); // an Asian close, on a daytime rebuild
+      if (r.disputed?.length) name.append(node('small', 'warn', `second source differs on ${r.disputed.map(day).join(', ')}`));
       tr.append(name);
       HORIZONS.forEach((n, i) => {
         const s = r.sigma[i], td = node('td', 'num' + (i === ui.h ? ' mv-on' : ''));
-        const value = node('strong', !fin(s) ? 'muted' : Math.abs(s) >= 2 ? 'mv-big' : '', sigma(s));
+        const value = node('strong', !fin(s) ? 'muted' : big(s) ? 'mv-big' : '', sigma(s));
         td.append(value, node('small', '', move(r.move[i], r.unit)));
         if (fin(s) && Math.abs(s) >= .05) {
           td.classList.add(s > 0 ? 'mv-up' : 'mv-down');
@@ -127,7 +129,7 @@
     const wrap = node('div', 'mv-wrap');
     wrap.append(table);
     box.replaceChildren(filters,
-      node('p', 'small', `${big} of ${scope.length} moved 2σ or more over ${h} day${h > 1 ? 's' : ''}.` +
+      node('p', 'small', `${many} of ${scope.length} moved 2σ or more over ${h} day${h > 1 ? 's' : ''}.` +
         (ui.group ? '' : ' FX crosses have their own list, so one currency does not fill the top.')), wrap);
     if (!rows.length) box.append(node('p', 'muted', 'No markets match.'));
     if (rows.length > SHOWN) {
@@ -142,9 +144,23 @@
       node('p', '', 'σ = the move divided by the market’s usual day, scaled by the square root of the number of days so the ' +
         'five columns compare. The usual day is the average daily move over the month (1, 2, 5 days) or three months (10, ' +
         '20 days) before the move began, times 1.25 to turn an average move into a standard deviation.'),
-      node('p', '', 'Yields, swaps, curves and spreads are in basis points: up means a higher yield or a wider spread. Volatility ' +
-        'indices are in points. FX is the 17:00 New York close. Each commodity stays on one futures contract throughout. Bond ' +
-        'and equity funds are adjusted for dividends. A dash means a session is missing or there is too little history.'));
+      node('p', '', 'Yields, swaps, curves, spreads, fed funds and bank bills are in basis points: up means a higher yield or a ' +
+        'wider spread. Volatility indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses ' +
+        'are built from the dollar pairs at that close. Each commodity stays on one futures contract throughout, except the ' +
+        'London Metal Exchange metals, which are the official 3-month price set at midday. Swap rates are the median of the ' +
+        'day’s reported trades, not a close. Bond and equity funds are adjusted for dividends.'),
+      node('p', '', 'German yields, the French, Italian and Spanish 10 years and the Italian 2 year come from Eurex bond ' +
+        'futures at the 17:15 Frankfurt settlement, so an ECB afternoon counts on its own day. The change is that of the most ' +
+        'held contract, as the yield of the bond that is cheapest to deliver into it; over a month that can differ from the ' +
+        'cash benchmark by a few basis points. Until that settlement is out, German rows are the Bundesbank’s and say “midday ' +
+        'fixing”. Australia’s 3 and 10 year yields are the Sydney futures, which quote a yield. The Swiss 10 year is the ' +
+        'National Bank’s, set at 13:00 in Zurich. The Hong Kong, Indonesia, Philippines and Thailand curves are the Asian ' +
+        'Development Bank’s, in whole basis points. No free daily source was found for New Zealand bond yields or the MOVE ' +
+        'index.'),
+      node('p', '', 'A dash means a session is missing, there is too little history, or the market did not move at all on most ' +
+        'days. The 1 and 2 day columns allow no gap. The longer ones allow one missing close, and swaps two, because they ' +
+        'print only when they trade. “Second source differs” names a close used here that is more than 2bp (yields), 0.25% ' +
+        '(prices) or 0.1% (FX) away from another source, with nothing yet to say which is right.'));
     const list = (title, items) => {
       if (items?.length) notes.append(node('p', '', title + ' ' + items.map(x => typeof x === 'string' ? x :
         `${x.name} (${day(x.last)})`).join(', ') + '.'));

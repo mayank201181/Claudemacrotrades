@@ -3,12 +3,13 @@ from datetime import date, datetime
 import json
 import math
 from types import SimpleNamespace
+from urllib.error import HTTPError
 
 import numpy as np
 import pytest
 
 from scripts.marketpack import marketpack
-from seasonality import core, moves
+from seasonality import core, moves, moves_feeds as feeds
 
 
 def series(closes, end="2026-12-21", **meta):
@@ -54,8 +55,18 @@ def test_percent_yields_are_reported_in_basis_points():
 def test_missing_sessions_are_not_a_one_day_move():
     s = series(zigzag(100, 1.0))
     cut = core.Series(s.meta, np.delete(s.d, -2), np.delete(s.c, -2))
-    assert moves.measure(cut)[1] is None
-    assert moves.measure(cut, loose=True)[1] is not None
+    for loose in (False, True):  # a swap that did not print yesterday has no one-day move either
+        got = moves.measure(cut, loose=loose)
+        assert got[1] is None and got[2] is None and got[5] is not None
+    two = core.Series(s.meta, np.delete(s.d, [-2, -4]), np.delete(s.c, [-2, -4]))
+    assert moves.measure(two)[5] is None and moves.measure(two, loose=True)[5] is not None
+
+
+def test_holidays_the_settlement_tables_miss_are_not_gaps():
+    count = lambda calendar: moves.sessions_between(calendar, date(2027, 2, 1), date(2027, 2, 10))  # noqa: E731
+    assert [count(x) for x in ("", "CNY", "TWD", "CNY+INR")] == [7, 3, 0, 3]
+    assert moves.sessions_between("CNY", date(2026, 12, 18), date(2026, 12, 22)) == 2
+    assert moves.sessions_between("KRW", date(2026, 7, 16), date(2026, 7, 20)) == 1      # Constitution Day
 
 
 def test_no_sigma_when_the_market_does_not_move():
@@ -86,19 +97,55 @@ def test_slopes_need_the_same_date():
     d = ["2026-12-17", "2026-12-18", "2026-12-21"]
     meta = lambda: dict(unit="%", calendar="")  # noqa: E731
     history = {"CRV_US_GOV_2Y": (meta(), d[:2], [4.0, 4.1]), "CRV_US_GOV_10Y": (meta(), d, [4.5, 4.7, 4.9])}
-    (_, name, days, closes), = list(moves.slopes(history))
-    assert name == "US 2s10s curve" and days == d[:2] and closes == pytest.approx([50, 60])
+    (_, name, days, closes, doubt), = list(moves.slopes(history))
+    assert name == "US 2s10s curve" and days == d[:2] and closes == pytest.approx([50, 60]) and not doubt
 
 
 def test_build_ranks_current_and_lists_late():
     rows = []
     for k in [*moves.USD_PAIRS, *moves.CROSSES, *moves.INDICES]:
-        s = series(zigzag(120, 1.0), end="2026-11-30" if k == "USDIDR" else "2026-12-21")
+        walk = 100 + np.random.default_rng(len(rows)).normal(size=120).cumsum()
+        s = series(walk, end="2026-11-30" if k == "USDIDR" else "2026-12-21")
         rows.append((dict(id=k, unit="price", asset_class="FX", calendar="", status="ok"), [str(x) for x in s.d], list(s.c)))
-    doc = moves.build(dict(asof="2026-12-21"), rows, lambda asof: ([], ["CL"]))
-    assert doc["count"] == len(rows) - 1 == len(doc["rows"])
-    assert [x["name"] for x in doc["late"]] == ["USD/IDR"] and doc["missing"] == ["CL"]
+    doc, kept = moves.build(dict(asof="2026-12-21"), rows, lambda asof: ([], ["WTI crude", "S&P 500"], dict(front={})))
+    assert doc["count"] == len(rows) == len(doc["rows"])    # one pair is late, the dollar index is built from six
+    assert [x["name"] for x in doc["late"]] == ["USD/IDR"] and doc["missing"] == ["WTI crude"] and kept == dict(front={})
     assert doc["horizons"] == [1, 2, 5, 10, 20] and "c" not in doc["rows"][0]
+
+
+def test_a_row_that_can_be_ranked_beats_a_newer_one_that_cannot():
+    rows = [(dict(id=k, unit="price", asset_class="FX", calendar="", status="ok"), [str(x) for x in s.d], list(s.c))
+            for i, k in enumerate(moves.USD_PAIRS + moves.CROSSES + list(moves.INDICES))
+            for s in [series(100 + np.random.default_rng(i).normal(size=120).cumsum())]]
+    young = series([3.6, 3.7], end="2026-12-22", unit="%", asset_class="Rates")
+    rows.append((dict(id="CRV_KR_GOV_10Y", unit="%", asset_class="Rates", calendar=""), [str(x) for x in young.d], [3.6, 3.7]))
+    more = [moves.row("KTB10Y", "Bonds", "Korea 10Y yield", series(zigzag(100, 1.0)), "", date(2026, 12, 21))]
+    doc, _ = moves.build(dict(asof="2026-12-21"), rows, lambda asof: (more, [], {}))
+    assert [x["id"] for x in doc["rows"] if x["name"] == "Korea 10Y yield"] == ["KTB10Y"] and not doc["short"]
+
+
+def test_the_midday_fixing_stands_in_only_until_the_settlement_is_out():
+    rows = [(dict(id=k, unit="price", asset_class="FX", calendar="", status="ok"), [str(x) for x in s.d], list(s.c))
+            for i, k in enumerate(moves.USD_PAIRS + moves.CROSSES + list(moves.INDICES))
+            for s in [series(100 + np.random.default_rng(i).normal(size=120).cumsum())]]
+    for tenor, end in (("10Y", "2026-12-21"), ("30Y", "2026-12-22")):
+        fixing = series(zigzag(100, .02, 3.0), end=end)
+        rows.append((dict(id=f"CRV_DE_GOV_{tenor}", unit="%", asset_class="Rates", calendar=""), [str(x) for x in fixing.d],
+                     list(fixing.c)))
+
+    def german(asof):
+        more = [moves.row(k, "Bonds", name, series(zigzag(100, 1.0)), "", date.fromisoformat(asof), contract=k + "H27")
+                for k, name in (("FGBL", "Germany 10Y yield"), ("FGBX", "Germany 30Y yield"))]
+        doc, _ = moves.build(dict(asof=asof), rows, lambda _: (more, [], {}))
+        return {x["name"][8:]: (x["last"], x["contract"]) for x in doc["rows"] if x["name"].startswith("Germany")}
+
+    curve = {"10s30s curve": ("2026-12-21", "midday fixing")}
+    settled = {"10Y yield": ("2026-12-21", "FGBLH27")}
+    assert german("2026-12-21") == curve | settled | {"30Y yield": ("2026-12-21", "FGBXH27")}
+    assert german("2026-12-22") == curve | settled | {"30Y yield": ("2026-12-22", "midday fixing")}
+    assert {n: moves.struck(n) for _, n in moves.universe().values() if moves.struck(n) and "Germany" not in n} == {
+        n: "11:00 fixing" if n.startswith("Hungary") else "median trade" for n in
+        [*moves.SWAP5.values(), "US 5Y swap spread", *(f"{moves.SWAP_NAME[c]} {t}Y swap" for c, ts in moves.SWAP_CURVE.items() for t in ts)]}
 
 
 def test_forming_session_is_dropped_and_dividends_are_not_moves():
@@ -113,3 +160,344 @@ def test_forming_session_is_dropped_and_dividends_are_not_moves():
     meta, raw = moves.chart(fake, "HYG", adjusted=True)
     dates, closes, _ = moves.bars(marketpack, meta, raw, stamps[-1] + 120, "US", False)
     assert dates[-1] == date(2026, 12, 21) and closes == [99, 99, 99]
+
+
+def fx(closes, dates, **meta):
+    return dict(unit="price", asset_class="FX", calendar="FX") | meta, dates, closes
+
+
+def test_crosses_and_the_dollar_index_come_from_pairs_struck_together():
+    d = ["2026-12-17", "2026-12-18", "2026-12-21"]
+    history = {k: fx([1.0, 1.0, 1.0], d) for k in moves.DXY}
+    history |= {"EURUSD": fx([1.0, 1.0, 1.01], d), "USDJPY": fx([150.0, 150.0, 151.5], d), "USDNOK": fx([10.0, 10.0, 10.1], d)}
+    last = lambda name: (lambda c: c[-1] / c[-2] - 1)(moves.basket(history, name)[2])  # noqa: E731
+    assert last(moves.dollar_legs("EURJPY")) == pytest.approx(1.01 * 1.01 - 1)
+    assert last(moves.dollar_legs("NOKJPY")) == pytest.approx(0, abs=1e-12)
+    assert last(moves.DXY) == pytest.approx(1.01 ** -.576 * 1.01 ** .136 - 1)
+    assert sum(abs(p) for p in moves.DXY.values()) == pytest.approx(1)
+    assert moves.basket(history, moves.dollar_legs("EURPLN")) is None       # falls back to History's own cross
+    history["USDJPY"] = fx([150.0, 151.5], [d[0], d[2]], calendar="FX+JPY")
+    meta, days, _, _ = moves.basket(history, moves.dollar_legs("EURJPY"))
+    assert days == [d[0], d[2]] and meta["calendar"] == "FX+JPY"
+
+
+def found(check, verdict, reason, *dates):
+    return dict(check=check, verdict=verdict, reason=reason, dates=list(dates))
+
+
+def test_only_an_open_dispute_on_a_close_in_use_is_shown():
+    meta = dict(accuracy=dict(verdicts=dict(groups=[
+        found("secondary", "UNRESOLVED", "close_mismatch", "2009-01-05", "2026-12-16", "2026-12-18"),
+        found("secondary", "EXPLAINED", "different_cut", "2026-12-21"),
+        found("secondary", "UNRESOLVED", "alternate_outlier", "2026-12-14"),
+        found("jumps", "UNRESOLVED", "unconfirmed_move", "2026-12-21"),
+        found("gaps", "UNRESOLVED", "missing_sessions", "2026-12-21")])))
+    assert moves.doubts(meta) == {"2009-01-05", "2026-12-16", "2026-12-18"} and moves.doubts({}) == set()
+    s = series(zigzag(120, 1.0))
+    # 18 December starts the one-day move. 16 December starts none of the five windows.
+    assert moves.row("Y", "FX", "y", s, "", date(2026, 12, 21), doubt=moves.doubts(meta))["disputed"] == ["2026-12-18"]
+    assert "disputed" not in moves.row("Y", "FX", "y", s, "", date(2026, 12, 21))
+
+
+def test_vstoxx_file(monkeypatch):
+    monkeypatch.setattr(feeds, "fetch", lambda url: b"Date;Symbol;Indexvalue\r\n18.12.2026;V2TX;16.6\r\n21.12.2026;V2TX;15.9\r\n")
+    vol, = feeds.vstoxx(date(2026, 12, 21))
+    assert vol[4] == [date(2026, 12, 21)] and vol[5] == [15.9]
+
+
+def today(y, m, d):
+    return type("Day", (date,), dict(today=classmethod(lambda c: date(y, m, d))))
+
+
+def test_singapore_and_adb_curves(monkeypatch):
+    head = "SGS Prices and Yields\n\n,,,2-Year,5-Year,10-Year,30-Year\n"
+    page = ('<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="a+/=" />'
+            '<select name="x$StartYearDropDownList"><option selected="selected" value="2025">2025</option></select>'
+            '<select name="x$EndYearDropDownList"><option value="2025">2025</option>\n<option selected="selected" '
+            'value="2026">2026</option></select><select name="x$EndMonthDropDownList"><option selected="selected" value="11">')
+    sent = {}
+
+    def fetch(url, form=None, **k):
+        if "adb.org" in url:
+            assert "years=2026%5E2027" in url
+            return b'Economy,Date,"Spread"\nHK,2026-12-31,15.0000\nHK,2027-01-04,17.0000\nHK,2026-01-01,70.0000\nVN,2027-01-04,73.0000\n'
+        sent.update(form or {})
+        return (head + "2026,Dec,31,2.03,2.00,2.15,2.28\n2027,Jan,04,2.05,2.04,2.20,2.32\n,,05,2.06,,2.21,2.33\n").encode(
+        ) if form else page.encode()
+    monkeypatch.setattr(feeds, "date", today(2027, 1, 5))
+    monkeypatch.setattr(feeds, "fetch", fetch)
+    got = {x[2]: x for x in feeds.singapore(date(2026, 12, 1))}
+    assert sent["__VIEWSTATE"] == "a+/=" and {k.split("$")[-1][:-12]: str(v) for k, v in sent.items() if "Month" in k or
+        "YearDrop" in k} == dict(StartYear="2026", StartMonth="12", EndYear="2026", EndMonth="11")
+    assert got["Singapore 10Y yield"][4] == [date(2026, 12, 31), date(2027, 1, 4)]
+    assert got["Singapore 10Y yield"][5] == pytest.approx([215, 220])
+    assert got["Singapore 2s10s curve"][5] == pytest.approx([12, 15]) and len(got) == 5
+    curves = {x[2]: x for x in feeds.adb_slopes(date(2026, 12, 1))}
+    assert curves["Hong Kong 2s10s curve"][4:6] == ([date(2026, 12, 31), date(2027, 1, 4)], [15, 17])
+
+
+def test_korea_adds_two_weeks_to_what_is_kept(monkeypatch):
+    monkeypatch.setattr(feeds, "date", today(2026, 12, 22))
+    closes = {"2Y": (3.60, 3.62, 3.57), "10Y": (3.65, 3.67, 3.66)}
+
+    def fetch(url, **k):
+        assert "/20261209/20261222/" in url
+        tenor = next((t for t, item in feeds.KTB.items() if url.endswith(item)))
+        if tenor not in closes:
+            raise OSError
+        return json.dumps(dict(StatisticSearch=dict(row=[dict(TIME=t, DATA_VALUE=str(v)) for t, v in zip(
+            ("20261218", "20261221", "20261222"), closes[tenor])]))).encode()
+    monkeypatch.setattr(feeds, "fetch", fetch)
+    kept = dict(front={}, moves=dict(KTB={"10Y": {"2026-12-17": 5.0, "2026-12-18": -1.0}, "5Y": {"2026-12-18": 2.0}}))
+    feeds.korea(kept)
+    assert kept["moves"]["KTB"] == {"10Y": {"2026-12-17": 5, "2026-12-18": -1, "2026-12-21": 2, "2026-12-22": -1},
+                                    "5Y": {"2026-12-18": 2}, "2Y": {"2026-12-21": 2, "2026-12-22": -5}}
+    rows = {x[2]: x for x in feeds.kept_rows(kept)}
+    assert rows["Korea 10Y yield"][5] == pytest.approx([5, 4, 6, 5])
+    curve = rows["Korea 2s10s curve"]
+    assert curve[4] == ["2026-12-21", "2026-12-22"] and curve[5][1] - curve[5][0] == pytest.approx(4)
+
+
+def test_switzerland_joins_the_monthly_file_and_the_last_five_days(monkeypatch):
+    pages = {"data.snb.ch": '\ufeff"Date";"D0";"D1";"Value"\n"2026-11-27";"CHF";"10J";"0.589"\n"2026-11-30";"CHF";"10J";"0.583"\n',
+             "www.snb.ch": "".join(f"<title>CH: {v} SNB</title>" for v in (
+                 "0.599 R10 2026-12-22", "0.00 SNBLZ 2026-12-22", "0.570 R10 2026-12-21", "-0.010 R10 2026-12-18"))}
+    monkeypatch.setattr(feeds, "date", today(2026, 12, 22))
+    monkeypatch.setattr(feeds, "fetch", lambda url, **k: pages[url.split("/")[2]].encode())
+    kept = dict(front={}, moves=dict(CHF={"10Y": {"2026-12-18": 1.5, "2026-12-21": 9.0}}))
+    feeds.switzerland(kept)                 # 30 November to 18 December is no one-day move; the bank's own day replaces a kept one
+    official = {"2026-11-30": -0.6, "2026-12-18": 1.5, "2026-12-21": 58, "2026-12-22": 2.9}
+    assert kept["moves"]["CHF"]["10Y"] == pytest.approx(official)
+    row, = feeds.kept_rows(kept)
+    assert row[2] == "Switzerland 10Y yield" and row[4] == ["2026-12-18", "2026-12-21", "2026-12-22"]
+    del pages["data.snb.ch"]
+    kept = dict(front={}, moves={})
+    feeds.switzerland(kept)
+    assert list(kept["moves"]["CHF"]["10Y"]) == ["2026-12-21", "2026-12-22"]
+
+
+def asx_page(day, **products):
+    row = '<TR class="x"><TD align="left">{}</TD>' + '<TD align="right">{}</TD>' * 9 + "</TR>\n"
+    return "".join([f"close of trade date {day}</font>", *(
+        f'<TR class="Headbold"><TD align="left" colspan="10">{code} - A future (100 minus yield % p.a.)</TD></TR>\n'
+        '<TR class="noHighlight"><TD align="left" valign="top" width="8%">Expiry</TD></TR>\n' +
+        "".join(row.format(month, *"----", settled, change, held, "-", "-") for month, settled, change, held in rows)
+        for code, rows in products.items())]).encode()
+
+
+def test_asx_report_is_read_as_changes_in_yield(monkeypatch):
+    page = asx_page("21/12/26", XT=[("Mar 2027", "95.2250", "-0.0350", "1,482,517"), ("Jun 2027", "95.2250", "-", "-")],
+                    IR=[("Dec 2027", "95.610", "0.010", "219,573"), ("Dec 2031", "-", "-", "-")])
+    asked = []
+    monkeypatch.setattr(feeds, "fetch", lambda url, **k: asked.append(url) or page)
+    assert feeds.asx_report(date(2026, 12, 21), "S") == {
+        "XT": {"202703": (3.5, 1482517), "202706": (0, 0)}, "IR": {"202712": (-1, 219573)}}
+    assert asked[0].endswith("/EODWebMarketSummary261221SFT.htm")
+    with pytest.raises(ValueError):
+        feeds.asx_report(date(2026, 12, 22), "S")       # yesterday's report under today's name
+
+
+def test_asx_follows_the_most_held_bond_contract_and_the_next_decembers():
+    asked = []
+
+    def read(day, market):
+        asked.append((str(day), market))
+        if market == "Z":
+            return dict(BB={"202703": (9, 60000), "202712": (day.day - 20, 14000)})
+        if day == date(2026, 12, 22):
+            raise OSError                               # not published yet
+        held = 5 if day > date(2026, 12, 9) else 0
+        return dict(YT={"202612": (1, 3), "202703": (2, held)}, XT={"202612": (4, 3), "202703": (6, held)},
+                    IR={"202703": (7, 9), "202712": (3, 2), "202812": (5, 1)})
+    kept = dict(front={}, moves={})
+    feeds.asx(kept, read, date(2026, 12, 22), reports=11)
+    store = kept["moves"]
+    assert kept["front"] == dict(YT="202703", XT="202703") and "2026-12-22" not in store["XT"]["front"]
+    assert store["XT"]["front"]["2026-12-10"] == 6 and store["XT"]["front"]["2026-12-09"] == 4      # the roll
+    assert set(store["IR"]) == {"202712", "202812"} and store["BB"]["202712"]["2026-12-22"] == 2
+    asked.clear()
+    feeds.asx(kept, read, date(2026, 12, 22), reports=1)
+    assert asked == [("2026-12-22", "S"), ("2026-12-07", "Z")]      # one step back at a time
+    rows = {x[2]: x for x in feeds.kept_rows(kept, date(2026, 12, 22))}
+    assert set(rows) == {"Australia 3Y yield", "Australia 10Y yield", "Australia 3s10s curve",
+                         "Australia 90-day bill, December 2027", "New Zealand 90-day bill, December 2027"}
+    assert rows["Australia 10Y yield"][-1] == "XTH27" and rows["Australia 3s10s curve"][-1] == "XTH27 YTH27"
+    assert rows["New Zealand 90-day bill, December 2027"][-1] == "BBZ27"
+    slope = rows["Australia 3s10s curve"][5]
+    assert slope[-1] - slope[-2] == 4
+    assert [feeds.policy_year(date(2027, m, 1)) for m in (1, 6, 7, 12)] == [2027, 2027, 2028, 2028]
+    # Australia Day has a settlement, the real closures have none.
+    asked.clear()
+    feeds.asx(dict(front={}, moves={}), read, date(2027, 1, 27), reports=30)
+    days = {d for d, m in asked if m == "S"}
+    assert {"2027-01-26", "2026-12-24"} <= days and not days & {"2026-12-25", "2026-12-28", "2027-01-01"}
+
+
+def test_one_broken_source_leaves_the_others_running(monkeypatch):
+    def broken(kept):
+        raise RuntimeError
+    monkeypatch.setattr(feeds, "korea", broken)
+    monkeypatch.setattr(feeds, "switzerland", lambda kept: kept.update(swiss=1))
+    monkeypatch.setattr(feeds, "asx", lambda kept: kept.update(asx=1))
+    monkeypatch.setattr(feeds, "refresh", lambda kept: kept.update(eurex=1))
+    broken.__name__ = "korea"
+    kept = {}
+    feeds.renew(kept)
+    assert kept == dict(swiss=1, asx=1, eurex=1)
+
+
+def test_metals_and_sgx_settlements(monkeypatch):
+    page = ("<tr>\n<td >{}</td>\n<td >2,895.00</td>\n<td >{}</td>\n<td class=\"last\">218,700</td></tr>").format
+    files = {"year=2026": page("31. December 2026", "2,700.00") + page("02. January 2026", "3,010.50"),
+             "year=2027": page("04. January 2027", "2,727.00")}
+    monkeypatch.setattr(feeds, "date", today(2027, 1, 5))
+    monkeypatch.setattr(feeds, "fetch", lambda url, *a, **k: files[url[-9:]].encode())
+    (sid, group, name, _, days, prices, calendar), = feeds.lme("Al", date(2026, 5, 1))
+    assert (sid, group, name, calendar) == ("LMEAL", "Commodities", "Aluminium, LME 3-month", "XLON")
+    assert days == [date(2026, 12, 31), date(2027, 1, 4)] and prices == [2700, 2727]
+    settled = [{"base-date": d, "daily-settlement-price-abs": p, "total-volume": v}
+               for d, p, v in (("20261221", 98.0, 7.0), ("20261109", 0.0, 3.0), ("20261218", 100.0, None))]
+    monkeypatch.setattr(feeds, "fetch", lambda url, *a, **k: json.dumps(dict(data=settled)).encode())
+    assert feeds.sgx("TFH27") == [[date(2026, 12, 18), date(2026, 12, 21)], [100, 98], [0, 7]]
+    monkeypatch.setattr(feeds, "fetch", lambda url, *a, **k: b'{"data":null}')
+    assert feeds.sgx("TFZ26") == []
+
+
+def test_iron_ore_and_the_far_end_of_the_oil_curve(monkeypatch):
+    for name in ("FUNDS", "MORE_OAS", "MORE_VOLS"):
+        monkeypatch.setattr(moves, name, {})
+    monkeypatch.setattr(moves, "FUTURES", {k: moves.FUTURES[k] for k in ("CL", "FEF")})
+    monkeypatch.setattr(moves, "FAR", ("CL",))
+    monkeypatch.setattr(feeds, "last_kept", lambda: dict(front={}, bonds={}, moves={}))
+    walk = lambda n: [100 * 1.01 ** (i % 2) for i in range(n)]  # noqa: E731
+    days = [x.astype(object) for x in series(walk(100)).d]
+    volume = {"FEFF27": 900, "FEFG27": 100, "CLG27.NYM": 900, "CLZ27.NYM": 100}
+    asked = []
+
+    def contract(symbol):
+        asked.append(symbol)
+        if symbol == "ZQZ28.CBT":
+            raise HTTPError(symbol, 404, "Not listed yet", {}, None)
+        return (days, walk(100), [volume.get(symbol, 1)] * 100)
+    monkeypatch.setattr(moves, "chart", lambda mp, symbol, adjusted: (symbol, None))
+    monkeypatch.setattr(moves, "bars", lambda mp, symbol, *a: contract(symbol))
+
+    def renew(kept):
+        kept["front"]["FBTP"] = "20270308"
+        raise OSError
+    now = datetime(2026, 12, 22, 12).timestamp()
+    rows, missing, kept = moves.outside_rows(date(2026, 12, 21), now, object(), {}, renew, contract)
+    assert {(r["name"], r["contract"]) for r in rows} == {("WTI crude", "CLG27"), ("Iron ore, Singapore", "FEFF27"),
+                                                         ("WTI crude, December 2027", "CLZ27"),
+                                                         ("US fed funds, December 2027", "ZQZ27")}
+    assert "FEFG27" in asked and all(r["move"][0] for r in rows)
+    funds, = (r for r in rows if r["id"] == "ZQZ")
+    assert funds["unit"] == "bp" and funds["move"][0] == -100          # a higher price is a lower rate
+    assert missing == ["Euro area futures, Korea, Australia, New Zealand and Switzerland"]
+    assert kept["front"] == dict(FBTP="20270308")
+    autumn = datetime(2027, 8, 2, 12).timestamp()
+    rows, _, _ = moves.outside_rows(date(2027, 7, 30), autumn, object(), {}, renew, contract)
+    assert {r["name"] for r in rows if r["id"] == "ZQZ"} == {"US fed funds, December 2027"} and "ZQZ28.CBT" in asked
+
+
+def eurex(monkeypatch, levels, held):
+    """A reader over {day: {contract: yield}}, the list of bonds, and what the two were asked."""
+    monkeypatch.setattr(feeds, "EUREX", dict(FBTP=(1, "Italy 10Y")))
+    monkeypatch.setattr(feeds, "future_yield", lambda settled, *contract: settled)
+    asked = []
+
+    def read(product, day=""):
+        asked.append(day)
+        days = sorted(levels)
+        return days, {k: (v, held(day or days[-1], k)) for k, v in levels[day or days[-1]].items()}
+
+    def bonds():
+        asked.append("bonds")
+        return dict(FBTPa=[], FBTPb=[])
+    return read, bonds, asked
+
+
+LEVELS = {"2026-12-16": dict(a=400, b=404), "2026-12-17": dict(a=407, b=410), "2026-12-18": dict(a=406, b=410),
+          "2026-12-21": dict(a=409, b=413.5)}
+
+
+def rolled(day, contract):
+    return contract == ("a" if day < "2026-12-21" else "b")
+
+
+def test_eurex_follows_the_most_held_contract_and_asks_only_for_new_days(monkeypatch):
+    read, bonds, asked = eurex(monkeypatch, LEVELS, rolled)
+    kept = feeds.refresh(dict(front={}, bonds={}, moves={}), read, bonds, pause=0)
+    line = {"2026-12-17": 7, "2026-12-18": -1, "2026-12-21": 3.5}
+    assert kept["front"] == dict(FBTP="b") and kept["moves"]["FBTP"]["front"] == line
+    assert asked == ["", "bonds", "2026-12-18", "2026-12-17", "2026-12-16"]
+    read, bonds, asked = eurex(monkeypatch, LEVELS | {"2026-12-22": dict(b=415, c=430)}, rolled)
+    kept = feeds.refresh(kept, read, bonds, pause=0)
+    assert asked == ["", "2026-12-21"] and kept["moves"]["FBTP"]["front"] == line | {"2026-12-22": 1.5}
+    # A blocked site keeps everything.
+    def blocked(*what):
+        raise OSError
+    assert feeds.refresh(json.loads(json.dumps(kept)), blocked, blocked, pause=0) == kept
+    # The next contract takes over before its bonds are known: the list is asked for, the older contract stands in.
+    read, bonds, asked = eurex(monkeypatch, {"2026-12-22": dict(b=415, c=430), "2026-12-23": dict(b=417, c=433)},
+                               lambda day, k: k == "c")
+    kept = feeds.refresh(kept, read, bonds, pause=0)
+    assert asked == ["", "bonds", "2026-12-22"] and kept["front"] == dict(FBTP="c")
+    assert kept["moves"]["FBTP"]["front"]["2026-12-23"] == 2
+
+
+def test_eurex_keeps_to_its_share_and_stops_when_refused(monkeypatch):
+    empty = dict(front={}, bonds={}, moves={})
+    read, bonds, asked = eurex(monkeypatch, LEVELS, rolled)
+    got = feeds.refresh(json.loads(json.dumps(empty)), read, bonds, pause=0, calls=3)
+    assert list(got["moves"]["FBTP"]["front"]) == ["2026-12-21"] and len(asked) == 3
+    # A day without settlements is passed over; a site that stops answering is left for the next run.
+    for error, days, calls in ((ValueError, ["2026-12-17"], 6), (OSError, [], 3)):
+        read, bonds, asked = eurex(monkeypatch, LEVELS, rolled)
+
+        def failing(product, day="", read=read, error=error):
+            got = read(product, day)
+            if day == "2026-12-18":
+                raise error
+            return got
+        got = feeds.refresh(json.loads(json.dumps(empty)), failing, bonds, pause=0)
+        assert list(got["moves"]["FBTP"]["front"]) == days and len(asked) == calls
+
+
+def test_christmas_eve_is_no_eurex_session_even_if_listed(monkeypatch):
+    for days in (("22", "23", "24", "28"), ("22", "23", "24"), ("22", "23", "28")):
+        read, bonds, _ = eurex(monkeypatch, {f"2026-12-{d}": dict(a=400 + int(d)) for d in days}, lambda *x: 1)
+        moved = feeds.refresh(dict(front={}, bonds={}, moves={}), read, bonds, pause=0)["moves"]["FBTP"]["front"]
+        assert moved == {"2026-12-23": 1} | ({"2026-12-28": 5} if "28" in days else {})
+        assert len(feeds.path(moved)) == len(moved)
+
+
+def test_a_missing_settlement_ends_the_futures_history_there():
+    assert feeds.path({"2026-12-15": 5, "2026-12-17": 2, "2026-12-18": 1, "2026-12-21": -4}) == {
+        "2026-12-17": 7, "2026-12-18": 8, "2026-12-21": 4}
+    kept = dict(front=dict(FBTP="20270308", FGBL="20270308"), moves=dict(
+        FBTP=dict(front={"2026-12-18": 1, "2026-12-21": 6}), FGBL=dict(front={"2026-12-18": 2, "2026-12-21": 4})))
+    bund, italy, spread = feeds.kept_rows(kept)
+    assert [r[2] for r in (bund, italy, spread)] == ["Germany 10Y yield", "Italy 10Y yield", "Italy-Germany 10Y spread"]
+    assert italy[-1] == "FBTPH27" and spread[-1] == "FBTPH27 FGBLH27" and spread[5][1] - spread[5][0] == 2
+
+
+def test_a_future_is_priced_off_the_cheapest_bond_to_deliver(monkeypatch):
+    assert feeds.bond_yield(100, 8.75, 6) == pytest.approx(6)
+    files = {feeds.EUREX_BONDS: '<a href="/resource/blob/28/c2/data/deliverable-bonds-and-conversion-factors.csv">',
+             "https://www.eurex.com/resource/blob/28/c2/data/deliverable-bonds-and-conversion-factors.csv":
+             "#Contract;ISIN;Coupon;Maturity;ConvFac\nCONF SI 20270308 PS;CH1;0.0;24.07.2039;0.88\n"
+             "FGBL SI 20270308 PS;DE1;2.900000;15.02.2036;0.790223\nFGBL SI 20270308 PS;DE2;3.000000;15.08.2036;0.788289\n"}
+    monkeypatch.setattr(feeds, "fetch", lambda url, **k: files[url].encode())
+    bonds = feeds.deliverable(pause=0)
+    assert bonds == dict(FGBL20270308=[[2.9, "2036-02-15", 0.790223], [3.0, "2036-08-15", 0.788289]])
+    # 21 December 2026: the future settled at 123.74 and the Bundesbank had the 10 year at 3.20%.
+    at = lambda price: feeds.future_yield(price, "20270308", bonds["FGBL20270308"])  # noqa: E731
+    assert at(123.74) == pytest.approx(318.9, abs=.1) and at(123.24) - at(124.24) == pytest.approx(10.5, abs=.2)
+
+
+def test_a_failed_build_republishes_the_last_edition(monkeypatch, tmp_path):
+    monkeypatch.setattr(feeds, "fetch", lambda url, *a, **k: url.rsplit("/", 1)[1].encode())
+    moves.keep_last(tmp_path / "out")
+    assert (tmp_path / "out/moves.json").read_text() == "moves.json"
+    assert (tmp_path / "out/moves_kept.json").read_text() == "moves_kept.json"
