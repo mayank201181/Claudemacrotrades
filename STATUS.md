@@ -2415,7 +2415,8 @@ a compliance view). Details in `docs/history.md`.
     the tab shared the class `.af-grid` with the Attention outcome grid (43rem, right-aligned); it now has its own
     `.asf-` prefix, 7 columns and stacked rows on phones. Dated numbers stay visible, marked "new print due", until the
     newer print lands. Desk health re-runs the job after each publisher's `next_print_at` (GitHub starts the schedules
-    hours late), at most 10 runs a day.
+    hours late), at most 10 runs a day. Same night (his ask): tick boxes under each chart for 5-day, 10-day, 20-day,
+    3-month, 6-month, 1-year and YTD sums, remembered on the device.
 92. **Alt data across economies (16 Dec 2026; owner's ask, thread "Expand alt data across economies": more alt data,
     other economies, and use it in the Takeaways and trade generation).** LIVE (PR #585 merged c76238d, Codex clear
     after one P1 fix: stale alerts are dropped on the tab and marked in the desk pack). Added IMF PortWatch

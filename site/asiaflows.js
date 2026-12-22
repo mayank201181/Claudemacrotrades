@@ -29,28 +29,50 @@
     return p.overdue ? { ok: false, txt: `${p.as_of}, ${p.overdue} behind` } : { ok: true, txt: p.as_of };
   }
 
-  // Bars = each day's (week's) net flow; line = rolling sum (20 days / 4 weeks) on its own scale.
+  // Lines the reader can tick under a chart: key, daily name, weekly name (null = no such line), colour. The choice
+  // holds for every chart and is remembered on the device.
+  const LINES = [['s5', '5-day', null, '#d98200'], ['s10', '10-day', '2-week', '#8c6bd1'], ['mid', '20-day', '4-week', 'var(--accent)'],
+    ['m3', '3-month', '3-month', '#2f7ed8'], ['m6', '6-month', '6-month', '#c2489b'], ['y1', '1-year', '1-year', '#a07a35'],
+    ['ytd', 'YTD', 'YTD', 'currentColor']];
+  let picked = new Set(['mid']);
+  const lineValues = (p, key) => (key === 'mid' ? p.hist?.mid : p.hist?.sums?.[key]);
+  const lineName = (p, line) => (p.freq === 'weekly' ? line[2] : line[1]);
+  const lines = (p) => (p.hist?.d ? LINES.filter((l) => lineName(p, l) && lineValues(p, l[0])?.length === p.hist.d.length) : []);
+  function picks(p) {
+    const all = lines(p);
+    if (!all.length || p.hist.d.length < 3) return '';
+    return `<fieldset class="asf-picks"><legend>Rolling sums</legend>${all.map((l) => {
+      const last = lineValues(p, l[0]).at(-1);
+      return `<label><input type="checkbox" data-line="${l[0]}"${picked.has(l[0]) ? ' checked' : ''}><span class="asf-key" style="background:${l[3]}"></span>${lineName(p, l)} <span class="muted">${fin(last) ? usd(last) : 'n/a'}</span></label>`;
+    }).join('')}</fieldset>`;
+  }
+
+  // Bars = each day's (week's) net flow; lines = the ticked rolling sums, sharing the right-hand scale.
   function chart(p) {
     const h = p.hist; if (!h || !h.d || h.d.length < 3) return '<span class="muted small">No history yet.</span>';
-    const W = 680, H = 210, L = 52, R = 52, T = 10, B = 22, n = h.d.length;
+    const phone = window.innerWidth <= 760, W = phone ? 400 : 680, H = phone ? 230 : 210, L = 52, R = 52, T = 10, B = 22, n = h.d.length;
     const bw = Math.max(1, (W - L - R) / n - 0.6);
     const X = (i) => L + (i / Math.max(1, n - 1)) * (W - L - R - bw);
-    const vs = h.v.filter(fin), ms = h.mid.filter(fin);
+    const on = lines(p).filter((l) => picked.has(l[0]));
+    const vs = h.v.filter(fin), ms = on.flatMap((l) => lineValues(p, l[0]).filter(fin));
     // The chart has one zero guide. Both scales must cross it at the same height.
     const vhi = Math.max(0, ...vs.map(Math.abs)), mhi = Math.max(0, ...ms.map(Math.abs));
     const scale = (max) => (v) => T + (1 - v / (max || 1)) * (H - T - B) / 2;
     const Y = scale(vhi), Ym = scale(mhi);
     const bars = h.v.map((v, i) => (fin(v) ? `<rect x="${X(i).toFixed(1)}" y="${Math.min(Y(v), Y(0)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(Y(v) - Y(0)).toFixed(1)}" fill="${v >= 0 ? 'var(--pos)' : 'var(--neg)'}" opacity=".55"/>` : '')).join('');
-    let path = '', pen = false; h.mid.forEach((v, i) => { if (fin(v)) { path += `${pen ? 'L' : 'M'}${(X(i) + bw / 2).toFixed(1)},${Ym(v).toFixed(1)} `; pen = true; } else pen = false; });
+    const curves = on.map((l) => {
+      let path = '', pen = false;
+      lineValues(p, l[0]).forEach((v, i) => { if (fin(v)) { path += `${pen ? 'L' : 'M'}${(X(i) + bw / 2).toFixed(1)},${Ym(v).toFixed(1)} `; pen = true; } else pen = false; });
+      return `<path d="${path}" fill="none" stroke="${l[3]}" stroke-width="1.8"/>`;
+    }).join('');
     const marks = []; h.d.forEach((d, i) => { if (i && d.slice(0, 7) !== h.d[i - 1].slice(0, 7) && (p.freq === 'weekly' ? d.slice(5, 7) === '01' : ['01', '04', '07', '10'].includes(d.slice(5, 7)))) marks.push([i, d.slice(0, 7)]); });
-    const lab = p.freq === 'daily' ? '20-day sum' : '4-week sum';
     return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto" role="img">
       <line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".35"/>
       ${marks.map(([i, m]) => `<line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H - B}" stroke="currentColor" opacity=".08"/><text x="${X(i) + 2}" y="${H - 6}" font-size="10" fill="currentColor" opacity=".6">${m}</text>`).join('')}
-      ${bars}<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      ${bars}${curves}
       <text x="2" y="${T + 8}" font-size="10" fill="currentColor" opacity=".6">${usd(vhi)}</text><text x="2" y="${H - B}" font-size="10" fill="currentColor" opacity=".6">${usd(-vhi)}</text>
-      <text x="${W - R + 3}" y="${T + 8}" font-size="10" fill="var(--accent)">${ms.length ? usd(mhi) : '—'}</text><text x="${W - R + 3}" y="${H - B}" font-size="10" fill="var(--accent)">${ms.length ? usd(-mhi) : '—'}</text>
-    </svg><div class="small"><span style="color:var(--pos)">■</span>/<span style="color:var(--neg)">■</span> ${p.freq === 'daily' ? 'daily' : 'weekly'} net (left scale) &nbsp; <span style="color:var(--accent)">■</span> ${lab} (right scale)</div>`;
+      ${ms.length ? `<text x="${W - 2}" y="${T + 8}" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">${usd(mhi)}</text><text x="${W - 2}" y="${H - B}" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">${usd(-mhi)}</text>` : ''}
+    </svg><div class="small"><span style="color:var(--pos)">■</span>/<span style="color:var(--neg)">■</span> ${p.freq === 'daily' ? 'daily' : 'weekly'} net (left scale)${on.length ? ` &nbsp; rolling sums (right scale${on.length > 1 ? ', shared' : ''})` : ''}</div>`;
   }
 
   function cashShares(p, esc, f) {
@@ -176,7 +198,7 @@
       <td class="small" data-label="As of"${p.expected ? ` title="latest print expected: ${esc(p.expected)}"` : ''}>${f.ok ? esc(f.txt) : `<span class="pill missed">${esc(f.txt)}</span>`}</td>
       ${ranked(cols[0], p.last, p.pct_last)}${ranked(cols[1], p.sum_short, shortPct, previous)}${ranked(cols[2], p.sum_mid, p.pct_mid)}${ranked(cols[3], p.sum_long, p.pct_long)}${fxs}</tr>
       <tr class="asf-read"><td colspan="7" class="small muted" style="border-top:0;padding-top:0">${esc(read || '')}${p.backlog ? ` · still filling history (${p.backlog} ${p.id === 'ph_foreign' ? 'weeks' : 'days'} to go)` : ''}${p.warning ? ` · <span class="pill missed">${esc(p.warning)}</span>` : ''}</td></tr>
-      ${isOpen ? `<tr class="detail"><td colspan="7">${cashShares(p, esc, f)}${chart(p)}<p class="note">${timing}${esc(p.why)} History since ${esc(p.hist_start)} (${p.n_obs} ${unit === 'd' ? 'days' : 'weeks'}${p.missing ? `, ${p.missing} missing` : ''}). Percentiles rank rolling sums against complete windows of the same length. ${ytd}. <span class="muted">Source <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p></td></tr>` : ''}`;
+      ${isOpen ? `<tr class="detail"><td colspan="7">${cashShares(p, esc, f)}<div class="asf-chart" data-chart="${esc(p.id)}">${chart(p)}</div>${picks(p)}<p class="note">${timing}${esc(p.why)} History since ${esc(p.hist_start)} (${p.n_obs} ${unit === 'd' ? 'days' : 'weeks'}${p.missing ? `, ${p.missing} missing` : ''}). Percentiles rank rolling sums against complete windows of the same length. ${ytd}. <span class="muted">Source <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p></td></tr>` : ''}`;
   }
 
   const INTRO = 'Cash flows in USD mn. Positive means net buying. Other measures show their own units and a change from one week earlier, rolling back for holidays. Percentiles compare rolling sums with each series’ history. FX measures local currency per USD, so a positive change means a weaker local currency. The 20-session or 4-week comparison uses completed New York closes on or before each endpoint, up to five calendar days earlier. Older conversions use next-day opens before hourly history starts. Investor flows describe transactions and may be hedged. Domestic Korean flows have no FX comparison. Tap a row for scope, dates and matched cash turnover where available.';
@@ -188,7 +210,11 @@
       document.removeEventListener('visibilitychange', resume);
       window.removeEventListener('pageshow', resume);
     }
-    const { esc, active } = deps;
+    const { esc, active, store = () => null } = deps;
+    try {
+      const saved = JSON.parse(store('asiaflowsSums'));
+      if (Array.isArray(saved)) picked = new Set(saved.filter((k) => LINES.some((l) => l[0] === k)));
+    } catch { /* keep the current choice */ }
     const my = ++gen; const live = () => gen === my && active();
     const draw = () => {
       if (!live() || !data) return;
@@ -196,7 +222,7 @@
       const countries = [...new Set(data.series.map((p) => p.country))];
       const head = (fq) => `<th>Flow</th><th>As of</th>${(COLS[fq] || COLS.daily).map((c) => `<th class="num">${c}</th>`).join('')}<th class="num" title="Local currency per USD, using completed closes at or before the middle window endpoints">${fq === 'daily' ? 'FX, 20d' : 'FX, 4w'}</th>`;
       el.innerHTML = `
-        <p class="note">Net buying in USD, + is buying. "pct" ranks each number against that series’ own history: 90 or more and 10 or less are highlighted. Tap a row for the chart.</p>
+        <p class="note">Net buying in USD, + is buying. "pct" ranks each number against that series’ own history: 90 or more and 10 or less are highlighted. Tap a row for the chart, and tick the rolling sums to draw on it.</p>
         <details class="note"><summary>How to read this</summary>${INTRO}</details>
         <div class="toolbar asf-toolbar" style="margin-top:6px"><span class="muted small">${data.series.length} flows · built ${esc(built)} SGT${data.errors && data.errors.length ? ` · <span class="pill missed">failed this run: ${esc(data.errors.join(', '))}</span>` : ''}</span> <button id="afRefresh" class="ghost small">Refresh</button></div>
         ${countries.map((c) => { const ps = data.series.filter((p) => p.country === c); const fq = ps[0].freq;
@@ -204,6 +230,13 @@
         ${(data.gaps || []).map((g) => `<p class="note muted small">Not shown: ${esc(g)}</p>`).join('')}`;
       el.querySelector('#afRefresh').onclick = () => { data = null; render(el, deps); };
       el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
+      // Redraw only the charts, so the page keeps its place and the box keeps focus.
+      el.querySelectorAll('.asf-picks input').forEach((box) => (box.onchange = () => {
+        box.checked ? picked.add(box.dataset.line) : picked.delete(box.dataset.line);
+        store('asiaflowsSums', JSON.stringify([...picked]));
+        el.querySelectorAll('.asf-picks input').forEach((x) => { x.checked = picked.has(x.dataset.line); });
+        el.querySelectorAll('.asf-chart').forEach((c) => { c.innerHTML = chart(data.series.find((p) => p.id === c.dataset.chart)); });
+      }));
       clearTimeout(expiry);
       const now = Date.now();
       const due = [Date.parse(data.built_at) + 12 * 3600000, ...data.series.flatMap(p => [Date.parse(p.cash_expires_at), Date.parse(p.next_print_at)]),

@@ -534,6 +534,23 @@ def rolling(vals, n):
     return out
 
 
+# Extra rolling sums the chart can show, in sessions or weeks. 3 months is the table's long window.
+CHART_SUMS = dict(daily=dict(s5=5, s10=10, m3=60, m6=120, y1=250), weekly=dict(s10=2, m3=13, m6=26, y1=52))
+
+
+def running_ytd(d, v):
+    """Cumulative sum from each 1 January. None from a missing session to the year end, and for a year the history
+    does not cover from its first days."""
+    out, year, total = [], None, None
+    for day, x in zip(d, v):
+        if day[:4] != year:
+            year = day[:4]
+            total = 0.0 if out or day <= f"{year}-01-10" else None
+        total = None if total is None or x is None else total + x
+        out.append(None if total is None else round(total, 1))
+    return out
+
+
 def stats(spec, rows, fx, today, closed=frozenset()):
     if not rows:
         return None
@@ -581,6 +598,8 @@ def stats(spec, rows, fx, today, closed=frozenset()):
         if a and b:
             fxc = round((b / a - 1) * 100, 2)          # % change in local per USD: + = local currency weaker
     n_hist = min(len(d), 260 if spec["freq"] == "daily" else 156)
+    sums = {k: rolling(v, n)[-n_hist:] for k, n in CHART_SUMS[spec["freq"]].items()}
+    sums["ytd"] = running_ytd(d, v)[-n_hist:]
     return dict(
         as_of=last, last=v[-1], sum_short=r_short[-1], sum_mid=r_mid[-1], sum_long=r_long[-1],
         n_short=short, n_mid=mid, n_long=long_,
@@ -592,7 +611,7 @@ def stats(spec, rows, fx, today, closed=frozenset()):
         streak=streak * sign, fx_chg_mid=fxc,
         fx_window_start=start, fx_window_end=end,
         fx_conversion_date=end if spec["src"] != "nsdl" else None,
-        hist=dict(d=d[-n_hist:], v=v[-n_hist:], mid=r_mid[-n_hist:]),
+        hist=dict(d=d[-n_hist:], v=v[-n_hist:], mid=r_mid[-n_hist:], sums=sums),
     )
 
 
