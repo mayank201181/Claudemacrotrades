@@ -7,7 +7,8 @@
 //   cov: [{ s: source, given, full, skim, finds, items, note }], left: [{ t, who, why, topic, u }] }
 // Item: { n, was, g: first line, b: body, day, age, why, mv: [text], att: [{ go: tab, t }], late, src: [{ k, who, t, u }], more, fresh, priced }
 // Compare payload: { title, basis, note, versions: [{ id, name, note, page: 'fable' | 'opus' }],
-//   groups: [{ h, sub, rows: [{ s: story, big, note, have: { [version id]: its place there, '' missed, 'later' not out yet } }] }] }
+//   tables: [{ h, note, head: [text], rows: [[text]] }], groups: [{ h, sub, rows: [{ s: story, big, note,
+//   have: { [version id]: its place there, '' missed, 'left out' read but not shown, 'later' not out yet } }] }] }
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const arr = (x) => (Array.isArray(x) ? x : []);
@@ -86,15 +87,18 @@
   function compare(p, only) {
     const vs = arr(p.versions), rows = arr(p.groups).flatMap((g) => arr(g.rows));
     if (!vs.length || !rows.length) return '<div class="card empty">No comparison yet.</div>';
-    const at = (r, v) => String(r.have?.[v.id] ?? ''), missed = (r) => vs.some((v) => at(r, v) === '');
-    const count = (v, big) => { const due = rows.filter((r) => (!big || r.big) && at(r, v) !== 'later'); return `${due.filter((r) => at(r, v)).length} of ${due.length}`; };
-    const cell = (r, v) => { const x = at(r, v); if (!x) return '<td class="tt-had neg">missed</td>'; if (x === 'later') return '<td class="tt-had muted">later</td>';
+    const at = (r, v) => String(r.have?.[v.id] ?? ''), lacks = (r, v) => ['', 'left out'].includes(at(r, v)), missed = (r) => vs.some((v) => lacks(r, v));
+    const count = (v, big) => { const due = rows.filter((r) => (!big || r.big) && at(r, v) !== 'later'); return `${due.filter((r) => !lacks(r, v)).length} of ${due.length}`; };
+    const cell = (r, v) => { const x = at(r, v); if (!x) return '<td class="tt-had neg">missed</td>'; if (x === 'later' || x === 'left out') return `<td class="tt-had muted">${x}</td>`;
       return `<td class="tt-had">${v.page && /^\d+$/.test(x) ? `<button type="button" class="linkbtn" data-tt-item="${esc(v.page)}:${esc(x)}" title="Open item ${esc(x)}">${esc(x)}</button>` : esc(x)}</td>`; };
     const groups = arr(p.groups).map((g) => ({ ...g, rows: arr(g.rows).filter((r) => !only || missed(r)) })).filter((g) => g.rows.length);
+    const grid = (t) => `<section class="card tt-group"><h3>${esc(t.h)}</h3>${t.note ? `<p class="muted small">${text(t.note)}</p>` : ''}<div class="tablewrap"><table class="tt-table tt-cov"><thead><tr>${arr(t.head).map((x, i) => `<th${i ? ' class="num"' : ''}>${esc(x)}</th>`).join('')}</tr></thead><tbody>${arr(t.rows).map((r) =>
+      `<tr>${arr(r).map((x, i) => `<td${i ? ' class="num"' : ''}>${text(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
     return `<div class="tt-head"><h2 class="sec">${esc(p.title)}</h2><p class="muted small">${text(p.basis)}</p></div>
       <section class="card tt-group"><div class="tablewrap"><table class="tt-table tt-sum"><thead><tr><th>Version</th><th class="num">Stories it had</th><th class="num">Big ones</th></tr></thead><tbody>${vs.map((v) =>
         `<tr><td><b>${esc(v.name)}</b>${v.note ? `<div class="muted small">${text(v.note)}</div>` : ''}</td><td class="num">${count(v)}</td><td class="num">${count(v, true)}</td></tr>`).join('')}</tbody></table></div>${p.note ? `<p class="small">${text(p.note)}</p>` : ''}
       <p><button type="button" id="ttOnly" class="ghost small" aria-pressed="${!!only}">${only ? 'Show every story' : 'Show only stories that somebody missed'}</button></p></section>
+      ${arr(p.tables).map(grid).join('')}
       ${groups.map((g) => `<section class="card tt-group"><h3>${esc(g.h)} <span class="muted small">${g.rows.length}</span></h3>${g.sub ? `<p class="muted small">${text(g.sub)}</p>` : ''}<div class="tablewrap"><table class="tt-table tt-cmp"><thead><tr><th>Story</th>${vs.map((v) => `<th>${esc(v.name)}</th>`).join('')}</tr></thead><tbody>${g.rows.map((r) =>
         `<tr><td>${r.big ? `<b>${text(r.s)}</b>` : text(r.s)}${r.note ? `<div class="muted small">${text(r.note)}</div>` : ''}</td>${vs.map((v) => cell(r, v)).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('')}`;
   }
