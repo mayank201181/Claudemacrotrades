@@ -196,13 +196,13 @@ def from_extremes(text, today, notes):
             # Context, not a lead (14 Dec 2026): a seasonal window never has a catalyst of its own and never raises p
             # (R25), so ten of them a day only crowded the TESTED lines. It is joined to a lead on the same asset.
             SEASONAL.append((asset, direc, f"seasonal: {direc.lower()} in {hit} of years {years}, median {med}, {p}, {placebo}"))
-        elif section == "C" and len(f) >= 8 and "CROWDED" in f[5].upper():
+        elif section == "C" and len(f) >= 8 and f[5].upper().startswith(("CROWDED", "LEAST")):
             nc += 1
             verdict = f[-1].upper()
             if verdict not in ("REVERTS", "CONTINUES"):
                 continue
             state = f[5].upper()
-            crowd_long = "LONG" in state
+            crowd_long = state in ("CROWDED LONG", "LEAST SHORT")  # the high end of the 3-year range
             direc = ("DOWN" if crowd_long else "UP") if verdict == "REVERTS" else ("UP" if crowd_long else "DOWN")
             out.append(lead(
                 id=f"CF-{slug(f[0])}-{direc}", source=f"CFTC extreme/{verdict.lower()}", asset=f[0], direction=direc,
@@ -211,7 +211,7 @@ def from_extremes(text, today, notes):
     for d in out:
         d["origin"] = today.isoformat()
         d["expires"] = (today + dt.timedelta(days=28)).isoformat()
-    notes.append(f"extremes_latest: built {built}; {na} extreme flags, {nb} placebo-clearing windows (context below, not leads), {nc} crowded CFTC lines; "
+    notes.append(f"extremes_latest: built {built}; {na} extreme flags, {nb} placebo-clearing windows (context below, not leads), {nc} CFTC lines at an extreme; "
                  f"{len(out)} leads (REVERTS/CONTINUES only; THIN and NO EDGE are not leads)")
     return out
 

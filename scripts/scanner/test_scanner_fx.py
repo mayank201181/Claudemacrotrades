@@ -22,6 +22,11 @@ def check(name, got, want, tol=None):
         fails.append(f"{name}: got {got!r}, want {want!r}")
 
 
+# The label names the side actually held (22 Dec 2026: S&P leveraged funds, net short at the 100th percentile, read CROWDED LONG).
+for flag, net, want in ((1, 8002, "CROWDED LONG"), (1, -157561, "LEAST SHORT"), (-1, -79224, "CROWDED SHORT"), (-1, 5188, "LEAST LONG"), (0, 5, "-")):
+    check(f"crowd_state({flag}, {net})", sc.crowd_state(flag, net), want)
+
+
 def utc(y, m, d, hh=0, mm=0):
     return calendar.timegm((y, m, d, hh, mm, 0))
 

@@ -9,7 +9,7 @@ Sources (official, free, no key)
   IMF SDMX 3 (api.imf.org)   CPI y/y (CPI), goods exports and imports (IMTS), reserves (IL)
   OECD SDMX (sdmx.oecd.org)  core CPI y/y (PRICES_ALL), CLI and business confidence (STES, the PMI stand-in)
   Eurostat                   euro-area HICP headline, core and services (prc_hicp_minr)
-  BIS (stats.bis.org)        policy rates (WS_CBPOL), private credit % GDP (WS_TC), credit-to-GDP gap
+  BIS (stats.bis.org)        policy rates (WS_CBPOL, monthly ended with the newest daily rate), private credit % GDP (WS_TC), credit-to-GDP gap
   FRED (fredgraph.csv)       US weekly and monthly block (claims, NFCI, payrolls, core CPI/PCE, 5y5y, HY OAS)
 
 Usage: python3 -I fundpack.py --out /mnt/project-files/fundpack/
@@ -153,10 +153,47 @@ def eurostat_hicp():
 BIS = "https://stats.bis.org/api/v2/data/dataflow/BIS/"
 
 
+# Decisions the BIS daily file may not carry yet: country, decided, in force from, rate. A line is used only while that file
+# ends before the in-force date, so an old one does no harm. A scheduled decision that neither source has is flagged instead.
+DECIDED = [("EA", "2026-12-17", "2026-12-23", 2.75), ("JP", "2026-12-18", "2026-12-21", 1.50), ("GB", "2026-12-17", "2026-12-17", 4.00),
+           ("IN", "2026-12-04", "2026-12-04", 6.00), ("ID", "2026-12-16", "2026-12-17", 6.25), ("PH", "2026-12-17", "2026-12-18", 5.75)]
+CB_MEETINGS = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/main/countries/cb_meetings.csv"
+POL_NOTE = {}
+
+
+def policy_now(monthly, daily, decided, meetings, today):
+    """End each policy-rate series at the rate decided by today. The BIS monthly file stops at the last full month and its
+    daily one runs days behind (22 Dec 2026: nine of 18 rates in the pack were a decision old).
+    monthly, daily: {country: [(period, rate)]}; meetings: {country: [decision dates]}. Returns (series, notes)."""
+    out, notes = {}, {}
+    for cc, series in monthly.items():
+        day, rate = daily[cc][-1] if daily.get(cc) else (series[-1][0], series[-1][1])
+        for c, made, start, new in decided:
+            if c == cc and made <= today and day < start:
+                notes[cc] = f"decided {made}" + (f", in force {start}" if start > today else "")
+                day, rate = max(day, made), new
+        later = [d for d in meetings.get(cc, []) if day < d <= today]
+        if later:
+            notes[cc] = f"BEFORE the {later[-1]} decision, look it up"
+        month = max(day[:7], series[-1][0])
+        out[cc] = [x for x in series if x[0] < month] + [(month, rate)]
+    return out, notes
+
+
 def bis_policy():
     m = {c[3]: c[0] for c in C}
-    t = get(BIS + "WS_CBPOL/1.0/M." + "+".join(m) + f"?startPeriod={START}&format=csv")
-    return _collect(_rows(t), "REF_AREA", lambda r: "pol", m)
+    key = lambda r: "pol"  # noqa: E731
+    pull = lambda fq, start: _collect(_rows(get(f"{BIS}WS_CBPOL/1.0/{fq}." + "+".join(m) + f"?startPeriod={start}&format=csv")), "REF_AREA", key, m)  # noqa: E731
+    by_country = lambda d: {cc: s for (cc, _), s in d.items()}  # noqa: E731
+    monthly = by_country(pull("M", START))
+    daily = by_country(soft("BIS policy, daily", pull, "D", f"{NOW - dt.timedelta(days=60):%Y-%m-%d}"))
+    names, meetings = {c[1]: c[0] for c in C} | {"United Kingdom": "GB", "United States": "US", "South Korea": "KR"}, {}
+    for r in _rows(soft("central bank meetings", get, CB_MEETINGS) or ""):
+        if r["country"] in names and r["event_type"] == "policy decision":
+            meetings.setdefault(names[r["country"]], []).append(r["decision_date"])
+    series, notes = policy_now(monthly, daily, DECIDED, {k: sorted(v) for k, v in meetings.items()}, f"{NOW.astimezone(SGT):%Y-%m-%d}")
+    POL_NOTE.update(notes)
+    return {(cc, "pol"): s for cc, s in series.items()}
 
 
 def bis_credit():
@@ -438,7 +475,8 @@ def render(rows):
         r = rows[c[0]]
         real = r.get("real")
         rs = f" | real {f(real['v'], 2, True)} (6m {f(real['d6'], 2, True)})" if real else ""
-        L.append(f"{c[0]}: policy {cell(r['pol'], 2, 0.05, False)}{rs}")
+        note = f" [{POL_NOTE[c[0]]}]" if c[0] in POL_NOTE else ""
+        L.append(f"{c[0]}: policy {cell(r['pol'], 2, 0.05, False)}{note}{rs}")
         if real:
             rr.append((real["v"], c[0]))
     if rr:

@@ -34,6 +34,9 @@ HHH | UP | 15 (2015-2029) | 87% vs 52% | +2.2% | p=0.01 | placebo 27% | 25:+1 | 
 III | UP | 15 (2015-2029) | 73% vs 52% | +1.2% | p=0.11 | placebo 27% | 25:+1 | WEAK
 ## C. POSITIONING
 JJJ (lev funds) | 2030-01-02 | -5 | +1 | 2 | CROWDED SHORT | 20d 70% vs 48% (n=30, med +1%, p=0.01) | REVERTS
+LLL (lev funds) | 2030-01-02 | -5 | +1 | 98 | LEAST SHORT | 20d 70% vs 48% (n=30, med -1%, p=0.01) | REVERTS
+MMM (lev funds) | 2030-01-02 | 5 | -1 | 2 | LEAST LONG | 20d 70% vs 48% (n=30, med +1%, p=0.01) | CONTINUES
+NNN (lev funds) | 2030-01-02 | 5 | -1 | 50 | - | - | -
 """
 ANA = """﻿GAID ANALOGS | run_key ANALOGS-20300108 | written x\r\nCANDIDATE | KKK vs LLL | facts | History (2018) says x | Direction: long KKK | Structure: 2w KKK call spread | Invalidation: KKK closes below 5\r\nEND GAID ANALOGS 20300108\r\n"""
 MAN = """# comment
@@ -57,6 +60,8 @@ with tempfile.TemporaryDirectory() as t:
     assert not any(i.startswith("SE-") for i in ids), "seasonal windows are context, not leads"
     assert "- HHH UP: seasonal" in out and "- III" not in out
     assert "CF-JJJLEVFUNDS-UP" in ids, ids  # crowded short that reverts -> up
+    assert "CF-LLLLEVFUNDS-DOWN" in ids and "CF-MMMLEVFUNDS-DOWN" in ids, ids  # the end of the range sets the side, not the word
+    assert "3 CFTC lines at an extreme" in out and not any("NNN" in i for i in ids), out
     assert "GA-20300108-1" in ids and "MA-20300108-ZZZ" in ids
     ga = [l for l in lines if l.startswith("GA-")][0]
     assert "| long KKK |" in ga and "| 2w |" in ga and "KKK closes below 5" in ga, ga
