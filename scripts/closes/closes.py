@@ -50,7 +50,7 @@ def build(mp):
     kinds = {label: kind for label, _sym, kind in mp.ASSETS}
     # Section A prints "stale by N d" in its flags column when Yahoo's last completed session is older than the
     # expected one; A_CHECK does not carry it, so read it back from the printed rows (label = first field up to " (").
-    stale = {}
+    stale, shut = {}, {}
     for line in a_lines:
         parts = line.split(" | ")
         if len(parts) < 5:
@@ -59,6 +59,9 @@ def build(mp):
         m = re.search(r"stale by \d+ d[^,]*\)", parts[-1]) or re.search(r"stale by \d+ d", parts[-1])
         if lab in kinds and m:
             stale[lab] = m.group(0)
+        m = re.search(r"market closed [^,]*", parts[-1])
+        if lab in kinds and m:
+            shut[lab] = m.group(0)
     primary = {label: sym.split("|")[0] for label, sym, _kind in mp.ASSETS}
     rows = []
     for item in mp.A_CHECK:
@@ -80,6 +83,8 @@ def build(mp):
             # check MISMATCH (not a new value) so every reader's existing "MISMATCH is not citable" rule covers it
             notes.insert(0, f"STALE: {stale[label]}; do not cite as the latest close")
             check = "MISMATCH"
+        if label in shut:
+            notes.append(shut[label])
         if d_last.weekday() >= 5 or d_prev.weekday() >= 5:
             notes.append("WEEKEND SESSION DATE: do not cite")
             check = "MISMATCH"
@@ -114,6 +119,7 @@ HOW = """HOW TO USE (every Macro Takeaways and every Gemini task that prints a m
    its session date. Rows whose check says MISMATCH (this includes rows whose notes say STALE), or whose notes say PROXY or WEEKEND,
    are not citable. Do not fetch the same close again from another site, except: (a) such a row, or a market listed
    under NOT IN THIS FILE, (b) a market this file does not carry. Cite such a level with its own source and time.
+   Notes that say "market closed" mean a holiday: the row holds that market's last session and is citable with its date.
 2. FX closes are 17:00 New York (the desk's convention). A close-time column names when that session closed in SGT.
    Futures rows name the contract (e.g. BZG27.NYM is Brent Feb-27); never mix two contracts in one 1-day change.
 3. Yields: UST 5Y/10Y/30Y rows are Yahoo index yields; the US Treasury curve in section K1 is the official one and wins

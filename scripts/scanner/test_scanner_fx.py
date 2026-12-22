@@ -187,7 +187,8 @@ check("rows on both sides of the join", sum(1 for d, _ in rows if d < join) > 30
 bad = [(d, c) for d, c in rows if abs(c / CLOSE[dt.date.fromisoformat(d)] - 1) > 0.002]
 check("closes that are not their own session's close (a London-dated row would be a session off)", bad[:3], [])
 check("no weekend-dated session", [d for d, _ in rows if dt.date.fromisoformat(d).weekday() >= 5], [])
-check("no session missing or doubled", [d for d, _ in rows], [d.isoformat() for d in SESS if d.isoformat() >= rows[0][0]])
+check("no session missing or doubled, 25 December and 1 January left out", [d for d, _ in rows],
+      [d.isoformat() for d in SESS if d.isoformat() >= rows[0][0] and (d.month, d.day) not in ((1, 1), (12, 25))])
 check("the old London-dated cache file is left as it was", open(os.path.join(out, "history", "EURUSD.csv"), "rb").read(), old_bytes)
 check("first build: one 730-day hourly and one 15-year daily request for the pair",
       sorted(c for c in CALLS if c[0] == "EURUSD=X"), [("EURUSD=X", "15y", "1d"), ("EURUSD=X", "730d", "60m")])
@@ -203,6 +204,13 @@ if hasattr(sc, "stale_tag"):
     check("unit: Friday's session seen on Wednesday morning SGT", sc.stale_tag("2026-12-04", NOW), ", stale by 2 d")
     check("unit: Friday's session over the weekend is current", sc.stale_tag("2026-12-04", utc(2026, 12, 6, 12)), "")
     check("unit: summer, 17:00 New York is 21:00 UTC", sc.stale_tag("2026-07-06", utc(2026, 7, 7, 21, 1)), ", stale by 1 d")
+    # Christmas and New Year: the last session stays current until the next one has closed (22 Dec 2026)
+    for name, sess, when, want in (("Sat 26 Dec morning SGT", "2026-12-24", (2026, 12, 25, 22, 10), ""),
+                                   ("Mon 28 Dec morning SGT", "2026-12-24", (2026, 12, 27, 22, 10), ""),
+                                   ("Tue 29 Dec morning SGT", "2026-12-24", (2026, 12, 28, 22, 10), ", stale by 1 d"),
+                                   ("Sat 2 Jan morning SGT", "2026-12-31", (2027, 1, 1, 22, 10), ""),
+                                   ("Tue 5 Jan morning SGT", "2026-12-31", (2027, 1, 4, 22, 10), ", stale by 1 d")):
+        check("unit: " + name, sc.stale_tag(sess, utc(*when)), want)
 
 # ---- 4. no hourly bars at all: shifted daily bars, New York dated, one session behind and labelled so
 out_b = os.path.join(tmp, "b")
@@ -228,6 +236,10 @@ if hasattr(sc, "fx_ny_sessions"):
     check("cut", sc.fx_ny_sessions(hr, NOW), [("2026-12-04", 1.0830, 1.2, 0.9), ("2026-12-07", 1.0874, 1.3, 0.8),
                                               ("2026-12-08", 1.0867, 1.1, 1.0)])
     check("the session still trading is left out", sc.fx_ny_sessions(hr, utc(2026, 12, 8, 21, 59))[-1][0], "2026-12-07")
+    xm = [(utc(2026, 12, 24, 21), 1, 1.1, 1.0, 1.0901), (utc(2026, 12, 25, 12), 1, 1.1, 1.0, 1.0950),    # Thu 16:00 NY, Christmas
+          (utc(2026, 12, 27, 23), 1, 1.1, 1.0, 1.0910), (utc(2026, 12, 28, 21), 1, 1.1, 1.0, 1.0920)]    # Sun 18:00 NY, Mon 16:00 NY
+    check("a quote on 25 December makes no session", [r[:2] for r in sc.fx_ny_sessions(xm, utc(2026, 12, 28, 22, 10))],
+          [("2026-12-24", 1.0901), ("2026-12-28", 1.0920)])
 else:
     fails.append("fx_ny_sessions missing")
 

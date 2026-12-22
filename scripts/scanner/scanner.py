@@ -235,20 +235,25 @@ def _partial_session(done, last_t):
     return gap(done[-1]) > max(2 * 3600, usual + 2 * 3600)
 
 
+def fx_open(d):
+    """FX trades every weekday except 25 December and 1 January (22 Dec 2026, as marketpack.closed)."""
+    return d.weekday() < 5 and (d.month, d.day) not in ((1, 1), (12, 25))
+
+
 def weekdays_between(a, b):
-    """Number of weekdays after a, up to and including b (0 when b <= a)."""
+    """Number of FX sessions after a, up to and including b (0 when b <= a)."""
     n, d = 0, a
     while d < b:
         d += dt.timedelta(days=1)
-        n += d.weekday() < 5
+        n += fx_open(d)
     return n
 
 
 def expected_fx_session(now):
-    """The session an FX row should be showing: the latest weekday whose 17:00 New York has passed. Holidays are
-    not known here, so an older bar is labelled 'stale by N d', never guessed away."""
+    """The session an FX row should be showing: the latest one whose 17:00 New York has passed. An older bar is
+    labelled 'stale by N d', never guessed away."""
     d = dt.datetime.fromtimestamp(now, NY).date()
-    while d.weekday() >= 5 or _ny_cut(d) > now:
+    while not fx_open(d) or _ny_cut(d) > now:
         d -= dt.timedelta(days=1)
     return d
 
@@ -274,7 +279,7 @@ def yahoo_raw(sym, rng, interval):
 def fx_ny_sessions(rows, now):
     """Hourly Yahoo FX rows -> [(session date, close, high, low)] of COMPLETED 17:00 New York sessions. A bar belongs
     to the session that ends at the next 17:00 New York; Sunday evening trading belongs to Monday. The session still
-    trading (its 17:00 has not passed) is left out."""
+    trading (its 17:00 has not passed) is left out, and so are the thin quotes of 25 December and 1 January."""
     by, last_t = {}, {}
     for t, o, h, l, c in rows:
         if c is None or c != c or c <= 0:
@@ -284,6 +289,8 @@ def fx_ny_sessions(rows, now):
             continue
         if d.weekday() == 6:
             d += dt.timedelta(days=1)
+        if not fx_open(d):
+            continue
         h, l = (h if h else c), (l if l else c)
         b = by.get(d)
         by[d] = [c, h, l] if b is None else [c, max(b[1], h), min(b[2], l)]
@@ -302,7 +309,7 @@ def fx_london_shift(rows):
     out = []
     for i in range(len(ok) - 1):
         d = dt.datetime.fromtimestamp(ok[i][0], LDN).date()
-        if d.weekday() >= 5:
+        if not fx_open(d):
             continue
         c = float(ok[i + 1][1])
         h, l = float(ok[i][2] or c), float(ok[i][3] or c)

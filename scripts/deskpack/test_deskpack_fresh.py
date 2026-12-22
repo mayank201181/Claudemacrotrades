@@ -13,6 +13,13 @@ cases = [  # as_of, today, want
     ("2026-12-04", D(2026, 12, 6), "FRESH"),               # Friday file on Sunday
     ("2026-12-01", D(2026, 12, 9), "STALE by 5 weekdays"),
     ("2026-12-08T22:40:00Z", D(2026, 12, 9), "FRESH"),
+    # 25 December and 1 January are no session: the file of the 24th is current until the 28th has closed (22 Dec 2026)
+    ("2026-12-24", D(2026, 12, 26), "FRESH"),
+    ("2026-12-24", D(2026, 12, 28), "FRESH"),
+    ("2026-12-24", D(2026, 12, 29), "STALE by 1 weekday"),
+    ("2026-12-23", D(2026, 12, 28), "STALE by 1 weekday"),
+    ("2026-12-31", D(2027, 1, 4), "FRESH"),
+    ("2026-12-31", D(2027, 1, 5), "STALE by 1 weekday"),
     (None, D(2026, 12, 9), "STALE (no as-of date)"),
 ]
 fails = [f"{a} on {t}: got {dp.fresh_label(a, t)!r}, want {w!r}" for a, t, w in cases if dp.fresh_label(a, t) != w]
