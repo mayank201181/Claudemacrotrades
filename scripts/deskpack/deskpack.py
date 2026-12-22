@@ -62,8 +62,8 @@ def open_day(d):
 
 
 def fresh_label(iso, today):
-    """FRESH only when as_of is the previous open weekday or later (owner rule, 6 Dec 2026); otherwise how many
-    behind that it is. The old test (up to 3 calendar days) called a Monday file FRESH on Thursday."""
+    """FRESH only when as_of is the previous open weekday or later (owner rule, 6 Dec 2026); otherwise how many of
+    them it is behind. The old test (up to 3 calendar days) called a Monday file FRESH on Thursday."""
     try:
         d = dt.date.fromisoformat(str(iso)[:10])
     except Exception:
