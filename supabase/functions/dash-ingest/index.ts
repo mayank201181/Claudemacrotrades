@@ -158,16 +158,21 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
   // Exits before the cards: a closed row that repeats its old levels would otherwise close the trade without its price.
   // An exit is a fact whatever the age of the email, so a replayed edition can still settle a trade held open, one
   // closed with no result, or one closed as dropped at our mark of some days later.
-  const left: string[] = [];
+  const left: string[] = [], refused = new Set<string>();
   for (const x of parseGeminiExits(bookHtml, d)) {
-    const [h] = await sql`select direction, entry, stop, target, meta from dash.trades where model = 'gemini' and pid = ${x.pid}
-        and filled is not null and (status in ('open', 'pending')
-          or (status like 'closed%' and (result_r is null or meta->>'close_basis' like 'dropped from the Gemini book%')))`;
+    // A close is final here, so an edition that also lists the trade as live waits for the next one.
+    const live = trades.find((t) => t.pid === x.pid && !t.status.startsWith('closed'));
+    if (live) { warnings.push(`${x.pid}: exit printed, but the same edition lists it ${live.status}`); continue; }
+    const [h] = await sql`select t.direction, t.entry, t.stop, t.target, t.meta, (select lm.price from dash.live_marks lm where lm.model = t.model
+        and lm.pid = t.pid and lm.as_of >= (${d}::date - 4)::timestamptz and lm.as_of < (${d}::date + 1)::timestamptz) spot
+      from dash.trades t where t.model = 'gemini' and t.pid = ${x.pid} and t.filled is not null and (t.status in ('open', 'pending')
+        or (t.status like 'closed%' and (t.result_r is null or t.meta->>'close_basis' like 'dropped from the Gemini book%')))`;
     if (!h) continue;
     const s = settleGeminiExit(h as unknown as HeldCard, x);
-    if ('refused' in s) { warnings.push(s.refused); continue; }
+    if ('refused' in s) { warnings.push(s.refused); refused.add(x.pid); continue; }
     await sql`update dash.trades set status = ${s.status}, closed = ${x.closed ?? d}, exit_reason = ${s.exit_reason}, result_r = ${s.result_r},
-        meta = (meta - array['exit_note', 'close_mark_as_of', 'close_mark_stale']) || ${sql.json({ exit_px: x.exit, close_basis: `exit price printed by Gemini, edition of ${d}` })}, updated_at = now()
+        meta = (meta - array['exit_note', 'close_mark_as_of', 'close_mark_stale'])
+          || ${sql.json({ exit_px: s.exit_px, gemini_exit: x.exit, close_basis: `exit price printed by Gemini, edition of ${d}` })}, updated_at = now()
       where model = 'gemini' and pid = ${x.pid}`;
     left.push(`${x.pid} ${s.result_r}R`);
   }
@@ -203,6 +208,9 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
   const newer = !held?.updated || stamp >= held.updated;
   for (const t of trades) {
     const live = t.status === 'open' || t.status === 'pending';
+    // A closed row whose exit was refused is not taken either: the trade stays held until an exit fits, or is dropped
+    // at our last mark once the book has not listed it open for three days.
+    if (!live && refused.has(t.pid)) continue;
     // The three flags added 9 Dec 2026 are written only when they apply (a JSON null would read as "set" to a key test).
     const meta: Json = { ...t.meta, last_listed: d };
     for (const k of ['filled_basis', 'proxy_unmapped', 'close_basis']) if (meta[k] == null) delete meta[k];
