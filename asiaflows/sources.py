@@ -164,7 +164,7 @@ def _twse_scope(doc):
 def twse_cash(day):
     """Daily one-sided exchange turnover, TWD. Never retain index levels."""
     doc = get(f"https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date={day:%Y%m%d}&response=json",
-              timeout=15, tries=1).json()
+              timeout=15, tries=3).json()
     if (doc.get("stat") != "OK" or doc.get("date") != day.strftime("%Y%m%d")
             or doc.get("fields", [])[:3] != ["Date", "Trade Volume", "Trade Value"]
             or doc.get("hints") != "(NT$,Share)" or not _twse_scope(doc)):

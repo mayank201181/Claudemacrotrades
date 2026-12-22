@@ -59,31 +59,32 @@ async function clockTest() {
     assert.equal(next.delay,60000);
     now = due;
     next.fn();
-    assert.ok(text('tx').includes('STALE') && !text('tx').includes('123,456'));
+    // Past the cutoff the dated numbers stay under a STALE line that names the print due.
+    assert.ok(text('tx').includes('STALE · '+date(fri)+' · newer print due') && text('tx').includes('123,456'));
     assert.match(text('hk_balance'),/82\.125/);
     now = mon + 11 * 3600000;
     w.document.dispatchEvent(new w.Event('visibilitychange'));
-    assert.ok(text('hk_balance').includes('STALE') && !text('hk_balance').includes('82.125'));
+    assert.ok(text('hk_balance').includes('STALE') && text('hk_balance').includes('82.125'));
     assert.match(text('hibor_sofr'),/-50\.50/);
     now = mon + 13 * 3600000;
     redraw();
-    assert.ok(!root.querySelector('.af-context dd'));
+    assert.equal(root.querySelectorAll('[data-context] .asf-notice').length,6);
     now = built - 1;
     redraw();
-    assert.ok(!root.querySelector('.af-context dd'));
+    assert.ok(!root.querySelector('.asf-context dd'));
     now = built;
     data.series[0].context[0].compared_to = '<img src=x>';
     data.series[1].context[1].metrics.bp.change = null;
     data.series[2].last = 7;
     delete data.series[3].context[0].metrics.vrr;
     redraw();
-    assert.ok(!root.querySelector('.af-context img'));
+    assert.ok(!root.querySelector('.asf-context img'));
     for (const id of ['tx','hibor_sofr','in_equity','in_debt']) {
       assert.ok(!root.querySelector('[data-context="' + id + '"] dd'));
     }
     data.series.forEach(p => delete p.context);
     redraw();
-    assert.ok(!root.querySelector('.af-context') && root.querySelectorAll('.tablewrap').length === 3);
+    assert.ok(!root.querySelector('.asf-context') && root.querySelectorAll('.tablewrap').length === 3);
     console.log('Asia context expiry, resume, same-day matching and legacy document PASS');
   } finally { w.close(); }
 }
@@ -108,7 +109,7 @@ async function layout(folder) {
       assert.deepEqual(await page.evaluate(() => ({
         count:document.querySelectorAll('[data-context]').length,
         pageOverflow:document.documentElement.scrollWidth > innerWidth,
-        overflows:[...document.querySelectorAll('.af-context, .af-context *')]
+        overflows:[...document.querySelectorAll('.asf-context, .asf-context *')]
           .filter(el => el.scrollWidth > el.clientWidth+1 && el.clientWidth > 0).map(el => el.tagName),
       })), {count:6,pageOverflow:false,overflows:[]});
       await page.screenshot({path:path.join(folder,'context-' + width + '.png'),fullPage:true});

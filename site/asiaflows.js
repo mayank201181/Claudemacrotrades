@@ -10,10 +10,9 @@
   const usd = (v) => (!fin(v) ? '—' : Math.abs(v) >= 1000 ? `${v > 0 ? '+' : ''}${(v / 1000).toFixed(2)}bn` : `${v > 0 ? '+' : ''}${v && Math.abs(v) < 1 ? v.toFixed(2) : Math.round(v)}m`);
   const tone = (v) => (!fin(v) || v === 0 ? '' : v > 0 ? 'color:var(--pos)' : 'color:var(--neg)');
   const ext = (p) => fin(p) && (p >= 90 || p <= 10);
-  const pcell = (p) => `<td class="num"${ext(p) ? ' style="font-weight:700;color:var(--warn)"' : ''}>${fin(p) ? Math.round(p) : '—'}</td>`;
-  const vcell = (v) => `<td class="num" style="${tone(v)}">${usd(v)}</td>`;
-  const ranked = (v, rank, previous = null) => `<td class="num" style="${tone(v)}">${usd(v)}
-    <div class="small muted">pct ${fin(rank) ? Number(rank) : 'n/a'}${fin(previous) ? ` · prev ${usd(previous)}` : ''}</div></td>`;
+  // One cell per window: the sum, its percentile under it. The label is the column name when phones stack the row.
+  const ranked = (label, v, rank, previous = null) => `<td class="num" data-label="${label}" style="${tone(v)}">${usd(v)}
+    <div class="small ${ext(rank) ? 'asf-extreme' : 'muted'}">pct ${fin(rank) ? Number(rank) : 'n/a'}</div>${fin(previous) ? `<div class="small muted">prev ${usd(previous)}</div>` : ''}</td>`;
 
   // Freshness is decided by the job against each publisher's own calendar (latest session it should have printed,
   // exchange holidays and observed closed days); the file itself is stale when the job has not run for 12 hours.
@@ -21,11 +20,11 @@
     if (!p.as_of) return { ok: false, txt: 'no data' };
     const age = Date.now() - Date.parse(builtAt);
     if (!(age >= 0 && age < 12 * 3600 * 1000)) return { ok: false, txt: `${p.as_of} (build outside last 12h)` };
-    if (p.cash_share && !(Date.now() < Date.parse(p.cash_expires_at))) {
-      return { ok: false, txt: `${p.as_of} (new print due, refresh)` };
+    if ((p.next_print_at && !(Date.now() < Date.parse(p.next_print_at))) || (p.cash_share && !(Date.now() < Date.parse(p.cash_expires_at)))) {
+      return { ok: false, txt: `${p.as_of} (new print due)` };
     }
     if (p.id?.startsWith('in_fpi_') && contextRows(p).some(m => !(Date.now() < stampMs(m.expires_at)))) {
-      return { ok: false, txt: `${p.as_of} (new report due, refresh)` };
+      return { ok: false, txt: `${p.as_of} (new report due)` };
     }
     return p.overdue ? { ok: false, txt: `${p.as_of}, ${p.overdue} behind` } : { ok: true, txt: p.as_of };
   }
@@ -55,20 +54,26 @@
   }
 
   function cashShares(p, esc, f) {
-    if (!p.cash_share?.length) return '';
+    // Only the venue set that runs to the latest print: the KRX-only regime ended in February 2025.
+    const groups = (p.cash_share || []).filter((g) => g.end === p.as_of);
+    if (!groups.length) return '';
+    // A newer print being due does not make a dated ratio wrong: show it with its date and say what is due.
+    const lines = groups.map((g) => {
+      const known = g.windows.filter((w) => fin(w.share) && fin(w.pct));
+      return `<div><b>${esc(g.venue)} · ${esc(g.first)} to ${esc(g.end)}</b></div>` + (known.length ? known.map((w) =>
+        `<div>${esc(w.days)}d from ${esc(w.start)} · <b>${w.share > 0 ? '+' : ''}${(100 * w.share).toFixed(3)}%</b> · pct ${esc(w.pct)} · ${esc(w.valid)}/${esc(w.possible)} windows</div>`).join('')
+        : '<div>The exchange’s turnover table did not load in this run, so there is no ratio. The flows above are complete.</div>');
+    }).join('');
     const basis = p.ccy === 'PHP'
       ? 'PSE daily net in PHP thousands ÷ total market value in the same units, including blocks and odd lots. Daily rows from up to 14 weekly reports. Activity percentages cross-checked.'
       : p.ccy === 'TWD'
       ? 'BFI82U incl. foreign dealers ÷ FMTQIK trade value. Regular, odd-lot, after-hours fixed and block trades. No auctions or tenders.'
       : 'All 12 investor groups’ gross purchases on this board. KRX alone before Nextrade, both venues required thereafter.';
-    return `<div class="small" style="max-width:min(38rem,78vw);white-space:normal">
-      <b>Foreign net / cash turnover · ${esc(p.ccy)}</b> · ${f.ok ? esc(f.txt) : `<span class="pill missed">STALE ${esc(f.txt)}</span>`}
-      <p>${basis} Ratios use local sums, with no FX or hedge adjustment. They do not measure spot settlement.
+    return `<div class="small" style="max-width:38rem;white-space:normal">
+      <b>Foreign net / cash turnover · ${esc(p.ccy)}</b> · ${f.ok ? esc(f.txt) : `<span class="pill missed">${esc(f.txt)}</span>`}
+      ${lines}
+      <p class="note">${basis} Ratios use local sums, with no FX or hedge adjustment. They do not measure spot settlement.
       Percentiles use complete windows within each venue regime. Gaps and single-window samples have no comparison.</p>
-      ${p.cash_share.map((g) => `<b>${esc(g.venue)} · ${esc(g.first)} to ${esc(g.end)}${g.end !== p.as_of ? ' · historical' : ''}</b>
-        ${g.windows.map(w => `<div>${esc(w.days)}d${w.start ? ' from ' + esc(w.start) : ''} ·
-          ${f.ok && fin(w.share) && fin(w.pct) ? `<b>${w.share > 0 ? '+' : ''}${(100 * w.share).toFixed(3)}%</b> · pct ${esc(w.pct)}` : 'unavailable'}
-          · ${esc(w.valid)}/${esc(w.possible)} windows</div>`).join('')}`).join('')}
     </div>`;
   }
 
@@ -96,21 +101,25 @@
   function contextItem(p, item, builtAt) {
     const [, title, unit, digits, labels] = comparisons[item.id];
     const start = `<section data-context="${item.id}"><b>${title}</b>`;
-    const notice = text => `${start}<div class="af-notice">${text}</div></section>`;
+    const notice = text => `${start}<div class="asf-notice">${text}</div></section>`;
     const d = dayMs(item.as_of), base = dayMs(item.compared_to), expected = dayMs(item.expected);
     const now = Date.now(), built = stampMs(builtAt), issued = stampMs(item.available_at), expires = stampMs(item.expires_at);
     const date = Number.isFinite(d) ? ` · ${item.as_of}` : '';
     const due = Number.isFinite(expected) ? ` · due ${item.expected}` : '';
     const next = dayMs(item.next_as_of);
     const overdue = now >= expires && next > expected ? next : expected;
+    // Past its cutoff a complete report keeps its dated numbers, under a line naming the print that is due.
+    let late = now - built >= 12 * 3600000 ? `STALE${date} · last update over 12 hours ago` : '';
     if (d < overdue && (item.status === 'behind' || now >= expires)) {
       const lag = (overdue - d) / 86400000;
-      return notice(`STALE by ${lag} day${lag > 1 ? 's' : ''}${date} · due ${overdue === next ? item.next_as_of : item.expected}`);
+      late = `STALE by ${lag} day${lag > 1 ? 's' : ''}${date} · due ${overdue === next ? item.next_as_of : item.expected}`;
+      if (item.status !== 'current') return notice(late);
     }
+    if (!late && now >= expires) late = `STALE${date} · newer print due`;
     if (item.status === 'blocked') return notice(`Source refused access${due}`);
     if (item.status === 'comparison_unavailable') return notice(`Weekly comparison unavailable${date}`);
     if (item.status !== 'current') return notice(`Unavailable${due}`);
-    if (!(now >= built && now - built < 12 * 3600000 && now < expires)) return notice(`STALE${date} · refresh due`);
+    if (!(now >= built)) return notice(`Unavailable${date}`);
     const keys = Object.keys(labels);
     const finite = n => Number.isFinite(n) && Math.abs(n) < 1e9 && (digits || Number.isInteger(n));
     if (!(issued <= built && d === expected && d <= issued && issued - d <= 7 * 86400000 &&
@@ -127,7 +136,7 @@
     const number = (v, sign = true) => v.toLocaleString('en-US', {
       signDisplay: sign ? 'exceptZero' : 'auto', minimumFractionDigits: digits, maximumFractionDigits: digits,
     });
-    return `${start}<dl><dt>${unit}</dt><dd>${item.as_of}</dd><dd>Δ vs ${item.compared_to}</dd>
+    return `${start}${late ? `<div class="asf-notice">${late}</div>` : ''}<dl><dt>${unit}</dt><dd>${item.as_of}</dd><dd>Δ vs ${item.compared_to}</dd>
       ${keys.map(k => `<dt>${labels[k]}</dt><dd>${number(item.metrics[k].value, k !== 'hkd_bn')}</dd>
         <dd>${number(item.metrics[k].change)}</dd>`).join('')}</dl></section>`;
   }
@@ -139,15 +148,17 @@
     const rows = ps.flatMap(p => contextRows(p).map(item => contextItem(p, item, builtAt)));
     if (!rows.length) return '';
     const note = ps.map(p => contextNotes[p.id]).find(Boolean);
-    return `<div class="af-context">${rows.join('')}</div>${note ? `<p class="note">${note}</p>` : ''}`;
+    return `<div class="asf-context">${rows.join('')}</div>${note ? `<p class="note">${note}</p>` : ''}`;
   }
+
+  const COLS = { daily: ['Latest day', '5d', '20d', '60d'], weekly: ['Latest week', '1w', '4w', '13w'] };
 
   function row(p, esc, builtAt) {
     const f = fresh(p, builtAt); const isOpen = open.has(p.id);
-    if (p.error) return `<tr><td><b>${esc(p.name)}</b></td><td colspan="8" class="muted small">Unavailable this run: ${esc(p.error)}</td></tr>`;
+    if (p.error) return `<tr><td><b>${esc(p.name)}</b></td><td colspan="6" class="muted small">Unavailable this run: ${esc(p.error)}</td></tr>`;
     const dates = p.fx_window_start && p.fx_window_end ? `${esc(p.fx_window_start)} to ${esc(p.fx_window_end)}` : 'FX dates unavailable';
-    const fxs = p.fx_sign ? (fin(p.fx_chg_mid) ? `<td class="num" title="Positive means ${esc(p.ccy)} weakened against USD">${p.fx_chg_mid > 0 ? '+' : ''}${p.fx_chg_mid.toFixed(2)}%<div class="small muted">${dates}</div></td>` : '<td class="num">—</td>') : '<td class="num muted">n/a</td>';
-    const unit = p.freq === 'daily' ? 'd' : 'w';
+    const fxs = p.fx_sign ? (fin(p.fx_chg_mid) ? `<td class="num" data-label="${esc(p.ccy)} per USD" title="Positive means ${esc(p.ccy)} weakened against USD">${p.fx_chg_mid > 0 ? '+' : ''}${p.fx_chg_mid.toFixed(2)}%<div class="small muted">${dates}</div></td>` : `<td class="num" data-label="${esc(p.ccy)} per USD">—</td>`) : '<td class="num muted asf-nofx">n/a</td>';
+    const unit = p.freq === 'daily' ? 'd' : 'w'; const cols = COLS[p.freq] || COLS.daily;
     const ytd = !fin(p.ytd) ? 'YTD unavailable' : fin(p.ytd_prev)
       ? `YTD ${usd(p.ytd)}, same point last year ${usd(p.ytd_prev)}` : 'No comparison, prior YTD unavailable';
     // Earlier summaries omit the prior-year caveat. Their chart tail can supply
@@ -162,11 +173,13 @@
     const previous = tail.length === 5 && tail.every(fin) ? tail.reduce((a, b) => a + b, 0) : null;
     const timing = p.freq === 'weekly' ? 'Week ending Saturday. The MOF classification of investment funds changed in January 2014. ' : '';
     return `<tr class="click" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b><div class="muted small">${esc(p.country)} · ${p.freq} · ${p.fx_sign > 0 ? `positive = inflow for ${esc(p.ccy)}` : p.fx_sign < 0 ? `positive = outflow from ${esc(p.ccy)}` : 'domestic investor'}</div></td>
-      <td class="small"${p.expected ? ` title="latest print expected: ${esc(p.expected)}"` : ''}>${f.ok ? esc(f.txt) : `<span class="pill missed">${esc(f.txt)}</span>`}</td>
-      ${ranked(p.last, p.pct_last)}${ranked(p.sum_short, shortPct, previous)}${vcell(p.sum_mid)}${pcell(p.pct_mid)}${vcell(p.sum_long)}${pcell(p.pct_long)}${fxs}</tr>
-      <tr><td colspan="9" class="small muted" style="border-top:0;padding-top:0">${esc(read || '')}${p.backlog ? ` · still filling history (${p.backlog} ${p.id === 'ph_foreign' ? 'weeks' : 'days'} to go)` : ''}${p.warning ? ` · <span class="pill missed">${esc(p.warning)}</span>` : ''}</td></tr>
-      ${isOpen ? `<tr class="detail"><td colspan="9">${cashShares(p, esc, f)}${chart(p)}<p class="note">${timing}${esc(p.why)} History since ${esc(p.hist_start)} (${p.n_obs} ${unit === 'd' ? 'days' : 'weeks'}${p.missing ? `, ${p.missing} missing` : ''}). Percentiles rank rolling sums against complete windows of the same length. ${ytd}. <span class="muted">Source <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p></td></tr>` : ''}`;
+      <td class="small" data-label="As of"${p.expected ? ` title="latest print expected: ${esc(p.expected)}"` : ''}>${f.ok ? esc(f.txt) : `<span class="pill missed">${esc(f.txt)}</span>`}</td>
+      ${ranked(cols[0], p.last, p.pct_last)}${ranked(cols[1], p.sum_short, shortPct, previous)}${ranked(cols[2], p.sum_mid, p.pct_mid)}${ranked(cols[3], p.sum_long, p.pct_long)}${fxs}</tr>
+      <tr class="asf-read"><td colspan="7" class="small muted" style="border-top:0;padding-top:0">${esc(read || '')}${p.backlog ? ` · still filling history (${p.backlog} ${p.id === 'ph_foreign' ? 'weeks' : 'days'} to go)` : ''}${p.warning ? ` · <span class="pill missed">${esc(p.warning)}</span>` : ''}</td></tr>
+      ${isOpen ? `<tr class="detail"><td colspan="7">${cashShares(p, esc, f)}${chart(p)}<p class="note">${timing}${esc(p.why)} History since ${esc(p.hist_start)} (${p.n_obs} ${unit === 'd' ? 'days' : 'weeks'}${p.missing ? `, ${p.missing} missing` : ''}). Percentiles rank rolling sums against complete windows of the same length. ${ytd}. <span class="muted">Source <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p></td></tr>` : ''}`;
   }
+
+  const INTRO = 'Cash flows in USD mn. Positive means net buying. Other measures show their own units and a change from one week earlier, rolling back for holidays. Percentiles compare rolling sums with each series’ history. FX measures local currency per USD, so a positive change means a weaker local currency. The 20-session or 4-week comparison uses completed New York closes on or before each endpoint, up to five calendar days earlier. Older conversions use next-day opens before hourly history starts. Investor flows describe transactions and may be hedged. Domestic Korean flows have no FX comparison. Tap a row for scope, dates and matched cash turnover where available.';
 
   let expiry, resume;
   function render(el, deps) {
@@ -181,18 +194,19 @@
       if (!live() || !data) return;
       const built = new Date(data.built_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' });
       const countries = [...new Set(data.series.map((p) => p.country))];
-      const head = (fq) => `<th>Flow</th><th>As of</th><th>Latest ${fq === 'daily' ? 'day' : 'week'}</th><th>${fq === 'daily' ? '5d' : '1w'}</th><th>${fq === 'daily' ? '20d' : '4w'}</th><th title="percentile of the rolling sum against its own history">Pct</th><th>${fq === 'daily' ? '60d' : '13w'}</th><th>Pct</th><th title="Local currency per USD, using completed closes at or before the middle window endpoints">FX change</th>`;
+      const head = (fq) => `<th>Flow</th><th>As of</th>${(COLS[fq] || COLS.daily).map((c) => `<th class="num">${c}</th>`).join('')}<th class="num" title="Local currency per USD, using completed closes at or before the middle window endpoints">${fq === 'daily' ? 'FX, 20d' : 'FX, 4w'}</th>`;
       el.innerHTML = `
-        <p class="note">Cash flows in USD mn. Positive means net buying. Other measures show their own units and a change from one week earlier, rolling back for holidays. Percentiles compare rolling sums with each series’ history. FX measures local currency per USD, so a positive change means a weaker local currency. The 20-session or 4-week comparison uses completed New York closes on or before each endpoint, up to five calendar days earlier. Older conversions use next-day opens before hourly history starts. Investor flows describe transactions and may be hedged. Domestic Korean flows have no FX comparison. Tap a row for scope, dates and matched cash turnover where available.</p>
-        <div class="toolbar af-toolbar" style="margin-top:6px"><span class="muted small">${data.series.length} flows · built ${esc(built)} SGT${data.errors && data.errors.length ? ` · <span class="pill missed">failed this run: ${esc(data.errors.join(', '))}</span>` : ''}</span> <button id="afRefresh" class="ghost small">Refresh</button></div>
+        <p class="note">Net buying in USD, + is buying. "pct" ranks each number against that series’ own history: 90 or more and 10 or less are highlighted. Tap a row for the chart.</p>
+        <details class="note"><summary>How to read this</summary>${INTRO}</details>
+        <div class="toolbar asf-toolbar" style="margin-top:6px"><span class="muted small">${data.series.length} flows · built ${esc(built)} SGT${data.errors && data.errors.length ? ` · <span class="pill missed">failed this run: ${esc(data.errors.join(', '))}</span>` : ''}</span> <button id="afRefresh" class="ghost small">Refresh</button></div>
         ${countries.map((c) => { const ps = data.series.filter((p) => p.country === c); const fq = ps[0].freq;
-          return `<h3 style="margin:14px 0 4px">${esc(c)}</h3><div class="tablewrap af-grid"><table class="grid"><thead><tr>${head(fq)}</tr></thead><tbody>${ps.map((p) => row(p, esc, data.built_at)).join('')}</tbody></table></div>${contextBlock(ps, data.built_at)}`; }).join('')}
+          return `<h3 style="margin:14px 0 4px">${esc(c)}</h3><div class="tablewrap asf-grid"><table class="grid"><thead><tr>${head(fq)}</tr></thead><tbody>${ps.map((p) => row(p, esc, data.built_at)).join('')}</tbody></table></div>${contextBlock(ps, data.built_at)}`; }).join('')}
         ${(data.gaps || []).map((g) => `<p class="note muted small">Not shown: ${esc(g)}</p>`).join('')}`;
       el.querySelector('#afRefresh').onclick = () => { data = null; render(el, deps); };
       el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
       clearTimeout(expiry);
       const now = Date.now();
-      const due = [Date.parse(data.built_at) + 12 * 3600000, ...data.series.map(p => Date.parse(p.cash_expires_at)),
+      const due = [Date.parse(data.built_at) + 12 * 3600000, ...data.series.flatMap(p => [Date.parse(p.cash_expires_at), Date.parse(p.next_print_at)]),
         ...data.series.flatMap(p => contextRows(p).map(item => stampMs(item.expires_at)))];
       const next = Math.min(...due.filter(t => t > now));
       if (Number.isFinite(next)) expiry = setTimeout(draw, next - now);

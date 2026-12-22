@@ -100,3 +100,17 @@ def test_skipped_run_does_not_clear_last_failed_main_run(monkeypatch):
         job("success", "test"), job("skipped"), job("failure" if wf == "technicals.yml" else "success")])
     errors = health.failing_runs(None)
     assert len(errors) == 1 and errors[0].startswith("technicals.yml: last run failure")
+
+
+def test_asia_flows_follow_each_print_without_marking_the_tab():
+    built = YEAR_END
+    row = dict(id="kr", as_of="2026-12-30", overdue=0, next_print_at=(built + timedelta(hours=1)).isoformat(),
+               context=[dict(expires_at=(built + timedelta(hours=3)).isoformat())])
+    def tab(hours, **kw):
+        return health.asiaflows_tab(dict(built_at=built.isoformat(), series=[dict(row, **kw)]), built + timedelta(hours=hours))
+    assert tab(.5)["repair"] is None
+    assert tab(1)["repair"] == "asiaflows.yml" and tab(1)["status"] == "ok"
+    assert tab(3, next_print_at=None)["repair"] == "asiaflows.yml"
+    assert tab(1, next_print_at=None, overdue=1)["repair"] is None          # a late source waits two hours
+    late = tab(2, next_print_at=None, overdue=1)
+    assert late["repair"] == "asiaflows.yml" and late["status"] == "warn"

@@ -48,7 +48,11 @@ MAX_DISPATCH = 3
 # 11:13 SGT. The watchdog now re-runs it once the edition is H4_REFRESH old, well before it expires, with a cap
 # sized for an hourly job.
 H4_REFRESH = timedelta(minutes=75)
-DISPATCH_CAP = {"technicals_h4.yml": 20}
+# 22 Dec 2026: the owner opened Asia flows at 22:20 SGT on a 15:59 build. The 18:20 and 22:20 SGT runs had not started,
+# so Korea's 19:30 print was missing. Its publishers print at up to eight different times a day; each one is followed
+# by a run, and a source that was late is tried again after ASIA_RETRY.
+ASIA_RETRY = timedelta(hours=2)
+DISPATCH_CAP = {"technicals_h4.yml": 20, "asiaflows.yml": 10}
 # 15 Dec 2026: the 06:07 SGT jobs start minutes after the 17:00 New York close, before many sources carry it, so a
 # current tab can still hold dozens of lines one session behind (Hybrid 63 stale at 06:20 SGT; Technicals 90 -> 33
 # on a 07:50 SGT re-run). A tab with at least REFRESH_MIN such lines is re-run once per Singapore day, from
@@ -231,15 +235,20 @@ def alt_tab(doc, now):
 
 def asiaflows_tab(doc, now):
     """Asia flows: the job decides each series' lateness against its publisher's calendar (overdue sessions). The
-    tab is behind when the job has not run for 12 h (it runs four times a day) or every series failed."""
+    tab is behind when the job has not run for 12 h or every series failed. The job is also re-run once a publisher's
+    next print is out, without marking the tab."""
     built = series_build(doc, now)
     late = [f'{p["id"]} unavailable' if p.get("error") or not p.get("as_of") else f'{p["id"]} {p["as_of"]}'
             for p in doc["series"] if p.get("error") or not p.get("as_of") or p.get("overdue")]
     series = doc.get("series", [])
     behind = now - built > timedelta(hours=12) or (series and all(p.get("error") for p in series))
+    prints = [p.get("next_print_at") for p in series] + [
+        c.get("expires_at") for p in series for c in p.get("context") or []]
+    printed = any(built < datetime.fromisoformat(t) <= now for t in prints if t)
+    rerun = behind or printed or (late and now - built >= ASIA_RETRY)
     return dict(tab=TAB["asiaflows"], branch="asiaflows", status="fail" if behind else ("warn" if late else "ok"),
                 as_of=built.astimezone(SGT).date().isoformat(), expected=None, generated_utc=doc["built_at"],
-                stale=late[:20], repair=WORKFLOW["asiaflows"] if behind else None,
+                stale=late[:20], repair=WORKFLOW["asiaflows"] if rerun else None,
                 note="each series is checked against the latest print its publisher should have made (venue holidays included)")
 
 
