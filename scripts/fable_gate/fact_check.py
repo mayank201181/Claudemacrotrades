@@ -22,7 +22,8 @@ A body line resting only on our own input bundle needs a second source, or a not
 A web page counts only when its text was saved in CHECK_DIR/src/ first and the note carries the link.
 Logic verdicts go in CHECK_DIR/logic_<name>.tsv:  id <tab> OK|FIX <tab> reason in words
 Coverage goes in CHECK_DIR/coverage.tsv:  input file <tab> item <tab> IN|ADDED|LEFT OUT <tab> line id or reason
-Live prices go in CHECK_DIR/live.tsv:  asset <tab> price printed <tab> price now <tab> time, ISO with offset <tab> source
+Live prices go in CHECK_DIR/live.tsv:  asset <tab> price printed <tab> price now <tab> time, ISO with offset <tab> source <tab> note
+  A price that moved more than 0.5% fails until the line is corrected, or the note says "still true: <why>" (a dated close, say)
 
 Exit 0 = PASS, 2 = FAIL (every problem listed), 1 = an input could not be read.
 """
@@ -40,6 +41,7 @@ from html.parser import HTMLParser
 
 MAX_FILE = 6_000_000
 LIVE_MAX_MIN = 45
+LIVE_MAX_MOVE = .005
 BLOCK = {"p", "div", "tr", "li", "h1", "h2", "h3", "h4", "h5", "table", "br", "ul", "ol", "blockquote", "hr", "section"}
 
 
@@ -107,9 +109,10 @@ def norm(text):
     return " ".join(text.replace("\u2019", "'").split())
 
 
-def line_id(text):
+def line_id(text, section="", head=""):
+    """The claim and what gives it its meaning: the same row under "21 Dec close" and "now" is two claims."""
     # The running item number is not part of the claim: renumbering a list must not undo its checks.
-    return hashlib.sha1(re.sub(r"^\d{1,3}\. ", "", norm(text)).encode()).hexdigest()[:8]
+    return hashlib.sha1("\n".join((re.sub(r"^\d{1,3}\. ", "", norm(text)), norm(section), norm(head))).encode()).hexdigest()[:8]
 
 
 def read(path):
@@ -189,7 +192,7 @@ def claims(lines, where):
             continue
         if not numbers(text) and not (CLAIM.search(text) and len(text.split()) >= 5):
             continue
-        k = line_id(text)
+        k = line_id(text, section, head)
         if k not in seen:
             seen.add(k)
             out.append(dict(id=k, text=text, section=norm(section), head=norm(head), where=where))
@@ -634,8 +637,8 @@ def load(a):
     for c in everything:
         c["missing"], c["cands"] = trace(c, corpus)
         # A matching number and a few shared words are a lead, never proof (Codex, PR #864): the figure may belong to another
-        # metric or month. Only a full-file line copied word for word from an input goes without a reader.
-        c["need"] = c["where"] == "body" or bool(c["flags"] or c["hard"]) or not corpus.verbatim(c["text"])
+        # metric or month. Only a full-file line outside a table, copied word for word from an input goes without a reader.
+        c["need"] = c["where"] == "body" or bool(c["flags"] or c["hard"]) or bool(c["head"]) or not corpus.verbatim(c["text"])
         c["need_logic"] = c["where"] == "body" or bool(c["flags"] or c["hard"])
     return everything, corpus, roots
 
@@ -713,7 +716,7 @@ def gate(a):
                 problems.append((f"LOGIC FIX not applied: {cells[2][:120]}" if cells[1] else "LOGIC NOT CHECKED") + " :: " + tag)
             elif len(cells[2]) < 8:
                 problems.append("LOGIC OK without a reason :: " + tag)
-    problems += coverage(a.out, a.inputs) + live(a.out)
+    problems += coverage(a.out, a.inputs) + live(a.out, everything)
     fixed = {k: v[1][1].upper() for k, v in done.items() if v[1][1].upper() in ("FIX", "REMOVE")}
     fixed.update({k: "FIX" for k, v in logic.items() if v[1][1].upper() == "FIX"})
     n = sum(len(numbers(c["text"])) for c in everything)
@@ -748,21 +751,26 @@ def coverage(out, inputs):
     return problems
 
 
-def live(out):
-    rows = list(tsv(os.path.join(out, "live.tsv"), 5))
+def live(out, everything):
+    rows = list(tsv(os.path.join(out, "live.tsv"), 6))
     if len(rows) < 8:
         return [f"LIVE PRICES: {len(rows)} rows in live.tsv, at least 8 (every open or new trade, and the front page's levels)"]
     problems, now = [], dt.datetime.now(dt.timezone.utc)
-    for where, (asset, printed, current, stamp, _) in rows:
+    printed_values = {n.value for c in everything for n in numbers(c["text"])}
+    for where, (asset, printed, current, stamp, _, note) in rows:
         try:
             t = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-            float(printed.replace(",", "")), float(current.replace(",", ""))
+            was, latest = float(printed.replace(",", "")), float(current.replace(",", ""))
             age = (now - t).total_seconds() / 60
         except (ValueError, TypeError):
             problems.append(f"LIVE PRICES: {asset}: prices or time not readable ({where})")
             continue
         if not -2 <= age <= LIVE_MAX_MIN:
             problems.append(f"LIVE PRICES: {asset} quote is {age:.0f} minutes old, at most {LIVE_MAX_MIN} ({where})")
+        if was not in printed_values:
+            problems.append(f"LIVE PRICES: {asset} {printed} is not printed in the edition: record the price the edition prints now ({where})")
+        if abs(latest - was) > LIVE_MAX_MOVE * abs(was) and not re.match(r"still true: \S.{7,}", note, re.I):
+            problems.append(f"LIVE PRICES: {asset} is printed at {printed} and trades at {current}: correct the line, or note 'still true: <why>' ({where})")
     return problems
 
 

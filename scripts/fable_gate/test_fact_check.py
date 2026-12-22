@@ -112,7 +112,7 @@ def edition(tmp_path, body=BODY, full=FULL):
     (tmp_path / "in" / "market_pack.md").write_text(PACK)
     (tmp_path / "in" / "news.txt").write_text("Treasury par yields 21 Dec: 10-year 5.02 vs 4.98 on Friday\nRuritania widget exports rose 12.3% on the year\n")
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    (tmp_path / "ck" / "live.tsv").write_text("".join(f"A{i}\t1.0\t1.0\t{now}\tfeed\n" for i in range(8)))
+    (tmp_path / "ck" / "live.tsv").write_text("".join(f"A{i}\t5.02\t5.03\t{now}\tfeed\n" for i in range(8)))
     (tmp_path / "ck" / "coverage.tsv").write_text("news.txt\tyields\tIN\titem 1\nmarket_pack.md\tprices\tLEFT OUT\tnothing new\n")
     return ["fact_check.py", "gate", "--body", str(tmp_path / "b.html"), "--full", str(tmp_path / "f.html"), "--pack",
             str(tmp_path / "in" / "market_pack.md"), "--inputs", str(tmp_path / "in"), "--out", str(tmp_path / "ck"), "--date", "2026-12-22"]
@@ -123,7 +123,7 @@ def run(argv, monkeypatch, capsys):
     return fc.main(), capsys.readouterr().out
 
 
-LINE = fc.line_id("1. The US 10-year yield closed at 5.02%, up 4bp on the day.")
+LINE = fc.line_id("1. The US 10-year yield closed at 5.02%, up 4bp on the day.", "THE LAST 24H IN 60 SECONDS")
 
 
 def verdict(tmp_path, quote="10-year 5.02 vs 4.98 on Friday", note="calc: (5.02 - 4.98) * 100 = 4", v="OK", source="news.txt"):
@@ -164,7 +164,7 @@ def test_an_edited_line_must_be_checked_again(tmp_path, monkeypatch, capsys):
 def test_stale_live_quotes_and_unread_inputs_fail(tmp_path, monkeypatch, capsys):
     argv = edition(tmp_path)
     verdict(tmp_path)
-    (tmp_path / "ck" / "live.tsv").write_text("".join(f"A{i}\t1.0\t1.0\t2026-12-22T00:00:00+00:00\tfeed\n" for i in range(8)))
+    (tmp_path / "ck" / "live.tsv").write_text("".join(f"A{i}\t5.02\t5.03\t2026-12-22T00:00:00+00:00\tfeed\n" for i in range(8)))
     (tmp_path / "in" / "late.txt").write_text("a late email\n")
     code, out = run(argv, monkeypatch, capsys)
     assert code == 2 and "minutes old" in out and "late.txt" in out
@@ -200,3 +200,25 @@ def test_a_shared_number_is_a_lead_not_proof(tmp_path, monkeypatch, capsys):
     verdict(tmp_path)
     code, out = run(argv, monkeypatch, capsys)
     assert code == 2 and "US unemployment rose to 2.8%" in out
+
+
+def test_a_new_column_title_makes_a_new_claim():
+    def row(title):
+        page = f"<h2>TAPE</h2><table><tr><th>Asset</th><th>{title}</th></tr><tr><td>US10Y</td><td>5.02%</td></tr></table>"
+        return fc.claims(fc.lines_of(page), "full")[-1]
+    old, new = row("21 Dec close"), row("22 Dec current")
+    assert old["text"] == new["text"] == "US10Y | 5.02%" and old["id"] != new["id"]
+
+
+def test_a_price_that_moved_must_be_corrected_or_explained(tmp_path, monkeypatch, capsys):
+    argv = edition(tmp_path)
+    verdict(tmp_path)
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    rows = "".join(f"A{i}\t5.02\t5.03\t{now}\tfeed\n" for i in range(8))
+    (tmp_path / "ck" / "live.tsv").write_text(rows + f"US10Y\t5.02\t50.2\t{now}\tfeed\n")
+    code, out = run(argv, monkeypatch, capsys)
+    assert code == 2 and "trades at 50.2" in out
+    (tmp_path / "ck" / "live.tsv").write_text(rows + f"US10Y\t5.02\t5.10\t{now}\tfeed\tstill true: dated 21 Dec close\n")
+    assert run(argv, monkeypatch, capsys)[0] == 0
+    (tmp_path / "ck" / "live.tsv").write_text(rows + f"US10Y\t4.44\t4.44\t{now}\tfeed\n")
+    assert "is not printed in the edition" in run(argv, monkeypatch, capsys)[1]
