@@ -6,7 +6,7 @@ the email may go. It trusts nobody's word: a quote must really be in the saved s
 really be in the quote, and a line edited after its check has no verdict, so it fails until it is checked again.
 
     python3 -I fact_check.py prep [--body B.html] --full F.html --pack market_pack.md --inputs DIR [DIR ...] --out CHECK_DIR
-        [--positioning extremes_latest.md] [--date YYYY-MM-DD] [--numbers 5]
+        [--positioning extremes_latest.md] [--date YYYY-MM-DD] [--numbers 10]
     python3 -I fact_check.py gate (the same arguments) [--own DIR]
 
 prep writes CHECK_DIR/check_numbers_<k>.md (one per number checker), check_logic.md (body and flagged lines) and
@@ -445,7 +445,7 @@ def overlap(a, b):
 
 class Corpus:
     def __init__(self, dirs, exclude=()):
-        self.lines, self.index, self.files = [], {}, 0
+        self.lines, self.index, self.files, self.texts = [], {}, 0, []
         skip = {os.path.realpath(x) for x in exclude}
         for path in source_files(dirs):
             if os.path.realpath(path) in skip:
@@ -453,6 +453,7 @@ class Corpus:
             self.files += 1
             raw = read(path)
             text = "\n".join(l for l, _, _ in lines_of(raw)) if re.search(r"\.html?$", path) or raw.lstrip()[:200].lower().startswith(("<!doctype", "<html")) else raw
+            self.texts.append(squash(text))
             for ln in text.split("\n"):
                 # A feed that arrives as one long line is cut into sentences, so a shared word means something.
                 for part in ([ln] if len(ln) < 600 else re.split(r"(?<=[.;!?])\s+|\\n", ln)):
@@ -464,6 +465,10 @@ class Corpus:
                             for value, _ in n.forms():
                                 self.index.setdefault(round(value, 6), []).append((k, n))
         self.keys = sorted(self.index)
+
+    def verbatim(self, text):
+        want = squash(re.sub(r"^\d{1,3}\. ", "", text)).strip()
+        return len(want) >= 25 and any(want in t for t in self.texts)
 
     def find(self, number, want, limit=3):
         """Lines holding this number (or one that rounds to it) and at least one word of the claim, best first."""
@@ -628,7 +633,9 @@ def load(a):
     corpus = Corpus([r for r in roots if os.path.exists(r)], exclude=[x for x in (a.body, a.full) if x])
     for c in everything:
         c["missing"], c["cands"] = trace(c, corpus)
-        c["need"] = c["where"] == "body" or bool(c["missing"] or c["flags"] or c["hard"])
+        # A matching number and a few shared words are a lead, never proof (Codex, PR #864): the figure may belong to another
+        # metric or month. Only a full-file line copied word for word from an input goes without a reader.
+        c["need"] = c["where"] == "body" or bool(c["flags"] or c["hard"]) or not corpus.verbatim(c["text"])
         c["need_logic"] = c["where"] == "body" or bool(c["flags"] or c["hard"])
     return everything, corpus, roots
 
@@ -680,7 +687,7 @@ def prep(a):
     n = sum(len(numbers(c["text"])) for c in everything)
     print(f"{len(everything)} claim lines, {n} numbers ({sum(c['where'] == 'body' for c in everything)} lines in the email). "
           f"Inputs read: {corpus.files} files. To check: {len(todo)} lines for numbers, {len(think)} for logic, "
-          f"{sum(not c['need'] for c in everything)} full-file lines matched an input and need no checker.")
+          f"{sum(not c['need'] for c in everything)} full-file lines are word for word in an input and need no checker.")
     print(f"Hard rule failures now: {len(fails)}" + "".join(f"\n  {c['id']} [{c['where']}] {h}" for c, h in fails))
     return 0
 
@@ -712,7 +719,7 @@ def gate(a):
     n = sum(len(numbers(c["text"])) for c in everything)
     checked = sum(c["id"] in done for c in everything)
     tally = (f"{len(everything)} lines, {n} numbers; {checked} lines checked by a separate reader against a saved source, "
-             f"{len(everything) - checked} matched to an input by code; {sum(v == 'FIX' for v in fixed.values())} corrected, "
+             f"{len(everything) - checked} word for word in an input; {sum(v == 'FIX' for v in fixed.values())} corrected, "
              f"{sum(v == 'REMOVE' for v in fixed.values())} removed, {unverified} marked unverified in the full file")
     if problems:
         print(f"FACT CHECK: FAIL ({len(problems)} problems; {tally})")
@@ -769,7 +776,7 @@ def main():
     p.add_argument("--positioning")
     p.add_argument("--own")
     p.add_argument("--date")
-    p.add_argument("--numbers", type=int, default=5)
+    p.add_argument("--numbers", type=int, default=10)
     a = p.parse_args()
     if a.command == "gate" and not a.body:
         p.error("gate needs --body")

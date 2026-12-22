@@ -2986,8 +2986,8 @@ a compliance view). Details in `docs/history.md`.
     and stock pair hedges; the scanner prints "k of n"; the pack's futures column is "last trade, NOT the settlement".
     Opus only: `scripts/fable_gate/fact_check.py` (Drive `opus_fact_check.py`, project files `fable_gate/`) and R111:
     number, logic, coverage and live-price checkers, and the program must print PASS; footer "Fact check:" is required
-    by the completeness check for Opus. Limits: full-file lines whose every number matches an input line by code get no
-    reader, and a checker can still misjudge a source. Fable's process untouched. "revert R111" removes the checkers.
+    by the completeness check for Opus. Every claim line gets a reader (word-for-word copies of an input excepted).
+    Limit: a checker can still misjudge a source. Fable's process untouched. "revert R111" removes the checkers.
     CHECK Wed 23 Dec after 09:00 SGT: footer tally, send time, and an independent sample of numbers.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)

@@ -101,7 +101,7 @@ def test_sums_are_recomputed():
 
 BODY = """<html><body><h2>THE LAST 24H IN 60 SECONDS</h2><p>1. The US 10-year yield closed at 5.02%, up 4bp on the day.</p>
 <h2>FOOTER</h2><p>Fact check: PASS</p></body></html>"""
-FULL = BODY.replace("<h2>FOOTER", "<h2>THEMES</h2><p>Widget exports rose 12.3% on the year in Ruritania.</p><h2>FOOTER")
+FULL = BODY.replace("<h2>FOOTER", "<h2>THEMES</h2><p>Ruritania widget exports rose 12.3% on the year</p><h2>FOOTER")
 
 
 def edition(tmp_path, body=BODY, full=FULL):
@@ -135,7 +135,7 @@ def test_gate_passes_only_with_a_real_quote(tmp_path, monkeypatch, capsys):
     argv = edition(tmp_path)
     code, out = run(argv, monkeypatch, capsys)
     assert code == 2 and "NOT CHECKED" in out
-    assert "Ruritania" not in out                       # matched to an input by code
+    assert "Ruritania" not in out                       # word for word in an input
     verdict(tmp_path)
     code, out = run(argv, monkeypatch, capsys)
     assert code == 0, out
@@ -191,3 +191,12 @@ def test_an_earlier_edition_is_never_a_source(tmp_path):
     (tmp_path / "market_pack.md").write_text("10-year 5.02")
     assert [os.path.basename(p) for p in fc.source_files([str(tmp_path)])] == ["market_pack.md"]
     assert fc.Sources([str(tmp_path)]).text(str(tmp_path / "template_full.html")) is None
+
+
+def test_a_shared_number_is_a_lead_not_proof(tmp_path, monkeypatch, capsys):
+    argv = edition(tmp_path, full=FULL.replace("Ruritania widget exports rose 12.3% on the year", "US unemployment rose to 2.8% in December"))
+    (tmp_path / "in" / "news.txt").write_text("Treasury par yields 21 Dec: 10-year 5.02 vs 4.98 on Friday\n"
+                                              "US unemployment rose to 4.2% in October, while inflation fell to 2.8%\n")
+    verdict(tmp_path)
+    code, out = run(argv, monkeypatch, capsys)
+    assert code == 2 and "US unemployment rose to 2.8%" in out
