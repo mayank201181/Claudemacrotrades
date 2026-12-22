@@ -56,6 +56,24 @@ jobs:
             sleep 5
           done
           echo "::error::attention.yml failed to dispatch"; exit 1
+      - name: Start the equity event analogs and the Analogs tab on main
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          fail=0
+          for w in event_analogs.yml analogs.yml; do
+            ok=0
+            for _ in 1 2 3; do
+              if gh api -X POST "repos/$REPO/actions/workflows/$w/dispatches" -f ref=main; then
+                echo "$w dispatched"; ok=1; break
+              fi
+              sleep 5
+            done
+            [ "$ok" = 1 ] || { echo "::error::$w failed to dispatch"; fail=1; }
+          done
+          exit $fail
       - name: Start foreign equity flows on main
         if: always()
         env:

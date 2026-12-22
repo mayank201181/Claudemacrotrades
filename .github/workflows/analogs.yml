@@ -2,7 +2,7 @@ name: Weekly analogs
 
 on:
   schedule:
-    - cron: '37 2 * * 0'  # Sunday 10:37 Singapore
+    - cron: '37 2 * * 0'  # Sunday 10:37 Singapore; desk-jobs-trigger also starts it each morning
   workflow_dispatch:
 
 permissions:
