@@ -203,6 +203,8 @@ A_FUT_EXTRA = {"HO": ("NYM", "FGHJKMNQUVXZ")}  # roots in A that section B does 
 FXNY = {}       # label -> {NY session date: 17:00 New York close}, filled by section A, read by section I
 A_CHECK = []    # (label, kind, symbol, basis, last date, previous date, 1d) for the self-check
 FUT_Q = {}      # futures quotes fetched once (sections A and B share them)
+FUT_STORED = set()  # roots whose contract came from the stored open interest because Yahoo gave no usable quote
+OI_HISTORY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "oi_history.csv")  # section B's file, beside the live copy
 SELF_TOL = {"px": 0.03, "yld": 0.3}  # self-check tolerance: % points for prices, bp for yields
 
 
@@ -358,10 +360,13 @@ def fut_quotes():
     if "q" not in FUT_Q:
         syms = [s for root, suf, mo, _ in ROOTS for s in candidates(root, suf, mo)]
         syms += [s for root, (suf, mo) in A_FUT_EXTRA.items() for s in candidates(root, suf, mo)]
-        try:
-            FUT_Q["q"] = yahoo_quotes(syms)
-        except Exception:  # noqa: BLE001
-            FUT_Q["q"] = None
+        for wait in (0, 30, 60):
+            time.sleep(wait)
+            try:
+                FUT_Q["q"] = yahoo_quotes(syms)
+                break
+            except Exception:  # noqa: BLE001
+                FUT_Q["q"] = None
     return FUT_Q["q"]
 
 
@@ -390,7 +395,10 @@ def _pick_contract(quotes, symbols, for_history=False):
             if moment.date() < ref:
                 past.append(moment.date())
                 continue
-            if moment.date() != ref or (not for_history and not math.isfinite(q.get("regularMarketPrice"))):
+            if for_history:  # after midnight New York every live quote carries the new day; only an expired one is still ref's
+                eligible.append(q)
+                continue
+            if moment.date() != ref or not math.isfinite(q.get("regularMarketPrice")):
                 continue
             eligible.append(q)
         except (TypeError, ValueError, OverflowError, OSError):
@@ -404,17 +412,34 @@ def _pick_contract(quotes, symbols, for_history=False):
     return None, f"no valid dated quote for {ref} NY"
 
 
-def fut_contract(root):
-    """The most-held contract of a root, the same pick as section B; None when it cannot be told."""
-    q = fut_quotes()
-    if not q:
+def stored_contract(listed):
+    """The most-held of these contracts in section B's newest stored print, at most a week old; None without one."""
+    try:
+        with open(OI_HISTORY) as f:
+            rows = [r for r in csv.DictReader(f) if r["symbol"] in listed]
+        newest = max(r["date"] for r in rows)
+        if dt.date.fromisoformat(newest) < (NOW - dt.timedelta(days=7)).date():
+            return None
+        return max((r for r in rows if r["date"] == newest), key=lambda r: float(r["oi"]))["symbol"]
+    except (OSError, KeyError, ValueError):
         return None
+
+
+def fut_contract(root):
+    """The most-held contract of a root, the same pick as section B; the last stored pick when Yahoo gives no usable
+    quote; None when it cannot be told."""
     spec = {r: (suf, mo) for r, suf, mo, _ in ROOTS}
     spec.update(A_FUT_EXTRA)
     if root not in spec:
         return None
-    pick, _ = _pick_contract(q, candidates(root, *spec[root]), for_history=True)
-    return pick["symbol"] if pick else None
+    q, listed = fut_quotes(), candidates(root, *spec[root])
+    pick, _ = _pick_contract(q, listed, for_history=True) if q else (None, "")
+    if pick:
+        return pick["symbol"]
+    con = stored_contract(listed)
+    if con:
+        FUT_STORED.add(root)
+    return con
 
 
 def mask_gaps(st, dates, gaps):
@@ -449,16 +474,19 @@ def a_series(label, sym, kind, now_ts):
             if con:
                 use = con
         meta, raw = yahoo_chart(use, raw=True)
-        dates, rows, info = session_bars(meta, raw, now_ts, ny_cut=fut, keep_live=sym.endswith("-USD"))
+        cut = fut or sym == "DX-Y.NYB"
+        dates, rows, info = session_bars(meta, raw, now_ts, ny_cut=cut, keep_live=sym.endswith("-USD"))
         if fut and use != sym and len(dates) < 30:  # a contract too young for the statistics
             use = sym
             meta, raw = yahoo_chart(use, raw=True)
             dates, rows, info = session_bars(meta, raw, now_ts, ny_cut=True)
         if fut and use != sym:
             name = f"{label} ({use.split('.')[0]})"
+            if A_FUT.get(label) in FUT_STORED:
+                flags.append("contract from the last stored open interest (Yahoo gave no usable quote)")
         elif fut:
             flags.append("continuous series, contract not identified: moves may span a roll")
-        basis, gaps, ny_cut = ("fut" if fut else "day"), info["gaps"], fut
+        basis, gaps, ny_cut = ("fut" if fut else "day"), info["gaps"], cut
         sym = use
         if info["forming"]:
             live = (info["forming"][1], meta.get("regularMarketTime") or info["forming"][2])
@@ -500,6 +528,11 @@ def section_a():
                 bad.append(label); continue
             st["flags"] = s["flags"] + st["flags"]
             mask_gaps(st, s["dates"], s["gaps"])
+            blend = s["basis"] == "fut" and s["symbol"].endswith("=F")
+            if blend:  # contract not identified: a move could mix two delivery months or a thin last trade
+                for k in ("d1", "w1", "m1", "z1", "z5", "z21", "ext", "z10", "rvr"):
+                    st[k] = float("nan")
+                st["run"], st["flags"] = 0, s["flags"] + ["1d, 1w, 1m n/a: cite a settlement with its source"]
             if used != sym.split("|")[0]:
                 st["flags"].insert(0, f"bars from {used}")
             t = s["rows"][-1][0]
@@ -526,7 +559,7 @@ def section_a():
             else:
                 BARS[label] = s["rows"]
             RVOL[label] = st["rv20"]
-            if not any(x.startswith("live bar") for x in s["flags"]):  # a bar still trading moves between two fetches
+            if not blend and not any(x.startswith("live bar") for x in s["flags"]):  # a bar still trading moves between two fetches
                 A_CHECK.append((label, kind, s["symbol"], s["basis"], s["dates"][-1],
                                 s["dates"][-2], st["d1"], s["rows"][-1][4], s["rows"][-2][4]))
             ok += 1
@@ -1015,9 +1048,34 @@ def _med_se(xs, floor=0.0):
     return med, math.hypot(1.2533 * (q(0.75) - q(0.25)) / 1.349 / math.sqrt(n), floor), n
 
 
-def iv_table(obs, cuts=None):
+CB_COUNTRY = {"USD": "United States", "EUR": "Euro area", "GBP": "United Kingdom", "JPY": "Japan", "CHF": "Switzerland",
+              "CAD": "Canada", "AUD": "Australia", "NZD": "New Zealand"}
+CB_MORNING = {"JPY", "AUD", "NZD"}  # announced before London opens, so nearly all of that UTC day's prints come after it
+
+
+def cb_decisions():
+    """{currency: [decision dates]} from the Countries tab calendar, or None when it cannot be read."""
+    try:
+        ms = k_meetings(get(RAW_GH + "main/countries/calendar.csv", timeout=40).decode("utf-8", "replace"))
+    except Exception:  # noqa: BLE001
+        return None
+    out = {ccy: [d.isoformat() for d in ms.get(country, [])] for ccy, country in CB_COUNTRY.items()}
+    return out if all(out.values()) else None
+
+
+def after_decision(pair, days, cb):
+    """The days, newest first, whose prints all come after the last central bank decision of either currency. A one-week
+    option bought before a decision pays for that day's move and one bought after does not, so the two are never pooled:
+    on 22 Dec 2026 a pool across the Bank of Japan printed USDJPY 1W at 7.3 when it had traded 5.3 and 4.3 since."""
+    if cb is None:
+        return []
+    past = [(d, ccy in CB_MORNING) for ccy in (pair[:3], pair[3:]) for d in cb.get(ccy, []) if min(days) <= d <= max(days)]
+    return sorted((x for x in days if all(x > d or (x == d and morning) for d, morning in past)), reverse=True)
+
+
+def iv_table(obs, cuts=None, cb=None):
     """Observation history -> the table lines of section D. cuts = {date: 'HH:MMZ'} for a day read from the
-    intraday files, printed beside the date the prints run to."""
+    intraday files, printed beside the date the prints run to. cb = {currency: [central bank decision dates]}."""
     dates = sorted({r[0] for r in obs})
     if not dates:
         return ["Implied vol from DTCC premiums: no usable prints"]
@@ -1026,7 +1084,8 @@ def iv_table(obs, cuts=None):
     asof = last + (f" {cuts[last]}" if cuts and cuts.get(last) else "")
     out = [f"Implied vol from DTCC option premiums (vanilla and NDO prints to {asof}; vol in %, (n) = prints; ATM = "
            "straddles, with the forward from put-call parity, plus single prints of 0.40-0.60 delta; ± = one standard "
-           "error; ~ = 5-day pool; RR25 = 0.15-0.35 delta calls minus puts, 21-110 days, 5-day pool, + = base-currency "
+           "error; ~ = 5-day pool, or for 1W and 2W the newest days that hold 4 prints, never across a central bank decision "
+           "of either currency; thin = under 4 such prints, so no figure: use the next tenor; RR25 = 0.15-0.35 delta calls minus puts, 21-110 days, 5-day pool, + = base-currency "
            "calls over; BF25 = the wings' average minus ATM; fwd = parity-implied forward drift a year; * = a change "
            "beyond two standard errors, anything else is noise; a US-reported sample, not a broker run):"]
     n_pairs = 0
@@ -1060,11 +1119,22 @@ def iv_table(obs, cuts=None):
             m, se, n = atm(lo, hi, day)
             pool = ""
             if g10 and n < 4:
-                m, se, n = atm(lo, hi, w5); pool = "~"
+                pool = "~"
+                if hi > 20:
+                    m, se, n = atm(lo, hi, w5)
+                else:
+                    m, se, n = None, None, 0
+                    recent = after_decision(pair, w5, cb)
+                    for k in range(1, len(recent) + 1):
+                        m, se, n = atm(lo, hi, set(recent[:k]))
+                        if n >= 4:
+                            break
+                    if n < 4:
+                        cells.append(f"{name} thin ({n})")
             if n < 4:
                 continue
             cells.append(f"{name} {m * 100:.1f}{pool}" + (f" ±{se * 100:.1f}" if se is not None and name in ("1M", "3M") else "") + f" ({n})")
-        if not cells:
+        if not any("thin" not in c for c in cells):
             continue
         drift = _med_se([float(r[5]) for r in rows if r[3] == "F"])
         name = "USDCNH/CNY" if pair == "USDCNY" else pair  # the repository reports offshore and onshore yuan under CNY
@@ -1120,7 +1190,7 @@ def iv_update(outdir, day_prints, redo=(), cuts=None):
     hist = sorted((r for r in hist if r[0] in keep), key=lambda r: (r[0], r[1], r[3]))
     with open(path, "w", newline="") as f:
         w = csv.writer(f); w.writerow(IV_FIELDS); w.writerows(hist)
-    return iv_table(hist, cuts)
+    return iv_table(hist, cuts, cb_decisions())
 
 
 def dtcc_summarise(day, rows=None):
@@ -2971,14 +3041,19 @@ def k_meetings(cal_csv):
     return {c: sorted(v) for c, v in out.items()}
 
 
+K_EFFECT_LAG = {"Euro area": 7}  # days from the decision until the daily series can show it (the ECB: next Wednesday)
+
+
 def k_meeting_flag(country, reading, meetings, today, changed=None):
     """'' or a flag when a scheduled meeting falls on or after the reading date (up to today), or is today.
 
     A reading taken on the meeting day can still show the old rate (the ECB's decision of 17 Dec 2026 took effect
     23 Dec), so a meeting on the reading date counts unless the series already changed on or after that meeting
-    (`changed`, the date the current level took effect, known for the direct series only)."""
+    (`changed`, the date the current level took effect, known for the direct series only). The ECB's daily series goes on
+    printing the old rate until the new one takes effect, so there a reading inside that gap is flagged too."""
     ms = meetings.get(country, [])
-    since = [m for m in ms if reading <= m < today and not (changed and changed >= m)]
+    lag = dt.timedelta(days=K_EFFECT_LAG.get(country, 0) if changed else 0)
+    since = [m for m in ms if reading - lag <= m < today and not (changed and changed >= m)]
     if since:
         return (f"MEETING SINCE: {since[-1].isoformat()} is on or after this reading (a decision can take effect days "
                 "later); confirm the decision before citing")

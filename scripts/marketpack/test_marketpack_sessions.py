@@ -182,6 +182,48 @@ s = mp.a_series("UST2 fut", "ZT=F", "px", NOW)
 check("8 unknown contract is flagged", any("contract not identified" in f for f in s["flags"]), True)
 check("8 bars only, quote not mixed in", d1(s["dates"], s["rows"]), (front[DAYS[-1]] / front[DAYS[-2]] - 1) * 100, 1e-9)
 
+# quotes refused, but yesterday's pick is on file: one contract on both sides of the move, as on 22 Dec 2026 for Brent
+import tempfile  # noqa: E402
+refused, mp.fut_quotes = mp.fut_quotes, lambda: None
+real_now, mp.NOW = mp.NOW, dt.datetime(2026, 12, 8, 22, 38, tzinfo=dt.timezone.utc)
+with tempfile.TemporaryDirectory() as tmp:
+    mp.OI_HISTORY = os.path.join(tmp, "oi_history.csv")
+    for day, want in (("2026-12-08", "UST2 fut (ZTH27)"), ("2026-11-20", "UST2 fut")):  # a pick over a week old is not used
+        mp.FUT_STORED.clear()
+        with open(mp.OI_HISTORY, "w") as f:
+            f.write(f"date,symbol,oi\n2026-12-01,ZTZ26.CBT,4500000\n{day},ZTZ26.CBT,900\n{day},ZTH27.CBT,3900000\n"
+                    if day > "2026-12-01" else f"date,symbol,oi\n{day},ZTH27.CBT,3900000\n")
+        s = mp.a_series("UST2 fut", "ZT=F", "px", NOW)
+        check(f"8 stored pick of {day}", s["name"], want)
+        check(f"8 stored pick of {day} is flagged", any("last stored open interest" in f for f in s["flags"]), "(" in want)
+        if "(" in want:
+            check("8 1d on the stored contract", d1(s["dates"], s["rows"]), true_roll, 1e-9)
+# a rebuild after midnight New York: the live contracts carry the new day, only an expiring one still has the old date
+mp.NOW = dt.datetime(2026, 12, 9, 11, 50, tzinfo=dt.timezone.utc)
+quote = lambda sym, oi, *when: {"symbol": sym, "openInterest": oi, "regularMarketPrice": 101.0, "regularMarketTime": utc(*when)}
+mp.fut_quotes = lambda: {"ZTZ26.CBT": quote("ZTZ26.CBT", 900, 2026, 12, 8, 21), "ZTH27.CBT": quote("ZTH27.CBT", 3900000, 2026, 12, 9, 11, 40)}
+check("8 afternoon rebuild keeps the most-held contract", mp.fut_contract("ZT"), "ZTH27.CBT")
+mp.fut_quotes, mp.NOW, mp.OI_HISTORY = refused, real_now, ""
+mp.FUT_STORED.clear()
+
+# Yahoo's dollar index day runs to 23:59 New York: at 06:38 SGT the finished session is the last bar, not the one before
+dx = dict(NYM, regularMarketPrice=99.99, regularMarketTime=utc(2026, 12, 8, 22, 28),
+          currentTradingPeriod={"regular": {"start": utc(2026, 12, 8, 5), "end": utc(2026, 12, 9, 4, 59)}})
+CHART[("DX-Y.NYB", "1d")] = (dx, [bar(d, 100 + 0.1 * i, 5) for i, d in enumerate(DAYS)])
+s = mp.a_series("DXY", "DX-Y.NYB", "px", NOW)
+check("8 dollar index shows the session that has just closed", s["dates"][-1], dt.date(2026, 12, 8))
+check("8 dollar index row is not called stale", any(f.startswith("stale") for f in s["flags"]), False)
+
+# a move across two unidentified contracts is not printed (Brent -1.43% on 22 Dec 2026 when the February contract rose)
+assets, series, mp.ASSETS = mp.ASSETS, mp.a_series, [("TTF", "TTF=F", "px")]
+CHART[("TTF=F", "1d")] = (dict(NYM, regularMarketPrice=66.4, regularMarketTime=utc(2026, 12, 8, 21, 59)), [bar(d, CLOSE[d], 5) for d in DAYS])
+mp.A_CHECK.clear()
+row, ok = mp.section_a()
+mp.ASSETS = assets
+check("8 blended row prints no move", [x.split(" [")[0] for x in row[2].split(" | ")[3:6]], ["1d n/a%", "1w n/a%", "1m n/a%"])
+check("8 blended row says what to cite", "cite a settlement with its source" in row[2], True)
+check("8 blended row is not self-checked", mp.A_CHECK, [])
+
 # 9. self-check: a row whose 1d disagrees with the independent fetch is reported; an agreeing one is not
 five = [bar(d, CLOSE[d]) for d in DAYS[-5:]]
 mp.A_CHECK[:] = [("TAIEX", "px", "^TWII", "day", DAYS[-1], DAYS[-2], WRONG), ("TAIEX ok", "px", "^TWII", "day", DAYS[-1], DAYS[-2], TRUE)]

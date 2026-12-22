@@ -189,7 +189,24 @@ for name, ok in (
         fails.append(name)
     print(f"  {'ok  ' if ok else 'FAIL'} {name}")
 
+print("4b. short tenors: newest days first, and never across a central bank decision (22 Dec 2026: USDJPY 1W printed 7.3, traded 5.3 and 4.3 since)")
+hist = []
+days5 = ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21"]
+for iso, lvl, n in zip(days5, (0.074, 0.0734, 0.0756, 0.0526, 0.0432), (6, 8, 10, 3, 2)):
+    for pair in ("USDJPY", "EURUSD"):
+        hist += [[iso, pair, 7, "S", 0.0, lvl]] * n + [[iso, pair, 30, "S", 0.0, 0.062]] * 6
+cells = lambda cb: {l.split(" | ")[0]: re.search(r"ATM ([^|]+)", l).group(1).split(" · ")[0].strip() for l in mp.iv_table(hist, cb=cb)[1:]}
+cb = {"USD": ["2026-12-09", "2027-01-27"], "JPY": ["2026-12-18"], "EUR": ["2026-12-17"]}
+flag("the Bank of Japan speaks before London opens: its own day counts as after", cells(cb)["USDJPY"] == "1W 5.3~ (5)")
+flag("the ECB speaks in the afternoon: only the days after it", cells(cb)["EURUSD"] == "1W 5.3~ (5)")
+flag("too few prints since the decision: no figure", cells(dict(cb, EUR=["2026-12-18"]))["EURUSD"] == "1W thin (2)")
+flag("a Fed decision on the last day leaves nothing to pool", cells(dict(cb, USD=["2026-12-21"]))["USDJPY"] == "1W thin (0)")
+flag("no decision: the newest four prints, not the whole week", cells({"USD": [], "JPY": [], "EUR": []})["USDJPY"] == "1W 5.3~ (5)")
+flag("no calendar, no pool", cells(None)["USDJPY"] == "1W thin (0)")
+flag("other tenors still pool five days", " 1M 6.2 " in mp.iv_table(hist, cb=cb)[1])
+
 print("5. the history file: a day is observed once, twelve days are kept")
+mp.cb_decisions = lambda: None  # no network
 with tempfile.TemporaryDirectory() as tmp:
     mp.iv_update(tmp, {"2026-11-09": day})
     n1 = sum(1 for _ in open(os.path.join(tmp, "dtcc_iv_obs.csv")))

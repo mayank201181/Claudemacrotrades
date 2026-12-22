@@ -58,7 +58,8 @@ FEEDS = {
 }
 # Live path under the root = the same path under scripts/ in the repo.
 SCRIPTS = {"gdelt": ["gdelt/attention.py"], "bundle": ["bundle/bundle.py", "deskpack/deskpack.py"],
-           **{k: [v["cmd"][0]] for k, v in FEEDS.items() if "cmd" in v and k != "bundle"}}
+           "closes": ["closes/closes.py", "marketpack/marketpack.py"],  # closes runs the pack's own code, half an hour before the pack
+           **{k: [v["cmd"][0]] for k, v in FEEDS.items() if "cmd" in v and k not in ("bundle", "closes")}}
 # A test root never fetches unless the test names a source.
 SOURCE = os.environ.get("FEEDER_SOURCE", "" if "FEEDER_ROOT" in os.environ else
                         "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/main/scripts/")

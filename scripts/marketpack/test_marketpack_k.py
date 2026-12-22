@@ -58,6 +58,11 @@ check("decision today", mp.k_meeting_flag("Japan", dt.date(2026, 12, 15), meet, 
 meet_ea = mp.k_meetings("country,indicator,release_date\nEuro area,policy_rate,2026-12-17\nCanada,policy_rate,2026-12-10\n")
 f = mp.k_meeting_flag("Euro area", dt.date(2026, 12, 17), meet_ea, dt.date(2026, 12, 18), dt.date(2026, 9, 16))
 check("meeting on reading day", f.startswith("MEETING SINCE: 2026-12-17"), f)
+# the ECB's daily series still prints the old rate on 22 Dec: flagged until the new rate shows, and not for ever after a hold
+f = mp.k_meeting_flag("Euro area", dt.date(2026, 12, 22), meet_ea, dt.date(2026, 12, 23), dt.date(2026, 9, 16))
+check("decided, not yet in the series", f.startswith("MEETING SINCE: 2026-12-17"), f)
+check("a hold stops being flagged after a week", mp.k_meeting_flag("Euro area", dt.date(2026, 12, 25), meet_ea, dt.date(2026, 12, 26),
+                                                                   dt.date(2026, 9, 16)) == "")
 check("change on meeting day clears", mp.k_meeting_flag("Canada", dt.date(2026, 12, 10), meet_ea, dt.date(2026, 12, 14),
                                                          dt.date(2026, 12, 10)) == "")
 check("change after meeting clears", mp.k_meeting_flag("Euro area", dt.date(2026, 12, 23), meet_ea, dt.date(2026, 12, 24),
