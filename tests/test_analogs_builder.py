@@ -92,6 +92,24 @@ def test_publication_deterministic_bounded_and_guarded(tmp_path):
         publish.verify(tmp_path)
 
 
+def test_one_receding_source_is_withheld_with_a_reason_and_core_fails_closed(tmp_path):
+    ix = pd.bdate_range(end="2026-12-17", periods=5)
+    row = lambda: dict(series=pd.Series(range(1, 6), index=ix, dtype=float), unit="%")
+    rows = {s: row() for s in ("EXV1", "NDX", "SPX")}
+    prior = {"universe": [dict(symbol="EXV1", last="2026-12-18", rev="x"),
+                          dict(symbol="NDX", last="2026-12-17", rev="x"),
+                          dict(symbol="SPX", last="2026-12-18", rev="x")]}
+    out = daily.withhold_receding(rows, prior)
+    assert not len(out["EXV1"]["series"]) and "2026-12-17" in out["EXV1"]["issue"]
+    assert out["NDX"] is rows["NDX"] and out["SPX"] is rows["SPX"]
+    # The high-water date survives the withheld edition, so the gap cannot slip in a day later.
+    held = {"universe": [dict(symbol="EXV1", previous_last=out["EXV1"]["previous_last"], issue="Withheld")]}
+    assert not len(daily.withhold_receding(rows, held)["EXV1"]["series"])
+    rows["EXV1"]["series"].loc[pd.Timestamp("2026-12-18")] = 6.
+    assert len(daily.withhold_receding(rows, held)["EXV1"]["series"]) == 6
+    assert daily.withhold_receding(rows, None) is rows
+
+
 def test_reject_unreleased_h15_even_with_matching_charts_digest_and_hashes(tmp_path):
     # The synthetic edition is after the US close and that day's H.15 release.
     # The latest eligible observation is still the previous session.
