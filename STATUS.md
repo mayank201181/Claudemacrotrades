@@ -3008,6 +3008,8 @@ a compliance view). Details in `docs/history.md`.
     LIVE COPIES HAD DRIFTED: `deskpack.py` (17 Dec), `predmkt.py` (9 Dec), `scanner.py` and `marketpack.py` in project
     files were behind main; all four synced 22 Dec 18:45 SGT (old copies in project files `backups/pre-r111-22dec/`).
     `feeder.py` now brings each feed's scripts level with main before every build.
+    18:49 SGT the Vol run started by Hybrid used Hybrid's older commit and put the wrong USDJPY 1M back; rebuilt from main
+    19:58 SGT, and `vol.yml` now always checks out the newest main.
     CHECK Wed 23 Dec after 09:00 SGT: footer tally, send time, and an independent sample of numbers.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
