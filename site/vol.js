@@ -312,10 +312,10 @@
             const sample=printMix(r.symbol,state.tenor);
             if(last){
               const used=valid(x)&&r.iv_date&&r.iv_date!==last?' · mark used '+r.iv_date:'';
-              return z+sub((valid(x)&&valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(printLabel(last)+used))+sample;
+              return z+sub((valid(x)&&valid(r.iv_n)?num(r.iv_n,0)+' prints · '+(r.iv_n<5?'thin, check a quote · ':''):'')+e(printLabel(last)+used))+sample;
             }
             if(sample)return z+sample;
-            if(valid(x))return z+sub((valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(r.iv_date||'—'))+lag;
+            if(valid(x))return z+sub((valid(r.iv_n)?num(r.iv_n,0)+' prints · '+(r.iv_n<5?'thin, check a quote · ':''):'')+e(r.iv_date||'—'))+lag;
           }
           if(ranked&&k==='iv'&&valid(x))return z+sub('n '+num(r.counts?.[hist]?.[ix('iv')],0)+' · from '+e(r.firsts?.[hist]?.[ix('iv')]||'—'))+lag;
           return z+(valid(x)||k==='iv'&&!ranked?lag:'');},

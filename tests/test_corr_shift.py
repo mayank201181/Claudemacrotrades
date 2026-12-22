@@ -59,3 +59,12 @@ def test_attention_line_with_unavailable_rho(tmp_path):
     (att / "1Y.json").write_text(json.dumps({"rows": [row]}))
     lines = corr_shift._attention_lines(str(tmp_path))
     assert lines and lines[0].endswith("rho n/a through 2026-12-16")
+
+
+def test_yield_against_stocks_says_which_way_the_hedge_works():
+    # 22 Dec 2026: +0.73 on DE10Y / SX5E was printed as "bonds do not hedge"; a yield moves against its bond.
+    assert "bonds HEDGE equities" in corr_shift._plain(dict(a="DE10Y", b="SX5E", r20=0.73))
+    assert "bonds DO NOT hedge" in corr_shift._plain(dict(a="SPX", b="US10Y", r20=-0.5))
+    assert corr_shift._plain(dict(a="DE10Y", b="SX5E", r20=0.1)) == ""
+    assert corr_shift._plain(dict(a="USDJPY", b="US10Y", r20=0.7)) == ""
+    assert corr_shift._plain(dict(a="TLT", b="SPX", r20=0.7)) == ""

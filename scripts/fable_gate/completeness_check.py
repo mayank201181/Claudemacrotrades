@@ -78,7 +78,8 @@ REQUIRED_FOOTER = COMMON_FOOTER + ["Opus strengths (R82):"]
 # R107 (22 Dec 2026, owner: the Opus 5.6 Takeaways is identical to Fable's): one standard for both books.
 # Before R107 the Opus list was shorter (R84). Only the trade book heading differs.
 OPUS_SECTIONS = [s.replace("[Fable", "[Opus") for s in REQUIRED_SECTIONS]
-OPUS_FOOTER = list(REQUIRED_FOOTER)
+# R111 (22 Dec 2026): Opus alone also runs fact_check.py, so its full file must print that program's result.
+OPUS_FOOTER = REQUIRED_FOOTER + ["Fact check:"]
 
 # R102 (19 Dec 2026, owner's "go ahead"): the EMAIL BODY (both books since R107) is a short one-email view and the complete edition is
 # the attached macro_takeaways_<fable|opus>_<date>_full.html, which the run gates with the full lists above before sending.

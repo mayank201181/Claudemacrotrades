@@ -12,6 +12,7 @@ from attention.score import report, score
 from scripts.freshness import is_session, lag
 from . import engine
 from .publish import MATURITY
+from .quality import problem
 
 LINK = "?view=vol&sub=attention"
 KIND = {"iv": "Vega", "ratio": "Gamma"}
@@ -84,30 +85,6 @@ def _stamp(asset, d, obs, as_of):
     return calendar, age, stale, status, _expiry(oldest, calendar)
 
 
-# A single premium-implied print can sit far off its own curve (USDJPY 1Y read 4.9% beside 6M 10.0% on
-# 17 Dec 2026). Such a print is a data artefact, not an IV extreme: skip a vega row that is outside
-# [OUTLIER_LO, OUTLIER_HI] x the median of the adjacent tenors' current IVs (prints within 7 days).
-OUTLIER_LO, OUTLIER_HI = 0.6, 1.67
-
-
-def _term_outlier(asset, tenor, value):
-    keys = sorted(int(t) for t in asset["tenors"])
-    if tenor not in keys:
-        return False
-    i = keys.index(tenor)
-    near = []
-    for t in keys[max(0, i - 1):i] + keys[i + 1:i + 2]:
-        cur = asset["tenors"][str(t)]["current"]
-        iv, when, mine = cur.get("iv"), cur.get("iv_date"), asset["tenors"][str(tenor)]["current"].get("iv_date")
-        if iv and iv > 0 and when and mine and abs((date.fromisoformat(when) - date.fromisoformat(mine)).days) <= 7:
-            near.append(float(iv))
-    if not near:
-        return False
-    near.sort()
-    mid = near[len(near) // 2] if len(near) % 2 else (near[0] + near[1]) / 2
-    return not (OUTLIER_LO * mid <= value <= OUTLIER_HI * mid)
-
-
 def rows(asset, tenor, metric, sample, as_of):
     """Use the exact unrounded input arrays of engine._snapshot and check every rank."""
     d = asset["tenors"][str(tenor)]
@@ -118,7 +95,8 @@ def rows(asset, tenor, metric, sample, as_of):
             or cur["iv_date"] > as_of.isoformat() or engine.num(value) != cur[metric]
             or engine.iso(cut) != cur["iv_date" if metric == "iv" else "end"]):
         return
-    if metric == "iv" and _term_outlier(asset, tenor, value):
+    # A thin or contradicted premium-implied mark is a data artefact, not an extreme, in either metric.
+    if problem(asset, tenor):
         return
     calendar, age, stale, status, expiry = _stamp(asset, d, obs, as_of)
     symbol = asset["symbol"]

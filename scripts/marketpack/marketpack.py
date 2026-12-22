@@ -635,7 +635,7 @@ def yahoo_quotes(symbols):
 
 def section_b(outdir):
     out = ["## B. FUTURES PARTICIPATION (Yahoo; the most-held contract per root; OI may lag a session)",
-           "Columns: future | contract | settle/last | 1d % | volume vs 20d avg | OI | OI 1d change | read "
+           "Columns: future | contract | last trade (Yahoo quote at the time shown, NOT the exchange settlement: never write \"settled\" from it) | 1d % | volume vs 20d avg | OI | OI 1d change | read "
            "(price up + OI up = new longs; up + OI down = short covering; down + OI up = new shorts; "
            "down + OI down = long liquidation; |OI change| < 0.5% = flat)"]
     hist_path = os.path.join(outdir, "oi_history.csv")
