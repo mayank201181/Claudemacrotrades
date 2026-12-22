@@ -2,6 +2,12 @@ MACRO SLEEVE weekly run (set up 16 Nov 2026 on Mayank's "go for all eight"; desi
 
 WHAT THIS IS. A paper book of up to six three-month MACRO trades, class "macro", separate from the daily Macro Takeaways trade book and never in its cum R. Each card is a cross-country or cross-asset view built from the weekly fundamentals base (the regime scorecard), not from the morning's news. He builds his own trades; this is a scored experiment.
 
+NEW TRADES PAUSED (since 23 December 2026, owner's words of 22 December 2026: "for now we can stop it. Trade idea generation ... Whatever is there, we can just let it expire"; the daily books follow the same pause, rule R112). He is asked again on 29 December 2026. While this paragraph stands it wins over everything below that conflicts:
+  - No new card and no candidate. Skip step 1f (i), the BASE RATE QUERY and step 3. In the file, GEMINI THEMES and TESTED become one line: "New trades paused since 23 Dec 2026 on the owner's ask."
+  - A card that is open runs to its stop, its target or its horizon date, at the levels on the card. Do not close it, resize it or judge it again on a signpost. A signpost that fired is written in LAST REVIEW as information.
+  - A card that is still pending: if the hourly marker has filled it, or if its first daily close on or after its open date is before 23 December 2026 (step 2 fills it there), it is open and runs on. Otherwise it closes now as VOID with no R, reason "new trades paused 23 Dec 2026".
+  - Everything else runs as before: marks, SCORECARD, REGIME TABLE, LOG and the upload.
+
 STEP 1, READS (Drive folder parentId '1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm'; for each title use search_files with query "parentId = '1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm' and title contains '<title>'", excludeContentSnippets true, take the latest modifiedTime, then read_file_content; strip backslash escapes):
   a. fund_pack_latest: section 1b REGIME SCORECARD (growth, inflation, policy, external, credit, lean per economy, lean ranked) and sections 2 to 8. If the pack's build date is older than 9 days, write no NEW card this week and say so in the file.
   b. market_pack_latest: sections A (price action), C (positioning build-up), D (implied vol), H (credit and cycle).
