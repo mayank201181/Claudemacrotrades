@@ -1004,6 +1004,15 @@ def fmt_level(x):
     return f"{x:,.0f}" if a >= 1000 else f"{x:,.1f}" if a >= 100 else f"{x:,.2f}" if a >= 10 else f"{x:,.4f}"
 
 
+def crowd_state(flag, net):
+    """The side of a CFTC extreme. The high end of a series that is always net short is its least short, never a crowded long."""
+    if not flag:
+        return "-"
+    if flag > 0:
+        return "CROWDED LONG" if net > 0 else "LEAST SHORT"
+    return "CROWDED SHORT" if net < 0 else "LEAST LONG"
+
+
 def build(outdir, fetch, attention_out=None):
     now = dt.datetime.fromtimestamp(now_ts(), SGT)
     today = now.date()
@@ -1088,13 +1097,14 @@ def build(outdir, fetch, attention_out=None):
                  f"p={r['p']:.2f} | placebo {pl} | {r['last5']} | {strength}")
     L.append("")
     L.append("## C. POSITIONING (CFTC net positions, 3-year percentile; extreme = at or beyond the 5th / 95th percentile; base rate = how often the "
-             "price moved AGAINST the crowded side over 5 / 10 / 20 sessions after past extremes of the same side, vs the unconditional rate)")
+             "price moved AGAINST the extreme over 5 / 10 / 20 sessions after past extremes at the same end, vs the unconditional rate; "
+             "LEAST SHORT / LEAST LONG = at the extreme of the range but still net short / net long: the side is trimmed, not crowded)")
     L.append("Columns: contract (group) | as-of | net contracts | 4-week change | 3y pct | state | base rate after the same extreme | verdict")
     for c in cftc:
         if c.get("err"):
             L.append(f"{c['label']} | {c['err']}")
             continue
-        state = "CROWDED LONG" if c["flag"] > 0 else "CROWDED SHORT" if c["flag"] < 0 else "-"
+        state = crowd_state(c["flag"], c["net"])
         brs = ""
         v = ""
         if c.get("br") and c["flag"]:
@@ -1106,7 +1116,7 @@ def build(outdir, fetch, attention_out=None):
             near = 1 if c["pct"] >= 0.85 else -1 if c["pct"] <= 0.15 else 0
             if near:
                 br = c["br"][near]
-                brs = ("record after past crowded " + ("longs" if near > 0 else "shorts") + ": " + fmt_br(br, c["kind"]))
+                brs = ("record after past extremes at the " + ("high" if near > 0 else "low") + " end: " + fmt_br(br, c["kind"]))
                 v = verdict(br)
         chg = f"{c['chg4']:+,.0f} vs {c['chg4_from']}" if c["chg4"] is not None else "n/a"
         pct_text = f"{c['pct'] * 100:.0f}" if c['pct'] is not None else "n/a"
