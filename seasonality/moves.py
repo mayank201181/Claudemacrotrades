@@ -380,6 +380,11 @@ def build(index, rows, extra=outside_rows, swaps=moves_swaps.replace):
         swaps(history, universe())
     except Exception as exc:  # noqa: BLE001 - History's own medians then stand, and the rows say so
         print(f"Moves: the swap trades did not load ({type(exc).__name__})")
+    if "SET" in history:
+        try:
+            feeds.bangkok(history)
+        except Exception as exc:  # noqa: BLE001 - the row then waits until History has collected enough closes
+            print(f"Moves: the SET's earlier days did not load ({type(exc).__name__})")
     items = []
 
     def add(meta, group, name, d, c, doubt):

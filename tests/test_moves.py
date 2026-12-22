@@ -393,6 +393,28 @@ def test_one_broken_source_leaves_the_others_running(monkeypatch):
     assert kept == dict(swiss=1, asx=1, eurex=1)
 
 
+def test_the_set_borrows_hourly_prices_only_for_the_days_before_its_own_closes(monkeypatch):
+    def bars(prices):               # two bars a day, 10:00 and 16:00 in Bangkok; the last one with a price counts
+        stamps = [int(datetime.fromisoformat(f"{d}T{h}:00:00+07:00").timestamp()) for d in prices for h in (10, 16)]
+        close = [x for v in prices.values() for x in v]
+        return json.dumps(dict(chart=dict(result=[dict(timestamp=stamps, indicators=dict(quote=[dict(close=close)]))]))).encode()
+
+    own = (dict(id="SET", calendar="THB"), np.array(["2026-12-18", "2026-12-21"], "datetime64[D]"), [1442.0, 1451.7])
+    day = {"2026-12-15": (1428, 1430), "2026-12-16": (1430, None), "2026-12-17": (1435, 1439), "2026-12-18": (1440, 1441.5),
+           "2026-12-21": (1445, 1451), "2026-12-22": (1460, 1470)}
+    history = dict(SET=own)
+    feeds.bangkok(history, lambda url: bars(day))
+    meta, days, closes = history["SET"]
+    # 16 December has no late bar: a morning price is no close.
+    assert dict(zip(days, closes)) == {"2026-12-15": 1430, "2026-12-17": 1439, "2026-12-18": 1442, "2026-12-21": 1451.7}
+    assert meta["struck"] == "16:30 prices before 18 Dec"
+    for wrong in ({d: (a, a * 1.03) for d, (a, _) in day.items()}, {"2026-11-02": (1, 2)}):
+        history = dict(SET=own)
+        with pytest.raises(ValueError):
+            feeds.bangkok(history, lambda url, wrong=wrong: bars(wrong))
+        assert history["SET"] is own
+
+
 def test_metals_and_sgx_settlements(monkeypatch):
     page = ("<tr>\n<td >{}</td>\n<td >2,895.00</td>\n<td >{}</td>\n<td class=\"last\">218,700</td></tr>").format
     files = {"year=2026": page("31. December 2026", "2,700.00") + page("02. January 2026", "3,010.50"),
@@ -509,6 +531,15 @@ def test_eurex_keeps_to_its_share_and_stops_when_refused(monkeypatch):
             return got
         got = feeds.refresh(json.loads(json.dumps(empty)), failing, bonds, pause=0)
         assert list(got["moves"]["FBTP"]["front"]) == days and len(asked) == calls
+
+
+def test_eurex_prices_posted_before_the_open_interest_stay_on_the_same_contract(monkeypatch):
+    kept = dict(front=dict(FBTP="b"), bonds=dict(FBTPa=[], FBTPb=[]), moves=dict(FBTP=dict(front={"2026-12-21": 3.5})))
+    read, bonds, asked = eurex(monkeypatch, {"2026-12-21": dict(a=409, b=413.5), "2026-12-22": dict(a=420, b=415)},
+                               lambda day, k: 0 if day == "2026-12-22" else k == "b")
+    kept = feeds.refresh(kept, read, bonds, pause=0)
+    assert kept["front"] == dict(FBTP="b") and kept["moves"]["FBTP"]["front"]["2026-12-22"] == 1.5
+    assert asked == ["", "2026-12-21"]
 
 
 def test_christmas_eve_is_no_eurex_session_even_if_listed(monkeypatch):
