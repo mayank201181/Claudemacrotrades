@@ -3104,19 +3104,21 @@ a compliance view). Details in `docs/history.md`.
     for Hungary, "midday fixing" for Germany, which stands in only until the day's futures settlement is out).
     BEYOND HISTORY (`seasonality/moves_feeds.py`): all-issuer euro curve (ECB), VSTOXX, Singapore (MAS), Korea (Bank of Korea),
     2s10s for Hong Kong, Indonesia, Philippines and Thailand (ADB, whole bp), LME 3-month (Westmetall), iron ore and rubber
-    (SGX), dated futures and Cboe indices (Yahoo), five more FRED spreads. Germany 2Y, 5Y, 10Y and 30Y, France, Italy (2Y too)
-    and Spain 10Y and their gaps come from Eurex bond futures at the 17:15 Frankfurt settlement: the yield of the cheapest bond
-    to deliver, by Eurex's own list of bonds and conversion factors. Australia 3Y, 10Y and 3s10s come from ASX futures, because
+    (SGX; the day's own settlement comes from its quote, because its history is a day behind), dated futures and Cboe indices
+    (Yahoo), five more FRED spreads. Germany 2Y, 5Y, 10Y and 30Y, France, Italy (2Y too) and Spain 10Y and their gaps come from
+    Eurex bond futures at the 17:15 Frankfurt settlement: the yield of the cheapest bond to deliver, by Eurex's own list of
+    bonds and conversion factors. Australia 3Y, 10Y and 3s10s come from ASX futures, because
     the Reserve Bank posts its file once a week (daily changes of the two: correlation 0.999). Switzerland 10Y is the National
     Bank's own yield, from its feed of the last five days. Policy pricing for December 2027: fed funds, Australian and New
     Zealand 90-day bills. `moves_kept.json` beside the file keeps the daily yield changes for Eurex, ASX, Korea and Switzerland;
     without it the next runs start again from `seasonality/moves_seed.json`. In the seed, days before the futures' own history
     are official daily changes, and Switzerland from 1 to 16 Dec 2026 is its future's path fitted to the bank's levels at both
     ends (the bank's December file replaces it in early January).
-    EUREX COMES LATE: the settlements of 22 Dec were not on its site at 22:20 UTC, an hour before the morning build. When a build
-    misses them, Germany shows the midday fixing and France, Italy and Spain the session before; `moves_late.yml`, started by
-    the publisher after each edition, then asks every 20 minutes for five hours and puts only those rows into the edition
-    already published. It ends at once when none are missing, and leaves the day to a History run that is on.
+    CLOSES THAT COME AFTER THE BUILD. Japan's finance ministry posts the day's yields at 09:30 Tokyo time (08:30 SGT) on the
+    next business day. Eurex's settlements can come late too: those of 22 Dec were not out at 23:20 UTC, and Germany then shows
+    the midday fixing and France, Italy and Spain the session before. `moves_late.yml`, started by the publisher after each
+    edition, asks every ten minutes for five hours and puts only those rows into the edition already published. It ends at once
+    when nothing is missing, and leaves the day to a History run that is on.
     SWAP RATES (`seasonality/moves_swaps.py`) are read from DTCC's trades on every run, 140 days of reports in about 45 seconds,
     not from History's medians: trades on trading venues only (bilateral ones within 5bp of them), one vote per venue and second,
     strays more than 10bp from their neighbours in time out, then the median from 15:00 to 17:00 local or of the last three
@@ -3146,9 +3148,11 @@ a compliance view). Details in `docs/history.md`.
     LIMITS: a futures yield follows the cheapest bond, not the cash benchmark, and drifts toward spot (about 2bp a month
     for Italy and France): France 10Y over the 20 days to 21 Dec reads -27.5bp against -21.8 for Refinitiv's benchmark,
     Germany 10Y -8.6 on both; UK and euro AAA yields and Australia's 2Y and 5Y arrive one to six sessions late from their
-    official sources and say so; no free daily source for New Zealand bond yields, MOVE, LNG or palm oil; Indonesian, Thai
-    and Philippine outright yields appear once enough closes are stored (from January). The SET is ranked before that on the
-    16:30 prices of Yahoo's hourly bars for the days ahead of History's own closes (0.05% from the close on 21 Dec 2026).
+    official sources and say so; no free daily source for New Zealand bond yields, MOVE, LNG or palm oil, and India's bond
+    yields are left out because CCIL's site forbids commercial use without its written permission (India has 1Y, 2Y and 5Y
+    swaps); Indonesian, Thai and Philippine outright yields appear once enough closes are stored (from January). The SET is
+    ranked before that on the 16:30 prices of Yahoo's hourly bars for the days ahead of History's own closes (0.05% from the
+    close on 21 Dec 2026).
     BEFORE 2 FEB 2027, for every tab: the shared holiday tables know no Lunar New Year or other lunar holidays in 2027 for China,
     Taiwan, Hong Kong, India and Indonesia (QuantLib 1.44 and 1.44.1 both), so stale flags would fire through the closures.
     `holidays` 0.111 holds the official dates (China shut 5 to 12 Feb); the two pinned files still take 0.110. Moves already adds

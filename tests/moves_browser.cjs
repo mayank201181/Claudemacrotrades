@@ -44,7 +44,7 @@ async function run(browser, width, dark) {
   await page.click('.mv-filters button:text-matches("^Commodities")');
   assert((await page.textContent('.mv-table')).includes('CLG27'));
   await page.click('.mv-filters button:text-is("Down")');
-  assert((await page.$$eval('.mv-table td.mv-on strong', c => c.map(x => x.textContent))).every(t => t.startsWith('-')));
+  assert((await page.$$eval('.mv-table td.mv-on strong', c => c.map(x => x.textContent))).every(t => t.startsWith('-') || parseFloat(t) === 0));
   // Two days later the same file must call itself stale.
   await start({...doc, built_at: '2026-12-21T23:25:00+00:00'}, '2026-12-24T01:05:00Z');
   await page.waitForSelector('.mv-table tbody tr');

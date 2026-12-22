@@ -289,10 +289,10 @@ def pick(books):
     return max(fresh, key=lambda k: sum(fresh[k][2][-5:]))
 
 
-def single(asof, sid, group, name, meta, d, c, calendar, contract=""):
+def single(asof, sid, group, name, meta, d, c, calendar, contract="", doubt=()):
     """[row] of a market read for this page alone, or [] with less than a month of closes."""
     s = core.Series(dict(meta, id=sid), d, c)
-    return [row(sid, group, name, s, calendar, asof, contract=contract)] if s.n >= 22 else []
+    return [row(sid, group, name, s, calendar, asof, contract=contract, doubt=doubt)] if s.n >= 22 else []
 
 
 def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=feeds.sgx):
