@@ -1,12 +1,13 @@
-"""Attention > Moves: Eurex's settlements on days they come after the morning build.
+"""Attention > Moves: closes of the edition's day that are posted only after the morning build.
 
-The build asks Eurex about 07:20 Singapore time. When the day's settlements are not out by then, Germany shows the
-Bundesbank's midday fixing and France, Italy and Spain the session before. moves_late.yml runs this on the published
-files until Eurex has the settlements, and then puts those rows into the same edition. No other row is touched.
+The build runs about 07:20 Singapore time. Japan's finance ministry posts its yields at 08:30. Eurex's settlements can be
+late too (22 December 2026): Germany then shows the Bundesbank's midday fixing, and France, Italy and Spain the session
+before. moves_late.yml runs this on the published files until both have the day, and puts those rows into the same
+edition. No other row is touched.
 
     python -m seasonality.moves_late FOLDER         (a copy of the seasonality-data branch, changed in place)
 
-It ends with 0 when the edition has every settlement of its day, and with 75 while Eurex still lacks some.
+It ends with 0 when the edition has every close of its day, and with 75 while some are still to come.
 """
 from __future__ import annotations
 
@@ -23,18 +24,60 @@ from . import moves, moves_feeds as feeds
 WAIT = 75
 
 
+def session(calendar, doc):
+    """The calendar's last session up to the edition's day."""
+    day = date.fromisoformat(doc["asof"])
+    while not is_session(calendar, day):
+        day -= timedelta(days=1)
+    return day
+
+
 def missing(doc, kept):
     """(the last Eurex session up to the edition's day, the markets without its settlement)"""
-    day = date.fromisoformat(doc["asof"])
-    while not is_session("XETR", day):
-        day -= timedelta(days=1)
-    return str(day), {p for p in feeds.EUREX if str(day) not in kept["moves"].get(p, {}).get("front", {})}
+    day = str(session("XETR", doc))
+    return day, {p for p in feeds.EUREX if day not in kept["moves"].get(p, {}).get("front", {})}
 
 
-def add(doc, kept):
-    """The same edition with the rows that the settlements in kept now make."""
+def euro(doc, kept, read, refresh, pause):
+    """(rows of the markets that Eurex settles, when it has added a settlement to kept; whether some are missing)"""
+    day, before = missing(doc, kept)
+    if not before:
+        return [], False
+    try:
+        out = day in read(min(before))[0]
+    except feeds.FAILED as exc:
+        print(f"Moves: Eurex did not answer ({type(exc).__name__})")
+        return [], True
+    if out:
+        time.sleep(pause)
+        refresh(kept)
+    left = missing(doc, kept)[1]
+    print(f"Moves: {len(before - left)} of {len(before)} settlements of {day} added")
     asof = date.fromisoformat(doc["asof"])
-    rows = [r for x in feeds.kept_rows(kept, asof) if x[6] == "XETR" for r in moves.single(asof, *x)]
+    return [r for x in feeds.kept_rows(kept, asof) if x[6] == "XETR" for r in moves.single(asof, *x)
+            if left != before], bool(left)
+
+
+def japan(doc, read):
+    """(Japan's yields and curves, when the finance ministry has the day; whether it is still to come)"""
+    day, old = session("JPY", doc), {r["id"]: r for r in doc["rows"]}
+    if all(r["last"] >= str(day) for sid, r in old.items() if sid.startswith("CRV_JP_GOV_")):
+        return [], False
+    try:
+        history = read(day)
+    except feeds.FAILED as exc:
+        print(f"Moves: Japan's finance ministry did not answer ({type(exc).__name__})")
+        return [], True
+    names = moves.universe()
+    found = [(sid, *names[sid], *x) for sid, x in history.items()]
+    found += [(meta["id"], "Rates", name, meta, d, c) for meta, name, d, c, _ in moves.slopes(history)]
+    print(f"Moves: {len(found)} rows of Japan for {day}")
+    return [r for sid, *x in found for r in moves.single(date.fromisoformat(doc["asof"]), sid, *x, "JPY",
+                                                         doubt=old.get(sid, {}).get("disputed", ()))], not found
+
+
+def add(doc, rows):
+    """The same edition with these rows in it."""
     new = moves.edition(doc["rows"] + rows, doc["missing"], doc["asof"])
     known = {(x["group"], x["name"]) for part in ("rows", "late", "short") for x in new[part]}
     for part in ("late", "short"):          # the published file holds only the names of these
@@ -42,24 +85,14 @@ def add(doc, kept):
     return new
 
 
-def main(folder, read=feeds.settlements, refresh=feeds.refresh, pause=feeds.PAUSE):
+def main(folder, read=feeds.settlements, refresh=feeds.refresh, pause=feeds.PAUSE, tokyo=feeds.japan):
     doc, kept = (json.loads((folder / name).read_text()) for name in ("moves.json", "moves_kept.json"))
-    day, before = missing(doc, kept)
-    if not before:
-        print(f"Moves: the edition has the settlements of {day}")
-        return 0
-    try:
-        out = day in read(min(before))[0]
-    except feeds.FAILED as exc:
-        print(f"Moves: Eurex did not answer ({type(exc).__name__})")
-        return WAIT
-    if out:
-        time.sleep(pause)
-        refresh(kept)
-    left = missing(doc, kept)[1]
-    if left != before:
-        moves.save(folder, add(doc, kept), kept)
-    print(f"Moves: {len(before - left)} of {len(before)} settlements of {day} added")
+    got = [japan(doc, tokyo), euro(doc, kept, read, refresh, pause)]
+    rows, left = [r for x, _ in got for r in x], any(x for _, x in got)
+    if rows:
+        moves.save(folder, add(doc, rows), kept)
+    if not left:
+        print(f"Moves: the edition of {doc['asof']} is complete")
     return WAIT if left else 0
 
 

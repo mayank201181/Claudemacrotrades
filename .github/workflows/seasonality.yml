@@ -61,7 +61,7 @@ jobs:
           git add -A
           git -c user.name='seasonality bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Seasonality $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/seasonality-data
-      - name: Start the wait for Eurex's settlements (Attention > Moves)
+      - name: Start the wait for closes that come late (Attention > Moves)
         if: steps.find.outputs.skip == '0'
         continue-on-error: true
         env:

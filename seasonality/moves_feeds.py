@@ -243,13 +243,44 @@ def lme(metal, start):
            days, [closes[d] for d in days], "XLON")
 
 
+SGX_API = "https://api.sgx.com/derivatives/v1.0/"
+
+
 def sgx(symbol):
-    """(dates, settlements, volumes) of one SGX contract; a holiday row carries a zero and is left out."""
-    got = json.loads(fetch(f"https://api.sgx.com/derivatives/v1.0/history/symbol/{symbol}?days=1y&category=futures"
+    """(dates, settlements, volumes) of one SGX contract; a holiday row carries a zero and is left out. The history gains a
+    day only in the course of the next one. Until then that day's settlement, made about 20:00 Singapore time, stands on
+    the contract's quote as the preliminary one."""
+    got = json.loads(fetch(f"{SGX_API}history/symbol/{symbol}?days=1y&category=futures"
                            "&params=base-date%2Ctotal-volume%2Cdaily-settlement-price-abs"))["data"] or []
-    rows = sorted((date.fromisoformat(r["base-date"]), r["daily-settlement-price-abs"], r["total-volume"] or 0)
-                  for r in got if r["daily-settlement-price-abs"])
-    return [list(x) for x in zip(*rows)]
+    rows = {date.fromisoformat(r["base-date"]): (r["daily-settlement-price-abs"], r["total-volume"] or 0)
+            for r in got if r["daily-settlement-price-abs"]}
+    if rows:
+        try:
+            for r in json.loads(fetch(f"{SGX_API}symbol/{symbol}?category=futures"))["data"]:
+                day, price = date.fromisoformat(r["base-date"]), r["preliminary-settlement-price-abs"]
+                if price and day > max(rows) and r["last-update-time"] > f"{day} 21":     # the evening after, not before
+                    rows[day] = price, 0
+        except FAILED:
+            pass                    # the row then ends a day earlier and says so
+    return [list(x) for x in zip(*((day, *rows[day]) for day in sorted(rows)))]
+
+
+MOF = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/"
+
+
+def japan(day):
+    """Japan's official yields up to that day, in History's form, or {} until the finance ministry has it: it posts the
+    15:00 yields at 09:30 Tokyo time on the next business day."""
+    def table(page):
+        lines = fetch(MOF + page).decode("cp932", "replace").splitlines()[1:]
+        return {datetime.strptime(r["Date"], "%Y/%m/%d").date(): r for r in csv.DictReader(lines) if r["Date"][:1].isdigit()}
+    month = table("jgbcme.csv")
+    if day not in month:
+        return {}
+    rows = table("historical/jgbcme_all.csv") | month       # up to the end of last month, then this one
+    days = [d for d in sorted(rows) if day - timedelta(days=250) <= d <= day]
+    return {f"CRV_JP_GOV_{t}Y": (dict(asset_class="Rates", unit="%", calendar="JPY"), days, [float(rows[d][f"{t}Y"]) for d in days])
+            for t in (2, 5, 10, 30)}
 
 
 SET_HOURS = "https://query1.finance.yahoo.com/v8/finance/chart/%5ESET.BK?range=6mo&interval=1h"

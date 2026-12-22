@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# The waiting part of moves_late.yml: every 20 minutes (how long Eurex's answers are cached), for five hours.
+# The waiting part of moves_late.yml: every ten minutes for five hours.
 set -euo pipefail
 site=github.com/${GITHUB_REPOSITORY}.git
 data=$(mktemp -d)
-for try in $(seq 16); do
-  [ "$try" = 1 ] || sleep "${EVERY:-1200}"
+for try in $(seq 31); do
+  [ "$try" = 1 ] || sleep "${EVERY:-600}"
   # Eurex asks for 30 seconds between calls and a History run reads it too. That run's own edition starts this again.
   busy=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/history.yml/runs?status=in_progress&per_page=1" \
     --jq .total_count) || continue

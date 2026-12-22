@@ -429,8 +429,23 @@ def test_metals_and_sgx_settlements(monkeypatch):
     assert days == [date(2026, 12, 31), date(2027, 1, 4)] and prices == [2700, 2727]
     settled = [{"base-date": d, "daily-settlement-price-abs": p, "total-volume": v}
                for d, p, v in (("20261221", 98.0, 7.0), ("20261109", 0.0, 3.0), ("20261218", 100.0, None))]
-    monkeypatch.setattr(feeds, "fetch", lambda url, *a, **k: json.dumps(dict(data=settled)).encode())
-    assert feeds.sgx("TFH27") == [[date(2026, 12, 18), date(2026, 12, 21)], [100, 98], [0, 7]]
+    quote = {}
+
+    def fetch(url, *a, **k):
+        if "/history/" in url:
+            return json.dumps(dict(data=settled)).encode()
+        if not quote:
+            raise OSError("no answer")
+        return json.dumps(dict(data=[quote, {**quote, "preliminary-settlement-price-abs": None}])).encode()
+    monkeypatch.setattr(feeds, "fetch", fetch)
+    known = [[date(2026, 12, 18), date(2026, 12, 21)], [100, 98], [0, 7]]
+    assert feeds.sgx("TFH27") == known                                  # no quote: the history alone
+    # The evening's quote adds its day's settlement. During the day the price there is not that day's, and once the
+    # history has the day its own row stands.
+    for day, at, last in (("20261222", "2026-12-23 06:15:23.0", [date(2026, 12, 22), 97, 0]),
+                          ("20261222", "2026-12-22 10:15:23.0", None), ("20261221", "2026-12-22 06:15:23.0", None)):
+        quote.update({"base-date": day, "last-update-time": at, "preliminary-settlement-price-abs": 97.0})
+        assert feeds.sgx("TFH27") == ([x + [y] for x, y in zip(known, last)] if last else known)
     monkeypatch.setattr(feeds, "fetch", lambda url, *a, **k: b'{"data":null}')
     assert feeds.sgx("TFZ26") == []
 
@@ -604,6 +619,54 @@ def test_a_late_settlement_joins_the_edition_that_was_built_without_it(monkeypat
     asked.clear()
     assert moves_late.main(tmp_path, read, refresh, 0) == 0 and published()[0] == new and not asked
     assert moves_late.missing(dict(asof="2026-12-25"), dict(moves={}))[0] == "2026-12-23"
+
+
+def test_japans_yields_join_once_the_ministry_has_posted_the_day(monkeypatch, tmp_path):
+    days = [d.astype(object) for d in series(zigzag(100, 1.0), end="2026-12-22").d]
+    curve = {t: [1 + t / 10 + 0.01 * ((-1) ** i) * (1 + t / 10) for i in range(len(days))] for t in (2, 5, 10, 30)}
+
+    def page(rows):
+        lines = [f"{d.year}/{d.month}/{d.day},-," + ",".join(f"{curve[t][days.index(d)]:.3f}" for t in curve) for d in rows]
+        return "\n".join(["Interest Rate,,,,,(Unit : %)", "Date,1Y,2Y,5Y,10Y,30Y", *lines, ",,,,,", '"  \u203b clear the cache",,,,,']).encode("cp932")
+    posted = days[:-1]
+    files = {"jgbcme.csv": lambda: page([d for d in posted if d.month == 12]),
+             "jgbcme_all.csv": lambda: page([d for d in posted if d.month < 12])}
+    asked = []
+
+    def fetch(url, *a, **k):
+        asked.append(url.rsplit("/", 1)[1])
+        return files[asked[-1]]()
+    monkeypatch.setattr(feeds, "fetch", fetch)
+    # The build has the day before only, with one close that another source disputes.
+    history = feeds.japan(days[-2])
+    rows = [(dict(meta, id=sid), d, c) for sid, (meta, d, c) in history.items()]
+    built, _ = moves.build(dict(asof="2026-12-22"), rows + enough_rows(), lambda _: ([], [], {}), no_new_swaps)
+    names = {"Japan 2Y yield", "Japan 5Y yield", "Japan 10Y yield", "Japan 30Y yield", "Japan 2s10s curve", "Japan 5s30s curve",
+             "Japan 10s30s curve"}
+    before = {r["name"]: r for r in built["rows"] if r["name"] in names}
+    assert set(before) == names and {(r["last"], r["behind"]) for r in before.values()} == {("2026-12-21", 1)}
+    before["Japan 5Y yield"]["disputed"] = [str(days[-2])]
+    moves.save(tmp_path, built, dict(moves={p: dict(front={"2026-12-22": 1.0}) for p in feeds.EUREX}))
+    asked.clear()
+    assert moves_late.main(tmp_path) == 75 and asked == ["jgbcme.csv"]      # not out yet: one small file, nothing changes
+    assert json.loads((tmp_path / "moves.json").read_text()) == built
+    posted = days
+    assert moves_late.main(tmp_path) == 0
+    new = json.loads((tmp_path / "moves.json").read_text())
+    after = {r["name"]: r for r in new["rows"] if r["name"] in names}
+    assert {(r["last"], r["behind"]) for r in after.values()} == {("2026-12-22", 0)} and new["count"] == built["count"]
+    assert after["Japan 10Y yield"]["move"][0] == pytest.approx(100 * (curve[10][-1] - curve[10][-2]), abs=0.11)
+    assert after["Japan 2s10s curve"]["move"][0] == pytest.approx(
+        after["Japan 10Y yield"]["move"][0] - after["Japan 2Y yield"]["move"][0], abs=0.002)
+    assert after["Japan 5Y yield"]["disputed"] == [str(days[-2])] and "disputed" not in after["Japan 2Y yield"]
+    assert [r for r in new["rows"] if r["name"] not in names] == [r for r in built["rows"] if r["name"] not in names]
+    asked.clear()
+    assert moves_late.main(tmp_path) == 0 and not asked                     # complete: nobody is asked again
+
+    def refused(url, *a, **k):
+        raise OSError
+    monkeypatch.setattr(feeds, "fetch", refused)
+    assert moves_late.japan(built, feeds.japan) == ([], True)
 
 
 def test_a_missing_settlement_ends_the_futures_history_there():
