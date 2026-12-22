@@ -1,144 +1,145 @@
 item,variant,role,n,p_shuffled,p_matched,p_selected,bh_rank,q_bh,survive_10pct,detailed_file
-1,Brent_rally_narrow_20,primary,9,0.07892107892108,0.08191808191808,0.8551448551449,,,,i1/variants.csv
-1,Brent_rally_flat_or_wider_20,test,16,0.999000999001,1,1,,,,i1/variants.csv
-1,Brent_first_20,test,23,0.9070929070929,0.957042957043,1,,,,i1/variants.csv
-1,Brent_second_20,test,11,0.7412587412587,0.7432567432567,1,,,,i1/variants.csv
-1,Brent_first_and_rally_20,test,15,0.98001998002,0.992007992008,1,,,,i1/variants.csv
-1,Brent_rally_20,test,19,0.953046953047,0.983016983017,1,,,,i1/variants.csv
-1,Brent_m1_rise_20,test,13,1,1,1,,,,i1/variants.csv
-1,Brent_m1_fall_20,test,13,0.3346653346653,0.5444555444555,1,,,,i1/variants.csv
-1,Brent_m2_rise_20,test,13,1,1,1,,,,i1/variants.csv
-1,Brent_m2_fall_20,test,15,0.2537462537463,0.3846153846154,0.998001998002,,,,i1/variants.csv
-1,Brent_narrow_20,test,11,0.1928071928072,0.2847152847153,0.992007992008,,,,i1/variants.csv
+1,Brent_rally_narrow_20,primary,9,0.07892107892108,0.08191808191808,0.8551448551449,45,0.292884892885,no,i1/variants.csv
+1,Brent_rally_flat_or_wider_20,test,16,0.999000999001,1,1,160,1,no,i1/variants.csv
+1,Brent_first_20,test,23,0.9070929070929,0.957042957043,1,138,1,no,i1/variants.csv
+1,Brent_second_20,test,11,0.7412587412587,0.7432567432567,1,118,1,no,i1/variants.csv
+1,Brent_first_and_rally_20,test,15,0.98001998002,0.992007992008,1,147,1,no,i1/variants.csv
+1,Brent_rally_20,test,19,0.953046953047,0.983016983017,1,144,1,no,i1/variants.csv
+1,Brent_m1_rise_20,test,13,1,1,1,163,1,no,i1/variants.csv
+1,Brent_m1_fall_20,test,13,0.3346653346653,0.5444555444555,1,80,0.696168029501,no,i1/variants.csv
+1,Brent_m2_rise_20,test,13,1,1,1,164,1,no,i1/variants.csv
+1,Brent_m2_fall_20,test,15,0.2537462537463,0.3846153846154,0.998001998002,74,0.572643572644,no,i1/variants.csv
+1,Brent_narrow_20,test,11,0.1928071928072,0.2847152847153,0.992007992008,67,0.48057912237,no,i1/variants.csv
 1,Brent_unchanged_20,unavailable,0,,,,,,,i1/variants.csv
-1,Brent_wider_20,test,19,0.992007992008,1,1,,,,i1/variants.csv
-1,Brent_rally_narrow_5,test,9,0.7442557442557,0.6663336663337,1,,,,i1/variants.csv
-1,Brent_rally_flat_or_wider_5,test,19,0.8071928071928,0.8451548451548,1,,,,i1/variants.csv
-1,Brent_first_5,test,29,0.995004995005,0.998001998002,1,,,,i1/variants.csv
-1,Brent_second_5,test,13,0.4245754245754,0.4595404595405,1,,,,i1/variants.csv
-1,Brent_first_and_rally_5,test,18,0.8891108891109,0.8931068931069,1,,,,i1/variants.csv
-1,Brent_rally_5,test,22,0.8081918081918,0.7752247752248,1,,,,i1/variants.csv
-1,Brent_m1_rise_5,test,17,0.8121878121878,0.8201798201798,1,,,,i1/variants.csv
-1,Brent_m1_fall_5,test,16,0.997002997003,0.999000999001,1,,,,i1/variants.csv
-1,Brent_m2_rise_5,test,17,0.7692307692308,0.7962037962038,1,,,,i1/variants.csv
-1,Brent_m2_fall_5,test,18,0.996003996004,0.999000999001,1,,,,i1/variants.csv
-1,Brent_narrow_5,test,12,0.4585414585415,0.4595404595405,1,,,,i1/variants.csv
+1,Brent_wider_20,test,19,0.992007992008,1,1,154,1,no,i1/variants.csv
+1,Brent_rally_narrow_5,test,9,0.7442557442557,0.6663336663337,1,119,1,no,i1/variants.csv
+1,Brent_rally_flat_or_wider_5,test,19,0.8071928071928,0.8451548451548,1,126,1,no,i1/variants.csv
+1,Brent_first_5,test,29,0.995004995005,0.998001998002,1,156,1,no,i1/variants.csv
+1,Brent_second_5,test,13,0.4245754245754,0.4595404595405,1,87,0.814989608093,no,i1/variants.csv
+1,Brent_first_and_rally_5,test,18,0.8891108891109,0.8931068931069,1,134,1,no,i1/variants.csv
+1,Brent_rally_5,test,22,0.8081918081918,0.7752247752248,1,127,1,no,i1/variants.csv
+1,Brent_m1_rise_5,test,17,0.8121878121878,0.8201798201798,1,128,1,no,i1/variants.csv
+1,Brent_m1_fall_5,test,16,0.997002997003,0.999000999001,1,158,1,no,i1/variants.csv
+1,Brent_m2_rise_5,test,17,0.7692307692308,0.7962037962038,1,121,1,no,i1/variants.csv
+1,Brent_m2_fall_5,test,18,0.996003996004,0.999000999001,1,157,1,no,i1/variants.csv
+1,Brent_narrow_5,test,12,0.4585414585415,0.4595404595405,1,92,0.832352430179,no,i1/variants.csv
 1,Brent_unchanged_5,unavailable,0,,,,,,,i1/variants.csv
-1,Brent_wider_5,test,22,0.997002997003,1,1,,,,i1/variants.csv
-1,WTI_rally_narrow_20,test,6,0.03896103896104,0.06293706293706,0.5464535464535,,,,i1/variants.csv
-1,WTI_rally_flat_or_wider_20,test,18,0.1388611388611,0.1388611388611,0.965034965035,,,,i1/variants.csv
-1,WTI_first_20,test,22,0.6543456543457,0.6213786213786,1,,,,i1/variants.csv
-1,WTI_second_20,test,14,0.8691308691309,0.8621378621379,1,,,,i1/variants.csv
-1,WTI_first_and_rally_20,test,15,0.1748251748252,0.1558441558442,0.979020979021,,,,i1/variants.csv
-1,WTI_rally_20,test,19,0.1018981018981,0.08691308691309,0.9380619380619,,,,i1/variants.csv
-1,WTI_m1_rise_20,test,15,0.98001998002,0.986013986014,1,,,,i1/variants.csv
-1,WTI_m1_fall_20,test,11,0.00999000999001,0.003996003996004,0.1848151848152,,,,i1/variants.csv
-1,WTI_m2_rise_20,test,14,0.983016983017,0.989010989011,1,,,,i1/variants.csv
-1,WTI_m2_fall_20,test,12,0.008991008991009,0.008991008991009,0.2247752247752,,,,i1/variants.csv
-1,WTI_narrow_20,test,10,0.03196803196803,0.04195804195804,0.5954045954046,,,,i1/variants.csv
+1,Brent_wider_5,test,22,0.997002997003,1,1,159,1,no,i1/variants.csv
+1,WTI_rally_narrow_20,test,6,0.03896103896104,0.06293706293706,0.5464535464535,31,0.209886887306,no,i1/variants.csv
+1,WTI_rally_flat_or_wider_20,test,18,0.1388611388611,0.1388611388611,0.965034965035,56,0.414103753389,no,i1/variants.csv
+1,WTI_first_20,test,22,0.6543456543457,0.6213786213786,1,109,1,no,i1/variants.csv
+1,WTI_second_20,test,14,0.8691308691309,0.8621378621379,1,133,1,no,i1/variants.csv
+1,WTI_first_and_rally_20,test,15,0.1748251748252,0.1558441558442,0.979020979021,64,0.45618444056,no,i1/variants.csv
+1,WTI_rally_20,test,19,0.1018981018981,0.08691308691309,0.9380619380619,50,0.333666333666,no,i1/variants.csv
+1,WTI_m1_rise_20,test,15,0.98001998002,0.986013986014,1,148,1,no,i1/variants.csv
+1,WTI_m1_fall_20,test,11,0.00999000999001,0.003996003996004,0.1848151848152,15,0.104270729271,no,i1/variants.csv
+1,WTI_m2_rise_20,test,14,0.983016983017,0.989010989011,1,149,1,no,i1/variants.csv
+1,WTI_m2_fall_20,test,12,0.008991008991009,0.008991008991009,0.2247752247752,14,0.104270729271,no,i1/variants.csv
+1,WTI_narrow_20,test,10,0.03196803196803,0.04195804195804,0.5954045954046,27,0.197728197728,no,i1/variants.csv
 1,WTI_unchanged_20,unavailable,0,,,,,,,i1/variants.csv
-1,WTI_wider_20,test,19,0.3376623376623,0.2357642357642,1,,,,i1/variants.csv
-1,WTI_rally_narrow_5,test,6,0.1018981018981,0.1748251748252,0.9170829170829,,,,i1/variants.csv
-1,WTI_rally_flat_or_wider_5,test,22,0.3616383616384,0.5894105894106,1,,,,i1/variants.csv
-1,WTI_first_5,test,29,0.9090909090909,0.962037962038,1,,,,i1/variants.csv
-1,WTI_second_5,test,17,0.983016983017,0.983016983017,1,,,,i1/variants.csv
-1,WTI_first_and_rally_5,test,17,0.2767232767233,0.5274725274725,0.998001998002,,,,i1/variants.csv
-1,WTI_rally_5,test,23,0.2337662337662,0.4485514485514,0.997002997003,,,,i1/variants.csv
-1,WTI_m1_rise_5,test,21,0.988011988012,0.999000999001,1,,,,i1/variants.csv
-1,WTI_m1_fall_5,test,13,0.5774225774226,0.6573426573427,1,,,,i1/variants.csv
-1,WTI_m2_rise_5,test,20,0.999000999001,1,1,,,,i1/variants.csv
-1,WTI_m2_fall_5,test,14,0.6103896103896,0.6663336663337,1,,,,i1/variants.csv
-1,WTI_narrow_5,test,11,0.1438561438561,0.2347652347652,0.966033966034,,,,i1/variants.csv
+1,WTI_wider_20,test,19,0.3376623376623,0.2357642357642,1,81,0.696168029501,no,i1/variants.csv
+1,WTI_rally_narrow_5,test,6,0.1018981018981,0.1748251748252,0.9170829170829,51,0.333666333666,no,i1/variants.csv
+1,WTI_rally_flat_or_wider_5,test,22,0.3616383616384,0.5894105894106,1,83,0.727633811971,no,i1/variants.csv
+1,WTI_first_5,test,29,0.9090909090909,0.962037962038,1,139,1,no,i1/variants.csv
+1,WTI_second_5,test,17,0.983016983017,0.983016983017,1,150,1,no,i1/variants.csv
+1,WTI_first_and_rally_5,test,17,0.2767232767233,0.5274725274725,0.998001998002,75,0.616170496171,no,i1/variants.csv
+1,WTI_rally_5,test,23,0.2337662337662,0.4485514485514,0.997002997003,72,0.542207792208,no,i1/variants.csv
+1,WTI_m1_rise_5,test,21,0.988011988012,0.999000999001,1,151,1,no,i1/variants.csv
+1,WTI_m1_fall_5,test,13,0.5774225774226,0.6573426573427,1,102,0.924732410447,no,i1/variants.csv
+1,WTI_m2_rise_5,test,20,0.999000999001,1,1,161,1,no,i1/variants.csv
+1,WTI_m2_fall_5,test,14,0.6103896103896,0.6663336663337,1,107,0.952664158272,no,i1/variants.csv
+1,WTI_narrow_5,test,11,0.1438561438561,0.2347652347652,0.966033966034,57,0.421473263578,no,i1/variants.csv
 1,WTI_unchanged_5,unavailable,0,,,,,,,i1/variants.csv
-1,WTI_wider_5,test,26,0.4525474525475,0.6453546453546,1,,,,i1/variants.csv
-1,holdout_Brent_rally_narrow_20,test,3,0.2477522477522,0.2327672327672,,,,,i1/variants.csv
-1,holdout_Brent_rally_flat_or_wider_20,test,5,0.991008991009,0.999000999001,,,,,i1/variants.csv
-1,holdout_WTI_rally_narrow_20,test,2,0.1628371628372,0.1908091908092,,,,,i1/variants.csv
-1,holdout_WTI_rally_flat_or_wider_20,test,6,0.9240759240759,0.9430569430569,,,,,i1/variants.csv
-2,rank_15,primary,21,0.000999000999001,0.000999000999001,0.003996003996,,,,i2/variants.csv
-2,rank_08,test,21,0.001998001998,0.000999000999001,0.004995004995,,,,i2/variants.csv
-2,ex_BRL,test,21,0.018981018981,0.144855144855,0.115884115884,,,,i2/variants.csv
-2,fixed_15,test,21,0.3996003996,0.283716283716,0.889110889111,,,,i2/variants.csv
-2,wide9_15,test,21,0.017982017982,0.134865134865,0.122877122877,,,,i2/variants.csv
-2,policy_15,test,21,0.000999000999001,0.000999000999001,0.002997002997,,,,i2/variants.csv
-2,fixed_08,test,21,0.293706293706,0.242757242757,0.809190809191,,,,i2/variants.csv
-2,top1_15,test,21,0.011988011988,0.011988011988,0.0909090909091,,,,i2/variants.csv
-2,lag5_15,test,21,0.000999000999001,0.000999000999001,0.003996003996,,,,i2/variants.csv
-2,ex_MXN,test,21,0.002997002997,0.00799200799201,0.017982017982,,,,i2/variants.csv
-2,ex_ZAR,test,21,0.001998001998,0.000999000999001,0.011988011988,,,,i2/variants.csv
-2,ex_INR,test,21,0.002997002997,0.000999000999001,0.00699300699301,,,,i2/variants.csv
-2,ex_IDR,test,21,0.001998001998,0.000999000999001,0.004995004995,,,,i2/variants.csv
-2,rank_15_holdout,test,7,0.0579420579421,0.218781218781,0.310689310689,,,,i2/variants.csv
-2,rank_08_holdout,test,7,0.0879120879121,0.148851148851,0.400599400599,,,,i2/variants.csv
-2,ex_BRL_holdout,test,7,0.32967032967,0.711288711289,0.848151848152,,,,i2/variants.csv
-2,fixed_15_holdout,test,7,0.703296703297,0.543456543457,0.995004995005,,,,i2/variants.csv
-2,wide9_15_holdout,test,7,0.161838161838,0.377622377622,0.617382617383,,,,i2/variants.csv
-2,policy_15_holdout,test,7,0.0589410589411,0.224775224775,0.311688311688,,,,i2/variants.csv
-2,fixed_08_holdout,test,7,0.91008991009,0.913086913087,1,,,,i2/variants.csv
-2,top1_15_holdout,test,7,0.042957042957,0.00699300699301,0.252747252747,,,,i2/variants.csv
-2,lag5_15_holdout,test,7,0.0539460539461,0.196803196803,0.313686313686,,,,i2/variants.csv
-2,ex_MXN_holdout,test,7,0.113886113886,0.138861138861,0.480519480519,,,,i2/variants.csv
-2,ex_ZAR_holdout,test,7,0.0989010989011,0.230769230769,0.411588411588,,,,i2/variants.csv
-2,ex_INR_holdout,test,7,0.0539460539461,0.122877122877,0.28971028971,,,,i2/variants.csv
-2,ex_IDR_holdout,test,7,0.0569430569431,0.0889110889111,0.293706293706,,,,i2/variants.csv
+1,WTI_wider_5,test,26,0.4525474525475,0.6453546453546,1,89,0.832352430179,no,i1/variants.csv
+1,holdout_Brent_rally_narrow_20,test,3,0.2477522477522,0.2327672327672,,73,0.566775690063,no,i1/variants.csv
+1,holdout_Brent_rally_flat_or_wider_20,test,5,0.991008991009,0.999000999001,,153,1,no,i1/variants.csv
+1,holdout_WTI_rally_narrow_20,test,2,0.1628371628372,0.1908091908092,,61,0.445800101538,no,i1/variants.csv
+1,holdout_WTI_rally_flat_or_wider_20,test,6,0.9240759240759,0.9430569430569,,142,1,no,i1/variants.csv
+2,rank_15,primary,21,0.000999000999001,0.000999000999001,0.003996003996,1,0.0476666190951,yes,i2/variants.csv
+2,rank_08,test,21,0.001998001998,0.000999000999001,0.004995004995,4,0.0476666190951,yes,i2/variants.csv
+2,ex_BRL,test,21,0.018981018981,0.144855144855,0.115884115884,21,0.144083189538,no,i2/variants.csv
+2,fixed_15,test,21,0.3996003996,0.283716283716,0.889110889111,85,0.785097255685,no,i2/variants.csv
+2,wide9_15,test,21,0.017982017982,0.134865134865,0.122877122877,20,0.144083189538,no,i2/variants.csv
+2,policy_15,test,21,0.000999000999001,0.000999000999001,0.002997002997,2,0.0476666190951,yes,i2/variants.csv
+2,fixed_08,test,21,0.293706293706,0.242757242757,0.809190809191,77,0.636999364271,no,i2/variants.csv
+2,top1_15,test,21,0.011988011988,0.011988011988,0.0909090909091,17,0.111222111222,no,i2/variants.csv
+2,lag5_15,test,21,0.000999000999001,0.000999000999001,0.003996003996,3,0.0476666190951,yes,i2/variants.csv
+2,ex_MXN,test,21,0.002997002997,0.00799200799201,0.017982017982,8,0.055611055611,yes,i2/variants.csv
+2,ex_ZAR,test,21,0.001998001998,0.000999000999001,0.011988011988,5,0.0476666190951,yes,i2/variants.csv
+2,ex_INR,test,21,0.002997002997,0.000999000999001,0.00699300699301,9,0.055611055611,yes,i2/variants.csv
+2,ex_IDR,test,21,0.001998001998,0.000999000999001,0.004995004995,6,0.0476666190951,yes,i2/variants.csv
+2,prior_ex_IDR_15,test,6,0.898101898102,0.623376623377,0.898101898102,136,1,no,i2/variants.csv
+2,rank_15_holdout,test,7,0.0579420579421,0.218781218781,0.310689310689,40,0.240076996175,no,i2/variants.csv
+2,rank_08_holdout,test,7,0.0879120879121,0.148851148851,0.400599400599,46,0.319159101768,no,i2/variants.csv
+2,ex_BRL_holdout,test,7,0.32967032967,0.711288711289,0.848151848152,79,0.696168029501,no,i2/variants.csv
+2,fixed_15_holdout,test,7,0.703296703297,0.543456543457,0.995004995005,111,1,no,i2/variants.csv
+2,wide9_15_holdout,test,7,0.161838161838,0.377622377622,0.617382617383,60,0.445800101538,no,i2/variants.csv
+2,policy_15_holdout,test,7,0.0589410589411,0.224775224775,0.311688311688,41,0.240076996175,no,i2/variants.csv
+2,fixed_08_holdout,test,7,0.91008991009,0.913086913087,1,140,1,no,i2/variants.csv
+2,top1_15_holdout,test,7,0.042957042957,0.00699300699301,0.252747252747,32,0.224182067932,no,i2/variants.csv
+2,lag5_15_holdout,test,7,0.0539460539461,0.196803196803,0.313686313686,35,0.240076996175,no,i2/variants.csv
+2,ex_MXN_holdout,test,7,0.113886113886,0.138861138861,0.480519480519,53,0.358848698471,no,i2/variants.csv
+2,ex_ZAR_holdout,test,7,0.0989010989011,0.230769230769,0.411588411588,48,0.333666333666,no,i2/variants.csv
+2,ex_INR_holdout,test,7,0.0539460539461,0.122877122877,0.28971028971,36,0.240076996175,no,i2/variants.csv
+2,ex_IDR_holdout,test,7,0.0569430569431,0.0889110889111,0.293706293706,38,0.240076996175,no,i2/variants.csv
 2,strict_1m_same_delivery,unavailable,0,,,,,,,i2/variants.csv
-3,USDJPY | all | J5,test,27,0.581418581419,0.95004995005,1,,,,i3/variants.csv
-3,USDJPY | all | J10,test,27,0.933066933067,,1,,,,i3/variants.csv
-3,USDJPY | all | J5_to_J10,test,27,0.988011988012,1,1,,,,i3/variants.csv
-3,USDJPY | quiet up | J5,test,8,0.0719280719281,0.042957042957,0.715284715285,,,,i3/variants.csv
-3,USDJPY | quiet up | J10,primary,8,0.038961038961,0.000999000999001,0.532467532468,,,,i3/variants.csv
-3,USDJPY | quiet up | J5_to_J10,test,8,0.171828171828,0.0829170829171,0.956043956044,,,,i3/variants.csv
-3,USDJPY | high vol up | J5,test,4,0.568431568432,0.749250749251,1,,,,i3/variants.csv
-3,USDJPY | high vol up | J10,test,4,0.966033966034,0.987012987013,1,,,,i3/variants.csv
-3,USDJPY | high vol up | J5_to_J10,test,4,0.994005994006,0.999000999001,1,,,,i3/variants.csv
-3,USDJPY | quiet other | J5,test,3,0.792207792208,0.682317682318,1,,,,i3/variants.csv
-3,USDJPY | quiet other | J10,test,3,0.717282717283,0.571428571429,1,,,,i3/variants.csv
-3,USDJPY | quiet other | J5_to_J10,test,3,0.504495504496,0.324675324675,1,,,,i3/variants.csv
-3,USDJPY | high vol other | J5,test,11,0.922077922078,0.956043956044,1,,,,i3/variants.csv
-3,USDJPY | high vol other | J10,test,11,0.999000999001,1,1,,,,i3/variants.csv
-3,USDJPY | high vol other | J5_to_J10,test,11,1,1,1,,,,i3/variants.csv
-3,USDJPY | low vol | J5,test,11,0.1998001998,0.143856143856,0.974025974026,,,,i3/variants.csv
-3,USDJPY | low vol | J10,test,11,0.112887112887,0.000999000999001,0.859140859141,,,,i3/variants.csv
-3,USDJPY | low vol | J5_to_J10,test,11,0.197802197802,0.108891108891,0.978021978022,,,,i3/variants.csv
-3,USDJPY | high vol | J5,test,15,0.896103896104,0.974025974026,1,,,,i3/variants.csv
-3,USDJPY | high vol | J10,test,15,1,1,1,,,,i3/variants.csv
-3,USDJPY | high vol | J5_to_J10,test,15,1,1,1,,,,i3/variants.csv
-3,USDCAD | quiet up | J10,test,5,0.224775224775,0.0829170829171,0.987012987013,,,,i3/variants.csv
-3,USDCHF | quiet up | J10,test,3,0.731268731269,0.588411588412,1,,,,i3/variants.csv
-3,USDEUR | quiet up | J10,test,2,0.156843156843,0.225774225774,0.914085914086,,,,i3/variants.csv
-3,USDGBP | quiet up | J10,test,4,0.529470529471,0.867132867133,1,,,,i3/variants.csv
-3,USDAUD | quiet up | J10,test,6,0.978021978022,0.981018981019,1,,,,i3/variants.csv
-3,USDNZD | quiet up | J10,test,2,0.757242757243,0.607392607393,1,,,,i3/variants.csv
-3,USDJPY | quiet up | clock 2005+ J10,test,6,0.154845154845,0.00599400599401,0.934065934066,,,,i3/variants.csv
-3,USDJPY | quiet up | noon bridge J10,test,8,0.0569430569431,0.000999000999001,0.649350649351,,,,i3/variants.csv
-3,USDJPY | quiet up | holdout J10,test,3,0.622377622378,0.357642357642,1,,,,i3/variants.csv
-3,USDJPY | quiet up | noon 1975–99 J10,test,6,0.0639360639361,0.001998001998,,,,,i3/variants.csv
+3,USDJPY | all | J5,test,27,0.581418581419,0.95004995005,1,105,0.924732410447,no,i3/variants.csv
+3,USDJPY | all | J10,test,27,0.933066933067,,1,143,1,no,i3/variants.csv
+3,USDJPY | all | J5_to_J10,test,27,0.988011988012,1,1,152,1,no,i3/variants.csv
+3,USDJPY | quiet up | J5,test,8,0.0719280719281,0.042957042957,0.715284715285,43,0.279348558418,no,i3/variants.csv
+3,USDJPY | quiet up | J10,primary,8,0.038961038961,0.000999000999001,0.532467532468,30,0.209886887306,no,i3/variants.csv
+3,USDJPY | quiet up | J5_to_J10,test,8,0.171828171828,0.0829170829171,0.956043956044,62,0.45618444056,no,i3/variants.csv
+3,USDJPY | high vol up | J5,test,4,0.568431568432,0.749250749251,1,100,0.924732410447,no,i3/variants.csv
+3,USDJPY | high vol up | J10,test,4,0.966033966034,0.987012987013,1,145,1,no,i3/variants.csv
+3,USDJPY | high vol up | J5_to_J10,test,4,0.994005994006,0.999000999001,1,155,1,no,i3/variants.csv
+3,USDJPY | quiet other | J5,test,3,0.792207792208,0.682317682318,1,125,1,no,i3/variants.csv
+3,USDJPY | quiet other | J10,test,3,0.717282717283,0.571428571429,1,114,1,no,i3/variants.csv
+3,USDJPY | quiet other | J5_to_J10,test,3,0.504495504496,0.324675324675,1,94,0.896284566498,no,i3/variants.csv
+3,USDJPY | high vol other | J5,test,11,0.922077922078,0.956043956044,1,141,1,no,i3/variants.csv
+3,USDJPY | high vol other | J10,test,11,0.999000999001,1,1,162,1,no,i3/variants.csv
+3,USDJPY | high vol other | J5_to_J10,test,11,1,1,1,165,1,no,i3/variants.csv
+3,USDJPY | low vol | J5,test,11,0.1998001998,0.143856143856,0.974025974026,69,0.483574396617,no,i3/variants.csv
+3,USDJPY | low vol | J10,test,11,0.112887112887,0.000999000999001,0.859140859141,52,0.358848698471,no,i3/variants.csv
+3,USDJPY | low vol | J5_to_J10,test,11,0.197802197802,0.108891108891,0.978021978022,68,0.483574396617,no,i3/variants.csv
+3,USDJPY | high vol | J5,test,15,0.896103896104,0.974025974026,1,135,1,no,i3/variants.csv
+3,USDJPY | high vol | J10,test,15,1,1,1,166,1,no,i3/variants.csv
+3,USDJPY | high vol | J5_to_J10,test,15,1,1,1,167,1,no,i3/variants.csv
+3,USDCAD | quiet up | J10,test,5,0.224775224775,0.0829170829171,0.987012987013,71,0.528696655457,no,i3/variants.csv
+3,USDCHF | quiet up | J10,test,3,0.731268731269,0.588411588412,1,115,1,no,i3/variants.csv
+3,USDEUR | quiet up | J10,test,2,0.156843156843,0.225774225774,0.914085914086,59,0.443945884623,no,i3/variants.csv
+3,USDGBP | quiet up | J10,test,4,0.529470529471,0.867132867133,1,97,0.911562664141,no,i3/variants.csv
+3,USDAUD | quiet up | J10,test,6,0.978021978022,0.981018981019,1,146,1,no,i3/variants.csv
+3,USDNZD | quiet up | J10,test,2,0.757242757243,0.607392607393,1,120,1,no,i3/variants.csv
+3,USDJPY | quiet up | clock 2005+ J10,test,6,0.154845154845,0.00599400599401,0.934065934066,58,0.443945884623,no,i3/variants.csv
+3,USDJPY | quiet up | noon bridge J10,test,8,0.0569430569431,0.000999000999001,0.649350649351,39,0.240076996175,no,i3/variants.csv
+3,USDJPY | quiet up | holdout J10,test,3,0.622377622378,0.357642357642,1,108,0.962380212381,no,i3/variants.csv
+3,USDJPY | quiet up | noon 1975–99 J10,test,6,0.0639360639361,0.001998001998,,42,0.254221968508,no,i3/variants.csv
 3,USDJPY | full execution with tom-next,unavailable,0,,,,,,,i3/variants.csv
 3,USDJPY | same-state other months,diagnostic,68,,,,,,,i3/variants.csv
 3,"USDJPY | path lows by J5, before and through J10 at −1, −2 and −3%",diagnostic,8,,,,,,,i3/variants.csv
 3,"USDJPY | drop best, decades, week direction, MA order, fit split",diagnostic,8,,,,,,,i3/variants.csv
-4,10y round / pooled / +12,test,9,0.204795204795,,0.889110889111,,,,i4/variants.csv
-4,10y round / pooled / +20,primary,9,0.128871128871,,0.756243756244,,,,i4/variants.csv
-4,10y round / 4.00% / +12,test,2,0.731268731269,0.502497502498,1,,,,i4/variants.csv
-4,10y round / 4.00% / +20,test,2,0.541458541459,0.420579420579,0.998001998002,,,,i4/variants.csv
-4,10y round / 4.50% / +12,test,4,0.0529470529471,0.000999000999001,0.393606393606,,,,i4/variants.csv
-4,10y round / 4.50% / +20,test,4,0.0779220779221,0.000999000999001,0.556443556444,,,,i4/variants.csv
-4,10y round / 5.00% / +12,test,3,0.515484515485,0.505494505495,0.997002997003,,,,i4/variants.csv
-4,10y round / 5.00% / +20,test,3,0.456543456543,0.323676323676,0.989010989011,,,,i4/variants.csv
+4,10y round / pooled / +12,test,9,0.204795204795,,0.889110889111,70,0.488582845725,no,i4/variants.csv
+4,10y round / pooled / +20,primary,9,0.128871128871,,0.756243756244,54,0.391299609481,no,i4/variants.csv
+4,10y round / 4.00% / +12,test,2,0.731268731269,0.502497502498,1,116,1,no,i4/variants.csv
+4,10y round / 4.00% / +20,test,2,0.541458541459,0.420579420579,0.998001998002,98,0.922689555343,no,i4/variants.csv
+4,10y round / 4.50% / +12,test,4,0.0529470529471,0.000999000999001,0.393606393606,34,0.240076996175,no,i4/variants.csv
+4,10y round / 4.50% / +20,test,4,0.0779220779221,0.000999000999001,0.556443556444,44,0.292884892885,no,i4/variants.csv
+4,10y round / 5.00% / +12,test,3,0.515484515485,0.505494505495,0.997002997003,96,0.896728271729,no,i4/variants.csv
+4,10y round / 5.00% / +20,test,3,0.456543456543,0.323676323676,0.989010989011,90,0.832352430179,no,i4/variants.csv
 4,10y round / 5.50% / +12,unavailable,0,,,,,,,i4/variants.csv
 4,10y round / 5.50% / +20,unavailable,0,,,,,,,i4/variants.csv
-4,10y placebo / pooled / +12,test,6,0.569430569431,,0.998001998002,,,,i4/variants.csv
-4,10y placebo / pooled / +20,test,6,0.902097902098,,1,,,,i4/variants.csv
-4,10y placebo / 4.15% / +12,test,4,0.291708291708,,0.956043956044,,,,i4/variants.csv
-4,10y placebo / 4.15% / +20,test,4,0.85014985015,,1,,,,i4/variants.csv
+4,10y placebo / pooled / +12,test,6,0.569430569431,,0.998001998002,101,0.924732410447,no,i4/variants.csv
+4,10y placebo / pooled / +20,test,6,0.902097902098,,1,137,1,no,i4/variants.csv
+4,10y placebo / 4.15% / +12,test,4,0.291708291708,,0.956043956044,76,0.636999364271,no,i4/variants.csv
+4,10y placebo / 4.15% / +20,test,4,0.85014985015,,1,132,1,no,i4/variants.csv
 4,10y placebo / 4.65% / +12,unavailable,0,,,,,,,i4/variants.csv
 4,10y placebo / 4.65% / +20,unavailable,0,,,,,,,i4/variants.csv
-4,10y placebo / 5.15% / +12,test,2,0.836163836164,0.661338661339,1,,,,i4/variants.csv
-4,10y placebo / 5.15% / +20,test,2,0.74025974026,0.661338661339,1,,,,i4/variants.csv
+4,10y placebo / 5.15% / +12,test,2,0.836163836164,0.661338661339,1,131,1,no,i4/variants.csv
+4,10y placebo / 5.15% / +20,test,2,0.74025974026,0.661338661339,1,117,1,no,i4/variants.csv
 4,10y placebo / 5.65% / +12,unavailable,0,,,,,,,i4/variants.csv
 4,10y placebo / 5.65% / +20,unavailable,0,,,,,,,i4/variants.csv
-4,5y round / pooled / +12,test,7,0.578421578422,,0.998001998002,,,,i4/variants.csv
-4,5y round / pooled / +20,test,7,0.440559440559,,0.995004995005,,,,i4/variants.csv
+4,5y round / pooled / +12,test,7,0.578421578422,,0.998001998002,103,0.924732410447,no,i4/variants.csv
+4,5y round / pooled / +20,test,7,0.440559440559,,0.995004995005,88,0.832352430179,no,i4/variants.csv
 4,10y round / earlier / +12,diagnostic,5,,,,,,,i4/variants.csv
 4,10y round / fit / +12,diagnostic,6,,,,,,,i4/variants.csv
 4,10y round / holdout / +12,diagnostic,3,,,,,,,i4/variants.csv
@@ -243,13 +244,47 @@ item,variant,role,n,p_shuffled,p_matched,p_selected,bh_rank,q_bh,survive_10pct,d
 4,5y round / drop best / +20,diagnostic,6,,,,,,,i4/variants.csv
 4,10y executable same issue / +12,unavailable,0,,,,,,,i4/variants.csv
 4,10y executable same issue / +20,unavailable,0,,,,,,,i4/variants.csv
-6,ES high,primary,9,0.6793206793,0.4085914086,0.985014985,,,,i6/variants.csv
-6,ES low,test,16,0.001998001998,0.001998001998,0.01798201798,,,,i6/variants.csv
-6,ES all,test,26,0.01798201798,0.007992007992,0.1068931069,,,,i6/variants.csv
-6,SPX open,test,9,0.4055944056,0.3166833167,0.8781218781,,,,i6/variants.csv
-6,NDX open,test,10,0.1738261738,0.06893106893,0.5914085914,,,,i6/variants.csv
-6,SPX close,test,9,0.5114885115,0.3266733267,0.9300699301,,,,i6/variants.csv
-6,NDX close,test,10,0.5794205794,0.4155844156,0.966033966,,,,i6/variants.csv
+5,annual,primary,6,0.003996003996,0.02997002997,0.043956043956,10,0.0606666061211,yes,i5/variants.csv
+5,next_close,test,6,0.020979020979,0.318681318681,0.211788211788,23,0.152325934934,no,i5/variants.csv
+5,alternate_swap,test,6,0.00599400599401,0.041958041958,0.0599400599401,12,0.0769999231538,yes,i5/variants.csv
+5,same_isin,test,3,0.027972027972,0.000999000999001,0.240759240759,26,0.179666487359,no,i5/variants.csv
+5,bobl,test,5,0.0549450549451,0.000999000999001,0.371628371628,37,0.240076996175,no,i5/variants.csv
+5,oat,test,6,0.0949050949051,0.464535464535,0.539460539461,47,0.333666333666,no,i5/variants.csv
+5,quarterly,test,6,0.826173826174,0.818181818182,1,129,1,no,i5/variants.csv
+5,annual_less_quarterly,test,6,0.00599400599401,0.031968031968,0.0569430569431,13,0.0769999231538,yes,i5/variants.csv
+5,broad_-1_5,test,7,0.344655344655,0.417582417582,0.945054945055,82,0.701920031188,no,i5/variants.csv
+5,broad_-1_20,test,7,0.011988011988,0.037962037962,0.0699300699301,18,0.111222111222,no,i5/variants.csv
+5,broad_0_5,test,7,0.706293706294,0.942057942058,0.999000999001,112,1,no,i5/variants.csv
+5,broad_0_20,test,7,0.025974025974,0.242757242757,0.215784215784,24,0.179666487359,no,i5/variants.csv
+5,broad_2_5,test,7,0.553446553447,0.881118881119,0.993006993007,99,0.924732410447,no,i5/variants.csv
+5,broad_2_20,test,7,0.00999000999001,0.146853146853,0.108891108891,16,0.104270729271,no,i5/variants.csv
+5,broad_5_20,test,7,0.003996003996,0.041958041958,0.0529470529471,11,0.0606666061211,yes,i5/variants.csv
+5,record_-1_5,test,2,0.312687312687,0.431568431568,0.926073926074,78,0.669471554086,no,i5/variants.csv
+5,record_-1_20,test,2,0.047952047952,0.035964035964,0.344655344655,33,0.240076996175,no,i5/variants.csv
+5,record_0_5,test,2,0.603396603397,0.861138861139,0.996003996004,106,0.95063427139,no,i5/variants.csv
+5,record_0_20,test,2,0.0999000999001,0.181818181818,0.574425574426,49,0.333666333666,no,i5/variants.csv
+5,record_2_5,test,2,0.775224775225,1,1,122,1,no,i5/variants.csv
+5,record_2_20,test,2,0.128871128871,0.353646353646,0.673326673327,55,0.391299609481,no,i5/variants.csv
+5,record_5_20,test,2,0.034965034965,0.000999000999001,0.38961038961,28,0.208541458541,no,i5/variants.csv
+5,annual_holdout,test,2,0.018981018981,0.000999000999001,,22,0.144083189538,no,i5/variants.csv
+6,ES high,primary,9,0.6793206793,0.4085914086,0.985014985,110,1,no,i6/variants.csv
+6,ES low,test,16,0.001998001998,0.001998001998,0.01798201798,7,0.0476666190951,yes,i6/variants.csv
+6,ES all,test,26,0.01798201798,0.007992007992,0.1068931069,19,0.144083189538,no,i6/variants.csv
+6,SPX open,test,9,0.4055944056,0.3166833167,0.8781218781,86,0.787607741107,no,i6/variants.csv
+6,NDX open,test,10,0.1738261738,0.06893106893,0.5914085914,63,0.45618444056,no,i6/variants.csv
+6,SPX close,test,9,0.5114885115,0.3266733267,0.9300699301,95,0.896728271729,no,i6/variants.csv
+6,NDX close,test,10,0.5794205794,0.4155844156,0.966033966,104,0.924732410447,no,i6/variants.csv
+6,ES high · holdout,test,3,0.7812187812,0.8731268731,0.992007992,123,1,no,i6/variants.csv
+6,ES low · holdout,test,5,0.02697302697,0.05994005994,0.1248751249,25,0.179666487359,no,i6/variants.csv
+6,ES all · holdout,test,8,0.1928071928,0.1598401598,0.5964035964,66,0.48057912237,no,i6/variants.csv
+6,SPX open · holdout,test,3,0.7102897103,0.7782217782,0.989010989,113,1,no,i6/variants.csv
+6,NDX open · holdout,test,3,0.4575424575,0.3366633367,0.9040959041,91,0.832352430179,no,i6/variants.csv
+6,SPX close · holdout,test,3,0.7862137862,0.8791208791,0.994005994,124,1,no,i6/variants.csv
+6,NDX close · holdout,test,3,0.8331668332,0.8431568432,0.998001998,130,1,no,i6/variants.csv
+6,SPX open · pre-2000,test,18,0.03896103896,0.1488511489,0.1248751249,29,0.209886887306,no,i6/variants.csv
+6,NDX open · pre-2000,test,7,0.1798201798,0.1638361638,0.4615384615,65,0.461999538871,no,i6/variants.csv
+6,SPX close · pre-2000,test,22,0.3736263736,0.6483516484,0.7742257742,84,0.742804814181,no,i6/variants.csv
+6,NDX close · pre-2000,test,7,0.4795204795,0.4865134865,0.8641358641,93,0.861074409425,no,i6/variants.csv
 6,Strict March fly,unavailable,0,,,,,,,i6/variants.csv
 6,ES daily range,diagnostic,9,,,,,,,i6/variants.csv
 6,ES quarter hour,diagnostic,4,,,,,,,i6/variants.csv

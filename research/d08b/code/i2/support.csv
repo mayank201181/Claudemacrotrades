@@ -1,0 +1,64 @@
+exclusion,target,years,eligible_years,supported,max_simultaneous
+no shared returns,2005-12-23,5,2009 2011 2014 2015 2020,21,17
+no shared returns,2006-12-22,1,2021,21,17
+no shared returns,2007-12-19,9,2006 2009 2010 2011 2013 2015 2017 2020 2021,21,17
+no shared returns,2008-12-24,7,2008 2010 2012 2014 2018 2021 2024,21,17
+no shared returns,2009-12-23,5,2009 2010 2013 2015 2020,21,17
+no shared returns,2010-12-23,4,2010 2013 2021 2024,21,17
+no shared returns,2011-12-23,1,2011,21,17
+no shared returns,2012-12-21,1,2021,21,17
+no shared returns,2013-12-24,8,2008 2012 2013 2014 2017 2018 2021 2024,21,17
+no shared returns,2014-12-24,1,2025,21,17
+no shared returns,2015-12-23,1,2025,21,17
+no shared returns,2016-12-23,4,2005 2016 2022 2023,21,17
+no shared returns,2017-12-22,1,2021,21,17
+no shared returns,2018-12-21,1,2021,21,17
+no shared returns,2019-12-23,5,2005 2019 2022 2023 2025,21,17
+no shared returns,2020-12-23,3,2014 2021 2024,21,17
+no shared returns,2021-12-24,2,2010 2021,21,17
+no shared returns,2022-12-23,4,2005 2016 2022 2023,21,17
+no shared returns,2023-12-22,4,2005 2016 2022 2023,21,17
+no shared returns,2024-12-24,6,2008 2013 2014 2017 2021 2024,21,17
+no shared returns,2025-12-24,8,2006 2009 2010 2013 2015 2017 2020 2021,21,17
+no shared marks,2005-12-23,5,2009 2011 2014 2015 2020,20,15
+no shared marks,2006-12-22,1,2021,20,15
+no shared marks,2007-12-19,8,2006 2009 2010 2013 2015 2017 2020 2021,20,15
+no shared marks,2008-12-24,6,2008 2012 2014 2018 2021 2024,20,15
+no shared marks,2009-12-23,4,2009 2010 2015 2020,20,15
+no shared marks,2010-12-23,2,2010 2021,20,15
+no shared marks,2011-12-23,0,,20,15
+no shared marks,2012-12-21,1,2021,20,15
+no shared marks,2013-12-24,6,2008 2013 2014 2017 2021 2024,20,15
+no shared marks,2014-12-24,1,2025,20,15
+no shared marks,2015-12-23,1,2025,20,15
+no shared marks,2016-12-23,3,2005 2022 2023,20,15
+no shared marks,2017-12-22,1,2021,20,15
+no shared marks,2018-12-21,1,2021,20,15
+no shared marks,2019-12-23,2,2019 2025,20,15
+no shared marks,2020-12-23,2,2014 2021,20,15
+no shared marks,2021-12-24,1,2021,20,15
+no shared marks,2022-12-23,3,2005 2022 2023,20,15
+no shared marks,2023-12-22,3,2005 2022 2023,20,15
+no shared marks,2024-12-24,3,2013 2014 2024,20,15
+no shared marks,2025-12-24,5,2009 2010 2013 2015 2020,20,15
+no shared signal through exit,2005-12-23,1,2011,14,8
+no shared signal through exit,2006-12-22,1,2021,14,8
+no shared signal through exit,2007-12-19,5,2009 2010 2013 2015 2020,14,8
+no shared signal through exit,2008-12-24,4,2008 2014 2021 2024,14,8
+no shared signal through exit,2009-12-23,0,,14,8
+no shared signal through exit,2010-12-23,1,2021,14,8
+no shared signal through exit,2011-12-23,0,,14,8
+no shared signal through exit,2012-12-21,1,2021,14,8
+no shared signal through exit,2013-12-24,3,2013 2014 2024,14,8
+no shared signal through exit,2014-12-24,0,,14,8
+no shared signal through exit,2015-12-23,0,,14,8
+no shared signal through exit,2016-12-23,0,,14,8
+no shared signal through exit,2017-12-22,1,2021,14,8
+no shared signal through exit,2018-12-21,1,2021,14,8
+no shared signal through exit,2019-12-23,1,2025,14,8
+no shared signal through exit,2020-12-23,1,2021,14,8
+no shared signal through exit,2021-12-24,1,2021,14,8
+no shared signal through exit,2022-12-23,0,,14,8
+no shared signal through exit,2023-12-22,0,,14,8
+no shared signal through exit,2024-12-24,1,2014,14,8
+no shared signal through exit,2025-12-24,4,2009 2010 2015 2020,14,8

@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 
 from inputs import ASOF, CCY, CORE, HERE, calendars, download, live_snapshot, panels, save
-from nulls import simulate
-from study import PRIMARY, WIDE, Study, cuts, joint, timing
+from nulls import clean_support, simulate
+from study import PRIMARY, PRE, Study, cuts, joint, timing
 from weights import elapsed, weights
 
 SCAN = '590753c4ef3c796014085b8ae2d3c936c4069d47'
@@ -35,15 +35,19 @@ def compare_scan(study):
     return z
 
 
-def audit(core, wide, rates, prices, fixed):
+def audit(studies, rates, prices, fixed):
     """Independent scalar recomputation for every turn, both calendars and all omissions."""
-    for study in (core, wide):
+    for study in studies:
         key = study.keys[0]
         z = study.full
-        turns = z[z.turn].copy()
-        assert len(turns) == 21 and turns[key].notna().all()
+        turns = z[z.turn & z[key].notna()].copy()
+        if key == PRE:
+            skipped = z[z.turn & z[key].isna()]
+            assert len(turns) == 6 and list(skipped.entry.dt.year) == [2001]
+            assert prices.reindex([pd.Timestamp('2001-12-31')])[study.cols].isna().all().all()
+        else:
+            assert len(turns) == 21 and len(turns[turns.set == 'holdout']) == 7
         assert (turns.signal > turns.exit.shift()).iloc[1:].all()
-        assert len(turns[turns.set == 'holdout']) == 7
         for row in turns.itertuples():
             assert study.ix[study.ix.get_loc(row.entry)-1] == row.signal
             daily = rates.loc[:row.signal, study.cols].ffill().iloc[-1]
@@ -94,18 +98,23 @@ def main():
         pd.testing.assert_frame_equal(fresh, live, check_dtype=False, check_exact=False, rtol=1e-9)
     fixed = live.set_index('area').weight
     assert np.allclose(fixed, weights(live.policy - live.usd))
-    core, wide = studies = [Study(flags,p,rates,fixed,k) for k in (False,True)]
-    audit(core,wide,rates,p,fixed)
+    core, wide = [Study(flags, p, rates, fixed, wide=k) for k in (False, True)]
+    pre = Study(flags, p, rates, fixed, pre=True)
+    studies = [core, wide, pre]
+    audit(studies, rates, p, fixed)
     comparison = compare_scan(core)
     stats = cuts(studies)
     nulls = simulate(studies)
+    support = clean_support(core)
+    save(support, 'support')
     save(core.full,'events')
     save(wide.full,'transfer')
+    save(pre.full,'prior_ex_IDR')
     save(stats,'stats')
     save(nulls,'variants')
     from publish import publish
-    publish(core.full,wide.full,live,clock,stats,nulls,comparison)
-    print('EM audit complete, 21 turns × 2 calendars. 13 variants, full and holdout tests.')
+    publish(core.full,pre.full,live,clock,stats,nulls,comparison,support)
+    print('EM audit complete, 21 turns × 2 calendars. 13 variants, full and holdout tests plus pre-sample transfer.')
 
 
 if __name__ == '__main__':

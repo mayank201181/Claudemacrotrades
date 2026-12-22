@@ -1,0 +1,122 @@
+variant,D0,matches,control_years,joint_sampling,eligible_for_shuffle
+annual,2017-12-19,7,3,with replacement,252
+annual,2020-12-17,2,2,with replacement,254
+annual,2021-12-16,10,3,with replacement,255
+annual,2022-12-14,9,3,with replacement,241
+annual,2023-12-19,3,2,with replacement,246
+annual,2025-12-18,10,3,with replacement,249
+next_close,2017-12-19,7,3,with replacement,252
+next_close,2020-12-17,2,2,with replacement,254
+next_close,2021-12-16,10,3,with replacement,255
+next_close,2022-12-14,9,3,with replacement,241
+next_close,2023-12-19,3,2,with replacement,246
+next_close,2025-12-18,10,3,with replacement,249
+alternate_swap,2017-12-19,7,3,with replacement,252
+alternate_swap,2020-12-17,2,2,with replacement,254
+alternate_swap,2021-12-16,10,3,with replacement,255
+alternate_swap,2022-12-14,9,3,with replacement,241
+alternate_swap,2023-12-19,3,2,with replacement,246
+alternate_swap,2025-12-18,10,3,with replacement,249
+same_isin,2022-12-14,2,1,with replacement,241
+same_isin,2023-12-19,2,1,with replacement,246
+same_isin,2025-12-18,2,1,with replacement,249
+bobl,2020-12-17,2,2,with replacement,254
+bobl,2021-12-16,5,2,with replacement,255
+bobl,2022-12-14,5,2,with replacement,241
+bobl,2023-12-19,2,1,with replacement,246
+bobl,2025-12-18,5,2,with replacement,249
+oat,2017-12-19,7,3,with replacement,252
+oat,2020-12-17,2,2,with replacement,254
+oat,2021-12-16,10,3,with replacement,255
+oat,2022-12-14,9,3,with replacement,241
+oat,2023-12-19,3,2,with replacement,246
+oat,2025-12-18,10,3,with replacement,249
+quarterly,2016-03-24,14,6,disjoint,255
+quarterly,2017-09-21,20,7,disjoint,252
+quarterly,2019-03-21,13,5,disjoint,251
+quarterly,2022-03-23,12,5,disjoint,257
+quarterly,2023-09-26,15,7,disjoint,255
+quarterly,2025-03-24,17,5,disjoint,253
+annual_less_quarterly,2017-12-19,7,3,with replacement,252
+annual_less_quarterly,2020-12-17,2,2,with replacement,254
+annual_less_quarterly,2021-12-16,10,3,with replacement,255
+annual_less_quarterly,2022-12-14,9,3,with replacement,241
+annual_less_quarterly,2023-12-19,3,2,with replacement,246
+annual_less_quarterly,2025-12-18,10,3,with replacement,249
+annual_less_quarterly,2016-03-24,14,6,with replacement,255
+annual_less_quarterly,2017-09-21,20,7,with replacement,252
+annual_less_quarterly,2019-03-21,13,5,with replacement,251
+annual_less_quarterly,2022-03-23,12,5,with replacement,257
+annual_less_quarterly,2023-09-26,15,7,with replacement,255
+annual_less_quarterly,2025-03-24,17,5,with replacement,253
+broad_-1_5,2017-12-19,12,7,disjoint,252
+broad_-1_5,2019-12-19,8,7,disjoint,251
+broad_-1_5,2020-12-17,8,7,disjoint,254
+broad_-1_5,2021-12-16,13,5,disjoint,255
+broad_-1_5,2022-12-14,13,6,disjoint,241
+broad_-1_5,2023-12-19,9,8,disjoint,246
+broad_-1_5,2025-12-18,13,5,disjoint,249
+broad_-1_20,2017-12-19,7,3,with replacement,252
+broad_-1_20,2019-12-19,2,2,with replacement,251
+broad_-1_20,2020-12-17,2,2,with replacement,254
+broad_-1_20,2021-12-16,10,3,with replacement,255
+broad_-1_20,2022-12-14,9,3,with replacement,241
+broad_-1_20,2023-12-19,3,2,with replacement,246
+broad_-1_20,2025-12-18,10,3,with replacement,249
+broad_0_5,2017-12-19,12,7,disjoint,252
+broad_0_5,2019-12-19,9,7,disjoint,251
+broad_0_5,2020-12-17,9,7,disjoint,254
+broad_0_5,2021-12-16,13,5,disjoint,255
+broad_0_5,2022-12-14,16,8,disjoint,241
+broad_0_5,2023-12-19,11,8,disjoint,246
+broad_0_5,2025-12-18,13,5,disjoint,249
+broad_0_20,2017-12-19,7,3,with replacement,252
+broad_0_20,2019-12-19,2,2,with replacement,251
+broad_0_20,2020-12-17,2,2,with replacement,254
+broad_0_20,2021-12-16,10,3,with replacement,255
+broad_0_20,2022-12-14,9,3,with replacement,241
+broad_0_20,2023-12-19,3,2,with replacement,246
+broad_0_20,2025-12-18,10,3,with replacement,249
+broad_2_5,2017-12-19,14,8,disjoint,252
+broad_2_5,2019-12-19,13,9,disjoint,251
+broad_2_5,2020-12-17,13,9,disjoint,254
+broad_2_5,2021-12-16,17,8,disjoint,255
+broad_2_5,2022-12-14,21,9,disjoint,241
+broad_2_5,2023-12-19,13,8,disjoint,246
+broad_2_5,2025-12-18,17,8,disjoint,249
+broad_2_20,2017-12-19,7,3,with replacement,252
+broad_2_20,2019-12-19,2,2,with replacement,251
+broad_2_20,2020-12-17,2,2,with replacement,254
+broad_2_20,2021-12-16,10,3,with replacement,255
+broad_2_20,2022-12-14,9,3,with replacement,241
+broad_2_20,2023-12-19,3,2,with replacement,246
+broad_2_20,2025-12-18,10,3,with replacement,249
+broad_5_20,2017-12-19,7,3,with replacement,252
+broad_5_20,2019-12-19,2,2,with replacement,251
+broad_5_20,2020-12-17,2,2,with replacement,254
+broad_5_20,2021-12-16,10,3,with replacement,255
+broad_5_20,2022-12-14,9,3,with replacement,241
+broad_5_20,2023-12-19,3,2,with replacement,246
+broad_5_20,2025-12-18,10,3,with replacement,249
+record_-1_5,2022-12-14,13,6,disjoint,241
+record_-1_5,2025-12-18,13,5,disjoint,249
+record_-1_20,2022-12-14,9,3,disjoint,241
+record_-1_20,2025-12-18,10,3,disjoint,249
+record_0_5,2022-12-14,16,8,disjoint,241
+record_0_5,2025-12-18,13,5,disjoint,249
+record_0_20,2022-12-14,9,3,disjoint,241
+record_0_20,2025-12-18,10,3,disjoint,249
+record_2_5,2022-12-14,21,9,disjoint,241
+record_2_5,2025-12-18,17,8,disjoint,249
+record_2_20,2022-12-14,9,3,disjoint,241
+record_2_20,2025-12-18,10,3,disjoint,249
+record_5_20,2022-12-14,9,3,disjoint,241
+record_5_20,2025-12-18,10,3,disjoint,249
+annual_holdout,2023-12-19,3,2,disjoint,246
+annual_holdout,2025-12-18,10,3,disjoint,249
+pre_calendar,2017-12-19,35,13,disjoint,0
+pre_calendar,2020-12-17,29,12,disjoint,0
+pre_calendar,2021-12-16,29,13,disjoint,0
+pre_calendar,2022-12-14,23,12,disjoint,0
+pre_calendar,2023-12-19,22,11,disjoint,0
+pre_calendar,2025-12-18,29,13,disjoint,0

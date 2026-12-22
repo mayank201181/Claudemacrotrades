@@ -4,7 +4,7 @@ from hashlib import sha256
 import numpy as np
 import pandas as pd
 
-from study import EARLY, LABEL, PRIMARY
+from study import EARLY, LABEL, PRIMARY, PRE
 
 SEED, N = 20261224, 1000
 
@@ -92,7 +92,7 @@ def fingerprint(dates):
 def simulate(studies):
     generated, records = {}, []
     for si, study in enumerate(studies):
-        rows = np.flatnonzero(study.full.turn)
+        rows = np.flatnonzero(study.full.turn & study.full[study.keys[0]].notna())
         starts = study.start[rows]
         h15, h8 = study.h15[rows], study.h8[rows]
         # Same dates and same horizon pair for all five-currency shuffled alternatives.
@@ -129,20 +129,23 @@ def simulate(studies):
                                 matched_draws_tried=tried, fraction_with_turn_overlap=overlap,
                                 shuffle_hash=fingerprint(study.dates[shuffled]),
                                 matched_hash=fingerprint(study.dates[matched])))
-    assert set(generated) == set(LABEL)
-    v = pd.DataFrame(records).set_index('variant').reindex(LABEL)
+    assert set(generated) == set(LABEL) | {PRE}
+    v = pd.DataFrame(records).set_index('variant').reindex([*LABEL, PRE])
     for stage in ['full', 'tail']:
         # Tail columns are sensitivity diagnostics for the same variants.
         tail = '' if stage == 'full' else 'tail_'
         zscore, selected = {}, {}
         for k, (obs, sh, ma) in generated.items():
+            if stage == 'tail' and k == PRE:
+                continue
             q = slice(0 if stage == 'full' else 7*len(obs)//10, None)
             score = obs[q].mean()
             a, b = sh[:,q].mean(axis=1), ma[:,q].mean(axis=1)
             center, sigma = a.mean(), a.std(ddof=1)
             assert sigma > 0
-            zscore[k] = (score-center)/sigma
-            selected[k] = (a-center)/sigma
+            if k != PRE:
+                zscore[k] = (score-center)/sigma
+                selected[k] = (a-center)/sigma
             for c, x in dict(observed=score, rank=100*(a < score).mean(), p_shuffled=pvalue(a,score),
                              p_matched=pvalue(b,score), matched_mean=b.mean(), shuffled_mean=center,
                              shuffled_sd=sigma, shuffled_p90=np.quantile(a,.9),
@@ -152,11 +155,13 @@ def simulate(studies):
         for k,x in zscore.items():
             v.at[k,tail+'p_selected'] = pvalue(best, x)
             assert v.at[k,tail+'p_selected'] >= v.at[k,tail+'p_shuffled']
+    # The independent earlier period has one ex-IDR transfer and no variant choice.
+    v.at[PRE,'p_selected'] = v.at[PRE,'p_shuffled']
     # Each holdout probability also enters pooled BH. Reselect within each
     # predeclared sample, since the tail is a sensitivity of the same rule.
     fields = ['role', 'n', 'controls_min', 'controls_max', 'matched_draws_tried',
               'fraction_with_turn_overlap', 'shuffle_hash', 'matched_hash']
-    tail = v[fields + [c for c in v if c.startswith('tail_')]].copy()
+    tail = v.loc[list(LABEL),fields + [c for c in v if c.startswith('tail_')]].copy()
     tail = tail.rename(columns=lambda c: c.removeprefix('tail_'))
     tail['n'] = tail.n - (7*tail.n//10)
     tail['role'] = 'test'
@@ -165,3 +170,42 @@ def simulate(studies):
     v.loc['strict_1m_same_delivery', ['role', 'n']] = ['unavailable', 0]
     v['n'] = v.n.astype(int)
     return v.reset_index()
+
+
+def clean_support(core):
+    """Count possible matches without any true-turn exposure. No payoff is re-tested."""
+    rows = np.flatnonzero(core.full.turn)
+    s, h = core.start[rows], core.h15[rows]
+    groups = pool(core, h, PRIMARY, s)
+    records = []
+    for gap, rule in enumerate(('no shared returns', 'no shared marks', 'no shared signal through exit')):
+        by_year, edges = {}, []
+        for g, length in zip(groups, h):
+            keep = ((g[:,None]+length+gap <= s) | (g[:,None] >= s+h+gap)).all(axis=1)
+            options = g[keep]
+            edges.append(sorted(core.ix[options].year.unique()))
+            for start in options:
+                by_year.setdefault(core.ix[start].year, []).append((start, start+length))
+        # Within a year the surviving December windows necessarily overlap one
+        # another. Between years they are disjoint. A maximum bipartite matching
+        # (target to candidate year) therefore gives exact simultaneous support.
+        for year, intervals in by_year.items():
+            assert max(a for a,b in intervals) <= min(b for a,b in intervals)
+            assert all(core.ix[b].year == year for a,b in intervals)
+        used = {}
+        def match(j, seen):
+            for year in edges[j]:
+                if year in seen:
+                    continue
+                seen.add(year)
+                if year not in used or match(used[year], seen):
+                    used[year] = j
+                    return True
+            return False
+        maximum = sum(match(j,set()) for j in range(len(s)))
+        assert len(set(used.values())) == maximum
+        for target, years in zip(s, edges):
+            records.append(dict(exclusion=rule, target=core.ix[target], years=len(years),
+                                eligible_years=' '.join(map(str, years)),
+                                supported=sum(bool(z) for z in edges), max_simultaneous=maximum))
+    return pd.DataFrame(records)

@@ -51,6 +51,18 @@
     "grade": "C"
   },
   {
+    "topic": "Bund cheapening after the annual financing outlook",
+    "headline": "Two selected holdouts averaged +7.05 bp on rolling marks. Keeping the original Bund left +0.72 bp in 2025 before costs.",
+    "n": 6,
+    "caveat": "Report dates and asynchronous marks. No documented borrow, paired 16:00 quotes or independent matched pass.",
+    "assets": [
+      "Bund10Y",
+      "EUR10YMinusBund"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "B"
+  },
+  {
     "topic": "ES holiday volatility with wings",
     "headline": "In the three high-RV holdout windows, two moves exhausted 2% wings. Intraday ES bars imply 140–147 bp mean break-even credit before costs.",
     "n": 9,

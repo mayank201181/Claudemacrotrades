@@ -228,19 +228,25 @@ def inference(ledgers, series, grid_dates):
 
 
 def register(nulls, timing):
-    frame = nulls.loc[nulls['sample'].eq('full')].copy()
-    frame['role'] = np.where(frame.variant == 'ES high', 'primary', 'test')
-    frame['description'] = [
-        'Generic ES next close, high RV, continuous wing break-even',
-        'D08 selection guard, low RV, next ES close',
-        'D08 selection guard, unconditional, next ES close',
-        'SPX transfer, high RV, next reported open',
-        'NDX transfer, high RV, next reported open',
-        'SPX close-clock audit due to repeated early opens',
-        'NDX close-clock audit due to repeated early opens',
-    ]
-    cols = ['variant', 'role', 'n', 'p_shuffled', 'p_matched', 'p_selected', 'description']
-    rows = frame[cols].to_dict('records')
+    # Keep the original names for the full-era tests, and give every additional
+    # inferential look an unambiguous row in the pooled multiplicity register.
+    description = {
+        'ES high': 'Generic ES next close, high RV, continuous wing break-even',
+        'ES low': 'D08 selection guard, low RV, next ES close',
+        'ES all': 'D08 selection guard, unconditional, next ES close',
+        'SPX open': 'SPX transfer, high RV, next reported open',
+        'NDX open': 'NDX transfer, high RV, next reported open',
+        'SPX close': 'SPX close-clock audit due to repeated early opens',
+        'NDX close': 'NDX close-clock audit due to repeated early opens',
+    }
+    suffix = {'full': '', 'holdout': ' · holdout', 'pre': ' · pre-2000'}
+    rows = []
+    for r in nulls.itertuples():
+        name = r.variant + suffix[r.sample]
+        rows.append(dict(variant=name, role='primary' if name == 'ES high' else 'test', n=r.n,
+                         p_shuffled=r.p_shuffled, p_matched=r.p_matched, p_selected=r.p_selected,
+                         description=description[r.variant], era=r.sample))
+    assert len(rows) == len({r['variant'] for r in rows}) == 18
     for name, role, count, desc in [
         ('Strict March fly', 'unavailable', 0, 'No historical matched simultaneous quotes or complete March state'),
         ('ES daily range', 'diagnostic', len(timing), 'Entry range with daily close expiry'),

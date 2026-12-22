@@ -1,12 +1,13 @@
 | Item | Grade | Holdout result | Null rank | BH survive | Today’s state | PM read |
 | --- | --- | --- | --- | --- | --- | --- |
-| [1. Brent M2](code/t05_audit.md) | **C** | 2/3 · mean +1.58 USD/bbl gross | 92.2% · selection p 0.855 | Pending | Proxy on · Feb–Mar 2.02, Mar 88.59 · ICE unverified | Pass. Worst adverse close 27.93/bbl, no prior match below both averages. |
-| [2. EM carry](code/t18_carry.md) | **B** | Spot 5/7 · median +1.62 USD per 100/side | 100th · selection p 0.004 | Pending | Provisional 22 Dec rank, 23 Dec entry · verify Jakarta | Pass on fixed weights. The recent median flips negative without BRL. |
-| [3. USDJPY](code/t10_states.md) | **D** | −0.07% spot · 2/3 up | 96.2% · selection p 0.532 | Pending | 161.646 · qualifies provisionally, decide 23 Dec | Skip the calendar long. Two winners touched −1%. |
-| [4. US 10y](code/t16_states.md) | **C** | 3/3 · +24.0 bp mean, +26.0 median, CMT | 87.2% · selection p 0.756 | Pending | 5.02% · 21 Dec cross inside 1 Dec proxy window | Pass even if flat. Most of the gain came at 4.50%. |
-| [6. ES wings](code/t14_measurement.md) | **C** | 149.9 bp required · 2/3 at cap | 32.1% · selection p 0.985 | Pending | H27 7,414.75 · high RV implied for 23 Dec | Pass. Both upside and downside jumps exhausted the wing. |
+| [1. Brent M2](code/t05_audit.md) | **C** | 2/3 · mean +1.58 USD/bbl gross | 92.2% · selection p 0.855 | No · q 0.293 | Proxy on · Feb–Mar 2.02, Mar 88.59 · ICE unverified | Pass. Worst adverse close 27.93/bbl, no prior match below both averages. |
+| [2. EM carry](code/t18_carry.md) | **B** | Spot 5/7 · median +1.62 USD per 100/side | 100th · selection p 0.004 | Yes · q 0.048 | Provisional 22 Dec rank, 23 Dec entry · verify Jakarta | Pass on fixed weights. The recent median flips negative without BRL. |
+| [3. USDJPY](code/t10_states.md) | **D** | −0.07% spot · 2/3 up | 96.2% · selection p 0.532 | No · q 0.210 | 161.646 · qualifies provisionally, decide 23 Dec | Skip the calendar long. Two winners touched −1%. |
+| [4. US 10y](code/t16_states.md) | **C** | 3/3 · +24.0 bp mean, +26.0 median, CMT | 87.2% · selection p 0.756 | No · q 0.391 | 5.02% · 21 Dec cross inside 1 Dec proxy window | Pass even if flat. Most of the gain came at 4.50%. |
+| [5. Bund vs swap](code/t09_evidence.md) | **B** | 2/2 · mean +7.05 bp gross proxy | 99.7% · selection p 0.044 | Yes · q 0.061 | 28 Dec conditional · +11.99 bp · no borrow quote | Pass. The 2025 same-bond move of 0.715 bp barely covers swap costs. |
+| [6. ES wings](code/t14_measurement.md) | **C** | 149.9 bp required · 2/3 at cap | 32.1% · selection p 0.985 | No · q 1.000 | H27 7,414.75 · high RV implied for 23 Dec | Pass. Both upside and downside jumps exhausted the wing. |
 
-**Interim · 22 December 2026.** 5 of six reviews complete. Grades are provisional until the pooled test includes all six. The original scan saw the latest 30%, so this is not a clean holdout.
+**22 December 2026 · Singapore.** The original scan saw the full sample. The latest 30% is not a clean holdout. 2 of six primary comparisons and 13 of 167 tests overall clear the pooled 10% Benjamini–Hochberg threshold. Grades apply to the measurements shown. Missing executable legs preclude a net claim.
 
 **Reading the table.** Holdout figures use the latest events by date. Null rank is the share of 1,000 full-period date shuffles beaten in the intended direction. Selection p repeats the choice of best standardised variant within each item. The original 18-topic search was broader. All current indications use completed closes through 21 December unless dated earlier.
 
@@ -57,7 +58,7 @@ The nine-event mean beats both simple nulls at 10%. Repeating the choice among 4
 
 **Pass on the provisional basket.** Annual re-ranking earned a median +1.62 over the last seven turns. Applying 21 December’s weights retrospectively gave −0.78. No historical allocation matched today’s exactly. Amounts below are USD per 100 on each side before tie netting.
 
-**The rank may be due today.** QuantLib’s Jakarta exchange and the holidays package’s Indonesia government list both flag 24 December. The [joint calendar](code/i2/clock.csv) puts the 16:00 London rank on **22 Dec**, entry on **23 Dec** and exit on 15 Jan 2027. Verify local FX hours, including Mumbai on 15 January. A different holiday calendar moves the clock. Re-rank on effective announced rates at cutoff. Skip the whole basket if any joint day or required firm leg is unverified.
+**The rank may be due today.** QuantLib’s Jakarta exchange calendar and the holidays package’s Indonesian government calendar both flag 24 December. The [joint calendar](code/i2/clock.csv) puts the 16:00 London rank on **22 Dec**, entry on **23 Dec** and exit on 15 Jan 2027. Verify local FX hours, including Mumbai on 15 January. A different holiday calendar moves the clock. Re-rank on effective announced rates at cutoff. Skip the whole basket if any joint day or required firm leg is unverified.
 
 | Local leg | Weight | USD pair, 21 Dec | Cut | Policy | Stamp · age | LF net / OI |
 |---|---:|---:|---|---:|---|---:|
@@ -67,7 +68,7 @@ The nine-event mean beats both simple nulls at 10%. Repeating the choice among 4
 | INR | -50% | 92.3600 | 14:49 NY | 6.00% | 04 Dec · 17d | — |
 | IDR | -25% | 18,380.25 | 14:15 CET ECB | 6.25% | 16 Dec · 5d | — |
 
-- Policy marks are stale by the days shown versus 21 December. The common US midpoint was 4.125% on 15 December, stale by 6 days. CFTC leveraged funds on 16 December, published 18 December, were long BRL and MXN and short ZAR. A BRL unwind into MXN strength hurts both sides. The futures data cover three legs and cannot establish NDF consensus.
+- Policy marks are stale by the days shown versus 21 December. The common US midpoint was 4.125% on 15 December, stale by 6 days. The CFTC report for 16 December, published 18 December and stale by 5 days, shows leveraged funds were long BRL and MXN and short ZAR. A BRL unwind into MXN strength hurts both sides. The futures data cover three legs and cannot establish NDF consensus.
 - **Break-even.** At unchanged spot, flat ACT/365 policy rates imply +0.275 USD over 23 days, or 13.75 bp of gross for the full round trip. The fixed basket’s recent mean needs 0.48 USD of forward benefit just to offset spot. On historical re-ranked weights the holdout mean cost budget is 1.38 with zero points or 1.63 under static policy accrual. Offshore basis, residual-tenor marks and bid/offer are unknown. **Zero** complete one-month forward trades, including BRL, INR and IDR NDFs, qualify for net P&L.
 
 | Window or basket | Wins/n · hit | Median | Mean | t | Shuffle p | Match p | Selection p |
@@ -83,17 +84,19 @@ The nine-event mean beats both simple nulls at 10%. Repeating the choice among 4
 | Ex-BRL · all | 13/21 · 62% | +0.95 | +0.98 | 2.60 | 0.019 | 0.145 | 0.116 |
 | Today fixed · all | 10/21 · 48% | −0.37 | +0.09 | 0.19 | 0.400 | 0.284 | 0.889 |
 | Nine EM · all | 14/21 · 67% | +0.89 | +0.92 | 1.79 | 0.018 | 0.135 | 0.123 |
+| 1998–2004 ex-IDR | 3/6 · 50% | −0.08 | −1.39 | -0.58 | 0.898 | 0.623 | 0.898 |
 
 ![Annual EM spot performance of the re-ranked basket and current weights](charts/i2.png)
 
+- **Earlier transfer.** [1998–2004](code/i2/prior_ex_IDR.csv) keeps all seven market calendars and ranks only four currencies. No IDR policy rate is imputed. December 2001 lacks the 31 December marks. The 1998 turn lost 12.24 USD, including −9.21 from BRL. Only one earlier variant is available.
 - **Concentration.** Adding KRW, PLN, HUF and CZK weakens the result. Excluding BRL on the original calendar flips the recent median, though the [D08 marks](code/i2/scan_comparison.csv) give +0.27 ex-BRL. The new calendar changes 6 entries and 1 exit versus D08. All allocations agree. The original five’s recent median was +1.61 on D08 marks.
-- **Risk.** Worst joint-session loss −3.15 on 09 Jan 2009. Worst cumulative mark −2.18 on 04 Jan 2023. Both omit intraday risk. Removing the best turn leaves +1.63 mean. Median for the 2000s, 2010s and 2020s was +0.45, +1.67, +1.75. After a positive versus nonpositive five-session move it was +0.75 versus +1.63. Above both 50/200 means, mixed and below both gave +0.75, +1.72 and +1.62.
-- **What survives.** The original scan saw the holdout. The full mean beats the other-month mean by 1.75 USD. Matching on entry weekday, month and prior basket trend leaves 15–27 controls per turn. 79% of shifted matched windows share days with a turn. The tail fails the matched and selection tests. Reselecting among 13 variants cannot undo the wider D08 search. A needs independent replication after actual forwards and fees, including a less BRL-dependent result.
+- **Risk.** Five-currency worst joint-session loss −3.15 on 09 Jan 2009. Worst cumulative mark −2.18 on 04 Jan 2023. Both omit intraday risk. Removing the best turn leaves +1.63 mean. Median for the 2000s, 2010s and 2020s was +0.45, +1.67, +1.75. After a positive versus nonpositive five-session move it was +0.75 versus +1.63. Above both 50/200 means, mixed and below both gave +0.75, +1.72 and +1.62.
+- **What survives.** The original scan saw the holdout. The full mean beats the other-month mean by 1.75 USD. Matching on entry weekday, month and prior basket trend leaves 15–27 controls per turn. 79% of shifted matched windows share days with a turn. [Removing all shared returns](code/i2/support.csv) still leaves a match for 21/21 individually, but only 17/21 simultaneously. Requiring disjoint signals too reduces that to 8/21. The tail fails the matched and selection tests. Reselecting among 13 variants cannot undo the wider D08 search. A needs independent replication after actual forwards and fees, including a less BRL-dependent result.
 - **Evidence and gaps.** [Prior studies](prior_research.csv) document carry crash risk, segmented NDF prices and prefunding. None establishes this calendar premium. BIS daily USD spot and effective rates approximate the London cut. IDR policy begins 5 July 2005, leaving no earlier five-leg December. Of 231 other windows, three lack a verifiable cutoff rank and three signal before the previous position clears. November 2026 uses an Indian observation 31 days old.
 
 [Events and skipped controls](code/i2/events.csv) · [Nine EM](code/i2/transfer.csv) · [Cuts](code/i2/stats.csv) · [Nulls](code/i2/variants.csv) · [Dated sources](code/i2/sources.csv) · [Methods](code/i2/README.md)
 
-**Sources wanted** — simultaneous London bids and offers at entry and for the same delivery at exit, daily marks, fees, archived announcement times and local FX business-day notices. NBER 14082 and 14473 PDFs returned HTTP 403. The public abstracts were available.
+**Sources wanted** — simultaneous London bids and offers at entry and for the same delivery at exit, daily marks, fees, archived announcement times and local FX business-day notices. NBER 14082 and 14473 PDFs returned HTTP 403. The public abstracts were available. The 2–3 February 1999 FOMC minutes also returned 403.
 
 ## 3. USDJPY in a quiet uptrend over the turn
 
@@ -178,6 +181,46 @@ Both controls require an upward day, the same mixed trend, no round cross and pr
 
 **Sources wanted.** Archived benchmark quotes at 15:30 NY and 13:00 on announced early closes, issue repo and fees. Treasury CMT uses indicative inputs around 15:30. FRED returned 503 for SOFR, DFF and CMT cross-checks. NBER PDFs returned 403. [Source log](code/i4/sources.csv) · [Events and skips](code/i4/events.csv) · [All splits](code/i4/diagnostics.csv) · [Nulls](code/i4/variants.csv) · [Method](code/i4/README.md)
 
+## 5. Bund · keep the original bond on the ticket
+
+**B on the price proxy. Pass without a firm borrow.** Both selected holdout windows worked on rolling benchmarks, averaging +7.05 bp. Keeping the same Bund at noon against the daily swap reduces that to +5.42 bp. The 2025 window alone falls from +5.40 to +0.72 bp. The January successor yielded 3.98 bp more at exit. A benchmark switch can manufacture most of that year’s apparent gain.
+
+- **21 Dec close** put the late Bund at 3.201% and 10y six-month Euribor swap at 3.3209%, a +11.99 bp swap-minus-Bund indication. [Clock check](code/i5/marks.csv) shows a 2.55 bp widening from 17 Dec. Pairing noon cash with that same daily swap gives 2.63 bp of narrowing instead. The ECB’s expected 25 bp hike came after the noon mark on 17 Dec. Dealer consensus on issuance and package positioning are unobserved.
+- **Conditional clock.** A 17 Dec 09:38 UTC report put the 2027 plan at €596bn. If that date is D0, enter 28 Dec and exit 20 Jan at 16:00 Frankfurt. Short the then-benchmark 10y, currently 3% Aug 2036 (DE000BU2Z072), against a once-DV01-matched receiver. Keep both legs through the scheduled 6 Jan €5.5bn new Bund. Skip if the official time or joint calendar invalidates those dates, either quote is missing or borrow is undocumented. A squeeze in collateral is the risk.
+
+| Price test, bp | n | Hit | Median | Mean | Cluster t |
+|---|---:|---:|---:|---:|---:|
+| Annual · fit 2017–22 | 4 | 75% | +6.59 | +6.12 | +2.41 |
+| Annual · holdout 2023 and 2025 | 2 | 100% | +7.05 | +7.05 | +4.27 |
+| Annual · all | 6 | 83% | +6.59 | +6.43 | +3.85 |
+| Without 2022 | 5 | 80% | +6.07 | +5.35 | +3.42 |
+| D08 including green-only report | 7 | 86% | +6.07 | +5.62 | +3.46 |
+| March update | 4 | 50% | −2.28 | −3.01 | −0.95 |
+| September update | 2 | 50% | −0.21 | −0.21 | −0.15 |
+| D0 one session later | 6 | 83% | +5.14 | +4.65 | +3.84 |
+| Same Bund ISIN at noon | 3 | 100% | +10.13 | +9.20 | +1.98 |
+| 5y German transfer | 5 | 80% | +3.50 | +4.60 | +2.42 |
+| 10y French transfer | 6 | 50% | +3.29 | +3.26 | +1.54 |
+
+![Bund cheapening by report, fixed-ISIN checks and date controls](charts/i5.png)
+
+**Zero verified packages.** [Report coverage](code/i5/coverage.csv) supplies six aggregate annual plans in 2016–25. The 2019 story named only a green bond. Official first-publication times and same-instrument 16:00 closes are unverified. We use report dates and D08 prices. Positive bp mean cash yields rose relative to swaps between +5 and +20. Annual less six [explicit quarterly updates](code/i5/events.csv) averaged +8.51 bp. June had no verified quarterly date.
+
+| Date checks | Shuffle p | Matched p | Reselected p |
+|---|---:|---:|---:|
+| Annual | 0.004 | 0.030¹ | 0.044 |
+| Selected two-event tail | 0.019 | 0.001 | — |
+| Annual less quarterly | 0.006 | 0.032¹ | 0.057 |
+| D0 one session later | 0.021 | 0.319¹ | 0.212 |
+| Same ISIN, noon | 0.028 | 0.001¹ | 0.241 |
+
+¹ **No independent matched pass.** Only 2016, 2018 and 2024 supply December controls, with at most four disjoint windows for six slots. Reusing them gives a +3.34 bp baseline. Missing news does not establish absence of a plan. Matched calendar draws in 2000–15 averaged +2.62 bp, without verified announcement dates. The original scan saw the tail. [Reselection](code/i5/variants.csv) covers 22 variants including the two record dates and D08’s alternative clocks. Pooled BH also counts the separate two-event tail.
+
+- **[Robustness](code/i5/splits.csv)** shows +6.07 bp in the 2010s (1) and +6.50 bp in the 2020s (5). Prior-week widening and narrowing gave +6.25 (2) and +6.52 (4). Above and below the trailing 20-session spread mean gave +7.59 (4) and +4.10 (2).
+- **[Costs](code/i5/README.md)** overwhelm the last same-bond margin under a historical stress. The 2025 break-even all-in drag was 0.715 bp. A 2014–15 cash spread sensitivity gives 0.37–0.55 bp per DV01. The DTCC-based swap spread cost estimate adds 0.55 bp. [Indicative carry](code/i5/funding.csv) was −0.03 bp using 1.96% German collateral and 2.1395% six-month Euribor period averages. These are scale estimates. No executable net result.
+- **[Prior research](prior_research.csv)** links supply and balance-sheet costs to compression. It leaves the delayed German trade unresolved. The proxy passes holdout direction and pooled BH. Upgrade with fresh, independently matched events retaining gains after bond borrow and execution.
+- **Sources wanted.** Finanzagentur’s first releases and joint-market calendars outside the allowlist, June and pre-2016 dates, paired 16:00 quotes, fees, same-swap close-outs and term ISIN specials. The ECB daily Euribor query had no series. Bank of England swap-liquidity research returned HTTP 403. [Dated sources](code/i5/sources.csv)
+
 ## 6. ES holiday iron fly · C
 
 **Pass on the short fly.** The three holdout windows required 149.9 bp of credit on average, against 117.3 bp on matched dates. The 2018 rally and 2024 selloff each consumed a continuous 2% wing even after allowing for the 10:05 entry clock. Without the four firm prices, profitability is unknown.
@@ -185,9 +228,9 @@ Both controls require an upward day, the same mixed trend, no round cross and pr
 **21 Dec vendor close.** [March ES](code/i6/current.csv) was 7,414.75, up 5.11% in five sessions and below its 7,524 50-day mean. RV20 was 26.28 versus 12.41 vol. With unchanged history, even the minimum possible 23 Dec RV of 20.85 exceeds the maximum trailing median of 12.54. Settlement verification matters given zero reported volume on 137 of 273 deferred observations. The generic series rolls in this window and gives a floor of 22.16.
 
 - **Pricing and crowd.** VIX9D 14.83 versus VIX 17.00 suggests some holiday calm is priced. Neither prices this fly. Leveraged funds were net short 176,284 S&P contracts but at the 99.7th percentile of three-year net positioning on 16 Dec, released 18 Dec and stale by five days. That leaves little evidence of a crowded futures short.
-- **Decision.** Recheck on 23 Dec. Stand down at or below the RV threshold. At 10:05 New York on 24 Dec require the 31 Dec close expiry, symmetric listed wings, simultaneous firm quotes and a positive credit. The cash session closes at 13:00 that day. Flatten deliveries immediately at expiry.
+- **Decision.** Recheck the March settlement series on 23 Dec. Stand down at or below the RV threshold. At 10:05 New York on 24 Dec require the 31 Dec close expiry, the nearest strike (ties down), the narrowest symmetric listed wings at least 2% out, simultaneous firm quotes and a positive credit. The cash session closes at 13:00 that day. Flatten deliveries immediately at expiry.
 
-**Measurement.** Zero strict trades. The historical [March-labelled archive](code/i6/march_coverage.csv) has at most 78 pre-signal marks per delivery against 273 required. D08’s generic ES series supplies 9 high-RV proxies in 2000–25, with 16 low and one missing state. Use the next US equity session’s close to the last December close. Continuous ATM and exactly 2% wings imply a debit of min(absolute terminal move, 200 bp). The inside-wing frequency is a price diagnostic. A win rate and net return are unobservable. The t-statistic tests mean debit against zero on disjoint windows. The scan saw the holdout.
+**Measurement.** Zero strict trades. Historical four-leg prices and delivery-specific signals are incomplete. The historical [March-labelled archive](code/i6/march_coverage.csv) has at most 78 pre-signal marks per delivery against 273 required. D08’s generic ES series supplies 9 high-RV proxies in 2000–25, with 16 low and one missing state. Use the next US equity session’s close to the last December close. Continuous ATM and exactly 2% wings imply a debit of min(absolute terminal move, 200 bp). The inside-wing frequency is a price diagnostic. A win rate and net return are unobservable. The t-statistic tests mean debit against zero on disjoint windows. The original scan saw the holdout.
 
 | ES high RV | n | Inside wings | Median bp | Mean bp | t |
 |---|---:|---:|---:|---:|---:|
@@ -198,7 +241,7 @@ Both controls require an upward day, the same mixed trend, no round cross and pr
 
 ![Required winged ES credit by event and uncertainty in the entry price](charts/i6.png)
 
-**Clock check.** The [quarter-hour ranges](code/i6/timing.csv) put the holdout mean at 140.2–146.7 bp using a separate continuous ES tape. The 2024 move cleared 2% by as little as 4.7 bp, so actual strike rounding matters. 2008, 2018 and 2024 tie at the daily cap, each contributing 17.4% of total required credit. A unique worst P&L year needs actual premiums.
+**Clock check.** The [quarter-hour ranges](code/i6/timing.csv) put the holdout mean at 140.2–146.7 bp using a separate continuous ES tape. At the 21 Dec close that historical hurdle scales to **104–109 ES points** before costs against an ideal 148.3-point wing. The listed package remains unpriced. The 2024 move cleared 2% by as little as 4.7 bp, so actual strike rounding matters. 2008, 2018 and 2024 tie at the daily cap, each contributing 17.4% of total required credit. A unique worst P&L year needs actual premiums.
 
 | Mean required bp | n | Event | Matched | Shuffled | Matched p | Shuffled p | Selected p |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -209,9 +252,9 @@ Both controls require an upward day, the same mixed trend, no round cross and pr
 | SPX close · 2000–25 | 9 | 126.0 | 133.8 | 125.7 | 0.327 | 0.511 | 0.930 |
 | NDX close · 2000–25 | 10 | 144.6 | 147.8 | 139.6 | 0.416 | 0.579 | 0.966 |
 
-- **Nulls.** Same regime and session count, 8–17 controls per primary event by entry weekday, month and prior 50-day trend. Shuffles preserve event year. Each of 1,000 shuffles reselects the best standardised result from seven original-era variants including cash opens. Four transfers have earlier data. The low-RV comparator drives the apparent seasonal calm. Its 64.8 bp supplies no evidence on the premium collected. SPX’s pre-2000 open equals the prior close in 14/18 cases, so rely on the close-clock transfer.
+- **Nulls.** Same regime and session count, 8–17 controls per primary event by entry weekday, month and prior 50-day trend. Shuffles preserve event year. Each of 1,000 shuffles reselects within era. [BH includes all 18 tests](code/i6/variants.csv) across seven original-era variants including cash opens, seven holdouts and four earlier transfers. The low-RV comparator accounts for much of the apparent seasonal calm. Its 64.8 bp supplies no evidence on the premium collected. SPX’s pre-2000 open equals the prior close in 14/18 cases, so rely on the close-clock transfer.
 - **[Sensitivity](code/i6/robustness.csv).** Mean bp (n) by decade from the 2000s are 197 (2) / 101 (5) / 125 (2). Positive versus non-positive prior week gives 95 (5) / 169 (4). Above versus at or below the 50-day mean gives 96 (5) / 168 (4). The positive week and below-average level give conflicting reads.
 - **Economics.** For strike K and width W the required package credit is min(absolute expiry gap to K, W) plus net costs. Sell the straddle at bids and buy wings at offers. Maximum gain is credit, maximum loss W less credit before fees. Historical spreads, fees, financing and delivery slippage are missing. Monthly option studies support two-sided jump risk but leave the holiday credit unanswered.
-- **Grade change.** Require fresh fixed-delivery observations with firm credits clearing the realised hurdle after costs and passing both nulls and multiplicity.
+- **Grade change.** C is the ceiling without executable premiums. Upgrade only on fresh fixed-delivery trades with positive net results, both nulls and BH surviving.
 
 **Sources wanted.** Historical March settlements, 10:05 firm four-leg books, expiry listings, financing and flattening costs. Yahoo ESH26 returned 404. Dukascopy returned partial 503s. Cboe, Federal Reserve, SSRN and NBER full text requests returned 403. [Receipts](code/i6/sources.csv) · [Event ledger](code/i6/events.csv) · [Methods and exclusions](code/i6/README.md) · [All nulls](code/i6/nulls.csv)

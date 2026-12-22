@@ -8,6 +8,7 @@ from weights import elapsed, matrix_weights, weights
 PRIMARY = 'rank_15'
 EARLY = {'rank_08', 'fixed_08'}
 WIDE = 'wide9_15'
+PRE = 'prior_ex_IDR_15'
 BASE = pd.Timestamp('2005-12-01')
 LAST = pd.Timestamp('2026-11-30')
 DAY = pd.Timedelta(days=1)
@@ -56,22 +57,38 @@ def states(panel, w):
     for val in np.unique(w[np.isfinite(w).all(axis=1)], axis=0):
         use = (w == val).all(axis=1)
         # Row i denotes entry. The most recent value is i-1, the rank date.
-        basket = pd.Series(np.exp(-logs @ val)).shift()
-        ma50, ma200 = (basket.rolling(h).mean() for h in (50, 200))
+        # D08 uses actual common marks for the pre-state. A historical gap
+        # before entry costs a context observation, never a synthetic price.
+        # The post-entry path still requires every planned joint mark.
+        idx = pd.RangeIndex(len(panel))
+        basket = pd.Series(np.exp(-logs @ val)).dropna()
+        ma50, ma200 = (basket.rolling(h).mean().reindex(idx).shift() for h in (50, 200))
+        change = 100*(basket/basket.shift(5)-1)
+        basket = basket.reindex(idx).shift()
         high, low = basket > ma50, basket > ma200
         labels = np.select([high & low, ~high & ~low], ['above', 'below'], default='mixed')
         t[use] = labels[use]
-        weekly[use] = 100*(basket/basket.shift(5)-1).to_numpy()[use]
+        weekly[use] = change.reindex(idx).shift().to_numpy()[use]
         t[ma200.isna().to_numpy() & use] = ''
     return t, weekly
 
 
 class Study:
-    def __init__(self, flags, prices, policy, fixed, wide=False):
+    def __init__(self, flags, prices, policy, fixed, wide=False, pre=False):
         self.cols = CORE + EXTRA if wide else CORE
         self.keys = [WIDE] if wide else [k for k in LABEL if k != WIDE]
         ix = joint(flags, self.cols)
-        self.ix = ix = ix[ix <= prices.index[-1]]
+        first, last, months, cutoff = BASE, LAST, MONTHS, prices.index[-1]
+        if pre:
+            # Keep all seven banking calendars despite the absent Indonesian rate.
+            # This only extends the already defined ex-IDR diagnostic backwards.
+            assert not wide
+            self.cols = [c for c in CORE if c != 'ID']
+            self.keys = [PRE]
+            cutoff = pd.Timestamp('2005-06-30')
+            first, last = pd.Timestamp('1998-12-01'), pd.Timestamp('2005-05-31')
+            months = pd.date_range(first, last, freq='MS')
+        self.ix = ix = ix[ix <= cutoff]
         self.dates = ix.to_numpy(dtype='datetime64[D]').astype('int64')
         px = prices[self.cols].reindex(ix)
         self.p = px.to_numpy()
@@ -101,13 +118,13 @@ class Study:
             self.weights[base] = w
             self.ok[base] = (w == alt).all(axis=1) & current.notna().all(axis=1).to_numpy()
             self.trend[base], self.week[base] = states(px, w)
-        self.events = pd.DataFrame([timing(ix, m) for m in MONTHS])
+        self.events = pd.DataFrame([timing(ix, m) for m in months])
         assert self.events.exit.max() <= px.index[-1]
         self.events['turn'] = self.events.entry.dt.month == 12
         self.start = ix.get_indexer(self.events.entry)
         self.h8 = ix.get_indexer(self.events.mark8) - self.start
         self.h15 = ix.get_indexer(self.events.exit) - self.start
-        self.valid = ((ix >= BASE) & (ix <= LAST) &
+        self.valid = ((ix >= first) & (ix <= last) &
                       ~ix.isin(self.events.loc[self.events.turn, 'entry']))
         self.full = self.evaluate()
 
@@ -155,9 +172,13 @@ class Study:
             val = self.payoff(key, s, self.h8 if key in EARLY else h)
             x[key] = np.where(ok_path & self.ok[self.base(key)][s], val, np.nan)
         w = self.weights[base][s]
-        x['gross_USD'] = 100 * np.abs(w).sum(axis=1)
+        x['gross_USD'] = np.where(x[base].notna(), 100 * np.abs(w).sum(axis=1), np.nan)
+        contributions = 100 * w * (self.p[s]/self.p[s+h]-1)
         for j, c in enumerate(self.cols):
             x['w_' + CCY[c]] = np.where(x[base].notna(), w[:, j], np.nan)
+            x['contrib_' + CCY[c]] = np.where(x[base].notna(), contributions[:,j], np.nan)
+        assert np.allclose(x[base], x.filter(regex='^contrib_').sum(axis=1, min_count=1),
+                           equal_nan=True)
         x['flat_policy'] = np.sum(w*elapsed(self.rates[s], self.us[s, None],
                                              x.days.to_numpy()[:, None]), axis=1)
         x.loc[x[base].isna(), 'flat_policy'] = np.nan
@@ -178,6 +199,8 @@ class Study:
         cut = 7*len(turns)//10
         x.loc[turns[:cut], 'set'] = 'fit'
         x.loc[turns[cut:], 'set'] = 'holdout'
+        if base == PRE:
+            x.loc[turns, 'set'] = 'pre-sample transfer'
         x.loc[x[base].isna(), 'set'] = 'skip'
         return x
 
@@ -204,8 +227,9 @@ def cuts(studies):
             def add(label, data):
                 rows.append(dict(variant=k, group=label, **moments(data[k])))
             add('full', x)
-            add('fit', x.iloc[:cut])
-            add('holdout', x.iloc[cut:])
+            if k != PRE:
+                add('fit', x.iloc[:cut])
+                add('holdout', x.iloc[cut:])
             add('drop best', x.drop(x[k].idxmax()))
             add('other months', f[~f.turn])
             for decade, z in x.groupby(x.entry.dt.year//10*10):

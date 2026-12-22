@@ -86,17 +86,20 @@ class Evidence(unittest.TestCase):
         self.assertNotEqual(current.at['ESH27', 'rv20'], current.at['ES', 'rv20'])
         scale = current.at['ESH27', 'close'] / 10000
         low, high = held.bar_min_bp.mean() * scale, held.bar_max_bp.mean() * scale
-        self.assertIn(f'{low:.0f}–{high:.0f} ES points', (HERE / 'section.md').read_text())
+        self.assertEqual((round(low), round(high)), (104, 109))
         self.assertLess(high, scale * 200)
 
     def test_registered_family(self):
         reg = pd.read_csv(HERE / 'variants.csv')
         tests = reg[reg.role.isin(['primary', 'test'])]
-        self.assertEqual(set(tests.variant), set(CASES))
+        self.assertEqual(set(tests[tests.era.eq('full')].variant), set(CASES))
+        self.assertEqual(tests.groupby('era').size().to_dict(), {'full': 7, 'holdout': 7, 'pre': 4})
+        self.assertTrue(tests.variant.is_unique)
         self.assertEqual(reg[reg.role.eq('primary')].variant.to_list(), ['ES high'])
         self.assertTrue(reg[reg.role.eq('unavailable')].n.eq(0).all())
         actual = pd.read_csv(HERE / 'nulls.csv')
         for name in ['p_shuffled', 'p_matched', 'p_selected']:
+            np.testing.assert_allclose(actual[name], tests[name], atol=1e-9)
             self.assertTrue(actual[name].between(1 / (DRAWS + 1), 1).all())
             counts = actual[name] * (DRAWS + 1)
             np.testing.assert_allclose(counts, counts.round(), atol=1e-6)

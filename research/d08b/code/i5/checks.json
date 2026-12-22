@@ -1,0 +1,20 @@
+{
+  "hold_shuffled": 0.01898101898101898,
+  "hold_matched": 0.000999000999000999,
+  "hold_mode": "disjoint",
+  "pre_mode": "disjoint",
+  "pre_mean": 2.6204003333333334,
+  "pre_rank": 93.5,
+  "selected_winner": "annual",
+  "selected_best_p": 0.04395604395604396,
+  "seed": 2026122205,
+  "draws": 1000,
+  "rule_commit": "7ee3a1668e652eeac7ec3bcd4e01f65bdaf26834",
+  "strict_packages": 0,
+  "projected_2_5_20": [
+    "2026-12-21",
+    "2026-12-28",
+    "2027-01-20"
+  ],
+  "weights": "Unit entry DV01, gross spread changes"
+}

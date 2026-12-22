@@ -82,7 +82,7 @@ def calendars():
                   HU=ql.Hungary(), KR=ql.SouthKorea(ql.SouthKorea.Settlement),
                   GB=ql.UnitedKingdom(ql.UnitedKingdom.Settlement),
                   US=ql.UnitedStates(ql.UnitedStates.FederalReserve))
-    dates = pd.bdate_range('2001-01-01', '2027-01-31')
+    dates = pd.bdate_range('1997-01-01', '2027-01-31')
     ix = [ql.Date(d.day, d.month, d.year) for d in dates]
     flags = pd.DataFrame(index=dates)
     for c, venue in venues.items():
@@ -90,7 +90,7 @@ def calendars():
             off = set()
         else:
             cat = ('public', 'government') if c == 'ID' else ('public',)
-            off = set(holidays.country_holidays(c, years=range(2001, 2028), categories=cat))
+            off = set(holidays.country_holidays(c, years=range(2001 if c == 'IN' else 1997, 2028), categories=cat))
         flags[c] = [venue.isBusinessDay(q) and d.date() not in off for d,q in zip(dates, ix)]
     # Independent checks on the current holidays. Neither source proves FX trading hours.
     assert not venues['ID'].isBusinessDay(ql.Date(24, 12, 2026))
