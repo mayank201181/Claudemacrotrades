@@ -107,27 +107,43 @@ def test_build_ranks_current_and_lists_late():
         walk = 100 + np.random.default_rng(len(rows)).normal(size=120).cumsum()
         s = series(walk, end="2026-11-30" if k == "USDIDR" else "2026-12-21")
         rows.append((dict(id=k, unit="price", asset_class="FX", calendar="", status="ok"), [str(x) for x in s.d], list(s.c)))
-    doc, kept = moves.build(dict(asof="2026-12-21"), rows, lambda asof: ([], ["WTI crude", "S&P 500"], dict(front={})))
+    more = [], ["WTI crude", "S&P 500"], dict(front={})
+    doc, kept = moves.build(dict(asof="2026-12-21"), rows, lambda asof: more, no_new_swaps)
     assert doc["count"] == len(rows) == len(doc["rows"])    # one pair is late, the dollar index is built from six
     assert [x["name"] for x in doc["late"]] == ["USD/IDR"] and doc["missing"] == ["WTI crude"] and kept == dict(front={})
     assert doc["horizons"] == [1, 2, 5, 10, 20] and "c" not in doc["rows"][0]
 
 
-def test_a_row_that_can_be_ranked_beats_a_newer_one_that_cannot():
-    rows = [(dict(id=k, unit="price", asset_class="FX", calendar="", status="ok"), [str(x) for x in s.d], list(s.c))
+def enough_rows():
+    return [(dict(id=k, unit="price", asset_class="FX", calendar="", status="ok"), [str(x) for x in s.d], list(s.c))
             for i, k in enumerate(moves.USD_PAIRS + moves.CROSSES + list(moves.INDICES))
             for s in [series(100 + np.random.default_rng(i).normal(size=120).cumsum())]]
+
+
+def no_new_swaps(history):
+    pass
+
+
+def test_the_table_is_built_without_the_days_swap_trades_when_they_do_not_load(capsys):
+    def down(history):
+        raise OSError
+
+    rows = enough_rows()
+    doc, _ = moves.build(dict(asof="2026-12-21"), rows, lambda asof: ([], [], {}), down)
+    assert doc["count"] == len(rows) + 1 and "swap trades did not load (OSError)" in capsys.readouterr().out
+
+
+def test_a_row_that_can_be_ranked_beats_a_newer_one_that_cannot():
+    rows = enough_rows()
     young = series([3.6, 3.7], end="2026-12-22", unit="%", asset_class="Rates")
     rows.append((dict(id="CRV_KR_GOV_10Y", unit="%", asset_class="Rates", calendar=""), [str(x) for x in young.d], [3.6, 3.7]))
     more = [moves.row("KTB10Y", "Bonds", "Korea 10Y yield", series(zigzag(100, 1.0)), "", date(2026, 12, 21))]
-    doc, _ = moves.build(dict(asof="2026-12-21"), rows, lambda asof: (more, [], {}))
+    doc, _ = moves.build(dict(asof="2026-12-21"), rows, lambda asof: (more, [], {}), no_new_swaps)
     assert [x["id"] for x in doc["rows"] if x["name"] == "Korea 10Y yield"] == ["KTB10Y"] and not doc["short"]
 
 
 def test_the_midday_fixing_stands_in_only_until_the_settlement_is_out():
-    rows = [(dict(id=k, unit="price", asset_class="FX", calendar="", status="ok"), [str(x) for x in s.d], list(s.c))
-            for i, k in enumerate(moves.USD_PAIRS + moves.CROSSES + list(moves.INDICES))
-            for s in [series(100 + np.random.default_rng(i).normal(size=120).cumsum())]]
+    rows = enough_rows()
     for tenor, end in (("10Y", "2026-12-21"), ("30Y", "2026-12-22")):
         fixing = series(zigzag(100, .02, 3.0), end=end)
         rows.append((dict(id=f"CRV_DE_GOV_{tenor}", unit="%", asset_class="Rates", calendar=""), [str(x) for x in fixing.d],
@@ -136,7 +152,7 @@ def test_the_midday_fixing_stands_in_only_until_the_settlement_is_out():
     def german(asof):
         more = [moves.row(k, "Bonds", name, series(zigzag(100, 1.0)), "", date.fromisoformat(asof), contract=k + "H27")
                 for k, name in (("FGBL", "Germany 10Y yield"), ("FGBX", "Germany 30Y yield"))]
-        doc, _ = moves.build(dict(asof=asof), rows, lambda _: (more, [], {}))
+        doc, _ = moves.build(dict(asof=asof), rows, lambda _: (more, [], {}), no_new_swaps)
         return {x["name"][8:]: (x["last"], x["contract"]) for x in doc["rows"] if x["name"].startswith("Germany")}
 
     curve = {"10s30s curve": ("2026-12-21", "midday fixing")}
@@ -145,7 +161,8 @@ def test_the_midday_fixing_stands_in_only_until_the_settlement_is_out():
     assert german("2026-12-22") == curve | settled | {"30Y yield": ("2026-12-22", "midday fixing")}
     assert {n: moves.struck(n) for _, n in moves.universe().values() if moves.struck(n) and "Germany" not in n} == {
         n: "11:00 fixing" if n.startswith("Hungary") else "median trade" for n in
-        [*moves.SWAP5.values(), "US 5Y swap spread", *(f"{moves.SWAP_NAME[c]} {t}Y swap" for c, ts in moves.SWAP_CURVE.items() for t in ts)]}
+        [*moves.SWAP5.values(), "US 5Y swap spread", "Euro 10Y Euribor swap", "Euro 30Y Euribor swap",
+         *(f"{moves.SWAP_NAME[c]} {t}Y swap" for c, ts in moves.SWAP_CURVE.items() for t in ts)]}
 
 
 def test_forming_session_is_dropped_and_dividends_are_not_moves():
