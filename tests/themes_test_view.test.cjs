@@ -24,6 +24,14 @@ const DAY = {
     { id: 'empty', label: 'Nothing here', items: [] }],
   key: 'Key line',
 };
+// The same day on two models, and the list of what each version had (migration 054).
+const page = (model, more) => ({ ...DAY, model, title: `Page of ${model}`, ...more });
+const COV = [{ s: 'Podcasts', given: 1200, full: 1100, skim: 100, finds: 40, items: 9, note: 'Not read: <b>one</b>' }, { s: 'Papers', given: 5, full: 5, skim: 0, finds: 2, items: 1 }];
+const LEFT = [{ t: 'A small <i>thing</i>', who: 'Wire', why: 'Known since Friday', topic: 'Japan', u: 'https://l.test/1' }, { t: 'Another', who: 'Blog', why: 'No source', topic: 'Japan', u: 'javascript:alert(1)' }, { t: 'Third', who: 'X', why: 'Echo' }];
+const CMP = { d: DAY.d, model: 'compare', title: 'What each version had', basis: 'Made-up list.',
+  versions: [{ id: 'fo', name: 'Fable old', note: 'as emailed' }, { id: 'fn', name: 'Fable new', page: 'fable' }, { id: 'oo', name: 'Opus old' }, { id: 'on', name: 'Opus new', page: 'opus' }],
+  groups: [{ h: 'Missing somewhere', rows: [{ s: 'Story <b>one</b>', big: true, have: { fo: '', fn: '3', oo: 'theme 2', on: 'later' }, note: 'A note' }, { s: 'Story two', have: { fo: '1', oo: '1', on: '2' } }] },
+    { h: 'In all four', rows: [{ s: 'Story three', big: true, have: { fo: '2', fn: '1', oo: '4', on: '1' } }] }] };
 async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 5)); } throw new Error('timed out: ' + label); }
 function load(url, storage = {}, days = [DAY]) {
   const dom = new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
@@ -93,6 +101,47 @@ function load(url, storage = {}, days = [DAY]) {
   await until(() => /No test page yet/.test(e.d.querySelector('#scoresBody').textContent), 'empty state');
   e.fail = true; e.d.querySelector('[data-tab="themestest"]').click();
   await until(() => /Could not load the test page/.test(e.d.querySelector('#scoresBody').textContent), 'failed read');
+
+  // Two models and the comparison: buttons switch between them without a new read, and the day list still works.
+  const older = { ...DAY, d: '2026-12-21', model: 'opus', title: 'Older day' };
+  const m = load('https://desk.test/?view=themestest', {}, [CMP, page('fable', { cov: COV, left: LEFT }), page('opus'), older]), mb = () => m.d.querySelector('#scoresBody');
+  await until(() => m.d.querySelector('[data-tt-model]'), 'model buttons');
+  assert.deepEqual([...mb().querySelectorAll('[data-tt-model]')].map((x) => x.textContent), ['Fable 5.2', 'Opus 5.6', 'What each version had']);
+  assert.match(mb().querySelector('.tt-head h2').textContent, /Page of fable/);
+  assert.equal(mb().querySelector('[data-tt-model="fable"]').getAttribute('aria-pressed'), 'true');
+  // What was read, with totals; what was left out, by topic, escaped, web links only.
+  assert.match(mb().querySelector('#tt-cov summary').textContent, /1,205 sources, 1,105 read to the end, 42 finds/);
+  assert.equal(mb().querySelectorAll('#tt-cov tbody tr').length, 2);
+  assert.match(mb().querySelector('#tt-cov tbody tr').textContent, /Not read: <b>one<\/b>/);
+  assert.match(mb().querySelector('#tt-left summary').textContent, /Seen but left out 3, each with the reason/);
+  assert.deepEqual([...mb().querySelectorAll('#tt-left h4')].map((x) => x.textContent), ['Japan', 'Other']);
+  assert.match(mb().querySelector('#tt-left li').textContent, /A small <i>thing<\/i> Wire\. Left out: Known since Friday/);
+  assert.equal(mb().querySelectorAll('#tt-left a').length, 1);
+  const reads = m.calls.filter((x) => x === 'dash_themes_test').length;
+  mb().querySelector('[data-tt-model="opus"]').click();
+  await until(() => /Page of opus/.test(mb().textContent), 'Opus page');
+  assert.equal(mb().querySelector('#tt-cov'), null, 'no empty coverage table');
+  mb().querySelector('[data-tt-model="compare"]').click();
+  await until(() => m.d.querySelector('.tt-cmp'), 'comparison');
+  // A story that was not out yet when a version was made is not counted against it.
+  assert.deepEqual([...mb().querySelectorAll('.tt-sum tbody tr')].map((r) => [...r.querySelectorAll('.num')].map((x) => x.textContent)), [['2 of 3', '1 of 2'], ['2 of 3', '2 of 2'], ['3 of 3', '2 of 2'], ['2 of 2', '1 of 1']]);
+  assert.deepEqual([...mb().querySelector('.tt-cmp tbody tr').querySelectorAll('.tt-had')].map((x) => x.textContent), ['missed', '3', 'theme 2', 'later']);
+  assert.ok(mb().textContent.includes('Story <b>one</b>') && !mb().querySelector('.tt-cmp b b'));
+  mb().querySelector('#ttOnly').click();
+  await until(() => /Show every story/.test(mb().textContent), 'only missed');
+  assert.deepEqual([...mb().querySelectorAll('.tt-group h3')].map((x) => x.textContent), ['Missing somewhere 2']);
+  mb().querySelector('#ttOnly').click();
+  await until(() => /In all four/.test(mb().textContent), 'every story again');
+  // A place in a new-format page opens that item there.
+  const seen = []; m.w.Element.prototype.scrollIntoView = function () { seen.push(this.id); };
+  mb().querySelector('[data-tt-item="fable:3"]').click();
+  await until(() => /Page of fable/.test(mb().textContent), 'jumped to the item');
+  assert.deepEqual(seen, ['tt-3']);
+  assert.equal(m.calls.filter((x) => x === 'dash_themes_test').length, reads, 'switching does not read again');
+  m.d.querySelector('#ttDay').value = '2026-12-21'; m.d.querySelector('#ttDay').onchange();
+  await until(() => /Older day/.test(mb().textContent), 'a day with one model shows it');
+  assert.equal(mb().querySelector('[data-tt-model]'), null);
+  assert.equal(m.d.querySelectorAll('#ttDay option').length, 2, 'one entry a day');
 
   // Share links never show it, never ask for it and never restore it, whatever the address or the last tab says.
   for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=all&k=abc', 'https://desk.test/?view=grok&k=abc', 'https://desk.test/?view=vol']) {
