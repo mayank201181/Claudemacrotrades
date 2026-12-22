@@ -30,7 +30,9 @@ async function refresh() {
     now = cutoff;
     if (trigger === 'timer') timer.fn();
     else (trigger === 'pageshow' ? w : w.document).dispatchEvent(new w.Event(trigger));
-    assert.ok(root.textContent.includes('STALE') && !root.textContent.includes('-1.500%'));
+    // The dated ratio stays, marked as waiting for the newer print (owner, 22 Dec 2026: it had read "unavailable").
+    assert.ok(root.textContent.includes(asof+' (new print due)') && root.textContent.includes('-1.500%'));
+    assert.ok(!root.textContent.includes('unavailable ·'));
   }
   console.log('Asia cash expiry and tab resume PASS');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>w.close());

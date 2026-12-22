@@ -3,6 +3,8 @@ publishers' own layouts as read on 16 Dec 2026."""
 import datetime as dt
 import io
 import json
+import pathlib
+import re
 import sys
 
 import pytest
@@ -361,3 +363,23 @@ def test_naver_reported_zero_survives_null_and_missing_buckets():
     assert parse(legs[1:]) == {"foreign": None, "personal": 0.0, "institutional": 0.0}
     assert parse([dict(legs[0], diffValue=None), *legs[1:]]) == parse(legs[1:])
     assert parse([]) == {"foreign": None, "personal": None, "institutional": None}
+
+
+@pytest.mark.parametrize("src, now, due", [
+    ("kospi", "2026-12-22T19:29", "2026-12-22T19:30"),   # today's print still to come
+    ("kospi", "2026-12-22T19:30", "2026-12-23T19:30"),
+    ("kospi", "2026-12-24T20:00", "2026-12-28T19:30"),   # Christmas, then the weekend
+    ("twse", "2026-12-22T15:59", "2026-12-22T16:30"),
+    ("ph", "2026-12-22T15:59", "2026-12-25T19:00"),      # weekly, Friday evening
+    ("mof", "2026-12-24T08:59", "2026-12-24T09:00"),
+    ("mof", "2026-12-24T09:00", "2026-12-31T09:00"),
+])
+def test_next_print_is_always_ahead_of_the_build(src, now, due):
+    stamp = lambda x: dt.datetime.fromisoformat(x).replace(tzinfo=B.SGT)  # noqa: E731
+    assert B.next_print(src, stamp(now), set()) == stamp(due).isoformat()
+
+
+def test_flow_tables_do_not_share_the_attention_grid_class():
+    # .af-grid in style.css is the Attention outcome grid (43rem, right-aligned): sharing it hid half this tab.
+    page = (pathlib.Path(__file__).resolve().parents[1] / "site" / "asiaflows.js").read_text()
+    assert not re.search(r"""["' ]af-(grid|toolbar|context|notice)""", page)

@@ -184,6 +184,17 @@ def next_cash_print(src, expected, closed):
     return dt.datetime.combine(d, dt.time(*VENUE[src][1]), SGT).isoformat()
 
 
+def next_print(src, now, closed):
+    """When this publisher's next print is due (SGT). The watchdog re-runs the job once it passes: GitHub starts the
+    four scheduled runs hours late or not at all."""
+    if src != "mof":
+        return next_cash_print(src, expected_asof(src, now, closed), closed)
+    d = now.date()
+    while d.weekday() != MOF_READY[0] or (d == now.date() and (now.hour, now.minute) >= MOF_READY[1]):
+        d += dt.timedelta(days=1)
+    return dt.datetime.combine(d, dt.time(*MOF_READY[1]), SGT).isoformat()
+
+
 def overdue(src, as_of, expected, closed):
     """Sessions (weeks for MOF) the publisher should have printed after as_of, up to expected."""
     a = dt.date.fromisoformat(as_of)
@@ -738,6 +749,7 @@ def build(prev, today=None, *, load_context=None):
     panels, derived = [], {}
     for spec in SERIES:
         meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "source", "url", "why")}
+        meta["next_print_at"] = next_print(spec["src"], now.astimezone(SGT), set(closed.get(spec["src"], [])))
         if spec["id"] in context:
             meta["context"] = context[spec["id"]]
         failed_fx = errors.get(f"fx_{spec['ccy']}")

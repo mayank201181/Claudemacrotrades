@@ -57,6 +57,12 @@ source shows closed); today's row is never taken before that time. NSDL after
 21:00 SGT on an XNSE session, MOF on Thursday 09:00 SGT for the week ending the Saturday before. A series behind that
 shows "BEHIND by n sessions" (no grace period); the file is stale when the job has not run for 12 hours.
 
+**Refresh:** every panel carries `next_print_at`, its publisher's next cutoff. Desk health (every 30 minutes) re-runs the
+job once one has passed since the last build, and every two hours while a source is late, at most 10 runs a Singapore
+day. The four schedules in `asiaflows.yml` are the back-up: GitHub starts them hours late or skips them. Until the new
+run lands, the tab keeps the last dated numbers (turnover ratios and dated comparisons included) and marks them "new
+print due"; before 22 Dec 2026 it replaced them with "unavailable".
+
 **Reading** Positive means net buying. A positive foreign purchase is an inflow and a positive Japanese resident
 purchase abroad is an outflow. Korean domestic flows have no FX comparison. USD/local FX changes use the last
 completed NY observation at or before each endpoint of the middle flow window, up to five calendar days earlier.
@@ -92,8 +98,8 @@ verification markers persist between runs.
 Each context entry has `expected`, `compared_to`, `available_at` and `expires_at` from its own publication
 calendar. The timestamps are cutoff estimates in SGT with UTC offset. Only `current` entries carry
 `metrics` with `value` and `change`. Other statuses are `behind`, `comparison_unavailable`, `blocked`
-and `unavailable`. The tab and pack withhold numbers once the next release is due or the file is 12 hours
-old. A failed international source leaves the other publishers and cash calculations independent.
+and `unavailable`. The pack withholds numbers once the next release is due or the file is 12 hours
+old; the tab keeps them under a STALE line with their date. A failed international source leaves the other publishers and cash calculations independent.
 The carry excludes individual NSDL legs, futures history and benchmark fixings.
 
 **UNFINISHED — Korea.** [KRX market statistics](https://data.krx.co.kr/contents/MDC/EASY/main/MDCEASY012.jsp)
