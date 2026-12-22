@@ -261,9 +261,13 @@ def main():
         try:
             doc = moves.write(index, rows, Path(a.out))
             print(f"moves: {doc['count']} ranked, {len(doc['late'])} late, {len(doc['short'])} short, "
-                  f"{len(doc['missing'])} missing")
-        except Exception as exc:  # noqa: BLE001 - counts and class names only, this log is public
+                  f"{sum('disputed' in r for r in doc['rows'])} disputed, missing: {'; '.join(doc['missing']) or 'none'}")
+        except Exception as exc:  # noqa: BLE001 - counts, names and class names only, this log is public
             print(f"moves failed: {type(exc).__name__}")
+            try:
+                moves.keep_last(Path(a.out))
+            except Exception as gone:  # noqa: BLE001
+                print(f"no earlier moves to keep: {type(gone).__name__}")
     meta = build(index, rows, Path(a.out))
     print(json.dumps(dict(asof=meta["asof"], **meta["coverage"], seconds=meta["seconds"])))
 

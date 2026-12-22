@@ -111,7 +111,7 @@
       if (r.last < d.asof) name.append(node('small', 'warn', `${day(r.last)} close` +
         (r.behind ? `, stale by ${r.behind} session${r.behind === 1 ? '' : 's'}` : ' (market closed since)')));
       if (r.last > d.asof) name.append(node('small', 'muted', `${day(r.last)} close`)); // an Asian close, on a daytime rebuild
-      if (r.note) name.append(node('small', 'warn', r.note));
+      if (r.disputed?.length) name.append(node('small', 'warn', `second source differs on ${r.disputed.map(day).join(', ')}`));
       tr.append(name);
       HORIZONS.forEach((n, i) => {
         const s = r.sigma[i], td = node('td', 'num' + (i === ui.h ? ' mv-on' : ''));
@@ -144,10 +144,16 @@
         'five columns compare. The usual day is the average daily move over the month (1, 2, 5 days) or three months (10, ' +
         '20 days) before the move began, times 1.25 to turn an average move into a standard deviation.'),
       node('p', '', 'Yields, swaps, curves and spreads are in basis points: up means a higher yield or a wider spread. Volatility ' +
-        'indices are in points. FX is the 17:00 New York close. Each commodity stays on one futures contract throughout. Bond ' +
-        'and equity funds are adjusted for dividends. A dash means a session is missing or there is too little ' +
-        'history. The 1 and 2 day columns allow no gap. The longer ones allow one missing close, and swaps two, because they ' +
-        'print only when they trade.'));
+        'indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses are built from the dollar ' +
+        'pairs at that close. Each commodity stays on one futures contract throughout. Bond and equity funds are adjusted for ' +
+        'dividends.'),
+      node('p', '', 'Italy and Switzerland are read from Eurex bond futures, because their central banks release daily yields ' +
+        'only once a month: the settlement price is turned into the yield of the contract’s own notional bond. No free daily ' +
+        'source was found for New Zealand yields or the MOVE index.'),
+      node('p', '', 'A dash means a session is missing or there is too little history. The 1 and 2 day columns allow no gap. The ' +
+        'longer ones allow one missing close, and swaps two, because they print only when they trade. “Second source ' +
+        'differs” names a close used here that is more than 2bp (yields), 0.25% (prices) or 0.1% (FX) away from another ' +
+        'source, with nothing yet to say which is right.'));
     const list = (title, items) => {
       if (items?.length) notes.append(node('p', '', title + ' ' + items.map(x => typeof x === 'string' ? x :
         `${x.name} (${day(x.last)})`).join(', ') + '.'));

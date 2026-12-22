@@ -13,6 +13,9 @@ horizon. Yields, swaps and spreads move in bp, volatility indices in points, eve
 Futures are never read from a front-month series: a move across two delivery months is not a market move (audit of
 22 Dec 2026). Each future uses the one contract with the most volume over the last five sessions, for every horizon
 and for its usual day. No usable contract means no row, never a fallback.
+
+The dollar index and the crosses are products of the dollar pairs at one 17:00 New York close. Yahoo's own index close
+can be struck hours early (18 Dec 2026: 14bp from where the index stood at 17:00).
 """
 from __future__ import annotations
 
@@ -26,7 +29,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote
 
 from scripts.freshness import is_session
-from . import core
+from . import core, moves_feeds as feeds
 
 HORIZONS = (1, 2, 5, 10, 20)
 BASE = {1: 21, 2: 21, 5: 21, 10: 63, 20: 63}
@@ -43,6 +46,7 @@ CROSSES = ("EURGBP EURJPY EURCHF EURSEK EURNOK EURAUD EURNZD EURCAD GBPJPY GBPCH
            "AUDJPY AUDNZD AUDCAD AUDCHF NZDJPY NZDCAD NZDCHF CADJPY CADCHF CHFJPY NOKSEK NOKJPY SEKJPY AUDNOK AUDSEK "
            "CADNOK EURPLN EURHUF EURCNH EURSGD EURKRW EURINR EURMXN EURBRL EURZAR AUDCNH AUDSGD AUDKRW AUDINR GBPSGD "
            "GBPINR GBPZAR CNHJPY SGDJPY KRWJPY TWDJPY INRJPY THBJPY SGDCNH SGDKRW SGDTWD SGDINR SGDTHB").split()
+DXY = dict(EURUSD=-.576, USDJPY=.136, GBPUSD=-.119, USDCAD=.091, USDSEK=.042, USDCHF=.036)  # ICE's weights
 INDICES = {
     "SPX": "S&P 500", "NDX": "Nasdaq 100", "DJI": "Dow Jones", "RTY": "Russell 2000", "SOX": "US semiconductors (SOX)",
     "TSX": "Canada TSX", "MEXBOL": "Mexico IPC", "BOVESPA": "Brazil Bovespa", "SX5E": "Euro Stoxx 50", "DAX": "DAX",
@@ -66,14 +70,20 @@ SWAP5 = dict(USD5YSOFR="US 5Y SOFR swap", CAD5YCORRA="Canada 5Y CORRA swap", EUR
 SWAP_CURVE = {"US": (2, 10), "EU": (2,), "JP": (2, 10, 30), "KR": (2, 10), "IN": (2,), "AU": (10,), "MX": (2, 10),
               "PL": (2,), "CL": (2, 10), "CO": (2, 10)}
 SWAP_NAME = dict(COUNTRY, EU="Euro", MX="Mexico", PL="Poland", CL="Chile", CO="Colombia")
-SLOPES = {c: ((2, 10), (10, 30)) for c in ("US", "DE", "UK", "JP", "CN")} | {"AU": ((2, 10),), "CA": ((2, 10),)}
+SLOPES = {c: ((2, 10), (5, 30), (10, 30)) for c in ("US", "DE", "UK", "JP", "CN")} | {"AU": ((2, 10),), "CA": ((2, 10),)}
 OAS = dict(BAMLC0A0CM="US investment grade spread", BAMLH0A0HYM2="US high yield spread",
            BAMLEMCBPIOAS="EM corporate spread")
-# FRED series History does not carry (percent, one day behind like the three above).
-MORE_OAS = dict(BAMLC0A4CBBB="US BBB spread", BAMLH0A1HYBB="US BB spread", BAMLH0A3HYC="US CCC spread",
+# FRED, percent. The three above are read again here: History's copy can be a session older.
+MORE_OAS = dict(OAS, BAMLC0A4CBBB="US BBB spread", BAMLH0A1HYBB="US BB spread", BAMLH0A3HYC="US CCC spread",
                 BAMLHE00EHYIOAS="Euro high yield spread", BAMLEMRACRPIASIAOAS="Asia corporate dollar spread")
 VOLS = dict(VIX="VIX", VIX9D="VIX 9-day", VIX3M="VIX 3-month", VXN="Nasdaq VXN", RVX="Russell 2000 RVX",
             VXEEM="EM equity VXEEM", OVX="Oil OVX", GVZ="Gold GVZ", INDIAVIX="India VIX")
+MORE_VOLS = dict(VXTLT="US Treasury bond VXTLT", VVIX="Vol of vol VVIX", VXHYG="US high yield VXHYG",
+                 VXFXI="China equity VXFXI", VXSLV="Silver VXSLV")  # Cboe indices History does not carry
+# History's own dated checks. Only an open finding against the close itself matters here.
+CLOSE_CHECKS = {"secondary", "publisher_sample", "fx_triangle_close", "fx_computed", "duplicate", "jumps"}
+# Findings that blame the other source, or that only say there is none.
+CLEARED = {"alternate_outlier", "fx_secondary", "fx_stale_secondary", "unconfirmed_move"}
 # Funds use closes adjusted for distributions: an ex-dividend day is not a price move.
 FUNDS = {
     "HYG": ("Credit", "US high yield bonds (HYG)"), "LQD": ("Credit", "US investment grade bonds (LQD)"),
@@ -163,7 +173,8 @@ def measure(series: core.Series, calendar="", loose=False):
     return out
 
 
-def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, note=""):
+def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, doubt=()):
+    """One table row. doubt holds the dates on which another source disputes this market's close."""
     got = measure(series, calendar, loose)
     last = series.d[-1].astype(object)
     item = dict(id=sid, name=name, group=group, unit=series.label, last=str(last),
@@ -172,9 +183,35 @@ def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, n
                 sigma=[None if got.get(h) is None or got[h][1] is None else round(got[h][1], 2) for h in HORIZONS])
     if contract:
         item["contract"] = contract
-    if note:
-        item["note"] = note
+    used = {str(series.d[series.n - 1 - h]) for h in (0, *HORIZONS) if not h or got.get(h)}
+    if used & set(doubt):
+        item["disputed"] = sorted(used & set(doubt))
     return item
+
+
+def doubts(meta):
+    """Dates on which History's second source disagrees with this close and nothing has settled which is right."""
+    groups = ((meta.get("accuracy") or {}).get("verdicts") or {}).get("groups") or ()
+    return {day for g in groups if g.get("verdict") == "UNRESOLVED" and g.get("check") in CLOSE_CHECKS
+            and g.get("reason") not in CLEARED for day in g.get("dates") or ()}
+
+
+def dollar_legs(pair):
+    """{dollar pair: power} whose product is the cross."""
+    def leg(currency, sign):
+        return (currency + "USD", sign) if currency + "USD" in USD_PAIRS else ("USD" + currency, -sign)
+    return dict((leg(pair[:3], 1), leg(pair[3:], -1)))
+
+
+def basket(history, powers):
+    """(meta, dates, closes, doubt) of a product of dollar pairs on the days all of them closed; None without them all."""
+    if any(k not in history for k in powers):
+        return None
+    legs = [(dict(zip(history[k][1], history[k][2])), p) for k, p in powers.items()]
+    days = sorted(set.intersection(*(set(x) for x, _ in legs)))[-400:]
+    calendar = "+".join(sorted({c for k in powers for c in (history[k][0].get("calendar") or "FX").split("+")}))
+    return (dict(asset_class="FX", unit="price", calendar=calendar), days,
+            [math.prod(x[d] ** p for x, p in legs) for d in days], set().union(*(doubts(history[k][0]) for k in powers)))
 
 
 def slopes(history):
@@ -190,10 +227,10 @@ def slopes(history):
             y = dict(zip(long[1], long[2]))
             closes = [y[d] * factor[1] - x[d] * factor[0] for d in days]
             meta = dict(id=f"{c}{a}s{b}s", asset_class="Rates", unit="bp", calendar=long[0].get("calendar", ""))
-            yield meta, f"{COUNTRY[c]} {a}s{b}s curve", days, closes
+            yield meta, f"{COUNTRY[c]} {a}s{b}s curve", days, closes, doubts(short[0]) | doubts(long[0])
 
 
-# ---- outside History: dated futures contracts, adjusted funds, more credit spreads -------------------------------
+# ---- outside History: dated futures contracts, adjusted funds, more credit spreads and volatility indices --------
 def listed(root, today, count=6):
     venue, months, _ = FUTURES[root]
     out = []
@@ -231,12 +268,14 @@ def pick(books):
     return max(fresh, key=lambda k: sum(fresh[k][2][-5:]))
 
 
-def outside_rows(asof, now=None, mp=None):
+def outside_rows(asof, now=None, mp=None, official=None, eurex=feeds.refresh):
+    """(rows, names of what did not load, what the Eurex reader keeps for the next run)."""
     if mp is None:
         from scripts.marketpack import marketpack as mp
     now = now or datetime.now(timezone.utc).timestamp()
     today = datetime.fromtimestamp(now, timezone.utc).date()
-    out, missing = [], []
+    start = today - timedelta(days=250)
+    kept = {}
 
     def load(symbol, adjusted=False, ny_cut=True):
         for wait in (0, 2, 5):
@@ -250,61 +289,74 @@ def outside_rows(asof, now=None, mp=None):
                 pass
         return None
 
+    def made(sid, group, name, meta, d, c, calendar, contract=""):
+        s = core.Series(dict(meta, id=sid), d, c)
+        return [row(sid, group, name, s, calendar, asof, contract=contract)] if s.n >= 22 else []
+
     def future(root):
         books = {s: b for s in listed(root, today) if (b := load(s))}
         best = pick(books)
-        if not best:
-            return None
-        d, c, _ = books[best]
-        s = core.Series(dict(id=root, asset_class="Commodities", unit="price"), d, c)
-        return row(root, "Commodities", FUTURES[root][2], s, "XCME", asof, contract=best.split(".")[0])
+        return best and made(root, "Commodities", FUTURES[root][2], dict(asset_class="Commodities", unit="price"),
+                             *books[best][:2], "XCME", best.split(".")[0])
 
     def fund(symbol):
-        group, name = FUNDS[symbol]
         got = load(symbol, True, False)
-        if not got or len(got[0]) < 22:
-            return None
-        s = core.Series(dict(id=symbol, asset_class=group, unit="price"), got[0], got[1])
-        return row(symbol, group, name, s, "XNYS", asof)
+        return got and made(symbol, *FUNDS[symbol], dict(asset_class=FUNDS[symbol][0], unit="price"), *got[:2], "XNYS")
+
+    def vol(symbol):
+        got = load("^" + symbol, ny_cut=False)
+        return got and made(symbol, "Vol", MORE_VOLS[symbol], dict(asset_class="Vol", unit="vol_pt"), *got[:2], "XNYS")
 
     def spread(sid):
+        got = mp.fred_series(sid, start.isoformat())
+        return made(sid, "Credit", MORE_OAS[sid], dict(asset_class="Rates", unit="%"), *zip(*got), "XSIF")
+
+    def bank(name):
+        return [r for x in (official or feeds.OFFICIAL)[name](start) for r in made(*x)]
+
+    def bonds(_):
+        kept.update(eurex(feeds.last_kept()))
+        return [r for x in feeds.eurex_rows(kept) for r in made(*x)]
+
+    def safe(job):
         try:
-            got = mp.fred_series(sid, (today - timedelta(days=200)).isoformat())
+            return job[0](job[1])
         except Exception:  # noqa: BLE001 - reported as missing
             return None
-        if len(got) < 22:
-            return None
-        s = core.Series(dict(id=sid, asset_class="Rates", unit="%"), [d for d, _ in got], [v for _, v in got])
-        return row(sid, "Credit", MORE_OAS[sid], s, "XSIF", asof)
 
-    with ThreadPoolExecutor(5) as pool:
-        for fn, keys in ((future, FUTURES), (fund, FUNDS), (spread, MORE_OAS)):
-            for key, got in zip(keys, pool.map(fn, keys)):
-                out.append(got) if got else missing.append(key)
-    return out, missing
+    jobs = [(bonds, "", "Italy and Switzerland from Eurex bond futures"), *((bank, k, k) for k in official or feeds.OFFICIAL),
+            *((future, k, v[2]) for k, v in FUTURES.items()), *((fund, k, v[1]) for k, v in FUNDS.items()),
+            *((spread, k, v) for k, v in MORE_OAS.items()), *((vol, k, v) for k, v in MORE_VOLS.items())]
+    with ThreadPoolExecutor(6) as pool:
+        got = list(pool.map(safe, jobs))
+    return [r for rows in got if rows for r in rows], [j[2] for j, rows in zip(jobs, got) if not rows], kept
 
 
 # ---- build ------------------------------------------------------------------------------------------------------
 def build(index, rows, extra=outside_rows):
+    """(moves.json, what the Eurex reader keeps)."""
     asof = date.fromisoformat(index["asof"])
     history = {m["id"]: (m, d, c) for m, d, c in rows}
-    items, missing = [], []
+    items = []
 
-    def add(meta, group, name, d, c):
+    def add(meta, group, name, d, c, doubt):
         s = core.Series(meta, d, c)
-        if s.n < 2:
-            return
-        items.append(row(meta["id"], group, name, s, meta.get("calendar", ""), asof,
-                         loose=meta.get("cadence") == "print",
-                         note="source mismatch" if meta.get("status") == "mismatch" else ""))
+        if s.n >= 2:
+            items.append(row(meta["id"], group, name, s, meta.get("calendar", ""), asof,
+                             loose=meta.get("cadence") == "print", doubt=doubt))
 
     for sid, (group, name) in universe().items():
-        if sid in history:
+        powers = DXY if sid == "DXY" else dollar_legs(sid) if group == "FX crosses" else None
+        built = basket(history, powers) if powers else None
+        if built:
+            meta, d, c, doubt = built
+            add(dict(meta, id=sid), group, name, d, c, doubt)
+        elif sid in history:
             m, d, c = history[sid]
-            add(m, group, name, d, c)
-    for meta, name, d, c in slopes(history):
-        add(meta, "Rates", name, d, c)
-    more, missing = extra(asof)
+            add(m, group, name, d, c, doubts(m))
+    for meta, name, d, c, doubt in slopes(history):
+        add(meta, "Rates", name, d, c, doubt)
+    more, missing, kept = extra(asof)
     items.extend(more)
     # One row per market: the official curve and the benchmark can both exist. Keep the newer close.
     best = {}
@@ -323,11 +375,20 @@ def build(index, rows, extra=outside_rows):
     return dict(version=1, asof=index["asof"], built_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 horizons=list(HORIZONS), base=[BASE[h] for h in HORIZONS], count=len(ranked),
                 rows=sorted(ranked, key=lambda x: (x["group"], x["name"])),
-                late=[brief(x) for x in late], short=[brief(x) for x in short], missing=missing)
+                late=[brief(x) for x in late], short=[brief(x) for x in short],
+                missing=[x for x in missing if not any(r["name"] == x for r in ranked)]), kept
 
 
 def write(index, rows, out: Path, extra=outside_rows):
-    doc = build(index, rows, extra)
+    doc, kept = build(index, rows, extra)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "moves.json").write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False))
+    for name, body in (("moves.json", doc), ("moves_kept.json", kept)):
+        (out / name).write_text(json.dumps(body, separators=(",", ":"), allow_nan=False))
     return doc
+
+
+def keep_last(out: Path):
+    """After a failed build, publish the previous edition again: the table then calls itself stale."""
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ("moves.json", "moves_kept.json"):
+        (out / name).write_bytes(feeds.fetch(feeds.PUBLISHED + name))
