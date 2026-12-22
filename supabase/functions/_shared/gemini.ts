@@ -121,10 +121,11 @@ const EXTRA: Record<string, string> = { middot: '·', ndash: '–', mdash: '—'
 const bookText = (html: string) => stripTags(html.replace(/</g, ' <')).replace(/&([a-z]+);/gi, (m, n) => EXTRA[n.toLowerCase()] ?? m);
 export const cleanText = (html: string) => bookText(html).replace(/\s+/g, ' ');
 
-// `editionDate`: the edition's digest date (Singapore), the opened/filled fallback for a card that prints no
-// "opened: YYYY-MM-DD" (without a fill, marks.ts can flag no stop or target). `warnings` collects cards refused on a
-// sanity bound, for the ingest log.
-export function parseGeminiTrades(sectionHtml: string, editionDate?: string | null, warnings?: string[]): GeminiTrade[] {
+// Upper case only, as the status words are printed: "pending the exit poll" in a reason is not a status.
+const LEAVING = /\bPENDING (?:FIRST[- ]HOUR )?EXIT\b|\bEXIT PENDING\b/;
+
+// The book text cut into one piece per card, each starting at its Pxx/Sxx.
+function cardTexts(sectionHtml: string): string[] {
   // Keep the row breaks until the cards are separated. Even an unreadable row must end the previous card.
   const text = bookText(sectionHtml).replace(/[^\S\n]+/g, ' ');
   const starts = [...text.matchAll(/\b[PS]\d{2,}(?!\d)/gi)].filter(m => {
@@ -134,17 +135,120 @@ export function parseGeminiTrades(sectionHtml: string, editionDate?: string | nu
     return /^\s*(?:[:·|—–-]|LONG|SHORT)/i.test(after) &&
       !/^\s*[:·|—–-]\s*(?:WHY|RATIONALE|THESIS|KILL|INVALIDATION|INVALIDATED IF|SIGNPOSTS|STATUS|OPEN|CLOSED|PENDING|RESTING LIMIT|NOT FILLED|LIMIT AT|MISSED|VOID|HOLD)\b/i.test(after);
   });
-  const out = new Map<string, GeminiTrade>();
-  starts.forEach((start, i) => {
-    let seg = text.slice(start.index!, Math.min(starts[i + 1]?.index ?? text.length, start.index! + 900)).replace(/\s+/g, ' ');
-    const m = seg.match(/^([PS]\d{2,})\s*[:·|—–-]?\s*(LONG|SHORT)\s*([A-Za-z][A-Za-z0-9/ .&-]{0,50}?)(?=\s*(?:\(|·|Size\b|Entry\b|\||\$|\d[\d,]*\.\d))/i);
-    if (!m) return;
-    const pid = m[1].toUpperCase();
-    if (out.has(pid)) return;
+  return starts.map((start, i) => {
+    const seg = text.slice(start.index!, Math.min(starts[i + 1]?.index ?? text.length, start.index! + 900)).replace(/\s+/g, ' ');
     // The last card of a table runs on into the prose under it ("Locked Closed Ledger ...", "TIME-STOP REACHED" of a
     // card below): cut there, or that prose closes a new card on its first day (S08, 7 Dec 2026).
     const tail = seg.slice(20).search(/\b(?:Locked Closed|Closed Ledger|Tested (?:&|and) Skipped|Shadow Book|ENTRY PROPOSALS|Realized Closed)\b/i);
-    if (tail >= 0) seg = seg.slice(0, tail + 20);
+    return tail < 0 ? seg : seg.slice(0, tail + 20);
+  });
+}
+
+// A trade Gemini has closed, with the price it left at (22 Dec 2026: new Gemini trades are paused and the open ones run
+// off, so every one of them ends here). Two forms are printed: in prose the morning after, "P41 Long ABC/XYZ exited at
+// 1.2345 (-0.19R/-0.09R ...)", or as a row whose Entry is followed by "Exit 1.2345 (Thu 10 Dec 17:00 ET ...)".
+// `basis`: the word right after the level, asked for on a forward or NDF: "Exit 1.2345 spot (-0.19R)".
+interface PrintedExit { entry: number | null; exit: number; basis: 'spot' | 'forward' | null; closed: string | null; printed_r: number | null; reason: 'stop' | 'target' | 'time' | null }
+// `live`: the edition also lists the trade as open or pending somewhere, before or after the exit.
+export interface GeminiExit extends PrintedExit { pid: string; direction: number; live: boolean }
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const STATUS_LIVE = /\b(?:OPEN|HOLD|PENDING)\b/;
+const PRICED_ON = String.raw`(?:(?:on|at|the)\s+)*(?:\d{1,2}[ -]?[MWY]\s+)?(spot|forwards?|fwd|NDF|outright)\b`;
+const shiftDay = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+// The first day printed in `text`; a day and month without a year is the latest such day not after the edition.
+function printedDay(text: string, editionDate?: string | null): string | null {
+  const iso = text.match(/\b(20\d{2}-\d{2}-\d{2})\b/)?.[1];
+  const dm = text.match(/\b(\d{1,2}) (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i);
+  if (iso || !dm || !editionDate) return iso ?? null;
+  const year = editionDate.slice(0, 4), md = `-${String(MONTHS.indexOf(dm[2].toLowerCase()) + 1).padStart(2, '0')}-${dm[1].padStart(2, '0')}`;
+  return year + md > editionDate ? Number(year) - 1 + md : year + md;
+}
+// The weekday before the edition: it goes out at about 07:00 SGT, before that day's first hour is over.
+function dayBefore(editionDate: string): string {
+  let d = shiftDay(editionDate, -1);
+  while ([0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay())) d = shiftDay(d, -1);
+  return d;
+}
+function printedExit(seg: string, editionDate?: string | null): PrintedExit | null {
+  // "to be exited at" is a plan, "would have exited at" a what-if and "half exited at" leaves a position; "exited at 07:00",
+  // "Exit 20 Jan" and "Exit 20 sessions" are a clock, a date and a count.
+  const level = N + String.raw`(?![\d:]|\s*(?:${MONTHS.join('|')}|sessions?|days?)\b)`;
+  const prose = seg.match(new RegExp(String.raw`(?<!\b(?:be|have|half|part|partly|partially) )\bexited at\s+` + level, 'i'));
+  const x = prose ?? seg.match(new RegExp(String.raw`\bEntry:?\s*` + N + String.raw`[^·|/]{0,60}(?:/[^·|/]{0,60})?[·|/]?\s*Exit:?\s*` + level, 'i'));
+  const exit = num(x?.at(-1));
+  if (!x || exit == null) return null;
+  if (prose && /\b[PS]\d{2,}(?!\d)/i.test(seg.slice(1, x.index!))) return null; // "P41 Long ABC ...; P42 exited at 1.2" is P42's
+  const end = x.index! + x[0].length, near = seg.slice(end, end + 80);
+  const said = seg.match(/\bCLOSED\b([^·|]{0,60})/), live = seg.search(STATUS_LIVE);
+  // The day beside CLOSED counts whatever its age, unless it is still to come; another day near the exit only when it is
+  // one of the ten up to the edition (it may be the entry's, or a review to come).
+  const own = printedDay(said?.[1] ?? '', editionDate), by = printedDay(near, editionDate);
+  if (own && editionDate && own > editionDate) return null;
+  const day = own ?? (by && (!editionDate || (by <= editionDate && by >= shiftDay(editionDate, -10))) ? by : null);
+  // Prose in the past tense is done, unless the card said it was live before. A row is done when it says CLOSED before
+  // any live status, or prints the day it left and no live status at all: "Exit 1.04 at target | ... | OPEN" is a plan.
+  if (prose ? live >= 0 && live < x.index! : said ? live >= 0 && live < said.index! : live >= 0 || !day) return null;
+  // "97.10 NDF (spot 96.30)" left on the NDF; "97.10 (spot 96.30)" gives the other price without naming its own.
+  const word = near.match(new RegExp(String.raw`^\s*(?:${PRICED_ON}|\(\s*${PRICED_ON}(?!\s*(?:ref:?\s*)?\$?\d))`, 'i'));
+  const on = (word?.[1] ?? word?.[2])?.toLowerCase();
+  const r = near.slice(word?.[0].length ?? 0).match(/^\s*[(,]?\s*([+−–-]?\d+(?:\.\d+)?)R\b/)?.[1] ?? seg.slice(end).match(/\bRealized:?\s*([+−–-]\d+(?:\.\d+)?)R\b/i)?.[1];
+  const how = said?.[1] ?? '';
+  return {
+    entry: prose ? null : num(x[1]), exit, basis: !on ? null : on === 'spot' ? 'spot' : 'forward',
+    closed: day ?? (editionDate ? dayBefore(editionDate) : null), printed_r: num(r?.replace(/[−–]/, '-').replace('+', '')),
+    reason: /\btime\b/i.test(how) ? 'time' : /\btarget\b/i.test(how) ? 'target' : /\bstop/i.test(how) ? 'stop' : null,
+  };
+}
+export function parseGeminiExits(sectionHtml: string, editionDate?: string | null): GeminiExit[] {
+  const out = new Map<string, GeminiExit>(), listed = new Set<string>();
+  for (const seg of cardTexts(sectionHtml)) {
+    const m = seg.match(/^([PS]\d{2,})\s*[:·|—–-]?\s*(LONG|SHORT)\b/i);
+    if (!m) continue;
+    const pid = m[1].toUpperCase(), x = printedExit(seg, editionDate);
+    if (!x) { if (STATUS_LIVE.test(seg)) listed.add(pid); continue; }
+    if (!out.has(pid)) out.set(pid, { pid, direction: m[2].toUpperCase() === 'LONG' ? 1 : -1, live: false, ...x });
+  }
+  return [...out.values()].map((x) => ({ ...x, live: listed.has(x.pid) }));
+}
+// The result of a held trade at its printed exit, on the entry and stop it was marked with (meta.gemini_entry is the
+// printed one). Refused when the line cannot be this trade's: another side, another entry, a result no stop or target
+// allows, or an R that is not the one Gemini prints beside it. The trade then stays as held.
+export interface HeldCard { direction: number | null; entry: unknown; stop: unknown; target: unknown; meta?: Record<string, unknown> | null }
+export interface Settled { status: string; exit_reason: string; result_r: number; exit_px: number }
+export function settleGeminiExit(h: HeldCard, x: GeminiExit): Settled | { refused: string } {
+  const n = (v: unknown) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+  const entry = n(h.entry), stop = n(h.stop), target = n(h.target), dir = Number(h.direction);
+  if (entry == null || stop == null || entry === stop) return { refused: `${x.pid}: exit ${x.exit} printed, but no entry and stop held` };
+  if (dir !== x.direction) return { refused: `${x.pid}: exit printed for the other side` };
+  const risk = Math.abs(entry - stop), printed = n(h.meta?.gemini_entry) ?? entry;
+  const rr = (from: number, to: number) => Math.round(((to - from) * dir / risk) * 100) / 100;
+  if (x.entry != null && Math.min(Math.abs(x.entry - entry), Math.abs(x.entry - printed)) > risk / 2) return { refused: `${x.pid}: exit printed beside entry ${x.entry}, held ${entry}` };
+  // Every card is held on spot, a forward's levels shifted there by its spot ref. Gemini prints a forward's exit on the
+  // forward or on spot, and only the word beside it says which: our own price of about that day cannot (22 Dec 2026).
+  const forward = !!h.meta?.gemini_forward, basis = x.basis ?? (forward ? null : 'spot'), shift = forward ? entry - printed : 0;
+  if (!basis) return { refused: `${x.pid}: exit ${x.exit} of a forward, without the word spot or forward beside it` };
+  if (basis === 'forward' && Math.abs(shift) < 1e-6) return { refused: `${x.pid}: exit ${x.exit} is on a forward, and no spot ref is held to convert it` };
+  const exit = Math.round((x.exit + (basis === 'forward' ? shift : 0)) * 1e6) / 1e6, r = rr(entry, exit);
+  if (r < -3 || r > (target != null ? rr(entry, target) : 3) + 2) return { refused: `${x.pid}: exit ${x.exit} gives ${r}R, outside its stop and target` };
+  // Gemini's R runs from the entry it prints, and may be the sized one.
+  const size = n(h.meta?.size_r) ?? 1, own = [r, rr(printed, x.exit), rr(x.entry ?? printed, x.exit)].flatMap((v) => [v, v * size]);
+  if (x.printed_r != null && !own.some((v) => Math.abs(v - x.printed_r!) <= 0.1)) return { refused: `${x.pid}: exit ${x.exit} gives ${r}R, Gemini prints ${x.printed_r}R` };
+  const eps = 1e-9 * Math.abs(entry);
+  const reason = (exit - stop) * dir <= eps ? 'stop' : target != null && (exit - target) * dir >= -eps ? 'target' : x.reason ?? 'view';
+  return { status: `closed-${reason}`, exit_reason: reason, result_r: r, exit_px: exit };
+}
+
+// `editionDate`: the edition's digest date (Singapore), the opened/filled fallback for a card that prints no
+// "opened: YYYY-MM-DD" (without a fill, marks.ts can flag no stop or target). `warnings` collects cards refused on a
+// sanity bound, for the ingest log.
+export function parseGeminiTrades(sectionHtml: string, editionDate?: string | null, warnings?: string[]): GeminiTrade[] {
+  const out = new Map<string, GeminiTrade>();
+  cardTexts(sectionHtml).forEach((seg) => {
+    // The name may open with a tenor ("10Y Made-up Futures"): without it a rates card was dropped whole (22 Dec 2026).
+    const m = seg.match(/^([PS]\d{2,})\s*[:·|—–-]?\s*(LONG|SHORT)\s*((?:\d{1,2}[ -]?(?:M|Y|yr|month|year)s?\s+)?[A-Za-z][A-Za-z0-9/ .&-]{0,50}?)(?=\s*(?:\(|·|Size\b|Entry\b|\||\$|\d[\d,]*\.\d))/i);
+    if (!m) return;
+    const pid = m[1].toUpperCase();
+    if (out.has(pid)) return;
     let entry = num(seg.match(new RegExp(String.raw`\bEntry:?\s*` + N, 'i'))?.[1]);
     // "Time-Stop 10 sessions" / "Time-stop: 2026-12-19" is not a price stop (it gave stop 10 or 2026); a date is never a level.
     let stop = num(seg.match(new RegExp(String.raw`(?<!\btime[-\s]?)\b(?:wStop|Hard Stop|Stop)(?:\s*\(1R[^)]*\))?:?\s*(?!\d{4}-\d{2}-\d{2})` + N, 'i'))?.[1]);
@@ -174,10 +278,14 @@ export function parseGeminiTrades(sectionHtml: string, editionDate?: string | nu
     // Closed only when a closed marker comes before any OPEN status word in the card's own text.
     const cIdx = seg.search(/\bCLOSED\b|TIME-STOP EXECUTED|STOPPED OUT|TARGET HIT/i);
     const oIdx = seg.search(/\bOPEN\b/);
-    const closed = cIdx >= 0 && (oIdx < 0 || cIdx < oIdx) && !/\bHOLD\b/i.test(seg);
+    // "PENDING FIRST-HOUR EXIT" is a filled trade on its last night, whatever else the row says ("TARGET HIT"): it stays
+    // open until an edition prints its exit price (22 Dec 2026).
+    const leaving = LEAVING.test(seg);
+    const gone = printedExit(seg, editionDate);
+    const closed = !!gone || (!leaving && cIdx >= 0 && (oIdx < 0 || cIdx < oIdx) && !/\bHOLD\b/i.test(seg));
     // A resting order is not a position: pending when its (upper-case) status word comes before any OPEN word.
     const pIdx = seg.search(/\bPENDING\b|\bRESTING LIMIT\b|\bNOT FILLED\b|\bLIMIT AT\b/);
-    const pending = !closed && pIdx >= 0 && (oIdx < 0 || pIdx < oIdx);
+    const pending = !leaving && !closed && pIdx >= 0 && (oIdx < 0 || pIdx < oIdx);
     // The first-hour decision can leave the planned levels on a MISSED line. Keep it outside the live book.
     const skip = [...seg.matchAll(/\b(MISSED|VOID)\b(?=\s*(?:at first[- ]hour fill\b|[·|:—–-]|$))/g)]
       .find(x => !/\b(?:WHY|THESIS|RATIONALE|KILL|INVALIDATION|INVALIDATED IF|SIGNPOSTS)\b/i.test(seg.slice(0, x.index).split(/[·|]/).at(-1)!));
@@ -218,8 +326,9 @@ export function parseGeminiTrades(sectionHtml: string, editionDate?: string | nu
         // null keys are stripped on write, so these appear only when they apply.
         filled_basis: filled && !printed && editionDate ? 'edition date' : null,
         proxy_unmapped: unmapped ? true : null,
-        // Gemini prints no machine-readable exit, so a card it prints as closed carries no result_r.
-        close_basis: closed ? 'printed closed by Gemini; no exit price, result_r not set' : null },
+        // The card itself carries no result_r: dash-ingest works it out from the held levels when an exit is printed.
+        close_basis: gone ? 'printed closed by Gemini; its exit price is not settled, result_r not set'
+          : closed ? 'printed closed by Gemini; no exit price, result_r not set' : null },
     });
   });
   return [...out.values()];

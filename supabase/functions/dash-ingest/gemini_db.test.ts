@@ -81,5 +81,72 @@ Deno.test({ name: 'gemini editions against local PostgreSQL', ignore: !url, sani
   ok(p55.status === 'open' && Number(p55.entry) === 19.9 && Number(p55.ref) === 20 && p55.filled === '2026-11-30 07:00 SGT' && Number(p55.rr) === 1.73, `P55 filled at the first-hour close: ${JSON.stringify(p55)}`);
   r = await post({ kind: 'gmail_thread', data: { messages: [msg('c30f', '30', '2026-11-30T00:20:00Z', `${P1} ${P5.replace('Entry: 20.00', '(opened 2026-11-30 07:00 SGT) Entry: 19.95')} OPEN`)] } });
   ok(Number((await trade('P55')).entry) === 19.9, 'an open card keeps its fill');
+
+  // 22 Dec 2026: new Gemini trades are paused and the open ones run off. A trade waiting for its first-hour exit stays
+  // open; the edition that prints the price closes it there, before a row that repeats the old levels can close it blank.
+  const P6 = 'P56: Long USD/XYZ (0.5R, opened 2026-11-27) Entry: 10.00 | Stop: 9.00 | Target: 12.00 |';
+  const dec = (id: string, day: string, date: string, lines: string) => ({ ...msg(id, day, date, lines), subject: `MACRO TAKEAWAYS [Gemini] — ${day} Dec 2026 [Carbon]` });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d01', '1', '2026-11-30T23:40:00Z', `${P1} ${P6} OPEN — HOLD`)] } });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d02', '2', '2026-12-01T23:40:00Z', `${P1} ${P6} PENDING FIRST-HOUR EXIT`)] } });
+  let p56 = await trade('P56');
+  ok(p56.status === 'open' && p56.closed === null && p56.filled === '2026-11-27', `P56 waits to exit, still open: ${JSON.stringify(p56)}`);
+  r = await post({ kind: 'gmail_thread', data: { messages: [dec('d03', '3', '2026-12-02T23:40:00Z', `${P1} P56 Long USD/XYZ exited at 10.40 (+0.90R/+0.45R, W). ${P4} OPEN`)] } });
+  ok(/P56: exit 10.4 gives 0.4R, Gemini prints 0.9R/.test(JSON.stringify(r)) && (await trade('P56')).status === 'open', `an exit that contradicts its printed R is refused: ${JSON.stringify(r)}`);
+  // A close is final, so prose that says "exited" while the table still lists the trade open waits for the next edition.
+  r = await post({ kind: 'gmail_thread', data: { messages: [dec('d02d', '3', '2026-12-02T23:35:00Z', `${P1} P56 Long USD/XYZ exited at 10.40 (+0.40R). ${P6} OPEN — HOLD`)] } });
+  ok(/P56: exit printed, but the same edition also lists it as live/.test(JSON.stringify(r)) && (await trade('P56')).status === 'open', `an edition of two minds closes nothing: ${JSON.stringify(r)}`);
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d02e', '3', '2026-12-02T23:38:00Z', `${P1} P56: Long USD/XYZ Entry 10.00 | Exit 10.40 (+0.40R, Wed 2 Dec) | Stop 9.00 | Target 12.00 ${P6} OPEN — HOLD`)] } });
+  ok((await trade('P56')).status === 'open', 'nor when the exit row comes first');
+  // The same misprint as a whole row: the row is not taken as a close without a price either.
+  r = await post({ kind: 'gmail_thread', data: { messages: [dec('d03a', '3', '2026-12-02T23:45:00Z', `${P1} P56: Long USD/XYZ Entry 10.00 | Exit 10.40 (+0.90R, Wed 2 Dec) | Stop 9.00 | Target 12.00 ${P4} OPEN`)] } });
+  p56 = await trade('P56');
+  ok(p56.status === 'open' && p56.closed === null && p56.exit_reason === null && !('close_basis' in p56.meta), `a refused row leaves the trade open: ${JSON.stringify(p56)}`);
+  r = await post({ kind: 'gmail_thread', data: { messages: [dec('d03b', '3', '2026-12-02T23:50:00Z', `${P1} P56 · LONG USD/XYZ · 0.5R · CLOSED 2026-12-02 · Entry 10.00 · Exit 10.40 (+0.40R) · Stop 9.00 · Target 12.00 ${P4} OPEN`)] } });
+  p56 = await trade('P56');
+  ok(p56.status === 'closed-view' && Number(p56.result_r) === 0.4 && p56.closed === '2026-12-02' && p56.exit_reason === 'view' && Number(p56.meta.exit_px) === 10.4 && /exit price printed/.test(p56.meta.close_basis),
+    `P56 closed at its printed exit: ${JSON.stringify(p56)}`);
+  ok(/closed at the printed exit P56 0.4R/.test(JSON.stringify(r)), JSON.stringify(r));
+  // A card printed closed without a price gets it from a later line, and the last trade can close in an edition with no cards.
+  r = await post({ kind: 'gmail_thread', data: { messages: [dec('d04', '4', '2026-12-03T23:40:00Z', 'P51 Short ABC exited at 47.00 (+3.00R, W)')] } });
+  const p51b = await trade('P51');
+  ok(p51b.status === 'closed-target' && Number(p51b.result_r) === 3 && p51b.closed === '2026-12-03', `P51 settled by a later line: ${JSON.stringify(p51b)} ${JSON.stringify(r)}`);
+  // An older edition posted again settles a trade still held open; an unlisted trade waiting to exit is never voided.
+  await db`insert into dash.trades (model, pid, title, status, direction, entry, stop, target, opened, filled, meta, first_seen, last_seen) values
+    ('gemini', 'P57', 'x', 'pending', 1, 10, 9, 12, '2026-11-20', '2026-11-20', '{"last_listed": "2026-11-28"}', '2026-11-20', '2026-11-28'),
+    ('gemini', 'P58', 'x', 'pending', 1, 10, 9, 12, '2026-11-20', '2026-11-20', '{"last_listed": "2026-11-28"}', '2026-11-20', '2026-11-28'),
+    ('gemini', 'P59', 'x', 'pending', 1, 10, 9, 12, '2026-11-20', null, '{"last_listed": "2026-11-28"}', '2026-11-20', '2026-11-28')`;
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d02c', '2', '2026-12-02T00:10:00Z', `${P1} P57 Long USD/XYZ exited at 9.50 (-0.50R)`)] } });
+  const p57 = await trade('P57');
+  ok(p57.status === 'closed-view' && Number(p57.result_r) === -0.5 && p57.closed === '2026-12-01', `P57 settled by an older edition: ${JSON.stringify(p57)}`);
+  await db`insert into dash.live_marks (model, pid, r, as_of) values ('gemini', 'P58', 0.3, '2026-12-04T21:00:00Z')`;
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d05', '5', '2026-12-04T23:40:00Z', `${P4} OPEN`)] } });
+  ok((await trade('P58')).status === 'closed-view' && (await trade('P59')).status === 'void', 'a filled trade closes as dropped, an unfilled order is void');
+  // P58 went at our mark (0.3R): the edition that printed its exit, posted again, puts it right, once.
+  ok(Number((await trade('P58')).result_r) === 0.3, 'P58 dropped at our mark');
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d02f', '2', '2026-12-02T00:20:00Z', `${P1} P58 Long USD/XYZ exited at 9.80 (-0.20R)`)] } });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d02g', '2', '2026-12-02T00:30:00Z', `${P1} P58 Long USD/XYZ exited at 9.90 (-0.10R)`)] } });
+  const p58 = await trade('P58');
+  ok(p58.status === 'closed-view' && Number(p58.result_r) === -0.2 && p58.closed === '2026-12-01' && !('exit_note' in p58.meta) && !('close_mark_stale' in p58.meta), `P58 at its printed exit: ${JSON.stringify(p58)}`);
+  // S21 is a forward and the line does not say which price it left at: our mark stands.
+  r = await post({ kind: 'gmail_thread', data: { messages: [msg('c27', '27', '2026-11-26T23:40:00Z', `${P1} S21 Long USD/XYZ 3M NDF exited at 97.00 (-0.75R)`)] } });
+  ok(Number((await trade('S21')).result_r) === 0.4 && /S21: exit 97 of a forward, without the word spot or forward/.test(JSON.stringify(r)), `S21 stays at our mark: ${JSON.stringify(r)}`);
+  // The exit is settled on the held fill, not on a level a later edition reprinted (P55 filled at 19.90, reprinted 19.95);
+  // a forward keeps the printed levels it was filled on, so a drifting reprint cannot move its spot shift.
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d06', '6', '2026-12-05T23:40:00Z', `${P4} OPEN P55 Short USD/XYZ exited at 18.00 (+1.73R)`)] } });
+  ok(Number((await trade('P55')).result_r) === 1.73, `P55 on its fill: ${JSON.stringify(await trade('P55'))}`);
+  const S2 = 'S22: Short USD/XYZ 3M NDF (0.5R, opened 2026-12-05) Entry: 100.00 (Spot ref 99.00) | Fri wStop: 104.00 | Target: 90.00 |';
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d06b', '6', '2026-12-05T23:50:00Z', `${S2} OPEN`)] } });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d07', '7', '2026-12-06T23:40:00Z', `${S2.replace('Entry: 100.00', 'Entry: 100.60')} OPEN`)] } });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d08', '8', '2026-12-07T23:40:00Z', `${P4} OPEN S22 · SHORT USD/XYZ 3M NDF · 0.5R · CLOSED 2026-12-07 at the time limit · Entry 100.00 · Exit 98.00 forward (+0.50R)`)] } });
+  const s22 = await trade('S22');
+  ok(Number(s22.entry) === 99 && Number(s22.meta.gemini_entry) === 100 && s22.status === 'closed-time' && Number(s22.result_r) === 0.5 && s22.closed === '2026-12-07', `S22 on its forward: ${JSON.stringify(s22)}`);
+  // The same card left on spot: no shift, and the R Gemini runs from the forward entry is not ours.
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d08b', '8', '2026-12-07T23:45:00Z', `${P4} OPEN ${S2.replace('S22', 'S23')} OPEN`)] } });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d09a', '9', '2026-12-08T23:35:00Z', `${P4} OPEN S23 · SHORT USD/XYZ 3M NDF · 0.5R · CLOSED 2026-12-08 at the kill · Entry 100.00 · Exit 98.00 spot (+0.50R)`)] } });
+  const s23 = await trade('S23');
+  ok(s23.status === 'closed-view' && Number(s23.result_r) === 0.25 && Number(s23.meta.exit_px) === 98 && Number(s22.meta.exit_px) === 97 && Number(s22.meta.gemini_exit) === 98, `S23 on spot: ${JSON.stringify(s23)}`);
+  // A planned exit on an open row leaves the trade open.
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d09', '9', '2026-12-08T23:40:00Z', 'P54: Long USD/XYZ Entry: 10.00 | Exit 12.00 at target | Stop: 9.00 | Target: 12.00 | OPEN — HOLD')] } });
+  ok((await trade('P54')).status === 'open', 'a planned exit is not an exit');
   await db.end();
 } });

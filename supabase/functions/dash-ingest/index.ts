@@ -6,7 +6,7 @@ import postgres from 'npm:postgres@3.4.4';
 import { isOlderBook, parseDigest, parseEmailTested, parseTradeBook, setPrivateTerms, type Tested } from '../_shared/parse.ts';
 import { parseFeed, privacyFilter, type Family, type FeedSection } from '../_shared/feeds.ts';
 import { extractQuestions, parseBriefState, type StateQuestion } from '../_shared/questions.ts';
-import { cleanText, isBookSection, parseGeminiProposals, parseGeminiTrades } from '../_shared/gemini.ts';
+import { cleanText, isBookSection, parseGeminiExits, parseGeminiProposals, parseGeminiTrades, settleGeminiExit, type HeldCard } from '../_shared/gemini.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
 
@@ -147,14 +147,34 @@ async function writeThread(sql: Db, data: Json): Promise<string[]> {
 }
 
 // Gemini's open trades, lifted from its edition's book section so dash-mark can mark them with our prices.
-// A closed trade is never reopened or re-levelled; an older email only adds trades not yet known; a trade the
-// book has not listed for three days is closed as dropped (Gemini's own exit is not machine-readable).
+// A closed trade is never reopened or re-levelled; an older email only adds trades not yet known and exits; a trade
+// closes at the exit price an edition prints for it, else, once the book has not listed it for three days, as dropped.
 async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { title: string; html: string }[]): Promise<string> {
   const book = sections.filter((s) => isBookSection(s.title));
   // `d` is the edition's digest date in Singapore time: the opened/filled fallback for a card that prints no open date.
   const warnings: string[] = [];
-  const trades = parseGeminiTrades(book.map((s) => s.html).join(' '), d, warnings);
-  const warn = warnings.length ? `; WARNINGS: ${warnings.join('; ')}` : '';
+  const bookHtml = book.map((s) => s.html).join(' ');
+  const trades = parseGeminiTrades(bookHtml, d, warnings);
+  // Exits before the cards: a closed row that repeats its old levels would otherwise close the trade without its price.
+  // An exit is a fact whatever the age of the email, so a replayed edition can still settle a trade held open, one
+  // closed with no result, or one closed as dropped at our mark of some days later.
+  const left: string[] = [], refused = new Set<string>();
+  for (const x of parseGeminiExits(bookHtml, d)) {
+    // A close is final here, so an edition that also lists the trade as live waits for the next one.
+    if (x.live) { warnings.push(`${x.pid}: exit printed, but the same edition also lists it as live`); refused.add(x.pid); continue; }
+    const [h] = await sql`select direction, entry, stop, target, meta from dash.trades where model = 'gemini' and pid = ${x.pid}
+      and filled is not null and (status in ('open', 'pending')
+        or (status like 'closed%' and (result_r is null or meta->>'close_basis' like 'dropped from the Gemini book%')))`;
+    if (!h) continue;
+    const s = settleGeminiExit(h as unknown as HeldCard, x);
+    if ('refused' in s) { warnings.push(s.refused); refused.add(x.pid); continue; }
+    await sql`update dash.trades set status = ${s.status}, closed = ${x.closed ?? d}, exit_reason = ${s.exit_reason}, result_r = ${s.result_r},
+        meta = (meta - array['exit_note', 'close_mark_as_of', 'close_mark_stale'])
+          || ${sql.json({ exit_px: s.exit_px, gemini_exit: x.exit, close_basis: `exit price printed by Gemini, edition of ${d}` })}, updated_at = now()
+      where model = 'gemini' and pid = ${x.pid}`;
+    left.push(`${x.pid} ${s.result_r}R`);
+  }
+  const warn = (left.length ? `, closed at the printed exit ${left.join(' ')}` : '') + (warnings.length ? `; WARNINGS: ${warnings.join('; ')}` : '');
   // An edition with no book cards leaves the book alone (Carbon has printed none since 1 Dec 2026).
   if (!trades.length) return `gemini book: no cards in this edition, book left as held${warn}`;
   // R66: a booked card with no WHY takes the reason of the newest Neon/Carbon/Pipeline Neon proposal on the same proxy
@@ -186,6 +206,9 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
   const newer = !held?.updated || stamp >= held.updated;
   for (const t of trades) {
     const live = t.status === 'open' || t.status === 'pending';
+    // A closed row whose exit was refused is not taken either: the trade stays held until an exit fits, or is dropped
+    // at our last mark once the book has not listed it open for three days.
+    if (!live && refused.has(t.pid)) continue;
     // The three flags added 9 Dec 2026 are written only when they apply (a JSON null would read as "set" to a key test).
     const meta: Json = { ...t.meta, last_listed: d };
     for (const k of ['filled_basis', 'proxy_unmapped', 'close_basis']) if (meta[k] == null) delete meta[k];
@@ -204,7 +227,9 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
       // pending card's printed level is its ref: the entry and r/r it opens with come from that first OPEN print
       // (since 14 Dec 2026 the Marker books at the first-hour close, not at the ref it decided on).
       await sql`insert into dash.trades ${sql(row as Json)} on conflict (model, pid) do update set
-          status = excluded.status, closed = excluded.closed, exit_reason = excluded.exit_reason,
+          -- A filled trade never goes back to being an order.
+          status = case when dash.trades.status = 'open' and excluded.status = 'pending' then 'open' else excluded.status end,
+          closed = excluded.closed, exit_reason = excluded.exit_reason,
           opened = coalesce(dash.trades.opened, excluded.opened), filled = coalesce(dash.trades.filled, excluded.filled),
           proxy = coalesce(dash.trades.proxy, excluded.proxy),
           entry = case when dash.trades.status = 'pending' and excluded.status = 'open' then coalesce(excluded.entry, dash.trades.entry)
@@ -218,7 +243,9 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
           meta = dash.trades.meta || (jsonb_strip_nulls(excluded.meta)
             - (case when nullif(dash.trades.thesis, '') is not null then array['proposal_basis'] else array[]::text[] end)
             - (case when dash.trades.filled is not null then array['filled_basis'] else array[]::text[] end)
-            - (case when dash.trades.proxy is not null then array['proxy_unmapped'] else array[]::text[] end)),
+            - (case when dash.trades.proxy is not null then array['proxy_unmapped'] else array[]::text[] end)
+            -- The printed levels stay the ones the trade was filled on: its exit is settled against them.
+            - (case when dash.trades.status = 'open' then array['gemini_entry', 'gemini_stop', 'gemini_target', 'spot_ref'] else array[]::text[] end)),
           last_seen = excluded.last_seen, updated_at = now()
         where dash.trades.status in ('open', 'pending')`;
     } else {
@@ -235,12 +262,13 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
              'close_mark_stale', not exists (select 1 from dash.live_marks lm where lm.model = t.model and lm.pid = t.pid
                and lm.as_of >= (${d}::date - 2)::timestamptz and lm.as_of < (${d}::date + 1)::timestamptz)),
       updated_at = now()
-    where t.model = 'gemini' and t.status = 'open' and coalesce(t.meta->>'last_listed', t.first_seen::text) < (${d}::date - 3)::text
+    where t.model = 'gemini' and (t.status = 'open' or (t.status = 'pending' and t.filled is not null))
+      and coalesce(t.meta->>'last_listed', t.first_seen::text) < (${d}::date - 3)::text
     returning t.pid` : [];
   // A resting order the book stops listing was never a position: void, with no result.
   const lapsed = trades.length ? await sql`update dash.trades t set status = 'void', closed = ${d},
       meta = t.meta || '{"exit_note": "pending card dropped from the Gemini book; never filled"}'::jsonb, updated_at = now()
-    where t.model = 'gemini' and t.status = 'pending' and coalesce(t.meta->>'last_listed', t.first_seen::text) < (${d}::date - 3)::text
+    where t.model = 'gemini' and t.status = 'pending' and t.filled is null and coalesce(t.meta->>'last_listed', t.first_seen::text) < (${d}::date - 3)::text
     returning t.pid` : [];
   await sql`insert into dash.book_state (model, updated, scorecard, rules, ingested_at)
     values ('gemini', ${stamp}, ${book.map((s) => cleanText(s.html)).join(' ').slice(0, 700)}, null, now())
