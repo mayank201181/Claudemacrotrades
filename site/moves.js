@@ -155,21 +155,43 @@
     box.append(notes);
   }
 
+  function stamp(meta, d) {
+    const due = expected(Date.now()), late = d.asof < due;
+    meta.textContent = `Closes to ${day(d.asof)} · built ` +
+      new Date(Date.parse(d.built_at) + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' SGT' +
+      (late ? ` · STALE by ${Math.round((Date.parse(due) - Date.parse(d.asof)) / DAY)}d, ${day(due)} close is out` : '');
+    meta.className = late ? 'small warn' : 'small muted';
+  }
+
+  let stop = () => {};
   async function render(box, meta, live) {
-    try {
-      const d = await load();
-      if (!live()) return;
-      const due = expected(Date.now()), late = d.asof < due;
-      meta.textContent = `Closes to ${day(d.asof)} · built ` +
-        new Date(Date.parse(d.built_at) + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' SGT' +
-        (late ? ` · STALE by ${Math.round((Date.parse(due) - Date.parse(d.asof)) / DAY)}d, ${day(due)} close is out` : '');
-      meta.className = late ? 'small warn' : 'small muted';
-      draw(box, d);
-    } catch {
-      if (!live()) return;
-      box.replaceChildren();
-      meta.textContent = 'Moves unavailable right now. Select again to retry.';
+    stop();
+    let shown = null, busy = false;
+    // While the view stays open: a new edition replaces the table, and an old one starts calling itself stale.
+    async function refresh() {
+      if (!live()) return stop();
+      if (busy || document.hidden) return;
+      busy = true;
+      try {
+        const d = await load();
+        if (!live()) return;
+        if (d.built_at !== shown?.built_at) draw(box, d);
+        shown = d;
+      } catch {
+        if (live() && !shown) {
+          box.replaceChildren();
+          meta.textContent = 'Moves unavailable right now. Select again to retry.';
+        }
+      } finally { busy = false; }
+      if (live() && shown) stamp(meta, shown);
     }
+    const timer = setInterval(refresh, 5 * 60e3);
+    document.addEventListener('visibilitychange', refresh);
+    stop = () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+    await refresh();
   }
   window.MacroDeskMoves = {render, _test: {pick, expected, move, sigma, valid}};
 })();

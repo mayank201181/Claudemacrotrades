@@ -18,7 +18,8 @@ async function run(browser, width, dark) {
     await page.addStyleTag({path: path.join(site, 'style.css')});
     for (const s of ['moves', 'attention']) await page.addScriptTag({path: path.join(site, s + '.js')});
     await page.evaluate(([d, now]) => {
-      Date.now = () => now;
+      window.clock = now;
+      Date.now = () => window.clock;
       window.fetch = async () => ({ok: true, json: async () => d});
       MacroDeskAttentionTab.render(document.querySelector('main'), {active: () => true});
     }, [data, Date.parse(clock)]);
@@ -48,6 +49,20 @@ async function run(browser, width, dark) {
   await start({...doc, built_at: '2026-12-21T23:25:00+00:00'}, '2026-12-24T01:05:00Z');
   await page.waitForSelector('.mv-table tbody tr');
   assert((await page.textContent('.toolbar')).includes('STALE by 2d'));
+  // Left open past the next edition's deadline: stale even when the reload fails, then the new edition replaces it.
+  await start({...doc, built_at: '2026-12-21T23:25:00+00:00'}, '2026-12-22T01:00:00Z');
+  await page.waitForSelector('.mv-table tbody tr');
+  const wake = (clock, data) => page.evaluate(([now, d]) => {
+    window.clock = now;
+    window.fetch = async () => { if (!d) throw new Error('offline'); return {ok: true, json: async () => d}; };
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, [Date.parse(clock), data]);
+  await wake('2026-12-23T01:05:00Z', null);
+  await page.waitForFunction(() => document.querySelector('.toolbar').textContent.includes('STALE by 1d'));
+  assert.equal((await shown(0)).length, 30, 'table kept when a reload fails');
+  await wake('2026-12-23T01:10:00Z', {...doc, asof: '2026-12-22', built_at: '2026-12-22T23:25:00+00:00'});
+  await page.waitForFunction(() => document.querySelector('.toolbar').textContent.includes('Tue 22 Dec'));
+  assert(!(await page.textContent('.toolbar')).includes('STALE'));
   assert.deepEqual(errors, []);
   await page.close();
 }
