@@ -52,16 +52,14 @@ cases = [
     ("missing R83 line fails", page().replace("Completeness: 31 of 31", "Done:"), 2),
     ("cut for the clock in body fails", page(body_extra="<p>The row table is left out today for time.</p>"), 2),
 ]
-OPUS = ("<div>" + "".join(f"<h2>{x}</h2><p>text</p>" for x in [
-    "READ FIRST · today", "TRADE BOOK", "THE LAST 24H IN 60 SECONDS", "CROSS-THEME SYNTHESIS & HONEST CAVEATS",
-    "ASIA RADAR", "DOLLAR DRIVERS", "ASIA RATES", "ADMIN FLAGS", "OPEN QUESTIONS · ODDS BOARD"]) +
-    "<h2>FOOTER</h2><p>Completeness: 28 of 28 steps done · not run (outage): none · Must run: 5 of 5 run · "
-    "dropped (late): none · Completeness sweep: 8 searches · Accuracy gate: 120 numbers checked · "
-    "Grok consolidated: Grok Bot landed 06:58 · Study leads: 19 leads · Market pack: 06:38 · Asia radar: H1 M29 · Papers radar: file H 2 M 3 L 9; printed 5; 60s bullets 1 · Angle sweep: 06:24 · angles 7/9 · blind spots 2 (explained 2) · leads 3 tested 3 carded 1 · Alt data: 15 alerts, 2 cited in themes, 1 cards with an Alt clause, 3 TESTED · C09 odds: Q09 (snapshot 16 Dec) · Multi-asset: rates 2 / none · equities 1 / none · FX 4 / P70 · R board 19 Dec · Factor watch: 18 rows, 0 carded, 6 tested, 0 conflicts · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p></div>")
+# R107 (22 Dec 2026): the Opus book is held to Fable's lists; only the trade book heading differs.
+OPUS = page().replace("TRADE BOOK [Fable 5.2]", "TRADE BOOK [Opus 5.6]")
 cases += [
     ("opus clean passes", OPUS, 0, ["--book", "opus"]),
-    ("opus skip fails", OPUS.replace("Study leads: 19 leads", "Study leads: 19 leads · Scanner: not read"), 2, ["--book", "opus"]),
+    ("opus skip fails", page(footer_extra=" · Scanner: not read").replace("TRADE BOOK [Fable 5.2]", "TRADE BOOK [Opus 5.6]"), 2, ["--book", "opus"]),
     ("opus page fails the fable list", OPUS, 2, []),
+    ("opus page without the credit block fails", OPUS.replace("<h2>CREDIT & FUNDING</h2>", ""), 2, ["--book", "opus"]),
+    ("fable page fails the opus list", page(), 2, ["--book", "opus"]),
 ]
 BODY = ("<div><p>Built 07:40 SGT</p><h2>TRADES</h2><p>long USDKRW filled</p><h2>THE LAST 24H IN 60 SECONDS</h2><p>news</p>"
         "<h2>WHAT COULD THE MARKET BE GETTING WRONG?</h2><p>x</p><p>Email: 40 KB of 95 · themes in attachment: all</p>"
@@ -77,7 +75,7 @@ cases += [
     ("R102 body with a placeholder fails", BODY.replace("<p>x</p>", "<p>catalyst: &lt;orchestrator&gt;</p>"), 2, []),
     ("full edition carrying the mark is still checked in full",
      page(body_extra="<p>gate on full file: PASS</p>").replace("<h2>CREDIT & FUNDING</h2>", ""), 2),
-    ("body mark does not relax the opus list", BODY, 2, ["--book", "opus"]),
+    ("R107 one-email body passes for opus", BODY, 0, ["--book", "opus"]),
 ]
 cases += [
     ("R106 body without the 60s match line fails", BODY.replace(" · 60 seconds same as full file: PASS (24 items)", ""), 2, []),

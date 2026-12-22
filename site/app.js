@@ -336,15 +336,15 @@
   };
 
   // ---------- missing-digest banner ----------
-  // The day's Fable and Opus Macro Takeaways are both due by 07:45 Singapore time (hard deadline since 7 Dec 2026).
-  // If either row is still absent at 07:50, every tab says which: the scheduled task can die without sending
-  // anything (8 to 10 Nov 2026).
+  // Fable's edition normally lands before 07:50 Singapore time. Opus follows the same full instructions from a 07:03
+  // start since 22 Dec 2026 (R107), hard limit 09:00. If Fable's row is absent at 07:50, or Opus's at 09:00,
+  // every tab says which: the scheduled task can die without sending anything (8 to 10 Nov 2026).
   function digestAlert(index, nowMs) {
     const sgt = new Date(nowMs + 8 * 3600000);
     const today = sgt.toISOString().slice(0, 10);
-    if (sgt.getUTCHours() * 60 + sgt.getUTCMinutes() < 7 * 60 + 50) return '';
     const days = (m) => (index?.digests || []).filter((x) => x.model === m).map((x) => String(x.d).slice(0, 10)).sort();
-    const missing = [['fable', 'Fable'], ['opus', 'Opus']].filter(([m]) => !days(m).includes(today));
+    const mins = sgt.getUTCHours() * 60 + sgt.getUTCMinutes();
+    const missing = [['fable', 'Fable', 7 * 60 + 50], ['opus', 'Opus', 9 * 60]].filter(([m, , due]) => mins >= due && !days(m).includes(today));
     if (!missing.length) return '';
     const latest = missing.map(([m, name]) => { const ds = days(m); return `${missing.length > 1 ? name + ' ' : ''}${ds.length ? dayLabel(ds[ds.length - 1]) : 'none'}`; }).join(', ');
     return `No ${missing.map(([, name]) => name).join(' or ')} Macro Takeaways for ${dayLabel(today)} in the dashboard (checked ${sgt.toISOString().slice(11, 16)} SGT). Latest: ${latest}.`;
@@ -586,7 +586,7 @@
     if (state.model === 'gemini' && (state.tab === 'themes' || state.tab === 'questions')) return 'takeaways';
     return null;
   }
-  const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.5', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
+  const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', prelondon: 'Pre-London 13:00', preny: 'Pre-New York 19:00' };
   const feedState = {};
 
