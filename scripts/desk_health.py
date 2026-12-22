@@ -243,6 +243,20 @@ def asiaflows_tab(doc, now):
                 note="each series is checked against the latest print its publisher should have made (venue holidays included)")
 
 
+def publish_waiting_seasonality(tabs):
+    """Ask for the Seasonality publisher when History has finished a newer session than the public edition.
+
+    A History run dispatched with GITHUB_TOKEN starts no workflow_run, and the publisher's own half-hourly schedule
+    lands only a few times a day (22 Dec 2026: built 07:25 SGT, still unpublished at 09:34). The publisher copies a
+    finished artifact, or exits in seconds when there is none newer, so nothing is asked while History is behind.
+    """
+    tab = {t["branch"]: t for t in tabs}
+    season, hist = tab.get("seasonality"), tab.get("history")
+    if (season and hist and season.get("as_of") and hist.get("as_of") and not hist.get("error")
+            and season["as_of"] < hist["as_of"]):
+        season["repair"] = WORKFLOW["seasonality"]
+
+
 def series_build(doc, now):
     if not doc.get("series") or not any(p.get("as_of") or p.get("error") for p in doc["series"]):
         raise ValueError("No dated series or failure reports")
@@ -253,7 +267,7 @@ def series_build(doc, now):
 
 
 def publication_tab(branch, doc, now):
-    """Monitor these public editions. Only the hourly 4H edition is re-run by the watchdog."""
+    """Monitor these public editions. The hourly 4H edition is re-run here; Seasonality once History is known."""
     now = now.astimezone(UTC)
     if branch == "seasonality":
         # The derived artifact follows History. Match the site's 20:00 NY grace.
@@ -548,6 +562,7 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                          stale=None, failed=None, rows=None, repair=None,
                          error=f"History receipt unavailable ({type(e).__name__})"))
     coverage.remember(tabs[-1], previous, now)
+    publish_waiting_seasonality(tabs)
     repairs = repair(tabs, now, token, previous) if do_repair and token else (previous or {}).get("repairs", [])
     jobs = failing_runs(token) if token else []
     try:

@@ -145,3 +145,18 @@ def test_h4_rerun_before_it_expires(monkeypatch):
     assert log[-1]["result"] == "dispatched"
     prev = {"repairs": [dict(sgt_date="2026-12-17", workflow="technicals_h4.yml", result="dispatched")] * 20}
     assert h.repair([dict(branch="technicals-h4", repair="technicals_h4.yml")], now, "t", prev)[-1]["result"] == "cap reached"
+
+
+def test_seasonality_is_published_once_history_has_a_newer_session():
+    # 22 Dec 2026: History finished the 21 Dec session at 07:24 SGT; the publisher's schedule had not run by 09:34.
+    def tabs(season, hist, **extra):
+        return [dict(branch="seasonality", as_of=season, repair=None),
+                dict(branch="history", as_of=hist, repair=None, **extra)]
+    waiting = tabs("2026-12-18", "2026-12-21")
+    h.publish_waiting_seasonality(waiting)
+    assert waiting[0]["repair"] == "seasonality.yml" and waiting[1]["repair"] is None
+    for case in (tabs("2026-12-21", "2026-12-21"), tabs(None, "2026-12-21"), tabs("2026-12-18", None),
+                 tabs("2026-12-18", "2026-12-21", error="Last History run failed")):
+        h.publish_waiting_seasonality(case)
+        assert case[0]["repair"] is None
+    h.publish_waiting_seasonality([dict(branch="history", as_of="2026-12-21")])

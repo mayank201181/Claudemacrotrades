@@ -294,6 +294,15 @@ def alfred_join(parts):
     lines = ["observation_date," + ",".join(s for s, _ in parts)]
     lines += [d + "," + ",".join(c.get(d, "") for c in cols) for d in sorted(dates)]
     return ("\n".join(lines) + "\n").encode()
+def arcgis_status(host, status, body):
+    """ArcGIS reports a refused query as HTTP 200 with an error body (IMF PortWatch's shared quota: code 429)."""
+    if status == 200 and host.endswith('.arcgis.com') and body.lstrip()[:9] == b'{"error":':
+        try:
+            code = json.loads(body)['error'].get('code')
+        except (ValueError, AttributeError):
+            return status
+        return code if isinstance(code, int) and 400 <= code <= 599 else status
+    return status
 def request_body(key, raw=None):
     method,url,header_string,payload_string=key
     headers=json.loads(header_string); payload=json.loads(payload_string)
@@ -325,6 +334,7 @@ def request_body(key, raw=None):
                 parts.append((sid,fixed))
             else:
                 body,status=alfred_join(parts),200
+        status=arcgis_status(urlsplit(url).netloc,status,body)
         info=dict(http=status,url=response.url,sha256=hashlib.sha256(body).hexdigest(),fetch_utc=utc())
         if raw:
             raw.mkdir(parents=True,exist_ok=True)
