@@ -2157,7 +2157,9 @@ a compliance view). Details in `docs/history.md`.
     D08 daily 22 Dec (prompt PR #837, output draft PR #848, 18 topics, scope checked: 264 files, research/d08 only).
     Logged to project files (latest.json = D08) and the Research tab (22 runs, 92 scans). D08b confirm run on its six
     frozen rules (Brent second contract, EM carry over the turn, USDJPY quiet uptrend, 10y round levels, Bund swap
-    spread, ES holiday vol): prompt `astra_tasks/D08b_confirm_2026-12-22.md`, results pending. This thread runs on
+    spread, ES holiday vol): prompt `astra_tasks/D08b_confirm_2026-12-22.md`, output draft PR #851,
+    scope checked: no A, stand aside on all six. B: EM carry (spot only), Bund vs swaps. C: Brent, 10y, ES. D: USDJPY.
+    Research tab 23 runs, 98 scans. This thread runs on
     Opus 5.6 since 22 Dec.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
