@@ -1,0 +1,184 @@
+// Gemini's Takeaways on Themes from 23 Dec 2026 (owner's ask, 22 Dec): one straight page, every theme once, grouped by the
+// age of the news, text open. The edition's section 3 carries the group headings NEW / SECOND DAY / THIRD TO FIFTH DAY /
+// RUNNING LONGER and a headline "THEME <n>: ..." per theme. An edition without them (every one before 23 Dec, and Pipeline
+// Neon) returns null, and app.js draws it the way it always has. The text comes from dash.feeds, cleaned at ingest.
+(function () {
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const flat = (n) => (n?.textContent || '').replace(/\s+/g, ' ').trim();
+  const BLOCK = /^(P|DIV|H[1-6]|LI|UL|OL|TABLE|TBODY|TR|TD|TH|SECTION|ARTICLE|BLOCKQUOTE|HR|PRE)$/;
+  const GROUPS = [
+    { id: 'new', label: 'New (last 24 hours)', short: 'New', re: /^NEW\b/i },
+    { id: 'second', label: 'Second day', short: 'Second day', re: /^SECOND DAY\b/i },
+    { id: 'third', label: 'Third to fifth day', short: 'Third to fifth day', re: /^THIRD\b.{1,4}\bFIFTH DAYS?\b/i },
+    { id: 'running', label: 'Running longer', short: 'Running longer', re: /^RUNNING LONGER\b/i },
+  ];
+  // What may follow a group's name on its heading line: a bracket, a count, punctuation. Anything else is a sentence.
+  const AFTER = /^\s*(?:\([^)]*\))?[\s:·|,—–-]*(?:\(?\d{1,3}\)?)?\s*(?:themes?|items?|stories)?[\s.:)]*$/i;
+  const THEME = /^THEME\s*(\d{1,3})(?!\d)\s*[:.)—–-]*\s*/i;
+  const TAIL = /^(?:MOVED WITHOUT A CLEAR REASON|ASIA RADAR)\b/i;
+  const TITLE_MAX = 400;
+
+  const blank = (n) => n.nodeType === 8 || (n.nodeType === 3 && !n.nodeValue.trim());
+  // Nothing before (side 'previousSibling') or after ('nextSibling') the element on its own line.
+  function lineEdge(e, box, side) {
+    for (let n = e; n && n !== box; n = n.parentElement) {
+      if (BLOCK.test(n.nodeName)) return true;
+      let s = n[side];
+      while (s && blank(s)) s = s[side];
+      if (s) return s.nodeName === 'BR' || BLOCK.test(s.nodeName);
+    }
+    return true;
+  }
+  // The headings of the section in reading order. Innermost element wins, so a wrapper never counts twice.
+  function marks(box) {
+    const out = [], all = [...box.querySelectorAll('*')];
+    const kind = (e) => {
+      const t = flat(e);
+      if (!t) return null;
+      const g = t.length < 80 && !e.closest('table') && !e.querySelector('table') && GROUPS.find((x) => x.re.test(t) && AFTER.test(t.replace(x.re, '')));
+      if (g) return { type: 'group', g };
+      if (THEME.test(t)) return { type: 'theme', n: t.match(THEME)[1], long: t.length >= TITLE_MAX };
+      return TAIL.test(t) ? { type: 'tail' } : null;
+    };
+    const kinds = new Map(all.map((e) => [e, kind(e)]));
+    for (const e of all) {
+      const k = kinds.get(e);
+      if (!k || !lineEdge(e, box, 'previousSibling')) continue;
+      if ([...e.querySelectorAll('*')].some((c) => kinds.get(c)?.type === k.type)) continue;
+      if (k.type === 'group') { if (lineEdge(e, box, 'nextSibling')) out.push({ ...k, node: e }); continue; }
+      if (k.type === 'tail') { out.push({ ...k, node: e, keep: true }); continue; }
+      // A paragraph that opens with "THEME n:" and has no bold headline: number it and keep its text whole.
+      if (k.long) { out.push({ ...k, node: e, title: '', strip: true }); continue; }
+      let node = e, title = flat(e).replace(THEME, '');
+      if (!title) { // a bare "THEME n:" badge: the headline is the next bold run, or the rest of a short line
+        let s = e.nextSibling;
+        while (s && blank(s)) s = s.nextSibling;
+        const line = e.parentElement;
+        if (s && /^(B|STRONG)$/.test(s.nodeName)) { node = s; title = flat(s); }
+        else if (line && line !== box && flat(line).length < TITLE_MAX) { node = line; title = flat(line).replace(THEME, ''); }
+      }
+      out.push({ ...k, node, title });
+    }
+    return out;
+  }
+  // Drop the empty shells a cut leaves at its edges, and the email's own colours, so the text reads in light and dark.
+  function tidy(div) {
+    for (const e of [...div.querySelectorAll('*')].reverse()) {
+      if (!flat(e) && !/^(BR|HR|IMG|TD|TH|TR)$/.test(e.nodeName) && !e.querySelector('img,hr')) e.remove();
+    }
+    for (const side of ['firstChild', 'lastChild']) {
+      for (let n = div; n;) {
+        const c = n[side];
+        if (c && (blank(c) || c.nodeName === 'BR')) { c.remove(); continue; }
+        n = c && c.nodeType === 1 ? c : null;
+      }
+    }
+    for (const e of div.querySelectorAll('[style]')) {
+      const w = e.style.fontWeight;
+      e.removeAttribute('style');
+      if (w) e.style.fontWeight = w;
+    }
+    return div;
+  }
+  function firstText(node) {
+    const w = node.ownerDocument.createTreeWalker(node, 4);
+    for (let t = w.nextNode(); t; t = w.nextNode()) if (t.nodeValue.trim()) return t;
+    return null;
+  }
+  function parse(html) {
+    const box = document.createElement('div'); box.innerHTML = html || '';
+    const ms = marks(box);
+    if (!ms.some((m) => m.type === 'group') || !ms.some((m) => m.type === 'theme')) return null;
+    const cut = (from, to) => {
+      const r = document.createRange();
+      if (!from) r.setStart(box, 0); else if (from.keep || from.strip) r.setStartBefore(from.node); else r.setStartAfter(from.node);
+      if (to) r.setEndBefore(to.node); else r.setEnd(box, box.childNodes.length);
+      const d = document.createElement('div'); d.appendChild(r.cloneContents());
+      if (from?.strip) { const t = firstText(d); if (t) t.nodeValue = t.nodeValue.replace(/^\s+/, '').replace(THEME, ''); }
+      return tidy(d);
+    };
+    const groups = [], tail = [];
+    let cur = null;
+    ms.forEach((m, i) => {
+      const body = cut(m, ms[i + 1]);
+      if (m.type === 'group') groups.push(cur = { ...m.g, sub: body, items: [] });
+      else if (m.type === 'tail') tail.push(body);
+      else {
+        if (!cur) groups.push(cur = { id: 'other', label: 'Themes', short: 'Themes', sub: null, items: [] });
+        cur.items.push({ n: m.n, title: m.title, body });
+      }
+    });
+    const lead = cut(null, ms[0]);
+    const head = [...lead.querySelectorAll('*')].find((e) => /^THEMES OF THE DAY\W*$/i.test(flat(e)));
+    if (head) { head.remove(); tidy(lead); } else if (/^(?:\d\.\s*)?THEMES(?: OF THE DAY)?\W*$/i.test(flat(lead))) lead.textContent = '';
+    return { lead, groups: groups.filter((g) => g.items.length || (g.sub && flat(g.sub))), tail };
+  }
+
+  const META = /^(?:why here|next|sources?|also in attention)\s*:/i;
+  // The small line under a theme (why it is here, next date, sources), and a button on its Attention tag.
+  function dress(body, canGo) {
+    for (const e of body.querySelectorAll('p,div,span,small')) {
+      if (META.test(flat(e)) && !e.querySelector('p,div')) e.classList.add('gt-meta');
+    }
+    if (canGo) {
+      const w = document.createTreeWalker(body, 4), hits = [];
+      for (let t = w.nextNode(); t; t = w.nextNode()) if (/also in attention\b/i.test(t.nodeValue)) hits.push(t);
+      for (const t of hits) {
+        const m = t.nodeValue.match(/also in attention\s*:?\s*/i);
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'pill tt-att'; b.dataset.gtGo = 'attention'; b.title = 'Open the Attention tab'; b.textContent = 'Also in Attention';
+        const rest = t.splitText(m.index); rest.nodeValue = ` ${rest.nodeValue.slice(m[0].length)}`;
+        rest.parentNode.insertBefore(b, rest);
+      }
+    }
+    return body.innerHTML;
+  }
+  function topLine(intro) {
+    const box = document.createElement('div'); box.innerHTML = intro || '';
+    const hit = [...box.querySelectorAll('*')].filter((e) => /^TOP LINE\b/i.test(flat(e))).pop();
+    if (!hit) return tidy(box).innerHTML;
+    const r = document.createRange(); r.setStartBefore(hit); r.setEnd(box, box.childNodes.length);
+    const d = document.createElement('div'); d.appendChild(r.cloneContents());
+    return tidy(d).innerHTML;
+  }
+
+  // The whole edition, or null when it is not in the new layout. r: a dash.feeds row; many: print its subject above it;
+  // uid: its place when a day holds more than one; canGo: the Attention tab is on this page.
+  function html(r, { many = false, uid = 0, canGo = false } = {}) {
+    const secs = Array.isArray(r?.sections) ? r.sections : [];
+    const at = secs.findIndex((s) => /\bTHEMES\b/i.test(s?.title || '') && !/CROSS-THEME/i.test(s.title));
+    const p = at < 0 ? null : parse(secs[at].html);
+    if (!p) return null;
+    const key = `${String(r.source || 'g').replace(/[^a-z0-9_-]/gi, '')}-${uid}`;
+    const total = p.groups.reduce((a, g) => a + g.items.length, 0);
+    const item = (t) => `<article class="tt-item gt-item">
+        <p class="tt-text"><span class="tt-n">${esc(t.n)}</span> <b>${esc(t.title)}</b></p>
+        <div class="tt-text gt-body">${dress(t.body, canGo)}</div></article>`;
+    const group = (g, i) => `<section class="card tt-group" id="gt-${key}-${i}"><h3>${esc(g.label)} <span class="muted small">${g.items.length}</span></h3>${
+      g.sub && flat(g.sub) ? `<div class="muted small">${g.sub.innerHTML}</div>` : ''}${g.items.map(item).join('')}</section>`;
+    // The 60-second section is now one counting sentence, which the group counts already say. A longer one is kept, closed.
+    const spent = (s) => /60\s*SECONDS/i.test(s.title || '') && String(s.html || '').replace(/<[^>]*>/g, '').trim().length < TITLE_MAX;
+    const rest = secs.filter((s, i) => i !== at && s && !spent(s));
+    const last = (s) => /TRADE BOOK|POSITIONS|PORTFOLIO/i.test(s.title || '');
+    const card = (s) => `<div class="card"><details><summary><b>${esc(s.title || 'Digest')}</b></summary><div class="rich">${s.html}</div></details></div>`;
+    const top = topLine(r.intro);
+    return `${many ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
+      ${top ? `<div class="card tt-text gt-top">${top}</div>` : ''}
+      <div class="tt-head"><h2 class="sec">Themes of the day</h2>
+        <nav class="tt-jump" aria-label="Jump to a group">${p.groups.map((g, i) => `<button type="button" class="pill" data-gt-jump="gt-${key}-${i}">${esc(g.short)} <b>${g.items.length}</b></button>`).join('')}<span class="muted small">${total} themes</span></nav></div>
+      ${flat(p.lead) ? `<div class="card tt-text gt-top">${p.lead.innerHTML}</div>` : ''}
+      ${p.groups.map(group).join('')}
+      ${p.tail.length ? `<section class="card tt-group gt-tail"><h3>Also today</h3>${p.tail.map((d) => `<div class="tt-text gt-body">${d.innerHTML}</div>`).join('')}</section>` : ''}
+      <div class="section-grid">${rest.filter((s) => !last(s)).concat(rest.filter(last)).map(card).join('')}</div>`;
+  }
+
+  document.addEventListener('click', (e) => {
+    const jump = e.target.closest?.('[data-gt-jump]'), go = e.target.closest?.('[data-gt-go]');
+    // The app keeps its own address, so a jump scrolls instead of changing the page's hash; it stops below the top bar,
+    // which stays on screen and is tall on a phone.
+    const to = jump && document.getElementById(jump.dataset.gtJump);
+    if (to) window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - (document.querySelector('.topbar')?.offsetHeight || 0) - 10, behavior: 'smooth' });
+    if (go) document.querySelector(`#mainTabs [data-tab="${go.dataset.gtGo}"]:not([hidden])`)?.click();
+  });
+  window.MacroDeskGeminiThemes = { html, parse };
+})();

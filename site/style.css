@@ -1189,3 +1189,13 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .tt-src ul { margin: 0; padding-left: 18px; }
 .tt-src li { margin: 0 0 6px; }
 .tt-src a, .tt-text a { overflow-wrap: anywhere; }
+/* Gemini's Themes by the age of the news (23 Dec 2026), in the same look. */
+.tt-jump button { color: var(--ink); background: var(--panel); padding: 3px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.gt-top { padding: 10px 14px; margin-bottom: 10px; max-width: none; }
+.gt-top p { max-width: 940px; }
+.gt-top p, .gt-body p { margin: 0 0 6px; }
+.gt-top :last-child, .gt-body > :last-child { margin-bottom: 0; }
+.gt-body ul, .gt-body ol { margin: 0 0 6px; padding-left: 20px; }
+.gt-body .gt-meta { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.gt-body .tt-att { font-family: inherit; font-size: 12px; }
+.gt-tail .gt-body { margin-top: 8px; }
