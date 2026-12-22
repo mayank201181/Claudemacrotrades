@@ -56,7 +56,7 @@ function load(url, storage = {}, fail = false) {
   d.querySelector('#prevDay').click();
   await until(() => /Older day\./.test(body.textContent), 'previous day');
   // Leaving Themes falls back to Fable, and the button hides.
-  d.querySelector('#mainTabs [data-tab="trades"]').click();
+  d.querySelector('#analyticsTabs [data-tab="trades"]').click();
   assert.equal(b.hidden, true);
   assert.ok(d.querySelector('#modelSeg [data-model="fable"]').classList.contains('active'));
   // A failed read offers a retry and keeps the app up.

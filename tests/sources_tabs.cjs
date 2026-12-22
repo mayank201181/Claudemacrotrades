@@ -45,9 +45,9 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   await until(() => !d.querySelector('#app').hidden, 'owner app');
   const top = visible(d, '#mainTabs button');
   for (const t of ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'next48',
-    'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'deepdive', 'altdata']) assert.ok(!top.includes(t), t + ' left the top bar');
-  // 21 Dec 2026: Themes, Trades, Attention, Analytics, Research, Countries, Asia flows, Sources, Health.
-  assert.deepEqual(top, ['themes', 'trades', 'attention', 'analytics', 'research', 'countries', 'asiaflows', 'sources', 'health']);
+    'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata']) assert.ok(!top.includes(t), t + ' left the top bar');
+  // 22 Dec 2026: Attention is the second tab and Trades moved under Analytics; Themes test is the owner's trial page.
+  assert.deepEqual(top, ['themes', 'attention', 'themestest', 'analytics', 'research', 'countries', 'asiaflows', 'sources', 'health']);
   for (const r of ['#sourceTabs', '#analyticsTabs', '#researchTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');
 
   // Analytics opens its first visible tab, Research its own row; each row shows only with its group.

@@ -1155,3 +1155,37 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
   .mv-table thead th:first-child { width: 30%; }
   .mv-table small { font-size: .69rem; }
 }
+
+/* Themes test (22 Dec 2026): one page, every item with its own Sources button. */
+.tt-head h2 { margin-bottom: 4px; }
+.tt-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 12px; }
+.tt-jump a { color: var(--ink); text-decoration: none; padding: 3px 10px; font-size: 13px; }
+.tt-fold { padding: 8px 14px; margin-bottom: 8px; }
+.tt-fold > summary { cursor: pointer; }
+.tt-levels { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 14px; }
+.tt-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.tt-table th { text-align: left; padding: 8px 6px 4px; }
+.tt-table td { padding: 4px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+.tt-time { white-space: nowrap; color: var(--muted); }
+.tt-group { margin-top: 12px; }
+.tt-group h3 { margin: 0 0 4px; font-size: 17px; }
+.tt-item { border-top: 1px solid var(--line); padding: 12px 0 10px; }
+.tt-text, .tt-late, .tt-src .rich { max-width: 940px; }
+.tt-item p { margin: 0 0 6px; }
+.tt-text { line-height: 1.5; }
+.tt-n { display: inline-block; min-width: 1.6em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tt-new { color: var(--accent); border-color: var(--accent); }
+.tt-late { border-left: 3px solid var(--accent); padding-left: 10px; }
+.tt-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; }
+.tt-tags .pill { white-space: normal; font-family: inherit; font-size: 12px; line-height: 1.4; }
+.tt-mv { background: var(--panel-2); }
+button.tt-att { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); cursor: pointer; text-align: left; }
+.tt-src > summary { cursor: pointer; list-style: none; }
+.tt-src > summary::-webkit-details-marker { display: none; }
+.tt-btn { display: inline-block; border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px; font-size: 13px; background: var(--panel-2); }
+.tt-src[open] .tt-btn { border-color: var(--accent); }
+.tt-src .rich { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--line); }
+.tt-src h4 { margin: 10px 0 2px; font-size: 13px; color: var(--muted); }
+.tt-src ul { margin: 0; padding-left: 18px; }
+.tt-src li { margin: 0 0 6px; }
+.tt-src a, .tt-text a { overflow-wrap: anywhere; }
