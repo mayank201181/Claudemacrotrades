@@ -479,11 +479,15 @@ class Corpus:
         return [(hits[k],) + self.lines[k] for k in best]
 
 
+# Earlier editions, layout templates, the spec and the rules are never evidence for a number, wherever they are saved.
+NOT_SOURCE = re.compile(r"template|macro_takeaways|previous_edition|prev_edition|mt_spec|(?:^|_)rules?(?:_|\.)|opus_mt_|completeness", re.I)
+
+
 def source_files(dirs):
     out = []
     for d in dirs:
         found = [d] if os.path.isfile(d) else [os.path.join(r, f) for r, _, fs in os.walk(d) for f in fs]
-        out += [p for p in sorted(found) if re.search(r"\.(txt|md|csv|tsv|json|html?|xml)$", p, re.I) and os.path.getsize(p) <= MAX_FILE]
+        out += [p for p in sorted(found) if re.search(r"\.(txt|md|csv|tsv|json|html?|xml)$", p, re.I) and not NOT_SOURCE.search(os.path.basename(p)) and os.path.getsize(p) <= MAX_FILE]
     return out
 
 
@@ -553,7 +557,7 @@ class Sources:
 
     def text(self, path):
         real = os.path.realpath(path)
-        if not any(real == r or real.startswith(r + os.sep) for r in self.roots) or not os.path.isfile(real):
+        if NOT_SOURCE.search(os.path.basename(real)) or not any(real == r or real.startswith(r + os.sep) for r in self.roots) or not os.path.isfile(real):
             return None
         if real not in self.cache:
             raw = read(real)

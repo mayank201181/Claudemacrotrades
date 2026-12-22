@@ -183,3 +183,11 @@ def test_missing_input_is_exit_one(tmp_path, monkeypatch, capsys):
     argv = edition(tmp_path)
     argv[3] = str(tmp_path / "nope.html")
     assert run(argv, monkeypatch, capsys)[0] == 1
+
+
+def test_an_earlier_edition_is_never_a_source(tmp_path):
+    for name in ("template_full.html", "macro_takeaways_opus_2026-12-21_full.html", "opus_mt_spec_v1.txt", "rules.json"):
+        (tmp_path / name).write_text("the 10-year was 5.02")
+    (tmp_path / "market_pack.md").write_text("10-year 5.02")
+    assert [os.path.basename(p) for p in fc.source_files([str(tmp_path)])] == ["market_pack.md"]
+    assert fc.Sources([str(tmp_path)]).text(str(tmp_path / "template_full.html")) is None
