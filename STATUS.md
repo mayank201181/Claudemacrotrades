@@ -2173,6 +2173,9 @@ a compliance view). Details in `docs/history.md`.
     reset early Sun 27 Dec SGT, 1,719 credits unused. A daily scan costs 4.5-7.4%, a confirm run about 3.4%, a large
     one-off study or build 10-16%. Advice given: don't buy more; daily run trimmed to about 12 topics and 2-3 confirm
     tests, and it reads the % left first. The analytics tabs run on scheduled code, not Astra.
+    GEMINI TRIAL 22 Dec (Carbon): matched on calculations from a supplied file. On the same 18 topics as D08 with its own
+    data it computed 9 fully, 7 partly, 2 not, needed approvals, and got December returns wrong for 6 of 7 Asian
+    indices (Astra 7 of 7 right). So Astra stays on the research; Gemini is a second check on supplied files only.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
