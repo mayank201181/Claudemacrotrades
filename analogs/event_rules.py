@@ -72,6 +72,13 @@ def expected_session(code, shut, zone, now=None):
     return cal.date_to_session(day, direction="previous")
 
 
+def next_due(code, shut, zone, last):
+    """UTC time at which the session after `last` is complete, so readers can tell when these closes expire."""
+    cal = xc.get_calendar(code, start=last - pd.Timedelta(days=10), end=last + pd.Timedelta(days=30))
+    day = cal.next_session(last)
+    return pd.Timestamp(f"{day:%Y-%m-%d} {shut}", tz=zone).tz_convert("UTC").strftime("%Y-%m-%dT%H:%MZ")
+
+
 def fed_direction(dff, index):
     """+1 if the last policy move of 0.15 points or more over 60 calendar days was up, -1 if down, known a day later."""
     d = dff.rolling(5).median()
@@ -178,7 +185,8 @@ def text(rows, meta):
     out.append(f"Live now: {len(live)} of {len(rows)} market and setup pairs")
     for r in live:
         a, h = r["all"], r["fed_hiking"]
-        out.append(f"\n{r['market']} · {r['setup']} · last {r['last_trigger']} · closes to {meta['asof'][r['market']]}")
+        out.append(f"\n{r['market']} · {r['setup']} · last {r['last_trigger']} · closes to "
+                   f"{meta['asof'][r['market']]} · next close due {meta['next_due'][r['market']]}")
         for label, d in (("All cases", a), ("Fed's last move was a hike", h)):
             bits = [f"{k} {d[k]['up']}/{d[k]['n']} up, median {pct(d[k]['median'])} (usual {d[k]['usual_up']}% up, "
                     f"{pct(d[k]['usual_median'])})" for k in HORIZONS if d[k]["n"]]
@@ -196,7 +204,7 @@ def build():
     raw = fetch(FRED).decode().splitlines()[1:]
     pairs = [ln.split(",") for ln in raw if re.match(r"\d{4}-\d\d-\d\d,-?[\d.]+$", ln)]
     dff = pd.Series([float(b) for _, b in pairs], index=pd.to_datetime([a for a, _ in pairs]))
-    rows, asof, failed = [], {}, []
+    rows, asof, due_next, failed = [], {}, {}, []
     for name, (symbol, _, shut, zone, code) in MARKETS.items():
         try:
             s = closes(symbol, shut, zone)
@@ -206,8 +214,10 @@ def build():
             if s.index[-1] < due:  # An old history would keep an old setup "live".
                 failed.append(f"{name} (stale: last close {s.index[-1]:%Y-%m-%d}, due {due:%Y-%m-%d})")
                 continue
-            rows += study(name, s, dff)
+            found = study(name, s, dff)
+            due_next[name] = next_due(code, shut, zone, s.index[-1])
             asof[name] = str(s.index[-1].date())
+            rows += found
         except Exception as e:  # One market must not cost the others; it is named in the output.
             failed.append(f"{name} ({type(e).__name__})")
     if "SPX" not in asof:
@@ -215,7 +225,7 @@ def build():
     now = datetime.now(timezone.utc)
     meta = {"built_utc": now.strftime("%Y-%m-%dT%H:%MZ"),
             "built_sgt": (now + timedelta(hours=8)).strftime("%a %d %b %Y %H:%M"),
-            "asof": asof, "fed_funds_to": str(dff.index[-1].date()), "failed": failed}
+            "asof": asof, "next_due": due_next, "fed_funds_to": str(dff.index[-1].date()), "failed": failed}
     return {"meta": meta, "rows": rows}
 
 

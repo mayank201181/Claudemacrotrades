@@ -542,7 +542,16 @@ def event_analogs(today, now):
         age = (now.replace(tzinfo=None) - built).total_seconds() / 3600
         # Friday night's edition serves the weekend and Monday morning.
         limit = 80 if today.weekday() in (5, 6, 0) else 30
-        out = [f"### {title}", txt.rstrip()] if 0 <= age + .1 <= limit else [
+        body, *blocks = txt.rstrip().split("\n\n")
+        keep, old = [], []
+        for block in blocks:  # A build that failed this morning leaves yesterday's file: judge each market's closes.
+            due = re.search(r"next close due (\d{4}-\d\d-\d\dT\d\d:\d\d)Z", block.split("\n")[0])
+            late = due is None or now.replace(tzinfo=None) >= (
+                dt.datetime.strptime(due.group(1), "%Y-%m-%dT%H:%M") + dt.timedelta(hours=8))
+            (old if late else keep).append(block)
+        if old:
+            body += "\nSTALE, WITHHELD (a newer close is due): " + "; ".join(b.split(" · last")[0] for b in old)
+        out = [f"### {title}", "\n\n".join([body] + keep)] if 0 <= age + .1 <= limit else [
             f"### {title}: built {m.group(1)} SGT, OLDER THAN {limit} H, not inlined"]
     except Exception as e:  # noqa: BLE001
         out = [f"### {title}: not available ({type(e).__name__})"]

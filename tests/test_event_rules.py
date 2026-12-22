@@ -52,7 +52,8 @@ def test_live_case_is_not_scored(monkeypatch):
     dff = pd.Series(1., index=pd.date_range("1999-01-01", "2010-01-01"))
     row = next(r for r in er.study("SPX", series(v), dff) if r["setup"].startswith("Up 5%"))
     assert row["live"] and len(row["cases"]) == 1 and row["all"]["12m"]["n"] == 1
-    out = er.text([row], {"built_sgt": "Tue 22 Dec 2026 06:10", "failed": ["HSI (X)"], "asof": {"SPX": "2026-12-21"}})
+    out = er.text([row], {"built_sgt": "Tue 22 Dec 2026 06:10", "failed": ["HSI (X)"], "asof": {"SPX": "2026-12-21"},
+                         "next_due": {"SPX": "2026-12-22T21:30Z"}})
     assert "[anecdote]" in out and "HSI (X)" in out and "no finished case" in out
 
 
@@ -66,13 +67,18 @@ def test_unfinished_bar_is_dropped(monkeypatch):
 
 
 def test_bundle_section_withholds_old_text(monkeypatch):
-    monkeypatch.setattr(bundle, "get_text", lambda *a, **k: "X — built Tue 22 Dec 2026 06:10 SGT, body")
+    monkeypatch.setattr(bundle, "get_text", lambda *a, **k: (
+        "X — built Tue 22 Dec 2026 06:10 SGT, body\n\nSPX · Up · last 2026-12-21 · closes to 2026-12-21 · next close due "
+        "2026-12-22T21:30Z\n  All cases: seen\n"))
     monkeypatch.setattr(bundle, "get", lambda *a, **k: {"summary": {
         "as_of": "2026-12-21", "n": 4, "sessions": 28, "through": "2027-01-29", "median": 1.5, "low": -2.0, "note": "N.",
         "cases": [{"label": "Flat or higher", "n": 4, "final": 1.5}]}})
     now = dt.datetime(2026, 12, 22, 6, 46)
     out = "\n".join(bundle.event_analogs(now.date(), now))
-    assert "body" in out and "4 past dates" in out
+    assert "body" in out and "All cases: seen" in out and "WITHHELD" not in out and "4 past dates" in out
+    # The next morning's build failed: the file is 24.6 hours old but Tuesday's close is due.
+    next_day = "\n".join(bundle.event_analogs((now + dt.timedelta(days=1)).date(), now + dt.timedelta(days=1)))
+    assert "WITHHELD" in next_day and "SPX · Up" in next_day and "All cases" not in next_day
     late = now + dt.timedelta(days=2)
     assert "OLDER THAN 30 H" in "\n".join(bundle.event_analogs(late.date(), late))
     def down(*a, **k):
@@ -95,3 +101,7 @@ def test_stale_history_is_withheld(monkeypatch):
     out = er.build()
     assert "NIKKEI" not in out["meta"]["asof"] and "SPX" in out["meta"]["asof"]
     assert any(f.startswith("NIKKEI (stale") for f in out["meta"]["failed"])
+
+
+def test_next_due_skips_the_holiday():
+    assert er.next_due("XNYS", "16:30", "America/New_York", pd.Timestamp("2026-12-24")) == "2026-12-28T21:30Z"
