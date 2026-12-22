@@ -38,7 +38,7 @@ WORKFLOW = dict(technicals="technicals.yml", hybrid="hybrid.yml", vol="vol.yml",
                 seasonality="seasonality.yml", analogs="analogs.yml", **{"technicals-h4": "technicals_h4.yml"})
 TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers", countries="Countries",
            cftc="CFTC", trend="Trend", history="History", alt="Alt data", flows="Flows", asiaflows="Asia flows",
-           seasonality="Seasonality", analogs="Analogs", **{"technicals-h4": "Technicals 4H"})
+           seasonality="Seasonality", moves="Moves", analogs="Analogs", **{"technicals-h4": "Technicals 4H"})
 # The 06:07 SGT push starts the jobs after the 17:00 New York close; give them until 07:15 SGT before the new
 # session counts as due. Before that the previous session is the bar.
 DUE_SGT = (7, 15)
@@ -278,13 +278,14 @@ def series_build(doc, now):
 def publication_tab(branch, doc, now):
     """Monitor these public editions. The hourly 4H edition is re-run here; Seasonality once History is known."""
     now = now.astimezone(UTC)
-    if branch == "seasonality":
-        # The derived artifact follows History. Match the site's 20:00 NY grace.
+    if branch in ("seasonality", "moves"):
+        # Both derived files follow History. Match the site's 20:00 NY grace. When its own step fails, Attention >
+        # Moves keeps the last good file, so only the date tells.
         ny = now.astimezone(ZoneInfo("America/New_York"))
         due = prior_close(ny.date() + timedelta(days=int(ny.hour >= 20)), "FX", "daily")
-        built = datetime.fromisoformat(doc["generated"])
+        built = datetime.fromisoformat(doc["built_at" if branch == "moves" else "generated"])
         observed = iso(doc["asof"])
-        rows = len(doc["series"])
+        rows = len(doc["rows" if branch == "moves" else "series"])
         if observed > prior_close(ny.date() + timedelta(days=int(ny.hour >= 17)), "FX", "daily"):
             raise ValueError("Future close")
     elif branch == "analogs":
@@ -548,9 +549,10 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
             tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=None,
                              error=f"Check unavailable ({type(e).__name__})", repair=None))
     meta = None
-    for branch, name in (("seasonality", "meta.json"), ("analogs", "index.json"), ("technicals-h4", "h4.json")):
+    for branch, path in (("seasonality", "seasonality-data/meta.json"), ("moves", "seasonality-data/moves.json"),
+                         ("analogs", "analogs-data/index.json"), ("technicals-h4", "technicals-h4-data/h4.json")):
         try:
-            doc = get(f"{RAW}/{branch}-data/{name}")
+            doc = get(f"{RAW}/{path}")
             tabs.append(publication_tab(branch, doc, now))
             if branch == "seasonality":
                 meta = doc

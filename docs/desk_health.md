@@ -14,16 +14,16 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
   starts no `workflow_run`). A tab that is current but still has 10 or more lines one session behind
   (`source_lag` / `no_new_fx_observation`: the 06:07 run beat the sources to the New York close) is re-run once per
   Singapore day from 08:00 SGT, inside the same cap; Vol's waits for a Hybrid run started in the same round. Publishes `health-data/health.json`: dates, counts and series ids only, no levels.
-- **Report-only checks** cover the Seasonality artifact after 20:00 New York on desk FX sessions, the weekly
-  Analogs edition after Sunday's 02:37 UTC run plus its 75-minute window, and 4H Technicals using the app's
-  three-hour limit (30 hours on Saturday and before 23:00 Sunday UTC). 4H is re-run once 75 minutes old. Seasonality's
-  publisher is dispatched when History has finished a newer session than the public edition (22 Dec 2026). Analogs
-  never requests a dispatch.
+- **Report-only checks** cover the Seasonality artifact and the Moves file beside it (Attention > Moves, since 23 Dec
+  2026) after 20:00 New York on desk FX sessions, the weekly Analogs edition after Sunday's 02:37 UTC run plus its
+  75-minute window, and 4H Technicals using the app's three-hour limit (30 hours on Saturday and before 23:00 Sunday
+  UTC). 4H is re-run once 75 minutes old. Seasonality's publisher, which carries Moves too, is dispatched when History
+  has finished a newer session than the public edition (22 Dec 2026). Analogs never requests a dispatch.
 - **No extra tab**. `site/health.js` puts “⚠” on a button for a late or missing publication, a failed job or an
-  unknown check. Flows is on Drivers. The 4H feed is on both Technicals and Trend. A missing or invalid receipt,
-  a timestamp more than five minutes ahead, or over two hours without an update (four missed half-hourly checks)
-  means freshness is unknown. The tooltip distinguishes this from a late publication. A re-run is shown only
-  when the repair log confirms a dispatch on that check.
+  unknown check. Flows is on Drivers, Moves on Attention. The 4H feed is on both Technicals and Trend. A missing or
+  invalid receipt, a timestamp more than five minutes ahead, or over two hours without an update (four missed
+  half-hourly checks) means freshness is unknown. The tooltip distinguishes this from a late publication. A re-run is
+  shown only when the repair log confirms a dispatch on that check.
 - **Morning check 07:55 SGT** (Claude task, see STATUS): reads `health.json` and the database-fed tabs (Themes,
   Trades, Grok, Positioning, marks) and emails the owner only when something is wrong or newly broken.
 
