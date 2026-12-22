@@ -24,6 +24,7 @@ import math
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
+from functools import partial
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
@@ -288,6 +289,12 @@ def pick(books):
     return max(fresh, key=lambda k: sum(fresh[k][2][-5:]))
 
 
+def single(asof, sid, group, name, meta, d, c, calendar, contract=""):
+    """[row] of a market read for this page alone, or [] with less than a month of closes."""
+    s = core.Series(dict(meta, id=sid), d, c)
+    return [row(sid, group, name, s, calendar, asof, contract=contract)] if s.n >= 22 else []
+
+
 def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=feeds.sgx):
     """(rows, names of what did not load, what the next run needs from this one)."""
     if mp is None:
@@ -296,7 +303,7 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
     now = now or datetime.now(timezone.utc).timestamp()
     today = datetime.fromtimestamp(now, timezone.utc).date()
     start = today - timedelta(days=250)
-    kept = {}
+    kept, made = {}, partial(single, asof)
 
     def load(symbol, adjusted=False, ny_cut=True):
         for wait in (0, 2, 5):
@@ -309,10 +316,6 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
             except Exception:  # noqa: BLE001 - the caller reports the market as missing
                 pass
         return None
-
-    def made(sid, group, name, meta, d, c, calendar, contract=""):
-        s = core.Series(dict(meta, id=sid), d, c)
-        return [row(sid, group, name, s, calendar, asof, contract=contract)] if s.n >= 22 else []
 
     def future(root):
         read = (lambda s: sgx(s.split(".")[0])) if root in SGX else load
@@ -372,6 +375,31 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
 
 
 # ---- build ------------------------------------------------------------------------------------------------------
+def edition(items, missing, asof):
+    """The published table, from every row that was read."""
+    # One row per market: the official curve and the benchmark can both exist. A row that can be ranked beats one that
+    # cannot, then the newer close up to the edition's own day, then the source read for this page: a settlement of
+    # that day rather than a midday fixing of that day or the next.
+    best = {}
+    for x in items:
+        filled = sum(v is not None for v in x["sigma"])
+        key, rank = (x["group"], x["name"]), (filled > 0, min(x["last"], asof), filled)
+        if key not in best or rank >= best[key][0]:
+            best[key] = rank, x
+    items = [x for _, x in best.values()]
+    short = [x for x in items if all(v is None for v in x["sigma"])]
+    late = [x for x in items if x not in short and x["behind"] > MAX_BEHIND]
+    ranked = [x for x in items if x not in short and x not in late]
+    if len(ranked) < 100:
+        raise ValueError(f"Only {len(ranked)} markets measured")
+    brief = lambda x: dict(name=x["name"], group=x["group"], last=x["last"])  # noqa: E731
+    return dict(version=1, asof=asof, built_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                horizons=list(HORIZONS), base=[BASE[h] for h in HORIZONS], count=len(ranked),
+                rows=sorted(ranked, key=lambda x: (x["group"], x["name"])),
+                late=[brief(x) for x in late], short=[brief(x) for x in short],
+                missing=[x for x in missing if not any(r["name"] == x for r in ranked)])
+
+
 def build(index, rows, extra=outside_rows, swaps=moves_swaps.replace):
     """(moves.json, what the next run needs from this one)."""
     asof = date.fromisoformat(index["asof"])
@@ -406,34 +434,18 @@ def build(index, rows, extra=outside_rows, swaps=moves_swaps.replace):
         add(meta, "Rates", name, d, c, doubt)
     more, missing, kept = extra(asof)
     items.extend(more)
-    # One row per market: the official curve and the benchmark can both exist. A row that can be ranked beats one that
-    # cannot, then the newer close up to the edition's own day, then the source read for this page: a settlement of
-    # that day rather than a midday fixing of that day or the next.
-    best = {}
-    for x in items:
-        filled = sum(v is not None for v in x["sigma"])
-        key, rank = (x["group"], x["name"]), (filled > 0, min(x["last"], index["asof"]), filled)
-        if key not in best or rank >= best[key][0]:
-            best[key] = rank, x
-    items = [x for _, x in best.values()]
-    short = [x for x in items if all(v is None for v in x["sigma"])]
-    late = [x for x in items if x not in short and x["behind"] > MAX_BEHIND]
-    ranked = [x for x in items if x not in short and x not in late]
-    if len(ranked) < 100:
-        raise ValueError(f"Only {len(ranked)} markets measured")
-    brief = lambda x: dict(name=x["name"], group=x["group"], last=x["last"])  # noqa: E731
-    return dict(version=1, asof=index["asof"], built_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                horizons=list(HORIZONS), base=[BASE[h] for h in HORIZONS], count=len(ranked),
-                rows=sorted(ranked, key=lambda x: (x["group"], x["name"])),
-                late=[brief(x) for x in late], short=[brief(x) for x in short],
-                missing=[x for x in missing if not any(r["name"] == x for r in ranked)]), kept
+    return edition(items, missing, index["asof"]), kept
+
+
+def save(out: Path, doc, kept):
+    out.mkdir(parents=True, exist_ok=True)
+    for name, body in (("moves.json", doc), ("moves_kept.json", kept)):
+        (out / name).write_text(json.dumps(body, separators=(",", ":"), allow_nan=False))
 
 
 def write(index, rows, out: Path, extra=outside_rows, swaps=moves_swaps.replace):
     doc, kept = build(index, rows, extra, swaps)
-    out.mkdir(parents=True, exist_ok=True)
-    for name, body in (("moves.json", doc), ("moves_kept.json", kept)):
-        (out / name).write_text(json.dumps(body, separators=(",", ":"), allow_nan=False))
+    save(out, doc, kept)
     return doc
 
 

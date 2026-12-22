@@ -2,6 +2,9 @@
 from datetime import date, datetime
 import json
 import math
+import os
+from pathlib import Path
+import subprocess
 from types import SimpleNamespace
 from urllib.error import HTTPError
 
@@ -9,7 +12,7 @@ import numpy as np
 import pytest
 
 from scripts.marketpack import marketpack
-from seasonality import core, moves, moves_feeds as feeds, moves_swaps
+from seasonality import core, moves, moves_feeds as feeds, moves_late, moves_swaps
 
 
 def series(closes, end="2026-12-21", **meta):
@@ -550,6 +553,59 @@ def test_christmas_eve_is_no_eurex_session_even_if_listed(monkeypatch):
         assert len(feeds.path(moved)) == len(moved)
 
 
+def test_a_late_settlement_joins_the_edition_that_was_built_without_it(monkeypatch, tmp_path):
+    monkeypatch.setattr(feeds, "EUREX", dict(FGBL=(1, "Germany 10Y"), FBTP=(2, "Italy 10Y")))
+    monkeypatch.setattr(feeds, "EUREX_GAPS", (("Italy-Germany 10Y spread", "FBTP", "FGBL"),))
+    closes = series(zigzag(100, 1.0))
+    kept = dict(front=dict(FGBL="20270308", FBTP="20270308"), bonds={}, moves={
+        p: dict(front={str(d): float(m) for d, m in zip(closes.d[1:], np.diff(closes.c) * k)}) for p, k in (("FGBL", 1), ("FBTP", 2))})
+    fixing = moves.row("DE", "Bonds", "Germany 10Y yield", series(zigzag(100, 1.0), end="2026-12-22"), "XETR",
+                       date(2026, 12, 22), contract="midday fixing")
+    stale = moves.row("OLD", "Bonds", "Peru 10Y yield", series(zigzag(100, 1.0), end="2026-11-30"), "", date(2026, 12, 22))
+    before = [r for x in feeds.kept_rows(kept) for r in moves.single(date(2026, 12, 22), *x) if x[0] != "FGBL"]
+    doc, _ = moves.build(dict(asof="2026-12-22"), enough_rows(), lambda _: ([fixing, stale, *before], ["LME tin"], {}), no_new_swaps)
+    moves.save(tmp_path, doc, kept)
+    asked, days, moved = [], ["2026-12-21"], dict(FGBL=3.0)
+
+    def published():
+        return [json.loads((tmp_path / name).read_text()) for name in ("moves.json", "moves_kept.json")]
+
+    def read(product):
+        asked.append(product)
+        return days, {}
+
+    def refresh(kept):
+        asked.append("all")
+        for p, move in moved.items():
+            kept["moves"][p]["front"]["2026-12-22"] = move
+
+    def blocked(product):
+        raise OSError
+
+    def euro():
+        names = ("Germany 10Y yield", "Italy 10Y yield", "Italy-Germany 10Y spread")
+        rows = published()[0]["rows"]
+        assert [r for r in rows if r["name"] not in names] == [r for r in doc["rows"] if r["name"] not in names]
+        return [(r["last"][-2:], r["move"][0], r["contract"]) for n in names for r in rows if r["name"] == n]
+
+    built = euro()
+    assert [x[0] for x in built] == ["22", "21", "21"] and built[0][2] == "midday fixing"
+    # Refused, or not out yet: one call and nothing changes. Then the Bund's comes before Italy's.
+    assert moves_late.main(tmp_path, blocked, refresh, 0) == 75 and moves_late.main(tmp_path, read, refresh, 0) == 75
+    assert published() == [doc, kept] and asked == ["FBTP"]
+    days.append("2026-12-22")
+    assert moves_late.main(tmp_path, read, refresh, 0) == 75 and euro() == [("22", 3, "FGBLH27"), *built[1:]]
+    moved["FBTP"] = 8.0
+    assert moves_late.main(tmp_path, read, refresh, 0) == 0
+    assert euro() == [("22", 3, "FGBLH27"), ("22", 8, "FBTPH27"), ("22", 5, "FBTPH27 FGBLH27")]
+    new = published()[0]
+    assert all(new[k] == doc[k] for k in ("asof", "count", "late", "short", "missing")) and new["late"][0]["name"] == "Peru 10Y yield"
+    # With all of them in it the edition is left alone, and so is one of a day on which Eurex was shut.
+    asked.clear()
+    assert moves_late.main(tmp_path, read, refresh, 0) == 0 and published()[0] == new and not asked
+    assert moves_late.missing(dict(asof="2026-12-25"), dict(moves={}))[0] == "2026-12-23"
+
+
 def test_a_missing_settlement_ends_the_futures_history_there():
     assert feeds.path({"2026-12-15": 5, "2026-12-17": 2, "2026-12-18": 1, "2026-12-21": -4}) == {
         "2026-12-17": 7, "2026-12-18": 8, "2026-12-21": 4}
@@ -579,3 +635,37 @@ def test_a_failed_build_republishes_the_last_edition(monkeypatch, tmp_path):
     moves.keep_last(tmp_path / "out")
     assert (tmp_path / "out/moves.json").read_text() == "moves.json"
     assert (tmp_path / "out/moves_kept.json").read_text() == "moves_kept.json"
+
+
+def test_the_wait_publishes_what_comes_and_yields_to_a_history_run(tmp_path):
+    def git(*what, folder="seed"):
+        return subprocess.run(["git", "-C", str(tmp_path / folder), "-c", "user.name=x", "-c", "user.email=x@x", *what],
+                              check=True, capture_output=True, text=True).stdout.strip()
+
+    for folder in ("remote", "seed", "bin"):
+        (tmp_path / folder).mkdir()
+    git("init", "-q", "--bare", folder="remote")
+    git("init", "-q", "-b", "seasonality-data")
+    (tmp_path / "seed/moves.json").write_text("0")
+    git("add", "-A")
+    git("commit", "-q", "-m", "edition")
+    git("push", "-q", str(tmp_path / "remote"), "HEAD:seasonality-data")
+    # Stands in for seasonality.moves_late: not out, some of them, all of them, then a crash.
+    for name, text in (("gh", 'cat busy; [ -s busy ]'), ("python", 'read -r code body <<< "$(head -1 plan)"; sed -i 1d plan; '
+                                            '[ -z "$body" ] || echo "$body" > "$3/moves.json"; exit "$code"')):
+        (tmp_path / "bin" / name).write_text("#!/usr/bin/env bash\n" + text + "\n")
+        (tmp_path / "bin" / name).chmod(0o755)
+    (tmp_path / "plan").write_text("75\n75 some\n0 all\n1\n")
+    script = Path(__file__).resolve().parents[1] / "scripts/moves_late.sh"
+
+    def wait(busy):
+        (tmp_path / "busy").write_text(busy)
+        code = subprocess.run(["bash", str(script)], cwd=tmp_path, capture_output=True, env=dict(
+            os.environ, PATH=f"{tmp_path}/bin:{os.environ['PATH']}", GITHUB_REPOSITORY="o/r", GH_TOKEN="x", EVERY="0",
+            REMOTE=str(tmp_path / "remote"))).returncode
+        return code, git("rev-list", "--count", "seasonality-data", folder="remote"), git("show", "seasonality-data:moves.json", folder="remote")
+
+    assert wait("1") == (0, "1", "0")                  # a History run is on
+    assert wait("") == (0, "1", "0")                   # GitHub does not say: asked again, nothing touched
+    assert wait("0") == (0, "3", "all")
+    assert wait("0") == (1, "3", "all")

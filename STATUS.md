@@ -3113,6 +3113,10 @@ a compliance view). Details in `docs/history.md`.
     without it the next runs start again from `seasonality/moves_seed.json`. In the seed, days before the futures' own history
     are official daily changes, and Switzerland from 1 to 16 Dec 2026 is its future's path fitted to the bank's levels at both
     ends (the bank's December file replaces it in early January).
+    EUREX COMES LATE: the settlements of 22 Dec were not on its site at 22:20 UTC, an hour before the morning build. When a build
+    misses them, Germany shows the midday fixing and France, Italy and Spain the session before; `moves_late.yml`, started by
+    the publisher after each edition, then asks every 20 minutes for five hours and puts only those rows into the edition
+    already published. It ends at once when none are missing, and leaves the day to a History run that is on.
     SWAP RATES (`seasonality/moves_swaps.py`) are read from DTCC's trades on every run, 140 days of reports in about 45 seconds,
     not from History's medians: trades on trading venues only (bilateral ones within 5bp of them), one vote per venue and second,
     strays more than 10bp from their neighbours in time out, then the median from 15:00 to 17:00 local or of the last three
