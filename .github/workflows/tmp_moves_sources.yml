@@ -29,13 +29,9 @@ jobs:
           from datetime import date
           from seasonality import moves, moves_feeds as feeds
           t = time.time()
-          rows, missing, _ = moves.outside_rows(date(2026, 12, 21), eurex=lambda k: k)
+          rows, missing, _ = moves.outside_rows(date(2026, 12, 21), renew=feeds.korea)
           print(len(rows), "rows in", round(time.time() - t), "s; missing:", missing)
-          for product in ("FBTP", "CONF"):
-              try:
-                  days, latest = feeds.settlements(product)
-                  print(product, len(days), "days to", days[-1], len(latest), "contracts")
-              except Exception as exc:
-                  print(product, type(exc).__name__, getattr(exc, "code", ""))
-              time.sleep(30)
+          for r in rows:
+              if r["id"][:2] in ("SG", "KT", "HK", "ID", "PH", "TH", "LM", "FE", "TF") or r["id"] in ("CLZ", "BZZ"):
+                  print(r["name"], r["last"], r["move"])
           PY

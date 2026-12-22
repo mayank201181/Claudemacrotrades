@@ -3,38 +3,43 @@
 Each reader yields (id, group, name, meta, dates, values, calendar) in the publisher's unit. The values stay inside
 the job: what is published are moves and dates only.
 
+Two sources give only a few days a call, so a run asks for the days it has not seen and the rest is kept between runs
+(moves_seed.json at first, then moves_kept.json beside moves.json), as daily changes in yield and never a price:
+Eurex, one product and one day a call with 30 seconds between calls, and the Bank of Korea, ten rows a call.
+
 Italy and Switzerland have no free daily yield (their central banks release the month's days in one batch), so their
 rows come from Eurex bond futures: each settlement is turned into the yield of the contract's own notional 6% bond.
-Eurex serves one product and one day per call and asks for 30 seconds between calls, so a run asks only for the days
-it has not seen. What it keeps between runs (eurex_seed.json at first, then moves_kept.json beside moves.json) is each
-contract's daily change in yield, never a price.
 """
 from __future__ import annotations
 
 import csv
 import io
 import json
+import re
 import time
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timedelta
+from functools import partial
 from http.client import HTTPException
 from pathlib import Path
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from scripts.freshness import lag
 
 BP = dict(asset_class="Rates", unit="bp")
-SEED = Path(__file__).with_name("eurex_seed.json")
+SEED = Path(__file__).with_name("moves_seed.json")
 PUBLISHED = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/"
 FAILED = (OSError, HTTPException, KeyError, IndexError, TypeError, ValueError)
 SPANISH = dict(ENE=1, FEB=2, MAR=3, ABR=4, MAY=5, JUN=6, JUL=7, AGO=8, SEP=9, OCT=10, NOV=11, DIC=12)
 
 
-def fetch(url, timeout=40, waits=(0, 3, 10)):
+def fetch(url, timeout=40, waits=(0, 3, 10), form=None):
+    query = Request(url, urlencode(form).encode() if form else None, {"User-Agent": "Mozilla/5.0", "Accept": "*/*"})
     for wait in waits:
         time.sleep(wait)
         try:
-            with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "*/*"}), timeout=timeout) as r:
+            with urlopen(query, timeout=timeout) as r:
                 return r.read()
         except (OSError, HTTPException) as exc:
             error = exc
@@ -103,8 +108,93 @@ def vstoxx(start):
     yield "V2TX", "Vol", "Euro Stoxx 50 VSTOXX", dict(asset_class="Vol", unit="vol_pt"), days, values, "XETR"
 
 
+# ---- Asia ---------------------------------------------------------------------------------------------------------
+def singapore(start):
+    """MAS benchmark yields, the average of the primary dealers' closing bids."""
+    url = "https://eservices.mas.gov.sg/statistics/fdanet/BenchmarkPricesAndYields.aspx"
+    page, today, name = fetch(url).decode("utf-8", "replace"), date.today(), "ctl00$ContentPlaceHolder1$"
+    form = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', page))
+    form |= {name + k: v for k, v in dict(
+        StartYearDropDownList=start.year, StartMonthDropDownList=start.month, EndYearDropDownList=today.year,
+        EndMonthDropDownList=today.month, FrequencyDropDownList="D", DownloadButton="Download",
+        **{f"{n}YearBondYieldCheckBox": "on" for n in ("Two", "Five", "Ten", "Thirty")}).items()}
+    closes, year, month = {}, "", ""
+    for r in csv.reader(io.StringIO(fetch(url, form=form).decode("utf-8-sig"))):
+        if len(r) >= 7 and r[2].isdigit():          # the year and the month stand on the first row of each only
+            year, month = r[0] or year, r[1] or month
+            if all(r[3:7]):
+                closes[datetime.strptime(f"{year} {month} {r[2]}", "%Y %b %d").date()] = [100 * float(x) for x in r[3:7]]
+    days = [d for d in sorted(closes) if d >= start]
+    for i, tenor in enumerate(("2Y", "5Y", "10Y", "30Y")):
+        yield "SG" + tenor, "Bonds", f"Singapore {tenor} yield", BP, days, [closes[d][i] for d in days], "SGD"
+    yield ("SG2s10s", "Rates", "Singapore 2s10s curve", BP, days, [closes[d][2] - closes[d][0] for d in days], "SGD")
+
+
+SLOPES = dict(HK="Hong Kong", ID="Indonesia", PH="Philippines", TH="Thailand")
+
+
+def adb_slopes(start):
+    """The Asian Development Bank's 2s10s, whole basis points, a value on every weekday. It keeps no yields to download."""
+    years = "^".join(map(str, range(start.year, date.today().year + 1)))
+    text = fetch("https://asianbondsonline.adb.org/downloads/standard_download_csv_v2.php?" + urlencode(dict(
+        code="Int_rate_spread_2yrvs10yr", module="data-portal", economies="^".join(SLOPES), years=years,
+        frequency="Daily", add_opts="", frequency_switch="1000"))).decode("utf-8-sig")
+    curve = defaultdict(dict)
+    for r in csv.reader(io.StringIO(text)):
+        if len(r) == 3 and r[0] in SLOPES and r[1] >= str(start):
+            curve[r[0]][date.fromisoformat(r[1])] = float(r[2])
+    for c, name in SLOPES.items():
+        yield c + "2s10s", "Rates", f"{name} 2s10s curve", BP, sorted(curve[c]), [curve[c][d] for d in sorted(curve[c])], ""
+
+
+KTB = {"2Y": "010195000", "5Y": "010200001", "10Y": "010210000", "30Y": "010230000"}
+
+
+def korea(kept):
+    """Bank of Korea's market rates: the last two weeks, added to the days already kept."""
+    today = date.today()
+    for tenor, item in KTB.items():
+        try:
+            rows = json.loads(fetch("https://ecos.bok.or.kr/api/StatisticSearch/sample/json/en/1/10/817Y002/D/"
+                                    f"{today - timedelta(days=13):%Y%m%d}/{today:%Y%m%d}/{item}"))["StatisticSearch"]["row"]
+            closes = sorted((str(date.fromisoformat(r["TIME"])), 100 * float(r["DATA_VALUE"])) for r in rows)
+        except FAILED:
+            continue                # the row keeps its last close and says how old it is
+        kept["moves"].setdefault("KTB", {}).setdefault(tenor, {}).update(
+            {day: round(b - a, 2) for (_, a), (day, b) in zip(closes, closes[1:])})
+
+
+# ---- metals and SGX -----------------------------------------------------------------------------------------------
+METALS = dict(Al="Aluminium", Zn="Zinc", Ni="Nickel", Pb="Lead", Sn="Tin")
+
+
+def lme(metal, start):
+    """The London Metal Exchange's official 3-month price, set at midday, from Westmetall's table of each year."""
+    closes = {}
+    for year in range(start.year, date.today().year + 1):
+        page = fetch("https://www.westmetall.com/en/markdaten.php?action=table"
+                     f"&field=LME_{metal}_cash&year={year}").decode("utf-8", "replace")
+        for day, price in re.findall(r"<td[^>]*>(\d\d\. \w+ \d{4})</td>\s*<td[^>]*>[^<]*</td>\s*<td[^>]*>([\d,]+\.\d\d)</td>",
+                                     page):
+            closes[datetime.strptime(day, "%d. %B %Y").date()] = float(price.replace(",", ""))
+    days = sorted(d for d in closes if d >= start)
+    yield ("LME" + metal.upper(), "Commodities", f"{METALS[metal]}, LME 3-month", dict(asset_class="Commodities", unit="price"),
+           days, [closes[d] for d in days], "XLON")
+
+
+def sgx(symbol):
+    """(dates, settlements, volumes) of one SGX contract; a holiday row carries a zero and is left out."""
+    got = json.loads(fetch(f"https://api.sgx.com/derivatives/v1.0/history/symbol/{symbol}?days=1y&category=futures"
+                           "&params=base-date%2Ctotal-volume%2Cdaily-settlement-price-abs"))["data"] or []
+    rows = sorted((date.fromisoformat(r["base-date"]), r["daily-settlement-price-abs"], r["total-volume"] or 0)
+                  for r in got if r["daily-settlement-price-abs"])
+    return [list(x) for x in zip(*rows)]
+
+
 OFFICIAL = {"Spain 10Y yield and spread": spain, "France-Germany 10Y spread": france,
-            "Euro area 10Y spread": euro_area, "Euro Stoxx 50 VSTOXX": vstoxx}
+            "Euro area 10Y spread": euro_area, "Euro Stoxx 50 VSTOXX": vstoxx,
+            "Singapore yields": singapore, "Asian 2s10s curves": adb_slopes,
+            **{f"{name}, LME 3-month": partial(lme, metal) for metal, name in METALS.items()}}
 
 
 # ---- Eurex bond futures ------------------------------------------------------------------------------------------
@@ -195,29 +285,41 @@ def refresh(kept, read=settlements, pause=PAUSE, calls=CALLS):
     return kept
 
 
-def path(moves):
+def renew(kept):
+    korea(kept)
+    refresh(kept)
+
+
+def path(moves, calendar="XETR"):
     """Running total of the daily changes since the last missing session. Only differences of it are ever used."""
     days, total, out = sorted(moves), 0.0, {}
     for before, day in zip([None, *days], days):
-        if before and lag("XETR", date.fromisoformat(before), date.fromisoformat(day)) > 1:
+        if before and lag(calendar, date.fromisoformat(before), date.fromisoformat(day)) > 1:
             out = {}
         total += moves[day]
         out[day] = total
     return out
 
 
-def eurex_rows(kept):
-    """Italy and Switzerland from the contract most held; Italy against Germany over the same settlements."""
-    front = kept["front"]
-    follow = {p: path(kept["moves"].get(p, {}).get(k, {})) for p, k in front.items()}
+def kept_rows(kept):
+    """Korea; Italy and Switzerland from the contract most held; Italy against Germany over the same settlements."""
+    def less(a, b):
+        days = sorted(a.keys() & b)
+        return days, [a[d] - b[d] for d in days]
+
+    front, store = kept["front"], kept["moves"]
+    won = {t: path(m, "KRW") for t, m in store.get("KTB", {}).items()}
+    for tenor, line in won.items():
+        yield f"KTB{tenor}", "Bonds", f"Korea {tenor} yield", BP, list(line), list(line.values()), "KRW"
+    if {"2Y", "10Y"} <= won.keys():
+        yield "KTB2s10s", "Rates", "Korea 2s10s curve", BP, *less(won["10Y"], won["2Y"]), "KRW"
+    follow = {p: path(store.get(p, {}).get(k, {})) for p, k in front.items()}
     name = {p: p + {"03": "H", "06": "M", "09": "U", "12": "Z"}.get(k[4:6], "") + k[2:4] for p, k in front.items()}
     for product, sid, title in (("FBTP", "IT10YF", "Italy 10Y yield, BTP future"),
                                 ("FBTS", "IT2YF", "Italy 2Y yield, short BTP future"),
                                 ("CONF", "CH10YF", "Switzerland 10Y yield, Conf future")):
         if follow.get(product):
             yield sid, "Bonds", title, BP, list(follow[product]), list(follow[product].values()), "XETR", name[product]
-    italy, germany = follow.get("FBTP") or {}, follow.get("FGBL") or {}
-    days = sorted(italy.keys() & germany)
-    if days:
-        yield ("IT10YDE", "Rates", "Italy-Germany 10Y spread, futures", BP, days, [italy[d] - germany[d] for d in days],
-               "XETR", f"{name['FBTP']} {name['FGBL']}")
+    if follow.get("FBTP") and follow.get("FGBL"):
+        yield ("IT10YDE", "Rates", "Italy-Germany 10Y spread, futures", BP, *less(follow["FBTP"], follow["FGBL"]), "XETR",
+               f"{name['FBTP']} {name['FGBL']}")

@@ -109,7 +109,10 @@ FUTURES = {
     "CC": ("NYB", "HKNUZ", "Cocoa"), "KC": ("NYB", "HKNUZ", "Coffee"), "CT": ("NYB", "HKNVZ", "Cotton"),
     "OJ": ("NYB", "FHKNUX", "Orange juice"), "LE": ("CME", "GJMQVZ", "Live cattle"),
     "GF": ("CME", "FHJKQUVX", "Feeder cattle"), "HE": ("CME", "GJKMNQVZ", "Lean hogs"),
+    "FEF": ("SGX", MONTHS, "Iron ore, Singapore"), "TF": ("SGX", MONTHS, "Rubber, Singapore"),
 }
+SGX = dict(FEF="FX", TF="XSES")     # trading days: iron ore stops only for Christmas and New Year
+FAR = ("CL", "BZ")                  # also next year's December, the far end of the oil curve
 
 
 def universe():
@@ -268,10 +271,11 @@ def pick(books):
     return max(fresh, key=lambda k: sum(fresh[k][2][-5:]))
 
 
-def outside_rows(asof, now=None, mp=None, official=None, eurex=feeds.refresh):
-    """(rows, names of what did not load, what the Eurex reader keeps for the next run)."""
+def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=feeds.sgx):
+    """(rows, names of what did not load, what the next run needs from this one)."""
     if mp is None:
         from scripts.marketpack import marketpack as mp
+    official = feeds.OFFICIAL if official is None else official
     now = now or datetime.now(timezone.utc).timestamp()
     today = datetime.fromtimestamp(now, timezone.utc).date()
     start = today - timedelta(days=250)
@@ -294,10 +298,17 @@ def outside_rows(asof, now=None, mp=None, official=None, eurex=feeds.refresh):
         return [row(sid, group, name, s, calendar, asof, contract=contract)] if s.n >= 22 else []
 
     def future(root):
-        books = {s: b for s in listed(root, today) if (b := load(s))}
+        read = (lambda s: sgx(s.split(".")[0])) if root in SGX else load
+        books = {s: b for s in listed(root, today) if (b := read(s))}
         best = pick(books)
         return best and made(root, "Commodities", FUTURES[root][2], dict(asset_class="Commodities", unit="price"),
-                             *books[best][:2], "XCME", best.split(".")[0])
+                             *books[best][:2], SGX.get(root, "XCME"), best.split(".")[0])
+
+    def far(root):
+        symbol = f"{root}Z{(today.year + 1) % 100:02d}"
+        got = load(symbol + ".NYM")
+        return got and made(root + "Z", "Commodities", f"{FUTURES[root][2]}, December {today.year + 1}",
+                            dict(asset_class="Commodities", unit="price"), *got[:2], "XCME", symbol)
 
     def fund(symbol):
         got = load(symbol, True, False)
@@ -312,20 +323,23 @@ def outside_rows(asof, now=None, mp=None, official=None, eurex=feeds.refresh):
         return made(sid, "Credit", MORE_OAS[sid], dict(asset_class="Rates", unit="%"), *zip(*got), "XSIF")
 
     def bank(name):
-        return [r for x in (official or feeds.OFFICIAL)[name](start) for r in made(*x)]
+        return [r for x in official[name](start) for r in made(*x)]
 
     def bonds(_):
-        kept.update(eurex(feeds.last_kept()))
-        return [r for x in feeds.eurex_rows(kept) for r in made(*x)]
+        kept.update(feeds.last_kept())
+        renew(kept)                 # adds to it in place, so a failure here still keeps what was there
+        return [r for x in feeds.kept_rows(kept) for r in made(*x)]
 
     def safe(job):
         try:
             return job[0](job[1])
-        except Exception:  # noqa: BLE001 - reported as missing
+        except Exception as exc:  # noqa: BLE001 - reported as missing
+            print(f"Moves: {job[2]} did not load ({type(exc).__name__})")
             return None
 
-    jobs = [(bonds, "", "Italy and Switzerland from Eurex bond futures"), *((bank, k, k) for k in official or feeds.OFFICIAL),
-            *((future, k, v[2]) for k, v in FUTURES.items()), *((fund, k, v[1]) for k, v in FUNDS.items()),
+    jobs = [(bonds, "", "Korea, Italy and Switzerland yields"), *((bank, k, k) for k in official),
+            *((future, k, v[2]) for k, v in FUTURES.items()), *((far, k, f"{FUTURES[k][2]}, next December") for k in FAR),
+            *((fund, k, v[1]) for k, v in FUNDS.items()),
             *((spread, k, v) for k, v in MORE_OAS.items()), *((vol, k, v) for k, v in MORE_VOLS.items())]
     with ThreadPoolExecutor(6) as pool:
         got = list(pool.map(safe, jobs))
@@ -334,7 +348,7 @@ def outside_rows(asof, now=None, mp=None, official=None, eurex=feeds.refresh):
 
 # ---- build ------------------------------------------------------------------------------------------------------
 def build(index, rows, extra=outside_rows):
-    """(moves.json, what the Eurex reader keeps)."""
+    """(moves.json, what the next run needs from this one)."""
     asof = date.fromisoformat(index["asof"])
     history = {m["id"]: (m, d, c) for m, d, c in rows}
     items = []
@@ -358,14 +372,15 @@ def build(index, rows, extra=outside_rows):
         add(meta, "Rates", name, d, c, doubt)
     more, missing, kept = extra(asof)
     items.extend(more)
-    # One row per market: the official curve and the benchmark can both exist. Keep the newer close.
+    # One row per market: the official curve and the benchmark can both exist. A row that can be ranked beats one that
+    # cannot, then the newer close.
     best = {}
     for x in items:
-        old = best.get((x["group"], x["name"]))
-        if not old or (x["last"], sum(v is not None for v in x["sigma"])) > (
-                old["last"], sum(v is not None for v in old["sigma"])):
-            best[(x["group"], x["name"])] = x
-    items = list(best.values())
+        filled = sum(v is not None for v in x["sigma"])
+        key, rank = (x["group"], x["name"]), (filled > 0, x["last"], filled)
+        if key not in best or rank > best[key][0]:
+            best[key] = rank, x
+    items = [x for _, x in best.values()]
     short = [x for x in items if all(v is None for v in x["sigma"])]
     late = [x for x in items if x not in short and x["behind"] > MAX_BEHIND]
     ranked = [x for x in items if x not in short and x not in late]

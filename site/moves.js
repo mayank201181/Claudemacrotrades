@@ -145,10 +145,11 @@
         '20 days) before the move began, times 1.25 to turn an average move into a standard deviation.'),
       node('p', '', 'Yields, swaps, curves and spreads are in basis points: up means a higher yield or a wider spread. Volatility ' +
         'indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses are built from the dollar ' +
-        'pairs at that close. Each commodity stays on one futures contract throughout. Bond and equity funds are adjusted for ' +
-        'dividends.'),
+        'pairs at that close. Each commodity stays on one futures contract throughout, except the London Metal Exchange metals, ' +
+        'which are the official 3-month price set at midday. Bond and equity funds are adjusted for dividends.'),
       node('p', '', 'Italy and Switzerland are read from Eurex bond futures, because their central banks release daily yields ' +
-        'only once a month: the settlement price is turned into the yield of the contract’s own notional bond. No free daily ' +
+        'only once a month: the settlement price is turned into the yield of the contract’s own notional bond. The Hong Kong, ' +
+        'Indonesia, Philippines and Thailand curves are the Asian Development Bank’s, in whole basis points. No free daily ' +
         'source was found for New Zealand yields or the MOVE index.'),
       node('p', '', 'A dash means a session is missing or there is too little history. The 1 and 2 day columns allow no gap. The ' +
         'longer ones allow one missing close, and swaps two, because they print only when they trade. “Second source ' +
