@@ -3090,16 +3090,24 @@ a compliance view). Details in `docs/history.md`.
     RULES: a commodity stays on one futures contract; the dollar index and the crosses are products of the dollar pairs at one
     17:00 New York close (Yahoo's own index close of 18 Dec sat 14bp away); no gap inside the 1 and 2 day columns; a close
     older than the edition's prints its date, more than five sessions old drops out; "second source differs on ..." names a
-    close that History's own checks dispute.
-    BEYOND HISTORY (`seasonality/moves_feeds.py`): Spain (Banco de España), France-Germany (Riksbank), all-issuer euro curve
-    (ECB), VSTOXX, Singapore (MAS), Korea (Bank of Korea), 2s10s for Hong Kong, Indonesia, Philippines and Thailand (ADB, whole
-    bp), LME 3-month (Westmetall), iron ore and rubber (SGX), dated futures and Cboe indices (Yahoo), five more FRED spreads.
-    Italy 10Y and 2Y and Switzerland 10Y come from Eurex bond futures, because their central banks release daily yields once a
-    month. Australia 3Y, 10Y and 3s10s come from ASX futures, because the Reserve Bank posts its file once a week (daily changes
-    of the two: correlation 0.999). Policy pricing for December 2027: fed funds, Australian and New Zealand 90-day bills.
-    `moves_kept.json` beside the file keeps the daily yield changes for Eurex, ASX and Korea; without it the next runs start
-    again from `seasonality/moves_seed.json`.
-    LIMITS: a futures yield also drifts toward spot, 2 to 3bp a month for Italy; UK and euro AAA yields and Australia's 2Y and 5Y
+    close that History's own checks dispute; a rate that is not a close says so ("median trade" for DTCC swaps, "11:00 fixing"
+    for Hungary, "midday fixing" for Germany, which stands in only until the day's futures settlement is out).
+    BEYOND HISTORY (`seasonality/moves_feeds.py`): all-issuer euro curve (ECB), VSTOXX, Singapore (MAS), Korea (Bank of Korea),
+    2s10s for Hong Kong, Indonesia, Philippines and Thailand (ADB, whole bp), LME 3-month (Westmetall), iron ore and rubber
+    (SGX), dated futures and Cboe indices (Yahoo), five more FRED spreads. Germany 2Y, 5Y, 10Y and 30Y, France, Italy (2Y too)
+    and Spain 10Y and their gaps come from Eurex bond futures at the 17:15 Frankfurt settlement: the yield of the cheapest bond
+    to deliver, by Eurex's own list of bonds and conversion factors. Australia 3Y, 10Y and 3s10s come from ASX futures, because
+    the Reserve Bank posts its file once a week (daily changes of the two: correlation 0.999). Switzerland 10Y is the National
+    Bank's own yield, from its feed of the last five days. Policy pricing for December 2027: fed funds, Australian and New
+    Zealand 90-day bills. `moves_kept.json` beside the file keeps the daily yield changes for Eurex, ASX, Korea and Switzerland;
+    without it the next runs start again from `seasonality/moves_seed.json`. In the seed, days before the futures' own history
+    are official daily changes, and Switzerland from 1 to 16 Dec 2026 is its future's path fitted to the bank's levels at both
+    ends (the bank's December file replaces it in early January).
+    FOUND ON THE WAY, for every other tab: History's German yields are the Bundesbank's midday fixings, so an afternoon move is
+    booked a day late. The ECB day of 17 Dec 2026 shows it: Bund 10Y +4bp that day and +4bp the next, against +8 and -1 at the
+    close; the two-day move to 21 Dec read +7bp against +2. Refinitiv's end-of-day 5Y and 10Y (Riksbank) are already in History
+    as the second source. Not changed there.
+    LIMITS: a futures yield also drifts toward spot, about 2bp a month for Italy; UK and euro AAA yields and Australia's 2Y and 5Y
     arrive one to six sessions late from their official sources and say so; no free daily source for New Zealand bond yields,
     MOVE, LNG or palm oil; Indonesian, Thai and Philippine outright yields and the SET appear once enough closes are stored
     (from January).

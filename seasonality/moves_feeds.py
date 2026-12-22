@@ -3,15 +3,17 @@
 Each reader yields (id, group, name, meta, dates, values, calendar) in the publisher's unit. The values stay inside
 the job: what is published are moves and dates only.
 
-Three sources give only a few days a call, so a run asks for the days it has not seen and the rest is kept between runs
+Four sources give only a few days a call, so a run asks for the days it has not seen and the rest is kept between runs
 (moves_seed.json at first, then moves_kept.json beside moves.json), as daily changes in yield and never a price:
 Eurex, one product and one day a call with 30 seconds between calls; the Bank of Korea, ten rows a call; ASX, one
-report a day.
+report a day; the Swiss National Bank, the last five days (and the whole month once it has ended).
 
-Italy and Switzerland have no free daily yield (their central banks release the month's days in one batch), so their
-rows come from Eurex bond futures: each settlement is turned into the yield of the contract's own notional 6% bond.
-The Reserve Bank of Australia posts its yields once a week and New Zealand's bank none to download, so Australia's bond
-rows and both countries' bill rows come from ASX futures, which are quoted as 100 minus the yield.
+Germany, France, Italy and Spain come from Eurex bond futures at the 17:15 Frankfurt settlement. The Bundesbank fixes
+its yields at midday, so the afternoon of an ECB day shows up one day late there; the Bank of Spain reads early too, the
+Bank of Italy releases the month's days in one batch and France arrives a day later. A settlement times a bond's
+conversion factor is that bond's price, and the bond with the lowest yield among those that can be delivered is the one
+the future follows. The Reserve Bank of Australia posts its yields once a week and New Zealand's bank none to download,
+so Australia's bond rows and both countries' bill rows come from ASX futures, which are quoted as 100 minus the yield.
 """
 from __future__ import annotations
 
@@ -34,7 +36,6 @@ BP = dict(asset_class="Rates", unit="bp")
 SEED = Path(__file__).with_name("moves_seed.json")
 PUBLISHED = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/"
 FAILED = (OSError, HTTPException, KeyError, IndexError, TypeError, ValueError)
-SPANISH = dict(ENE=1, FEB=2, MAR=3, ABR=4, MAY=5, JUN=6, JUL=7, AGO=8, SEP=9, OCT=10, NOV=11, DIC=12)
 
 
 def fetch(url, timeout=40, waits=(0, 3, 10), form=None):
@@ -70,42 +71,6 @@ def sessions_between(calendar, a: date, b: date):
 
 
 # ---- central banks and the index owner ---------------------------------------------------------------------------
-def spain(start):
-    """Banco de España: the German 10Y yield and Spain's spread to it, both read at the end of the day."""
-    table = csv.reader(io.StringIO(fetch(
-        "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/si_1_2.csv").decode("latin-1")))
-    codes = next(table)
-    bund, premium = codes.index("DPUDNBBN308"), codes.index("DPUG0B1F0ZPD")
-    days, yields, spreads = [], [], []
-    for r in table:
-        part = r[0].split() if r else []
-        if len(part) != 3 or part[1] not in SPANISH:
-            continue
-        try:                        # "_" marks a day without a reading
-            a, b = float(r[bund]), float(r[premium])
-        except ValueError:
-            continue
-        day = date(int(part[2]), SPANISH[part[1]], int(part[0]))
-        if day >= start:
-            days.append(day)
-            yields.append(100 * (a + b))
-            spreads.append(100 * b)
-    calendar = "XECB+XETR"          # 24 and 31 December are not full sessions
-    yield "ES10Y", "Bonds", "Spain 10Y yield", BP, days, yields, calendar
-    yield "ES10YDE", "Rates", "Spain-Germany 10Y spread", BP, days, spreads, calendar
-
-
-def france(start):
-    """Riksbank's international bond yields: both legs from the same Refinitiv cut."""
-    from history.country_feed import SWEA, SWEA_CLIENT
-    fr, de = ({r["date"]: float(r["value"]) for r in json.loads(SWEA_CLIENT.fetch(
-        f"{SWEA}{c}GVB10Y/{start}/{date.today()}", timeout=40, headers={"User-Agent": "Mozilla/5.0"}))
-        if r.get("value") is not None} for c in ("FR", "DE"))
-    days = sorted(fr.keys() & de)
-    yield ("FR10YDE", "Rates", "France-Germany 10Y spread", BP, days, [100 * (fr[d] - de[d]) for d in days],
-           "SEK+XECB")
-
-
 def euro_area(start):
     """ECB spot curves: every euro area government over the AAA ones, the periphery premium in one number."""
     curve = defaultdict(dict)
@@ -190,6 +155,25 @@ def korea(kept):
             {day: round(b - a, 2) for (_, a), (day, b) in zip(closes, closes[1:])})
 
 
+def switzerland(kept):
+    """The Swiss National Bank's 10Y Confederation yield: a file that ends with the last full month and a feed of the
+    last five days."""
+    start, closes = date.today() - timedelta(days=190), {}
+    for url, line in (
+            (f"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate={start}&dimSel=D0(CHF),D1(10J)",
+             r'"(?P<day>[-0-9]{10})";"CHF";"10J";"(?P<rate>[-0-9.]+)"'),
+            ("https://www.snb.ch/public/rss/en/interestRates", r"CH: (?P<rate>[-0-9.]+) R10 (?P<day>[-0-9]{10})")):
+        try:
+            page = fetch(url).decode("utf-8-sig")
+        except FAILED:
+            continue
+        closes.update({m["day"]: 100 * float(m["rate"]) for m in re.finditer(line, page)})
+    days = sorted(closes)
+    kept["moves"].setdefault("CHF", {}).setdefault("10Y", {}).update(
+        {b: round(closes[b] - closes[a], 2) for a, b in zip(days, days[1:])
+         if sessions_between("XSWX", date.fromisoformat(a), date.fromisoformat(b)) == 1})
+
+
 # ---- ASX rate futures ----------------------------------------------------------------------------------------------
 ASX = "https://www.asx.com.au/data/futures/reports/EODWebMarketSummary{:%y%m%d}{}FT.htm"
 ASX_REPORTS = dict(S=(("YT", "XT"), "IR"), Z=((), "BB"))      # 3 and 10 year bond futures, 90-day bill future
@@ -267,24 +251,26 @@ def sgx(symbol):
     return [list(x) for x in zip(*rows)]
 
 
-OFFICIAL = {"Spain 10Y yield and spread": spain, "France-Germany 10Y spread": france,
-            "Euro area 10Y spread": euro_area, "Euro Stoxx 50 VSTOXX": vstoxx,
+OFFICIAL = {"Euro area 10Y spread": euro_area, "Euro Stoxx 50 VSTOXX": vstoxx,
             "Singapore yields": singapore, "Asian 2s10s curves": adb_slopes,
             **{f"{name}, LME 3-month": partial(lme, metal) for metal, name in METALS.items()}}
 
 
 # ---- Eurex bond futures ------------------------------------------------------------------------------------------
 EUREX_API = "https://www.eurex.com/api/v1/overallstatistics/{}?filtertype=overview"
-# product: (Eurex id, years to maturity of the bond it follows). With yields under the 6% coupon that is the shortest
-# bond the contract accepts.
-EUREX = {"FBTP": (34680, 8.75), "FGBL": (34656, 8.75), "CONF": (70016, 8.5), "FBTS": (42076, 2.1)}
+EUREX_BONDS = "https://www.eurex.com/ex-en/data/clearing-files/notified-deliverable-bonds-conversion-factors"
+EUREX = dict(FGBS=(34678, "Germany 2Y"), FGBM=(34670, "Germany 5Y"), FGBL=(34656, "Germany 10Y"), FGBX=(42066, "Germany 30Y"),
+             FOAT=(34684, "France 10Y"), FBTP=(34680, "Italy 10Y"), FBTS=(42076, "Italy 2Y"), FBON=(34690, "Spain 10Y"))
+EUREX_GAPS = (("Germany 2s10s curve", "FGBL", "FGBS"), ("Germany 5s30s curve", "FGBX", "FGBM"),
+              ("Germany 10s30s curve", "FGBX", "FGBL"), ("France-Germany 10Y spread", "FOAT", "FGBL"),
+              ("Italy-Germany 10Y spread", "FBTP", "FGBL"), ("Spain-Germany 10Y spread", "FBON", "FGBL"))
 PAUSE = 30              # seconds between calls, Eurex's own crawl delay
 CALLS = 24              # per run; after a longer outage the next runs fill the rest, newest days first
-KEEP = 130              # trading days kept per contract; the 20 day column needs 83
+KEEP = 130              # trading days kept per market; the 20 day column needs 83
 
 
-def bond_yield(price, years, coupon=6.0):
-    """Yield in percent of a notional bond at this price."""
+def bond_yield(price, years, coupon):
+    """Yield in percent of a bond at this price."""
     lo, hi = -4.0, 40.0
     for _ in range(60):
         y = (lo + hi) / 2 or 1e-9
@@ -294,78 +280,108 @@ def bond_yield(price, years, coupon=6.0):
     return y
 
 
+def future_yield(settled, delivery, bonds):
+    """Yield in bp, on the delivery day, of the bond that is cheapest to deliver at this settlement."""
+    day = datetime.strptime(delivery, "%Y%m%d").date()
+    return 100 * min(bond_yield(settled * factor, (date.fromisoformat(matures) - day).days / 365.25, coupon)
+                     for coupon, matures, factor in bonds)
+
+
 def settlements(product, day=""):
-    """(trading days Eurex serves, oldest first; {delivery: (yield in bp, open interest)} on one of them)."""
-    pid, years = EUREX[product]
-    url = EUREX_API.format(pid) + (f"&busdate={day.replace('-', '')}" if day else "")
-    doc = json.loads(fetch(url, waits=(0, PAUSE)))
+    """(trading days Eurex serves, oldest first; {delivery: (settlement, open interest)} on one of them)."""
+    doc = json.loads(fetch(EUREX_API.format(EUREX[product][0]) + (f"&busdate={day.replace('-', '')}" if day else ""),
+                           waits=(0, PAUSE)))
     if doc["meta"]["productCode"] != product:
         raise ValueError("Unexpected Eurex product")
     days = sorted(f"{x[6:10]}-{x[3:5]}-{x[:2]}" for x in doc["header"]["tradingDates"])
-    rows = {r["date"]: (100 * bond_yield(r["dSettle"], years), r["openInt"] or 0)
-            for r in doc["dataRows"] if r["contractType"] == "M" and r["dSettle"] > 0}
+    rows = {r["date"]: (r["dSettle"], r["openInt"] or 0) for r in doc["dataRows"] if r["contractType"] == "M" and r["dSettle"] > 0}
     if not days or not rows:
         raise ValueError("No Eurex settlements")
     return days, rows
 
 
+def deliverable(pause=PAUSE):
+    """{"FGBL20270308": [[coupon, maturity, conversion factor], ...]} for every listed contract."""
+    page = fetch(EUREX_BONDS, waits=(0, pause)).decode("utf-8", "replace")
+    time.sleep(pause)
+    table = fetch("https://www.eurex.com" + re.search(r'href="(/resource/[^"]+/deliverable-bonds-and-conversion-factors\.csv)"',
+                                                      page)[1], waits=(0, pause)).decode("utf-8-sig")
+    out = defaultdict(list)
+    for r in csv.reader(io.StringIO(table), delimiter=";"):         # CONF SI 20270308 PS;ISIN;coupon;dd.mm.yyyy;factor
+        contract = r[0].split()
+        if contract[0] in EUREX:
+            out[contract[0] + contract[2]].append([float(r[2]), "-".join(reversed(r[3].split("."))), float(r[4])])
+    return dict(out)
+
+
 def last_kept():
-    """{"front": {product: delivery}, "moves": {product: {delivery: {day: change in bp}}}}: the committed seed, then what
-    the last edition kept."""
+    """{"front": {product: contract most held}, "bonds": what deliverable() gave, "moves": {product: {series: {day: change
+    in bp}}}}: the committed seed, then what the last edition kept."""
     out = json.loads(SEED.read_text())
     try:
         later = json.loads(fetch(PUBLISHED + "moves_kept.json", timeout=20))
         out["front"].update(later["front"])
-        for product, contracts in later["moves"].items():
-            for delivery, moves in contracts.items():
-                out["moves"].setdefault(product, {}).setdefault(delivery, {}).update(moves)
+        out["bonds"].update(later["bonds"])
+        for product, lines in later["moves"].items():
+            for name, moves in lines.items():
+                out["moves"].setdefault(product, {}).setdefault(name, {}).update(moves)
     except FAILED:
         pass                        # Eurex's own three months rebuild it over the next runs
     return out
 
 
-def refresh(kept, read=settlements, pause=PAUSE, calls=CALLS):
-    """Add the trading days not seen yet, newest first, and note each product's contract with the most open interest."""
-    front, store, wanted, used = kept["front"], kept["moves"], [], 0
+def refresh(kept, read=settlements, bonds=deliverable, pause=PAUSE, calls=CALLS):
+    """Add the trading days not seen yet, newest first. A day's change is that of the contract most held that day."""
+    front, store, wanted, levels, used = kept["front"], kept["moves"], [], {}, 0
 
-    def ask(*what):
+    def ask(source, *what):
         nonlocal used
         if used:
             time.sleep(pause)
         used += 1
-        return read(*what)
+        return source(*what)
 
+    rolled = False
     for product in EUREX:
         try:
-            days, latest = ask(product)
+            days, latest = ask(read, product)
         except FAILED:
             continue
-        front[product] = max(latest, key=lambda k: latest[k][1])
-        seen = store.setdefault(product, {}).get(front[product], {})
-        levels = {days[-1]: latest}
+        levels[product] = {days[-1]: latest}
+        held = max(latest, key=lambda k: latest[k][1])
+        rolled |= front.get(product) != held or product + held not in kept["bonds"]
+        front[product] = held
+        seen = store.setdefault(product, {}).setdefault("front", {})
         days = [d for d in days if is_session("XETR", date.fromisoformat(d))]   # whatever it lists for 24 and 31 December
-        wanted += [(day, before, product, levels) for before, day in zip(days, days[1:]) if day not in seen]
-    for day, before, product, levels in sorted(wanted, key=lambda x: x[0], reverse=True):
-        need = [d for d in (day, before) if d not in levels]
+        wanted += [(day, before, product) for before, day in zip(days, days[1:]) if day not in seen]
+    if rolled:                      # a new contract, or one whose list has grown since it was read
+        try:
+            kept["bonds"] = ask(bonds)
+        except FAILED:
+            pass
+    for day, before, product in sorted(wanted, key=lambda x: x[0], reverse=True):
+        known = levels[product]
+        need = [d for d in (day, before) if d not in known]
         if used + len(need) > calls:
             break
         try:
             for d in need:
-                levels[d] = ask(product, d)[1]
+                known[d] = ask(read, product, d)[1]
+            both = [k for k in known[day].keys() & known[before] if product + k in kept["bonds"]]
+            held = max(both, key=lambda k: known[day][k][1])
+            new, old = (future_yield(known[d][held][0], held, kept["bonds"][product + held]) for d in (day, before))
         except (OSError, HTTPException):
             break                   # down, or refusing: the next run asks again
         except FAILED:
             continue                # nothing settled that day
-        for delivery in levels[day].keys() & levels[before]:
-            store[product].setdefault(delivery, {})[day] = round(
-                levels[day][delivery][0] - levels[before][delivery][0], 2)
-    for product, contracts in store.items():    # expired contracts go
-        store[product] = {k: dict(sorted(m.items())[-KEEP:]) for k, m in contracts.items() if k >= front.get(product, k)}
+        store[product]["front"][day] = round(new - old, 2)
+    for product, lines in store.items():
+        store[product] = {k: dict(sorted(m.items())[-KEEP:]) for k, m in lines.items()}
     return kept
 
 
 def renew(kept):
-    for source in (korea, asx, refresh):
+    for source in (korea, switzerland, asx, refresh):
         try:
             source(kept)
         except Exception as exc:  # noqa: BLE001 - its rows keep their last close and say how old it is
@@ -388,8 +404,8 @@ def delivery(product, k):
 
 
 def kept_rows(kept, today=None):
-    """Korea; Australia and New Zealand; Italy and Switzerland from the contract most held; Italy against Germany over
-    the same settlements."""
+    """Korea; Switzerland; Australia and New Zealand; the euro area's bond futures and the gaps between them. Where
+    History has the market too the names are the same, and the row with the newer close stands."""
     def less(a, b):
         days = sorted(a.keys() & b)
         return days, [a[d] - b[d] for d in days]
@@ -400,27 +416,22 @@ def kept_rows(kept, today=None):
         yield f"KTB{tenor}", "Bonds", f"Korea {tenor} yield", BP, list(line), list(line.values()), "KRW"
     if {"2Y", "10Y"} <= won.keys():
         yield "KTB2s10s", "Rates", "Korea 2s10s curve", BP, *less(won["10Y"], won["2Y"]), "KRW"
+    if swiss := path(store.get("CHF", {}).get("10Y", {}), "XSWX"):
+        yield "CH10YS", "Bonds", "Switzerland 10Y yield", BP, list(swiss), list(swiss.values()), "XSWX"
     name = {p: delivery(p, k) for p, k in front.items()}
-    # Named like the Reserve Bank's own row, which then stands in only when this one is missing or older.
-    aussie = {p: path(store.get(p, {}).get("front", {}), "XASX") for p in ("YT", "XT")}
-    for p, sid, title in (("YT", "AU3YF", "Australia 3Y yield"), ("XT", "AU10YF", "Australia 10Y yield")):
-        if aussie[p]:
-            yield sid, "Bonds", title, BP, list(aussie[p]), list(aussie[p].values()), "XASX", name[p]
-    if all(aussie.values()):
-        yield ("AU3s10s", "Rates", "Australia 3s10s curve", BP, *less(aussie["XT"], aussie["YT"]), "XASX",
-               f"{name['YT']} {name['XT']}")
+    most_held = {p: path(store.get(p, {}).get("front", {}), "XETR" if p in EUREX else "XASX") for p in (*EUREX, "YT", "XT")}
+    titles = {p: title for p, (_, title) in EUREX.items()} | dict(YT="Australia 3Y", XT="Australia 10Y")
+    for p, title in titles.items():
+        if line := most_held[p]:
+            yield (p, "Bonds", title + " yield", BP, list(line), list(line.values()), "XETR" if p in EUREX else "XASX",
+                   name.get(p, ""))
+    for title, a, b in (*EUREX_GAPS, ("Australia 3s10s curve", "XT", "YT")):
+        if most_held[a] and most_held[b]:
+            yield (f"{a}-{b}", "Rates", title, BP, *less(most_held[a], most_held[b]), "XETR" if a in EUREX else "XASX",
+                   f"{name.get(a, '')} {name.get(b, '')}")
     year = policy_year(today or date.today())
     for p, calendar, title in (("IR", "XASX", "Australia 90-day bill"), ("BB", "XNZE", "New Zealand 90-day bill")):
         line = path(store.get(p, {}).get(f"{year}12", {}), calendar)
         if line:
             yield (p + "Z", "Rates", f"{title}, December {year}", BP, list(line), list(line.values()), calendar,
                    delivery(p, f"{year}12"))
-    follow = {p: path(store.get(p, {}).get(front[p], {})) for p in EUREX if p in front}
-    for product, sid, title in (("FBTP", "IT10YF", "Italy 10Y yield, BTP future"),
-                                ("FBTS", "IT2YF", "Italy 2Y yield, short BTP future"),
-                                ("CONF", "CH10YF", "Switzerland 10Y yield, Conf future")):
-        if follow.get(product):
-            yield sid, "Bonds", title, BP, list(follow[product]), list(follow[product].values()), "XETR", name[product]
-    if follow.get("FBTP") and follow.get("FGBL"):
-        yield ("IT10YDE", "Rates", "Italy-Germany 10Y spread, futures", BP, *less(follow["FBTP"], follow["FGBL"]), "XETR",
-               f"{name['FBTP']} {name['FGBL']}")

@@ -79,7 +79,7 @@ MORE_OAS = dict(OAS, BAMLC0A4CBBB="US BBB spread", BAMLH0A1HYBB="US BB spread", 
 VOLS = dict(VIX="VIX", VIX9D="VIX 9-day", VIX3M="VIX 3-month", VXN="Nasdaq VXN", RVX="Russell 2000 RVX",
             VXEEM="EM equity VXEEM", OVX="Oil OVX", GVZ="Gold GVZ", INDIAVIX="India VIX")
 MORE_VOLS = dict(VXTLT="US Treasury bond VXTLT", VVIX="Vol of vol VVIX", VXHYG="US high yield VXHYG",
-                 VXFXI="China equity VXFXI", VXSLV="Silver VXSLV")  # Cboe indices History does not carry
+                 VXFXI="China equity VXFXI", VXSLV="Silver VXSLV", DSPX="S&P 500 dispersion DSPX")  # Cboe, not in History
 # History's own dated checks. Only an open finding against the close itself matters here.
 CLOSE_CHECKS = {"secondary", "publisher_sample", "fx_triangle_close", "fx_computed", "duplicate", "jumps"}
 # Findings that blame the other source, or that only say there is none.
@@ -184,6 +184,16 @@ def doubts(meta):
     groups = ((meta.get("accuracy") or {}).get("verdicts") or {}).get("groups") or ()
     return {day for g in groups if g.get("verdict") == "UNRESOLVED" and g.get("check") in CLOSE_CHECKS
             and g.get("reason") not in CLEARED for day in g.get("dates") or ()}
+
+
+def struck(name):
+    """What the table says of a History rate that is not a close."""
+    if name == "Hungary 5Y swap":
+        return "11:00 fixing"
+    if "swap" in name or name.endswith(" OIS"):
+        return "median trade"       # of the day's trades reported to DTCC
+    # The Bundesbank's yields. They stand in only until the day's futures settlement is out.
+    return "midday fixing" if name.startswith("Germany ") else ""
 
 
 def dollar_legs(pair):
@@ -331,7 +341,7 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
             print(f"Moves: {job[2]} did not load ({type(exc).__name__})")
             return None
 
-    jobs = [(bonds, "", "Korea, Australia, New Zealand, Italy and Switzerland rates"),
+    jobs = [(bonds, "", "Euro area futures, Korea, Australia, New Zealand and Switzerland"),
             (policy, "ZQ", "US fed funds"), *((bank, k, k) for k in official),
             *((future, k, v[2]) for k, v in FUTURES.items()), *((far, k, f"{FUTURES[k][2]}, next December") for k in FAR),
             *((fund, k, v[1]) for k, v in FUNDS.items()),
@@ -351,7 +361,7 @@ def build(index, rows, extra=outside_rows):
     def add(meta, group, name, d, c, doubt):
         s = core.Series(meta, d, c)
         if s.n >= 2:
-            items.append(row(meta["id"], group, name, s, meta.get("calendar", ""), asof,
+            items.append(row(meta["id"], group, name, s, meta.get("calendar", ""), asof, contract=struck(name),
                              loose=meta.get("cadence") == "print", doubt=doubt))
 
     for sid, (group, name) in universe().items():
@@ -368,12 +378,13 @@ def build(index, rows, extra=outside_rows):
     more, missing, kept = extra(asof)
     items.extend(more)
     # One row per market: the official curve and the benchmark can both exist. A row that can be ranked beats one that
-    # cannot, then the newer close.
+    # cannot, then the newer close up to the edition's own day, then the source read for this page: a settlement of
+    # that day rather than a midday fixing of that day or the next.
     best = {}
     for x in items:
         filled = sum(v is not None for v in x["sigma"])
-        key, rank = (x["group"], x["name"]), (filled > 0, x["last"], filled)
-        if key not in best or rank > best[key][0]:
+        key, rank = (x["group"], x["name"]), (filled > 0, min(x["last"], index["asof"]), filled)
+        if key not in best or rank >= best[key][0]:
             best[key] = rank, x
     items = [x for _, x in best.values()]
     short = [x for x in items if all(v is None for v in x["sigma"])]

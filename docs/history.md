@@ -21,11 +21,17 @@ the index stood, so the index and the crosses are now built from the dollar pair
 passed as a longer move, so those columns allow no gap. Closes that History's own second source disputes now carry the date of
 the dispute. The same PR adds the markets he would miss first: Spain, Italy, Switzerland, the euro spreads, Singapore, Korea,
 Asian curves, iron ore, rubber, the LME metals, the December 2027 oil contracts and what fed funds and the Australian and New
-Zealand bills price for December 2027. Italy and Switzerland had no free daily yield. Eurex settlements turned into the notional
-bond's yield track the end-of-day French yield with a 0.77 correlation and no lead or lag. The Bank of Italy benchmark is read
-earlier in the day (0.65), and on 7 October it stepped about 16bp away from the future and stayed there, as a change of
-benchmark bond would. The Reserve Bank of Australia posts its yields once a week, so the 3Y and 10Y now come from the ASX
-futures, whose daily changes match the bank's with a 0.999 correlation.
+Zealand bills price for December 2027.
+
+Euro area yields took the most work. The Bundesbank fixes at midday: its yields catch about 60% of a day's move on the day
+and the rest on the next, so the ECB afternoon of 17 December landed on the 18th. The Bank of Spain reads early too (it
+missed the payrolls rally of 4 December), and the Bank of Italy releases a month at a time. Germany, France, Italy and Spain
+therefore come from the Eurex bond futures at the 17:15 settlement. A first version priced each future as its own 6%
+notional bond, which put the Bund 31bp under the official 10Y and made its moves a tenth too large. Eurex's list of
+deliverable bonds and conversion factors settles it: the cheapest bond to deliver gave 3.19% on 21 December against the
+Bundesbank's 3.20%. Switzerland reads the National Bank's own feed of the last five days. The Reserve Bank of Australia
+posts its yields once a week, so the 3Y and 10Y come from the ASX futures, whose daily changes match the bank's with a 0.999
+correlation.
 
 **17 Dec 2026, 12:47 SGT — one direction across the daily book and the durable sleeve (R96).** He asked whether a new
 Fable card conflicted with a durable sleeve card on the same underlying. It did. R14 already forbade both sides inside one
