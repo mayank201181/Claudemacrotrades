@@ -1,0 +1,13 @@
+variant,role,n,p_shuffled,p_matched,p_selected,description
+ES high,primary,9,0.6793206793,0.4085914086,0.985014985,"Generic ES next close, high RV, continuous wing break-even"
+ES low,test,16,0.001998001998,0.001998001998,0.01798201798,"D08 selection guard, low RV, next ES close"
+ES all,test,26,0.01798201798,0.007992007992,0.1068931069,"D08 selection guard, unconditional, next ES close"
+SPX open,test,9,0.4055944056,0.3166833167,0.8781218781,"SPX transfer, high RV, next reported open"
+NDX open,test,10,0.1738261738,0.06893106893,0.5914085914,"NDX transfer, high RV, next reported open"
+SPX close,test,9,0.5114885115,0.3266733267,0.9300699301,SPX close-clock audit due to repeated early opens
+NDX close,test,10,0.5794205794,0.4155844156,0.966033966,NDX close-clock audit due to repeated early opens
+Strict March fly,unavailable,0,,,,No historical matched simultaneous quotes or complete March state
+ES daily range,diagnostic,9,,,,Entry range with daily close expiry
+ES quarter hour,diagnostic,4,,,,10:00 entry bar bounds against the 15:45 expiry bar close
+SPX500 intraday,diagnostic,5,,,,OANDA CFD only where both 10:05 and expiry marks exist
+"Decade, week, trend and deletion cuts",diagnostic,,,,,All cuts in robustness.csv

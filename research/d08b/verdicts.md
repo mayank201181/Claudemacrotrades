@@ -4,8 +4,9 @@
 | [2. EM carry](code/t18_carry.md) | **B** | Spot 5/7 · median +1.62 USD per 100/side | 100th · selection p 0.004 | Pending | Provisional 22 Dec rank, 23 Dec entry · verify Jakarta | Pass on fixed weights. The recent median flips negative without BRL. |
 | [3. USDJPY](code/t10_states.md) | **D** | −0.07% spot · 2/3 up | 96.2% · selection p 0.532 | Pending | 161.646 · qualifies provisionally, decide 23 Dec | Skip the calendar long. Two winners touched −1%. |
 | [4. US 10y](code/t16_states.md) | **C** | 3/3 · +24.0 bp mean, +26.0 median, CMT | 87.2% · selection p 0.756 | Pending | 5.02% · 21 Dec cross inside 1 Dec proxy window | Pass even if flat. Most of the gain came at 4.50%. |
+| [6. ES wings](code/t14_measurement.md) | **C** | 149.9 bp required · 2/3 at cap | 32.1% · selection p 0.985 | Pending | H27 7,414.75 · high RV implied for 23 Dec | Pass. Both upside and downside jumps exhausted the wing. |
 
-**Interim · 22 December 2026.** 4 of six reviews complete. Grades are provisional until the pooled test includes all six. The original scan saw the latest 30%, so this is not a clean holdout.
+**Interim · 22 December 2026.** 5 of six reviews complete. Grades are provisional until the pooled test includes all six. The original scan saw the latest 30%, so this is not a clean holdout.
 
 **Reading the table.** Holdout figures use the latest events by date. Null rank is the share of 1,000 full-period date shuffles beaten in the intended direction. Selection p repeats the choice of best standardised variant within each item. The original 18-topic search was broader. All current indications use completed closes through 21 December unless dated earlier.
 
@@ -176,3 +177,41 @@ Both controls require an upward day, the same mixed trend, no round cross and pr
 - **Upgrade** if independent signals outside 4.50% beat fully matched controls after selection and BH with the same issue priced at both ends.
 
 **Sources wanted.** Archived benchmark quotes at 15:30 NY and 13:00 on announced early closes, issue repo and fees. Treasury CMT uses indicative inputs around 15:30. FRED returned 503 for SOFR, DFF and CMT cross-checks. NBER PDFs returned 403. [Source log](code/i4/sources.csv) · [Events and skips](code/i4/events.csv) · [All splits](code/i4/diagnostics.csv) · [Nulls](code/i4/variants.csv) · [Method](code/i4/README.md)
+
+## 6. ES holiday iron fly · C
+
+**Pass on the short fly.** The three holdout windows required 149.9 bp of credit on average, against 117.3 bp on matched dates. The 2018 rally and 2024 selloff each consumed a continuous 2% wing even after allowing for the 10:05 entry clock. Without the four firm prices, profitability is unknown.
+
+**21 Dec vendor close.** [March ES](code/i6/current.csv) was 7,414.75, up 5.11% in five sessions and below its 7,524 50-day mean. RV20 was 26.28 versus 12.41 vol. With unchanged history, even the minimum possible 23 Dec RV of 20.85 exceeds the maximum trailing median of 12.54. Settlement verification matters given zero reported volume on 137 of 273 deferred observations. The generic series rolls in this window and gives a floor of 22.16.
+
+- **Pricing and crowd.** VIX9D 14.83 versus VIX 17.00 suggests some holiday calm is priced. Neither prices this fly. Leveraged funds were net short 176,284 S&P contracts but at the 99.7th percentile of three-year net positioning on 16 Dec, released 18 Dec and stale by five days. That leaves little evidence of a crowded futures short.
+- **Decision.** Recheck on 23 Dec. Stand down at or below the RV threshold. At 10:05 New York on 24 Dec require the 31 Dec close expiry, symmetric listed wings, simultaneous firm quotes and a positive credit. The cash session closes at 13:00 that day. Flatten deliveries immediately at expiry.
+
+**Measurement.** Zero strict trades. The historical [March-labelled archive](code/i6/march_coverage.csv) has at most 78 pre-signal marks per delivery against 273 required. D08’s generic ES series supplies 9 high-RV proxies in 2000–25, with 16 low and one missing state. Use the next US equity session’s close to the last December close. Continuous ATM and exactly 2% wings imply a debit of min(absolute terminal move, 200 bp). The inside-wing frequency is a price diagnostic. A win rate and net return are unobservable. The t-statistic tests mean debit against zero on disjoint windows. The scan saw the holdout.
+
+| ES high RV | n | Inside wings | Median bp | Mean bp | t |
+|---|---:|---:|---:|---:|---:|
+| Fit · 2007–17 | 6 | 83.3% | 101.5 | 116.6 | 4.17 |
+| Holdout · 2018, 2021, 2024 | 3 | 33.3% | 200.0 | 149.9 | 2.99 |
+| All high RV | 9 | 66.7% | 126.3 | 127.7 | 5.37 |
+| Remove best · 2017 | 8 | 62.5% | 160.2 | 138.5 | 5.78 |
+
+![Required winged ES credit by event and uncertainty in the entry price](charts/i6.png)
+
+**Clock check.** The [quarter-hour ranges](code/i6/timing.csv) put the holdout mean at 140.2–146.7 bp using a separate continuous ES tape. The 2024 move cleared 2% by as little as 4.7 bp, so actual strike rounding matters. 2008, 2018 and 2024 tie at the daily cap, each contributing 17.4% of total required credit. A unique worst P&L year needs actual premiums.
+
+| Mean required bp | n | Event | Matched | Shuffled | Matched p | Shuffled p | Selected p |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ES high RV | 9 | 127.7 | 131.4 | 117.1 | 0.409 | 0.679 | 0.985 |
+| ES low RV comparator | 16 | 64.8 | 100.4 | 110.6 | 0.002 | 0.002 | 0.018 |
+| SPX close · pre-2000 | 22 | 111.1 | 106.6 | 115.2 | 0.648 | 0.374 | 0.774 |
+| NDX close · pre-2000 | 7 | 144.8 | 146.0 | 145.3 | 0.487 | 0.480 | 0.864 |
+| SPX close · 2000–25 | 9 | 126.0 | 133.8 | 125.7 | 0.327 | 0.511 | 0.930 |
+| NDX close · 2000–25 | 10 | 144.6 | 147.8 | 139.6 | 0.416 | 0.579 | 0.966 |
+
+- **Nulls.** Same regime and session count, 8–17 controls per primary event by entry weekday, month and prior 50-day trend. Shuffles preserve event year. Each of 1,000 shuffles reselects the best standardised result from seven original-era variants including cash opens. Four transfers have earlier data. The low-RV comparator drives the apparent seasonal calm. Its 64.8 bp supplies no evidence on the premium collected. SPX’s pre-2000 open equals the prior close in 14/18 cases, so rely on the close-clock transfer.
+- **[Sensitivity](code/i6/robustness.csv).** Mean bp (n) by decade from the 2000s are 197 (2) / 101 (5) / 125 (2). Positive versus non-positive prior week gives 95 (5) / 169 (4). Above versus at or below the 50-day mean gives 96 (5) / 168 (4). The positive week and below-average level give conflicting reads.
+- **Economics.** For strike K and width W the required package credit is min(absolute expiry gap to K, W) plus net costs. Sell the straddle at bids and buy wings at offers. Maximum gain is credit, maximum loss W less credit before fees. Historical spreads, fees, financing and delivery slippage are missing. Monthly option studies support two-sided jump risk but leave the holiday credit unanswered.
+- **Grade change.** Require fresh fixed-delivery observations with firm credits clearing the realised hurdle after costs and passing both nulls and multiplicity.
+
+**Sources wanted.** Historical March settlements, 10:05 firm four-leg books, expiry listings, financing and flattening costs. Yahoo ESH26 returned 404. Dukascopy returned partial 503s. Cboe, Federal Reserve, SSRN and NBER full text requests returned 403. [Receipts](code/i6/sources.csv) · [Event ledger](code/i6/events.csv) · [Methods and exclusions](code/i6/README.md) · [All nulls](code/i6/nulls.csv)

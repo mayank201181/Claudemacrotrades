@@ -49,5 +49,18 @@
     ],
     "as_of": "2026-12-21",
     "grade": "C"
+  },
+  {
+    "topic": "ES holiday volatility with wings",
+    "headline": "In the three high-RV holdout windows, two moves exhausted 2% wings. Intraday ES bars imply 140–147 bp mean break-even credit before costs.",
+    "n": 9,
+    "caveat": "Generic ES and continuous ATM geometry. No executable historical December fly credits or complete fixed-March signal archive. Zero strict trades.",
+    "assets": [
+      "ES",
+      "SPX",
+      "NDX"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "C"
   }
 ]

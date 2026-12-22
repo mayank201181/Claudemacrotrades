@@ -243,3 +243,15 @@ item,variant,role,n,p_shuffled,p_matched,p_selected,bh_rank,q_bh,survive_10pct,d
 4,5y round / drop best / +20,diagnostic,6,,,,,,,i4/variants.csv
 4,10y executable same issue / +12,unavailable,0,,,,,,,i4/variants.csv
 4,10y executable same issue / +20,unavailable,0,,,,,,,i4/variants.csv
+6,ES high,primary,9,0.6793206793,0.4085914086,0.985014985,,,,i6/variants.csv
+6,ES low,test,16,0.001998001998,0.001998001998,0.01798201798,,,,i6/variants.csv
+6,ES all,test,26,0.01798201798,0.007992007992,0.1068931069,,,,i6/variants.csv
+6,SPX open,test,9,0.4055944056,0.3166833167,0.8781218781,,,,i6/variants.csv
+6,NDX open,test,10,0.1738261738,0.06893106893,0.5914085914,,,,i6/variants.csv
+6,SPX close,test,9,0.5114885115,0.3266733267,0.9300699301,,,,i6/variants.csv
+6,NDX close,test,10,0.5794205794,0.4155844156,0.966033966,,,,i6/variants.csv
+6,Strict March fly,unavailable,0,,,,,,,i6/variants.csv
+6,ES daily range,diagnostic,9,,,,,,,i6/variants.csv
+6,ES quarter hour,diagnostic,4,,,,,,,i6/variants.csv
+6,SPX500 intraday,diagnostic,5,,,,,,,i6/variants.csv
+6,"Decade, week, trend and deletion cuts",diagnostic,,,,,,,,i6/variants.csv
