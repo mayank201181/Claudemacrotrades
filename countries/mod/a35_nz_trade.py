@@ -1,4 +1,4 @@
-"""Stats NZ merchandise release, national archival backfill and RBNZ B1 currency conversion."""
+"""Stats NZ merchandise release, national archival backfill and Federal Reserve G.5 currency conversion."""
 import calendar
 import csv
 import datetime
@@ -103,5 +103,5 @@ def discover_second(body,row):
 
 
 def parse(body,row):
-    fx=a35_anz.raw_series(body,dict(kind='bank_xlsx',series=row['params']['fx_series']))
+    fx=a35_anz.fed_monthly(body,row['params']['fx_series'])
     return sorted((d,n*fx[d]/1e9) for d,n in row['_dollars_nz'].items() if d in fx)

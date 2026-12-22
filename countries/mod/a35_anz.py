@@ -1,5 +1,5 @@
 """Readers for official ABS release spreadsheets and Stats NZ downloadable time-series files."""
-import calendar,csv,datetime,html,io,re,zipfile,json
+import calendar,csv,datetime,html,io,math,re,zipfile,json
 from functools import lru_cache
 from urllib.parse import urljoin,urlsplit
 import fiscal_xlsx
@@ -20,6 +20,18 @@ def discover(body,row):
 def period_end(y,m):return datetime.date(y,m,calendar.monthrange(y,m)[1]).isoformat()
 @lru_cache(maxsize=5)
 def sheet(body):return fiscal_xlsx.rows(body,'Data1')
+def fed_monthly(body,code):
+ """Federal Reserve G.5 monthly mean as republished by FRED: {month end: rate}, never forward filled."""
+ reader=csv.reader(io.StringIO(body.decode('utf-8-sig')))
+ if next(reader,[])!=['observation_date',code]:raise ValueError('Missing Fed G.5 '+code+' monthly column')
+ out={}
+ for record in reader:
+  if not record or record[1] in ('','.','NA'):continue
+  d=datetime.date.fromisoformat(record[0]);v=float(record[1]);end=period_end(d.year,d.month)
+  if d.day!=1 or v<=0 or not math.isfinite(v) or end in out:raise ValueError('Invalid '+code+' month or value')
+  out[end]=v
+ if not out:raise ValueError('No '+code+' observations')
+ return out
 def raw_series(body,p):
  if p['kind']=='sarb':
   return {r['Period'][:10]:float(r['Value']) for r in json.loads(body) if r.get('Value') is not None}

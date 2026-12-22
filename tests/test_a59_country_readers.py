@@ -66,3 +66,38 @@ def test_country_codes_japan_lookup(monkeypatch):
     row = dict(url='https://example.invalid/', params=dict(flow='exports', minimum_regions=1, fx_url='/fx'))
     series = jp35_rank.parse(page, row)
     assert [r['iso'] for r in json.loads(series[0][1])] == ['CHN','KOR','TWN','HKG','USA']
+
+
+def test_new_zealand_balance_of_payments_reads_the_zipped_release_at_fed_rates():
+    import io
+    import zipfile
+    import a35_nz_bop as bop
+    table = (b'Series_reference,Period,Data_value\n'
+             b'CA,2026.06,-1000\nCA,2026.09,-3000\nOTHER,2026.09,5\n')
+    fx = b'observation_date,EXUSNZ\n2026-07-01,0.5\n2026-08-01,0.6\n2026-09-01,0.7\n'
+    store = io.BytesIO()
+    with zipfile.ZipFile(store, 'w') as z:
+        z.writestr('balance-of-payments-sep26-csv-tables.csv', table)
+    params = dict(series={'CA': 1}, denominator='fx', fx_url='https://fred.example/x', fx_code='EXUSNZ')
+    for body in (table, store.getvalue()):
+        row = dict(params=params)
+        assert bop.discover_second(body, row) == params['fx_url']
+        # June has no complete quarter of rates, so it is left out rather than filled.
+        assert bop.parse(fx, row) == [('2026-09-30', pytest.approx(-1.8))]
+    with zipfile.ZipFile(store, 'a') as z:
+        z.writestr('second.csv', table)
+    with pytest.raises(ValueError):
+        bop.discover_second(store.getvalue(), dict(params=params))
+    for bad in (b'<html>', fx.replace(b'EXUSNZ', b'EXUSAL'), fx.replace(b'0.6', b'0'), b'observation_date,EXUSNZ\n'):
+        with pytest.raises(ValueError):
+            bop.parse(bad, row)
+
+
+def test_arcgis_quota_error_inside_http_200_is_a_429():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'countries'))
+    import fetch_all
+    host, quota = 'services9.arcgis.com', b'{"error":{"code":429,"message":"Too many requests."}}'
+    assert fetch_all.arcgis_status(host, 200, quota) == 429
+    assert fetch_all.arcgis_status('example.org', 200, quota) == 200
+    assert fetch_all.arcgis_status(host, 200, b'{"features":[]}') == 200
+    assert fetch_all.arcgis_status(host, 200, b'{"error":"text"}') == 200
