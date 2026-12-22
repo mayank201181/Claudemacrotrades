@@ -23,7 +23,7 @@ from statistics import stdev
 
 import numpy as np
 
-from . import alignment, core, screen
+from . import alignment, core, moves, screen
 
 SKIP_STATUS = {"source_blocked", "blocked", "unavailable"}
 
@@ -256,6 +256,14 @@ def main():
     index, rows = demo_history() if a.demo else load_history()
     if not a.demo and any(d.year == 2027 for d in core.weekdays_after(date.fromisoformat(index["asof"]), core.OFFSETS)):
         alignment.load_india_2027()
+    # Attention > Moves (seasonality/moves.py) reads the same closes. It never fails the Seasonality tab.
+    if not a.demo:
+        try:
+            doc = moves.write(index, rows, Path(a.out))
+            print(f"moves: {doc['count']} ranked, {len(doc['late'])} late, {len(doc['short'])} short, "
+                  f"{len(doc['missing'])} missing")
+        except Exception as exc:  # noqa: BLE001 - counts and class names only, this log is public
+            print(f"moves failed: {type(exc).__name__}")
     meta = build(index, rows, Path(a.out))
     print(json.dumps(dict(asof=meta["asof"], **meta["coverage"], seconds=meta["seconds"])))
 

@@ -1,0 +1,197 @@
+/* Macro Desk — Attention > Moves (22 Dec 2026, owner's ask). Which markets moved most against their own usual day,
+   over 1, 2, 5, 10 and 20 sessions. seasonality/moves.py builds moves.json inside the History job (seasonality-data
+   branch, moves and dates only); this file reads, sorts and draws it. A market whose last close is older than the
+   edition's says so on its row. attention.js calls MacroDeskMoves.render(box, meta, live). */
+(() => {
+  'use strict';
+  const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/moves.json';
+  const GROUPS = ['FX', 'FX crosses', 'Rates', 'Bonds', 'Commodities', 'Equities', 'Credit', 'Vol'];
+  const SHOWN = 30, HORIZONS = [1, 2, 5, 10, 20], DAY = 86400e3;
+  const ui = {h: 0, group: '', way: 0, all: false};
+  let cache = null;
+
+  const fin = v => typeof v === 'number' && Number.isFinite(v);
+  const node = (tag, cls, txt) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (txt != null) el.textContent = String(txt);
+    return el;
+  };
+  const iso = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && fin(Date.parse(s));
+  const dateText = new Intl.DateTimeFormat('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
+  const day = s => dateText.format(new Date(s)).replace(',', '');
+  const signed = (v, d) => (Number(v.toFixed(d)) > 0 ? '+' : '') + (Number(v.toFixed(d)) === 0 ? (0).toFixed(d) : v.toFixed(d));
+  const sigma = v => fin(v) ? signed(v, 1) + 'σ' : '—';
+  const move = (v, unit) => !fin(v) ? '' : unit === '%' ? signed(v, Math.abs(v) >= 9.995 ? 1 : 2) + '%'
+    : signed(v, 1) + (unit === 'bp' ? 'bp' : ' pts');
+
+  // The latest New York close the edition should hold: 17:00 New York in winter plus three hours for the build.
+  function expected(now) {
+    let d = new Date(now - 25 * 3600e3);
+    const shut = x => [0, 6].includes(x.getUTCDay()) || ['01-01', '12-25'].includes(x.toISOString().slice(5, 10));
+    while (shut(d)) d = new Date(d - DAY);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function valid(d) {
+    return d?.version === 1 && iso(d.asof) && fin(Date.parse(d.built_at)) && Date.parse(d.built_at) <= Date.now() + 300e3 &&
+      JSON.stringify(d.horizons) === JSON.stringify(HORIZONS) && Array.isArray(d.rows) && d.rows.length > 0 &&
+      d.rows.every(r => typeof r.name === 'string' && GROUPS.includes(r.group) && iso(r.last) &&
+        ['%', 'bp', 'pts'].includes(r.unit) && [r.move, r.sigma].every(x => Array.isArray(x) && x.length === 5));
+  }
+
+  async function load() {
+    if (cache && Date.now() - cache.at < 5 * 60e3) return cache.data;
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
+    try {
+      const res = await fetch(URL_ + '?t=' + Math.floor(Date.now() / 300e3), {cache: 'no-cache', credentials: 'omit',
+        referrerPolicy: 'no-referrer', redirect: 'error', signal: ctl.signal});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      if (!valid(d)) throw new Error('Unexpected file');
+      cache = {data: d, at: Date.now()};
+      return d;
+    } finally { clearTimeout(timer); }
+  }
+
+  // Biggest first in the chosen direction. "All" leaves the crosses to their own list.
+  function pick(rows, {h, group, way}) {
+    return rows.filter(r => (group ? r.group === group : r.group !== 'FX crosses') &&
+      (!way || (fin(r.sigma[h]) && Math.sign(r.sigma[h]) === way)))
+      .sort((a, b) => (fin(b.sigma[h]) ? Math.abs(b.sigma[h]) : -1) - (fin(a.sigma[h]) ? Math.abs(a.sigma[h]) : -1) ||
+        a.name.localeCompare(b.name));
+  }
+
+  function seg(label, options, current, choose) {
+    const box = node('div', 'seg');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', label);
+    for (const [value, text] of options) {
+      const b = node('button', value === current ? 'active' : '', text);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(value === current));
+      b.onclick = () => choose(value);
+      box.append(b);
+    }
+    return box;
+  }
+
+  function draw(box, d) {
+    const again = change => { Object.assign(ui, change); draw(box, d); };
+    const count = g => d.rows.filter(r => g ? r.group === g : r.group !== 'FX crosses').length;
+    const rows = pick(d.rows, ui), h = HORIZONS[ui.h];
+    const scope = pick(d.rows, {...ui, way: 0}).filter(r => fin(r.sigma[ui.h]));
+    const big = scope.filter(r => Math.abs(r.sigma[ui.h]) >= 2).length;
+
+    const filters = node('div', 'att-filters mv-filters');
+    filters.append(
+      seg('Asset class', [['', `All ${count('')}`], ...GROUPS.filter(count).map(g => [g, `${g} ${count(g)}`])], ui.group,
+        group => again({group, all: false})),
+      seg('Direction', [[0, 'Both ways'], [1, 'Up'], [-1, 'Down']], ui.way, way => again({way, all: false})));
+
+    const table = node('table', 'mv-table');
+    const head = table.createTHead().insertRow();
+    head.append(node('th', '', 'Market'));
+    HORIZONS.forEach((n, i) => {
+      const th = node('th', 'num'), b = node('button', '', `${n}d${i === ui.h ? ' ↓' : ''}`);
+      b.type = 'button';
+      b.title = `Sort by the biggest ${n}-day move against its usual day`;
+      if (i === ui.h) th.setAttribute('aria-sort', 'descending');
+      b.onclick = () => again({h: i});
+      th.append(b);
+      head.append(th);
+    });
+    const body = table.createTBody();
+    for (const r of ui.all ? rows : rows.slice(0, SHOWN)) {
+      const tr = body.insertRow(), name = node('th');
+      name.scope = 'row';
+      name.append(node('span', '', r.name));
+      const small = [ui.group ? '' : r.group, r.contract].filter(Boolean).join(' · ');
+      if (small) name.append(node('small', 'muted', small));
+      if (r.last < d.asof) name.append(node('small', 'warn', `${day(r.last)} close` +
+        (r.behind ? `, stale by ${r.behind} session${r.behind === 1 ? '' : 's'}` : ' (market closed since)')));
+      if (r.note) name.append(node('small', 'warn', r.note));
+      tr.append(name);
+      HORIZONS.forEach((n, i) => {
+        const s = r.sigma[i], td = node('td', 'num' + (i === ui.h ? ' mv-on' : ''));
+        const value = node('strong', !fin(s) ? 'muted' : Math.abs(s) >= 2 ? 'mv-big' : '', sigma(s));
+        td.append(value, node('small', '', move(r.move[i], r.unit)));
+        if (fin(s) && Math.abs(s) >= .05) {
+          td.classList.add(s > 0 ? 'mv-up' : 'mv-down');
+          td.style.setProperty('--mv', Math.min(34, Math.round(Math.abs(s) * 9)) + '%');
+        }
+        tr.append(td);
+      });
+    }
+
+    const wrap = node('div', 'mv-wrap');
+    wrap.append(table);
+    box.replaceChildren(filters,
+      node('p', 'small', `${big} of ${scope.length} moved 2σ or more over ${h} day${h > 1 ? 's' : ''}.` +
+        (ui.group ? '' : ' FX crosses have their own list, so one currency does not fill the top.')), wrap);
+    if (!rows.length) box.append(node('p', 'muted', 'No markets match.'));
+    if (rows.length > SHOWN) {
+      const more = node('button', 'ghost', ui.all ? `Top ${SHOWN} ▴` : `Show all ${rows.length} ▾`);
+      more.type = 'button';
+      more.setAttribute('aria-expanded', String(ui.all));
+      more.onclick = () => again({all: !ui.all});
+      box.append(more);
+    }
+    const notes = node('details', 'mv-notes small');
+    notes.append(node('summary', '', 'How it is measured, and what is missing'),
+      node('p', '', 'σ = the move divided by the market’s usual day, scaled by the square root of the number of days so the ' +
+        'five columns compare. The usual day is the average daily move over the month (1, 2, 5 days) or three months (10, ' +
+        '20 days) before the move began, times 1.25 to turn an average move into a standard deviation.'),
+      node('p', '', 'Yields, swaps, curves and spreads are in basis points: up means a higher yield or a wider spread. Volatility ' +
+        'indices are in points. FX is the 17:00 New York close. Each commodity stays on one futures contract throughout. Bond ' +
+        'and equity funds are adjusted for dividends. A dash means a session is missing or there is too little history.'));
+    const list = (title, items) => {
+      if (items?.length) notes.append(node('p', '', title + ' ' + items.map(x => typeof x === 'string' ? x :
+        `${x.name} (${day(x.last)})`).join(', ') + '.'));
+    };
+    list('Left out, last close more than five sessions old:', d.late);
+    list('Left out until enough closes are stored:', d.short);
+    list('Did not load in this edition:', d.missing);
+    box.append(notes);
+  }
+
+  function stamp(meta, d) {
+    const due = expected(Date.now()), late = d.asof < due;
+    meta.textContent = `Closes to ${day(d.asof)} · built ` +
+      new Date(Date.parse(d.built_at) + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' SGT' +
+      (late ? ` · STALE by ${Math.round((Date.parse(due) - Date.parse(d.asof)) / DAY)}d, ${day(due)} close is out` : '');
+    meta.className = late ? 'small warn' : 'small muted';
+  }
+
+  let stop = () => {};
+  async function render(box, meta, live) {
+    stop();
+    let shown = null, busy = false;
+    // While the view stays open: a new edition replaces the table, and an old one starts calling itself stale.
+    async function refresh() {
+      if (!live()) return stop();
+      if (busy || document.hidden) return;
+      busy = true;
+      try {
+        const d = await load();
+        if (!live()) return;
+        if (d.built_at !== shown?.built_at) draw(box, d);
+        shown = d;
+      } catch {
+        if (live() && !shown) {
+          box.replaceChildren();
+          meta.textContent = 'Moves unavailable right now. Select again to retry.';
+        }
+      } finally { busy = false; }
+      if (live() && shown) stamp(meta, shown);
+    }
+    const timer = setInterval(refresh, 5 * 60e3);
+    document.addEventListener('visibilitychange', refresh);
+    stop = () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+    await refresh();
+  }
+  window.MacroDeskMoves = {render, _test: {pick, expected, move, sigma, valid}};
+})();

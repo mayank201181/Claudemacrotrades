@@ -3,11 +3,11 @@
    angle-sweep moves. The GitHub job attention.yml writes attention-data/desk_attention.json (top 50; the first 20
    respect a per-tab cap of 8). This file only reads and draws it: 20 rows shown, "Show all" expands to 50, chips
    filter by source tab, a row click opens that tab. Potential trades reads the separately ranked potential_trades.json
-   on demand, under the same access gate. app.js calls MacroDeskAttentionTab.render(el, deps). */
+   on demand, under the same access gate. Moves is drawn by moves.js. app.js calls MacroDeskAttentionTab.render(el, deps). */
 (() => {
   'use strict';
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/attention-data/';
-  const VIEWS = {desk_attention:'Attention', potential_trades:'Potential trades'};
+  const VIEWS = {desk_attention:'Attention', potential_trades:'Potential trades', moves:'Moves'};
   const SHOWN = 20, MAX_HOURS = 20;
   const NAMES = {cftc:'CFTC', trend:'Trend', technicals:'Technicals', countries:'Countries', analogs:'Analogs',
     hybrid:'Hybrid', vol:'Vol', scanner:'Extremes scanner', moves:'Angle sweep moves'};
@@ -402,6 +402,7 @@
       meta.textContent = 'Loading…';
       meta.className = 'small muted';
       box.replaceChildren();
+      if (view === 'moves') return window.MacroDeskMoves?.render(box, meta, live); // moves.js, its own file and dates
       try {
         const d = await load(view, my);
         function paint() {

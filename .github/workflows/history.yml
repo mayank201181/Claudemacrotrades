@@ -152,3 +152,16 @@ jobs:
           path: ${{ runner.temp }}/seasonality
           retention-days: 3
           if-no-files-found: error
+  # Publish the Seasonality files (and Attention > Moves) at once. The publisher's own schedule can land two hours late.
+  publish_derived:
+    needs: refresh
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start the Seasonality publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/seasonality.yml/dispatches" -f ref=main
