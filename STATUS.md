@@ -2899,7 +2899,12 @@ a compliance view). Details in `docs/history.md`.
     draws both books the same way; what differed was the edition text it reads.
     The 07:03 Opus run on 22 Dec took seven minutes and skipped its must-run reads; the full edition was fired 08:23 SGT.
     Rollback: "revert R107" and the previous Drive spec `1q85RyrRz1C4GdpnN6i_XsFmaaPACcC8K`.
-    Still open: compare the 22 Dec editions; remove the loader's one-off step 3e (dated 22 Dec, ignored after).
+    Compared 22 Dec: both editions pass the gate, same sections in the same order; Opus took 40 minutes against 59 but wrote
+    less than half the words (15,500 against 37,100), thinnest in Asia radar, Radar and Ledger. Loader step 3e is now a standing
+    instruction for Fable's depth and for the trade-block row shapes the Trades tab reads (it replaced the 22 Dec one-off).
+    `site/trade-desk.js` now reads either row layout: Opus's Study leads table, Armed and Washout sub-tabs had come out empty
+    (`tests/trade_desk_rows.cjs`). Still open: check depth and the sub-tabs on the Wed 23 Dec edition.
+    `tests/trade_desk_browser.cjs` stops at its CFTC/Seasonality box step on main too (not from this change).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 

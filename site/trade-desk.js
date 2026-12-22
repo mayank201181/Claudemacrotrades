@@ -75,43 +75,90 @@
     return out.map(fragment).filter((h) => h.replace(/<[^>]*>/g, '').trim());
   }
 
+  // A run can write one row per <p> or <li> instead of <br>-separated rows inside the labelled <p> (Opus, 22 Dec 2026).
+  // Those rows are folded back under their label, so both books read the same way.
+  function regroup(root) {
+    const doc = root.ownerDocument;
+    const LABEL = /^(STUDY LEADS|BOOK CHECK|WASHOUT WATCH|CHANGES|REVIEWS|CONFLICT|CLOSED|COMMON SHOCK|OPEN AND PENDING|TESTED|ARMED\s*(?:\(|:|$)|[A-Z]\d{1,3} (?:NEW|RE-?STRIKE|ROLL|REPLACE))/i;
+    let into = null, kind = '';
+    for (const el of [...root.children]) {
+      const t = text(el), rows = /^(P|UL|OL|DIV)$/.test(el.tagName);
+      const armedRowP = rows && /^ARMED\s+(?!\()\S/.test(t) && !t.includes(' → ') && lines(el).length === 1;
+      if (rows && into && !armedRowP && !LABEL.test(t)
+        && ((kind === 'TESTED' && t.includes(' → ')) || (kind === 'ARMED' && /^(fired|dropped|done)\b/i.test(t)))) {
+        for (const x of el.matches('ul,ol') ? [...el.children] : [el]) { into.append(doc.createElement('br'), ...x.childNodes); }
+        el.remove(); continue;
+      }
+      if (armedRowP) {
+        if (kind !== 'ARMED') { into = doc.createElement('p'); into.textContent = 'ARMED'; kind = 'ARMED'; el.before(into); }
+        into.append(doc.createElement('br'), ...el.childNodes); el.remove(); continue;
+      }
+      kind = rows ? (t.match(/^(TESTED|ARMED)\b/) || [])[1] || '' : '';
+      into = kind ? el : null;
+    }
+  }
+
   // The trade block, one entry per labelled block.
   function parse(tradeBlock) {
     const root = parseHtml(tradeBlock);
-    const out = { cards: {}, notes: {}, leads: null, tested: [], book: [], changes: [], closed: [], armed: [], armedTail: [], washout: [] };
+    regroup(root);
+    const out = { cards: {}, notes: {}, leads: null, tested: [], book: [], changes: [], closed: [], armed: [], armedTail: [], washout: [], washoutNote: '' };
     for (const el of [...root.children]) {
       const t = text(el);
       if (el.tagName === 'TABLE') {
         for (const td of el.querySelectorAll('td[colspan]')) {
           const m = text(td).match(/^([A-Z]\d{1,3})\b/);
-          if (m) out.notes[m[1]] = pieces(clean(td, td.ownerDocument));
+          // A note row without its own number belongs to the trade in the row above it.
+          const above = m ? null : text(td.parentElement.previousElementSibling?.children[0] || td).match(/^([A-Z]\d{1,3})\b/);
+          const pid = (m || above || [])[1];
+          if (pid) out.notes[pid] = pieces(clean(td, td.ownerDocument));
         }
         continue;
       }
       let m;
       if ((m = t.match(/^([A-Z]\d{1,3}) (NEW|RE-?STRIKE|ROLL(?:ED)?|REPLACES?)\b/i))) out.cards[m[1]] = lines(el);
       else if (/^STUDY LEADS\b/.test(t)) out.leads = { html: clean(el, el.ownerDocument), text: t };
-      else if (/^TESTED\b/.test(t)) out.tested = lines(el).slice(1).map(testedRow);
+      else if (/^TESTED\b/.test(t)) out.tested = testedRows(lines(el).slice(1));
       else if (/^BOOK CHECK\b/.test(t)) out.book = lines(el).map((l) => pieces(l.html.replace(/^\s*<b>BOOK CHECK<\/b>\s*·\s*/, '')));
-      else if (/^CHANGES\b/.test(t)) out.changes = lines(el).map((l) => ({ head: (l.text.match(/^(CHANGES|REVIEWS|CONFLICT)\b/) || [])[1] || '', html: l.html }));
+      else if (/^(COMMON SHOCK|VOL-BETA|REGIME|BRAKE)\b/.test(t)) out.book.push(...lines(el).map((l) => pieces(l.html)));
+      else if (/^(CHANGES|REVIEWS|CONFLICT)\b/.test(t)) out.changes.push(...lines(el).map((l) => ({ head: (l.text.match(/^(CHANGES|REVIEWS|CONFLICT)\b/) || [])[1] || '', html: l.html })));
       else if (/^CLOSED today\b/i.test(t)) out.closed = lines(el).slice(1);
       else if (/^ARMED\b/.test(t)) {
         const ls = lines(el).slice(1);
         out.armed = ls.filter((l) => /^ARMED\b/.test(l.text)).map(armedRow);
         out.armedTail = ls.filter((l) => !/^ARMED\b/.test(l.text));
-      } else if (/^WASHOUT WATCH\b/.test(t)) out.washout = lines(el).slice(1).flatMap(washRows);
+      } else if (/^WASHOUT WATCH\b/.test(t)) {
+        const ls = lines(el);
+        out.washout = ls.slice(1).flatMap(washRows);
+        if (ls.length === 1) { out.washout = washInline(t); out.washoutNote = t.replace(/^WASHOUT WATCH\s*:?\s*/, '');
+          if (out.washout.length) out.washoutNote = (out.washoutNote.match(/\bCrowding\b.*$/i) || [''])[0]; }
+      }
     }
     return out;
   }
 
   // "idea [lead X] · proxy · r/r 1.0 · p 50% vs 50% · EV +0.00R · priced partly → not carded (c): EV_cal -0.10: reason"
   const CODES = { a: 'no priceable proxy', b: 'stop or target without meaning', c: 'expectancy not positive', d: 'no catalyst',
-    e: 'already priced', f: 'clashes with an open card' };
+    e: 'already priced', f: 'clashes with an open card', k: 'kill fired or event passed' };
+  // The "Why p sits there" line belongs to the idea above it, not to a row of its own.
+  function testedRows(ls) {
+    const out = [];
+    for (const l of ls) {
+      const why = l.text.match(/^Why p\b[^:]*:\s*(.*)$/);
+      if (why && out.length) out[out.length - 1].why = why[1]; else out.push(testedRow(l));
+    }
+    return out;
+  }
   function testedRow(l) {
-    const [left, right = ''] = l.text.split(' → ');
-    const lead = (left.match(/\[lead ([^\]]+)\]/) || [])[1] || '';
-    const segs = left.split(' · ');
-    const idea = segs[0].replace(/\s*\[lead [^\]]+\]/, '').trim();
+    // "... · rules: R52, R65. Why p: reason" on the same line: the reason and the rule list come off the outcome.
+    const [full, why = ''] = l.text.split(/\s*\bWhy p\b[^:]*:\s*/);
+    const [line, rules = ''] = full.split(/\s*·\s*rules:\s*/);
+    const [left, right = ''] = line.split(' → ');
+    const segs = left.replace(/^·\s*/, '').split(' · ');
+    const named = segs[0].match(/^leads? ([A-Z]{2}-[^:]+?):\s+(.*)$/); // "lead AS-1: idea" as well as "idea [lead AS-1]"
+    const lead = (left.match(/\[lead ([^\]]+)\]/) || [])[1] || (named ? named[1] : '');
+    const idea = (named ? named[2] : segs[0]).replace(/\s*\[lead [^\]]+\]/, '').trim();
+    const side = (segs[1] || '').match(/^(\S+) \((long|short)\)$/); // "AB=X (long)" reads as "long AB=X"
     const get = (re) => { const s = segs.find((x) => re.test(x)); return s ? s.replace(re, '').trim() : ''; };
     const pm = left.match(/\bp ([\d.]+%|-) vs ([\d.]+%|-)/);
     const carded = /^[A-Z]\d{1,3}$/.test(right.trim()) ? right.trim() : '';
@@ -119,17 +166,24 @@
     let reason = cm ? cm[2] : right;
     const evcal = (reason.match(/^EV_cal ([+-]?[\d.]+)\s*:?\s*/) || []);
     if (evcal[0]) reason = reason.slice(evcal[0].length);
-    return { idea, lead, proxy: segs[1] || '', rr: get(/^r\/r /), p: pm ? pm[1] : '', p0: pm ? pm[2] : '',
-      ev: get(/^EV /), evcal: evcal[1] || '', priced: get(/^priced /), carded, code: cm ? cm[1].toLowerCase() : '',
+    const ev = get(/^EV /), evIn = ev.match(/\(EV_cal ([+-]?[\d.]+)R?/);
+    return { idea, lead, proxy: side ? `${side[2]} ${side[1]}` : segs[1] || '', rr: get(/^r\/r /), p: pm ? pm[1] : '', p0: pm ? pm[2] : '',
+      ev: evIn ? ev.replace(/\s*\(EV_cal[^)]*\)/, '') : ev, evcal: evcal[1] || (evIn ? evIn[1] : ''), rules: rules.replace(/\.$/, ''), why, priced: get(/^priced /), carded, code: cm ? cm[1].toLowerCase() : '',
       codeText: cm ? CODES[cm[1].toLowerCase()] || '' : '', reason: reason.trim(), more: /^\+ \d+ more/.test(l.text), raw: l };
   }
   function armedRow(l) {
     const t = l.text.replace(/^ARMED\s+/, '');
     const segs = t.split(' · ');
-    const trig = segs.find((s) => /^trigger\b/.test(s)) || '';
+    const trig = segs.find((s) => /^trigger\b/.test(s)) || (segs[1] && !/^(expires|stop|target|carried|held)\b/i.test(segs[1]) ? segs[1] : '');
     const fired = /\bfired\b/.test(t) && !/not fired/.test(t);
     return { idea: segs[0], trigger: trig.replace(/^trigger\s*/, ''), status: /not carded/.test(t) ? 'fired, not carded' : fired ? 'fired' : 'waiting',
       rest: segs.filter((s) => s !== segs[0] && s !== trig).join(' · '), html: l.html.replace(/^\s*ARMED\s*/, '') };
+  }
+  // One-line form: "WASHOUT WATCH (boundaries X): AAABBB up +1.7 · CCC down -2.2. Crowding: ..."
+  function washInline(t) {
+    const boundary = (t.match(/^WASHOUT WATCH\s*\(boundar(?:y|ies) ([^)]*)\)/) || [])[1] || '';
+    return [...t.matchAll(/(?:^|[:·]\s+)([A-Z^][A-Z0-9^=.\-]+) (up|down)\b(?: ext)?(?: ([+-]?\d+(?:\.\d+)?))?/g)]
+      .map((m) => ({ market: m[1].replace(/=X$|\.CME$|\.NYB$/, ''), dir: m[2], ext: m[3] || '', boundary, crowd: '', verdict: '' }));
   }
   function washRows(l) {
     // Two markets can share a line ("... · crowding price only · DX-Y.NYB up ext +2.0 · ...").
@@ -175,7 +229,8 @@
         <td class="num">${esc(r.p || '—')}<div class="muted small">vs ${esc(r.p0 || '—')}</div></td>
         <td class="num">${esc(r.ev || '—')}${r.evcal ? `<div class="muted small">cal ${esc(r.evcal)}</div>` : ''}</td>
         <td>${r.carded ? `<span class="pill open">carded ${esc(r.carded)}</span>` : r.code ? `${LETTER(r)} ${esc(r.codeText)}` : '—'}
-          ${!r.carded && r.reason ? `<div>${esc(r.reason)}</div>` : ''}</td></tr>`).join('');
+          ${!r.carded && r.reason ? `<div>${esc(r.reason)}</div>` : ''}
+          ${r.why ? `<div class="muted small">Why p: ${esc(r.why)}</div>` : ''}${r.rules ? `<div class="muted small">rules ${esc(r.rules)}</div>` : ''}</td></tr>`).join('');
     const more = p.tested.find((r) => r.more);
     return `${p.leads ? `<div class="card" style="margin-bottom:10px">${p.leads.html}</div>` : ''}
       <div class="tablewrap"><table class="grid"><thead><tr><th>Idea tested</th><th>p vs no-edge</th><th>EV</th><th>Outcome and why</th></tr></thead>
@@ -197,12 +252,13 @@
       otherwise), then passes the same EV gate as any card.</p>`;
   }
   function viewWashout(p, esc) {
-    if (!p.washout.length) return '<div class="card empty">No washout watch in this edition.</div>';
+    if (!p.washout.length && !p.washoutNote) return '<div class="card empty">No washout watch in this edition.</div>';
     const rows = p.washout.map((w) => `<tr><td><b>${esc(w.market)}</b></td>
       <td class="num ${w.dir === 'up' ? 'pos' : w.dir === 'down' ? 'neg' : ''}">${esc(w.dir)} ${esc(w.ext)}</td>
       <td>${esc(w.crowd || '—')}</td><td>${esc(w.boundary || '—')}</td><td>${esc(w.verdict || '—')}</td></tr>`).join('');
-    return `<div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Stretch (ATR)</th><th>Crowding</th><th>Boundary</th><th>Desk read</th></tr></thead>
-      <tbody>${rows}</tbody></table></div>
+    return `${rows ? `<div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Stretch (ATR)</th><th>Crowding</th><th>Boundary</th><th>Desk read</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>` : ''}
+      ${p.washoutNote ? `<p class="note">${esc(p.washoutNote)}</p>` : ''}
       <p class="note">Markets stretched in ATRs from their 20-day mean where the crowd could wash out before a dated boundary
       (holiday close, policy date). Watched, not traded, unless the desk read names a card.</p>`;
   }
