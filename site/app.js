@@ -47,16 +47,19 @@
   const ANALOGS = SHARE === 'analogs';
   let analogApproved = false;
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
+  // Themes test (22 Dec 2026) is for the signed-in owner: ?view=themestest opens it, and no share link restores it.
   const lastTab = store('tab');
-  const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
+  const initialTab = analogLink ? 'analogs' : ['history', 'themestest'].includes(qs.get('view')) ? qs.get('view')
+    : (lastTab === 'history' || (SHARE && lastTab === 'themestest') ? null : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
   const TAB_BUTTONS = '#mainTabs button, .subtabs button';
   // Groups (owner's asks 19 and 21 Dec 2026): each group button on the top row opens its own sub-tab row and reopens
-  // the tab used last in it. Next 48h sits first under Sources; Deep dives and Alt data under Research.
+  // the tab used last in it. Next 48h sits first under Sources; Deep dives and Alt data under Research. Trades sits last
+  // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
-    analytics: { row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality'] },
+    analytics: { row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
     research: { row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
     sources: { row: 'sourceTabs', tabs: ['next48', 'youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg'] },
   };
@@ -415,7 +418,7 @@
     const grp = groupOf(state.tab);
     for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
-      if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
+      if (b.dataset.tab === 'history' || b.dataset.tab === 'themestest') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
       b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
@@ -427,9 +430,9 @@
     $('#view-themes').hidden = state.tab !== 'themes' || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals', 'themestest'].includes(state.tab));
     $('#view-feed').hidden = !ft;
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals', 'themestest'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert(state.index, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
@@ -458,7 +461,7 @@
   }
   document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
-    if (b.dataset.tab === 'history' && SHARE) return;
+    if (['history', 'themestest'].includes(b.dataset.tab) && SHARE) return;
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group;
     if (g) {
@@ -556,6 +559,11 @@
     if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
     // Research (19 Dec 2026): every verified Codex study and daily scan item (research.js, rpc dash_research, migration 047).
     if (state.tab === 'research') return window.MacroDeskResearch.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
+    // Themes test (22 Dec 2026): the new Themes layout on one day's items, for his feedback (themes-test.js, migration 053).
+    if (state.tab === 'themestest') {
+      if (SHARE) return;
+      return window.MacroDeskThemesTest.render($('#scoresBody'), { rpc, active: () => state.tab === 'themestest', go: (t) => [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === t)?.click() });
+    }
     // Milton Berg is an independent project tab (miltonberg.js, milton-data branch); nothing else reads it.
     if (state.tab === 'miltonberg') return window.MacroDeskMilton.render($('#scoresBody'), { esc, store, active: () => state.tab === 'miltonberg' });
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });

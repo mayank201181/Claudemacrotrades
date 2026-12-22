@@ -1,0 +1,116 @@
+// Themes test tab (22 Dec 2026): the new Themes layout, owner only. Made-up rows only; no digest text here.
+// Run: cd tests && npm ci && node themes_test_view.test.cjs
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+const site = path.join(__dirname, '..', 'site');
+const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8').replace(/<script[^>]*><\/script>/g, '');
+const read = (f) => fs.readFileSync(path.join(site, f), 'utf8');
+const item = (n, more) => ({ n, was: n + 10, g: `Gist ${n}.`, b: `Body ${n}.`, day: 'New', age: '09:00 SGT', why: `Why ${n}`, mv: [], att: [], src: [], ...more });
+const DAY = {
+  d: '2026-12-22', title: 'Themes of the day', basis: 'Made-up page.',
+  evening: { asof: '23:00 SGT', levels: [['Aaa', '1.00', '+0.5%'], ['Bbb', '2.00', '-0.5%'], ['Ccc', '3.00', 'unchanged']] },
+  next48: [{ day: 'Wed 23 Dec', rows: [['02:00', 'An auction']] }],
+  check: { sub: '95 markets', groups: [{ h: 'Moved', rows: [['Aaa', '+1%', '2.0 times', 'Item 1']] }] },
+  groups: [
+    { id: 'new', label: 'New in the last 24 hours', short: 'New', items: [
+      item(1, { b: 'See [the <b>paper</b>](https://a.test/x?y=1&z="2") and [bad](javascript:alert(1)).', mv: ['Aaa +1%, 2.0 times normal'],
+        att: [{ go: 'technicals', t: 'Aaa at a high' }, { go: 'nowhere', t: 'Not a tab' }], late: 'It moved.',
+        src: [{ k: 'News', who: 'Wire', t: 'one', u: 'javascript:alert(1)' }, { k: 'YouTube', who: 'A & B', t: 'two', u: 'https://v.test/1' }, { k: 'YouTube', who: 'C', t: 'three', u: null }],
+        fresh: 'New: this.', priced: 'Priced: that.' }),
+      item(2, { g: '<img src=x>' })] },
+    { id: 'd2', label: 'Second day', items: [item(3, { day: 'Day 2' })] },
+    { id: 'empty', label: 'Nothing here', items: [] }],
+  key: 'Key line',
+};
+async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 5)); } throw new Error('timed out: ' + label); }
+function load(url, storage = {}, days = [DAY]) {
+  const dom = new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
+  const w = dom.window, calls = [], world = { w, d: w.document, calls, fail: false };
+  for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
+  w.matchMedia = () => ({ matches: false, addEventListener() {} });
+  w.scrollTo = () => {};
+  w.fetch = async () => ({ ok: false, status: 404, json: async () => null, text: async () => '' });
+  w.DASH_CONFIG = { supabaseUrl: 'https://example.test', supabaseKey: 'test' };
+  w.supabase = { createClient: () => ({
+    rpc: async (k) => { calls.push(k);
+      if (k === 'dash_themes_test') return world.fail ? { data: null, error: new Error('down') } : { data: days, error: null };
+      return { data: k === 'dash_index' ? { digests: [], book: {} } : [], error: null }; },
+    auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session: { user: { email: 'owner@example.test' } } } }) },
+  }) };
+  w.MacroDeskTechnicals = { render: (el) => { el.innerHTML = '<p>technicals</p>'; } };
+  for (const k of ['Vol', 'Positioning']) w['MacroDesk' + k] = { render() {}, unmount() {} };
+  w.eval(read('themes-test.js')); w.eval(read('app.js'));
+  return world;
+}
+(async () => {
+  const o = load('https://desk.test/'), { d } = o, tab = d.querySelector('[data-tab="themestest"]');
+  await until(() => !d.querySelector('#app').hidden && !tab.hidden, 'owner sees the tab');
+  assert.ok(!o.calls.includes('dash_themes_test'), 'nothing is read before the tab is opened');
+  tab.click();
+  await until(() => d.querySelector('.tt-item'), 'page drawn');
+  const body = d.querySelector('#scoresBody');
+  assert.equal(d.querySelector('#view-scores').hidden, false);
+  assert.equal(d.querySelector('#modelSeg').hidden, true, 'no book switch on the test page');
+  assert.deepEqual([...body.querySelectorAll('.tt-group h3')].map((x) => x.textContent), ['New in the last 24 hours 2', 'Second day 1', 'Key data'], 'empty groups are left out');
+  assert.match(body.querySelector('.tt-jump').textContent, /New 2.*Second day 1.*3 items/);
+  // Text is escaped, only web links become links.
+  assert.equal(body.querySelector('img'), null);
+  assert.equal(body.querySelectorAll('a[href^="javascript"]').length, 0);
+  const one = body.querySelector('#tt-1');
+  assert.equal(one.querySelector('.tt-text a').textContent, 'the <b>paper</b>');
+  assert.ok(one.textContent.includes('[bad](javascript:alert(1))'), 'a link that is not a web address shows as typed');
+  // Sources by kind in a fixed order, what is new and what is priced, and the morning number.
+  assert.match(one.querySelector('.tt-src summary').textContent, /Sources \(3\)\s+YouTube 2 · News/);
+  assert.deepEqual([...one.querySelectorAll('.tt-src h4')].map((x) => x.textContent), ['YouTube', 'News', 'New against repeated', 'Priced and positioned']);
+  assert.match(one.querySelector('.tt-src').textContent, /Item 11 in this morning's edition/);
+  assert.equal(body.querySelector('#tt-2 .tt-src'), null, 'no empty Sources button');
+  assert.ok(body.querySelector('#tt-1 .tt-new') && !body.querySelector('#tt-3 .tt-new'));
+  assert.deepEqual([...body.querySelectorAll('.tt-levels .pos, .tt-levels .neg, .tt-levels .muted')].map((x) => x.className), ['pos', 'neg', 'muted']);
+  // Open all, close all.
+  const all = body.querySelector('#ttAll'), srcs = [...body.querySelectorAll('.tt-src')];
+  all.click(); assert.ok(srcs.every((x) => x.open)); assert.equal(all.textContent, 'Close all sources');
+  all.click(); assert.ok(srcs.every((x) => !x.open));
+  // An Attention tag opens its tab; one that names no tab is plain text. Coming back returns to the same place.
+  const at = [...one.querySelectorAll('.tt-att')];
+  assert.deepEqual(at.map((x) => x.tagName), ['BUTTON', 'SPAN']);
+  const jumps = []; o.w.scrollTo = (x, y) => jumps.push(y);
+  Object.defineProperty(o.w, 'scrollY', { value: 640, configurable: true });
+  at[0].click();
+  await until(() => body.textContent.includes('technicals'), 'technicals opened');
+  assert.ok(d.querySelector('[data-tab="technicals"]').classList.contains('active'));
+  jumps.length = 0; tab.click();
+  await until(() => d.querySelector('.tt-item'), 'back on the page');
+  assert.deepEqual(jumps, [640]);
+
+  // The address opens it directly; two days give a day list; a failed read says so.
+  const v = load('https://desk.test/?view=themestest', {}, [DAY, { ...DAY, d: '2026-12-21', basis: 'Older page.' }]);
+  await until(() => v.d.querySelector('#ttDay'), 'opened from the address');
+  v.d.querySelector('#ttDay').value = '2026-12-21'; v.d.querySelector('#ttDay').onchange();
+  await until(() => /Older page\./.test(v.d.querySelector('#scoresBody').textContent), 'older day');
+  const e = load('https://desk.test/?view=themestest', {}, []);
+  await until(() => /No test page yet/.test(e.d.querySelector('#scoresBody').textContent), 'empty state');
+  e.fail = true; e.d.querySelector('[data-tab="themestest"]').click();
+  await until(() => /Could not load the test page/.test(e.d.querySelector('#scoresBody').textContent), 'failed read');
+
+  // Share links never show it, never ask for it and never restore it, whatever the address or the last tab says.
+  for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=all&k=abc', 'https://desk.test/?view=grok&k=abc', 'https://desk.test/?view=vol']) {
+    const s = load(u, { tab: 'themestest', visitorName: 'Desk Reader' });
+    await new Promise((r) => setTimeout(r, 60));
+    assert.ok(s.d.querySelector('[data-tab="themestest"]').hidden, u);
+    s.d.querySelector('[data-tab="themestest"]').click();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.ok(!s.calls.includes('dash_themes_test'), u);
+    assert.equal(s.d.querySelector('.tt-head'), null, u);
+  }
+
+  // Trades sits last under Analytics and still opens from there.
+  const g = d.querySelector('#mainTabs [data-group="analytics"]'); g.click();
+  assert.equal([...d.querySelectorAll('#analyticsTabs button')].at(-1).dataset.tab, 'trades');
+  d.querySelector('#analyticsTabs [data-tab="trades"]').click();
+  assert.equal(d.querySelector('#view-trades').hidden, false);
+  assert.ok(g.classList.contains('active'));
+  console.log('themes test view: all checks passed');
+  process.exit(0);
+})().catch((e) => { console.error(e); process.exit(1); });
