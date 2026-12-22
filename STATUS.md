@@ -2865,6 +2865,9 @@ a compliance view). Details in `docs/history.md`.
     Later same day (PR #835): Open is filled cards only; pending orders sit under Today with the previous session
     close and the entry's distance from it under the entry (`prev_close` from `dash.bars`, migration 048); levels print
     at instrument precision (`lvlT`: FX 5 dp, JPY 3, UST futures in 32nds, yields 3, others 2).
+    22 Dec: separate In and Out date columns (both sortable); ▾ on Trade picks a market (FX, rates, commodities,
+    equities; `marketOf` from asset_class, else proxy/title), ▾ on In/Out picks a date range (today, last 2 or 5
+    business days, last 30 days, or from/to). Kept in localStorage `tcol`; chip counts follow the filters. All books.
 128. **Opus 5.6 everywhere except the Fable Takeaways (22 Dec 2026 SGT; owner's ask, thread "Switch every task to Opus 5.6").**
     Three ways a task gets its model. (a) Own model field: 12 tasks set to `claude-opus-5-6` and read back (eight were
     Opus 5.5; MSD brief, scorer, Research Radar and apply rules were Sonnet 5.5). (b) "Not set", fresh project thread:
