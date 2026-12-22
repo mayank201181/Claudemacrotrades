@@ -12,6 +12,19 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+**23 Dec 2026, SGT night of 22 to 23 Dec: Moves view in Attention.** He asked at 22:47 SGT for the biggest vol-adjusted moves
+across about 200 markets, on 1, 2, 5, 10 and 20 days, with volatility taken from the average daily move of the last month or
+three. PR #877 put the view live at 23:04 SGT and the first edition landed at 00:03 SGT with 285 markets. Rebuilding that
+edition from outside sources matched the indices, Treasuries, gilts, JGBs, volatility indices and all but 12 of 290 cross moves.
+It also found what PR #885 fixes. The dollar index came from a Yahoo close struck hours before 17:00 New York, 14bp from where
+the index stood, so the index and the crosses are now built from the dollar pairs. A closed session inside a 1 or 2 day window
+passed as a longer move, so those columns allow no gap. Closes that History's own second source disputes now carry the date of
+the dispute. The same PR adds the markets he would miss first: Spain, Italy, Switzerland, the euro spreads, Singapore, Korea,
+Asian curves, iron ore, rubber, the LME metals and the December 2027 oil contracts. Italy and Switzerland had no free daily
+yield. Eurex settlements turned into the notional bond's yield track the end-of-day French yield with a 0.77 correlation and no
+lead or lag. The Bank of Italy benchmark is read earlier in the day (0.65), and on 7 October it stepped about 16bp away from the
+future and stayed there, as a change of benchmark bond would.
+
 **17 Dec 2026, 12:47 SGT — one direction across the daily book and the durable sleeve (R96).** He asked whether a new
 Fable card conflicted with a durable sleeve card on the same underlying. It did. R14 already forbade both sides inside one
 book, but R24 item 3 said R14 applied "inside each book, not across them" and R27 made a sleeve conflict "information
