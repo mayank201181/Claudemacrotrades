@@ -5,7 +5,7 @@ Runs in the cloud (never on the owner's Mac). Set up 15 Nov 2026 by the thread "
 transcription service". It runs beside Podwise, which stays untouched; the digests can read its output once the
 owner says so.
 
-    python3 -I transcribe.py run [--hours 26] [--max-podcasts 12] [--max-youtube 20] [--upload-dir DIR] [--dry]
+    python3 -I transcribe.py run [--hours 26] [--max-podcasts 18] [--max-youtube 800] [--upload-dir DIR] [--dry]
     python3 -I transcribe.py one <rss enclosure url or local audio file> [--title T]   # transcribe one audio file
     python3 -I transcribe.py status
 
@@ -19,9 +19,10 @@ starts with its [h:mm:ss] offset.
 YouTube: cloud addresses cannot fetch YouTube audio or captions (yt-dlp and caption fetches both get YouTube's
 bot check from this container, 15 Nov 2026), so YouTube goes through a transcript provider. New uploads of the
 400 channels in youtube_channels.tsv (tier|uploads_playlist|name|category, the YouTube digest's universe) come from
-YouTube's public Atom feeds
-(no key); with env SUPADATA_API_KEY each one is transcribed through Supadata (one credit a video). Without the key
-the YouTube step prints what it skipped.
+YouTube's public Atom feeds (no key), which list 15 uploads: a channel that puts up more in the window is asked for its
+regular videos alone, and a market channel past even that for the provider's list (see uploads()). With env
+SUPADATA_API_KEY each one is transcribed through Supadata (one credit a video). Without the key the YouTube step
+prints what it skipped.
 
 Output, under the data root (default /mnt/project-files/transcribe/):
   transcripts/<SGT date>/<show>__<slug>__<guid hash>.md one file per episode (header, then the text with offsets)
@@ -313,7 +314,7 @@ def write_episode(ep, text, minutes, usd, parts, date):
         f"# {ep['title']}",
         "",
         f"- Show: {ep['show']}",
-        f"- Published: {ep['published'].astimezone(SGT).strftime('%Y-%m-%d %H:%M SGT')} "
+        f"- Published: {'before ' if ep.get('before') else ''}{ep['published'].astimezone(SGT).strftime('%Y-%m-%d %H:%M SGT')} "
         f"({ep['published'].astimezone(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')})",
         f"- Audio: {minutes:.0f} min · {parts} parts · {words} words · transcription cost US${usd:.3f}",
         f"- Source: {ep.get('source', 'rss')} · {ep['url']}",
@@ -339,7 +340,8 @@ def day_items(state, date):
             continue
         pub = ent.get("published")
         when = dt.datetime.fromisoformat(pub) if pub else dt.datetime.now(dt.timezone.utc)
-        items.append({"ep": {"show": ent.get("show", ""), "title": ent.get("title", ""), "published": when},
+        items.append({"ep": {"show": ent.get("show", ""), "title": ent.get("title", ""), "published": when,
+                             "before": ent.get("before", False)},
                       "path": rpath(ent["file"]), "minutes": ent.get("minutes", 0), "words": ent.get("words", 0),
                       "guid": guid, "kind": "youtube" if guid.startswith("yt:") else "podcast"})
     items.sort(key=lambda it: it["ep"]["published"], reverse=True)
@@ -409,7 +411,8 @@ def bundle(date, items, problems, skipped_note):
              f"parts with higher numbers may remain on Drive from earlier days: read only the parts named here, and "
              f"check that a part's first line carries this date.",
              "Podcasts: NVIDIA Nemotron on DeepInfra from the RSS audio, no speaker labels, numbers spelled out, offsets "
-             "[h:mm:ss]. YouTube: the video's captions through Supadata, '>>' marks a speaker change, no offsets.",
+             "[h:mm:ss]. YouTube: the video's captions through Supadata, '>>' marks a speaker change, no offsets. "
+             "'before' in published_sgt: the channel put up more than its public feed lists, so only the order is known.",
              "To read one item: download the named file with Google Drive download_file_content (it lands in a local "
              "file), then cut from its '=== ITEM <id> ===' line to the next such line with a script.", ""]
     if skipped_note:
@@ -422,7 +425,8 @@ def bundle(date, items, problems, skipped_note):
         tier = meta.get(ep["show"], {}).get("tier", "") if it["kind"] == "youtube" else ""
         title = re.sub(r"\s+", " ", ep["title"])
         lines.append(f"{it['kind']}\t{item_id(it)}\t{where[it['guid']]}\t{ep['show']}\t{tier}\t"
-                     f"{ep['published'].astimezone(SGT).strftime('%Y-%m-%d %H:%M')}\t{it['minutes']:.0f}\t"
+                     f"{'before ' if ep.get('before') else ''}{ep['published'].astimezone(SGT).strftime('%Y-%m-%d %H:%M')}\t"
+                     f"{it['minutes']:.0f}\t"
                      f"{it['words']}\t{title}")
     out = os.path.join(day, f"transcripts_index_{date}.md")
     with open(out, "w", encoding="utf-8") as f:
@@ -449,12 +453,17 @@ def read_channels():
     return rows
 
 
-def channel_feed(ch):
-    """New videos of one channel from YouTube's public Atom feed (no key; reachable from the cloud, 15 Nov 2026).
-    The uploads playlist UU<id> is the channel UC<id>."""
-    cid = "UC" + ch["playlist"][2:]
+MARKET_CATS = {"MKT", "VOL", "ENERGY"}
+FEED_SIZE = 15          # entries in a YouTube feed
+
+
+def channel_feed(ch, regular=False):
+    """The newest 15 uploads of one channel from YouTube's public Atom feed (no key; reachable from the cloud, 15 Nov
+    2026). The uploads playlist UU<id> is the channel UC<id>; UULF<id> is its regular videos, without Shorts or live."""
+    cid = ch["playlist"][2:]
+    src = f"playlist_id=UULF{cid}" if regular else f"channel_id=UC{cid}"
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
-    root = ET.fromstring(http_get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", timeout=30))
+    root = ET.fromstring(http_get(f"https://www.youtube.com/feeds/videos.xml?{src}", timeout=30))
     out = []
     for e in root.findall("a:entry", ns):
         vid = e.findtext("yt:videoId", namespaces=ns)
@@ -464,23 +473,76 @@ def channel_feed(ch):
     return out
 
 
+def video_title(vid):
+    q = urllib.parse.urlencode({"format": "json", "url": f"https://www.youtube.com/watch?v={vid}"})
+    return json.loads(http_get("https://www.youtube.com/oembed?" + q, timeout=30))["title"]
+
+
+def older_videos(ch, listed, done, api_key):
+    """Ids below the last of `listed` in the provider's list of the channel's regular videos (newest first, ids only,
+    one credit), down to the first one that an earlier day's run transcribed: older ones were its to take."""
+    q = urllib.parse.urlencode({"id": "UC" + ch["playlist"][2:], "limit": 200, "type": "video"})
+    ids = json.loads(http_get("https://api.supadata.ai/v1/youtube/channel/videos?" + q, timeout=90,
+                              headers={"x-api-key": api_key})).get("videoIds") or []
+    known = [i for i, vid in enumerate(ids) if vid in listed]
+    if not known:
+        raise RuntimeError("the provider's list does not reach the public feed")
+    out, today = [], sgt_date()
+    for vid in ids[max(known) + 1:]:
+        old = done.get(f"yt:{vid}")
+        if old and old["date"] < today:
+            return out
+        if not old:
+            out.append(vid)
+    raise RuntimeError(f"no earlier day's transcript among its last {len(ids)} videos")
+
+
+def uploads(ch, since, done, api_key):
+    """([(id, title, published, before)], problem) for one channel. The feed's 15 uploads are a few hours of a news
+    channel at the 04:20 run, so a full feed is followed by the regular videos alone (Shorts crowd the first list) and,
+    for a market channel past those too (Bloomberg puts up 30 to 70 on a weekday), by the provider's list. That one
+    gives no times: `before` marks a video known only to be older than the feed's last."""
+    def full(feed):
+        return len(feed) >= FEED_SIZE and min(when for *_, when in feed) > since
+
+    feed = channel_feed(ch)
+    rows = {vid: (vid, title, when, False) for vid, title, when in feed}
+    problem = None
+    try:
+        if full(feed):
+            regular = channel_feed(ch, regular=True)
+            rows.update({vid: (vid, title, when, False) for vid, title, when in regular})
+            if full(regular) and ch["cat"] in MARKET_CATS and api_key:
+                last = min(when for *_, when in regular)
+                for vid in older_videos(ch, {vid for vid, *_ in regular}, done, api_key):
+                    title = _safe(video_title, vid)
+                    rows.setdefault(vid, (vid, "untitled" if isinstance(title, Exception) else title, last, True))
+    except Exception as e:  # noqa: BLE001
+        problem = f"{ch['name']}: older uploads not listed ({str(e)[:90]})"
+    return list(rows.values()), problem
+
+
 def discover_youtube(hours, state):
     now = dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(hours=hours)
     found, problems = [], []
     chans = read_channels()
+    sd_key = key("SUPADATA_API_KEY")
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
-        results = list(ex.map(lambda ch: (ch, _safe(channel_feed, ch)), chans))
+        results = list(ex.map(lambda ch: (ch, _safe(uploads, ch, since, state["done"], sd_key)), chans))
     for ch, res in results:
         if isinstance(res, Exception):
             problems.append(f"{ch['name']}: {str(res)[:60]}")
             continue
-        for vid, title, when in res:
+        rows, problem = res
+        if problem:
+            problems.append(problem)
+        for vid, title, when, before in rows:
             if not since <= when <= now or f"yt:{vid}" in state["done"]:
                 continue
             found.append({"guid": f"yt:{vid}", "video_id": vid, "title": html.unescape(title), "published": when,
-                          "show": ch["name"], "url": f"https://www.youtube.com/watch?v={vid}", "source": "youtube",
-                          "link": f"https://www.youtube.com/watch?v={vid}"})
+                          "before": before, "show": ch["name"], "url": f"https://www.youtube.com/watch?v={vid}",
+                          "source": "youtube", "link": f"https://www.youtube.com/watch?v={vid}"})
     rank = {"MKT": 0, "VOL": 0, "ENERGY": 0, "GEO": 1, "APAC": 1, "IND": 1, "BUS": 2, "AI": 2}
     tier = {"A": 0, "B": 1, "F": 2}
     meta = {ch["name"]: ch for ch in chans}
@@ -541,7 +603,7 @@ def cmd_run(a):
     log(f"podcasts: {len(eps)} new episodes in the last {a.hours}h" + (f"; {len(problems)} feed problems" if problems else ""))
     todo, deferred = eps[:a.max_podcasts], eps[a.max_podcasts:]
     if deferred:
-        notes.append(f"{len(deferred)} podcast episodes over the cap of {a.max_podcasts}, left for the next run")
+        notes.append(f"{len(deferred)} podcast episodes over the cap of {a.max_podcasts}, not transcribed")
     if a.dry:
         for ep in todo:
             print(f"  would do: {ep['show']} — {ep['title']} ({(ep['duration_s'] or 0) // 60} min)")
@@ -590,12 +652,13 @@ def cmd_run(a):
     log(f"youtube: {len(vids)} new videos across {len(read_channels())} channels" + (f"; {len(yproblems)} feed problems" if yproblems else ""))
     if a.dry:
         for v in vids:
-            print(f"  youtube: {v['show']} — {v['title']} ({v['published'].astimezone(SGT).strftime('%d %b %H:%M SGT')})")
+            print(f"  youtube: {v['show']} — {v['title']} "
+                  f"({'before ' if v['before'] else ''}{v['published'].astimezone(SGT).strftime('%d %b %H:%M SGT')})")
     if not sd_key:
         notes.append(f"YouTube skipped: {len(vids)} new videos, no SUPADATA_API_KEY in the environment")
     elif not a.dry:
         if len(vids) > a.max_youtube:
-            notes.append(f"{len(vids) - a.max_youtube} YouTube videos over the cap of {a.max_youtube}, left for the next run")
+            notes.append(f"{len(vids) - a.max_youtube} YouTube videos over the cap of {a.max_youtube}, not transcribed")
         def do_video(v):
             text, lang = supadata_transcript(v["video_id"], sd_key)
             if not text:
@@ -605,7 +668,7 @@ def cmd_run(a):
             return path, words
 
         done_yt = 0
-        with cf.ThreadPoolExecutor(max_workers=8) as ex:
+        with cf.ThreadPoolExecutor(max_workers=16) as ex:       # the plan allows 50 requests a second
             futs = {}
             for v in vids[:a.max_youtube]:
                 if time.time() - t0 > a.cap_minutes * 60:
@@ -624,7 +687,8 @@ def cmd_run(a):
                 items.append({"ep": v, "path": path, "minutes": 0, "words": words, "usd": 0})
                 state["done"][v["guid"]] = {"file": os.path.relpath(path, ROOT), "date": date, "title": v["title"],
                                             "show": v["show"], "minutes": 0, "words": words,
-                                            "published": v["published"].isoformat()}
+                                            "published": v["published"].isoformat(),
+                                            **({"before": True} if v["before"] else {})}
                 save_json(rpath("state.json"), state)
                 done_yt += 1
         log(f"youtube: {done_yt} transcripts written")
@@ -710,8 +774,8 @@ def main(argv):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--hours", type=float, default=26)
-    r.add_argument("--max-podcasts", type=int, default=12)
-    r.add_argument("--max-youtube", type=int, default=600, help="a day; A-tier first, then B, then firehose, markets first within a tier (the owner's Supadata Mega plan is 30,000 credits a month; 600 a day leaves headroom for his other uses)")
+    r.add_argument("--max-podcasts", type=int, default=18)
+    r.add_argument("--max-youtube", type=int, default=800, help="a day; A-tier first, then B, then firehose, markets first within a tier (the owner's Supadata Mega plan is 30,000 credits a month; a weekday is about 650)")
     r.add_argument("--cap-minutes", type=float, default=50, help="stop starting new episodes after this long")
     r.add_argument("--upload-dir", default=None, help="stage the bundle here for a Drive upload")
     r.add_argument("--upload", action="store_true", help="stage it in this session's scratchpad upload folder")
