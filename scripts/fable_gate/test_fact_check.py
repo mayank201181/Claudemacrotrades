@@ -222,3 +222,9 @@ def test_a_price_that_moved_must_be_corrected_or_explained(tmp_path, monkeypatch
     assert run(argv, monkeypatch, capsys)[0] == 0
     (tmp_path / "ck" / "live.tsv").write_text(rows + f"US10Y\t4.44\t4.44\t{now}\tfeed\n")
     assert "is not printed in the edition" in run(argv, monkeypatch, capsys)[1]
+
+
+def test_a_headline_with_a_number_is_a_claim():
+    got = fc.claims(fc.lines_of("<h2>USDJPY one-year implied volatility is now 4.94%</h2><h2>THE LAST 24H IN 60 SECONDS</h2>"
+                                "<h2>TRADE BOOK [Opus 5.6]</h2>"), "body")
+    assert len(got) == 1 and fc.rule_vol(got[0], VOLS)

@@ -188,7 +188,8 @@ def claims(lines, where):
         text = norm(text)
         if re.match(r"(FOOTER|ADMIN FLAGS)\b", section, re.I) or HOUSEKEEPING.match(text):
             continue
-        if text == norm(section) or (head and text == norm(head) and not numbers(text)):
+        # A heading in capitals (THE LAST 24H IN 60 SECONDS) is a label; one written as a sentence is a claim like any other.
+        if (text == norm(section) and not re.search(r"[a-z]", re.sub(r"\[.*?\]|\(.*?\)", "", text))) or (head and text == norm(head) and not numbers(text)):
             continue
         if not numbers(text) and not (CLAIM.search(text) and len(text.split()) >= 5):
             continue
