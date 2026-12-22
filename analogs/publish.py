@@ -270,6 +270,12 @@ def check_page(page):
                 (i and end < through and x[-1] > 0), "Missing or spurious future")
 
 
+def last_published(index):
+    """Latest endpoint shown for each market, kept while a receding source is withheld."""
+    return {r["symbol"]: r["last"] if "rev" in r else r["previous_last"]
+            for r in index["universe"] if "rev" in r or "previous_last" in r}
+
+
 def verify(folder, previous=None):
     """Fail closed on malformed output, a failed core refresh or a receding snapshot."""
     folder = Path(folder)
@@ -361,7 +367,7 @@ def verify(folder, previous=None):
     require(allowed == files.keys(), "Unexpected output files")
     if previous is not None:
         require(stamp > pd.Timestamp(previous["cutoff"]), "Would replace a newer edition")
-        old = {r["symbol"]: r["last"] for r in previous["universe"] if "rev" in r}
+        old = last_published(previous)
         require(len(ready) >= .9*len(old), "Too many missing markets")
         receding = sorted(s for s in old.keys() & ready.keys() if ready[s] < old[s])
         require(not receding, "Receding session for "+", ".join(receding))

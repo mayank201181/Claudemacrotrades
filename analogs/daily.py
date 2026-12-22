@@ -61,6 +61,28 @@ def timetable(symbol, now, expected, days=35):
     return result
 
 
+def withhold_receding(rows, previous):
+    """Leave out a market whose source lost closes already published, and say why.
+
+    One provider gap should not stop the other markets from refreshing. The six
+    basket legs feed the shared pages, so they still fail closed in verify().
+    """
+    if previous is None:
+        return rows
+    old, result = publish.last_published(previous), {}
+    for symbol, row in rows.items():
+        x = row["series"].dropna()
+        if symbol in old and symbol not in paths.BASKET and (
+                not len(x) or x.index[-1] < pd.Timestamp(old[symbol])):
+            ends = f"now ends {x.index[-1].date().isoformat()}" if len(x) else "returned no history"
+            row = {**row, "series": row["series"].iloc[:0], "previous_last": old[symbol],
+                   "issue": row.get("issue") if not len(x) and row.get("issue") else
+                   f"Withheld: the source {ends}, before the {old[symbol]} close already shown"}
+            print(f"{symbol} withheld: source {ends}, previously {old[symbol]}")
+        result[symbol] = row
+    return result
+
+
 def prepare(rows, now):
     """Generate only derived display paths, never the downloaded panel."""
     universe, books, clocks, series = [], {}, {}, {}
@@ -93,6 +115,8 @@ def prepare(rows, now):
                     expected=row["expected"], clock=venue, n=len(frame), projected=project)
         if "native_last" in row:
             item.update(native_last=row["native_last"], native_n=row["native_n"])
+        if "previous_last" in row:
+            item["previous_last"] = row["previous_last"]
         if len(frame):
             item.update(first=frame.index[0].date().isoformat(), last=frame.index[-1].date().isoformat())
         view = paths.daily(frame, {s: rows[s]["unit"] for s in group},
@@ -130,7 +154,7 @@ def run(cache, destination, now, *, offline=False, previous=None):
     if now > pd.Timestamp.now(tz="UTC"):
         raise ValueError("The cutoff is in the future")
     prior = json.loads(Path(previous).read_text()) if previous else None
-    rows = collect(cache, now, offline=offline, previous=prior)
+    rows = withhold_receding(collect(cache, now, offline=offline, previous=prior), prior)
     files = generate(rows, now, cache, offline=offline)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".analogs-", dir=destination.parent) as tmp:
