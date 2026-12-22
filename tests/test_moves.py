@@ -52,14 +52,34 @@ def test_percent_yields_are_reported_in_basis_points():
     assert r["unit"] == "bp" and r["move"][0] == pytest.approx(10)
 
 
+def without(s, *places):
+    return core.Series(s.meta, np.delete(s.d, places), np.delete(s.c, places))
+
+
 def test_missing_sessions_are_not_a_one_day_move():
     s = series(zigzag(100, 1.0))
-    cut = core.Series(s.meta, np.delete(s.d, -2), np.delete(s.c, -2))
-    for loose in (False, True):  # a swap that did not print yesterday has no one-day move either
-        got = moves.measure(cut, loose=loose)
-        assert got[1] is None and got[2] is None and got[5] is not None
-    two = core.Series(s.meta, np.delete(s.d, [-2, -4]), np.delete(s.c, [-2, -4]))
-    assert moves.measure(two)[5] is None and moves.measure(two, loose=True)[5] is not None
+    got = moves.measure(without(s, -2))
+    assert got[1] is None and got[2] is None and got[5] is not None
+    assert moves.measure(without(s, -2, -4))[5] is None
+
+
+def test_a_swap_window_counts_sessions_not_the_days_it_traded():
+    s = series(400 + np.random.default_rng(1).normal(size=100).cumsum(), asset_class="Rates", unit="bp")
+    full = lambda i: s.c[-1] - s.c[i]  # noqa: E731
+    got = moves.measure(without(s, -2), loose=True)
+    assert got[1] is None and got[2][0] == pytest.approx(full(-3)) and got[5][0] == pytest.approx(full(-6))
+    assert moves.measure(s, loose=True) == moves.measure(s)                 # nothing changes when it traded every day
+
+    # No rate five sessions ago: the move starts a session earlier and is measured as one of six. The day before it is
+    # missing as well, so the step across that gap counts as a two-day one in the usual day.
+    thin = without(s, -6, -8)
+    steps = [abs(b - a) for a, b in zip(s.c, s.c[1:])]
+    usual = np.mean([*steps[-28:-8], abs(s.c[-7] - s.c[-9]) / math.sqrt(2)])
+    move, sigma = moves.measure(thin, loose=True)[5]
+    assert move == pytest.approx(full(-7))
+    assert sigma == pytest.approx(move / (math.sqrt(math.pi / 2) * usual * math.sqrt(6)))
+    assert moves.windows(thin, loose=True)[5] == (thin.n - 6, 6)
+    assert moves.measure(without(s, -6, -7, -8), loose=True)[5] is None     # more than two sessions early is another window
 
 
 def test_holidays_the_settlement_tables_miss_are_not_gaps():

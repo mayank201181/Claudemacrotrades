@@ -3114,7 +3114,8 @@ a compliance view). Details in `docs/history.md`.
     the daily change is off by 1.8bp (standard deviation, average of the 25; correlation 0.90) against 6.8bp and 0.51 for the
     whole-day median. That made US 30Y, UK 2Y, 10Y and 30Y, Japan and Australia 5Y, euro and India 1Y, New Zealand 2Y, Czech 2Y
     and 5Y, Hungary 2Y and South Africa 5Y usable. The day that is ending comes from DTCC's intraday files (the full report is
-    posted after midnight UTC; on 21 Dec both hold the same 1,059 trades), so swaps reach the session just ended. If the read
+    posted after midnight UTC; on 21 Dec both hold the same 1,059 trades), so swaps reach the session just ended. Their windows
+    count sessions, not prints, and a 5, 10 or 20 day one may start up to two sessions early, with σ scaled for it. If the read
     fails the rows fall back to History's medians and say "median trade".
     FOUND ON THE WAY, for every tab that reads DTCC swap medians (History, Technicals, Drivers, laggards): the close is weighted
     by notional over all trades, so a few large bilateral trades at old prices move it 30 to 130bp on some days. Days in the

@@ -140,29 +140,46 @@ def universe():
 
 
 # ---- arithmetic -----------------------------------------------------------------------------------------------
+def windows(series: core.Series, calendar="", loose=False):
+    """{horizon: (place of the close the move starts from, sessions it spans)}; a horizon that cannot be measured is absent.
+
+    One and two sessions are exact. The long windows allow one missing close, for closures no holiday table knew about.
+    loose: a swap has a rate only on days it trades. Its windows count sessions, not rates, so a day without trades inside
+    one does no harm, and a long one may start up to two sessions early.
+    """
+    last, out = series.n - 1, {}
+    day = [d.astype(object) for d in series.d]
+    if loose:
+        back, i, n = {}, last, 0            # sessions back from the last rate -> its place
+        while i > 0 and n < HORIZONS[-1] + 2:
+            n += max(1, sessions_between(calendar, day[i - 1], day[i]))
+            i -= 1
+            back[n] = i
+        for h in HORIZONS:
+            n = next((n for n in range(h, h + (3 if h >= 5 else 1)) if n in back), None)
+            if n:
+                out[h] = back[n], n
+        return out
+    for h in HORIZONS:
+        if h <= last and sessions_between(calendar, day[last - h], day[last]) <= h + int(h >= 5):
+            out[h] = last - h, h
+    return out
+
+
 def measure(series: core.Series, calendar="", loose=False):
     """{horizon: (move, sigma)}. A window with sessions missing inside is None, never a longer move in disguise."""
-    out, last = {}, series.n - 1
-    if last < 1:
-        return out
-    end = series.d[last].astype(object)
-    for h in HORIZONS:
-        i, need = last - h, BASE[h]
-        if i < 0:
-            out[h] = None
-            continue
-        # One and two sessions are exact. The long windows allow one missing close, for closures no holiday table
-        # knew about, and swaps one more, because they print only when they trade.
-        spare = 1 + int(loose) if h >= 5 else 0
-        if sessions_between(calendar, series.d[i].astype(object), end) > h + spare:
-            out[h] = None
-            continue
-        steps = [abs(float(series.move(j - 1, j))) for j in range(max(1, i - need + 1), i + 1)]
+    out, last = dict.fromkeys(HORIZONS), series.n - 1
+    for h, (i, n) in windows(series, calendar, loose).items():
+        need = BASE[h]
+        steps = []
+        for j in range(max(1, i - need + 1), i + 1):
+            days = sessions_between(calendar, *(series.d[k].astype(object) for k in (j - 1, j))) if loose else 1
+            steps.append(abs(float(series.move(j - 1, j))) / math.sqrt(max(1, days)))
         usual = sum(steps) / len(steps) if len(steps) >= MIN_BASE[need] else 0
         move = float(series.move(i, last))
         # A fixing that did not move on most days (a peg, an administered rate) has no usual day to measure against.
         live = sum(x > 1e-9 for x in steps) > len(steps) / 2 if steps else False
-        out[h] = (move, move / (TO_SD * usual * math.sqrt(h)) if usual > 0 and live else None)
+        out[h] = (move, move / (TO_SD * usual * math.sqrt(n)) if usual > 0 and live else None)
     return out
 
 
@@ -176,7 +193,7 @@ def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, d
                 sigma=[None if got.get(h) is None or got[h][1] is None else round(got[h][1], 2) for h in HORIZONS])
     if contract:
         item["contract"] = contract
-    used = {str(series.d[series.n - 1 - h]) for h in (0, *HORIZONS) if not h or got.get(h)}
+    used = {str(last), *(str(series.d[i]) for i, _ in windows(series, calendar, loose).values())}
     if used & set(doubt):
         item["disputed"] = sorted(used & set(doubt))
     return item
