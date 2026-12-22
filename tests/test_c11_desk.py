@@ -89,7 +89,7 @@ def test_cutoffs_expiry_delayed_report_and_h4_weekend():
     assert desk.build({"cftc": cftc}, next_release - timedelta(seconds=1))["count"] == 1
     with pytest.raises(ValueError):
         desk.build({"cftc": cftc}, next_release)
-    for tab in ("countries", "technicals", H4, "trend", "analogs"):
+    for tab in ("technicals", H4, "trend", "analogs"):
         alert = row(tab)
         alert["x"]["stale_after"] = (NOW + timedelta(seconds=30)).isoformat()
         assert desk.build({tab: source(alert)}, NOW)["count"] == 1
@@ -109,7 +109,19 @@ def test_cutoffs_expiry_delayed_report_and_h4_weekend():
     with pytest.raises(ValueError):
         desk.build({"hybrid": hybrid()}, NOW + timedelta(hours=24))
     with pytest.raises(ValueError):
-        desk.build({"countries": source(row("countries"), built=NOW - timedelta(hours=31))}, NOW)
+        desk.build({"trend": source(row("trend"), built=NOW - timedelta(hours=31))}, NOW)
+
+
+def test_countries_take_no_seat_and_flag_no_market():
+    """Owner 22 Dec 2026: the desk list is for traded markets; Countries keeps its own tab and strip."""
+    docs = {"countries": source(row("countries", "A", 100), row("countries", "ONLY", 99)), "trend": source(row("trend", "A", 80))}
+    peers = []
+    d = desk.build(docs, NOW, peer_rows=peers)
+    assert [(r["tab"], r["id"], r["also_flagged_by"]) for r in d["rows"]] == [("trend", "A", [])]
+    assert "countries" not in d["sources"] and "countries" not in {r["tab"] for r in peers}
+    assert "Countries" not in desk.render(d) and "countries" not in desk.render(d)
+    with pytest.raises(ValueError):
+        desk.build({"countries": docs["countries"]}, NOW)
 
 
 def test_invalid_or_missing_inputs_are_isolated_and_reported(monkeypatch):
@@ -122,7 +134,7 @@ def test_invalid_or_missing_inputs_are_isolated_and_reported(monkeypatch):
     clean["x"]["history"] = [123]
     docs = {"trend": source(*bad, row("trend", "stale", stale=True), clean),
             "scanner": source(row("scanner"), built=NOW + timedelta(seconds=1)),
-            "countries": source(row("cftc")), "cftc": {}, H4: source(bar),
+            "vol": source(row("cftc")), "cftc": {}, H4: source(bar),
             "moves": source(row("moves"), built=NOW.replace(tzinfo=UTC)), "hybrid": hybrid()}
     d = desk.build(docs, NOW)
     assert d["sources"]["trend"]["invalid"] == len(bad)
@@ -145,7 +157,7 @@ def test_cli_offline_and_deterministic_ties(tmp_path, monkeypatch):
     write_report(mirror / "moves/attention.json", source(row("moves")))
     write_report(mirror / "trend/attention.json", source(row("trend")))
     write_report(mirror / "hybrid/evolving/attention/1Y.json", hybrid())
-    write_report(mirror / "countries/attention.json", {"bad": "x" * desk.MAX_BYTES})
+    write_report(mirror / "analogs/attention.json", {"bad": "x" * desk.MAX_BYTES})
     monkeypatch.setattr(desk, "urlopen", lambda *a, **kw: pytest.fail("offline only"))
     monkeypatch.setattr(sys, "argv", ["desk", "--root", str(mirror), "--out", str(out), "--now", NOW.isoformat()])
     desk.main()
@@ -186,7 +198,7 @@ def test_partial_http_read_does_not_abort_other_feeds(monkeypatch):
     from http.client import IncompleteRead
 
     def fetch(source, root, feeds):
-        if source == "countries":
+        if source == "analogs":
             raise IncompleteRead(b"interrupted")
         if source == "trend":
             return source_report
@@ -196,7 +208,7 @@ def test_partial_http_read_does_not_abort_other_feeds(monkeypatch):
     monkeypatch.setattr(desk, "read", fetch)
     monkeypatch.setattr(desk.time, "sleep", lambda seconds: None)
     collected = desk.collect()
-    assert collected["trend"] == source_report and collected["countries"] is None
+    assert collected["trend"] == source_report and collected["analogs"] is None
     assert desk.build(collected, NOW)["rows"][0]["tab"] == "trend"
 
 
@@ -219,15 +231,15 @@ def test_desk_ties_break_on_move_size():
 def test_each_tab_keeps_two_seats_in_the_top_twenty():
     docs = {
         "technicals": source(*(row("technicals", f"T{i}", 100 - i/4) for i in range(30))),
-        "countries": source(*(row("countries", f"C{i}", 99 - i/4) for i in range(30))),
+        "analogs": source(*(row("analogs", f"C{i}", 99 - i/4) for i in range(30))),
         "cftc": source(row("cftc", "F1", 40), row("cftc", "F2", 30), row("cftc", "F3", 20)),
         "trend": source(row("trend", "R1", 10)),
     }
     rows = desk.build(docs, NOW)["rows"]
     top = rows[:desk.DIGEST]
     assert {"F1", "F2", "R1"} <= {r["id"] for r in top}
-    assert not any(r["floor"] for r in top if r["tab"] in ("technicals", "countries"))
+    assert not any(r["floor"] for r in top if r["tab"] in ("technicals", "analogs"))
     assert top == sorted(top, key=lambda r: -r["score"])
-    assert Counter(r["tab"] for r in top) == {"technicals": 8, "countries": 8, "cftc": 3, "trend": 1}
+    assert Counter(r["tab"] for r in top) == {"technicals": 8, "analogs": 8, "cftc": 3, "trend": 1}
     assert [r["id"] for r in top if r["floor"]] == ["F1", "F2", "R1"]
     assert "tab floor" in desk.render(desk.build(docs, NOW))

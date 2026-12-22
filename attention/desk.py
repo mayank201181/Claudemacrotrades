@@ -28,9 +28,11 @@ from .score import TOP, big_change, report, session_age, write_report
 SGT = ZoneInfo("Asia/Singapore")
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades"
 FEEDS = ("scanner", "moves")
-FLOOR_TABS, FLOOR = ("cftc", "trend", "technicals", "countries", "analogs", "hybrid", "vol"), 2
+# Owner 22 Dec 2026: the desk list is for traded markets. Countries has its own tab, with its own Attention strip there,
+# so its rows take no seat here and flag no market. NAMES keeps it so that older editions still read.
+FLOOR_TABS, FLOOR = ("cftc", "trend", "technicals", "analogs", "hybrid", "vol"), 2
 H4 = "technicals-h4"
-SOURCES = ("cftc", "trend", "technicals", H4, "countries", "analogs", "hybrid", "vol", *FEEDS)
+SOURCES = ("cftc", "trend", "technicals", H4, "analogs", "hybrid", "vol", *FEEDS)
 NAMES = dict(cftc="CFTC", trend="Trend", technicals="Technicals", countries="Countries",
              analogs="Analogs", hybrid="Hybrid", vol="Vol", scanner="Scanner", moves="Moves")
 # Fold equivalent desk keys only. Do not equate a fund with its index,
