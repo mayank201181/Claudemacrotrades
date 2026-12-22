@@ -2313,6 +2313,9 @@ a compliance view). Details in `docs/history.md`.
     `analogs.yml`. Bundle section 3o prints it and withholds any market whose next close is already due. When an
     exchange has not published its holidays (Mumbai 2027), the job counts weekdays instead. Open: NYSE breadth history
     after Feb 2020 has no free source, so the 80-80 breadth setup is not in the daily job.
+    PR #869 (22 Dec, Codex clear): one market whose Yahoo closes go missing (EXV1, 18 and 21 Dec) is now withheld
+    with a reason instead of stopping the whole `analogs.yml` refresh; the six basket markets still stop it. Re-run
+    green 20:12 SGT.
 
 86. **Alt data tab (15 Dec 2026; owner's ask, thread "Build alternative data tab", from an X post on TSA numbers).**
     LIVE (PR #535 merged 4f4df90, Codex clear). Job `alt.yml` (06:15 SGT, +22:30, 01:30) runs `altdata/build.py`,
