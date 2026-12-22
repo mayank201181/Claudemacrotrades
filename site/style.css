@@ -1121,3 +1121,28 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .cmp-diff { padding: 8px 0; border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .cmp-cols { grid-template-columns: minmax(0, 1fr); } .cmp-tally :is(td, th, td.num) { padding: 6px 4px !important; font-size: 11.5px !important; } }
 .cmp-tally { margin: 0; } .cmp-cols + .card, .tablewrap:has(.cmp-tally) { margin-top: 12px; }
+
+/* Attention > Moves (site/moves.js) */
+.mv-filters { gap: .5rem; }
+.mv-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.mv-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.mv-table th, .mv-table td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mv-table thead th { background: var(--panel-2); text-align: left; vertical-align: middle; font-size: .85rem; color: var(--muted); }
+.mv-table thead th:first-child { width: 34%; }
+.mv-table thead button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: .35rem 0; width: 100%; text-align: right; cursor: pointer; }
+.mv-table thead [aria-sort] button { color: var(--ink); }
+.mv-table tbody th { text-align: left; font-weight: 600; overflow-wrap: anywhere; }
+.mv-table small { display: block; font-weight: 400; font-size: .78rem; line-height: 1.3; }
+.mv-table td.num { text-align: right; }
+.mv-table td strong { font-weight: 500; }
+.mv-table td strong.mv-big { font-weight: 700; }
+.mv-up { background: color-mix(in srgb, var(--pos) var(--mv), transparent); }
+.mv-down { background: color-mix(in srgb, var(--neg) var(--mv), transparent); }
+.mv-table td.mv-on { box-shadow: inset 1px 0 var(--muted), inset -1px 0 var(--muted); }
+.mv-notes { margin-top: .75rem; max-width: 48rem; }
+.mv-notes summary { cursor: pointer; color: var(--accent); }
+@media (max-width: 540px) {
+  .mv-table th, .mv-table td { padding: .35rem .2rem; font-size: .82rem; }
+  .mv-table thead th:first-child { width: 30%; }
+  .mv-table small { font-size: .69rem; }
+}
