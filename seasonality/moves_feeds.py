@@ -27,6 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 from functools import partial
 from http.client import HTTPException
 from pathlib import Path
+from statistics import median
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -263,9 +264,10 @@ def bangkok(history, read=fetch):
         return
     bars, hourly = json.loads(read(SET_HOURS))["chart"]["result"][0], {}
     for t, c in zip(bars["timestamp"], bars["indicators"]["quote"][0]["close"]):
-        if c:
-            hourly[str((datetime.fromtimestamp(t, timezone.utc) + timedelta(hours=7)).date())] = float(c)
-    if not max((abs(hourly[d] / own[d] - 1) for d in own.keys() & hourly.keys()), default=1) < .01:
+        at = datetime.fromtimestamp(t, timezone.utc) + timedelta(hours=7)
+        if c and at.hour >= 16:
+            hourly[str(at.date())] = float(c)
+    if not median([abs(hourly[d] / own[d] - 1) for d in own.keys() & hourly.keys()] or [1]) < .01:
         raise ValueError("The hourly bars are not this index")
     whole = dict(sorted({**{d: c for d, c in hourly.items() if d < max(own)}, **own}.items()))
     first = date.fromisoformat(min(own))

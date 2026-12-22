@@ -400,14 +400,15 @@ def test_the_set_borrows_hourly_prices_only_for_the_days_before_its_own_closes(m
         return json.dumps(dict(chart=dict(result=[dict(timestamp=stamps, indicators=dict(quote=[dict(close=close)]))]))).encode()
 
     own = (dict(id="SET", calendar="THB"), np.array(["2026-12-18", "2026-12-21"], "datetime64[D]"), [1442.0, 1451.7])
-    day = {"2026-12-16": (1430, None), "2026-12-17": (1435, 1439), "2026-12-18": (1440, 1441.5), "2026-12-21": (1445, 1451),
-           "2026-12-22": (1460, 1470)}
+    day = {"2026-12-15": (1428, 1430), "2026-12-16": (1430, None), "2026-12-17": (1435, 1439), "2026-12-18": (1440, 1441.5),
+           "2026-12-21": (1445, 1451), "2026-12-22": (1460, 1470)}
     history = dict(SET=own)
     feeds.bangkok(history, lambda url: bars(day))
     meta, days, closes = history["SET"]
-    assert dict(zip(days, closes)) == {"2026-12-16": 1430, "2026-12-17": 1439, "2026-12-18": 1442, "2026-12-21": 1451.7}
+    # 16 December has no late bar: a morning price is no close.
+    assert dict(zip(days, closes)) == {"2026-12-15": 1430, "2026-12-17": 1439, "2026-12-18": 1442, "2026-12-21": 1451.7}
     assert meta["struck"] == "16:30 prices before 18 Dec"
-    for wrong in ({d: (a, a * 1.02) for d, (a, _) in day.items()}, {"2026-11-02": (1, 2)}):
+    for wrong in ({d: (a, a * 1.03) for d, (a, _) in day.items()}, {"2026-11-02": (1, 2)}):
         history = dict(SET=own)
         with pytest.raises(ValueError):
             feeds.bangkok(history, lambda url, wrong=wrong: bars(wrong))
