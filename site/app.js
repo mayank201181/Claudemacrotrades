@@ -49,7 +49,7 @@
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
-  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
+  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
   const TAB_BUTTONS = '#mainTabs button, .subtabs button';
@@ -1734,9 +1734,10 @@
   const numOr = (x) => (n(x) == null ? null : n(x));
   const TSORT = {
     pid: { get: (t) => String(t.pid || ''), first: 'asc', tip: 'Sort by card id' },
-    title: { get: (t) => String(t.title || '').toLowerCase(), first: 'asc', tip: 'Sort by trade name' },
+    title: { get: (t) => String(t.title || '').toLowerCase(), first: 'asc', tip: 'Sort by trade name; ▾ picks a market (FX, rates, commodities, equities)' },
     status: { get: (t) => (startOf(t) ? startOf(t) + '|' + (endOf(t) || '') : ''), first: 'desc', tip: 'Sort by entry date (the "in" date), newest first; click again for oldest first, a third time for the book order' },
-    opened: { get: (t) => startOf(t) || '', first: 'desc', tip: 'Sort by entry date' },
+    opened: { get: (t) => startOf(t) || '', first: 'desc', tip: 'Sort by entry date; ▾ picks a date range' },
+    closed: { get: (t) => endOf(t) || '', first: 'desc', tip: 'Sort by close date (open trades last); ▾ picks a date range' },
     entry: { get: (t) => numOr(t.entry), first: 'desc', tip: 'Sort by entry level' },
     stop: { get: (t) => numOr(t.stop), first: 'desc', tip: 'Sort by stop level' },
     target: { get: (t) => numOr(t.target), first: 'desc', tip: 'Sort by target level' },
@@ -1757,18 +1758,86 @@
     const gap = e != null && c ? ` · entry ${e >= c ? '+' : '−'}${fmt(Math.abs(e / c - 1) * 100, 2)}%` : '';
     return `<div class="muted small prev-close" title="Previous session close and how far the entry rests from it">(prev ${lvlT(c, t)})<div>${esc(dMon(pc.d))}${gap}</div></div>`;
   };
-  // Entry and exit dates under the status, so they show on a phone too (his ask 1 Dec 2026).
-  const datesTxt = (t) => { const a = startOf(t), b = endOf(t); return a ? `in ${dMon(a)}${b ? ' · out ' + dMon(b) : ''}` : (b ? `out ${dMon(b)}` : ''); };
   function statusPill(t) { const s = t.status || ''; const c = s === 'open' || s === 'pending' ? 'open' : /missed|void|vetoed/.test(s) ? 'missed' : 'closed'; return `<span class="pill ${c}">${esc(s || '—')}</span>`; }
+
+  // Column filters (owner's ask 22 Dec 2026): a market picker on the Trade header and a date range on the In and Out
+  // headers, kept in localStorage 'tcol' as { mkt, in, out }. A date range is a preset that rolls with the viewed day
+  // (today, last 2 or 5 business days, last 30 days) or a fixed from/to.
+  const MARKETS = { fx: 'FX', rates: 'Rates', commod: 'Commodities', equity: 'Equities', other: 'Other' };
+  const marketOf = (t) => {
+    const a = String(t.asset_class || '').toLowerCase(), p = String(t.proxy || '').trim().toUpperCase(), ti = String(t.title || '');
+    if (/fx|currenc/.test(a)) return 'fx';
+    if (/rate|bond|yield|credit/.test(a)) return 'rates';
+    if (/energy|commod|metal/.test(a)) return 'commod';
+    if (/equit|stock|index/.test(a)) return 'equity';
+    if (/=X$/.test(p)) return 'fx';
+    if (/^(ZN|ZB|ZF|ZT|UB|TN|FGB|SR3|ZQ|\^TNX|\^TYX|\^FVX|\^IRX)/.test(p) || /\b(UST|treasur|steepener|flattener|yield|bund|JGB|gilt|swap|OIS)\b/i.test(ti)) return 'rates';
+    if (/^(BZ|CL|NG|GC|SI|HG|HO|RB|PL|PA|GLD|SLV|USO)/.test(p) || /brent|crude|oil|gold|silver|copper|diesel|crack|gas\b/i.test(ti)) return 'commod';
+    if (/^\^|^(ES|NQ|YM|RTY|NK|HSI)/.test(p) || /^[A-Z]{1,5}$/.test(p) || /S&P|equit|stock|INDA|EWY|nikkei|kospi/i.test(ti)) return 'equity';
+    return 'other';
+  };
+  const DATE_PRESETS = { today: 'Today', b2: 'Last 2 business days', b5: 'Last 5 business days', d30: 'Last 30 days' };
+  const addDays = (d, k) => new Date(Date.parse(d + 'T00:00:00Z') + k * 86400000).toISOString().slice(0, 10);
+  const bizBack = (d, k) => { let x = d, left = k; for (;;) { const wd = new Date(x + 'T00:00:00Z').getUTCDay(); if (wd !== 0 && wd !== 6 && --left <= 0) return x; x = addDays(x, -1); } };
+  const rangeOf = (f) => {
+    if (!f) return null;
+    const day = viewDay();
+    if (f.p === 'today') return [day, day];
+    if (f.p === 'b2') return [bizBack(day, 2), day];
+    if (f.p === 'b5') return [bizBack(day, 5), day];
+    if (f.p === 'd30') return [addDays(day, -29), day];
+    if (f.p === 'custom' && (f.from || f.to)) return [f.from || '0000-00-00', f.to || '9999-99-99'];
+    return null;
+  };
+  const rangeTxt = (f) => (f?.p === 'custom' ? `${f.from ? dMon(f.from) : '…'} to ${f.to ? dMon(f.to) : '…'}` : DATE_PRESETS[f?.p] || '');
+  const inRange = (d, r) => !r || (!!d && d >= r[0] && d <= r[1]);
+  const colPass = (t) => {
+    const c = state.tcol || {};
+    return (!c.mkt || marketOf(t) === c.mkt) && inRange(startOf(t), rangeOf(c.in)) && inRange(endOf(t), rangeOf(c.out));
+  };
+  const setCol = (k, v, data) => { state.tcol = { ...(state.tcol || {}) }; if (v == null) delete state.tcol[k]; else state.tcol[k] = v; store('tcol', JSON.stringify(state.tcol)); state.open.clear(); renderEntered(data); };
+  function colMenu(btn, k, data) {
+    document.getElementById('thMenu')?.remove();
+    const m = document.createElement('div'); m.id = 'thMenu'; m.className = 'thmenu card';
+    const cur = (state.tcol || {})[k];
+    const opt = (v, label, on) => `<button data-v="${esc(v)}" class="${on ? 'active' : ''}">${esc(label)}</button>`;
+    if (k === 'mkt') {
+      const here = new Set((deskTrades || []).map(marketOf));
+      m.innerHTML = opt('', 'All markets', !cur) + Object.entries(MARKETS).filter(([v]) => v !== 'other' || here.has('other')).map(([v, l]) => opt(v, l, cur === v)).join('');
+    } else {
+      m.innerHTML = opt('', k === 'in' ? 'Any entry date' : 'Any close date', !cur) + Object.entries(DATE_PRESETS).map(([v, l]) => opt(v, l, cur?.p === v)).join('')
+        + `<div class="thrange"><label>From <input type="date" data-r="from" value="${esc(cur?.p === 'custom' ? cur.from || '' : '')}"></label><label>To <input type="date" data-r="to" value="${esc(cur?.p === 'custom' ? cur.to || '' : '')}"></label><button data-v="custom">Apply</button></div>`;
+    }
+    document.body.appendChild(m);
+    const r = btn.getBoundingClientRect();
+    m.style.top = `${r.bottom + window.scrollY + 4}px`;
+    m.style.left = `${Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - m.offsetWidth - 8))}px`;
+    m.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      e.stopPropagation();
+      const v = b.dataset.v;
+      let val = null;
+      if (k === 'mkt') val = v || null;
+      else if (v === 'custom') { const from = m.querySelector('[data-r="from"]').value, to = m.querySelector('[data-r="to"]').value; val = from || to ? { p: 'custom', from, to } : null; }
+      else val = v ? { p: v } : null;
+      m.remove(); setCol(k, val, data);
+    };
+    setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', off); } }), 0);
+  }
+  const dCell = (d) => (d ? esc(dMon(d)) : '<span class="muted">—</span>');
 
   function renderEntered(data) {
     const all = data.trades || [];
     if (!all.length) { $('#tradesBody').innerHTML = '<div class="card empty">No trades in the book yet.</div>'; return; }
     const f = TFILTERS[state.tfilter] ? state.tfilter : 'open';
-    const counts = Object.fromEntries(Object.entries(TFILTERS).map(([k, v]) => [k, all.filter(v.test).length]));
+    deskTrades = all;
+    const cc = state.tcol || {}, base = all.filter(colPass);
+    const counts = Object.fromEntries(Object.entries(TFILTERS).map(([k, v]) => [k, base.filter(v.test).length]));
     const chips = `<div class="seg filterseg" id="tfilterSeg">${Object.entries(TFILTERS).map(([k, v]) =>
       `<button data-f="${k}" class="${k === f ? 'active' : ''}" title="${esc(v.tip)}">${state.asof && k === 'today' ? 'On ' + dMon(state.asof) : v.label} <span class="muted small">${counts[k]}</span></button>`).join('')}</div>`;
-    const trades = all.filter(TFILTERS[f].test);
+    const trades = base.filter(TFILTERS[f].test);
+    const active = [cc.mkt && `Market: ${MARKETS[cc.mkt] || cc.mkt}`, rangeOf(cc.in) && `In: ${rangeTxt(cc.in)}`, rangeOf(cc.out) && `Out: ${rangeTxt(cc.out)}`].filter(Boolean);
+    const colBar = active.length ? `<div class="colfilters small">${active.map(esc).join(' · ')} <button id="colClear" class="linkish">clear</button></div>` : '';
     // Open and pending first (newest first), then closed (latest close first), then missed, void and vetoed.
     const rank = (t) => (isActive(t) ? 0 : isClosed(t) ? 1 : 2);
     const when = (t) => String((isClosed(t) ? t.closed : null) || t.opened || t.first_seen || '').slice(0, 10);
@@ -1798,8 +1867,8 @@
       return `<tr class="click has-why" data-id="${id}">
           <td class="mono">${esc(t.pid)}</td>
           <td class="tt"><b>${esc(t.title)}</b></td>
-          <td>${statusPill(t)}${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
-          <td class="num hide-sm">${esc(startOf(t))}</td>
+          <td>${statusPill(t)}</td>
+          <td class="num nowrap">${dCell(startOf(t))}</td><td class="num nowrap">${dCell(endOf(t))}</td>
           <td class="num">${lvlT(t.entry, t)}${prevTag(t)}</td><td class="num">${lvlT(t.stop, t)}</td><td class="num">${lvlT(t.target, t)}</td>
           <td class="num hide-sm">${fmt(t.rr)}</td>
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
@@ -1807,12 +1876,12 @@
             ${weekly ? lvlT(weekly.mark, t) : t.status === 'open' && lv ? lvlT(lv.price, t) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvlT(t.marks[t.marks.length - 1].mark, t) : '—'}
             <div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div>`}</td>
           <td class="num ${cls(r)}">${rCell(t, r)}</td>
-        </tr>${whyRow(t, id, sub)}${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
+        </tr>${whyRow(t, id, sub)}${isOpen ? `<tr class="detail"><td colspan="12">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
     const asofNote = data.asof ? `<div class="card asof-note"><b>Book as it stood on ${dayLabel(data.asof)}</b> <span class="muted small">· rebuilt from each card's opened, filled and closed dates and the daily marks up to that day; open R is the last daily mark on or before it. Twin valuations are unavailable here. Rolled levels and card text may reflect later edits. Pick "latest" above to return.</span></div>` : '';
-    $('#tradesBody').innerHTML = `${asofNote}${chips}${trades.length ? '' : '<div class="card empty">No trades in this group.</div>'}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
-      ${[['pid', 'P'], ['title', 'Trade'], ['status', 'Status'], ['opened', 'Opened', 'hide-sm'], ['entry', 'Entry'], ['stop', 'Stop'], ['target', 'Target'], ['rr', 'R:R', 'hide-sm'], ['p', 'p / EV', 'hide-sm'], ['mark', 'Mark'], ['r', 'R']].map(([k, label, c]) =>
-        `<th class="sortable${c ? ' ' + c : ''}${srt?.k === k ? ' sorted' : ''}" data-sort="${k}" title="${esc(TSORT[k].tip)}">${label}${srt?.k === k ? (srt.dir === 'asc' ? ' ▲' : ' ▼') : ''}</th>`).join('')}
+    $('#tradesBody').innerHTML = `${asofNote}${chips}${colBar}${trades.length ? '' : `<div class="card empty">No trades in this group${active.length ? ' with these column filters' : ''}.</div>`}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
+      ${[['pid', 'P'], ['title', 'Trade', '', 'mkt'], ['status', 'Status'], ['opened', 'In', '', 'in'], ['closed', 'Out', '', 'out'], ['entry', 'Entry'], ['stop', 'Stop'], ['target', 'Target'], ['rr', 'R:R', 'hide-sm'], ['p', 'p / EV', 'hide-sm'], ['mark', 'Mark'], ['r', 'R']].map(([k, label, c, fk]) =>
+        `<th class="sortable${c ? ' ' + c : ''}${srt?.k === k ? ' sorted' : ''}" data-sort="${k}" title="${esc(TSORT[k].tip)}">${label}${srt?.k === k ? (srt.dir === 'asc' ? ' ▲' : ' ▼') : ''}${fk ? `<button class="thf${(fk === 'mkt' ? cc.mkt : rangeOf(cc[fk])) ? ' on' : ''}" data-flt="${fk}" aria-label="Filter ${label}">▾</button>` : ''}</th>`).join('')}
       </tr></thead><tbody>${rows}</tbody></table></div>
       ${state.model === 'gemini' ? '<p class="note">The Gemini book reads Carbon and Pipeline Neon. A pending order waits for the edition reporting its fill. Hourly R uses desk prices. Imported history keeps its original booked R. Forward and NDF levels shift to spot when the card supplies a spot reference. A dropped open card needs a recent mark to record a result. Wins and losses use the sign of the selected period’s R.</p>' : `<p class="note">Daily linear cards use the selected period’s R. A win starts at +0.10R and a loss at −0.10R. Closes inside the band are flat. Durable and convexity filters use the sign of R.</p>`}
       ${all.some((t) => t.tclass === 'macro') ? '<p class="note">Durable (Mnn): the three-month sleeve, carded by the Sunday task from the fundamentals base and loaded each week from its Drive file. Stop and target are judged on daily closes; R is the hourly mark where a Yahoo price exists, else the sleeve\'s own weekly mark. Never in the daily book\'s totals.</p>' : ''}
@@ -1828,6 +1897,8 @@
       store('tsort', state.tsort ? JSON.stringify(state.tsort) : '');
       renderEntered(data);
     }));
+    document.querySelectorAll('#tradesBody th .thf').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); colMenu(b, b.dataset.flt, data); }));
+    if ($('#colClear')) $('#colClear').onclick = () => { state.tcol = {}; store('tcol', ''); state.open.clear(); renderEntered(data); };
     document.querySelectorAll('#tfilterSeg button').forEach((b) => (b.onclick = () => { state.tfilter = b.dataset.f; store('tfilter', state.tfilter); state.open.clear(); renderEntered(data); }));
   }
 
@@ -1851,8 +1922,8 @@
     return `<tr class="click has-why" data-id="${id}">
         <td class="mono">${esc(t.pid)}</td>
         <td class="tt"><b>${esc(t.title)}</b></td>
-        <td>${statusPill(t)}<div class="muted small">cut ${esc(dMon(cutDate(t)))}${left}</div>${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
-        <td class="num hide-sm">${esc(startOf(t))}</td>
+        <td>${statusPill(t)}<div class="muted small">cut ${esc(dMon(cutDate(t)))}${left}</div></td>
+        <td class="num nowrap">${dCell(startOf(t))}</td><td class="num nowrap">${dCell(endOf(t))}</td>
         <td class="num">${lvlT(t.entry, t)}</td><td class="num">—</td>
         <td class="num">${esc(g.strike || '—')}${mark != null ? `<div class="muted small">(${esc(awayTxt(t, mark))})</div>` : ''}</td>
         <td class="num hide-sm">${fmt(t.rr)}</td>
@@ -1861,7 +1932,7 @@
           ${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}
           <div class="muted small">${live ? `${ago(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div>`}</td>
         <td class="num ${cls(r)}">${rCell(t, r)}</td>
-      </tr>${whyRow(t, id, sub)}${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
+      </tr>${whyRow(t, id, sub)}${isOpen ? `<tr class="detail"><td colspan="12">${tradeDetail(t)}</td></tr>` : ''}`;
   }
 
   // A trade carried into the year (YTD view): the mark it counts from.
@@ -1888,7 +1959,7 @@
   // the full thesis is in the card that opens with the row.
   function whyRow(t, id, sub) {
     const why = whyLine(t);
-    return `<tr class="click why-row" data-id="${id}"><td colspan="11"><div class="why-line small"><span class="muted">${sub}</span>${why ? ' · ' + why : ''}</div></td></tr>`;
+    return `<tr class="click why-row" data-id="${id}"><td colspan="12"><div class="why-line small"><span class="muted">${sub}</span>${why ? ' · ' + why : ''}</div></td></tr>`;
   }
 
   function tradeDetail(t) {

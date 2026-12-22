@@ -1073,3 +1073,14 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 /* Sortable Trades columns (21 Dec 2026). */
 #tradesBody th.sortable { cursor: pointer; user-select: none; }
 #tradesBody th.sorted { color: var(--ink); }
+
+/* Trades column filters (owner's ask 22 Dec 2026): ▾ on the Trade, In and Out headers opens a small menu. */
+#tradesBody th .thf { margin-left: 2px; padding: 2px 5px; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; border-radius: 4px; }
+#tradesBody th .thf.on { color: var(--bg); background: var(--accent); }
+.thmenu { position: absolute; z-index: 50; display: flex; flex-direction: column; gap: 2px; padding: 6px; min-width: 190px; box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+.thmenu > button, .thmenu .thrange button { text-align: left; padding: 8px 10px; border: 0; background: none; color: var(--ink); font: inherit; border-radius: 6px; cursor: pointer; }
+.thmenu > button.active { background: var(--accent-soft); font-weight: 600; }
+.thmenu .thrange { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 4px 2px; border-top: 1px solid var(--line); margin-top: 4px; }
+.thmenu .thrange label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
+.colfilters { margin: 6px 0; color: var(--muted); }
+.colfilters .linkish { border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; padding: 0 4px; }

@@ -28,9 +28,29 @@ const chips=await page.evaluate(()=>[...document.querySelectorAll('#tfilterSeg b
 assert.deepEqual(chips,['Open 4','Today 2','Closed 1','All 7']);
 // Instrument precision and the pending order's previous close (21 Dec 2026).
 const cell=(pid,i)=>page.evaluate(([pid,i])=>[...document.querySelectorAll('#tradesBody tr.has-why')].find(r=>r.children[0].textContent===pid).children[i].textContent.replace(/\s+/g,' ').trim(),[pid,i]);
-assert.equal(await cell('P6',4),'7583.98');assert.equal(await cell('P6',5),'7698.70');
+assert.equal(await cell('P6',5),'7583.98');assert.equal(await cell('P6',6),'7698.70');
+// Separate In and Out columns, each sortable (22 Dec 2026).
+assert.equal(await cell('P3',3),'10 Dec');assert.equal(await cell('P3',4),'18 Dec');assert.equal(await cell('P1',4),'—');
+await page.click('#tradesBody th[data-sort="closed"]');assert.equal((await order())[0],'P3');
+await page.click('#tradesBody th[data-sort="closed"]');await page.click('#tradesBody th[data-sort="closed"]');
+// Market filter on the Trade header: equities shows only P6.
+await page.click('#tradesBody th[data-sort="title"] .thf');await page.click('#thMenu button[data-v="equity"]');
+assert.deepEqual(await order(),['P6']);
+assert.ok((await page.textContent('.colfilters')).includes('Market: Equities'));
+const fchips=await page.evaluate(()=>[...document.querySelectorAll('#tfilterSeg button')].map(b=>b.textContent.replace(/\s+/g,' ').trim()));
+assert.deepEqual(fchips,['Open 1','Today 0','Closed 0','All 1']);
+await page.click('#colClear');assert.equal((await order()).length,7);
+// Out date range: last 5 business days from Mon 21 Dec keeps the 18 Dec close only; a custom range too.
+await page.click('#tradesBody th[data-sort="closed"] .thf');await page.click('#thMenu button[data-v="b5"]');
+assert.deepEqual(await order(),['P3']);
+await page.click('#tradesBody th[data-sort="closed"] .thf');await page.click('#thMenu button[data-v="today"]');
+assert.deepEqual(await order(),[]);
+await page.click('#colClear');
+await page.click('#tradesBody th[data-sort="opened"] .thf');await page.fill('#thMenu [data-r="from"]','2026-12-05');await page.fill('#thMenu [data-r="to"]','2026-12-15');await page.click('#thMenu button[data-v="custom"]');
+assert.deepEqual((await order()).sort(),['P2','P3','P4']);
+await page.click('#colClear');
 await page.click('#tfilterSeg button[data-f="today"]');
-assert.deepEqual((await order()).sort(),['P5','P7']);assert.equal(await cell('P5',4),'0.87385(prev 0.86928)18 Dec · entry +0.53%');
+assert.deepEqual((await order()).sort(),['P5','P7']);assert.equal(await cell('P5',5),'0.87385(prev 0.86928)18 Dec · entry +0.53%');
 // A close the feed stopped refreshing is flagged stale, with its date and no distance (Codex P1 on #835).
-assert.equal(await cell('P7',4),'0.83800(close 0.83000 is stale: 30 Nov)');
+assert.equal(await cell('P7',5),'0.83800(close 0.83000 is stale: 30 Nov)');
 assert.deepEqual(errs,[]);console.log('sort OK');await b.close();})().catch(e=>{console.error(e);process.exit(1)});
