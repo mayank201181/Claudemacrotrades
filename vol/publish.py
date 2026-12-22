@@ -10,6 +10,7 @@ from hybrid.audit_output import public_bridge_sources
 from .cboe import overdue
 from .dtcc import SOURCE as DTCC_FX_SOURCE
 from .engine import TENORS, dump
+from .quality import problem
 
 MATURITY = dict(zip(TENORS, ('1W','2W','1M','2M','3M','6M','1Y')))
 META = ('symbol name unit asset_class provider source fixing first_date last_date stale status '
@@ -66,6 +67,8 @@ def brief_and_coverage(out, metadata, result, as_of, previous=None, *, samples=N
             # daily fixing is late. Leave report-based last prints unchanged.
             provider = cur.get('iv_source') or iv_info.get('provider') or ''
             if provider.startswith('Cboe ') and overdue(cur.get('iv_date'), as_of):
+                continue
+            if problem(detail, t):  # too few prints, or its own curve contradicts it: shown on the tab, never ranked
                 continue
             for field in extremes:
                 info=d['percentiles'][field]['full']

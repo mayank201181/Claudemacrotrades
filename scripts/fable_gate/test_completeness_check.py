@@ -54,10 +54,12 @@ cases = [
     ("cut for the clock in body fails", page(body_extra="<p>The row table is left out today for time.</p>"), 2),
 ]
 # R107 (22 Dec 2026): the Opus book is held to Fable's lists; only the trade book heading differs.
-OPUS = page().replace("TRADE BOOK [Fable 5.2]", "TRADE BOOK [Opus 5.6]")
+FACT = " · Fact check: PASS (900 lines, 5,000 numbers)"  # R111, Opus only
+OPUS = page(footer_extra=FACT).replace("TRADE BOOK [Fable 5.2]", "TRADE BOOK [Opus 5.6]")
 cases += [
     ("opus clean passes", OPUS, 0, ["--book", "opus"]),
-    ("opus skip fails", page(footer_extra=" · Scanner: not read").replace("TRADE BOOK [Fable 5.2]", "TRADE BOOK [Opus 5.6]"), 2, ["--book", "opus"]),
+    ("opus without the fact check fails", page().replace("TRADE BOOK [Fable 5.2]", "TRADE BOOK [Opus 5.6]"), 2, ["--book", "opus"]),
+    ("opus skip fails", page(footer_extra=FACT + " · Scanner: not read").replace("TRADE BOOK [Fable 5.2]", "TRADE BOOK [Opus 5.6]"), 2, ["--book", "opus"]),
     ("opus page fails the fable list", OPUS, 2, []),
     ("opus page without the credit block fails", OPUS.replace("<h2>CREDIT & FUNDING</h2>", ""), 2, ["--book", "opus"]),
     ("fable page fails the opus list", page(), 2, ["--book", "opus"]),

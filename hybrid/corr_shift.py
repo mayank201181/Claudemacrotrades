@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import re
 
 import numpy as np
 from scipy.stats import false_discovery_control
@@ -229,10 +230,26 @@ def _attention_lines(stage, n=EMAIL_TOP):
     return out
 
 
+YIELD = re.compile(r"(US|DE|UK|JP|FR|IT|AU|CA|KR|CN)\d+Y$")
+EQUITY = set("SPX NDX RTY DJI SX5E DAX FTSE UKX CAC N225 NKY TPX KOSPI KS200 TAIEX TWSE HSI HSCEI CSI300 NIFTY ASX200 AS51 STI SOX "
+             "MEXBOL IBOV JSE EEM EWZ FXI".split())
+
+
+def _plain(r):
+    """Which way a yield/equity correlation cuts for a bond holder. A yield is not a bond price: both 22 Dec 2026
+    Takeaways read +0.73 (yields up with stocks) as "bonds do not hedge", the exact opposite."""
+    pair = (r["a"], r["b"])
+    if not (any(YIELD.fullmatch(x) for x in pair) and any(x in EQUITY for x in pair)) or abs(r["r20"]) < .2:
+        return ""
+    if r["r20"] > 0:
+        return " [a YIELD against stocks: they now move together, so when stocks fall yields fall and bonds gain: bonds HEDGE equities]"
+    return " [a YIELD against stocks: they now move opposite ways, so when stocks fall yields rise and bonds lose too: bonds DO NOT hedge equities]"
+
+
 def email(stage, shift, attention=True):
     """Ready-to-send plain lines for the daily EVOLVING CORRELATIONS email (copied verbatim by the sender)."""
     sig = lambda r: "significant" if r["sig"] else "not significant"
-    s1 = [f"{r['a']} / {r['b']}: rho {r['r250']:+.2f} (250d) to {r['r20']:+.2f} (last 20d), change {r['delta']:+.2f}, p {r['p']:.3f} through {r['end']}"
+    s1 = [f"{r['a']} / {r['b']}: rho {r['r250']:+.2f} (250d) to {r['r20']:+.2f} (last 20d), change {r['delta']:+.2f}, p {r['p']:.3f} through {r['end']}" + _plain(r)
           for r in _spread([x for x in shift["unrelated"] if x["sig"]], False)[:EMAIL_TOP]]
     def evo(name, metric, dedupe):
         rows = _rank_rows(stage, name)

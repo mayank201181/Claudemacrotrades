@@ -242,7 +242,7 @@ def test_raw_nested_oversized_or_mixed_alerts_are_never_published(tmp_path, monk
 
 
 def test_vega_term_structure_outlier_is_skipped():
-    from vol.attention import _term_outlier
+    from vol.quality import term_outlier as _term_outlier
     def asset(ivs):
         return {"tenors": {str(t): {"current": {"iv": v, "iv_date": "2026-12-17"}} for t, v in ivs.items()}}
     a = asset({63: 7.6, 126: 10.0, 252: 4.86})

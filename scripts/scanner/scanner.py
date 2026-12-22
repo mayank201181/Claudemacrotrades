@@ -663,7 +663,7 @@ def fmt_br(br, kind):
         if r["hit"] is None:
             parts.append(f"{k}d n=0")
         else:
-            parts.append(f"{k}d {r['hit'] * 100:.0f}% vs {r['base'] * 100:.0f}% (n={r['n']}, med {r['med']:+.1f}{u}, p={r['p']:.2f})")
+            parts.append(f"{k}d {r['hit'] * 100:.0f}% vs {r['base'] * 100:.0f}% (n={r['n']}, {round(r['hit'] * r['n'])} of {r['n']}, med {r['med']:+.1f}{u}, p={r['p']:.2f})")
     if br.get("mae95") is not None:
         parts.append(f"fade path 20d: adverse median {br['mae50']:.1f}{u}, 95th pct {br['mae95']:.1f}{u}")
     if br.get("last"):
