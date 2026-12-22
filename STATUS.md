@@ -3123,11 +3123,13 @@ a compliance view). Details in `docs/history.md`.
     posted after midnight UTC; on 21 Dec both hold the same 1,059 trades), so swaps reach the session just ended. Their windows
     count sessions, not prints, and a 5, 10 or 20 day one may start up to two sessions early, with σ scaled for it. If the read
     fails the rows fall back to History's medians and say "median trade".
-    FOUND ON THE WAY, for every tab that reads DTCC swap medians (History, Technicals, Drivers, laggards): the close is weighted
-    by notional over all trades, so a few large bilateral trades at old prices move it 30 to 130bp on some days. Days in the
-    year on which its change was more than 10bp off the official curve's: US 1Y 27, US 2Y 7, US 20Y 11, UK 5Y 19, Japan 10Y 14,
-    Japan 20Y 16. US 1Y on 17 Dec 2026 is one of them (68bp too low). Not changed there; the rule above
-    can be lifted from `moves_swaps.close`.
+    FOUND ON THE WAY, for every tab whose swap closes come from `technicals/sdr_prints.py` (History, Technicals, and what reads
+    them): the close is weighted by notional over all trades, so a few large bilateral trades at old prices move it 30 to 130bp
+    on some days. Days in the year on which its change was more than 10bp off the official curve's: US 1Y 27, US 2Y 7,
+    US 20Y 11, UK 5Y 19, Japan 10Y 14, Japan 20Y 16. US 1Y on 17 Dec 2026 is one of them (68bp too low, back the next day), and
+    Korea 5Y on 22 Jun 2026 another (253bp). Not changed there; `moves_swaps.close` can be lifted for it, and DTCC still serves
+    the trades of the last two years (one day drops off each day). The laggard scan and the market pack count every trade once
+    and drop strays, so they do not have it.
     FOUND ON THE WAY, for every other tab: History's German yields are the Bundesbank's midday fixings, so an afternoon move is
     booked a day late. The ECB day of 17 Dec 2026 shows it: Bund 10Y +4bp that day and +4bp the next, against +8 and -1 at the
     close; the two-day move to 21 Dec read +7bp against +2. Refinitiv's end-of-day 5Y and 10Y (Riksbank) are already in History
@@ -3141,7 +3143,8 @@ a compliance view). Details in `docs/history.md`.
     for Italy and France): France 10Y over the 20 days to 21 Dec reads -27.5bp against -21.8 for Refinitiv's benchmark,
     Germany 10Y -8.6 on both; UK and euro AAA yields and Australia's 2Y and 5Y arrive one to six sessions late from their
     official sources and say so; no free daily source for New Zealand bond yields, MOVE, LNG or palm oil; Indonesian, Thai
-    and Philippine outright yields and the SET appear once enough closes are stored (from January).
+    and Philippine outright yields appear once enough closes are stored (from January). The SET is ranked before that on the
+    16:30 prices of Yahoo's hourly bars for the days ahead of History's own closes (0.05% from the close on 21 Dec 2026).
     BEFORE 2 FEB 2027, for every tab: the shared holiday tables know no Lunar New Year or other lunar holidays in 2027 for China,
     Taiwan, Hong Kong, India and Indonesia (QuantLib 1.44 and 1.44.1 both), so stale flags would fire through the closures.
     `holidays` 0.111 holds the official dates (China shut 5 to 12 Feb); the two pinned files still take 0.110. Moves already adds

@@ -23,7 +23,7 @@ import json
 import re
 import time
 from collections import defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from functools import partial
 from http.client import HTTPException
 from pathlib import Path
@@ -251,6 +251,27 @@ def sgx(symbol):
     return [list(x) for x in zip(*rows)]
 
 
+SET_HOURS = "https://query1.finance.yahoo.com/v8/finance/chart/%5ESET.BK?range=6mo&interval=1h"
+
+
+def bangkok(history, read=fetch):
+    """History collects the SET's closes only since December 2026, too few to rank it. The days before them come from
+    hourly bars: the last price of continuous trading, at 16:30, ahead of the closing auction."""
+    meta, days, closes = history["SET"]
+    own = {str(d)[:10]: float(c) for d, c in zip(days, closes) if c == c}
+    if len(own) > 90:           # enough of its own by now
+        return
+    bars, hourly = json.loads(read(SET_HOURS))["chart"]["result"][0], {}
+    for t, c in zip(bars["timestamp"], bars["indicators"]["quote"][0]["close"]):
+        if c:
+            hourly[str((datetime.fromtimestamp(t, timezone.utc) + timedelta(hours=7)).date())] = float(c)
+    if not max((abs(hourly[d] / own[d] - 1) for d in own.keys() & hourly.keys()), default=1) < .01:
+        raise ValueError("The hourly bars are not this index")
+    whole = dict(sorted({**{d: c for d, c in hourly.items() if d < max(own)}, **own}.items()))
+    first = date.fromisoformat(min(own))
+    history["SET"] = dict(meta, struck=f"16:30 prices before {first.day} {first:%b}"), list(whole), list(whole.values())
+
+
 OFFICIAL = {"Euro area 10Y spread": euro_area, "Euro Stoxx 50 VSTOXX": vstoxx,
             "Singapore yields": singapore, "Asian 2s10s curves": adb_slopes,
             **{f"{name}, LME 3-month": partial(lme, metal) for metal, name in METALS.items()}}
@@ -348,7 +369,7 @@ def refresh(kept, read=settlements, bonds=deliverable, pause=PAUSE, calls=CALLS)
         except FAILED:
             continue
         levels[product] = {days[-1]: latest}
-        held = max(latest, key=lambda k: latest[k][1])
+        held = max(latest, key=lambda k: (latest[k][1], k == front.get(product)))     # no holdings yet: the one it was
         rolled |= front.get(product) != held or product + held not in kept["bonds"]
         front[product] = held
         seen = store.setdefault(product, {}).setdefault("front", {})
@@ -368,7 +389,7 @@ def refresh(kept, read=settlements, bonds=deliverable, pause=PAUSE, calls=CALLS)
             for d in need:
                 known[d] = ask(read, product, d)[1]
             both = [k for k in known[day].keys() & known[before] if product + k in kept["bonds"]]
-            held = max(both, key=lambda k: known[day][k][1])
+            held = max(both, key=lambda k: (known[day][k][1], known[before][k][1]))
             new, old = (future_yield(known[d][held][0], held, kept["bonds"][product + held]) for d in (day, before))
         except (OSError, HTTPException):
             break                   # down, or refusing: the next run asks again
