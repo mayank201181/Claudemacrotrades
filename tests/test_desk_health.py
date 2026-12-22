@@ -1,6 +1,8 @@
 """python -m pytest -q tests/test_desk_health.py (desk health watchdog, 13 Dec 2026)."""
 from datetime import UTC, datetime
 
+import pytest
+
 from scripts import desk_health as h
 
 
@@ -160,3 +162,15 @@ def test_seasonality_is_published_once_history_has_a_newer_session():
         h.publish_waiting_seasonality(case)
         assert case[0]["repair"] is None
     h.publish_waiting_seasonality([dict(branch="history", as_of="2026-12-21")])
+
+
+def test_moves_is_held_to_the_session_history_should_carry():
+    def doc(asof, rows=1):
+        return dict(built_at="2026-12-22T23:35:00+00:00", asof=asof, rows=[{"id": "EURUSD"}] * rows)
+    evening, later = datetime(2026, 12, 23, 0, 30, tzinfo=UTC), datetime(2026, 12, 23, 1, 5, tzinfo=UTC)
+    assert h.publication_tab("moves", doc("2026-12-21"), evening)["status"] == "ok"  # 19:30 New York, due at 20:00
+    late = h.publication_tab("moves", doc("2026-12-21"), later)
+    assert (late["tab"], late["status"], late["expected"], late["repair"]) == ("Moves", "fail", "2026-12-22", None)
+    assert h.publication_tab("moves", doc("2026-12-22"), later)["status"] == "ok"
+    with pytest.raises(ValueError):
+        h.publication_tab("moves", doc("2026-12-22", rows=0), later)
