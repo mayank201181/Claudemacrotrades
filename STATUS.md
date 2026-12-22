@@ -2169,6 +2169,10 @@ a compliance view). Details in `docs/history.md`.
     scope checked: no A, stand aside on all six. B: EM carry (spot only), Bund vs swaps. C: Brent, 10y, ES. D: USDJPY.
     Research tab 23 runs, 98 scans. This thread runs on
     Opus 5.6 since 22 Dec.
+    USAGE 22 Dec (his words 18:03 SGT: Astra short, Gemini ample). Measured on the usage page: 39% of the weekly limit left,
+    reset early Sun 27 Dec SGT, 1,719 credits unused. A daily scan costs 4.5-7.4%, a confirm run about 3.4%, a large
+    one-off study or build 10-16%. Advice given: don't buy more; daily run trimmed to about 12 topics and 2-3 confirm
+    tests, and it reads the % left first. The analytics tabs run on scheduled code, not Astra.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
@@ -2300,6 +2304,12 @@ a compliance view). Details in `docs/history.md`.
     portfolio and render tests pass; Codex review clear): 2-3 legs L/S or 7 presets (Korea lacks USDKRW), joint match
     in a browser Web Worker on packed per-asset histories (~14 MB edition), "Path + co-movement" method, portfolio with
     duration-converted bond legs, equal-vol 10% target or signed % NAV, historical vs vol-rescaled paths.
+    DAILY EQUITY EVENT ANALOGS (22 Dec 2026, his ask: our own author-style counts in case the authors stop) LIVE via
+    PR #862 and #865, both Codex clear: `analogs/event_rules.py`, seven setups on eight indices, workflow
+    `event_analogs.yml` -> branch `event-analogs-data`, started each morning by `desk-jobs-trigger.yml` together with
+    `analogs.yml`. Bundle section 3o prints it and withholds any market whose next close is already due. When an
+    exchange has not published its holidays (Mumbai 2027), the job counts weekdays instead. Open: NYSE breadth history
+    after Feb 2020 has no free source, so the 80-80 breadth setup is not in the daily job.
 
 86. **Alt data tab (15 Dec 2026; owner's ask, thread "Build alternative data tab", from an X post on TSA numbers).**
     LIVE (PR #535 merged 4f4df90, Codex clear). Job `alt.yml` (06:15 SGT, +22:30, 01:30) runs `altdata/build.py`,
