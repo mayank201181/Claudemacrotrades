@@ -2882,7 +2882,11 @@ a compliance view). Details in `docs/history.md`.
     was checked by eye only. Pipeline Neon matched "[opus 5.5]" exactly, so `macro-pipeline-digest` PR #15 (owner's card
     yes) now accepts any "[Opus ...]" tag; the Gemini rules docs on Drive accept both versions.
     At the next model change: search every reader for the old subject tag before relabelling.
-    CHECK 23 Dec: Pipeline Neon's edition counts the Podcast and YouTube Opus copies.
+    GEMINI APP PROMPTS (owner's card yes, 22 Dec): all 40 entries on the scheduled page searched. Six current prompts named
+    "[Opus 5.5]" (Carbon, Neon, "Resolve pre briefing macro seeds", and the email, podcast and YouTube digests); they now say
+    "[Opus 5.6]" (or "[Opus 5.5]"), compared after a page reload. Two month-old duplicates (seeds, YouTube) left as they were.
+    The Grok crowding check's 22 Dec email read only the Fable edition; the live Grok and ChatGPT prompts were not opened.
+    CHECK 23 Dec: Pipeline Neon, Gemini Carbon and Gemini Neon count the Podcast and YouTube Opus copies.
     CHECK 22 Dec: the 09:12, 09:37 and 09:57 SGT runs served 5.6.
 129. **Opus Takeaways on Opus 5.6, identical to Fable (22 Dec 2026 SGT; owner's ask, thread "Make Opus Takeaways identical to
     Fable").** Task `trig_01CWYwDisnMpHgVryxcx8ZDy` runs claude-opus-5-6 with a loader ported from Fable's; subject and labels
