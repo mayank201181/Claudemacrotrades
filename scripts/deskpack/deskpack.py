@@ -56,22 +56,27 @@ def age_days(iso, today):
         return None
 
 
+def open_day(d):
+    """A weekday on which markets trade: 25 December and 1 January are closed everywhere that matters here."""
+    return d.weekday() < 5 and (d.month, d.day) not in ((1, 1), (12, 25))
+
+
 def fresh_label(iso, today):
-    """FRESH only when as_of is the previous weekday or later (owner rule, 6 Dec 2026); otherwise how many weekdays
+    """FRESH only when as_of is the previous open weekday or later (owner rule, 6 Dec 2026); otherwise how many
     behind that it is. The old test (up to 3 calendar days) called a Monday file FRESH on Thursday."""
     try:
         d = dt.date.fromisoformat(str(iso)[:10])
     except Exception:
         return "STALE (no as-of date)"
     exp = today - dt.timedelta(days=1)
-    while exp.weekday() >= 5:
+    while not open_day(exp):
         exp -= dt.timedelta(days=1)
     if d >= exp:
         return "FRESH"
     n = 0
     while d < exp:
         d += dt.timedelta(days=1)
-        n += d.weekday() < 5
+        n += open_day(d)
     return f"STALE by {n} weekday{'s' if n != 1 else ''}"
 
 
@@ -898,7 +903,7 @@ def seasonality(today):
     meta = get("seasonality-data/meta.json", timeout=15)
     cut = dt.date.fromisoformat(meta["asof"])
     target = today - dt.timedelta(days=1)
-    while target.weekday() >= 5 or (target.month, target.day) in {(1, 1), (12, 25)}:
+    while not open_day(target):
         target -= dt.timedelta(days=1)
     entries = meta["entries"]
     if cut > target or not entries or entries[0] != cut.isoformat():
@@ -1172,7 +1177,7 @@ def close_health_line(now):
         checked = dt.datetime.fromisoformat(doc["checked_utc"])
         local = now.astimezone(ZoneInfo("America/New_York"))
         d = local.date() - dt.timedelta(days=int(local.hour < 17))
-        while d.weekday() >= 5 or (d.month, d.day) in ((1, 1), (12, 25)):
+        while not open_day(d):
             d -= dt.timedelta(days=1)
         c = doc["ny17"]
         if not dt.timedelta() <= now - checked <= dt.timedelta(hours=2) or c["session"] != str(d):

@@ -27,7 +27,7 @@ def test_participation_selects_dated_contract_before_ranking(tmp_path):
             assert n == 1 and any(new in l and "2027-01-04" in l for l in lines)
             rows[new].pop("regularMarketTime")
             lines, n = mp.section_b(tmp_path)
-            assert n == 0 and any("stale by 6" in l for l in lines)
+            assert n == 0 and any("stale by 5" in l for l in lines)  # 1 January is no session
             assert old not in (tmp_path / "oi_history.csv").read_text()
 
 

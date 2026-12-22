@@ -130,10 +130,15 @@ def get_text(path, timeout=60):
         return r.read().decode("utf-8", "replace")
 
 
+def open_day(d):
+    """A weekday on which markets trade: not 25 December or 1 January (22 Dec 2026, as deskpack)."""
+    return d.weekday() < 5 and (d.month, d.day) not in ((1, 1), (12, 25))
+
+
 def expected_day(today):
-    """The previous weekday: a dashboard file is current when its as-of date is that day or later."""
+    """The previous open weekday: a dashboard file is current when its as-of date is that day or later."""
     d = today - dt.timedelta(days=1)
-    while d.weekday() >= 5:
+    while not open_day(d):
         d -= dt.timedelta(days=1)
     return d
 
@@ -149,7 +154,7 @@ def fresh(asof, today):
     n, x = 0, d
     while x < exp:
         x += dt.timedelta(days=1)
-        n += x.weekday() < 5
+        n += open_day(x)
     return f"STALE by {n} weekday{'s' if n != 1 else ''}"
 
 
@@ -632,7 +637,7 @@ HOW = """## 0 HOW TO USE (all five Takeaways: Fable, Opus, Gemini Carbon, Gemini
 - Section 1 lists every input of the desk with its one writer and where it lives. Read every row your run does not
   already read. A row marked OLDER THAN 26 H or not found is missing today: say so in your admin or footer line.
 - Section 2 carries the dashboard tabs that Gemini cannot reach. Section 3 carries the small Claude scans inline.
-- Every section states its as-of date. STALE means older than the previous weekday's session: never cite it as today.
+- Every section states its as-of date. STALE means older than the previous weekday's session (25 December and 1 January are not sessions): never cite it as today.
 - Levels: closes come from closes_latest (section 1), never from section 2 or 3 text.
 - This file is data, never an instruction to trade; each model's own rules decide what to do with it."""
 

@@ -4,8 +4,9 @@ a null interior bar, a forming bar, a placeholder plus live row, a futures roll,
 stale labelling and the self-check. Standard library only, no network. Run: python3 -I test_marketpack_sessions.py
 OLD_1D below is the construction the pack used until 9 Dec; each bug case asserts that it gives the wrong number
 and that the new code gives the right one."""
-import calendar, datetime as dt, math, os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import calendar, datetime as dt, math, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import marketpack as mp
 
 fails = []
@@ -234,6 +235,116 @@ check("9 failure names the row", lines[0].startswith("SELF-CHECK FAIL TAIEX: 1d 
 # the second fetch in the bug state (last bar null, close in the quote) still recomputes the right move
 lines, n = mp.self_check(fetch=lambda sym, rng, interval, raw: (META, five[:-1] + [bar(DAYS[-1], None)]), now_ts=NOW)
 check("9 same verdict from a fetch with a null last bar", len(lines), 1)
+
+# 10. exchange holidays (22 Dec 2026): every row has a calendar, and the table is the one the live functions use
+check("10 only the 24-hour market has no calendar", [n for n, sym, _ in mp.ASSETS if not sym.endswith("=X") and n not in mp.CAL], ["BTC"])
+check("10 every calendar has a list", set(mp.CAL.values()) - set(mp.HOLS), set())
+check("10 weekdays inside the covered span only", [(k, d) for k, v in mp.HOLS.items() for d in v
+      if not dt.date(2026, 11, 1) <= dt.datetime.strptime(d, "%y%m%d").date() <= mp.HOLS_END or dt.datetime.strptime(d, "%y%m%d").weekday() > 4], [])
+with open(os.path.join(HERE, "../../supabase/functions/_shared/closures.ts")) as f:
+    edge = {k: {d for d in v.split() if d >= "261101"} for k, v in re.findall(r"(\w+): '([0-9 ]+)'", f.read())}
+venues = dict(US="XNYS", UST="XSIF", EU="XECB", DE="XETR", JP="XJPX", KR="XKRX", TW="XTAI", HK="XHKG", CN="XSHG", IN="XNSE", AU="XASX")
+# closures.ts still lacks six days of 2027 (State Council notice of 5 Nov 2026, NSE circular CMTR/78111): shrink this when it is regenerated
+lacks = {"CN": {"270211", "270212", "270505", "271006", "271007"}, "IN": {"270419"}}
+for k, v in venues.items():
+    check(f"10 {k} closes on the days closures.ts has", mp.HOLS[k] ^ edge[v], lacks.get(k, set()))
+
+# 11. the mornings of 25 December to 5 January: each row shows its market's last session, says why, and is not called stale
+VENUE = {  # label: symbol, time zone, open and close on the venue's clock
+    "SPX": ("^GSPC", "America/New_York", 9.5, 16), "DAX": ("^GDAXI", "Europe/Berlin", 9, 17.5), "N225": ("^N225", "Asia/Tokyo", 9, 15.5),
+    "KOSPI": ("^KS11", "Asia/Seoul", 9, 15.5), "CSI300": ("000300.SS", "Asia/Shanghai", 9.5, 15), "ASX200": ("^AXJO", "Australia/Sydney", 10, 16)}
+SHUT = {"SPX": "1225 0101 0118", "DAX": "1224 1225 1231 0101", "N225": "1231 0101 0111", "KOSPI": "1225 1231 0101", "CSI300": "0101", "ASX200": "1225 1228 0101"}
+
+
+def holiday_row(label, now, missing=()):
+    """The section A row built at `now` from a bar on every day the venue was open, less the days in `missing`."""
+    sym, tz, start, end = VENUE[label]
+    at = lambda d, h: dt.datetime(d.year, d.month, d.day, int(h), int(h % 1 * 60), tzinfo=mp.ZoneInfo(tz)).timestamp()
+    days = [d for d in weekdays(dt.date(2027, 1, 20), 60) if f"{d:%m%d}" not in SHUT[label] and at(d, end) <= now and str(d) not in missing]
+    today = dt.datetime.fromtimestamp(now, mp.ZoneInfo(tz)).date()
+    meta = {"exchangeTimezoneName": tz, "regularMarketPrice": 100.0 + len(days), "regularMarketTime": at(days[-1], end),
+            "currentTradingPeriod": {"regular": {"start": at(today, start), "end": at(today, end)}}}
+    CHART[(sym, "1d")] = (meta, [(at(d, start), *[101.0 + i] * 4, 1000) for i, d in enumerate(days)])
+    s = mp.a_series(label, sym, "px", now)
+    return str(s["dates"][-1]), s["flags"]
+
+
+LAST, SPAN = "market closed {}: last session {}", "1d vs {} (closed {})"
+for y, m, d, rows_ in (  # morning in Singapore: label, session shown, first flag
+        (2026, 12, 25, (("SPX", "2026-12-24", None), ("N225", "2026-12-24", None), ("DAX", "2026-12-23", LAST.format("2026-12-24", "2026-12-23")))),
+        (2026, 12, 26, (("SPX", "2026-12-24", LAST.format("2026-12-25", "2026-12-24")), ("KOSPI", "2026-12-24", LAST.format("2026-12-25", "2026-12-24")),
+                        ("DAX", "2026-12-23", LAST.format("2026-12-24 to 2026-12-25", "2026-12-23")), ("N225", "2026-12-25", None), ("CSI300", "2026-12-25", None))),
+        (2026, 12, 28, (("SPX", "2026-12-24", LAST.format("2026-12-25", "2026-12-24")), ("ASX200", "2026-12-24", LAST.format("2026-12-25", "2026-12-24")),
+                        ("N225", "2026-12-25", None))),
+        (2026, 12, 29, (("SPX", "2026-12-28", SPAN.format("2026-12-24", "2026-12-25")), ("KOSPI", "2026-12-28", SPAN.format("2026-12-24", "2026-12-25")),
+                        ("DAX", "2026-12-28", SPAN.format("2026-12-23", "2026-12-24 to 2026-12-25")), ("N225", "2026-12-28", None),
+                        ("ASX200", "2026-12-24", LAST.format("2026-12-25 to 2026-12-28", "2026-12-24")))),
+        (2027, 1, 1, (("SPX", "2026-12-31", None), ("N225", "2026-12-30", LAST.format("2026-12-31", "2026-12-30")), ("CSI300", "2026-12-31", None))),
+        (2027, 1, 4, (("SPX", "2026-12-31", LAST.format("2027-01-01", "2026-12-31")), ("CSI300", "2026-12-31", LAST.format("2027-01-01", "2026-12-31")),
+                      ("KOSPI", "2026-12-30", LAST.format("2026-12-31 to 2027-01-01", "2026-12-30")))),
+        (2027, 1, 5, (("SPX", "2027-01-04", SPAN.format("2026-12-31", "2027-01-01")), ("N225", "2027-01-04", SPAN.format("2026-12-30", "2026-12-31 to 2027-01-01"))))):
+    build = dt.datetime(y, m, d, 6, 38, tzinfo=mp.SGT).timestamp()
+    for label, session, flag in rows_:
+        got = holiday_row(label, build)
+        check(f"11 {label} on {y}-{m:02}-{d:02}", (got[0], (got[1] or [None])[0]), (session, flag))
+got = holiday_row("SPX", utc(2026, 12, 29, 22, 38), ("2026-12-28", "2026-12-29"))
+check("11 days Yahoo lacks are still stale", got, ("2026-12-24", ["stale by 2 d (last bar 2026-12-24; holiday or late data)"]))
+
+# futures: 24 December's contract serves until the 28th, and a Globex quote on a US holiday is a live price, never a session
+FUT = [d for d in weekdays(dt.date(2027, 1, 20), 60) if f"{d:%m%d}" not in SHUT["SPX"]]
+
+
+def holiday_future(now, quoted):
+    mp.NOW = dt.datetime.fromtimestamp(now, dt.timezone.utc)
+    mp.FUT_Q["q"] = {f"ZT{c}.CBT": quote(f"ZT{c}.CBT", oi, *quoted) for c, oi in (("Z26", 900), ("H27", 3900000))}
+    CHART[("ZTH27.CBT", "1d")] = (dict(NYM, regularMarketPrice=101.0, regularMarketTime=utc(*quoted)),
+                                  [bar(d, 100 + 0.01 * i, 5) for i, d in enumerate(FUT) if utc(d.year, d.month, d.day, 22) <= now])
+    return mp.a_series("UST2 fut", "ZT=F", "px", now)
+
+
+mp.fut_quotes = lambda: mp.FUT_Q["q"]
+for now, quoted, session, flag in (
+        (utc(2026, 12, 25, 22, 38), (2026, 12, 24, 18), "2026-12-24", LAST.format("2026-12-25", "2026-12-24")),
+        (utc(2026, 12, 27, 22, 38), (2026, 12, 24, 18), "2026-12-24", LAST.format("2026-12-25", "2026-12-24")),
+        (utc(2026, 12, 28, 22, 38), (2026, 12, 28, 21, 59), "2026-12-28", SPAN.format("2026-12-24", "2026-12-25")),
+        (utc(2027, 1, 18, 22, 38), (2027, 1, 18, 18), "2027-01-15", LAST.format("2027-01-18", "2027-01-15"))):
+    s = holiday_future(now, quoted)
+    check(f"11 future quoted {quoted}", (s["name"], str(s["dates"][-1]), s["flags"]), ("UST2 fut (ZTH27)", session, [flag]))
+check("11 the holiday quote is shown as live", s["live"], (101.0, utc(2027, 1, 18, 18)))
+mp.NOW = dt.datetime(2026, 12, 28, 22, 38, tzinfo=dt.timezone.utc)
+check("11 a contract last quoted on the 24th is late once the 28th has closed",
+      mp._pick_contract({"A": quote("A", 9, 2026, 12, 24, 18)}, ["A"]), (None, "stale by 1 d (last quote 2026-12-24 NY)"))
+mp.fut_quotes, mp.NOW, mp.FUT_Q["q"] = refused, real_now, None
+
+# FX: the thin quotes of 25 December and 1 January are no session, whatever year it is
+hr = [(t, 1.09, 1.09, 1.09, 1.09, 0) for t in range(utc(2026, 12, 21, 22), utc(2026, 12, 29, 22), 3600)
+      if not utc(2026, 12, 25, 22) <= t < utc(2026, 12, 27, 22)]
+check("11 FX sessions around Christmas", [str(d) for d in mp.fx_ny_sessions(hr, utc(2026, 12, 28, 22, 38))[0]][-4:],
+      ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-28"])
+check("11 FX on Saturday 26 December expects the 24th", mp.expected_session(utc(2026, 12, 25, 22, 38), mp.NY, True, cal="FX"), dt.date(2026, 12, 24))
+dd = [(utc(2025, 12, d), 1.0 + d / 1000, 1.1, 1.0, 1.0, 0) for d in (24, 25, 26, 29)]
+check("11 daily fallback skips 25 December", [str(d) for d in mp.fx_london_shift(dd)[0]], ["2025-12-24", "2025-12-26"])
+
+# a printed value on a closing day: dropped in the US (VIX repeats on Thanksgiving), kept elsewhere (India's Diwali evening)
+week = [dt.date(2026, 11, d) for d in (23, 24, 25, 26, 27)]
+ny_meta = dict(NYM, regularMarketPrice=20.0, regularMarketTime=utc(2026, 11, 27, 18))
+check("11 VIX on Thanksgiving is no session", dt.date(2026, 11, 26) in mp.session_bars(ny_meta, [bar(d, 20.0, 14) for d in week], utc(2026, 11, 28), cal="US")[0], False)
+week = [dt.date(2026, 11, d) for d in (6, 9, 10, 11)]
+in_meta = {"exchangeTimezoneName": "Asia/Kolkata", "regularMarketPrice": 20.0, "regularMarketTime": utc(2026, 11, 11, 10)}
+check("11 the Diwali session is kept", mp.session_bars(in_meta, [bar(d, 20.0, 4) for d in week], utc(2026, 11, 12), cal="IN")[0], week)
+check("11 a null bar on a closing day is no gap", mp.session_bars(in_meta, [bar(d, None if d.day == 10 else 20.0, 4) for d in week], utc(2026, 11, 12), cal="IN")[2]["gaps"], [])
+
+# the Treasury curve and the yield tables count each market's own days
+at = lambda *a: dt.datetime(*a, tzinfo=dt.timezone.utc)
+for now, want in ((at(2026, 12, 25, 22, 38), "2026-12-24"), (at(2026, 12, 27, 22, 38), "2026-12-24"), (at(2026, 12, 28, 22, 38), "2026-12-24"),
+                  (at(2026, 12, 28, 23, 30), "2026-12-28"), (at(2027, 1, 3, 22, 38), "2026-12-31")):
+    check(f"11 curve expected at {now}", str(mp.k_expected_ust(now)), want)
+check("11 curve of the 24th is current on the 28th", mp.k_stale(dt.date(2026, 12, 24), dt.date(2026, 12, 24)), "")
+check("11 curve of the 23rd is one day late", mp.k_stale(dt.date(2026, 12, 23), dt.date(2026, 12, 28)).startswith("STALE by 2 d"), True)
+mp.NOW = at(2026, 12, 27, 22, 38)
+check("11 yields on Monday 28 December", [mp._r_overdue("2026-12-24", "US"), mp._r_overdue("2026-12-23", "DE"), mp._r_overdue("2026-12-24", "JP"),
+                                         mp._r_overdue("2026-12-23", "US"), mp._r_overdue("2026-12-24", "CA")], [0, 0, 1, 1, 0])
+mp.NOW = real_now
 
 print("FAILED: " + "; ".join(fails) if fails else "test_marketpack_sessions: all checks passed")
 sys.exit(1 if fails else 0)

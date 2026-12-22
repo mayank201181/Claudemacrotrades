@@ -26,7 +26,8 @@ def stub():
     mp.section_a = lambda: ([
         "DXY | 99.100 | 11 Dec close | 1d +0.10% [0.3] | 1w x | 1m x | up | ext 0.1 | z10 0.1 | run +1 | rv 1.00 | "
         "stale by 1 d (last bar 2026-12-11; holiday or late data)",
-        "EURUSD | 1.08000 | 15 Dec 06:00 | 1d +0.20% [0.5] | 1w x | 1m x | up | ext 0.1 | z10 0.1 | run +1 | rv 1.00 | -",
+        "EURUSD | 1.08000 | 15 Dec 06:00 | 1d +0.20% [0.5] | 1w x | 1m x | up | ext 0.1 | z10 0.1 | run +1 | rv 1.00 | "
+        "market closed 2026-12-25: last session 2026-12-14, 20d HIGH",
         "A status: 5/6 assets"], 5)
     mp.self_check = lambda: (["SELF-CHECK FAIL UST10Y: 1d -4.60bp in the row, -2.00bp from the 5-day fetch"], 4)
     mp._ny_cut = lambda d: dt.datetime(d.year, d.month, d.day, 22, 0, tzinfo=dt.timezone.utc).timestamp()
@@ -42,6 +43,8 @@ def test_render():
     row = {ln.split(" | ")[0]: ln.split(" | ") for ln in lines if " | " in ln and ln.split(" | ")[0] in
            ("DXY", "EURUSD", "UST10Y", "Brent", "CSI300")}
     assert row["EURUSD"][1] == "1.08000" and row["EURUSD"][9] == "agree" and row["EURUSD"][3] == "2026-12-15 06:00 SGT"
+    # a holiday row stays citable and carries the reason (22 Dec 2026)
+    assert "market closed 2026-12-25: last session 2026-12-14" in row["EURUSD"][10] and "20d HIGH" not in row["EURUSD"][10]
     assert row["UST10Y"][1] == "4.883" and row["UST10Y"][6] == "-4.6bp" and row["UST10Y"][9] == "MISMATCH"
     assert row["Brent"][9] == "MISMATCH" and "WEEKEND" in row["Brent"][10] and "contract BZG27" in row["Brent"][10]
     assert "PROXY" in row["CSI300"][10]

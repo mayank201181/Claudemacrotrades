@@ -207,6 +207,60 @@ FUT_STORED = set()  # roots whose contract came from the stored open interest be
 OI_HISTORY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "oi_history.csv")  # section B's file, beside the live copy
 SELF_TOL = {"px": 0.03, "yld": 0.3}  # self-check tolerance: % points for prices, bp for yields
 
+# Exchange holidays (22 Dec 2026): without them a closed market read as late data, and from 26 to 28 December every
+# futures contract would have been refused. Weekday closures as YYMMDD, November 2026 to December 2027, from each
+# exchange's own notice; US also covers CME futures, the ICE dollar index and Cboe, UST is SIFMA's list, EU is Euronext
+# and TARGET. A date here only explains a missing bar: outside the US a bar printed on one is used (India's Diwali
+# evening session). After HOLS_END plain weekdays count again and the pack's header says so.
+# test_marketpack_sessions.py holds this table against supabase/functions/_shared/closures.ts.
+HOLS_END = dt.date(2027, 12, 31)
+HOLS = {k: frozenset(v.split()) for k, v in {
+    "US": "261126 261225 270101 270118 270215 270326 270531 270618 270705 270906 271125 271224",
+    "UST": "261111 261126 261225 270101 270118 270215 270326 270531 270618 270705 270906 271011 271111 271125 271224",
+    "EU": "261225 270101 270326 270329",
+    "DE": "261224 261225 261231 270101 270326 270329 271224 271231",
+    "UK": "261225 261228 270101 270326 270329 270503 270531 270830 271227 271228",
+    "JP": "261103 261123 261231 270101 270111 270211 270223 270322 270429 270503 270504 270505 270719 270811 270920 "
+          "270923 271011 271103 271123 271231",
+    "KR": "261225 261231 270101 270208 270209 270301 270503 270505 270513 270719 270816 270914 270915 270916 271004 "
+          "271011 271227 271231",
+    "TW": "261225 270101 270202 270203 270204 270205 270208 270209 270210 270301 270405 270406 270430 270609 270915 "
+          "270928 271011 271025 271224 271231",
+    "HK": "261225 270101 270208 270209 270326 270329 270405 270513 270609 270701 270916 271001 271008 271227",
+    "CN": "270101 270205 270208 270209 270210 270211 270212 270405 270503 270504 270505 270609 270915 271001 271004 "
+          "271005 271006 271007",
+    "IN": "261110 261124 261225 270126 270310 270322 270326 270414 270415 270419 270517 270616 271029",
+    "AU": "261225 261228 270101 270126 270326 270329 270614 271227 271228",
+    "NZ": "261225 261228 270101 270104 270208 270326 270329 270426 270607 270625 271025 271227 271228",
+    "SG": "261225 270101 270208 270310 270326 270517 270520 270809 271028",
+    "BR": "261102 261120 261224 261225 261231 270101 270208 270209 270326 270421 270527 270907 271012 271102 271115 "
+          "271224 271231",
+    "MX": "261225 270101 270201 270315 270325 270326 270916 271102 271115",
+    "ZA": "261104 261216 261225 270101 270322 270326 270329 270427 270616 270809 270924 271216 271227",
+}.items()}
+CAL = {"MOVE": "UST", "SX5E": "EU", "DAX": "DE", "N225": "JP", "KOSPI": "KR", "TAIEX": "TW", "HSI": "HK", "HSCEI": "HK",
+       "CSI300": "CN", "NIFTY": "IN", "ASX200": "AU", "STI": "SG", "IBOV": "BR", "MEXBOL": "MX", "JSE ALSI": "ZA",
+       **dict.fromkeys((*A_FUT, "DXY", "TTF", "UST5Y", "UST10Y", "UST30Y", "SPX", "NDX", "RUT", "SOX", "VIX", "VIX3M",
+                        "VXN", "OVX", "GVZ"), "US")}  # section A label -> calendar; =X pairs are "FX", BTC has none
+
+
+def closed(cal, d):
+    """True when calendar `cal` has weekday d as a closing day. FX is shut on 25 December and 1 January, every year."""
+    return (d.month, d.day) in ((1, 1), (12, 25)) if cal == "FX" else f"{d:%y%m%d}" in HOLS.get(cal, ())
+
+
+def thin_print(cal, d):
+    """A US closing day: what prints then (VIX on Thanksgiving) is no session. Elsewhere a printed bar is one."""
+    return cal in ("US", "UST") and closed(cal, d)
+
+
+def closed_span(cal, a, b):
+    """The weekdays after a, up to and including b, when `cal` closes on all of them: 'D' or 'D to E', else ''."""
+    days = [d for d in (a + dt.timedelta(days=i) for i in range(1, (b - a).days + 1)) if d.weekday() < 5]
+    if not days or not all(closed(cal, d) for d in days):
+        return ""
+    return str(days[0]) + (f" to {days[-1]}" if len(days) > 1 else "")
+
 
 def _tz(meta):
     try:
@@ -215,19 +269,20 @@ def _tz(meta):
         return dt.timezone.utc
 
 
-def prev_weekday(d):
+def prev_weekday(d, cal=None):
+    """The last weekday before d on which `cal` was open (no calendar: any weekday)."""
     d -= dt.timedelta(days=1)
-    while d.weekday() >= 5:
+    while d.weekday() >= 5 or closed(cal, d):
         d -= dt.timedelta(days=1)
     return d
 
 
-def weekdays_between(a, b):
-    """Number of weekdays after a, up to and including b (0 when b <= a)."""
+def weekdays_between(a, b, cal=None):
+    """Number of weekdays after a, up to and including b, on which `cal` was open (0 when b <= a)."""
     n, d = 0, a
     while d < b:
         d += dt.timedelta(days=1)
-        n += d.weekday() < 5
+        n += d.weekday() < 5 and not closed(cal, d)
     return n
 
 
@@ -245,22 +300,23 @@ def _partial_session(done, last_t):
     return gap(done[-1]) > max(2 * 3600, usual + 2 * 3600)
 
 
-def expected_session(now_ts, tz, ny_cut=False, end_ts=None):
+def expected_session(now_ts, tz, ny_cut=False, end_ts=None, cal=None):
     """The session date a row should be showing: the previous weekday in the venue's time zone, or, for series on the
-    17:00 New York clock (FX, CME futures), the latest weekday whose 17:00 New York has passed. Holidays are not
-    known here, so an older bar is labelled 'stale by N d', never guessed away."""
+    17:00 New York clock (FX, CME futures), the latest weekday whose 17:00 New York has passed, skipping the days
+    `cal` was closed. An older bar is labelled 'stale by N d', never guessed away."""
     if ny_cut:
         d = dt.datetime.fromtimestamp(now_ts, NY).date()
-        while d.weekday() >= 5 or _ny_cut(d) > now_ts:
+        while d.weekday() >= 5 or closed(cal, d) or _ny_cut(d) > now_ts:
             d -= dt.timedelta(days=1)
         return d
     today = dt.datetime.fromtimestamp(now_ts, tz).date()
-    if end_ts and end_ts <= now_ts and dt.datetime.fromtimestamp(end_ts, tz).date() == today and today.weekday() < 5:
+    if (end_ts and end_ts <= now_ts and dt.datetime.fromtimestamp(end_ts, tz).date() == today and today.weekday() < 5
+            and not closed(cal, today)):
         return today  # today's regular session has already ended (end_ts: Yahoo's currentTradingPeriod)
-    return prev_weekday(today)
+    return prev_weekday(today, cal)
 
 
-def session_bars(meta, raw, now_ts, ny_cut=False, keep_live=False):
+def session_bars(meta, raw, now_ts, ny_cut=False, keep_live=False, cal=None):
     """Yahoo daily rows, nulls included -> (dates, rows, info) holding COMPLETED sessions only, keyed by the session
     date in the exchange's own time zone.
 
@@ -271,13 +327,16 @@ def session_bars(meta, raw, now_ts, ny_cut=False, keep_live=False):
     Here: rows sharing a session date are merged (Yahoo sends a null placeholder plus a live row); a trailing null
     is dropped and the quote, when dated after the last bar, is APPENDED as its own session; an interior null is
     reported in info['gaps'], never skipped silently; a session still trading is taken out (info['forming'])
-    unless keep_live (24-hour markets)."""
+    unless keep_live (24-hour markets). On a closing day of `cal` a null is no gap and a quote alone is no session."""
     tz = _tz(meta)
     by, nulls = {}, set()
     for t, o, h, l, c, v in raw:
         d = dt.datetime.fromtimestamp(t, tz).date()
+        if thin_print(cal, d):
+            continue
         if c is None or c != c:
-            nulls.add(d)
+            if not closed(cal, d):
+                nulls.add(d)
             continue
         o, h, l = (o if o is not None else c), (h if h is not None else c), (l if l is not None else c)
         b = by.get(d)
@@ -294,7 +353,9 @@ def session_bars(meta, raw, now_ts, ny_cut=False, keep_live=False):
     px, qt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
     if px is not None and qt and last is not None:
         qd = dt.datetime.fromtimestamp(qt, tz).date()
-        if qd > last:
+        if qd > last and closed(cal, qd):
+            info["forming"] = (qd, px, qt)
+        elif qd > last:
             by[qd] = (qt, px, px, px, px, 0)
             info["appended"] = True
     dates = sorted(by)
@@ -321,7 +382,7 @@ def fx_ny_sessions(rows, now_ts):
     """Hourly Yahoo FX rows -> (dates, rows, forming) of 17:00 New York sessions (owner's convention, 6 Dec 2026: FX
     closes at 17:00 New York everywhere). A bar belongs to the session that ends at the next 17:00 New York; Sunday
     evening trading belongs to Monday. Only sessions whose 17:00 has passed are returned; the one still trading comes
-    back separately as (date, last price)."""
+    back separately as (date, last price). The thin quotes of 25 December and 1 January make no session."""
     by, last_t = {}, {}
     for t, o, h, l, c, v in rows:
         if c is None or c != c or c <= 0:
@@ -331,6 +392,8 @@ def fx_ny_sessions(rows, now_ts):
             continue
         if d.weekday() == 6:
             d += dt.timedelta(days=1)
+        if closed("FX", d):
+            continue
         o, h, l = (o if o is not None else c), (h if h is not None else c), (l if l is not None else c)
         b = by.get(d)
         by[d] = [o, h, l, c] if b is None else [b[0], max(b[1], h), min(b[2], l), c]
@@ -350,9 +413,10 @@ def fx_london_shift(rows):
     D's close is the open of the bar after D (see _bars). The live bar is left out."""
     ldn = ZoneInfo("Europe/London")
     days = [dt.datetime.fromtimestamp(r[0], ldn).date() for r in rows]
+    keep = [i for i in range(len(rows) - 1) if not closed("FX", days[i])]
     out = [(rows[i][0], rows[i][1], max(rows[i][2], rows[i + 1][1]), min(rows[i][3], rows[i + 1][1]), rows[i + 1][1], 0)
-           for i in range(len(rows) - 1)]
-    return days[:-1], out
+           for i in keep]
+    return [days[i] for i in keep], out
 
 
 def fut_quotes():
@@ -372,7 +436,7 @@ def fut_quotes():
 
 def _pick_contract(quotes, symbols, for_history=False):
     """Use NY-dated quotes. Only A can use undated OI to locate a separately dated chart."""
-    ref = expected_session(NOW.timestamp(), NY, ny_cut=True)
+    ref = expected_session(NOW.timestamp(), NY, ny_cut=True, cal="US")
     eligible, undated, past = [], [], []
     for symbol in symbols:
         q = quotes.get(symbol)
@@ -392,13 +456,16 @@ def _pick_contract(quotes, symbols, for_history=False):
             moment = dt.datetime.fromtimestamp(stamp, NY)
             if moment > NOW or moment.weekday() >= 5:
                 continue
-            if moment.date() < ref:
+            day = moment.date()
+            if closed("US", day):  # Globex quotes through some holidays with no settlement: the last session's contract
+                day = prev_weekday(day, "US")
+            if day < ref:
                 past.append(moment.date())
                 continue
             if for_history:  # after midnight New York every live quote carries the new day; only an expired one is still ref's
                 eligible.append(q)
                 continue
-            if moment.date() != ref or not math.isfinite(q.get("regularMarketPrice")):
+            if day != ref or not math.isfinite(q.get("regularMarketPrice")):
                 continue
             eligible.append(q)
         except (TypeError, ValueError, OverflowError, OSError):
@@ -408,7 +475,7 @@ def _pick_contract(quotes, symbols, for_history=False):
     if eligible:
         return max(eligible, key=lambda q: q["openInterest"]), ""
     if past:
-        return None, f"stale by {weekdays_between(max(past), ref)} d (last quote {max(past)} NY)"
+        return None, f"stale by {weekdays_between(max(past), ref, 'US')} d (last quote {max(past)} NY)"
     return None, f"no valid dated quote for {ref} NY"
 
 
@@ -443,7 +510,7 @@ def fut_contract(root):
 
 
 def mask_gaps(st, dates, gaps):
-    """A null bar between the last two sessions (a holiday or a bar Yahoo has not filled: not knowable here) makes
+    """A null bar between the last two sessions (a bar Yahoo has not filled; known holidays are no gap) makes
     '1d' a two-session move, so 1d prints n/a and the move goes into the flags under its true dates."""
     if len(dates) > 1 and any(g > dates[-2] for g in gaps):
         st["flags"].insert(0, f"1d n/a: {fmt(st['d1'], 2)} is the move since {dates[-2].isoformat()}")
@@ -453,6 +520,7 @@ def mask_gaps(st, dates, gaps):
 def a_series(label, sym, kind, now_ts):
     """One section A row's completed-session series -> dict(dates, rows, flags, basis, symbol, live, name) or None."""
     flags, live, name = [], None, label
+    cal = "FX" if sym.endswith("=X") else CAL.get(label)
     if sym.endswith("=X"):
         meta, hr = yahoo_chart(sym, rng="2y", interval="60m")
         dates, rows, forming = fx_ny_sessions(hr, now_ts)
@@ -475,11 +543,11 @@ def a_series(label, sym, kind, now_ts):
                 use = con
         meta, raw = yahoo_chart(use, raw=True)
         cut = fut or sym == "DX-Y.NYB"
-        dates, rows, info = session_bars(meta, raw, now_ts, ny_cut=cut, keep_live=sym.endswith("-USD"))
+        dates, rows, info = session_bars(meta, raw, now_ts, ny_cut=cut, keep_live=sym.endswith("-USD"), cal=cal)
         if fut and use != sym and len(dates) < 30:  # a contract too young for the statistics
             use = sym
             meta, raw = yahoo_chart(use, raw=True)
-            dates, rows, info = session_bars(meta, raw, now_ts, ny_cut=True)
+            dates, rows, info = session_bars(meta, raw, now_ts, ny_cut=True, cal=cal)
         if fut and use != sym:
             name = f"{label} ({use.split('.')[0]})"
             if A_FUT.get(label) in FUT_STORED:
@@ -496,11 +564,16 @@ def a_series(label, sym, kind, now_ts):
             flags.append(f"BAR GAP {g.isoformat()} (null bar: holiday or missing; 1w/1m count sessions)")
     if not dates:
         return None
-    exp = expected_session(now_ts, _tz(meta), ny_cut, ((meta.get("currentTradingPeriod") or {}).get("regular") or {}).get("end"))
+    clock = (now_ts, _tz(meta), ny_cut, ((meta.get("currentTradingPeriod") or {}).get("regular") or {}).get("end"))
+    exp = expected_session(*clock, cal)
+    shut = closed_span(cal, dates[-1], expected_session(*clock))
     if dates[-1] < exp:
-        flags.insert(0, f"stale by {weekdays_between(dates[-1], exp)} d (last bar {dates[-1].isoformat()}; holiday or late data)")
+        flags.insert(0, f"stale by {weekdays_between(dates[-1], exp, cal)} d (last bar {dates[-1].isoformat()}; holiday or late data)")
+    elif shut:
+        flags.insert(0, f"market closed {shut}: last session {dates[-1]}")
     if len(dates) > 1 and dates[-2] != prev_weekday(dates[-1]) and not sym.endswith("-USD"):
-        flags.append(f"1d vs {dates[-2].isoformat()} (no bar between: holiday or missing)")
+        shut = closed_span(cal, dates[-2], prev_weekday(dates[-1]))
+        flags.append(f"1d vs {dates[-2].isoformat()} ({f'closed {shut}' if shut else 'no bar between: holiday or missing'})")
     if kind == "yld" and len(rows) > 1 and rows[-1][4] == rows[-2][4]:
         flags.append("UNCHANGED BAR, check")
     return dict(dates=dates, rows=rows, flags=flags, basis=basis, symbol=sym, live=live, name=name, gaps=gaps,
@@ -515,7 +588,8 @@ def section_a():
     out.append("Columns: asset | last close | close time SGT | 1d | 1w | 1m (moves in %, yields in bp; [sigma] = move / "
                "daily sigma(60d) x sqrt(days)) | trend vs MA50/MA200 | ext = (last - MA20)/ATR20 | z10 | run "
                "(+up/-down closes of last 10) | rv10/rv60 | flags (stale by N d = the last bar is older than the "
-               "previous weekday; live = a quote after that close, not in the moves)")
+               "market's last session; market closed = a holiday, so the close shown is the latest there is; "
+               "live = a quote after that close, not in the moves)")
     for label, sym, kind in ASSETS:
         try:
             st, used, s = None, None, None
@@ -570,7 +644,7 @@ def section_a():
     return out, ok
 
 
-def recheck_1d(kind, basis, meta, raw, now_ts, last_date):
+def recheck_1d(kind, basis, meta, raw, now_ts, last_date, cal=None):
     """The self-check's own short path to a 1d move: closes keyed by session date from a second fetch (range=5d), the
     two most recent at or before the row's last session. -> (1d, last date, previous date) or None."""
     if basis in ("fx60", "fxday"):
@@ -579,8 +653,9 @@ def recheck_1d(kind, basis, meta, raw, now_ts, last_date):
     else:
         tz, closes = _tz(meta), {}
         for t, o, h, l, c, v in raw:
-            if c is not None and c == c:
-                closes[dt.datetime.fromtimestamp(t, tz).date()] = c
+            d = dt.datetime.fromtimestamp(t, tz).date()
+            if c is not None and c == c and not thin_print(cal, d):
+                closes[d] = c
         px, qt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
         if px is not None and qt and closes and dt.datetime.fromtimestamp(qt, tz).date() > max(closes):
             closes[dt.datetime.fromtimestamp(qt, tz).date()] = px
@@ -601,7 +676,7 @@ def self_check(fetch=None, now_ts=None):
             if basis == "fxday":
                 return None  # the fallback basis has no second path
             meta, raw = (fetch or yahoo_chart)(sym, rng="5d", interval="60m" if basis == "fx60" else "1d", raw=True)
-            r = recheck_1d(kind, basis, meta, raw, now_ts, d_last)
+            r = recheck_1d(kind, basis, meta, raw, now_ts, d_last, CAL.get(label))
             if r is None:
                 return f"SELF-CHECK FAIL {label}: the 5-day fetch has fewer than two closes up to {d_last}"
             v, a, b = r
@@ -1270,7 +1345,7 @@ def section_d(outdir, backfill_days=22):
     us_today = (NOW - dt.timedelta(hours=5)).date()
     days, d = [], us_today
     while len(days) < backfill_days:
-        if d.weekday() < 5:
+        if d.weekday() < 5 and not closed("FX", d):
             days.append(d)
         d -= dt.timedelta(days=1)
     latest, fetched, errors = None, 0, []
@@ -1932,13 +2007,12 @@ def _jgb2y(outdir):
 TE_2Y = {"EUR": "germany", "JPY": "japan"}  # live 2y used only to bring the official series up to date
 
 
-def _bdays_after(a, b):
-    """Weekdays after ISO date a up to and including ISO date b (0 when b <= a)."""
-    da, db, n = dt.date.fromisoformat(a), dt.date.fromisoformat(b), 0
-    while da < db:
-        da += dt.timedelta(days=1)
-        n += da.weekday() < 5
-    return n
+CAL_2Y = {"US": "UST", "EUR": "EU", "JPY": "JP"}
+
+
+def _bdays_after(a, b, cal=None):
+    """weekdays_between for ISO dates."""
+    return weekdays_between(dt.date.fromisoformat(a), dt.date.fromisoformat(b), cal)
 
 
 def _splice_live(name, o2):
@@ -1957,7 +2031,7 @@ def _splice_live(name, o2):
     d = _te_date(day)
     if not d or d <= last:
         return None, None
-    if _bdays_after(last, d) != 1 or abs(chg) > 0.25:
+    if _bdays_after(last, d, CAL_2Y[name]) != 1 or abs(chg) > 0.25:
         return None, f"live 2y {d} {y:.3f}% (day {chg * 100:+.1f}bp) not spliced: not one business day after {last}" if abs(chg) <= 0.25 else f"live 2y day change {chg * 100:+.1f}bp rejected as implausible"
     o2[d] = round(o2[last] + chg, 4)
     return d, f"official {last} + live day change {chg * 100:+.1f}bp (Trading Economics {y:.3f}%)"
@@ -2123,8 +2197,8 @@ def section_i(outdir, dlines):
             sp, note = _splice_live(name, o2)
             dates, d = _ffill_diff(us, o2)  # bp, freshest print of each leg
             last = dates[-1]
-            ref = max([k for k in px if k <= NOW.strftime("%Y-%m-%d")] + [last, expected_session(NOW.timestamp(), NY, True).isoformat()])  # last FX close the move is measured to
-            lag_us, lag_o = _bdays_after(max(us), ref), _bdays_after(max(o2), ref)
+            ref = max([k for k in px if k <= NOW.strftime("%Y-%m-%d")] + [last, expected_session(NOW.timestamp(), NY, True, cal="FX").isoformat()])  # last FX close the move is measured to
+            lag_us, lag_o = _bdays_after(max(us), ref, CAL_2Y["US"]), _bdays_after(max(o2), ref, CAL_2Y[name])
             src = {"EUR": "ECB AAA", "JPY": "MOF"}[name]
             asof.append(f"USD-{name} to {last} (US {max(us)} Treasury{'' if lag_us <= 1 else f', {lag_us} business days old'}; "
                         f"{name} {max(o2)} {'via ' + note if sp else src}{'' if lag_o <= 1 else f', {lag_o} business days old'})"
@@ -2643,7 +2717,7 @@ def section_j(outdir):
     latest = NOW.date() if NOW.hour >= SLICE_FROM_HOUR else NOW.date() - dt.timedelta(days=1)
     days, d = [], latest
     while len(days) < SWAP_BACKFILL:
-        if d.weekday() < 5:
+        if d.weekday() < 5 and not closed("FX", d):
             days.append(d)
         d -= dt.timedelta(days=1)
     for day in sorted(days):
@@ -2687,7 +2761,7 @@ def section_j(outdir):
             if m1 is None and te_row:
                 m1 = te_row[3] * 100
             sg = _sig(ser)
-            stale = (NOW.astimezone(SGT).date() - dt.date.fromisoformat(last)).days > 4
+            stale = (NOW.astimezone(SGT).date() - dt.date.fromisoformat(last)).days > 4 and _r_overdue(last, mkt) > 1
             L.append(f"{GOV_NAME[mkt]} | {ten} | {v:.3f} | {_bp(d1)} | {_bp(d3)} | {_bp(w1)} | {_bp(m1)} | "
                      f"{'n/a' if sg is None else f'{sg:+.1f}'} | {last}{' STALE' if stale else ''} | {src}")
             as_of_max = max(as_of_max, last)
@@ -2897,14 +2971,14 @@ def k_expected_ust(now):
     else the previous weekday."""
     ny = now.astimezone(NY)
     d = ny.date()
-    if d.weekday() < 5 and ny.hour >= 18:
+    if d.weekday() < 5 and ny.hour >= 18 and not closed("UST", d):
         return d
-    return prev_weekday(d)
+    return prev_weekday(d, "UST")
 
 
 def k_stale(last, expected):
     """'' when the curve reaches the expected session, else a flag that makes its numbers unverified."""
-    n = weekdays_between(last, expected)
+    n = weekdays_between(last, expected, "UST")
     if n <= 0:
         return ""
     return (f"STALE by {n} d (last {last.isoformat()}, expected {expected.isoformat()}; holiday or late file): "
@@ -3230,18 +3304,14 @@ def section_l():
                 f" to {lv(t.get('prior5_high'))}, last {lv(t.get('last'))} ({t.get('date', 'n/a')}){thin}")
     # Observation freshness per row (Codex P1, 14 Dec): a fresh build can still hold old market data when a
     # source stops, so each row's own observation date is checked against the last completed weekday session.
-    exp_s = (NOW.astimezone(dt.timezone.utc).date() - dt.timedelta(days=1))
-    while exp_s.weekday() >= 5:
-        exp_s -= dt.timedelta(days=1)
+    exp_s = prev_weekday(NOW.astimezone(dt.timezone.utc).date(), "FX")
 
     def obs_of(r):
         return r.get("obs_date") or (r.get("h", {}).get(r.get("horizon") or "", {}) or {}).get("date")
 
     def overdue(r):
-        obs = obs_of(r)
         try:
-            return max(0, sum(1 for i in range((exp_s - dt.date.fromisoformat(obs)).days)
-                              if (dt.date.fromisoformat(obs) + dt.timedelta(days=i)).weekday() < 5))
+            return weekdays_between(dt.date.fromisoformat(obs_of(r)), exp_s, "FX")
         except (TypeError, ValueError):
             return 99
     stale = []
@@ -3388,9 +3458,7 @@ def _r_official(H, short):
                     _put(H, "gov", mkt, ten, d, y, "TE")
                     _put(H, "gov_d1", mkt, ten, d, d1, "TE")
                 else:
-                    prev = dt.date.fromisoformat(d) - dt.timedelta(days=1)
-                    while prev.weekday() >= 5:
-                        prev -= dt.timedelta(days=1)
+                    prev = prev_weekday(dt.date.fromisoformat(d), mkt)
                     _put(H, "gov", mkt, ten, prev.isoformat(), round(y - d1, 4), "TE")
         except Exception as e:  # noqa: BLE001
             failed.append(f"{mkt} TE ({type(e).__name__})")
@@ -3430,16 +3498,14 @@ def _r_stats(ser):
     return out
 
 
-def _r_overdue(date_iso):
-    """Weekdays between a close and the last completed weekday before the build (SGT)."""
-    exp = NOW.astimezone(SGT).date() - dt.timedelta(days=1)
-    while exp.weekday() >= 5:
-        exp -= dt.timedelta(days=1)
+def _r_overdue(date_iso, mkt=None):
+    """Sessions of the market between a close and the last completed weekday before the build (SGT)."""
+    cal = "UST" if mkt == "US" else mkt if mkt in HOLS else "FX"  # no list held: 25 December and 1 January only
     try:
         d = dt.date.fromisoformat(date_iso)
     except (TypeError, ValueError):
         return 99
-    return sum(1 for i in range(1, (exp - d).days + 1) if (d + dt.timedelta(days=i)).weekday() < 5)
+    return weekdays_between(d, prev_weekday(NOW.astimezone(SGT).date(), cal), cal)
 
 
 def section_r(outdir):
@@ -3472,7 +3538,7 @@ def section_r(outdir):
             code = f"{mkt}{ten}"
             stats[code] = s
             dp = 3 if mkt == "JP" else 2
-            od = _r_overdue(s["date"])
+            od = _r_overdue(s["date"], mkt)
             if od >= 1:
                 lag = R_LAG.get(s["src"], 0)
                 stale.append(f"{code} (last {s['date']}, {od} session{'s' if od > 1 else ''} behind"
@@ -3521,7 +3587,7 @@ def section_r(outdir):
 
 # ---------------------------------------------------------------- assemble
 HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026 at Mayank's request; this file is data from a pre-run script, its numbers carry their sources)
-1. TAPE: take the TAPE strip levels from section A with the quote times printed there; web-search only a level that is missing here or flagged "stale by N d" or SELF-CHECK FAIL (a closed market's last close is not stale). Reconcile source-quoted levels against A as before.
+1. TAPE: take the TAPE strip levels from section A with the quote times printed there; web-search only a level that is missing here or flagged "stale by N d" or SELF-CHECK FAIL (a row flagged "market closed" shows that market's last session: cite it with its date). Reconcile source-quoted levels against A as before.
 2. PRICE ACTION: every theme and every trade card names its main proxy's line from A in one clause: trend (vs MA50/MA200), the 1w move in sigma, ext, and any flag, e.g. "price: above 50/200, 1w +1.8 sigma, ext +1.9, 20d HIGH". A BUILD-UP flag is the trade_book_spec washout screen's test on the same bars; price alone is never crowding.
 3. POSITIONING BUILD-UP: undo Drive's backslash escapes in the section C query (\\_ to _, \\* to *, and so on: the query itself has no backslash), then run it with execute_sql (project diiwqbxyhtgvozhncoef) in the same pass as R02. In each theme's Positioning line cite the series for its market whose 4-week change |d4| is 25 points or more, as "<series>: 3y pct <pct> (4w <d4>)". A build-up is not an extreme: R02 alone decides HARD POSITIONING and R09's crowd field.
 4. PARTICIPATION: from section B cite, in the Positioning line of a theme or on a card whose proxy is one of these futures, the price/OI read and volume vs its 20-day average. A move on falling OI (short covering, long liquidation) is weaker evidence of conviction than one on rising OI.
@@ -3601,6 +3667,8 @@ def main():
             f"B {status.get('B', 0)} futures · D {status.get('D') or 'n/a'} · E {status.get('E', 0)} headlines · F {status.get('F', 0)} short names · G {status.get('G') or 'n/a'} · H {status.get('H') or 'n/a'} · I {status.get('I') or 'n/a'} · J {status.get('J') or 'n/a'} · K {status.get('K') or 'n/a'} · L {status.get('L') or 'n/a'} · R {status.get('R') or 'n/a'}",
             "Sources: Yahoo Finance (delayed quotes and daily bars), DTCC public swap data (CFTC FX), public RSS, QuiVad (JFSA/ASIC short registers), fundamentals pack (IMF, OECD, Eurostat, BIS, FRED; weekly), FRED daily (HY OAS, Fed target, EFFR), US Treasury, ECB and Japan MOF 2y yields, CFTC TFF; Asia rates from Japan MOF, Bank of Korea ECOS, ChinaMoney, Trading Economics, DTCC rates prints, BOJ/RBI/ING RSS and Google News. G7 yields (section R) from the US Treasury, Bundesbank, Bank of England, RBA, Bank of Canada and Trading Economics. "
             "Built by scripts/marketpack/marketpack.py in mayank201181/Claudemacrotrades.", "", HOW_TO]
+    if built.date() > HOLS_END - dt.timedelta(days=30):
+        head.insert(1, f"HOLIDAY TABLE ENDS {HOLS_END}: after it a closed market reads as stale. Extend HOLS in marketpack.py.")
     if "A" not in skip:  # fix 5: every 1d in A against an independent 5-day fetch; failures go to the top of the pack
         fails, n = self_check()
         head[2:2] = fails

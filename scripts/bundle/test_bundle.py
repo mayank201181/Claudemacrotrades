@@ -55,6 +55,13 @@ def test_ta_summary_inlined():
     assert "newest bar 2026-12-14 (STALE by 1 weekday)" in later[0] and "GBPUSD 261214/0 +/-/-1 | STALE by 1 weekday" in later[1]
 
 
+def test_christmas_and_new_year_are_no_sessions():
+    for asof, today, want in (("2026-12-24", (2026, 12, 26), "current"), ("2026-12-24", (2026, 12, 28), "current"),
+                              ("2026-12-24", (2026, 12, 29), "STALE by 1 weekday"), ("2026-12-23", (2026, 12, 28), "STALE by 1 weekday"),
+                              ("2026-12-31", (2027, 1, 4), "current"), ("2026-12-30", (2027, 1, 5), "STALE by 2 weekdays")):
+        assert bundle.fresh(asof, dt.date(*today)) == want, (asof, today)
+
+
 def test_build():
     bundle.get = lambda path, timeout=60: DATA[path]
     bundle.deskpack = lambda now: ["### 2g DESK PACK", "stub"]
