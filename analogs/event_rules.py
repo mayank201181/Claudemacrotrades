@@ -16,20 +16,21 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import exchange_calendars as xc
 import numpy as np
 import pandas as pd
 
 UA = {"User-Agent": "Mozilla/5.0"}
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{}?period1=-1500000000&period2=4102444800&interval=1d"
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF"
-MARKETS = {"SPX": ("^GSPC", "S&P 500", "16:30", "America/New_York"),
-           "NASDAQ": ("^IXIC", "Nasdaq Composite", "16:30", "America/New_York"),
-           "SOX": ("^SOX", "Philadelphia semis", "16:30", "America/New_York"),
-           "NIKKEI": ("^N225", "Nikkei 225", "16:00", "Asia/Tokyo"),
-           "KOSPI": ("^KS11", "KOSPI", "16:00", "Asia/Seoul"),
-           "TAIEX": ("^TWII", "TAIEX", "14:30", "Asia/Taipei"),
-           "HSI": ("^HSI", "Hang Seng", "16:45", "Asia/Hong_Kong"),
-           "NIFTY": ("^NSEI", "Nifty 50", "16:15", "Asia/Kolkata")}
+MARKETS = {"SPX": ("^GSPC", "S&P 500", "16:30", "America/New_York", "XNYS"),
+           "NASDAQ": ("^IXIC", "Nasdaq Composite", "16:30", "America/New_York", "XNYS"),
+           "SOX": ("^SOX", "Philadelphia semis", "16:30", "America/New_York", "XNYS"),
+           "NIKKEI": ("^N225", "Nikkei 225", "16:00", "Asia/Tokyo", "XTKS"),
+           "KOSPI": ("^KS11", "KOSPI", "16:00", "Asia/Seoul", "XKRX"),
+           "TAIEX": ("^TWII", "TAIEX", "14:30", "Asia/Taipei", "XTAI"),
+           "HSI": ("^HSI", "Hang Seng", "16:45", "Asia/Hong_Kong", "XHKG"),
+           "NIFTY": ("^NSEI", "Nifty 50", "16:15", "Asia/Kolkata", "XBOM")}
 HORIZONS = {"1m": 21, "3m": 63, "6m": 126, "12m": 252}
 GAP = 63      # sessions without the setup before it counts as a new case
 RECENT = 10   # sessions during which a setup is reported as live
@@ -59,6 +60,16 @@ def closes(symbol, shut, zone, now=None):
     if local.strftime("%H:%M") < shut:
         s = s[s.index < local.tz_localize(None).normalize()]
     return s
+
+
+def expected_session(code, shut, zone, now=None):
+    """Last session of the exchange whose close, plus the same buffer closes() uses, has passed."""
+    local = pd.Timestamp(now or datetime.now(timezone.utc)).tz_convert(zone)
+    day = local.tz_localize(None).normalize()
+    if local.strftime("%H:%M") < shut:
+        day -= pd.Timedelta(days=1)
+    cal = xc.get_calendar(code, start=day - pd.Timedelta(days=30), end=day + pd.Timedelta(days=5))
+    return cal.date_to_session(day, direction="previous")
 
 
 def fed_direction(dff, index):
@@ -186,17 +197,21 @@ def build():
     pairs = [ln.split(",") for ln in raw if re.match(r"\d{4}-\d\d-\d\d,-?[\d.]+$", ln)]
     dff = pd.Series([float(b) for _, b in pairs], index=pd.to_datetime([a for a, _ in pairs]))
     rows, asof, failed = [], {}, []
-    for name, (symbol, _, shut, zone) in MARKETS.items():
+    for name, (symbol, _, shut, zone, code) in MARKETS.items():
         try:
             s = closes(symbol, shut, zone)
             if len(s) < 1000:
                 raise ValueError("short history")
+            due = expected_session(code, shut, zone)
+            if s.index[-1] < due:  # An old history would keep an old setup "live".
+                failed.append(f"{name} (stale: last close {s.index[-1]:%Y-%m-%d}, due {due:%Y-%m-%d})")
+                continue
             rows += study(name, s, dff)
             asof[name] = str(s.index[-1].date())
         except Exception as e:  # One market must not cost the others; it is named in the output.
             failed.append(f"{name} ({type(e).__name__})")
     if "SPX" not in asof:
-        raise SystemExit("S&P 500 closes unavailable; nothing published")
+        raise SystemExit("S&P 500 closes missing or stale; nothing published")
     now = datetime.now(timezone.utc)
     meta = {"built_utc": now.strftime("%Y-%m-%dT%H:%MZ"),
             "built_sgt": (now + timedelta(hours=8)).strftime("%a %d %b %Y %H:%M"),

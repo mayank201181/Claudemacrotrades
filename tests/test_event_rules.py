@@ -80,3 +80,18 @@ def test_bundle_section_withholds_old_text(monkeypatch):
     monkeypatch.setattr(bundle, "get_text", down)
     monkeypatch.setattr(bundle, "get", down)
     assert "not available" in "\n".join(bundle.event_analogs(now.date(), now))
+
+
+def test_stale_history_is_withheld(monkeypatch):
+    at = lambda d, h: dt.datetime(2026, 12, d, h, tzinfo=dt.timezone.utc)
+    nyse = ("XNYS", "16:30", "America/New_York")
+    assert str(er.expected_session(*nyse, at(21, 20)).date()) == "2026-12-18"
+    assert str(er.expected_session(*nyse, at(21, 22)).date()) == "2026-12-21"
+    assert str(er.expected_session(*nyse, at(26, 12)).date()) == "2026-12-24"
+    fresh = series(np.full(1200, 100.), "2022-01-03")
+    monkeypatch.setattr(er, "closes", lambda *a: fresh)
+    monkeypatch.setattr(er, "fetch", lambda *a, **k: b"DATE,DFF\n2020-01-01,1.5\n2020-01-02,1.5")
+    monkeypatch.setattr(er, "expected_session", lambda code, *a: fresh.index[-1] + pd.Timedelta(days=int(code == "XTKS")))
+    out = er.build()
+    assert "NIKKEI" not in out["meta"]["asof"] and "SPX" in out["meta"]["asof"]
+    assert any(f.startswith("NIKKEI (stale") for f in out["meta"]["failed"])

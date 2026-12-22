@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install pandas==2.2.3 numpy==2.3.5
+      - run: python -m pip install pandas==2.2.3 numpy==2.3.5 exchange-calendars==4.13.4
       - name: Count every past case of each setup
         run: python -m analogs.event_rules --out out
       - name: Publish to event-analogs-data
