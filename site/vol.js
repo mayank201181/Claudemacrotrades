@@ -213,7 +213,8 @@
       const state={unverified:'Report or spot unverified',none:'No eligible trade',thin:'Insufficient prints · '+num(x.n,0)+'/3',
         pooled:'NDO pool · '+num(x.n,0)+' on report',observed:'Single report'};
       const last=dtccPrint(symbol,tenor);
-      let out=(x.stale?sub(tag('Stale IV',true)):last&&last<c.report_date?sub(tag('Earlier mark',true)):'')+
+      const share=x.sample?.forward_share;
+      let out=(valid(share)&&share<=.5?sub(tag('Priced off spot, check a quote',true)):'')+(x.stale?sub(tag('Stale IV',true)):last&&last<c.report_date?sub(tag('Earlier mark',true)):'')+
         '<small class="vd-activity">'+e(state[x.state]||'Unknown')+(c.report_date?' · '+e(c.report_date):'')+'</small>';
       const a=x.sample,b=x.reference;
       const statsLine=q=>num(q.dte,Number.isInteger(q.dte)?0:1)+'d DTE · '+rate(q.forward_share,0)+' fwd · MAD '+num(q.mad,2);

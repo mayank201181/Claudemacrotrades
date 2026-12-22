@@ -13,6 +13,10 @@ whose container it runs in.
 
 The second form records what Drive stored, and says so when the size differs from the file that was built.
 
+Before a build the feed's scripts are brought level with the repo's main branch (22 Dec 2026: four live copies had fallen
+behind it and printed old errors for days). A script that cannot be fetched or does not compile leaves the live copy
+alone, and if the first attempt fails on a fresh copy the previous one is put back for the second.
+
 Every run appends one line to feeders/status.csv under the root, so a missing or failed morning is visible later
 without reading a thread. Stdlib only, no credentials. The builds themselves live in gdelt/, predmkt/, marketpack/,
 fundpack/, scanner/, closes/ and bundle/ (bundle also needs deskpack/) under the root (default /mnt/project-files, override with FEEDER_ROOT for tests).
@@ -27,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.request
 
 ROOT = os.environ.get("FEEDER_ROOT", "/mnt/project-files").rstrip("/")
 DRIVE_FOLDER = "1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm"      # the digests' shared data folder
@@ -51,6 +56,42 @@ FEEDS = {
     "bundle": {"title": "input_bundle_latest", "out": "bundle/input_bundle_latest.txt", "min_bytes": 20000,
                "cmd": ["bundle/bundle.py", "--out", "bundle/"]},
 }
+# Live path under the root = the same path under scripts/ in the repo.
+SCRIPTS = {"gdelt": ["gdelt/attention.py"], "bundle": ["bundle/bundle.py", "deskpack/deskpack.py"],
+           **{k: [v["cmd"][0]] for k, v in FEEDS.items() if "cmd" in v and k != "bundle"}}
+# A test root never fetches unless the test names a source.
+SOURCE = os.environ.get("FEEDER_SOURCE", "" if "FEEDER_ROOT" in os.environ else
+                        "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/main/scripts/")
+
+
+def refresh(feed):
+    """Bring the feed's scripts level with main. Returns ({live path: previous bytes}, notes)."""
+    replaced, notes = {}, []
+    for rel in SCRIPTS[feed] + ["feeders/feeder.py"] if SOURCE else []:
+        path = root(rel)
+        try:
+            with urllib.request.urlopen(SOURCE + rel, timeout=15) as resp:
+                new = resp.read()
+            compile(new, rel, "exec")
+            with open(path, "rb") as f:
+                old = f.read()
+            if new == old:
+                continue
+            if len(new) < len(old) / 2:
+                raise ValueError(f"main has {len(new)} bytes against {len(old)} live")
+            write_whole(path, new)
+        except Exception as e:                              # the live copy still builds: say so and go on
+            notes.append(f"{rel} not compared with main ({type(e).__name__}: {str(e)[:60]})")
+            continue
+        replaced[path] = old
+        notes.append(f"{rel} updated from main")
+    return replaced, notes
+
+
+def write_whole(path, data):
+    with open(path + ".new", "wb") as f:
+        f.write(data)
+    os.replace(path + ".new", path)
 
 
 def root(rel):
@@ -183,6 +224,7 @@ def cmd_build(feed, upload_dir):
     deadline = t0 + HARD_CAP
     problems = []
     ok, tail = False, []
+    replaced, notes = refresh(feed)
     for attempt in (1, 2):
         if deadline - time.time() < 60:
             problems.append(f"attempt {attempt}: no time left")
@@ -206,10 +248,14 @@ def cmd_build(feed, upload_dir):
                                                    else f"the output is only {size} bytes"))
         ok = False
         if attempt == 1:
+            for path, old in replaced.items():
+                write_whole(path, old)
+            if replaced:
+                notes.append("first attempt failed, previous scripts put back")
             time.sleep(float(os.environ.get("FEEDER_RETRY_WAIT", "20")))
     secs = time.time() - t0
     if not ok:
-        note = "; ".join(problems)
+        note = "; ".join(problems + notes)
         tell = failed_on_previous_day(feed)
         record(feed, "build_failed", "", secs, note)
         print(f"FAILED: {feed} did not build ({note})")
@@ -223,9 +269,9 @@ def cmd_build(feed, upload_dir):
     with open(staged, "rb") as f:
         data = f.read()
     digest = hashlib.sha256(data).hexdigest()
-    record(feed, "build_ok", len(data), secs, " | ".join(tail)[:300])
+    record(feed, "build_ok", len(data), secs, " | ".join(notes + tail)[:300])
     print(f"ok: {spec['title']} built in {secs:.0f}s, {len(data)} bytes")
-    for ln in tail:
+    for ln in notes + tail:
         print("  " + ln[:200])
     print()
     print("CREATE_FILE (call Google Drive create_file with exactly these five arguments, nothing else):")

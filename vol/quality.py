@@ -52,6 +52,11 @@ def problem(asset, tenor):
         return None
     if cur.get("iv_n") is not None and cur["iv_n"] < MIN_PRINTS:
         return f"thin: {cur['iv_n']} prints"
+    # Inverted at spot because no forward printed nearby, the carry goes into the vol: with USDJPY forwards 3.1% a year
+    # below spot, 1M read 5.12 against 6.2 from put-call parity, and 1Y 4.94 against 8.1.
+    info = d.get("iv_info") or {}
+    if info.get("n_forward") is not None and 2 * info["n_forward"] <= (info.get("n") or 0):
+        return "priced off spot, no forward"
     if term_outlier(asset, tenor, value):
         return "off its own curve"
     for t, iv in _near(asset, tenor):

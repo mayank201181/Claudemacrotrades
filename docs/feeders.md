@@ -20,7 +20,9 @@ takes the newest copy by title.
 | scanner | 06:10 daily | scanner/scanner.py (extremes, seasonal windows, CFTC extremes, each with base rates; `docs/scanner.md`) | extremes_latest | rule R25 (proposed 19 Nov 2026) |
 | transcripts | 04:20 daily | transcribe/transcribe.py (its own runner: `run --upload`, see scripts/transcribe/README.md) | podcast_transcripts_latest, youtube_transcripts_latest_pNN, transcripts_index_latest | the Opus Podcast and YouTube digests, first, with Podwise as the backup (owner's yes 15 Nov) |
 
-`feeder.py` in this folder is the one runner (repo copy: scripts/feeders/feeder.py; keep the two identical):
+`feeder.py` in this folder is the one runner (repo copy: scripts/feeders/feeder.py). Since 22 Dec
+2026 it brings each feed's scripts, and itself, level with `main` before a build, so a merge goes live by itself; the
+status.csv note says what it updated or could not compare. A fresh script that fails its first attempt is put back:
 
     cd /tmp && python3 -I /mnt/project-files/feeders/feeder.py <gdelt|odds|marketpack|fundpack|scanner>
     python3 -I /mnt/project-files/feeders/feeder.py confirm <feed> <fileSize that create_file returned>
