@@ -79,6 +79,10 @@ def build():
     live = json.loads((HERE / 'current.json').read_text())
     scenarios = pd.read_csv(HERE / 'scenarios.csv')
     paths = pd.read_csv(HERE / 'paths.csv')
+    minutes = pd.read_csv(HERE / 'minute_check.csv')
+    assert minutes.year.tolist() == paths.year.tolist()
+    for k in [1, 2, 3]:
+        assert minutes[f'touched_minutes{k}'].gt(0).equals(paths[f'hit{k}_J10'])
     ledger = pd.read_csv(HERE / 'events.csv')
     variants = pd.read_csv(HERE / 'variants.csv')
     primary = variants[variants.role.eq('primary')].iloc[0]
@@ -98,7 +102,9 @@ def build():
     assert p.calendar_days.tail(3).equals(p.covered_days.tail(3))
     assert int(variants.query("role == 'primary'").matched_replacements.iat[0]) == 0
     assert sorted(ledger.loc[(ledger.pair == 'USDJPY H.10') & (ledger.period.isin(['fit', 'holdout'])), 'year']) == paths.year.tolist()
-    chart(ledger, paths)
+    # D08 common.py changes Matplotlib globals during an input rebuild.
+    with plt.style.context('default'):
+        chart(ledger, paths)
     def statsrow(name, label=None):
         s = table.loc[name]
         return (f'| {label or name} | {s.n:.0f} | {s.hit_pct:.0f}% | {signed(s.median_pct)} | '
@@ -151,7 +157,7 @@ def build():
 |---|---:|---:|---:|---:|
 {chr(10).join(transfer(a) for a in transfers)}
 
-**Path risk.** From the next closing mark, **3/8, 1/8 and 0/8** touched −1%, −2% and −3% before session ten. Including the tenth session leaves the counts unchanged. Two winners traded through −1%. The worst low reached {signed(paths.min_J10_pct.min())}% in 2018. An indicative breach can gap through a trigger. [All breach sessions](code/i3/touches.csv) · [First touches and J5 marks](code/i3/paths.csv)
+**Path risk.** From the next closing mark, **3/8, 1/8 and 0/8** touched −1%, −2% and −3% before session ten. Including the tenth session leaves the counts unchanged. Two winners traded through −1%. The worst low reached {signed(paths.min_J10_pct.min())}% in 2018. One-minute bars reproduce all {minutes.sessions.sum()} session lows. A quoted breach need not fill. [Breach minutes](code/i3/minute_breaches.csv) · [All breach sessions](code/i3/touches.csv) · [First touches and J5 marks](code/i3/paths.csv)
 
 **Robustness.** J10 means by decade were {', '.join(f"{d}s {signed(table.at[str(d) + 's', 'mean_pct'])}% ({int(table.at[str(d) + 's', 'n'])})" for d in (2000, 2010, 2020))}. After a positive signal week the mean was {signed(table.at['Week up','mean_pct'])}% (7), versus {signed(table.at['Week flat/down','mean_pct'])}% (1) otherwise. Every signal had MA50 above MA200. [All splits](code/i3/robustness.csv) · [Other months](code/i3/other_months.csv)
 

@@ -34,7 +34,7 @@
 | AUD | 6 | 1/6 | −2.04 | −3.02 (2) |
 | NZD | 2 | 1/2 | −1.40 | +0.18 (1) |
 
-**Path risk.** From the next closing mark, **3/8, 1/8 and 0/8** touched −1%, −2% and −3% before session ten. Including the tenth session leaves the counts unchanged. Two winners traded through −1%. The worst low reached −2.56% in 2018. An indicative breach can gap through a trigger. [All breach sessions](../code/i3/touches.csv) · [First touches and J5 marks](../code/i3/paths.csv)
+**Path risk.** From the next closing mark, **3/8, 1/8 and 0/8** touched −1%, −2% and −3% before session ten. Including the tenth session leaves the counts unchanged. Two winners traded through −1%. The worst low reached −2.56% in 2018. One-minute bars reproduce all 113 session lows. A quoted breach need not fill. [Breach minutes](../code/i3/minute_breaches.csv) · [All breach sessions](../code/i3/touches.csv) · [First touches and J5 marks](../code/i3/paths.csv)
 
 **Robustness.** J10 means by decade were 2000s +2.24% (3), 2010s +0.89% (3), 2020s +1.09% (2). After a positive signal week the mean was +1.58% (7), versus +0.46% (1) otherwise. Every signal had MA50 above MA200. [All splits](../code/i3/robustness.csv) · [Other months](../code/i3/other_months.csv)
 

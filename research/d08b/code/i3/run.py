@@ -294,7 +294,9 @@ def main():
     validate(d, z, other)
     paths, data, variants = comparisons(d, other, z)
     live = context(z, paths)
+    from audit_minutes import audit
     from render import build
+    audit(p['USDJPY'])
     build()
     print(data[data.horizon.eq('J10')].to_string(index=False))
     print(variants[['variant', 'n', 'p_shuffled', 'p_matched', 'p_selected']].to_string(index=False))
