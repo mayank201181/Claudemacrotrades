@@ -28,8 +28,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
 
-from scripts.freshness import is_session
 from . import core, moves_feeds as feeds
+from .moves_feeds import sessions_between
 
 HORIZONS = (1, 2, 5, 10, 20)
 BASE = {1: 21, 2: 21, 5: 21, 10: 63, 20: 63}
@@ -137,24 +137,6 @@ def universe():
 
 
 # ---- arithmetic -----------------------------------------------------------------------------------------------
-# These currencies' settlement tables hold no lunar holidays after 2026. Their exchanges' tables do.
-EXCHANGE = dict(CNY="XSHG", HKD="XHKG", IDR="XIDX", INR="XNSE", TWD="XTAI")
-
-
-def sessions_between(calendar, a: date, b: date):
-    """Sessions after a, up to and including b; weekdays when the calendar is unknown."""
-    calendar = "+".join(x for c in calendar.split("+") for x in (c, EXCHANGE.get(c)) if x)
-    n, d = 0, a
-    while d < b:
-        d += timedelta(days=1)
-        if d.weekday() < 5:
-            try:
-                n += is_session(calendar, d) if calendar else True
-            except Exception:  # noqa: BLE001 - a venue without a holiday table counts weekdays
-                n += 1
-    return n
-
-
 def measure(series: core.Series, calendar="", loose=False):
     """{horizon: (move, sigma)}. A window with sessions missing inside is None, never a longer move in disguise."""
     out, last = {}, series.n - 1

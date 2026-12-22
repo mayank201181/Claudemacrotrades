@@ -25,7 +25,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from scripts.freshness import lag
+from scripts.freshness import is_session
 
 BP = dict(asset_class="Rates", unit="bp")
 SEED = Path(__file__).with_name("moves_seed.json")
@@ -44,6 +44,26 @@ def fetch(url, timeout=40, waits=(0, 3, 10), form=None):
         except (OSError, HTTPException) as exc:
             error = exc
     raise error
+
+
+# ---- trading days -------------------------------------------------------------------------------------------------
+# The settlement tables of these currencies hold no lunar holidays after 2026 and miss Korea's newest ones (3 June and
+# 17 July 2026). Their exchanges' tables have them.
+EXCHANGE = dict(CNY="XSHG", HKD="XHKG", IDR="XIDX", INR="XNSE", KRW="XKRX", TWD="XTAI")
+
+
+def sessions_between(calendar, a: date, b: date):
+    """Sessions after a, up to and including b; weekdays when the calendar is unknown."""
+    calendar = "+".join(x for c in calendar.split("+") for x in (c, EXCHANGE.get(c)) if x)
+    n, d = 0, a
+    while d < b:
+        d += timedelta(days=1)
+        if d.weekday() < 5:
+            try:
+                n += is_session(calendar, d) if calendar else True
+            except Exception:  # noqa: BLE001 - a venue without a holiday table counts weekdays
+                n += 1
+    return n
 
 
 # ---- central banks and the index owner ---------------------------------------------------------------------------
@@ -270,6 +290,7 @@ def refresh(kept, read=settlements, pause=PAUSE, calls=CALLS):
         front[product] = max(latest, key=lambda k: latest[k][1])
         seen = store.setdefault(product, {}).get(front[product], {})
         levels = {days[-1]: latest}
+        days = [d for d in days if is_session("XETR", date.fromisoformat(d))]   # whatever it lists for 24 and 31 December
         wanted += [(day, before, product, levels) for before, day in zip(days, days[1:]) if day not in seen]
     for day, before, product, levels in sorted(wanted, key=lambda x: x[0], reverse=True):
         need = [d for d in (day, before) if d not in levels]
@@ -299,7 +320,7 @@ def path(moves, calendar="XETR"):
     """Running total of the daily changes since the last missing session. Only differences of it are ever used."""
     days, total, out = sorted(moves), 0.0, {}
     for before, day in zip([None, *days], days):
-        if before and lag(calendar, date.fromisoformat(before), date.fromisoformat(day)) > 1:
+        if before and sessions_between(calendar, date.fromisoformat(before), date.fromisoformat(day)) > 1:
             out = {}
         total += moves[day]
         out[day] = total

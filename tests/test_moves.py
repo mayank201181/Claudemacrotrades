@@ -61,10 +61,11 @@ def test_missing_sessions_are_not_a_one_day_move():
     assert moves.measure(two)[5] is None and moves.measure(two, loose=True)[5] is not None
 
 
-def test_lunar_new_year_2027_is_not_a_gap():
+def test_holidays_the_settlement_tables_miss_are_not_gaps():
     count = lambda calendar: moves.sessions_between(calendar, date(2027, 2, 1), date(2027, 2, 10))  # noqa: E731
     assert [count(x) for x in ("", "CNY", "TWD", "CNY+INR")] == [7, 3, 0, 3]
     assert moves.sessions_between("CNY", date(2026, 12, 18), date(2026, 12, 22)) == 2
+    assert moves.sessions_between("KRW", date(2026, 7, 16), date(2026, 7, 20)) == 1      # Constitution Day
 
 
 def test_no_sigma_when_the_market_does_not_move():
@@ -324,6 +325,15 @@ def test_eurex_asks_only_for_days_it_has_not_seen(monkeypatch):
             return got
         kept = feeds.refresh(dict(front={}, moves={}), failing, pause=0)
         assert list(kept["moves"]["FBTP"].get("a", {})) == days and len(asked) == calls
+
+
+def test_christmas_eve_is_no_eurex_session_even_if_listed(monkeypatch):
+    monkeypatch.setattr(feeds, "EUREX", {"FBTP": (1, 8.75)})
+    for days in (("22", "23", "24", "28"), ("22", "23", "24"), ("22", "23", "28")):
+        read, _ = eurex({f"2026-12-{d}": dict(a=400 + int(d)) for d in days}, dict(a=1))
+        moved = feeds.refresh(dict(front={}, moves={}), read, pause=0)["moves"]["FBTP"]["a"]
+        assert moved == {"2026-12-23": 1} | ({"2026-12-28": 5} if "28" in days else {})
+        assert len(feeds.path(moved)) == len(moved)
 
 
 def test_a_missing_settlement_ends_the_futures_history_there():
