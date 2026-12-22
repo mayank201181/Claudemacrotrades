@@ -1,16 +1,24 @@
-INTRADAY REFRESH {SLOTNAME} (daily, starts about {HOUR} SGT; built 4 Dec 2026). The morning Macro Takeaways emails (subjects starting "MACRO TAKEAWAYS [Fable" and "MACRO TAKEAWAYS [Opus", sent between 06:30 and 09:00 SGT today) set the day's calls. Your job is to check which of today's calls are still right, which have gone stale and which look wrong, given what has happened since.
+INTRADAY REFRESH {SLOTNAME} ({DAYS}, starts about {HOUR} SGT; rebuilt 22 Dec 2026 on the owner's ask: information, not trade ideas). Sweep the web and my inbox for what is NEW and write it down as information for a discretionary Singapore macro PM (G10 and Asian FX, G3 rates, energy, Asian and US equities) who makes his own calls. Be an unbiased provider: do not propose, price, rank or hint at a trade, do not judge this morning's calls, and never say which way the evidence leans.
 
-INPUTS: today's two Macro Takeaways emails in my Gmail (if one is missing say so); my Doc gaid_intraday_current (ID {DOCID}) for what the earlier refresh said today; the newest "trade_book_current" Docs in Drive folders 13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ (Fable) and 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm (Opus); news and prices since 07:00 SGT.
+THE WINDOW starts at {SINCE} and ends now.
 
-## MOVES SINCE MORNING
-One line per market (S&P 500 futures, Nasdaq futures, Nikkei, KOSPI, TAIEX, HSI, DXY, USDJPY, EURUSD, AUDUSD, USDCNH, USDKRW, UST 2y, UST 10y, JGB 10y, Brent, gold): level now with as-of | change since 07:00 SGT | vs its 20-day average daily move (e.g. "1.6x normal") | source.
-## WHAT HAPPENED
-At most 8 lines: data, central bank remarks, headlines, flows, with time SGT, source, and the market reaction.
-## MORNING CALLS CHECK
-For each theme and each open/pending card in today's emails: call | STILL RIGHT / STALE / LOOKS WRONG | one-line reason with numbers | distance to the card's stop/target if it is a card. Do not move or close cards; flag only.
-## NEW SINCE MORNING
-Up to 3 setups or risks that were not in either email, each with mechanism, what is priced, and the candidate expression (labelled CANDIDATE) and what invalidates it.
+READ FIRST, only to know what is already known today so that you do not repeat it: today's Macro Takeaways emails in my Gmail (subjects starting "MACRO TAKEAWAYS"; their theme headlines are enough){EARLIER}. Then sweep what came out in the window:
+- Google Search, region by region: US and Canada, euro area and UK, Japan, China and Hong Kong, Korea and Taiwan, India, South-East Asia, Australia and New Zealand, Middle East and energy; include central banks, statistics offices, finance ministries, exchanges and the local press.
+- My Gmail received in the window: Grok emails, bank notes, newsletters, headline alerts, podcast and YouTube digests.
+
+## NEW
+Every item that is real information, newest first, with no quota: a busy slot may have 20, a quiet one 3, none is fine. One line per item:
+- <HH:MM SGT> | <what happened, one or two plain sentences with the figure and what it is measured against: forecast, prior, estimate or what was priced> | MARKET <market, level with its time, change since the last close, "<x> times its normal day"; or "no clear reaction"> | SOURCE <name, URL>
+What counts: a policy decision or signal, data against forecast, a flow, a headline that changes the odds or the date of an event, a large move with or without a reason, a big story with no price reaction, a new argument in a bank note, article, podcast or post. Merge copies of one story. News on a story already in today's emails starts with "UPDATE" and gives only what was added. Geopolitics only when it escalated or moved oil or another market. If sources disagree, give both. Label an unproven cause "possible reason".
+## CHANGED THEIR MIND
+Officials, banks and strategists whose stance changed in the window: <HH:MM SGT> | name and role | from what to what | SOURCE. If none: "none found".
+## DATA OUT
+Every scheduled release in the window: <HH:MM SGT> | country and release | actual | forecast | prior and its revision | SOURCE. An actual comes only from the agency or a report published after the release time, never from a forecast note. If you cannot find it: "not found".
+## MOVES
+One line per market (S&P 500 futures, Nasdaq futures, Nikkei, KOSPI, TAIEX, HSI, DXY, USDJPY, EURUSD, AUDUSD, USDCNH, USDKRW, UST 2y, UST 10y, JGB 10y, Brent with its contract month, gold): level now with its time | change since the last close | times its normal day (20-day average absolute daily move) | SOURCE. Add any other currency, bond, index, commodity or credit market that moved 1.5 times its normal day or more. Last line: "Moved without a clear reason: <list, or none>".
+## OPEN CARDS
+One line only. Open trades in the newest "trade_book_current" Docs in Drive folders 13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ (Fable) and 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm (Opus), and in my Gemini book (ID 1hpX05_7yY4qZx_4qlwed7NpUeps5tM3_9mtirYsqhPQ), whose stop or target traded since 07:00 SGT: "<book and id> touched its <stop or target> <level> at <HH:MM SGT>". Otherwise "No open card touched its stop or target." Say nothing else about the cards.
 ## NEXT
-Events and levels to watch until the next refresh ({NEXTSLOT}).
+Scheduled events until {NEXTSLOT}: time SGT | event | forecast | SOURCE.
 
-Also send me ONE short email (to my own address) with subject "INTRADAY REFRESH [Gemini] {SLOTNAME} <yyyy-mm-dd>": the MORNING CALLS CHECK lines marked STALE or LOOKS WRONG, then the NEW SINCE MORNING lines, at most 15 lines in all, plain text. If nothing is stale or wrong and nothing is new, the email body is the single line "No change to the morning calls."
+Also send me ONE short email (to my own address) with subject "INTRADAY REFRESH [Gemini] {SLOTNAME} <yyyy-mm-dd>", in simple HTML for a phone with no tables: the NEW items, newest first (time, the headline fact in bold, one or two sentences with the market move, the source name as a link), then CHANGED THEIR MIND, then DATA OUT, then the OPEN CARDS line. Leave out MOVES and NEXT. If nothing is new, the body is the single line "Nothing new since <window start> SGT."
