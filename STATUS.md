@@ -2933,10 +2933,16 @@ a compliance view). Details in `docs/history.md`.
     run among about 20 sub-agents (feed readers, then section writers, then the 60 seconds, fixes and checks); Opus worked alone,
     sampled inputs with head and cut, and filled its context halfway through the writing. The Opus spec's section 0.8 is now a
     required WORK PLAN with those phases, a depth check against a Fable edition dated before today (shape only, never its
-    facts, views or cards) and no 4-6 cap on themes. Live spec on Drive `1vQURr8Er2llSg-Xcu9bcsEd8-ujqcLQe`; to undo, upload
+    facts, views or cards) and no 4-6 cap on themes. Spec with it on Drive `1vQURr8Er2llSg-Xcu9bcsEd8-ujqcLQe`; to undo, upload
     `1Z6upJ1Ymmh4XMCBhky1il0t0Xy_yJwo7` again as the newest `opus_mt_spec_v1`. A Fable spec edit copied over must keep this 0.8.
     Rerun the same day (10:41 SGT): gate PASS, 52,800 words, 8 themes, about 80 minutes, $105 at list prices (Fable 37,100, 7,
     59 minutes, $126); Trades sub-tabs filled. CHECK 23 Dec: first normal 07:03 run on the plan, sent before 09:00 SGT.
+    FRESH START (22 Dec 12:05 SGT, owner's ask: judge the new Opus on its own trades and do not let the past hold it back):
+    spec paragraph 4.0, live on Drive `16JWnMloVfB7OcyXuBctpbgboV18teMlN`. Cards closed before 22 Dec stay in the record but never
+    lower a probability, skip an idea or add a caveat; cards opened from 22 Dec 2026 are counted on their own line, and
+    every Fable comparison uses the same dates. Entry gate and risk rules unchanged. To undo, upload `1vQURr8Er2llSg-Xcu9bcsEd8-ujqcLQe` again. A Fable
+    spec copy must keep 0.8 and 4.0. The book brake is the same rule in both books, each on its own record; whether Opus's
+    is measured from 22 Dec is on a card to the owner, unchanged until answered.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
