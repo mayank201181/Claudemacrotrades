@@ -4,7 +4,8 @@
 
 **C · Two wins in three mask a USD 27.93/bbl squeeze.** April lost 19.21 at exit and June made 19.06. Exclude June and the other two holdout trades averaged −7.17. None of the nine completed Brent signals had M1 below both its 50- and 200-session means on D−1. This one does.
 
-- **21 Dec 2026 New York close** on the NYMEX Brent Last Day proxy put February at 90.61, March at 88.59 and Feb–Mar at 2.02, just two cents through the hurdle. The run started on 18 Dec. Through that close, M1 rose 6.19% from 11 Dec and the quoted spread narrowed from 2.78 on 18 Nov to 2.22. The first qualifying day was 21 Dec. The active generic already showed March.
+- **21 Dec 2026 New York close** on the NYMEX Brent Last Day proxy put February at 90.61, March at 88.59 and Feb–Mar at 2.02, just two cents through the hurdle. The active generic already showed March. Shifting the pair to March–April gives 1.83 and misses the signal.
+- **[Why Monday](../code/i1/clock.csv).** The spread moved from 1.95 to 2.22 on 18 Dec. That first day failed the lagged rally test by 0.52. On 21 Dec the test used the 11–18 Dec M1 rally from 84.77 to 90.02 (+6.19%) and a quoted spread down from 2.78 on 18 Nov to 2.22 on 18 Dec. The 50- and 200-session M1 means on 18 Dec were 98.48 and 96.20.
 - **Execution** would mean selling March at the 22 Dec ICE settlement and covering at D+20, before its 29 Jan expiry. 88.59 is the prior close. Stand down without verified ICE prices, dates and a fill, or if the official record puts the spread at 2.00 or below or changes either prior test. A subsequent recross does not stop the trade.
 - **Positioning** adds squeeze risk. CFTC NYMEX Brent managed money was net +1,139 contracts, 14th percentile over three years, on 16 Dec (released 18 Dec, five days stale against the cutoff). Light outright longs leave room to chase a supply shock. This report covers all expiries and cannot establish ICE calendar positioning.
 

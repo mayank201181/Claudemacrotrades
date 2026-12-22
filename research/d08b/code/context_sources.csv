@@ -1,8 +1,10 @@
 file,url,fetched_utc,sha256
+VIX.json,https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=567993600&period2=1797897600&interval=1d,2026-12-22T02:29:42+00:00,72459432737c60f159c5a6979e310907107d482c49f207d07ad05695ca494baf
 ZQF27.CBT_1h.json,https://query1.finance.yahoo.com/v8/finance/chart/ZQF27.CBT?period1=1797552000&period2=1797890400&interval=1h,2026-12-22T02:06:37+00:00,6ba8f8850fd2ea4acbb02d3999c10226de6b4a117c9775f2506863948014217f
 ZQG27.CBT_1h.json,https://query1.finance.yahoo.com/v8/finance/chart/ZQG27.CBT?period1=1797552000&period2=1797890400&interval=1h,2026-12-22T02:06:37+00:00,353f7d6d924f6fdaaceec5f267c2d46b21e3e30753d7fd8e12f28b62fb4b9848
 financial_lf121626.htm,https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2026/futures/financial_lf121626.htm,2026-12-22T02:04:55+00:00,b25b23049a9edcd9856e202ecc2bdc3ce103f80aba8f8bf76818ddd9174e32a9
 global.json,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/76b10c264e2c05482f5c1dc6c9befeef7537f3b6/data.json,2026-12-22T02:04:55+00:00,d0769139a9724bc5d3f8bf20ef3195d9f4d2c79e501419acd23deb23998c821f
+iv_yahoo_VIX9D.json,https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX9D?period1=883612800&period2=1797897600&interval=1d,2026-12-22T02:29:42+00:00,0757c0f8a14cf3709ce35b29e48d982d85d93421f631bb07682c55e830c8589a
 live_forexfactory_21days.json,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/467fd17662287c016770f130c9bfde927bab3226/output/forexfactory_21days.json,2026-12-22T02:04:55+00:00,5a71a252e91c174d3de359cc8853ba3f6703723aa0bf681ab854719bd3af2b58
 live_myfxbook_21days.json,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/3ff1eae8f9e068e52aab09434498cfca2499c5df/output/myfxbook_21days.json,2026-12-22T02:04:55+00:00,8c6f37f3ca17d44e51e2a8a415be3273041fe5a8189258d3e8139c303938884e
 mm2023.zip,https://www.cftc.gov/files/dea/history/fut_disagg_txt_2023.zip,2026-12-22T02:01:56+00:00,9fe75dba0256819d476bb0d01f9e8e5ac6ec2c4390f609a7e3259e85796b79ce

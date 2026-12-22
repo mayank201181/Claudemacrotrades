@@ -63,6 +63,22 @@ def report(ledger, v, cuts, curve, fees, audit):
     assert today.signal == END and today.delivery == "2027-03" and today.run_day == 2
     assert today.trend == "below/below" and cuts.loc[(LABEL, today.trend), "n"] == 0
     assert today.expiry == pd.Timestamp("2027-01-29")
+    # Show why Friday began the run and Monday was its first qualifying date.
+    keys = ["front", "source", "CO1", "CO2", "CO3", "spread", "spread23"]
+    check = curve[keys].copy()
+    for j in range(3):
+        check[f"M{j+1}_delivery"] = (check.front+j).astype(str)
+    check = check.drop(columns="front")
+    check["prior_week_USD"] = curve.CO1.shift(1)-curve.CO1.shift(6)
+    check["prior_spread_change_USD"] = curve.spread.shift(1)-curve.spread.shift(22)
+    for n in [50, 200]:
+        check[f"M1_ma{n}"] = curve.CO1.rolling(n).mean()
+    check = check.iloc[[-24, -23, -8, -7, -3, -2, -1]].copy()
+    assert check.spread.iloc[-3] <= 2 < min(check.spread.iloc[-2:])
+    assert check.prior_week_USD.iloc[-2] <= 0 < check.prior_week_USD.iloc[-1]
+    assert check.prior_spread_change_USD.iloc[-1] < 0
+    assert np.isclose(check.spread23.iloc[-1], 1.83)
+    write_csv(check.rename_axis("date").reset_index(), "clock.csv")
     assert (start.CO1, prior.CO1, old.spread, prior.spread) == (84.77, 90.02, 2.78, 2.22)
     assert (old.name, prior.name, start.name) == tuple(pd.to_datetime(["2026-11-18", "2026-12-18", "2026-12-11"]))
     assert (o.n, w.n, v.loc[comparator, "n"]) == (9, 6, 16)
@@ -91,7 +107,8 @@ def report(ledger, v, cuts, curve, fees, audit):
 
 **C · Two wins in three mask a USD 27.93/bbl squeeze.** April lost 19.21 at exit and June made 19.06. Exclude June and the other two holdout trades averaged −7.17. None of the nine completed Brent signals had M1 below both its 50- and 200-session means on D−1. This one does.
 
-- **21 Dec 2026 New York close** on the NYMEX Brent Last Day proxy put February at {curve.CO1.iloc[-1]:.2f}, March at {curve.CO2.iloc[-1]:.2f} and Feb–Mar at {today.spread:.2f}, just two cents through the hurdle. The run started on 18 Dec. Through that close, M1 rose {today.week_pct:.2f}% from 11 Dec and the quoted spread narrowed from {old.spread:.2f} on 18 Nov to {prior.spread:.2f}. The first qualifying day was 21 Dec. The active generic already showed March.
+- **21 Dec 2026 New York close** on the NYMEX Brent Last Day proxy put February at {curve.CO1.iloc[-1]:.2f}, March at {curve.CO2.iloc[-1]:.2f} and Feb–Mar at {today.spread:.2f}, just two cents through the hurdle. The active generic already showed March. Shifting the pair to March–April gives {check.spread23.iloc[-1]:.2f} and misses the signal.
+- **[Why Monday](code/i1/clock.csv).** The spread moved from {check.spread.iloc[-3]:.2f} to {prior.spread:.2f} on 18 Dec. That first day failed the lagged rally test by {abs(check.prior_week_USD.iloc[-2]):.2f}. On 21 Dec the test used the 11–18 Dec M1 rally from {start.CO1:.2f} to {prior.CO1:.2f} (+{today.week_pct:.2f}%) and a quoted spread down from {old.spread:.2f} on 18 Nov to {prior.spread:.2f} on 18 Dec. The 50- and 200-session M1 means on 18 Dec were {check.M1_ma50.iloc[-2]:.2f} and {check.M1_ma200.iloc[-2]:.2f}.
 - **Execution** would mean selling March at the 22 Dec ICE settlement and covering at D+20, before its 29 Jan expiry. {curve.CO2.iloc[-1]:.2f} is the prior close. Stand down without verified ICE prices, dates and a fill, or if the official record puts the spread at 2.00 or below or changes either prior test. A subsequent recross does not stop the trade.
 - **Positioning** adds squeeze risk. CFTC NYMEX Brent managed money was net +{audit['net_contracts']:,} contracts, {audit['net_pctile']:.0f}th percentile over three years, on 16 Dec (released 18 Dec, five days stale against the cutoff). Light outright longs leave room to chase a supply shock. This report covers all expiries and cannot establish ICE calendar positioning.
 

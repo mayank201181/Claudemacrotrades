@@ -23,8 +23,8 @@ def add_paths(e, y):
         last = END if pd.isna(ev.end20) else ev.end20
         path = (ev.entry_bp - 100*y.loc[ev.entry:last]).round()
         if len(path):
-            e.loc[day, ['through', 'mark_n', 'last_bp', 'mae_bp', 'mfe_bp']] = [
-                str(last.date()), len(path), path.iloc[-1], -path.min(), path.max()]
+            e.loc[day, ['through', 'mark_n', 'last_yield_bp', 'last_pnl_bp', 'mae_bp', 'mfe_bp']] = [
+                str(last.date()), len(path), round(100*y.loc[last]), path.iloc[-1], -path.min(), path.max()]
 
 
 def describe(samples, variants):
@@ -139,7 +139,7 @@ def report(samples, variants, diagnostics, wider, matching, costs, net, rank):
     (HERE / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False) + '\n')
     section = f"""## 4. US 10y · the 5% recross falls inside an existing window
 
-**C · Pass on a fresh buy.** The [Treasury close](code/i4/sources.csv) rose from {latest.prior_bp/100:.2f}% on 18 Dec to {latest.signal_bp/100:.2f}% on 21 Dec. The prior close sat below its 50-mark mean ({latest.prior_ma50_bp/100:.4f}%) and above its 200 ({latest.prior_ma200_bp/100:.4f}%). On the continuous signal clock, the 1 Dec cross at {live.signal_bp/100:.2f}% blocks re-entry. Its 2 Dec entry proxy at {live.entry_bp/100:.2f}% was {fmt(live.last_bp)} bp at D+{live.mark_n:.0f}, down from {fmt(live.mfe_bp)} bp. D+20 projects to 30 Dec, subject to actual CMT prints. If the 1 Dec trade was skipped, the recross qualifies for 22 Dec at 15:30 NY (13:00 if an early close is announced). Missing execution legs cancel entry. The rule has no price stop.
+**C · Pass on a fresh buy.** The [Treasury close](code/i4/sources.csv) rose from {latest.prior_bp/100:.2f}% on 18 Dec to {latest.signal_bp/100:.2f}% on 21 Dec. The prior close sat below its 50-mark mean ({latest.prior_ma50_bp/100:.4f}%) and above its 200 ({latest.prior_ma200_bp/100:.4f}%). On the continuous signal clock, the 1 Dec cross at {live.signal_bp/100:.2f}% blocks re-entry. Its 2 Dec entry proxy at {live.entry_bp/100:.2f}% was {fmt(live.last_pnl_bp)} bp at D+{live.mark_n:.0f}, down from {fmt(live.mfe_bp)} bp. D+20 projects to 30 Dec, subject to actual CMT prints. If the 1 Dec trade was skipped, the recross qualifies for 22 Dec at 15:30 NY (13:00 if an early close is announced). Missing execution legs cancel entry. The rule has no price stop.
 
 - **Positioning.** Leveraged funds were net short {abs(net)/1e6:.3f}m 10y futures, at the {rank:.1f}th percentile over three years ([CFTC](code/positioning.csv), 16 Dec, released 18 Dec, positions stale by 5 days versus the close). A squeeze would hurt shorts, though cash-futures basis hedges can inflate that net. At 5% alone the median gain was {fmt(five.long20.median())} bp against up to {five.mae_bp.max():g} bp adverse on closes.
 - **What was known.** [Fed work](prior_research.csv) links the 2023 move through 5% to term premium and the reversal partly to changing rate expectations. Treasury auction cycles also move on-the-run premia. Neither establishes incremental value from the round number.
@@ -154,7 +154,7 @@ Both controls require an upward day, the same mixed trend, no round cross and pr
 
 ![Completed 10y signals and paths after the four 5% crossings](charts/i4.png)
 
-- **Selection.** At +20 the full mean beat {r.rank_pct:.1f}% of 1,000 disjoint date shuffles (p {r.p_shuffled:.3f}). The final three draw slots alone gave p {tail.p_shuffled:.3f} against the holdout. Repeating the best of {variants.p_selected.count()} full-period comparisons gave p {r.p_selected:.3f}. Shifting the wider [D08 search](code/i4/scan_menu.csv) together gave p {wider['p']:.3f} across {wider['unique']} distinct windows and groups.
+- **Selection.** At +20 the full mean beat {r.rank_pct:.1f}% of 1,000 disjoint date shuffles (p {r.p_shuffled:.3f}). The final three draw slots alone gave p {tail.p_shuffled:.3f} against the holdout. There was just one joint assignment matching those three dates. Repeating the best of {variants.p_selected.count()} full-period comparisons gave p {r.p_selected:.3f}. Shifting the wider [D08 search](code/i4/scan_menu.csv) together gave p {wider['p']:.3f} across {wider['unique']} distinct windows and groups.
 - **Matching.** Exact weekday, calendar month and trend controls exist separately for all nine, but the two October slots conflict. Across {matches.assignments:.0f} maximum assignments only {matches.max_matched:.0f}/9 can be matched without overlap. The average gap was {fmt(matches.gap_bp)} bp. Removing controls sharing any signal exposure leaves {purge.max_matched:.0f}/9 and {fmt(purge.gap_bp)} bp. No full-support pass.
 - **Concentration.** Drop the best event and +20 averages {fmt(d.loc['10y round', 'drop best', 20]['mean'])} bp. Exclude 4.50% and it falls to +7.0, close to the +5.8 all-days control. The 2000s supplied the entire fit and the 2020s the entire holdout. Prior-week up versus flat/down gave +18.5/+11.3 bp (n = 2, 7). Rising versus non-rising prior 50-mark mean gave +16.1/+1.5 bp (n = 7, 2). Earlier history had one win and two flats. The 5y transfer averaged −14.8 bp in fit and +29.3 in holdout.
 - **Execution.** Gross +20 break-even drag was {fmt(r.mean_bp)} bp per entry DV01, just {fmt(r.mean_bp-d.loc['10y round', 'all non-crossing rises', 20]['mean'])} bp incremental to other rises. [Treasury Fig. 4.7](https://home.treasury.gov/system/files/276/joint-staff-report-the-us-treasury-market-on-10-15-2014.pdf#page=72) suggests about 4.5/256 price points round trip, 8/256 stressed, or {recent.spread_bp.mean():.2f}/{recent.stress_spread_bp.mean():.2f} bp on model DV01. Indicative par accrual less effective fed funds averaged {recent.carry_bp.mean():+.2f} bp. Financing is unsecured here. Actual repo, roll effects, fees and fills remain unmeasured.
@@ -181,7 +181,7 @@ def run(cache, offline):
     ledger = pd.concat([a.assign(grid=name) for name, (a, _) in samples.items()])
     cols = ['grid', 'sample', 'strict_trade', 'blocked_by', 'level_bp', 'prior_bp', 'prior_ma50_bp',
             'prior_ma200_bp', 'week_bp', 'slope_bp', 'signal_bp', 'entry', 'entry_bp', 'end12',
-            'long12', 'end20', 'long20', 'through', 'mark_n', 'last_bp', 'mae_bp', 'mfe_bp']
+            'long12', 'end20', 'long20', 'through', 'mark_n', 'last_yield_bp', 'last_pnl_bp', 'mae_bp', 'mfe_bp']
     write(ledger[cols].rename_axis('signal').reset_index(), 'events')
     variants, support = tests(samples)
     e, b = samples['10y round']

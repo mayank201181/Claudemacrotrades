@@ -47,9 +47,10 @@ def materialize(folder):
     folder.mkdir(parents=True, exist_ok=True)
     filenames = {prefix + str(y) + ".zip" for prefix in ("mm", "tff") for y in range(2023, 2027)}
     filenames.update(["financial_lf121626.htm", "ZQF27.CBT_1h.json", "ZQG27.CBT_1h.json",
+                      "VIX.json", "iv_yahoo_VIX9D.json",
                       "te_until.json", "live_forexfactory_21days.json", "live_myfxbook_21days.json",
                       "global.json"])
-    sources = [row for row in scan("market_sources") + scan("t01_sources") if row["file"] in filenames]
+    sources = [row for row in scan("market_sources") + scan("t01_sources") + scan("t14_sources") if row["file"] in filenames]
     assert sorted(r["file"] for r in sources) == sorted(filenames)
     out = []
     for row in sorted(sources, key=lambda r: r["file"]):
@@ -159,9 +160,21 @@ def pricing(folder):
     event, = [e for e in tv["events"] if e["id"] == "1001653914807"]
     assert dt.datetime.fromisoformat(event["date"]) == due and event["actual"] is None
     assert float(item["Consensus"].rstrip("%")) == event["forecast"]
+    es, = [a for a in scan("t14_targets") if a["sample"] == "ES · holiday"]
+    assert es["pre"] == "2026-12-21"
+    spotvol = {}
+    for name, field in [("VIX", "iv_now"), ("VIX9D", "short_now")]:
+        panel, = read("VIX.json" if name == "VIX" else "iv_yahoo_VIX9D.json")["chart"]["result"]
+        assert panel["meta"]["symbol"] == "^"+name
+        q, = panel["indicators"]["quote"]
+        value, = [x for t, x in zip(panel["timestamp"], q["close"], strict=True)
+                  if dt.datetime.fromtimestamp(t, tz=dt.timezone.utc).date().isoformat() == es["pre"]]
+        spotvol[name] = round(value, 2)
+        assert spotvol[name] == float(es[field])
     return [dict(joint_bar_end_utc=instant.isoformat(), ZQF27=jan, ZQG27=feb, meeting=live["meeting"],
                  last_hour_check_utc=close.isoformat(), final_hour_vol_jan=volumes[0], final_hour_vol_feb=volumes[1],
-                 jan_step_bp=round(step, 6), core_pce_due_utc=due.isoformat(), core_pce_mom_consensus=item["Consensus"])]
+                 jan_step_bp=round(step, 6), core_pce_due_utc=due.isoformat(), core_pce_mom_consensus=item["Consensus"],
+                 vol_date=es["pre"], **spotvol)]
 
 
 if __name__ == "__main__":

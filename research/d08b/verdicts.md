@@ -7,7 +7,7 @@
 | [5. Bund vs swap](code/t09_evidence.md) | **B** | 2/2 · mean +7.05 bp gross proxy | 99.7% · selection p 0.044 | Yes · q 0.061 | 28 Dec conditional · +11.99 bp · no borrow quote | Pass. The 2025 same-bond move of 0.715 bp barely covers swap costs. |
 | [6. ES wings](code/t14_measurement.md) | **C** | 149.9 bp required · 2/3 at cap | 32.1% · selection p 0.985 | No · q 1.000 | H27 7,414.75 · high RV implied for 23 Dec | Pass. Both upside and downside jumps exhausted the wing. |
 
-**22 December 2026 · Singapore. Stand aside on all six.** EM re-ranking and Bund cheapening are the two B grades on gross prices. Today’s EM weights lost money on the recent median. Last year’s fixed Bund moved less than estimated round-trip costs. None of the six has complete execution evidence.
+**22 December 2026 · Singapore. Stand aside on all six.** EM re-ranking and Bund cheapening are the two B grades on gross prices. The recent median turns negative at today’s EM weights. Last year’s original Bund moved less than estimated round-trip costs. None of the six has complete execution evidence.
 
 **The scan saw the latest 30%.** This is not a clean holdout. At 10% Benjamini–Hochberg, 2 of six full-period comparisons and 13 of 168 tests overall survive. **None of the six primary holdouts survives on its own.** [Full sample vs holdout](code/comparison.md) · [Recomputed statistics](code/scorecard.csv)
 
@@ -19,7 +19,8 @@
 
 **C · Two wins in three mask a USD 27.93/bbl squeeze.** April lost 19.21 at exit and June made 19.06. Exclude June and the other two holdout trades averaged −7.17. None of the nine completed Brent signals had M1 below both its 50- and 200-session means on D−1. This one does.
 
-- **21 Dec 2026 New York close** on the NYMEX Brent Last Day proxy put February at 90.61, March at 88.59 and Feb–Mar at 2.02, just two cents through the hurdle. The run started on 18 Dec. Through that close, M1 rose 6.19% from 11 Dec and the quoted spread narrowed from 2.78 on 18 Nov to 2.22. The first qualifying day was 21 Dec. The active generic already showed March.
+- **21 Dec 2026 New York close** on the NYMEX Brent Last Day proxy put February at 90.61, March at 88.59 and Feb–Mar at 2.02, just two cents through the hurdle. The active generic already showed March. Shifting the pair to March–April gives 1.83 and misses the signal.
+- **[Why Monday](code/i1/clock.csv).** The spread moved from 1.95 to 2.22 on 18 Dec. That first day failed the lagged rally test by 0.52. On 21 Dec the test used the 11–18 Dec M1 rally from 84.77 to 90.02 (+6.19%) and a quoted spread down from 2.78 on 18 Nov to 2.22 on 18 Dec. The 50- and 200-session M1 means on 18 Dec were 98.48 and 96.20.
 - **Execution** would mean selling March at the 22 Dec ICE settlement and covering at D+20, before its 29 Jan expiry. 88.59 is the prior close. Stand down without verified ICE prices, dates and a fill, or if the official record puts the spread at 2.00 or below or changes either prior test. A subsequent recross does not stop the trade.
 - **Positioning** adds squeeze risk. CFTC NYMEX Brent managed money was net +1,139 contracts, 14th percentile over three years, on 16 Dec (released 18 Dec, five days stale against the cutoff). Light outright longs leave room to chase a supply shock. This report covers all expiries and cannot establish ICE calendar positioning.
 
@@ -175,7 +176,7 @@ Both controls require an upward day, the same mixed trend, no round cross and pr
 
 ![Completed 10y signals and paths after the four 5% crossings](charts/i4.png)
 
-- **Selection.** At +20 the full mean beat 87.2% of 1,000 disjoint date shuffles (p 0.129). The final three draw slots alone gave p 0.062 against the holdout. Repeating the best of 16 full-period comparisons gave p 0.756. Shifting the wider [D08 search](code/i4/scan_menu.csv) together gave p 0.962 across 286 distinct windows and groups.
+- **Selection.** At +20 the full mean beat 87.2% of 1,000 disjoint date shuffles (p 0.129). The final three draw slots alone gave p 0.062 against the holdout. There was just one joint assignment matching those three dates. Repeating the best of 16 full-period comparisons gave p 0.756. Shifting the wider [D08 search](code/i4/scan_menu.csv) together gave p 0.962 across 286 distinct windows and groups.
 - **Matching.** Exact weekday, calendar month and trend controls exist separately for all nine, but the two October slots conflict. Across 216 maximum assignments only 8/9 can be matched without overlap. The average gap was +9.5 bp. Removing controls sharing any signal exposure leaves 5/9 and +4.3 bp. No full-support pass.
 - **Concentration.** Drop the best event and +20 averages +9.8 bp. Exclude 4.50% and it falls to +7.0, close to the +5.8 all-days control. The 2000s supplied the entire fit and the 2020s the entire holdout. Prior-week up versus flat/down gave +18.5/+11.3 bp (n = 2, 7). Rising versus non-rising prior 50-mark mean gave +16.1/+1.5 bp (n = 7, 2). Earlier history had one win and two flats. The 5y transfer averaged −14.8 bp in fit and +29.3 in holdout.
 - **Execution.** Gross +20 break-even drag was +12.9 bp per entry DV01, just +7.1 bp incremental to other rises. [Treasury Fig. 4.7](https://home.treasury.gov/system/files/276/joint-staff-report-the-us-treasury-market-on-10-15-2014.pdf#page=72) suggests about 4.5/256 price points round trip, 8/256 stressed, or 0.22/0.39 bp on model DV01. Indicative par accrual less effective fed funds averaged +0.90 bp. Financing is unsecured here. Actual repo, roll effects, fees and fills remain unmeasured.

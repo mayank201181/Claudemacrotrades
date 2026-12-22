@@ -147,11 +147,23 @@ def comparison(tested, one, summary, check):
                         pretty(tail, "p_shuffled"), pretty(tail, "q_bh"),
                         f"{sum(r['survive_10pct']=='yes' for r in group)}/{len(group)}",
                         summary[i]['grade']])
+    # Sensitivity to the Monte Carlo grid only. No extra draw, signal or hypothesis.
+    at = tested.index(one[5])
+    probabilities = [float(r["p_shuffled"]) for r in tested]
+    hits = round(1001*probabilities[at])-1
+    for extra in range(1, 1001-hits):
+        probabilities[at] = (hits+extra+1)/1001
+        alt_q = adjust(probabilities)[at]
+        if alt_q > .10:
+            break
+    counts = {i: sum(r["survive_10pct"] == "yes" for r in tested if r["item"] == i) for i in one}
+    assert list(counts.values()) == [0, 8, 0, 0, 4, 1] and (hits, extra) == (3, 4)
+    assert all(by_name[i, TAIL[i]]["survive_10pct"] == "no" for i in one)
     columns = ["Price test", "n", "Shuffle p", "Match p", "Selection p", "BH q", "Tail n",
                "Tail p", "Tail BH q", "All passes / tests", "Grade"]
     text = f"""# What survives a change of sample
 
-**No primary holdout clears pooled BH.** Two full-period results survive. Removing BRL from the EM universe or keeping December’s weights fixed reverses the recent median. In the Bund test, keeping the original 2025 issue cuts that year’s move to 0.715 bp before costs. The first table in [verdicts](../verdicts.md) reports BH on the full-period comparison, alongside the holdout performance.
+**No primary holdout clears pooled BH.** Two full-period results survive. Removing BRL from the EM universe or keeping the 21 December 2026 weights fixed reverses the recent median. In the Bund test, keeping the original 2025 issue cuts that year’s move to 0.715 bp before costs. The first table in [verdicts](../verdicts.md) reports BH on the full-period comparison, alongside the holdout performance.
 
 {table(columns, records)}
 
@@ -164,6 +176,7 @@ def comparison(tested, one, summary, check):
 - **Direction.** The [event reconstruction](scorecard.csv) shows the most recent 30% by count, rounded up. For items 1–5 require both positive mean and positive median. Item 6 measures the credit needed to cover the realised payoff. Inside a wing is not an option profit.
 - **Nulls.** Each full-period one-sided p compares the mean with 1,000 shuffled calendars. Match p conditions on month, weekday and pre-event trend. Selection p takes the largest standardised result in each shuffled draw. Both the matched and selection tests must pass at 10%, subject to support. The individual [methods](README.md) specify how scarce matches, ties and joint dates are handled.
 - **Multiplicity.** Apply the 10% Benjamini–Hochberg step-up once to the {len(tested)} testable one-sided shuffle probabilities, including the separate holdout rows. Matching and selection are checks on the same hypotheses. Every measurable comparison has its own [row](tests.csv). The 13 passes comprise eight EM specifications, four Bund specifications and the low-RV ES comparator. They share data and cannot be counted as independent replications.
+- **Monte Carlo precision.** Only {hits} of 1,000 Bund shuffles equalled or exceeded the observed mean. If {extra} more had done so, holding every other row fixed, the Bund q would rise from {float(one[5]['q_bh']):.3f} to {alt_q:.3f}. This illustrates the resolution of the mandated draw count. The published result uses the original seed and draws.
 - **Grading.** EM clears the nominal full-period p thresholds and the direction test, but concentration, overlapping control dates and missing forward prices preclude A. Bund clears direction and pooled BH only. Brent and US 10y clear direction alone. USDJPY fails direction on the mean, selection and BH. ES is capped at C with no executable credit. [Frozen protocol](design.md)
 - **Limits.** D08 used the entire sample to choose these rules. The within-item replay cannot undo selection across 18 topics. Tail p compares the same rule and exit on the selected recent subset, using each item's stated control population. The supplementary Treasury check was added after the first report. A nominal p of 0.001 means zero exceedances in 1,000 draws after rounding with the plus-one correction. It cannot establish a zero chance of a false positive.
 """
@@ -196,7 +209,7 @@ def build(items, check=False):
         comparison(tested, one, summary, check)
         verdict.append("**22 December 2026 · Singapore. Stand aside on all six.** "
                        "EM re-ranking and Bund cheapening are the two B grades on gross prices. "
-                       "Today’s EM weights lost money on the recent median. Last year’s fixed Bund moved less "
+                       "The recent median turns negative at today’s EM weights. Last year’s original Bund moved less "
                        "than estimated round-trip costs. None of the six has complete execution evidence.")
         verdict.append(f"**The scan saw the latest 30%.** This is not a clean holdout. "
                        f"At 10% Benjamini–Hochberg, {primary_passes} of six full-period comparisons and "
