@@ -2945,6 +2945,12 @@ a compliance view). Details in `docs/history.md`.
     owner's card yes (22 Dec 12:13 SGT) R108 (opus scope, in force, `supabase/rules/R108_opus_brake_from_22dec.sql`) counts
     Opus's only on cards opened from 22 Dec, same thresholds. Undo: "revert R108". The newest `opus_mt_spec_v1` on Drive
     carries it.
+    ATTACHMENT LIKE THE EMAIL (22 Dec 12:36 SGT, owner's ask, both books): R109 (`supabase/rules/R109_attachment_like_email.sql`).
+    `completeness_check.py --match-body`, which both runs already execute last, now also rewrites the attached full file: the
+    email's sections first, then THE FULL EDITION with section links and every section whole. Tried on both 22 Dec editions: gate
+    PASS, no word lost, `parseDigest` output unchanged (60 seconds, themes, trade block, tested lines, odds), so no ingest
+    change. An unexpected file shape leaves the attachment as it was and never holds up an edition. Undo: "revert R109".
+    CHECK 23 Dec: both attachments, both dashboard rows.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
