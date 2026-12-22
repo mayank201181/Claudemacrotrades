@@ -54,8 +54,11 @@ def test_percent_yields_are_reported_in_basis_points():
 def test_missing_sessions_are_not_a_one_day_move():
     s = series(zigzag(100, 1.0))
     cut = core.Series(s.meta, np.delete(s.d, -2), np.delete(s.c, -2))
-    assert moves.measure(cut)[1] is None
-    assert moves.measure(cut, loose=True)[1] is not None
+    for loose in (False, True):  # a swap that did not print yesterday has no one-day move either
+        got = moves.measure(cut, loose=loose)
+        assert got[1] is None and got[2] is None and got[5] is not None
+    two = core.Series(s.meta, np.delete(s.d, [-2, -4]), np.delete(s.c, [-2, -4]))
+    assert moves.measure(two)[5] is None and moves.measure(two, loose=True)[5] is not None
 
 
 def test_no_sigma_when_the_market_does_not_move():

@@ -148,9 +148,9 @@ def measure(series: core.Series, calendar="", loose=False):
         if i < 0:
             out[h] = None
             continue
-        # Swap prints skip a quiet day: allow one missing session there. One more on the long windows everywhere,
-        # for closures no holiday table knew about.
-        spare = int(loose) + int(h >= 5)
+        # One and two sessions are exact. The long windows allow one missing close, for closures no holiday table
+        # knew about, and swaps one more, because they print only when they trade.
+        spare = 1 + int(loose) if h >= 5 else 0
         if sessions_between(calendar, series.d[i].astype(object), end) > h + spare:
             out[h] = None
             continue

@@ -110,6 +110,7 @@
       if (small) name.append(node('small', 'muted', small));
       if (r.last < d.asof) name.append(node('small', 'warn', `${day(r.last)} close` +
         (r.behind ? `, stale by ${r.behind} session${r.behind === 1 ? '' : 's'}` : ' (market closed since)')));
+      if (r.last > d.asof) name.append(node('small', 'muted', `${day(r.last)} close`)); // an Asian close, on a daytime rebuild
       if (r.note) name.append(node('small', 'warn', r.note));
       tr.append(name);
       HORIZONS.forEach((n, i) => {
@@ -144,7 +145,9 @@
         '20 days) before the move began, times 1.25 to turn an average move into a standard deviation.'),
       node('p', '', 'Yields, swaps, curves and spreads are in basis points: up means a higher yield or a wider spread. Volatility ' +
         'indices are in points. FX is the 17:00 New York close. Each commodity stays on one futures contract throughout. Bond ' +
-        'and equity funds are adjusted for dividends. A dash means a session is missing or there is too little history.'));
+        'and equity funds are adjusted for dividends. A dash means a session is missing or there is too little ' +
+        'history. The 1 and 2 day columns allow no gap. The longer ones allow one missing close, and swaps two, because they ' +
+        'print only when they trade.'));
     const list = (title, items) => {
       if (items?.length) notes.append(node('p', '', title + ' ' + items.map(x => typeof x === 'string' ? x :
         `${x.name} (${day(x.last)})`).join(', ') + '.'));
