@@ -30,7 +30,8 @@ const COV = [{ s: 'Podcasts', given: 1200, full: 1100, skim: 100, finds: 40, ite
 const LEFT = [{ t: 'A small <i>thing</i>', who: 'Wire', why: 'Known since Friday', topic: 'Japan', u: 'https://l.test/1' }, { t: 'Another', who: 'Blog', why: 'No source', topic: 'Japan', u: 'javascript:alert(1)' }, { t: 'Third', who: 'X', why: 'Echo' }];
 const CMP = { d: DAY.d, model: 'compare', title: 'What each version had', basis: 'Made-up list.',
   versions: [{ id: 'fo', name: 'Fable old', note: 'as emailed' }, { id: 'fn', name: 'Fable new', page: 'fable' }, { id: 'oo', name: 'Opus old' }, { id: 'on', name: 'Opus new', page: 'opus' }],
-  groups: [{ h: 'Missing somewhere', rows: [{ s: 'Story <b>one</b>', big: true, have: { fo: '', fn: '3', oo: 'theme 2', on: 'later' }, note: 'A note' }, { s: 'Story two', have: { fo: '1', oo: '1', on: '2' } }] },
+  tables: [{ h: 'Sources linked', note: 'Made-up <i>counts</i>.', head: ['Source', 'Fable old', 'Fable new'], rows: [['Videos <b>x</b>', 7, 70], ['Papers', 0, 1]] }],
+  groups: [{ h: 'Missing somewhere', rows: [{ s: 'Story <b>one</b>', big: true, have: { fo: '', fn: '3', oo: 'theme 2', on: 'later' }, note: 'A note' }, { s: 'Story two', have: { fo: '1', fn: 'left out', oo: '1', on: '2' } }] },
     { h: 'In all four', rows: [{ s: 'Story three', big: true, have: { fo: '2', fn: '1', oo: '4', on: '1' } }] }] };
 async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 5)); } throw new Error('timed out: ' + label); }
 function load(url, storage = {}, days = [DAY]) {
@@ -131,10 +132,14 @@ function load(url, storage = {}, days = [DAY]) {
   // A story that was not out yet when a version was made is not counted against it.
   assert.deepEqual([...mb().querySelectorAll('.tt-sum tbody tr')].map((r) => [...r.querySelectorAll('.num')].map((x) => x.textContent)), [['2 of 3', '1 of 2'], ['2 of 3', '2 of 2'], ['3 of 3', '2 of 2'], ['2 of 2', '1 of 1']]);
   assert.deepEqual([...mb().querySelector('.tt-cmp tbody tr').querySelectorAll('.tt-had')].map((x) => x.textContent), ['missed', '3', 'theme 2', 'later']);
+  // Read but left out is shown as such and does not count as a story the version had.
+  assert.deepEqual([...mb().querySelectorAll('.tt-cmp tbody tr')[1].querySelectorAll('.tt-had')].map((x) => x.textContent), ['1', 'left out', '1', '2']);
   assert.ok(mb().textContent.includes('Story <b>one</b>') && !mb().querySelector('.tt-cmp b b'));
+  assert.deepEqual([...mb().querySelectorAll('.tt-group')].find((x) => /^Sources linked/.test(x.textContent)).querySelectorAll('tbody tr').length, 2);
+  assert.ok(mb().textContent.includes('Made-up <i>counts</i>.') && mb().textContent.includes('Videos <b>x</b>'));
   mb().querySelector('#ttOnly').click();
   await until(() => /Show every story/.test(mb().textContent), 'only missed');
-  assert.deepEqual([...mb().querySelectorAll('.tt-group h3')].map((x) => x.textContent), ['Missing somewhere 2']);
+  assert.deepEqual([...mb().querySelectorAll('.tt-group h3')].map((x) => x.textContent), ['Sources linked', 'Missing somewhere 2']);
   mb().querySelector('#ttOnly').click();
   await until(() => /In all four/.test(mb().textContent), 'every story again');
   // A place in a new-format page opens that item there.
