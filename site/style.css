@@ -1085,3 +1085,19 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .thmenu .thrange label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
 .colfilters { margin: 6px 0; color: var(--muted); }
 .colfilters .linkish { border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; padding: 0 4px; }
+/* Comparison view on Themes (compare.js) */
+.cmp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; align-items: start; }
+.cmp-h { font-size: 16px; margin: 0 0 10px; }
+.cmp-col h3.sec { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin: 14px 0 6px; }
+.cmp-list { list-style: none; margin: 0; padding: 0; }
+.cmp-item { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.cmp-item:first-child { border-top: 0; }
+.cmp-so { border-left: 2px solid var(--accent); padding-left: 8px; margin: 3px 0; }
+.cmp-read { margin: 0 0 8px; }
+.pill.cmp-high { color: var(--warn); border-color: var(--warn); } .pill.cmp-low { color: var(--muted); }
+.cmp-tally th[colspan] { text-align: center; } .cmp-tally tr.cmp-on td { background: var(--accent-soft); } .cmp-tally tr.cmp-sum td { font-weight: 600; }
+.cmp-tally th:nth-child(n+2):nth-child(-n+9) { text-align: right; }
+table.cmp-tally thead tr:first-child th { text-align: center; }
+.cmp-diff { padding: 8px 0; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .cmp-cols { grid-template-columns: minmax(0, 1fr); } .cmp-tally :is(td, th, td.num) { padding: 6px 4px !important; font-size: 11.5px !important; } }
+.cmp-tally { margin: 0; } .cmp-cols + .card, .tablewrap:has(.cmp-tally) { margin-top: 12px; }

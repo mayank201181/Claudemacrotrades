@@ -407,6 +407,10 @@
     if (state.model === 'intraday' && (state.tab !== 'themes' || (SHARE && !ALL))) state.model = 'fable';
     const ib = document.querySelector('#modelSeg button[data-model="intraday"]');
     if (ib) ib.hidden = (!!SHARE && !ALL) || state.tab !== 'themes';
+    // Fable against Opus, day by day (22 Dec 2026): Themes only, owner sign-in only, never on a share link.
+    if (state.model === 'compare' && (state.tab !== 'themes' || SHARE)) state.model = 'fable';
+    const cb = document.querySelector('#modelSeg button[data-model="compare"]');
+    if (cb) cb.hidden = !!SHARE || state.tab !== 'themes';
     // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
     const grp = groupOf(state.tab);
     for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp; }
@@ -908,7 +912,8 @@
   }
 
   // ---------- themes ----------
-  const datesFor = (m) => (state.index?.digests || []).filter((x) => x?.model === m && markDay(x.d) && x.d <= sgtToday()).map((x) => x.d);
+  let compareShown = '', compareDays = []; // the Comparison button's rows, newest first (compare.js)
+  const datesFor = (m) => m === 'compare' ? compareDays.map((x) => x.d) : (state.index?.digests || []).filter((x) => x?.model === m && markDay(x.d) && x.d <= sgtToday()).map((x) => x.d);
   $('#dateSel').onchange = (e) => { state.date = e.target.value; renderThemes(); };
   $('#prevDay').onclick = () => step(1);
   $('#nextDay').onclick = () => step(-1);
@@ -929,6 +934,7 @@
     const active = () => my === seq && state.tab === 'themes' && !feedTab();
     const status = (g, title) => delivery('digest', state.index?.digests, g || title ? state.date : null, g ? [g] : [], active, title);
     $('#digestMeta').textContent = '';
+    if (state.model === 'compare') return renderCompare(active);
     const ds = datesFor(state.model);
     if (!ds.length) { status(); $('#themesBody').innerHTML = '<div class="card empty">No digests ingested for this model yet.</div>'; $('#dateSel').innerHTML = ''; return; }
     if (!state.date || !ds.includes(state.date)) state.date = ds[0];
@@ -985,6 +991,30 @@
       all.forEach((d) => { d.open = open; });
       ex.textContent = open ? 'Close all' : 'Open all';
     };
+  }
+
+  // The Comparison button: one small read brings every day's rows.
+  async function renderCompare(active) {
+    if (!compareDays.length) { $('#dateSel').innerHTML = ''; $('#themesBody').innerHTML = '<div class="muted">Loading…</div>'; }
+    try {
+      const rows = await rpc('dash_edition_compare');
+      if (!Array.isArray(rows)) throw new Error();
+      if (!active()) return;
+      compareDays = rows.filter((x) => markDay(x?.d) && x.d <= sgtToday()).sort((a, b) => (a.d < b.d ? 1 : -1));
+    } catch {
+      if (active()) failedRead('themes', renderThemes);
+      return;
+    }
+    const ds = datesFor('compare');
+    if (!ds.length) { $('#dateSel').innerHTML = ''; $('#themesBody').innerHTML = '<div class="card empty">No comparison written yet.</div>'; return; }
+    if (!ds.includes(state.date)) state.date = ds[0];
+    $('#dateSel').innerHTML = ds.map((d) => `<option value="${d}" ${d === state.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
+    const on = compareDays.find((x) => x.d === state.date);
+    $('#digestMeta').textContent = on.built_at ? `compared ${sgtTime(on.built_at)}` : '';
+    // The five-minute refresh leaves an unchanged page alone, so an opened list stays open.
+    const out = window.MacroDeskCompare.html(compareDays, state.date, { esc, dayLabel });
+    if (out === compareShown && $('#themesBody .cmp-cols')) return;
+    $('#themesBody').innerHTML = compareShown = out;
   }
 
   // ---------- trades ----------
