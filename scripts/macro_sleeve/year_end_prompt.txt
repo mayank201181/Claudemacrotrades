@@ -1,5 +1,9 @@
 MACRO SLEEVE YEAR-END REVIEW (one run, 1 Jan 2027 00:37 SGT; owner's ask 14 Dec 2026, thread "Build year-end P&L reset with YTD/ITD toggle"; rule R87 on the daily books). You are a fresh session. Work silently: no message, no email.
 
+0. PAUSE (since 23 December 2026, owner's ask of 22 December). New trades are paused and open cards run on. The review in items 3 and 4 needs his yes first; he is asked on 29 December.
+   OWNER'S ANSWER ON THE YEAR-END REVIEW: not given yet.
+   Unless the line above says YES, skip items 3 and 4: every open card is carried into 2027 unchanged, with one LOG line "Mnn carried into 2027, review not run (trades paused)". Items 1, 2, 5 and 6 run as written.
+
 1. LOAD THE WEEKLY PROCEDURE. Read the project file /mnt/project-files/macro_sleeve/task_prompt.txt (if it is missing, fetch https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/main/scripts/macro_sleeve/task_prompt.txt). It is the Sunday task's own prompt. Follow it in full (reads, marks, file layout, upload, NEVER list) with the changes below; where they differ, this prompt wins.
 
 2. CUT-OFF FOR THE DECISION: the 30 Dec 2026 close. Mark every card through the latest dash.trend_px close on or before 2026-12-30 (step 2 as written: stops, targets, expiries, marker fills). Judge everything in item 3 from the packs and closes up to 30 Dec only. Do not read any 31 Dec price until every verdict in item 3 is written down.
