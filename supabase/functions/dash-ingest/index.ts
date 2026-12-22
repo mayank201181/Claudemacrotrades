@@ -161,10 +161,9 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
   const left: string[] = [], refused = new Set<string>();
   for (const x of parseGeminiExits(bookHtml, d)) {
     // A close is final here, so an edition that also lists the trade as live waits for the next one.
-    const live = trades.find((t) => t.pid === x.pid && !t.status.startsWith('closed'));
-    if (live) { warnings.push(`${x.pid}: exit printed, but the same edition lists it ${live.status}`); continue; }
+    if (x.live) { warnings.push(`${x.pid}: exit printed, but the same edition also lists it as live`); refused.add(x.pid); continue; }
     const [h] = await sql`select t.direction, t.entry, t.stop, t.target, t.meta, (select lm.price from dash.live_marks lm where lm.model = t.model
-        and lm.pid = t.pid and lm.as_of >= (${d}::date - 4)::timestamptz and lm.as_of < (${d}::date + 1)::timestamptz) spot
+        and lm.pid = t.pid and lm.as_of >= (${d}::date - 3)::timestamptz and lm.as_of < (${d}::date + 1)::timestamptz) spot
       from dash.trades t where t.model = 'gemini' and t.pid = ${x.pid} and t.filled is not null and (t.status in ('open', 'pending')
         or (t.status like 'closed%' and (t.result_r is null or t.meta->>'close_basis' like 'dropped from the Gemini book%')))`;
     if (!h) continue;
