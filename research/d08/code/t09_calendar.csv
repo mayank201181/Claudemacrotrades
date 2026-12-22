@@ -1,0 +1,24 @@
+day,provider,article_id,role,source,published_utc
+2017-12-19,reuters,3deb273dbeff29074eff6f9fb00b1b8d12ef6a8f349970860843b6b4bc6c89ba,Borrowing increase,wires.zip,
+2019-12-19,reuters,12de1074528573500e230d77c5147c500279550eb2ec2d246d4b33ff998017ba,Green bond plans,wires.zip,
+2020-12-17,reuters,cfc61c492aaf55b14a5180ab74aca99bf337708bf8d39897038e9fd196c3d800,Outlook reported,wires.zip,
+2020-12-17,reuters,310646ec3418974146cd712237e5db11412a4122c86e57e4387a574ef8729275,Up to €471bn,wires.zip,
+2021-09-21,reuters,0eb67ed2f3580490d85da75545264fbc64ebe25a8bf1e8f5303bb3ded817b280,Later update excluded,wires.zip,
+2021-12-16,reuters,17f4291a36c1a795d1382a29abed50001bc8b1a6581a7eeac47832bb6e032eee,About €410bn,wires.zip,
+2022-12-14,reuters,2ac6f02b5daa377c2dee90d1e95a734c9ad7b33b1ab5a58250c74b1df5761296,Record,wires.zip,
+2022-12-14,bloomberg,e5498a39af26ce68c37ebdbdc0f5a86f2a88d22ae7ae86e274bc2db89076bd32,Second record report,wires.zip,
+2023-12-19,bloomberg,2eef4aae7ceae4d0d5de824ba099c7d99f3e6edbc9ae2bb799ebbf1ca46dd460,Smaller programme,wires.zip,
+2025-12-18,bloomberg,021be23fc2302819ed6a2929ec46cd8452804f084ec60b77e877622e967fe992,20y launch plans,wires.zip,
+2025-12-18,bloomberg,edc5c7a6d52dbba4b4acf76a716f4bb6e39f988e59e677b5177864f9f2ddc425,Record,wires.zip,
+2026-12-09,Wallstreetcn,8pxb5q,Late European yields,t09_2026-12-09.json,2026-12-09T17:12:48+00:00
+2026-12-10,Wallstreetcn,1hvxfbf,Late European yields,t09_2026-12-10.json,2026-12-10T17:59:48+00:00
+2026-12-11,Wallstreetcn,1fkse41,Late European yields,t09_2026-12-11.json,2026-12-11T18:10:48+00:00
+2026-12-14,Wallstreetcn,x2th1k,Late European yields,t09_2026-12-14.json,2026-12-14T18:05:06+00:00
+2026-12-15,Wallstreetcn,1c89220,Late European yields,t09_2026-12-15.json,2026-12-15T17:34:26+00:00
+2026-12-16,Wallstreetcn,fee8ei,Late European yields,t09_2026-12-16.json,2026-12-16T17:44:51+00:00
+2026-12-17,Sina Finance,1pouo0b,Agency 2027 outlook,t09_2026-12-17.json,2026-12-17T09:38:41+00:00
+2026-12-17,Wallstreetcn,1rscb6k,ECB hike and consensus,t09_2026-12-17.json,2026-12-17T13:15:20+00:00
+2026-12-17,Wallstreetcn,1s7lqkk,Late European yields,t09_2026-12-17.json,2026-12-17T18:07:10+00:00
+2026-12-17,Sina Finance,er39v8,Record on 2027 plan,t09_2026-12-17.json,2026-12-17T16:03:56+00:00
+2026-12-18,Wallstreetcn,1neu7e5,Late European yields,t09_2026-12-18.json,2026-12-18T17:41:33+00:00
+2026-12-21,Wallstreetcn,1fjezq7,Late European yields,t09_2026-12-21.json,2026-12-21T17:05:53+00:00
