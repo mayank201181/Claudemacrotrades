@@ -1,10 +1,12 @@
 -- R21 trend cut for the weekly review: closed fable cards by trend bucket x class.
 -- Until dash-ingest stores the `trend` META key, the bucket is computed here from dash.trend_state at the latest run on
--- or before the card's first_seen date, with the R10 proxy map and the R21 sign rule (bond futures flipped, yields not).
--- A card that carries the key uses the key. Read-only; run with execute_sql or in the SQL editor. Counts and R
--- aggregates only; never paste the per-card rows into the public repo.
+-- or before the card's first_seen date, with the R10 proxy map. all_ens is in price terms on every asset: for the
+-- Treasury ones plus means yields falling (trend.ts, section 4), so a card on a yield is flipped and a bond future is
+-- not. Until 22 Dec 2026 this file and R21 had it the other way round, and so do the tags written on bond futures
+-- before that: those cards are always recomputed. Any other card that carries the key uses the key. Read-only; run with
+-- execute_sql or in the SQL editor. Counts and R aggregates only; never paste the per-card rows into the public repo.
 with c as (
-  select t.pid, t.tclass, t.direction, t.status, t.result_r, t.first_seen::date d, t.meta,
+  select t.pid, t.proxy, t.tclass, t.direction, t.status, t.result_r, t.first_seen::date d, t.meta,
     case
       -- Same month-code sets as marketpack. Match the venue and two-digit year.
       when t.proxy ~ '^ES[HMUZ][0-9]{2}[.]CME$' then 'SPX'
@@ -25,12 +27,12 @@ with c as (
         when '^FVX' then 'UST5Y' when '^TNX' then 'UST10Y' when '^TYX' then 'UST30Y'
       end
     end asset,
-    case when t.proxy ~ '^Z[TFNB]' then -1 else 1 end sgn
+    case when t.proxy in ('^FVX', '^TNX', '^TYX') then -1 else 1 end sgn
   from dash.trades t
   where t.model = 'fable' and t.status like 'closed%' and t.result_r is not null),
 k as (
   select c.*,
-    case when c.meta->>'trend' ~ '^[+-]?[0-9]*\.?[0-9]+$' then (c.meta->>'trend')::numeric
+    case when c.meta->>'trend' ~ '^[+-]?[0-9]*\.?[0-9]+$' and c.proxy !~ '^Z[TFNB]' then (c.meta->>'trend')::numeric
          else (select c.direction * c.sgn * s.all_ens from dash.trend_state s
                where s.asset_id = c.asset and s.run_date <= c.d order by s.run_date desc limit 1) end trend
   from c),
