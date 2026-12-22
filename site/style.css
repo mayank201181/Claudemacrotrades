@@ -1189,6 +1189,22 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .tt-src ul { margin: 0; padding-left: 18px; }
 .tt-src li { margin: 0 0 6px; }
 .tt-src a, .tt-text a { overflow-wrap: anywhere; }
+.tt-models { flex-wrap: wrap; max-width: 100%; }
+.tt-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tt-had { white-space: nowrap; font-size: 13px; }
+.tt-cmp th:first-child { width: 52%; }
+.tt-had .linkbtn { margin: 0; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.tt-cov { table-layout: fixed; }
+.tt-cov th:first-child { width: 44%; }
+.tt-cov th.num { white-space: normal; vertical-align: bottom; }
+.tt-cov td:first-child { overflow-wrap: anywhere; }
+#tt-left h4 { margin: 12px 0 2px; font-size: 13px; color: var(--muted); }
+#tt-left ul { margin: 0; padding-left: 18px; }
+#tt-left li { margin: 0 0 6px; max-width: 940px; }
+@media (max-width: 640px) {
+  .tt-cmp th:first-child { width: 44%; }
+  :is(.tt-cmp, .tt-cov) :is(th, td) { padding-left: 3px; padding-right: 3px; font-size: 12px; }
+}
 /* Gemini's Themes by the age of the news (23 Dec 2026), in the same look. */
 .tt-jump button { color: var(--ink); background: var(--panel); padding: 3px 10px; font: inherit; font-size: 13px; cursor: pointer; }
 .gt-top { padding: 10px 14px; margin-bottom: 10px; max-width: none; }

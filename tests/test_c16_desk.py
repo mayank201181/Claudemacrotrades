@@ -37,7 +37,7 @@ def offline(monkeypatch):
 
 
 def test_vol_best_two_floor_same_caps_and_strongest_instrument():
-    docs = {tab:edition(*(alert(tab, i, 100-i/4) for i in range(30))) for tab in ("countries","trend","scanner")}
+    docs = {tab:edition(*(alert(tab, i, 100-i/4) for i in range(30))) for tab in ("analogs","trend","scanner")}
     rows = [alert("vol", i, 60 - i) for i in range(30)]
     duplicate = dict(rows[0], id="another-tenor", score=59.5)
     docs["vol"] = edition(duplicate, *rows)
@@ -47,7 +47,7 @@ def test_vol_best_two_floor_same_caps_and_strongest_instrument():
     assert all(r["floor"] and r["link"] == "?view=vol&sub=attention" for r in seats)
     assert all(r["id"] != duplicate["id"] for r in ranked)
     docs["vol"] = edition(*(dict(r, score=100) for r in rows))
-    for item in docs["countries"]["rows"] + docs["trend"]["rows"] + docs["scanner"]["rows"]:
+    for item in docs["analogs"]["rows"] + docs["trend"]["rows"] + docs["scanner"]["rows"]:
         item["score"] -= 10
     ranked = desk.build(docs, NOW)["rows"]
     assert sum(r["tab"] == "vol" for r in ranked[:20]) == 8

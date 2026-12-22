@@ -559,7 +559,7 @@
     if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
     // Research (19 Dec 2026): every verified Codex study and daily scan item (research.js, rpc dash_research, migration 047).
     if (state.tab === 'research') return window.MacroDeskResearch.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
-    // Themes test (22 Dec 2026): the new Themes layout on one day's items, for his feedback (themes-test.js, migration 053).
+    // Themes test (22 Dec 2026): the new Themes layout on one day's items, for his feedback (themes-test.js, migrations 053 and 054).
     if (state.tab === 'themestest') {
       if (SHARE) return;
       return window.MacroDeskThemesTest.render($('#scoresBody'), { rpc, active: () => state.tab === 'themestest', go: (t) => [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === t)?.click() });
