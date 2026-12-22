@@ -29,7 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # The newest main when the job starts, never the triggering run's older commit (it overwrote a fix on 22 Dec 2026).
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
