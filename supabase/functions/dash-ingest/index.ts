@@ -237,7 +237,9 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
           meta = dash.trades.meta || (jsonb_strip_nulls(excluded.meta)
             - (case when nullif(dash.trades.thesis, '') is not null then array['proposal_basis'] else array[]::text[] end)
             - (case when dash.trades.filled is not null then array['filled_basis'] else array[]::text[] end)
-            - (case when dash.trades.proxy is not null then array['proxy_unmapped'] else array[]::text[] end)),
+            - (case when dash.trades.proxy is not null then array['proxy_unmapped'] else array[]::text[] end)
+            -- The printed levels stay the ones the trade was filled on: its exit is settled against them.
+            - (case when dash.trades.status = 'open' then array['gemini_entry', 'gemini_stop', 'gemini_target', 'spot_ref'] else array[]::text[] end)),
           last_seen = excluded.last_seen, updated_at = now()
         where dash.trades.status in ('open', 'pending')`;
     } else {

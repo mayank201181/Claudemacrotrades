@@ -247,6 +247,11 @@ test('a printed exit is read from the prose line and from the row, with its day'
   assert.deepEqual([b.pid, b.direction, b.exit, b.closed, b.printed_r], ['P85', -1, 1.521, '2026-12-10', null]);
   const [c] = parseGeminiExits('S31 · SHORT Made-up (ABC ETF) · Entry $50.00 (Opened 2026-11-16) / Exit $40.00 Target Touch on Fri 20 Nov 2026', '2026-11-22');
   assert.deepEqual([c.exit, c.closed], [40, '2026-11-20']);
+  // The same row with its levels: closed, not a card still open, and the R printed further on is read too.
+  const row = 'P85 · SHORT USD/XYZ Spot (XYZ=X, 1.0R) Entry 1.5000 (Fri 4 Dec) · Exit 1.5210 (Thu 10 Dec 17:00 ET NY Close) · Stop 1.5200 / Target 1.4600 (1R = 0.0200) Realized: -1.05R Unscaled / -1.05R Sized (Status: L)';
+  assert.equal(parseGeminiExits(row, '2026-12-11')[0].printed_r, -1.05);
+  const [bt] = parseGeminiTrades(row, '2026-12-11');
+  assert.equal(bt.status, 'closed-view'); assert.match(String(bt.meta.close_basis), /not settled/);
   const [d] = parseGeminiExits('P86 · LONG ABC/XYZ Spot · 0.5R · CLOSED 2026-12-30 at the time limit · Entry 1.0000 · Exit 1.0100 (+0.50R) · Stop 0.9800 · Target 1.0400', '2027-01-02');
   assert.deepEqual([d.exit, d.closed, d.printed_r, d.reason], [1.01, '2026-12-30', 0.5, 'time']);
   // Sunday's edition goes back to Friday; a December day printed in January is last year's.
@@ -257,13 +262,22 @@ test('a printed exit is read from the prose line and from the row, with its day'
 test('a plan, a clock, a date, a count or an open row is never read as an exit', () => {
   for (const t of [
     'P88 Long ABC/XYZ to be exited at 1.0100 on Monday',
+    'P88 Long ABC/XYZ would have exited at 1.0100 under the old rule',
+    'P88 Long ABC/XYZ half exited at 1.0100, the rest runs',
     'P88 Long ABC/XYZ exited at 07:00 SGT',
     'P88 · LONG ABC/XYZ · Entry 21.00 · Exit 20 Jan at the latest',
     'P88 · LONG ABC/XYZ · Entry 21.00 · Exit 20 sessions after the fill',
     'P88 · LONG ABC/XYZ · 0.5R · PENDING FIRST-HOUR EXIT Entry 1.0000 · Exit 1.0100 implied · Stop 0.9800',
     'P88 · LONG ABC/XYZ · 0.5R · OPEN (Day 4/20) Entry 1.0000 · Exit 1.0400 at target · Stop 0.9800',
     'P88 · LONG ABC/XYZ · Entry 1.0000 · Mark 1.0050 · Stop 0.9800 · Target 1.0400 · OPEN',
+    // the status can follow the levels, and an exit with a day still to come is a plan
+    'P88 Long ABC/XYZ Entry 1.0000 | Exit 1.0400 at target | Stop 0.9800 | Target 1.0400 | OPEN — HOLD',
+    'P88 Long ABC/XYZ Entry 1.0000 | Exit 1.0400 (Mon 21 Dec) | Stop 0.9800 | Target 1.0400 | HOLD',
+    'P88 Long ABC/XYZ Entry 1.0000 | Exit 1.0400 (31 Dec) | Stop 0.9800 | Target 1.0400',
+    'P88 Long ABC/XYZ Entry 1.0000 | Exit 1.0400 | Stop 0.9800 | Target 1.0400',
   ]) assert.deepEqual(parseGeminiExits(t, '2026-12-22'), [], t);
+  const [open] = parseGeminiTrades('P88 Long ABC/XYZ Entry 1.0000 | Exit 1.0400 at target | Stop 0.9800 | Target 1.0400 | OPEN — HOLD', '2026-12-22');
+  assert.equal(open.status, 'open');
 });
 
 test('the result is worked out from the held levels and refused when it cannot be right', () => {
@@ -274,8 +288,11 @@ test('the result is worked out from the held levels and refused when it cannot b
   assert.deepEqual(settleGeminiExit(held, x({ exit: 1.041 })), { status: 'closed-target', exit_reason: 'target', result_r: 2.05 });
   assert.deepEqual(settleGeminiExit(held, x({ exit: 1.01, reason: 'time' })), { status: 'closed-time', exit_reason: 'time', result_r: 0.5 });
   // A forward card: levels held on spot, exit printed on the forward like its entry.
-  const fwd = { direction: -1, entry: 99, stop: 101, target: 95, meta: { gemini_entry: 100, gemini_stop: 102, gemini_target: 96 } };
+  const fwd = { direction: -1, entry: 99, stop: 101, target: 95, meta: { gemini_forward: true, gemini_entry: 100 } };
   assert.deepEqual(settleGeminiExit(fwd, x({ direction: -1, exit: 97 })), { status: 'closed-view', exit_reason: 'view', result_r: 1.5 });
+  assert.deepEqual(settleGeminiExit(fwd, x({ direction: -1, exit: 96 })), { status: 'closed-target', exit_reason: 'target', result_r: 2 });
+  // Not a forward: the held fill counts, whatever level a later edition printed.
+  assert.deepEqual(settleGeminiExit({ ...held, meta: { gemini_entry: 1.005 } }, x({ exit: 1.01 })), { status: 'closed-view', exit_reason: 'view', result_r: 0.5 });
   for (const bad of [x({ direction: -1 }), x({ exit: 1.6 }), x({ exit: 0.995, printed_r: 0.8 })]) assert.ok('refused' in settleGeminiExit(held, bad));
   assert.ok('refused' in settleGeminiExit({ ...held, stop: null }, x({})));
 });

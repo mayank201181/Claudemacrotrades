@@ -115,6 +115,19 @@ Deno.test({ name: 'gemini editions against local PostgreSQL', ignore: !url, sani
   await post({ kind: 'gmail_thread', data: { messages: [msg('c27', '27', '2026-11-26T23:40:00Z', `${P1} S21 Long USD/XYZ 3M NDF exited at 97.00 (-0.75R)`)] } });
   const s3 = await trade('S21');
   ok(s3.status === 'closed-view' && Number(s3.result_r) === -0.75 && s3.closed === '2026-11-26' && !('exit_note' in s3.meta) && !('close_mark_stale' in s3.meta), `S21 at its printed exit: ${JSON.stringify(s3)}`);
+  // The exit is settled on the held fill, not on a level a later edition reprinted (P55 filled at 19.90, reprinted 19.95);
+  // a forward keeps the printed levels it was filled on, so a drifting reprint cannot move its spot shift.
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d06', '6', '2026-12-05T23:40:00Z', `${P4} OPEN P55 Short USD/XYZ exited at 18.00 (+1.73R)`)] } });
+  ok(Number((await trade('P55')).result_r) === 1.73, `P55 on its fill: ${JSON.stringify(await trade('P55'))}`);
+  const S2 = 'S22: Short USD/XYZ 3M NDF (0.5R, opened 2026-12-05) Entry: 100.00 (Spot ref 99.00) | Fri wStop: 104.00 | Target: 90.00 |';
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d06b', '6', '2026-12-05T23:50:00Z', `${S2} OPEN`)] } });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d07', '7', '2026-12-06T23:40:00Z', `${S2.replace('Entry: 100.00', 'Entry: 100.60')} OPEN`)] } });
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d08', '8', '2026-12-07T23:40:00Z', `${P4} OPEN S22 · SHORT USD/XYZ 3M NDF · 0.5R · CLOSED 2026-12-07 at the time limit · Entry 100.00 · Exit 98.00 (+0.50R)`)] } });
+  const s22 = await trade('S22');
+  ok(Number(s22.entry) === 99 && Number(s22.meta.gemini_entry) === 100 && s22.status === 'closed-time' && Number(s22.result_r) === 0.5 && s22.closed === '2026-12-07', `S22 on its forward: ${JSON.stringify(s22)}`);
+  // A planned exit on an open row leaves the trade open.
+  await post({ kind: 'gmail_thread', data: { messages: [dec('d09', '9', '2026-12-08T23:40:00Z', 'P54: Long USD/XYZ Entry: 10.00 | Exit 12.00 at target | Stop: 9.00 | Target: 12.00 | OPEN — HOLD')] } });
+  ok((await trade('P54')).status === 'open', 'a planned exit is not an exit');
   // A result already taken from a printed exit is final.
   await post({ kind: 'gmail_thread', data: { messages: [msg('c28', '28', '2026-11-27T23:40:00Z', `${P1} S21 Long USD/XYZ 3M NDF exited at 98.00 (-0.50R)`)] } });
   ok(Number((await trade('S21')).result_r) === -0.75, 'a printed exit is not replaced');
