@@ -21,7 +21,7 @@ def test_lookback_is_in_closes_per_asset():
     assert "fewer than 100" in prompt
 
 
-def test_fallback_uses_valid_contract_codes_and_preserves_bond_sign():
+def test_fallback_uses_valid_contract_codes_and_the_price_sign():
     sql = Path("scripts/weekly_review/trend_cut.sql").read_text()
     projection = sql.split("t.first_seen::date d, t.meta,", 1)[1].split("from dash.trades", 1)[0]
     with sqlite3.connect(":memory:") as db:
@@ -32,8 +32,9 @@ def test_fallback_uses_valid_contract_codes_and_preserves_bond_sign():
         for root, label in (("NG", "NATGAS"), ("CL", "WTI"), ("BZ", "BRENT")):
             for month in ("F27", "G27", "H27", "Z28"):
                 assert read(root + month + ".NYM") == (label, 1)
-        assert read("ZNM27.CBT") == ("UST10Y", -1)
-        assert read("^TNX") == ("UST10Y", 1)
+        # all_ens is in bond-price terms: long the future is with a plus, long the yield is against it (22 Dec 2026)
+        assert read("ZNM27.CBT") == ("UST10Y", 1)
+        assert read("^TNX") == ("UST10Y", -1)
         assert read("EURUSD=X") == ("EURUSD", 1)
         assert read("ESM27.CME") == ("SPX", 1)
         for invalid in ("CLG27.CBT", "CLA27.NYM", "CLG2.NYM", "CL.NYM", "CLG27xNYM", "ZNG27.CBT"):
