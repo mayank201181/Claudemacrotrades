@@ -5,6 +5,10 @@ aids that sharpen judgment on trades already being weighed. Historical analogs w
 the four Docs through R64 (`supabase/rules/R64_trade_aids.sql`, proposed 4 Dec, applies Sun 6 Dec 20:00 SGT). The AI
 section is a separate feed (R63, `scripts/ai_insights/`).
 
+22 Dec 2026, owner's ask: trade idea generation is set aside in all books, and the three intraday tasks became sweeps of
+what is new (information only, no verdict on the morning's calls, no new setups). Each slot now has its own Doc, so a later
+slot no longer overwrites an earlier one. The other three tasks are unchanged.
+
 ## Tasks (Gemini app scheduled tasks, gemini.google.com/scheduled, his Google account)
 
 Created from the Claude desktop built-in browser (no Mac visit). Plans: `scripts/gemini_aids/built/<name>.txt`,
@@ -16,16 +20,18 @@ byte-identical (sha256) before each Create. Times are whole hours (Gemini's pick
 | GAID historical analog engine | ANALOGS | 04:00 | `gaid_analogs_current` | `1gAirgGwTEOjGesMMTkBmUkMIClVGJNbpzlHORM_24EA` |
 | GAID event scenario trees | SCENARIOS | 04:00 | `gaid_scenarios_current` | `1zmhYyYXDkTacE_5v14bUQayo6K97v028tyGdEmO3VRU` |
 | GAID red team on live cards | REDTEAM | 05:00 | `gaid_redteam_current` | `1RdRR1aFJX3Wj_ocqM55p8Mz9bmR219pkbZoydGaZxzw` |
-| GAID intraday refresh Asia close | INTRADAY (-ASIA) | 15:00 | `gaid_intraday_current` | `1jESKJB-xu103DVIG5JhEKkgUhQHn-enm2toRCTpTDyQ` |
-| GAID intraday refresh London open | INTRADAY (-LONDON) | 17:00 | same Doc | same |
-| GAID intraday refresh NY open | INTRADAY (-NY) | 23:00 | same Doc | same |
+| GAID intraday refresh Asia close | INTRADAY (-ASIA) | 15:00 weekdays | `gaid_intraday_asia_current` | `1h-E6DHPrGhfqN-xHpankwE78T41ARdly_AdSSHBknGU` |
+| GAID intraday refresh London open | INTRADAY (-LONDON) | 17:00 | `gaid_intraday_london_current` | `1El6VBgM7aFv4JXhPWdG_TLFpEz4eMdoTGUZ1IX8Tkmo` |
+| GAID intraday refresh NY open | INTRADAY (-NY) | 23:00 | `gaid_intraday_current` | `1jESKJB-xu103DVIG5JhEKkgUhQHn-enm2toRCTpTDyQ` |
 
 Drive folder "Gemini trade aids" `1mJfyA8RCWI_kw-2Dy7Pj9Z9OiZLLn_RF`. An unused placeholder `gaid_ai_current`
 (`1XjBXtt43COQNSXvSnlkemO4cIDuiON4WR2TKnUKsZXI`) sits there because the AI feed went to the other thread; threads
 cannot trash files, so it stays, written by nobody.
 
-The intraday tasks also email him one short note, subject `INTRADAY REFRESH [Gemini] <slot> <date>`: only the morning
-calls that look stale or wrong, plus new setups.
+The intraday tasks also email him one short note, subject `INTRADAY REFRESH [Gemini] <slot> <date>`: what is new since the
+window start, newest first with sources, then who changed their mind, then the data out. The windows run 07:00 to 15:00,
+15:00 to 17:00 and 17:00 to 23:00 SGT; on Saturday and Sunday the 17:00 sweep starts from 07:00, because Asia close does
+not run.
 
 ## What each does
 - ANALOGS: today's setup (equities first: SPX, NDX, KOSPI, TAIEX, Nikkei; then FX and rates), 2-3 analogs on six
@@ -38,10 +44,13 @@ calls that look stale or wrong, plus new setups.
   (spot, vanilla, RR, spread, RKO, digital, RV), and the branch the market is least prepared for.
 - REDTEAM: for every OPEN/PENDING card in the Fable and Opus `trade_book_current` and the macro sleeve: best case
   against, what changed, crowd and pain, kill list, verdict STRONGER/UNCHANGED/WEAKER/BROKEN, better expression.
-- INTRADAY: moves since 07:00 vs normal, what happened, each morning call STILL RIGHT/STALE/LOOKS WRONG, new setups.
+- INTRADAY (from 22 Dec): NEW (every item of real information in the window, newest first, no quota, source on each), CHANGED
+  THEIR MIND, DATA OUT (actual against forecast and prior), MOVES (each market against its own normal day), OPEN CARDS (one
+  line: did an open card touch its stop or target), NEXT. It uses its own shared text, `common_intraday.txt`.
 
 ## File schema
-Line 1 `GAID <CODE> | run_key <CODE>-<yyyymmdd>[-ASIA|-LONDON|-NY] | written <ISO+08:00> | items <n> | unverified <u>`;
+Line 1 `GAID <CODE> | run_key <CODE>-<yyyymmdd>[-ASIA|-LONDON|-NY] | written <ISO+08:00> | items <n> | unverified <u>`
+(INTRADAY adds `| window <HH:MM>-<HH:MM> SGT` after the run_key);
 line 2 `SOURCES TRIED: ...`; sections `## <NAME>`; last line `END GAID <CODE> <yyyymmdd>`.
 
 ## Fixing

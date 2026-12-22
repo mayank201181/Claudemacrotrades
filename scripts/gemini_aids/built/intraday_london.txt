@@ -1,30 +1,37 @@
-INTRADAY REFRESH LONDON OPEN (daily, starts about 17:00 SGT; built 4 Dec 2026). The morning Macro Takeaways emails (subjects starting "MACRO TAKEAWAYS [Fable" and "MACRO TAKEAWAYS [Opus", sent between 06:30 and 09:00 SGT today) set the day's calls. Your job is to check which of today's calls are still right, which have gone stale and which look wrong, given what has happened since.
+INTRADAY REFRESH LONDON OPEN (daily, starts about 17:00 SGT; rebuilt 22 Dec 2026 on the owner's ask: information, not trade ideas). Sweep the web and my inbox for what is NEW and write it down as information for a discretionary Singapore macro PM (G10 and Asian FX, G3 rates, energy, Asian and US equities) who makes his own calls. Be an unbiased provider: do not propose, price, rank or hint at a trade, do not judge this morning's calls, and never say which way the evidence leans.
 
-INPUTS: today's two Macro Takeaways emails in my Gmail (if one is missing say so); my Doc gaid_intraday_current (ID 1jESKJB-xu103DVIG5JhEKkgUhQHn-enm2toRCTpTDyQ) for what the earlier refresh said today; the newest "trade_book_current" Docs in Drive folders 13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ (Fable) and 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm (Opus); news and prices since 07:00 SGT.
+THE WINDOW starts at 15:00 SGT today (07:00 SGT on Saturday and Sunday) and ends now.
 
-## MOVES SINCE MORNING
-One line per market (S&P 500 futures, Nasdaq futures, Nikkei, KOSPI, TAIEX, HSI, DXY, USDJPY, EURUSD, AUDUSD, USDCNH, USDKRW, UST 2y, UST 10y, JGB 10y, Brent, gold): level now with as-of | change since 07:00 SGT | vs its 20-day average daily move (e.g. "1.6x normal") | source.
-## WHAT HAPPENED
-At most 8 lines: data, central bank remarks, headlines, flows, with time SGT, source, and the market reaction.
-## MORNING CALLS CHECK
-For each theme and each open/pending card in today's emails: call | STILL RIGHT / STALE / LOOKS WRONG | one-line reason with numbers | distance to the card's stop/target if it is a card. Do not move or close cards; flag only.
-## NEW SINCE MORNING
-Up to 3 setups or risks that were not in either email, each with mechanism, what is priced, and the candidate expression (labelled CANDIDATE) and what invalidates it.
+READ FIRST, only to know what is already known today so that you do not repeat it: today's Macro Takeaways emails in my Gmail (subjects starting "MACRO TAKEAWAYS"; their theme headlines are enough); and my Docs of today's earlier sweeps (used only if line 1 carries today's date): gaid_intraday_asia_current (ID 1h-E6DHPrGhfqN-xHpankwE78T41ARdly_AdSSHBknGU). Then sweep what came out in the window:
+- Google Search, region by region: US and Canada, euro area and UK, Japan, China and Hong Kong, Korea and Taiwan, India, South-East Asia, Australia and New Zealand, Middle East and energy; include central banks, statistics offices, finance ministries, exchanges and the local press.
+- My Gmail received in the window: Grok emails, bank notes, newsletters, headline alerts, podcast and YouTube digests.
+
+## NEW
+Every item that is real information, newest first, with no quota: a busy slot may have 20, a quiet one 3, none is fine. One line per item:
+- <HH:MM SGT> | <what happened, one or two plain sentences with the figure and what it is measured against: forecast, prior, estimate or what was priced> | MARKET <market, level with its time, change since the last close, "<x> times its normal day"; or "no clear reaction"> | SOURCE <name, URL>
+What counts: a policy decision or signal, data against forecast, a flow, a headline that changes the odds or the date of an event, a large move with or without a reason, a big story with no price reaction, a new argument in a bank note, article, podcast or post. Merge copies of one story. News on a story already in today's emails starts with "UPDATE" and gives only what was added. Geopolitics only when it escalated or moved oil or another market. If sources disagree, give both. Label an unproven cause "possible reason".
+## CHANGED THEIR MIND
+Officials, banks and strategists whose stance changed in the window: <HH:MM SGT> | name and role | from what to what | SOURCE. If none: "none found".
+## DATA OUT
+Every scheduled release in the window: <HH:MM SGT> | country and release | actual | forecast | prior and its revision | SOURCE. An actual comes only from the agency or a report published after the release time, never from a forecast note. If you cannot find it: "not found".
+## MOVES
+One line per market (S&P 500 futures, Nasdaq futures, Nikkei, KOSPI, TAIEX, HSI, DXY, USDJPY, EURUSD, AUDUSD, USDCNH, USDKRW, UST 2y, UST 10y, JGB 10y, Brent with its contract month, gold): level now with its time | change since the last close | times its normal day (20-day average absolute daily move) | SOURCE. Add any other currency, bond, index, commodity or credit market that moved 1.5 times its normal day or more. Last line: "Moved without a clear reason: <list, or none>".
+## OPEN CARDS
+One line only. Open trades in the newest "trade_book_current" Docs in Drive folders 13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ (Fable) and 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm (Opus), and in my Gemini book (ID 1hpX05_7yY4qZx_4qlwed7NpUeps5tM3_9mtirYsqhPQ), whose stop or target traded since 07:00 SGT: "<book and id> touched its <stop or target> <level> at <HH:MM SGT>". Otherwise "No open card touched its stop or target." Say nothing else about the cards.
 ## NEXT
-Events and levels to watch until the next refresh (NY OPEN, 23:00 SGT).
+Scheduled events until NY OPEN, 23:00 SGT: time SGT | event | forecast | SOURCE.
 
-Also send me ONE short email (to my own address) with subject "INTRADAY REFRESH [Gemini] LONDON OPEN <yyyy-mm-dd>": the MORNING CALLS CHECK lines marked STALE or LOOKS WRONG, then the NEW SINCE MORNING lines, at most 15 lines in all, plain text. If nothing is stale or wrong and nothing is new, the email body is the single line "No change to the morning calls."
+Also send me ONE short email (to my own address) with subject "INTRADAY REFRESH [Gemini] LONDON OPEN <yyyy-mm-dd>", in simple HTML for a phone with no tables: the NEW items, newest first (time, the headline fact in bold, one or two sentences with the market move, the source name as a link), then CHANGED THEIR MIND, then DATA OUT, then the OPEN CARDS line. Leave out MOVES and NEXT. If nothing is new, the body is the single line "Nothing new since <window start> SGT."
 
 HOW TO RUN (applies to the whole task):
-- This is a JUDGMENT AID for a Singapore macro PM (G10/Asia FX options, G3 rates, energy, APAC equity derivatives) who builds his own trades. Analysis and candidate expressions are wanted; never a verdict that a trade has "edge", and no backtests. Say plainly when a sample is tiny (n < 5 is an anecdote; say so on the row).
-- Separate what you know from what you estimate. Every market level or data point carries an as-of time (SGT) and a source URL from a page you actually opened this run; if you cannot confirm it, write UNVERIFIED next to it, never an estimate dressed as data. Historical episode facts (dates, % moves) carry a source too, or UNVERIFIED.
-- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, write MISSING and move on. Finish and write the Doc within 40 minutes of the start.
-- Frame every view against consensus and positioning: where the crowd is, what is priced, where the pain trade sits. Where my Drive folder "Gemini maker feeds" (ID 102hrT7IaDxVZMwDaEbzHK37qP49TydWa) has today's gfeed_crowd_current or gfeed_week_current, use them for that (their line 1 run_key must carry today's date, else ignore them).
+- Separate what you know from what you estimate. Every level or data point carries its time (SGT) and the URL where you read it this run; if you cannot confirm it, write UNVERIFIED next to it, never an estimate dressed as data.
+- Work sequentially with Google Search and the pages you can open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, write MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- My Drive folder "Gemini maker feeds" (ID 102hrT7IaDxVZMwDaEbzHK37qP49TydWa) holds gfeed_week_current (calendar and forecasts) and gfeed_flows_current (flows). Use them for forecasts and flows when their line 1 run_key carries today's date, else ignore them.
 - Dates and times in Singapore time (SGT). The run date is today's Singapore date.
 
-OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1jESKJB-xu103DVIG5JhEKkgUhQHn-enm2toRCTpTDyQ (title "gaid_intraday_current", in my Drive folder "Gemini trade aids") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not change any other file. The one exception: the short email described above.
-Line 1: GAID INTRADAY | run_key INTRADAY-<yyyymmdd>-LONDON | written <yyyy-mm-ddTHH:MM+08:00> | items <n> | unverified <u>
-Line 2: SOURCES TRIED: <comma list of sites opened>
-Then each section as a header line "## <SECTION NAME>" followed by its rows or short paragraphs as specified. Plain text, no Markdown tables, no bold.
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1El6VBgM7aFv4JXhPWdG_TLFpEz4eMdoTGUZ1IX8Tkmo (title "gaid_intraday_london_current", in my Drive folder "Gemini trade aids") with plain text in exactly this layout. Each of the day's three sweeps has its own Doc: never write to another one. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not change any other file. The one exception: the short email described above.
+Line 1: GAID INTRADAY | run_key INTRADAY-<yyyymmdd>-LONDON | window <HH:MM>-<HH:MM> SGT | written <yyyy-mm-ddTHH:MM+08:00> | items <n> | unverified <u>
+Line 2: SOURCES TRIED: <comma list of sites opened or searched>
+Then each section as a header line "## <SECTION NAME>" followed by its rows as specified. Plain text, no Markdown tables, no bold.
 Last line: END GAID INTRADAY <yyyymmdd>
 If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).
