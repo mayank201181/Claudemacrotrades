@@ -17,10 +17,10 @@ is one argued, forward-looking setup on whatever theme drives the coming days (a
 6. scenarios, trade management through the event sequence, candidate expression, and where it agrees or disagrees
    with the desk's own leans.
 
-- Task: Mon and Thu 16:37 SGT, fresh session, project default model (Opus 5.5 high), short loader prompt that runs
+- Task: Mon and Thu 16:37 SGT, fresh session, project default model (Opus 5.6 high), short loader prompt that runs
   project files `deep_dive/deep_dive_prompt.txt` (= `scripts/deep_dive/deep_dive_prompt.txt` with the owner's address
   redacted; keep them identical otherwise). Prompt changes are file edits.
-- Output: email "DEEP DIVE — <subject>: <lean> [Opus 5.5]", note in project files `deep_dives/<date>/`, Drive
+- Output: email "DEEP DIVE — <subject>: <lean> [Opus 5.6]", note in project files `deep_dives/<date>/`, Drive
   `deep_dive_<date>`, its own project thread, and one line per call appended to a new copy of Drive `desk_study_log`
   so the 06:31 SGT study-leads builder (R81) hands the calls to both books the next morning.
 - R89 (Fable only): reads the newest deep dive (4 days or less) and prints agree/disagree with a reason; every edition

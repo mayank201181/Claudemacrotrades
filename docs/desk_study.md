@@ -15,13 +15,13 @@ per market, with catalyst, what is priced, pain trade, what breaks it, candidate
 scored the following weeks. It emails only when something clears the bar (analogs clearly differ from unconditional, a
 study survives, or a published finding changes the read); otherwise it logs "no email" and stays silent.
 
-- Task: `trig_0146pwxQhowGrQJZpm2xk5Se`, Sundays 16:43 SGT, fresh session, project default model (Opus 5.5 high).
+- Task: `trig_0146pwxQhowGrQJZpm2xk5Se`, Sundays 16:43 SGT, fresh session, project default model (Opus 5.6 high).
   Earlier versions `trig_01VbBcUNT3bY82kWiZwskZCw` and `trig_01Pu941C4edezCUgfm9mH8YH` are switched off.
 - Each run is a project thread: it also posts the map (or "no desk study this week") in its own thread (his ask, 11 Dec).
   The prompt lives in the task; this file and `scripts/desk_study/` are what it reads.
 - Kill tests for the one proper test: years as observations (never only a pooled t), placebo dates, dose-response, split
   halves and last 10 years, by asset class, 2x costs, the following window. Verdict TRADEABLE / WATCH / DEAD.
-- Output: email "DESK STUDY — <headline> [Opus 5.5]" to him when it clears the bar; note, charts and `desk_study_log` in the desk Drive folder.
+- Output: email "DESK STUDY — <headline> [Opus 5.6]" to him when it clears the bar; note, charts and `desk_study_log` in the desk Drive folder.
   Analysis only: no trade cards, no database writes.
 - Astra only on escalation (data beyond daily Yahoo/FRED or >30 min compute): the note ends with a paste-ready
   ASTRA CANDIDATE prompt, at most one a week. ChatGPT credits are scarce.
