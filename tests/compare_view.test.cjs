@@ -8,6 +8,9 @@ const site = path.join(__dirname, '..', 'site');
 const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8').replace(/<script[^>]*><\/script>/g, '');
 const read = (f) => fs.readFileSync(path.join(site, f), 'utf8');
 const ROWS = [
+  { d: '2026-12-20', read: ['Four runs.'], sections: [
+    { title: 'Score', note: 'A note.', cols: ['', 'One <b>', 'Two'], rows: [['Caught', 61, '58'], ['Share', '9.5%', 'none']] },
+    { title: 'Errors', fold: true, items: [{ title: 'Wrong <i>date</i>', imp: 'High', what: 'w' }] }, { note: 'no title' }] },
   { d: '2026-12-21', edge: 'Even', read: ['Older day.'], fable: { built: '07:40 SGT', themes: 7 }, opus: { built: '07:50 SGT', themes: 8 }, fable_only: [{ title: 'Old item', imp: 'High' }], opus_only: [] },
   { d: '2026-12-22', built_at: '2026-12-22T01:45:00Z', edge: 'Opus', read: ['Newer day.'], fable: { built: '07:43 SGT', themes: 7 }, opus: { built: '10:40 SGT', themes: 8 },
     differs: [{ title: 'Topic', fable: 'up', opus: 'down' }],
@@ -55,6 +58,14 @@ function load(url, storage = {}, fail = false) {
   assert.deepEqual(nums(tr[2]), [0, 3, 2, 0, 1, 0, 1, 1], 'total of both days');
   d.querySelector('#prevDay').click();
   await until(() => /Older day\./.test(body.textContent), 'previous day');
+  // A day with more than two runs draws its own tables and lists, and stays out of the day-by-day count.
+  d.querySelector('#prevDay').click();
+  await until(() => /Four runs\./.test(body.textContent), 'a day with four runs');
+  assert.equal(body.querySelector('.cmp-tally'), null);
+  assert.deepEqual([...body.querySelectorAll('.cmp-many th')].map((x) => x.textContent), ['', 'One <b>', 'Two']);
+  assert.deepEqual([...body.querySelectorAll('.cmp-many td')].map((x) => `${x.textContent}${x.className}`), ['Caught', '61num', '58num', 'Share', '9.5%num', 'none']);
+  assert.match(body.querySelector('details.card .cmp-list').textContent, /Wrong <i>date<\/i>/);
+  assert.equal(body.querySelectorAll('.cmp-runs > *').length, 3, 'a part without a title is left out');
   // Leaving Themes falls back to Fable, and the button hides.
   d.querySelector('#analyticsTabs [data-tab="trades"]').click();
   assert.equal(b.hidden, true);

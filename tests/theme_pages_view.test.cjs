@@ -39,12 +39,12 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   w.scrollTo = () => {};
   w.fetch = async () => ({ ok: false, status: 404, json: async () => null, text: async () => '' });
   w.DASH_CONFIG = { supabaseUrl: 'https://example.test', supabaseKey: 'test' };
-  const list = (x) => x.map(({ d, model, built_at }) => ({ d, model, built_at }));
+  const list = (x) => x.map(({ d, model, effort, built_at }) => ({ d, model, effort, built_at }));
   w.supabase = { createClient: () => ({
     rpc: async (k, a) => { calls.push(a?.p_d ? `${k} ${a.p_model} ${a.p_d}` : k);
       if (world.fail === k) return { data: null, error: new Error('down') };
       const data = { dash_index: { digests: list(world.editions), book: {} }, dash_theme_pages: list(world.pages),
-        dash_theme_page: world.pages.find((x) => x.model === a?.p_model && x.d === a?.p_d) ?? null,
+        dash_theme_page: world.pages.find((x) => x.model === a?.p_model && x.d === a?.p_d && (x.effort || '') === a?.p_effort) ?? null,
         dash_digest: world.editions.find((x) => x.model === a?.p_model && x.d === a?.p_d) ?? null };
       return { data: k in data ? data[k] : [], error: null }; },
     auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session: { user: { email: 'owner@example.test' } } } }) },
@@ -135,6 +135,27 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   d.querySelector('#prevDay').click();
   await until(() => /Old opus 2026-12-21/.test(body.textContent), 'an old edition alone');
   assert.equal(body.querySelector('.tt-layout'), null);
+
+  // Two efforts on one day: one entry in the date list, max first, a switch between them that he keeps from model to model.
+  const FOUR = ['fable', 'opus'].flatMap((m) => ['max', 'high'].map((x) => page('2026-12-24', m, { effort: x, title: `Page of ${m} at ${x}` })));
+  const t = load('https://desk.test/', { pages: [...FOUR, page('2026-12-23', 'opus', { effort: 'high' }), page('2026-12-22', 'opus')], editions: EDITIONS }), tb = t.d.querySelector('#themesBody');
+  const views = () => [...tb.querySelectorAll('[data-layout]')].map((x) => `${x.textContent}${x.getAttribute('aria-pressed') === 'true' ? '*' : ''}`);
+  await until(() => /Page of fable at max/.test(tb.textContent), 'max first');
+  assert.deepEqual(dates(t), ['2026-12-24', '2026-12-22'], 'one entry a day');
+  assert.deepEqual(views(), ['Max effort*', 'High effort']);
+  assert.match(t.d.querySelector('#digestMeta').textContent, /Viewing 2026-12-24 · max effort · loaded/);
+  tb.querySelector('[data-layout="high"]').click();
+  await until(() => /Page of fable at high/.test(tb.textContent), 'high');
+  assert.deepEqual(views(), ['Max effort', 'High effort*']);
+  press(t, 'opus');
+  await until(() => /Page of opus at high/.test(tb.textContent), 'the same effort of the other model');
+  t.d.querySelector('#prevDay').click();
+  await until(() => /Page of opus, 2026-12-23/.test(tb.textContent), 'a day with one effort');
+  assert.equal(tb.querySelector('.tt-layout'), null);
+  assert.match(t.d.querySelector('#digestMeta').textContent, /· high effort ·/);
+  t.d.querySelector('#prevDay').click();
+  await until(() => /Old opus 2026-12-22/.test(tb.textContent), 'as emailed');
+  assert.deepEqual(views(), ['New layout', 'As emailed*']);
 
   // A page that cannot be read says so and can be tried again; a page list that cannot be read leaves the old editions, with a note.
   const e = load('https://desk.test/?view=themestest', { pages: PAGES, editions: EDITIONS, storage: { tab: 'themestest' } }), eb = () => e.d.querySelector('#themesBody').textContent;
