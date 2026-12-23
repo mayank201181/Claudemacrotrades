@@ -3112,14 +3112,20 @@ a compliance view). Details in `docs/history.md`.
     and key lines, and most newsletters were read only in the inbox sweep's summary. Now every transcript is in a reader's pack, every
     newsletter is opened, and `themes_new/tools/topup.py` fetches just before the run the videos whose captions were not ready at
     04:20 (123 on 23 Dec). 69 videos of that day have no captions at all; they are listed by title. No screening rule may come back.
-    TONIGHT 22:08 SGT (owner 05:48): the same day once more at MAX effort with about 40 readers (`opus_max_task.md`, a second email),
-    now on the complete sources (`runs/2026-12-23/in_all`), then high and max side by side. The two differ in effort AND in sources, so
-    the comparison marks what came only from the added ones.
-    THURSDAY 24 DEC (planned after his question of 05:49): Opus and Fable, both in the new format at high effort on all sources, unless
-    he says otherwise. SET UP: sources frozen 07:00 to 07:25 (`themes_new/MORNING.md`), Opus starts 07:25 in a fresh thread, Fable in its
-    own thread, two emails between about 08:45 and 09:30. The four old tasks stay off: DO NOT FIRE OR REPAIR THEM ON 24 DEC EITHER; no
-    `dash.digests` rows, the red banner and the "no Takeaways" alert are expected again. The daily comparison (09:41) compares the two
-    pages, the 13:00 and 19:00 lists read them (dated notes in both instructions). If the old editions are wanted again, the same four tasks can be switched on from a thread (tried on the backstop).
+    THURSDAY 24 DEC (owner 23 Dec, 10:45 SGT; replaces the max run of that evening, which was cancelled, and the high-effort plan):
+    only the new format, Opus 5.6 and Fable 5.2, both at MAX effort, one prompt for both (`themes_new/runs/2026-12-24/task_max.md`),
+    the same frozen sources, neither sees the other's page. "Then we decide from tomorrow onwards" which model; max against high is
+    for a later day. Both start at 05:38 with the night's transcripts (frozen 05:20 to 05:35) and take the rest at about 07:20
+    (`themes_new/MORNING.md`); two emails between about 09:00 and 09:30. Expected use, a guess: 6 to 10 points of the weekly allowance
+    for Opus, 10 to 20 for Fable. The four old tasks stay off: DO NOT FIRE OR REPAIR THEM ON 24 DEC EITHER; no `dash.digests` rows,
+    the red banner and the "no Takeaways" alert are expected again. The daily comparison (09:41) compares the two pages, the 13:00 and
+    19:00 lists read them (dated notes in both instructions). If the old editions are wanted again, the same four tasks can be
+    switched on from a thread (tried on the backstop).
+    WHAT WAS READ (owner 10:42: "ensure tomorrow onwards everything is read to the end"). On 23 Dec 469 of 810: the rest were 274
+    transcripts, 12 central bank and ministry pages, 54 web searches counted as sources and one overwritten digest. Now
+    `themes_new/tools/official.py` fetches the official lists beforehand (30 of 37 open; Bank Negara, BSP, RBNZ, Bank of Thailand,
+    Riksbank, Korea's finance ministry and UKMTO refuse or show nothing and are searched instead), searches are counted apart, and the page
+    names every source that could not be read, with the reason.
     OPEN:
     - Migration 055 (PR #887, `supabase/migrations/055_themes_test_put.sql`: how the finished pages get into `dash.themes_test`) is on
       `main` but NOT APPLIED. Owner's card yes 23 Dec 09:57 SGT; the database's own confirmation then timed out unanswered. He was asked
