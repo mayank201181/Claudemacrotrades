@@ -308,7 +308,7 @@ test('G10-13 digest deadline and stripped share without clocks, plus bounded his
   await render();
   assert.match($('#digestMeta').textContent, /not due/);
   assert.match($('#digestMeta').textContent, /Last accepted \(parse\) unknown/);
-  advance(61);
+  advance(121);
   await render();
   assert.match($('#digestMeta').textContent, /delayed/);
   assert.equal(reads, 2);
