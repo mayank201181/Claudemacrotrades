@@ -279,6 +279,9 @@ def bars(mp, meta, raw, now, cal, ny_cut):
     return dates, [r[4] for r in rows], [r[5] for r in rows]
 
 
+UNSETTLED = ", last trade"      # said of a future when its settlement was not out for the edition
+
+
 def settlements(mp, symbols):
     """{contract: the last settlement its exchange has published}. Yahoo carries it as the previous close."""
     out = {}
@@ -294,7 +297,7 @@ def settlements(mp, symbols):
 
 
 def settled(mp, meta, raw, now, price):
-    """bars() of a futures contract, with the exchange's settlement as the last close.
+    """bars() of a futures contract with the exchange's settlement as the last close, then UNSETTLED if it is not.
 
     Yahoo's older rows are settlements, but the newest one is a live quote. Until the 18:00 New York reopening it is the
     day's last trade, which for coffee comes an hour after the settlement. From then on it belongs to the next day and
@@ -302,17 +305,20 @@ def settled(mp, meta, raw, now, price):
     instead of -2.3%. price: the contract's settlement (settlements), the day's own until the next one is struck.
     """
     local = lambda stamp: datetime.fromtimestamp(stamp, mp.NY)  # noqa: E731
-    reopened = lambda stamp: local(stamp).hour >= 18  # noqa: E731
-    if meta.get("regularMarketTime") and reopened(meta["regularMarketTime"]):
-        meta = dict(meta, regularMarketTime=None)
-    dates, closes, volumes = bars(mp, meta, [r for r in raw if not reopened(r[0])], now, "US", True)
+    quoted, evening = meta.get("regularMarketTime") or 0, lambda stamp: local(stamp).hour >= 18
+    dates, closes, volumes = bars(mp, dict(meta, regularMarketTime=None) if evening(quoted) else meta,
+                                  [r for r in raw if not evening(r[0])], now, "US", True)
     day, here = mp.expected_session(now, None, ny_cut=True, cal="US"), local(now)
     trading = here.date() != day and here.weekday() < 5 and not mp.closed("US", here.date())
-    if price and dates and dates[-1] in (day, mp.prev_weekday(day, "US")) and not (trading and here.hour >= 11):
-        n = len(dates) - (dates[-1] == day)
-        if not math.isclose(price, closes[n - 1], rel_tol=1e-6):    # else it is still the one of the day before
-            dates, closes, volumes = dates[:n] + [day], closes[:n] + [price], (volumes + [0])[:n + 1]
-    return dates, closes, volumes
+    if not dates or dates[-1] not in (day, mp.prev_weekday(day, "US")) or trading and here.hour >= 11:
+        return dates, closes, volumes, ""
+    n, reopening = len(dates) - (dates[-1] == day), datetime(day.year, day.month, day.day, 18, tzinfo=mp.NY).timestamp()
+    # Yahoo first still shows the settlement of the day before, which this one can repeat. Two hours after the
+    # reopening it has moved on.
+    moved = quoted >= reopening and here.hour not in (18, 19) or not math.isclose(price or 0, closes[n - 1], rel_tol=1e-6)
+    if price and moved:
+        return dates[:n] + [day], closes[:n] + [price], (volumes + [0])[:n + 1], ""
+    return dates, closes, volumes, UNSETTLED if dates[-1] == day else ""
 
 
 def pick(books):
@@ -362,20 +368,20 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
         books = {s: b for s in listed(root, today) if (b := read(s))}
         best = pick(books)
         return best and made(root, "Commodities", FUTURES[root][2], dict(asset_class="Commodities", unit="price"),
-                             *books[best][:2], SGX.get(root, "XCME"), best.split(".")[0])
+                             *books[best][:2], SGX.get(root, "XCME"), best.split(".")[0] + "".join(books[best][3:]))
 
     def far(root):
         symbol = f"{root}Z{(today.year + 1) % 100:02d}"
         got = load(symbol + ".NYM")
         return got and made(root + "Z", "Commodities", f"{FUTURES[root][2]}, December {today.year + 1}",
-                            dict(asset_class="Commodities", unit="price"), *got[:2], "XCME", symbol)
+                            dict(asset_class="Commodities", unit="price"), *got[:2], "XCME", symbol + got[3])
 
     def policy(root):
         for year in (feeds.policy_year(today), today.year):     # Yahoo lists fourteen months ahead
             symbol = f"{root}Z{year % 100:02d}"
             if got := load(symbol + ".CBT"):
                 return made(root + "Z", "Rates", f"US fed funds, December {year}", feeds.BP, got[0],
-                            [-100 * x for x in got[1]], "XCME", symbol)
+                            [-100 * x for x in got[1]], "XCME", symbol + got[3])
 
     def fund(symbol):
         got = load(symbol, True, False)

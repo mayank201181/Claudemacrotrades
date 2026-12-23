@@ -191,6 +191,102 @@ def test_yahoo_equity_futures_bar_after_the_reopen_is_not_a_close(monkeypatch):
     assert [r[0] for r in sources._yahoo_daily("ES=F", days[0], days[1], now)[0]] == ["2026-12-11", "2026-12-14"]
 
 
+def _ny(day, hour=0, minute=0):
+    return int(pd.Timestamp(2026, 12, day, hour, minute, tz="America/New_York").timestamp())
+
+
+def _yahoo(monkeypatch, charts, settled):
+    """Yahoo with these daily charts, {symbol: (rows of (time, open, high, low, close), quote time)}, and settlements."""
+    def answer(url, **_):
+        if "/spark?" in url:
+            return json.dumps({k: {"previousClose": v} for k, v in settled.items() if k.replace("=", "%3D") in url}).encode()
+        name = url.split("/chart/")[1].split("?")[0].replace("%3D", "=")
+        rows, quoted = charts[name]
+        midnight = _ny(pd.Timestamp(rows[-1][0], unit="s", tz="America/New_York").day)
+        index = name == "DX-Y.NYB"
+        meta = dict(exchangeName="NYB" if index else "CMX", instrumentType="INDEX" if index else "FUTURE",
+                    regularMarketTime=quoted, regularMarketPrice=rows[-1][4],
+                    currentTradingPeriod={"regular": {"start": midnight, "end": midnight + 86399}})
+        quote = dict(zip(("open", "high", "low", "close"), map(list, zip(*(r[1:] for r in rows)))))
+        return _chart(name, "America/New_York", [r[0] for r in rows], quote, meta)
+    monkeypatch.setattr(sources.transport, "get_bytes", answer)
+
+
+def _front(specs, key, now):
+    ctx = sources.Context([specs[key]], "2026-12-18", "2026-12-22", False)
+    ctx.now = pd.Timestamp(now, unit="s", tz="UTC")
+    got = sources.fetch(ctx, dict(specs[key], second_feed=""), "2026-12-18", "2026-12-22")
+    return [[int(r[0][-2:]), *r[1:]] for r in got["primary"]][-2:], got.get("held_session")
+
+
+def test_a_front_future_ends_on_the_settlement_of_its_listed_contract(monkeypatch, specs):
+    # 22 December 2026 after the 18:00 reopening: the day's bar has the evening's open, high and low and no close.
+    evening = _ny(22, 18, 20)
+    past = [(_ny(18), 98, 101, 97, 100), (_ny(21), 100, 102, 99, 101)]
+    late = (evening, 99.2, 99.5, 99, 99.4)
+    blank, day = (_ny(22), 99.2, 99.5, 99, None), (_ny(22), 101, 103, 97, 98.5)
+    charts = {"SI=F": ([*past, blank, late], evening), "SIH27.CMX": ([*past, day, late], evening)}
+    settled = {"SI=F": 98.5, "SIF27.CMX": 98.1, "SIH27.CMX": 98.5}
+    _yahoo(monkeypatch, charts, settled)
+    assert _front(specs, "SILVER_FUT", evening) == ([[21, 100, 102, 99, 101], [22, 101, 103, 97, 98.5]], None)
+    # Neither chart has the day yet: the settlement alone.
+    charts["SIH27.CMX"] = charts["SI=F"]
+    assert _front(specs, "SILVER_FUT", evening) == ([[21, 100, 102, 99, 101], [22, None, None, None, 98.5]], None)
+    # Yahoo's settlement is still the one of the session before.
+    settled.update({"SI=F": 101, "SIH27.CMX": 101})
+    assert _front(specs, "SILVER_FUT", evening)[1] == "2026-12-22"
+
+
+def test_a_front_future_between_two_contracts_keeps_its_own_bar_or_waits(monkeypatch, specs):
+    evening = _ny(22, 18, 20)
+    december = [(_ny(18), 97, 100, 96, 99), (_ny(21), 99, 101, 98, 100)]
+    march = [(_ny(18), 98, 101, 97, 100), (_ny(21), 100, 102, 99, 101), (_ny(22), 101, 103, 97, 98.5)]
+    late = (evening, 99.2, 99.5, 99, 99.4)
+    charts = {"SI=F": ([*december, (_ny(22), 99.2, 99.5, 99, None), late], evening), "SIH27.CMX": ([*march, late], evening)}
+    _yahoo(monkeypatch, charts, {"SI=F": 98.5, "SIH27.CMX": 98.5})
+    assert _front(specs, "SILVER_FUT", evening) == ([[18, 97, 100, 96, 99], [21, 99, 101, 98, 100]], "2026-12-22")
+    charts["SI=F"] = [*december, (_ny(22), 100, 102, 96, 97.6), late], evening
+    assert _front(specs, "SILVER_FUT", evening) == ([[21, 99, 101, 98, 100], [22, 100, 102, 96, 97.6]], None)
+    # The first day on March: the same high and low. Coffee and cocoa do not reopen in the evening.
+    charts["SI=F"] = [*december, (_ny(22), 100.5, 103, 97, 98.9)], _ny(22, 13, 29)
+    charts["SIH27.CMX"] = [*march[:2], (_ny(22), 101, 103, 97, 98.9)], _ny(22, 13, 29)
+    assert _front(specs, "SILVER_FUT", evening) == ([[21, 99, 101, 98, 100], [22, 101, 103, 97, 98.5]], None)
+
+
+def test_a_quiet_future_has_only_the_bar_of_the_evening(monkeypatch):
+    past = [(_ny(18), 95, 97, 94, 96), (_ny(21), 96, 97, 95, 96)]
+    charts = {"ZQG27.CBT": ([*past, (_ny(22), 96.5, 96.5, 96.5, 96.5)], _ny(22, 18, 40))}
+    _yahoo(monkeypatch, charts, {})
+    read = lambda now, price: [r[4] for r in sources._yahoo_daily(  # noqa: E731
+        "ZQG27.CBT", date(2026, 12, 18), date(2026, 12, 22), pd.Timestamp(now, unit="s", tz="UTC"), price)[0]]
+    assert read(_ny(22, 18, 50), 96.25) == [96, 96, 96.25]
+    # Unchanged, or still the settlement of the session before? After two hours it is the day's own.
+    assert read(_ny(22, 18, 50), 96) == [96, 96]
+    assert read(_ny(22, 20, 10), 96) == [96, 96, 96]
+
+
+def test_two_hours_count_from_the_reopening_on_sunday_too(monkeypatch):
+    sunday = _ny(20, 18, 20)
+    bars = [(_ny(17), 98, 101, 97, 100), (_ny(18), 100, 102, 99, 101), (sunday, 101.2, 101.5, 101, 101.4)]
+    _yahoo(monkeypatch, {"SIH27.CMX": (bars, sunday)}, {})
+    read = lambda now, price: [r[4] for r in sources._yahoo_daily(  # noqa: E731
+        "SIH27.CMX", date(2026, 12, 17), date(2026, 12, 18), pd.Timestamp(now, unit="s", tz="UTC"), price)[0]]
+    assert read(_ny(20, 18, 25), 101.3) == [100, 101.3]
+    assert read(_ny(20, 18, 25), 100) == [100, 101]       # still Thursday's settlement
+    assert read(_ny(20, 20, 10), 100) == [100, 100]       # Friday's, unchanged
+
+
+def test_the_dollar_index_asks_for_its_own_settlement(monkeypatch, specs):
+    evening = _ny(22, 20, 20)
+    past = [(_ny(18), 98, 101, 97, 100), (_ny(21), 100, 102, 99, 101)]
+    charts = {"DX-Y.NYB": ([*past, (_ny(22), 99.2, 99.5, 99, None), (evening, 99.2, 99.5, 99, 99.4)], evening)}
+    settled = {}
+    _yahoo(monkeypatch, charts, settled)
+    assert _front(specs, "DXY", evening) == ([[18, 98, 101, 97, 100], [21, 100, 102, 99, 101]], "2026-12-22")
+    settled["DX-Y.NYB"] = 101.2
+    assert _front(specs, "DXY", evening) == ([[21, 100, 102, 99, 101], [22, None, None, None, 101.2]], None)
+
+
 def test_dukascopy_request_reaches_the_last_complete_hour(monkeypatch, specs):
     # 17:50 New York on a winter weekday: the 16:00-17:00 bar (21:00Z) is complete and must be requested.
     day = date(2026, 12, 15)

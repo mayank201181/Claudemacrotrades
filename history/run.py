@@ -223,8 +223,11 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                          former_id=spec.get("retired_id", key), source=spec["source"])
         return freshness(item, expected, forward, now=now), dict(id=key, **audit)
 
+    # Futures come last. The daily run starts before the 18:00 New York reopening and Yahoo has the settlements after it.
+    order = sorted(range(len(specs)), key=lambda i: str(specs[i].get("symbol")).endswith("=F"))
     with ThreadPoolExecutor(max_workers=8) as pool:
-        series, results = map(list, zip(*pool.map(process, specs)))
+        done = dict(zip(order, pool.map(process, [specs[i] for i in order])))
+    series, results = map(list, zip(*(done[i] for i in range(len(specs)))))
     # An unchanged shard may carry yesterday's reason. Expose only the
     # current allowlisted code, and only on release-aware private indexes.
     for item, result in zip(series, results, strict=True):
