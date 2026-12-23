@@ -217,28 +217,35 @@ def ny(day, hour=0, minute=0):
 
 
 def last_two(rows, quoted, now, price=None):
-    """The last two sessions of a futures contract, from Yahoo's (time, close) rows and the time of its live quote."""
+    """The last two sessions of a futures contract, from Yahoo's (time, close) rows and the time of its live quote, and
+    what the page says of the last one."""
     meta = dict(exchangeTimezoneName="America/New_York", regularMarketPrice=rows[-1][1], regularMarketTime=quoted)
     raw = [(stamp, None, None, None, close, 5) for stamp, close in rows]
-    dates, closes, volumes = moves.settled(marketpack, meta, raw, now, price)
+    dates, closes, volumes, said = moves.settled(marketpack, meta, raw, now, price)
     assert len(dates) == len(closes) == len(volumes)
-    return [(d.day, c) for d, c in zip(dates, closes)][-2:]
+    return [(d.day, c) for d, c in zip(dates, closes)][-2:] + [said] * bool(said)
 
 
 def test_a_future_ends_on_its_settlement_not_on_the_last_trade_or_the_evening():
     old = [(ny(18), 100.0), (ny(21), 101.0)]
     # Reopened at 18:00: the day's own row has the settlement, or is blank, and a second row carries the evening's price.
     evening = ny(22, 18, 21)
-    assert last_two([*old, (ny(22), 98.5), (evening, 99.4)], evening, evening + 60) == [(21, 101), (22, 98.5)]
+    open_ = ", last trade"
+    assert last_two([*old, (ny(22), 98.5), (evening, 99.4)], evening, evening + 60) == [(21, 101), (22, 98.5), open_]
     assert last_two([*old, (ny(22), None), (evening, 99.4)], evening, evening + 60) == [(18, 100), (21, 101)]
     assert last_two([*old, (ny(22), None), (evening, 99.4)], evening, evening + 60, 98.5) == [(21, 101), (22, 98.5)]
     assert last_two([*old, (evening, 99.4)], evening, evening + 60) == [(18, 100), (21, 101)]
     # Not reopened: the row is the last trade.
     coffee = [*old, (ny(22), 99.0)]
     assert last_two(coffee, ny(22, 13, 29), evening, 98.5) == [(21, 101), (22, 98.5)]
-    assert last_two(coffee, ny(22, 13, 29), evening) == [(21, 101), (22, 99)]
+    assert last_two(coffee, ny(22, 13, 29), evening) == [(21, 101), (22, 99), open_]
     # Before the day's settlement is out, Yahoo still gives the one of the day before.
-    assert last_two(coffee, ny(22, 13, 29), evening, 101.00000001) == [(21, 101), (22, 99)]
+    assert last_two(coffee, ny(22, 13, 29), evening, 101.00000001) == [(21, 101), (22, 99), open_]
+    # Fed funds seldom trade in the evening and often settle unchanged: one row, of the evening. After 20:00 it is sure.
+    quiet, traded = [*old, (ny(22), 101.5)], ny(22, 18, 40)
+    assert last_two(quiet, traded, ny(22, 18, 50), 101) == [(21, 101), (22, 101.5), open_]
+    assert last_two(quiet, traded, ny(22, 20, 10), 101) == [(21, 101), (22, 101)]
+    assert last_two(quiet, ny(22, 16, 59), ny(22, 20, 10), 101) == [(21, 101), (22, 101.5), open_]     # as on a Friday
     # A day later the settlement can be the next day's, and that day itself is still trading.
     wednesday = [*old, (ny(22), 98.5), (ny(23, 12), 97.0)]
     assert last_two(wednesday, ny(23, 12), ny(23, 12, 1), 97.2) == [(21, 101), (22, 98.5)]
@@ -247,6 +254,7 @@ def test_a_future_ends_on_its_settlement_not_on_the_last_trade_or_the_evening():
     sunday = ny(20, 18, 30)
     week = [(ny(17), 99.0), (ny(18), 100.0), (sunday, 100.7)]
     assert last_two(week, sunday, sunday + 60, 100.2) == [(17, 99), (18, 100.2)]
+    assert last_two(week, sunday, sunday + 60, 99) == [(17, 99), (18, 100), open_]      # still Thursday's
     assert last_two(week[:-1], ny(18, 16, 59), ny(19, 12), 100.2) == [(17, 99), (18, 100.2)]
 
 
@@ -522,7 +530,7 @@ def test_iron_ore_and_the_far_end_of_the_oil_curve(monkeypatch):
 
     def settled(mp, symbol, raw, now, price):
         assert price == f"{symbol} settles"
-        return contract(symbol)
+        return *contract(symbol), ", last trade" if symbol == "CLZ27.NYM" else ""
     monkeypatch.setattr(moves, "settled", settled)
 
     def renew(kept):
@@ -531,7 +539,7 @@ def test_iron_ore_and_the_far_end_of_the_oil_curve(monkeypatch):
     now = datetime(2026, 12, 22, 12).timestamp()
     rows, missing, kept = moves.outside_rows(date(2026, 12, 21), now, object(), {}, renew, contract)
     assert {(r["name"], r["contract"]) for r in rows} == {("WTI crude", "CLG27"), ("Iron ore, Singapore", "FEFF27"),
-                                                         ("WTI crude, December 2027", "CLZ27"),
+                                                         ("WTI crude, December 2027", "CLZ27, last trade"),
                                                          ("US fed funds, December 2027", "ZQZ27")}
     assert "FEFG27" in asked and all(r["move"][0] for r in rows)
     funds, = (r for r in rows if r["id"] == "ZQZ")

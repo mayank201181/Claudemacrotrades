@@ -113,18 +113,35 @@ def _forming(ticker, meta, zone, now):
     return feeds.forming_day(meta, zone, fetched)
 
 
-def _reopened(ticker, meta, day, close):
-    """Equity index futures (ES, NQ, YM) keep the calendar-day bar live after Globex reopens at 18:00 New York: its
-    close then tracks the next session. Drop it while it equals the live quote stamped after the reopen; Yahoo's
-    metal, energy and rate bars keep their settlement and are unaffected."""
-    if not _futures_clock(ticker, meta):
-        return False
-    tz, hour, minute = FUTURES_CLOSE
-    stamp, price = meta.get("regularMarketTime"), meta.get("regularMarketPrice")
-    if type(stamp) is not int:
-        return False
-    reopen = datetime.combine(day, time(hour + 1, minute), ZoneInfo(tz)).timestamp()
-    return stamp >= reopen and price == close
+def _settlements(symbols):
+    """{symbol: its last settlement}. Yahoo measures a quote from it, and moves on once the next session trades."""
+    url = market.YAHOO.replace("/chart/", "/spark?range=1d&interval=1h&symbols=") + quote(",".join(symbols))
+    got = json.loads(transport.get_bytes(url, timeout=20))
+    return {k: v["previousClose"] for k, v in got.items() if v and v.get("previousClose")}
+
+
+def _same(a, b):
+    return a is not None and b is not None and math.isclose(a, b, rel_tol=1e-6)
+
+
+def _settle(meta, day, prices, before, settlement, apart, now):
+    """The last session's bar of a future, closed on its settlement. No close when that is not known.
+
+    Yahoo's older bars are settlements, but its newest one follows the quote: until the 18:00 New York reopening it is
+    the day's last trade. From then on the next session's bar comes under the old date (apart), and the day's own has no
+    close, with the evening's open, high and low. A future that seldom trades gets the evening's bar alone.
+    """
+    clock = lambda hour, on=day: datetime.combine(on, time(hour), NY)  # noqa: E731
+    stamp, now = meta.get("regularMarketTime"), now.astimezone(NY)
+    after = type(stamp) is int and stamp >= clock(FUTURES_CLOSE[1] + 1).timestamp()
+    if prices[3] is None or after and not apart and _same(meta.get("regularMarketPrice"), prices[3]):
+        prices = [None] * 4
+    if settlement is None or now >= clock(11, day + DAY * (3 if day.weekday() == 4 else 1)):
+        return prices  # by then it can be the next session's
+    # Until Yahoo moves on it is still the one of the session before, which this one can repeat. Two hours after the
+    # reopening it has moved on.
+    moved = after and now.hour not in (18, 19) or before is not None and not _same(settlement, before)
+    return [*prices[:3], settlement] if moved else prices
 
 
 def _settled_close(meta, zone, day):
@@ -140,7 +157,7 @@ def _settled_close(meta, zone, day):
     return float(price)
 
 
-def _yahoo_daily(ticker, start, end, now):
+def _yahoo_daily(ticker, start, end, now, settlement=None):
     if ticker.upper().endswith("=X"):
         raise ValueError("Daily FX is forbidden")
     query = dict(period1=market._epoch(max(start - DAY, date(1900, 1, 1))),
@@ -155,22 +172,27 @@ def _yahoo_daily(ticker, start, end, now):
     active = _forming(ticker, meta, zone, now)
     q = r["indicators"]["quote"][0]
     result = {}
+    bars = [(stamp, list(prices)) for stamp, *prices in zip(r["timestamp"], *(q[k] for k in feeds.OHLC), strict=True)]
     stamps = r["timestamp"]
-    held = None
+    futures, held = _futures_clock(ticker, meta), None
+    evening = {t for t in stamps if futures and datetime.fromtimestamp(t, zone).hour > FUTURES_CLOSE[1]}
+    newest = max((d for t in stamps if t not in evening and (d := datetime.fromtimestamp(t, zone).date())
+                  and (active is None or d < active.date())), default=None)
     # Raw Close only, never Yahoo Adj Close. Distinct from the live quote.
-    for i, (stamp, *prices) in enumerate(zip(stamps, *(q[k] for k in feeds.OHLC), strict=True)):
+    for i, (stamp, prices) in enumerate(bars):
         day = datetime.fromtimestamp(stamp, zone).date()
-        if not start <= day <= end or (active is not None and day >= active.date()):
+        if stamp in evening or not start <= day <= end or (active is not None and day >= active.date()):
             continue
-        if i == len(stamps) - 1:
+        if futures and day == newest:
+            if day == end:
+                before = max((d for d in result if d < day.isoformat()), default=None)
+                before = before and result[before][4]
+                prices = _settle(meta, day, prices, before, settlement, evening or active is not None, now)
             if prices[3] is None:
-                prices[3] = _settled_close(meta, zone, day)
-            elif _reopened(ticker, meta, day, prices[3]):
                 held = day.isoformat()
-                continue
-        if all(v is None for v in prices) and day == max(
-                (datetime.fromtimestamp(t, zone).date() for t in stamps
-                 if active is None or datetime.fromtimestamp(t, zone).date() < active.date()), default=None):
+        elif not futures and i == len(stamps) - 1 and prices[3] is None:
+            prices[3] = _settled_close(meta, zone, day)
+        if all(v is None for v in prices) and day == newest:
             # Yahoo voids the previous session's bar while the next one trades (ASX 200 at 07:50 SGT).
             held = day.isoformat()
         row = _raw(day.isoformat(), prices, signed=ticker.endswith("=F"))
@@ -201,19 +223,31 @@ def _switch(front, contract):
     return [front[first][0]]
 
 
-def _active_roll(ticker, front, meta, end, now):
-    # Yahoo's dated-contract history may vanish on expiry. Accumulate only
-    # verifiable switches while the active contract remains retrievable.
-    label = re.search(r"\b([A-Z][a-z]{2})[ -](?:20)?(\d\d)$", meta.get("shortName", ""))
-    market_id = meta.get("exchangeName")
-    if not label or market_id not in {"NYM", "CMX", "CBT", "NYB", "CME"}:
-        return []
-    month = datetime.strptime(label[1], "%b").month
-    code = ticker[:-2] + "FGHJKMNQUVXZ"[month-1] + label[2] + "." + market_id
-    dated, details = _yahoo_daily(code, end - 150*DAY, end, now)
-    if details.get("shortName") != meta.get("shortName"):
-        return []
-    return _switch(front, dated)
+def _listed(ticker, meta, end, now):
+    """Rows of the listed contract that Yahoo's front is on now: the nearest one with the same settlement.
+
+    The front's short name does not tell. It is cut off for eleven of them, and a delivery late for coffee and cocoa.
+    """
+    codes = [f"{ticker[:-2]}{'FGHJKMNQUVXZ'[n % 12]}{(end.year + n // 12) % 100:02d}.{meta['exchangeName']}"
+             for n in range(end.month - 1, end.month + 11)]
+    settled = _settlements([ticker, *codes])
+    code = next((c for c in codes if _same(settled.get(c), settled.get(ticker))), None)
+    return _yahoo_daily(code, end - 150*DAY, end, now, settled[code])[0] if code else []
+
+
+def _last_session(front, contract, day):
+    """The front, with its session `day` from the listed contract if it was on that contract.
+
+    It was when both have the same bar for the session before, or the same high and low that day. Otherwise the front is
+    changing contracts, only Yahoo knows on which one it spent the day, and its own bar stands.
+    """
+    before = [r for r in front if r[0] < day]
+    own = front[-1] if front and front[-1][0] == day else None
+    listed = {r[0]: r for r in contract}
+    row = listed.get(day)
+    if row and (before and listed.get(before[-1][0]) == before[-1] or own and own[2] and own[2:4] == row[2:4]):
+        return [*before, row]
+    return front
 
 
 def _investing(spec, code, start, end, queue=None):
@@ -477,6 +511,8 @@ def _load(ctx, spec, feed, symbol, start, end, *, warnings=None):
         return _topix()
     if feed == "yahoo":
         rows, meta = _yahoo_daily(symbol, start, end, ctx.now)
+        if meta.get("held_session") and _futures_clock(symbol, meta):  # the dollar index
+            rows, meta = _yahoo_daily(symbol, start, end, ctx.now, _settlements([symbol]).get(symbol))
         if meta.get("held_session") and warnings is not None:
             warnings.append("held_session=" + meta["held_session"])
         return rows
@@ -562,12 +598,16 @@ def fetch(ctx, spec, start, end):
     warnings, rolls, second, prefix = [], [], [], []
     if feed == "yahoo" and ticker.endswith("=F"):
         primary, meta = _yahoo_daily(ticker, lo, hi, ctx.now)
-        if meta.get("held_session"):
-            warnings.append("held_session=" + meta["held_session"])
         try:
-            rolls = _active_roll(ticker, primary, meta, hi, ctx.now)
+            # Yahoo's dated-contract history may vanish on expiry. Accumulate only
+            # verifiable switches while the active contract remains retrievable.
+            contract = _listed(ticker, meta, hi, ctx.now)
+            primary = _last_session(primary, contract, end)
+            rolls = _switch(primary if None not in primary[-1] else primary[:-1], contract)
         except Exception:
             warnings.append("active_contract_unavailable")
+        if meta.get("held_session") and (not primary or primary[-1][0] < meta["held_session"]):
+            warnings.append("held_session=" + meta["held_session"])
     else:
         primary = _load(ctx, spec, feed, ticker, lo, hi, warnings=warnings)
     primary = [r for r in primary if start <= r[0] <= end]

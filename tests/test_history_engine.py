@@ -1,4 +1,5 @@
 """Offline, seeded History checks. Generate observations only in memory."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 import random
@@ -6,6 +7,7 @@ import runpy
 
 import pytest
 
+from history import run
 from history.engine import as_rows, compare, freshness, merge, schedule
 from history.run import refresh
 from history.store import digest, pack, unpack
@@ -106,6 +108,22 @@ class Lab:
             raise TimeoutError
         days = [(date.fromisoformat(end) - timedelta(days=k)).isoformat() for k in range(40, -1, -1)]
         return feeds(i, [k for k in days if date.fromisoformat(k).weekday() < 5], int(self.changed))
+
+
+def test_futures_are_read_last_and_stay_in_their_place(monkeypatch):
+    asked = []
+
+    class Provider(Lab):
+        def fetch(self, ctx, entry, start, end):
+            asked.append(entry["id"])
+            return super().fetch(ctx, dict(entry, symbol="0"), start, end)
+
+    monkeypatch.setattr(run, "ThreadPoolExecutor", lambda max_workers: ThreadPoolExecutor(1))
+    specs = [dict(spec(0), symbol="ES=F"), spec(1), dict(spec(2), symbol="CL=F"), spec(3)]
+    store = Memory()
+    refresh(store, specs, Provider(), "full", "1-1", NOW)
+    assert asked == ["LAB1", "LAB3", "LAB0", "LAB2"]
+    assert [row["id"] for row in unpack(store.index)["series"]] == [s["id"] for s in specs]
 
 
 def test_ten_revisions_outage_and_active_index():
