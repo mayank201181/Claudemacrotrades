@@ -12,7 +12,7 @@ SGT = dt.timezone(dt.timedelta(hours=8))
 
 
 def stub():
-    mp = types.SimpleNamespace()
+    mp = types.SimpleNamespace(FILLED=set())
     mp.NOW = dt.datetime(2026, 12, 14, 22, 4, tzinfo=dt.timezone.utc)
     mp.SGT = SGT
     mp.ASSETS = [("DXY", "DX-Y.NYB", "px"), ("EURUSD", "EURUSD=X", "px"), ("UST10Y", "^TNX", "yld"), ("Brent", "BZ=F", "px"),

@@ -85,7 +85,7 @@ def build(mp):
     for item in mp.A_CHECK:
         label, kind, sym, basis, d_last, d_prev, d1, last, prev = item
         check = "MISMATCH" if failed_labels.get(label, "").startswith("SELF-CHECK FAIL") else (
-            "n/a" if label in failed_labels or basis == "fxday" else "agree")
+            "n/a" if label in failed_labels or basis == "fxday" or (label, d_prev) in mp.FILLED else "agree")
         if basis in ("fx60", "fxday", "fut5", "fut"):
             ctime = dt.datetime.fromtimestamp(mp._ny_cut(d_last), mp.SGT).strftime("%Y-%m-%d %H:%M SGT")
         else:
@@ -101,6 +101,8 @@ def build(mp):
             # check MISMATCH (not a new value) so every reader's existing "MISMATCH is not citable" rule covers it
             notes.insert(0, f"STALE: {stale[label]}; do not cite as the latest close")
             check = "MISMATCH"
+        if (label, d_prev) in mp.FILLED:
+            notes.append(f"{d_prev.isoformat()} is blank in Yahoo's daily file, prior from its previous close or last 5-minute price")
         if label in shut:
             notes.append(shut[label])
         if basis == "fut5":
