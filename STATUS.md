@@ -3301,7 +3301,7 @@ a compliance view). Details in `docs/history.md`.
 136. **Gemini writes themes, not trade ideas (22 and 23 Dec 2026 SGT; owner's ask, thread "Improve Gemini Carbon and Neon
     coverage").** Seven Gemini app prompts changed and read back the same night, no Mac visit, schedules unchanged; first use
     Wed 23 Dec 06:10 SGT.
-    - Carbon 07:05 and Neon 06:35: themes grouped by the age of the news (last 24 hours first, then the second, third and fourth
+    - Carbon and Neon: themes grouped by the age of the news (last 24 hours first, then the second, third and fourth
       day), a source on every item, no forced count, no line on which way the evidence leans, no new trade idea.
     - Marker 06:10 and the Sunday 19:30 structural book: no new Pnn or Snn, unfilled orders void, open trades run to their stop,
       target or time limit with no re-judging. Each close is printed for three days as one fixed row with its exit price. The
@@ -3332,14 +3332,22 @@ a compliance view). Details in `docs/history.md`.
       the reader took the word "closed" in a reason and in a heading below the last card for a close. Two open trades showed as
       closed from 07:39 to 08:09 SGT; they were put back by hand, and the edition posted again leaves them open. Rollback: the
       stub at 9f5621f.
-    - TO DO from Wed 23 Dec 22:05 SGT (his ask of 05:24 SGT: "20 helpers"): more readers in parallel for the three editions, with
-      the count of items given and read in each footer; find out first what a Gemini app task can do. In the same edit: the word
-      OPEN on every open trade, the exact section titles, and a second look for late inputs before Neon writes.
+    - DONE Wed 23 Dec 22:05 to 23:40 SGT (his asks of 05:24 and 22:24 SGT: 20 or 40 helpers, deep read of all items, the new page
+      format), first used Thu 24 Dec. Every edition ends its themes with WHAT WAS READ (given, read to the end, not read and why).
+      Neon (now 06:50, sends by 07:40) and Carbon (now 07:00, sends by 07:48): 27 readers in waves of ten and 5 checkers. A Gemini app
+      run can start ten helpers at a time. Pipeline Neon (PR #17 there, merged 23:40 SGT): about 45 readers, ALSO NOTED for small
+      facts; dry run 23:11 SGT: 30 of 30 sources to the end, 1,315 items, 93 themes, 11 minutes, US$14.8 a run (US$4.3 before; about
+      US$5 of it goes on the transcript files).
+    - NEW, two Gemini app tasks at 05:00 SGT, "Read all transcripts with helpers" and "..., second half": about 40 helpers read every
+      full YouTube and podcast transcript of the day into the Drive Docs `transcript_finds_latest` and `transcript_finds_latest_2`,
+      which all three editions read. Test on 23 Dec: 556 transcripts, last words checked against the files; ten helpers and the
+      writing take 9 to 14 minutes, hence two tasks. Texts: `gemini_themes_not_trades/transcript_reader.txt` and `_2.txt`.
+    - App: the sources of a Gemini theme sit behind a button (PR #933, live 23 Dec 22:42 SGT).
     - KNOWN, NOT FIXED: Gemini marks one structural trade on spot against its forward entry, so its result reads too high; one
       oil trade is held in the app on the rolling front contract while Gemini names a fixed month, so its mark can jump at the roll.
     - Restarting trade ideas: asked once for all books on Tue 29 Dec (item 134).
     CHECKS (scheduled in the thread): Wed 23 Dec 15:45 SGT first Asia sweep, Sun 27 Dec 20:30 SGT
-    structural book, Wed 30 Dec 09:30 SGT the coverage verdict of item 115.
+    structural book, Thu 24 Dec 05:55 and 07:55 SGT the first run with helpers, Wed 30 Dec 09:30 SGT the coverage verdict of item 115.
 
 137. **Attention list: which side of the range (23 Dec 2026 SGT; owner's ask 19:49 SGT, thread "Add Moves subtab to
     Attention").** He could not tell whether a "Weekly Extreme count" row is extreme on the low or the high side: its percentile
