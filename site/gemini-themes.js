@@ -1,7 +1,7 @@
 // Gemini's Takeaways on Themes from 23 Dec 2026 (owner's ask, 22 Dec): one straight page, every theme once, grouped by the
 // age of the news, text open. The edition's section 3 carries the group headings NEW / SECOND DAY / THIRD TO FIFTH DAY /
-// RUNNING LONGER and a headline "THEME <n>: ..." per theme. An edition without them (every one before 23 Dec, and Pipeline
-// Neon) returns null, and app.js draws it the way it always has. The text comes from dash.feeds, cleaned at ingest.
+// RUNNING LONGER and a headline "THEME <n>: ..." per theme. An edition without them (every one before 23 Dec) returns null,
+// and app.js draws it the way it always has. The text comes from dash.feeds, cleaned at ingest.
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const flat = (n) => (n?.textContent || '').replace(/\s+/g, ' ').trim();
@@ -15,7 +15,7 @@
   // What may follow a group's name on its heading line: a bracket, a count, punctuation. Anything else is a sentence.
   const AFTER = /^\s*(?:\([^)]*\))?[\s:·|,—–-]*(?:\(?\d{1,3}\)?)?\s*(?:themes?|items?|stories)?[\s.:)]*$/i;
   const THEME = /^THEME\s*(\d{1,3})(?!\d)\s*[:.)—–-]*\s*/i;
-  const TAIL = /^(?:MOVED WITHOUT A CLEAR REASON|ASIA RADAR)\b/i;
+  const TAIL = /^(?:MOVED WITHOUT A CLEAR REASON|ASIA RADAR|ALSO NOTED|WHAT WAS READ)\b/i;
   const TITLE_MAX = 400;
 
   const blank = (n) => n.nodeType === 8 || (n.nodeType === 3 && !n.nodeValue.trim());
@@ -114,12 +114,39 @@
     return { lead, groups: groups.filter((g) => g.items.length || (g.sub && flat(g.sub))), tail };
   }
 
-  const META = /^(?:why here|next|sources?|also in attention)\s*:/i;
+  const META = /^(?:why here|next|sources?|also in attention|what is new|priced)\s*:/i;
+  // From 24 Dec the sources say who and what each one said, so they sit behind a button, as on the Claude pages.
+  function foldSources(body) {
+    const w = document.createTreeWalker(body, 4);
+    let at = null, i = -1;
+    for (let t = w.nextNode(); t; t = w.nextNode()) {
+      const m = t.nodeValue.match(/(^|[\s·|])Sources?\s*:\s*/);
+      if (m) { at = t; i = m.index; }
+    }
+    if (!at) return;
+    let line = at.parentElement;
+    while (line !== body && !BLOCK.test(line.nodeName)) line = line.parentElement;
+    if (/^(TD|TH|TR|TABLE|TBODY|LI)$/.test(line.nodeName)) return;
+    const r = document.createRange(); r.setStart(at, i); r.setEnd(line, line.childNodes.length);
+    const rich = document.createElement('div'); rich.className = 'rich'; rich.appendChild(r.extractContents());
+    const t = firstText(rich); if (t) t.nodeValue = t.nodeValue.replace(/^[\s·|]*Sources?\s*:\s*/, '');
+    if (!flat(rich)) return;
+    const n = rich.querySelectorAll('a[href]').length;
+    const box = document.createElement('details'); box.className = 'tt-src';
+    box.innerHTML = `<summary><span class="tt-btn">Sources${n ? ` (${n})` : ''}</span></summary>`;
+    box.appendChild(rich);
+    const left = document.createTreeWalker(line, 4);
+    let end = null; for (let x = left.nextNode(); x; x = left.nextNode()) if (x.nodeValue.trim()) end = x;
+    if (end) end.nodeValue = end.nodeValue.replace(/[\s·|]+$/, '');
+    if (line === body) body.appendChild(box); else line.after(box);
+    if (line !== body && !flat(line)) line.remove();
+  }
   // The small line under a theme (why it is here, next date, sources), and a button on its Attention tag.
   function dress(body, canGo) {
     for (const e of body.querySelectorAll('p,div,span,small')) {
       if (META.test(flat(e)) && !e.querySelector('p,div')) e.classList.add('gt-meta');
     }
+    foldSources(body);
     if (canGo) {
       const w = document.createTreeWalker(body, 4), hits = [];
       for (let t = w.nextNode(); t; t = w.nextNode()) if (/also in attention\b/i.test(t.nodeValue)) hits.push(t);

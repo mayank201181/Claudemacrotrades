@@ -77,6 +77,19 @@ async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) retu
   assert.equal(out.querySelectorAll('.gt-meta').length, 2);
   assert.doesNotMatch(out.textContent, /60 SECONDS|MACRO TAKEAWAYS header/, 'the one-line summary section and the mail header are left out');
   assert.equal([...out.querySelectorAll('.section-grid summary')].map((x) => x.textContent).join(' | '), '8. CROSS-THEME SYNTHESIS & HONEST CAVEATS | 1. TRADE BOOK');
+  // The sources sit behind a button, with what each one said; the rest of the small line stays open.
+  const src = out.querySelector('details.tt-src');
+  assert.equal(src.querySelector('summary').textContent.trim(), 'Sources (1)');
+  assert.equal(src.querySelector('.rich').textContent.trim(), 'News A');
+  assert.match(src.previousElementSibling.textContent.replace(/\s+/g, ' '), /Also in Attention ALPHA, two-year high$/);
+  const said = d.createElement('div');
+  said.innerHTML = G.html(feed('neon', '2026-12-24', `<h3>NEW (last 24 hours)</h3><h4>THEME 1: Alpha</h4><p>Body one.</p>
+    <p>Why here: day 2<br>What is new: a second bank joined<br>Priced: 12bp<br>Sources: <a href="https://news.test/a">News A</a>: up 25bp · <a href="https://news.test/b">Pod B, a guest</a>: no more this year</p>
+    <h4>THEME 2: Beta</h4><p>The data sources: a survey. <b>Sources:</b> none given</p><p><b>ALSO NOTED</b></p><p>Small fact</p><p><b>WHAT WAS READ</b></p><p>YouTube: 9 of 9</p>`));
+  same([...said.querySelectorAll('.tt-src')].map((x) => x.querySelector('.rich').textContent.replace(/\s+/g, ' ').trim()), ['News A: up 25bp · Pod B, a guest: no more this year', 'none given']);
+  assert.match(said.querySelector('.gt-meta').textContent, /What is new: a second bank joinedPriced: 12bp/);
+  assert.match(said.querySelectorAll('.gt-body')[1].textContent, /The data sources: a survey\./, 'only the last label counts');
+  same([...said.querySelectorAll('.gt-tail .gt-body')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()), ['ALSO NOTEDSmall fact', 'WHAT WAS READYouTube: 9 of 9']);
   // Layouts it must leave to the old view.
   assert.equal(G.html(feed('neon', '2026-12-22', OLD_THEMES)), null);
   assert.equal(G.html(feed('neon', '2026-12-22', '<h3>NEW (last 24 hours)</h3><p>No theme headings</p>')), null);
