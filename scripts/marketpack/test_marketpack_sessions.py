@@ -335,6 +335,15 @@ move = (41.76 / 42.285 - 1) * 100
 check("12 1d from 17:00 to 17:00", (str(s["dates"][-1]), round(d1(s["dates"], s["rows"]), 6)), ("2026-12-22", round(move, 6)))
 mp.A_CHECK[:] = [("UST2 fut", "px", "ZTH27.CBT", s["basis"], s["dates"][-1], s["dates"][-2], move)]
 check("12 the self-check measures the same", mp.self_check(now_ts=now), ([], 1))
+full = CHART[("ZTH27.CBT", "60m")]  # the 21st is missing from the hourly bars: no one-day move, and it says why
+CHART[("ZTH27.CBT", "60m")] = (meta, [b for b in full[1] if day_of(b[0] + 7 * 3600) != dt.date(2026, 12, 21)])
+assets, mp.ASSETS = mp.ASSETS, [("UST2 fut", "ZT=F", "px")]
+mp.A_CHECK.clear()
+row = mp.section_a()[0][2]
+check("12 a missing session leaves no 1d", (" | 1d n/a% [n/a] | " in row, "1d n/a: -" in row or "1d n/a: +" in row, "BAR GAP 2026-12-21" in row), (True, True, True))
+check("12 and the self-check does not agree with it", mp.self_check(now_ts=now)[0][0].startswith("SELF-CHECK FAIL UST2 fut"), True)
+mp.ASSETS = assets
+CHART[("ZTH27.CBT", "60m")] = full
 hourly, CHART[("ZTH27.CBT", "60m")] = CHART[("ZTH27.CBT", "60m")], (meta, [])
 s = mp.a_series("UST2 fut", "ZT=F", "px", now)
 check("12 without hourly bars the row says so", (s["basis"], s["flags"]), ("fut", ["daily bars (no hourly ones): 1d can run from a settlement to a last trade"]))

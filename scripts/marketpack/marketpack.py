@@ -571,11 +571,13 @@ def a_series(label, sym, kind, now_ts):
                 hdates, hrows, forming = fx_ny_sessions(yahoo_chart(use, rng="2y", interval="60m")[1], now_ts, cal)
             except Exception:  # noqa: BLE001
                 hdates = []
-            if len(hdates) >= min(60, len(dates)) and hdates[-1] >= dates[-1]:
+            if hdates and len(hdates) >= min(60, len(dates) - 5) and hdates[-1] >= dates[-1]:
                 old = {d: r for d, r in zip(dates, rows) if d < hdates[-60:][0]}  # hourly bars start later: 155 days for Brent
                 by = {**old, **dict(zip(hdates, hrows))}
-                dates, basis, gaps = sorted(by), "fut60", []
+                dates, basis = sorted(by), "fut60"
                 rows = [by[d] for d in dates]
+                days = [dates[-1] - dt.timedelta(days=i) for i in range((dates[-1] - dates[-23:][0]).days, 0, -1)]
+                gaps = [d for d in days if d.weekday() < 5 and not closed(cal, d) and d not in by]  # no hourly bars that day
                 info["forming"] = info["forming"] or forming and (*forming, now_ts)
             else:
                 flags.append("daily bars (no hourly ones): 1d can run from a settlement to a last trade")
