@@ -2941,8 +2941,10 @@ a compliance view). Details in `docs/history.md`.
     "[Opus 5.5]" (Carbon, Neon, "Resolve pre briefing macro seeds", and the email, podcast and YouTube digests); they now say
     "[Opus 5.6]" (or "[Opus 5.5]"), compared after a page reload. Two month-old duplicates (seeds, YouTube) left as they were.
     The Grok crowding check's 22 Dec email read only the Fable edition; the live Grok and ChatGPT prompts were not opened.
-    CHECK 23 Dec: Pipeline Neon, Gemini Carbon and Gemini Neon count the Podcast and YouTube Opus copies.
-    CHECK 22 Dec: the 09:12, 09:37 and 09:57 SGT runs served 5.6.
+    CHECKED 23 Dec: both digests went out as "[Opus 5.6]". Pipeline Neon's footer lists "YouTube: Gemini, Opus 5.6" and
+    "Podcast: Gemini, Opus 5.6". Carbon and Neon print no source list, but both carry two speakers found only in the Opus
+    Podcast digest, not in the Gemini ones. No equally clean marker for the Opus YouTube copy in Carbon or Neon.
+    CHECKED 22 Dec: the 09:12, 09:37 and 09:57 SGT runs all served `claude-opus-5-6`.
 129. **Opus Takeaways on Opus 5.6, identical to Fable (22 Dec 2026 SGT; owner's ask, thread "Make Opus Takeaways identical to
     Fable").** Task `trig_01CWYwDisnMpHgVryxcx8ZDy` runs claude-opus-5-6 with a loader ported from Fable's; subject and labels
     read [Opus 5.6]. The two specs already carried the same instructions; the gaps were five Fable-only rules (R82, R83, R89,
