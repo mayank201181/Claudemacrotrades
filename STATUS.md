@@ -2169,6 +2169,10 @@ a compliance view). Details in `docs/history.md`.
     scope checked: no A, stand aside on all six. B: EM carry (spot only), Bund vs swaps. C: Brent, 10y, ES. D: USDJPY.
     Research tab 23 runs, 98 scans. This thread runs on
     Opus 5.6 since 22 Dec.
+    D09 daily 23 Dec (prompt PR #899, output draft PR #905, ten topics, scope checked: research/d09 only; key counts for
+    the 10y, 2y, 5y, SOX and Brent re-run independently and matched). Scan grade, no confirm run (usage). Main lead:
+    10y yields after consumer confidence falls of 8+ points. Research tab 25 runs, 108 scans. 33% of the weekly limit
+    left at 09:35 SGT (the scan cost 4 points).
     USAGE 22 Dec (his words 18:03 SGT: Astra short, Gemini ample). Measured on the usage page: 39% of the weekly limit left,
     reset early Sun 27 Dec SGT, 1,719 credits unused. A daily scan costs 4.5-7.4%, a confirm run about 3.4%, a large
     one-off study or build 10-16%. Advice given: don't buy more; daily run trimmed to about 12 topics and 2-3 confirm
@@ -2313,6 +2317,13 @@ a compliance view). Details in `docs/history.md`.
     `analogs.yml`. Bundle section 3o prints it and withholds any market whose next close is already due. When an
     exchange has not published its holidays (Mumbai 2027), the job counts weekdays instead. Open: NYSE breadth history
     after Feb 2020 has no free source, so the 80-80 breadth setup is not in the daily job.
+    PR #901 (23 Dec, Codex clear, merged): official sources for 41 markets that had no data: Asian and Brazil FX (ECB
+    reference rates, Fed H.10 earlier history), German curve (Bundesbank), UK curve (Bank of England zip files), WTI and
+    natural gas (EIA user agent), Baa spreads (full FRED file). NOT YET ON THE TAB: the first run (51207757169) failed at
+    08:52 SGT because Yahoo was blank for the 22 Dec S&P 500 close at that hour, and the edition check refused it. The
+    old edition stands. Re-run set for 18:20 SGT 23 Dec, once Asian closes have filled. Still missing after that: five
+    Australian 30Y points (RBA publishes none) and EXV1 while Yahoo has gaps. Gilts stop at 17 Dec until the Bank of
+    England resumes publishing on 4 Jan.
     PR #869 (22 Dec, Codex clear): one market whose Yahoo closes go missing (EXV1, 18 and 21 Dec) is now withheld
     with a reason instead of stopping the whole `analogs.yml` refresh; the six basket markets still stop it. Re-run
     green 20:12 SGT.
