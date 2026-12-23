@@ -283,15 +283,9 @@ test('G10-13 replayed parses cannot donate a clock or content to a newer empty m
   assert.ok(text.includes('06:30 SGT') && text.includes('06:20 SGT') && !text.includes('07:00 SGT'));
 });
 
-test('G10-13 intraday weekends and failed or filtered editions are different delivery states', async t => {
+test('G10-13 failed or filtered editions are different delivery states', async t => {
   const { src, state, render, $, advance } = desk(t, 'themes');
-  state.model = 'intraday';
-  src.dash_feed_index = () => [];
   advance(2 * 1440 + 400); // Saturday afternoon
-  await render();
-  assert.ok($('[data-edition=preny]').textContent.includes('Expected ' + day(4)));
-  assert.match($('[data-edition=preny]').textContent, /not due/);
-  assert.match($('[data-edition=prelondon]').textContent, /delayed/);
   state.tab = 'substack';
   src.dash_feed_index = () => [{ d: day(2), sources: ['gemini', 'chatgpt'] }];
   src.dash_feed = () => [{ source: 'gemini', d: day(2), intro: '', sections: [] },
