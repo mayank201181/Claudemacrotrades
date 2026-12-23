@@ -74,8 +74,8 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Gemini maker feeds checker [Claude] | `trig_01GqDCSFNjqGMhNtgfnAjRym` | 06:12 daily | not set | fresh | on | `docs/gemini_feeds.md` |
 | Feeder: prediction-market odds | `trig_019jXUYgtu3beS5Zt6yxb8tH` | 06:20 daily | not set | thread | on | writes Drive `predmkt_latest` (R12) |
 | MSD brief email (macro-state-db) | `trig_01RrYqBatUV8ZdiGCFBUqtXk` | 06:30 daily | claude-opus-5-6 | fresh | on | `brief.today()` |
-| Macro top list Pre-London 13:00 SGT | `trig_01Fwj9AAktkABvfRmRS8K46Y` | 12:38 daily (10:38 until 16 Dec, briefly 11:38) | not set | thread | on | created 15 Dec on his ask; wakes thread "Set up daily 11am macro top list", which follows project file `top10_11am/prompt.md` (the macro-channel 09:30 top list adapted to include the Asia morning to 11:00), posts in that thread and emails "MACRO TOP LIST [11:00 SGT]"; logs in `top10_11am/`; first run Wed 16 Dec; moved to 12:00 on 16 Dec (Open items 88) |
-| Macro top list Pre-New York 19:00 SGT | `trig_01D9rpF149vKDo8xyZX9mXxh` | 18:38 Mon-Fri | not set | thread | on | created 16 Dec on his ask; same thread and prompt file, 18:00 edition: what changed since noon, Asia close and London so far, set-up for the US session; emails "MACRO TOP LIST [18:00 SGT]" (Open items 88) |
+| Macro top list Pre-London 13:00 SGT | `trig_01Fwj9AAktkABvfRmRS8K46Y` | 12:38 daily (10:38 until 16 Dec, briefly 11:38) | not set | thread | PAUSED 23 Dec 14:08 SGT | created 15 Dec on his ask; wakes thread "Set up daily 11am macro top list", which follows project file `top10_11am/prompt.md` (the macro-channel 09:30 top list adapted to include the Asia morning to 11:00), posts in that thread and emails "MACRO TOP LIST [11:00 SGT]"; logs in `top10_11am/`; first run Wed 16 Dec; moved to 12:00 on 16 Dec (Open items 88) |
+| Macro top list Pre-New York 19:00 SGT | `trig_01D9rpF149vKDo8xyZX9mXxh` | 18:38 Mon-Fri | not set | thread | PAUSED 23 Dec 14:08 SGT | created 16 Dec on his ask; same thread and prompt file, 18:00 edition: what changed since noon, Asia close and London so far, set-up for the US session; emails "MACRO TOP LIST [18:00 SGT]" (Open items 88) |
 | Feeder: input bundle | `trig_01VbyzjwDvSU4QB7nRvtcX9W` | 06:46 daily | not set | thread | on | writes Drive `input_bundle_latest` (`docs/bundle.md`, Open items 82); created 15 Dec, first run 16 Dec |
 | Feeder: closes snapshot | `trig_01UbKEh8MfSbBWyisTB98qud` | 06:04 daily | not set | thread | on | writes Drive `closes_latest` (`docs/closes.md`, Open items 71); created 14 Dec, first run 15 Dec |
 | Feeder: market pack | `trig_01TLpx3Z2fHb3vxvebpFFASG` | 06:38 daily | not set | thread | on | writes Drive `market_pack_latest`; its prompt text still says 06:52 |
@@ -2399,6 +2399,10 @@ a compliance view). Details in `docs/history.md`.
     dash-ingest re-pinned. Migration `045_intraday_feeds.sql` (family check + feeder Gmail spec `toplist`) applied
     16 Dec 17:16 SGT on his card yes; the 13:00 Pre-London email was on Themes by 17:33 SGT (dash.feeds family
     `intraday`, 5 sections). Next: the first Pre-New York edition 19:00 SGT.
+    23 Dec 14:08 SGT: BOTH TASKS PAUSED, not deleted (owner leaning to stop: the updates mainly repeat market moves he
+    can see). Last edition: Pre-London 23 Dec. Restart = switch both tasks on. No other job depends on them. Open: once
+    he confirms, remove the Themes button "Pre-London / Pre-NY" (`site/app.js`, `site/index.html`), which still expects
+    editions at 13:00 and 19:00.
 
 89. **Seasonality tab (15 Dec 2026; owner's ask, thread "Build seasonality tab", from screenshots of his Bloomberg
     seasonality dashboard).** LIVE (PR #544 merged 97cb90a, Codex clear after 3 fixes). `seasonality/build.py` runs as the
