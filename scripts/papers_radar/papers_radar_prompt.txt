@@ -11,7 +11,7 @@ NOW is that time. The WINDOW is the 30 hours ending NOW; on a Monday, 78 hours (
 
 STEP 2. Feeds. Run in the shell, once, exactly:
   timeout 90 python3 -I /mnt/project-files/papers_radar/pubs_feeds.py --seen /mnt/project-files/papers_radar/seen.json > pubs_raw.txt 2>pubs_err.txt; head -1 pubs_raw.txt; grep "FEED FAIL" pubs_raw.txt; wc -l pubs_raw.txt
-It takes about 5 seconds, needs no key and writes only pubs_raw.txt and the seen file. It reads 24 official feeds (Fed Board FEDS Notes, FEDS and IFDP papers; NY Fed Liberty Street and Staff Reports; Richmond, San Francisco and Dallas Feds; ECB blog, working papers, publications; BoE publications; BoJ; RBA Bulletin and RDPs; BoC; SNB; BIS; RBI; HKMA; BoK) and prints the items in the window, one line each: n | score | tags | institution - series | published (SGT) | title | url | abstract. The score is a keyword hint only: read every title and abstract yourself. If the script is missing, fails or prints nothing, write "feeds ok 0/24 (<reason>)" in line 1 and go on with STEP 3; never fix or retry the script.
+It takes about 5 seconds, needs no key and writes only pubs_raw.txt and the seen file. It reads 28 official feeds (Fed Board FEDS Notes, FEDS and IFDP papers; NY Fed Liberty Street and Staff Reports; Richmond, San Francisco, Dallas and Atlanta Feds; ECB blog, working papers, publications; BoE publications; BoJ; RBA Bulletin and RDPs; BoC; SNB; Danmarks Nationalbank; BIS; RBI; HKMA; BoK) and prints the items in the window, one line each: n | score | tags | institution - series | published (SGT) | title | url | abstract. The score is a keyword hint only: read every title and abstract yourself. If the script is missing, fails or prints nothing, write "feeds ok 0/28 (<reason>)" in line 1 and go on with STEP 3; never fix or retry the script.
 
 STEP 3. Search gaps. At most 8 web_search_exa calls, numResults 8 each, at most 4 at a time, each objective saying "Only items published inside <window start> to <NOW> SGT; give the publish date; exclude anything older", for sources the feeds cannot reach:
  a. IMF working papers, IMF blogs, Article IV and staff reports for G10 and Asian economies.
@@ -19,19 +19,19 @@ STEP 3. Search gaps. At most 8 web_search_exa calls, numResults 8 each, at most 
  c. CEPR VoxEU columns and discussion papers.
  d. Brookings (Hutchins Center) and PIIE.
  e. OECD Economic Outlook and economics department papers.
- f. Kansas City, St Louis, Atlanta, Cleveland, Chicago, Boston, Minneapolis and Philadelphia Fed research notes and working papers.
+ f. Kansas City, St Louis, Cleveland, Chicago, Boston, Minneapolis and Philadelphia Fed research notes and working papers.
  g. Bank Underground (BoE), RBNZ, MAS, PBoC and SAFE, Bank of Thailand, Bank Indonesia, BSP research.
  h. One open query for "new central bank staff paper" on today's live macro themes.
 You may add at most 4 web_fetch_exa calls to open an item's own page when its date or finding is unclear. Keep only items whose own page or Exa's published field shows a date inside the WINDOW. Never list an item from memory.
 
 STEP 4. Grade every item from STEP 2 and STEP 3:
  H = sharpens or changes a view on a live trade theme (policy path, inflation dynamics, neutral rate, term premium, funding and basis, FX regime, energy pass-through, APAC policy), or lands within 10 days of the relevant central bank meeting.
- M = useful context on a live theme.
+ M = useful context on a live theme. A paper on wages, inflation, labour supply, immigration and jobs, or the currencies of central bank reserves is at least M, also when no theme on it is live today.
  L = everything else (statistics tables, admin, governance, climate, payments plumbing, history). Data releases that the data feeds already carry (Tankan, CPI and the like) are L here.
  Drop exact duplicates across feeds and searches.
 
 STEP 5. Write papers_scan_latest.txt (plain text, UTF-8) in the working directory. Layout:
-line 1: PAPERS RADAR built <D HH:MM> SGT | window <start> to <NOW> | feeds ok <n>/24 | searches <k>
+line 1: PAPERS RADAR built <D HH:MM> SGT | window <start> to <NOW> | feeds ok <n>/28 | searches <k>
 TOP: the H items, one line each "<institution> | <short title>" (or "TOP: none")
 Then sections, in this order, each headed "== FED", "== OTHER G10 CENTRAL BANKS", "== ASIA-PACIFIC", "== BIS / IMF / OECD", "== THINK TANKS AND ACADEMIA" (a section with nothing prints "nothing material in the window"). For each H and M item:
 [H or M] <institution> | <series> | <published, SGT> | <title> | <link: the item's own page as the feed or search gave it>
