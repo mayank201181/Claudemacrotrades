@@ -3074,7 +3074,7 @@ a compliance view). Details in `docs/history.md`.
       BSP among them) and no row carries a consensus.
     Also in the document: length (about 50,000 words can be about 30,000 with every decision's support kept), evidence weights by
     family instead of by tab, eight controls (tests before anything goes live comes first), and what to fold or retire.
-    CHECKED Wed 23 Dec 09:20 SGT on the morning's files: closes, scanner labels (LEAST SHORT), core PCE lead (42%), futures on one
+    CHECKED Wed 23 Dec about 09:10 SGT on the morning's files: closes, scanner labels (LEAST SHORT), core PCE lead (42%), futures on one
     contract, short-dated vols and the policy-rate warnings are as repaired. No editions ran, so none could be checked. One gap, not
     from the repairs: pack section B (futures volume and open interest) was empty, Yahoo refused the call (429) for longer than the
     built-in 90 seconds of retries.
@@ -3106,18 +3106,26 @@ a compliance view). Details in `docs/history.md`.
     RESULT: sent 07:39 SGT, 77 items (66 of the last 24 hours), 23 readers over 556 transcripts and every desk feed; words and links
     of the sent email equal the page. Grok: 41 finds emails sent in the window, 41 read. About $125 at list prices, about 2 points of
     the weekly allowance. Weak: only 2 items carry an Attention tag. Fixed: a second digest of one kind on one day overwrote the first.
-    TONIGHT 22:08 SGT (owner 05:48): the same frozen sources once more at MAX effort (`opus_max_task.md`, sent as a second email), then
-    high and max side by side.
-    THURSDAY 24 DEC (planned after his question of 05:49): Opus and Fable, both in the new format at high effort, unless he says
-    otherwise. If the old editions are wanted again, the same four tasks can be switched on from a thread (tried on the backstop).
+    EVERY SOURCE IS READ IN FULL (owner 23 Dec, 09:56 SGT: "all of them should be read in 100% ... everything is read and then a
+    decision is made what is information"). 40 or 60 helpers, about 5 points of the weekly allowance a run and an email at 08:30 to
+    09:30 SGT are fine. That morning a word-count rule of the run's own builder had left 328 of the 556 transcripts to their titles
+    and key lines, and most newsletters were read only in the inbox sweep's summary. Now every transcript is in a reader's pack, every
+    newsletter is opened, and `themes_new/tools/topup.py` fetches just before the run the videos whose captions were not ready at
+    04:20 (123 on 23 Dec). 69 videos of that day have no captions at all; they are listed by title. No screening rule may come back.
+    TONIGHT 22:08 SGT (owner 05:48): the same day once more at MAX effort with about 40 readers (`opus_max_task.md`, a second email),
+    now on the complete sources (`runs/2026-12-23/in_all`), then high and max side by side. The two differ in effort AND in sources, so
+    the comparison marks what came only from the added ones.
+    THURSDAY 24 DEC (planned after his question of 05:49): Opus and Fable, both in the new format at high effort on all sources, unless
+    he says otherwise. If the old editions are wanted again, the same four tasks can be switched on from a thread (tried on the backstop).
     OPEN:
     - Migration 055 (PR #887, `supabase/migrations/055_themes_test_put.sql`: how the finished pages get into `dash.themes_test`) is on
-      `main` but NOT APPLIED: the database asks the owner to confirm its `drop table` of an empty staging table. To be asked once,
-      after the reset of 23 Dec 22:00, on one card together with the next line. Until then the pages stay in project files.
+      `main` but NOT APPLIED. Owner's card yes 23 Dec 09:57 SGT; the database's own confirmation then timed out unanswered. He was asked
+      for a one-word ok in the thread. Next try: without its `drop table` line, so that it only adds. Until then the pages stay in
+      project files.
     - PR #891 (Themes test: "What each version had") is live and has no page to show until the pages are loaded.
-    - The weekly sleeve task `trig_01LsdNsJjmWpt5suuvUkhJBC` still runs its own older prompt, which opens new cards. Point it at project
-      file `macro_sleeve/task_prompt.txt` before Sun 27 Dec 19:31 (a change to a scheduled task's prompt was blocked for the thread).
-      The stored prompt also reads 130 calendar days of closes, too few for its 100-session mean; the file is right.
+    - Changed on the same card yes: the Sunday sleeve task `trig_01LsdNsJjmWpt5suuvUkhJBC` now loads project file
+      `macro_sleeve/task_prompt.txt` (opens with the pause of new trades), and the papers radar `trig_01PAx6Ha1ZN3vWhV7SfefUbZ` loads
+      `papers_radar/papers_radar_prompt.txt` (PR #908). CHECK their first runs: Thu 24 Dec 05:40 and Sun 27 Dec 19:31 SGT.
     - R113: both books read Gemini's three daytime sweeps as information. Put in force only if the old editions come back.
     - He chooses the format after he has read the new page; then the rules on layout, the completeness checker, `parse.ts` and the Themes page
       follow.
@@ -3165,11 +3173,17 @@ a compliance view). Details in `docs/history.md`.
     History's stale count. Futures are read last in the run, after 18:00 New York, when the settlements are there.
     A front's daily history goes contract by contract, so its move on the day it changes contract mixes two deliveries (orange
     juice on 22 Dec: -5.3% against -0.8% for one contract). Its intraday history is today's contract all the way back.
-    SAME FAULT, STILL OPEN in the market pack and closes_latest: they set the day's last trade, at 17:00 New York, against the
-    settlement of the day before and call it the settlement session. For 22 Dec closes_latest has silver -1.35%, copper -0.04%,
-    gold -0.55% and natural gas +0.64%; from settlement to settlement the same contracts moved -2.27%, -0.52%, -0.79% and +1.15%.
-    From 14 Mar 2027, when 18:00 in New York is 06:00 SGT, they would read the evening's price. The extremes scanner leaves out a
-    future's bar of the day until midnight New York, so its futures are one session behind every morning.
+    MARKET PACK AND closes_latest (fixed 23 Dec, first build Thu 24 Dec 06:04 SGT): they set the day's last trade against the
+    settlement of the day before and called it the settlement session. Both closes of a named contract are now its 17:00 New York
+    price from hourly bars, as for FX, and the row says it is not the settlement (basis `fut60` in `a_series`; the fallback without
+    hourly bars says so too). For 22 Dec: silver -1.24%, copper -0.32%, gold -0.52%, natural gas +0.93%, WTI +3.31%; from settlement
+    to settlement -2.27%, -0.52%, -0.79%, +1.15% and +3.27%. So the pack and Moves differ on purpose: say which one a quoted move is.
+    At 06:04 the settlements are not out yet, which is why the pack does not use them.
+    YAHOO'S DAILY ROWS ARE NOT ALL SETTLEMENTS: on the last three Fridays checked (4, 11 and 18 Dec; silver, copper, WTI, 10-year
+    note) the daily row equals the last trade before 17:00, not a settlement. A Monday move in Moves and History can therefore still
+    run from a last trade to a settlement. NOT FIXED there (thread "Add Moves subtab to Attention").
+    Still true: the extremes scanner leaves out a future's bar of the day until midnight New York, so its futures are one session
+    behind every morning; it prints the date.
     YAHOO'S HOURLY FX is not final on the evening of the day: the pairs that History closes from it (Latin America, Korea, Taiwan,
     Hungary) keep changing in their 16:00 to 17:00 bar. USDCOP's move of 22 Dec read 1.08%, 1.29% and 0.90% in three reads of one
     evening. The next day's run puts them right.
