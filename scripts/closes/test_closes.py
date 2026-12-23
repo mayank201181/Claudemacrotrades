@@ -38,6 +38,24 @@ def stub():
     return mp
 
 
+def test_normal_day():
+    mp = stub()
+    days = [dt.date(2026, 11, 1) + dt.timedelta(d) for d in range(23)]
+    fx = [1.0, 2.0]  # an old jump outside the last 20 sessions does not count
+    while len(fx) < 23:
+        fx.append(fx[-1] * 1.01)
+    mp.FXNY = {"EURUSD": {d.isoformat(): c for d, c in zip(days, fx)}}
+    mp.BARS = {"UST10Y": [(0, 0, 0, 0, 4 + 0.05 * (i % 2)) for i in range(30)], "Silver": [(0, 0, 0, 0, 40.0)] * 12,
+               "WTI": [(0, 0, 0, 0, 80 + 0.8 * (i % 2)) for i in range(30)]}
+    mp.BARS["CSI300"] = mp.BARS["WTI"]  # bars of another index do not stand for it
+    parts = closes.build(mp)
+    normal = closes.normal_days(mp, parts[1])
+    assert normal == {"EURUSD": 1.0, "UST10Y": 5.0, "WTI": 1.0}  # silver has too few bars
+    text = closes.render(*parts, len(mp.ASSETS), normal)
+    assert "EURUSD 1.0% · UST10Y 5.0bp · WTI 1.0%" in text.splitlines()
+    assert "## NORMAL DAY" not in closes.render(*parts, len(mp.ASSETS))
+
+
 def test_render():
     mp = stub()
     parts = closes.build(mp)
@@ -66,4 +84,5 @@ def test_render():
 
 if __name__ == "__main__":
     test_render()
+    test_normal_day()
     print("ok")
