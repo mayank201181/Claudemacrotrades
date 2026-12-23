@@ -23,7 +23,9 @@ email on the inputs of 22 Dec gave 75 to 82 themes from 260 to 303 stories; the 
 check and the dashboard parser. Those runs also showed three older faults, all fixed: tactical trades missing since the Marker
 changed its row format, CFTC positioning dropped since the CFTC went to two reports a week, and Friday's US yields printed as
 Monday's closes because the Marker now refreshes only the JSON block of its state file. The dashboard fix that records how
-Gemini's trades close (PR #882) is built and reviewed, and waits for his yes because it changes the record.
+Gemini's trades close (PR #882) went live at 05:17 SGT on his yes. The first morning (Wed 23 Dec) brought 35, 93 and 26 themes
+from Neon, Pipeline Neon and Carbon, one email each. Carbon's new card layout has no OPEN, and the reader took "closed" in a
+reason and in a heading for a close: two open trades were put back at 08:09 SGT and the reader corrected (PR #900).
 
 **23 Dec 2026, SGT night of 22 to 23 Dec: Moves view in Attention.** He asked at 22:47 SGT for the biggest vol-adjusted moves
 across about 200 markets, on 1, 2, 5, 10 and 20 days, with volatility taken from the average daily move of the last month or
