@@ -3102,7 +3102,7 @@ a compliance view). Details in `docs/history.md`.
     banner on the site and the Apps Script "no Takeaways" alert are all expected. If the new page fails, this thread alone starts
     the Opus edition as the fallback. Instruction: project files `themes_new/tools/task.md`, today's run
     `themes_new/runs/2026-12-23/opus_task.md`, email builder and check `themes_new/tools/mail.py`. The daily comparison and the two
-    top lists carry a dated note; two one-off checks of the 23 Dec editions moved to Thursday 09:20 and 09:21.
+    top lists carry a dated note; two one-off checks of the old editions moved to Wed 30 Dec 09:20 and 09:21 (only of use if those editions are on again).
     RESULT: sent 07:39 SGT, 77 items (66 of the last 24 hours), 23 readers over 556 transcripts and every desk feed; words and links
     of the sent email equal the page. Grok: 41 finds emails sent in the window, 41 read. About $125 at list prices, about 2 points of
     the weekly allowance. Weak: only 2 items carry an Attention tag. Fixed: a second digest of one kind on one day overwrote the first.
@@ -3116,7 +3116,10 @@ a compliance view). Details in `docs/history.md`.
     now on the complete sources (`runs/2026-12-23/in_all`), then high and max side by side. The two differ in effort AND in sources, so
     the comparison marks what came only from the added ones.
     THURSDAY 24 DEC (planned after his question of 05:49): Opus and Fable, both in the new format at high effort on all sources, unless
-    he says otherwise. If the old editions are wanted again, the same four tasks can be switched on from a thread (tried on the backstop).
+    he says otherwise. SET UP: sources frozen 07:00 to 07:25 (`themes_new/MORNING.md`), Opus starts 07:25 in a fresh thread, Fable in its
+    own thread, two emails between about 08:45 and 09:30. The four old tasks stay off: DO NOT FIRE OR REPAIR THEM ON 24 DEC EITHER; no
+    `dash.digests` rows, the red banner and the "no Takeaways" alert are expected again. The daily comparison (09:41) compares the two
+    pages, the 13:00 and 19:00 lists read them (dated notes in both instructions). If the old editions are wanted again, the same four tasks can be switched on from a thread (tried on the backstop).
     OPEN:
     - Migration 055 (PR #887, `supabase/migrations/055_themes_test_put.sql`: how the finished pages get into `dash.themes_test`) is on
       `main` but NOT APPLIED. Owner's card yes 23 Dec 09:57 SGT; the database's own confirmation then timed out unanswered. He was asked
