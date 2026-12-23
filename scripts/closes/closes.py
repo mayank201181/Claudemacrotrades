@@ -68,16 +68,16 @@ def build(mp):
         label, kind, sym, basis, d_last, d_prev, d1, last, prev = item
         check = "MISMATCH" if failed_labels.get(label, "").startswith("SELF-CHECK FAIL") else (
             "n/a" if label in failed_labels or basis == "fxday" else "agree")
-        if basis in ("fx60", "fxday", "fut"):
+        if basis in ("fx60", "fxday", "fut60", "fut"):
             ctime = dt.datetime.fromtimestamp(mp._ny_cut(d_last), mp.SGT).strftime("%Y-%m-%d %H:%M SGT")
         else:
             ctime = "session close"
         notes = []
         if sym.endswith("=F"):
             notes.append("continuous future, contract not identified: a 1d change may span a roll")
-        elif basis == "fut" and sym != primary.get(label):
+        elif basis in ("fut60", "fut") and sym != primary.get(label):
             notes.append(f"contract {sym.split('.')[0]}")
-        elif sym != primary.get(label) and basis != "fut":
+        elif sym != primary.get(label) and basis not in ("fut60", "fut"):
             notes.append(f"PROXY: bars from {sym}, not {primary.get(label)}; do not cite as {label}")
         if label in stale:
             # check MISMATCH (not a new value) so every reader's existing "MISMATCH is not citable" rule covers it
@@ -93,7 +93,8 @@ def build(mp):
             close_time=ctime, prior=num(prev), prior_session=d_prev.isoformat(),
             chg_1d=num(d1, 3), unit="bp" if kind == "yld" else "%",
             basis={"fx60": "17:00 New York close from hourly bars", "fxday": "00:00 London daily bar (fallback)",
-                   "fut": "futures settlement session", "day": "exchange session close"}.get(basis, basis),
+                   "fut60": "17:00 New York price from hourly bars, not the settlement",
+                   "fut": "Yahoo daily bar (fallback): settlement or last trade", "day": "exchange session close"}.get(basis, basis),
             source="Yahoo Finance " + sym, check=check, notes="; ".join(notes)))
     seen = {r["label"] for r in rows}
     missing = [label for label, _s, _k in mp.ASSETS if label not in seen]
@@ -122,6 +123,8 @@ HOW = """HOW TO USE (every Macro Takeaways and every Gemini task that prints a m
    Notes that say "market closed" mean a holiday: the row holds that market's last session and is citable with its date.
 2. FX closes are 17:00 New York (the desk's convention). A close-time column names when that session closed in SGT.
    Futures rows name the contract (e.g. BZG27.NYM is Brent Feb-27); never mix two contracts in one 1-day change.
+   Their prices are also 17:00 New York, not the exchange settlement: a settlement-to-settlement move can differ by 1% or
+   more on a volatile day, so say which one a quoted move is.
 3. Yields: UST 5Y/10Y/30Y rows are Yahoo index yields; the US Treasury curve in section K1 is the official one and wins
    for UST levels. Policy rates: section K2 only. Releases: K3 says OUT or DUE by the build clock; never print a number
    for a release that is DUE.

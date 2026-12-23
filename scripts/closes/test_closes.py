@@ -22,6 +22,7 @@ def stub():
                   ("EURUSD", "px", "EURUSD=X", "fx60", d1, d0, 0.2, 1.08, 1.0778),
                   ("UST10Y", "yld", "^TNX", "day", d1, d0, -4.6, 4.883, 4.929),
                   ("Brent", "px", "BZG27.NYM", "fut", sun, d0, -1.8, 83.2, 84.7),
+                  ("Silver", "px", "SIH27.CMX", "fut60", d1, d0, -1.2, 41.76, 42.285),
                   ("CSI300", "px", "000001.SS", "day", d1, d0, -0.6, 3629.1, 3652.7)]
     mp.section_a = lambda: ([
         "DXY | 99.100 | 11 Dec close | 1d +0.10% [0.3] | 1w x | 1m x | up | ext 0.1 | z10 0.1 | run +1 | rv 1.00 | "
@@ -41,12 +42,15 @@ def test_render():
     text = closes.render(*parts, len(mp.ASSETS))
     lines = text.splitlines()
     row = {ln.split(" | ")[0]: ln.split(" | ") for ln in lines if " | " in ln and ln.split(" | ")[0] in
-           ("DXY", "EURUSD", "UST10Y", "Brent", "CSI300")}
+           ("DXY", "EURUSD", "UST10Y", "Brent", "Silver", "CSI300")}
     assert row["EURUSD"][1] == "1.08000" and row["EURUSD"][9] == "agree" and row["EURUSD"][3] == "2026-12-15 06:00 SGT"
     # a holiday row stays citable and carries the reason (22 Dec 2026)
     assert "market closed 2026-12-25: last session 2026-12-14" in row["EURUSD"][10] and "20d HIGH" not in row["EURUSD"][10]
     assert row["UST10Y"][1] == "4.883" and row["UST10Y"][6] == "-4.6bp" and row["UST10Y"][9] == "MISMATCH"
     assert row["Brent"][9] == "MISMATCH" and "WEEKEND" in row["Brent"][10] and "contract BZG27" in row["Brent"][10]
+    # a contract at 17:00 New York says it is no settlement (22 Dec 2026: silver -1.2% against -2.3%)
+    assert row["Silver"][3] == "2026-12-15 06:00 SGT" and row["Silver"][7] == "17:00 New York price from hourly bars, not the settlement"
+    assert row["Silver"][9:] == ["agree", "contract SIH27"]
     assert "PROXY" in row["CSI300"][10]
     assert row["DXY"][9] == "MISMATCH" and "stale by 1 d (last bar 2026-12-11; holiday or late data)" in row["DXY"][10]
     assert "(of which 1 stale)" in lines[0]
@@ -54,7 +58,7 @@ def test_render():
     assert "K1 line" in lines and lines[-1] == "END CLOSES 20261215"
     data = json.loads(lines[-2])
     assert [r["check"] for r in data["rows"] if r["label"] == "DXY"] == ["MISMATCH"]
-    assert len(data["rows"]) == 5 and data["missing"] == ["BTC"]
+    assert len(data["rows"]) == 6 and data["missing"] == ["BTC"]
 
 
 if __name__ == "__main__":

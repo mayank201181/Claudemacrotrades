@@ -290,14 +290,20 @@ def _ny_cut(d):
     return dt.datetime(d.year, d.month, d.day, 17, tzinfo=NY).timestamp()
 
 
-def _partial_session(done, last_t):
+def _half_day(cal, d):
+    """The US futures' short sessions, over by about 13:45 New York: 3 July, Thanksgiving Friday and Christmas Eve."""
+    return cal == "US" and ((d.month, d.day) in ((7, 3), (12, 24))
+                            or d.month == 11 and d.weekday() == 4 and closed(cal, d - dt.timedelta(days=1)))
+
+
+def _partial_session(done, last_t, cal="FX"):
     """A57-011: is the latest elapsed 17:00 New York session cut short? Its last hourly bar must start within 2 hours
     of the cut, or, for a pair whose quotes routinely stop earlier (onshore Asia), no more than 2 hours earlier than
-    its usual stop over the previous 10 sessions."""
+    its usual stop over the previous 10 sessions. A half day may stop four hours early."""
     gap = lambda d: _ny_cut(d) - last_t[d]
     prior = sorted(gap(d) for d in done[-11:-1])
     usual = prior[len(prior) // 2] if prior else 0
-    return gap(done[-1]) > max(2 * 3600, usual + 2 * 3600)
+    return gap(done[-1]) > max(2 * 3600, usual + 2 * 3600, 5 * 3600 if _half_day(cal, done[-1]) else 0)
 
 
 def expected_session(now_ts, tz, ny_cut=False, end_ts=None, cal=None):
@@ -378,11 +384,12 @@ def session_bars(meta, raw, now_ts, ny_cut=False, keep_live=False, cal=None):
     return dates, [by[d] for d in dates], info
 
 
-def fx_ny_sessions(rows, now_ts):
-    """Hourly Yahoo FX rows -> (dates, rows, forming) of 17:00 New York sessions (owner's convention, 6 Dec 2026: FX
-    closes at 17:00 New York everywhere). A bar belongs to the session that ends at the next 17:00 New York; Sunday
-    evening trading belongs to Monday. Only sessions whose 17:00 has passed are returned; the one still trading comes
-    back separately as (date, last price). The thin quotes of 25 December and 1 January make no session."""
+def fx_ny_sessions(rows, now_ts, cal="FX"):
+    """Hourly Yahoo rows -> (dates, rows, forming) of 17:00 New York sessions (owner's convention, 6 Dec 2026: FX
+    closes at 17:00 New York everywhere; US futures too, with cal "US"). A bar belongs to the session that ends at the
+    next 17:00 New York; Sunday evening trading belongs to Monday. Only sessions whose 17:00 has passed are returned;
+    the one still trading comes back separately as (date, last price). A closing day of `cal` makes no session, however
+    thinly it is quoted: 25 December and 1 January in FX, exchange holidays for futures."""
     by, last_t = {}, {}
     for t, o, h, l, c, v in rows:
         if c is None or c != c or c <= 0:
@@ -392,7 +399,7 @@ def fx_ny_sessions(rows, now_ts):
             continue
         if d.weekday() == 6:
             d += dt.timedelta(days=1)
-        if closed("FX", d):
+        if closed(cal, d):
             continue
         o, h, l = (o if o is not None else c), (h if h is not None else c), (l if l is not None else c)
         b = by.get(d)
@@ -401,7 +408,7 @@ def fx_ny_sessions(rows, now_ts):
     done = [d for d in sorted(by) if _ny_cut(d) <= now_ts]
     # A57-011 (_partial_session): a latest elapsed session whose quotes stopped early is left out, so the stale
     # checks see it instead of a mid-session price stamped with the cut.
-    if done and _partial_session(done, last_t):
+    if done and _partial_session(done, last_t, cal):
         done = done[:-1]
     live = [d for d in sorted(by) if _ny_cut(d) > now_ts]
     out = [(int(_ny_cut(d)), by[d][0], by[d][1], by[d][2], by[d][3], 0) for d in done]
@@ -556,6 +563,24 @@ def a_series(label, sym, kind, now_ts):
             flags.append("continuous series, contract not identified: moves may span a roll")
         basis, gaps, ny_cut = ("fut" if fut else "day"), info["gaps"], cut
         sym = use
+        if fut and dates and not use.endswith("=F"):
+            # Yahoo's daily rows of a contract mix prices: settlements Monday to Thursday, last trades on Fridays and on
+            # the newest row. On 22 Dec 2026 silver's 1d read -1.35%, from a settlement to a 17:00 trade; the 17:00 to
+            # 17:00 move was -1.24% and the settlements' -2.27%. So both closes come from the hourly bars, as for FX.
+            try:
+                hdates, hrows, forming = fx_ny_sessions(yahoo_chart(use, rng="2y", interval="60m")[1], now_ts, cal)
+            except Exception:  # noqa: BLE001
+                hdates = []
+            if hdates and len(hdates) >= min(60, len(dates) - 5) and hdates[-1] >= dates[-1]:
+                old = {d: r for d, r in zip(dates, rows) if d < hdates[-60:][0]}  # hourly bars start later: 155 days for Brent
+                by = {**old, **dict(zip(hdates, hrows))}
+                dates, basis = sorted(by), "fut60"
+                rows = [by[d] for d in dates]
+                days = [dates[-1] - dt.timedelta(days=i) for i in range((dates[-1] - dates[-23:][0]).days, 0, -1)]
+                gaps = [d for d in days if d.weekday() < 5 and not closed(cal, d) and d not in by]  # no hourly bars that day
+                info["forming"] = info["forming"] or forming and (*forming, now_ts)
+            else:
+                flags.append("daily bars (no hourly ones): 1d can run from a settlement to a last trade")
         if info["forming"]:
             live = (info["forming"][1], meta.get("regularMarketTime") or info["forming"][2])
         if info.get("live_bar"):
@@ -584,7 +609,8 @@ def section_a():
     out, ok, bad = [], 0, []
     now_ts = NOW.timestamp()
     out.append("## A. PRICE ACTION (Yahoo Finance, delayed; completed sessions only: last = close of the last completed "
-               "session, FX at 17:00 New York from hourly bars, futures on the contract section B picks)")
+               "session, FX and US futures at 17:00 New York from hourly bars, futures on the contract section B picks and "
+               "not at its settlement)")
     out.append("Columns: asset | last close | close time SGT | 1d | 1w | 1m (moves in %, yields in bp; [sigma] = move / "
                "daily sigma(60d) x sqrt(days)) | trend vs MA50/MA200 | ext = (last - MA20)/ATR20 | z10 | run "
                "(+up/-down closes of last 10) | rv10/rv60 | flags (stale by N d = the last bar is older than the "
@@ -610,7 +636,7 @@ def section_a():
             if used != sym.split("|")[0]:
                 st["flags"].insert(0, f"bars from {used}")
             t = s["rows"][-1][0]
-            if s["basis"] in ("fx60", "fxday", "fut"):
+            if s["basis"] in ("fx60", "fxday", "fut60", "fut"):
                 ts = dt.datetime.fromtimestamp(_ny_cut(s["dates"][-1]), SGT).strftime("%d %b %H:%M")
             elif any(x.startswith("live bar") for x in s["flags"]) and s.get("qt"):
                 ts = dt.datetime.fromtimestamp(s["qt"], SGT).strftime("%d %b %H:%M")
@@ -647,8 +673,8 @@ def section_a():
 def recheck_1d(kind, basis, meta, raw, now_ts, last_date, cal=None):
     """The self-check's own short path to a 1d move: closes keyed by session date from a second fetch (range=5d), the
     two most recent at or before the row's last session. -> (1d, last date, previous date) or None."""
-    if basis in ("fx60", "fxday"):
-        dates, rows, _ = fx_ny_sessions(raw, now_ts)
+    if basis in ("fx60", "fxday", "fut60"):
+        dates, rows, _ = fx_ny_sessions(raw, now_ts, "US" if basis == "fut60" else "FX")
         closes = {d: r[4] for d, r in zip(dates, rows)}
     else:
         tz, closes = _tz(meta), {}
@@ -675,7 +701,7 @@ def self_check(fetch=None, now_ts=None):
         try:
             if basis == "fxday":
                 return None  # the fallback basis has no second path
-            meta, raw = (fetch or yahoo_chart)(sym, rng="5d", interval="60m" if basis == "fx60" else "1d", raw=True)
+            meta, raw = (fetch or yahoo_chart)(sym, rng="5d", interval="60m" if basis in ("fx60", "fut60") else "1d", raw=True)
             r = recheck_1d(kind, basis, meta, raw, now_ts, d_last, CAL.get(label))
             if r is None:
                 return f"SELF-CHECK FAIL {label}: the 5-day fetch has fewer than two closes up to {d_last}"
