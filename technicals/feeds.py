@@ -3,10 +3,12 @@
 from __future__ import annotations
 import gzip
 import json
+import math
 import os
 from urllib.parse import quote, urlencode
 from itertools import combinations
 from datetime import timezone, datetime, timedelta
+from zoneinfo import ZoneInfo
 import pandas as pd
 from hybrid import collect, market_sources, transport, duka_guard
 from scripts.trendlabels.trendlabels import checked_overnight, dated_contract, hourly_url
@@ -343,6 +345,22 @@ def forming_day(meta, zone, fetched):
     return pd.Timestamp(start, unit="s", tz="UTC").tz_convert(zone).tz_localize(None).normalize()
 
 
+def quoted_close(meta, zone, day):
+    """The day's close from Yahoo's quote, for the hours in which its newest daily bar has none: US funds and stocks from
+    20:00 New York, when late trading ends, other markets once Yahoo's trading period is on the next session.
+
+    None while the day can still trade: the quote must be of that exchange date, and stamped at the end of its session or
+    after it, unless Yahoo has moved on to a later session."""
+    price, stamp = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    period = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+    start, end = period.get("start"), period.get("end")
+    if not all(type(v) in (int, float) for v in (price, stamp, start, end)) or not math.isfinite(price):
+        return None
+    if start <= stamp < end or datetime.fromtimestamp(stamp, zone).date() != day:
+        return None
+    return float(price)
+
+
 def yahoo_frame(s, root, hourly, *, carry_quiet=True):
     files = sorted(
         (root / "raw" / ("yahoo_hour" if hourly else "yahoo_day") / s).glob("*.gz")
@@ -369,6 +387,9 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
             one = one.loc[one.index < local.tz_localize(None).normalize()]
         if not hourly and len(one) and forming_day(r["meta"], zone, fetched) == one.index[-1]:
             one = one.iloc[:-1]  # A57-016: a candle still trading when fetched is never archived as a close
+        if not hourly and len(one) and r["meta"].get("instrumentType") == "ETF" and pd.isna(one.close.iloc[-1]):
+            # A cash index needs a second source for this (verified_last_close).
+            one.loc[one.index[-1], "close"] = quoted_close(r["meta"], ZoneInfo(zone), one.index[-1].date())
         frames.append(one)
     if not frames:
         raise ValueError("No Yahoo raw response")

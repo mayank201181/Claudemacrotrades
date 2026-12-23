@@ -148,7 +148,8 @@
         'wider spread. Volatility indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses ' +
         'are built from the dollar pairs at that close. Each commodity stays on one futures contract throughout, at the ' +
         'exchange’s settlement, except the London Metal Exchange metals, which are the official 3-month price set at ' +
-        'midday. Bond and equity funds are adjusted for dividends.'),
+        'midday. A row that says “settlement window” was built before the settlement was out: it has the average price of the ' +
+        'minutes in which the exchange sets it, 0.02% away on average. Bond and equity funds are adjusted for dividends.'),
       node('p', '', 'Swap rates come from the trades reported to DTCC: the median of those done on trading venues from 15:00 to ' +
         '17:00 where the swap trades, or of the last three before 17:00. Large private trades at old prices are left out; they ' +
         'can pull a whole-day median 30 to 80bp off the market. Against official yields over the past year the daily change ' +

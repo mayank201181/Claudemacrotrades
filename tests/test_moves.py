@@ -258,6 +258,43 @@ def test_a_future_ends_on_its_settlement_not_on_the_last_trade_or_the_evening():
     assert last_two(week[:-1], ny(18, 16, 59), ny(19, 12), 100.2) == [(17, 99), (18, 100.2)]
 
 
+def test_without_a_settlement_a_future_has_the_price_of_its_window():
+    def last(book, now, *bars, contract="CLG27.NYM"):
+        """The last two closes, and what is said, with these (hour, minute, price) of 22 December in the minute bars."""
+        asked, stamps = [], [ny(22, *b[:2]) for b in bars]
+        price = [b[2] for b in bars]
+        quote = dict(high=price, low=price, close=price, volume=[5] * len(bars))
+
+        def get(url, **_):
+            asked.append(url)
+            return json.dumps(dict(chart=dict(result=[dict(timestamp=stamps, indicators=dict(quote=[quote]))])))
+        mp = SimpleNamespace(get=get, expected_session=marketpack.expected_session, prev_weekday=marketpack.prev_weekday)
+        dates, closes, volumes, said = moves.windowed(mp, contract, book, now)
+        assert len(dates) == len(closes) == len(volumes) and len(asked) == (0 if book == (dates, closes, volumes, said) else 1)
+        return [(d.day, c) for d, c in zip(dates, closes)][-2:] + [said] * bool(said)
+    d, open_, window = [date(2026, 12, x) for x in (18, 21, 22)], ", last trade", ", settlement window"
+    evening, book = ny(22, 18, 24), (d, [100.0, 101.0, 99.0], [7, 7, 7], open_)
+    bars = (9, 0, 97.0), (14, 28, 98.0), (14, 29, 99.0), (14, 30, 90.0), (16, 59, 99.0)
+    assert last(book, evening, *bars) == [(21, 101), (22, 98.5), window]
+    # A blank row counts as well. A day that has its settlement, or closed days ago, is left alone.
+    blank = d[:2], [100.0, 101.0], [7, 7], ""
+    assert last(blank, evening, *bars) == [(21, 101), (22, 98.5), window]
+    settled = (*book[:3], "")
+    assert last(settled, evening, *bars) == [(21, 101), (22, 99)]
+    old = d[:1], [100.0], [7], ""
+    assert last(old, evening, *bars) == [(18, 100)]
+    # An early close: the last trade before the window. No bars, or a contract without a window: the row as it was.
+    assert last(book, evening, *bars[:1]) == [(21, 101), (22, 97), open_]
+
+
+def test_a_future_without_minute_bars_keeps_its_row():
+    refuse = SimpleNamespace(get=None, expected_session=marketpack.expected_session, prev_weekday=marketpack.prev_weekday)
+    book = [date(2026, 12, 21), date(2026, 12, 22)], [101.0, 99.0], [7, 7], ", last trade"
+    for contract in ("CLG27.NYM", "TTFF27.NYM"):
+        assert moves.windowed(refuse, contract, book, ny(22, 18, 24)) is book
+    assert moves.windowed(refuse, "CLG27.NYM", empty := ([], [], [], ""), ny(22, 18, 24)) is empty
+
+
 def test_settlements_come_in_twenties_and_a_refusal_costs_only_its_own(capsys):
     asked = []
 
@@ -532,6 +569,8 @@ def test_iron_ore_and_the_far_end_of_the_oil_curve(monkeypatch):
         assert price == f"{symbol} settles"
         return *contract(symbol), ", last trade" if symbol == "CLZ27.NYM" else ""
     monkeypatch.setattr(moves, "settled", settled)
+    finished = []
+    monkeypatch.setattr(moves, "windowed", lambda mp, symbol, book, now: finished.append(symbol) or book)
 
     def renew(kept):
         kept["front"]["FBTP"] = "20270308"
@@ -542,6 +581,7 @@ def test_iron_ore_and_the_far_end_of_the_oil_curve(monkeypatch):
                                                          ("WTI crude, December 2027", "CLZ27, last trade"),
                                                          ("US fed funds, December 2027", "ZQZ27")}
     assert "FEFG27" in asked and all(r["move"][0] for r in rows)
+    assert sorted(finished) == ["CLG27.NYM", "CLZ27.NYM", "ZQZ27.CBT"]     # one read more a row, none for Singapore
     funds, = (r for r in rows if r["id"] == "ZQZ")
     assert funds["unit"] == "bp" and funds["move"][0] == -100          # a higher price is a lower rate
     assert missing == ["Euro area futures, Korea, Australia, New Zealand and Switzerland"]

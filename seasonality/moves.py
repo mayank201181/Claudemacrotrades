@@ -29,6 +29,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
 
+from scripts.settlement import at_settlement
+
 from . import core, moves_feeds as feeds, moves_swaps
 from .moves_feeds import sessions_between
 
@@ -280,6 +282,7 @@ def bars(mp, meta, raw, now, cal, ny_cut):
 
 
 UNSETTLED = ", last trade"      # said of a future when its settlement was not out for the edition
+WINDOW = ", settlement window"  # and of one that has the price of that window instead (scripts/settlement.py)
 
 
 def settlements(mp, symbols):
@@ -319,6 +322,23 @@ def settled(mp, meta, raw, now, price):
     if price and moved:
         return dates[:n] + [day], closes[:n] + [price], (volumes + [0])[:n + 1], ""
     return dates, closes, volumes, UNSETTLED if dates[-1] == day else ""
+
+
+def windowed(mp, contract, book, now):
+    """What settled() returned, with the price of the day's settlement window when the settlement is not out.
+
+    That can be the state of a whole weekend: on a Friday nothing reopens in the evening.
+    """
+    dates, closes, volumes, said = book
+    day = mp.expected_session(now, None, ny_cut=True, cal="US")
+    if not dates or dates[-1] == day and not said or dates[-1] not in (day, mp.prev_weekday(day, "US")):
+        return book
+    try:
+        price, traded = at_settlement(contract, day, lambda url: mp.get(url, timeout=20))
+    except Exception:  # noqa: BLE001 - no such window, or no bars of a minute: the row stands
+        return book
+    n = len(dates) - (dates[-1] == day)
+    return dates[:n] + [day], closes[:n] + [price], (volumes + [0])[:n + 1], WINDOW if traded else UNSETTLED
 
 
 def pick(books):
@@ -367,12 +387,14 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
         read = (lambda s: sgx(s.split(".")[0])) if root in SGX else load
         books = {s: b for s in listed(root, today) if (b := read(s))}
         best = pick(books)
-        return best and made(root, "Commodities", FUTURES[root][2], dict(asset_class="Commodities", unit="price"),
-                             *books[best][:2], SGX.get(root, "XCME"), best.split(".")[0] + "".join(books[best][3:]))
+        got = best and (books[best] if root in SGX else windowed(mp, best, books[best], now))
+        return got and made(root, "Commodities", FUTURES[root][2], dict(asset_class="Commodities", unit="price"),
+                            *got[:2], SGX.get(root, "XCME"), best.split(".")[0] + "".join(got[3:]))
 
     def far(root):
         symbol = f"{root}Z{(today.year + 1) % 100:02d}"
         got = load(symbol + ".NYM")
+        got = got and windowed(mp, symbol + ".NYM", got, now)
         return got and made(root + "Z", "Commodities", f"{FUTURES[root][2]}, December {today.year + 1}",
                             dict(asset_class="Commodities", unit="price"), *got[:2], "XCME", symbol + got[3])
 
@@ -380,6 +402,7 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
         for year in (feeds.policy_year(today), today.year):     # Yahoo lists fourteen months ahead
             symbol = f"{root}Z{year % 100:02d}"
             if got := load(symbol + ".CBT"):
+                got = windowed(mp, symbol + ".CBT", got, now)
                 return made(root + "Z", "Rates", f"US fed funds, December {year}", feeds.BP, got[0],
                             [-100 * x for x in got[1]], "XCME", symbol + got[3])
 
