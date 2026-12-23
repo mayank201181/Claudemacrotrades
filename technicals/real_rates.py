@@ -143,12 +143,12 @@ def expiry(day):
 
 
 def next_tape(day):
-    # A full New York transaction day ends inside the *next* UTC report.
-    # That report can first be complete at midnight UTC on D + 2.
+    # A New York day closes at 17:00, inside the UTC report of its own date.
+    # That report can first be complete at midnight UTC on D + 1.
     session = day + DAY
     while not sdr_feed.sdr_calendars.is_business_day("USD", session):
         session += DAY
-    return datetime.combine(session + 2 * DAY, time.min, UTC).isoformat()
+    return datetime.combine(session + DAY, time.min, UTC).isoformat()
 
 
 def moves(symbol, source, daily):
@@ -176,7 +176,7 @@ def valid_moves(meta, snapshot_utc=None):
     day = date.fromisoformat(meta["daily"])
     if snapshot_utc:
         stamp = sdr_feed.cutoff(snapshot_utc)
-        if day > clock(stamp) or (sym == SPREAD and day + 2 * DAY > stamp.date()):
+        if day > clock(stamp) or (sym == SPREAD and day + DAY > stamp.date()):
             return False
     sources = (TAPE,) if sym == SPREAD else ("FRED", "US Treasury")
     if (type(move) is not dict or move.get("source") not in sources

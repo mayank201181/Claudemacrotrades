@@ -1,15 +1,17 @@
-from datetime import date
+from datetime import date, time
 from types import SimpleNamespace
 
 import pytest
 
+from technicals import sdr_calendars
 from technicals.sdr_calendars import add_business_days, business_dates, full_local_dates, is_business_day
 from technicals.sdr_coverage import dated_reports, measure, report_paths
 
 
 def test_full_local_days_and_spot_lag_follow_the_rate_market():
     first, last = date(2024, 11, 2), date(2026, 12, 4)
-    assert full_local_dates("USD", first, last) == (first, date(2026, 12, 3))
+    # The last report ends at 19:00 in New York and 18:00 in Mexico City, after the close.
+    assert full_local_dates("USD", first, last) == full_local_dates("MXN", first, last) == (first, last)
     assert full_local_dates("JPY", first, last) == (date(2024, 11, 3), last)
     # London is on GMT at both UTC archive boundaries in this test.
     assert full_local_dates("GBP", first, last) == (first, last)
@@ -17,6 +19,14 @@ def test_full_local_days_and_spot_lag_follow_the_rate_market():
     assert is_business_day("HUF", date(2026, 8, 8))  # MNB's working Saturday
     assert not is_business_day("HUF", date(2026, 8, 21))
     assert add_business_days("MYR", date(2026, 5, 29), 1) == date(2026, 6, 3)
+
+
+def test_a_local_day_waits_for_the_report_that_holds_its_close(monkeypatch):
+    monkeypatch.setattr(sdr_calendars, "CLOSE", time(19))
+    reports = date(2024, 12, 3), date(2026, 12, 4)
+    assert full_local_dates("USD", *reports)[1] == date(2026, 12, 4)
+    assert full_local_dates("MXN", *reports)[1] == date(2026, 12, 3)
+    assert full_local_dates("KRW", *reports)[1] == full_local_dates("EUR", *reports)[1] == date(2026, 12, 4)
 
 
 def test_coverage_includes_zeros_and_the_eighty_percent_boundary():

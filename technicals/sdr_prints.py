@@ -31,7 +31,7 @@ from zoneinfo import ZoneInfo
 from . import sdr_calendars as calendars
 
 VERSION = 5
-LATE, CUT = time(15), time(17)          # local. The close comes from the trades between them
+LATE, CUT = time(15), calendars.CLOSE   # local. The close comes from the trades between them
 VOTES, ENOUGH = 2, 3
 BILATERAL = {"", "BILT", "XOFF", "XXXX", "NONE"}        # platform codes that name no trading venue
 NEAR, FAR = 5, 10                       # bp

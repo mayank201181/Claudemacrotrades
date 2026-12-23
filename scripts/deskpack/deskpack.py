@@ -1036,8 +1036,8 @@ def us_rate_line(doc, now):
                 return None
             if tape:
                 following = dt.datetime.fromisoformat(move["next_tape_utc"])
-                if (end + 2 * day > built.date() or following.utcoffset() != dt.timedelta() or following.time() != dt.time()
-                        or not end + 3 * day <= following.date() <= end + 8 * day or not scalar(move.get("spread_bp"))):
+                if (end + day > built.date() or following.utcoffset() != dt.timedelta() or following.time() != dt.time()
+                        or not end + 2 * day <= following.date() <= end + 7 * day or not scalar(move.get("spread_bp"))):
                     return None
             for n, limit in ((5, 13), (21, 40)):
                 change = move[f"change_{n}_bp"]

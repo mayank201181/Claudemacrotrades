@@ -30,11 +30,11 @@
           a.barType !== 'close-only' || !['fresh','stale'].includes(a.status) ||
           !Number.isInteger(a.sessions_behind) || a.sessions_behind < 0 ||
           !day(a.daily) || a.daily !== a.last_bar_date || m.as_of !== a.daily || a.as_of !== doc.as_of ||
-          through > cutoff || (tape && through + 2*DAY > built) ||
+          through > cutoff || (tape && through + DAY > built) ||
           !(through < expiry && expiry < through + 6*DAY && parts(expiry).hour === '17') ||
           !(tape ? m.source === 'DTCC + US Treasury' : ['FRED','US Treasury'].includes(m.source))) return null;
       const nextTape = stamp(m.next_tape_utc);
-      if (tape && !(through + 3*DAY <= nextTape && nextTape <= through + 8*DAY && nextTape % DAY === 0)) return null;
+      if (tape && !(through + 2*DAY <= nextTape && nextTape <= through + 7*DAY && nextTape % DAY === 0)) return null;
       const lag = window.MacroDeskLagLabel?.(a.daily,id);
       const stale = a.status === 'stale' || a.sessions_behind > 0 || Date.now() >= expiry ||
         !!lag;

@@ -63,6 +63,7 @@ ZONES = {
     "DKK": "Europe/Copenhagen", "ILS": "Asia/Jerusalem", "PLN": "Europe/Warsaw",
 }
 DAY = timedelta(days=1)
+CLOSE = time(17)          # local. The day's rate comes from the trades before it
 
 
 @lru_cache(maxsize=None)
@@ -123,8 +124,9 @@ def add_business_days(currency, day, n):
 
 
 def full_local_dates(currency, first_utc_report, last_utc_report):
-    """Inclusive range of fully observable local dates from whole UTC reports."""
+    """Inclusive range of local dates that whole UTC reports cover, the last one at least until its close."""
     zone = ZoneInfo(ZONES[currency])
     first = datetime.combine(first_utc_report, time.min, UTC).astimezone(zone)
     stop = datetime.combine(last_utc_report + DAY, time.min, UTC).astimezone(zone)
-    return first.date() + (DAY if first.time() != time.min else timedelta()), stop.date() - DAY
+    return (first.date() + (DAY if first.time() != time.min else timedelta()),
+            stop.date() - (DAY if stop.time() < CLOSE else timedelta()))

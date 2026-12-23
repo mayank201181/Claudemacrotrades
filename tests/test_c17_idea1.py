@@ -150,7 +150,7 @@ def test_rate_identity_checks_match_the_displayed_units(registry):
 
 
 def test_utc_tape_cutoff_depth_and_sign_no_synthetic_close(tmp_path, monkeypatch):
-    receipt = dict(as_of=STAMP.isoformat(), first_report="2025-01-02", last_report="2026-12-18",
+    receipt = dict(as_of=STAMP.isoformat(), first_report="2025-01-02", last_report="2026-12-17",
                    series={"USDSOFR": {"passes": True, "records": [
                        ["2026-12-15", None, None, None, 123, 4],
                        ["2026-12-16", None, None, None, 0, 2],
@@ -161,10 +161,13 @@ def test_utc_tape_cutoff_depth_and_sign_no_synthetic_close(tmp_path, monkeypatch
     monkeypatch.setattr(rates, "_snapshot", lambda *args: {"par5": {f"2026-12-{d}": 100 for d in (16, 17, 18)}})
     series, source = rates.get_closes(rates.SPREAD, tmp_path, STAMP, "replay")
     assert series.to_dict() == {pd.Timestamp("2026-12-17"): -2.75} and source == rates.TAPE
+    receipt["last_report"] = "2026-12-18"           # It holds New York's 18th until 19:00.
+    series, _ = rates.get_closes(rates.SPREAD, tmp_path, STAMP, "replay")
+    assert series.to_dict() == {pd.Timestamp("2026-12-17"): -2.75, pd.Timestamp("2026-12-18"): 23}
     assert rates.clock(pd.Timestamp("2026-03-09T20:59Z")) == date(2026, 3, 6)
     assert rates.clock(pd.Timestamp("2026-03-09T21:00Z")) == date(2026, 3, 9)
     assert rates.expiry(END) == "2026-12-21T22:00:00+00:00"
-    assert rates.next_tape(END) == "2026-12-23T00:00:00+00:00"
+    assert rates.next_tape(END) == "2026-12-22T00:00:00+00:00"
     with pytest.raises(ValueError):
         rates.get_closes(rates.SPREAD, tmp_path, STAMP - pd.Timedelta(minutes=1), "replay")
     receipt["series"]["USDSOFR"]["passes"] = False
