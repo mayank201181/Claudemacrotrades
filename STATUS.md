@@ -1872,6 +1872,16 @@ a compliance view). Details in `docs/history.md`.
     monthly GDP through StatCan's release list (the table page answers 403; next print 23 Dec). STILL OPEN, no
     reachable official replacement found: New Zealand yields (kept from 26 Nov, RBNZ and NZ Debt Management both 403),
     French M3 (not in the ECB portal under the series keys tried), BSP, NDC Taiwan PMI, KRX flows, PortWatch quota, BI 2027 meeting dates.
+    23 Dec 09:37 SGT repair: Grok, Trades marks, Positioning and trend run current; no `fable`/`opus` rows is expected today
+    (item 134, new format only). No GitHub tab past due, watchdog fresh. `analogs.yml` red is item 85's known blank Yahoo
+    S&P close; the edition is current and its re-run is set for 18:20 SGT. FOUND: Countries refused a publisher's new print
+    whenever the publisher had also revised a recent quarter, so Q2 stayed on screen after Q3 was out for the US current
+    account (% GDP; Q3 -4.4%, BEA 18 Dec), UK current account, UK and Australian portfolio flows and the Swiss current
+    account; India's trade balance would have stuck in January. PR #911 (Codex clear) accepts a revised recent tail when at
+    least 12 earlier periods agree; policy rates and yields are excluded. Same PR: China exports and trade balance take the
+    ministry's later revision, China external debt y/y works again. NEXT RUN: confirm those lines read Q3 in `countries.json`.
+    STILL OPEN: Australia current account (ABS and OECD differ in every quarter, so Q3 is refused and Q2 shown), UK house
+    prices (only 11 shared months), euro area current account (% GDP, value current), and the publisher blocks above.
 63. **Peter Brandt Factor trade study (13 Dec 2026; owner's ask, thread on Brandt's trades).** Done in-house, not by
     Astra. Source: the Factor site's media archive (2,057 PDFs, 2016 to Dec 2026, readable without login; the owner
     signed in once in the app browser, saved). 984 trade tranches parsed; yearly round-turn counts and win rates match

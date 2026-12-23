@@ -74,10 +74,13 @@ def parse(body,row):
   month=list(calendar.month_abbr).index(match[1].title());date=end(int(match[2]),month)
   if not any(len(q)>1 and q[0]=='Item' and q[1]==str(month) for q in table):raise ValueError('Cannot distinguish monthly from cumulative customs value')
   cell=next(q[1] for q in table if q[0]==p['prelim_col'])
-  # The definitive first print takes priority when both national tables have the period.
   value=float(cell.replace(',',''))/10
-  if date in pts and abs(value-pts[date])>0.01:raise ValueError('National GACC and ministry value conflict exceeds customs reporting precision')
-  pts[date]=value
+  # The preliminary print leads. About ten days later the ministry table carries the same month from the detailed
+  # customs return, revised by a few hundredths of USD billion (Nov 2026 balance 117.54, then 117.522), and that
+  # later value stands. A larger gap means the wrong month or column was read.
+  if date in pts:
+   if abs(value-pts[date])>max(0.1,0.002*abs(value)):raise ValueError('National GACC and ministry value conflict exceeds a normal revision')
+  else:pts[date]=value
  elif typ=='cn_gacc':
   import national_china as cn
   data=cn.table_rows(body)

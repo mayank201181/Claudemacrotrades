@@ -23,6 +23,8 @@ def parse(body,row):
    if not set(p['s'])<=set(vs):continue
    vals=[vs[s] for s in p['s']]
    if k=='wb_ratio' and vals[1]==0:continue
+   # The World Bank sends 0 for a debt stock not yet reported (China, Q4 2014). One zero blocks every y/y rate.
+   if k=='wb' and vals[0]==0 and p['s'][0].startswith('DT.DOD.'):continue
    y=vals[0] if k=='wb' else sum(vals) if k=='wb_sum' else 100*vals[0]/vals[1]
    out.append((end(t),y))
   return sorted(out)
