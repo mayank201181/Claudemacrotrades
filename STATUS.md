@@ -3163,10 +3163,10 @@ a compliance view). Details in `docs/history.md`.
     A front's daily history goes contract by contract, so its move on the day it changes contract mixes two deliveries (orange
     juice on 22 Dec: -5.3% against -0.8% for one contract). Its intraday history is today's contract all the way back.
     SAME FAULT, STILL OPEN in the market pack and closes_latest: they set the day's last trade, at 17:00 New York, against the
-    settlement of the day before and call it the settlement session. For 22 Dec they printed silver -1.3%, natural gas +0.5% and
-    copper 0.0%; from settlement to settlement it was -2.3%, +2.3% and -0.5%. From 14 Mar 2027, when 18:00 in New York is 06:00
-    SGT, they would read the evening's price. The extremes scanner leaves out a future's bar of the day until midnight New York,
-    so its futures are one session behind every morning.
+    settlement of the day before and call it the settlement session. For 22 Dec closes_latest has silver -1.35%, copper -0.04%,
+    gold -0.55% and natural gas +0.64%; from settlement to settlement the same contracts moved -2.27%, -0.52%, -0.79% and +1.15%.
+    From 14 Mar 2027, when 18:00 in New York is 06:00 SGT, they would read the evening's price. The extremes scanner leaves out a
+    future's bar of the day until midnight New York, so its futures are one session behind every morning.
     YAHOO'S HOURLY FX is not final on the evening of the day: the pairs that History closes from it (Latin America, Korea, Taiwan,
     Hungary) keep changing in their 16:00 to 17:00 bar. USDCOP's move of 22 Dec read 1.08%, 1.29% and 0.90% in three reads of one
     evening. The next day's run puts them right.
