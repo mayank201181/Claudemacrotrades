@@ -2,7 +2,8 @@
    does not, and the reverse, per day to 3 Jan 2027. Rows come from public.dash_edition_compare() (migration 050), written
    each morning by a scheduled Opus 5.6 run that matches the two editions on meaning. Neither book reads them.
    An item marked late reached the desk after the other edition was built, so it is listed apart and never counted as a
-   miss. app.js calls MacroDeskCompare.render(el, deps). */
+   miss. A day with more than two runs (24 Dec 2026: two models at two efforts) carries its own tables and lists in
+   `sections`: { title, note, fold, cols, rows } or { title, note, fold, items }. app.js calls MacroDeskCompare.html(). */
 (() => {
   const SIDES = [['fable', 'Fable', 'Opus'], ['opus', 'Opus', 'Fable']];
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object' && x.title) : []);
@@ -62,15 +63,29 @@
 
   const edition = (e, name, esc) => (e ? `${name} built ${esc(e.built || 'time unknown')}${e.themes != null ? `, ${esc(e.themes)} themes` : ''}${e.words != null ? `, ${Number(e.words).toLocaleString('en-US')} words` : ''}` : `${name} edition missing`);
 
+  const many = (day) => Array.isArray(day?.sections);
+  const reading = (day, esc) => (Array.isArray(day.read) ? day.read : []).map((p) => `<p class="cmp-read">${esc(p)}</p>`).join('');
+
+  function section(s, esc) {
+    const num = (v) => /^[$~]*[\d.,]+ ?%?$/.test(String(v ?? ''));
+    const body = Array.isArray(s.rows)
+      ? `<div class="tablewrap"><table class="grid cmp-many"><thead><tr>${(s.cols || []).map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+        <tbody>${s.rows.map((r) => `<tr>${(Array.isArray(r) ? r : []).map((v, i) => `<td class="${i && num(v) ? 'num' : ''}">${esc(v ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      : `<ul class="cmp-list">${list(s.items).map((x) => item(x, 'Elsewhere', esc)).join('')}</ul>`;
+    const note = s.note ? `<p class="muted small">${esc(s.note)}</p>` : '';
+    return s.fold ? `<details class="card"><summary><b>${esc(s.title)}</b></summary>${note}${body}</details>` : `<div class="card"><h2 class="sec">${esc(s.title)}</h2>${note}${body}</div>`;
+  }
+
   function html(days, date, { esc, dayLabel }) {
     const day = days.find((x) => x.d === date);
+    if (many(day)) return `<div class="cmp-runs"><div class="card"><h2 class="sec">The read</h2>${reading(day, esc)}</div>${day.sections.filter((s) => s?.title).map((s) => section(s, esc)).join('')}</div>`;
     if (!day) return '<div class="card empty">No comparison for this day yet. It is written each morning after both editions land.</div>';
     const diff = list(day.differs).filter((x) => x.fable || x.opus);
     return `
       <div class="card"><h2 class="sec">The read</h2>
-        ${(Array.isArray(day.read) ? day.read : []).map((p) => `<p class="cmp-read">${esc(p)}</p>`).join('')}
+        ${reading(day, esc)}
         <p class="muted small">${edition(day.fable, 'Fable', esc)} · ${edition(day.opus, 'Opus', esc)}. Matched on meaning against the whole of the other edition. Facts are as the edition prints them. Trade cards are on the Trades tab.</p></div>
-      ${tally(days, date, dayLabel, esc)}
+      ${tally(days.filter((x) => !many(x)), date, dayLabel, esc)}
       <div class="cmp-cols">${SIDES.map((s) => column(day, s, esc)).join('')}</div>
       ${diff.length ? `<div class="card"><h2 class="sec">In both, but a different call</h2>${diff.map((x) => `<div class="cmp-diff"><b>${esc(x.title)}</b>
         <div><span class="muted">Fable:</span> ${esc(x.fable || 'no view')}</div><div><span class="muted">Opus:</span> ${esc(x.opus || 'no view')}</div></div>`).join('')}</div>` : ''}`;

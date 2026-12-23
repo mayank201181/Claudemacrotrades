@@ -1,6 +1,6 @@
 // New-format Themes pages (22 Dec 2026, owner's ask; in the Fable and Opus buttons on Themes since 23 Dec 2026): one page,
 // every item of the day, newest first, each with its own Sources button. Owner sign-in only, never on a share link. Every word
-// comes from the database through dash_theme_page() (migration 055); nothing from it is ever committed to this public repo.
+// comes from the database through dash_theme_page() (migrations 055 and 056); nothing from it is ever committed to this public repo.
 // Payload: { date, title, basis, evening: { asof, levels: [[name, level, change]] }, next48: [{ day, rows: [[time, text]] }],
 //   check: { note, groups: [{ h, rows: [[market, move, times normal, note]] }] }, groups: [{ id, label, sub, items }], key,
 //   cov: [{ s: source, given, full, skim, finds, items, note }], left: [{ t, who, why, topic, u }] }

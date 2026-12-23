@@ -1202,6 +1202,7 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .tt-src li { margin: 0 0 6px; }
 .tt-src a, .tt-text a { overflow-wrap: anywhere; }
 .tt-layout { margin-bottom: 10px; }
+.cmp-runs > * { margin-bottom: 12px; } .cmp-many td { vertical-align: top; } .cmp-many td:first-child { min-width: 150px; overflow-wrap: anywhere; }
 .tt-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tt-cov { table-layout: fixed; }
 .tt-cov th:first-child { width: 44%; }

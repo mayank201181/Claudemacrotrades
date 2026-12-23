@@ -917,10 +917,11 @@
   let compareShown = '', compareDays = []; // the Comparison button's rows, newest first (compare.js)
   const datesFor = (m) => m === 'compare' ? compareDays.map((x) => x.d) : (editionList() || []).filter((x) => x?.model === m && markDay(x.d) && x.d <= sgtToday()).map((x) => x.d);
   // New-format pages (theme-pages.js, migration 055; his ask, 23 Dec 2026): from this day the Fable and Opus buttons show the
-  // model's page. Older days keep the edition as it was emailed. A day that has both gets a small switch.
+  // model's page. Older days keep the edition as it was emailed. A day that has both, or pages at more than one effort
+  // (migration 056; his ask, 23 Dec: four runs on 24 Dec), gets a small switch.
   const PAGES_FROM = '2026-12-23';
-  let pageList = [], pagesFailed = false, merged = null, layout = null, pageShown = '', pageBack = 0;
-  const pageCache = new Map();
+  let pageList = [], pagesFailed = false, merged = null, layout = null, effort = '', pageShown = '', pageBack = 0;
+  const pageCache = new Map(), EFFORTS = { max: 'Max effort', high: 'High effort' };
   // Owner sign-in only: a share link never asks for the pages.
   async function loadPages() {
     if (SHARE) return;
@@ -931,7 +932,9 @@
       pagesFailed = false;
     } catch { pagesFailed = true; }
   }
-  const pageOn = (m, d) => pageList.find((x) => x.model === m && x.d === d);
+  // Max first, as the database sends them; the effort he chose last when that day has it.
+  const pagesOn = (m, d) => pageList.filter((x) => x.model === m && x.d === d);
+  const pageOn = (m, d) => { const all = pagesOn(m, d); return all.find((x) => x.effort === effort) || all[0]; };
   const editionOn = (m, d) => (state.index?.digests || []).some((x) => x?.model === m && x.d === d);
   const pageReceipt = (p) => ({ model: p.model, d: p.d, parsed_at: p.built_at, sections: [{ html: 'page' }] });
   // The emailed editions and the pages in one list, newest first. The same object until either list is read again.
@@ -939,7 +942,7 @@
     const base = state.index?.digests;
     if (!Array.isArray(base) || !pageList.length) return base;
     if (merged?.base !== base || merged.pages !== pageList) {
-      merged = { base, pages: pageList, list: [...base, ...pageList.filter((p) => !editionOn(p.model, p.d))].sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)) };
+      merged = { base, pages: pageList, list: [...base, ...pageList.filter((p) => !editionOn(p.model, p.d) && p === pagesOn(p.model, p.d)[0])].sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)) };
     }
     return merged.list;
   }
@@ -970,9 +973,16 @@
     $('#dateSel').innerHTML = ds.map((d) => `<option value="${d}" ${d === state.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
     const page = pageOn(state.model, state.date), both = page && editionOn(state.model, state.date);
     const showPage = page && (!both || (layout || (state.date < PAGES_FROM ? 'old' : 'new')) === 'new');
-    const layouts = both ? `<div class="seg tt-layout" role="group" aria-label="Layout">${[['new', 'New layout'], ['old', 'As emailed']].map(([x, nm]) =>
-      `<button type="button" data-layout="${x}" class="${(x === 'new') === showPage ? 'active' : ''}" aria-pressed="${(x === 'new') === showPage}">${nm}</button>`).join('')}</div>` : '';
-    const bindLayouts = () => document.querySelectorAll('#themesBody [data-layout]').forEach((b) => { b.onclick = () => { layout = b.dataset.layout; renderThemes(); }; });
+    const views = [...pagesOn(state.model, state.date).map((x) => [x.effort || 'new', EFFORTS[x.effort] || 'New layout', showPage && x === page]),
+      ...(both ? [['old', 'As emailed', !showPage]] : [])];
+    const layouts = views.length > 1 ? `<div class="seg tt-layout" role="group" aria-label="Version">${views.map(([x, nm, on]) =>
+      `<button type="button" data-layout="${x}" class="${on ? 'active' : ''}" aria-pressed="${on}">${nm}</button>`).join('')}</div>` : '';
+    const bindLayouts = () => document.querySelectorAll('#themesBody [data-layout]').forEach((b) => { b.onclick = () => {
+      const x = b.dataset.layout;
+      if (both) layout = x === 'old' ? 'old' : 'new';
+      if (EFFORTS[x]) effort = x;
+      renderThemes();
+    }; });
     if (showPage) return renderPage(page, layouts, bindLayouts, status, active);
     $('#themesBody').innerHTML = '<div class="muted">Loading…</div>';
     let g;
@@ -1032,17 +1042,21 @@
   // One new-format page. The ten-minute refresh and a visit to another tab leave an unchanged page alone, so the opened
   // sources stay open; coming back from an Attention tag returns to the same place.
   async function renderPage(page, layouts, bindLayouts, status, active) {
-    const key = `${page.model}/${page.d}/${page.built_at}/${layouts ? 'both' : ''}`, body = $('#themesBody');
+    const key = `${page.model}/${page.d}/${page.effort || ''}/${page.built_at}`, body = $('#themesBody');
     const back = () => { if (pageBack) { const y = pageBack; pageBack = 0; window.scrollTo(0, y); } };
-    const stamp = () => status(pageReceipt(page), `Viewing ${page.d} · loaded ${sgtTime(page.built_at)}`);
-    if (pageShown === key && body.querySelector('.tt-head')) { stamp(); back(); return; }
+    const stamp = () => status(pageReceipt(page), `Viewing ${page.d}${EFFORTS[page.effort] ? ` · ${EFFORTS[page.effort].toLowerCase()}` : ''} · loaded ${sgtTime(page.built_at)}`);
+    if (pageShown === key && body.querySelector('.tt-head')) {
+      // A second page of the day may have arrived meanwhile: only the switch changes.
+      body.querySelector('#ttViews').innerHTML = layouts;
+      stamp(); bindLayouts(); back(); return;
+    }
     body.innerHTML = '<div class="muted">Loading…</div>';
     try {
-      const p = pageCache.get(key) || await rpc('dash_theme_page', { p_model: page.model, p_d: page.d });
-      if (p?.model !== page.model || p.d !== page.d) throw new Error();
+      const p = pageCache.get(key) || await rpc('dash_theme_page', { p_model: page.model, p_d: page.d, p_effort: page.effort || '' });
+      if (p?.model !== page.model || p.d !== page.d || (p.effort || '') !== (page.effort || '')) throw new Error();
       pageCache.set(key, p);
       if (!active()) return;
-      body.innerHTML = layouts + window.MacroDeskThemePages.html(p);
+      body.innerHTML = `<div id="ttViews">${layouts}</div>${window.MacroDeskThemePages.html(p)}`;
     } catch {
       if (active()) { status(null, 'Selected page unreadable'); failedRead('themes', renderThemes); }
       return;
@@ -1073,7 +1087,7 @@
     $('#digestMeta').textContent = on.built_at ? `compared ${sgtTime(on.built_at)}` : '';
     // The five-minute refresh leaves an unchanged page alone, so an opened list stays open.
     const out = window.MacroDeskCompare.html(compareDays, state.date, { esc, dayLabel });
-    if (out === compareShown && $('#themesBody .cmp-cols')) return;
+    if (out === compareShown && $('#themesBody :is(.cmp-cols, .cmp-runs)')) return;
     $('#themesBody').innerHTML = compareShown = out;
   }
 
