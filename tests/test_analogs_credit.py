@@ -104,3 +104,21 @@ def test_display_uses_equity_paths_only():
         np.testing.assert_allclose(shown * step, expected, atol=0.501 * step, rtol=0)
         for horizon, v in leg["moves"].items():
             assert v == pytest.approx(100 * (spx.iloc[i + int(horizon)] / spx.iloc[i] - 1), abs=1e-6)
+
+
+def test_cut_table_uses_the_full_csv(tmp_path, monkeypatch):
+    monkeypatch.setattr(credit, "PREVIEW", 3)
+    full = "observation_date,DBAA\n" + "\n".join(f"{d.date()},{i / 100}" for i, d in enumerate(WEEK))
+    short = table("DBAA").split(f"<tr><th>{WEEK[3].date()}")[0] + "</table>"
+    sent = []
+
+    def get(url, **kwargs):
+        sent.append(url)
+        return SimpleNamespace(status_code=200, content=(full if "fredgraph" in url else short).encode())
+
+    monkeypatch.setattr(credit.requests, "get", get)
+    x, _ = credit._table("DBAA", credit._pages(tmp_path, "DBAA", False))
+    assert sent == [credit.TABLE + "DBAA", credit.GRAPH + "DBAA"] and x.index.equals(WEEK)
+    assert credit._table("DBAA", credit._pages(tmp_path, "DBAA", True))[0].equals(x)
+    with pytest.raises(ValueError):  # A CSV that disagrees with the table is refused.
+        credit._table("DBAA", [short, full.replace(",0.01", ",9.01")])

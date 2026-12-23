@@ -1,7 +1,8 @@
 """Generated rates only. These fixtures never contact a publisher."""
 from datetime import timedelta
 from types import SimpleNamespace
-from urllib.parse import parse_qs, urlsplit
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
 import numpy as np
 import pandas as pd
@@ -43,9 +44,13 @@ def _fixture(url):
         else:
             frame = frame.iloc[2:]
         return b"JGB\n" + _csv(frame, date_format="%Y/%m/%d")
-    if url.startswith(rates.BOE):
-        assert parse_qs(urlsplit(url).query)["SeriesCodes"] == ["IUDMNPY"]
-        return _csv(pd.DataFrame({"DATE": WEEK, "IUDMNPY": values / 100}), date_format="%d %b %Y")
+    if url in rates.BOE_FILES:
+        return b"generated BoE archive"
+    if url in [rates.BUND.format(n) for n in rates.TENORS]:
+        n = next(n for n in rates.TENORS if url == rates.BUND.format(n))
+        rows = [f"{d.date()};{v * n / 100:.2f};".replace(".", ",") for d, v in zip(WEEK, values)]
+        rows[1] = f"{WEEK[1].date()};.;Kein Wert vorhanden"
+        return "\n".join(['\ufeff"";BBSIS', '"";Zinsstrukturkurve', *rows]).encode()
     if url == rates.AU_ARCHIVE:
         return b"generated XLS"
     assert url == rates.RBA + "f2-data.csv"
@@ -63,7 +68,15 @@ def generated(monkeypatch):
         sheet = SimpleNamespace(nrows=1, cell_value=lambda i, j: labels[j], row_values=lambda i: labels)
         return SimpleNamespace(sheet_by_name=lambda name: sheet)
 
+    def archive(raw, kind):
+        assert raw == b"generated BoE archive" and kind == "GOV"
+        nodes = {k / 2: {d.date().isoformat(): 5. for d in WEEK} for k in range(1, 61)}
+        del nodes[.5][WEEK[0].date().isoformat()]  # The publisher often omits this node.
+        return nodes
+
     monkeypatch.setattr(rates.xlrd, "open_workbook", book)
+    monkeypatch.setattr(rates, "_boe_archive", archive)
+    monkeypatch.setattr(rates.transport, "get_bytes", lambda *a, **kw: pytest.fail("Unexpected network request"))
     monkeypatch.setattr(rates.requests, "get", lambda *a, **kw: pytest.fail("Unexpected network request"))
 
 
@@ -90,9 +103,16 @@ def test_curves_and_private_replay(generated, monkeypatch, tmp_path):
         calls.append(url)
         return SimpleNamespace(status_code=200, content=_fixture(url))
 
+    def boe(url, *, timeout):
+        assert url in rates.BOE_FILES
+        calls.append(url)
+        return _fixture(url)
+
     monkeypatch.setattr(rates.requests, "get", get)
+    monkeypatch.setattr(rates.transport, "get_bytes", boe)
     rows = rates.collect(tmp_path, NOW)
     monkeypatch.setattr(rates.requests, "get", lambda *a, **kw: pytest.fail("Offline replay used HTTP"))
+    monkeypatch.setattr(rates.transport, "get_bytes", lambda *a, **kw: pytest.fail("Offline replay used HTTP"))
     again = rates.collect(tmp_path, NOW, offline=True)
     assert len(calls) == len(set(calls))
     assert set(rows) == set(again)
@@ -104,8 +124,13 @@ def test_curves_and_private_replay(generated, monkeypatch, tmp_path):
         assert row["group"] == "Rates" and row["unit"] == "bp"
         assert bool(row.get("issue")) == series.empty
         assert row["expected"] == rates.expected(key, NOW)
-    assert sum(not r["series"].empty for r in rows.values()) == 32
-    assert all(rows[s]["series"].empty for s in ("DE10Y", "AU30Y", "AU5Y30Y", "UK10Y_ZC"))
+    assert sum(not r["series"].empty for r in rows.values()) == 56
+    assert all(rows[s]["series"].empty for s in ("AU30Y", "AU5Y30Y"))
+    assert rows["DE10Y"]["series"].index.equals(WEEK.delete(1))  # the dot is not filled
+    np.testing.assert_allclose(rows["UK10Y_ZC"]["series"], 500)
+    par = 2 * (np.exp(.05 / 2) - 1) * 1e4  # a flat spot curve has a flat par curve
+    np.testing.assert_allclose(rows["UK10Y"]["series"], par)
+    assert WEEK[0] in rows["UK10Y"]["series"]
     assert rows["JP10Y"]["series"].index[-1] == rows["UK10Y"]["series"].index[-1] == WEEK[-2]
     assert rows["AU10Y"]["series"].index[-1] == WEEK[-3]
     assert rows["US10Y"]["series"].index[-1] == WEEK[-1]
@@ -126,10 +151,15 @@ def test_refusal_is_terminal_for_publisher(generated, monkeypatch, tmp_path):
         calls.append(urlsplit(url).hostname)
         return SimpleNamespace(status_code=403)
 
+    def refused(url, *, timeout):
+        calls.append(urlsplit(url).hostname)
+        raise HTTPError(url, 403, "Forbidden", {}, None)
+
     monkeypatch.setattr(rates.requests, "get", denied)
+    monkeypatch.setattr(rates.transport, "get_bytes", refused)
     out = rates.collect(tmp_path, NOW)
     assert len(calls) == len(set(calls))
-    for symbol in ("US2Y", "US2Y10Y", "JP10Y", "AU10Y", "UK10Y"):
+    for symbol in ("US2Y", "US2Y10Y", "JP10Y", "AU10Y", "UK10Y", "UK2Y_ZC", "DE10Y"):
         assert out[symbol]["series"].empty and "403" in out[symbol]["issue"]
 
 

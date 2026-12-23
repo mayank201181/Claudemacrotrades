@@ -13,7 +13,8 @@ from io import BytesIO
 from itertools import combinations
 import json
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.error import HTTPError
+from zipfile import BadZipFile
 
 import holidays
 import numpy as np
@@ -21,26 +22,31 @@ import pandas as pd
 import requests
 import xlrd
 
+from history.curves import _boe_archive
 from history.release_clock import BOE_LAST, BOE_RETURN
+from hybrid import transport
 from hybrid.market_sources import MOF, RBA, TREASURY
 
 
 FED = ("https://www.federalreserve.gov/datadownload/Output.aspx?"
        "filetype=csv&label=include&lastObs=&layout=seriescolumn&rel=H15"
        "&series=bf17364827e38702b42a58cf8eaa3f78&type=package")
-BOE = "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?"
+BOE = "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/"
+BOE_FILES = (BOE + "glcnominalddata.zip", BOE + "latest-yield-curve-data.zip")
+BUND = ("https://api.statistiken.bundesbank.de/rest/data/BBSIS/"
+        "D.I.ZST.ZI.EUR.S1311.B.A604.R{:02d}XX.R.A.A._Z._Z.A?format=csv")
 AU_ARCHIVE = "https://www.rba.gov.au/statistics/tables/xls-hist/f02dhist.xls"
 TENORS = (2, 5, 10, 30)
 FLIES = ((2, 5, 10), (5, 10, 30))
 DAY = timedelta(days=1)
 CLOSE = {"US": ("America/New_York", 15 * 60 + 30), "JP": ("Asia/Tokyo", 15 * 60),
          "AU": ("Australia/Sydney", 17 * 60), "UK": ("Europe/London", 16 * 60 + 30),
-         "DE": ("Europe/Berlin", 12 * 60)}
+         "DE": ("Europe/Berlin", 17 * 60 + 30)}
 SOURCES = {"US": "US Treasury par curve, Federal Reserve H.15 before 1990",
            "JP": "Japan Ministry of Finance JGB constant maturities",
            "AU": "Reserve Bank of Australia F2, weekly publication",
-           "UK": "Bank of England nominal gilt par yield IUDMNPY",
-           "DE": "Bundesbank BBSSY midday references"}
+           "UK": "Bank of England nominal spot curve · 10Y par calculated from it",
+           "DE": "Bundesbank daily Svensson spot curve, listed Federal securities"}
 
 
 @lru_cache(maxsize=64)
@@ -87,6 +93,8 @@ def _published(cc, now):
     # See history/release_times.md. Add 30 minutes to Japan's 09:30 target
     # and one hour to the Bank of England's noon target on the next bank day.
     release = _last(cc, now, (10 if cc == "JP" else 13) * 60)
+    if cc == "DE":  # The file itself shows what has been released, often the same evening.
+        return _last(cc, now, CLOSE[cc][1])
     if cc == "UK" and BOE_LAST < release < BOE_RETURN:
         release = BOE_LAST
     return _business(cc, release - DAY)
@@ -101,10 +109,16 @@ def _read(root, url, offline):
     path = root / "files" / sha256(url.encode()).hexdigest()
     receipt = path.with_suffix(".json")
     if not receipt.exists() and not offline:
-        reply = requests.get(url, timeout=30, allow_redirects=False)
-        if reply.status_code != 200:
-            raise SourceError(f"HTTP {reply.status_code}")
-        body = reply.content
+        if url.startswith(BOE):  # The History job reads the same public files through this client.
+            try:
+                body = transport.get_bytes(url, timeout=90)
+            except HTTPError as exc:
+                raise SourceError(f"HTTP {exc.code}") from None
+        else:
+            reply = requests.get(url, timeout=60, allow_redirects=False)
+            if reply.status_code != 200:
+                raise SourceError(f"HTTP {reply.status_code}")
+            body = reply.content
         if not body or body.lstrip().startswith(b"<"):
             raise SourceError("Unexpected publisher response")
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -178,15 +192,44 @@ def _au(get, end):
 
 
 def _uk(get, end):
-    parts = []
-    for start, last in [(date(1980, 1, 1), date(1994, 12, 31)),
-                        (date(1995, 1, 1), date(2009, 12, 31)), (date(2000, 1, 1), end)]:
-        params = {"csv.x": "yes", "Datefrom": start.strftime("%d/%b/%Y"),
-                  "Dateto": last.strftime("%d/%b/%Y"), "SeriesCodes": "IUDMNPY",
-                  "CSVF": "TN", "UsingCodes": "Y"}
-        df = pd.read_csv(get(BOE + urlencode(params)), na_values=[".."])
-        parts.append(_dated(df, "DATE", "%d %b %Y", {"IUDMNPY": 10}))
-    return _merge(parts)
+    """Published continuously compounded spot nodes, plus the 10Y par yield they imply."""
+    nodes = {}
+    for url in BOE_FILES:  # The current-month file wins where the two overlap.
+        for tenor, points in _boe_archive(get(url).read(), "GOV").items():
+            nodes.setdefault(tenor, {}).update(points)
+    half_years = [k / 2 for k in range(1, 21)]
+    if any(t not in nodes for t in (*half_years, *TENORS)):
+        raise SourceError("Unexpected Bank of England maturities")
+    spot = pd.DataFrame({t: pd.Series(nodes[t], dtype=float) for t in {*half_years, *TENORS}})
+    spot.index = pd.to_datetime(spot.index, format="%Y-%m-%d")
+    spot = spot.sort_index()
+    curve = {n: spot[n].dropna() for n in TENORS}
+    # Semiannual unit coupons: the par coupon is 2(1-D10)/sum(D).
+    # The publisher often leaves out the six-month node. Using the one-year
+    # rate for that single coupon moves the 10Y par yield by under 0.1 bp.
+    full = spot[half_years].copy()
+    full[.5] = full[.5].fillna(full[1.0])
+    full = full.dropna()
+    discount = np.exp(-full * half_years / 100)
+    curve["par"] = 200 * (1 - discount[10.0]) / discount.sum(axis=1)
+    return curve
+
+
+def _de(get, end):
+    """The publisher's own fitted nodes. A dot marks a day without a value."""
+    curve = {}
+    for n in TENORS:
+        rows = {}
+        for line in get(BUND.format(n)).read().decode("utf-8-sig").splitlines():
+            cell = line.split(";")
+            if len(cell) > 1 and len(cell[0]) == 10 and cell[0][4:8:3] == "--" and cell[1] != ".":
+                if cell[0] in rows:
+                    raise SourceError("Repeated Bundesbank date")
+                rows[cell[0]] = float(cell[1].replace(",", "."))
+        if not rows:
+            raise SourceError("Empty Bundesbank series")
+        curve[n] = pd.Series(rows, dtype=float).rename(index=pd.Timestamp).sort_index()
+    return curve
 
 
 def collect(cache: Path, now: pd.Timestamp, *, offline=False) -> dict[str, dict]:
@@ -197,30 +240,29 @@ def collect(cache: Path, now: pd.Timestamp, *, offline=False) -> dict[str, dict]
         raise ValueError("Keep the raw rates cache outside the checkout")
     result = {}
     empty = pd.Series(index=pd.DatetimeIndex([]), dtype=float)
-    for cc, load in (("US", _us), ("JP", _jp), ("AU", _au), ("UK", _uk), ("DE", None)):
+    for cc, load in (("US", _us), ("JP", _jp), ("AU", _au), ("UK", _uk), ("DE", _de)):
         last = expected(cc, now)
-        issue = "Bundesbank reference feed unavailable" if not load else ""
-        curve = {}
-        if load:
-            try:
-                due = _published(cc, now)
-                end = due if cc == "US" else date.fromisoformat(last)
-                raw = load(lambda url: _read(root, url, offline), end)
-                curve = {n: x.loc[:pd.Timestamp(due)].mul(100) for n, x in raw.items()}
-                if any(not np.isfinite(x).all() for x in curve.values()):
-                    raise SourceError("Non-finite publisher observation")
-            except (OSError, ValueError, KeyError, IndexError, TypeError,
-                    StopIteration, SourceError, xlrd.XLRDError) as exc:
-                issue = str(exc) if isinstance(exc, SourceError) else type(exc).__name__
-                curve = {}
+        issue, curve = "", {}
+        try:
+            due = _published(cc, now)
+            end = due if cc == "US" else date.fromisoformat(last)
+            raw = load(lambda url: _read(root, url, offline), end)
+            curve = {n: x.loc[:pd.Timestamp(due)].mul(100) for n, x in raw.items()}
+            if any(not np.isfinite(x).all() for x in curve.values()):
+                raise SourceError("Non-finite publisher observation")
+        except (OSError, ValueError, KeyError, IndexError, TypeError,
+                StopIteration, SourceError, BadZipFile, xlrd.XLRDError) as exc:
+            issue = str(exc) if isinstance(exc, SourceError) else type(exc).__name__
+            curve = {}
 
         def record(legs, suffix=""):
             code = cc + "".join(f"{n}Y" for n in legs) + suffix
             tag = f"{legs[0]}Y" if len(legs) == 1 else "".join(f"{n}s" for n in legs)
             source = SOURCES[cc]
             missing = issue
+            par = cc == "UK" and not suffix
             if suffix:
-                source, missing = "Bank of England nominal spot curve", "Daily historical archive unavailable"
+                source = "Bank of England nominal spot curve"
             elif cc == "AU" and 30 in legs:
                 missing = "No 30Y constant maturity in RBA F2"
             if len(legs) == 2:
@@ -229,7 +271,7 @@ def collect(cache: Path, now: pd.Timestamp, *, offline=False) -> dict[str, dict]
                 source += " · Twice the middle yield minus both wings"
             x = empty
             if not missing:
-                v = [curve[n] for n in legs]
+                v = [curve["par" if par else n] for n in legs]
                 x = v[0]
                 if len(v) == 2:
                     x = (v[1] - v[0]).dropna()
@@ -237,7 +279,7 @@ def collect(cache: Path, now: pd.Timestamp, *, offline=False) -> dict[str, dict]
                     x = (2 * v[1] - v[0] - v[2]).dropna()
                 if x.empty:
                     missing = "No published common observations"
-            result[code] = dict(name=f"{cc} {tag}" + (" zero" if suffix else ""),
+            result[code] = dict(name=f"{cc} {tag}" + (" zero" if suffix or cc == "DE" else ""),
                                 group="Rates", unit="bp", calendar=cc, expected=last,
                                 source=source, series=x.rename(code))
             if missing:
