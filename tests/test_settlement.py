@@ -30,7 +30,7 @@ def test_the_window_is_weighted_by_volume_and_nothing_outside_it_counts():
             (at(14, 29), 71, 69, 70, 100), (at(14, 30), 99, 99, 99, 5000)]
     asked = []
     assert settlement.at_settlement("CLG27.NYM", DAY, reader(bars, asked)) == (62.5, True)
-    assert f"period1={at(8, 28)}&period2={at(14, 30)}&interval=1m" in asked[0] and "/CLG27.NYM?" in asked[0]
+    assert f"period1={at(8, 28)}&period2={at(17, 0)}&interval=1m" in asked[0] and "/CLG27.NYM?" in asked[0]
     # The same minutes belong to other windows for other contracts.
     assert settlement.at_settlement("GCG27.CMX", DAY, reader([(at(13, 29), 11, 10, 9, 4), *bars])) == (10, True)
 
@@ -44,6 +44,17 @@ def test_without_a_trade_in_the_window_it_is_the_last_one_before_its_end():
             settlement.at_settlement("CLG27.NYM", DAY, reader(bars))
     with pytest.raises(LookupError):
         settlement.at_settlement("TTFF27.NYM", DAY, reader(early))
+
+
+def test_when_the_bars_stop_before_the_window_it_is_the_quote_of_the_day():
+    # 24 December: Yahoo's bars end at 13:00, its quote goes on to the settlement.
+    bars = [(at(12, 59), 48, 48, 48, 7), (at(13, 0), 49, 49, 49, 7)]
+    assert settlement.at_settlement("CLG27.NYM", DAY, reader(bars), 52) == (52, False)
+    assert settlement.at_settlement("CLG27.NYM", DAY, reader([]), 52) == (52, False)
+    assert settlement.at_settlement("CLG27.NYM", DAY, reader([*bars, (at(18, 5), 60, 60, 60, 7)]), 52) == (52, False)
+    # Copper's window came before. A thin contract that traded after its window: the last trade before the end of it.
+    assert settlement.at_settlement("HGH27.CMX", DAY, reader(bars), 52) == (48, True)
+    assert settlement.at_settlement("CLG27.NYM", DAY, reader([*bars, (at(14, 45), 60, 60, 60, 7)]), 52) == (49, False)
 
 
 def test_every_future_of_the_desk_has_a_window():

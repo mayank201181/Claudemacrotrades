@@ -334,7 +334,8 @@ def windowed(mp, contract, book, now):
     if not dates or dates[-1] == day and not said or dates[-1] not in (day, mp.prev_weekday(day, "US")):
         return book
     try:
-        price, traded = at_settlement(contract, day, lambda url: mp.get(url, timeout=20))
+        price, traded = at_settlement(contract, day, lambda url: mp.get(url, timeout=20),
+                                      closes[-1] if dates[-1] == day else None)
     except Exception:  # noqa: BLE001 - no such window, or no bars of a minute: the row stands
         return book
     n = len(dates) - (dates[-1] == day)
