@@ -51,6 +51,17 @@ tradable edge, A61 null, A63 data too short). Many agents searching a wide space
 6. Labels PASS / WATCH / REGIME-ONLY / ISOLATED / NO EDGE; only PASS can become a rule proposal, and only through
    the usual `dash.propose_rule` route.
 
+## Rule for every study of a data release (owner, 23 Dec 2026)
+
+1. An outlier is a surprise against consensus, never the change from the previous month. Standardise it by its own past
+   surprises and name the consensus source. With no consensus history, say so and do not call it an outlier.
+2. Measure the reaction intraday from just before the release (first 30 to 60 minutes, then to the close) where minute or
+   hourly data exists. Otherwise use the day's close against the prior close, then the next day, two days at most.
+3. Do not read 5, 20 or 60 session moves as a reaction to a print. Other news drives them.
+4. Compare direction and size with ordinary release days.
+
+For other dated shocks (policy, politics, incidents), lead with the same short windows. Longer ones are background only.
+
 ## Budget
 
 - Owner's caps (14 Dec, his words, for the C01 pilot): up to 120 concurrent subagents, Persistent on, 12 hours wall
