@@ -146,7 +146,7 @@ def _settle(meta, day, prices, before, settlement, apart, now):
     if moved:
         return [*prices[:3], settlement]
     try:
-        close, _ = at_settlement(meta["symbol"], day, lambda url: transport.get_bytes(url, timeout=20))
+        close, _ = at_settlement(meta["symbol"], day, lambda url: transport.get_bytes(url, timeout=20), prices[3])
     except Exception:  # no such window, or no bars of a minute: the last trade stands
         return prices
     return [*prices[:3], close]

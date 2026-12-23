@@ -52,9 +52,9 @@ def fetch(url, timeout=40, waits=(0, 3, 10), form=None):
 
 
 # ---- trading days -------------------------------------------------------------------------------------------------
-# The settlement tables of these currencies hold no lunar holidays after 2026 and miss Korea's newest ones (3 June and
-# 17 July 2026). Their exchanges' tables have them.
-EXCHANGE = dict(CNY="XSHG", HKD="XHKG", IDR="XIDX", INR="XNSE", KRW="XKRX", TWD="XTAI")
+# The settlement tables of these currencies hold no lunar holidays after 2026, and miss Korea's newest ones (3 June and
+# 17 July 2026) and Poland's Christmas Eve (since 2025). Their exchanges' tables have them.
+EXCHANGE = dict(CNY="XSHG", HKD="XHKG", IDR="XIDX", INR="XNSE", KRW="XKRX", PLN="XWAR", TWD="XTAI")
 
 
 def sessions_between(calendar, a: date, b: date):

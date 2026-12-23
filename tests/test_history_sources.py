@@ -288,6 +288,20 @@ def test_a_front_future_has_the_price_of_its_settlement_window_until_the_settlem
     assert _front(specs, "SILVER_FUT", evening) == ([[21, 100, 102, 99, 101], [22, 101, 103, 97, 99.4]], None)
 
 
+def test_after_an_early_close_a_front_future_ends_on_the_quote_of_the_day(monkeypatch, specs):
+    # Yahoo's bars of a minute stop at 13:00 New York, before the window of silver. Its daily bar follows the quote.
+    evening = _ny(22, 18, 20)
+    past = [(_ny(18), 98, 101, 97, 100), (_ny(21), 100, 102, 99, 101)]
+    day, blank = (_ny(22), 101, 103, 97, 99.4), (_ny(22), 101, 101.5, 100, None)
+    charts = {"SI=F": ([*past, day], _ny(22, 13, 45)), "SIH27.CMX": ([*past, day], _ny(22, 13, 45))}
+    _yahoo(monkeypatch, charts, {"SI=F": 101, "SIH27.CMX": 101}, {"SIH27.CMX": [(_ny(22, 13), 98, 98, 98, 40)]})
+    assert _front(specs, "SILVER_FUT", evening) == ([[21, 100, 102, 99, 101], [22, 101, 103, 97, 99.4]], None)
+    # After the next reopening the front has lost it and its contract has not.
+    late = (evening, 101, 101.5, 100, 101.2)
+    charts |= {"SI=F": ([*past, blank, late], evening), "SIH27.CMX": ([*past, day, late], evening)}
+    assert _front(specs, "SILVER_FUT", evening) == ([[21, 100, 102, 99, 101], [22, 101, 103, 97, 99.4]], None)
+
+
 def test_a_quiet_future_has_only_the_bar_of_the_evening(monkeypatch):
     past = [(_ny(18), 95, 97, 94, 96), (_ny(21), 96, 97, 95, 96)]
     charts = {"ZQG27.CBT": ([*past, (_ny(22), 96.5, 96.5, 96.5, 96.5)], _ny(22, 18, 40))}

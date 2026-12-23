@@ -90,6 +90,7 @@ def test_holidays_the_settlement_tables_miss_are_not_gaps():
     assert [count(x) for x in ("", "CNY", "TWD", "CNY+INR")] == [7, 3, 0, 3]
     assert moves.sessions_between("CNY", date(2026, 12, 18), date(2026, 12, 22)) == 2
     assert moves.sessions_between("KRW", date(2026, 7, 16), date(2026, 7, 20)) == 1      # Constitution Day
+    assert moves.sessions_between("PLN", date(2026, 12, 23), date(2026, 12, 28)) == 1     # Christmas Eve
 
 
 def test_no_sigma_when_the_market_does_not_move():
@@ -259,7 +260,7 @@ def test_a_future_ends_on_its_settlement_not_on_the_last_trade_or_the_evening():
 
 
 def test_without_a_settlement_a_future_has_the_price_of_its_window():
-    def last(book, now, *bars, contract="CLG27.NYM"):
+    def last(book, now, *bars, calls=1):
         """The last two closes, and what is said, with these (hour, minute, price) of 22 December in the minute bars."""
         asked, stamps = [], [ny(22, *b[:2]) for b in bars]
         price = [b[2] for b in bars]
@@ -269,8 +270,8 @@ def test_without_a_settlement_a_future_has_the_price_of_its_window():
             asked.append(url)
             return json.dumps(dict(chart=dict(result=[dict(timestamp=stamps, indicators=dict(quote=[quote]))])))
         mp = SimpleNamespace(get=get, expected_session=marketpack.expected_session, prev_weekday=marketpack.prev_weekday)
-        dates, closes, volumes, said = moves.windowed(mp, contract, book, now)
-        assert len(dates) == len(closes) == len(volumes) and len(asked) == (0 if book == (dates, closes, volumes, said) else 1)
+        dates, closes, volumes, said = moves.windowed(mp, "CLG27.NYM", book, now)
+        assert len(dates) == len(closes) == len(volumes) and len(asked) == calls
         return [(d.day, c) for d, c in zip(dates, closes)][-2:] + [said] * bool(said)
     d, open_, window = [date(2026, 12, x) for x in (18, 21, 22)], ", last trade", ", settlement window"
     evening, book = ny(22, 18, 24), (d, [100.0, 101.0, 99.0], [7, 7, 7], open_)
@@ -280,11 +281,12 @@ def test_without_a_settlement_a_future_has_the_price_of_its_window():
     blank = d[:2], [100.0, 101.0], [7, 7], ""
     assert last(blank, evening, *bars) == [(21, 101), (22, 98.5), window]
     settled = (*book[:3], "")
-    assert last(settled, evening, *bars) == [(21, 101), (22, 99)]
+    assert last(settled, evening, *bars, calls=0) == [(21, 101), (22, 99)]
     old = d[:1], [100.0], [7], ""
-    assert last(old, evening, *bars) == [(18, 100)]
-    # An early close: the last trade before the window. No bars, or a contract without a window: the row as it was.
-    assert last(book, evening, *bars[:1]) == [(21, 101), (22, 97), open_]
+    assert last(old, evening, *bars, calls=0) == [(18, 100)]
+    # An early close: the bars stop before the window, and the row, Yahoo's quote, is the later price.
+    assert last(book, evening, *bars[:1]) == [(21, 101), (22, 99), open_]
+    assert last(blank, evening, *bars[:1]) == [(21, 101), (22, 97), open_]
 
 
 def test_a_future_without_minute_bars_keeps_its_row():
