@@ -152,7 +152,9 @@ def test_yahoo_uses_completed_daily_closes_in_small_batches(monkeypatch):
         assert request.get_header("User-agent") == "Mozilla/5.0" and timeout == 10
         query = parse_qs(urlsplit(request.full_url).query)
         urls.append(names := query["symbols"][0].split(","))
+        evening = int(datetime(2026, 12, 16, 23, 5, tzinfo=UTC).timestamp())  # 18:05 New York.
         special = {"^NZ50": dict(timestamp=[t - 57600 for t in stamps], close=rising),
+                   "PL=F": dict(timestamp=[t - 34200 for t in stamps] + [evening], close=rising + [-50.]),
                    "BLANK": dict(timestamp=stamps, close=rising[:-1] + [None]),
                    "NEW": dict(timestamp=stamps[-60:], close=rising[-60:]), "ODD": dict(timestamp=stamps),
                    "NONE": None}
@@ -161,6 +163,9 @@ def test_yahoo_uses_completed_daily_closes_in_small_batches(monkeypatch):
     monkeypatch.setattr(place, "urlopen", reply)
     found = place.yahoo(["XLE", "^NZ50", "BLANK", "NEW", "ODD", "NONE", "GONE"], NOW)
     assert found == {"XLE": (DAY, 100.), "^NZ50": (DAY, 100.), "BLANK": ("2026-12-15", 100.)}
+    assert place.yahoo(["PL=F"], NOW + timedelta(hours=1)) == {"PL=F": (DAY, 100.)}
+    # 22:23 UTC: New York has closed, Bitcoin's UTC day has not.
+    assert place.yahoo(["BTC-USD", "XLE"], NOW) == {"BTC-USD": ("2026-12-15", 100.), "XLE": (DAY, 100.)}
     urls.clear()
     assert len(place.yahoo([f"S{i}" for i in range(130)], NOW)) == 100
     assert [len(names) for names in urls] == [20] * 5

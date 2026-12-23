@@ -15,6 +15,7 @@ from datetime import UTC, date, datetime, timedelta
 import json
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 from .desk import canonical
 from .feeds import last_close
@@ -43,7 +44,6 @@ YAHOO = {
         PLAT|PL=F PALL|PA=F RBOB|RB=F ULSD|HO=F TTF|TTF=F MSEM|EEM MSEAFE|EFA""".split()),
     "JSE ALSI": "^J203.JO",
 }
-SHIFT = {"^NZ50": timedelta(hours=12)}  # Wellington opens on the previous UTC day.
 # The CFTC names whose market the row should be read against: the yield of the note, the fund of the index.
 QUOTED = {"ULTRA10": "UST10Y"}
 FUNDS = {"MSEM": "EEM", "MSEAFE": "EFA"}
@@ -88,9 +88,18 @@ def _valid(hit, day):
         return False
 
 
+def _session(symbol, stamp):
+    """The date of a daily bar's session. Wellington opens on the previous UTC day. A future's evening from 18:00 New
+    York, which Yahoo appends under the old date, belongs to the next one."""
+    if symbol.endswith("=F"):
+        return (datetime.fromtimestamp(stamp, ZoneInfo("America/New_York")) + timedelta(hours=6)).date()
+    return (datetime.fromtimestamp(stamp, UTC) + timedelta(hours=12 if symbol == "^NZ50" else 0)).date()
+
+
 def yahoo(symbols, now):
-    """{symbol: (date, percent)} from a year of daily closes. A symbol it cannot place is left out."""
+    """{symbol: (date, percent)} from a year of completed daily closes. A symbol it cannot place is left out."""
     due, found = last_close(now), {}
+    midnight = now.astimezone(UTC).date() - timedelta(days=1)  # Bitcoin's day ends at 00:00 UTC, weekends too.
     for i in range(0, min(len(symbols), LIMIT), BATCH):
         url = ("https://query1.finance.yahoo.com/v8/finance/spark?range=1y&interval=1d&symbols="
                + quote(",".join(symbols[i:i+BATCH]), safe=","))
@@ -98,10 +107,9 @@ def yahoo(symbols, now):
             data = json.loads(f.read(4_000_000))
         for symbol, s in data.items():
             try:
-                shift = SHIFT.get(symbol, timedelta())
-                closes = [((datetime.fromtimestamp(t, UTC) + shift).date(), c)
-                          for t, c in zip(s["timestamp"], s["close"]) if c is not None]
-                closes = [p for p in closes if p[0] <= due]
+                last = midnight if symbol == "BTC-USD" else due
+                closes = [(day, c) for t, c in zip(s["timestamp"], s["close"])
+                          if c is not None and (day := _session(symbol, t)) <= last]
                 pct = place(closes)
                 if pct is not None:
                     found[symbol] = str(closes[-1][0]), pct
