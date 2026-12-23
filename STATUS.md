@@ -3189,7 +3189,10 @@ a compliance view). Details in `docs/history.md`.
     settlement of the day before and called it the settlement session. Both closes of a named contract are now its 17:00 New York
     price from 5-minute bars, as for FX, and the row says it is not the settlement (basis `fut5` in `a_series`; the fallback without
     intraday bars says so too). On Fridays and the eve of a holiday Yahoo writes the settlement over the day's last bar, so there the
-    close is the price five minutes earlier (`fut_ny_sessions`; found by the Moves thread's one-minute test the same morning). For 22 Dec: silver -1.24%, copper -0.32%, gold -0.52%, natural gas +0.93%, WTI +3.31%; from settlement
+    close is the price five minutes earlier (`fut_ny_sessions`; found by the Moves thread's one-minute test the same morning).
+    On a shortened day (24 Dec, Thanksgiving Friday, 3 July) Yahoo's bars stop at 13:00 New York while metals and energy trade on, so
+    that day's close comes from the daily row, its last quote or settlement, and the row says so (`half_day_closes`; on 27 Nov the bars
+    were 0.56% under WTI's settlement; also found by the Moves thread). First use: the 06:04 build of Fri 25 Dec. For 22 Dec: silver -1.24%, copper -0.32%, gold -0.52%, natural gas +0.93%, WTI +3.31%; from settlement
     to settlement -2.27%, -0.52%, -0.79%, +1.15% and +3.27%. So the pack and Moves differ on purpose: say which one a quoted move is.
     At 06:04 the settlements are not out yet, which is why the pack does not use them.
     FRIDAY'S DAILY ROWS ARE SETTLEMENTS TOO, so a Monday move in Moves and History runs from settlement to settlement. Tested on

@@ -428,6 +428,13 @@ def fut_ny_sessions(rows, now_ts, cal):
     return fx_ny_sessions([b for b in rows if b[0] not in final], now_ts, cal)
 
 
+def half_day_closes(closes, daily, cal):
+    """{date: row} with a shortened session's row taken from Yahoo's daily rows. Its intraday bars of every length stop at
+    13:00 New York although metals and energy trade on: on 27 Nov 2026 the last one was 0.56% under WTI's settlement and
+    0.81% under Brent's. The daily row holds the day's last quote, and later the settlement."""
+    return {d: daily[d] if _half_day(cal, d) and d in daily else row for d, row in closes.items()}
+
+
 def fx_london_shift(rows):
     """Fallback when hourly bars are missing: Yahoo's completed FX daily bar is a 00:00 London snapshot, so session
     D's close is the open of the bar after D (see _bars). The live bar is left out."""
@@ -586,7 +593,8 @@ def a_series(label, sym, kind, now_ts):
                 fdates, frows, forming = fut_ny_sessions(yahoo_chart(use, rng="1mo", interval="5m")[1], now_ts, cal)
                 near = dict(zip(fdates[1:], frows[1:]))  # the first session of a pull can be cut short
                 far = {d: r for d, r in zip(hdates, hrows) if d < min(near)}
-                hdates, hrows = [*far, *near], [*far.values(), *near.values()]
+                both = half_day_closes({**far, **near}, dict(zip(dates, rows)), cal)
+                hdates, hrows = list(both), list(both.values())
             except Exception:  # noqa: BLE001
                 hdates = []
             if hdates and len(hdates) >= min(60, len(dates) - 5) and hdates[-1] >= dates[-1]:
@@ -597,6 +605,8 @@ def a_series(label, sym, kind, now_ts):
                 days = [dates[-1] - dt.timedelta(days=i) for i in range((dates[-1] - dates[-23:][0]).days, 0, -1)]
                 gaps = [d for d in days if d.weekday() < 5 and not closed(cal, d) and d not in by]  # no intraday bars that day
                 info["forming"] = info["forming"] or forming and (*forming, now_ts)
+                flags += [f"{d.isoformat()} closed early: its close is the day's last quote or settlement, not a 17:00 price"
+                          for d in dates[-2:] if _half_day(cal, d)]
             else:
                 flags.append("daily bars (no intraday ones): 1d can run from a settlement to a last trade")
         if info["forming"]:
@@ -688,12 +698,12 @@ def section_a():
     return out, ok
 
 
-def recheck_1d(kind, basis, meta, raw, now_ts, last_date, cal=None):
+def recheck_1d(kind, basis, meta, raw, now_ts, last_date, cal=None, daily=None):
     """The self-check's own short path to a 1d move: closes keyed by session date from a second fetch (range=5d), the
     two most recent at or before the row's last session. -> (1d, last date, previous date) or None."""
     if basis in ("fx60", "fxday", "fut5"):
         dates, rows, _ = fut_ny_sessions(raw, now_ts, "US") if basis == "fut5" else fx_ny_sessions(raw, now_ts)
-        closes = {d: r[4] for d, r in zip(dates, rows)}
+        closes = {d: r[4] for d, r in half_day_closes(dict(zip(dates, rows)), daily or {}, "US").items()}
     else:
         tz, closes = _tz(meta), {}
         for t, o, h, l, c, v in raw:
@@ -720,7 +730,11 @@ def self_check(fetch=None, now_ts=None):
             if basis == "fxday":
                 return None  # the fallback basis has no second path
             meta, raw = (fetch or yahoo_chart)(sym, rng="5d", interval={"fx60": "60m", "fut5": "5m"}.get(basis, "1d"), raw=True)
-            r = recheck_1d(kind, basis, meta, raw, now_ts, d_last, CAL.get(label))
+            daily = None
+            if basis == "fut5" and any(_half_day("US", d) for d in (d_last, d_prev)):
+                dates, rows, _ = session_bars(*(fetch or yahoo_chart)(sym, rng="5d", raw=True), now_ts, ny_cut=True, cal="US")
+                daily = dict(zip(dates, rows))
+            r = recheck_1d(kind, basis, meta, raw, now_ts, d_last, CAL.get(label), daily)
             if r is None:
                 return f"SELF-CHECK FAIL {label}: the 5-day fetch has fewer than two closes up to {d_last}"
             v, a, b = r

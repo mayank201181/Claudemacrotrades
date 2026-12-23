@@ -85,6 +85,9 @@ def build(mp):
             check = "MISMATCH"
         if label in shut:
             notes.append(shut[label])
+        if basis == "fut5":
+            notes += [f"{d.isoformat()} closed early: its price is the day's last quote or settlement, not a 17:00 price"
+                      for d in (d_prev, d_last) if mp._half_day("US", d)]
         if d_last.weekday() >= 5 or d_prev.weekday() >= 5:
             notes.append("WEEKEND SESSION DATE: do not cite")
             check = "MISMATCH"
