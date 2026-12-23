@@ -1,0 +1,43 @@
+asset,symbol,date,mark,convention,compare,comparison
+US2Y,,2026-12-22,4.85,"US Treasury 2026 over Federal Reserve H.15 CMT, %",,
+US5Y,,2026-12-22,4.86,"US Treasury 2026 over Federal Reserve H.15 CMT, %",,
+US10Y,,2026-12-22,5.02,"US Treasury 2026 over Federal Reserve H.15 CMT, %",,
+USBE10,,2026-12-22,2.16,"US Treasury 2026 over Federal Reserve H.15 CMT, % nominal minus real",,
+DXY,DX-Y.NYB,2026-12-22,106.129,"Yahoo DX-Y.NYB unadjusted, venue date, 16:59 NY minute agrees with hourly for 15–22 Dec",106.129,"16:59 NY minute agrees with the 16:00–17:00 hourly bar, 15–22 Dec"
+Brent,BZG27.NYM,2026-12-22,93.9,"D05 nearby chain and BZ=F daily, 22 Dec from listed February BZG27.NYM",91.34,Active BZ=F prior close matches March. February is the comparable listed delivery.
+KOSPI,^KS11,2026-12-22,5173.41,"Naver KOSPI cash including Saturdays through 1998, ^KS11 overlap and final close",,
+SOX,^SOX,2026-12-22,9662.63476562,"Yahoo ^SOX unadjusted, venue date",9662.635,Same-date exchange price from the hourly response
+TAIEX,^TWII,2026-12-22,38667.49,"TWSE FMTQIK archives including Saturdays, direct TWSE check since Aug 2019, ^TWII overlap",,
+SPX,^GSPC,2026-12-22,7318.06982422,"Yahoo ^GSPC unadjusted, venue date, 22 Dec daily close verified against 16:36 NY update",7315.87988281,Pre-auction hourly close. The published daily update matches the selected mark.
+CAC,^FCHI,2026-12-22,8267.09,"Yahoo ^FCHI unadjusted, venue date",8267.09,Same-date exchange price from the hourly response
+DAX,^GDAXI,2026-12-22,25939.9296875,"Yahoo ^GDAXI unadjusted, venue date, 22 Dec 17:30 Frankfurt minute",25950.1601562,Pre-auction hourly close. The published daily update matches the selected mark.
+KLCI,^KLSE,2026-12-22,1526.32,"Yahoo ^KLSE unadjusted, venue date",1526.32,Same-date exchange price from the hourly response
+Nikkei,^N225,2026-12-22,61013.6,"Yahoo ^N225 unadjusted, venue date",,
+HSCEI,^HSCE,2026-12-22,7581.03,"Yahoo ^HSCE unadjusted, venue date",7581.03,Same-date exchange price from the hourly response
+STI,^STI,2026-12-22,4784.02,"Yahoo ^STI unadjusted, venue date",,
+JCI,^JKSE,2026-12-22,5186.45,"Yahoo ^JKSE unadjusted, venue date",,
+NDX,^NDX,2026-12-22,27528.2558594,"Yahoo ^NDX unadjusted, venue date",27528.256,Same-date exchange price from the hourly response
+USDJPY,JPY=X,2026-12-22,161.654998779,"C12 minute archive through 2004 (last 16:xx NY bar), OANDA NY 17, Yahoo JPY=X 16–17 NY from 2 Dec 2026, 16:59 minute on 22 Dec",161.654998779,"16:59 New York, final observed minute before 17:00"
+EURUSD,EURUSD=X,2026-12-22,1.07032001019,"C12 minute archive through 2004 (last 16:xx NY bar), OANDA NY 17, Yahoo EURUSD=X 16–17 NY from 2 Dec 2026, 16:59 minute on 22 Dec",1.07032001019,"16:59 New York, final observed minute before 17:00"
+AUDUSD,AUDUSD=X,2026-12-22,0.650575757027,"C12 minute archive through 2004 (last 16:xx NY bar), OANDA NY 17, Yahoo AUDUSD=X 16–17 NY from 2 Dec 2026, 16:58 minute on 22 Dec",0.650575757027,"16:58 New York, final observed minute before 17:00"
+NZDUSD,NZDUSD=X,2026-12-22,0.538909256458,"C12 minute archive through 2004 (last 16:xx NY bar), OANDA NY 17, Yahoo NZDUSD=X 16–17 NY from 2 Dec 2026, 16:58 minute on 22 Dec",0.538909256458,"16:58 New York, final observed minute before 17:00"
+USDCAD,CAD=X,2026-12-22,1.43449997902,"C12 minute archive through 2004 (last 16:xx NY bar), OANDA NY 17, Yahoo CAD=X 16–17 NY from 2 Dec 2026, 16:59 minute on 22 Dec",1.43449997902,"16:59 New York, final observed minute before 17:00"
+GBPUSD,GBPUSD=X,2026-12-22,1.27950870991,"C12 minute archive through 2004 (last 16:xx NY bar), OANDA NY 17, Yahoo GBPUSD=X 16–17 NY from 2 Dec 2026, 16:59 minute on 22 Dec",1.27950870991,"16:59 New York, final observed minute before 17:00"
+USDMXN,MXN=X,2026-12-22,19.9419994354,"OANDA zero-range daily snapshots through 2004 (time uncertain), then OANDA NY 17, Yahoo MXN=X 16–17 NY from 2 Dec 2026, 16:59 minute on 22 Dec",19.9419994354,"16:59 New York, final observed minute before 17:00"
+USDCHF,CHF=X,2026-12-22,0.865170001984,"OANDA zero-range daily snapshots through 2004 (time uncertain), then OANDA NY 17, Yahoo CHF=X 16–17 NY from 2 Dec 2026, 16:59 minute on 22 Dec",0.865170001984,"16:59 New York, final observed minute before 17:00"
+USDZAR,ZAR=X,2026-12-22,17.8083992004,"OANDA zero-range daily snapshots through 2004 (time uncertain), then OANDA NY 17, Yahoo ZAR=X 16–17 NY from 2 Dec 2026, 16:59 minute on 22 Dec",17.8083992004,"16:59 New York, final observed minute before 17:00"
+USDKRW,KRW=X,2026-12-22,1336.81994629,"H.10 noon NY then Yahoo KRW=X 16–17 NY from 1 Dec 2026, 16:59 minute on 22 Dec",1336.81994629,"16:59 New York, final observed minute before 17:00"
+USDTWD,TWD=X,2026-12-22,33.0890007019,"H.10 noon NY then Yahoo TWD=X 16–17 NY from 1 Dec 2026, 16:59 minute on 22 Dec",33.0890007019,"16:59 New York, final observed minute before 17:00"
+USDIDR,,2026-12-22,18430.4490178,"ECB 14:15 CET/CEST common EUR fixing, cross to USD",,
+USDMYR,,2026-12-22,4.17549111319,"ECB 14:15 CET/CEST common EUR fixing, cross to USD",,
+USDTRY,,2026-12-22,51.4623012161,"ECB 14:15 CET/CEST common EUR fixing, cross to USD",,
+USDHUF,,2026-12-22,342.890551918,"ECB 14:15 CET/CEST common EUR fixing, cross to USD",,
+USDPHP,,2026-12-22,64.2254443405,"ECB 14:15 CET/CEST common EUR fixing, cross to USD",,
+USDSGD,,2026-12-22,1.30112254443,"ECB 14:15 CET/CEST common EUR fixing, cross to USD",,
+USDPLN,,2026-12-22,4.14761459308,"ECB 14:15 CET/CEST common EUR fixing, cross to USD",,
+USDCZK,,2026-12-22,22.8578110384,"ECB 14:15 CET/CEST common EUR fixing, cross to USD",,
+USDINR,INR=X,2026-12-22,92.7799987793,"H.10 noon NY through 18 Dec, then Yahoo INR=X NY minute 14:49 on 21 and 16:35 on 22 Dec",92.7799987793,"16:35 New York, final observed minute before 17:00"
+USDTHB,THB=X,2026-12-22,34.0400009155,"H.10 noon NY through 18 Dec, then Yahoo THB=X NY minute 16:59 on 21 and 16:59 on 22 Dec",34.0400009155,"16:59 New York, final observed minute before 17:00"
+USDBRL,BRL=X,2026-12-22,5.64919996262,"H.10 noon NY through 18 Dec, then Yahoo BRL=X NY minute 16:45 on 21 and 16:58 on 22 Dec",5.64919996262,"16:58 New York, final observed minute before 17:00"
+USDNOK,NOK=X,2026-12-22,9.91847991943,"H.10 noon NY through 18 Dec, then Yahoo NOK=X NY minute 16:59 on 21 and 16:59 on 22 Dec",9.91847991943,"16:59 New York, final observed minute before 17:00"
+USDSEK,SEK=X,2026-12-22,10.5079898834,"H.10 noon NY through 18 Dec, then Yahoo SEK=X NY minute 16:59 on 21 and 16:59 on 22 Dec",10.5079898834,"16:59 New York, final observed minute before 17:00"

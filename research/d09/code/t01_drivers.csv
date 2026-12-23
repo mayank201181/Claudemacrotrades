@@ -1,0 +1,92 @@
+us_day,sox_pct,driver,reason,file,provider,report_date,locator,archive_label
+1995-05-30,-4.9805226,Unknown,No sufficiently specific dated report,,,,,
+1995-07-19,-4.7715767,Unknown,No sufficiently specific dated report,,,,,
+1995-10-04,-6.6506606,Unknown,No sufficiently specific dated report,,,,,
+1995-11-07,-5.5043005,Unknown,No sufficiently specific dated report,,,,,
+1996-01-09,-7.7033715,Unknown,No sufficiently specific dated report,,,,,
+1996-02-29,-5.2277956,Unknown,No sufficiently specific dated report,,,,,
+1996-06-18,-5.2313909,Unknown,No sufficiently specific dated report,,,,,
+1996-09-05,-4.4269919,Unknown,No sufficiently specific dated report,,,,,
+1996-12-16,-4.2872201,Unknown,No sufficiently specific dated report,,,,,
+1997-02-05,-4.1169422,Unknown,No sufficiently specific dated report,,,,,
+1997-06-03,-4.8164018,Unknown,No sufficiently specific dated report,,,,,
+1997-10-16,-4.1230208,Unknown,No sufficiently specific dated report,,,,,
+1998-02-27,-4.0539708,Unknown,No sufficiently specific dated report,,,,,
+1998-04-07,-4.2080195,Unknown,No sufficiently specific dated report,,,,,
+1998-05-15,-4.671682,Unknown,No sufficiently specific dated report,,,,,
+1998-08-19,-4.457015,Unknown,No sufficiently specific dated report,,,,,
+1998-10-05,-4.3749403,Unknown,No sufficiently specific dated report,,,,,
+1998-11-30,-4.4893038,Unknown,No sufficiently specific dated report,,,,,
+1999-01-21,-4.5418611,Unknown,No sufficiently specific dated report,,,,,
+1999-05-25,-5.505911,Unknown,No sufficiently specific dated report,,,,,
+1999-06-24,-4.3266898,Unknown,No sufficiently specific dated report,,,,,
+1999-09-15,-4.5430821,Unknown,No sufficiently specific dated report,,,,,
+1999-12-14,-6.8220698,Unknown,No sufficiently specific dated report,,,,,
+2000-02-18,-4.3788298,Unknown,No sufficiently specific dated report,,,,,
+2000-09-06,-5.7116065,Unknown,No sufficiently specific dated report,,,,,
+2001-05-23,-4.9802769,Unknown,No sufficiently specific dated report,,,,,
+2002-04-26,-4.4318597,Unknown,No sufficiently specific dated report,,,,,
+2003-03-24,-4.858678,Unknown,No sufficiently specific dated report,,,,,
+2003-07-17,-4.1743814,Unknown,No sufficiently specific dated report,,,,,
+2003-09-10,-5.3221339,Unknown,No sufficiently specific dated report,,,,,
+2003-12-09,-4.1177645,Unknown,No sufficiently specific dated report,,,,,
+2004-01-27,-4.1477584,Unknown,No sufficiently specific dated report,,,,,
+2004-07-14,-4.4820899,Unknown,No sufficiently specific dated report,,,,,
+2006-01-20,-4.145937,Unknown,No sufficiently specific dated report,,,,,
+2006-05-22,-4.188537,Unknown,No sufficiently specific dated report,,,,,
+2006-07-21,-4.7633187,Unknown,No sufficiently specific dated report,,,,,
+2007-10-19,-4.2955246,Other,Broad equity decline,t01_20071019.pkl,Reuters,2007-10-19,byte 38361,
+2008-01-04,-4.7126178,Other,Intel downgrade,t01_20080104.pkl,Reuters,2008-01-04,byte 10781,
+2008-03-19,-4.0604617,Other,Oil and profit taking,t01_20080319.pkl,Reuters,2008-03-19,byte 273542,
+2008-06-26,-4.5013427,Other,Bank concerns and tech outlook,t01_20080626.pkl,Reuters,2008-06-26,byte 373208,
+2008-09-03,-4.2326645,Other,Global growth concerns,t01_20080903.pkl,Reuters,2008-09-03,byte 201849,
+2009-10-01,-4.8442053,Other,Broad decline,t01_20091001.pkl,Reuters,2009-10-01,byte 106838,
+2010-01-22,-5.2944765,Other,Bank restrictions,t01_20100122.pkl,Reuters,2010-01-22,byte 46381,
+2010-04-30,-4.5434916,Other,Samsung inventory concern,t01_20100430.pkl,Reuters,2010-04-30,byte 45012,
+2010-06-04,-4.3819456,Other,Jobs and Europe,t01_20100604.pkl,Reuters,2010-06-04,byte 47484,
+2010-08-11,-4.2582796,Other,Broad tech selloff,t01_20100811.pkl,Reuters,2010-08-11,byte 313114,
+2011-08-04,-5.8172346,Other,Broad decline,t01_20110804.pkl,Reuters,2011-08-04,byte 102817,
+2011-11-09,-4.6233642,Other,European debt stress,t01_20111109.pkl,Reuters,2011-11-09,byte 117005,
+2012-06-01,-4.1262812,Other,US jobs,t01_20120601.pkl,Reuters,2012-06-01,byte 58687,
+2014-10-10,-6.8941984,Earnings,Microchip warning,t01_20141011.pkl,Reuters,2014-10-11,byte 116684 and 59001,
+2015-03-25,-4.6044815,Other,Biotech and chips,t01_20150325.pkl,Reuters,2015-03-25,byte 101662,
+2016-01-15,-4.5348054,Other,Oil and China,t01_20160116.pkl,Reuters,2016-01-16,byte 29966,
+2016-06-24,-5.7585722,Other,UK vote,t01_20160625.pkl,Reuters,2016-06-25,byte 23635,
+2016-12-01,-4.8529221,Other,Tech rotation,wires.zip,reuters,2016-12-01,456abab60622089f55d95dc2b30b4a1d1a94efd99a1f22d959ecacdda52b7774,exact_string_from_quarantined_metadata
+2017-05-17,-4.3664411,Other,US political risk,wires.zip,reuters,2017-05-17,f4450c480ab789774f1916f1a40ff53a6862787e559ae28dd4d6068506a98a1e,exact_string_from_quarantined_metadata
+2017-11-29,-4.3889975,Other,Banks over tech,wires.zip,reuters,2017-11-29,14a9414d65811582146a417822af78a1b304841dd55e1b5a3e3947625bddcb77,exact_string_from_quarantined_metadata
+2018-02-05,-4.7170612,Other,Broad liquidation as yields retreated,wires.zip,reuters,2018-02-05,89aa9f1a17aaebd64a8da49d2ed0d11ce1ea4255232531cd6297144fa6d4c673,exact_string_from_quarantined_metadata
+2018-04-19,-4.3087427,Earnings,TSMC results and handset warning,wires.zip,reuters,2018-04-19,4a807b06c738cb1465309b6dbd750693e4391f217ef272e38564521f97245195,exact_string_from_quarantined_metadata
+2018-04-19,-4.3087427,Earnings,TSMC results and handset warning,wires.zip,reuters,2018-04-19,a1d212c1e5e11a7ffdf5e04feee82684e6659b206d7f5c105017cd75a35f2fbe,exact_string_from_quarantined_metadata
+2018-04-19,-4.3087427,Earnings,TSMC results and handset warning,wires.zip,reuters,2018-04-19,41f61903434c5248e9d146c048bddde682126728fccf546c627313321b82c428,exact_string_from_quarantined_metadata
+2018-10-10,-4.4648731,Rates,Higher US rates and technology selloff,wires.zip,reuters,2018-10-10,171164c5a0a64e685cdcfdb6aa5b36ebcff3c5a2b5aaec5f283dfd67d459022e,exact_string_from_quarantined_metadata
+2019-05-13,-4.7279372,Policy,Chinese tariff retaliation,wires.zip,reuters,2019-05-13,66d1db1b6d7b2f26c16f52f0af80c9ff9035fd5e735fae8c79be0d94681507fb,exact_string_from_quarantined_metadata
+2019-08-05,-4.3609731,Policy,Tariff escalation via weaker yuan,wires.zip,reuters,2019-08-05,de654319d0449904acf990681e5d8c4e0a08c8ae10b01cd59749bee6dfa49f31,exact_string_from_quarantined_metadata
+2019-08-05,-4.3609731,Policy,Tariff escalation via weaker yuan,wires.zip,reuters,2019-08-01,e4e4e6440ed475494f075f705e3147a7613bee67fc4d21ec09582a4171ef8077,exact_string_from_attributed_metadata
+2020-02-24,-4.7497457,Other,Pandemic,wires.zip,reuters,2020-02-24,267bd810ac1941bb0a3d49331f73bb1446bb94752fbb5a1270dbbf01144e44cb,exact_string_from_quarantined_metadata
+2020-06-11,-6.3851226,Other,Virus and growth fears,wires.zip,reuters,2020-06-11,70cb110f5ac2aad6c136fa395fe60f889f6cfba1149f38fc546ee96957796c7f,exact_string_from_quarantined_metadata
+2020-09-03,-5.7358494,Other,Megacap selling,wires.zip,bloomberg,2020-09-03,8c0ecc88a601a92e419cae4bf8bad2945d5923a24b692a84d1b29a78eed02910,exact_string_from_attributed_metadata
+2021-01-27,-5.1666233,Other,Short squeeze spillover,wires.zip,reuters,2021-01-27,a3fa2c55932cd30208a4bd4f269a7146bf0a9c1bb0c93f3f9fbaeadf654139f5,exact_string_from_attributed_metadata
+2021-05-10,-4.6567649,Other,Rotation to cyclicals,wires.zip,reuters,2021-05-10,a1f1853a29a43aac787a332e207c175df10575f07aa6df6521513347348078b5,exact_string_from_attributed_metadata
+2021-12-16,-4.273519,Other,Growth to value,wires.zip,reuters,2021-12-16,230634b968459f9aff18794355ff9e5ab13ce6b27cac1882693e1697a70b7fc2,exact_string_from_attributed_metadata
+2022-01-18,-4.4446923,Rates,Treasury yield jump,wires.zip,reuters,2022-01-18,10f6e83724eca4860f2d48f763381dea629a0595dd61230fc2420c70de098436,exact_string_from_attributed_metadata
+2022-04-05,-4.5294058,Rates,Hawkish Brainard remarks,wires.zip,reuters,2022-04-05,6c4a87f46392ffffac3510d4dc3fb4de121698ddca3823ea3b54c3e393654d05,exact_string_from_attributed_metadata
+2022-08-09,-4.5747213,Earnings,Micron warning,wires.zip,reuters,2022-08-09,abc9b06a94c3d912f15c6e10e010f0c441d2589bbf18ff0822fa645bf6a66e00,exact_string_from_attributed_metadata
+2022-11-16,-4.2620653,Earnings,Micron supply guidance and Target outlook,wires.zip,reuters,2022-11-16,10941148e307737ccaaa3edb071614956328b9f94eba47057436bc68d67a7745,exact_string_from_attributed_metadata
+2023-10-25,-4.1298545,Other,"US equities follow Alphabet lower, no direct chip attribution",wires.zip,reuters,2023-10-25,3d682d1876b793aa875704556344927128f15a9ec8bb051d78b5e38ebe048cd2,exact_string_from_attributed_metadata
+2024-03-08,-4.027432,Other,No clear catalyst in coverage of the data,wires.zip,reuters,2024-03-08,4591050443bbbbfed04734377182b75e6d465294ea9543d1ae0d7bfda08df824,exact_string_from_quarantined_metadata
+2024-04-19,-4.1151331,Mixed,"TSMC outlook, Netflix and geopolitics",wires.zip,reuters,2024-04-19,04ef1f3221af789090d5f54d922f47a0cf9b7fd099e9e43153a689b4a75c3daf,exact_string_from_quarantined_metadata
+2024-04-19,-4.1151331,Mixed,"TSMC outlook, Netflix and geopolitics",wires.zip,reuters,2024-04-19,1609047c4865629db3d1e2e6c94e6b0dd4e43cd2152c05023dd5770eab4df636,exact_string_from_quarantined_metadata
+2024-04-19,-4.1151331,Mixed,"TSMC outlook, Netflix and geopolitics",wires.zip,reuters,2024-04-19,85fc940a2ed923696b1d5dd4b466806bfc7fbaee810ee9b8d42fe12cb56062bc,exact_string_from_quarantined_metadata
+2024-07-17,-6.8111267,Policy,Potential US export curbs and Taiwan comments,wires.zip,reuters,2024-07-17,cd6f4a7de070362fd675ad97da6ef0370ca6bddc3d588bfe609a7c3ec560ffe5,exact_string_from_quarantined_metadata
+2024-07-17,-6.8111267,Policy,Potential US export curbs and Taiwan comments,wires.zip,reuters,2024-07-17,023b0e5c93d606f85336137c16c9a4ac3ea136324d0e3e11fe9b315bb2447dda,exact_string_from_quarantined_metadata
+2024-09-03,-7.7502188,Other,Nvidia selloff,wires.zip,reuters,2024-09-03,6617bd3f21847bc8d34096fd6ce6e3279c863eb758f161b9c3a31cb8d78791b0,exact_string_from_attributed_metadata
+2024-10-15,-5.2833009,Mixed,ASML guidance and possible US export caps,wires.zip,reuters,2024-10-15,4d96d72339874ea4de6ec151f72f8f519de9bb0ed7e0ce2c25bef5297353db74,exact_string_from_quarantined_metadata
+2025-01-27,-9.1483564,Other,DeepSeek,wires.zip,reuters,2025-01-27,2b935e49633f07e014a5872df456107646f970bfb654c5b342e7c97201f50c36,exact_string_from_quarantined_metadata
+2025-02-27,-6.0925827,Mixed,Nvidia forecast and tariffs,wires.zip,reuters,2025-02-27,2afff1ba0ab55d84e49189775bc44f14acdcb945134c3cf5fbd642d86d9c9a58,exact_string_from_quarantined_metadata
+2025-02-27,-6.0925827,Mixed,Nvidia forecast and tariffs,wires.zip,reuters,2025-02-27,f080221c09dfed223a2d5e516bebef967de417b8e9747a5732fe30fbadd20d30,exact_string_from_quarantined_metadata
+2025-10-10,-6.3243777,Policy,Threat of higher China tariffs,wires.zip,reuters,2025-10-10,2aea8b80d0229d3e5f438f009f1cb477f785ed8cd10f1b97b34c791900933de8,exact_string_from_quarantined_metadata
+2026-02-04,-4.3579656,Mixed,AI concerns and US review of Nvidia exports,wires.zip,reuters,2026-02-04,2ee9edd0fb8991b4939891c4619941ff4a7989758d598aade4694d0acf5b8e0d,exact_string_from_quarantined_metadata
+2026-02-04,-4.3579656,Mixed,AI concerns and US review of Nvidia exports,wires.zip,reuters,2026-02-04,dacf322ccb005bbc7c348ab35a4952291a9d0ae76cab4a29bb86155da0a15781,exact_string_from_quarantined_metadata
+2026-05-15,-4.0196219,Rates,Rising yields hit chip shares,wires.zip,bloomberg,2026-05-15,1ae665e947a19bd5bd95233ec9b0618df6913a877769d32ebbaacbbc390aec77,exact_string_from_attributed_metadata
+2026-10-14,-4.2953491,Rates,CPI boosted hike pricing as chip shares fell,t01_2026-10-14.json,华尔街见闻,2026-10-14,1agoodp,

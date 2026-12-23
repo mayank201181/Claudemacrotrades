@@ -1,0 +1,39 @@
+event,area,incident,source,report_date,time_ny,file,locator
+1990-08-02,Gulf,Iraq invades Kuwait. The Fed dates the invasion to 2 Aug.,Federal Reserve,1990-08-15,,t02_fomc19900821gbpt219900815.pdf,"Greenbook part II, search for Kuwait on August 2"
+1990-08-06,Gulf,UN import prohibition on Iraqi and Kuwaiti goods. Second observation of the invasion crisis.,UN Security Council via CR-UNSC,1990-08-06,,t02_UN661.txt,"Resolution 661, paragraph 3(a)"
+1991-01-22,Gulf,"Reported destruction of Kuwaiti oil facilities. Lower confidence, retrospective dating.","World oil chronology, retrospective",1991-01-22,,t02_chron_README.md,"1991, January 22"
+2015-03-26,Red Sea,Saudi-led warning to ships to avoid Yemeni ports as strikes began.,Reuters via dated archive,2015-03-26,,t02_20150326.pkl,Reuters title at byte 8909
+2019-07-10,Gulf,US reports an attempt to seize a British tanker. Intraday order unclear.,reuters,2019-07-10,,wires.zip,7b3fa24449f487c847e4150128e1dbffb0f715f68d7771c19525271bb462ab9e
+2019-09-16,Gulf,First session after the attacks on Saudi oil facilities.,reuters,2019-09-16,,wires.zip,834406d672778c6302be15ef6ae9e88a1e1c9770b71e6faebfbd043edae54aaf
+2020-11-24,Red Sea,Coalition reports destroying five mines in the Red Sea.,reuters,2020-11-24,,wires.zip,f6a5026d555822508ee6b583b69ad53835051ff560ba7875cec9aac570f7d014
+2021-03-04,Red Sea,Houthis claim missile launch at Jeddah oil site. OPEC news the same day.,reuters,2021-03-04,,wires.zip,0f06db0b14b32b2bae99b4a6a03786a927ab4c93114fe3e65eb951527326797e
+2021-03-24,Red Sea,Suez grounding blocks traffic.,reuters,2021-03-24,,wires.zip,b7d99a52ba2ccb27eb8fdeff52b0dcc2c32079a042f3f7c795ee013840feec42
+2021-03-26,Red Sea,Tanker diversions reported during the Suez blockage. Same disruption as 24 Mar.,reuters,2021-03-26,,wires.zip,536a9f7349e44a675015b172dcfbcc9efe776932df3ee53d23c592167decd343
+2022-03-21,Red Sea,Weekend strikes on Saudi energy sites cut refinery output.,reuters,2022-03-20,,wires.zip,5ad57408f102763e7eb544a248b67c81166a5ea3169d2e559bd8a8dff5f6799a
+2022-03-23,Red Sea,Saudi coalition reports foiled attack targeting oil tankers.,reuters,2022-03-23,,wires.zip,a4455037bc59d7b3186d0cdec9f5b671573547a64d9bd7f99f291e2e34212a7d
+2025-06-17,Gulf,Report of two tankers on fire near Hormuz.,bloomberg,2025-06-17,,wires.zip,69d4e4a64fadbf11b7153d65a5dbfea4ec9462785a0f8fe8490909223a018c83
+2026-03-02,Gulf,Hormuz traffic halted as hostilities began.,bloomberg,2026-03-02,,wires.zip,5f17a01b370a54b9d0a1de75ea461121eb88160073f0b977f61235181e04d839
+2026-03-03,Gulf,Iraq starts production cuts as storage fills.,bloomberg,2026-03-03,,wires.zip,f21f562e823c8c73d45fe92f7aa80eed8c7105ca9dd47439d3e4eaad8acab93c
+2026-03-05,Gulf,Tanker damage off Iraq.,reuters,2026-03-05,,wires.zip,b9147e39c258fc168035391fdd99f657386b637980f7f128d6751304453ae562
+2026-03-06,Gulf,JMIC reports near-total stop in Hormuz shipping. Same closure as 2 Mar.,bloomberg,2026-03-06,,wires.zip,4145db6478853999781f7f486b614f44d5b85ed6fa73c254979e58d2d10c1491
+2026-03-09,Gulf,UAE and Kuwait begin cutting output over the weekend.,bloomberg,2026-03-07,,wires.zip,a61e94298224645687de2312e407fbb5f3baa9271a391020da6160744d8a7a99
+2026-03-11,Gulf,Projectiles strike three vessels in Hormuz.,reuters,2026-03-11,,wires.zip,cd303fb8962ecaf12625b1f29804a5bc0ae72b812147514dc0f9a2da6dba59ce
+2026-03-12,Gulf,Further Gulf shipping attacks reported. May include earlier strikes.,reuters,2026-03-12,,wires.zip,f3e399c671d6e3b872b7a9485a4ba2845843944f9e92fc2298fbd51011740d72
+2026-03-18,Gulf,Iran attacks Qatari energy plant.,bloomberg,2026-03-18,,wires.zip,843929f9cbfef5b602738d9bf88e7d30d78422fa26de092354aceba0c5c6a230
+2026-03-24,Gulf,Reports of transit charges for ships crossing Hormuz.,bloomberg,2026-03-24,,wires.zip,b8e85e17ba25e5b53e75a7a19b9385f8cc757059ddacf83760cb03a621dfc3d6
+2026-03-27,Gulf,Two container ships turn back from Hormuz.,bloomberg,2026-03-27,,wires.zip,8b84f00a9cc49ade53390498a2d171b4d4574ab1850b00a59f063c0100a69826
+2026-03-31,Gulf,Kuwaiti tanker struck in Dubai. Attack also reported on 30 Mar.,bloomberg,2026-03-31,,wires.zip,2e6a95a3908d8429f4807664e84ccac8c345d0c1d84c00eb45c499aa6e2c3343
+2026-04-13,Gulf,US begins shipping blockade at Hormuz.,bloomberg,2026-04-13,,wires.zip,7f719a4e210b01682360e3957767d1a102be1c76b896b8cbb462c2433a286f9d
+2026-04-20,Gulf,Kuwait declares force majeure on oil shipments.,bloomberg,2026-04-20,,wires.zip,73fa7a399a7e013b616bcc198d81ed6c6b1a193cc30cdeba9a10944f483c2729
+2026-05-04,Gulf,Strike on energy infrastructure in Fujairah.,bloomberg,2026-05-04,,wires.zip,c573562dccbd6bb8e0c09be2e75859e28db5f4ddc63f5c62441281bf49e1c0a0
+2026-07-08,Gulf,US blocks Iranian oil sales as strikes resume.,bloomberg,2026-07-08,,wires.zip,0c2e18ad477b0e8250f632baafb4ea70843f08709e541f708c3afe87fe700c30
+2026-07-13,Gulf,Iran blockade restarts.,bloomberg,2026-07-13,,wires.zip,f70f956712bf529235a0650eb864f9d107d8173b8d94d4ea9da03f61cb6da7d4
+2026-07-17,Gulf,Iran-linked tankers turn around under blockade enforcement.,bloomberg,2026-07-17,,wires.zip,370b78977b87252c6a940cad8fc2f12560eaac40d326230040899581e55a2387
+2026-07-23,Red Sea,Houthis target vessels in the Red Sea.,bloomberg,2026-07-23,,wires.zip,bccfbc14b94df2a25a3b8b26acf6b043c34299a817867cb09a8e1c31cdadb16b
+2026-10-16,Gulf,India reports a crude tanker struck in Hormuz.,Wallstreetcn,2026-10-16,13:45,t10_asia.tar.gz,1r8lmg2
+2026-10-22,Gulf,IRGC says it struck four tankers.,Wallstreetcn,2026-10-22,00:31,t10_asia.tar.gz,1mbd2lv
+2026-11-05,Gulf,Tanker reportedly struck north of Qatar.,Wallstreetcn,2026-11-05,03:47,t10_asia.tar.gz,ydt6a9
+2026-11-25,Gulf,Iran reports two tankers struck mines in Hormuz.,Wallstreetcn,2026-11-25,00:36,t10_asia.tar.gz,1soomq9
+2026-12-16,Gulf,Iran reports explosions on four tankers near Hormuz.,Wallstreetcn,2026-12-16,12:48,t10_asia.tar.gz,tcv4m6
+2026-12-17,Gulf,Iran reports a tanker hit a mine in Hormuz.,Sina,2026-12-17,04:59,t10_asia.tar.gz,1af9gfs
+2026-12-22,Gulf,Tanker reportedly struck by a drone in Iraqi waters.,Wallstreetcn,2026-12-22,09:12,t10_asia.tar.gz,xknybg
