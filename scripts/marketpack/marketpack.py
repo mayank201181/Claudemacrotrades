@@ -202,6 +202,7 @@ A_FUT = {"UST2 fut": "ZT", "UST10 fut": "ZN", "Brent": "BZ", "WTI": "CL", "Henry
 A_FUT_EXTRA = {"HO": ("NYM", "FGHJKMNQUVXZ")}  # roots in A that section B does not carry
 FXNY = {}       # label -> {NY session date: 17:00 New York close}, filled by section A, read by section I
 A_CHECK = []    # (label, kind, symbol, basis, last date, previous date, 1d) for the self-check
+FILLED = set()  # (label, date) of closes Yahoo's daily file left blank and fill_gaps found elsewhere
 FUT_Q = {}      # futures quotes fetched once (sections A and B share them)
 FUT_STORED = set()  # roots whose contract came from the stored open interest because Yahoo gave no usable quote
 OI_HISTORY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "oi_history.csv")  # section B's file, beside the live copy
@@ -364,6 +365,7 @@ def session_bars(meta, raw, now_ts, ny_cut=False, keep_live=False, cal=None):
         elif qd > last:
             by[qd] = (qt, px, px, px, px, 0)
             info["appended"] = True
+            info["gaps"] += [d for d in sorted(nulls) if last < d < qd and d.weekday() < 5]
     dates = sorted(by)
     if dates:
         d = dates[-1]
@@ -544,6 +546,48 @@ def mask_gaps(st, dates, gaps):
         st["d1"] = st["z1"] = float("nan")
 
 
+def fill_gaps(sym, dates, rows, gaps, meta, ny_cut):
+    """Closes for sessions Yahoo's daily file leaves blank -> (dates, rows, gaps left, flags).
+
+    Yahoo blanked 22 Dec 2026 for most indices and the US yields. 1w and 1m count sessions, so the blank made SOX's 1w
+    +11.2% (true +4.9%) and TAIEX's one-day move -5.7% (true -3.6%). The close comes from Yahoo's previous close when that is
+    the session before the last one and agrees with its own day's last 5-minute price (it is sometimes days old), else
+    from that 5-minute price. A day whose 5-minute bars stop early stays a gap."""
+    try:
+        bars = yahoo_chart(sym, rng="1mo", interval="5m")[1]
+    except Exception:  # noqa: BLE001
+        return dates, rows, gaps, []
+    try:
+        prev = yahoo_chart(sym, rng="1d", interval="5m")[0]
+    except Exception:  # noqa: BLE001  (no bars yet on the morning of a new session)
+        prev = {}
+    tz, by = _tz(meta), {}
+    for t, o, h, l, c, _v in bars:
+        d = dt.datetime.fromtimestamp(t, tz).date()
+        if ny_cut and t >= _ny_cut(d):
+            continue
+        b = by.get(d)
+        by[d] = (t, o, h, l, c, 0) if b is None else (t, b[1], max(b[2], h), min(b[3], l), c, 0)
+    clock = lambda t: (lambda x: x.hour * 60 + x.minute)(dt.datetime.fromtimestamp(t, tz))
+    ends = sorted(clock(b[0]) for b in by.values())
+    out, left, flags = dict(zip(dates, rows)), [], []
+    for g in gaps:
+        b = by.get(g)
+        if b is None or clock(b[0]) < ends[len(ends) // 2] - 35:
+            left.append(g)
+            continue
+        c, source = b[4], "its last 5-minute price"
+        p = prev.get("previousClose") or prev.get("chartPreviousClose")
+        earlier = [r[4] for d, r in zip(dates, rows) if d < g][-15:]
+        if (p and [d for d in dates if d > g] == dates[-1:] and abs(p / c - 1) <= 0.005
+                and not any(abs(x / p - 1) < 1e-5 for x in earlier)):
+            c, source = p, "Yahoo's previous close"
+        out[g] = (b[0], b[1], max(b[2], c), min(b[3], c), c, 0)
+        flags.append(f"{g.isoformat()} close filled from {source} (blank in Yahoo's daily file)")
+    dates = sorted(out)
+    return dates, [out[d] for d in dates], left, flags
+
+
 def a_series(label, sym, kind, now_ts):
     """One section A row's completed-session series -> dict(dates, rows, flags, basis, symbol, live, name) or None."""
     flags, live, name = [], None, label
@@ -609,6 +653,9 @@ def a_series(label, sym, kind, now_ts):
                           for d in dates[-2:] if _half_day(cal, d)]
             else:
                 flags.append("daily bars (no intraday ones): 1d can run from a settlement to a last trade")
+        if gaps and not fut:
+            dates, rows, gaps, filled = fill_gaps(use, dates, rows, gaps, meta, ny_cut)
+            flags += filled
         if info["forming"]:
             live = (info["forming"][1], meta.get("regularMarketTime") or info["forming"][2])
         if info.get("live_bar"):
@@ -690,6 +737,7 @@ def section_a():
             if not blend and not any(x.startswith("live bar") for x in s["flags"]):  # a bar still trading moves between two fetches
                 A_CHECK.append((label, kind, s["symbol"], s["basis"], s["dates"][-1],
                                 s["dates"][-2], st["d1"], s["rows"][-1][4], s["rows"][-2][4]))
+                FILLED.update((label, d) for d in s["dates"] if any(x.startswith(f"{d} close filled") for x in s["flags"]))
             ok += 1
         except Exception as e:  # noqa: BLE001
             bad.append(f"{label} ({type(e).__name__})")
@@ -739,6 +787,8 @@ def self_check(fetch=None, now_ts=None):
                 return f"SELF-CHECK FAIL {label}: the 5-day fetch has fewer than two closes up to {d_last}"
             v, a, b = r
             u = "bp" if kind == "yld" else "%"
+            if (label, d_prev) in FILLED and a == d_last and b < d_prev:
+                return None  # the previous close was filled: this fetch has the same blank and cannot test it
             if (a, b) != (d_last, d_prev):
                 if d1 != d1 and b != d_prev:
                     return None  # the row already prints n/a for a flagged BAR GAP

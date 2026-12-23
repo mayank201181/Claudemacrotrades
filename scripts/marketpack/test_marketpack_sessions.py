@@ -398,5 +398,48 @@ mp.NOW = at(2027, 5, 5, 22, 38)
 check("11 JGB rows on 6 May", [mp._gov_stale(d, "JP") for d in ("2027-04-28", "2027-04-30")], [True, False])
 mp.NOW = real_now
 
+# 22 Dec 2026: Yahoo left that day's close blank for most indices, so 1w spanned six sessions. The close is filled from the
+# previous close or the day's last 5-minute price; one that cannot be confirmed stays a gap.
+days = weekdays(dt.date(2026, 12, 23), 45)
+level = {d: 100.0 + i for i, d in enumerate(days)}
+blank, last = days[-2], days[-1]
+now = utc(2026, 12, 23, 22, 38)
+
+
+def index_day(previous, blanks=(blank,), end=20, shown=last):
+    """An index in New York with blank daily closes; `end` is the UTC hour of the blank day's last 5-minute bar."""
+    meta = dict(NYM, regularMarketPrice=level[last], regularMarketTime=utc(2026, 12, 23, 21), previousClose=previous)
+    CHART[("^GSPC", "1d")] = (meta, [bar(d, None if d in blanks or d > shown else level[d], 14) for d in days])
+    CHART[("^GSPC", "5m")] = (meta, [bar(d, level[d] * 1.001, h) for d in days[-20:] for h in (15, end if d == blank else 20)])
+    s = mp.a_series("SPX", "^GSPC", "px", now)
+    st = mp.price_stats("px", s["rows"], None)
+    mp.mask_gaps(st, s["dates"], s["gaps"])
+    return s, st
+
+
+pct = lambda a, b: round((a / b - 1) * 100, 6)
+for name, args in (("in the middle of the file", {}), ("under a close that is only in the quote", dict(shown=days[-3]))):
+    s, st = index_day(level[blank], **args)
+    check(f"13 blank {name}: 1d and 1w", (round(st["d1"], 6), round(st["w1"], 6), s["gaps"]),
+          (pct(level[last], level[blank]), pct(level[last], level[days[-6]]), []))
+    check(f"13 blank {name}: the source is named", [x for x in s["flags"] if "filled" in x],
+          ["2026-12-22 close filled from Yahoo's previous close (blank in Yahoo's daily file)"])
+for name, old in (("days old", level[days[-4]]), ("missing", None), ("a repeat of an earlier close", level[days[-3]])):
+    s, st = index_day(old)
+    check(f"13 previous close {name}: the 5-minute price is used", round(st["d1"], 6), pct(level[last], level[blank] * 1.001))
+s, st = index_day(level[days[-3]], blanks=(days[-3], blank))
+check("13 two blanks, both filled", (s["gaps"], round(st["w1"], 6)), ([], pct(level[last], level[days[-6]])))
+s, st = index_day(level[blank], end=17)
+check("13 a day whose bars stop at noon stays a gap", (s["gaps"], st["d1"] != st["d1"]), ([blank], True))
+index_day(level[blank])
+assets, mp.ASSETS, mp.NOW = mp.ASSETS, [("SPX", "^GSPC", "px")], dt.datetime(2026, 12, 23, 22, 38, tzinfo=dt.timezone.utc)
+mp.A_CHECK.clear()
+row = mp.section_a()[0][2]
+check("13 the row prints the one-day move", f"1d {mp.fmt(pct(level[last], level[blank]))}%" in row, True)
+check("13 the self-check has the same blank, so it neither agrees nor fails", mp.self_check(now_ts=now), ([], 0))
+mp.A_CHECK.clear()
+mp.FILLED.clear()
+mp.ASSETS, mp.NOW = assets, real_now
+
 print("FAILED: " + "; ".join(fails) if fails else "test_marketpack_sessions: all checks passed")
 sys.exit(1 if fails else 0)

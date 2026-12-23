@@ -2346,6 +2346,11 @@ a compliance view). Details in `docs/history.md`.
     three-session fall on 22 Dec, and had no Asian index. `event_rules.py` now fills a blank from Yahoo's quote when it
     can be confirmed and otherwise withholds that market. Open: the Analogues tab's own index paths still treat 21 to
     23 Dec as one step; check whether Yahoo has refilled it at the 25 Dec edition, and fix `analogs/markets.py` if not.
+    SAME BLANK IN THE MARKET PACK AND CLOSES (24 Dec): the pack of 06:38 printed SOX 1w +11.2% (true +4.9%), the US 10Y
+    1w +18.9bp (true +13.3bp) and TAIEX's two-day -5.7% as one day (true -3.6%). `marketpack.py` now fills a blank session
+    from Yahoo's previous close or that day's last 5-minute price, names the source in the row, and keeps 1d n/a when
+    neither exists; `closes.py` runs the same code. The feeder copies both at the 06:04 and 06:38 builds. The scanner keeps
+    its own stored closes, so its US rows were right.
     PR #869 (22 Dec, Codex clear): one market whose Yahoo closes go missing (EXV1, 18 and 21 Dec) is now withheld
     with a reason instead of stopping the whole `analogs.yml` refresh; the six basket markets still stop it. Re-run
     green 20:12 SGT.
