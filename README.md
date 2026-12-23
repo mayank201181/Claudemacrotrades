@@ -111,7 +111,8 @@ So Technicals counts its extreme studies by end (`n_low`, `n_high`; ADX and Rang
 label and the reason, and the page colours that signal. Each desk row also gets `places`: the last close of every market it
 names, 0 to 100 between the lowest and highest close of 52 weeks, drawn as a bar with ▼ LOW in the bottom fifth and ▲ HIGH in
 the top fifth. `attention/place.py` adds them to the two finished JSON files, from the Technicals edition, else the row's own
-tab, else Yahoo's daily closes. They cannot move a score, a seat or the digest text, and a market nobody has gets no bar.
+tab, else (funds and indices only) Yahoo's daily closes. A close that misses a session prints its date. They cannot move a
+score, a seat or the digest text, and a market nobody has gets no bar.
 
 ### Attention > Moves
 

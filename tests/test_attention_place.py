@@ -67,13 +67,14 @@ def test_first_source_with_the_market_wins_and_bad_places_are_dropped(tmp_path):
 
     def fetch(symbols, now):
         asked.append((symbols, now))
-        return {"XLE": (DAY, 71.), "LQD": ("2026-12-01", 9.), "EEM": (DAY, 33.), "GBPCNY=X": (DAY, 5.)}
+        return {"XLE": (DAY, 71.), "LQD": ("2026-12-01", 9.), "EEM": (DAY, 33.)}
 
     assert marks(tmp_path, rows, {"AUDUSD": [DAY, 14.1]}, fetch) == [
         [(None, 14.1, DAY)], [(None, 71., DAY)],
         [],  # More than two weeks old.
-        [("EEM level", 33., DAY)], [("EEM", 33., DAY)], [(None, 5., DAY)]]
-    assert asked == [(["EEM", "GBPCNY=X", "LQD", "XLE"], NOW)]  # One name each, nothing that is already known.
+        [("EEM level", 33., DAY)], [("EEM", 33., DAY)],
+        []]  # Yahoo's daily FX close is no 17:00 New York close.
+    assert asked == [(["EEM", "LQD", "XLE"], NOW)]  # One name each, nothing that is already known.
     one = [row("technicals", "EURJPY")]
     for bad in (["2026-12-18", 5], [DAY, 101], [DAY, -1], [DAY, None], [DAY, True], [DAY, "5"], [DAY], "x", None, ["x", 5]):
         assert marks(tmp_path, one, {"EURJPY": bad}) == [[]]
@@ -81,10 +82,11 @@ def test_first_source_with_the_market_wins_and_bad_places_are_dropped(tmp_path):
         assert marks(tmp_path, one, bad) == [[]]
 
 
-def test_a_close_with_two_sessions_missing_is_marked_late():
-    row_, day = row("technicals", "EURJPY"), dict(as_of="2026-12-28")  # Monday morning after Christmas.
-    for close, late in (("2026-12-24", False), ("2026-12-23", True), ("2026-12-15", True)):
-        mark, = place.enrich(dict(day, rows=[row_]), {"EURJPY": [close, 5.]})["rows"][0]["places"]
+def test_a_close_that_misses_a_session_is_marked_late():
+    for day, close, late in (("2026-12-17", "2026-12-16", False), ("2026-12-17", "2026-12-15", True),
+                             ("2026-12-21", "2026-12-18", False), ("2026-12-21", "2026-12-17", True),
+                             ("2026-12-17", "2026-12-17", False)):  # Asia has closed when the list is refreshed at night.
+        mark, = place.enrich(dict(as_of=day, rows=[row("technicals", "EURJPY")]), {"EURJPY": [close, 5.]})["rows"][0]["places"]
         assert mark.get("late", False) is late and mark["date"] == close
 
 
@@ -173,5 +175,5 @@ def test_every_analogs_market_has_a_source_for_its_side():
 
     published = {key(k) for k in feeds.assets()}
     for name, (ticker, _, kind, _) in MARKETS.items():
-        if key(name) not in published and ticker:
-            assert place._symbol(key(name)) == ticker, name
+        if key(name) not in published and not place._fx(key(name)):
+            assert place.YAHOO.get(key(name)) == ticker, name
