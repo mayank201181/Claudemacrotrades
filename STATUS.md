@@ -2180,9 +2180,12 @@ a compliance view). Details in `docs/history.md`.
     Research tab 23 runs, 98 scans. This thread runs on
     Opus 5.6 since 22 Dec.
     D09 daily 23 Dec (prompt PR #899, output draft PR #905, ten topics, scope checked: research/d09 only; key counts for
-    the 10y, 2y, 5y, SOX and Brent re-run independently and matched). Scan grade, no confirm run (usage). Main lead:
-    10y yields after consumer confidence falls of 8+ points. Research tab 25 runs, 108 scans. 33% of the weekly limit
+    the 10y, 2y, 5y, SOX and Brent re-run independently and matched). Scan grade, no confirm run (usage). The lead
+    on 10y yields after consumer confidence falls is WITHDRAWN (see next line). Research tab 25 runs, 108 scans. 33% of the weekly limit
     left at 09:35 SGT (the scan cost 4 points).
+    DATA-RELEASE RULE (owner's words 23 Dec 10:00 SGT): outliers are measured against consensus, not the previous month,
+    and reactions intraday or on the day's close, next day, two days at most. Written into docs/codex_research.md and the
+    daily task prompt. Consumer confidence redone that way: no rates signal, logged finding corrected.
     USAGE 22 Dec (his words 18:03 SGT: Astra short, Gemini ample). Measured on the usage page: 39% of the weekly limit left,
     reset early Sun 27 Dec SGT, 1,719 credits unused. A daily scan costs 4.5-7.4%, a confirm run about 3.4%, a large
     one-off study or build 10-16%. Advice given: don't buy more; daily run trimmed to about 12 topics and 2-3 confirm
