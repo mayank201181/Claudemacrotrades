@@ -3048,7 +3048,10 @@ a compliance view). Details in `docs/history.md`.
       BSP among them) and no row carries a consensus.
     Also in the document: length (about 50,000 words can be about 30,000 with every decision's support kept), evidence weights by
     family instead of by tab, eight controls (tests before anything goes live comes first), and what to fold or retire.
-    CHECK Wed 23 Dec 09:10 SGT (scheduled in the thread): both editions against (1) and (2).
+    CHECKED Wed 23 Dec 09:20 SGT on the morning's files: closes, scanner labels (LEAST SHORT), core PCE lead (42%), futures on one
+    contract, short-dated vols and the policy-rate warnings are as repaired. No editions ran, so none could be checked. One gap, not
+    from the repairs: pack section B (futures volume and open interest) was empty, Yahoo refused the call (429) for longer than the
+    built-in 90 seconds of retries.
 134. **Information, not trade ideas (22 and 23 Dec 2026 SGT; owner's words and go-ahead 22 Dec, 22:24 to 23:58 SGT, thread "Audit
     the whole macro desk process").** The desk brings out what is information for a discretionary PM; the view, the size and the
     risk are his. His design for the morning page: "Themes of the day", one straight page of about 60 items, newest news first
@@ -3074,8 +3077,13 @@ a compliance view). Details in `docs/history.md`.
     the Opus edition as the fallback. Instruction: project files `themes_new/tools/task.md`, today's run
     `themes_new/runs/2026-12-23/opus_task.md`, email builder and check `themes_new/tools/mail.py`. The daily comparison and the two
     top lists carry a dated note; two one-off checks of the 23 Dec editions moved to Thursday 09:20 and 09:21.
-    THURSDAY 24 DEC: Opus and Fable, after the reset. Decided on the evening of 23 Dec: new format on both, or the old editions back
-    on (the same four tasks, each switched on again from a thread; that works, tried on the backstop at 05:35).
+    RESULT: sent 07:39 SGT, 77 items (66 of the last 24 hours), 23 readers over 556 transcripts and every desk feed; words and links
+    of the sent email equal the page. Grok: 41 finds emails sent in the window, 41 read. About $125 at list prices, about 2 points of
+    the weekly allowance. Weak: only 2 items carry an Attention tag. Fixed: a second digest of one kind on one day overwrote the first.
+    TONIGHT 22:08 SGT (owner 05:48): the same frozen sources once more at MAX effort (`opus_max_task.md`, sent as a second email), then
+    high and max side by side.
+    THURSDAY 24 DEC (planned after his question of 05:49): Opus and Fable, both in the new format at high effort, unless he says
+    otherwise. If the old editions are wanted again, the same four tasks can be switched on from a thread (tried on the backstop).
     OPEN:
     - Migration 055 (PR #887, `supabase/migrations/055_themes_test_put.sql`: how the finished pages get into `dash.themes_test`) is on
       `main` but NOT APPLIED: the database asks the owner to confirm its `drop table` of an empty staging table. To be asked once,
