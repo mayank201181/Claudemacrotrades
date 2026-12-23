@@ -121,3 +121,14 @@ test('A valid retirement cannot bypass snapshot or coverage protection for any t
     await transition([{...prior,...change},official],[official]).reject(InvalidHistory);
   }
 });
+
+test('A changed rule for DTCC trades may leave one day in twenty without a rate, and nothing else may shorten a series',async()=>{
+  const long = {...official,first:'1999-01-04',rows:100,convention:'Whole day'};
+  const swap = {...long,source:'DTCC public CFTC Part 43',cadence:'print'};
+  const late = {...swap,convention:'Late trades'};
+  await transition([swap],[{...late,rows:95}]).accept();
+  await transition([swap],[{...late,rows:94}]).reject();
+  await transition([swap],[{...swap,rows:99}]).reject();
+  await transition([swap],[{...late,rows:95,first:day}]).reject();
+  await transition([long],[{...long,rows:99,convention:'Other'}]).reject();
+});

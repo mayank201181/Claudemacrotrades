@@ -5,7 +5,7 @@ from datetime import UTC, date, datetime, timedelta
 import os
 
 from .diagnostics import failure_code, issue_marker, write_summary
-from .engine import blank, freshness, observation, schedule
+from .engine import blank, freshness, observation, restate, schedule
 from .store import Store, digest, pack, unpack
 from .blocked import SourceBlocked
 from .feed_tapes import NoPrints
@@ -32,7 +32,9 @@ def publish_conflicts(old_series, new_series):
             found.append(prior["id"] + ":last")
         if prior["rows"] and prior["first"] < item["first"]:
             found.append(prior["id"] + ":first")
-        if item["rows"] < prior["rows"]:
+        # A changed rule for DTCC's trades may leave some days without a rate.
+        restated = "DTCC" in prior.get("source", "") and item.get("convention") != prior.get("convention")
+        if item["rows"] < prior["rows"] * (.95 if restated else 1):
             found.append(prior["id"] + ":rows")
         held = {e["date"] for e in item.get("quarantine") or ()}
         if any(e["date"] not in held for e in prior.get("quarantine") or ()):
@@ -87,6 +89,9 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     if asof < index.get("asof", ""):
         raise ValueError("Out-of-order run")
     full = mode == "full" or not raw
+    # DTCC closes are recomputed, not observed. When their rule changes, the next full run restates the stored ones.
+    restated = {s["id"] for s in specs if s.get("feed") in {"sdr", "swap_curve"}
+                and (p := previous.get(s["id"])) and p["rows"] and p["convention"] != s["convention"]}
     calendars = {s["id"]: observation(s, now) for s in specs}
     end = max(e for e, _ in calendars.values())
     start = (date.fromisoformat(end) - timedelta(days=35)).isoformat()
@@ -165,7 +170,11 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                         review.observe(events)
                     review.observe(getattr(ctx, "rejected", {}).get(key, ()))
             phase = "merge"
+            if full and key in restated:
+                old = restate(old, batch["primary"])
             (item, data, audit), batch = review.combine(spec, old, batch, full or recover_ks200, prior)
+            if key in restated and not full:
+                item["convention"] = prior["convention"]    # its older sessions still wait for a full run
             if audit.get("exchange_sessions"):
                 # A publisher cannot independently corroborate its own fill.
                 supplied = set(audit["exchange_sessions"])

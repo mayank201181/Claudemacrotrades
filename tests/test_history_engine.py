@@ -3,7 +3,9 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 import random
 import runpy
+from types import SimpleNamespace
 
+import pandas as pd
 import pytest
 
 from history.engine import as_rows, compare, freshness, merge, schedule
@@ -238,6 +240,35 @@ def test_publish_conflicts_name_ids_and_codes_only():
            dict(id="B", last="2026-12-11", first="2001-01-02", rows=4)]
     assert sorted(publish_conflicts(old, new)) == ["A:quarantine", "B:first", "B:last", "B:rows", "C:missing"]
     assert publish_conflicts(old[:1], [dict(old[0], rows=6, last="2026-12-14")]) == []
+    swap = dict(id="S", last="2026-12-14", first="2025-01-02", rows=400, convention="whole day", source="DTCC SDR 5Y median")
+    assert publish_conflicts([swap], [dict(swap, rows=380, convention="late trades")]) == []
+    assert publish_conflicts([swap], [dict(swap, rows=379, convention="late trades")]) == ["S:rows"]
+    assert publish_conflicts([swap], [dict(swap, rows=399)]) == ["S:rows"]
+    assert publish_conflicts([dict(swap, source="RBA")], [dict(swap, rows=399, convention="other")]) == ["S:rows"]
+
+
+def test_a_changed_rule_restates_the_stored_swap_closes_once():
+    from history.swap_curves import universe
+    spec = dict(next(s for s in universe() if s["id"] == "CRV_US_SWAP_2Y"), feed="swap_curve")
+    days = [d for d in pd.bdate_range(end="2026-12-11", periods=40).strftime("%Y-%m-%d") if d != "2026-11-26"]
+    cache = Memory()
+
+    def update(convention, closes, mode="append"):
+        api = SimpleNamespace(prepare=lambda *a: None, fetch=lambda ctx, s, start, end: dict(
+            primary=[[d, None, None, None, c] for d, c in closes.items() if start <= d <= end]))
+        refresh(cache, [dict(spec, convention=convention)], api, mode, f"9-{len(cache.audit) + 1}",
+                datetime(2026, 12, 12, 12, tzinfo=UTC))
+        return {d: r[4] for d, r in as_rows(cache.load(unpack(cache.index)["series"][0])).items()}
+
+    old = dict.fromkeys(days, 4.0)
+    assert update("whole day", old, "full") == old
+    late = {d: 4.5 for d in days[2:] if d != days[6]}       # two days before the tape, one without a late rate
+    soon = update("late trades", late)
+    assert [d for d, c in soon.items() if c == 4.5] == days[-10:]
+    assert unpack(cache.index)["series"][0]["convention"] == "whole day"
+    assert update("late trades", late, "full") == {**dict.fromkeys(days[:2], 4.0), **late}
+    later = update("late trades", dict.fromkeys(late, 5.0), "full")
+    assert [d for d, c in later.items() if c == 5] == days[-10:]
 
 
 @pytest.mark.skipif(not __import__("shutil").which("node"), reason="needs node")

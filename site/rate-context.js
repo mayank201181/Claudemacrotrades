@@ -75,7 +75,7 @@
       '</span><br>' + pair.join('<br>') : 'real / breakeven split unavailable') +
       '<br><b>USD 5Y swap spread</b> ' + (tape.length ? bp(swap.spread_bp) + 'bp <span class="muted small">· ' +
         dated(swap) + '</span><br>' + tape.join(' · ') +
-        '<br><span class="muted small">SOFR OIS print median less Treasury par, different cuts.</span>' : 'unavailable');
+        '<br><span class="muted small">SOFR OIS trades from 15:00 to 17:00 New York less Treasury par of about 15:30.</span>' : 'unavailable');
   }
   function technicals(doc, only) {
     if ((only && !ids.includes(only)) || !doc.assets.some(a => ids.includes(a.id))) return '';
@@ -93,7 +93,7 @@
     return '<table class="ti-us-rates" aria-label="US rates, daily changes in bp"><thead><tr><th scope="col">US rates · daily</th>' +
       '<th scope="col">1w Δ bp</th><th scope="col">1m Δ bp</th></tr></thead><tbody>' + body + '</tbody></table>' +
       '<p class="small muted">5 and 21 US bond sessions. A dash means no matched observation. ' +
-      (!only || only === spread ? '5Y spread uses the full NY day’s SOFR OIS print median less Treasury par near 15:30 NY. Indicative, different cuts.' :
+      (!only || only === spread ? '5Y spread uses SOFR OIS trades from 15:00 to 17:00 New York less Treasury par of about 15:30. Indicative.' :
         '10Y nominal par equals TIPS real yield plus breakeven.') + '</p>';
   }
   window.MacroDeskRealRates = {drivers, technicals};

@@ -237,6 +237,14 @@ def _snapshot(spec, old, meta, prior, primary, secondary, end, forming):
     return dates
 
 
+def restate(old, primary):
+    """A DTCC series whose rule has changed: its new closes replace every stored one from their first day on."""
+    new = {row[0]: tuple(row) for row in primary}
+    rows = {d: row for d, row in as_rows(old).items() if d < min(new)} | new
+    return dict(old, **{k: list(column) for k, column in
+                        zip(COLUMNS, zip(*(rows[d] for d in sorted(rows))), strict=True)})
+
+
 def merge(spec, old, feed, end, full=False, prior_meta=None):
     prior = as_rows(old)
     primary = normal(feed["primary"], end)

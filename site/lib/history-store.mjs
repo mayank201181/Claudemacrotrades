@@ -347,7 +347,9 @@ export function createStore(blob = {get,put,list,del}) {
       for (const prior of old.series) {
         const item = updated.get(prior.id);
         if (!item && retiredEmptyBenchmark(prior,updated)) continue;
-        if (!item || item.last < prior.last || (prior.rows && prior.first < item.first) || item.rows < prior.rows)
+        // A changed rule for DTCC's trades may leave some days without a rate.
+        const kept = prior.source.includes('DTCC') && item?.convention !== prior.convention ? .95 : 1;
+        if (!item || item.last < prior.last || (prior.rows && prior.first < item.first) || item.rows < prior.rows * kept)
           throw new HistoryConflict();
         // A rollback or failed fetch must never silently remove a hold.
         // Resolutions keep the original date with a verified disposition.

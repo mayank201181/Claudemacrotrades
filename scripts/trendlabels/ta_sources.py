@@ -103,7 +103,7 @@ def histories(root, now, originals, *, live=True, workers=6):
     # Do not start a second year's worth of cumulative DTCC zip downloads
     # in a cold Trend job. Technicals owns that ledger. A sealed warm cache
     # can still be advanced. The public comparisons remain separately dated.
-    cold = not (root / "raw" / "sdr-prints").is_dir()
+    cold = not (root / "raw" / "sdr-prints" / f"v{data.sdr_feed.sdr_prints.VERSION}").is_dir()
     previous = SHARED.deadline
     try:
         SHARED.deadline = min(previous or math.inf, time.monotonic() + 600)

@@ -52,14 +52,17 @@ def test_disjoint_venue_reference_and_missing_platform():
     assert list(sc._groups("a:1:XXXX")) == ["a:1"]
 
 
-def test_a54_reference_requires_ten_eligible_dates_and_three_bp_median():
-    bars = {f"2026-01-{i:02}": dict(close=i, print_count=3) for i in range(1, 11)}
-    def check(gap):
-        return sc._compare(bars, {d: r["close"] + gap for d, r in bars.items()}, "2026-01-01", "2026-01-10")
-    assert check(3)["result"] == "PASS"
-    assert check(3.001)["result"] == "FAIL"
+def test_venues_are_compared_on_every_common_day():
+    bars = {f"2026-01-{i:02}": dict(close=i, print_count=3) for i in range(1, 7)}
+    def check(*gaps):
+        return sc._compare(bars, {d: i + gap for i, (d, gap) in enumerate(zip(bars, gaps), 1)}, "2026-01-01", "2026-01-31")
+    assert check(*[3] * 6)["agree"] and not check(*[3.001] * 6)["agree"]
+    assert check(0, 0, 0, 0, 0, 160) == dict(n=6, median=0, largest=160, agree=True, far=1)
     bars["2026-01-01"]["print_count"] = 2
-    assert check(0)["result"] == "FAIL"
+    assert check(*[0] * 6)["agree"] and check(*[0] * 6)["n"] == 5
+    bars["2026-01-02"]["close"] = None
+    assert not check(*[0] * 6)["agree"]
+    assert not sc._compare({}, {}, "2026-01-01", "2026-01-31")["agree"]
 
 
 def test_missing_interior_report_fails_closed():
@@ -89,6 +92,11 @@ def test_tenor_calendar_units_and_threshold(monkeypatch):
     packet = sc.fetch(Context(), spec, first, last)
     assert packet["primary"] == [[last, None, None, None, 1.25]]
     assert packet["secondary"] == [[last, None, None, None, 1.22]]
+    # Three trades without a rate leave a gap that the tape explains.
+    series.update({"2026-02-11": dict(print_count=4, close=None), "2026-02-12": dict(print_count=3, close=130)})
+    status["window_end"] = "2026-02-12"
+    packet = sc.fetch(Context(), spec, first, "2026-02-12")
+    assert [r[0] for r in packet["primary"]] == [last, "2026-02-12"] and packet["thin_sessions"] == ["2026-02-11"]
     status["admitted"] = False
     with pytest.raises(ValueError):
         sc.fetch(Context(), spec, first, last)

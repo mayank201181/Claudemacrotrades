@@ -212,7 +212,7 @@ def struck(name):
     if name == "Hungary 5Y swap":
         return "11:00 fixing"
     if "swap" in name or name.endswith(" OIS"):
-        return "median trade"       # of the whole day, History's: only when moves_swaps could not read the trades
+        return "median trade"       # History's, up to two sessions old: only when moves_swaps could not read the trades
     # The Bundesbank's yields. They stand in only until the day's futures settlement is out.
     return "midday fixing" if name.startswith("Germany ") else ""
 

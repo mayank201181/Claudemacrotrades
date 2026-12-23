@@ -292,6 +292,8 @@ test('private print windows include actual counts on gap days and preserve both 
   assert.deepEqual(data.printSessions,sessions);
   assert.deepEqual(data.bars,native);
   const malformed = structuredClone(shard);
+  malformed.printSessions.D[1][5] = 7;      // Seven trades without two late ones that agree: a gap as well.
+  validatePrintSessions(malformed);
   malformed.printSessions.D[1][4] = 1;
   assert.throws(() => validatePrintSessions(malformed));
 });

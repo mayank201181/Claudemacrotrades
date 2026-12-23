@@ -39,7 +39,8 @@ def compare(daily, references, start=None, end=None, windows=None):
         # Rank by observation date only, including the endpoints. The choice
         # cannot depend on whether a comparison subsequently exceeds tolerance.
         days = sorted(day for day in fixes if first <= day <= last
-                      and bars.get(day.isoformat(), {}).get("print_count", 0) >= 3)
+                      and (bar := bars.get(day.isoformat())) and bar["print_count"] >= 3
+                      and bar["close"] is not None)
         dates = [days[round(i * (len(days) - 1) / 9)] for i in range(10)] if len(days) >= 10 else days
         errors = [abs(bars[d.isoformat()]["close"] - fixes[d][0]) for d in dates]
         if not all(math.isfinite(error) for error in errors):
