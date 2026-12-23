@@ -36,7 +36,7 @@ def save(root, stamp, *, drop=False, thin=False):
     rows["2026-11-25"] = dict(record(date(2026, 11, 25), 7), close=None)        # no two late trades agree
     del rows[date(2026, 12, 1).isoformat()]
     if drop:
-        rows["2026-12-03"] = record(date(2026, 12, 3), 1)
+        rows["2026-12-04"] = record(date(2026, 12, 4), 1)
     series = feed._outputs({SERIES: rows}, date(2025, 1, 1), LAST)
     base = root / "raw" / "sdr-prints" / f"v{feed.sdr_prints.VERSION}"
     output = feed._snapshot_dir(base) / (stamp.strftime("%Y%m%dT%H%M%S") + ".json.gz")
@@ -48,21 +48,30 @@ def save(root, stamp, *, drop=False, thin=False):
 def test_native_local_days_and_indicator_ranges(tmp_path, asset):
     source = save(tmp_path, ASOF)
     row, _ = data.get(SYMBOL, tmp_path, ASOF, "replay")
-    assert row["status"] == "fresh" and row["expected"] == row["last"] == "2026-12-03"
+    assert row["status"] == "fresh" and row["expected"] == row["last"] == "2026-12-04"
     assert row["source"] == feed.LABEL and row["bar_type"] == "close-only"
     assert row["instrument_type"] == "sdr_print_median" and row["unit"] == "bp"
     chart = pd.read_csv(tmp_path / "sdr-chart" / (SYMBOL + ".csv"), index_col="date")
     assert list(chart) == feed.COLUMNS
     assert list(chart.loc[["2026-11-25", "2026-11-30", "2026-12-01"], "prints"]) == [7, 2, 0]
     assert chart.loc[["2026-11-25", "2026-11-30", "2026-12-01"], feed.COLUMNS[:4]].isna().all().all()
-    assert "2026-12-04" not in chart.index and "2026-11-26" not in chart.index
-    active = source["2026-12-03"]
-    assert list(chart.loc["2026-12-03"]) == [active[k] for k in feed.COLUMNS[:4]] + [7]
+    assert chart.index[-1] == "2026-12-04" and "2026-11-26" not in chart.index
+    active = source["2026-12-04"]
+    assert list(chart.loc["2026-12-04"]) == [active[k] for k in feed.COLUMNS[:4]] + [7]
     assert active["open"] > active["high"] and active["close"] > active["high"]
     frames = load_frames(tmp_path, row)
     for frame in frames.values():
         assert frame[["open", "high", "low"]].isna().all().all()
     assert not set(pd.to_datetime(["2026-11-25", "2026-11-30", "2026-12-01"])) & set(frames["D"].index)
+
+
+def test_a_new_york_day_is_due_with_the_report_of_the_same_date(asset):
+    def due(stamp):
+        return [str(d.date()) for d in feed.clock(SYMBOL, stamp)]
+
+    assert due("2026-12-22T22:27Z") == ["2026-12-21", "2026-12-18"]     # the report of the 22nd comes after midnight UTC
+    assert due("2026-12-23T01:37Z") == ["2026-12-22", "2026-12-18"]
+    assert due("2026-12-19T01:37Z") == ["2026-12-18", "2026-12-18"]     # Friday's close also ends the week
 
 
 def test_the_swap_spread_skips_a_day_without_a_rate(tmp_path, monkeypatch):
@@ -75,9 +84,9 @@ def test_the_swap_spread_skips_a_day_without_a_rate(tmp_path, monkeypatch):
 def test_cell_stays_stale_for_latest_thin_day_and_refuses_future_snapshot(tmp_path, asset):
     save(tmp_path, ASOF, drop=True)
     row, _ = data.get(SYMBOL, tmp_path, ASOF, "replay")
-    assert row["status"] == "stale" and row["last"] == "2026-12-02"
-    assert row["expected"] == "2026-12-03" and "print count on 2026-12-03 was 1" in row["reason"]
-    newer, _ = data.get(SYMBOL, tmp_path, ASOF + pd.Timedelta(days=1), "replay")
+    assert row["status"] == "stale" and row["last"] == "2026-12-03"
+    assert row["expected"] == "2026-12-04" and "print count on 2026-12-04 was 1" in row["reason"]
+    newer, _ = data.get(SYMBOL, tmp_path, ASOF + pd.Timedelta(days=3), "replay")
     assert "UTC report coverage ends 2026-12-04" in newer["reason"]
     with pytest.raises(FileNotFoundError):
         feed.prepare(tmp_path, ASOF - pd.Timedelta(minutes=1), mode="replay")

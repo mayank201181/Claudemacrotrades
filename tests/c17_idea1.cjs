@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {JSDOM} = require('jsdom');
 
-const utc = '2026-12-19T04:00:00Z';
+const utc = '2026-12-18T23:00:00Z';
 const tick = () => new Promise(resolve => setImmediate(resolve));
 function fixture() {
   const assets = ['DFII10','T10YIE','USD5YSPREAD'].map((id,i) => {
@@ -17,11 +17,11 @@ function fixture() {
         base_5:tape ? '2026-12-10' : '2026-12-11', change_5_bp:[-4,2,0][i],
         base_21:tape ? '2026-11-17' : '2026-11-18', change_21_bp:[0,0,5][i],
         expires_utc:tape ? '2026-12-18T22:00:00Z' : '2026-12-21T22:00:00Z',
-        ...(tape ? {spread_bp:-3.75, next_tape_utc:'2026-12-20T00:00:00Z'} : {})
+        ...(tape ? {spread_bp:-3.75, next_tape_utc:'2026-12-19T00:00:00Z'} : {})
       }};
   });
   const empty = Object.fromEntries(assets.map(a => [a.id,{available:0,bull:0,bear:0,fresh:0}]));
-  return {schema:1, build_id:'a'.repeat(20), snapshot_utc:'2026-12-19T03:00:00.123456+00:00',
+  return {schema:1, build_id:'a'.repeat(20), snapshot_utc:'2026-12-18T22:30:00.123456+00:00',
     as_of:utc.slice(0,10), assets, studies:[], confluence:{D:empty,W:empty}};
 }
 
@@ -59,7 +59,7 @@ test('Drivers keeps the base regime live while optional rates arrive and roll', 
   assert.match(text(),/1m 0bp \(0 TIPS real, 0 breakeven\)/);
   assert.match(text(),/USD 5Y swap spread −3.75bp.*2026-12-17.*stale by 1 trading day.*latest eligible DTCC day/);
   assert.equal(host.querySelector('.dv-tag').textContent,'Unchanged');
-  w.Date.now = () => Date.parse('2026-12-20T00:00:00Z');
+  w.Date.now = () => Date.parse('2026-12-19T00:00:00Z');
   w.dispatchEvent(new w.Event('focus'));
   assert.match(text(),/older than latest eligible DTCC day/);
   w.Date.now = () => Date.parse('2026-12-21T22:00:00Z');
@@ -80,7 +80,7 @@ test('Technicals has three dated rows even when the spread lags cash', async t =
   assert.match(rows[0].textContent,/10Y TIPS real yield.*−4.*2026-12-11/);
   assert.match(rows[1].textContent,/10Y breakeven.*2026-12-18/);
   assert.match(rows[2].textContent,/−3.75bp.*2026-12-17.*latest eligible DTCC day.*0vs 2026-12-10/);
-  w.Date.now = () => Date.parse('2026-12-20T00:00:00Z');
+  w.Date.now = () => Date.parse('2026-12-19T00:00:00Z');
   w.document.dispatchEvent(new w.Event('visibilitychange'));
   await tick();
   assert.match(host.querySelector('.ti-us-rates').textContent,/older than latest eligible DTCC day/);
@@ -101,11 +101,19 @@ test('Differing dates, missing baselines, malformed source and partial UTC repor
   doc.assets[2].rate_move.change_5_bp = doc.assets[2].rate_move.change_21_bp = null;
   assert.doesNotMatch(api.drivers(doc),/3\.75/);
   assert.doesNotMatch(api.technicals(doc),/3\.75/);
-  w.Date.now = () => Date.parse('2026-12-19T02:59:00Z');
+  w.Date.now = () => Date.parse('2026-12-18T22:29:00Z');
   assert.match(api.drivers(doc),/split unavailable/);
-  const early = fixture();
-  early.snapshot_utc = '2026-12-18T23:59:59Z';
-  early.as_of = '2026-12-18';
-  early.assets.forEach(a => {a.as_of = early.as_of;});
-  assert.match(api.drivers(early),/swap spread<\/b> unavailable/);
+  w.Date.now = () => Date.parse('2026-12-19T02:00:00Z');
+  const next = fixture();
+  Object.assign(next.assets[2],{daily:'2026-12-18',last_bar_date:'2026-12-18',status:'fresh',sessions_behind:0});
+  Object.assign(next.assets[2].rate_move,{as_of:'2026-12-18',base_5:'2026-12-11',base_21:'2026-11-18',
+    expires_utc:'2026-12-21T22:00:00Z',next_tape_utc:'2026-12-22T00:00:00Z'});
+  const built = at => {
+    next.snapshot_utc = at;
+    next.as_of = at.slice(0,10);
+    next.assets.forEach(a => {a.as_of = next.as_of;});
+    return api.drivers(next);
+  };
+  assert.match(built('2026-12-18T23:59:59Z'),/swap spread<\/b> unavailable/);
+  assert.match(built('2026-12-19T00:30:00Z'),/swap spread<\/b> −3.75bp.*2026-12-18.*latest eligible DTCC day/);
 });
