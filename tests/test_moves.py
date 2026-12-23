@@ -212,6 +212,57 @@ def test_forming_session_is_dropped_and_dividends_are_not_moves():
     assert dates[-1] == date(2026, 12, 21) and closes == [99, 99, 99]
 
 
+def ny(day, hour=0, minute=0):
+    return int(datetime(2026, 12, day, hour, minute, tzinfo=marketpack.NY).timestamp())
+
+
+def last_two(rows, quoted, now, price=None):
+    """The last two sessions of a futures contract, from Yahoo's (time, close) rows and the time of its live quote."""
+    meta = dict(exchangeTimezoneName="America/New_York", regularMarketPrice=rows[-1][1], regularMarketTime=quoted)
+    raw = [(stamp, None, None, None, close, 5) for stamp, close in rows]
+    dates, closes, volumes = moves.settled(marketpack, meta, raw, now, price)
+    assert len(dates) == len(closes) == len(volumes)
+    return [(d.day, c) for d, c in zip(dates, closes)][-2:]
+
+
+def test_a_future_ends_on_its_settlement_not_on_the_last_trade_or_the_evening():
+    old = [(ny(18), 100.0), (ny(21), 101.0)]
+    # Reopened at 18:00: the day's own row has the settlement, or is blank, and a second row carries the evening's price.
+    evening = ny(22, 18, 21)
+    assert last_two([*old, (ny(22), 98.5), (evening, 99.4)], evening, evening + 60) == [(21, 101), (22, 98.5)]
+    assert last_two([*old, (ny(22), None), (evening, 99.4)], evening, evening + 60) == [(18, 100), (21, 101)]
+    assert last_two([*old, (ny(22), None), (evening, 99.4)], evening, evening + 60, 98.5) == [(21, 101), (22, 98.5)]
+    assert last_two([*old, (evening, 99.4)], evening, evening + 60) == [(18, 100), (21, 101)]
+    # Not reopened: the row is the last trade.
+    coffee = [*old, (ny(22), 99.0)]
+    assert last_two(coffee, ny(22, 13, 29), evening, 98.5) == [(21, 101), (22, 98.5)]
+    assert last_two(coffee, ny(22, 13, 29), evening) == [(21, 101), (22, 99)]
+    # Before the day's settlement is out, Yahoo still gives the one of the day before.
+    assert last_two(coffee, ny(22, 13, 29), evening, 101.00000001) == [(21, 101), (22, 99)]
+    # A day later the settlement can be the next day's, and that day itself is still trading.
+    wednesday = [*old, (ny(22), 98.5), (ny(23, 12), 97.0)]
+    assert last_two(wednesday, ny(23, 12), ny(23, 12, 1), 97.2) == [(21, 101), (22, 98.5)]
+    assert last_two(wednesday[:-1] + [(ny(23, 9), 97.0)], ny(23, 9), ny(23, 9, 1), 98.5) == [(21, 101), (22, 98.5)]
+    # Friday's settlement on a Sunday evening, which Yahoo dates Sunday.
+    sunday = ny(20, 18, 30)
+    week = [(ny(17), 99.0), (ny(18), 100.0), (sunday, 100.7)]
+    assert last_two(week, sunday, sunday + 60, 100.2) == [(17, 99), (18, 100.2)]
+    assert last_two(week[:-1], ny(18, 16, 59), ny(19, 12), 100.2) == [(17, 99), (18, 100.2)]
+
+
+def test_settlements_come_in_twenties_and_a_refusal_costs_only_its_own(capsys):
+    asked = []
+
+    def get(url, **_):
+        asked.append(url.split("symbols=")[1].split("%2C"))
+        if len(asked) == 2:
+            raise OSError
+        return json.dumps({s: dict(previousClose=7.5) for s in asked[-1][:-1]} | {asked[-1][-1]: None}).encode()
+    found = moves.settlements(SimpleNamespace(get=get), [f"CL{i}.NYM" for i in range(45)])
+    assert [len(x) for x in asked] == [20, 20, 5]
+    assert len(found) == 19 + 4 and set(found.values()) == {7.5} and "20 futures settlements" in capsys.readouterr().out
+
+
 def fx(closes, dates, **meta):
     return dict(unit="price", asset_class="FX", calendar="FX") | meta, dates, closes
 
@@ -466,8 +517,13 @@ def test_iron_ore_and_the_far_end_of_the_oil_curve(monkeypatch):
         if symbol == "ZQZ28.CBT":
             raise HTTPError(symbol, 404, "Not listed yet", {}, None)
         return (days, walk(100), [volume.get(symbol, 1)] * 100)
+    monkeypatch.setattr(moves, "settlements", lambda mp, symbols: {s: f"{s} settles" for s in symbols})
     monkeypatch.setattr(moves, "chart", lambda mp, symbol, adjusted: (symbol, None))
-    monkeypatch.setattr(moves, "bars", lambda mp, symbol, *a: contract(symbol))
+
+    def settled(mp, symbol, raw, now, price):
+        assert price == f"{symbol} settles"
+        return contract(symbol)
+    monkeypatch.setattr(moves, "settled", settled)
 
     def renew(kept):
         kept["front"]["FBTP"] = "20270308"
