@@ -81,6 +81,13 @@ def test_first_source_with_the_market_wins_and_bad_places_are_dropped(tmp_path):
         assert marks(tmp_path, one, bad) == [[]]
 
 
+def test_a_close_with_two_sessions_missing_is_marked_late():
+    row_, day = row("technicals", "EURJPY"), dict(as_of="2026-12-28")  # Monday morning after Christmas.
+    for close, late in (("2026-12-24", False), ("2026-12-23", True), ("2026-12-15", True)):
+        mark, = place.enrich(dict(day, rows=[row_]), {"EURJPY": [close, 5.]})["rows"][0]["places"]
+        assert mark.get("late", False) is late and mark["date"] == close
+
+
 def test_a_failed_fetch_keeps_the_other_marks_and_every_row(tmp_path, capsys):
     def fetch(*args):
         raise URLError("sensitive address")

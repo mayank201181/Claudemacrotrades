@@ -130,7 +130,7 @@ test('each row shows the side of its market, and a signal is coloured only where
     tech('OLDER','CONFLUENCE',{direction:-1},at(20)),
     tech('USDCNY','EXTREME HIGH',{n_low:0,n_high:10,direction:1},at(18.4)),
     tech('AUDUSD','EXTREME HIGH',{study:'adx',n_low:5,n_high:0,direction:0},at(80)),
-    tech('EURHUF','RARE EVENT',{direction:1},at(20.4)),
+    tech('EURHUF','RARE EVENT',{direction:1},{...at(20.4),date:'2026-12-09',late:true}),
     row('hybrid','PAIR',{direction:1},{signal:'FLIP',places:[at(6.5,'<img src=no>'),at(44.8,'USDINR')]}),
     row('cftc','PLAT',{direction:1},{signal:'EXTREME HIGH'}),
     ...[at(101),at(-1),at('5'),at(null),{pct:5},{pct:5,date:'soon'},null].map((bad,i)=>
@@ -148,14 +148,14 @@ test('each row shows the side of its market, and a signal is coloured only where
     ['▼ CONFLUENCE LOW','att-low'],['▲ CONFLUENCE HIGH','att-high'],['CONFLUENCE',''],['▼ CONFLUENCE LOW','att-low'],
     ['▲ EXTREME HIGH','att-high'],['EXTREME HIGH',''],['RARE EVENT',''],['FLIP',''],['EXTREME HIGH','']]);
   assert.deepEqual(rows.map((r,i)=>cell(i,3).textContent.replace(r.id,'')),
-    ['▼ LOW 4%','▲ HIGH 98%','50%','▼ LOW 20%','▼ LOW 18%','▲ HIGH 80%','20%','<img src=no>▼ LOW 7%USDINR45%',
+    ['▼ LOW 4%','▲ HIGH 98%','50%','▼ LOW 20%','▼ LOW 18%','▲ HIGH 80%','20% 9 Dec','<img src=no>▼ LOW 7%USDINR45%',
       ...Array(9).fill('')]);
   assert.equal(all('.att-table .att-places').length,8);
   assert.equal(query('img'),null);
   const track=query('.att-track');
   assert.match(track.title,new RegExp('Close of '+date(-1)+': 4% of the way from the 52-week low'));
   assert.equal(side(track),'att-low');
-  assert.ok(all('p').some(p=>/^Bar under each item.*▼ LOW is the bottom fifth, ▲ HIGH the top fifth/.test(p.textContent)));
+  assert.ok(all('p').some(p=>/^Bar under each item.*▼ LOW is the bottom fifth, ▲ HIGH the top fifth.*older close/.test(p.textContent)));
   query('[data-view=potential_trades]').click();
   await settle();
   assert.deepEqual(all('.att-reading').map(el=>[el.querySelector('.pill').textContent,el.querySelector('.att-places').textContent]),

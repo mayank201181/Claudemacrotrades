@@ -939,7 +939,8 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 /* Which side of its past year a market is on (owner's ask 23 Dec 2026). Legs share one grid, so their bars line up. */
 .att-low { color: var(--neg); }
 .att-high { color: var(--pos); }
-b:is(.att-low,.att-mid,.att-high) { white-space: nowrap; font-weight: 600; }
+b:is(.att-low,.att-mid,.att-high) { font-weight: 600; }
+:is(b.att-low,b.att-mid,b.att-high,.att-late) { white-space: nowrap; }
 .pill:is(.att-low,.att-high) { border-color: currentColor; font-weight: 600; }
 .att-places { display: grid; grid-template-columns: auto minmax(1.3rem,1fr); align-items: center; gap: .1rem .4rem;
   margin-top: .25rem; max-width: 15rem; font-size: .8rem; font-weight: 400; color: var(--muted); }

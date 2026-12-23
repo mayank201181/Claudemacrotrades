@@ -170,17 +170,21 @@
       track.append(dot);
       value.title = track.title = `Close of ${p.date}: ${pct}% of the way from the 52-week low to the 52-week high`;
       if (named) grid.append(node('span', '', text(p.name) ? p.name : ''));
-      grid.append(value, track);
+      const reading = node('span'); reading.append(value);
+      if (p.late === true) reading.append(' ', node('span', 'att-late',
+        new Date(p.date).toLocaleDateString('en-GB', {day:'numeric', month:'short', timeZone:'UTC'})));
+      grid.append(reading, track);
     }
     cell.append(grid);
   }
 
-  function placeNote(box) {
+  function placeNote(box, rows) {
     const line = node('p', 'small muted',
       'Bar under each item · the market\'s last close between its 52-week low (0%) and high (100%). ');
     line.append(node('b', 'att-low', '▼ LOW'), ' is the bottom fifth, ', node('b', 'att-high', '▲ HIGH'),
       ' the top fifth. A coloured Technicals signal says which end its studies are extreme at. ' +
-      'ADX and Range / ATR measure strength, not side, so they stay grey.');
+      'ADX and Range / ATR measure strength, not side, so they stay grey.' +
+      (rows.some(r => Array.isArray(r.places) && r.places.some(p => p?.late === true)) ? ' A date marks an older close.' : ''));
     box.append(line);
   }
 
@@ -190,7 +194,7 @@
       'Top 20: the best 2 from each tab are always in (marked "tab seat" when the score alone would not have made it), the rest by score, at most 8 from one tab; ranks 21-50 follow by score.' +
       missing(d.sources));
     box.append(line);
-    if (d.rows.some(r => Array.isArray(r.places))) placeNote(box);
+    if (d.rows.some(r => Array.isArray(r.places))) placeNote(box, d.rows);
     if (d.squeeze_sources) crowdNote(box, d.squeeze_sources);
 
     const counts = {};

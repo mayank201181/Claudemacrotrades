@@ -16,10 +16,11 @@ from urllib.request import Request, urlopen
 
 from .desk import canonical
 from .feeds import last_close
-from .score import place, write_report
+from .score import place, session_age, write_report
 
 FILES = ("desk_attention.json", "potential_trades.json")
 MAX_AGE = 14        # calendar days: a market can be shut for a Lunar New Year or Golden Week
+LATE = 3            # weekdays: from here at least two sessions are missing, and the page prints the close's date
 BATCH, LIMIT = 20, 100  # Yahoo takes 20 names a request
 CCY = set("""USD EUR JPY GBP AUD NZD CAD CHF NOK SEK DKK CNH CNY HKD IDR INR KRW MYR PHP SGD THB TWD
              BRL CLP COP CZK HUF ILS MXN PLN TRY ZAR""".split())
@@ -127,7 +128,7 @@ def _missing(editions, known):
 
 
 def enrich(doc, known):
-    """A copy with places=[{date, pct[, name]}] on each row whose market is known."""
+    """A copy with places=[{date, pct[, name, late]}] on each row whose market is known."""
     day, rows = date.fromisoformat(doc["as_of"]), []
     for row in doc["rows"]:
         marks, names = [], _names(row)
@@ -136,8 +137,9 @@ def enrich(doc, known):
             own = (row["obs_date"], row["x"].get("place")) if len(names) == 1 else None
             hit = next((h for h in (known.get(key), own) if h and _valid(h, day)), None)
             if hit:
-                shown = _shown(row, name, key)
-                marks.append(dict(date=hit[0], pct=hit[1], **({"name": shown} if shown else {})))
+                shown, late = _shown(row, name, key), session_age(hit[0], day) >= LATE
+                marks.append(dict(date=hit[0], pct=hit[1], **({"name": shown} if shown else {}),
+                                  **({"late": True} if late else {})))
         rows.append({**row, "places": marks} if marks else row)
     return {**doc, "rows": rows}
 

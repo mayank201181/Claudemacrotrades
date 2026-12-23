@@ -24,7 +24,7 @@ const rows = tab => JSON.parse(readFileSync(file(tab,'attention.json'))).rows;
 // Fixed, synthetic editions for the full dashboard. No private session or live calendar needed.
 const stamp = {built_at:'2026-12-18T06:15:00+08:00',as_of:'2026-12-18'};
 const reading = {tab:'trend',id:'SAMPLE',label:'Example FX',signal:'EXTREME HIGH',score:96.5,obs_date:'2026-12-17',
-  reason:'Sample',x:{},stale:false,places:[{date:'2026-12-17',pct:0,name:'LONGESTNAME'},{date:'2026-12-17',pct:100,name:'USDINR'}]};
+  reason:'Sample',x:{},stale:false,places:[{date:'2026-12-17',pct:0,name:'LONGESTNAME'},{date:'2026-12-11',pct:100,name:'USDINR',late:true}]};
 const count = {...reading,tab:'technicals',id:'EURJPY',label:'EURJPY · Weekly Extreme count, low side',signal:'CONFLUENCE',
   places:[{date:'2026-12-17',pct:3.9}],x:{frame:'W',n_low:10,n_high:0,direction:-1}};
 const hist = {n:22,median_sd:-.4,up:7,down:15,read:'nothing',role:'own',unit:'%',base_n:690,base_median_sd:.08,
@@ -62,7 +62,7 @@ async function checkPotential(p,width,reads,errors) {
   assert.equal(await p.locator('#mainTabs button').filter({hasText:'Potential trades'}).count(),0);
   assert.deepEqual(await views.allTextContents(),['Attention','Potential trades','Moves']);
   assert.deepEqual(await box.locator('.att-table .att-places').allTextContents(),
-    ['LONGESTNAME▼ LOW 0%USDINR▲ HIGH 100%','▼ LOW 4%']);
+    ['LONGESTNAME▼ LOW 0%USDINR▲ HIGH 100% 11 Dec','▼ LOW 4%']);
   assert.equal(await box.locator('.att-table .pill').last().textContent(),'▼ CONFLUENCE LOW');
   await width_ok('Attention');
   await p.screenshot({fullPage:true,path:path.join(out,'attention-'+width+'.png')});
