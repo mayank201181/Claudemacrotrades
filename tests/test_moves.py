@@ -90,6 +90,7 @@ def test_holidays_the_settlement_tables_miss_are_not_gaps():
     assert [count(x) for x in ("", "CNY", "TWD", "CNY+INR")] == [7, 3, 0, 3]
     assert moves.sessions_between("CNY", date(2026, 12, 18), date(2026, 12, 22)) == 2
     assert moves.sessions_between("KRW", date(2026, 7, 16), date(2026, 7, 20)) == 1      # Constitution Day
+    assert moves.sessions_between("PLN", date(2026, 12, 23), date(2026, 12, 28)) == 1     # Christmas Eve
 
 
 def test_no_sigma_when_the_market_does_not_move():

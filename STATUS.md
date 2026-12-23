@@ -3180,6 +3180,9 @@ a compliance view). Details in `docs/history.md`.
     windows, while metals and energy trade on. Its quote does not stop: by 17:50 on Fri 27 Nov it was the settlement, to the last
     digit, in all nine contracts compared (on an ordinary Friday it is still the last trade then). So such a row keeps the quote
     and says "last trade". The 13:00 price was 0.5% off for crude, gas and silver and 0.8% for Brent.
+    THE HOLIDAY WEEKS, from last year's trades: European swaps had no close on 24 Dec (US, Mexico, Chile, Japan, Korea and India
+    did), so on 25 and 26 Dec those rows read one session behind and their one-day cell is empty until two closes follow each
+    other. Poland's Christmas Eve counted as a session (`EXCHANGE` in `seasonality/moves_feeds.py` has it now).
     HISTORY'S FUTURES had the same fault, fixed the same day (`_settle`, `_listed` and `_last_session` in `history/sources.py`):
     the last closes of the 35 front futures and the dollar index were the last trade or the evening's price until the next day's
     run. After the reopening Yahoo often leaves a front's own row blank, so the day comes from the listed contract behind it,
