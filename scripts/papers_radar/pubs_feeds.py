@@ -33,6 +33,8 @@ SOURCES = [
     ("RIF-EB", "Richmond Fed", "Economic Brief", "rss", "https://www.richmondfed.org/publications/research/economic_brief?cc_view=rss", None),
     ("SFF-EL", "San Francisco Fed", "Economic Letter", "html", "https://www.frbsf.org/research-and-insights/publications/economic-letter/", ("economic-letter/20", "after")),
     ("DAL-EC", "Dallas Fed", "Economics (research notes)", "html", "https://www.dallasfed.org/research/economics", ("/research/economics/20", "before")),
+    ("ATL-WP", "Atlanta Fed", "Working papers", "rss", "https://www.atlantafed.org/rss/wps.aspx", None),
+    ("ATL-MB", "Atlanta Fed", "Macroblog", "rss", "https://www.atlantafed.org/rss/macroblog.aspx", None),
     ("ECB-BLOG", "ECB", "Blog", "rss", "https://www.ecb.europa.eu/rss/blog.html", None),
     ("ECB-WP", "ECB", "Working papers", "rss", "https://www.ecb.europa.eu/rss/wppub.html", None),
     ("ECB-PUB", "ECB", "Publications (Economic Bulletin, FSR, occasional papers)", "rss", "https://www.ecb.europa.eu/rss/pub.html", None),
@@ -44,6 +46,8 @@ SOURCES = [
     ("BOC-ALL", "Bank of Canada", "Publications feed", "rss", "https://www.bankofcanada.ca/feed/", None),
     ("SNB-PAP", "Swiss National Bank", "Research papers, notes, studies", "rss", "https://www.snb.ch/public/rss/en/papers", None),
     ("SNB-QB", "Swiss National Bank", "Quarterly Bulletin", "rss", "https://www.snb.ch/public/rss/en/quartbul", None),
+    ("DNB-WP", "Danmarks Nationalbank", "Working papers", "rss", "https://www.nationalbanken.dk/api/rssfeed?topic=Working%20Paper&lang=en", None),
+    ("DNB-AN", "Danmarks Nationalbank", "Analyses", "rss", "https://www.nationalbanken.dk/api/rssfeed?topic=Analysis&lang=en", None),
     ("BIS-PUB", "BIS", "Publications (Quarterly Review, Bulletins, Working Papers, FSI)", "rss", "https://www.bis.org/doclist/bis_fsi_publs.rss", None),
     ("BIS-WP", "BIS", "Working Papers", "rss", "https://www.bis.org/doclist/wppubls.rss", None),
     ("RBI-PUB", "Reserve Bank of India", "Publications (Bulletin, surveys, reports)", "rss", "https://www.rbi.org.in/Publication_rss.xml", None),
@@ -65,11 +69,11 @@ BUCKETS = [
     (3, "INFL", r"inflation|prices?\b|pce|cpi|pass-through|seasonal|wage|expectations|disinflation|core goods|services prices"),
     (3, "POLICY", r"monetary policy|policy rate|interest rate|neutral rate|r-star|r\*|natural rate|natural yield|taylor rule|forward guidance|rate path|tightening|easing|transmission"),
     (3, "RATES", r"yield curve|term premium|treasur|bond|duration|sovereign debt|repo|funding|liquidity|balance sheet|quantitative|qt\b|reserves? (?:demand|supply)|money market"),
-    (3, "FX", r"exchange rate|dollar|currenc|\bfx\b|yen|renminbi|yuan|euro area|carry|capital flows|swap lines|convertib|dollar funding|stablecoin"),
+    (3, "FX", r"exchange rate|dollar|currenc|foreign exchange reserves|reserve assets|\bfx\b|yen|renminbi|yuan|euro area|carry|capital flows|swap lines|convertib|dollar funding|stablecoin"),
     (3, "ENERGY", r"\boil\b|energy|gasoline|petroleum|refin|natural gas|\blng\b|crude|commodit|opec|electricity"),
     (2, "APAC", r"japan|china|chinese|korea|india|indonesia|australia|new zealand|singapore|hong kong|taiwan|asia|thai|malaysia|philippine|vietnam"),
     (2, "FINSTAB", r"financial stability|systemic|bank runs?|banking system|leverage|hedge fund|non-?bank|credit spread|private credit|vulnerabilit|stress test|margin"),
-    (2, "GROWTH", r"gdp|growth|labou?r market|unemployment|employment|productivity|recession|output gap|nowcast|tariff|trade policy|trade war|fiscal|deficit|public debt"),
+    (2, "GROWTH", r"gdp|growth|labou?r market|unemployment|employment|labou?r (?:supply|shortage|force)|immigra|productivity|recession|output gap|nowcast|tariff|trade policy|trade war|fiscal|deficit|public debt"),
     (2, "OUTLOOK", r"outlook|forecast|projection|quarterly review|economic bulletin|financial stability review|financial stability report|monetary policy report|economic letter|dsge|survey of professional|agents' summary"),
     (1, "AI", r"\bai\b|artificial intelligence|machine learning"),
 ]
@@ -114,7 +118,14 @@ def parse_date(s):
 
 
 def rss_items(data):
-    root = ET.fromstring(data)
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:  # one bare "<", ">" or "&" in an abstract ("r > g", "R&D") must not lose the whole feed (ECB, 21-23 Dec 2026)
+        t = data.decode("utf-8", "replace")
+        t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", t)
+        t = re.sub(r"&(?!(?:#\d+|#x[0-9a-fA-F]+|amp|lt|gt|quot|apos);)", "&amp;", t)
+        t = re.sub(r"<(?![A-Za-z/!?])", "&lt;", t)
+        root = ET.fromstring(re.sub(r"^\s*<\?xml[^>]*\?>", "", t))
     out = []
     for el in root.iter():
         tag = el.tag.split("}")[-1]
