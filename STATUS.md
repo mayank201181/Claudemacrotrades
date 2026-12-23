@@ -2338,7 +2338,9 @@ a compliance view). Details in `docs/history.md`.
     reference rates, Fed H.10 earlier history), German curve (Bundesbank), UK curve (Bank of England zip files), WTI and
     natural gas (EIA user agent), Baa spreads (full FRED file). NOT YET ON THE TAB: the first run (51207757169) failed at
     08:52 SGT because Yahoo was blank for the 22 Dec S&P 500 close at that hour, and the edition check refused it. The
-    old edition stands. Re-run set for 18:20 SGT 23 Dec, once Asian closes have filled. Still missing after that: five
+    old edition stands. A second run (51308534101, 18:23 SGT) read all the new sources but failed too: Yahoo blanked the
+    22 Dec closes again during the European session, and VIX is a hard stop. Next try is the automatic 06:10 SGT run on
+    24 Dec, after the US close, the slot that passed on 22 Dec. Still missing after that: five
     Australian 30Y points (RBA publishes none) and EXV1 while Yahoo has gaps. Gilts stop at 17 Dec until the Bank of
     England resumes publishing on 4 Jan.
     PR #869 (22 Dec, Codex clear): one market whose Yahoo closes go missing (EXV1, 18 and 21 Dec) is now withheld
