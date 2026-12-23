@@ -1,21 +1,9 @@
 """Swap rates for Attention > Moves (seasonality/moves.py), read from the trades DTCC publishes.
 
-History's swap close is the notional-weighted median of everything reported in the day. A table of moves needs better:
-a few large bilateral trades at old prices carry that median (US 2Y on 21 October 2026: 80bp under the market), and it
-is a rate of the whole day, not of its end. Against the official curves of the US, UK, Japan, euro area and Canada, 25
-maturities over the year to 21 December 2026, its daily change was off by 6.8bp (standard deviation, average of the 25),
-the rate built here by 1.8bp: about 1bp in dollars and euros, 2 to 4bp where few trades print. For one local day:
-
-    1. trades on a trading venue, and bilateral trades within 5bp of the median of those
-    2. one vote per venue and second: a block given to several funds, or a list of old swaps, is reported many times
-    3. a vote more than 10bp from the median of the five nearest in time is left out
-    4. the median of the votes from 15:00 to 17:00 where the swap trades, or of the last three before 17:00 when there
-       are fewer; two votes at least
-
-Which contracts count and how corrections are applied is History's own code (history/swap_curves.py).
-
-DTCC posts the full report of a UTC day just after that day has ended, and the morning edition is built before midnight
-UTC. The day that is ending is therefore read from the small files DTCC posts through the day, with the market pack's
+The rate of a day, which contracts count and how corrections are applied are History's own code: technicals/sdr_prints.py
+and history/swap_curves.py. Two things are different here. More maturities are read than History keeps, and the day that
+is ending is in: DTCC posts the full report of a UTC day just after that day has ended, and the morning edition is built
+before midnight UTC. That day is therefore read from the small files DTCC posts through the day, with the market pack's
 reader. For 21 December 2026 they hold all 1,059 usable trades of the full report.
 """
 from __future__ import annotations
@@ -24,21 +12,16 @@ import csv
 import io
 import re
 import zipfile
-from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date, datetime, time, timedelta, timezone
 from multiprocessing import get_context
 from pathlib import Path
-from statistics import median
 from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 
 REPORTS = 140           # full reports: the 84 sessions of the 20-day move and its usual day, with room for holidays
 RECENT = timedelta(days=3)              # a report missing from these days is read from the small files instead
-LATE, CLOSE = time(15), time(17)        # local. A session counts as over from CLOSE
-VOTES, ENOUGH = 2, 3
-BILATERAL = {"", "BILT", "XOFF", "XXXX", "NONE"}
-NEAR, FAR = 5, 10       # bp
+CLOSE = time(17)        # local. A session counts as over from here
 TAPE = dict(US="USDSOFR", EU="EURESTR", UK="GBPSONIA", JP="JPYTONA", KR="KRWCD91D", IN="INRMIBOR", AU="AUDBBSW6M",
             NZ="NZDBKBM3M", MX="MXNFTIIE", PL="PLNWIBOR6M", CZ="CZKPRIBOR6M", HU="HUFBUBOR6M", ZA="ZARZARONIA",
             CL="CLPICP", CO="COPIBR")
@@ -55,10 +38,10 @@ def contract(sid):
 
 # ---- reports -----------------------------------------------------------------------------------------------------
 def group(benchmark, days, row):
-    """History's benchmark:years:venue for a trade it accepts, and the second of the trade."""
+    """benchmark:years for a trade that History's curves accept."""
     from history import swap_curves
     key = swap_curves._key(benchmark, days, row)
-    return key and f"{key}:{row['Execution Timestamp']}"
+    return key and key.rsplit(":", 1)[0]
 
 
 def parse(day, write):
@@ -107,23 +90,6 @@ def part_day(day):
 
 
 # ---- one rate a day ----------------------------------------------------------------------------------------------
-def close(trades):
-    """The day's rate from (local time, rate in bp, venue) votes, None without two that agree."""
-    for until in (CLOSE, time.max):         # a thin market may trade only after its own afternoon
-        votes = sorted(t for t in trades if t[0] < until)
-        venues = [rate for _, rate, venue in votes if venue not in BILATERAL]
-        if not venues:
-            continue
-        middle = median(venues)
-        votes = [t for t in votes if t[2] not in BILATERAL or abs(t[1] - middle) <= NEAR]
-        starts = [min(max(0, i - 2), max(0, len(votes) - 5)) for i in range(len(votes))]
-        votes = [t for t, i in zip(votes, starts) if abs(t[1] - median(x[1] for x in votes[i:i + 5])) <= FAR]
-        if len(votes) >= VOTES:
-            late = [t for t in votes if t[0] >= LATE]
-            return median(t[1] for t in (late if len(late) >= ENOUGH else votes[-ENOUGH:]))
-    return None
-
-
 def rates(ids, now=None, full=full_days, part=part_day):
     """{History id: (currency, {day: rate in bp})} for the sessions that are over and that the reports cover whole."""
     from technicals import sdr_calendars as calendars, sdr_prints
@@ -135,14 +101,7 @@ def rates(ids, now=None, full=full_days, part=part_day):
             doc = part(day)
         if doc:                         # an old report that DTCC no longer has costs that day only
             reports.append(doc)
-    trades = defaultdict(lambda: defaultdict(list))
-    for key, bars in sdr_prints.aggregate_archives(reports).items():
-        if bars:
-            benchmark, years, venue, second = key.split(":", 3)
-            zone = ZoneInfo(calendars.ZONES[sdr_prints.SERIES[benchmark].currency])
-            for day, bar in bars.items():
-                at = datetime.fromisoformat(second).astimezone(zone).time()
-                trades[benchmark, int(years)][day].append((at, bar["close"], venue))
+    daily = sdr_prints.aggregate_archives(reports)
     out = {}
     for sid in ids:
         if not (key := contract(sid)):
@@ -151,9 +110,10 @@ def rates(ids, now=None, full=full_days, part=part_day):
         here = now.astimezone(ZoneInfo(calendars.ZONES[currency]))
         first = calendars.full_local_dates(currency, days[0], days[-1])[0]
         last = here.date() if here.time() >= CLOSE else here.date() - timedelta(days=1)
-        found = {day: close(votes) for day, votes in sorted(trades[key].items())
-                 if first <= date.fromisoformat(day) <= last and calendars.is_business_day(currency, date.fromisoformat(day))}
-        out[sid] = currency, {day: rate for day, rate in found.items() if rate is not None}
+        out[sid] = currency, {
+            day: bar["close"] for day, bar in sorted(daily.get(f"{key[0]}:{key[1]}", {}).items())
+            if bar["close"] is not None and first <= date.fromisoformat(day) <= last
+            and calendars.is_business_day(currency, date.fromisoformat(day))}
     return out
 
 

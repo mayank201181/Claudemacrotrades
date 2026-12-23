@@ -1,9 +1,15 @@
 """CFTC Part 43 public reports -> private 5Y executed-rate distributions.
 
 Local execution dates, one disclosed notional per trade (capped amounts use the
-published lower bound). P10/P90 are unweighted linear percentiles. The median
-is the first ordered coupon whose cumulative notional reaches half the total.
-The opening coupon can lie outside the percentile interval.
+published lower bound). P10/P90 are unweighted linear percentiles. The opening
+coupon and the close can lie outside the percentile interval.
+
+The close is the rate late in the local day, from trades on trading venues (see
+close()). Until December 2026 it was the notional-weighted median of the whole
+day. A few large bilateral trades at rates agreed earlier carry that median 30
+to 250 bp away from the market. Against the official curves of the US, UK,
+Japan, euro area and Canada (25 maturities, the year to 21 December 2026) its
+daily change was off by 6.8 bp (standard deviation), the close built here by 1.8.
 """
 from __future__ import annotations
 
@@ -12,18 +18,23 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 import csv
 from dataclasses import dataclass, replace
-from datetime import date, datetime
+from datetime import date, datetime, time
 from functools import lru_cache
 from io import TextIOWrapper
 from math import floor, isfinite
 from pathlib import Path
 import re
+from statistics import median
 from zipfile import ZipFile
 from zoneinfo import ZoneInfo
 
 from . import sdr_calendars as calendars
 
-VERSION = 4
+VERSION = 5
+LATE, CUT = time(15), time(17)          # local. The close comes from the trades between them
+VOTES, ENOUGH = 2, 3
+BILATERAL = {"", "BILT", "XOFF", "XXXX", "NONE"}        # platform codes that name no trading venue
+NEAR, FAR = 5, 10                       # bp
 
 
 @dataclass(frozen=True)
@@ -102,7 +113,7 @@ _LEGS = ("Notional amount-Leg", "Notional currency-Leg", "Settlement currency-Le
          "Spread-Leg", "Floating rate reset frequency period-leg", "Floating rate reset frequency period multiplier-leg",
          "Fixed rate payment frequency period-Leg", "Floating rate payment frequency period-Leg",
          "Notional amount in effect on associated effective date-Leg")
-_REQUIRED = set(_STEMS) | {f"{k} {n}" for k in _LEGS for n in (1, 2)}
+_REQUIRED = set(_STEMS) | {f"{k} {n}" for k in _LEGS for n in (1, 2)} | {"Platform identifier"}
 _ZEROABLE = ("Other payment amount", "Option Premium Amount", "Strike Price", "Call amount", "Put amount", "Spread-Leg 1", "Spread-Leg 2")
 _EMPTY = ("Embedded Option type", "Option Type", "First exercise date", "Package transaction price", "Package transaction spread")
 _FALSE = ("Non-standardized term indicator", "Amendment indicator", "Prime brokerage transaction indicator",
@@ -205,7 +216,8 @@ def _trade(r, keys, settlement, *, curve_key=None):
             payout = "undeclared"
         else:
             continue
-        return [group, local.isoformat(), execution.timestamp(), bp, weight, payout]
+        return [group, local.isoformat(), execution.timestamp(), bp, weight, payout,
+                r["Platform identifier"].strip().upper()]
     return None
 
 
@@ -267,21 +279,61 @@ def _percentile(values, percentile):
     return values[left] + (values[min(left+1, len(values)-1)] - values[left]) * (at-left)
 
 
-def _bar(prints):
-    ordered = sorted(prints, key=lambda p: (p[2], p[3]))
-    coupons = [p[2] for p in ordered]
-    half = sum(p[3] for p in ordered) / 2
+def _middle(prints):
+    """The first ordered coupon whose cumulative notional reaches half the total."""
+    ordered = sorted((p[2], p[3]) for p in prints)
+    half = sum(weight for _, weight in ordered) / 2
     cumulative = 0
-    for item in ordered:
-        median, weight = item[2:4]
+    for rate, weight in ordered:
         cumulative += weight
         if cumulative >= half:
-            break
+            return rate
+
+
+def _bar(prints):
+    coupons = sorted(p[2] for p in prints)
     return dict(open=min(prints)[2], high=_percentile(coupons, .9), low=_percentile(coupons, .1),
-                close=median, print_count=len(prints),
+                close=_middle(prints), print_count=len(prints),
                 settlement_native=sum(p[4] == "native" for p in prints),
                 settlement_usd=sum(p[4] == "usd" for p in prints),
                 settlement_undeclared=sum(p[4] == "undeclared" for p in prints))
+
+
+def close(trades, last=None):
+    """The day's rate from (local time, bp, venue) votes, or None without two that agree.
+
+    1. Votes from a trading venue, and bilateral ones within 5 bp of their median. On a
+       day without a venue trade, bilateral ones within 10 bp of the last close.
+    2. A vote more than 10 bp from the median of the five nearest in time is left out.
+    3. The median of the votes from 15:00 to 17:00, or of the last three before 17:00
+       when there are fewer.
+    """
+    traded = any(venue not in BILATERAL for _, _, venue in trades)
+    for until in (CUT, time.max):       # a thin market may trade only after its own afternoon
+        votes = sorted(t for t in trades if t[0] < until)
+        venues = [rate for _, rate, venue in votes if venue not in BILATERAL]
+        if venues:
+            middle, near = median(venues), NEAR
+        elif traded or last is None:
+            continue
+        else:
+            middle, near = last, FAR
+        votes = [t for t in votes if t[2] not in BILATERAL or abs(t[1] - middle) <= near]
+        starts = [min(max(0, i - 2), max(0, len(votes) - 5)) for i in range(len(votes))]
+        votes = [t for t, i in zip(votes, starts) if abs(t[1] - median(x[1] for x in votes[i:i + 5])) <= FAR]
+        if len(votes) >= VOTES:
+            late = [t for t in votes if t[0] >= LATE]
+            return median(t[1] for t in (late if len(late) >= ENOUGH else votes[-ENOUGH:]))
+    return None
+
+
+def _close(prints, zone, last):
+    """One vote per venue and second: a block given to several funds, or a list of old swaps, is reported many times."""
+    blocks = defaultdict(list)
+    for p in prints:
+        blocks[p[0], p[5]].append(p)
+    return close([(datetime.fromtimestamp(stamp, zone).time(), _middle(block), venue)
+                  for (stamp, venue), block in blocks.items()], last)
 
 
 def aggregate_archives(archives, *, include_undeclared=True, groups_for=None):
@@ -366,12 +418,17 @@ def aggregate_archives(archives, *, include_undeclared=True, groups_for=None):
     for ident, trade in active.items():
         if trade is None or ident in removed:
             continue
-        key, day, stamp, rate, weight, payout = trade
+        key, day, stamp, rate, weight, payout, venue = trade
         if payout == "undeclared" and not include_undeclared:
             continue
         for group in groups_for(key) if groups_for else (key,):
-            groups[group, day].append((stamp, ident, rate, weight, payout))
+            groups[group, day].append((stamp, ident, rate, weight, payout, venue))
     result = {} if groups_for else {key: {} for key in SERIES}
+    last = {}
     for (key, day), prints in sorted(groups.items()):
-        result.setdefault(key, {})[day] = _bar(prints)
+        zone = ZoneInfo(calendars.ZONES[SERIES[key.split(":")[0]].currency])
+        rate = _close(prints, zone, last.get(key))
+        if rate is not None:
+            last[key] = rate
+        result.setdefault(key, {})[day] = dict(_bar(prints), close=rate)
     return result

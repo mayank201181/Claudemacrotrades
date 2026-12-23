@@ -90,7 +90,7 @@ def window_dates(rows):
 def print_sessions(directory, symbol, bars, last_week):
     """Join private print statistics to the exact close-only A51 history.
 
-    The first execution and notional-weighted median can both lie outside P10/P90.
+    The first execution and the late-day median can both lie outside P10/P90.
     An absent A51 weekly close also stays blank, even if earlier days had prints.
     """
     path = directory / "sdr-chart" / (symbol + ".csv")
@@ -102,8 +102,8 @@ def print_sessions(directory, symbol, bars, last_week):
             not daily.index.is_monotonic_increasing or daily.index.hasnans or
             not daily["prints"].map(lambda n: math.isfinite(n) and n >= 0 and n == int(n)).all()):
         raise ValueError(f"{symbol}: invalid private SDR session table")
-    valid = daily["prints"] >= 3
-    if (not daily.loc[valid, columns].map(math.isfinite).all().all()
+    valid = daily["close"].notna()
+    if ((daily.loc[valid, "prints"] < 3).any() or not daily.loc[valid, columns].map(math.isfinite).all().all()
             or not daily.loc[~valid, columns].isna().all().all()
             or (daily.loc[valid, "low"] > daily.loc[valid, "high"]).any()):
         raise ValueError(f"{symbol}: invalid counts, percentiles or gap")

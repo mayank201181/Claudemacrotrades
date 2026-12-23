@@ -1,8 +1,9 @@
 """Synthetic economic/lifecycle regressions. No public or private market quotes."""
 import csv
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from io import StringIO
 from zipfile import ZipFile
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -20,7 +21,7 @@ def row(ident, **values):
         "Settlement currency-Leg 1": "USD", "Fixed rate-Leg 1": "0.0123",
         "Notional amount-Leg 1": "100", "Notional amount-Leg 2": "100",
         "Fixed rate payment frequency period-Leg 1": "YEAR",
-        "Floating rate payment frequency period-Leg 2": "YEAR",
+        "Floating rate payment frequency period-Leg 2": "YEAR", "Platform identifier": "TWSF",
     })
     base.update(values)
     return base
@@ -42,15 +43,16 @@ def update(ident, parent, kind="CORR", **values):
                          "Event type":"", **values})
 
 
-def test_disclosed_notional_median_and_unclipped_percentiles(tmp_path):
+def test_a_block_at_its_notional_median_and_unclipped_percentiles(tmp_path):
     trades = [row(i, **{"Fixed rate-Leg 1":str(i / 10000), "Notional amount-Leg 1":n,
                        "Notional amount-Leg 2":n, "Execution Timestamp":"2026-02-10T17:00:00Z"})
               for i,n in [(7,"100"),(12,"300+"),(18,"100"),(20,"100")]]
+    trades.append(row(21, **{"Fixed rate-Leg 1":".0013", "Execution Timestamp":"2026-02-10T17:00:01Z"}))
     doc = report(tmp_path,"2026-02-10",trades)
     bar = sdr.aggregate_archives([doc])["USDSOFR"]["2026-02-10"]
-    assert bar == pytest.approx({"print_count":4,"open":7,"close":12,"low":8.5,"high":19.4,"settlement_native":4,"settlement_usd":0,"settlement_undeclared":0})
+    assert bar == pytest.approx({"print_count":5,"open":7,"close":12.5,"low":9,"high":19.2,"settlement_native":5,"settlement_usd":0,"settlement_undeclared":0})
     assert bar["open"] < bar["low"]
-    # Capped notional affects only the median; the tail range counts executions equally.
+    # The four in the first second are one vote at 12. The tail range counts executions equally.
     assert sdr._bar([(0, 1, -0.5, 1, "native"), (1, 2, 1.5, 1, "native")])["close"] == -.5
 
 
@@ -65,7 +67,7 @@ def test_lifecycle_replacement_cancellation_revival_and_duplicates(tmp_path):
         update(19,1,"MODI"), update(20,19,**{"Fixed rate-Leg 1":".99"})])
     bar=sdr.aggregate_archives([second,first])["USDSOFR"]["2026-02-10"]
     assert bar["print_count"]==3
-    assert bar["open"]==400 and bar["close"]==200
+    assert [bar[k] for k in ("open", "high", "low")] == pytest.approx([400, 360, 138.4])       # of 123, 200 and 400
     with pytest.raises(ValueError,match="Duplicate"):
         sdr.aggregate_archives([first,first])
 
@@ -130,7 +132,7 @@ def test_reports_apply_in_publication_order_with_parents_before_children(tmp_pat
         update(302, 400, **{"Fixed rate-Leg 1": ".01"}),
         update(301, 302, **{"Fixed rate-Leg 1": ".02"}),
     ])
-    assert sdr.aggregate_archives([original, second])["USDSOFR"]["2026-02-10"]["close"] == 200
+    assert sdr.aggregate_archives([original, second])["USDSOFR"]["2026-02-10"]["open"] == 200
     # Later published reports should supersede older revisions even when both
     # refer directly to the original, and are submitted in reverse file order.
     last = report(tmp_path, "2026-02-12", [update(201, 400, "EROR")])
@@ -148,3 +150,54 @@ def test_chilean_icp_legacy_name_and_native_currency(tmp_path):
     ])
     bar = sdr.aggregate_archives([doc])["CLPICP"]["2026-02-10"]
     assert bar["print_count"] == bar["settlement_usd"] == 2
+
+
+def votes(*rows):
+    return [(time.fromisoformat(at), rate, venue) for at, rate, venue in rows]
+
+
+def test_private_trades_at_old_prices_do_not_count():
+    old = [("11:47", 440.0, "BILT"), ("10:18", 408.5, "BILT"), ("16:30", 440.0, "XOFF")]
+    assert sdr.close(votes(("09:47", 474.5, "BBSF"), ("16:24", 470.5, "TWSF"), *old)) == 472.5
+    assert sdr.close(votes(("09:47", 474.5, "BBSF"), ("16:24", 471.5, "BILT"), *old)) == 473      # one at the market does
+    assert sdr.close(votes(*old, ("16:40", 440.0, "BILT"))) is None
+
+
+def test_the_rate_is_that_of_the_late_trades():
+    morning = [("09:00", 390, "TWSF"), ("10:00", 391, "TWSF"), ("11:00", 392, "TWSF"), ("14:59", 395, "TWSF")]
+    late = [("15:00", 398, "TWSF"), ("15:30", 399, "TWSF"), ("16:59", 401, "TWSF")]
+    evening = [("17:00", 405, "TWSF"), ("23:00", 406, "TWSF")]
+    assert sdr.close(votes(*morning, *late, *evening)) == 399
+    assert sdr.close(votes(*morning, *late[:2], *evening)) == 398       # the last three before 17:00
+    assert sdr.close(votes(("09:00", 400, "TWSF"), *evening)) == 405    # too few before it: the whole day
+
+
+def test_a_stray_price_goes_and_a_shock_stays():
+    day = [("13:00", 406.6, "TWSF"), ("14:00", 406.2, "TWSF")]
+    stray = [("15:51", 369.7, "IOIR"), ("15:52", 370.3, "IOIR"), ("15:53", 407.8, "TWSF"), ("16:14", 407.5, "TWSF")]
+    assert sdr.close(votes(*day, *stray)) == 407.5      # of 406.2, 407.8 and 407.5
+    shock = [("15:51", 436.0, "TWSF"), ("15:52", 436.4, "TWSF"), ("15:53", 437.0, "TWSF")]
+    assert sdr.close(votes(*day, *shock)) == 436.4
+    assert sdr.close(votes(("10:00", 390, "TWSF"), ("16:00", 420, "TWSF"))) is None      # nothing says which is right
+
+
+def test_a_day_without_a_venue_needs_the_last_close():
+    private = votes(("10:00", 352.0, "BILT"), ("11:00", 353.0, "BILT"), ("13:00", 300.0, "BILT"), ("15:30", 354.0, "XOFF"))
+    assert sdr.close(private) is None and sdr.close(private, 350) == 353
+    assert sdr.close(private, 365) is None                  # one of them is within 10 bp: too few
+    venue = votes(("18:00", 380.0, "TWSF"))
+    assert sdr.close(private + venue, 350) is None          # a venue trade sets the level, and none agrees with it
+
+
+def test_the_last_close_carries_over_days_and_a_block_votes_once():
+    zone = ZoneInfo("Asia/Seoul")
+    def trade(ident, day, hour, rate, venue, weight=1.0):
+        return [ident, "KRWCD91D", day, datetime.fromisoformat(f"{day}T{hour}:00").replace(tzinfo=zone).timestamp(),
+                rate, weight, "native", venue]
+    trades = [trade(1, "2026-02-09", "15:10", 350, "TWSF"), trade(2, "2026-02-09", "15:20", 351, "BBSF"),
+              *(trade(n, "2026-02-09", "15:30", 340 + n, "TWEM", n) for n in range(3, 8)),       # 343 to 347, weighted 346
+              trade(8, "2026-02-10", "10:00", 356, "BILT"), trade(9, "2026-02-10", "16:00", 357, "BILT"),
+              trade(10, "2026-02-10", "16:10", 250, "BILT")]
+    doc = dict(version=sdr.VERSION, date="2026-02-10", roots=[t[0] for t in trades], trades=trades, updates=[])
+    bars = sdr.aggregate_archives([doc])["KRWCD91D"]
+    assert [bar["close"] for bar in bars.values()] == [350, 356.5] and bars["2026-02-10"]["print_count"] == 3

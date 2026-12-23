@@ -1,5 +1,5 @@
 """Attention > Moves: swap rates from the trades DTCC publishes."""
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -21,7 +21,7 @@ TRADES = {      # UTC report: (swap, local day, UTC time, rate in bp, venue). A 
 
 def report(day, trades=TRADES):
     """One report as History's parser returns it."""
-    rows = [[f"{swap}:{venue}:2026-12-{at}:00Z", local, 0.0, rate, 1e6, "native"]
+    rows = [[swap, local, datetime.fromisoformat(f"2026-12-{at}:00+00:00").timestamp(), rate, 1e6, "native", venue]
             for swap, local, at, rate, venue in trades.get(day, [])]
     rows = [[100 * (day - date(2026, 1, 1)).days + i, *r] for i, r in enumerate(rows)]
     return dict(version=sdr_prints.VERSION, date=str(day), roots=[r[0] for r in rows], trades=rows, updates=[])
@@ -38,10 +38,6 @@ def read(*now, posted=MONDAY, trades=TRADES):
     found = moves_swaps.rates(["USD5YSOFR", "CRV_JP_SWAP_10Y", "CAD5YCORRA", "EURUSD"], datetime(*now, tzinfo=timezone.utc),
                               lambda days: [report(d, trades) if d <= posted else None for d in days], part)
     return {sid: closes for sid, (_, closes) in found.items()}, small
-
-
-def votes(*rows):
-    return [(time(*map(int, at.split(":"))), rate, venue) for at, rate, venue in rows]
 
 
 # ---- which sessions ------------------------------------------------------------------------------------------------
@@ -82,32 +78,6 @@ def test_a_block_reported_many_times_has_one_vote():
     block = [(SOFR, "2026-12-21", "21T20:15", 385, "TWEM")] * 5
     found, _ = read(2026, 12, 22, 23, 26, trades=TRADES | {MONDAY: TRADES[MONDAY] + block})
     assert found["USD5YSOFR"]["2026-12-21"] == 390      # of 390, 385 and 391
-
-
-# ---- one rate a day --------------------------------------------------------------------------------------------------
-def test_private_trades_at_old_prices_do_not_count():
-    old = [("11:47", 440.0, "BILT"), ("10:18", 408.5, "BILT"), ("16:30", 440.0, "XOFF")]
-    assert moves_swaps.close(votes(("09:47", 474.5, "BBSF"), ("16:24", 470.5, "TWSF"), *old)) == 472.5
-    assert moves_swaps.close(votes(("09:47", 474.5, "BBSF"), ("16:24", 471.5, "BILT"), *old)) == 473      # one at the market does
-    assert moves_swaps.close(votes(*old, ("16:40", 440.0, "BILT"))) is None
-
-
-def test_the_rate_is_that_of_the_late_trades():
-    morning = [("09:00", 390, "TWSF"), ("10:00", 391, "TWSF"), ("11:00", 392, "TWSF"), ("14:59", 395, "TWSF")]
-    late = [("15:00", 398, "TWSF"), ("15:30", 399, "TWSF"), ("16:59", 401, "TWSF")]
-    evening = [("17:00", 405, "TWSF"), ("23:00", 406, "TWSF")]
-    assert moves_swaps.close(votes(*morning, *late, *evening)) == 399
-    assert moves_swaps.close(votes(*morning, *late[:2], *evening)) == 398       # the last three before 17:00
-    assert moves_swaps.close(votes(("09:00", 400, "TWSF"), *evening)) == 405    # too few before it: the whole day
-
-
-def test_a_stray_price_goes_and_a_shock_stays():
-    day = [("13:00", 406.6, "TWSF"), ("14:00", 406.2, "TWSF")]
-    stray = [("15:51", 369.7, "IOIR"), ("15:52", 370.3, "IOIR"), ("15:53", 407.8, "TWSF"), ("16:14", 407.5, "TWSF")]
-    assert moves_swaps.close(votes(*day, *stray)) == 407.5      # of 406.2, 407.8 and 407.5
-    shock = [("15:51", 436.0, "TWSF"), ("15:52", 436.4, "TWSF"), ("15:53", 437.0, "TWSF")]
-    assert moves_swaps.close(votes(*day, *shock)) == 436.4
-    assert moves_swaps.close(votes(("10:00", 390, "TWSF"), ("16:00", 420, "TWSF"))) is None      # nothing says which is right
 
 
 # ---- in place of History's -------------------------------------------------------------------------------------------
@@ -163,5 +133,5 @@ def test_the_small_files_go_through_the_parser_of_the_full_report(monkeypatch):
     monkeypatch.setattr(marketpack, "dtcc_slices", slices)
     got = moves_swaps.part_day(TUESDAY)
     assert asked == [(TUESDAY, "RATES", "CFTC_IR")] and (got["date"], got["roots"]) == ("2026-12-22", [77])
-    (number, key, day, _, rate, _, _), = got["trades"]
-    assert (number, key, day, rate) == (77, "USDSOFR:5:TWSF:2026-12-22T15:00:00Z", "2026-12-22", pytest.approx(396))
+    (number, key, day, _, rate, _, _, venue), = got["trades"]
+    assert (number, key, day, rate, venue) == (77, "USDSOFR:5", "2026-12-22", pytest.approx(396), "TWSF")

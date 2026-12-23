@@ -104,7 +104,7 @@ export function validatePrintSessions(shard) {
         && Number.isSafeInteger(n) && n >= 0);
       previous = date;
       if (median === null) {
-        requireInput(first === null && p90 === null && p10 === null && (frame === 'W' || n < 3));
+        requireInput(first === null && p90 === null && p10 === null);
       } else {
         requireInput([first,p90,p10,median].every(Number.isFinite) && n >= 3 && p90 >= p10);
         const bar = native[pos++];

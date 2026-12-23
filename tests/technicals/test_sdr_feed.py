@@ -6,7 +6,7 @@ import hashlib
 import pandas as pd
 import pytest
 
-from technicals import data, sdr_feed as feed
+from technicals import data, real_rates, sdr_feed as feed
 from technicals.publish import load_frames
 
 
@@ -18,7 +18,7 @@ LAST = date(2026, 12, 4)
 
 def record(day, n):
     median = 150 + day.toordinal() % 89
-    # The first price and the weighted median can lie outside an unweighted decile band.
+    # The first price and the close can lie outside an unweighted decile band.
     return dict(open=median + 9, high=median - 1, low=median - 5,
                 close=median, print_count=n, settlement_native=n, settlement_usd=0,
                 settlement_undeclared=0)
@@ -33,6 +33,7 @@ def save(root, stamp, *, drop=False, thin=False):
     days = feed.sdr_calendars.business_dates("USD", date(2025, 1, 2), LAST)
     rows = {d.isoformat(): record(d, 1 if thin else 7) for d in days}
     rows["2026-11-30"] = record(date(2026, 11, 30), 2)
+    rows["2026-11-25"] = dict(record(date(2026, 11, 25), 7), close=None)        # no two late trades agree
     del rows[date(2026, 12, 1).isoformat()]
     if drop:
         rows["2026-12-03"] = record(date(2026, 12, 3), 1)
@@ -52,8 +53,8 @@ def test_native_local_days_and_indicator_ranges(tmp_path, asset):
     assert row["instrument_type"] == "sdr_print_median" and row["unit"] == "bp"
     chart = pd.read_csv(tmp_path / "sdr-chart" / (SYMBOL + ".csv"), index_col="date")
     assert list(chart) == feed.COLUMNS
-    assert chart.loc["2026-11-30", "prints"] == 2 and chart.loc["2026-12-01", "prints"] == 0
-    assert chart.loc[["2026-11-30", "2026-12-01"], feed.COLUMNS[:4]].isna().all().all()
+    assert list(chart.loc[["2026-11-25", "2026-11-30", "2026-12-01"], "prints"]) == [7, 2, 0]
+    assert chart.loc[["2026-11-25", "2026-11-30", "2026-12-01"], feed.COLUMNS[:4]].isna().all().all()
     assert "2026-12-04" not in chart.index and "2026-11-26" not in chart.index
     active = source["2026-12-03"]
     assert list(chart.loc["2026-12-03"]) == [active[k] for k in feed.COLUMNS[:4]] + [7]
@@ -61,7 +62,14 @@ def test_native_local_days_and_indicator_ranges(tmp_path, asset):
     frames = load_frames(tmp_path, row)
     for frame in frames.values():
         assert frame[["open", "high", "low"]].isna().all().all()
-    assert not set(pd.to_datetime(["2026-11-30", "2026-12-01"])) & set(frames["D"].index)
+    assert not set(pd.to_datetime(["2026-11-25", "2026-11-30", "2026-12-01"])) & set(frames["D"].index)
+
+
+def test_the_swap_spread_skips_a_day_without_a_rate(tmp_path, monkeypatch):
+    monkeypatch.setattr(feed, "ASSETS", {"USD5YSOFR": SERIES})
+    save(tmp_path, ASOF)
+    rates = real_rates._swaps(tmp_path, ASOF)
+    assert "2026-11-25" not in rates and "2026-11-30" not in rates and "2026-11-27" in rates
 
 
 def test_cell_stays_stale_for_latest_thin_day_and_refuses_future_snapshot(tmp_path, asset):
@@ -128,6 +136,21 @@ def test_gap_in_reports_never_becomes_a_zero_day(tmp_path, monkeypatch, asset):
     assert ends == [missing - timedelta(days=1)]
     assert receipt["last_report"] == "2026-11-24"
     assert all(row[0] < str(missing) for row in receipt["series"][SERIES]["records"])
+
+
+def test_a_cold_build_starts_behind_the_reports_dtcc_has_dropped(tmp_path, monkeypatch):
+    base, until = tmp_path / "private", date(2026, 12, 4)
+    (base / "reports").mkdir(parents=True)
+    for d in feed._days(feed.FIRST_REPORT, until):
+        if d > date(2024, 12, 20) or d.weekday() >= 5:      # weekend files outlive the weekdays between them
+            (base / "reports" / f"{d}.json.gz").touch()
+    monkeypatch.setattr(feed, "_update_report", lambda task: (task[0], "absent"))
+    monkeypatch.setattr(feed, "_aggregate", lambda directory, first, last, zip_dir: {SERIES: {}})
+    receipt = feed._read_json(feed._refresh(base, ASOF, None, None, 1, False))
+    assert (receipt["first_report"], receipt["last_report"]) == ("2024-12-21", str(until))
+    (base / "reports" / "2025-06-05.json.gz").unlink()      # an interior hole is no expiry
+    with pytest.raises(ValueError, match="first missing 2025-06-05"):
+        feed._refresh(base, ASOF, None, None, 1, False)
 
 
 def test_multiple_symbols_share_one_concurrent_refresh(tmp_path, monkeypatch):

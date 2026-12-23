@@ -153,7 +153,7 @@
         '17:00 where the swap trades, or of the last three before 17:00. Large private trades at old prices are left out; they ' +
         'can pull a whole-day median 30 to 80bp off the market. Against official yields over the past year the daily change ' +
         'was good to about 1bp for the main dollar and euro swaps, and to 2 to 4bp for thin ones such as the UK 2 year and ' +
-        'Canada. A row that says “median trade” is that whole-day median, used only when the trades could not be read.'),
+        'Canada. A row that says “median trade” is the History tab’s rate, up to two sessions old, used only when the trades could not be read.'),
       node('p', '', 'German yields, the French, Italian and Spanish 10 years and the Italian 2 year come from Eurex bond ' +
         'futures at the 17:15 Frankfurt settlement, so an ECB afternoon counts on its own day. The change is that of the most ' +
         'held contract, as the yield of the bond that is cheapest to deliver into it; over a month that can differ from the ' +
