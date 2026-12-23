@@ -8,15 +8,15 @@ from tempfile import TemporaryDirectory
 
 import pandas as pd
 
-from . import capex, fx, macro, markets, packed, paths, publish, rates, summary
+from . import capex, fx, macro, markets, packed, paths, publish, rates, reference, summary
 
 
 def collect(cache, now, *, offline=False, previous=None):
     from . import credit
 
     rows = {}
-    for module in (markets, rates, fx, credit):
-        options = {"previous": previous} if module is fx else {}
+    for module in (markets, rates, fx, reference, credit):
+        options = {"previous": previous, "skip": reference.PAIRS} if module is fx else {}
         current = module.collect(cache, now, offline=offline, **options)
         if rows.keys() & current.keys():
             raise ValueError("Duplicate asset ID")

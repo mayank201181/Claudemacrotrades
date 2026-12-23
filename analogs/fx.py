@@ -33,10 +33,10 @@ def _stop_on_refusal(seconds, error):
         raise error
 
 
-def _download(root, now, yahoo):
+def _download(root, now, yahoo, pairs=PAIRS):
     """One queue per host, sharing the desk scheduler. A refusal stops that queue."""
     errors = {}
-    for i, pair in enumerate(PAIRS):
+    for i, pair in enumerate(pairs):
         mode = "refresh" if (root / "bars" / f"{pair}.csv").exists() else "backfill"
         try:
             with transport.SHARED.on_backoff(_stop_on_refusal):
@@ -46,7 +46,7 @@ def _download(root, now, yahoo):
                     feeds.fetch_duka(pair, root, now, mode)
         except HTTPError as exc:
             if exc.code in REFUSED:
-                errors.update(dict.fromkeys(PAIRS[i:], "source_blocked"))
+                errors.update(dict.fromkeys(pairs[i:], "source_blocked"))
                 break
             errors[pair] = f"HTTP {exc.code}"
         except (OSError, EOFError, RuntimeError, ValueError, KeyError, TypeError, IndexError, OverflowError) as exc:
@@ -167,8 +167,12 @@ def _load(root, pair, now, expected, failures, *, previous=None):
     return info
 
 
-def collect(cache: Path, now: pd.Timestamp, *, offline=False, previous=None) -> dict[str, dict]:
-    """Load all direct pairs into memory. The raw cache is private and never published."""
+def collect(cache: Path, now: pd.Timestamp, *, offline=False, previous=None, skip=()) -> dict[str, dict]:
+    """Load direct pairs into memory. The raw cache is private and never published.
+
+    `skip` names pairs that another adapter supplies, so they cost no requests here.
+    """
+    pairs = tuple(p for p in PAIRS if p not in skip)
     now = pd.Timestamp(now).tz_convert("UTC")
     expected = pd.Timestamp(expected_dates(now))
     prior = {row["symbol"]: row for row in previous["universe"]} if previous is not None else {}
@@ -176,9 +180,9 @@ def collect(cache: Path, now: pd.Timestamp, *, offline=False, previous=None) -> 
     failures = [{}, {}]
     if not offline:
         with ThreadPoolExecutor(max_workers=2) as pool:
-            failures = list(pool.map(lambda yahoo: _download(root, now, yahoo), (False, True)))
+            failures = list(pool.map(lambda yahoo: _download(root, now, yahoo, pairs), (False, True)))
     result = {}
-    for pair in PAIRS:
+    for pair in pairs:
         row = _load(root, pair, now, expected, failures, previous=prior.get(pair))
         result[pair] = row
         if not offline and "native_last" in row and all(pair not in e for e in failures):

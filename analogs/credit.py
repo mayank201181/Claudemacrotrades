@@ -21,6 +21,9 @@ from . import macro, rates
 
 
 TABLE = "https://fred.stlouisfed.org/data/"
+GRAPH = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
+DAY = re.compile(r"\d{4}-\d\d-\d\d")
+PREVIEW = 1000  # The table page stops at this many rows; the public CSV carries the rest.
 NY = "America/New_York"
 OAS = {"USIG": "BAMLC0A0CM", "USHY": "BAMLH0A0HYM2"}
 GAPS = {"BAA10Y": "DGS10", "BAA20Y": "DGS20", "BAA_AAA": "DAAA"}
@@ -33,18 +36,26 @@ def expected(symbol: str, now: pd.Timestamp) -> str:
     return rates._last("US", now, 17 * 60).isoformat()
 
 
+def _fetch(url):
+    response = requests.get(url, timeout=60, allow_redirects=False)
+    if response.status_code != 200:
+        raise requests.HTTPError(response=response)
+    return response.content
+
+
 def _pages(root, code, offline):
-    """One ordinary public table. Offline receipts can contain overlapping pages."""
+    """One public table, plus the full CSV when the table page is cut. Receipts keep both."""
     url = TABLE + code
     receipt = root / (code + ".json")
     if not offline and not receipt.exists():
-        response = requests.get(url, timeout=30, allow_redirects=False)
-        if response.status_code != 200:
-            raise requests.HTTPError(response=response)
-        body = response.content
+        bodies = [_fetch(url)]
+        shown = sum(bool(DAY.fullmatch(key)) for key, _ in _rows(bodies[0].decode("utf-8-sig")))
+        if shown >= PREVIEW:
+            bodies.append(_fetch(GRAPH + code))
         root.mkdir(parents=True, exist_ok=True)
-        (root / (code + ".0")).write_bytes(body)
-        receipt.write_text(json.dumps(dict(url=url, hashes=[sha256(body).hexdigest()])))
+        for i, body in enumerate(bodies):
+            (root / f"{code}.{i}").write_bytes(body)
+        receipt.write_text(json.dumps(dict(url=url, hashes=[sha256(b).hexdigest() for b in bodies])))
     meta = json.loads(receipt.read_text())
     if meta["url"] != url or not meta["hashes"]:
         raise ValueError("Wrong table")
@@ -58,7 +69,11 @@ def _pages(root, code, offline):
 
 
 def _rows(text):
-    if re.search(r"<tr\b", text, re.I):
+    if text.startswith("observation_date,"):  # An empty CSV cell is the table's dot.
+        for line in text.splitlines()[1:]:
+            key, _, value = line.partition(",")
+            yield key, value or "."
+    elif re.search(r"<tr\b", text, re.I):
         for row in re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", text):
             cells = re.findall(r"(?is)<t[hd]\b[^>]*>(.*?)</t[hd]>", row)
             if len(cells) == 2:
@@ -72,7 +87,7 @@ def _table(code, pages):
     for i, page in enumerate(pages):
         batch = {}
         for key, value in _rows(page):
-            if re.fullmatch(r"\d{4}-\d\d-\d\d", key):
+            if DAY.fullmatch(key):
                 if key in batch or values.get(key, value) != value:
                     raise ValueError("Conflicting observations")
                 batch[key] = value
