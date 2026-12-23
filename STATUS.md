@@ -1882,6 +1882,10 @@ a compliance view). Details in `docs/history.md`.
     ministry's later revision, China external debt y/y works again. NEXT RUN: confirm those lines read Q3 in `countries.json`.
     STILL OPEN: Australia current account (ABS and OECD differ in every quarter, so Q3 is refused and Q2 shown), UK house
     prices (only 11 shared months), euro area current account (% GDP, value current), and the publisher blocks above.
+    23 Dec 17:37 SGT repair: nothing to fix. Grok, Positioning, marks and trend run current; `fable`/`opus` rows absent on
+    purpose (item 134). No GitHub tab past due, watchdog fresh. PR #911 confirmed live: US, UK and Swiss current accounts
+    and UK and Australian portfolio flows read Q3 2026. `analogs.yml` is still red from 08:24 SGT, re-run set for 18:20
+    SGT by its own thread (item 85). Bank Indonesia's 2027 meeting dates still not found by search.
 63. **Peter Brandt Factor trade study (13 Dec 2026; owner's ask, thread on Brandt's trades).** Done in-house, not by
     Astra. Source: the Factor site's media archive (2,057 PDFs, 2016 to Dec 2026, readable without login; the owner
     signed in once in the app browser, saved). 984 trade tranches parsed; yearly round-turn counts and win rates match
