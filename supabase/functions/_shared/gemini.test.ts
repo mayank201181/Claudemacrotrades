@@ -258,11 +258,15 @@ test('without the word OPEN, a reason or a heading that says closed does not clo
   for (const w of ['the made-up strait is CLOSED to tankers', 'back in after the first try was stopped out', 'last target hit in March']) assert.deepEqual(st(p91(w)), { P91: 'open' }, w);
   // The status before the next card's id is the next card's.
   assert.deepEqual(st(p92 + '<p>CLOSED (STOP HIT) <b>P93 · SHORT USD/XYZ Spot (XYZ=X, 1.0R)</b><br>Entry 1.5000 (Fri 4 Dec) · Exit 1.5210 (Thu 10 Dec 17:00 ET)</p>'), { P92: 'open' });
+  assert.deepEqual(st(p92 + '<table><tr><td>CLOSED</td><td>P93 · SHORT USD/XYZ Spot (XYZ=X, 1.0R)</td><td>exited last week</td></tr></table>'), { P92: 'open' });
   // A trade printed closed without an OPEN is still closed, before its reason or after it.
   for (const c of ['P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · MTM +0.90R / +0.90R · <b>CLOSED (TIME STOP)</b>',
     'P94 · SHORT ABC (1.0R) · CLOSED · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00',
     'P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00</td><td>+0.90R<br>CLOSED TO LEDGER (W)',
-    'P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00 · CLOSED'])
+    'P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00 · CLOSED',
+    // A status in a table cell of its own, last or followed by another.
+    '<table><tr><td>P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00</td><td>CLOSED</td></tr></table>',
+    '<table><tr><td>P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00</td>\n<td style="x"><b>CLOSED</b></td><td>+0.90R</td></tr></table>'])
     for (const after of ['\n<p><b>P95 — VETOED</b></p>', '\n' + p92.replace('P92', 'P95'), '']) assert.equal(st(`<p>${c}</p>${after}`).P94, 'closed-view', c + after);
 });
 
