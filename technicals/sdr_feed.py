@@ -204,7 +204,7 @@ def _outputs(aggregates, first, last):
             stamp = day.isoformat()
             bar = observations.get(stamp, {})
             count = bar.get("print_count", 0)
-            values = [bar[k] for k in COLUMNS[:4]] if count >= 3 else [None] * 4
+            values = [bar[k] for k in COLUMNS[:4]] if count >= 3 and bar["close"] is not None else [None] * 4
             records.append([stamp, *values, count])
         universe[key] = {"passes": row["depth_pass"] == "yes", "records": records}
     return universe
@@ -248,10 +248,11 @@ def _refresh(base, stamp, previous, zip_dir, workers, force):
 
     known = {d for d in wanted if (reports / f"{d}.json.gz").is_file()}
     if not prior:
-        # DTCC's online archive rolls. On complete vault loss, skip only a
-        # confirmed 404 prefix; never count a missing interior file as a zero.
-        while first < until and first not in known and outcome.get(first) == "absent":
-            first += DAY
+        # DTCC's online archive rolls, weekend files last. On complete vault loss,
+        # skip only the confirmed 404s before the first weekday it still has; never
+        # count a missing interior file as a zero.
+        oldest = next((d for d in wanted if d in known and d.weekday() < 5), until)
+        first = max((d + DAY for d in wanted if d < oldest and outcome.get(d) == "absent"), default=first)
     missing = next((d for d in wanted if d >= first and d not in known), None)
     last = missing - DAY if missing else until
     if prior and last < date.fromisoformat(prior["last_report"]):

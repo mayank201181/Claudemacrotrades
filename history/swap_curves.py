@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 from datetime import date, timedelta
 from multiprocessing import get_context
 from pathlib import Path
+from statistics import median
 from tempfile import TemporaryDirectory
 
 import requests
@@ -64,16 +65,15 @@ def _gbp(ctx):
 
 
 def _compare(rows, reference, start, end):
-    """Reuse A54's ten chronological-rank dates, minimum three eligible executions,
-    and 3 bp median absolute error threshold for admission.
-    """
-    from tests.technicals.a54_print_reference import compare
+    """Differences on every common day with three trades, in bp.
 
-    refs = [dict(series="ref", date=d, reference_bp=value, source="observed")
-            for d, value in reference.items()]
-    result = compare({"ref": rows}, refs, date.fromisoformat(start), date.fromisoformat(end))
-    return result.get("ref", {"n": 0, "result": "FAIL", "median_absolute_bp": None,
-                              "max_absolute_bp": None, "overlap": 0})
+    A54 drew ten of these days by rank. One odd block among them then decided
+    whether a tenor was published that day.
+    """
+    gaps = sorted(abs(bar["close"] - reference[day]) for day, bar in rows.items()
+                  if start <= day <= end and day in reference and bar["print_count"] >= 3 and bar["close"] is not None)
+    return dict(n=len(gaps), median=median(gaps) if gaps else None, largest=gaps[-1] if gaps else None,
+                agree=len(gaps) >= 5 and median(gaps) <= 3, far=sum(gap > 10 for gap in gaps))
 
 
 def _checks(daily, first, last, gbp):
@@ -84,16 +84,15 @@ def _checks(daily, first, last, gbp):
         benchmark, tenor = key.split(":")
         use_boe = benchmark == "GBPSONIA"
         ref = (gbp.get(int(tenor), {}) if use_boe else
-               {d: r["close"] for d, r in daily.get(key + ":reference", {}).items()})
+               {d: r["close"] for d, r in daily.get(key + ":reference", {}).items() if r["close"] is not None})
         primary = daily.get(key, {})
         holdout = primary if use_boe else daily.get(key + ":holdout", {})
         window = row["window_start"], row["window_end"]
         test = _compare(holdout, ref, *window)
         full = _compare(primary, ref, *window)
         row.update(reference="BoE annual par equivalent" if use_boe else "DTCC disjoint platform codes (incl. BILT)",
-                   n=test["n"], overlap=test["overlap"], median_error_bp=test["median_absolute_bp"],
-                   maximum_error_bp=test["max_absolute_bp"], full_median_error_bp=full["median_absolute_bp"],
-                   reference_pass=test["result"] == full["result"] == "PASS")
+                   n=test["n"], median_error_bp=test["median"], maximum_error_bp=test["largest"],
+                   full_median_error_bp=full["median"], full_maximum_error_bp=full["largest"])
         if benchmark in sdr_feed.ASSETS.values() and tenor == "5":
             reason = "Existing A54 5Y instrument"
         elif benchmark == "JPYTONA" and tenor == "5":
@@ -102,13 +101,13 @@ def _checks(daily, first, last, gbp):
             reason = "A54 onshore reference failed. Requires independent onshore revalidation."
         elif row["depth_pass"] != "yes":
             reason = "Under 80% of prior-year sessions had three eligible trades"
-        elif not row["reference_pass"]:
-            reason = "Fewer than ten independent dates or median error above 3 bp"
-        elif max(test["max_absolute_bp"], full["max_absolute_bp"]) > 50:
-            reason = "A sampled reference difference exceeded 50 bp"
+        elif not (test["agree"] and full["agree"]):
+            reason = "Fewer than five common days or median difference above 3 bp"
+        elif any(part["far"] > part["n"] / 5 for part in (test, full)):
+            reason = "More than one common day in five differs by over 10 bp"
         else:
             reason = ""
-        row.update(reason=reason, admitted=not reason, full_maximum_error_bp=full["max_absolute_bp"])
+        row.update(reason=reason, admitted=not reason)
         yield row, ref
 
 
@@ -135,9 +134,9 @@ def universe():
         for years in terms:
             code = f"CRV_{country}_{group}_{years}Y"
             label = f"{ccy} {contract.name} {years}Y"
-            convention = (f"Execution day to midnight {calendars.ZONES[ccy]}, no fixed snapshot. "
-                          "Notional-weighted median. Tradeweb subset overlaps the full tape. "
-                          "Admission tests disjoint platform codes, including bilateral BILT.")
+            convention = (f"Median of the trades from 15:00 to 17:00 {calendars.ZONES[ccy]}, or of the last three "
+                          "before 17:00. Bilateral trades count only near the venues' rates. Tradeweb subset "
+                          "overlaps the full tape. Admission tests disjoint platform codes, including bilateral BILT.")
             row = item(code, label + " · DTCC print median", "Rates", "Swap curve", region(ccy),
                        "swap_curve", f"{benchmark}:{years}", bar="close", unit="%", cal=ccy,
                        aliases=f"{label} {contract.family} swap {country} {years}Y", tenor=str(years),
@@ -221,15 +220,15 @@ def fetch(ctx, spec, start, end):
     lo = max(start, result["history_coverage_from"])
     hi = min(end, result["window_end"])
     rows = [[d, None, None, None, bar["close"] / 100] for d, bar in sorted(daily[key].items())
-            if lo <= d <= hi and bar["print_count"] >= 3 and calendars.is_business_day(
-                result["currency"], date.fromisoformat(d))]
+            if lo <= d <= hi and bar["print_count"] >= 3 and bar["close"] is not None
+            and calendars.is_business_day(result["currency"], date.fromisoformat(d))]
     if not rows:
         raise NoPrints()
     secondary = [[d, None, None, None, rate / 100] for d, rate in sorted(ref.items()) if lo <= d <= hi]
     # Only interior sessions on the admitted, continuous release tape
-    # with an actual sub-threshold count can explain a missing tenor.
-    thin = [d for d, bar in daily[key].items() if rows[0][0] < d < rows[-1][0]
-            and 0 < bar["print_count"] < 3 and calendars.is_business_day(
-                result["currency"], date.fromisoformat(d))]
+    # with trades that make no rate can explain a missing tenor.
+    dated = {row[0] for row in rows}
+    thin = [d for d in daily[key] if rows[0][0] < d < rows[-1][0] and d not in dated
+            and calendars.is_business_day(result["currency"], date.fromisoformat(d))]
     return dict(primary=rows, secondary=secondary, prefix=[], rolls=[], thin_sessions=thin,
                 warnings=["same_public_tape_venue_check"])

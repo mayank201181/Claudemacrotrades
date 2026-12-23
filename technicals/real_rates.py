@@ -92,7 +92,7 @@ def _swaps(root, now):
     begin, end = sdr_feed.sdr_calendars.full_local_dates("USD", first, last)
     out = {}
     for day, _, _, _, close, count in rows["records"]:
-        if begin <= date.fromisoformat(day) <= end and type(count) is int and count >= 3:
+        if begin <= date.fromisoformat(day) <= end and type(count) is int and count >= 3 and close is not None:
             if (day in out or type(close) not in (float, int) or not math.isfinite(close)
                     or abs(close) > 3000 or not sdr_feed.sdr_calendars.is_business_day("USD", date.fromisoformat(day))):
                 raise ValueError("Invalid USD SOFR observation")

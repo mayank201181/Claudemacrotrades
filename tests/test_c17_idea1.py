@@ -231,7 +231,7 @@ def test_trend_refresh_and_retry_preserve_its_previous_universe(tmp_path, monkey
     from scripts.trendlabels import ta_sources as src
 
     if warm:
-        (tmp_path / "raw" / "sdr-prints").mkdir(parents=True)
+        (tmp_path / "raw" / "sdr-prints" / f"v{sdr_feed.sdr_prints.VERSION}").mkdir(parents=True)
     calls = []
 
     def empty(*args, symbols, **kwargs):
