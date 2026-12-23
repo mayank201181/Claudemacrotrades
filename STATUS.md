@@ -2336,13 +2336,16 @@ a compliance view). Details in `docs/history.md`.
     after Feb 2020 has no free source, so the 80-80 breadth setup is not in the daily job.
     PR #901 (23 Dec, Codex clear, merged): official sources for 41 markets that had no data: Asian and Brazil FX (ECB
     reference rates, Fed H.10 earlier history), German curve (Bundesbank), UK curve (Bank of England zip files), WTI and
-    natural gas (EIA user agent), Baa spreads (full FRED file). NOT YET ON THE TAB: the first run (51207757169) failed at
-    08:52 SGT because Yahoo was blank for the 22 Dec S&P 500 close at that hour, and the edition check refused it. The
-    old edition stands. A second run (51308534101, 18:23 SGT) read all the new sources but failed too: Yahoo blanked the
-    22 Dec closes again during the European session, and VIX is a hard stop. Next try is the automatic 06:10 SGT run on
-    24 Dec, after the US close, the slot that passed on 22 Dec. Still missing after that: five
-    Australian 30Y points (RBA publishes none) and EXV1 while Yahoo has gaps. Gilts stop at 17 Dec until the Bank of
+    natural gas (EIA user agent), Baa spreads (full FRED file). LIVE since the
+    automatic 06:10 SGT run on 24 Dec (51450106177, 282 files). Two daytime runs on 23 Dec failed because Yahoo blanks the
+    previous day's closes during the next session, so start `analogs.yml` only just after the US close. Still missing: five
+    Australian 30Y points (RBA publishes none). Gilts stop at 17 Dec until the Bank of
     England resumes publishing on 4 Jan.
+    BLANK 22 DEC CLOSE (24 Dec): Yahoo's daily file has no 22 Dec close for most indices. In the event analogs that made
+    "five sessions" span six, so the 24 Dec file dated a semis rally 23 Dec (true last date 21 Dec), missed the semis' 5%
+    three-session fall on 22 Dec, and had no Asian index. `event_rules.py` now fills a blank from Yahoo's quote when it
+    can be confirmed and otherwise withholds that market. Open: the Analogues tab's own index paths still treat 21 to
+    23 Dec as one step; check whether Yahoo has refilled it at the 25 Dec edition, and fix `analogs/markets.py` if not.
     PR #869 (22 Dec, Codex clear): one market whose Yahoo closes go missing (EXV1, 18 and 21 Dec) is now withheld
     with a reason instead of stopping the whole `analogs.yml` refresh; the six basket markets still stop it. Re-run
     green 20:12 SGT.
