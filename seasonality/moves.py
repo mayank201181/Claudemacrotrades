@@ -12,7 +12,7 @@ horizon. Yields, swaps and spreads move in bp, volatility indices in points, eve
 
 Futures are never read from a front-month series: a move across two delivery months is not a market move (audit of
 22 Dec 2026). Each future uses the one contract with the most volume over the last five sessions, for every horizon
-and for its usual day. No usable contract means no row, never a fallback.
+and for its usual day, and ends on the exchange's settlement. No usable contract means no row, never a fallback.
 
 The dollar index and the crosses are products of the dollar pairs at one 17:00 New York close. Yahoo's own index close
 can be struck hours early (18 Dec 2026: 14bp from where the index stood at 17:00).
@@ -279,6 +279,42 @@ def bars(mp, meta, raw, now, cal, ny_cut):
     return dates, [r[4] for r in rows], [r[5] for r in rows]
 
 
+def settlements(mp, symbols):
+    """{contract: the last settlement its exchange has published}. Yahoo carries it as the previous close."""
+    out = {}
+    for i in range(0, len(symbols), 20):    # its limit
+        url = "https://query1.finance.yahoo.com/v8/finance/spark?range=1d&interval=1h&symbols="
+        try:
+            got = json.loads(mp.get(url + quote(",".join(symbols[i:i + 20])), timeout=20))
+        except Exception as exc:  # noqa: BLE001 - these contracts then end on their last trade
+            print(f"Moves: {len(symbols[i:i + 20])} futures settlements did not load ({type(exc).__name__})")
+            continue
+        out |= {k: v["previousClose"] for k, v in got.items() if v and v.get("previousClose")}
+    return out
+
+
+def settled(mp, meta, raw, now, price):
+    """bars() of a futures contract, with the exchange's settlement as the last close.
+
+    Yahoo's older rows are settlements, but the newest one is a live quote. Until the 18:00 New York reopening it is the
+    day's last trade, which for coffee comes an hour after the settlement. From then on it belongs to the next day and
+    still carries the old date, next to the day's own row, which can be blank. On 22 December 2026 that made silver -1.4%
+    instead of -2.3%. price: the contract's settlement (settlements), the day's own until the next one is struck.
+    """
+    local = lambda stamp: datetime.fromtimestamp(stamp, mp.NY)  # noqa: E731
+    reopened = lambda stamp: local(stamp).hour >= 18  # noqa: E731
+    if meta.get("regularMarketTime") and reopened(meta["regularMarketTime"]):
+        meta = dict(meta, regularMarketTime=None)
+    dates, closes, volumes = bars(mp, meta, [r for r in raw if not reopened(r[0])], now, "US", True)
+    day, here = mp.expected_session(now, None, ny_cut=True, cal="US"), local(now)
+    trading = here.date() != day and here.weekday() < 5 and not mp.closed("US", here.date())
+    if price and dates and dates[-1] in (day, mp.prev_weekday(day, "US")) and not (trading and here.hour >= 11):
+        n = len(dates) - (dates[-1] == day)
+        if not math.isclose(price, closes[n - 1], rel_tol=1e-6):    # else it is still the one of the day before
+            dates, closes, volumes = dates[:n] + [day], closes[:n] + [price], (volumes + [0])[:n + 1]
+    return dates, closes, volumes
+
+
 def pick(books):
     """The contract with the most volume over its last five sessions, among those as current as the newest one."""
     books = {k: v for k, v in books.items() if len(v[0]) >= 22}
@@ -304,12 +340,16 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
     today = datetime.fromtimestamp(now, timezone.utc).date()
     start = today - timedelta(days=250)
     kept, made = {}, partial(single, asof)
+    december = [f"{root}Z{(today.year + 1) % 100:02d}.NYM" for root in FAR]
+    december += [f"ZQZ{year % 100:02d}.CBT" for year in (feeds.policy_year(today), today.year)]
+    settles = settlements(mp, [s for root in FUTURES if root not in SGX for s in listed(root, today)] + december)
 
-    def load(symbol, adjusted=False, ny_cut=True):
+    def load(symbol, adjusted=False, contract=True):
         for wait in (0, 2, 5):
             time.sleep(wait)
             try:
-                return bars(mp, *chart(mp, symbol, adjusted), now, "US", ny_cut)
+                meta, raw = chart(mp, symbol, adjusted)
+                return settled(mp, meta, raw, now, settles.get(symbol)) if contract else bars(mp, meta, raw, now, "US", False)
             except HTTPError as exc:
                 if exc.code == 404:  # a delivery month Yahoo does not list
                     return None
@@ -342,7 +382,7 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
         return got and made(symbol, *FUNDS[symbol], dict(asset_class=FUNDS[symbol][0], unit="price"), *got[:2], "XNYS")
 
     def vol(symbol):
-        got = load("^" + symbol, ny_cut=False)
+        got = load("^" + symbol, contract=False)
         return got and made(symbol, "Vol", MORE_VOLS[symbol], dict(asset_class="Vol", unit="vol_pt"), *got[:2], "XNYS")
 
     def spread(sid):
