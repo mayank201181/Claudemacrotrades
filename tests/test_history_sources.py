@@ -153,6 +153,21 @@ def test_yahoo_overnight_blank_close_uses_final_regular_print_only_after_the_rol
         assert [r[0] for r in rows] == ["2026-12-11"]
 
 
+def test_a_us_fund_keeps_its_close_when_yahoo_blanks_it_in_the_evening(monkeypatch):
+    # From 20:00 New York the day's bar has no close, and Yahoo's period is still the day's own.
+    days, tz = [date(2026, 12, 21), date(2026, 12, 22)], sources.ZoneInfo("America/New_York")
+    at = lambda d, *hour: int(sources.datetime.combine(d, sources.time(*hour), tz).timestamp())  # noqa: E731
+    meta = dict(instrumentType="ETF", regularMarketPrice=11.5, regularMarketTime=at(days[1], 16),
+                currentTradingPeriod={"regular": {"start": at(days[1], 9, 30), "end": at(days[1], 16)}})
+    quote = dict(open=[10, 10], high=[12, 12], low=[9, 9], close=[11, None])
+    monkeypatch.setattr(sources.transport, "get_bytes",
+                        lambda url, **_: _chart("GLD", tz.key, [at(d, 9, 30) for d in days], quote, meta))
+    read = lambda: sources._yahoo_daily("GLD", *days, pd.Timestamp(at(days[1], 21), unit="s", tz="UTC"))[0]  # noqa: E731
+    assert read()[-1] == ["2026-12-22", 10, 12, 9, 11.5]
+    meta["regularMarketTime"] -= 1      # a trade of the session, not its end
+    assert read()[-1][0] == "2026-12-21"
+
+
 def test_yahoo_futures_session_closes_at_the_new_york_halt(monkeypatch):
     zone = "America/New_York"
     tz = sources.ZoneInfo(zone)
@@ -195,9 +210,15 @@ def _ny(day, hour=0, minute=0):
     return int(pd.Timestamp(2026, 12, day, hour, minute, tz="America/New_York").timestamp())
 
 
-def _yahoo(monkeypatch, charts, settled):
-    """Yahoo with these daily charts, {symbol: (rows of (time, open, high, low, close), quote time)}, and settlements."""
+def _yahoo(monkeypatch, charts, settled, minutes=None):
+    """Yahoo with these daily charts, {symbol: (rows of (time, open, high, low, close), quote time)}, and settlements.
+    minutes: {symbol: rows of (time, high, low, close, volume)}."""
     def answer(url, **_):
+        if "interval=1m" in url:
+            rows = (minutes or {})[url.split("/chart/")[1].split("?")[0]]
+            quote = dict(zip(("high", "low", "close", "volume"), map(list, zip(*(r[1:] for r in rows)))))
+            result = dict(timestamp=[r[0] for r in rows], indicators=dict(quote=[quote]))
+            return json.dumps(dict(chart=dict(result=[result]))).encode()
         if "/spark?" in url:
             return json.dumps({k: {"previousClose": v} for k, v in settled.items() if k.replace("=", "%3D") in url}).encode()
         name = url.split("/chart/")[1].split("?")[0].replace("%3D", "=")
@@ -251,6 +272,20 @@ def test_a_front_future_between_two_contracts_keeps_its_own_bar_or_waits(monkeyp
     charts["SI=F"] = [*december, (_ny(22), 100.5, 103, 97, 98.9)], _ny(22, 13, 29)
     charts["SIH27.CMX"] = [*march[:2], (_ny(22), 101, 103, 97, 98.9)], _ny(22, 13, 29)
     assert _front(specs, "SILVER_FUT", evening) == ([[21, 99, 101, 98, 100], [22, 101, 103, 97, 98.5]], None)
+
+
+def test_a_front_future_has_the_price_of_its_settlement_window_until_the_settlement_is_out(monkeypatch, specs):
+    # As on a Friday: nothing reopens in the evening, and Yahoo still gives the settlement of the day before.
+    evening, traded = _ny(22, 18, 20), _ny(22, 16, 59)
+    past = [(_ny(18), 98, 101, 97, 100), (_ny(21), 100, 102, 99, 101)]
+    chart = [*past, (_ny(22), 101, 103, 97, 99.4)], traded
+    minutes = {"SIH27.CMX": [(_ny(22, 13, 23), 99, 99, 99, 900), (_ny(22, 13, 24), 98.75, 98.25, 98.5, 40),
+                             (_ny(22, 13, 25), 98, 98, 98, 900)]}
+    _yahoo(monkeypatch, {"SI=F": chart, "SIH27.CMX": chart}, {"SI=F": 101, "SIH27.CMX": 101}, minutes)
+    assert _front(specs, "SILVER_FUT", evening) == ([[21, 100, 102, 99, 101], [22, 101, 103, 97, 98.5]], None)
+    # Yahoo's bars of a minute do not answer: the last trade.
+    minutes.clear()
+    assert _front(specs, "SILVER_FUT", evening) == ([[21, 100, 102, 99, 101], [22, 101, 103, 97, 99.4]], None)
 
 
 def test_a_quiet_future_has_only_the_bar_of_the_evening(monkeypatch):

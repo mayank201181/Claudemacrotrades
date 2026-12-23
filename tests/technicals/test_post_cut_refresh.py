@@ -171,6 +171,27 @@ def test_cash_index_blank_revision_never_erases_a_proven_close(tmp_path, monkeyp
     assert data.get(s, tmp_path, NOW, "replay")[0]["status"] == "stale"
 
 
+def test_a_us_fund_keeps_its_close_when_yahoo_blanks_it_in_the_evening(tmp_path, monkeypatch):
+    # From 20:00 New York the day's bar has no close, but the quote stamped at the end of the session still has it.
+    monkeypatch.setattr(feeds, "fetch_yahoo", lambda *a: None)
+    now = END + pd.Timedelta(hours=4)
+    at = lambda day, hour: int(pd.Timestamp(f"{str(day)[:10]} {hour}", tz=tl.NY).timestamp())  # noqa: E731
+    dates = pd.bdate_range(end=DAY, periods=130)
+    closes = [100. + n % 7 for n in range(len(dates))]
+    bars = dict(open=closes, high=[c + 1 for c in closes], low=[c - 1 for c in closes], close=closes[:-1] + [None])
+    meta = dict(symbol="GLD", exchangeTimezoneName=tl.NY.key, instrumentType="ETF", regularMarketPrice=closes[-1] + .5,
+                regularMarketTime=at(DAY, "16:00"),
+                currentTradingPeriod={"regular": {"start": at(DAY, "09:30"), "end": at(DAY, "16:00")}})
+    head = tmp_path / "raw/yahoo_day/GLD/warm.json.gz"
+    chart = dict(meta=meta, timestamp=[at(d, "09:30") for d in dates], indicators={"quote": [bars]})
+    _cache(head, chart, now)
+    row, _ = data.get("GLD", tmp_path, now, "refresh")
+    assert (row["status"], row["last"]) == ("fresh", DAY)
+    assert pd.read_csv(tmp_path / "bars/GLD.csv").close.iloc[-1] == closes[-1] + .5
+    _cache(head, dict(chart, meta=dict(meta, regularMarketTime=at(DAY, "15:59"))), now)   # still a trade of the session
+    assert data.get("GLD", tmp_path, now, "refresh")[0]["last"] == PREV
+
+
 def test_expired_deadline_publishes_late_cohort(tmp_path, monkeypatch):
     rows = [_row(SYMBOL, DAY), _row("WTI", PREV, "continuous_front_future", "Commodities")]
     monkeypatch.setattr(daily.SHARED, "remaining", lambda: 0)

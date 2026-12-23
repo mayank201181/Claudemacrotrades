@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from hybrid import fx_sources, market_sources as market, ny_fx, official_yields, transport
+from scripts.settlement import at_settlement
 from technicals import data, feeds, swap_feed, yield_feed
 from technicals.chart_archive import native_rows, private_dir
 from vol import cboe, source_bars
@@ -125,7 +126,8 @@ def _same(a, b):
 
 
 def _settle(meta, day, prices, before, settlement, apart, now):
-    """The last session's bar of a future, closed on its settlement. No close when that is not known.
+    """The last session's bar of a future, closed on its settlement, or on the price of its settlement window until
+    that is out (scripts/settlement.py). The next run puts the settlement there. No close when neither is known.
 
     Yahoo's older bars are settlements, but its newest one follows the quote: until the 18:00 New York reopening it is
     the day's last trade. From then on the next session's bar comes under the old date (apart), and the day's own has no
@@ -141,20 +143,13 @@ def _settle(meta, day, prices, before, settlement, apart, now):
     # Until Yahoo moves on it is still the one of the session before, which this one can repeat. Two hours after the
     # reopening it has moved on.
     moved = after and now.hour not in (18, 19) or before is not None and not _same(settlement, before)
-    return [*prices[:3], settlement] if moved else prices
-
-
-def _settled_close(meta, zone, day):
-    """Yahoo blanks the last daily close once its trading period rolls to the next session (Asian indices,
-    overnight). Its meta still carries that session's final regular print. Use it only when the quote time is on
-    the same exchange date and Yahoo has already moved on to a later session, so the print cannot be intraday."""
-    price, stamp = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
-    start = (((meta.get("currentTradingPeriod") or {}).get("regular")) or {}).get("start")
-    if not all(type(v) in (int, float) and not isinstance(v, bool) for v in (price, stamp, start)):
-        return None
-    if not math.isfinite(price) or start <= stamp or datetime.fromtimestamp(stamp, zone).date() != day:
-        return None
-    return float(price)
+    if moved:
+        return [*prices[:3], settlement]
+    try:
+        close, _ = at_settlement(meta["symbol"], day, lambda url: transport.get_bytes(url, timeout=20))
+    except Exception:  # no such window, or no bars of a minute: the last trade stands
+        return prices
+    return [*prices[:3], close]
 
 
 def _yahoo_daily(ticker, start, end, now, settlement=None):
@@ -191,7 +186,7 @@ def _yahoo_daily(ticker, start, end, now, settlement=None):
             if prices[3] is None:
                 held = day.isoformat()
         elif not futures and i == len(stamps) - 1 and prices[3] is None:
-            prices[3] = _settled_close(meta, zone, day)
+            prices[3] = feeds.quoted_close(meta, zone, day)
         if all(v is None for v in prices) and day == newest:
             # Yahoo voids the previous session's bar while the next one trades (ASX 200 at 07:50 SGT).
             held = day.isoformat()
