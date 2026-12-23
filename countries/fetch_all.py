@@ -147,11 +147,30 @@ def _close(a, b, unit):
     if not all(isinstance(x, (int, float)) for x in (a, b)): return a == b
     if any(t in (unit or '').lower() for t in ('%', 'percent', 'pp', 'bp', 'y/y', 'balance')): return abs(a - b) <= 0.15
     return abs(a - b) <= 0.005 * max(abs(a), abs(b), 1e-9)
+def _revised_from(hist, new, bad):
+    """First date of a publisher's revised tail, or None when the mismatch is not a plain revision.
+
+    Statistical offices revise the last quarters with each new print and the aggregator lags, so one revised period
+    used to hold back every newer print (23 Dec 2026: Australia's November jobs, the US, UK and Australian Q3 current
+    accounts). It is a revision only when at least 12 earlier shared periods agree, which proves the same concept and
+    unit, and each gap in the tail is no larger than three typical period-to-period moves of the line itself."""
+    shared = [d for d, _ in new if d in hist]
+    first = min(bad)
+    if sum(d < first for d in shared) < 12 or sum(d >= first for d in shared) > 12:
+        return None
+    recent = [v for _, v in sorted(hist.items())[-25:]]
+    if not all(isinstance(v, (int, float)) for v in recent):
+        return None
+    moves = sorted(abs(b - a) for a, b in zip(recent, recent[1:]))
+    if not moves or any(abs(v - hist[d]) > 3 * moves[len(moves) // 2] for d, v in new if d in bad):
+        return None
+    return first
 def splice(rows, output, pts, cutoff):
     """Publisher feeds (owner's ask 29 Nov 2026: every line live from its publisher). A map row with `splice_into` = X
     reads the publisher's own release; line X keeps its aggregator history and takes the publisher's newer prints on
-    top, and shows the publisher as its source. Where both have the same period they must agree (`_close`), else the
-    splice is refused for the day and X stays as the aggregator gives it. The feed row itself is not shown."""
+    top, and shows the publisher as its source. Where both have the same period they must agree (`_close`), or differ
+    only in a revised recent tail (`_revised_from`), which the publisher's values then replace. Otherwise the splice is
+    refused for the day and X stays as the aggregator gives it. The feed row itself is not shown."""
     for r in rows:
         tgt = r.get('splice_into')
         if not tgt: continue
@@ -181,12 +200,18 @@ def splice(rows, output, pts, cutoff):
             # 17/18 Sep 2024); a mismatch within 3 days of a change in either series is not a disagreement.
             moves = {date.fromisoformat(d) for s in (hist, new) for (_, a), (d, b) in zip(s, s[1:]) if a != b}
             bad = [d for d in bad if not any(abs((date.fromisoformat(d) - m).days) <= 3 for m in moves)]
-        if bad:
+        revised = None
+        if bad and r['module'] != 'official_rates' and tgt not in ('policy_rate', 'rates_curve_policy_rate'):
+            revised = _revised_from(hd, new, bad)
+        if bad and not revised:
             base['publisher'] = {**info, 'used': False, 'why': f'publisher and aggregator disagree on {bad[-1]}'}; continue
         last = hist[-1][0] if hist else ''
         add = [(d, v) for d, v in new if d > last]
         if not add:
             base['publisher'] = {**info, 'used': False, 'why': 'aggregator already as fresh'}; continue
+        if revised:
+            hd.update((d, v) for d, v in new if d in hd and d >= revised)
+            hist = sorted(hd.items()); info['revised_from'] = revised
         merged = hist + add; pts[tk] = merged
         row = next(x for x in rows if x['country'] == c and x['indicator'] == tgt)
         m = metrics(merged, row)
