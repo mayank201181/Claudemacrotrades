@@ -404,12 +404,8 @@
   // ---------- chrome ----------
   const canOpenAnalogs = () => ANALOGS ? analogApproved : (!SHARE || ALL) && !!state.index;
   function syncChrome() {
-    // Intraday top lists (Pre-London 13:00, Pre-New York 19:00 SGT; 16 Dec 2026): a Themes-only button for the owner and
-    // the whole-dashboard link (?view=all reads every feed by design, 030). The Themes-only links cannot read family
-    // 'intraday' (044 serves only grok and takeaways), so the button stays hidden there.
-    if (state.model === 'intraday' && (state.tab !== 'themes' || (SHARE && !ALL))) state.model = 'fable';
-    const ib = document.querySelector('#modelSeg button[data-model="intraday"]');
-    if (ib) ib.hidden = (!!SHARE && !ALL) || state.tab !== 'themes';
+    // The Pre-London / Pre-NY button was removed on 23 Dec 2026 (owner's yes); a browser may still have it saved as its choice.
+    if (state.model === 'intraday') state.model = 'fable';
     // Fable against Opus, day by day (22 Dec 2026): Themes only, owner sign-in only, never on a share link.
     if (state.model === 'compare' && (state.tab !== 'themes' || SHARE)) state.model = 'fable';
     const cb = document.querySelector('#modelSeg button[data-model="compare"]');
@@ -586,20 +582,17 @@
     substack: { name: 'Newsletters (from the Email Digest)', open: /market/i },
     // Not a tab: the Gemini Takeaways editions, shown on Themes and Questions when the Gemini button is on.
     takeaways: { name: 'Gemini Macro Takeaways', open: /top line|trade book|positions/i },
-    // Not a tab either: the intraday top lists, shown on Themes when the Pre-London / Pre-NY button is on. All sections open.
-    intraday: { name: 'Pre-London / Pre-New York', open: /[\s\S]?/ },
     // The Mon/Thu deep dives (17 Dec 2026, his ask): every one on one page, newest first, call log on top.
     deepdive: { name: 'Deep dive', open: /answer|call log/i },
   };
   // The feed a tab shows: its own, or the Gemini editions on Themes and Questions (the Gemini book is on Trades).
   function feedTab() {
-    if (FEEDS[state.tab] && state.tab !== 'takeaways' && state.tab !== 'intraday') return state.tab;
-    if (state.model === 'intraday' && state.tab === 'themes') return 'intraday';
+    if (FEEDS[state.tab] && state.tab !== 'takeaways') return state.tab;
     if (state.model === 'gemini' && (state.tab === 'themes' || state.tab === 'questions')) return 'takeaways';
     return null;
   }
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
-    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', prelondon: 'Pre-London 13:00', preny: 'Pre-New York 19:00' };
+    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon' };
   const feedState = {};
 
   // Active editions only. STATUS.md schedule, items 32/50/72, docs/input_map.md
@@ -611,7 +604,6 @@
     grok: { chatgpt: {}, grokbot: { start: '06:50' }, crowding: { start: '06:20' } },
     substack: { gemini: {}, chatgpt: {} },
     takeaways: { carbon: { start: '07:05' }, neon: { start: '07:20' }, pipeline_neon: { start: '06:45', approximate: true } },
-    intraday: { prelondon: { target: '13:00' }, preny: { target: '19:00', weekdays: true } },
     deepdive: { opus: {} },
   };
   const scheduled = (d, plan) => !plan.weekdays || ![0, 6].includes(new Date(d).getUTCDay());
@@ -797,9 +789,9 @@
       return;
     }
     const sources = [...new Set(rows.map((r) => r.source))];
-    const pref = [fs.source, state.model, 'preny', 'prelondon', 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
+    const pref = [fs.source, state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
     const src = pref.find((s) => s && sources.includes(s)) || sources[0];
-    // Only a click pins a source. An automatic Pre-London choice should advance when Pre-NY arrives.
+    // Only a click pins a source. An automatic choice should advance when a preferred edition arrives.
     $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${esc(s)}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
     $('#sourceSeg').hidden = sources.length < 2;
     document.querySelectorAll('#sourceSeg button').forEach((b) => (b.onclick = () => { fs.source = b.dataset.src; renderFeed(family); }));

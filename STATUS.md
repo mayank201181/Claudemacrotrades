@@ -2400,9 +2400,9 @@ a compliance view). Details in `docs/history.md`.
     16 Dec 17:16 SGT on his card yes; the 13:00 Pre-London email was on Themes by 17:33 SGT (dash.feeds family
     `intraday`, 5 sections). Next: the first Pre-New York edition 19:00 SGT.
     23 Dec 14:08 SGT: BOTH TASKS PAUSED, not deleted (owner leaning to stop: the updates mainly repeat market moves he
-    can see). Last edition: Pre-London 23 Dec. Restart = switch both tasks on. No other job depends on them. Open: once
-    he confirms, remove the Themes button "Pre-London / Pre-NY" (`site/app.js`, `site/index.html`), which still expects
-    editions at 13:00 and 19:00.
+    can see). Last edition: Pre-London 23 Dec. Restart = switch both tasks on. No other job depends on them. He
+    confirmed the stop at 16:42 SGT, so the Themes button "Pre-London / Pre-NY" is removed (`site/app.js`,
+    `site/index.html`); the parser and the stored editions stay, so reverting that change brings the button back.
 
 89. **Seasonality tab (15 Dec 2026; owner's ask, thread "Build seasonality tab", from screenshots of his Bloomberg
     seasonality dashboard).** LIVE (PR #544 merged 97cb90a, Codex clear after 3 fixes). `seasonality/build.py` runs as the

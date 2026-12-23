@@ -138,28 +138,37 @@ const message = (subject, htmlBody) => ({
   id: 'synthetic', subject, htmlBody, date: new Date(+day - 3600000).toISOString(),
 });
 
-test('intraday automatic choice advances on same-day delivery but a manual choice and older date stick', async t => {
+test('the automatic edition choice advances on same-day delivery but a manual choice and older date stick', async t => {
   const { sources, $, state, render, advance, refreshIndex } = desk(t, 'themes');
-  state.model = 'intraday';
-  const london = 'PRE-LONDON', ny = 'PRE-NEW YORK';
-  let editions = [london];
+  state.model = 'gemini';
+  const first = 'Neon', preferred = 'Carbon';
+  let editions = [first];
   sources.dash_feed_index = () => [0, -1].map(k => ({ d: isoDay(k) }));
-  sources.dash_feed = ({ p_d }) => editions.map(x => parseFeed(message(
-    'MACRO TOP LIST [' + x + '] ' + dayLabel(p_d), '<h2>Edition</h2><p>' + x + '</p>')));
+  sources.dash_feed = ({ p_d }) => editions.map(x => ({ family: 'takeaways', source: x.toLowerCase(), d: p_d,
+    sections: [{ title: 'Edition', html: '<p>' + x + '</p>' }] }));
   await render();
-  assert.match($('#feedBody').textContent, /PRE-LONDON/);
-  editions.push(ny);
+  assert.match($('#feedBody').textContent, /Neon/);
+  editions.push(preferred);
   advance();
   await refreshIndex();
-  assert.match($('#feedBody').textContent, /PRE-NEW YORK/);
-  $('#sourceSeg [data-src=prelondon]').click();
+  assert.match($('#feedBody').textContent, /Carbon/);
+  $('#sourceSeg [data-src=neon]').click();
   advance();
   await refreshIndex();
-  assert.match($('#feedBody').textContent, /PRE-LONDON/);
+  assert.match($('#feedBody').textContent, /Neon/);
   $('#feedPrev').click();
   advance();
   await refreshIndex();
   assert.equal($('#feedDate').value, isoDay(-1));
+});
+
+test('a browser that saved the removed Pre-London / Pre-NY choice falls back to Fable', t => {
+  const { $, state, syncChrome } = desk(t, 'themes');
+  assert.equal($('#modelSeg [data-model=intraday]'), null);
+  state.model = 'intraday';
+  syncChrome();
+  assert.equal(state.model, 'fable');
+  assert.ok($('#modelSeg [data-model=fable]').classList.contains('active'));
 });
 
 test('an empty selected day never renders an undefined source or a white panel', async t => {
