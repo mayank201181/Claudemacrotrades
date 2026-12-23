@@ -123,11 +123,27 @@ export const cleanText = (html: string) => bookText(html).replace(/\s+/g, ' ');
 
 // Upper case only, as the status words are printed: "pending the exit poll" in a reason is not a status.
 const LEAVING = /\bPENDING (?:FIRST[- ]HOUR )?EXIT\b|\bEXIT PENDING\b/;
+const CELL = '\u2003'; // stands where a table cell opens, as \n does for a row
+const SHUT = String.raw`\b(?:CLOSED|TIME-STOP EXECUTED|STOPPED OUT|TARGET HIT)\b`;
+const REASON = /\b(?:WHY|THESIS|RATIONALE|KILL|INVALIDATION|INVALIDATED IF)\s*:|\bSIGNPOSTS\b/i;
+// Where a card says that it is closed, or -1. From the reason on, the word counts only as a field of its own ("... · CLOSED",
+// a row or a table cell that opens with it, "CLOSED TO LEDGER", "CLOSED (TIME-STOP)"), not in "the strait is CLOSED to
+// tankers". On 23 Dec 2026 the cards printed no OPEN, and in any case of letters "10Y cash closed 4.00%" in a reason and the
+// heading "Closed Tactical (Last 3 Days ...)" under the last card closed two open trades.
+function closedAt(rows: string): number {
+  const why = rows.search(REASON), i = rows.search(new RegExp(SHUT));
+  if (i < 0 || why < 0 || i < why) return i;
+  const field = rows.slice(why).search(new RegExp(String.raw`[·|\n${CELL}]\s*` + SHUT + '|' + SHUT + String.raw`(?=\s*(?:\(|TO LEDGER|\d{4}-\d{2}))`));
+  return field < 0 ? -1 : why + field;
+}
+// A heading under the last card of a table, as printed: in lower case the same words are part of a reason.
+const HEADING = /\b(?:Closed|CLOSED) (?:Tactical|TACTICAL|Structural|STRUCTURAL|Realized|REALIZED|Trades|TRADES|Positions|POSITIONS|Totals?|TOTALS?|\(?(?:in the |IN THE )?(?:Last|LAST|last))\b|\bPENDING\b[^·|:]{0,30}: ?(?:none|None|NONE)\b/;
 
-// The book text cut into one piece per card, each starting at its Pxx/Sxx.
-function cardTexts(sectionHtml: string): string[] {
+// The book text cut into one piece per card, each starting at its Pxx/Sxx. `rows` is the same text, character for
+// character, with a mark in place of the space where a row or a table cell begins.
+function cardTexts(sectionHtml: string): { seg: string; rows: string }[] {
   // Keep the row breaks until the cards are separated. Even an unreadable row must end the previous card.
-  const text = bookText(sectionHtml).replace(/[^\S\n]+/g, ' ');
+  const text = bookText(sectionHtml.replace(/<t[dh]\b/gi, CELL + '$&')).replace(/\s+/g, (w) => ['\n', CELL].find((b) => w.includes(b)) ?? ' ');
   const starts = [...text.matchAll(/\b[PS]\d{2,}(?!\d)/gi)].filter(m => {
     if (/(?:^|\n)\s*[•*-]?\s*$/.test(text.slice(Math.max(0, m.index! - 12), m.index))) return true;
     const after = text.slice(m.index! + m[0].length, m.index! + m[0].length + 50);
@@ -136,11 +152,16 @@ function cardTexts(sectionHtml: string): string[] {
       !/^\s*[:·|—–-]\s*(?:WHY|RATIONALE|THESIS|KILL|INVALIDATION|INVALIDATED IF|SIGNPOSTS|STATUS|OPEN|CLOSED|PENDING|RESTING LIMIT|NOT FILLED|LIMIT AT|MISSED|VOID|HOLD)\b/i.test(after);
   });
   return starts.map((start, i) => {
-    const seg = text.slice(start.index!, Math.min(starts[i + 1]?.index ?? text.length, start.index! + 900)).replace(/\s+/g, ' ');
+    const next = starts[i + 1]?.index, own = text.slice(start.index!, next);
+    // A status printed before the next card's id, on its row ("CLOSED (STOP HIT) P85 · SHORT ..."), is that card's.
+    const rows = (next == null ? own : own.replace(new RegExp(SHUT + String.raw`(?: ?\([^()\n]*\))?(?:[^\S\n]|[:·|—–-])*$`), '')).slice(0, 900);
+    const seg = rows.replace(/\s/g, ' ');
     // The last card of a table runs on into the prose under it ("Locked Closed Ledger ...", "TIME-STOP REACHED" of a
     // card below): cut there, or that prose closes a new card on its first day (S08, 7 Dec 2026).
-    const tail = seg.slice(20).search(/\b(?:Locked Closed|Closed Ledger|Tested (?:&|and) Skipped|Shadow Book|ENTRY PROPOSALS|Realized Closed)\b/i);
-    return tail < 0 ? seg : seg.slice(0, tail + 20);
+    const tails = [/\b(?:Locked Closed|Closed Ledger|Tested (?:&|and) Skipped|Shadow Book|ENTRY PROPOSALS|Realized Closed)\b/i, HEADING]
+      .map((re) => seg.slice(20).search(re)).filter((n) => n >= 0);
+    const end = Math.min(seg.length, ...tails.map((n) => n + 20));
+    return { seg: seg.slice(0, end), rows: rows.slice(0, end) };
   });
 }
 
@@ -201,7 +222,7 @@ function printedExit(seg: string, editionDate?: string | null): PrintedExit | nu
 }
 export function parseGeminiExits(sectionHtml: string, editionDate?: string | null): GeminiExit[] {
   const out = new Map<string, GeminiExit>(), listed = new Set<string>();
-  for (const seg of cardTexts(sectionHtml)) {
+  for (const { seg } of cardTexts(sectionHtml)) {
     const m = seg.match(/^([PS]\d{2,})\s*[:·|—–-]?\s*(LONG|SHORT)\b/i);
     if (!m) continue;
     const pid = m[1].toUpperCase(), x = printedExit(seg, editionDate);
@@ -243,7 +264,7 @@ export function settleGeminiExit(h: HeldCard, x: GeminiExit): Settled | { refuse
 // sanity bound, for the ingest log.
 export function parseGeminiTrades(sectionHtml: string, editionDate?: string | null, warnings?: string[]): GeminiTrade[] {
   const out = new Map<string, GeminiTrade>();
-  cardTexts(sectionHtml).forEach((seg) => {
+  cardTexts(sectionHtml).forEach(({ seg, rows }) => {
     // The name may open with a tenor ("10Y Made-up Futures"): without it a rates card was dropped whole (22 Dec 2026).
     const m = seg.match(/^([PS]\d{2,})\s*[:·|—–-]?\s*(LONG|SHORT)\s*((?:\d{1,2}[ -]?(?:M|Y|yr|month|year)s?\s+)?[A-Za-z][A-Za-z0-9/ .&-]{0,50}?)(?=\s*(?:\(|·|Size\b|Entry\b|\||\$|\d[\d,]*\.\d))/i);
     if (!m) return;
@@ -276,7 +297,7 @@ export function parseGeminiTrades(sectionHtml: string, editionDate?: string | nu
     const printedTime = om?.[2] ? `${om[2].padStart(2, '0')}:${om[3]} SGT` : null;
     const spotRef = num(seg.match(new RegExp(String.raw`Spot ref:?\s*` + N, 'i'))?.[1]);
     // Closed only when a closed marker comes before any OPEN status word in the card's own text.
-    const cIdx = seg.search(/\bCLOSED\b|TIME-STOP EXECUTED|STOPPED OUT|TARGET HIT/i);
+    const cIdx = closedAt(rows);
     const oIdx = seg.search(/\bOPEN\b/);
     // "PENDING FIRST-HOUR EXIT" is a filled trade on its last night, whatever else the row says ("TARGET HIT"): it stays
     // open until an edition prints its exit price (22 Dec 2026).

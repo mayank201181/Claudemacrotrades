@@ -239,6 +239,37 @@ test('waiting to exit is an open trade, waiting to fill is not', () => {
   for (const w of ['PENDING FIRST-HOUR FILL', 'PENDING VERIFIED CLOSE PRINT']) assert.equal(st(w).status, 'pending', w);
 });
 
+// 23 Dec 2026: the first edition that prints no OPEN on its cards.
+test('without the word OPEN, a reason or a heading that says closed does not close a trade', () => {
+  const card = (name: string, levels: string, why: string, kill: string) => `<p><b>${name} · 0.5R · Day 2/20</b><br>${levels}<br><b>WHY:</b> ${why}<br><b>KILL:</b> ${kill}</p>\n`;
+  const p91 = (why = 'DURATION: made-up 10Y cash closed 4.00% (-1bp) after a weak print', kill = 'NY close below 98.00') =>
+    card('P91 · LONG 10Y Made-up Futures (ZZH27.CBT)', 'Entry: 100.50 (proxy fill) · Mark: 100.25 (-0.04% 1D) · MTM: -0.10R Unscaled · Stop: 98.00 · Target: 104.00', why, kill);
+  const p92 = card('P92 · SHORT ABC/XYZ Spot (ABCXYZ=X)', 'Entry: 1.0500 · Mark: 1.0510 · Stop: 1.0700 · Target: 1.0100', 'GROWTH: slower than the other side', 'Daily NY close above 1.0700');
+  const p90 = '<p><b>P90 · LONG Made-up Oil (ZZG27.NYM) · 0.5R · CLOSED 2026-12-22 at the target</b> · Entry $50.00 · Exit $55.00 (+1.25R)</p>\n';
+  const st = (html: string) => Object.fromEntries(parseGeminiTrades(html, '2026-12-23').map((t) => [t.pid, t.status]));
+  const heading = '<p><b>Closed Tactical (Last 3 Days: 2026-12-20 to 2026-12-23)</b></p>\n';
+  const page = `<p><b>Active Tactical Positions (2 open · 1.0R / 3.0R cap)</b></p>\n${p91()}${p92}${heading}${p90}<p>Closed Tactical (P01-P90): +1.00R</p>\n<p>ENTRY PROPOSALS: none</p>`;
+  assert.deepEqual(st(page), { P91: 'open', P92: 'open' });
+  assert.equal(parseGeminiTrades(page, '2026-12-23')[1].invalidation, 'Daily NY close above 1.0700');
+  assert.deepEqual(parseGeminiExits(page, '2026-12-23').map((x) => [x.pid, x.exit, x.closed, x.printed_r]), [['P90', 55, '2026-12-22', 1.25]]);
+  // The other headings and remarks that can follow or fill a card.
+  for (const h of ['CLOSED TACTICAL (LAST 3 DAYS)', 'CLOSED (LAST 3 DAYS): none', 'CLOSED IN THE LAST 3 DAYS: none', 'Closed P01-P90: +1.00R', 'PENDING FIRST-HOUR FILL: none', 'PENDING ORDERS: none'])
+    assert.deepEqual(st(p92 + `<p>${h}</p>`), { P92: 'open' }, h);
+  for (const w of ['the made-up strait is CLOSED to tankers', 'back in after the first try was stopped out', 'last target hit in March']) assert.deepEqual(st(p91(w)), { P91: 'open' }, w);
+  // The status before the next card's id is the next card's.
+  assert.deepEqual(st(p92 + '<p>CLOSED (STOP HIT) <b>P93 · SHORT USD/XYZ Spot (XYZ=X, 1.0R)</b><br>Entry 1.5000 (Fri 4 Dec) · Exit 1.5210 (Thu 10 Dec 17:00 ET)</p>'), { P92: 'open' });
+  assert.deepEqual(st(p92 + '<table><tr><td>CLOSED</td><td>P93 · SHORT USD/XYZ Spot (XYZ=X, 1.0R)</td><td>exited last week</td></tr></table>'), { P92: 'open' });
+  // A trade printed closed without an OPEN is still closed, before its reason or after it.
+  for (const c of ['P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · MTM +0.90R / +0.90R · <b>CLOSED (TIME STOP)</b>',
+    'P94 · SHORT ABC (1.0R) · CLOSED · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00',
+    'P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00</td><td>+0.90R<br>CLOSED TO LEDGER (W)',
+    'P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00 · CLOSED',
+    // A status in a table cell of its own, last or followed by another.
+    '<table><tr><td>P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00</td><td>CLOSED</td></tr></table>',
+    '<table><tr><td>P94 · SHORT ABC (1.0R) · Entry $50.00 · Stop $51.00 · Target $47.00 · WHY: made up · KILL: Stop $51.00</td>\n<td style="x"><b>CLOSED</b></td><td>+0.90R</td></tr></table>'])
+    for (const after of ['\n<p><b>P95 — VETOED</b></p>', '\n' + p92.replace('P92', 'P95'), '']) assert.equal(st(`<p>${c}</p>${after}`).P94, 'closed-view', c + after);
+});
+
 test('a printed exit is read from the prose line and from the row, with its day', () => {
   // Tuesday's edition: no date printed, so the exit is Monday's.
   const [a] = parseGeminiExits('<p>Closed Monday: P84 Long ABC/XYZ exited at 0.9950 (-0.25R/-0.13R, L; made-up kill). Closed Tactical Ledger (P01-P22, P84): +1.00R.</p>', '2026-12-22');
