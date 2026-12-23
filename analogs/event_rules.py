@@ -36,6 +36,9 @@ GAP = 63      # sessions without the setup before it counts as a new case
 RECENT = 10   # sessions during which a setup is reported as live
 MIN_COUNT = 5  # fewer completed cases is an anecdote
 START = "1950-01-01"
+QUOTE = "https://query1.finance.yahoo.com/v8/finance/chart/{}?range={}&interval=5m"
+LOOKBACK = 15    # sessions in which a blank close would shift the 3 and 5-session setups
+MATCH = .005     # a previous close must sit this near the last 5-minute price of its own day
 
 
 def fetch(url, tries=3, headers=None):
@@ -48,17 +51,63 @@ def fetch(url, tries=3, headers=None):
                 raise
 
 
-def closes(symbol, shut, zone, now=None):
-    """Completed daily closes. Drops today's bar until the local close has passed."""
+def chart(symbol, span):
+    return json.loads(fetch(QUOTE.format(urllib.parse.quote(symbol), span), headers=UA))["chart"]["result"][0]
+
+
+def fill_blanks(s, blank, symbol, zone, code):
+    """Closes for the sessions Yahoo's daily file leaves blank, from its quote; raises when one cannot be confirmed.
+
+    Yahoo blanked 22 Dec 2026 for most indices. Dropping the blank made "five sessions" span six, which moved a semis
+    rally to 23 Dec and hid that index's 5% three-session fall. The quote carries the last close and the one before it. The previous close is sometimes
+    days old (TAIEX, Hang Seng and Nifty that day), so it must be near its own day's last 5-minute price and must not
+    repeat an earlier close.
+    """
+    meta = chart(symbol, "1d")["meta"]
+    stamp = pd.Timestamp(meta["regularMarketTime"], unit="s", tz="UTC")
+    last = stamp.tz_convert(zone).tz_localize(None).normalize()
+    s = s.copy()
+    for day in sorted(blank, reverse=True):
+        if day == last:
+            # A feed that stopped before the close is a trade, not a close. Some indices stamp the final print early.
+            end = xc.get_calendar(code, start=day - pd.Timedelta(days=10), end=day).session_close(day)
+            if stamp < end - pd.Timedelta(minutes=35):
+                raise ValueError(f"no confirmed close for {day:%Y-%m-%d}")
+            s[day] = float(meta["regularMarketPrice"])
+            continue
+        price = meta.get("previousClose")
+        r = chart(symbol, "1mo")
+        times = pd.to_datetime(np.array(r["timestamp"], dtype="int64"), unit="s", utc=True).tz_convert(zone)
+        bars = pd.Series(r["indicators"]["quote"][0]["close"], index=times.tz_localize(None), dtype=float).dropna()
+        days = bars.index.normalize()
+        earlier = days[days < last]
+        own = bars[days == day]
+        old = s[s.index < day].iloc[-LOOKBACK:]
+        if (not price or not len(own) or day != earlier.max() or abs(price / own.iloc[-1] - 1) > MATCH
+                or (abs(old / price - 1) < 1e-5).any()):
+            raise ValueError(f"no confirmed close for {day:%Y-%m-%d}")
+        s[day] = float(price)
+    return s.sort_index()
+
+
+def closes(symbol, shut, zone, now=None, code=None):
+    """Completed daily closes. Drops today's bar until the local close has passed; fills or refuses blank sessions."""
     r = json.loads(fetch(YAHOO.format(urllib.parse.quote(symbol)), headers=UA))["chart"]["result"][0]
     now = (now or datetime.now(timezone.utc))
     dates = pd.to_datetime(np.array(r["timestamp"], dtype="int64"), unit="s", utc=True).tz_convert(zone)
     s = pd.Series(r["indicators"]["quote"][0]["close"], index=dates.tz_localize(None).normalize(), dtype=float)
+    listed = s.index.unique()
     s = s[s > 0].dropna()
     s = s[~s.index.duplicated(keep="last")].sort_index()
     local = pd.Timestamp(now).tz_convert(zone)
     if local.strftime("%H:%M") < shut:
         s = s[s.index < local.tz_localize(None).normalize()]
+    if code:
+        due = expected_session(code, shut, zone, now)
+        recent = sessions(code, due - pd.Timedelta(days=30), due)[-LOOKBACK:]
+        blank = [d for d in recent if d in listed and d not in s.index]
+        if blank:
+            s = fill_blanks(s, blank, symbol, zone, code)
     return s
 
 
@@ -218,7 +267,7 @@ def build():
     rows, asof, due_next, failed = [], {}, {}, []
     for name, (symbol, _, shut, zone, code) in MARKETS.items():
         try:
-            s = closes(symbol, shut, zone)
+            s = closes(symbol, shut, zone, code=code)
             if len(s) < 1000:
                 raise ValueError("short history")
             due = expected_session(code, shut, zone)
@@ -230,7 +279,7 @@ def build():
             asof[name] = str(s.index[-1].date())
             rows += found
         except Exception as e:  # One market must not cost the others; it is named in the output.
-            failed.append(f"{name} ({type(e).__name__})")
+            failed.append(f"{name} ({e if str(e).startswith('no confirmed close') else type(e).__name__})")
     if "SPX" not in asof:
         raise SystemExit("S&P 500 closes missing or stale; nothing published")
     now = datetime.now(timezone.utc)

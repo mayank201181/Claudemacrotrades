@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from analogs import event_rules as er
 from scripts.bundle import bundle
@@ -66,6 +67,41 @@ def test_unfinished_bar_is_dropped(monkeypatch):
     assert len(er.closes("^GSPC", "16:30", "America/New_York", at(22))) == 2
 
 
+def blank_day(monkeypatch, previous, quote_at="2026-12-23 16:00", blank=("2026-12-22",)):
+    """A daily file with blank closes, plus the quote and 5-minute bars that should fill them."""
+    ny = lambda d: int(pd.Timestamp(d, tz="America/New_York").timestamp())
+    daily = {"2026-12-18": 98., "2026-12-21": 100., "2026-12-22": 97., "2026-12-23": 99.}
+    result = lambda bars, meta: json.dumps({"chart": {"result": [{
+        "meta": meta, "timestamp": [ny(d) for d in bars],
+        "indicators": {"quote": [{"close": list(bars.values())}]}}]}}).encode()
+    meta = {"regularMarketTime": ny(quote_at), "regularMarketPrice": 99., "previousClose": previous}
+
+    def fetch(url, **k):
+        if "interval=5m" in url:
+            return result({f"{d} 15:55": v * 1.0005 for d, v in daily.items()}, meta)
+        return result({f"{d} 09:30": None if d in blank else v for d, v in daily.items()}, meta)
+    monkeypatch.setattr(er, "fetch", fetch)
+    now = dt.datetime(2026, 12, 23, 22, 10, tzinfo=dt.timezone.utc)
+    return er.closes("^SOX", "16:30", "America/New_York", now, "XNYS")
+
+
+def test_blank_sessions_are_filled_from_the_quote(monkeypatch):
+    assert blank_day(monkeypatch, 97.).tolist() == [98, 100, 97, 99]
+    assert blank_day(monkeypatch, 97., blank=("2026-12-22", "2026-12-23")).tolist() == [98, 100, 97, 99]
+
+
+@pytest.mark.parametrize("kw", [
+    {"previous": 100.},                                                 # repeats the close before the blank
+    {"previous": 95.},                                                  # far from that day's own prices
+    {"previous": None},
+    {"previous": 97., "blank": ("2026-12-21",)},                        # older than the quote's previous close
+    {"previous": 97., "blank": ("2026-12-23",), "quote_at": "2026-12-23 14:00"},  # the feed stopped before the close
+])
+def test_unconfirmed_blank_withholds_the_market(monkeypatch, kw):
+    with pytest.raises(ValueError, match="no confirmed close"):
+        blank_day(monkeypatch, **kw)
+
+
 def test_bundle_section_withholds_old_text(monkeypatch):
     monkeypatch.setattr(bundle, "get_text", lambda *a, **k: (
         "X — built Tue 22 Dec 2026 06:10 SGT, body\n\nSPX · Up · last 2026-12-21 · closes to 2026-12-21 · next close due "
@@ -95,7 +131,7 @@ def test_stale_history_is_withheld(monkeypatch):
     assert str(er.expected_session(*nyse, at(21, 22)).date()) == "2026-12-21"
     assert str(er.expected_session(*nyse, at(26, 12)).date()) == "2026-12-24"
     fresh = series(np.full(1200, 100.), "2022-01-03")
-    monkeypatch.setattr(er, "closes", lambda *a: fresh)
+    monkeypatch.setattr(er, "closes", lambda *a, **k: fresh)
     monkeypatch.setattr(er, "fetch", lambda *a, **k: b"DATE,DFF\n2020-01-01,1.5\n2020-01-02,1.5")
     monkeypatch.setattr(er, "expected_session", lambda code, *a: fresh.index[-1] + pd.Timedelta(days=int(code == "XTKS")))
     out = er.build()
