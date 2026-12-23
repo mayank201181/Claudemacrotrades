@@ -11,7 +11,8 @@ Takeaways' own web searches), which is where most level errors in the five editi
 markets: FX at 17:00 New York from Yahoo hourly bars, futures on the named contract, completed sessions only), the
 pack's independent 5-day self-check, and section K (US Treasury curve and real yields, policy rates in force,
 releases OUT/DUE). It writes `closes_latest.txt`: a header, HOW TO USE, the CLOSES table (label | close | session |
-close time | prior | prior session | 1d | basis | source | check | notes), NOT IN THIS FILE, self-check lines, section
+close time | prior | prior session | 1d | basis | source | check | notes), NOT IN THIS FILE, NORMAL DAY (since 24 Dec 2026: the average absolute
+1-day move of each market over its last 20 sessions, read by the Gemini daytime sweeps), self-check lines, section
 K verbatim, and the same rows as one JSON line. About 35 KB, about 60 s.
 
 A row is not citable when its check is MISMATCH (a self-check failure, or a STALE note: section A flagged the last session as older than expected), or its notes say PROXY (bars from a fallback symbol, e.g. SSE

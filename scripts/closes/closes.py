@@ -38,6 +38,24 @@ def num(x, d=6):
     return round(float(x), d)
 
 
+NORMAL_DAYS = 20
+
+
+def normal_days(mp, rows):
+    """{label: average absolute 1-day move of the last 20 sessions}, in % (yields: bp), from the pack's own bars. The
+    Gemini daytime sweeps measure a move against it; before 24 Dec 2026 they had nowhere to read it."""
+    out = {}
+    for r in rows:
+        fx = getattr(mp, "FXNY", {}).get(r["label"])
+        closes = [fx[d] for d in sorted(fx)] if fx else [b[4] for b in getattr(mp, "BARS", {}).get(r["label"], [])]
+        closes = [c for c in closes if c is not None and c == c and c != 0][-(NORMAL_DAYS + 1):]
+        if len(closes) < NORMAL_DAYS + 1 or "PROXY" in r["notes"]:
+            continue
+        moves = [abs(b - a) * 100 if r["kind"] == "yld" else abs(b / a - 1) * 100 for a, b in zip(closes, closes[1:])]
+        out[r["label"]] = round(sum(moves) / NORMAL_DAYS, 1 if r["kind"] == "yld" else 2)
+    return out
+
+
 def build(mp):
     built = mp.NOW.astimezone(mp.SGT)
     a_lines, a_ok = mp.section_a()
@@ -138,7 +156,7 @@ HOW = """HOW TO USE (every Macro Takeaways and every Gemini task that prints a m
    own fetch."""
 
 
-def render(built, rows, missing, fails, checked, k_lines, k_status, a_ok, total):
+def render(built, rows, missing, fails, checked, k_lines, k_status, a_ok, total, normal=None):
     agree = sum(r["check"] == "agree" for r in rows)
     mism = sum(r["check"] == "MISMATCH" for r in rows)
     stale_n = sum(r["notes"].startswith("STALE") for r in rows)
@@ -157,6 +175,10 @@ def render(built, rows, missing, fails, checked, k_lines, k_status, a_ok, total)
             r["check"], r["notes"] or "-")))
     out.append("")
     out.append("## NOT IN THIS FILE (fetch failed or live 24h market): " + (", ".join(missing) or "none"))
+    if normal:
+        unit = {r["label"]: "bp" if r["kind"] == "yld" else "%" for r in rows}
+        out += ["", f"## NORMAL DAY (average absolute 1-day move of the last {NORMAL_DAYS} sessions; a move divided by it is \"x times "
+                    "its normal day\")", " · ".join(f"{k} {v}{unit[k]}" for k, v in normal.items())]
     if fails:
         out += ["", "## SELF-CHECK LINES"] + fails
     out += [""] + k_lines
@@ -175,7 +197,7 @@ def main():
     built, rows, missing, fails, checked, k_lines, k_status, a_ok = build(mp)
     if not rows:
         raise SystemExit("closes unavailable: zero rows")
-    text = render(built, rows, missing, fails, checked, k_lines, k_status, a_ok, len(mp.ASSETS))
+    text = render(built, rows, missing, fails, checked, k_lines, k_status, a_ok, len(mp.ASSETS), normal_days(mp, rows))
     os.makedirs(a.out, exist_ok=True)
     path = os.path.join(a.out, "closes_latest.txt")
     with open(path, "w") as f:
