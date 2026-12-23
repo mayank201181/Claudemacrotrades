@@ -415,6 +415,19 @@ def fx_ny_sessions(rows, now_ts, cal="FX"):
     return done, out, ((live[-1], by[live[-1]][3]) if live else None)
 
 
+def fut_ny_sessions(rows, now_ts, cal):
+    """fx_ny_sessions for a futures contract, from 5-minute bars. When no trading follows on the same evening (a Friday,
+    the eve of a holiday) Yahoo writes the exchange settlement over the day's last bar: on 4 Dec 2026 silver's 16:55 bar
+    says 46.123 after trades at 46.48. That bar is left out, so such a close is the price five minutes earlier."""
+    session = lambda t: (dt.datetime.fromtimestamp(t, NY) + dt.timedelta(hours=7)).date()
+    last = {}
+    for b in rows:
+        if b[4] is not None:
+            last[session(b[0])] = max(b[0], last.get(session(b[0]), 0))
+    final = {t for d, t in last.items() if d.weekday() == 4 or closed(cal, d + dt.timedelta(days=1))}
+    return fx_ny_sessions([b for b in rows if b[0] not in final], now_ts, cal)
+
+
 def fx_london_shift(rows):
     """Fallback when hourly bars are missing: Yahoo's completed FX daily bar is a 00:00 London snapshot, so session
     D's close is the open of the bar after D (see _bars). The live bar is left out."""
@@ -564,23 +577,28 @@ def a_series(label, sym, kind, now_ts):
         basis, gaps, ny_cut = ("fut" if fut else "day"), info["gaps"], cut
         sym = use
         if fut and dates and not use.endswith("=F"):
-            # Yahoo's daily rows of a contract mix prices: settlements Monday to Thursday, last trades on Fridays and on
-            # the newest row. On 22 Dec 2026 silver's 1d read -1.35%, from a settlement to a 17:00 trade; the 17:00 to
-            # 17:00 move was -1.24% and the settlements' -2.27%. So both closes come from the hourly bars, as for FX.
+            # Yahoo's daily rows of a contract are settlements, but the newest one is a trade. On 22 Dec 2026 silver's 1d
+            # read -1.35%, from a settlement to a 17:00 trade; the 17:00 to 17:00 move was -1.24% and the settlements'
+            # -2.27%. So both closes come from intraday bars, as for FX: 5 minutes for the last month, hourly before that
+            # (where a Friday is still the settlement, see fut_ny_sessions).
             try:
-                hdates, hrows, forming = fx_ny_sessions(yahoo_chart(use, rng="2y", interval="60m")[1], now_ts, cal)
+                hdates, hrows, _ = fx_ny_sessions(yahoo_chart(use, rng="2y", interval="60m")[1], now_ts, cal)
+                fdates, frows, forming = fut_ny_sessions(yahoo_chart(use, rng="1mo", interval="5m")[1], now_ts, cal)
+                near = dict(zip(fdates[1:], frows[1:]))  # the first session of a pull can be cut short
+                far = {d: r for d, r in zip(hdates, hrows) if d < min(near)}
+                hdates, hrows = [*far, *near], [*far.values(), *near.values()]
             except Exception:  # noqa: BLE001
                 hdates = []
             if hdates and len(hdates) >= min(60, len(dates) - 5) and hdates[-1] >= dates[-1]:
                 old = {d: r for d, r in zip(dates, rows) if d < hdates[-60:][0]}  # hourly bars start later: 155 days for Brent
                 by = {**old, **dict(zip(hdates, hrows))}
-                dates, basis = sorted(by), "fut60"
+                dates, basis = sorted(by), "fut5"
                 rows = [by[d] for d in dates]
                 days = [dates[-1] - dt.timedelta(days=i) for i in range((dates[-1] - dates[-23:][0]).days, 0, -1)]
-                gaps = [d for d in days if d.weekday() < 5 and not closed(cal, d) and d not in by]  # no hourly bars that day
+                gaps = [d for d in days if d.weekday() < 5 and not closed(cal, d) and d not in by]  # no intraday bars that day
                 info["forming"] = info["forming"] or forming and (*forming, now_ts)
             else:
-                flags.append("daily bars (no hourly ones): 1d can run from a settlement to a last trade")
+                flags.append("daily bars (no intraday ones): 1d can run from a settlement to a last trade")
         if info["forming"]:
             live = (info["forming"][1], meta.get("regularMarketTime") or info["forming"][2])
         if info.get("live_bar"):
@@ -609,7 +627,7 @@ def section_a():
     out, ok, bad = [], 0, []
     now_ts = NOW.timestamp()
     out.append("## A. PRICE ACTION (Yahoo Finance, delayed; completed sessions only: last = close of the last completed "
-               "session, FX and US futures at 17:00 New York from hourly bars, futures on the contract section B picks and "
+               "session, FX and US futures at 17:00 New York from intraday bars, futures on the contract section B picks and "
                "not at its settlement)")
     out.append("Columns: asset | last close | close time SGT | 1d | 1w | 1m (moves in %, yields in bp; [sigma] = move / "
                "daily sigma(60d) x sqrt(days)) | trend vs MA50/MA200 | ext = (last - MA20)/ATR20 | z10 | run "
@@ -636,7 +654,7 @@ def section_a():
             if used != sym.split("|")[0]:
                 st["flags"].insert(0, f"bars from {used}")
             t = s["rows"][-1][0]
-            if s["basis"] in ("fx60", "fxday", "fut60", "fut"):
+            if s["basis"] in ("fx60", "fxday", "fut5", "fut"):
                 ts = dt.datetime.fromtimestamp(_ny_cut(s["dates"][-1]), SGT).strftime("%d %b %H:%M")
             elif any(x.startswith("live bar") for x in s["flags"]) and s.get("qt"):
                 ts = dt.datetime.fromtimestamp(s["qt"], SGT).strftime("%d %b %H:%M")
@@ -673,8 +691,8 @@ def section_a():
 def recheck_1d(kind, basis, meta, raw, now_ts, last_date, cal=None):
     """The self-check's own short path to a 1d move: closes keyed by session date from a second fetch (range=5d), the
     two most recent at or before the row's last session. -> (1d, last date, previous date) or None."""
-    if basis in ("fx60", "fxday", "fut60"):
-        dates, rows, _ = fx_ny_sessions(raw, now_ts, "US" if basis == "fut60" else "FX")
+    if basis in ("fx60", "fxday", "fut5"):
+        dates, rows, _ = fut_ny_sessions(raw, now_ts, "US") if basis == "fut5" else fx_ny_sessions(raw, now_ts)
         closes = {d: r[4] for d, r in zip(dates, rows)}
     else:
         tz, closes = _tz(meta), {}
@@ -701,7 +719,7 @@ def self_check(fetch=None, now_ts=None):
         try:
             if basis == "fxday":
                 return None  # the fallback basis has no second path
-            meta, raw = (fetch or yahoo_chart)(sym, rng="5d", interval="60m" if basis in ("fx60", "fut60") else "1d", raw=True)
+            meta, raw = (fetch or yahoo_chart)(sym, rng="5d", interval={"fx60": "60m", "fut5": "5m"}.get(basis, "1d"), raw=True)
             r = recheck_1d(kind, basis, meta, raw, now_ts, d_last, CAL.get(label))
             if r is None:
                 return f"SELF-CHECK FAIL {label}: the 5-day fetch has fewer than two closes up to {d_last}"

@@ -68,16 +68,16 @@ def build(mp):
         label, kind, sym, basis, d_last, d_prev, d1, last, prev = item
         check = "MISMATCH" if failed_labels.get(label, "").startswith("SELF-CHECK FAIL") else (
             "n/a" if label in failed_labels or basis == "fxday" else "agree")
-        if basis in ("fx60", "fxday", "fut60", "fut"):
+        if basis in ("fx60", "fxday", "fut5", "fut"):
             ctime = dt.datetime.fromtimestamp(mp._ny_cut(d_last), mp.SGT).strftime("%Y-%m-%d %H:%M SGT")
         else:
             ctime = "session close"
         notes = []
         if sym.endswith("=F"):
             notes.append("continuous future, contract not identified: a 1d change may span a roll")
-        elif basis in ("fut60", "fut") and sym != primary.get(label):
+        elif basis in ("fut5", "fut") and sym != primary.get(label):
             notes.append(f"contract {sym.split('.')[0]}")
-        elif sym != primary.get(label) and basis not in ("fut60", "fut"):
+        elif sym != primary.get(label) and basis not in ("fut5", "fut"):
             notes.append(f"PROXY: bars from {sym}, not {primary.get(label)}; do not cite as {label}")
         if label in stale:
             # check MISMATCH (not a new value) so every reader's existing "MISMATCH is not citable" rule covers it
@@ -93,7 +93,7 @@ def build(mp):
             close_time=ctime, prior=num(prev), prior_session=d_prev.isoformat(),
             chg_1d=num(d1, 3), unit="bp" if kind == "yld" else "%",
             basis={"fx60": "17:00 New York close from hourly bars", "fxday": "00:00 London daily bar (fallback)",
-                   "fut60": "17:00 New York price from hourly bars, not the settlement",
+                   "fut5": "17:00 New York price from 5-minute bars, not the settlement",
                    "fut": "Yahoo daily bar (fallback): settlement or last trade", "day": "exchange session close"}.get(basis, basis),
             source="Yahoo Finance " + sym, check=check, notes="; ".join(notes)))
     seen = {r["label"] for r in rows}

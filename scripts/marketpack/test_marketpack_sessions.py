@@ -299,10 +299,14 @@ def holiday_future(now, quoted):
     mp.FUT_Q["q"] = {f"ZT{c}.CBT": quote(f"ZT{c}.CBT", oi, *quoted) for c, oi in (("Z26", 900), ("H27", 3900000))}
     meta = dict(NYM, regularMarketPrice=101.0, regularMarketTime=utc(*quoted))
     CHART[("ZTH27.CBT", "1d")] = (meta, [bar(d, 100 + 0.01 * i, 5) for i, d in enumerate(FUT) if utc(d.year, d.month, d.day, 22) <= now])
-    # hourly: 18:00 to 17:00 New York, until 13:45 on Christmas Eve and on 18 January, which Globex trades without a settlement
-    CHART[("ZTH27.CBT", "60m")] = (meta, [(t, *[100 + 0.01 * i] * 4, 5) for i, d in enumerate(FUT + [dt.date(2027, 1, 18)])
-                                          for t in range(utc(d.year, d.month, d.day, 0), utc(d.year, d.month, d.day, 19 if f"{d:%m%d}" in ("1224", "0118") else 22), 3600)
-                                          if t + 3600 <= now])
+    # intraday: to 17:00 New York, to 13:45 on Christmas Eve and on 18 January, which Globex trades without a settlement. When no
+    # trading follows on the same evening Yahoo writes the settlement (here 90) over the last bar
+    for name, step, start in (("60m", 3600, FUT[0]), ("5m", 300, dt.date(2026, 12, 1))):
+        CHART[("ZTH27.CBT", name)] = (meta, rows := [])
+        for i, d in enumerate(FUT + [dt.date(2027, 1, 18)]):
+            ends = utc(d.year, d.month, d.day, 19 if f"{d:%m%d}" in ("1224", "0118") else 22)
+            for t in range(utc(d.year, d.month, d.day, 0), ends, step) if d >= start and ends <= now else ():
+                rows.append((t, *[90 if t + step == ends and (d.weekday() == 4 or f"{d:%m%d}" == "1224") else 100 + 0.01 * i] * 4, 5))
     return mp.a_series("UST2 fut", "ZT=F", "px", now)
 
 
@@ -314,7 +318,9 @@ for now, quoted, session, flag in (
         (utc(2027, 1, 18, 22, 38), (2027, 1, 18, 18), "2027-01-15", LAST.format("2027-01-18", "2027-01-15"))):
     s = holiday_future(now, quoted)
     check(f"11 future quoted {quoted}", (s["name"], str(s["dates"][-1]), s["flags"]), ("UST2 fut (ZTH27)", session, [flag]))
-    check(f"11 future quoted {quoted}: 17:00 New York on both days", s["basis"], "fut60")
+    check(f"11 future quoted {quoted}: 17:00 New York on both days", s["basis"], "fut5")
+    check(f"11 future quoted {quoted}: no settlement in either close", [round(x[4], 6) for x in s["rows"][-2:]],
+          [round(100 + 0.01 * FUT.index(d), 6) for d in s["dates"][-2:]])
 check("11 the holiday quote is shown as live", s["live"], (101.0, utc(2027, 1, 18, 18)))
 mp.NOW = dt.datetime(2026, 12, 28, 22, 38, tzinfo=dt.timezone.utc)
 check("11 a contract last quoted on the 24th is late once the 28th has closed",
@@ -328,27 +334,27 @@ px = {dt.date(2026, 12, 21): (42.285, 42.306), dt.date(2026, 12, 22): (41.76, 41
 day_of = lambda t: dt.datetime.fromtimestamp(t, mp.NY).date()
 meta, daily = CHART[("ZTH27.CBT", "1d")]
 CHART[("ZTH27.CBT", "1d")] = (meta, [(b[0], *[px[day_of(b[0])][1]] * 4, 5) if day_of(b[0]) in px else b for b in daily])
-CHART[("ZTH27.CBT", "60m")] = (meta, [(b[0], *[px[day_of(b[0])][0]] * 4, 5) if day_of(b[0]) in px and b[0] >= utc(2026, 12, day_of(b[0]).day, 21)
-                                      else b for b in CHART[("ZTH27.CBT", "60m")][1]])
+CHART[("ZTH27.CBT", "5m")] = (meta, [(b[0], *[px[day_of(b[0])][0]] * 4, 5) if day_of(b[0]) in px and b[0] >= utc(2026, 12, day_of(b[0]).day, 21)
+                                     else b for b in CHART[("ZTH27.CBT", "5m")][1]])
 s = mp.a_series("UST2 fut", "ZT=F", "px", now)
 move = (41.76 / 42.285 - 1) * 100
 check("12 1d from 17:00 to 17:00", (str(s["dates"][-1]), round(d1(s["dates"], s["rows"]), 6)), ("2026-12-22", round(move, 6)))
 mp.A_CHECK[:] = [("UST2 fut", "px", "ZTH27.CBT", s["basis"], s["dates"][-1], s["dates"][-2], move)]
 check("12 the self-check measures the same", mp.self_check(now_ts=now), ([], 1))
-full = CHART[("ZTH27.CBT", "60m")]  # the 21st is missing from the hourly bars: no one-day move, and it says why
-CHART[("ZTH27.CBT", "60m")] = (meta, [b for b in full[1] if day_of(b[0] + 7 * 3600) != dt.date(2026, 12, 21)])
+full = CHART[("ZTH27.CBT", "5m")]  # the 21st is missing from the intraday bars: no one-day move, and it says why
+CHART[("ZTH27.CBT", "5m")] = (meta, [b for b in full[1] if day_of(b[0] + 7 * 3600) != dt.date(2026, 12, 21)])
 assets, mp.ASSETS = mp.ASSETS, [("UST2 fut", "ZT=F", "px")]
 mp.A_CHECK.clear()
 row = mp.section_a()[0][2]
 check("12 a missing session leaves no 1d", (" | 1d n/a% [n/a] | " in row, "1d n/a: -" in row or "1d n/a: +" in row, "BAR GAP 2026-12-21" in row), (True, True, True))
 check("12 and the self-check does not agree with it", mp.self_check(now_ts=now)[0][0].startswith("SELF-CHECK FAIL UST2 fut"), True)
 mp.ASSETS = assets
-CHART[("ZTH27.CBT", "60m")] = full
-hourly, CHART[("ZTH27.CBT", "60m")] = CHART[("ZTH27.CBT", "60m")], (meta, [])
+CHART[("ZTH27.CBT", "5m")] = full
+minutes, CHART[("ZTH27.CBT", "5m")] = CHART[("ZTH27.CBT", "5m")], (meta, [])
 s = mp.a_series("UST2 fut", "ZT=F", "px", now)
-check("12 without hourly bars the row says so", (s["basis"], s["flags"]), ("fut", ["daily bars (no hourly ones): 1d can run from a settlement to a last trade"]))
-CHART[("ZTH27.CBT", "60m")] = (meta, [b for b in hourly[1] if b[0] < utc(2026, 12, 22, 17)])
-check("12 nor does an hourly series that stopped at noon count", mp.a_series("UST2 fut", "ZT=F", "px", now)["basis"], "fut")
+check("12 without intraday bars the row says so", (s["basis"], s["flags"]), ("fut", ["daily bars (no intraday ones): 1d can run from a settlement to a last trade"]))
+CHART[("ZTH27.CBT", "5m")] = (meta, [b for b in minutes[1] if b[0] < utc(2026, 12, 22, 17)])
+check("12 nor does an intraday series that stopped at noon count", mp.a_series("UST2 fut", "ZT=F", "px", now)["basis"], "fut")
 mp.A_CHECK.clear()
 mp.fut_quotes, mp.NOW, mp.FUT_Q["q"] = refused, real_now, None
 

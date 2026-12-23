@@ -3178,8 +3178,9 @@ a compliance view). Details in `docs/history.md`.
     juice on 22 Dec: -5.3% against -0.8% for one contract). Its intraday history is today's contract all the way back.
     MARKET PACK AND closes_latest (fixed 23 Dec, first build Thu 24 Dec 06:04 SGT): they set the day's last trade against the
     settlement of the day before and called it the settlement session. Both closes of a named contract are now its 17:00 New York
-    price from hourly bars, as for FX, and the row says it is not the settlement (basis `fut60` in `a_series`; the fallback without
-    hourly bars says so too). For 22 Dec: silver -1.24%, copper -0.32%, gold -0.52%, natural gas +0.93%, WTI +3.31%; from settlement
+    price from 5-minute bars, as for FX, and the row says it is not the settlement (basis `fut5` in `a_series`; the fallback without
+    intraday bars says so too). On Fridays and the eve of a holiday Yahoo writes the settlement over the day's last bar, so there the
+    close is the price five minutes earlier (`fut_ny_sessions`; found by the Moves thread's one-minute test the same morning). For 22 Dec: silver -1.24%, copper -0.32%, gold -0.52%, natural gas +0.93%, WTI +3.31%; from settlement
     to settlement -2.27%, -0.52%, -0.79%, +1.15% and +3.27%. So the pack and Moves differ on purpose: say which one a quoted move is.
     At 06:04 the settlements are not out yet, which is why the pack does not use them.
     YAHOO'S DAILY ROWS ARE NOT ALL SETTLEMENTS: on the last three Fridays checked (4, 11 and 18 Dec; silver, copper, WTI, 10-year
