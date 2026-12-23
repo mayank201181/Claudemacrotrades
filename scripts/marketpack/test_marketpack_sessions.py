@@ -300,27 +300,31 @@ def holiday_future(now, quoted):
     meta = dict(NYM, regularMarketPrice=101.0, regularMarketTime=utc(*quoted))
     CHART[("ZTH27.CBT", "1d")] = (meta, [bar(d, 100 + 0.01 * i, 5) for i, d in enumerate(FUT) if utc(d.year, d.month, d.day, 22) <= now])
     # intraday: to 17:00 New York, to 13:45 on Christmas Eve and on 18 January, which Globex trades without a settlement. When no
-    # trading follows on the same evening Yahoo writes the settlement (here 90) over the last bar
+    # trading follows on the same evening Yahoo writes the settlement (here 90) over the last bar. Christmas Eve's bars stop early, at 95
     for name, step, start in (("60m", 3600, FUT[0]), ("5m", 300, dt.date(2026, 12, 1))):
         CHART[("ZTH27.CBT", name)] = (meta, rows := [])
         for i, d in enumerate(FUT + [dt.date(2027, 1, 18)]):
             ends = utc(d.year, d.month, d.day, 19 if f"{d:%m%d}" in ("1224", "0118") else 22)
             for t in range(utc(d.year, d.month, d.day, 0), ends, step) if d >= start and ends <= now else ():
-                rows.append((t, *[90 if t + step == ends and (d.weekday() == 4 or f"{d:%m%d}" == "1224") else 100 + 0.01 * i] * 4, 5))
+                rows.append((t, *[90 if t + step == ends and (d.weekday() == 4 or f"{d:%m%d}" == "1224") else 95 if f"{d:%m%d}" == "1224" else 100 + 0.01 * i] * 4, 5))
     return mp.a_series("UST2 fut", "ZT=F", "px", now)
 
 
 mp.fut_quotes = lambda: mp.FUT_Q["q"]
-for now, quoted, session, flag in (
-        (utc(2026, 12, 25, 22, 38), (2026, 12, 24, 18), "2026-12-24", LAST.format("2026-12-25", "2026-12-24")),
-        (utc(2026, 12, 27, 22, 38), (2026, 12, 24, 18), "2026-12-24", LAST.format("2026-12-25", "2026-12-24")),
-        (utc(2026, 12, 28, 22, 38), (2026, 12, 28, 21, 59), "2026-12-28", SPAN.format("2026-12-24", "2026-12-25")),
-        (utc(2027, 1, 18, 22, 38), (2027, 1, 18, 18), "2027-01-15", LAST.format("2027-01-18", "2027-01-15"))):
+EARLY = "2026-12-24 closed early: its close is the day's last quote or settlement, not a 17:00 price"
+for now, quoted, session, flags in (
+        (utc(2026, 12, 24, 22, 4), (2026, 12, 24, 18), "2026-12-24", [EARLY]),
+        (utc(2026, 12, 25, 22, 38), (2026, 12, 24, 18), "2026-12-24", [LAST.format("2026-12-25", "2026-12-24"), EARLY]),
+        (utc(2026, 12, 27, 22, 38), (2026, 12, 24, 18), "2026-12-24", [LAST.format("2026-12-25", "2026-12-24"), EARLY]),
+        (utc(2026, 12, 28, 22, 38), (2026, 12, 28, 21, 59), "2026-12-28", [EARLY, SPAN.format("2026-12-24", "2026-12-25")]),
+        (utc(2027, 1, 18, 22, 38), (2027, 1, 18, 18), "2027-01-15", [LAST.format("2027-01-18", "2027-01-15")])):
     s = holiday_future(now, quoted)
-    check(f"11 future quoted {quoted}", (s["name"], str(s["dates"][-1]), s["flags"]), ("UST2 fut (ZTH27)", session, [flag]))
+    check(f"11 future quoted {quoted}", (s["name"], str(s["dates"][-1]), s["flags"]), ("UST2 fut (ZTH27)", session, flags))
     check(f"11 future quoted {quoted}: 17:00 New York on both days", s["basis"], "fut5")
     check(f"11 future quoted {quoted}: no settlement in either close", [round(x[4], 6) for x in s["rows"][-2:]],
           [round(100 + 0.01 * FUT.index(d), 6) for d in s["dates"][-2:]])
+    mp.A_CHECK[:] = [("UST2 fut", "px", "ZTH27.CBT", s["basis"], s["dates"][-1], s["dates"][-2], d1(s["dates"], s["rows"]))]
+    check(f"11 future quoted {quoted}: the self-check agrees", mp.self_check(now_ts=now), ([], 1))
 check("11 the holiday quote is shown as live", s["live"], (101.0, utc(2027, 1, 18, 18)))
 mp.NOW = dt.datetime(2026, 12, 28, 22, 38, tzinfo=dt.timezone.utc)
 check("11 a contract last quoted on the 24th is late once the 28th has closed",
