@@ -3095,8 +3095,14 @@ a compliance view). Details in `docs/history.md`.
     their stop, target, option expiry or time limit. The 13:00 and 19:00 updates carry no trade ideas from 23 Dec (project files
     `top10_11am/prompt.md`, old copy beside it). Gemini's side: item 136. Sunday sleeve: `scripts/macro_sleeve/`
     `task_prompt.txt` and `year_end_prompt.txt` (same in project files) open with the pause.
-    (3) Site: Themes test tab (`?view=themestest`, PRs #879 and #883, migrations 053 and 054, table `dash.themes_test` keyed by day
-    and model, read by neither book), Attention second, Trades under Analytics, Countries out of Attention and Potential trades
+    (3) Site: the new-format pages stand in the Fable and Opus buttons on Themes from 23 Dec on (owner 23 Dec, 16:43 SGT: "the new
+    format themes can replace those tabs"; card yes 16:50 SGT, "visible to me only"). Older days show the edition as emailed; 22 Dec
+    has a switch, because it has both. The Themes test tab is gone. Share links do not ask for the pages: people with a link see
+    editions up to 22 Dec, on purpose. Pages: `dash.themes_test`, one per day and model, read by neither book; `site/theme-pages.js`;
+    migration 055 (`055_theme_pages.sql`, applied 23 Dec 16:51 SGT; the first text of 055 was never applied). A page is loaded with
+    project file `themes_new/tools/put_page.py` while the key row in `dash.themes_test_key` is valid (now until Fri 25 Dec 12:00 SGT;
+    move the end time when he has chosen, and let the run load its own page). The red bar and the delivery line expect a page by
+    10:00 SGT for both models: take the one he drops out of `digestAlert` and `editions`. Also live: Attention second, Trades under Analytics, Countries out of Attention and Potential trades
     (PR #884, first build 23 Dec before 06:40), Moves subtab in Attention (PR #877, its own thread).
     WED 23 DEC, NEW FORMAT ONLY (owner 05:19, 05:27 and 05:30 SGT: with about a tenth of the weekly allowance left until the reset at
     22:00 SGT, no old format beside it, only an email, only Opus 5.6 at high effort with about 20 helpers). It replaces the four-way
@@ -3121,8 +3127,8 @@ a compliance view). Details in `docs/history.md`.
     the same frozen sources, neither sees the other's page. "Then we decide from tomorrow onwards" which model; max against high is
     for a later day. Both start at 05:38 with the night's transcripts (frozen 05:20 to 05:35) and take the rest at about 07:20
     (`themes_new/MORNING.md`); two emails between about 09:00 and 09:30. Expected use, a guess: 6 to 10 points of the weekly allowance
-    for Opus, 10 to 20 for Fable. The four old tasks stay off: DO NOT FIRE OR REPAIR THEM ON 24 DEC EITHER; no `dash.digests` rows,
-    the red banner and the "no Takeaways" alert are expected again. The daily comparison (09:41) compares the two pages, the 13:00 and
+    for Opus, 10 to 20 for Fable. The four old tasks stay off: DO NOT FIRE OR REPAIR THEM ON 24 DEC EITHER; no `dash.digests` rows
+    and the Apps Script "no Takeaways" alert are expected again; the pages go into the two Themes buttons once the emails are out. The daily comparison (09:41) compares the two pages, the 13:00 and
     19:00 lists read them (dated notes in both instructions). If the old editions are wanted again, the same four tasks can be
     switched on from a thread (tried on the backstop).
     WHAT WAS READ (owner 10:42: "ensure tomorrow onwards everything is read to the end"). On 23 Dec 469 of 810: the rest were 274
@@ -3131,12 +3137,7 @@ a compliance view). Details in `docs/history.md`.
     Riksbank, Korea's finance ministry and UKMTO refuse or show nothing and are searched instead), searches are counted apart, and the page
     names every source that could not be read, with the reason.
     OPEN:
-    - Migration 055 (PR #887, `supabase/migrations/055_themes_test_put.sql`: how the finished pages get into `dash.themes_test`) is on
-      `main` but NOT APPLIED. Owner's card yes 23 Dec 09:57 SGT; the database's own confirmation then timed out unanswered. He was asked
-      for a one-word ok in the thread. Next try: without its `drop table` line, so that it only adds. Until then the pages stay in
-      project files.
-    - PR #891 (Themes test: "What each version had") is live and has no page to show until the pages are loaded.
-    - Changed on the same card yes: the Sunday sleeve task `trig_01LsdNsJjmWpt5suuvUkhJBC` now loads project file
+    - Changed on the card yes of 23 Dec 09:57 SGT: the Sunday sleeve task `trig_01LsdNsJjmWpt5suuvUkhJBC` now loads project file
       `macro_sleeve/task_prompt.txt` (opens with the pause of new trades), and the papers radar `trig_01PAx6Ha1ZN3vWhV7SfefUbZ` loads
       `papers_radar/papers_radar_prompt.txt` (PR #908). CHECK their first runs: Thu 24 Dec 05:40 and Sun 27 Dec 19:31 SGT.
     - R113: both books read Gemini's three daytime sweeps as information. Put in force only if the old editions come back.

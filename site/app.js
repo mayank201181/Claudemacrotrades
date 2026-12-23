@@ -47,10 +47,9 @@
   const ANALOGS = SHARE === 'analogs';
   let analogApproved = false;
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
-  // Themes test (22 Dec 2026) is for the signed-in owner: ?view=themestest opens it, and no share link restores it.
   const lastTab = store('tab');
-  const initialTab = analogLink ? 'analogs' : ['history', 'themestest'].includes(qs.get('view')) ? qs.get('view')
-    : (lastTab === 'history' || (SHARE && lastTab === 'themestest') ? null : lastTab);
+  const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
+    : (['history', 'themestest'].includes(lastTab) ? null : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
@@ -195,7 +194,7 @@
     if (!data.session) { $('#login').hidden = false; $('#app').hidden = true; return; }
     $('#login').hidden = true; $('#app').hidden = false;
     try {
-      state.index = await rpc('dash_index'); indexAt = Date.now();
+      [state.index] = await Promise.all([rpc('dash_index'), loadPages()]); indexAt = Date.now();
     } catch (e) {
       $('#themesBody').innerHTML = `<div class="card empty">Signed in as ${esc(data.session.user.email)}, but this account is not on the allow-list.</div>`;
       return;
@@ -339,15 +338,16 @@
   };
 
   // ---------- missing-digest banner ----------
-  // Fable's edition normally lands before 07:50 Singapore time. Opus follows the same full instructions from a 07:03
-  // start since 22 Dec 2026 (R107), hard limit 09:00. If Fable's row is absent at 07:50, or Opus's at 09:00,
-  // every tab says which: the scheduled task can die without sending anything (8 to 10 Nov 2026).
+  // The new-format pages read every source to the end and arrive by 09:30 Singapore time (owner's ask, 23 Dec 2026). If a
+  // model has neither page nor edition at 10:00, every tab says which: a scheduled task can die without sending anything
+  // (8 to 10 Nov 2026).
+  const NOT_DUE = new Set(['fable 2026-12-23']); // a run left out on purpose is no alarm (owner's choice, 23 Dec: Opus only)
   function digestAlert(index, nowMs) {
     const sgt = new Date(nowMs + 8 * 3600000);
     const today = sgt.toISOString().slice(0, 10);
     const days = (m) => (index?.digests || []).filter((x) => x.model === m).map((x) => String(x.d).slice(0, 10)).sort();
     const mins = sgt.getUTCHours() * 60 + sgt.getUTCMinutes();
-    const missing = [['fable', 'Fable', 7 * 60 + 50], ['opus', 'Opus', 9 * 60]].filter(([m, , due]) => mins >= due && !days(m).includes(today));
+    const missing = [['fable', 'Fable', 10 * 60], ['opus', 'Opus', 10 * 60]].filter(([m, , due]) => mins >= due && !days(m).includes(today) && !NOT_DUE.has(`${m} ${today}`));
     if (!missing.length) return '';
     const latest = missing.map(([m, name]) => { const ds = days(m); return `${missing.length > 1 ? name + ' ' : ''}${ds.length ? dayLabel(ds[ds.length - 1]) : 'none'}`; }).join(', ');
     return `No ${missing.map(([, name]) => name).join(' or ')} Macro Takeaways for ${dayLabel(today)} in the dashboard (checked ${sgt.toISOString().slice(11, 16)} SGT). Latest: ${latest}.`;
@@ -363,9 +363,9 @@
       if (state.index) {
         try {
           clearDeskCache();
-          const next = await rpc('dash_index');
+          const latest = datesFor(state.model)[0], [next] = await Promise.all([rpc('dash_index'), loadPages()]);
           if (!Array.isArray(next?.digests)) throw new Error();
-          if (state.date === datesFor(state.model)[0]) state.date = null;
+          if (state.date === latest) state.date = null;
           state.index = next;
           indexFailed = false;
           syncChrome();
@@ -414,7 +414,7 @@
     const grp = groupOf(state.tab);
     for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
-      if (b.dataset.tab === 'history' || b.dataset.tab === 'themestest') b.hidden = !!SHARE || !state.index;
+      if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
       b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
@@ -426,11 +426,11 @@
     $('#view-themes').hidden = state.tab !== 'themes' || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals', 'themestest'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals', 'themestest'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' ? '' : bookHeading(state.index?.book?.[state.model]);
-    const al = SHARE ? '' : digestAlert(state.index, Date.now());
+    const al = SHARE ? '' : digestAlert({ digests: editionList() }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
     // This view has its own approval and exchange-specific freshness checks.
     if (state.tab === 'analogs') {
@@ -457,7 +457,7 @@
   }
   document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
-    if (['history', 'themestest'].includes(b.dataset.tab) && SHARE) return;
+    if (b.dataset.tab === 'history' && SHARE) return;
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group;
     if (g) {
@@ -555,11 +555,6 @@
     if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
     // Research (19 Dec 2026): every verified Codex study and daily scan item (research.js, rpc dash_research, migration 047).
     if (state.tab === 'research') return window.MacroDeskResearch.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
-    // Themes test (22 Dec 2026): the new Themes layout on one day's items, for his feedback (themes-test.js, migrations 053 and 054).
-    if (state.tab === 'themestest') {
-      if (SHARE) return;
-      return window.MacroDeskThemesTest.render($('#scoresBody'), { rpc, active: () => state.tab === 'themestest', go: (t) => [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === t)?.click() });
-    }
     // Milton Berg is an independent project tab (miltonberg.js, milton-data branch); nothing else reads it.
     if (state.tab === 'miltonberg') return window.MacroDeskMilton.render($('#scoresBody'), { esc, store, active: () => state.tab === 'miltonberg' });
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });
@@ -598,7 +593,7 @@
   // Active editions only. STATUS.md schedule, items 32/50/72, docs/input_map.md
   // and docs/history.md (Grok crowding moved to daily on 1 Nov). A start isn't a deadline.
   const editions = {
-    digest: { fable: { target: '08:30', limit: '09:00' }, opus: { target: '08:30', limit: '09:00' } },
+    digest: { fable: { target: '09:30', limit: '10:00' }, opus: { target: '09:30', limit: '10:00' } },
     youtube: { opus: { start: '05:00' }, gemini: {} },
     podcast: { opus: { start: '06:00' }, gemini: { start: '05:15' } },
     grok: { chatgpt: {}, grokbot: { start: '06:50' }, crowding: { start: '06:20' } },
@@ -714,7 +709,8 @@
     if (digest && SHARE && !ALL) return; // stripped digest RPC omits both clocks
     async function load(d) {
       try {
-        const detail = digest ? [await rpc('dash_digest', { p_model: model, p_d: d })]
+        const page = digest && !editionOn(model, d) && pageOn(model, d);
+        const detail = page ? [pageReceipt(page)] : digest ? [await rpc('dash_digest', { p_model: model, p_d: d })]
           : await rpc('dash_feed', { p_family: family, p_d: d });
         if (active()) history.set(entry(d), receipts(family, d, detail));
       } catch { if (active()) history.set(entry(d), null); }
@@ -919,7 +915,34 @@
 
   // ---------- themes ----------
   let compareShown = '', compareDays = []; // the Comparison button's rows, newest first (compare.js)
-  const datesFor = (m) => m === 'compare' ? compareDays.map((x) => x.d) : (state.index?.digests || []).filter((x) => x?.model === m && markDay(x.d) && x.d <= sgtToday()).map((x) => x.d);
+  const datesFor = (m) => m === 'compare' ? compareDays.map((x) => x.d) : (editionList() || []).filter((x) => x?.model === m && markDay(x.d) && x.d <= sgtToday()).map((x) => x.d);
+  // New-format pages (theme-pages.js, migration 055; his ask, 23 Dec 2026): from this day the Fable and Opus buttons show the
+  // model's page. Older days keep the edition as it was emailed. A day that has both gets a small switch.
+  const PAGES_FROM = '2026-12-23';
+  let pageList = [], pagesFailed = false, merged = null, layout = null, pageShown = '', pageBack = 0;
+  const pageCache = new Map();
+  // Owner sign-in only: a share link never asks for the pages.
+  async function loadPages() {
+    if (SHARE) return;
+    try {
+      const rows = await rpc('dash_theme_pages');
+      if (!Array.isArray(rows)) throw new Error();
+      pageList = rows.filter((x) => ['fable', 'opus'].includes(x?.model) && markDay(x.d) && x.d <= sgtToday());
+      pagesFailed = false;
+    } catch { pagesFailed = true; }
+  }
+  const pageOn = (m, d) => pageList.find((x) => x.model === m && x.d === d);
+  const editionOn = (m, d) => (state.index?.digests || []).some((x) => x?.model === m && x.d === d);
+  const pageReceipt = (p) => ({ model: p.model, d: p.d, parsed_at: p.built_at, sections: [{ html: 'page' }] });
+  // The emailed editions and the pages in one list, newest first. The same object until either list is read again.
+  function editionList() {
+    const base = state.index?.digests;
+    if (!Array.isArray(base) || !pageList.length) return base;
+    if (merged?.base !== base || merged.pages !== pageList) {
+      merged = { base, pages: pageList, list: [...base, ...pageList.filter((p) => !editionOn(p.model, p.d))].sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)) };
+    }
+    return merged.list;
+  }
   $('#dateSel').onchange = (e) => { state.date = e.target.value; renderThemes(); };
   $('#prevDay').onclick = () => step(1);
   $('#nextDay').onclick = () => step(-1);
@@ -938,13 +961,19 @@
   async function renderThemes() {
     const my = ++seq;
     const active = () => my === seq && state.tab === 'themes' && !feedTab();
-    const status = (g, title) => delivery('digest', state.index?.digests, g || title ? state.date : null, g ? [g] : [], active, title);
+    const status = (g, title) => delivery('digest', editionList(), g || title ? state.date : null, g ? [g] : [], active, title);
     $('#digestMeta').textContent = '';
     if (state.model === 'compare') return renderCompare(active);
     const ds = datesFor(state.model);
     if (!ds.length) { status(); $('#themesBody').innerHTML = '<div class="card empty">No digests ingested for this model yet.</div>'; $('#dateSel').innerHTML = ''; return; }
     if (!state.date || !ds.includes(state.date)) state.date = ds[0];
     $('#dateSel').innerHTML = ds.map((d) => `<option value="${d}" ${d === state.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
+    const page = pageOn(state.model, state.date), both = page && editionOn(state.model, state.date);
+    const showPage = page && (!both || (layout || (state.date < PAGES_FROM ? 'old' : 'new')) === 'new');
+    const layouts = both ? `<div class="seg tt-layout" role="group" aria-label="Layout">${[['new', 'New layout'], ['old', 'As emailed']].map(([x, nm]) =>
+      `<button type="button" data-layout="${x}" class="${(x === 'new') === showPage ? 'active' : ''}" aria-pressed="${(x === 'new') === showPage}">${nm}</button>`).join('')}</div>` : '';
+    const bindLayouts = () => document.querySelectorAll('#themesBody [data-layout]').forEach((b) => { b.onclick = () => { layout = b.dataset.layout; renderThemes(); }; });
+    if (showPage) return renderPage(page, layouts, bindLayouts, status, active);
     $('#themesBody').innerHTML = '<div class="muted">Loading…</div>';
     let g;
     try {
@@ -959,7 +988,7 @@
     }
     if (!active()) return;
     if (!g) { status(null, 'Selected edition unreadable'); $('#themesBody').innerHTML = '<div class="card empty">Not found.</div>'; return; }
-    status(g, `Viewing ${state.date} · built ${g.built || '—'} SGT`);
+    status(g, `${pagesFailed ? 'New-format pages could not be loaded · ' : ''}Viewing ${state.date} · built ${g.built || '—'} SGT`);
     const sub = (g.subject || '').split('|').slice(1).join('|').trim();
     const secs = (g.sections || []).filter((s) => s.key !== 'themes_intro' &&
       (['radar', 'tape', 'ledger', 'synthesis', 'stances', 'odds'].includes(s.key) || /ODDS BOARD/i.test(s.title || '')));
@@ -975,7 +1004,7 @@
       return own ? `<ol class="rich ownnum">${items.map((li) => `<li${head(li) ? ' class="sub"' : ''}>${li}</li>`).join('')}</ol>`
         : `<ol class="rich">${items.map((li) => `<li>${li}</li>`).join('')}</ol>`;
     };
-    $('#themesBody').innerHTML = `
+    $('#themesBody').innerHTML = `${layouts}
       ${sub ? `<div class="subject">Odds moved: ${esc(sub)}</div>` : ''}
       <div class="card sixty"><h2 class="sec">The last 24h in 60 seconds</h2>${(g.sections || []).filter((s) => s.key === 'sixty_intro').map((s) => `<div class="rich small">${s.html}</div>`).join('')}${sixtyList(g.sixty || [])}</div>
       <h2 class="sec">Themes <button type="button" id="themesExpand" class="linkbtn">Open all</button></h2>
@@ -990,6 +1019,7 @@
       <div class="section-grid">
         ${secs.map((s) => `<div class="card"><details ${s.key === 'synthesis' || /ODDS BOARD/i.test(s.title || '') ? 'open' : ''}><summary><b>${esc(nameOf[s.key] || s.title)}</b></summary><div class="rich">${s.html}</div></details></div>`).join('')}
       </div>`;
+    bindLayouts();
     const ex = $('#themesExpand');
     if (ex) ex.onclick = () => {
       const all = [...document.querySelectorAll('#themesBody details.tfull')];
@@ -997,6 +1027,30 @@
       all.forEach((d) => { d.open = open; });
       ex.textContent = open ? 'Close all' : 'Open all';
     };
+  }
+
+  // One new-format page. The ten-minute refresh and a visit to another tab leave an unchanged page alone, so the opened
+  // sources stay open; coming back from an Attention tag returns to the same place.
+  async function renderPage(page, layouts, bindLayouts, status, active) {
+    const key = `${page.model}/${page.d}/${page.built_at}/${layouts ? 'both' : ''}`, body = $('#themesBody');
+    const back = () => { if (pageBack) { const y = pageBack; pageBack = 0; window.scrollTo(0, y); } };
+    const stamp = () => status(pageReceipt(page), `Viewing ${page.d} · loaded ${sgtTime(page.built_at)}`);
+    if (pageShown === key && body.querySelector('.tt-head')) { stamp(); back(); return; }
+    body.innerHTML = '<div class="muted">Loading…</div>';
+    try {
+      const p = pageCache.get(key) || await rpc('dash_theme_page', { p_model: page.model, p_d: page.d });
+      if (p?.model !== page.model || p.d !== page.d) throw new Error();
+      pageCache.set(key, p);
+      if (!active()) return;
+      body.innerHTML = layouts + window.MacroDeskThemePages.html(p);
+    } catch {
+      if (active()) { status(null, 'Selected page unreadable'); failedRead('themes', renderThemes); }
+      return;
+    }
+    pageShown = key;
+    stamp(); bindLayouts();
+    window.MacroDeskThemePages.bind(body, (t) => { pageBack = window.scrollY; [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === t)?.click(); });
+    back();
   }
 
   // The Comparison button: one small read brings every day's rows.
