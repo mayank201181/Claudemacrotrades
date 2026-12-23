@@ -24,11 +24,13 @@ const rows = tab => JSON.parse(readFileSync(file(tab,'attention.json'))).rows;
 // Fixed, synthetic editions for the full dashboard. No private session or live calendar needed.
 const stamp = {built_at:'2026-12-18T06:15:00+08:00',as_of:'2026-12-18'};
 const reading = {tab:'trend',id:'SAMPLE',label:'Example FX',signal:'EXTREME HIGH',score:96.5,obs_date:'2026-12-17',
-  reason:'Sample',x:{},stale:false};
+  reason:'Sample',x:{},stale:false,places:[{date:'2026-12-17',pct:0,name:'LONGESTNAME'},{date:'2026-12-17',pct:100,name:'USDINR'}]};
+const count = {...reading,tab:'technicals',id:'EURJPY',label:'EURJPY · Weekly Extreme count, low side',signal:'CONFLUENCE',
+  places:[{date:'2026-12-17',pct:3.9}],x:{frame:'W',n_low:10,n_high:0,direction:-1}};
 const hist = {n:22,median_sd:-.4,up:7,down:15,read:'nothing',role:'own',unit:'%',base_n:690,base_median_sd:.08,
   without_n:146,without_median_sd:-.03,as_of:'2026-12-15'};
 const reports = {
-  'desk_attention.json':{...stamp,count:1,rows:[reading]},
+  'desk_attention.json':{...stamp,count:2,rows:[reading,count]},
   'potential_trades.json':{...stamp,count:3,desk_checked:2,additional_changes:2,rows:[
     {...reading,desk_rank:2,watch:'A second close below the five-day average.',catalysts:[
       {kind:'meeting',what:'BoE',when:'2026-12-24',hist},
@@ -50,18 +52,27 @@ const reports = {
 };
 
 async function checkPotential(p,width,reads,errors) {
-  const box = p.locator('#scoresBody'), views = box.locator('.att-views button');
+  const box = p.locator('#scoresBody'), views = box.locator('.att-views button'), potential = views.nth(1);
+  const width_ok = async name => assert.deepEqual(await box.evaluate(el=>[el,...el.querySelectorAll('*')].filter(e=>{
+    const r=e.getBoundingClientRect();
+    return e.clientWidth && (e.scrollWidth>e.clientWidth+1 || r.left < -1 || r.right > innerWidth+1);
+  }).map(e=>e.className||e.tagName)),[],name+' '+width+'px');
   await box.locator('.att-table').waitFor();
   assert.deepEqual([...reads],['desk_attention.json']);
   assert.equal(await p.locator('#mainTabs button').filter({hasText:'Potential trades'}).count(),0);
-  assert.deepEqual(await views.allTextContents(),['Attention','Potential trades']);
-  if (width===320) await views.last().press('Enter');
-  else await views.last().click();
+  assert.deepEqual(await views.allTextContents(),['Attention','Potential trades','Moves']);
+  assert.deepEqual(await box.locator('.att-table .att-places').allTextContents(),
+    ['LONGESTNAME▼ LOW 0%USDINR▲ HIGH 100%','▼ LOW 4%']);
+  assert.equal(await box.locator('.att-table .pill').last().textContent(),'▼ CONFLUENCE LOW');
+  await width_ok('Attention');
+  await p.screenshot({fullPage:true,path:path.join(out,'attention-'+width+'.png')});
+  if (width===320) await potential.press('Enter');
+  else await potential.click();
   const table = box.locator('.att-potential');
   await table.waitFor();
   assert.deepEqual([...reads],Object.keys(reports));
   assert.match(await box.textContent(),/Checked 2 desk rows and 2 other changes/);
-  assert.equal(await views.last().getAttribute('aria-pressed'),'true');
+  assert.equal(await potential.getAttribute('aria-pressed'),'true');
   assert.equal(await table.locator('tbody').count(),3);
   const first = table.locator('tbody').first();
   assert.match(await first.locator('.att-reading').textContent(),/Example FX.*EXTREME HIGH.*96\.5/);
@@ -75,10 +86,7 @@ async function checkPotential(p,width,reads,errors) {
   assert.equal(await table.locator('tbody').last().locator('.att-history').count(),1);
   assert.match(await table.locator('tbody').last().textContent(),/Expired.*<img src=x>.*Check the source/);
   assert.doesNotMatch(await table.textContent(),/Expired prompt/);
-  assert.deepEqual(await box.evaluate(el=>[el,...el.querySelectorAll('*')].filter(e=>{
-    const r=e.getBoundingClientRect();
-    return e.clientWidth && (e.scrollWidth>e.clientWidth+1 || r.left < -1 || r.right > innerWidth+1);
-  }).map(e=>e.className||e.tagName)),[],'Potential trades '+width+'px');
+  await width_ok('Potential trades');
   await p.screenshot({fullPage:true,path:path.join(out,'potential-'+width+'.png')});
   const source = box.getByLabel('All sources'), kind = box.getByLabel('All catalysts');
   await kind.selectOption('data');

@@ -96,7 +96,7 @@ def _walk(asset, tf, frame, sample, tapes, readings, observed, verified):
     raw = {s: v[sample] for s, v in readings.items()}
     pct, counts = live._percentiles(raw, window, minimum)
     active = np.zeros(pct.shape, dtype=bool)
-    tails = np.zeros_like(active)
+    tails = np.zeros(pct.shape, dtype=int)  # -1 in the low 2%, +1 in the high 2%
     pending = [[] for _ in sample]
     for k, (sid, tape) in enumerate(tapes.items()):
         study = live.STUDIES[sid]
@@ -107,11 +107,11 @@ def _walk(asset, tf, frame, sample, tapes, readings, observed, verified):
             active[:, k] = np.isfinite(pc)
             # rank() reports four decimal places. Breadth (below) uses
             # the same unrounded rolling midranks as live._breadth.
-            tails[:, k] = (pc.round(4) <= 2) | (pc.round(4) >= 98)
+            tails[:, k] = (pc.round(4) >= 98).astype(int) - (pc.round(4) <= 2)
         events = _rarest(tape, study, sample, valid, n, window)
         rare = np.zeros(len(sample), dtype=bool)
         rare[list(events)] = True
-        fired = np.flatnonzero((rare | tails[:, k]) & np.isfinite(pc))
+        fired = np.flatnonzero((rare | (tails[:, k] != 0)) & np.isfinite(pc))
         if len(fired):
             history = pad(values)
             for j in fired:
@@ -158,7 +158,7 @@ def _walk(asset, tf, frame, sample, tapes, readings, observed, verified):
                                 signal=("NEW" if not hits else "RARE EVENT") if event else None, **base)
 
         candidates = [r for p in probes if (r := scored(*p)) and r["signal"]]
-        extremes = [symbols[k] for k in np.flatnonzero(tails[j])]
+        extremes = {symbols[k]: int(tails[j, k]) for k in np.flatnonzero(tails[j])}
         best = live._best(candidates, extremes, int(active[j].sum()),
                           lambda sid: scored(sid, breadth(tuple(np.flatnonzero(active[j])))))
         if best:

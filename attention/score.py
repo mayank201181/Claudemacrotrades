@@ -77,6 +77,24 @@ def percentile(values, current, min_n=1):
     return 100.0 * (below + 0.5 * equal) / n if n >= max(1, min_n) else None
 
 
+def place(history, days=364):
+    """Where the last close sits between the lowest and highest close of its past 52 weeks, 0 to 100.
+
+    Takes (date, close) pairs in date order, completed sessions only. A reading's percentile ranks the reading. This
+    is the side the market itself is on. None without about a year of closes. No price level can be read back from it.
+    """
+    points = [(_date(d), v) for d, x in history if (v := _number(x)) is not None]
+    if not points:
+        return None
+    end, last = points[-1]
+    start = end - timedelta(days=days)
+    year = [v for d, v in points if d >= start]
+    low, high = min(year), max(year)
+    if points[0][0] > start + timedelta(days=31) or len(year) < 40 or high - low <= 4 * math.ulp(max(map(abs, year))):
+        return None
+    return round(100 * (last - low) / (high - low), 1)
+
+
 def weighted(magnitude, significance, rarity, depth):
     """Hybrid's original formula and operation order, with inputs on [0, 1]."""
     return round(100 * (.35 * magnitude + .30 * significance + .20 * rarity + .15 * depth), 1)

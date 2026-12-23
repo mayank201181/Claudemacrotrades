@@ -120,6 +120,57 @@ test('Potential trades isolates unsafe history and expires prompts on an open pa
   assert.doesNotMatch(el.textContent,/A second close/);
 });
 
+test('each row shows the side of its market, and a signal is coloured only where its studies have one',async t=>{
+  const at=(pct,name)=>({date:date(-1),pct,...name&&{name}});
+  const tech=(id,signal,x,...places)=>row('technicals',id,{frame:'W',study:'rsi',...x},{signal,places});
+  const rows=[
+    tech('EURJPY','CONFLUENCE',{n_low:10,n_high:0,direction:-1},at(3.9)),
+    tech('CADCHF','CONFLUENCE',{n_low:1,n_high:9,direction:-1},at(98)),
+    tech('MIXED','CONFLUENCE',{n_low:3,n_high:2,direction:1},at(50)),
+    tech('OLDER','CONFLUENCE',{direction:-1},at(20)),
+    tech('USDCNY','EXTREME HIGH',{n_low:0,n_high:10,direction:1},at(18.4)),
+    tech('AUDUSD','EXTREME HIGH',{study:'adx',n_low:5,n_high:0,direction:0},at(80)),
+    tech('EURHUF','RARE EVENT',{direction:1},at(20.4)),
+    row('hybrid','PAIR',{direction:1},{signal:'FLIP',places:[at(6.5,'<img src=no>'),at(44.8,'USDINR')]}),
+    row('cftc','PLAT',{direction:1},{signal:'EXTREME HIGH'}),
+    ...[at(101),at(-1),at('5'),at(null),{pct:5},{pct:5,date:'soon'},null].map((bad,i)=>
+      row('trend','BAD'+i,{},{signal:'FLIP',places:[bad]})),
+    row('trend','WRONG',{},{signal:'FLIP',places:'none'}),
+  ];
+  const hist={n:30,median_sd:.2,up:16,down:10,read:'nothing'};
+  const files={'desk_attention.json':report(rows),
+    'potential_trades.json':report(rows.slice(0,2).map(r=>({...tagged(hist),...r,catalysts:tagged(hist).catalysts})))};
+  const {desk,query,all} = setup(t,files);
+  const cell=(i,n)=>all('.att-table tbody tr:not(.af-detail)')[i].children[n];
+  const side=el=>['att-low','att-high'].find(c=>el.classList.contains(c)) || '';
+  await desk();
+  assert.deepEqual(rows.slice(0,9).map((r,i)=>[cell(i,2).textContent,side(cell(i,2).firstChild)]),[
+    ['▼ CONFLUENCE LOW','att-low'],['▲ CONFLUENCE HIGH','att-high'],['CONFLUENCE',''],['▼ CONFLUENCE LOW','att-low'],
+    ['▲ EXTREME HIGH','att-high'],['EXTREME HIGH',''],['RARE EVENT',''],['FLIP',''],['EXTREME HIGH','']]);
+  assert.deepEqual(rows.map((r,i)=>cell(i,3).textContent.replace(r.id,'')),
+    ['▼ LOW 4%','▲ HIGH 98%','50%','▼ LOW 20%','▼ LOW 18%','▲ HIGH 80%','20%','<img src=no>▼ LOW 7%USDINR45%',
+      ...Array(9).fill('')]);
+  assert.equal(all('.att-table .att-places').length,8);
+  assert.equal(query('img'),null);
+  const track=query('.att-track');
+  assert.match(track.title,new RegExp('Close of '+date(-1)+': 4% of the way from the 52-week low'));
+  assert.equal(side(track),'att-low');
+  assert.ok(all('p').some(p=>/^Bar under each item.*▼ LOW is the bottom fifth, ▲ HIGH the top fifth/.test(p.textContent)));
+  query('[data-view=potential_trades]').click();
+  await settle();
+  assert.deepEqual(all('.att-reading').map(el=>[el.querySelector('.pill').textContent,el.querySelector('.att-places').textContent]),
+    [['▼ CONFLUENCE LOW','▼ LOW 4%'],['▲ CONFLUENCE HIGH','▲ HIGH 98%']]);
+});
+
+test('an edition from before the marks draws as it did',async t=>{
+  const {desk,query,all} = setup(t,{'desk_attention.json':report([
+    row('technicals','EURJPY',{frame:'W',study:'rsi'},{signal:'CONFLUENCE'}),row('trend')])});
+  await desk();
+  assert.deepEqual(all('.att-table .pill').map(p=>[p.textContent,p.className]),[['CONFLUENCE','pill'],['FLIP','pill']]);
+  assert.equal(query('.att-places'),null);
+  assert.ok(!all('p').some(p=>/^Bar under each item/.test(p.textContent)));
+});
+
 test('a late catalyst response cannot repaint or replace a newer cached edition',async t=>{
   let release;
   const files={'desk_attention.json':report([]),'potential_trades.json':new Promise(resolve=>{release=resolve;})};

@@ -141,12 +141,56 @@
     }
   }
 
+  // The end a Technicals reading is extreme at. An extreme count ranks near p100 on either side, so it needs the word.
+  // ADX and Range / ATR measure strength, not side: direction 0, left grey.
+  function signalPill(r) {
+    const {n_low: low, n_high: high, direction} = r.x || {};
+    let side = 0;
+    if (r.tab === 'technicals' && ['CONFLUENCE','EXTREME LOW','EXTREME HIGH'].includes(r.signal)) {
+      side = [1,-1].includes(direction) ? direction : 0;
+      if (r.signal === 'CONFLUENCE' && count(low) && count(high) && low + high)
+        side = low >= 3 * high ? -1 : high >= 3 * low ? 1 : 0;
+    }
+    const word = r.signal !== 'CONFLUENCE' ? '' : side < 0 ? ' LOW' : side > 0 ? ' HIGH' : '';
+    return node('span', 'pill' + (side < 0 ? ' att-low' : side > 0 ? ' att-high' : ''),
+      (side < 0 ? '▼ ' : side > 0 ? '▲ ' : '') + r.signal + word);
+  }
+
+  // Where each market of the row last closed between its lowest and highest close of 52 weeks (attention/place.py).
+  function markPlaces(cell, r) {
+    const marks = (Array.isArray(r.places) ? r.places.slice(0, 2) : [])
+      .filter(p => fin(p?.pct) && p.pct >= 0 && p.pct <= 100 && day(p.date));
+    if (!marks.length) return;
+    const named = marks.some(p => text(p.name)), grid = node('div', 'att-places' + (named ? ' att-named' : ''));
+    for (const p of marks) {
+      const pct = Math.round(p.pct), side = p.pct <= 20 ? 'low' : p.pct >= 80 ? 'high' : 'mid';
+      const value = node('b', 'att-' + side, {low:'▼ LOW ', high:'▲ HIGH ', mid:''}[side] + pct + '%');
+      const track = node('span', 'att-track att-' + side), dot = node('i');
+      dot.style.left = `calc(${p.pct / 100} * (100% - 9px))`;
+      track.append(dot);
+      value.title = track.title = `Close of ${p.date}: ${pct}% of the way from the 52-week low to the 52-week high`;
+      if (named) grid.append(node('span', '', text(p.name) ? p.name : ''));
+      grid.append(value, track);
+    }
+    cell.append(grid);
+  }
+
+  function placeNote(box) {
+    const line = node('p', 'small muted',
+      'Bar under each item · the market\'s last close between its 52-week low (0%) and high (100%). ');
+    line.append(node('b', 'att-low', '▼ LOW'), ' is the bottom fifth, ', node('b', 'att-high', '▲ HIGH'),
+      ' the top fifth. A coloured Technicals signal says which end its studies are extreme at. ' +
+      'ADX and Range / ATR measure strength, not side, so they stay grey.');
+    box.append(line);
+  }
+
   function draw(box, d) {
     box.replaceChildren();
     const line = node('p', 'muted small', 'Score 0-100: 35% magnitude, 30% significance, 20% rarity, 15% depth. ' +
       'Top 20: the best 2 from each tab are always in (marked "tab seat" when the score alone would not have made it), the rest by score, at most 8 from one tab; ranks 21-50 follow by score.' +
       missing(d.sources));
     box.append(line);
+    if (d.rows.some(r => Array.isArray(r.places))) placeNote(box);
     if (d.squeeze_sources) crowdNote(box, d.squeeze_sources);
 
     const counts = {};
@@ -179,8 +223,7 @@
       if (!ui.all && i >= SHOWN) tr.hidden = true;
       if (rank === SHOWN && !ui.tab) tr.style.borderBottom = '2px solid var(--line)';
       const frame = r.x?.frame && r.tab === 'technicals' ? ` ${r.x.frame}` : '';
-      const pill = node('span', 'pill', r.signal);
-      const sig = node('td'); sig.append(pill);
+      const sig = node('td'); sig.append(signalPill(r));
       if (r.floor === true) { const f = node('span', 'pill', 'tab seat'); f.title = 'Held for this tab: ranks below 20th on score alone'; f.style.marginLeft = '.25rem'; f.style.color = 'var(--muted)'; sig.append(f); }
       const time = r.x?.bar_end_utc ? ' ' + r.x.bar_end_utc.slice(11, 16) + ' UTC' : '';
       const detail = node('tr','af-detail'), panel = node('td','af-panel');
@@ -199,6 +242,7 @@
         node('td', 'small', (r.also_flagged_by || []).map(k => NAMES[k] || k).join(', ')));
       markCrowd(sig, tr.children[9], r, d);
       tr.children[3].style.fontWeight = '600';
+      markPlaces(tr.children[3], r);
       if (/^\?view=/.test(r.link || '')) {
         tr.style.cursor = 'pointer';
         tr.title = 'Open ' + (NAMES[r.tab] || r.tab);
@@ -332,6 +376,7 @@
     const note = node('p','muted small','Ranked by catalyst count, nearest date and score. Recheck today’s events (SGT). ' +
       'Five-day medians' + through + ' compare similar readings with and without each catalyst type. ' +
       'Baseline covers all eligible starts. ↑/↓ count market moves. Samples can overlap. Thin means n below 20.' +
+      (d.rows.some(r => Array.isArray(r.places)) ? ' Bar shows the last close between its 52-week low (0%) and high (100%).' : '') +
       missing(d.sources) + (gaps.length ? ' Missing catalyst inputs include ' + gaps.join(', ') + '.' : ''));
     box.replaceChildren(note);
     if (!d.rows.length) {
@@ -360,7 +405,8 @@
       const frame = r.tab === 'technicals' && r.x?.frame ? ' ' + r.x.frame : '';
       if (stale) item.append(node('span','warn small','Expired'));
       item.append(node('div','small muted',`#${i+1} · ${NAMES[r.tab] || r.tab}${frame} · ${r.obs_date}`),
-        node('strong','',r.label), node('span','pill',r.signal), node('span','small',' Score ' + r.score.toFixed(1)));
+        node('strong','',r.label), signalPill(r), node('span','small',' Score ' + r.score.toFixed(1)));
+      markPlaces(item, r);
       const outcome = quote(r);
       if (outcome) item.append(node('div','small muted','History · ' + outcome));
       if (stale) watch.append(node('span','warn','Check the source tab.'));

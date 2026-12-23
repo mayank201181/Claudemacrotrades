@@ -12,7 +12,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from attention.score import expires_at, percentile, report, score
+from attention.score import expires_at, percentile, place, report, score
 from scripts.freshness import is_session, lag, prior_close
 from . import ratio_rows, ta_metrics, ta_summary, trendlabels as tl
 
@@ -219,6 +219,8 @@ def build(labels, native, panel=None):
         if bars:
             result = _scan(row, bars, cutoff)
             if result:
+                # The desk list needs the side of the ratios, which no other tab carries.
+                result["x"]["place"] = place((b[0], b[1]) for b in bars if str(b[0]) <= row["last_date"])
                 rows.append(result)
     classes = Counter(r["x"]["cls"] for r in rows)
     doc = report(rows, labels["run_date"], built_at=labels["generated_utc"],

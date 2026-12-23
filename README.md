@@ -106,6 +106,13 @@ read the same text and withhold it when over 20 hours old (so a failed morning p
 `scripts/deskpack/deskpack.py` and `scripts/bundle/bundle.py` together after review and merge.
 See the [offline replay](research/c11/desk.md) for checks and coverage rules.
 
+A percentile ranks the reading, not the market: an extreme count or a strong ADX sits near p100 at a low as well as at a high.
+So Technicals counts its extreme studies by end (`n_low`, `n_high`; ADX and Range / ATR have none) and names the end in the
+label and the reason, and the page colours that signal. Each desk row also gets `places`: the last close of every market it
+names, 0 to 100 between the lowest and highest close of 52 weeks, drawn as a bar with ▼ LOW in the bottom fifth and ▲ HIGH in
+the top fifth. `attention/place.py` adds them to the two finished JSON files, from the Technicals edition, else the row's own
+tab, else Yahoo's daily closes. They cannot move a score, a seat or the digest text, and a market nobody has gets no bar.
+
 ### Attention > Moves
 
 `seasonality/moves.py` runs inside the History job and writes `moves.json` to `seasonality-data`: about 350 markets, each

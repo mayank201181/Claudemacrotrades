@@ -47,6 +47,20 @@ def test_daily_reuses_audited_cells_and_preserves_publication(tmp_path, monkeypa
     assert item["x"]["tails"] == sum(pc is not None and (pc >= 98 or pc <= 2)
                                       for pc, n in regular["rows"]["EURUSD"]["D"]["ranks"].values())
     assert item["x"]["families"] >= 2 and "outer 2%" in item["reason"]
+    ends = [pc for sid, (pc, n) in regular["rows"]["EURUSD"]["D"]["ranks"].items()
+            if sid not in attention.STRENGTH and pc is not None]
+    assert item["x"]["n_low"] == sum(pc <= 2 for pc in ends)
+    assert item["x"]["n_high"] == sum(pc >= 98 for pc in ends) > 0
+    assert doc["places"] == {"EURUSD": [meta["last"], 100.0]}  # The jump closes at the high of the year.
+    for places in ({"EURUSD": ["2026-12-01", 5.0]}, {"EURUSD": [meta["last"], 101.0]}, {"OTHER": [meta["last"], 5.0]},
+                   {"EURUSD": [meta["last"], 5.0, 1.17]}, [1.17]):
+        path.write_bytes(publish.encoded({**doc, "places": places}))
+        with pytest.raises(ValueError):
+            audit.audit_output(public)
+    counts = item["x"].pop("n_low"), item["x"].pop("n_high")
+    old = attention._explain(item)  # An edition from before the counts.
+    assert "side" not in old[0] and "outer 2% across" in old[1]
+    item["x"]["n_low"], item["x"]["n_high"] = counts
     expiry = pd.Timestamp(item["x"]["stale_after"]).tz_convert(NY)
     assert expiry.hour == 17 and expiry.date() == NOW.date()
     item["x"]["close"] = [1, 2, 3]
@@ -57,6 +71,14 @@ def test_daily_reuses_audited_cells_and_preserves_publication(tmp_path, monkeypa
 
     def fail(*args):
         raise ValueError("sensitive source text")
+    monkeypatch.setattr(attention, "place", fail)
+    tracker = attention.Scanner()
+    assert comparisons.build(native, public, scanner=tracker) == regular
+    tracker.publish(public, index)
+    sideless = json.loads(path.read_bytes())
+    assert sideless["places"] == {} and sideless["rows"][0]["score"] == item["score"]
+    assert "sensitive source text" not in capsys.readouterr().out
+    path.unlink()
     monkeypatch.setattr(attention, "scan", fail)
     tracker = attention.Scanner()
     assert comparisons.build(native, public, scanner=tracker) == regular
@@ -119,6 +141,25 @@ def test_confluence_scores_the_count_only_across_distinct_study_families():
     row = attention.scan(meta, "D", frame, tapes, NOW)
     assert row["signal"] == "CONFLUENCE" and row["x"]["families"] == 2
     assert row["x"]["n"] == len(frame)-253 and row["x"]["tails"] == 3
+    # The count ranks high on either side. Label and reason name the side, and ADX has none.
+    assert (row["x"]["n_low"], row["x"]["n_high"]) == (0, 2) and row["x"]["direction"] == 1
+    assert row["label"] == "EURUSD · Daily Extreme count, high side"
+    assert row["reason"].startswith("count p") and "3/3 studies in the outer 2%, 2 high, across 2" in row["reason"]
+    for sid in ("rsi", "stochastic"):
+        v = tapes[sid].reading.copy()
+        v.iat[-1] = 0.
+        tapes[sid] = indicators.Tape(v, v * 0, {})
+    row = attention.scan(meta, "D", frame, tapes, NOW)
+    assert row["pctl"] > 98 and (row["x"]["n_low"], row["x"]["n_high"]) == (2, 0)
+    assert row["label"] == "EURUSD · Daily Extreme count, low side"
+
+
+@pytest.mark.parametrize("low,high,tails,side,split", [
+    (10, 0, 10, "low side", "all low"), (0, 5, 6, "high side", "5 high"),
+    (6, 2, 8, "mostly low", "6 low and 2 high"), (1, 3, 5, "mostly high", "1 low and 3 high"),
+    (3, 2, 5, "both sides", "3 low and 2 high")])
+def test_sides_are_counted_not_forced(low, high, tails, side, split):
+    assert attention._sides(dict(n_low=low, n_high=high, tails=tails)) == (side, f", {split},")
 
 
 def test_h4_same_wall_hour_across_dst_and_verified_bar_only():

@@ -934,20 +934,31 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   font-size: .86rem; line-height: 1.4; }
 .att-table th, .att-table tr:not(.af-detail) td { padding: .55rem .35rem; border-bottom: 1px solid var(--line);
   text-align: left; overflow-wrap: anywhere; }
-.att-table .pill { white-space: normal; display: inline-block; max-width: 100%; }
+.att-table .pill { white-space: normal; display: inline-block; max-width: 100%; border-radius: 11px; }
 .att-table .att-squeeze { color: var(--warn); border-color: currentColor; margin: .25rem 0 0; font-weight: 600; }
+/* Which side of its past year a market is on (owner's ask 23 Dec 2026). Legs share one grid, so their bars line up. */
+.att-low { color: var(--neg); }
+.att-high { color: var(--pos); }
+b:is(.att-low,.att-mid,.att-high) { white-space: nowrap; font-weight: 600; }
+.pill:is(.att-low,.att-high) { border-color: currentColor; font-weight: 600; }
+.att-places { display: grid; grid-template-columns: auto minmax(1.3rem,1fr); align-items: center; gap: .1rem .4rem;
+  margin-top: .25rem; max-width: 15rem; font-size: .8rem; font-weight: 400; color: var(--muted); }
+.att-places.att-named { grid-template-columns: auto auto minmax(1.3rem,1fr); }
+.att-track { position: relative; height: 9px;
+  background: linear-gradient(var(--line),var(--line)) center / 100% 3px no-repeat; }
+.att-track i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
 .att-crowd { margin-top: .35rem; border-left: 2px solid var(--warn); padding: .15rem 0 .15rem .45rem; }
 .att-crowd > div { margin-top: .15rem; }
 .att-table th { background: var(--panel-2); font-size: .81rem; color: var(--muted); font-weight: 600; }
 .att-table th:first-child { width: 3%; }
 .att-table th:nth-child(2) { width: 8%; }
 .att-table th:nth-child(3) { width: 10%; }
-.att-table th:nth-child(4) { width: 12%; }
+.att-table th:nth-child(4) { width: 14%; }
 .att-table th:nth-child(5), .att-table th:nth-child(6),
 .att-table th:nth-child(7), .att-table th:nth-child(8) { width: 4.4%; }
 .att-table th:nth-child(9) { width: 17%; text-align: center; }
-.att-table th:nth-child(10) { width: 16%; }
-.att-table th:nth-child(11) { width: 8.5%; }
+.att-table th:nth-child(10) { width: 15.4%; }
+.att-table th:nth-child(11) { width: 7.8%; }
 .att-table tr:not(.af-detail) td.af-cell { padding: 0; }
 .att-table tr:not(.af-detail) .num { text-align: right; }
 .att-table tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
