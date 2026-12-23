@@ -7,7 +7,7 @@ from statistics import mean, median, stdev
 
 import pytest
 
-from attention.score import expires_at, percentile, report, score, session_age, weighted, write_report
+from attention.score import expires_at, percentile, place, report, score, session_age, weighted, write_report
 from attention.hybrid import top_rows
 
 DAY = dt.date(2024, 1, 5)
@@ -101,6 +101,20 @@ def test_transition_flags_and_fast_change():
     assert row(20, list(range(101)), lags=(1, 4), flip=True)["signal"] == "FLIP"
     assert row(20, list(range(101))+[81])["signal"] == "DROP"
     assert row(75, list(reversed(range(101)))+[21])["signal"] == "SURGE"
+
+
+def test_place_is_the_side_of_the_past_year_on_closes():
+    days = [DAY + dt.timedelta(days=i-500) for i in range(501)]
+    up = list(zip(days, range(-250, 251)))  # A yield can be negative.
+    assert place(up) == 100 and place([(d, -v) for d, v in up]) == 0
+    # The last close halfway between the low of 52 weeks ago and yesterday's high. An older spike does not count.
+    half = [(days[0], 1e6), *up[1:-1], (DAY, (up[-365][1] + up[-2][1]) / 2)]
+    assert place(half) == place((str(d), v) for d, v in half) == 50
+    assert place([*up[:-1], (DAY, None)]) == 100  # A blank close is no close.
+    # No side without a year of closes, enough of them, and a range.
+    assert place(up[-334:]) == 100
+    for thin in ([], up[-333:], up[::10], [(d, .1 + .2) for d in days]):
+        assert place(thin) is None
 
 
 def test_age_and_atomic_report(tmp_path):

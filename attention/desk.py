@@ -48,7 +48,7 @@ ALIASES = {
 }
 FIELDS = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason".split()
 EXTRAS = "instrument n z_plain depth rarity magnitude significance frame study metric group bar_end_utc stale_after original_signal pctl_metric".split()
-EXTRAS += "indicator country block flip direction event lead_pctl a b adir bdir tenor".split()
+EXTRAS += "indicator country block flip direction event lead_pctl a b adir bdir tenor n_low n_high place".split()
 VOL_FIELDS = "kind unit value iv_date iv_status lookback first straddle range range_start".split()
 MAX_BYTES = 2_000_000
 DIGEST = 20          # rows printed for the Takeaways (desk_attention.txt); the JSON keeps TOP
@@ -382,6 +382,12 @@ def main():
         for name in ("potential_trades.json", "potential_trades.txt"):
             (args.out / name).unlink(missing_ok=True)
         print(f"POTENTIAL TRADES skipped: {type(exc).__name__}: {exc}")
+    # Last, on the written files: the side of its past year each row's market is on. It cannot cost either edition.
+    try:
+        from .place import mark, yahoo
+        mark(args.out, docs, _time(doc["built_at"]), fetch=None if args.root else yahoo)
+    except Exception as exc:  # noqa: BLE001
+        print("Places in the yearly range skipped:", type(exc).__name__)
 
 
 if __name__ == "__main__":

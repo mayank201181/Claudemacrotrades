@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 
+from attention.score import place
 from scripts.freshness import prior_close
 from scripts.trendlabels import attention_strip as strip, desk, ta_metrics, trendlabels as tl
 
@@ -43,6 +44,7 @@ def test_turn_is_counted_once_with_prior_only_combination_evidence():
     assert result["id"] == result["x"]["instrument"] == "EURUSD"
     assert result["obs_date"] == labels["rows"][0]["last_date"] and not result["stale"]
     assert datetime.fromisoformat(result["x"]["stale_after"]) == NOW.astimezone(tl.NY).replace(hour=17)
+    assert result["x"]["place"] == place(b[:2] for b in native["EURUSD"]) and 0 < result["x"]["place"] < 100
     # An unseen subsequent bar must not change a TL1 state or a TM1 vote.
     native["EURUSD"].append((NOW.date() + timedelta(days=1), 999, None, None))
     assert doc == strip.build(labels, native)

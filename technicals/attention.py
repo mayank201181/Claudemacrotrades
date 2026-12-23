@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from attention.score import expires_at, report, score, write_report
-from attention.score import TOP, big_change, validate_forward
+from attention.score import TOP, big_change, place, validate_forward
 from hybrid.audit_output import bounded_list, fields, numeric, require
 from scripts import freshness
 from scripts.trendlabels.ta_metrics import ALIASES, rank
@@ -31,6 +31,7 @@ NAMES = {
     "keltner": "Keltner gap / ATR10", "adx": "ADX (14)",
 }
 PEGGED = {"USDTRY", "USDHKD"}  # Same exclusions as site/technicals.js.
+STRENGTH = {"adx", "contraction"}  # How strong or wide the moves are. A high reading has no price side.
 
 
 def _h4_expiry(asset, end, meta=None):
@@ -81,12 +82,25 @@ def _event_label(event):
     return event["label"].replace("Buy ", "Downside ").replace("Sell ", "Upside ")
 
 
+def _sides(x):
+    """Name the end the extreme studies sit at. Their count alone ranks near p100 on either side."""
+    low, high = x["n_low"], x["n_high"]
+    if low and high:
+        side = "mostly low" if low >= 3 * high else "mostly high" if high >= 3 * low else "both sides"
+        return side, f", {low} low and {high} high,"
+    end, n = ("low", low) if low else ("high", high)
+    return f"{end} side", f", {'all' if n == x['tails'] else n} {end},"
+
+
 def _explain(row):
     x = row["x"]
     frame, study = x["frame"], STUDIES[x["study"]]
     prefix = {"D": "Daily", "W": "Weekly", "H4": "4H"}[frame]
     name = NAMES.get(x["study"], study["name"])
     title = "Extreme count" if row["signal"] == "CONFLUENCE" else name
+    side, split = _sides(x) if x.get("n_low") or x.get("n_high") else ("", "")
+    if row["signal"] == "CONFLUENCE" and side:
+        title += ", " + side
     if x["state_only"]:
         title = study["name"] + " state"
     label = f"{row['id']} · {prefix} {title}"
@@ -97,14 +111,16 @@ def _explain(row):
     if x["event"]:
         reasons.append(f"{x['event']} ({x['hits']} in {window})")
     else:
-        reasons.append(f"p{row['pctl']:g} vs {window}")
+        # The rank of a count, not of a price. Say so next to a study that may sit at p0.
+        what = "count " if row["signal"] == "CONFLUENCE" and side else ""
+        reasons.append(f"{what}p{row['pctl']:g} vs {window}")
         moves = [(row["chg_1w_sd"], "1w"), (row["chg_1m_sd"], "1m")]
         move, horizon = max(moves, key=lambda pair: abs(pair[0] or 0))
         if move is not None:
             reasons.append(f"{move:+.1f} sd in {horizon}")
     if x["tails"] >= 2:
         unit = "family" if x["families"] == 1 else "families"
-        reasons.append(f"{x['tails']}/{x['eligible']} studies in the outer 2% across {x['families']} {unit}")
+        reasons.append(f"{x['tails']}/{x['eligible']} studies in the outer 2%{split} across {x['families']} {unit}")
     if row["signal"] == "CONFLUENCE":
         reasons.append(f"{name} p{x['lead_pctl']:g}")
     return label, " · ".join(reasons)
@@ -144,7 +160,7 @@ def _direction(row):
         side = {"bull": 1, "bear": -1, "neutral": 0}[flag["side"]]
         # TD displays the run that exhausted, not the contrarian buy/sell vote.
         return -side if x["study"] == "td" else side
-    if x["study"] in {"adx", "contraction"}:
+    if x["study"] in STRENGTH:
         return 0  # A level or a count led by strength/width has no directional vote.
     if row["signal"] == "CONFLUENCE":
         return 1 if x["lead_pctl"] > 50 else -1
@@ -152,7 +168,10 @@ def _direction(row):
 
 
 def _best(candidates, extremes, eligible, score_breadth):
-    """Same family, confluence and tie rules for a live bar and each replay prefix."""
+    """Same family, confluence and tie rules for a live bar and each replay prefix.
+
+    extremes maps each study in its outer 2% to the end it is at, -1 low or +1 high.
+    """
     if not candidates:
         return None
     families = len({STUDIES[sid]["family"] for sid in extremes})
@@ -164,7 +183,9 @@ def _best(candidates, extremes, eligible, score_breadth):
             item["x"]["lead_pctl"] = leader["pctl"]
             candidates.append(item)
     best = max(candidates, key=lambda row: (row["score"], row["signal"] == "CONFLUENCE"))
-    best["x"].update(tails=len(extremes), families=families, eligible=eligible, direction=_direction(best))
+    ends = [side for sid, side in extremes.items() if sid not in STRENGTH]
+    best["x"].update(tails=len(extremes), families=families, eligible=eligible, n_low=ends.count(-1),
+                     n_high=ends.count(1), direction=_direction(best))
     best["label"], best["reason"] = _explain(best)
     return best
 
@@ -223,7 +244,7 @@ def scan(meta, tf, frame, tapes, stamp):
                      x=dict(x, study=sid, event=event, hits=hits, state_only=state_only),
                      signal=("NEW" if not hits else "RARE EVENT") if event else None, **settings)
 
-    candidates, continuous, extremes = [], {}, []
+    candidates, continuous, extremes = [], {}, {}
     for sid, tape in tapes.items():
         study = STUDIES[sid]
         values = _reading(sid, tape, frame).iloc[sample]
@@ -241,7 +262,7 @@ def scan(meta, tf, frame, tapes, stamp):
             continuous[sid] = values
             tail = pc <= 2 or pc >= 98
             if tail:
-                extremes.append(sid)
+                extremes[sid] = 1 if pc >= 98 else -1
         # A cross fires on this completed bar only. Rank the associated study,
         # not a sparse 0/1 series for which all rare flags would score alike.
         events = []
@@ -295,13 +316,24 @@ def _h4_reversals(source):
     return out
 
 
+def _places(found, source):
+    """Percent of the 52-week closing range by market, for this edition's daily closes only."""
+    daily = {m["id"]: m["daily"] for m in source["assets"]}
+    return {k: [day, pct] for k, (day, pct) in sorted(found.items())
+            if daily.get(k) == day and numeric(pct) and 0 <= pct <= 100}
+
+
 def audit(doc, source):
     """No tapes, OHLC, unknown strings or mixed releases in the optional file."""
     intraday = source.get("frame") == "H4"
     keys = "as_of built_at count rows" + ("" if intraday else " build_id")
-    fields(doc, keys + " extra_changes reversals", keys.split(), ("rows", "extra_changes", "reversals"))
+    fields(doc, keys + " extra_changes reversals places", keys.split(),
+           ("rows", "extra_changes", "reversals", "places"))
     if "reversals" in doc:
         require(intraday and doc["reversals"] == _h4_reversals(source), "Invalid intraday reversals")
+    if "places" in doc:
+        require(not intraday and isinstance(doc["places"], dict)
+                and doc["places"] == _places(doc["places"], source), "Invalid places in range")
     stamp = source["generated_utc" if intraday else "snapshot_utc"]
     require(doc["built_at"] == stamp and doc["as_of"] == stamp[:10] and
             doc.get("build_id") == source.get("build_id"), "Wrong study edition")
@@ -323,7 +355,10 @@ def audit(doc, source):
         if row["signal"] == "CONFLUENCE":
             keys += " lead_pctl"
         keys += " stale_after bar_end_utc" if intraday else " stale_after"
-        fields(extra, keys + " direction", keys.split())
+        fields(extra, keys + " direction n_low n_high", keys.split())
+        if "n_low" in extra or "n_high" in extra:  # Editions before 23 Dec 2026 have the total only.
+            require(all(type(extra.get(k)) is int and extra[k] >= 0 for k in ("n_low", "n_high"))
+                    and extra["n_low"] + extra["n_high"] <= extra["tails"], "Invalid count of extreme studies")
         tf, meta = extra["frame"], assets[asset]
         require(extra["instrument"] == ALIASES.get(asset, asset) and extra["study"] in STUDIES
                 and tf in (("H4",) if intraday else ("D", "W")), "Unknown study")
@@ -359,16 +394,25 @@ class Scanner:
     """A partial optional scan must never withhold the regular publication."""
     def __init__(self):
         self.rows = []
+        self.places = {}
         self.failed = False
 
-    def observe(self, *args):
+    def observe(self, meta, tf, frame, *args):
         if self.failed:
             return
         try:
-            self.rows.append(scan(*args))
+            self.rows.append(scan(meta, tf, frame, *args))
         except Exception as exc:
             self.failed = True
             print("::warning::Technicals attention skipped", type(exc).__name__)
+        # A side for every market, flagged or not. Other tabs' rows name these markets too.
+        if tf == "D" and not meta.get("historyWarning"):
+            try:
+                pct = place(frame.close.loc[frame.index[-1] - pd.Timedelta(days=370):].items())
+                if pct is not None:
+                    self.places[meta["id"]] = meta["daily"], pct
+            except Exception as exc:
+                print("::warning::Place in the yearly range skipped", type(exc).__name__)
 
     def publish(self, public, source):
         if self.failed:
@@ -380,6 +424,7 @@ class Scanner:
                 doc["build_id"] = source["build_id"]
                 for item in doc["rows"] + doc.get("extra_changes", []):
                     item["x"]["stale_after"] = _expiry(item["id"], item["x"]["frame"], stamp)
+                doc["places"] = _places(self.places, source)
             if source.get("frame") == "H4":
                 try:
                     doc["reversals"] = _h4_reversals(source)
