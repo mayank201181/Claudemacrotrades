@@ -79,7 +79,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Feeder: input bundle | `trig_01VbyzjwDvSU4QB7nRvtcX9W` | 06:46 daily | not set | thread | on | writes Drive `input_bundle_latest` (`docs/bundle.md`, Open items 82); created 15 Dec, first run 16 Dec |
 | Feeder: closes snapshot | `trig_01UbKEh8MfSbBWyisTB98qud` | 06:04 daily | not set | thread | on | writes Drive `closes_latest` (`docs/closes.md`, Open items 71); created 14 Dec, first run 15 Dec |
 | Feeder: market pack | `trig_01TLpx3Z2fHb3vxvebpFFASG` | 06:38 daily | not set | thread | on | writes Drive `market_pack_latest`; its prompt text still says 06:52 |
-| Daily Macro Takeaways [Fable 5.2] — spec v1 | `trig_017iUMxgjqf6dxQzZ5GQzXCm` | 06:50 daily | claude-fable-5-2 | fresh | **OFF** since 23 Dec 05:25 SGT, item 134 | loader for Drive `fable_mt_spec_v1`; primary book |
+| Daily Macro Takeaways [Fable 5.2] — spec v1 | `trig_017iUMxgjqf6dxQzZ5GQzXCm` | 06:50 daily | claude-opus-5-6 since 24 Dec | fresh | **OFF** since 23 Dec 05:25 SGT, item 134 | loader for Drive `fable_mt_spec_v1`; primary book until 22 Dec; Fable stopped, item 128 |
 | Daily Macro Takeaways [Opus 5.6] — spec v1 | `trig_01CWYwDisnMpHgVryxcx8ZDy` | 07:03 daily | claude-opus-5-6 | fresh | **OFF** since 23 Dec 05:25 SGT, item 134 | loader for Drive `opus_mt_spec_v1`; second book, same instructions as Fable since 22 Dec (R107) |
 | Fable MT watchdog 09:02 | `trig_01En26Xiwep91rAGjtWF68d2` | 09:02 daily since 14 Dec (07:50 until 13 Dec; moved because R83 lets the run work to 09:00; its prompt can only be edited from its own thread and still names 07:45) | not set | thread | **OFF** since 23 Dec 05:25 SGT, item 134 | refires a dead Fable run, Fable only; reports a missing Opus edition |
 | Takeaways completeness backstop | `trig_01UCRtdjq2eqKfoeB8kC84vn` | 09:12 daily (first real run Tue 15 Dec) | not set | fresh | **OFF** since 23 Dec 05:25 SGT, item 134 | runs `scripts/fable_gate/completeness_check.py` (project copy `fable_gate/`) on both editions; on FAIL fires a same-morning complete edition once; log `fable_gate/backstop_log.tsv`; posts only if the complete edition still fails |
@@ -106,7 +106,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Macro Takeaways 3rd comparison | `trig_01A3jTH1D4hX8e8EL92Wavfj` | once, Tue 15 Dec 11:31 | not set | thread | on | one-shot |
 | Draft A1 calendar top-up prompt | `trig_01JJMoPNjhGK7mVgomzv4P1S` | once, Tue 22 Dec 10:00 | not set | thread | on | one-shot; prepares the 2027 event-calendar load (Open items 6) |
 | Extend event-moves calendar past Jan 2027 | `trig_01B3e92Jy6B2a4BhaNpyqnnD` | once, Mon 4 Jan 2027 10:00 | not set | thread | on | one-shot |
-| Daily Macro Takeaways [Fable 5.2] (old) | `trig_01QdRhfbBYeBiyYzmgCguhSE` | 06:33 daily | claude-fable-5-2 | fresh | off | kept for rollback; last ran 25 Nov |
+| Daily Macro Takeaways [Fable 5.2] (old) | `trig_01QdRhfbBYeBiyYzmgCguhSE` | 06:33 daily | claude-opus-5-6 since 24 Dec | fresh | off | kept for rollback; last ran 25 Nov |
 | Daily Macro Takeaways [Opus 5.5] (old) | `trig_01PDjNqUabmAdt9VoCVMwUwx` | 07:03 daily | claude-opus-5-5 | fresh | off | last ran 22 Nov |
 | Daily YouTube Digest [Fable 5.2] | `trig_01X6SstZSnanyjyrfyhirx85` | 05:00 daily | claude-opus-5-5 | fresh | off | leave alone: fired by hand it mails a digest (Open items 1) |
 | Daily Podcast Digest [Fable 5.2] | `trig_011qkFh4EkgsNgQbxm5a1tRK` | 06:00 daily | claude-opus-5-5 | fresh | off | leave alone, as above |
@@ -120,7 +120,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Exa sweep (copy without the feeds block) | `trig_01SZVyo7MymHk7FFPX6Wd3rx` | 05:51 daily | not set | fresh | off | replaced by `trig_01GdJd…` on 12 Dec; last ran 12 Dec |
 | Macro sleeve weekly (third copy) | `trig_011rFypozS4Ppn2wXDZVnYwR` | Sun 19:31 | not set | fresh | off | replaced by `trig_018u1e…` on 12 Dec; last ran 6 Dec |
 | Macro sleeve weekly (second copy) | `trig_01MR4enDHt1kp4AGfTKUcshd` | Sun 19:31 | not set | fresh | off | replaced by `trig_011rFy…`; last ran 29 Nov |
-| Macro sleeve weekly (first copy) | `trig_01KqhJzihoFqnGDo7tWb2qi4` | Sun 19:31 | claude-fable-5-2 | fresh | off | last ran 16 Nov |
+| Macro sleeve weekly (first copy) | `trig_01KqhJzihoFqnGDo7tWb2qi4` | Sun 19:31 | not set (project default) | fresh | off | last ran 16 Nov |
 
 Not in the table: four system `limit_wake` one-shots (11 Nov and 2 Dec, all off, superseded) and five tasks on the
 same account that are not desk work (four one-shots or reminders and one switched-off tracker).
@@ -2983,6 +2983,11 @@ a compliance view). Details in `docs/history.md`.
     "[Opus 5.5]" (Carbon, Neon, "Resolve pre briefing macro seeds", and the email, podcast and YouTube digests); they now say
     "[Opus 5.6]" (or "[Opus 5.5]"), compared after a page reload. Two month-old duplicates (seeds, YouTube) left as they were.
     The Grok crowding check's 22 Dec email read only the Fable edition; the live Grok and ChatGPT prompts were not opened.
+    NOTHING ON FABLE (owner, 24 Dec 2026, 09:12 SGT: "Let's stop it completely ... You have my approval to change anything and
+    everything that is being run on Fable"). Set to `claude-opus-5-6` and read back, both still off: `trig_017iUMxgjqf6dxQzZ5GQzXCm` and
+    `trig_01QdRhfbBYeBiyYzmgCguhSE`. `trig_01KqhJzihoFqnGDo7tWb2qi4` (off) follows the project's model. No active task is on Fable. Three
+    threads are still set to it and asleep: do not write to them, each wake is paid credits until Fable's own limit resets on Wed
+    30 Dec 22:00 SGT.
     CHECKED 23 Dec: both digests went out as "[Opus 5.6]". Pipeline Neon's footer lists "YouTube: Gemini, Opus 5.6" and
     "Podcast: Gemini, Opus 5.6". Carbon and Neon print no source list, but both carry two speakers found only in the Opus
     Podcast digest, not in the Gemini ones. No equally clean marker for the Opus YouTube copy in Carbon or Neon.
@@ -3152,6 +3157,21 @@ a compliance view). Details in `docs/history.md`.
     the closest two may run once more. The four old tasks stay off: DO NOT FIRE OR REPAIR THEM ON 24 DEC EITHER; no `dash.digests` rows
     and the Apps Script "no Takeaways" alert are expected again. The 13:00 and 19:00 lists carry a dated note. If the old editions are
     wanted again, the same four tasks can be switched on from a thread (tried on the backstop).
+    RESULT 24 DEC: all four sent, on the dashboard under Themes. Share of the week is an estimate from the allowance meter, counted at
+    the holiday rate; double it for the normal rate (from 4 Jan 08:00 SGT).
+    | Run | Sent (SGT) | Items | Helpers | List price | Share of the week | Fable's own limit |
+    |---|---|---|---|---|---|---|
+    | Opus 5.6 high | 07:53 | 68 | 47 | $190 | ~6% | none |
+    | Fable 5.2 high | 08:17 | 55 | 47 | $403 | ~13% | ~34% |
+    | Fable 5.2 max | 09:01 | 58 | 51 | $873 | ~25% and paid credits | ~66% |
+    | Opus 5.6 max | 09:08 | 70 | 50 | $583 | ~19% | none |
+    HIS LEAN (24 Dec 09:12 SGT): Opus high; max costs too much; what high missed is to be closed with Gemini, checkers or
+    instructions. Misses of Opus high against the other three, own count, not blind: about 55 stories, 22 of them only behind another
+    item's button, 19 read but left off, 14 never found. 26 of its 68 stories are not on the Fable high page, 15 of Fable high's 55
+    are not on its page. Proposed: a line of its own for each market number, an "Also seen" list, one checker for what was left out, no
+    3,800-word limit, a nightly list of about 40 market checks by Gemini. About 27% of the week was left at 08:56 for six mornings, so
+    a daily Opus high run does not fit before Wed 30 Dec 22:00 SGT unless Gemini takes over most of the reading; the thread "Build
+    Gemini-reads, Opus-writes themes page" tries that today. No themes run is scheduled for Fri 25 Dec yet.
     WHAT WAS READ (owner 10:42: "ensure tomorrow onwards everything is read to the end"). On 23 Dec 469 of 810: the rest were 274
     transcripts, 12 central bank and ministry pages, 54 web searches counted as sources and one overwritten digest. Now
     `themes_new/tools/official.py` fetches the official lists beforehand (30 of 37 open; Bank Negara, BSP, RBNZ, Bank of Thailand,
@@ -3160,7 +3180,7 @@ a compliance view). Details in `docs/history.md`.
     OPEN:
     - Changed on the card yes of 23 Dec 09:57 SGT: the Sunday sleeve task `trig_01LsdNsJjmWpt5suuvUkhJBC` now loads project file
       `macro_sleeve/task_prompt.txt` (opens with the pause of new trades), and the papers radar `trig_01PAx6Ha1ZN3vWhV7SfefUbZ` loads
-      `papers_radar/papers_radar_prompt.txt` (PR #908). CHECK their first runs: Thu 24 Dec 05:40 and Sun 27 Dec 19:31 SGT.
+      `papers_radar/papers_radar_prompt.txt` (PR #908). CHECK the sleeve's first run: Sun 27 Dec 19:31 SGT.
     - R113: both books read Gemini's three daytime sweeps as information. Put in force only if the old editions come back.
     - He chooses the format after he has read the new page; then the rules on layout, the completeness checker, `parse.ts` and the Themes page
       follow.
