@@ -1,7 +1,9 @@
-"""Asian official releases and IMF PortWatch. Runtime uses only Python's standard library."""
+"""Asian official releases and IMF PortWatch."""
 import calendar,csv,datetime as dt,html,io,json,re,unicodedata
+from functools import lru_cache
 from html.parser import HTMLParser
 from urllib.parse import urlencode,urljoin
+from pub35_aux import request
 
 def enddate(y,mo):
  return dt.date(y,mo,calendar.monthrange(y,mo)[1]).isoformat()
@@ -73,7 +75,18 @@ def choices(body,row):
    if m and yy:
     y=int(yy[1]);mo=int(m[2]);out.append((dt.date(y-(mo==12 and '/'+str(y)+'01/' in a['href']),mo,int(m[3])).isoformat(),urljoin(row['url'],a['href'])))
  return sorted(out,reverse=True)
-def discover(body,row):return choices(body,row)[0][1]
+@lru_cache(None)
+def later_page(url):
+ # Older releases leave the first page of the NBS list before the next month's are out (PMI, 23 Dec 2026).
+ # Page 2 of the list is index_1.html.
+ return request('GET',url)
+def discover(body,row):
+ found=choices(body,row)
+ for n in (1,2):
+  if found or row['params']['kind']!='nbs':break
+  found=choices(later_page(urljoin(row['url'],'index_%d.html'%n)),row)
+ if not found:raise ValueError('No matching release on the publisher list')
+ return found[0][1]
 def parse(body,row):
  p=row['params'];k=p['kind']
  if k=='nbs':return nbs(body,p)
