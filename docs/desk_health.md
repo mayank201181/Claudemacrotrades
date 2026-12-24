@@ -74,6 +74,13 @@ failure at an individual source only raises a warning. All histories and detaile
   Countries lines "kept" on any given run; the list varies run to run and is in `health-data/health.json` (the morning check emails new ones).
 - `countries.json` rows now carry `e`, the short reason of a failed fetch.
 
+## Countries: BIS outage (24 Dec 2026)
+
+The BIS data API answered HTTP 503 from 23 Dec 2026 on, so every BIS line (policy rates, effective exchange rates,
+credit, house prices, central bank assets, FX turnover) kept its old value. When the API gives no answer or a 5xx,
+`countries/bis_bulk.py` reads the same datasets from BIS's own bulk files (`data.bis.org/static/bulk/`). A bulk policy
+rate can be a day older than the value already shown: that value is kept, with "Upstream observation date went backwards".
+
 ## Foreign equity flows
 
 The 06:07 SGT marker includes `flows.yml`. Scheduled collections at 12:37 UTC and 22:37 UTC daily follow
