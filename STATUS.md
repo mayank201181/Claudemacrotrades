@@ -3427,13 +3427,17 @@ a compliance view). Details in `docs/history.md`.
       Neon reads with 41 readers, second readers (+154 of 1,286 stories), a second look at unused stories, a check of every draft
       against its sources (79 of 147 corrected in the dry run) and a last reader. Dry run 09:08 SGT: 86 themes, 19 minutes, US$27.03 a run,
       so the credit lasts about 6 to 7 runs. `THEMES_CHECK=off` in its workflow drops the checks (about US$11 to 15).
-    - TESTS, not live: Neon and Carbon with four checking rounds. Neon's page has 27 themes (10 that morning), 27 corrections in 392
-      figures checked. Texts are kept in his browser and are saved into the daily tasks only with his yes.
+    - LIVE from Fri 25 Dec: the daily Neon task (07:00) has four checking rounds (his ask of 24 Dec: many helpers as checkers), email by
+      08:50 SGT at the latest. Test of 24 Dec: 27 themes against 10, 69 of the desk's 111 stories against 52, 27 corrections in 392
+      figures, 39 minutes. Undo: `neon_before_24dec.txt` in the project files. Carbon keeps its old text: its test gave 58 themes against
+      31 but took 2 hours 10 minutes, with other Gemini jobs running at the same time.
+    - Pipeline Neon's price board, PR #23 (merged 24 Dec): Yahoo's batch lacked the last bar for six US shares and funds, so a close one
+      day old stood as the day's. A late bar is fetched again singly; if it is still missing the row prints which close it shows. OPEN:
+      the checkers cost about US$16 a run and hardly add stories (71 of 111 with them, 70 without); they correct errors.
     - FULL READING BY GEMINI, 24 Dec: 795 items in 809 pieces, 3,810 finds; code confirms the last words of 802 pieces, and 99.5% of the
       quotes stand word for word in the source. The app runs at most 15 helpers at once, and a chat can stop with work left until it is
       told to go on. Scripts, rules and README: project files `themes_new/tools/gemini_reads/`. The page written from it: item 134.
-    - PR #22 there is a draft and not needed for now: it would copy a day's mails into a GitHub run file, which the permission check
-      refused; nothing was run.
+    - PR #22 there is closed without a merge (it would have copied a day's mails into a GitHub run file).
     - KNOWN, NOT FIXED: Gemini marks one structural trade on spot against its forward entry, so its result reads too high; one
       oil trade is held in the app on the rolling front contract while Gemini names a fixed month, so its mark can jump at the roll.
     - Restarting trade ideas: asked once for all books on Tue 29 Dec (item 134).
