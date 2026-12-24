@@ -3468,7 +3468,7 @@ a compliance view). Details in `docs/history.md`.
       gaps. Neon and Carbon: both start at 08:00 SGT (before 07:00), both with second look and checkers; Neon sends by 09:20, Carbon by 09:30.
       Pipeline Neon: `macro-pipeline-digest` PRs #24 and #25, 190 tests pass, no dry run made (over the job limit), first live run Fri 25
       Dec 06:40 SGT. Texts and undo: project files `gemini_themes_not_trades/README.md`.
-    - NEW GEMINI TASKS, daily from Fri 25 Dec: three market searches at 03:00, 04:00 and 07:00 SGT (22 search jobs, Drive Docs
+    - NEW GEMINI TASKS, daily from Fri 25 Dec: three market searches at 03:00, 04:00 and 07:00 SGT (37 search jobs, Drive Docs
       `market_search_latest`, `_2`, `_3`), and the full reading for the hybrid page of item 134: transcripts 05:00 (the two tasks above, new
       text), mails 06:00, late items 07:00; the last two end by themselves on 29 Dec. Test of 24 Dec: of 25 important stories that no Gemini
       page had, the searches brought back 12 and 3 in part, but the lists were written after the misses were known; 70% of the quotes and
