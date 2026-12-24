@@ -3213,8 +3213,10 @@ a compliance view). Details in `docs/history.md`.
     of the other four pages, 40 are in none of Gemini's finds (mostly the Claude readers' own web searches: Asian primary sources,
     funding markets), 28 were read but left off by Opus, 17 stand only behind a button, 4 in an item's text. Files:
     `themes_new/runs/2026-12-24/hybrid/` (scripts, compare_result.md) and `hybrid_high/` in the project files.
-    OPEN: his answer on a repeat on Fri 25 Dec (card of 24 Dec; proposed: Gemini's reading plus about ten Opus readers for Asian, funding, volatility and energy markets).
-    No daily Gemini reading task is on until he says yes.
+    HIS ANSWER (24 Dec 11:24 and 11:30 SGT): Opus high is the daily page; the hybrid runs once more on Fri 25 Dec beside it, with Gemini also
+    searching a fixed market list and no Opus readers, then he decides. Must-show rule: highs and lows of several months or years, records
+    and forecast changes by banks each get a line of their own; `themes_new/tools/must_show.py` lists them. Plan:
+    `themes_new/runs/2026-12-25/HYBRID.md`. No daily Gemini reading task is on until he says yes. Final reading check of 24 Dec: 802 of 809.
     WHAT WAS READ (owner 10:42: "ensure tomorrow onwards everything is read to the end"). On 23 Dec 469 of 810: the rest were 274
     transcripts, 12 central bank and ministry pages, 54 web searches counted as sources and one overwritten digest. Now
     `themes_new/tools/official.py` fetches the official lists beforehand (30 of 37 open; Bank Negara, BSP, RBNZ, Bank of Thailand,
