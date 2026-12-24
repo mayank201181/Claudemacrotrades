@@ -1,0 +1,5 @@
+file,url,sha256,fetched_utc
+meiqizhang502-ai_data_processed_fx_daily.csv,https://raw.githubusercontent.com/meiqizhang502-ai/fx-hedge-simulator/c55c494fe1ceadfc2cbc3dbcfb99dd917b82b8a5/data/processed/fx_daily.csv,9325516bef44566bec2b4a235c2ad589a09e7435725d6b3d2330d5cff0aa5761,2026-12-24T00:42:33+00:00
+meiqizhang502-ai_data_sources.csv,https://raw.githubusercontent.com/meiqizhang502-ai/fx-hedge-simulator/c55c494fe1ceadfc2cbc3dbcfb99dd917b82b8a5/data/sources.csv,232cf88aa9409ea4f34469d1cdaf86f6f2f487b756c1f90129be339f6288cbed,2026-12-24T00:42:48+00:00
+johncyl0723_public_data_history.json,https://raw.githubusercontent.com/johncyl0723/taiwan-funding-stress-dashboard/c0808fdee5626efed908c4693c9576d273b0ec10/public/data/history.json,33eb5ba9b683a967d0bfbe0b6b5feb6af7516bd5a149966ebf1b209245914bd6,2026-12-24T00:51:54+00:00
+johncyl0723_README.md,https://raw.githubusercontent.com/johncyl0723/taiwan-funding-stress-dashboard/c0808fdee5626efed908c4693c9576d273b0ec10/README.md,006f0d2271ac2d8049bfb6b5c5b65763bc77969bc7d5d11aae32dc787dbd959e,2026-12-24T00:51:54+00:00
