@@ -2197,7 +2197,10 @@ a compliance view). Details in `docs/history.md`.
     GEMINI TRIAL 22 Dec (Carbon): matched on calculations from a supplied file. On the same 18 topics as D08 with its own
     data it computed 9 fully, 7 partly, 2 not, needed approvals, and got December returns wrong for 6 of 7 Asian
     indices (Astra 7 of 7 right). So Astra stays on the research; Gemini is a second check on supplied files only.
-
+    D10 daily 24 Dec (prompt PR #937, output draft PR #942, scope checked, touch counts re-run on a second source): year-turn
+    touch rates for 12 FX pairs, TAIEX falls with SOX, US orders and home sales vs consensus, real-yield highs, crude on
+    easing, India liquidity, BoJ Summary, JGB jumps, Singapore, Mexico and Korea CPI, KOSPI flows. Logged to project files
+    (latest.json = D10) and the Research tab (26 runs, 120 scans). Seen card posted; no confirm run (25% of the week left).
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
