@@ -3581,10 +3581,14 @@ a compliance view). Details in `docs/history.md`.
 140. **Guards against self-written limits, and Neon tried on Antigravity (24 Dec 2026 SGT; owner's card yes 21:52 SGT, thread
     "Try Neon entirely on Antigravity").** Anthropic's system card for Opus 5.6 (p. 102) says the model can write rules for itself
     that are out of proportion and does not always say so. (1) and (2) stand in `CLAUDE.md`: a new limit needs his words or yes and
-    the date; anything skipped or narrowed is said first. (3) OPEN: the Themes page names the model that really wrote it (asked of
-    the thread "Audit the whole macro desk process", which owns the page's tools). OPEN: one list of the existing limits without
-    his words, for him to strike. TEST RUNNING since 21:39 SGT: the 24 December Neon edition made once wholly in Google Antigravity's
-    cloud, 100 readers, not a live edition; result goes here.
+    the date; anything skipped or narrowed is said first. (3) DONE: the Themes page names the model that really wrote it (first
+    live run Fri 25 Dec, 05:02 SGT). Existing limits without his words were listed; his card yes 21:55 SGT struck two: company and
+    shipping news no longer count as minor (all Gemini editions and reading tasks), and the repair run has no cap on fixes.
+    NEON ON ANTIGRAVITY: the 24 December edition made once wholly in Google Antigravity's cloud (100 readers; then 50 auditors who
+    go back to the sources, his ask 22:25 SGT), not a live edition; scores go here. LIVE BESIDE THE OTHERS ON FRI 25 DEC ONLY (his
+    ask 22:25 SGT): email "ANTIGRAVITY THEMES [Neon]", about 09:30 SGT, marked blind with the other three. Scripts and texts in the
+    project files, `gemini_race/antigravity/`. OPEN: both scores, his choice, and switching off its two Antigravity automations
+    after Friday.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
