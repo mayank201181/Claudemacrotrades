@@ -3300,6 +3300,11 @@ a compliance view). Details in `docs/history.md`.
     swaps); Indonesian, Thai and Philippine outright yields appear once enough closes are stored (from January). The SET is
     ranked before that on the 16:30 prices of Yahoo's hourly bars for the days ahead of History's own closes (0.05% from the
     close on 21 Dec 2026).
+    BLANK CLOSES (24 Dec): Yahoo left 22 Dec blank for most US funds until the evening of the 23rd. In the morning edition 25
+    fund and vol rows had no one-day move, and their 5, 10 and 20 days ran over one session too many (technology +9.9% over 5D,
+    true +6.7%). The close is now filled as in the market pack (`fill_gaps`, PR #936) and, where none is found, the windows count
+    sessions, so a long one can no longer stretch. Tested on all 25 with that day blanked: equal to the full data within 0.02.
+    The rest of that edition agreed with a separate calculation: futures, currencies, Treasuries, JGBs, indices.
     BEFORE 2 FEB 2027, for every tab: the shared holiday tables know no Lunar New Year or other lunar holidays in 2027 for China,
     Taiwan, Hong Kong, India and Indonesia (QuantLib 1.44 and 1.44.1 both), so stale flags would fire through the closures.
     `holidays` 0.111 holds the official dates (China shut 5 to 12 Feb); the two pinned files still take 0.110. Moves already adds

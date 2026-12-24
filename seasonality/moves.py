@@ -281,6 +281,31 @@ def bars(mp, meta, raw, now, cal, ny_cut):
     return dates, [r[4] for r in rows], [r[5] for r in rows]
 
 
+def filled(mp, symbol, adjusted, now):
+    """(dates, closes, volumes, loose) of a fund or an index. loose: count its windows in sessions, for a close is missing.
+
+    Yahoo left 22 December 2026 blank for most US funds until the evening of the 23rd: no one-day move, and "five days"
+    ran over six sessions (technology +9.9% instead of +6.7%). The market pack finds such a close elsewhere (fill_gaps).
+    """
+    meta, raw = chart(mp, symbol, adjusted)
+    dates, rows, info = mp.session_bars(meta, raw, now, cal="US")
+    book = {d: (r[4], r[5]) for d, r in zip(dates, rows)}
+    left = list(info["gaps"])
+    if left:
+        plain, prices, _ = mp.session_bars(meta, chart(mp, symbol)[1], now, cal="US") if adjusted else (dates, rows, 0)
+        found, prices, left, _ = mp.fill_gaps(symbol, plain, prices, left, meta, False)
+        price = {d: r[4] for d, r in zip(found, prices)}
+        for gap in sorted(set(info["gaps"]) - set(left)):
+            sides = max(d for d in dates if d < gap), min(d for d in dates if d > gap)
+            before, after = (book[d][0] / price[d] for d in sides)
+            if math.isclose(before, after, rel_tol=1e-5):
+                book[gap] = price[gap] * after, 0
+            else:       # a dividend in between: which side of it the close is on is not known here
+                left.append(gap)
+    dates = sorted(book)
+    return dates, [book[d][0] for d in dates], [book[d][1] for d in dates], bool(left)
+
+
 UNSETTLED = ", last trade"      # said of a future when its settlement was not out for the edition
 WINDOW = ", settlement window"  # and of one that has the price of that window instead (scripts/settlement.py)
 
@@ -352,10 +377,10 @@ def pick(books):
     return max(fresh, key=lambda k: sum(fresh[k][2][-5:]))
 
 
-def single(asof, sid, group, name, meta, d, c, calendar, contract="", doubt=()):
+def single(asof, sid, group, name, meta, d, c, calendar, contract="", doubt=(), loose=False):
     """[row] of a market read for this page alone, or [] with less than a month of closes."""
     s = core.Series(dict(meta, id=sid), d, c)
-    return [row(sid, group, name, s, calendar, asof, contract=contract, doubt=doubt)] if s.n >= 22 else []
+    return [row(sid, group, name, s, calendar, asof, contract=contract, doubt=doubt, loose=loose)] if s.n >= 22 else []
 
 
 def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=feeds.sgx):
@@ -371,12 +396,11 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
     december += [f"ZQZ{year % 100:02d}.CBT" for year in (feeds.policy_year(today), today.year)]
     settles = settlements(mp, [s for root in FUTURES if root not in SGX for s in listed(root, today)] + december)
 
-    def load(symbol, adjusted=False, contract=True):
+    def load(symbol, read=None):
         for wait in (0, 2, 5):
             time.sleep(wait)
             try:
-                meta, raw = chart(mp, symbol, adjusted)
-                return settled(mp, meta, raw, now, settles.get(symbol)) if contract else bars(mp, meta, raw, now, "US", False)
+                return read() if read else settled(mp, *chart(mp, symbol), now, settles.get(symbol))
             except HTTPError as exc:
                 if exc.code == 404:  # a delivery month Yahoo does not list
                     return None
@@ -408,12 +432,14 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
                             [-100 * x for x in got[1]], "XCME", symbol + got[3])
 
     def fund(symbol):
-        got = load(symbol, True, False)
-        return got and made(symbol, *FUNDS[symbol], dict(asset_class=FUNDS[symbol][0], unit="price"), *got[:2], "XNYS")
+        got = load(symbol, lambda: filled(mp, symbol, True, now))
+        return got and made(symbol, *FUNDS[symbol], dict(asset_class=FUNDS[symbol][0], unit="price"), *got[:2], "XNYS",
+                            loose=got[3])
 
     def vol(symbol):
-        got = load("^" + symbol, contract=False)
-        return got and made(symbol, "Vol", MORE_VOLS[symbol], dict(asset_class="Vol", unit="vol_pt"), *got[:2], "XNYS")
+        got = load("^" + symbol, lambda: filled(mp, "^" + symbol, False, now))
+        return got and made(symbol, "Vol", MORE_VOLS[symbol], dict(asset_class="Vol", unit="vol_pt"), *got[:2], "XNYS",
+                            loose=got[3])
 
     def spread(sid):
         got = mp.fred_series(sid, start.isoformat())

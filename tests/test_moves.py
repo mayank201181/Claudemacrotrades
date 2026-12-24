@@ -213,6 +213,42 @@ def test_forming_session_is_dropped_and_dividends_are_not_moves():
     assert dates[-1] == date(2026, 12, 21) and closes == [99, 99, 99]
 
 
+def test_a_close_yahoo_left_blank_is_filled_and_never_stretches_a_window(monkeypatch):
+    days = [d.astype(object) for d in series([1.0] * 41, "2026-12-23").d]
+    days.remove(date(2026, 11, 26))         # Thanksgiving
+    at = lambda d, h, m=0: int(datetime(d.year, d.month, d.day, h, m, tzinfo=marketpack.NY).timestamp())  # noqa: E731
+    price = {d: 100.0 + i for i, d in enumerate(days)}
+    blank, ex = days[-2], [days[-2]]        # ex: the days from which a dividend of 1% no longer counts
+    now = at(days[-1], 18, 24)
+    meta = dict(exchangeTimezoneName="America/New_York", regularMarketPrice=price[days[-1]],
+                regularMarketTime=at(days[-1], 16), previousClose=price[blank])
+    bars = [(at(d, h, 55), price[d], price[d], price[d], price[d], 9) for d in days[-20:] for h in (9, 15)]
+
+    def read(adjusted, five_minute):
+        close = [None if d == blank else price[d] for d in days]
+        kept = [c and c * (1 if d >= ex[0] else 0.99) for d, c in zip(days, close)]
+        res = dict(timestamp=[at(d, 9, 30) for d in days], meta=meta, indicators=dict(
+            quote=[dict(close=close, volume=[1] * len(days))], adjclose=[dict(adjclose=kept)]))
+        monkeypatch.setattr(marketpack, "get", lambda *a, **k: json.dumps(dict(chart=dict(result=[res]))).encode())
+        monkeypatch.setattr(marketpack, "yahoo_chart", lambda sym, rng, interval: (meta, five_minute if rng == "1mo" else []))
+        dates, closes, _, loose = moves.filled(marketpack, "XLK", adjusted, now)
+        s = core.Series(dict(id="XLK", asset_class="Equities", unit="price"), dates, closes)
+        return moves.row("XLK", "Equities", "X", s, "XNYS", days[-1], loose=loose)["move"], loose
+
+    def true(n):
+        return pytest.approx(100 * (price[days[-1]] / price[days[-1 - n]] - 1), abs=0.001)
+
+    assert read(False, bars) == ([true(n) for n in moves.HORIZONS], False)
+    # Not to be found: no one-day move, and five days are still five sessions.
+    assert read(False, []) == ([None, *(true(n) for n in moves.HORIZONS[1:])], True)
+    # An adjusted fund. The dividend long before the blank does no harm. One next to it leaves the close out.
+    ex[0] = days[0]
+    assert read(True, bars) == ([true(n) for n in moves.HORIZONS], False)
+    ex[0] = days[-1]
+    got, loose = read(True, bars)
+    assert loose and got[0] is None and got[1] == pytest.approx(100 * (price[days[-1]] / (0.99 * price[days[-3]]) - 1), abs=0.001)
+
+
 def ny(day, hour=0, minute=0):
     return int(datetime(2026, 12, day, hour, minute, tzinfo=marketpack.NY).timestamp())
 
@@ -565,7 +601,7 @@ def test_iron_ore_and_the_far_end_of_the_oil_curve(monkeypatch):
             raise HTTPError(symbol, 404, "Not listed yet", {}, None)
         return (days, walk(100), [volume.get(symbol, 1)] * 100)
     monkeypatch.setattr(moves, "settlements", lambda mp, symbols: {s: f"{s} settles" for s in symbols})
-    monkeypatch.setattr(moves, "chart", lambda mp, symbol, adjusted: (symbol, None))
+    monkeypatch.setattr(moves, "chart", lambda mp, symbol: (symbol, None))
 
     def settled(mp, symbol, raw, now, price):
         assert price == f"{symbol} settles"
