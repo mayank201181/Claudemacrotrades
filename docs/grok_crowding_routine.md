@@ -1,5 +1,10 @@
 # Grok Bot routine: weekly crowding check
 
+**As it runs from 24 Dec 2026** (owner's card yes): Sundays 17:00 SGT, bot "Positioning". The list of items comes from the
+newest "THEMES OF THE DAY [Opus" email (up to 10 markets), because the Takeaways named in the prompt below have stopped;
+with no page newer than three days it does the fixed panel of 18 only. A CFTC figure carries its report date and is checked
+against the newest release. No start under 300 X calls left, stop at 250. The text below is the first version, kept for reference.
+
 Paste the prompt below into a Grok Bot routine. Schedule: **Sundays 17:00 SGT**, ahead of the weekly BOOK CHECK
 and the Sunday 20:00 SGT rules change. Also run it by hand the evening before a tier-1 event (FOMC, CPI, NFP, BoJ, ECB).
 Grok Bot needs its Gmail connector, which it uses to read the trade list and to send the result. X search is built in.

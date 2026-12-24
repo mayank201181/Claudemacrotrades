@@ -36,8 +36,9 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Market pack | Claude feeder `trig_01TLpx3Z…` | 06:38 | Drive `market_pack_latest` | both | spec 2.1, R53 last look; section R rates board + YIELD MARKS for R99 (from 19 Dec 2026) |
 | Morning input bundle (read list of every input + dashboard tabs + small Claude scans; same facts for all five) | Claude feeder (feeder thread, `feeder.py bundle`) | 06:46 | Drive `input_bundle_latest` | all five Takeaways | Fable and Opus rule, Gemini prompts, Pipeline Neon; `docs/bundle.md` |
 | Closes snapshot (market pack A + self-check + K: the desk's one set of closes) | Claude feeder (feeder thread, `feeder.py closes`) | 06:04 | Drive `closes_latest` | Gemini Marker, Carbon, Neon, Gemini digests and USD pulses, Pipeline Neon (from 15 Dec, side by side to 21 Dec) | their prompts; `docs/closes.md` |
-| Grok consolidated, crowding, finds | Grok Bot (outside Claude) | 04:42-06:50 | email | both | spec 1.1 feed 5, 1.6, R47 |
+| Grok consolidated, finds; crowding check (Sundays 17:00 only from 27 Dec 2026) | Grok Bot (outside Claude) | 04:42-06:50 | email | both | spec 1.1 feed 5, 1.6, R47 |
 | Email digests | Gemini, ChatGPT (Claude copy off) | 05:32-07:34 | email | both | spec 1.1 feed 4 |
+| Grok X sweeps: bank forecast changes, Asia colour, what the page missed | Grok Bot, Chief of Staff (outside Claude) | 05:40-06:30 and through the day; missed 09:35-10:25 | email, subject starts DESK INPUT | themes page (Opus high, hybrid), Pipeline Neon; Carbon and Neon through the page's list | the page's daily steps; `docs/grok_x_sweeps.md` |
 | DESK INPUT emails | Gemini, ChatGPT, Grok, each its own kind | 06:15-08:10 | email (+ Gemini handoff docs) | both | spec 1.3, loader carry-over step |
 | Peer Takeaways | Gemini Carbon 07:05, Neon 07:20, Pipeline Neon ~06:45; ChatGPT Work | 06:45-07:30 | email | both, second reads | spec 1.3 |
 | Gemini books (brief state, tactical, structural) | Gemini task "Mark macro book and tape" only | 06:10 | Gemini Drive folder | Gemini editions; the Claude books see them only as peer emails | - |
