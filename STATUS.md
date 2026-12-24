@@ -3535,6 +3535,9 @@ a compliance view). Details in `docs/history.md`.
     - Restarting trade ideas: asked once for all books on Tue 29 Dec (item 134).
     CHECKS (scheduled in the thread): each morning Fri 25 to Tue 29 Dec 04:46, 05:46, 07:18, 07:48 and 09:44 SGT (reading, proof, score);
     Sun 27 Dec 20:30 SGT structural book; Wed 30 Dec 09:30 SGT the coverage verdict of item 115.
+    - 24 Dec 22:10 SGT: company and shipping news is weighed like any other story (his card yes 21:55 SGT, Open items 140): in
+      Neon, Carbon, five Gemini reading tasks (saved and read back) and Pipeline Neon (`macro-pipeline-digest` #29, merged, 197
+      tests passed; not run live yet, first use Fri 25 Dec 06:40 SGT). The other topics in the list are unchanged.
 
 137. **Attention list: which side of the range (23 Dec 2026 SGT; owner's ask 19:49 SGT, thread "Add Moves subtab to
     Attention").** He could not tell whether a "Weekly Extreme count" row is extreme on the low or the high side: its percentile
