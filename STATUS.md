@@ -3206,8 +3206,8 @@ a compliance view). Details in `docs/history.md`.
     and "record" claims. About $70 to 100, about 3 points a morning (estimates); 26 points were left at 10:06. Waits for his card.
     HYBRID TRIAL 24 DEC (Gemini reads every item, Opus 5.6 high writes): page finished about 10:20 SGT, 69 items, no Claude helpers, about
     $25 at list prices ($16 measured to 10:05, the rest estimated); shown to him in the thread only, not emailed, not on the dashboard.
-    Reading proof: 808 of 809 parts have a line, 676 with last words confirmed by code, 129 (mostly emails) without a saved original to
-    compare. None of the important facts among 46 taken by hand from 17 transcripts was missing. Own comparison, not blind: of 89 stories
+    Reading proof: 808 of 809 parts have a line, 802 with last words confirmed by code (the emails since 10:28 SGT, against originals
+    that Gemini saved; two compared with Gmail by hand). None of the important facts among 46 taken by hand from 17 transcripts was missing. Own comparison, not blind: of 89 stories
     of the other four pages, 40 are in none of Gemini's finds (mostly the Claude readers' own web searches: Asian primary sources,
     funding markets), 28 were read but left off by Opus, 17 stand only behind a button, 4 in an item's text. Files:
     `themes_new/runs/2026-12-24/hybrid/` (scripts, compare_result.md) and `hybrid_high/` in the project files.
@@ -3406,10 +3406,10 @@ a compliance view). Details in `docs/history.md`.
       the reader took the word "closed" in a reason and in a heading below the last card for a close. Two open trades showed as
       closed from 07:39 to 08:09 SGT; they were put back by hand, and the edition posted again leaves them open. Rollback: the
       stub at 9f5621f.
-    - DONE Wed 23 Dec 22:05 to 23:40 SGT (his asks of 05:24 and 22:24 SGT: 20 or 40 helpers, deep read of all items, the new page
+    - DONE Wed 23 Dec 22:05 to 23:26 SGT (his asks of 05:24 and 22:24 SGT: 20 or 40 helpers, deep read of all items, the new page
       format), first used Thu 24 Dec. Every edition ends its themes with WHAT WAS READ (given, read to the end, not read and why).
       Neon (now 06:50, sends by 07:40) and Carbon (now 07:00, sends by 07:48): 27 readers in waves of ten and 5 checkers. A Gemini app
-      run can start ten helpers at a time. Pipeline Neon (PR #17 there, merged 23:40 SGT): about 45 readers, ALSO NOTED for small
+      run can start ten helpers at a time. Pipeline Neon (PR #17 there, merged 23:26 SGT): about 45 readers, ALSO NOTED for small
       facts; dry run 23:11 SGT: 30 of 30 sources to the end, 1,315 items, 93 themes, 11 minutes, US$14.8 a run (US$4.3 before; about
       US$5 of it goes on the transcript files).
     - NEW, two Gemini app tasks at 05:00 SGT, "Read all transcripts with helpers" and "..., second half": about 40 helpers read every
@@ -3417,6 +3417,21 @@ a compliance view). Details in `docs/history.md`.
       which all three editions read. Test on 23 Dec: 556 transcripts, last words checked against the files; ten helpers and the
       writing take 9 to 14 minutes, hence two tasks. Texts: `gemini_themes_not_trades/transcript_reader.txt` and `_2.txt`.
     - App: the sources of a Gemini theme sit behind a button (PR #933, live 23 Dec 22:42 SGT).
+    - FIRST MORNING WITH HELPERS, Thu 24 Dec: not the full read. The first 05:00 task wrote nothing, so 333 of 552 transcripts reached
+      the editions only through the digests; Neon (06:53, 10 themes) and Carbon (07:39, 31 themes) each used 10 helpers; Pipeline
+      Neon lost its merge at 06:57 SGT to the Gemini API's monthly cap. He raised the cap and bought credit (balance S$266.40 at 09:08).
+    - SINCE THEN, on his asks of 24 Dec (100% read, 40 helpers, many of them checkers): a third Gemini task at 06:00 SGT reads what
+      the two 05:00 tasks left out; the transcript texts were rewritten. `macro-pipeline-digest` PR #21 (merged 09:29 SGT): Pipeline
+      Neon reads with 41 readers, second readers (+154 of 1,286 stories), a second look at unused stories, a check of every draft
+      against its sources (79 of 147 corrected in the dry run) and a last reader. Dry run 09:08 SGT: 86 themes, 19 minutes, US$27.03 a run,
+      so the credit lasts about 6 to 7 runs. `THEMES_CHECK=off` in its workflow drops the checks (about US$11 to 15).
+    - TESTS, not live: Neon and Carbon with four checking rounds. Neon's page has 27 themes (10 that morning), 27 corrections in 392
+      figures checked. Texts are kept in his browser and are saved into the daily tasks only with his yes.
+    - FULL READING BY GEMINI, 24 Dec: 795 items in 809 pieces, 3,810 finds; code confirms the last words of 802 pieces, and 99.5% of the
+      quotes stand word for word in the source. The app runs at most 15 helpers at once, and a chat can stop with work left until it is
+      told to go on. Scripts, rules and README: project files `themes_new/tools/gemini_reads/`. The page written from it: item 134.
+    - PR #22 there is a draft and not needed for now: it would copy a day's mails into a GitHub run file, which the permission check
+      refused; nothing was run.
     - KNOWN, NOT FIXED: Gemini marks one structural trade on spot against its forward entry, so its result reads too high; one
       oil trade is held in the app on the rolling front contract while Gemini names a fixed month, so its mark can jump at the roll.
     - Restarting trade ideas: asked once for all books on Tue 29 Dec (item 134).
@@ -3449,7 +3464,10 @@ a compliance view). Details in `docs/history.md`.
 138. **Verify page and what's-allowed page (24 Dec 2026 SGT; owner's yes 08:48 SGT, thread "Write verify and what's-allowed
     pages").** `docs/verify.md`: what every morning run and live change must pass. `docs/allowed.md`: what needs no asking and
     what does. SPENDING LIMIT, TRIAL (his card yes 24 Dec 09:06 SGT): US$20 a paid job, US$100 in total, ends by itself after 31 Dec
-    SGT. OPEN: on 31 Dec show him the real costs and ask whether to renew. Paid jobs under the limit (date, purpose, cost): none yet.
+    SGT. OPEN: on 31 Dec show him the real costs and ask whether to renew. Paid jobs under the limit (date, purpose, cost): 24 Dec
+    09:08 SGT, Pipeline Neon dry run with checkers, US$27.03, which is over the US$20 for one job (estimated at US$11 to 15 beforehand;
+    he was told 09:52). Total so far US$27.03 of US$100 (a run at
+    08:50 SGT, before the limit began, cost US$11.36).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
