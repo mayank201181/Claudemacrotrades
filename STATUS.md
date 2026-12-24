@@ -1886,6 +1886,14 @@ a compliance view). Details in `docs/history.md`.
     purpose (item 134). No GitHub tab past due, watchdog fresh. PR #911 confirmed live: US, UK and Swiss current accounts
     and UK and Australian portfolio flows read Q3 2026. `analogs.yml` is still red from 08:24 SGT, re-run set for 18:20
     SGT by its own thread (item 85). Bank Indonesia's 2027 meeting dates still not found by search.
+    24 Dec 09:37 SGT repair: Grok, Positioning, marks and trend run current; all four Themes pages of the day are in;
+    `fable`/`opus` rows absent on purpose (item 134). No other tab past due, watchdog fresh. FIXED: (a) the Foreign equity
+    flows job failed 3 of 4 runs since 23 Dec 19:16 UTC (`history_lost`): MUFG now sometimes answers GitHub itself, and read
+    class by class the fund redeemed in October emptied every later Japan total; direct data now goes through the relay's
+    own three buckets (PR #944; equal to the relay file on every day). (b) The BIS data API has answered HTTP 503 since
+    23 Dec, so 189 Countries lines were kept; `countries/bis_bulk.py` reads BIS's own bulk files instead during an outage
+    (PR #945; 69 lines newer in the test, e.g. effective exchange rates to 21 Dec and house prices to Q3 2026).
+    STILL OPEN: the publisher blocks above.
 63. **Peter Brandt Factor trade study (13 Dec 2026; owner's ask, thread on Brandt's trades).** Done in-house, not by
     Astra. Source: the Factor site's media archive (2,057 PDFs, 2016 to Dec 2026, readable without login; the owner
     signed in once in the app browser, saved). 984 trade tranches parsed; yearly round-turn counts and win rates match

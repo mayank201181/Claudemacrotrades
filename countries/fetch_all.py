@@ -32,6 +32,7 @@ class NoCookies(DefaultCookiePolicy):
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'mod'))
 sys.path.insert(0, str(ROOT))
+import bis_bulk
 import derive
 import comparisons
 # FRED times out when sixteen of its CSVs are asked for at once (28 Nov 2026, 39 rows lost): at most two at a time.
@@ -396,7 +397,8 @@ def get_batches(keys, workers, raw):
                 previous=prior.pop('previous_attempts',[])
                 meta['previous_attempts']=previous+[prior]
                 out[k]=(body,meta)
-    return out
+    # A BIS API outage is answered from the same datasets' bulk files (23 Dec 2026: HTTP 503 for days, 189 lines kept).
+    return bis_bulk.fill(out,lambda url:request_body(('GET',url,'{}','null')))
 def atomic_write(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.NamedTemporaryFile('w',dir=path.parent,delete=False,encoding='utf-8') as f:
