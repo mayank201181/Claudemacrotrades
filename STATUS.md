@@ -3188,6 +3188,15 @@ a compliance view). Details in `docs/history.md`.
     3,800-word limit, a nightly list of about 40 market checks by Gemini. About 27% of the week was left at 08:56 for six mornings, so
     a daily Opus high run does not fit before Wed 30 Dec 22:00 SGT unless Gemini takes over most of the reading; the thread "Build
     Gemini-reads, Opus-writes themes page" tries that today. No themes run is scheduled for Fri 25 Dec yet.
+    HYBRID TRIAL 24 DEC (Gemini reads every item, Opus 5.6 high writes): page finished about 10:20 SGT, 69 items, no Claude helpers, about
+    $25 at list prices ($16 measured to 10:05, the rest estimated); shown to him in the thread only, not emailed, not on the dashboard.
+    Reading proof: 808 of 809 parts have a line, 676 with last words confirmed by code, 129 (mostly emails) without a saved original to
+    compare. None of the important facts among 46 taken by hand from 17 transcripts was missing. Own comparison, not blind: of 89 stories
+    of the other four pages, 40 are in none of Gemini's finds (mostly the Claude readers' own web searches: Asian primary sources,
+    funding markets), 28 were read but left off by Opus, 17 stand only behind a button, 4 in an item's text. Files:
+    `themes_new/runs/2026-12-24/hybrid/` (scripts, compare_result.md) and `hybrid_high/` in the project files.
+    OPEN: his answer on a repeat on Fri 25 Dec (card of 24 Dec; proposed: Gemini also searches a fixed list of Asian and funding markets).
+    No daily Gemini reading task is on until he says yes.
     WHAT WAS READ (owner 10:42: "ensure tomorrow onwards everything is read to the end"). On 23 Dec 469 of 810: the rest were 274
     transcripts, 12 central bank and ministry pages, 54 web searches counted as sources and one overwritten digest. Now
     `themes_new/tools/official.py` fetches the official lists beforehand (30 of 37 open; Bank Negara, BSP, RBNZ, Bank of Thailand,
