@@ -1,22 +1,23 @@
 # What's allowed
 
 What Claude threads may do on this desk without asking, and what needs the owner first. The lists restate rules the
-owner has already given. **The spending limit is PROPOSED (24 Dec 2026) and does not apply until the owner says yes;
-until then, ask before any new paid job.**
+owner has already given. **The spending limit is a TRIAL: in force from 24 Dec to 31 Dec 2026 SGT (owner's yes, 24 Dec,
+09:06 SGT). From 1 Jan 2027 ask before any new paid job, unless he has renewed it.**
 
 Only the owner changes this page. A thread may tidy the wording but may not widen it without his words. The page does
 not switch off a safety check: if one blocks a step, stop and ask, never look for a way round it.
 
-## Spending limit: PROPOSED, not in force
+## Spending limit: trial, 24 to 31 Dec 2026
 
 | | Limit |
 |---|---|
 | One paid job (cloud machine, transcription, model API) | US$20 |
-| All such jobs in a calendar month | US$100 |
+| All such jobs in the trial, all threads together | US$100 |
 
 - It covers one-off jobs that finish work already asked for. Jobs already scheduled keep their own cost.
 - Estimate first, stop at the limit, delete the machine at the end, and report the actual cost.
-- Record each job (date, purpose, cost) under Open items in `STATUS.md`, so the month can be added up.
+- Before starting, add up the jobs already listed in `STATUS.md` Open items 138. Afterwards add yours there (date,
+  purpose, cost).
 - It never raises a cap the owner set with a provider, and never covers a new account, subscription or credit purchase.
 - Claude's own weekly usage is separate and is agreed with the owner per week.
 
