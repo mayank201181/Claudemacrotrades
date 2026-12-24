@@ -3481,6 +3481,22 @@ a compliance view). Details in `docs/history.md`.
       gaps. Neon and Carbon: both start at 08:00 SGT (before 07:00), both with second look and checkers; Neon sends by 09:20, Carbon by 09:30.
       Pipeline Neon: `macro-pipeline-digest` PRs #24 and #25, 190 tests pass, no dry run made (over the job limit), first live run Fri 25
       Dec 06:40 SGT. Texts and undo: project files `gemini_themes_not_trades/README.md`.
+    - SINCE 24 DEC, 16:35 SGT (first used Fri 25 Dec): new short texts for Neon and Carbon, on his words of 13:39 SGT (he would rather pick
+      Neon or Carbon than Pipeline Neon; every page in the Opus page's format; highs and lows near the top only with a connected theme).
+      WHY THEY WERE BEHIND: the stories stood in their sources (16 of the 24 that Neon lacked against Pipeline Neon) but ten helpers read
+      them and left them off. NOW both build from one list of all finds of the night, checked by code and sorted by subject, which this
+      thread uploads about 07:50 SGT; every important find must be placed or answered; a layout test in code runs before the email goes
+      out. DEPENDS on that upload until 29 Dec: if Neon or Carbon is picked, it needs a job of its own. TRIALS on the data of 24 Dec, of
+      111 stories, this thread's own count: Carbon 77, Neon 70, 70 and 67 (that
+      morning 59 and 52; Pipeline Neon 71). Three Neon trials: one ran on the Carbon model by mistake, one came out in the old layout (the
+      text named an old skill and the app loaded it), the last on the Neon model passed the layout test in 35 minutes. It still left out
+      currency volatility and funding items in favour of single-share opinions; the live text of 16:35 SGT corrects that, not yet run.
+      Pipeline Neon has the same layout (`macro-pipeline-digest` PR #26); the dashboard reads it (PR #963, `dash-ingest`, live 14:01 SGT).
+    - OLD NEWS IS NOT NEW, his words of 24 Dec 16:21 SGT: a changed bank forecast stands high only when the bank changed it since
+      yesterday's edition; an earlier one, or one without a known date, is one line at the start of "Also seen" and begins with its date;
+      any other old news noticed only today never stands under New. In the Neon and Carbon texts, in `macro-pipeline-digest` PR #27 (merged
+      16:26 SGT, 197 tests pass, no dry run) and in the seven reading and search tasks, which now date a changed forecast by the day of the
+      change and open the broker round-ups. First seen working or not: Fri 25 Dec.
     - NEW GEMINI TASKS, daily from Fri 25 Dec: three market searches at 03:00, 04:00 and 07:00 SGT (37 search jobs, Drive Docs
       `market_search_latest`, `_2`, `_3`), and the full reading for the hybrid page of item 134: transcripts 05:00 (the two tasks above, new
       text), mails 06:00, late items 07:00; the last two end by themselves on 29 Dec. Test of 24 Dec: of 25 important stories that no Gemini
