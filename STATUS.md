@@ -3511,10 +3511,10 @@ a compliance view). Details in `docs/history.md`.
     - PR #22 there is closed without a merge (it would have copied a day's mails into a GitHub run file).
     - KNOWN, NOT FIXED: Gemini marks one structural trade on spot against its forward entry, so its result reads too high; one
       oil trade is held in the app on the rolling front contract while Gemini names a fixed month, so its mark can jump at the roll.
-    - PIPELINE NEON'S START, OPEN: the GitHub token with which the Apps Script bridge starts its runs (06:40, backup 07:05, checks
-      07:50 and 08:20 SGT) expired on 24 Dec 11:12 SGT. Neon and Carbon do not use it. Until he renews it, this thread starts the run at
-      06:40 SGT by hand, first Fri 25 Dec, up to Tue 29 Dec (free test start 24 Dec 16:46 SGT passed); the accuracy check also has its
-      own 09:40 SGT schedule. He has the steps (24 Dec). If he picks Neon or Carbon on 29 Dec, the token has no job left.
+    - PIPELINE NEON'S START, FIXED: the GitHub token with which the Apps Script bridge starts its runs (06:40, backup 07:05, checks
+      07:50 and 08:20 SGT) expired on 24 Dec 11:12 SGT. He renewed it at 17:52; the script started an accuracy check with it at 17:54
+      SGT (free, accepted by GitHub). First own start of the digest: Fri 25 Dec 06:40; this thread looks at 06:58 and starts it only if
+      no run is there. If he picks Neon or Carbon on 29 Dec, the token has no job left.
     - Restarting trade ideas: asked once for all books on Tue 29 Dec (item 134).
     CHECKS (scheduled in the thread): each morning Fri 25 to Tue 29 Dec 04:46, 05:46, 07:18, 07:48 and 09:44 SGT (reading, proof, score);
     Sun 27 Dec 20:30 SGT structural book; Wed 30 Dec 09:30 SGT the coverage verdict of item 115.
