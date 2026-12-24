@@ -7,6 +7,8 @@ stale in October 2026. Code that is deployed or running must be on `main` in the
 would change something live and has not been deployed stays open, and is listed under Open items in `STATUS.md`.
 
 - Branch from `main`.
+- Before calling a live change or a morning run done, pass `docs/verify.md`. What needs no asking, and what does:
+  `docs/allowed.md`.
 - This repo is public: never commit trade, theme or digest data, or tokens.
 - Second review by Codex (owner's yes, 13 Dec 2026): before merging a pull request that touches live code
   (`supabase/`, `site/`, `scripts/`, `.github/workflows/`, or the data-job folders listed in `AGENTS.md`), post a PR
