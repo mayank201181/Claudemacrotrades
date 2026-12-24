@@ -1,0 +1,31 @@
+{
+  "window": "23 Dec close to 8 Jan close, 2005-25 starts",
+  "null": {
+    "n_assets": 23,
+    "draws": 2000,
+    "seed": 20261224,
+    "best": "USDCNH",
+    "observed_max_pp": 57.28421618714709,
+    "max_ge": 11,
+    "selection_p": 0.005997001499250375,
+    "common_min": 47,
+    "common_max": 221
+  },
+  "factor": {
+    "n_years": 7,
+    "years": [
+      2012,
+      2016,
+      2017,
+      2018,
+      2019,
+      2021,
+      2025
+    ],
+    "n_pairs": 17,
+    "pc1_pct": 53.032686056608824,
+    "effective": 2.9400835426880016,
+    "region_corr": 0.40981515153998527,
+    "n_cross": 72
+  }
+}

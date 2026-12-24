@@ -1,0 +1,301 @@
+[
+  {
+    "topic": "D10b | USDCNH year-turn touches",
+    "headline": "USDCNH, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 11/15 and 2/15. Excess gap +57.3 pp, p=0.002, BH q=0.046.",
+    "n": 15,
+    "base_rate": "All 3,719 other starts of equal length in eligible years. L 32.1%, H 29.4%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +40.1 pp on 14 turns. After two best years removed +48.4 pp (n=13).",
+    "assets": [
+      "USDCNH"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "A",
+    "why_rejected": "Passed all three frozen checks. Only four early turns. All five nearest hit L at 1 EM, just one at 1%. The late gap is still +52.2 pp (n=11)."
+  },
+  {
+    "topic": "D10b | USDNOK year-turn touches",
+    "headline": "USDNOK, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 10/21 and 4/21. Excess gap +33.1 pp, p=0.019, BH q=0.109.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 30.1%, H 34.6%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +32.2 pp on 21 turns. After two best years removed +24.5 pp (n=19).",
+    "assets": [
+      "USDNOK"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "B",
+    "why_rejected": "Largest minimum gap in G10, but q=0.109 misses. Only 9/21 end lower. L/H is 7/0 through 31 Dec and 9/9 in January (n=21 each)."
+  },
+  {
+    "topic": "D10b | USDTWD year-turn touches",
+    "headline": "USDTWD, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 13/17 and 2/17. Excess gap +38.1 pp, p=0.015, BH q=0.109.",
+    "n": 17,
+    "base_rate": "All 3,113 other starts of equal length in eligible years. L 53.5%, H 26.9%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Fed noon marks and asynchronous Yahoo ranges. Closing residual gap +36.2 pp on 17 turns. After two best years removed +31.0 pp (n=15).",
+    "assets": [
+      "USDTWD"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "B",
+    "why_rejected": "13/17 L hits look strong. Ordinary starts already favour L by 26.6 pp (n=3,113) and q=0.109. Above the 200-day mean, Δ is −0.6 pp (n=8). Four of five neighbours hit L."
+  },
+  {
+    "topic": "D10b | USDIDR year-turn touches",
+    "headline": "USDIDR, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 11/16 and 3/16. Excess gap +32.6 pp, p=0.045, BH q=0.131.",
+    "n": 16,
+    "base_rate": "All 3,419 other starts of equal length in eligible years. L 54.1%, H 36.7%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. ECB reference marks and asynchronous Yahoo ranges. Closing residual gap +45.5 pp on 16 turns. After two best years removed +21.1 pp (n=14).",
+    "assets": [
+      "USDIDR"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "B",
+    "why_rejected": "The +45.5 pp residual (n=16) survives the hedge. q=0.131 misses and the range screen loses five of 21 turns. Four of five neighbours hit L."
+  },
+  {
+    "topic": "D10b | USDKRW year-turn touches",
+    "headline": "USDKRW, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 11/18 and 4/18. Excess gap +26.6 pp, p=0.117, BH q=0.270.",
+    "n": 18,
+    "base_rate": "All 4,089 other starts of equal length in eligible years. L 43.4%, H 31.1%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. ECB reference marks and asynchronous Yahoo ranges. Closing residual gap +21.0 pp on 18 turns. After two best years removed +17.2 pp (n=16).",
+    "assets": [
+      "USDKRW"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "15/18 hit 1% lower, but p=0.117 at 1 EM. The gap is +52.4 pp through 31 Dec (n=19) and −20.5 in January (n=18). All five neighbours hit L."
+  },
+  {
+    "topic": "D10b | USDSGD year-turn touches",
+    "headline": "USDSGD, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 11/21 and 4/21. Excess gap +31.4 pp, p=0.042, BH q=0.131.",
+    "n": 21,
+    "base_rate": "All 5,410 other starts of equal length in eligible years. L 33.0%, H 31.0%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +18.7 pp on 21 turns. After two best years removed +23.0 pp (n=19).",
+    "assets": [
+      "USDSGD"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "B",
+    "why_rejected": "Both halves exceed +27 pp (n=10/11), but q=0.131. Above the 200-day mean, Δ slips to −1.7 pp (n=9). Low RV still gives +52.2 (n=9)."
+  },
+  {
+    "topic": "D10b | USDINR year-turn touches",
+    "headline": "USDINR, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 10/20 and 4/20. Excess gap +33.7 pp, p=0.037, BH q=0.131.",
+    "n": 20,
+    "base_rate": "All 4,790 other starts of equal length in eligible years. L 32.3%, H 35.9%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. ECB reference marks and asynchronous Yahoo ranges. Closing residual gap +22.0 pp on 20 turns. After two best years removed +24.1 pp (n=18).",
+    "assets": [
+      "USDINR"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "B",
+    "why_rejected": "Early +51.8 pp (n=10) falls to +15.4 (n=10), q=0.131. Below the 200-day mean the gap is +69.7 pp (n=6)."
+  },
+  {
+    "topic": "D10b | USDSEK year-turn touches",
+    "headline": "USDSEK, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 11/21 and 3/21. Excess gap +41.4 pp, p=0.005, BH q=0.057.",
+    "n": 21,
+    "base_rate": "All 5,388 other starts of equal length in eligible years. L 30.7%, H 34.0%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +13.6 pp on 21 turns. After two best years removed +33.6 pp (n=19).",
+    "assets": [
+      "USDSEK"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "A",
+    "why_rejected": "Passed all three frozen checks. Ex-DXY keeps +13.6 pp (n=21). The 24–31 Dec gap of +54.4 flips to −26.9 in January (n=21 each). Just 10/21 finish lower."
+  },
+  {
+    "topic": "D10b | AUDUSD year-turn touches",
+    "headline": "AUDUSD, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 10/21 and 3/21. Excess gap +35.4 pp, p=0.033, BH q=0.131.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 31.6%, H 33.7%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +43.0 pp on 21 turns. After two best years removed +27.5 pp (n=19).",
+    "assets": [
+      "AUDUSD"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "B",
+    "why_rejected": "17/21 hit 1% L. The late gap falls to +11.6 pp (n=11), q=0.131. Today’s high-RV bucket gives −10.6 (n=8), despite +43.0 ex-DXY (n=21)."
+  },
+  {
+    "topic": "D10b | USDJPY year-turn touches",
+    "headline": "USDJPY, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 7/21 and 4/21. Excess gap +13.9 pp, p=0.249, BH q=0.330.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 32.6%, H 32.2%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +15.6 pp on 21 turns. After two best years removed +5.3 pp (n=19).",
+    "assets": [
+      "USDJPY"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "Both halves lean L (n=10/11), but p=0.249 and both earlier samples point H. Prior DXY strength still gives +44.6 pp (n=9)."
+  },
+  {
+    "topic": "D10b | EURCHF year-turn touches",
+    "headline": "EURCHF, 23 Dec close to 8 Jan close, 2005–25 starts. base lower/higher at 1 EM in 7/21 and 3/21. Excess gap +16.4 pp, p=0.229, BH q=0.330.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 32.7%, H 30.0%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Cross control, no direct USD direction. After two best years removed +7.4 pp (n=19).",
+    "assets": [
+      "EURCHF"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "EUR ended lower 14/21 times. p=0.229 and the early range check turns negative. The +19.6 pp residual (n=21) favours CHF."
+  },
+  {
+    "topic": "D10b | GBPUSD year-turn touches",
+    "headline": "GBPUSD, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 7/21 and 5/21. Excess gap +11.4 pp, p=0.258, BH q=0.330.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 31.7%, H 33.6%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +7.4 pp on 21 turns. After two best years removed +1.2 pp (n=19).",
+    "assets": [
+      "GBPUSD"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "14/21 hit 1% L. p=0.258 and deleting two years leaves little. The median still favours GBP by 0.40% (n=21)."
+  },
+  {
+    "topic": "D10b | EURGBP year-turn touches",
+    "headline": "EURGBP, 23 Dec close to 8 Jan close, 2005–25 starts. base lower/higher at 1 EM in 8/21 and 6/21. Excess gap +13.9 pp, p=0.335, BH q=0.385.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 29.7%, H 34.0%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Cross control, no direct USD direction. After two best years removed +2.8 pp (n=19).",
+    "assets": [
+      "EURGBP"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "EUR fell 1% in 9/21 turns, but first touches split 6/6 at 1 EM (n=21), p=0.335. EUR still ended lower in 13/21."
+  },
+  {
+    "topic": "D10b | NZDUSD year-turn touches",
+    "headline": "NZDUSD, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 9/21 and 5/21. Excess gap +20.1 pp, p=0.130, BH q=0.272.",
+    "n": 21,
+    "base_rate": "All 5,405 other starts of equal length in eligible years. L 33.0%, H 34.0%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +24.1 pp on 21 turns. After two best years removed +10.6 pp (n=19).",
+    "assets": [
+      "NZDUSD"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "15/21 ended L. The late gap shrinks to +2.5 pp (n=11), p=0.130. Ex-DXY retains +24.1 pp (n=21)."
+  },
+  {
+    "topic": "D10b | USDMYR year-turn touches",
+    "headline": "USDMYR, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 11/18 and 4/18. Excess gap +20.7 pp, p=0.152, BH q=0.291.",
+    "n": 18,
+    "base_rate": "All 3,677 other starts of equal length in eligible years. L 52.4%, H 34.2%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. ECB reference marks and asynchronous Yahoo ranges. Closing residual gap +38.3 pp on 18 turns. After two best years removed +8.7 pp (n=16).",
+    "assets": [
+      "USDMYR"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "Late +41.2 pp (n=9) rests on early +0.3 (n=9), p=0.152. Today’s above-mean bucket is −10.2 (n=9), despite +38.3 ex-DXY (n=18)."
+  },
+  {
+    "topic": "D10b | USDCAD year-turn touches",
+    "headline": "USDCAD, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 8/21 and 6/21. Excess gap +11.9 pp, p=0.216, BH q=0.330.",
+    "n": 21,
+    "base_rate": "All 5,410 other starts of equal length in eligible years. L 30.5%, H 32.8%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +12.3 pp on 21 turns. After two best years removed +1.7 pp (n=19).",
+    "assets": [
+      "USDCAD"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "Late +22.7 pp (n=11), but the early gap is zero (n=10), p=0.216. No L among five neighbours. The older close-only sample favours CAD."
+  },
+  {
+    "topic": "D10b | EURJPY year-turn touches",
+    "headline": "EURJPY, 23 Dec close to 8 Jan close, 2005–25 starts. base lower/higher at 1 EM in 7/21 and 7/21. Excess gap −2.7 pp, p=0.732, BH q=0.765.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 34.3%, H 31.6%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Cross control, no direct USD direction. After two best years removed −12.2 pp (n=19).",
+    "assets": [
+      "EURJPY"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "D",
+    "why_rejected": "EUR ended lower 13/21 times, but touches tie 7/7 (n=21) and both halves trail normal (n=10/11). Only the +14.8 pp residual (n=21) supports L."
+  },
+  {
+    "topic": "D10b | USDTHB year-turn touches",
+    "headline": "USDTHB, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 11/20 and 7/20. Excess gap +17.0 pp, p=0.189, BH q=0.330.",
+    "n": 20,
+    "base_rate": "All 5,106 other starts of equal length in eligible years. L 35.4%, H 32.4%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +10.4 pp on 20 turns. After two best years removed +5.9 pp (n=18).",
+    "assets": [
+      "USDTHB"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "Late +36.1 pp (n=11) reverses early −6.4 (n=9), p=0.189. The low-volatility bucket still gives +21.2 pp (n=11)."
+  },
+  {
+    "topic": "D10b | EURUSD year-turn touches",
+    "headline": "EURUSD, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 7/21 and 6/21. Excess gap +4.7 pp, p=0.294, BH q=0.356.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 32.6%, H 32.6%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap −11.0 pp on 21 turns. After two best years removed −6.3 pp (n=19).",
+    "assets": [
+      "EURUSD"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "1% touches tie 13/13 (n=21). The +33.1 pp gap through 31 Dec reverses to −57.5 in January (n=21 each). Ex-DXY is negative. The earlier range gap favours EUR (n=6)."
+  },
+  {
+    "topic": "D10b | USDCHF year-turn touches",
+    "headline": "USDCHF, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 10/21 and 7/21. Excess gap +10.3 pp, p=0.255, BH q=0.330.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 34.2%, H 30.2%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Closing residual gap +9.6 pp on 21 turns. After two best years removed +0.2 pp (n=19).",
+    "assets": [
+      "USDCHF"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "Late +31.5 pp (n=11) reverses early −13.1 (n=10). The 24 Dec–8 Jan gap is −4.3 pp (n=21). W1 still has 10/21 L-first outcomes."
+  },
+  {
+    "topic": "D10b | AUDNZD year-turn touches",
+    "headline": "AUDNZD, 23 Dec close to 8 Jan close, 2005–25 starts. base lower/higher at 1 EM in 6/21 and 5/21. Excess gap +4.2 pp, p=0.352, BH q=0.385.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 35.3%, H 34.7%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Cross control, no direct USD direction. After two best years removed −6.2 pp (n=19).",
+    "assets": [
+      "AUDNZD"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "C",
+    "why_rejected": "Early AUD-down +27.2 pp (n=10) flips to −16.7 (n=11). Both the residual and deletion checks fail. Six of 21 touch L first against four H."
+  },
+  {
+    "topic": "D10b | AUDJPY year-turn touches",
+    "headline": "AUDJPY, 23 Dec close to 8 Jan close, 2005–25 starts. base lower/higher at 1 EM in 6/21 and 8/21. Excess gap −11.3 pp, p=0.773, BH q=0.773.",
+    "n": 21,
+    "base_rate": "All 5,425 other starts of equal length in eligible years. L 33.1%, H 31.3%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Cross control, no direct USD direction. After two best years removed −22.6 pp (n=19).",
+    "assets": [
+      "AUDJPY"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "D",
+    "why_rejected": "AUD ends lower just 8/21 times and the test favours H in both halves (n=10/11). The small +1.3 pp residual (n=21) offers little support."
+  },
+  {
+    "topic": "D10b | DXY year-turn touches",
+    "headline": "DXY, 23 Dec close to 8 Jan close, 2005–25 starts. USD lower/higher at 1 EM in 9/21 and 5/21. Excess gap +19.8 pp, p=0.097, BH q=0.248.",
+    "n": 21,
+    "base_rate": "All 5,212 other starts of equal length in eligible years. L 32.2%, H 32.9%.",
+    "caveat": "Some 2005–25 turns were seen in D10. Overlapping controls. Index daily proxy, no self-hedge. After two best years removed +10.1 pp (n=19).",
+    "assets": [
+      "DXY"
+    ],
+    "as_of": "2026-12-23",
+    "grade": "B",
+    "why_rejected": "p=0.097 before adjustment, q=0.248 after it. December gives +33.5 pp then January −43.0 (n=21 each). The index still shows the shared December move."
+  }
+]
