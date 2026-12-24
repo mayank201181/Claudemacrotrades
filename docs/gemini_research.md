@@ -1,4 +1,4 @@
-# Gemini research desk (trial, 17-24 Dec 2026)
+# Gemini research desk (trial 17-24 Dec 2026, kept)
 
 Owner's ask, 17 Dec 2026 (thread "Give Gemini daily macro research work"): use the large Gemini Ultra allowance for
 daily macro research the desk does not cover yet, with as little Claude usage as possible, and judge after about a
@@ -28,8 +28,8 @@ identical to the built file before Create (created from the Claude desktop built
 | Sat | TD6 commodity balances | BU6 Europe and UK components |
 | Sun | TD7 global cycle and regime map | BU7 EM Asia and Australia domestic |
 
-Each Doc: HEADLINE, PRIOR RESEARCH (his 28 Nov rule), 5-8 FINDINGS (evidence with URL and as-of, vs consensus/priced,
-implication, candidate expression, invalidation, confidence, NEW/KNOWN), WHAT THE DESK MAY BE MISSING, QUESTIONS TO
+Each Doc: HEADLINE, PRIOR RESEARCH (his 28 Nov rule), 3-8 FINDINGS (evidence with URL and as-of, vs consensus/priced,
+why it matters, what would change it, confidence, NEW/ADDS DETAIL/KNOWN), WHAT THE DESK MAY BE MISSING, QUESTIONS TO
 TEST (for the Codex daily batch, which does the testing; Gemini does no backtests).
 
 ## Boundaries (no duplication)
@@ -38,9 +38,17 @@ TEST (for the Codex daily batch, which does the testing; Gemini does no backtest
 - Codex daily batch (Dnn) does the quantitative scans and tests; GRES QUESTIONS TO TEST are candidate Dnn topics.
 
 ## Readers
-- Input bundle section 1 READ LIST lists the newest two Docs as optional reading (trial). No rule wires them into a
-  Takeaways during the trial (owner's principle: wired in only once useful).
+- Input bundle section 1 READ LIST lists the newest two Docs as optional reading. No rule wires them into an
+  edition.
 
-## Review, Thu 24 Dec 2026
-Score the 14 Docs: delivered on time, findings with real URLs (sample-check), NEW share, any finding that would have
-changed a card or theme. Keep (and propose a rule) or pause.
+## Review, Thu 24 Dec 2026: kept, with fixes (owner's card yes, 10:52 SGT)
+All 14 scheduled Docs landed between 02:04 and 03:33 SGT. 5 of 15 were read in full; 7 sources opened and compared, all
+matched (one small overstatement), 3 would not open. Several component findings appear in none of the desk's own editions
+or feeds of 17 to 24 Dec; the big headlines overlapped.
+Changes to both prompts, first used Fri 25 Dec:
+- Information only: no trade expression, lean or invalidation level (STATUS item 134).
+- Official source first; a number from a news report or aggregator is marked SECONDARY.
+- Before writing, each run reads the newest `inbox_sweep_latest`, `brief_state_current` and its own last Doc on the topic,
+  and leaves out what they already say. NEW now needs a reason; ADDS DETAIL is the middle label.
+- Every deadline it names is checked for a change on the day.
+- 3 to 8 findings instead of 5 to 8.
