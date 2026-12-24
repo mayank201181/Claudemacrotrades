@@ -2640,8 +2640,10 @@ a compliance view). Details in `docs/history.md`.
     opened and compared, all matched (one small overstatement); 3 would not open. Several component findings appear in none of the
     desk's editions or feeds of 17 to 24 Dec; the big headlines overlap. "NEW" is Gemini's own label and too generous. Trade
     expressions no longer fit item 134. One themes run of 24 Dec leaned on a Doc for a source it could not open.
-    OPEN: his keep-or-pause card (24 Dec; recommended: keep, with both prompts rewritten: no trade ideas, official sources first,
-    only what the desk lacks). Both tasks run unchanged until he answers.
+    KEPT, with fixes (his card yes, 24 Dec 10:52 SGT). Both prompts changed in Gemini about 11:00 SGT and read back equal to
+    `scripts/gemini_research/built/` after a reload (PR #951): information only, official sources first, skip what the desk
+    already has, check that event dates still stand. Times unchanged.
+    CHECK Fri 25 Dec 09:00 SGT: the first two Docs under the new prompts.
 
 103. **Deep dives tab + highlight layout (17 Dec 2026 SGT; owner's ask, thread "Add Deep dives tab and highlight
     formatting").** New app tab "Deep dives" after Trades: every deep dive email newest first, the call log on top
