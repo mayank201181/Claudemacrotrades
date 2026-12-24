@@ -2636,7 +2636,12 @@ a compliance view). Details in `docs/history.md`.
     plumbing, China, Japan, fiscal supply, trade/geopolitics, commodities, regime map; US inflation and labour
     components, Asia exports, corporate read-through, housing/credit, Europe, EM Asia). New dated Doc per run in Drive
     folder "Gemini research desk"; listed in the input bundle read list as optional; no rule. `docs/gemini_research.md`.
-    OPEN: review Thu 24 Dec (keep and propose a rule, or pause).
+    REVIEW Thu 24 Dec: all 14 scheduled Docs landed, 02:04 to 03:33 SGT. 5 of 15 read in full (the test run included); 7 sources
+    opened and compared, all matched (one small overstatement); 3 would not open. Several component findings appear in none of the
+    desk's editions or feeds of 17 to 24 Dec; the big headlines overlap. "NEW" is Gemini's own label and too generous. Trade
+    expressions no longer fit item 134. One themes run of 24 Dec leaned on a Doc for a source it could not open.
+    OPEN: his keep-or-pause card (24 Dec; recommended: keep, with both prompts rewritten: no trade ideas, official sources first,
+    only what the desk lacks). Both tasks run unchanged until he answers.
 
 103. **Deep dives tab + highlight layout (17 Dec 2026 SGT; owner's ask, thread "Add Deep dives tab and highlight
     formatting").** New app tab "Deep dives" after Trades: every deep dive email newest first, the call log on top
