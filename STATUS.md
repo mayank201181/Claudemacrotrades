@@ -83,7 +83,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Daily Macro Takeaways [Opus 5.6] — spec v1 | `trig_01CWYwDisnMpHgVryxcx8ZDy` | 07:03 daily | claude-opus-5-6 | fresh | **OFF** since 23 Dec 05:25 SGT, item 134 | loader for Drive `opus_mt_spec_v1`; second book, same instructions as Fable since 22 Dec (R107) |
 | Fable MT watchdog 09:02 | `trig_01En26Xiwep91rAGjtWF68d2` | 09:02 daily since 14 Dec (07:50 until 13 Dec; moved because R83 lets the run work to 09:00; its prompt can only be edited from its own thread and still names 07:45) | not set | thread | **OFF** since 23 Dec 05:25 SGT, item 134 | refires a dead Fable run, Fable only; reports a missing Opus edition |
 | Takeaways completeness backstop | `trig_01UCRtdjq2eqKfoeB8kC84vn` | 09:12 daily (first real run Tue 15 Dec) | not set | fresh | **OFF** since 23 Dec 05:25 SGT, item 134 | runs `scripts/fable_gate/completeness_check.py` (project copy `fable_gate/`) on both editions; on FAIL fires a same-morning complete edition once; log `fable_gate/backstop_log.tsv`; posts only if the complete edition still fails |
-| Compare Fable and Opus themes | `trig_01BgLshNuFKd14vmr384xCGV` | 09:41 daily to 3 Jan 2027 | not set (thread on claude-opus-5-6) | thread | on | writes `dash.edition_compare` for Themes, Comparison; method in project files `edition_compare/README.md`; switch off after the 3 Jan run |
+| Compare Fable and Opus themes | `trig_01BgLshNuFKd14vmr384xCGV` | 09:41 daily | not set (thread on claude-opus-5-6) | thread | off since 24 Dec 2026 | wrote `dash.edition_compare` for Themes, Comparison; off because Fable stopped and only one edition runs; switch on again only when two versions run side by side; method in project files `edition_compare/README.md` |
 | Schedule watchdog | `trig_011jGxSWWpUUnmSYZm8oH2uw` | 07:43, 12:43, 23:43 daily | claude-opus-5-6 | fresh | on | never listed here before 9 Dec |
 | Schedule watchdog — backstop | `trig_01JU2w4qen7ADTgy7ivJpTYs` | 18:47 daily | claude-opus-5-6 | fresh | on | never listed here before 9 Dec |
 | Macro Desk scorer | `trig_01BbvwRoPCZtxzMeZfuqmUFX` | 09:57 daily | claude-opus-5-6 | fresh | on | stance calls and `dash.refresh_scores()` |
@@ -3064,8 +3064,8 @@ a compliance view). Details in `docs/history.md`.
     themes and smaller items, a tally per day, and topics where the two make a different call. Items newer than the other
     edition are listed apart and not counted. Rows sit in `dash.edition_compare` (migration 050, applied), written by the 09:41 SGT task on
     Opus 5.6. Neither Takeaways may read them. Test: `tests/compare_view.test.cjs`.
-    OPEN: half-time tally Wed 30 Dec; verdict Sat 2 Jan for his choice of Fable, Opus or both; last row Sun 3 Jan, then
-    switch the task off.
+    CLOSED 24 Dec: he stopped Fable, and the four-page run of that day is in the view (not a blind count; the ranking came from
+    another model). The 09:41 SGT task is off; no tally on 30 Dec and no verdict on 2 Jan are due.
 132. **Zero wrong numbers in the Takeaways (22 Dec; owner's ask, thread "Stop wrong numbers reaching the Takeaways").**
     Cause: USDJPY 1Y vol 4.94% was four DTCC prints that the Vol brief ranked as an extreme; the hedge line was read
     the wrong way (R110 fixed the rule's example); "did not bounce" was 1 of 8.
