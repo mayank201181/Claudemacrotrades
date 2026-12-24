@@ -133,3 +133,26 @@ def test_unconfirmed_stale_class_holds_the_relay(monkeypatch):
     monkeypatch.setattr(mufg_relay, 'BUCKETS', {'us': ('Japan', 'us', 'no')})
     doc = mufg_relay.build(get=lambda url: b'')
     assert doc['as_of'] == '2026-10-07' and doc['closed'] == 0
+
+
+def test_direct_mufg_answer_is_published_in_the_same_buckets(monkeypatch):
+    # 23-24 Dec 2026: MUFG answered the runner itself. Class by class, the fund redeemed
+    # in October left every later total empty and the build stopped with history_lost.
+    import pandas as pd
+    from flows import mufg, mufg_relay, sources
+    cat = expansion.catalogue(sources.ROOT / 'mufg.csv')
+    closed = {r['id']: r['last_report'] for r in expansion.catalogue(sources.ROOT / 'mufg_closed.csv')}
+    def parse(raw, f):
+        days = pd.bdate_range('2025-01-06', closed.get(f['id'], '2026-12-22'))
+        return pd.DataFrame({'nav': 100., 'tr': 100., 'cash': 0., 'assets': 5e10}, index=days)
+    monkeypatch.setattr(mufg, 'parse', parse)
+    monkeypatch.setattr(expansion.requests, 'get', lambda *a, **k: (_ for _ in ()).throw(OSError()))
+    funds, frames, status = expansion.add_optional([], {}, cat, lambda url: b'')
+    assert [f['id'] for f in funds] == ['mufg_relay_us', 'mufg_relay_hedged', 'mufg_relay_global']
+    assert set(frames) == {f['id'] for f in funds}
+    assert status == {'registered': 41, 'failed': 0, 'refused': False}
+    assert all(str(q.index[-1].date()) == '2026-12-22' for q in frames.values())
+    bucket = mufg_relay.build(get=lambda url: b'')['buckets']['us']
+    want = bucket['rows']
+    assert funds[0]['members'] == bucket['classes']
+    assert [d.date().isoformat() for d in frames['mufg_relay_us'].index] == [r[0] for r in want]
