@@ -2,6 +2,9 @@
 // age of the news, text open. The edition's section 3 carries the group headings NEW / SECOND DAY / THIRD TO FIFTH DAY /
 // RUNNING LONGER and a headline "THEME <n>: ..." per theme. An edition without them (every one before 23 Dec) returns null,
 // and app.js draws it the way it always has. The text comes from dash.feeds, cleaned at ingest.
+// From 25 Dec 2026 the email itself starts with that page, in the same order for every edition ("Themes of the day", <h3>
+// groups with a count, items numbered through as <p><b>12. headline</b> text<br>small line</p>), and carries the trade book,
+// the closes and the questions under it: pageOf() reads that one.
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const flat = (n) => (n?.textContent || '').replace(/\s+/g, ' ').trim();
@@ -169,10 +172,82 @@
     return tidy(d).innerHTML;
   }
 
+  // --- the page layout since 25 Dec 2026 ---
+  const NUM = /^\s*(\d{1,3})\.\s+/;
+  const FOLDS = /^(?:NEXT 48 HOURS|MOVED AT LEAST|WHAT WAS READ)\b/i;
+  const SHORT = [[/^New\b/i, 'New'], [/^Forecasts\b/i, 'Changed forecasts'], [/^Second day/i, 'Second day'], [/^Third to fifth/i, 'Third to fifth day'],
+    [/^Running longer/i, 'Running longer'], [/^Other records/i, 'Records, highs and lows'], [/^Also seen/i, 'Also seen']];
+  // One numbered paragraph: number, headline, text, and the small line, which starts at the last line break.
+  function numbered(p) {
+    if (!/^(P|DIV|LI)$/.test(p.nodeName) || !NUM.test(flat(p))) return null;
+    const n = flat(p).match(NUM)[1], d = document.createElement('div');
+    d.appendChild(p.cloneNode(true)); const t = firstText(d); t.nodeValue = t.nodeValue.replace(NUM, '');
+    const line = d.firstChild, head = line.querySelector('b,strong');
+    const title = head && firstText(line) && head.contains(firstText(line)) ? flat(head) : '';
+    if (title) head.remove();
+    const brs = [...line.querySelectorAll('br')], br = brs[brs.length - 1], small = document.createElement('p');
+    if (br) { const r = document.createRange(); r.setStartAfter(br); r.setEnd(line, line.childNodes.length); small.appendChild(r.extractContents()); br.remove(); }
+    return { n, title, text: tidy(line), small: tidy(small) };
+  }
+  // Groups of numbered items, and the parts without numbers (calendar, data, moves, what was read); null for another layout.
+  function pageOf(html) {
+    if (!/THEMES OF THE DAY/i.test(html || '')) return null;
+    const box = document.createElement('div'); box.innerHTML = html;
+    const h3 = box.querySelectorAll('h3'); if (!h3.length) return null;
+    const lead = document.createElement('div'), groups = [], parts = [];
+    let cur = null;
+    const walk = (el) => {
+      for (const c of [...el.childNodes]) {
+        if (blank(c)) continue;
+        if (c.nodeName === 'H3') { cur = { label: flat(c).replace(/\s*\(\d+\)$/, ''), items: [], rest: document.createElement('div') }; groups.push(cur); continue; }
+        if (c.nodeType === 1 && c.querySelector('h3')) { walk(c); continue; }
+        const it = cur && c.nodeType === 1 ? numbered(c) : null;
+        if (it) cur.items.push(it);
+        else if (cur) cur.rest.appendChild(c.cloneNode(true));
+        else if (!/^THEMES OF THE DAY\W*$/i.test(flat(c))) lead.appendChild(c.cloneNode(true));
+      }
+    };
+    walk(box);
+    if (!groups.some((g) => g.items.length)) return null;
+    for (const g of groups.filter((x) => !x.items.length)) if (flat(g.rest)) parts.push({ label: g.label, body: tidy(g.rest) });
+    return { lead: tidy(lead), groups: groups.filter((g) => g.items.length).map((g) => ({ ...g, rest: tidy(g.rest) })), parts };
+  }
+  function pageItem(t, canGo) {
+    const body = document.createElement('div');
+    if (flat(t.small)) { t.small.className = 'gt-meta'; body.appendChild(t.small); }
+    foldSources(body);
+    const line = body.querySelector('.gt-meta'), w = line && document.createTreeWalker(line, 4);
+    for (let x = w?.nextNode(); x; x = w.nextNode()) {
+      const m = x.nodeValue.match(/(^|·\s*)Attention\s*:\s*/);
+      if (!m || !canGo) continue;
+      const b = document.createElement('button'), rest = x.splitText(m.index + m[1].length);
+      b.type = 'button'; b.className = 'pill tt-att'; b.dataset.gtGo = 'attention'; b.title = 'Open the Attention tab'; b.textContent = 'Attention';
+      rest.nodeValue = ` ${rest.nodeValue.slice(m[0].length - m[1].length)}`; rest.parentNode.insertBefore(b, rest); break;
+    }
+    return `<article class="tt-item gt-item"><p class="tt-text"><span class="tt-n">${esc(t.n)}</span> ${t.title ? `<b>${esc(t.title)}</b> ` : ''}${t.text.innerHTML}</p>${
+      body.childNodes.length ? `<div class="tt-text gt-body">${body.innerHTML}</div>` : ''}</article>`;
+  }
+  function pageHtml(p, r, rest, { many, uid, canGo }) {
+    const key = `${String(r.source || 'g').replace(/[^a-z0-9_-]/gi, '')}-${uid}`, total = p.groups.reduce((a, g) => a + g.items.length, 0);
+    const short = (l) => SHORT.find(([re]) => re.test(l))?.[1] || l;
+    const fold = (title, body) => `<details class="card tt-fold"><summary><b>${esc(title)}</b></summary><div class="rich small">${body}</div></details>`;
+    return `${many ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
+      <div class="tt-head"><h2 class="sec">Themes of the day</h2>${flat(p.lead) ? `<div class="muted small">${p.lead.innerHTML}</div>` : ''}
+        <nav class="tt-jump" aria-label="Jump to a group">${p.groups.map((g, i) => `<button type="button" class="pill" data-gt-jump="gt-${key}-${i}">${esc(short(g.label))} <b>${g.items.length}</b></button>`).join('')}<span class="muted small">${total} items</span></nav></div>
+      ${p.parts.filter((x) => FOLDS.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('')}
+      ${p.groups.map((g, i) => `<section class="card tt-group" id="gt-${key}-${i}"><h3>${esc(g.label)} <span class="muted small">${g.items.length}</span></h3>${
+        flat(g.rest) ? `<div class="muted small">${g.rest.innerHTML}</div>` : ''}${g.items.map((t) => pageItem(t, canGo)).join('')}</section>`).join('')}
+      ${p.parts.filter((x) => !FOLDS.test(x.label)).map((x) => `<section class="card tt-group"><h3>${esc(x.label)}</h3><div class="tt-text small">${x.body.innerHTML}</div></section>`).join('')}
+      <div class="section-grid">${rest.map((s) => fold(s.title || 'Digest', s.html)).join('')}</div>`;
+  }
+
   // The whole edition, or null when it is not in the new layout. r: a dash.feeds row; many: print its subject above it;
   // uid: its place when a day holds more than one; canGo: the Attention tab is on this page.
   function html(r, { many = false, uid = 0, canGo = false } = {}) {
     const secs = Array.isArray(r?.sections) ? r.sections : [];
+    // The part before the first numbered heading is stored as "Overview" when it is long, else as the intro.
+    const over = secs.findIndex((s) => s?.title === 'Overview'), day = pageOf(over < 0 ? r?.intro : secs[over].html);
+    if (day) return pageHtml(day, r, secs.filter((s, i) => s && i !== over), { many, uid, canGo });
     const at = secs.findIndex((s) => /\bTHEMES\b/i.test(s?.title || '') && !/CROSS-THEME/i.test(s.title));
     const p = at < 0 ? null : parse(secs[at].html);
     if (!p) return null;
@@ -207,5 +282,5 @@
     if (to) window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - (document.querySelector('.topbar')?.offsetHeight || 0) - 10, behavior: 'smooth' });
     if (go) document.querySelector(`#mainTabs [data-tab="${go.dataset.gtGo}"]:not([hidden])`)?.click();
   });
-  window.MacroDeskGeminiThemes = { html, parse };
+  window.MacroDeskGeminiThemes = { html, parse, pageOf };
 })();
