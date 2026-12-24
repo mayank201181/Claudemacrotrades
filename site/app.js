@@ -587,7 +587,7 @@
     return null;
   }
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
-    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon' };
+    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon' };
   const feedState = {};
 
   // Active editions only. STATUS.md schedule, items 32/50/72, docs/input_map.md

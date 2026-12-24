@@ -19,6 +19,8 @@ export function feedFamily(subject: string): Family | null {
   if (NOT_A_DIGEST.test(subject)) return null;
   // The Gemini Takeaways editions are kept whole like a feed; the Fable and Opus ones are parsed as digests (parse.ts).
   if (/^MACRO TAKEAWAYS/i.test(subject)) return /^MACRO TAKEAWAYS \[(Gemini|Pipeline)/i.test(subject) ? 'takeaways' : null;
+  // Neon run wholly on Google Antigravity (owner's ask, 24 Dec 2026): a fourth Gemini edition beside the three, never the book.
+  if (/^ANTIGRAVITY THEMES \[Neon\]/i.test(subject)) return 'takeaways';
   // The intraday top lists (16 Dec 2026, his ask): Pre-London 13:00 and Pre-New York 19:00 SGT, Themes > Pre-London / Pre-NY.
   // Own family 'intraday' (migration 045) so the share RPCs, which serve only grok and takeaways, never return them.
   if (/^MACRO TOP LIST \[PRE-(LONDON|NEW YORK)/i.test(subject)) return 'intraday';
@@ -39,6 +41,7 @@ export function feedSource(subject: string): string {
     if (/\[Neon\]/i.test(subject)) return 'neon';
     if (/\[Carbon\]/i.test(subject)) return 'carbon';
   }
+  if (/^ANTIGRAVITY THEMES \[Neon\]/i.test(subject)) return 'antigravity_neon';
   if (/^MACRO TOP LIST \[PRE-LONDON/i.test(subject)) return 'prelondon';
   if (/^MACRO TOP LIST \[PRE-NEW YORK/i.test(subject)) return 'preny';
   if (/GROK CROWDING CHECK/i.test(subject)) return 'crowding'; // Grok Bot weekly routine (docs/grok_crowding_routine.md)

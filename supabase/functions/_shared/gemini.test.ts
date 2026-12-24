@@ -17,6 +17,21 @@ test('the three Gemini editions are takeaways feeds with their own source', () =
   assert.equal(feedSource('YouTube Digest [Gemini] — 2026-11-11: Macro'), 'gemini');
 });
 
+test('Neon on Antigravity is its own takeaways edition; its test mails and replies are not', () => {
+  const s = 'ANTIGRAVITY THEMES [Neon] — Fri 25 Dec 2026';
+  assert.equal(feedFamily(s), 'takeaways');
+  assert.equal(feedSource(s), 'antigravity_neon');
+  assert.equal(feedFamily(`TEST ${s}`), null);
+  assert.equal(feedFamily(`Re: ${s}`), null);
+  const T = '<div style="font-weight:700;font-size:16px;margin-top:28px">';
+  const page = '<div style="font-size:24px;font-weight:700">Themes of the day</div><h3>New in the last 24 hours (1)</h3>'
+    + `<p><b>1. A headline.</b> ${'Text. '.repeat(400)}<br><small>why</small></p>`;
+  const fd = parseFeed({ id: 'a1', subject: s, date: '2026-12-25T01:30:00Z',
+    htmlBody: `${page}${T}1. TRADE BOOK</div><p>x</p>${T}2. TAPE</div><p>y</p>${T}3. ADMIN FLAGS</div><p>z</p>${T}4. OPEN QUESTIONS</div><p>q</p>` })!;
+  assert.equal(fd.d, '2026-12-25');
+  assert.deepEqual(fd.sections.map((x) => x.title), ['Overview', '1. TRADE BOOK', '2. TAPE', '4. OPEN QUESTIONS']);
+});
+
 test('Carbon layout: table cells glued, forward shifted to spot by its spot ref, prose mention skipped', () => {
   const html = `<div>Banner: HOLD across P41 and S12. Tactical P41 Short ABC (+0.50R / +0.50R sized).</div>
     <table><tr><td>P41: Short Some Fund ETF (ABC) Size: 1.0R | Opened: 2026-11-02</td><td>Entry: $50.00 | Mark: $49.00</td>
