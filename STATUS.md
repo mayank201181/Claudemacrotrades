@@ -1899,8 +1899,11 @@ a compliance view). Details in `docs/history.md`.
     reads again, 20 Jan 2027: Bank Indonesia posted its 2027 schedule on 23 Dec, in Indonesian only; Indonesia's 12 and
     Taiwan's 4 dates for 2027 are in `cb_meetings.csv`. (b) Ten China PMI and manufacturing-confidence lines had failed since
     the morning because the November release left page 1 of the statistics bureau's list; pages 2 and 3 are read too.
-    India's policy rate was kept by a one-off name lookup failure at the RBI site (value current, 6.00). STILL OPEN: the
-    publisher blocks above; the Philippine 2027 meeting dates (BSP refuses cloud addresses) are not in `cb_meetings.csv`.
+    Both read from their source in the 17:46 SGT run, India's policy rate too (a one-off lookup failure at the RBI site).
+    NEXT RUN: (1) that run also kept about 28 UK lines (Bank of England database gave no rows; read again at 18:16 SGT in
+    a test) and the Thai money and credit lines (Bank of Thailand's statistics site shows a maintenance page): confirm both
+    are back. (2) Its fetch took 26 minutes against the usual 13 to 16 and a 30-minute job limit, cause not established;
+    raise `timeout-minutes` in `countries.yml` if it happens again. STILL OPEN: the publisher blocks above; the Philippine 2027 meeting dates (BSP refuses cloud addresses) are not in `cb_meetings.csv`.
 63. **Peter Brandt Factor trade study (13 Dec 2026; owner's ask, thread on Brandt's trades).** Done in-house, not by
     Astra. Source: the Factor site's media archive (2,057 PDFs, 2016 to Dec 2026, readable without login; the owner
     signed in once in the app browser, saved). 984 trade tranches parsed; yearly round-turn counts and win rates match
