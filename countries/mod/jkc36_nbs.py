@@ -27,11 +27,14 @@ def parse(body,row):
             series[_date(int(stamp[1]),mo)]=round(val-100,8) if p.get('subtract_prior_year_index') else val
     if not series:raise ValueError('Empty national data history')
     if p.get('bulletin'):
-        page=body.decode('utf8')
         links=[]
-        for u,inner in re.findall(r'''<a\b[^>]*?href=["']([^"']+)["'][^>]*>(.*?)</a>''',page,re.S|re.I):
-            title=_clean(inner);m=re.search(r'(\d{4})年(\d{1,2})月中国采购经理指数运行情况',title)
-            if m:links.append((int(m[1]),int(m[2]),urljoin(row['url'],u)))
+        # The release leaves the first page of the list before the next month's is out: then read pages 2 and 3.
+        for n in range(3):
+            page=(body if not n else request('GET',urljoin(row['url'],'index_%d.html'%n))).decode('utf8')
+            for u,inner in re.findall(r'''<a\b[^>]*?href=["']([^"']+)["'][^>]*>(.*?)</a>''',page,re.S|re.I):
+                title=_clean(inner);m=re.search(r'(\d{4})年(\d{1,2})月中国采购经理指数运行情况',title)
+                if m:links.append((int(m[1]),int(m[2]),urljoin(row['url'],u)))
+            if links:break
         found=False
         for yyyy,mm,u in sorted(set(links),reverse=True)[:1]:
             release=request('GET',u).decode('utf8'); tables=re.findall(r'(?is)<table\b.*?</table>',release)

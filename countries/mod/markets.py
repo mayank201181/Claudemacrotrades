@@ -42,6 +42,9 @@ def parse_day(y,m,d):
     ix={n.lower()[:3]:i for i,n in enumerate(calendar.month_name) if n}
     return dt.date(int(y),ix[m.lower()[:3]],int(d)).isoformat()
 
+# Bank Indonesia posts next year's schedule in Indonesian only (23 Dec 2026).
+ID_MONTHS={'Mei':'May','Agustus':'August','Oktober':'October','Desember':'December'}
+
 def calendar_dates(body,p):
     s=body.decode('utf-8','replace')
     code=p['code'];dates=[]
@@ -60,7 +63,7 @@ def calendar_dates(body,p):
         for row in table_rows(s):
             if len(row)<3 or not re.fullmatch(r'\d+\.',row[0]):continue
             d=re.search(r'(\d{1,2})\s*[-–]\s*(\d{1,2}) (\w+) (20\d\d)',row[2])
-            if d:dates.append(parse_day(d[4],d[3],d[2]))
+            if d:dates.append(parse_day(d[4],ID_MONTHS.get(d[3],d[3]),d[2]))
     elif code=='NZ':
         year=None
         for row in table_rows(s):
