@@ -2209,6 +2209,10 @@ a compliance view). Details in `docs/history.md`.
     touch rates for 12 FX pairs, TAIEX falls with SOX, US orders and home sales vs consensus, real-yield highs, crude on
     easing, India liquidity, BoJ Summary, JGB jumps, Singapore, Mexico and Korea CPI, KOSPI flows. Logged to project files
     (latest.json = D10) and the Research tab (26 runs, 120 scans). Seen card posted; no confirm run (25% of the week left).
+    D10b 24 Dec (his ask: does the year-end dollar dip apply to G10 and which pair suits best; prompt PR #952, output draft
+    PR #956, scope checked, recounted on Yahoo closes): it does, but only from 24 to 31 Dec, and it mostly reverses by 8 Jan.
+    Only USDCNH and USDSEK pass the frozen test. Logged (latest.json = D10b + D10; Research tab 27 runs, 127 scans).
+    Open: score the 24 to 31 Dec moves on 1 Jan 2027 (reminder set).
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
