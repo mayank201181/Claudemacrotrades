@@ -16,6 +16,8 @@ and for its usual day, and ends on the exchange's settlement. No usable contract
 
 The dollar index and the crosses are products of the dollar pairs at one 17:00 New York close. Yahoo's own index close
 can be struck hours early (18 Dec 2026: 14bp from where the index stood at 17:00).
+
+A row whose last close is the highest or lowest of three months or more says since when (seasonality/moves_extremes.py).
 """
 from __future__ import annotations
 
@@ -29,9 +31,11 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
 
+import numpy as np
+
 from scripts.settlement import at_settlement
 
-from . import core, moves_feeds as feeds, moves_swaps
+from . import core, moves_extremes as extremes, moves_feeds as feeds, moves_swaps
 from .moves_feeds import sessions_between
 
 HORIZONS = (1, 2, 5, 10, 20)
@@ -40,6 +44,7 @@ MIN_BASE = {21: 15, 63: 45}
 TO_SD = math.sqrt(math.pi / 2)
 MAX_BEHIND = 5          # sessions; an older close is listed as late, not ranked
 MONTHS = "FGHJKMNQUVXZ"
+ONE = "this contract"
 
 # ---- universe -------------------------------------------------------------------------------------------------
 USD_PAIRS = ("EURUSD GBPUSD AUDUSD NZDUSD USDJPY USDCAD USDCHF USDSEK USDNOK USDCNH USDCNY USDHKD USDKRW USDTWD USDSGD "
@@ -186,8 +191,9 @@ def measure(series: core.Series, calendar="", loose=False):
     return out
 
 
-def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, doubt=()):
-    """One table row. doubt holds the dates on which another source disputes this market's close."""
+def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, doubt=(), older=None, other=None, basis=""):
+    """One table row. doubt holds the dates on which another source disputes this market's close. older, other and basis
+    are for its highs and lows: {name: a longer history}, the closes to look at instead, and what they are."""
     got = measure(series, calendar, loose)
     last = series.d[-1].astype(object)
     item = dict(id=sid, name=name, group=group, unit=series.label, last=str(last),
@@ -199,6 +205,8 @@ def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, d
     used = {str(last), *(str(series.d[i]) for i, _ in windows(series, calendar, loose).values())}
     if used & set(doubt):
         item["disputed"] = sorted(used & set(doubt))
+    if found := extremes.mark(series, (older or {}).get(name), other, basis):
+        item["extreme"] = found
     return item
 
 
@@ -231,7 +239,7 @@ def basket(history, powers):
     if any(k not in history for k in powers):
         return None
     legs = [(dict(zip(history[k][1], history[k][2])), p) for k, p in powers.items()]
-    days = sorted(set.intersection(*(set(x) for x, _ in legs)))[-400:]
+    days = sorted(set.intersection(*(set(x) for x, _ in legs)))
     calendar = "+".join(sorted({c for k in powers for c in (history[k][0].get("calendar") or "FX").split("+")}))
     return (dict(asset_class="FX", unit="price", calendar=calendar), days,
             [math.prod(x[d] ** p for x, p in legs) for d in days], set().union(*(doubts(history[k][0]) for k in powers)))
@@ -266,8 +274,8 @@ def listed(root, today, count=6):
     return out
 
 
-def chart(mp, symbol, adjusted=False):
-    path = f"/v8/finance/chart/{quote(symbol)}?range=1y&interval=1d&includePrePost=false&events=div"
+def chart(mp, symbol, adjusted=False, span="1y"):
+    path = f"/v8/finance/chart/{quote(symbol)}?range={span}&interval=1d&includePrePost=false&events=div"
     res = json.loads(mp.get("https://query1.finance.yahoo.com" + path, timeout=20, tries=1))["chart"]["result"][0]
     q = res["indicators"]["quote"][0]
     closes = res["indicators"]["adjclose"][0]["adjclose"] if adjusted else q["close"]
@@ -304,6 +312,17 @@ def filled(mp, symbol, adjusted, now):
                 left.append(gap)
     dates = sorted(book)
     return dates, [book[d][0] for d in dates], [book[d][1] for d in dates], bool(left)
+
+
+def years(mp, symbol, now, days, closes):
+    """Ten years of an index or of a fund's price, ending with these closes; these alone when they do not load."""
+    days = np.array(days, dtype="datetime64[D]"), np.array(closes, dtype=float)
+    try:
+        d, c, _ = bars(mp, *chart(mp, symbol, span="10y"), now, "US", False)
+        return extremes.continued(days, extremes.unbroken(np.array(d, dtype="datetime64[D]"), np.array(c, dtype=float)), True)
+    except Exception as exc:  # noqa: BLE001 - its highs and lows then go back one year
+        print(f"Moves: ten years of {symbol} did not load ({type(exc).__name__})")
+        return days
 
 
 UNSETTLED = ", last trade"      # said of a future when its settlement was not out for the edition
@@ -377,21 +396,22 @@ def pick(books):
     return max(fresh, key=lambda k: sum(fresh[k][2][-5:]))
 
 
-def single(asof, sid, group, name, meta, d, c, calendar, contract="", doubt=(), loose=False):
+def single(asof, sid, group, name, meta, d, c, calendar, contract="", doubt=(), loose=False, **history):
     """[row] of a market read for this page alone, or [] with less than a month of closes."""
     s = core.Series(dict(meta, id=sid), d, c)
-    return [row(sid, group, name, s, calendar, asof, contract=contract, doubt=doubt, loose=loose)] if s.n >= 22 else []
+    return [row(sid, group, name, s, calendar, asof, contract=contract, doubt=doubt, loose=loose, **history)] if s.n >= 22 else []
 
 
-def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=feeds.sgx):
-    """(rows, names of what did not load, what the next run needs from this one)."""
+def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=feeds.sgx, older=None):
+    """(rows, names of what did not load, what the next run needs from this one). older: long histories by name."""
     if mp is None:
         from scripts.marketpack import marketpack as mp
     official = feeds.OFFICIAL if official is None else official
     now = now or datetime.now(timezone.utc).timestamp()
     today = datetime.fromtimestamp(now, timezone.utc).date()
     start = today - timedelta(days=250)
-    kept, made = {}, partial(single, asof)
+    older = older or {}
+    kept, made = {}, partial(single, asof, older=older)
     december = [f"{root}Z{(today.year + 1) % 100:02d}.NYM" for root in FAR]
     december += [f"ZQZ{year % 100:02d}.CBT" for year in (feeds.policy_year(today), today.year)]
     settles = settlements(mp, [s for root in FUTURES if root not in SGX for s in listed(root, today)] + december)
@@ -413,15 +433,17 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
         books = {s: b for s in listed(root, today) if (b := read(s))}
         best = pick(books)
         got = best and (books[best] if root in SGX else windowed(mp, best, books[best], now))
+        front = older.get(extremes.FRONTS.get(root))
         return got and made(root, "Commodities", FUTURES[root][2], dict(asset_class="Commodities", unit="price"),
-                            *got[:2], SGX.get(root, "XCME"), best.split(".")[0] + "".join(got[3:]))
+                            *got[:2], SGX.get(root, "XCME"), best.split(".")[0] + "".join(got[3:]),
+                            other=front, basis="front month" if front else ONE)
 
     def far(root):
         symbol = f"{root}Z{(today.year + 1) % 100:02d}"
         got = load(symbol + ".NYM")
         got = got and windowed(mp, symbol + ".NYM", got, now)
         return got and made(root + "Z", "Commodities", f"{FUTURES[root][2]}, December {today.year + 1}",
-                            dict(asset_class="Commodities", unit="price"), *got[:2], "XCME", symbol + got[3])
+                            dict(asset_class="Commodities", unit="price"), *got[:2], "XCME", symbol + got[3], basis=ONE)
 
     def policy(root):
         for year in (feeds.policy_year(today), today.year):     # Yahoo lists fourteen months ahead
@@ -429,20 +451,22 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
             if got := load(symbol + ".CBT"):
                 got = windowed(mp, symbol + ".CBT", got, now)
                 return made(root + "Z", "Rates", f"US fed funds, December {year}", feeds.BP, got[0],
-                            [-100 * x for x in got[1]], "XCME", symbol + got[3])
+                            [-100 * x for x in got[1]], "XCME", symbol + got[3], basis=ONE)
 
     def fund(symbol):
         got = load(symbol, lambda: filled(mp, symbol, True, now))
+        price = got and load(symbol, lambda: filled(mp, symbol, False, now))
         return got and made(symbol, *FUNDS[symbol], dict(asset_class=FUNDS[symbol][0], unit="price"), *got[:2], "XNYS",
-                            loose=got[3])
+                            loose=got[3], other=years(mp, symbol, now, *price[:2]) if price else None,
+                            basis="price" if price else "")
 
     def vol(symbol):
         got = load("^" + symbol, lambda: filled(mp, "^" + symbol, False, now))
         return got and made(symbol, "Vol", MORE_VOLS[symbol], dict(asset_class="Vol", unit="vol_pt"), *got[:2], "XNYS",
-                            loose=got[3])
+                            loose=got[3], other=got and years(mp, "^" + symbol, now, *got[:2]))
 
     def spread(sid):
-        got = mp.fred_series(sid, start.isoformat())
+        got = mp.fred_series(sid, (start - timedelta(days=1100)).isoformat())     # it serves three years
         return made(sid, "Credit", MORE_OAS[sid], dict(asset_class="Rates", unit="%"), *zip(*got), "XSIF")
 
     def bank(name):
@@ -451,7 +475,8 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
     def bonds(_):
         kept.update(feeds.last_kept())
         renew(kept)                 # adds to it in place, so a failure here still keeps what was there
-        return [r for x in feeds.kept_rows(kept, today) for r in made(*x)]
+        kept["older"] = {x[2]: extremes.ladder(*older[x[2]]) for x in feeds.kept_rows(kept, today) if x[2] in older}
+        return [r for x in feeds.kept_rows(kept, today) for r in made(*x, basis=ONE if ", December " in x[2] else "")]
 
     def safe(job):
         try:
@@ -496,10 +521,21 @@ def edition(items, missing, asof):
                 missing=[x for x in missing if not any(r["name"] == x for r in ranked)])
 
 
-def build(index, rows, extra=outside_rows, swaps=moves_swaps.replace):
+def long_histories(history):
+    """{name: (days, values)} of every market here that History has, before anything newer takes its place, and of the
+    front months by History's id."""
+    found = [(name, history[sid]) for sid, (_, name) in universe().items() if sid in history]
+    found += [(sid, history[sid]) for sid in extremes.FRONTS.values() if sid in history]
+    found += [(name, (meta, d, c)) for meta, name, d, c, _ in slopes(history)]
+    lines = [(name, core.Series(*x)) for name, x in found if len(x[1])]
+    return extremes.longest([(name, *extremes.line(s)) for name, s in lines if s.n])
+
+
+def build(index, rows, extra=None, swaps=moves_swaps.replace):
     """(moves.json, what the next run needs from this one)."""
     asof = date.fromisoformat(index["asof"])
     history = {m["id"]: (m, d, c) for m, d, c in rows}
+    older = long_histories(history)
     try:
         swaps(history, universe())
     except Exception as exc:  # noqa: BLE001 - History's own medians then stand, and the rows say so
@@ -515,7 +551,8 @@ def build(index, rows, extra=outside_rows, swaps=moves_swaps.replace):
         s = core.Series(meta, d, c)
         if s.n >= 2:
             items.append(row(meta["id"], group, name, s, meta.get("calendar", ""), asof,
-                             contract=meta.get("struck") or struck(name), loose=meta.get("cadence") == "print", doubt=doubt))
+                             contract=meta.get("struck") or struck(name), loose=meta.get("cadence") == "print", doubt=doubt,
+                             older=older))
 
     for sid, (group, name) in universe().items():
         powers = DXY if sid == "DXY" else dollar_legs(sid) if group == "FX crosses" else None
@@ -528,7 +565,7 @@ def build(index, rows, extra=outside_rows, swaps=moves_swaps.replace):
             add(m, group, name, d, c, doubts(m))
     for meta, name, d, c, doubt in slopes(history):
         add(meta, "Rates", name, d, c, doubt)
-    more, missing, kept = extra(asof)
+    more, missing, kept = extra(asof) if extra else outside_rows(asof, older=older)
     items.extend(more)
     return edition(items, missing, index["asof"]), kept
 
@@ -539,7 +576,7 @@ def save(out: Path, doc, kept):
         (out / name).write_text(json.dumps(body, separators=(",", ":"), allow_nan=False))
 
 
-def write(index, rows, out: Path, extra=outside_rows, swaps=moves_swaps.replace):
+def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace):
     doc, kept = build(index, rows, extra, swaps)
     save(out, doc, kept)
     return doc

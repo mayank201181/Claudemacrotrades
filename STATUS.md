@@ -3368,6 +3368,14 @@ a compliance view). Details in `docs/history.md`.
     true +6.7%). The close is now filled as in the market pack (`fill_gaps`, PR #936) and, where none is found, the windows count
     sessions, so a long one can no longer stretch. Tested on all 25 with that day blanked: equal to the full data within 0.02.
     The rest of that edition agreed with a separate calculation: futures, currencies, Treasuries, JGBs, indices.
+    HIGHS AND LOWS (24 Dec, for the daily themes page, owner's wish of 11:24 SGT to see every multi-month and multi-year
+    extreme): a row of moves.json whose close is the highest or lowest of three months or more carries `extreme`: side, since
+    (the last earlier close beyond it; `record` when there is none in the history held), before (the last earlier session at
+    such an extreme, so a first day can be told from a tenth), and day or basis where they differ from the row. Dates only.
+    History's long series stand behind short sources (Eurex, ASX, Korea, swap trades), set level on the latest common days;
+    commodities are judged on the front month, funds on their price without dividends. Rules: `seasonality/moves_extremes.py`.
+    The Moves tab does not show it. Known limits: LME metals go back to 1 January only, credit spreads three years (FRED),
+    December contracts their own life. The file lands about 07:25 SGT, so a reader at 06:45 has the session before.
     BEFORE 2 FEB 2027, for every tab: the shared holiday tables know no Lunar New Year or other lunar holidays in 2027 for China,
     Taiwan, Hong Kong, India and Indonesia (QuantLib 1.44 and 1.44.1 both), so stale flags would fire through the closures.
     `holidays` 0.111 holds the official dates (China shut 5 to 12 Feb); the two pinned files still take 0.110. Moves already adds

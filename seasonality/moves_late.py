@@ -19,7 +19,7 @@ from pathlib import Path
 
 from scripts.freshness import is_session
 
-from . import moves, moves_feeds as feeds
+from . import moves, moves_extremes as extremes, moves_feeds as feeds
 
 WAIT = 75
 
@@ -54,7 +54,8 @@ def euro(doc, kept, read, refresh, pause):
     left = missing(doc, kept)[1]
     print(f"Moves: {len(before - left)} of {len(before)} settlements of {day} added")
     asof = date.fromisoformat(doc["asof"])
-    return [r for x in feeds.kept_rows(kept, asof) if x[6] == "XETR" for r in moves.single(asof, *x)
+    older = {name: extremes.climbed(rungs) for name, rungs in kept.get("older", {}).items()}
+    return [r for x in feeds.kept_rows(kept, asof) if x[6] == "XETR" for r in moves.single(asof, *x, older=older)
             if left != before], bool(left)
 
 

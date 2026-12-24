@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from scripts.marketpack import marketpack
-from seasonality import core, moves, moves_feeds as feeds, moves_late, moves_swaps
+from seasonality import core, moves, moves_extremes as extremes, moves_feeds as feeds, moves_late, moves_swaps
 
 
 def series(closes, end="2026-12-21", **meta):
@@ -386,7 +386,7 @@ def test_only_an_open_dispute_on_a_close_in_use_is_shown():
 def test_vstoxx_file(monkeypatch):
     monkeypatch.setattr(feeds, "fetch", lambda url: b"Date;Symbol;Indexvalue\r\n18.12.2026;V2TX;16.6\r\n21.12.2026;V2TX;15.9\r\n")
     vol, = feeds.vstoxx(date(2026, 12, 21))
-    assert vol[4] == [date(2026, 12, 21)] and vol[5] == [15.9]
+    assert vol[4] == [date(2026, 12, 18), date(2026, 12, 21)] and vol[5] == [16.6, 15.9]
 
 
 def today(y, m, d):
@@ -403,8 +403,8 @@ def test_singapore_and_adb_curves(monkeypatch):
 
     def fetch(url, form=None, **k):
         if "adb.org" in url:
-            assert "years=2026%5E2027" in url
-            return b'Economy,Date,"Spread"\nHK,2026-12-31,15.0000\nHK,2027-01-04,17.0000\nHK,2026-01-01,70.0000\nVN,2027-01-04,73.0000\n'
+            assert "years=2016%5E2017" in url and "2026%5E2027" in url
+            return b'Economy,Date,"Spread"\nHK,2026-12-31,15.0000\nHK,2027-01-04,17.0000\nHK,2016-01-01,70.0000\nVN,2027-01-04,73.0000\n'
         sent.update(form or {})
         return (head + "2026,Dec,31,2.03,2.00,2.15,2.28\n2027,Jan,04,2.05,2.04,2.20,2.32\n,,05,2.06,,2.21,2.33\n").encode(
         ) if form else page.encode()
@@ -412,7 +412,7 @@ def test_singapore_and_adb_curves(monkeypatch):
     monkeypatch.setattr(feeds, "fetch", fetch)
     got = {x[2]: x for x in feeds.singapore(date(2026, 12, 1))}
     assert sent["__VIEWSTATE"] == "a+/=" and {k.split("$")[-1][:-12]: str(v) for k, v in sent.items() if "Month" in k or
-        "YearDrop" in k} == dict(StartYear="2026", StartMonth="12", EndYear="2026", EndMonth="11")
+        "YearDrop" in k} == dict(StartYear="2016", StartMonth="11", EndYear="2026", EndMonth="11")
     assert got["Singapore 10Y yield"][4] == [date(2026, 12, 31), date(2027, 1, 4)]
     assert got["Singapore 10Y yield"][5] == pytest.approx([215, 220])
     assert got["Singapore 2s10s curve"][5] == pytest.approx([12, 15]) and len(got) == 5
@@ -560,7 +560,7 @@ def test_metals_and_sgx_settlements(monkeypatch):
     monkeypatch.setattr(feeds, "fetch", lambda url, *a, **k: files[url[-9:]].encode())
     (sid, group, name, _, days, prices, calendar), = feeds.lme("Al", date(2026, 5, 1))
     assert (sid, group, name, calendar) == ("LMEAL", "Commodities", "Aluminium, LME 3-month", "XLON")
-    assert days == [date(2026, 12, 31), date(2027, 1, 4)] and prices == [2700, 2727]
+    assert days == [date(2026, 1, 2), date(2026, 12, 31), date(2027, 1, 4)] and prices == [3010.5, 2700, 2727]
     settled = [{"base-date": d, "daily-settlement-price-abs": p, "total-volume": v}
                for d, p, v in (("20261221", 98.0, 7.0), ("20261109", 0.0, 3.0), ("20261218", 100.0, None))]
     quote = {}
@@ -874,3 +874,89 @@ def test_the_wait_publishes_what_comes_and_yields_to_a_history_run(tmp_path):
     assert wait("") == (0, "1", "0")                   # GitHub does not say: asked again, nothing touched
     assert wait("0") == (0, "3", "all")
     assert wait("0") == (1, "3", "all")
+
+
+# ---- highs and lows ----------------------------------------------------------------------------------------------
+def weekdays(n, end="2026-12-21"):
+    return series([1.0] * n, end).d
+
+
+def test_a_new_high_says_since_when_and_when_the_last_one_was():
+    days, flat = weekdays(400), np.array(zigzag(400, 1.0))
+    c = flat.copy()
+    c[100], c[-1] = 110, 105                        # higher once, 299 sessions ago
+    assert extremes.extreme(days, c) == dict(side="high", since=str(days[100]), before=None) | {
+        "before": str(days[-3])}                    # the zigzag's own top, two sessions earlier, was a high as well
+    c[-60] = 104                                    # since then no close was a high of three months
+    c[100 + 1:-60] = np.minimum(c[100 + 1:-60], 101)
+    got = extremes.extreme(days, c)
+    assert got["since"] == str(days[100]) and got["before"] == str(days[-60])
+    c[100] = 100
+    assert extremes.extreme(days, c) == dict(side="high", since=str(days[0]), before=str(days[-60]), record=True)
+    c[-2] = 104.5                                   # the second day in a row
+    assert extremes.extreme(days, c)["before"] == str(days[-2])
+    assert extremes.extreme(days, -c)["side"] == "low"
+
+
+def test_no_claim_without_three_months_of_closes_or_inside_the_range():
+    days, c = weekdays(400), np.array(zigzag(400, 1.0))
+    assert extremes.extreme(days, np.full(400, 3.0)) is None        # a rate that did not move
+    c[-1], c[-50] = 105, 106
+    assert extremes.extreme(days, c) is None                        # 49 sessions are not three months
+    c[-50] = 100
+    assert extremes.extreme(days, c)["side"] == "high"
+    assert extremes.extreme(days[-60:], c[-60:]) is None            # the history is too short
+    some = np.r_[0:340, 340:400:3, 399]
+    assert extremes.extreme(days[some], c[some]) is None            # too few closes in the three months
+    hole = np.r_[0:200, 230:400]                                    # what the market did in the hole is not known
+    assert extremes.extreme(*extremes.unbroken(days[hole], c[hole]))["since"] == str(days[230])
+
+
+def test_a_short_source_goes_on_with_the_long_one():
+    days, c = weekdays(600), np.array(zigzag(600, 1.0, 300))
+    c[50], c[-1] = 320, 310
+    own = days[-130:], c[-130:] - 295                               # daily changes added up, from any level
+    joined = extremes.continued(own, (days, c + .5), False)
+    assert len(joined[0]) == 600 and extremes.extreme(*joined)["since"] == str(days[50])
+    assert extremes.continued(own, (days, c + 30 * np.arange(600)), False) is own           # another market
+    assert extremes.continued(own, (days[:475], c[:475]), False) is own                     # too few days in common
+    rungs = json.loads(json.dumps(extremes.ladder(days, c)))
+    assert len(rungs) < 300 and rungs[-1] == [str(days[-1]), 0]
+    assert extremes.extreme(*extremes.continued(own, extremes.climbed(rungs), False)) == extremes.extreme(*joined)
+    percent = series(c / 100, asset_class="Rates", unit="%", id="Y")
+    assert extremes.line(percent)[1] == pytest.approx(c)
+
+
+def test_rows_carry_their_highs_and_the_late_run_keeps_the_long_history(monkeypatch):
+    n = 600
+    level = np.array(zigzag(n, .01, 3.0))
+    level[40] = 3.5
+    s = series(level, end="2026-12-21", asset_class="Rates", unit="%")
+    history = [(dict(id="CRV_DE_GOV_10Y", asset_class="Rates", unit="%"), list(s.d.astype(str)), list(level))]
+    oil = np.array(zigzag(n, 1.0, 60.0))
+    oil[-1] = 70
+    history.append((dict(id="WTI", asset_class="Commodities", unit="price"), list(s.d.astype(str)), list(oil)))
+    older = moves.long_histories({m["id"]: (m, d, c) for m, d, c in history})
+    assert older["Germany 10Y yield"][1][40] == pytest.approx(350) and "WTI" in older
+    changes = dict(zip(s.d[-130:].astype(str), np.round(100 * np.diff(level)[-130:], 2)))
+    changes["2026-12-22"] = 12.0
+    path = feeds.path(changes, "")
+    row, = moves.single(date(2026, 12, 22), "FGBL", "Bonds", "Germany 10Y yield", feeds.BP, list(path), list(path.values()), "",
+                        "FGBLH27", older=older)
+    assert row["extreme"]["side"] == "high" and row["extreme"]["since"] == str(s.d[40]) and "day" not in row["extreme"]
+    late, = moves.single(date(2026, 12, 22), "FGBL", "Bonds", "Germany 10Y yield", feeds.BP, list(path), list(path.values()), "",
+                         "FGBLH27", older={"Germany 10Y yield": extremes.climbed(extremes.ladder(*older["Germany 10Y yield"]))})
+    assert late == row
+    oil_row, = moves.single(date(2026, 12, 22), "CL", "Commodities", "WTI crude", dict(asset_class="Commodities", unit="price"),
+                            list(path), [50.0 + i % 3 for i in range(len(path))], "", "CLG27", other=older["WTI"],
+                            basis="front month")
+    assert oil_row["extreme"] == dict(side="high", since=str(s.d[0]), record=True, before=str(s.d[-3]), day="2026-12-21",
+                                      basis="front month")
+
+
+def test_ten_years_of_a_fund_that_do_not_load_leave_its_own_year(monkeypatch):
+    def refused(*a, **k):
+        raise OSError
+    monkeypatch.setattr(moves, "chart", refused)
+    days, closes = moves.years(None, "XLK", 0, [date(2026, 12, 21)], [5.0])
+    assert str(days[0]) == "2026-12-21" and closes[0] == 5
