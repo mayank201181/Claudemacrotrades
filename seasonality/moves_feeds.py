@@ -35,6 +35,7 @@ from scripts.freshness import is_session
 
 BP = dict(asset_class="Rates", unit="bp")
 SEED = Path(__file__).with_name("moves_seed.json")
+TEN_YEARS = timedelta(days=3653)        # for the highs and lows; a row's moves need the last months only
 PUBLISHED = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/"
 FAILED = (OSError, HTTPException, KeyError, IndexError, TypeError, ValueError)
 
@@ -77,7 +78,7 @@ def euro_area(start):
     curve = defaultdict(dict)
     for r in csv.DictReader(io.StringIO(fetch(
             "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A+G_N_C.SV_C_YM.SR_10Y"
-            f"?startPeriod={start}&format=csvdata", timeout=60).decode("utf-8-sig"))):
+            f"?startPeriod={start - timedelta(days=1100)}&format=csvdata", timeout=60).decode("utf-8-sig"))):
         curve[r["INSTRUMENT_FM"]][r["TIME_PERIOD"]] = float(r["OBS_VALUE"])
     aaa, every = curve["G_N_A"], curve["G_N_C"]
     days = sorted(aaa.keys() & every)
@@ -90,16 +91,15 @@ def vstoxx(start):
     for line in fetch("https://www.stoxx.com/document/Indices/Current/HistoricalData/h_v2tx.txt").decode().split("\n")[1:]:
         part = line.strip().split(";")
         if len(part) >= 3 and part[2]:
-            day = date(*map(int, reversed(part[0].split("."))))
-            if day >= start:
-                days.append(day)
-                values.append(float(part[2]))
+            days.append(date(*map(int, reversed(part[0].split(".")))))
+            values.append(float(part[2]))
     yield "V2TX", "Vol", "Euro Stoxx 50 VSTOXX", dict(asset_class="Vol", unit="vol_pt"), days, values, "XETR"
 
 
 # ---- Asia ---------------------------------------------------------------------------------------------------------
 def singapore(start):
     """MAS benchmark yields, the average of the primary dealers' closing bids."""
+    start -= TEN_YEARS
     url = "https://eservices.mas.gov.sg/statistics/fdanet/BenchmarkPricesAndYields.aspx"
     page, name = fetch(url).decode("utf-8", "replace"), "ctl00$ContentPlaceHolder1$"
     form = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', page))
@@ -127,6 +127,7 @@ SLOPES = dict(HK="Hong Kong", ID="Indonesia", PH="Philippines", TH="Thailand")
 
 def adb_slopes(start):
     """The Asian Development Bank's 2s10s, whole basis points, a value on every weekday. It keeps no yields to download."""
+    start -= TEN_YEARS
     years = "^".join(map(str, range(start.year, date.today().year + 1)))
     text = fetch("https://asianbondsonline.adb.org/downloads/standard_download_csv_v2.php?" + urlencode(dict(
         code="Int_rate_spread_2yrvs10yr", module="data-portal", economies="^".join(SLOPES), years=years,
@@ -238,7 +239,7 @@ def lme(metal, start):
         for day, price in re.findall(r"<td[^>]*>(\d\d\. \w+ \d{4})</td>\s*<td[^>]*>[^<]*</td>\s*<td[^>]*>([\d,]+\.\d\d)</td>",
                                      page):
             closes[datetime.strptime(day, "%d. %B %Y").date()] = float(price.replace(",", ""))
-    days = sorted(d for d in closes if d >= start)
+    days = sorted(closes)
     yield ("LME" + metal.upper(), "Commodities", f"{METALS[metal]}, LME 3-month", dict(asset_class="Commodities", unit="price"),
            days, [closes[d] for d in days], "XLON")
 
@@ -278,9 +279,11 @@ def japan(day):
     if day not in month:
         return {}
     rows = table("historical/jgbcme_all.csv") | month       # up to the end of last month, then this one
-    days = [d for d in sorted(rows) if day - timedelta(days=250) <= d <= day]
-    return {f"CRV_JP_GOV_{t}Y": (dict(asset_class="Rates", unit="%", calendar="JPY"), days, [float(rows[d][f"{t}Y"]) for d in days])
-            for t in (2, 5, 10, 30)}
+    out = {}
+    for t in (2, 5, 10, 30):            # "-" before a maturity existed
+        closes = {d: float(rows[d][f"{t}Y"]) for d in sorted(rows) if d <= day and rows[d][f"{t}Y"] not in ("", "-")}
+        out[f"CRV_JP_GOV_{t}Y"] = dict(asset_class="Rates", unit="%", calendar="JPY"), list(closes), list(closes.values())
+    return out
 
 
 SET_HOURS = "https://query1.finance.yahoo.com/v8/finance/chart/%5ESET.BK?range=6mo&interval=1h"
