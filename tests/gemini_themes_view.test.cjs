@@ -24,6 +24,19 @@ const NEW_THEMES = `<p><b>THEMES OF THE DAY</b></p>
 <p><b>THEME 5:</b> <b>Epsilon strike</b> Body five. <b>New:</b> nothing.</p>
 <p><b>Moved without a clear reason:</b> Zeta +2%</p>
 <h4>ASIA RADAR</h4><p>KR | Eta item</p>`;
+// The layout of 25 Dec as it is stored: <div> is kept as <p>, <small> loses its tag, the shell stays open at the cut.
+const PAGE = `<p style="font-size:16px"><p style="font-size:24px;font-weight:700">Themes of the day</p>
+<p>Friday 25 December 2026 · Gemini, Neon · 4 items, newest first.<br>Closes of Thursday.</p>
+<h3>New in the last 24 hours (2)</h3>
+<p><b>1. Alpha bank raised its rate by 25bp to 3.00%.</b> First sentence with <a href="https://news.test/i">a link</a>.<br>Second line.<br>new today · Wednesday 21:30 · Move: ALPHA +1% · Attention: ALPHA, two-year high · Sources: <a href="https://news.test/a">News A</a>, News B</p>
+<p><b>2. Beta exports beat the forecast.</b> Body two.</p>
+<h3>Forecasts that banks and others changed (1)</h3>
+<p><b>3. House C sees 3 cuts instead of 2.</b> <a href="https://news.test/c">News C</a></p>
+<h3>Other records, and highs and lows of three months or more (1)</h3>
+<p><b>4. Gamma rate at 1.20%, the lowest since 2009.</b></p>
+<h3>Next 48 hours, Singapore time</h3><p><b>Friday 25 December</b><br>07:30 Delta prices</p>
+<h3>Key data</h3><p>Epsilon 3.1%, 2.8% expected</p>
+<h3>What was read</h3><p>800 of 801 sources<br>On the page: 4</p>`;
 const OLD_THEMES = '<h3>Theme 1: Old one</h3><p><b>1. Mechanism:</b> m</p><h3>Theme 2: Old two</h3><p>n</p>';
 const feed = (source, d, themes, extra = {}) => ({ family: 'takeaways', source, d, subject: `Edition ${source} ${d}`, sent_at: `${d}T00:00:00Z`, parsed_at: `${d}T00:05:00Z`,
   intro: '<p style="color:#0f172a">MACRO TAKEAWAYS header line</p><p><b>TOP LINE:</b> Alpha moved.</p>',
@@ -105,6 +118,21 @@ async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) retu
   same([...q.groups].map((g) => [g.id, [...g.items].map((x) => `${x.n} ${x.title} ${x.body.textContent.trim()}`)]), [['new', ['1 Kappa k']], ['second', ['2 Lambda l']]]);
   const m = G.parse('<h4>THEME 1: Mu</h4><p>m</p><h3>SECOND DAY</h3><h4>THEME 2: Nu</h4><p>n</p>');
   same([...m.groups].map((g) => [g.label, g.items.length]), [['Themes', 1], ['Second day', 1]]);
+  // --- the page layout since 25 Dec ---
+  const e = { ...feed('neon', '2026-12-25', ''), intro: '', sections: [{ title: 'Overview', html: PAGE }, { title: '1. TRADE BOOK', html: '<p>Book text</p>' }, { title: '2. TAPE', html: '<p>Tape</p>' }] };
+  const pg = G.pageOf(PAGE);
+  same([...pg.groups].map((g) => [...g.items].map((x) => `${x.n}|${x.title}`)), [['1|Alpha bank raised its rate by 25bp to 3.00%.', '2|Beta exports beat the forecast.'], ['3|House C sees 3 cuts instead of 2.'], ['4|Gamma rate at 1.20%, the lowest since 2009.']]);
+  same([...pg.parts].map((x) => x.label), ['Next 48 hours, Singapore time', 'Key data', 'What was read']);
+  const v = d.createElement('div'); v.innerHTML = G.html(e, { canGo: true });
+  same([...v.querySelectorAll('[data-gt-jump]')].map((b) => b.textContent), ['New 2', 'Changed forecasts 1', 'Records, highs and lows 1']);
+  assert.match(v.querySelector('.gt-item').textContent, /First sentence with a link\.Second line\./);
+  assert.match(v.querySelector('.gt-item .gt-meta').textContent, /^new today · Wednesday 21:30 · Move: ALPHA \+1% · Attention ALPHA, two-year high$/);
+  assert.equal(v.querySelector('.gt-item .tt-src .rich').textContent.trim(), 'News A, News B');
+  assert.equal(v.querySelector('.gt-item .tt-btn').textContent, 'Sources (1)');
+  for (const word of ['Closes of Thursday', 'Delta prices', 'Epsilon 3.1%', '800 of 801', 'Book text', 'Tape', 'News C']) assert.equal(v.textContent.split(word).length, 2, word);
+  assert.ok(G.html({ ...e, intro: PAGE, sections: e.sections.slice(1) }), 'a short page stands in the intro');
+  assert.equal(G.pageOf('<p>Themes of the day</p><h3>Group</h3><p>no item</p>'), null);
+  const noTab = d.createElement('div'); noTab.innerHTML = G.html(e); assert.equal(noTab.querySelector('[data-gt-go]'), null);
   // --- in the app: the new edition by age, the older one as before ---
   const o = load('https://desk.test/', [feed('neon', '2026-12-23', NEW_THEMES), feed('neon', '2026-12-22', OLD_THEMES)], { 'md:model': 'gemini', model: 'gemini', tab: 'themes', 'md:tab': 'themes' });
   await until(() => !o.d.querySelector('#app').hidden, 'owner app');
