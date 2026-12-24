@@ -31,15 +31,21 @@ VERSION = 1
 
 
 def build(get=download, now=None):
-    now = now or datetime.now(timezone.utc)
     funds = catalogue(ROOT / 'mufg.csv')
     frames = {}
-    closed = []
     for f in funds:
         frame = mufg.parse(get(f['url']), f)
         if frame.empty:
             raise ValueError('Empty MUFG history')
         frames[f['id']] = frame
+    return bundle(funds, frames, now)
+
+
+def bundle(funds, frames, now=None):
+    """Bucket totals from already parsed classes. Used by the relay and by a direct answer."""
+    now = now or datetime.now(timezone.utc)
+    frames = dict(frames)
+    closed = []
     # Only issuer-confirmed redemptions (mufg_closed.csv) are zero-filled. Any other
     # class that stops publishing holds the whole relay at its last report.
     redeemed = {r['id']: r for r in catalogue(ROOT / 'mufg_closed.csv')}

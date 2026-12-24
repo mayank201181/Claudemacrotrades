@@ -110,14 +110,34 @@ def add_optional(funds, frames, optional, get):
         except Exception:
             # Never echo a provider response, class, or valuation to a log.
             failed += 1
-    if refused and not any(f['id'] in frames for f in optional):
+    relayed = None
+    direct = [f for f in optional if f['id'] in frames]
+    if refused and not direct:
         relayed = relay()
-        if relayed:
-            for fund, frame in relayed:
-                frames[fund['id']] = frame
-                funds.append(fund)
-            return funds, frames, {'registered':len(optional),'failed':0,'refused':False}
+    elif optional and len(direct) == len(optional):
+        # MUFG answers some runners. Use the same buckets either way: class by class,
+        # a redeemed fund has no value after its last report and empties every later total.
+        relayed = bucketed(direct, frames) or relay()
+    if relayed:
+        for f in direct:
+            del frames[f['id']]
+        funds[:] = [f for f in funds if f not in direct]
+        for fund, frame in relayed:
+            frames[fund['id']] = frame
+            funds.append(fund)
+        return funds, frames, {'registered':len(optional),'failed':0,'refused':False}
     return funds, frames, {'registered':len(optional),'failed':failed,'refused':refused}
+
+
+def bucketed(funds, frames):
+    """Directly downloaded MUFG classes in the relay's form. None if they cannot be bucketed."""
+    from . import mufg_relay
+    try:
+        doc = mufg_relay.bundle(funds, {f['id']: frames[f['id']] for f in funds})
+    except Exception:
+        # Never echo a provider value or class to a log.
+        return None
+    return relay(lambda _: json.dumps(doc, allow_nan=False))
 
 
 RELAY = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/flows-mufg/mufg.json'
