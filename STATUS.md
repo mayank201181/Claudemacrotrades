@@ -3521,6 +3521,10 @@ a compliance view). Details in `docs/history.md`.
     - PR #22 there is closed without a merge (it would have copied a day's mails into a GitHub run file).
     - KNOWN, NOT FIXED: Gemini marks one structural trade on spot against its forward entry, so its result reads too high; one
       oil trade is held in the app on the rolling front contract while Gemini names a fixed month, so its mark can jump at the roll.
+    - THE FIRST TEN COUNT, his words of 24 Dec 20:06 SGT (Neon's top ten read much better than Carbon's): each day of the race the first
+      ten themes of all three are marked blind (method: `gemini_race/README.md`), with the same weight in the verdict as coverage. Test
+      pages of 24 Dec, of 100: Carbon 25 and Neon 40 while both were still in clock order (both ran on the Carbon model), Neon 78 and 70
+      in order of weight on its own model, Pipeline Neon 85, Opus high 80. Carbon first runs with the new order on Fri 25 Dec.
     - PIPELINE NEON'S START, FIXED: the GitHub token with which the Apps Script bridge starts its runs (06:40, backup 07:05, checks
       07:50 and 08:20 SGT) expired on 24 Dec 11:12 SGT. He renewed it at 17:52; the script started an accuracy check with it at 17:54
       SGT (free, accepted by GitHub). First own start of the digest: Fri 25 Dec 06:40; this thread looks at 06:58 and starts it only if
