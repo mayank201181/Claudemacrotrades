@@ -250,7 +250,14 @@ class SweepPrompt(unittest.TestCase):
         self.assertLess(p.index('STEP 1b.'), p.index('STEP 2.'))
         self.assertTrue(p.startswith('EXA OVERNIGHT OFFICIAL-ANNOUNCEMENT SWEEP'))
         self.assertIn('EXA SWEEP built: <NOW> SGT', p)          # R40 reads this first line; unchanged
-        self.assertIn('Hard cap: 2 + 14 + 3 = 19 Exa calls', p)  # the block adds no Exa call
+        self.assertIn('Hard cap: 2 + 15 + 3 = 20 Exa calls', p)  # the block adds no Exa call
+
+    def test_exa_refused_keeps_the_free_feeds_and_labels_the_gap(self):
+        with open(os.path.join(HERE, '..', 'sweep_prompt.txt'), encoding='utf-8') as f:
+            p = f.read()
+        self.assertIn('always run STEP 1b, always write the whole file of STEP 5', p)
+        self.assertIn('"EXA UNREACHABLE: <the error> | not checked: ', p)
+        self.assertNotIn('single body line', p)               # the old text dropped the central banks block
 
 
 class CommandLine(unittest.TestCase):

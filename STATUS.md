@@ -702,7 +702,10 @@ a compliance view). Details in `docs/history.md`.
     sweep runs as `trig_01SZVyo7MymHk7FFPX6Wd3rx` (05:51 SGT, fixed prompt; the trial task is off) and R40 lets both
     Takeaways read it from Sun 29 Nov 20:00 SGT. CHECKED Mon 30 Nov: R40 in force; the fixed sweep ran 28, 29 and 30 Nov
     (16 of 16 pages each day, aggregator flashes set aside as the fix intends); both Mon 30 Nov Takeaways printed the
-    "Exa:" footer and used the day's one H item (Korea's stock stabilisation fund capital call). Open only: R40 review
+    "Exa:" footer and used the day's one H item (Korea's stock stabilisation fund capital call). 26 DEC: Exa out of credits (402) from about
+    06:11 SGT; Asia and angle sweeps ran without it and said so; the Exa sweep's prompt now keeps the central banks'
+    free feeds and labels the gap instead of a one-line file. Open: a top-up is the owner's choice (the free USD 10 a
+    month returns on the 1st). Open only: R40 review
     27 Dec (revert if four weeks add no item the other inputs missed, or an Exa item reaches the email wrong).
 
 21. **Fable only on the Fable Macro Takeaways (21 Nov 2026, owner's ask: "use Fable mainly for that macro takeaways digest").**
