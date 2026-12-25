@@ -1064,7 +1064,7 @@
     }
     pageShown = key;
     stamp(); bindLayouts();
-    window.MacroDeskThemePages.bind(body, (t) => { pageBack = window.scrollY; [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === t)?.click(); });
+    window.MacroDeskThemePages.bind(body, (t, row) => { pageBack = window.scrollY; if (row) window.MacroDeskAttention?.aim?.(t, row); [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === t)?.click(); });
     back();
   }
 

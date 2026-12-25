@@ -185,10 +185,11 @@
     let comparisons, issue, sort = '';
     let ovSide = 'all', ovSort = 'abs', ovDir = -1, ovFlip = 0, ovTf = '', h4doc, h4err = '';
     const H4_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-h4-data/h4.json';
+    let h4Ready;
     function loadH4() {
       if (h4doc || h4doc === null || h4err) return;
       h4doc = null;
-      fetch(H4_URL, {cache:'no-cache', credentials:'omit'}).then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); })
+      h4Ready = fetch(H4_URL, {cache:'no-cache', credentials:'omit'}).then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); })
         .then(d => {
           if (!d?.assets) throw Error('Missing 4-hour snapshot');
           h4doc = h4Expire(d);
@@ -335,8 +336,11 @@
           lag:r => h4Expire(h4doc).expired || !currentH4(four(r)),
         },
       ], async ({id,x}) => {
+        if (!assets.has(id)) return;
         const reveal = window.MacroDeskAttention.reveal;
-        if (x.frame === 'H4' && !h4Expire(h4doc).expired) {
+        if (x.frame === 'H4') await h4Ready;
+        if (!here()) return;
+        if (x.frame === 'H4' && h4doc && !h4Expire(h4doc).expired) {
           assetId = currentStudy = sort = '';
           group = 'All'; ovTf = 'H4'; ovSide = 'all'; ovFlip = 0;
           expanded.add('overview');

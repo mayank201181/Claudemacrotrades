@@ -4,7 +4,7 @@
 // Payload: { date, title, basis, evening: { asof, levels: [[name, level, change]] }, next48: [{ day, rows: [[time, text]] }],
 //   check: { note, groups: [{ h, rows: [[market, move, times normal, note]] }] }, groups: [{ id, label, sub, items }], key,
 //   cov: [{ s: source, given, full, skim, finds, items, note }], left: [{ t, who, why, topic, u }] }
-// Item: { n, was, g: first line, b: body, day, age, why, mv: [text], att: [{ go: tab, t }], late, src: [{ k, who, t, u }], more, fresh, priced }
+// Item: { n, was, g: first line, b: body, day, age, why, mv: [text], att: [{ go: tab, t, row: the Attention row behind it }], late, src: [{ k, who, t, u }], more, fresh, priced }
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const arr = (x) => (Array.isArray(x) ? x : []);
@@ -38,9 +38,19 @@
       ${it.priced ? `<h4>Priced and positioned</h4><p>${text(it.priced)}</p>` : ''}
       ${it.was ? `<p class="muted small">Item ${esc(it.was)} in this morning's edition.</p>` : ''}</div></details>`;
   }
+  // Which end of its own history a Technicals reading sits at, with the date of the bar. A reading can be at its high while
+  // the market is near its low (a bounce in a long fall), so the 52-week place is printed when the two disagree.
+  const dayMon = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  function side(row) {
+    const s = row?.tab === 'technicals' ? window.MacroDeskAttention?.side?.(row) : 0;
+    if (!s || !/^\d{4}-\d\d-\d\d$/.test(row.obs_date)) return '';
+    const pct = row.place?.pct, odd = Number.isFinite(pct) && (s > 0 ? pct <= 20 : pct >= 80);
+    return ` <b class="${s > 0 ? 'att-high' : 'att-low'}">${s > 0 ? '▲ HIGH' : '▼ LOW'} side</b> <span class="muted">${row.x?.frame === 'W' ? 'week to ' : ''}${esc(dayMon(row.obs_date))}${
+      odd ? `, price at ${Math.round(pct)}% of its 52-week range` : ''}</span>`;
+  }
   function item(it) {
     const tags = arr(it.mv).map((t) => `<span class="pill tt-mv">${esc(t)}</span>`)
-      .concat(arr(it.att).map((a) => (GO.includes(a.go) ? `<button type="button" class="pill tt-att" data-go="${esc(a.go)}" title="Open the ${esc(a.go)} tab">Attention: ${esc(a.t)}</button>` : `<span class="pill tt-att">Attention: ${esc(a.t)}</span>`)));
+      .concat(arr(it.att).map((a, i) => (GO.includes(a.go) ? `<button type="button" class="pill tt-att" data-go="${esc(a.go)}"${a.row ? ` data-at="${esc(it.n)}/${i}"` : ''} title="Open ${a.row ? `${esc(a.row.id)} in ` : ''}the ${esc(a.go)} tab">Attention: ${esc(a.t)}${side(a.row)}</button>` : `<span class="pill tt-att">Attention: ${esc(a.t)}${side(a.row)}</span>`)));
     return `<article class="tt-item" id="tt-${esc(it.n)}">
       <p class="tt-text"><span class="tt-n">${esc(it.n)}</span> <b>${esc(it.g)}</b> ${text(it.b)}</p>
       <p class="tt-meta small"><span class="pill tt-day${it.day === 'New' ? ' tt-new' : ''}">${esc(it.day)}</span> <span>${esc(it.why)}</span>${it.age ? ` <span class="muted">· ${esc(it.age)}</span>` : ''}</p>
@@ -79,9 +89,11 @@
       `<li>${text(r.t)} <span class="muted small">${web(r.u) ? `<a href="${esc(web(r.u))}" target="_blank" rel="noopener noreferrer">${esc(r.who)}</a>` : esc(r.who)}. Left out: ${esc(r.why)}</span></li>`).join('')}</ul>`).join('')}</div>`);
   }
   // The whole page for one day. Pure: the tests call it with made-up rows.
+  let rows = new Map();
   function html(p) {
     const groups = arr(p?.groups).filter((g) => arr(g.items).length);
     if (!groups.length) return '<div class="card empty">This page has no items.</div>';
+    rows = new Map(groups.flatMap((g) => g.items.flatMap((it) => arr(it.att).map((a, i) => [`${it.n}/${i}`, a.row]))));
     const total = groups.reduce((a, g) => a + g.items.length, 0);
     return `<div class="tt-head"><h2 class="sec">${esc(p.title)} <button type="button" id="ttAll" class="ghost linkbtn">Open all sources</button></h2>
       <p class="muted small">${text(p.basis)}</p>
@@ -92,7 +104,7 @@
       ${leftOut(p.left)}`;
   }
 
-  // The page's own buttons. go(tab) opens another tab of the app.
+  // The page's own buttons. go(tab, row) opens another tab of the app, at the market of that Attention row.
   function bind(host, go) {
     const all = host.querySelector('#ttAll');
     if (all) all.onclick = () => {
@@ -102,7 +114,7 @@
     };
     // The app keeps its own address, so a jump scrolls instead of changing the page's hash.
     host.querySelectorAll('.tt-jump a').forEach((a) => { a.onclick = (e) => { e.preventDefault(); host.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
-    host.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => go?.(b.dataset.go); });
+    host.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => go?.(b.dataset.go, rows.get(b.dataset.at)); });
   }
   window.MacroDeskThemePages = { html, bind, text };
 })();

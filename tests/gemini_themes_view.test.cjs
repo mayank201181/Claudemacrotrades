@@ -132,6 +132,11 @@ async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) retu
   for (const word of ['Closes of Thursday', 'Delta prices', 'Epsilon 3.1%', '800 of 801', 'Book text', 'Tape', 'News C']) assert.equal(v.textContent.split(word).length, 2, word);
   assert.ok(G.html({ ...e, intro: PAGE, sections: e.sections.slice(1) }), 'a short page stands in the intro');
   assert.equal(G.pageOf('<p>Themes of the day</p><h3>Group</h3><p>no item</p>'), null);
+  // A hybrid page is stored as one section: untitled, or under its own title.
+  for (const title of ['', 'Themes of the day']) {
+    const one = d.createElement('div'); one.innerHTML = G.html({ ...e, sections: [{ title, html: title ? PAGE.replace(/themes of the day/i, '') : PAGE }] });
+    assert.equal(one.querySelectorAll('.gt-item').length, 4, `one section titled "${title}"`);
+  }
   const noTab = d.createElement('div'); noTab.innerHTML = G.html(e); assert.equal(noTab.querySelector('[data-gt-go]'), null);
   // --- in the app: the new edition by age, the older one as before ---
   const o = load('https://desk.test/', [feed('neon', '2026-12-23', NEW_THEMES), feed('neon', '2026-12-22', OLD_THEMES)], { 'md:model': 'gemini', model: 'gemini', tab: 'themes', 'md:tab': 'themes' });
