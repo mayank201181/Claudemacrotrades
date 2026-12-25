@@ -1274,8 +1274,12 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .searchbox { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.35); display: flex; justify-content: center; align-items: flex-start; }
 .sr-panel { width: min(720px, 100%); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); margin-top: 24px; padding: 12px 16px; overflow-y: auto; overscroll-behavior: contain;
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
-.sr-panel form { position: sticky; top: -12px; z-index: 1; display: flex; gap: 8px; margin: -12px -16px 0; padding: 12px 16px 8px; background: var(--panel); }
+.sr-panel form { position: sticky; top: -12px; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin: -12px -16px 0; padding: 12px 16px 8px; background: var(--panel); }
 .sr-panel input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); color: var(--ink); }
+.sr-in { display: flex; flex-basis: 100%; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.sr-in[hidden] { display: none; }
+.sr-in button { flex: 1; min-width: 0; min-height: 36px; padding: 6px 8px; border: 0; border-radius: 0; background: var(--panel); color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-in button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
 .sr-panel h3 { margin: 14px 0 2px; font-size: 13px; }
 .sr-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .sr-tabs .pill { font-size: 13px; padding: 4px 10px; background: var(--panel-2); }

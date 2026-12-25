@@ -2,6 +2,8 @@
 // tabs, newest first, each with its date; a tap opens the tab at that line. Everything is read through the same calls the tabs
 // use, so a share link finds only what it can already open: a one-tab link searches the page on screen, and the owner-only
 // pages are asked for in the signed-in view alone. Nothing loads before the box is opened.
+// The switch in the box picks "This tab" or "Everything" (his ask, 25 Dec 2026, 22:11 SGT) and is remembered. "This tab" also
+// finds the tab's own market lists and buttons; a one-tab link has no switch.
 // app.js calls MacroDeskSearch.start(d). A source is { tab, name, load() -> [entry] }; to search something new, add one.
 // Entry: { d: day, at: time, from: which edition, head: title or heading, text, key: finds the line on its page, go() }
 (() => {
@@ -44,10 +46,20 @@
   const parse = (html) => lines(new DOMParser().parseFromString(html || '', 'text/html').body);
 
   // ---------- matching: every word of the search must be in the line, from the start of a word; USD/JPY and USDJPY are the same ----------
+  // A market's common name also finds its ticker: yen finds USD/JPY and JPY, bund finds DE10Y and Germany 10Y.
+  const CCY = 'usd|eur|gbp|aud|nzd|cad|chf|jpy|cnh|cny|hkd|sgd|krw|twd|inr|idr|thb|myr|php|nok|sek|dkk|pln|huf|czk|ils|zar|mxn|brl|clp|cop|pen|xau|xag';
+  const pair = (c) => `(?:(?:${CCY})[/-]?)?(?:${c})(?:[/-]?(?:${CCY}))?(?![\\p{L}\\p{N}])`, bond = (c) => `(?:${c})[ _]?\\d{1,2}y`;
+  const TICKER = new Map(Object.entries({
+    'yen': pair('jpy'), 'sterling pound cable': pair('gbp'), 'euro': pair('eur'), 'aussie': pair('aud'), 'kiwi': pair('nzd'), 'loonie': pair('cad'), 'swissie franc': pair('chf'),
+    'yuan renminbi rmb': pair('cnh|cny'), 'won': pair('krw'), 'rupee': pair('inr'), 'rupiah': pair('idr'), 'ringgit': pair('myr'), 'baht': pair('thb'), 'krona': pair('sek'), 'krone': pair('nok'),
+    'rand': pair('zar'), 'gold': `${pair('xau')}|gld(?![\\p{L}\\p{N}])`, 'silver': pair('xag'), 'bund bunds': bond('germany|bund|de'), 'gilt gilts': bond('uk|gb'), 'jgb jgbs': bond('japan|jgb|jp'),
+    'treasury treasuries': bond('ust|us'), 'nikkei': 'n225|nky', 'nasdaq': 'ndx', 's&p': 'spx', 'dow': 'dji', 'dollar': 'dxy',
+  }).flatMap(([names, re]) => names.split(' ').map((n) => [n, re])));
   function matcher(q) {
     const words = flat(q).split(' ').map((w) => w.replace(/[^\p{L}\p{N}%&$.+-]/gu, '').replace(/^[.+-]+(?=\p{L})|[.-]+$/gu, '')).filter((w) => /[\p{L}\p{N}]/u.test(w));
     if (words.join('').length < 2) return null;
-    const res = words.map((w) => new RegExp(`(^|[^\\p{L}\\p{N}])(${[...w].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[/-]?')}${w.length < 3 ? '(?![\\p{L}\\p{N}])' : ''})`, 'iu'));
+    const res = words.map((w) => new RegExp(`(^|[^\\p{L}\\p{N}])(${[...w].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[/-]?')}${w.length < 3 ? '(?![\\p{L}\\p{N}])' : ''}${
+      TICKER.has(w.toLowerCase()) ? `|${TICKER.get(w.toLowerCase())}` : /^\d{1,2}y$/i.test(w) ? `|[a-z]{2,4}${w}` : ''})`, 'iu'));
     return { res, test: (s) => res.every((r) => r.test(s)) };
   }
   // The part of the line around the first word found, with the words marked. Escapes everything.
@@ -68,7 +80,7 @@
     const all = async (list, one) => (await Promise.all(list.map(one))).flat();
     const list = async (fn, args) => { const x = await d.rpc(fn, args); if (!Array.isArray(x)) throw new Error('no list'); return x; };
     const feedHtml = (r) => `${r.intro || ''}${(r.sections || []).map((s) => `<h4>${d.esc(s.title || '')}</h4>${s.html || ''}`).join('')}`;
-    const feed = (family, name, more) => ({ tab: family, name, load: async () => {
+    const feed = (family, name, more) => ({ tab: family, name, says: `the last ${DAYS} editions of ${name}`, load: async () => {
       const days = recent((await list('dash_feed_index', { p_family: family })).map((x) => x.d));
       const got = await all(days, async (day) => (await list('dash_feed', { p_family: family, p_d: day })).flatMap((r) =>
         fromHtml(feedHtml(r), { d: day, at: r.sent_at, from: d.sourceName(r.source), go: () => d.goFeed(family, day, r.source) })));
@@ -81,7 +93,7 @@
         { d: day, from: 'Antigravity', go: () => d.goFeed(family, day, 'antigravity') }));
     });
     const out = [];
-    if (!d.share) out.push({ tab: 'themes', name: 'Themes', load: async () => {
+    if (!d.share) out.push({ tab: 'themes', name: 'Themes', says: `the last ${DAYS} days of Themes`, load: async () => {
       const pages = d.pages(), days = recent(pages.map((p) => p.d));
       return all(pages.filter((p) => days.includes(p.d)), async (p) => {
         const x = await d.pageHtml(p);
@@ -91,7 +103,7 @@
     out.push({ tab: 'movers', name: 'Movers', whole: true, load: async () => (await window.MacroDeskMoves.list()).map((x) => ({ ...x, go: () => { window.MacroDeskMoves.aim(x.name); d.goTab('movers'); } })) });
     // Signed in: the live emails and the morning report. On the whole-dashboard link: the report alone.
     const reports = feed('grok', 'Grok');
-    out.push(d.share ? reports : { tab: 'grok', name: 'Grok', load: async () => {
+    out.push(d.share ? reports : { tab: 'grok', name: 'Grok', says: `the last ${GROK} Grok emails and ${DAYS} morning reports`, load: async () => {
       const rows = await list('dash_grok_live', { p_before: null, p_limit: GROK });
       return [...rows.filter((r) => r.family === 'groklive').flatMap((r) => fromHtml((r.sections || []).map((s) => s.html).join(''),
         { d: d.sgtTime(r.sent_at).slice(0, 10), at: r.sent_at, clock: true, from: flat(r.subject).replace(/^DESK INPUT\s*[—–-]+\s*/i, '').split(' · ')[0], go: () => d.goTab('grok') })), ...await reports.load()];
@@ -115,6 +127,28 @@
   // ---------- going to a hit ----------
   let trip = 0;
   const screen = () => [...document.querySelectorAll('main > section:not([hidden])')];
+  // The open tab's own lists and buttons. A tap picks from a list; a button is only shown, never pressed.
+  function controls() {
+    const seen = new Set(), out = [];
+    const add = (el, text, from, value) => {
+      text = flat(text); const id = `${from}|${text}`;
+      if (text.length > 1 && !seen.has(id)) { seen.add(id); out.push({ id, el, value, from, text, go: () => press(id) }); }
+    };
+    for (const el of screen().flatMap((s) => [...s.querySelectorAll('select,input[list],button')])) {
+      if (!el.getClientRects().length || el.disabled) continue;
+      if (el.nodeName === 'BUTTON') add(el, textOf(el), 'Button on this tab');
+      else for (const o of el.options || el.list?.options || []) if (o.value && !o.disabled) add(el, el.list && o.text !== o.value ? `${o.value} · ${o.text}` : o.text || o.value, 'Pick from the list', o.value);
+    }
+    return out;
+  }
+  function press(id) {
+    const c = controls().find((x) => x.id === id);
+    if (!c) return;
+    show(c.el);
+    if (c.value !== undefined) fillIn(c.el, c.value);
+  }
+  function fillIn(el, value) { el.value = value; for (const type of ['input', 'change']) el.dispatchEvent(new Event(type, { bubbles: true })); }
+  const finder = () => screen().flatMap((s) => [...s.querySelectorAll('input[aria-label="Search history"]')]).find((x) => x.getClientRects().length); // History draws only the first rows of its list
   function show(el) {
     for (let x = el; x && x !== document.body; x = x.parentElement) {
       if (x.nodeName === 'DETAILS') x.open = true;
@@ -141,13 +175,21 @@
   function start(d) {
     const btn = document.querySelector('#searchBtn'), box = document.querySelector('#searchBox');
     if (!btn || !box) return;
-    const input = box.querySelector('input'), out = box.querySelector('#searchOut'), foot = box.querySelector('#searchFoot');
+    const input = box.querySelector('input'), out = box.querySelector('#searchOut'), foot = box.querySelector('#searchFoot'), pick = box.querySelector('#searchIn');
     const store = new Map(); // tab -> { rows, at, busy, failed }
-    let list = [], here = [], hits = [], wide = new Set(), timer = 0;
+    let list = [], here = [], picks = [], hits = [], wide = new Set(), timer = 0;
 
+    let only = false;
+    try { only = localStorage.getItem('searchIn') === 'tab'; } catch { /* no storage: Everything */ }
+    function sync() {
+      const name = d.tabName(d.tab());
+      pick.hidden = d.oneTab;
+      pick.innerHTML = [['tab', `This tab: ${d.esc(name)}`], ['all', 'Everything']].map(([k, t]) => `<button type="button" data-in="${k}" aria-pressed="${(k === 'tab') === only}">${t}</button>`).join('');
+      input.placeholder = d.oneTab ? 'Search this page' : only ? `Search ${name}` : 'Search the dashboard';
+    }
     async function fill() {
       list = sources(d);
-      await Promise.all(list.map(async (s) => {
+      await Promise.all(list.filter((s) => !only || s.tab === d.tab()).map(async (s) => {
         const was = store.get(s.tab) || {};
         if (was.busy || (was.rows && Date.now() - was.at < FRESH)) return;
         store.set(s.tab, { ...was, busy: true, failed: false });
@@ -177,25 +219,33 @@
       });
       if (!list.some((s) => s.tab === now)) groups.unshift({ id: now, name: d.tabName(now), mine: true, found: here.filter((e) => m.test(e.text)) });
       groups.sort((a, b) => Number(b.mine) - Number(a.mine));
-      const tabs = d.oneTab ? [] : d.tabs().filter((t) => m.test(t.name));
-      out.innerHTML = (tabs.length ? `<div class="sr-tabs">${tabs.map((t) => `<button type="button" class="pill" data-tab-go="${d.esc(t.id)}">Open ${d.esc(t.name)}</button>`).join('')}</div>` : '')
+      if (only && !d.oneTab) {
+        groups.splice(1);
+        groups[list.some((s) => s.tab === now) ? 'push' : 'unshift']({ id: 'picks', name: 'Lists and buttons', found: picks.filter((e) => m.test(e.text)) });
+      }
+      const own = only && finder(), tabs = d.oneTab || only ? [] : d.tabs().filter((t) => m.test(t.name));
+      out.innerHTML = (own ? `<div class="sr-tabs"><button type="button" class="pill" data-own>Find “${d.esc(flat(input.value))}” in the full History list</button></div>` : '') + (tabs.length ? `<div class="sr-tabs">${tabs.map((t) => `<button type="button" class="pill" data-tab-go="${d.esc(t.id)}">Open ${d.esc(t.name)}</button>`).join('')}</div>` : '')
         + groups.filter((g) => g.found.length).map((g) => {
-          const n = wide.has(g.id) ? MANY : FEW, left = g.found.length - n;
+          const n = wide.has(g.id) || (only && g.mine) ? MANY : FEW, left = g.found.length - n;
           return `<section><h3>${d.esc(g.name)}${g.mine ? ' <span class="muted small">this tab</span>' : ''} <span class="muted small">${g.found.length}</span></h3>${g.found.slice(0, n).map(row).join('')}${
-            left > 0 ? (wide.has(g.id) ? `<p class="muted small">${left} more. Add a word to narrow it.</p>` : `<button type="button" class="linkbtn" data-wide="${d.esc(g.id)}">Show more (${left})</button>`) : ''}</section>`;
+            left > 0 ? (n === MANY ? `<p class="muted small">${left} more. Add a word to narrow it.</p>` : `<button type="button" class="linkbtn" data-wide="${d.esc(g.id)}">Show more (${left})</button>`) : ''}</section>`;
         }).join('');
-      if (!hits.length && !tabs.length) out.innerHTML = `<p class="muted">${list.some((s) => store.get(s.tab)?.busy) ? 'Looking…' : 'Nothing found.'}</p>`;
+      if (!hits.length && !tabs.length) out.insertAdjacentHTML('beforeend', `<p class="muted">${list.some((s) => (!only || s.tab === now) && store.get(s.tab)?.busy) ? 'Looking…'
+        : only && !d.oneTab ? `Nothing found on ${d.esc(d.tabName(now))}. <button type="button" class="linkbtn" data-in="all">Search everything</button>` : 'Nothing found.'}</p>`);
       note();
     }
     function note() {
-      const names = (f) => list.filter((s) => f(store.get(s.tab) || {})).map((s) => s.name).join(', ');
+      const mine = list.find((s) => s.tab === d.tab());
+      const names = (f) => list.filter((s) => (!only || s === mine) && f(store.get(s.tab) || {})).map((s) => s.name).join(', ');
       const busy = names((x) => x.busy), failed = names((x) => x.failed);
       foot.textContent = (busy ? `Still loading: ${busy}. ` : '') + (failed ? `Could not load: ${failed}. ` : '')
-        + (d.oneTab ? 'Searches this page.' : `Searches the open tab, and the last ${DAYS} editions of ${d.share ? '' : 'Themes, '}Grok, YouTube, Podcast, Substack and Deep dives. Movers, Attention, Countries${d.share ? '' : ', Research'} and Trades are searched whole. For an older day, or any other tab, open it first.`);
+        + (d.oneTab ? 'Searches this page.' : only ? (mine ? `Searches ${mine.says ? `${mine.says}, and the page as it is open now` : `all of ${mine.name}`}.${mine.says ? ' For an older day, open it first.' : ''}`
+          : `Searches ${d.tabName(d.tab())} as it is open now: its text, tables, lists and buttons, not the drawings. For another view or market, open it first.`) : `Searches the open tab, and the last ${DAYS} editions of ${d.share ? '' : 'Themes, '}Grok, YouTube, Podcast, Substack and Deep dives. Movers, Attention, Countries${d.share ? '' : ', Research'} and Trades are searched whole. For an older day, or any other tab, open it first.`);
     }
     function open() {
       here = screen().flatMap(lines).map((l) => ({ from: 'On screen', head: l.head, text: l.text, key: keyOf(l.text), go: () => {} }));
-      wide = new Set();
+      picks = controls();
+      wide = new Set(); sync();
       box.hidden = false; btn.setAttribute('aria-expanded', 'true');
       input.focus(); input.select(); // in the same tap, or a phone keeps its keyboard shut
       draw(); fill(); note();
@@ -206,8 +256,14 @@
     box.querySelector('form').onsubmit = (e) => { e.preventDefault(); clearTimeout(timer); draw(); input.blur(); };
     input.oninput = () => { clearTimeout(timer); wide = new Set(); timer = setTimeout(draw, 150); };
     box.onclick = (e) => {
-      const hit = e.target.closest('[data-hit]'), more = e.target.closest('[data-wide]'), tab = e.target.closest('[data-tab-go]');
+      const hit = e.target.closest('[data-hit]'), more = e.target.closest('[data-wide]'), tab = e.target.closest('[data-tab-go]'), side = e.target.closest('[data-in]');
       if (hit) { const x = hits[hit.dataset.hit]; close(false); x.go(); land(x, d); }
+      else if (side) {
+        only = side.dataset.in === 'tab'; wide = new Set();
+        try { localStorage.setItem('searchIn', side.dataset.in); } catch { /* not kept */ }
+        sync(); input.focus(); fill(); draw();
+      }
+      else if (e.target.closest('[data-own]')) { const f = finder(); close(false); if (f) { show(f); fillIn(f, flat(input.value)); } }
       else if (more) { wide.add(more.dataset.wide); draw(); }
       else if (tab) { close(false); window.scrollTo(0, 0); d.goTab(tab.dataset.tabGo); }
       else if (e.target === box || e.target.closest('[data-close]')) close();
