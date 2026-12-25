@@ -70,11 +70,15 @@ function syncMacroDesk() {
   let cfg = {};
   try { cfg = JSON.parse(cr.text); } catch (e) { console.log('config → ' + cr.code + ' ' + cr.text.slice(0, 200)); }
   const since = cfg.backfill_since || '2026/09/23';
-  let outOfTime = false;
+  // From 3 hours before the last run that went through cleanly, not always 3 days, so that the same old digests
+  // are not opened every 10 minutes (Google allows 90 minutes of run time a day for all scripts; 25 Dec 2026).
+  const mailOk = Number(props.getProperty('mail_ok'));
+  const recent = mailOk ? 'after:' + Math.floor((mailOk - 3 * 3600000) / 1000) : 'newer_than:3d';
+  let outOfTime = false, clean = !!cfg.feeds;
   (cfg.feeds || []).forEach(function (spec) {
     if (outOfTime) return;
     const done = props.getProperty('backfilled_' + spec.key);
-    const query = spec.query + ' ' + (done ? 'newer_than:3d' : 'after:' + since);
+    const query = spec.query + ' ' + (done ? recent : 'after:' + since);
     const re = new RegExp(spec.match, 'i');
     let allOk = true;
     GmailApp.search(query, 0, 200).forEach(function (thread) {
@@ -93,13 +97,15 @@ function syncMacroDesk() {
         const res = post_(ENDPOINT, { kind: 'gmail_thread', data: { messages: [{
           id: m.getId(), subject: subject, date: m.getDate().toISOString(), htmlBody: b.html }] } });
         console.log(spec.key + ' ' + subject.slice(0, 70) + ' → ' + res.code + ' ' + res.text.slice(0, 120));
-        if (res.code === 200) { props.setProperty('s:' + m.getId(), String(Date.now())); changed = true; } else { allOk = false; }
+        if (res.code === 200) { props.setProperty('s:' + m.getId(), String(Date.now())); changed = true; } else { allOk = clean = false; }
       });
     });
     if (allOk && !outOfTime) props.setProperty('backfilled_' + spec.key, '1');
   });
 
-  // Forget message ids older than 10 days (the 3-day window never revisits them).
+  if (clean && !outOfTime) props.setProperty('mail_ok', String(started));
+
+  // Forget message ids older than 10 days (the search window never revisits them).
   const all = props.getProperties();
   Object.keys(all).forEach(function (k) {
     if ((k.indexOf('s:') === 0 || k.indexOf('inl:') === 0) && Date.now() - Number(all[k]) > 10 * 86400000) props.deleteProperty(k);
