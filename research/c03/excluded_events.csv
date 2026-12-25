@@ -1,0 +1,8 @@
+event,release_date,reason,actual,consensus,capture_utc,source,locator,actual_basis,archive_status
+PH_BSP,2011-02-10,no_release_time,4.00,,,PH_BSP-997d8fb72994.md,2011-02-10 decision,archived_bank_minutes,no_forecast
+PH_BSP,2011-03-24,no_release_time,4.25,,,PH_BSP-3b4470150da1.md,2011-03-24 decision,archived_bank_minutes,no_forecast
+PH_BSP,2011-06-16,no_release_time,4.50,,,PH_BSP-8a6364549404.md,2011-06-16 decision,archived_bank_minutes,no_forecast
+PH_BSP,2011-07-28,no_release_time,4.50,,,PH_BSP-7a0fd5cd4436.md,2011-07-28 decision,archived_bank_minutes,no_forecast
+PH_BSP,2011-09-08,no_release_time,4.5,,,PH_BSP-46a7c896d6da.md,2011-09-08 decision,archived_bank_minutes,no_forecast
+PH_BSP,2011-10-20,no_release_time,4.5,,,PH_BSP-0040dd86b3ea.md,2011-10-20 decision,archived_bank_minutes,no_forecast
+PH_BSP,2011-12-01,no_release_time,4.5,,,PH_BSP-b19c28fc5a63.md,2011-12-01 decision,archived_bank_minutes,no_forecast

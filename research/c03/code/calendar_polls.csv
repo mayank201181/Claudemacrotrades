@@ -1,0 +1,6 @@
+event,release_date,measure,rate_pct,panel,agree,sample,pin,locator,published_utc,capture_utc
+EA_ECB,2026-12-17,deposit_facility,2.75,economists,73,73,fj9,9886634,2026-12-09T12:17:44Z,2026-12-09T12:50:44.279066Z
+JP_BOJ,2026-12-18,policy_rate,1.5,economists,70,70,fj10,9887532,2026-12-09T22:00:18Z,2026-12-09T22:50:37.789555Z
+GB_BOE,2026-12-17,bank_rate,4.25,gilt_market_makers,8,15,fj10,9888772,2026-12-10T14:43:19Z,2026-12-10T14:50:26.243723Z
+GB_BOE,2026-12-17,bank_rate,4.00,economists,30,56,fj10,9888774,2026-12-10T14:43:41Z,2026-12-10T14:50:26.243723Z
+GB_BOE,2026-12-17,bank_rate,4.25,economists,34,60,fj11,9890313,2026-12-11T12:16:12Z,2026-12-11T12:50:26.703511Z

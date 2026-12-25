@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-15T01:36:09Z",
+  "git_head": "905b905c99764cb05b0eba8a227c3248bfc7c660",
+  "seal_sha256": "4809d99d44a732ab31a19dfba6a386b894137a9d6ed79a2f893ad19c5cd1847d",
+  "run_type": "study",
+  "first_holdout_utc": "2022-01-01T00:00:00Z",
+  "ended_utc": "2026-12-15T01:36:40Z",
+  "sha256": {
+    "events.csv": "ab7f365eaf3c551650914ae726ff15ad7c2db65b84331ce91845bbb19c18ee1b",
+    "series.csv": "4d39c65bf2d9ff34b977ba84b38d7b38b96af88c215eafc9a32b70828131fcf2",
+    "regime_snapshot.json": "71e6a19d6acc4e875bc787364a70ce89cfac49537564d2789c16fdd5e46897d4",
+    "reaction_table.csv": "131ea952eb50ac3f23a42012ec290987d1fa81b3897a766601c4b36db5957a22"
+  },
+  "candidates": 82240,
+  "drift_family": 16448,
+  "registered_utc": "2026-12-15T00:01:53Z",
+  "registration": "93ec0813c7034db5bcb2ba0fbe87edf130480a0b",
+  "input_cutoff_utc": "2026-12-14T23:51:24Z"
+}

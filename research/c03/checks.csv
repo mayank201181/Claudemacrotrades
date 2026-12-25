@@ -1,0 +1,143 @@
+check,status,observed,expected,detail
+registration,PASS,47,47,Frozen grid and SHA-256 compared
+timed_observations,PASS,7074,7074,
+primary_pairs,PASS,6840,6840,
+strict_pairs,PASS,830,830,
+distinct_releases,PASS,7074,7074,
+actual_release_clocks,PASS,7074,7074,
+pre_release_clock_chain,PASS,830,830,
+missing_dates_excluded,INFO,7,excluded,"Untimed events in all years, including warm-up"
+emergency_or_reset_surveys,PASS,0,0,
+us_first_vintages,PASS,1057,1057,Includes warm-up. Use BLS 1st column for CES vs differencing ALFRED levels.
+series_metadata,PASS,87,87,
+pre_refresh_policy_cycles,PASS,17,17,
+vix_previous_close,PASS,0,0,
+cftc_recomputed,PASS,20,20,"Futures only, two participant categories"
+c02_archives,PASS,250,250,
+missing_lockdown_prints,PASS,0,0,MoSPI withheld April and May headline CPI. The 5.84% calendar item was a March revision.
+excluded_revision,PASS,1,1,
+no_duplicate_supplements,PASS,242,242,Dated poll transcriptions. Later retrieval never qualifies an article as a strict capture.
+poll_provenance,PASS,242,242,
+euro_flash_vintages,PASS,216,216,2009 onward. Includes Eurostat releases cited by the ECB.
+only_non_numeric_target_without_actual,PASS,0,0,
+strict_pairs_development,INFO,1,830,Insufficient early timestamps for an independent trading validation
+strict_quotes_with_multiple_values,INFO,200,830,Latest eligible quote used without reference to accuracy
+strict_vs_archive_overlap,INFO,829,830,Both eligible and historical quotes available
+strict_vs_archive_disagreements,INFO,134,829,Check the two non-independent panels separately
+all_yield_slots,INFO,33,34,Actual front tenors in series.csv
+g10_nz_early_edition_matches,PASS,2,2,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_D7G7_snapshot_cells_checked,INFO,215,measured,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_D7G7_snapshot_differences,PASS,0,0,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_D7G7_snapshot_missing,PASS,0,0,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_D7NN_snapshot_cells_checked,INFO,178,measured,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_D7NN_snapshot_differences,PASS,0,0,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_D7NN_snapshot_missing,PASS,0,0,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_KAI9_snapshot_cells_checked,INFO,162,measured,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_KAI9_snapshot_differences,INFO,85,measured,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_KAI9_snapshot_missing,INFO,0,measured,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_MGSX_snapshot_cells_checked,INFO,215,measured,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_MGSX_snapshot_differences,INFO,86,measured,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+g10_MGSX_snapshot_missing,INFO,0,measured,Includes warm-up. Preserve first reported pay and unemployment through revisions.
+nearest_mark_audit,PASS,20,20,"Distinct dates, independent bisection. No price values."
+timing_pairs,INFO,79814,measured,Primary observed endpoints across all targets
+timing_D0,INFO,75935,measured,Primary observed endpoints across all targets
+timing_D1,INFO,75824,measured,Primary observed endpoints across all targets
+timing_D5,INFO,75543,measured,Primary observed endpoints across all targets
+timing_D20,INFO,74651,measured,Primary observed endpoints across all targets
+timing_ties,INFO,56,measured,Primary observed endpoints across all targets
+timing_no_series,INFO,946,measured,Primary observed endpoints across all targets
+timing_flank_too_old,INFO,289,measured,Primary observed endpoints across all targets
+timing_missing_flank,INFO,2588,measured,Primary observed endpoints across all targets
+timing_closure,INFO,56,measured,Primary observed endpoints across all targets
+markets_universe,PASS,36,36,"16 FX pairs, 17 indices, DXY, VIX and Brent"
+markets_unique,PASS,152130,152130,Unique asset and UTC mark
+markets_marks,PASS,0,0,"Future, non-positive or non-finite marks"
+markets_provenance,PASS,0,0,Marks without a retrieval URL
+markets_hash,PASS,0,0,Archive or feed hash mismatches across 37 responses
+markets_clock_EA_FX,PASS,2,2,2019-03-08T17:00:00Z and 2019-03-11T16:00:00Z
+markets_clock_JP_FX,PASS,2,2,2019-03-08T17:00:00Z and 2019-03-11T16:00:00Z
+markets_clock_ID_FX,PASS,2,2,2019-03-29T13:15:00Z and 2019-04-01T12:15:00Z
+markets_clock_PH_FX,PASS,2,2,2019-03-29T13:15:00Z and 2019-04-01T12:15:00Z
+markets_clock_JP_EQ,PASS,2,2,2024-11-01T06:00:00Z and 2024-11-05T06:30:00Z
+markets_clock_KR_EQ,PASS,2,2,2016-07-29T06:00:00Z and 2016-08-01T06:30:00Z
+markets_clock_IN_EQ,PASS,2,2,2024-11-05T10:00:00Z and 2024-03-12T10:00:00Z
+markets_clock_US_EQ,PASS,2,2,2024-11-27T21:00:00Z and 2024-11-29T18:00:00Z
+markets_clock_VIX,PASS,2,2,2024-11-27T21:15:00Z and 2024-11-29T18:15:00Z
+markets_clock_DXY,PASS,2,2,2019-03-08T21:00:00Z and 2019-03-11T21:00:00Z
+markets_clock_BRENT,PASS,2,2,2019-03-08T21:00:00Z and 2019-03-11T21:00:00Z
+markets_vix_asof_2026-11-27T18:14:59Z,PASS,2026-11-25T21:15:00Z,2026-11-25T21:15:00Z,Latest completed VIX observation
+markets_vix_asof_2026-11-27T18:15:00Z,PASS,2026-11-27T18:15:00Z,2026-11-27T18:15:00Z,Latest completed VIX observation
+markets_vix_asof_2026-12-14T21:14:59Z,PASS,2026-12-11T21:15:00Z,2026-12-11T21:15:00Z,Latest completed VIX observation
+markets_vix_asof_2026-12-14T21:15:00Z,PASS,2026-12-14T21:15:00Z,2026-12-14T21:15:00Z,Latest completed VIX observation
+markets_overlap_PH,PASS,4106/4116,>99%,CNBC and TradingView daily closes within 0.015 index points
+markets_overlap_TH,PASS,4102/4108,>99%,CNBC and TradingView daily closes within 0.015 index points
+markets_offline,PASS,2,2,Byte-identical markets and metadata
+markets_reread,PASS,25,25,"Same price on independent fetch, seed 20261127"
+markets_daily_vix,PASS,252,252,Last 252 regular closes replicated from a separate 2y request
+rates_receipt,PASS,0,0,"Counts, dates, tenors and normalized level digests vs the original run. "
+rates_metadata,PASS,51,51,Two yield slots and one policy path per market
+rates_provenance,PASS,0,0,Missing observation URLs across 54 verified input files
+rates_unique,PASS,203520,203520,Unique asset and UTC timestamp
+rates_cutoff,PASS,0,0,Marks beyond the cutoff
+rates_clock_US_2Y,PASS,2,2,2019-03-08T20:30:00Z and 2019-03-11T19:30:00Z
+rates_clock_EA_2Y,PASS,2,2,2019-03-29T11:00:00Z and 2019-04-01T10:00:00Z
+rates_clock_GB_2Y,PASS,2,2,2024-03-28T16:15:00Z and 2024-04-02T15:15:00Z
+rates_clock_AU_10Y,PASS,2,2,2024-04-05T05:30:00Z and 2024-04-08T06:30:00Z
+rates_clock_KR_2Y,PASS,2,2,2016-07-29T06:00:00Z and 2016-08-01T06:30:00Z
+rates_clock_JP_10Y,PASS,2,2,2024-11-01T06:00:00Z and 2024-11-05T06:00:00Z
+rates_cycle_ID,PASS,6.5,6.5,Preserve the prior linked level across the 2016-08-19 instrument change
+rates_cycle_PH,PASS,4,4,Preserve the prior linked level across the 2016-06-03 instrument change
+rates_cycle_CN,PASS,4.35,4.35,Preserve the prior linked level across the 2019-08-20 instrument change
+rates_boj_gap,PASS,0,0,Leave the BIS no-target period blank
+rates_policy_age,PASS,0,0,Historical policy paths older than the 14-day tolerance at cutoff
+rates_splice_NO_2Y,PASS,0,0,Apply +4.0 bp to GBON observations after 30 June 2021
+rates_splice_NO_10Y,PASS,0,0,Apply -0.8 bp to GBON observations after 30 June 2021
+repeat_rates.csv,PASS,b5ea51ad17c300f30b1bdab1441e72eb4669f876e79df4a5854fdbb8a98fc5f9,b5ea51ad17c300f30b1bdab1441e72eb4669f876e79df4a5854fdbb8a98fc5f9,SHA-256 compared across separate cache roots
+repeat_markets.csv,PASS,a311562df094e14c7c820af7cb453f169412f4b0a5ab1bbf76807622b0442421,a311562df094e14c7c820af7cb453f169412f4b0a5ab1bbf76807622b0442421,SHA-256 compared across separate cache roots
+repeat_prerelease.csv,PASS,f7400e13559abdbc7241f710e60b66c2c3ec6caf04aad6dc3194cb49a1af0846,f7400e13559abdbc7241f710e60b66c2c3ec6caf04aad6dc3194cb49a1af0846,SHA-256 compared across separate cache roots
+repeat_g10_events.csv,PASS,51ae6103e868f298bd39772e23f9d5df0c7a8a88f7c2148967b46f6f485fca8c,51ae6103e868f298bd39772e23f9d5df0c7a8a88f7c2148967b46f6f485fca8c,SHA-256 compared across separate cache roots
+repeat_asia_events.csv,PASS,07f0492d2fe4f69bf9db5810ee01e7e94c391a3e5b2b82109078b0919a18826d,07f0492d2fe4f69bf9db5810ee01e7e94c391a3e5b2b82109078b0919a18826d,SHA-256 compared across separate cache roots
+repeat_rates_meta.csv,PASS,5465b089f2617ac6dd4a3b966db1f6e0658af325ba4adb7345af757a7edd563a,5465b089f2617ac6dd4a3b966db1f6e0658af325ba4adb7345af757a7edd563a,SHA-256 compared across separate cache roots
+repeat_markets_meta.csv,PASS,1bc229be4a84437bfc68b6dfc1b79dce4991e34621ddd878954333dfe11c6f39,1bc229be4a84437bfc68b6dfc1b79dce4991e34621ddd878954333dfe11c6f39,SHA-256 compared across separate cache roots
+repeat_events.csv,PASS,ab7f365eaf3c551650914ae726ff15ad7c2db65b84331ce91845bbb19c18ee1b,ab7f365eaf3c551650914ae726ff15ad7c2db65b84331ce91845bbb19c18ee1b,SHA-256 compared across separate cache roots
+repeat_coverage.csv,PASS,1264626b517679c4429bd186548f298a89d8c65c9031659761f9ae66a7fc16af,1264626b517679c4429bd186548f298a89d8c65c9031659761f9ae66a7fc16af,SHA-256 compared across separate cache roots
+repeat_us_first_prints.csv,PASS,61197b51864d7090e5c68ff8d0b98ff7e26d73b0cf4e428f43a45b68da65784c,61197b51864d7090e5c68ff8d0b98ff7e26d73b0cf4e428f43a45b68da65784c,SHA-256 compared across separate cache roots
+repeat_event_sources.csv,PASS,9e0f19903417429e9039847ea114f74d4139364101dc4cfc6bdc0ce81f8dd39c,9e0f19903417429e9039847ea114f74d4139364101dc4cfc6bdc0ce81f8dd39c,SHA-256 compared across separate cache roots
+repeat_excluded_events.csv,PASS,3760295d897ed272405a1b81c4adba0ff3dac8f165d12e0b253cb3597af43b52,3760295d897ed272405a1b81c4adba0ff3dac8f165d12e0b253cb3597af43b52,SHA-256 compared across separate cache roots
+repeat_asia_archive_exclusions.csv,PASS,7b3383d3f587c65c6a4e3f799ca16d4ba5ae4de936e6c3c726b0c3377e01ac5a,7b3383d3f587c65c6a4e3f799ca16d4ba5ae4de936e6c3c726b0c3377e01ac5a,SHA-256 compared across separate cache roots
+repeat_series.csv,PASS,4d39c65bf2d9ff34b977ba84b38d7b38b96af88c215eafc9a32b70828131fcf2,4d39c65bf2d9ff34b977ba84b38d7b38b96af88c215eafc9a32b70828131fcf2,SHA-256 compared across separate cache roots
+repeat_regime_snapshot.json,PASS,71e6a19d6acc4e875bc787364a70ce89cfac49537564d2789c16fdd5e46897d4,71e6a19d6acc4e875bc787364a70ce89cfac49537564d2789c16fdd5e46897d4,SHA-256 compared across separate cache roots
+repeat_timing_audit.csv,PASS,4534daee75f93a3027564adea2d156b7b38d42fe254c0233cf3f718bf98a0441,4534daee75f93a3027564adea2d156b7b38d42fe254c0233cf3f718bf98a0441,SHA-256 compared across separate cache roots
+repeat_positioning.csv,PASS,f930f1e734eb0b64102d6751b9d240cd0910cb6256df9cb5a4222e246d3a0fb2,f930f1e734eb0b64102d6751b9d240cd0910cb6256df9cb5a4222e246d3a0fb2,SHA-256 compared across separate cache roots
+synthetic_test_core,PASS,ok,ok,
+synthetic_independent_test,PASS,ok,ok,
+synthetic_calendar_test,PASS,ok,ok,
+synthetic_forward_test,PASS,ok,ok,
+synthetic_schema,PASS,ok,ok,
+synthetic_test_pipeline,PASS,ok,ok,
+independent_development,PASS,90,90,"Nine pairs, two panels, five windows"
+development_family,PASS,16448,16448,
+locks_and_order,PASS,verified,verified,"Registration, inputs, test code and output"
+final_grid,PASS,82240,82240,
+descriptive_only,PASS,65792,65792,
+drift_family,PASS,16448,16448,
+gate_labels,PASS,16448,16448,
+change_groups,PASS,5140,5140,
+bh_is,PASS,16448,16448,"Verified every adjusted p, including 4213 defined values"
+bh_oos,PASS,16448,16448,"Verified every adjusted p, including 5753 defined values"
+gate_none,INFO,16423,count,All panels
+gate_watch,INFO,25,count,All panels
+gate_tradable_drift,INFO,0,count,All panels
+endpoint_counts_D0,PASS,75935,75935,
+endpoint_counts_D1,PASS,75824,75824,
+endpoint_counts_D5,PASS,75543,75543,
+endpoint_counts_D20,PASS,74651,74651,
+preserved_development,PASS,16448,16448,
+upcoming_unique,PASS,18,18,
+upcoming_assets,PASS,124,124,
+upcoming_quotes,INFO,18,18,Available at forward cutoff
+upcoming_timed,INFO,16,18,Exact or indicated clock in release_utc
+original_forward_snapshot,INFO,1,1,A daily refresh is expected to replace the original snapshot
+original_refresh_live_seconds,PASS,6.35,<300,Wall time including interpreter start
+original_refresh_offline_seconds,PASS,2.516,<300,Wall time including interpreter start
+refresh_same_clock,INFO,18,18,Equality excluding source-status fields. Changes shown in refresh_receipt.json
