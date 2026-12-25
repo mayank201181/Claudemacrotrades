@@ -3728,7 +3728,8 @@ a compliance view). Details in `docs/history.md`.
     what gets onto the page, "the sorting has to be in terms of newest first").
     DONE 25 Dec: 56 non-trade rules in `dash.rules` went from in_force to withdrawn (undo line in `rules_review/UNDO.md`); 47 trade
     rules, R112 among them, stay in force until his answer on Tue 29 Dec. The "Rules in force" table above is older than this.
-    OPEN: the page texts, by the thread that owns each: Antigravity + Opus and Carbon for Sat 26 Dec, Opus alone before Thu 31 Dec.
+    PAGE TEXTS CHANGED the same afternoon and checked against the answers: Antigravity + Opus and Carbon (first used Sat 26 Dec),
+    Opus alone (next run Thu 31 Dec). Old copies: `before_rules_review*` beside each text. Not yet seen in a live morning run.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
