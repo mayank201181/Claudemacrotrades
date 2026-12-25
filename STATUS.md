@@ -3351,12 +3351,13 @@ a compliance view). Details in `docs/history.md`.
       any Themes page or in its mail; the order and the two parts say it. The dashboard takes them out of pages that still carry them.
       From Sat 26 Dec the marker of the Misc part is the heading "Misc (n)" ("Can miss" is still understood); the group is shown as
       "One line each". Vercel did not start by itself after this merge: the next merge to main published it.
-    - THEMES TAB TIDIED, 25 Dec (his ask 17:45): buttons Hybrid (antigravity + opus), Carbon, Opus 5.6 high; a new visit opens Hybrid.
+    - THEMES TAB TIDIED, LIVE 25 Dec 18:01 SGT (his ask 17:45, PR #1025; Codex clear): buttons Hybrid (antigravity + opus), Carbon, Opus 5.6 high; a new visit opens Hybrid.
       One row of small tabs replaces Main / Misc: New, 2nd day, 3rd to 5th day, Longer, Misc, New open first (the first tab with stories
       when New is empty). They are made from the page's own headings (`ages()` in `site/themes-view.js`); a story that really moved in the
       last 24 hours must stand under New (both page threads told). Everything that is not a theme opens with "Notes & data": delivery
       times, the closes a page rests on, next 48 hours, key data, what was read, the earlier page of the day. Older pages and Comparison
       are sub-tabs of Sources, owner only. Sign out and light/dark stand beside Health; the book line is not shown on Themes.
+      A phone's top bar leaves out the name "Macro Desk". OPEN: check on the pages of Sat 26 Dec that last-day stories stand under New.
     - ANTIGRAVITY ON THE SOURCE TABS, LIVE 25 Dec 17:36 SGT (his ask 17:30, PR #1019, migration 059 applied, Codex: no major issues):
       YouTube, Podcast and Substack have a third button with the one or two sentences that Antigravity's readers write per show,
       grouped by theme, most useful for markets first, built by code. Owner sign-in only, never on share links; Gemini and Opus digests
