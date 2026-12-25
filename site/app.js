@@ -72,7 +72,7 @@
   const GROUPS = {
     analytics: { row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
     research: { row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
-    sources: { row: 'sourceTabs', tabs: ['next48', 'youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'olderpages', 'comparison'] },
+    sources: { row: 'sourceTabs', tabs: ['next48', 'youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'olderpages', 'comparison'] },
   };
   const SOURCE_TABS = GROUPS.sources.tabs;
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
@@ -406,6 +406,7 @@
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
       else if (state.tab === 'cftc') await scannerBox('cftc');
       else if (state.tab === 'next48') await renderNext48();
+      else if (grokLive()) await renderGrok();
     } finally {
       refreshing = false;
     }
@@ -466,8 +467,11 @@
     $('#view-themes').hidden = !onThemes() || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
+    $('#grokBar').hidden = !!SHARE || state.tab !== 'grok';
+    $('#grokNote').hidden = !grokLive();
+    document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
     $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' || own ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
@@ -505,7 +509,7 @@
       const last = store(g === 'sources' ? 'sourceTab' : g + 'Tab');
       const open = (t) => { const x = document.querySelector(`#${GROUPS[g].row} [data-tab="${t}"]`); return x && !x.hidden; };
       state.tab = GROUPS[g].tabs.includes(last) && open(last) ? last : GROUPS[g].tabs.find(open) || GROUPS[g].tabs[0];
-    } else state.tab = b.dataset.tab;
+    } else { state.tab = b.dataset.tab; if (state.tab === 'grok') grokView = 'live'; }
     const ng = groupOf(state.tab);
     if (ng) store(ng === 'sources' ? 'sourceTab' : ng + 'Tab', state.tab);
     if (state.tab !== 'history') store('tab', state.tab);
@@ -568,6 +572,15 @@
     }
   }
 
+  function renderGrok() {
+    return window.MacroDeskGrok.render($('#scoresBody'), { rpc, esc, sgtTime, dayLabel, ago, note: $('#grokNote'), active: grokLive,
+      report: (d, source) => { const fs = (feedState.grok ||= { index: null, date: null, source: null, rows: {} }); fs.date = d; fs.source = source; showGrok('morning'); } });
+  }
+  // A new mail shows by itself while the list is on screen.
+  setInterval(() => { if (grokLive() && !document.hidden && state.index) renderGrok(); }, 2 * 60000);
+  function showGrok(v) { grokView = v; syncChrome(); render(); }
+  document.querySelectorAll('#grokBar button').forEach((b) => (b.onclick = () => { if (b.dataset.g !== grokView) showGrok(b.dataset.g); }));
+
   function render() {
     window.MacroDeskHistory?.unmount();
     window.MacroDeskAnalogs?.unmount();
@@ -575,6 +588,7 @@
     const ft = feedTab();
     if (ft) return renderFeed(ft);
     if (SCORES[state.tab]) return renderScores(state.tab);
+    if (grokLive()) return renderGrok();
     // Positioning lives in positioning.js and draws into the scores panel.
     if (state.tab === 'positioning') return window.MacroDeskPositioning.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'positioning' });
     // Either tab can be the first one opened. History always excludes share views.
@@ -631,7 +645,11 @@
     deepdive: { name: 'Deep dive', open: /answer|call log/i },
   };
   // The feed a tab shows: its own, or the Gemini editions on Themes and Questions (the Gemini book is on Trades).
+  // The signed-in Grok tab opens on its live list (grok.js); the morning report is one button away. Share links have the report only.
+  let grokView = 'live';
+  const grokLive = () => !SHARE && state.tab === 'grok' && grokView === 'live';
   function feedTab() {
+    if (grokLive()) return null;
     if (FEEDS[state.tab] && state.tab !== 'takeaways') return state.tab;
     if (state.model === 'gemini' && (onThemes() || state.tab === 'questions')) return 'takeaways';
     if (ownThemes() && DAILY.includes(state.model)) return 'takeaways';

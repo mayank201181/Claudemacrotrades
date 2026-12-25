@@ -1261,3 +1261,10 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .sl-item p + p { margin-top: 3px; }
 .sl-more > summary { cursor: pointer; padding: 8px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .sl-item summary { cursor: pointer; }
+
+/* Grok tab (25 Dec 2026). */
+#gkList > div > .card { margin-bottom: 10px; }
+#gkList summary { cursor: pointer; }
+#gkList .gk-report { padding-top: 8px; padding-bottom: 8px; }
+#gkList .rich h3 { font-size: 15.5px; margin: 14px 0 4px; }
+#gkList .rich ul, #gkList .rich ol { padding-left: 18px; }

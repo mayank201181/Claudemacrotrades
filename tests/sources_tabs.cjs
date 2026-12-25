@@ -1,4 +1,4 @@
-// Sources grouping (19 Dec 2026): YouTube, Podcast, Grok, Substack, Voices and Review sit under one Sources tab
+// Sources grouping (19 Dec 2026; Grok left it on 25 Dec): YouTube, Podcast, Substack, Voices and Review sit under one Sources tab
 // with a sub-tab row. Owner view: the row shows only while a source tab is open, Sources reopens the last one.
 // Grok share link: still one visible button, no Sources group button.
 const assert = require('node:assert/strict');
@@ -44,10 +44,10 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   const { d } = o;
   await until(() => !d.querySelector('#app').hidden, 'owner app');
   const top = visible(d, '#mainTabs button');
-  for (const t of ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'next48',
+  for (const t of ['youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'next48',
     'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata']) assert.ok(!top.includes(t), t + ' left the top bar');
   // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own.
-  assert.deepEqual(top, ['themes', 'movers', 'sources', 'analytics', 'attention', 'research', 'countries', 'asiaflows', 'health']);
+  assert.deepEqual(top, ['themes', 'movers', 'grok', 'sources', 'analytics', 'attention', 'research', 'countries', 'asiaflows', 'health']);
   for (const r of ['#sourceTabs', '#analyticsTabs', '#researchTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');
 
   let drawn = 0;
@@ -109,11 +109,11 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
 
 
   // Reload straight onto a stored source tab: row open, Sources active.
-  const r = load('https://desk.test/', { user: { email: 'owner@example.test' } }, { tab: 'grok' });
+  const r = load('https://desk.test/', { user: { email: 'owner@example.test' } }, { tab: 'youtube', sourceTab: 'grok' });
   await until(() => !r.d.querySelector('#app').hidden, 'reload app');
   assert.equal(r.d.querySelector('#sourceTabs').hidden, false);
   assert.ok(r.d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
-  assert.ok(r.d.querySelector('#sourceTabs [data-tab="grok"]').classList.contains('active'));
+  assert.ok(r.d.querySelector('#sourceTabs [data-tab="youtube"]').classList.contains('active'));
 
 
   // Grok share link: one visible button, the Grok one.

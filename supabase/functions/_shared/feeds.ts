@@ -5,7 +5,7 @@
 import { sanitize, stripTags, decodeEntities, digestDate, scrubPersonal, privacy } from './parse.ts';
 import { cleanText } from './gemini.ts';
 
-export type Family = 'youtube' | 'podcast' | 'grok' | 'substack' | 'takeaways' | 'intraday' | 'deepdive';
+export type Family = 'youtube' | 'podcast' | 'grok' | 'substack' | 'takeaways' | 'intraday' | 'deepdive' | 'groklive';
 export interface FeedSection { title: string; html: string; }
 export interface Feed {
   family: Family; source: string; d: string; gmail_id: string; subject: string; sent_at: string;
@@ -31,6 +31,9 @@ export function feedFamily(subject: string): Family | null {
   if (/YouTube Digest/i.test(subject)) return 'youtube';
   if (/Podcast Digest/i.test(subject)) return 'podcast';
   if (/GROK FULL CONSOLIDATED|GROK CROWDING CHECK/i.test(subject)) return 'grok';
+  // Everything else Grok mails during the day (25 Dec 2026, his ask): hourly finds, data reactions and the "DESK INPUT — Grok ..."
+  // sweeps, shown live on the Grok tab. Own family (migration 060), so no share link serves it. Grok's trial runs end in TEST.
+  if (/^(?:GROK\b|DESK INPUT\s*[—–-]+\s*Grok\b)/i.test(subject)) return /\bTEST\s*$/.test(subject) ? null : 'groklive';
   if (/Email Digest/i.test(subject) && !/source alert/i.test(subject)) return 'substack';
   return null;
 }
@@ -49,6 +52,11 @@ export function feedSource(subject: string): string {
   if (/^GEMINI THEMES \[Opus writes\]/i.test(subject)) return 'gemini_opus_writer';
   if (/^MACRO TOP LIST \[PRE-LONDON/i.test(subject)) return 'prelondon';
   if (/^MACRO TOP LIST \[PRE-NEW YORK/i.test(subject)) return 'preny';
+  if (feedFamily(subject) === 'groklive') {
+    const m = subject.match(/^GROK FINDS\s*·\s*DATA\s+(APAC|AMER|EMEA)\b/i) || subject.match(/^DESK INPUT\s*[—–-]+\s*Grok (bank calls|Asia colour|missed|policy posts)\b/i);
+    if (m) return `${/^GROK/i.test(subject) ? 'data ' : ''}${m[1]}`.toLowerCase().replace(/ /g, '_');
+    return /^GROK FINDS\b/i.test(subject) ? 'finds' : 'other';
+  }
   if (/GROK CROWDING CHECK/i.test(subject)) return 'crowding'; // Grok Bot weekly routine (docs/grok_crowding_routine.md)
   if (/Grok Bot/i.test(subject)) return 'grokbot'; // console built by Grok Bot instead of ChatGPT (docs/grok_console_routine.md)
   if (/\[Fable[^\]]*\]/i.test(subject)) return 'fable';
@@ -111,13 +119,43 @@ function splitSections(body: string): { intro: string; parts: FeedSection[] } {
   return { intro: '', parts: [{ title: '', html: body }] };
 }
 
+// Grok's sweeps come as plain text, which Gmail may hand over with <br> and links added. Rebuilt here: one paragraph per
+// block, the numbered headline and the capitals line of a region in bold, each address a short link.
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function textToHtml(body: string): string {
+  const text = decodeEntities(body.replace(/\r/g, '').replace(/<a\b[^>]*href="([^"]*)"[^>]*>[\s\S]*?<\/a>/gi, '$1')
+    .replace(/<br\s*\/?>\n?/gi, '\n').replace(/<\/?(?:html|head|body|span|font|wbr|b|i|u)\b[^>]*>/gi, ''));
+  const line = (l: string) => {
+    let out = '', at = 0;
+    for (const m of l.matchAll(/https?:\/\/[^\s<>"]+/g)) {
+      let url = m[0].replace(/[.,;:!?'”’]+$/, '');
+      while (url.endsWith(')') && url.split(')').length > url.split('(').length) url = url.slice(0, -1);
+      const [host, who] = url.replace(/^https?:\/\/(?:www\.)?/, '').split('/');
+      out += esc(l.slice(at, m.index)) + `<a href="${esc(url)}">${esc(/^(?:x|twitter)\.com$/i.test(host) && who && who !== 'i' ? `@${who}` : host)}</a>`;
+      at = m.index! + url.length;
+    }
+    out += esc(l.slice(at));
+    return /^\d{1,2}\.\s/.test(l) || /^(?=.*[A-Z]{3})[^a-z]{3,60}$/.test(l) ? `<b>${out}</b>` : out;
+  };
+  return text.split(/\n\s*\n/).map((p) => p.split('\n').map((l) => l.trim()).filter(Boolean).map(line).join('<br>'))
+    .filter(Boolean).map((p) => `<p>${p}</p>`).join('');
+}
+
 export function parseFeed(msg: { id: string; subject: string; date: string; htmlBody?: string; html?: string }): Feed | null {
   const subject = decodeEntities(msg.subject || '');
   const family = feedFamily(subject);
   // A deep dive subject names the event, not the edition ("BoE Thu 17 Dec: ..."), so its day is the send day in SGT.
-  const d = family === 'deepdive' ? sgtDay(msg.date) : feedDate(subject);
+  // Grok's daytime subjects print the day without a year; they too go by the send day.
+  const d = family === 'deepdive' || family === 'groklive' ? sgtDay(msg.date) : feedDate(subject);
   if (!family || !d) return null;
   let body = (msg.htmlBody ?? msg.html ?? '').replace(/^[\s\S]*?<body[^>]*>/i, '').replace(/<\/body>[\s\S]*$/i, '');
+  if (family === 'groklive') {
+    // Kept whole, in one piece and without its own colours and sizes, so it reads the same on the light and the dark theme.
+    const html = /<(?:p|div|ul|ol|li|h[1-6]|table)\b/i.test(body) ? body.replace(/<(\/?)h[1256]\b[^>]*>/gi, '<$1h3>') : textToHtml(body);
+    const kept = privacyFilter(family, [{ title: '', html: sanitize(html).replace(/ style="[^"]*"/gi, '') }], '');
+    if (!kept.sections.length) return null;
+    return { family, source: feedSource(subject), d, gmail_id: msg.id, subject, sent_at: msg.date, intro: '', sections: kept.sections, stances: null };
+  }
   // Machine-readable STANCES block (YouTube/Podcast) is kept apart: it feeds the speaker scoreboard.
   let stances: string | null = null;
   body = body.replace(/<pre[^>]*>([\s\S]*?)<\/pre>/gi, (m, inner: string) => {

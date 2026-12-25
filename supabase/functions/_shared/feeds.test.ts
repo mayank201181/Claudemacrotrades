@@ -56,3 +56,37 @@ test('deep dives are their own family, dated by the SGT send day, not the event 
   assert.deepEqual(f?.sections.map((x) => x.title), ['ANSWER', 'CALL LOG']);
   assert.equal(parseFeed({ id: 'x2', subject: s, date: '2026-12-16T16:30:00Z', htmlBody: '<p>x</p>' })?.d, '2026-12-17');
 });
+
+test("Grok's daytime mails are their own owner-only family, dated by the SGT send day (made-up text)", () => {
+  const src: Record<string, string> = {
+    'GROK FINDS · Fri 25 Dec 17:58 SGT · 4 items': 'finds',
+    'GROK FINDS · DATA APAC · Fri 25 Dec 17:41 SGT · 4 items': 'data_apac',
+    'GROK FINDS · DATA EMEA · Thu 24 Dec 23:42 SGT · 3 items': 'data_emea',
+    'DESK INPUT — Grok Asia colour — 25 Dec 2026 16:46 SGT · 3 new': 'asia_colour',
+    'DESK INPUT — Grok bank calls — 25 Dec 2026 05:40 SGT · 0 new': 'bank_calls',
+    'DESK INPUT — Grok missed — 25 Dec 2026 · 6 gaps': 'missed',
+    'DESK INPUT — Grok policy posts — 25 Dec 2026': 'policy_posts',
+    'GROK SOMETHING NEW · Fri 25 Dec': 'other',
+  };
+  for (const [s, want] of Object.entries(src)) { assert.equal(feedFamily(s), 'groklive', s); assert.equal(feedSource(s), want, s); }
+  for (const s of ['DESK INPUT — Grok bank calls — 24 Dec 2026 20:42 SGT · 1 new TEST', 'Re: GROK FINDS · Fri 25 Dec', 'DESK INPUT — Gemini central banks', 'Re: [a/b] Grok tab (PR #1)', "STATUS: Grok's sweeps"]) assert.equal(feedFamily(s), null, s);
+  assert.equal(feedFamily('Grok Bot — GROK FULL CONSOLIDATED — 25 Dec 2026'), 'grok');
+  const f = parseFeed({ id: 'g1', subject: 'GROK FINDS · Thu 24 Dec 23:59 SGT · 1 items', date: '2026-12-24T16:01:00Z',
+    htmlBody: '<div style="color:#111"><h2 style="color:#111">Head</h2><ul><li style="color:#111">Up 2% <a href="https://x.com/a/status/1">@a</a><script>x()</script></li></ul></div>' });
+  assert.equal(f?.d, '2026-12-25');
+  assert.equal(f?.sections.length, 1);
+  assert.equal(f?.sections[0].html, '<p><h3>Head</h3><ul><li>Up 2% <a href="https://x.com/a/status/1" target="_blank" rel="noopener noreferrer">@a</a></li></ul></p>');
+});
+
+test('a plain-text Grok sweep becomes paragraphs with short links, however Gmail hands it over', () => {
+  const text = 'JAPAN\n\n1. [NEW] Tax & bonds <5% up.\nPosted: 10:55 SGT, @abc, https://x.com/abc/status/12\nNote: (https://www.mof.go.jp/a_(b).html).\n\nEnd.';
+  const viaGmail = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/https:\S+?(?=\)\.\n|\n)/g, (u) => `<a href="${u}">${u}</a>`).replace(/\n/g, '<br>\r\n');
+  const out = [text, viaGmail].map((htmlBody) => parseFeed({ id: 'g2', subject: 'DESK INPUT — Grok Asia colour — 25 Dec 2026', date: '2026-12-25T08:46:07Z', htmlBody })!.sections[0].html);
+  const link = (u: string, t: string) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+  for (const h of out) {
+    assert.match(h, /^<p><b>JAPAN<\/b><\/p><p><b>1\. \[NEW\] Tax &amp; bonds &lt;5% up\.<\/b><br>Posted: 10:55 SGT, @abc, /);
+    assert.ok(h.includes(link('https://x.com/abc/status/12', '@abc')), h);
+    assert.ok(h.includes(link('https://www.mof.go.jp/a_(b).html', 'mof.go.jp')), h);
+    assert.match(h, /<p>End\.<\/p>$/);
+  }
+});
