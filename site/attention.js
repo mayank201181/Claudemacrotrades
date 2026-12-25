@@ -503,8 +503,9 @@
   }
   // Search: the desk list, each reading with its date; a tap does what a tap on its row does.
   async function list() {
-    return (await load('desk_attention', gen)).rows.map(r => ({d:r.obs_date, from:NAMES[r.tab] || r.tab, words:`${r.label} ${r.id} ${r.signal}`,
-      text:`${r.label} · ${r.signal}${expired(r) ? ' · expired' : ''}: ${r.reason || ''}`, go:() => open(r)}));
+    const d = await load('desk_attention', gen), old = ageH(d.built_at) > MAX_HOURS ? ` · STALE, list built ${sgt(d.built_at)}` : '';
+    return d.rows.map(r => ({d:r.obs_date, from:NAMES[r.tab] || r.tab, words:`${r.label} ${r.id} ${r.signal}`,
+      text:`${r.label} · ${r.signal}${expired(r) ? ' · expired' : ''}: ${r.reason || ''}${old}`, go:() => open(r)}));
   }
   window.MacroDeskAttentionTab = {render, list};
 })();
