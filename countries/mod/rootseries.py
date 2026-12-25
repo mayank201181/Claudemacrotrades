@@ -155,5 +155,7 @@ def parse(b,row):
   if p.get('other'):
    other=lookup(p['other']);d={k:v+other[k] for k,v in d.items() if k in other}
   if p.get('inverse'):d={k:10000/v for k,v in d.items() if v}
-  return sorted(_annual_growth(d) if p.get('yoy') else d.items())
+  if p.get('yoy'):return sorted(_annual_growth(d))
+  scale=p.get('emit_scale',1)
+  return sorted((k,v*scale) for k,v in d.items())
  raise ValueError('Unknown transform '+kind)

@@ -63,7 +63,7 @@ def request(method,url,*,headers=None,data=None,json_body=None,use_requests_defa
         try:
             with requests.Session() as sess:
                 sess.cookies.set_policy(RejectCookies());sess.headers.update({'User-Agent':spec.get('user_agent','country-dashboard/2.0')})
-                dest=url;verb=method
+                dest=url;verb=method;error_pages=0
                 for _ in range(8):
                     for attempt in range(3):
                         started=datetime.now(timezone.utc).isoformat()
@@ -79,6 +79,12 @@ def request(method,url,*,headers=None,data=None,json_body=None,use_requests_defa
                         time.sleep(2**attempt)
                     if not res.is_redirect:break
                     dest=urljoin(res.url,res.headers['Location'])
+                    if 'aspxerrorpath=' in dest:
+                        # ASP.NET sends a failed form to its error page as a 302; the Bank of Thailand does so now and then.
+                        error_pages+=1
+                        if error_pages>3:raise ValueError('Publisher returned its error page')
+                        meta.setdefault('previous_attempts',[]).append(dict(url=dest,status=res.status_code,started_utc=started))
+                        time.sleep(2**(error_pages-1));dest=url;verb=method;continue
                     if urlsplit(dest).scheme not in ('http','https'):raise ValueError('Invalid release redirect')
                     meta['redirects'].append((res.status_code,dest))
                     if res.status_code==303 or (res.status_code in (301,302) and verb=='POST'):verb='GET'
