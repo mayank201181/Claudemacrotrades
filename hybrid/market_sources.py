@@ -82,7 +82,34 @@ def _yahoo(ticker, start, end):
     zone = ZoneInfo(r["meta"]["exchangeTimezoneName"])
     values = {datetime.fromtimestamp(t,zone).date().isoformat():float(v) for t,v in
               zip(r["timestamp"],r["indicators"]["quote"][0]["close"],strict=True) if v is not None}
+    _fill_last(values,ticker,r,zone)
     return values, _meta("Yahoo Finance",ticker,url,f"Unadjusted vendor Close, exchange date {zone.key}")
+
+
+def _fill_last(values, ticker, r, zone):
+    """For hours after a cash index closes, Yahoo's newest daily bar has no close (KOSPI, TAIEX, NIFTY, HSI, STI). Its
+    quote stamped at the end of that session has it. For the Nikkei the quote is already the next session's by the
+    morning run: the publisher's own file has the close. Without either the day stays missing, as before."""
+    from technicals.feeds import quoted_close
+    if not ticker.startswith("^") or ticker in ("^VIX","^MOVE"):
+        return
+    last = [datetime.fromtimestamp(t,zone).date() for t,v in
+            zip(r["timestamp"],r["indicators"]["quote"][0]["close"],strict=True) if v is None][-1:]
+    now = datetime.now(timezone.utc)
+    if not last or (now.date()-last[0]).days > 4:
+        return
+    day = last[0]
+    end = ((r["meta"].get("currentTradingPeriod") or {}).get("regular") or {}).get("end") or 0
+    price = None
+    if ticker=="^N225":
+        try:
+            price = _nikkei(day,day)[0].get(day.isoformat())
+        except Exception:  # an optional second source never costs the history
+            return
+    elif now.timestamp() >= end+1800 or datetime.fromtimestamp(end,zone).date() > day:
+        price = quoted_close(r["meta"],zone,day)
+    if price is not None and price > 0:
+        values[day.isoformat()] = float(price)
 
 
 def _investing(ticker, start, end, fixing="Vendor daily close on publisher session label"):

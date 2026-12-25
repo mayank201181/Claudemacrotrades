@@ -29,6 +29,7 @@ import pandas as pd
 
 from drivers_live import rmb
 from scripts.freshness import is_session, prior_close, symbol_calendar
+from scripts.trendlabels.trendlabels import nikkei_closes
 
 NOW = datetime.now(timezone.utc)
 HIST_YEARS = 5          # comparison window for percentiles
@@ -243,6 +244,16 @@ def completed_daily_series(res, key, now, hourly=None):
     # session is the endpoint shared with US inputs until New York closes.
     # Check both sessions with a single hourly request.
     missing = [day for day in (prior_close(due, calendar, "daily"), due) if day not in s.index]
+    if key == "NKY" and hourly is not None and missing:
+        try:
+            official = nikkei_closes()
+            for day in [d for d in missing if d in official]:
+                s.loc[day] = official[day]
+                missing.remove(day)
+                log("filled", key, day, "from the Nikkei daily file")
+        except Exception as e:  # noqa: BLE001
+            log("Nikkei daily file failed", type(e).__name__)
+        s = s.sort_index()
     if hourly is not None and missing:
         try:
             bars = hourly()

@@ -77,6 +77,17 @@ def test_trend_recomputed_at_check_time():
     assert h.trend_tab(doc, date(2026, 12, 14))["status"] == "ok"
 
 
+def test_one_thin_onshore_pair_does_not_date_the_trend_tab():
+    from datetime import date
+    def tab(inr, eur="2026-12-24"):
+        return h.trend_tab({"rows": [dict(asset="EURUSD", cls="fx", last_date=eur),
+                                     dict(asset="USDINR", cls="fx", last_date=inr)]}, date(2026, 12, 24))
+    t = tab("2026-12-23")
+    assert t["status"] == "warn" and t["repair"] is None and t["stale"] == ["USDINR 2026-12-23"]
+    assert tab("2026-12-22")["status"] == "fail"          # two sessions behind is a fault
+    assert tab("2026-12-24", "2026-12-23")["status"] == "fail"
+
+
 def test_refresh_once_when_many_lines_missed_the_close(monkeypatch):
     from datetime import date
     rows = [dict(id="EURUSD", last="2026-12-14", calendar="FX", status="fresh", lag_sessions=0, reason="previous_close")]

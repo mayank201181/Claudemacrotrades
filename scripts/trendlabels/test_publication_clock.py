@@ -91,6 +91,75 @@ def test_yahoo_reopening_live_price_never_becomes_last_close(monkeypatch, symbol
         tl.completed_overnight(hourly, sym, DAY, END + HOUR)
 
 
+def _short_day(symbol):
+    """24 December: Yahoo's bars stop at 13:00 New York, its quote stays on the last trade."""
+    asset, day = ASSETS[symbol], dt.date(2026, 12, 24)
+    sym, at = asset["sym"], lambda h, m=0: dt.datetime.combine(day, dt.time(h, m), tl.NY)
+    hourly = reply(sym, [at(9, 30) + HOUR * k for k in range(4)])
+    hourly["meta"].update(
+        currentTradingPeriod=dict(regular=dict(start=int(at(9, 30).timestamp()), end=int(at(13).timestamp()))),
+        regularMarketTime=int(at(18, 4).timestamp() if symbol == "DXY" else at(13, 44).timestamp()),
+        regularMarketPrice=12.5, regularMarketDayHigh=15, regularMarketDayLow=8)
+    if symbol != "DXY":
+        hourly["meta"].update(exchangeName="NYM", shortName="Crude Oil Feb 27")
+    return asset, day, at, hourly
+
+
+@pytest.mark.parametrize("symbol", ["DXY", "WTI"])
+def test_an_early_close_uses_the_final_quote_only_after_the_day_ends(symbol):
+    asset, day, at, hourly = _short_day(symbol)
+    sym, contract = asset["sym"], "CLG27.NYM"
+    leg = json.loads(json.dumps(hourly))
+    leg["meta"]["symbol"] = contract
+
+    def bar(now=at(19), leg=leg):
+        return tl.checked_overnight(hourly, sym, day, now.astimezone(tl.UTC), None, lambda _: leg)
+    assert bar() == ((10, 15, 8, 12.5), tl.PROVISIONAL)
+    assert bar(at(17, 30))[0] is None
+    if symbol != "DXY":
+        assert bar(leg=dict(leg, meta=dict(leg["meta"], regularMarketPrice=12.4)))[0] is None  # another delivery
+    for key, value in (("regularMarketTime", int(at(18, 20).timestamp())),   # the evening reopening
+                       ("regularMarketTime", int(at(12, 59).timestamp())), ("regularMarketDayHigh", 12)):
+        kept = hourly["meta"][key]
+        hourly["meta"][key] = value
+        assert bar()[0] is None
+        hourly["meta"][key] = kept
+    hourly["meta"]["currentTradingPeriod"]["regular"]["end"] = int(at(23, 59).timestamp())   # a full day
+    assert bar()[0] is None
+
+
+def _cash_day(symbol, closed, quote, end):
+    tz = tl.ZoneInfo(ASSETS[symbol]["tz"])
+    day = dt.date(2026, 12, 24)
+    at = lambda t: int(dt.datetime.combine(day, dt.time.fromisoformat(t), tz).timestamp())
+    daily = reply(ASSETS[symbol]["sym"], [dt.datetime.combine(day, dt.time(9), tz)], "1d")
+    daily["indicators"]["quote"][0].update(close=[None], high=[15], low=[8])
+    daily["meta"].update(exchangeTimezoneName=tz.key, regularMarketTime=at(quote), regularMarketPrice=12.5,
+                         regularMarketDayHigh=15, regularMarketDayLow=8,
+                         currentTradingPeriod=dict(regular=dict(start=at("09:00"), end=at(end))))
+    return day, dt.datetime.fromtimestamp(at(closed), tl.UTC), daily
+
+
+def test_a_hong_kong_half_day_keeps_its_close(monkeypatch):
+    day, now, daily = _cash_day("HSI", "20:00", "12:09", "12:06")
+    monkeypatch.setattr(tl, "http", lambda *a, **k: encode(daily))
+    assert tl.yahoo_daily("^HSI", now, ASSETS["HSI"])[0] == [(day, 12.5, 15, 8)]
+    day, now, daily = _cash_day("HSI", "20:00", "12:09", "16:06")   # a full day whose quote stopped at noon
+    assert not tl.yahoo_daily("^HSI", now, ASSETS["HSI"])[0]
+
+
+def test_the_nikkei_close_comes_from_its_own_file(monkeypatch):
+    day, now, daily = _cash_day("NKY", "20:00", "09:30", "15:30")
+    files = {"nikkei": b"Date of Data,Close\n2026/12/24,12.25\nNote,\n"}
+
+    def read(url, **k):
+        return files["nikkei"] if "nikkei.co.jp" in url else encode(daily)
+    monkeypatch.setattr(tl, "http", read)
+    assert tl.yahoo_daily("^N225", now, ASSETS["NKY"])[0] == [(day, 12.25, 15, 8)]
+    files["nikkei"] = b"moved"
+    assert not tl.yahoo_daily("^N225", now, ASSETS["NKY"])[0]
+
+
 def test_no_inferred_delivery_or_exchange():
     meta = dict(symbol="BZ=F", exchangeName="NYM", shortName="Brent Crude Oil Last Day Financ")
     assert tl.dated_contract(meta) is None
