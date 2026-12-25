@@ -1,5 +1,5 @@
-// Grok tab (owner's ask, 25 Dec 2026): every mail Grok sends, newest first, with its posts and links. The Gmail feeder
-// brings each one in within about 10 minutes (dash.feeds family 'groklive', rpc dash_grok_live, migration 060). The long
+// Grok tab (owner's ask, 25 Dec 2026): every mail Grok sends, newest first, with its posts and links. Grok.gs
+// brings each one in within about 5 minutes (dash.feeds family 'groklive', rpc dash_grok_live, migration 060). The long
 // morning report and the crowding check are one line here, with a button that opens them.
 (() => {
   const NAME = { finds: 'Finds', data_apac: 'Data · Asia', data_emea: 'Data · Europe', data_amer: 'Data · Americas', bank_calls: 'Bank calls',
