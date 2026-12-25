@@ -3234,6 +3234,11 @@ a compliance view). Details in `docs/history.md`.
     Dec, page started at 08:00 SGT by the hybrid thread without opening the Opus high page first, a short note each day, decision Wed 30
     Dec. Gemini's reading and search tasks for it: item 136. Hand check of the trial's market searches (24 Dec, 22 random lines): 10 right, 2
     honest blanks, 10 pages would not open, none wrong; a figure marked "not there" is looked up by hand before it is used or left out.
+    HYBRID, FRI 25 DEC: page finished 08:13 SGT, 72 full items and 141 single lines, shown in its thread only. 676 of 676 sources have a line,
+    673 proven to the last words. Rough code match with Opus high: 49 of its 142 items are not in the hybrid's text, 107 of the hybrid's 213
+    not in the text of the Opus page. It missed three must-show records: one was in the finds and left out by the writer, two Gemini found only
+    in part. Lean after one day: Opus high is the safer page. Next runs Sat 26 to Tue 29 Dec, 08:00 SGT. Files: project files
+    `themes_new/runs/2026-12-25/hybrid_high/` and `hybrid_vs_opus_high.txt`; scripts `themes_new/tools/hybrid/`.
     OPUS HIGH IMPROVED (24 Dec, live in project files `themes_new/tools/` since 11:42 SGT; the version before: `tools_before_24dec_upgrade/`).
     Why it lost stories that its readers had found: (a) a fault in our own `themes.py`: a find whose figures looked like rounded figures
     of its story was folded to its id only (1.269 taken for 1.30), so the writer never saw the text; 60 finds of the day, the one-week
