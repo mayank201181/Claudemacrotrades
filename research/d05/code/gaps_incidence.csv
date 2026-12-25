@@ -1,0 +1,5 @@
+asset,threshold_pct,window,closes,hits,hit_pct,top_date,top_pct,comparison,other_closes,other_hits,other_pct,omitted_over_7d,seasonal_min_pairs_per_year,seasonal_max_pairs_per_year
+DXY,1,"21 Dec through 2 Jan inclusive, Dec seasons 2005–25",155,0,0,2008-01-02,-0.9517545718,"3 Jan through 20 Dec inclusive, years 2005–25",5135,243,4.732229796,,7,8
+USDJPY,1,"21 Dec through 2 Jan inclusive, Dec seasons 2005–25",162,8,4.938271605,2008-01-02,-1.842220691,"3 Jan through 20 Dec inclusive, years 2005–25",5285,458,8.666035951,,7,9
+Brent,1,"21 Dec through 2 Jan inclusive, Dec seasons 2005–25",157,77,49.04458599,2008-12-31,13.5491866,"3 Jan through 20 Dec inclusive, years 2005–25",5258,2803,53.30924306,,7,9
+SPX,2.5,"21 Dec through 2 Jan inclusive, Dec seasons 2005–25",154,4,2.597402597,2018-12-26,4.959374279,"3 Jan through 20 Dec inclusive, years 2005–25",5130,222,4.32748538,,6,8
