@@ -66,23 +66,17 @@
       <button data-tab="asiaflows">Asia flows</button>
       <button data-tab="health">Health</button>
     </nav>
+    <button id="themeToggle" class="bar-tool" title="Toggle light/dark" aria-label="Toggle light or dark">◐</button>
+    <button id="signout" class="bar-tool">Sign out</button>
     <div class="seg" id="modelSeg">
-      <button data-model="fable" class="active">Fable 5.2</button>
-      <button data-model="opus">Opus 5.6 <small></small></button>
-      <button data-model="antigravity_opus_writer" hidden>Antigravity + Opus <small></small></button>
-      <button data-model="carbon" hidden>Carbon <small></small></button>
-      <button data-model="gemini">Gemini</button>
-      <select id="olderPages" aria-label="Older pages" hidden>
-        <option value="">Older pages</option>
-        <option value="fable">Fable, to 24 Dec</option>
-        <option value="gemini">Others, to 25 Dec (Neon, Gemini + Opus and more)</option>
-      </select>
-      <button data-model="compare" hidden>Comparison</button>
+      <button data-model="antigravity_opus_writer" hidden><span>Hybrid</span> <small></small></button>
+      <button data-model="carbon" hidden><span>Carbon</span> <small></small></button>
+      <button data-model="fable" class="active"><span>Fable 5.2</span> <small></small></button>
+      <button data-model="opus"><span>Opus 5.6</span> <small></small></button>
+      <button data-model="gemini"><span>Gemini</span> <small></small></button>
     </div>
     <div class="spacer"></div>
     <span id="freshness" class="muted small"></span>
-    <button id="themeToggle" class="ghost icon" title="Toggle light/dark">◐</button>
-    <button id="signout" class="ghost small">Sign out</button>
     <!-- Grouped tabs (owner's asks 19 and 21 Dec 2026): a group button on the top row opens its own sub-tab row. -->
     <nav class="tabs subtabs" id="analyticsTabs" aria-label="Analytics" hidden>
       <button data-tab="positioning">Positioning</button>
@@ -112,6 +106,8 @@
       <button data-tab="review">Review</button>
       <button data-tab="questions">Questions</button>
       <button data-tab="miltonberg">Milton Berg</button>
+      <button data-tab="olderpages" hidden>Older pages</button>
+      <button data-tab="comparison" hidden>Comparison</button>
     </nav>
   </header>
 
@@ -121,6 +117,7 @@
         <button id="prevDay" class="ghost">‹</button>
         <select id="dateSel"></select>
         <button id="nextDay" class="ghost">›</button>
+        <button type="button" class="ghost small tt-about" aria-expanded="false" title="Next 48 hours, key data, the closes this page rests on, what was read" hidden>Notes &amp; data</button>
         <span id="digestMeta" class="muted small"></span>
       </div>
       <div id="themesBody"></div>
@@ -132,6 +129,7 @@
         <select id="feedDate"></select>
         <button id="feedNext" class="ghost">›</button>
         <div class="seg" id="sourceSeg"></div>
+        <button type="button" class="ghost small tt-about" aria-expanded="false" title="Next 48 hours, key data, the closes this page rests on, what was read" hidden>Notes &amp; data</button>
         <span id="feedMeta" class="muted small"></span>
       </div>
       <div id="feedBody"></div>

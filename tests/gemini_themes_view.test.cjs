@@ -130,7 +130,8 @@ async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) retu
   assert.ok(last && !last.open && last.querySelectorAll('a').length === 2, 'Miscellaneous stands closed, with its links');
   assert.ok(misc.querySelector('.tt-group').compareDocumentPosition(last) & 4, 'and after the items');
   const v = d.createElement('div'); v.innerHTML = G.html(e, { canGo: true });
-  same([...v.querySelectorAll('[data-gt-jump]')].map((b) => b.textContent), ['New 2', 'Changed forecasts 1', 'Records, highs and lows 1']);
+  same([...v.querySelectorAll('[data-part]')].map((b) => b.textContent), ['New 3', '2nd day 0', '3rd to 5th day 0', 'Longer 0', 'Misc 1']);
+  for (const word of ['Closes of Thursday', 'Delta prices', 'Epsilon 3.1%', '800 of 801']) assert.match(v.querySelector('[data-about]').textContent, new RegExp(word));
   assert.match(v.querySelector('.gt-item').textContent, /First sentence with a link\.Second line\./);
   assert.match(v.querySelector('.gt-item .gt-meta').textContent, /^new today · Wednesday 21:30 · Move: ALPHA \+1% · Attention ALPHA, two-year high$/);
   assert.equal(v.querySelector('.gt-item .tt-src .rich').textContent.trim(), 'News A, News B');
@@ -145,7 +146,7 @@ async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) retu
   }
   const noTab = d.createElement('div'); noTab.innerHTML = G.html(e); assert.equal(noTab.querySelector('[data-gt-go]'), null);
   // --- in the app: the new edition by age, the older one as before ---
-  const o = load('https://desk.test/', [feed('neon', '2026-12-23', NEW_THEMES), feed('neon', '2026-12-22', OLD_THEMES)], { 'md:model': 'gemini', model: 'gemini', tab: 'themes', 'md:tab': 'themes' });
+  const o = load('https://desk.test/', [feed('neon', '2026-12-23', NEW_THEMES), feed('neon', '2026-12-22', OLD_THEMES)], { tab: 'olderpages' });
   await until(() => !o.d.querySelector('#app').hidden, 'owner app');
   o.d.querySelector('#modelSeg [data-model="gemini"]').click();
   await until(() => o.d.querySelector('#feedBody .tt-group'), 'new layout drawn');

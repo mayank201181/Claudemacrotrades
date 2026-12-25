@@ -51,14 +51,18 @@
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
     : (['history', 'themestest'].includes(lastTab) ? null : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
-  // Three pages on Themes since 26 Dec 2026 (his words, 25 Dec): Opus 5.6 alone, Antigravity + Opus, Carbon. The older
-  // pages sit behind a small menu, the Comparison stays last. Trades and Questions keep Fable, Opus and Gemini, so the
-  // signed-in view remembers the two choices apart. Share links keep their one switch.
+  // Three pages on Themes since 26 Dec 2026 (his words, 25 Dec): Hybrid (Antigravity + Opus), Carbon, Opus 5.6 alone. The
+  // older pages and the Comparison are sub-tabs of Sources (17:45 the same day). Trades and Questions keep Fable, Opus and
+  // Gemini, so the signed-in view keeps the choices apart. Share links keep their one switch.
   const DAILY = ['antigravity_opus_writer', 'carbon'], BOOKS = ['fable', 'opus', 'gemini'];
-  const THEME_PAGES = ['opus', ...DAILY, 'fable', 'gemini', 'compare'];
+  const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
-  if (!SHARE) { state.page = picked('page', THEME_PAGES, DAILY[0]); state.book = picked('model', BOOKS, 'fable'); }
-  const ownThemes = () => !SHARE && state.tab === 'themes';
+  // A new visit opens Hybrid; a reload of the same visit stays on the page he was reading.
+  const visit = (v) => { try { return v ? sessionStorage.setItem('page', v) : sessionStorage.getItem('page'); } catch { return null; } };
+  if (!SHARE) { state.page = [...DAILY, 'opus'].includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', ['fable', 'gemini'], 'fable'); state.book = picked('model', BOOKS, 'fable'); }
+  else if (PAGE_TABS.includes(state.tab)) state.tab = 'themes';
+  const onThemes = () => PAGE_TABS.includes(state.tab), ownThemes = () => !SHARE && onThemes();
+  const pageModel = () => state.tab === 'olderpages' ? state.old : state.tab === 'comparison' ? 'compare' : state.page;
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
   const TAB_BUTTONS = '#mainTabs button, .subtabs button';
@@ -68,7 +72,7 @@
   const GROUPS = {
     analytics: { row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
     research: { row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
-    sources: { row: 'sourceTabs', tabs: ['next48', 'youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg'] },
+    sources: { row: 'sourceTabs', tabs: ['next48', 'youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'olderpages', 'comparison'] },
   };
   const SOURCE_TABS = GROUPS.sources.tabs;
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
@@ -379,7 +383,7 @@
       if (state.index) {
         try {
           clearDeskCache();
-          const latest = datesFor(SHARE ? state.model : state.page)[0], [next] = await Promise.all([rpc('dash_index'), loadPages()]);
+          const latest = datesFor(SHARE ? state.model : pageModel())[0], [next] = await Promise.all([rpc('dash_index'), loadPages()]);
           if (!Array.isArray(next?.digests)) throw new Error();
           if (state.date === latest) state.date = null;
           state.index = next;
@@ -388,7 +392,7 @@
         } catch {
           indexFailed = true;
           // A failed index must not suppress independent book and feed refreshes.
-          if (state.tab === 'themes' && !feedTab()) {
+          if (onThemes() && !feedTab()) {
             delivery('digest', null, null, [], () => false, 'Edition list unavailable · showing previous view');
             return;
           }
@@ -397,7 +401,7 @@
       indexAt = Date.now();
       const feed = feedTab();
       if (feed) await renderFeed(feed, true);
-      else if (state.tab === 'themes') await renderThemes();
+      else if (onThemes()) await renderThemes();
       else if (state.tab === 'trades') await renderTrades();
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
       else if (state.tab === 'cftc') await scannerBox('cftc');
@@ -419,45 +423,39 @@
 
   // ---------- chrome ----------
   const canOpenAnalogs = () => ANALOGS ? analogApproved : (!SHARE || ALL) && !!state.index;
-  // A page made again on the same day (his ask, 25 Dec 2026): its button shows the newest mail, the earlier ones of the
-  // day on screen are the first entries of Older pages.
-  let dayPages = { model: '', rows: [], shown: '' };
+  // A page made again on the same day (his ask, 25 Dec 2026): its button shows the newest mail; the earlier ones of the
+  // day on screen open from "Notes & data".
+  let dayPages = { model: '', shown: '' }, shownModel = '', notesOpen = false;
   const mailTime = (r) => sgtTime(r.sent_at).slice(11);
-  const mailed = (r) => `${dayLabel(r.d).replace(',', '')}, ${mailTime(r)}`;
-  function drawOlder(older) {
-    older.querySelectorAll('[data-mail]').forEach((o) => o.remove());
-    const at = older.options[1] || null;
-    for (const r of dayPages.rows.slice(1)) {
-      const o = document.createElement('option');
-      o.value = `mail:${r.gmail_id}`; o.dataset.mail = ''; o.textContent = `${SOURCE_NAME[r.source] || r.source}, ${mailed(r)}`;
-      older.insertBefore(o, at);
-    }
-    const old = dayPages.rows.slice(1).some((r) => r.gmail_id === dayPages.shown);
-    older.value = ['fable', 'gemini'].includes(state.model) ? state.model : old ? `mail:${dayPages.shown}` : '';
-    older.classList.toggle('active', !!older.value);
-  }
   function syncChrome() {
     // A browser may still have a button saved that is gone or that this tab does not have.
-    if (!SHARE) state.model = ownThemes() ? state.page : state.book;
+    if (!SHARE) state.model = ownThemes() ? pageModel() : state.book;
     else if (!BOOKS.includes(state.model)) state.model = 'fable';
-    const own = ownThemes();
+    const own = ownThemes(), older = own && state.tab === 'olderpages';
+    // Another page starts on its newest day.
+    if (own && shownModel !== state.model) { if (shownModel) state.date = null; shownModel = state.model; }
     document.querySelectorAll('#modelSeg button').forEach((b) => {
       const m = b.dataset.model;
-      if (DAILY.includes(m) || m === 'compare') b.hidden = !own;
-      else if (!SHARE && m !== 'opus') b.hidden = own;
-      const last = b.querySelector('small');
-      if (last) last.textContent = own ? lastPage(m) : '';
+      if (SHARE) { if (DAILY.includes(m)) b.hidden = true; return; }
+      b.hidden = older ? !['fable', 'gemini'].includes(m) : own ? !(m === 'opus' || DAILY.includes(m)) : DAILY.includes(m);
+      const name = b.querySelector('span'), last = own && !older ? lastPage(m) : '';
+      if (m === 'opus') name.textContent = own ? 'Opus 5.6 high' : 'Opus 5.6';
+      if (m === 'gemini') name.textContent = older ? 'Others' : 'Gemini';
+      b.querySelector('small').textContent = m === DAILY[0] ? `(antigravity + opus)${last && ` ${last}`}`
+        : older ? { fable: 'to 24 Dec', gemini: 'Neon, Gemini + Opus and more, to 25 Dec' }[m] || '' : last;
     });
-    const older = $('#olderPages');
-    older.hidden = !own;
-    if (dayPages.model !== state.model) dayPages = { model: state.model, rows: [], shown: '' };
-    drawOlder(older);
+    if (dayPages.model !== state.model) dayPages = { model: state.model, shown: '' };
+    // What is not a theme waits behind one button (his ask, 25 Dec 2026, 17:45). It carries ⚠ when a page is late.
+    const notes = own && state.tab !== 'comparison';
+    $('#app').classList.toggle('notes-shut', notes && !notesOpen);
+    document.querySelectorAll('.tt-about').forEach((b) => { b.hidden = !notes; b.setAttribute('aria-expanded', String(notesOpen)); });
     // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
     const grp = groupOf(state.tab);
     for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
+      if (['olderpages', 'comparison'].includes(b.dataset.tab)) b.hidden = !!SHARE;
       b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
     groupWarnings();
@@ -465,13 +463,13 @@
     if (!DESK_OK() && !['entered', 'tested'].includes(state.sub)) state.sub = 'entered';
     document.querySelectorAll('#tradeSeg button').forEach((b) => { b.classList.toggle('active', b.dataset.sub === state.sub); if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = !DESK_OK(); });
     const ft = feedTab();
-    $('#view-themes').hidden = state.tab !== 'themes' || !!ft;
+    $('#view-themes').hidden = !onThemes() || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
     $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
-    if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' ? '' : bookHeading(state.index?.book?.[state.model]);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
+    if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' || own ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
     // This view has its own approval and exchange-specific freshness checks.
@@ -499,7 +497,7 @@
   }
   document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
-    if (b.dataset.tab === 'history' && SHARE) return;
+    if (['history', 'olderpages', 'comparison'].includes(b.dataset.tab) && SHARE) return;
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group;
     if (g) {
@@ -515,17 +513,13 @@
   }));
   function pickModel(m) {
     if (SHARE) state.model = m;
-    else if (ownThemes()) { state.page = m; store('page', m); }
+    else if (state.tab === 'olderpages') { state.old = m; store('older', m); }
+    else if (ownThemes()) { state.page = m; visit(m); }
     else { state.book = m; store('model', m); }
     state.date = null; state.open.clear(); syncChrome(); render();
   }
   document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => pickModel(b.dataset.model)));
-  $('#olderPages').onchange = (e) => {
-    const v = e.target.value;
-    if (v && !v.startsWith('mail:')) return pickModel(v);
-    if (!v && !dayPages.shown) return;
-    dayPages.shown = v.slice(5); render();
-  };
+  document.querySelectorAll('.tt-about').forEach((b) => (b.onclick = () => { notesOpen = !notesOpen; syncChrome(); }));
   if (!DESK_OK()) document.querySelectorAll('#tradeSeg button').forEach((b) => { if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = true; });
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
 
@@ -622,7 +616,7 @@
       window.MacroDeskChartData?.configure(sb, cfg, {shareKey: ALL ? shareKey : '', device: ALL ? tradesDevice : ''});
       return window.MacroDeskCountries.render($('#scoresBody'), { esc, store, active: () => state.tab === 'countries' });
     }
-    return state.tab === 'themes' ? renderThemes() : renderTrades();
+    return onThemes() ? renderThemes() : renderTrades();
   }
 
   // ---------- feed tabs (YouTube / Podcast / Grok / Substack) ----------
@@ -639,7 +633,7 @@
   // The feed a tab shows: its own, or the Gemini editions on Themes and Questions (the Gemini book is on Trades).
   function feedTab() {
     if (FEEDS[state.tab] && state.tab !== 'takeaways') return state.tab;
-    if (state.model === 'gemini' && (state.tab === 'themes' || state.tab === 'questions')) return 'takeaways';
+    if (state.model === 'gemini' && (onThemes() || state.tab === 'questions')) return 'takeaways';
     if (ownThemes() && DAILY.includes(state.model)) return 'takeaways';
     return null;
   }
@@ -885,10 +879,9 @@
     if (view !== family) {
       parts = [...parts].sort((a, b) => String(b.sent_at).localeCompare(String(a.sent_at)));
       const old = parts.slice(1).find((r) => r.gmail_id === dayPages.shown);
-      dayPages = { model: state.model, rows: parts, shown: old ? old.gmail_id : '' };
-      drawOlder($('#olderPages'));
+      dayPages = { model: state.model, shown: old ? old.gmail_id : '' };
       if (old) which = `<p class="note rest-note">Earlier page of this day, mailed ${esc(mailTime(old))}. <button type="button" class="linkbtn" id="latestPage">Show the latest</button></p>`;
-      else if (parts.length > 1) which = `<p class="note rest-note">Made again, mailed ${esc(mailTime(parts[0]))}. The page of ${esc(mailTime(parts[1]))} is under Older pages.</p>`;
+      else if (parts.length > 1) which = `<p class="note rest-note" data-about>Made again, mailed ${esc(mailTime(parts[0]))}. ${parts.slice(1).map((r) => `<button type="button" class="linkbtn" data-mail="${esc(r.gmail_id)}">Show the page of ${esc(mailTime(r))}</button>`).join(' ')}</p>`;
       parts = [old || parts[0]];
     }
     const listed = src === 'antigravity' ? ` · on the dashboard since ${sgtTime(list.built_at)}` : Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
@@ -908,9 +901,10 @@
       $('#feedBody').innerHTML = `<div class="card empty">${qOnly ? 'No questions section' : 'No displayable sections'} in this edition.</div>`;
       return;
     }
-    if (family === 'takeaways' && state.tab === 'themes') { 
+    if (family === 'takeaways' && onThemes()) {
       $('#feedBody').innerHTML = which + (parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>');
       const latest = $('#latestPage'); if (latest) latest.onclick = () => { dayPages.shown = ''; renderFeed(family); };
+      document.querySelectorAll('#feedBody [data-mail]').forEach((b) => (b.onclick = () => { dayPages.shown = b.dataset.mail; renderFeed(family); }));
       return;
     }
     $('#feedBody').innerHTML = (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r) => `
@@ -1093,7 +1087,7 @@
 
   async function renderThemes() {
     const my = ++seq;
-    const active = () => my === seq && state.tab === 'themes' && !feedTab();
+    const active = () => my === seq && onThemes() && !feedTab();
     const status = (g, title) => delivery('digest', editionList(), g || title ? state.date : null, g ? [g] : [], active, title);
     $('#digestMeta').textContent = '';
     if (state.model === 'compare') return renderCompare(active);

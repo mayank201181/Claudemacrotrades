@@ -55,9 +55,17 @@ button.icon { padding: 4px 8px; }
 .seg button.active { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 .seg small { font-size: 11px; font-weight: 400; color: var(--muted); }
 #modelSeg { flex-wrap: wrap; }
-#olderPages { border: none; background: transparent; color: var(--muted); padding: 6px 4px; width: 10em; font: inherit; }
-#olderPages.active { background: var(--panel); color: var(--ink); border-radius: 6px; }
-#olderPages[hidden] { display: none; }
+#modelSeg button { line-height: 1.2; }
+#modelSeg small { display: block; }
+#modelSeg small:empty, #freshness:empty { display: none; }
+.bar-tool { border: none; background: transparent; padding: 6px 8px; color: var(--muted); }
+/* Themes: what is not a theme (delivery times, the closes a page rests on, next 48 hours, key data) opens with one button. */
+.notes-shut :is([data-about], #digestMeta, #feedMeta) { display: none; }
+[data-about] { margin-bottom: 10px; }
+.tt-about::after { content: ' ▾'; font-size: 10px; }
+.tt-about[aria-expanded="true"]::after { content: ' ▴'; }
+.toolbar:has(.ti-lag) .tt-about { color: var(--warn); }
+.toolbar:has(.ti-lag) .tt-about::before { content: '⚠ '; }
 .note.rest-note { font-size: 13px; margin: 0 0 10px; }
 main { max-width: 1240px; margin: 0 auto; padding: 16px; }
 .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -1114,8 +1122,11 @@ b:is(.att-low,.att-mid,.att-high) { font-weight: 600; }
 #mainTabs button[data-group].warn { color: var(--warn); }
 /* Phone: tighter tab rows so the top bar takes about a third of the screen and the frozen trade list gets the rest (21 Dec 2026). */
 @media (max-width: 640px) {
-  #mainTabs button, .subtabs button { padding: 5px 7px; font-size: 14px; }
-  .topbar { gap: 6px; }
+  #mainTabs button, .subtabs button, .bar-tool { padding: 5px; font-size: 14px; }
+  /* The tabs, light/dark and Sign out flow on from the name, so none of them takes a row of its own. */
+  #mainTabs { display: contents; }
+  .topbar { gap: 2px; }
+  #modelSeg { margin-top: 4px; }
   #freshness { font-size: 11px; }
 }
 /* Sortable Trades columns (21 Dec 2026). */
@@ -1188,6 +1199,7 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .tt-group { margin-top: 12px; }
 .tt-group h3 { margin: 0 0 4px; font-size: 17px; }
 .tt-item { border-top: 1px solid var(--line); padding: 12px 0 10px; }
+.tt-group > .tt-item:first-child { border-top: 0; padding-top: 0; }
 .tt-text, .tt-late, .tt-src .rich { max-width: 940px; }
 .tt-item p { margin: 0 0 6px; }
 .tt-text { line-height: 1.5; }
@@ -1209,7 +1221,12 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .tt-src a, .tt-text a { overflow-wrap: anywhere; }
 .tt-layout { margin-bottom: 10px; }
 .tt-parts { margin: 8px 0 4px; }
-.tt-parts button { padding: 8px 18px; font-size: 15px; }
+.tt-parts button { padding: 8px 14px; font-size: 15px; white-space: nowrap; }
+.tt-parts button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 640px) {
+  .tt-parts { display: flex; margin: 0 0 8px; }
+  .tt-parts button { flex: 1 1 auto; padding: 8px 2px; font-size: 13px; }
+}
 .cmp-runs > * { margin-bottom: 12px; } .cmp-many td { vertical-align: top; } .cmp-many td:first-child { min-width: 150px; overflow-wrap: anywhere; }
 .tt-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tt-cov { table-layout: fixed; }

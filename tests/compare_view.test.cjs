@@ -39,8 +39,8 @@ function load(url, storage = {}, fail = false) {
 (async () => {
   const o = load('https://desk.test/'), { d } = o;
   await until(() => !d.querySelector('#app').hidden, 'owner app');
-  const seg = [...d.querySelectorAll('#modelSeg button')], b = seg.at(-1);
-  assert.equal(b.dataset.model, 'compare', 'last button, after every model');
+  const b = d.querySelector('#sourceTabs button:last-child');
+  assert.equal(b.dataset.tab, 'comparison', 'last sub-tab of Sources');
   assert.equal(b.hidden, false);
   b.click();
   await until(() => d.querySelector('.cmp-cols'), 'comparison drawn');
@@ -66,20 +66,21 @@ function load(url, storage = {}, fail = false) {
   assert.deepEqual([...body.querySelectorAll('.cmp-many td')].map((x) => `${x.textContent}${x.className}`), ['Caught', '61num', '58num', 'Share', '9.5%num', 'none']);
   assert.match(body.querySelector('details.card .cmp-list').textContent, /Wrong <i>date<\/i>/);
   assert.equal(body.querySelectorAll('.cmp-runs > *').length, 3, 'a part without a title is left out');
-  // Leaving Themes falls back to Fable, and the button hides.
+  assert.equal(d.querySelector('#modelSeg').hidden, true); assert.ok(d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
+  // Leaving it falls back to Fable.
   d.querySelector('#analyticsTabs [data-tab="trades"]').click();
-  assert.equal(b.hidden, true);
   assert.ok(d.querySelector('#modelSeg [data-model="fable"]').classList.contains('active'));
   // A failed read offers a retry and keeps the app up.
-  const x = load('https://desk.test/', { page: 'compare' }, true);
+  const x = load('https://desk.test/', { tab: 'comparison' }, true);
   await until(() => x.d.querySelector('#retry-themes'), 'retry');
   x.fail = false; x.d.querySelector('#retry-themes').click();
   await until(() => x.d.querySelector('.cmp-cols'), 'retry works');
   // Share links never show it or ask for it, even with it saved as the last model.
   for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=all&k=abc']) {
-    const s = load(u, { model: 'compare' });
+    const s = load(u, { model: 'compare', tab: 'comparison' });
     await new Promise((r) => setTimeout(r, 60));
-    assert.ok(s.d.querySelector('#modelSeg [data-model="compare"]').hidden, u);
+    if (/all/.test(u)) assert.ok(s.d.querySelector('#sourceTabs [data-tab="comparison"]').hidden, u);
+    assert.ok(s.d.querySelector('#sourceTabs').hidden, u);
     assert.ok(!s.calls.includes('dash_edition_compare'), u);
   }
   console.log('compare view: all checks passed');
