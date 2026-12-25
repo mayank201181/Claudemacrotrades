@@ -3772,7 +3772,8 @@ a compliance view). Details in `docs/history.md`.
     open page asks again every 2 minutes. History starts 18 Dec.
     RUN TIME: Google allows an account 90 minutes of timed scripts a day. Measured 25 Dec: about 71 minutes, of which
     `mailTradeCodes` (every minute) 38 and `syncMacroDesk` (every 10 minutes) 30. Running all of `syncMacroDesk` every 5 minutes
-    would pass the limit and stop every script, so `Grok.gs` is separate. Check https://script.google.com/home/executions
+    would pass the limit and stop every script, so `Grok.gs` is separate: its first timed runs took 1 to 2 seconds
+    (8 with a new email), about 10 minutes a day, so about 81 in all. Check https://script.google.com/home/executions
     before adding another timed script.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
