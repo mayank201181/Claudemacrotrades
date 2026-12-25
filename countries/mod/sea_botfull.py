@@ -44,6 +44,11 @@ class ReportForm(HTMLParser):
                 self.fields[name]=next((v for v,selected in options if selected),options[0][0])
         return dest,self.fields
 
+def submission(body,url):
+    form=ReportForm()
+    form.feed(body.decode('utf-8','replace'))
+    return form.submission(url)
+
 def observations(body,kind):
     table=bsp_table(body)
     if kind=='portfolio':
@@ -66,8 +71,6 @@ def observations(body,kind):
 
 def parse(body,row):
     from pub35_aux import request
-    form=ReportForm()
-    form.feed(body.decode('utf-8','replace'))
-    url,fields=form.submission(row['url'])
-    report=request('POST',url,data=fields)
+    url,fields=submission(body,row['url'])
+    report=request('POST',url,data=fields,form=lambda page:submission(page,row['url']))
     return observations(report,row['params']['kind'])
