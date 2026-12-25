@@ -2240,6 +2240,9 @@ a compliance view). Details in `docs/history.md`.
     once the owner's Mac was awake. One item (diesel leading crude) did not survive the recount and is marked not confirmed.
     Logged (latest.json = D11 + D10b; Research tab 28 runs, 136 scans). 18% of the weekly limit left at 10:25 SGT; it resets
     early Sun 27 Dec. Next daily batch Sat 26 Dec 08:13 SGT.
+    D11b 25 Dec (his ask: test the record leveraged-fund short in 10-year futures; prompt PR #999, output draft PR #1004,
+    scope checked, recounted): grade D, rejected. Original 7/8 holds, fresh evidence 8/25 the other way. Positioning is
+    neutral for ZN and ZF. Logged (Research tab 29 runs, 137 scans); 17% of the weekly limit left at 11:31 SGT.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
