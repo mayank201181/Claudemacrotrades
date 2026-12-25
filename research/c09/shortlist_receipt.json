@@ -1,0 +1,15 @@
+{
+  "commit": "bca869c295fed19aa244ab18867e3e0ffac0c371",
+  "committed_utc": "2026-12-17T07:49:25+00:00",
+  "sha256": {
+    "archive.csv": "8b9b71f31e609d8ebb477189da7feaa07f43e60020128b166e1d79813eb64aed",
+    "corrections_b.json": "35f8cdc61868310086c76653cad2b572a7f5e5e431744dd4c96cd835dc3840e2",
+    "grid_receipt.json": "b5738dc05095077f51a779a0776e43aaa004fee39d08746f345cd13194511bdb",
+    "projection_audit.json": "162aca7e26eee043276e5175881b492f97a0c6c2644e660ff568301d4a9c132b",
+    "shortlist.csv": "e991db29b362747cbd3fae1298ef83b306d731b238769d4775c92ac284810c2f",
+    "shortlist.sha256": "4af1f7abc55b619e1d7b374a2c6b2194ffcab1cc62f6c4d396dbbed6dbd99381",
+    "shortlist_selection.json": "6ec9f79a34ba824880188cf32a14250280bdd8dc3b19e569cf80cc45903ad94d",
+    "sweep_log.csv": "51f182fe79a8e031f7819dd8c8dac561f737de8154d061ead1c7186e99bde640"
+  },
+  "utc": "2026-12-17T07:49:31Z"
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "aggregate_sha256": "c6227b92e324bf74747af6bbc78f09e11c58a09b18a2a47effb8e56b5e26df4d",
+    "grid_rows": 11350976,
+    "locked_omitted": 20,
+    "panels": [
+      {
+        "iso": "AUS",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "5a74b2db68e5c8ecb596a09311c6a70e4dce0c270e93e2c19563ef8a45c937c5",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "CAN",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "8aef38be35d4cceebe59d548de9f0168bf806f5f4b8f71be396c7325711024df",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "CHN",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "82b0bafcd6124486aaff51fb74813674827821efda890c8652fc66cfaaa17641",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "DEU",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "a136b5700931ba5d4dec3d2059583cef7abc18c8c04cde7e0c30fb2459bbf76e",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "ESP",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "9c9546a63d3048a6acdfd4b905c942146396a1048b9f26433d2d33824d312536",
+        "slots": 777,
+        "targets": 126
+      },
+      {
+        "iso": "IDN",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "ef099f3695afd3efd277eba9249fe2639be8836cd1eeda541518141d07d60386",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "IRL",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "2f2a9d78ca5f2cf5cec1378c16464141173e503c54ec25318930bc1ef0a1ac18",
+        "slots": 447,
+        "targets": 81
+      },
+      {
+        "iso": "ITA",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "c02612770e633b046a5801d3877c3c8d78f2a048eee91b5b6f07bcf6f2791866",
+        "slots": 777,
+        "targets": 126
+      },
+      {
+        "iso": "JPN",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "6d27600457593f60445b5d58a56828e1b625e79b644cdb47f1e57e6ed66880df",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "KOR",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "2ff74b90898b16a6cdb725e847d2afb6983d9645a4a7f778e46f02c2f39788dc",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "NZL",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "0cf1ebed3484f4665c4fb04e1e4ab9192d036f58bd98433b6909d944430ef28d",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "PHL",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "5b7b328c7f9d489d5ec4ceef6bca152cef60551b7cc8b9adb01819f7a683014f",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "SGP",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "27559c50851902e987972a9e1e855897af8e2cb5bffc9c8a42b5ff63ea311d7f",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "THA",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "0fe3aa3ab6fe7273e94ed8184f607ac040a9b655b97c3c6a26b29f207f483c84",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "VNM",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "389ca77281e1984be4d2adac48e69bd8db068ce3a27ee851fcf24fec138228fe",
+        "slots": 873,
+        "targets": 150
+      },
+      {
+        "iso": "ZAF",
+        "replacement_clocks": 2788,
+        "role": "geographic",
+        "sha256": "87c7352e461106e9afdea396e6d95ba7f4c04bbbee559480af881a1bf1ca0038",
+        "slots": 873,
+        "targets": 150
+      }
+    ],
+    "test": "odd"
+  },
+  {
+    "aggregate_sha256": "ca09575393f72460e1e9c74a43b21f7889152cee4d65c91672befe1d3a990a45",
+    "grid_rows": 11350976,
+    "locked_omitted": 20,
+    "panels": [
+      {
+        "iso": "USA",
+        "replacement_clocks": 4462,
+        "role": "early",
+        "sha256": "1ae50562c3a68350079dbf3fe6897fa4eafcd73068351aa8b50086bba22d707e",
+        "slots": 323,
+        "targets": 296
+      }
+    ],
+    "test": "early"
+  },
+  {
+    "aggregate_sha256": "148dc730bb288d4e2bb9950f527ab3d5f64ec3d255807792a45156919e6e355f",
+    "grid_rows": 11350976,
+    "locked_omitted": 20,
+    "panels": [
+      {
+        "iso": "AUS",
+        "replacement_clocks": 0,
+        "role": "direct",
+        "sha256": "79356233b0abb1a10d298c28d9d68fbd6b5a23eaf335a01d984bccc6f8752147",
+        "slots": 72,
+        "targets": 24
+      }
+    ],
+    "test": "AUD"
+  },
+  {
+    "aggregate_sha256": "79d0257105bb483e88d32931834b11dc5cf43306650100563c17ddf04e5dbcd4",
+    "grid_rows": 11350976,
+    "locked_omitted": 20,
+    "panels": [
+      {
+        "iso": "JPN",
+        "replacement_clocks": 0,
+        "role": "direct",
+        "sha256": "65e663db39925e0e06fd0fd9af0c9e5ce165406dc9d459a49d0e44c571a1e6fb",
+        "slots": 72,
+        "targets": 24
+      }
+    ],
+    "test": "JPY"
+  }
+]

@@ -1,0 +1,13 @@
+file,url,sha256,pdf_pages,locator
+release.pdf,https://www.federalreserve.gov/econresdata/feds/2015/files/2015097pap.pdf,a774e789ab4a3d459f4b7c609b41ec06d047ca7e52bb93d8d912629ea31f6b35,34,FEDS 2015-097 Table 2 and note 2
+m199903.pdf,https://www.bankofengland.co.uk/-/media/boe/files/minutes/1900-2000/1999/minutes-march-1999.pdf,b2d6d2e552306b89098d064868bf459fa10532d4f37ebf855ca1a481e586b887,2|11|15,UK MPC minutes and updated annex
+m200105.pdf,https://www.bankofengland.co.uk/-/media/boe/files/minutes/2001/minutes-may-2001.pdf,734f5483535b9d0569ba50e6421ee9e27e918f3ee192355f1bb50260f4d0e84e,14,UK MPC reading for March and April
+m200106.pdf,https://www.bankofengland.co.uk/-/media/boe/files/minutes/2001/minutes-june-2001.pdf,ea64254385fd26d901cddb4d38b2a8997ad4d180a3e4183cbf25ce45745ad781,12,UK MPC reading for April and May
+m200107.pdf,https://www.bankofengland.co.uk/-/media/boe/files/minutes/2001/minutes-july-2001.pdf,d96b7abd6b14d319edc160af8b8176ef9fa847becb15420e2f5b0405361358fd,13,UK MPC reading for May and June
+m200108.pdf,https://www.bankofengland.co.uk/-/media/boe/files/minutes/2001/minutes-august-2001.pdf,a9864e3a9464938594c050391cf574e25c11c0b261a6e56a811f6db2f0b01ca7,15,UK MPC reading for June and July
+q294.pdf,https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1994/the-international-environment-qb-1994-q2.pdf,e62950389801ca3f65cbce88d24ecfb60691e268e1ca2e9f5b38ac93032f5b41,6,Quarterly Bulletin Chart C
+q397.pdf,https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1997/the-international-environment-qb-1997-q3.pdf,16488b934eb9bd4615a0e3fbfa55fcac58baeb10f83bf163a63131f590ce19cb,2,Quarterly Bulletin Chart 2
+q498.pdf,https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1998/the-international-environment-qb-1998-q4.pdf,ae112c2e4bfee04fee4f6302d64ea857947c3c50f4d8cd95a0d2d14f7d0d1845,4,Quarterly Bulletin Chart 5
+q300.pdf,https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2000/the-international-environment-qb-2000-q3.pdf,cf60683f65569a5e078ad913390190ef7d78d97005f58be924273fbf27d90d25,3,Quarterly Bulletin Chart 5
+ir2001feb.pdf,https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2001/february-2001.pdf,d89be400c45d772c186bd4089f7a51fbf0a164b02479090017de065714254dc1,24,Inflation Report Chart B
+ir2002feb.pdf,https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2002/february-2002.pdf,72c402e17c6890bab41ec45a508c96ebea1ee8ab6c3edc5902d9c5f2df971016,23,Inflation Report Chart 2.15

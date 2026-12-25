@@ -1,0 +1,3 @@
+file,url,sha256
+fedstl.idx,https://raw.githubusercontent.com/progtologist/gretl/153aa306f05d78698511b8dc03468d16f45bad58/share/gretl/bcih/fedstl.idx,9a63432ed75f943c6ab565c4f49a2c37c412e89d7ef9cf10ad2d8f883e8c531c
+fedstl.dat,https://raw.githubusercontent.com/progtologist/gretl/153aa306f05d78698511b8dc03468d16f45bad58/share/gretl/bcih/fedstl.dat,3f62fe6c4936bbfb5a6f67e2e44d40412bf08320ffba3967759a4b53e8eacd6a

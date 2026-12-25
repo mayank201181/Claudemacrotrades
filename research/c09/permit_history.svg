@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1116" viewBox="0 0 1200 1116" role="img" aria-labelledby="title desc">
+<title id="title">S&amp;P 500 outcomes after the 22 historical Q09 onsets</title>
+<desc id="desc">The index was below the same starting close in 17 cases at 21 sessions, ten at 63 and seven at 126. Only five ended lower at all three horizons. The first eleven rows rely on revised permits data and an assumed release lag.</desc>
+<rect width="1200" height="1116" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="27" y="34" fill="#006c68" font-size="16" font-weight="700" text-anchor="start">C09    /    Q09     •     US BUILDING PERMITS AND SPX</text>
+<text x="1173" y="34" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">22 US ONSETS    /    1971–2023</text>
+<text x="27" y="80" fill="#132f42" font-size="37" font-weight="700" text-anchor="start">Only five episodes ended lower at all three horizons</text>
+<text x="27" y="119" fill="#324b76" font-size="23" font-weight="400" text-anchor="start">Of 17 initial declines, nine were gains at session 63 and 11 were gains at session 126.</text>
+<text x="27" y="153" fill="#4c6675" font-size="19" font-weight="400" text-anchor="start">Each horizon compares SPX with the same next-session close. The longer columns show direction only.</text>
+<rect x="20" y="175" width="1160" height="2" fill="#d9e3e6"/>
+<text x="28" y="205" fill="#4c6675" font-size="17" font-weight="700" text-anchor="start">Decision</text>
+<text x="172" y="205" fill="#4c6675" font-size="17" font-weight="700" text-anchor="start">Upturn date</text>
+<text x="320" y="205" fill="#4c6675" font-size="17" font-weight="700" text-anchor="start">Trigger</text>
+<text x="456" y="205" fill="#4c6675" font-size="17" font-weight="700" text-anchor="start">Latest turn</text>
+<text x="773" y="205" fill="#4c6675" font-size="17" font-weight="700" text-anchor="middle">21 sessions</text>
+<text x="987" y="205" fill="#4c6675" font-size="17" font-weight="700" text-anchor="middle">63 sessions</text>
+<text x="1114" y="205" fill="#4c6675" font-size="17" font-weight="700" text-anchor="middle">126 sessions</text>
+<rect x="20" y="216" width="1160" height="32" fill="#e7edf4"/>
+<text x="28" y="238" fill="#324b76" font-size="15" font-weight="700" text-anchor="start">REVISED PERMITS     /     60-DAY PUBLICATION ASSUMPTION</text>
+<text x="28" y="271" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1971-11-30</text>
+<text x="172" y="271" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1971-10-30</text>
+<text x="320" y="271" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="271" fill="#a3451a" font-size="18" font-weight="400" text-anchor="start">Down &lt;30d</text>
+<rect x="764.3" y="248" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="765" y="258" width="80.1288" height="13" fill="#006c68"/>
+<text x="922" y="271" fill="#006c68" font-size="17" font-weight="700" text-anchor="end">+6.97%</text>
+<rect x="933" y="250" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="271" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="250" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="271" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="20" y="281" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="304" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1973-04-30</text>
+<text x="172" y="304" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1972-11-29</text>
+<text x="320" y="304" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="304" fill="#a3451a" font-size="18" font-weight="400" text-anchor="start">Down</text>
+<rect x="764.3" y="281" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="741.914" y="291" width="23.0859" height="13" fill="#a3451a"/>
+<text x="922" y="304" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−2.01%</text>
+<rect x="933" y="283" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="304" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="283" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="304" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<text x="28" y="337" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1974-07-31</text>
+<text x="172" y="337" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1974-06-29</text>
+<text x="320" y="337" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="337" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="314" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="668.619" y="324" width="96.3809" height="13" fill="#a3451a"/>
+<text x="922" y="337" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−8.38%</text>
+<rect x="933" y="316" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="337" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="316" width="108" height="29" fill="#fcebe1"/>
+<text x="1114" y="337" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="20" y="347" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="370" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1976-12-31</text>
+<text x="172" y="370" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1976-11-29</text>
+<text x="320" y="370" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="370" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="347" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="717.065" y="357" width="47.9346" height="13" fill="#a3451a"/>
+<text x="922" y="370" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−4.17%</text>
+<rect x="933" y="349" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="370" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="349" width="108" height="29" fill="#fcebe1"/>
+<text x="1114" y="370" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<text x="28" y="403" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1979-04-30</text>
+<text x="172" y="403" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1979-03-01</text>
+<text x="320" y="403" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="403" fill="#a3451a" font-size="18" font-weight="400" text-anchor="start">Down &lt;30d</text>
+<rect x="764.3" y="380" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="735.594" y="390" width="29.406" height="13" fill="#a3451a"/>
+<text x="922" y="403" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−2.56%</text>
+<rect x="933" y="382" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="403" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="382" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="403" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="20" y="413" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="436" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1980-03-31</text>
+<text x="172" y="436" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1979-10-30</text>
+<text x="320" y="436" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="436" fill="#a3451a" font-size="18" font-weight="400" text-anchor="start">Down</text>
+<rect x="764.3" y="413" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="765" y="423" width="36.9152" height="13" fill="#006c68"/>
+<text x="922" y="436" fill="#006c68" font-size="17" font-weight="700" text-anchor="end">+3.21%</text>
+<rect x="933" y="415" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="436" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="415" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="436" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<text x="28" y="469" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1981-08-31</text>
+<text x="172" y="469" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1981-06-29</text>
+<text x="320" y="469" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="469" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="446" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="709.472" y="456" width="55.5275" height="13" fill="#a3451a"/>
+<text x="922" y="469" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−4.83%</text>
+<rect x="933" y="448" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="469" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="448" width="108" height="29" fill="#fcebe1"/>
+<text x="1114" y="469" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="20" y="479" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="502" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1984-05-31</text>
+<text x="172" y="502" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1983-09-29</text>
+<text x="320" y="502" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="502" fill="#a3451a" font-size="18" font-weight="400" text-anchor="start">Down</text>
+<rect x="764.3" y="479" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="763.4" y="489" width="1.6" height="13" fill="#a3451a"/>
+<text x="922" y="502" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−0.03%</text>
+<rect x="933" y="481" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="502" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="481" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="502" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<text x="28" y="535" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1987-10-30</text>
+<text x="172" y="535" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1987-03-01</text>
+<text x="320" y="535" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="535" fill="#a3451a" font-size="18" font-weight="400" text-anchor="start">Down</text>
+<rect x="764.3" y="512" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="664.726" y="522" width="100.274" height="13" fill="#a3451a"/>
+<text x="922" y="535" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−8.72%</text>
+<rect x="933" y="514" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="535" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="514" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="535" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="20" y="545" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="568" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1990-08-31</text>
+<text x="172" y="568" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1990-04-01</text>
+<text x="320" y="568" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="568" fill="#a3451a" font-size="18" font-weight="400" text-anchor="start">Down</text>
+<rect x="764.3" y="545" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="723.391" y="555" width="41.6092" height="13" fill="#a3451a"/>
+<text x="922" y="568" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−3.62%</text>
+<rect x="933" y="547" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="568" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="547" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="568" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<text x="28" y="601" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">1998-08-31</text>
+<text x="172" y="601" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">1998-04-29</text>
+<text x="320" y="601" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="601" fill="#a3451a" font-size="18" font-weight="400" text-anchor="start">Down</text>
+<rect x="764.3" y="578" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="755.897" y="588" width="9.10274" height="13" fill="#a3451a"/>
+<text x="922" y="601" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−0.79%</text>
+<rect x="933" y="580" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="601" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="580" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="601" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="20" y="611" width="1160" height="32" fill="#e7edf4"/>
+<text x="28" y="633" fill="#324b76" font-size="15" font-weight="700" text-anchor="start">FIRST-PRINT PERMITS     /     DATED ALFRED ISSUES</text>
+<text x="28" y="666" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2000-11-30</text>
+<text x="172" y="666" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2000-03-16</text>
+<text x="320" y="666" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="666" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="643" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="765" y="653" width="28.2685" height="13" fill="#006c68"/>
+<text x="922" y="666" fill="#006c68" font-size="17" font-weight="700" text-anchor="end">+2.46%</text>
+<rect x="933" y="645" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="666" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="645" width="108" height="29" fill="#fcebe1"/>
+<text x="1114" y="666" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="20" y="676" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="699" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2002-03-28</text>
+<text x="172" y="699" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2002-02-19</text>
+<text x="320" y="699" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="699" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="676" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="695.17" y="686" width="69.8301" height="13" fill="#a3451a"/>
+<text x="922" y="699" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−6.07%</text>
+<rect x="933" y="678" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="699" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="678" width="108" height="29" fill="#fcebe1"/>
+<text x="1114" y="699" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<text x="28" y="732" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2003-08-29</text>
+<text x="172" y="732" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2003-07-17</text>
+<text x="320" y="732" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="732" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="709" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="760.758" y="719" width="4.24224" height="13" fill="#a3451a"/>
+<text x="922" y="732" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−0.37%</text>
+<rect x="933" y="711" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="732" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="711" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="732" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="20" y="742" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="765" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2004-05-28</text>
+<text x="172" y="765" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2004-04-16</text>
+<text x="320" y="765" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="765" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="742" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="765" y="752" width="7.93881" height="13" fill="#006c68"/>
+<text x="922" y="765" fill="#006c68" font-size="17" font-weight="700" text-anchor="end">+0.69%</text>
+<rect x="933" y="744" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="765" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="744" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="765" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<text x="28" y="798" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2005-02-28</text>
+<text x="172" y="798" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2005-01-19</text>
+<text x="320" y="798" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="798" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="775" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="736.668" y="785" width="28.3318" height="13" fill="#a3451a"/>
+<text x="922" y="798" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−2.46%</text>
+<rect x="933" y="777" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="798" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="777" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="798" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="20" y="808" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="831" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2008-08-29</text>
+<text x="172" y="831" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2008-07-17</text>
+<text x="320" y="831" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="831" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="808" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="660.116" y="818" width="104.884" height="13" fill="#a3451a"/>
+<text x="922" y="831" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−9.12%</text>
+<rect x="933" y="810" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="831" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="810" width="108" height="29" fill="#fcebe1"/>
+<text x="1114" y="831" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<text x="28" y="864" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2009-05-29</text>
+<text x="172" y="864" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2009-04-16</text>
+<text x="320" y="864" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="864" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="841" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="736.277" y="851" width="28.7235" height="13" fill="#a3451a"/>
+<text x="922" y="864" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−2.50%</text>
+<rect x="933" y="843" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="864" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="843" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="864" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="20" y="874" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="897" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2011-08-31</text>
+<text x="172" y="897" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2011-07-19</text>
+<text x="320" y="897" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="897" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="874" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="664.563" y="884" width="100.437" height="13" fill="#a3451a"/>
+<text x="922" y="897" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−8.73%</text>
+<rect x="933" y="876" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="897" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="876" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="897" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<text x="28" y="930" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2020-02-28</text>
+<text x="172" y="930" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2019-07-17</text>
+<text x="320" y="930" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="930" fill="#a3451a" font-size="18" font-weight="400" text-anchor="start">Down</text>
+<rect x="764.3" y="907" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="576.831" y="917" width="188.169" height="13" fill="#a3451a"/>
+<text x="922" y="930" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−16.36%</text>
+<rect x="933" y="909" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="930" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="909" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="930" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="20" y="940" width="1160" height="33" fill="#f5f8f9"/>
+<text x="28" y="963" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2022-04-29</text>
+<text x="172" y="963" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2022-02-17</text>
+<text x="320" y="963" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Drawdown</text>
+<text x="456" y="963" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="940" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="750.014" y="950" width="14.986" height="13" fill="#a3451a"/>
+<text x="922" y="963" fill="#a3451a" font-size="17" font-weight="700" text-anchor="end">−1.30%</text>
+<rect x="933" y="942" width="108" height="29" fill="#fcebe1"/>
+<text x="987" y="963" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<rect x="1060" y="942" width="108" height="29" fill="#fcebe1"/>
+<text x="1114" y="963" fill="#a3451a" font-size="17" font-weight="700" text-anchor="middle">Lower</text>
+<text x="28" y="996" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">2023-05-31</text>
+<text x="172" y="996" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">2023-04-18</text>
+<text x="320" y="996" fill="#132f42" font-size="18" font-weight="400" text-anchor="start">Permits</text>
+<text x="456" y="996" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Up</text>
+<rect x="764.3" y="973" width="1.4" height="33" fill="#91a5b1"/>
+<rect x="765" y="983" width="63.9076" height="13" fill="#006c68"/>
+<text x="922" y="996" fill="#006c68" font-size="17" font-weight="700" text-anchor="end">+5.56%</text>
+<rect x="933" y="975" width="108" height="29" fill="#e3f3f0"/>
+<text x="987" y="996" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="1060" y="975" width="108" height="29" fill="#e3f3f0"/>
+<text x="1114" y="996" fill="#006c68" font-size="17" font-weight="700" text-anchor="middle">Higher</text>
+<rect x="20" y="1006" width="1160" height="2" fill="#d9e3e6"/>
+<text x="28" y="1035" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">The drawdown triggered the flag when an upturn already qualified. In other cases the permits upturn qualified last.</text>
+<text x="28" y="1065" fill="#4c6675" font-size="18" font-weight="400" text-anchor="start">Latest turn includes reports issued too recently to count. Down &lt;30d marks a reversal in that interval.</text>
+<text x="28" y="1095" fill="#132f42" font-size="18" font-weight="700" text-anchor="start">The provisional 16 December 2026 flag combines a drawdown trigger with that recent reversal. No row has both.</text>
+</g></svg>

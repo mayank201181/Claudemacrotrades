@@ -1,0 +1,8 @@
+{
+  "addendum_commit": "a06e355e177b6b50634096ced34ae5e52911cdd0",
+  "addendum_sha256": "e9ecb5e1900e4d857700dff693c8d94bff72945d4c211cdf6a8d814e65a31bce",
+  "definitions_sha256": "c114c1b42748a6edb9b6dc6d49bb32df3079c8124412b792dd9a06f34c8a5783",
+  "original_sha256": "7a1df69410dbe988fdb5face91304b52db357e8522b9e684ea663e4d5a4427ca",
+  "partition_sha256": "af54b352a9b3493acd6c1210373f0277d3cb1b0e280e80cfe231e57b62d2d968",
+  "sealed_utc": "2026-12-17T06:36:55Z"
+}
