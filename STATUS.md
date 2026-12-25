@@ -2222,6 +2222,8 @@ a compliance view). Details in `docs/history.md`.
     PR #956, scope checked, recounted on Yahoo closes): it does, but only from 24 to 31 Dec, and it mostly reverses by 8 Jan.
     Only USDCNH and USDSEK pass the frozen test. Logged (latest.json = D10b + D10; Research tab 27 runs, 127 scans).
     Open: score the 24 to 31 Dec moves on 1 Jan 2027 (reminder set).
+    D11 25 Dec (nine topics) written: `astra_tasks/D11_daily_2026-12-25.md`. Not launched at 08:13 SGT because the owner's
+    Mac was offline; retry at 12:00 SGT.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
@@ -2368,8 +2370,9 @@ a compliance view). Details in `docs/history.md`.
     BLANK 22 DEC CLOSE (24 Dec): Yahoo's daily file has no 22 Dec close for most indices. In the event analogs that made
     "five sessions" span six, so the 24 Dec file dated a semis rally 23 Dec (true last date 21 Dec), missed the semis' 5%
     three-session fall on 22 Dec, and had no Asian index. `event_rules.py` now fills a blank from Yahoo's quote when it
-    can be confirmed and otherwise withholds that market. Open: the Analogues tab's own index paths still treat 21 to
-    23 Dec as one step; check whether Yahoo has refilled it at the 25 Dec edition, and fix `analogs/markets.py` if not.
+    can be confirmed and otherwise withholds that market. CLOSED 25 Dec: Yahoo
+    has refilled 22 Dec, and the 25 Dec build of `analogs-data` carries 21, 22 and 23 Dec as separate sessions (SPX, SOX,
+    KOSPI, Nikkei, HSI, Nifty, DAX checked), so `analogs/markets.py` needed no fix.
     SAME BLANK IN THE MARKET PACK AND CLOSES (24 Dec): the pack of 06:38 printed SOX 1w +11.2% (true +4.9%), the US 10Y
     1w +18.9bp (true +13.3bp) and TAIEX's two-day -5.7% as one day (true -3.6%). `marketpack.py` now fills a blank session
     from Yahoo's previous close or that day's last 5-minute price, names the source in the row, and keeps 1d n/a when
