@@ -1,0 +1,90 @@
+event,meeting,action,meeting_source,hiked,clock_JST,release_utc,release_source,simultaneous_ff_jpy
+2016-01-08,2015-12-18,"monetary base, no rate hike",C03@9d8052a/events.csv#L4336,False,09:00,2016-01-08T00:00:00+00:00,ff.csv,
+2016-02-08,2016-01-29,cut,C03@9d8052a/events.csv#L4337,False,08:50,2016-02-07T23:50:00+00:00,ff.csv,"Current Account, Bank Lending y/y"
+2016-03-24,2016-03-15,hold,C03@9d8052a/events.csv#L4338,False,08:50,2016-03-23T23:50:00+00:00,ff.csv,
+2016-05-12,2016-04-28,hold,C03@9d8052a/events.csv#L4339,False,08:50,2016-05-11T23:50:00+00:00,ff.csv,"Current Account, Bank Lending y/y"
+2016-06-24,2016-06-16,hold,C03@9d8052a/events.csv#L4340,False,08:50,2016-06-23T23:50:00+00:00,ff.csv,SPPI y/y
+2016-08-08,2016-07-29,hold,C03@9d8052a/events.csv#L4341,False,08:50,2016-08-07T23:50:00+00:00,ff.csv,"Current Account, Bank Lending y/y"
+2016-09-30,2016-09-21,hold,C03@9d8052a/events.csv#L4342,False,08:50,2016-09-29T23:50:00+00:00,ff.csv,Prelim Industrial Production m/m
+2016-11-10,2016-11-01,hold,C03@9d8052a/events.csv#L4343,False,08:50,2016-11-09T23:50:00+00:00,ff.csv,"Core Machinery Orders m/m, M2 Money Stock y/y"
+2016-12-29,2016-12-20,hold,C03@9d8052a/events.csv#L4344,False,08:50,2016-12-28T23:50:00+00:00,ff.csv,
+2017-02-08,2017-01-31,hold,C03@9d8052a/events.csv#L4345,False,08:50,2017-02-07T23:50:00+00:00,ff.csv,"Bank Lending y/y, Current Account"
+2017-03-27,2017-03-16,hold,C03@9d8052a/events.csv#L4346,False,08:50,2017-03-26T23:50:00+00:00,ff.csv,SPPI y/y
+2017-05-10,2017-04-27,hold,C03@9d8052a/events.csv#L4347,False,08:50,2017-05-09T23:50:00+00:00,ff.csv,
+2017-06-26,2017-06-16,hold,C03@9d8052a/events.csv#L4348,False,08:50,2017-06-25T23:50:00+00:00,ff.csv,SPPI y/y
+2017-07-28,2017-07-20,hold,C03@9d8052a/events.csv#L4349,False,08:50,2017-07-27T23:50:00+00:00,ff.csv,Retail Sales y/y
+2017-09-29,2017-09-21,hold,C03@9d8052a/events.csv#L4350,False,08:50,2017-09-28T23:50:00+00:00,ff.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2017-11-09,2017-10-31,hold,C03@9d8052a/events.csv#L4351,False,08:50,2017-11-08T23:50:00+00:00,ff.csv,"Bank Lending y/y, Core Machinery Orders m/m, Current Account"
+2017-12-28,2017-12-21,hold,C03@9d8052a/events.csv#L4352,False,08:50,2017-12-27T23:50:00+00:00,ff.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2018-01-31,2018-01-23,hold,C03@9d8052a/events.csv#L4353,False,08:50,2018-01-30T23:50:00+00:00,ff.csv,Prelim Industrial Production m/m
+2018-03-19,2018-03-09,hold,C03@9d8052a/events.csv#L4354,False,08:50,2018-03-18T23:50:00+00:00,ff.csv + xau2018.csv,Trade Balance
+2018-05-10,2018-04-27,hold,C03@9d8052a/events.csv#L4355,False,08:50,2018-05-09T23:50:00+00:00,ff.csv + xau2018.csv,Bank Lending y/y
+2018-06-25,2018-06-15,hold,C03@9d8052a/events.csv#L4356,False,08:50,2018-06-24T23:50:00+00:00,ff.csv + xau2018.csv,
+2018-08-08,2018-07-31,hold,C03@9d8052a/events.csv#L4357,False,08:50,2018-08-07T23:50:00+00:00,ff.csv + xau2018.csv,"Bank Lending y/y, Current Account"
+2018-09-28,2018-09-19,hold,C03@9d8052a/events.csv#L4358,False,08:50,2018-09-27T23:50:00+00:00,ff.csv + xau2018.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2018-11-08,2018-10-31,hold,C03@9d8052a/events.csv#L4359,False,08:50,2018-11-07T23:50:00+00:00,ff.csv + xau2018.csv,"Bank Lending y/y, Core Machinery Orders m/m, Current Account"
+2018-12-28,2018-12-20,hold,C03@9d8052a/events.csv#L4360,False,08:50,2018-12-27T23:50:00+00:00,ff.csv + xau2018.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2019-01-31,2019-01-23,hold,C03@9d8052a/events.csv#L4361,False,08:50,2019-01-30T23:50:00+00:00,ff.csv + xau2019.csv,Prelim Industrial Production m/m
+2019-03-26,2019-03-15,hold,C03@9d8052a/events.csv#L4362,False,08:50,2019-03-25T23:50:00+00:00,ff.csv + xau2019.csv,SPPI y/y
+2019-05-10,2019-04-25,hold,C03@9d8052a/events.csv#L4363,False,08:50,2019-05-09T23:50:00+00:00,ff.csv + xau2019.csv,
+2019-06-28,2019-06-20,hold,C03@9d8052a/events.csv#L4364,False,08:50,2019-06-27T23:50:00+00:00,ff.csv + xau2019.csv,Prelim Industrial Production m/m
+2019-08-07,2019-07-30,hold,C03@9d8052a/events.csv#L4365,False,08:50,2019-08-06T23:50:00+00:00,ff.csv + xau2019.csv,
+2019-09-30,2019-09-19,hold,C03@9d8052a/events.csv#L4366,False,08:50,2019-09-29T23:50:00+00:00,ff.csv + xau2019.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2019-11-11,2019-10-31,hold,C03@9d8052a/events.csv#L4367,False,08:50,2019-11-10T23:50:00+00:00,ff.csv + xau2019.csv,"Bank Lending y/y, Core Machinery Orders m/m, Current Account"
+2019-12-27,2019-12-19,hold,C03@9d8052a/events.csv#L4368,False,08:50,2019-12-26T23:50:00+00:00,ff.csv + xau2019.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2020-01-29,2020-01-21,hold,C03@9d8052a/events.csv#L4369,False,08:50,2020-01-28T23:50:00+00:00,ff.csv + xau2020.csv,
+2020-03-25,2020-03-16,hold,C03@9d8052a/events.csv#L4370,False,08:50,2020-03-24T23:50:00+00:00,ff.csv + xau2020.csv,
+2020-05-11,2020-04-27,hold,C03@9d8052a/events.csv#L4371,False,08:50,2020-05-10T23:50:00+00:00,ff.csv + xau2020.csv,
+2020-06-24,2020-06-16,hold,C03@9d8052a/events.csv#L4373,False,08:50,2020-06-23T23:50:00+00:00,ff.csv + xau2020.csv,SPPI y/y
+2020-07-27,2020-07-15,hold,C03@9d8052a/events.csv#L4374,False,08:50,2020-07-26T23:50:00+00:00,ff.csv + xau2020.csv,
+2020-09-29,2020-09-17,hold,C03@9d8052a/events.csv#L4375,False,08:50,2020-09-28T23:50:00+00:00,ff.csv + xau2020.csv,
+2020-11-09,2020-10-29,hold,C03@9d8052a/events.csv#L4376,False,08:50,2020-11-08T23:50:00+00:00,ff.csv + xau2020.csv,
+2020-12-28,2020-12-18,hold,C03@9d8052a/events.csv#L4377,False,08:50,2020-12-27T23:50:00+00:00,ff.csv + xau2020.csv,Prelim Industrial Production m/m
+2021-01-29,2021-01-21,hold,C03@9d8052a/events.csv#L4378,False,08:50,2021-01-28T23:50:00+00:00,ff.csv + xau2021.csv,Prelim Industrial Production m/m
+2021-03-29,2021-03-19,hold,C03@9d8052a/events.csv#L4379,False,08:50,2021-03-28T23:50:00+00:00,ff.csv + xau2021.csv,
+2021-05-11,2021-04-27,hold,C03@9d8052a/events.csv#L4380,False,08:50,2021-05-10T23:50:00+00:00,ff.csv + xau2021.csv,
+2021-06-28,2021-06-18,hold,C03@9d8052a/events.csv#L4381,False,08:50,2021-06-27T23:50:00+00:00,ff.csv + xau2021.csv,
+2021-07-28,2021-07-16,hold,C03@9d8052a/events.csv#L4382,False,08:50,2021-07-27T23:50:00+00:00,ff.csv + xau2021.csv,
+2021-10-01,2021-09-22,hold,C03@9d8052a/events.csv#L4383,False,08:50,2021-09-30T23:50:00+00:00,xau2021.csv,not checked
+2021-11-08,2021-10-28,hold,C03@9d8052a/events.csv#L4384,False,08:50,2021-11-07T23:50:00+00:00,ff.csv + xau2021.csv,
+2021-12-27,2021-12-17,hold,C03@9d8052a/events.csv#L4385,False,08:50,2021-12-26T23:50:00+00:00,ff.csv + xau2021.csv,Retail Sales y/y
+2022-01-26,2022-01-18,hold,C03@9d8052a/events.csv#L4386,False,08:50,2022-01-25T23:50:00+00:00,ff.csv + xau2022.csv,SPPI y/y
+2022-03-29,2022-03-18,hold,C03@9d8052a/events.csv#L4387,False,08:50,2022-03-28T23:50:00+00:00,ff.csv + xau2022.csv,
+2022-05-12,2022-04-28,hold,C03@9d8052a/events.csv#L4388,False,08:50,2022-05-11T23:50:00+00:00,ff.csv + xau2022.csv,"Bank Lending y/y, Current Account"
+2022-06-27,2022-06-17,hold,C03@9d8052a/events.csv#L4389,False,08:50,2022-06-26T23:50:00+00:00,ff.csv + xau2022.csv,
+2022-07-29,2022-07-21,hold,C03@9d8052a/events.csv#L4390,False,08:50,2022-07-28T23:50:00+00:00,ff.csv + xau2022.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2022-10-03,2022-09-22,hold,C03@9d8052a/events.csv#L4391,False,08:50,2022-10-02T23:50:00+00:00,ff.csv + xau2022.csv,"Tankan Manufacturing Index, Tankan Non-Manufacturing Index"
+2022-11-08,2022-10-28,hold,C03@9d8052a/events.csv#L4392,False,08:50,2022-11-07T23:50:00+00:00,ff.csv + xau2022.csv,
+2022-12-28,2022-12-20,hold,C03@9d8052a/events.csv#L4393,False,08:50,2022-12-27T23:50:00+00:00,ff.csv + xau2022.csv,Prelim Industrial Production m/m
+2023-01-26,2023-01-18,hold,C03@9d8052a/events.csv#L4394,False,08:50,2023-01-25T23:50:00+00:00,ff.csv + xau2023.csv,SPPI y/y
+2023-03-20,2023-03-10,hold,C03@9d8052a/events.csv#L4395,False,08:50,2023-03-19T23:50:00+00:00,ff.csv + xau2023.csv,
+2023-05-11,2023-04-28,hold,C03@9d8052a/events.csv#L4396,False,08:50,2023-05-10T23:50:00+00:00,ff.csv + xau2023.csv,"Bank Lending y/y, Current Account"
+2023-06-26,2023-06-16,hold,C03@9d8052a/events.csv#L4397,False,08:50,2023-06-25T23:50:00+00:00,ff.csv + xau2023.csv,SPPI y/y
+2023-08-07,2023-07-28,hold,C03@9d8052a/events.csv#L4398,False,08:50,2023-08-06T23:50:00+00:00,ff.csv + xau2023.csv,
+2023-10-02,2023-09-22,hold,C03@9d8052a/events.csv#L4399,False,08:50,2023-10-01T23:50:00+00:00,ff.csv + xau2023.csv,"Tankan Manufacturing Index, Tankan Non-Manufacturing Index"
+2023-11-09,2023-10-31,hold,C03@9d8052a/events.csv#L4400,False,08:50,2023-11-08T23:50:00+00:00,ff.csv + xau2023.csv,"Bank Lending y/y, Current Account"
+2023-12-27,2023-12-19,hold,C03@9d8052a/events.csv#L4401,False,08:50,2023-12-26T23:50:00+00:00,ff.csv + xau2023.csv,
+2024-01-31,2024-01-23,hold,C03@9d8052a/events.csv#L4402,False,08:50,2024-01-30T23:50:00+00:00,ff.csv + xau2024.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2024-03-28,2024-03-19,hike,C03@9d8052a/events.csv#L4403,True,08:50,2024-03-27T23:50:00+00:00,ff.csv + xau2024.csv,
+2024-05-09,2024-04-26,hold,C03@9d8052a/events.csv#L4404,False,08:50,2024-05-08T23:50:00+00:00,ff.csv + xau2024.csv,
+2024-06-24,2024-06-14,hold,C03@9d8052a/events.csv#L4405,False,08:50,2024-06-23T23:50:00+00:00,ff.csv + xau2024.csv,
+2024-08-08,2024-07-31,hike,C03@9d8052a/events.csv#L4406,True,08:50,2024-08-07T23:50:00+00:00,ff.csv + xau2024.csv,"Bank Lending y/y, Current Account"
+2024-10-01,2024-09-20,hold,C03@9d8052a/events.csv#L4407,False,08:50,2024-09-30T23:50:00+00:00,xau2024.csv,not checked
+2024-11-11,2024-10-31,hold,C03@9d8052a/events.csv#L4408,False,08:50,2024-11-10T23:50:00+00:00,ff.csv + xau2024.csv,"Bank Lending y/y, Current Account"
+2024-12-27,2024-12-19,hold,C03@9d8052a/events.csv#L4409,False,08:50,2024-12-26T23:50:00+00:00,ff.csv + xau2024.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2025-02-03,2025-01-24,hike,C03@9d8052a/events.csv#L4410,True,08:50,2025-02-02T23:50:00+00:00,ff.csv + xau2025.csv,
+2025-03-28,2025-03-19,hold,C03@9d8052a/events.csv#L4411,False,08:50,2025-03-27T23:50:00+00:00,ff.csv + xau2025.csv,
+2025-05-13,2025-05-01,hold,C03@9d8052a/events.csv#L4412,False,08:50,2025-05-12T23:50:00+00:00,ff.csv + xau2025.csv,M2 Money Stock y/y
+2025-06-25,2025-06-17,hold,C03@9d8052a/events.csv#L4413,False,08:50,2025-06-24T23:50:00+00:00,ff.csv + xau2025.csv,SPPI y/y
+2025-08-08,2025-07-31,hold,C03@9d8052a/events.csv#L4414,False,08:50,2025-08-07T23:50:00+00:00,ff.csv + xau2025.csv,"Bank Lending y/y, Current Account"
+2025-09-30,2025-09-19,hold,C03@9d8052a/events.csv#L4415,False,08:50,2025-09-29T23:50:00+00:00,ff.csv + xau2025.csv,"Prelim Industrial Production m/m, Retail Sales y/y"
+2025-11-10,2025-10-30,hold,C03@9d8052a/events.csv#L4416,False,08:50,2025-11-09T23:50:00+00:00,ff.csv + xau2025.csv,
+2025-12-29,2025-12-19,hike,C03@9d8052a/events.csv#L4417,True,08:50,2025-12-28T23:50:00+00:00,ff.csv + xau2025.csv,
+2026-02-02,2026-01-23,hold,C03@9d8052a/events.csv#L4418,False,08:50,2026-02-01T23:50:00+00:00,ff.csv + xau2026.csv,
+2026-03-30,2026-03-19,hold,C03@9d8052a/events.csv#L4419,False,08:50,2026-03-29T23:50:00+00:00,xau2026.csv,not checked
+2026-05-12,2026-04-28,hold,C03@9d8052a/events.csv#L4420,False,08:50,2026-05-11T23:50:00+00:00,ff.csv + xau2026.csv,
+2026-06-24,2026-06-16,hike,C03@9d8052a/events.csv#L4421,True,08:50,2026-06-23T23:50:00+00:00,ff.csv + xau2026.csv,SPPI y/y
+2026-08-10,2026-07-31,hold,C03@9d8052a/events.csv#L4422,False,08:50,2026-08-09T23:50:00+00:00,2026-08-09-ff_calendar.json,"Bank Lending y/y, Current Account"
+2026-10-01,2026-09-18,hike,C03@9d8052a/events.csv#L4423,True,08:50,2026-09-30T23:50:00+00:00,2026-09-27-ff_calendar.json,"Tankan Manufacturing Index, Tankan Non-Manufacturing Index"
+2026-11-10,2026-10-30,hold,C03@9d8052a/events.csv#L4424,False,08:50,2026-11-09T23:50:00+00:00,2026-11-08-ff_calendar.json,"Bank Lending y/y, Current Account"
+2026-12-28,2026-12-18,hike,FinancialJuice 9900024 and 9900011,True,08:50,2026-12-27T23:50:00+00:00,forexfactory.json,not checked

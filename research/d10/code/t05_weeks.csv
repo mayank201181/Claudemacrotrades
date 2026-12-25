@@ -1,0 +1,887 @@
+release_id,event,balance,deficit_cr,method,over_2_lakh,same_day,same_id,next_date,step,step_id,calendar_days
+21876,2010-01-04,2010-01-01,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,84
+21908,2010-01-11,2010-01-08,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,77
+21943,2010-01-18,2010-01-15,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,70
+21974,2010-01-25,2010-01-22,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,63
+22003,2010-02-01,2010-01-29,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,56
+22038,2010-02-08,2010-02-05,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,49
+22071,2010-02-15,2010-02-11,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,42
+22099,2010-02-22,2010-02-19,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,35
+22132,2010-03-02,2010-02-26,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,27
+22156,2010-03-08,2010-03-05,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,21
+22186,2010-03-15,2010-03-12,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,14
+22209,2010-03-22,2010-03-19,,MMO legacy screen only,False,,,2010-03-29,extra LAF notice,22246,7
+22243,2010-03-29,2010-03-26,,MMO legacy screen only,False,extra LAF notice,22246,2010-11-02,OMO purchase notice,23358,218
+22287,2010-04-05,2010-04-01,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,211
+22326,2010-04-12,2010-04-09,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,204
+22352,2010-04-19,2010-04-16,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,197
+22392,2010-04-26,2010-04-23,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,190
+22421,2010-05-03,2010-04-30,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,183
+22457,2010-05-10,2010-05-07,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,176
+22489,2010-05-17,2010-05-14,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,169
+22526,2010-05-24,2010-05-21,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,162
+22557,2010-05-31,2010-05-28,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,155
+22598,2010-06-07,2010-06-04,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,148
+22637,2010-06-14,2010-06-11,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,141
+22679,2010-06-21,2010-06-18,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,134
+22720,2010-06-28,2010-06-25,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,127
+22768,2010-07-05,2010-07-02,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,120
+22805,2010-07-12,2010-07-09,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,113
+22842,2010-07-19,2010-07-16,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,106
+22873,2010-07-26,2010-07-23,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,99
+22914,2010-08-02,2010-07-30,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,92
+22949,2010-08-09,2010-08-06,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,85
+22990,2010-08-16,2010-08-13,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,78
+23022,2010-08-23,2010-08-20,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,71
+23056,2010-08-30,2010-08-27,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,64
+23087,2010-09-06,2010-09-03,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,57
+23117,2010-09-13,2010-09-09,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,50
+23144,2010-09-20,2010-09-17,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,43
+23177,2010-09-27,2010-09-24,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,36
+23214,2010-10-04,2010-10-01,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,29
+23249,2010-10-11,2010-10-08,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,22
+23283,2010-10-18,2010-10-15,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,15
+23318,2010-10-25,2010-10-22,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,8
+23348,2010-11-01,2010-10-29,,MMO legacy screen only,False,,,2010-11-02,OMO purchase notice,23358,1
+23382,2010-11-08,2010-11-04,,MMO legacy screen only,False,,,2010-12-06,OMO purchase notice,23533,28
+23423,2010-11-15,2010-11-12,,MMO legacy screen only,False,,,2010-12-06,OMO purchase notice,23533,21
+23456,2010-11-22,2010-11-19,,MMO legacy screen only,False,,,2010-12-06,OMO purchase notice,23533,14
+23490,2010-11-29,2010-11-26,,MMO legacy screen only,False,,,2010-12-06,OMO purchase notice,23533,7
+23527,2010-12-06,2010-12-03,,MMO legacy screen only,False,OMO purchase notice,23533,2010-12-13,OMO purchase notice,23571,7
+23567,2010-12-13,2010-12-10,,MMO legacy screen only,False,OMO purchase notice,23571,2010-12-16,OMO purchase notice,23590,3
+23599,2010-12-20,2010-12-16,,MMO legacy screen only,False,OMO purchase notice,23604,2010-12-27,OMO purchase notice,23649,7
+23644,2010-12-27,2010-12-24,,MMO legacy screen only,False,OMO purchase notice,23649,2011-01-03,OMO purchase notice,23693,7
+23688,2011-01-03,2010-12-31,,MMO legacy screen only,False,OMO purchase notice,23693,2011-01-10,OMO purchase notice,23729,7
+23724,2011-01-10,2011-01-07,,MMO legacy screen only,False,OMO purchase notice,23729,2011-11-16,OMO purchase notice,25427,310
+23760,2011-01-17,2011-01-14,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,303
+23799,2011-01-24,2011-01-21,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,296
+23829,2011-01-31,2011-01-28,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,289
+23874,2011-02-07,2011-02-04,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,282
+23912,2011-02-14,2011-02-11,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,275
+23938,2011-02-21,2011-02-18,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,268
+23981,2011-02-28,2011-02-25,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,261
+24018,2011-03-07,2011-03-04,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,254
+24053,2011-03-14,2011-03-11,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,247
+24089,2011-03-21,2011-03-18,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,240
+24126,2011-03-28,2011-03-25,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,233
+24175,2011-04-05,2011-04-01,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,225
+24213,2011-04-11,2011-04-08,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,219
+24246,2011-04-18,2011-04-15,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,212
+24288,2011-04-25,2011-04-21,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,205
+24326,2011-05-02,2011-04-29,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,198
+24372,2011-05-09,2011-05-06,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,191
+24408,2011-05-16,2011-05-13,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,184
+24441,2011-05-23,2011-05-20,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,177
+24478,2011-05-30,2011-05-27,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,170
+24515,2011-06-06,2011-06-03,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,163
+24547,2011-06-13,2011-06-10,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,156
+24586,2011-06-20,2011-06-17,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,149
+24621,2011-06-27,2011-06-24,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,142
+24665,2011-07-04,2011-07-01,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,135
+24704,2011-07-11,2011-07-08,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,128
+24745,2011-07-18,2011-07-15,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,121
+24778,2011-07-25,2011-07-22,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,114
+24813,2011-08-01,2011-07-29,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,107
+24854,2011-08-08,2011-08-05,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,100
+24898,2011-08-16,2011-08-12,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,92
+24929,2011-08-22,2011-08-18,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,86
+24970,2011-08-29,2011-08-26,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,79
+25003,2011-09-05,2011-09-02,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,72
+25047,2011-09-12,2011-09-09,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,65
+25086,2011-09-19,2011-09-16,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,58
+25123,2011-09-26,2011-09-23,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,51
+25169,2011-10-03,2011-09-30,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,44
+25202,2011-10-10,2011-10-07,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,37
+25250,2011-10-17,2011-10-14,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,30
+25289,2011-10-24,2011-10-21,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,23
+25318,2011-10-31,2011-10-28,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,16
+25362,2011-11-08,2011-11-04,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,8
+25399,2011-11-14,2011-11-11,,MMO legacy screen only,False,,,2011-11-16,OMO purchase notice,25427,2
+25450,2011-11-21,2011-11-18,,MMO legacy screen only,False,,,2011-11-22,OMO purchase notice,25461,1
+25487,2011-11-28,2011-11-25,,MMO legacy screen only,False,,,2011-11-29,OMO purchase notice,25498,1
+25531,2011-12-05,2011-12-02,,MMO legacy screen only,False,OMO purchase notice,25539,2011-12-20,OMO purchase notice,25627,15
+25570,2011-12-12,2011-12-09,,MMO legacy screen only,False,,,2011-12-20,OMO purchase notice,25627,8
+25613,2011-12-19,2011-12-16,,MMO legacy screen only,False,,,2011-12-20,OMO purchase notice,25627,1
+25656,2011-12-26,2011-12-23,,MMO legacy screen only,False,,,2011-12-27,OMO purchase notice,25670,1
+25705,2012-01-02,2011-12-30,,MMO legacy screen only,False,,,2012-01-03,OMO purchase notice,25717,1
+25748,2012-01-09,2012-01-06,,MMO legacy screen only,False,,,2012-01-10,OMO purchase notice,25761,1
+25794,2012-01-16,2012-01-13,,MMO legacy screen only,False,,,2012-01-17,OMO purchase notice,25803,1
+25832,2012-01-23,2012-01-20,,MMO legacy screen only,False,,,2012-01-31,OMO purchase notice,25876,8
+25865,2012-01-30,2012-01-27,,MMO legacy screen only,False,,,2012-01-31,OMO purchase notice,25876,1
+25908,2012-02-06,2012-02-03,,MMO legacy screen only,False,,,2012-02-14,OMO purchase notice,25960,8
+25945,2012-02-13,2012-02-10,,MMO legacy screen only,False,,,2012-02-14,OMO purchase notice,25960,1
+25987,2012-02-21,2012-02-17,,MMO legacy screen only,False,,,2012-02-22,OMO purchase notice,26006,1
+26027,2012-02-27,2012-02-24,,MMO legacy screen only,False,,,2012-02-28,OMO purchase notice,26038,1
+26066,2012-03-05,2012-03-02,,MMO legacy screen only,False,OMO purchase notice,26072,2012-03-27,extra LAF notice,26186,22
+26102,2012-03-12,2012-03-09,,MMO legacy screen only,False,,,2012-03-27,extra LAF notice,26186,15
+26140,2012-03-19,2012-03-16,,MMO legacy screen only,False,,,2012-03-27,extra LAF notice,26186,8
+26174,2012-03-26,2012-03-22,206883.99,MMO C+D+E,True,,,2012-03-27,extra LAF notice,26186,1
+26235,2012-04-02,2012-03-30,209337.39,MMO C+D+E,True,,,2012-05-07,OMO purchase notice,26420,35
+26260,2012-04-09,2012-04-04,,MMO legacy screen only,False,,,2012-05-07,OMO purchase notice,26420,28
+26306,2012-04-16,2012-04-13,,MMO legacy screen only,False,,,2012-05-07,OMO purchase notice,26420,21
+26345,2012-04-23,2012-04-20,,MMO legacy screen only,False,,,2012-05-07,OMO purchase notice,26420,14
+26380,2012-04-30,2012-04-27,,MMO legacy screen only,False,,,2012-05-07,OMO purchase notice,26420,7
+26416,2012-05-07,2012-05-04,,MMO legacy screen only,False,OMO purchase notice,26420,2012-05-14,OMO purchase notice,26458,7
+26455,2012-05-14,2012-05-11,,MMO legacy screen only,False,OMO purchase notice,26458,2012-05-22,OMO purchase notice,26513,8
+26499,2012-05-21,2012-05-18,,MMO legacy screen only,False,,,2012-05-22,OMO purchase notice,26513,1
+26540,2012-05-28,2012-05-25,,MMO legacy screen only,False,,,2012-06-08,OMO purchase notice,26623,11
+26583,2012-06-04,2012-06-01,,MMO legacy screen only,False,,,2012-06-08,OMO purchase notice,26623,4
+26625,2012-06-11,2012-06-08,,MMO legacy screen only,False,,,2012-06-19,OMO purchase notice,26680,8
+26664,2012-06-18,2012-06-15,,MMO legacy screen only,False,,,2012-06-19,OMO purchase notice,26680,1
+26710,2012-06-25,2012-06-22,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,157
+26771,2012-07-02,2012-06-29,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,150
+26807,2012-07-09,2012-07-06,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,143
+26845,2012-07-16,2012-07-13,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,136
+26886,2012-07-23,2012-07-20,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,129
+26925,2012-07-30,2012-07-27,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,122
+26969,2012-08-06,2012-08-03,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,115
+27022,2012-08-13,2012-08-10,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,108
+27062,2012-08-21,2012-08-17,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,100
+27100,2012-08-27,2012-08-24,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,94
+27139,2012-09-03,2012-08-31,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,87
+27183,2012-09-10,2012-09-07,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,80
+27221,2012-09-17,2012-09-14,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,73
+27266,2012-09-24,2012-09-21,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,66
+27316,2012-10-01,2012-09-28,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,59
+27356,2012-10-08,2012-10-05,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,52
+27401,2012-10-15,2012-10-12,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,45
+27447,2012-10-22,2012-10-19,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,38
+27474,2012-10-29,2012-10-25,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,31
+27522,2012-11-05,2012-11-02,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,24
+27567,2012-11-12,2012-11-09,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,17
+27599,2012-11-19,2012-11-16,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,10
+27644,2012-11-26,2012-11-23,,MMO legacy screen only,False,,,2012-11-29,OMO purchase notice,27669,3
+27686,2012-12-03,2012-11-30,,MMO legacy screen only,False,,,2012-12-06,OMO purchase notice,27721,3
+27733,2012-12-10,2012-12-07,,MMO legacy screen only,False,,,2012-12-18,OMO purchase notice,27789,8
+27776,2012-12-17,2012-12-14,,MMO legacy screen only,False,,,2012-12-18,OMO purchase notice,27789,1
+27817,2012-12-24,2012-12-21,,MMO legacy screen only,False,OMO purchase notice,27821,2012-12-31,OMO purchase notice,27873,7
+27863,2012-12-31,2012-12-28,,MMO legacy screen only,False,OMO purchase notice,27873,2013-02-12,OMO purchase notice,28127,43
+27908,2013-01-07,2013-01-04,,MMO legacy screen only,False,,,2013-02-12,OMO purchase notice,28127,36
+27949,2013-01-14,2013-01-11,,MMO legacy screen only,False,,,2013-02-12,OMO purchase notice,28127,29
+27995,2013-01-21,2013-01-18,,MMO legacy screen only,False,,,2013-02-12,OMO purchase notice,28127,22
+28029,2013-01-28,2013-01-24,,MMO legacy screen only,False,,,2013-02-12,OMO purchase notice,28127,15
+28072,2013-02-04,2013-02-01,,MMO legacy screen only,False,,,2013-02-12,OMO purchase notice,28127,8
+28115,2013-02-11,2013-02-08,,MMO legacy screen only,False,,,2013-02-12,OMO purchase notice,28127,1
+28161,2013-02-18,2013-02-15,,MMO legacy screen only,False,,,2013-02-25,OMO purchase notice,28204,7
+28197,2013-02-25,2013-02-22,,MMO legacy screen only,False,OMO purchase notice,28204,2013-03-19,OMO purchase notice,28343,22
+28241,2013-03-04,2013-03-01,,MMO legacy screen only,False,,,2013-03-19,OMO purchase notice,28343,15
+28287,2013-03-11,2013-03-08,,MMO legacy screen only,False,,,2013-03-19,OMO purchase notice,28343,8
+28324,2013-03-18,2013-03-15,,MMO legacy screen only,False,,,2013-03-19,OMO purchase notice,28343,1
+28373,2013-03-25,2013-03-22,,MMO legacy screen only,False,,,2013-03-26,extra LAF notice,28392,1
+28412,2013-04-01,2013-03-28,221013.81,MMO C+D+E,True,,,2013-05-03,OMO purchase notice,28600,32
+28452,2013-04-08,2013-04-05,,MMO legacy screen only,False,,,2013-05-03,OMO purchase notice,28600,25
+28491,2013-04-15,2013-04-12,,MMO legacy screen only,False,,,2013-05-03,OMO purchase notice,28600,18
+28528,2013-04-22,2013-04-18,,MMO legacy screen only,False,,,2013-05-03,OMO purchase notice,28600,11
+28561,2013-04-29,2013-04-26,,MMO legacy screen only,False,,,2013-05-03,OMO purchase notice,28600,4
+28608,2013-05-06,2013-05-03,,MMO legacy screen only,False,,,2013-06-03,OMO purchase notice,28794,28
+28651,2013-05-13,2013-05-10,,MMO legacy screen only,False,,,2013-06-03,OMO purchase notice,28794,21
+28697,2013-05-20,2013-05-17,,MMO legacy screen only,False,,,2013-06-03,OMO purchase notice,28794,14
+28740,2013-05-27,2013-05-24,,MMO legacy screen only,False,,,2013-06-03,OMO purchase notice,28794,7
+28787,2013-06-03,2013-05-31,,MMO legacy screen only,False,OMO purchase notice,28794,2013-07-18,special repo (nil bids),29114,45
+28836,2013-06-10,2013-06-07,,MMO legacy screen only,False,,,2013-07-18,special repo (nil bids),29114,38
+28878,2013-06-17,2013-06-14,,MMO legacy screen only,False,,,2013-07-18,special repo (nil bids),29114,31
+28927,2013-06-24,2013-06-21,,MMO legacy screen only,False,,,2013-07-18,special repo (nil bids),29114,24
+28987,2013-07-01,2013-06-28,,MMO legacy screen only,False,,,2013-07-18,special repo (nil bids),29114,17
+29035,2013-07-08,2013-07-05,,MMO legacy screen only,False,,,2013-07-18,special repo (nil bids),29114,10
+29077,2013-07-15,2013-07-12,,MMO legacy screen only,False,,,2013-07-18,special repo (nil bids),29114,3
+29127,2013-07-22,2013-07-19,,MMO legacy screen only,False,,,2013-08-20,OMO purchase notice,29343,29
+29179,2013-07-29,2013-07-26,,MMO legacy screen only,False,,,2013-08-20,OMO purchase notice,29343,22
+29230,2013-08-05,2013-08-02,,MMO legacy screen only,False,,,2013-08-20,OMO purchase notice,29343,15
+29281,2013-08-12,2013-08-08,,MMO legacy screen only,False,,,2013-08-20,OMO purchase notice,29343,8
+29323,2013-08-19,2013-08-16,,MMO legacy screen only,False,,,2013-08-20,OMO purchase notice,29343,1
+29383,2013-08-26,2013-08-23,,MMO legacy screen only,False,OMO purchase notice,29396,2013-09-30,OMO purchase notice,29669,35
+29445,2013-09-02,2013-08-30,,MMO legacy screen only,False,,,2013-09-30,OMO purchase notice,29669,28
+29507,2013-09-10,2013-09-06,,MMO legacy screen only,False,,,2013-09-30,OMO purchase notice,29669,20
+29551,2013-09-16,2013-09-13,,MMO legacy screen only,False,,,2013-09-30,OMO purchase notice,29669,14
+29602,2013-09-23,2013-09-20,,MMO legacy screen only,False,,,2013-09-30,OMO purchase notice,29669,7
+29657,2013-09-30,2013-09-27,,MMO legacy screen only,False,OMO purchase notice,29669,2013-10-11,7d repo,LAF,11
+29706,2013-10-07,2013-10-04,,MMO legacy screen only,False,,,2013-10-11,7d repo,LAF,4
+29762,2013-10-14,2013-10-11,,MMO legacy screen only,False,,,2013-10-18,14d repo,LAF,4
+29806,2013-10-21,2013-10-18,,MMO legacy screen only,False,,,2013-11-01,17d repo,LAF,11
+29849,2013-10-28,2013-10-25,,MMO legacy screen only,False,,,2013-11-01,17d repo,LAF,4
+29898,2013-11-05,2013-11-01,,MMO legacy screen only,False,,,2013-11-13,OMO purchase notice,29975,8
+29945,2013-11-11,2013-11-08,,MMO legacy screen only,False,,,2013-11-13,OMO purchase notice,29975,2
+29989,2013-11-18,2013-11-14,,MMO legacy screen only,False,11d repo,LAF,2013-11-29,14d repo,LAF,11
+30038,2013-11-25,2013-11-22,,MMO legacy screen only,False,,,2013-11-29,14d repo,LAF,4
+30092,2013-12-02,2013-11-29,,MMO legacy screen only,False,,,2013-12-13,14d repo,LAF,11
+30138,2013-12-09,2013-12-06,,MMO legacy screen only,False,,,2013-12-13,14d repo,LAF,4
+30192,2013-12-16,2013-12-13,,MMO legacy screen only,False,,,2013-12-27,14d repo,LAF,11
+30239,2013-12-23,2013-12-20,,MMO legacy screen only,False,,,2013-12-27,14d repo,LAF,4
+30279,2013-12-30,2013-12-27,,MMO legacy screen only,False,,,2014-01-10,7/14d repo,LAF,11
+30340,2014-01-06,2014-01-03,,MMO legacy screen only,False,,,2014-01-10,7/14d repo,LAF,4
+30391,2014-01-13,2014-01-10,,MMO legacy screen only,False,,,2014-01-17,28d repo + OMO purchase notice,LAF + 30431,4
+30432,2014-01-20,2014-01-17,,MMO legacy screen only,False,,,2014-01-21,28d repo,LAF,1
+30486,2014-01-27,2014-01-24,,MMO legacy screen only,False,,,2014-02-07,14d repo,LAF,11
+30533,2014-02-03,2014-01-31,,MMO legacy screen only,False,,,2014-02-07,14d repo,LAF,4
+30585,2014-02-10,2014-02-07,,MMO legacy screen only,False,,,2014-02-12,9d repo,LAF,2
+30631,2014-02-17,2014-02-14,,MMO legacy screen only,False,,,2014-02-18,28d repo,LAF,1
+30680,2014-02-24,2014-02-21,,MMO legacy screen only,False,,,2014-03-07,14d repo,LAF,11
+30712,2014-03-03,2014-02-28,,MMO legacy screen only,False,,,2014-03-07,14d repo,LAF,4
+30768,2014-03-10,2014-03-07,,MMO legacy screen only,False,,,2014-03-14,21d repo,LAF,4
+30816,2014-03-18,2014-03-14,205590.41,MMO C+D+E,True,,,2014-03-19,7d repo,LAF,1
+30857,2014-03-24,2014-03-21,,MMO legacy screen only,False,,,2014-03-26,7d repo,LAF,2
+30909,2014-04-01,2014-03-28,216885.71,MMO C+D+E,True,,,2014-04-04,3/13d repo,LAF,3
+30960,2014-04-07,2014-04-04,,MMO legacy screen only,False,,,2014-04-17,15d repo,LAF,10
+31002,2014-04-15,2014-04-11,,MMO legacy screen only,False,,,2014-04-17,15d repo,LAF,2
+31035,2014-04-21,2014-04-17,,MMO legacy screen only,False,,,2014-05-02,7/14d repo,LAF,11
+31078,2014-04-28,2014-04-25,,MMO legacy screen only,False,,,2014-05-02,7/14d repo,LAF,4
+31119,2014-05-05,2014-05-02,,MMO legacy screen only,False,,,2014-05-16,14d repo,LAF,11
+31171,2014-05-12,2014-05-09,,MMO legacy screen only,False,,,2014-05-16,14d repo,LAF,4
+31222,2014-05-19,2014-05-16,,MMO legacy screen only,False,,,2014-05-30,14d repo,LAF,11
+31269,2014-05-26,2014-05-23,,MMO legacy screen only,False,,,2014-05-30,14d repo,LAF,4
+31320,2014-06-02,2014-05-30,,MMO legacy screen only,False,,,2014-06-06,28d repo,LAF,4
+31367,2014-06-09,2014-06-06,,MMO legacy screen only,False,,,2014-06-13,14d repo,LAF,4
+31412,2014-06-16,2014-06-13,,MMO legacy screen only,False,,,2014-06-18,2d repo,LAF,2
+31463,2014-06-23,2014-06-20,,MMO legacy screen only,False,,,2014-06-27,14d repo,LAF,4
+31514,2014-06-30,2014-06-27,,MMO legacy screen only,False,,,2014-07-11,14d repo,LAF,11
+31563,2014-07-07,2014-07-04,,MMO legacy screen only,False,,,2014-07-11,14d repo,LAF,4
+31614,2014-07-14,2014-07-11,,MMO legacy screen only,False,4d repo,LAF,2014-07-15,3d repo,LAF,1
+31665,2014-07-21,2014-07-18,,MMO legacy screen only,False,,,2014-07-23,7d repo,LAF,2
+31723,2014-07-28,2014-07-25,,MMO legacy screen only,False,,,2014-07-30,7d repo,LAF,2
+31766,2014-08-04,2014-08-01,,MMO legacy screen only,False,,,2014-08-08,14d repo,LAF,4
+31822,2014-08-11,2014-08-08,,MMO legacy screen only,False,1d repo,LAF,2014-08-12,1d repo,LAF,1
+31874,2014-08-19,2014-08-14,,MMO legacy screen only,False,,,2014-08-22,14d repo,LAF,3
+31921,2014-08-25,2014-08-22,,MMO legacy screen only,False,,,2014-09-05,4/14d repo,LAF,11
+31962,2014-09-01,2014-08-28,,MMO legacy screen only,False,,,2014-09-05,4/14d repo,LAF,4
+32027,2014-09-08,2014-09-05,,MMO legacy screen only,False,,,2014-09-09,3/14d repo,LAF,1
+32074,2014-09-15,2014-09-12,,MMO legacy screen only,False,,,2014-09-16,1/14d repo,LAF,1
+32123,2014-09-22,2014-09-19,,MMO legacy screen only,False,,,2014-09-23,14d repo,LAF,1
+32184,2014-09-29,2014-09-26,,MMO legacy screen only,False,,,2014-09-30,14d repo,LAF,1
+32229,2014-10-07,2014-10-01,,MMO legacy screen only,False,14d repo,LAF,2014-10-10,12d repo,LAF,3
+32277,2014-10-13,2014-10-10,,MMO legacy screen only,False,,,2014-10-14,14d repo,LAF,1
+32331,2014-10-20,2014-10-17,,MMO legacy screen only,False,,,2014-10-21,1/13d repo,LAF,1
+32372,2014-10-27,2014-10-22,,MMO legacy screen only,False,,,2014-10-28,14d repo,LAF,1
+32427,2014-11-03,2014-10-31,,MMO legacy screen only,False,15d repo,LAF,2014-11-07,14d repo,LAF,4
+32468,2014-11-10,2014-11-07,,MMO legacy screen only,False,,,2014-11-11,14d repo,LAF,1
+32521,2014-11-17,2014-11-14,,MMO legacy screen only,False,,,2014-11-18,14d repo,LAF,1
+32575,2014-11-24,2014-11-21,,MMO legacy screen only,False,,,2014-11-25,14d repo,LAF,1
+32636,2014-12-01,2014-11-28,,MMO legacy screen only,False,,,2014-12-02,14d repo,LAF,1
+32696,2014-12-08,2014-12-05,,MMO legacy screen only,False,,,2014-12-09,14d repo,LAF,1
+32755,2014-12-15,2014-12-12,,MMO legacy screen only,False,1d repo,LAF,2014-12-16,1/14d repo,LAF,1
+32811,2014-12-22,2014-12-19,,MMO legacy screen only,False,1d repo,LAF,2014-12-23,1/14d repo,LAF,1
+32868,2014-12-29,2014-12-26,,MMO legacy screen only,False,1d repo,LAF,2014-12-30,1/14d repo,LAF,1
+32929,2015-01-05,2015-01-02,,MMO legacy screen only,False,,,2015-01-06,2/14d repo,LAF,1
+32980,2015-01-12,2015-01-09,,MMO legacy screen only,False,1d repo,LAF,2015-01-13,1/14d repo,LAF,1
+33038,2015-01-19,2015-01-16,,MMO legacy screen only,False,1d repo,LAF,2015-01-20,1/14d repo,LAF,1
+33090,2015-01-27,2015-01-23,,MMO legacy screen only,False,14d repo,LAF,2015-01-28,2d repo,LAF,1
+33137,2015-02-02,2015-01-30,,MMO legacy screen only,False,,,2015-02-03,13d repo,LAF,1
+33192,2015-02-09,2015-02-06,,MMO legacy screen only,False,1d repo,LAF,2015-02-10,8/14d repo,LAF,1
+33250,2015-02-16,2015-02-13,,MMO legacy screen only,False,2/15d repo,LAF,2015-02-18,2d repo,LAF,2
+33294,2015-02-23,2015-02-20,,MMO legacy screen only,False,1/7d repo,LAF,2015-02-24,1/14d repo,LAF,1
+33354,2015-03-02,2015-02-27,,MMO legacy screen only,False,,,2015-03-03,14d repo,LAF,1
+33405,2015-03-09,2015-03-05,,MMO legacy screen only,False,,,2015-03-10,1/14d repo,LAF,1
+33463,2015-03-16,2015-03-13,,MMO legacy screen only,False,1/21d repo,LAF,2015-03-17,1/14d repo,LAF,1
+33513,2015-03-23,2015-03-20,,MMO legacy screen only,False,,,2015-03-24,14d repo,LAF,1
+33574,2015-03-30,2015-03-27,,MMO legacy screen only,False,8d repo,LAF,2015-03-31,8/13/17d repo,LAF,1
+33612,2015-04-06,2015-04-01,200772.28,MMO C+D+E,True,,,2015-04-07,14d repo,LAF,1
+33677,2015-04-13,2015-04-10,,MMO legacy screen only,False,15d repo,LAF,2015-04-15,1d repo,LAF,2
+33730,2015-04-20,2015-04-17,,MMO legacy screen only,False,7d repo,LAF,2015-04-21,7/14d repo,LAF,1
+33785,2015-04-27,2015-04-24,,MMO legacy screen only,False,3d repo,LAF,2015-04-28,1/14d repo,LAF,1
+33842,2015-05-05,2015-04-30,,MMO legacy screen only,False,14d repo,LAF,2015-05-08,3/7/14d repo,LAF,3
+33891,2015-05-11,2015-05-08,,MMO legacy screen only,False,1d repo,LAF,2015-05-12,10/14d repo,LAF,1
+33953,2015-05-18,2015-05-15,,MMO legacy screen only,False,1d repo,LAF,2015-05-19,1/14d repo,LAF,1
+34009,2015-05-25,2015-05-22,,MMO legacy screen only,False,1d repo,LAF,2015-05-26,14d repo,LAF,1
+34064,2015-06-01,2015-05-29,,MMO legacy screen only,False,,,2015-06-02,14d repo,LAF,1
+34115,2015-06-08,2015-06-05,,MMO legacy screen only,False,,,2015-06-09,14d repo,LAF,1
+34178,2015-06-15,2015-06-12,,MMO legacy screen only,False,,,2015-06-16,14d repo,LAF,1
+34232,2015-06-22,2015-06-19,,MMO legacy screen only,False,,,2015-06-23,14d repo,LAF,1
+34292,2015-06-29,2015-06-26,,MMO legacy screen only,False,,,2015-06-30,14d repo,LAF,1
+34365,2015-07-06,2015-07-03,,MMO legacy screen only,False,,,2015-07-07,14d repo,LAF,1
+34429,2015-07-13,2015-07-10,,MMO legacy screen only,False,,,2015-07-14,14d repo,LAF,1
+34489,2015-07-20,2015-07-17,,MMO legacy screen only,False,,,2015-07-21,14d repo,LAF,1
+34543,2015-07-27,2015-07-24,,MMO legacy screen only,False,,,2015-07-28,14d repo,LAF,1
+34603,2015-08-03,2015-07-31,,MMO legacy screen only,False,,,2015-08-04,13d repo,LAF,1
+34668,2015-08-10,2015-08-07,,MMO legacy screen only,False,,,2015-08-11,14d repo,LAF,1
+34730,2015-08-17,2015-08-14,,MMO legacy screen only,False,15d repo,LAF,2015-08-21,14d repo,LAF,4
+34787,2015-08-24,2015-08-21,,MMO legacy screen only,False,,,2015-08-25,14d repo,LAF,1
+34854,2015-08-31,2015-08-28,,MMO legacy screen only,False,,,2015-09-01,14d repo,LAF,1
+34918,2015-09-07,2015-09-04,,MMO legacy screen only,False,,,2015-09-08,14d repo,LAF,1
+34977,2015-09-14,2015-09-11,,MMO legacy screen only,False,,,2015-09-15,14d repo,LAF,1
+35027,2015-09-21,2015-09-18,,MMO legacy screen only,False,,,2015-09-22,14d repo,LAF,1
+35077,2015-09-28,2015-09-25,,MMO legacy screen only,False,,,2015-09-29,14d repo,LAF,1
+35135,2015-10-05,2015-10-01,,MMO legacy screen only,False,,,2015-10-06,14d repo,LAF,1
+35194,2015-10-12,2015-10-09,,MMO legacy screen only,False,,,2015-10-13,14d repo,LAF,1
+35258,2015-10-19,2015-10-16,,MMO legacy screen only,False,,,2015-10-20,14d repo,LAF,1
+35305,2015-10-26,2015-10-23,,MMO legacy screen only,False,1/7d repo,LAF,2015-10-27,3/14d repo,LAF,1
+35368,2015-11-02,2015-10-30,,MMO legacy screen only,False,,,2015-11-03,14d repo,LAF,1
+35426,2015-11-09,2015-11-06,,MMO legacy screen only,False,4d repo,LAF,2015-11-10,3/6/14d repo,LAF,1
+35467,2015-11-16,2015-11-13,,MMO legacy screen only,False,1/7d repo,LAF,2015-11-17,7/14d repo,LAF,1
+35526,2015-11-23,2015-11-20,,MMO legacy screen only,False,1d repo,LAF,2015-11-24,3/7/14d repo,LAF,1
+35583,2015-11-30,2015-11-27,,MMO legacy screen only,False,,,2015-12-01,1/14d repo,LAF,1
+35650,2015-12-07,2015-12-04,,MMO legacy screen only,False,,,2015-12-08,14d repo,LAF,1
+35713,2015-12-14,2015-12-11,,MMO legacy screen only,False,,,2015-12-16,5/7/13d repo,LAF,2
+35772,2015-12-21,2015-12-18,,MMO legacy screen only,False,1d repo,LAF,2015-12-22,1/14d repo,LAF,1
+35822,2015-12-28,2015-12-23,,MMO legacy screen only,False,3d repo,LAF,2015-12-29,6/14d repo,LAF,1
+35877,2016-01-04,2016-01-01,101505,RBI LAF outstanding + MMO D + E,False,,,2016-01-05,14d repo,LAF,1
+35936,2016-01-11,2016-01-08,129297,RBI LAF outstanding + MMO D + E,False,4d repo,LAF,2016-01-12,13d repo,LAF,1
+36001,2016-01-18,2016-01-15,157347,RBI LAF outstanding + MMO D + E,False,4d repo + OMO purchase notice,LAF + 36007,2016-01-19,10/14d repo,LAF,1
+36058,2016-01-25,2016-01-22,174396,RBI LAF outstanding + MMO D + E,False,8/15d repo,LAF,2016-01-27,1/14d repo,LAF,2
+36113,2016-02-01,2016-01-29,166030,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2016-02-02,14d repo,LAF,1
+36180,2016-02-08,2016-02-05,119201,RBI LAF outstanding + MMO D + E,False,1/7d repo,LAF,2016-02-09,6/14d repo,LAF,1
+36240,2016-02-15,2016-02-12,172891,RBI LAF outstanding + MMO D + E,False,1/56d repo,LAF,2016-02-16,10/14d repo,LAF,1
+36291,2016-02-22,2016-02-18,186295,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2016-02-23,14d repo,LAF,1
+36353,2016-02-29,2016-02-26,173696,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2016-03-01,1/14d repo,LAF,1
+36416,2016-03-08,2016-03-04,118862,RBI LAF outstanding + MMO D + E,False,1/14d repo,LAF,2016-03-09,7/28d repo,LAF,1
+36469,2016-03-14,2016-03-11,163494,RBI LAF outstanding + MMO D + E,False,OMO purchase notice,36473,2016-03-15,14/21d repo,LAF,1
+36526,2016-03-21,2016-03-18,222250,RBI LAF outstanding + MMO D + E,True,1d repo,LAF,2016-03-22,7/13/14d repo,LAF,1
+36577,2016-03-28,2016-03-24,227691,RBI LAF outstanding + MMO D + E,True,1d repo,LAF,2016-03-29,1/14d repo,LAF,1
+36644,2016-04-04,2016-04-01,302226,RBI LAF outstanding + MMO D + E,True,1d repo,LAF,2016-04-05,7/13d repo + OMO purchase notice,LAF + 36655,1
+36704,2016-04-11,2016-04-08,105728,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2016-04-12,8/14d repo,LAF,1
+36745,2016-04-18,2016-04-13,73288,RBI LAF outstanding + MMO D + E,False,2/15d repo,LAF,2016-04-21,7d repo,LAF,3
+36803,2016-04-25,2016-04-22,97182,RBI LAF outstanding + MMO D + E,False,7d repo,LAF,2016-04-26,14d repo + OMO purchase notice,LAF + 36818,1
+36862,2016-05-02,2016-04-29,79434,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2016-05-03,14d repo,LAF,1
+36921,2016-05-09,2016-05-06,72230,RBI LAF outstanding + MMO D + E,False,1/4d repo,LAF,2016-05-10,7/14d repo,LAF,1
+36983,2016-05-16,2016-05-13,106936,RBI LAF outstanding + MMO D + E,False,,,2016-05-17,14/28d repo,LAF,1
+37035,2016-05-23,2016-05-20,113879,RBI LAF outstanding + MMO D + E,False,OMO purchase notice,37040,2016-05-24,3/14d repo,LAF,1
+37090,2016-05-30,2016-05-27,77859,RBI LAF outstanding + MMO D + E,False,,,2016-05-31,14d repo,LAF,1
+37141,2016-06-06,2016-06-03,-11878,RBI LAF outstanding + MMO D + E,False,,,2016-06-07,14d repo,LAF,1
+37205,2016-06-13,2016-06-10,14380,RBI LAF outstanding + MMO D + E,False,,,2016-06-14,14d repo,LAF,1
+37263,2016-06-20,2016-06-17,74199,RBI LAF outstanding + MMO D + E,False,,,2016-06-21,14d repo,LAF,1
+37326,2016-06-27,2016-06-24,46152,RBI LAF outstanding + MMO D + E,False,,,2016-06-28,14d repo,LAF,1
+37395,2016-07-04,2016-07-01,4656,RBI LAF outstanding + MMO D + E,False,,,2016-07-05,14d repo,LAF,1
+37454,2016-07-11,2016-07-08,-1331,RBI LAF outstanding + MMO D + E,False,,,2016-07-12,14d repo,LAF,1
+37526,2016-07-18,2016-07-15,2043,RBI LAF outstanding + MMO D + E,False,,,2016-07-19,14d repo,LAF,1
+37584,2016-07-25,2016-07-22,-18753,RBI LAF outstanding + MMO D + E,False,,,2016-07-26,14d repo,LAF,1
+37650,2016-08-01,2016-07-29,-17394,RBI LAF outstanding + MMO D + E,False,,,2016-08-02,14d repo,LAF,1
+37722,2016-08-08,2016-08-05,-52776,RBI LAF outstanding + MMO D + E,False,,,2016-08-09,3/14d repo + OMO purchase notice,LAF + 37739,1
+37785,2016-08-16,2016-08-12,-8674,RBI LAF outstanding + MMO D + E,False,14d repo,LAF,2016-08-19,14d repo,LAF,3
+37833,2016-08-22,2016-08-19,-58707,RBI LAF outstanding + MMO D + E,False,,,2016-08-23,14d repo,LAF,1
+37896,2016-08-29,2016-08-26,-39412,RBI LAF outstanding + MMO D + E,False,,,2016-08-30,13d repo,LAF,1
+37972,2016-09-06,2016-09-02,-95652,RBI LAF outstanding + MMO D + E,False,14d repo + OMO purchase notice,LAF + 37983,2016-09-09,14d repo,LAF,3
+38027,2016-09-12,2016-09-09,-104852,RBI LAF outstanding + MMO D + E,False,15d repo,LAF,2016-09-16,4/14d repo,LAF,4
+38078,2016-09-19,2016-09-16,21387,RBI LAF outstanding + MMO D + E,False,,,2016-09-20,14d repo,LAF,1
+38138,2016-09-26,2016-09-23,-7124,RBI LAF outstanding + MMO D + E,False,,,2016-09-27,13d repo,LAF,1
+38210,2016-10-03,2016-09-30,17417,RBI LAF outstanding + MMO D + E,False,,,2016-10-07,14d repo,LAF,4
+38267,2016-10-10,2016-10-07,-44928,RBI LAF outstanding + MMO D + E,False,15d repo,LAF,2016-10-13,1d repo,LAF,3
+38313,2016-10-17,2016-10-14,13920,RBI LAF outstanding + MMO D + E,False,,,2016-10-18,14d repo,LAF,1
+38380,2016-10-24,2016-10-21,40506,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2016-10-25,1/14d repo,LAF,1
+38449,2016-11-01,2016-10-28,26689,RBI LAF outstanding + MMO D + E,False,14d repo,LAF,2016-11-04,14d repo,LAF,3
+38502,2016-11-07,2016-11-04,-24754,RBI LAF outstanding + MMO D + E,False,,,2016-11-08,14d repo,LAF,1
+38580,2016-11-15,2016-11-11,40180,RBI LAF outstanding + MMO D + E,False,,,2016-11-18,14d repo,LAF,3
+38639,2016-11-21,2016-11-18,-319954,RBI LAF outstanding + MMO D + E,False,,,2016-11-22,14d repo,LAF,1
+38716,2016-11-28,2016-11-25,-516570,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2016-11-29,1/3/14d repo,LAF,1
+38783,2016-12-05,2016-12-02,-197235,RBI LAF outstanding + MMO D + E,False,,,2016-12-06,14d repo,LAF,1
+38869,2016-12-13,2016-12-09,-164825,RBI LAF outstanding + MMO D + E,False,14d repo,LAF,2016-12-16,14d repo,LAF,3
+38937,2016-12-19,2016-12-16,-146987,RBI LAF outstanding + MMO D + E,False,,,2016-12-20,14d repo,LAF,1
+39023,2016-12-26,2016-12-23,-106620,RBI LAF outstanding + MMO D + E,False,,,2016-12-27,14d repo,LAF,1
+39110,2017-01-02,2016-12-30,-143269,RBI LAF outstanding + MMO D + E,False,,,2017-01-03,14d repo,LAF,1
+39193,2017-01-09,2017-01-06,-112003,RBI LAF outstanding + MMO D + E,False,,,2017-01-10,14d repo,LAF,1
+39267,2017-01-16,2017-01-13,-128373,RBI LAF outstanding + MMO D + E,False,,,2017-01-17,14d repo,LAF,1
+39340,2017-01-23,2017-01-20,-208430,RBI LAF outstanding + MMO D + E,False,,,2017-01-24,14d repo,LAF,1
+39402,2017-01-30,2017-01-27,-249433,RBI LAF outstanding + MMO D + E,False,,,2017-02-07,14d repo,LAF,8
+39472,2017-02-06,2017-02-03,-159010,RBI LAF outstanding + MMO D + E,False,,,2017-02-07,14d repo,LAF,1
+39546,2017-02-13,2017-02-10,-301811,RBI LAF outstanding + MMO D + E,False,,,2017-02-14,14d repo,LAF,1
+39614,2017-02-20,2017-02-17,-427892,RBI LAF outstanding + MMO D + E,False,,,2017-02-22,13d repo,LAF,2
+39670,2017-02-27,2017-02-24,-443048,RBI LAF outstanding + MMO D + E,False,,,2017-02-28,14d repo,LAF,1
+39736,2017-03-06,2017-03-03,-519652,RBI LAF outstanding + MMO D + E,False,,,2017-03-07,14d repo,LAF,1
+39812,2017-03-14,2017-03-10,-474511,RBI LAF outstanding + MMO D + E,False,13d repo,LAF,2017-03-17,14d repo,LAF,3
+39872,2017-03-20,2017-03-17,-417780,RBI LAF outstanding + MMO D + E,False,,,2017-03-21,13d repo,LAF,1
+39947,2017-03-27,2017-03-24,-264225,RBI LAF outstanding + MMO D + E,False,15d repo,LAF,2017-03-31,13d repo,LAF,4
+40028,2017-04-03,2017-03-31,-303085,RBI LAF outstanding + MMO D + E,False,15d repo,LAF,2017-04-13,15d repo,LAF,10
+40094,2017-04-10,2017-04-07,-462773,RBI LAF outstanding + MMO D + E,False,,,2017-04-13,15d repo,LAF,3
+40164,2017-04-17,2017-04-13,-367058,RBI LAF outstanding + MMO D + E,False,,,2017-04-25,14d repo,LAF,8
+40246,2017-04-24,2017-04-21,-405570,RBI LAF outstanding + MMO D + E,False,,,2017-04-25,14d repo,LAF,1
+40323,2017-05-02,2017-04-28,-380751,RBI LAF outstanding + MMO D + E,False,14d repo,LAF,2017-05-09,14d repo,LAF,7
+40381,2017-05-08,2017-05-05,-387496,RBI LAF outstanding + MMO D + E,False,,,2017-05-09,14d repo,LAF,1
+40443,2017-05-15,2017-05-12,-327068,RBI LAF outstanding + MMO D + E,False,,,2017-05-16,14d repo,LAF,1
+40506,2017-05-22,2017-05-19,-333081,RBI LAF outstanding + MMO D + E,False,,,2017-05-23,14d repo,LAF,1
+40582,2017-05-29,2017-05-26,-344115,RBI LAF outstanding + MMO D + E,False,,,2017-05-30,14d repo,LAF,1
+40652,2017-06-05,2017-06-02,-397030,RBI LAF outstanding + MMO D + E,False,,,2017-06-06,14d repo,LAF,1
+40719,2017-06-12,2017-06-09,-311648,RBI LAF outstanding + MMO D + E,False,,,2017-06-13,14d repo,LAF,1
+40785,2017-06-19,2017-06-16,-268971,RBI LAF outstanding + MMO D + E,False,,,2017-06-23,14d repo,LAF,4
+40856,2017-06-27,2017-06-23,-297497,RBI LAF outstanding + MMO D + E,False,14d repo,LAF,2017-06-30,14d repo,LAF,3
+40931,2017-07-03,2017-06-30,-258730,RBI LAF outstanding + MMO D + E,False,,,2017-07-04,14d repo,LAF,1
+41009,2017-07-10,2017-07-07,-348131,RBI LAF outstanding + MMO D + E,False,,,2017-07-11,14d repo,LAF,1
+41075,2017-07-17,2017-07-14,-295839,RBI LAF outstanding + MMO D + E,False,,,2017-07-18,14d repo,LAF,1
+41152,2017-07-24,2017-07-21,-282397,RBI LAF outstanding + MMO D + E,False,,,2017-07-25,14d repo,LAF,1
+41217,2017-07-31,2017-07-28,-260252,RBI LAF outstanding + MMO D + E,False,,,2017-08-01,13d repo,LAF,1
+41294,2017-08-07,2017-08-04,-333726,RBI LAF outstanding + MMO D + E,False,,,2017-08-08,14d repo,LAF,1
+41368,2017-08-14,2017-08-11,-269446,RBI LAF outstanding + MMO D + E,False,15d repo,LAF,2017-08-18,14d repo,LAF,4
+41416,2017-08-21,2017-08-18,-285887,RBI LAF outstanding + MMO D + E,False,,,2017-08-22,14d repo,LAF,1
+41483,2017-08-28,2017-08-25,-212051,RBI LAF outstanding + MMO D + E,False,,,2017-08-29,14d repo,LAF,1
+41548,2017-09-04,2017-09-01,-290104,RBI LAF outstanding + MMO D + E,False,,,2017-09-05,14d repo,LAF,1
+41616,2017-09-11,2017-09-08,-243192,RBI LAF outstanding + MMO D + E,False,,,2017-09-12,14d repo,LAF,1
+41688,2017-09-18,2017-09-15,-198218,RBI LAF outstanding + MMO D + E,False,,,2017-09-19,14d repo,LAF,1
+41751,2017-09-25,2017-09-22,-152500,RBI LAF outstanding + MMO D + E,False,,,2017-09-26,14d repo,LAF,1
+41832,2017-10-03,2017-09-29,-175130,RBI LAF outstanding + MMO D + E,False,14d repo,LAF,2017-10-06,12d repo,LAF,3
+41891,2017-10-09,2017-10-06,-210748,RBI LAF outstanding + MMO D + E,False,,,2017-10-10,14d repo,LAF,1
+41979,2017-10-16,2017-10-13,-136125,RBI LAF outstanding + MMO D + E,False,,,2017-10-17,14d repo,LAF,1
+42022,2017-10-23,2017-10-18,-67510,RBI LAF outstanding + MMO D + E,False,,,2017-10-24,14d repo,LAF,1
+42107,2017-10-30,2017-10-27,-102928,RBI LAF outstanding + MMO D + E,False,,,2017-10-31,14d repo,LAF,1
+42172,2017-11-06,2017-11-03,-118033,RBI LAF outstanding + MMO D + E,False,,,2017-11-07,14d repo,LAF,1
+42244,2017-11-13,2017-11-10,-95380,RBI LAF outstanding + MMO D + E,False,,,2017-11-14,14d repo,LAF,1
+42313,2017-11-20,2017-11-17,-58347,RBI LAF outstanding + MMO D + E,False,,,2017-11-21,14d repo,LAF,1
+42378,2017-11-27,2017-11-24,-33027,RBI LAF outstanding + MMO D + E,False,,,2017-11-28,14d repo,LAF,1
+42437,2017-12-04,2017-11-30,-69815,RBI LAF outstanding + MMO D + E,False,,,2017-12-05,14d repo,LAF,1
+42515,2017-12-11,2017-12-08,-104892,RBI LAF outstanding + MMO D + E,False,,,2017-12-12,14d repo,LAF,1
+42585,2017-12-18,2017-12-15,-21395,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2017-12-19,7/14d repo,LAF,1
+42663,2017-12-26,2017-12-22,44758,RBI LAF outstanding + MMO D + E,False,2/14d repo,LAF,2017-12-27,1d repo,LAF,1
+42718,2018-01-01,2017-12-29,21627,RBI LAF outstanding + MMO D + E,False,,,2018-01-02,14d repo,LAF,1
+42793,2018-01-08,2018-01-05,-99782,RBI LAF outstanding + MMO D + E,False,,,2018-01-09,14d repo,LAF,1
+42862,2018-01-15,2018-01-12,-50822,RBI LAF outstanding + MMO D + E,False,,,2018-01-16,14d repo,LAF,1
+42924,2018-01-22,2018-01-19,-28854,RBI LAF outstanding + MMO D + E,False,,,2018-01-23,14d repo,LAF,1
+42981,2018-01-29,2018-01-25,13771,RBI LAF outstanding + MMO D + E,False,,,2018-01-30,13d repo,LAF,1
+43048,2018-02-05,2018-02-02,-56008,RBI LAF outstanding + MMO D + E,False,,,2018-02-06,14d repo,LAF,1
+43114,2018-02-12,2018-02-09,-17609,RBI LAF outstanding + MMO D + E,False,15d repo,LAF,2018-02-14,1d repo,LAF,2
+43169,2018-02-20,2018-02-16,11925,RBI LAF outstanding + MMO D + E,False,14d repo,LAF,2018-02-21,41d repo,LAF,1
+43223,2018-02-26,2018-02-23,40872,RBI LAF outstanding + MMO D + E,False,,,2018-02-27,7/14d repo,LAF,1
+43279,2018-03-05,2018-03-01,6716,RBI LAF outstanding + MMO D + E,False,,,2018-03-06,14/31d repo,LAF,1
+43347,2018-03-12,2018-03-09,1848,RBI LAF outstanding + MMO D + E,False,,,2018-03-13,14/28d repo,LAF,1
+43411,2018-03-19,2018-03-16,16317,RBI LAF outstanding + MMO D + E,False,,,2018-03-20,14/24d repo,LAF,1
+43473,2018-03-26,2018-03-23,51674,RBI LAF outstanding + MMO D + E,False,,,2018-03-27,14/28d repo,LAF,1
+43531,2018-04-02,2018-03-28,133795,RBI LAF outstanding + MMO D + E,False,,,2018-04-03,14d repo,LAF,1
+43595,2018-04-09,2018-04-06,-67183,RBI LAF outstanding + MMO D + E,False,,,2018-04-10,14d repo,LAF,1
+43672,2018-04-16,2018-04-13,-118759,RBI LAF outstanding + MMO D + E,False,,,2018-04-17,15d repo,LAF,1
+43731,2018-04-23,2018-04-20,-23756,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2018-04-24,1/14d repo,LAF,1
+43797,2018-05-02,2018-04-27,-18747,RBI LAF outstanding + MMO D + E,False,13d repo,LAF,2018-05-04,14d repo + OMO purchase notice,LAF + 43842,2
+43848,2018-05-07,2018-05-04,-41239,RBI LAF outstanding + MMO D + E,False,1d repo,LAF,2018-05-08,1/14d repo + OMO purchase notice,LAF + 43867,1
+43911,2018-05-14,2018-05-11,-28543,RBI LAF outstanding + MMO D + E,False,,,2018-05-15,14d repo,LAF,1
+43977,2018-05-21,2018-05-18,16260,RBI LAF outstanding + MMO D + E,False,,,2018-05-22,14d repo,LAF,1
+44035,2018-05-28,2018-05-25,-7151,RBI LAF outstanding + MMO D + E,False,,,2018-05-29,14d repo,LAF,1
+44092,2018-06-04,2018-06-01,-44408,RBI LAF outstanding + MMO D + E,False,,,2018-06-05,14d repo,LAF,1
+44167,2018-06-11,2018-06-08,-71506,RBI LAF outstanding + MMO D + E,False,,,2018-06-12,14d repo,LAF,1
+44223,2018-06-18,2018-06-15,-6094,RBI LAF outstanding + MMO D + E,False,,,2018-06-19,OMO purchase notice,44238,1
+44285,2018-06-25,2018-06-22,46539,RBI LAF outstanding + MMO D + E,False,,,2018-06-26,14d repo,LAF,1
+44360,2018-07-02,2018-06-29,11973,RBI LAF outstanding + MMO D + E,False,,,2018-07-03,14d repo,LAF,1
+44431,2018-07-09,2018-07-06,-35331,RBI LAF outstanding + MMO D + E,False,,,2018-07-10,14d repo,LAF,1
+44494,2018-07-16,2018-07-13,8636,RBI LAF outstanding + MMO D + E,False,,,2018-07-17,14d repo + OMO purchase notice,LAF + 44512,1
+44553,2018-07-23,2018-07-20,32035,RBI LAF outstanding + MMO D + E,False,,,2018-07-24,14d repo,LAF,1
+44611,2018-07-30,2018-07-27,41232,RBI LAF outstanding + MMO D + E,False,,,2018-07-31,14d repo,LAF,1
+44680,2018-08-06,2018-08-03,-46740,RBI LAF outstanding + MMO D + E,False,,,2018-08-10,14d repo,LAF,4
+44737,2018-08-13,2018-08-10,-22184,RBI LAF outstanding + MMO D + E,False,,,2018-08-14,14d repo,LAF,1
+44778,2018-08-20,2018-08-16,64,RBI LAF outstanding + MMO D + E,False,,,2018-08-21,14d repo,LAF,1
+44824,2018-08-27,2018-08-24,29590,RBI LAF outstanding + MMO D + E,False,,,2018-08-28,14d repo,LAF,1
+44889,2018-09-03,2018-08-31,-24618,RBI LAF outstanding + MMO D + E,False,15d repo,LAF,2018-09-07,14d repo,LAF,4
+44944,2018-09-10,2018-09-07,-32235,RBI LAF outstanding + MMO D + E,False,,,2018-09-11,14/28d repo,LAF,1
+44989,2018-09-17,2018-09-14,27004,RBI LAF outstanding + MMO D + E,False,28d repo,LAF,2018-09-18,13d repo,LAF,1
+45036,2018-09-24,2018-09-21,138002,RBI LAF outstanding + MMO D + E,False,7d repo + OMO purchase notice,LAF + 45042,2018-09-25,8/14d repo,LAF,1
+45102,2018-10-01,2018-09-28,42466,RBI LAF outstanding + MMO D + E,False,15d repo + OMO purchase notice,LAF + 45104,2018-10-05,14d repo,LAF,4
+45168,2018-10-08,2018-10-05,-39077,RBI LAF outstanding + MMO D + E,False,,,2018-10-09,14d repo + OMO purchase notice,LAF + 45189,1
+45235,2018-10-15,2018-10-12,23331,RBI LAF outstanding + MMO D + E,False,OMO purchase notice,45241,2018-10-16,14/21d repo,LAF,1
+45290,2018-10-22,2018-10-19,117652,RBI LAF outstanding + MMO D + E,False,,,2018-10-23,14d repo + OMO purchase notice,LAF + 45308,1
+45345,2018-10-29,2018-10-26,91756,RBI LAF outstanding + MMO D + E,False,,,2018-10-30,14d repo + OMO purchase notice,LAF + 45362,1
+45401,2018-11-05,2018-11-02,59650,RBI LAF outstanding + MMO D + E,False,,,2018-11-06,14d repo,LAF,1
+45447,2018-11-12,2018-11-09,89953,RBI LAF outstanding + MMO D + E,False,,,2018-11-13,14/28/56d repo + OMO purchase notice,LAF + 45463,1
+45512,2018-11-19,2018-11-16,69060,RBI LAF outstanding + MMO D + E,False,OMO purchase notice,45522,2018-11-20,14d repo,LAF,1
+45560,2018-11-26,2018-11-23,97504,RBI LAF outstanding + MMO D + E,False,,,2018-11-27,14d repo + OMO purchase notice + OMO purchase notice,LAF + 45577 + 45579,1
+45626,2018-12-03,2018-11-30,44592,RBI LAF outstanding + MMO D + E,False,,,2018-12-04,14d repo + OMO purchase notice,LAF + 45646,1
+45694,2018-12-10,2018-12-07,39819,RBI LAF outstanding + MMO D + E,False,,,2018-12-11,13d repo + OMO purchase notice,LAF + 45710,1
+45745,2018-12-17,2018-12-14,108799,RBI LAF outstanding + MMO D + E,False,,,2018-12-18,14d repo + OMO purchase notice + OMO purchase notice,LAF + 45756 + 45757,1
+45802,2018-12-24,2018-12-21,158402,RBI LAF outstanding + MMO D + E,False,15d repo + OMO purchase notice,LAF + 45812,2018-12-27,7d repo,LAF,3
+45854,2018-12-31,2018-12-28,153966,RBI LAF outstanding + MMO D + E,False,,,2019-01-01,14d repo + OMO purchase notice,LAF + 45878,1
+45933,2019-01-07,2019-01-04,-28418,RBI LAF outstanding + MMO D + E,False,,,2019-01-08,14d repo + OMO purchase notice,LAF + 45957,1
+45998,2019-01-14,2019-01-11,12591,MMO net outstanding,False,,,2019-01-15,14d repo + OMO purchase notice,LAF + 46015,1
+46059,2019-01-21,2019-01-18,45014,MMO net outstanding,False,,,2019-01-22,14d repo + OMO purchase notice,LAF + 46075,1
+46116,2019-01-28,2019-01-25,45587,MMO net outstanding,False,,,2019-01-29,14d repo + OMO purchase notice + OMO purchase notice,LAF + 46134 + 46135,1
+46185,2019-02-04,2019-02-01,-3385,MMO net outstanding,False,,,2019-02-05,13d repo,LAF,1
+46257,2019-02-11,2019-02-08,80108,MMO net outstanding,False,7d repo,LAF,2019-02-12,3/14d repo + OMO purchase notice,LAF + 46270,1
+46321,2019-02-18,2019-02-15,67564,MMO net outstanding,False,15d repo + OMO purchase notice,LAF + 46331,2019-02-20,1/7d repo,LAF,2
+46378,2019-02-25,2019-02-22,125078,MMO net outstanding,False,,,2019-02-26,14d repo + OMO purchase notice + OMO purchase notice,LAF + 46390 + 46393,1
+46449,2019-03-05,2019-03-01,23332,MMO net outstanding,False,14d repo + OMO purchase notice,LAF + 46460,2019-03-06,55d repo,LAF,1
+46504,2019-03-11,2019-03-08,29287,MMO net outstanding,False,28d repo,LAF,2019-03-12,14d repo + OMO purchase notice,LAF + 46519,1
+46575,2019-03-18,2019-03-15,88521,MMO net outstanding,False,,,2019-03-19,14d repo,LAF,1
+46628,2019-03-25,2019-03-22,64822,MMO net outstanding,False,,,2019-03-26,14d repo,LAF,1
+46691,2019-04-01,2019-03-29,115891,MMO net outstanding,False,USDINR buy/sell notice,46698,2019-04-02,14d repo,LAF,1
+46751,2019-04-08,2019-04-05,28874,MMO net outstanding,False,,,2019-04-09,14d repo,LAF,1
+46806,2019-04-15,2019-04-12,39750,MMO net outstanding,False,,,2019-04-16,14d repo,LAF,1
+46849,2019-04-22,2019-04-18,104058,MMO net outstanding,False,3d repo,LAF,2019-04-23,2/14d repo + OMO purchase notice + OMO purchase notice,LAF + 46869 + 46870,1
+46916,2019-04-30,2019-04-26,69707,MMO net outstanding,False,14d repo,LAF,2019-05-03,14d repo,LAF,3
+46964,2019-05-06,2019-05-03,47208,MMO net outstanding,False,,,2019-05-07,14d repo,LAF,1
+47018,2019-05-13,2019-05-10,21766,MMO net outstanding,False,,,2019-05-14,OMO purchase notice,47030,1
+47071,2019-05-20,2019-05-17,52776,MMO net outstanding,False,,,2019-05-21,14d repo,LAF,1
+47127,2019-05-27,2019-05-24,17087,MMO net outstanding,False,,,2019-05-28,14d repo,LAF,1
+47195,2019-06-03,2019-05-31,-2038,MMO net outstanding,False,,,2019-06-04,14d repo,LAF,1
+47256,2019-06-10,2019-06-07,-67582,MMO net outstanding,False,,,2019-06-11,14d repo + OMO purchase notice,LAF + 47273,1
+47314,2019-06-17,2019-06-14,-49456,MMO net outstanding,False,,,2019-06-18,14d repo + OMO purchase notice,LAF + 47334,1
+47377,2019-06-24,2019-06-21,-16454,MMO net outstanding,False,,,2019-06-25,14d repo,LAF,1
+47456,2019-07-01,2019-06-28,-40314,MMO net outstanding,False,,,2019-07-02,14d repo,LAF,1
+47532,2019-07-08,2019-07-05,-152745,MMO net outstanding,False,,,2019-07-09,14d repo,LAF,1
+47599,2019-07-15,2019-07-12,-153551,MMO net outstanding,False,,,2019-07-16,14d repo,LAF,1
+47663,2019-07-22,2019-07-19,-130428,MMO net outstanding,False,,,2019-07-23,14d repo,LAF,1
+47719,2019-07-29,2019-07-26,-126011,MMO net outstanding,False,,,2019-07-30,14d repo,LAF,1
+47791,2019-08-05,2019-08-02,-214899,MMO net outstanding,False,,,2019-08-06,14d repo,LAF,1
+47859,2019-08-13,2019-08-09,-160331,MMO net outstanding,False,14d repo,LAF,2019-08-16,14d repo,LAF,3
+47911,2019-08-19,2019-08-16,-129420,MMO net outstanding,False,,,2019-08-20,14d repo,LAF,1
+47975,2019-08-26,2019-08-23,-103857,MMO net outstanding,False,,,2019-08-27,13d repo,LAF,1
+48044,2019-09-03,2019-08-30,-124525,MMO net outstanding,False,14d repo,LAF,2019-09-06,14d repo,LAF,3
+48099,2019-09-09,2019-09-06,-162947,MMO net outstanding,False,15d repo,LAF,2019-09-13,14d repo,LAF,4
+48157,2019-09-16,2019-09-13,-145188,MMO net outstanding,False,,,2019-09-17,14d repo,LAF,1
+48210,2019-09-23,2019-09-20,-32373,MMO net outstanding,False,,,2019-09-24,13d repo,LAF,1
+48267,2019-09-30,2019-09-27,-158784,MMO net outstanding,False,,,2019-10-01,14d repo,LAF,1
+48336,2019-10-07,2019-10-04,-246315,MMO net outstanding,False,15d repo,LAF,2019-10-11,14d repo,LAF,4
+48386,2019-10-14,2019-10-11,-215874,MMO net outstanding,False,,,2019-10-15,14d repo,LAF,1
+48449,2019-10-22,2019-10-18,-162359,MMO net outstanding,False,14d repo,LAF,2019-10-25,14d repo,LAF,3
+48492,2019-10-29,2019-10-25,-151238,MMO net outstanding,False,13d repo,LAF,2019-11-01,14d repo,LAF,3
+48544,2019-11-04,2019-11-01,-265779,MMO net outstanding,False,,,2019-11-05,14d repo,LAF,1
+48606,2019-11-11,2019-11-08,-240981,MMO net outstanding,False,15d repo,LAF,2019-11-15,14d repo,LAF,4
+48655,2019-11-18,2019-11-15,-252391,MMO net outstanding,False,,,2019-11-19,14d repo,LAF,1
+48709,2019-11-25,2019-11-22,-208553,MMO net outstanding,False,,,2019-11-26,14d repo,LAF,1
+48770,2019-12-02,2019-11-29,-242442,MMO net outstanding,False,,,2019-12-06,14d repo,LAF,4
+48829,2019-12-09,2019-12-06,-296433,MMO net outstanding,False,,,2019-12-10,14d repo,LAF,1
+48886,2019-12-16,2019-12-13,-277744,MMO net outstanding,False,,,2019-12-17,14d repo,LAF,1
+48939,2019-12-23,2019-12-20,-198059,MMO net outstanding,False,,,2019-12-24,14d repo,LAF,1
+48989,2019-12-30,2019-12-27,-241445,MMO net outstanding,False,,,2019-12-31,14d repo,LAF,1
+49068,2020-01-06,2020-01-03,-407026,MMO net outstanding,False,,,2020-01-07,14d repo,LAF,1
+49126,2020-01-13,2020-01-10,-317547,MMO net outstanding,False,,,2020-01-14,14d repo,LAF,1
+49192,2020-01-20,2020-01-17,-305682,MMO net outstanding,False,,,2020-01-21,14d repo,LAF,1
+49248,2020-01-27,2020-01-24,-280076,MMO net outstanding,False,,,2020-01-28,14d repo,LAF,1
+49309,2020-02-03,2020-01-31,-340884,MMO net outstanding,False,,,2020-02-04,14d repo,LAF,1
+49365,2020-02-10,2020-02-07,-315226,MMO net outstanding,False,,,2020-02-17,1095d repo,LAF,7
+49409,2020-02-17,2020-02-14,-291544.97,MMO net outstanding,False,1095d repo,LAF,2020-02-24,365d repo,LAF,7
+49429,2020-02-24,2020-02-20,-228086.66,MMO net outstanding,False,365d repo,LAF,2020-03-02,1094d repo,LAF,7
+49459,2020-03-02,2020-02-28,-302807.17,MMO net outstanding,False,1094d repo,LAF,2020-03-09,1093d repo,LAF,7
+49484,2020-03-09,2020-03-06,-295445.17,MMO net outstanding,False,1093d repo,LAF,2020-03-18,1094d repo + OMO purchase notice + OMO purchase notice,LAF + 3181 + 49534,9
+49517,2020-03-16,2020-03-13,-271694.85,MMO net outstanding,False,,,2020-03-18,1094d repo + OMO purchase notice + OMO purchase notice,LAF + 3181 + 49534,2
+49549,2020-03-23,2020-03-20,-216631.85,MMO net outstanding,False,16d repo + OMO purchase notice + OMO purchase notice,LAF + 3186 + 49554,2020-03-24,16d repo,LAF,1
+49592,2020-03-30,2020-03-27,-316314.94,MMO net outstanding,False,,,2020-04-03,1095d repo,LAF,4
+49634,2020-04-07,2020-04-03,-396821.81,MMO net outstanding,False,,,2020-04-09,1093d repo,LAF,2
+49658,2020-04-13,2020-04-09,-482957.56,MMO net outstanding,False,,,2020-04-17,1091d repo,LAF,4
+49697,2020-04-20,2020-04-17,-479020.75,MMO net outstanding,False,,,2020-04-23,1093d repo,LAF,3
+49727,2020-04-27,2020-04-24,-478492.07,MMO net outstanding,False,91d repo,LAF,2020-04-30,90d repo,LAF,3
+49757,2020-05-04,2020-04-30,-490877.23,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,130
+49795,2020-05-11,2020-05-08,-544834.23,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,123
+49822,2020-05-18,2020-05-15,-520679.54,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,116
+49850,2020-05-26,2020-05-22,-464374.84,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,108
+49883,2020-06-01,2020-05-29,-374647.14,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,102
+49915,2020-06-08,2020-06-05,-382324.63,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,95
+49948,2020-06-15,2020-06-12,-404174.04,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,88
+49983,2020-06-22,2020-06-19,-334229.94,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,81
+50010,2020-06-29,2020-06-26,-365146.26,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,74
+50047,2020-07-06,2020-07-03,-433003.91,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,67
+50071,2020-07-13,2020-07-10,-387562.91,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,60
+50103,2020-07-20,2020-07-17,-338406.24,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,53
+50127,2020-07-27,2020-07-24,-296616.91,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,46
+50158,2020-08-03,2020-07-31,-382530.91,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,39
+50190,2020-08-10,2020-08-07,-377696.91,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,32
+50225,2020-08-17,2020-08-14,-327678.91,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,25
+50248,2020-08-24,2020-08-21,-364000.91,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,18
+50282,2020-08-31,2020-08-28,-401612.08,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,11
+50318,2020-09-07,2020-09-04,-413896.33,MMO net outstanding,False,,,2020-09-11,56d repo,LAF,4
+50350,2020-09-14,2020-09-11,-355537.09,MMO net outstanding,False,,,2020-09-17,OMO purchase notice,50372,3
+50385,2020-09-21,2020-09-18,-256949.09,MMO net outstanding,False,,,2020-10-09,OMO purchase notice,50481,18
+50424,2020-09-28,2020-09-25,-283077.09,MMO net outstanding,False,,,2020-10-09,OMO purchase notice,50481,11
+50457,2020-10-05,2020-10-01,-371947.09,MMO net outstanding,False,,,2020-10-09,OMO purchase notice,50481,4
+50493,2020-10-12,2020-10-09,-386389.09,MMO net outstanding,False,,,2020-10-16,OMO purchase notice,50524,4
+50531,2020-10-19,2020-10-16,-419207.09,MMO net outstanding,False,,,2020-10-22,OMO purchase notice,50552,3
+50568,2020-10-26,2020-10-23,-417397.09,MMO net outstanding,False,,,2020-10-29,OMO purchase notice,50590,3
+50601,2020-11-02,2020-10-29,-451348.07,MMO net outstanding,False,,,2020-12-17,OMO purchase notice,50821,45
+50639,2020-11-09,2020-11-06,-497392.07,MMO net outstanding,False,,,2020-12-17,OMO purchase notice,50821,38
+50663,2020-11-17,2020-11-13,-515872.07,MMO net outstanding,False,,,2020-12-17,OMO purchase notice,50821,30
+50700,2020-11-23,2020-11-20,-520132.77,MMO net outstanding,False,,,2020-12-17,OMO purchase notice,50821,24
+50730,2020-12-01,2020-11-27,-536824.47,MMO net outstanding,False,,,2020-12-17,OMO purchase notice,50821,16
+50762,2020-12-07,2020-12-04,-582634.47,MMO net outstanding,False,,,2020-12-17,OMO purchase notice,50821,10
+50797,2020-12-14,2020-12-11,-624167.47,MMO net outstanding,False,,,2020-12-17,OMO purchase notice,50821,3
+50834,2020-12-21,2020-12-18,-458332.47,MMO net outstanding,False,,,2021-01-15,OMO purchase notice,50981,25
+50864,2020-12-28,2020-12-24,-508718.47,MMO net outstanding,False,,,2021-01-15,OMO purchase notice,50981,18
+50908,2021-01-04,2021-01-01,-621371.77,MMO net outstanding,False,,,2021-01-15,OMO purchase notice,50981,11
+50946,2021-01-11,2021-01-08,-558732.83,MMO net outstanding,False,,,2021-01-15,OMO purchase notice,50981,4
+50985,2021-01-18,2021-01-15,-513649.24,MMO net outstanding,False,,,2021-01-21,OMO purchase notice,51004,3
+51016,2021-01-25,2021-01-22,-500533.94,MMO net outstanding,False,,,2021-02-08,OMO purchase notice,51092,14
+51048,2021-02-01,2021-01-29,-575723.94,MMO net outstanding,False,,,2021-02-08,OMO purchase notice,51092,7
+51091,2021-02-08,2021-02-05,-618397.94,MMO net outstanding,False,OMO purchase notice,51092,2021-02-10,OMO purchase notice,51105,2
+51127,2021-02-15,2021-02-12,-617221.94,MMO net outstanding,False,,,2021-03-22,1095d repo,LAF,35
+51158,2021-02-22,2021-02-18,-550945.94,MMO net outstanding,False,,,2021-03-22,1095d repo,LAF,28
+51200,2021-03-01,2021-02-26,-599583.94,MMO net outstanding,False,,,2021-03-22,1095d repo,LAF,21
+51235,2021-03-08,2021-03-05,-577262.94,MMO net outstanding,False,,,2021-03-22,1095d repo,LAF,14
+51268,2021-03-15,2021-03-12,-566933.94,MMO net outstanding,False,,,2021-03-22,1095d repo,LAF,7
+51304,2021-03-22,2021-03-19,-392311.94,MMO net outstanding,False,1095d repo,LAF,2021-03-26,11d repo,LAF,4
+51338,2021-03-30,2021-03-26,-378424.94,MMO net outstanding,False,,,2021-04-08,OMO purchase notice,51394,9
+51370,2021-04-05,2021-04-01,-456829.54,MMO net outstanding,False,,,2021-04-08,OMO purchase notice,51394,3
+51404,2021-04-12,2021-04-09,-618498.94,MMO net outstanding,False,,,2021-05-12,OMO purchase notice,51564,30
+51437,2021-04-19,2021-04-16,-555234.94,MMO net outstanding,False,,,2021-05-12,OMO purchase notice,51564,23
+51472,2021-04-26,2021-04-23,-480705.94,MMO net outstanding,False,,,2021-05-12,OMO purchase notice,51564,16
+51513,2021-05-03,2021-04-30,-513903.94,MMO net outstanding,False,,,2021-05-12,OMO purchase notice,51564,9
+51551,2021-05-10,2021-05-07,-474554.29,MMO net outstanding,False,,,2021-05-12,OMO purchase notice,51564,2
+51582,2021-05-17,2021-05-14,-429213.29,MMO net outstanding,False,1095d repo,LAF,2021-05-20,OMO purchase notice,51606,3
+51624,2021-05-24,2021-05-21,-365564,MMO net outstanding,False,,,2021-06-10,OMO purchase notice,51712,17
+51653,2021-05-31,2021-05-28,-411597,MMO net outstanding,False,,,2021-06-10,OMO purchase notice,51712,10
+51692,2021-06-07,2021-06-04,-474857,MMO net outstanding,False,,,2021-06-10,OMO purchase notice,51712,3
+51722,2021-06-14,2021-06-11,-478312,MMO net outstanding,False,1096d repo,LAF,2021-06-15,1095d repo,LAF,1
+51762,2021-06-21,2021-06-18,-416626,MMO net outstanding,False,,,2021-07-05,OMO purchase notice,51854,14
+51799,2021-06-28,2021-06-25,-456193.2,MMO net outstanding,False,,,2021-07-05,OMO purchase notice,51854,7
+51851,2021-07-05,2021-07-02,-566235.18,MMO net outstanding,False,OMO purchase notice,51854,2021-07-08,OMO purchase notice,51869,3
+51881,2021-07-12,2021-07-09,-559390.18,MMO net outstanding,False,,,2021-07-15,OMO purchase notice,51900,3
+51917,2021-07-19,2021-07-16,-563735.2,MMO net outstanding,False,,,2021-07-22,OMO purchase notice,51936,3
+51946,2021-07-26,2021-07-23,-552237.2,MMO net outstanding,False,,,2021-08-06,OMO purchase notice,52012,11
+51986,2021-08-02,2021-07-30,-650471.2,MMO net outstanding,False,,,2021-08-06,OMO purchase notice,52012,4
+52022,2021-08-09,2021-08-06,-700402.2,MMO net outstanding,False,,,2021-08-12,OMO purchase notice,52045,3
+52066,2021-08-17,2021-08-13,-726739.2,MMO net outstanding,False,1095d repo,LAF,2021-08-18,OMO purchase notice,52077,1
+52090,2021-08-23,2021-08-20,-687086.2,MMO net outstanding,False,,,2021-08-26,OMO purchase notice,52115,3
+52137,2021-08-30,2021-08-27,-746720.2,MMO net outstanding,False,1095d repo,LAF,2021-09-13,1095d repo,LAF,14
+52176,2021-09-06,2021-09-03,-878113.2,MMO net outstanding,False,,,2021-09-13,1095d repo,LAF,7
+52213,2021-09-13,2021-09-09,-779543.2,MMO net outstanding,False,1095d repo,LAF,2021-09-15,1094d repo,LAF,2
+52249,2021-09-20,2021-09-17,-667840.2,MMO net outstanding,False,,,2021-09-27,1095d repo,LAF,7
+52297,2021-09-27,2021-09-24,-732736.2,MMO net outstanding,False,1095d repo,LAF,2021-10-04,1095d repo,LAF,7
+52343,2021-10-04,2021-10-01,-832940.2,MMO net outstanding,False,1095d repo,LAF,2021-11-15,1095d repo,LAF,42
+52383,2021-10-11,2021-10-08,-751470.2,MMO net outstanding,False,,,2021-11-15,1095d repo,LAF,35
+52417,2021-10-18,2021-10-14,-709768.2,MMO net outstanding,False,,,2021-11-15,1095d repo,LAF,28
+52456,2021-10-25,2021-10-22,-659842.2,MMO net outstanding,False,,,2021-11-15,1095d repo,LAF,21
+52489,2021-11-01,2021-10-29,-703726.2,MMO net outstanding,False,,,2021-11-15,1095d repo,LAF,14
+52516,2021-11-08,2021-11-03,-688866.2,MMO net outstanding,False,,,2021-11-15,1095d repo,LAF,7
+52557,2021-11-15,2021-11-12,-822161.2,MMO net outstanding,False,1095d repo,LAF,2021-11-22,1095d repo,LAF,7
+52592,2021-11-22,2021-11-18,-682154.2,MMO net outstanding,False,1095d repo,LAF,2021-11-29,1095d repo,LAF,7
+52629,2021-11-29,2021-11-26,-733802.2,MMO net outstanding,False,1095d repo,LAF,2021-12-13,1095d repo,LAF,14
+52672,2021-12-06,2021-12-03,-840906.2,MMO net outstanding,False,,,2021-12-13,1095d repo,LAF,7
+52710,2021-12-13,2021-12-10,-818815.2,MMO net outstanding,False,1095d repo,LAF,2021-12-20,1095d repo,LAF,7
+52760,2021-12-20,2021-12-17,-623234.2,MMO net outstanding,False,1095d repo,LAF,2021-12-27,1095d repo,LAF,7
+52926,2021-12-27,2021-12-24,-630478.8,MMO net outstanding,False,1095d repo,LAF,2022-01-20,1d repo,LAF,24
+53027,2022-01-03,2021-12-31,-672907.8,MMO net outstanding,False,,,2022-01-20,1d repo,LAF,17
+53070,2022-01-10,2022-01-07,-697342.8,MMO net outstanding,False,,,2022-01-20,1d repo,LAF,10
+53107,2022-01-17,2022-01-14,-619632.8,MMO net outstanding,False,,,2022-01-20,1d repo,LAF,3
+53144,2022-01-24,2022-01-21,-535916.2,MMO net outstanding,False,1d repo,LAF,2022-07-26,3d VRR,54092,183
+53191,2022-01-31,2022-01-28,-532748.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,176
+53233,2022-02-08,2022-02-04,-645053.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,168
+53265,2022-02-14,2022-02-11,-659341.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,162
+53296,2022-02-21,2022-02-18,-664546.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,155
+53332,2022-02-28,2022-02-25,-716988.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,148
+53369,2022-03-07,2022-03-04,-737539.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,141
+53408,2022-03-14,2022-03-11,-665800.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,134
+53436,2022-03-21,2022-03-17,-429770.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,127
+53472,2022-03-28,2022-03-25,-499638.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,120
+53505,2022-04-04,2022-04-01,-634971.8,MMO net outstanding,False,,,2022-07-26,3d VRR,54092,113
+53549,2022-04-11,2022-04-08,-701030.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,106
+53576,2022-04-18,2022-04-13,-676253.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,99
+53607,2022-04-25,2022-04-22,-550763.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,92
+53638,2022-05-02,2022-04-29,-497089.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,85
+53676,2022-05-09,2022-05-06,-471030.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,78
+53714,2022-05-17,2022-05-13,-487572.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,70
+53745,2022-05-23,2022-05-20,-321905.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,64
+53778,2022-05-30,2022-05-27,-304202.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,57
+53809,2022-06-06,2022-06-03,-339736.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,50
+53854,2022-06-13,2022-06-10,-354961.77,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,43
+53890,2022-06-20,2022-06-17,-228712.57,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,36
+53923,2022-06-27,2022-06-24,-200026.57,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,29
+53962,2022-07-04,2022-07-01,-276209.57,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,22
+54008,2022-07-11,2022-07-08,-242420.57,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,15
+54045,2022-07-18,2022-07-15,-181235.57,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,8
+54083,2022-07-25,2022-07-22,-115644.12,RBI outstanding via D09,False,,,2022-07-26,3d VRR,54092,1
+54127,2022-08-01,2022-07-29,-63627.52,RBI outstanding via D09,False,,,2022-09-22,1d VRR,54406,52
+54163,2022-08-08,2022-08-05,-170638.17,RBI outstanding via D09,False,,,2022-09-22,1d VRR,54406,45
+54211,2022-08-17,2022-08-12,-74876.17,RBI outstanding via D09,False,,,2022-09-22,1d VRR,54406,36
+54238,2022-08-22,2022-08-19,-64102.17,RBI outstanding via D09,False,,,2022-09-22,1d VRR,54406,31
+54272,2022-08-29,2022-08-26,-96970.17,RBI outstanding via D09,False,,,2022-09-22,1d VRR,54406,24
+54308,2022-09-05,2022-09-02,-175414.17,RBI outstanding via D09,False,,,2022-09-22,1d VRR,54406,17
+54358,2022-09-12,2022-09-09,-99933.17,RBI outstanding via D09,False,,,2022-09-22,1d VRR,54406,10
+54382,2022-09-19,2022-09-16,-3243.57,RBI outstanding via D09,False,,,2022-09-22,1d VRR,54406,3
+54427,2022-09-26,2022-09-23,-17171.57,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,137
+54477,2022-10-03,2022-09-30,-32950.97,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,130
+54515,2022-10-10,2022-10-07,-40488.57,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,123
+54546,2022-10-17,2022-10-14,9957.7,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,116
+54588,2022-10-25,2022-10-21,72860.7,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,108
+54607,2022-10-31,2022-10-28,64017.53,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,102
+54653,2022-11-07,2022-11-04,-73545.62,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,95
+54689,2022-11-14,2022-11-11,-66041.89,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,88
+54732,2022-11-21,2022-11-18,-40523.32,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,81
+54759,2022-11-28,2022-11-25,-19524.16,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,74
+54801,2022-12-05,2022-12-02,-172113.32,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,67
+54840,2022-12-12,2022-12-09,-154918.15,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,60
+54884,2022-12-19,2022-12-16,40853,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,53
+54934,2022-12-26,2022-12-23,31745.34,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,46
+54975,2023-01-02,2022-12-30,-10114.73,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,39
+55012,2023-01-09,2023-01-06,-67279.15,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,32
+55050,2023-01-16,2023-01-13,-76875.87,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,25
+55089,2023-01-23,2023-01-20,5892.13,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,18
+55130,2023-01-30,2023-01-27,18916.84,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,11
+55168,2023-02-06,2023-02-03,-39665.87,RBI outstanding via D09,False,,,2023-02-10,14d VRR,55199,4
+55209,2023-02-13,2023-02-10,18035.4,RBI outstanding via D09,False,,,2023-03-10,14d VRR,55351,25
+55244,2023-02-20,2023-02-17,20418.13,RBI outstanding via D09,False,,,2023-03-10,14d VRR,55351,18
+55289,2023-02-27,2023-02-24,14506.47,RBI outstanding via D09,False,,,2023-03-10,14d VRR,55351,11
+55330,2023-03-06,2023-03-03,-61300.87,RBI outstanding via D09,False,,,2023-03-10,14d VRR,55351,4
+55363,2023-03-13,2023-03-10,-4519.87,RBI outstanding via D09,False,,,2023-03-24,5d VRR,55407,11
+55381,2023-03-20,2023-03-17,123881.47,RBI outstanding via D09,False,,,2023-03-24,5d VRR,55407,4
+55416,2023-03-27,2023-03-24,77893.82,RBI outstanding via D09,False,,,2023-05-19,14d VRR,55699,53
+55451,2023-04-03,2023-03-31,-104121.4,RBI outstanding via D09,False,,,2023-05-19,14d VRR,55699,46
+55490,2023-04-10,2023-04-06,-194749.25,RBI outstanding via D09,False,,,2023-05-19,14d VRR,55699,39
+55518,2023-04-17,2023-04-13,-170304.25,RBI outstanding via D09,False,,,2023-05-19,14d VRR,55699,32
+55562,2023-04-24,2023-04-21,-53372.33,RBI outstanding via D09,False,,,2023-05-19,14d VRR,55699,25
+55604,2023-05-02,2023-04-28,-41953.62,RBI outstanding via D09,False,,,2023-05-19,14d VRR,55699,17
+55639,2023-05-08,2023-05-04,-51430.77,RBI outstanding via D09,False,,,2023-05-19,14d VRR,55699,11
+55678,2023-05-15,2023-05-12,-46729.77,RBI outstanding via D09,False,,,2023-05-19,14d VRR,55699,4
+55709,2023-05-22,2023-05-19,-49499.4,RBI outstanding via D09,False,,,2023-06-19,4d VRR,55883,28
+55746,2023-05-29,2023-05-26,-99725.45,RBI outstanding via D09,False,,,2023-06-19,4d VRR,55883,21
+55784,2023-06-05,2023-06-02,-237853.95,RBI outstanding via D09,False,,,2023-06-19,4d VRR,55883,14
+55836,2023-06-12,2023-06-09,-168535.39,RBI outstanding via D09,False,,,2023-06-19,4d VRR,55883,7
+55879,2023-06-19,2023-06-16,-85479.21,RBI outstanding via D09,False,4d VRR,55883,2023-12-15,7d VRR,56939,179
+55912,2023-06-26,2023-06-23,-48799.16,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,172
+55968,2023-07-03,2023-06-30,-125874.81,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,165
+56022,2023-07-10,2023-07-07,-180259.4,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,158
+56055,2023-07-17,2023-07-14,-178926.4,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,151
+56089,2023-07-24,2023-07-21,-105119.77,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,144
+56124,2023-07-31,2023-07-28,-138294.47,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,137
+56152,2023-08-07,2023-08-04,-263188.49,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,130
+56197,2023-08-14,2023-08-11,-184520.78,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,123
+56229,2023-08-21,2023-08-18,-38375.57,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,116
+56269,2023-08-28,2023-08-25,-11496.57,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,109
+56311,2023-09-04,2023-09-01,-85164.57,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,102
+56351,2023-09-11,2023-09-08,-79654.44,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,95
+56385,2023-09-18,2023-09-15,45699.94,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,88
+56429,2023-09-25,2023-09-22,116856.94,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,81
+56476,2023-10-03,2023-09-29,100044.54,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,73
+56521,2023-10-09,2023-10-06,-2760.67,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,67
+56564,2023-10-16,2023-10-13,20882.66,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,60
+56610,2023-10-23,2023-10-20,82457.23,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,53
+56649,2023-10-30,2023-10-27,94479.23,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,46
+56693,2023-11-06,2023-11-03,-13521.77,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,39
+56732,2023-11-13,2023-11-10,41142.23,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,32
+56766,2023-11-20,2023-11-17,54743.23,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,25
+56810,2023-11-28,2023-11-24,116694.49,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,17
+56853,2023-12-04,2023-12-01,-8157.08,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,11
+56907,2023-12-11,2023-12-08,12796.92,RBI outstanding via D09,False,,,2023-12-15,7d VRR,56939,4
+56948,2023-12-18,2023-12-15,59260.92,RBI outstanding via D09,False,,,2023-12-22,7d VRR,56974,4
+56987,2023-12-26,2023-12-22,261786.92,RBI outstanding via D09,True,,,2023-12-27,2d VRR,56997,1
+57041,2024-01-01,2023-12-29,185846.45,RBI outstanding via D09,False,,,2024-01-05,7d VRR,57070,4
+57076,2024-01-08,2024-01-05,117771.45,RBI outstanding via D09,False,,,2024-01-12,13d VRR,57111,4
+57124,2024-01-15,2024-01-12,174534.06,RBI outstanding via D09,False,,,2024-01-19,3d VRR,57155,4
+57172,2024-01-23,2024-01-19,240935.66,RBI outstanding via D09,True,2d VRR,57176,2024-01-25,15d VRR,57190,2
+57205,2024-01-29,2024-01-26,269993.66,RBI outstanding via D09,True,2d VRR,57204,2024-01-30,1d VRR,57216,1
+57249,2024-02-05,2024-02-02,141913.82,RBI outstanding via D09,False,,,2024-02-09,14d VRR,57288 57291,4
+57301,2024-02-12,2024-02-09,196543.21,RBI outstanding via D09,False,4d VRR,57303 57307,2024-02-14,2d VRR,57325,2
+57349,2024-02-20,2024-02-16,184293.94,RBI outstanding via D09,False,3d VRR,57350,2024-02-23,13d VRR,57375,3
+57381,2024-02-26,2024-02-23,225524.39,RBI outstanding via D09,True,3d VRR,57383,2024-02-29,1d VRR,57415,3
+57436,2024-03-04,2024-03-01,40002.39,RBI outstanding via D09,False,,,2024-03-07,15d VRR,57466,3
+57477,2024-03-11,2024-03-08,14553.28,RBI outstanding via D09,False,,,2024-03-15,7d VRR,57508,4
+57512,2024-03-18,2024-03-15,71257.28,RBI outstanding via D09,False,,,2024-03-21,5d VRR,57531,3
+57558,2024-03-26,2024-03-22,137373.86,RBI outstanding via D09,False,1d VRR,57563,2024-03-27,6d VRR,57575,1
+57598,2024-04-01,2024-03-29,62275.51,RBI outstanding via D09,False,,,2024-04-19,14d VRR,57732,18
+57655,2024-04-08,2024-04-05,-147823.67,RBI outstanding via D09,False,,,2024-04-19,14d VRR,57732,11
+57687,2024-04-15,2024-04-12,-80611.67,RBI outstanding via D09,False,,,2024-04-19,14d VRR,57732,4
+57741,2024-04-22,2024-04-19,-38381.34,RBI outstanding via D09,False,7d VRR,57745 57750,2024-04-25,4d VRR,57775,3
+57796,2024-04-29,2024-04-26,158494.6,RBI outstanding via D09,False,4d VRR,57800,2024-05-03,14d VRR,57835,4
+57846,2024-05-06,2024-05-03,77597.39,RBI outstanding via D09,False,,,2024-05-08,1d VRR,57862,2
+57886,2024-05-13,2024-05-10,123282.74,RBI outstanding via D09,False,4d VRR,57890,2024-05-14,3d VRR,57896,1
+57929,2024-05-21,2024-05-17,112568.89,RBI outstanding via D09,False,3d VRR,57935,2024-05-22,2d VRR,57947,1
+57971,2024-05-27,2024-05-24,192935.89,RBI outstanding via D09,False,4d VRR,57975,2024-05-31,14d VRR,58007,4
+58018,2024-06-03,2024-05-31,-4085.99,RBI outstanding via D09,False,,,2024-06-14,14d VRR,58099,11
+58062,2024-06-10,2024-06-07,10472.01,RBI outstanding via D09,False,,,2024-06-14,14d VRR,58099,4
+58109,2024-06-18,2024-06-14,55327.01,RBI outstanding via D09,False,3d VRR,58114,2024-06-21,6d VRR,58131,3
+58141,2024-06-24,2024-06-21,160968.01,RBI outstanding via D09,False,4d VRR,58145,2024-06-28,3d VRR,58174,4
+58193,2024-07-01,2024-06-28,-22317.76,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,78
+58241,2024-07-08,2024-07-05,-128609.72,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,71
+58287,2024-07-15,2024-07-12,-135856.72,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,64
+58341,2024-07-22,2024-07-19,-99878.68,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,57
+58383,2024-07-29,2024-07-26,-145222.68,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,50
+58427,2024-08-05,2024-08-02,-255686.68,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,43
+58471,2024-08-12,2024-08-09,-146452.16,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,36
+58517,2024-08-19,2024-08-16,-155230.64,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,29
+58568,2024-08-26,2024-08-23,-103920.64,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,22
+58614,2024-09-02,2024-08-30,-122340.23,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,15
+58659,2024-09-09,2024-09-06,-235314.54,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,8
+58713,2024-09-16,2024-09-13,-135893.65,RBI outstanding via D09,False,,,2024-09-17,3d VRR,58719,1
+58743,2024-09-23,2024-09-20,-26092.74,RBI outstanding via D09,False,1d VRR,58747,2024-09-24,2d VRR,58752,1
+58779,2024-09-30,2024-09-27,-76155.34,RBI outstanding via D09,False,,,2024-10-25,6d VRR,58968,25
+58828,2024-10-07,2024-10-04,-281101.26,RBI outstanding via D09,False,,,2024-10-25,6d VRR,58968,18
+58877,2024-10-14,2024-10-11,-180160.48,RBI outstanding via D09,False,,,2024-10-25,6d VRR,58968,11
+58938,2024-10-21,2024-10-18,-208694.13,RBI outstanding via D09,False,,,2024-10-25,6d VRR,58968,4
+58977,2024-10-28,2024-10-25,-48906.95,RBI outstanding via D09,False,,,2024-11-22,6d VRR,59157,25
+59016,2024-11-04,2024-11-01,-208269.09,RBI outstanding via D09,False,,,2024-11-22,6d VRR,59157,18
+59069,2024-11-11,2024-11-08,-216028.92,RBI outstanding via D09,False,,,2024-11-22,6d VRR,59157,11
+59118,2024-11-18,2024-11-15,-196339.92,RBI outstanding via D09,False,,,2024-11-22,6d VRR,59157,4
+59168,2024-11-25,2024-11-22,-19036.76,RBI outstanding via D09,False,4d VRR,59170,2024-11-26,3d VRR,59181,1
+59219,2024-12-02,2024-11-29,-49611.76,RBI outstanding via D09,False,,,2024-12-09,1d VRR,59259,7
+59258,2024-12-09,2024-12-06,-61154.39,RBI outstanding via D09,False,1d VRR,59259,2024-12-11,2d VRR,59277,2
+59303,2024-12-16,2024-12-13,-23283.39,RBI outstanding via D09,False,4d VRR,59304,2024-12-17,3d VRR,59314 59317,1
+59353,2024-12-23,2024-12-20,175991.41,RBI outstanding via D09,False,4d VRR,59356 59358,2024-12-24,3d VRR,59368,1
+59401,2024-12-30,2024-12-27,191247.41,RBI outstanding via D09,False,4d VRR,59405,2024-12-31,1d VRR,59418,1
+59455,2025-01-06,2025-01-03,38613.58,RBI outstanding via D09,False,,,2025-01-07,3d VRR,59464,1
+59503,2025-01-13,2025-01-10,225016.7,RBI outstanding via D09,True,4d VRR,59505,2025-01-15,5d VRR,59523,2
+59552,2025-01-20,2025-01-17,195867.49,RBI outstanding via D09,False,1d VRR,59553,2025-01-21,1d VRR,59563,1
+59605,2025-01-27,2025-01-24,282021.48,RBI outstanding via D09,True,1d VRR + OMO purchase notice,59606 + 59612,2025-01-28,1d VRR + USDINR buy/sell notice,59619 + 59623,1
+59662,2025-02-03,2025-01-31,175081.71,RBI outstanding via D09,False,1d VRR,59663,2025-02-04,1d VRR,59670,1
+59714,2025-02-10,2025-02-07,107780.42,RBI outstanding via D09,False,1d VRR + OMO purchase notice,59716 + 59720,2025-02-11,1d VRR,59724,1
+59773,2025-02-17,2025-02-14,214135.27,RBI outstanding via D09,True,4d VRR,59774 59777,2025-02-18,2d VRR,59787,1
+59831,2025-02-24,2025-02-21,192542.71,RBI outstanding via D09,False,1d VRR,59832,2025-02-25,2d VRR,59847,1
+59884,2025-03-03,2025-02-28,161068.71,RBI outstanding via D09,False,1d VRR,59885,2025-03-04,1d VRR,59892,1
+59937,2025-03-10,2025-03-07,82464.93,RBI outstanding via D09,False,1d VRR + USDINR buy/sell notice,59938 + 59942,2025-03-11,1d VRR,59946,1
+59983,2025-03-17,2025-03-14,222117.52,RBI outstanding via D09,True,4d VRR,59980 59981,2025-03-18,1d VRR + OMO purchase notice,59999 + 60006,1
+60040,2025-03-24,2025-03-21,206271.37,RBI outstanding via D09,True,1d VRR,60041,2025-03-25,1d VRR,60051,1
+60116,2025-04-01,2025-03-28,9354.09,RBI outstanding via D09,False,OMO purchase notice + OMO purchase notice,60119 + 60121,2025-04-02,1d VRR,60126,1
+60159,2025-04-07,2025-04-04,-179484.01,RBI outstanding via D09,False,1d VRR,60160,2025-04-08,1d VRR,60168,1
+60213,2025-04-15,2025-04-11,-169303.3,RBI outstanding via D09,False,1d VRR,60214,2025-04-16,1d VRR,60226,1
+60255,2025-04-21,2025-04-18,-188477.06,RBI outstanding via D09,False,1d VRR,60254,2025-04-22,1d VRR,60263,1
+60307,2025-04-28,2025-04-25,-101998.78,RBI outstanding via D09,False,1d VRR + OMO purchase notice,60308 + 60312,2025-04-29,1d VRR + OMO purchase notice,60315 + 60324,1
+60364,2025-05-05,2025-05-02,-157876.84,RBI outstanding via D09,False,1d VRR,60365,2025-05-06,1d VRR + OMO purchase notice,60373 + 60379,1
+60422,2025-05-13,2025-05-09,-170741.79,RBI outstanding via D09,False,1d VRR + OMO purchase notice,60423 + 60430,2025-05-14,1d VRR,60434,1
+60474,2025-05-19,2025-05-16,-249809.44,RBI outstanding via D09,False,1d VRR,60475,2025-05-20,1d VRR,60488,1
+60521,2025-05-26,2025-05-23,-170238.44,RBI outstanding via D09,False,1d VRR,60522,2025-05-27,1d VRR,60530,1
+60565,2025-06-02,2025-05-30,-210242.38,RBI outstanding via D09,False,1d VRR,60569,2025-06-03,1d VRR,60576,1
+60623,2025-06-09,2025-06-06,-313097.14,RBI outstanding via D09,False,1d VRR,60626,2025-06-10,1d VRR,60633,1
+60660,2025-06-16,2025-06-13,-362409.68,RBI outstanding via D09,False,,,2025-07-23,2d VRR,60884,37
+60691,2025-06-23,2025-06-20,-294194.69,RBI outstanding via D09,False,,,2025-07-23,2d VRR,60884,30
+60735,2025-06-30,2025-06-27,-300782.54,RBI outstanding via D09,False,,,2025-07-23,2d VRR,60884,23
+60775,2025-07-07,2025-07-04,-424668.89,RBI outstanding via D09,False,,,2025-07-23,2d VRR,60884,16
+60822,2025-07-14,2025-07-11,-331620.22,RBI outstanding via D09,False,,,2025-07-23,2d VRR,60884,9
+60860,2025-07-21,2025-07-18,-309515.52,RBI outstanding via D09,False,,,2025-07-23,2d VRR,60884,2
+60906,2025-07-28,2025-07-25,-287763.79,RBI outstanding via D09,False,,,2025-08-21,1d VRR,61061,24
+60946,2025-08-04,2025-08-01,-365201.79,RBI outstanding via D09,False,,,2025-08-21,1d VRR,61061,17
+60991,2025-08-11,2025-08-08,-312788.53,RBI outstanding via D09,False,,,2025-08-21,1d VRR,61061,10
+61038,2025-08-18,2025-08-15,-307884.53,RBI outstanding via D09,False,,,2025-08-21,1d VRR,61061,3
+61078,2025-08-25,2025-08-22,-218866.9,RBI outstanding via D09,False,,,2025-09-16,3d VRR,61220,22
+61125,2025-09-01,2025-08-29,-243080.42,RBI outstanding via D09,False,,,2025-09-16,3d VRR,61220,15
+61168,2025-09-09,2025-09-05,-287605.46,RBI outstanding via D09,False,,,2025-09-16,3d VRR,61220,7
+61212,2025-09-15,2025-09-12,-264324.1,RBI outstanding via D09,False,,,2025-09-16,3d VRR,61220,1
+61255,2025-09-22,2025-09-19,-53203.17,RBI outstanding via D09,False,1d VRR,61256,2025-09-23,1d VRR,61264 61265,1
+61303,2025-09-29,2025-09-26,-45790.17,RBI outstanding via D09,False,,,2025-09-30,1d VRR,61315,1
+61366,2025-10-06,2025-10-03,-189581.48,RBI outstanding via D09,False,,,2025-10-10,3d VRR,61404,4
+61412,2025-10-13,2025-10-10,-143999.02,RBI outstanding via D09,False,,,2025-10-17,3d VRR,61451,4
+61461,2025-10-20,2025-10-17,-98883.21,RBI outstanding via D09,False,4d VRR,61462 61466,2025-10-23,1d VRR,61476,3
+61496,2025-10-27,2025-10-24,-31065.21,RBI outstanding via D09,False,1d VRR,61497 61501,2025-10-28,1d VRR,61513,1
+61553,2025-11-03,2025-10-31,-123130.6,RBI outstanding via D09,False,,,2025-11-21,7d VRR,61660,18
+61590,2025-11-10,2025-11-07,-240961.09,RBI outstanding via D09,False,,,2025-11-21,7d VRR,61660,11
+61627,2025-11-17,2025-11-14,-239834.86,RBI outstanding via D09,False,,,2025-11-21,7d VRR,61660,4
+61668,2025-11-24,2025-11-21,-149046.65,RBI outstanding via D09,False,,,2025-12-05,OMO purchase notice,61759,11
+61708,2025-12-01,2025-11-28,-174569.64,RBI outstanding via D09,False,,,2025-12-05,OMO purchase notice,61759,4
+61768,2025-12-08,2025-12-05,-229611.83,RBI outstanding via D09,False,USDINR buy/sell notice,61773,2025-12-12,OMO purchase notice,61808,4
+61814,2025-12-15,2025-12-12,-213534.19,RBI outstanding via D09,False,11d VRR,61815,2025-12-16,10d VRR,61824 61826,1
+61861,2025-12-22,2025-12-19,37409.83,RBI outstanding via D09,False,2d VRR,61862,2025-12-23,1d VRR + OMO purchase notice,61869 61872 + 61876,1
+61898,2025-12-29,2025-12-26,62673.77,RBI outstanding via D09,False,,,2025-12-30,2d VRR + OMO purchase notice,61913 + 61917,1
+61957,2026-01-05,2026-01-02,-61447.3,RBI outstanding via D09,False,1d VRR,61958,2026-01-06,OMO purchase notice,61980,1
+62013,2026-01-12,2026-01-09,-21299.34,RBI outstanding via D09,False,,,2026-01-14,2d VRR + OMO purchase notice,62032 + 62043,2
+62058,2026-01-19,2026-01-16,-121502.34,RBI outstanding via D09,False,4d VRR,62059,2026-01-21,8d VRR,62073,2
+62103,2026-01-27,2026-01-23,-63648.95,RBI outstanding via D09,False,OMO purchase notice + USDINR buy/sell notice,62111 + 62110,2026-01-28,2d VRR,62117,1
+62143,2026-02-02,2026-01-30,-146350.95,RBI outstanding via D09,False,,,2026-03-06,OMO purchase notice,62344,32
+62186,2026-02-09,2026-02-06,-362475.52,RBI outstanding via D09,False,,,2026-03-06,OMO purchase notice,62344,25
+62236,2026-02-16,2026-02-13,-323512.5,RBI outstanding via D09,False,,,2026-03-06,OMO purchase notice,62344,18
+62266,2026-02-23,2026-02-20,-227063.66,RBI outstanding via D09,False,,,2026-03-06,OMO purchase notice,62344,11
+62310,2026-03-02,2026-02-27,-290707.62,RBI outstanding via D09,False,,,2026-03-06,OMO purchase notice,62344,4
+62347,2026-03-09,2026-03-06,-290992.62,RBI outstanding via D09,False,,,2026-03-11,OMO purchase notice,62367,2
+62383,2026-03-16,2026-03-13,-213386.61,RBI outstanding via D09,False,,,2026-03-17,7d VRR,62390,1
+62417,2026-03-23,2026-03-20,6225.64,RBI outstanding via D09,False,1d VRR,62418,2026-03-24,3d VRR,62432,1
+62460,2026-03-30,2026-03-27,-114350.91,RBI outstanding via D09,False,3d VRR,62461 62465,2026-04-30,4d VRR,62657,31
+62500,2026-04-06,2026-04-03,-347833.86,RBI outstanding via D09,False,,,2026-04-30,4d VRR,62657,24
+62550,2026-04-13,2026-04-10,-554023.26,RBI outstanding via D09,False,,,2026-04-30,4d VRR,62657,17
+62582,2026-04-20,2026-04-17,-442385.11,RBI outstanding via D09,False,,,2026-04-30,4d VRR,62657,10
+62624,2026-04-27,2026-04-24,-295460.11,RBI outstanding via D09,False,,,2026-04-30,4d VRR,62657,3
+62672,2026-05-04,2026-05-01,-171863.8,RBI outstanding via D09,False,,,2026-05-07,4d VRR,62694,3
+62715,2026-05-11,2026-05-08,-214938.57,RBI outstanding via D09,False,,,2026-05-12,3d VRR,62721,1
+62751,2026-05-18,2026-05-15,-248221.57,RBI outstanding via D09,False,7d VRR,62752,2026-05-20,5d VRR + USDINR buy/sell notice,62771 + 62775,2
+62799,2026-05-25,2026-05-22,-54977.42,RBI outstanding via D09,False,4d VRR,62800,2026-05-29,3d VRR,62820,4
+62839,2026-06-01,2026-05-29,-103837.44,RBI outstanding via D09,False,,,2026-06-02,3d VRR,62848,1
+62881,2026-06-08,2026-06-05,-185817.03,RBI outstanding via D09,False,4d VRR,62882,2026-06-15,1d VRR,62930,7
+62929,2026-06-15,2026-06-12,-165541.21,RBI outstanding via D09,False,1d VRR,62930,2026-06-16,7d VRR,62943,1
+62984,2026-06-22,2026-06-19,-35190.11,RBI outstanding via D09,False,1d VRR,62985,2026-06-23,7d VRR,62996,1
+63034,2026-06-29,2026-06-26,42668.89,RBI outstanding via D09,False,2d VRR,63033,2026-06-30,1d VRR,63045,1
+63088,2026-07-06,2026-07-03,-167906.18,RBI outstanding via D09,False,3d VRR,63089,2026-07-07,1d VRR,63097,1
+63125,2026-07-13,2026-07-10,-113865.18,RBI outstanding via D09,False,,,2026-07-16,1d VRR,63161,3
+63187,2026-07-20,2026-07-17,-70888.18,RBI outstanding via D09,False,7d VRR,63188,2026-07-21,3d VRR,63201,1
+63234,2026-07-27,2026-07-24,-93331.34,RBI outstanding via D09,False,3d VRR,63235,2026-07-29,1d VRR,63253,2
+63275,2026-08-03,2026-07-31,-232932.34,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,77
+63323,2026-08-10,2026-08-07,-349660.34,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,70
+63382,2026-08-17,2026-08-14,-398328.58,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,63
+63427,2026-08-24,2026-08-21,-340041.94,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,56
+63469,2026-08-31,2026-08-28,-487762.34,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,49
+63529,2026-09-07,2026-09-04,-1073184.5,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,42
+63588,2026-09-15,2026-09-11,-1072701.89,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,34
+63629,2026-09-21,2026-09-18,-619975.24,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,28
+63675,2026-09-28,2026-09-25,-460705.24,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,21
+63723,2026-10-05,2026-10-02,-444800.82,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,14
+63785,2026-10-12,2026-10-09,-373553.9,RBI outstanding via D09,False,,,2026-10-19,7d VRR,63825,7
+63824,2026-10-19,2026-10-16,-199647.95,RBI outstanding via D09,False,7d VRR,63825,2026-10-21,1d VRR,63835,2
+63863,2026-10-26,2026-10-23,-39421.95,RBI outstanding via D09,False,4d VRR,63864,2026-11-09,4d VRR,63945,14
+63898,2026-11-02,2026-10-30,-137591.13,MMO net outstanding,False,,,2026-11-09,4d VRR,63945,7
+63944,2026-11-09,2026-11-06,-203423.13,MMO net outstanding,False,4d VRR,63945,2026-11-20,3d VRR,64007 64010,11
+63977,2026-11-16,2026-11-13,-170303.13,MMO net outstanding,False,,,2026-11-20,3d VRR,64007 64010,4
+64018,2026-11-23,2026-11-20,-54474.74,MMO net outstanding,False,4d VRR,64020 64021,2026-11-25,1d VRR,64035 64038,2
+64063,2026-11-30,2026-11-27,19197.2,MMO net outstanding,False,1d VRR,64064 64068,2026-12-01,1d VRR,64089,1
+64133,2026-12-07,2026-12-04,-89883,MMO net outstanding,False,1d VRR,64134 64138,2026-12-08,14d VRR,64147,1
+64190,2026-12-14,2026-12-11,-43218.29,MMO net outstanding,False,14d VRR,64191,2026-12-16,14d VRR,64203,2
+64226,2026-12-21,2026-12-18,304383.71,MMO net outstanding,True,28d VRR,64227,2026-12-22,28-day VRR (result only),64235,1

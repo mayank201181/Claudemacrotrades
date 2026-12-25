@@ -1,0 +1,4 @@
+date,slope_change,off_cycle,statement_url,event,reference,core_yoy,kind,comparison,source,surprise_pp
+2024-01-29,none,False,https://www.mas.gov.sg/news/monetary-policy-statements/2024/mas-monetary-policy-statement-29jan24,2024-01-23,2023-12,3.3,No numerical press comparison,,,
+2025-01-24,decrease,False,https://www.mas.gov.sg/news/monetary-policy-statements/2025/mas-monetary-policy-statement-24jan25,2025-01-23,2024-12,1.8,No numerical press comparison,,,
+2026-01-29,none,False,https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-29jan26,2026-01-23,2025-12,1.2,Forecast match,1.2,Reuters match via FastBull,

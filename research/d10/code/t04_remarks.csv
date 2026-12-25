@@ -1,0 +1,30 @@
+event,published_utc_or_day,within_cut,note,via,source,locator,pre,w,D0,tagged
+1990-10-01,1990-10-01,True,Hussein signalled willingness to negotiate on Kuwait.,Chronology of world oil market events,chron.txt,October 1,1990-09-28,12.485616,-5.2429668,True
+1990-11-30,1990-11-30,True,Bush offered to send Baker to Baghdad for talks.,Chronology of world oil market events,chron.txt,November 30,1990-11-29,8.0026676,-9.8487187,True
+2009-01-07,2009-01-07T08:24:00+00:00,True,EU’s Solana said a Gaza ceasefire was possible soon.,Reuters,20090107.pkl,byte 678681,2009-01-06,24.611591,-9.2420344,True
+2009-01-19,2009-01-19T18:07:00+00:00,True,Reuters reported the Gaza ceasefire in place.,Reuters,20090119.pkl,byte 116018,2009-01-16,-1.7343363,-4.4449216,False
+2015-04-02,2015-04-02T17:23:46+00:00,True,Rouhani said key Iran nuclear terms were agreed.,Benzinga,ben2015-04.csv,record 14,2015-04-01,1.0977337,-3.765324,True
+2016-02-23,2016-02-23T11:32:00+00:00,True,Syrian opposition reportedly agreed a provisional truce.,Reuters,20160223.pkl,byte 86813,2016-02-22,3.8933813,-4.0933987,True
+2019-09-17,2019-09-16T19:35:31+00:00,True,Trump kept diplomacy with Iran open. Saudi output news overlapped.,Benzinga,ben2019-09.csv,record 197,2019-09-16,10.273207,-6.4763837,True
+2020-03-26,2020-03-26,True,Yemen’s warring parties backed the UN truce call.,Reuters metadata,wires.zip,4976e8a17be4c5c2bc2702fce7b992b01cad96dbcf9f25070c698f6024fc8b6a,2020-03-25,10.088424,-3.8335159,True
+2020-04-09,2020-04-08T19:44:14+00:00,True,Saudi-led coalition announced a two-week Yemen ceasefire.,Benzinga,ben2020-04.csv,record 170,2020-04-08,32.740501,-4.1412911,True
+2022-08-03,2022-08-03T12:23:02+00:00,True,Iran sent its chief negotiator to Vienna to revive nuclear talks.,Benzinga,ben2022-08.csv,record 60,2022-08-02,1.6625856,-3.7398051,True
+2024-02-01,2024-02-01T18:50:20+00:00,True,"Qatari official reported a positive initial Hamas reception to Gaza proposal, no deal.",Benzinga,ben2024-02.csv,record 24,2024-01-31,2.0864568,-2.3171795,False
+2024-10-08,2024-10-08T22:33:49+00:00,False,Report of Hezbollah willingness to discuss a truce came after the oil close.,RTHK,article2024-10-09.txt,dateline,2024-10-07,12.762993,-4.633634,False
+2024-10-28,2024-10-26T22:34:03+00:00,True,Iran’s military prioritised Gaza and Lebanon ceasefires after Israel’s strike.,CNA,article2024-10-27.txt,dateline,2024-10-25,4.0925267,-6.0880999,True
+2025-06-23,2025-06-23T22:06:51+00:00,False,Trump announced an Israel–Iran ceasefire after the oil close.,Benzinga,ben2025-06.csv,record 287,2025-06-20,3.7451165,-7.1808856,False
+2025-10-10,2025-10-10T15:42:18+00:00,True,Gaza ceasefire in effect. US tariff headlines overlapped.,Benzinga,ben2025-10.csv,record 134,2025-10-09,1.7313992,-3.8178473,True
+2026-01-15,2026-01-14T20:05:16+00:00,True,Trump said he was told killings in Iran were stopping.,Benzinga,ben2026-01.csv,record 202,2026-01-14,10.940627,-4.1491281,True
+2026-02-02,2026-02-02T13:04:04+00:00,True,Iran expected a US negotiating framework within days.,CNA,article2026-02-02.txt,dateline,2026-01-30,7.3011536,-4.356607,True
+2026-03-10,2026-03-09T19:23:51+00:00,True,Trump described the Iran war as nearly over.,Benzinga,ben2026-03.csv,record 211,2026-03-09,27.296115,-11.277284,True
+2026-03-23,2026-03-23T11:10:20+00:00,True,Trump reported Iran talks and paused strikes on energy infrastructure.,Benzinga,ben2026-03.csv,record 563,2026-03-20,8.7744813,-10.918977,True
+2026-04-08,2026-04-08T12:38:47+00:00,True,Hegseth said Hormuz was open and expected the ceasefire to hold.,Benzinga,ben2026-04.csv,record 144,2026-04-07,10.288206,-13.288185,True
+2026-04-17,2026-04-17T12:50:29+00:00,True,Iran’s foreign minister announced passage through Hormuz during the Lebanon truce.,Benzinga,ben2026-04.csv,record 356,2026-04-16,3.617598,-9.0652983,True
+2026-05-05,2026-05-05T14:13:00+00:00,True,Hegseth said the US–Iran ceasefire still held.,CNA,article2026-05-05.txt,dateline,2026-05-04,9.1953295,-3.993359,True
+2026-05-06,2026-05-05T23:27:05+00:00,True,Trump reported progress toward an agreement with Iran.,Benzinga,ben2026-05.csv,record 107,2026-05-05,1.9797496,-7.8274324,True
+2026-05-20,2026-05-20T15:21:48+00:00,True,White House press pool reported negotiations with Iran in final stages.,Benzinga,ben2026-05.csv,record 312,2026-05-19,3.2569361,-5.6254493,True
+2026-07-24,2026-07-24T15:32:21+00:00,True,Houthis said they did not seek to close Bab al-Mandeb.,Benzinga,ben2026-07.csv,record 381,2026-07-23,19.541731,-3.8832059,True
+2026-07-27,2026-07-27T08:24:39+00:00,True,Iran offered to halt strikes if the US bombing pause held.,Benzinga,ben2026-07.csv,record 395,2026-07-24,9.8524404,-8.7001447,True
+2026-08-25,2026-08-25T13:17:32+00:00,True,Source close to Iran’s negotiating team reported Hormuz terms via Pakistan.,Benzinga,ben2026-08.csv,record 283,2026-08-24,1.4306152,-3.8949767,True
+2026-11-02,2026-11-02T14:25:18+00:00,True,Iran’s foreign minister offered conditional reopening and talks through mediators.,Benzinga,ben2026-11.csv,record 33,2026-10-30,0.7882111,-7.1741512,True
+2026-12-23,2026-12-23T05:38:00+00:00,True,Trump signalled no immediate strikes against Iran.,OilPrice.com,2026-12.csv,2026-12-23T05:38:00Z,2026-12-22,12.901287,-3.4611289,False
