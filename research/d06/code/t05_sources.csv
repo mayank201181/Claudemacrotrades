@@ -1,0 +1,8 @@
+file,fetched_utc,bytes,sha256,url
+hormuz-incident-log_incidents.csv,2026-12-20T00:38:54+00:00,150953,755dd0aa9ef503882be2e16e271b75b0c90edde49e9404123159d720e4ebeeb1,https://raw.githubusercontent.com/sjbe/hormuz-incident-log/297f0f12b68e35fffbc3b05049f4c8c22090046a/docs/incidents.csv
+EIA41413.html,2026-12-20T00:41:46+00:00,56709,74404bd749543ad1fca4fe70e8d385652d22ef7ee2b38e96c7d0c2e652d72826,https://www.eia.gov/todayinenergy/detail.php?id=41413
+BBCNewsRSSFeeds_BBC_News_Data_Edited.csv,2026-12-20T00:42:38+00:00,8757689,8c6238a6004e201c9a3e5ddcce21f3fb04136851e9a13570f3f3b605903df3de,https://raw.githubusercontent.com/EdmundSzetoUK/BBCNewsRSSFeeds/6029af72b8dae7f896a620900af89e81b8a44d67/excel/BBC_News_Data_Edited.csv
+chokepoint-early-warning-system_headlines_clean.csv,2026-12-20T00:43:33+00:00,947798,7b825ae9e7f3573ac5f84fe8e767c6d42695cd2a2ac98376b2a07fb14f81835a,https://raw.githubusercontent.com/Bhavesh-Ailani/chokepoint-early-warning-system/824c1b91fde3f3aa3620572bc17b93748a596da0/chokepoint-early-warning/Data/data_clean/headlines_clean.csv
+attacks-houthis_myplot.html,2026-12-20T00:43:35+00:00,3885865,eaa81130b8bcad9e6ec7b544c7b5dde831668513bb0808cf3bcb1e88ebae1ffb,https://raw.githubusercontent.com/warquants-patrick/attacks-houthis/442d7d343270c20e56d7ad7eac83c3fce4216239/myplot.html
+BZG27.NYM.json,2026-12-20T00:48:52+00:00,2470,ced8be1ab5552cfeae2dcd1ec603ce8b4bc140729c277615488ebf8def6c5dd0,https://query1.finance.yahoo.com/v8/finance/chart/BZG27.NYM?period1=1796256000&period2=1797638400&interval=1d
+BZH27.NYM.json,2026-12-20T00:51:20+00:00,2506,36a1bd807f2b7de1e9a282fbf5432251dc5979132645aa9272e64125f2b4d72f,https://query1.finance.yahoo.com/v8/finance/chart/BZH27.NYM?period1=1796256000&period2=1797638400&interval=1d

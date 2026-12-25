@@ -1,0 +1,161 @@
+event,fix,gap_pips,source,wire_sgt,estimate_conflict
+2024-01-22,2024-01-15,-600,forecast,,False
+2024-01-22,2024-01-16,-649,forecast,,False
+2024-01-22,2024-01-17,-818,forecast,,False
+2024-01-22,2024-01-18,-802,forecast,,False
+2024-01-22,2024-01-19,-805,forecast,,False
+2024-03-20,2024-03-13,-845,forecast,,False
+2024-03-20,2024-03-14,-901,forecast,,False
+2024-03-20,2024-03-15,-1083,forecast,,False
+2024-03-20,2024-03-18,-1052,forecast,,False
+2024-03-20,2024-03-19,-1071,forecast,,False
+2024-04-22,2024-04-15,-1499,forecast,,False
+2024-04-22,2024-04-16,-1447,forecast,,False
+2024-04-22,2024-04-17,-1379,forecast,,False
+2024-04-22,2024-04-18,-1261,forecast,,False
+2024-04-22,2024-04-19,,missing,,False
+2024-05-20,2024-05-13,-1254,forecast,,False
+2024-05-20,2024-05-14,-1254,forecast,,False
+2024-05-20,2024-05-15,-1230,forecast,,False
+2024-05-20,2024-05-16,-997,forecast,,False
+2024-05-20,2024-05-17,-1177,forecast,,False
+2024-06-20,2024-06-13,-1262,forecast,,False
+2024-06-20,2024-06-14,-1469,forecast,,False
+2024-06-20,2024-06-17,-1425,forecast,,False
+2024-06-20,2024-06-18,-1346,forecast,,False
+2024-06-20,2024-06-19,-1323,forecast,,False
+2024-08-20,2024-08-13,,missing,,False
+2024-08-20,2024-08-14,-78,forecast,,False
+2024-08-20,2024-08-15,-62,forecast,,False
+2024-08-20,2024-08-16,-275,forecast,,False
+2024-08-20,2024-08-19,-133,forecast,,False
+2024-09-20,2024-09-11,-16,forecast,,False
+2024-09-20,2024-09-12,-5,forecast,,False
+2024-09-20,2024-09-13,-18,forecast,,False
+2024-09-20,2024-09-18,42,forecast,,False
+2024-09-20,2024-09-19,59,forecast,,False
+2024-11-20,2024-11-13,-314,forecast,,False
+2024-11-20,2024-11-14,-360,forecast,,False
+2024-11-20,2024-11-15,,missing,,False
+2024-11-20,2024-11-18,-405,forecast,,False
+2024-11-20,2024-11-19,-394,forecast,,False
+2024-12-20,2024-12-13,-869,forecast,,False
+2024-12-20,2024-12-16,-887,forecast,,False
+2024-12-20,2024-12-17,-951,forecast,,False
+2024-12-20,2024-12-18,-958,forecast,,False
+2024-12-20,2024-12-19,-1254,forecast,,False
+2025-01-20,2025-01-13,-1557,forecast,,False
+2025-01-20,2025-01-14,-1283,forecast,,False
+2025-01-20,2025-01-15,-1357,forecast,,False
+2025-01-20,2025-01-16,-1366,forecast,,False
+2025-01-20,2025-01-17,-1386,forecast,,False
+2025-02-20,2025-02-13,-1281,forecast,,False
+2025-02-20,2025-02-14,-1033,reported estimate,,False
+2025-02-20,2025-02-17,-915,forecast,,False
+2025-02-20,2025-02-18,-841,forecast,,False
+2025-02-20,2025-02-19,-1102,forecast,,False
+2025-03-20,2025-03-13,,missing,,False
+2025-03-20,2025-03-14,,missing,,False
+2025-03-20,2025-03-17,-511,forecast,,False
+2025-03-20,2025-03-18,-631,forecast,,False
+2025-03-20,2025-03-19,-633,forecast,,False
+2025-04-21,2025-04-14,-1141,forecast,,False
+2025-04-21,2025-04-15,-998,forecast,,False
+2025-04-21,2025-04-16,-1139,forecast,,False
+2025-04-21,2025-04-17,-998,forecast,,False
+2025-04-21,2025-04-18,,missing,,False
+2025-06-20,2025-06-13,87,reported estimate,,False
+2025-06-20,2025-06-16,-65,forecast,,False
+2025-06-20,2025-06-17,-74,forecast,,False
+2025-06-20,2025-06-18,-266,forecast,,False
+2025-06-20,2025-06-19,-187,forecast,,False
+2025-07-21,2025-07-14,-253,forecast,,False
+2025-07-21,2025-07-15,-260,forecast,,False
+2025-07-21,2025-07-16,-388,forecast,,False
+2025-07-21,2025-07-17,-242,forecast,,False
+2025-07-21,2025-07-18,-238,forecast,,False
+2025-08-20,2025-08-13,-409,forecast,,False
+2025-08-20,2025-08-14,-406,forecast,,False
+2025-08-20,2025-08-15,-481,forecast,,False
+2025-08-20,2025-08-18,-471,forecast,,False
+2025-08-20,2025-08-19,-487,forecast,,False
+2025-09-22,2025-09-15,-157,forecast,,False
+2025-09-22,2025-09-16,-132,forecast,,False
+2025-09-22,2025-09-17,-8,forecast,,False
+2025-09-22,2025-09-18,-28,forecast,,False
+2025-09-22,2025-09-19,-46,forecast,,False
+2025-10-20,2025-10-13,-203,forecast,,False
+2025-10-20,2025-10-14,-332,forecast,,False
+2025-10-20,2025-10-15,-286,forecast,,False
+2025-10-20,2025-10-16,-218,forecast,,False
+2025-10-20,2025-10-17,-205,forecast,,False
+2025-11-20,2025-11-13,-291,forecast,,False
+2025-11-20,2025-11-14,-139,forecast,,False
+2025-11-20,2025-11-17,-140,forecast,,False
+2025-11-20,2025-11-18,-240,forecast,,False
+2025-11-20,2025-11-19,-249,forecast,,False
+2025-12-22,2025-12-15,87,forecast,,False
+2025-12-22,2025-12-16,158,forecast,,False
+2025-12-22,2025-12-17,187,forecast,,False
+2025-12-22,2025-12-18,180,forecast,,False
+2025-12-22,2025-12-19,172,forecast,,False
+2026-01-20,2026-01-13,369,forecast,,False
+2026-01-20,2026-01-14,313,forecast,,False
+2026-01-20,2026-01-15,386,forecast,,False
+2026-01-20,2026-01-16,356,forecast,,False
+2026-01-20,2026-01-19,362,forecast,,False
+2026-02-24,2026-02-09,189,forecast,,False
+2026-02-24,2026-02-10,323,forecast,,False
+2026-02-24,2026-02-11,329,forecast,,False
+2026-02-24,2026-02-12,304,forecast,,False
+2026-02-24,2026-02-13,353,forecast,,False
+2026-03-20,2026-03-13,119,forecast,,False
+2026-03-20,2026-03-16,-4,forecast,,False
+2026-03-20,2026-03-17,87,forecast,,False
+2026-03-20,2026-03-18,111,forecast,,False
+2026-03-20,2026-03-19,20,forecast,,False
+2026-04-20,2026-04-13,262,forecast,,False
+2026-04-20,2026-04-14,420,forecast,,False
+2026-04-20,2026-04-15,486,forecast,,False
+2026-04-20,2026-04-16,426,forecast,,False
+2026-04-20,2026-04-17,416,forecast,,False
+2026-05-20,2026-05-13,485,forecast,,False
+2026-05-20,2026-05-14,513,forecast,,False
+2026-05-20,2026-05-15,439,forecast,,False
+2026-05-20,2026-05-18,349,forecast,,False
+2026-05-20,2026-05-19,466,forecast,,False
+2026-06-22,2026-06-12,469,forecast,,False
+2026-06-22,2026-06-15,544,forecast,,False
+2026-06-22,2026-06-16,503,forecast,,False
+2026-06-22,2026-06-17,437,forecast,,False
+2026-06-22,2026-06-18,378,forecast,,False
+2026-07-20,2026-07-13,122,reported estimate,,False
+2026-07-20,2026-07-14,63,reported estimate,,False
+2026-07-20,2026-07-15,-55,reported estimate,,False
+2026-07-20,2026-07-16,332,reported estimate,,False
+2026-07-20,2026-07-17,200,FJ pre-fix,08:23:03,False
+2026-08-20,2026-08-13,418,FJ pre-fix,08:25:54,False
+2026-08-20,2026-08-14,465,FJ pre-fix,08:22:09,False
+2026-08-20,2026-08-17,491,FJ pre-fix,08:21:01,False
+2026-08-20,2026-08-18,453,FJ pre-fix,08:23:08,False
+2026-08-20,2026-08-19,433,FJ pre-fix,08:20:12,False
+2026-09-20,2026-09-14,615,FJ pre-fix,08:22:33,False
+2026-09-20,2026-09-15,619,FJ pre-fix,08:26:30,False
+2026-09-20,2026-09-16,480,FJ pre-fix,08:17:19,False
+2026-09-20,2026-09-17,339,FJ pre-fix,08:23:56,False
+2026-09-20,2026-09-18,456,FJ pre-fix,08:25:56,False
+2026-10-20,2026-10-13,317,FJ pre-fix,08:19:44,False
+2026-10-20,2026-10-14,327,FJ pre-fix,08:23:41,False
+2026-10-20,2026-10-15,276,FJ pre-fix,08:23:23,False
+2026-10-20,2026-10-16,273,FJ pre-fix,08:19:19,False
+2026-10-20,2026-10-19,311,FJ pre-fix,08:22:40,False
+2026-11-20,2026-11-13,396,FJ pre-fix,08:24:09,False
+2026-11-20,2026-11-16,370,FJ pre-fix,08:22:10,True
+2026-11-20,2026-11-17,417,FJ pre-fix,08:23:06,False
+2026-11-20,2026-11-18,464,FJ pre-fix,08:28:47,False
+2026-11-20,2026-11-19,444,FJ pre-fix,08:18:27,False
+2026-12-21,2026-12-14,215,FJ pre-fix,08:26:38,False
+2026-12-21,2026-12-15,133,FJ pre-fix,08:23:30,False
+2026-12-21,2026-12-16,101,FJ pre-fix,08:22:00,False
+2026-12-21,2026-12-17,-154,FJ pre-fix,08:13:04,False
+2026-12-21,2026-12-18,45,FJ pre-fix,08:14:35,False
