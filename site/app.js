@@ -599,7 +599,8 @@
     podcast: { opus: { start: '06:00' }, gemini: { start: '05:15' } },
     grok: { chatgpt: {}, grokbot: { start: '06:50' }, crowding: { start: '06:20' } },
     substack: { gemini: {}, chatgpt: {} },
-    takeaways: { carbon: { start: '07:05' }, neon: { start: '07:20' }, pipeline_neon: { start: '06:45', approximate: true } },
+    // Carbon alone since 25 Dec 2026 (owner's words, 09:22 SGT): Neon and Pipeline Neon are paused, item 136. It starts at 08:00 since 24 Dec.
+    takeaways: { carbon: { start: '08:00' } },
     deepdive: { opus: {} },
   };
   const scheduled = (d, plan) => !plan.weekdays || ![0, 6].includes(new Date(d).getUTCDay());
