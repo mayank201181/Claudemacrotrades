@@ -26,8 +26,8 @@ test('Drivers and flows failures share one alert and clear independently', t => 
   assert.equal(button.title, '');
 });
 
-test('A late Moves file marks the Attention button', t => {
-  const {window:w} = new JSDOM('<nav id="mainTabs"><button data-tab="attention">Attention</button></nav>',
+test('A late Moves file marks the Movers button', t => {
+  const {window:w} = new JSDOM('<nav id="mainTabs"><button data-tab="movers">Movers</button></nav>',
     {runScripts:'outside-only'});
   t.after(() => w.close());
   w.fetch = async () => ({ok:false});
@@ -35,8 +35,8 @@ test('A late Moves file marks the Attention button', t => {
   const button = w.document.querySelector('button');
   const show = row => w.MacroDeskHealth.mark({checked_utc:new Date().toISOString(),tabs:[{tab:'Moves',...row}]});
   show({status:'fail', as_of:'2026-12-21', expected:'2026-12-22'});
-  assert.equal(button.textContent, 'Attention ⚠');
+  assert.equal(button.textContent, 'Movers ⚠');
   assert.match(button.title, /Moves behind or unavailable. Data as of 2026-12-21, due 2026-12-22/);
   show({status:'ok', as_of:'2026-12-22'});
-  assert.equal(button.textContent, 'Attention');
+  assert.equal(button.textContent, 'Movers');
 });

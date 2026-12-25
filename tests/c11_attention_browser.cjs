@@ -60,7 +60,7 @@ async function checkPotential(p,width,reads,errors) {
   await box.locator('.att-table').waitFor();
   assert.deepEqual([...reads],['desk_attention.json']);
   assert.equal(await p.locator('#mainTabs button').filter({hasText:'Potential trades'}).count(),0);
-  assert.deepEqual(await views.allTextContents(),['Attention','Potential trades','Moves']);
+  assert.deepEqual(await views.allTextContents(),['Attention','Potential trades']);
   assert.deepEqual(await box.locator('.att-table .att-places').allTextContents(),
     ['LONGESTNAME▼ LOW 0%USDINR▲ HIGH 100% 11 Dec','▼ LOW 4%']);
   assert.equal(await box.locator('.att-table .pill').last().textContent(),'▼ CONFLUENCE LOW');
