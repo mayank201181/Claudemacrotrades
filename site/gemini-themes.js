@@ -246,7 +246,10 @@
   function html(r, { many = false, uid = 0, canGo = false } = {}) {
     const secs = Array.isArray(r?.sections) ? r.sections : [];
     // The part before the first numbered heading is stored as "Overview" when it is long, else as the intro.
-    const over = secs.findIndex((s) => s?.title === 'Overview'), day = pageOf(over < 0 ? r?.intro : secs[over].html);
+    // A page without the numbered headings after it (the hybrids) is stored as one section, untitled or under its own title.
+    const alone = secs.length === 1 && (!secs[0]?.title || /^themes of the day$/i.test(secs[0].title));
+    const over = alone ? 0 : secs.findIndex((s) => s?.title === 'Overview');
+    const day = pageOf(over < 0 ? r?.intro : `${secs[over].title === 'Overview' ? '' : `<p>${secs[over].title}</p>`}${secs[over].html}`);
     if (day) return pageHtml(day, r, secs.filter((s, i) => s && i !== over), { many, uid, canGo });
     const at = secs.findIndex((s) => /\bTHEMES\b/i.test(s?.title || '') && !/CROSS-THEME/i.test(s.title));
     const p = at < 0 ? null : parse(secs[at].html);
