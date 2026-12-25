@@ -32,6 +32,17 @@ test('Neon on Antigravity is its own takeaways edition; its test mails and repli
   assert.deepEqual(fd.sections.map((x) => x.title), ['Overview', '1. TRADE BOOK', '2. TAPE', '4. OPEN QUESTIONS']);
 });
 
+test('a page one model writes from another one\'s notes is an edition of its own', () => {
+  for (const [who, source] of [['ANTIGRAVITY THEMES [Neon', 'antigravity_neon_writer'], ['ANTIGRAVITY THEMES [Opus', 'antigravity_opus_writer'],
+    ['GEMINI THEMES [Opus', 'gemini_opus_writer']]) {
+    const s = `${who} writes] — Fri 25 Dec 2026`;
+    assert.equal(feedFamily(s), 'takeaways');
+    assert.equal(feedSource(s), source);
+    assert.equal(feedFamily(`TEST ${s}`), null);
+  }
+  assert.equal(feedFamily('ANTIGRAVITY THEMES [Other] — Fri 25 Dec 2026'), null);
+});
+
 test('Carbon layout: table cells glued, forward shifted to spot by its spot ref, prose mention skipped', () => {
   const html = `<div>Banner: HOLD across P41 and S12. Tactical P41 Short ABC (+0.50R / +0.50R sized).</div>
     <table><tr><td>P41: Short Some Fund ETF (ABC) Size: 1.0R | Opened: 2026-11-02</td><td>Entry: $50.00 | Mark: $49.00</td>
