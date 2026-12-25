@@ -3241,10 +3241,13 @@ a compliance view). Details in `docs/history.md`.
     HYBRID, FRI 25 DEC: page finished 08:13 SGT, 72 full items and 141 single lines, shown in its thread only. 676 of 676 sources have a line,
     673 proven to the last words. Rough code match with Opus high: 49 of its 142 items are not in the hybrid's text, 107 of the hybrid's 213
     not in the text of the Opus page. It missed three must-show records: one was in the finds and left out by the writer, two Gemini found only
-    in part. Lean after one day: Opus high is the safer page. Next runs Sat 26 to Tue 29 Dec, 08:00 SGT. Files: project files
+    in part. Lean after one day: Opus high is the safer page. Files: project files
     `themes_new/runs/2026-12-25/hybrid_high/` and `hybrid_vs_opus_high.txt`; scripts `themes_new/tools/hybrid/`.
     The audit thread's comparison (`compare.md`) found four wrong figures on it; corrected 08:29 SGT, first version kept in
     `hybrid_high_first_version/`. New checks for Saturday stand at the end of `HYBRID.md`.
+    ENDED 25 DEC (owner 09:22 SGT: down to three pages, Opus alone, Antigravity reads and Opus 5.6 high writes, Carbon). No further runs of
+    Gemini reads, Opus writes; its Saturday to Tuesday plan above is cancelled. Lessons and the way to prove the reading by code:
+    `themes_new/tools/hybrid/LESSONS.md`, passed to the thread "Try Neon entirely on Antigravity".
     OPUS HIGH, FRI 25 DEC, and FULL COMPARISON (08:30 SGT; Themes > Comparison; project file `themes_new/runs/2026-12-25/compare.md`):
     | Page | Items | High stories | High and medium stories | Wrong figures found | Old news repeated | List price |
     |---|---|---|---|---|---|---|
