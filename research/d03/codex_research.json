@@ -1,0 +1,111 @@
+[
+  {
+    "topic": "Fully priced hikes",
+    "headline": "GBP/USD fell in 12/15 BoE hikes with at least 70% of the move priced by one-month OIS, from the prior 17:00 NY close to the first 17:00 close after decision day. Median −0.89%.",
+    "n": 15,
+    "caveat": "The 17 Dec brief’s roughly 74% is below the sample minimum of 79.3%. For 25bp hikes alone, GBP/USD fell 7/10 times from the prior 17:00 NY close to day +1.",
+    "assets": [
+      "GBPUSD",
+      "GBPEUR",
+      "USDJPY",
+      "EURUSD",
+      "AUDUSD",
+      "USDCAD",
+      "NZDUSD",
+      "DXY",
+      "2y government yields"
+    ],
+    "as_of": "2026-12-16"
+  },
+  {
+    "topic": "US 2y fast rallies during hiking cycles",
+    "headline": "At or after a Fed hike, the first ≥15bp 2y fall in five Treasury sessions before the next scheduled FOMC preceded another hike 18/25 times. From that close to +20 sessions, median 2y rose 10bp and 2s10s flattened 4bp.",
+    "n": 25,
+    "caveat": "The 2004 and 2022 cycles supplied 14 of 18 repeat hikes. Windows overlap. The 15 Dec 2026 signal is unresolved.",
+    "assets": [
+      "US 2y",
+      "US 2s10s",
+      "Fed funds"
+    ],
+    "as_of": "2026-12-16"
+  },
+  {
+    "topic": "Year-end USD seasonal",
+    "headline": "From the 17 Dec close or prior DXY session to the 10th DXY close of January, USD fell versus AUD in 17/21 seasons (median −1.01%) while DXY fell in 10/21 (median +0.02%), 2005–25.",
+    "n": 21,
+    "caveat": "In that window the four USD rises against AUD had a median +2.84%, versus −1.16% on declines. Early holiday closes and spot-only returns.",
+    "assets": [
+      "DXY",
+      "EURUSD",
+      "USDJPY",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCNH",
+      "USDKRW",
+      "USDINR",
+      "USDIDR",
+      "USDSGD"
+    ],
+    "as_of": "2026-12-16"
+  },
+  {
+    "topic": "Philippines BSP and Taiwan CBC",
+    "headline": "BSP +25bp and Taiwan CBC +12.5bp matched 17 Dec poll medians. PHP and PSEi both fell after 4/4 BSP hikes in Apr–Oct 2026 versus 6/19 earlier, from the prior mark to each asset’s fifth session after the decision.",
+    "n": 4,
+    "caveat": "Four meetings in one cycle. Polls are sparse. Historical FX uses reference rates and some recent bars ended before 17:00 NY.",
+    "assets": [
+      "USDPHP",
+      "PSEi",
+      "USDTWD",
+      "TAIEX"
+    ],
+    "as_of": "2026-12-17"
+  },
+  {
+    "topic": "December quarterly expiry",
+    "headline": "When SPX closed below its 50-day mean the Friday before December expiry, it rose 2/6 times from the third Friday close to the next Friday and 5/6 through the second Friday. Holidays roll back.",
+    "n": 6,
+    "caveat": "Only six of 26 starts in 2000–25. SPX on 11 Dec 2026 was 5.91% below its trailing 50-close mean, deeper than any prior start.",
+    "assets": [
+      "SPX",
+      "VIX"
+    ],
+    "as_of": "2026-12-16"
+  },
+  {
+    "topic": "Gulf shipping attacks and Brent",
+    "headline": "Brent fell 1.90% on the 15 Dec LNG strike and was up 1.65% on 16 Dec, both vs 14 Dec. Of positive starts with complete windows, 33/63 closed at or below the prior mark by +5 sessions and 39/55 by +20.",
+    "n": 101,
+    "caveat": "One observation per first 14:30 NY cutoff after a timed alert or strike, or first session on/after a cited incident or report date. Overlapping strikes, sparse early coverage and NYMEX front closes as settlement proxies.",
+    "assets": [
+      "Brent",
+      "BZ=F",
+      "BZG27.NYM",
+      "BZH27.NYM"
+    ],
+    "as_of": "2026-12-16"
+  },
+  {
+    "topic": "Semiconductor bounces after 20% drawdowns",
+    "headline": "SOX was 16 sessions into its 23 Nov bounce. After a ≥20% drawdown, 8/14 past ≥5% rebounds with wider HY at entry and still open at +16 broke the low before rising 10% from the signal.",
+    "n": 14,
+    "caveat": "Small subset of 85 resolved episodes, often clustered. HY measures the last five observed session changes before the signal. Latest OAS is 15 Dec.",
+    "assets": [
+      "SOX",
+      "US HY OAS"
+    ],
+    "as_of": "2026-12-16"
+  },
+  {
+    "topic": "Taiwan export orders",
+    "headline": "For the 22 Dec 16:00 SGT release, November Taiwan export orders track +49.9% y/y on a Jan 2017–Oct 2026 fit versus MOEA guidance of +57.6% to +62.7%.",
+    "n": 118,
+    "caveat": "In-sample RMSE 9.6 pp. Korea’s lead over Taiwan exceeds the sample maximum. Same revised inputs give +72.3% on Aug 2024–Oct 2026 (n=27). No verified poll median.",
+    "assets": [
+      "TAIEX",
+      "USDTWD",
+      "SOX"
+    ],
+    "as_of": "2026-12-17"
+  }
+]
