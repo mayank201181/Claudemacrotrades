@@ -1,0 +1,10 @@
+exchange_calendars==4.13.4
+matplotlib==3.11.2
+numpy==2.3.5
+openpyxl==3.1.5
+pandas==2.2.3
+Pillow==13.0.0
+pyarrow==27.0.0
+requests==2.32.3
+xlrd==2.0.1
+zstandard==0.25.0
