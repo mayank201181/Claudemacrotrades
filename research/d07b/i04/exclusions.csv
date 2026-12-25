@@ -1,0 +1,15 @@
+variant,date,reason
+i04_k10_h20,2026-12-17,incomplete exit
+i04_k10_h60,2026-12-17,incomplete exit
+i04_k11_h20,2026-12-18,incomplete exit
+i04_k11_h60,2026-12-18,incomplete exit
+i04_d10_h20,2026-12-17,incomplete exit
+i04_d10_h60,2026-12-17,incomplete exit
+i04_d11_h20,2026-12-18,no entry mark
+i04_d11_h60,2026-12-18,no entry mark
+i04_f10_h20,2008-09-01,no entry mark
+i04_f10_h20,2026-12-17,no entry mark
+i04_f10_h60,2008-09-01,no entry mark
+i04_f10_h60,2026-12-17,no entry mark
+i04_f11_h20,2026-12-18,no entry mark
+i04_f11_h60,2026-12-18,no entry mark

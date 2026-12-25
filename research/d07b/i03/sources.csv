@@ -1,0 +1,4 @@
+file,url,sha256,fetched_utc
+shiller_ie.xls,https://github.com/mayank201181/Claudemacrotrades/blob/129a27a53f0e26708a1ac8dec02e5ee4936073f6/history/shiller_ie.xls,0df9392b7dacf91f756e92c8db508ad903c4588b43f3253680eec3dd8b40db68,2026-12-21T03:09:54+00:00
+GOLD.csv,https://raw.githubusercontent.com/pst-group/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/multiple_prices_csv/GOLD.csv,5e02e932c5c17aa7e5807e942866a6a0f6f867c1bdca6698acf3609d05af6bdd,2026-12-21T03:09:55+00:00
+lbma_gold_daily.csv,https://raw.githubusercontent.com/unbalancedparentheses/forex-centuries/6c55fac8986b651594580dd550109e0c8e9ddfc2/data/sources/lbma/lbma_gold_daily.csv,86057834bd6fca539749f150a42255e28c4cf0fac2935b265b1c13e826fb24d9,2026-12-21T03:09:55+00:00

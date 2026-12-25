@@ -1,0 +1,56 @@
+[
+  {
+    "topic": "EURGBP after UK final GDP upgrades",
+    "headline": "Short EURGBP from release +30m to 17:00 NY won 6/7 holdouts, averaging +0.317% net. A one-tenth upgrade averaged just +0.058% on six held dates.",
+    "n": 7,
+    "caveat": "All 23 upgrades coincided with the current account. Four 2021–22 revisions supplied 93% of the holdout gain. D07 minute proxy, no intraday gilt and BH q = .209.",
+    "assets": ["EURGBP", "GBPUSD", "UK2Y"],
+    "as_of": "2026-12-18",
+    "grade": "B"
+  },
+  {
+    "topic": "DXY fade after a 52-week high with little support from 2y spreads",
+    "headline": "The lower T+2 close triggered on 18 Dec. Short DXY to T+10 won 8/20 holdouts and lost 28.0 bp net on average. The closing stop fired 13/20 times.",
+    "n": 20,
+    "caveat": "Five runs supplied all 20 entries. The 17:00 NY replica also lost money. Direct late index history gives only two held dates. All 20 variants missed BH.",
+    "assets": ["DXY", "EURUSD"],
+    "as_of": "2026-12-18",
+    "grade": "D"
+  },
+  {
+    "topic": "Gold through January after a 63-session rise in US real yields",
+    "headline": "Long gold from the last close before 22 Dec to January-end won 5/5 holdouts and averaged +6.19% net. The yield condition is met for 21 Dec.",
+    "n": 5,
+    "caveat": "BH q = .016 against zero. Matched December entries averaged +3.62% across all combinations, with exact p = .0845. The 1975–99 inflation proxy won 4/10.",
+    "assets": ["Gold", "US10R"],
+    "as_of": "2026-12-18",
+    "grade": "B"
+  },
+  {
+    "topic": "KOSPI after the tenth foreign sale with the prior close below both averages",
+    "headline": "KOSPI rose in 6/6 holdouts over 60 sessions, averaging +15.76% net with a +9.91% median. Delaying entry by one close preserved all six gains.",
+    "n": 6,
+    "caveat": "BH q = .154. Training lagged matched dates. Worst drawdown was 8.39% in the holdout and 37.48% overall. The FX series omits the 2008 crisis entry.",
+    "assets": ["KOSPI", "USDKRW"],
+    "as_of": "2026-12-18",
+    "grade": "B"
+  },
+  {
+    "topic": "WTI on 18–24 December EIA weekly crude report dates",
+    "headline": "Nearby WTI gained on 5/5 holdout reports, averaging +1.83% net from prior close versus +0.22% on 254 other reports in the same years.",
+    "n": 5,
+    "caveat": "Three matched non-report Wednesdays. Shuffled p = .059, BH q = .100806. Only eight earlier bulletin dates could be priced across 1990–2010. Their mean was −0.44%.",
+    "assets": ["WTI"],
+    "as_of": "2026-12-18",
+    "grade": "C"
+  },
+  {
+    "topic": "TAIEX from the last close before 21 December",
+    "headline": "The next 20 closes returned +5.79% net on average, positive in 4/5 holdouts. This entry followed a +4.41% week, above all 15 main-sample run-ups.",
+    "n": 5,
+    "caveat": "Matched December p = .112 and BH q = .328. All four chip-action windows followed negative weeks. Policy labels use news observed after entry.",
+    "assets": ["TAIEX"],
+    "as_of": "2026-12-18",
+    "grade": "C"
+  }
+]
