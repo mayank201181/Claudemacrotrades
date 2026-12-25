@@ -1232,3 +1232,11 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .gt-body .gt-meta { color: var(--muted); font-size: 13px; line-height: 1.45; }
 .gt-body .tt-att { font-family: inherit; font-size: 12px; }
 .gt-tail .gt-body { margin-top: 8px; }
+
+/* Antigravity's lists on YouTube, Podcast and Substack */
+.sl-item { padding: 8px 0; border-top: 1px solid var(--line); }
+.sl-item:first-child { border-top: 0; }
+.sl-item p { margin: 0; }
+.sl-item p + p { margin-top: 3px; }
+.sl-more > summary { cursor: pointer; padding: 8px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.sl-item summary { cursor: pointer; }
