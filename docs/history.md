@@ -12,6 +12,13 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+### 25 Dec 2026: the live Grok tab
+
+The owner asked for every Grok email of the day on the dashboard as it arrives, newest first, in a small main tab after Movers,
+then for a check every 5 minutes. PR #1028 built the tab (family `groklive`, migration 060, `dash-ingest` v32); the first email,
+sent 18:36 SGT, was stored at 18:39. PR #1029 moved the search to its own small script (`Grok.gs`, migration 061), because
+the whole feeder every 5 minutes would have passed Google's 90 minutes of script time a day (71 in use).
+
 **23 Dec 2026, 03:03 SGT — Gemini writes themes, not trade ideas.** On 22 Dec he set trade ideas aside for the Claude books
 and asked for the same in Gemini: take the idea generation out, let the themes part do more, and do not copy the Claude
 prompt over. Each Gemini prompt was therefore edited where it stood (Carbon, Neon, Marker, the Sunday structural book and the
