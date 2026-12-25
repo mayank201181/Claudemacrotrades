@@ -1,0 +1,25 @@
+event,action,beijing,time_basis,context,sources
+2019-06-01,FedEx parcel probe,12:00,Weekend,Huawei shipment allegations. May 31 list threat excluded.,0f49930e8e29 201905710002b
+2020-09-19,Unreliable Entity List rules,12:00,Weekend,"Binding framework, no names yet. Later Taiwan arms sanctions excluded.",f9399454abab 201905710002b 202209710002
+2022-12-12,WTO case on US chip controls,12:00,Day only,"Formal legal challenge, no immediate export restriction.",06ae1e3c337d
+2023-03-31,Micron security review,21:18,Snapshot 21:18,"Investigation, preceding actual sales restriction.",20230331710002 time2023-03-31
+2023-05-21,Micron purchase curb,21:14,Weekend,Critical infrastructure procurement.,20230331710002 time2023-05-21
+2023-07-03,Gallium and germanium licences,20:11,Snapshot 20:11,Controls announced ahead of August implementation. US holiday week.,20230331710002 USCN time2023-07-03
+2023-10-20,Graphite licences,12:00,Day only,"Announcement, three days after US news. Use the dated press reference in the narrative rather than implementation.",202312710002a a9a6d2cdc831
+2023-12-21,Rare-earth processing technology ban,19:02,Snapshot 19:02,Contemporaneous wire and published technology directory used rather than next-day case summary.,d95e19524f80 202312710002a time2023-12-21
+2024-05-30,Aerospace technology licences,12:00,Day only,Global dual-use controls. No specific US trigger established.,202407710002 bec8fc3d9577
+2024-08-15,Antimony controls,12:00,Day only,Worldwide strategic mineral controls.,6f1bace0ad3e
+2024-12-03,US minerals ban,17:19,Snapshot 17:19,"Gallium, germanium and antimony. Precedes the 5 Dec HBM issue. Korean martial-law shock overlaps.",202411710002 USCN 00f3f5e90b70 time2024-12-03
+2024-12-09,Nvidia antitrust probe,20:15,Snapshot 20:15,Competition inquiry. Exclude Taiwan arms listings from the technology response screen.,4edb699a6fa7 1b7486288e53 202412710002 time2024-12-09
+2025-02-04,"Google probe, metals and list",14:24,Snapshot 14:24,Tariff response. Excludes 16 Jan review of industry requests without a confirmed formal case.,202502710002a 182aa2912710 UEL time2025-02-04
+2025-03-04,US listings and fibre probe,13:00,Snapshot 13h,Tariff response.,202503710002a UEL time2025-03-04
+2025-04-04,"Rare earths, DuPont and list",18:00,Snapshot 18h,Tariff response on a regional holiday.,USCN UEL time2025-04-04
+2025-04-09,US entity listings,12:00,Day only,Tariff escalation.,UEL
+2025-07-31,Nvidia security summons,12:00,Day only,H20 security concerns.,9234932cfd1f
+2025-09-13,US analogue-chip dumping case,20:33,Weekend,"Formal case, distinct from a request for investigation.",time2025-09-13
+2025-09-15,Nvidia deal scrutiny,12:00,Day only,Antitrust finding in ongoing investigation.,9205b5410a68
+2025-09-25,US defence technology listings,12:00,Day only,Dual-use and defence companies. No specific chip linkage established.,UEL
+2025-10-09,Rare-earth controls and listings,10:59,Snapshot 10:59,Focus includes chip users and TechInsights. Subsequently suspended in part.,USCN 65adf5e936ba 777306f71bbb UEL time2025-10-09
+2026-03-27,US trade probes,12:00,Day only,Reciprocal trade probes.,d50763f1d48a
+2026-06-22,US rare-earth company listings,12:00,Day only,Export control list.,250128195248 UEL
+2026-08-05,Drone export curbs and sanctions,12:00,Day only,Drone restrictions and US listings.,8a0f57cc1080 UEL
