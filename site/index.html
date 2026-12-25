@@ -66,8 +66,15 @@
     </nav>
     <div class="seg" id="modelSeg">
       <button data-model="fable" class="active">Fable 5.2</button>
-      <button data-model="opus">Opus 5.6</button>
+      <button data-model="opus">Opus 5.6 <small></small></button>
+      <button data-model="antigravity_opus_writer" hidden>Antigravity + Opus <small></small></button>
+      <button data-model="carbon" hidden>Carbon <small></small></button>
       <button data-model="gemini">Gemini</button>
+      <select id="olderPages" aria-label="Older pages" hidden>
+        <option value="">Older pages</option>
+        <option value="fable">Fable, to 24 Dec</option>
+        <option value="gemini">Others, to 25 Dec (Neon, Gemini + Opus and more)</option>
+      </select>
       <button data-model="compare" hidden>Comparison</button>
     </div>
     <div class="spacer"></div>

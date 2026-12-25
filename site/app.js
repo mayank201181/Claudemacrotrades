@@ -51,6 +51,14 @@
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
     : (['history', 'themestest'].includes(lastTab) ? null : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
+  // Three pages on Themes since 26 Dec 2026 (his words, 25 Dec): Opus 5.6 alone, Antigravity + Opus, Carbon. The older
+  // pages sit behind a small menu, the Comparison stays last. Trades and Questions keep Fable, Opus and Gemini, so the
+  // signed-in view remembers the two choices apart. Share links keep their one switch.
+  const DAILY = ['antigravity_opus_writer', 'carbon'], BOOKS = ['fable', 'opus', 'gemini'];
+  const THEME_PAGES = ['opus', ...DAILY, 'fable', 'gemini', 'compare'];
+  const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
+  if (!SHARE) { state.page = picked('page', THEME_PAGES, DAILY[0]); state.book = picked('model', BOOKS, 'fable'); }
+  const ownThemes = () => !SHARE && state.tab === 'themes';
 
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
   const TAB_BUTTONS = '#mainTabs button, .subtabs button';
@@ -342,14 +350,22 @@
   // model has neither page nor edition at 10:00, every tab says which: a scheduled task can die without sending anything
   // (8 to 10 Nov 2026).
   const NOT_DUE = new Set(['fable 2026-12-23']); // a run left out on purpose is no alarm (owner's choice, 23 Dec: Opus only)
+  // His words: nothing on Fable any more (24 Dec 2026, 09:12); Opus on its own rests from Sat 26 to Wed 30 Dec and runs
+  // again on Thu 31 Dec (25 Dec, 11:03).
+  const ENDED = { fable: '2026-12-24' }, PAUSED = { opus: { from: '2026-12-26', to: '2026-12-30', next: '2026-12-31' } };
+  const resting = (m, d) => (PAUSED[m] && d >= PAUSED[m].from && d <= PAUSED[m].to ? PAUSED[m] : null);
+  const notDue = (m, d) => NOT_DUE.has(`${m} ${d}`) || !!(ENDED[m] && d > ENDED[m]) || !!resting(m, d);
   function digestAlert(index, nowMs) {
     const sgt = new Date(nowMs + 8 * 3600000);
     const today = sgt.toISOString().slice(0, 10);
     const days = (m) => (index?.digests || []).filter((x) => x.model === m).map((x) => String(x.d).slice(0, 10)).sort();
     const mins = sgt.getUTCHours() * 60 + sgt.getUTCMinutes();
-    const missing = [['fable', 'Fable', 10 * 60], ['opus', 'Opus', 10 * 60]].filter(([m, , due]) => mins >= due && !days(m).includes(today) && !NOT_DUE.has(`${m} ${today}`));
+    const missing = [['fable', 'Fable', 10 * 60], ['opus', 'Opus', 10 * 60]].filter(([m, , due]) => mins >= due && !days(m).includes(today) && !notDue(m, today));
+    // The page he reads daily from 26 Dec 2026. A list that could not be read raises no alarm.
+    const main = DAILY[0], got = (index?.feeds || []).filter((x) => x?.sources?.includes(main)).map((x) => x.d).sort();
+    if (got.length && mins >= 10 * 60 && !got.includes(today)) missing.push([main, SOURCE_NAME[main]]);
     if (!missing.length) return '';
-    const latest = missing.map(([m, name]) => { const ds = days(m); return `${missing.length > 1 ? name + ' ' : ''}${ds.length ? dayLabel(ds[ds.length - 1]) : 'none'}`; }).join(', ');
+    const latest = missing.map(([m, name]) => { const ds = m === main ? got : days(m); return `${missing.length > 1 ? name + ' ' : ''}${ds.length ? dayLabel(ds[ds.length - 1]) : 'none'}`; }).join(', ');
     return `No ${missing.map(([, name]) => name).join(' or ')} Macro Takeaways for ${dayLabel(today)} in the dashboard (checked ${sgt.toISOString().slice(11, 16)} SGT). Latest: ${latest}.`;
   }
   const refreshAfter = 10 * 60000;
@@ -363,7 +379,7 @@
       if (state.index) {
         try {
           clearDeskCache();
-          const latest = datesFor(state.model)[0], [next] = await Promise.all([rpc('dash_index'), loadPages()]);
+          const latest = datesFor(SHARE ? state.model : state.page)[0], [next] = await Promise.all([rpc('dash_index'), loadPages()]);
           if (!Array.isArray(next?.digests)) throw new Error();
           if (state.date === latest) state.date = null;
           state.index = next;
@@ -404,12 +420,21 @@
   // ---------- chrome ----------
   const canOpenAnalogs = () => ANALOGS ? analogApproved : (!SHARE || ALL) && !!state.index;
   function syncChrome() {
-    // The Pre-London / Pre-NY button was removed on 23 Dec 2026 (owner's yes); a browser may still have it saved as its choice.
-    if (state.model === 'intraday') state.model = 'fable';
-    // Fable against Opus, day by day (22 Dec 2026): Themes only, owner sign-in only, never on a share link.
-    if (state.model === 'compare' && (state.tab !== 'themes' || SHARE)) state.model = 'fable';
-    const cb = document.querySelector('#modelSeg button[data-model="compare"]');
-    if (cb) cb.hidden = !!SHARE || state.tab !== 'themes';
+    // A browser may still have a button saved that is gone or that this tab does not have.
+    if (!SHARE) state.model = ownThemes() ? state.page : state.book;
+    else if (!BOOKS.includes(state.model)) state.model = 'fable';
+    const own = ownThemes();
+    document.querySelectorAll('#modelSeg button').forEach((b) => {
+      const m = b.dataset.model;
+      if (DAILY.includes(m) || m === 'compare') b.hidden = !own;
+      else if (!SHARE && m !== 'opus') b.hidden = own;
+      const last = b.querySelector('small');
+      if (last) last.textContent = own ? lastPage(m) : '';
+    });
+    const older = $('#olderPages');
+    older.hidden = !own;
+    older.value = ['fable', 'gemini'].includes(state.model) ? state.model : '';
+    older.classList.toggle('active', !!older.value);
     // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
     const grp = groupOf(state.tab);
     for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp; }
@@ -430,7 +455,7 @@
     $('#view-feed').hidden = !ft;
     $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' ? '' : bookHeading(state.index?.book?.[state.model]);
-    const al = SHARE ? '' : digestAlert({ digests: editionList() }, Date.now());
+    const al = SHARE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
     // This view has its own approval and exchange-specific freshness checks.
     if (state.tab === 'analogs') {
@@ -471,7 +496,14 @@
     if (state.tab !== 'history') store('tab', state.tab);
     syncChrome(); render();
   }));
-  document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => { state.model = b.dataset.model; if (!SHARE) store('model', state.model); state.date = null; state.open.clear(); syncChrome(); render(); }));
+  function pickModel(m) {
+    if (SHARE) state.model = m;
+    else if (ownThemes()) { state.page = m; store('page', m); }
+    else { state.book = m; store('model', m); }
+    state.date = null; state.open.clear(); syncChrome(); render();
+  }
+  document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => pickModel(b.dataset.model)));
+  $('#olderPages').onchange = (e) => { if (e.target.value) pickModel(e.target.value); };
   if (!DESK_OK()) document.querySelectorAll('#tradeSeg button').forEach((b) => { if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = true; });
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
 
@@ -584,8 +616,17 @@
   function feedTab() {
     if (FEEDS[state.tab] && state.tab !== 'takeaways') return state.tab;
     if (state.model === 'gemini' && (state.tab === 'themes' || state.tab === 'questions')) return 'takeaways';
+    if (ownThemes() && DAILY.includes(state.model)) return 'takeaways';
     return null;
   }
+  // On the signed-in Themes tab Antigravity + Opus and Carbon have a button each, so each shows its own days only and the
+  // older pages (Neon, Gemini + Opus and the rest) show without them. Everywhere else a feed shows all its sources.
+  const feedView = (family) => family === 'takeaways' && ownThemes() ? `${family}/${state.model}` : family;
+  const inView = (family) => {
+    if (feedView(family) === family) return () => true;
+    const m = state.model;
+    return DAILY.includes(m) ? (src) => src === m : (src) => !DAILY.includes(src);
+  };
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon',
     antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', gemini_opus_writer: 'Gemini + Opus' };
@@ -600,7 +641,8 @@
     grok: { chatgpt: {}, grokbot: { start: '06:50' }, crowding: { start: '06:20' } },
     substack: { gemini: {}, chatgpt: {} },
     // Carbon alone since 25 Dec 2026 (owner's words, 09:22 SGT): Neon and Pipeline Neon are paused, item 136. It starts at 08:00 since 24 Dec.
-    takeaways: { carbon: { start: '08:00' } },
+    // Antigravity + Opus is due with the Opus page's clock: by 09:30, at the latest 10:00 (item 140).
+    takeaways: { carbon: { start: '08:00' }, antigravity_opus_writer: { target: '09:30', limit: '10:00' } },
     deepdive: { opus: {} },
   };
   const scheduled = (d, plan) => !plan.weekdays || ![0, 6].includes(new Date(d).getUTCDay());
@@ -635,6 +677,7 @@
     const plan = editions[family][src], today = d10(sgtTime(asAt)), now = mins(sgtTime(asAt).slice(11, 16));
     let due = today;
     while (!scheduled(due, plan)) due = shiftDay(due, 1);
+    const rest = family === 'digest' && resting(src, today), over = family === 'digest' && ENDED[src] && today > ENDED[src];
     let prev = shiftDay(due, -1);
     while (!scheduled(prev, plan)) prev = shiftDay(prev, -1);
     const days = indexed?.filter(d => scheduled(d, plan));
@@ -659,10 +702,12 @@
     else if (received) {
       status = !history.has(latest) ? 'indexed' : missing ? 'unreadable'
         : last.content ? 'accepted' : ['substack', 'takeaways'].includes(family) ? 'filtered' : 'unreadable';
-    } else if (today < due || (deadline != null && now < deadline) || (plan.start && now < mins(plan.start))) status = 'not due';
+    } else if (over) status = `stopped, last run ${ENDED[src]}`;
+    else if (rest) status = `paused to ${rest.to}`;
+    else if (today < due || (deadline != null && now < deadline) || (plan.start && now < mins(plan.start))) status = 'not due';
     else if (deadline != null && now > deadline) status = 'delayed';
     else if (deadline != null) status = 'due';
-    const gap = days?.some(d => d < prev) && !days.includes(prev) ? ` · skipped ${prev} in index (cause unknown)` : '';
+    const gap = days?.some(d => d < prev) && !days.includes(prev) && !(family === 'digest' && notDue(src, prev)) ? ` · skipped ${prev} in index (cause unknown)` : '';
     const mark = received ? last?.[field] : null;
     const observedMinute = !received ? (due === today && days ? now : null)
       : mark && d10(sgtTime(mark)) === due ? mins(sgtTime(mark).slice(11, 16)) : null;
@@ -671,7 +716,7 @@
       : `usual ${field === 'parsed' ? 'parse' : 'send'} ${clockOf(usual)} · ${delta == null ? 'delay unknown'
         : (received ? '' : 'now ') + (delta > 0 ? '+' : '') + delta + ' min'} · median n=${n} (${prior.at(-1).d} to ${prior[0].d})`;
     return `<span class="edition" data-edition="${src}"><b class="${/delayed|unreadable/.test(status) ? 'ti-lag' : ''}">${esc(SOURCE_NAME[src])} · ${status}</b>
-      <br>Expected ${due} · ${clock}${gap}
+      <br>${over ? 'No further run planned' : `Expected ${rest ? rest.next : due} · ${clock}`}${gap}
       <br>Last accepted (parse) ${last?.parsed ? sgtTime(last.parsed) : 'unknown'}${last?.sent ? ' · sent ' + sgtTime(last.sent) : ''}
       ${latest ? ' · edition ' + latest + (missing && !received ? ' unreadable' : '') : ' · no verified edition'}
       <br>${timing}</span>`;
@@ -683,9 +728,12 @@
   function delivery(family, index, date, rows, active, title = '') {
     const digest = family === 'digest', model = state.model, at = Date.now(), today = sgtToday();
     if (digest && indexFailed) index = null;
-    const checked = index && (digest ? indexAt : feedState[family]?.at) || at;
+    const checked = index && (digest ? indexAt : feedState[feedView(family)]?.at) || at;
     const box = digest ? $('#digestMeta') : $('#feedMeta');
-    const sources = Object.keys(editions[family]).filter(src => !digest || model === src);
+    const daily = feedView(family) !== family, mine = inView(family);
+    // Only the signed-in Themes tab follows Antigravity + Opus; the Gemini switch on Questions and share links follows Carbon.
+    const sources = Object.keys(editions[family]).filter(src => digest ? model === src
+      : family !== 'takeaways' ? true : daily ? mine(src) : src === 'carbon');
     const history = receiptCache.get(index) || new Map();
     if (index) receiptCache.set(index, history);
     const prefix = digest ? model + '/' : '';
@@ -730,8 +778,9 @@
   async function renderFeed(family, force = false) {
     if (feedTab() !== family) return; // a previous family's date control may still be settling
     const my = ++seq;
-    const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
-    const active = () => my === seq && feedTab() === family;
+    const view = feedView(family), mine = inView(family);
+    const fs = (feedState[view] ||= { index: null, date: null, source: null, rows: {} });
+    const active = () => my === seq && feedTab() === family && feedView(family) === view;
     if (family !== 'deepdive') $('#feedPrev').hidden = $('#feedNext').hidden = $('#feedDate').hidden = false;
     if (force || !fs.index?.length || Date.now() - fs.at >= refreshAfter) {
       $('#feedMeta').textContent = '';
@@ -744,7 +793,8 @@
         if (!active()) return;
         if (!Array.isArray(next)) throw new Error();
         if (fs.date === fs.index?.[0]?.d) fs.date = null;
-        fs.index = next.filter(x => markDay(x?.d) && x.d <= sgtToday());
+        fs.index = next.filter(x => markDay(x?.d) && x.d <= sgtToday() && (view === family || (Array.isArray(x.sources) && x.sources.some(mine))));
+        if (view !== family) { feedIndex = next; syncChrome(); }
         fs.at = Date.now();
         fs.rows = {};
       } catch {
@@ -758,7 +808,7 @@
     }
     const ds = fs.index.map((x) => x.d);
     if (family === 'deepdive' && ds.length) return renderDeepDives(ds, fs, active);
-    if (!ds.length) { delivery(family, fs.index, null, [], active); $('#feedBody').innerHTML = `<div class="card empty">No ${esc(FEEDS[family].name)} emails ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
+    if (!ds.length) { delivery(family, fs.index, null, [], active); $('#feedBody').innerHTML = `<div class="card empty">No ${esc(DAILY.includes(state.model) && view !== family ? SOURCE_NAME[state.model] + ' page' : FEEDS[family].name + ' emails')} ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
     if (!fs.date || !ds.includes(fs.date)) fs.date = ds[0];
     $('#feedDate').innerHTML = ds.map((d) => `<option value="${d}" ${d === fs.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
     $('#feedDate').onchange = (e) => { fs.date = e.target.value; renderFeed(family); };
@@ -772,7 +822,7 @@
       const next = fs.rows[key] || await rpc('dash_feed', { p_family: family, p_d: key });
       if (!active()) return;
       if (!Array.isArray(next)) throw new Error();
-      fs.rows[key] = next.filter(x => x?.source && (!x.d || x.d === key) && (!x.family || x.family === family));
+      fs.rows[key] = next.filter(x => x?.source && (!x.d || x.d === key) && (!x.family || x.family === family) && mine(x.source));
     } catch {
       if (active()) {
         delivery(family, fs.index, key, [], active, 'Selected edition unreadable');
@@ -922,17 +972,36 @@
   // model's page. Older days keep the edition as it was emailed. A day that has both, or pages at more than one effort
   // (migration 056; his ask, 23 Dec: four runs on 24 Dec), gets a small switch.
   const PAGES_FROM = '2026-12-23';
+  let feedIndex = null; // the days of the Gemini and Antigravity pages, as last read
   let pageList = [], pagesFailed = false, merged = null, layout = null, effort = '', pageShown = '', pageBack = 0;
   const pageCache = new Map(), EFFORTS = { max: 'Max effort', high: 'High effort' };
   // Owner sign-in only: a share link never asks for the pages.
   async function loadPages() {
     if (SHARE) return;
+    const feeds = rpc('dash_feed_index', { p_family: 'takeaways' }).then((x) => { if (Array.isArray(x)) feedIndex = x; }).catch(() => {});
     try {
       const rows = await rpc('dash_theme_pages');
       if (!Array.isArray(rows)) throw new Error();
       pageList = rows.filter((x) => ['fable', 'opus'].includes(x?.model) && markDay(x.d) && x.d <= sgtToday());
       pagesFailed = false;
     } catch { pagesFailed = true; }
+    await feeds;
+  }
+  // The newest day a daily button has. When that is not today, the button says so.
+  function newestPage(m) {
+    if (!DAILY.includes(m)) return datesFor(m)[0];
+    return (feedIndex || []).filter((x) => markDay(x?.d) && x.d <= sgtToday() && Array.isArray(x.sources) && x.sources.includes(m)).map((x) => x.d).sort().pop();
+  }
+  const shortDay = (d) => dayLabel(d).replace(',', '');
+  function lastPage(m) {
+    const d = newestPage(m);
+    return d && d < sgtToday() ? `last ${shortDay(d)}` : '';
+  }
+  // Above an Opus page that is not today's: which day it is, and while his pause lasts, when the next one comes.
+  function restNote() {
+    const d = newestPage('opus'), today = sgtToday(), rest = resting('opus', today);
+    if (!ownThemes() || state.model !== 'opus' || !d || d >= today) return '';
+    return `<p class="note rest-note">Last page of Opus 5.6 on its own: <b>${esc(dayLabel(d))}</b>.${rest ? ` It is paused from ${esc(shortDay(rest.from))} to ${esc(shortDay(rest.to))}; the next one is due on ${esc(shortDay(rest.next))}.` : ' There is none for today yet.'}</p>`;
   }
   // Max first, as the database sends them; the effort he chose last when that day has it.
   const pagesOn = (m, d) => pageList.filter((x) => x.model === m && x.d === d);
@@ -977,8 +1046,8 @@
     const showPage = page && (!both || (layout || (state.date < PAGES_FROM ? 'old' : 'new')) === 'new');
     const views = [...pagesOn(state.model, state.date).map((x) => [x.effort || 'new', EFFORTS[x.effort] || 'New layout', showPage && x === page]),
       ...(both ? [['old', 'As emailed', !showPage]] : [])];
-    const layouts = views.length > 1 ? `<div class="seg tt-layout" role="group" aria-label="Version">${views.map(([x, nm, on]) =>
-      `<button type="button" data-layout="${x}" class="${on ? 'active' : ''}" aria-pressed="${on}">${nm}</button>`).join('')}</div>` : '';
+    const layouts = restNote() + (views.length > 1 ? `<div class="seg tt-layout" role="group" aria-label="Version">${views.map(([x, nm, on]) =>
+      `<button type="button" data-layout="${x}" class="${on ? 'active' : ''}" aria-pressed="${on}">${nm}</button>`).join('')}</div>` : '');
     const bindLayouts = () => document.querySelectorAll('#themesBody [data-layout]').forEach((b) => { b.onclick = () => {
       const x = b.dataset.layout;
       if (both) layout = x === 'old' ? 'old' : 'new';
