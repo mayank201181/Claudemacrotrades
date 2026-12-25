@@ -315,12 +315,20 @@ def publication_tab(branch, doc, now):
                 rows=rows, repair=repair)
 
 
+# Onshore pairs whose Yahoo quotes can stop before noon New York (24 Dec 2026: last USDINR quote 11:00). A re-run cannot
+# create the missing quote, so one session behind is listed as a stale line and does not date the whole tab.
+THIN_FX = {"USDINR", "USDIDR", "USDBRL"}
+
+
 def trend_tab(doc, expected):
     """Recomputed per asset at check time: the saved stale flags were set when the file was published."""
     rows = [r for r in doc["rows"] if r.get("last_date")]
     fx = [iso(r["last_date"]) for r in rows if r.get("cls") == "fx"]
     if rows and not fx:
         raise ValueError("No dated FX labels")
+    before = prior_close(expected, "FX", "daily")
+    fx = [iso(r["last_date"]) for r in rows if r.get("cls") == "fx"
+          and not (r["asset"] in THIN_FX and before <= iso(r["last_date"]) < expected)] or fx
     as_of = min(fx) if fx else None
     behind = as_of is None or as_of < expected
     stale = [f'{r["asset"]} {r["last_date"]}' for r in rows if iso(r["last_date"]) < expected]
@@ -328,7 +336,7 @@ def trend_tab(doc, expected):
                 as_of=as_of.isoformat() if as_of else None, expected=expected.isoformat(),
                 generated_utc=doc.get("generated_utc"), rows=doc.get("n_rows"), stale=stale[:20],
                 errors=sorted(doc.get("errors") or {})[:20], repair="trendlabels.yml" if behind else None,
-                note="FX labels dated by the oldest FX pair; Asia closes and yields can lag a session")
+                note="FX labels dated by the oldest FX pair (a thin onshore pair one session behind is only listed); Asia closes and yields can lag a session")
 
 
 def flows_enabled():

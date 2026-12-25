@@ -274,6 +274,7 @@ def completed_overnight(res, sym, day, now_utc):
 
 
 PROVISIONAL = "Provisional 17:00 NY close from completed hourly bars, pending daily publication"
+NIKKEI = "https://indexes.nikkei.co.jp/nkave/historical/nikkei_stock_average_daily_en.csv"
 UNVERIFIED = "Hourly futures contract unverified against daily history or dated leg"
 
 
@@ -289,11 +290,60 @@ def dated_contract(meta):
     return code + "FGHJKMNQUVXZ"[months.index(name[-2])] + name[-1] + "." + venue
 
 
+def _early_end(meta, day, close):
+    """The publisher's own end of a shortened session on `day`, or None on a full day. close: timezone-aware."""
+    end = ((meta.get("currentTradingPeriod") or {}).get("regular") or {}).get("end")
+    if not _num(end):
+        return None
+    end = dt.datetime.fromtimestamp(end, close.tzinfo)
+    return end if end.date() == day and end.hour >= 12 and end < close - dt.timedelta(minutes=30) else None
+
+
+def early_close(res, sym, day, now_utc, read_contract):
+    """The day's bar after an early close (24 Dec 2026). Yahoo's hourly bars stop at 13:00 New York, so the full set
+    never comes. Its quote stays on the last trade, which is the settlement by 17:50 (scripts/settlement.py).
+
+    A quote from after the evening reopening belongs to the next session and is refused."""
+    close = dt.datetime.combine(day, dt.time(17), NY)
+    meta = res["meta"]
+    end = _early_end(meta, day, close)
+    stamp = meta.get("regularMarketTime")
+    if not end or meta.get("symbol") != sym or now_utc < close + dt.timedelta(minutes=75) or not _num(stamp):
+        return None
+    # The ICE index is still computed from spot FX until just after 18:00.
+    limit = close + dt.timedelta(minutes=75) if sym == "DX-Y.NYB" else close
+    if not end <= dt.datetime.fromtimestamp(stamp, NY) < limit:
+        return None
+    # The session opened the evening before. Yahoo's day range can leave that evening out.
+    start = close.timestamp() - (24 if sym == "DX-Y.NYB" else 23) * 3600
+
+    def session(r):
+        q = r["indicators"]["quote"][0]
+        bars = [(t, *v) for t, *v in zip(r["timestamp"], q["open"], q["high"], q["low"], strict=True)
+                if start <= t < close.timestamp() and all(map(_num, v))]
+        return bars, [r["meta"].get(k) for k in ("regularMarketPrice", "regularMarketDayHigh", "regularMarketDayLow")]
+
+    bars, quote = session(res)
+    if not bars or not all(map(_num, quote)) or not quote[2] <= quote[0] <= quote[1]:
+        return None
+    if sym != "DX-Y.NYB":  # the front series must be one delivery through the whole session, not only at its last trade
+        contract = dated_contract(meta)
+        leg = contract and read_contract(contract)
+        if not leg or leg["meta"].get("symbol") != contract or session(leg) != (bars, quote):
+            return None
+    c, first = quote[0], bars[0][1]
+    h, l_ = max(quote[1], *(b[2] for b in bars)), min(quote[2], *(b[3] for b in bars))
+    if not l_ <= first <= h:
+        return None
+    return first, h, l_, c
+
+
 def checked_overnight(res, sym, day, now_utc, prior, read_contract):
     """Reject mixed contracts. A settlement can differ from the last hourly trade."""
     hours = _observed_hours(res, sym, day, now_utc)
     if not hours:
-        return None, "Incomplete hourly tail"
+        bar = early_close(res, sym, day, now_utc, read_contract)
+        return (bar, PROVISIONAL) if bar else (None, "Incomplete hourly tail")
     if sym != "DX-Y.NYB":
         contract = dated_contract(res["meta"])
         prev = prior and completed_overnight(res, sym, prior[0], now_utc)
@@ -305,6 +355,14 @@ def checked_overnight(res, sym, day, now_utc, prior, read_contract):
         if hours != leg:
             return None, UNVERIFIED
     return _candle(hours), PROVISIONAL
+
+
+def nikkei_closes():
+    """{date: close} from Nikkei's own daily file. Yahoo leaves the last close empty until the next evening, and its last
+    hourly bar misses the closing auction (0.2% off on 24 Dec 2026)."""
+    rows = csv.DictReader(io.StringIO(http(NIKKEI, timeout=15, tries=2).decode("cp932", errors="replace")))
+    return {dt.date.fromisoformat(r["Date of Data"].replace("/", "-")): float(r["Close"]) for r in rows
+            if (r["Date of Data"] or "")[:1].isdigit()}
 
 
 def yahoo_daily(sym, now_utc, a, years=5):
@@ -338,10 +396,19 @@ def yahoo_daily(sym, now_utc, a, years=5):
         # HK's closing auction terminates at a random point from 16:08
         # through 16:10. A new, still-empty index slot can already follow d.
         auction = dt.time(16, 8) if a["id"] in {"HSI", "HSCEI"} else dt.time.fromisoformat(a["close"])
+        floor = dt.datetime.combine(d, auction, ZoneInfo(a["tz"]))
+        early = _early_end(meta, d, floor)
+        if early and now_utc >= early + dt.timedelta(minutes=30):
+            floor = early  # a half day, such as Hong Kong on 24 and 31 December
         if (not overnight and not _num(c) and d == exp and _num(meta.get("regularMarketPrice"))
                 and quote and quote.date() == d and quote <= now_utc
-                and quote >= dt.datetime.combine(d, auction, ZoneInfo(a["tz"]))):
+                and quote >= floor):
             c, h, l_ = meta["regularMarketPrice"], meta.get("regularMarketDayHigh"), meta.get("regularMarketDayLow")
+        if sym == "^N225" and not _num(c) and d == exp:
+            try:
+                c = nikkei_closes().get(d)
+            except (RuntimeError, KeyError, ValueError):
+                pass  # the session stays behind, as before
         if not _num(c) or c <= 0 and a["cls"] != "commodities":
             continue
         ok = _num(h) and _num(l_) and h >= c >= l_
