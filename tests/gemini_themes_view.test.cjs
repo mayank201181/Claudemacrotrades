@@ -36,7 +36,9 @@ const PAGE = `<p style="font-size:16px"><p style="font-size:24px;font-weight:700
 <p><b>4. Gamma rate at 1.20%, the lowest since 2009.</b></p>
 <h3>Next 48 hours, Singapore time</h3><p><b>Friday 25 December</b><br>07:30 Delta prices</p>
 <h3>Key data</h3><p>Epsilon 3.1%, 2.8% expected</p>
-<h3>What was read</h3><p>800 of 801 sources<br>On the page: 4</p>`;
+<h3>What was read</h3><p>800 of 801 sources<br>On the page: 4</p>
+<h3>Miscellaneous: shows, podcasts and newsletters not used above (2)</h3><h4>Podcasts: with a point that is not above (1)</h4>
+<p>40% of zeta comes from one port. <a href="https://news.test/z">Zeta show: Episode 9</a> · 24 Dec</p><h4>YouTube: nothing for markets, title only (1)</h4><p><a href="https://news.test/y">Eta show: Cooking</a> · 24 Dec</p>`;
 const OLD_THEMES = '<h3>Theme 1: Old one</h3><p><b>1. Mechanism:</b> m</p><h3>Theme 2: Old two</h3><p>n</p>';
 const feed = (source, d, themes, extra = {}) => ({ family: 'takeaways', source, d, subject: `Edition ${source} ${d}`, sent_at: `${d}T00:00:00Z`, parsed_at: `${d}T00:05:00Z`,
   intro: '<p style="color:#0f172a">MACRO TAKEAWAYS header line</p><p><b>TOP LINE:</b> Alpha moved.</p>',
@@ -122,7 +124,11 @@ async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) retu
   const e = { ...feed('neon', '2026-12-25', ''), intro: '', sections: [{ title: 'Overview', html: PAGE }, { title: '1. TRADE BOOK', html: '<p>Book text</p>' }, { title: '2. TAPE', html: '<p>Tape</p>' }] };
   const pg = G.pageOf(PAGE);
   same([...pg.groups].map((g) => [...g.items].map((x) => `${x.n}|${x.title}`)), [['1|Alpha bank raised its rate by 25bp to 3.00%.', '2|Beta exports beat the forecast.'], ['3|House C sees 3 cuts instead of 2.'], ['4|Gamma rate at 1.20%, the lowest since 2009.']]);
-  same([...pg.parts].map((x) => x.label), ['Next 48 hours, Singapore time', 'Key data', 'What was read']);
+  same([...pg.parts].map((x) => x.label), ['Next 48 hours, Singapore time', 'Key data', 'What was read', 'Miscellaneous: shows, podcasts and newsletters not used above (2)']);
+  const misc = d.createElement('div'); misc.innerHTML = G.html(e);
+  const folds = [...misc.querySelectorAll('details.tt-fold')], last = folds.find((x) => /^Miscellaneous/.test(x.querySelector('summary').textContent));
+  assert.ok(last && !last.open && last.querySelectorAll('a').length === 2, 'Miscellaneous stands closed, with its links');
+  assert.ok(misc.querySelector('.tt-group').compareDocumentPosition(last) & 4, 'and after the items');
   const v = d.createElement('div'); v.innerHTML = G.html(e, { canGo: true });
   same([...v.querySelectorAll('[data-gt-jump]')].map((b) => b.textContent), ['New 2', 'Changed forecasts 1', 'Records, highs and lows 1']);
   assert.match(v.querySelector('.gt-item').textContent, /First sentence with a link\.Second line\./);
