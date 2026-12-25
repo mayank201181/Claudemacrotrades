@@ -3242,6 +3242,8 @@ a compliance view). Details in `docs/history.md`.
     not in the text of the Opus page. It missed three must-show records: one was in the finds and left out by the writer, two Gemini found only
     in part. Lean after one day: Opus high is the safer page. Next runs Sat 26 to Tue 29 Dec, 08:00 SGT. Files: project files
     `themes_new/runs/2026-12-25/hybrid_high/` and `hybrid_vs_opus_high.txt`; scripts `themes_new/tools/hybrid/`.
+    The audit thread's comparison (`compare.md`) found four wrong figures on it; corrected 08:29 SGT, first version kept in
+    `hybrid_high_first_version/`. New checks for Saturday stand at the end of `HYBRID.md`.
     OPUS HIGH, FRI 25 DEC, and FULL COMPARISON (08:30 SGT; Themes > Comparison; project file `themes_new/runs/2026-12-25/compare.md`):
     | Page | Items | High stories | High and medium stories | Wrong figures found | Old news repeated | List price |
     |---|---|---|---|---|---|---|
