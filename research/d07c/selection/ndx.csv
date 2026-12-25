@@ -1,0 +1,2 @@
+file,url,sha256,fetched_utc,normalized
+NDX.json,https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=883612800&period2=1797638400&interval=1d,3f13466a4e2e60708eddd6ad1b4d7cf126db83b9317a2797e30e3471c3c8a397,2026-12-21T05:49:34+00:00,4dfd0c75646fd660e35098f3c2033ab8b613589b7a77279d212991850816036b
