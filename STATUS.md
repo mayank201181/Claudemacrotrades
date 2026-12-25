@@ -3676,6 +3676,10 @@ a compliance view). Details in `docs/history.md`.
     `themes_new/tools/build_inputs.py` and `themes.py` write; without it a tag opens the tab only.
     The two Antigravity automations are paused since 25 Dec 09:29 SGT; no further run is set. Friday's reading (666 of 666 sources) is
     Antigravity's own count, not checked by our code. OPEN: his choice.
+    MISCELLANEOUS (his ask 25 Dec 10:33 SGT): the Antigravity + Opus page ends with every show, podcast and newsletter that no
+    theme used, one line each with its link, made by code. The dashboard shows it last and closed (PR #1000, live 10:41 SGT, Codex
+    clear). First real use planned Sat 26 Dec; the trial on 25 Dec data listed 561 of 564. OPEN: Carbon High as reader is tested
+    after 12:00 SGT today, then scored; the Saturday reading starts from this thread (two packages, 04:52 and 07:21 SGT).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
