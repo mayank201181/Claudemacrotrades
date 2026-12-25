@@ -3630,7 +3630,8 @@ a compliance view). Details in `docs/history.md`.
     TAGS ON THE THEMES PAGE (his ask 09:00 SGT, PR #985): a chart-study tag says ▲ HIGH or ▼ LOW side with the date of its bar, and
     a tag or a row of the Attention list opens the market itself in its tab. It needs the field `row` in each tag, which
     `themes_new/tools/build_inputs.py` and `themes.py` write; without it a tag opens the tab only.
-    OPEN: his choice, and switching off the two Antigravity automations.
+    The two Antigravity automations are paused since 25 Dec 09:29 SGT; no further run is set. Friday's reading (666 of 666 sources) is
+    Antigravity's own count, not checked by our code. OPEN: his choice.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
