@@ -1,0 +1,107 @@
+{
+  "files_considered": 439,
+  "first_file": ".cache/fx_results_DXY.csv",
+  "first_file_mtime_utc": "2026-12-17T02:42:51.777373+00:00",
+  "manifest_mtime_utc": "2026-12-17T02:42:30.165997+00:00",
+  "manifest_sha256": "34d9293c1bad2f60744323ffa028ff3c4a24175cd8f9429861e25586471bb261",
+  "opened_utc": "2026-12-17T02:42:31.041709+00:00",
+  "runs": {
+    "confirmation.csv": {
+      "mtime_utc": "2026-12-17T02:47:47.098945+00:00",
+      "sha256": "5b1c68e5beadac2f9ec557f1d652042fb43fd499d8a71e9ed3f5b57d674898de"
+    },
+    "confirmation_timing.csv.gz": {
+      "mtime_utc": "2026-12-17T02:47:52.546910+00:00",
+      "sha256": "247d035d1227390afbe574e78a6d578d955732dc36541df71dc8ac077ca10930"
+    },
+    "fx_regime_corr.csv": {
+      "mtime_utc": "2026-12-17T02:48:04.870827+00:00",
+      "sha256": "9e40de1525b331a3979bce4054589b83ac426b99f9243caeb12e7a56abc72312"
+    },
+    "fx_results_AUDJPY.csv": {
+      "mtime_utc": "2026-12-17T02:47:34.691027+00:00",
+      "sha256": "3ad39a5de0afdffe45c79f57c84e10659bbd96d66f1fe7ea2e44cd62981fc164"
+    },
+    "fx_results_AUDUSD.csv": {
+      "mtime_utc": "2026-12-17T02:44:16.256555+00:00",
+      "sha256": "d42d9a7388385a52ca53c78615744ab462cd0b116c15899d86bef75bd4c8b062"
+    },
+    "fx_results_DXY.csv": {
+      "mtime_utc": "2026-12-17T02:42:51.777373+00:00",
+      "sha256": "0c120938781c52bb0318ba4bbeebc45d6a37393f6b5c4cde530b436cd590c7c1"
+    },
+    "fx_results_EURGBP.csv": {
+      "mtime_utc": "2026-12-17T02:47:58.266872+00:00",
+      "sha256": "59fd30f116535f9d25f5954a56282d86d93e64d08275f8749f08562ca6f8043d"
+    },
+    "fx_results_EURJPY.csv": {
+      "mtime_utc": "2026-12-17T02:47:14.451164+00:00",
+      "sha256": "a591ef2779a153336b17eb7a6957c9c48d6d9a12c36dbb0830e0546df92c6a53"
+    },
+    "fx_results_EURUSD.csv": {
+      "mtime_utc": "2026-12-17T02:43:03.041254+00:00",
+      "sha256": "f4364d1aa1e6957e82e06370bdab457dc9af958a8e505f073fb88b563a9ab56a"
+    },
+    "fx_results_GBPUSD.csv": {
+      "mtime_utc": "2026-12-17T02:43:55.380741+00:00",
+      "sha256": "f15724b213cec4cb94335055cddb17866ee4c92085f7dea5af171a9bc0d758a6"
+    },
+    "fx_results_NZDUSD.csv": {
+      "mtime_utc": "2026-12-17T02:44:33.444413+00:00",
+      "sha256": "2ca583f6ad086024109a520c832f063da37a69e46cd6901bc9871539afe3d41f"
+    },
+    "fx_results_USDCAD.csv": {
+      "mtime_utc": "2026-12-17T02:44:58.952184+00:00",
+      "sha256": "60326b6b9f230ae41c8c9be08631beeda66ff81da779d6cfb85f371cb044ab17"
+    },
+    "fx_results_USDCHF.csv": {
+      "mtime_utc": "2026-12-17T02:45:21.952005+00:00",
+      "sha256": "c24a20f4bbed6b97fdf7544c881960848749a4f78422506816675cd3ca9cf414"
+    },
+    "fx_results_USDCNH.csv": {
+      "mtime_utc": "2026-12-17T02:46:05.823660+00:00",
+      "sha256": "17ed6410e810c79c7b4ef9274554c9bc312d80af668d2c63bfa3fd20280a127d"
+    },
+    "fx_results_USDIDR.csv": {
+      "mtime_utc": "2026-12-17T02:46:42.339390+00:00",
+      "sha256": "2d6db8094829008900a8dd3b04be76507661a2d907e1ba3a2ffc873c9a8bf896"
+    },
+    "fx_results_USDINR.csv": {
+      "mtime_utc": "2026-12-17T02:46:15.927582+00:00",
+      "sha256": "eb85638547bcc9db73cf5983cecf7fd25eb7e72a96caa3b5e523335f1363208f"
+    },
+    "fx_results_USDJPY.csv": {
+      "mtime_utc": "2026-12-17T02:43:23.929048+00:00",
+      "sha256": "4b64d1e0ee19bbd12dcc9e02b7b13eb32f25f5e6005df20935072c8cdbd4d2dc"
+    },
+    "fx_results_USDKRW.csv": {
+      "mtime_utc": "2026-12-17T02:45:35.747902+00:00",
+      "sha256": "13a30c11a432fcdd9548e7a0a78314f6f8d20a51ce76d964ee0453c832b68084"
+    },
+    "fx_results_USDSGD.csv": {
+      "mtime_utc": "2026-12-17T02:46:35.855436+00:00",
+      "sha256": "c666d5c0d0b2577e3e0be532b865058afe0c2739110e33f0cafea313b5c294a9"
+    },
+    "fx_results_USDTHB.csv": {
+      "mtime_utc": "2026-12-17T02:46:52.831322+00:00",
+      "sha256": "4cef3e6464ef23c22d9d5142d13f89ae6925b4fefedfca6c17052fbc6e15465f"
+    },
+    "fx_results_USDTWD.csv": {
+      "mtime_utc": "2026-12-17T02:45:48.223801+00:00",
+      "sha256": "b39edcd1803882d45a138d36ebeae3d32154b6ac0863ed85051c7f9facdc5598"
+    },
+    "stabilisation.csv": {
+      "mtime_utc": "2026-12-17T02:44:11.852595+00:00",
+      "sha256": "ac44531b1c3eec2ca6733d3539e10e09af55a9c50c90f10134d4834c9a599c3a"
+    },
+    "tail_corr.csv": {
+      "mtime_utc": "2026-12-17T02:44:17.936547+00:00",
+      "sha256": "425783171440874d2c53c2983301107f13a3ae247e1c02297e87f0c8cc8c605a"
+    },
+    "turning_point_table.csv": {
+      "mtime_utc": "2026-12-17T02:50:24.949945+00:00",
+      "sha256": "edcdbe6c142b36374d3c8064aa0d47b02aeb5f0a8d9616403640828e29d163e2"
+    }
+  },
+  "status": "DESCRIPTIVE"
+}

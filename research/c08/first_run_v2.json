@@ -1,0 +1,46 @@
+{
+  "desk_release_audit": {
+    "cells": 25,
+    "decisions": 5096,
+    "filtered": 744,
+    "sha256": "a7d2403f98e425f7ded53cf0f4aa55b971d4600022b8e5f19cf677ea4070acaf"
+  },
+  "files_considered": 33,
+  "first_file": "desk.csv",
+  "first_file_mtime_utc": "2026-12-17T03:36:10.184029+00:00",
+  "manifest_sha256": "41ff33bc8612a666aa60558d22abe7eb07aedef2691bb0f1a2f7f4f9fd7a295f",
+  "opened_utc": "2026-12-17T03:33:53.474865+00:00",
+  "runs": {
+    "desk.csv": {
+      "bytes": 22567242,
+      "mtime_utc": "2026-12-17T03:36:10.184029+00:00",
+      "sha256": "8a0ca1e1f73a51cd088c99c428b36eb51cc6d25a679fbfa7e69fef3d85b0b495"
+    },
+    "paths.csv": {
+      "bytes": 6315201,
+      "mtime_utc": "2026-12-17T03:37:05.187639+00:00",
+      "sha256": "ef4846990be3ade6185cdd7bf55f25010f018565bbe9f5924c7ed3c4db394c4e"
+    },
+    "paths/curves.npz": {
+      "bytes": 5709582,
+      "mtime_utc": "2026-12-17T03:37:05.927634+00:00",
+      "sha256": "dd800a94b1e22c5833dc0aa9482317d1eb2e46a46954e689333a6d9c0d022163"
+    },
+    "recovery.csv": {
+      "bytes": 187400,
+      "mtime_utc": "2026-12-17T03:41:25.242018+00:00",
+      "sha256": "8f9b687491ec99ca3fcee3bb3a6ad95a6cbb09bb565d908e198853bbaae026a7"
+    },
+    "regime.csv": {
+      "bytes": 120711507,
+      "mtime_utc": "2026-12-17T03:48:01.272192+00:00",
+      "sha256": "ae1f05e7beaccbe4671f3d13b17def8f1ddf8e9eee45e5c52a319895099602bd"
+    },
+    "tail.csv": {
+      "bytes": 45379015,
+      "mtime_utc": "2026-12-17T03:40:56.870186+00:00",
+      "sha256": "c5e5475db4c2186367c536121bd175530139afec602e6c060977fe1271dd82a4"
+    }
+  },
+  "status": "DESCRIPTIVE"
+}
