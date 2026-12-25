@@ -2236,8 +2236,10 @@ a compliance view). Details in `docs/history.md`.
     PR #956, scope checked, recounted on Yahoo closes): it does, but only from 24 to 31 Dec, and it mostly reverses by 8 Jan.
     Only USDCNH and USDSEK pass the frozen test. Logged (latest.json = D10b + D10; Research tab 27 runs, 127 scans).
     Open: score the 24 to 31 Dec moves on 1 Jan 2027 (reminder set).
-    D11 25 Dec (nine topics) written: `astra_tasks/D11_daily_2026-12-25.md`. Not launched at 08:13 SGT because the owner's
-    Mac was offline; retry at 12:00 SGT.
+    D11 25 Dec (nine topics, prompt PR #980, output draft PR #995, scope checked, key counts recounted): run 09:04 to 10:09 SGT
+    once the owner's Mac was awake. One item (diesel leading crude) did not survive the recount and is marked not confirmed.
+    Logged (latest.json = D11 + D10b; Research tab 28 runs, 136 scans). 18% of the weekly limit left at 10:25 SGT; it resets
+    early Sun 27 Dec. Next daily batch Sat 26 Dec 08:13 SGT.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
