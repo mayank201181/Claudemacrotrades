@@ -1,0 +1,19 @@
+item,group,measure,from_signal,last_exit,n,clusters,count_definition,count,share_pct,median,mean,t_cluster,strict_executions,source
+1,fit,USD/bbl short,1990-10-09,2022-09-26,6,6,positive,4,66.666667,3.60500000,2.79500000,1.00977799,0,i1/events.csv
+1,holdout,USD/bbl short,2026-04-16,2026-11-06,3,3,positive,2,66.666667,4.88000000,1.57666667,0.14114708,0,i1/events.csv
+1,full,USD/bbl short,1990-10-09,2026-11-06,9,9,positive,6,66.666667,4.49000000,2.38888889,0.64702657,0,i1/events.csv
+2,fit,spot USD per 100/side,2005-12-22,2019-01-15,14,14,positive,13,92.857143,1.59179258,1.97662499,4.75378622,0,i2/events.csv
+2,holdout,spot USD per 100/side,2019-12-20,2026-01-14,7,7,positive,5,71.428571,1.61933537,1.37626663,2.32749540,0,i2/events.csv
+2,full,spot USD per 100/side,2005-12-22,2026-01-14,21,21,positive,18,85.714286,1.61933537,1.77650553,5.26413747,0,i2/events.csv
+3,fit,spot %,2000-12-22,2014-01-15,5,5,positive,5,100.000000,1.09202928,2.35056824,2.39086451,0,i3/events.csv
+3,holdout,spot %,2017-12-22,2026-01-15,3,3,positive,2,66.666667,0.45887493,-0.07028442,-0.05803593,0,i3/events.csv
+3,full,spot %,2000-12-22,2026-01-15,8,8,positive,7,87.500000,0.98862876,1.44274849,1.72617980,0,i3/events.csv
+4,fit,CMT yield decline bp,2003-10-02,2008-08-14,6,6,positive,5,83.333333,8.50000000,7.33333333,1.49760389,0,i4/events.csv
+4,holdout,CMT yield decline bp,2023-11-09,2026-11-23,3,3,positive,3,100.000000,26.00000000,24.00000000,2.75298881,0,i4/events.csv
+4,full,CMT yield decline bp,2003-10-02,2026-11-23,9,9,positive,8,88.888889,13.00000000,12.88888889,2.62873697,0,i4/events.csv
+5,fit,cash yield rise less swap rise bp,2017-12-19,2023-01-12,4,4,positive,3,75.000000,6.58500000,6.11750000,2.41423307,0,i5/events.csv
+5,holdout,cash yield rise less swap rise bp,2023-12-19,2026-01-22,2,2,positive,2,100.000000,7.05000000,7.05000000,4.27272727,0,i5/events.csv
+5,full,cash yield rise less swap rise bp,2017-12-19,2026-01-22,6,6,positive,5,83.333333,6.58500000,6.42833333,3.84959856,0,i5/events.csv
+6,fit,required credit bp,2007-12-21,2017-12-29,6,6,inside wings,5,83.333333,101.53013046,116.60874845,4.17426040,0,i6/events.csv
+6,holdout,required credit bp,2018-12-21,2024-12-31,3,3,inside wings,1,33.333333,200.00000000,149.88760521,2.99102858,0,i6/events.csv
+6,full,required credit bp,2007-12-21,2024-12-31,9,9,inside wings,6,66.666667,126.27781120,127.70170070,5.37154526,0,i6/events.csv

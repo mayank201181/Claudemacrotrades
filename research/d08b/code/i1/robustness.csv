@@ -1,0 +1,82 @@
+variant,subset,n,clusters,hit_pct,median,mean,t,max_adverse,mean_cost_scenario
+Brent_rally_flat_or_wider_20,full,16,16,43.75,-2.66,-4.268125,-1.930741354255,36.88,-4.290225
+Brent_rally_flat_or_wider_20,fit,11,11,54.54545454545,0.4,-3.058181818182,-1.303939870742,36.88,-3.080281818182
+Brent_rally_flat_or_wider_20,holdout,5,5,20,-4.21,-6.93,-1.364029731155,29.38,-6.9521
+Brent_rally_flat_or_wider_20,pre,0,0,,,,,,
+Brent_rally_flat_or_wider_20,drop best,15,15,40,-2.97,-5.168666666667,-2.394825671702,36.88,-5.190766666667
+Brent_rally_flat_or_wider_20,holdout drop best,4,4,0,-5.305,-9.73,-1.777838531543,29.38,-9.7521
+Brent_rally_flat_or_wider_20,1990s,4,4,50,-1.815,-3.0325,-0.9486183449175,11.39,-3.0546
+Brent_rally_flat_or_wider_20,2000s,2,2,50,-1.285,-1.285,-0.7626112759644,5.04,-1.3071
+Brent_rally_flat_or_wider_20,2010s,3,3,100,1.04,3.7,1.335389138272,2.75,3.6779
+Brent_rally_flat_or_wider_20,2020s,7,7,14.28571428571,-6.4,-9.241428571429,-2.423040526807,36.88,-9.263528571429
+Brent_rally_flat_or_wider_20,week ≤0%,0,0,,,,,,
+Brent_rally_flat_or_wider_20,"week (0,5]%",8,8,62.5,0.61,-0.94125,-0.3625661898851,36.88,-0.96335
+Brent_rally_flat_or_wider_20,week >5%,8,8,25,-5.305,-7.595,-2.28566409074,29.38,-7.6171
+Brent_rally_flat_or_wider_20,above/above,11,11,45.45454545455,-2.97,-5.369090909091,-1.69655571877,36.88,-5.391190909091
+Brent_rally_flat_or_wider_20,above/below,1,1,0,-4.21,-4.21,,4.21,-4.2321
+Brent_rally_flat_or_wider_20,below/above,3,3,33.33333333333,-2.35,-2.02,-1.300539985147,5.74,-2.0421
+Brent_rally_flat_or_wider_20,below/below,1,1,100,1.04,1.04,,2.75,1.0179
+Brent_rally_flat_or_wider_20,missing trend,0,0,,,,,,
+Brent_rally_narrow_20,full,9,9,66.66666666667,4.49,2.388888888889,0.6470265705986,27.93,2.366788888889
+Brent_rally_narrow_20,fit,6,6,66.66666666667,3.605,2.795,1.009777992456,5.45,2.7729
+Brent_rally_narrow_20,holdout,3,3,66.66666666667,4.88,1.576666666667,0.1411470808644,27.93,1.554566666667
+Brent_rally_narrow_20,pre,0,0,,,,,,
+Brent_rally_narrow_20,drop best,8,8,62.5,3.605,0.305,0.08825561466277,27.93,0.2829
+Brent_rally_narrow_20,holdout drop best,2,2,50,-7.165,-7.165,-0.5948526359485,27.93,-7.1871
+Brent_rally_narrow_20,1990s,1,1,100,4.54,4.54,,0.93,4.5179
+Brent_rally_narrow_20,2000s,0,0,,,,,,
+Brent_rally_narrow_20,2010s,2,2,0,-4.38,-4.38,-11.52631578947,4.84,-4.4021
+Brent_rally_narrow_20,2020s,6,6,83.33333333333,4.685,4.286666666667,0.7990895717196,27.93,4.264566666667
+Brent_rally_narrow_20,week ≤0%,0,0,,,,,,
+Brent_rally_narrow_20,"week (0,5]%",7,7,71.42857142857,4.54,3.254285714286,0.6896094319127,27.93,3.232185714286
+Brent_rally_narrow_20,week >5%,2,2,50,-0.64,-0.64,-0.1904761904762,5.45,-0.6621
+Brent_rally_narrow_20,above/above,6,6,66.66666666667,3.605,-1.223333333333,-0.3142311248202,27.93,-1.245433333333
+Brent_rally_narrow_20,above/below,1,1,0,-4,-4,,4.84,-4.0221
+Brent_rally_narrow_20,below/above,2,2,100,16.42,16.42,6.219696969697,1.39,16.3979
+Brent_rally_narrow_20,below/below,0,0,,,,,,
+Brent_rally_narrow_20,missing trend,0,0,,,,,,
+Brent_rally_narrow_20,wire yes,5,5,80,4.49,4.168,0.6345474663543,27.93,4.1459
+Brent_rally_narrow_20,wire none detected,0,0,,,,,,
+Brent_rally_narrow_20,wire unknown,4,4,50,0.27,0.165,0.0627482649712,10.23,0.1429
+Brent_rally_narrow_20,eia yes,1,1,100,19.06,19.06,,1.39,19.0379
+Brent_rally_narrow_20,eia none detected,7,7,57.14285714286,2.72,-0.3,-0.07635782245216,27.93,-0.3221
+Brent_rally_narrow_20,eia unknown,1,1,100,4.54,4.54,,0.93,4.5179
+Brent_rally_narrow_20,expanded yes,6,6,83.33333333333,4.685,4.286666666667,0.7990895717196,27.93,4.264566666667
+Brent_rally_narrow_20,expanded none detected,0,0,,,,,,
+Brent_rally_narrow_20,expanded unknown,3,3,33.33333333333,-4,-1.406666666667,-0.4718115227827,4.84,-1.428766666667
+WTI_rally_flat_or_wider_20,full,18,18,50,0.34,1.330555555556,0.4997959068241,24.02,1.301815555556
+WTI_rally_flat_or_wider_20,fit,12,12,58.33333333333,1.225,3.766666666667,1.240803395816,12.59,3.737926666667
+WTI_rally_flat_or_wider_20,holdout,6,6,33.33333333333,-3.26,-3.541666666667,-0.7137550121279,24.02,-3.570406666667
+WTI_rally_flat_or_wider_20,pre,1,1,100,1.12,1.12,,0.09,1.09126
+WTI_rally_flat_or_wider_20,drop best,17,17,47.05882352941,-0.31,-0.4947058823529,-0.2406713207912,24.02,-0.5234458823529
+WTI_rally_flat_or_wider_20,holdout drop best,5,5,20,-4.84,-6.478,-1.322333182864,24.02,-6.50674
+WTI_rally_flat_or_wider_20,1990s,2,2,0,-2.94,-2.94,-4.2,5.05,-2.96874
+WTI_rally_flat_or_wider_20,2000s,5,5,60,0.99,7.542,1.179512192311,3.08,7.51326
+WTI_rally_flat_or_wider_20,2010s,2,2,100,5.05,5.05,1.406685236769,0.97,5.02126
+WTI_rally_flat_or_wider_20,2020s,9,9,44.44444444444,-1.68,-1.997777777778,-0.5449907878102,24.02,-2.026517777778
+WTI_rally_flat_or_wider_20,week ≤0%,0,0,,,,,,
+WTI_rally_flat_or_wider_20,"week (0,5]%",8,8,62.5,6.28,5.7825,1.264453992421,13.56,5.75376
+WTI_rally_flat_or_wider_20,week >5%,10,10,40,-1.96,-2.231,-0.793109862965,24.02,-2.25974
+WTI_rally_flat_or_wider_20,above/above,14,14,50,-0.345,-1.115,-0.4673761867467,24.02,-1.14374
+WTI_rally_flat_or_wider_20,above/below,0,0,,,,,,
+WTI_rally_flat_or_wider_20,below/above,1,1,100,9.75,9.75,,0,9.72126
+WTI_rally_flat_or_wider_20,below/below,2,2,50,16.025,16.025,0.9810223446587,1.41,15.99626
+WTI_rally_flat_or_wider_20,missing trend,1,1,0,-2.24,-2.24,,5.05,-2.26874
+WTI_rally_narrow_20,full,6,6,83.33333333333,4.695,4.685,2.246723333792,12.47,4.65626
+WTI_rally_narrow_20,fit,4,4,100,4.695,5.0675,2.361744322161,5.24,5.03876
+WTI_rally_narrow_20,holdout,2,2,50,3.92,3.92,0.6468646864686,12.47,3.89126
+WTI_rally_narrow_20,pre,1,1,0,-0.49,-0.49,,1.82,-0.51874
+WTI_rally_narrow_20,drop best,5,5,80,2.62,3.574,1.653677168105,12.47,3.54526
+WTI_rally_narrow_20,holdout drop best,1,1,0,-2.14,-2.14,,12.47,-2.16874
+WTI_rally_narrow_20,1990s,1,1,100,0.64,0.64,,0.74,0.61126
+WTI_rally_narrow_20,2000s,0,0,,,,,,
+WTI_rally_narrow_20,2010s,0,0,,,,,,
+WTI_rally_narrow_20,2020s,5,5,80,6.77,5.494,2.334021897337,12.47,5.46526
+WTI_rally_narrow_20,week ≤0%,0,0,,,,,,
+WTI_rally_narrow_20,"week (0,5]%",2,2,50,2.315,2.315,0.5196408529742,12.47,2.28626
+WTI_rally_narrow_20,week >5%,4,4,100,6.3,5.87,2.365340002032,5.58,5.84126
+WTI_rally_narrow_20,above/above,4,4,75,5.31,4.68,1.468742995106,12.47,4.65126
+WTI_rally_narrow_20,above/below,0,0,,,,,,
+WTI_rally_narrow_20,below/above,2,2,100,4.695,4.695,2.26265060241,0,4.66626
+WTI_rally_narrow_20,below/below,0,0,,,,,,
+WTI_rally_narrow_20,missing trend,0,0,,,,,,

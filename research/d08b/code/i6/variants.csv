@@ -1,0 +1,24 @@
+variant,role,n,p_shuffled,p_matched,p_selected,description,era
+ES high,primary,9,0.6793206793,0.4085914086,0.985014985,"Generic ES next close, high RV, continuous wing break-even",full
+ES low,test,16,0.001998001998,0.001998001998,0.01798201798,"D08 selection guard, low RV, next ES close",full
+ES all,test,26,0.01798201798,0.007992007992,0.1068931069,"D08 selection guard, unconditional, next ES close",full
+SPX open,test,9,0.4055944056,0.3166833167,0.8781218781,"SPX transfer, high RV, next reported open",full
+NDX open,test,10,0.1738261738,0.06893106893,0.5914085914,"NDX transfer, high RV, next reported open",full
+SPX close,test,9,0.5114885115,0.3266733267,0.9300699301,SPX close-clock audit due to repeated early opens,full
+NDX close,test,10,0.5794205794,0.4155844156,0.966033966,NDX close-clock audit due to repeated early opens,full
+ES high · holdout,test,3,0.7812187812,0.8731268731,0.992007992,"Generic ES next close, high RV, continuous wing break-even",holdout
+ES low · holdout,test,5,0.02697302697,0.05994005994,0.1248751249,"D08 selection guard, low RV, next ES close",holdout
+ES all · holdout,test,8,0.1928071928,0.1598401598,0.5964035964,"D08 selection guard, unconditional, next ES close",holdout
+SPX open · holdout,test,3,0.7102897103,0.7782217782,0.989010989,"SPX transfer, high RV, next reported open",holdout
+NDX open · holdout,test,3,0.4575424575,0.3366633367,0.9040959041,"NDX transfer, high RV, next reported open",holdout
+SPX close · holdout,test,3,0.7862137862,0.8791208791,0.994005994,SPX close-clock audit due to repeated early opens,holdout
+NDX close · holdout,test,3,0.8331668332,0.8431568432,0.998001998,NDX close-clock audit due to repeated early opens,holdout
+SPX open · pre-2000,test,18,0.03896103896,0.1488511489,0.1248751249,"SPX transfer, high RV, next reported open",pre
+NDX open · pre-2000,test,7,0.1798201798,0.1638361638,0.4615384615,"NDX transfer, high RV, next reported open",pre
+SPX close · pre-2000,test,22,0.3736263736,0.6483516484,0.7742257742,SPX close-clock audit due to repeated early opens,pre
+NDX close · pre-2000,test,7,0.4795204795,0.4865134865,0.8641358641,NDX close-clock audit due to repeated early opens,pre
+Strict March fly,unavailable,0,,,,No historical matched simultaneous quotes or complete March state,
+ES daily range,diagnostic,9,,,,Entry range with daily close expiry,
+ES quarter hour,diagnostic,4,,,,10:00 entry bar bounds against the 15:45 expiry bar close,
+SPX500 intraday,diagnostic,5,,,,OANDA CFD only where both 10:05 and expiry marks exist,
+"Decade, week, trend and deletion cuts",diagnostic,,,,,All cuts in robustness.csv,

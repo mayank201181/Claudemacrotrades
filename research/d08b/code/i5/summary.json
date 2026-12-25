@@ -1,0 +1,16 @@
+{
+  "topic": "Bund cheapening after the annual financing outlook",
+  "headline": "Two selected holdouts averaged +7.05 bp on rolling marks. Keeping the original Bund left +0.72 bp in 2025 before costs.",
+  "n": 6,
+  "caveat": "Report dates and asynchronous marks. No documented borrow, paired 16:00 quotes or independent matched pass.",
+  "assets": [
+    "Bund10Y",
+    "EUR10YMinusBund"
+  ],
+  "as_of": "2026-12-21",
+  "grade": "B",
+  "holdout": "2/2 · mean +7.05 bp gross proxy",
+  "null_rank": "99.7% · selection p 0.044",
+  "state": "28 Dec conditional · +11.99 bp · no borrow quote",
+  "pm": "Pass. The 2025 same-bond move of 0.715 bp barely covers swap costs."
+}
