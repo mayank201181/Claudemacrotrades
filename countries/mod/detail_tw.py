@@ -1,23 +1,17 @@
-from datetime import date,datetime,timedelta
-import re,calendar
+from datetime import date,timedelta
+import calendar
 from urllib.parse import urljoin
 from asia import Links
 from us_peers import sheet_rows
-def anchors(b):
-    h=Links();h.feed(b.decode('utf-8-sig'));return h.items
 def discover(body,row):
-    options=[]
-    for a,txt in anchors(body):
-        match=re.fullmatch(r'([A-Za-z]+) (20\d\d) Taiwan PMI and NMI report',txt.strip(),re.I)
-        if match:
-            try:d=datetime.strptime(match[1]+' '+match[2],'%B %Y')
-            except ValueError:continue
-            options.append((d,urljoin(row['url'],a['href'])))
-    if not options:raise ValueError('No dated Taiwan PMI report')
-    return max(options)[1]
-def discover_second(b,row):
-    p=row['params']
-    return next(a['href'] for a,t in anchors(b) if t.strip().lower()=='xlsx' and p['file'].lower() in a.get('title','').lower())
+    """The workbook linked on the page of the Chung-Hua Institution, which compiles both surveys with the National
+    Development Council. Its address changes every month, its link text does not. The council's own site has refused
+    cloud addresses since 29 Nov 2026 (HTTP 403)."""
+    h=Links();h.feed(body.decode('utf-8-sig'));name=row['params']['file'].lower()
+    links={urljoin(row['url'],a['href']) for a,t in h.items
+           if ' '.join(t.split()).lower()==name and (a.get('href') or '').lower().endswith('.xlsx')}
+    if len(links)!=1:raise ValueError('No single Taiwan PMI workbook')
+    return links.pop()
 def parse(b,row):
     p=row['params'];rr=list(sheet_rows(b,p['sheet']));header=next(r for r in rr[:4] if any(' '.join(str(v).split())==p['label'] for v in r.values()))
     col=next(c for c,v in header.items() if ' '.join(str(v).split())==p['label']);out=[]
