@@ -6,13 +6,12 @@ import numpy as np
 import pandas as pd
 from lxml import html
 
-from markets import zn, d11_nearby, other_changes
-from positions import cohort, threshold, START, CLOCK
-from sources import ROOT, CACHE, CODES, D11, END, git_file, verify
+from markets import zn, d11_nearby, other_changes, yahoo
+from positions import cohort, threshold, START, CLOCK, reports
+from sources import ROOT, CACHE, CODES, D11, git_file, verify
 
 H = (1,3,5,10,15,20)
 FEATURES = ['prior5','prior20','prior60','ma_dist']
-PEERS = list(CODES)[1:]
 
 
 def stats(x):
@@ -233,7 +232,24 @@ def excursion(row):
     w = z.iloc[row.i+1:row.i+11]
     a = z.iloc[row.i]
     assert len(w) == 10 and w.index[-1] == row.exit
-    up, down = w.high-a.px, a.px-w.low
+    path_method = 'adjusted'
+    path_move = row.p10
+    price = a.px
+    # If liquid-delivery ranges are unavailable, hold the *same* dated
+    # nearby throughout the entire path and disclose its endpoint separately.
+    # Both complete windows are safely ahead of expiry. No substituted P&L
+    # enters any signal, matched comparison, chance calculation or grade.
+    if w[['high','low']].isna().any().any():
+        deliveries = {'2023-02-27': '2023H', '2023-11-14': '2023Z'}
+        delivery = deliveries[row.entry.strftime('%Y-%m-%d')]
+        raw = yahoo('ZN').reindex(z.index[row.i-20:row.i+11])
+        assert raw[['close','high','low']].notna().all().all()
+        assert raw.index[-1] < pd.Timestamp('2023-03-17' if delivery=='2023H' else '2023-12-15')
+        price = raw.close.iloc[20]
+        w = raw.iloc[21:].assign(px=raw.close.iloc[21:])
+        path_method = 'single_'+delivery
+        path_move = w.px.iloc[-1] - price
+    up, down = w.high-price, price-w.low
     def touch(s):
         return s[s>=a.atr].index.min()
     u, d = touch(up), touch(down)
@@ -241,11 +257,13 @@ def excursion(row):
     first = 'neither' if pd.isna(u) and pd.isna(d) else (
         'same bar' if u == d else ('up' if pd.isna(d) or u < d else 'down'))
     full = bool(np.isfinite(a.atr) and up.notna().all() and down.notna().all())
-    return dict(atr=a.atr, mae=hi, mfe=lo, mae_atr=hi/a.atr, mfe_atr=lo/a.atr,
+    return dict(atr=a.atr, path_method=path_method, path_move=path_move,
+                native_tr_bars=int(z.tr_source.iloc[row.i-19:row.i+1].eq('Yahoo_native').sum()),
+                mae=hi, mfe=lo, mae_atr=hi/a.atr, mfe_atr=lo/a.atr,
                 mae_day=up.idxmax() if hi else pd.NaT, mfe_day=down.idxmax() if lo else pd.NaT,
                 first_touch=first if full else 'incomplete', up_date=u, down_date=d, complete=full,
                 atr_bars=int(z.tr.iloc[row.i-19:row.i+1].count()), path_bars=int(up.count()),
-                settle_mae=max(0.,(w.px-a.px).max()), settle_mfe=max(0.,(a.px-w.px).max()))
+                settle_mae=max(0.,(w.px-price).max()), settle_mfe=max(0.,(price-w.px).max()))
 
 
 def schedule():
@@ -256,6 +274,13 @@ def schedule():
     ff = ff[ff.ccy.eq('USD') & ff.series.isin(tags)].copy()
     ff['date'] = pd.to_datetime(ff.time, utc=True).dt.tz_convert(CLOCK).dt.tz_localize(None).dt.normalize()
     releases = [(r.date,tags[r.series],r.value,r.forecast,'ff.csv') for r in ff.itertuples()]
+    bls = pd.read_csv(CACHE/'bls_calendar.csv',parse_dates=['date'])
+    for event, title in [('cpi','CPI'),('empsit','Payrolls')]:
+        dates = set(bls.loc[bls.event.eq(event),'date'])
+        ff_days = {d for d,n,*_ in releases if n==title and min(dates)<=d<=max(dates)}
+        assert ff_days <= dates
+        for day in sorted(dates-ff_days):
+            releases.append((day,title,None,None,'bls_calendar.csv'))
     for p in sorted(CACHE.glob('qra_*.html')):
         stamp = html.fromstring(p.read_bytes()).xpath('//time/@datetime')[0]
         releases.append((pd.Timestamp(stamp[:10]),'Refunding',None,None,p.name))
@@ -267,20 +292,27 @@ def explain(row, news):
         return {}
     z = zn()
     hits, drivers, before, stamps = [],[],[],[]
+    sessions = {}
     for day, name, value, forecast, source in news:
-        if row.release < day <= row.entry:
-            before.append(f'{day:%Y-%m-%d} {name}')
-        if not row.entry < day <= row.exit:
+        if not row.release <= day <= row.exit:
             continue
-        # Do not roll a non-settlement date to the next observed day.
-        change = z.delta.get(day,np.nan)
-        text = f'{day:%Y-%m-%d} {name} {change:+.6f}'
+        if day == pd.Timestamp('2020-03-15'):
+            name = 'emergency FOMC (15 Mar, Sunday)'
+            day = pd.Timestamp('2020-03-16')
+        if day <= row.entry:
+            before.append(f'{day:%Y-%m-%d} {name}')
+            continue
+        assert day in z.index
         if pd.notna(value) and pd.notna(forecast):
-            text += f' ({value} vs {forecast})'
-        hits.append(text)
+            name += f' ({value} vs {forecast})'
+        sessions.setdefault(day, []).append(name)
         stamps.append(source)
+    for day, names in sessions.items():
+        change = z.delta.at[day]
+        event = ' + '.join(names)
+        hits.append(f'{day:%Y-%m-%d} {event} {change:+.6f}')
         if row.p10 and change/row.p10 > .5:
-            drivers.append(f'{day:%Y-%m-%d} {name} {change/row.p10:.1%}')
+            drivers.append(f'{day:%Y-%m-%d} {event} {change/row.p10:.1%}')
     return dict(news=' | '.join(hits), majority=' | '.join(drivers),
                 already_priced=' | '.join(before), news_sources=' | '.join(stamps))
 
@@ -323,6 +355,15 @@ def run():
     primary['own'] = primary.p10
     extra, results['fresh'] = fresh(primary)
     results['controls'] = controls(main)
+    # Extend the same comparison to every ledger row. These rows do not
+    # change the preregistered D11 grade gate or its comparison set.
+    comparisons = [pd.DataFrame(results['controls']['rows']).assign(symbol='ZN')]
+    for symbol in CODES:
+        universe = cohort(symbol, early=True)
+        if symbol != 'ZN':
+            universe = pd.concat([universe, cohort(symbol)])
+        rows = controls(mark(universe))['rows']
+        comparisons.append(pd.DataFrame(rows).assign(symbol=symbol))
     results['chance'] = chance(main,extra)
     results['fragility'] = fragility(main)
     ledger = pd.concat([primary,extra],ignore_index=True)
@@ -336,8 +377,34 @@ def run():
     results['threshold'] = threshold()
     results['grade'] = grade(results)
     ledger = pd.concat([ledger,paths,why],axis=1)
-    ledger = ledger.merge(pd.DataFrame(results['controls']['rows'])[['held','dates','max_dist','outmatch','outyear']]
-                          .assign(symbol='ZN'),on=['symbol','held'],how='left',validate='many_to_one')
+    assert ledger.complete.all()
+    ledger['hit'] = ledger.p10 < 0
+    ledger['independent'] = ledger.leader.eq(True) & ~ledger.overlap_d11.eq(True)
+    ledger['own_hit'] = ledger.own.lt(0).astype('boolean').where(ledger.own.notna())
+    ledger['own_source'] = 'Yahoo, same delivery'
+    ledger.loc[ledger.symbol.eq('ZN'),'own_source'] = 'ZN adjusted'
+    ledger.loc[ledger.symbol.isin(['ZF','ZT']) & ledger.entry.dt.year.lt(2019),'own_source'] = 'SRF'
+    ledger.loc[ledger.symbol.eq('ZB') & ledger.entry.dt.month.isin([3,6,9,12]),'own_source'] = 'Yuan active'
+    ledger.loc[ledger.symbol.eq('UB') & ledger.entry.dt.month.eq(6),'own_source'] = 'Stooq UL'
+    ledger.loc[ledger.own.isna(),'own_source'] = 'unverified roll, excluded'
+    ledger['cluster'] = ledger.cluster.astype('Int64')
+    comparison = pd.concat(comparisons, ignore_index=True)
+    for group, prefix in [('match','matched'),('year','year')]:
+        for field in ['hits','n','median']:
+            comparison[prefix+'_'+field] = comparison[group].map(lambda x: x[field])
+    ledger = ledger.merge(comparison.drop(columns=['release','actual','match','year']),
+                          on=['symbol','held'],how='left',validate='one_to_one')
+    assert ledger.matched_n.eq(5).all() and ledger.year_n.gt(0).all()
+    # The first full lookback is on the holdings clock, not the publication clock.
+    reports_start = {k: reports(k).index[reports(k).eligible][0] for k in CODES}
+    ledger['left_edge'] = [
+        r.held.to_period('W-SUN').ordinal -
+        (reports_start[r.symbol].to_period('W-SUN').ordinal) < 12
+        for r in ledger.itertuples()
+    ]
+    leading = ['sample','symbol','code','held','release','public','left_edge','entry','exit',
+               'p10','hit','bp','own','own_hit','cluster','leader','overlap_d11','independent']
+    ledger = ledger[leading + [c for c in ledger.columns if c not in leading]]
     ledger.drop(columns=['i','record','first','eligible','blocked']).to_csv(
         ROOT/'events.csv',index=False,date_format='%Y-%m-%d',float_format='%.12g',lineterminator='\n')
     (CACHE/'tests.json').write_text(json.dumps(results,default=serial,indent=2,allow_nan=False)+'\n')

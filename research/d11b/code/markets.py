@@ -104,6 +104,19 @@ def year19(y, st):
     return x.rename(columns={'close':'mark','high':'hi','low':'lo'})
 
 
+def active(name, sessions):
+    # TradingView daily opens are on the previous NY evening. For holiday-
+    # spanning sessions use the next *observed* settlement, not a weekday rule.
+    q = pd.read_csv(CACHE/(name+'.csv'),parse_dates=['time'],index_col=0)
+    dates = q.index.tz_convert('America/New_York').tz_localize(None).normalize()
+    loc = sessions.searchsorted(dates, side='right')
+    inside = (dates >= sessions[0]-pd.Timedelta(days=1)) & (loc < len(sessions))
+    q = q.loc[inside].copy()
+    q.index = sessions[loc[inside]]
+    # Reject any day with ambiguous mapping.
+    return q[~q.index.duplicated(keep=False)]
+
+
 def liquid(st, y):
     """OI-rolled additive strip. Recover quoted levels for the range check only.
     Differencing the adjusted series means offset estimation cannot change a return.
@@ -114,18 +127,28 @@ def liquid(st, y):
     assert (delta-tick(delta)).abs().max() < .0001
     assert (tick(delta)*a.ret_splice.dropna()).min() >= 0
     a['delta'] = tick(delta)
-    a = a.drop(pd.to_datetime(['2020-01-01','2025-09-01','2026-07-03','2026-09-07']))
+    carried = pd.to_datetime(['2025-07-04','2025-09-01','2026-07-03','2026-09-07'])
+    # Non-settling US holidays, including the carried 4 July Independence Day
+    # row. The incomplete generic quote that day has zero volume.
+    assert a.loc[carried,'delta'].eq(0).all()
+    assert yahoo('ZN').at[pd.Timestamp('2025-07-04'),'volume'] == 0
+    a = a.drop(carried.union(pd.to_datetime(['2020-01-01'])))
     assert a.index[-1] == pd.Timestamp('2026-09-25')
     a['contract'] = a.held_ticker.map(lambda t: str(2020+int(t[-1]))+t[2])
     # Take the modal additive offset per delivery on non-expiry dates.
     offset = tick(y.close.reindex(a.index)-a.px_adj_diff).where(a.index.month%3 != 0)
     adjustment = offset.groupby(a.contract).transform(lambda z: z.mode().iloc[0])
+    # The terminal delivery has no full non-expiry month in this extract.
+    # It is unadjusted by construction. Verify on both sides of the splice.
+    final = a.contract.eq(a.contract.iloc[-1])
+    np.testing.assert_allclose(tick(a.px_adj_diff.tail(4)),y.close.reindex(a.index[-4:]))
+    adjustment.loc[final] = 0
     a['mark'] = tick(a.px_adj_diff+adjustment)
     a['source'] = 'TY_adj'
     a['ranges'] = 'unavailable'
     a['hi'] = np.nan
     a['lo'] = np.nan
-    for label, daily in [('Yahoo',y), ('Stooq',st)]:
+    for label, daily in [('Yuan', active('ZN_active', a.index)), ('Yahoo',y), ('Stooq',st)]:
         # Require the same closing quote. Prefer the liquid OHLC in delivery months.
         b = daily.reindex(a.index)
         ok = b.close.eq(a.mark) & b.high.ge(b.low)
@@ -174,6 +197,18 @@ def zn():
     z['high'] = z.hi+z.px-z.mark
     z['low'] = z.lo+z.px-z.mark
     z['tr'] = np.maximum(z.high,z.px.shift())-np.minimum(z.low,z.px.shift())
+    # ATR-only gaps around the earlier OI roll. Use a complete daily
+    # true range measured in the still-trading outgoing delivery. Its prior
+    # settle, high and low all belong to that same delivery.
+    z['tr_source'] = z.ranges
+    for start, end in [('2023-02-22','2023-02-28'), ('2023-05-24','2023-05-31'),
+                       ('2023-11-24','2023-11-30')]:
+        ix = z.loc[start:end].index
+        ix = ix[z.loc[ix,'tr'].isna()]
+        raw = y.reindex(z.index)
+        tr = np.maximum(raw.high, raw.close.shift())-np.minimum(raw.low, raw.close.shift())
+        z.loc[ix,'tr'] = tr.loc[ix]
+        z.loc[ix,'tr_source'] = 'Yahoo_native'
     z['atr'] = z.tr.rolling(20).mean()
     z['yield'] = cmt().reindex(z.index)
     for h in (5,20,60):
@@ -190,7 +225,7 @@ def other_changes(sym, calendar):
     """
     if sym == 'ZN':
         return zn().delta
-    near = yahoo(sym).close.reindex(calendar)
+    near = tick(yahoo(sym).close.reindex(calendar), max(64,TICKS[sym]))
     delta = near.diff()
     # 2s and 5s stop on the last business day. Long contracts stop seven
     # business days before month end. Allow extra days for feed exceptions.
@@ -217,5 +252,33 @@ def other_changes(sym, calendar):
                 ix = dates.index[-5:]
                 delta.loc[ix] = near.diff().loc[ix]
     end = tail(sym)
-    delta.loc[end.index.intersection(calendar)] = end.delta
+    # The 2y/5y generics still reference September on 28 Sep.
+    begin = '2026-10-02' if sym in ('ZT','ZF') else '2026-09-28'
+    ix = end.loc[begin:].index.intersection(calendar)
+    delta.loc[ix] = end.delta.loc[ix]
+    if sym in ('ZB','UB'):
+        if sym == 'ZB':
+            alt = pd.concat([active('ZB_early',calendar),active('ZB_active',calendar)]).sort_index()
+            alt = tick(alt.close,64)
+        else:
+            alt = pd.read_csv(CACHE/'UL.txt',index_col='Date',parse_dates=['Date']).Close
+            alt = tick(alt,32)
+        # The active series holds the *incoming* delivery in the middle
+        # and last part of a delivery month. Never splice quoted levels.
+        # Confirm the overlap against at least two subsequent generic closes.
+        for m, prices in near.groupby(calendar.to_period('M')):
+            if m.month%3 or len(prices)<10 or m.year < 2009:
+                continue
+            dates = prices.index
+            other = alt.reindex(dates)
+            if not other.iloc[-4:].notna().all():
+                continue
+            if (other.iloc[-4:] == prices.iloc[-4:]).sum() < 2:
+                continue
+            # Use the entire overlapping block, including the days preceding
+            # expiry, so a single ten-day holding need not track a thin stub.
+            use = dates[dates.day >= 12]
+            moves = other.diff()
+            if moves.loc[use].notna().all():
+                delta.loc[use] = moves.loc[use]
     return delta

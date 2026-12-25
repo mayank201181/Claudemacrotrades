@@ -24,7 +24,6 @@ TASK = 'astra_tasks/D11b_treasury_short_confirm_2026-12-25.md'
 CHECKSUM = 'b092c90d7c7e8de64b3b0aafa7dca4c16232c4b3dc7c7da7861666d189370cc9'
 END = '2026-12-24'
 CODES = {'ZN':'043602', 'ZT':'042601', 'ZF':'044601', 'TN':'043607', 'ZB':'020601', 'UB':'020604'}
-CURVES = dict(ZN='US10', ZT='US2', ZF='US5', TN='US10U', ZB='US20', UB='US30')
 ALLOWED = {'www.cftc.gov', 'www.federalreserve.gov', 'home.treasury.gov',
            'raw.githubusercontent.com', 'query1.finance.yahoo.com'}
 
@@ -48,13 +47,13 @@ def jobs():
                 'back.zip', 'h15.zip', 'tsy2026.csv', 'TY.csv','ZN.json','ff.csv'
             }:
                 yield name, row['url'], row['sha256'] if name in ['TY.csv','ff.csv'] else ''
-    for sym, curve in CURVES.items():
-        yield sym+'.csv', ('https://raw.githubusercontent.com/pst-group/pysystemtrade/'
-                           f'{CARVER}/data/futures/multiple_prices_csv/{curve}.csv'), ''
+    # A direction-only check on one otherwise unscored own-future window.
+    yield 'TN.csv', ('https://raw.githubusercontent.com/pst-group/pysystemtrade/'
+                     f'{CARVER}/data/futures/multiple_prices_csv/US10U.csv'), ''
+    for sym in CODES:
         if sym != 'ZN':
             yield sym+'.json', ('https://query1.finance.yahoo.com/v8/finance/chart/' +
                                quote(sym+'=F')+'?period1=883612800&period2=1798156800&interval=1d'), ''
-
 
     yield 'stooq.csv', ('https://raw.githubusercontent.com/pranavrevuri/margin-event-study/'
                         '4bd45a35d08d91cd49c9a84b808c7644dbf67001/data/prices/stooq_ZN_continuous.csv'), ''
@@ -66,6 +65,20 @@ def jobs():
     for sym in CODES:
         yield sym+'H27.json', ('https://query1.finance.yahoo.com/v8/finance/chart/'+sym+
                               'H27.CBT?period1=1777593600&period2=1798156800&interval=1d'), ''
+    # Independent active contracts cover dates when the expiry-rolled quote
+    # is on a different delivery. Daily bar timestamps are Globex opens.
+    for name, path in [
+        ('ZB_early', 'ZB1!/P1D/19981103_230000-20110125_230000'),
+        ('ZB_active','ZB1!/P1D/20110126_230000-20240418_220000'),
+        ('ZN_active','ZN1!/P1D/20110126_230000-20240418_220000'),
+    ]:
+        yield name+'.csv', ('https://raw.githubusercontent.com/No-Trade-No-Life/Yuan-Public-Data/'
+                            'b7ff758fb8ad928fe9fa3b7ebc154df53ba9aa5a/OHLC/CBOT:'+path+'.csv'), ''
+    yield 'UL.txt', ('https://raw.githubusercontent.com/sidohin-felix/MOEXRM/'
+                     'f5eb7af9dd1bb095dca9153e75abbc98b7c88010/data/daily/world/commodities/ul.f.txt'), ''
+    yield 'bls_calendar.csv', ('https://raw.githubusercontent.com/ReinCheng/ust-alpha/'
+                              'cf22e493ded51c9f315c4082270bfbe776bbbcfb/configs/events/'
+                              'us_bls_0830_2009_2026.csv'), ''
     yield from historic_jobs()
 
 
