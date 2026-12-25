@@ -90,6 +90,12 @@ more). The task was re-created as `trig_01Y1VywRK7xh3vsSSA5yp1S1` with a short l
 `/mnt/project-files/exa_sweep/sweep_prompt.txt` (keep it identical to `scripts/exa_sweep/sweep_prompt.txt`), so a
 later prompt change is a file edit, not a new task. `trig_01GdJd…` is off; switch it back on if the loader fails.
 
+26 Dec 2026: the Exa account ran out of credits (error 402) between the 05:51 and the 06:11 run. The prompt used to
+answer a full refusal with a file of one line, which would have dropped the central banks' own feeds too. It now stops
+calling Exa, keeps what was found, always adds the feeds block and says on line 3 "EXA UNREACHABLE" and which listing
+calls and searches did not run. The Asia, angle and papers sweeps label the gap already: Asia builds from about 50 free
+feeds, papers from 28 official feeds, the angle sweep keeps only its table of moves.
+
 ## Known limits
 
 - Exa's search tool takes no date filter: recency rests on the query wording and on dropping undated results.

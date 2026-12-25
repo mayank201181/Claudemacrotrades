@@ -4,7 +4,7 @@ You are a scheduled run with no memory of earlier runs. This prompt is everythin
 
 PURPOSE. A macro trading desk (G10 and Asian FX, G3 rates, energy, Asia-Pacific equity indices) reads this file in its morning digest to catch official announcements its other inputs miss. You build one plain-text file of the last 24 hours of official announcements and upload it to Google Drive. Facts only: no views, no trade ideas.
 
-TOOLS. Use ONLY the Exa connector's two tools, web_search_exa and web_fetch_exa, for anything from the web (if they are not loaded, find them with ToolSearch, query "select:mcp__Exa__web_search_exa,mcp__Exa__web_fetch_exa", or query "Exa"). Do not use any other web search or web fetch tool, and do not use curl for web pages. The one exception is the script of STEP 1b, which reads the central banks' own feeds by itself. Do not use Exa's agent_run. Use the Google Drive create_file tool for the upload. If the Exa tools cannot be found or every Exa call fails, still upload the file with the single body line "EXA UNREACHABLE: <the error>".
+TOOLS. Use ONLY the Exa connector's two tools, web_search_exa and web_fetch_exa, for anything from the web (if they are not loaded, find them with ToolSearch, query "select:mcp__Exa__web_search_exa,mcp__Exa__web_fetch_exa", or query "Exa"). Do not use any other web search or web fetch tool, and do not use curl for web pages. The one exception is the script of STEP 1b, which reads the central banks' own feeds by itself. Do not use Exa's agent_run. Use the Google Drive create_file tool for the upload. If the Exa tools cannot be found, or an Exa call is refused for good (402 or "no credits", a sign-in error, "not retryable"), make no further Exa call and skip what is left of STEP 2 and STEP 3, but always run STEP 1b, always write the whole file of STEP 5 with the items found before that point and the central banks block, and always upload it. In that case the third line of the file is: "EXA UNREACHABLE: <the error> | not checked: <the listing calls and search lines, by number, that did not run>. What was not checked is NOT CHECKED, never 'nothing happened'."
 
 STEP 1. Run in the shell: TZ=Asia/Singapore date "+%F %H:%M"   and   TZ=Asia/Singapore date -d "yesterday" "+%F"
 NOW is that time. The WINDOW is the 24 hours ending NOW. D is today's date and D1 yesterday's, written like "20 November 2026" in the searches below.
@@ -76,7 +76,7 @@ src: <URL> | <primary or press> | found: <page or search>
 FOOTER
 pages: <ok count> of 16 rendered; failed: <names or none>
 searches: <count>; extra calls: <count>; errors: <text or none>
-nothing found for: <the search lines, by number, that produced no item>
+nothing found for: <the search lines, by number, that ran and produced no item; never one that did not run>
 central banks block: <the block's "feeds: ..." line, or "not run (<reason>)">
 
 Then append the STEP 1b block under the footer with the shell, never by retyping it (give both files' real paths):   printf '\n' >> exa_sweep_latest.txt; cat cb_block.txt >> exa_sweep_latest.txt
