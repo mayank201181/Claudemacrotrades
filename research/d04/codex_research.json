@@ -1,0 +1,106 @@
+[
+  {
+    "topic": "BoJ hikes and the yen",
+    "headline": "USDJPY rose in 7/9 BoJ hikes since 2000 from the prior 17:00 NY close through the first NY close after decision day (median +0.91%).",
+    "n": 9,
+    "caveat": "Only 6 hikes have public leveraged-fund positions. All six had larger net yen shorts than 20,884 contracts on 14 Dec.",
+    "assets": [
+      "USDJPY",
+      "JGB 2y"
+    ],
+    "as_of": "2026-12-17"
+  },
+  {
+    "topic": "Hawkish-priced holds",
+    "headline": "With 15–25 bp in one-month OIS and no ≥25 bp fixing jump, home FX fell in 13/16 holds from the prior 17:00 NY close to D0 but only 6/16 from D0 to +5 NY sessions.",
+    "n": 16,
+    "caveat": "Only 5 UK cases, none 5–4. GBP/USD fell 2.28% over 9–16 Dec, more than in any of the 18 UK holds in the broader screen.",
+    "assets": [
+      "GBPUSD",
+      "GBPEUR",
+      "EURUSD",
+      "USDJPY",
+      "AUDUSD",
+      "USDCAD",
+      "NZDUSD",
+      "DXY",
+      "2y government yields"
+    ],
+    "as_of": "2026-12-17"
+  },
+  {
+    "topic": "Won strength while foreigners sell KOSPI",
+    "headline": "When KRW rose ≥1% on the last of ≥8 foreign KOSPI sell days, USD/KRW fell 5/6 from the Fed noon NY fix to +5 (median −1.30%) vs 2/6 from the confirming +1 fix to +5 (+0.44%).",
+    "n": 6,
+    "caveat": "The last sale is only identifiable the following session. One prior match at 17:00 NY. The 17 Dec run remains open.",
+    "assets": [
+      "USDKRW",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-17"
+  },
+  {
+    "topic": "Malaysia CPI",
+    "headline": "November CPI bridge 1.9% YoY versus reported WSJ 2.0% (n=10), core 1.6%. Trade also due 18 Dec at 12:00 SGT.",
+    "n": 57,
+    "caveat": "Feb 2022–Oct 2026 fit, four Novembers. Secondary poll citation, no WSJ history.",
+    "assets": [
+      "USD/MYR",
+      "Malaysia CPI"
+    ],
+    "as_of": "2026-12-17"
+  },
+  {
+    "topic": "Geopolitical oil spikes",
+    "headline": "Feb Brent missed the 21-close high. Of 25 Middle East supply spikes that rose ≥3.5% through it, 9/25 fully retraced by +5 and 16/25 by +20.",
+    "n": 25,
+    "caveat": "Incomplete wire coverage. 9 overlapping March 2026 dates. Only 1/25 entered after a down month. Unadjusted front rolls.",
+    "assets": [
+      "Brent M1",
+      "Brent M1−M6"
+    ],
+    "as_of": "2026-12-17"
+  },
+  {
+    "topic": "Stocks up big, bonds down",
+    "headline": "After SPX rose ≥2.5% and the 10y yield rose ≥8bp, SPX closed back at or below the pre-rally close within 20 sessions on 6/9 dates when HY widened and 23/55 when it tightened.",
+    "n": 64,
+    "caveat": "Six of nine widening dates were in 2008. US HY OAS for 17 Dec was unavailable. Overlapping windows.",
+    "assets": [
+      "SPX",
+      "US 10y",
+      "US HY OAS",
+      "E-mini S&P 500",
+      "10y note futures"
+    ],
+    "as_of": "2026-12-17"
+  },
+  {
+    "topic": "Semis blow-off days",
+    "headline": "From ≥7% SOX jumps to the 20th subsequent close, median SOX was +6.63% across 16 dates with SPX ≥+2.5% and 10y ≥+8bp, versus −0.08% on 45 other completed dates.",
+    "n": 61,
+    "caveat": "SOX beat SPX in only 9/16 joint cases over those 20 closes. Just three joint cases had a drawdown under 10% like 16 Dec. The 17 Dec HY mark is unavailable.",
+    "assets": [
+      "SOX",
+      "SPX",
+      "US 10y",
+      "US HY OAS"
+    ],
+    "as_of": "2026-12-17"
+  },
+  {
+    "topic": "Asia rates fast moves",
+    "headline": "After India 2y fell ≥35bp in three sessions, yields rose in 6/7 from that close to +5 local observations (median +30.5bp). INR weakened in 6/7 (median −0.42% on same-date ECB fixes).",
+    "n": 7,
+    "caveat": "India’s 14–17 Dec −42bp is unverified. Mixed-hour snapshots show 6.834% to 6.830% (−0.4bp). The benchmark archive ends 11 Nov. INR’s +1.50% over 21 fixes through 16 Dec exceeded all seven prior moves.",
+    "assets": [
+      "India 2y",
+      "INR",
+      "Indonesia 10y",
+      "IDR",
+      "China 10y",
+      "CNY"
+    ],
+    "as_of": "2026-12-17"
+  }
+]
