@@ -1,0 +1,228 @@
+[
+  {
+    "topic": "US core PCE and dollar positioning",
+    "headline": "With IMM G10 USD above p90, EURUSD rose on 3/5 soft core PCE days. Median to 17:00 NY was +0.53% from the prior close vs +0.06% from 30 minutes after release.",
+    "n": 5,
+    "caveat": "Jan 2012–Nov 2026. None of these five had >70% hike pricing. Four forecasts are retrospective. The two largest late gains coincided with payrolls or GDP misses.",
+    "assets": [
+      "DXY",
+      "EURUSD",
+      "USDJPY",
+      "AUDUSD",
+      "US2Y"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "S&P e-mini positioning and open interest",
+    "headline": "SPX fell 3.90% from 8 to 16 Dec as e-mini OI rose. Across 16 similar z > 2 reports, SPX rose 12 times from publication close to +20 sessions (median +2.13%).",
+    "n": 16,
+    "caveat": "Reported spreads accounted for 77% of OI growth. The rebound came after 16 Dec. After rebounds to publication, entering one close later for 20 sessions cuts the median to +1.07% (n=9).",
+    "assets": [
+      "ES",
+      "SPX",
+      "VIX"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Won strength and foreign KOSPI sales",
+    "headline": "With KOSPI up over D−6 to D−1 and USDKRW down ≥0.5% at 17:00 NY, KOSPI gained a median 4.53% from D+1 to D+20 on bottom-decile five-day foreign flow vs 8.74% on 36 other dates.",
+    "n": 14,
+    "caveat": "2025–26 only, with overlaps. Sales on 15–21 Dec rank p9.0 over 1,260 prior sums but p41.7 over 252. No prior match also had a positive month below both moving averages.",
+    "assets": [
+      "USDKRW",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Chip export controls · statutes vs agency rules",
+    "headline": "SOX was up at +20 and down at +60 after both laws, from the last pre-ceremony close to 20 and 60 sessions after the next close. Adding two broader laws turns the +60 median positive.",
+    "n": 2,
+    "caveat": "Two indirect analogues. The 2018 +20 depends on the signing clock. The Huawei horizon ends 20 Mar 2020. Monday’s House vote does not establish enactment.",
+    "assets": [
+      "USDCNH",
+      "USDKRW",
+      "USDTWD",
+      "SOX",
+      "TAIEX"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Brent backwardation above $2/bbl",
+    "headline": "Brent’s original M2 fell 6/9 times (−2.89% median) from D to +20 closes. D is the first close per run above $2 backwardation with M1 up over five sessions and the spread down over 21 through D−1. A new match came on 21 Dec.",
+    "n": 9,
+    "caveat": "Counting repeat signals gives 29/34 down, but 28 dates come from 3 runs in 2026. NYMEX BZ proxy since 9 Sep 2026.",
+    "assets": [
+      "Brent M1",
+      "Brent M2",
+      "Brent M1−M2"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Middle East prediction markets and Brent",
+    "headline": "Polymarket YES changes at 16:00 London on adjacent oil dates D−1 to D correlated with Brent close returns D−1 to D / D to D+1 at −0.237 / +0.016 for ceasefires (364 dates) and +0.292 / +0.002 for strikes (355).",
+    "n": 503,
+    "caveat": "503 distinct days, 216 shared. Brent normally settles later. Ceasefire matches ended 23 Sep 2026, strikes 26 Jun 2026. None of the 39 rebound setups crossed a break longer than a weekend.",
+    "assets": [
+      "Brent M1",
+      "Polymarket ceasefire",
+      "Polymarket strike"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Bank of Thailand · Wed 23 Dec, 15:00 SGT",
+    "headline": "Thai 2y fell from D0 to +5 after all 7 cuts against calendar holds (−6.7 bp median), narrowing to −1.0 bp from +1 to +5.",
+    "n": 7,
+    "caveat": "Last observed cut miss in Feb 2020. Only three Reuters hold headlines and no counted panels overlap the yield sample. Fixing time unclear.",
+    "assets": [
+      "USDTHB",
+      "TH2Y"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Tokyo core CPI after a BoJ hike",
+    "headline": "On Tokyo CPI surprises with dated forecasts the yen rose on beats or fell on misses 23/25 times in the first minute, then 11/25 from +1 to +5 minutes. Only one prior beat followed a BoJ hike within 28 days.",
+    "n": 25,
+    "caveat": "Apr 2023–Nov 2026 dated surprises. No Christmas print in this subset. Only two followed recent hikes and 14 shared an unemployment release. The first minute starts before the news.",
+    "assets": [
+      "USDJPY",
+      "JGB 2y"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "German issuance records",
+    "headline": "From the second to the twentieth session after both prior record announcements, 10y Bund yields fell and swap spreads narrowed.",
+    "n": 2,
+    "caveat": "The announcement windows overlap ECB meetings. Five other December funding headlines also saw spread compression over +2 to +20.",
+    "assets": [
+      "Bund10Y",
+      "EUR10YMinusBund",
+      "EURUSD"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Yen crosses over the turn",
+    "headline": "With USDJPY above both averages and RV at or below its trailing median, the last NY close before 24 Dec to January closes 5 / 10 gave +0.57% / +1.23% median. USDJPY rose in 5/8 and 7/8 turns.",
+    "n": 8,
+    "caveat": "One prior December BoJ hike. The seven nearest states gave −0.45% by session 10, beyond 8 January. Recheck trend and RV after PCE.",
+    "assets": [
+      "USDJPY",
+      "EURJPY",
+      "GBPJPY",
+      "AUDJPY",
+      "NZDJPY",
+      "CADJPY",
+      "CHFJPY",
+      "MXNJPY"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "RBI liquidity and the short end",
+    "headline": "For VRR auctions with prior deficit above ₹2tn, 1y INR OIS moved a median −11 bp from the last prior fix to the 20th after auction, but +1 bp without a cut (19 dates).",
+    "n": 39,
+    "caveat": "20 windows spanned just two 2025 cuts. No completed day followed a hike within 30 days. The 9 Dec OIS mark is stale by 12 days.",
+    "assets": [
+      "USDINR",
+      "INR 1y MIBOR OIS",
+      "India 10y"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "USDIDR records and BI intervention",
+    "headline": "From USDIDR record closes to the 20th subsequent BI fixing day at 16:00 Jakarta, median +0.12% with a prior-month hike (3/6 up) vs +1.52% without (17/20 up).",
+    "n": 6,
+    "caveat": "Indicative Jakarta hourly closes, Jan 2025–21 Dec 2026. Missing 39/471 bars. All five post-hike +60 declines shared one May 2026 decision and two further hikes.",
+    "assets": [
+      "USDIDR"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Korea exports · 1 Jan at 08:00 SGT",
+    "headline": "Korea’s 1–20 Dec flash of +83.5% y/y implies +85.6% for 1–31 Dec on 2016–25 December workday ratios. All ten dated Jan–Nov 2026 forecasts undershot.",
+    "n": 10,
+    "caveat": "No December poll located. July 2026 lacks a pre-release quote. Historical ratios use revised data.",
+    "assets": [
+      "USDKRW",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Holiday volatility and the first January session",
+    "headline": "ES daily RV over 24–31 Dec trailed pre-window VIX in 24/26 turns. From the final Dec close, first January absolute p90 was 0.68% at the open and 2.32% by the close.",
+    "n": 26,
+    "caveat": "VIX prices 30-day SPX variance. A short December window misses January risk.",
+    "assets": [
+      "EURUSD",
+      "USDJPY",
+      "AUDUSD",
+      "Gold",
+      "Brent",
+      "ES"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Asian equities in the first January sessions",
+    "headline": "From the first shared January close to the last by 8 Jan, December’s two weakest Asian indices beat the top two by a median +0.25 pp (14/27 positive, equal weights per side).",
+    "n": 27,
+    "caveat": "Seven markets, 2000–26. Ranking by shared instead of local November and December month-ends changes the median to −0.15 pp (12/27 positive). December 2026 is incomplete.",
+    "assets": [
+      "Nifty",
+      "KOSPI",
+      "TAIEX",
+      "Nikkei",
+      "HSI",
+      "STI",
+      "JCI"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "US 10y at 5% · resistance or a pause",
+    "headline": "Across four thresholds with 10y below its 50-day mean and above its 200-day mean at D−1, yields fell in 14/17 from crossing close D to the 12th later mark, median −16 bp.",
+    "n": 17,
+    "caveat": "Nine crossings were at 4.5%. Spacing by 12 marks cuts the move to −9 bp (11/13 lower). At 5% alone the median was −4 bp (4/5 lower). Treasury marks are indicative.",
+    "assets": [
+      "US10Y",
+      "SPX"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "Fed hikes priced a month ahead",
+    "headline": "With 20–25 bp priced one calendar month before the FOMC, 14/17 votes delivered a hike. The 27 Jan step was 21.24 bp at 17:00 NY on 21 Dec.",
+    "n": 17,
+    "caveat": "Historical odds mostly reconstructed from futures. All three misses predate 2001, with no usable volume. The 27 Dec pricing cutoff is still ahead.",
+    "assets": [
+      "Fed funds futures",
+      "US2Y"
+    ],
+    "as_of": "2026-12-21"
+  },
+  {
+    "topic": "EM carry over the turn",
+    "headline": "From the last joint marks by 24 Dec to those by 15 Jan, the two highest-rate currencies beat the lowest two by +1.83 pp at the median in spot, positive in 17/21 turns.",
+    "n": 21,
+    "caveat": "2005–25 December starts. Rates proxy carry. Without BRL the median fell to +0.44 pp. Repeating the provisional 21 Dec weights gave 11/21 gains.",
+    "assets": [
+      "USDMXN",
+      "USDBRL",
+      "USDZAR",
+      "USDINR",
+      "USDIDR"
+    ],
+    "as_of": "2026-12-21"
+  }
+]

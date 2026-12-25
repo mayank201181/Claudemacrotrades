@@ -1,0 +1,20 @@
+date,rule,reading,source,input,locator,status,jakarta_record,jisdor_record
+2025-07-31,BI active,Active BI intervention as IDR fell,bloomberg,wires.zip,dd34716f9363f92d3d2e9b7115ade90fcc30ac1997948183a2797737950c548b,exact_string_from_quarantined_metadata,False,False
+2026-01-14,BI active,BI in the USDIDR market,bloomberg,wires.zip,bbe47eb6c83be24905de76672d5d498a43623d48972ce0867bf5519dbedc4fb6,exact_string_from_quarantined_metadata,False,False
+2026-01-27,Excluded,Standing commitment,reuters,wires.zip,56f400bf1c178a7c3f91c50a411e14e417805e2362083d201151b09d1dbda3ba,exact_string_from_quarantined_metadata,False,False
+2026-03-17,Excluded,Past intervention intensified. No dated trade,Sina,sina_2026-03.txt,line 4721,China archive date,False,False
+2026-04-01,Excluded,"Reported USDIDR record of 17,000. No intervention indication",reuters,wires.zip,57a98db1049816dbc6a2d9a880532411003e5339d4504244b5fdf8e519e5248a,exact_string_from_quarantined_metadata,False,True
+2026-04-07,BI active,BI entered FX market,reuters,wires.zip,3b3805a7e6889cf971d26f43beeb2aa977c916214f3e8065eb6ba711683d62b0,exact_string_from_attributed_metadata,True,True
+2026-04-22,Excluded,Pledge of further action,bloomberg,wires.zip,f9463577f3711630a6d1b53af1d0b9987344bdea11744b9ea4de78299a2b00ef,exact_string_from_attributed_metadata,False,False
+2026-05-07,Excluded,Announcement of future action,reuters,wires.zip,78b1a6212ea49d0f3bb8349e94292fe6f5fe94420b69219050eb102101335b5c,exact_string_from_quarantined_metadata,False,False
+2026-05-12,Excluded,Standing commitment,reuters,wires.zip,0437c587a75fd690a7870d60b97ca4f3a14333ca580e597848a0682cbb209041,exact_string_from_quarantined_metadata,True,True
+2026-05-18,Actor unclear,Currency intervention reported. Actor and time ambiguous,reuters,wires.zip,c7e0e8f20da0396a64cfba5fcd89ce01cf31362a7ae121ec4f2b11105962b9c9,exact_string_from_quarantined_metadata,True,True
+2026-05-19,Excluded,Finance ministry bond market action,reuters,wires.zip,1648620ccf794961c66953dbcc2beedcd17c7f204435197127867729cdb91a78,exact_string_from_quarantined_metadata,True,True
+2026-05-29,Actor unclear,Country-level action. Separate Sina report published 30 May refers to Friday,bloomberg,wires.zip,dbd559d5d24f01d1d52fe1dc14345d2bbfee72371bfb3fccf82ca0de1fb07009,exact_string_from_attributed_metadata,True,True
+2026-06-15,Excluded,Retrospective relief rally,bloomberg,wires.zip,8f2bed25c5c27302935a4b8e0acc3e92c98a7f18e67e38953c43efedb8c16f06,exact_string_from_attributed_metadata,False,False
+2026-10-15,BI active,BI official reports offshore and domestic intervention,Wallstreetcn,cn_archive.tar.gz,data/archive/2026-10-15.json#15vvrh8,2026-10-15T10:12:06+08:00,False,False
+2026-10-16,BI active,BI reports ongoing intervention. Could span the previous day,Wallstreetcn,cn_archive.tar.gz,data/archive/2026-10-16.json#10vhhs8,2026-10-16T10:32:08+08:00,False,False
+2026-11-12,BI active,Spot and offshore and domestic NDF action plus bonds,Wallstreetcn,cn_archive.tar.gz,data/archive/2026-11-12.json#15tj2uo,2026-11-12T14:24:06+08:00,True,True
+2026-11-18,Excluded,Meeting pledge of future intervention,Wallstreetcn,cn_archive.tar.gz,data/archive/2026-11-18.json#q1bwf7,2026-11-18T15:19:47+08:00,False,False
+2026-11-26,BI active,BI operating in FX market,Wallstreetcn,cn_archive.tar.gz,data/archive/2026-11-26.json#p4acnf,2026-11-26T14:33:25+08:00,True,True
+2026-12-16,Excluded,Strategy update on spot and both NDF markets,Jin10,news_2026-12-16.json,jin10:20261216152228965800,2026-12-16T15:22:28+08:00,False,False

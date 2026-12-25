@@ -1,0 +1,6 @@
+asset,source,start,end,n,last,stale_days,overlap_n,median_gap_bp,sha256
+UK2Y,"BoE daily nominal spot gilt zero, 2 years, %",1998-01-02,2026-12-17,7319,4.48275659048,4,,,ef9a221634501791aac4db9bbdc473df7a4c0421c71d5b14e476e881a7519ad2
+JP2Y,"Japan MoF JGB 2-year reference, %",1998-01-05,2026-12-21,7099,1.871,0,,,6f9d307f819ec78b01fbc6d5180ee600ecde46f6eb38ea5b578e82d103c91744
+EU2Y,"Bundesbank WT3401 through 2004, ECB 2y AAA spot from 2005, %",1998-01-02,2026-12-18,7388,2.9693741343,3,2668,5.50754003099,f01fc5e574f21f6f81313f90e8aea9995400dbdd5c93a05a4e9daad3f86a62fa
+CA2Y,"BoC BD.CDN.2YR.DQ.YLD, public G8 macro archive, %",2001-01-02,2026-12-16,6490,3.13,5,,,c9b8cd79d294f58c5e7fd8107bb31585d00e83f141b73d24e25bc604f72ee1c2
+AU2Y,"RBA F2, GACGB2 on business dates 20 May–30 Aug 2013, %",1998-01-02,2026-12-16,7297,4.465,5,4470,1.7,e4225b2e89eb68e90553e36035699e76a9dd9bc3517654728c6ed8a3df5711b5
