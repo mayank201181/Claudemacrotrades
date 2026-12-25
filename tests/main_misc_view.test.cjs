@@ -1,4 +1,4 @@
-// Main and Misc inside each Themes page, and a page made again on the same day (owner's ask, 25 Dec 2026).
+// The small tabs of each Themes page by the age of the news, and a page made again on the same day (owner's asks, 25 Dec 2026).
 // Made-up rows only; no page text here. Run: cd tests && npm ci && node main_misc_view.test.cjs
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ function load(page) {
   const w = new JSDOM(shell, { url: 'https://desk.test/', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() }).window;
   const RealDate = w.Date, at = Date.parse('2026-12-25T08:00:00Z');
   w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(at); } static now() { return at; } };
-  w.localStorage.setItem('page', page);
+  w.sessionStorage.setItem('page', page);
   w.matchMedia = () => ({ matches: false, addEventListener() {} }); w.scrollTo = () => {};
   w.fetch = async () => ({ ok: false, status: 404, json: async () => null, text: async () => '' });
   w.DASH_CONFIG = { supabaseUrl: 'https://example.test', supabaseKey: 'test' };
@@ -40,23 +40,28 @@ function load(page) {
   for (const f of ['themes-view.js', 'gemini-themes.js', 'theme-pages.js', 'app.js']) w.eval(read(f));
   const $ = (s) => w.document.querySelector(s), part = (b, p) => $(`${b} [data-part-body="${p}"]`);
   return { w, $, part, press: (m) => $(`#modelSeg [data-model="${m}"]`).click(), body: () => $('#feedBody').textContent,
-    older: (v) => { $('#olderPages').value = v; $('#olderPages').dispatchEvent(new w.Event('change')); }, menu: () => [...w.document.querySelectorAll('#olderPages option')].map((x) => x.textContent) };
+    tabs: (b) => [...w.document.querySelectorAll(`${b} [data-part]`)].map((x) => x.textContent), open: (b) => [...w.document.querySelectorAll(`${b} [data-part-body]:not([hidden])`)].map((x) => x.dataset.partBody) };
 }
 (async () => {
-  // The newest mail of the day opens, split, on Main.
+  // The newest mail of the day opens on New.
   const o = load('carbon'), { $, part } = o;
   await until(() => /carbon again/.test(o.body()), 'the newest Carbon page');
   assert.equal(/carbon morning/.test(o.body()), false, 'one page at a time');
-  assert.deepEqual([...o.w.document.querySelectorAll('#feedBody [data-part]')].map((b) => b.textContent), ['Main 3', 'Misc 3']);
-  assert.equal(part('#feedBody', 'main').hidden, false); assert.equal(part('#feedBody', 'misc').hidden, true);
-  assert.match(part('#feedBody', 'main').textContent, /Alpha rose[\s\S]*Beta fell[\s\S]*Gamma held[\s\S]*Theta/);
-  assert.match(part('#feedBody', 'main').textContent, /Next 48 hours/);
-  assert.doesNotMatch(part('#feedBody', 'main').textContent, /Delta|Epsilon|Iota/);
+  assert.deepEqual(o.tabs('#feedBody'), ['New 2', '2nd day 1', '3rd to 5th day 0', 'Longer 0', 'Misc 3']); assert.deepEqual(o.open('#feedBody'), ['new']);
+  assert.match(part('#feedBody', 'new').textContent, /^\s*1 Alpha rose[\s\S]*Beta fell/); assert.match(part('#feedBody', 'd2').textContent, /Gamma held/);
+  assert.match($('#feedBody div[data-about]').textContent, /Made up, carbon again[\s\S]*Next 48 hours[\s\S]*Theta/);
+  assert.doesNotMatch(part('#feedBody', 'new').textContent, /Gamma|Delta|Epsilon|Iota|Theta|New in the last/);
   assert.match(part('#feedBody', 'misc').textContent, /Delta at a low[\s\S]*Epsilon line[\s\S]*Zeta line[\s\S]*Iota show/);
   assert.doesNotMatch(o.body(), LABELS, 'no label on the page'); assert.match(o.body(), /Text\.\s*why/, 'the reason stays');
   assert.doesNotMatch(o.body(), /·\s*why|One line each\s*,/); assert.match(part('#feedBody', 'misc').textContent, /One line each 2/);
   const V = o.w.MacroDeskThemes, el = o.w.document.createElement('p');
-  assert.equal(V.marked(['Misc']), true); assert.equal(V.marked(['Miscellaneous: shows not used above (1)']), false);
+  // Every heading of the pages finds its tab; one that is not known stays with the group above it; no age, no tabs.
+  const ages = (...l) => V.ages(l.map((label) => ({ label })))?.map((t) => `${t.id}:${t.groups.map((g) => l.indexOf(g.label)).join('')}`).join(' ');
+  assert.equal(ages('New since the last trading day', 'Shown before, since its market last traded', 'Forecasts that banks and others changed', 'Second day', 'Third to fifth day', 'Running longer: what is new', 'Something else', 'Other records, and highs', 'Also seen, one line each', 'Misc'), 'new:012 d2:3 d3:4 run:56 misc:789');
+  assert.equal(ages('Themes', 'Other records'), undefined);
+  // New empty: the first tab with stories opens, and an empty one cannot be pressed.
+  el.innerHTML = V.parts('k', [{ id: 'new', name: 'New', n: 0, html: '' }, { id: 'd2', name: '2nd day', n: 2, html: 'x' }]);
+  assert.equal(el.querySelector('[data-part="new"]').disabled, true); assert.equal(el.querySelector('[data-part-body="d2"]').hidden, false); assert.equal(el.querySelector('.active').dataset.part, 'd2');
   assert.equal(V.plain('it weakens the budget · Good to know'), 'it weakens the budget'); assert.equal(V.plain('Must read'), '');
   assert.equal(V.plain('A report traders must read · Move 2.1'), 'A report traders must read · Move 2.1');
   el.innerHTML = '<b>Must read</b> · the reason, <a>good to know if true</a>'; assert.equal(V.unlabel(el).textContent.trim(), 'the reason, good to know if true');
@@ -65,36 +70,33 @@ function load(page) {
   // Every jump button leads to a group of its own part.
   for (const b of o.w.document.querySelectorAll('#feedBody [data-gt-jump]')) assert.ok(b.closest('[data-part-body]').contains(o.w.document.getElementById(b.dataset.gtJump)));
   $('#feedBody [data-part="misc"]').click();
-  assert.equal(part('#feedBody', 'main').hidden, true); assert.equal(part('#feedBody', 'misc').hidden, false);
+  assert.equal(part('#feedBody', 'new').hidden, true); assert.equal(part('#feedBody', 'misc').hidden, false);
   assert.equal($('#feedBody [data-part="misc"]').getAttribute('aria-pressed'), 'true');
 
-  // The morning's page: first in Older pages, shown as it was, and one press back to the newest, which opens on Main again.
-  assert.match($('.rest-note').textContent, /Made again, mailed 15:40 SGT\. The page of 08:55 SGT is under Older pages\./);
-  assert.match(o.menu()[1], /Carbon.*Fri 25 Dec, 08:55 SGT/); assert.equal($('#olderPages').value, '');
-  o.older('mail:c1');
+  // The morning's page: one press from Notes & data, and one press back to the newest.
+  assert.match($('.rest-note[data-about]').textContent, /Made again, mailed 15:40 SGT\. Show the page of 08:55 SGT/);
+  $('#feedBody [data-mail="c1"]').click();
   await until(() => /carbon morning/.test(o.body()), 'the morning page');
-  assert.equal($('#feedBody [data-parts]'), null, 'no marker, no split'); assert.match(o.body(), /Old layout line/);
-  assert.equal($('#olderPages').value, 'mail:c1'); assert.match($('.rest-note').textContent, /Earlier page of this day, mailed 08:55 SGT/);
+  assert.match(part('#feedBody', 'misc').textContent, /Old layout line/, 'a page without the marker has the same tabs');
+  assert.equal($('.rest-note').hasAttribute('data-about'), false); assert.match($('.rest-note').textContent, /Earlier page of this day, mailed 08:55 SGT/);
   $('#latestPage').click();
   await until(() => /carbon again/.test(o.body()), 'back to the newest');
-  assert.equal(part('#feedBody', 'misc').hidden, false, 'the part he was reading stays');
-  assert.equal($('#olderPages').value, '');
+  assert.deepEqual(o.open('#feedBody'), ['new'], 'another page opens on New');
 
-  // A page made once has no extra entry and no note.
+  // A page made once has no note.
   o.press('antigravity_opus_writer');
-  assert.equal(o.menu().length, 3, 'no entry of the other button');
   await until(() => /antigravity morning/.test(o.body()), 'Antigravity + Opus');
-  assert.equal(o.menu().length, 3); assert.equal($('#feedBody .rest-note'), null); assert.equal($('#feedBody [data-parts]'), null);
+  assert.equal($('#feedBody .rest-note'), null);
 
-  // The Opus page as data takes the same split.
+  // The Opus page as data has the same tabs.
   o.press('opus');
   await until(() => /Kappa/.test($('#themesBody').textContent), 'Opus page');
-  assert.match(part('#themesBody', 'main').textContent, /Kappa[\s\S]*Key line/); assert.match(part('#themesBody', 'misc').textContent, /Lambda[\s\S]*Left out/);
+  assert.match(part('#themesBody', 'new').textContent, /Kappa/); assert.match($('#themesBody [data-about]').textContent, /Key line/); assert.match(part('#themesBody', 'misc').textContent, /Lambda[\s\S]*Left out/);
   assert.doesNotMatch($('#themesBody').textContent, LABELS);
-  assert.equal(part('#themesBody', 'main').hidden, false); assert.doesNotMatch(part('#themesBody', 'main').textContent, /Lambda|Left out/);
+  assert.deepEqual(o.open('#themesBody'), ['new']); assert.doesNotMatch(part('#themesBody', 'new').textContent, /Lambda|Left out/);
   o.press('carbon');
   await until(() => /carbon again/.test(o.body()), 'Carbon again');
-  assert.equal(part('#feedBody', 'main').hidden, false, 'another page opens on Main');
-  console.log('main and misc view: all checks passed');
+  assert.deepEqual(o.open('#feedBody'), ['new']);
+  console.log('themes tabs by age: all checks passed');
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -97,14 +97,14 @@
     rows = new Map(groups.flatMap((g) => g.items.flatMap((it) => arr(it.att).map((a, i) => [`${it.n}/${i}`, a.row]))));
     const V = window.MacroDeskThemes, count = (gs) => gs.reduce((a, g) => a + g.items.length, 0);
     const jump = (gs) => `<nav class="tt-jump" aria-label="Jump to a group">${gs.map((g) => `<a href="#tt-g-${esc(g.id)}" class="pill">${esc(V ? V.name(g.short || g.label) : g.short || g.label)} <b>${g.items.length}</b></a>`).join('')}<span class="muted small">${count(gs)} items</span></nav>`;
-    const cards = (gs) => gs.map((g) => `<section class="card tt-group" id="tt-g-${esc(g.id)}"><h3>${esc(V ? V.name(g.label) : g.label)} <span class="muted small">${g.items.length}</span></h3>${g.sub ? `<p class="muted small">${esc(g.sub)}</p>` : ''}${g.items.map(item).join('')}</section>`).join('');
+    const cards = (gs, tab) => gs.map((g, i) => `<section class="card tt-group" id="tt-g-${esc(g.id)}">${V?.bare(tab, i) ? '' : `<h3>${esc(V ? V.name(g.label) : g.label)} <span class="muted small">${g.items.length}</span></h3>`}${g.sub ? `<p class="muted small">${esc(g.sub)}</p>` : ''}${g.items.map(item).join('')}</section>`).join('');
     const top = `${evening(p.evening)}${next48(p.next48)}${check(p.check)}${coverage(p.cov)}`, key = p.key ? `<section class="card tt-group"><h3>Key data</h3><p class="small">${text(p.key)}</p></section>` : '';
-    const split = V?.marked?.(groups.map((g) => g.label));
-    const main = split ? groups.filter((g) => !V.misc(g.label)) : groups, misc = split ? groups.filter((g) => V.misc(g.label)) : [];
-    return `<div class="tt-head"><h2 class="sec">${esc(p.title)} <button type="button" id="ttAll" class="ghost linkbtn">Open all sources</button></h2>
-      <p class="muted small">${text(p.basis)}</p>${split ? '' : jump(groups)}</div>
-      ${split ? V.parts(`${p.model || ''}/${p.d || p.date || ''}/${p.effort || ''}`, { n: count(main), html: `${jump(main)}${top}${cards(main)}${key}` }, { n: count(misc), html: `${misc.length > 1 ? jump(misc) : ''}${cards(misc)}${leftOut(p.left)}` })
-        : `${top}${cards(groups)}${key}${leftOut(p.left)}`}`;
+    const tabs = V?.ages(groups), head = `<h2 class="sec">${esc(p.title)} <button type="button" id="ttAll" class="ghost linkbtn">Open all sources</button></h2>
+      <p class="muted small">${text(p.basis)}</p>`;
+    if (!tabs) return `<div class="tt-head">${head}${jump(groups)}</div>${top}${cards(groups)}${key}${leftOut(p.left)}`;
+    // What is not a theme opens with "Notes & data".
+    return `<div class="tt-head" data-about>${head}${top}${key}</div>
+      ${V.parts(`${p.model || ''}/${p.d || p.date || ''}/${p.effort || ''}`, tabs.map((t) => ({ id: t.id, name: t.name, n: count(t.groups), html: `${t.id === 'misc' && t.groups.length > 1 ? jump(t.groups) : ''}${cards(t.groups, t)}${t.id === 'misc' ? leftOut(p.left) : ''}` })))}`;
   }
 
   // The page's own buttons. go(tab, row) opens another tab of the app, at the market of that Attention row.

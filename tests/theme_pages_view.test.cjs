@@ -35,7 +35,7 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   const RealDate = w.Date, at = Date.parse(now);
   w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(at); } static now() { return at; } };
   // The Fable pages sit behind the Older pages menu since 26 Dec 2026; these checks start there.
-  for (const [k, v] of Object.entries({ page: 'fable', ...storage })) w.localStorage.setItem(k, v);
+  for (const [k, v] of Object.entries({ tab: 'olderpages', ...storage })) w.localStorage.setItem(k, v);
   w.matchMedia = () => ({ matches: false, addEventListener() {} });
   w.scrollTo = () => {};
   w.fetch = async () => ({ ok: false, status: 404, json: async () => null, text: async () => '' });
@@ -52,7 +52,7 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   }) };
   w.MacroDeskTechnicals = { render: (el) => { el.innerHTML = '<p>technicals</p>'; } };
   for (const k of ['Vol', 'Positioning']) w['MacroDesk' + k] = { render() {}, unmount() {} };
-  w.eval(read('theme-pages.js')); w.eval(read('app.js'));
+  w.eval(read('themes-view.js')); w.eval(read('theme-pages.js')); w.eval(read('app.js'));
   return world;
 }
 (async () => {
@@ -60,7 +60,7 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   const PAGES = [page('2026-12-24', 'fable', { cov: COV, left: LEFT }), page('2026-12-24', 'opus'), page('2026-12-23', 'opus'), page('2026-12-22', 'opus')];
   const EDITIONS = [old('2026-12-22', 'fable'), old('2026-12-22', 'opus'), old('2026-12-21', 'opus')];
   const o = load('https://desk.test/', { pages: PAGES, editions: EDITIONS }), { d } = o, body = d.querySelector('#themesBody');
-  const dates = (x) => [...x.d.querySelectorAll('#dateSel option')].map((y) => y.value), press = (x, m) => x.d.querySelector(`#modelSeg [data-model="${m}"]`).click();
+  const dates = (x) => [...x.d.querySelectorAll('#dateSel option')].map((y) => y.value), press = (x, m) => { x.d.querySelector('#mainTabs [data-tab="themes"]').click(); x.d.querySelector(`#modelSeg [data-model="${m}"]`).click(); };
   await until(() => d.querySelector('.tt-item'), 'page drawn');
   assert.equal(d.querySelector('[data-tab="themestest"]'), null, 'the test tab is gone');
   assert.match(body.querySelector('.tt-head h2').textContent, /Page of fable, 2026-12-24/);
@@ -68,8 +68,9 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   assert.ok(!o.calls.includes('dash_digest fable 2026-12-24'), 'a day with a page only is not looked up among the editions');
   assert.match(d.querySelector('#digestMeta').textContent, /Viewing 2026-12-24 · loaded 2026-12-24 09:30 SGT.*accepted/);
   assert.equal(d.querySelector('#alertBar').hidden, true, 'a page counts as the edition of the day');
-  assert.deepEqual([...body.querySelectorAll('.tt-group h3')].map((x) => x.textContent), ['New in the last 24 hours 2', 'Second day 1', 'Key data'], 'empty groups are left out');
-  assert.match(body.querySelector('.tt-jump').textContent, /New 2.*Second day 1.*3 items/);
+  assert.deepEqual([...body.querySelectorAll('[data-part]')].map((x) => `${x.textContent}${x.disabled ? ' off' : ''}`), ['New 2', '2nd day 1', '3rd to 5th day 0 off', 'Longer 0 off', 'Misc 0 off']);
+  assert.deepEqual([...body.querySelectorAll('.tt-group h3')].map((x) => x.textContent), ['Key data'], 'the tab says the age, the card does not repeat it');
+  assert.ok(body.querySelector('[data-part-body="misc"]').contains(body.querySelector('#tt-left')) && body.querySelector('[data-about]').contains(body.querySelector('#tt-cov')));
   // Text is escaped, only web links become links.
   assert.equal(body.querySelector('img'), null);
   assert.equal(body.querySelectorAll('a[href^="javascript"]').length, 0);
@@ -101,7 +102,7 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   await until(() => d.querySelector('#scoresBody').textContent.includes('technicals'), 'technicals opened');
   assert.ok(d.querySelector('[data-tab="technicals"]').classList.contains('active'));
   const reads = o.calls.length; one.querySelector('.tt-src').open = true; jumps.length = 0;
-  d.querySelector('[data-tab="themes"]').click();
+  d.querySelector('[data-tab="olderpages"]').click();
   await until(() => jumps.length, 'back on the page');
   assert.deepEqual(jumps, [640]);
   assert.ok(body.querySelector('#tt-1 .tt-src').open, 'the opened sources stay open');
@@ -159,7 +160,7 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   assert.deepEqual(views(), ['New layout', 'As emailed*']);
 
   // A page that cannot be read says so and can be tried again; a page list that cannot be read leaves the old editions, with a note.
-  const e = load('https://desk.test/?view=themestest', { pages: PAGES, editions: EDITIONS, storage: { tab: 'themestest' } }), eb = () => e.d.querySelector('#themesBody').textContent;
+  const e = load('https://desk.test/?view=themestest', { pages: PAGES, editions: EDITIONS }), eb = () => e.d.querySelector('#themesBody').textContent;
   e.fail = 'dash_theme_page';
   await until(() => /Could not load themes/.test(eb()), 'failed page');
   assert.match(e.d.querySelector('#digestMeta').textContent, /Selected page unreadable/);

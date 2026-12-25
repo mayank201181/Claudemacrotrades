@@ -234,18 +234,18 @@
     const V = window.MacroDeskThemes, name = (l) => (V ? V.name(l) : l), short = (l) => SHORT.find(([re]) => re.test(l))?.[1] || name(l);
     const fold = (title, body) => `<details class="card tt-fold"><summary><b>${esc(title)}</b></summary><div class="rich small">${body}</div></details>`;
     const jump = (gs) => `<nav class="tt-jump" aria-label="Jump to a group">${gs.map((g) => `<button type="button" class="pill" data-gt-jump="gt-${key}-${p.groups.indexOf(g)}">${esc(short(g.label))} <b>${g.items.length}</b></button>`).join('')}<span class="muted small">${count(gs)} items</span></nav>`;
-    const cards = (gs) => gs.map((g) => `<section class="card tt-group" id="gt-${key}-${p.groups.indexOf(g)}"><h3>${esc(name(g.label))} <span class="muted small">${g.items.length}</span></h3>${
+    const cards = (gs, tab) => gs.map((g, i) => `<section class="card tt-group" id="gt-${key}-${p.groups.indexOf(g)}">${V?.bare(tab, i) ? '' : `<h3>${esc(name(g.label))} <span class="muted small">${g.items.length}</span></h3>`}${
       flat(g.rest) ? `<div class="muted small">${g.rest.innerHTML}</div>` : ''}${g.items.map((t) => pageItem(t, canGo)).join('')}</section>`).join('');
     const top = p.parts.filter((x) => FOLDS.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('');
     const tail = p.parts.filter((x) => !FOLDS.test(x.label) && !MISC.test(x.label)).map((x) => `<section class="card tt-group"><h3>${esc(x.label)}</h3><div class="tt-text small">${x.body.innerHTML}</div></section>`).join('');
     const unused = p.parts.filter((x) => MISC.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('');
     const more = `<div class="section-grid">${rest.map((s) => fold(s.title || 'Digest', s.html)).join('')}</div>`;
-    const split = V?.marked?.(p.groups.map((g) => g.label));
-    const main = split ? p.groups.filter((g) => !V.misc(g.label)) : p.groups, misc = split ? p.groups.filter((g) => V.misc(g.label)) : [];
-    return `${many ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
-      <div class="tt-head"><h2 class="sec">Themes of the day</h2>${flat(p.lead) ? `<div class="muted small">${p.lead.innerHTML}</div>` : ''}${split ? '' : jump(p.groups)}</div>
-      ${split ? V.parts(`${key}/${r.d || ''}/${r.gmail_id || ''}`, { n: count(main), html: `${jump(main)}${top}${cards(main)}${tail}${more}` }, { n: count(misc), html: `${misc.length > 1 ? jump(misc) : ''}${cards(misc)}${unused}` })
-        : `${top}${cards(p.groups)}${tail}${unused}${more}`}`;
+    const tabs = V?.ages(p.groups), title = many ? `<h2 class="sec">${esc(r.subject)}</h2>` : '';
+    if (!tabs) return `${title}<div class="tt-head"><h2 class="sec">Themes of the day</h2>${flat(p.lead) ? `<div class="muted small">${p.lead.innerHTML}</div>` : ''}${jump(p.groups)}</div>${top}${cards(p.groups)}${tail}${unused}${more}`;
+    // What is not a theme (the closes it rests on, next 48 hours, key data, what was read) opens with "Notes & data".
+    const end = { new: more, misc: unused };
+    return `${title}<div data-about>${flat(p.lead) ? `<div class="muted small">${p.lead.innerHTML}</div>` : ''}${top}${tail}</div>
+      ${V.parts(`${key}/${r.d || ''}/${r.gmail_id || ''}`, tabs.map((t) => ({ id: t.id, name: t.name, n: count(t.groups), html: `${t.id === 'misc' && t.groups.length > 1 ? jump(t.groups) : ''}${cards(t.groups, t)}${end[t.id] || ''}` })))}`;
   }
 
   // The whole edition, or null when it is not in the new layout. r: a dash.feeds row; many: print its subject above it;
