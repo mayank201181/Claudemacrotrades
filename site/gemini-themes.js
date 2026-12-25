@@ -178,7 +178,7 @@
   // Every show, podcast and newsletter that no item used (Mayank, 25 Dec 2026): hundreds of lines, so last and closed until opened.
   const MISC = /^MISCELLANEOUS\b/i;
   const SHORT = [[/^New\b/i, 'New'], [/^Forecasts\b/i, 'Changed forecasts'], [/^Second day/i, 'Second day'], [/^Third to fifth/i, 'Third to fifth day'],
-    [/^Running longer/i, 'Running longer'], [/^Other records/i, 'Records, highs and lows'], [/^Also seen/i, 'Also seen']];
+    [/^Running longer/i, 'Running longer'], [/^Other records/i, 'Records, highs and lows'], [/^Also seen/i, 'Also seen'], [/^Can miss/i, 'Can miss'], [/^Shown before/i, 'Shown before']];
   // One numbered paragraph: number, headline, text, and the small line, which starts at the last line break.
   function numbered(p) {
     if (!/^(P|DIV|LI)$/.test(p.nodeName) || !NUM.test(flat(p))) return null;
@@ -230,18 +230,22 @@
       body.childNodes.length ? `<div class="tt-text gt-body">${body.innerHTML}</div>` : ''}</article>`;
   }
   function pageHtml(p, r, rest, { many, uid, canGo }) {
-    const key = `${String(r.source || 'g').replace(/[^a-z0-9_-]/gi, '')}-${uid}`, total = p.groups.reduce((a, g) => a + g.items.length, 0);
+    const key = `${String(r.source || 'g').replace(/[^a-z0-9_-]/gi, '')}-${uid}`, count = (gs) => gs.reduce((a, g) => a + g.items.length, 0);
     const short = (l) => SHORT.find(([re]) => re.test(l))?.[1] || l;
     const fold = (title, body) => `<details class="card tt-fold"><summary><b>${esc(title)}</b></summary><div class="rich small">${body}</div></details>`;
+    const jump = (gs) => `<nav class="tt-jump" aria-label="Jump to a group">${gs.map((g) => `<button type="button" class="pill" data-gt-jump="gt-${key}-${p.groups.indexOf(g)}">${esc(short(g.label))} <b>${g.items.length}</b></button>`).join('')}<span class="muted small">${count(gs)} items</span></nav>`;
+    const cards = (gs) => gs.map((g) => `<section class="card tt-group" id="gt-${key}-${p.groups.indexOf(g)}"><h3>${esc(g.label)} <span class="muted small">${g.items.length}</span></h3>${
+      flat(g.rest) ? `<div class="muted small">${g.rest.innerHTML}</div>` : ''}${g.items.map((t) => pageItem(t, canGo)).join('')}</section>`).join('');
+    const top = p.parts.filter((x) => FOLDS.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('');
+    const tail = p.parts.filter((x) => !FOLDS.test(x.label) && !MISC.test(x.label)).map((x) => `<section class="card tt-group"><h3>${esc(x.label)}</h3><div class="tt-text small">${x.body.innerHTML}</div></section>`).join('');
+    const unused = p.parts.filter((x) => MISC.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('');
+    const more = `<div class="section-grid">${rest.map((s) => fold(s.title || 'Digest', s.html)).join('')}</div>`;
+    const V = window.MacroDeskThemes, split = V?.marked?.(p.groups.map((g) => g.label));
+    const main = split ? p.groups.filter((g) => !V.misc(g.label)) : p.groups, misc = split ? p.groups.filter((g) => V.misc(g.label)) : [];
     return `${many ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
-      <div class="tt-head"><h2 class="sec">Themes of the day</h2>${flat(p.lead) ? `<div class="muted small">${p.lead.innerHTML}</div>` : ''}
-        <nav class="tt-jump" aria-label="Jump to a group">${p.groups.map((g, i) => `<button type="button" class="pill" data-gt-jump="gt-${key}-${i}">${esc(short(g.label))} <b>${g.items.length}</b></button>`).join('')}<span class="muted small">${total} items</span></nav></div>
-      ${p.parts.filter((x) => FOLDS.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('')}
-      ${p.groups.map((g, i) => `<section class="card tt-group" id="gt-${key}-${i}"><h3>${esc(g.label)} <span class="muted small">${g.items.length}</span></h3>${
-        flat(g.rest) ? `<div class="muted small">${g.rest.innerHTML}</div>` : ''}${g.items.map((t) => pageItem(t, canGo)).join('')}</section>`).join('')}
-      ${p.parts.filter((x) => !FOLDS.test(x.label) && !MISC.test(x.label)).map((x) => `<section class="card tt-group"><h3>${esc(x.label)}</h3><div class="tt-text small">${x.body.innerHTML}</div></section>`).join('')}
-      ${p.parts.filter((x) => MISC.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('')}
-      <div class="section-grid">${rest.map((s) => fold(s.title || 'Digest', s.html)).join('')}</div>`;
+      <div class="tt-head"><h2 class="sec">Themes of the day</h2>${flat(p.lead) ? `<div class="muted small">${p.lead.innerHTML}</div>` : ''}${split ? '' : jump(p.groups)}</div>
+      ${split ? V.parts(`${key}/${r.d || ''}/${r.gmail_id || ''}`, { n: count(main), html: `${jump(main)}${top}${cards(main)}${tail}${more}` }, { n: count(misc), html: `${jump(misc)}${cards(misc)}${unused}` })
+        : `${top}${cards(p.groups)}${tail}${unused}${more}`}`;
   }
 
   // The whole edition, or null when it is not in the new layout. r: a dash.feeds row; many: print its subject above it;

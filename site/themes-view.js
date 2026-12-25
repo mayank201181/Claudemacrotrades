@@ -53,5 +53,27 @@
     div.appendChild(root.cloneNode(true));
     return { groups: groups.filter((g) => g.links.length), body: div.innerHTML };
   }
-  window.MacroDeskThemes = { split };
+  // Main and Misc inside a Themes page (his ask, 25 Dec 2026). The marker is the page's own heading "Can miss": that group,
+  // the records under "Other records" and the list "Miscellaneous" go to Misc, all else to Main. A page without it is not split.
+  const CAN_MISS = /^can miss\b/i, MISC = /^(?:can miss|other records|miscellaneous)\b/i;
+  const marked = (labels) => labels.some((l) => CAN_MISS.test(l || ''));
+  const misc = (label) => MISC.test(label || '');
+  // A page opens on Main; while it stays on screen, a refresh keeps the part he is reading.
+  let kept = { key: '', part: 'main' };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  function parts(key, main, other) {
+    if (kept.key !== key) kept = { key, part: 'main' };
+    const all = [['main', 'Main', main], ['misc', 'Misc', other]];
+    return `<div data-parts="${esc(key)}"><div class="seg tt-parts" role="group" aria-label="Part of the page">${all.map(([id, name, x]) =>
+      `<button type="button" data-part="${id}" class="${kept.part === id ? 'active' : ''}" aria-pressed="${kept.part === id}">${name} <small>${x.n}</small></button>`).join('')}</div>${
+      all.map(([id, , x]) => `<div data-part-body="${id}"${kept.part === id ? '' : ' hidden'}>${x.html}</div>`).join('')}</div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('[data-part]'), box = b?.closest('[data-parts]');
+    if (!box) return;
+    kept = { key: box.dataset.parts, part: b.dataset.part };
+    box.querySelectorAll('[data-part]').forEach((x) => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
+    box.querySelectorAll('[data-part-body]').forEach((x) => { x.hidden = x.dataset.partBody !== b.dataset.part; });
+  });
+  window.MacroDeskThemes = { split, marked, misc, parts };
 })();

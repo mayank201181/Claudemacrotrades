@@ -419,6 +419,23 @@
 
   // ---------- chrome ----------
   const canOpenAnalogs = () => ANALOGS ? analogApproved : (!SHARE || ALL) && !!state.index;
+  // A page made again on the same day (his ask, 25 Dec 2026): its button shows the newest mail, the earlier ones of the
+  // day on screen are the first entries of Older pages.
+  let dayPages = { model: '', rows: [], shown: '' };
+  const mailTime = (r) => sgtTime(r.sent_at).slice(11);
+  const mailed = (r) => `${dayLabel(r.d).replace(',', '')}, ${mailTime(r)}`;
+  function drawOlder(older) {
+    older.querySelectorAll('[data-mail]').forEach((o) => o.remove());
+    const at = older.options[1] || null;
+    for (const r of dayPages.rows.slice(1)) {
+      const o = document.createElement('option');
+      o.value = `mail:${r.gmail_id}`; o.dataset.mail = ''; o.textContent = `${SOURCE_NAME[r.source] || r.source}, ${mailed(r)}`;
+      older.insertBefore(o, at);
+    }
+    const old = dayPages.rows.slice(1).some((r) => r.gmail_id === dayPages.shown);
+    older.value = ['fable', 'gemini'].includes(state.model) ? state.model : old ? `mail:${dayPages.shown}` : '';
+    older.classList.toggle('active', !!older.value);
+  }
   function syncChrome() {
     // A browser may still have a button saved that is gone or that this tab does not have.
     if (!SHARE) state.model = ownThemes() ? state.page : state.book;
@@ -433,8 +450,8 @@
     });
     const older = $('#olderPages');
     older.hidden = !own;
-    older.value = ['fable', 'gemini'].includes(state.model) ? state.model : '';
-    older.classList.toggle('active', !!older.value);
+    if (dayPages.model !== state.model) dayPages = { model: state.model, rows: [], shown: '' };
+    drawOlder(older);
     // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
     const grp = groupOf(state.tab);
     for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp; }
@@ -503,7 +520,12 @@
     state.date = null; state.open.clear(); syncChrome(); render();
   }
   document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => pickModel(b.dataset.model)));
-  $('#olderPages').onchange = (e) => { if (e.target.value) pickModel(e.target.value); };
+  $('#olderPages').onchange = (e) => {
+    const v = e.target.value;
+    if (v && !v.startsWith('mail:')) return pickModel(v);
+    if (!v && !dayPages.shown) return;
+    dayPages.shown = v.slice(5); render();
+  };
   if (!DESK_OK()) document.querySelectorAll('#tradeSeg button').forEach((b) => { if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = true; });
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
 
@@ -843,7 +865,17 @@
     $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${esc(s)}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
     $('#sourceSeg').hidden = sources.length < 2;
     document.querySelectorAll('#sourceSeg button').forEach((b) => (b.onclick = () => { fs.source = b.dataset.src; renderFeed(family); }));
-    const parts = rows.filter((r) => r.source === src);
+    let parts = rows.filter((r) => r.source === src);
+    let which = '';
+    if (view !== family) {
+      parts = [...parts].sort((a, b) => String(b.sent_at).localeCompare(String(a.sent_at)));
+      const old = parts.slice(1).find((r) => r.gmail_id === dayPages.shown);
+      dayPages = { model: state.model, rows: parts, shown: old ? old.gmail_id : '' };
+      drawOlder($('#olderPages'));
+      if (old) which = `<p class="note rest-note">Earlier page of this day, mailed ${esc(mailTime(old))}. <button type="button" class="linkbtn" id="latestPage">Show the latest</button></p>`;
+      else if (parts.length > 1) which = `<p class="note rest-note">Made again, mailed ${esc(mailTime(parts[0]))}. The page of ${esc(mailTime(parts[1]))} is under Older pages.</p>`;
+      parts = [old || parts[0]];
+    }
     const listed = Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
     delivery(family, fs.index, key, rows, active, `Viewing ${SOURCE_NAME[src] || src} · ${key}${listed}`);
     const qOnly = family === 'takeaways' && state.tab === 'questions';
@@ -853,7 +885,11 @@
       $('#feedBody').innerHTML = `<div class="card empty">${qOnly ? 'No questions section' : 'No displayable sections'} in this edition.</div>`;
       return;
     }
-    if (family === 'takeaways' && state.tab === 'themes') { $('#feedBody').innerHTML = parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>'; return; }
+    if (family === 'takeaways' && state.tab === 'themes') { 
+      $('#feedBody').innerHTML = which + (parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>');
+      const latest = $('#latestPage'); if (latest) latest.onclick = () => { dayPages.shown = ''; renderFeed(family); };
+      return;
+    }
     $('#feedBody').innerHTML = (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r) => `
       ${parts.length > 1 ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
       ${r.intro && !qOnly ? `<div class="card rich small" style="margin-bottom:12px">${r.intro}</div>` : ''}
