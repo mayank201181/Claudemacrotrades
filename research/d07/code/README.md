@@ -1,0 +1,68 @@
+# D07 · Reading and reproducing the scan
+
+[Ranked scan](../stands_out.md) · [Digest](../codex_research.json) · [Task at the pinned commit](https://github.com/mayank201181/Claudemacrotrades/blob/d9df1289bca7b78c986909bf65a50d5109ee8760/astra_tasks/D07_daily_2026-12-21.md)
+
+**Market cutoff · Friday 18 December 2026, 17:00 New York** (22:00 UTC, Saturday 06:00 Singapore). The public files were fetched on 21 December UTC. The notes identify earlier marks, subsequent corrections, post-close commentary and reconstructed estimates. A dated observation can be in a later, revised archive. For events still ahead, the reference state can change at the next close. Monday’s 17:00 NY close is 22:00 UTC on 21 December.
+
+The ranking is a judgment about the coming week. The sample behind a digest headline is its own denominator. The data can include several observations from the same run, announcement or risk episode. A single market move can appear in more than one topic. The tables describe historical paths. They do not measure independent bets or include bid–offer, option prices or hedging costs.
+
+## Evidence map
+
+Each state page links to the complete event and reference rows, conditional counts, means, medians, directions and nearest observations. The ledger columns identify entry, exit, quote convention and clock. Use the source receipts below for timestamps and hashes. The common [market receipts](market_sources.csv) supply prices, yield curves, CFTC reports and a versioned news index. The [market](market_coverage.csv) and [reference](reference_coverage.csv) coverage tables give date ranges, normalized SHA-256 hashes, overlap checks and last marks. Under the archived calendar records, a missing forecast is blank.
+
+| Topic | Detail | Splits and nearest | Receipts |
+| --- | --- | --- | --- |
+| 1 · CNH | [Wording, clocks and trend](t01_audit.md) | [CNH and CNY](t01_states.md) | [Sources](t01_sources.csv) |
+| 2 · Chips | [Policy timeline and scanner](t02_tape.md) | [Five assets](t02_states.md) | [Sources](t02_sources.csv) |
+| 3 · Korea | [Sale size and interim losses](t03_korea.md) | [KOSPI and USDKRW](t03_states.md) | [Sources](t03_sources.csv) |
+| 4 · CFTC | [Actual Tuesday and publication clocks](t04_trend.md) | [Nine markets](t04_states.md) | [Sources](t04_sources.csv) |
+| 5 · Oil | [Attack selection, calendar and rolls](t05_audit.md) | [Brent and WTI](t05_states.md) | [Sources](t05_sources.csv) |
+| 6 · Dollar | [Spread and price clocks](t06_spreads.md) | [DXY and EURUSD](t06_states.md) | [Sources](t06_sources.csv) |
+| 7 · Bank Indonesia | [Decisions, poll and local fixes](t07_bi.md) | [USDIDR and 10y](t07_states.md) | [Sources](t07_sources.csv) |
+| 8 · Asia hikes | [Hike chronology and sensitivity](t08_audit.md) | [Seven currencies, basket and DXY](t08_states.md) | [Sources](t08_sources.csv) |
+| 9 · India | [Breakout bounds and RBI auction dates](t09_audit.md) | [USDINR](t09_states.md) | [Sources](t09_sources.csv) |
+| 10 · Asia releases | [Timing, inputs and matched errors](t10_evidence.md) | [Taiwan](t10_taiwan.csv) · [Malaysia](t10_malaysia.csv) | [Sources](t10_sources.csv) |
+| 11 · Gold | [Entry and fixed-contract checks](t11_gold.md) | [Gold](t11_states.md) | [Sources](t11_sources.csv) |
+| 12 · UK and Australia | [Revision and minutes evidence](t12_releases.md) | [FX and gilt](t12_states.md) | [Sources](t12_sources.csv) |
+
+## Mark conventions
+
+- **NY FX.** The default closing mark is 17:00 New York. [markets.py](markets.py) maps OANDA daily bars stamped at 17:00 on the open to the following local date, keeping weekdays and dropping 25 December and 1 January. Yahoo hourly bars starting at 16:00 NY supply recent closing indications. Quote direction is as printed. Topic 4 converts JPY and MXN to USD per unit of local currency. Historical archives may include stale intraday quotes.
+- **Earlier FX.** EURUSD, USDJPY and AUDUSD use the last minute bar in the hour before 17:00 NY during 1999–2004. The [clock checks](market_clocks.csv) compare 11:00, noon and 13:00 with H.10 separately by year and daylight regime. Noon is closest in all 36 cases. GBPUSD and USDMXN daily data before 2005 include zero-range snapshots with uncertain closing time.
+- **Asian references.** Historical KRW, TWD, INR, MYR and THB use H.10 noon NY. IDR and PHP use the ratio of two contemporaneous ECB reference rates against EUR. These are indicative fixings. KRW and TWD switch on 1 December 2026 to Yahoo NY closes. INR, MYR and THB switch on 14 December to the last available hourly bar ending by 17:00 NY, with hours in the coverage tables. IDR and PHP use the ECB crosses through 17 December. All seven end with an observed 16:00–17:00 NY bar on Friday. Where a topic uses a different fixing, its note specifies the series.
+- **Yields.** CMT uses H.15 plus Treasury for 2026, comparing the overlap. [curves.py](curves.py) uses the Fed staff fitted par real yield before January 2003, then 10y inflation-indexed CMT. Domestic 2y inputs mix sovereign par, reference and zero yields. The euro series switches from Bundesbank WT3401 to the ECB AAA spot curve in 2005. UK, Japan and euro area last observations are 17 December, stale by 1 day. Canada and Australia end 16 December, stale by 2 days. A valuation date can precede official publication.
+- **Other prices.** DXY uses the daily DX-Y.NYB proxy. The [hourly comparison in topic 6](t06_spreads.md#new-york-clocks) puts it closest to 15:00 NY. Keep the later 17:00 NY indication separate. Use prior-day US controls and CFTC publications for daily DXY states. Cash indices use local price returns. The KOSPI source is the longer Naver history, checked against the overlapping Yahoo series. The maximum absolute difference in the coverage file concerns old data. The [Korea note](t03_korea.md) documents how the choice affects episodes. WTI, Brent and gold use unadjusted nearby futures. Quoted returns can include roll gaps. WTI retains 20 April 2020 on its calendar and in arithmetic means. Non-positive prices are unavailable for log-based state calculations. The Brent splice uses dated simultaneous observations and later active sessions absent from BZ=F. The oil note identifies the prompt contract around expiry.
+- **News.** Event dates come from public reports and dated archives. A day-only headline does not establish the first intra-day alert. The notes separate statements, policy acts and press coverage, identify ambiguous dates and distinguish scheduled releases from reports about them. Calendar forecasts proxy for expectations only in the indicated samples. Historical vintages and contributor counts can be missing.
+
+## C12 state and event clocks
+
+[common.py](common.py) imports the pinned [C12 price-state code](https://github.com/mayank201181/Claudemacrotrades/blob/ba4d863e9534369c48c5da76053eee7df9c95d18/research/c12/code/fx.py). It adapts C12 conditioning and neighbour calculations through [D06](https://github.com/mayank201181/Claudemacrotrades/tree/c1de7ecf3bbf1a9045e678c2fc3b257077ca85c9/research/d06/code) to the quoted direction, signed yield changes and multiple outcome horizons. [assemble.py](assemble.py) compares the regenerated 15 CNH entry and exit dates, moving averages, 21-session moves and returns to D06. The Treasury and Brent readers incorporate [D05](https://github.com/mayank201181/Claudemacrotrades/blob/5c360926425611cf7117ed200e3d19459bcc9025/research/d05/code/prices.py).
+
+1. **Origin.** The last observed close before an event ends the pre-event state. A calendar window can start on that mark. A signal requiring a close, such as a breakout or sale streak, uses the previous observation for the standard state and measures subsequent performance from the signal close. The named event and horizon fields prevail in every ledger. A subsequent session is a new observed mark on that calendar. Position-report horizons use calendar weeks. A missing outcome is absent from the relevant denominator. A dash is unavailable.
+2. **Moves.** Five and 21 observations measure percentage price changes or yield changes in bp. Standardized size subtracts the mean of the preceding 252 such moves and divides by their sample SD. Arithmetic 50- and 200-mark means include the reference close. Equality joins the lower bucket. Realized volatility uses the trailing 20 log changes for prices or bp changes for yields, annualized by √252, relative to the median of the preceding 252 estimates. Split files retain exact zeros and the additional non-positive bucket. Overlapping buckets must not be summed.
+3. **Rates.** The standard control is the US 2y yield. Where a topic uses a domestic series, the event rows record its date. An early asset mark moves the US control cutoff back a calendar day. Require a yield observation within five calendar days and at most 12 and 40 calendar days between the endpoints of its 5- and 21-mark changes. A missing control is on neither side.
+4. **Futures.** Futures-only long less short. Financial futures use leveraged funds and commodities use managed money. The [contract codes](markets.py) cover EUR, JPY, GBP, MXN, AUD, EURGBP, sparse offshore RMB, DXY, Nasdaq Mini, WTI, NYMEX Brent Last Day and COMEX gold. A net refers to the named contract even on a USD-first quote. No direct net is imputed for an absent contract. Offshore RMB and EURGBP observations older than ten days are suppressed. For the three-year percentile, count values strictly below plus half the equal values, divided by all observations in the trailing three calendar years including the latest. Require 52 observations. A weekly change requires positions 4–10 days apart.
+5. **Publication.** [C12 release calendar](https://github.com/mayank201181/Claudemacrotrades/blob/ba4d863e9534369c48c5da76053eee7df9c95d18/research/c12/code/tff_calendar.csv) through 14 December. Apply that weekly schedule to the added CFTC series, delaying revised 26 March 2019 MXN, Nasdaq Mini and gold to 3 April. For 16 December 2026 positions use 18 December publication. Wednesday replaces Monday in the current week's historic rank and weekly comparison only after release. Local, settlement and NY noon marks precede the usual 15:30 NY publication. The last public net can be old after shutdowns. The report and usable dates are separate fields. Topic 4 alone uses the later disclosed rank to identify an episode by its position date. It also reports outcomes from the next session after release.
+   Gold extends the shared calendar using 46 dated CFTC futures-only reports from 1 September 2009 through 13 July 2010. All 46 long, short and open-interest fields match the historical archive. Four footers were absent or inconsistent with the observation date (6 and 13 October 2009, 9 February and 2 March 2010). Keep them out of earlier public states. The 15 December 2009 report, posted 18 December, has a valid net and change but only 14 usable observations for a rank. For consistency with C12, the code admits older backfilled history on 3 December 2010.
+
+6. **Nearest observations.** Compute sample-SD-scaled differences within the named sample. Average squared differences within each of five groups, then take the square root of their equally weighted mean. Groups cover moves and standardized size, both trends, yield changes, futures positioning, and RV plus five-session DXY. Skip target gaps, constants and duplicate 2y changes for the 2y yield itself. DXY omits its own second copy. A missing comparison field costs one squared standardized unit. Require at least three measured groups, an earlier pre-close and complete outcomes. Keep the seven lowest distances, ten for Korea, breaking ties by more recent pre-close. The return size and direction do not enter the distance. Sparse panels can have fewer matches.
+
+## Verification and replay
+
+Use Python 3.12 from this checkout’s research/d07 directory. The [requirements](requirements.txt) pin the build versions. The task commit must be present locally. The offline verifier needs no raw cache or network.
+
+```bash
+python -m pip install -r code/requirements.txt
+PYTHONDONTWRITEBYTECODE=1 python code/check.py
+```
+
+[check.py](check.py) verifies the task SHA-256 against both the pinned Git blob and the working file. It checks source domains, timestamps, digest shape, local links and chart files. It reconstructs conditional counts, directions, means, medians and nearest dates from the published event rows and independently checks the headline arithmetic.
+
+To rebuild, use a separate scratch directory outside the repository. [rebuild.sh](rebuild.sh) verifies the task first, reads the pinned research files from Git and fetches any missing code commits from origin. It runs the data readers, each topic, the report assembler and offline verifier. The Indonesia PDF cross-check uses `pdftotext` when available. No credentials or database are required.
+
+```bash
+export D07_WORK="$(mktemp -d -t d07-inputs.XXXXXXXX)"
+bash code/rebuild.sh
+```
+
+Use the same D07_WORK for repeated runs. With the original files, `python code/check.py --cache` also verifies the exact payload hashes against all source receipts. Downloaded inputs, extracted archives, normalized daily market histories and intermediate topic fragments stay there. Source timestamps and hashes in this directory identify the 21 December retrieval. A later download can have revised data, changed metadata, a shorter rolling window or a missing file. Immutable payloads and normalized market panels are checked against the frozen receipts. If a check fails, investigate the source change and use the dated input if available. The offline verifier remains usable even if a provider withdraws a file.

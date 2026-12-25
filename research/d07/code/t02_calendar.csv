@@ -1,0 +1,64 @@
+day,kind,bias,description,clock,docs,wire,vote,study
+2018-04-16,Licence,Tighter,ZTE supply ban,Day,,01cc9a724c94,,
+2018-07-13,Licence,Easier,ZTE ban lifted,Day,,0e6c2d4358b1,,
+2018-07-31,List,Tighter,CETC units including Hebei Semiconductor,FR,2018-16474,,,
+2018-10-29,List,Tighter,Fujian Jinhua,FR,2018-23693,4b9af5c002f8,,
+2019-05-15,List,Tighter,Huawei and affiliates,Day,2019-10616,12cbf8c30af6,,E01
+2019-05-20,Rule,Easier,Huawei temporary licence,FR,2019-10829,a8854f2140f3,,
+2019-06-21,List,Tighter,Sugon and Haiguang,FR,2019-13245,,,
+2019-08-19,List + rule,Mixed,Huawei affiliates added and licence extended,FR,2019-17921 2019-17920,90b3f26f6c75,,
+2020-04-27,Rule,Tighter,Military end use including lithography materials,FR,2020-07241,,,
+2020-05-15,Rule,Tighter,Huawei foreign direct product restriction,FR,2020-10856 2020-10614,7db36508bd3b,,E02
+2020-08-17,List + rule,Tighter,Huawei affiliates and foreign chip supply,FR,2020-18213,29bf3afa9157,,
+2020-09-26,Licence,Tighter,SMIC supplier restrictions reported,Day,,5c887b608f19,,
+2020-12-18,List,Tighter,SMIC and affiliates,FR,2020-28031,e5e753fbe25e,,E03
+2021-04-08,List,Tighter,Phytium and supercomputing entities,FR,2021-07400,dec7cd7a94ec,,
+2021-06-08,Chamber,Bill,Senate China competition bill,Day,,c0f637cb8b7b,Senate S1260 68 32,
+2021-07-09,List,Tighter,Hangzhou Hualan Microelectronics,FR,2021-14656,71bc63d9cf41,,
+2021-11-24,List,Tighter,New H3C Semiconductor and others,FR,2021-25808,7dffd5ad0c16,,
+2021-12-16,List,Tighter,Jingjia and AisinoChip,FR,2021-27406,b571519d42d4,,
+2022-02-04,Chamber,Bill,House chip funding package,Day,,3fbfa2e45540,House HR4521 222 210,
+2022-03-28,Chamber,Bill,Senate chip funding package,Day,,db85cb058303,Senate HR4521 68 28,
+2022-04-27,Chamber,Bill,House semiconductor supply materials bill,Day,,,House HR7372 414 9,
+2022-07-27,Chamber,Bill,Senate CHIPS passage,Day,,79a32d994f62,Senate HR4346 64 33,
+2022-07-28,Chamber,Bill,House CHIPS passage,Day,,2747dbe46686,House HR4346 243 187,
+2022-08-12,Rule,Tighter,Gate-all-around design software and substrates,FR,2022-17125,,,
+2022-08-31,Licence,Tighter,Nvidia A100 and H100 disclosure,Disclosure,,7356fd268fa1,,E04
+2022-10-07,Rule,Tighter,Advanced computing and chip equipment,FR,2022-21658,b0d5a9501701,,E05
+2022-12-15,List,Tighter,YMTC and Cambricon,FR,2022-27151,e3146abc389f,,
+2023-01-17,Rule,Tighter,Controls extended to Macau,FR,2023-00888,,,
+2023-03-02,List,Tighter,Inspur and Loongson,FR,2023-04558,1c398265cdb1,,
+2023-04-12,List,Tighter,Avtex and other suppliers to Russia,FR,2023-07840,,,
+2023-06-12,List,Tighter,Shanghai Supercomputing Technology,FR,2023-12726,,,
+2023-10-06,List,Tighter,Integrated circuit supply to Russia,FR,2023-22536,,,
+2023-10-13,Rule,Easier,Samsung and SK hynix China authorisations,FR,2023-22873,,,
+2023-10-17,List + rule,Tighter,Biren and updated chip and equipment controls,FR,2023-23048 2023-23049 2023-23055,,,E10
+2023-11-17,List,Tighter,Si2 Microsystems and supply to Russia,FR,2023-25684,,,
+2024-03-12,Rule,Technical,Radiation-hardened chip clarification,FR,2024-05267,,,
+2024-03-29,Rule,Technical,Advanced computing corrections,FR,2024-07004,,,
+2024-04-10,List,Tighter,Chinese military procurement and Biren alias,FR,2024-07760,abd1142fd646,,
+2024-05-07,Licence,Tighter,Intel and Qualcomm Huawei licences revoked,Day,,77848ac7c4cb,,
+2024-05-09,List,Tighter,CETC Chip Technology,FR,2024-10485,,,
+2024-09-05,Rule,Tighter,Semiconductor and quantum controls,FR,2024-19633,,,
+2024-09-23,Chamber,Bill,House Building Chips in America Act,Day,,,House S2228 257 125,
+2024-09-30,Rule,Easier,Data centre end-user authorisation,FR,2024-22587,e8be32d47c32,,
+2024-12-02,List + rule,Tighter,High-bandwidth memory and equipment package,FR,2024-28267 2024-28270,3b9ebc790873,,E13
+2024-12-26,Rule,Technical,Advanced technology corrections,FR,2024-30723,,,
+2025-01-13,Rule,Tighter,AI diffusion framework,FR,2025-00636,bfe3f216aa5b,,E15
+2025-01-15,List + rule,Tighter,Foundry checks and associated listings,FR,2025-00711 2025-00480 2025-00704,00fa0ebf1d16,,
+2025-02-11,Rule,Technical,Advanced computing licence correction,FR,2025-02655,,,
+2025-03-25,List,Tighter,Inspur units and Chinese IC design suppliers,FR,2025-05427 2025-05426,71ea18ab885c,,
+2025-04-15,Licence,Tighter,Nvidia H20 disclosure,Disclosure,,3c86ee734521,,E17
+2025-05-13,Rule,Easier,US announces AI diffusion rescission,Day,,,,L01
+2025-07-03,Licence,Easier,Chip design software restrictions lifted in news,Day,,5745ae3ed754,,
+2025-08-29,Rule,Tighter,China fab waiver revocation for Korean firms,FR,2025-16735,0c58ba76c1d5,,
+2025-09-12,List,Tighter,Fudan Microelectronics and other entities,FR,2025-17893,,,
+2025-12-08,Licence,Easier,H200 China sales policy announced,Disclosure,,704b8ce65445,,L03
+2026-01-12,Chamber,Bill,House Remote Access Security Act,Day,,,House HR2683 369 22,
+2026-01-13,Rule,Easier,H200 case-by-case rule,FR,2026-00789,b6b46a441a13,,
+2026-04-07,Rule,Easier,IC designer application deadline extended,FR,2026-06851,,,
+2026-07-10,Rule,Easier,UAE advanced computing relaxation,FR,2026-14132,dca9b27122e4,,
+2026-11-16,Rule,Tighter,Overseas remote compute access,FJ9853859,2026-23529,,,
+2026-11-23,List,Tighter,Megaspeed in Malaysia Singapore and Thailand,FJ9864964,2026-23999,,,
+2026-12-14,Rule,Tighter,Quantum and chip technology licensing,FJ9893134,2026-25447,,,
+2026-12-18,List,Tighter,Megaspeed International Indonesia report,FJ9901089 FJ9901111,,,,

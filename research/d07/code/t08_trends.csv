@@ -1,0 +1,271 @@
+definition,dxy_prior,asset,entry,end,n,median,mean,up,down,flat,opposite_dxy
+Primary,All,Asia,last before,20 common sessions strictly after,19,0.2748248096,0.00914920957,11,8,0,16
+Primary,All,IDR,last before,20 common sessions strictly after,19,0.9941551512,0.7014330073,13,6,0,16
+Primary,All,PHP,last before,20 common sessions strictly after,19,1.086964928,0.3086554942,11,8,0,14
+Primary,All,TWD,last before,20 common sessions strictly after,19,-0.4019789734,-0.4424394928,7,12,0,14
+Primary,All,KRW,last before,20 common sessions strictly after,19,0.04221190376,-0.01738161714,10,9,0,15
+Primary,All,MYR,last before,20 common sessions strictly after,19,-0.1534472723,-0.3154930648,8,10,1,15
+Primary,All,THB,last before,20 common sessions strictly after,19,0.3519061584,0.1573274072,11,8,0,16
+Primary,All,INR,last before,20 common sessions strictly after,19,-0.04657661854,-0.3413541879,9,10,0,16
+Primary,All,DXY,last before,20 common sessions strictly after,19,-0.01175962719,0.2590692072,9,10,0,
+Primary,All,Asia_from_first,first on or after,20 common sessions strictly after,19,0.2667977025,0.1037760594,11,8,0,
+Primary,All,equal_at_entry,last before,20 common sessions strictly after,19,0.2731293783,0.007249649436,11,8,0,16
+Primary,Above 50,Asia,last before,20 common sessions strictly after,7,0.2370756849,-0.3723103428,4,3,0,6
+Primary,Above 50,IDR,last before,20 common sessions strictly after,7,0.09910463224,0.05447146974,4,3,0,6
+Primary,Above 50,PHP,last before,20 common sessions strictly after,7,-0.9853268347,-0.1436100953,3,4,0,5
+Primary,Above 50,TWD,last before,20 common sessions strictly after,7,-0.4340567613,-0.4362032852,3,4,0,5
+Primary,Above 50,KRW,last before,20 common sessions strictly after,7,0.3016764923,-0.5400737083,4,3,0,6
+Primary,Above 50,MYR,last before,20 common sessions strictly after,7,-0.1800382581,-0.5835550675,2,5,0,6
+Primary,Above 50,THB,last before,20 common sessions strictly after,7,-0.5344995141,-0.1366560946,3,4,0,5
+Primary,Above 50,INR,last before,20 common sessions strictly after,7,-0.3138337936,-0.8514784321,2,5,0,6
+Primary,Above 50,DXY,last before,20 common sessions strictly after,7,1.23825267,0.3176517948,4,3,0,
+Primary,Above 50,Asia_from_first,first on or after,20 common sessions strictly after,7,0.07881004891,-0.2347575388,4,3,0,
+Primary,Above 50,equal_at_entry,last before,20 common sessions strictly after,7,0.2391006616,-0.3767293162,4,3,0,6
+Primary,At/below 50,Asia,last before,20 common sessions strictly after,12,0.7206507289,0.2316672818,7,5,0,10
+Primary,At/below 50,IDR,last before,20 common sessions strictly after,12,1.151216169,1.078827238,9,3,0,10
+Primary,At/below 50,PHP,last before,20 common sessions strictly after,12,1.107129954,0.572477088,8,4,0,9
+Primary,At/below 50,TWD,last before,20 common sessions strictly after,12,-0.3754486633,-0.4460772806,4,8,0,9
+Primary,At/below 50,KRW,last before,20 common sessions strictly after,12,-0.01139172686,0.2875221027,6,6,0,9
+Primary,At/below 50,MYR,last before,20 common sessions strictly after,12,0.1313197636,-0.1591235632,6,5,1,9
+Primary,At/below 50,THB,last before,20 common sessions strictly after,12,0.5908219806,0.3288177832,8,4,0,11
+Primary,At/below 50,INR,last before,20 common sessions strictly after,12,0.256150425,-0.04378171203,7,5,0,10
+Primary,At/below 50,DXY,last before,20 common sessions strictly after,12,-0.3768659181,0.2248960311,5,7,0,
+Primary,At/below 50,Asia_from_first,first on or after,20 common sessions strictly after,12,0.9015673081,0.3012539916,7,5,0,
+Primary,At/below 50,equal_at_entry,last before,20 common sessions strictly after,12,0.7221501498,0.2312373794,7,5,0,10
+Primary,Above 200,Asia,last before,20 common sessions strictly after,9,0.2748248096,0.09655268498,5,4,0,8
+Primary,Above 200,IDR,last before,20 common sessions strictly after,9,0.09910463224,-0.04359553313,5,4,0,8
+Primary,Above 200,PHP,last before,20 common sessions strictly after,9,1.694205312,0.9110817765,6,3,0,7
+Primary,Above 200,TWD,last before,20 common sessions strictly after,9,-0.4340567613,-0.2406154204,4,5,0,7
+Primary,Above 200,KRW,last before,20 common sessions strictly after,9,0.3016764923,0.2070119806,5,4,0,8
+Primary,Above 200,MYR,last before,20 common sessions strictly after,9,-0.1800382581,-0.0361268863,3,6,0,8
+Primary,Above 200,THB,last before,20 common sessions strictly after,9,1.027296742,0.6808275427,6,3,0,7
+Primary,Above 200,INR,last before,20 common sessions strictly after,9,-1.312910284,-0.8276827504,3,6,0,8
+Primary,Above 200,DXY,last before,20 common sessions strictly after,9,1.23825267,0.01755130471,5,4,0,
+Primary,Above 200,Asia_from_first,first on or after,20 common sessions strictly after,9,0.2667977025,0.08714055098,5,4,0,
+Primary,Above 200,equal_at_entry,last before,20 common sessions strictly after,9,0.2731293783,0.09298581564,5,4,0,8
+Primary,At/below 200,Asia,last before,20 common sessions strictly after,10,0.4533100275,-0.06951391829,6,4,0,8
+Primary,At/below 200,IDR,last before,20 common sessions strictly after,10,1.61492874,1.371958694,8,2,0,8
+Primary,At/below 200,PHP,last before,20 common sessions strictly after,10,0.1692963564,-0.23352816,5,5,0,7
+Primary,At/below 200,TWD,last before,20 common sessions strictly after,10,-0.3754486633,-0.624081158,3,7,0,7
+Primary,At/below 200,KRW,last before,20 common sessions strictly after,10,-0.01139172686,-0.2193358551,5,5,0,7
+Primary,At/below 200,MYR,last before,20 common sessions strictly after,10,0.1313197636,-0.5669226254,5,4,1,7
+Primary,At/below 200,THB,last before,20 common sessions strictly after,10,-0.07755124531,-0.3138227148,5,5,0,9
+Primary,At/below 200,INR,last before,20 common sessions strictly after,10,0.256150425,0.09634151841,6,4,0,8
+Primary,At/below 200,DXY,last before,20 common sessions strictly after,10,-0.3768659181,0.4764353195,4,6,0,
+Primary,At/below 200,Asia_from_first,first on or after,20 common sessions strictly after,10,0.4011320891,0.1187480169,6,4,0,
+Primary,At/below 200,equal_at_entry,last before,20 common sessions strictly after,10,0.4558506692,-0.06991290015,6,4,0,8
+Primary,Above both,Asia,last before,20 common sessions strictly after,6,-0.9640197402,-0.4738746807,3,3,0,5
+Primary,Above both,IDR,last before,20 common sessions strictly after,6,-0.6183725969,-0.2567133343,3,3,0,5
+Primary,Above both,PHP,last before,20 common sessions strictly after,6,0.3544392387,0.2169070831,3,3,0,5
+Primary,Above both,TWD,last before,20 common sessions strictly after,6,-0.7615212244,-0.5143808839,2,4,0,4
+Primary,Above both,KRW,last before,20 common sessions strictly after,6,-1.390149458,-1.119299911,3,3,0,5
+Primary,Above both,MYR,last before,20 common sessions strictly after,6,-0.242303393,-0.8687744905,1,5,0,5
+Primary,Above both,THB,last before,20 common sessions strictly after,6,0.246398614,0.1723167508,3,3,0,5
+Primary,Above both,INR,last before,20 common sessions strictly after,6,-0.813372039,-0.9856287344,2,4,0,6
+Primary,Above both,DXY,last before,20 common sessions strictly after,6,1.697025261,0.6442254057,4,2,0,
+Primary,Above both,Asia_from_first,first on or after,20 common sessions strictly after,6,-0.9862667753,-0.2870188034,3,3,0,
+Primary,Above both,equal_at_entry,last before,20 common sessions strictly after,6,-0.9774860957,-0.4793676458,3,3,0,5
+Primary,21 up,Asia,last before,20 common sessions strictly after,8,-0.3554105763,-0.5495311552,4,4,0,7
+Primary,21 up,IDR,last before,20 common sessions strictly after,8,-0.258368488,0.001658587565,4,4,0,7
+Primary,21 up,PHP,last before,20 common sessions strictly after,8,-0.4254906936,-0.3502125611,4,4,0,5
+Primary,21 up,TWD,last before,20 common sessions strictly after,8,-0.7615212244,-0.5266823765,3,5,0,6
+Primary,21 up,KRW,last before,20 common sessions strictly after,8,-0.654669334,-0.9397129447,4,4,0,7
+Primary,21 up,MYR,last before,20 common sessions strictly after,8,-0.242303393,-0.8494404342,2,6,0,7
+Primary,21 up,THB,last before,20 common sessions strictly after,8,-0.1447007374,0.1042603798,4,4,0,5
+Primary,21 up,INR,last before,20 common sessions strictly after,8,-1.695329137,-1.314184023,2,6,0,7
+Primary,21 up,DXY,last before,20 common sessions strictly after,8,1.577265003,0.9347781394,5,3,0,
+Primary,21 up,Asia_from_first,first on or after,20 common sessions strictly after,8,-0.3641339748,-0.4196024803,4,4,0,
+Primary,21 up,equal_at_entry,last before,20 common sessions strictly after,8,-0.355924072,-0.5534733388,4,4,0,7
+Primary,21 down,Asia,last before,20 common sessions strictly after,11,0.7717570878,0.4154622021,7,4,0,9
+Primary,21 down,IDR,last before,20 common sessions strictly after,11,1.308277186,1.210359858,9,2,0,9
+Primary,21 down,PHP,last before,20 common sessions strictly after,11,1.127294979,0.7878322616,7,4,0,9
+Primary,21 down,TWD,last before,20 common sessions strictly after,11,-0.3489183531,-0.3811719411,4,7,0,8
+Primary,21 down,KRW,last before,20 common sessions strictly after,11,0.04221190376,0.6534048029,6,5,0,8
+Primary,21 down,MYR,last before,20 common sessions strictly after,11,0.2626395272,0.07283229484,6,4,1,8
+Primary,21 down,THB,last before,20 common sessions strictly after,11,0.8297378029,0.1959216089,7,4,0,11
+Primary,21 down,INR,last before,20 common sessions strictly after,11,0.4032258065,0.3661584194,7,4,0,9
+Primary,21 down,DXY,last before,20 common sessions strictly after,11,-0.7419722091,-0.2323554707,4,7,0,
+Primary,21 down,Asia_from_first,first on or after,20 common sessions strictly after,11,1.079680487,0.4844149973,7,4,0,
+Primary,21 down,equal_at_entry,last before,20 common sessions strictly after,11,0.7716996228,0.4150481864,7,4,0,9
+Primary,21 flat,Asia,last before,20 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,IDR,last before,20 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,PHP,last before,20 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,TWD,last before,20 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,KRW,last before,20 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,MYR,last before,20 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,THB,last before,20 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,INR,last before,20 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,DXY,last before,20 common sessions strictly after,0,,,0,0,0,
+Primary,21 flat,Asia_from_first,first on or after,20 common sessions strictly after,0,,,0,0,0,
+Primary,21 flat,equal_at_entry,last before,20 common sessions strictly after,0,,,0,0,0,0
+Primary,All,Asia,last before,60 common sessions strictly after,19,-0.1580030427,-1.01932425,9,10,0,16
+Primary,All,IDR,last before,60 common sessions strictly after,19,0.6143203815,-0.7930926777,12,7,0,13
+Primary,All,PHP,last before,60 common sessions strictly after,19,1.272458694,0.3614266865,11,8,0,14
+Primary,All,TWD,last before,60 common sessions strictly after,19,-0.9791122715,-1.264005622,7,12,0,16
+Primary,All,KRW,last before,60 common sessions strictly after,19,-0.585789298,-2.488398176,9,10,0,14
+Primary,All,MYR,last before,60 common sessions strictly after,19,-0.2728140772,-1.440611929,8,11,0,15
+Primary,All,THB,last before,60 common sessions strictly after,19,-0.1406865504,0.4961317921,8,11,0,15
+Primary,All,INR,last before,60 common sessions strictly after,19,-1.056489866,-2.027141447,7,12,0,12
+Primary,All,DXY,last before,60 common sessions strictly after,19,-0.05882506607,1.542037721,9,10,0,
+Primary,All,Asia_from_first,first on or after,60 common sessions strictly after,19,0.1343397201,-0.9261223645,10,9,0,
+Primary,All,equal_at_entry,last before,60 common sessions strictly after,19,-0.1443123679,-1.022241625,9,10,0,16
+Primary,Above 50,Asia,last before,60 common sessions strictly after,7,-2.083568486,-1.543403811,3,4,0,6
+Primary,Above 50,IDR,last before,60 common sessions strictly after,7,-1.483309476,-3.409434783,2,5,0,5
+Primary,Above 50,PHP,last before,60 common sessions strictly after,7,-2.384359516,-0.2885466235,3,4,0,6
+Primary,Above 50,TWD,last before,60 common sessions strictly after,7,-3.44605475,-1.186748247,3,4,0,6
+Primary,Above 50,KRW,last before,60 common sessions strictly after,7,-0.585789298,-2.460336287,3,4,0,6
+Primary,Above 50,MYR,last before,60 common sessions strictly after,7,-1.4237782,-1.712357518,3,4,0,6
+Primary,Above 50,THB,last before,60 common sessions strictly after,7,-0.1406865504,0.7807761703,3,4,0,6
+Primary,Above 50,INR,last before,60 common sessions strictly after,7,-3.172681037,-2.576304622,2,5,0,5
+Primary,Above 50,DXY,last before,60 common sessions strictly after,7,-0.1595178469,2.052618253,3,4,0,
+Primary,Above 50,Asia_from_first,first on or after,60 common sessions strictly after,7,-1.817885983,-1.402686136,3,4,0,
+Primary,Above 50,equal_at_entry,last before,60 common sessions strictly after,7,-2.112196984,-1.550421701,3,4,0,6
+Primary,At/below 50,Asia,last before,60 common sessions strictly after,12,0.2671289845,-0.713611172,6,6,0,10
+Primary,At/below 50,IDR,last before,60 common sessions strictly after,12,1.259395924,0.7331068835,10,2,0,8
+Primary,At/below 50,PHP,last before,60 common sessions strictly after,12,1.803275528,0.7405777841,8,4,0,8
+Primary,At/below 50,TWD,last before,60 common sessions strictly after,12,-0.9062228024,-1.309072425,4,8,0,10
+Primary,At/below 50,KRW,last before,60 common sessions strictly after,12,-0.3432164923,-2.504767611,6,6,0,8
+Primary,At/below 50,MYR,last before,60 common sessions strictly after,12,-0.17616847,-1.282093668,5,7,0,9
+Primary,At/below 50,THB,last before,60 common sessions strictly after,12,-0.1380423445,0.3300892381,5,7,0,9
+Primary,At/below 50,INR,last before,60 common sessions strictly after,12,-0.4311000979,-1.706796262,5,7,0,7
+Primary,At/below 50,DXY,last before,60 common sessions strictly after,12,0.2048954605,1.244199078,6,6,0,
+Primary,At/below 50,Asia_from_first,first on or after,60 common sessions strictly after,12,0.6431331199,-0.648126831,7,5,0,
+Primary,At/below 50,equal_at_entry,last before,60 common sessions strictly after,12,0.2792765452,-0.7141365801,6,6,0,10
+Primary,Above 200,Asia,last before,60 common sessions strictly after,9,2.56775463,0.1287633487,5,4,0,8
+Primary,Above 200,IDR,last before,60 common sessions strictly after,9,1.415198769,-1.848526875,5,4,0,6
+Primary,Above 200,PHP,last before,60 common sessions strictly after,9,4.136155141,1.88532671,6,3,0,7
+Primary,Above 200,TWD,last before,60 common sessions strictly after,9,2.064220183,-0.1173798978,5,4,0,8
+Primary,Above 200,KRW,last before,60 common sessions strictly after,9,3.693907123,0.2617300782,6,3,0,7
+Primary,Above 200,MYR,last before,60 common sessions strictly after,9,0.5193767479,-0.003329439169,5,4,0,8
+Primary,Above 200,THB,last before,60 common sessions strictly after,9,4.190751445,2.371654172,5,4,0,8
+Primary,Above 200,INR,last before,60 common sessions strictly after,9,-1.890289103,-1.670767057,3,6,0,6
+Primary,Above 200,DXY,last before,60 common sessions strictly after,9,-0.6667390693,0.2835475959,3,6,0,
+Primary,Above 200,Asia_from_first,first on or after,60 common sessions strictly after,9,1.742146516,0.119606079,5,4,0,
+Primary,Above 200,equal_at_entry,last before,60 common sessions strictly after,9,2.606014504,0.1255296702,5,4,0,8
+Primary,At/below 200,Asia,last before,60 common sessions strictly after,10,-1.164393667,-2.052603088,4,6,0,8
+Primary,At/below 200,IDR,last before,60 common sessions strictly after,10,0.5857147013,0.1567981001,7,3,0,7
+Primary,At/below 200,PHP,last before,60 common sessions strictly after,10,-0.1445279843,-1.010083335,5,5,0,7
+Primary,At/below 200,TWD,last before,60 common sessions strictly after,10,-1.463680946,-2.295968775,2,8,0,8
+Primary,At/below 200,KRW,last before,60 common sessions strictly after,10,-1.512725251,-4.963513604,3,7,0,7
+Primary,At/below 200,MYR,last before,60 common sessions strictly after,10,-2.734790224,-2.734166169,3,7,0,7
+Primary,At/below 200,THB,last before,60 common sessions strictly after,10,-0.9556883511,-1.19183835,3,7,0,7
+Primary,At/below 200,INR,last before,60 common sessions strictly after,10,-0.4311000979,-2.347878398,4,6,0,6
+Primary,At/below 200,DXY,last before,60 common sessions strictly after,10,0.6583250078,2.674678834,6,4,0,
+Primary,At/below 200,Asia_from_first,first on or after,60 common sessions strictly after,10,-0.8136380705,-1.867277964,5,5,0,
+Primary,At/below 200,equal_at_entry,last before,60 common sessions strictly after,10,-1.183770614,-2.05523579,4,6,0,8
+Primary,Above both,Asia,last before,60 common sessions strictly after,6,0.2420930721,-1.048964865,3,3,0,5
+Primary,Above both,IDR,last before,60 common sessions strictly after,6,-2.648884815,-3.906564763,2,4,0,4
+Primary,Above both,PHP,last before,60 common sessions strictly after,6,1.150747704,0.5136348434,3,3,0,5
+Primary,Above both,TWD,last before,60 common sessions strictly after,6,-0.4355436725,-0.6417063926,3,3,0,5
+Primary,Above both,KRW,last before,60 common sessions strictly after,6,2.428730688,-1.523997631,3,3,0,5
+Primary,Above both,MYR,last before,60 common sessions strictly after,6,-0.4522007259,-1.099258363,3,3,0,5
+Primary,Above both,THB,last before,60 common sessions strictly after,6,2.095813707,1.668042878,3,3,0,5
+Primary,Above both,INR,last before,60 common sessions strictly after,6,-2.53148507,-2.367104813,2,4,0,4
+Primary,Above both,DXY,last before,60 common sessions strictly after,6,-0.4131284581,1.211997737,2,4,0,
+Primary,Above both,Asia_from_first,first on or after,60 common sessions strictly after,6,0.7178578393,-0.8596658512,3,3,0,
+Primary,Above both,equal_at_entry,last before,60 common sessions strictly after,6,0.2469087598,-1.050993463,3,3,0,5
+Primary,21 up,Asia,last before,60 common sessions strictly after,8,-2.271732575,-2.600211106,3,5,0,8
+Primary,21 up,IDR,last before,60 common sessions strictly after,8,-0.9549821875,-3.192906706,3,5,0,6
+Primary,21 up,PHP,last before,60 common sessions strictly after,8,-0.1812858643,-0.6667812851,4,4,0,7
+Primary,21 up,TWD,last before,60 common sessions strictly after,8,-3.244942138,-1.994722888,3,5,0,8
+Primary,21 up,KRW,last before,60 common sessions strictly after,8,-3.72821244,-5.647900609,4,4,0,7
+Primary,21 up,MYR,last before,60 common sessions strictly after,8,-2.330823064,-2.395004924,3,5,0,8
+Primary,21 up,THB,last before,60 common sessions strictly after,8,-1.787068156,0.2190149408,3,5,0,8
+Primary,21 up,INR,last before,60 common sessions strictly after,8,-3.519250279,-4.441836695,2,6,0,7
+Primary,21 up,DXY,last before,60 common sessions strictly after,8,3.787140929,4.389227312,5,3,0,
+Primary,21 up,Asia_from_first,first on or after,60 common sessions strictly after,8,-1.969522578,-2.469756311,3,5,0,
+Primary,21 up,equal_at_entry,last before,60 common sessions strictly after,8,-2.270509158,-2.588591167,3,5,0,8
+Primary,21 down,Asia,last before,60 common sessions strictly after,11,0.6922610116,0.1304116462,6,5,0,8
+Primary,21 down,IDR,last before,60 common sessions strictly after,11,1.103593079,0.9522266159,9,2,0,7
+Primary,21 down,PHP,last before,60 common sessions strictly after,11,1.272458694,1.109214302,7,4,0,7
+Primary,21 down,TWD,last before,60 common sessions strictly after,11,-0.8333333333,-0.7325748837,4,7,0,8
+Primary,21 down,KRW,last before,60 common sessions strictly after,11,-0.585789298,-0.1905782242,5,6,0,7
+Primary,21 down,MYR,last before,60 common sessions strictly after,11,-0.2728140772,-0.7465079324,5,6,0,7
+Primary,21 down,THB,last before,60 common sessions strictly after,11,-0.1314924392,0.6976713203,5,6,0,7
+Primary,21 down,INR,last before,60 common sessions strictly after,11,-0.4104297441,-0.2709994485,5,6,0,5
+Primary,21 down,DXY,last before,60 common sessions strictly after,11,-0.1595178469,-0.5286456175,4,7,0,
+Primary,21 down,Asia_from_first,first on or after,60 common sessions strictly after,11,1.15192652,0.1965205058,7,4,0,
+Primary,21 down,equal_at_entry,last before,60 common sessions strictly after,11,0.7028654583,0.1169216785,6,5,0,8
+Primary,21 flat,Asia,last before,60 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,IDR,last before,60 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,PHP,last before,60 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,TWD,last before,60 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,KRW,last before,60 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,MYR,last before,60 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,THB,last before,60 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,INR,last before,60 common sessions strictly after,0,,,0,0,0,0
+Primary,21 flat,DXY,last before,60 common sessions strictly after,0,,,0,0,0,
+Primary,21 flat,Asia_from_first,first on or after,60 common sessions strictly after,0,,,0,0,0,
+Primary,21 flat,equal_at_entry,last before,60 common sessions strictly after,0,,,0,0,0,0
+Crossings,All,Asia,last before,20 common sessions strictly after,24,0.2559502473,-0.2733029531,13,11,0,21
+Crossings,All,DXY,last before,20 common sessions strictly after,24,0.5076078028,0.5452837442,12,12,0,
+Crossings,Above 50,Asia,last before,20 common sessions strictly after,10,-2.247346187,-1.34144361,4,6,0,9
+Crossings,Above 50,DXY,last before,20 common sessions strictly after,10,1.806920611,1.414875807,7,3,0,
+Crossings,At/below 50,Asia,last before,20 common sessions strictly after,14,0.8301143791,0.4896546587,9,5,0,12
+Crossings,At/below 50,DXY,last before,20 common sessions strictly after,14,-0.7809792914,-0.07585344323,5,9,0,
+Crossings,All,Asia,last before,60 common sessions strictly after,24,-0.2925635254,-1.388182316,11,13,0,18
+Crossings,All,DXY,last before,60 common sessions strictly after,24,-0.1091714565,1.692641353,11,13,0,
+Crossings,Above 50,Asia,last before,60 common sessions strictly after,10,-2.162652428,-2.569276265,3,7,0,7
+Crossings,Above 50,DXY,last before,60 common sessions strictly after,10,-0.4131284581,2.739283284,4,6,0,
+Crossings,At/below 50,Asia,last before,60 common sessions strictly after,14,0.4698605687,-0.5445437805,8,6,0,11
+Crossings,At/below 50,DXY,last before,60 common sessions strictly after,14,-0.01046911795,0.9450399735,7,7,0,
+All completions,All,Asia,last before,20 common sessions strictly after,31,0.2748248096,-0.04345734755,17,14,0,25
+All completions,All,DXY,last before,20 common sessions strictly after,31,-0.6414264775,0.219510794,14,17,0,
+All completions,Above 50,Asia,last before,20 common sessions strictly after,14,-0.7816674871,-1.046088992,5,9,0,10
+All completions,Above 50,DXY,last before,20 common sessions strictly after,14,1.505850847,0.9942269053,9,5,0,
+All completions,At/below 50,Asia,last before,20 common sessions strictly after,17,1.077911448,0.7822393009,12,5,0,15
+All completions,At/below 50,DXY,last before,20 common sessions strictly after,17,-1.329861518,-0.4184907094,5,12,0,
+All completions,All,Asia,last before,60 common sessions strictly after,31,0.6922610116,-0.1300064468,18,13,0,25
+All completions,All,DXY,last before,60 common sessions strictly after,31,-0.6667390693,0.3613946855,11,20,0,
+All completions,Above 50,Asia,last before,60 common sessions strictly after,14,0.4037752519,-0.5246074577,7,7,0,11
+All completions,Above 50,DXY,last before,60 common sessions strictly after,14,-1.287884052,0.5493656313,4,10,0,
+All completions,At/below 50,Asia,last before,60 common sessions strictly after,17,0.6922610116,0.1949590915,11,6,0,14
+All completions,At/below 50,DXY,last before,60 common sessions strictly after,17,-0.4204439754,0.2065950831,7,10,0,
+Allow 14 elapsed days,All,Asia,last before,20 common sessions strictly after,22,0.2559502473,0.02843469275,12,10,0,17
+Allow 14 elapsed days,All,DXY,last before,20 common sessions strictly after,22,-1.114306508,-0.1233930864,9,13,0,
+Allow 14 elapsed days,Above 50,Asia,last before,20 common sessions strictly after,10,-0.05778782248,-0.2182739282,5,5,0,7
+Allow 14 elapsed days,Above 50,DXY,last before,20 common sessions strictly after,10,-1.801776929,-0.4360476728,4,6,0,
+Allow 14 elapsed days,At/below 50,Asia,last before,20 common sessions strictly after,12,0.8301143791,0.2340252103,7,5,0,10
+Allow 14 elapsed days,At/below 50,DXY,last before,20 common sessions strictly after,12,-0.3768659181,0.1371524023,5,7,0,
+Allow 14 elapsed days,All,Asia,last before,60 common sessions strictly after,22,0.4698605687,-0.5761688788,12,10,0,18
+Allow 14 elapsed days,All,DXY,last before,60 common sessions strictly after,22,-0.1091714565,0.699161606,10,12,0,
+Allow 14 elapsed days,Above 50,Asia,last before,60 common sessions strictly after,10,0.6059074209,-0.2914793783,5,5,0,9
+Allow 14 elapsed days,Above 50,DXY,last before,60 common sessions strictly after,10,-0.4131284581,-0.04704596698,4,6,0,
+Allow 14 elapsed days,At/below 50,Asia,last before,60 common sessions strictly after,12,0.4698605687,-0.8134101292,7,5,0,9
+Allow 14 elapsed days,At/below 50,DXY,last before,60 common sessions strictly after,12,-0.01046911795,1.32100125,6,6,0,
+"Allow 14 elapsed days, crossings",All,Asia,last before,20 common sessions strictly after,29,0.2748248096,-0.01810420588,16,13,0,24
+"Allow 14 elapsed days, crossings",All,DXY,last before,20 common sessions strictly after,29,-0.8199863737,0.08869124957,12,17,0,
+"Allow 14 elapsed days, crossings",Above 50,Asia,last before,20 common sessions strictly after,13,-0.3526513298,-0.5188916591,6,7,0,10
+"Allow 14 elapsed days, crossings",Above 50,DXY,last before,20 common sessions strictly after,13,-1.64178987,0.01907620909,6,7,0,
+"Allow 14 elapsed days, crossings",At/below 50,Asia,last before,20 common sessions strictly after,16,0.8301143791,0.3887855999,10,6,0,14
+"Allow 14 elapsed days, crossings",At/below 50,DXY,last before,20 common sessions strictly after,16,-0.7809792914,0.14525347,6,10,0,
+"Allow 14 elapsed days, crossings",All,Asia,last before,60 common sessions strictly after,29,0.2121319727,-0.8812124759,15,14,0,24
+"Allow 14 elapsed days, crossings",All,DXY,last before,60 common sessions strictly after,29,-0.1595178469,1.333219931,13,16,0,
+"Allow 14 elapsed days, crossings",Above 50,Asia,last before,60 common sessions strictly after,13,-0.7001540314,-0.8813944417,6,7,0,11
+"Allow 14 elapsed days, crossings",Above 50,DXY,last before,60 common sessions strictly after,13,-0.6667390693,0.9658379097,5,8,0,
+"Allow 14 elapsed days, crossings",At/below 50,Asia,last before,60 common sessions strictly after,16,0.3556968184,-0.8810646287,9,7,0,13
+"Allow 14 elapsed days, crossings",At/below 50,DXY,last before,60 common sessions strictly after,16,-0.01046911795,1.631717823,8,8,0,
+"Allow 14 elapsed days, all",All,Asia,last before,20 common sessions strictly after,40,0.5420676669,0.20466923,23,17,0,32
+"Allow 14 elapsed days, all",All,DXY,last before,20 common sessions strictly after,40,-1.408251162,-0.203517485,15,25,0,
+"Allow 14 elapsed days, all",Above 50,Asia,last before,20 common sessions strictly after,18,-0.4424104693,-0.6265195278,7,11,0,12
+"Allow 14 elapsed days, all",Above 50,DXY,last before,20 common sessions strictly after,18,0.298413096,0.2315671584,9,9,0,
+"Allow 14 elapsed days, all",At/below 50,Asia,last before,20 common sessions strictly after,22,1.363953823,0.8847327591,16,6,0,20
+"Allow 14 elapsed days, all",At/below 50,DXY,last before,20 common sessions strictly after,22,-1.521036041,-0.5594958296,6,16,0,
+"Allow 14 elapsed days, all",All,Asia,last before,60 common sessions strictly after,40,0.9886068229,0.1967665631,25,15,0,34
+"Allow 14 elapsed days, all",All,DXY,last before,60 common sessions strictly after,40,-1.342468892,-0.04734427228,13,27,0,
+"Allow 14 elapsed days, all",Above 50,Asia,last before,60 common sessions strictly after,18,2.239861752,0.2582441184,10,8,0,15
+"Allow 14 elapsed days, all",Above 50,DXY,last before,60 common sessions strictly after,18,-1.342468892,-0.4716229879,5,13,0,
+"Allow 14 elapsed days, all",At/below 50,Asia,last before,60 common sessions strictly after,22,0.8378504602,0.1464667452,15,7,0,19
+"Allow 14 elapsed days, all",At/below 50,DXY,last before,60 common sessions strictly after,22,-0.9759033701,0.2997928586,8,14,0,
+Disjoint +60,All,Asia,last before,20 common sessions strictly after,9,0.66954437,0.5780092787,6,3,0,8
+Disjoint +60,All,DXY,last before,20 common sessions strictly after,9,-0.8199863737,-0.9504797891,2,7,0,
+Disjoint +60,Above 50,Asia,last before,20 common sessions strictly after,2,0.5838224719,0.5838224719,2,0,0,2
+Disjoint +60,Above 50,DXY,last before,20 common sessions strictly after,2,-2.150092217,-2.150092217,0,2,0,
+Disjoint +60,At/below 50,Asia,last before,20 common sessions strictly after,7,0.66954437,0.5763483664,4,3,0,6
+Disjoint +60,At/below 50,DXY,last before,20 common sessions strictly after,7,-0.7419722091,-0.6077333813,2,5,0,
+Disjoint +60,All,Asia,last before,60 common sessions strictly after,9,0.6922610116,0.1409580791,5,4,0,8
+Disjoint +60,All,DXY,last before,60 common sessions strictly after,9,0.4686159871,0.4709485859,5,4,0,
+Disjoint +60,Above 50,Asia,last before,60 common sessions strictly after,2,-4.447749799,-4.447749799,0,2,0,2
+Disjoint +60,Above 50,DXY,last before,60 common sessions strictly after,2,5.789743483,5.789743483,2,0,0,
+Disjoint +60,At/below 50,Asia,last before,60 common sessions strictly after,7,1.138669797,1.452017473,5,2,0,6
+Disjoint +60,At/below 50,DXY,last before,60 common sessions strictly after,7,-0.05882506607,-1.048707099,3,4,0,
