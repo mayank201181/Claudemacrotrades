@@ -650,7 +650,7 @@
     return DAILY.includes(m) ? (src) => src === m : (src) => !DAILY.includes(src);
   };
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
-    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon',
+    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon', antigravity: 'Antigravity',
     antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', gemini_opus_writer: 'Gemini + Opus' };
   const feedState = {};
 
@@ -797,6 +797,19 @@
     if (work.length) gather();
   }
 
+  // Antigravity's own summaries: a third button on YouTube, Podcast and Substack (his ask, 25 Dec 2026). Owner sign-in only.
+  // A failed read leaves the tab as it was, with the Gemini and Opus digests.
+  const LISTED = ['youtube', 'podcast', 'substack'];
+  let sourceLists = null, sourceListsAt = 0;
+  async function readLists(force) {
+    if (SHARE || (!force && sourceLists && Date.now() - sourceListsAt < refreshAfter)) return;
+    try {
+      const rows = await rpc('dash_source_lists');
+      if (Array.isArray(rows)) { sourceLists = rows.filter((x) => LISTED.includes(x?.family) && markDay(x.d) && x.d <= sgtToday()); sourceListsAt = Date.now(); }
+    } catch { /* the digests stay */ }
+  }
+  const listOf = (family, d) => (SHARE ? null : (sourceLists || []).find((x) => x.family === family && x.d === d));
+
   async function renderFeed(family, force = false) {
     if (feedTab() !== family) return; // a previous family's date control may still be settling
     const my = ++seq;
@@ -811,7 +824,7 @@
       $('#sourceSeg').innerHTML = '';
       $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
       try {
-        const next = await rpc('dash_feed_index', { p_family: family });
+        const [next] = await Promise.all([rpc('dash_feed_index', { p_family: family }), LISTED.includes(family) ? readLists(force) : null]);
         if (!active()) return;
         if (!Array.isArray(next)) throw new Error();
         if (fs.date === fs.index?.[0]?.d) fs.date = null;
@@ -828,7 +841,7 @@
         return;
       }
     }
-    const ds = fs.index.map((x) => x.d);
+    const ds = [...new Set([...fs.index.map((x) => x.d), ...(SHARE ? [] : sourceLists || []).filter((x) => x.family === family).map((x) => x.d)])].sort().reverse();
     if (family === 'deepdive' && ds.length) return renderDeepDives(ds, fs, active);
     if (!ds.length) { delivery(family, fs.index, null, [], active); $('#feedBody').innerHTML = `<div class="card empty">No ${esc(DAILY.includes(state.model) && view !== family ? SOURCE_NAME[state.model] + ' page' : FEEDS[family].name + ' emails')} ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
     if (!fs.date || !ds.includes(fs.date)) fs.date = ds[0];
@@ -852,7 +865,7 @@
       }
       return;
     }
-    const rows = fs.rows[key] || [];
+    const list = listOf(family, key), rows = [...(fs.rows[key] || []), ...(list ? [{ source: 'antigravity', d: key, family }] : [])];
     if (!rows.length) {
       delivery(family, fs.index, key, [], active, 'Selected edition unreadable');
       $('#feedBody').innerHTML = '<div class="card empty">Nothing for this date.</div>';
@@ -876,8 +889,16 @@
       else if (parts.length > 1) which = `<p class="note rest-note">Made again, mailed ${esc(mailTime(parts[0]))}. The page of ${esc(mailTime(parts[1]))} is under Older pages.</p>`;
       parts = [old || parts[0]];
     }
-    const listed = Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
+    const listed = src === 'antigravity' ? ` · on the dashboard since ${sgtTime(list.built_at)}` : Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
     delivery(family, fs.index, key, rows, active, `Viewing ${SOURCE_NAME[src] || src} · ${key}${listed}`);
+    if (src === 'antigravity') {
+      try {
+        const kept = list.payload || (list.payload = await rpc('dash_source_list', { p_family: family, p_d: key }));
+        if (!active()) return;
+        $('#feedBody').innerHTML = window.MacroDeskSourceLists.html(kept, `sl-${family}`);
+      } catch { if (active()) failedRead('feed', () => renderFeed(family, true)); }
+      return;
+    }
     const qOnly = family === 'takeaways' && state.tab === 'questions';
     const openRe = qOnly ? /question|qxx/i : FEEDS[family].open;
     const included = s => !qOnly || /question|qxx|brier|scorecard/i.test(s.title);
