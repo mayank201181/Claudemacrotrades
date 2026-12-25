@@ -119,6 +119,9 @@ def test_an_early_close_uses_the_final_quote_only_after_the_day_ends(symbol):
     assert bar(at(17, 30))[0] is None
     if symbol != "DXY":
         assert bar(leg=dict(leg, meta=dict(leg["meta"], regularMarketPrice=12.4)))[0] is None  # another delivery
+        other = json.loads(json.dumps(leg))
+        other["indicators"]["quote"][0]["open"][0] = 10   # another delivery the evening before, same last trade
+        assert bar(leg=other)[0] is None
     for key, value in (("regularMarketTime", int(at(18, 20).timestamp())),   # the evening reopening
                        ("regularMarketTime", int(at(12, 59).timestamp())), ("regularMarketDayHigh", 12)):
         kept = hourly["meta"][key]

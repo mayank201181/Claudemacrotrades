@@ -314,22 +314,27 @@ def early_close(res, sym, day, now_utc, read_contract):
     limit = close + dt.timedelta(minutes=75) if sym == "DX-Y.NYB" else close
     if not end <= dt.datetime.fromtimestamp(stamp, NY) < limit:
         return None
-    c, h, l_ = (meta.get(k) for k in ("regularMarketPrice", "regularMarketDayHigh", "regularMarketDayLow"))
     # The session opened the evening before. Yahoo's day range can leave that evening out.
-    q = res["indicators"]["quote"][0]
     start = close.timestamp() - (24 if sym == "DX-Y.NYB" else 23) * 3600
-    bars = [v for t, *v in zip(res["timestamp"], q["open"], q["high"], q["low"], strict=True)
-            if start <= t < close.timestamp() and all(map(_num, v))]
-    if not bars or not all(map(_num, (c, h, l_))) or not l_ <= c <= h:
+
+    def session(r):
+        q = r["indicators"]["quote"][0]
+        bars = [(t, *v) for t, *v in zip(r["timestamp"], q["open"], q["high"], q["low"], strict=True)
+                if start <= t < close.timestamp() and all(map(_num, v))]
+        return bars, [r["meta"].get(k) for k in ("regularMarketPrice", "regularMarketDayHigh", "regularMarketDayLow")]
+
+    bars, quote = session(res)
+    if not bars or not all(map(_num, quote)) or not quote[2] <= quote[0] <= quote[1]:
         return None
-    first, h, l_ = bars[0][0], max(h, *(v[1] for v in bars)), min(l_, *(v[2] for v in bars))
+    if sym != "DX-Y.NYB":  # the front series must be one delivery through the whole session, not only at its last trade
+        contract = dated_contract(meta)
+        leg = contract and read_contract(contract)
+        if not leg or leg["meta"].get("symbol") != contract or session(leg) != (bars, quote):
+            return None
+    c, first = quote[0], bars[0][1]
+    h, l_ = max(quote[1], *(b[2] for b in bars)), min(quote[2], *(b[3] for b in bars))
     if not l_ <= first <= h:
         return None
-    if sym != "DX-Y.NYB":
-        contract = dated_contract(meta)
-        leg = contract and read_contract(contract)["meta"]
-        if not leg or leg.get("symbol") != contract or leg.get("regularMarketPrice") != c:
-            return None
     return first, h, l_, c
 
 
