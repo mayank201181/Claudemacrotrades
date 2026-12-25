@@ -66,11 +66,11 @@ test('A57-054: refresh follows the Themes head and preserves an older selection'
   }
 });
 
-test('A57-054: a nonempty Grok listing expires, including when returning from another tab',async()=>{
+test('A57-054: a nonempty feed listing expires, including when returning from another tab',async()=>{
   for(const date of [null,prior]){
     const a = app();
-    a.state.tab='grok';
-    await a.renderFeed('grok');
+    a.state.tab='podcast';
+    await a.renderFeed('podcast');
     if(date) a.node('#feedDate').onchange({target:{value:date}});
     a.sources.dash_feed_index=[{d:today},{d:yesterday},{d:prior}];
     a.advance();
@@ -79,8 +79,8 @@ test('A57-054: a nonempty Grok listing expires, including when returning from an
     assert.ok(a.node('#feedDate').innerHTML.includes('value="' + (date || today) + '" selected'));
     a.state.tab='trades';
     a.advance();
-    a.state.tab='grok';
-    await a.renderFeed('grok');
+    a.state.tab='podcast';
+    await a.renderFeed('podcast');
     assert.equal(a.calls.dash_feed_index,3);
   }
 });

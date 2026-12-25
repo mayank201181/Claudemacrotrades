@@ -58,6 +58,7 @@
     <nav class="tabs" id="mainTabs">
       <button data-tab="themes" class="active">Themes</button>
       <button data-tab="movers">Movers</button>
+      <button data-tab="grok">Grok</button>
       <button data-group="sources">Sources</button>
       <button data-group="analytics">Analytics</button>
       <button data-tab="attention">Attention</button>
@@ -100,7 +101,6 @@
       <button data-tab="next48">Next 48h</button>
       <button data-tab="youtube">YouTube</button>
       <button data-tab="podcast">Podcast</button>
-      <button data-tab="grok">Grok</button>
       <button data-tab="substack">Substack</button>
       <button data-tab="voices">Voices</button>
       <button data-tab="review">Review</button>
@@ -112,6 +112,11 @@
   </header>
 
   <main>
+    <!-- Grok (25 Dec 2026, his ask): every mail of the day, or the morning report with its dates and copies. -->
+    <div class="toolbar" id="grokBar" hidden>
+      <div class="seg" aria-label="Grok view"><button data-g="live">Latest</button><button data-g="morning">Morning report</button></div>
+      <span id="grokNote" class="muted small"></span>
+    </div>
     <section id="view-themes">
       <div class="toolbar">
         <button id="prevDay" class="ghost">‹</button>
@@ -198,6 +203,7 @@
 <script src="cftc.js"></script>
 <script src="altdata.js"></script>
 <script src="moves.js"></script>
+<script src="grok.js"></script>
 <script src="attention.js"></script>
 <script src="asiaflows.js"></script>
 <script src="seasonality.js"></script>

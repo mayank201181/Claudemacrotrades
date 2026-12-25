@@ -97,7 +97,8 @@ async function writeThread(sql: Db, data: Json): Promise<string[]> {
       const fd = parseFeed(msg);
       if (!fd) continue;
       // The Email Digest is mostly personal: only its parsed newsletter sections are kept, never the raw email.
-      if (fd.family !== 'substack') {
+      // Grok's daytime mails (about 25 a day) are kept once too: the mail itself stays in Gmail.
+      if (fd.family !== 'substack' && fd.family !== 'groklive') {
         await sql`insert into dash.raw (kind, model, d, source_id, payload)
           values ('gmail_thread', ${fd.source}, ${fd.d}, ${msg.id}, ${sql.json(rawCopy(m as Json))})
           on conflict (kind, source_id) do update set payload = excluded.payload, received_at = now()`;
