@@ -1,7 +1,7 @@
 """Quarterly Bank of Thailand financial soundness indicators for domestically incorporated banks."""
 import re
 from pub35_aux import request
-from sea_botfull import ReportForm
+from sea_botfull import submission
 from sea35 import bsp_table, eom
 
 def observations(body, label, inverse):
@@ -20,8 +20,6 @@ def observations(body, label, inverse):
     return sorted(result.items())
 
 def parse(body, row):
-    form = ReportForm()
-    form.feed(body.decode('utf-8', 'replace'))
-    url, fields = form.submission(row['url'])
-    report = request('POST', url, data=fields)
+    url, fields = submission(body, row['url'])
+    report = request('POST', url, data=fields, form=lambda page: submission(page, row['url']))
     return observations(report, row['params']['label'], row['params']['inverse'])

@@ -113,7 +113,7 @@ def thaifull(body,row):
     # The existing BoT reader already implements the publisher's public date-range form.
     from pub35_aux import request
     url,fields=thai_submission(body,row['url'])
-    return thairows(request('POST',url,data=fields),row['params']['label'])
+    return thairows(request('POST',url,data=fields,form=lambda page:thai_submission(page,row['url'])),row['params']['label'])
 
 
 def thairows(body,label):
@@ -260,7 +260,9 @@ def thai_dcs(body,row):
     old_url=row['params']['previous_url']
     old_dest,old_fields=thai_submission(request('GET',old_url),old_url)
     new_dest,new_fields=thai_submission(body,row['url'])
-    return thai_dcs_join(request('POST',old_dest,data=old_fields),request('POST',new_dest,data=new_fields),row['params']['code'])
+    old=request('POST',old_dest,data=old_fields,form=lambda page:thai_submission(page,old_url))
+    new=request('POST',new_dest,data=new_fields,form=lambda page:thai_submission(page,row['url']))
+    return thai_dcs_join(old,new,row['params']['code'])
 
 
 def fortnight_previous(d,values):
