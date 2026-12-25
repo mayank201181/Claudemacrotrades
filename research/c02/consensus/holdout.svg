@@ -1,0 +1,963 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1278" height="1272" viewBox="0 0 1278 1272" role="img" aria-labelledby="title description">
+<title id="title">UK CPI holdout by reference month</title>
+<desc id="description">Published inflation, calendar expectation, original forecast, gap, actual surprise and sign result. A dot marks a pre-release calendar capture. All underlying values and timestamps are available in monthly.csv.</desc>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="1278" height="1272" rx="0" fill="#ffffff"/>
+<text x="22" y="31" text-anchor="start" font-size="14" font-weight="700" fill="#006758">C02b    /    UNITED KINGDOM    /    CPI YEAR OVER YEAR</text>
+<text x="1258" y="31" text-anchor="end" font-size="14" font-weight="700" fill="#476476">HOLDOUT     JAN 2024 – OCT 2026</text>
+<text x="22" y="73" text-anchor="start" font-size="31" font-weight="700" fill="#14334b">How often did the model call the surprise?</text>
+<text x="22" y="103" text-anchor="start" font-size="17" font-weight="400" fill="#476476">Print, consensus and model in %.   Gap = model − consensus.   Surprise = print − consensus.   Both differences in pp.</text>
+<text x="20" y="180" text-anchor="start" font-size="15" font-weight="700" fill="#476476">Month</text>
+<rect x="104" y="120" width="382" height="36" rx="3" fill="#14334b"/>
+<text x="116" y="145" text-anchor="start" font-size="19" font-weight="700" fill="#ffffff">Headline</text>
+<text x="474" y="144" text-anchor="end" font-size="15" font-weight="400" fill="#dceaf2">6 hits in 19 calls</text>
+<text x="156" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Print</text>
+<text x="212" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Cons.</text>
+<text x="280" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Model</text>
+<text x="344" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Gap</text>
+<text x="412" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Surp.</text>
+<text x="477" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Call</text>
+<rect x="490" y="120" width="382" height="36" rx="3" fill="#14334b"/>
+<text x="502" y="145" text-anchor="start" font-size="19" font-weight="700" fill="#ffffff">Core</text>
+<text x="860" y="144" text-anchor="end" font-size="15" font-weight="400" fill="#dceaf2">11 hits in 28 calls</text>
+<text x="542" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Print</text>
+<text x="598" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Cons.</text>
+<text x="666" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Model</text>
+<text x="730" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Gap</text>
+<text x="798" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Surp.</text>
+<text x="863" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Call</text>
+<rect x="876" y="120" width="382" height="36" rx="3" fill="#14334b"/>
+<text x="888" y="145" text-anchor="start" font-size="19" font-weight="700" fill="#ffffff">Services</text>
+<text x="1246" y="144" text-anchor="end" font-size="15" font-weight="400" fill="#dceaf2">8 hits in 27 calls</text>
+<text x="928" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Print</text>
+<text x="984" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Cons.</text>
+<text x="1052" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Model</text>
+<text x="1116" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Gap</text>
+<text x="1184" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Surp.</text>
+<text x="1249" y="180" text-anchor="end" font-size="14" font-weight="700" fill="#476476">Call</text>
+<rect x="18" y="190" width="1242" height="1" rx="0" fill="#c8d6dd"/>
+<rect x="18" y="193" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="212" text-anchor="start" font-size="15" font-weight="700" fill="#14334b">Jan 24</text>
+<rect x="100" y="193" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<rect x="287" y="195" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="156" y="212" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.0</text>
+<text x="212" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.1</text>
+<text x="280" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.26</text>
+<text x="344" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.16</text>
+<text x="412" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="423" y="196" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="452" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="486" y="193" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<rect x="673" y="195" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="542" y="212" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.1</text>
+<text x="598" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.2</text>
+<text x="666" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.31</text>
+<text x="730" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.11</text>
+<text x="798" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="809" y="196" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="193" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="212" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">6.5</text>
+<text x="984" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#476476">–</text>
+<text x="1052" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">7.19</text>
+<text x="1116" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#126294">–</text>
+<text x="1184" y="212" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">–</text>
+<text x="1224" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">n/a</text>
+<text x="22" y="240" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Feb 24</text>
+<rect x="100" y="221" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="156" y="240" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.4</text>
+<text x="212" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.5</text>
+<text x="280" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.44</text>
+<text x="344" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.06</text>
+<text x="412" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="423" y="224" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="452" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="486" y="221" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="542" y="240" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.5</text>
+<text x="598" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.6</text>
+<text x="666" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.49</text>
+<text x="730" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.11</text>
+<text x="798" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="809" y="224" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="221" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="240" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">6.1</text>
+<text x="984" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#476476">6.0</text>
+<text x="1052" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.83</text>
+<text x="1116" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.17</text>
+<text x="1184" y="240" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="1195" y="224" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="249" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="268" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Mar 24</text>
+<rect x="100" y="249" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="156" y="268" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.2</text>
+<text x="212" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.1</text>
+<text x="280" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.08</text>
+<text x="344" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.02</text>
+<text x="412" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<text x="452" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="249" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="542" y="268" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.2</text>
+<text x="598" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.1</text>
+<text x="666" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.03</text>
+<text x="730" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.07</text>
+<text x="798" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="809" y="252" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="249" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="268" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">6.0</text>
+<text x="984" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.9</text>
+<text x="1052" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.66</text>
+<text x="1116" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.24</text>
+<text x="1184" y="268" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="1195" y="252" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<text x="22" y="296" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Apr 24</text>
+<rect x="100" y="277" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="156" y="296" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.3</text>
+<text x="212" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.1</text>
+<text x="280" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.08</text>
+<text x="344" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.02</text>
+<text x="412" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.2</text>
+<text x="452" y="296" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="277" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="542" y="296" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.9</text>
+<text x="598" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.6</text>
+<text x="666" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.43</text>
+<text x="730" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.17</text>
+<text x="798" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.3</text>
+<rect x="809" y="280" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="296" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="277" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="296" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.9</text>
+<text x="984" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.5</text>
+<text x="1052" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.23</text>
+<text x="1116" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.27</text>
+<text x="1184" y="296" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.4</text>
+<rect x="1195" y="280" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="296" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="305" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="324" text-anchor="start" font-size="15" font-weight="400" fill="#476476">May 24</text>
+<rect x="100" y="305" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="156" y="324" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.0</text>
+<text x="212" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.0</text>
+<text x="280" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.03</text>
+<text x="344" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.03</text>
+<text x="412" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<text x="452" y="324" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="305" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="542" y="324" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.5</text>
+<text x="598" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.5</text>
+<text x="666" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.40</text>
+<text x="730" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.10</text>
+<text x="798" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="809" y="308" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="838" y="324" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="872" y="305" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="324" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.7</text>
+<text x="984" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.5</text>
+<text x="1052" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.44</text>
+<text x="1116" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.06</text>
+<text x="1184" y="324" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.2</text>
+<rect x="1195" y="308" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="324" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<text x="22" y="352" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Jun 24</text>
+<rect x="100" y="333" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="156" y="352" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.0</text>
+<text x="212" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#476476">1.9</text>
+<text x="280" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">1.86</text>
+<text x="344" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.04</text>
+<text x="412" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<text x="452" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="333" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<rect x="673" y="335" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="542" y="352" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.5</text>
+<text x="598" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="666" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.51</text>
+<text x="730" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.11</text>
+<text x="798" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="809" y="336" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="333" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="352" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.7</text>
+<text x="984" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.6</text>
+<text x="1052" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.55</text>
+<text x="1116" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.05</text>
+<text x="1184" y="352" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="1195" y="336" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="361" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="380" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Jul 24</text>
+<rect x="100" y="361" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="156" y="380" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.2</text>
+<text x="212" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.3</text>
+<text x="280" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.27</text>
+<text x="344" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.03</text>
+<text x="412" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<text x="452" y="380" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="361" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="542" y="380" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.3</text>
+<text x="598" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="666" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.31</text>
+<text x="730" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.09</text>
+<text x="798" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="809" y="364" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="380" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="361" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="380" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.2</text>
+<text x="984" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.5</text>
+<text x="1052" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.35</text>
+<text x="1116" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.15</text>
+<text x="1184" y="380" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.3</text>
+<rect x="1195" y="364" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="1224" y="380" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<text x="22" y="408" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Aug 24</text>
+<rect x="100" y="389" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="403" r="4" fill="#126294"/>
+<text x="156" y="408" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.2</text>
+<text x="212" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.2</text>
+<text x="280" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.29</text>
+<text x="344" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.09</text>
+<text x="412" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="423" y="392" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="452" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="486" y="389" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="403" r="4" fill="#126294"/>
+<rect x="673" y="391" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="542" y="408" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.6</text>
+<text x="598" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.5</text>
+<text x="666" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.63</text>
+<text x="730" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.13</text>
+<text x="798" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="809" y="392" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="389" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="408" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.6</text>
+<text x="984" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.5</text>
+<text x="1052" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.55</text>
+<text x="1116" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.05</text>
+<text x="1184" y="408" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="1195" y="392" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="1224" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="18" y="417" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="436" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Sep 24</text>
+<rect x="100" y="417" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="431" r="4" fill="#126294"/>
+<text x="156" y="436" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">1.7</text>
+<text x="212" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#476476">1.9</text>
+<text x="280" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">1.85</text>
+<text x="344" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.05</text>
+<text x="412" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<text x="452" y="436" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="417" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="431" r="4" fill="#126294"/>
+<text x="542" y="436" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.2</text>
+<text x="598" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="666" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.44</text>
+<text x="730" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.04</text>
+<text x="798" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<text x="838" y="436" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="872" y="417" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="436" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.9</text>
+<text x="984" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.2</text>
+<text x="1052" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.08</text>
+<text x="1116" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.12</text>
+<text x="1184" y="436" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.3</text>
+<rect x="1195" y="420" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="1224" y="436" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<text x="22" y="464" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Oct 24</text>
+<rect x="100" y="445" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="459" r="4" fill="#126294"/>
+<text x="156" y="464" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.3</text>
+<text x="212" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.2</text>
+<text x="280" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.20</text>
+<text x="344" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#126294">0.00</text>
+<text x="412" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<text x="452" y="464" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="445" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="459" r="4" fill="#126294"/>
+<rect x="673" y="447" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="542" y="464" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.3</text>
+<text x="598" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.1</text>
+<text x="666" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.22</text>
+<text x="730" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.12</text>
+<text x="798" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.2</text>
+<rect x="809" y="448" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="464" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="445" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="464" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.0</text>
+<text x="984" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.9</text>
+<text x="1052" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.91</text>
+<text x="1116" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.01</text>
+<text x="1184" y="464" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<text x="1224" y="464" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="18" y="473" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="492" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Nov 24</text>
+<rect x="100" y="473" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="487" r="4" fill="#126294"/>
+<rect x="287" y="475" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="156" y="492" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.6</text>
+<text x="212" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.6</text>
+<text x="280" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.74</text>
+<text x="344" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.14</text>
+<text x="412" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="423" y="476" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="452" y="492" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="486" y="473" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="487" r="4" fill="#126294"/>
+<text x="542" y="492" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.5</text>
+<text x="598" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.6</text>
+<text x="666" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.68</text>
+<text x="730" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.08</text>
+<text x="798" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="809" y="476" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="492" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="473" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<rect x="1059" y="475" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="928" y="492" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.0</text>
+<text x="984" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.1</text>
+<text x="1052" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.20</text>
+<text x="1116" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.10</text>
+<text x="1184" y="492" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="1195" y="476" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="492" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<text x="22" y="520" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Dec 24</text>
+<rect x="100" y="501" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="515" r="4" fill="#126294"/>
+<text x="156" y="520" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.5</text>
+<text x="212" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.6</text>
+<text x="280" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.64</text>
+<text x="344" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.04</text>
+<text x="412" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<text x="452" y="520" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="501" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="515" r="4" fill="#126294"/>
+<text x="542" y="520" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.2</text>
+<text x="598" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="666" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.39</text>
+<text x="730" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.01</text>
+<text x="798" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<text x="838" y="520" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="872" y="501" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="520" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.4</text>
+<text x="984" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.9</text>
+<text x="1052" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.64</text>
+<text x="1116" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.26</text>
+<text x="1184" y="520" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.5</text>
+<rect x="1195" y="504" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="1224" y="520" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="18" y="531" width="1242" height="2" rx="0" fill="#7895a4"/>
+<rect x="18" y="535" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="554" text-anchor="start" font-size="15" font-weight="700" fill="#14334b">Jan 25</text>
+<rect x="100" y="535" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="549" r="4" fill="#126294"/>
+<text x="156" y="554" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.0</text>
+<text x="212" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.8</text>
+<text x="280" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.74</text>
+<text x="344" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.06</text>
+<text x="412" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.2</text>
+<rect x="423" y="538" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="452" y="554" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="486" y="535" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="549" r="4" fill="#126294"/>
+<text x="542" y="554" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.7</text>
+<text x="598" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.7</text>
+<text x="666" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.49</text>
+<text x="730" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.21</text>
+<text x="798" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="809" y="538" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="838" y="554" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="872" y="535" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="554" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.0</text>
+<text x="984" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#476476">5.2</text>
+<text x="1052" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.99</text>
+<text x="1116" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.21</text>
+<text x="1184" y="554" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<rect x="1195" y="538" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="1224" y="554" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<text x="22" y="582" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Feb 25</text>
+<rect x="100" y="563" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="577" r="4" fill="#126294"/>
+<rect x="287" y="565" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="156" y="582" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.8</text>
+<text x="212" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.9</text>
+<text x="280" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.00</text>
+<text x="344" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.10</text>
+<text x="412" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="423" y="566" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="452" y="582" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="486" y="563" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="577" r="4" fill="#126294"/>
+<rect x="673" y="565" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="542" y="582" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.5</text>
+<text x="598" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.6</text>
+<text x="666" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.78</text>
+<text x="730" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.18</text>
+<text x="798" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="809" y="566" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="582" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="563" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="582" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.0</text>
+<text x="984" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.9</text>
+<text x="1052" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.81</text>
+<text x="1116" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.09</text>
+<text x="1184" y="582" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="1195" y="566" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="582" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="591" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="610" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Mar 25</text>
+<rect x="100" y="591" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="605" r="4" fill="#126294"/>
+<text x="156" y="610" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.6</text>
+<text x="212" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.7</text>
+<text x="280" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.57</text>
+<text x="344" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.13</text>
+<text x="412" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="423" y="594" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="452" y="610" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="486" y="591" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="605" r="4" fill="#126294"/>
+<text x="542" y="610" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.4</text>
+<text x="598" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="666" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.30</text>
+<text x="730" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.10</text>
+<text x="798" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="809" y="594" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="838" y="610" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="872" y="591" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="610" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.7</text>
+<text x="984" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.8</text>
+<text x="1052" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.65</text>
+<text x="1116" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.15</text>
+<text x="1184" y="610" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="1195" y="594" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="1224" y="610" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<text x="22" y="638" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Apr 25</text>
+<rect x="100" y="619" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="633" r="4" fill="#126294"/>
+<text x="156" y="638" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.5</text>
+<text x="212" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.3</text>
+<text x="280" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.95</text>
+<text x="344" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.35</text>
+<text x="412" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.2</text>
+<rect x="423" y="622" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="452" y="638" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="486" y="619" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="633" r="4" fill="#126294"/>
+<text x="542" y="638" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.8</text>
+<text x="598" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.6</text>
+<text x="666" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.10</text>
+<text x="730" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.50</text>
+<text x="798" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.2</text>
+<rect x="809" y="622" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="638" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="619" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="638" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.4</text>
+<text x="984" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.8</text>
+<text x="1052" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.22</text>
+<text x="1116" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.58</text>
+<text x="1184" y="638" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.6</text>
+<rect x="1195" y="622" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="638" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="647" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="666" text-anchor="start" font-size="15" font-weight="400" fill="#476476">May 25</text>
+<rect x="100" y="647" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="661" r="4" fill="#126294"/>
+<text x="156" y="666" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.4</text>
+<text x="212" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="280" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.44</text>
+<text x="344" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.04</text>
+<text x="412" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<text x="452" y="666" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="647" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="661" r="4" fill="#126294"/>
+<text x="542" y="666" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.5</text>
+<text x="598" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.6</text>
+<text x="666" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.68</text>
+<text x="730" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.08</text>
+<text x="798" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="809" y="650" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="666" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="647" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="666" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.7</text>
+<text x="984" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.8</text>
+<text x="1052" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">5.06</text>
+<text x="1116" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.26</text>
+<text x="1184" y="666" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="1195" y="650" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="666" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<text x="22" y="694" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Jun 25</text>
+<rect x="100" y="675" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="689" r="4" fill="#126294"/>
+<text x="156" y="694" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.6</text>
+<text x="212" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="280" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.30</text>
+<text x="344" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.10</text>
+<text x="412" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.2</text>
+<rect x="423" y="678" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="452" y="694" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="486" y="675" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="689" r="4" fill="#126294"/>
+<text x="542" y="694" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.7</text>
+<text x="598" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.5</text>
+<text x="666" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.44</text>
+<text x="730" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.06</text>
+<text x="798" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.2</text>
+<rect x="809" y="678" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="694" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="675" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="694" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.7</text>
+<text x="984" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.6</text>
+<text x="1052" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.44</text>
+<text x="1116" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.16</text>
+<text x="1184" y="694" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="1195" y="678" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="694" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="703" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="722" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Jul 25</text>
+<rect x="100" y="703" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="717" r="4" fill="#126294"/>
+<text x="156" y="722" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.8</text>
+<text x="212" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.7</text>
+<text x="280" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.70</text>
+<text x="344" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#126294">0.00</text>
+<text x="412" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<text x="452" y="722" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="703" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="717" r="4" fill="#126294"/>
+<text x="542" y="722" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.8</text>
+<text x="598" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.7</text>
+<text x="666" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.64</text>
+<text x="730" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.06</text>
+<text x="798" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="809" y="706" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="722" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="703" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="722" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">5.0</text>
+<text x="984" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.8</text>
+<text x="1052" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.84</text>
+<text x="1116" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.04</text>
+<text x="1184" y="722" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.2</text>
+<text x="1224" y="722" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<text x="22" y="750" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Aug 25</text>
+<rect x="100" y="731" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="745" r="4" fill="#126294"/>
+<rect x="287" y="733" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="156" y="750" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.8</text>
+<text x="212" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.8</text>
+<text x="280" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.94</text>
+<text x="344" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.14</text>
+<text x="412" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="423" y="734" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="452" y="750" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="486" y="731" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="745" r="4" fill="#126294"/>
+<rect x="673" y="733" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="542" y="750" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.6</text>
+<text x="598" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.6</text>
+<text x="666" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.73</text>
+<text x="730" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.13</text>
+<text x="798" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="809" y="734" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="838" y="750" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="872" y="731" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<rect x="1059" y="733" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="928" y="750" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.7</text>
+<text x="984" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.8</text>
+<text x="1052" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.91</text>
+<text x="1116" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.11</text>
+<text x="1184" y="750" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="1195" y="734" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="750" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="759" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="778" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Sep 25</text>
+<rect x="100" y="759" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="773" r="4" fill="#126294"/>
+<text x="156" y="778" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.8</text>
+<text x="212" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.0</text>
+<text x="280" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.02</text>
+<text x="344" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.02</text>
+<text x="412" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<text x="452" y="778" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="759" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="773" r="4" fill="#126294"/>
+<text x="542" y="778" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.5</text>
+<text x="598" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.7</text>
+<text x="666" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.76</text>
+<text x="730" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.06</text>
+<text x="798" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<rect x="809" y="762" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="778" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="759" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="778" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.7</text>
+<text x="984" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.9</text>
+<text x="1052" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.82</text>
+<text x="1116" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.08</text>
+<text x="1184" y="778" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<rect x="1195" y="762" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="1224" y="778" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<text x="22" y="806" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Oct 25</text>
+<rect x="100" y="787" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="801" r="4" fill="#126294"/>
+<text x="156" y="806" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.6</text>
+<text x="212" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.5</text>
+<text x="280" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.54</text>
+<text x="344" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.04</text>
+<text x="412" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<text x="452" y="806" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="787" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="801" r="4" fill="#126294"/>
+<text x="542" y="806" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.4</text>
+<text x="598" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="666" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.42</text>
+<text x="730" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.02</text>
+<text x="798" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<text x="838" y="806" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="872" y="787" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="806" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.5</text>
+<text x="984" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.6</text>
+<text x="1052" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.58</text>
+<text x="1116" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.02</text>
+<text x="1184" y="806" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<text x="1224" y="806" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="18" y="815" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="834" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Nov 25</text>
+<rect x="100" y="815" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="829" r="4" fill="#126294"/>
+<rect x="287" y="817" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="156" y="834" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.2</text>
+<text x="212" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.5</text>
+<text x="280" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.63</text>
+<text x="344" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.13</text>
+<text x="412" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.3</text>
+<rect x="423" y="818" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="452" y="834" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="486" y="815" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="829" r="4" fill="#126294"/>
+<rect x="673" y="817" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="542" y="834" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.2</text>
+<text x="598" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="666" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.52</text>
+<text x="730" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.12</text>
+<text x="798" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<rect x="809" y="818" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="834" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="815" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<rect x="1059" y="817" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="928" y="834" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.4</text>
+<text x="984" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.5</text>
+<text x="1052" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.62</text>
+<text x="1116" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.12</text>
+<text x="1184" y="834" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="1195" y="818" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="834" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<text x="22" y="862" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Dec 25</text>
+<rect x="100" y="843" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="857" r="4" fill="#126294"/>
+<text x="156" y="862" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.4</text>
+<text x="212" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.3</text>
+<text x="280" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.29</text>
+<text x="344" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.01</text>
+<text x="412" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<text x="452" y="862" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="843" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="857" r="4" fill="#126294"/>
+<text x="542" y="862" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.2</text>
+<text x="598" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.3</text>
+<text x="666" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.31</text>
+<text x="730" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.01</text>
+<text x="798" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<text x="838" y="862" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="872" y="843" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="862" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.5</text>
+<text x="984" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.5</text>
+<text x="1052" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.60</text>
+<text x="1116" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.10</text>
+<text x="1184" y="862" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="1195" y="846" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="1224" y="862" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="18" y="873" width="1242" height="2" rx="0" fill="#7895a4"/>
+<rect x="18" y="877" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="896" text-anchor="start" font-size="15" font-weight="700" fill="#14334b">Jan 26</text>
+<rect x="100" y="877" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="891" r="4" fill="#126294"/>
+<text x="156" y="896" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.0</text>
+<text x="212" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.0</text>
+<text x="280" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.99</text>
+<text x="344" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.01</text>
+<text x="412" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<text x="452" y="896" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="877" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="891" r="4" fill="#126294"/>
+<text x="542" y="896" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.1</text>
+<text x="598" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.0</text>
+<text x="666" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.96</text>
+<text x="730" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.04</text>
+<text x="798" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<text x="838" y="896" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="872" y="877" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="896" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.4</text>
+<text x="984" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.3</text>
+<text x="1052" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.38</text>
+<text x="1116" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.08</text>
+<text x="1184" y="896" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="1195" y="880" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="1224" y="896" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<text x="22" y="924" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Feb 26</text>
+<rect x="100" y="905" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="919" r="4" fill="#126294"/>
+<text x="156" y="924" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.0</text>
+<text x="212" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.0</text>
+<text x="280" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.10</text>
+<text x="344" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.10</text>
+<text x="412" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="423" y="908" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="452" y="924" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="486" y="905" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="919" r="4" fill="#126294"/>
+<rect x="673" y="907" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="542" y="924" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.2</text>
+<text x="598" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.1</text>
+<text x="666" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.24</text>
+<text x="730" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.14</text>
+<text x="798" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="809" y="908" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="924" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="905" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="924" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.3</text>
+<text x="984" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.3</text>
+<text x="1052" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.20</text>
+<text x="1116" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.10</text>
+<text x="1184" y="924" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="1195" y="908" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="1224" y="924" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="18" y="933" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="952" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Mar 26</text>
+<rect x="100" y="933" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="947" r="4" fill="#126294"/>
+<text x="156" y="952" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.3</text>
+<text x="212" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.3</text>
+<text x="280" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.18</text>
+<text x="344" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.12</text>
+<text x="412" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="423" y="936" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="452" y="952" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="486" y="933" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="947" r="4" fill="#126294"/>
+<text x="542" y="952" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.1</text>
+<text x="598" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.2</text>
+<text x="666" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.11</text>
+<text x="730" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.09</text>
+<text x="798" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="809" y="936" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="952" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="933" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="952" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">4.5</text>
+<text x="984" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#476476">4.4</text>
+<text x="1052" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">4.23</text>
+<text x="1116" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.17</text>
+<text x="1184" y="952" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="1195" y="936" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="952" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<text x="22" y="980" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Apr 26</text>
+<rect x="100" y="961" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="975" r="4" fill="#126294"/>
+<text x="156" y="980" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.8</text>
+<text x="212" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.0</text>
+<text x="280" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.89</text>
+<text x="344" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.11</text>
+<text x="412" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<rect x="423" y="964" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="452" y="980" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="486" y="961" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="975" r="4" fill="#126294"/>
+<text x="542" y="980" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.5</text>
+<text x="598" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.6</text>
+<text x="666" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.41</text>
+<text x="730" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.19</text>
+<text x="798" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="809" y="964" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="980" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="961" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="980" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.2</text>
+<text x="984" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#476476">–</text>
+<text x="1052" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.36</text>
+<text x="1116" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#126294">–</text>
+<text x="1184" y="980" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">–</text>
+<text x="1224" y="980" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">n/a</text>
+<rect x="18" y="989" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="1008" text-anchor="start" font-size="15" font-weight="400" fill="#476476">May 26</text>
+<rect x="100" y="989" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="1003" r="4" fill="#126294"/>
+<text x="156" y="1008" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.8</text>
+<text x="212" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.0</text>
+<text x="280" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.91</text>
+<text x="344" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.09</text>
+<text x="412" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.2</text>
+<rect x="423" y="992" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="452" y="1008" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="486" y="989" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="1003" r="4" fill="#126294"/>
+<text x="542" y="1008" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.6</text>
+<text x="598" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.7</text>
+<text x="666" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.60</text>
+<text x="730" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.10</text>
+<text x="798" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="809" y="992" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="1008" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="989" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="1008" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.7</text>
+<text x="984" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#476476">–</text>
+<text x="1052" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.58</text>
+<text x="1116" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#126294">–</text>
+<text x="1184" y="1008" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">–</text>
+<text x="1224" y="1008" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">n/a</text>
+<text x="22" y="1036" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Jun 26</text>
+<rect x="100" y="1017" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="1031" r="4" fill="#126294"/>
+<text x="156" y="1036" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.6</text>
+<text x="212" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.7</text>
+<text x="280" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.55</text>
+<text x="344" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.15</text>
+<text x="412" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="423" y="1020" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="452" y="1036" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="486" y="1017" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="1031" r="4" fill="#126294"/>
+<text x="542" y="1036" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.6</text>
+<text x="598" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.5</text>
+<text x="666" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.36</text>
+<text x="730" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.14</text>
+<text x="798" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="809" y="1020" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="838" y="1036" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="872" y="1017" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="1036" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.6</text>
+<text x="984" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.5</text>
+<text x="1052" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.42</text>
+<text x="1116" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.08</text>
+<text x="1184" y="1036" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="1195" y="1020" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="1036" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="1045" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="1064" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Jul 26</text>
+<rect x="100" y="1045" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="1059" r="4" fill="#126294"/>
+<text x="156" y="1064" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.9</text>
+<text x="212" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.9</text>
+<text x="280" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.86</text>
+<text x="344" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#126294">−0.04</text>
+<text x="412" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<text x="452" y="1064" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="486" y="1045" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="1059" r="4" fill="#126294"/>
+<text x="542" y="1064" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.6</text>
+<text x="598" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.5</text>
+<text x="666" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.56</text>
+<text x="730" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.06</text>
+<text x="798" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="809" y="1048" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="1064" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="1045" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="1064" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.4</text>
+<text x="984" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="1052" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.48</text>
+<text x="1116" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.08</text>
+<text x="1184" y="1064" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="1195" y="1048" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="1224" y="1064" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<text x="22" y="1092" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Aug 26</text>
+<rect x="100" y="1073" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="1087" r="4" fill="#126294"/>
+<rect x="287" y="1075" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="156" y="1092" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.1</text>
+<text x="212" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.1</text>
+<text x="280" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.23</text>
+<text x="344" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.13</text>
+<text x="412" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="423" y="1076" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="452" y="1092" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="486" y="1073" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="1087" r="4" fill="#126294"/>
+<text x="542" y="1092" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.6</text>
+<text x="598" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.6</text>
+<text x="666" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.68</text>
+<text x="730" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.08</text>
+<text x="798" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="809" y="1076" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="838" y="1092" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="872" y="1073" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<rect x="1059" y="1075" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="928" y="1092" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.4</text>
+<text x="984" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.5</text>
+<text x="1052" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.61</text>
+<text x="1116" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.11</text>
+<text x="1184" y="1092" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="1195" y="1076" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="1092" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="1101" width="1242" height="27" rx="0" fill="#f2f6f8"/>
+<text x="22" y="1120" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Sep 26</text>
+<rect x="100" y="1101" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="1115" r="4" fill="#126294"/>
+<text x="156" y="1120" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.5</text>
+<text x="212" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.4</text>
+<text x="280" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.45</text>
+<text x="344" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.05</text>
+<text x="412" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="423" y="1104" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="452" y="1120" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="486" y="1101" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="1115" r="4" fill="#126294"/>
+<rect x="673" y="1103" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="542" y="1120" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.8</text>
+<text x="598" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.7</text>
+<text x="666" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.84</text>
+<text x="730" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.14</text>
+<text x="798" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<rect x="809" y="1104" width="59" height="22" rx="3" fill="#dcf4ed"/>
+<text x="838" y="1120" text-anchor="middle" font-size="14" font-weight="700" fill="#006758">Hit</text>
+<rect x="872" y="1101" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<text x="928" y="1120" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.7</text>
+<text x="984" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.6</text>
+<text x="1052" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.64</text>
+<text x="1116" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.04</text>
+<text x="1184" y="1120" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">+0.1</text>
+<text x="1224" y="1120" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<text x="22" y="1148" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Oct 26</text>
+<rect x="100" y="1129" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="169" cy="1143" r="4" fill="#126294"/>
+<rect x="287" y="1131" width="62" height="23" rx="3" fill="#deefff"/>
+<text x="156" y="1148" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.6</text>
+<text x="212" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.6</text>
+<text x="280" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.72</text>
+<text x="344" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.12</text>
+<text x="412" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<rect x="423" y="1132" width="59" height="22" rx="3" fill="#e4e9ee"/>
+<text x="452" y="1148" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">Flat</text>
+<rect x="486" y="1129" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="555" cy="1143" r="4" fill="#126294"/>
+<text x="542" y="1148" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">2.8</text>
+<text x="598" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#476476">2.8</text>
+<text x="666" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">2.84</text>
+<text x="730" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.04</text>
+<text x="798" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">0.0</text>
+<text x="838" y="1148" text-anchor="middle" font-size="14" font-weight="700" fill="#476476">–</text>
+<rect x="872" y="1129" width="1" height="27" rx="0" fill="#c8d6dd"/>
+<circle cx="941" cy="1143" r="4" fill="#126294"/>
+<text x="928" y="1148" text-anchor="end" font-size="15" font-weight="700" fill="#14334b">3.7</text>
+<text x="984" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#476476">3.8</text>
+<text x="1052" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">3.86</text>
+<text x="1116" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#126294">+0.06</text>
+<text x="1184" y="1148" text-anchor="end" font-size="15" font-weight="400" fill="#14334b">−0.1</text>
+<rect x="1195" y="1132" width="59" height="22" rx="3" fill="#fce9df"/>
+<text x="1224" y="1148" text-anchor="middle" font-size="14" font-weight="700" fill="#96451d">Miss</text>
+<rect x="18" y="1161" width="1242" height="1" rx="0" fill="#c8d6dd"/>
+<circle cx="27" cy="1187" r="4" fill="#126294"/>
+<text x="40" y="1192" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Pre-release capture. Other quotes come from later archives.</text>
+<rect x="685" y="1174" width="29" height="20" rx="2" fill="#deefff"/>
+<text x="725" y="1192" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Model 0.10 to &lt;0.20 pp above consensus.</text>
+<text x="22" y="1220" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Hit = right direction.   Miss = wrong direction.   Flat = no actual surprise, counted as a miss.   Dash = gap below 0.05 pp.   n/a = no poll.</text>
+<text x="22" y="1248" text-anchor="start" font-size="15" font-weight="400" fill="#476476">Classification uses unrounded forecasts. Dates are reference months. See monthly.csv for full precision, timestamps and sources.</text>
+</g>
+</svg>

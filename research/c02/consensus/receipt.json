@@ -1,0 +1,31 @@
+{
+  "freeze": "871fd20d0094efa72b859435e4d8b687b2f6a0e5",
+  "registry_sha256": "942481d2349f0272ef051decd038d5dd0e5d418782a284eca5b608d2983851d9",
+  "started_utc": "2026-12-14T17:33:50.696769Z",
+  "finished_utc": "2026-12-14T17:33:54.187778Z",
+  "program_sha256": "a2a8c00c9fdf36308fbb92ae01e79f9763740e009d2f3c28abdfa32af774807c",
+  "original_ledgers": true,
+  "raw_files_checked": true,
+  "outputs": {
+    "monthly.csv": {
+      "rows": 1066,
+      "sha256": "f825ca3eaa272906b1bd6aa0ba16a2149e32a6e65330ea7041a7bd7cf0f27783"
+    },
+    "scores.csv": {
+      "rows": 36,
+      "sha256": "dc10588beb90ac3d8c8d3d24b302f77ad2782c2e60f5117c95dcf3b860fe7462"
+    },
+    "timing_sensitivity.csv": {
+      "rows": 180,
+      "sha256": "6642b16e14660fad51ebc9a4624f27f1df2c2c623817414f93fa2bcf090f235b"
+    },
+    "current_band.csv": {
+      "rows": 108,
+      "sha256": "8e21b893ed34017d55592b8958b02bcbce6f0d371ca66d0c70965dcb97044342"
+    },
+    "claimant_thresholds.csv": {
+      "rows": 18,
+      "sha256": "8ff3942bfc63e88476fbdeed9cffa02cc82c7853879fcff859bb85ec34715c2e"
+    }
+  }
+}

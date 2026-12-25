@@ -1,0 +1,46 @@
+{
+  "development_started_utc": "2026-12-14T16:28:59.769940+00:00",
+  "development_completed_utc": "2026-12-14T16:29:06.219562+00:00",
+  "development_commit": "b667df18c50491ed79db51fff9b65f06c24159f3",
+  "development_rows": 10944,
+  "development_files": {
+    "development.csv": "ccff0e83979cacbde5986e72277fd6782382ca784ab3b2d941f069727286e9fa",
+    "revisions.json": "1cf4a8f8e62f8a230cdceefe292a499f6abb1897e4446e6f4e23d6d08f407cef",
+    "dev_scores.csv": "c5d5e22010f96be56de6e670cb8066133ea4dff191901b27486ec3bdb9384611",
+    "dev_ex_scores.csv": "d5212b4114e32e417edd1b92453576a0c96bd63e927ce0d9c6266bfe172eba57"
+  },
+  "development_winners": {
+    "awe_whole_3m": "pay_carry",
+    "awe_whole_1m": "rw",
+    "awe_private_3m": "pay_carry",
+    "awe_private_1m": "rw",
+    "unemployment": "rw",
+    "paye_flash": "rw",
+    "paye_revision": "",
+    "claimant_change": "ar1",
+    "cpi_yoy": "seasonal_mean",
+    "cpi_mom": "seasonal_mean",
+    "core_yoy": "seasonal_mean",
+    "core_mom": "seasonal_mean",
+    "services_yoy": "seasonal_mean",
+    "services_mom": "seasonal_mean",
+    "goods_yoy": "seasonal_mean",
+    "goods_mom": "seasonal_mean",
+    "paye_revised_proxy": "ar1",
+    "awe_whole_latest": "pay_carry",
+    "awe_private_latest": "pay_carry"
+  },
+  "code": {
+    "inputs.py": "f842b287b3a86e72a65a69f33e1ae692e0dae8567bb93153ff3954d48914619b",
+    "regular.py": "d9bf62aa1298305b1e7106aed9bf63c76b16d8159bf4051de35eaaa66775785d",
+    "calendar_gb.py": "14dbb04e1da341ac9c7982c600a01fbe9fb442a7ee6737089f853f4df7c05620",
+    "cpi.py": "f202b11531b84c55d9e231907a5a65b4cccc509562abb9dc944a3dd2fc04aa06",
+    "drivers.py": "ea0e97118717f139fde012d35dca9f667b9e3768b0304803748cd52a754ffa87",
+    "labour.py": "54862ce80dbb4dfd5e9a507cf55acf4b85114cd1cbb38c123c5184f884de4db9",
+    "paye.py": "5113b690b907abeb146e0bff415c8a0bf913a8f4cbd29224ddc003f7124b7e62",
+    "engine.py": "0497f8d094eaaf93f2e56e481735541044e58232ff732dacfb4dd0cb0d6fbef1",
+    "metrics.py": "b2ba08b81ba099f02be487e78982d6cac54f5b699402c6f6bf3601cb41ab8d1c",
+    "evaluate.py": "f7b75bf73c525fb5d996d385f1b71bf0fc7828674b5c40264e03a22618ee7e57",
+    "manifest.json": "8891b056b43a7c39b651bc9530ed8a9a1e97cd0b55d3cfa8391c1544cad59d15"
+  }
+}

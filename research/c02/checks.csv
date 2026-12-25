@@ -1,0 +1,27 @@
+check,status,evidence
+frozen registry,PASS,"86 model-target rows. Definitions, candidates and both maps byte-verified against manifest.json."
+registration precedes scoring,PASS,2026-12-14T16:28:05+00:00 < 2026-12-14T16:28:59.769940+00:00 < 2026-12-14T16:29:06.219562+00:00 < 2026-12-14T16:31:58.795821+00:00 < 2026-12-14T16:32:00.468574+00:00
+development lock,PASS,Verified code and development ledger digests. Winners fixed before holdout.
+holdout ledger,PASS,Single exclusive start marker. One forward pass. Immutable ledger digest 242e359031bb592dc36331a11bea93635cbe02dcdd0c2765a2c4f004728c85c3
+input provenance,PASS,"All 76 public downloads, including the staging README, checked at ingestion. MM22 stops in January 2025."
+synthetic protocol checks,PASS,Five tests using fabricated data including 41 calendar origins.
+independent development reconstruction,PASS,10933 numeric forecasts and 11 unavailable seasonal payroll comparisons. 3 AR fallbacks. Maximum absolute discrepancy 1.25e-12. Development only.
+date separation,PASS,Last development month 2023-12. First test month 2024-01. 2814 test rows before pairing.
+complete release grid,PASS,16 release forecasts. 86 live rows. 430 model-sample rows.
+independent metric replication,PASS,"All 430 rows checked from saved ledgers. Alternate Bartlett moving sums, incomplete beta probabilities and direct BH calculation. Tolerance 1e-8."
+holdout endpoints,PASS,"33 pay and unemployment windows, 34 CPI and claimant prints. PAYE coverage reported separately."
+pandemic exclusion,PASS,20 scored months removed from the long windows. Holdout is unaffected.
+class coverage,PASS,85 disjoint classes in 12 divisions. Every annual basket passed division and special aggregate checks.
+annual bridges,PASS,Max difference after rounding exports 4.09e-11 pp.
+monthly bridge,PASS,Sum of class MoM contributions equals headline NSA monthly forecast.
+price timing,PASS,Last weekly prices through the assumed October 13 and November 17 Tuesdays. December is excluded.
+awe_whole bridge,PASS,Three-month and incoming single-month pay forecasts agree with saved wage bridge.
+awe_private bridge,PASS,Three-month and incoming single-month pay forecasts agree with saved wage bridge.
+RTI forecast identities,PASS,"Region sum, bias shrinkage and revision to the prior change reconcile."
+bands,PASS,Trailing bands centred on 16 forecasts. Two short PAYE series use prespecified scenario bands.
+live interval replication,PASS,All live widths independently reconciled to saved prior errors or the two stated PAYE scenarios.
+holdout labels,PASS,Each label compares the original primary with the minimum paired holdout RMSE including extra benchmarks.
+benchmark and OOS release consistency,PASS,Nowcast comparisons agree with live variants and summary errors.
+full real-time vintage coverage,FAIL,"Single-vintage AWE monthly levels, some pay targets, LFS, vacancies and regional PAYE predictors. Secondary historical calendars can be corrected. See the revision and source notes."
+2012 onward direct RTI coverage,FAIL,Only 45 early changes and 23 estimated revisions. Complete-menu holdout n=29 and 10. Proxy is scored separately.
+exact historical CPI collection dates and policy vintages,FAIL,Tuesday and half-term dates approximated. Effective tariff and duty dates reconstructed. Complete original announcement timestamps and unit-rate mixes unavailable.

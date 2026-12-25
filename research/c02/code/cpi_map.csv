@@ -1,0 +1,86 @@
+coicop,name,index_cdid,weight_cdid,sector,core
+01.1.1,Bread and cereals,D7D5,CJWB,goods,0
+01.1.2,Meat,D7D6,CJWC,goods,0
+01.1.3,Fish,D7D7,CJWD,goods,0
+01.1.4,"Milk, cheese and eggs",D7D8,CJWE,goods,0
+01.1.5,Oils and fats,D7D9,CJWF,goods,0
+01.1.6,Fruit,D7DA,CJWG,goods,0
+01.1.7,Vegetables and potatoes,D7DB,CJWH,goods,0
+01.1.8,"Sugar, confectionery and preserves",D7DC,CJWI,goods,0
+01.1.9,Other food,D7DD,CJWJ,goods,0
+01.2.1,"Coffee, tea and cocoa",D7DE,CJWK,goods,0
+01.2.2,"Mineral waters, soft drinks and juices",D7DF,CJWL,goods,0
+02.1.1,Spirits,D7DG,CJWM,goods,0
+02.1.2,Wine,D7DH,CJWN,goods,0
+02.1.3,Beer,D7DI,CJWO,goods,0
+02.2,Tobacco,D7CB,CJWP,goods,0
+03.1.2,Garments,D7DK,CJWR,goods,1
+03.1.3,Clothing accessories and other items,D7DL,CJWS,goods,1
+03.1.4,"Clothing cleaning, repair and hire",D7DM,CJWT,services,1
+03.2,Footwear including repairs,D7CD,CJVB,goods,1
+04.1,Actual housing rents,D7CE,CJVC,services,1
+04.3.1,Home repair materials,D7DN,CJWU,goods,1
+04.3.2,Home repair services,D7DO,CJWV,services,1
+04.4.1,Water supply,D7DR,CJWW,goods,1
+04.4.3,Sewerage,D7DQ,CJWY,services,1
+04.5.1,Electricity,D7DT,CJXA,goods,0
+04.5.2,Gas,D7DU,CJXB,goods,0
+04.5.3,Heating oil and other liquid fuels,D7DV,CJXC,goods,0
+04.5.4,Solid fuels,D7DW,CJXD,goods,0
+05.1.1,Furniture and furnishings,D7DY,CJXF,goods,1
+05.1.2,Carpets and floor coverings,D7DZ,CJXG,goods,1
+05.2,Household textiles,D7CJ,CJVH,goods,1
+05.3.1/2,Household appliances,D7E3,CJXI,goods,1
+05.3.3,Appliance repair,D7E4,CJXJ,services,1
+05.4,"Glassware, tableware and utensils",D7CL,CJVJ,goods,1
+05.5,House and garden tools,D7CM,CJVK,goods,1
+05.6.1,Non-durable household goods,D7E5,CJXK,goods,1
+05.6.2,Domestic and household services,D7E6,CJXL,services,1
+06.1.1,Pharmaceuticals,D7F7,CJYA,goods,1
+06.1.2/3,Other medical equipment,D7F8,CJYH,goods,1
+06.2.1/3,Medical and paramedical services,D7FA,ICVK,services,1
+06.2.2,Dental services,D7FB,ICVL,services,1
+06.3,Hospital services,D7FC,ICVM,services,1
+07.1.1A,New cars,D7E8,CJXN,goods,1
+07.1.1B,Second-hand cars,D7E9,CJXO,goods,1
+07.1.2/3,Motorcycles and bicycles,D7EA,CJXP,goods,1
+07.2.1,Vehicle parts and accessories,D7EB,CJXQ,goods,1
+07.2.2,Motor fuels and lubricants,D7EC,CJXR,goods,0
+07.2.3,Vehicle maintenance and repairs,D7ED,CJXS,services,1
+07.2.4,Other personal transport services,D7EE,CJXT,services,1
+07.3.1,Rail fares,D7EF,CJXU,services,1
+07.3.2/6,Road and other transport services,D7EG,CJXV,services,1
+07.3.3,Airfares,D7EH,CJXW,services,1
+07.3.4,Sea and inland waterway fares,D7EI,CJXX,services,1
+08.1,Postal services,D7CR,CJVP,services,1
+08.2/3,Telephony and internet,D7EM,CJYB,services,1
+09.1.1,Audio and video equipment,D7EN,CJYC,goods,1
+09.1.2,Photographic and optical equipment,D7EO,CJYD,goods,1
+09.1.3,Data processing equipment,D7EP,CJYE,goods,1
+09.1.4,Recording media,D7ES,CJYF,goods,1
+09.1.5,Audiovisual repairs,D7ER,CJYG,services,1
+09.2.1/2/3,Major recreational durables and repairs,D7FD,ICVN,goods,1
+09.3.1,"Games, toys and hobbies",D7FF,ICVP,goods,1
+09.3.2,Sport and camping equipment,D7FG,ICVQ,goods,1
+09.3.3,Plants and flowers,D7ET,CJYI,goods,1
+09.3.4/5,Pets and related products and services,D7EU,CJYJ,goods,1
+09.4.1,Recreation and sport services,D7FH,ICVR,services,1
+09.4.2,Cultural services,D7FI,ICVS,services,1
+09.5.1,Books,D7FK,ICVU,goods,1
+09.5.2,Newspapers and periodicals,D7FL,ICVV,goods,1
+09.5.3/4,Other print and stationery,D7FM,ICVW,goods,1
+09.6,Package holidays,D7FN,ICVX,services,1
+10,Education,D7C5,CJUU,services,1
+11.1.1,Restaurants and cafés,D7EW,CJYL,services,1
+11.1.2,Canteens,D7EX,CJYM,services,1
+11.2,Accommodation,D7CX,CJVV,services,1
+12.1.1,Hairdressing and grooming,D7EY,CJYN,services,1
+12.1.2/3,Personal care products and appliances,D7EZ,CJYO,goods,1
+12.3.1,"Jewellery, clocks and watches",D7FP,ICVZ,goods,1
+12.3.2,Other personal effects,D7FQ,ICWA,goods,1
+12.4,Social protection,D7D2,CJVY,services,1
+12.5.2,Home contents insurance,D7F2,CJYP,services,1
+12.5.3/5,Health and other insurance,D7EQ,JKWP,services,1
+12.5.4,Transport insurance,D7F3,CJYQ,services,1
+12.6.2,Financial services,D7CZ,CJYK,services,1
+12.7,Other services,D7FR,ICVY,services,1

@@ -1,0 +1,47 @@
+start_month,reference_end,ons_release,boe_date,next_release,regular_private_3m_yoy_pct,status,basis,locator,source
+2018-06,2018-08,2018-10-16,2018-11-01,2018-11-13,3.1,use,annual in table note,Inflation Report p26 Table 4.B and surrounding text,https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2018/november/inflation-report-november-2018.pdf#page=30
+2019-06,2019-08,2019-10-15,2019-11-07,2019-11-12,4.0,use,annual in chart note,MPR pp24–25 Chart 2.28,https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-report/2019/november/monetary-policy-report-november-2019.pdf#page=28
+2021-02,2021-04,2021-06-15,2021-06-24,2021-07-15,5.6,use,year earlier,MPC summary on wages,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/june-2021#:~:text=three%20months%20to%20April%20was%205.6%25
+2021-03,2021-05,2021-07-15,2021-08-05,2021-08-17,7.2,use,year earlier,MPC minutes para 28,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/august-2021#:~:text=7.2%25%20in%20the%20three%20months%20to%20May
+2021-05,2021-07,2021-09-14,2021-09-23,2021-10-12,7.8,use,year earlier,MPC minutes para 31,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/september-2021#:~:text=7.8%25%20in%20the%20three%20months%20to%20July
+2021-06,2021-08,2021-10-12,2021-11-04,2021-11-16,6.8,use,year earlier,MPC minutes para 34,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/november-2021#:~:text=6.8%25%20in%20the%20three%20months%20to%20August
+2021-08,2021-10,2021-12-14,2021-12-16,2022-01-18,4.7,use,year earlier,MPC minutes para 29,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/december-2021#:~:text=4.7%25%20in%20the%20three%20months%20to%20October
+2021-09,2021-11,2022-01-18,2022-02-03,2022-02-15,4.1,use,year earlier,MPC minutes para 23,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/february-2022#:~:text=4.1%25%20in%20the%20three%20months%20to%20November
+2021-11,2022-01,2022-03-15,2022-03-17,2022-04-12,4.1,use,year earlier,MPC minutes para 40,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/march-2022#:~:text=4.1%25%20in%20the%20three%20months%20to%20January
+2021-12,2022-02,2022-04-12,2022-05-05,2022-05-17,,omit,period attached to whole-economy measure only,MPR section 2,https://www.bankofengland.co.uk/monetary-policy-report/2022/may-2022#section2
+2022-02,2022-04,2022-06-14,2022-06-16,2022-07-19,,omit,annual basis implicit,MPC minutes para 31,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/june-2022
+2022-03,2022-05,2022-07-19,2022-08-04,2022-08-16,5.0,use,annual paired comparison,MPR section 2,https://www.bankofengland.co.uk/monetary-policy-report/2022/august-2022#section2
+2022-05,2022-07,2022-09-13,2022-09-22,2022-10-11,,omit,annual basis implicit,MPC minutes para 29,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/september-2022
+2022-06,2022-08,2022-10-11,2022-11-03,2022-11-15,6.2,use,annual,MPR summary,https://www.bankofengland.co.uk/monetary-policy-report/2022/november-2022#mpr
+2022-08,2022-10,2022-12-13,2022-12-15,2023-01-17,6.9,use,annual,MPC summary on wages,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/december-2022#:~:text=three%20months%20to%20October%2C%20to%206.9%25
+2022-09,2022-11,2023-01-17,2023-02-02,2023-02-14,7.2,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2023/february-2023#section1
+2022-11,2023-01,2023-03-14,2023-03-23,2023-04-18,7.0,use,annual,MPC minutes para 31,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/march-2023#:~:text=7%25%20in%20the%20three%20months%20to%20January
+2022-12,2023-02,2023-04-18,2023-05-11,2023-05-16,6.9,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2023/may-2023#section1
+2023-02,2023-04,2023-06-13,2023-06-22,2023-07-11,7.6,use,annual,MPC minutes para 23,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/june-2023#:~:text=7.6%25%20in%20the%20three%20months%20to%20April
+2023-03,2023-05,2023-07-11,2023-08-03,2023-08-15,7.7,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2023/august-2023#section1
+2023-05,2023-07,2023-09-12,2023-09-21,2023-10-17,8.1,use,annual,MPC minutes para 26,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/september-2023#:~:text=8.1%25%20in%20the%20three%20months%20to%20July
+2023-06,2023-08,2023-10-17,2023-11-02,2023-11-14,8.0,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2023/november-2023#section1
+2023-08,2023-10,2023-12-12,2023-12-14,2024-01-16,7.3,use,annual,MPC minutes para 26,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/december-2023#:~:text=7.3%25%20in%20the%20three%20months%20to%20October
+2023-09,2023-11,2024-01-16,2024-02-01,2024-02-13,6.5,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2024/february-2024#section1
+2023-11,2024-01,2024-03-12,2024-03-21,2024-04-16,6.1,use,annual,MPC minutes para 24,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/march-2024#:~:text=6.1%25%20in%20the%20three%20months%20to%20January
+2023-12,2024-02,2024-04-16,2024-05-09,2024-05-14,6.0,use,annual,MPR summary,https://www.bankofengland.co.uk/monetary-policy-report/2024/may-2024#mpr
+2024-02,2024-04,2024-06-11,2024-06-20,2024-07-18,5.8,use,annual,MPC minutes para 25,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/june-2024#:~:text=5.8%25%20in%20the%20three%20months%20to%20April
+2024-03,2024-05,2024-07-18,2024-08-01,2024-08-13,5.6,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2024/august-2024#section1
+2024-05,2024-07,2024-09-10,2024-09-19,2024-10-15,4.9,use,annual,MPC minutes para 23,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/september-2024#:~:text=4.9%25%20in%20the%20three%20months%20to%20July
+2024-06,2024-08,2024-10-15,2024-11-07,2024-11-12,4.8,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2024/november-2024#section1
+2024-08,2024-10,2024-12-17,2024-12-19,2025-01-21,5.4,use,annual,MPC minutes para 22,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/december-2024#:~:text=5.4%25%20in%20the%20three%20months%20to%20October
+2024-09,2024-11,2025-01-21,2025-02-06,2025-02-18,6.0,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2025/february-2025#section1
+2024-11,2025-01,2025-03-20,2025-03-20,2025-04-15,6.1,use,annual,MPC minutes para 28,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/march-2025#:~:text=6.1%25%20in%20the%20three%20months%20to%20January
+2024-12,2025-02,2025-04-15,2025-05-08,2025-05-13,5.9,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2025/may-2025#section1
+2025-02,2025-04,2025-06-10,2025-06-19,2025-07-17,,omit,annual basis implicit,MPC minutes para 23,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/june-2025
+2025-03,2025-05,2025-07-17,2025-08-07,2025-08-12,4.9,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2025/august-2025#section1
+2025-05,2025-07,2025-09-16,2025-09-18,2025-10-14,,omit,annual basis implicit,MPC minutes para 19,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/september-2025
+2025-06,2025-08,2025-10-14,2025-11-06,2025-11-11,4.4,use,annual,MPR Chart 1.3,https://www.bankofengland.co.uk/monetary-policy-report/2025/november-2025#section1
+2025-08,2025-10,2025-12-16,2025-12-18,2026-01-20,,omit,period attached to whole-economy measure only,MPC minutes para 7,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/december-2025
+2025-09,2025-11,2026-01-20,2026-02-05,2026-02-17,3.6,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2026/february-2026#section1
+2025-11,2026-01,2026-03-19,2026-03-19,2026-04-21,3.3,use,annual,MPC minutes para 15,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/march-2026#:~:text=three%20months%20to%20January%20had%20been%203.3%25
+2025-12,2026-02,2026-04-21,2026-04-30,2026-05-19,3.2,use,annual,MPR section 1,https://www.bankofengland.co.uk/monetary-policy-report/2026/april-2026#section1
+2026-02,2026-04,2026-06-18,2026-06-18,2026-07-21,2.9,use,annual,MPC minutes para 13,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/june-2026#:~:text=three%20months%20to%20April%20had%20been%202.9%25
+2026-03,2026-05,2026-07-21,2026-07-30,2026-08-18,2.9,use,annual in chart note,MPR Chart 1.4,https://www.bankofengland.co.uk/monetary-policy-report/2026/july-2026#section1
+2026-05,2026-07,2026-09-15,2026-09-17,2026-10-20,2.9,use,annual,MPC minutes para 10,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026#:~:text=three%20months%20to%20July%20had%20been%202.9%25
+2026-06,2026-08,2026-10-20,2026-11-05,2026-11-17,3.0,use,annual in chart note,MPR Chart 1.7,https://www.bankofengland.co.uk/monetary-policy-report/2026/november-2026#mps
