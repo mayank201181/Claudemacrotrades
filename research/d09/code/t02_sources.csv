@@ -1,0 +1,8 @@
+file,url,sha256,fetched_utc
+t02_fomc19900821gbpt219900815.pdf,https://www.federalreserve.gov/monetarypolicy/files/fomc19900821gbpt219900815.pdf,d17243ecb731f471b1be02c6ec217efdacd10fe90d5e3302129a02400b5606db,2026-12-23T00:35:04+00:00
+t02_UN661.txt,https://raw.githubusercontent.com/SeanFobbe/cr-unsc/ba7a562cd5daf59b43ca555578696c1992d9d695/data/res_en_gold/S_RES_0661_1990_EN_GOLD.txt,79377996ae5e8ffa2bd73a60b2bd0e0855efadb04c9424411fa9f530139e1481,2026-12-23T00:36:52+00:00
+t02_chron_README.md,https://raw.githubusercontent.com/manjunath5496/Chronology-of-world-oil-market-events/b3be7b84560719b453cae1ea61608d0f3035d080/README.md,a23a7acfa9df917bf4d6622ee525ddafcd644eb899f27994780b525011533f4d,2026-12-23T00:36:28+00:00
+t02_20150326.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20150326.pkl,14a95d698701dc344970301ecbd5325de9478e47856f2617660dbebe0cba2982,2026-12-23T00:35:39+00:00
+wires.zip,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip,287c5d83ae6276e9d5c22305d9e577acab5c141a98597b868c8e7ebf5cc7e5fb,2026-12-23T00:19:18+00:00
+t10_asia.tar.gz,https://codeload.github.com/qweeqw231/macro-news/tar.gz/8ccc2861da6a9edbe7e89392e63eb57cb8015fd2,3dac89032865596f03b0c4cd835d5de2c6245befd0d46fe27f31371a17e07414,2026-12-23T00:21:15+00:00
+t02_FOMC20020507gbpt220020501.pdf,https://www.federalreserve.gov/monetarypolicy/files/FOMC20020507gbpt220020501.pdf,7f889fa14ad5e59d0f20ecaacff29e4ab0da125ecab9f62f8b52bb51f78bcc18,2026-12-23T00:35:08+00:00

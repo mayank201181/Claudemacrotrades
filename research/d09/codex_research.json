@@ -1,0 +1,176 @@
+[
+  {
+    "topic": "Semiconductors after a first 4% fall",
+    "headline": "From a ≥4% SOX fall close after 20 clear sessions to the fifth subsequent close, the median return was −1.28% when the prior close was at or below its 200-day mean.",
+    "n": 26,
+    "base_rate": "+0.35% over the same five sessions on all 2,780 SOX starts with the same prior trend.",
+    "caveat": "SOX fell 4.57% on 22 Dec after 3 other ≥4% drops in the previous 20 sessions, so it fails the first-fall rule.",
+    "assets": [
+      "SOX",
+      "NDX",
+      "KOSPI",
+      "TAIEX",
+      "Nikkei",
+      "HSCEI",
+      "USDKRW",
+      "USDTWD"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": "The five-session rebound after a first fall above trend looked broad, with a median +0.94% (n=57) vs +0.51% (n=5,230) normally. At or below the prior 200-day mean it was −1.28% (n=26) vs +0.35% (n=2,780)."
+  },
+  {
+    "topic": "Brent jumps on Gulf and Red Sea disruption reports",
+    "headline": "Five closes after ≥3.5% Brent jumps with incident reports, the median share of the initial close-to-close gain remaining was 91.5%.",
+    "n": 35,
+    "base_rate": "At +5 the median was 96.3% across all jumps (n=457) and 96.5% for other jumps (n=422).",
+    "caveat": "25 of 38 incident days are in 2026. Reports overlap, older coverage is sparse and Other includes unverified cases.",
+    "assets": [
+      "Brent",
+      "US10Y",
+      "USBE10",
+      "USDINR",
+      "USDKRW"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": "Gulf and Red Sea incidents did not make the jump last longer. The median share retained at +5 was 91.5% (n=35) vs 96.3% across all jumps (n=457)."
+  },
+  {
+    "topic": "US consumer confidence down at least eight points",
+    "headline": "Real PCE rose a median 0.60% from the survey month to month +3 after confidence fell ≥8 points.",
+    "n": 21,
+    "base_rate": "Real PCE rose a median 0.59% over the same three months across all 235 completed releases.",
+    "caveat": "Next-month revisions remove 7 of 21 events and add 2. Overlapping periods include 2008 and 2020.",
+    "assets": [
+      "SPX",
+      "US2Y",
+      "US10Y",
+      "DXY",
+      "PAYEMS",
+      "ICSA",
+      "PCEC96"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": "A confidence shock looked like a spending warning. Median real PCE growth over the next three months was +0.60% after drops versus +0.59% for all releases."
+  },
+  {
+    "topic": "US Treasury yields across the year turn",
+    "headline": "After a Fed hike in the prior three months, the median 2y and 10y yield changes from the 23 Dec close (preceding close on weekends) were both zero at year-end and −5 and −7 bp by January session 10.",
+    "n": 11,
+    "base_rate": "All 40 completed turns, same dates and order. Median changes were −2 and 0 bp at year-end and −7.5 and −2.5 bp by January session 10.",
+    "caveat": "With each yield already up in December, the January medians turn positive in separate small samples. The 1987 hike was followed by a cut before entry.",
+    "assets": [
+      "US2Y",
+      "US5Y",
+      "US10Y"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": ""
+  },
+  {
+    "topic": "Malaysia government stability",
+    "headline": "USDMYR relative to peers reversed its first move in 12/17 cases at the 20th ECB fix on or after the report, measured from the prior fix.",
+    "n": 17,
+    "base_rate": "2,030/4,840 non-flat first moves reversed at +20 across all complete windows from 1 Jan 2008 to 22 Dec 2026.",
+    "caveat": "10/17 completed reports fall in 2020–21. Windows overlap, and coverage of earlier claims is incomplete.",
+    "assets": [
+      "USDMYR",
+      "KLCI",
+      "10y MGS",
+      "USDIDR",
+      "USDPHP",
+      "USDSGD",
+      "JCI",
+      "STI"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": "Outright USDMYR reversals were ordinary. The cumulative change from the last prior fix to +20 had the opposite sign to +1 in 7/17 cases vs 1,995/4,839 on all comparable dates."
+  },
+  {
+    "topic": "India · Reserve rebuilding after rupee rallies",
+    "headline": "After a ≥2% USDINR fall and reserves rising in ≥4 of 6 weeks, median USDINR from the first NY mark on or after confirmation to +20 marks was +0.58% and to +60 was +0.42%.",
+    "n": 23,
+    "base_rate": "All eligible weekly RBI releases from Feb 2013 through Dec 2026, same start. +20 +0.18% (n=705) and +60 +0.77% (n=696).",
+    "caveat": "Reserves include valuation. Only two episodes have daily liquidity coverage, neither above ₹2 lakh crore.",
+    "assets": [
+      "USDINR",
+      "RBI total reserves",
+      "RBI net liquidity injection"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": "The larger 20-mark USD rebound did not persist. At +60 the median was +0.42% (n=23) against +0.77% on all weekly releases (n=696)."
+  },
+  {
+    "topic": "Central-bank disputes and the currency",
+    "headline": "From the prior ECB fixing, local FX lagged peers in 8/11 after five fixes but only 4/11 after 20, counting the report date if quoted.",
+    "n": 11,
+    "base_rate": "All completed country-date windows since 2000 or first coverage, 21,055/41,370 lagged after five ECB fixes and 21,140/41,280 after 20.",
+    "caveat": "Four Turkish and three Indonesian events. The Korean relocation dispute remains open and has no direct precedent in this list. Report dates can lag the news.",
+    "assets": [
+      "USDHUF",
+      "USDTRY",
+      "USDMXN",
+      "USDINR",
+      "USDTHB",
+      "USDIDR",
+      "USDKRW",
+      "Local government 10y"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": "Initial FX weakness appeared in 8/11 by the fifth fixing vs 21,055/41,370 normally. Only 4/11 lagged by the twentieth vs 21,140/41,280 normally."
+  },
+  {
+    "topic": "French spreads into elections",
+    "headline": "Median 10y OAT−Bund change was +21.8 / +19.0 bp from D−120 / D−60 to the last pre-vote close across four French first ballots.",
+    "n": 4,
+    "base_rate": "0.0 / +0.3 bp median, n=782. Each pair runs from the last common close on or before D−120 / D−60 calendar days to the last common close before the Sunday vote (D0). The base includes every Sunday from 1 Jan 2012 through 22 Dec 2026. Windows overlap.",
+    "caveat": "The 2024 snap call came on 9 June, inside the window. Daily constant-maturity yields can differ from traded benchmarks.",
+    "assets": [
+      "OAT−Bund 10y",
+      "EURUSD",
+      "EURCHF",
+      "CAC/DAX"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": "EURCHF gave no early warning by these thresholds. It lagged the spread in 3/3 paired crossings versus 123/270 comparable Sundays. The other three votes had no joint crossing."
+  },
+  {
+    "topic": "Indonesian commodity export rules",
+    "headline": "Median USDIDR less peers over 20 fixes from the first ECB fix on or after each announcement was +0.46 pp and from each start −0.61 pp.",
+    "n": 10,
+    "base_rate": "All eligible ECB fixes from 2014-01-02 through 2026-12-22, 20 fixes forward, median +0.12 pp (n=3301).",
+    "caveat": "Selected rules since 2014. Some dates are proxies, windows overlap and three pairs share the same first fix. June 2026 marked a transition.",
+    "assets": [
+      "USDIDR",
+      "USDMYR",
+      "USDPHP",
+      "USDSGD",
+      "JCI",
+      "NICK.L",
+      "Newcastle coal",
+      "FCPO"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": "Retention did not consistently support IDR. The two retention starts went opposite ways at +20, −1.71 pp in 2023 and +1.76 pp in 2025."
+  },
+  {
+    "topic": "Central banks flagging currency weakness near a two-year low",
+    "headline": "When the last rate move in six months was up, median home FX vs peers was +0.31% from the first common mark on/after the report to 20 shared marks later.",
+    "n": 23,
+    "base_rate": "−0.18% median vs peer on all near-low days while hiking (n=1773), same D to +20.",
+    "caveat": "BI contributed 20 of 43 completed +20 windows. Comments overlap and often accompany decisions or intervention.",
+    "assets": [
+      "NZD",
+      "AUD",
+      "NOK",
+      "SEK",
+      "CAD",
+      "KRW",
+      "IDR",
+      "USD",
+      "TWD",
+      "MYR"
+    ],
+    "as_of": "2026-12-22",
+    "why_rejected": "The peer rebound during hiking cycles disappears when all remarks are pooled. Median home FX vs peers from the first common mark on or after the report to +20 was −0.07% (n=43) against −0.07% on all near-low days (n=5652)."
+  }
+]

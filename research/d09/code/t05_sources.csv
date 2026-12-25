@@ -1,0 +1,12 @@
+file,url,sha256,fetched_utc
+wires.zip,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip,287c5d83ae6276e9d5c22305d9e577acab5c141a98597b868c8e7ebf5cc7e5fb,2026-12-23T00:19:18+00:00
+t10_asia.tar.gz,https://codeload.github.com/qweeqw231/macro-news/tar.gz/8ccc2861da6a9edbe7e89392e63eb57cb8015fd2,3dac89032865596f03b0c4cd835d5de2c6245befd0d46fe27f31371a17e07414,2026-12-23T00:21:15+00:00
+t05_mgs.xlsx,https://raw.githubusercontent.com/ainnajwajasri-maker/mgs-yield-dashboard/eaf95055c3f872c4a201412abce48fc1e965d127/ASSIGNMENT%20II%20BSMS%202386.xlsx,3d23d60946534e05169b54ae0b1c67e36704ec1b816a73f7f3875dda6344c455,2026-12-23T00:40:39+00:00
+t05_20080213.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20080213.pkl,01000260f78f717b133e2a4370e25c96bb40ab0147a75e80967e64a9b79e3469,2026-12-23T00:41:47+00:00
+t05_20080308.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20080308.pkl,8720c200eedbb1347a651fbe730a122116cbd1b27ccbbb118322ba80771926b5,2026-12-23T00:40:39+00:00
+t05_20080916.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20080916.pkl,740024d935e1dfa726dd73aeb7b4e217d1cfcb54f0cd1dfe7d49ce740acf786d,2026-12-23T00:40:39+00:00
+t05_20080917.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20080917.pkl,3f8c167808597ecda3b2437dc799a100a66887e0d2648561b9022c724529b0ef,2026-12-23T00:40:40+00:00
+t05_20080918.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20080918.pkl,af9374d590dee87b608800d6d9d724cf9bd8456ccd1316801a0b2bec5ce89ca6,2026-12-23T00:46:08+00:00
+t05_20130403.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20130403.pkl,d8c7dd41f8cd97408365b4878361d6011578017fa89ceac8ef5169a4bce087f2,2026-12-23T00:41:47+00:00
+t05_20130505.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20130505.pkl,bdf5361f2107bffc2da1e3da8f78f1da0ec05726c71bc36fc99955c7f064634a,2026-12-23T00:40:40+00:00
+t05_20150617.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20150617.pkl,f899396fa7d206c02203f31658324fd7e84c785cc237e550cb5cda476f1933e6,2026-12-23T00:40:40+00:00
