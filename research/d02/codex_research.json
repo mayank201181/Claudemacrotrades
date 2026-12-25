@@ -1,0 +1,96 @@
+[
+  {
+    "topic": "USDKRW spikes and KOSPI sell-offs",
+    "headline": "After a joint spike with no preceding KOSPI decline, USDKRW fell over the next week in 13/18 cases. The five rises had a +4.55% median versus −1.36% for declines. The mean move was −0.18%.",
+    "n": 18,
+    "caveat": "Eleven of the 18 days were in 2008–09. Windows overlap. The 15 Dec Seoul spike has no follow-up yet.",
+    "assets": [
+      "USDKRW",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "topic": "AUDUSD at a 52-week low",
+    "headline": "AUDUSD rose in 6/15 full Dec–Jan windows and 7/15 from 15 Dec to January end. The 15 Dec close of 0.64379 was 2.22% below the 4 Dec break. Jobs are due 17 Dec at 08:30 SGT.",
+    "n": 15,
+    "caveat": "November end to January end, December starts 2011–25. Only three completed first lows followed net RBA hikes, two in 2000.",
+    "assets": [
+      "AUDUSD",
+      "RBA cash rate"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "topic": "S&P 500 lows with wider US high yield",
+    "headline": "SPX lost another 5% within eight weeks after five of nine first lows, yet finished higher in seven. The 15 Dec low needs HY OAS of at least 373 bp to qualify.",
+    "n": 9,
+    "caveat": "The 15 Dec spread is pending. At 385 bp on 14 Dec, stale by 1 day, credit was tighter than at all 39 historical matches.",
+    "assets": [
+      "SPX",
+      "VIX",
+      "US HY OAS",
+      "UST 2Y"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "topic": "Stock–bond correlation",
+    "headline": "The 60-session stock–bond correlation reached a 2026 low of −0.30. The 10y yield fell on 12/14 recent S&P sell-offs of at least 1%, but only four moves reached 5 bp.",
+    "n": 14,
+    "caveat": "The 14 days sit in one 60-session window. Since 2022 yields fell on just 2/6 such sell-offs on upside CPI release days. Forecasts are secondary.",
+    "assets": [
+      "SPX",
+      "UST 10Y"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "topic": "Indonesian fuel hikes",
+    "headline": "A 30% January petrol rise scales to a median +2.0 pp change in February CPI y/y. INDOGB 10y yields rose at one month in 4/4 large hikes with quotes and reversed by month three in 3/4.",
+    "n": 6,
+    "caveat": "Food, FX and later tariff changes confound the comparison. OECD’s 3.03% for 2027 is a single forecast. No survey median was verified.",
+    "assets": [
+      "Indonesia CPI",
+      "BI Rate",
+      "USDIDR",
+      "INDOGB 10y"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "topic": "USDINR fast falls and RBI reserves",
+    "headline": "USDINR fell a further 1.97% four weeks after 3 Nov. RBI reserves fell $17.67bn from 30 Oct to 27 Nov, the largest nominal four-week decline across 30 starts. Gold accounted for $11.40bn.",
+    "n": 30,
+    "caveat": "First falls after 40 clear sessions. Reserve values include valuation effects. The latest stock is dated 4 Dec, stale by 11 days.",
+    "assets": [
+      "USDINR",
+      "RBI reserves"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "topic": "China yields and CNH",
+    "headline": "The 10y China–US spread of −333.9 bp sits in the bottom 0.82% but 26.9 bp above its trough. Three months after the four post-2006 breaks, CSI 300 fell 4/4 and USDCNH fell 3/4.",
+    "n": 4,
+    "caveat": "All four breaks came since 2023. Counting overlapping 2006 lows flips the pooled equity median positive. Shanghai closed before the US yield was known.",
+    "assets": [
+      "CGB10Y",
+      "UST10Y",
+      "USDCNH",
+      "CSI300"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "topic": "Gold and AUDUSD",
+    "headline": "Gold made a new high within six months after 3/9 rapid 10% drawdowns. It is 31.6% below the January high. The RBA retained the proceeds of its roughly 36t sale in FX.",
+    "n": 9,
+    "caveat": "Four events were in 1975–80. February’s window has expired. London PM history ends 25 Sep, stale by 81 days. The 15 Dec NY spot quote is five minutes early.",
+    "assets": [
+      "XAUUSD",
+      "AUDUSD"
+    ],
+    "as_of": "2026-12-15"
+  }
+]
