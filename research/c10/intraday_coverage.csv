@@ -1,0 +1,18 @@
+source,url,start,end,rows,notes
+Reported clock,https://imakara.traders.co.jp/articles/2339,2022-09-22,2022-10-24,2,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://mxp1.monex.co.jp/pc/pdfroot/public/report/0601/2026/08/03/20260803_4.pdf,2026-07-31,2026-07-31,1,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.asahi.com/articles/ASV830FJYV83ULFA00NM.html,2026-08-03,2026-08-03,1,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.cls-group.com/insights/data-analysis/bank-of-japan-intervention-clsmarketdata-insights/,2022-09-22,2022-10-24,3,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.fxstreet.com/news/the-japanese-yen-gets-its-ambush-and-the-bank-of-japan-gets-overnight-to-justify-it-202607302258,2026-07-30,2026-07-30,1,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.japantimes.co.jp/business/2026/07/31/markets/yen-intervention-breaking-2026/,2026-07-30,2026-07-30,1,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.jsmeweb.org/ja/annual/prog26f/program/abstract/M3-26f-esakataro-paper.pdf,2026-04-30,2026-05-06,3,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.newyorkfed.org/medialibrary/media/newsevents/news/markets/1998/fxq298.pdf,1998-06-17,1998-06-17,1,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.nikkei.com/article/DGXZQOUA310SA0R30C24A5000000/,2024-05-01,2024-05-01,1,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.nli-research.co.jp/files/topics/78400_ext_18_0.pdf,2024-04-29,2024-04-29,1,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.nri.com/jp/media/column/kiuchi/20221024.html,2022-10-21,2022-10-21,1,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.reuters.com/markets/asia/japan-intervened-buying-yen-foreign-exchange-market-late-friday-sources-2022-10-22/,2022-10-21,2022-10-21,1,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Reported clock,https://www.smd-am.co.jp/market/ichikawa/2024/07/irepo240716.pdf,2024-07-11,2024-07-12,2,"MoF dates covered. Exa indexed text, Reuters via search. Market times are approximate."
+Dukascopy USDJPY bid H1 via dalakrue/fx-data,https://github.com/dalakrue/fx-data/releases/download/fxdata-10y-backup/FXDATA_10Y_3TF.zip,2015-01-01,2026-10-23,73664,Positive-volume UTC candles. Descriptive timing check. ZIP SHA256 fc1366b11a0f8be2adcbb045b408622b30114afeec5f7498bd339fe123316bdd
+Dukascopy USDJPY bid M15 via dalakrue/fx-data,https://github.com/dalakrue/fx-data/releases/download/fxdata-10y-backup/FXDATA_10Y_3TF.zip,2015-01-01,2026-11-13,295987,Positive-volume UTC candles. Descriptive timing check. ZIP SHA256 fc1366b11a0f8be2adcbb045b408622b30114afeec5f7498bd339fe123316bdd
+Dukascopy archive metadata,https://api.github.com/repos/dalakrue/fx-data/releases/tags/fxdata-10y-backup,,,,Archive SHA256 pinned against the release.
+Dukascopy USDJPY H1 bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/04/BID_candles_hour_1.bi5,2024-05-01,2024-05-31,549,All 549 positive-volume May hours matched the archive at UTC on all four prices. SHA256 d7f4f46f455dcb1c788d58e1e53d6d4e623c0e59d8c92ef78a3be5f7f8ebabe3
