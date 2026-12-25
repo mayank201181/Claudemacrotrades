@@ -53,11 +53,28 @@
     div.appendChild(root.cloneNode(true));
     return { groups: groups.filter((g) => g.links.length), body: div.innerHTML };
   }
-  // Main and Misc inside a Themes page (his ask, 25 Dec 2026). The marker is the page's own heading "Can miss": that group,
-  // the records under "Other records" and the list "Miscellaneous" go to Misc, all else to Main. A page without it is not split.
-  const CAN_MISS = /^can miss\b/i, MISC = /^(?:can miss|other records|miscellaneous)\b/i;
-  const marked = (labels) => labels.some((l) => CAN_MISS.test(l || ''));
+  // Main and Misc inside a Themes page (his ask, 25 Dec 2026). The marker is the page's own heading "Misc" (the first pages
+  // said "Can miss"): that group, the records under "Other records" and the list "Miscellaneous" go to Misc, all else to Main.
+  // A page without the marker is not split.
+  const MARK = /^(?:misc|can miss)\b/i, MISC = /^(?:misc|can miss|other records|miscellaneous)\b/i;
+  const marked = (labels) => labels.some((l) => MARK.test(l || ''));
   const misc = (label) => MISC.test(label || '');
+  const name = (label) => (MARK.test(label || '') ? 'One line each' : label);
+  // The page's order says it: the words Must read, Good to know and Can miss are never printed (his words, 25 Dec 2026, 15:21).
+  // Only a label is taken out, never the same words inside a sentence.
+  const LABEL = /(^|·)\s*(?:must[- ]read|good to know|can miss)\s*(?:[·:|]\s*|$)/gi;
+  const plain = (s) => String(s ?? '').replace(LABEL, (m, dot) => (dot ? '· ' : '')).replace(/^\s*·\s*|\s*·\s*$/g, '');
+  function unlabel(el) {
+    const w = document.createTreeWalker(el, 4), hits = [];
+    for (let x = w.nextNode(); x; x = w.nextNode()) if (x.nodeValue.search(LABEL) >= 0) hits.push(x);
+    for (const x of hits) {
+      const alone = !x.nodeValue.replace(LABEL, '').trim(), next = x.nextSibling || x.parentNode.nextSibling;
+      x.nodeValue = plain(x.nodeValue);
+      // <b>Must read</b> · the reason: the dot belongs to the label.
+      if (alone && next?.nodeType === 3) next.nodeValue = next.nodeValue.replace(/^\s*[·:|]\s*/, '');
+    }
+    return el;
+  }
   // A page opens on Main; while it stays on screen, a refresh keeps the part he is reading.
   let kept = { key: '', part: 'main' };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -75,5 +92,5 @@
     box.querySelectorAll('[data-part]').forEach((x) => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
     box.querySelectorAll('[data-part-body]').forEach((x) => { x.hidden = x.dataset.partBody !== b.dataset.part; });
   });
-  window.MacroDeskThemes = { split, marked, misc, parts };
+  window.MacroDeskThemes = { split, marked, misc, name, plain, unlabel, parts };
 })();

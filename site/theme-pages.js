@@ -48,12 +48,13 @@
     return ` <b class="${s > 0 ? 'att-high' : 'att-low'}">${s > 0 ? '▲ HIGH' : '▼ LOW'} side</b> <span class="muted">${row.x?.frame === 'W' ? 'week to ' : ''}${esc(dayMon(row.obs_date))}${
       odd ? `, price at ${Math.round(pct)}% of its 52-week range` : ''}</span>`;
   }
+  const plain = (s) => (window.MacroDeskThemes ? window.MacroDeskThemes.plain(s) : s);
   function item(it) {
     const tags = arr(it.mv).map((t) => `<span class="pill tt-mv">${esc(t)}</span>`)
       .concat(arr(it.att).map((a, i) => (GO.includes(a.go) ? `<button type="button" class="pill tt-att" data-go="${esc(a.go)}"${a.row ? ` data-at="${esc(it.n)}/${i}"` : ''} title="Open ${a.row ? `${esc(a.row.id)} in ` : ''}the ${esc(a.go)} tab">Attention: ${esc(a.t)}${side(a.row)}</button>` : `<span class="pill tt-att">Attention: ${esc(a.t)}${side(a.row)}</span>`)));
     return `<article class="tt-item" id="tt-${esc(it.n)}">
       <p class="tt-text"><span class="tt-n">${esc(it.n)}</span> <b>${esc(it.g)}</b> ${text(it.b)}</p>
-      <p class="tt-meta small"><span class="pill tt-day${it.day === 'New' ? ' tt-new' : ''}">${esc(it.day)}</span> <span>${esc(it.why)}</span>${it.age ? ` <span class="muted">· ${esc(it.age)}</span>` : ''}</p>
+      <p class="tt-meta small"><span class="pill tt-day${it.day === 'New' ? ' tt-new' : ''}">${esc(it.day)}</span> <span>${esc(plain(it.why))}</span>${it.age ? ` <span class="muted">${plain(it.why) ? '· ' : ''}${esc(it.age)}</span>` : ''}</p>
       ${it.late ? `<p class="tt-late"><b>Since the morning:</b> ${text(it.late)}</p>` : ''}
       ${tags.length ? `<div class="tt-tags">${tags.join('')}</div>` : ''}${sources(it)}</article>`;
   }
@@ -94,15 +95,15 @@
     const groups = arr(p?.groups).filter((g) => arr(g.items).length);
     if (!groups.length) return '<div class="card empty">This page has no items.</div>';
     rows = new Map(groups.flatMap((g) => g.items.flatMap((it) => arr(it.att).map((a, i) => [`${it.n}/${i}`, a.row]))));
-    const count = (gs) => gs.reduce((a, g) => a + g.items.length, 0);
-    const jump = (gs) => `<nav class="tt-jump" aria-label="Jump to a group">${gs.map((g) => `<a href="#tt-g-${esc(g.id)}" class="pill">${esc(g.short || g.label)} <b>${g.items.length}</b></a>`).join('')}<span class="muted small">${count(gs)} items</span></nav>`;
-    const cards = (gs) => gs.map((g) => `<section class="card tt-group" id="tt-g-${esc(g.id)}"><h3>${esc(g.label)} <span class="muted small">${g.items.length}</span></h3>${g.sub ? `<p class="muted small">${esc(g.sub)}</p>` : ''}${g.items.map(item).join('')}</section>`).join('');
+    const V = window.MacroDeskThemes, count = (gs) => gs.reduce((a, g) => a + g.items.length, 0);
+    const jump = (gs) => `<nav class="tt-jump" aria-label="Jump to a group">${gs.map((g) => `<a href="#tt-g-${esc(g.id)}" class="pill">${esc(V ? V.name(g.short || g.label) : g.short || g.label)} <b>${g.items.length}</b></a>`).join('')}<span class="muted small">${count(gs)} items</span></nav>`;
+    const cards = (gs) => gs.map((g) => `<section class="card tt-group" id="tt-g-${esc(g.id)}"><h3>${esc(V ? V.name(g.label) : g.label)} <span class="muted small">${g.items.length}</span></h3>${g.sub ? `<p class="muted small">${esc(g.sub)}</p>` : ''}${g.items.map(item).join('')}</section>`).join('');
     const top = `${evening(p.evening)}${next48(p.next48)}${check(p.check)}${coverage(p.cov)}`, key = p.key ? `<section class="card tt-group"><h3>Key data</h3><p class="small">${text(p.key)}</p></section>` : '';
-    const V = window.MacroDeskThemes, split = V?.marked?.(groups.map((g) => g.label));
+    const split = V?.marked?.(groups.map((g) => g.label));
     const main = split ? groups.filter((g) => !V.misc(g.label)) : groups, misc = split ? groups.filter((g) => V.misc(g.label)) : [];
     return `<div class="tt-head"><h2 class="sec">${esc(p.title)} <button type="button" id="ttAll" class="ghost linkbtn">Open all sources</button></h2>
       <p class="muted small">${text(p.basis)}</p>${split ? '' : jump(groups)}</div>
-      ${split ? V.parts(`${p.model || ''}/${p.d || p.date || ''}/${p.effort || ''}`, { n: count(main), html: `${jump(main)}${top}${cards(main)}${key}` }, { n: count(misc), html: `${jump(misc)}${cards(misc)}${leftOut(p.left)}` })
+      ${split ? V.parts(`${p.model || ''}/${p.d || p.date || ''}/${p.effort || ''}`, { n: count(main), html: `${jump(main)}${top}${cards(main)}${key}` }, { n: count(misc), html: `${misc.length > 1 ? jump(misc) : ''}${cards(misc)}${leftOut(p.left)}` })
         : `${top}${cards(groups)}${key}${leftOut(p.left)}`}`;
   }
 

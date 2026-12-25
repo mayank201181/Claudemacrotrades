@@ -7,18 +7,20 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const site = path.join(__dirname, '..', 'site');
 const read = (f) => fs.readFileSync(path.join(site, f), 'utf8');
 const shell = read('index.html').replace(/<script[^>]*><\/script>/g, '');
-const mail = (name, miss) => `<p>Themes of the day</p><p>Made up, ${name}.</p><h3>New in the last 24 hours (2)</h3>
+const mail = (name, miss, head = 'Can miss, one line each (2)') => `<p>Themes of the day</p><p>Made up, ${name}.</p><h3>New in the last 24 hours (2)</h3>
 <p><b>1. Alpha rose.</b> Text.<br>Must read · why</p><p><b>2. Beta fell.</b> Text.<br>Good to know</p>
 <h3>Second day (1)</h3><p><b>3. Gamma held.</b> Text.<br>Must read</p>
-${miss ? `<h3>Other records, and highs and lows (1)</h3><p><b>4. Delta at a low.</b></p><h3>Can miss, one line each (2)</h3><p><b>5. Epsilon line.</b></p><p><b>6. Zeta line.</b></p>` : '<h3>Also seen, one line each (1)</h3><p><b>4. Old layout line.</b></p>'}
+${miss ? `<h3>Other records, and highs and lows (1)</h3><p><b>4. Delta at a low.</b></p><h3>${head}</h3><p><b>5. Epsilon line.</b></p><p><b>6. Zeta line.</b></p>` : '<h3>Also seen, one line each (1)</h3><p><b>4. Old layout line.</b></p>'}
 <h3>Next 48 hours, Singapore time</h3><p>07:30 Eta prices</p><h3>Key data</h3><p>Theta 1.0%</p>
 <h3>Miscellaneous: shows not used above (1)</h3><p>Iota show</p>`;
 const row = (id, source, at, html, d = '2026-12-25') => ({ gmail_id: id, family: 'takeaways', source, d, subject: `Mail ${id}`, sent_at: at, parsed_at: at, intro: '', sections: [{ title: '', html }] });
 const FEEDS = [row('c1', 'carbon', '2026-12-25T00:55:00Z', mail('carbon morning')), row('c2', 'carbon', '2026-12-25T07:40:00Z', mail('carbon again', true)),
   row('a1', 'antigravity_opus_writer', '2026-12-25T01:09:00Z', mail('antigravity morning'))];
+// The labels are never printed (15:21 the same day); the marker heading is "Misc (n)" from the next page on.
+const LABELS = /must read|good to know|can miss/i;
 const it = (n, g, pile) => ({ n, g, b: '', day: 'New', why: pile, age: '', src: [] });
 const PAGES = [{ d: '2026-12-25', model: 'opus', effort: 'high', built_at: '2026-12-25T01:30:00Z', title: 'Opus page', key: 'Key line', left: [{ t: 'Left out', who: 'Wire', why: 'Echo' }],
-  groups: [{ id: 'new', label: 'New in the last 24 hours', items: [it(1, 'Kappa.', 'Must read')] }, { id: 'also', label: 'Can miss, one line each', items: [it(2, 'Lambda.', '')] }] }];
+  groups: [{ id: 'new', short: 'New', label: 'New in the last 24 hours', items: [it(1, 'Kappa.', 'Must read')] }, { id: 'also', label: 'Can miss, one line each', short: 'Can miss', items: [it(2, 'Lambda.', '')] }] }];
 async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 5)); } throw new Error('timed out: ' + label); }
 function load(page) {
   const w = new JSDOM(shell, { url: 'https://desk.test/', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() }).window;
@@ -51,6 +53,15 @@ function load(page) {
   assert.match(part('#feedBody', 'main').textContent, /Next 48 hours/);
   assert.doesNotMatch(part('#feedBody', 'main').textContent, /Delta|Epsilon|Iota/);
   assert.match(part('#feedBody', 'misc').textContent, /Delta at a low[\s\S]*Epsilon line[\s\S]*Zeta line[\s\S]*Iota show/);
+  assert.doesNotMatch(o.body(), LABELS, 'no label on the page'); assert.match(o.body(), /Text\.\s*why/, 'the reason stays');
+  assert.doesNotMatch(o.body(), /·\s*why|One line each\s*,/); assert.match(part('#feedBody', 'misc').textContent, /One line each 2/);
+  const V = o.w.MacroDeskThemes, el = o.w.document.createElement('p');
+  assert.equal(V.marked(['Misc']), true); assert.equal(V.marked(['Miscellaneous: shows not used above (1)']), false);
+  assert.equal(V.plain('it weakens the budget · Good to know'), 'it weakens the budget'); assert.equal(V.plain('Must read'), '');
+  assert.equal(V.plain('A report traders must read · Move 2.1'), 'A report traders must read · Move 2.1');
+  el.innerHTML = '<b>Must read</b> · the reason, <a>good to know if true</a>'; assert.equal(V.unlabel(el).textContent.trim(), 'the reason, good to know if true');
+  const again = o.w.MacroDeskGeminiThemes.html(row('c3', 'carbon', '2026-12-25T08:00:00Z', mail('new heading', true, 'Misc (2)')));
+  assert.match(again, /data-part="misc"[^>]*>Misc <small>3</); assert.doesNotMatch(again, LABELS);
   // Every jump button leads to a group of its own part.
   for (const b of o.w.document.querySelectorAll('#feedBody [data-gt-jump]')) assert.ok(b.closest('[data-part-body]').contains(o.w.document.getElementById(b.dataset.gtJump)));
   $('#feedBody [data-part="misc"]').click();
@@ -79,6 +90,7 @@ function load(page) {
   o.press('opus');
   await until(() => /Kappa/.test($('#themesBody').textContent), 'Opus page');
   assert.match(part('#themesBody', 'main').textContent, /Kappa[\s\S]*Key line/); assert.match(part('#themesBody', 'misc').textContent, /Lambda[\s\S]*Left out/);
+  assert.doesNotMatch($('#themesBody').textContent, LABELS);
   assert.equal(part('#themesBody', 'main').hidden, false); assert.doesNotMatch(part('#themesBody', 'main').textContent, /Lambda|Left out/);
   o.press('carbon');
   await until(() => /carbon again/.test(o.body()), 'Carbon again');
