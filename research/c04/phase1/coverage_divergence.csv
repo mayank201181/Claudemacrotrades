@@ -1,0 +1,5 @@
+asset,source,status,detail,first,last,n
+DIVERGENCE_FUTURES,Yahoo ES=F and hourly spot FX,fresh,18:00–09:00 New York. 506 aligned windows with 63 earlier observations.,2024-07-25,2026-12-14,572
+DIVERGENCE_US_HOURS,Yahoo ES=F and hourly spot FX,fresh,09:00–16:00 New York. 517 aligned windows with 63 earlier observations.,2024-07-24,2026-12-14,584
+DIVERGENCE_DAILY,SPX and A49 17:00 NY FX,fresh,cash close and 17:00 FX New York. 5860 aligned windows with 63 earlier observations.,2003-05-05,2026-12-14,5924
+DIVERGENCE_CFD,Dukascopy USA500.IDX/USD and hourly spot FX,fresh,18:00–09:00 New York. 2356 aligned windows with 63 earlier observations.,2013-05-23,2026-12-14,2619

@@ -1,0 +1,8 @@
+source,period,form,url,sha256
+AMZN_prices,2026-12-14,Equity or ETF,https://query1.finance.yahoo.com/v8/finance/chart/AMZN?period1=1759190400&period2=1797292800&interval=1d,68f0444aaa2c5276c305d552abe6e2a81f986b0b7c0de58df2df38b1becc76d2
+GOOGL_prices,2026-12-14,Equity or ETF,https://query1.finance.yahoo.com/v8/finance/chart/GOOGL?period1=1759190400&period2=1797292800&interval=1d,62a668ae0e8f32f3465e4fda65722d62bd32e81bcc8886075c8ac8449afd76f1
+META_prices,2026-12-14,Equity or ETF,https://query1.finance.yahoo.com/v8/finance/chart/META?period1=1759190400&period2=1797292800&interval=1d,0647dd9abfcf110cf37528112cf343f9ab9069f415f732d9bb32d31475ba88db
+MSFT_prices,2026-12-14,Equity or ETF,https://query1.finance.yahoo.com/v8/finance/chart/MSFT?period1=1759190400&period2=1797292800&interval=1d,0db409f48296a9795adb7319f87423aadb6ebaa9cb04c649d8483b27dafd0ace
+GOOG_prices,2026-12-14,Equity or ETF,https://query1.finance.yahoo.com/v8/finance/chart/GOOG?period1=1759190400&period2=1797292800&interval=1d,d0582fb74661ada3bcafd7a35cdde6b7ec8fcfcf5f3f5d679346a4eb1a35c587
+SPY_prices,2026-12-14,Equity or ETF,https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1759190400&period2=1797292800&interval=1d,388176e75fb36b226137e315e4a68c13448d514d176f7c5d0a7f7c52107bbaf4
+NVDA_prices,2026-12-14,Equity or ETF,https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1759190400&period2=1797292800&interval=1d,2e089c02d8c8d988d0bc4ca9568ec7657b6108525f80515cd8c7e28899f11eae

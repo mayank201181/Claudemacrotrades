@@ -1,0 +1,70 @@
+check,status,detail
+Common cutoff,PASS,2026-12-14T23:53:42+00:00
+Table hashes,PASS,18 checks
+Scan coverage,PASS,"326 attempted, 244 matched, 82 without ranks"
+Credit set,PASS,1 checks
+Source receipts,PASS,"621 hashes, 35 HTTP errors"
+Source list,PASS,1 checks
+Input coverage,PASS,325 checks
+Units,PASS,325 checks
+Dates and closes,PASS,"1,611,737 observations before basket intersection"
+Observation cutoff,PASS,263 checks
+Publication cutoff,PASS,"Known timestamps checked. 1,559 historical UK10Y observations lack publication time."
+Publication order,PASS,190 checks
+Stale labels,PASS,263 checks
+Level link,PASS,16 checks
+Price signs,PASS,214 checks
+Rate scaling,PASS,49 checks
+Scale jumps,PASS,"Within runs, no 50% jump in equity, ETF or FX. 55 moves above 40% across all non-rate instruments."
+Unavailable series,PASS,62 checks
+FX close clock,PASS,73 checks
+Basket intersection,PASS,1 checks
+Slope and fly,PASS,28 checks
+Five-year curve screen,PASS,3 checks
+RBA archive digest,PASS,1 checks
+RBA source confirmation,PASS,"RBA F2 values as supplied, retained. Flagged 5Y deviations on 1995-03-17, 1995-03-21"
+Default coverage,PASS,1 checks
+Reason without ranks,PASS,82 checks
+Core unsupported,PASS,18 checks
+Core rank count,PASS,29 checks
+Partition inventory,PASS,4 checks
+Current windows,PASS,244 checks
+Eligible windows,PASS,"178,791 market-widths checked across all three methods"
+Latest confirmed turn,PASS,244 checks
+Search coverage,PASS,244 checks
+Private keys,PASS,244 checks
+Endpoint eligibility,PASS,244 checks
+Embargo,PASS,"2,545,345 ranks. All continuations end before current path and scale window."
+60-change spacing,PASS,"2,031,181 adjacent selected pairs. Historical lookbacks themselves may overlap."
+Distance order,PASS,244 checks
+Rank support,PASS,244 checks
+Episode legs,PASS,249 checks
+Forward units,PASS,254 checks
+Endpoint dated,PASS,249 checks
+Endpoint continuity,PASS,254 checks
+Excursion basis,PASS,1 with fixed origin. All ordered pairs tested.
+Forward expiry,PASS,"1,016 checks"
+Private continuation,PASS,"103,969 endpoint-legs across four horizons. Max error / (1 + |value|) 5.56e-16."
+Public support,PASS,244 checks
+Public match keys,PASS,244 checks
+Public keys,PASS,244 checks
+Public distance,PASS,239 checks
+Public continuation,PASS,239 checks
+Default snapshot,PASS,244 checks
+Sample eligibility,PASS,"Seed 20261215. 77 widths in 57 markets. 453,183 endpoint comparisons per metric."
+Sample rank count,PASS,30 sampled results with one to four ranks
+Chronological rank,PASS,Global minima after spacing. Numerical ties at 2e-10 relative and absolute tolerance = 1. BAA_AAA/5/shape
+Chronological distance,PASS,Largest absolute distance difference 3.2e-14. Public distances additionally checked at float32 precision.
+Sample exhausted,PASS,231 checks
+Core support,PASS,435 searches including unsupported cases
+Core dates,PASS,28 checks
+Core distance,PASS,28 checks
+Core continuation,PASS,"2,460 rows compared including basket components"
+Flag exposure,PASS,"8 ranks, risk denominator only. See wide_flags.csv."
+Masked distance,PASS,5 checks
+Credit hidden,PASS,10 checks
+Credit becomes SPX,PASS,"2,189 equity-only endpoints checked separately"
+SPX continuation,PASS,Public float32. Max error / (1 + |value|) 5.58e-08.
+Default credit masked,PASS,5 checks
+Seven-day market,PASS,"1,096 changes for three calendar years, 16,380 ranks"
+All active markets,PASS,1 checks

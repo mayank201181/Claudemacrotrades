@@ -1,0 +1,15 @@
+check,status,detail
+Source receipts,PASS,"Verified instrument, hour granularity, cutoff and both hashes. ES=F 13,623 hours, ESZ26.CME 3,211 hours, EURUSD 148,869 hours, GBPUSD 149,451 hours, USA500 75,436 hours"
+Clock availability,PASS,"4 clocks. Dates, usable counts and availability agree."
+Daily FX closes,PASS,"5,924 common cash dates. Both spot closes traced to the NY 16:00 hourly bar."
+Synchronized hours,PASS,"All scheduled stamps verified, no missing hours carried. cfd 2,619, futures 572, us_hours 584"
+Historical rolls,PASS,"futures 1 repaired, 3 excluded, 12 breaks. us_hours 0 repaired, 4 excluded, 15 breaks"
+Most recent ES roll,PASS,"2026-12-14 uses 15 ESZ26.CME hours. Prior windows agree at both endpoints 5/5, 73/75 hourly open-close pairs. First different NY hour on repair night 2026-12-14 05:00:00-05:00."
+Daylight saving and cutoff,PASS,4 transitions. Spring and fall Friday/Monday windows and exact cutoffs verified.
+Empty source windows,PASS,"An empty clock and missing clock files are unavailable, never fresh."
+Missing news or zero hours,PASS,"66 missing-leg/hour cases. Zero-volume ES range exception, empty, off-hour and invalid prints."
+Threshold boundaries,PASS,"All 27 exact and one-ULP threshold cases, 63 prior complete windows, zero dispersion."
+Roll protection,PASS,"HMUZ codes, strict roll cutoff, single delivery, missing mid-window hour, no CFD substitution and both edges with missing comparison, including after day 26."
+Prior-only scaling,PASS,"9,239 complete windows. Prior sample SD, shared observations, seven-day resets and trigger flags."
+Published episodes,PASS,"246 dated rows and 4,040 leg horizons. 45 crossed ES returns suppressed."
+Dated overlay transfer,PASS,"729 historical traces and current overlays. 63,562 plotted timestamps reconciled."

@@ -1,0 +1,17 @@
+# Who drove the index?
+
+Concentration and breadth can move independently. The table pairs reported contributions or weights with the available evidence on participation. Each row uses its own historical universe. The [source table](concentration.csv) gives the inputs, calculations and limits.
+
+| Episode | Concentration or timing | Participation |
+|---|---|---|
+| [Railways · 1843-01-01 to 1845-08-09](https://mpra.ub.uni-muenchen.de/21820/1/MPRA_paper_21820.pdf)<br>British and Irish railway shares | Peak gain 101.7% including first-day gains and 72.2% excluding them. Difference 29.5 pp. | Established lines alone peaked one day earlier at +67.0%. |
+| [Electrical, auto and radio · 1929 to 1932](https://www.nber.org/system/files/working_papers/w12138/w12138.pdf)<br>US common stocks, month-end indices | Dow peaked in August 1929 and Cowles in September. Equal-weight NYSE peaked in February. | Peak-to-trough losses were 82.2% for the Dow, 84.9% for Cowles and 89.6% for equal weight. |
+| [Telecom and dotcom · 1999](https://www.sec.gov/Archives/edgar/data/1054187/000103605000000289/0001036050-00-000289.txt)<br>S&P 500, total returns | Seven stocks supplied 50% of total return. Technology supplied about 70%. | Cap weight +21.05% versus equal weight +11.88%, a 9.17 pp gap. |
+| [Telecom and dotcom · 1999](https://www.bostonfed.org/-/media/Documents/neer/neer600c.pdf)<br>S&P 500, market value and prices | Five largest market-value gainers accounted for about 42% of the aggregate increase. The top 100 accounted for 139%. | More than half the constituent prices fell. |
+| [China investment · 2007](https://paper.cnstock.com/images/2008-01/11/1199988554148932658811035374.pdf)<br>CSI 300, annual index report | Top five stocks supplied 17.23% of the gain, led by CITIC Securities at 5.28%. Materials supplied 21.62% and industrials 17.90%. | The report shows every sample stock rising as the index gained 161.55%. |
+| [China investment · 2009-07](https://paper.cnstock.com/html/2009-08/06/content_71195898.htm)<br>CSI 300, monthly price change | Top five contributors accounted for 18.97% of the move. Financials and real estate accounted for 36.77%. | Index +17.94%. 11 of 300 stocks fell (3.67%). |
+| [China investment · 2009-08](https://paper.cnstock.com/html/2009-09/04/content_71408719.htm)<br>CSI 300, monthly price change | Top five contributors accounted for 19.67% of the move. Financials and real estate accounted for 50.30%. | Index -24.22%. 285 of 300 stocks fell (95.00%). |
+| [Shale · 2014](https://www.sec.gov/Archives/edgar/data/36405/000093247115005659/index_final.htm)<br>Vanguard 500 Index Fund | Technology, health care and financials contributed more than nine percentage points of fund return. | Nine of ten sectors gained. Energy alone declined. Investor Shares returned 13.51% and the S&P 500 returned 13.69%. |
+| [Shale · 2014-06 to 2015-12](https://www.spglobal.com/spdji/en/documents/education/practice-essentials-sp-500-sectors-equal-weight-and-cap-weight-indices.pdf)<br>S&P 500 Energy sector | At year-end 2015 five names carried 59.4% of sector weight. Exxon alone carried 27.9%. | Monthly price drawdowns were -38.37% cap-weighted and -49.22% equal-weighted. Equal weight lost 10.85 pp more. |
+
+Percentage points are denoted by pp. Equal-weight comparisons reflect differences in weights and sometimes in membership. The case studies cannot establish a trading signal or a common concentration threshold.

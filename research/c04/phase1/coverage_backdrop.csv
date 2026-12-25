@@ -1,0 +1,6 @@
+asset,source,status,detail,first,last,n
+Fed discount proxy,https://fred.stlouisfed.org/data/M13009USM156NNBR,proxy,New York Fed discount rate. Prior complete month versus three months earlier.,1915-03-01,1954-10-31,14490
+Fed funds proxy,https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip,proxy,H.15 RIFSPFF_N.M. Prior complete month versus three months earlier.,1954-11-01,1990-07-12,13038
+Fed policy,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,effective,"111 effective target changes, point then upper bound. Includes the Board archive.",1990-07-13,2026-12-14,13304
+ECB policy,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,effective,Deposit rate. Initial level and 63 effective changes. Pre-ECB flagged.,1999-01-01,2026-12-14,10210
+NBER cycle,https://fred.stlouisfed.org/data/USREC,retrospective,Indexed FRED table. Unconfirmed after published series. Labels describe dates retrospectively.,1915-03-01,2026-11-30,40818

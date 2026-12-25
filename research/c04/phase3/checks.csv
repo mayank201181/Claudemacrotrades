@@ -1,0 +1,44 @@
+check,status,detail
+Macro state / Common cutoff,PASS,2026-12-14T23:53:42+00:00
+Macro state / Receipt integrity,PASS,4 comparisons.
+Macro state / Earnings reconstruction,PASS,"1,857 comparisons."
+Macro state / Reference bounds,PASS,13 comparisons.
+Macro state / Market cutoff,PASS,"47 tapes within cutoff using reported availability or FX session closes. Additional quote-date-only bars UK10Y 1,559."
+Macro state / Market input clocks,PASS,"DXY, WTI and 2s10s in the TIPS era use dated bar availability. CP and TIPS have reference dates only. Historical publication by that close is unverified."
+Macro state / FX clocks,PASS,"27,170 dated FX bars close at 17:00 New York."
+Macro state / Commercial paper arithmetic,PASS,"6,770 common CP and bill observations recomputed in basis points from H.15."
+Macro state / Treasury slope ties,PASS,"607 month-end slopes from contemporaneous 10Y and 2Y quotes, rounded to nine decimals in bp before ranks."
+Macro state / Corporate spread basis,PASS,"1,296 comparisons."
+Macro state / Fiscal input clocks,PASS,543 comparisons.
+Macro state / Fiscal arithmetic,PASS,"1,596 comparisons."
+Macro state / Release clocks,PASS,"4,586 comparisons."
+Macro state / CPI reconstruction,PASS,Recovered 8 BLS first-print levels from the C01 ledger. 7 calendar endpoints use them before the correction. Both legs use the same vintage.
+Macro state / Effective funds interval,PASS,862 comparisons.
+Macro state / CPI identity,PASS,333 comparisons.
+Macro state / Reference ages,PASS,"Exact monthly lags for IP (2), labour, rates, CAPE and credit (1), earnings and yield (3). Current fallback used by no series. Revised data remain retrospective."
+Macro state / Feature list,PASS,1 comparisons.
+Macro state / Search inventory,PASS,3 comparisons.
+Macro state / Feature weights,PASS,"Equal-weight blocks. Full-history interquartile scales for older era panels, within-pool midranks and medians."
+Macro state / Eligible pools,PASS,"FULL 263, RANK 263, EX_VAL 263, CORPORATE 263, RELEASE 263, CYCLE 841, INDUSTRY 1203, LONG 1713, YIELDS 1849, EARLY 451, PRE_FEDFUNDS 356."
+Macro state / Current state,PASS,29 distinct features and 112 panel readings. Reference dates and published clocks checked against source tapes.
+Macro state / All calendar flags,PASS,"20,581 months by panel, including incomplete rows, era and chart cutoffs."
+Macro state / All distances,PASS,Full ledger replay. Largest absolute error divided by 1 + absolute value 3.9e-12. Tolerance 1e-9.
+Macro state / Greedy ranking,PASS,55 independent selections. Each pick removes months fewer than 12 apart. Earlier months win exact ties.
+Macro state / Landmark timing,PASS,5 later events are explicitly labelled with their day offsets. The independent selection uses no landmarks.
+Macro state / Historical feature rows,PASS,"6,720 comparisons."
+Macro state / Matched input dates,PASS,560 comparisons.
+Macro state / Market window separation,PASS,Every six-month continuation ends before the first point of the same series’ current path.
+Macro state / Outcome clocks,PASS,"2,258 starting, matched and last dates with 1, 3 and 6 month endpoints. Observation dates and economic reference months distinguished."
+Macro state / Outcome values,PASS,"6,774 horizon moves, pre-match volatility, scaled moves, extrema and all ordered pairs for reversals. Largest error divided by 1 + absolute value 4.5e-12."
+Macro state / Market overlay inventory,PASS,"509 HTML pages and 2,767 curves checked against input coverage."
+Macro state / Market overlay dates,PASS,"Start, alignment, continuation date, x offsets, display slots and original match labels. Current curves end at alignment."
+Macro state / Market overlay values,PASS,"49,519 plotted ordinates and 0 missing points. Largest error 5e-06 at five displayed decimals."
+Macro state / Forward distributions,PASS,"1,527 path groups by horizon. Recomputed sign counts, levels, quartiles and median excursions from source tapes."
+Macro state / Unavailable paths,PASS,"11 absent current paths by panel, 765 incomplete histories, 2 touching a current window."
+Macro state / US equity coverage,PASS,Each panel has a complete broad US equity comparison for every selected month.
+Macro state / Outcome inventory,PASS,"56 input markets, 2,258 complete paths and 1,527 distributions."
+Macro state / State window separation,PASS,560 comparisons.
+Macro state / State overlay inventory,PASS,112 HTML pages and 672 curves checked against input coverage.
+Macro state / State overlay dates,PASS,"Start, alignment, continuation date, x offsets, display slots and original match labels. Current curves end at alignment."
+Macro state / State overlay values,PASS,"12,037 plotted ordinates and 59 missing points. Largest error 4.998e-06 at five displayed decimals."
+Macro state / Static chart inventory,PASS,27 expected PNG files and signatures. Numeric path checks apply to embedded HTML data.

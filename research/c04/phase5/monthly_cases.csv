@@ -1,0 +1,49 @@
+group,name,market,months,n,rebound,keep_falling,much_worse,unclassified,median,low,high,figure
+US_STOCK,Shiller prices,US_STOCK,1,5,3,1,1,0,0.5641692667,-5.882352941,2.034321214,../phase2/history_paths.html#US_STOCK_12M_vol
+US_STOCK,Shiller prices,US_STOCK,3,5,4,1,0,0,5.086921013,-3.050108932,15.74642127,../phase2/history_paths.html#US_STOCK_12M_vol
+US_STOCK,Shiller prices,US_STOCK,6,5,4,1,0,0,5.014937027,-4.139433551,17.37253529,../phase2/history_paths.html#US_STOCK_12M_vol
+US_REAL,Real US stocks,US_REAL,1,5,2,1,2,0,-1.756177552,-4.629307344,3.363359312,../phase2/history_paths.html#US_REAL_12M_vol
+US_REAL,Real US stocks,US_REAL,3,5,2,0,3,0,-2.466212574,-6.76085948,3.186615027,../phase2/history_paths.html#US_REAL_12M_vol
+US_REAL,Real US stocks,US_REAL,6,5,2,1,2,0,-0.80340046,-13.05430514,14.21735961,../phase2/history_paths.html#US_REAL_12M_vol
+DOW,Dow and predecessors,DOW,1,5,4,0,1,0,2.462437396,-3.549681167,4.216320263,../phase2/history_paths.html#DOW_12M_vol
+DOW,Dow and predecessors,DOW,3,5,3,1,1,0,1.099661643,-10.64969393,4.125453318,../phase2/history_paths.html#DOW_12M_vol
+DOW,Dow and predecessors,DOW,6,5,2,2,1,0,-0.347801892,-13.0831231,8.032528062,../phase2/history_paths.html#DOW_12M_vol
+FULL,Full macro state,SPX,1,5,4,0,1,0,0.936387552684,-6.94033560937,8.9179268782,../phase3/macro_paths.html#FULL-SPX
+FULL,Full macro state,SPX,3,5,3,1,1,0,4.24887498939,-13.9716087805,15.5431858461,../phase3/macro_paths.html#FULL-SPX
+FULL,Full macro state,SPX,6,5,4,1,0,0,8.99804265651,-2.73097545825,20.0746381784,../phase3/macro_paths.html#FULL-SPX
+RANK,"Same inputs, percentile gaps",SPX,1,5,3,1,1,0,1.10958104089,-6.94033560937,8.9179268782,../phase3/macro_paths.html#RANK-SPX
+RANK,"Same inputs, percentile gaps",SPX,3,5,3,1,1,0,5.28463778789,-13.9716087805,15.5431858461,../phase3/macro_paths.html#RANK-SPX
+RANK,"Same inputs, percentile gaps",SPX,6,5,4,1,0,0,7.68340749437,-2.73097545825,20.0746381784,../phase3/macro_paths.html#RANK-SPX
+CORPORATE,Corporate spread and risk premium,SPX,1,5,4,0,1,0,0.936387552684,-6.94033560937,8.9179268782,../phase3/macro_paths.html#CORPORATE-SPX
+CORPORATE,Corporate spread and risk premium,SPX,3,5,3,1,1,0,4.24887498939,-13.9716087805,15.5431858461,../phase3/macro_paths.html#CORPORATE-SPX
+CORPORATE,Corporate spread and risk premium,SPX,6,5,4,1,0,0,8.99804265651,-2.73097545825,20.0746381784,../phase3/macro_paths.html#CORPORATE-SPX
+EX_VAL,Without valuation or earnings,SPX,1,5,4,0,1,0,0.936387552684,-6.94033560937,8.9179268782,../phase3/macro_paths.html#EX_VAL-SPX
+EX_VAL,Without valuation or earnings,SPX,3,5,3,1,1,0,4.24887498939,-13.9716087805,15.5431858461,../phase3/macro_paths.html#EX_VAL-SPX
+EX_VAL,Without valuation or earnings,SPX,6,5,4,1,0,0,8.99804265651,-2.73097545825,20.0746381784,../phase3/macro_paths.html#EX_VAL-SPX
+RELEASE,First-edition activity and prices,SPX,1,5,4,0,1,0,1.64666563431,-6.94033560937,4.80211901512,../phase3/macro_paths.html#RELEASE-SPX
+RELEASE,First-edition activity and prices,SPX,3,5,4,0,1,0,6.05379787225,-13.9716087805,9.66322130519,../phase3/macro_paths.html#RELEASE-SPX
+RELEASE,First-edition activity and prices,SPX,6,5,4,1,0,0,8.58319108771,-2.73097545825,13.3002679216,../phase3/macro_paths.html#RELEASE-SPX
+CYCLE,Postwar cycle,SPX,1,5,4,0,1,0,2.28347069366,-6.57777313668,7.68143616544,../phase3/macro_paths.html#CYCLE-SPX
+CYCLE,Postwar cycle,SPX,3,5,4,1,0,0,1.55869305466,-1.22456113341,5.51998580179,../phase3/macro_paths.html#CYCLE-SPX
+CYCLE,Postwar cycle,SPX,6,5,4,1,0,0,3.11389245259,-10.2893158989,9.38431448486,../phase3/macro_paths.html#CYCLE-SPX
+INDUSTRY,"Production, prices and finance",SPX,1,5,5,0,0,0,3.46365766762,0.712850407137,6.15238261408,../phase3/macro_paths.html#INDUSTRY-SPX
+INDUSTRY,"Production, prices and finance",SPX,3,5,3,1,1,0,7.65387661059,-12.1148597035,13.8323176626,../phase3/macro_paths.html#INDUSTRY-SPX
+INDUSTRY,"Production, prices and finance",SPX,6,5,4,1,0,0,8.63246803652,-7.26361243721,22.8250391151,../phase3/macro_paths.html#INDUSTRY-SPX
+LONG,Inflation and valuation,SPX,1,5,3,1,1,0,1.78593566548,-9.22907353959,5.78438947399,../phase3/macro_paths.html#LONG-SPX
+LONG,Inflation and valuation,SPX,3,5,1,2,2,0,-1.61925464436,-8.53215188724,7.11792457396,../phase3/macro_paths.html#LONG-SPX
+LONG,Inflation and valuation,SPX,6,5,4,1,0,0,4.94758509919,-11.3308122335,9.79832036696,../phase3/macro_paths.html#LONG-SPX
+YIELDS,Earnings yield and long rate,SPX,1,5,4,0,1,0,4.10094408537,-5.75446976814,7.68143616544,../phase3/macro_paths.html#YIELDS-SPX
+YIELDS,Earnings yield and long rate,SPX,3,5,4,1,0,0,4.64843971888,-0.718953037094,11.5694697106,../phase3/macro_paths.html#YIELDS-SPX
+YIELDS,Earnings yield and long rate,SPX,6,5,3,2,0,0,8.49374029096,-10.2893158989,15.5372387426,../phase3/macro_paths.html#YIELDS-SPX
+EARLY,Before the production series,SHILLER,1,5,2,1,2,0,-2.99102691924,-5.88235294118,1.25,../phase3/macro_paths.html#EARLY-SHILLER
+EARLY,Before the production series,SHILLER,3,5,1,4,0,0,-1.89431704885,-5.15625,1.19565217391,../phase3/macro_paths.html#EARLY-SHILLER
+EARLY,Before the production series,SHILLER,6,5,1,2,2,0,-4.1394335512,-16.7497507478,6.52173913043,../phase3/macro_paths.html#EARLY-SHILLER
+PRE_FEDFUNDS,Industry before effective funds,SHILLER,1,5,1,2,2,0,-2.79424216765,-10.1086048454,6.75925925926,../phase3/macro_paths.html#PRE_FEDFUNDS-SHILLER
+PRE_FEDFUNDS,Industry before effective funds,SHILLER,3,5,4,1,0,0,2.54022015241,-13.1578947368,15.0925925926,../phase3/macro_paths.html#PRE_FEDFUNDS-SHILLER
+PRE_FEDFUNDS,Industry before effective funds,SHILLER,6,5,3,1,1,0,12.7857747671,-30.5764411028,17.037037037,../phase3/macro_paths.html#PRE_FEDFUNDS-SHILLER
+MARKER,Local shares · published milestone,Local,1,7,1,4,2,0,-2.69090081162,-14.2037894581,2.1991300145,../phase4/boom_paths.html#UK_RAIL-BOE_SHARES_M-1
+MARKER,Local shares · published milestone,Local,3,7,2,3,2,0,-1.31239746895,-22.960868211,11.3136501852,../phase4/boom_paths.html#UK_RAIL-BOE_SHARES_M-1
+MARKER,Local shares · published milestone,Local,6,7,3,3,1,0,-2.36156351792,-18.8099104496,40.7114063924,../phase4/boom_paths.html#UK_RAIL-BOE_SHARES_M-1
+CLOSEST,Local shares · closest price month,Local,1,7,4,0,3,0,1.9714144899,-23.6346463829,9.99411055463,../phase4/boom_stage.html#UK_RAIL
+CLOSEST,Local shares · closest price month,Local,3,7,4,1,2,0,4.85460818137,-30.466367373,21.7782415136,../phase4/boom_stage.html#UK_RAIL
+CLOSEST,Local shares · closest price month,Local,6,7,4,0,3,0,1.97031188191,-43.480181677,28.7766648117,../phase4/boom_stage.html#UK_RAIL

@@ -1,0 +1,544 @@
+chart,title,category,rank,role,label,start,match,through,clock,figure
+UK_RAIL-BOE_SHARES_M-1,Britain · rail · British shares,Britain · rail,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#UK_RAIL-BOE_SHARES_M-1
+UK_RAIL-BOE_SHARES_M-1,Britain · rail · British shares,Britain · rail,1,historical,Main,1843-08-31,1845-08-31,1848-08-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_SHARES_M-1
+UK_RAIL-BOE_SHARES_M-1,Britain · rail · British shares,Britain · rail,2,historical,bank,1845-10-31,1847-10-31,1850-10-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_SHARES_M-1
+UK_RAIL-BOE_SHARES_M-1,Britain · rail · British shares,Britain · rail,3,historical,calls,1843-12-31,1845-12-31,1848-12-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_SHARES_M-1
+UK_RAIL-BOE_SHARES_M-1,Britain · rail · British shares,Britain · rail,4,historical,spend,1845-12-31,1847-12-31,1850-12-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_SHARES_M-1
+UK_RAIL-BOE_SHARES_M-1,Britain · rail · British shares,Britain · rail,5,historical,payout,1845-07-31,1847-07-31,1850-07-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_SHARES_M-1
+UK_RAIL-BOE_SHARES_M-2,Britain · rail · British shares,Britain · rail,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#UK_RAIL-BOE_SHARES_M-2
+UK_RAIL-BOE_SHARES_M-2,Britain · rail · British shares,Britain · rail,1,historical,capacity,1846-12-31,1848-12-31,1851-12-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_SHARES_M-2
+UK_RAIL-UK_DISC_BANK_M-1,Britain · rail · Bill less Bank Rate,Britain · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#UK_RAIL-UK_DISC_BANK_M-1
+UK_RAIL-UK_DISC_BANK_M-1,Britain · rail · Bill less Bank Rate,Britain · rail,1,historical,Main,1843-08-31,1845-08-31,1848-08-31,Months from the marker month,boom_paths.html#UK_RAIL-UK_DISC_BANK_M-1
+UK_RAIL-UK_DISC_BANK_M-1,Britain · rail · Bill less Bank Rate,Britain · rail,2,historical,bank,1845-10-31,1847-10-31,1850-10-31,Months from the marker month,boom_paths.html#UK_RAIL-UK_DISC_BANK_M-1
+UK_RAIL-UK_DISC_BANK_M-1,Britain · rail · Bill less Bank Rate,Britain · rail,3,historical,calls,1843-12-31,1845-12-31,1848-12-31,Months from the marker month,boom_paths.html#UK_RAIL-UK_DISC_BANK_M-1
+UK_RAIL-UK_DISC_BANK_M-1,Britain · rail · Bill less Bank Rate,Britain · rail,4,historical,spend,1845-12-31,1847-12-31,1850-12-31,Months from the marker month,boom_paths.html#UK_RAIL-UK_DISC_BANK_M-1
+UK_RAIL-UK_DISC_BANK_M-1,Britain · rail · Bill less Bank Rate,Britain · rail,5,historical,payout,1845-07-31,1847-07-31,1850-07-31,Months from the marker month,boom_paths.html#UK_RAIL-UK_DISC_BANK_M-1
+UK_RAIL-UK_DISC_BANK_M-2,Britain · rail · Bill less Bank Rate,Britain · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#UK_RAIL-UK_DISC_BANK_M-2
+UK_RAIL-UK_DISC_BANK_M-2,Britain · rail · Bill less Bank Rate,Britain · rail,1,historical,capacity,1846-12-31,1848-12-31,1851-12-31,Months from the marker month,boom_paths.html#UK_RAIL-UK_DISC_BANK_M-2
+UK_RAIL-BOE_CONSOL_M-1,Britain · rail · Consol yield,Britain · rail,0,current,Current,2024-12-31,2026-12-10,2026-12-10,Months from the marker month,boom_paths.html#UK_RAIL-BOE_CONSOL_M-1
+UK_RAIL-BOE_CONSOL_M-1,Britain · rail · Consol yield,Britain · rail,1,historical,Main,1843-08-31,1845-08-31,1848-08-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_CONSOL_M-1
+UK_RAIL-BOE_CONSOL_M-1,Britain · rail · Consol yield,Britain · rail,2,historical,bank,1845-10-31,1847-10-31,1850-10-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_CONSOL_M-1
+UK_RAIL-BOE_CONSOL_M-1,Britain · rail · Consol yield,Britain · rail,3,historical,calls,1843-12-31,1845-12-31,1848-12-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_CONSOL_M-1
+UK_RAIL-BOE_CONSOL_M-1,Britain · rail · Consol yield,Britain · rail,4,historical,spend,1845-12-31,1847-12-31,1850-12-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_CONSOL_M-1
+UK_RAIL-BOE_CONSOL_M-1,Britain · rail · Consol yield,Britain · rail,5,historical,payout,1845-07-31,1847-07-31,1850-07-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_CONSOL_M-1
+UK_RAIL-BOE_CONSOL_M-2,Britain · rail · Consol yield,Britain · rail,0,current,Current,2024-12-31,2026-12-10,2026-12-10,Months from the marker month,boom_paths.html#UK_RAIL-BOE_CONSOL_M-2
+UK_RAIL-BOE_CONSOL_M-2,Britain · rail · Consol yield,Britain · rail,1,historical,capacity,1846-12-31,1848-12-31,1851-12-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_CONSOL_M-2
+UK_RAIL-BOE_BANK_M-1,Britain · rail · Bank Rate,Britain · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#UK_RAIL-BOE_BANK_M-1
+UK_RAIL-BOE_BANK_M-1,Britain · rail · Bank Rate,Britain · rail,1,historical,Main,1843-08-31,1845-08-31,1848-08-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_BANK_M-1
+UK_RAIL-BOE_BANK_M-1,Britain · rail · Bank Rate,Britain · rail,2,historical,bank,1845-10-31,1847-10-31,1850-10-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_BANK_M-1
+UK_RAIL-BOE_BANK_M-1,Britain · rail · Bank Rate,Britain · rail,3,historical,calls,1843-12-31,1845-12-31,1848-12-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_BANK_M-1
+UK_RAIL-BOE_BANK_M-1,Britain · rail · Bank Rate,Britain · rail,4,historical,spend,1845-12-31,1847-12-31,1850-12-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_BANK_M-1
+UK_RAIL-BOE_BANK_M-1,Britain · rail · Bank Rate,Britain · rail,5,historical,payout,1845-07-31,1847-07-31,1850-07-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_BANK_M-1
+UK_RAIL-BOE_BANK_M-2,Britain · rail · Bank Rate,Britain · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#UK_RAIL-BOE_BANK_M-2
+UK_RAIL-BOE_BANK_M-2,Britain · rail · Bank Rate,Britain · rail,1,historical,capacity,1846-12-31,1848-12-31,1851-12-31,Months from the marker month,boom_paths.html#UK_RAIL-BOE_BANK_M-2
+UK_RAIL-GBPUSD_M-1,Britain · rail · GBP/USD,Britain · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#UK_RAIL-GBPUSD_M-1
+UK_RAIL-GBPUSD_M-1,Britain · rail · GBP/USD,Britain · rail,1,historical,Main,1843-08-31,1845-08-31,1848-08-31,Months from the marker month,boom_paths.html#UK_RAIL-GBPUSD_M-1
+UK_RAIL-GBPUSD_M-1,Britain · rail · GBP/USD,Britain · rail,2,historical,bank,1845-10-31,1847-10-31,1850-10-31,Months from the marker month,boom_paths.html#UK_RAIL-GBPUSD_M-1
+UK_RAIL-GBPUSD_M-1,Britain · rail · GBP/USD,Britain · rail,3,historical,calls,1843-12-31,1845-12-31,1848-12-31,Months from the marker month,boom_paths.html#UK_RAIL-GBPUSD_M-1
+UK_RAIL-GBPUSD_M-1,Britain · rail · GBP/USD,Britain · rail,4,historical,spend,1845-12-31,1847-12-31,1850-12-31,Months from the marker month,boom_paths.html#UK_RAIL-GBPUSD_M-1
+UK_RAIL-GBPUSD_M-1,Britain · rail · GBP/USD,Britain · rail,5,historical,payout,1845-07-31,1847-07-31,1850-07-31,Months from the marker month,boom_paths.html#UK_RAIL-GBPUSD_M-1
+UK_RAIL-GBPUSD_M-2,Britain · rail · GBP/USD,Britain · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#UK_RAIL-GBPUSD_M-2
+UK_RAIL-GBPUSD_M-2,Britain · rail · GBP/USD,Britain · rail,1,historical,capacity,1846-12-31,1848-12-31,1851-12-31,Months from the marker month,boom_paths.html#UK_RAIL-GBPUSD_M-2
+US_RAIL-USH_RAIL_SHARES_M-1,US · rail · US rail shares,US · rail,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_SHARES_M-1
+US_RAIL-USH_RAIL_SHARES_M-1,US · rail · US rail shares,US · rail,1,historical,Main,1869-12-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_SHARES_M-1
+US_RAIL-USH_RAIL_SHARES_M-1,US · rail · US rail shares,US · rail,2,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_SHARES_M-1
+US_RAIL-USH_RAIL_SHARES_M-1,US · rail · US rail shares,US · rail,3,historical,act,1860-07-31,1862-07-31,1865-07-31,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_SHARES_M-1
+US_RAIL-USH_RAIL_SHARES_M-1,US · rail · US rail shares,US · rail,4,historical,open,1867-05-31,1869-05-31,1872-05-31,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_SHARES_M-1
+US_RAIL-USH_RAIL_SHARES_M-1,US · rail · US rail shares,US · rail,5,historical,census,1870-12-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_SHARES_M-1
+US_RAIL-SHILLER-1,US · rail · US equity composite,US · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RAIL-SHILLER-1
+US_RAIL-SHILLER-1,US · rail · US equity composite,US · rail,1,historical,Main,1871-01-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-SHILLER-1
+US_RAIL-SHILLER-1,US · rail · US equity composite,US · rail,2,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-SHILLER-1
+US_RAIL-SHILLER-1,US · rail · US equity composite,US · rail,3,historical,census,1871-01-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-SHILLER-1
+US_RAIL-USH_RAIL_BONDS_M-1,US · rail · US rail bonds,US · rail,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_BONDS_M-1
+US_RAIL-USH_RAIL_BONDS_M-1,US · rail · US rail bonds,US · rail,1,historical,Main,1869-12-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_BONDS_M-1
+US_RAIL-USH_RAIL_BONDS_M-1,US · rail · US rail bonds,US · rail,2,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_BONDS_M-1
+US_RAIL-USH_RAIL_BONDS_M-1,US · rail · US rail bonds,US · rail,3,historical,act,1860-07-31,1862-07-31,1865-07-31,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_BONDS_M-1
+US_RAIL-USH_RAIL_BONDS_M-1,US · rail · US rail bonds,US · rail,4,historical,open,1867-05-31,1869-05-31,1872-05-31,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_BONDS_M-1
+US_RAIL-USH_RAIL_BONDS_M-1,US · rail · US rail bonds,US · rail,5,historical,census,1870-12-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-USH_RAIL_BONDS_M-1
+US_RAIL-US_RAIL_RAW_M-1,US · rail · Long rail yield,US · rail,0,current,Current,2024-10-31,2026-10-31,2026-10-31,Months from the marker month,boom_paths.html#US_RAIL-US_RAIL_RAW_M-1
+US_RAIL-US_RAIL_RAW_M-1,US · rail · Long rail yield,US · rail,1,historical,Main,1869-12-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-US_RAIL_RAW_M-1
+US_RAIL-US_RAIL_RAW_M-1,US · rail · Long rail yield,US · rail,2,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-US_RAIL_RAW_M-1
+US_RAIL-US_RAIL_RAW_M-1,US · rail · Long rail yield,US · rail,3,historical,act,1860-07-31,1862-07-31,1865-07-31,Months from the marker month,boom_paths.html#US_RAIL-US_RAIL_RAW_M-1
+US_RAIL-US_RAIL_RAW_M-1,US · rail · Long rail yield,US · rail,4,historical,open,1867-05-31,1869-05-31,1872-05-31,Months from the marker month,boom_paths.html#US_RAIL-US_RAIL_RAW_M-1
+US_RAIL-US_RAIL_RAW_M-1,US · rail · Long rail yield,US · rail,5,historical,census,1870-12-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-US_RAIL_RAW_M-1
+US_RAIL-US_CP_RAIL_M-1,US · rail · Paper less rail yield,US · rail,0,current,Current,2024-10-31,2026-10-31,2026-10-31,Months from the marker month,boom_paths.html#US_RAIL-US_CP_RAIL_M-1
+US_RAIL-US_CP_RAIL_M-1,US · rail · Paper less rail yield,US · rail,1,historical,Main,1869-12-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-US_CP_RAIL_M-1
+US_RAIL-US_CP_RAIL_M-1,US · rail · Paper less rail yield,US · rail,2,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-US_CP_RAIL_M-1
+US_RAIL-US_CP_RAIL_M-1,US · rail · Paper less rail yield,US · rail,3,historical,act,1860-07-31,1862-07-31,1865-07-31,Months from the marker month,boom_paths.html#US_RAIL-US_CP_RAIL_M-1
+US_RAIL-US_CP_RAIL_M-1,US · rail · Paper less rail yield,US · rail,4,historical,open,1867-05-31,1869-05-31,1872-05-31,Months from the marker month,boom_paths.html#US_RAIL-US_CP_RAIL_M-1
+US_RAIL-US_CP_RAIL_M-1,US · rail · Paper less rail yield,US · rail,5,historical,census,1870-12-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-US_CP_RAIL_M-1
+US_RAIL-LONG-1,US · rail · US long yield,US · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RAIL-LONG-1
+US_RAIL-LONG-1,US · rail · US long yield,US · rail,1,historical,Main,1871-01-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-LONG-1
+US_RAIL-LONG-1,US · rail · US long yield,US · rail,2,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-LONG-1
+US_RAIL-LONG-1,US · rail · US long yield,US · rail,3,historical,census,1871-01-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-LONG-1
+US_RAIL-USH_CALL_M-1,US · rail · Call money,US · rail,0,current,Current,2024-10-31,2026-10-31,2026-10-31,Months from the marker month,boom_paths.html#US_RAIL-USH_CALL_M-1
+US_RAIL-USH_CALL_M-1,US · rail · Call money,US · rail,1,historical,Main,1869-12-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-USH_CALL_M-1
+US_RAIL-USH_CALL_M-1,US · rail · Call money,US · rail,2,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-USH_CALL_M-1
+US_RAIL-USH_CALL_M-1,US · rail · Call money,US · rail,3,historical,act,1860-07-31,1862-07-31,1865-07-31,Months from the marker month,boom_paths.html#US_RAIL-USH_CALL_M-1
+US_RAIL-USH_CALL_M-1,US · rail · Call money,US · rail,4,historical,open,1867-05-31,1869-05-31,1872-05-31,Months from the marker month,boom_paths.html#US_RAIL-USH_CALL_M-1
+US_RAIL-USH_CALL_M-1,US · rail · Call money,US · rail,5,historical,census,1870-12-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-USH_CALL_M-1
+US_RAIL-USDGBP_M-1,US · rail · USD in sterling,US · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RAIL-USDGBP_M-1
+US_RAIL-USDGBP_M-1,US · rail · USD in sterling,US · rail,1,historical,Main,1869-12-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-USDGBP_M-1
+US_RAIL-USDGBP_M-1,US · rail · USD in sterling,US · rail,2,historical,grant,1848-09-30,1850-09-30,1853-09-30,Months from the marker month,boom_paths.html#US_RAIL-USDGBP_M-1
+US_RAIL-USDGBP_M-1,US · rail · USD in sterling,US · rail,3,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-USDGBP_M-1
+US_RAIL-USDGBP_M-1,US · rail · USD in sterling,US · rail,4,historical,baseline,1838-12-31,1840-12-31,1843-12-31,Months from the marker month,boom_paths.html#US_RAIL-USDGBP_M-1
+US_RAIL-USDGBP_M-1,US · rail · USD in sterling,US · rail,5,historical,act,1860-07-31,1862-07-31,1865-07-31,Months from the marker month,boom_paths.html#US_RAIL-USDGBP_M-1
+US_RAIL-USDGBP_M-2,US · rail · USD in sterling,US · rail,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RAIL-USDGBP_M-2
+US_RAIL-USDGBP_M-2,US · rail · USD in sterling,US · rail,1,historical,open,1867-05-31,1869-05-31,1872-05-31,Months from the marker month,boom_paths.html#US_RAIL-USDGBP_M-2
+US_RAIL-USDGBP_M-2,US · rail · USD in sterling,US · rail,2,historical,census,1870-12-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-USDGBP_M-2
+US_RAIL-BOE_SHARES_M-1,US · rail · British shares,US · rail,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_RAIL-BOE_SHARES_M-1
+US_RAIL-BOE_SHARES_M-1,US · rail · British shares,US · rail,1,historical,Main,1869-12-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_SHARES_M-1
+US_RAIL-BOE_SHARES_M-1,US · rail · British shares,US · rail,2,historical,grant,1848-09-30,1850-09-30,1853-09-30,Months from the marker month,boom_paths.html#US_RAIL-BOE_SHARES_M-1
+US_RAIL-BOE_SHARES_M-1,US · rail · British shares,US · rail,3,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-BOE_SHARES_M-1
+US_RAIL-BOE_SHARES_M-1,US · rail · British shares,US · rail,4,historical,baseline,1838-12-31,1840-12-31,1843-12-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_SHARES_M-1
+US_RAIL-BOE_SHARES_M-1,US · rail · British shares,US · rail,5,historical,act,1860-07-31,1862-07-31,1865-07-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_SHARES_M-1
+US_RAIL-BOE_SHARES_M-2,US · rail · British shares,US · rail,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_RAIL-BOE_SHARES_M-2
+US_RAIL-BOE_SHARES_M-2,US · rail · British shares,US · rail,1,historical,open,1867-05-31,1869-05-31,1872-05-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_SHARES_M-2
+US_RAIL-BOE_SHARES_M-2,US · rail · British shares,US · rail,2,historical,census,1870-12-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_SHARES_M-2
+US_RAIL-BOE_CONSOL_M-1,US · rail · Consol yield,US · rail,0,current,Current,2024-12-31,2026-12-10,2026-12-10,Months from the marker month,boom_paths.html#US_RAIL-BOE_CONSOL_M-1
+US_RAIL-BOE_CONSOL_M-1,US · rail · Consol yield,US · rail,1,historical,Main,1869-12-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_CONSOL_M-1
+US_RAIL-BOE_CONSOL_M-1,US · rail · Consol yield,US · rail,2,historical,grant,1848-09-30,1850-09-30,1853-09-30,Months from the marker month,boom_paths.html#US_RAIL-BOE_CONSOL_M-1
+US_RAIL-BOE_CONSOL_M-1,US · rail · Consol yield,US · rail,3,historical,bank,1871-09-30,1873-09-30,1876-09-30,Months from the marker month,boom_paths.html#US_RAIL-BOE_CONSOL_M-1
+US_RAIL-BOE_CONSOL_M-1,US · rail · Consol yield,US · rail,4,historical,baseline,1838-12-31,1840-12-31,1843-12-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_CONSOL_M-1
+US_RAIL-BOE_CONSOL_M-1,US · rail · Consol yield,US · rail,5,historical,act,1860-07-31,1862-07-31,1865-07-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_CONSOL_M-1
+US_RAIL-BOE_CONSOL_M-2,US · rail · Consol yield,US · rail,0,current,Current,2024-12-31,2026-12-10,2026-12-10,Months from the marker month,boom_paths.html#US_RAIL-BOE_CONSOL_M-2
+US_RAIL-BOE_CONSOL_M-2,US · rail · Consol yield,US · rail,1,historical,open,1867-05-31,1869-05-31,1872-05-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_CONSOL_M-2
+US_RAIL-BOE_CONSOL_M-2,US · rail · Consol yield,US · rail,2,historical,census,1870-12-31,1872-12-31,1875-12-31,Months from the marker month,boom_paths.html#US_RAIL-BOE_CONSOL_M-2
+US_POWER_AUTO-DOW-1,US · power and autos · Dow incl. predecessor,US · power and autos,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_POWER_AUTO-DOW-1
+US_POWER_AUTO-DOW-1,US · power and autos · Dow incl. predecessor,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-DOW-1
+US_POWER_AUTO-DOW-1,US · power and autos · Dow incl. predecessor,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-DOW-1
+US_POWER_AUTO-DOW-1,US · power and autos · Dow incl. predecessor,US · power and autos,3,historical,spend,1922-12-30,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-DOW-1
+US_POWER_AUTO-DOW-1,US · power and autos · Dow incl. predecessor,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-30,Months from the marker month,boom_paths.html#US_POWER_AUTO-DOW-1
+US_POWER_AUTO-DOW-1,US · power and autos · Dow incl. predecessor,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-DOW-1
+US_POWER_AUTO-SHILLER-1,US · power and autos · US equity composite,US · power and autos,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_POWER_AUTO-SHILLER-1
+US_POWER_AUTO-SHILLER-1,US · power and autos · US equity composite,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-SHILLER-1
+US_POWER_AUTO-SHILLER-1,US · power and autos · US equity composite,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-SHILLER-1
+US_POWER_AUTO-SHILLER-1,US · power and autos · US equity composite,US · power and autos,3,historical,spend,1922-12-31,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-SHILLER-1
+US_POWER_AUTO-SHILLER-1,US · power and autos · US equity composite,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-SHILLER-1
+US_POWER_AUTO-SHILLER-1,US · power and autos · US equity composite,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-SHILLER-1
+US_POWER_AUTO-SPX-1,US · power and autos · S&P 500,US · power and autos,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_POWER_AUTO-SPX-1
+US_POWER_AUTO-SPX-1,US · power and autos · S&P 500,US · power and autos,1,historical,Main,1928-01-31,1928-03-30,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-SPX-1
+US_POWER_AUTO-SPX-1,US · power and autos · S&P 500,US · power and autos,2,historical,crash,1928-01-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-SPX-1
+US_POWER_AUTO-SPX-1,US · power and autos · S&P 500,US · power and autos,3,historical,issue,1928-12-31,1930-12-31,1933-12-29,Months from the marker month,boom_paths.html#US_POWER_AUTO-SPX-1
+US_POWER_AUTO-SPX-1,US · power and autos · S&P 500,US · power and autos,4,historical,credit,1930-12-31,1932-12-30,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-SPX-1
+US_POWER_AUTO-US_RAIL_GOV_M-1,US · power and autos · Rail credit gap,US · power and autos,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_RAIL_GOV_M-1
+US_POWER_AUTO-US_RAIL_GOV_M-1,US · power and autos · Rail credit gap,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_RAIL_GOV_M-1
+US_POWER_AUTO-US_RAIL_GOV_M-1,US · power and autos · Rail credit gap,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_RAIL_GOV_M-1
+US_POWER_AUTO-US_RAIL_GOV_M-1,US · power and autos · Rail credit gap,US · power and autos,3,historical,spend,1922-12-31,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_RAIL_GOV_M-1
+US_POWER_AUTO-US_RAIL_GOV_M-1,US · power and autos · Rail credit gap,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_RAIL_GOV_M-1
+US_POWER_AUTO-US_RAIL_GOV_M-1,US · power and autos · Rail credit gap,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_RAIL_GOV_M-1
+US_POWER_AUTO-RAIL_GOV-1,US · power and autos · Adjusted rail gap,US · power and autos,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_POWER_AUTO-RAIL_GOV-1
+US_POWER_AUTO-RAIL_GOV-1,US · power and autos · Adjusted rail gap,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-RAIL_GOV-1
+US_POWER_AUTO-RAIL_GOV-1,US · power and autos · Adjusted rail gap,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-RAIL_GOV-1
+US_POWER_AUTO-RAIL_GOV-1,US · power and autos · Adjusted rail gap,US · power and autos,3,historical,spend,1922-12-31,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-RAIL_GOV-1
+US_POWER_AUTO-RAIL_GOV-1,US · power and autos · Adjusted rail gap,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-RAIL_GOV-1
+US_POWER_AUTO-RAIL_GOV-1,US · power and autos · Adjusted rail gap,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-RAIL_GOV-1
+US_POWER_AUTO-CP_GOV-1,US · power and autos · Paper less short US government,US · power and autos,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_POWER_AUTO-CP_GOV-1
+US_POWER_AUTO-CP_GOV-1,US · power and autos · Paper less short US government,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CP_GOV-1
+US_POWER_AUTO-CP_GOV-1,US · power and autos · Paper less short US government,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CP_GOV-1
+US_POWER_AUTO-CP_GOV-1,US · power and autos · Paper less short US government,US · power and autos,3,historical,spend,1922-12-31,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CP_GOV-1
+US_POWER_AUTO-CP_GOV-1,US · power and autos · Paper less short US government,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CP_GOV-1
+US_POWER_AUTO-CP_GOV-1,US · power and autos · Paper less short US government,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CP_GOV-1
+US_POWER_AUTO-US_LONG_M-1,US · power and autos · US long Treasuries,US · power and autos,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_LONG_M-1
+US_POWER_AUTO-US_LONG_M-1,US · power and autos · US long Treasuries,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_LONG_M-1
+US_POWER_AUTO-US_LONG_M-1,US · power and autos · US long Treasuries,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_LONG_M-1
+US_POWER_AUTO-US_LONG_M-1,US · power and autos · US long Treasuries,US · power and autos,3,historical,spend,1922-12-31,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_LONG_M-1
+US_POWER_AUTO-US_LONG_M-1,US · power and autos · US long Treasuries,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_LONG_M-1
+US_POWER_AUTO-US_LONG_M-1,US · power and autos · US long Treasuries,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-US_LONG_M-1
+US_POWER_AUTO-USH_CALL_M-1,US · power and autos · Call money,US · power and autos,0,current,Current,2024-10-31,2026-10-31,2026-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USH_CALL_M-1
+US_POWER_AUTO-USH_CALL_M-1,US · power and autos · Call money,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USH_CALL_M-1
+US_POWER_AUTO-USH_CALL_M-1,US · power and autos · Call money,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USH_CALL_M-1
+US_POWER_AUTO-USH_CALL_M-1,US · power and autos · Call money,US · power and autos,3,historical,spend,1922-12-31,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USH_CALL_M-1
+US_POWER_AUTO-USH_CALL_M-1,US · power and autos · Call money,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USH_CALL_M-1
+US_POWER_AUTO-USH_CALL_M-1,US · power and autos · Call money,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USH_CALL_M-1
+US_POWER_AUTO-USDGBP_M-1,US · power and autos · USD in sterling,US · power and autos,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_POWER_AUTO-USDGBP_M-1
+US_POWER_AUTO-USDGBP_M-1,US · power and autos · USD in sterling,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USDGBP_M-1
+US_POWER_AUTO-USDGBP_M-1,US · power and autos · USD in sterling,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USDGBP_M-1
+US_POWER_AUTO-USDGBP_M-1,US · power and autos · USD in sterling,US · power and autos,3,historical,spend,1922-12-31,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USDGBP_M-1
+US_POWER_AUTO-USDGBP_M-1,US · power and autos · USD in sterling,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USDGBP_M-1
+US_POWER_AUTO-USDGBP_M-1,US · power and autos · USD in sterling,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-USDGBP_M-1
+US_POWER_AUTO-CAPE-1,US · power and autos · Shiller CAPE,US · power and autos,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_POWER_AUTO-CAPE-1
+US_POWER_AUTO-CAPE-1,US · power and autos · Shiller CAPE,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CAPE-1
+US_POWER_AUTO-CAPE-1,US · power and autos · Shiller CAPE,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CAPE-1
+US_POWER_AUTO-CAPE-1,US · power and autos · Shiller CAPE,US · power and autos,3,historical,spend,1922-12-31,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CAPE-1
+US_POWER_AUTO-CAPE-1,US · power and autos · Shiller CAPE,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CAPE-1
+US_POWER_AUTO-CAPE-1,US · power and autos · Shiller CAPE,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-CAPE-1
+US_POWER_AUTO-EARN-1,US · power and autos · US index earnings,US · power and autos,0,current,Current,2024-09-30,2026-09-30,2026-09-30,Months from the marker month,boom_paths.html#US_POWER_AUTO-EARN-1
+US_POWER_AUTO-EARN-1,US · power and autos · US index earnings,US · power and autos,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-EARN-1
+US_POWER_AUTO-EARN-1,US · power and autos · US index earnings,US · power and autos,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-EARN-1
+US_POWER_AUTO-EARN-1,US · power and autos · US index earnings,US · power and autos,3,historical,spend,1922-12-31,1924-12-31,1927-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-EARN-1
+US_POWER_AUTO-EARN-1,US · power and autos · US index earnings,US · power and autos,4,historical,issue,1928-12-31,1930-12-31,1933-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-EARN-1
+US_POWER_AUTO-EARN-1,US · power and autos · US index earnings,US · power and autos,5,historical,credit,1930-12-31,1932-12-31,1935-12-31,Months from the marker month,boom_paths.html#US_POWER_AUTO-EARN-1
+US_RADIO-DOW-1,US · radio · Dow incl. predecessor,US · radio,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_RADIO-DOW-1
+US_RADIO-DOW-1,US · radio · Dow incl. predecessor,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-DOW-1
+US_RADIO-DOW-1,US · radio · Dow incl. predecessor,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-DOW-1
+US_RADIO-DOW-1,US · radio · Dow incl. predecessor,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-DOW-1
+US_RADIO-DOW-1,US · radio · Dow incl. predecessor,US · radio,4,historical,network,1924-11-29,1926-11-30,1929-11-27,Months from the marker month,boom_paths.html#US_RADIO-DOW-1
+US_RADIO-DOW-1,US · radio · Dow incl. predecessor,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-DOW-1
+US_RADIO-SHILLER-1,US · radio · US equity composite,US · radio,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RADIO-SHILLER-1
+US_RADIO-SHILLER-1,US · radio · US equity composite,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-SHILLER-1
+US_RADIO-SHILLER-1,US · radio · US equity composite,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-SHILLER-1
+US_RADIO-SHILLER-1,US · radio · US equity composite,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-SHILLER-1
+US_RADIO-SHILLER-1,US · radio · US equity composite,US · radio,4,historical,network,1924-11-30,1926-11-30,1929-11-30,Months from the marker month,boom_paths.html#US_RADIO-SHILLER-1
+US_RADIO-SHILLER-1,US · radio · US equity composite,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-SHILLER-1
+US_RADIO-SPX-1,US · radio · S&P 500,US · radio,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_RADIO-SPX-1
+US_RADIO-SPX-1,US · radio · S&P 500,US · radio,1,historical,Main,1928-01-31,1928-03-30,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-SPX-1
+US_RADIO-SPX-1,US · radio · S&P 500,US · radio,2,historical,crash,1928-01-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-SPX-1
+US_RADIO-SPX-1,US · radio · S&P 500,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-SPX-1
+US_RADIO-SPX-1,US · radio · S&P 500,US · radio,4,historical,deal,1928-01-31,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-SPX-1
+US_RADIO-US_RAIL_GOV_M-1,US · radio · Rail credit gap,US · radio,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RADIO-US_RAIL_GOV_M-1
+US_RADIO-US_RAIL_GOV_M-1,US · radio · Rail credit gap,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-US_RAIL_GOV_M-1
+US_RADIO-US_RAIL_GOV_M-1,US · radio · Rail credit gap,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-US_RAIL_GOV_M-1
+US_RADIO-US_RAIL_GOV_M-1,US · radio · Rail credit gap,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-US_RAIL_GOV_M-1
+US_RADIO-US_RAIL_GOV_M-1,US · radio · Rail credit gap,US · radio,4,historical,network,1924-11-30,1926-11-30,1929-11-30,Months from the marker month,boom_paths.html#US_RADIO-US_RAIL_GOV_M-1
+US_RADIO-US_RAIL_GOV_M-1,US · radio · Rail credit gap,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-US_RAIL_GOV_M-1
+US_RADIO-RAIL_GOV-1,US · radio · Adjusted rail gap,US · radio,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RADIO-RAIL_GOV-1
+US_RADIO-RAIL_GOV-1,US · radio · Adjusted rail gap,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-RAIL_GOV-1
+US_RADIO-RAIL_GOV-1,US · radio · Adjusted rail gap,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-RAIL_GOV-1
+US_RADIO-RAIL_GOV-1,US · radio · Adjusted rail gap,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-RAIL_GOV-1
+US_RADIO-RAIL_GOV-1,US · radio · Adjusted rail gap,US · radio,4,historical,network,1924-11-30,1926-11-30,1929-11-30,Months from the marker month,boom_paths.html#US_RADIO-RAIL_GOV-1
+US_RADIO-RAIL_GOV-1,US · radio · Adjusted rail gap,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-RAIL_GOV-1
+US_RADIO-CP_GOV-1,US · radio · Paper less short US government,US · radio,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RADIO-CP_GOV-1
+US_RADIO-CP_GOV-1,US · radio · Paper less short US government,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-CP_GOV-1
+US_RADIO-CP_GOV-1,US · radio · Paper less short US government,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-CP_GOV-1
+US_RADIO-CP_GOV-1,US · radio · Paper less short US government,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-CP_GOV-1
+US_RADIO-CP_GOV-1,US · radio · Paper less short US government,US · radio,4,historical,network,1924-11-30,1926-11-30,1929-11-30,Months from the marker month,boom_paths.html#US_RADIO-CP_GOV-1
+US_RADIO-CP_GOV-1,US · radio · Paper less short US government,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-CP_GOV-1
+US_RADIO-US_LONG_M-1,US · radio · US long Treasuries,US · radio,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_RADIO-US_LONG_M-1
+US_RADIO-US_LONG_M-1,US · radio · US long Treasuries,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-US_LONG_M-1
+US_RADIO-US_LONG_M-1,US · radio · US long Treasuries,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-US_LONG_M-1
+US_RADIO-US_LONG_M-1,US · radio · US long Treasuries,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-US_LONG_M-1
+US_RADIO-US_LONG_M-1,US · radio · US long Treasuries,US · radio,4,historical,network,1924-11-30,1926-11-30,1929-11-30,Months from the marker month,boom_paths.html#US_RADIO-US_LONG_M-1
+US_RADIO-US_LONG_M-1,US · radio · US long Treasuries,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-US_LONG_M-1
+US_RADIO-USH_CALL_M-1,US · radio · Call money,US · radio,0,current,Current,2024-10-31,2026-10-31,2026-10-31,Months from the marker month,boom_paths.html#US_RADIO-USH_CALL_M-1
+US_RADIO-USH_CALL_M-1,US · radio · Call money,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-USH_CALL_M-1
+US_RADIO-USH_CALL_M-1,US · radio · Call money,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-USH_CALL_M-1
+US_RADIO-USH_CALL_M-1,US · radio · Call money,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-USH_CALL_M-1
+US_RADIO-USH_CALL_M-1,US · radio · Call money,US · radio,4,historical,network,1924-11-30,1926-11-30,1929-11-30,Months from the marker month,boom_paths.html#US_RADIO-USH_CALL_M-1
+US_RADIO-USH_CALL_M-1,US · radio · Call money,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-USH_CALL_M-1
+US_RADIO-USDGBP_M-1,US · radio · USD in sterling,US · radio,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RADIO-USDGBP_M-1
+US_RADIO-USDGBP_M-1,US · radio · USD in sterling,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-USDGBP_M-1
+US_RADIO-USDGBP_M-1,US · radio · USD in sterling,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-USDGBP_M-1
+US_RADIO-USDGBP_M-1,US · radio · USD in sterling,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-USDGBP_M-1
+US_RADIO-USDGBP_M-1,US · radio · USD in sterling,US · radio,4,historical,network,1924-11-30,1926-11-30,1929-11-30,Months from the marker month,boom_paths.html#US_RADIO-USDGBP_M-1
+US_RADIO-USDGBP_M-1,US · radio · USD in sterling,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-USDGBP_M-1
+US_RADIO-CAPE-1,US · radio · Shiller CAPE,US · radio,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_RADIO-CAPE-1
+US_RADIO-CAPE-1,US · radio · Shiller CAPE,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-CAPE-1
+US_RADIO-CAPE-1,US · radio · Shiller CAPE,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-CAPE-1
+US_RADIO-CAPE-1,US · radio · Shiller CAPE,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-CAPE-1
+US_RADIO-CAPE-1,US · radio · Shiller CAPE,US · radio,4,historical,network,1924-11-30,1926-11-30,1929-11-30,Months from the marker month,boom_paths.html#US_RADIO-CAPE-1
+US_RADIO-CAPE-1,US · radio · Shiller CAPE,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-CAPE-1
+US_RADIO-EARN-1,US · radio · US index earnings,US · radio,0,current,Current,2024-09-30,2026-09-30,2026-09-30,Months from the marker month,boom_paths.html#US_RADIO-EARN-1
+US_RADIO-EARN-1,US · radio · US index earnings,US · radio,1,historical,Main,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#US_RADIO-EARN-1
+US_RADIO-EARN-1,US · radio · US index earnings,US · radio,2,historical,crash,1927-10-31,1929-10-31,1932-10-31,Months from the marker month,boom_paths.html#US_RADIO-EARN-1
+US_RADIO-EARN-1,US · radio · US index earnings,US · radio,3,historical,preferred,1929-12-31,1931-12-31,1934-12-31,Months from the marker month,boom_paths.html#US_RADIO-EARN-1
+US_RADIO-EARN-1,US · radio · US index earnings,US · radio,4,historical,network,1924-11-30,1926-11-30,1929-11-30,Months from the marker month,boom_paths.html#US_RADIO-EARN-1
+US_RADIO-EARN-1,US · radio · US index earnings,US · radio,5,historical,deal,1927-02-28,1929-02-28,1932-02-29,Months from the marker month,boom_paths.html#US_RADIO-EARN-1
+JP_PROPERTY-N225-1,Japan · property · Nikkei 225,Japan · property,0,current,Current,2024-12-30,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#JP_PROPERTY-N225-1
+JP_PROPERTY-N225-1,Japan · property · Nikkei 225,Japan · property,1,historical,Main,1987-12-28,1989-12-29,1992-12-30,Months from the marker month,boom_paths.html#JP_PROPERTY-N225-1
+JP_PROPERTY-N225-1,Japan · property · Nikkei 225,Japan · property,2,historical,hike,1987-05-30,1989-05-31,1992-05-29,Months from the marker month,boom_paths.html#JP_PROPERTY-N225-1
+JP_PROPERTY-N225-1,Japan · property · Nikkei 225,Japan · property,3,historical,limit,1988-03-31,1990-03-30,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-N225-1
+JP_PROPERTY-N225-1,Japan · property · Nikkei 225,Japan · property,4,historical,breadth,1988-07-30,1990-07-31,1993-07-30,Months from the marker month,boom_paths.html#JP_PROPERTY-N225-1
+JP_PROPERTY-N225-1,Japan · property · Nikkei 225,Japan · property,5,historical,land,1988-09-30,1990-09-28,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-N225-1
+JP_PROPERTY-JP_CD_TBILL_M-1,Japan · property · Japan CD less bill,Japan · property,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CD_TBILL_M-1
+JP_PROPERTY-JP_CD_TBILL_M-1,Japan · property · Japan CD less bill,Japan · property,1,historical,Main,1987-12-31,1989-12-31,1992-12-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CD_TBILL_M-1
+JP_PROPERTY-JP_CD_TBILL_M-1,Japan · property · Japan CD less bill,Japan · property,2,historical,hike,1987-05-31,1989-05-31,1992-05-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CD_TBILL_M-1
+JP_PROPERTY-JP_CD_TBILL_M-1,Japan · property · Japan CD less bill,Japan · property,3,historical,limit,1988-03-31,1990-03-31,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CD_TBILL_M-1
+JP_PROPERTY-JP_CD_TBILL_M-1,Japan · property · Japan CD less bill,Japan · property,4,historical,breadth,1988-07-31,1990-07-31,1993-07-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CD_TBILL_M-1
+JP_PROPERTY-JP_CD_TBILL_M-1,Japan · property · Japan CD less bill,Japan · property,5,historical,land,1988-09-30,1990-09-30,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CD_TBILL_M-1
+JP_PROPERTY-JP10Y-1,Japan · property · Japan 10Y,Japan · property,0,current,Current,2024-12-30,2026-12-11,2026-12-11,Months from the marker month,boom_paths.html#JP_PROPERTY-JP10Y-1
+JP_PROPERTY-JP10Y-1,Japan · property · Japan 10Y,Japan · property,1,historical,Main,1987-12-28,1989-12-29,1992-12-30,Months from the marker month,boom_paths.html#JP_PROPERTY-JP10Y-1
+JP_PROPERTY-JP10Y-1,Japan · property · Japan 10Y,Japan · property,2,historical,hike,1987-05-30,1989-05-31,1992-05-29,Months from the marker month,boom_paths.html#JP_PROPERTY-JP10Y-1
+JP_PROPERTY-JP10Y-1,Japan · property · Japan 10Y,Japan · property,3,historical,limit,1988-03-31,1990-03-30,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP10Y-1
+JP_PROPERTY-JP10Y-1,Japan · property · Japan 10Y,Japan · property,4,historical,breadth,1988-07-30,1990-07-31,1993-07-30,Months from the marker month,boom_paths.html#JP_PROPERTY-JP10Y-1
+JP_PROPERTY-JP10Y-1,Japan · property · Japan 10Y,Japan · property,5,historical,land,1988-09-30,1990-09-28,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-JP10Y-1
+JP_PROPERTY-JP_CALL_M-1,Japan · property · Japan call rate,Japan · property,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CALL_M-1
+JP_PROPERTY-JP_CALL_M-1,Japan · property · Japan call rate,Japan · property,1,historical,Main,1987-12-31,1989-12-31,1992-12-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CALL_M-1
+JP_PROPERTY-JP_CALL_M-1,Japan · property · Japan call rate,Japan · property,2,historical,hike,1987-05-31,1989-05-31,1992-05-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CALL_M-1
+JP_PROPERTY-JP_CALL_M-1,Japan · property · Japan call rate,Japan · property,3,historical,limit,1988-03-31,1990-03-31,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CALL_M-1
+JP_PROPERTY-JP_CALL_M-1,Japan · property · Japan call rate,Japan · property,4,historical,breadth,1988-07-31,1990-07-31,1993-07-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CALL_M-1
+JP_PROPERTY-JP_CALL_M-1,Japan · property · Japan call rate,Japan · property,5,historical,land,1988-09-30,1990-09-30,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_CALL_M-1
+JP_PROPERTY-JP_DISCOUNT_M-1,Japan · property · BoJ discount rate,Japan · property,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_DISCOUNT_M-1
+JP_PROPERTY-JP_DISCOUNT_M-1,Japan · property · BoJ discount rate,Japan · property,1,historical,Main,1987-12-31,1989-12-31,1992-12-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_DISCOUNT_M-1
+JP_PROPERTY-JP_DISCOUNT_M-1,Japan · property · BoJ discount rate,Japan · property,2,historical,hike,1987-05-31,1989-05-31,1992-05-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_DISCOUNT_M-1
+JP_PROPERTY-JP_DISCOUNT_M-1,Japan · property · BoJ discount rate,Japan · property,3,historical,limit,1988-03-31,1990-03-31,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_DISCOUNT_M-1
+JP_PROPERTY-JP_DISCOUNT_M-1,Japan · property · BoJ discount rate,Japan · property,4,historical,breadth,1988-07-31,1990-07-31,1993-07-31,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_DISCOUNT_M-1
+JP_PROPERTY-JP_DISCOUNT_M-1,Japan · property · BoJ discount rate,Japan · property,5,historical,land,1988-09-30,1990-09-30,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-JP_DISCOUNT_M-1
+JP_PROPERTY-USDJPY_M-1,Japan · property · USD/JPY,Japan · property,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#JP_PROPERTY-USDJPY_M-1
+JP_PROPERTY-USDJPY_M-1,Japan · property · USD/JPY,Japan · property,1,historical,Main,1987-12-31,1989-12-31,1992-12-31,Months from the marker month,boom_paths.html#JP_PROPERTY-USDJPY_M-1
+JP_PROPERTY-USDJPY_M-1,Japan · property · USD/JPY,Japan · property,2,historical,hike,1987-05-31,1989-05-31,1992-05-31,Months from the marker month,boom_paths.html#JP_PROPERTY-USDJPY_M-1
+JP_PROPERTY-USDJPY_M-1,Japan · property · USD/JPY,Japan · property,3,historical,limit,1988-03-31,1990-03-31,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-USDJPY_M-1
+JP_PROPERTY-USDJPY_M-1,Japan · property · USD/JPY,Japan · property,4,historical,breadth,1988-07-31,1990-07-31,1993-07-31,Months from the marker month,boom_paths.html#JP_PROPERTY-USDJPY_M-1
+JP_PROPERTY-USDJPY_M-1,Japan · property · USD/JPY,Japan · property,5,historical,land,1988-09-30,1990-09-30,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-USDJPY_M-1
+JP_PROPERTY-SPX-1,Japan · property · S&P 500,Japan · property,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#JP_PROPERTY-SPX-1
+JP_PROPERTY-SPX-1,Japan · property · S&P 500,Japan · property,1,historical,Main,1987-12-31,1989-12-29,1992-12-31,Months from the marker month,boom_paths.html#JP_PROPERTY-SPX-1
+JP_PROPERTY-SPX-1,Japan · property · S&P 500,Japan · property,2,historical,hike,1987-05-29,1989-05-31,1992-05-29,Months from the marker month,boom_paths.html#JP_PROPERTY-SPX-1
+JP_PROPERTY-SPX-1,Japan · property · S&P 500,Japan · property,3,historical,limit,1988-03-31,1990-03-30,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-SPX-1
+JP_PROPERTY-SPX-1,Japan · property · S&P 500,Japan · property,4,historical,breadth,1988-07-29,1990-07-31,1993-07-30,Months from the marker month,boom_paths.html#JP_PROPERTY-SPX-1
+JP_PROPERTY-SPX-1,Japan · property · S&P 500,Japan · property,5,historical,land,1988-09-30,1990-09-28,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-SPX-1
+JP_PROPERTY-GZ_SPREAD-1,Japan · property · GZ corporate spread,Japan · property,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#JP_PROPERTY-GZ_SPREAD-1
+JP_PROPERTY-GZ_SPREAD-1,Japan · property · GZ corporate spread,Japan · property,1,historical,Main,1987-12-31,1989-12-31,1992-12-31,Months from the marker month,boom_paths.html#JP_PROPERTY-GZ_SPREAD-1
+JP_PROPERTY-GZ_SPREAD-1,Japan · property · GZ corporate spread,Japan · property,2,historical,hike,1987-05-31,1989-05-31,1992-05-31,Months from the marker month,boom_paths.html#JP_PROPERTY-GZ_SPREAD-1
+JP_PROPERTY-GZ_SPREAD-1,Japan · property · GZ corporate spread,Japan · property,3,historical,limit,1988-03-31,1990-03-31,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-GZ_SPREAD-1
+JP_PROPERTY-GZ_SPREAD-1,Japan · property · GZ corporate spread,Japan · property,4,historical,breadth,1988-07-31,1990-07-31,1993-07-31,Months from the marker month,boom_paths.html#JP_PROPERTY-GZ_SPREAD-1
+JP_PROPERTY-GZ_SPREAD-1,Japan · property · GZ corporate spread,Japan · property,5,historical,land,1988-09-30,1990-09-30,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-GZ_SPREAD-1
+JP_PROPERTY-US10Y-1,Japan · property · US 10Y,Japan · property,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#JP_PROPERTY-US10Y-1
+JP_PROPERTY-US10Y-1,Japan · property · US 10Y,Japan · property,1,historical,Main,1987-12-31,1989-12-29,1992-12-31,Months from the marker month,boom_paths.html#JP_PROPERTY-US10Y-1
+JP_PROPERTY-US10Y-1,Japan · property · US 10Y,Japan · property,2,historical,hike,1987-05-29,1989-05-31,1992-05-29,Months from the marker month,boom_paths.html#JP_PROPERTY-US10Y-1
+JP_PROPERTY-US10Y-1,Japan · property · US 10Y,Japan · property,3,historical,limit,1988-03-31,1990-03-30,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-US10Y-1
+JP_PROPERTY-US10Y-1,Japan · property · US 10Y,Japan · property,4,historical,breadth,1988-07-29,1990-07-31,1993-07-30,Months from the marker month,boom_paths.html#JP_PROPERTY-US10Y-1
+JP_PROPERTY-US10Y-1,Japan · property · US 10Y,Japan · property,5,historical,land,1988-09-30,1990-09-28,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-US10Y-1
+JP_PROPERTY-DXY-1,Japan · property · US Dollar Index,Japan · property,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#JP_PROPERTY-DXY-1
+JP_PROPERTY-DXY-1,Japan · property · US Dollar Index,Japan · property,1,historical,Main,1987-12-31,1989-12-29,1992-12-31,Months from the marker month,boom_paths.html#JP_PROPERTY-DXY-1
+JP_PROPERTY-DXY-1,Japan · property · US Dollar Index,Japan · property,2,historical,hike,1987-05-29,1989-05-31,1992-05-29,Months from the marker month,boom_paths.html#JP_PROPERTY-DXY-1
+JP_PROPERTY-DXY-1,Japan · property · US Dollar Index,Japan · property,3,historical,limit,1988-03-31,1990-03-30,1993-03-31,Months from the marker month,boom_paths.html#JP_PROPERTY-DXY-1
+JP_PROPERTY-DXY-1,Japan · property · US Dollar Index,Japan · property,4,historical,breadth,1988-07-29,1990-07-31,1993-07-30,Months from the marker month,boom_paths.html#JP_PROPERTY-DXY-1
+JP_PROPERTY-DXY-1,Japan · property · US Dollar Index,Japan · property,5,historical,land,1988-09-30,1990-09-28,1993-09-30,Months from the marker month,boom_paths.html#JP_PROPERTY-DXY-1
+US_TELECOM-NDX-1,US · telecoms · Nasdaq 100,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-NDX-1
+US_TELECOM-NDX-1,US · telecoms · Nasdaq 100,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-NDX-1
+US_TELECOM-NDX-1,US · telecoms · Nasdaq 100,US · telecoms,2,historical,restatement,2000-06-30,2002-06-28,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-NDX-1
+US_TELECOM-NDX-1,US · telecoms · Nasdaq 100,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-29,Months from the marker month,boom_paths.html#US_TELECOM-NDX-1
+US_TELECOM-NDX-1,US · telecoms · Nasdaq 100,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-26,Months from the marker month,boom_paths.html#US_TELECOM-NDX-1
+US_TELECOM-NDX-1,US · telecoms · Nasdaq 100,US · telecoms,5,historical,spend,1998-12-31,2000-12-29,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-NDX-1
+US_TELECOM-NDX-2,US · telecoms · Nasdaq 100,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-NDX-2
+US_TELECOM-NDX-2,US · telecoms · Nasdaq 100,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-NDX-2
+US_TELECOM-SPX-1,US · telecoms · S&P 500,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-SPX-1
+US_TELECOM-SPX-1,US · telecoms · S&P 500,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-SPX-1
+US_TELECOM-SPX-1,US · telecoms · S&P 500,US · telecoms,2,historical,restatement,2000-06-30,2002-06-28,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-SPX-1
+US_TELECOM-SPX-1,US · telecoms · S&P 500,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-29,Months from the marker month,boom_paths.html#US_TELECOM-SPX-1
+US_TELECOM-SPX-1,US · telecoms · S&P 500,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-26,Months from the marker month,boom_paths.html#US_TELECOM-SPX-1
+US_TELECOM-SPX-1,US · telecoms · S&P 500,US · telecoms,5,historical,spend,1998-12-31,2000-12-29,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-SPX-1
+US_TELECOM-SPX-2,US · telecoms · S&P 500,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-SPX-2
+US_TELECOM-SPX-2,US · telecoms · S&P 500,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-SPX-2
+US_TELECOM-SOX-1,US · telecoms · Philadelphia semis,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-SOX-1
+US_TELECOM-SOX-1,US · telecoms · Philadelphia semis,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-SOX-1
+US_TELECOM-SOX-1,US · telecoms · Philadelphia semis,US · telecoms,2,historical,restatement,2000-06-30,2002-06-28,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-SOX-1
+US_TELECOM-SOX-1,US · telecoms · Philadelphia semis,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-29,Months from the marker month,boom_paths.html#US_TELECOM-SOX-1
+US_TELECOM-SOX-1,US · telecoms · Philadelphia semis,US · telecoms,4,historical,act,1994-05-31,1996-02-29,1999-02-26,Months from the marker month,boom_paths.html#US_TELECOM-SOX-1
+US_TELECOM-SOX-1,US · telecoms · Philadelphia semis,US · telecoms,5,historical,spend,1998-12-31,2000-12-29,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-SOX-1
+US_TELECOM-SOX-2,US · telecoms · Philadelphia semis,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-SOX-2
+US_TELECOM-SOX-2,US · telecoms · Philadelphia semis,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-SOX-2
+US_TELECOM-BKX-1,US · telecoms · US banks,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-BKX-1
+US_TELECOM-BKX-1,US · telecoms · US banks,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-BKX-1
+US_TELECOM-BKX-1,US · telecoms · US banks,US · telecoms,2,historical,restatement,2000-06-30,2002-06-28,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-BKX-1
+US_TELECOM-BKX-1,US · telecoms · US banks,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-29,Months from the marker month,boom_paths.html#US_TELECOM-BKX-1
+US_TELECOM-BKX-1,US · telecoms · US banks,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-26,Months from the marker month,boom_paths.html#US_TELECOM-BKX-1
+US_TELECOM-BKX-1,US · telecoms · US banks,US · telecoms,5,historical,spend,1998-12-31,2000-12-29,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-BKX-1
+US_TELECOM-BKX-2,US · telecoms · US banks,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-BKX-2
+US_TELECOM-BKX-2,US · telecoms · US banks,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-BKX-2
+US_TELECOM-GZ_SPREAD-1,US · telecoms · GZ corporate spread,US · telecoms,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_TELECOM-GZ_SPREAD-1
+US_TELECOM-GZ_SPREAD-1,US · telecoms · GZ corporate spread,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-GZ_SPREAD-1
+US_TELECOM-GZ_SPREAD-1,US · telecoms · GZ corporate spread,US · telecoms,2,historical,restatement,2000-06-30,2002-06-30,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-GZ_SPREAD-1
+US_TELECOM-GZ_SPREAD-1,US · telecoms · GZ corporate spread,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-31,Months from the marker month,boom_paths.html#US_TELECOM-GZ_SPREAD-1
+US_TELECOM-GZ_SPREAD-1,US · telecoms · GZ corporate spread,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-28,Months from the marker month,boom_paths.html#US_TELECOM-GZ_SPREAD-1
+US_TELECOM-GZ_SPREAD-1,US · telecoms · GZ corporate spread,US · telecoms,5,historical,spend,1998-12-31,2000-12-31,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-GZ_SPREAD-1
+US_TELECOM-GZ_SPREAD-2,US · telecoms · GZ corporate spread,US · telecoms,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_TELECOM-GZ_SPREAD-2
+US_TELECOM-GZ_SPREAD-2,US · telecoms · GZ corporate spread,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-GZ_SPREAD-2
+US_TELECOM-EBP-1,US · telecoms · Excess bond premium,US · telecoms,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_TELECOM-EBP-1
+US_TELECOM-EBP-1,US · telecoms · Excess bond premium,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-EBP-1
+US_TELECOM-EBP-1,US · telecoms · Excess bond premium,US · telecoms,2,historical,restatement,2000-06-30,2002-06-30,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-EBP-1
+US_TELECOM-EBP-1,US · telecoms · Excess bond premium,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-31,Months from the marker month,boom_paths.html#US_TELECOM-EBP-1
+US_TELECOM-EBP-1,US · telecoms · Excess bond premium,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-28,Months from the marker month,boom_paths.html#US_TELECOM-EBP-1
+US_TELECOM-EBP-1,US · telecoms · Excess bond premium,US · telecoms,5,historical,spend,1998-12-31,2000-12-31,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-EBP-1
+US_TELECOM-EBP-2,US · telecoms · Excess bond premium,US · telecoms,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_TELECOM-EBP-2
+US_TELECOM-EBP-2,US · telecoms · Excess bond premium,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-EBP-2
+US_TELECOM-CP_GOV-1,US · telecoms · Paper less short US government,US · telecoms,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_TELECOM-CP_GOV-1
+US_TELECOM-CP_GOV-1,US · telecoms · Paper less short US government,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-CP_GOV-1
+US_TELECOM-CP_GOV-1,US · telecoms · Paper less short US government,US · telecoms,2,historical,restatement,2000-06-30,2002-06-30,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-CP_GOV-1
+US_TELECOM-CP_GOV-1,US · telecoms · Paper less short US government,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-31,Months from the marker month,boom_paths.html#US_TELECOM-CP_GOV-1
+US_TELECOM-CP_GOV-1,US · telecoms · Paper less short US government,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-28,Months from the marker month,boom_paths.html#US_TELECOM-CP_GOV-1
+US_TELECOM-CP_GOV-1,US · telecoms · Paper less short US government,US · telecoms,5,historical,spend,1998-12-31,2000-12-31,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-CP_GOV-1
+US_TELECOM-CP_GOV-2,US · telecoms · Paper less short US government,US · telecoms,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_TELECOM-CP_GOV-2
+US_TELECOM-CP_GOV-2,US · telecoms · Paper less short US government,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-CP_GOV-2
+US_TELECOM-US10Y-1,US · telecoms · US 10Y,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-US10Y-1
+US_TELECOM-US10Y-1,US · telecoms · US 10Y,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-US10Y-1
+US_TELECOM-US10Y-1,US · telecoms · US 10Y,US · telecoms,2,historical,restatement,2000-06-30,2002-06-28,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-US10Y-1
+US_TELECOM-US10Y-1,US · telecoms · US 10Y,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-29,Months from the marker month,boom_paths.html#US_TELECOM-US10Y-1
+US_TELECOM-US10Y-1,US · telecoms · US 10Y,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-26,Months from the marker month,boom_paths.html#US_TELECOM-US10Y-1
+US_TELECOM-US10Y-1,US · telecoms · US 10Y,US · telecoms,5,historical,spend,1998-12-31,2000-12-29,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-US10Y-1
+US_TELECOM-US10Y-2,US · telecoms · US 10Y,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-US10Y-2
+US_TELECOM-US10Y-2,US · telecoms · US 10Y,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-US10Y-2
+US_TELECOM-US2Y10Y-1,US · telecoms · US 2s10s,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-US2Y10Y-1
+US_TELECOM-US2Y10Y-1,US · telecoms · US 2s10s,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-US2Y10Y-1
+US_TELECOM-US2Y10Y-1,US · telecoms · US 2s10s,US · telecoms,2,historical,restatement,2000-06-30,2002-06-28,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-US2Y10Y-1
+US_TELECOM-US2Y10Y-1,US · telecoms · US 2s10s,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-29,Months from the marker month,boom_paths.html#US_TELECOM-US2Y10Y-1
+US_TELECOM-US2Y10Y-1,US · telecoms · US 2s10s,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-26,Months from the marker month,boom_paths.html#US_TELECOM-US2Y10Y-1
+US_TELECOM-US2Y10Y-1,US · telecoms · US 2s10s,US · telecoms,5,historical,spend,1998-12-31,2000-12-29,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-US2Y10Y-1
+US_TELECOM-US2Y10Y-2,US · telecoms · US 2s10s,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-US2Y10Y-2
+US_TELECOM-US2Y10Y-2,US · telecoms · US 2s10s,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-US2Y10Y-2
+US_TELECOM-DXY-1,US · telecoms · US Dollar Index,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-DXY-1
+US_TELECOM-DXY-1,US · telecoms · US Dollar Index,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-DXY-1
+US_TELECOM-DXY-1,US · telecoms · US Dollar Index,US · telecoms,2,historical,restatement,2000-06-30,2002-06-28,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-DXY-1
+US_TELECOM-DXY-1,US · telecoms · US Dollar Index,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-29,Months from the marker month,boom_paths.html#US_TELECOM-DXY-1
+US_TELECOM-DXY-1,US · telecoms · US Dollar Index,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-26,Months from the marker month,boom_paths.html#US_TELECOM-DXY-1
+US_TELECOM-DXY-1,US · telecoms · US Dollar Index,US · telecoms,5,historical,spend,1998-12-31,2000-12-29,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-DXY-1
+US_TELECOM-DXY-2,US · telecoms · US Dollar Index,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-DXY-2
+US_TELECOM-DXY-2,US · telecoms · US Dollar Index,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-DXY-2
+US_TELECOM-VIX-1,US · telecoms · VIX,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-VIX-1
+US_TELECOM-VIX-1,US · telecoms · VIX,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-VIX-1
+US_TELECOM-VIX-1,US · telecoms · VIX,US · telecoms,2,historical,restatement,2000-06-30,2002-06-28,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-VIX-1
+US_TELECOM-VIX-1,US · telecoms · VIX,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-29,Months from the marker month,boom_paths.html#US_TELECOM-VIX-1
+US_TELECOM-VIX-1,US · telecoms · VIX,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-26,Months from the marker month,boom_paths.html#US_TELECOM-VIX-1
+US_TELECOM-VIX-1,US · telecoms · VIX,US · telecoms,5,historical,spend,1998-12-31,2000-12-29,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-VIX-1
+US_TELECOM-VIX-2,US · telecoms · VIX,US · telecoms,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_TELECOM-VIX-2
+US_TELECOM-VIX-2,US · telecoms · VIX,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-VIX-2
+US_TELECOM-CAPE-1,US · telecoms · Shiller CAPE,US · telecoms,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_TELECOM-CAPE-1
+US_TELECOM-CAPE-1,US · telecoms · Shiller CAPE,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-CAPE-1
+US_TELECOM-CAPE-1,US · telecoms · Shiller CAPE,US · telecoms,2,historical,restatement,2000-06-30,2002-06-30,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-CAPE-1
+US_TELECOM-CAPE-1,US · telecoms · Shiller CAPE,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-31,Months from the marker month,boom_paths.html#US_TELECOM-CAPE-1
+US_TELECOM-CAPE-1,US · telecoms · Shiller CAPE,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-28,Months from the marker month,boom_paths.html#US_TELECOM-CAPE-1
+US_TELECOM-CAPE-1,US · telecoms · Shiller CAPE,US · telecoms,5,historical,spend,1998-12-31,2000-12-31,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-CAPE-1
+US_TELECOM-CAPE-2,US · telecoms · Shiller CAPE,US · telecoms,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_TELECOM-CAPE-2
+US_TELECOM-CAPE-2,US · telecoms · Shiller CAPE,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-CAPE-2
+US_TELECOM-EARN-1,US · telecoms · US index earnings,US · telecoms,0,current,Current,2024-09-30,2026-09-30,2026-09-30,Months from the marker month,boom_paths.html#US_TELECOM-EARN-1
+US_TELECOM-EARN-1,US · telecoms · US index earnings,US · telecoms,1,historical,Main,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#US_TELECOM-EARN-1
+US_TELECOM-EARN-1,US · telecoms · US index earnings,US · telecoms,2,historical,restatement,2000-06-30,2002-06-30,2005-06-30,Months from the marker month,boom_paths.html#US_TELECOM-EARN-1
+US_TELECOM-EARN-1,US · telecoms · US index earnings,US · telecoms,3,historical,chapter11,2000-07-31,2002-07-31,2005-07-31,Months from the marker month,boom_paths.html#US_TELECOM-EARN-1
+US_TELECOM-EARN-1,US · telecoms · US index earnings,US · telecoms,4,historical,act,1994-02-28,1996-02-29,1999-02-28,Months from the marker month,boom_paths.html#US_TELECOM-EARN-1
+US_TELECOM-EARN-1,US · telecoms · US index earnings,US · telecoms,5,historical,spend,1998-12-31,2000-12-31,2003-12-31,Months from the marker month,boom_paths.html#US_TELECOM-EARN-1
+US_TELECOM-EARN-2,US · telecoms · US index earnings,US · telecoms,0,current,Current,2024-09-30,2026-09-30,2026-09-30,Months from the marker month,boom_paths.html#US_TELECOM-EARN-2
+US_TELECOM-EARN-2,US · telecoms · US index earnings,US · telecoms,1,historical,fye,1998-07-31,2000-07-31,2003-07-31,Months from the marker month,boom_paths.html#US_TELECOM-EARN-2
+CN_INFRA-SHCOMP-1,China · infrastructure · Shanghai Composite,China · infrastructure,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#CN_INFRA-SHCOMP-1
+CN_INFRA-SHCOMP-1,China · infrastructure · Shanghai Composite,China · infrastructure,1,historical,Main,2006-11-30,2008-11-28,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-SHCOMP-1
+CN_INFRA-SHCOMP-1,China · infrastructure · Shanghai Composite,China · infrastructure,2,historical,repo,2011-06-30,2013-06-28,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-SHCOMP-1
+CN_INFRA-SHCOMP-1,China · infrastructure · Shanghai Composite,China · infrastructure,3,historical,budget,2007-03-30,2009-03-31,2012-03-30,Months from the marker month,boom_paths.html#CN_INFRA-SHCOMP-1
+CN_INFRA-SHCOMP-1,China · infrastructure · Shanghai Composite,China · infrastructure,4,historical,orders,2009-12-31,2011-12-30,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-SHCOMP-1
+CN_INFRA-HSCEI-1,China · infrastructure · China enterprises,China · infrastructure,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#CN_INFRA-HSCEI-1
+CN_INFRA-HSCEI-1,China · infrastructure · China enterprises,China · infrastructure,1,historical,Main,2006-11-30,2008-11-28,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-HSCEI-1
+CN_INFRA-HSCEI-1,China · infrastructure · China enterprises,China · infrastructure,2,historical,repo,2011-06-30,2013-06-28,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-HSCEI-1
+CN_INFRA-HSCEI-1,China · infrastructure · China enterprises,China · infrastructure,3,historical,budget,2007-03-30,2009-03-31,2012-03-30,Months from the marker month,boom_paths.html#CN_INFRA-HSCEI-1
+CN_INFRA-HSCEI-1,China · infrastructure · China enterprises,China · infrastructure,4,historical,orders,2009-12-31,2011-12-30,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-HSCEI-1
+CN_INFRA-CN3M_IB_M-1,China · infrastructure · China 3M interbank,China · infrastructure,0,current,Current,2024-10-31,2026-10-31,2026-10-31,Months from the marker month,boom_paths.html#CN_INFRA-CN3M_IB_M-1
+CN_INFRA-CN3M_IB_M-1,China · infrastructure · China 3M interbank,China · infrastructure,1,historical,Main,2006-11-30,2008-11-30,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-CN3M_IB_M-1
+CN_INFRA-CN3M_IB_M-1,China · infrastructure · China 3M interbank,China · infrastructure,2,historical,repo,2011-06-30,2013-06-30,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-CN3M_IB_M-1
+CN_INFRA-CN3M_IB_M-1,China · infrastructure · China 3M interbank,China · infrastructure,3,historical,budget,2007-03-31,2009-03-31,2012-03-31,Months from the marker month,boom_paths.html#CN_INFRA-CN3M_IB_M-1
+CN_INFRA-CN3M_IB_M-1,China · infrastructure · China 3M interbank,China · infrastructure,4,historical,orders,2009-12-31,2011-12-31,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-CN3M_IB_M-1
+CN_INFRA-CN_REPO7_M-1,China · infrastructure · Seven-day repo,China · infrastructure,0,current,Current,2024-10-31,2026-10-31,2026-10-31,Months from the marker month,boom_paths.html#CN_INFRA-CN_REPO7_M-1
+CN_INFRA-CN_REPO7_M-1,China · infrastructure · Seven-day repo,China · infrastructure,1,historical,Main,2006-11-30,2008-11-30,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-CN_REPO7_M-1
+CN_INFRA-CN_REPO7_M-1,China · infrastructure · Seven-day repo,China · infrastructure,2,historical,repo,2011-06-30,2013-06-30,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-CN_REPO7_M-1
+CN_INFRA-CN_REPO7_M-1,China · infrastructure · Seven-day repo,China · infrastructure,3,historical,budget,2007-03-31,2009-03-31,2012-03-31,Months from the marker month,boom_paths.html#CN_INFRA-CN_REPO7_M-1
+CN_INFRA-CN_REPO7_M-1,China · infrastructure · Seven-day repo,China · infrastructure,4,historical,orders,2009-12-31,2011-12-31,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-CN_REPO7_M-1
+CN_INFRA-CN1Y_LOAN_M-1,China · infrastructure · China 1Y loan rate,China · infrastructure,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#CN_INFRA-CN1Y_LOAN_M-1
+CN_INFRA-CN1Y_LOAN_M-1,China · infrastructure · China 1Y loan rate,China · infrastructure,1,historical,Main,2006-11-30,2008-11-30,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-CN1Y_LOAN_M-1
+CN_INFRA-CN1Y_LOAN_M-1,China · infrastructure · China 1Y loan rate,China · infrastructure,2,historical,repo,2011-06-30,2013-06-30,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-CN1Y_LOAN_M-1
+CN_INFRA-CN1Y_LOAN_M-1,China · infrastructure · China 1Y loan rate,China · infrastructure,3,historical,budget,2007-03-31,2009-03-31,2012-03-31,Months from the marker month,boom_paths.html#CN_INFRA-CN1Y_LOAN_M-1
+CN_INFRA-CN1Y_LOAN_M-1,China · infrastructure · China 1Y loan rate,China · infrastructure,4,historical,orders,2009-12-31,2011-12-31,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-CN1Y_LOAN_M-1
+CN_INFRA-USDCNY_M-1,China · infrastructure · USD/CNY,China · infrastructure,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#CN_INFRA-USDCNY_M-1
+CN_INFRA-USDCNY_M-1,China · infrastructure · USD/CNY,China · infrastructure,1,historical,Main,2006-11-30,2008-11-30,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-USDCNY_M-1
+CN_INFRA-USDCNY_M-1,China · infrastructure · USD/CNY,China · infrastructure,2,historical,repo,2011-06-30,2013-06-30,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-USDCNY_M-1
+CN_INFRA-USDCNY_M-1,China · infrastructure · USD/CNY,China · infrastructure,3,historical,budget,2007-03-31,2009-03-31,2012-03-31,Months from the marker month,boom_paths.html#CN_INFRA-USDCNY_M-1
+CN_INFRA-USDCNY_M-1,China · infrastructure · USD/CNY,China · infrastructure,4,historical,orders,2009-12-31,2011-12-31,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-USDCNY_M-1
+CN_INFRA-SPX-1,China · infrastructure · S&P 500,China · infrastructure,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#CN_INFRA-SPX-1
+CN_INFRA-SPX-1,China · infrastructure · S&P 500,China · infrastructure,1,historical,Main,2006-11-30,2008-11-28,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-SPX-1
+CN_INFRA-SPX-1,China · infrastructure · S&P 500,China · infrastructure,2,historical,repo,2011-06-30,2013-06-28,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-SPX-1
+CN_INFRA-SPX-1,China · infrastructure · S&P 500,China · infrastructure,3,historical,budget,2007-03-30,2009-03-31,2012-03-30,Months from the marker month,boom_paths.html#CN_INFRA-SPX-1
+CN_INFRA-SPX-1,China · infrastructure · S&P 500,China · infrastructure,4,historical,orders,2009-12-31,2011-12-30,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-SPX-1
+CN_INFRA-COPPER-1,China · infrastructure · Copper front,China · infrastructure,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#CN_INFRA-COPPER-1
+CN_INFRA-COPPER-1,China · infrastructure · Copper front,China · infrastructure,1,historical,Main,2006-11-30,2008-11-28,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-COPPER-1
+CN_INFRA-COPPER-1,China · infrastructure · Copper front,China · infrastructure,2,historical,repo,2011-06-30,2013-06-28,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-COPPER-1
+CN_INFRA-COPPER-1,China · infrastructure · Copper front,China · infrastructure,3,historical,budget,2007-03-30,2009-03-31,2012-03-30,Months from the marker month,boom_paths.html#CN_INFRA-COPPER-1
+CN_INFRA-COPPER-1,China · infrastructure · Copper front,China · infrastructure,4,historical,orders,2009-12-31,2011-12-30,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-COPPER-1
+CN_INFRA-AUDUSD-1,China · infrastructure · AUD/USD,China · infrastructure,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#CN_INFRA-AUDUSD-1
+CN_INFRA-AUDUSD-1,China · infrastructure · AUD/USD,China · infrastructure,1,historical,Main,2006-11-30,2008-11-28,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-AUDUSD-1
+CN_INFRA-AUDUSD-1,China · infrastructure · AUD/USD,China · infrastructure,2,historical,repo,2011-06-30,2013-06-28,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-AUDUSD-1
+CN_INFRA-AUDUSD-1,China · infrastructure · AUD/USD,China · infrastructure,3,historical,budget,2007-03-30,2009-03-31,2012-03-30,Months from the marker month,boom_paths.html#CN_INFRA-AUDUSD-1
+CN_INFRA-AUDUSD-1,China · infrastructure · AUD/USD,China · infrastructure,4,historical,orders,2009-12-31,2011-12-30,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-AUDUSD-1
+CN_INFRA-DXY-1,China · infrastructure · US Dollar Index,China · infrastructure,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#CN_INFRA-DXY-1
+CN_INFRA-DXY-1,China · infrastructure · US Dollar Index,China · infrastructure,1,historical,Main,2006-11-30,2008-11-28,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-DXY-1
+CN_INFRA-DXY-1,China · infrastructure · US Dollar Index,China · infrastructure,2,historical,repo,2011-06-30,2013-06-28,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-DXY-1
+CN_INFRA-DXY-1,China · infrastructure · US Dollar Index,China · infrastructure,3,historical,budget,2007-03-30,2009-03-31,2012-03-30,Months from the marker month,boom_paths.html#CN_INFRA-DXY-1
+CN_INFRA-DXY-1,China · infrastructure · US Dollar Index,China · infrastructure,4,historical,orders,2009-12-31,2011-12-30,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-DXY-1
+CN_INFRA-GZ_SPREAD-1,China · infrastructure · GZ corporate spread,China · infrastructure,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#CN_INFRA-GZ_SPREAD-1
+CN_INFRA-GZ_SPREAD-1,China · infrastructure · GZ corporate spread,China · infrastructure,1,historical,Main,2006-11-30,2008-11-30,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-GZ_SPREAD-1
+CN_INFRA-GZ_SPREAD-1,China · infrastructure · GZ corporate spread,China · infrastructure,2,historical,repo,2011-06-30,2013-06-30,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-GZ_SPREAD-1
+CN_INFRA-GZ_SPREAD-1,China · infrastructure · GZ corporate spread,China · infrastructure,3,historical,budget,2007-03-31,2009-03-31,2012-03-31,Months from the marker month,boom_paths.html#CN_INFRA-GZ_SPREAD-1
+CN_INFRA-GZ_SPREAD-1,China · infrastructure · GZ corporate spread,China · infrastructure,4,historical,orders,2009-12-31,2011-12-31,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-GZ_SPREAD-1
+CN_INFRA-US10Y-1,China · infrastructure · US 10Y,China · infrastructure,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#CN_INFRA-US10Y-1
+CN_INFRA-US10Y-1,China · infrastructure · US 10Y,China · infrastructure,1,historical,Main,2006-11-30,2008-11-28,2011-11-30,Months from the marker month,boom_paths.html#CN_INFRA-US10Y-1
+CN_INFRA-US10Y-1,China · infrastructure · US 10Y,China · infrastructure,2,historical,repo,2011-06-30,2013-06-28,2016-06-30,Months from the marker month,boom_paths.html#CN_INFRA-US10Y-1
+CN_INFRA-US10Y-1,China · infrastructure · US 10Y,China · infrastructure,3,historical,budget,2007-03-30,2009-03-31,2012-03-30,Months from the marker month,boom_paths.html#CN_INFRA-US10Y-1
+CN_INFRA-US10Y-1,China · infrastructure · US 10Y,China · infrastructure,4,historical,orders,2009-12-31,2011-12-30,2014-12-31,Months from the marker month,boom_paths.html#CN_INFRA-US10Y-1
+US_SHALE-XOP-1,US · shale · US oil producers,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-XOP-1
+US_SHALE-XOP-1,US · shale · US oil producers,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-XOP-1
+US_SHALE-XOP-1,US · shale · US oil producers,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-XOP-1
+US_SHALE-XOP-1,US · shale · US oil producers,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-XOP-1
+US_SHALE-XOP-1,US · shale · US oil producers,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-XOP-1
+US_SHALE-SPX-1,US · shale · S&P 500,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-SPX-1
+US_SHALE-SPX-1,US · shale · S&P 500,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-SPX-1
+US_SHALE-SPX-1,US · shale · S&P 500,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-SPX-1
+US_SHALE-SPX-1,US · shale · S&P 500,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-SPX-1
+US_SHALE-SPX-1,US · shale · S&P 500,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-SPX-1
+US_SHALE-XLE-1,US · shale · US energy,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-XLE-1
+US_SHALE-XLE-1,US · shale · US energy,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-XLE-1
+US_SHALE-XLE-1,US · shale · US energy,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-XLE-1
+US_SHALE-XLE-1,US · shale · US energy,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-XLE-1
+US_SHALE-XLE-1,US · shale · US energy,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-XLE-1
+US_SHALE-WTI-1,US · shale · WTI adjusted,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-WTI-1
+US_SHALE-WTI-1,US · shale · WTI adjusted,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-WTI-1
+US_SHALE-WTI-1,US · shale · WTI adjusted,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-WTI-1
+US_SHALE-WTI-1,US · shale · WTI adjusted,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-WTI-1
+US_SHALE-WTI-1,US · shale · WTI adjusted,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-WTI-1
+US_SHALE-BRENT-1,US · shale · Brent front,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-BRENT-1
+US_SHALE-BRENT-1,US · shale · Brent front,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-BRENT-1
+US_SHALE-BRENT-1,US · shale · Brent front,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-BRENT-1
+US_SHALE-BRENT-1,US · shale · Brent front,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-BRENT-1
+US_SHALE-BRENT-1,US · shale · Brent front,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-BRENT-1
+US_SHALE-GZ_SPREAD-1,US · shale · GZ corporate spread,US · shale,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_SHALE-GZ_SPREAD-1
+US_SHALE-GZ_SPREAD-1,US · shale · GZ corporate spread,US · shale,1,historical,Main,2012-11-30,2014-11-30,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-GZ_SPREAD-1
+US_SHALE-GZ_SPREAD-1,US · shale · GZ corporate spread,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-30,Months from the marker month,boom_paths.html#US_SHALE-GZ_SPREAD-1
+US_SHALE-GZ_SPREAD-1,US · shale · GZ corporate spread,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-31,Months from the marker month,boom_paths.html#US_SHALE-GZ_SPREAD-1
+US_SHALE-GZ_SPREAD-1,US · shale · GZ corporate spread,US · shale,4,historical,principal,2013-06-30,2015-06-30,2018-06-30,Months from the marker month,boom_paths.html#US_SHALE-GZ_SPREAD-1
+US_SHALE-EBP-1,US · shale · Excess bond premium,US · shale,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_SHALE-EBP-1
+US_SHALE-EBP-1,US · shale · Excess bond premium,US · shale,1,historical,Main,2012-11-30,2014-11-30,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-EBP-1
+US_SHALE-EBP-1,US · shale · Excess bond premium,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-30,Months from the marker month,boom_paths.html#US_SHALE-EBP-1
+US_SHALE-EBP-1,US · shale · Excess bond premium,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-31,Months from the marker month,boom_paths.html#US_SHALE-EBP-1
+US_SHALE-EBP-1,US · shale · Excess bond premium,US · shale,4,historical,principal,2013-06-30,2015-06-30,2018-06-30,Months from the marker month,boom_paths.html#US_SHALE-EBP-1
+US_SHALE-CP_GOV-1,US · shale · Paper less short US government,US · shale,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_SHALE-CP_GOV-1
+US_SHALE-CP_GOV-1,US · shale · Paper less short US government,US · shale,1,historical,Main,2012-11-30,2014-11-30,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-CP_GOV-1
+US_SHALE-CP_GOV-1,US · shale · Paper less short US government,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-30,Months from the marker month,boom_paths.html#US_SHALE-CP_GOV-1
+US_SHALE-CP_GOV-1,US · shale · Paper less short US government,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-31,Months from the marker month,boom_paths.html#US_SHALE-CP_GOV-1
+US_SHALE-CP_GOV-1,US · shale · Paper less short US government,US · shale,4,historical,principal,2013-06-30,2015-06-30,2018-06-30,Months from the marker month,boom_paths.html#US_SHALE-CP_GOV-1
+US_SHALE-HYG-1,US · shale · US HY fund price,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-HYG-1
+US_SHALE-HYG-1,US · shale · US HY fund price,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-HYG-1
+US_SHALE-HYG-1,US · shale · US HY fund price,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-HYG-1
+US_SHALE-HYG-1,US · shale · US HY fund price,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-HYG-1
+US_SHALE-HYG-1,US · shale · US HY fund price,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-HYG-1
+US_SHALE-LQD-1,US · shale · US IG fund price,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-LQD-1
+US_SHALE-LQD-1,US · shale · US IG fund price,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-LQD-1
+US_SHALE-LQD-1,US · shale · US IG fund price,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-LQD-1
+US_SHALE-LQD-1,US · shale · US IG fund price,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-LQD-1
+US_SHALE-LQD-1,US · shale · US IG fund price,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-LQD-1
+US_SHALE-US10Y-1,US · shale · US 10Y,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-US10Y-1
+US_SHALE-US10Y-1,US · shale · US 10Y,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-US10Y-1
+US_SHALE-US10Y-1,US · shale · US 10Y,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-US10Y-1
+US_SHALE-US10Y-1,US · shale · US 10Y,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-US10Y-1
+US_SHALE-US10Y-1,US · shale · US 10Y,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-US10Y-1
+US_SHALE-US2Y10Y-1,US · shale · US 2s10s,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-US2Y10Y-1
+US_SHALE-US2Y10Y-1,US · shale · US 2s10s,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-US2Y10Y-1
+US_SHALE-US2Y10Y-1,US · shale · US 2s10s,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-US2Y10Y-1
+US_SHALE-US2Y10Y-1,US · shale · US 2s10s,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-US2Y10Y-1
+US_SHALE-US2Y10Y-1,US · shale · US 2s10s,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-US2Y10Y-1
+US_SHALE-DXY-1,US · shale · US Dollar Index,US · shale,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#US_SHALE-DXY-1
+US_SHALE-DXY-1,US · shale · US Dollar Index,US · shale,1,historical,Main,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-DXY-1
+US_SHALE-DXY-1,US · shale · US Dollar Index,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-28,Months from the marker month,boom_paths.html#US_SHALE-DXY-1
+US_SHALE-DXY-1,US · shale · US Dollar Index,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-29,Months from the marker month,boom_paths.html#US_SHALE-DXY-1
+US_SHALE-DXY-1,US · shale · US Dollar Index,US · shale,4,historical,principal,2013-06-28,2015-06-30,2018-06-29,Months from the marker month,boom_paths.html#US_SHALE-DXY-1
+US_SHALE-CAPE-1,US · shale · Shiller CAPE,US · shale,0,current,Current,2024-11-30,2026-11-30,2026-11-30,Months from the marker month,boom_paths.html#US_SHALE-CAPE-1
+US_SHALE-CAPE-1,US · shale · Shiller CAPE,US · shale,1,historical,Main,2012-11-30,2014-11-30,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-CAPE-1
+US_SHALE-CAPE-1,US · shale · Shiller CAPE,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-30,Months from the marker month,boom_paths.html#US_SHALE-CAPE-1
+US_SHALE-CAPE-1,US · shale · Shiller CAPE,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-31,Months from the marker month,boom_paths.html#US_SHALE-CAPE-1
+US_SHALE-CAPE-1,US · shale · Shiller CAPE,US · shale,4,historical,principal,2013-06-30,2015-06-30,2018-06-30,Months from the marker month,boom_paths.html#US_SHALE-CAPE-1
+US_SHALE-EARN-1,US · shale · US index earnings,US · shale,0,current,Current,2024-09-30,2026-09-30,2026-09-30,Months from the marker month,boom_paths.html#US_SHALE-EARN-1
+US_SHALE-EARN-1,US · shale · US index earnings,US · shale,1,historical,Main,2012-11-30,2014-11-30,2017-11-30,Months from the marker month,boom_paths.html#US_SHALE-EARN-1
+US_SHALE-EARN-1,US · shale · US index earnings,US · shale,2,historical,credit,2013-09-30,2015-09-30,2018-09-30,Months from the marker month,boom_paths.html#US_SHALE-EARN-1
+US_SHALE-EARN-1,US · shale · US index earnings,US · shale,3,historical,spend,2012-12-31,2014-12-31,2017-12-31,Months from the marker month,boom_paths.html#US_SHALE-EARN-1
+US_SHALE-EARN-1,US · shale · US index earnings,US · shale,4,historical,principal,2013-06-30,2015-06-30,2018-06-30,Months from the marker month,boom_paths.html#US_SHALE-EARN-1
+cross-1,Investment milestones,Capital spending,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#cross-1
+cross-1,Investment milestones,Capital spending,1,historical,UK shares,1843-08-31,1845-08-31,1848-08-31,Months from the marker month,boom_paths.html#cross-1
+cross-1,Investment milestones,Capital spending,2,historical,US rail,1869-12-31,1871-12-31,1874-12-31,Months from the marker month,boom_paths.html#cross-1
+cross-1,Investment milestones,Capital spending,3,historical,Dow,1926-03-31,1928-03-31,1931-03-31,Months from the marker month,boom_paths.html#cross-1
+cross-1,Investment milestones,Capital spending,4,historical,Nikkei,1987-12-28,1989-12-29,1992-12-30,Months from the marker month,boom_paths.html#cross-1
+cross-2,Investment milestones,Capital spending,0,current,Current,2024-12-31,2026-12-14,2026-12-14,Months from the marker month,boom_paths.html#cross-2
+cross-2,Investment milestones,Capital spending,1,historical,Nasdaq 100,1998-03-31,2000-03-31,2003-03-31,Months from the marker month,boom_paths.html#cross-2
+cross-2,Investment milestones,Capital spending,2,historical,Shanghai,2006-11-30,2008-11-28,2011-11-30,Months from the marker month,boom_paths.html#cross-2
+cross-2,Investment milestones,Capital spending,3,historical,US E&P,2012-11-30,2014-11-28,2017-11-30,Months from the marker month,boom_paths.html#cross-2

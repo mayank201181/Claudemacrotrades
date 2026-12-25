@@ -1,0 +1,673 @@
+chart,title,category,rank,role,label,start,match,through,clock,figure
+FULL-ip,Industrial output YoY,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-ip
+FULL-ip,Industrial output YoY,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-ip
+FULL-ip,Industrial output YoY,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-ip
+FULL-ip,Industrial output YoY,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-ip
+FULL-ip,Industrial output YoY,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-ip
+FULL-ip,Industrial output YoY,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-ip
+FULL-us_cli,"US CLI change, 3m",State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-us_cli
+FULL-us_cli,"US CLI change, 3m",State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-us_cli
+FULL-us_cli,"US CLI change, 3m",State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-us_cli
+FULL-us_cli,"US CLI change, 3m",State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-us_cli
+FULL-us_cli,"US CLI change, 3m",State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-us_cli
+FULL-us_cli,"US CLI change, 3m",State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-us_cli
+FULL-g7_cli,"G7 CLI change, 3m",State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-g7_cli
+FULL-g7_cli,"G7 CLI change, 3m",State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-g7_cli
+FULL-g7_cli,"G7 CLI change, 3m",State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-g7_cli
+FULL-g7_cli,"G7 CLI change, 3m",State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-g7_cli
+FULL-g7_cli,"G7 CLI change, 3m",State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-g7_cli
+FULL-g7_cli,"G7 CLI change, 3m",State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-g7_cli
+FULL-cpi,CPI-U NSA YoY,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-cpi
+FULL-cpi,CPI-U NSA YoY,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-cpi
+FULL-cpi,CPI-U NSA YoY,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-cpi
+FULL-cpi,CPI-U NSA YoY,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-cpi
+FULL-cpi,CPI-U NSA YoY,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-cpi
+FULL-cpi,CPI-U NSA YoY,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-cpi
+FULL-delta_cpi,"Change in CPI YoY, 6m",State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-delta_cpi
+FULL-delta_cpi,"Change in CPI YoY, 6m",State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-delta_cpi
+FULL-delta_cpi,"Change in CPI YoY, 6m",State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-delta_cpi
+FULL-delta_cpi,"Change in CPI YoY, 6m",State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-delta_cpi
+FULL-delta_cpi,"Change in CPI YoY, 6m",State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-delta_cpi
+FULL-delta_cpi,"Change in CPI YoY, 6m",State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-delta_cpi
+FULL-jobless,Unemployment,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-jobless
+FULL-jobless,Unemployment,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-jobless
+FULL-jobless,Unemployment,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-jobless
+FULL-jobless,Unemployment,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-jobless
+FULL-jobless,Unemployment,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-jobless
+FULL-jobless,Unemployment,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-jobless
+FULL-fed,Fed target upper bound,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-fed
+FULL-fed,Fed target upper bound,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-fed
+FULL-fed,Fed target upper bound,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-fed
+FULL-fed,Fed target upper bound,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-fed
+FULL-fed,Fed target upper bound,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-fed
+FULL-fed,Fed target upper bound,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-fed
+FULL-delta_fed,"Fed change, 6m",State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-delta_fed
+FULL-delta_fed,"Fed change, 6m",State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-delta_fed
+FULL-delta_fed,"Fed change, 6m",State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-delta_fed
+FULL-delta_fed,"Fed change, 6m",State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-delta_fed
+FULL-delta_fed,"Fed change, 6m",State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-delta_fed
+FULL-delta_fed,"Fed change, 6m",State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-delta_fed
+FULL-tips,US 10Y TIPS yield,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-tips
+FULL-tips,US 10Y TIPS yield,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-tips
+FULL-tips,US 10Y TIPS yield,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-tips
+FULL-tips,US 10Y TIPS yield,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-tips
+FULL-tips,US 10Y TIPS yield,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-tips
+FULL-tips,US 10Y TIPS yield,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-tips
+FULL-slope,US 10Y less 2Y,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-slope
+FULL-slope,US 10Y less 2Y,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-slope
+FULL-slope,US 10Y less 2Y,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-slope
+FULL-slope,US 10Y less 2Y,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-slope
+FULL-slope,US 10Y less 2Y,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-slope
+FULL-slope,US 10Y less 2Y,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-slope
+FULL-paper,AA financial CP less bill,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-paper
+FULL-paper,AA financial CP less bill,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-paper
+FULL-paper,AA financial CP less bill,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-paper
+FULL-paper,AA financial CP less bill,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-paper
+FULL-paper,AA financial CP less bill,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-paper
+FULL-paper,AA financial CP less bill,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-paper
+FULL-fiscal,Federal deficit / GDP,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-fiscal
+FULL-fiscal,Federal deficit / GDP,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-fiscal
+FULL-fiscal,Federal deficit / GDP,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-fiscal
+FULL-fiscal,Federal deficit / GDP,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-fiscal
+FULL-fiscal,Federal deficit / GDP,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-fiscal
+FULL-fiscal,Federal deficit / GDP,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-fiscal
+FULL-cape,CAPE,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-cape
+FULL-cape,CAPE,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-cape
+FULL-cape,CAPE,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-cape
+FULL-cape,CAPE,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-cape
+FULL-cape,CAPE,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-cape
+FULL-cape,CAPE,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-cape
+FULL-eps,Earnings YoY,State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-eps
+FULL-eps,Earnings YoY,State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-eps
+FULL-eps,Earnings YoY,State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-eps
+FULL-eps,Earnings YoY,State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-eps
+FULL-eps,Earnings YoY,State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-eps
+FULL-eps,Earnings YoY,State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-eps
+FULL-usd,"DXY change, 6m",State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-usd
+FULL-usd,"DXY change, 6m",State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-usd
+FULL-usd,"DXY change, 6m",State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-usd
+FULL-usd,"DXY change, 6m",State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-usd
+FULL-usd,"DXY change, 6m",State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-usd
+FULL-usd,"DXY change, 6m",State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-usd
+FULL-oil,"WTI change, 6m",State · FULL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#FULL-oil
+FULL-oil,"WTI change, 6m",State · FULL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#FULL-oil
+FULL-oil,"WTI change, 6m",State · FULL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#FULL-oil
+FULL-oil,"WTI change, 6m",State · FULL,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#FULL-oil
+FULL-oil,"WTI change, 6m",State · FULL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#FULL-oil
+FULL-oil,"WTI change, 6m",State · FULL,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#FULL-oil
+RANK-ip,Industrial output YoY,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-ip
+RANK-ip,Industrial output YoY,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-ip
+RANK-ip,Industrial output YoY,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-ip
+RANK-ip,Industrial output YoY,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-ip
+RANK-ip,Industrial output YoY,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-ip
+RANK-ip,Industrial output YoY,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-ip
+RANK-us_cli,"US CLI change, 3m",State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-us_cli
+RANK-us_cli,"US CLI change, 3m",State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-us_cli
+RANK-us_cli,"US CLI change, 3m",State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-us_cli
+RANK-us_cli,"US CLI change, 3m",State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-us_cli
+RANK-us_cli,"US CLI change, 3m",State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-us_cli
+RANK-us_cli,"US CLI change, 3m",State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-us_cli
+RANK-g7_cli,"G7 CLI change, 3m",State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-g7_cli
+RANK-g7_cli,"G7 CLI change, 3m",State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-g7_cli
+RANK-g7_cli,"G7 CLI change, 3m",State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-g7_cli
+RANK-g7_cli,"G7 CLI change, 3m",State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-g7_cli
+RANK-g7_cli,"G7 CLI change, 3m",State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-g7_cli
+RANK-g7_cli,"G7 CLI change, 3m",State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-g7_cli
+RANK-cpi,CPI-U NSA YoY,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-cpi
+RANK-cpi,CPI-U NSA YoY,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-cpi
+RANK-cpi,CPI-U NSA YoY,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-cpi
+RANK-cpi,CPI-U NSA YoY,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-cpi
+RANK-cpi,CPI-U NSA YoY,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-cpi
+RANK-cpi,CPI-U NSA YoY,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-cpi
+RANK-delta_cpi,"Change in CPI YoY, 6m",State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-delta_cpi
+RANK-delta_cpi,"Change in CPI YoY, 6m",State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-delta_cpi
+RANK-delta_cpi,"Change in CPI YoY, 6m",State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-delta_cpi
+RANK-delta_cpi,"Change in CPI YoY, 6m",State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-delta_cpi
+RANK-delta_cpi,"Change in CPI YoY, 6m",State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-delta_cpi
+RANK-delta_cpi,"Change in CPI YoY, 6m",State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-delta_cpi
+RANK-jobless,Unemployment,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-jobless
+RANK-jobless,Unemployment,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-jobless
+RANK-jobless,Unemployment,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-jobless
+RANK-jobless,Unemployment,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-jobless
+RANK-jobless,Unemployment,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-jobless
+RANK-jobless,Unemployment,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-jobless
+RANK-fed,Fed target upper bound,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-fed
+RANK-fed,Fed target upper bound,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-fed
+RANK-fed,Fed target upper bound,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-fed
+RANK-fed,Fed target upper bound,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-fed
+RANK-fed,Fed target upper bound,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-fed
+RANK-fed,Fed target upper bound,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-fed
+RANK-delta_fed,"Fed change, 6m",State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-delta_fed
+RANK-delta_fed,"Fed change, 6m",State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-delta_fed
+RANK-delta_fed,"Fed change, 6m",State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-delta_fed
+RANK-delta_fed,"Fed change, 6m",State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-delta_fed
+RANK-delta_fed,"Fed change, 6m",State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-delta_fed
+RANK-delta_fed,"Fed change, 6m",State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-delta_fed
+RANK-tips,US 10Y TIPS yield,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-tips
+RANK-tips,US 10Y TIPS yield,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-tips
+RANK-tips,US 10Y TIPS yield,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-tips
+RANK-tips,US 10Y TIPS yield,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-tips
+RANK-tips,US 10Y TIPS yield,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-tips
+RANK-tips,US 10Y TIPS yield,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-tips
+RANK-slope,US 10Y less 2Y,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-slope
+RANK-slope,US 10Y less 2Y,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-slope
+RANK-slope,US 10Y less 2Y,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-slope
+RANK-slope,US 10Y less 2Y,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-slope
+RANK-slope,US 10Y less 2Y,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-slope
+RANK-slope,US 10Y less 2Y,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-slope
+RANK-paper,AA financial CP less bill,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-paper
+RANK-paper,AA financial CP less bill,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-paper
+RANK-paper,AA financial CP less bill,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-paper
+RANK-paper,AA financial CP less bill,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-paper
+RANK-paper,AA financial CP less bill,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-paper
+RANK-paper,AA financial CP less bill,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-paper
+RANK-fiscal,Federal deficit / GDP,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-fiscal
+RANK-fiscal,Federal deficit / GDP,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-fiscal
+RANK-fiscal,Federal deficit / GDP,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-fiscal
+RANK-fiscal,Federal deficit / GDP,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-fiscal
+RANK-fiscal,Federal deficit / GDP,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-fiscal
+RANK-fiscal,Federal deficit / GDP,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-fiscal
+RANK-cape,CAPE,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-cape
+RANK-cape,CAPE,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-cape
+RANK-cape,CAPE,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-cape
+RANK-cape,CAPE,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-cape
+RANK-cape,CAPE,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-cape
+RANK-cape,CAPE,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-cape
+RANK-eps,Earnings YoY,State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-eps
+RANK-eps,Earnings YoY,State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-eps
+RANK-eps,Earnings YoY,State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-eps
+RANK-eps,Earnings YoY,State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-eps
+RANK-eps,Earnings YoY,State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-eps
+RANK-eps,Earnings YoY,State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-eps
+RANK-usd,"DXY change, 6m",State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-usd
+RANK-usd,"DXY change, 6m",State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-usd
+RANK-usd,"DXY change, 6m",State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-usd
+RANK-usd,"DXY change, 6m",State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-usd
+RANK-usd,"DXY change, 6m",State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-usd
+RANK-usd,"DXY change, 6m",State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-usd
+RANK-oil,"WTI change, 6m",State · RANK,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RANK-oil
+RANK-oil,"WTI change, 6m",State · RANK,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#RANK-oil
+RANK-oil,"WTI change, 6m",State · RANK,2,historical,#2,2021-10-31,2022-10-31,2023-04-30,Months from the state match,macro_signatures.html#RANK-oil
+RANK-oil,"WTI change, 6m",State · RANK,3,historical,#3,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RANK-oil
+RANK-oil,"WTI change, 6m",State · RANK,4,historical,#4,2024-03-31,2025-03-31,2025-09-30,Months from the state match,macro_signatures.html#RANK-oil
+RANK-oil,"WTI change, 6m",State · RANK,5,historical,#5,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#RANK-oil
+CORPORATE-ip,Industrial output YoY,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-ip
+CORPORATE-ip,Industrial output YoY,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-ip
+CORPORATE-ip,Industrial output YoY,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-ip
+CORPORATE-ip,Industrial output YoY,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-ip
+CORPORATE-ip,Industrial output YoY,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-ip
+CORPORATE-ip,Industrial output YoY,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-ip
+CORPORATE-us_cli,"US CLI change, 3m",State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-us_cli
+CORPORATE-us_cli,"US CLI change, 3m",State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-us_cli
+CORPORATE-us_cli,"US CLI change, 3m",State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-us_cli
+CORPORATE-us_cli,"US CLI change, 3m",State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-us_cli
+CORPORATE-us_cli,"US CLI change, 3m",State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-us_cli
+CORPORATE-us_cli,"US CLI change, 3m",State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-us_cli
+CORPORATE-g7_cli,"G7 CLI change, 3m",State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-g7_cli
+CORPORATE-g7_cli,"G7 CLI change, 3m",State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-g7_cli
+CORPORATE-g7_cli,"G7 CLI change, 3m",State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-g7_cli
+CORPORATE-g7_cli,"G7 CLI change, 3m",State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-g7_cli
+CORPORATE-g7_cli,"G7 CLI change, 3m",State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-g7_cli
+CORPORATE-g7_cli,"G7 CLI change, 3m",State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-g7_cli
+CORPORATE-cpi,CPI-U NSA YoY,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-cpi
+CORPORATE-cpi,CPI-U NSA YoY,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-cpi
+CORPORATE-cpi,CPI-U NSA YoY,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-cpi
+CORPORATE-cpi,CPI-U NSA YoY,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-cpi
+CORPORATE-cpi,CPI-U NSA YoY,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-cpi
+CORPORATE-cpi,CPI-U NSA YoY,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-cpi
+CORPORATE-delta_cpi,"Change in CPI YoY, 6m",State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-delta_cpi
+CORPORATE-delta_cpi,"Change in CPI YoY, 6m",State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-delta_cpi
+CORPORATE-delta_cpi,"Change in CPI YoY, 6m",State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-delta_cpi
+CORPORATE-delta_cpi,"Change in CPI YoY, 6m",State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-delta_cpi
+CORPORATE-delta_cpi,"Change in CPI YoY, 6m",State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-delta_cpi
+CORPORATE-delta_cpi,"Change in CPI YoY, 6m",State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-delta_cpi
+CORPORATE-jobless,Unemployment,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-jobless
+CORPORATE-jobless,Unemployment,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-jobless
+CORPORATE-jobless,Unemployment,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-jobless
+CORPORATE-jobless,Unemployment,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-jobless
+CORPORATE-jobless,Unemployment,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-jobless
+CORPORATE-jobless,Unemployment,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-jobless
+CORPORATE-fed,Fed target upper bound,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-fed
+CORPORATE-fed,Fed target upper bound,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-fed
+CORPORATE-fed,Fed target upper bound,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-fed
+CORPORATE-fed,Fed target upper bound,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-fed
+CORPORATE-fed,Fed target upper bound,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-fed
+CORPORATE-fed,Fed target upper bound,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-fed
+CORPORATE-delta_fed,"Fed change, 6m",State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-delta_fed
+CORPORATE-delta_fed,"Fed change, 6m",State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-delta_fed
+CORPORATE-delta_fed,"Fed change, 6m",State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-delta_fed
+CORPORATE-delta_fed,"Fed change, 6m",State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-delta_fed
+CORPORATE-delta_fed,"Fed change, 6m",State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-delta_fed
+CORPORATE-delta_fed,"Fed change, 6m",State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-delta_fed
+CORPORATE-tips,US 10Y TIPS yield,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-tips
+CORPORATE-tips,US 10Y TIPS yield,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-tips
+CORPORATE-tips,US 10Y TIPS yield,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-tips
+CORPORATE-tips,US 10Y TIPS yield,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-tips
+CORPORATE-tips,US 10Y TIPS yield,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-tips
+CORPORATE-tips,US 10Y TIPS yield,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-tips
+CORPORATE-slope,US 10Y less 2Y,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-slope
+CORPORATE-slope,US 10Y less 2Y,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-slope
+CORPORATE-slope,US 10Y less 2Y,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-slope
+CORPORATE-slope,US 10Y less 2Y,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-slope
+CORPORATE-slope,US 10Y less 2Y,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-slope
+CORPORATE-slope,US 10Y less 2Y,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-slope
+CORPORATE-paper,AA financial CP less bill,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-paper
+CORPORATE-paper,AA financial CP less bill,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-paper
+CORPORATE-paper,AA financial CP less bill,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-paper
+CORPORATE-paper,AA financial CP less bill,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-paper
+CORPORATE-paper,AA financial CP less bill,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-paper
+CORPORATE-paper,AA financial CP less bill,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-paper
+CORPORATE-gz,GZ corporate spread,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-gz
+CORPORATE-gz,GZ corporate spread,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-gz
+CORPORATE-gz,GZ corporate spread,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-gz
+CORPORATE-gz,GZ corporate spread,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-gz
+CORPORATE-gz,GZ corporate spread,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-gz
+CORPORATE-gz,GZ corporate spread,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-gz
+CORPORATE-ebp,Excess bond premium,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-ebp
+CORPORATE-ebp,Excess bond premium,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-ebp
+CORPORATE-ebp,Excess bond premium,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-ebp
+CORPORATE-ebp,Excess bond premium,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-ebp
+CORPORATE-ebp,Excess bond premium,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-ebp
+CORPORATE-ebp,Excess bond premium,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-ebp
+CORPORATE-fiscal,Federal deficit / GDP,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-fiscal
+CORPORATE-fiscal,Federal deficit / GDP,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-fiscal
+CORPORATE-fiscal,Federal deficit / GDP,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-fiscal
+CORPORATE-fiscal,Federal deficit / GDP,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-fiscal
+CORPORATE-fiscal,Federal deficit / GDP,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-fiscal
+CORPORATE-fiscal,Federal deficit / GDP,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-fiscal
+CORPORATE-cape,CAPE,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-cape
+CORPORATE-cape,CAPE,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-cape
+CORPORATE-cape,CAPE,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-cape
+CORPORATE-cape,CAPE,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-cape
+CORPORATE-cape,CAPE,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-cape
+CORPORATE-cape,CAPE,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-cape
+CORPORATE-eps,Earnings YoY,State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-eps
+CORPORATE-eps,Earnings YoY,State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-eps
+CORPORATE-eps,Earnings YoY,State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-eps
+CORPORATE-eps,Earnings YoY,State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-eps
+CORPORATE-eps,Earnings YoY,State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-eps
+CORPORATE-eps,Earnings YoY,State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-eps
+CORPORATE-usd,"DXY change, 6m",State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-usd
+CORPORATE-usd,"DXY change, 6m",State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-usd
+CORPORATE-usd,"DXY change, 6m",State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-usd
+CORPORATE-usd,"DXY change, 6m",State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-usd
+CORPORATE-usd,"DXY change, 6m",State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-usd
+CORPORATE-usd,"DXY change, 6m",State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-usd
+CORPORATE-oil,"WTI change, 6m",State · CORPORATE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CORPORATE-oil
+CORPORATE-oil,"WTI change, 6m",State · CORPORATE,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#CORPORATE-oil
+CORPORATE-oil,"WTI change, 6m",State · CORPORATE,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#CORPORATE-oil
+CORPORATE-oil,"WTI change, 6m",State · CORPORATE,3,historical,#3,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#CORPORATE-oil
+CORPORATE-oil,"WTI change, 6m",State · CORPORATE,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#CORPORATE-oil
+CORPORATE-oil,"WTI change, 6m",State · CORPORATE,5,historical,#5,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#CORPORATE-oil
+EX_VAL-ip,Industrial output YoY,State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-ip
+EX_VAL-ip,Industrial output YoY,State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-ip
+EX_VAL-ip,Industrial output YoY,State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-ip
+EX_VAL-ip,Industrial output YoY,State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-ip
+EX_VAL-ip,Industrial output YoY,State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-ip
+EX_VAL-ip,Industrial output YoY,State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-ip
+EX_VAL-us_cli,"US CLI change, 3m",State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-us_cli
+EX_VAL-us_cli,"US CLI change, 3m",State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-us_cli
+EX_VAL-us_cli,"US CLI change, 3m",State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-us_cli
+EX_VAL-us_cli,"US CLI change, 3m",State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-us_cli
+EX_VAL-us_cli,"US CLI change, 3m",State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-us_cli
+EX_VAL-us_cli,"US CLI change, 3m",State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-us_cli
+EX_VAL-g7_cli,"G7 CLI change, 3m",State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-g7_cli
+EX_VAL-g7_cli,"G7 CLI change, 3m",State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-g7_cli
+EX_VAL-g7_cli,"G7 CLI change, 3m",State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-g7_cli
+EX_VAL-g7_cli,"G7 CLI change, 3m",State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-g7_cli
+EX_VAL-g7_cli,"G7 CLI change, 3m",State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-g7_cli
+EX_VAL-g7_cli,"G7 CLI change, 3m",State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-g7_cli
+EX_VAL-cpi,CPI-U NSA YoY,State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-cpi
+EX_VAL-cpi,CPI-U NSA YoY,State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-cpi
+EX_VAL-cpi,CPI-U NSA YoY,State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-cpi
+EX_VAL-cpi,CPI-U NSA YoY,State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-cpi
+EX_VAL-cpi,CPI-U NSA YoY,State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-cpi
+EX_VAL-cpi,CPI-U NSA YoY,State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-cpi
+EX_VAL-delta_cpi,"Change in CPI YoY, 6m",State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-delta_cpi
+EX_VAL-delta_cpi,"Change in CPI YoY, 6m",State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-delta_cpi
+EX_VAL-delta_cpi,"Change in CPI YoY, 6m",State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-delta_cpi
+EX_VAL-delta_cpi,"Change in CPI YoY, 6m",State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-delta_cpi
+EX_VAL-delta_cpi,"Change in CPI YoY, 6m",State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-delta_cpi
+EX_VAL-delta_cpi,"Change in CPI YoY, 6m",State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-delta_cpi
+EX_VAL-jobless,Unemployment,State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-jobless
+EX_VAL-jobless,Unemployment,State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-jobless
+EX_VAL-jobless,Unemployment,State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-jobless
+EX_VAL-jobless,Unemployment,State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-jobless
+EX_VAL-jobless,Unemployment,State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-jobless
+EX_VAL-jobless,Unemployment,State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-jobless
+EX_VAL-fed,Fed target upper bound,State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-fed
+EX_VAL-fed,Fed target upper bound,State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-fed
+EX_VAL-fed,Fed target upper bound,State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-fed
+EX_VAL-fed,Fed target upper bound,State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-fed
+EX_VAL-fed,Fed target upper bound,State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-fed
+EX_VAL-fed,Fed target upper bound,State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-fed
+EX_VAL-delta_fed,"Fed change, 6m",State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-delta_fed
+EX_VAL-delta_fed,"Fed change, 6m",State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-delta_fed
+EX_VAL-delta_fed,"Fed change, 6m",State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-delta_fed
+EX_VAL-delta_fed,"Fed change, 6m",State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-delta_fed
+EX_VAL-delta_fed,"Fed change, 6m",State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-delta_fed
+EX_VAL-delta_fed,"Fed change, 6m",State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-delta_fed
+EX_VAL-tips,US 10Y TIPS yield,State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-tips
+EX_VAL-tips,US 10Y TIPS yield,State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-tips
+EX_VAL-tips,US 10Y TIPS yield,State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-tips
+EX_VAL-tips,US 10Y TIPS yield,State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-tips
+EX_VAL-tips,US 10Y TIPS yield,State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-tips
+EX_VAL-tips,US 10Y TIPS yield,State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-tips
+EX_VAL-slope,US 10Y less 2Y,State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-slope
+EX_VAL-slope,US 10Y less 2Y,State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-slope
+EX_VAL-slope,US 10Y less 2Y,State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-slope
+EX_VAL-slope,US 10Y less 2Y,State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-slope
+EX_VAL-slope,US 10Y less 2Y,State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-slope
+EX_VAL-slope,US 10Y less 2Y,State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-slope
+EX_VAL-paper,AA financial CP less bill,State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-paper
+EX_VAL-paper,AA financial CP less bill,State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-paper
+EX_VAL-paper,AA financial CP less bill,State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-paper
+EX_VAL-paper,AA financial CP less bill,State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-paper
+EX_VAL-paper,AA financial CP less bill,State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-paper
+EX_VAL-paper,AA financial CP less bill,State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-paper
+EX_VAL-fiscal,Federal deficit / GDP,State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-fiscal
+EX_VAL-fiscal,Federal deficit / GDP,State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-fiscal
+EX_VAL-fiscal,Federal deficit / GDP,State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-fiscal
+EX_VAL-fiscal,Federal deficit / GDP,State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-fiscal
+EX_VAL-fiscal,Federal deficit / GDP,State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-fiscal
+EX_VAL-fiscal,Federal deficit / GDP,State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-fiscal
+EX_VAL-usd,"DXY change, 6m",State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-usd
+EX_VAL-usd,"DXY change, 6m",State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-usd
+EX_VAL-usd,"DXY change, 6m",State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-usd
+EX_VAL-usd,"DXY change, 6m",State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-usd
+EX_VAL-usd,"DXY change, 6m",State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-usd
+EX_VAL-usd,"DXY change, 6m",State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-usd
+EX_VAL-oil,"WTI change, 6m",State · EX_VAL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EX_VAL-oil
+EX_VAL-oil,"WTI change, 6m",State · EX_VAL,1,historical,#1,2022-10-31,2023-10-31,2024-04-30,Months from the state match,macro_signatures.html#EX_VAL-oil
+EX_VAL-oil,"WTI change, 6m",State · EX_VAL,2,historical,#2,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#EX_VAL-oil
+EX_VAL-oil,"WTI change, 6m",State · EX_VAL,3,historical,#3,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#EX_VAL-oil
+EX_VAL-oil,"WTI change, 6m",State · EX_VAL,4,historical,#4,2005-02-28,2006-02-28,2006-08-31,Months from the state match,macro_signatures.html#EX_VAL-oil
+EX_VAL-oil,"WTI change, 6m",State · EX_VAL,5,historical,#5,2016-07-31,2017-07-31,2018-01-31,Months from the state match,macro_signatures.html#EX_VAL-oil
+RELEASE-vintage_ip,"US production change, 3m",State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-vintage_ip
+RELEASE-vintage_ip,"US production change, 3m",State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-vintage_ip
+RELEASE-vintage_ip,"US production change, 3m",State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-vintage_ip
+RELEASE-vintage_ip,"US production change, 3m",State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-vintage_ip
+RELEASE-vintage_ip,"US production change, 3m",State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-vintage_ip
+RELEASE-vintage_ip,"US production change, 3m",State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-vintage_ip
+RELEASE-us_cli,"US CLI change, 3m",State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-us_cli
+RELEASE-us_cli,"US CLI change, 3m",State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-us_cli
+RELEASE-us_cli,"US CLI change, 3m",State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-us_cli
+RELEASE-us_cli,"US CLI change, 3m",State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-us_cli
+RELEASE-us_cli,"US CLI change, 3m",State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-us_cli
+RELEASE-us_cli,"US CLI change, 3m",State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-us_cli
+RELEASE-g7_cli,"G7 CLI change, 3m",State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-g7_cli
+RELEASE-g7_cli,"G7 CLI change, 3m",State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-g7_cli
+RELEASE-g7_cli,"G7 CLI change, 3m",State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-g7_cli
+RELEASE-g7_cli,"G7 CLI change, 3m",State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-g7_cli
+RELEASE-g7_cli,"G7 CLI change, 3m",State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-g7_cli
+RELEASE-g7_cli,"G7 CLI change, 3m",State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-g7_cli
+RELEASE-vintage_cpi,First-edition CPI YoY,State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-vintage_cpi
+RELEASE-vintage_cpi,First-edition CPI YoY,State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-vintage_cpi
+RELEASE-vintage_cpi,First-edition CPI YoY,State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-vintage_cpi
+RELEASE-vintage_cpi,First-edition CPI YoY,State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-vintage_cpi
+RELEASE-vintage_cpi,First-edition CPI YoY,State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-vintage_cpi
+RELEASE-vintage_cpi,First-edition CPI YoY,State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-vintage_cpi
+RELEASE-vintage_delta,"First-edition CPI change, 6m",State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-vintage_delta
+RELEASE-vintage_delta,"First-edition CPI change, 6m",State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-vintage_delta
+RELEASE-vintage_delta,"First-edition CPI change, 6m",State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-vintage_delta
+RELEASE-vintage_delta,"First-edition CPI change, 6m",State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-vintage_delta
+RELEASE-vintage_delta,"First-edition CPI change, 6m",State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-vintage_delta
+RELEASE-vintage_delta,"First-edition CPI change, 6m",State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-vintage_delta
+RELEASE-vintage_unemp,Jobless rate vs 12m low,State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-vintage_unemp
+RELEASE-vintage_unemp,Jobless rate vs 12m low,State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-vintage_unemp
+RELEASE-vintage_unemp,Jobless rate vs 12m low,State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-vintage_unemp
+RELEASE-vintage_unemp,Jobless rate vs 12m low,State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-vintage_unemp
+RELEASE-vintage_unemp,Jobless rate vs 12m low,State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-vintage_unemp
+RELEASE-vintage_unemp,Jobless rate vs 12m low,State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-vintage_unemp
+RELEASE-fed,Fed target upper bound,State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-fed
+RELEASE-fed,Fed target upper bound,State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-fed
+RELEASE-fed,Fed target upper bound,State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-fed
+RELEASE-fed,Fed target upper bound,State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-fed
+RELEASE-fed,Fed target upper bound,State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-fed
+RELEASE-fed,Fed target upper bound,State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-fed
+RELEASE-delta_fed,"Fed change, 6m",State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-delta_fed
+RELEASE-delta_fed,"Fed change, 6m",State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-delta_fed
+RELEASE-delta_fed,"Fed change, 6m",State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-delta_fed
+RELEASE-delta_fed,"Fed change, 6m",State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-delta_fed
+RELEASE-delta_fed,"Fed change, 6m",State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-delta_fed
+RELEASE-delta_fed,"Fed change, 6m",State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-delta_fed
+RELEASE-tips,US 10Y TIPS yield,State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-tips
+RELEASE-tips,US 10Y TIPS yield,State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-tips
+RELEASE-tips,US 10Y TIPS yield,State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-tips
+RELEASE-tips,US 10Y TIPS yield,State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-tips
+RELEASE-tips,US 10Y TIPS yield,State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-tips
+RELEASE-tips,US 10Y TIPS yield,State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-tips
+RELEASE-slope,US 10Y less 2Y,State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-slope
+RELEASE-slope,US 10Y less 2Y,State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-slope
+RELEASE-slope,US 10Y less 2Y,State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-slope
+RELEASE-slope,US 10Y less 2Y,State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-slope
+RELEASE-slope,US 10Y less 2Y,State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-slope
+RELEASE-slope,US 10Y less 2Y,State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-slope
+RELEASE-paper,AA financial CP less bill,State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-paper
+RELEASE-paper,AA financial CP less bill,State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-paper
+RELEASE-paper,AA financial CP less bill,State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-paper
+RELEASE-paper,AA financial CP less bill,State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-paper
+RELEASE-paper,AA financial CP less bill,State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-paper
+RELEASE-paper,AA financial CP less bill,State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-paper
+RELEASE-usd,"DXY change, 6m",State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-usd
+RELEASE-usd,"DXY change, 6m",State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-usd
+RELEASE-usd,"DXY change, 6m",State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-usd
+RELEASE-usd,"DXY change, 6m",State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-usd
+RELEASE-usd,"DXY change, 6m",State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-usd
+RELEASE-usd,"DXY change, 6m",State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-usd
+RELEASE-oil,"WTI change, 6m",State · RELEASE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#RELEASE-oil
+RELEASE-oil,"WTI change, 6m",State · RELEASE,1,historical,#1,2017-09-30,2018-09-30,2019-03-31,Months from the state match,macro_signatures.html#RELEASE-oil
+RELEASE-oil,"WTI change, 6m",State · RELEASE,2,historical,#2,2003-08-31,2004-08-31,2005-02-28,Months from the state match,macro_signatures.html#RELEASE-oil
+RELEASE-oil,"WTI change, 6m",State · RELEASE,3,historical,#3,2005-10-31,2006-10-31,2007-04-30,Months from the state match,macro_signatures.html#RELEASE-oil
+RELEASE-oil,"WTI change, 6m",State · RELEASE,4,historical,#4,2004-10-31,2005-10-31,2006-04-30,Months from the state match,macro_signatures.html#RELEASE-oil
+RELEASE-oil,"WTI change, 6m",State · RELEASE,5,historical,#5,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#RELEASE-oil
+CYCLE-ip,Industrial output YoY,State · CYCLE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CYCLE-ip
+CYCLE-ip,Industrial output YoY,State · CYCLE,1,historical,#1,1956-10-31,1957-10-31,1958-04-30,Months from the state match,macro_signatures.html#CYCLE-ip
+CYCLE-ip,Industrial output YoY,State · CYCLE,2,historical,#2,2018-04-30,2019-04-30,2019-10-31,Months from the state match,macro_signatures.html#CYCLE-ip
+CYCLE-ip,Industrial output YoY,State · CYCLE,3,historical,#3,2016-12-31,2017-12-31,2018-06-30,Months from the state match,macro_signatures.html#CYCLE-ip
+CYCLE-ip,Industrial output YoY,State · CYCLE,4,historical,#4,2023-07-31,2024-07-31,2025-01-31,Months from the state match,macro_signatures.html#CYCLE-ip
+CYCLE-ip,Industrial output YoY,State · CYCLE,5,historical,#5,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#CYCLE-ip
+CYCLE-cpi,CPI-U NSA YoY,State · CYCLE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CYCLE-cpi
+CYCLE-cpi,CPI-U NSA YoY,State · CYCLE,1,historical,#1,1956-10-31,1957-10-31,1958-04-30,Months from the state match,macro_signatures.html#CYCLE-cpi
+CYCLE-cpi,CPI-U NSA YoY,State · CYCLE,2,historical,#2,2018-04-30,2019-04-30,2019-10-31,Months from the state match,macro_signatures.html#CYCLE-cpi
+CYCLE-cpi,CPI-U NSA YoY,State · CYCLE,3,historical,#3,2016-12-31,2017-12-31,2018-06-30,Months from the state match,macro_signatures.html#CYCLE-cpi
+CYCLE-cpi,CPI-U NSA YoY,State · CYCLE,4,historical,#4,2023-07-31,2024-07-31,2025-01-31,Months from the state match,macro_signatures.html#CYCLE-cpi
+CYCLE-cpi,CPI-U NSA YoY,State · CYCLE,5,historical,#5,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#CYCLE-cpi
+CYCLE-delta_cpi,"Change in CPI YoY, 6m",State · CYCLE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CYCLE-delta_cpi
+CYCLE-delta_cpi,"Change in CPI YoY, 6m",State · CYCLE,1,historical,#1,1956-10-31,1957-10-31,1958-04-30,Months from the state match,macro_signatures.html#CYCLE-delta_cpi
+CYCLE-delta_cpi,"Change in CPI YoY, 6m",State · CYCLE,2,historical,#2,2018-04-30,2019-04-30,2019-10-31,Months from the state match,macro_signatures.html#CYCLE-delta_cpi
+CYCLE-delta_cpi,"Change in CPI YoY, 6m",State · CYCLE,3,historical,#3,2016-12-31,2017-12-31,2018-06-30,Months from the state match,macro_signatures.html#CYCLE-delta_cpi
+CYCLE-delta_cpi,"Change in CPI YoY, 6m",State · CYCLE,4,historical,#4,2023-07-31,2024-07-31,2025-01-31,Months from the state match,macro_signatures.html#CYCLE-delta_cpi
+CYCLE-delta_cpi,"Change in CPI YoY, 6m",State · CYCLE,5,historical,#5,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#CYCLE-delta_cpi
+CYCLE-jobless,Unemployment,State · CYCLE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CYCLE-jobless
+CYCLE-jobless,Unemployment,State · CYCLE,1,historical,#1,1956-10-31,1957-10-31,1958-04-30,Months from the state match,macro_signatures.html#CYCLE-jobless
+CYCLE-jobless,Unemployment,State · CYCLE,2,historical,#2,2018-04-30,2019-04-30,2019-10-31,Months from the state match,macro_signatures.html#CYCLE-jobless
+CYCLE-jobless,Unemployment,State · CYCLE,3,historical,#3,2016-12-31,2017-12-31,2018-06-30,Months from the state match,macro_signatures.html#CYCLE-jobless
+CYCLE-jobless,Unemployment,State · CYCLE,4,historical,#4,2023-07-31,2024-07-31,2025-01-31,Months from the state match,macro_signatures.html#CYCLE-jobless
+CYCLE-jobless,Unemployment,State · CYCLE,5,historical,#5,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#CYCLE-jobless
+CYCLE-effr,Effective funds,State · CYCLE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CYCLE-effr
+CYCLE-effr,Effective funds,State · CYCLE,1,historical,#1,1956-10-31,1957-10-31,1958-04-30,Months from the state match,macro_signatures.html#CYCLE-effr
+CYCLE-effr,Effective funds,State · CYCLE,2,historical,#2,2018-04-30,2019-04-30,2019-10-31,Months from the state match,macro_signatures.html#CYCLE-effr
+CYCLE-effr,Effective funds,State · CYCLE,3,historical,#3,2016-12-31,2017-12-31,2018-06-30,Months from the state match,macro_signatures.html#CYCLE-effr
+CYCLE-effr,Effective funds,State · CYCLE,4,historical,#4,2023-07-31,2024-07-31,2025-01-31,Months from the state match,macro_signatures.html#CYCLE-effr
+CYCLE-effr,Effective funds,State · CYCLE,5,historical,#5,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#CYCLE-effr
+CYCLE-delta_effr,"Funds rate change, 6m",State · CYCLE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CYCLE-delta_effr
+CYCLE-delta_effr,"Funds rate change, 6m",State · CYCLE,1,historical,#1,1956-10-31,1957-10-31,1958-04-30,Months from the state match,macro_signatures.html#CYCLE-delta_effr
+CYCLE-delta_effr,"Funds rate change, 6m",State · CYCLE,2,historical,#2,2018-04-30,2019-04-30,2019-10-31,Months from the state match,macro_signatures.html#CYCLE-delta_effr
+CYCLE-delta_effr,"Funds rate change, 6m",State · CYCLE,3,historical,#3,2016-12-31,2017-12-31,2018-06-30,Months from the state match,macro_signatures.html#CYCLE-delta_effr
+CYCLE-delta_effr,"Funds rate change, 6m",State · CYCLE,4,historical,#4,2023-07-31,2024-07-31,2025-01-31,Months from the state match,macro_signatures.html#CYCLE-delta_effr
+CYCLE-delta_effr,"Funds rate change, 6m",State · CYCLE,5,historical,#5,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#CYCLE-delta_effr
+CYCLE-real,Long yield less CPI,State · CYCLE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CYCLE-real
+CYCLE-real,Long yield less CPI,State · CYCLE,1,historical,#1,1956-10-31,1957-10-31,1958-04-30,Months from the state match,macro_signatures.html#CYCLE-real
+CYCLE-real,Long yield less CPI,State · CYCLE,2,historical,#2,2018-04-30,2019-04-30,2019-10-31,Months from the state match,macro_signatures.html#CYCLE-real
+CYCLE-real,Long yield less CPI,State · CYCLE,3,historical,#3,2016-12-31,2017-12-31,2018-06-30,Months from the state match,macro_signatures.html#CYCLE-real
+CYCLE-real,Long yield less CPI,State · CYCLE,4,historical,#4,2023-07-31,2024-07-31,2025-01-31,Months from the state match,macro_signatures.html#CYCLE-real
+CYCLE-real,Long yield less CPI,State · CYCLE,5,historical,#5,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#CYCLE-real
+CYCLE-front,US 10Y less 3M,State · CYCLE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CYCLE-front
+CYCLE-front,US 10Y less 3M,State · CYCLE,1,historical,#1,1956-10-31,1957-10-31,1958-04-30,Months from the state match,macro_signatures.html#CYCLE-front
+CYCLE-front,US 10Y less 3M,State · CYCLE,2,historical,#2,2018-04-30,2019-04-30,2019-10-31,Months from the state match,macro_signatures.html#CYCLE-front
+CYCLE-front,US 10Y less 3M,State · CYCLE,3,historical,#3,2016-12-31,2017-12-31,2018-06-30,Months from the state match,macro_signatures.html#CYCLE-front
+CYCLE-front,US 10Y less 3M,State · CYCLE,4,historical,#4,2023-07-31,2024-07-31,2025-01-31,Months from the state match,macro_signatures.html#CYCLE-front
+CYCLE-front,US 10Y less 3M,State · CYCLE,5,historical,#5,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#CYCLE-front
+CYCLE-cp_rank,Paper premium vs prior 5y,State · CYCLE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#CYCLE-cp_rank
+CYCLE-cp_rank,Paper premium vs prior 5y,State · CYCLE,1,historical,#1,1956-10-31,1957-10-31,1958-04-30,Months from the state match,macro_signatures.html#CYCLE-cp_rank
+CYCLE-cp_rank,Paper premium vs prior 5y,State · CYCLE,2,historical,#2,2018-04-30,2019-04-30,2019-10-31,Months from the state match,macro_signatures.html#CYCLE-cp_rank
+CYCLE-cp_rank,Paper premium vs prior 5y,State · CYCLE,3,historical,#3,2016-12-31,2017-12-31,2018-06-30,Months from the state match,macro_signatures.html#CYCLE-cp_rank
+CYCLE-cp_rank,Paper premium vs prior 5y,State · CYCLE,4,historical,#4,2023-07-31,2024-07-31,2025-01-31,Months from the state match,macro_signatures.html#CYCLE-cp_rank
+CYCLE-cp_rank,Paper premium vs prior 5y,State · CYCLE,5,historical,#5,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#CYCLE-cp_rank
+INDUSTRY-ip,Industrial output YoY,State · INDUSTRY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#INDUSTRY-ip
+INDUSTRY-ip,Industrial output YoY,State · INDUSTRY,1,historical,#1,1999-12-31,2000-12-31,2001-06-30,Months from the state match,macro_signatures.html#INDUSTRY-ip
+INDUSTRY-ip,Industrial output YoY,State · INDUSTRY,2,historical,#2,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#INDUSTRY-ip
+INDUSTRY-ip,Industrial output YoY,State · INDUSTRY,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#INDUSTRY-ip
+INDUSTRY-ip,Industrial output YoY,State · INDUSTRY,4,historical,#4,2024-04-30,2025-04-30,2025-10-31,Months from the state match,macro_signatures.html#INDUSTRY-ip
+INDUSTRY-ip,Industrial output YoY,State · INDUSTRY,5,historical,#5,2002-10-31,2003-10-31,2004-04-30,Months from the state match,macro_signatures.html#INDUSTRY-ip
+INDUSTRY-cpi,CPI-U NSA YoY,State · INDUSTRY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#INDUSTRY-cpi
+INDUSTRY-cpi,CPI-U NSA YoY,State · INDUSTRY,1,historical,#1,1999-12-31,2000-12-31,2001-06-30,Months from the state match,macro_signatures.html#INDUSTRY-cpi
+INDUSTRY-cpi,CPI-U NSA YoY,State · INDUSTRY,2,historical,#2,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#INDUSTRY-cpi
+INDUSTRY-cpi,CPI-U NSA YoY,State · INDUSTRY,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#INDUSTRY-cpi
+INDUSTRY-cpi,CPI-U NSA YoY,State · INDUSTRY,4,historical,#4,2024-04-30,2025-04-30,2025-10-31,Months from the state match,macro_signatures.html#INDUSTRY-cpi
+INDUSTRY-cpi,CPI-U NSA YoY,State · INDUSTRY,5,historical,#5,2002-10-31,2003-10-31,2004-04-30,Months from the state match,macro_signatures.html#INDUSTRY-cpi
+INDUSTRY-delta_cpi,"Change in CPI YoY, 6m",State · INDUSTRY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#INDUSTRY-delta_cpi
+INDUSTRY-delta_cpi,"Change in CPI YoY, 6m",State · INDUSTRY,1,historical,#1,1999-12-31,2000-12-31,2001-06-30,Months from the state match,macro_signatures.html#INDUSTRY-delta_cpi
+INDUSTRY-delta_cpi,"Change in CPI YoY, 6m",State · INDUSTRY,2,historical,#2,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#INDUSTRY-delta_cpi
+INDUSTRY-delta_cpi,"Change in CPI YoY, 6m",State · INDUSTRY,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#INDUSTRY-delta_cpi
+INDUSTRY-delta_cpi,"Change in CPI YoY, 6m",State · INDUSTRY,4,historical,#4,2024-04-30,2025-04-30,2025-10-31,Months from the state match,macro_signatures.html#INDUSTRY-delta_cpi
+INDUSTRY-delta_cpi,"Change in CPI YoY, 6m",State · INDUSTRY,5,historical,#5,2002-10-31,2003-10-31,2004-04-30,Months from the state match,macro_signatures.html#INDUSTRY-delta_cpi
+INDUSTRY-real,Long yield less CPI,State · INDUSTRY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#INDUSTRY-real
+INDUSTRY-real,Long yield less CPI,State · INDUSTRY,1,historical,#1,1999-12-31,2000-12-31,2001-06-30,Months from the state match,macro_signatures.html#INDUSTRY-real
+INDUSTRY-real,Long yield less CPI,State · INDUSTRY,2,historical,#2,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#INDUSTRY-real
+INDUSTRY-real,Long yield less CPI,State · INDUSTRY,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#INDUSTRY-real
+INDUSTRY-real,Long yield less CPI,State · INDUSTRY,4,historical,#4,2024-04-30,2025-04-30,2025-10-31,Months from the state match,macro_signatures.html#INDUSTRY-real
+INDUSTRY-real,Long yield less CPI,State · INDUSTRY,5,historical,#5,2002-10-31,2003-10-31,2004-04-30,Months from the state match,macro_signatures.html#INDUSTRY-real
+INDUSTRY-cp_rank,Paper premium vs prior 5y,State · INDUSTRY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#INDUSTRY-cp_rank
+INDUSTRY-cp_rank,Paper premium vs prior 5y,State · INDUSTRY,1,historical,#1,1999-12-31,2000-12-31,2001-06-30,Months from the state match,macro_signatures.html#INDUSTRY-cp_rank
+INDUSTRY-cp_rank,Paper premium vs prior 5y,State · INDUSTRY,2,historical,#2,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#INDUSTRY-cp_rank
+INDUSTRY-cp_rank,Paper premium vs prior 5y,State · INDUSTRY,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#INDUSTRY-cp_rank
+INDUSTRY-cp_rank,Paper premium vs prior 5y,State · INDUSTRY,4,historical,#4,2024-04-30,2025-04-30,2025-10-31,Months from the state match,macro_signatures.html#INDUSTRY-cp_rank
+INDUSTRY-cp_rank,Paper premium vs prior 5y,State · INDUSTRY,5,historical,#5,2002-10-31,2003-10-31,2004-04-30,Months from the state match,macro_signatures.html#INDUSTRY-cp_rank
+INDUSTRY-cape,CAPE,State · INDUSTRY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#INDUSTRY-cape
+INDUSTRY-cape,CAPE,State · INDUSTRY,1,historical,#1,1999-12-31,2000-12-31,2001-06-30,Months from the state match,macro_signatures.html#INDUSTRY-cape
+INDUSTRY-cape,CAPE,State · INDUSTRY,2,historical,#2,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#INDUSTRY-cape
+INDUSTRY-cape,CAPE,State · INDUSTRY,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#INDUSTRY-cape
+INDUSTRY-cape,CAPE,State · INDUSTRY,4,historical,#4,2024-04-30,2025-04-30,2025-10-31,Months from the state match,macro_signatures.html#INDUSTRY-cape
+INDUSTRY-cape,CAPE,State · INDUSTRY,5,historical,#5,2002-10-31,2003-10-31,2004-04-30,Months from the state match,macro_signatures.html#INDUSTRY-cape
+INDUSTRY-eps,Earnings YoY,State · INDUSTRY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#INDUSTRY-eps
+INDUSTRY-eps,Earnings YoY,State · INDUSTRY,1,historical,#1,1999-12-31,2000-12-31,2001-06-30,Months from the state match,macro_signatures.html#INDUSTRY-eps
+INDUSTRY-eps,Earnings YoY,State · INDUSTRY,2,historical,#2,2023-04-30,2024-04-30,2024-10-31,Months from the state match,macro_signatures.html#INDUSTRY-eps
+INDUSTRY-eps,Earnings YoY,State · INDUSTRY,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#INDUSTRY-eps
+INDUSTRY-eps,Earnings YoY,State · INDUSTRY,4,historical,#4,2024-04-30,2025-04-30,2025-10-31,Months from the state match,macro_signatures.html#INDUSTRY-eps
+INDUSTRY-eps,Earnings YoY,State · INDUSTRY,5,historical,#5,2002-10-31,2003-10-31,2004-04-30,Months from the state match,macro_signatures.html#INDUSTRY-eps
+LONG-cpi,CPI-U NSA YoY,State · LONG,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#LONG-cpi
+LONG-cpi,CPI-U NSA YoY,State · LONG,1,historical,#1,2000-01-31,2001-01-31,2001-07-31,Months from the state match,macro_signatures.html#LONG-cpi
+LONG-cpi,CPI-U NSA YoY,State · LONG,2,historical,#2,2024-01-31,2025-01-31,2025-07-31,Months from the state match,macro_signatures.html#LONG-cpi
+LONG-cpi,CPI-U NSA YoY,State · LONG,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#LONG-cpi
+LONG-cpi,CPI-U NSA YoY,State · LONG,4,historical,#4,1998-11-30,1999-11-30,2000-05-31,Months from the state match,macro_signatures.html#LONG-cpi
+LONG-cpi,CPI-U NSA YoY,State · LONG,5,historical,#5,2016-08-31,2017-08-31,2018-02-28,Months from the state match,macro_signatures.html#LONG-cpi
+LONG-delta_cpi,"Change in CPI YoY, 6m",State · LONG,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#LONG-delta_cpi
+LONG-delta_cpi,"Change in CPI YoY, 6m",State · LONG,1,historical,#1,2000-01-31,2001-01-31,2001-07-31,Months from the state match,macro_signatures.html#LONG-delta_cpi
+LONG-delta_cpi,"Change in CPI YoY, 6m",State · LONG,2,historical,#2,2024-01-31,2025-01-31,2025-07-31,Months from the state match,macro_signatures.html#LONG-delta_cpi
+LONG-delta_cpi,"Change in CPI YoY, 6m",State · LONG,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#LONG-delta_cpi
+LONG-delta_cpi,"Change in CPI YoY, 6m",State · LONG,4,historical,#4,1998-11-30,1999-11-30,2000-05-31,Months from the state match,macro_signatures.html#LONG-delta_cpi
+LONG-delta_cpi,"Change in CPI YoY, 6m",State · LONG,5,historical,#5,2016-08-31,2017-08-31,2018-02-28,Months from the state match,macro_signatures.html#LONG-delta_cpi
+LONG-real,Long yield less CPI,State · LONG,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#LONG-real
+LONG-real,Long yield less CPI,State · LONG,1,historical,#1,2000-01-31,2001-01-31,2001-07-31,Months from the state match,macro_signatures.html#LONG-real
+LONG-real,Long yield less CPI,State · LONG,2,historical,#2,2024-01-31,2025-01-31,2025-07-31,Months from the state match,macro_signatures.html#LONG-real
+LONG-real,Long yield less CPI,State · LONG,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#LONG-real
+LONG-real,Long yield less CPI,State · LONG,4,historical,#4,1998-11-30,1999-11-30,2000-05-31,Months from the state match,macro_signatures.html#LONG-real
+LONG-real,Long yield less CPI,State · LONG,5,historical,#5,2016-08-31,2017-08-31,2018-02-28,Months from the state match,macro_signatures.html#LONG-real
+LONG-cape,CAPE,State · LONG,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#LONG-cape
+LONG-cape,CAPE,State · LONG,1,historical,#1,2000-01-31,2001-01-31,2001-07-31,Months from the state match,macro_signatures.html#LONG-cape
+LONG-cape,CAPE,State · LONG,2,historical,#2,2024-01-31,2025-01-31,2025-07-31,Months from the state match,macro_signatures.html#LONG-cape
+LONG-cape,CAPE,State · LONG,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#LONG-cape
+LONG-cape,CAPE,State · LONG,4,historical,#4,1998-11-30,1999-11-30,2000-05-31,Months from the state match,macro_signatures.html#LONG-cape
+LONG-cape,CAPE,State · LONG,5,historical,#5,2016-08-31,2017-08-31,2018-02-28,Months from the state match,macro_signatures.html#LONG-cape
+LONG-eps,Earnings YoY,State · LONG,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#LONG-eps
+LONG-eps,Earnings YoY,State · LONG,1,historical,#1,2000-01-31,2001-01-31,2001-07-31,Months from the state match,macro_signatures.html#LONG-eps
+LONG-eps,Earnings YoY,State · LONG,2,historical,#2,2024-01-31,2025-01-31,2025-07-31,Months from the state match,macro_signatures.html#LONG-eps
+LONG-eps,Earnings YoY,State · LONG,3,historical,#3,2017-10-31,2018-10-31,2019-04-30,Months from the state match,macro_signatures.html#LONG-eps
+LONG-eps,Earnings YoY,State · LONG,4,historical,#4,1998-11-30,1999-11-30,2000-05-31,Months from the state match,macro_signatures.html#LONG-eps
+LONG-eps,Earnings YoY,State · LONG,5,historical,#5,2016-08-31,2017-08-31,2018-02-28,Months from the state match,macro_signatures.html#LONG-eps
+YIELDS-long,Nominal long yield,State · YIELDS,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#YIELDS-long
+YIELDS-long,Nominal long yield,State · YIELDS,1,historical,#1,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#YIELDS-long
+YIELDS-long,Nominal long yield,State · YIELDS,2,historical,#2,1997-12-31,1998-12-31,1999-06-30,Months from the state match,macro_signatures.html#YIELDS-long
+YIELDS-long,Nominal long yield,State · YIELDS,3,historical,#3,2022-11-30,2023-11-30,2024-05-31,Months from the state match,macro_signatures.html#YIELDS-long
+YIELDS-long,Nominal long yield,State · YIELDS,4,historical,#4,2024-02-29,2025-02-28,2025-08-31,Months from the state match,macro_signatures.html#YIELDS-long
+YIELDS-long,Nominal long yield,State · YIELDS,5,historical,#5,1992-11-30,1993-11-30,1994-05-31,Months from the state match,macro_signatures.html#YIELDS-long
+YIELDS-ey,Earnings yield,State · YIELDS,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#YIELDS-ey
+YIELDS-ey,Earnings yield,State · YIELDS,1,historical,#1,2000-03-31,2001-03-31,2001-09-30,Months from the state match,macro_signatures.html#YIELDS-ey
+YIELDS-ey,Earnings yield,State · YIELDS,2,historical,#2,1997-12-31,1998-12-31,1999-06-30,Months from the state match,macro_signatures.html#YIELDS-ey
+YIELDS-ey,Earnings yield,State · YIELDS,3,historical,#3,2022-11-30,2023-11-30,2024-05-31,Months from the state match,macro_signatures.html#YIELDS-ey
+YIELDS-ey,Earnings yield,State · YIELDS,4,historical,#4,2024-02-29,2025-02-28,2025-08-31,Months from the state match,macro_signatures.html#YIELDS-ey
+YIELDS-ey,Earnings yield,State · YIELDS,5,historical,#5,1992-11-30,1993-11-30,1994-05-31,Months from the state match,macro_signatures.html#YIELDS-ey
+EARLY-cpi,CPI-U NSA YoY,State · EARLY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EARLY-cpi
+EARLY-cpi,CPI-U NSA YoY,State · EARLY,1,historical,#1,1898-03-31,1899-03-31,1899-09-30,Months from the state match,macro_signatures.html#EARLY-cpi
+EARLY-cpi,CPI-U NSA YoY,State · EARLY,2,historical,#2,1901-10-31,1902-10-31,1903-04-30,Months from the state match,macro_signatures.html#EARLY-cpi
+EARLY-cpi,CPI-U NSA YoY,State · EARLY,3,historical,#3,1904-08-31,1905-08-31,1906-02-28,Months from the state match,macro_signatures.html#EARLY-cpi
+EARLY-cpi,CPI-U NSA YoY,State · EARLY,4,historical,#4,1894-11-30,1895-11-30,1896-05-31,Months from the state match,macro_signatures.html#EARLY-cpi
+EARLY-cpi,CPI-U NSA YoY,State · EARLY,5,historical,#5,1905-09-30,1906-09-30,1907-03-31,Months from the state match,macro_signatures.html#EARLY-cpi
+EARLY-delta_cpi,"Change in CPI YoY, 6m",State · EARLY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EARLY-delta_cpi
+EARLY-delta_cpi,"Change in CPI YoY, 6m",State · EARLY,1,historical,#1,1898-03-31,1899-03-31,1899-09-30,Months from the state match,macro_signatures.html#EARLY-delta_cpi
+EARLY-delta_cpi,"Change in CPI YoY, 6m",State · EARLY,2,historical,#2,1901-10-31,1902-10-31,1903-04-30,Months from the state match,macro_signatures.html#EARLY-delta_cpi
+EARLY-delta_cpi,"Change in CPI YoY, 6m",State · EARLY,3,historical,#3,1904-08-31,1905-08-31,1906-02-28,Months from the state match,macro_signatures.html#EARLY-delta_cpi
+EARLY-delta_cpi,"Change in CPI YoY, 6m",State · EARLY,4,historical,#4,1894-11-30,1895-11-30,1896-05-31,Months from the state match,macro_signatures.html#EARLY-delta_cpi
+EARLY-delta_cpi,"Change in CPI YoY, 6m",State · EARLY,5,historical,#5,1905-09-30,1906-09-30,1907-03-31,Months from the state match,macro_signatures.html#EARLY-delta_cpi
+EARLY-real,Long yield less CPI,State · EARLY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EARLY-real
+EARLY-real,Long yield less CPI,State · EARLY,1,historical,#1,1898-03-31,1899-03-31,1899-09-30,Months from the state match,macro_signatures.html#EARLY-real
+EARLY-real,Long yield less CPI,State · EARLY,2,historical,#2,1901-10-31,1902-10-31,1903-04-30,Months from the state match,macro_signatures.html#EARLY-real
+EARLY-real,Long yield less CPI,State · EARLY,3,historical,#3,1904-08-31,1905-08-31,1906-02-28,Months from the state match,macro_signatures.html#EARLY-real
+EARLY-real,Long yield less CPI,State · EARLY,4,historical,#4,1894-11-30,1895-11-30,1896-05-31,Months from the state match,macro_signatures.html#EARLY-real
+EARLY-real,Long yield less CPI,State · EARLY,5,historical,#5,1905-09-30,1906-09-30,1907-03-31,Months from the state match,macro_signatures.html#EARLY-real
+EARLY-cape,CAPE,State · EARLY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EARLY-cape
+EARLY-cape,CAPE,State · EARLY,1,historical,#1,1898-03-31,1899-03-31,1899-09-30,Months from the state match,macro_signatures.html#EARLY-cape
+EARLY-cape,CAPE,State · EARLY,2,historical,#2,1901-10-31,1902-10-31,1903-04-30,Months from the state match,macro_signatures.html#EARLY-cape
+EARLY-cape,CAPE,State · EARLY,3,historical,#3,1904-08-31,1905-08-31,1906-02-28,Months from the state match,macro_signatures.html#EARLY-cape
+EARLY-cape,CAPE,State · EARLY,4,historical,#4,1894-11-30,1895-11-30,1896-05-31,Months from the state match,macro_signatures.html#EARLY-cape
+EARLY-cape,CAPE,State · EARLY,5,historical,#5,1905-09-30,1906-09-30,1907-03-31,Months from the state match,macro_signatures.html#EARLY-cape
+EARLY-eps,Earnings YoY,State · EARLY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#EARLY-eps
+EARLY-eps,Earnings YoY,State · EARLY,1,historical,#1,1898-03-31,1899-03-31,1899-09-30,Months from the state match,macro_signatures.html#EARLY-eps
+EARLY-eps,Earnings YoY,State · EARLY,2,historical,#2,1901-10-31,1902-10-31,1903-04-30,Months from the state match,macro_signatures.html#EARLY-eps
+EARLY-eps,Earnings YoY,State · EARLY,3,historical,#3,1904-08-31,1905-08-31,1906-02-28,Months from the state match,macro_signatures.html#EARLY-eps
+EARLY-eps,Earnings YoY,State · EARLY,4,historical,#4,1894-11-30,1895-11-30,1896-05-31,Months from the state match,macro_signatures.html#EARLY-eps
+EARLY-eps,Earnings YoY,State · EARLY,5,historical,#5,1905-09-30,1906-09-30,1907-03-31,Months from the state match,macro_signatures.html#EARLY-eps
+PRE_FEDFUNDS-ip,Industrial output YoY,State · PRE_FEDFUNDS,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-ip
+PRE_FEDFUNDS-ip,Industrial output YoY,State · PRE_FEDFUNDS,1,historical,#1,1935-04-30,1936-04-30,1936-10-31,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-ip
+PRE_FEDFUNDS-ip,Industrial output YoY,State · PRE_FEDFUNDS,2,historical,#2,1933-08-31,1934-08-31,1935-02-28,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-ip
+PRE_FEDFUNDS-ip,Industrial output YoY,State · PRE_FEDFUNDS,3,historical,#3,1925-03-31,1926-03-31,1926-09-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-ip
+PRE_FEDFUNDS-ip,Industrial output YoY,State · PRE_FEDFUNDS,4,historical,#4,1927-10-31,1928-10-31,1929-04-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-ip
+PRE_FEDFUNDS-ip,Industrial output YoY,State · PRE_FEDFUNDS,5,historical,#5,1929-05-31,1930-05-31,1930-11-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-ip
+PRE_FEDFUNDS-cpi,CPI-U NSA YoY,State · PRE_FEDFUNDS,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cpi
+PRE_FEDFUNDS-cpi,CPI-U NSA YoY,State · PRE_FEDFUNDS,1,historical,#1,1935-04-30,1936-04-30,1936-10-31,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cpi
+PRE_FEDFUNDS-cpi,CPI-U NSA YoY,State · PRE_FEDFUNDS,2,historical,#2,1933-08-31,1934-08-31,1935-02-28,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cpi
+PRE_FEDFUNDS-cpi,CPI-U NSA YoY,State · PRE_FEDFUNDS,3,historical,#3,1925-03-31,1926-03-31,1926-09-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cpi
+PRE_FEDFUNDS-cpi,CPI-U NSA YoY,State · PRE_FEDFUNDS,4,historical,#4,1927-10-31,1928-10-31,1929-04-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cpi
+PRE_FEDFUNDS-cpi,CPI-U NSA YoY,State · PRE_FEDFUNDS,5,historical,#5,1929-05-31,1930-05-31,1930-11-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cpi
+PRE_FEDFUNDS-delta_cpi,"Change in CPI YoY, 6m",State · PRE_FEDFUNDS,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-delta_cpi
+PRE_FEDFUNDS-delta_cpi,"Change in CPI YoY, 6m",State · PRE_FEDFUNDS,1,historical,#1,1935-04-30,1936-04-30,1936-10-31,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-delta_cpi
+PRE_FEDFUNDS-delta_cpi,"Change in CPI YoY, 6m",State · PRE_FEDFUNDS,2,historical,#2,1933-08-31,1934-08-31,1935-02-28,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-delta_cpi
+PRE_FEDFUNDS-delta_cpi,"Change in CPI YoY, 6m",State · PRE_FEDFUNDS,3,historical,#3,1925-03-31,1926-03-31,1926-09-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-delta_cpi
+PRE_FEDFUNDS-delta_cpi,"Change in CPI YoY, 6m",State · PRE_FEDFUNDS,4,historical,#4,1927-10-31,1928-10-31,1929-04-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-delta_cpi
+PRE_FEDFUNDS-delta_cpi,"Change in CPI YoY, 6m",State · PRE_FEDFUNDS,5,historical,#5,1929-05-31,1930-05-31,1930-11-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-delta_cpi
+PRE_FEDFUNDS-real,Long yield less CPI,State · PRE_FEDFUNDS,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-real
+PRE_FEDFUNDS-real,Long yield less CPI,State · PRE_FEDFUNDS,1,historical,#1,1935-04-30,1936-04-30,1936-10-31,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-real
+PRE_FEDFUNDS-real,Long yield less CPI,State · PRE_FEDFUNDS,2,historical,#2,1933-08-31,1934-08-31,1935-02-28,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-real
+PRE_FEDFUNDS-real,Long yield less CPI,State · PRE_FEDFUNDS,3,historical,#3,1925-03-31,1926-03-31,1926-09-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-real
+PRE_FEDFUNDS-real,Long yield less CPI,State · PRE_FEDFUNDS,4,historical,#4,1927-10-31,1928-10-31,1929-04-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-real
+PRE_FEDFUNDS-real,Long yield less CPI,State · PRE_FEDFUNDS,5,historical,#5,1929-05-31,1930-05-31,1930-11-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-real
+PRE_FEDFUNDS-cp_rank,Paper premium vs prior 5y,State · PRE_FEDFUNDS,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cp_rank
+PRE_FEDFUNDS-cp_rank,Paper premium vs prior 5y,State · PRE_FEDFUNDS,1,historical,#1,1935-04-30,1936-04-30,1936-10-31,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cp_rank
+PRE_FEDFUNDS-cp_rank,Paper premium vs prior 5y,State · PRE_FEDFUNDS,2,historical,#2,1933-08-31,1934-08-31,1935-02-28,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cp_rank
+PRE_FEDFUNDS-cp_rank,Paper premium vs prior 5y,State · PRE_FEDFUNDS,3,historical,#3,1925-03-31,1926-03-31,1926-09-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cp_rank
+PRE_FEDFUNDS-cp_rank,Paper premium vs prior 5y,State · PRE_FEDFUNDS,4,historical,#4,1927-10-31,1928-10-31,1929-04-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cp_rank
+PRE_FEDFUNDS-cp_rank,Paper premium vs prior 5y,State · PRE_FEDFUNDS,5,historical,#5,1929-05-31,1930-05-31,1930-11-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cp_rank
+PRE_FEDFUNDS-cape,CAPE,State · PRE_FEDFUNDS,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cape
+PRE_FEDFUNDS-cape,CAPE,State · PRE_FEDFUNDS,1,historical,#1,1935-04-30,1936-04-30,1936-10-31,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cape
+PRE_FEDFUNDS-cape,CAPE,State · PRE_FEDFUNDS,2,historical,#2,1933-08-31,1934-08-31,1935-02-28,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cape
+PRE_FEDFUNDS-cape,CAPE,State · PRE_FEDFUNDS,3,historical,#3,1925-03-31,1926-03-31,1926-09-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cape
+PRE_FEDFUNDS-cape,CAPE,State · PRE_FEDFUNDS,4,historical,#4,1927-10-31,1928-10-31,1929-04-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cape
+PRE_FEDFUNDS-cape,CAPE,State · PRE_FEDFUNDS,5,historical,#5,1929-05-31,1930-05-31,1930-11-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-cape
+PRE_FEDFUNDS-eps,Earnings YoY,State · PRE_FEDFUNDS,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-eps
+PRE_FEDFUNDS-eps,Earnings YoY,State · PRE_FEDFUNDS,1,historical,#1,1935-04-30,1936-04-30,1936-10-31,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-eps
+PRE_FEDFUNDS-eps,Earnings YoY,State · PRE_FEDFUNDS,2,historical,#2,1933-08-31,1934-08-31,1935-02-28,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-eps
+PRE_FEDFUNDS-eps,Earnings YoY,State · PRE_FEDFUNDS,3,historical,#3,1925-03-31,1926-03-31,1926-09-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-eps
+PRE_FEDFUNDS-eps,Earnings YoY,State · PRE_FEDFUNDS,4,historical,#4,1927-10-31,1928-10-31,1929-04-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-eps
+PRE_FEDFUNDS-eps,Earnings YoY,State · PRE_FEDFUNDS,5,historical,#5,1929-05-31,1930-05-31,1930-11-30,Months from the state match,macro_signatures.html#PRE_FEDFUNDS-eps

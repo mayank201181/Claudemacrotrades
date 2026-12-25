@@ -1,0 +1,15 @@
+# Python 3.12. Dependencies used with the repository checkout.
+numpy==2.3.5
+pandas==2.2.3
+numba==0.68.1
+matplotlib==3.11.2
+pillow==13.0.0
+scipy==1.17.0
+openpyxl==3.1.5
+xlrd==2.0.1
+requests==2.32.3
+pyarrow==26.0.1
+tabulate==0.10.0
+exchange_calendars==4.13.4
+holidays==0.110
+tzdata==2026.6

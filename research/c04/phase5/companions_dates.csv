@@ -1,0 +1,171 @@
+match,scenario,sources,source_clocks,core,source_core,spx_figure_core,wider,source_wider,spx_figure_wider,both,source_both,spx_figure_both,drop,source_drop,spx_figure_drop,spx_1,spx_3,spx_5,spx_10,spx_20,spx_final
+2026-03-30,Rebound,BOTH DROP USIG120,daily,False,,,True,USIG120,scenarios.html#USIG120-1,True,BOTH,scenarios.html#BOTH-15,True,DROP,scenarios.html#DROP-16,2026-03-31,2026-04-02,2026-04-07,2026-04-14,2026-04-28,2026-05-13
+2025-11-21,Rebound,USIG120,daily,False,,,True,USIG120,scenarios.html#USIG120-1,False,,,False,,,2025-11-24,2025-11-26,2025-12-01,2025-12-08,2025-12-22,2026-01-08
+2025-08-01,Rebound,USHY120,daily,False,,,True,USHY120,scenarios.html#USHY120-1,False,,,False,,,2025-08-04,2025-08-06,2025-08-08,2025-08-15,2025-08-29,2025-09-16
+2025-04-10,Rebound,SPX120,daily,True,SPX120,scenarios.html#SPX120-1,True,SPX120,scenarios.html#SPX120-1,False,,,False,,,2025-04-11,2025-04-15,2025-04-17,2025-04-25,2025-05-09,2025-05-27
+2025-03-11,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-15,True,DROP,scenarios.html#DROP-16,2025-03-12,2025-03-14,2025-03-18,2025-03-25,2025-04-08,2025-04-24
+2024-08-07,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-14,True,DROP,scenarios.html#DROP-16,2024-08-08,2024-08-12,2024-08-14,2024-08-21,2024-09-05,2024-09-20
+2024-08-06,Rebound,USIG120,daily,False,,,True,USIG120,scenarios.html#USIG120-1,False,,,False,,,2024-08-07,2024-08-09,2024-08-13,2024-08-20,2024-09-04,2024-09-19
+2024-04-30,Rebound,INDUSTRY,monthly,False,,,True,INDUSTRY,scenarios.html#INDUSTRY-1,False,,,False,,,2024-05-01,2024-05-03,2024-05-07,2024-05-14,2024-05-29,2024-06-13
+2023-10-31,Rebound,FULL,monthly,True,FULL,scenarios.html#FULL-1,True,FULL,scenarios.html#FULL-1,False,,,False,,,2023-11-01,2023-11-03,2023-11-07,2023-11-14,2023-11-29,2023-12-14
+2023-05-30,Rebound,SPXEW120,daily,False,,,True,SPXEW120,scenarios.html#SPXEW120-1,False,,,False,,,2023-05-31,2023-06-02,2023-06-06,2023-06-13,2023-06-28,2023-07-14
+2023-01-23,Continue,ECB_HIKE,event,False,,,True,ECB_HIKE,scenarios.html#ECB_HIKE-1,False,,,False,,,2023-01-24,2023-01-26,2023-01-30,2023-02-06,2023-02-21,2023-03-08
+2022-09-16,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-14,True,DROP,scenarios.html#DROP-16,2022-09-19,2022-09-21,2022-09-23,2022-09-30,2022-10-14,2022-10-31
+2022-06-13,Rebound,FED_HIKE,event,True,FED_HIKE,scenarios.html#FED_HIKE-1,True,FED_HIKE,scenarios.html#FED_HIKE-1,False,,,False,,,2022-06-14,2022-06-16,2022-06-21,2022-06-28,2022-07-13,2022-07-28
+2022-04-26,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-14,True,DROP,scenarios.html#DROP-16,2022-04-27,2022-04-29,2022-05-03,2022-05-10,2022-05-24,2022-06-09
+2022-03-11,Continue,SPX250,daily,False,,,True,SPX250,scenarios.html#SPX250-1,False,,,False,,,2022-03-14,2022-03-16,2022-03-18,2022-03-25,2022-04-08,2022-04-26
+2022-03-07,Rebound,SPX120,daily,True,SPX120,scenarios.html#SPX120-1,False,,,False,,,False,,,2022-03-08,2022-03-10,2022-03-14,2022-03-21,2022-04-04,2022-04-20
+2022-01-25,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-14,True,DROP,scenarios.html#DROP-15,2022-01-26,2022-01-28,2022-02-01,2022-02-08,2022-02-23,2022-03-10
+2021-05-06,Rebound,TARIFF,event,False,,,True,TARIFF,scenarios.html#TARIFF-1,False,,,False,,,2021-05-07,2021-05-11,2021-05-13,2021-05-20,2021-06-04,2021-06-21
+2021-01-12,Rebound,TARIFF,event,False,,,True,TARIFF,scenarios.html#TARIFF-1,False,,,False,,,2021-01-13,2021-01-15,2021-01-20,2021-01-27,2021-02-10,2021-02-26
+2020-04-03,Rebound,SPX120,daily,True,SPX120,scenarios.html#SPX120-1,True,SPX120,scenarios.html#SPX120-1,False,,,False,,,2020-04-06,2020-04-08,2020-04-13,2020-04-20,2020-05-04,2020-05-19
+2020-02-27,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-14,True,DROP,scenarios.html#DROP-15,2020-02-28,2020-03-03,2020-03-05,2020-03-12,2020-03-26,2020-04-13
+2019-08-26,Rebound,SPXEW120,daily,False,,,True,SPXEW120,scenarios.html#SPXEW120-1,False,,,False,,,2019-08-27,2019-08-29,2019-09-03,2019-09-10,2019-09-24,2019-10-09
+2019-04-30,Continue,CYCLE,monthly,False,,,True,CYCLE,scenarios.html#CYCLE-1,False,,,False,,,2019-05-01,2019-05-03,2019-05-07,2019-05-14,2019-05-29,2019-06-13
+2018-11-20,Continue,SPX120,daily,True,SPX120,scenarios.html#SPX120-1,False,,,False,,,False,,,2018-11-21,2018-11-26,2018-11-28,2018-12-06,2018-12-20,2019-01-08
+2018-11-13,Worse,BASKET250,daily,False,,,True,BASKET250,scenarios.html#BASKET250-1,False,,,False,,,2018-11-14,2018-11-16,2018-11-20,2018-11-28,2018-12-13,2018-12-31
+2018-10-24,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-13,True,DROP,scenarios.html#DROP-15,2018-10-25,2018-10-29,2018-10-31,2018-11-07,2018-11-21,2018-12-10
+2018-06-25,Rebound,BASKET120,daily,True,BASKET120,scenarios.html#BASKET120-1,True,BASKET120,scenarios.html#BASKET120-1,False,,,False,,,2018-06-26,2018-06-28,2018-07-02,2018-07-10,2018-07-24,2018-08-08
+2018-03-12,Continue,FED_HIKE,event,True,FED_HIKE,scenarios.html#FED_HIKE-1,True,FED_HIKE,scenarios.html#FED_HIKE-1,False,,,False,,,2018-03-13,2018-03-15,2018-03-19,2018-03-26,2018-04-10,2018-04-25
+2017-07-31,Rebound,FULL,monthly,True,FULL,scenarios.html#FULL-1,True,FULL,scenarios.html#FULL-1,False,,,False,,,2017-08-01,2017-08-03,2017-08-07,2017-08-14,2017-08-28,2017-09-13
+2017-03-13,Rebound,FED_HIKE,event,True,FED_HIKE,scenarios.html#FED_HIKE-1,True,FED_HIKE,scenarios.html#FED_HIKE-1,False,,,False,,,2017-03-14,2017-03-16,2017-03-20,2017-03-27,2017-04-10,2017-04-26
+2016-11-04,Rebound,SPX60,daily,False,,,True,SPX60,scenarios.html#SPX60-1,False,,,False,,,2016-11-07,2016-11-09,2016-11-11,2016-11-18,2016-12-05,2016-12-20
+2016-03-14,Rebound,FED_HIKE FED_TURN,event,True,FED_HIKE,scenarios.html#FED_HIKE-1,True,FED_TURN,scenarios.html#FED_TURN-1,False,,,False,,,2016-03-15,2016-03-17,2016-03-21,2016-03-29,2016-04-12,2016-04-27
+2015-11-23,Worse,BASKET250,daily,False,,,True,BASKET250,scenarios.html#BASKET250-1,False,,,False,,,2015-11-24,2015-11-27,2015-12-01,2015-12-08,2015-12-22,2016-01-08
+2015-08-27,Rebound,DOW120,daily,True,DOW120,scenarios.html#DOW120-1,True,DOW120,scenarios.html#DOW120-1,False,,,False,,,2015-08-28,2015-09-01,2015-09-03,2015-09-11,2015-09-25,2015-10-12
+2015-08-24,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-13,True,DROP,scenarios.html#DROP-15,2015-08-25,2015-08-27,2015-08-31,2015-09-08,2015-09-22,2015-10-07
+2014-12-15,Rebound,RETURN,event,False,,,True,RETURN,scenarios.html#RETURN-1,False,,,False,,,2014-12-16,2014-12-18,2014-12-22,2014-12-30,2015-01-14,2015-01-30
+2014-08-04,Rebound,BASKET20,daily,False,,,True,BASKET20,scenarios.html#BASKET20-1,False,,,False,,,2014-08-05,2014-08-07,2014-08-11,2014-08-18,2014-09-02,2014-09-17
+2012-05-25,Rebound,BASKET120,daily,True,BASKET120,scenarios.html#BASKET120-1,False,,,False,,,False,,,2012-05-29,2012-05-31,2012-06-04,2012-06-11,2012-06-25,2012-07-11
+2012-05-24,Rebound,BASKET60,daily,False,,,True,BASKET60,scenarios.html#BASKET60-1,False,,,False,,,2012-05-25,2012-05-30,2012-06-01,2012-06-08,2012-06-22,2012-07-10
+2011-11-25,Rebound,BASKET20 DROP,daily,False,,,True,BASKET20,scenarios.html#BASKET20-1,False,,,True,DROP,scenarios.html#DROP-15,2011-11-28,2011-11-30,2011-12-02,2011-12-09,2011-12-23,2012-01-11
+2011-08-10,Rebound,BKX120,daily,False,,,True,BKX120,scenarios.html#BKX120-1,False,,,False,,,2011-08-11,2011-08-15,2011-08-17,2011-08-24,2011-09-08,2011-09-23
+2011-08-04,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-13,True,DROP,scenarios.html#DROP-14,2011-08-05,2011-08-09,2011-08-11,2011-08-18,2011-09-01,2011-09-19
+2010-05-20,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-13,True,DROP,scenarios.html#DROP-14,2010-05-21,2010-05-25,2010-05-27,2010-06-04,2010-06-18,2010-07-06
+2010-02-05,Rebound,BASKET60,daily,False,,,True,BASKET60,scenarios.html#BASKET60-1,False,,,False,,,2010-02-08,2010-02-10,2010-02-12,2010-02-22,2010-03-08,2010-03-23
+2009-03-03,Rebound,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-13,False,,,2009-03-04,2009-03-06,2009-03-10,2009-03-17,2009-03-31,2009-04-16
+2009-01-22,Continue,BKX120,daily,False,,,True,BKX120,scenarios.html#BKX120-1,False,,,False,,,2009-01-23,2009-01-27,2009-01-29,2009-02-05,2009-02-20,2009-03-09
+2009-01-20,Continue,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-14,2009-01-21,2009-01-23,2009-01-27,2009-02-03,2009-02-18,2009-03-05
+2008-09-29,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-12,True,DROP,scenarios.html#DROP-14,2008-09-30,2008-10-02,2008-10-06,2008-10-13,2008-10-27,2008-11-11
+2008-09-02,Worse,BASKET120,daily,True,BASKET120,scenarios.html#BASKET120-1,True,BASKET120,scenarios.html#BASKET120-1,False,,,False,,,2008-09-03,2008-09-05,2008-09-09,2008-09-16,2008-09-30,2008-10-15
+2008-06-26,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-12,True,DROP,scenarios.html#DROP-14,2008-06-27,2008-07-01,2008-07-03,2008-07-11,2008-07-25,2008-08-11
+2008-02-07,Rebound,DOW120,daily,True,DOW120,scenarios.html#DOW120-1,True,DOW120,scenarios.html#DOW120-1,False,,,False,,,2008-02-08,2008-02-12,2008-02-14,2008-02-22,2008-03-07,2008-03-25
+2007-11-26,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-12,True,DROP,scenarios.html#DROP-13,2007-11-27,2007-11-29,2007-12-03,2007-12-10,2007-12-24,2008-01-10
+2007-08-14,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-12,True,DROP,scenarios.html#DROP-13,2007-08-15,2007-08-17,2007-08-21,2007-08-28,2007-09-12,2007-09-27
+2007-03-28,Rebound,VIX120,daily,False,,,True,VIX120,scenarios.html#VIX120-1,False,,,False,,,2007-03-29,2007-04-02,2007-04-04,2007-04-12,2007-04-26,2007-05-11
+2006-12-14,Rebound,RETURN,event,False,,,True,RETURN,scenarios.html#RETURN-1,False,,,False,,,2006-12-15,2006-12-19,2006-12-21,2006-12-29,2007-01-17,2007-02-01
+2006-07-17,Rebound,SPX250,daily,False,,,True,SPX250,scenarios.html#SPX250-1,False,,,False,,,2006-07-18,2006-07-20,2006-07-24,2006-07-31,2006-08-14,2006-08-29
+2006-02-28,Rebound,FULL,monthly,True,FULL,scenarios.html#FULL-1,True,FULL,scenarios.html#FULL-1,False,,,False,,,2006-03-01,2006-03-03,2006-03-07,2006-03-14,2006-03-28,2006-04-12
+2005-10-31,Rebound,RELEASE,monthly,False,,,True,RELEASE,scenarios.html#RELEASE-1,False,,,False,,,2005-11-01,2005-11-03,2005-11-07,2005-11-14,2005-11-29,2005-12-14
+2005-05-10,Rebound,VIX120,daily,False,,,True,VIX120,scenarios.html#VIX120-1,False,,,False,,,2005-05-11,2005-05-13,2005-05-17,2005-05-24,2005-06-08,2005-06-23
+2004-08-31,Continue,FULL RELEASE,monthly,True,FULL,scenarios.html#FULL-1,True,RELEASE,scenarios.html#RELEASE-1,False,,,False,,,2004-09-01,2004-09-03,2004-09-08,2004-09-15,2004-09-29,2004-10-14
+2003-10-31,Rebound,INDUSTRY,monthly,False,,,True,INDUSTRY,scenarios.html#INDUSTRY-1,False,,,False,,,2003-11-03,2003-11-05,2003-11-07,2003-11-14,2003-12-01,2003-12-16
+2002-09-24,Rebound,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-12,False,,,2002-09-25,2002-09-27,2002-10-01,2002-10-08,2002-10-22,2002-11-06
+2002-09-19,Rebound,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-13,2002-09-20,2002-09-24,2002-09-26,2002-10-03,2002-10-17,2002-11-01
+2002-06-24,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-11,True,DROP,scenarios.html#DROP-13,2002-06-25,2002-06-27,2002-07-01,2002-07-09,2002-07-23,2002-08-07
+2001-09-19,Rebound,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-13,2001-09-20,2001-09-24,2001-09-26,2001-10-03,2001-10-17,2001-11-01
+2001-09-07,Rebound,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-11,False,,,2001-09-10,2001-09-18,2001-09-20,2001-09-27,2001-10-11,2001-10-26
+2001-07-24,Continue,SPX60,daily,False,,,True,SPX60,scenarios.html#SPX60-1,False,,,False,,,2001-07-25,2001-07-27,2001-07-31,2001-08-07,2001-08-21,2001-09-06
+2001-06-19,Rebound,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-12,2001-06-20,2001-06-22,2001-06-26,2001-07-03,2001-07-18,2001-08-02
+2001-03-30,Rebound,YIELDS,monthly,False,,,True,YIELDS,scenarios.html#YIELDS-1,False,,,False,,,2001-04-02,2001-04-04,2001-04-06,2001-04-16,2001-04-30,2001-05-15
+2001-03-12,Rebound,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-11,False,,,2001-03-13,2001-03-15,2001-03-19,2001-03-26,2001-04-09,2001-04-25
+2001-02-21,Worse,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-12,2001-02-22,2001-02-26,2001-02-28,2001-03-07,2001-03-21,2001-04-05
+2000-12-29,Continue,INDUSTRY,monthly,False,,,True,INDUSTRY,scenarios.html#INDUSTRY-1,False,,,False,,,2001-01-02,2001-01-04,2001-01-08,2001-01-16,2001-01-30,2001-02-14
+2000-10-11,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-11,True,DROP,scenarios.html#DROP-12,2000-10-12,2000-10-16,2000-10-18,2000-10-25,2000-11-08,2000-11-24
+2000-02-18,Rebound,SPX20,daily,False,,,True,SPX20,scenarios.html#SPX20-1,False,,,False,,,2000-02-22,2000-02-24,2000-02-28,2000-03-06,2000-03-20,2000-04-04
+1999-09-24,Rebound,FED_HIKE FED_TURN,event,True,FED_HIKE,scenarios.html#FED_HIKE-2,True,FED_TURN,scenarios.html#FED_TURN-1,False,,,False,,,1999-09-27,1999-09-29,1999-10-01,1999-10-08,1999-10-22,1999-11-08
+1998-12-31,Continue,YIELDS,monthly,False,,,True,YIELDS,scenarios.html#YIELDS-1,False,,,False,,,1999-01-04,1999-01-06,1999-01-08,1999-01-15,1999-02-01,1999-02-17
+1998-10-01,Rebound,SPX250,daily,False,,,True,SPX250,scenarios.html#SPX250-1,False,,,False,,,1998-10-02,1998-10-06,1998-10-08,1998-10-15,1998-10-29,1998-11-13
+1998-08-27,Continue,BOTH DOW120 DROP,daily,True,DOW120,scenarios.html#DOW120-1,False,,,True,BOTH,scenarios.html#BOTH-11,True,DROP,scenarios.html#DROP-12,1998-08-28,1998-09-01,1998-09-03,1998-09-11,1998-09-25,1998-10-12
+1997-10-27,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-10,True,DROP,scenarios.html#DROP-12,1997-10-28,1997-10-30,1997-11-03,1997-11-10,1997-11-24,1997-12-10
+1997-06-20,Rebound,FED_HIKE FED_TURN,event,True,FED_HIKE,scenarios.html#FED_HIKE-2,True,FED_TURN,scenarios.html#FED_TURN-1,False,,,False,,,1997-06-23,1997-06-25,1997-06-27,1997-07-07,1997-07-21,1997-08-05
+1996-01-12,Rebound,SPX20,daily,False,,,True,SPX20,scenarios.html#SPX20-1,False,,,False,,,1996-01-15,1996-01-17,1996-01-19,1996-01-26,1996-02-09,1996-02-27
+1994-05-31,Continue,DOW12,monthly,False,,,True,DOW12,scenarios.html#DOW12-1,False,,,False,,,1994-06-01,1994-06-03,1994-06-07,1994-06-14,1994-06-28,1994-07-14
+1994-05-03,Rebound,FED_HIKE,event,True,FED_HIKE,scenarios.html#FED_HIKE-2,False,,,False,,,False,,,1994-05-04,1994-05-06,1994-05-10,1994-05-17,1994-06-01,1994-06-16
+1993-11-30,Rebound,YIELDS,monthly,False,,,True,YIELDS,scenarios.html#YIELDS-1,False,,,False,,,1993-12-01,1993-12-03,1993-12-07,1993-12-14,1993-12-29,1994-01-13
+1990-09-17,Continue,SHAPE,daily,False,,,True,SHAPE,scenarios.html#SHAPE-1,False,,,False,,,1990-09-18,1990-09-20,1990-09-24,1990-10-01,1990-10-15,1990-10-30
+1990-08-21,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-10,True,DROP,scenarios.html#DROP-11,1990-08-22,1990-08-24,1990-08-28,1990-09-05,1990-09-19,1990-10-04
+1987-10-16,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-10,True,DROP,scenarios.html#DROP-11,1987-10-19,1987-10-21,1987-10-23,1987-10-30,1987-11-13,1987-12-01
+1986-12-15,Rebound,RETURN,event,False,,,True,RETURN,scenarios.html#RETURN-1,False,,,False,,,1986-12-16,1986-12-18,1986-12-22,1986-12-30,1987-01-14,1987-01-29
+1985-03-15,Rebound,SPX20,daily,False,,,True,SPX20,scenarios.html#SPX20-1,False,,,False,,,1985-03-18,1985-03-20,1985-03-22,1985-03-29,1985-04-15,1985-04-30
+1982-03-08,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-10,True,DROP,scenarios.html#DROP-11,1982-03-09,1982-03-11,1982-03-15,1982-03-22,1982-04-05,1982-04-21
+1981-09-08,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-10,True,DROP,scenarios.html#DROP-11,1981-09-09,1981-09-11,1981-09-15,1981-09-22,1981-10-06,1981-10-21
+1980-03-07,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-9,True,DROP,scenarios.html#DROP-11,1980-03-10,1980-03-12,1980-03-14,1980-03-21,1980-04-07,1980-04-22
+1979-10-25,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-9,True,DROP,scenarios.html#DROP-10,1979-10-26,1979-10-30,1979-11-01,1979-11-08,1979-11-23,1979-12-10
+1978-10-27,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-9,True,DROP,scenarios.html#DROP-10,1978-10-30,1978-11-01,1978-11-03,1978-11-10,1978-11-27,1978-12-12
+1975-08-29,Rebound,SHILLER12,monthly,False,,,True,SHILLER12,scenarios.html#SHILLER12-1,False,,,False,,,1975-09-02,1975-09-04,1975-09-08,1975-09-15,1975-09-29,1975-10-14
+1974-12-13,Rebound,RETURN,event,False,,,True,RETURN,scenarios.html#RETURN-1,False,,,False,,,1974-12-16,1974-12-18,1974-12-20,1974-12-30,1975-01-14,1975-01-29
+1974-12-05,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-9,True,DROP,scenarios.html#DROP-10,1974-12-06,1974-12-10,1974-12-12,1974-12-19,1975-01-06,1975-01-21
+1974-08-14,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-9,True,DROP,scenarios.html#DROP-10,1974-08-15,1974-08-19,1974-08-21,1974-08-28,1974-09-12,1974-09-27
+1974-04-24,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-8,True,DROP,scenarios.html#DROP-10,1974-04-25,1974-04-29,1974-05-01,1974-05-08,1974-05-22,1974-06-07
+1973-11-19,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-8,True,DROP,scenarios.html#DROP-9,1973-11-20,1973-11-23,1973-11-27,1973-12-04,1973-12-18,1974-01-04
+1973-06-25,Rebound,SPX20,daily,False,,,True,SPX20,scenarios.html#SPX20-1,False,,,False,,,1973-06-26,1973-06-28,1973-07-02,1973-07-10,1973-07-24,1973-08-08
+1972-12-20,Continue,SPXTURN,daily,False,,,True,SPXTURN,scenarios.html#SPXTURN-1,False,,,False,,,1972-12-21,1972-12-26,1972-12-29,1973-01-08,1973-01-22,1973-02-07
+1972-07-31,Rebound,DOW12,monthly,False,,,True,DOW12,scenarios.html#DOW12-1,False,,,False,,,1972-08-01,1972-08-03,1972-08-07,1972-08-14,1972-08-28,1972-09-13
+1970-04-28,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-8,True,DROP,scenarios.html#DROP-9,1970-04-29,1970-05-01,1970-05-05,1970-05-12,1970-05-26,1970-06-10
+1970-01-30,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-8,True,DROP,scenarios.html#DROP-9,1970-02-02,1970-02-04,1970-02-06,1970-02-13,1970-03-02,1970-03-17
+1969-11-19,Worse,SPXTURN,daily,False,,,True,SPXTURN,scenarios.html#SPXTURN-1,False,,,False,,,1969-11-20,1969-11-24,1969-11-26,1969-12-04,1969-12-18,1970-01-06
+1969-07-29,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-8,True,DROP,scenarios.html#DROP-9,1969-07-30,1969-08-01,1969-08-05,1969-08-12,1969-08-26,1969-09-11
+1969-03-28,Rebound,DOW12,monthly,False,,,True,DOW12,scenarios.html#DOW12-1,False,,,False,,,1969-04-01,1969-04-03,1969-04-08,1969-04-15,1969-04-29,1969-05-14
+1966-08-26,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-7,True,DROP,scenarios.html#DROP-9,1966-08-29,1966-08-31,1966-09-02,1966-09-12,1966-09-26,1966-10-11
+1966-05-17,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-7,True,DROP,scenarios.html#DROP-8,1966-05-18,1966-05-20,1966-05-24,1966-06-01,1966-06-15,1966-06-30
+1965-06-28,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-7,True,DROP,scenarios.html#DROP-8,1965-06-29,1965-07-01,1965-07-06,1965-07-13,1965-07-27,1965-08-11
+1962-05-11,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-7,True,DROP,scenarios.html#DROP-8,1962-05-14,1962-05-16,1962-05-18,1962-05-25,1962-06-11,1962-06-26
+1960-09-28,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-7,True,DROP,scenarios.html#DROP-8,1960-09-29,1960-10-03,1960-10-05,1960-10-12,1960-10-26,1960-11-11
+1958-12-15,Rebound,RETURN,event,False,,,True,RETURN,scenarios.html#RETURN-2,False,,,False,,,1958-12-16,1958-12-18,1958-12-22,1958-12-31,1959-01-15,1959-01-30
+1957-10-31,Continue,CYCLE,monthly,False,,,True,CYCLE,scenarios.html#CYCLE-1,False,,,False,,,1957-11-01,1957-11-06,1957-11-08,1957-11-15,1957-12-02,1957-12-17
+1957-10-10,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-6,True,DROP,scenarios.html#DROP-8,1957-10-11,1957-10-15,1957-10-17,1957-10-24,1957-11-08,1957-11-25
+1956-05-28,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-6,True,DROP,scenarios.html#DROP-7,1956-05-29,1956-06-01,1956-06-05,1956-06-12,1956-06-26,1956-07-12
+1955-10-11,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-6,True,DROP,scenarios.html#DROP-7,1955-10-12,1955-10-14,1955-10-18,1955-10-25,1955-11-09,1955-11-25
+1953-09-14,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-6,True,DROP,scenarios.html#DROP-7,1953-09-15,1953-09-17,1953-09-21,1953-09-28,1953-10-13,1953-10-28
+1952-02-29,Rebound,DOW12,monthly,False,,,True,DOW12,scenarios.html#DOW12-1,False,,,False,,,1952-03-03,1952-03-05,1952-03-07,1952-03-14,1952-03-28,1952-04-15
+1950-07-12,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-6,True,DROP,scenarios.html#DROP-7,1950-07-13,1950-07-17,1950-07-19,1950-07-26,1950-08-09,1950-08-24
+1948-11-29,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-5,True,DROP,scenarios.html#DROP-7,1948-11-30,1948-12-02,1948-12-06,1948-12-13,1948-12-27,1949-01-11
+1948-06-28,Worse,SPXTURN,daily,False,,,True,SPXTURN,scenarios.html#SPXTURN-1,False,,,False,,,1948-06-29,1948-07-01,1948-07-06,1948-07-13,1948-07-27,1948-08-11
+1948-02-04,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-5,True,DROP,scenarios.html#DROP-6,1948-02-05,1948-02-09,1948-02-11,1948-02-19,1948-03-05,1948-03-22
+1946-12-13,Rebound,RETURN,event,False,,,True,RETURN,scenarios.html#RETURN-2,False,,,False,,,1946-12-16,1946-12-18,1946-12-20,1946-12-30,1947-01-14,1947-01-29
+1946-09-03,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-5,True,DROP,scenarios.html#DROP-6,1946-09-04,1946-09-06,1946-09-10,1946-09-17,1946-10-01,1946-10-16
+1944-03-28,Rebound,SPXTURN,daily,False,,,True,SPXTURN,scenarios.html#SPXTURN-1,False,,,False,,,1944-03-29,1944-03-31,1944-04-04,1944-04-12,1944-04-26,1944-05-11
+1942-12-14,Rebound,RETURN,event,False,,,True,RETURN,scenarios.html#RETURN-2,False,,,False,,,1942-12-15,1942-12-17,1942-12-21,1942-12-29,1943-01-13,1943-01-28
+1942-03-06,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-5,True,DROP,scenarios.html#DROP-6,1942-03-09,1942-03-11,1942-03-13,1942-03-20,1942-04-06,1942-04-21
+1941-11-24,Worse,SHAPE,daily,False,,,True,SHAPE,scenarios.html#SHAPE-1,False,,,False,,,1941-11-25,1941-11-27,1941-12-01,1941-12-08,1941-12-22,1942-01-08
+1941-10-16,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-5,True,DROP,scenarios.html#DROP-6,1941-10-17,1941-10-21,1941-10-23,1941-10-30,1941-11-17,1941-12-03
+1941-02-14,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-4,True,DROP,scenarios.html#DROP-6,1941-02-17,1941-02-19,1941-02-21,1941-02-28,1941-03-14,1941-03-31
+1940-05-13,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-4,True,DROP,scenarios.html#DROP-5,1940-05-14,1940-05-16,1940-05-20,1940-05-27,1940-06-11,1940-06-26
+1939-08-21,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-4,True,DROP,scenarios.html#DROP-5,1939-08-22,1939-08-24,1939-08-28,1939-09-05,1939-09-19,1939-10-04
+1939-01-31,Continue,DOW12,monthly,False,,,True,DOW12,scenarios.html#DOW12-1,False,,,False,,,1939-02-01,1939-02-03,1939-02-07,1939-02-15,1939-03-02,1939-03-17
+1939-01-26,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-4,True,DROP,scenarios.html#DROP-5,1939-01-27,1939-01-31,1939-02-02,1939-02-09,1939-02-27,1939-03-14
+1938-09-26,Rebound,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-5,1938-09-27,1938-09-29,1938-10-03,1938-10-10,1938-10-25,1938-11-10
+1938-03-23,Rebound,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-4,False,,,1938-03-24,1938-03-28,1938-03-30,1938-04-06,1938-04-21,1938-05-06
+1938-03-18,Continue,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-5,1938-03-21,1938-03-23,1938-03-25,1938-04-01,1938-04-18,1938-05-03
+1937-12-13,Rebound,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-4,1937-12-14,1937-12-16,1937-12-20,1937-12-27,1938-01-10,1938-01-25
+1937-09-01,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-3,True,DROP,scenarios.html#DROP-4,1937-09-02,1937-09-07,1937-09-09,1937-09-16,1937-09-30,1937-10-18
+1937-05-18,Continue,SPX120,daily,True,SPX120,scenarios.html#SPX120-1,False,,,False,,,False,,,1937-05-19,1937-05-21,1937-05-25,1937-06-02,1937-06-16,1937-07-01
+1937-04-30,Continue,SPX60,daily,False,,,True,SPX60,scenarios.html#SPX60-1,False,,,False,,,1937-05-03,1937-05-05,1937-05-07,1937-05-14,1937-05-28,1937-06-15
+1937-04-07,Continue,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-3,True,DROP,scenarios.html#DROP-4,1937-04-08,1937-04-12,1937-04-14,1937-04-21,1937-05-05,1937-05-20
+1936-04-29,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-3,True,DROP,scenarios.html#DROP-4,1936-04-30,1936-05-04,1936-05-06,1936-05-13,1936-05-27,1936-06-11
+1935-03-12,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-3,True,DROP,scenarios.html#DROP-4,1935-03-13,1935-03-15,1935-03-19,1935-03-26,1935-04-09,1935-04-25
+1934-07-25,Continue,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-3,1934-07-26,1934-07-30,1934-08-01,1934-08-08,1934-08-22,1934-09-07
+1934-05-07,Rebound,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-3,False,,,1934-05-08,1934-05-10,1934-05-14,1934-05-21,1934-06-05,1934-06-20
+1934-03-19,Continue,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-3,1934-03-20,1934-03-22,1934-03-26,1934-04-03,1934-04-17,1934-05-02
+1933-11-29,Rebound,SHILLER12,monthly,False,,,True,SHILLER12,scenarios.html#SHILLER12-1,False,,,False,,,1933-12-01,1933-12-05,1933-12-07,1933-12-14,1933-12-29,1934-01-16
+1933-10-18,Rebound,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-2,False,,,1933-10-19,1933-10-23,1933-10-25,1933-11-01,1933-11-16,1933-12-04
+1933-07-31,Rebound,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-3,1933-08-01,1933-08-03,1933-08-07,1933-08-14,1933-08-28,1933-09-13
+1933-02-16,Rebound,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-2,False,,,1933-02-17,1933-02-21,1933-02-24,1933-03-03,1933-03-28,1933-04-12
+1933-02-02,Continue,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-3,1933-02-03,1933-02-07,1933-02-09,1933-02-17,1933-03-15,1933-03-30
+1932-10-05,Continue,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-3,1932-10-06,1932-10-10,1932-10-13,1932-10-20,1932-11-03,1932-11-21
+1932-06-13,Rebound,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-2,1932-06-14,1932-06-16,1932-06-20,1932-06-27,1932-07-12,1932-07-27
+1932-03-31,Worse,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-2,False,,,1932-04-01,1932-04-05,1932-04-07,1932-04-14,1932-04-28,1932-05-13
+1932-03-16,Worse,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-2,1932-03-17,1932-03-21,1932-03-23,1932-03-31,1932-04-14,1932-04-29
+1931-12-14,Rebound,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-2,False,,,1931-12-15,1931-12-17,1931-12-21,1931-12-29,1932-01-13,1932-01-28
+1931-11-23,Continue,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-2,1931-11-24,1931-11-27,1931-12-01,1931-12-08,1931-12-22,1932-01-08
+1931-11-20,Continue,SPXTURN,daily,False,,,True,SPXTURN,scenarios.html#SPXTURN-1,False,,,False,,,1931-11-23,1931-11-25,1931-11-30,1931-12-07,1931-12-21,1932-01-07
+1931-09-14,Worse,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-2,False,,,1931-09-15,1931-09-17,1931-09-21,1931-09-28,1931-10-13,1931-10-28
+1931-07-29,Continue,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-2,1931-07-30,1931-08-03,1931-08-05,1931-08-12,1931-08-26,1931-09-11
+1931-04-17,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-1,True,DROP,scenarios.html#DROP-2,1931-04-20,1931-04-22,1931-04-24,1931-05-01,1931-05-15,1931-06-01
+1930-12-29,Rebound,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-1,1930-12-30,1931-01-02,1931-01-06,1931-01-13,1931-01-27,1931-02-11
+1930-09-29,Worse,BOTH,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-1,False,,,1930-09-30,1930-10-02,1930-10-06,1930-10-14,1930-10-28,1930-11-13
+1930-09-26,Worse,DROP,daily,False,,,False,,,False,,,True,DROP,scenarios.html#DROP-1,1930-09-29,1930-10-01,1930-10-03,1930-10-10,1930-10-27,1930-11-12
+1930-05-05,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-1,True,DROP,scenarios.html#DROP-1,1930-05-06,1930-05-08,1930-05-12,1930-05-19,1930-06-03,1930-06-18
+1929-10-04,Worse,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-1,True,DROP,scenarios.html#DROP-1,1929-10-07,1929-10-09,1929-10-11,1929-10-18,1929-11-04,1929-11-20
+1928-06-11,Rebound,BOTH DROP,daily,False,,,False,,,True,BOTH,scenarios.html#BOTH-1,True,DROP,scenarios.html#DROP-1,1928-06-12,1928-06-14,1928-06-18,1928-06-25,1928-07-10,1928-07-25

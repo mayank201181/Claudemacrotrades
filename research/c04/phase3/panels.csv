@@ -1,0 +1,12 @@
+panel,label,fields,blocks,first_complete,last_eligible,calendar_months,comparable,missing_months,overlap,other_era,selected,missing_today,features
+FULL,Full macro state,16,9,2003-01,2025-04,1871,263,1593,15,0,5,,ip us_cli g7_cli cpi delta_cpi jobless fed delta_fed tips slope paper fiscal cape eps usd oil
+RANK,"Same inputs, percentile gaps",16,9,2003-01,2025-04,1871,263,1593,15,0,5,,ip us_cli g7_cli cpi delta_cpi jobless fed delta_fed tips slope paper fiscal cape eps usd oil
+CORPORATE,Corporate spread and risk premium,18,9,2003-01,2025-04,1871,263,1593,15,0,5,,ip us_cli g7_cli cpi delta_cpi jobless fed delta_fed tips slope paper gz ebp fiscal cape eps usd oil
+EX_VAL,Without valuation or earnings,14,8,2003-01,2025-04,1871,263,1593,15,0,5,,ip us_cli g7_cli cpi delta_cpi jobless fed delta_fed tips slope paper fiscal usd oil
+RELEASE,First-edition activity and prices,13,7,2003-01,2025-04,1871,263,1600,8,0,5,,vintage_ip us_cli g7_cli vintage_cpi vintage_delta vintage_unemp fed delta_fed tips slope paper usd oil
+CYCLE,Postwar cycle,9,6,1955-03,2025-04,1871,841,1014,16,0,5,,ip cpi delta_cpi jobless effr delta_effr real front cp_rank
+INDUSTRY,"Production, prices and finance",7,5,1925-01,2025-04,1871,1203,651,17,0,5,,ip cpi delta_cpi real cp_rank cape eps
+LONG,Inflation and valuation,5,3,1881-02,2025-04,1871,1713,141,17,0,5,,cpi delta_cpi real cape eps
+YIELDS,Earnings yield and long rate,2,2,1871-04,2025-04,1871,1849,3,19,0,5,,long ey
+EARLY,Before the production series,5,3,1881-02,1920-02,1871,451,141,17,1262,5,,cpi delta_cpi real cape eps
+PRE_FEDFUNDS,Industry before effective funds,7,5,1925-01,1954-08,1871,356,651,17,847,5,,ip cpi delta_cpi real cp_rank cape eps

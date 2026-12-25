@@ -1,0 +1,172 @@
+chart,title,category,rank,role,label,start,match,through,clock,figure
+UK_RAIL,Britain · rail · two clocks,Stage and price,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#UK_RAIL
+UK_RAIL,Britain · rail · two clocks,Stage and price,1,historical,Closest,1846-02-28,1847-02-28,1850-02-28,Months from comparison,boom_stage.html#UK_RAIL
+UK_RAIL,Britain · rail · two clocks,Stage and price,2,historical,Marker,1844-08-31,1845-08-31,1848-08-31,Months from comparison,boom_stage.html#UK_RAIL
+UK_RAIL-BOE_SHARES_M,Britain · rail · British shares,Stage · UK_RAIL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#UK_RAIL-BOE_SHARES_M
+UK_RAIL-BOE_SHARES_M,Britain · rail · British shares,Stage · UK_RAIL,1,historical,Closest,1846-02-28,1847-02-28,1850-02-28,Months from comparison,boom_stage.html#UK_RAIL-BOE_SHARES_M
+UK_RAIL-UK_DISC_BANK_M,Britain · rail · Bill less Bank Rate,Stage · UK_RAIL,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#UK_RAIL-UK_DISC_BANK_M
+UK_RAIL-UK_DISC_BANK_M,Britain · rail · Bill less Bank Rate,Stage · UK_RAIL,1,historical,Closest,1846-02-28,1847-02-28,1850-02-28,Months from comparison,boom_stage.html#UK_RAIL-UK_DISC_BANK_M
+UK_RAIL-BOE_CONSOL_M,Britain · rail · Consol yield,Stage · UK_RAIL,0,current,Current,2025-12-31,2026-12-10,2026-12-10,Months from comparison,boom_stage.html#UK_RAIL-BOE_CONSOL_M
+UK_RAIL-BOE_CONSOL_M,Britain · rail · Consol yield,Stage · UK_RAIL,1,historical,Closest,1846-02-28,1847-02-28,1850-02-28,Months from comparison,boom_stage.html#UK_RAIL-BOE_CONSOL_M
+UK_RAIL-BOE_BANK_M,Britain · rail · Bank Rate,Stage · UK_RAIL,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#UK_RAIL-BOE_BANK_M
+UK_RAIL-BOE_BANK_M,Britain · rail · Bank Rate,Stage · UK_RAIL,1,historical,Closest,1846-02-28,1847-02-28,1850-02-28,Months from comparison,boom_stage.html#UK_RAIL-BOE_BANK_M
+UK_RAIL-GBPUSD_M,Britain · rail · GBP/USD,Stage · UK_RAIL,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#UK_RAIL-GBPUSD_M
+UK_RAIL-GBPUSD_M,Britain · rail · GBP/USD,Stage · UK_RAIL,1,historical,Closest,1846-02-28,1847-02-28,1850-02-28,Months from comparison,boom_stage.html#UK_RAIL-GBPUSD_M
+US_RAIL,US · rail · two clocks,Stage and price,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_RAIL
+US_RAIL,US · rail · two clocks,Stage and price,1,historical,Closest,1870-11-30,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL
+US_RAIL,US · rail · two clocks,Stage and price,2,historical,Marker,1870-12-31,1871-12-31,1874-12-31,Months from comparison,boom_stage.html#US_RAIL
+US_RAIL-USH_RAIL_SHARES_M,US · rail · US rail shares,Stage · US_RAIL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_RAIL-USH_RAIL_SHARES_M
+US_RAIL-USH_RAIL_SHARES_M,US · rail · US rail shares,Stage · US_RAIL,1,historical,Closest,1870-11-30,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-USH_RAIL_SHARES_M
+US_RAIL-SHILLER,US · rail · US equity composite,Stage · US_RAIL,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_RAIL-SHILLER
+US_RAIL-SHILLER,US · rail · US equity composite,Stage · US_RAIL,1,historical,Closest,1871-01-31,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-SHILLER
+US_RAIL-USH_RAIL_BONDS_M,US · rail · US rail bonds,Stage · US_RAIL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_RAIL-USH_RAIL_BONDS_M
+US_RAIL-USH_RAIL_BONDS_M,US · rail · US rail bonds,Stage · US_RAIL,1,historical,Closest,1870-11-30,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-USH_RAIL_BONDS_M
+US_RAIL-US_RAIL_RAW_M,US · rail · Long rail yield,Stage · US_RAIL,0,current,Current,2025-10-31,2026-10-31,2026-10-31,Months from comparison,boom_stage.html#US_RAIL-US_RAIL_RAW_M
+US_RAIL-US_RAIL_RAW_M,US · rail · Long rail yield,Stage · US_RAIL,1,historical,Closest,1870-11-30,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-US_RAIL_RAW_M
+US_RAIL-US_CP_RAIL_M,US · rail · Paper less rail yield,Stage · US_RAIL,0,current,Current,2025-10-31,2026-10-31,2026-10-31,Months from comparison,boom_stage.html#US_RAIL-US_CP_RAIL_M
+US_RAIL-US_CP_RAIL_M,US · rail · Paper less rail yield,Stage · US_RAIL,1,historical,Closest,1870-11-30,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-US_CP_RAIL_M
+US_RAIL-LONG,US · rail · US long yield,Stage · US_RAIL,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_RAIL-LONG
+US_RAIL-LONG,US · rail · US long yield,Stage · US_RAIL,1,historical,Closest,1871-01-31,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-LONG
+US_RAIL-USH_CALL_M,US · rail · Call money,Stage · US_RAIL,0,current,Current,2025-10-31,2026-10-31,2026-10-31,Months from comparison,boom_stage.html#US_RAIL-USH_CALL_M
+US_RAIL-USH_CALL_M,US · rail · Call money,Stage · US_RAIL,1,historical,Closest,1870-11-30,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-USH_CALL_M
+US_RAIL-USDGBP_M,US · rail · USD in sterling,Stage · US_RAIL,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_RAIL-USDGBP_M
+US_RAIL-USDGBP_M,US · rail · USD in sterling,Stage · US_RAIL,1,historical,Closest,1870-11-30,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-USDGBP_M
+US_RAIL-BOE_SHARES_M,US · rail · British shares,Stage · US_RAIL,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_RAIL-BOE_SHARES_M
+US_RAIL-BOE_SHARES_M,US · rail · British shares,Stage · US_RAIL,1,historical,Closest,1870-11-30,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-BOE_SHARES_M
+US_RAIL-BOE_CONSOL_M,US · rail · Consol yield,Stage · US_RAIL,0,current,Current,2025-12-31,2026-12-10,2026-12-10,Months from comparison,boom_stage.html#US_RAIL-BOE_CONSOL_M
+US_RAIL-BOE_CONSOL_M,US · rail · Consol yield,Stage · US_RAIL,1,historical,Closest,1870-11-30,1871-11-30,1874-11-30,Months from comparison,boom_stage.html#US_RAIL-BOE_CONSOL_M
+US_POWER_AUTO,US · power and autos · two clocks,Stage and price,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_POWER_AUTO
+US_POWER_AUTO,US · power and autos · two clocks,Stage and price,1,historical,Closest,1925-05-29,1926-05-28,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO
+US_POWER_AUTO,US · power and autos · two clocks,Stage and price,2,historical,Marker,1927-03-31,1928-03-31,1931-03-31,Months from comparison,boom_stage.html#US_POWER_AUTO
+US_POWER_AUTO-DOW,US · power and autos · Dow incl. predecessor,Stage · US_POWER_AUTO,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_POWER_AUTO-DOW
+US_POWER_AUTO-DOW,US · power and autos · Dow incl. predecessor,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-29,1926-05-28,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-DOW
+US_POWER_AUTO-SHILLER,US · power and autos · US equity composite,Stage · US_POWER_AUTO,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_POWER_AUTO-SHILLER
+US_POWER_AUTO-SHILLER,US · power and autos · US equity composite,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-31,1926-05-31,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-SHILLER
+US_POWER_AUTO-US_RAIL_GOV_M,US · power and autos · Rail credit gap,Stage · US_POWER_AUTO,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_POWER_AUTO-US_RAIL_GOV_M
+US_POWER_AUTO-US_RAIL_GOV_M,US · power and autos · Rail credit gap,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-31,1926-05-31,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-US_RAIL_GOV_M
+US_POWER_AUTO-RAIL_GOV,US · power and autos · Adjusted rail gap,Stage · US_POWER_AUTO,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_POWER_AUTO-RAIL_GOV
+US_POWER_AUTO-RAIL_GOV,US · power and autos · Adjusted rail gap,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-31,1926-05-31,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-RAIL_GOV
+US_POWER_AUTO-CP_GOV,US · power and autos · Paper less short US government,Stage · US_POWER_AUTO,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_POWER_AUTO-CP_GOV
+US_POWER_AUTO-CP_GOV,US · power and autos · Paper less short US government,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-31,1926-05-31,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-CP_GOV
+US_POWER_AUTO-US_LONG_M,US · power and autos · US long Treasuries,Stage · US_POWER_AUTO,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_POWER_AUTO-US_LONG_M
+US_POWER_AUTO-US_LONG_M,US · power and autos · US long Treasuries,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-31,1926-05-31,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-US_LONG_M
+US_POWER_AUTO-USH_CALL_M,US · power and autos · Call money,Stage · US_POWER_AUTO,0,current,Current,2025-10-31,2026-10-31,2026-10-31,Months from comparison,boom_stage.html#US_POWER_AUTO-USH_CALL_M
+US_POWER_AUTO-USH_CALL_M,US · power and autos · Call money,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-31,1926-05-31,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-USH_CALL_M
+US_POWER_AUTO-USDGBP_M,US · power and autos · USD in sterling,Stage · US_POWER_AUTO,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_POWER_AUTO-USDGBP_M
+US_POWER_AUTO-USDGBP_M,US · power and autos · USD in sterling,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-31,1926-05-31,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-USDGBP_M
+US_POWER_AUTO-CAPE,US · power and autos · Shiller CAPE,Stage · US_POWER_AUTO,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_POWER_AUTO-CAPE
+US_POWER_AUTO-CAPE,US · power and autos · Shiller CAPE,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-31,1926-05-31,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-CAPE
+US_POWER_AUTO-EARN,US · power and autos · US index earnings,Stage · US_POWER_AUTO,0,current,Current,2025-09-30,2026-09-30,2026-09-30,Months from comparison,boom_stage.html#US_POWER_AUTO-EARN
+US_POWER_AUTO-EARN,US · power and autos · US index earnings,Stage · US_POWER_AUTO,1,historical,Closest,1925-05-31,1926-05-31,1929-05-31,Months from comparison,boom_stage.html#US_POWER_AUTO-EARN
+JP_PROPERTY,Japan · property · two clocks,Stage and price,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#JP_PROPERTY
+JP_PROPERTY,Japan · property · two clocks,Stage and price,1,historical,Closest,1986-12-27,1987-12-28,1990-12-28,Months from comparison,boom_stage.html#JP_PROPERTY
+JP_PROPERTY,Japan · property · two clocks,Stage and price,2,historical,Marker,1988-12-28,1989-12-29,1992-12-30,Months from comparison,boom_stage.html#JP_PROPERTY
+JP_PROPERTY-N225,Japan · property · Nikkei 225,Stage · JP_PROPERTY,0,current,Current,2025-12-30,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#JP_PROPERTY-N225
+JP_PROPERTY-N225,Japan · property · Nikkei 225,Stage · JP_PROPERTY,1,historical,Closest,1986-12-27,1987-12-28,1990-12-28,Months from comparison,boom_stage.html#JP_PROPERTY-N225
+JP_PROPERTY-JP_CD_TBILL_M,Japan · property · Japan CD less bill,Stage · JP_PROPERTY,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#JP_PROPERTY-JP_CD_TBILL_M
+JP_PROPERTY-JP_CD_TBILL_M,Japan · property · Japan CD less bill,Stage · JP_PROPERTY,1,historical,Closest,1986-12-31,1987-12-31,1990-12-31,Months from comparison,boom_stage.html#JP_PROPERTY-JP_CD_TBILL_M
+JP_PROPERTY-JP10Y,Japan · property · Japan 10Y,Stage · JP_PROPERTY,0,current,Current,2025-12-30,2026-12-11,2026-12-11,Months from comparison,boom_stage.html#JP_PROPERTY-JP10Y
+JP_PROPERTY-JP10Y,Japan · property · Japan 10Y,Stage · JP_PROPERTY,1,historical,Closest,1986-12-27,1987-12-28,1990-12-28,Months from comparison,boom_stage.html#JP_PROPERTY-JP10Y
+JP_PROPERTY-JP_CALL_M,Japan · property · Japan call rate,Stage · JP_PROPERTY,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#JP_PROPERTY-JP_CALL_M
+JP_PROPERTY-JP_CALL_M,Japan · property · Japan call rate,Stage · JP_PROPERTY,1,historical,Closest,1986-12-31,1987-12-31,1990-12-31,Months from comparison,boom_stage.html#JP_PROPERTY-JP_CALL_M
+JP_PROPERTY-JP_DISCOUNT_M,Japan · property · BoJ discount rate,Stage · JP_PROPERTY,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#JP_PROPERTY-JP_DISCOUNT_M
+JP_PROPERTY-JP_DISCOUNT_M,Japan · property · BoJ discount rate,Stage · JP_PROPERTY,1,historical,Closest,1986-12-31,1987-12-31,1990-12-31,Months from comparison,boom_stage.html#JP_PROPERTY-JP_DISCOUNT_M
+JP_PROPERTY-USDJPY_M,Japan · property · USD/JPY,Stage · JP_PROPERTY,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#JP_PROPERTY-USDJPY_M
+JP_PROPERTY-USDJPY_M,Japan · property · USD/JPY,Stage · JP_PROPERTY,1,historical,Closest,1986-12-31,1987-12-31,1990-12-31,Months from comparison,boom_stage.html#JP_PROPERTY-USDJPY_M
+JP_PROPERTY-SPX,Japan · property · S&P 500,Stage · JP_PROPERTY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#JP_PROPERTY-SPX
+JP_PROPERTY-SPX,Japan · property · S&P 500,Stage · JP_PROPERTY,1,historical,Closest,1986-12-31,1987-12-31,1990-12-31,Months from comparison,boom_stage.html#JP_PROPERTY-SPX
+JP_PROPERTY-GZ_SPREAD,Japan · property · GZ corporate spread,Stage · JP_PROPERTY,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#JP_PROPERTY-GZ_SPREAD
+JP_PROPERTY-GZ_SPREAD,Japan · property · GZ corporate spread,Stage · JP_PROPERTY,1,historical,Closest,1986-12-31,1987-12-31,1990-12-31,Months from comparison,boom_stage.html#JP_PROPERTY-GZ_SPREAD
+JP_PROPERTY-US10Y,Japan · property · US 10Y,Stage · JP_PROPERTY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#JP_PROPERTY-US10Y
+JP_PROPERTY-US10Y,Japan · property · US 10Y,Stage · JP_PROPERTY,1,historical,Closest,1986-12-31,1987-12-31,1990-12-31,Months from comparison,boom_stage.html#JP_PROPERTY-US10Y
+JP_PROPERTY-DXY,Japan · property · US Dollar Index,Stage · JP_PROPERTY,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#JP_PROPERTY-DXY
+JP_PROPERTY-DXY,Japan · property · US Dollar Index,Stage · JP_PROPERTY,1,historical,Closest,1986-12-31,1987-12-31,1990-12-31,Months from comparison,boom_stage.html#JP_PROPERTY-DXY
+US_TELECOM,US · telecoms · two clocks,Stage and price,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_TELECOM
+US_TELECOM,US · telecoms · two clocks,Stage and price,1,historical,Closest,1999-10-29,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM
+US_TELECOM,US · telecoms · two clocks,Stage and price,2,historical,Marker,1999-03-31,2000-03-31,2003-03-31,Months from comparison,boom_stage.html#US_TELECOM
+US_TELECOM-NDX,US · telecoms · Nasdaq 100,Stage · US_TELECOM,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_TELECOM-NDX
+US_TELECOM-NDX,US · telecoms · Nasdaq 100,Stage · US_TELECOM,1,historical,Closest,1999-10-29,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-NDX
+US_TELECOM-SPX,US · telecoms · S&P 500,Stage · US_TELECOM,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_TELECOM-SPX
+US_TELECOM-SPX,US · telecoms · S&P 500,Stage · US_TELECOM,1,historical,Closest,1999-10-29,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-SPX
+US_TELECOM-SOX,US · telecoms · Philadelphia semis,Stage · US_TELECOM,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_TELECOM-SOX
+US_TELECOM-SOX,US · telecoms · Philadelphia semis,Stage · US_TELECOM,1,historical,Closest,1999-10-29,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-SOX
+US_TELECOM-BKX,US · telecoms · US banks,Stage · US_TELECOM,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_TELECOM-BKX
+US_TELECOM-BKX,US · telecoms · US banks,Stage · US_TELECOM,1,historical,Closest,1999-10-29,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-BKX
+US_TELECOM-GZ_SPREAD,US · telecoms · GZ corporate spread,Stage · US_TELECOM,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_TELECOM-GZ_SPREAD
+US_TELECOM-GZ_SPREAD,US · telecoms · GZ corporate spread,Stage · US_TELECOM,1,historical,Closest,1999-10-31,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-GZ_SPREAD
+US_TELECOM-EBP,US · telecoms · Excess bond premium,Stage · US_TELECOM,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_TELECOM-EBP
+US_TELECOM-EBP,US · telecoms · Excess bond premium,Stage · US_TELECOM,1,historical,Closest,1999-10-31,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-EBP
+US_TELECOM-CP_GOV,US · telecoms · Paper less short US government,Stage · US_TELECOM,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_TELECOM-CP_GOV
+US_TELECOM-CP_GOV,US · telecoms · Paper less short US government,Stage · US_TELECOM,1,historical,Closest,1999-10-31,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-CP_GOV
+US_TELECOM-US10Y,US · telecoms · US 10Y,Stage · US_TELECOM,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_TELECOM-US10Y
+US_TELECOM-US10Y,US · telecoms · US 10Y,Stage · US_TELECOM,1,historical,Closest,1999-10-29,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-US10Y
+US_TELECOM-US2Y10Y,US · telecoms · US 2s10s,Stage · US_TELECOM,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_TELECOM-US2Y10Y
+US_TELECOM-US2Y10Y,US · telecoms · US 2s10s,Stage · US_TELECOM,1,historical,Closest,1999-10-29,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-US2Y10Y
+US_TELECOM-DXY,US · telecoms · US Dollar Index,Stage · US_TELECOM,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_TELECOM-DXY
+US_TELECOM-DXY,US · telecoms · US Dollar Index,Stage · US_TELECOM,1,historical,Closest,1999-10-29,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-DXY
+US_TELECOM-VIX,US · telecoms · VIX,Stage · US_TELECOM,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_TELECOM-VIX
+US_TELECOM-VIX,US · telecoms · VIX,Stage · US_TELECOM,1,historical,Closest,1999-10-29,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-VIX
+US_TELECOM-CAPE,US · telecoms · Shiller CAPE,Stage · US_TELECOM,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_TELECOM-CAPE
+US_TELECOM-CAPE,US · telecoms · Shiller CAPE,Stage · US_TELECOM,1,historical,Closest,1999-10-31,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-CAPE
+US_TELECOM-EARN,US · telecoms · US index earnings,Stage · US_TELECOM,0,current,Current,2025-09-30,2026-09-30,2026-09-30,Months from comparison,boom_stage.html#US_TELECOM-EARN
+US_TELECOM-EARN,US · telecoms · US index earnings,Stage · US_TELECOM,1,historical,Closest,1999-10-31,2000-10-31,2003-10-31,Months from comparison,boom_stage.html#US_TELECOM-EARN
+CN_INFRA,China · infrastructure · two clocks,Stage and price,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#CN_INFRA
+CN_INFRA,China · infrastructure · two clocks,Stage and price,1,historical,Closest,2012-07-31,2013-07-31,2016-07-29,Months from comparison,boom_stage.html#CN_INFRA
+CN_INFRA,China · infrastructure · two clocks,Stage and price,2,historical,Marker,2007-11-30,2008-11-28,2011-11-30,Months from comparison,boom_stage.html#CN_INFRA
+CN_INFRA-SHCOMP,China · infrastructure · Shanghai Composite,Stage · CN_INFRA,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#CN_INFRA-SHCOMP
+CN_INFRA-SHCOMP,China · infrastructure · Shanghai Composite,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-29,Months from comparison,boom_stage.html#CN_INFRA-SHCOMP
+CN_INFRA-HSCEI,China · infrastructure · China enterprises,Stage · CN_INFRA,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#CN_INFRA-HSCEI
+CN_INFRA-HSCEI,China · infrastructure · China enterprises,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-29,Months from comparison,boom_stage.html#CN_INFRA-HSCEI
+CN_INFRA-CN3M_IB_M,China · infrastructure · China 3M interbank,Stage · CN_INFRA,0,current,Current,2025-10-31,2026-10-31,2026-10-31,Months from comparison,boom_stage.html#CN_INFRA-CN3M_IB_M
+CN_INFRA-CN3M_IB_M,China · infrastructure · China 3M interbank,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-31,Months from comparison,boom_stage.html#CN_INFRA-CN3M_IB_M
+CN_INFRA-CN_REPO7_M,China · infrastructure · Seven-day repo,Stage · CN_INFRA,0,current,Current,2025-10-31,2026-10-31,2026-10-31,Months from comparison,boom_stage.html#CN_INFRA-CN_REPO7_M
+CN_INFRA-CN_REPO7_M,China · infrastructure · Seven-day repo,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-31,Months from comparison,boom_stage.html#CN_INFRA-CN_REPO7_M
+CN_INFRA-CN1Y_LOAN_M,China · infrastructure · China 1Y loan rate,Stage · CN_INFRA,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#CN_INFRA-CN1Y_LOAN_M
+CN_INFRA-CN1Y_LOAN_M,China · infrastructure · China 1Y loan rate,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-31,Months from comparison,boom_stage.html#CN_INFRA-CN1Y_LOAN_M
+CN_INFRA-USDCNY_M,China · infrastructure · USD/CNY,Stage · CN_INFRA,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#CN_INFRA-USDCNY_M
+CN_INFRA-USDCNY_M,China · infrastructure · USD/CNY,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-31,Months from comparison,boom_stage.html#CN_INFRA-USDCNY_M
+CN_INFRA-SPX,China · infrastructure · S&P 500,Stage · CN_INFRA,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#CN_INFRA-SPX
+CN_INFRA-SPX,China · infrastructure · S&P 500,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-29,Months from comparison,boom_stage.html#CN_INFRA-SPX
+CN_INFRA-COPPER,China · infrastructure · Copper front,Stage · CN_INFRA,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#CN_INFRA-COPPER
+CN_INFRA-COPPER,China · infrastructure · Copper front,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-29,Months from comparison,boom_stage.html#CN_INFRA-COPPER
+CN_INFRA-AUDUSD,China · infrastructure · AUD/USD,Stage · CN_INFRA,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#CN_INFRA-AUDUSD
+CN_INFRA-AUDUSD,China · infrastructure · AUD/USD,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-29,Months from comparison,boom_stage.html#CN_INFRA-AUDUSD
+CN_INFRA-DXY,China · infrastructure · US Dollar Index,Stage · CN_INFRA,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#CN_INFRA-DXY
+CN_INFRA-DXY,China · infrastructure · US Dollar Index,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-29,Months from comparison,boom_stage.html#CN_INFRA-DXY
+CN_INFRA-GZ_SPREAD,China · infrastructure · GZ corporate spread,Stage · CN_INFRA,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#CN_INFRA-GZ_SPREAD
+CN_INFRA-GZ_SPREAD,China · infrastructure · GZ corporate spread,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-31,Months from comparison,boom_stage.html#CN_INFRA-GZ_SPREAD
+CN_INFRA-US10Y,China · infrastructure · US 10Y,Stage · CN_INFRA,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#CN_INFRA-US10Y
+CN_INFRA-US10Y,China · infrastructure · US 10Y,Stage · CN_INFRA,1,historical,Closest,2012-07-31,2013-07-31,2016-07-29,Months from comparison,boom_stage.html#CN_INFRA-US10Y
+US_SHALE,US · shale · two clocks,Stage and price,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE
+US_SHALE,US · shale · two clocks,Stage and price,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE
+US_SHALE,US · shale · two clocks,Stage and price,2,historical,Marker,2013-11-29,2014-11-28,2017-11-30,Months from comparison,boom_stage.html#US_SHALE
+US_SHALE-XOP,US · shale · US oil producers,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-XOP
+US_SHALE-XOP,US · shale · US oil producers,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-XOP
+US_SHALE-SPX,US · shale · S&P 500,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-SPX
+US_SHALE-SPX,US · shale · S&P 500,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-SPX
+US_SHALE-XLE,US · shale · US energy,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-XLE
+US_SHALE-XLE,US · shale · US energy,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-XLE
+US_SHALE-WTI,US · shale · WTI adjusted,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-WTI
+US_SHALE-WTI,US · shale · WTI adjusted,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-WTI
+US_SHALE-BRENT,US · shale · Brent front,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-BRENT
+US_SHALE-BRENT,US · shale · Brent front,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-BRENT
+US_SHALE-GZ_SPREAD,US · shale · GZ corporate spread,Stage · US_SHALE,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_SHALE-GZ_SPREAD
+US_SHALE-GZ_SPREAD,US · shale · GZ corporate spread,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-30,Months from comparison,boom_stage.html#US_SHALE-GZ_SPREAD
+US_SHALE-EBP,US · shale · Excess bond premium,Stage · US_SHALE,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_SHALE-EBP
+US_SHALE-EBP,US · shale · Excess bond premium,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-30,Months from comparison,boom_stage.html#US_SHALE-EBP
+US_SHALE-CP_GOV,US · shale · Paper less short US government,Stage · US_SHALE,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_SHALE-CP_GOV
+US_SHALE-CP_GOV,US · shale · Paper less short US government,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-30,Months from comparison,boom_stage.html#US_SHALE-CP_GOV
+US_SHALE-HYG,US · shale · US HY fund price,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-HYG
+US_SHALE-HYG,US · shale · US HY fund price,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-HYG
+US_SHALE-LQD,US · shale · US IG fund price,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-LQD
+US_SHALE-LQD,US · shale · US IG fund price,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-LQD
+US_SHALE-US10Y,US · shale · US 10Y,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-US10Y
+US_SHALE-US10Y,US · shale · US 10Y,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-US10Y
+US_SHALE-US2Y10Y,US · shale · US 2s10s,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-US2Y10Y
+US_SHALE-US2Y10Y,US · shale · US 2s10s,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-US2Y10Y
+US_SHALE-DXY,US · shale · US Dollar Index,Stage · US_SHALE,0,current,Current,2025-12-31,2026-12-14,2026-12-14,Months from comparison,boom_stage.html#US_SHALE-DXY
+US_SHALE-DXY,US · shale · US Dollar Index,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-29,Months from comparison,boom_stage.html#US_SHALE-DXY
+US_SHALE-CAPE,US · shale · Shiller CAPE,Stage · US_SHALE,0,current,Current,2025-11-30,2026-11-30,2026-11-30,Months from comparison,boom_stage.html#US_SHALE-CAPE
+US_SHALE-CAPE,US · shale · Shiller CAPE,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-30,Months from comparison,boom_stage.html#US_SHALE-CAPE
+US_SHALE-EARN,US · shale · US index earnings,Stage · US_SHALE,0,current,Current,2025-09-30,2026-09-30,2026-09-30,Months from comparison,boom_stage.html#US_SHALE-EARN
+US_SHALE-EARN,US · shale · US index earnings,Stage · US_SHALE,1,historical,Closest,2013-09-30,2014-09-30,2017-09-30,Months from comparison,boom_stage.html#US_SHALE-EARN

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historical paths</title>
+<style>
+:root{color-scheme:light;--ink:#102537;--text:#465f72;--rule:#d5e2e9;--green:#00674f}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;font:15px/1.43 system-ui,sans-serif;color:var(--ink)}
+main{max-width:830px;margin:0 auto;padding:0 16px 36px}header{background:#102e3a;color:white;padding:16px 17px;font-weight:720;display:flex;align-items:center;justify-content:space-between}header div{max-width:80%}
+small{color:#cfe2e7;font-weight:500}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #c9d8dd;border-radius:7px;min-height:38px;cursor:pointer;padding:5px 8px}
+input:focus,button:focus-visible,select:focus{outline:2px solid #017e79}button:hover{background:#eff6f6}
+nav{display:grid;gap:8px;margin:14px 0;grid-template-columns:40px minmax(0,1fr) 40px}
+#prev,#next{font-size:22px;padding:0}#ctl{display:grid;gap:11px;align-items:center;grid-template-columns:86px 1fr minmax(105px,.8fr);margin:0 0 15px}
+#ctl>*{min-width:0;width:100%}input[type=range]{accent-color:#057463}
+#leg{grid-column:1/-1}#box{background:white;padding:20px;border:1px solid var(--rule);border-radius:12px}
+h1{font-size:clamp(19px,4.7vw,26px);letter-spacing:-.025em;line-height:1.1;margin:6px 0 10px}
+p{margin:5px 0 8px;color:var(--text);font-size:14px}.over{font-size:12px;color:var(--green);font-weight:bold;letter-spacing:.05em;text-transform:uppercase}
+#desc{font-size:14px;color:#243e4e}#desc:empty{display:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px;border-top:1px solid var(--rule);padding-top:9px;font-size:12px;color:var(--text)}
+.row button{font-size:12px;min-height:31px;padding:3px 9px}
+#vis{display:block;width:100%;height:clamp(240px,47vw,385px);margin:6px 0;touch-action:pan-y}
+#xlab{text-align:center;color:var(--text);font-size:13px;margin-bottom:9px}
+#legend{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
+.item{font-size:13px;border:1px solid transparent;display:flex;align-items:center;gap:7px;padding:4px;text-align:left;min-height:36px;line-height:1.3}
+.item strong{font-size:12px;color:var(--text);font-weight:540;display:block;margin-top:3px}
+.item:first-child{font-weight:700}.item[aria-pressed=true]{background:#eaf4f3;border-color:#c7ddda}
+.sw{width:20px;height:4px;border-radius:2px;flex:none}
+#stats{font-size:13px;line-height:1.4;margin:8px 0}
+table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--rule);padding:7px 2px}th:first-child,td:first-child{text-align:left}td i{display:inline-block;width:17px;height:4px;border-radius:3px;margin-right:6px;vertical-align:middle}tr:last-child{font-weight:bold;background:#f0f6f6}
+td.plus{color:#006451}td.minus{color:#a83217}
+#foot{font-size:13px;line-height:1.5}#err{background:#fff2ee;color:#9a2c0c;padding:12px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:660px){main{padding:0 8px 16px}#box{padding:14px 10px}#legend{grid-template-columns:1fr}.item{font-size:13px;min-height:32px}.item strong{font-size:11.5px}
+header{padding:12px 10px;font-size:14px}p{font-size:13px}#ctl{gap:6px;grid-template-columns:68px 1fr 116px}#asset{font-size:14px}table{font-size:12.5px}}
+@media(max-width:369px){table{font-size:11px}#ctl{grid-template-columns:66px 1fr 105px}.item{font-size:12px}}
+</style>
+<header><div id="title">Historical paths</div><small id="count">Offline</small></header>
+<main>
+<p id="err" hidden></p>
+<nav><button type="button" aria-label="Previous chart" id="prev">‹</button><select id="asset" aria-label="Comparison"></select><button type="button" aria-label="Next chart" id="next">›</button></nav>
+<div id="ctl" hidden><input type="number" min="5" id="width" aria-label="Number of sessions"><input type="range" min="5" id="slide" aria-label="Number of sessions"><select id="method" aria-label="Distance"><option value="vol">Volatility</option><option value="shape">Shape</option><option value="dtw">Time warp</option></select><select id="leg" aria-label="Basket leg" hidden></select></div>
+<article id="box" hidden>
+<div class="over" id="category"></div><h1 id="head"></h1><p id="sub"></p>
+<div class="row"><span id="unit"></span><button id="zoom" type="button">Zoom forward</button></div>
+<canvas id="vis" aria-label="Current path and historical continuations"></canvas>
+<div id="xlab"></div><div id="legend"></div>
+<p id="desc"></p>
+<div id="stats"></div>
+<p id="foot"></p>
+</article>
+<p>Tap a dated line to isolate it, then tap again for all comparisons. The dark line ends at the match. Shading begins at the match and covers the historical continuation.</p>
+<p>JST Macrohistory Database R6. Adapted annual paths by C04. <a href="jst_sources.md">Sources and citations</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Noncommercial research only. Jordà, Schularick and Taylor (2017). Jordà et al. (2019, 2021).</p>
+</main>
+<script type="application/json" id="book">{"title":"JST · Annual US comparisons","pages":[{"key":"jst_world_equity_global","title":"Equity total return · Global","subtitle":"US equity total return, 2020–2025. Four matches from 2,084 eligible windows.","unit":"% relative to match","clock":"Months from match · annual observations","foot":"Current US comparator from Shiller. Local nominal figures. Annual definitions vary by country. Adapted from JST R6 under CC BY-NC-SA 4.0.","category":"Annual paths · Global","description":"16 eligible countries. Tap a history to see its annual distance. The table gives cumulative moves from the match.","lines":[{"label":"US reference","start":"2020","end":"2025","through":"2025","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0],"y":[-49.64251,-35.47191,-45.07184,-33.23684,-13.27666,0.0],"zero":5,"note":"US equity total return, 2020–2025. Data from Shiller."},{"label":"#1 Sweden","start":"2009","end":"2014","through":"2017","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-46.81415,-32.72842,-41.95184,-32.33667,-13.54995,0.0,10.19127,20.84676,33.94655],"zero":5,"note":"Sweden, 2009–2014. The root mean squared difference across the five annual moves is 2.59 pp. History continues to 2017.","moves":[10.19127,20.84676,33.94655]},{"label":"#2 USA","start":"1960","end":"1965","through":"1968","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-46.70669,-30.79376,-37.51759,-23.74233,-11.10641,0.0,-8.20887,10.85361,27.45258],"zero":5,"note":"USA, 1960–1965. The root mean squared difference across the five annual moves is 6.56 pp. History continues to 1968.","moves":[-8.20887,10.85361,27.45258]},{"label":"#3 USA","start":"1918","end":"1923","through":"1926","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-32.06627,-18.7375,-33.31373,-23.91302,-3.30396,0.0,25.26316,61.0174,83.24452],"zero":5,"note":"USA, 1918–1923. The root mean squared difference across the five annual moves is 7.57 pp. History continues to 1926.","moves":[25.26316,61.0174,83.24452]},{"label":"#4 UK","start":"1988","end":"1993","through":"1996","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-55.79132,-40.11131,-45.86709,-34.60452,-21.59819,0.0,-5.94965,15.70168,33.99404],"zero":5,"note":"UK, 1988–1993. The root mean squared difference across the five annual moves is 8.15 pp. History continues to 1996.","moves":[-5.94965,15.70168,33.99404]}],"moveUnit":"%","horizons":[12,24,36]},{"key":"jst_world_equity_us","title":"Equity total return · US only","subtitle":"US equity total return, 2020–2025. Four matches from 136 eligible windows.","unit":"% relative to match","clock":"Months from match · annual observations","foot":"Current US comparator from Shiller. Local nominal figures. Annual definitions vary by country. Adapted from JST R6 under CC BY-NC-SA 4.0.","category":"Annual paths · US only","description":"1 eligible country. Tap a history to see its annual distance. The table gives cumulative moves from the match.","lines":[{"label":"US reference","start":"2020","end":"2025","through":"2025","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0],"y":[-49.64251,-35.47191,-45.07184,-33.23684,-13.27666,0.0],"zero":5,"note":"US equity total return, 2020–2025. Data from Shiller."},{"label":"#1 USA","start":"1960","end":"1965","through":"1968","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-46.70669,-30.79376,-37.51759,-23.74233,-11.10641,0.0,-8.20887,10.85361,27.45258],"zero":5,"note":"USA, 1960–1965. The root mean squared difference across the five annual moves is 6.56 pp. History continues to 1968.","moves":[-8.20887,10.85361,27.45258]},{"label":"#2 USA","start":"1918","end":"1923","through":"1926","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-32.06627,-18.7375,-33.31373,-23.91302,-3.30396,0.0,25.26316,61.0174,83.24452],"zero":5,"note":"USA, 1918–1923. The root mean squared difference across the five annual moves is 7.57 pp. History continues to 1926.","moves":[25.26316,61.0174,83.24452]},{"label":"#3 USA","start":"1979","end":"1984","through":"1987","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-48.05575,-32.70377,-34.25133,-22.31779,-4.43527,0.0,30.82067,62.10908,62.89811],"zero":5,"note":"USA, 1979–1984. The root mean squared difference across the five annual moves is 8.16 pp. History continues to 1987.","moves":[30.82067,62.10908,62.89811]},{"label":"#4 USA","start":"1988","end":"1993","through":"1996","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-49.07523,-33.75912,-35.23367,-21.05699,-8.96287,0.0,0.51722,38.75745,71.1749],"zero":5,"note":"USA, 1988–1993. The root mean squared difference across the five annual moves is 9.01 pp. History continues to 1996.","moves":[0.51722,38.75745,71.1749]}],"moveUnit":"%","horizons":[12,24,36]},{"key":"jst_world_yield_global","title":"Long government yield · Global","subtitle":"US 10Y, 2020–2025. Four matches from 2,420 eligible windows.","unit":"Basis points from match","clock":"Months from match · annual observations","foot":"Current US comparator from Federal Reserve H.15. Local nominal figures. Annual definitions vary by country. Adapted from JST R6 under CC BY-NC-SA 4.0.","category":"Annual paths · Global","description":"18 eligible countries. Tap a history to see its annual distance. The table gives cumulative moves from the match.","lines":[{"label":"US reference","start":"2020","end":"2025","through":"2025","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0],"y":[-339.75,-284.91667,-134.0,-33.41667,-8.33333,0.0],"zero":5,"note":"US 10Y, 2020–2025. Data from Federal Reserve H.15."},{"label":"#1 Ireland","start":"1967","end":"1972","through":"1975","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-230.14797,-185.37487,-74.15364,-27.29945,16.9342,0.0,167.2258,563.7398,497.4428],"zero":5,"note":"Ireland, 1967–1972. The root mean squared difference across the five annual moves is 33.37 bp. History continues to 1975.","moves":[167.2258,563.7398,497.4428]},{"label":"#2 Italy","start":"1987","end":"1992","through":"1995","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-262.58,-237.17,-48.17,26.83,1.5,0.0,-208.08,-274.75,-106.25],"zero":5,"note":"Italy, 1987–1992. The root mean squared difference across the five annual moves is 33.49 bp. History continues to 1995.","moves":[-208.08,-274.75,-106.25]},{"label":"#3 Norway","start":"1954","end":"1959","through":"1962","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-192.0,-162.0,-30.0,-4.0,15.0,0.0,-3.0,3.0,34.0],"zero":5,"note":"Norway, 1954–1959. The root mean squared difference across the five annual moves is 37.73 bp. History continues to 1962.","moves":[-3.0,3.0,34.0]},{"label":"#4 Germany","start":"1913","end":"1918","through":"1921","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-188.0,-182.5,-14.5,58.7,0.0,0.0,42.4,0.8,-26.9],"zero":5,"note":"Germany, 1913–1918. The root mean squared difference across the five annual moves is 45.97 bp. History continues to 1921.","moves":[42.4,0.8,-26.9]}],"moveUnit":"bp","horizons":[12,24,36]},{"key":"jst_world_yield_us","title":"Long government yield · US only","subtitle":"US 10Y, 2020–2025. Four matches from 142 eligible windows.","unit":"Basis points from match","clock":"Months from match · annual observations","foot":"Current US comparator from Federal Reserve H.15. Local nominal figures. Annual definitions vary by country. Adapted from JST R6 under CC BY-NC-SA 4.0.","category":"Annual paths · US only","description":"1 eligible country. Tap a history to see its annual distance. The table gives cumulative moves from the match.","lines":[{"label":"US reference","start":"2020","end":"2025","through":"2025","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0],"y":[-339.75,-284.91667,-134.0,-33.41667,-8.33333,0.0],"zero":5,"note":"US 10Y, 2020–2025. Data from Federal Reserve H.15."},{"label":"#1 USA","start":"1971","end":"1976","through":"1979","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-145.166,-140.083,-76.833,-5.416,37.667,0.0,-19.166,79.917,183.167],"zero":5,"note":"USA, 1971–1976. The root mean squared difference across the five annual moves is 51.87 bp. History continues to 1979.","moves":[-19.166,79.917,183.167]},{"label":"#2 USA","start":"1953","end":"1958","through":"1961","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-72.583,-91.416,-49.916,-13.333,33.167,0.0,101.75,80.084,56.667],"zero":5,"note":"USA, 1953–1958. The root mean squared difference across the five annual moves is 68.81 bp. History continues to 1961.","moves":[101.75,80.084,56.667]},{"label":"#3 USA","start":"1915","end":"1920","through":"1923","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-101.41667,-86.5,-53.83333,-57.41667,-14.91667,0.0,-71.41667,-72.5,-99.5],"zero":5,"note":"USA, 1915–1920. The root mean squared difference across the five annual moves is 73.18 bp. History continues to 1923.","moves":[-71.41667,-72.5,-99.5]},{"label":"#4 USA","start":"1904","end":"1909","through":"1912","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-42.41667,-46.33333,-24.75,-4.41667,-12.83333,0.0,7.66667,11.0,51.58333],"zero":5,"note":"USA, 1904–1909. The root mean squared difference across the five annual moves is 74.51 bp. History continues to 1912.","moves":[7.66667,11.0,51.58333]}],"moveUnit":"bp","horizons":[12,24,36]},{"key":"jst_world_slope_global","title":"Long minus short yield · Global","subtitle":"US 10Y less effective Fed funds, 2020–2025. Four matches from 2,239 eligible windows.","unit":"Basis points from match","clock":"Months from match · annual observations","foot":"Current US comparator from Federal Reserve H.15. Local nominal figures. Annual definitions vary by country. Adapted from JST R6 under CC BY-NC-SA 4.0.","category":"Annual paths · Global","description":"18 eligible countries. Tap a history to see its annual distance. The table gives cumulative moves from the match.","lines":[{"label":"US reference","start":"2020","end":"2025","through":"2025","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0],"y":[43.91667,128.33333,118.91667,-114.58333,-101.41667,0.0],"zero":5,"note":"US 10Y less effective Fed funds, 2020–2025. Data from Federal Reserve H.15."},{"label":"#1 Italy","start":"1977","end":"1982","through":"1985","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-19.56333,92.93,76.52,-143.98333,-112.23333,0.0,-37.29417,-54.53833,-77.65083],"zero":5,"note":"Italy, 1977–1982. The root mean squared difference across the five annual moves is 17.14 bp. History continues to 1985.","moves":[-37.29417,-54.53833,-77.65083]},{"label":"#2 Japan","start":"1894","end":"1899","through":"1902","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[119.0461,199.3787,120.1434,-144.2333,-109.1833,0.0,-174.3873,-111.1033,123.5316],"zero":5,"note":"Japan, 1894–1899. The root mean squared difference across the five annual moves is 35.73 bp. History continues to 1902.","moves":[-174.3873,-111.1033,123.5316]},{"label":"#3 France","start":"1949","end":"1954","through":"1957","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[169.2477,252.46612,227.86026,14.33557,-41.40879,0.0,22.64979,40.0,-112.55522],"zero":5,"note":"France, 1949–1954. The root mean squared difference across the five annual moves is 42.38 bp. History continues to 1957.","moves":[22.64979,40.0,-112.55522]},{"label":"#4 Norway","start":"1995","end":"2000","through":"2003","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[135.33267,127.08267,156.99933,-60.08333,-120.50033,0.0,-72.58367,-49.33367,38.16667],"zero":5,"note":"Norway, 1995–2000. The root mean squared difference across the five annual moves is 56.89 bp. History continues to 2003.","moves":[-72.58367,-49.33367,38.16667]}],"moveUnit":"bp","horizons":[12,24,36]},{"key":"jst_world_slope_us","title":"Long minus short yield · US only","subtitle":"US 10Y less effective Fed funds, 2020–2025. Four matches from 142 eligible windows.","unit":"Basis points from match","clock":"Months from match · annual observations","foot":"Current US comparator from Federal Reserve H.15. Local nominal figures. Annual definitions vary by country. Adapted from JST R6 under CC BY-NC-SA 4.0.","category":"Annual paths · US only","description":"1 eligible country. Tap a history to see its annual distance. The table gives cumulative moves from the match.","lines":[{"label":"US reference","start":"2020","end":"2025","through":"2025","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0],"y":[43.91667,128.33333,118.91667,-114.58333,-101.41667,0.0],"zero":5,"note":"US 10Y less effective Fed funds, 2020–2025. Data from Federal Reserve H.15."},{"label":"#1 USA","start":"1986","end":"1991","through":"1994","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-128.583,-44.416,-89.25,-287.916,-171.833,0.0,132.167,68.5,70.167],"zero":5,"note":"USA, 1986–1991. The root mean squared difference across the five annual moves is 60.03 bp. History continues to 1994.","moves":[132.167,68.5,70.167]},{"label":"#2 USA","start":"2009","end":"2014","through":"2017","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[64.58367,58.33367,23.49967,-78.83333,-21.00033,0.0,-44.50003,-99.91667,-112.08333],"zero":5,"note":"USA, 2009–2014. The root mean squared difference across the five annual moves is 83.11 bp. History continues to 2017.","moves":[-44.50003,-99.91667,-112.08333]},{"label":"#3 USA","start":"1966","end":"1971","through":"1974","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-168.584,-64.584,-151.334,-304.834,-133.084,0.0,28.083,-338.667,-444.25],"zero":5,"note":"USA, 1966–1971. The root mean squared difference across the five annual moves is 88.22 bp. History continues to 1974.","moves":[28.083,-338.667,-444.25]},{"label":"#4 USA","start":"1883","end":"1888","through":"1891","x":[-60.0,-48.0,-36.0,-24.0,-12.0,0.0,12.0,24.0,36.0],"y":[-104.75,-46.0,76.41667,-148.08333,-231.08333,0.0,-201.58333,-319.5,-77.66667],"zero":5,"note":"USA, 1883–1888. The root mean squared difference across the five annual moves is 94.00 bp. History continues to 1891.","moves":[-201.58333,-319.5,-77.66667]}],"moveUnit":"bp","horizons":[12,24,36]}]}</script>
+<script>
+"use strict";
+const $=k=>document.getElementById(k);
+const colors=['#102537','#0067a2','#c25314','#008268','#825aa2','#a27304'];
+const dt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const date=d=>String(d);
+const sign=(v,k=2)=>v===null||v===undefined?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(k);
+const med=v=>{let a=v.slice().sort((x,y)=>x-y);return (a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2};
+let pages,markets,preview,focus=-1,zoom=false;
+function make(tag,msg,cls){const el=document.createElement(tag);if(msg!==undefined)el.textContent=msg;if(cls)el.className=cls;return el}
+function opt(s,k,lab){let o=make('option',lab);o.value=k;s.add(o)}
+function fail(e){$('err').hidden=false;$('err').textContent='Could not open this comparison. '+String(e);$('box').hidden=true}
+function hash(v){try{history.replaceState(null,'','#'+v)}catch{}}
+function initMenu(){
+ const m=markets[$('asset').value];$('width').max=$('slide').max=m.max;
+ $('leg').replaceChildren();m.legs.forEach((l,i)=>opt($('leg'),i,l.title));$('leg').hidden=m.legs.length==1
+}
+function loadMarket(){
+ const a=$('asset').value,m=markets[a],leg=+$('leg').value,l=m.legs[leg];
+ const w=Math.max(5,Math.min(m.max,Math.round(+$('width').value)));
+ $('width').value=$('slide').value=w;
+ const meth=$('method').selectedIndex;
+ const ids=m.menu[meth][w-5].filter(i=>i>=0);
+ if(!l.path){let z=0;l.path=l.z.map(v=>z+=v)}
+ const lines=[l.j.length-1,...ids].map((k,i)=>{
+  const j=l.j[k],f=l.f[k],stop=j+(i?60:0);
+  const x=[],y=[];
+  for(let h=j-w;h<=stop;h++){x.push(h-j);y.push((l.path[h]-l.path[j])*f)}
+  return {label:i?'#'+i:'Current',start:l.d[j-w],end:l.d[j],through:l.d[stop],zero:w,
+          x,y,moves:i?l.moves[k]:null}
+ });
+ const label=m.limited?'The dates are chosen by credit spread similarity. Displayed paths and outcomes are SPX on its own observed sessions, aligned to the last close on or before each spread endpoint.':
+    (a==='BASKET'?'The same dates fit all six legs. Switch leg above to inspect each path.':'Returns use the historical close and a fixed endpoint volatility scale.');
+ const key=[a,w,$('method').value,leg].join('/');
+ hash(key);
+ return {key,title:l.title+' · '+w+' sessions',category:m.group+'  /  '+a+'  /  '+$('method').selectedOptions[0].text,
+   subtitle:ids.length+' distinct histories  ·  Latest '+date(m.last)+(m.stale?'  ·  '+m.stale+'d stale':''),
+   unit:'Daily volatility units',clock:'Sessions from match',lines,moveUnit:l.unit,
+   foot:label+' Each chart is rounded only for display. Neighbouring windows often repeat the same episode.'};
+}
+function plot(){
+ if(!preview||$('box').hidden)return;
+ const canvas=$('vis'), b=canvas.getBoundingClientRect(),ratio=Math.min(3,window.devicePixelRatio||1.5);
+ canvas.width=b.width*ratio;canvas.height=b.height*ratio;
+ const g=canvas.getContext('2d');g.scale(ratio,ratio);
+ let list=preview.lines;
+ let l0=zoom?0:Math.min(...list.map(o=>o.x[0])),l1=Math.max(...list.map(o=>o.x.at(-1)));
+ const points=[];
+ list.forEach((o,i)=>{if(focus>0&&i&&i!==focus)return;o.y.forEach((v,k)=>{if(v!==null&&o.x[k]>=l0)points.push(v)})});
+ let lo=Math.min(...points,0),hi=Math.max(...points,0);
+ let span=hi-lo||1;lo-=span*.09;hi+=span*.09;
+ const p=Math.pow(10,Math.floor(Math.log10((hi-lo)/4))),step=[1,2,2.5,5,10].find(s=>s*p>=(hi-lo)/5)*p;
+ const digits=Math.min(5,Math.max(0,Math.ceil(-Math.log10(step))+Number(step===2.5*p)));
+ const ticks=[];
+ for(let i=Math.ceil(lo/step);i<=Math.floor(hi/step);i++)ticks.push(i*step);
+ g.font="12px system-ui";g.fillStyle='#485f72';g.textBaseline='middle';
+ const left=Math.ceil(Math.max(...ticks.map(t=>g.measureText(t.toFixed(digits)).width)))+11,right=b.width-20,top=10,bottom=b.height-28;
+ const X=v=>left+(right-left)*(v-l0)/(l1-l0),Y=v=>top+(bottom-top)*(hi-v)/(hi-lo);
+ g.fillStyle='#eaf3f7';g.fillRect(X(0),top,right-X(0),bottom-top);
+ function line(a,b,c,d,col,lw=1){
+  g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.strokeStyle=col;g.lineWidth=lw;g.stroke()
+ }
+ g.fillStyle='#485f72';g.textAlign='right';
+ for(let t of ticks){line(left,Y(t),right,Y(t),t===0?'#889dab':'#cedbe1',t===0?1.2:.7);g.fillText(t.toFixed(digits).replace('-','−'),left-7,Y(t))}
+ g.setLineDash([4,4]);line(X(0),top,X(0),bottom,'#657e89');g.setLineDash([]);
+ g.textAlign='center';
+ const sessions=preview.clock.toLowerCase().includes('session');
+ const extra=sessions?[5,10,20,30,60,-5,-20,-60,-120,-250].filter(t=>t>l0&&t<l1):[];
+ const keyticks=[l0,0,l1,...list[0].x,...list[1].x].filter(t=>t>=l0),occupied=[];
+ for(let raw of keyticks){
+  const t=sessions?Math.round(raw):raw;
+  const s=(t>0?'+':'')+String(Math.round(t*100)/100).replace('-','−');
+  const x=Math.min(b.width-g.measureText(s).width/2-1,Math.max(16,X(t)));
+  if(occupied.some(x1=>Math.abs(x-x1)<Math.max(41,g.measureText(s).width+11)))continue;
+  occupied.push(x);g.fillText(s,x,bottom+16)
+ }
+ const draw=(o,i,first,last,lw,col,alpha)=>{
+  g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=lw;g.lineJoin='round';g.lineCap='round';g.beginPath();let pen=false;
+  for(let k=first;k<=last;k++){
+   if(o.y[k]===null||o.x[k]<l0){pen=false;continue}
+   const x=X(o.x[k]),y=Y(o.y[k]);
+   if(pen)g.lineTo(x,y);else g.moveTo(x,y);pen=true
+  }
+  g.stroke();g.globalAlpha=1
+ };
+ for(let i=list.length-1;i>=0;i--){
+  if(focus>0&&i&&i!==focus)continue;
+  const o=list[i],z=o.zero,c=colors[i];
+  if(!i)draw(o,i,0,z,4.1,'white',1);
+  draw(o,i,0,z,i?1.5:2.6,c,i?.77:1);
+  if(i)draw(o,i,z,o.x.length-1,1.9,c,1);
+  g.fillStyle=c;
+  o.x.forEach((t,k)=>{if(t<l0||o.y[k]===null||k!==o.x.length-1&&o.x.length>19)return;g.beginPath();g.arc(X(t),Y(o.y[k]),k===o.x.length-1?3.2:1.7,0,Math.PI*2);g.fill()})
+ }
+}
+function legend(){
+ const el=$('legend');el.replaceChildren();
+ preview.lines.forEach((o,i)=>{
+  const b=make('button',undefined,'item'),s=make('span',undefined,'sw'),q=make('span');
+  s.style.background=colors[i];
+  q.textContent=date(o.start)+' – '+date(o.end);
+  const extra=(o.label||'')+(i?'  ·  through '+date(o.through):'');
+  if(extra)q.append(make('strong',extra));
+  b.append(s,q);b.setAttribute('aria-pressed',focus===i);
+  b.onclick=()=>{focus=i&&i!==focus?i:-1;legend();plot()};
+  el.append(b)
+ });
+ $('desc').textContent=(focus>0&&preview.lines[focus].note)||preview.description||'';
+}
+function stats(){
+ const s=$('stats');s.replaceChildren();
+ if(!preview.moveUnit||preview.lines.length<2)return;
+ const table=make('table'),head=make('tr');
+ [preview.moveUnit,...[12,24,36].map(v=>'+'+v)].forEach(v=>head.append(make('th',v)));table.append(head);
+ const moves=preview.lines.slice(1).map(x=>x.moves);
+ const rows=[...moves,...['median','higher','low','high'].map(mode=>moves[0].map((_,k)=>{
+    let a=moves.map(row=>row[k]);return mode==='median'?med(a):mode==='higher'?a.filter(x=>x>0).length+'/'+a.length:mode==='low'?Math.min(...a):Math.max(...a)
+ }))];
+ rows.forEach((m,j)=>{
+  const tr=make('tr'),h=make('td');
+  if(j<moves.length){let i=make('i');i.style.background=colors[j+1];h.append(i,'#'+(j+1))}
+  else h.textContent=['Median','Higher','Low','High'][j-moves.length];
+  tr.append(h);for(let v of m)tr.append(make('td',typeof v==='string'?v:sign(v,preview.moveUnit==='bp'?1:2),v>0?'plus':v<0?'minus':''));
+  table.append(tr)
+ });
+ s.append(table)
+}
+function show(){
+ $('err').hidden=true;focus=-1;zoom=false;
+ preview=markets?loadMarket():pages[$('asset').selectedIndex];
+ if(!markets)hash(preview.key);
+ $('box').hidden=false;$('head').textContent=preview.title;$('category').textContent=preview.category;
+ $('sub').textContent=preview.subtitle;$('xlab').textContent=preview.clock;
+ $('unit').textContent=preview.unit;$('foot').textContent=preview.foot||'';
+ $('count').textContent=($('asset').selectedIndex+1)+' / '+$('asset').options.length;
+ $('zoom').textContent='Zoom forward';$('zoom').disabled=preview.lines.length<2;
+ legend();stats();plot()
+}
+async function start(){
+ let raw=$('book').textContent;
+ if(raw.startsWith('gzip:')){
+  const buf=Uint8Array.from(atob(raw.slice(5)),c=>c.charCodeAt(0));
+  raw=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ }
+ const book=JSON.parse(raw);pages=book.pages;markets=book.markets;
+ document.title=$('title').textContent=book.title;
+ const picker=$('asset'),h=decodeURIComponent(location.hash.slice(1)).split('/');
+ if(markets){
+  $('ctl').hidden=false;
+  for(let [a,m] of Object.entries(markets))opt(picker,a,a+' · '+m.name);
+  if(Object.prototype.hasOwnProperty.call(markets,h[0]))picker.value=h[0];
+  initMenu();$('width').value=+h[1]||120;
+  if(['vol','shape','dtw'].includes(h[2]))$('method').value=h[2];
+  if(+$('leg').options.length>+h[3] && +h[3]>=0)$('leg').value=h[3];
+ }else{
+  pages.forEach(p=>opt(picker,p.key,p.title));
+  if(pages.some(p=>p.key===h[0]))picker.value=h[0]
+ }
+ $('asset').onchange=()=>{if(markets)initMenu();show()};
+ $('prev').onclick=()=>{picker.selectedIndex=(picker.selectedIndex+picker.options.length-1)%picker.options.length;picker.onchange()};
+ $('next').onclick=()=>{picker.selectedIndex=(picker.selectedIndex+1)%picker.options.length;picker.onchange()};
+ $('method').onchange=$('width').onchange=$('leg').onchange=show;
+ $('slide').oninput=()=>{$('width').value=$('slide').value;show()};
+ $('zoom').onclick=()=>{zoom=!zoom;$('zoom').textContent=zoom?'Full path':'Zoom forward';plot()};
+ window.addEventListener('resize',()=>requestAnimationFrame(plot));
+ show()
+}
+start().catch(fail);
+</script>
+</html>
