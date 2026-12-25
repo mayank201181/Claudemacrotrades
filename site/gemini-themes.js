@@ -175,6 +175,8 @@
   // --- the page layout since 25 Dec 2026 ---
   const NUM = /^\s*(\d{1,3})\.\s+/;
   const FOLDS = /^(?:NEXT 48 HOURS|MOVED AT LEAST|WHAT WAS READ)\b/i;
+  // Every show, podcast and newsletter that no item used (Mayank, 25 Dec 2026): hundreds of lines, so last and closed until opened.
+  const MISC = /^MISCELLANEOUS\b/i;
   const SHORT = [[/^New\b/i, 'New'], [/^Forecasts\b/i, 'Changed forecasts'], [/^Second day/i, 'Second day'], [/^Third to fifth/i, 'Third to fifth day'],
     [/^Running longer/i, 'Running longer'], [/^Other records/i, 'Records, highs and lows'], [/^Also seen/i, 'Also seen']];
   // One numbered paragraph: number, headline, text, and the small line, which starts at the last line break.
@@ -199,7 +201,7 @@
     const walk = (el) => {
       for (const c of [...el.childNodes]) {
         if (blank(c)) continue;
-        if (c.nodeName === 'H3') { cur = { label: flat(c).replace(/\s*\(\d+\)$/, ''), items: [], rest: document.createElement('div') }; groups.push(cur); continue; }
+        if (c.nodeName === 'H3') { cur = { label: MISC.test(flat(c)) ? flat(c) : flat(c).replace(/\s*\(\d+\)$/, ''), items: [], rest: document.createElement('div') }; groups.push(cur); continue; }
         if (c.nodeType === 1 && c.querySelector('h3')) { walk(c); continue; }
         const it = cur && c.nodeType === 1 ? numbered(c) : null;
         if (it) cur.items.push(it);
@@ -237,7 +239,8 @@
       ${p.parts.filter((x) => FOLDS.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('')}
       ${p.groups.map((g, i) => `<section class="card tt-group" id="gt-${key}-${i}"><h3>${esc(g.label)} <span class="muted small">${g.items.length}</span></h3>${
         flat(g.rest) ? `<div class="muted small">${g.rest.innerHTML}</div>` : ''}${g.items.map((t) => pageItem(t, canGo)).join('')}</section>`).join('')}
-      ${p.parts.filter((x) => !FOLDS.test(x.label)).map((x) => `<section class="card tt-group"><h3>${esc(x.label)}</h3><div class="tt-text small">${x.body.innerHTML}</div></section>`).join('')}
+      ${p.parts.filter((x) => !FOLDS.test(x.label) && !MISC.test(x.label)).map((x) => `<section class="card tt-group"><h3>${esc(x.label)}</h3><div class="tt-text small">${x.body.innerHTML}</div></section>`).join('')}
+      ${p.parts.filter((x) => MISC.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('')}
       <div class="section-grid">${rest.map((s) => fold(s.title || 'Digest', s.html)).join('')}</div>`;
   }
 
