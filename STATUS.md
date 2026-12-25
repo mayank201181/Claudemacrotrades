@@ -3680,6 +3680,10 @@ a compliance view). Details in `docs/history.md`.
     theme used, one line each with its link, made by code. The dashboard shows it last and closed (PR #1000, live 10:41 SGT, Codex
     clear). First real use planned Sat 26 Dec; the trial on 25 Dec data listed 561 of 564. OPEN: Carbon High as reader is tested
     after 12:00 SGT today, then scored; the Saturday reading starts from this thread (two packages, 04:52 and 07:21 SGT).
+    His words 25 Dec 10:48 SGT: one or two lines of takeaway for each show, shows of one theme together, sorted by importance.
+    Built: an entry's sources name the shows that told its story (94 of 564 on 25 Dec data, 31 of 149 entries); the rest stands
+    by subject. One takeaway file a day in project files gemini_race/takeaways/. OPEN, his ideas: subtabs Main and Secondary once
+    the pages are settled; a search over shows and takeaways after the allowance reset of Wed 30 Dec.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
