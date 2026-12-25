@@ -1,0 +1,115 @@
+[
+  {
+    "topic": "USDJPY and the BoJ",
+    "headline": "At the 14 Dec ECB fix USDJPY was 161.87, only 1.69% above its 200-day mean. It rose after the last three BoJ hikes and moved with the US 2y yield over 20 Fed noon fixes after all nine hikes since 2000.",
+    "n": 9,
+    "caveat": "The yield move is contemporaneous. July 2006 flips on ECB fixes, reducing agreement to 8/9.",
+    "assets": [
+      "USDJPY",
+      "US 2y",
+      "JGB 2y"
+    ],
+    "as_of": "2026-12-14"
+  },
+  {
+    "topic": "Bank Indonesia",
+    "headline": "IDR gained on 10 of 16 scheduled BI hike days since 2016. Eight of those ten gains were gone a week later. From the decision mark USDIDR rose a median 0.61% in that subset.",
+    "n": 10,
+    "caveat": "Conditional on an initial IDR rally. Both extra meetings held their gains. ECB crosses, clustered hikes and no verified December poll. INDOGB 5y replaces 2y.",
+    "assets": [
+      "USDIDR",
+      "INDOGB 5y",
+      "INDOGB 10y",
+      "JCI"
+    ],
+    "as_of": "2026-12-14"
+  },
+  {
+    "topic": "Korea",
+    "headline": "Foreigners sold ₩7.75tn over seven KOSPI sessions to 14 Dec. USDKRW gained just 0.29% over the run and historically slipped a median 0.27% in the next two weeks.",
+    "n": 71,
+    "caveat": "Overlapping 10-session windows and ECB marks. FX hedges are unknown. The 1–20 Dec export release is expected 21 Dec by cadence, pending confirmation.",
+    "assets": [
+      "KOSPI",
+      "USDKRW",
+      "Korea exports"
+    ],
+    "as_of": "2026-12-14"
+  },
+  {
+    "topic": "CFTC late longs",
+    "headline": "AUD net shorts shrank by 71,559 contracts in the week to 8 Dec as gross shorts fell by 78,863. AUDUSD lost 0.67% before publication versus a 0.65% median one-week fall in six prior cases with gross longs down.",
+    "n": 6,
+    "caveat": "Tiny subgroup of 42 completed AUD cases. Fed noon marks start from the CFTC position date, before release. Three of six were higher by week three.",
+    "assets": [
+      "AUDUSD",
+      "CAD",
+      "CHF",
+      "EUR",
+      "GBP",
+      "JPY",
+      "NZD",
+      "DXY"
+    ],
+    "as_of": "2026-12-08"
+  },
+  {
+    "topic": "Dollar up, US 10y and gold down",
+    "headline": "The week to 11 Dec and the next session both saw DXY up, the 10y yield down and gold down. Gold then rose over five sessions in 12 of 16 prior repeats, with a +1.72% median versus +0.31% after all qualifying days.",
+    "n": 16,
+    "caveat": "Subset chosen to match 14 Dec. The last prior repeat was July 2022, followed by a 2.22% gold loss. Futures rolls and asynchronous closes matter.",
+    "assets": [
+      "DXY",
+      "US 10y",
+      "S&P 500",
+      "Gold"
+    ],
+    "as_of": "2026-12-14"
+  },
+  {
+    "topic": "Crude positioning",
+    "headline": "WTI managed money turned 5,920 contracts net short on 8 Dec, a one-year low. Both earlier episodes ended lower after eight weeks despite WTI spot rebounds of 16.5% and 7.1% from later lows.",
+    "n": 2,
+    "caveat": "The 2008 positions were reconstructed in 2009. The October 2025 report appeared 45 days after the position date. Maximum gains from the initial WTI marks were only 0.0% and 1.4%.",
+    "assets": [
+      "WTI",
+      "Brent"
+    ],
+    "as_of": "2026-12-08"
+  },
+  {
+    "topic": "US curve and Fed guidance",
+    "headline": "With the S&P 500 more than 5% off its high, US 2y yields rose over three months after 8 of 9 shifts toward tighter Fed guidance. The median rise was 37bp. Six of seven 2s10s flattenings came in 2022.",
+    "n": 9,
+    "caveat": "Judgmental same-speaker comparisons. Six starts fell in 2022 and three-month windows overlap. December’s higher SEP is a separate observation.",
+    "assets": [
+      "US 2y",
+      "2s10s",
+      "S&P 500",
+      "Fed funds futures"
+    ],
+    "as_of": "2026-12-14"
+  },
+  {
+    "topic": "TAIEX versus KOSPI",
+    "headline": "TAIEX lagged KOSPI by 10.38pp over 20 sessions, the 2.5th percentile since 2000. Flat prices alone would shrink the gap to 3.51pp in three shared sessions. Taiwan beat Korea at 2w in 54 of 106 prior lag episodes.",
+    "n": 106,
+    "caveat": "First crossings below −10pp since 1990. Windows overlap and the 1990s account for 60 cases. Taiwan beat Korea at 2w in 27 of 46 cases since 2000.",
+    "assets": [
+      "TAIEX",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-14"
+  },
+  {
+    "topic": "Australia",
+    "headline": "For 17 Dec, Australian unemployment forecasts and carry are both 4.9%. When unemployment rose above that type of unchanged forecast, 3y ACGB yields moved a median −7.8bp on a hiring miss and +2.5bp otherwise.",
+    "n": 23,
+    "caveat": "13 hiring misses and 10 other cases among 143 releases since Jan 2015. Retrospective forecasts and full-day moves including overnight news.",
+    "assets": [
+      "AUDUSD",
+      "ACGB 3y"
+    ],
+    "as_of": "2026-12-14"
+  }
+]
