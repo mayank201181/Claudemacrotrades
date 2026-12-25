@@ -501,5 +501,11 @@
     if (wanted) Object.assign(ui,{view:'desk_attention',tab:'',all:true});
     return show(ui.view);
   }
-  window.MacroDeskAttentionTab = {render};
+  // Search: the desk list, each reading with its date; a tap does what a tap on its row does.
+  async function list() {
+    const d = await load('desk_attention', gen), old = ageH(d.built_at) > MAX_HOURS ? ` · STALE, list built ${sgt(d.built_at)}` : '';
+    return d.rows.map(r => ({d:r.obs_date, from:NAMES[r.tab] || r.tab, words:`${r.label} ${r.id} ${r.signal}`,
+      text:`${r.label} · ${r.signal}${expired(r) ? ' · expired' : ''}: ${r.reason || ''}${old}`, go:() => open(r)}));
+  }
+  window.MacroDeskAttentionTab = {render, list};
 })();

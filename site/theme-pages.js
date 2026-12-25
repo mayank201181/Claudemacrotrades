@@ -119,5 +119,7 @@
     host.querySelectorAll('.tt-jump a').forEach((a) => { a.onclick = (e) => { e.preventDefault(); host.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
     host.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => go?.(b.dataset.go, rows.get(b.dataset.at)); });
   }
-  window.MacroDeskThemePages = { html, bind, text };
+  // The same page for search, without touching the Attention rows of the page on screen.
+  const peek = (p) => { const was = rows; try { return html(p); } finally { rows = was; } };
+  window.MacroDeskThemePages = { html, bind, text, peek };
 })();

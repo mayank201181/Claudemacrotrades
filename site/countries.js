@@ -641,7 +641,14 @@
         window.MacroDeskAttention.reveal([...el.querySelectorAll('.cty-row')].find(x => x.dataset.k === row.id));
       });
     };
-    draw();
+    if (wanted) {
+      const id = wanted, r = d.rows.find((x) => x.c + '|' + x.i === id);
+      wanted = '';
+      if (r) {
+        view = 'country'; sel = r.c; openBlocks.add(r.b); draw();
+        window.MacroDeskAttention?.reveal([...el.querySelectorAll('.cty-row')].find((x) => x.dataset.k === id));
+      } else { view = 'calendar'; calC = 'All'; calN = 90; draw(); }
+    } else draw();
     if (window.setInterval) {
       window.clearInterval(refreshTimer);
       const timer = refreshTimer = window.setInterval(async () => {
@@ -660,5 +667,17 @@
     }
   }
 
-  window.MacroDeskCountries = { render };
+  // Search: every line and every coming event, and the way to it. The value, its date and any warning are read from the row as the page prints it.
+  let wanted = '';
+  async function list(esc) {
+    const d = await load(), old = failed || d.as_of < todaySgt() ? ` · older snapshot, ${ddate(d.as_of)}` : '', cell = (r) => {
+      const t = document.createElement('template'); t.innerHTML = rowHtml(r, esc, false);
+      return [...t.content.querySelectorAll('.v,.d,.chg,.lagtag')].map((x) => [...x.childNodes].map((n) => n.textContent.trim()).filter(Boolean).join(' ')).filter(Boolean)
+        .concat(t.content.querySelector('.lagtag') ? [] : t.content.querySelector('.stale') ? 'old reading' : t.content.querySelector('.kept') ? 'not refreshed' : []).join(' · ');
+    };
+    return [...d.rows.filter((r) => !HIDE.has(r.i) && COUNTRIES.includes(r.c)).map((r) => ({ id: r.c + '|' + r.i, d: r.d, from: r.c, words: `${r.c} ${CODE[r.c]} ${rowLabel(r)}`, text: () => `${rowLabel(r)}: ${cell(r)}${old}` })),
+      ...(d.cal || []).filter((e) => upcoming(e) && daysTo(e.d) <= 90).map((e) => ({ id: 'calendar', d: e.d, from: `${e.c} · coming up${e.t ? ` ${e.t} SGT` : ''}`, words: `${e.c} ${CODE[e.c] || ''} ${e.ev} calendar`, text: e.ev,
+        key: `${e.t || ''}${CODE[e.c] || e.c}${e.ev}${e.per || ''}`.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '').slice(0, 160) }))];
+  }
+  window.MacroDeskCountries = { render, list, aim: (id) => { wanted = id; } };
 })();

@@ -66,5 +66,7 @@
     if (my !== gen || !deps.active()) return;
     draw(el, deps);
   }
-  window.MacroDeskResearch = { render };
+  // Search opens a line of this tab: every filter off, so the line is there.
+  const clear = () => { Object.assign(ui, { q: '', asset: '', view: 'all' }); };
+  window.MacroDeskResearch = { render, clear };
 })();

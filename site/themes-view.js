@@ -97,6 +97,8 @@
       `<button type="button" data-part="${t.id}" class="${kept.part === t.id ? 'active' : ''}" aria-pressed="${kept.part === t.id}"${t.n ? '' : ' disabled'}>${t.name} <small>${t.n}</small></button>`).join('')}</div>${
       tabs.map((t) => `<div data-part-body="${t.id}"${kept.part === t.id ? '' : ' hidden'}>${t.html}</div>`).join('')}</div>`;
   }
+  // Search draws a page only to read it: the tab open on screen stays the one remembered.
+  const peek = (draw) => { const was = kept; try { return draw(); } finally { kept = was; } };
   document.addEventListener('click', (e) => {
     const b = e.target.closest?.('[data-part]'), box = b?.closest('[data-parts]');
     if (!box) return;
@@ -104,5 +106,5 @@
     box.querySelectorAll('[data-part]').forEach((x) => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
     box.querySelectorAll('[data-part-body]').forEach((x) => { x.hidden = x.dataset.partBody !== b.dataset.part; });
   });
-  window.MacroDeskThemes = { split, ages, bare, name, plain, unlabel, parts };
+  window.MacroDeskThemes = { split, ages, bare, name, plain, unlabel, parts, peek };
 })();

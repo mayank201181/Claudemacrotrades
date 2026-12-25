@@ -1,0 +1,105 @@
+// Search (owner's ask, 25 Dec 2026): hits by tab, dates, the way to a hit, the phone bar, share links. Made-up rows only.
+// Run: node tests/search.test.cjs   (needs playwright; SHOTS=/some/dir also saves phone and desktop pictures)
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+const site = path.join(__dirname, '..', 'site');
+const feedRow = (family, source, d, html, id) => ({ gmail_id: id || `${family}${source}${d}`, family, source, d, subject: `${source} ${d}`, sent_at: `${d}T00:10:00Z`, parsed_at: `${d}T00:11:00Z`, intro: '', sections: [{ title: 'Takeaways', html }] });
+const filler = Array.from({ length: 40 }, (_, i) => `<p>Filler line ${i} about nothing.</p>`).join('');
+const page = (word) => `<h2>Themes of the day</h2><h3>New (1)</h3><p><b>1. First headline</b> text on ${word}<br>small line</p><h3>Second day (1)</h3><p><b>2. Older headline</b> zebra intervention near 160 in USD/JPY<br>small line</p>`;
+const FEEDS = [
+  feedRow('youtube', 'opus', '2026-12-25', `${filler}<ul><li>Zebra strategist sees gold higher.</li></ul>`), feedRow('youtube', 'opus', '2026-12-24', '<ul><li>Old zebra call on copper.</li></ul>'),
+  feedRow('podcast', 'opus', '2026-12-25', '<p>USDJPY talk &lt;img src=x onerror=boom()&gt; zebra</p>'), feedRow('substack', 'claude', '2026-12-20', '<p>zebra from Substack</p>'),
+  feedRow('deepdive', 'opus', '2026-12-24', '<p>Deep zebra dive</p>'), feedRow('grok', 'grokbot', '2026-12-25', '<p>Morning zebra report</p>'),
+  { ...feedRow('takeaways', 'antigravity_opus_writer', '2026-12-25', page('giraffe')), sections: [{ title: '', html: page('giraffe') }] },
+];
+const GROK = Array.from({ length: 60 }, (_, i) => ({ gmail_id: 'g' + i, family: 'groklive', source: 'finds', d: '2026-12-25', subject: `GROK FINDS · Fri 25 Dec · ${i} items`,
+  sent_at: new Date(Date.parse('2026-12-25T09:58:00Z') - i * 600000).toISOString(), parsed_at: '2026-12-25T10:00:00Z', sections: [{ title: '', html: `<p>Mail ${i}${i === 40 ? ' zebra far down' : ''}</p>` }] }));
+const MOVES = { version: 1, asof: '2026-12-23', built_at: '2026-12-25T00:00:00Z', horizons: [1, 2, 5, 10, 20], rows: [...Array.from({ length: 50 }, (_, i) => ({ name: 'Market ' + i, group: 'FX', last: '2026-12-24', unit: '%', move: [5, 5, 5, 5, 5], sigma: [3, 3, 3, 3, 3] })),
+  { name: 'ZEBRA/JPY', group: 'FX crosses', last: '2026-12-24', unit: '%', move: [.1, .1, .1, .1, .1], sigma: [.1, .1, .1, .1, .1], behind: 2 }] };
+const COUNTRIES = { as_of: '2026-12-25', fetch_utc: '2026-12-25T00:00:00Z', ok: 1, total: 1, sessions: {}, cal: [{ c: 'Japan', d: '2026-12-29', t: '07:50', k: 'data', ev: 'Zebra output', per: 'Nov', i: [], src: '' }],
+  rows: [{ c: 'Japan', b: 'inflation', i: 'cpi_yoy', v: 2.9, u: '%', d: '2026-11-30', age: 25, dir: 'up', chg: .1, pct: 80, pcts: { 10: 80 }, st: 'ok', f: 'Daily', ag: 'x', src: 'https://example.test/' }] };
+const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', status: 'closed-target', opened: '2026-12-01', closed: '2026-12-10', entry: 1, stop: .9, target: 1.2, marks: [], meta: {} }], book: {} };
+
+(async () => {
+  const browser = await chromium.launch();
+  async function open(url, { session = true, width = 390, tab = 'themes', scale = 1 } = {}) {
+    const p = await (await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: scale })).newPage();
+    const errors = []; p.on('pageerror', (e) => errors.push(String(e)));
+    await p.clock.install({ time: new Date('2026-12-25T10:05:00Z') });
+    await p.addInitScript((t) => { localStorage.setItem('tab', t); localStorage.setItem('visitorName', 'Ann'); localStorage.setItem('tradesDevice', 'd'.repeat(32)); }, tab);
+    const stub = `window.__calls=[];(()=>{const F=${JSON.stringify(FEEDS)},G=${JSON.stringify(GROK)},T=${JSON.stringify(TRADES)};
+      const read=(fn,a)=>fn==='dash_grok_live'?G.filter(r=>!a.p_before||r.sent_at<a.p_before).slice(0,a.p_limit)
+        :fn==='dash_feed_index'||fn==='dash_share_feed_index'?[...new Set(F.filter(r=>r.family===a.p_family).map(r=>r.d))].map(d=>({d,sources:F.filter(r=>r.family===a.p_family&&r.d===d).map(r=>r.source)}))
+        :fn==='dash_feed'||fn==='dash_share_feed'?F.filter(r=>r.family===a.p_family&&r.d===a.p_d)
+        :fn==='dash_index'?{digests:[],book:{}}:fn==='dash_trades'?(a.p_model==='opus'?T:{trades:[],book:{}}):fn==='dash_research'?{runs:[],scans:[]}:/access$/.test(fn)?'approved':[];
+      window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:${session ? "{user:{email:'o@example.test'}}" : 'null'}}}),onAuthStateChange(){},signOut:async()=>({})},
+        rpc:async(fn,a)=>{if(fn==='dash_share_all'){fn=a.p_fn;a=a.p_args;window.__calls.push('all:'+fn);if(!/^dash_(index|digest|trades|feed_index|feed|questions|voices?|review|drivers)$/.test(fn))return{data:null,error:{message:'no'}};}else window.__calls.push(fn);return{data:read(fn,a||{}),error:null};}})};})();`;
+    await p.route('**/*', (route) => {
+      const u = new URL(route.request().url());
+      const json = (x) => route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(x) });
+      if (/moves\.json/.test(u.pathname)) return json(MOVES);
+      if (/countries-data\/countries\.json/.test(u.pathname)) return json(COUNTRIES);
+      if (u.hostname !== 'desk.test') return /supabase/.test(u.pathname) ? route.fulfill({ contentType: 'text/javascript', body: stub }) : route.abort();
+      const f = path.join(site, u.pathname === '/' ? 'index.html' : u.pathname.slice(1));
+      if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: '' });
+      return route.fulfill({ contentType: /\.html$/.test(f) ? 'text/html' : /\.css$/.test(f) ? 'text/css' : 'text/javascript', body: fs.readFileSync(f) });
+    });
+    await p.goto(url);
+    await p.waitForSelector('#searchBtn');
+    return { p, errors };
+  }
+  const settled = (p) => p.waitForFunction(() => !/Still loading/.test(document.querySelector('#searchFoot').textContent) && document.querySelector('#searchFoot').textContent);
+  const ask = async (p, q) => { await p.click('#searchBtn'); await p.fill('#searchBox input', q); await settled(p); await p.waitForTimeout(300); };
+  const groups = (p) => p.$$eval('#searchOut section', (x) => x.map((s) => [s.querySelector('h3').textContent.trim(), [...s.querySelectorAll('.sr-hit')].map((h) => h.textContent)]));
+  const tapped = async (p, text, seen) => { await p.locator('.sr-hit', { hasText: text }).first().click(); await p.waitForFunction((t) => { const e = document.querySelector('.at-target'); if (!e || !e.textContent.includes(t)) return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.top < innerHeight; }, seen); };
+  try {
+    const { p, errors } = await open('https://desk.test/');
+    await p.waitForSelector('#themesBody .tt-item, #feedBody .tt-item');
+    // The icon adds no row to the phone's top bar.
+    const bar = () => p.$eval('.topbar', (x) => x.offsetHeight);
+    const withIcon = await bar(); await p.$eval('#searchBtn', (b) => { b.hidden = true; }); assert.equal(await bar(), withIcon); await p.$eval('#searchBtn', (b) => { b.hidden = false; });
+    assert.equal((await p.evaluate(() => window.__calls)).includes('dash_grok_live'), false, 'nothing loads before the box opens');
+    await ask(p, 'zebra');
+    let g = await groups(p);
+    assert.match(g[0][0], /^Themes this tab/); assert.equal(g[0][1].length, 1, 'the line on screen and in the index is one hit');
+    const by = Object.fromEntries(g.map(([k, v]) => [k.replace(/ .*$/, ''), v]));
+    assert.deepEqual(Object.keys(by), ['Themes', 'Movers', 'Grok', 'YouTube', 'Podcast', 'Substack', 'Trades', 'Deep', 'Countries']);
+    assert.match(by.Movers[0], /stale by 2 sessions.*STALE by 1d, Thu 24 Dec close is out/); assert.match(by.YouTube[0], /^Today/); assert.match(by.YouTube[1], /^Thu,? 24 Dec/); assert.match(by.Substack[0], /^Sun,? 20 Dec/);
+    assert.equal(await p.locator('#searchOut img').count(), 0, 'page text is never markup');
+    // A hit under another age tab of the same page.
+    await tapped(p, 'intervention', 'zebra intervention'); assert.equal(await p.isVisible('#searchBox'), false);
+    // USDJPY finds USD/JPY; part of a word does not count.
+    await ask(p, 'usdjpy'); g = await groups(p); assert.ok(g.some(([k, v]) => /Themes/.test(k) && /USD\/JPY/.test(v[0]))); assert.ok(g.some(([k]) => /Podcast/.test(k)));
+    await p.fill('#searchBox input', 'ebra'); await p.waitForTimeout(300); assert.match(await p.textContent('#searchOut'), /Nothing found/);
+    await p.keyboard.press('Escape'); assert.equal(await p.isVisible('#searchBox'), false);
+    for (const [hit, seen, tab] of [['Old zebra', 'Old zebra call', 'youtube'], ['gold higher', 'Zebra strategist', 'youtube'], ['zebra far down', 'Mail 40', 'grok'], ['Morning zebra', 'Morning zebra', 'grok'], ['ZEBRA/JPY', 'ZEBRA/JPY', 'movers'],
+      ['Zebra output', 'Zebra output', 'countries'], ['Long zebra', 'Long zebra', 'trades'], ['Deep zebra', 'Deep zebra', 'deepdive'], ['intervention', 'zebra intervention', 'themes']]) {
+      await ask(p, 'zebra');
+      for (const b of await p.$$('[data-wide]')) await b.click();
+      await tapped(p, hit, seen).catch((e) => { throw new Error(`${hit}: ${e.message}`); });
+      assert.equal(await p.evaluate(() => localStorage.getItem('tab')), tab, hit);
+    }
+    await ask(p, 'japan cpi'); assert.match(await p.textContent('#searchOut'), /2\.9.*old|2\.9.*stale/i, 'a late line says so');
+    await tapped(p, 'CPI', 'CPI');
+    await ask(p, 'vol'); await p.click('[data-tab-go="vol"]'); assert.equal(await p.evaluate(() => localStorage.getItem('tab')), 'vol');
+    assert.deepEqual(errors, []);
+    // The whole-dashboard link never asks for an owner-only read.
+    const a = await open('https://desk.test/?view=all&k=' + 'k'.repeat(32), { session: false, width: 1280 });
+    await a.p.waitForSelector('#app:not([hidden])'); await ask(a.p, 'zebra');
+    assert.deepEqual((await a.p.evaluate(() => window.__calls)).filter((c) => /grok_live|theme_page|source_list|research|takeaways/.test(c)), []);
+    assert.ok((await groups(a.p)).some(([k]) => /YouTube/.test(k))); assert.deepEqual(a.errors, []);
+    // A one-tab link searches its page and reads nothing more.
+    const s = await open('https://desk.test/?view=grok&k=' + 'k'.repeat(32), { session: false });
+    await s.p.waitForFunction(() => /Morning zebra/.test(document.querySelector('#feedBody').textContent));
+    const before = (await s.p.evaluate(() => window.__calls)).length; await ask(s.p, 'zebra');
+    assert.deepEqual((await groups(s.p)).map(([k, v]) => [/^Grok/.test(k), v.length]), [[true, 1]]);
+    assert.equal((await s.p.evaluate(() => window.__calls)).length, before); assert.deepEqual(s.errors, []);
+    if (process.env.SHOTS) for (const [name, width] of [['phone', 390], ['desktop', 1280]]) {
+      const x = (await open('https://desk.test/', { width })).p; await x.waitForSelector('.tt-item');
+      await x.screenshot({ path: path.join(process.env.SHOTS, `bar_${name}.png`) }); await ask(x, 'zebra'); await x.screenshot({ path: path.join(process.env.SHOTS, `search_${name}.png`) });
+    }
+    console.log('search: all checks passed');
+  } finally { await browser.close(); }
+})().catch((e) => { console.error(e); process.exit(1); });

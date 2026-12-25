@@ -67,6 +67,7 @@
       <button data-tab="asiaflows">Asia flows</button>
       <button data-tab="health">Health</button>
     </nav>
+    <button id="searchBtn" class="bar-tool" title="Search (press /)" aria-label="Search" aria-expanded="false" aria-controls="searchBox"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4 14.4 14.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Search</span></button>
     <button id="themeToggle" class="bar-tool" title="Toggle light/dark" aria-label="Toggle light or dark">◐</button>
     <button id="signout" class="bar-tool">Sign out</button>
     <div class="seg" id="modelSeg">
@@ -110,6 +111,15 @@
       <button data-tab="comparison" hidden>Comparison</button>
     </nav>
   </header>
+
+  <!-- Search (search.js, 25 Dec 2026): over the page, on every tab. -->
+  <div id="searchBox" class="searchbox" role="dialog" aria-label="Search" hidden>
+    <div class="sr-panel">
+      <form role="search"><input type="search" placeholder="Search the dashboard" aria-label="Search the dashboard" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="ghost" data-close>Close</button></form>
+      <div id="searchOut" aria-live="polite"></div>
+      <p id="searchFoot" class="muted small"></p>
+    </div>
+  </div>
 
   <main>
     <!-- Grok (25 Dec 2026, his ask): every mail of the day, or the morning report with its dates and copies. -->
@@ -215,5 +225,6 @@
 <script src="technical-chart-studies.js"></script>
 <script src="technical-charts.js"></script>
 <script src="technicals.js"></script>
+<script src="search.js"></script>
 </body>
 </html>
