@@ -95,7 +95,8 @@ def _short_day(symbol):
     """24 December: Yahoo's bars stop at 13:00 New York, its quote stays on the last trade."""
     asset, day = ASSETS[symbol], dt.date(2026, 12, 24)
     sym, at = asset["sym"], lambda h, m=0: dt.datetime.combine(day, dt.time(h, m), tl.NY)
-    hourly = reply(sym, [at(9, 30) + HOUR * k for k in range(4)])
+    hourly = reply(sym, [at(18) - 24 * HOUR] + [at(9, 30) + HOUR * k for k in range(4)])
+    hourly["indicators"]["quote"][0].update(open=[7, 10, 11, 12, 13], low=[6, 9, 10, 11, 12])
     hourly["meta"].update(
         currentTradingPeriod=dict(regular=dict(start=int(at(9, 30).timestamp()), end=int(at(13).timestamp()))),
         regularMarketTime=int(at(18, 4).timestamp() if symbol == "DXY" else at(13, 44).timestamp()),
@@ -114,7 +115,7 @@ def test_an_early_close_uses_the_final_quote_only_after_the_day_ends(symbol):
 
     def bar(now=at(19), leg=leg):
         return tl.checked_overnight(hourly, sym, day, now.astimezone(tl.UTC), None, lambda _: leg)
-    assert bar() == ((10, 15, 8, 12.5), tl.PROVISIONAL)
+    assert bar() == ((7, 15, 6, 12.5), tl.PROVISIONAL)   # opens the evening before
     assert bar(at(17, 30))[0] is None
     if symbol != "DXY":
         assert bar(leg=dict(leg, meta=dict(leg["meta"], regularMarketPrice=12.4)))[0] is None  # another delivery

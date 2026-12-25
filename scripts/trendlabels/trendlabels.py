@@ -315,17 +315,22 @@ def early_close(res, sym, day, now_utc, read_contract):
     if not end <= dt.datetime.fromtimestamp(stamp, NY) < limit:
         return None
     c, h, l_ = (meta.get(k) for k in ("regularMarketPrice", "regularMarketDayHigh", "regularMarketDayLow"))
+    # The session opened the evening before. Yahoo's day range can leave that evening out.
     q = res["indicators"]["quote"][0]
-    first = [q["open"][i] for i, t in enumerate(res["timestamp"])
-             if dt.datetime.fromtimestamp(t, NY).date() == day and _num(q["open"][i])]
-    if not first or not all(map(_num, (c, h, l_))) or not l_ <= min(first[0], c) <= max(first[0], c) <= h:
+    start = close.timestamp() - (24 if sym == "DX-Y.NYB" else 23) * 3600
+    bars = [v for t, *v in zip(res["timestamp"], q["open"], q["high"], q["low"], strict=True)
+            if start <= t < close.timestamp() and all(map(_num, v))]
+    if not bars or not all(map(_num, (c, h, l_))) or not l_ <= c <= h:
+        return None
+    first, h, l_ = bars[0][0], max(h, *(v[1] for v in bars)), min(l_, *(v[2] for v in bars))
+    if not l_ <= first <= h:
         return None
     if sym != "DX-Y.NYB":
         contract = dated_contract(meta)
         leg = contract and read_contract(contract)["meta"]
         if not leg or leg.get("symbol") != contract or leg.get("regularMarketPrice") != c:
             return None
-    return first[0], h, l_, c
+    return first, h, l_, c
 
 
 def checked_overnight(res, sym, day, now_utc, prior, read_contract):
