@@ -88,7 +88,7 @@
     filters.append(
       seg('Asset class', [['', `All ${count('')}`], ...GROUPS.filter(count).map(g => [g, `${g} ${count(g)}`])], ui.group,
         group => again({group, all: false})),
-      seg('Direction', [[0, 'Both ways'], [1, 'Up'], [-1, 'Down']], ui.way, way => again({way, all: false})));
+      seg('Direction', [[0, 'Absolute'], [1, 'Up'], [-1, 'Down']], ui.way, way => again({way, all: false})));
 
     const table = node('table', 'mv-table');
     const head = table.createTHead().insertRow();
