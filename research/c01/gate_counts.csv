@@ -1,0 +1,11 @@
+step,remaining,excluded,meets_alone_among_candidates
+candidate,4865,0,4865
+observed,4163,702,4163
+positive_ev,1778,2385,1778
+positive_delta,1386,392,2055
+at_least_30,1290,96,3877
+both_p95,75,1215,94
+rw,0,75,4
+bh,0,0,0
+dsr,0,0,0
+class_breadth,0,0,4720

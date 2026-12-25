@@ -1,0 +1,80 @@
+check,status,detail
+signed registration,PASS,0 exceptions in 5 comparisons. Signed files must match the pre-outcome receipt.
+signed instrument list,PASS,The normalized inventory must match the committed grid inputs.
+grid completeness,PASS,"Regenerated 38,676 unique IDs, including empty markets and controls."
+universe breadth,PASS,"{'FX': 48, 'Rates': 6, 'Equities': 8, 'Commodities': 3}"
+contract coverage,PASS,"23 direct reports, including contracts with short histories."
+A33 identity and units,PASS,0 exceptions in 65 comparisons. 53 mapped. 12 require ATR costs.
+growth_us publication lag,PASS,0 exceptions in 303 comparisons. Use after the full calendar month following reference.
+growth_oecd publication lag,PASS,0 exceptions in 257 comparisons. Use after the full calendar month following reference.
+CPI release clock,PASS,0 exceptions in 335 comparisons. 2 uncomputable changes require an explicit null.
+Fed dated target changes,PASS,"0 exceptions in 227 comparisons. Point rate or upper-bound move, with unchanged meetings retained."
+macro chronology,PASS,0 exceptions in 4 comparisons. Release ≤ use ≤ cutoff and unique information clocks.
+FX policy chronology,PASS,0 exceptions in 11 comparisons. 0 changes use effective dates. The check cannot establish every intraday announcement clock.
+noncomparable currencies,PASS,No rate manufactured for CNH or SGD.
+positioning source lag,PASS,"0 exceptions in 21,479 comparisons. Publication after report is necessary."
+positioning signs,PASS,"0 exceptions in 21,479 comparisons. Inverse FX quotes and long bond futures have negative loading."
+positioning revision order,PASS,0 exceptions in 23 comparisons. An earlier rolling input cannot have a later release than its terminal report.
+VIX input clock,PASS,"0 exceptions in 6,779 comparisons. 17:00 New York in both DST regimes is an availability convention."
+DXY input clock,PASS,"0 exceptions in 6,800 comparisons. 17:00 New York in both DST regimes is an availability convention."
+CLI vintage substitution,PASS,"0 exceptions in 560 comparisons. Both legs verified in the first eligible publication, by edition and country."
+daily session cuts,PASS,"0 exceptions in 64 comparisons. Ascending, weekday, unique and completed before cutoff."
+FX session cut,PASS,0 exceptions in 48 comparisons. Test all normalized FX timestamps against 17:00 New York.
+OHLC integrity,PASS,0 exceptions in 60 comparisons. Ranges enclose both open and close. Missing ranges are kept separate.
+is trial integrity,PASS,"All 38,676 trial identities must survive."
+is count semantics,PASS,"0 exceptions in 38,676 comparisons. Positive counts require contributing members."
+is missingness,PASS,"0 exceptions in 451,350 comparisons. Every measured key needs both distributions, deltas, EVs and placebos."
+is empty-cell controls,PASS,"0 exceptions in 12,126 comparisons. Empty keys remain in the family with p and q equal to one."
+is units and quantiles,PASS,"0 exceptions in 26,550 comparisons. Hit fractions agree across unit transforms and percentile tails do not cross."
+is positive costs,PASS,"0 exceptions in 26,550 comparisons. A positive round-trip cost reduces stopped expectancy."
+is eligibility upper bound,PASS,"0 exceptions in 36,234 comparisons. Exclude gaps, warm-up, missing OHLC and cross-split expiry dates."
+is proxy charge,PASS,"0 exceptions in 3,663 comparisons. Fallback cost deducted once in units of 1.5 ATR."
+is paired controls,PASS,"0 exceptions in 24,108 comparisons. Match all three increments to the same asset, signal and horizon."
+is bucket partition,PASS,"0 exceptions in 14,823 comparisons. Disjoint buckets cannot jointly contain more than the unconditional count."
+is pool membership,PASS,"0 exceptions in 2,442 comparisons. Trade counts sum over eligible members."
+is pool weighting,PASS,"0 exceptions in 21,978 comparisons. Validate simple cross-member weights and matching control composition."
+is placebo range,PASS,"0 exceptions in 53,100 comparisons. One thousand draws and half-weight ties imply a 0.05-point lattice."
+is unconditional placebo,PASS,"0 exceptions in 1,236 comparisons. The reference never earns a label-timing advantage."
+is stepdown bounds,PASS,"0 exceptions in 38,676 comparisons. Check one-sided adjustment and the plus-one draw correction."
+is search denominator,PASS,"0 exceptions in 38,676 comparisons. Reconstructed BH q over 38,676 keys, including unavailable series."
+is SPA scope,PASS,0 exceptions in 17 comparisons. One family diagnostic per asset class and split.
+validation trial integrity,PASS,"All 38,676 trial identities must survive."
+validation count semantics,PASS,"0 exceptions in 38,676 comparisons. Positive counts require contributing members."
+validation missingness,PASS,"0 exceptions in 463,845 comparisons. Every measured key needs both distributions, deltas, EVs and placebos."
+validation empty-cell controls,PASS,"0 exceptions in 11,391 comparisons. Empty keys remain in the family with p and q equal to one."
+validation units and quantiles,PASS,"0 exceptions in 27,285 comparisons. Hit fractions agree across unit transforms and percentile tails do not cross."
+validation positive costs,PASS,"0 exceptions in 27,285 comparisons. A positive round-trip cost reduces stopped expectancy."
+validation eligibility upper bound,PASS,"0 exceptions in 36,234 comparisons. Exclude gaps, warm-up, missing OHLC and cross-split expiry dates."
+validation proxy charge,PASS,"0 exceptions in 3,687 comparisons. Fallback cost deducted once in units of 1.5 ATR."
+validation paired controls,PASS,"0 exceptions in 24,846 comparisons. Match all three increments to the same asset, signal and horizon."
+validation bucket partition,PASS,"0 exceptions in 14,823 comparisons. Disjoint buckets cannot jointly contain more than the unconditional count."
+validation pool membership,PASS,"0 exceptions in 2,442 comparisons. Trade counts sum over eligible members."
+validation pool weighting,PASS,"0 exceptions in 21,978 comparisons. Validate simple cross-member weights and matching control composition."
+validation placebo range,PASS,"0 exceptions in 54,570 comparisons. One thousand draws and half-weight ties imply a 0.05-point lattice."
+validation unconditional placebo,PASS,"0 exceptions in 1,248 comparisons. The reference never earns a label-timing advantage."
+validation stepdown bounds,PASS,"0 exceptions in 38,676 comparisons. Check one-sided adjustment and the plus-one draw correction."
+validation search denominator,PASS,"0 exceptions in 38,676 comparisons. Reconstructed BH q over 38,676 keys, including unavailable series."
+validation SPA scope,PASS,0 exceptions in 17 comparisons. One family diagnostic per asset class and split.
+holdout trial integrity,PASS,"All 38,676 trial identities must survive."
+holdout count semantics,PASS,"0 exceptions in 38,676 comparisons. Positive counts require contributing members."
+holdout missingness,PASS,"0 exceptions in 445,434 comparisons. Every measured key needs both distributions, deltas, EVs and placebos."
+holdout empty-cell controls,PASS,"0 exceptions in 12,474 comparisons. Empty keys remain in the family with p and q equal to one."
+holdout units and quantiles,PASS,"0 exceptions in 26,202 comparisons. Hit fractions agree across unit transforms and percentile tails do not cross."
+holdout positive costs,PASS,"0 exceptions in 26,202 comparisons. A positive round-trip cost reduces stopped expectancy."
+holdout eligibility upper bound,PASS,"0 exceptions in 36,234 comparisons. Exclude gaps, warm-up, missing OHLC and cross-split expiry dates."
+holdout proxy charge,PASS,"0 exceptions in 3,199 comparisons. Fallback cost deducted once in units of 1.5 ATR."
+holdout paired controls,PASS,"0 exceptions in 24,105 comparisons. Match all three increments to the same asset, signal and horizon."
+holdout bucket partition,PASS,"0 exceptions in 14,823 comparisons. Disjoint buckets cannot jointly contain more than the unconditional count."
+holdout pool membership,PASS,"0 exceptions in 2,442 comparisons. Trade counts sum over eligible members."
+holdout pool weighting,PASS,"0 exceptions in 21,978 comparisons. Validate simple cross-member weights and matching control composition."
+holdout placebo range,PASS,"0 exceptions in 52,404 comparisons. One thousand draws and half-weight ties imply a 0.05-point lattice."
+holdout unconditional placebo,PASS,"0 exceptions in 1,443 comparisons. The reference never earns a label-timing advantage."
+holdout stepdown bounds,PASS,"0 exceptions in 38,676 comparisons. Check one-sided adjustment and the plus-one draw correction."
+holdout search denominator,PASS,"0 exceptions in 38,676 comparisons. Reconstructed BH q over 38,676 keys, including unavailable series."
+holdout SPA scope,PASS,0 exceptions in 17 comparisons. One family diagnostic per asset class and split.
+candidate additions and omissions,PASS,"4,865 candidates. Require precisely the positive IS and validation intersection."
+label coverage,PASS,"Require a disposition on all 38,676 keys."
+independent label challenge,PASS,"0 exceptions in 38,676 comparisons. Jointly rebuild PASS, ISOLATED, WATCH, REGIME-ONLY and control precedence."
+no rescue of rejected cells,PASS,"0 exceptions in 38,676 comparisons. No positive holdout can revive a failed development screen."
+no significance by proxy,PASS,"0 exceptions in 38,676 comparisons. Require a positive effect, both placebos, corrections, DSR and pooled support."
+no fragile pool promotion,PASS,"0 exceptions in 38,676 comparisons. A single constituent cannot corroborate itself."

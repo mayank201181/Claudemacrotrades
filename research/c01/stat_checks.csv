@@ -1,0 +1,28 @@
+check,status,detail,split
+weights,PASS,draws=1000 days=3913 mismatches=0,is
+se,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,is
+t_stat,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,is
+p_raw,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,is
+rw_p,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,is
+q,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,is
+spa_p,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,is
+dsr_z,PASS,rows=38676 finite=26550 both_nan=12126 mismatches=0 max_abs=1.81898940355e-12,is
+dsr_prob,PASS,rows=38676 finite=26550 both_nan=12126 mismatches=0 max_abs=9.02779661432e-36,is
+weights,PASS,draws=1000 days=1827 mismatches=0,validation
+se,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,validation
+t_stat,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,validation
+p_raw,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,validation
+rw_p,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,validation
+q,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,validation
+spa_p,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,validation
+dsr_z,PASS,rows=38676 finite=27285 both_nan=11391 mismatches=0 max_abs=1.13686837722e-13,validation
+dsr_prob,PASS,rows=38676 finite=27285 both_nan=11391 mismatches=0 max_abs=5.55111512313e-17,validation
+weights,PASS,draws=1000 days=1291 mismatches=0,holdout
+se,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,holdout
+t_stat,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,holdout
+p_raw,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,holdout
+rw_p,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,holdout
+q,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,holdout
+spa_p,PASS,rows=38676 finite=38676 both_nan=0 mismatches=0 max_abs=0,holdout
+dsr_z,PASS,rows=38676 finite=26197 both_nan=12479 mismatches=0 max_abs=1.70530256582e-13,holdout
+dsr_prob,PASS,rows=38676 finite=26197 both_nan=12479 mismatches=0 max_abs=1.11022302463e-16,holdout

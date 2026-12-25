@@ -1,0 +1,9 @@
+as_of_utc,regime,bucket,status,inputs,reference,release,available_utc,release_basis,source,pending_reference,pending_release,pending_available_utc,latest_release
+2026-12-14T14:50:24+00:00,growth_us,up,eligible,growth_us,2026-10-01,2026-11-16,2026-12-01 00:00:00+00:00,first_edition_day_FRED_update,OECD STES revisions LI_AA USA,2026-11-01,2026-12-07,2027-01-01 00:00:00+00:00,2026-12-07
+2026-12-14T14:50:24+00:00,growth_oecd,,expired,growth_oecd,2022-11-01,2022-12-28,2023-01-01 00:00:00+00:00,first_edition_day_FRED_update,OECD STES revisions LI_AA OECD,,,,2022-12-28
+2026-12-14T14:50:24+00:00,inflation,down,eligible,inflation,2026-11-01,2026-12-10,2026-12-10 13:30:00+00:00,NSA_final_on_issue,BLS NSA CPI-U / ALFRED 10,,,,2026-12-10
+2026-12-14T14:50:24+00:00,quad_us,up_down,eligible,growth_us / inflation,2026-10-01 / 2026-11-01,2026-11-16 / 2026-12-10,2026-12-01 00:00:00+00:00 / 2026-12-10 13:30:00+00:00,first_edition_day_FRED_update / NSA_final_on_issue,OECD STES revisions LI_AA USA / BLS NSA CPI-U / ALFRED 10,2026-11-01,2026-12-07,2027-01-01 00:00:00+00:00,2026-12-07 / 2026-12-10
+2026-12-14T14:50:24+00:00,quad_oecd,,expired,growth_oecd / inflation,2022-11-01 / 2026-11-01,2022-12-28 / 2026-12-10,2023-01-01 00:00:00+00:00 / 2026-12-10 13:30:00+00:00,first_edition_day_FRED_update / NSA_final_on_issue,OECD STES revisions LI_AA OECD / BLS NSA CPI-U / ALFRED 10,,,,2022-12-28 / 2026-12-10
+2026-12-14T14:50:24+00:00,fed,hiking,eligible,fed,2026-12-09,2026-12-09,2026-12-09 19:00:00+00:00,official_release_time,Federal Reserve FOMC statements + OMO targets,,,,2026-12-09
+2026-12-14T14:50:24+00:00,dollar,up,eligible,dollar,2026-12-11,2026-12-11,2026-12-11 22:00:00+00:00,completed_session,DXY,,,,2026-12-11
+2026-12-14T14:50:24+00:00,vix,above,eligible,vix,2026-12-11,2026-12-11,2026-12-11 22:00:00+00:00,completed_session,VIX,,,,2026-12-11

@@ -1,0 +1,21 @@
+# Sovereign yield coverage
+
+Use `coverage.csv` for observed dates, row counts, quote type and stale flags. A higher yield is positive. All series use basis points, including observations below zero. The dates of the last available official closes can differ from the latest completed sessions.
+
+## Sources and admission
+
+* **US10Y** uses Yahoo Finance [Cboe ^TNX](https://finance.yahoo.com/quote/%5ETNX/history/) unadjusted Treasury yield bars. The chart API reports percent units. The A49 daily parser checks the symbol, converts timestamps to Chicago dates and drops the forming session. The A49 cleaner removes invalid, zero-range and stale runs. The information cutoff is 15:00 New York capped at the NYSE close. The chart metadata supplies the regular window. Historical intraday timestamps support an earlier cutoff on equity half days, though they do not establish exact dissemination times throughout the sample. The series is a yield index. Realized fills at its prints are unverified.
+* The remaining observed series use [Hybrid's official adapters](../../hybrid/official_yields.py) for **current states only**. Missing opens and ranges stay blank. The dates identify observations. Current publication schedules below do not certify historical release timestamps.
+* **US2Y** uses the [US Treasury par curve](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology), indicative bid inputs near 15:30 New York, usually published by 18:00. The official 10-year column checks ^TNX units independently. The index and curve fixing differ in time and instrument definition.
+* **JP10Y** uses [Japan MOF JGB 10Y](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/qa.htm), 15:00 Tokyo constant maturity, published around 09:30 the following business day.
+* **UK10Y** uses [Bank of England nominal par yield IUDMNPY](https://www.bankofengland.co.uk/statistics/yield-curves). The curve publication target is noon London the following business day. The Hybrid fallback requires all semiannual nominal spot nodes through maturity to derive a par yield. An incomplete spot curve cannot extend the observed par series.
+* **AU10Y** uses Reserve Bank of Australia F2 `FCMYGBAG10D`, the daily closing assessment from the [historical](https://www.rba.gov.au/statistics/historical-data.html) and [current](https://www.rba.gov.au/statistics/tables/csv/f2-data.csv) tables. The [release schedule](https://www.rba.gov.au/statistics/tables/frequency-statistical-releases.html) is Friday at 14:00 Sydney through two business days earlier. [Methodology changes](https://www.rba.gov.au/statistics/tables/changes-to-tables.html) limit comparability.
+* **DE10Y** has no verified daily closing series. The [A49 sovereign adapter](../../technicals/sovereign_tail.py) excludes the Bundesbank midday reference. The euro-area AAA curve is a different instrument. Daily German queries in the ECB FM and IRS datasets did not return matching series. The BoE German bond catalogue and publicly indexed datasets examined did not establish a continuous, current daily benchmark close.
+
+Investing.com is `source_blocked` and was never queried. Stooq daily yield requests returned HTTP 503 upstream timeouts. The Cboe file route redirected outside the available network. No futures return, interpolated price path, dashboard input or monthly yield enters this panel.
+
+## Reproduction
+
+Run `yields.py --root <private>/yields --mode fetch` with Python, then retain the private `raw/` tree including receipt sidecars. Use `--mode replay` for an offline build and optionally `--out <private>/other` for a clean destination. The adapter checks raw SHA-256 digests and records its exact URLs. `yields_audit.py --root <private>/yields` rebuilds in a temporary directory with network connections disabled, compares every output byte, checks yield scale and intraday ranges, and confirms rejection of a modified byte on a copy. Any later upstream revision can change a fresh acquisition.
+
+`yields_probe.py` records exploratory source checks separately. Its optional `--diagnostics` mode reads only the `yahoo_US10Y` and `tnx_clock` probe snapshots and requires `pandas_market_calendars==5.7.2`. Probe data are never inputs to the study.
