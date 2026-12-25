@@ -2860,6 +2860,48 @@
     }));
   }
 
+  // ---------- search (search.js; owner's ask, 25 Dec 2026) ----------
+  const tabButton = (id) => [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === id);
+  const goTab = (id) => tabButton(id)?.click();
+  const buttonName = (b) => b.textContent.replace(/\s*⚠.*$/, '').trim();
+  window.MacroDeskSearch?.start({
+    share: !!SHARE, oneTab: !!SHARE && !ALL, rpc, esc, dayLabel, sgtTime, today: sgtToday, goTab,
+    tab: () => state.tab, sourceName: (s) => SOURCE_NAME[s] || s,
+    tabs: () => [...document.querySelectorAll(TAB_BUTTONS)].filter((b) => b.dataset.tab && !b.hidden).map((b) => ({ id: b.dataset.tab, name: buttonName(b) })),
+    tabName: (id) => { const b = tabButton(id); return b ? buttonName(b) : 'This page'; },
+    // The three pages on Themes: each day once, as its button opens it.
+    pages: () => [...DAILY.flatMap((m) => (feedIndex || []).filter((x) => markDay(x?.d) && Array.isArray(x.sources) && x.sources.includes(m)).map((x) => ({ m, d: x.d }))),
+      ...[...new Set(pageList.filter((x) => x.model === 'opus').map((x) => x.d))].map((d) => ({ m: 'opus', d }))],
+    pageHtml: async ({ m, d }) => {
+      const V = window.MacroDeskThemes;
+      if (m === 'opus') {
+        const page = pageOn(m, d), key = `${m}/${d}/${page.effort || ''}/${page.built_at}`;
+        const p = pageCache.get(key) || await rpc('dash_theme_page', { p_model: m, p_d: d, p_effort: page.effort || '' });
+        if (p?.model !== m || p.d !== d) throw new Error('no page');
+        pageCache.set(key, p);
+        return { name: 'Opus 5.6', at: page.built_at, html: V.peek(() => window.MacroDeskThemePages.peek(p)) };
+      }
+      const rows = (await rpc('dash_feed', { p_family: 'takeaways', p_d: d })).filter((r) => r?.source === m).sort((a, b) => String(b.sent_at).localeCompare(String(a.sent_at)));
+      return { name: SOURCE_NAME[m], at: rows[0]?.sent_at, html: rows[0] ? V.peek(() => geminiThemes(rows[0], false, 0)) : '' };
+    },
+    goPage: ({ m, d }) => {
+      state.page = m; visit(m); state.date = d; shownModel = m;
+      if (m === 'opus') layout = 'new';
+      else { const fs = (feedState[`takeaways/${m}`] ||= { index: null, date: null, source: null, rows: {} }); fs.date = d; dayPages = { model: m, shown: '' }; }
+      goTab('themes');
+    },
+    goFeed: (family, d, source) => {
+      const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
+      fs.date = d; fs.source = source; goTab(family);
+      if (family === 'grok' && !SHARE) showGrok('morning');
+    },
+    goTrade: (model) => {
+      if (SHARE) state.model = model; else state.book = model;
+      Object.assign(state, { asof: null, tview: 'list', tfilter: 'all', tcol: {} });
+      syncTradeView(); goTab('trades');
+    },
+  });
+
   window.MacroDeskAppPure = { digestAlert, markAgeLabel }; // pure functions, read by tests/trades_render.cjs
   sb.auth.onAuthStateChange((ev) => {
     if (ev === 'SIGNED_OUT') {

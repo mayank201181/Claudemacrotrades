@@ -1,0 +1,222 @@
+// Search (owner's ask, 25 Dec 2026): one button in the top bar, on every tab. Hits on the open tab come first, then the other
+// tabs, newest first, each with its date; a tap opens the tab at that line. Everything is read through the same calls the tabs
+// use, so a share link finds only what it can already open: a one-tab link searches the page on screen, and the owner-only
+// pages are asked for in the signed-in view alone. Nothing loads before the box is opened.
+// app.js calls MacroDeskSearch.start(d). A source is { tab, name, load() -> [entry] }; to search something new, add one.
+// Entry: { d: day, at: time, from: which edition, head: title or heading, text, key: finds the line on its page, go() }
+(() => {
+  const DAYS = 3, FRESH = 10 * 60000, FEW = 4, MANY = 40, GROK = 100;
+  const flat = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+  const keyOf = (s) => flat(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '').slice(0, 160);
+
+  // ---------- text of a page, line by line; the same reading of a stored page and of the screen, so a hit is found again ----------
+  const BLOCK = 'p,div,h1,h2,h3,h4,h5,h6,li,ul,ol,table,thead,tbody,tr,td,th,section,article,blockquote,details,summary,dl,dt,dd,header,footer,pre,form';
+  const LINE = 'article.tt-item,.sl-item,.cty-row,.cal-ev,tr'; // read as one line, whatever is inside
+  const SKIP = 'script,style,svg,canvas,select,button,input,textarea,nav,.seg,[hidden]:not([data-part-body])';
+  const textOf = (el) => {
+    let s = '';
+    for (const n of el.childNodes) s += n.nodeType === 3 ? n.nodeValue : n.nodeType !== 1 || n.matches(SKIP) ? '' : n.matches(BLOCK) || n.nodeName === 'BR' ? ` ${textOf(n)} ` : textOf(n);
+    return s;
+  };
+  function lines(root) {
+    const out = []; let head = '';
+    const push = (el, text) => {
+      text = flat(text);
+      if (text.length < 2) return;
+      const title = el.matches('h1,h2,h3,h4,h5,h6,summary');
+      out.push({ el, text, head: title ? '' : head });
+      if (title) head = text.slice(0, 90);
+    };
+    (function walk(el) {
+      if (el !== root && el.matches(SKIP)) return;
+      if (el !== root && el.matches(LINE) && !(el.nodeName === 'TR' && (el.querySelector('table,ul,ol') || el.textContent.length > 900))) return push(el, textOf(el));
+      if (!el.querySelector(BLOCK)) return push(el, textOf(el));
+      let own = '';
+      for (const n of el.childNodes) {
+        if (n.nodeType === 3) own += n.nodeValue;
+        else if (n.nodeType === 1 && !n.matches(SKIP) && !n.matches(BLOCK) && !n.querySelector(BLOCK)) own += textOf(n);
+      }
+      if (flat(own).length > 2) push(el, own);
+      for (const n of el.children) if (n.matches(BLOCK) || n.querySelector(BLOCK)) walk(n);
+    })(root);
+    return out;
+  }
+  const parse = (html) => lines(new DOMParser().parseFromString(html || '', 'text/html').body);
+
+  // ---------- matching: every word of the search must be in the line, from the start of a word; USD/JPY and USDJPY are the same ----------
+  function matcher(q) {
+    const words = flat(q).split(' ').map((w) => w.replace(/[^\p{L}\p{N}%&$.+-]/gu, '').replace(/^[.+-]+(?=\p{L})|[.-]+$/gu, '')).filter((w) => /[\p{L}\p{N}]/u.test(w));
+    if (words.join('').length < 2) return null;
+    const res = words.map((w) => new RegExp(`(^|[^\\p{L}\\p{N}])(${[...w].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[/-]?')}${w.length < 3 ? '(?![\\p{L}\\p{N}])' : ''})`, 'iu'));
+    return { res, test: (s) => res.every((r) => r.test(s)) };
+  }
+  // The part of the line around the first word found, with the words marked. Escapes everything.
+  function snippet(text, m, esc) {
+    const at = Math.min(...m.res.map((r) => { const x = r.exec(text); return x ? x.index + x[1].length : Infinity; }));
+    let from = Number.isFinite(at) && at > 90 ? text.lastIndexOf(' ', at - 60) + 1 : 0;
+    const part = text.slice(from, from + 230), marks = [];
+    for (const r of m.res) for (const x of part.matchAll(new RegExp(r.source, 'giu'))) marks.push([x.index + x[1].length, x.index + x[0].length]);
+    let out = '', i = 0;
+    for (const [a, b] of marks.sort((x, y) => x[0] - y[0])) if (a >= i) { out += `${esc(part.slice(i, a))}<mark>${esc(part.slice(a, b))}</mark>`; i = b; }
+    return `${from ? '… ' : ''}${out}${esc(part.slice(i))}${from + 230 < text.length ? ' …' : ''}`;
+  }
+
+  // ---------- what is searched ----------
+  function sources(d) {
+    const recent = (ds) => [...new Set(ds)].filter((x) => x <= d.today()).sort().reverse().slice(0, DAYS);
+    const fromHtml = (html, x) => parse(html).map((l) => ({ ...x, head: l.head, text: l.text, key: keyOf(l.text) }));
+    const all = async (list, one) => (await Promise.all(list.map(one))).flat();
+    const list = async (fn, args) => { const x = await d.rpc(fn, args); if (!Array.isArray(x)) throw new Error('no list'); return x; };
+    const feedHtml = (r) => `${r.intro || ''}${(r.sections || []).map((s) => `<h4>${d.esc(s.title || '')}</h4>${s.html || ''}`).join('')}`;
+    const feed = (family, name, more) => ({ tab: family, name, load: async () => {
+      const days = recent((await list('dash_feed_index', { p_family: family })).map((x) => x.d));
+      const got = await all(days, async (day) => (await list('dash_feed', { p_family: family, p_d: day })).flatMap((r) =>
+        fromHtml(feedHtml(r), { d: day, at: r.sent_at, from: d.sourceName(r.source), go: () => d.goFeed(family, day, r.source) })));
+      return more ? [...got, ...await more()] : got;
+    } });
+    // The Antigravity list on YouTube, Podcast and Substack (owner only).
+    const listed = (family) => (d.share ? null : async () => {
+      const days = recent((await list('dash_source_lists')).filter((x) => x.family === family).map((x) => x.d));
+      return all(days, async (day) => fromHtml(window.MacroDeskSourceLists.html(await d.rpc('dash_source_list', { p_family: family, p_d: day })),
+        { d: day, from: 'Antigravity', go: () => d.goFeed(family, day, 'antigravity') }));
+    });
+    const out = [];
+    if (!d.share) out.push({ tab: 'themes', name: 'Themes', load: async () => {
+      const pages = d.pages(), days = recent(pages.map((p) => p.d));
+      return all(pages.filter((p) => days.includes(p.d)), async (p) => {
+        const x = await d.pageHtml(p);
+        return fromHtml(x.html, { d: p.d, at: x.at, from: x.name, go: () => d.goPage(p) });
+      });
+    } });
+    out.push({ tab: 'movers', name: 'Movers', whole: true, load: async () => (await window.MacroDeskMoves.list()).map((x) => ({ ...x, go: () => { window.MacroDeskMoves.aim(x.name); d.goTab('movers'); } })) });
+    // Signed in: the live emails and the morning report. On the whole-dashboard link: the report alone.
+    const reports = feed('grok', 'Grok');
+    out.push(d.share ? reports : { tab: 'grok', name: 'Grok', load: async () => {
+      const rows = await list('dash_grok_live', { p_before: null, p_limit: GROK });
+      return [...rows.filter((r) => r.family === 'groklive').flatMap((r) => fromHtml((r.sections || []).map((s) => s.html).join(''),
+        { d: d.sgtTime(r.sent_at).slice(0, 10), at: r.sent_at, clock: true, from: flat(r.subject).replace(/^DESK INPUT\s*[—–-]+\s*/i, '').split(' · ')[0], go: () => d.goTab('grok') })), ...await reports.load()];
+    } });
+    out.push(feed('youtube', 'YouTube', listed('youtube')), feed('podcast', 'Podcast', listed('podcast')), feed('substack', 'Substack', listed('substack')));
+    out.push({ tab: 'trades', name: 'Trades', load: async () => all(['fable', 'opus', 'gemini'], async (model) => ((await d.rpc('dash_trades', { p_model: model }))?.trades || []).map((t) => ({
+      d: String(t.closed || t.opened || t.first_seen || '').slice(0, 10), from: `${d.sourceName(model)} book`, head: `${t.pid} · ${t.status}`, text: flat(t.title), words: `${t.pid} ${t.title} ${t.status}`,
+      sel: `#tradesBody tr[data-id="${CSS.escape(`${t.model || model}-${t.pid}`)}"]`, go: () => d.goTrade(model) }))) });
+    out.push({ tab: 'attention', name: 'Attention', whole: true, load: () => window.MacroDeskAttentionTab.list() });
+    if (!d.share) out.push({ tab: 'research', name: 'Research', load: async () => {
+      const x = await d.rpc('dash_research', {}), go = () => { window.MacroDeskResearch.clear(); d.goTab('research'); };
+      return [...(x?.runs || []).flatMap((r) => [r.title, ...(r.items || [])].map((text) => ({ d: r.date, from: r.id, head: r.title === text ? '' : r.title, text: flat(text), key: keyOf(text), go }))),
+        ...(x?.scans || []).map((s) => ({ d: s.date, from: 'Daily scan', head: s.topic, text: flat(`${s.headline} ${(s.assets || []).join(' ')}`), key: keyOf(s.headline), go }))];
+    } });
+    out.push(feed('deepdive', 'Deep dives'));
+    out.push({ tab: 'countries', name: 'Countries', whole: true, load: async () => (await window.MacroDeskCountries.list(d.esc)).map((x) => ({ ...x, go: () => { window.MacroDeskCountries.aim(x.id); d.goTab('countries'); } })) });
+    // A tab this view does not show is not searched. A one-tab link has no sources: it searches its page as it stands.
+    return d.oneTab ? [] : out.filter((s) => d.tabs().some((t) => t.id === s.tab));
+  }
+
+  // ---------- going to a hit ----------
+  let trip = 0;
+  const screen = () => [...document.querySelectorAll('main > section:not([hidden])')];
+  function show(el) {
+    for (let x = el; x && x !== document.body; x = x.parentElement) {
+      if (x.nodeName === 'DETAILS') x.open = true;
+      if (x.dataset.partBody && x.hidden) x.closest('[data-parts]')?.querySelector(`[data-part="${x.dataset.partBody}"]`)?.click();
+      if (x.hasAttribute('data-about') && document.querySelector('#app.notes-shut')) [...document.querySelectorAll('.tt-about')].find((b) => b.offsetParent)?.click();
+    }
+    if (el.nodeName === 'SUMMARY') el.parentElement.open = true;
+    window.MacroDeskAttention.reveal(el);
+  }
+  // The tab may still be loading, so look for the line until it is there.
+  async function land(e, d) {
+    const my = ++trip, tab = d.tab();
+    if (!e.key && !e.sel) return;
+    for (let i = 0, older = 0; i < 80 && my === trip && d.tab() === tab; i++) {
+      const el = e.sel ? document.querySelector(e.sel) : screen().flatMap(lines).find((l) => keyOf(l.text).startsWith(e.key))?.el;
+      if (el) return show(el);
+      const more = document.querySelector('#gkMore');
+      if (more && !more.hidden && !more.disabled && older < 8) { older++; more.click(); }
+      await new Promise((r) => setTimeout(r, 150));
+    }
+  }
+
+  // ---------- the box ----------
+  function start(d) {
+    const btn = document.querySelector('#searchBtn'), box = document.querySelector('#searchBox');
+    if (!btn || !box) return;
+    const input = box.querySelector('input'), out = box.querySelector('#searchOut'), foot = box.querySelector('#searchFoot');
+    const store = new Map(); // tab -> { rows, at, busy, failed }
+    let list = [], here = [], hits = [], wide = new Set(), timer = 0;
+
+    async function fill() {
+      list = sources(d);
+      await Promise.all(list.map(async (s) => {
+        const was = store.get(s.tab) || {};
+        if (was.busy || (was.rows && Date.now() - was.at < FRESH)) return;
+        store.set(s.tab, { ...was, busy: true, failed: false });
+        try { store.set(s.tab, { rows: await s.load(), at: Date.now() }); } catch { store.set(s.tab, { ...was, busy: false, failed: true }); }
+        if (!box.hidden) draw();
+      }));
+    }
+    const when = (e) => {
+      if (!/^\d{4}-\d\d-\d\d/.test(e.d || '')) return '';
+      const day = e.d.slice(0, 10), year = day.slice(0, 4) === d.today().slice(0, 4) ? '' : ` ${day.slice(0, 4)}`;
+      return `<b>${day === d.today() ? 'Today' : d.esc(d.dayLabel(day)) + year}</b>${e.clock ? ` ${d.sgtTime(e.at).slice(11, 16)}` : ''}`;
+    };
+    function draw() {
+      const m = matcher(input.value), now = d.tab();
+      hits = [];
+      if (!m) { out.innerHTML = ''; return note(); }
+      const row = (e) => { hits.push(e); const text = typeof e.text === 'function' ? e.text() : e.text;
+        return `<button type="button" class="sr-hit" data-hit="${hits.length - 1}"><span class="sr-meta">${[when(e), d.esc(e.from || ''), d.esc(e.head || '')].filter(Boolean).join(' · ')}</span><span>${snippet(text, m, d.esc)}</span></button>`; };
+      const groups = list.map((s) => {
+        const mine = s.tab === now, rows = store.get(s.tab)?.rows || [];
+        let found = rows.filter((e) => m.test(e.words || e.text));
+        const place = (e) => (e.head && m.test(e.head) ? 0 : 1);
+        // Newest first; lists of one date (Movers, Attention, Countries) keep their own order.
+        if (!s.whole) found.sort((a, b) => String(b.d).localeCompare(String(a.d)) || String(b.at || '').localeCompare(String(a.at || '')) || place(a) - place(b));
+        if (mine) { const seen = new Set(rows.map((e) => e.key)); if (!s.whole || !rows.length) found = [...here.filter((e) => m.test(e.text) && !seen.has(e.key)), ...found]; }
+        return { id: s.tab, name: s.name, mine, found };
+      });
+      if (!list.some((s) => s.tab === now)) groups.unshift({ id: now, name: d.tabName(now), mine: true, found: here.filter((e) => m.test(e.text)) });
+      groups.sort((a, b) => Number(b.mine) - Number(a.mine));
+      const tabs = d.oneTab ? [] : d.tabs().filter((t) => m.test(t.name));
+      out.innerHTML = (tabs.length ? `<div class="sr-tabs">${tabs.map((t) => `<button type="button" class="pill" data-tab-go="${d.esc(t.id)}">Open ${d.esc(t.name)}</button>`).join('')}</div>` : '')
+        + groups.filter((g) => g.found.length).map((g) => {
+          const n = wide.has(g.id) ? MANY : FEW, left = g.found.length - n;
+          return `<section><h3>${d.esc(g.name)}${g.mine ? ' <span class="muted small">this tab</span>' : ''} <span class="muted small">${g.found.length}</span></h3>${g.found.slice(0, n).map(row).join('')}${
+            left > 0 ? (wide.has(g.id) ? `<p class="muted small">${left} more. Add a word to narrow it.</p>` : `<button type="button" class="linkbtn" data-wide="${d.esc(g.id)}">Show more (${left})</button>`) : ''}</section>`;
+        }).join('');
+      if (!hits.length && !tabs.length) out.innerHTML = `<p class="muted">${list.some((s) => store.get(s.tab)?.busy) ? 'Looking…' : 'Nothing found.'}</p>`;
+      note();
+    }
+    function note() {
+      const names = (f) => list.filter((s) => f(store.get(s.tab) || {})).map((s) => s.name).join(', ');
+      const busy = names((x) => x.busy), failed = names((x) => x.failed);
+      foot.textContent = (busy ? `Still loading: ${busy}. ` : '') + (failed ? `Could not load: ${failed}. ` : '')
+        + (d.oneTab ? 'Searches this page.' : `Searches the open tab, and the last ${DAYS} editions of ${d.share ? '' : 'Themes, '}Grok, YouTube, Podcast, Substack and Deep dives. Movers, Attention, Countries${d.share ? '' : ', Research'} and Trades are searched whole. For an older day, or any other tab, open it first.`);
+    }
+    function open() {
+      here = screen().flatMap(lines).map((l) => ({ from: 'On screen', head: l.head, text: l.text, key: keyOf(l.text), go: () => {} }));
+      wide = new Set();
+      box.hidden = false; btn.setAttribute('aria-expanded', 'true');
+      input.focus(); input.select(); // in the same tap, or a phone keeps its keyboard shut
+      draw(); fill(); note();
+    }
+    function close(back = true) { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus({ preventScroll: true }); }
+
+    btn.onclick = () => (box.hidden ? open() : close());
+    box.querySelector('form').onsubmit = (e) => { e.preventDefault(); clearTimeout(timer); draw(); input.blur(); };
+    input.oninput = () => { clearTimeout(timer); wide = new Set(); timer = setTimeout(draw, 150); };
+    box.onclick = (e) => {
+      const hit = e.target.closest('[data-hit]'), more = e.target.closest('[data-wide]'), tab = e.target.closest('[data-tab-go]');
+      if (hit) { const x = hits[hit.dataset.hit]; close(false); x.go(); land(x, d); }
+      else if (more) { wide.add(more.dataset.wide); draw(); }
+      else if (tab) { close(false); window.scrollTo(0, 0); d.goTab(tab.dataset.tabGo); }
+      else if (e.target === box || e.target.closest('[data-close]')) close();
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !box.hidden) return close();
+      const typing = e.target.closest?.('input,textarea,select,[contenteditable]');
+      if (box.hidden && btn.offsetParent && ((e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)))) { e.preventDefault(); open(); }
+    });
+  }
+  window.MacroDeskSearch = { start, _test: { lines, matcher, snippet, keyOf } };
+})();

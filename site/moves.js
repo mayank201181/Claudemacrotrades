@@ -106,6 +106,7 @@
     for (const r of ui.all ? rows : rows.slice(0, SHOWN)) {
       const tr = body.insertRow(), name = node('th');
       name.scope = 'row';
+      tr.dataset.name = r.name;
       name.append(node('span', '', r.name));
       const small = [ui.group ? '' : r.group, r.contract].filter(Boolean).join(' · ');
       if (small) name.append(node('small', 'muted', small));
@@ -176,6 +177,22 @@
     list('Left out until enough closes are stored:', d.short);
     list('Did not load in this edition:', d.missing);
     box.append(notes);
+    if (wanted) {
+      const row = [...body.rows].find(x => x.dataset.name === wanted);
+      wanted = '';
+      if (row) window.MacroDeskAttention?.reveal(row);
+    }
+  }
+
+  // Search: every market with its moves, and the way to its row.
+  let wanted = '';
+  async function list() {
+    return (await load()).rows.map(r => ({name: r.name, group: r.group, d: r.last, from: r.group, words: `${r.name} ${r.group}`,
+      text: `${r.name}: ` + [0, 2, 4].filter(i => fin(r.move[i])).map(i => `${HORIZONS[i]}d ${move(r.move[i], r.unit)} (${sigma(r.sigma[i])})`).join(', ')}));
+  }
+  function aim(name) {
+    const r = cache?.data.rows.find(x => x.name === name);
+    if (r) { Object.assign(ui, {group: r.group, way: 0, all: true}); wanted = name; }
   }
 
   function stamp(meta, d) {
@@ -224,5 +241,5 @@
     el.replaceChildren(toolbar, box);
     return render(box, meta, () => deps.active() && box.isConnected);
   }
-  window.MacroDeskMoves = {tab, _test: {pick, expected, move, sigma, valid}};
+  window.MacroDeskMoves = {tab, list, aim, _test: {pick, expected, move, sigma, valid}};
 })();
