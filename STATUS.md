@@ -151,6 +151,8 @@ whether a morning ran. The weekly review's prompt is built by `scripts/weekly_re
 
 ## Rules in force (`dash.rules`, read 9 Dec 2026)
 
+**Since 25 Dec 2026 only 47 trade rules are in force; 56 others are archived (Open items 141).**
+
 69 rows on 9 Dec 2026: 60 in force, 3 proposed, 2 reverted, 2 superseded, 2 withdrawn. All in-force rules have scope
 `both`. Dates are 2026 unless a year is shown; "in force" is the SGT date. The rule text is in `dash.rules` (the
 `body` column), not here; `dash.rules_in_force('<model>')` is what the Takeaways read. Eight rules are past their
@@ -3705,6 +3707,16 @@ a compliance view). Details in `docs/history.md`.
     Built: an entry's sources name the shows that told its story (94 of 564 on 25 Dec data, 31 of 149 entries); the rest stands
     by subject. One takeaway file a day in project files gemini_race/takeaways/. OPEN, his ideas: subtabs Main and Secondary once
     the pages are settled; a search over shows and takeaways after the allowance reset of Wed 30 Dec.
+
+141. **Rules review (25 Dec 2026 SGT; owner's ask 13:56 SGT, six answers 14:20 to 14:47 SGT, thread "Review all our existing
+    rules").** Every rule behind the three themes pages and the old Takeaways was listed for the owner; the list is in project files
+    `rules_review/index.html`. ANSWERS: geopolitics loses its fixed low place; judgment decides which highs, lows and changed
+    forecasts are printed and where; Brazil, Mexico and South Africa are judged by the day; ten self-written rules that rank news in
+    advance are removed; the old Takeaways rules are archived; the ORDER is NEWEST FIRST (his words 14:49 SGT: judgment decides
+    what gets onto the page, "the sorting has to be in terms of newest first").
+    DONE 25 Dec: 56 non-trade rules in `dash.rules` went from in_force to withdrawn (undo line in `rules_review/UNDO.md`); 47 trade
+    rules, R112 among them, stay in force until his answer on Tue 29 Dec. The "Rules in force" table above is older than this.
+    OPEN: the page texts, by the thread that owns each: Antigravity + Opus and Carbon for Sat 26 Dec, Opus alone before Thu 31 Dec.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
