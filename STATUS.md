@@ -2659,7 +2659,8 @@ a compliance view). Details in `docs/history.md`.
     KEPT, with fixes (his card yes, 24 Dec 10:52 SGT). Both prompts changed in Gemini about 11:00 SGT and read back equal to
     `scripts/gemini_research/built/` after a reload (PR #951): information only, official sources first, skip what the desk
     already has, check that event dates still stand. Times unchanged.
-    CHECK Fri 25 Dec 09:00 SGT: the first two Docs under the new prompts.
+    CHECKED Fri 25 Dec 09:00 SGT: both Docs landed (02:23 and 03:06), right topics, no trade ideas, SECONDARY marked, desk files
+    read and named in the novelty lines. Four official sources opened, figures match; Fitch would not open. CLOSED.
 
 103. **Deep dives tab + highlight layout (17 Dec 2026 SGT; owner's ask, thread "Add Deep dives tab and highlight
     formatting").** New app tab "Deep dives" after Trades: every deep dive email newest first, the call log on top
