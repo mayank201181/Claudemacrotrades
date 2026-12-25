@@ -1149,7 +1149,7 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 @media (max-width: 760px) { .cmp-cols { grid-template-columns: minmax(0, 1fr); } .cmp-tally :is(td, th, td.num) { padding: 6px 4px !important; font-size: 11.5px !important; } }
 .cmp-tally { margin: 0; } .cmp-cols + .card, .tablewrap:has(.cmp-tally) { margin-top: 12px; }
 
-/* Attention > Moves (site/moves.js) */
+/* Movers (site/moves.js) */
 .mv-filters { gap: .5rem; }
 .mv-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
 .mv-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }

@@ -114,8 +114,9 @@ the top fifth. `attention/place.py` adds them to the two finished JSON files, fr
 tab, else (funds and indices only) Yahoo's daily closes. A close that misses a session prints its date. They cannot move a
 score, a seat or the digest text, and a market nobody has gets no bar.
 
-### Attention > Moves
+### Movers
 
+A main tab since 25 Dec 2026, before that the Moves view of Attention (code comments may still say so).
 `seasonality/moves.py` runs inside the History job and writes `moves.json` to `seasonality-data`: about 350 markets, each
 with its move over 1, 2, 5, 10 and 20 sessions and that move divided by the market's own usual day. Its docstring holds
 the formula. The file carries moves, dates and counts, never a level. `seasonality/moves_feeds.py` reads the official

@@ -1,7 +1,7 @@
-/* Macro Desk — Attention > Moves (22 Dec 2026, owner's ask). Which markets moved most against their own usual day,
+/* Macro Desk — Movers tab (22 Dec 2026, owner's ask; a view of Attention until 25 Dec). Which markets moved most against their own usual day,
    over 1, 2, 5, 10 and 20 sessions. seasonality/moves.py builds moves.json inside the History job (seasonality-data
    branch, moves and dates only); this file reads, sorts and draws it. A market whose last close is older than the
-   edition's says so on its row. attention.js calls MacroDeskMoves.render(box, meta, live). */
+   edition's says so on its row. app.js calls MacroDeskMoves.tab(el, deps). */
 (() => {
   'use strict';
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/moves.json';
@@ -203,7 +203,7 @@
       } catch {
         if (live() && !shown) {
           box.replaceChildren();
-          meta.textContent = 'Moves unavailable right now. Select again to retry.';
+          meta.textContent = 'Movers unavailable right now. Select the tab again to retry.';
         }
       } finally { busy = false; }
       if (live() && shown) stamp(meta, shown);
@@ -216,5 +216,13 @@
     };
     await refresh();
   }
-  window.MacroDeskMoves = {render, _test: {pick, expected, move, sigma, valid}};
+  function tab(el, deps) {
+    const toolbar = node('div', 'toolbar'), meta = node('span', 'small muted', 'Loading…'), box = node('section', 'att-tab');
+    meta.setAttribute('role', 'status');
+    box.setAttribute('aria-label', 'Movers');
+    toolbar.append(meta);
+    el.replaceChildren(toolbar, box);
+    return render(box, meta, () => deps.active() && box.isConnected);
+  }
+  window.MacroDeskMoves = {tab, _test: {pick, expected, move, sigma, valid}};
 })();

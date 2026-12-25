@@ -7,7 +7,7 @@
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/health-data/health.json';
   // A button can depend on multiple jobs. Never clear one alert with a healthy sibling.
   const BUTTONS = {
-    attention:['Moves'], technicals:['Technicals','Technicals 4H'], trend:['Trend','Technicals 4H'], drivers:['Drivers','Flows'],
+    movers:['Moves'], technicals:['Technicals','Technicals 4H'], trend:['Trend','Technicals 4H'], drivers:['Drivers','Flows'],
     hybrid:['Hybrid'], vol:['Vol'], countries:['Countries'], cftc:['CFTC'], history:['History'],
     altdata:['Alt data'], asiaflows:['Asia flows'], seasonality:['Seasonality'], analogs:['Analogs']
   };

@@ -46,9 +46,16 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   const top = visible(d, '#mainTabs button');
   for (const t of ['youtube', 'podcast', 'grok', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'next48',
     'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata']) assert.ok(!top.includes(t), t + ' left the top bar');
-  // 22 Dec 2026: Attention is the second tab and Trades moved under Analytics; Themes test is the owner's trial page.
-  assert.deepEqual(top, ['themes', 'attention', 'analytics', 'research', 'countries', 'asiaflows', 'sources', 'health']);
+  // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own.
+  assert.deepEqual(top, ['themes', 'movers', 'sources', 'analytics', 'attention', 'research', 'countries', 'asiaflows', 'health']);
   for (const r of ['#sourceTabs', '#analyticsTabs', '#researchTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');
+
+  let drawn = 0;
+  o.w.MacroDeskMoves = { tab(el, deps) { drawn += 1; assert.equal(el.id, 'scoresBody'); assert.ok(deps.active()); } };
+  d.querySelector('#mainTabs [data-tab="movers"]').click();
+  assert.equal(drawn, 1);
+  assert.equal(d.querySelector('#view-scores').hidden, false);
+  assert.ok(d.querySelector('#modelSeg').hidden, 'no edition buttons on Movers');
 
   // Analytics opens its first visible tab, Research its own row; each row shows only with its group.
   d.querySelector('#mainTabs [data-group="analytics"]').click();

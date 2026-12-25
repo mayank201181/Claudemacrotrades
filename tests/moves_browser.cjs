@@ -1,4 +1,4 @@
-// Offline Playwright check of Attention > Moves. node tests/moves_browser.cjs moves.json [SCREENSHOT_DIR]
+// Offline Playwright check of Movers. node tests/moves_browser.cjs moves.json [SCREENSHOT_DIR]
 'use strict';
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
@@ -16,14 +16,13 @@ async function run(browser, width, dark) {
   const start = async (data, clock) => {
     await page.goto('https://desk.invalid/');
     await page.addStyleTag({path: path.join(site, 'style.css')});
-    for (const s of ['moves', 'attention']) await page.addScriptTag({path: path.join(site, s + '.js')});
+    await page.addScriptTag({path: path.join(site, 'moves.js')});
     await page.evaluate(([d, now]) => {
       window.clock = now;
       Date.now = () => window.clock;
       window.fetch = async () => ({ok: true, json: async () => d});
-      MacroDeskAttentionTab.render(document.querySelector('main'), {active: () => true});
+      MacroDeskMoves.tab(document.querySelector('main'), {active: () => true});
     }, [data, Date.parse(clock)]);
-    await page.click('.att-views button:text-is("Moves")');
   };
   await start({...doc, built_at: '2026-12-21T23:25:00+00:00'}, '2026-12-22T01:00:00Z');
   await page.waitForSelector('.mv-table tbody tr');
@@ -42,7 +41,7 @@ async function run(browser, width, dark) {
   assert(!(await page.textContent('.toolbar')).includes('STALE'));
   if (out) { mkdirSync(out, {recursive: true}); await page.screenshot({path: path.join(out, `moves_${width}.png`)}); }
   await page.click('.mv-filters button:text-matches("^Commodities")');
-  assert((await page.textContent('.mv-table')).includes('CLG27'));
+  assert.match(await page.textContent('.mv-table'), /[A-Z]{2,4}[FGHJKMNQUVXZ]\d\d/, 'a future names its contract');
   await page.click('.mv-filters button:text-is("Down")');
   assert((await page.$$eval('.mv-table td.mv-on strong', c => c.map(x => x.textContent))).every(t => t.startsWith('-') || parseFloat(t) === 0));
   // Two days later the same file must call itself stale.
