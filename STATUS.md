@@ -3707,6 +3707,10 @@ a compliance view). Details in `docs/history.md`.
     Built: an entry's sources name the shows that told its story (94 of 564 on 25 Dec data, 31 of 149 entries); the rest stands
     by subject. One takeaway file a day in project files gemini_race/takeaways/. OPEN, his ideas: subtabs Main and Secondary once
     the pages are settled; a search over shows and takeaways after the allowance reset of Wed 30 Dec.
+  25 Dec, 15:10 SGT, Antigravity + Opus page from Sat 26 Dec: Mayank's order is newest first (14:49 SGT); day groups, must read
+  before good to know in each, can miss last; three fresh readers rank the whole day and Opus sees their lists after its own order;
+  the ten struck rules are out of its texts (old ones in project files gemini_race/antigravity/roles/before_rules_review_25dec/).
+  OPEN: first real run tonight, check on Sat 26 Dec whether the lighter texts hold up.
 
 141. **Rules review (25 Dec 2026 SGT; owner's ask 13:56 SGT, six answers 14:20 to 14:47 SGT, thread "Review all our existing
     rules").** Every rule behind the three themes pages and the old Takeaways was listed for the owner; the list is in project files
