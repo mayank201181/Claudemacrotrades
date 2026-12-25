@@ -3773,7 +3773,10 @@ a compliance view). Details in `docs/history.md`.
     RUN TIME: Google allows an account 90 minutes of timed scripts a day. Measured 25 Dec: about 71 minutes, of which
     `mailTradeCodes` (every minute) 38 and `syncMacroDesk` (every 10 minutes) 30. Running all of `syncMacroDesk` every 5 minutes
     would pass the limit and stop every script, so `Grok.gs` is separate: its first timed runs took 1 to 2 seconds
-    (8 with a new email), about 10 minutes a day, so about 81 in all. Check https://script.google.com/home/executions
+    (8 with a new email), about 10 minutes a day, so about 81 in all. MADE ROOM the
+    same evening (PR #1031): `Code.gs` searches from 3 hours before its last clean run (`mail_ok`), not always 3 days; its runs went
+    from 11 to 15 seconds to under 8, so about 70 in all (estimate). OPEN: read the full day's total on Sat 26 Dec, 19:10 SGT; if
+    above 75, run `syncMacroDesk` every 15 minutes. To send an old email again, delete `mail_ok` and its `s:<id>` property. Check https://script.google.com/home/executions
     before adding another timed script.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
