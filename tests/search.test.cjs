@@ -84,6 +84,25 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     await ask(p, 'japan cpi'); assert.match(await p.textContent('#searchOut'), /2\.9.*old|2\.9.*stale/i, 'a late line says so');
     await tapped(p, 'CPI', 'CPI');
     await ask(p, 'vol'); await p.click('[data-tab-go="vol"]'); assert.equal(await p.evaluate(() => localStorage.getItem('tab')), 'vol');
+    // This tab or Everything: one switch, remembered; the other tabs are not read; a list on the tab can be picked from.
+    const say = (q) => p.evaluate(([q, t]) => window.MacroDeskSearch._test.matcher(q).test(t), q);
+    for (const [q, t, want] of [['yen', 'ZEBRA/JPY', true], ['yen', 'USDJPY 1M', true], ['yen', 'JPYXYZ', false], ['sterling', 'EUR/GBP', true], ['gold', 'XAUUSD', true], ['bund', 'Germany 10Y yield', true], ['bund 10y', 'DE10Y', true], ['bund', 'the deal', false], ['won', 'USD/KRW', true], ['yuan', 'USDCNH', true]]) assert.equal(await say([q, t]), want, `${q} in ${t}`);
+    const youtube = async () => { await p.evaluate(() => document.querySelector('[data-tab="youtube"]').click()); await p.waitForFunction(() => /gold higher/.test(document.querySelector('#feedBody').textContent)); };
+    await youtube();
+    await p.evaluate(() => { window.__calls.length = 0; });
+    await p.click('#searchBtn'); await p.click('[data-in="tab"]'); await p.fill('#searchBox input', 'zebra'); await settled(p); await p.waitForTimeout(300);
+    assert.match(await p.textContent('#searchIn [aria-pressed="true"]'), /This tab: YouTube/);
+    g = await groups(p); assert.deepEqual(g.map(([k, v]) => [k.replace(/ .*$/, ''), v.length]), [['YouTube', 2]]);
+    await p.fill('#searchBox input', 'far down'); await p.waitForTimeout(300); assert.match(await p.textContent('#searchOut'), /Nothing found on YouTube/);
+    await p.keyboard.press('Escape'); await p.reload(); await p.waitForSelector('.tt-item'); await youtube();
+    await p.evaluate(() => { const s = document.querySelector('main > section:not([hidden])'); s.insertAdjacentHTML('beforeend', '<select id="mk"><option value="">Choose</option><option value="A">AUD/USD</option><option value="J">USD/JPY</option></select><button id="wipe">JPY wipe</button>');
+      window.__got = []; s.querySelector('#mk').onchange = (e) => __got.push(e.target.value); s.querySelector('#wipe').onclick = () => __got.push('pressed'); });
+    await ask(p, 'yen'); assert.match(await p.textContent('#searchIn [aria-pressed="true"]'), /This tab/, 'remembered');
+    await p.locator('.sr-hit', { hasText: 'JPY wipe' }).click(); await ask(p, 'yen'); await p.locator('.sr-hit', { hasText: 'USD/JPY' }).click();
+    assert.deepEqual(await p.evaluate(() => __got), ['J'], 'a list is picked from, a button is only shown');
+    assert.equal((await p.evaluate(() => window.__calls)).some((c) => /grok_live|trades|research/.test(c)), false, 'only the open tab is read');
+    await ask(p, 'far down'); await p.click('#searchOut [data-in="all"]'); await settled(p); await p.waitForTimeout(300); assert.ok((await groups(p)).some(([k]) => /Grok/.test(k)));
+    await p.keyboard.press('Escape');
     assert.deepEqual(errors, []);
     // The whole-dashboard link never asks for an owner-only read.
     const a = await open('https://desk.test/?view=all&k=' + 'k'.repeat(32), { session: false, width: 1280 });
@@ -93,6 +112,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     // A one-tab link searches its page and reads nothing more.
     const s = await open('https://desk.test/?view=grok&k=' + 'k'.repeat(32), { session: false });
     await s.p.waitForFunction(() => /Morning zebra/.test(document.querySelector('#feedBody').textContent));
+    await s.p.click('#searchBtn'); assert.equal(await s.p.isVisible('#searchIn'), false); await s.p.keyboard.press('Escape');
     const before = (await s.p.evaluate(() => window.__calls)).length; await ask(s.p, 'zebra');
     assert.deepEqual((await groups(s.p)).map(([k, v]) => [/^Grok/.test(k), v.length]), [[true, 1]]);
     assert.equal((await s.p.evaluate(() => window.__calls)).length, before); assert.deepEqual(s.errors, []);
