@@ -654,7 +654,11 @@
             Object.hasOwn(W,r.x.win) && Object.hasOwn(METHODS,r.x.method) && Object.hasOwn(H,r.x.forward),
           lag:r=>age(next,assets.get(r.id),Date.now()),
         }], ({id,x})=>{
-          Object.assign(state,{symbol:id,win:String(x.win),method:x.method,forward:String(x.forward),complete:false,native:false});
+          if (!assets.has(id)) return;
+          Object.assign(state,{symbol:id,complete:false,native:false});
+          // A desk row names the market only; the tab's own rows carry the settings too.
+          if (Object.hasOwn(W,x.win) && Object.hasOwn(METHODS,x.method) && Object.hasOwn(H,x.forward))
+            Object.assign(state,{win:String(x.win),method:x.method,forward:String(x.forward)});
           change('view','asset');
           $('.ag-picker > select')?.focus({preventScroll:true});
           scrollToChart();

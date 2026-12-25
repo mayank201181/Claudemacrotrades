@@ -483,6 +483,10 @@
       const ticket=++serial;html('<h1>Vol</h1>'+empty('Loading market snapshot…'));
       try{const data=await read('vol.json',null);if(!alive()||ticket!==serial)return;
         if(!data.as_of||!data.build_id||!Array.isArray(data.universe))throw Error('Unsupported Vol snapshot.');idx=data;assets=new Map(data.universe.map(s=>[s.symbol,s]));if(!assets.has(state.asset))state.asset=assets.keys().next().value||'';
+        const aimed=attention?.take?.('vol');
+        if(aimed&&assets.has(aimed.x.instrument)&&Object.hasOwn(TENORS,aimed.x.tenor)){
+          Object.assign(state,{view:'outcomes',asset:aimed.x.instrument,tenor:String(aimed.x.tenor),mark:'completed'});save();
+        }
         if(!panes&&list)panes=attention.subtabs?.(el,{tab:'vol',mainLabel:'Vol monitor',mount:showScanner});
         else if(panes&&!panes.attention.hidden)showScanner(panes.attention,panes.showMain);
         await paint(retry);

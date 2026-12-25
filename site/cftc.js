@@ -443,7 +443,8 @@
           fin(market(row)?.g[row.x.group]?.net),
         lag:row => edition(m).state !== 'ok' || row.obs_date !== m.report_date,
       }], row => {
-        const r = market(row), k = Object.keys(SLOTS).find(key => gk(r,key) === row.x.group);
+        // A link from another tab can carry an older report date than this table.
+        const r = data.rows.find(r => r.key === row.id), k = r && Object.keys(SLOTS).find(key => gk(r,key) === row.x.group);
         if (!k) return;
         store('cftcSlot',k);
         if (asset !== 'All' && asset !== r.asset) store('cftcAsset',r.asset);

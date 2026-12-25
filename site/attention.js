@@ -65,8 +65,10 @@
     const m = /^\?view=([a-z]+)$/.exec(vol ? '?view=vol' : row.link || '');
     const b = m && document.querySelector(`#mainTabs button[data-tab="${m[1]}"], #sourceTabs button[data-tab="${m[1]}"], .subtabs button[data-tab="${m[1]}"]`);
     if (b && !b.hidden) {
+      // The tab opens at the market of the row (owner's ask, 25 Dec 2026). Vol keeps its own scanner list.
       if (vol) window.MacroDeskAttention?.openAttention?.('vol');
-      b.click(); window.scrollTo?.({top: 0});
+      else window.MacroDeskAttention?.aim?.(m[1], row);
+      window.scrollTo?.({top: 0}); b.click();
     }
   }
 
@@ -141,16 +143,10 @@
     }
   }
 
-  // The end a Technicals reading is extreme at. An extreme count ranks near p100 on either side, so it needs the word.
-  // ADX and Range / ATR measure strength, not side: direction 0, left grey.
+  // The end a Technicals reading is extreme at (attention-strip.js). An extreme count ranks near p100 on either side, so it
+  // needs the word.
   function signalPill(r) {
-    const {n_low: low, n_high: high, direction} = r.x || {};
-    let side = 0;
-    if (r.tab === 'technicals' && ['CONFLUENCE','EXTREME LOW','EXTREME HIGH'].includes(r.signal)) {
-      side = [1,-1].includes(direction) ? direction : 0;
-      if (r.signal === 'CONFLUENCE' && count(low) && count(high) && low + high)
-        side = low >= 3 * high ? -1 : high >= 3 * low ? 1 : 0;
-    }
+    const side = window.MacroDeskAttention?.side?.(r) || 0;
     const word = r.signal !== 'CONFLUENCE' ? '' : side < 0 ? ' LOW' : side > 0 ? ' HIGH' : '';
     return node('span', 'pill' + (side < 0 ? ' att-low' : side > 0 ? ' att-high' : ''),
       (side < 0 ? '▼ ' : side > 0 ? '▲ ' : '') + r.signal + word);
@@ -224,6 +220,7 @@
     rows.forEach(({r, rank}, i) => {
       const stale = expired(r);
       const tr = node('tr', stale ? 'muted' : '');
+      tr.dataset.id = r.tab + '/' + r.id;
       if (!ui.all && i >= SHOWN) tr.hidden = true;
       if (rank === SHOWN && !ui.tab) tr.style.borderBottom = '2px solid var(--line)';
       const frame = r.x?.frame && r.tab === 'technicals' ? ` ${r.x.frame}` : '';
@@ -467,6 +464,9 @@
           const ends = [];
           if (view === 'desk_attention') {
             draw(box, d);
+            const row = wanted && [...box.querySelectorAll('tr[data-id]')].find(tr => tr.dataset.id === wanted.tab + '/' + wanted.id);
+            wanted = null;
+            window.MacroDeskAttention?.reveal?.(row);
             for (const r of d.rows) if (Array.isArray(r.squeezes)) {
               ends.push(Date.parse(r.x?.stale_after));
               for (const f of r.squeezes.slice(0,2)) if (Array.isArray(f?.confirmations))
@@ -497,6 +497,9 @@
     }
     toolbar.append(views,meta);
     el.replaceChildren(toolbar,box);
+    // A tag on the Themes page can ask for one row of the list.
+    let wanted = window.MacroDeskAttention?.take?.('attention');
+    if (wanted) Object.assign(ui,{view:'desk_attention',tab:'',all:true});
     return show(ui.view);
   }
   window.MacroDeskAttentionTab = {render};

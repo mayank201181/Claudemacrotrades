@@ -435,6 +435,12 @@
       if (!slot?.isConnected || !active()) return;
       stop?.();
       if (mainLabel && panes?.slot !== slot) panes = subtabs(slot.parentElement,{tab,mainLabel,slot});
+      const wanted = take(tab);
+      if (wanted) Promise.resolve().then(() => {
+        if (!active() || !slot.isConnected) return;
+        panes?.showMain();
+        return jump(wanted);
+      }).catch(() => {}); // A market this tab does not carry leaves the tab open as usual.
       const ticket = ++generation;
       const live = () => ticket === generation && active() && box.isConnected;
       const feeds = [];
@@ -494,6 +500,31 @@
     };
   }
 
+  // A link from another tab asks for one market. Its tab takes the request once, on its first draw (owner's ask, 25 Dec 2026).
+  let target;
+  function aim(tab, row) {
+    if (typeof row?.id !== 'string') return;
+    target = {tab, row:{...row, x:row.x || {}}, at:Date.now()};
+    if (names[tab]) choices.set(tab,'main');
+  }
+  function take(tab) {
+    if (!target) return;
+    const {tab:to, row, at} = target;
+    if (to !== tab) return;
+    target = undefined;
+    if (Date.now() - at < 60000) return row;
+  }
+
+  // The end a Technicals reading is extreme at: 1 high, -1 low, 0 neither.
+  // ADX and Range / ATR measure strength, not side: direction 0.
+  function side(r) {
+    const {n_low:low, n_high:high, direction} = r.x || {};
+    if (r.tab !== 'technicals' || !['CONFLUENCE','EXTREME LOW','EXTREME HIGH'].includes(r.signal)) return 0;
+    if (r.signal === 'CONFLUENCE' && count(low) && count(high) && low + high)
+      return low >= 3 * high ? -1 : high >= 3 * low ? 1 : 0;
+    return [1,-1].includes(direction) ? direction : 0;
+  }
+
   // Move to a row even inside a horizontal table or a sticky-header layout.
   function reveal(el) {
     if (!el) return;
@@ -509,5 +540,5 @@
     const delta = el.getBoundingClientRect().top - top - 6;
     if (top > 0 && delta < 0) window.scrollBy?.({top:delta,behavior:'instant'});
   }
-  window.MacroDeskAttention = {create,reveal,forward,subtabs,openAttention};
+  window.MacroDeskAttention = {create,reveal,forward,subtabs,openAttention,aim,take,side};
 })();

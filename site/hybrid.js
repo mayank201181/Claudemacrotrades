@@ -784,6 +784,13 @@
         if(!Array.isArray(result.universe)||!result.as_of)throw Error('Invalid market snapshot.');
         index=result;assets=new Map(index.universe.map(r=>[r.symbol,r]));
         if(!assets.has(state.anchor))state.anchor=assets.has('AUDUSD')?'AUDUSD':assets.keys().next().value;
+        // A link from another tab opens its pair in Directional.
+        const x=window.MacroDeskAttention?.take?.('hybrid')?.x, sides={'1':'up','-1':'down','0':'flat'};
+        const known=s=>index.monitor_universe?.includes(s);
+        if(x&&known(x.a)&&known(x.b)) {
+          Object.assign(state,{view:'directional',pa:x.a,pb:x.b,sa:sides[x.adir]||'flat',sb:sides[x.bdir]||'flat'});
+          save();
+        }
         await paint(refreshAllowed);
       } catch(err){if(alive())el.innerHTML='<article class="hy"><h1>Hybrid</h1>'+errorBox('Market snapshot unavailable. '+err.message)+'</article>';}
     }
