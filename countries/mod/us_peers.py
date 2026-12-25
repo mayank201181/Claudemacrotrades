@@ -42,7 +42,7 @@ def sheet_rows(body,sheet_name):
         for row in ET.fromstring(z.read(path)).iter(ns+'row'):
             values={}
             for cell in row.iter(ns+'c'):
-                v=cell.findtext(ns+'v')
+                v=''.join(t.text or '' for t in cell.iter(ns+'t')) if cell.get('t')=='inlineStr' else cell.findtext(ns+'v')
                 if v is not None:
                     if cell.get('t')=='s':v=strings[int(v)]
                     values[re.sub(r'\d+$','',cell.attrib['r'])]=v
