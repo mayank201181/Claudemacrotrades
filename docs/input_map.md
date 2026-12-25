@@ -40,7 +40,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Email digests | Gemini, ChatGPT (Claude copy off) | 05:32-07:34 | email | both | spec 1.1 feed 4 |
 | Grok X sweeps: bank forecast changes, Asia colour, what the page missed | Grok Bot, Chief of Staff (outside Claude) | 05:40-06:30 and through the day; missed 09:35-10:25 | email, subject starts DESK INPUT | themes page (Opus high, hybrid), Pipeline Neon; Carbon and Neon through the page's list | the page's daily steps; `docs/grok_x_sweeps.md` |
 | DESK INPUT emails | Gemini, ChatGPT, Grok, each its own kind | 06:15-08:10 | email (+ Gemini handoff docs) | both | spec 1.3, loader carry-over step |
-| Peer Takeaways | Gemini Carbon 07:05, Neon 07:20, Pipeline Neon ~06:45; ChatGPT Work | 06:45-07:30 | email | both, second reads | spec 1.3 |
+| Peer Takeaways | Gemini Carbon 08:00 start, by 09:30 (Neon and Pipeline Neon paused 25 Dec 2026); ChatGPT Work | 06:45-07:30 | email | both, second reads | spec 1.3 |
 | Gemini books (brief state, tactical, structural) | Gemini task "Mark macro book and tape" only | 06:10 | Gemini Drive folder | Gemini editions; the Claude books see them only as peer emails | - |
 | Gemini country briefs | Gemini chats (4 Dec 2026), one Doc per country | ad hoc | Google Docs "Country brief <country> Dec 2026" | both, at most two a run | R62 point 7 |
 | Gemini maker feeds: FLOWS, DATA, CROWD, CBWATCH, WEEK | Gemini tasks (thread "Build Gemini daily maker feeds"), one Doc each, overwritten in place | 03:00-04:00 start, land by ~05:30 | Drive folder `102hrT7IaDxVZMwDaEbzHK37qP49TydWa`, `gfeed_*_current` | both | R62 point 10, gated by the checker |
@@ -81,6 +81,7 @@ read the diff, merge.
   cover document diffs and prose previews; the feeds are structured tables); the runs treat the same story as one item.
 - Four news sweeps (Exa, Bloomberg, inbox sweep, Gemini Fed & Asia wire) overlap; all kept (owner: keep every
   input); the runs dedupe by story under spec 1.2.
+- Pipeline Neon's page and Gemini Neon are paused since 25 Dec 2026 (owner: Carbon stays); its 06:40 run still writes the file below, without Gemini calls.
 - Pipeline Neon's 60-day Live Corr (`corr_inputs_latest.json`) and our `corr_shift` (R59): Neon's file is read by Gemini Carbon, Neon, the
   Marker and the structural book (checked 14 Dec 2026), ours by Fable and Opus. Full duplication audit: Open items 69.
 - Dead or paused: drivers snapshot (2024, parked), ChatGPT YouTube and Podcast digests (stopped 23 Nov), ChatGPT
