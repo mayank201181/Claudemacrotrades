@@ -34,7 +34,8 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   const w = dom.window, calls = [], world = { w, d: w.document, calls, pages, editions, fail: null };
   const RealDate = w.Date, at = Date.parse(now);
   w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(at); } static now() { return at; } };
-  for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
+  // The Fable pages sit behind the Older pages menu since 26 Dec 2026; these checks start there.
+  for (const [k, v] of Object.entries({ page: 'fable', ...storage })) w.localStorage.setItem(k, v);
   w.matchMedia = () => ({ matches: false, addEventListener() {} });
   w.scrollTo = () => {};
   w.fetch = async () => ({ ok: false, status: 404, json: async () => null, text: async () => '' });

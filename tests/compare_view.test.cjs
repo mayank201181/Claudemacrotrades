@@ -71,7 +71,7 @@ function load(url, storage = {}, fail = false) {
   assert.equal(b.hidden, true);
   assert.ok(d.querySelector('#modelSeg [data-model="fable"]').classList.contains('active'));
   // A failed read offers a retry and keeps the app up.
-  const x = load('https://desk.test/', { model: 'compare' }, true);
+  const x = load('https://desk.test/', { page: 'compare' }, true);
   await until(() => x.d.querySelector('#retry-themes'), 'retry');
   x.fail = false; x.d.querySelector('#retry-themes').click();
   await until(() => x.d.querySelector('.cmp-cols'), 'retry works');

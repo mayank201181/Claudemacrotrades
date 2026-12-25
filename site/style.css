@@ -53,6 +53,12 @@ button.icon { padding: 4px 8px; }
 .tabs button.active { color: var(--ink); background: var(--panel-2); font-weight: 600; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--panel-2); }
 .seg button.active { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.seg small { font-size: 11px; font-weight: 400; color: var(--muted); }
+#modelSeg { flex-wrap: wrap; }
+#olderPages { border: none; background: transparent; color: var(--muted); padding: 6px 4px; width: 10em; font: inherit; }
+#olderPages.active { background: var(--panel); color: var(--ink); border-radius: 6px; }
+#olderPages[hidden] { display: none; }
+.note.rest-note { font-size: 13px; margin: 0 0 10px; }
 main { max-width: 1240px; margin: 0 auto; padding: 16px; }
 .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 #sourceSeg { flex-wrap: wrap; max-width: 100%; }

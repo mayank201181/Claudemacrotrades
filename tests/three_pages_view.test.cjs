@@ -1,0 +1,120 @@
+// Themes shows three daily pages since 26 Dec 2026 (owner's words, 25 Dec): Opus 5.6 alone, Antigravity + Opus, Carbon.
+// The older pages sit behind a menu. Made-up rows only; no page text here.
+// Run: cd tests && npm ci && node three_pages_view.test.cjs
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+const site = path.join(__dirname, '..', 'site');
+const read = (f) => fs.readFileSync(path.join(site, f), 'utf8');
+const html = read('index.html').replace(/<script[^>]*><\/script>/g, '');
+const page = (d, model) => ({ d, model, effort: 'high', built_at: `${d}T01:30:00Z`, title: `Page of ${model}, ${d}`, groups: [{ id: 'new', label: 'New in the last 24 hours', items: [{ n: 1, h: 'One', t: 'Text', src: [] }] }] });
+const PAGES = [page('2026-12-25', 'opus'), page('2026-12-24', 'opus'), page('2026-12-24', 'fable')];
+const feed = (d, source) => ({ d, source, family: 'takeaways', subject: 'S', sent_at: `${d}T01:05:00Z`, parsed_at: `${d}T01:15:00Z`, sections: [{ title: 'THEMES', html: `<p>Made-up ${source} ${d}</p>` }] });
+const FEEDS = [feed('2026-12-26', 'antigravity_opus_writer'), feed('2026-12-26', 'carbon'),
+  ...['antigravity_neon', 'antigravity_opus_writer', 'carbon', 'gemini_opus_writer', 'neon'].map((s) => feed('2026-12-25', s)), feed('2026-12-24', 'carbon'), feed('2026-12-24', 'neon')];
+async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 5)); } throw new Error('timed out: ' + label); }
+function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', fail = null } = {}) {
+  const w = new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() }).window;
+  const RealDate = w.Date, at = Date.parse(now), calls = [];
+  w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(at); } static now() { return at; } };
+  for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, v);
+  w.matchMedia = () => ({ matches: false, addEventListener() {} });
+  w.scrollTo = () => {};
+  w.fetch = async () => ({ ok: false, status: 404, json: async () => null, text: async () => '' });
+  w.DASH_CONFIG = { supabaseUrl: 'https://example.test', supabaseKey: 'test' };
+  const index = [...new Set(feeds.map((x) => x.d))].map((d) => ({ d, sources: feeds.filter((x) => x.d === d).map((x) => x.source) }));
+  w.supabase = { createClient: () => ({
+    rpc: async (k, a) => { calls.push(k);
+      if (fail === k) return { data: null, error: new Error('down') };
+      const data = { dash_index: { digests: [], book: {} }, dash_theme_pages: PAGES.map(({ d, model, effort, built_at }) => ({ d, model, effort, built_at })),
+        dash_theme_page: PAGES.find((x) => x.model === a?.p_model && x.d === a?.p_d) ?? null, dash_feed_index: a?.p_family === 'takeaways' ? index : [],
+        dash_feed: a?.p_family === 'takeaways' ? feeds.filter((x) => x.d === a?.p_d) : [] };
+      return { data: k in data ? data[k] : [], error: null }; },
+    auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session: { user: { email: 'owner@example.test' } } } }) },
+  }) };
+  for (const k of ['Vol', 'Positioning', 'AttentionTab']) w['MacroDesk' + k] = { render() {}, unmount() {} };
+  for (const f of ['themes-view.js', 'gemini-themes.js', 'theme-pages.js', 'app.js']) w.eval(read(f));
+  const d = w.document, $ = (s) => d.querySelector(s);
+  return { w, d, $, calls, press: (m) => $(`#modelSeg [data-model="${m}"]`).click(), feedText: () => $('#feedBody').textContent, days: (s) => [...d.querySelectorAll(`${s} option`)].map((x) => x.value),
+    seg: () => [...d.querySelectorAll('#modelSeg button')].filter((b) => !b.hidden).map((b) => b.textContent.replace(/\s+/g, ' ').trim()) };
+}
+(async () => {
+  // Saturday 26 Dec, 10:30: today's Antigravity + Opus page opens by itself; Opus alone names the day of its last page.
+  const o = load('https://desk.test/', { storage: { model: 'fable' } }), { $ } = o;
+  await until(() => /Made-up antigravity_opus_writer 2026-12-26/.test(o.feedText()), 'Antigravity + Opus');
+  assert.deepEqual(o.seg(), ['Opus 5.6 last Fri 25 Dec', 'Antigravity + Opus', 'Carbon', 'Comparison']);
+  assert.equal($('#olderPages').hidden, false);
+  assert.deepEqual(o.days('#feedDate'), ['2026-12-26', '2026-12-25'], 'only the days it has');
+  assert.equal($('#sourceSeg').hidden, true, 'one page, no second switch');
+  assert.match($('#feedMeta').textContent, /Antigravity \+ Opus · (indexed|accepted)/);
+  assert.doesNotMatch($('#feedMeta').textContent, /Carbon|outside active list/);
+  assert.equal($('#alertBar').hidden, true, 'neither the stopped Fable nor the paused Opus raises the bar');
+
+  o.press('carbon');
+  await until(() => /Made-up carbon 2026-12-26/.test(o.feedText()), 'Carbon');
+  assert.deepEqual(o.days('#feedDate'), ['2026-12-26', '2026-12-25', '2026-12-24']);
+
+  // Opus alone: its last page, with the day, the pause and the next run said above it.
+  o.press('opus');
+  await until(() => /Page of opus, 2026-12-25/.test($('#themesBody').textContent), 'last Opus page');
+  assert.match($('#themesBody .rest-note').textContent, /Last page of Opus 5\.6 on its own: Fri,? 25 Dec\. It is paused from Sat 26 Dec to Wed 30 Dec; the next one is due on Thu 31 Dec\./);
+  assert.match($('#digestMeta').textContent, /paused to 2026-12-30[\s\S]*Expected 2026-12-31/);
+
+  // The other pages of 25 Dec, and Fable's, from the menu.
+  const older = (v) => { $('#olderPages').value = v; $('#olderPages').dispatchEvent(new o.w.Event('change')); };
+  older('gemini');
+  await until(() => /Made-up antigravity_neon 2026-12-25|Made-up neon 2026-12-25|Made-up gemini_opus_writer 2026-12-25/.test(o.feedText()), 'other pages');
+  assert.deepEqual([...o.d.querySelectorAll('#sourceSeg button')].map((b) => b.dataset.src).sort(), ['antigravity_neon', 'gemini_opus_writer', 'neon']);
+  assert.deepEqual(o.days('#feedDate'), ['2026-12-25', '2026-12-24'], 'no day that only has the daily pages');
+  o.d.querySelector('#sourceSeg [data-src="gemini_opus_writer"]').click();
+  await until(() => /Made-up gemini_opus_writer 2026-12-25/.test(o.feedText()), 'Gemini + Opus');
+  older('fable');
+  await until(() => /Page of fable, 2026-12-24/.test($('#themesBody').textContent), 'Fable page');
+  assert.equal($('#olderPages').value, 'fable');
+  assert.equal($('#themesBody .rest-note'), null);
+
+  // The Trades and Questions switch is a choice of its own; coming back opens the page he had.
+  o.press('carbon');
+  $('#mainTabs [data-group="analytics"]').click(); $('#analyticsTabs [data-tab="trades"]').click();
+  assert.deepEqual(o.seg(), ['Fable 5.2', 'Opus 5.6', 'Gemini']);
+  assert.equal($('#olderPages').hidden, true);
+  assert.ok($('#modelSeg [data-model="fable"]').classList.contains('active'));
+  o.press('opus');
+  assert.equal(o.w.localStorage.getItem('model'), 'opus'); assert.equal(o.w.localStorage.getItem('page'), 'carbon');
+  $('#mainTabs [data-tab="themes"]').click();
+  assert.ok($('#modelSeg [data-model="carbon"]').classList.contains('active'));
+  await until(() => /Made-up carbon 2026-12-26/.test(o.feedText()), 'Carbon again');
+  // The Gemini switch on Questions still shows every Gemini edition of the day.
+  $('#mainTabs [data-group="sources"]').click(); $('#sourceTabs [data-tab="questions"]').click(); o.press('gemini');
+  await until(() => o.d.querySelectorAll('#sourceSeg button').length === 2, 'both sources of the day on Questions');
+
+  // 25 Dec itself: Opus has its page of the day, so no date on the button and no note.
+  const t = load('https://desk.test/', { storage: { page: 'opus' }, now: '2026-12-25T06:00:00Z', feeds: FEEDS.filter((x) => x.d < '2026-12-26') });
+  await until(() => /Page of opus, 2026-12-25/.test(t.$('#themesBody').textContent), 'page of the day');
+  assert.equal(t.seg()[0], 'Opus 5.6'); assert.equal(t.$('.rest-note'), null); assert.equal(t.$('#alertBar').hidden, true);
+
+  // From 10:00 a missing Antigravity + Opus page is said; before that, or with an unreadable list, nothing is.
+  const gone = FEEDS.filter((x) => x.d < '2026-12-26');
+  const late = load('https://desk.test/', { feeds: gone });
+  await until(() => /Made-up antigravity_opus_writer 2026-12-25/.test(late.feedText()), 'the day before');
+  assert.match(late.$('#alertBar').textContent, /^No Antigravity \+ Opus Macro Takeaways for Sat,? 26 Dec.*Latest: Fri,? 25 Dec/);
+  assert.deepEqual(late.seg().slice(1, 3), ['Antigravity + Opus last Fri 25 Dec', 'Carbon last Fri 25 Dec']);
+  const early = load('https://desk.test/', { feeds: gone, now: '2026-12-26T01:59:00Z' });
+  await until(() => /Made-up antigravity/.test(early.feedText()), 'early'); assert.equal(early.$('#alertBar').hidden, true);
+  const down = load('https://desk.test/', { fail: 'dash_feed_index' });
+  await until(() => down.$('#retry-feed'), 'a retry'); assert.equal(down.$('#alertBar').hidden, true);
+  // The day the pause is over, a missing Opus page counts again.
+  const back = load('https://desk.test/', { now: '2026-12-31T02:30:00Z', feeds: [feed('2026-12-31', 'antigravity_opus_writer'), ...FEEDS] });
+  await until(() => /2026-12-31/.test(back.feedText()), 'Thu 31 Dec'); assert.match(back.$('#alertBar').textContent, /^No Opus Macro Takeaways for Thu,? 31 Dec/);
+
+  // Share links keep their switch and never show the new buttons, whatever is saved.
+  for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=all&k=abc', 'https://desk.test/?view=trades&k=abc']) {
+    const s = load(u, { storage: { page: 'carbon', model: 'carbon', visitorName: 'Desk Reader' } });
+    await new Promise((r) => setTimeout(r, 60));
+    for (const m of ['antigravity_opus_writer', 'carbon', 'compare']) assert.ok(s.$(`#modelSeg [data-model="${m}"]`).hidden, `${u} ${m}`);
+    assert.ok(s.$('#olderPages').hidden, u);
+  }
+  console.log('three pages view: all checks passed');
+  process.exit(0);
+})().catch((e) => { console.error(e); process.exit(1); });

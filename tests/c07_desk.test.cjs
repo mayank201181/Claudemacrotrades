@@ -313,6 +313,7 @@ test('G10-13 digest deadline and stripped share without clocks, plus bounded his
   assert.match($('#digestMeta').textContent, /delayed/);
   assert.equal(reads, 2);
   const owner = desk(t, 'themes'), later = Promise.withResolvers();
+  owner.state.page = owner.state.model = 'fable'; // behind the Older pages menu since 26 Dec 2026
   const ds = Array.from({ length: 20 }, (_, i) => ({ d: day(-i), model: 'fable' }));
   owner.state.index.digests = ds;
   let count = 0;

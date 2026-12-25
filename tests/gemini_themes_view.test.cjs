@@ -56,7 +56,7 @@ function load(url, rows, storage = {}) {
   w.supabase = { createClient: () => ({
     rpc: async (k, a) => {
       if (k === 'dash_index') return { data: { digests: [], book: {} }, error: null };
-      if (k === 'dash_feed_index') return { data: rows.map((x) => ({ d: x.d, source: x.source, family: x.family, sent_at: x.sent_at, parsed_at: x.parsed_at })), error: null };
+      if (k === 'dash_feed_index') return { data: rows.map((x) => ({ d: x.d, sources: [x.source], family: x.family, sent_at: x.sent_at, parsed_at: x.parsed_at })), error: null };
       if (k === 'dash_feed') return { data: rows.filter((x) => x.d === a.p_d), error: null };
       return { data: [], error: null };
     },

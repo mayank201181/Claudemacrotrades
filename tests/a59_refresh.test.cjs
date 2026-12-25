@@ -7,13 +7,14 @@ const src = fs.readFileSync(require.resolve('../site/app.js'), 'utf8');
 const prior = '2026-12-08', yesterday = '2026-12-09', today = '2026-12-10';
 function app() {
   const nodes = {}, calls = {}, sources = {}, events = {};
-  const node = sel => nodes[sel] ||= {dataset:{}, innerHTML:'', textContent:''};
+  const node = sel => nodes[sel] ||= {dataset:{}, innerHTML:'', textContent:'', classList:{toggle(){}}};
   const document = {
     hidden:false, body:node('body'), documentElement:node('root'), querySelector:node, querySelectorAll:()=>[],
     createElement:()=>({getContext:()=>({})}), addEventListener(key, fn) {events[key] = fn;},
   };
   const rpc = async (name, args) => {
-    calls[name] = (calls[name] || 0) + 1;
+    // The Themes buttons read the days of the Takeaways feed with every index; the counts below are about the open tab.
+    if (args?.p_family !== 'takeaways') calls[name] = (calls[name] || 0) + 1;
     const val = sources[name];
     if (val instanceof Error) return {error: val};
     return {data:typeof val === 'function' ? await val(args) : val};
@@ -28,7 +29,7 @@ function app() {
   vm.runInNewContext(src.replace(/\n  boot\(\);\s*\n\}\)\(\);\s*$/,
     '\n  window.api={state,renderTrades,renderThemes,renderFeed,refreshIndex};\n})();'),ctx);
   const index = (...ds) => ({digests:ds.flatMap(d => ['fable','opus'].map(model=>({model,d})))});
-  Object.assign(window.api.state, {tab:'trades',model:'fable',index:index(yesterday,prior)});
+  Object.assign(window.api.state, {tab:'trades',model:'fable',page:'fable',index:index(yesterday,prior)});
   sources.dash_index = index(today,yesterday,prior);
   sources.dash_trades = {trades:[], tested:[], book:{updated:yesterday}};
   sources.dash_digest = args => ({built:args.p_d});
