@@ -188,7 +188,8 @@
   let wanted = '';
   async function list() {
     return (await load()).rows.map(r => ({name: r.name, group: r.group, d: r.last, from: r.group, words: `${r.name} ${r.group}`,
-      text: `${r.name}: ` + [0, 2, 4].filter(i => fin(r.move[i])).map(i => `${HORIZONS[i]}d ${move(r.move[i], r.unit)} (${sigma(r.sigma[i])})`).join(', ')}));
+      text: `${r.name}: ` + [0, 2, 4].filter(i => fin(r.move[i])).map(i => `${HORIZONS[i]}d ${move(r.move[i], r.unit)} (${sigma(r.sigma[i])})`).join(', ') +
+        (r.behind ? ` · stale by ${r.behind} session${r.behind === 1 ? '' : 's'}` : '') + (r.disputed?.length ? ` · second source differs on ${r.disputed.map(day).join(', ')}` : '')}));
   }
   function aim(name) {
     const r = cache?.data.rows.find(x => x.name === name);

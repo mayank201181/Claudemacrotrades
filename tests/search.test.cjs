@@ -17,9 +17,9 @@ const FEEDS = [
 const GROK = Array.from({ length: 60 }, (_, i) => ({ gmail_id: 'g' + i, family: 'groklive', source: 'finds', d: '2026-12-25', subject: `GROK FINDS · Fri 25 Dec · ${i} items`,
   sent_at: new Date(Date.parse('2026-12-25T09:58:00Z') - i * 600000).toISOString(), parsed_at: '2026-12-25T10:00:00Z', sections: [{ title: '', html: `<p>Mail ${i}${i === 40 ? ' zebra far down' : ''}</p>` }] }));
 const MOVES = { version: 1, asof: '2026-12-24', built_at: '2026-12-25T00:00:00Z', horizons: [1, 2, 5, 10, 20], rows: [...Array.from({ length: 50 }, (_, i) => ({ name: 'Market ' + i, group: 'FX', last: '2026-12-24', unit: '%', move: [5, 5, 5, 5, 5], sigma: [3, 3, 3, 3, 3] })),
-  { name: 'ZEBRA/JPY', group: 'FX crosses', last: '2026-12-24', unit: '%', move: [.1, .1, .1, .1, .1], sigma: [.1, .1, .1, .1, .1] }] };
+  { name: 'ZEBRA/JPY', group: 'FX crosses', last: '2026-12-24', unit: '%', move: [.1, .1, .1, .1, .1], sigma: [.1, .1, .1, .1, .1], behind: 2 }] };
 const COUNTRIES = { as_of: '2026-12-25', fetch_utc: '2026-12-25T00:00:00Z', ok: 1, total: 1, sessions: {}, cal: [{ c: 'Japan', d: '2026-12-29', t: '07:50', k: 'data', ev: 'Zebra output', per: 'Nov', i: [], src: '' }],
-  rows: [{ c: 'Japan', b: 'inflation', i: 'cpi_yoy', v: 2.9, u: '%', d: '2026-11-30', age: 25, dir: 'up', chg: .1, pct: 80, pcts: { 10: 80 }, st: 'ok', f: 'Monthly', ag: 'x', src: 'https://example.test/' }] };
+  rows: [{ c: 'Japan', b: 'inflation', i: 'cpi_yoy', v: 2.9, u: '%', d: '2026-11-30', age: 25, dir: 'up', chg: .1, pct: 80, pcts: { 10: 80 }, st: 'ok', f: 'Daily', ag: 'x', src: 'https://example.test/' }] };
 const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', status: 'closed-target', opened: '2026-12-01', closed: '2026-12-10', entry: 1, stop: .9, target: 1.2, marks: [], meta: {} }], book: {} };
 
 (async () => {
@@ -66,7 +66,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     assert.match(g[0][0], /^Themes this tab/); assert.equal(g[0][1].length, 1, 'the line on screen and in the index is one hit');
     const by = Object.fromEntries(g.map(([k, v]) => [k.replace(/ .*$/, ''), v]));
     assert.deepEqual(Object.keys(by), ['Themes', 'Movers', 'Grok', 'YouTube', 'Podcast', 'Substack', 'Trades', 'Deep', 'Countries']);
-    assert.match(by.YouTube[0], /^Today/); assert.match(by.YouTube[1], /^Thu,? 24 Dec/); assert.match(by.Substack[0], /^Sun,? 20 Dec/);
+    assert.match(by.Movers[0], /stale by 2 sessions/); assert.match(by.YouTube[0], /^Today/); assert.match(by.YouTube[1], /^Thu,? 24 Dec/); assert.match(by.Substack[0], /^Sun,? 20 Dec/);
     assert.equal(await p.locator('#searchOut img').count(), 0, 'page text is never markup');
     // A hit under another age tab of the same page.
     await tapped(p, 'intervention', 'zebra intervention'); assert.equal(await p.isVisible('#searchBox'), false);
@@ -81,7 +81,8 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
       await tapped(p, hit, seen).catch((e) => { throw new Error(`${hit}: ${e.message}`); });
       assert.equal(await p.evaluate(() => localStorage.getItem('tab')), tab, hit);
     }
-    await ask(p, 'japan cpi'); await tapped(p, 'CPI', 'CPI');
+    await ask(p, 'japan cpi'); assert.match(await p.textContent('#searchOut'), /2\.9.*old|2\.9.*stale/i, 'a late line says so');
+    await tapped(p, 'CPI', 'CPI');
     await ask(p, 'vol'); await p.click('[data-tab-go="vol"]'); assert.equal(await p.evaluate(() => localStorage.getItem('tab')), 'vol');
     assert.deepEqual(errors, []);
     // The whole-dashboard link never asks for an owner-only read.
