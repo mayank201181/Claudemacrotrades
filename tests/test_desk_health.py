@@ -185,3 +185,21 @@ def test_moves_is_held_to_the_session_history_should_carry():
     assert h.publication_tab("moves", doc("2026-12-22"), later)["status"] == "ok"
     with pytest.raises(ValueError):
         h.publication_tab("moves", doc("2026-12-22", rows=0), later)
+
+
+def test_a_period_stamped_by_its_first_day_is_not_called_overdue(monkeypatch):
+    # 26 Dec 2026: November payrolls (stamped 1 November) and Q3 GDP (stamped 1 July) were listed as overdue.
+    monkeypatch.setattr(h, "release_lags", lambda: {("US", "jobs"): 4.0, ("US", "gdp"): 30.0, ("US", "end"): 4.0})
+    monkeypatch.setattr(h, "market_tab", lambda *a: dict(stale_unexplained=[]))
+    block = sorted(h.CORE_BLOCKS)[0]
+    row = lambda i, f, d: dict(c="US", i=i, f=f, d=d, st="ok", b=block)
+    rows = [row("jobs", "monthly", "2026-11-01"), row("gdp", "quarterly", "2026-07-01")]
+
+    def late(now, extra=()):
+        now = datetime.fromisoformat(now)
+        doc = dict(rows=rows + list(extra), fetch_utc=now.isoformat())
+        return [x.split()[0] for x in h.countries_tab(doc, {}, now, now.date())["overdue"]]
+
+    assert late("2026-12-26T02:00:00+00:00", [row("end", "monthly", "2026-10-31")]) == ["US/end"]
+    assert late("2027-01-25T02:00:00+00:00") == ["US/jobs"]
+    assert late("2027-02-20T02:00:00+00:00") == ["US/jobs", "US/gdp"]
