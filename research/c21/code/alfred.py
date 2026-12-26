@@ -36,6 +36,15 @@ def queries():
                 month = pd.Period(day[:7],'M') - (2 if day=='2025-11-20' else 1)
                 cols.append([code,day,str(month-2)+'-01',str(month)+'-01'])
             add(code+'_'+str(i//12+2007),cols)
+    # Noninstitutional civilian population in the January and February reports.
+    # A discontinuity here can flag delayed control resets. Never a predictor.
+    pop=[]
+    for day in jobs:
+        if day[5:7] in ('02','03','04') and day>='2010':
+            month=pd.Period(day[:7],'M')-1
+            pop.append(['CNP16OV',day,str(month-2)+'-01',str(month)+'-01'])
+    for j in range(0,len(pop),9):
+        add('population_'+str(j),pop[j:j+9])
     # Weekly insured unemployment is normally a week behind initial claims.
     cc = []
     for d in claims + ['2026-12-10','2026-12-17','2026-12-23']:

@@ -17,6 +17,9 @@ C20='0f2aefc744891f269ef71faa49b48a39a5ffa1ae'
 SOURCES={
     'macro.json':RAW+'wwm9213/finance-calendar/19915dd06784590e475c470ddb82bba0fcb57945/data/macro.json',
     'turk.json':RAW+'gunluk-raporlar/borsa-raporlari/7ed69eba31c2a35913f0c8b9ad2353cc98737ae2/data/ekonomik-takvim/2026-12-25.json',
+    'strikes.csv':RAW+'loboramiro/Predicting-Labor-Actions-in-the-United-States/61a3f83020bef87591122ff6de7b95666d69cb04/data/strikes/strikes_raw.csv',
+    'powell20180406a1.html':'https://www.federalreserve.gov/newsevents/speech/powell20180406a1.htm',
+    'nfib_sbet_june_2026_real_layout.txt':RAW+'Yuyinzi/meowstreet/5a4bf3bc9c710a0ba8c22bee83b30447f60d80ad/tests/fixtures/nfib_sbet_june_2026_real_layout.txt',
     'nfib.xlsx':RAW+'davidallen02/small-business-optimism/3c72f7aa263e7ffee3036d787c7c9768a050f603/data.xlsx',
     'ff.csv':RAW+'amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv',
     'philly.xlsx':STAGE+':us_surveys/philly_realtime_payrolls.xlsx',

@@ -1,6 +1,9 @@
 file,source,sha256,bytes,as_of
 macro.json,https://raw.githubusercontent.com/wwm9213/finance-calendar/19915dd06784590e475c470ddb82bba0fcb57945/data/macro.json,2ad924649f335b76c5139d226ad4266fe73ed707817be6e41950510a7abfffa8,111166,2026-12-26
 turk.json,https://raw.githubusercontent.com/gunluk-raporlar/borsa-raporlari/7ed69eba31c2a35913f0c8b9ad2353cc98737ae2/data/ekonomik-takvim/2026-12-25.json,5ede20a1149c469dc936233399ab1533158567bf4570adcb767bbd2ab3cb2668,20351,2026-12-26
+strikes.csv,https://raw.githubusercontent.com/loboramiro/Predicting-Labor-Actions-in-the-United-States/61a3f83020bef87591122ff6de7b95666d69cb04/data/strikes/strikes_raw.csv,5e042ef09e45bd3cb1a3c4050f3f25069bdd989231f0685722cda3de95d1ab41,824014,2026-12-26
+powell20180406a1.html,https://www.federalreserve.gov/newsevents/speech/powell20180406a1.htm,40cf126c4ed0ae4cd0f9867ad2ac98f93f34ee1a066a90ac04c2b410639304f1,579235,2026-12-26
+nfib_sbet_june_2026_real_layout.txt,https://raw.githubusercontent.com/Yuyinzi/meowstreet/5a4bf3bc9c710a0ba8c22bee83b30447f60d80ad/tests/fixtures/nfib_sbet_june_2026_real_layout.txt,9bbcf1c8aacd2ba0ee5e6c3758f7932ddc215ca1166c8e42771c479a462a11bc,8734,2026-12-26
 nfib.xlsx,https://raw.githubusercontent.com/davidallen02/small-business-optimism/3c72f7aa263e7ffee3036d787c7c9768a050f603/data.xlsx,920a7be93b14cf81b874bf2288c3d0b9ed7d722c317baabbbfc087b45c9db962,32170,2026-12-26
 ff.csv,https://raw.githubusercontent.com/amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv,bd1ae1c482d5c1af28693b30f338bda4fdcdb89b81909bf4ac1b73e86eeab9f5,7860717,2026-12-26
 philly.xlsx,7347b50e9ea982b251341c058608c93cbc1b2d0a:us_surveys/philly_realtime_payrolls.xlsx,2c12e798f5665982d7eccdb180aee3d73b77f95e1d4c642abc542ea35898b519,2244441,2026-12-26
