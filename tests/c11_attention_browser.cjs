@@ -26,11 +26,20 @@ const stamp = {built_at:'2026-12-18T06:15:00+08:00',as_of:'2026-12-18'};
 const reading = {tab:'trend',id:'SAMPLE',label:'Example FX',signal:'EXTREME HIGH',score:96.5,obs_date:'2026-12-17',
   reason:'Sample',x:{},stale:false,places:[{date:'2026-12-17',pct:0,name:'LONGESTNAME'},{date:'2026-12-11',pct:100,name:'USDINR',late:true}]};
 const count = {...reading,tab:'technicals',id:'EURJPY',label:'EURJPY · Weekly Extreme count, low side',signal:'CONFLUENCE',
-  places:[{date:'2026-12-17',pct:3.9}],x:{frame:'W',n_low:10,n_high:0,direction:-1}};
+  places:[{date:'2026-12-17',pct:3.9}],x:{frame:'W',n:900,n_low:10,n_high:0,direction:-1}};
+// A rare stay (attention/stays.py). Made-up numbers, the full shape.
+const plain = 'EURJPY has spent 41 sessions in the bottom tenth of its 52-week range, since 28 October, with 2 closes outside it. 87 of 106 such stays since 1999 ended sooner.';
+const stay = {market:'EURJPY',side:'low',day:41,start:'2026-10-28',asof:'2026-12-17',unit:'%',
+  left:{n:87,label:'ended before day 41 (82%)',text:['First 5 sessions after the last close in the zone: +3.1%, up in 81 of 87.']},
+  right:{n:19,label:'reached day 41 (18%)',text:['Next 5 sessions from there: 12 up (+0.8%), 7 down (−0.7%). Average +0.2%, worst −7.3%.']},
+  note:'Sizes in brackets are medians.',other:[['Positioning','<img src=x> Speculators are near their smallest net long.'],['Company','Euro at its weak end against 7 of 11 currencies: '+'USD day 67, '.repeat(6)]],
+  combo:['Same end, positioning and season together','30 October 2008: −10.1% after 10 sessions, +22.3% after 60.'],
+  regime:[['Our dollar basket above its 50-day average','10 of the 19 cases, 4 up after 10 sessions']],now:['below','above','flat'],reached:true,
+  table:[['2018-09-06',56,.5,-11.1,-31.8,'above','cross','inv.'],['2016-01-08',101,-.2,null,0,'below','above','flat']],foot:'Closes to 17 December 2026.'};
 const hist = {n:22,median_sd:-.4,up:7,down:15,read:'nothing',role:'own',unit:'%',base_n:690,base_median_sd:.08,
   without_n:146,without_median_sd:-.03,as_of:'2026-12-15'};
 const reports = {
-  'desk_attention.json':{...stamp,count:2,rows:[reading,count]},
+  'desk_attention.json':{...stamp,count:2,rows:[reading,{...count,plain,stay}]},
   'potential_trades.json':{...stamp,count:3,desk_checked:2,additional_changes:2,rows:[
     {...reading,desk_rank:2,watch:'A second close below the five-day average.',catalysts:[
       {kind:'meeting',what:'BoE',when:'2026-12-24',hist},
@@ -66,6 +75,22 @@ async function checkPotential(p,width,reads,errors) {
   assert.equal(await box.locator('.att-table .pill').last().textContent(),'▼ CONFLUENCE LOW');
   await width_ok('Attention');
   await p.screenshot({fullPage:true,path:path.join(out,'attention-'+width+'.png')});
+  const card = box.locator('.st-card'), more = card.locator('button');
+  assert.equal(await card.count(),1);
+  assert.match(await card.textContent(),/^EURJPY has spent 41 sessions.*Closes to 17 Dec 2026$/);
+  if (width===320) await more.press('Enter');
+  else await more.click();
+  assert.equal(await more.getAttribute('aria-expanded'),'true');
+  const body = card.locator('.st-panel');
+  assert.match(await body.textContent(),/split at day 41.*87ended before.*19reached.*Our dollar basket.*6 Sep 2018/);
+  assert.deepEqual(await body.locator('.st-row').nth(2).locator('span').allTextContents(),['8 Jan 2016','101','−0.2','—','0.0','below','above','flat']);
+  assert.equal(await body.locator('.st-same').count(),3);
+  assert.equal(await body.locator('img').count(),0);
+  assert.ok(await box.locator('.att-table').isVisible(),'Opening the card must not leave the list');
+  await width_ok('Rare stay');
+  await p.screenshot({fullPage:true,path:path.join(out,'stay-'+width+'.png')});
+  await more.click();
+  assert.ok(await body.isHidden());
   if (width===320) await potential.press('Enter');
   else await potential.click();
   const table = box.locator('.att-potential');
