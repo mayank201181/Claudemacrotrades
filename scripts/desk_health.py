@@ -35,10 +35,12 @@ SGT = ZoneInfo("Asia/Singapore")
 WORKFLOW = dict(technicals="technicals.yml", hybrid="hybrid.yml", vol="vol.yml", drivers="drivers.yml",
                 countries="countries.yml", cftc="cftc.yml", trend="trendlabels.yml", history="history.yml",
                 alt="alt.yml", flows="flows.yml", asiaflows="asiaflows.yml",
-                seasonality="seasonality.yml", analogs="analogs.yml", **{"technicals-h4": "technicals_h4.yml"})
+                seasonality="seasonality.yml", analogs="analogs.yml", nextdays="nextdays.yml",
+                **{"technicals-h4": "technicals_h4.yml"})
 TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers", countries="Countries",
            cftc="CFTC", trend="Trend", history="History", alt="Alt data", flows="Flows", asiaflows="Asia flows",
-           seasonality="Seasonality", moves="Moves", analogs="Analogs", **{"technicals-h4": "Technicals 4H"})
+           seasonality="Seasonality", moves="Moves", analogs="Analogs", nextdays="Next 2 days",
+           **{"technicals-h4": "Technicals 4H"})
 # The 06:07 SGT push starts the jobs after the 17:00 New York close; give them until 07:15 SGT before the new
 # session counts as due. Before that the previous session is the bar.
 DUE_SGT = (7, 15)
@@ -254,6 +256,19 @@ def asiaflows_tab(doc, now):
                 as_of=built.astimezone(SGT).date().isoformat(), expected=None, generated_utc=doc["built_at"],
                 stale=late[:20], repair=WORKFLOW["asiaflows"] if rerun else None,
                 note="each series is checked against the latest print its publisher should have made (venue holidays included)")
+
+
+def nextdays_tab(doc, now):
+    """Watch > Next 2 days: started with the morning jobs and every four hours or so. Behind after 14 h without an
+    edition; a source it could not read is a warning, named on the page as well."""
+    built = datetime.fromisoformat(doc["built_at"].replace("Z", "+00:00"))
+    if built > now + timedelta(minutes=5) or not doc["markets"]:
+        raise ValueError("Empty or future edition")
+    gaps = [f"{name} {state}" for name, state in doc["sources"].items() if state != "ok"]
+    behind = now - built > timedelta(hours=14)
+    return dict(tab=TAB["nextdays"], branch="nextdays", status="fail" if behind else ("warn" if gaps else "ok"),
+                as_of=built.astimezone(SGT).date().isoformat(), expected=None, generated_utc=doc["built_at"],
+                rows=len(doc["events"]), stale=gaps[:20], repair=WORKFLOW["nextdays"] if behind else None)
 
 
 def publish_waiting_seasonality(tabs):
@@ -551,7 +566,8 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
     for branch, name, fn in (("cftc", "cftc.json", lambda d: cftc_tab(d, now)),
                              ("trend", "labels.json", lambda d: trend_tab(d, expected)),
                              ("alt", "alt.json", lambda d: alt_tab(d, now)),
-                             ("asiaflows", "asiaflows.json", lambda d: asiaflows_tab(d, now))):
+                             ("asiaflows", "asiaflows.json", lambda d: asiaflows_tab(d, now)),
+                             ("nextdays", "nextdays.json", lambda d: nextdays_tab(d, now))):
         try:
             doc = get(f"{RAW}/{branch}-data/{name}")
             if branch == "cftc" and not any(r.get("d") == doc["meta"]["report_date"] for r in doc["rows"]):

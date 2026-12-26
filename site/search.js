@@ -112,6 +112,7 @@
     out.push({ tab: 'trades', name: 'Trades', load: async () => all(['fable', 'opus', 'gemini'], async (model) => ((await d.rpc('dash_trades', { p_model: model }))?.trades || []).map((t) => ({
       d: String(t.closed || t.opened || t.first_seen || '').slice(0, 10), from: `${d.sourceName(model)} book`, head: `${t.pid} · ${t.status}`, text: flat(t.title), words: `${t.pid} ${t.title} ${t.status}`,
       sel: `#tradesBody tr[data-id="${CSS.escape(`${t.model || model}-${t.pid}`)}"]`, go: () => d.goTrade(model) }))) });
+    out.push({ tab: 'attention', name: 'Next 2 days', whole: true, load: () => window.MacroDeskAttentionTab.events(() => d.goTab('attention')) });
     out.push({ tab: 'attention', name: 'Attention', whole: true, load: () => window.MacroDeskAttentionTab.list() });
     if (!d.share) out.push({ tab: 'research', name: 'Research', load: async () => {
       const x = await d.rpc('dash_research', {}), go = () => { window.MacroDeskResearch.clear(); d.goTab('research'); };

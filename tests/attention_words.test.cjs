@@ -69,6 +69,8 @@ test('the sentence tops its row, opens the same tab and follows Show all',async 
   w.Date.now = () => Date.parse(built);
   w.fetch = async () => ({ok:true,json:() => ({built_at:built,as_of:'2026-12-25',rows})});
   await w.MacroDeskAttentionTab.render(el,{active:() => true});
+  el.querySelector('[data-view=desk_attention]').click();
+  await new Promise(resolve => setImmediate(resolve));
   const says = [...el.querySelectorAll('.att-say')];
   assert.equal(says.length,21);
   assert.ok(says.every(s => s.nextElementSibling.dataset.id && s.hidden === s.nextElementSibling.hidden && s.title));

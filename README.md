@@ -123,6 +123,11 @@ frozen in `attention/stays_history.json.gz` (cut 24 Dec 2026, changes only, no p
 the closes since. Currencies have two years of hourly closes there, so export a new file before the end of 2027. Not
 counted: USDIDR and USDMYR (the study used a midday fixing), real and non-US yields, and NZDSEK (no daily feed in this job).
 
+### Next 2 days
+
+The first view of Watch since 26 Dec 2026. `nextdays/` lists the coming releases that have moved markets in the past, the up to
+three markets each one moves most over the next day, and what is unusual in them now. See [docs/next2days.md](docs/next2days.md).
+
 ### Movers
 
 A main tab since 25 Dec 2026, before that the Moves view of Attention (code comments may still say so).

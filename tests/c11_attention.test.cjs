@@ -37,7 +37,7 @@ function setup(t,files={}) {
     const file = u.pathname.split('-data/').pop();
     const key = (u.pathname.includes('technicals-h4-data')?'h4/':'')+file;
     hits.push(key);
-    if (['attention.json','desk_attention.json','potential_trades.json'].includes(file)) {
+    if (['attention.json','desk_attention.json','nextdays.json'].includes(file)) {
       if (u.origin!=='https://raw.githubusercontent.com' || u.searchParams.has('k') ||
           options.credentials!=='omit' || options.referrerPolicy!=='no-referrer' ||
           options.redirect!=='error' || options.headers) errors.push('unsafe request');
@@ -45,8 +45,11 @@ function setup(t,files={}) {
     return {ok:key in files,json:()=>files[key],arrayBuffer:()=>new TextEncoder().encode(JSON.stringify(files[key]))};
   };
   const script = id=>w.eval(readFileSync(path.join(__dirname,'../site/'+id+'.js'),'utf8'));
-  for (const id of ['lag','attention-strip','attention']) script(id);
-  const desk = ()=>w.MacroDeskAttentionTab.render(el,{active:()=>active});
+  for (const id of ['lag','attention-strip','nextdays','attention']) script(id);
+  const watch = ()=>w.MacroDeskAttentionTab.render(el,{active:()=>active});
+  const settled = async view=>{ query(`[data-view=${view}]`).click(); await settle(); };
+  // The tab opens on Next 2 days; the older tests are about its second view.
+  const desk = async()=>{ await watch(); await settled('desk_attention'); };
   const render = async id=>{
     script(id);
     await w['MacroDesk'+id[0].toUpperCase()+id.slice(1)].render(el,{
@@ -62,62 +65,83 @@ function setup(t,files={}) {
   const create = tab=>w.MacroDeskAttention.create(tab,()=>active);
   const query = s=>el.querySelector(s), all = s=>[...el.querySelectorAll(s)];
   t.after(()=>{w.close(); assert.deepEqual(errors,[]);});
-  return {w,el,hits,store,render,advance,create,query,all,desk,leave:()=>{active=false;}};
+  return {w,el,hits,store,render,advance,create,query,all,desk,watch,settled,leave:()=>{active=false;}};
 }
 
-const tagged = (hist=null,fields={}) => row('trend','Example',{},{
-  watch:'A second close',catalysts:[{kind:'meeting',what:'BoE',when:date(2),hist}],...fields,
-});
+const release = (id,at,tier,markets=[],x={}) => ({id,name:id,country:'US',utc:stamp(at*hour),tier,est:1.2,crit:0,markets,...x});
+const season = {up:9,n:10,median:1.21,unit:'%',start:'2026-12-30',end:'2027-01-06',strong:true};
+const edition = (events,x={}) => ({version:1,built_at:stamp(),until:stamp(288*hour),sources:{closes:'ok'},shut:[],smaller:[],events,
+  markets:{EURUSD:{name:'EURUSD',unit:'%',day:.33,last:date(-1),facts:['Nothing unusual'],score:0}},...x});
+const eur = {m:'EURUSD',est:1.24,r24:1.5,n24:24,ab24:19,r4:1.4,rL:1.1,nL:178,usual:.409};
 
-test('Potential trades retries separately and withholds invalid or future editions',async t=>{
-  const files = {'desk_attention.json':report([row('trend')])};
-  const {desk,query,el,hits} = setup(t,files);
-  await desk();
-  assert.deepEqual(hits,['desk_attention.json']);
-  const choose = async()=>{ query('[data-view=potential_trades]').click(); await settle(); };
-  for (const bad of [undefined,report([tagged()],{built_at:stamp(1)}),report([tagged()],{count:2}),
-    report([tagged(null,{obs_date:date(2)})]),report([tagged(null,{catalysts:[]})])]) {
-    files['potential_trades.json'] = bad;
-    await choose();
-    assert.match(el.textContent,/Potential trades unavailable/);
-    assert.equal(query('.att-potential'),null);
-  }
-  files['potential_trades.json'] = report([],{inputs:{calendar:'missing'}});
-  await choose();
-  assert.match(el.textContent,/Missing catalyst inputs include calendar.*No readings/);
-  query('[data-view=desk_attention]').click();
-  await settle();
-  assert.ok(query('.att-table'));
-  assert.equal(hits.filter(f=>f==='desk_attention.json').length,1);
-});
-
-test('Potential trades isolates unsafe history and expires prompts on an open page',async t=>{
-  const h={n:20,median_sd:.3,up:7,down:13,read:'nothing',base_n:400,base_median_sd:0,without_n:0};
-  const files={'desk_attention.json':report([]),'potential_trades.json':report([
-    tagged(h),tagged({...h,up:21}),tagged({...h,as_of:date(1)}),
-    tagged({...h,n:0,up:0,down:0},{watch:'<img src=no>',x:{stale_after:stamp(1)}}),
-  ])};
-  const {desk,el,all,query,advance,w} = setup(t,files);
-  await desk();
-  let timer;
-  w.setTimeout=(fn,ms)=>{ timer={fn,ms}; };
-  query('[data-view=potential_trades]').click();
-  await settle();
-  const summaries=all('.att-history').map(td=>td.textContent);
-  assert.match(summaries[0],/5d median \+0\.3σ.*Without thin \(n 0\).*Baseline 0.0σ \(n 400\)/);
-  assert.deepEqual(summaries.slice(1,3),['History unavailable','History unavailable']);
-  assert.match(summaries[3],/^thin · n 0/);
-  assert.match(el.textContent,/<img src=no>/);
+test('Watch opens on Next 2 days and lists only releases with a record',async t=>{
+  const files={'nextdays.json':edition([release('Jobs',20,'clear',[{...eur,season}],{cons:'50K',also:[stamp(48*hour)]}),
+    release('Quiet',22,'none'),release('Rates',70,'some',[eur],{country:'South Korea',estimated:true}),release('Old',-7,'clear')],
+  {smaller:[{utc:stamp(5*hour),country:'India',name:'<img src=no>'},{utc:stamp(6*hour),allday:date(),country:'Malaysia',name:'Output'}]})};
+  const {w,watch,query,all,el,hits}=setup(t,files);
+  await watch();
+  assert.deepEqual(hits,['nextdays.json']);
+  assert.deepEqual(all('.att-views button').map(b=>[b.textContent,b.getAttribute('aria-pressed')]),[['Next 2 days','true'],['Attention','false']]);
+  assert.deepEqual(all('.nd-event h3').map(h=>h.textContent),['Jobs']);
+  assert.match(query('.nd-lead').textContent,/^1 release has a clear record of moving markets: Jobs\.$/);
+  const card=query('.nd-event').textContent;
+  assert.match(card,/consensus 50K.*Another calendar has it on.*1\.2x an ordinary day.*About 0\.41% now, against 0\.33% ordinary/);
+  assert.match(card,/larger than usual in 19 of 24; 2010 to 2024 1\.1x over 178/);
+  assert.match(card,/counted from this event: over the 5 sessions 30 Dec to 6 Jan it rose in 9 of the past 10 years, median \+1\.21%/);
+  const rest=query('.nd-fold');
+  assert.equal(rest.open,false);
+  assert.match(rest.textContent,/^3 other releases.*Tested, no clear reaction.*Quiet.*Smaller, not tested.*<img src=no>.*time not given: Malaysia, Output/);
   assert.equal(query('img'),null);
-  assert.equal(timer.ms,1);
-  advance(timer.ms);
-  timer.fn();
-  assert.equal(all('.att-watch .warn').length,1);
-  assert.equal(timer.ms,20*hour);
-  advance(timer.ms);
-  timer.fn();
-  assert.match(el.textContent,/STALE/);
-  assert.doesNotMatch(el.textContent,/A second close/);
+  let went=0;
+  const hits_=await w.MacroDeskAttentionTab.events(()=>{ went++; });
+  assert.deepEqual([...hits_.map(h=>h.text.replace(/^.*? · /,''))].slice(0,3),['US, Jobs, consensus 50K · Clear mover: EURUSD 1.2x','US, Quiet · No clear reaction','South Korea, Rates · Some reaction: EURUSD 1.2x']);
+  hits_[1].go();
+  assert.equal(went,1);
+  await watch();
+  assert.equal(query('.nd-fold').open,true,'a searched quiet release opens the fold');
+  const press=name=>all('.nd-chips button,.seg button').find(b=>b.textContent===name).click();
+  press('5 days');
+  assert.deepEqual(all('.nd-event h3').map(h=>h.textContent),['Jobs','Rates']);
+  assert.match(el.textContent,/date estimated from past releases/);
+  press('All Asia');
+  assert.deepEqual(all('.nd-event h3').map(h=>h.textContent),['Rates']);
+});
+
+test('Next 2 days sorts by time, usual reaction and critical level, and names the next mover',async t=>{
+  const files={'nextdays.json':edition([release('A',10,'some',[eur]),release('B',20,'some',[{...eur,est:1.6}],{crit:1}),
+    release('C',30,'some',[eur],{crit:5}),release('D',200,'clear',[eur])])};
+  const {watch,all,el}=setup(t,files), order=()=>all('.nd-event h3').map(h=>h.textContent).join('');
+  await watch();
+  const press=name=>all('.seg button').find(b=>b.textContent===name).click();
+  assert.equal(order(),'ABC');
+  press('By usual reaction');
+  assert.equal(order(),'BAC');
+  press('By critical level');
+  assert.equal(order(),'CBA');
+  assert.match(el.textContent,/The next clear mover: D, /);
+});
+
+test('Next 2 days calls itself stale, names lost sources, refuses a bad file and never redraws an open page',async t=>{
+  const files={'nextdays.json':edition([release('Jobs',30,'clear',[eur])],{sources:{closes:'ok',seasonality:'missing'}})};
+  const {watch,query,el,advance,settled}=setup(t,files);
+  await watch();
+  assert.match(query('.toolbar').textContent,/seasonality missing/);
+  const shown=query('.nd-event');
+  files['nextdays.json']=edition([release('Newer',40,'clear',[eur])],{built_at:stamp(21*hour)});
+  advance(21*hour);
+  await settle(); await settle();
+  assert.equal(query('.nd-event'),shown);
+  assert.match(query('.toolbar').textContent,/STALE \(21h old\).*Show the edition of/);
+  query('.toolbar .ghost').click();
+  await settle(); await settle();
+  assert.equal(query('.nd-event h3').textContent,'Newer');
+  for (const bad of [undefined,edition([],{built_at:stamp(90*hour)}),edition([release('X',1,'huge')]),edition([],{version:2})]) {
+    files['nextdays.json']=bad;
+    advance(hour);
+    await settled('next_days'); await settle();
+    assert.match(el.textContent,/Next 2 days unavailable right now/);
+  }
+  await settled('desk_attention');
 });
 
 test('each row shows the side of its market, and a signal is coloured only where its studies have one',async t=>{
@@ -137,9 +161,7 @@ test('each row shows the side of its market, and a signal is coloured only where
       row('trend','BAD'+i,{},{signal:'FLIP',places:[bad]})),
     row('trend','WRONG',{},{signal:'FLIP',places:'none'}),
   ];
-  const hist={n:30,median_sd:.2,up:16,down:10,read:'nothing'};
-  const files={'desk_attention.json':report(rows),
-    'potential_trades.json':report(rows.slice(0,2).map(r=>({...tagged(hist),...r,catalysts:tagged(hist).catalysts})))};
+  const files={'desk_attention.json':report(rows)};
   const {desk,query,all} = setup(t,files);
   const cell=(i,n)=>all('.att-table tbody tr:not(.af-detail)')[i].children[n];
   const side=el=>['att-low','att-high'].find(c=>el.classList.contains(c)) || '';
@@ -156,10 +178,6 @@ test('each row shows the side of its market, and a signal is coloured only where
   assert.match(track.title,new RegExp('Close of '+date(-1)+': 4% of the way from the 52-week low'));
   assert.equal(side(track),'att-low');
   assert.ok(all('p').some(p=>/^Bar under each item.*▼ LOW is the bottom fifth, ▲ HIGH the top fifth.*older close/.test(p.textContent)));
-  query('[data-view=potential_trades]').click();
-  await settle();
-  assert.deepEqual(all('.att-reading').map(el=>[el.querySelector('.pill').textContent,el.querySelector('.att-places').textContent]),
-    [['▼ CONFLUENCE LOW','▼ LOW 4%'],['▲ CONFLUENCE HIGH','▲ HIGH 98%']]);
 });
 
 test('an edition from before the marks draws as it did',async t=>{
@@ -171,55 +189,16 @@ test('an edition from before the marks draws as it did',async t=>{
   assert.ok(!all('p').some(p=>/^Bar under each item/.test(p.textContent)));
 });
 
-test('a late catalyst response cannot repaint or replace a newer cached edition',async t=>{
-  let release;
-  const files={'desk_attention.json':report([]),'potential_trades.json':new Promise(resolve=>{release=resolve;})};
-  const {desk,query,el} = setup(t,files);
-  await desk();
-  query('[data-view=potential_trades]').click();
-  await settle();
-  files['potential_trades.json']=report([]);
-  await desk();
-  release(report([tagged()]));
-  await settle();
-  assert.match(el.textContent,/No readings/);
-  await desk();
-  assert.match(el.textContent,/No readings/);
-});
-
-test('Potential trades names the CFTC historical target, including price proxies',async t=>{
-  const hist={n:20,median_sd:.2,up:11,down:9,read:'nothing',role:'own',unit:'%'};
-  const rows=['SPX','VIX','NKY_JPY','SOFR3','JPY'].map(id=>tagged(hist,{tab:'cftc',id,
-    x:{instrument:id==='JPY'?'USDJPY':id}}));
-  const {desk,query,all} = setup(t,{'desk_attention.json':report([]),'potential_trades.json':report(rows)});
-  await desk();
-  query('[data-view=potential_trades]').click();
-  await settle();
-  const labels=all('.att-reading').map(cell=>cell.textContent.split('History · ')[1]);
-  assert.deepEqual(labels,['SPY ETF proxy','VIXY short-term VIX futures ETF','Nikkei futures (JPY)',
-    'Fed funds futures proxy','JPY vs USD']);
-});
-
-test('Potential trades keeps the published ordering through expansion and source filters',async t=>{
-  const hist={n:30,median_sd:.2,up:16,down:10,read:'nothing',role:'fx',unit:'%'};
-  const rows=Array.from({length:25},(_,i)=>tagged(hist,{label:'Example '+i,desk_rank:i+1,tab:'countries',
-    x:{country:i?'Japan':'United States'}}));
-  rows[24]=tagged({...hist,role:'joint',unit:'% strike'},{tab:'hybrid',label:'Joint'});
-  const {desk,query,all,w} = setup(t,{'desk_attention.json':report([]),'potential_trades.json':report(rows)});
-  await desk();
-  query('[data-view=potential_trades]').click();
-  await settle();
-  const visible = ()=>all('.att-potential tbody:not([hidden])');
-  assert.equal(visible().length,20);
-  assert.match(visible()[0].textContent,/History · DXY/);
-  assert.match(visible()[1].textContent,/History · Local currency vs USD/);
-  query('.att-refine button').click();
-  assert.equal(visible().length,25);
-  const source=query('[aria-label="All sources"]');
-  source.value='hybrid';
-  source.dispatchEvent(new w.Event('change'));
-  assert.equal(visible().length,1);
-  assert.match(visible()[0].textContent,/#25.*Joint.*Weaker signed leg vs strike/);
+test('a late Next 2 days response cannot repaint the Attention view',async t=>{
+  let release_;
+  const files={'desk_attention.json':report([row('trend')]),'nextdays.json':new Promise(resolve=>{release_=resolve;})};
+  const {watch,settled,query} = setup(t,files);
+  const opening=watch();
+  await settled('desk_attention');
+  release_(edition([release('Jobs',20,'clear',[eur])]));
+  await opening; await settle();
+  assert.ok(query('.att-table'));
+  assert.equal(query('.nd-lead'),null);
 });
 
 test('the two panes preserve nodes, isolate preferences and resolve the deep link only on entry', t=>{

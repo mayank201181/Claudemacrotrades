@@ -1006,43 +1006,35 @@ b:is(.att-low,.att-mid,.att-high) { font-weight: 600; }
 .att-table tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .att-table tr[tabindex]:hover { background: var(--panel-2); }
 
-/* The Attention sub-tab pairs every catalyst with its own observation count and comparison. */
 .att-views { flex-wrap: wrap; max-width: 100%; }
-.att-refine { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin-bottom: .75rem; }
-.att-refine label { display: inline-flex; align-items: center; gap: .2rem; }
-.att-refine select { max-width: 100%; padding: .4rem; font-size: .9rem; }
-.att-potential { width: 100%; border-collapse: collapse; table-layout: fixed;
-  text-align: left; font-size: .92rem; font-variant-numeric: tabular-nums; }
-.att-potential :is(td,th) { padding: .55rem .7rem; vertical-align: top; overflow-wrap: anywhere; }
-.att-potential thead { background: var(--panel-2); color: var(--muted); font-size: .85rem; }
-.att-potential thead th:first-child { width: 22%; }
-.att-potential thead th:nth-child(2) { width: 21%; }
-.att-potential thead th:nth-child(3) { width: 34%; }
-.att-potential tbody { border-top: 1px solid var(--line); }
-.att-potential .pill { max-width: 100%; white-space: normal; }
-.att-reading { font-weight: 400; }
-.att-reading strong { display: block; font-size: 1rem; margin: .2rem 0; }
-.att-tag .pill { max-width: calc(100% - .25rem); margin: 0 .25rem .2rem 0;
-  background: var(--accent-soft); border-color: transparent; color: var(--accent);
-  font-size: .87rem; font-weight: 500; }
-.att-potential .muted .att-tag .pill { background: var(--panel-2); color: var(--muted); }
-.att-prompt { display: none; }
+
+/* Watch > Next 2 days (nextdays.js, 26 Dec 2026). */
+.nd-bar-top { gap: 8px 10px; margin-bottom: 10px; }
+.nd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nd-chips button { border-radius: 20px; color: var(--muted); padding: 5px 12px; }
+.nd-chips button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); font-weight: 600; }
+.nd-lead { font-size: 1.35rem; line-height: 1.3; margin: 18px 0 4px; max-width: 48em; }
+.nd-lead ~ p { margin: 4px 0; max-width: 60rem; }
+.nd-event { border-top: 1px solid var(--line); padding: 14px 0 6px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.nd-head { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: baseline; }
+.nd-head h3 { font-size: 1.12rem; margin: 0; }
+.nd-when { font-weight: 600; min-width: 11.5rem; }
+.nd-clear { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.nd-market { display: grid; grid-template-columns: 11.5rem 19rem minmax(0,1fr); gap: 4px 18px; padding: 10px 0;
+  border-top: 1px dashed var(--line); margin-top: 8px; overflow-wrap: anywhere; }
+.nd-bar { position: relative; height: 8px; border-radius: 4px; background: var(--panel-2); margin: 5px 0 4px; }
+.nd-bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 4px; }
+.nd-bar u { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+:is(.nd-market,.nd-fold) ul { margin: 0; padding-left: 17px; }
+.nd-market li { max-width: 48rem; }
+.nd-fold { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 8px; }
+.nd-fold summary { cursor: pointer; color: var(--accent); padding: 5px 0; }
+.nd-fold p { max-width: 60rem; }
 @media (max-width: 860px) {
-  .att-potential { display: block; }
-  .att-potential thead { display: none; }
-  .att-potential tbody { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr);
-    gap: .65rem .8rem; padding: .8rem; }
-  .att-potential tbody:first-of-type { border-top: 0; }
-  .att-potential tr { display: contents; }
-  .att-potential :is(td,th) { padding: 0; }
-  .att-reading, .att-watch { grid-column: 1 / -1; }
-  .att-watch { order: 1; }
-  .att-prompt { display: block; color: var(--muted); font-weight: 600; font-size: .85rem; }
+  .nd-market { grid-template-columns: minmax(0,1fr); }
+  .nd-when { min-width: 0; }
 }
-@media (max-width: 540px) {
-  .att-potential tbody { grid-template-columns: minmax(0,1fr); row-gap: .28rem; }
-  .att-tag, .att-watch { margin-top: .35rem; }
-}
+@media (max-width: 480px) { .nd-bar-top .seg button { padding: 6px 8px; } }
 
 @media (max-width: 980px) {
   .at-head { grid-template-columns: minmax(0,1fr) auto; }

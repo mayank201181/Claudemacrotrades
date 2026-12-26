@@ -19,6 +19,8 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
   75-minute window, and 4H Technicals using the app's three-hour limit (30 hours on Saturday and before 23:00 Sunday
   UTC). 4H is re-run once 75 minutes old. Seasonality's publisher, which carries Moves too, is dispatched when History
   has finished a newer session than the public edition (22 Dec 2026). Analogs never requests a dispatch.
+- **Next 2 days** (the first view of Watch, 26 Dec 2026) is behind after 14 hours without an edition and is then re-run. A source it
+  could not read is a warning.
 - **No extra tab**. `site/health.js` puts “⚠” on a button for a late or missing publication, a failed job or an
   unknown check. Flows is on Drivers, Moves on Attention. The 4H feed is on both Technicals and Trend. A missing or
   invalid receipt, a timestamp more than five minutes ahead, or over two hours without an update (four missed

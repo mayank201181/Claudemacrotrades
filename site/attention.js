@@ -1,23 +1,19 @@
-/* Macro Desk — Attention tab (17 Dec 2026, owner's ask). The combined desk list: the most unusual readings vs their
+/* Macro Desk — the Watch tab (id `attention`). It opens on Next 2 days (nextdays.js, owner's yes 26 Dec 2026); the second
+   view is the Attention list (17 Dec 2026, owner's ask), drawn here. The combined desk list: the most unusual readings vs their
    own history across CFTC, Trend, Technicals (D/W/4H), Countries, Analogs, Hybrid, Vol, the extremes scanner and the
    angle-sweep moves. The GitHub job attention.yml writes attention-data/desk_attention.json (top 50; the first 20
    respect a per-tab cap of 8). This file only reads and draws it: 20 rows shown, "Show all" expands to 50, chips
-   filter by source tab, a row click opens that tab. Potential trades reads the separately ranked potential_trades.json
-   on demand, under the same access gate. app.js calls MacroDeskAttentionTab.render(el, deps). */
+   filter by source tab, a row click opens that tab. app.js calls MacroDeskAttentionTab.render(el, deps). */
 (() => {
   'use strict';
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/attention-data/';
-  const VIEWS = {desk_attention:'Attention', potential_trades:'Potential trades'};
+  const VIEWS = {next_days:'Next 2 days', desk_attention:'Attention'};
   const SHOWN = 20, MAX_HOURS = 20;
   const NAMES = {cftc:'CFTC', trend:'Trend', technicals:'Technicals', countries:'Countries', analogs:'Analogs',
     hybrid:'Hybrid', vol:'Vol', scanner:'Extremes scanner', moves:'Angle sweep moves'};
-  const KINDS = {meeting:'Meeting or speech',data:'Data release',seasonality:'Seasonal shift',momentum:'Momentum turn',
-    leader:'Peer turned first',change:'Reading change',runup:'Run-up'};
   const SOURCE = {...NAMES, 'technicals-h4':'Technicals 4H'};
-  const ui = {view:'desk_attention', tab:'', all:false, about:false};
-  const filter = {tab:'', kind:'', desk:false, all:false};
-  const cache = new Map();
-  let gen = 0, expiryTimer;
+  const ui = {view:'next_days', tab:'', all:false, about:false};
+  let cache = null, gen = 0, expiryTimer;
 
   const fin = v => typeof v === 'number' && Number.isFinite(v);
   const node = (tag, cls, txt) => {
@@ -38,24 +34,19 @@
     new Date(s).toISOString().slice(0,10) === s;
   const stamp = s => typeof s === 'string' && day(s.slice(0,10)) &&
     /^T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(s.slice(10)) && ageH(s) >= 0;
-  const count = v => Number.isSafeInteger(v) && v >= 0;
   // A published daily or 4H reading can expire before the next morning edition.
   const expired = r => r.stale || (r.x?.stale_after && !(Date.parse(r.x.stale_after) > Date.now()));
 
-  async function load(view, my) {
-    const prev = cache.get(view);
-    if (prev && Date.now() - prev.at < 5 * 60e3) return prev.data;
+  async function load() {
+    if (cache && Date.now() - cache.at < 5 * 60e3) return cache.data;
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
     try {
-      const res = await fetch(BASE + view + '.json?t=' + Math.floor(Date.now() / 300e3), {cache: 'no-cache', credentials: 'omit',
+      const res = await fetch(BASE + 'desk_attention.json?t=' + Math.floor(Date.now() / 300e3), {cache: 'no-cache', credentials: 'omit',
         referrerPolicy: 'no-referrer', redirect: 'error', signal: ctl.signal});
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const d = await res.json();
       if (!Array.isArray(d?.rows) || !stamp(d.built_at)) throw new Error('Unexpected file');
-      if (view === 'potential_trades' && (d.count !== d.rows.length || !day(d.as_of) ||
-          d.as_of !== sgt(d.built_at).slice(0,10) || !d.rows.every(r => validReading(r,d.as_of))))
-        throw new Error('Invalid catalyst edition');
-      if (my === gen) cache.set(view, {data:d, at:Date.now()});
+      cache = {data:d, at:Date.now()};
       return d;
     } finally { clearTimeout(timer); }
   }
@@ -312,170 +303,11 @@
   }
 
   const text = s => typeof s === 'string' && s.trim();
-  const validReading = (r, asOf) => r && Object.hasOwn(NAMES,r.tab) &&
-    [r.label,r.signal,r.watch].every(text) && day(r.obs_date) &&
-    r.obs_date <= asOf && fin(r.score) && r.score >= 0 && r.score <= 100 &&
-    Array.isArray(r.catalysts) && r.catalysts.length && r.catalysts.every(c =>
-      text(c?.kind) && text(c.what) && (c.when == null || day(c.when)));
-  const dateLabel = new Intl.DateTimeFormat('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'});
-
-  function historyCell(h, asOf) {
-    const cell = node('td','att-history');
-    const thin = h?.n < 20 || h?.read === 'thin';
-    const counts = count(h?.up) && count(h?.down) && h.up + h.down <= h.n;
-    if (!h || !count(h.n) || (h.as_of && (!day(h.as_of) || h.as_of > asOf)) ||
-        (!thin && (!fin(h.median_sd) || !counts))) {
-      cell.append(node('span','muted','History unavailable'));
-      return cell;
-    }
-    if (h.as_of) cell.title = 'History through ' + h.as_of;
-    if (thin) cell.append(node('span','muted',`thin · n ${h.n}` + (h.n && counts ? ` · ${h.up}↑ ${h.down}↓` : '')));
-    else cell.append(node('strong','','5d median ' + sd(h.median_sd) + 'σ'),
-      node('span','',` · ${h.up}↑ ${h.down}↓ · n ${h.n}`));
-    const reference = (label, n, med) => {
-      if (!count(n) || (n >= 20 && !fin(med))) return label + ' unavailable';
-      return `${label} ${n < 20 ? 'thin' : sd(med) + 'σ'} (n ${n})`;
-    };
-    cell.append(node('div','small muted',reference('Without',h.without_n,h.without_median_sd) +
-      ' · ' + reference('Baseline',h.base_n,h.base_median_sd)));
-    return cell;
-  }
-
-  // Historical CFTC outcomes follow C13's price targets, including fund proxies.
-  const cftcTarget = new Map(Object.entries({
-    SPX:'SPY ETF proxy', NDX:'QQQ ETF proxy', DJIA:'DIA ETF proxy', RTY:'IWM ETF proxy',
-    MSEM:'EEM ETF proxy', MSEAFE:'EFA ETF proxy', VIX:'VIXY short-term VIX futures ETF',
-    NKY:'Nikkei futures (USD)', NKY_JPY:'Nikkei futures (JPY)', SOFR3:'Fed funds futures proxy',
-  }));
-
-  function quote(r) {
-    const h = r.catalysts.find(c => c.hist?.role)?.hist;
-    if (!h) return '';
-    if (h.role === 'joint') return 'Weaker signed leg vs strike';
-    if (h.role === 'fx') return r.x?.country === 'United States' ? 'DXY' : 'Local currency vs USD';
-    if (h.role === 'commodity') return 'DBA agriculture ETF';
-    if (['analogs','scanner','moves','cftc'].includes(r.tab) && ['WTI','HenryHub','NATGAS'].includes(r.id))
-      return 'Expiry-linked futures';
-    if (r.tab === 'cftc') return cftcTarget.get(r.id) ||
-      ([r.id+'USD','USD'+r.id].includes(r.x?.instrument) ? r.id+' vs USD' : 'Underlying price');
-    if (r.tab === 'scanner' && r.x?.study === 'PAIR_DIV') return 'First named leg';
-    return h.unit === 'bp' ? 'Yield or spread' : '';
-  }
-
-  function refine(box, wrap, table, rows) {
-    const bar = node('div','att-refine'), status = node('span','small muted'), more = node('button','ghost small');
-    status.setAttribute('role','status');
-    // Preserve each item's rank, including when filtering for a change outside the desk's 50 seats.
-    function apply() {
-      let n = 0;
-      rows.forEach((r,i) => {
-        const match = (!filter.desk || r.desk_rank) && (!filter.tab || filter.tab === r.tab) &&
-          (!filter.kind || r.catalysts.some(c => c.kind === filter.kind));
-        if (match) n++;
-        table.tBodies[i].hidden = !match || (!filter.all && n > SHOWN);
-      });
-      wrap.hidden = !n;
-      status.textContent = n ? `${filter.all ? n : Math.min(n,SHOWN)} of ${n} items` : 'No matching items.';
-      more.hidden = n <= SHOWN;
-      more.textContent = filter.all ? `Top ${SHOWN}` : `Show all ${n}`;
-      more.setAttribute('aria-expanded',String(filter.all));
-    }
-    function pick(key, label, labels, present) {
-      const s = node('select');
-      s.setAttribute('aria-label', label);
-      for (const [value,name] of Object.entries({'':label,...labels})) {
-        if (value && !present.has(value)) continue;
-        const option = node('option','',name);
-        option.value = value;
-        s.append(option);
-      }
-      if (!present.has(filter[key])) filter[key] = '';
-      s.value = filter[key];
-      s.onchange = () => { filter[key] = s.value; filter.all = false; apply(); };
-      bar.append(s);
-    }
-    pick('tab','All sources',NAMES,new Set(rows.map(r => r.tab)));
-    pick('kind','All catalysts',KINDS,new Set(rows.flatMap(r => r.catalysts.map(c => c.kind))));
-    if (rows.some(r => r.desk_rank) && rows.some(r => !r.desk_rank)) {
-      const label = node('label','small'), desk = node('input');
-      desk.type = 'checkbox';
-      desk.checked = filter.desk;
-      desk.onchange = () => { filter.desk = desk.checked; filter.all = false; apply(); };
-      label.append(desk,node('span','','Desk list only'));
-      bar.append(label);
-    } else filter.desk = false;
-    more.type = 'button';
-    more.onclick = () => { filter.all = !filter.all; apply(); };
-    bar.append(status,more);
-    box.append(bar,wrap);
-    apply();
-  }
-
-  function drawPotential(box, d) {
-    const gaps = Object.keys(d.inputs || {}).filter(key => d.inputs[key] !== 'ok');
-    const dates = new Set(d.rows.flatMap(r => r.catalysts.map(c => c.hist?.as_of)).filter(x => day(x) && x <= d.as_of));
-    const through = dates.size === 1 ? ' through ' + [...dates][0] : '';
-    const note = node('p','muted small','Ranked by catalyst count, nearest date and score. Recheck today’s events (SGT). ' +
-      'Five-day medians' + through + ' compare similar readings with and without each catalyst type. ' +
-      'Baseline covers all eligible starts. ↑/↓ count market moves. Samples can overlap. Thin means n below 20.' +
-      (d.rows.some(r => Array.isArray(r.places)) ? ' Bar shows the last close between its 52-week low (0%) and high (100%).' : '') +
-      missing(d.sources) + (gaps.length ? ' Missing catalyst inputs include ' + gaps.join(', ') + '.' : ''));
-    box.replaceChildren(note);
-    if (!d.rows.length) {
-      box.append(node('p','muted','No readings with a catalyst in this edition.'));
-      return;
-    }
-    const wrap = node('div','tablewrap'), table = node('table','att-potential');
-    table.setAttribute('aria-label','Potential trades');
-    const head = table.createTHead().insertRow();
-    for (const label of ['Item and reading','Catalyst','With this catalyst','Watch for'])
-      head.append(node('th','',label));
-    // A row group keeps each chip aligned with its own history, including on phones.
-    d.rows.forEach((r,i) => {
-      const group = table.createTBody(), stale = ageH(d.built_at) > MAX_HOURS || expired(r);
-      if (stale) group.className = 'muted';
-      // Several scheduled releases can share a type. Show each date, but the pooled history only once.
-      const types = new Map();
-      for (const c of r.catalysts) {
-        if (!types.has(c.kind)) types.set(c.kind,[]);
-        types.get(c.kind).push(c);
-      }
-      const item = node('th','att-reading'), watch = node('td','att-watch');
-      item.scope = 'rowgroup';
-      const groups = r.catalysts.some(c => c.hist) ? [...types.values()] : [r.catalysts];
-      item.rowSpan = watch.rowSpan = groups.length;
-      const frame = r.tab === 'technicals' && r.x?.frame ? ' ' + r.x.frame : '';
-      if (stale) item.append(node('span','warn small','Expired'));
-      item.append(node('div','small muted',`#${i+1} · ${NAMES[r.tab] || r.tab}${frame} · ${r.obs_date}`),
-        node('strong','',r.label), signalPill(r), node('span','small',' Score ' + r.score.toFixed(1)));
-      markPlaces(item, r);
-      const outcome = quote(r);
-      if (outcome) item.append(node('div','small muted','History · ' + outcome));
-      if (stale) watch.append(node('span','warn','Check the source tab.'));
-      else watch.append(node('span','att-prompt','Watch for '),node('span','',r.watch));
-      groups.forEach((events,j) => {
-        const tr = group.insertRow();
-        if (!j) tr.append(item);
-        const tag = node('td','att-tag');
-        for (const c of events) {
-          const when = c.when ? ' ' + dateLabel.format(new Date(c.when)).replace(',','') : '';
-          const chip = node('span','pill',c.what + when);
-          chip.title = [c.lead, c.when].filter(Boolean).join(' · ');
-          tag.append(chip);
-        }
-        tr.append(tag,historyCell(events[0].hist,d.as_of));
-        if (!j) tr.append(watch);
-      });
-    });
-    wrap.append(table);
-    refine(box,wrap,table,d.rows);
-  }
-
   function render(el, deps) {
     const toolbar = node('div','toolbar'), views = node('div','seg att-views'), meta = node('span','small muted');
     const box = node('section','att-tab');
     views.setAttribute('role','group');
-    views.setAttribute('aria-label','Attention views');
+    views.setAttribute('aria-label','Watch views');
     meta.setAttribute('role','status');
     const show = async view => {
       if (!deps.active()) return;
@@ -491,33 +323,25 @@
       meta.className = 'small muted';
       box.replaceChildren();
       try {
-        const d = await load(view, my);
+        if (view === 'next_days') return await window.MacroDeskNextDays.render(box, meta, live);
+        const d = await load();
         function paint() {
           if (!live()) return;
-          const now = Date.now(), old = ageH(d.built_at);
-          const scope = count(d.desk_checked) && count(d.additional_changes) ?
-            `Checked ${d.desk_checked} desk rows and ${d.additional_changes} other changes` : 'Extremes and reading changes';
-          // The desk list carries its own time, on the line that opens its notes.
-          meta.textContent = view === 'desk_attention' ? '' :
-            scope + ' · built ' + sgt(d.built_at) + (old > MAX_HOURS ? ` · STALE (${Math.floor(old)}h old)` : '');
-          if (old > MAX_HOURS) meta.className = 'small warn';
-          // Retire a 4H comparison or watch prompt even on a phone left on the page.
+          const now = Date.now();
+          // The list carries its own time, on the line that opens its notes.
+          meta.textContent = '';
+          draw(box, d);
+          const row = wanted && [...box.querySelectorAll('tr[data-id]')].find(tr => tr.dataset.id === wanted.tab + '/' + wanted.id);
+          wanted = null;
+          window.MacroDeskAttention?.reveal?.(row);
+          // Retire a 4H comparison even on a phone left on the page.
           const ends = [];
-          if (view === 'desk_attention') {
-            draw(box, d);
-            const row = wanted && [...box.querySelectorAll('tr[data-id]')].find(tr => tr.dataset.id === wanted.tab + '/' + wanted.id);
-            wanted = null;
-            window.MacroDeskAttention?.reveal?.(row);
-            for (const r of d.rows) if (Array.isArray(r.squeezes)) {
-              ends.push(Date.parse(r.x?.stale_after));
-              for (const f of r.squeezes.slice(0,2)) if (Array.isArray(f?.confirmations))
-                for (const c of f.confirmations.slice(0,2)) if (typeof c?.stale_after === 'string') ends.push(Date.parse(c.stale_after));
-            }
-            if (!ends.length) return;
-          } else {
-            drawPotential(box, d);
-            for (const r of d.rows) ends.push(Date.parse(r.x?.stale_after));
+          for (const r of d.rows) if (Array.isArray(r.squeezes)) {
+            ends.push(Date.parse(r.x?.stale_after));
+            for (const f of r.squeezes.slice(0,2)) if (Array.isArray(f?.confirmations))
+              for (const c of f.confirmations.slice(0,2)) if (typeof c?.stale_after === 'string') ends.push(Date.parse(c.stale_after));
           }
+          if (!ends.length) return;
           const cutoff = Date.parse(d.built_at) + MAX_HOURS * 3600e3 + 1;
           if (cutoff > now)
             expiryTimer = setTimeout(paint, Math.max(1, Math.min(cutoff,...ends.filter(t => t > now)) - Date.now()));
@@ -546,9 +370,11 @@
   }
   // Search: the desk list, each reading with its date; a tap does what a tap on its row does.
   async function list() {
-    const d = await load('desk_attention', gen), old = ageH(d.built_at) > MAX_HOURS ? ` · STALE, list built ${sgt(d.built_at)}` : '';
+    const d = await load(), old = ageH(d.built_at) > MAX_HOURS ? ` · STALE, list built ${sgt(d.built_at)}` : '';
     return d.rows.map(r => ({d:r.obs_date, from:NAMES[r.tab] || r.tab, words:`${r.label} ${r.id} ${r.signal}`,
       text:`${r.label} · ${r.signal}${expired(r) ? ' · expired' : ''}: ${r.reason || ''}${old}`, go:() => open(r)}));
   }
-  window.MacroDeskAttentionTab = {render, list};
+  // Search: the coming releases of Next 2 days. The tab opens on that view.
+  const events = goTab => window.MacroDeskNextDays.list(() => { ui.view = 'next_days'; goTab(); });
+  window.MacroDeskAttentionTab = {render, list, events};
 })();

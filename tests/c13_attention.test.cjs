@@ -33,7 +33,11 @@ async function setup(t, rows, {initial, denied}={}) {
   if (denied) Object.defineProperty(w,'localStorage',{get(){throw Error('blocked');}});
   load('attention-strip');
   load('attention');
-  const desk=()=>w.MacroDeskAttentionTab.render(el,{active:current});
+  const desk=async()=>{
+    await w.MacroDeskAttentionTab.render(el,{active:current});
+    el.querySelector('[data-view=desk_attention]').click();
+    await new Promise(resolve=>setImmediate(resolve));
+  };
   const strip=async()=>{
     w.MacroDeskAttention.create('trend',current)(el,
       [{built,read:()=>report,match:current,lag:()=>0}],r=>jumps.push(r.id));
