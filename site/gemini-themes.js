@@ -156,7 +156,7 @@
       for (const t of hits) {
         const m = t.nodeValue.match(/also in attention\s*:?\s*/i);
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'pill tt-att'; b.dataset.gtGo = 'attention'; b.title = 'Open the Attention tab'; b.textContent = 'Also in Attention';
+        b.type = 'button'; b.className = 'pill tt-att'; b.dataset.gtGo = 'attention'; b.title = 'Open Attention, in the Watch tab'; b.textContent = 'Also in Attention';
         const rest = t.splitText(m.index); rest.nodeValue = ` ${rest.nodeValue.slice(m[0].length)}`;
         rest.parentNode.insertBefore(b, rest);
       }
@@ -223,7 +223,7 @@
       const m = x.nodeValue.match(/(^|·\s*)Attention\s*:\s*/);
       if (!m || !canGo) continue;
       const b = document.createElement('button'), rest = x.splitText(m.index + m[1].length);
-      b.type = 'button'; b.className = 'pill tt-att'; b.dataset.gtGo = 'attention'; b.title = 'Open the Attention tab'; b.textContent = 'Attention';
+      b.type = 'button'; b.className = 'pill tt-att'; b.dataset.gtGo = 'attention'; b.title = 'Open Attention, in the Watch tab'; b.textContent = 'Attention';
       rest.nodeValue = ` ${rest.nodeValue.slice(m[0].length - m[1].length)}`; rest.parentNode.insertBefore(b, rest); break;
     }
     return `<article class="tt-item gt-item"><p class="tt-text"><span class="tt-n">${esc(t.n)}</span> ${t.title ? `<b>${esc(t.title)}</b> ` : ''}${t.text.innerHTML}</p>${

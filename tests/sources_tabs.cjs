@@ -48,6 +48,8 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
     'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata']) assert.ok(!top.includes(t), t + ' left the top bar');
   // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026.
   assert.deepEqual(top, ['themes', 'movers', 'attention', 'grok', 'sources', 'analytics', 'research', 'countries', 'asiaflows', 'health']);
+  // Its main button is Watch (his word, 26 Dec 2026); the tab id stays `attention`, so old links and tags keep working.
+  assert.equal(d.querySelector('#mainTabs [data-tab="attention"]').textContent, 'Watch');
   for (const r of ['#sourceTabs', '#analyticsTabs', '#researchTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');
 
   let drawn = 0;
