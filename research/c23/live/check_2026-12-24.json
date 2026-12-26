@@ -1,0 +1,2504 @@
+{
+  "cut": "2026-12-24",
+  "markets": {
+    "ASHR": {
+      "side": "low",
+      "start": "2026-12-10",
+      "age": 11,
+      "closes_outside": 2,
+      "finished": 17,
+      "ended_before": 5,
+      "reached": 12,
+      "regime": {
+        "vix": {
+          "above": 5,
+          "below": 2,
+          "just crossed": 5,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 7,
+          "below": 2,
+          "just crossed": 3,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 3,
+          "flat": 6,
+          "steep": 3,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 12,
+        "up": 6,
+        "down": 6,
+        "flat": 0,
+        "median": -0.53120487,
+        "median_up": 1.364903453,
+        "median_down": -3.419313196,
+        "mean": -0.859496185,
+        "worst": -13.295208931
+      },
+      "10": {
+        "n": 12,
+        "up": 6,
+        "down": 6,
+        "flat": 0,
+        "median": 0.889174232,
+        "median_up": 4.984930434,
+        "median_down": -3.666983535,
+        "mean": -0.165970661,
+        "worst": -18.97783681
+      }
+    },
+    "AUDNOK": {
+      "side": "low",
+      "start": "2026-10-15",
+      "age": 51,
+      "closes_outside": 21,
+      "finished": 70,
+      "ended_before": 64,
+      "reached": 6,
+      "regime": {
+        "vix": {
+          "above": 2,
+          "below": 1,
+          "just crossed": 1,
+          "no VIX reading": 2
+        },
+        "dollar": {
+          "above": 2,
+          "below": 2,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 1,
+          "steep": 5,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 6,
+        "up": 3,
+        "down": 3,
+        "flat": 0,
+        "median": 0.778401618,
+        "median_up": 2.598035247,
+        "median_down": -1.073162833,
+        "mean": 0.46409005,
+        "worst": -3.389502165
+      },
+      "10": {
+        "n": 6,
+        "up": 4,
+        "down": 2,
+        "flat": 0,
+        "median": 2.836255112,
+        "median_up": 3.558331502,
+        "median_down": -3.067304472,
+        "mean": 2.105266827,
+        "worst": -5.929112554
+      }
+    },
+    "CADCHF": {
+      "side": "high",
+      "start": "2026-11-30",
+      "age": 19,
+      "closes_outside": 0,
+      "finished": 73,
+      "ended_before": 41,
+      "reached": 32,
+      "regime": {
+        "vix": {
+          "above": 3,
+          "below": 10,
+          "just crossed": 11,
+          "no VIX reading": 8
+        },
+        "dollar": {
+          "above": 27,
+          "below": 4,
+          "just crossed": 1,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 9,
+          "flat": 12,
+          "steep": 11,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 32,
+        "up": 20,
+        "down": 12,
+        "flat": 0,
+        "median": 0.3704091,
+        "median_up": 0.744317013,
+        "median_down": -0.929047076,
+        "mean": 0.249615555,
+        "worst": 3.317941619
+      },
+      "10": {
+        "n": 32,
+        "up": 18,
+        "down": 14,
+        "flat": 0,
+        "median": 0.405647638,
+        "median_up": 1.044698023,
+        "median_down": -1.250236537,
+        "mean": 0.035984177,
+        "worst": 2.509891373
+      }
+    },
+    "CADSEK": {
+      "side": "high",
+      "start": "2026-11-13",
+      "age": 30,
+      "closes_outside": 0,
+      "finished": 95,
+      "ended_before": 63,
+      "reached": 32,
+      "regime": {
+        "vix": {
+          "above": 7,
+          "below": 10,
+          "just crossed": 8,
+          "no VIX reading": 7
+        },
+        "dollar": {
+          "above": 25,
+          "below": 1,
+          "just crossed": 6,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 4,
+          "flat": 8,
+          "steep": 19,
+          "no curve reading": 1
+        }
+      },
+      "5": {
+        "n": 32,
+        "up": 20,
+        "down": 12,
+        "flat": 0,
+        "median": 0.328801465,
+        "median_up": 0.695001481,
+        "median_down": -0.93562353,
+        "mean": 0.179945366,
+        "worst": 2.98061527
+      },
+      "10": {
+        "n": 32,
+        "up": 20,
+        "down": 12,
+        "flat": 0,
+        "median": 0.25992922,
+        "median_up": 1.124377241,
+        "median_down": -0.91711402,
+        "mean": 0.416778977,
+        "worst": 4.646067867
+      }
+    },
+    "DFII10": {
+      "side": "high",
+      "start": "2026-12-17",
+      "age": 6,
+      "closes_outside": 0,
+      "finished": 42,
+      "ended_before": 10,
+      "reached": 32,
+      "regime": {
+        "vix": {
+          "above": 11,
+          "below": 8,
+          "just crossed": 13,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 20,
+          "below": 8,
+          "just crossed": 4,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 5,
+          "flat": 13,
+          "steep": 14,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 32,
+        "up": 13,
+        "down": 17,
+        "flat": 2,
+        "median": -2.0,
+        "median_up": 9.0,
+        "median_down": -9.0,
+        "mean": 0.21875,
+        "worst": 70.0
+      },
+      "10": {
+        "n": 32,
+        "up": 19,
+        "down": 12,
+        "flat": 1,
+        "median": 3.0,
+        "median_up": 12.0,
+        "median_down": -14.0,
+        "mean": 3.78125,
+        "worst": 41.0
+      }
+    },
+    "DXY": {
+      "side": "high",
+      "start": "2026-09-23",
+      "age": 66,
+      "closes_outside": 12,
+      "finished": 99,
+      "ended_before": 93,
+      "reached": 6,
+      "regime": {
+        "vix": {
+          "above": 2,
+          "below": 0,
+          "just crossed": 0,
+          "no VIX reading": 4
+        },
+        "dollar": {
+          "above": 6,
+          "below": 0,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 1,
+          "steep": 2,
+          "no curve reading": 1
+        }
+      },
+      "5": {
+        "n": 6,
+        "up": 4,
+        "down": 2,
+        "flat": 0,
+        "median": 0.840235089,
+        "median_up": 1.394889026,
+        "median_down": -0.755842148,
+        "mean": 0.563228842,
+        "worst": 1.66012929
+      },
+      "10": {
+        "n": 6,
+        "up": 5,
+        "down": 1,
+        "flat": 0,
+        "median": 0.744666133,
+        "median_up": 0.848308245,
+        "median_down": -3.411894568,
+        "mean": 0.212706943,
+        "worst": 2.163217762
+      }
+    },
+    "ECH": {
+      "side": "low",
+      "start": "2026-12-08",
+      "age": 13,
+      "closes_outside": 6,
+      "finished": 36,
+      "ended_before": 22,
+      "reached": 14,
+      "regime": {
+        "vix": {
+          "above": 7,
+          "below": 4,
+          "just crossed": 3,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 10,
+          "below": 0,
+          "just crossed": 4,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 7,
+          "steep": 7,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 14,
+        "up": 4,
+        "down": 10,
+        "flat": 0,
+        "median": -1.876258666,
+        "median_up": 3.361929446,
+        "median_down": -3.642689995,
+        "mean": -1.350725853,
+        "worst": -5.370697908
+      },
+      "10": {
+        "n": 14,
+        "up": 6,
+        "down": 8,
+        "flat": 0,
+        "median": -0.400308459,
+        "median_up": 2.03510105,
+        "median_down": -5.834426678,
+        "mean": -1.542445796,
+        "worst": -12.685860649
+      }
+    },
+    "EURCAD": {
+      "side": "low",
+      "start": "2026-11-23",
+      "age": 24,
+      "closes_outside": 3,
+      "finished": 45,
+      "ended_before": 28,
+      "reached": 17,
+      "regime": {
+        "vix": {
+          "above": 2,
+          "below": 12,
+          "just crossed": 3,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 12,
+          "below": 2,
+          "just crossed": 3,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 4,
+          "flat": 5,
+          "steep": 8,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 17,
+        "up": 8,
+        "down": 9,
+        "flat": 0,
+        "median": -0.44024972,
+        "median_up": 0.965071418,
+        "median_down": -0.941377835,
+        "mean": -0.105712332,
+        "worst": -2.675336328
+      },
+      "10": {
+        "n": 17,
+        "up": 7,
+        "down": 10,
+        "flat": 0,
+        "median": -0.132124893,
+        "median_up": 0.273203135,
+        "median_down": -1.030656596,
+        "mean": -0.312768261,
+        "worst": -3.346781318
+      }
+    },
+    "EURCNH": {
+      "side": "low",
+      "start": "2026-09-14",
+      "age": 74,
+      "closes_outside": 0,
+      "finished": 19,
+      "ended_before": 18,
+      "reached": 1,
+      "regime": {
+        "vix": {
+          "above": 1,
+          "below": 0,
+          "just crossed": 0,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 1,
+          "below": 0,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 0,
+          "steep": 1,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 1,
+        "up": 1,
+        "down": 0,
+        "flat": 0,
+        "median": 0.34730348,
+        "median_up": 0.34730348,
+        "median_down": null,
+        "mean": 0.34730348,
+        "worst": 0.34730348
+      },
+      "10": {
+        "n": 1,
+        "up": 1,
+        "down": 0,
+        "flat": 0,
+        "median": 0.072003893,
+        "median_up": 0.072003893,
+        "median_down": null,
+        "mean": 0.072003893,
+        "worst": 0.072003893
+      }
+    },
+    "EURGBP": {
+      "side": "low",
+      "start": "2026-10-02",
+      "age": 60,
+      "closes_outside": 6,
+      "finished": 61,
+      "ended_before": 59,
+      "reached": 2,
+      "regime": {
+        "vix": {
+          "above": 0,
+          "below": 2,
+          "just crossed": 0,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 1,
+          "below": 1,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 0,
+          "steep": 2,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 2,
+        "up": 1,
+        "down": 1,
+        "flat": 0,
+        "median": 0.578197744,
+        "median_up": 1.541553076,
+        "median_down": -0.385157587,
+        "mean": 0.578197744,
+        "worst": -0.385157587
+      },
+      "10": {
+        "n": 2,
+        "up": 1,
+        "down": 1,
+        "flat": 0,
+        "median": 1.088805813,
+        "median_up": 2.861077541,
+        "median_down": -0.683465915,
+        "mean": 1.088805813,
+        "worst": -0.683465915
+      }
+    },
+    "EURINR": {
+      "side": "low",
+      "start": "2026-11-17",
+      "age": 28,
+      "closes_outside": 0,
+      "finished": 28,
+      "ended_before": 19,
+      "reached": 9,
+      "regime": {
+        "vix": {
+          "above": 1,
+          "below": 4,
+          "just crossed": 4,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 6,
+          "below": 1,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 2,
+          "steep": 5,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 9,
+        "up": 5,
+        "down": 4,
+        "flat": 0,
+        "median": 0.004616326,
+        "median_up": 0.448334082,
+        "median_down": -0.888155578,
+        "mean": -0.095209866,
+        "worst": -1.273016595
+      },
+      "10": {
+        "n": 9,
+        "up": 3,
+        "down": 6,
+        "flat": 0,
+        "median": -0.601276414,
+        "median_up": 1.018795346,
+        "median_down": -1.274148305,
+        "mean": -0.768435832,
+        "worst": -3.988731205
+      }
+    },
+    "EURJPY": {
+      "side": "low",
+      "start": "2026-10-09",
+      "age": 55,
+      "closes_outside": 10,
+      "finished": 49,
+      "ended_before": 48,
+      "reached": 1,
+      "regime": {
+        "vix": {
+          "above": 0,
+          "below": 0,
+          "just crossed": 1,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 1,
+          "below": 0,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 1,
+          "flat": 0,
+          "steep": 0,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 1,
+        "up": 0,
+        "down": 1,
+        "flat": 0,
+        "median": -2.986383149,
+        "median_up": null,
+        "median_down": -2.986383149,
+        "mean": -2.986383149,
+        "worst": -2.986383149
+      },
+      "10": {
+        "n": 1,
+        "up": 1,
+        "down": 0,
+        "flat": 0,
+        "median": 1.150599092,
+        "median_up": 1.150599092,
+        "median_down": null,
+        "mean": 1.150599092,
+        "worst": 1.150599092
+      }
+    },
+    "EURKRW": {
+      "side": "low",
+      "start": "2026-08-07",
+      "age": 100,
+      "closes_outside": 9,
+      "finished": 37,
+      "ended_before": 36,
+      "reached": 1,
+      "regime": {
+        "vix": {
+          "above": 1,
+          "below": 0,
+          "just crossed": 0,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 1,
+          "below": 0,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 0,
+          "steep": 1,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 1,
+        "up": 0,
+        "down": 1,
+        "flat": 0,
+        "median": -2.262683279,
+        "median_up": null,
+        "median_down": -2.262683279,
+        "mean": -2.262683279,
+        "worst": -2.262683279
+      },
+      "10": {
+        "n": 1,
+        "up": 1,
+        "down": 0,
+        "flat": 0,
+        "median": 1.420802643,
+        "median_up": 1.420802643,
+        "median_down": null,
+        "mean": 1.420802643,
+        "worst": 1.420802643
+      }
+    },
+    "EURSGD": {
+      "side": "low",
+      "start": "2026-09-14",
+      "age": 74,
+      "closes_outside": 5,
+      "finished": 48,
+      "ended_before": 42,
+      "reached": 6,
+      "regime": {
+        "vix": {
+          "above": 3,
+          "below": 2,
+          "just crossed": 1,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 5,
+          "below": 0,
+          "just crossed": 1,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 1,
+          "steep": 3,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 6,
+        "up": 2,
+        "down": 4,
+        "flat": 0,
+        "median": -0.427382643,
+        "median_up": 0.241441812,
+        "median_down": -0.835773415,
+        "mean": -0.556030289,
+        "worst": -1.771191036
+      },
+      "10": {
+        "n": 6,
+        "up": 1,
+        "down": 5,
+        "flat": 0,
+        "median": -0.259474475,
+        "median_up": 0.964291095,
+        "median_down": -0.431192017,
+        "mean": -0.61993944,
+        "worst": -2.937679153
+      }
+    },
+    "EURUSD": {
+      "side": "low",
+      "start": "2026-09-23",
+      "age": 67,
+      "closes_outside": 3,
+      "finished": 46,
+      "ended_before": 44,
+      "reached": 2,
+      "regime": {
+        "vix": {
+          "above": 0,
+          "below": 1,
+          "just crossed": 1,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 2,
+          "below": 0,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 0,
+          "steep": 2,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 2,
+        "up": 2,
+        "down": 0,
+        "flat": 0,
+        "median": 0.575519638,
+        "median_up": 0.575519638,
+        "median_down": null,
+        "mean": 0.575519638,
+        "worst": 0.239012083
+      },
+      "10": {
+        "n": 2,
+        "up": 2,
+        "down": 0,
+        "flat": 0,
+        "median": 0.855287448,
+        "median_up": 0.855287448,
+        "median_down": null,
+        "mean": 0.855287448,
+        "worst": 0.752756102
+      }
+    },
+    "FTSE": {
+      "side": "high",
+      "start": "2026-12-23",
+      "age": 2,
+      "closes_outside": 0,
+      "finished": 133,
+      "ended_before": 14,
+      "reached": 119,
+      "regime": {
+        "vix": {
+          "above": 25,
+          "below": 50,
+          "just crossed": 39,
+          "no VIX reading": 5
+        },
+        "dollar": {
+          "above": 59,
+          "below": 45,
+          "just crossed": 15,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 13,
+          "flat": 39,
+          "steep": 67,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 119,
+        "up": 70,
+        "down": 49,
+        "flat": 0,
+        "median": 0.249969413,
+        "median_up": 1.105365644,
+        "median_down": -0.869161247,
+        "mean": 0.112960745,
+        "worst": 3.770732413
+      },
+      "10": {
+        "n": 119,
+        "up": 69,
+        "down": 50,
+        "flat": 0,
+        "median": 0.313425543,
+        "median_up": 1.493549771,
+        "median_down": -1.318893301,
+        "mean": 0.400813288,
+        "worst": 9.140932317
+      }
+    },
+    "GBPJPY": {
+      "side": "low",
+      "start": "2026-11-23",
+      "age": 24,
+      "closes_outside": 12,
+      "finished": 90,
+      "ended_before": 62,
+      "reached": 28,
+      "regime": {
+        "vix": {
+          "above": 5,
+          "below": 3,
+          "just crossed": 7,
+          "no VIX reading": 13
+        },
+        "dollar": {
+          "above": 11,
+          "below": 15,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 4,
+          "flat": 9,
+          "steep": 15,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 28,
+        "up": 13,
+        "down": 15,
+        "flat": 0,
+        "median": -0.182363121,
+        "median_up": 0.617853099,
+        "median_down": -0.786747844,
+        "mean": -0.159121928,
+        "worst": -5.184443216
+      },
+      "10": {
+        "n": 28,
+        "up": 11,
+        "down": 17,
+        "flat": 0,
+        "median": -0.511802354,
+        "median_up": 1.045154845,
+        "median_down": -1.138401439,
+        "mean": -0.241850855,
+        "worst": -4.870799081
+      }
+    },
+    "GBPSGD": {
+      "side": "low",
+      "start": "2026-11-18",
+      "age": 27,
+      "closes_outside": 4,
+      "finished": 82,
+      "ended_before": 55,
+      "reached": 27,
+      "regime": {
+        "vix": {
+          "above": 7,
+          "below": 8,
+          "just crossed": 7,
+          "no VIX reading": 5
+        },
+        "dollar": {
+          "above": 16,
+          "below": 4,
+          "just crossed": 7,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 3,
+          "flat": 6,
+          "steep": 18,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 27,
+        "up": 13,
+        "down": 14,
+        "flat": 0,
+        "median": -0.147404015,
+        "median_up": 0.572240448,
+        "median_down": -0.737713958,
+        "mean": -0.190851213,
+        "worst": -4.044594204
+      },
+      "10": {
+        "n": 27,
+        "up": 13,
+        "down": 14,
+        "flat": 0,
+        "median": -0.280049396,
+        "median_up": 1.279949182,
+        "median_down": -1.12511082,
+        "mean": -0.052584443,
+        "worst": -3.453266094
+      }
+    },
+    "GBPUSD": {
+      "side": "low",
+      "start": "2026-11-13",
+      "age": 30,
+      "closes_outside": 2,
+      "finished": 87,
+      "ended_before": 67,
+      "reached": 20,
+      "regime": {
+        "vix": {
+          "above": 6,
+          "below": 4,
+          "just crossed": 3,
+          "no VIX reading": 7
+        },
+        "dollar": {
+          "above": 17,
+          "below": 0,
+          "just crossed": 3,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 5,
+          "flat": 4,
+          "steep": 11,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 20,
+        "up": 9,
+        "down": 11,
+        "flat": 0,
+        "median": -0.636940952,
+        "median_up": 1.501540883,
+        "median_down": -1.146837993,
+        "mean": -0.146006626,
+        "worst": -4.858791376
+      },
+      "10": {
+        "n": 20,
+        "up": 9,
+        "down": 11,
+        "flat": 0,
+        "median": -0.252592765,
+        "median_up": 1.291718576,
+        "median_down": -1.27388535,
+        "mean": -0.398677901,
+        "worst": -6.775588659
+      }
+    },
+    "GLD": {
+      "side": "low",
+      "start": "2026-12-10",
+      "age": 11,
+      "closes_outside": 1,
+      "finished": 20,
+      "ended_before": 8,
+      "reached": 12,
+      "regime": {
+        "vix": {
+          "above": 4,
+          "below": 4,
+          "just crossed": 4,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 12,
+          "below": 0,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 3,
+          "flat": 2,
+          "steep": 7,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 12,
+        "up": 4,
+        "down": 8,
+        "flat": 0,
+        "median": -0.341406815,
+        "median_up": 2.126023638,
+        "median_down": -0.631767036,
+        "mean": -0.275444362,
+        "worst": -4.570060384
+      },
+      "10": {
+        "n": 12,
+        "up": 5,
+        "down": 7,
+        "flat": 0,
+        "median": -0.697931461,
+        "median_up": 3.538959057,
+        "median_down": -1.005983829,
+        "mean": -0.233966429,
+        "worst": -11.888124022
+      }
+    },
+    "GOLD_FUT": {
+      "side": "low",
+      "start": "2026-12-14",
+      "age": 9,
+      "closes_outside": 2,
+      "finished": 68,
+      "ended_before": 20,
+      "reached": 48,
+      "regime": {
+        "vix": {
+          "above": 10,
+          "below": 10,
+          "just crossed": 16,
+          "no VIX reading": 12
+        },
+        "dollar": {
+          "above": 35,
+          "below": 9,
+          "just crossed": 4,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 9,
+          "flat": 14,
+          "steep": 23,
+          "no curve reading": 2
+        }
+      },
+      "5": {
+        "n": 48,
+        "up": 27,
+        "down": 21,
+        "flat": 0,
+        "median": 0.110430072,
+        "median_up": 0.898946063,
+        "median_down": -1.150248726,
+        "mean": 0.152330788,
+        "worst": -4.08199958
+      },
+      "10": {
+        "n": 48,
+        "up": 21,
+        "down": 27,
+        "flat": 0,
+        "median": -0.08089834,
+        "median_up": 1.107828656,
+        "median_down": -1.403743316,
+        "mean": -0.226837884,
+        "worst": -8.144477838
+      }
+    },
+    "KRE": {
+      "side": "low",
+      "start": "2026-12-10",
+      "age": 11,
+      "closes_outside": 0,
+      "finished": 30,
+      "ended_before": 19,
+      "reached": 11,
+      "regime": {
+        "vix": {
+          "above": 4,
+          "below": 3,
+          "just crossed": 4,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 6,
+          "below": 3,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 4,
+          "steep": 5,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 11,
+        "up": 6,
+        "down": 5,
+        "flat": 0,
+        "median": 1.25508098,
+        "median_up": 1.84016241,
+        "median_down": -4.399002725,
+        "mean": -0.221139729,
+        "worst": -10.463892192
+      },
+      "10": {
+        "n": 11,
+        "up": 6,
+        "down": 5,
+        "flat": 0,
+        "median": 0.962813121,
+        "median_up": 2.87598822,
+        "median_down": -7.879307964,
+        "mean": -1.266980306,
+        "worst": -11.785354193
+      }
+    },
+    "KSA": {
+      "side": "low",
+      "start": "2026-12-15",
+      "age": 8,
+      "closes_outside": 0,
+      "finished": 15,
+      "ended_before": 8,
+      "reached": 7,
+      "regime": {
+        "vix": {
+          "above": 2,
+          "below": 3,
+          "just crossed": 2,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 2,
+          "below": 4,
+          "just crossed": 1,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 4,
+          "steep": 1,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 7,
+        "up": 2,
+        "down": 5,
+        "flat": 0,
+        "median": -1.065494799,
+        "median_up": 1.486097319,
+        "median_down": -1.507513882,
+        "mean": -1.139282461,
+        "worst": -4.153506909
+      },
+      "10": {
+        "n": 7,
+        "up": 2,
+        "down": 5,
+        "flat": 0,
+        "median": -2.418886344,
+        "median_up": 3.912274576,
+        "median_down": -3.341749947,
+        "mean": -2.234645825,
+        "worst": -10.16274661
+      }
+    },
+    "MCHI": {
+      "side": "low",
+      "start": "2026-11-12",
+      "age": 30,
+      "closes_outside": 1,
+      "finished": 25,
+      "ended_before": 21,
+      "reached": 4,
+      "regime": {
+        "vix": {
+          "above": 2,
+          "below": 1,
+          "just crossed": 1,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 2,
+          "below": 2,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 0,
+          "steep": 2,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 4,
+        "up": 1,
+        "down": 3,
+        "flat": 0,
+        "median": -3.012054356,
+        "median_up": 1.209584467,
+        "median_down": -4.781489797,
+        "mean": -4.291403834,
+        "worst": -12.351091094
+      },
+      "10": {
+        "n": 4,
+        "up": 2,
+        "down": 2,
+        "flat": 0,
+        "median": -0.21343357,
+        "median_up": 2.894211663,
+        "median_down": -7.685210211,
+        "mean": -2.395499274,
+        "worst": -13.4938141
+      }
+    },
+    "NZDSEK": {
+      "side": "high",
+      "start": "2026-12-15",
+      "age": 8,
+      "closes_outside": 2,
+      "finished": 87,
+      "ended_before": 33,
+      "reached": 54,
+      "regime": {
+        "vix": {
+          "above": 12,
+          "below": 24,
+          "just crossed": 13,
+          "no VIX reading": 5
+        },
+        "dollar": {
+          "above": 28,
+          "below": 16,
+          "just crossed": 10,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 3,
+          "flat": 12,
+          "steep": 39,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 54,
+        "up": 25,
+        "down": 29,
+        "flat": 0,
+        "median": -0.143431718,
+        "median_up": 1.090366293,
+        "median_down": -0.789902054,
+        "mean": 0.12199853,
+        "worst": 3.919852699
+      },
+      "10": {
+        "n": 54,
+        "up": 28,
+        "down": 26,
+        "flat": 0,
+        "median": 0.017627701,
+        "median_up": 1.162241173,
+        "median_down": -1.190936518,
+        "mean": 0.058187874,
+        "worst": 4.834461617
+      }
+    },
+    "NZDUSD": {
+      "side": "low",
+      "start": "2026-10-28",
+      "age": 42,
+      "closes_outside": 3,
+      "finished": 92,
+      "ended_before": 74,
+      "reached": 18,
+      "regime": {
+        "vix": {
+          "above": 4,
+          "below": 2,
+          "just crossed": 3,
+          "no VIX reading": 9
+        },
+        "dollar": {
+          "above": 14,
+          "below": 0,
+          "just crossed": 4,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 6,
+          "flat": 6,
+          "steep": 6,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 18,
+        "up": 10,
+        "down": 7,
+        "flat": 1,
+        "median": 0.289312039,
+        "median_up": 0.756023128,
+        "median_down": -0.490419708,
+        "mean": 0.146461986,
+        "worst": -1.921274602
+      },
+      "10": {
+        "n": 18,
+        "up": 11,
+        "down": 7,
+        "flat": 0,
+        "median": 0.227479067,
+        "median_up": 0.704225352,
+        "median_down": -1.631701632,
+        "mean": 0.116574035,
+        "worst": -2.874087591
+      }
+    },
+    "OVX": {
+      "side": "low",
+      "start": "2026-12-24",
+      "age": 1,
+      "closes_outside": 0,
+      "finished": 44,
+      "ended_before": 0,
+      "reached": 44,
+      "regime": {
+        "vix": {
+          "above": 7,
+          "below": 21,
+          "just crossed": 16,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 19,
+          "below": 15,
+          "just crossed": 10,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 6,
+          "flat": 6,
+          "steep": 32,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 44,
+        "up": 21,
+        "down": 23,
+        "flat": 0,
+        "median": -0.368880364,
+        "median_up": 5.192884174,
+        "median_down": -4.504504608,
+        "mean": 2.179304643,
+        "worst": -16.24274616
+      },
+      "10": {
+        "n": 44,
+        "up": 26,
+        "down": 18,
+        "flat": 0,
+        "median": 0.970329162,
+        "median_up": 6.184438413,
+        "median_down": -5.123128159,
+        "mean": 5.018024684,
+        "worst": -17.825959773
+      }
+    },
+    "SEKJPY": {
+      "side": "low",
+      "start": "2026-11-13",
+      "age": 30,
+      "closes_outside": 0,
+      "finished": 112,
+      "ended_before": 83,
+      "reached": 29,
+      "regime": {
+        "vix": {
+          "above": 6,
+          "below": 8,
+          "just crossed": 7,
+          "no VIX reading": 8
+        },
+        "dollar": {
+          "above": 14,
+          "below": 11,
+          "just crossed": 4,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 6,
+          "flat": 7,
+          "steep": 16,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 29,
+        "up": 12,
+        "down": 17,
+        "flat": 0,
+        "median": -0.135391016,
+        "median_up": 1.414690341,
+        "median_down": -0.649965297,
+        "mean": -0.064222878,
+        "worst": -4.589603437
+      },
+      "10": {
+        "n": 29,
+        "up": 14,
+        "down": 15,
+        "flat": 0,
+        "median": -0.17546558,
+        "median_up": 1.484846672,
+        "median_down": -1.159942876,
+        "mean": 0.005005697,
+        "worst": -4.230800724
+      }
+    },
+    "SGDCNH": {
+      "side": "low",
+      "start": "2026-09-16",
+      "age": 72,
+      "closes_outside": 0,
+      "finished": 13,
+      "ended_before": 10,
+      "reached": 3,
+      "regime": {
+        "vix": {
+          "above": 0,
+          "below": 3,
+          "just crossed": 0,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 2,
+          "below": 0,
+          "just crossed": 1,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 1,
+          "steep": 2,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 3,
+        "up": 1,
+        "down": 2,
+        "flat": 0,
+        "median": -0.150211043,
+        "median_up": 0.020787691,
+        "median_down": -0.20846866,
+        "mean": -0.132049876,
+        "worst": -0.266726276
+      },
+      "10": {
+        "n": 3,
+        "up": 2,
+        "down": 1,
+        "flat": 0,
+        "median": 0.449903941,
+        "median_up": 0.777162206,
+        "median_down": -0.449911154,
+        "mean": 0.368137752,
+        "worst": -0.449911154
+      }
+    },
+    "SILVER_FUT": {
+      "side": "low",
+      "start": "2026-10-28",
+      "age": 41,
+      "closes_outside": 0,
+      "finished": 106,
+      "ended_before": 87,
+      "reached": 19,
+      "regime": {
+        "vix": {
+          "above": 7,
+          "below": 3,
+          "just crossed": 5,
+          "no VIX reading": 4
+        },
+        "dollar": {
+          "above": 10,
+          "below": 5,
+          "just crossed": 4,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 5,
+          "flat": 2,
+          "steep": 12,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 19,
+        "up": 12,
+        "down": 7,
+        "flat": 0,
+        "median": 0.281527334,
+        "median_up": 0.759109826,
+        "median_down": -0.748139049,
+        "mean": 0.248738669,
+        "worst": -7.320334357
+      },
+      "10": {
+        "n": 19,
+        "up": 9,
+        "down": 9,
+        "flat": 1,
+        "median": 0.0,
+        "median_up": 3.492611783,
+        "median_down": -1.920808762,
+        "mean": 0.626858728,
+        "worst": -11.07613498
+      }
+    },
+    "US2Y": {
+      "side": "high",
+      "start": "2026-12-17",
+      "age": 6,
+      "closes_outside": 0,
+      "finished": 74,
+      "ended_before": 14,
+      "reached": 60,
+      "regime": {
+        "vix": {
+          "above": 13,
+          "below": 19,
+          "just crossed": 16,
+          "no VIX reading": 12
+        },
+        "dollar": {
+          "above": 30,
+          "below": 15,
+          "just crossed": 15,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 17,
+          "flat": 12,
+          "steep": 31,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 60,
+        "up": 35,
+        "down": 23,
+        "flat": 2,
+        "median": 4.0,
+        "median_up": 8.0,
+        "median_down": -9.0,
+        "mean": 4.066666667,
+        "worst": 199.0
+      },
+      "10": {
+        "n": 60,
+        "up": 35,
+        "down": 21,
+        "flat": 4,
+        "median": 2.0,
+        "median_up": 12.0,
+        "median_down": -5.0,
+        "mean": 5.1,
+        "worst": 189.0
+      }
+    },
+    "US2Y10Y": {
+      "side": "low",
+      "start": "2026-11-25",
+      "age": 21,
+      "closes_outside": 0,
+      "finished": 98,
+      "ended_before": 63,
+      "reached": 35,
+      "regime": {
+        "vix": {
+          "above": 9,
+          "below": 12,
+          "just crossed": 8,
+          "no VIX reading": 6
+        },
+        "dollar": {
+          "above": 15,
+          "below": 10,
+          "just crossed": 10,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 8,
+          "flat": 10,
+          "steep": 17,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 35,
+        "up": 13,
+        "down": 19,
+        "flat": 3,
+        "median": -1.0,
+        "median_up": 4.0,
+        "median_down": -4.0,
+        "mean": -0.742857143,
+        "worst": -16.0
+      },
+      "10": {
+        "n": 35,
+        "up": 12,
+        "down": 21,
+        "flat": 2,
+        "median": -2.0,
+        "median_up": 3.5,
+        "median_down": -5.0,
+        "mean": -1.857142857,
+        "worst": -17.0
+      }
+    },
+    "US2Y30Y": {
+      "side": "low",
+      "start": "2026-11-30",
+      "age": 19,
+      "closes_outside": 0,
+      "finished": 65,
+      "ended_before": 33,
+      "reached": 32,
+      "regime": {
+        "vix": {
+          "above": 8,
+          "below": 14,
+          "just crossed": 4,
+          "no VIX reading": 6
+        },
+        "dollar": {
+          "above": 19,
+          "below": 9,
+          "just crossed": 4,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 10,
+          "flat": 4,
+          "steep": 18,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 32,
+        "up": 14,
+        "down": 17,
+        "flat": 1,
+        "median": -1.0,
+        "median_up": 10.5,
+        "median_down": -6.0,
+        "mean": 1.46875,
+        "worst": -21.0
+      },
+      "10": {
+        "n": 32,
+        "up": 15,
+        "down": 16,
+        "flat": 1,
+        "median": -0.5,
+        "median_up": 9.0,
+        "median_down": -7.5,
+        "mean": 5.6875,
+        "worst": -23.0
+      }
+    },
+    "USDCHF": {
+      "side": "high",
+      "start": "2026-11-11",
+      "age": 32,
+      "closes_outside": 2,
+      "finished": 88,
+      "ended_before": 68,
+      "reached": 20,
+      "regime": {
+        "vix": {
+          "above": 2,
+          "below": 5,
+          "just crossed": 6,
+          "no VIX reading": 7
+        },
+        "dollar": {
+          "above": 18,
+          "below": 0,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 4,
+          "flat": 7,
+          "steep": 9,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 20,
+        "up": 11,
+        "down": 9,
+        "flat": 0,
+        "median": 0.142001774,
+        "median_up": 0.932775812,
+        "median_down": -1.240188383,
+        "mean": -0.085995866,
+        "worst": 2.830188679
+      },
+      "10": {
+        "n": 20,
+        "up": 7,
+        "down": 13,
+        "flat": 0,
+        "median": -0.629938717,
+        "median_up": 1.069858629,
+        "median_down": -1.708320152,
+        "mean": -1.412774458,
+        "worst": 3.773584906
+      }
+    },
+    "USDCNH": {
+      "side": "low",
+      "start": "2026-12-24",
+      "age": 1,
+      "closes_outside": 0,
+      "finished": 16,
+      "ended_before": 0,
+      "reached": 16,
+      "regime": {
+        "vix": {
+          "above": 5,
+          "below": 5,
+          "just crossed": 6,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 8,
+          "below": 5,
+          "just crossed": 3,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 0,
+          "steep": 14,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 16,
+        "up": 7,
+        "down": 9,
+        "flat": 0,
+        "median": -0.018913125,
+        "median_up": 0.294006027,
+        "median_down": -0.154403972,
+        "mean": -0.032614987,
+        "worst": -0.769619701
+      },
+      "10": {
+        "n": 16,
+        "up": 4,
+        "down": 12,
+        "flat": 0,
+        "median": -0.284846242,
+        "median_up": 0.376086135,
+        "median_down": -0.423004927,
+        "mean": -0.293345534,
+        "worst": -1.271700443
+      }
+    },
+    "USDCNY": {
+      "side": "low",
+      "start": "2026-12-24",
+      "age": 1,
+      "closes_outside": 0,
+      "finished": 25,
+      "ended_before": 0,
+      "reached": 25,
+      "regime": {
+        "vix": {
+          "above": 4,
+          "below": 9,
+          "just crossed": 12,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 11,
+          "below": 9,
+          "just crossed": 5,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 2,
+          "steep": 21,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 25,
+        "up": 6,
+        "down": 19,
+        "flat": 0,
+        "median": -0.156424574,
+        "median_up": 0.490188371,
+        "median_down": -0.242455937,
+        "mean": -0.099223914,
+        "worst": -0.699532285
+      },
+      "10": {
+        "n": 25,
+        "up": 8,
+        "down": 17,
+        "flat": 0,
+        "median": -0.256837932,
+        "median_up": 0.126792957,
+        "median_down": -0.320100001,
+        "mean": -0.206883929,
+        "worst": -1.066587555
+      }
+    },
+    "USDHUF": {
+      "side": "high",
+      "start": "2026-11-19",
+      "age": 26,
+      "closes_outside": 12,
+      "finished": 58,
+      "ended_before": 42,
+      "reached": 16,
+      "regime": {
+        "vix": {
+          "above": 4,
+          "below": 4,
+          "just crossed": 8,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 15,
+          "below": 0,
+          "just crossed": 1,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 7,
+          "steep": 7,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 16,
+        "up": 8,
+        "down": 8,
+        "flat": 0,
+        "median": 0.231036287,
+        "median_up": 1.173317317,
+        "median_down": -1.064246733,
+        "mean": -0.088220785,
+        "worst": 2.457316018
+      },
+      "10": {
+        "n": 16,
+        "up": 8,
+        "down": 8,
+        "flat": 0,
+        "median": 0.007029541,
+        "median_up": 2.180775124,
+        "median_down": -0.715208737,
+        "mean": 0.387714682,
+        "worst": 4.98125038
+      }
+    },
+    "USDIDR": {
+      "side": "high",
+      "start": "2026-10-16",
+      "age": 50,
+      "closes_outside": 1,
+      "finished": 57,
+      "ended_before": 46,
+      "reached": 11,
+      "regime": {
+        "vix": {
+          "above": 5,
+          "below": 5,
+          "just crossed": 1,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 6,
+          "below": 3,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 4,
+          "steep": 7,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 11,
+        "up": 8,
+        "down": 3,
+        "flat": 0,
+        "median": 0.694378464,
+        "median_up": 1.05422209,
+        "median_down": -0.12400002,
+        "mean": 1.280387775,
+        "worst": 11.1958406
+      },
+      "10": {
+        "n": 11,
+        "up": 9,
+        "down": 2,
+        "flat": 0,
+        "median": 0.852322665,
+        "median_up": 1.484407893,
+        "median_down": -3.020371484,
+        "mean": 1.442526434,
+        "worst": 11.879286302
+      }
+    },
+    "USDKRW": {
+      "side": "low",
+      "start": "2026-09-22",
+      "age": 68,
+      "closes_outside": 10,
+      "finished": 53,
+      "ended_before": 45,
+      "reached": 8,
+      "regime": {
+        "vix": {
+          "above": 2,
+          "below": 3,
+          "just crossed": 3,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 3,
+          "below": 2,
+          "just crossed": 3,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 2,
+          "steep": 6,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 8,
+        "up": 3,
+        "down": 5,
+        "flat": 0,
+        "median": -0.450069719,
+        "median_up": 1.103318036,
+        "median_down": -0.809223359,
+        "mean": -0.208538197,
+        "worst": -1.685662201
+      },
+      "10": {
+        "n": 8,
+        "up": 3,
+        "down": 5,
+        "flat": 0,
+        "median": -0.199127831,
+        "median_up": 1.275139269,
+        "median_down": -0.5354105,
+        "mean": -0.408846042,
+        "worst": -4.701627499
+      }
+    },
+    "USDMXN": {
+      "side": "high",
+      "start": "2026-11-18",
+      "age": 27,
+      "closes_outside": 0,
+      "finished": 64,
+      "ended_before": 49,
+      "reached": 15,
+      "regime": {
+        "vix": {
+          "above": 5,
+          "below": 7,
+          "just crossed": 3,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 10,
+          "below": 3,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 4,
+          "steep": 9,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 15,
+        "up": 10,
+        "down": 5,
+        "flat": 0,
+        "median": 0.330280554,
+        "median_up": 0.615854537,
+        "median_down": -0.49404243,
+        "mean": 0.205098989,
+        "worst": 2.188141733
+      },
+      "10": {
+        "n": 15,
+        "up": 8,
+        "down": 7,
+        "flat": 0,
+        "median": 0.019921994,
+        "median_up": 0.957952788,
+        "median_down": -2.324784652,
+        "mean": -0.231494733,
+        "worst": 2.624582635
+      }
+    },
+    "USDMYR": {
+      "side": "high",
+      "start": "2026-11-23",
+      "age": 24,
+      "closes_outside": 7,
+      "finished": 38,
+      "ended_before": 27,
+      "reached": 11,
+      "regime": {
+        "vix": {
+          "above": 5,
+          "below": 4,
+          "just crossed": 2,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 9,
+          "below": 0,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 1,
+          "flat": 1,
+          "steep": 9,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 11,
+        "up": 6,
+        "down": 5,
+        "flat": 0,
+        "median": 0.027708555,
+        "median_up": 0.413487698,
+        "median_down": -0.398151522,
+        "mean": -0.226337527,
+        "worst": 0.955624215
+      },
+      "10": {
+        "n": 11,
+        "up": 7,
+        "down": 4,
+        "flat": 0,
+        "median": 0.399959829,
+        "median_up": 1.253490602,
+        "median_down": -0.933566748,
+        "mean": 0.35293406,
+        "worst": 2.124991057
+      }
+    },
+    "USDPHP": {
+      "side": "high",
+      "start": "2026-11-12",
+      "age": 31,
+      "closes_outside": 0,
+      "finished": 58,
+      "ended_before": 38,
+      "reached": 20,
+      "regime": {
+        "vix": {
+          "above": 6,
+          "below": 8,
+          "just crossed": 6,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 10,
+          "below": 5,
+          "just crossed": 5,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 4,
+          "flat": 5,
+          "steep": 11,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 20,
+        "up": 10,
+        "down": 10,
+        "flat": 0,
+        "median": 0.02908331,
+        "median_up": 0.172048473,
+        "median_down": -0.080034065,
+        "mean": 0.116459453,
+        "worst": 2.55503739
+      },
+      "10": {
+        "n": 20,
+        "up": 11,
+        "down": 9,
+        "flat": 0,
+        "median": 0.058753638,
+        "median_up": 0.402859717,
+        "median_down": -0.49888853,
+        "mean": 0.2435135,
+        "worst": 4.26863304
+      }
+    },
+    "USDSEK": {
+      "side": "high",
+      "start": "2026-11-11",
+      "age": 32,
+      "closes_outside": 0,
+      "finished": 94,
+      "ended_before": 67,
+      "reached": 27,
+      "regime": {
+        "vix": {
+          "above": 6,
+          "below": 4,
+          "just crossed": 7,
+          "no VIX reading": 10
+        },
+        "dollar": {
+          "above": 24,
+          "below": 0,
+          "just crossed": 3,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 5,
+          "flat": 6,
+          "steep": 16,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 27,
+        "up": 13,
+        "down": 14,
+        "flat": 0,
+        "median": -0.005934451,
+        "median_up": 0.834527954,
+        "median_down": -0.635348658,
+        "mean": 0.003288778,
+        "worst": 1.616303584
+      },
+      "10": {
+        "n": 27,
+        "up": 14,
+        "down": 13,
+        "flat": 0,
+        "median": 0.032529582,
+        "median_up": 1.060530121,
+        "median_down": -1.326886746,
+        "mean": -0.140681413,
+        "worst": 4.848910752
+      }
+    },
+    "USDTHB": {
+      "side": "high",
+      "start": "2026-09-28",
+      "age": 63,
+      "closes_outside": 5,
+      "finished": 64,
+      "ended_before": 58,
+      "reached": 6,
+      "regime": {
+        "vix": {
+          "above": 1,
+          "below": 4,
+          "just crossed": 1,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 4,
+          "below": 0,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 2,
+          "flat": 1,
+          "steep": 3,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 6,
+        "up": 4,
+        "down": 2,
+        "flat": 0,
+        "median": 0.457219479,
+        "median_up": 0.520248163,
+        "median_down": -0.310009607,
+        "mean": 0.235516593,
+        "worst": 0.57208238
+      },
+      "10": {
+        "n": 6,
+        "up": 3,
+        "down": 3,
+        "flat": 0,
+        "median": -0.02598092,
+        "median_up": 0.772311213,
+        "median_down": -0.406740267,
+        "mean": 0.573456243,
+        "worst": 3.905160391
+      }
+    },
+    "USDTWD": {
+      "side": "high",
+      "start": "2026-10-15",
+      "age": 50,
+      "closes_outside": 10,
+      "finished": 52,
+      "ended_before": 42,
+      "reached": 10,
+      "regime": {
+        "vix": {
+          "above": 4,
+          "below": 2,
+          "just crossed": 4,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 6,
+          "below": 2,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 1,
+          "flat": 4,
+          "steep": 5,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 10,
+        "up": 6,
+        "down": 4,
+        "flat": 0,
+        "median": 0.019954339,
+        "median_up": 0.201522615,
+        "median_down": -0.373351869,
+        "mean": 0.072287691,
+        "worst": 1.095981402
+      },
+      "10": {
+        "n": 10,
+        "up": 5,
+        "down": 5,
+        "flat": 0,
+        "median": -0.012518473,
+        "median_up": 0.144300144,
+        "median_down": -0.20132298,
+        "mean": 0.329699458,
+        "worst": 2.623713052
+      }
+    },
+    "USDZAR": {
+      "side": "high",
+      "start": "2026-11-18",
+      "age": 27,
+      "closes_outside": 7,
+      "finished": 109,
+      "ended_before": 79,
+      "reached": 30,
+      "regime": {
+        "vix": {
+          "above": 8,
+          "below": 7,
+          "just crossed": 9,
+          "no VIX reading": 6
+        },
+        "dollar": {
+          "above": 23,
+          "below": 5,
+          "just crossed": 2,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 9,
+          "flat": 5,
+          "steep": 16,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 30,
+        "up": 18,
+        "down": 12,
+        "flat": 0,
+        "median": 0.425214791,
+        "median_up": 0.809458475,
+        "median_down": -0.896820324,
+        "mean": 0.24571779,
+        "worst": 10.600433982
+      },
+      "10": {
+        "n": 30,
+        "up": 19,
+        "down": 10,
+        "flat": 1,
+        "median": 0.959224223,
+        "median_up": 1.95132869,
+        "median_down": -1.096267327,
+        "mean": 1.202889149,
+        "worst": 18.227228685
+      }
+    },
+    "VIX": {
+      "side": "low",
+      "start": "2026-12-23",
+      "age": 2,
+      "closes_outside": 0,
+      "finished": 147,
+      "ended_before": 23,
+      "reached": 124,
+      "regime": {
+        "vix": {
+          "above": 3,
+          "below": 57,
+          "just crossed": 64,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 55,
+          "below": 46,
+          "just crossed": 23,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 14,
+          "flat": 28,
+          "steep": 82,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 124,
+        "up": 79,
+        "down": 45,
+        "flat": 0,
+        "median": 2.857713832,
+        "median_up": 7.956398115,
+        "median_down": -3.971634074,
+        "mean": 4.599714182,
+        "worst": -13.143634851
+      },
+      "10": {
+        "n": 124,
+        "up": 76,
+        "down": 48,
+        "flat": 0,
+        "median": 2.355621652,
+        "median_up": 9.802709987,
+        "median_down": -4.831924911,
+        "mean": 5.301505257,
+        "worst": -13.685639746
+      }
+    },
+    "XAGUSD": {
+      "side": "low",
+      "start": "2026-10-23",
+      "age": 45,
+      "closes_outside": 0,
+      "finished": 22,
+      "ended_before": 20,
+      "reached": 2,
+      "regime": {
+        "vix": {
+          "above": 1,
+          "below": 0,
+          "just crossed": 1,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 1,
+          "below": 1,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 1,
+          "steep": 1,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 2,
+        "up": 1,
+        "down": 1,
+        "flat": 0,
+        "median": -0.337124883,
+        "median_up": 1.809365275,
+        "median_down": -2.48361504,
+        "mean": -0.337124883,
+        "worst": -2.48361504
+      },
+      "10": {
+        "n": 2,
+        "up": 1,
+        "down": 1,
+        "flat": 0,
+        "median": -0.25705145,
+        "median_up": 2.873272056,
+        "median_down": -3.387374957,
+        "mean": -0.25705145,
+        "worst": -3.387374957
+      }
+    },
+    "XAUUSD": {
+      "side": "low",
+      "start": "2026-10-22",
+      "age": 46,
+      "closes_outside": 11,
+      "finished": 21,
+      "ended_before": 21,
+      "reached": 0,
+      "regime": {
+        "vix": {
+          "above": 0,
+          "below": 0,
+          "just crossed": 0,
+          "no VIX reading": 0
+        },
+        "dollar": {
+          "above": 0,
+          "below": 0,
+          "just crossed": 0,
+          "no dollar reading": 0
+        },
+        "curve_level": {
+          "inverted": 0,
+          "flat": 0,
+          "steep": 0,
+          "no curve reading": 0
+        }
+      },
+      "5": {
+        "n": 0,
+        "up": 0,
+        "down": 0,
+        "flat": 0,
+        "median": null,
+        "median_up": null,
+        "median_down": null,
+        "mean": null,
+        "worst": null
+      },
+      "10": {
+        "n": 0,
+        "up": 0,
+        "down": 0,
+        "flat": 0,
+        "median": null,
+        "median_up": null,
+        "median_down": null,
+        "mean": null,
+        "worst": null
+      }
+    }
+  }
+}
