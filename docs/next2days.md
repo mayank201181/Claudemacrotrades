@@ -30,6 +30,9 @@ Checks: `python -m pytest -q tests/test_nextdays.py`, `node --test tests/c11_att
 - Indonesia, the Philippines, Malaysia, Singapore, Switzerland and Sweden come from the IMF's release calendars, read at every
   run; Korea, Thailand and India are checked against them. The IMF turns away parallel calls, so they go one at a time. It gives
   days and no times: a studied release takes its usual hour, a smaller one prints "time not given".
+- Two and five days are business days (his words, 26 Dec 2026, 23:11 SGT): the trading day running now, if it is a business
+  day, and the next ones, to the New York close of the last. Weekends, 25 December and 1 January are not counted; a
+  holiday in one country is, and the page names the closed exchanges. The page prints the days it covers.
 - Season counts from the event's own day: from the last close before it, over five sessions, whose dates are printed. It
   appears when at least 8 of 10 years went the same way, which one market in nine does by luck alone. Korean and Singapore
   yields and the Philippine index have no season history here.

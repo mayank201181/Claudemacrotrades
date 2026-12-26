@@ -127,14 +127,6 @@ async function open(browser, sub, tab = 'trades', share = '') {
       assert.deepEqual(errors, []);
       await close();
     }
-    { // Next 48h tab
-      const { page, errors, close } = await open(browser, 'entered', 'next48');
-      await page.waitForFunction(() => /Calendar for the next 48 hours|No radar/.test(document.querySelector('#scoresBody').textContent));
-      if (!real) assert.match(await page.evaluate(() => document.querySelector('#scoresBody').innerText), /made-up export print/);
-      if (shots) await page.screenshot({ path: path.join(shots, 'next48.png'), fullPage: true });
-      assert.deepEqual(errors, []);
-      await close();
-    }
     { // the standalone Trades share link has no digest access: the four sub-tabs stay hidden
       const { page, close } = await open(browser, 'armed', 'trades', '?view=trades&k=test');
       await page.waitForTimeout(800);

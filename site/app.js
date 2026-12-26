@@ -49,7 +49,7 @@
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
-    : (['history', 'themestest'].includes(lastTab) ? null : lastTab);
+    : (['history', 'themestest'].includes(lastTab) ? null : lastTab === 'next48' ? 'attention' : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
   // Three pages on Themes since 26 Dec 2026 (his words, 25 Dec): Hybrid (Antigravity + Opus), Carbon, Opus 5.6 alone. The
   // older pages and the Comparison are sub-tabs of Sources (17:45 the same day). Trades and Questions keep Fable, Opus and
@@ -67,12 +67,12 @@
   // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
   const TAB_BUTTONS = '#mainTabs button, .subtabs button';
   // Groups (owner's asks 19 and 21 Dec 2026): each group button on the top row opens its own sub-tab row and reopens
-  // the tab used last in it. Next 48h sits first under Sources; Deep dives and Alt data under Research. Trades sits last
+  // the tab used last in it. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days); Deep dives and Alt data under Research. Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
     analytics: { row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
     research: { row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
-    sources: { row: 'sourceTabs', tabs: ['next48', 'youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'olderpages', 'comparison'] },
+    sources: { row: 'sourceTabs', tabs: ['youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'olderpages', 'comparison'] },
   };
   const SOURCE_TABS = GROUPS.sources.tabs;
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
@@ -492,7 +492,6 @@
       else if (state.tab === 'trades') await renderTrades();
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
       else if (state.tab === 'cftc') await scannerBox('cftc');
-      else if (state.tab === 'next48') await renderNext48();
       else if (grokLive()) await renderGrok();
     } finally {
       refreshing = false; calm = null;
@@ -556,12 +555,12 @@
     $('#view-themes').hidden = !onThemes() || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
     $('#grokBar').hidden = !!SHARE || state.tab !== 'grok';
     $('#grokNote').hidden = !grokLive();
     document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'next48', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' || own ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
@@ -697,7 +696,6 @@
     if (state.tab === 'cftc') { scannerBox('cftc'); return window.MacroDeskCftc.render($('#scoresBody'), { esc, store, active: () => state.tab === 'cftc' }); }
     // Alternative data lives in altdata.js (public series from the alt-data branch, no database call).
     // Attention (combined desk list) lives in attention.js (attention-data branch, no database call).
-    if (state.tab === 'next48') return renderNext48();
     if (state.tab === 'attention') return window.MacroDeskAttentionTab.render($('#scoresBody'), { active: () => state.tab === 'attention' });
     // Movers (a view of Attention until 25 Dec 2026) lives in moves.js (seasonality-data branch, no database call).
     if (state.tab === 'movers') return window.MacroDeskMoves.tab($('#scoresBody'), { active: () => state.tab === 'movers' });
@@ -1469,16 +1467,6 @@
     };
     el.innerHTML = bar + show.map((d, k) => block(d, eds[k])).join('');
     wire();
-  }
-  // Next 48h (owner's ask 19 Dec 2026): the Fable edition's RADAR (SGT) section, out of the email and onto its own tab.
-  async function renderNext48() {
-    const el = $('#scoresBody');
-    if (!still()) el.innerHTML = '<div class="muted">Loading…</div>';
-    const e = DESK_OK() ? await deskLatest('fable', sgtToday()) : null;
-    if (state.tab !== 'next48') return;
-    const h = sectionHtml(e, /^RADAR/i);
-    el.innerHTML = h ? `<p class="muted small">Calendar for the next 48 hours and beyond, Singapore time, from the Fable edition of ${esc(dayLabel(e.d))}: consensus, what is priced and which trades each event touches.</p><div class="card rich">${h}</div>`
-      : '<div class="card empty">No radar in the latest edition.</div>';
   }
   async function renderDesk(sub, my) {
     const active = () => my === seq && state.tab === 'trades' && state.sub === sub;

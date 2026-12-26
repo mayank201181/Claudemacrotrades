@@ -51,9 +51,22 @@
     } finally { clearTimeout(timer); }
   }
 
+  // Two and five are business days (his words, 26 Dec 2026): the day running now, if it is one, and the next ones, to the
+  // New York close of the last, so a release at 23:00 or 03:00 SGT is inside. A day starts at 17:00 New York, as for closes.
+  const NY = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'});
+  const tradingDay = t => NY.format(t + 7 * HOUR).slice(0, 10);
+  const works = d => ![0, 6].includes(new Date(d).getUTCDay()) && !['01-01', '12-25'].includes(d.slice(5));
+  function reach(n) {
+    const days = [];
+    for (let d = Date.parse(tradingDay(Date.now())); days.length < n; d += DAY) {
+      const name = new Date(d).toISOString().slice(0, 10);
+      if (works(name)) days.push(name);
+    }
+    const summer = Date.parse(days.at(-1) + 'T21:00Z');      // 17:00 New York is 21:00 UTC in summer time, else 22:00
+    return {days, end: NY.format(summer).slice(-2) === '17' ? summer : summer + HOUR};
+  }
   // A release stays for six hours after its time: its day of reaction is still running.
-  const due = (e, days) => e.allday ? Date.parse(e.allday + 'T23:59:59+08:00') > Date.now() && at(e) < Date.now() + days * DAY
-    : at(e) > Date.now() - OUT && at(e) < Date.now() + days * DAY;
+  const due = (e, end) => (e.allday ? Date.parse(e.allday + 'T23:59:59+08:00') > Date.now() : at(e) > Date.now() - OUT) && at(e) < end;
   const picked = c => !ui.who.size || ui.who.has(c) || (ui.who.has('All Asia') && ASIA.includes(c));
   const byTime = (a, b) => at(a) - at(b);
   const size = e => e.markets.length ? Math.max(...e.markets.map(m => m.est)) : 0;
@@ -133,8 +146,8 @@
     return box;
   }
 
-  function closed(d) {
-    const from = new Date(Date.now() + 8 * HOUR).toISOString().slice(0, 10), to = new Date(Date.now() + 8 * HOUR + ui.span * DAY).toISOString().slice(0, 10);
+  function closed(d, to) {
+    const from = new Date(Date.now() + 8 * HOUR).toISOString().slice(0, 10);
     const days = d.shut.filter(s => s.d >= from && s.d <= to);
     const line = days.map(s => date(s.d) + ' ' + (s.closed.length > 11
       ? 'everywhere' + (s.open ? ' except ' + names(s.open) : '') : names(s.closed)) + (s.unknown ? ` (${names(s.unknown)} not known)` : ''));
@@ -154,7 +167,7 @@
 
   function draw(box, d) {
     const again = () => draw(box, d);
-    const inSpan = d.events.filter(e => due(e, ui.span)), small = d.smaller.filter(e => text(e?.name) && fin(at(e)) && due(e, ui.span));
+    const {days, end} = reach(ui.span), inSpan = d.events.filter(e => due(e, end)), small = d.smaller.filter(e => text(e?.name) && fin(at(e)) && due(e, end));
     const bar = node('div', 'toolbar nd-bar-top');
     bar.append(seg('Days ahead', SPANS, ui.span, v => { ui.span = v; again(); }), seg('Order', SORTS, ui.sort, v => { ui.sort = v; again(); }));
     const chips = node('div', 'nd-chips'), here = new Set([...inSpan, ...small].map(e => e.country));
@@ -177,7 +190,9 @@
     const next = !clear.length && d.events.filter(e => e.tier !== 'none' && picked(e.country) && at(e) > Date.now() && !inSpan.includes(e) &&
       (shown.length ? e.tier === 'clear' : true)).sort(byTime)[0];
     if (next) box.append(node('p', '', `The next ${shown.length ? 'clear mover' : 'one that does'}: ${next.name}, ${when(next.utc)}.`));
-    const shutLine = closed(d);
+    box.append(node('p', 'small muted', `${ui.span} business days: ${date(days[0])}${days.length > 2 ? ' to ' : ' and '}${date(days.at(-1))}, until the New York close (${when(end)}). ` +
+      'Weekends, Christmas Day and New Year\'s Day are not counted; a holiday in one country is. Releases on those days still show.'));
+    const shutLine = closed(d, days.at(-1));
     if (shutLine) box.append(node('p', 'small muted', shutLine));
     for (const e of shown) box.append(event(e, d));
     if (quiet.length || rest.length) box.append(fold('rest', `${many(quiet.length + rest.length, 'other release')}: no clear reaction in the past, or too small to test`, f => {
@@ -238,10 +253,10 @@
     const d = await load(), old = (Date.now() - Date.parse(d.built_at)) / HOUR > MAX_HOURS ? ` · STALE, built ${when(d.built_at)}` : '';
     const hit = (e, more) => ({d: new Date(at(e) + 8 * HOUR).toISOString().slice(0, 10), from: 'Next 2 days', words: `${e.name} ${e.country}`,
       text: `${e.allday ? date(e.allday) : when(e.utc)} · ${e.country === 'Global' || e.name.startsWith(e.country) ? '' : e.country + ', '}${e.name}${e.cons ? ', consensus ' + e.cons : ''}${more}${old}`,
-      go: () => { ui.who.clear(); if (at(e) > Date.now() + 2 * DAY) ui.span = 5; if (!RANK[e.tier]) ui.folds.add('rest'); go(); }});
+      go: () => { ui.who.clear(); if (at(e) > reach(2).end) ui.span = 5; if (!RANK[e.tier]) ui.folds.add('rest'); go(); }});
     return [...d.events.filter(e => at(e) > Date.now() - OUT).map(e => hit(e, ` · ${TIER[e.tier]}` +
       (e.tier === 'none' ? '' : ': ' + e.markets.map(m => `${d.markets[m.m]?.name || m.m} ${m.est.toFixed(1)}x`).join(', ')))),
-    ...d.smaller.filter(e => due(e, 30)).map(e => hit(e, ''))];
+    ...d.smaller.filter(e => due(e, Infinity)).map(e => hit(e, ''))];
   }
 
   window.MacroDeskNextDays = {render, list};
