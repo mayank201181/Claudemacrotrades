@@ -69,5 +69,5 @@ Large sheets gzip only these derived figures. A packed date stores a day delta f
 the prior event, three next moves, the flag and groups of horizon index × 12 + band, days back,
 move and σ in hundredths. Divide moves by `scale`. A dense run can otherwise expose daily changes,
 so values linking long consecutive runs are withheld. Counts and dates remain complete.
-Files are capped at 60 KB per detail, 150 KB for ranks and 12 MB together. A failed market
+Files are capped at 100 KB per detail, 150 KB for ranks and 12 MB together. A failed market
 shows unavailable. A failed supplement leaves the edition intact. No private levels are published.

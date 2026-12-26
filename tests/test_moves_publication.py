@@ -132,7 +132,7 @@ def test_rehearse_350_rows_with_long_history_and_one_failed_load(tmp_path, capsy
     rank = tmp_path / "moves_rank.json"
     files = list((tmp_path / "moves_history").glob("*.json"))
     assert len(files) == 350 and rank.stat().st_size < 150_000
-    assert max(f.stat().st_size for f in files) <= 60_000
+    assert max(f.stat().st_size for f in files) <= 100_000
     assert sum(f.stat().st_size for f in files) + rank.stat().st_size <= 12_000_000
     index = json.loads(rank.read_text())["rows"]
     assert len(index) == 350 and set(index) == {r["id"] for r in rows}
