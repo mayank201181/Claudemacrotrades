@@ -1,0 +1,13 @@
+series,time_utc,calendar_label,reason
+in_core,2015-09-30T11:30:00+00:00,Infrastructure Output (YoY),Missing period or actual
+in_core,2015-10-30T08:02:00+00:00,Infrastructure Output (YoY) (Sep),Conflicting prints
+in_core,2015-11-02T11:30:00+00:00,Infrastructure Output (YoY) (Sep),Conflicting prints
+in_core,2015-12-31T10:30:00+00:00,Infrastructure Output (YoY),Missing period or actual
+in_core,2016-01-29T11:31:00+00:00,Infrastructure Output (YoY) (Dec),Missing period or actual
+in_core,2016-04-29T11:30:00+00:00,Infrastructure Output (YoY),Missing period or actual
+in_core,2019-06-28T12:00:00+00:00,Infrastructure Output (YoY) (May),Missing period or actual
+in_core,2020-10-29T12:00:00+00:00,Infrastructure Output (YoY) (Oct),Date incompatible with reported month
+in_core,2020-11-27T16:53:00+00:00,Infrastructure Output (YoY) (Nov),Date incompatible with reported month
+in_core,2021-04-30T11:30:00+00:00,Infrastructure Output (YoY),Missing period or actual
+kr_bok,2023-04-12T21:00:00+00:00,Export Price Index (YoY),Missing period or actual
+in_core,2024-03-28T11:30:00+00:00,Infrastructure Output (YoY) (Jan),Date incompatible with reported month

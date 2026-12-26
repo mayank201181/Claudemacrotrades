@@ -1,0 +1,9 @@
+release,model,components,as_now,n,hits,down_n,down_hits,first,last,mae_base,mae_adjusted,dates
+us_chicago,late,dallas+flash+kc+ny+philly,False,1,1,0,0,2017-02,2017-02,4.2,1.03104602,2017-02
+us_chicago,late,dallas+flash+kc+ny+philly+richmond,False,71,55,17,16,2015-07,2026-09,4.663380282,4.090098403,
+us_chicago,late,flash+kc+ny+philly+richmond,True,11,4,4,2,2016-02,2025-06,2.854545455,3.322466756,2016-02 2016-10 2018-04 2018-12 2019-12 2020-08 2022-01 2022-02 2023-07 2024-12 2025-06
+us_chicago,late,flash+ny+philly+richmond,False,16,9,0,0,2012-11,2015-06,3.25,3.273436977,
+us_chicago,late,ny+philly+richmond,False,19,8,18,7,2010-04,2012-08,2.763157895,3.201827608,
+us_dallas,level,flash+kc+ny+philly,False,9,8,8,7,2017-06,2024-11,6.233333333,4.779094894,2017-06 2017-11 2018-02 2018-03 2018-08 2019-05 2019-11 2022-12 2024-11
+us_dallas,level,flash+kc+ny+philly+richmond,True,20,17,15,13,2016-02,2026-11,9.72,7.678866571,
+us_dallas,level,flash+ny+philly,False,7,5,7,5,2016-01,2019-06,7.442857143,7.300917453,2016-01 2016-07 2017-04 2018-09 2019-02 2019-03 2019-06
