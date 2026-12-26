@@ -1,0 +1,119 @@
+{
+  "as_of": "2026-12-24",
+  "cut_utc": "2026-12-24T22:00:00Z",
+  "live": false,
+  "note": "Dated case library. No current headline was supplied. Archive gaps are not evidence of no news.",
+  "latest_public_case_by_kind": [
+    {
+      "kind": 2,
+      "id": "02-2026-12-23",
+      "date": "2026-12-23",
+      "time_utc": "23:33",
+      "precision": "minute",
+      "description": "Trump announces that Russia and Ukraine have agreed to an immediate Christmas ceasefire.",
+      "source": "https://raw.githubusercontent.com/msoos/trump-truths-analysis/0796fece1fa353cfc32a8dd5ddde0fdb0251db7d/truth_archive.json"
+    },
+    {
+      "kind": 6,
+      "id": "06-2026-12-17",
+      "date": "2026-12-17",
+      "time_utc": "12:00",
+      "precision": "minute",
+      "description": "The BoE Bank Rate came in at 4% against a 4.25% forecast.",
+      "source": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/7347b50e9ea982b251341c058608c93cbc1b2d0a/us_surveys/nonus_calendar_tradingview_20261226.csv"
+    },
+    {
+      "kind": 4,
+      "id": "04-2026-12-04",
+      "date": "2026-12-04",
+      "time_utc": "13:30",
+      "precision": "minute",
+      "description": "US nonfarm payrolls fell 6k in 2026-11, against +92k expected.",
+      "source": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/7c2d526b037382f7bd6031206dfe3449eb6b4f6c/research/c21/data/events.csv"
+    },
+    {
+      "kind": 7,
+      "id": "07-2026-11-27",
+      "date": "2026-11-27",
+      "time_utc": "23:59",
+      "precision": "date",
+      "description": "S&P moved the sovereign outlook on France to negative.",
+      "source": "https://raw.githubusercontent.com/icarusfall/gilt-downgrade/f846e8c44192996f6d7e7db159708cf71478374a/frontend/public/data/dataset.json"
+    },
+    {
+      "kind": 11,
+      "id": "11-2026-11-13",
+      "date": "2026-11-13",
+      "time_utc": "09:00",
+      "precision": "minute",
+      "description": "China reported new yuan loans of CNY -100bn, below the archived forecast.",
+      "source": "https://raw.githubusercontent.com/amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv"
+    },
+    {
+      "kind": 3,
+      "id": "03-2026-11-10",
+      "date": "2026-11-10",
+      "time_utc": "13:30",
+      "precision": "minute",
+      "description": "US core CPI rose 0.3% m/m in 2026-10, above the 0.2% poll.",
+      "source": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/b32e0f9553681425e390b85c2cd81a9651061b64/research/c22/tables/calendar_selected.csv"
+    },
+    {
+      "kind": 5,
+      "id": "05-2026-11-05",
+      "date": "2026-11-05",
+      "time_utc": "12:00",
+      "precision": "minute",
+      "description": "BoE Bank Rate matched the 4% poll but the MPC split 9-0-0 against 7-0-2 expected (hike-cut-hold).",
+      "source": "https://raw.githubusercontent.com/amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv"
+    },
+    {
+      "kind": 12,
+      "id": "12-2026-10-10",
+      "date": "2026-10-10",
+      "time_utc": "18:29",
+      "precision": "date",
+      "description": "India introduced a foreign exchange risk reserve on qualifying derivatives and announced a dollar window for oil importers.",
+      "source": "https://raw.githubusercontent.com/imsovikde/rbi-regulatory-archive-1991-2026/689afedd821624316adec9a47562d81ef0db8176/data/Press-Releases/2026/2026-10-10_Press-Release_63783_RBI%20Announces%20Regulatory%20Measures%20for%20the%20Foreign%20Exchange%20Market.md"
+    },
+    {
+      "kind": 10,
+      "id": "10-2026-09-24",
+      "date": "2026-09-24",
+      "time_utc": "03:59",
+      "precision": "date",
+      "description": "The US and China agree to extend their tariff truce into January 2027.",
+      "source": "https://raw.githubusercontent.com/DIE-BG/tariffs-timeline/25eaad09fcef0dc424a1c82fd530e1f913d11708/data.js"
+    },
+    {
+      "kind": 8,
+      "id": "08-2026-07-29",
+      "date": "2026-07-29",
+      "time_utc": "20:59",
+      "precision": "hour",
+      "description": "Qualcomm reported quarterly earnings per share below the archived analyst estimate.",
+      "source": "https://raw.githubusercontent.com/kareena-hargunani/earnings-surprise-classifier/fc5b3b8bcb8ca3973263c2714ff908e3f56653cf/data/raw/earnings.parquet"
+    },
+    {
+      "kind": 9,
+      "id": "09-2026-07-24",
+      "date": "2026-07-24",
+      "time_utc": "03:59",
+      "precision": "date",
+      "description": "Washington directs USTR to impose Section 301 duties for forced labour practices including on China.",
+      "source": "https://raw.githubusercontent.com/DIE-BG/tariffs-timeline/25eaad09fcef0dc424a1c82fd530e1f913d11708/data.js"
+    },
+    {
+      "kind": 1,
+      "id": "01-2026-07-13",
+      "date": "2026-07-13",
+      "time_utc": "14:16",
+      "precision": "minute",
+      "description": "Trump announces the reinstatement of a naval blockade on Iranian shipping.",
+      "source": "https://raw.githubusercontent.com/msoos/trump-truths-analysis/0796fece1fa353cfc32a8dd5ddde0fdb0251db7d/truth_archive.json"
+    }
+  ],
+  "cards": "shock_cards.json",
+  "markets": "markets.csv",
+  "matched_days": "moves.csv"
+}

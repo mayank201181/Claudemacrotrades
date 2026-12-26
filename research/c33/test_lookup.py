@@ -63,3 +63,44 @@ def test_offline_calls_and_entity_priority(tmp_path):
     (tmp_path/'events.csv').write_text('kind,date\n')
     with pytest.raises(ValueError,match='editions'):
         match_shock('5',tmp_path)
+
+
+@pytest.mark.parametrize('query,kind',[
+    ('Fed unexpectedly holds rates vs a cut',5),('FOMC cut by 25bp with 50 priced',5),
+    ('BoJ on hold despite 25bp hike expected',6),('ECB stands pat with a cut priced',5),
+    ('Korea tightens bank forward position caps',12),('RBI sold dollars to defend INR',12),
+    ('PBOC updates FX reserve ratio',12),('Bank Indonesia limits FX hedging',12),
+    ('US loosens China export controls',10),('truce or easing',10)])
+def test_desk_shorthand(query,kind):
+    assert classify(query)==kind
+
+
+def test_opposing_fx_legs_are_distinct():
+    x=[dict(entity='INR',date='2019-03-12',time_utc='18:29',description='RBI selling dollars',polarity=1),
+       dict(entity='INR',date='2025-12-05',time_utc='04:59',description='RBI buying dollars',polarity=-1)]
+    assert closest('RBI sells USD',x)[0]['polarity']==1
+    assert closest('RBI buy/sell swap',x)[0]['polarity']==-1
+    with pytest.raises(ValueError):
+        classify('US imposes new tariffs on Canada')
+
+
+@pytest.mark.parametrize('query', [
+    'UK core CPI hotter than expected', 'Canadian employment missed expectations',
+    'Headline CPI higher but core in line', 'US headline CPI beats forecasts',
+    'BoE cuts as expected', 'Fed hikes 25bp vs 25bp expected', 'NFP 1k vs 9k',
+    'US tariff threat to China', 'OPEC warns of a potential supply cut'])
+def test_explicit_scope_conflicts(query):
+    with pytest.raises(ValueError):
+        classify(query)
+
+
+@pytest.mark.parametrize('query,kind', [
+    ('US delays chip sales restrictions on China',10),
+    ('US blocks advanced chip sales to China',9),
+    ('Fed hikes 25bp vs 10bp priced',5),
+    ('BOJ target rate -0.1% vs +0.1% expected',6),
+    ('NFP 90 vs 150 consensus',4),
+    ('BoE rate unchanged as expected but hawkish vote split',5),
+    ('US formally proposes new China tariffs',9)])
+def test_specific_news_phrases(query,kind):
+    assert classify(query)==kind

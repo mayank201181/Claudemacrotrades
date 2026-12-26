@@ -159,4 +159,6 @@ def shifts(events, draws=DRAWS, seed=SEED):
 
 
 def write_csv(df, name):
-    df.to_csv(ROOT / name, index=False, float_format='%.7g', lineterminator='\n')
+    # Keep the public move ledger precise enough to audit the two-normal-day boundary.
+    digits = '%.12g' if name == 'moves.csv' else '%.7g'
+    df.to_csv(ROOT / name, index=False, float_format=digits, lineterminator='\n')
