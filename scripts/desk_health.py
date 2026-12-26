@@ -160,7 +160,11 @@ def countries_tab(doc, report, now, expected):
         for word, period, default_lag in PERIOD:
             if f.startswith(word):
                 lag = lags.get((r["c"], r["i"]), default_lag)
-                due = iso(r["d"]) + timedelta(days=period + lag + 14)
+                seen = iso(r["d"])
+                if seen.day == 1 and word in ("month", "quarter"):
+                    # FRED and BLS stamp a period by its first day: count the lag from its end, as for every other line.
+                    seen += timedelta(days=period - 1)
+                due = seen + timedelta(days=period + lag + 14)
                 if today > due:
                     overdue.append(f'{r["c"]}/{r["i"]} last {r["d"]}, next print due about {(due - timedelta(days=14)).isoformat()}')
                 break
