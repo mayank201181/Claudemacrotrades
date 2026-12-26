@@ -1,0 +1,5 @@
+month,target,region,event,release_utc,july_archive,december_TV,agree
+2026-06,S,RIC,Richmond Fed Services Revenues Index,2026-06-23 14:00:00+00:00,-1.0,0.0,False
+2026-06,M,KC,Kansas Fed Composite Index,2026-06-25 15:00:00+00:00,11.0,11.0,True
+2026-06,M,DAL,Dallas Fed Manufacturing Index,2026-06-29 14:30:00+00:00,0.0,0.0,True
+2026-06,S,DAL,Dallas Fed Services Revenues Index,2026-06-30 14:30:00+00:00,9.8,9.8,True

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="905" viewBox="0 0 1260 905" role="img" aria-labelledby="title desc">
+<title id="title">Both December ISM forecasts stay inside the threshold</title>
+<desc id="desc">The first-print ridge estimates are slightly negative in both sectors. Manufacturing components point higher while services levels and components point lower. Neither pooled estimate crosses its gate.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0.00" y="0.00" width="1260.00" height="905.00" fill="#ffffff"/>
+<rect x="44.00" y="30.00" width="28.00" height="6.00" fill="#007467"/>
+<text x="83.00" y="39.00" fill="#007467" font-size="16" font-weight="700" text-anchor="start">US SURVEYS     /     ISM SURPRISES</text>
+<text x="1216.00" y="39.00" fill="#4c6171" font-size="16" font-weight="700" text-anchor="end">26 DEC 2026      /      01</text>
+<text x="44.00" y="90.00" fill="#142e42" font-size="37" font-weight="700" text-anchor="start">Both December ISM forecasts stay inside the threshold</text>
+<text x="45.00" y="125.00" fill="#4c6171" font-size="21" font-weight="400" text-anchor="start">Raw corrections to the poll in ISM points. Shading spans half the past surprise SD on either side.</text>
+<circle cx="53.00" cy="165.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<text x="72.00" y="171.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">First prints</text>
+<circle cx="228.00" cy="165.00" r="6" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="247.00" y="171.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">Revised histories</text>
+<rect x="470.00" y="155.00" width="25.00" height="18.00" fill="#e2f1ed"/>
+<text x="506.00" y="171.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">No lean</text>
+<text x="805.00" y="171.00" fill="#4c6171" font-size="18" font-weight="400" text-anchor="start">Below poll   ←   0   →   Above poll</text>
+<path d="M44.00 192.00 L1216.00 192.00" stroke="#142e42" stroke-width="1.4" fill="none"/>
+<text x="44.00" y="220.00" fill="#142e42" font-size="24" font-weight="700" text-anchor="start">Manufacturing</text>
+<text x="285.00" y="219.00" fill="#4c6171" font-size="19" font-weight="700" text-anchor="start">Poll 55.0     /     threshold ±0.87</text>
+<text x="1076.00" y="219.00" fill="#007467" font-size="16" font-weight="700" text-anchor="end">FIRST</text>
+<text x="1214.00" y="219.00" fill="#27539e" font-size="16" font-weight="700" text-anchor="end">REVISED</text>
+<rect x="44.00" y="244.00" width="1172.00" height="42.00" fill="#f1f5f8"/>
+<rect x="631.41" y="244.00" width="189.18" height="210.00" fill="#e2f1ed"/>
+<path d="M290.00 244.00 L290.00 454.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="290.00" y="477.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−4</text>
+<path d="M399.00 244.00 L399.00 454.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="399.00" y="477.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−3</text>
+<path d="M508.00 244.00 L508.00 454.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="508.00" y="477.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−2</text>
+<path d="M617.00 244.00 L617.00 454.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="617.00" y="477.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−1</text>
+<path d="M726.00 244.00 L726.00 454.00" stroke="#4c6171" stroke-width="1.6" fill="none"/>
+<text x="726.00" y="477.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<path d="M835.00 244.00 L835.00 454.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="835.00" y="477.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">+1</text>
+<path d="M944.00 244.00 L944.00 454.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="944.00" y="477.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">+2</text>
+<text x="54.00" y="272.00" fill="#142e42" font-size="20" font-weight="700" text-anchor="start">Pooled ridge</text>
+<path d="M719.75 260.00 L722.74 270.00" stroke="#8a9fae" stroke-width="2" fill="none"/>
+<circle cx="719.75" cy="260.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<circle cx="722.74" cy="270.00" r="5" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="1076.00" y="272.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">−0.06</text>
+<text x="1214.00" y="272.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">−0.03</text>
+<text x="54.00" y="314.00" fill="#142e42" font-size="20" font-weight="400" text-anchor="start">Regional levels</text>
+<path d="M673.68 302.00 L688.14 312.00" stroke="#8a9fae" stroke-width="2" fill="none"/>
+<circle cx="673.68" cy="302.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<circle cx="688.14" cy="312.00" r="5" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="1076.00" y="314.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">−0.48</text>
+<text x="1214.00" y="314.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">−0.35</text>
+<text x="54.00" y="356.00" fill="#142e42" font-size="20" font-weight="400" text-anchor="start">Regional surprises</text>
+<path d="M723.98 344.00 L723.98 354.00" stroke="#8a9fae" stroke-width="2" fill="none"/>
+<circle cx="723.98" cy="344.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<circle cx="723.98" cy="354.00" r="5" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="1076.00" y="356.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">−0.02</text>
+<text x="1214.00" y="356.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">−0.02</text>
+<text x="54.00" y="398.00" fill="#142e42" font-size="20" font-weight="400" text-anchor="start">Monthly changes</text>
+<path d="M752.08 386.00 L758.48 396.00" stroke="#8a9fae" stroke-width="2" fill="none"/>
+<circle cx="752.08" cy="386.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<circle cx="758.48" cy="396.00" r="5" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="1076.00" y="398.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">+0.24</text>
+<text x="1214.00" y="398.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">+0.30</text>
+<text x="54.00" y="440.00" fill="#142e42" font-size="20" font-weight="400" text-anchor="start">ISM components</text>
+<path d="M905.70 428.00 L834.75 438.00" stroke="#8a9fae" stroke-width="2" fill="none"/>
+<circle cx="905.70" cy="428.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<circle cx="834.75" cy="438.00" r="5" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="1076.00" y="440.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">+1.65</text>
+<text x="1214.00" y="440.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">+1.00</text>
+<path d="M44.00 501.00 L1216.00 501.00" stroke="#142e42" stroke-width="1.4" fill="none"/>
+<text x="44.00" y="529.00" fill="#142e42" font-size="24" font-weight="700" text-anchor="start">Services</text>
+<text x="285.00" y="528.00" fill="#4c6171" font-size="19" font-weight="700" text-anchor="start">Poll 55.3     /     threshold ±1.10</text>
+<text x="1076.00" y="528.00" fill="#007467" font-size="16" font-weight="700" text-anchor="end">FIRST</text>
+<text x="1214.00" y="528.00" fill="#27539e" font-size="16" font-weight="700" text-anchor="end">REVISED</text>
+<rect x="44.00" y="553.00" width="1172.00" height="42.00" fill="#f1f5f8"/>
+<rect x="606.40" y="553.00" width="239.21" height="210.00" fill="#e2f1ed"/>
+<path d="M290.00 553.00 L290.00 763.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="290.00" y="786.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−4</text>
+<path d="M399.00 553.00 L399.00 763.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="399.00" y="786.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−3</text>
+<path d="M508.00 553.00 L508.00 763.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="508.00" y="786.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−2</text>
+<path d="M617.00 553.00 L617.00 763.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="617.00" y="786.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−1</text>
+<path d="M726.00 553.00 L726.00 763.00" stroke="#4c6171" stroke-width="1.6" fill="none"/>
+<text x="726.00" y="786.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<path d="M835.00 553.00 L835.00 763.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="835.00" y="786.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">+1</text>
+<path d="M944.00 553.00 L944.00 763.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="944.00" y="786.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">+2</text>
+<text x="54.00" y="581.00" fill="#142e42" font-size="20" font-weight="700" text-anchor="start">Pooled ridge</text>
+<path d="M704.09 569.00 L697.93 579.00" stroke="#8a9fae" stroke-width="2" fill="none"/>
+<circle cx="704.09" cy="569.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<circle cx="697.93" cy="579.00" r="5" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="1076.00" y="581.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">−0.20</text>
+<text x="1214.00" y="581.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">−0.26</text>
+<text x="54.00" y="623.00" fill="#142e42" font-size="20" font-weight="400" text-anchor="start">Regional levels</text>
+<path d="M396.76 611.00 L341.80 621.00" stroke="#8a9fae" stroke-width="2" fill="none"/>
+<circle cx="396.76" cy="611.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<circle cx="341.80" cy="621.00" r="5" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="1076.00" y="623.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">−3.02</text>
+<text x="1214.00" y="623.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">−3.52</text>
+<text x="54.00" y="665.00" fill="#142e42" font-size="20" font-weight="400" text-anchor="start">Regional surprises</text>
+<text x="300.90" y="664.00" fill="#4c6171" font-size="17" font-weight="400" text-anchor="start">Insufficient poll history</text>
+<text x="1076.00" y="665.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">—</text>
+<text x="1214.00" y="665.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">—</text>
+<text x="54.00" y="707.00" fill="#142e42" font-size="20" font-weight="400" text-anchor="start">Monthly changes</text>
+<path d="M745.87 695.00 L736.12 705.00" stroke="#8a9fae" stroke-width="2" fill="none"/>
+<circle cx="745.87" cy="695.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<circle cx="736.12" cy="705.00" r="5" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="1076.00" y="707.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">+0.18</text>
+<text x="1214.00" y="707.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">+0.09</text>
+<text x="54.00" y="749.00" fill="#142e42" font-size="20" font-weight="400" text-anchor="start">ISM components</text>
+<path d="M404.06 737.00 L314.00 747.00" stroke="#8a9fae" stroke-width="2" fill="none"/>
+<circle cx="404.06" cy="737.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<circle cx="314.00" cy="747.00" r="5" stroke="#27539e" stroke-width="2.5" fill="#ffffff"/>
+<text x="1076.00" y="749.00" fill="#007467" font-size="21" font-weight="700" text-anchor="end">−2.95</text>
+<text x="1214.00" y="749.00" fill="#27539e" font-size="21" font-weight="700" text-anchor="end">−3.78</text>
+<path d="M44.00 818.00 L1216.00 818.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="44.00" y="840.00" fill="#4c6171" font-size="17" font-weight="400" text-anchor="start">The first-print ridge sets the call. Revised histories substitute district data where dated and retain first prints elsewhere.</text>
+<text x="44.00" y="866.00" fill="#4c6171" font-size="17" font-weight="400" text-anchor="start">The services surprise rule lacks 12 earlier polls for any one district. Sources include TradingView, FF and ALFRED.</text>
+</g>
+</svg>
