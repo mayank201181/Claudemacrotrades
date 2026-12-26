@@ -328,3 +328,28 @@ def test_empty_and_invalid_inputs_and_public_guard():
         run({"A": f}, {"A": "equities"}, dates, states={"A": history(f.iloc[:-1])})
     with pytest.raises(ValueError, match="invalid TL1 state"):
         run({"A": f}, {"A": "equities"}, dates, states={"A": history(f, short=0)})
+
+
+def test_onshore_close_on_a_global_fx_closure_is_left_out():
+    # USDTWD traded on 25 Dec 2026, a Taiwan session with no common FX session. It stopped the whole summary.
+    dates = pd.DatetimeIndex(
+        [d for d in pd.bdate_range(end="2026-12-24", periods=700) if freshness.is_session("FX", d.date())]
+    )
+    closed = [pd.Timestamp("2026-01-01"), pd.Timestamp("2026-12-25")]
+    classes = {"USDTWD": "asia_fx", "USDSGD": "asia_fx"}
+    plain = {s: path(dates, seed) for seed, s in enumerate(classes)}
+    tape = plain["USDTWD"]
+    extra = pd.concat([tape, pd.DataFrame({"close": 9.0}, index=closed)]).sort_index()
+    clean, local = (
+        b.build_breadth(
+            {**plain, "USDTWD": f},
+            classes,
+            "2026-12-26T02:00:00+00:00",
+            states={"USDTWD": history(f), "USDSGD": history(plain["USDSGD"])},
+            behind=dict.fromkeys(classes, 0),
+        )
+        for f in (tape, extra)
+    )
+    assert clean == local
+    assert local["breadth"]["asia_fx"]["last_bar_date"] == "2026-12-24"
+    assert local["breadth"]["asia_fx"]["n_fresh"] == 2
