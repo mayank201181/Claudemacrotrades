@@ -92,7 +92,7 @@
   function market(m, d) {
     const now = d.markets[m.m], row = node('div', 'nd-market'), who = node('div'), size = node('div'), facts = node('div');
     who.append(node('b', '', now?.name || m.m));
-    if (now) who.append(node('div', now.late ? 'small warn' : 'small muted', `close of ${date(now.last)}` + (now.late ? `, stale by ${many(now.late, 'session', 'sessions')}` : '')));
+    if (now) who.append(node('div', now.late ? 'small warn' : 'small muted', `close of ${date(now.last)}` + (now.late ? `, stale by ${many(now.late, 'session')}` : '')));
     const bar = node('div', 'nd-bar'), fill = node('i'), mid = node('u');
     fill.style.width = Math.min(100, m.est * 50) + '%';
     bar.setAttribute('role', 'img');
@@ -102,7 +102,7 @@
     line.append(node('b', '', m.est.toFixed(1) + 'x'), ' an ordinary day');
     size.append(line, bar);
     if (now && fin(m.usual)) size.append(node('div', 'small', `About ${move(m.usual, now.unit)} now, against ${move(now.day, now.unit)} ordinary` +
-      (now.implied ? `. Options price ${now.implied.day.toFixed(2)}% a day${now.implied.by ? ` (${now.implied.by})` : ''}, ${short(now.implied.date)}` : '')));
+      (now.implied ? `. Options price ${now.implied.day.toFixed(2)}% a day${now.implied.by ? ` (${now.implied.by})` : ''}, ${short(now.implied.date)}${now.implied.late ? `, stale by ${many(now.implied.late, 'session')}` : ''}` : '')));
     size.append(node('div', 'small muted', evidence(m)));
     const list = node('ul');
     for (const f of [...(now?.facts || ['No recent closes, so its state now is not known']), season(m.season)].filter(Boolean)) list.append(node('li', '', f));

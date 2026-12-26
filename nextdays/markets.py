@@ -224,6 +224,12 @@ def pace(v, h):
     return move, move / (math.sqrt(math.pi / 2) * usual * math.sqrt(h)) if usual else 0
 
 
+def missed(last, now, trades=workday):
+    """{"late": n}, the sessions completed since the day `last`, or {} when there are none."""
+    n = sum(trades(last + timedelta(days=i + 1)) for i in range((last_close(now) - last).days))
+    return dict(late=n) if n else {}
+
+
 def describe(market, days, values, now, listed=(), trades=workday):
     """Facts in order of weight, a score for "how critical", and the ordinary day (the mean of the last 21 moves).
 
@@ -269,10 +275,8 @@ def describe(market, days, values, now, listed=(), trades=workday):
     if not facts:
         facts.append(f"Nothing unusual: {100 * place:.0f}% of the way up its 52-week range, RSI {rsi:.0f}, "
                      + ("above" if v[-1] > sum(v[-200:]) / len(v[-200:]) else "below") + " its 200-day average")
-    due = last_close(now)
-    age = sum(trades(days[-1] + timedelta(days=i + 1)) for i in range((due - days[-1]).days))
     return dict(name=name(market), unit="bp" if y else "%", day=round(usual, 1 if y else 3), last=str(days[-1]),
-                facts=facts, score=score, **(dict(late=age) if age else {}))
+                facts=facts, score=score, **missed(days[-1], now, trades))
 
 
 def season(market, day, upcoming, meta):

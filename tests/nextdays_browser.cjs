@@ -61,7 +61,7 @@ async function run(browser, width, dark) {
     return document.querySelector('.toolbar').textContent;
   }, change);
   assert.doesNotMatch(await look({clock: built + 36e5}), /STALE/);
-  assert.match(await look({clock: built + 20.5 * 36e5}), /STALE \(20h old\)$/);
+  assert.match(await look({clock: built + 20.5 * 36e5}), /STALE \(20h old\)(?!.*Show the edition)/);
   const newer = new Date(built + 21 * 36e5).toISOString();
   assert.match(await look({clock: built + 21 * 36e5 + 6e4, built: newer}), /STALE \(21h old\).*Show the edition of/);
   assert.match(await look({clock: built + 23 * 36e5}), /STALE \(23h old\).*Show the edition of/);

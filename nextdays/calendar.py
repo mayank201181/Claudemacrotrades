@@ -183,9 +183,11 @@ def imf_kind(text):
 
 def imf(types, start, end, read=get, pause=1.5):
     """The IMF keeps each member's own release calendar: a day of the month under each of the twelve months. It turns
-    away calls that come together, so they go one at a time."""
+    away calls that come together, so they go one at a time, and a country it refused is asked again at the end."""
     out, other, failed, seen = [], [], [], set()
-    for code, (country, plan) in IMF_PLAN.items():
+    todo = [(code, True) for code in IMF_PLAN]
+    for code, again in todo:
+        country, plan = IMF_PLAN[code]
         try:
             doc = json.loads(read(IMF.format(code=code, plan=plan, kind="SDDSPlus" if "plus" in plan else "SDDS")))
             for r in doc:
@@ -209,7 +211,10 @@ def imf(types, start, end, read=get, pause=1.5):
                             else:
                                 other.append(dict(t=t, country=country, name=IMF_NAME[kind], allday=str(day)))
         except (OSError, ValueError, KeyError, TypeError):
-            failed.append(country)
+            if again:
+                todo.append((code, False))
+            else:
+                failed.append(country)
         time.sleep(pause)
     return out, other, failed
 

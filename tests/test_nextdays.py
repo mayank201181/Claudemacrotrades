@@ -73,7 +73,7 @@ def test_the_imf_gives_the_missing_asian_countries_and_one_failure_costs_one_cou
             return json.dumps(imf_doc("Price indices: Consumer prices", 1, "04"))
         return json.dumps(imf_doc("Price indices: Producer prices", 12, "29") if code == "SGP" else [])
     rows, small, failed = C.imf(TYPES, NOW, END, read, pause=0)
-    assert set(asked) >= {"IDN", "PHL", "MYS", "SGP", "KOR", "THA", "IND"} and failed == ["Malaysia"]
+    assert set(asked) >= {"IDN", "PHL", "MYS", "SGP", "KOR", "THA", "IND"} and failed == ["Malaysia"] and asked.count("MYS") == 2
     assert [(r["type"], r["t"]) for r in rows] == [("ID_CPI", datetime(2027, 1, 4, 4, 0, tzinfo=UTC))]
     assert [(r["country"], r["name"], r["allday"]) for r in small] == [("Singapore", "producer prices", "2026-12-29")]
 
@@ -206,7 +206,7 @@ def test_an_edition_holds_dates_moves_and_ratios_only(tmp_path):
     chicago = next(e for e in doc["events"] if e["id"] == "US_CHICAGO")
     assert (chicago["utc"], chicago["cons"], chicago["tier"]) == ("2026-12-30T14:45:00Z", "55.9", "some")
     eur = doc["markets"]["EURUSD"]
-    assert eur["implied"] == dict(day=.32, date="2026-12-23")
+    assert eur["implied"] == dict(day=.32, date="2026-12-23", late=1)
     assert eur["facts"][-1] != "" and any("extreme low in technicals (Weekly RSI)" in f for f in eur["facts"])
     assert set(eur) <= {"name", "unit", "day", "last", "facts", "score", "implied", "late"}
     assert set(doc["sources"].values()) == {"ok"}

@@ -13,7 +13,7 @@ import base64
 import gzip
 import json
 import re
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -96,6 +96,7 @@ def table(now, closes, listed, vols):
         if vol and row["unit"] == "%":
             # One-month implied volatility as the average one-day move it prices: sigma / sqrt(252) * sqrt(2 / pi).
             row["implied"] = dict(day=round(vol[0] / 252 ** .5 * .798, 2), date=vol[1],
+                                  **markets.missed(date.fromisoformat(vol[1]), now),
                                   **({"by": markets.IMPLIED[market]} if market in markets.IMPLIED else {}))
         out[market] = row
     return out

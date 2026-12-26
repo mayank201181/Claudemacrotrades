@@ -53,7 +53,8 @@ Checks: `python -m pytest -q tests/test_nextdays.py`, `node --test tests/c11_att
 ## Known gaps
 
 - Bank of England two-year and RBA two-year yields are published a week late. The page prints the date of
-  each close and how many of that market's own sessions it has missed; a local holiday is not counted.
+  each close and how many of that market's own sessions it has missed; a local holiday is not counted. Implied volatility
+  carries its own date and count.
 - Shanghai's, Mumbai's and Singapore's holidays for the next year reach the library late in the year; until then the page says
   they are not known.
 - `dates.csv` ends with May 2027 for the ISM and 30 December 2026 for the Fed minutes. ISM publishes its own calendar; the
