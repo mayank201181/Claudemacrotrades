@@ -116,11 +116,13 @@ async function historyCheck(browser, width, dark) {
   let edition = sample;
   // Exercise both event encodings, plain and gzipped.
   if (width === 1280) {
-    f.detail.scale = 1000;
+    // The dense rate-history fallback stores tenths. Sigma still uses hundredths.
+    f.detail.scale = dark ? 10 : 1000;
     f.detail.packed = [f.old, f.end].map((end, j) => [
-      (Date.parse(end) - (j ? Date.parse(f.old) : 0)) / 86400e3, 100, -610, j ? null : 1230, 1 - j,
+      (Date.parse(end) - (j ? Date.parse(f.old) : 0)) / 86400e3,
+      dark ? 1 : 100, dark ? -6 : -610, j ? null : dark ? 12 : 1230, 1 - j,
       ...f.detail.h.flatMap((h, i) => [12*i + 9, (Date.parse(end)-Date.parse(h.events[j][1])) / 86400e3,
-        j ? 1260 : null, j ? 328 : null])
+        j ? (dark ? 13 : 1260) : null, j ? 328 : null])
     ]);
     for (const h of f.detail.h) delete h.events;
   }
@@ -246,9 +248,9 @@ async function historyCheck(browser, width, dark) {
   await band.click();
   assert.deepEqual(await dates.allTextContents(),['24 Mar 2026','5 Aug 2024']);
   if (width === 1280) assert.deepEqual(await sheet.locator('.mv-dates tbody tr').first().locator('td').allTextContents(),
-    ['+1.26','+3.3','+0.10','-0.61','—']);
+    [dark ? '+1.30' : '+1.26','+3.3','+0.10',dark ? '-0.60' : '-0.61','—']);
   if (width === 1280) assert.deepEqual(await sheet.locator('.mv-dates tbody tr').last().locator('td').allTextContents(),
-    ['—','—','+0.10','-0.61','+1.23'], 'withheld moves and sigma must never display as zero');
+    ['—','—','+0.10',dark ? '-0.60' : '-0.61',dark ? '+1.20' : '+1.23'], 'withheld moves and sigma must never display as zero');
   assert.match(await sheet.locator('.mv-dates').innerText(),/Check print/);
   assert.deepEqual(privateReads,[]);
   await fits('.mv-sheet,.mv-sheet td,.mv-sheet th,.mv-sheet button');

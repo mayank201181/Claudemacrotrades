@@ -155,6 +155,28 @@ def test_rehearse_350_rows_with_long_history_and_one_failed_load(tmp_path, capsy
     assert "1 unavailable" in capsys.readouterr().out
 
 
+def test_dense_tenth_bp_curve_keeps_every_event_and_forward_move():
+    """Long low-volatility curves can exceed the file budget even in hundredths of a bp."""
+    from seasonality.moves_sources import prepare
+
+    s = synthetic(13_000)
+    steps = np.random.default_rng(40).standard_t(5, s.n)
+    for i in range(1, s.n):
+        steps[i] += .57 * steps[i - 1]
+    s.c[:] = np.rint(steps * 5).cumsum() / 10
+    captured = {}
+    row = moves.row("Q", "Bonds", "Example 2Y", s, "", s.d[-1].astype(object), captured=captured)
+    line = prepare([row], captured, {}, {})["Q"]
+    doc, _ = history.detail(row, line, captured[id(row)])
+    assert sum(len(h["events"]) for h in doc["h"]) > 5_000
+    blob = history.encode(doc)
+    assert len(blob) <= 60_000 and decode(blob) == doc
+    # A finer move in a forward column must not be rounded away to fit.
+    doc["h"][0]["events"][0][7] = .01
+    with pytest.raises(ValueError, match="budget"):
+        history.encode(doc)
+
+
 @pytest.mark.parametrize("length", [165, 1500])
 def test_no_level_leaks_or_chain_across_horizons_even_on_a_sustained_trend(length):
     from seasonality.moves_sources import prepare

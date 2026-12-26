@@ -73,7 +73,7 @@ For each lookback, `b` contains 12 bands in ascending order, `u` counts moves wi
 for 1d, 2d and 5d. Events hold end, start, band, move, σ, the three next moves and a check flag.
 Large sheets gzip only these derived figures. A packed date stores a day delta from 1 Jan 1970 or
 the prior event, three next moves, the flag and groups of horizon index × 12 + band, days back,
-move and σ in hundredths. Divide moves by `scale`. A dense run can otherwise expose daily changes,
-so values linking long consecutive runs are withheld. Counts and dates remain complete.
+move and σ in hundredths. Divide moves by `scale` (1,000 or 100, or 10 only when every event and
+next move fits exactly). To prevent a daily path, values linking long runs are withheld. Counts and dates remain complete.
 Files are capped at 60 KB per detail, 150 KB for ranks and 12 MB together. A failed market
 shows unavailable. A failed supplement leaves the edition intact. No private levels are published.

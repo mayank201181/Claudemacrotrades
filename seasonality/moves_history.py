@@ -6,6 +6,7 @@ import gzip
 import json
 import math
 import time
+import zlib
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -361,9 +362,21 @@ def encode(doc):
     raw = _json(doc)
     if len(raw) <= 26_000:
         return raw
-    for scale in (1000, 100):
+    for scale in (1000, 100, 10):
+        # Long JGB histories can have thousands of tail dates but quote in tenths of
+        # a bp. Drop the two trailing zeros only when every move, including each next
+        # move, survives exactly. Sigma always keeps its independent hundredths.
+        if scale == 10 and any(v is not None and round(v, 1) != v
+                               for h in doc["h"] for e in h["events"] for v in (e[3], *e[5:8])):
+            break
         packed = _json(_packed(doc, scale))
-        zipped = gzip.compress(packed, compresslevel=6, mtime=0)
+        if scale == 10:
+            # A filtered deflate stream suits these small signed deltas. Keep the
+            # same gzip framing so existing viewers can open the denser sheet.
+            encoder = zlib.compressobj(level=9, wbits=31, memLevel=7, strategy=zlib.Z_FILTERED)
+            zipped = encoder.compress(packed) + encoder.flush()
+        else:
+            zipped = gzip.compress(packed, compresslevel=6, mtime=0)
         body = _json(dict(version=1, id=doc["id"], asof=doc["asof"], gzip=base64.b64encode(zipped).decode("ascii")))
         if len(body) <= MAX_DETAIL:
             return body
