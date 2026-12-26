@@ -341,7 +341,8 @@ def sentence(f):
     where = "bottom" if f["side"] == "low" else "top"
     out = f["now"]["out"]
     breaks = "without one close outside it" if not out else f"with {out} close{'s' if out > 1 else ''} outside it"
-    text = (f"{f['name']} has spent {f['now']['day']} sessions in the {where} tenth of its 52-week range, since "
+    had = f"By its close of {when(f['asof'])}, {f['name'][0].lower() + f['name'][1:] if f['name'][:4] == 'The ' else f['name']} had" if f.get("late") else f"{f['name']} has"
+    text = (f"{had} spent {f['now']['day']} sessions in the {where} tenth of its 52-week range, since "
             f"{when(f['now']['start'], f['now']['start'][:4] != f['asof'][:4])}, {breaks}. ")
     n, shorter = f["n"], f["split"]["shorter"]
     text += (f"None of the {n} earlier stays since {f['since']} lasted this long." if shorter == n
@@ -486,7 +487,7 @@ def details(f):
     foot = (f"Past stays counted on: {f['source']}. Closes to {when(f['asof'], True)}. A stay ends after three closes in a row more than half an average daily range "
             f"beyond the {'bottom' if down else 'top'} tenth. " + ("Some daily ranges are estimated from closes. " if f["proxy"] else "")
             + ("Moves start at the first close in the zone from that day. Shaded = same as now, cross = had just crossed, inv. = inverted." if cases else ""))
-    return dict(market=f["market"], side=side, day=day, start=f["now"]["start"], asof=f["asof"], unit=unit, left=left, right=right, note=note,
+    return dict(market=f["market"], side=side, day=day, start=f["now"]["start"], asof=f["asof"], late=f.get("late", 0), unit=unit, left=left, right=right, note=note,
                 other=other, combo=combo, regime=conditions, now=[VIX[now[0]], DOLLAR[now[1]], CURVE[now[2]]], reached=bool(cases), table=table, foot=foot)
 
 
@@ -541,6 +542,17 @@ def load(path=HISTORY):
     return json.loads(gzip.decompress(Path(path).read_bytes()))
 
 
+def behind(row, asof, day):
+    """Sessions the stay's last close is behind the card: its own last close if it prints one, else the last full session."""
+    shown = [p["date"] for p in row.get("places") or [] if p.get("date")]
+    end = date.fromisoformat(max(shown)) if shown else date.fromisoformat(day) - timedelta(days=1)
+    at, late = date.fromisoformat(asof), 0
+    while at < end:
+        at += timedelta(days=1)
+        late += at.weekday() < 5 and str(at)[5:] not in stays_feed.SHUT
+    return late
+
+
 def mark(folder, now, *, history=None, collect=stays_feed.collect, macro=stays_feed.macro, fetch=stays_feed.get):
     """Add ``plain`` and ``stay`` to the rows of the finished desk file whose market is in a rare stay."""
     path = Path(folder) / "desk_attention.json"
@@ -560,6 +572,7 @@ def mark(folder, now, *, history=None, collect=stays_feed.collect, macro=stays_f
     for i, market in found.items():
         f = facts.get(market)
         if f and f["asof"] >= oldest:
+            f = dict(f, late=behind(doc["rows"][i], f["asof"], doc["as_of"]))
             doc["rows"][i].update(plain=sentence(f), stay=details(f))
     write_report(path, doc)
     print("Rare stays:", ", ".join(f"{m} {f['side']} day {f['now']['day']}" for m, f in facts.items()) or "none",

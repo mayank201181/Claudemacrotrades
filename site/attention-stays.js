@@ -105,7 +105,9 @@
     };
     button.onkeydown = event => event.stopPropagation();
     body.onclick = event => event.stopPropagation();
-    line.append(button, node('span', 'muted small', 'Closes to ' + date(r.stay.asof, true)));
+    const late = Number(r.stay.late) || 0;
+    line.append(button, node('span', (late ? 'warn' : 'muted') + ' small', 'Closes to ' + date(r.stay.asof, true) +
+      (late ? ', stale by ' + late + ' session' + (late > 1 ? 's' : '') : '')));
     const box = node('div', 'st-card');
     box.append(lead, line, body);
     return box;

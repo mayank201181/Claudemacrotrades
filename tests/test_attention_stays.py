@@ -179,3 +179,20 @@ def test_a_cut_on_a_day_the_market_was_shut_still_seeds():
     late = str(date.fromisoformat(bars.days[-1]) + timedelta(days=1))
     now = stays.track(bars, 0, {"cut": late, "low": ("2023-12-01", "1" * 9)})["low"]["now"]
     assert (now["day"], now["last"]) == (9, bars.days[-1])
+
+
+def test_a_count_behind_the_card_says_so(tmp_path):
+    row = dict(places=[dict(date="2026-12-28")])
+    assert stays.behind(row, "2026-12-24", "2026-12-29") == 1        # 25 December was shut, then a weekend
+    assert stays.behind(row, "2026-12-28", "2026-12-29") == 0
+    assert stays.behind({}, "2026-12-24", "2026-12-26") == 0
+    assert stays.behind({}, "2026-12-23", "2026-12-26") == 1
+    rows = edition(tmp_path, [105.0] * 6)
+    f = dict(rows[0]["stay"])
+    assert f["late"] == 0
+
+
+def test_a_late_sentence_names_its_last_close():
+    f = dict(name="The dollar index (DXY)", side="high", n=10, since=1975, asof="2026-12-23", late=1, crowd=None, season=None, mix=None,
+             company={}, split=dict(shorter=9), now=dict(day=65, out=0, start="2026-09-23", away=0))
+    assert stays.sentence(f).startswith("By its close of 23 December, the dollar index (DXY) had spent 65 sessions in the top tenth")
