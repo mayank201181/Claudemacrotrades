@@ -51,9 +51,24 @@ Use up to 50 years of daily closes wherever a sound series exists, and print the
 - **Other markets**: longer series that you can reach (for example FRED H.10 currencies from 1971, Treasury yields from 1962, index closes, EIA crude from 1986). A
   noon rate or a fixing is not a close: say so, check the overlap, and never mix two sources inside one stay. No sound longer series: keep what you have, and say from when.
 - Show results for the whole history and since 2000 side by side. The whole history is the main count.
-- **Missing sessions**: Yahoo's daily futures file lacks one session at the end of October 2026 (its 29 Oct row holds the 30 Oct close). Compare every series
-  with its exchange calendar over the last 252 sessions and correct the present ages; list what you corrected.
+- **Dates and sessions**: Yahoo's daily futures stamps shift with US summer time; convert them in New York time. Read in UTC they can land a day early and one session
+  is lost each autumn. (Corrected 18:40 SGT: an earlier version said that Yahoo lacked a session; it does not.) Compare the last 252 sessions with the exchange calendar.
 - **Gaps**: beside the age by the rule, give for each present stay the number of sessions since the market first entered the zone, if every return to the zone came
   within 10 sessions and it never closed above 20% (below 80%) of its range in between. Label it `sessions_in_area`. It is context; the rule in section 1 stays the main count.
 - Desk check to reconcile: lows since 1975, two closes outside allowed. Gold: 92 finished stays, 11 of 45 sessions or more (all 1976 to 1999, longest 110), present stay day 9
-  from 14 Dec, 46 sessions in the area. Silver: 145 finished, 129 ended before day 40, 16 reached it; present stay day 41.
+  from 14 Dec. Silver: 145 finished, 129 ended before day 40, 16 reached it; present stay day 41.
+
+## 7. A margin for leaving the zone (added 18:40 SGT; the owner's idea; replaces the exit rule of section 1)
+A close that is only just above the 10% line should not end a stay.
+- **Exit**: three closes IN A ROW, each above the 10% line by more than m x ATR (below the 90% line for highs). ATR = simple 14-day average true range. A close between the line
+  and the margin neither ends the stay nor counts towards the three: it breaks the run. Entry is unchanged: a close at or inside the 10% line.
+- **m = 1 is the main rule, m = 0.5 the check, m = 0 (section 1 as first written) for reference.** Fixed now, before any results of this study. Primary tests use m = 1.
+  Give both m = 1 and m = 0.5 in full for each market, so that the owner can pick either: `today.json` carries `groups` and age for each.
+- The age counts sessions from the first close inside to today. Beside it print how many of those closes were outside the line (`closes_outside`): with m = 1 a stay can hold weeks above
+  the line. This replaces `sessions_in_area` of section 6.
+- **No highs and lows** (London fixings, yields, noon rates; Yahoo futures show no range on about half of the days in 2000 to 2005): use the 14-day mean absolute
+  close-to-close change times the median ratio of ATR to it in the same market when both exist (since 2006). If a market never has both, use its class's median ratio. Mark each count that rests on this.
+  Present ages use real ATR wherever there is one; on spot currencies check that highs and lows are clean, else use the stand-in.
+- Results of the ended group are still measured from the last close inside, and from the confirming third close.
+- Desk check to reconcile (lows since 1975, stand-in ATR throughout). Gold m = 1: 58 finished, 44 ended before day 45, 14 reached it, present day 45 from 22 Oct, 13 closes outside;
+  m = 0.5: 72 finished, present day 9. Silver at day 41: m = 1: 93 finished, 68 before; m = 0.5: 111 finished, 92 before.
