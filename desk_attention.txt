@@ -1,0 +1,21 @@
+DESK ATTENTION | 2026-12-27T06:22:46+08:00 | 20 items | omitted hybrid
+1. 2026-12-24 Technicals · SILVER_FUT · Daily Gap to prior 52w high / ATR · EXTREME LOW 100.0/100 · p0 vs 1071 prior bars · -1.7 sd in 1m · 4/19 studies in the outer 2%, all low, across 2 families · also flagged by CFTC, Scanner, Trend · 5d after similar +0.1σ med 28↑28↓
+2. 2026-12-18 Technicals · EURJPY · Weekly Extreme count, low side · CONFLUENCE 99.9/100 · count p99.78 vs 232 prior bars · +2.6 sd in 1w · 10/19 studies in the outer 2%, all low, across 3 families · Donchian (55) p0.19 · also flagged by Trend · 5d after similar +0.1σ med 1↑0↓
+3. 2026-12-24 Technicals · XAGUSD · Daily Gap to prior 52w high / ATR · EXTREME LOW 98.8/100 · p0 vs 1244 prior bars · -2.7 sd in 1w · 3/19 studies in the outer 2%, all low, across 2 families · 5d after similar +0.1σ med 27↑19↓
+4. 2026-12-18 Technicals · CHFJPY · Weekly Extreme count, low side · CONFLUENCE 98.2/100 · count p99.1 vs 223 prior bars · +2.3 sd in 1m · 10/19 studies in the outer 2%, all low, across 3 families · Donchian (55) p0 · 5d after similar -1.9σ med 0↑1↓
+5. 2026-12-18 Technicals · CADCHF · Weekly Extreme count, high side · CONFLUENCE 96.5/100 · count p100 vs 209 prior bars · +4.1 sd in 1m · 9/19 studies in the outer 2%, all high, across 3 families · Supertrend gap / ATR p98.46
+6. 2026-12-18 Technicals · USDMXN · Weekly Extreme count, high side · CONFLUENCE 96.1/100 · count p100 vs 89 prior bars · +2.0 sd in 1m · 10/19 studies in the outer 2%, all high, across 3 families · MACD histogram / ATR p99.23 · also flagged by CFTC, Trend
+7. 2026-12-24 Analogs · VNQI · Past paths agree · 5 OF 5 ROSE 95.6/100 · 5 of 5 rose over the next 60 sessions, normally 53% of the time; median +10.9σ, spread 3.28 vs 5.12σ median (156 prior weeks)
+8. 2026-12-24 Technicals · EURINR · Daily SMA 50/200 · EXTREME LOW 95.3/100 · p0 vs 311 prior bars · -3.0 sd in 1m · 5/19 studies in the outer 2%, 4 low, across 2 families · 5d after similar -1.0σ med 0↑3↓
+9. 2026-12-24 Technicals · DXY · Weekly Cloud gap / ATR · EXTREME HIGH 94.9/100 · p100 vs 187 prior bars · +1.3 sd in 1w · 4/19 studies in the outer 2%, 3 high, across 3 families · also flagged by Analogs, CFTC, Trend · 5d after similar +1.3σ med 2↑0↓
+10. 2026-12-21 CFTC · ZAR · Legacy non-commercial · FLIP 92.0/100 · 3y net p5.8 (net short) · Mon vs Mon · long to short vs 2026-12-14 · 1w -5.0 sd · also flagged by Technicals, Trend · 5d after similar +0.9σ med 1↑0↓
+11. 2026-12-21 CFTC · SPX · Dealers · FLIP 90.2/100 · 3y net p75.5 (net short) · Mon vs Mon · bottom decile to middle vs 2026-12-14 · 1w +6.5 sd · also flagged by Trend · 5d after similar -1.5σ med 0↑2↓
+12. 2026-12-24 Analogs · CAC · Past paths agree · 5 OF 5 ROSE 88.1/100 · 5 of 5 rose over the next 60 sessions, normally 60% of the time; median +4.5σ, spread 1.44 vs 4.53σ median (156 prior weeks)
+13. 2026-12-24 Analogs · US2Y10Y · Past paths agree · 5 OF 5 FELL 82.7/100 · 5 of 5 fell over the next 60 sessions, normally 54% of the time; median -6.9σ, spread 4.79 vs 4.83σ median (156 prior weeks) · also flagged by Trend
+14. 2026-12-21 CFTC · RTY · Legacy commercial · SURGE 74.7/100 · 3y net p85.8 (net long) · Mon vs Mon · 1w +3.4 sd · 5d after similar +0.0σ med 15↑12↓
+15. 2026-12-21 CFTC · BOND · Asset managers · EXTREME LOW 74.2/100 · 3y net p0 (net long) · Mon vs Mon · 1w -1.4 sd · also flagged by Analogs, Scanner, Trend · 5d after similar -0.1σ med 68↑80↓
+16. 2026-12-23 Analogs · OMXH25 · Match distance · EXTREME LOW 74.1/100 · Closest 120-session gap 1.42 vs 2.15σ median (156 prior weeks), -3.0 sd in 1w · 5d after similar +0.1σ med 860↑721↓
+17. 2026-12-24 Vol · GLD 1M Vega · DROP 60.3/100 · tab floor · 1M IV 25.59% · p91.4 vs 4,341 prior observations · -0.9 sd in 1w · -2.2 sd in 1m
+18. 2026-12-24 Trend · AUDJPY · MA20−MA100 · EXTREME LOW 58.4/100 · tab floor · -4.73 ATR, 0.2 pctl vs 624 prior observations, -1.4 sd in 1m · 5d after similar +0.2σ med 82↑59↓
+19. 2026-12-24 Trend · US5Y30Y · MA20−MA100 · DROP 58.2/100 · tab floor · Momentum flipped up. -5.97 ATR, 11.3 pctl vs 1260 prior observations, -2.1 sd in 1w · 5d after similar +0.0σ med 28↑29↓
+20. 2026-12-24 Vol · RTY 1M Vega · DROP 57.2/100 · tab floor · 1M IV 16.62% · p12.6 vs 4,340 prior observations · -1.4 sd in 1w · -2.1 sd in 1m
