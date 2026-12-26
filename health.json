@@ -1,0 +1,4992 @@
+{
+ "schema": 1,
+ "checked_utc": "2026-12-26T22:20:13+00:00",
+ "checked_sgt": "2026-12-27 06:20",
+ "expected_session": "2026-12-24",
+ "status": "warn",
+ "tabs": [
+  {
+   "tab": "Technicals",
+   "branch": "technicals",
+   "status": "warn",
+   "as_of": "2026-12-24",
+   "expected": "2026-12-24",
+   "rows": 290,
+   "fresh": 238,
+   "stale": 44,
+   "stale_unexplained": [
+    "DE10Y 2026-12-03 (15 behind, retained)",
+    "DE2Y 2026-12-03 (15 behind, retained)",
+    "USDCNY 2026-12-24 (1 behind, source_lag)",
+    "USDTHB 2026-12-24 (1 behind, source_lag)",
+    "USDTWD 2026-12-24 (1 behind, source_lag)"
+   ],
+   "repair": null,
+   "late_close": 3,
+   "refresh": null
+  },
+  {
+   "tab": "Hybrid",
+   "branch": "hybrid",
+   "status": "warn",
+   "as_of": "2026-12-24",
+   "expected": "2026-12-24",
+   "rows": 111,
+   "fresh": 98,
+   "stale": 10,
+   "stale_unexplained": [
+    "USDCNY 2026-12-24 (1 behind, no_new_fx_observation)",
+    "USDTHB 2026-12-24 (1 behind, no_new_fx_observation)",
+    "USDTWD 2026-12-24 (1 behind, no_new_fx_observation)"
+   ],
+   "repair": null,
+   "late_close": 3,
+   "refresh": null
+  },
+  {
+   "tab": "Vol",
+   "branch": "vol",
+   "status": "warn",
+   "as_of": "2026-12-24",
+   "expected": "2026-12-24",
+   "rows": 631,
+   "fresh": 259,
+   "stale": 23,
+   "stale_unexplained": [
+    "AUDTHB 2026-12-24 (1 behind, no_new_fx_observation)",
+    "AUDTHB/range 2026-12-24 (1 behind, source_lag)",
+    "AUDTWD 2026-12-24 (1 behind, no_new_fx_observation)",
+    "AUDTWD/range 2026-12-24 (1 behind, source_lag)",
+    "COPPER 2026-12-23 (1 behind, source_lag)",
+    "EURTWD 2026-12-24 (1 behind, no_new_fx_observation)",
+    "EURTWD/range 2026-12-24 (1 behind, source_lag)",
+    "SGDTHB 2026-12-24 (1 behind, no_new_fx_observation)",
+    "SGDTHB/range 2026-12-24 (1 behind, source_lag)",
+    "SGDTWD 2026-12-24 (1 behind, no_new_fx_observation)",
+    "SGDTWD/range 2026-12-24 (1 behind, source_lag)",
+    "THBJPY 2026-12-24 (1 behind, no_new_fx_observation)",
+    "THBJPY/range 2026-12-24 (1 behind, source_lag)",
+    "TWDJPY 2026-12-24 (1 behind, no_new_fx_observation)",
+    "TWDJPY/range 2026-12-24 (1 behind, source_lag)",
+    "USDCNY 2026-12-24 (1 behind, no_new_fx_observation)",
+    "USDCNY/range 2026-12-24 (1 behind, source_lag)",
+    "USDTHB 2026-12-24 (1 behind, no_new_fx_observation)",
+    "USDTHB/range 2026-12-24 (1 behind, source_lag)",
+    "USDTWD 2026-12-24 (1 behind, no_new_fx_observation)",
+    "USDTWD/range 2026-12-24 (1 behind, source_lag)"
+   ],
+   "repair": null,
+   "late_close": 21,
+   "refresh": "vol.yml"
+  },
+  {
+   "tab": "Drivers",
+   "branch": "drivers",
+   "status": "warn",
+   "as_of": "2026-12-24",
+   "expected": "2026-12-24",
+   "rows": 210,
+   "fresh": 184,
+   "stale": 24,
+   "stale_unexplained": [
+    "DXY/model 2026-12-23 (1 behind, source_lag)",
+    "DXY/with/DIFF_EUR 2026-12-23 (1 behind, source_lag)",
+    "EURUSD/model 2026-12-23 (1 behind, source_lag)",
+    "EURUSD/with/DIFF_EUR 2026-12-23 (1 behind, source_lag)",
+    "USDCNY 2026-12-24 (1 behind, source_lag)",
+    "USDINR 2026-12-23 (1 behind, source_lag)",
+    "USDINR/model 2026-12-23 (1 behind, source_lag)",
+    "USDINR/with/BRENT 2026-12-23 (1 behind, source_lag)",
+    "USDINR/with/COPPER 2026-12-23 (1 behind, source_lag)",
+    "USDINR/with/DXY 2026-12-23 (1 behind, source_lag)",
+    "USDINR/with/GOLD 2026-12-23 (1 behind, source_lag)",
+    "USDINR/with/SOX 2026-12-23 (1 behind, source_lag)",
+    "USDINR/with/SPX 2026-12-23 (1 behind, source_lag)",
+    "USDINR/with/US2Y 2026-12-23 (1 behind, source_lag)",
+    "USDINR/with/UST10 2026-12-23 (1 behind, source_lag)",
+    "USDINR/with/VIX 2026-12-23 (1 behind, source_lag)",
+    "USDTWD 2026-12-24 (1 behind, source_lag)",
+    "USDTWD/with/USDCNY 2026-12-24 (1 behind, source_lag)",
+    "dollar/EUR/differential 2026-12-23 (1 behind, source_lag)",
+    "dollar/EUR/local2Y 2026-12-23 (1 behind, source_lag)",
+    "dollar/JPY/local2Y 2026-12-24 (1 behind, source_lag)",
+    "inputs/USDCNY 2026-12-24 (1 behind, source_lag)",
+    "inputs/USDINR 2026-12-23 (1 behind, source_lag)",
+    "inputs/USDTWD 2026-12-24 (1 behind, source_lag)"
+   ],
+   "repair": null,
+   "late_close": 24,
+   "refresh": "drivers.yml"
+  },
+  {
+   "tab": "Countries",
+   "branch": "countries",
+   "status": "warn",
+   "as_of": "2026-12-27",
+   "fetched_utc": "2026-12-26T20:55:54+00:00",
+   "expected": "2026-12-24",
+   "rows": 2850,
+   "ok": 2689,
+   "fetch_failed": 52,
+   "fetch_failed_by_country": {
+    "Australia": [
+     "broad_money_gdp: fetch failed (inputs missing today), shown value from 2026-11-30",
+     "broad_money_gdp_chg12m: fetch failed (inputs missing today), shown value from 2026-11-30",
+     "building_permits: fetch failed (HTTP 503), shown value from 2026-10-31",
+     "cb_assets_gdp: fetch failed (inputs missing today), shown value from 2026-12-16",
+     "construction_output: fetch failed (HTTP 503), shown value from 2026-09-30",
+     "core_cpi_mom: fetch failed (HTTP 503), shown value from 2026-09-30",
+     "core_cpi_yoy: fetch failed (HTTP 503), shown value from 2026-09-30",
+     "excess_money_growth: fetch failed (inputs missing today), shown value from 2026-09-30",
+     "exports: fetch failed (HTTP 503), shown value from 2026-10-31",
+     "hourly_earnings: fetch failed (HTTP 503), shown value from 2026-09-30",
+     "housing_starts: fetch failed (HTTP 503), shown value from 2026-06-30",
+     "monetary_base_gdp: fetch failed (inputs missing today), shown value from 2026-11-30"
+    ],
+    "Euro area": [
+     "current_account_gdp: fetch failed (Merged publisher history would go backwards), shown value from 2026-09-30"
+    ],
+    "France": [
+     "broad_money_headline_yoy: fetch failed (HTTP 403), shown value from None",
+     "m3_yoy: fetch failed (HTTP 403), shown value from None"
+    ],
+    "India": [
+     "last_rate_change: fetch failed (Upstream observation date went backwards), shown value from 2026-12-04"
+    ],
+    "Indonesia": [
+     "business_confidence: fetch failed (BI catalogue has no quarterly business-survey release), shown value from 2026-09-30",
+     "manufacturing_confidence: fetch failed (BI catalogue has no quarterly business-survey release), shown value from 2026-09-30"
+    ],
+    "Italy": [
+     "participation_rate: fetch failed (Upstream observation date went backwards), shown value from 2026-09-30"
+    ],
+    "New Zealand": [
+     "inflation_expectations: fetch failed (HTTP 403), shown value from 2026-11-17",
+     "narrow_money_yoy: fetch failed (HTTP 403), shown value from 2026-09-30",
+     "nowcast: fetch failed (HTTP 403), shown value from 2026-11-27",
+     "oecd_broad_money_yoy: fetch failed (HTTP 403), shown value from 2026-09-30",
+     "overnight_fix: fetch failed (HTTP 403), shown value from 2026-11-25",
+     "rates_curve_yield_10y: fetch failed (HTTP 403), shown value from 2026-11-26",
+     "rates_curve_yield_2y: fetch failed (HTTP 403), shown value from 2026-11-26",
+     "slope_2s10s: fetch failed (HTTP 403), shown value from 2026-11-26",
+     "yield_10y: fetch failed (HTTP 403), shown value from 2026-11-26",
+     "yield_2y: fetch failed (HTTP 403), shown value from 2026-11-26",
+     "yield_5y: fetch failed (HTTP 403), shown value from 2026-11-26"
+    ],
+    "Philippines": [
+     "broad_money_headline_yoy: fetch failed (HTTP 403), shown value from None",
+     "cb_balance_sheet_yoy: fetch failed (HTTP 403), shown value from None",
+     "credit_households_yoy: fetch failed (HTTP 403), shown value from None",
+     "current_account: fetch failed (HTTP 403), shown value from 2026-06-30",
+     "loan_to_deposit: fetch failed (HTTP 403), shown value from 2026-03-31",
+     "m1_yoy: fetch failed (HTTP 403), shown value from None",
+     "m2_yoy: fetch failed (HTTP 403), shown value from None",
+     "m3_yoy: fetch failed (HTTP 403), shown value from None",
+     "monetary_base_yoy: fetch failed (HTTP 403), shown value from None",
+     "next_meeting: fetch failed (HTTP 403), shown value from None"
+    ],
+    "South Africa": [
+     "base_less_broad: fetch failed (inputs missing today), shown value from 2026-10-31",
+     "monetary_base_3m_ann: fetch failed (inputs missing today), shown value from 2026-11-30",
+     "monetary_base_yoy: fetch failed (Upstream observation date went backwards), shown value from 2026-11-30"
+    ],
+    "South Korea": [
+     "foreign_equity_flow: fetch failed (HTTP 403), shown value from 2026-11-27"
+    ],
+    "Thailand": [
+     "employment_change: fetch failed (Merged publisher history would go backwards), shown value from 2026-11-30",
+     "participation_rate: fetch failed (HTTP 403), shown value from 2026-09-30",
+     "real_gdp_qoq: fetch failed (HTTP 502), shown value from 2026-09-30",
+     "real_gdp_yoy: fetch failed (HTTP 502), shown value from 2026-09-30"
+    ]
+   },
+   "overdue_prints": 32,
+   "overdue": [
+    "Australia/npl_ratio last 2026-03-31, next print due about 2026-09-14",
+    "Brazil/house_prices_monthly last 2026-06-30, next print due about 2026-09-14",
+    "Euro area/building_permits last 2026-08-31, next print due about 2026-11-15",
+    "France/air_passengers last 2026-04-30, next print due about 2026-07-15",
+    "Germany/air_passengers last 2026-05-31, next print due about 2026-08-15",
+    "Indonesia/cb_balance_sheet last 2026-07-31, next print due about 2026-10-15",
+    "Italy/air_passengers last 2026-05-31, next print due about 2026-08-15",
+    "Italy/hourly_earnings last 2026-07-31, next print due about 2026-10-15",
+    "Japan/foreign_bond_holdings last 2026-03-31, next print due about 2026-09-14",
+    "Japan/loan_to_deposit last 2026-03-31, next print due about 2026-09-14",
+    "Japan/npl_ratio last 2026-03-31, next print due about 2026-09-14",
+    "Malaysia/electricity_demand last 2026-06-30, next print due about 2026-09-14",
+    "Malaysia/electricity_supply last 2026-06-30, next print due about 2026-09-14",
+    "Malaysia/median_monthly_wages last 2026-06-30, next print due about 2026-09-14",
+    "Malaysia/monthly_earnings last 2026-06-30, next print due about 2026-09-14",
+    "Malaysia/wages last 2026-06-30, next print due about 2026-09-14",
+    "Mexico/loan_to_deposit last 2026-03-31, next print due about 2026-09-14",
+    "Mexico/npl_ratio last 2026-03-31, next print due about 2026-09-14",
+    "New Zealand/car_sales last 2026-06-30, next print due about 2026-09-14",
+    "Philippines/cb_balance_sheet last 2026-08-31, next print due about 2026-11-15",
+    "Philippines/npl_ratio last 2026-03-31, next print due about 2026-09-14",
+    "Singapore/electricity_generation last 2026-08-31, next print due about 2026-11-15",
+    "South Africa/house_prices_monthly last 2026-07-31, next print due about 2026-10-15",
+    "South Korea/car_sales last 2026-06-30, next print due about 2026-09-14",
+    "South Korea/cb_balance_sheet last 2026-08-31, next print due about 2026-11-15",
+    "South Korea/house_prices_monthly last 2026-08-31, next print due about 2026-11-15",
+    "Spain/air_passengers last 2026-06-30, next print due about 2026-09-14",
+    "Switzerland/air_passengers last 2026-06-30, next print due about 2026-09-14",
+    "Switzerland/loan_to_deposit last 2026-03-31, next print due about 2026-09-14",
+    "Switzerland/npl_ratio last 2026-03-31, next print due about 2026-09-14",
+    "Thailand/hourly_earnings_all last 2026-03-31, next print due about 2026-09-14",
+    "United Kingdom/compensation_per_employee last 2026-03-31, next print due about 2026-09-14"
+   ],
+   "market_stale_unexplained": [
+    "Australia/fx_detail/fx_intervention 2026-06-30 (125 behind, source_lag)",
+    "Australia/fx_detail/neer_daily 2026-12-21 (3 behind, source_lag)",
+    "Australia/markets/curve_2s10s 2026-11-30 (18 behind, source_lag)",
+    "Australia/markets/y2_less_policy 2026-11-30 (18 behind, source_lag)",
+    "Australia/rates_curve/overnight_fix 2026-12-23 (1 behind, source_lag)",
+    "Australia/rates_curve/overnight_less_policy 2026-12-23 (1 behind, source_lag)",
+    "Brazil/fx_detail/neer_daily 2026-12-21 (3 behind, source_lag)",
+    "Brazil/inflation/inflation_expectations 2026-12-18 (4 behind, source_lag)",
+    "Canada/fx_detail/neer_daily 2026-12-21 (3 behind, source_lag)",
+    "Canada/markets/y2_less_policy 2026-12-23 (1 behind, source_lag)",
+    "Canada/rates_curve/overnight_fix 2026-12-23 (1 behind, source_lag)",
+    "Canada/rates_curve/overnight_less_policy 2026-12-23 (1 behind, source_lag)",
+    "China/financial_conditions/financial_stress_index 2026-12-18 (5 behind, source_lag)",
+    "China/fx_detail/neer_daily 2026-12-21 (4 behind, source_lag)",
+    "Euro area/financial_conditions/financial_stress_index 2026-12-18 (4 behind, source_lag)",
+    "Euro area/fx_detail/neer_daily 2026-12-21 (3 behind, source_lag)",
+    "Euro area/markets/curve_2s10s 2026-12-23 (1 behind, source_lag)",
+    "Euro area/markets/spread_10y_ust 2026-12-23 (1 behind, source_lag)",
+    "Euro area/markets/y2_less_policy 2026-12-23 (1 behind, source_lag)",
+    "Euro area/markets/yield_10y 2026-12-23 (1 behind, source_lag)",
+    "Euro area/markets/yield_2y 2026-12-23 (1 behind, source_lag)",
+    "Euro area/rates_curve/overnight_fix 2026-12-23 (1 behind, source_lag)",
+    "Euro area/rates_curve/overnight_less_policy 2026-12-23 (1 behind, source_lag)",
+    "Euro area/rates_curve/rates_curve_yield_10y 2026-12-23 (1 behind, source_lag)",
+    "Euro area/rates_curve/rates_curve_yield_2y 2026-12-23 (1 behind, source_lag)"
+   ],
+   "repair": null
+  },
+  {
+   "tab": "CFTC",
+   "branch": "cftc",
+   "status": "warn",
+   "as_of": "2026-12-21",
+   "expected": "2026-12-21",
+   "generated_utc": "2026-12-26T03:15:15Z",
+   "missing": [],
+   "lagging": [
+    "NKY"
+   ],
+   "repair": null,
+   "note": "twice weekly since 16 Dec 2026: CFTC releases Monday positions on Wednesday and Wednesday positions on Friday, 15:30 New York; a US holiday moves a release"
+  },
+  {
+   "tab": "Trend",
+   "branch": "trend",
+   "status": "warn",
+   "as_of": "2026-12-24",
+   "expected": "2026-12-24",
+   "generated_utc": "2026-12-26T22:11:23+00:00",
+   "rows": 54,
+   "stale": [
+    "USDINR 2026-12-23",
+    "USDIDR 2026-12-23",
+    "EUR10Y_AAA 2026-12-23",
+    "SX5E 2026-12-23",
+    "US_DE_10Y 2026-12-23",
+    "SPX_UTEN 2026-12-23"
+   ],
+   "errors": [],
+   "repair": null,
+   "note": "FX labels dated by the oldest FX pair (a thin onshore pair one session behind is only listed); Asia closes and yields can lag a session"
+  },
+  {
+   "tab": "Alt data",
+   "branch": "alt",
+   "status": "warn",
+   "as_of": "2026-12-27",
+   "expected": null,
+   "generated_utc": "2026-12-26T21:01:49+00:00",
+   "stale": [
+    "indeed_us 2026-12-04",
+    "indeed_gb 2026-12-04",
+    "indeed_ca 2026-12-04",
+    "indeed_au 2026-12-04",
+    "indeed_de 2026-12-04",
+    "indeed_fr 2026-12-04",
+    "indeed_ie 2026-12-04",
+    "indeed_it 2026-12-04",
+    "indeed_es 2026-12-04",
+    "indeed_nl 2026-12-04",
+    "tw_orders unavailable"
+   ],
+   "repair": null,
+   "note": "each series has its own publisher lag; a series past it is listed, the job re-runs after 30 h"
+  },
+  {
+   "tab": "Asia flows",
+   "branch": "asiaflows",
+   "status": "ok",
+   "as_of": "2026-12-27",
+   "expected": null,
+   "generated_utc": "2026-12-26T18:52:38+00:00",
+   "stale": [],
+   "repair": null,
+   "note": "each series is checked against the latest print its publisher should have made (venue holidays included)"
+  },
+  {
+   "tab": "Next 2 days",
+   "branch": "nextdays",
+   "status": "ok",
+   "as_of": "2026-12-27",
+   "expected": null,
+   "generated_utc": "2026-12-26T21:05:18Z",
+   "rows": 27,
+   "stale": [],
+   "repair": null
+  },
+  {
+   "tab": "Seasonality",
+   "branch": "seasonality",
+   "status": "ok",
+   "as_of": "2026-12-24",
+   "expected": "2026-12-24",
+   "generated_utc": "2026-12-26T19:31:10+00:00",
+   "rows": 382,
+   "repair": null
+  },
+  {
+   "tab": "Moves",
+   "branch": "moves",
+   "status": "ok",
+   "as_of": "2026-12-24",
+   "expected": "2026-12-24",
+   "generated_utc": "2026-12-26T19:30:11+00:00",
+   "rows": 350,
+   "repair": null
+  },
+  {
+   "tab": "Analogs",
+   "branch": "analogs",
+   "status": "ok",
+   "as_of": "2026-12-26T09:22:10+00:00",
+   "expected": "2026-12-20T02:37:00+00:00",
+   "generated_utc": "2026-12-26T09:22:10+00:00",
+   "rows": 277,
+   "repair": null
+  },
+  {
+   "tab": "Technicals 4H",
+   "branch": "technicals-h4",
+   "status": "ok",
+   "as_of": "2026-12-26T01:47:15.330674+00:00",
+   "expected": "2026-12-25T16:20:13.590923+00:00",
+   "generated_utc": "2026-12-26T01:47:15.330674+00:00",
+   "rows": 108,
+   "repair": null
+  },
+  {
+   "tab": "Flows",
+   "branch": "flows",
+   "status": "warn",
+   "as_of": "2026-12-24",
+   "expected": "2026-12-26T12:37+00:00",
+   "generated_utc": "2026-12-26T22:11:17+00:00",
+   "rows": 2,
+   "stale": [
+    "Japan"
+   ],
+   "repair": null,
+   "refresh": "flows.yml"
+  },
+  {
+   "tab": "History",
+   "branch": "history",
+   "status": "warn",
+   "as_of": "2026-12-24",
+   "expected": "2026-12-24",
+   "rows": 960,
+   "stale": 38,
+   "failed": 41,
+   "repair": null,
+   "affected": 79,
+   "top_sources": {
+    "cfets": 36,
+    "bundesbank": 12,
+    "bnm": 9
+   },
+   "accepted_utc": "2026-12-26T19:25:13Z",
+   "coverage": {
+    "asof": "2026-12-24",
+    "at": "2026-12-26T18:48:09Z",
+    "n": 960,
+    "affected": 79,
+    "state": "matched",
+    "prior": "2026-12-26T17:40:08Z",
+    "before": 79,
+    "sources": {
+     "asianbondsonline": [
+      6,
+      6,
+      6
+     ],
+     "bnm": [
+      9,
+      9,
+      9
+     ],
+     "bundesbank": [
+      12,
+      12,
+      12
+     ],
+     "cfets": [
+      36,
+      36,
+      36
+     ],
+     "dukascopy": [
+      3,
+      3,
+      3
+     ],
+     "fred": [
+      3,
+      3,
+      3
+     ],
+     "rba": [
+      4,
+      4,
+      4
+     ],
+     "rbnz": [
+      1,
+      1,
+      1
+     ],
+     "tpex": [
+      4,
+      4,
+      4
+     ],
+     "westmetall": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "previous_windows": [
+    {
+     "asof": "2026-12-24",
+     "at": "2026-12-26T17:40:08Z",
+     "n": 960,
+     "affected": 79,
+     "state": "matched",
+     "prior": "2026-12-25T22:50:25Z",
+     "before": 79,
+     "sources": {
+      "asianbondsonline": [
+       6,
+       6,
+       6
+      ],
+      "bnm": [
+       9,
+       9,
+       9
+      ],
+      "bundesbank": [
+       12,
+       12,
+       12
+      ],
+      "cfets": [
+       36,
+       36,
+       36
+      ],
+      "dukascopy": [
+       3,
+       3,
+       3
+      ],
+      "fred": [
+       3,
+       3,
+       3
+      ],
+      "rba": [
+       4,
+       4,
+       4
+      ],
+      "rbnz": [
+       1,
+       1,
+       1
+      ],
+      "tpex": [
+       4,
+       4,
+       4
+      ],
+      "westmetall": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "asof": "2026-12-24",
+     "at": "2026-12-25T22:50:25Z",
+     "n": 960,
+     "affected": 79,
+     "state": "matched",
+     "prior": "2026-12-24T22:50:31Z",
+     "before": 45,
+     "sources": {
+      "asianbondsonline": [
+       0,
+       6,
+       null
+      ],
+      "bnm": [
+       9,
+       9,
+       9
+      ],
+      "bot": [
+       0,
+       0,
+       null
+      ],
+      "bundesbank": [
+       12,
+       12,
+       12
+      ],
+      "cboe": [
+       1,
+       0,
+       0
+      ],
+      "cfets": [
+       0,
+       36,
+       0
+      ],
+      "chinabond": [
+       0,
+       0,
+       null
+      ],
+      "csi": [
+       0,
+       0,
+       null
+      ],
+      "dtcc_swaps": [
+       1,
+       0,
+       null
+      ],
+      "dukascopy": [
+       3,
+       3,
+       3
+      ],
+      "ecb": [
+       1,
+       0,
+       0
+      ],
+      "fred": [
+       3,
+       3,
+       3
+      ],
+      "fx_cross": [
+       2,
+       0,
+       0
+      ],
+      "mof": [
+       0,
+       0,
+       null
+      ],
+      "rba": [
+       4,
+       4,
+       4
+      ],
+      "rbnz": [
+       1,
+       1,
+       1
+      ],
+      "source_blocked": [
+       0,
+       0,
+       null
+      ],
+      "tpex": [
+       0,
+       4,
+       null
+      ],
+      "westmetall": [
+       1,
+       1,
+       1
+      ],
+      "yahoo": [
+       2,
+       0,
+       null
+      ],
+      "yahoo_hourly": [
+       5,
+       0,
+       0
+      ],
+      "yahoo_japan": [
+       0,
+       0,
+       null
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "ny17": {
+  "session": "2026-12-24",
+  "status": "warn",
+  "complete": false,
+  "counts": {
+   "wide": 1,
+   "near": 0,
+   "match": 0,
+   "partial": 0,
+   "rolling": 0,
+   "holiday": 0,
+   "dates": 4,
+   "stale": 98
+  },
+  "alerts": 103,
+  "change_1w": null,
+  "daily": [],
+  "pairs": [
+   {
+    "id": "AUDCAD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDCHF",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDCNH",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDHKD",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDINR",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDJPY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDKRW",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDNOK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDNZD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDSEK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDSGD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDTHB",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDTWD",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "AUDUSD",
+    "status": "stale",
+    "prices": "near",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "B"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CADCHF",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CADJPY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CADNOK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CADSEK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CADSGD",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CHFJPY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CHFNOK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CHFSEK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CHFSGD",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "CNHJPY",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURAUD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURBRL",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURCAD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURCHF",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURCNH",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURDKK",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURGBP",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURHKD",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURHUF",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURINR",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURJPY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURKRW",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURMXN",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURNOK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURNZD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURPLN",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURSEK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURSGD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURTWD",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURUSD",
+    "status": "stale",
+    "prices": "near",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "B"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "EURZAR",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPAUD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPCAD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPCHF",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPCNH",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPINR",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPJPY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPNOK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPNZD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPSEK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPSGD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPUSD",
+    "status": "stale",
+    "prices": "near",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "B"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "GBPZAR",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "HKDJPY",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "INRJPY",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "KRWJPY",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "NOKJPY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "NOKSEK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "NZDCAD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "NZDCHF",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "NZDJPY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "NZDNOK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "NZDSEK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "NZDSGD",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "NZDUSD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "SEKJPY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "SGDCNH",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "SGDHKD",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "SGDINR",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "SGDJPY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "SGDKRW",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "SGDTHB",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "SGDTWD",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "THBJPY",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "TWDJPY",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDBRL",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDCAD",
+    "status": "stale",
+    "prices": "near",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "B"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDCHF",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDCNH",
+    "status": "stale",
+    "prices": "near",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "B"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDCNY",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDCZK",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDDKK",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDHKD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDHUF",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDIDR",
+    "status": "dates",
+    "prices": "match",
+    "different_dates": true,
+    "expected": "2026-12-23",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-23",
+      "state": "local",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-23",
+      "state": "local",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDILS",
+    "status": "dates",
+    "prices": "unverified",
+    "different_dates": true,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-23",
+      "state": "stale"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDINR",
+    "status": "dates",
+    "prices": "match",
+    "different_dates": true,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-23",
+      "state": "stale"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDJPY",
+    "status": "wide",
+    "prices": "wide",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "B"
+     }
+    },
+    "wide": [
+     [
+      "technicals",
+      "drivers"
+     ],
+     [
+      "history",
+      "drivers"
+     ]
+    ]
+   },
+   {
+    "id": "USDKRW",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDMXN",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDMYR",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDNOK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDPHP",
+    "status": "dates",
+    "prices": "unverified",
+    "different_dates": true,
+    "expected": "2026-12-23",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-23",
+      "state": "local"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDPLN",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDSEK",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDSGD",
+    "status": "stale",
+    "prices": "near",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "B"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDTHB",
+    "status": "stale",
+    "prices": "unverified",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDTWD",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "drivers": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   },
+   {
+    "id": "USDZAR",
+    "status": "stale",
+    "prices": "match",
+    "different_dates": false,
+    "expected": "2026-12-24",
+    "members": {
+     "technicals": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     },
+     "hybrid": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "vol": {
+      "d": "2026-12-24",
+      "state": "stale"
+     },
+     "history": {
+      "d": "2026-12-24",
+      "state": "ok",
+      "group": "A"
+     }
+    },
+    "wide": []
+   }
+  ],
+  "key_change": false,
+  "verified": [
+   "technicals",
+   "hybrid",
+   "vol",
+   "history",
+   "drivers"
+  ]
+ },
+ "failing_jobs": [],
+ "repairs": [
+  {
+   "sgt_date": "2026-12-27",
+   "utc": "2026-12-26T16:47:18+00:00",
+   "workflow": "flows.yml",
+   "result": "dispatched"
+  },
+  {
+   "sgt_date": "2026-12-27",
+   "utc": "2026-12-26T17:17:19+00:00",
+   "workflow": "flows.yml",
+   "result": "skipped: run completed since 2026-12-26T16:47:27Z"
+  },
+  {
+   "sgt_date": "2026-12-27",
+   "utc": "2026-12-26T18:17:22+00:00",
+   "workflow": "flows.yml",
+   "result": "skipped: run completed since 2026-12-26T17:49:20Z"
+  }
+ ],
+ "seen": {
+  "Alt data: behind (as of None, expected None) Check unavailable (HTTPError)": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Analogs: behind (as of None, expected None) Publication missing or invalid": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Asia flows: behind (as of None, expected None) Check unavailable (HTTPError)": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: behind (as of None, expected 2026-12-24) Check unavailable (HTTPError)": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: behind (as of None, expected 2026-12-24) Check unavailable (HTTPError)": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Flows: Japan behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "History: stale or unavailable series": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Hybrid: stale USDCNY": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Hybrid: stale USDTHB": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Hybrid: stale USDTWD": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Seasonality: behind (as of None, expected None) Publication missing or invalid": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Technicals 4H: behind (as of None, expected None) Publication missing or invalid": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Technicals: behind (as of None, expected 2026-12-24) Check unavailable (HTTPError)": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Trend: EUR10Y_AAA behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Trend: SPX_UTEN behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Trend: SX5E behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Trend: USDIDR behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Trend: USDINR behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Trend: US_DE_10Y behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: behind (as of None, expected 2026-12-24) Check unavailable (HTTPError)": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDCAD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDCHF stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDCNH stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDNZD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDSGD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDUSD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CADCHF stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CADJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CHFJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURAUD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURBRL stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURCAD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURCHF stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURCNH stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURGBP stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURHUF stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURINR stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURKRW stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURMXN stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURNOK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURNZD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURSEK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURSGD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURUSD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURZAR stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPAUD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPCAD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPCHF stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPNZD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPSGD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPUSD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPZAR stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: NOKJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: NOKSEK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: NZDCAD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: NZDCHF stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: NZDJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: NZDUSD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: SEKJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: SGDCNH stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: SGDJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDBRL stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDCAD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDCHF stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDCNH stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDCNY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDHUF stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDIDR dates": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDILS stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDINR stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDKRW stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDMXN stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDNOK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDPHP dates": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDSEK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDSGD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDTHB stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDTWD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDZAR stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: au_nsw_demand behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_au behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_ca behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_de behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_es behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_fr behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_gb behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_ie behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_it behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_nl behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: indeed_us behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/broad_money_gdp fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/broad_money_gdp_chg12m fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/building_permits fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/cb_assets_gdp fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/construction_output fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/core_cpi_mom fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/core_cpi_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/excess_money_growth fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/exports fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/hourly_earnings fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/housing_starts fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/monetary_base_gdp fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Australia/npl_ratio print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/employment fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/employment_change fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/house_prices_monthly print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/industrial_production fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/ppi fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/real_retail_sales fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/retail_sales fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/trade_balance fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/unemployment fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Brazil/wages fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Euro area/building_permits print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Euro area/current_account_gdp fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: France/air_passengers print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: France/broad_money_headline_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: France/m3_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Germany/air_passengers print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: India/equity_dividend_yield fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: India/equity_pe fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: India/equity_volatility fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: India/foreign_equity_flow fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: India/last_rate_change fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Indonesia/business_confidence fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Indonesia/cb_balance_sheet print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Indonesia/manufacturing_confidence fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Italy/air_passengers print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Italy/hourly_earnings print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Italy/lending_rate print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Italy/participation_rate fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Japan/foreign_bond_holdings print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Japan/loan_to_deposit print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Japan/npl_ratio print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Malaysia/electricity_demand print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Malaysia/electricity_supply print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Malaysia/median_monthly_wages print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Malaysia/monthly_earnings print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Malaysia/wages print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Mexico/loan_to_deposit print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Mexico/npl_ratio print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/car_sales print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/inflation_expectations fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/narrow_money_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/nowcast fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/oecd_broad_money_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/overnight_fix fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/rates_curve_yield_10y fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/rates_curve_yield_2y fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/slope_2s10s fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/yield_10y fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/yield_2y fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: New Zealand/yield_5y fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/broad_money_headline_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/cb_balance_sheet print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/cb_balance_sheet_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/credit_households_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/current_account fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/loan_to_deposit fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/m1_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/m2_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/m3_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/monetary_base_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/next_meeting fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Philippines/npl_ratio print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Singapore/electricity_generation print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Africa/base_less_broad fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Africa/house_prices_monthly print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Africa/monetary_base_3m_ann fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Africa/monetary_base_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/base_less_broad fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/broad_money_gdp fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/broad_money_gdp_chg12m fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/car_sales print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/cb_balance_sheet print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/employment_change fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/foreign_equity_flow fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/hourly_earnings fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/house_prices_monthly print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/monetary_base_3m_ann fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/monetary_base_gdp fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/monetary_base_gdp_chg12m fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/monetary_base_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/trade_balance fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: South Korea/wages fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Spain/air_passengers print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/air_passengers print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/core_cpi_3m_ann fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/core_cpi_mom fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/core_cpi_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/employment fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/employment_change fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/industrial_production fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/industrial_production_quarterly fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/loan_to_deposit print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/npl_ratio print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Switzerland/ppi fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Thailand/employment_change fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Thailand/hourly_earnings_all print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Thailand/participation_rate fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: United Kingdom/compensation_per_employee print overdue": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Australia/fx_detail/fx_intervention": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Australia/fx_detail/neer_daily": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Australia/markets/curve_2s10s": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Australia/markets/y2_less_policy": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Australia/rates_curve/overnight_fix": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Australia/rates_curve/overnight_less_policy": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Brazil/fx_detail/neer_daily": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Brazil/inflation/inflation_expectations": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Canada/fx_detail/neer_daily": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Canada/markets/y2_less_policy": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Canada/rates_curve/overnight_fix": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Canada/rates_curve/overnight_less_policy": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale China/financial_conditions/financial_stress_index": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale China/fx_detail/neer_daily": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/financial_conditions/financial_stress_index": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/fx_detail/neer_daily": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/markets/curve_2s10s": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/markets/spread_10y_ust": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/markets/y2_less_policy": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/markets/yield_10y": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/markets/yield_2y": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/rates_curve/overnight_fix": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/rates_curve/overnight_less_policy": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/rates_curve/rates_curve_yield_10y": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: stale Euro area/rates_curve/rates_curve_yield_2y": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Flows: behind (as of None, expected 2026-12-26T12:37+00:00) Flows receipt missing or invalid": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Moves: behind (as of None, expected None) Publication missing or invalid": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale DXY/model": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale DXY/with/DIFF_EUR": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale EURUSD/model": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale EURUSD/with/DIFF_EUR": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDCNY": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/model": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/with/BRENT": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/with/COPPER": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/with/DXY": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/with/GOLD": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/with/SOX": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/with/SPX": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/with/US2Y": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/with/UST10": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDINR/with/VIX": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDTWD": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale USDTWD/with/USDCNY": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale dollar/EUR/differential": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale dollar/EUR/local2Y": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale dollar/JPY/local2Y": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale inputs/USDCNY": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale inputs/USDINR": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Drivers: stale inputs/USDTWD": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Trend: behind (as of None, expected None) Check unavailable (HTTPError)": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDINR dates": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDJPY wide": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Technicals: stale DE10Y": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Technicals: stale DE2Y": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Technicals: stale USDCNY": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Technicals: stale USDTHB": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Technicals: stale USDTWD": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale AUDTHB": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale AUDTHB/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale AUDTWD": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale AUDTWD/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale COPPER": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale EURTWD": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale EURTWD/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale SGDTHB": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale SGDTHB/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale SGDTWD": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale SGDTWD/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale THBJPY": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale THBJPY/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale TWDJPY": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale TWDJPY/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale USDCNY": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale USDCNY/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale USDTHB": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale USDTHB/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale USDTWD": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Vol: stale USDTWD/range": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDHKD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDINR stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDKRW stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDNOK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDSEK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDTHB stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: AUDTWD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CADNOK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CADSEK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CADSGD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CHFNOK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CHFSEK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CHFSGD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: CNHJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURDKK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURHKD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURPLN stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: EURTWD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPCNH stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPINR stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPNOK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: GBPSEK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: HKDJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: INRJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: KRWJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: NZDNOK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: NZDSEK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: NZDSGD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: SGDHKD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: SGDINR stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: SGDKRW stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: SGDTHB stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: SGDTWD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: THBJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: TWDJPY stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDCZK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDDKK stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDHKD stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDILS dates": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDMYR stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "NY17: USDPLN stale": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "CFTC: behind (as of None, expected None) Check unavailable (HTTPError)": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Alt data: tw_orders behind": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Thailand/real_gdp_qoq fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  },
+  "Countries: Thailand/real_gdp_yoy fetch failing": {
+   "first": "2026-12-27",
+   "last": "2026-12-27"
+  }
+ },
+ "monitored": [
+  "Technicals",
+  "Hybrid",
+  "Vol",
+  "Drivers",
+  "Countries",
+  "CFTC",
+  "Trend",
+  "History",
+  "Alt data",
+  "Flows",
+  "Asia flows",
+  "Seasonality",
+  "Moves",
+  "Analogs",
+  "Next 2 days",
+  "Technicals 4H"
+ ],
+ "new_today": [
+  "Alt data: au_nsw_demand behind",
+  "Alt data: behind (as of None, expected None) Check unavailable (HTTPError)",
+  "Alt data: indeed_au behind",
+  "Alt data: indeed_ca behind",
+  "Alt data: indeed_de behind",
+  "Alt data: indeed_es behind",
+  "Alt data: indeed_fr behind",
+  "Alt data: indeed_gb behind",
+  "Alt data: indeed_ie behind",
+  "Alt data: indeed_it behind",
+  "Alt data: indeed_nl behind",
+  "Alt data: indeed_us behind",
+  "Alt data: tw_orders behind",
+  "Analogs: behind (as of None, expected None) Publication missing or invalid",
+  "Asia flows: behind (as of None, expected None) Check unavailable (HTTPError)",
+  "CFTC: behind (as of None, expected None) Check unavailable (HTTPError)",
+  "Countries: Australia/broad_money_gdp fetch failing",
+  "Countries: Australia/broad_money_gdp_chg12m fetch failing",
+  "Countries: Australia/building_permits fetch failing",
+  "Countries: Australia/cb_assets_gdp fetch failing",
+  "Countries: Australia/construction_output fetch failing",
+  "Countries: Australia/core_cpi_mom fetch failing",
+  "Countries: Australia/core_cpi_yoy fetch failing",
+  "Countries: Australia/excess_money_growth fetch failing",
+  "Countries: Australia/exports fetch failing",
+  "Countries: Australia/hourly_earnings fetch failing",
+  "Countries: Australia/housing_starts fetch failing",
+  "Countries: Australia/monetary_base_gdp fetch failing",
+  "Countries: Australia/npl_ratio print overdue",
+  "Countries: Brazil/employment fetch failing",
+  "Countries: Brazil/employment_change fetch failing",
+  "Countries: Brazil/house_prices_monthly print overdue",
+  "Countries: Brazil/industrial_production fetch failing",
+  "Countries: Brazil/ppi fetch failing",
+  "Countries: Brazil/real_retail_sales fetch failing",
+  "Countries: Brazil/retail_sales fetch failing",
+  "Countries: Brazil/trade_balance fetch failing",
+  "Countries: Brazil/unemployment fetch failing",
+  "Countries: Brazil/wages fetch failing",
+  "Countries: Euro area/building_permits print overdue",
+  "Countries: Euro area/current_account_gdp fetch failing",
+  "Countries: France/air_passengers print overdue",
+  "Countries: France/broad_money_headline_yoy fetch failing",
+  "Countries: France/m3_yoy fetch failing",
+  "Countries: Germany/air_passengers print overdue",
+  "Countries: India/equity_dividend_yield fetch failing",
+  "Countries: India/equity_pe fetch failing",
+  "Countries: India/equity_volatility fetch failing",
+  "Countries: India/foreign_equity_flow fetch failing",
+  "Countries: India/last_rate_change fetch failing",
+  "Countries: Indonesia/business_confidence fetch failing",
+  "Countries: Indonesia/cb_balance_sheet print overdue",
+  "Countries: Indonesia/manufacturing_confidence fetch failing",
+  "Countries: Italy/air_passengers print overdue",
+  "Countries: Italy/hourly_earnings print overdue",
+  "Countries: Italy/lending_rate print overdue",
+  "Countries: Italy/participation_rate fetch failing",
+  "Countries: Japan/foreign_bond_holdings print overdue",
+  "Countries: Japan/loan_to_deposit print overdue",
+  "Countries: Japan/npl_ratio print overdue",
+  "Countries: Malaysia/electricity_demand print overdue",
+  "Countries: Malaysia/electricity_supply print overdue",
+  "Countries: Malaysia/median_monthly_wages print overdue",
+  "Countries: Malaysia/monthly_earnings print overdue",
+  "Countries: Malaysia/wages print overdue",
+  "Countries: Mexico/loan_to_deposit print overdue",
+  "Countries: Mexico/npl_ratio print overdue",
+  "Countries: New Zealand/car_sales print overdue",
+  "Countries: New Zealand/inflation_expectations fetch failing",
+  "Countries: New Zealand/narrow_money_yoy fetch failing",
+  "Countries: New Zealand/nowcast fetch failing",
+  "Countries: New Zealand/oecd_broad_money_yoy fetch failing",
+  "Countries: New Zealand/overnight_fix fetch failing",
+  "Countries: New Zealand/rates_curve_yield_10y fetch failing",
+  "Countries: New Zealand/rates_curve_yield_2y fetch failing",
+  "Countries: New Zealand/slope_2s10s fetch failing",
+  "Countries: New Zealand/yield_10y fetch failing",
+  "Countries: New Zealand/yield_2y fetch failing",
+  "Countries: New Zealand/yield_5y fetch failing",
+  "Countries: Philippines/broad_money_headline_yoy fetch failing",
+  "Countries: Philippines/cb_balance_sheet print overdue",
+  "Countries: Philippines/cb_balance_sheet_yoy fetch failing",
+  "Countries: Philippines/credit_households_yoy fetch failing",
+  "Countries: Philippines/current_account fetch failing",
+  "Countries: Philippines/loan_to_deposit fetch failing",
+  "Countries: Philippines/m1_yoy fetch failing",
+  "Countries: Philippines/m2_yoy fetch failing",
+  "Countries: Philippines/m3_yoy fetch failing",
+  "Countries: Philippines/monetary_base_yoy fetch failing",
+  "Countries: Philippines/next_meeting fetch failing",
+  "Countries: Philippines/npl_ratio print overdue",
+  "Countries: Singapore/electricity_generation print overdue",
+  "Countries: South Africa/base_less_broad fetch failing",
+  "Countries: South Africa/house_prices_monthly print overdue",
+  "Countries: South Africa/monetary_base_3m_ann fetch failing",
+  "Countries: South Africa/monetary_base_yoy fetch failing",
+  "Countries: South Korea/base_less_broad fetch failing",
+  "Countries: South Korea/broad_money_gdp fetch failing",
+  "Countries: South Korea/broad_money_gdp_chg12m fetch failing",
+  "Countries: South Korea/car_sales print overdue",
+  "Countries: South Korea/cb_balance_sheet print overdue",
+  "Countries: South Korea/employment_change fetch failing",
+  "Countries: South Korea/foreign_equity_flow fetch failing",
+  "Countries: South Korea/hourly_earnings fetch failing",
+  "Countries: South Korea/house_prices_monthly print overdue",
+  "Countries: South Korea/monetary_base_3m_ann fetch failing",
+  "Countries: South Korea/monetary_base_gdp fetch failing",
+  "Countries: South Korea/monetary_base_gdp_chg12m fetch failing",
+  "Countries: South Korea/monetary_base_yoy fetch failing",
+  "Countries: South Korea/trade_balance fetch failing",
+  "Countries: South Korea/wages fetch failing",
+  "Countries: Spain/air_passengers print overdue",
+  "Countries: Switzerland/air_passengers print overdue",
+  "Countries: Switzerland/core_cpi_3m_ann fetch failing",
+  "Countries: Switzerland/core_cpi_mom fetch failing",
+  "Countries: Switzerland/core_cpi_yoy fetch failing",
+  "Countries: Switzerland/employment fetch failing",
+  "Countries: Switzerland/employment_change fetch failing",
+  "Countries: Switzerland/industrial_production fetch failing",
+  "Countries: Switzerland/industrial_production_quarterly fetch failing",
+  "Countries: Switzerland/loan_to_deposit print overdue",
+  "Countries: Switzerland/npl_ratio print overdue",
+  "Countries: Switzerland/ppi fetch failing",
+  "Countries: Thailand/employment_change fetch failing",
+  "Countries: Thailand/hourly_earnings_all print overdue",
+  "Countries: Thailand/participation_rate fetch failing",
+  "Countries: Thailand/real_gdp_qoq fetch failing",
+  "Countries: Thailand/real_gdp_yoy fetch failing",
+  "Countries: United Kingdom/compensation_per_employee print overdue",
+  "Countries: behind (as of None, expected 2026-12-24) Check unavailable (HTTPError)",
+  "Countries: stale Australia/fx_detail/fx_intervention",
+  "Countries: stale Australia/fx_detail/neer_daily",
+  "Countries: stale Australia/markets/curve_2s10s",
+  "Countries: stale Australia/markets/y2_less_policy",
+  "Countries: stale Australia/rates_curve/overnight_fix",
+  "Countries: stale Australia/rates_curve/overnight_less_policy",
+  "Countries: stale Brazil/fx_detail/neer_daily",
+  "Countries: stale Brazil/inflation/inflation_expectations",
+  "Countries: stale Canada/fx_detail/neer_daily",
+  "Countries: stale Canada/markets/y2_less_policy",
+  "Countries: stale Canada/rates_curve/overnight_fix",
+  "Countries: stale Canada/rates_curve/overnight_less_policy",
+  "Countries: stale China/financial_conditions/financial_stress_index",
+  "Countries: stale China/fx_detail/neer_daily",
+  "Countries: stale Euro area/financial_conditions/financial_stress_index",
+  "Countries: stale Euro area/fx_detail/neer_daily",
+  "Countries: stale Euro area/markets/curve_2s10s",
+  "Countries: stale Euro area/markets/spread_10y_ust",
+  "Countries: stale Euro area/markets/y2_less_policy",
+  "Countries: stale Euro area/markets/yield_10y",
+  "Countries: stale Euro area/markets/yield_2y",
+  "Countries: stale Euro area/rates_curve/overnight_fix",
+  "Countries: stale Euro area/rates_curve/overnight_less_policy",
+  "Countries: stale Euro area/rates_curve/rates_curve_yield_10y",
+  "Countries: stale Euro area/rates_curve/rates_curve_yield_2y",
+  "Drivers: behind (as of None, expected 2026-12-24) Check unavailable (HTTPError)",
+  "Drivers: stale DXY/model",
+  "Drivers: stale DXY/with/DIFF_EUR",
+  "Drivers: stale EURUSD/model",
+  "Drivers: stale EURUSD/with/DIFF_EUR",
+  "Drivers: stale USDCNY",
+  "Drivers: stale USDINR",
+  "Drivers: stale USDINR/model",
+  "Drivers: stale USDINR/with/BRENT",
+  "Drivers: stale USDINR/with/COPPER",
+  "Drivers: stale USDINR/with/DXY",
+  "Drivers: stale USDINR/with/GOLD",
+  "Drivers: stale USDINR/with/SOX",
+  "Drivers: stale USDINR/with/SPX",
+  "Drivers: stale USDINR/with/US2Y",
+  "Drivers: stale USDINR/with/UST10",
+  "Drivers: stale USDINR/with/VIX",
+  "Drivers: stale USDTWD",
+  "Drivers: stale USDTWD/with/USDCNY",
+  "Drivers: stale dollar/EUR/differential",
+  "Drivers: stale dollar/EUR/local2Y",
+  "Drivers: stale dollar/JPY/local2Y",
+  "Drivers: stale inputs/USDCNY",
+  "Drivers: stale inputs/USDINR",
+  "Drivers: stale inputs/USDTWD",
+  "Flows: Japan behind",
+  "Flows: behind (as of None, expected 2026-12-26T12:37+00:00) Flows receipt missing or invalid",
+  "History: stale or unavailable series",
+  "Hybrid: stale USDCNY",
+  "Hybrid: stale USDTHB",
+  "Hybrid: stale USDTWD",
+  "Moves: behind (as of None, expected None) Publication missing or invalid",
+  "NY17: AUDCAD stale",
+  "NY17: AUDCHF stale",
+  "NY17: AUDCNH stale",
+  "NY17: AUDHKD stale",
+  "NY17: AUDINR stale",
+  "NY17: AUDJPY stale",
+  "NY17: AUDKRW stale",
+  "NY17: AUDNOK stale",
+  "NY17: AUDNZD stale",
+  "NY17: AUDSEK stale",
+  "NY17: AUDSGD stale",
+  "NY17: AUDTHB stale",
+  "NY17: AUDTWD stale",
+  "NY17: AUDUSD stale",
+  "NY17: CADCHF stale",
+  "NY17: CADJPY stale",
+  "NY17: CADNOK stale",
+  "NY17: CADSEK stale",
+  "NY17: CADSGD stale",
+  "NY17: CHFJPY stale",
+  "NY17: CHFNOK stale",
+  "NY17: CHFSEK stale",
+  "NY17: CHFSGD stale",
+  "NY17: CNHJPY stale",
+  "NY17: EURAUD stale",
+  "NY17: EURBRL stale",
+  "NY17: EURCAD stale",
+  "NY17: EURCHF stale",
+  "NY17: EURCNH stale",
+  "NY17: EURDKK stale",
+  "NY17: EURGBP stale",
+  "NY17: EURHKD stale",
+  "NY17: EURHUF stale",
+  "NY17: EURINR stale",
+  "NY17: EURJPY stale",
+  "NY17: EURKRW stale",
+  "NY17: EURMXN stale",
+  "NY17: EURNOK stale",
+  "NY17: EURNZD stale",
+  "NY17: EURPLN stale",
+  "NY17: EURSEK stale",
+  "NY17: EURSGD stale",
+  "NY17: EURTWD stale",
+  "NY17: EURUSD stale",
+  "NY17: EURZAR stale",
+  "NY17: GBPAUD stale",
+  "NY17: GBPCAD stale",
+  "NY17: GBPCHF stale",
+  "NY17: GBPCNH stale",
+  "NY17: GBPINR stale",
+  "NY17: GBPJPY stale",
+  "NY17: GBPNOK stale",
+  "NY17: GBPNZD stale",
+  "NY17: GBPSEK stale",
+  "NY17: GBPSGD stale",
+  "NY17: GBPUSD stale",
+  "NY17: GBPZAR stale",
+  "NY17: HKDJPY stale",
+  "NY17: INRJPY stale",
+  "NY17: KRWJPY stale",
+  "NY17: NOKJPY stale",
+  "NY17: NOKSEK stale",
+  "NY17: NZDCAD stale",
+  "NY17: NZDCHF stale",
+  "NY17: NZDJPY stale",
+  "NY17: NZDNOK stale",
+  "NY17: NZDSEK stale",
+  "NY17: NZDSGD stale",
+  "NY17: NZDUSD stale",
+  "NY17: SEKJPY stale",
+  "NY17: SGDCNH stale",
+  "NY17: SGDHKD stale",
+  "NY17: SGDINR stale",
+  "NY17: SGDJPY stale",
+  "NY17: SGDKRW stale",
+  "NY17: SGDTHB stale",
+  "NY17: SGDTWD stale",
+  "NY17: THBJPY stale",
+  "NY17: TWDJPY stale",
+  "NY17: USDBRL stale",
+  "NY17: USDCAD stale",
+  "NY17: USDCHF stale",
+  "NY17: USDCNH stale",
+  "NY17: USDCNY stale",
+  "NY17: USDCZK stale",
+  "NY17: USDDKK stale",
+  "NY17: USDHKD stale",
+  "NY17: USDHUF stale",
+  "NY17: USDIDR dates",
+  "NY17: USDILS dates",
+  "NY17: USDILS stale",
+  "NY17: USDINR dates",
+  "NY17: USDINR stale",
+  "NY17: USDJPY stale",
+  "NY17: USDJPY wide",
+  "NY17: USDKRW stale",
+  "NY17: USDMXN stale",
+  "NY17: USDMYR stale",
+  "NY17: USDNOK stale",
+  "NY17: USDPHP dates",
+  "NY17: USDPLN stale",
+  "NY17: USDSEK stale",
+  "NY17: USDSGD stale",
+  "NY17: USDTHB stale",
+  "NY17: USDTWD stale",
+  "NY17: USDZAR stale",
+  "Seasonality: behind (as of None, expected None) Publication missing or invalid",
+  "Technicals 4H: behind (as of None, expected None) Publication missing or invalid",
+  "Technicals: behind (as of None, expected 2026-12-24) Check unavailable (HTTPError)",
+  "Technicals: stale DE10Y",
+  "Technicals: stale DE2Y",
+  "Technicals: stale USDCNY",
+  "Technicals: stale USDTHB",
+  "Technicals: stale USDTWD",
+  "Trend: EUR10Y_AAA behind",
+  "Trend: SPX_UTEN behind",
+  "Trend: SX5E behind",
+  "Trend: USDIDR behind",
+  "Trend: USDINR behind",
+  "Trend: US_DE_10Y behind",
+  "Trend: behind (as of None, expected None) Check unavailable (HTTPError)",
+  "Vol: behind (as of None, expected 2026-12-24) Check unavailable (HTTPError)",
+  "Vol: stale AUDTHB",
+  "Vol: stale AUDTHB/range",
+  "Vol: stale AUDTWD",
+  "Vol: stale AUDTWD/range",
+  "Vol: stale COPPER",
+  "Vol: stale EURTWD",
+  "Vol: stale EURTWD/range",
+  "Vol: stale SGDTHB",
+  "Vol: stale SGDTHB/range",
+  "Vol: stale SGDTWD",
+  "Vol: stale SGDTWD/range",
+  "Vol: stale THBJPY",
+  "Vol: stale THBJPY/range",
+  "Vol: stale TWDJPY",
+  "Vol: stale TWDJPY/range",
+  "Vol: stale USDCNY",
+  "Vol: stale USDCNY/range",
+  "Vol: stale USDTHB",
+  "Vol: stale USDTHB/range",
+  "Vol: stale USDTWD",
+  "Vol: stale USDTWD/range"
+ ]
+}
