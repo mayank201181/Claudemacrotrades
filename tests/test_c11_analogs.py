@@ -74,6 +74,43 @@ def test_continuation_spread_captures_different_paths_with_identical_endpoints()
     assert scanner._match(tape, refs, 0).dispersion == pytest.approx(np.sqrt(16 / 60))
 
 
+def test_agreement_needs_one_direction_and_tight_paths_and_carries_the_usual_odds():
+    values, segment = np.zeros((400, 1)), np.zeros(400, int)
+    tape = SimpleNamespace(values=values, multiplier=np.ones((400, 1)), segment=segment)
+    refs = np.arange(0, 350, 70)
+    prior = [("w", dict(dispersion=d)) for d in (2., 3., None, 4., 9.)]  # the last is the current week
+    for j, end in zip(refs, (4, 5, 6, 7, 8)):
+        values[j + 1:j + 61, 0] = np.linspace(0, end, 60)
+    up = scanner._match(tape, refs, 0)
+    assert (up.up, up.down, up.move) == (5, 0, 6) and up.strength == pytest.approx(6 / up.dispersion)
+    assert scanner._agree(up, prior)
+    assert not scanner._agree(up, [("w", dict(dispersion=.1))] * 3)  # same way, but not close together
+    values *= -1
+    down = scanner._match(tape, refs, 0)
+    assert (down.up, down.down) == (0, 5) and scanner._agree(down, prior)
+    values[refs[0] + 60, 0] = 1
+    assert not scanner._agree(scanner._match(tape, refs, 0), prior)
+    assert not scanner._agree(scanner._match(SimpleNamespace(values=values * 0, multiplier=tape.multiplier), refs, 0), prior)
+
+    climb = SimpleNamespace(values=np.arange(200.)[:, None], segment=np.repeat([0, 1], 100))
+    climb.values[100:, 0] *= -1  # rises before the break, falls after it, and nothing is measured across it
+    assert scanner._usual(climb) == (50, 50)
+
+
+def test_an_agreeing_market_is_shown_as_such_and_only_once(monkeypatch):
+    series = _bars().SPX
+    chart = packed.compact(paths.daily(series.to_frame(), {"SPX": "%"}), series)
+    day = str(series.index[-1].date())
+    item = dict(symbol="SPX", packed=True, expected=day, clock="US")
+    idx = dict(as_of=day, cutoff=day + "T23:00:00+00:00", clocks={"US": [[0, day]]})
+    assert all(r["x"]["metric"] != "agreement" for r in scanner.asset_rows(idx, item, chart))
+    monkeypatch.setattr(scanner, "_agree", lambda now, stats: True)
+    found, = scanner.asset_rows(idx, item, chart)
+    assert found["x"]["metric"] == "agreement" and found["label"] == "SPX · Past paths agree"
+    assert found["signal"].startswith("5 OF 5 ") and 0 <= found["x"]["usual"] <= 100
+    assert f"normally {found['x']['usual']:.0f}% of the time" in found["reason"]
+
+
 def test_turnover_ignores_small_date_drift_and_order_changes():
     old = scanner.Match((50, 150, 250, 350, 450), 1, 1)
     now = scanner.Match((480, 279, 49, 157, 650), 1, 1)

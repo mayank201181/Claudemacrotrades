@@ -1,4 +1,4 @@
-"""Weekly changes in the fidelity and agreement of the Asset tab's default matches.
+"""Weekly changes in the fidelity and agreement of the Asset tab's default matches, and the matches that agree now.
 
 Read only the verified, unrestricted chart books. Keep the exact displayed
 ranks at the reference close. Reconstruct earlier weekly searches from the
@@ -35,6 +35,10 @@ class Match:
     refs: tuple[int, ...]
     distance: float
     dispersion: float
+    up: int = 0    # how many of the five were higher after 60 sessions
+    down: int = 0
+    move: float = 0.0    # median of the five 60-session moves, in daily sigma
+    strength: float | None = None  # average 60-session move against the spread of the paths
 
 
 def _leads(tape):
@@ -92,8 +96,38 @@ def _match(tape, refs, distance):
     # of the reference. Measure their spread at every offset through +60.
     v = tape.values[:, 0]
     moves = v[refs[:, None] + np.arange(1, FORWARD + 1)] - v[refs, None]
-    spread = np.var(moves * tape.multiplier[refs], axis=0)
-    return Match(tuple(refs.tolist()), distance, float(np.sqrt(np.mean(spread))))
+    moves = moves * tape.multiplier[refs]
+    dispersion = float(np.sqrt(np.mean(np.var(moves, axis=0))))
+    end = moves[:, -1]
+    strength = float(abs(np.mean(end)) / dispersion) if dispersion > 1e-9 else None
+    return Match(tuple(refs.tolist()), distance, dispersion, int((end > 0).sum()), int((end < 0).sum()),
+                 float(np.median(end)), strength)
+
+
+def _usual(tape):
+    """Percent of all this market's 60-session windows that rose, and that fell. The odds to hold five of five against."""
+    v = tape.values[:, 0]
+    move = (v[FORWARD:] - v[:-FORWARD])[tape.segment[FORWARD:] == tape.segment[:-FORWARD]]
+    return 100 * float(np.mean(move > 0)), 100 * float(np.mean(move < 0))
+
+
+def _agree(now, stats):
+    """All five periods went the same way, with paths closer together than this market's median week."""
+    usual = _typical(stats, "dispersion")
+    same = now.up == TOP or now.down == TOP
+    return same and now.strength is not None and usual is not None and now.dispersion < usual
+
+
+def _typical(stats, metric):
+    """Median of the prior weeks, without the current one."""
+    return median(values) if (values := [vs[metric] for _, vs in stats[:-1] if vs[metric] is not None]) else None
+
+
+def _agreed(x):
+    """The market's own odds stand beside the count: five rises mean less where most such spells are rises."""
+    way = "rose" if x["up"] else "fell"
+    return (f"{TOP} of {TOP} {way} over the next {FORWARD} sessions, normally {x['usual']:.0f}% of the time; median "
+            f"{x['move']:+.1f}σ, spread {x['spread']:.2f} vs {x['usual_spread']:.2f}σ median ({x['n']} prior weeks)")
 
 
 def _weekly(tape, current):
@@ -125,6 +159,7 @@ def _metrics(points):
     for (_, prior), (day, now) in zip(points, points[1:]):
         yield day, dict(distance=now.distance if now else None,
                         dispersion=now.dispersion if now else None,
+                        agreement=now.strength if now else None,
                         turnover=len(_new(now, prior)) if now and prior else None)
 
 
@@ -173,14 +208,18 @@ def asset_rows(index, item, book):
     extra = dict(instrument=symbol, win=str(WINDOW), method="vol", forward=str(FORWARD))
     if len(slots) > 1:
         extra["stale_after"] = datetime.fromtimestamp(slots[1][0], timezone.utc).isoformat()
+    # Owner 26 Dec 2026: an analog matters when the past paths agree. Such a row stands for its market, so that
+    # a reading on the matches themselves cannot take its place.
+    metrics = (("agreement", "Past paths agree"),) if _agree(latest, stats) else (
+        ("distance", "Match distance"), ("turnover", "Episode turnover"), ("dispersion", "Path disagreement"))
     out = []
-    for metric, name in (("distance", "Match distance"), ("turnover", "Episode turnover"),
-                         ("dispersion", "Path disagreement")):
+    for metric, name in metrics:
         history = [(stamp, vs[metric]) for stamp, vs in stats[:-1]]
         value = stats[-1][1][metric]
         row = score(value, history, tab="analogs", item_id=symbol, label=f"{symbol} · {name}",
                     obs_date=day, as_of=index["as_of"], age=age,
                     stale=day < item["expected"], lags=(1, 4), min_n=MIN_PRIOR,
+                    signal=f"{TOP} OF {TOP} {'ROSE' if latest.up else 'FELL'}" if metric == "agreement" else None,
                     x=dict(extra, metric=metric))
         if not row or not row["signal"]:
             continue
@@ -190,7 +229,12 @@ def asset_rows(index, item, book):
             row["x"].update(prior_date=previous_day,
                             new_dates=[str(dates[i]) for i in _new(latest, previous)],
                             changed_dates=len(set(latest.refs) - set(previous.refs)))
-        row["reason"] = _reason(metric, value, typical, row)
+        if metric == "agreement":
+            row["x"].update(up=latest.up, usual=round(_usual(tape)[0 if latest.up else 1], 1), move=round(latest.move, 6),
+                            spread=round(latest.dispersion, 6), usual_spread=round(_typical(stats, "dispersion"), 6))
+            row["reason"] = _agreed(row["x"])
+        else:
+            row["reason"] = _reason(metric, value, typical, row)
         out.append(row)
     return out
 

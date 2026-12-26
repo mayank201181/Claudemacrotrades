@@ -108,6 +108,11 @@
   function analogs(r) {
     const m = market(r), {metric} = r.x, up = ['EXTREME HIGH','SURGE'].includes(r.signal), fast = moved(r);
     const over = change(r, 'four weeks').over;
+    if (metric === 'agreement') {
+      const way = r.x.up ? 'rise' : 'fall';
+      return `All five past periods most like ${of(m)} recent chart were followed by a ${way} over the next 60 sessions. ` +
+        `For comparison, any 60 sessions in this market end in a ${way} about ${Math.round(r.x.usual)}% of the time.`;
+    }
     if (metric === 'dispersion') {
       const five = `The five past periods most like ${of(m)} recent chart`;
       if (fast) return `${five} now ${up ? 'disagree much more' : 'agree much more'} about the next 60 sessions than they did ` +
