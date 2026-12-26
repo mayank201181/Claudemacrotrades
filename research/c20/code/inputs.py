@@ -14,6 +14,8 @@ from urllib3.util.retry import Retry
 
 import asia
 import krin
+import calendar_audit
+import regionals
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE, TABLES = ROOT / ".cache", ROOT / "tables"
@@ -195,6 +197,7 @@ def build():
     inv = krin.get_investing()
     inv["time_utc"] = pd.to_datetime(inv.DateTime,utc=True) + pd.Timedelta(hours=4)
     inv = inv.rename(columns={"Actual":"actual","Forecast":"consensus"})
+    added = regionals.load()
     for name, spec in (EVENTS | INPUTS).items():
         ccy, ff_name, tv_name = spec[:3]
         country = ccy[:2]
@@ -255,6 +258,8 @@ def build():
         else:
             tv = tv.loc[~tv.period.isin(ff.period)]
         data = pd.concat([ff[FIELDS], tv[FIELDS]],ignore_index=True).sort_values("time_utc")
+        if name in ("us_dallas", "dallas", "kc"):
+            data = regionals.fill(data, added, name, issues)
         if name in EVENTS:
             targets.append(data.rename(columns={"series":"release"}))
         elif name == "adp_week":
@@ -264,11 +269,20 @@ def build():
     kt, kx = krin.build()
     targets.append(kt)
     t = pd.concat(targets, ignore_index=True).sort_values(["release","time_utc"]).reset_index(drop=True)
+    adp = calendar_audit.early_us(t, adp, issues)
+    calendar_audit.japan(t, issues)
+    t = t.sort_values(["release","time_utc"]).reset_index(drop=True)
     claims = t.loc[t.release.eq("us_claims")].copy()
     inputs.extend([_adp(adp,claims),_state_breadth(claims),asia.build(),kx])
     x = pd.concat(inputs, ignore_index=True).sort_values(["series","time_utc"]).reset_index(drop=True)
     if t.duplicated(["release","period"]).any():
         raise ValueError(t[t.duplicated(["release","period"],keep=False)])
+    assert set(t.release.unique()) == set(EVENTS)
+    d = x[x.series.eq("dallas")].set_index("period")
+    dd = t[t.release.eq("us_dallas") & t.actual.notna()].set_index("period")
+    assert len(dd) == len(d) == 143
+    for col in ("time_utc","actual","consensus"):
+        pd.testing.assert_series_equal(dd[col],d[col])
     assert not x.duplicated(["series","period","time_utc"]).any()
     assert x.time_utc.max() <= ASOF
     assert t.loc[t.actual.isna()].shape[0]==len(EVENTS)
@@ -276,6 +290,7 @@ def build():
     live = pd.DataFrame(current,columns=["release","time_utc","singapore","reference","consensus",
                                         "last","agency","calendar_id","snapshot_utc"])
     assert set(t.loc[t.actual.isna(),"time_utc"]) == set(live.time_utc)
+    live = calendar_audit.check_week(live, t, ASOF)
     live.sort_values("time_utc").to_csv(TABLES/"calendar.csv",index=False)
     pd.DataFrame(checks,columns=["release","second_source","paired","same_minute","within_15m",
         "print_pairs","prints_agree","forecast_pairs","forecasts_agree"]).to_csv(TABLES/"crosscheck.csv",index=False)

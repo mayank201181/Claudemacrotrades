@@ -1,10 +1,12 @@
-"""Dated Japan production and retail inputs plus China's weekly logistics survey.
+"""Dated supplementary calendar data and Chinese weekly logistics reports.
 
-This module constructs ex-ante inputs only. No target outcomes enter their values.
+Keep the JP first-print audit separate from ex-ante inputs. No target outcomes
+enter the inputs supplied by build().
 """
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import re
 import struct
@@ -16,6 +18,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from asia_calendar import check_early_firsts, export_firsts
 from krin import get_investing
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,7 +68,10 @@ def _jp() -> pd.DataFrame:
                                  format="%b %Y").dt.strftime("%Y-%m")
     b["consensus"] = b.forecast.astype(float)
     b["source"] = "TV 456d79b • " + b.source
-    return pd.concat(parts + [b[COLUMNS]], ignore_index=True)
+    exports = b.series.eq("jp_exports")
+    (ROOT / "tables").mkdir(exist_ok=True)
+    recent = export_firsts(b.loc[exports, COLUMNS], _ff_capture(), _pinned, ROOT / "tables")
+    return pd.concat(parts + [b.loc[~exports, COLUMNS], recent[COLUMNS]], ignore_index=True)
 
 
 def _pinned(name, url, sha) -> bytes:
@@ -76,8 +82,16 @@ def _pinned(name, url, sha) -> bytes:
         session = requests.Session()
         retry = Retry(total=4, backoff_factor=0.5, status_forcelist=[429, 500, 502, 503, 504])
         session.mount("https://", HTTPAdapter(max_retries=retry))
-        res = session.get(url, timeout=45)
-        res.raise_for_status()
+        # The raw host can return transient 503s. Both URLs refer to the same Git blob.
+        owner, repo, commit, file = url.removeprefix("https://raw.githubusercontent.com/").split("/", 3)
+        try:
+            res = requests.get(url, timeout=22)
+            res.raise_for_status()
+        except requests.RequestException:
+            api = f"https://api.github.com/repos/{owner}/{repo}/contents/{file}"
+            res = session.get(api, params={"ref": commit},
+                              headers={"Accept": "application/vnd.github.raw+json"}, timeout=45)
+            res.raise_for_status()
         data = res.content
     if hashlib.sha256(data).hexdigest() != sha:
         raise ValueError(f"Unexpected digest for {name}")
@@ -196,6 +210,132 @@ def _cn() -> pd.DataFrame:
     return result[COLUMNS]
 
 
+# Same-week archived calendars, downloaded by immutable GitHub revision.
+# Name, commit SHA, byte digest and release calendar month (Japan).
+JP_ARCHIVES = (
+    ("fxtime_2026-06-30", "156daf2b312f28239453e2d58c617ea05e1e1b3b",
+     "497637a2c2aa4286b8068996a680501e1944e4c3909ab55cfa55b15f95c3d797", "2026-06"),
+    ("fxtime_2026-07-31", "e03a3562abc550045c9f89cd9f3466c1eb1c7b47",
+     "55f532dd3ad5bb4f66bc3d3c3a719eb06c19b1645dea8a6e1ce145e5eb86ef57", "2026-07"),
+    ("fxtime_2026-09-02", "c6687010f3df48b40932d31c518bfceb6125d172",
+     "a752a222a44e088080cea83a6d1ed2317f2538056887cdfc4465822b0a7154b7", "2026-08"),
+    ("fxtime_2026-09-30", "0584c51c1e1a4f5bba938c030ca368818bfc663e",
+     "52d06b3315744da9990c09093ddc89d55df668e47c3dc6833895819f6d120906", "2026-09"),
+    ("qfx_2026-12-02", "883327758eacda1be5f2c8a69f655f1fde824fa8",
+     "62fe9892a799fc3f264b78a64e8997bbe57d3c37b15e9ae80eb94014fcd68051", "2026-11"),
+)
+
+
+FF_CAPTURE = ("https://raw.githubusercontent.com/tut-svaga/mvp_xauusd_bot/"
+           "ca6c40cc458c58ed61fea89ff48b0193caa69d1a/data/forex_factory_cache.csv")
+
+
+def _ff_capture() -> pd.DataFrame:
+    raw = _pinned("tuts_forex_factory_cache.csv", FF_CAPTURE,
+                  "88fc22f9dabba5b85f6496b3b7f56877edc71484cb5c9dec147c0a38b0a004fd")
+    return pd.read_csv(io.BytesIO(raw), usecols=range(6))
+
+
+def _ff_supplement() -> pd.DataFrame:
+    """Second FF capture. Its UTC label actually describes an EET/EEST wall clock."""
+    capture = _ff_capture()
+    main = pd.read_csv(CACHE / "ff.csv", header=None, usecols=range(6), names=capture.columns)
+    main["time_utc"] = pd.to_datetime(main.DateTime, utc=True)
+    gaps = []
+    for event, series, currency, overlap in [
+        ("Prelim Industrial Production m/m", "jp_ip", "JPY", 13),
+        ("Retail Sales y/y", "jp_retail", "JPY", 13),
+        ("Manufacturing PMI", None, "CNY", 19),
+        ("Non-Manufacturing PMI", None, "CNY", 19),
+    ]:
+        def subset(frame):
+            return frame[(frame.Currency == currency) & (frame.Event == event) & frame.Actual.notna()]
+
+        a = subset(capture).copy()
+        wall = pd.to_datetime(a.DateTime.str[:19])
+        a["time_utc"] = wall.dt.tz_localize("Europe/Helsinki").dt.tz_convert("UTC")
+        reference = subset(main)[["time_utc", "Actual", "Forecast"]]
+        check = a.merge(reference, on="time_utc", suffixes=("", "_main"), validate="one_to_one")
+        if (len(check) != overlap or not check.Actual.eq(check.Actual_main).all()
+                or not check.Forecast.eq(check.Forecast_main).all()):
+            raise ValueError(f"Inconsistent FF timestamps or values for {event}")
+        local = a.time_utc.dt.tz_convert("Asia/Tokyo" if series else "Asia/Hong_Kong")
+        if not local.dt.strftime("%H:%M").eq("08:50" if series else "09:30").all():
+            raise ValueError(f"Unverified local clock for {event}")
+        if series:
+            a["period"] = (local.dt.tz_localize(None).dt.to_period("M") - 1).astype(str)
+            a["series"] = series
+            a["actual"] = a.Actual.str.rstrip("%").astype(float)
+            a["consensus"] = a.Forecast.str.rstrip("%").astype(float)
+            a["source"], a["url"] = "FF ca6c40c", FF_CAPTURE
+            gaps.append(a.loc[~a.time_utc.isin(reference.time_utc), COLUMNS + ["url"]])
+    firsts = pd.concat(gaps, ignore_index=True)
+    (ROOT / "tables").mkdir(exist_ok=True)
+    check_early_firsts(firsts, capture, _pinned, ROOT / "tables")
+    return firsts
+
+
+def first_print_overrides() -> pd.DataFrame:
+    """Return FF first prints and FF medians. The caller retains TV medians where available."""
+    rows = []
+    for name, commit, sha, month in JP_ARCHIVES:
+        ff = name.startswith("qfx")
+        repo = "QuarkFX/forex-economic-calendar" if ff else "catchymangos/-trmnl-fxstreet-calendar"
+        file = "output/forexfactory_21days.json" if ff else "docs/calendar.json"
+        url = f"https://raw.githubusercontent.com/{repo}/{commit}/{file}"
+        archive = json.loads(_pinned(name + ".json", url, sha))
+        titles = ({"Prelim Industrial Production m/m": "jp_ip", "Retail Sales y/y": "jp_retail"}
+                  if ff else {"Industrial Production (MoM)": "jp_ip", "Retail Trade (YoY)": "jp_retail"})
+        snapshot = pd.Period(month, freq="M")
+        source = ("QuarkFX FF " if ff else "FXStreet ") + commit[:7]
+        for event in (archive["events"] if ff else archive):
+            title = event["title" if ff else "name"]
+            if title not in titles or event["country"] != ("JPY" if ff else "JP"):
+                continue
+            when = pd.Timestamp(event["datetime" if ff else "date_utc"])
+            tokyo = when.tz_convert("Asia/Tokyo")
+            if tokyo.strftime("%Y-%m") != month or tokyo.day < 20 or tokyo.strftime("%H:%M") != "08:50":
+                continue
+            actual = float(event["actual"].rstrip("%"))
+            survey = float(event["forecast" if ff else "consensus"].rstrip("%"))
+            rows.append([titles[title], when, str(snapshot - 1), actual, survey, source, url])
+    archive = pd.DataFrame(rows, columns=COLUMNS + ["url"])
+    if archive.duplicated(["series", "period"]).any() or len(archive) != 2 * len(JP_ARCHIVES):
+        raise ValueError("Incomplete weekly Japan archive")
+    supplements = _ff_supplement()
+    fx = archive[archive.source.str.startswith("FXStreet")]
+    identifiers = ["series", "time_utc", "period"]
+    checked = supplements.merge(fx, on=identifiers, validate="one_to_one")
+    if len(checked) != 8 or not checked.actual_x.eq(checked.actual_y).all():
+        raise ValueError("Inconsistent FF and FXStreet Japan first prints")
+    out = pd.concat([supplements, archive[archive.source.str.startswith("QuarkFX")]],
+                    ignore_index=True).sort_values(["time_utc", "series"])
+    if out.duplicated(["series", "period"]).any() or len(out) != 14:
+        raise ValueError("Unexpected FF Japan supplements")
+    staged = pd.read_csv(CACHE / "nonus.csv")
+    staged = staged.loc[(staged.country == "JP") & staged.title.isin(
+        ["Retail Sales YoY", "Industrial Production MoM Prel"])].copy()
+    staged["series"] = staged.title.map(
+        {"Retail Sales YoY": "jp_retail", "Industrial Production MoM Prel": "jp_ip"})
+    staged["time_utc"] = pd.to_datetime(staged.date, utc=True)
+    paired = out.merge(staged[["time_utc", "series", "actual", "forecast"]], how="left",
+                       on=["time_utc", "series"], suffixes=("", "_tv"), validate="one_to_one")
+    if not paired.actual_tv.isna().eq(paired.period.isin(["2026-02", "2026-03"])).all():
+        raise ValueError("Japan event mismatch")
+    paired = paired.merge(fx[identifiers + ["consensus", "url"]], how="left",
+                          on=identifiers, suffixes=("", "_fxstreet"), validate="one_to_one")
+    paired["survey_used"] = np.where(paired.actual_tv.isna(), "FF", "TV")
+    paired["print_minus_staged_pp"] = (paired.actual - paired.actual_tv).round(3)
+    paired["ff_minus_staged_forecast_pp"] = (paired.consensus - paired.forecast).round(3)
+    paired["fxstreet_minus_staged_forecast_pp"] = (paired.consensus_fxstreet - paired.forecast).round(3)
+    (ROOT / "tables").mkdir(exist_ok=True)
+    paired[identifiers + ["source", "survey_used", "print_minus_staged_pp",
+                          "ff_minus_staged_forecast_pp", "fxstreet_minus_staged_forecast_pp",
+                          "url", "url_fxstreet"]].to_csv(
+                ROOT / "tables" / "asia_first_prints.csv", index=False)
+    return out[COLUMNS]
+
+
 def _flash() -> pd.DataFrame:
     """Supplement the missing US flash manufacturing print with timestamped news."""
     url = ("https://raw.githubusercontent.com/448776129/news-aggregator/"
@@ -206,7 +346,9 @@ def _flash() -> pd.DataFrame:
     flash = tape["jin10:20261216224502151800"]
     when = pd.Timestamp(flash["published_at"]).tz_convert("UTC")
     actual, consensus, previous = map(float, re.findall(r"\d+(?:\.\d+)?", flash["title"])[-3:])
-    if (actual, consensus, previous) != (52.2, 54.0, 53.8):
+    other = tape["sina:https://finance.sina.com.cn/stock/usstock/c/2026-12-16/doc-inkekaee6804140.shtml"]
+    compare = tuple(map(float, re.findall(r"\d+(?:\.\d+)?", other["title"])[-2:]))
+    if (actual, consensus) != compare or str(previous) not in other["summary"]:
         raise ValueError("US flash release failed the second-source check")
     return pd.DataFrame([["flash", when, "2026-12", actual, consensus,
                           "Jin10 20261216224502151800 • 55db393"]], columns=COLUMNS)
@@ -220,6 +362,7 @@ def build() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
+    print(first_print_overrides().to_string(index=False))
     inputs = build()
     print(inputs.groupby("series").period.agg(["min", "max", "count"]))
     print(inputs.groupby("series").tail(1).to_string(index=False))

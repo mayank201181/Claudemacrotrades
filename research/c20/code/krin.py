@@ -13,6 +13,8 @@ from io import BytesIO
 from pathlib import Path
 
 import holidays
+from krin_india import apply_first_prints
+from krin_korea import korea_firsts
 import pandas as pd
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -211,13 +213,17 @@ def _oecd_dec_base():
 def build():
     """Return targets and earlier inputs. Dates in the inputs are availability bounds."""
     (ROOT / "tables").mkdir(exist_ok=True)
-    rows = _calendars()
+    rows = apply_first_prints(_calendars(), _fetch, ROOT / "tables")
+    calendar = _release_dates()
+    monthly = calendar[calendar.event_type == "monthly"]
+    clocks = dict(zip(monthly.ref_month, monthly.release_date))
+    rows = korea_firsts(rows, _mirror, _fetch("kcs.tar.gz", KCS), clocks, ROOT / "tables")
     t = rows.loc[rows.series.isin(TARGETS)].rename(columns={"series": "release"}).copy()
     features = []
     prices = _price_series()
     customs = _customs()
     customs20 = customs.loc[customs.through_day == 20]
-    features.extend(_customs_audit(customs20))
+    features.extend(_customs_audit(customs20, calendar))
     base = _oecd_dec_base()
     for series, frame, value in [
         ("kr_10d", customs.loc[customs.through_day == 10], "world_yoy"),
@@ -282,8 +288,7 @@ def _mirror(repo, rev, part, name, fingerprint):
     return _fetch(name, base, fingerprint)
 
 
-def _customs_audit(official):
-    """Supplemental sensitivity. Dates sourced independently, values potentially revised."""
+def _release_dates():
     times = _mirror(
         "zacharyrognon05-alt/chip-canary", "211106934db2e2270e5d388a0ac24f88a8932654",
         "outputs/v2_reactions_by_event.csv", "event_clocks.csv",
@@ -291,8 +296,12 @@ def _customs_audit(official):
     # Only the issuer-date columns are used, never any market or return data.
     dates = pd.read_csv(BytesIO(times), usecols=[
         "event_type", "ref_month", "release_date", "rule_based_date", "main_sample"])
-    dates = dates.loc[(dates.event_type == "first20") & ~dates.rule_based_date
-                      & dates.main_sample & (dates.ref_month != "2016-09")].drop_duplicates()
+    return dates.loc[~dates.rule_based_date & dates.main_sample].drop_duplicates()
+
+
+def _customs_audit(official, dates):
+    """Supplemental sensitivity. Dates sourced independently, values potentially revised."""
+    dates = dates.loc[(dates.event_type == "first20") & (dates.ref_month != "2016-09")]
     assert not dates.ref_month.duplicated().any()
     clocks = dict(zip(dates.ref_month, dates.release_date))
     # Keep the later of press-office publication and any private transcription of its file date.
