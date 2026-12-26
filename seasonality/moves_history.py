@@ -321,7 +321,7 @@ def detail(row, line, captured):
 
 
 # Limits apply to the actual bytes the artifact will publish, including any base64 wrapper.
-MAX_DETAIL = 60_000
+MAX_DETAIL = 100_000
 MAX_INDEX = 150_000
 MAX_TOTAL = 12_000_000
 EPOCH = date(1970, 1, 1)

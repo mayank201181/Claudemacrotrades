@@ -74,9 +74,14 @@ def full_days(days):
 
 
 def part_day(day):
-    """What DTCC has posted so far of a UTC day, put through the same parser as a full report."""
+    """What DTCC has posted so far of a UTC day, put through the same parser as a full report. None on a weekend without files."""
     from scripts.marketpack import marketpack
-    rows = list(marketpack.dtcc_slices(day, "RATES", "CFTC_IR")[0])
+    try:
+        rows = list(marketpack.dtcc_slices(day, "RATES", "CFTC_IR")[0])
+    except ValueError as exc:
+        if day.weekday() < 5 or "no intraday files" not in str(exc):
+            raise
+        return None
     text = io.StringIO(newline="")
     out = csv.DictWriter(text, list(rows[0]))
     out.writeheader()

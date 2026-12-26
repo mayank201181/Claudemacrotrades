@@ -135,3 +135,20 @@ def test_the_small_files_go_through_the_parser_of_the_full_report(monkeypatch):
     assert asked == [(TUESDAY, "RATES", "CFTC_IR")] and (got["date"], got["roots"]) == ("2026-12-22", [77])
     (number, key, day, _, rate, _, _, venue), = got["trades"]
     assert (number, key, day, rate, venue) == (77, "USDSOFR:5", "2026-12-22", pytest.approx(396), "TWSF")
+
+
+def test_a_weekend_without_files_is_not_a_failed_read(monkeypatch):
+    def none(*_):
+        raise ValueError("no intraday files listed for the day")
+
+    monkeypatch.setattr(marketpack, "dtcc_slices", none)
+    assert moves_swaps.part_day(date(2026, 12, 26)) is None
+    with pytest.raises(ValueError):
+        moves_swaps.part_day(TUESDAY)
+
+    def broken(*_):
+        raise ValueError("Expecting value")
+
+    monkeypatch.setattr(marketpack, "dtcc_slices", broken)
+    with pytest.raises(ValueError):
+        moves_swaps.part_day(date(2026, 12, 26))
