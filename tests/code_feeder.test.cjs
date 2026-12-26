@@ -26,3 +26,18 @@ test('looks back 3 days, then 3 hours before the last clean run, and never moves
   assert.equal(q[2], 'C after:2026/09/23'); // a new feed still gets its whole history
   assert.deepEqual(posts, ['m1', 'm1']);
 });
+
+test('refreshes marks after an email that can carry trades, not after other digests', () => {
+  for (const [key, marks] of [['macro', 1], ['gemini_macro', 1], ['youtube', 0], ['antigravity', 0]]) {
+    const props = { ['backfilled_' + key]: '1' }, urls = [];
+    const mail = { getId: () => 'm1', getSubject: () => 'Digest', getDate: () => new Date(), getBody: () => '<p>x</p>', getAttachments: () => [] };
+    const ctx = { console: { log() {} }, DriveApp: { getFolderById: () => ({ getFilesByName: () => ({ hasNext: () => false }) }) },
+      PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] ?? null, setProperty: (k, v) => { props[k] = v; },
+        getProperties: () => ({ ...props }), deleteProperty: (k) => { delete props[k]; } }) },
+      GmailApp: { search: () => [{ getMessages: () => [mail] }] },
+      UrlFetchApp: { fetch: (url, o) => { urls.push(url); const b = JSON.parse(o.payload);
+        return { getResponseCode: () => 200, getContentText: () => b.kind === 'config' ? JSON.stringify({ feeds: [{ key, match: 'Digest', query: 'q' }] }) : '{}' }; } } };
+    vm.runInNewContext(code + ';globalThis.run = syncMacroDesk;', ctx); ctx.run();
+    assert.ok(props['s:m1']); assert.equal(urls.filter((u) => u.endsWith('/dash-mark')).length, marks, key);
+  }
+});
