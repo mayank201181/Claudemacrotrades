@@ -41,7 +41,7 @@ def end(fig, filename, lines):
 
 def calendar():
     a = pd.read_csv(ROOT/"agreement.csv").set_index(["period","method","family"])
-    f = begin("01   /   IDENTIFICATION","How often did prices match the event?",
+    f = begin("01   /   IDENTIFICATION","Prices missed most dated events",
               "Share of dated events given the corresponding name. Each date gets one vote within a row.",8.8)
     for x,c,t in ((.045,RULE,"●   Sign rules"),(.218,STAT,"◆   Pre-2019 clusters"),
                   (.45,GREY,"│   Random rule label")):
@@ -49,8 +49,8 @@ def calendar():
     for ix,(p,dt) in enumerate(PERIOD.items()):
         ax = f.add_axes([.18+.418*ix,.188,.318,.51])
         ax.set_ylim(8.6,-.6)
-        ax.set_xlim(0,100)
-        ax.set_xticks(range(0,101,25),[str(i)+"%" for i in range(0,101,25)])
+        ax.set_xlim(0,45)
+        ax.set_xticks(range(0,41,10),[str(i)+"%" for i in range(0,41,10)])
         ax.grid(axis="x",color=GRID,zorder=-1)
         ax.set_yticks(range(9), NICE if ix==0 else [""]*9, fontsize=11)
         ax.tick_params(axis="y",pad=12)
@@ -58,14 +58,14 @@ def calendar():
         ax.text(1.1,1.067,"Days",transform=ax.transAxes,ha="right",color=GREY,fontsize=10)
         for i,k in enumerate(NAMES):
             r,s = a.loc[p,"rule",k],a.loc[p,"cluster",k]
-            ax.text(110,i,str(int(r.dates)),ha="right",va="center",color=GREY)
+            ax.text(49.5,i,str(int(r.dates)),ha="right",va="center",color=GREY)
             if r.dates==0:
                 ax.text(4,i,"No events",color=GREY,va="center")
                 continue
             ax.plot([100*r.random_share,100*r.agreement],[i,i],lw=3,color=GRID)
-            ax.scatter(100*r.random_share,i,marker="|",s=195,color=GREY,zorder=4)
-            ax.scatter(100*r.agreement,i-.08,s=69,color=RULE,zorder=5,clip_on=False)
-            ax.scatter(100*s.agreement,i+.09,marker="D",s=32,color=STAT,zorder=4,clip_on=False)
+            ax.scatter(100*r.random_share,i,marker="|",s=280,color=GREY,zorder=4)
+            ax.scatter(100*r.agreement,i-.14,s=58,color=RULE,zorder=5,clip_on=False)
+            ax.scatter(100*s.agreement,i+.14,marker="D",s=29,color=STAT,zorder=4,clip_on=False)
             ax.text(100*max(r.agreement,s.agreement,r.random_share)+3,i,f"{r.agreement:.0%}",
                     va="center",color=RULE,fontsize=10,weight="bold")
     end(f,"01_calendar.png",["Random uses the period’s label frequencies, including unnamed days. Percentages beside dots show the sign rules.",
@@ -75,7 +75,7 @@ def calendar():
 def follow(t):
     columns = [("leader",1),("leader",5),("leader",20),("Asian_FX",5),("KOSPI",5),
                ("TAIEX",5),("COPPER",5),("DE10Y",5),("GB10Y",5)]
-    f = begin("02   /   FOLLOW-THROUGH","What did the name add to the move?",
+    f = begin("02   /   FOLLOW-THROUGH","The leader’s advantage often changed sign",
               "Net gap to earlier days of another kind with the same leader move, in normal days of the receiving market.",11)
     for ix,(p,dt) in enumerate(PERIOD.items()):
         ax = f.add_axes([.186,.487-.353*ix,.765,.274])
@@ -92,16 +92,16 @@ def follow(t):
                 n,g = row[p+"_n"],row[p+"_edge"]
                 color = COLORS(np.clip(.5+g,0,1)) if n>=10 else "#E7E9E6"
                 ax.add_patch(plt.Rectangle((j-.49,i-.48),.98,.96,facecolor=color))
-                value = f"{g:+.2f}" if n>=10 else (f"n={n}" if n else "–")
+                value = (f"{g:+.2f}" if abs(g) >= .005 else "0.00") if n>=10 else (f"n={n}" if n else "–")
                 ax.text(j,i,value,ha="center",va="center",fontsize=10,
-                        color="white" if n>=10 and abs(g)>.33 else INK if n>=10 else GREY)
+                        color="white" if n>=10 and abs(g)>.41 else INK if n>=10 else GREY)
         ax.axvline(2.5,lw=3,color=PALE)
     end(f,"02_follow.png",["Green favours continuation or catch-up. Rust favours the matched days. The scale saturates at ±0.50. Grey means fewer than ten dates.",
         "Leader horizons are 1, 5 and 20 sessions. All other columns show 5. The gap is descriptive. See tests.csv for the joint correction."])
 
 
 def reversal(t):
-    f = begin("03   /   REVERSALS","Did unnamed jumps reverse more often?",
+    f = begin("03   /   REVERSALS","Unnamed jumps reversed more often only after 2018",
               "An initial move of at least two normal days. Each comparison keeps the same market, sign and similar size.",8.6)
     for x,c,tit in ((.045,RULE,"●   Unnamed"),(.22,STAT,"◆   Matched named days")):
         f.text(x,.78,tit,color=c,fontsize=11,weight="bold")

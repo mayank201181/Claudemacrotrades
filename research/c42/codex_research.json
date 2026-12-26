@@ -1,0 +1,25 @@
+{
+  "topic": "C42 | Can prices name the day?",
+  "headline": "The central bank pattern appeared on 28 of 213 Federal Reserve decision days and on 6 of 213 matched days without a Fed decision. It missed 87% of the meetings.",
+  "n": 213,
+  "base_rate": 0.028169014084507043,
+  "caveat": "Grade A covers association with a Fed date only. The rule matched 19 of 151 dates through 2018 and 9 of 62 since. The 213 controls use 209 distinct dates. An event on the calendar does not establish what moved prices.",
+  "assets": [
+    "US2Y",
+    "NDX",
+    "US10Y",
+    "GOLD",
+    "EURUSD",
+    "USDJPY",
+    "GBPUSD",
+    "USDCHF",
+    "AUDUSD",
+    "NZDUSD",
+    "USDCAD",
+    "USDSEK",
+    "USDNOK"
+  ],
+  "as_of": "2026-12-24",
+  "grade": "A",
+  "why_rejected": "Reject a general prediction of follow-through after the label. Both A-grade price paths began at the German noon fixing before the US evening signal. Both later averages turned negative after costs when measured from the next fixing."
+}

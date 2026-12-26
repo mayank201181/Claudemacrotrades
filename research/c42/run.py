@@ -26,7 +26,7 @@ def omission(drop):
     r["omit"] = drop
     r["named"] = int(label.named.sum())
     print("Reclassified without", drop, flush=True)
-    return r.drop(columns=["what_looked_good", "what_broke", "what_remains"], errors="ignore")
+    return r
 
 
 def main(workers, only):

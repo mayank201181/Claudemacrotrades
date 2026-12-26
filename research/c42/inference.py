@@ -109,29 +109,56 @@ def reasons(r):
     rate = r["unit"] != "normal days"
     a, b, c = [r[k+"_edge"] for k in PERIODS]
     n, m = r["early_n"], r["late_n"]
-    desc = r["claim"]
-    good = f"{desc} The early gap was {number(a,rate)}."
+    desc = (r["claim"].replace("C33_", "C33 ").replace("_", " ")
+            .replace("on fed dates", "on Fed dates").replace("on us cpi dates", "on US CPI dates")
+            .replace("on opec dates", "on OPEC dates").replace("on fed swaps dates", "on Fed swap dates")
+            .replace("on ecb dates", "on ECB dates").replace("on boe dates", "on BoE dates")
+            .replace("on rba dates", "on RBA dates").replace("on boj dates", "on BoJ dates"))
+    if a > 0:
+        good = f"{desc} The initial advantage over matched days was {number(a,rate)}."
+    elif b > 0:
+        good = f"{desc} Only the later sample showed an advantage of {number(b,rate)}."
+    elif r["early_value"] > r["early_hurdle"]:
+        excess = r["early_value"] - r["early_hurdle"]
+        good = f"{desc} The early result beat its absolute hurdle by {number(excess,rate)}."
+    elif r["late_value"] > r["late_hurdle"]:
+        excess = r["late_value"] - r["late_hurdle"]
+        good = f"{desc} The later result beat its absolute hurdle by {number(excess,rate)}."
+    elif n or m:
+        good = f"{desc} No advantage emerged. The combined gap was {number(c,rate)}."
+    else:
+        good = f"{desc} No matched evidence was available."
     if min(n, m) < 10:
-        fail = f"Only {n} early and {m} later matched dates. Ten needed on each side."
+        fail = f"Only {n} early and {m} later matched dates. Ten needed in each period."
     elif b < 0 < a:
         fail = f"The later advantage reversed to {number(b,rate)}."
     elif r["late_value"] < r["late_hurdle"] and r["early_value"] > r["early_hurdle"]:
         fail = "The later result fell below its hurdle by " + number(r["late_hurdle"]-r["late_value"],rate) + "."
+    elif a <= 0:
+        fail = f"The early difference versus the comparison was {number(a,rate)}."
     elif r["early_q"] > .10:
-        fail = f"Early adjusted p was {r['early_q']:.4f}, above 0.10. Later gap {number(b,rate)}."
+        fail = f"The early adjusted p was {r['early_q']:.4f}, above 0.10. Later gap {number(b,rate)}."
     elif not r["beats_matches"]:
         fail = f"The comparison failed in at least one period. Later gap {number(b,rate)}."
     else:
         fail = "The early and later margins over the hurdle were " + number(
             r["early_value"]-r["early_hurdle"],rate)+" and "+number(r["late_value"]-r["late_hurdle"],rate)+"."
-    if b > 0:
+    if b > 0 and a > 0:
         left = f"The later gap was positive at {number(b,rate)} on {m} dates."
+    elif b > 0:
+        left = f"The later {m} dates are worth describing. The early period gives no confirmation."
     elif c > 0:
         left = f"The combined gap was still {number(c,rate)}."
     elif a > 0:
         left = f"Only the earlier advantage on {n} dates supports this comparison."
+    elif r["family"] == 6 and r["target"] in {"DE2Y","DE10Y","GB10Y","AU10Y","JP10Y"}:
+        left = "This yield was published after the evening cutoff. No contemporaneous shock was observable."
+    elif r["family"] == 4 and not r["all_raw_n"]:
+        left = f"No run reached session {r['h']} with a measurable next day."
+    elif r["test"] == "2/rule/C33_risk_aversion":
+        left = "C33 has no dedicated risk-aversion series. The geopolitical dates are a separate proxy."
     elif r["all_raw_n"]:
-        left = f"{r['all_raw_n']} measured dates describe the setup. Neither period establishes an advantage."
+        left = f"{r['all_raw_n']} measured dates describe the pattern. Neither period establishes an advantage."
     else:
         left = "No measurable path. The proposed comparison remains untested."
     return good, fail, left

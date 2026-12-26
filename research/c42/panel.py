@@ -165,6 +165,10 @@ class Panel:
                               cost_grid=ref.cost_grid, cost_context=ref.source_context,
                               tape_sha256=ref.tape_sha256))
         self.coverage = pd.DataFrame(audit).sort_values(["jan_utc","market"])
+        for season in ("jan","jul"):
+            # Equal UTC clocks have the same rank. Actual sessions use the
+            # native dates, not these illustrative winter/summer schedules.
+            self.coverage[season+"_order"] = self.coverage[season+"_utc"].rank(method="dense").astype(int)
         self.coverage.to_csv(OUT/"markets.csv", index=False, date_format="%Y-%m-%d")
         assert self.days[-1] == pd.Timestamp(END) and self.cut[-1] == FINAL
 

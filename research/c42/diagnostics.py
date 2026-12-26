@@ -43,15 +43,24 @@ def agreement(p, l, targets):
                 allowed = {n for s in stories for n in s}
                 # Independent label drawn with the same era's empirical
                 # frequencies. Unnamed is a miss, even on quiet event dates.
-                prior = {name:(scope&(pred==name)).sum()/scope.sum() for name in NAMES}
-                expected = sum(sum(prior[n] for n in stories[i]) for i in np.flatnonzero(observed))
+                def chance(mask):
+                    prior = {name:(mask&(pred==name)).sum()/mask.sum() for name in NAMES}
+                    return sum(sum(prior[n] for n in sorted(stories[i]))
+                               for i in np.flatnonzero(observed & mask))
+                unconditional = chance(scope)
+                # Keep the unstratified comparison, but the combined headline
+                # uses each event's own era, as in the formal hurdle.
+                expected = (chance(scope & p.early) + chance(scope & ~p.early)
+                            if era == "all" else unconditional)
                 predict = np.isin(pred, list(allowed)) & scope
                 count = int(observed.sum())
                 precision_n = int((predict&any_date).sum())
                 rows.append(dict(period=era, method=method, family=family, dates=count,
                                  hits=hit.sum(), agreement=ratio(hit.sum(),count),
                                  expected_hits=expected, random_share=ratio(expected,count),
+                                 unstratified_share=ratio(unconditional,count),
                                  unclassified=(observed & ~labeled).sum(), forecast_dates=predict.sum(),
+                                 hit_per_forecast=ratio(hit.sum(),predict.sum()),
                                  forecast_on_calendar=precision_n, precision_on_calendar=ratio(hit.sum(),precision_n),
                                  exclusive_dates=(observed&single).sum(), exclusive_hits=(hit&single).sum()))
         for i in np.flatnonzero(scope&any_date) if era!="all" else ():

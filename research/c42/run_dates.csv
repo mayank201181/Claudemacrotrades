@@ -1,0 +1,68 @@
+period,date,name,day,next_name,next_polarity,reason,continued
+early,2001-01-04,growth,3,growth,-1,same family,1
+early,2001-03-20,growth,3,risk_aversion,1,another name scored higher,0
+early,2002-05-10,growth,3,risk_aversion,-1,another name scored higher,0
+early,2002-09-25,growth,3,unnamed,0,anchors too small,0
+early,2002-10-11,growth,3,unnamed,0,anchors disagree,0
+early,2004-04-05,growth,3,unnamed,0,anchors too small,0
+early,2015-08-11,growth,3,dollar_funding,-1,anchors disagree,0
+early,2016-02-16,growth,3,risk_aversion,-1,another name scored higher,0
+early,2017-09-06,growth,3,dollar_funding,-1,anchors too small,0
+early,2005-03-10,inflation,3,unnamed,0,anchors too small,0
+early,2007-01-18,inflation,3,inflation,1,same family,1
+early,2013-06-21,central_bank,3,central_bank,1,same family,1
+early,2000-09-18,term_premium,3,term_premium,-1,same family,1
+early,2017-12-20,term_premium,3,term_premium,-1,same family,1
+early,2000-03-07,risk_aversion,3,unnamed,0,anchors too small,0
+early,2004-03-10,risk_aversion,3,risk_aversion,1,same family,1
+early,2006-11-28,risk_aversion,3,risk_aversion,-1,same family,1
+early,2007-05-02,risk_aversion,3,unnamed,0,anchors disagree,0
+early,2007-07-30,risk_aversion,3,risk_aversion,1,same family,1
+early,2007-08-06,risk_aversion,3,unnamed,0,anchors too small,0
+early,2008-11-21,risk_aversion,3,inflation,1,another name scored higher,0
+early,2009-01-21,risk_aversion,3,term_premium,1,anchors too small,0
+early,2009-05-15,risk_aversion,3,risk_aversion,-1,same family,1
+early,2009-10-30,risk_aversion,3,unnamed,0,anchors too small,0
+early,2010-12-02,risk_aversion,3,term_premium,1,anchors too small,0
+early,2011-03-07,risk_aversion,3,growth,1,another name scored higher,0
+early,2011-10-04,risk_aversion,3,inflation,1,anchors too small,0
+early,2012-03-08,risk_aversion,3,unnamed,0,anchors too small,0
+early,2012-04-11,risk_aversion,3,risk_aversion,-1,same family,1
+early,2012-06-13,risk_aversion,3,risk_aversion,-1,same family,1
+early,2012-09-27,risk_aversion,3,unnamed,0,anchors too small,0
+early,2012-12-19,risk_aversion,3,unnamed,0,anchors disagree,0
+early,2013-01-02,risk_aversion,3,dollar_funding,1,anchors disagree,0
+early,2013-02-05,risk_aversion,3,term_premium,-1,anchors too small,0
+early,2014-02-04,risk_aversion,3,term_premium,1,anchors too small,0
+early,2014-09-24,risk_aversion,3,risk_aversion,1,same family,1
+early,2016-04-05,risk_aversion,3,risk_aversion,-1,same family,1
+early,2016-06-30,risk_aversion,3,term_premium,-1,anchors too small,0
+early,2018-05-30,risk_aversion,3,growth,-1,another name scored higher,0
+early,2018-08-14,risk_aversion,3,growth,-1,another name scored higher,0
+early,2012-04-13,risk_aversion,5,ai_chips,-1,anchors too small,0
+early,2014-09-26,risk_aversion,5,risk_aversion,1,same family,1
+early,2016-04-07,risk_aversion,5,inflation,1,anchors too small,0
+early,2005-07-13,dollar_funding,3,ai_chips,1,anchors disagree,0
+early,2007-02-13,dollar_funding,3,ai_chips,1,another name scored higher,0
+early,2008-12-17,dollar_funding,3,inflation,-1,anchors disagree,0
+early,2015-03-20,dollar_funding,3,china,1,another name scored higher,0
+early,2006-06-02,china,3,central_bank,1,anchors disagree,0
+late,2019-05-14,risk_aversion,3,ai_chips,1,anchors too small,0
+late,2019-08-14,risk_aversion,3,unnamed,0,anchors too small,0
+late,2020-01-28,risk_aversion,3,china,-1,anchors too small,0
+late,2020-10-08,risk_aversion,3,dollar_funding,-1,another name scored higher,0
+late,2021-11-30,risk_aversion,3,risk_aversion,1,same family,1
+late,2023-03-16,risk_aversion,3,growth,-1,another name scored higher,0
+late,2023-05-04,risk_aversion,3,risk_aversion,-1,same family,1
+late,2024-08-05,risk_aversion,3,risk_aversion,-1,same family,1
+late,2025-08-12,risk_aversion,3,china,1,anchors too small,0
+late,2025-10-20,risk_aversion,3,dollar_funding,1,anchors too small,0
+late,2021-12-02,risk_aversion,5,risk_aversion,1,same family,1
+late,2021-10-01,dollar_funding,3,ai_chips,-1,anchors disagree,0
+late,2022-10-04,dollar_funding,3,term_premium,1,anchors too small,0
+late,2024-02-05,dollar_funding,3,china,1,another name scored higher,0
+late,2024-05-01,dollar_funding,3,china,1,anchors too small,0
+late,2020-03-20,china,3,growth,-1,anchors disagree,0
+late,2024-07-15,china,3,china,-1,same family,1
+late,2021-01-08,ai_chips,3,dollar_funding,1,confirmations lost,0
+late,2026-09-21,ai_chips,3,unnamed,0,anchors too small,0

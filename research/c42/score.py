@@ -37,7 +37,7 @@ def periods(days, split):
     return dict(early=days<split, late=days>=split, all=np.ones(len(days), dtype=bool))
 
 
-def robustness(test_id, y, cases, panel, end_year, ctrl_year):
+def robustness(test_id, y, cases, panel, end_year, ctrl_year, gross, fees):
     """Retain existing pairs only. If either path spans an omitted year, remove it."""
     i,j,k = cases.T
     edge = y[k,i]-y[k,j]
@@ -60,6 +60,11 @@ def robustness(test_id, y, cases, panel, end_year, ctrl_year):
             row[period+"_edge"] = average(v)
             row[period+"_value"] = date_mean(i[keep], y[k[keep],i[keep]])
             row[period+"_match"] = date_mean(i[keep], y[k[keep],j[keep]])
+            if np.isfinite(gross[k[keep],i[keep]]).any():
+                for prefix, ix in (("",i), ("ctrl_",j)):
+                    g, f = gross[k[keep],ix[keep]], fees[k[keep],ix[keep]]
+                    for field, leg in (("gross",g), ("cost",f), ("net",g-f)):
+                        row[period+"_"+prefix+field] = date_mean(i[keep],leg)
         results.append(row)
     return results
 
@@ -96,6 +101,15 @@ class Scores:
         table["control_target_z"] = np.where((table["market"]!="") & matched,
                                               self.p.latest[j,target_col], np.nan)
         table["observed_by"] = self.dates[self.stack("known")[k,i].astype(int)]
+        table["control_observed_by"] = ""
+        if matched.any():
+            published = self.stack("known")[k[matched], j[matched]].astype(int)
+            table["control_observed_by"] = np.full(len(i), "", dtype="U10")
+            table["control_observed_by"][matched] = self.dates[published]
+        for prefix in ("", "control_"):
+            for column in ("gross", "delayed", "opened"):
+                field = "net" if column == "gross" else column + "_net"
+                table[prefix+field] = table[prefix+column] - table[prefix+"cost"]
         return pd.DataFrame(table)
 
     def summarize(self, test):
@@ -119,7 +133,7 @@ class Scores:
             if len(e):
                 self.cases.append(table)
             year = self.stack("year")
-            self.robust.extend(robustness(test.test, self.y, cases, self.p, year[k,i], year[k,j]))
+            self.robust.extend(robustness(test.test, self.y, cases, self.p, year[k,i], year[k,j], gross, fee))
         unpaired_null = None
         for t, p in enumerate(PERIODS):
             mask = imatched[p]
@@ -133,6 +147,12 @@ class Scores:
             result = dict(n=len(edge), raw_n=len(raw_x), raw_value=average(raw_x), legs=len(x),
                           value=event, match=base, edge=gap, p=pvalue,
                           hurdle=date_mean(u,self.stack("hurdle")[m,u]))
+            if not self.full and np.isfinite(gross[raw_k[r],raw_i[r]]).any():
+                for prefix, origins, ix, series in (("raw_", raw_i[r], raw_i[r], raw_k[r]),
+                                                    ("",u,u,m), ("ctrl_",u,v,m)):
+                    g, f = gross[series,ix], fee[series,ix]
+                    for field, leg in (("gross",g), ("cost",f), ("net",g-f)):
+                        result[prefix+field] = date_mean(origins,leg)
             if self.full:
                 valid = sizes[:,t]>0
                 if valid.any():

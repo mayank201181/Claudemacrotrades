@@ -1,0 +1,7 @@
+period,method,n,named,unnamed,both_named,same_name,event_dates,event_hits,single_dates,single_hits
+early,rule,4757,2765,1992,1627,491,1437,104,1308,83
+early,cluster,4757,2765,1992,1627,491,1437,110,1308,85
+late,rule,2007,1333,674,734,214,724,68,642,54
+late,cluster,2007,1099,908,734,214,724,73,642,58
+all,rule,6764,4098,2666,2361,705,2161,172,1950,137
+all,cluster,6764,3864,2900,2361,705,2161,183,1950,143
