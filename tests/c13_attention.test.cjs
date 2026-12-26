@@ -143,3 +143,14 @@ test('the desk ignores a wrong band and survives an older cached strip',async t=
   one('tr[tabindex]').click();
   assert.deepEqual(jumps,['desk']);
 });
+
+test('the desk row keeps its percentile in the opened details only',async t=>{
+  const x=await setup(t,[sample(outcome())]);
+  await x.desk();
+  assert.doesNotMatch([...x.all('.att-table th')].map(h=>h.textContent).join(),/Pctl/);
+  assert.equal(x.one('.att-pctl'),null);
+  const button=x.one('.af-cell button');
+  for (let i=0;i<3;i++) button.click();
+  assert.equal(x.all('.att-pctl').length,1);
+  assert.match(x.one('.att-pctl').textContent,/own past: 2\.0 /);
+});
