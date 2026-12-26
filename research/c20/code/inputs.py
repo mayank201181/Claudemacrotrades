@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 from pathlib import Path
 import subprocess
 
@@ -86,8 +85,17 @@ def fetch():
             filename = f"us_surveys/{location}_calendar_tradingview_20261226.csv"
             data = subprocess.check_output(["git","show",f"{STAGE}:{filename}"], cwd=ROOT)
         else:
-            res = session.get(RAW + location, timeout=90)
-            res.raise_for_status()
+            try:
+                res = session.get(RAW + location, timeout=90)
+                res.raise_for_status()
+            except requests.RequestException:
+                # Both public endpoints identify the same pinned blob. Keep
+                # verifying the byte digest, regardless of transport.
+                owner, repo, commit, file = location.split("/", 3)
+                res = session.get(f"https://api.github.com/repos/{owner}/{repo}/contents/{file}",
+                                  params={"ref":commit},
+                                  headers={"Accept":"application/vnd.github.raw+json"},timeout=90)
+                res.raise_for_status()
             data = res.content
         if hashlib.sha256(data).hexdigest() != sha:
             raise ValueError(f"Source changed for {key}")

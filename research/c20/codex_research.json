@@ -1,0 +1,222 @@
+[
+  {
+    "topic": "Dallas Fed manufacturing, secondary level rule",
+    "headline": "The regional level rule got 30/36 signs right and 25/30 downside calls right. At the 6.5 forecast proxy it gives 3.88. The later sample is 8/8.",
+    "n": 36,
+    "base_rate": "On the same 36 calls, 10 prints were above, 26 below and 0 on the survey.",
+    "caveat": "Only Myfxbook has the 6.5. Just 73 of 143 historical prints have a survey. On downside calls TY rose one tick when right and fell three when wrong.",
+    "assets": [
+      "US 10-year",
+      "TY",
+      "DXY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "A",
+    "why_rejected": "Passes both halves and the pooled test at q 0.0123. The designated NY and Philadelphia rule is silent. The 3/3 holiday result alone has shuffle p 0.364."
+  },
+  {
+    "topic": "Chicago PMI, secondary late survey levels",
+    "headline": "The broad regional rule got 77/118 right, including 25/39 below. It implies 55.08 against 55.9. Dallas at 21.0 removes the downside at this survey.",
+    "n": 118,
+    "base_rate": "On the same 118 calls, 66 prints were above, 52 below and 0 on the survey.",
+    "caveat": "The exact five inputs available now scored 4/11 overall. All six scored 55/71. Availability and time vary together. The alternative 56.6 survey raises the Dallas cutoff to 29.6.",
+    "assets": [
+      "US 10-year",
+      "TY",
+      "DXY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "A",
+    "why_rejected": "Passes both halves and the pooled test at q 0.0043. This is a late diagnostic. The preselected rule is silent and the median TY move on below calls matches ordinary hours."
+  },
+  {
+    "topic": "Japan industrial production and manufacturers’ plans",
+    "headline": "The raw November plan is +3.9%. METI’s adjustment gives +2.3% while the lagged 60-pair bias gives +0.49%, either side of the +1.2% survey.",
+    "n": 75,
+    "base_rate": "On the same 75 calls, 36 prints were above, 38 below and 1 on the survey.",
+    "caveat": "The raw plan overshot 57 of the latest 60 first prints. The longer revised plan file disagrees on 86 of 91 overlapping months.",
+    "assets": [
+      "JPY",
+      "10-year JGB futures"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "The preselected correction stays inside its half-SD threshold. Only 35/75 correct and later-half MAE rises. Isolated beats and misses both saw the yen rise about 0.02%."
+  },
+  {
+    "topic": "Japan industrial production and export surprises",
+    "headline": "November exports missed by 3.6 points. The secondary IP rule points down and has 21/34 correct downside calls.",
+    "n": 72,
+    "base_rate": "On the same 72 calls, 32 prints were above, 39 below and 1 on the survey.",
+    "caveat": "The 40/72 overall is only one more correct sign than always below on the same dates.",
+    "assets": [
+      "JPY",
+      "10-year JGB futures"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "B",
+    "why_rejected": "Both halves improve but q is 0.765. Removing 2020–21 leaves slightly worse mean absolute error."
+  },
+  {
+    "topic": "Japan retail sales and household surveys",
+    "headline": "The two household indicators weakened, yet their implied +3.34% nominal sales growth falls inside the no-call band against both +2.4% and +2.7%.",
+    "n": 95,
+    "base_rate": "On the same 95 calls, 43 prints were above, 46 below and 6 on the survey.",
+    "caveat": "October sales first printed +3.6%. The staged previous field says +3.7%. Chain sales have just seven dated observations.",
+    "assets": [
+      "JPY",
+      "10-year JGB futures"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "Only 38/95 correct. Both halves get worse. An hour of yen movement is no larger than an ordinary hour."
+  },
+  {
+    "topic": "China official manufacturing PMI and the prior activity data",
+    "headline": "Four hard-data misses leave a modest −0.21 SD average after including the private PMI. The survey rule needs 0.54 SD in absolute value.",
+    "n": 94,
+    "base_rate": "On the same 94 calls, 33 prints were above, 52 below and 9 on the survey.",
+    "caveat": "The first hour of AUD has a larger median rise on beats than fall on misses. Year-end absolute moves in AUD and CNH are smaller than on other release dates.",
+    "assets": [
+      "CNH",
+      "AUD",
+      "HSCEI",
+      "Copper"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "Only 41/94 signs correct against 52/94 always below. The transport and Korea figures conflict and the same-month rule raises error."
+  },
+  {
+    "topic": "China official non-manufacturing PMI",
+    "headline": "Private services offset weaker investment and retail. The activity rule is virtually flat against a calendar forecast of 49.7.",
+    "n": 23,
+    "base_rate": "On the same 23 calls, 11 prints were above, 10 below and 2 on the survey.",
+    "caveat": "All 72 qualifying AUD hours overlap manufacturing. A separate services reaction is unidentified.",
+    "assets": [
+      "CNH",
+      "AUD",
+      "HSCEI",
+      "Copper"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "Only 7/23 correct. The same-month rule scores 82/100 against a seasonal baseline but only 5/11 against surveys."
+  },
+  {
+    "topic": "Chicago PMI, early regional surprises",
+    "headline": "New York beat by 5.9 points and Philadelphia missed by 9.7. The early rule is silent. Its 56/109 signs lag always above on the same dates.",
+    "n": 109,
+    "base_rate": "On the same 109 calls, 58 prints were above, 50 below and 1 on the survey.",
+    "caveat": "The 96-hour cutoff excludes Dallas from this rule. The separate late model uses all available levels.",
+    "assets": [
+      "US 10-year",
+      "TY",
+      "DXY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Second-half MAE rises and pooled q is 1. Replacing the early rule with the better late result would select on history."
+  },
+  {
+    "topic": "Initial claims at the final Saturday of the year",
+    "headline": "The last six final Saturdays all missed low, but the 20-year average of −11.3k is inside the 14.7k gate. Claims still has the clearest Treasury response.",
+    "n": 365,
+    "base_rate": "On the same 365 calls, 159 prints were above, 196 below and 10 on the survey.",
+    "caveat": "State reporting disruptions make catch-up possible. Non-estimated state pairs end with the 10 December publication. Other calendars show 185k against the staged 190k.",
+    "assets": [
+      "US 10-year",
+      "TY",
+      "DXY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "The week rule has 176/365 right and 179 wrong. Holiday downside calls got 2/6. Both halves and the sample excluding 2020–21 increase MAE."
+  },
+  {
+    "topic": "Korea exports and the first 20 days",
+    "headline": "Working days lift the constant-pace estimate from +83.5% to +95.34%. Chips explain 77% of the dollar increase. The first-issue rule was 7/10 against surveys while always above got all ten.",
+    "n": 10,
+    "base_rate": "On the same 10 calls, 10 prints were above, 0 below and 0 on the survey.",
+    "caveat": "No current survey. The 103.9% seasonal baseline is separate. KRX is closed on 1 January and the 4 January reopening is beyond the horizon.",
+    "assets": [
+      "KRW",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "All ten calls are from one year. The revised day-20 history gets 57/57 against seasonal forecasts but 26/50 against surveys. No seasonal probability transfers."
+  },
+  {
+    "topic": "Korea CPI and base effects",
+    "headline": "Base effects put December near 2.56% versus a 2.70% seasonal baseline. Base roll gets 44/52 right against seasonal forecasts and 22/52 against surveys.",
+    "n": 52,
+    "base_rate": "On the same 52 calls, 17 prints were above, 25 below and 10 on the survey.",
+    "caveat": "No verified current forecast. Ten of the 52 survey calls tied. KRW fuel costs declined but matched produce quotes rose. KRX is closed on 31 December.",
+    "assets": [
+      "KRW",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Second-half error worsens and q is 1 against surveys. The separate seasonal correction also falls just below its current threshold."
+  },
+  {
+    "topic": "India IIP and core industries",
+    "headline": "Electricity supplied roughly 3.32 points of the 4.5% rise in core industries. Excluding it leaves about 1.69%. Power carries close to triple the weight it has in IIP.",
+    "n": 42,
+    "base_rate": "On the same 42 calls, 20 prints were above, 22 below and 0 on the survey.",
+    "caveat": "The IIP and core baskets changed in April and June. The 4.23% unshrunk core estimate is inside the rule’s wide band against 5.5%.",
+    "assets": [
+      "INR",
+      "Nifty 50"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Just 23/42 right, including 2/4 later. The bridge worsens error in both halves."
+  },
+  {
+    "topic": "India IIP and the Diwali shift",
+    "headline": "Diwali timing gave 13/15 correct signs and all six large surprises. The current negative flag has 5/7 correct versus 8/8 on the opposite side.",
+    "n": 15,
+    "base_rate": "On the same 15 calls, 9 prints were above, 5 below and 1 on the survey.",
+    "caveat": "Diwali fell on Sunday 8 November. November had one more weekday than last year. A closure effect would have to spill across the holiday.",
+    "assets": [
+      "INR",
+      "Nifty 50"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "The whole rule has shuffle p 0.0206 but q 0.212 and fewer than 20 calls. The negative subset alone has p 0.314."
+  },
+  {
+    "topic": "Dallas Fed manufacturing, NY and Philadelphia surprises",
+    "headline": "The first-choice regional surprise rule improves Dallas MAE in both halves with 19/31 signs right. The latest inputs offset enough to leave it silent.",
+    "n": 31,
+    "base_rate": "On the same 31 calls, 14 prints were above, 17 below and 0 on the survey.",
+    "caveat": "Dallas releases at 23:30 Singapore on Monday. Myfxbook's 6.5 fills a missing staged forecast.",
+    "assets": [
+      "US 10-year",
+      "TY",
+      "DXY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "B",
+    "why_rejected": "Misses the pooled threshold at q 0.686. The companion level model passes, but occupies a separate slot."
+  },
+  {
+    "topic": "US advance goods balance and import prices",
+    "headline": "November import prices rose 0.8% against −0.4%. The implied $7bn additional deficit has little support. Always below got six more calls right.",
+    "n": 78,
+    "base_rate": "On the same 78 calls, 30 prints were above, 48 below and 0 on the survey.",
+    "caveat": "On year-end downside calls the model is 3/3 but the within-year chance probability is 24.8%. A competing calendar shows −$145.8bn.",
+    "assets": [
+      "US 10-year",
+      "TY",
+      "DXY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "The rule got 42/78 right and increased MAE in both halves, also after excluding 2020–21. No verified direction."
+  }
+]

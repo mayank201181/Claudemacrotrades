@@ -1,0 +1,62 @@
+series,time_utc,period,actual,matched_quotes,source
+in_power,2022-05-01 18:30:00+00:00,2022-04,11.467713,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2022-06-01 18:30:00+00:00,2022-05,23.143974,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2022-07-01 18:30:00+00:00,2022-06,16.234250,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2022-12-01 18:30:00+00:00,2022-11,12.322629,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2023-02-01 18:30:00+00:00,2023-01,11.968627,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2023-03-01 18:30:00+00:00,2023-02,7.657741,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2023-05-01 18:30:00+00:00,2023-04,-1.805110,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2023-06-01 18:30:00+00:00,2023-05,-0.355098,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2023-07-01 18:30:00+00:00,2023-06,4.323100,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2023-12-01 18:30:00+00:00,2023-11,6.067456,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-01-01 18:30:00+00:00,2023-12,1.633434,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-02-01 18:30:00+00:00,2024-01,6.081700,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-03-01 18:30:00+00:00,2024-02,8.442657,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-04-01 18:30:00+00:00,2024-03,9.129204,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-05-01 18:30:00+00:00,2024-04,10.495360,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-06-01 18:30:00+00:00,2024-05,15.307940,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-07-01 18:30:00+00:00,2024-06,8.901302,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-08-01 18:30:00+00:00,2024-07,8.230623,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-09-01 18:30:00+00:00,2024-08,-4.907797,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-10-01 18:30:00+00:00,2024-09,0.620604,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-11-01 18:30:00+00:00,2024-10,1.095479,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2024-12-01 18:30:00+00:00,2024-11,4.014498,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-01-01 18:30:00+00:00,2024-12,5.865875,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-02-01 18:30:00+00:00,2025-01,2.738082,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-03-01 18:30:00+00:00,2025-02,2.932805,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-04-01 18:30:00+00:00,2025-03,6.698445,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-05-01 18:30:00+00:00,2025-04,2.240181,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-07-01 18:30:00+00:00,2025-06,-1.534639,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-08-01 18:30:00+00:00,2025-07,2.123025,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-09-01 18:30:00+00:00,2025-08,4.336695,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-10-01 18:30:00+00:00,2025-09,3.215961,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-11-01 18:30:00+00:00,2025-10,-6.032487,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2025-12-01 18:30:00+00:00,2025-11,-0.841385,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-01-01 18:30:00+00:00,2025-12,6.128171,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-02-01 18:30:00+00:00,2026-01,3.917969,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-03-01 18:30:00+00:00,2026-02,1.146828,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-04-01 18:30:00+00:00,2026-03,0.728773,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-05-01 18:30:00+00:00,2026-04,4.414223,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-07-01 18:30:00+00:00,2026-06,10.940865,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-08-01 18:30:00+00:00,2026-07,11.112062,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-09-01 18:30:00+00:00,2026-08,12.379657,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-10-01 18:30:00+00:00,2026-09,11.155490,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-11-01 18:30:00+00:00,2026-10,21.035671,,Grid India • NLDC daily PSP • national energy met YoY
+in_power,2026-12-01 18:30:00+00:00,2026-11,10.650865,,Grid India • NLDC daily PSP • national energy met YoY
+in_rail,2026-12-05 07:03:00+00:00,2026-11,3.630000,,PIB 2345945 • Ministry of Railways • freight tons YoY
+kr_10d_chip_contribution_pp,2026-12-11 15:00:00+00:00,2026-12,62.568750,,KCS 156793319 • USD customs values
+kr_10d_chip_growth_share_pct,2026-12-11 15:00:00+00:00,2026-12,75.032819,,KCS 156793319 • USD customs values
+kr_10d_chip_yoy,2026-12-11 15:00:00+00:00,2026-12,243.800000,,KCS 156793319 • USD customs values
+kr_10d_ex_chip_yoy,2026-12-11 15:00:00+00:00,2026-12,28.007628,,KCS 156793319 • USD customs values
+in_core_ex_power,2026-12-21 11:30:00+00:00,2026-11,1.693509,,OEA • PIB 2352445 • core excluding electricity YoY
+in_power_contribution_pp,2026-12-21 11:30:00+00:00,2026-11,3.318160,,OEA • PIB 2352445 • electricity contribution to core growth
+kr_20d_chip_contribution_pp,2026-12-21 15:00:00+00:00,2026-12,64.306704,,KCS 156794646 • USD customs values
+kr_20d_chip_growth_share_pct,2026-12-21 15:00:00+00:00,2026-12,77.004617,,KCS 156794646 • USD customs values
+kr_20d_chip_yoy,2026-12-21 15:00:00+00:00,2026-12,237.300000,,KCS 156794646 • USD customs values
+kr_20d_ex_chip_yoy,2026-12-21 15:00:00+00:00,2026-12,26.341991,,KCS 156794646 • USD customs values
+kr_farm_mom,2026-12-25 16:25:02+00:00,2026-12,8.712124,70.000000,KAMIS • retail vegetables and fruit • days 1–24
+kr_farm_yoy,2026-12-25 16:25:02+00:00,2026-12,-3.224782,66.000000,KAMIS • retail vegetables and fruit • days 1–24
+kr_diesel,2026-12-25 16:41:51+00:00,2026-12,-1.907994,8.000000,KNOC Opinet D047 • national pump prices • days 17–24
+kr_gasoline,2026-12-25 16:41:51+00:00,2026-12,-2.171611,8.000000,KNOC Opinet B027 • national pump prices • days 17–24
+kr_dram_mom,2026-12-26 02:06:25+00:00,2026-10,5.520000,,Bank of Korea ECOS 402Y016/30911201AA • DRAM export price index
+kr_dram_mom,2026-12-26 02:06:25+00:00,2026-11,1.990000,,Bank of Korea ECOS 402Y016/30911201AA • DRAM export price index
