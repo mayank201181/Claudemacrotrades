@@ -1,0 +1,71 @@
+index,asset,leg,condition,sign,min,max,n,up,up_pct,median,base_n,base_up,base_up_pct,base_median
+BCOM,Brent,lead_pct,prior_year_pct,negative,-51.422483,-0.279003,9,4,44.444444,-1.194185,19,10,52.631579,0.747007
+BCOM,Brent,lead_pct,prior_year_pct,positive,3.473645,70.936609,10,6,60.000000,1.053928,19,10,52.631579,0.747007
+BCOM,Brent,roll_pct,prior_year_pct,negative,-51.422483,-0.279003,9,5,55.555556,0.044773,19,10,52.631579,0.044773
+BCOM,Brent,roll_pct,prior_year_pct,positive,3.473645,70.936609,10,5,50.000000,0.073274,19,10,52.631579,0.044773
+BCOM,Brent,lead_pct,change_pp,positive,0.326161,0.326161,1,1,100.000000,1.873459,19,10,52.631579,0.747007
+BCOM,Brent,roll_pct,change_pp,positive,0.326161,0.326161,1,1,100.000000,2.855299,19,10,52.631579,0.044773
+BCOM,WTI,lead_pct,prior_year_pct,negative,-53.531986,-7.092988,8,4,50.000000,-0.318032,19,10,52.631579,0.364659
+BCOM,WTI,lead_pct,prior_year_pct,positive,0.097697,77.937220,11,6,54.545455,0.364659,19,10,52.631579,0.364659
+BCOM,WTI,roll_pct,prior_year_pct,negative,-53.531986,-7.092988,8,5,62.500000,0.184634,19,12,63.157895,1.000770
+BCOM,WTI,roll_pct,prior_year_pct,positive,0.097697,77.937220,11,7,63.636364,1.992852,19,12,63.157895,1.000770
+BCOM,WTI,lead_pct,change_pp,negative,-0.326161,-0.326161,1,1,100.000000,0.592128,19,10,52.631579,0.364659
+BCOM,WTI,roll_pct,change_pp,negative,-0.326161,-0.326161,1,1,100.000000,2.475762,19,12,63.157895,1.000770
+BCOM,Heating oil,lead_pct,prior_year_pct,negative,-46.842384,-8.618461,8,5,62.500000,1.707158,19,9,47.368421,-0.051872
+BCOM,Heating oil,lead_pct,prior_year_pct,positive,1.054153,65.492209,11,4,36.363636,-1.450253,19,9,47.368421,-0.051872
+BCOM,Heating oil,roll_pct,prior_year_pct,negative,-46.842384,-8.618461,8,5,62.500000,1.661185,19,11,57.894737,0.848370
+BCOM,Heating oil,roll_pct,prior_year_pct,positive,1.054153,65.492209,11,6,54.545455,0.671715,19,11,57.894737,0.848370
+BCOM,Heating oil,lead_pct,change_pp,negative,-0.011683,-0.011683,1,0,0.000000,-0.051872,19,9,47.368421,-0.051872
+BCOM,Heating oil,roll_pct,change_pp,negative,-0.011683,-0.011683,1,1,100.000000,4.189667,19,11,57.894737,0.848370
+BCOM,Gold,lead_pct,prior_year_pct,negative,-28.255162,-0.131248,6,5,83.333333,1.995136,19,13,68.421053,1.929635
+BCOM,Gold,lead_pct,prior_year_pct,positive,5.525060,64.373343,13,8,61.538462,1.885649,19,13,68.421053,1.929635
+BCOM,Gold,roll_pct,prior_year_pct,negative,-28.255162,-0.131248,6,5,83.333333,1.053559,19,12,63.157895,1.062646
+BCOM,Gold,roll_pct,prior_year_pct,positive,5.525060,64.373343,13,7,53.846154,1.264768,19,12,63.157895,1.062646
+BCOM,Gold,lead_pct,change_pp,positive,0.604976,0.604976,1,1,100.000000,2.755062,19,13,68.421053,1.929635
+BCOM,Gold,roll_pct,change_pp,positive,0.604976,0.604976,1,1,100.000000,3.654135,19,12,63.157895,1.062646
+BCOM,Silver,lead_pct,prior_year_pct,negative,-35.918219,-9.361330,7,5,71.428571,0.872483,19,12,63.157895,0.872483
+BCOM,Silver,lead_pct,prior_year_pct,positive,0.191348,141.443814,12,7,58.333333,1.080033,19,12,63.157895,0.872483
+BCOM,Silver,roll_pct,prior_year_pct,negative,-35.918219,-9.361330,7,4,57.142857,2.271409,19,12,63.157895,0.929496
+BCOM,Silver,roll_pct,prior_year_pct,positive,0.191348,141.443814,12,8,66.666667,0.877383,19,12,63.157895,0.929496
+BCOM,Silver,lead_pct,change_pp,negative,-0.547745,-0.547745,1,1,100.000000,6.431738,19,12,63.157895,0.872483
+BCOM,Silver,roll_pct,change_pp,negative,-0.547745,-0.547745,1,1,100.000000,22.893378,19,12,63.157895,0.929496
+BCOM,Copper,lead_pct,prior_year_pct,negative,-53.633673,-7.008898,7,3,42.857143,-0.582072,19,11,57.894737,0.536289
+BCOM,Copper,lead_pct,prior_year_pct,positive,2.099462,137.340426,12,8,66.666667,0.926696,19,11,57.894737,0.536289
+BCOM,Copper,roll_pct,prior_year_pct,negative,-53.633673,-7.008898,7,3,42.857143,-0.809488,19,9,47.368421,-0.139578
+BCOM,Copper,roll_pct,prior_year_pct,positive,2.099462,137.340426,12,6,50.000000,0.049259,19,9,47.368421,-0.139578
+BCOM,Copper,lead_pct,change_pp,positive,0.987198,0.987198,1,1,100.000000,2.015136,19,11,57.894737,0.536289
+BCOM,Copper,roll_pct,change_pp,positive,0.987198,0.987198,1,1,100.000000,3.364099,19,9,47.368421,-0.139578
+BCOM,Natural gas,lead_pct,prior_year_pct,negative,-43.821229,-0.440230,10,7,70.000000,0.827200,19,11,57.894737,0.736032
+BCOM,Natural gas,lead_pct,prior_year_pct,positive,1.458849,59.349593,9,4,44.444444,-0.330969,19,11,57.894737,0.736032
+BCOM,Natural gas,roll_pct,prior_year_pct,negative,-43.821229,-0.440230,10,4,40.000000,-0.994861,19,11,57.894737,1.370370
+BCOM,Natural gas,roll_pct,prior_year_pct,positive,1.458849,59.349593,9,7,77.777778,2.874357,19,11,57.894737,1.370370
+BCOM,Natural gas,lead_pct,change_pp,negative,-0.580430,-0.580430,1,0,0.000000,-7.569181,19,11,57.894737,0.736032
+BCOM,Natural gas,roll_pct,change_pp,negative,-0.580430,-0.580430,1,0,0.000000,-8.189023,19,11,57.894737,1.370370
+GSCI,Brent,lead_pct,prior_year_pct,negative,-51.422483,-0.279003,9,5,55.555556,0.592235,19,13,68.421053,0.592235
+GSCI,Brent,lead_pct,prior_year_pct,positive,3.473645,70.936609,10,8,80.000000,0.848483,19,13,68.421053,0.592235
+GSCI,Brent,roll_pct,prior_year_pct,negative,-51.422483,-0.279003,9,4,44.444444,-0.596750,19,9,47.368421,-0.596750
+GSCI,Brent,roll_pct,prior_year_pct,positive,3.473645,70.936609,10,5,50.000000,-0.563244,19,9,47.368421,-0.596750
+GSCI,WTI,lead_pct,prior_year_pct,negative,-53.531986,-7.092988,8,4,50.000000,-0.499186,19,11,57.894737,1.492050
+GSCI,WTI,lead_pct,prior_year_pct,positive,0.097697,77.937220,11,7,63.636364,1.688183,19,11,57.894737,1.492050
+GSCI,WTI,roll_pct,prior_year_pct,negative,-53.531986,-7.092988,8,4,50.000000,0.334994,19,9,47.368421,-0.349435
+GSCI,WTI,roll_pct,prior_year_pct,positive,0.097697,77.937220,11,5,45.454545,-0.935955,19,9,47.368421,-0.349435
+GSCI,Heating oil,lead_pct,prior_year_pct,negative,-46.842384,-8.618461,8,5,62.500000,2.069615,19,9,47.368421,-0.064543
+GSCI,Heating oil,lead_pct,prior_year_pct,positive,1.054153,65.492209,11,4,36.363636,-0.426915,19,9,47.368421,-0.064543
+GSCI,Heating oil,roll_pct,prior_year_pct,negative,-46.842384,-8.618461,8,5,62.500000,3.248754,19,10,52.631579,1.002605
+GSCI,Heating oil,roll_pct,prior_year_pct,positive,1.054153,65.492209,11,5,45.454545,-0.165799,19,10,52.631579,1.002605
+GSCI,Gold,lead_pct,prior_year_pct,negative,-28.255162,-0.131248,6,5,83.333333,2.258540,19,14,73.684211,1.884171
+GSCI,Gold,lead_pct,prior_year_pct,positive,5.525060,64.373343,13,9,69.230769,0.992897,19,14,73.684211,1.884171
+GSCI,Gold,roll_pct,prior_year_pct,negative,-28.255162,-0.131248,6,5,83.333333,1.542329,19,15,78.947368,1.115404
+GSCI,Gold,roll_pct,prior_year_pct,positive,5.525060,64.373343,13,10,76.923077,0.952885,19,15,78.947368,1.115404
+GSCI,Silver,lead_pct,prior_year_pct,negative,-35.918219,-9.361330,7,5,71.428571,2.152814,19,13,68.421053,2.479893
+GSCI,Silver,lead_pct,prior_year_pct,positive,0.191348,141.443814,12,8,66.666667,2.556837,19,13,68.421053,2.479893
+GSCI,Silver,roll_pct,prior_year_pct,negative,-35.918219,-9.361330,7,4,57.142857,2.501642,19,13,68.421053,1.626220
+GSCI,Silver,roll_pct,prior_year_pct,positive,0.191348,141.443814,12,9,75.000000,1.557707,19,13,68.421053,1.626220
+GSCI,Copper,lead_pct,prior_year_pct,negative,-53.633673,-7.008898,7,3,42.857143,-0.029104,19,10,52.631579,0.228050
+GSCI,Copper,lead_pct,prior_year_pct,positive,2.099462,137.340426,12,7,58.333333,1.157298,19,10,52.631579,0.228050
+GSCI,Copper,roll_pct,prior_year_pct,negative,-53.633673,-7.008898,7,2,28.571429,-0.699509,19,9,47.368421,-0.075844
+GSCI,Copper,roll_pct,prior_year_pct,positive,2.099462,137.340426,12,7,58.333333,1.980458,19,9,47.368421,-0.075844
+GSCI,Natural gas,lead_pct,prior_year_pct,negative,-43.821229,-0.440230,10,7,70.000000,1.291944,19,11,57.894737,0.658343
+GSCI,Natural gas,lead_pct,prior_year_pct,positive,1.458849,59.349593,9,4,44.444444,-2.536556,19,11,57.894737,0.658343
+GSCI,Natural gas,roll_pct,prior_year_pct,negative,-43.821229,-0.440230,10,5,50.000000,0.273703,19,11,57.894737,1.628286
+GSCI,Natural gas,roll_pct,prior_year_pct,positive,1.458849,59.349593,9,6,66.666667,3.276179,19,11,57.894737,1.628286

@@ -1,0 +1,10 @@
+date,XHKG_open_local,XHKG_close_local,XNYS_open_local,XNYS_close_local,XSHG_open_local,XSHG_close_local,HK_public_holiday
+2026-12-22,09:30,16:00,09:30,16:00,09:30,15:00,
+2026-12-23,09:30,16:00,09:30,16:00,09:30,15:00,
+2026-12-24,09:30,12:00,09:30,13:00,09:30,15:00,
+2026-12-25,closed,closed,closed,closed,09:30,15:00,Christmas Day
+2026-12-26,closed,closed,closed,closed,closed,closed,The first weekday after Christmas Day
+2026-12-27,closed,closed,closed,closed,closed,closed,
+2026-12-28,09:30,16:00,09:30,16:00,09:30,15:00,
+2026-12-29,09:30,16:00,09:30,16:00,09:30,15:00,
+2026-12-30,09:30,16:00,09:30,16:00,09:30,15:00,

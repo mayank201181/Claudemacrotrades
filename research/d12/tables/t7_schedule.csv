@@ -1,0 +1,3 @@
+archive_utc,date_ny,period,id,selected,calendar_url,calendar_transcription
+2026-12-25 22:54:48+00:00,2027-01-04 10:00:00-05:00,Dec. 2026,1001690799304,False,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/a42ff7517214fac796e5dc35672e3e4e383b0ead/data.json,https://github.com/mayank201181/Claudemacrotrades/blob/4b9265c924528f8ca93d074049b0198f4e36c7c7/supabase/migrations/051_ism_jan_2027.sql#L1-L4
+2026-12-25 22:54:48+00:00,2027-01-05 10:00:00-05:00,Dec. 2026,1001701202004,True,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/a42ff7517214fac796e5dc35672e3e4e383b0ead/data.json,https://github.com/mayank201181/Claudemacrotrades/blob/4b9265c924528f8ca93d074049b0198f4e36c7c7/supabase/migrations/051_ism_jan_2027.sql#L1-L4

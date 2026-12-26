@@ -1,0 +1,13 @@
+date,group,start_rule,authority,event,source,caveat
+2024-06-19,Words,same,Pan Gongsheng,Lujiazui Forum warning on duration and rate risk from nonbanks holding longer bonds. Upward-sloping curve preferred.,pan_june,BIS posts 1 July. Use 19 June speech date. No intraday clock.
+2024-06-27,Context,none,PBoC,Reuters notes buying despite warnings.,wires/8d900635e709cf0a,No identifiable fresh intervention.
+2024-07-01,Actions,same,PBoC,Borrowing announcement to enable future open-market sales.,mpr24q2 + borrow,Dated evidence by 14:30 Beijing. Not an executed sale.
+2024-07-17,Actions,same,PBoC,Reuters reports new survey of regional banks' bond investments.,wires/873e07b2c23263b7,Reported supervisory step. Public report date only. No proof of selling instructions.
+2024-07-22,Actions,same,PBoC,MLF collateral relief for institutions wishing to sell medium and long bonds.,mpr24q2,Also a 10bp reverse repo rate cut. Same-day clock assumed.
+2024-07-26,Context,none,PBoC,Notice on interbank bond surveillance and enforcement.,mpr24q3,Official issue date. Broader than falling yields. Excluded.
+2024-08-16,Context,none,Reuters,Report on the interruption of the bond rally.,wires/6ada8cb6cb4b02f2,Recap. Not a dated policy action.
+2024-10-18,Words,same,Pan Gongsheng,Financial Street Forum restates systemic risk from herd-driven one-way declines in long government yields.,pan_oct,BIS posts 29 October. Retrospective comment. Speech date only.
+2025-01-10,Actions,same,PBoC,Suspension of open-market government bond buying cited tight supply.,pause + mpr25q1,Dated report by 11:30:57 Beijing. Q1 policy report corroborates rationale and month.
+2026-09-24,Context,none,PBoC MPC,Q3 calls for watching changes in long yields.,q3,19 September meeting. 17:20:40 Beijing dispatch. Monitoring alone has no direction.
+2026-12-25,Target,after,PBoC MPC,Q4 focuses on irrational trading by major investors.,q4,19 December meeting. 18:11:16 Beijing dispatch. Pending. No explicit yield floor or sale.
+2026-12-25,Context,none,NAFMII,Guotai Haitong investigation into competition in intermediation.,q4,CLS item 7cf9992478cc2b133099. No documented link to a bond rally.

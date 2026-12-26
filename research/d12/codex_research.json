@@ -1,0 +1,123 @@
+[
+  {
+    "topic": "PBoC warnings to a bond rally",
+    "headline": "The 25 Dec statement shifts attention from long yields to major investors’ irrational trading. From the pre-event close to D+2, the 10y rose in 5/6 cases but the median move was only +0.56 bp. The 30y rose in 3/6.",
+    "n": 6,
+    "base_rate": "All 1,721 three-close windows within calendar years, 2020–25 Dec 2026. The 10y rose in 741 (43.1%), median −0.39 bp. The 30y rose in 753 (43.8%).",
+    "caveat": "Incomplete event inventory. Three events in July 2024, including a concurrent rate cut. Public dispatches quote the Q4 text. No post-announcement close yet.",
+    "assets": [
+      "CGB 10y",
+      "CGB 30y",
+      "CSI 300",
+      "USDCNH"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "Five of six 10y rises by D+2 can look like a floor. The prior 21-close low broke within the next 60 closes in 6/6 cases versus 1,217/1,683 on all dates. Three cases share one break. This longer window is background only, not caused by the event."
+  },
+  {
+    "topic": "Japanese government bonds after the December budget and BoJ purchase plan",
+    "headline": "FY2027 gross issuance rises ¥8.335tn with scheduled auctions flat. The 30y yield rose from year-end to 15 January after 14 of 19 December plans, a median +1.8 bp.",
+    "n": 19,
+    "base_rate": "All 21 turns from December 2005 to December 2025, last Tokyo close by 31 December to last by 15 January, 15/21 higher and median +1.8 bp.",
+    "caveat": "Eleven proxy dates. No prior flat supply year. MoF yields end 24 Dec. A 25 Dec 17:01 Tokyo report says Q1 purchases were cut as planned. Exact operations and the historical BoJ schedule series remain unverified.",
+    "assets": [
+      "JGB 10y",
+      "JGB 30y",
+      "JGB 10s30s"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The 14/19 mid-January 30y yield rises looked budget-specific. All turns delivered 15/21 and exactly the same +1.8 bp median."
+  },
+  {
+    "topic": "Thailand customs trade balance against consensus",
+    "headline": "After Thai deficits at least one SD wider than survey, the median absolute USDTHB move from just before release to the next 17:00 New York close was 0.454%.",
+    "n": 19,
+    "base_rate": "Sep 2014–Dec 2026, the same window gave 0.221% for 85 ordinary releases and 0.271% for all 130 priced releases.",
+    "caveat": "Only seven large misses have matching intraday DXY through the next close. The 25 Dec quote froze at 05:10 New York and the next close is pending.",
+    "assets": [
+      "USDTHB",
+      "DXY"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "A large miss looked like a reason for immediate baht weakness. USDTHB rose from just before release through the first hour in 11/20 cases, almost the same as 47/85 ordinary releases, vs 64/131 overall."
+  },
+  {
+    "topic": "Hong Kong reopening after two or more closed weekdays",
+    "headline": "In 16 late-December closures, HSCEI opened in FXI’s direction 12 times and held the full gap by the first close in six of those 12.",
+    "n": 16,
+    "base_rate": "2005–26, last HK close to reopening open then first close. FXI ran from the first US open after HK closed to the final US close before HK reopened. Matching opens and full retention were 51/65 and 27/51 across all qualifying closures, 3,923/5,177 and 2,030/3,923 across all comparable intervals.",
+    "caveat": "The 28 Dec 2026 reopening follows only one closed weekday. CSI 300 fell 0.68% on 25 Dec. FXI gained 0.19% on 24 Dec from 09:30 to 13:00 New York, with no US cash session on 25 Dec.",
+    "assets": [
+      "HSCEI",
+      "FXI",
+      "KWEB",
+      "CSI 300",
+      "SOX",
+      "USDCNH"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "A directional match at the open looked encouraging. Full retention by the first close was 6/12 in late December, close to 2,030/3,923 across all comparable intervals."
+  },
+  {
+    "topic": "Nifty in January after December foreign selling",
+    "headline": "When nearby Brent lost at least 5% from the last November close to the last December close, Nifty fell from December close to January session 5 in 7/7, median −1.31%. USDINR rose in 4/7.",
+    "n": 7,
+    "base_rate": "All 25 Januaries, 2002–26, same window. Nifty fell in 12/25, median +0.04%. USDINR rose in 14/25 on matched ECB reference dates.",
+    "caveat": "Brent is down 5.08% from 30 Nov to 24 Dec 2026. The month is unfinished and nearby contracts can roll. December 2001–04 equity flow signs are missing.",
+    "assets": [
+      "Nifty 50",
+      "USDINR",
+      "Brent"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Provisional FII cash shows selling on 1–24 Dec, but NSDL equity reports show net buying. After the six negative NSDL Decembers, Nifty rose from the last December close to January session 10 in 4/6, median +2.03%, versus 13/25 and +0.75% overall."
+  },
+  {
+    "topic": "Commodity index annual rebalancing and crude",
+    "headline": "After a positive December-to-December year, WTI's median January return from the last pre-roll close to the fifth roll close was −0.94% on GSCI days 5–9 and +1.99% on BCOM days 6–10.",
+    "n": 11,
+    "base_rate": "All 19 Januaries, 2008–26, same windows, GSCI −0.35% and BCOM +1.00% median.",
+    "caveat": "Four shared dates. Nearby futures are proxies. Provider calendars are unverified and most prior target-weight changes are missing.",
+    "assets": [
+      "Brent",
+      "WTI",
+      "Heating oil",
+      "Gold",
+      "Silver",
+      "Copper",
+      "Natural gas"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Last year's winners looked vulnerable in the GSCI window. Moving one business day later to BCOM put the same 11-year WTI median at +1.99% vs +1.00% across all 19 Januaries."
+  },
+  {
+    "topic": "US ISM manufacturing against consensus in January",
+    "headline": "From just before 10:00 to 11:00 New York, US 10y yields fell after all nine measured ISM misses of at least one prior error SD across all months since January 2019. Median −3.30 bp.",
+    "n": 9,
+    "base_rate": "Same first hour, 34/75 falls and median 0 bp on ordinary releases, 48/95 and −0.18 bp on all measured releases.",
+    "caveat": "Four misses came in 2019. Only two timed misses fell in January. January 2020 barely qualified at −1.002 SD. No verified US 2y first hours.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "SPX"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A weaker dollar might seem to follow a large miss. Across 2007–26, DXY rose from prior to release close on 14/25 misses, almost the same rate as 97/176 ordinary and 134/240 all releases."
+  },
+  {
+    "topic": "FOMC minutes in hiking cycles",
+    "headline": "Across 26 Dec–8 Jan minutes releases, the US 10y moved a median 5 bp in absolute terms from prior close to release close. The signed median was 0 bp.",
+    "n": 21,
+    "base_rate": "Same window, 1 Jan 2004–24 Dec 2026. Median absolute move 3 bp on 182 minutes days and 3 bp on 5,566 other days. Signed medians +1 bp and 0 bp.",
+    "caveat": "Only one December release. The eight hiking-cycle observations in this calendar window all fell in January. Daily moves include morning news.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "SPX"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Minutes during hiking cycles might be expected to push yields higher. From prior close to release close the 10y rose on 33 of 75 dates (44.0%), versus 51.1% of all 182 minutes days and 45.4% of 5,566 other days."
+  }
+]

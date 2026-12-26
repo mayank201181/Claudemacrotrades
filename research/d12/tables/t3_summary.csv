@@ -1,0 +1,57 @@
+horizon,window,group,n,up,up_pct,median_pct,median_abs_pct,base_n,base_up,base_up_pct,base_median_pct,base_median_abs_pct
+spot_1h,"USDTHB last bar in [T-10m,T] to last bar in [T+30m,T+60m]",Larger deficit,20,11,55,0.00846510726,0.0534208951,131,64,48.8549618,-0.00319019971,0.0425040986
+spot_1h,"USDTHB last bar in [T-10m,T] to last bar in [T+30m,T+60m]",Smaller deficit,2,0,0,-0.233332359,0.233332359,131,64,48.8549618,-0.00319019971,0.0425040986
+spot_1h,"USDTHB last bar in [T-10m,T] to last bar in [T+30m,T+60m]",Ordinary,85,47,55.2941176,0.00940674777,0.04011479,131,64,48.8549618,-0.00319019971,0.0425040986
+spot_1h,"USDTHB last bar in [T-10m,T] to last bar in [T+30m,T+60m]",Non-deficit miss,5,3,60,0.116575822,0.116575822,131,64,48.8549618,-0.00319019971,0.0425040986
+spot_1h,"USDTHB last bar in [T-10m,T] to last bar in [T+30m,T+60m]",Non-deficit beat,17,1,5.88235294,-0.0282388378,0.0294672324,131,64,48.8549618,-0.00319019971,0.0425040986
+spot_1h,"USDTHB last bar in [T-10m,T] to last bar in [T+30m,T+60m]",Warm-up,2,2,100,0.0524219733,0.0524219733,131,64,48.8549618,-0.00319019971,0.0425040986
+spot_1h,"USDTHB last bar in [T-10m,T] to last bar in [T+30m,T+60m]",All,131,64,48.8549618,-0.00319019971,0.0425040986,131,64,48.8549618,-0.00319019971,0.0425040986
+spot_d0,"USDTHB last bar in [T-10m,T] to D0 17 NY",Larger deficit,19,11,57.8947368,0.0643461208,0.227214542,130,59,45.3846154,-0.0117075437,0.153211002
+spot_d0,"USDTHB last bar in [T-10m,T] to D0 17 NY",Smaller deficit,2,1,50,-0.0494964598,0.235358739,130,59,45.3846154,-0.0117075437,0.153211002
+spot_d0,"USDTHB last bar in [T-10m,T] to D0 17 NY",Ordinary,85,35,41.1764706,-0.0478942495,0.147916609,130,59,45.3846154,-0.0117075437,0.153211002
+spot_d0,"USDTHB last bar in [T-10m,T] to D0 17 NY",Non-deficit miss,5,4,80,0.0506528591,0.109082558,130,59,45.3846154,-0.0117075437,0.153211002
+spot_d0,"USDTHB last bar in [T-10m,T] to D0 17 NY",Non-deficit beat,17,7,41.1764706,-0.00327997901,0.119230649,130,59,45.3846154,-0.0117075437,0.153211002
+spot_d0,"USDTHB last bar in [T-10m,T] to D0 17 NY",Warm-up,2,1,50,0.0757563745,0.0880868307,130,59,45.3846154,-0.0117075437,0.153211002
+spot_d0,"USDTHB last bar in [T-10m,T] to D0 17 NY",All,130,59,45.3846154,-0.0117075437,0.153211002,130,59,45.3846154,-0.0117075437,0.153211002
+spot_d1,"USDTHB last bar in [T-10m,T] to next FX close 17 NY",Larger deficit,19,11,57.8947368,0.0493705258,0.453637198,130,62,47.6923077,-0.0150500053,0.27123795
+spot_d1,"USDTHB last bar in [T-10m,T] to next FX close 17 NY",Smaller deficit,2,1,50,0.386099437,0.64985425,130,62,47.6923077,-0.0150500053,0.27123795
+spot_d1,"USDTHB last bar in [T-10m,T] to next FX close 17 NY",Ordinary,85,39,45.8823529,-0.0351224496,0.221487047,130,62,47.6923077,-0.0150500053,0.27123795
+spot_d1,"USDTHB last bar in [T-10m,T] to next FX close 17 NY",Non-deficit miss,5,2,40,-0.00574118728,0.377082395,130,62,47.6923077,-0.0150500053,0.27123795
+spot_d1,"USDTHB last bar in [T-10m,T] to next FX close 17 NY",Non-deficit beat,17,7,41.1764706,-0.0473681094,0.217548949,130,62,47.6923077,-0.0150500053,0.27123795
+spot_d1,"USDTHB last bar in [T-10m,T] to next FX close 17 NY",Warm-up,2,2,100,0.277794719,0.277794719,130,62,47.6923077,-0.0150500053,0.27123795
+spot_d1,"USDTHB last bar in [T-10m,T] to next FX close 17 NY",All,130,62,47.6923077,-0.0150500053,0.27123795,130,62,47.6923077,-0.0150500053,0.27123795
+net_1h,"USDTHB less DXY, T or hour ending ≤30m before T to 1h later",Larger deficit,8,2,25,-0.00732254282,0.0188620975,21,7,33.3333333,-0.0153984484,0.0397165849
+net_1h,"USDTHB less DXY, T or hour ending ≤30m before T to 1h later",Smaller deficit,1,0,0,-0.0587728163,0.0587728163,21,7,33.3333333,-0.0153984484,0.0397165849
+net_1h,"USDTHB less DXY, T or hour ending ≤30m before T to 1h later",Ordinary,12,5,41.6666667,-0.0233788224,0.046733209,21,7,33.3333333,-0.0153984484,0.0397165849
+net_1h,"USDTHB less DXY, T or hour ending ≤30m before T to 1h later",Non-deficit miss,0,0,,,,21,7,33.3333333,-0.0153984484,0.0397165849
+net_1h,"USDTHB less DXY, T or hour ending ≤30m before T to 1h later",Non-deficit beat,0,0,,,,21,7,33.3333333,-0.0153984484,0.0397165849
+net_1h,"USDTHB less DXY, T or hour ending ≤30m before T to 1h later",Warm-up,0,0,,,,21,7,33.3333333,-0.0153984484,0.0397165849
+net_1h,"USDTHB less DXY, T or hour ending ≤30m before T to 1h later",All,21,7,33.3333333,-0.0153984484,0.0397165849,21,7,33.3333333,-0.0153984484,0.0397165849
+net_d0,"USDTHB less DXY, T or hour ending ≤30m before T to D0 17 NY",Larger deficit,7,4,57.1428571,0.0402250879,0.190836814,20,12,60,0.0505273205,0.212203189
+net_d0,"USDTHB less DXY, T or hour ending ≤30m before T to D0 17 NY",Smaller deficit,1,1,100,0.134980676,0.134980676,20,12,60,0.0505273205,0.212203189
+net_d0,"USDTHB less DXY, T or hour ending ≤30m before T to D0 17 NY",Ordinary,12,7,58.3333333,0.0463561151,0.245087815,20,12,60,0.0505273205,0.212203189
+net_d0,"USDTHB less DXY, T or hour ending ≤30m before T to D0 17 NY",Non-deficit miss,0,0,,,,20,12,60,0.0505273205,0.212203189
+net_d0,"USDTHB less DXY, T or hour ending ≤30m before T to D0 17 NY",Non-deficit beat,0,0,,,,20,12,60,0.0505273205,0.212203189
+net_d0,"USDTHB less DXY, T or hour ending ≤30m before T to D0 17 NY",Warm-up,0,0,,,,20,12,60,0.0505273205,0.212203189
+net_d0,"USDTHB less DXY, T or hour ending ≤30m before T to D0 17 NY",All,20,12,60,0.0505273205,0.212203189,20,12,60,0.0505273205,0.212203189
+net_d1,"USDTHB less DXY, T or hour ending ≤30m before T to next FX close 17 NY",Larger deficit,7,3,42.8571429,-0.192016206,0.192744246,20,8,40,-0.0848675366,0.241585149
+net_d1,"USDTHB less DXY, T or hour ending ≤30m before T to next FX close 17 NY",Smaller deficit,1,1,100,0.435870522,0.435870522,20,8,40,-0.0848675366,0.241585149
+net_d1,"USDTHB less DXY, T or hour ending ≤30m before T to next FX close 17 NY",Ordinary,12,4,33.3333333,-0.0848675366,0.253456578,20,8,40,-0.0848675366,0.241585149
+net_d1,"USDTHB less DXY, T or hour ending ≤30m before T to next FX close 17 NY",Non-deficit miss,0,0,,,,20,8,40,-0.0848675366,0.241585149
+net_d1,"USDTHB less DXY, T or hour ending ≤30m before T to next FX close 17 NY",Non-deficit beat,0,0,,,,20,8,40,-0.0848675366,0.241585149
+net_d1,"USDTHB less DXY, T or hour ending ≤30m before T to next FX close 17 NY",Warm-up,0,0,,,,20,8,40,-0.0848675366,0.241585149
+net_d1,"USDTHB less DXY, T or hour ending ≤30m before T to next FX close 17 NY",All,20,8,40,-0.0848675366,0.241585149,20,8,40,-0.0848675366,0.241585149
+net_day_d0,"USDTHB 17 NY less DXY native, prior close to D0 close",Larger deficit,10,6,60,0.00315772097,0.279148318,104,60,57.6923077,0.0539986765,0.271246189
+net_day_d0,"USDTHB 17 NY less DXY native, prior close to D0 close",Smaller deficit,1,1,100,0.553311506,0.553311506,104,60,57.6923077,0.0539986765,0.271246189
+net_day_d0,"USDTHB 17 NY less DXY native, prior close to D0 close",Ordinary,71,46,64.7887324,0.0810979583,0.270758921,104,60,57.6923077,0.0539986765,0.271246189
+net_day_d0,"USDTHB 17 NY less DXY native, prior close to D0 close",Non-deficit miss,5,3,60,0.112003621,0.112003621,104,60,57.6923077,0.0539986765,0.271246189
+net_day_d0,"USDTHB 17 NY less DXY native, prior close to D0 close",Non-deficit beat,15,2,13.3333333,-0.280259228,0.320443797,104,60,57.6923077,0.0539986765,0.271246189
+net_day_d0,"USDTHB 17 NY less DXY native, prior close to D0 close",Warm-up,2,2,100,0.174570645,0.174570645,104,60,57.6923077,0.0539986765,0.271246189
+net_day_d0,"USDTHB 17 NY less DXY native, prior close to D0 close",All,104,60,57.6923077,0.0539986765,0.271246189,104,60,57.6923077,0.0539986765,0.271246189
+net_day_d1,"USDTHB 17 NY less DXY native, prior close to next FX close",Larger deficit,10,6,60,0.243507772,0.377121466,100,52,52,0.0343865003,0.333441868
+net_day_d1,"USDTHB 17 NY less DXY native, prior close to next FX close",Smaller deficit,1,0,0,-0.227812287,0.227812287,100,52,52,0.0343865003,0.333441868
+net_day_d1,"USDTHB 17 NY less DXY native, prior close to next FX close",Ordinary,68,38,55.8823529,0.0726309615,0.2966691,100,52,52,0.0343865003,0.333441868
+net_day_d1,"USDTHB 17 NY less DXY native, prior close to next FX close",Non-deficit miss,5,4,80,0.308530045,0.311852361,100,52,52,0.0343865003,0.333441868
+net_day_d1,"USDTHB 17 NY less DXY native, prior close to next FX close",Non-deficit beat,14,4,28.5714286,-0.406114336,0.425987048,100,52,52,0.0343865003,0.333441868
+net_day_d1,"USDTHB 17 NY less DXY native, prior close to next FX close",Warm-up,2,0,0,-0.143488236,0.143488236,100,52,52,0.0343865003,0.333441868
+net_day_d1,"USDTHB 17 NY less DXY native, prior close to next FX close",All,100,52,52,0.0343865003,0.333441868,100,52,52,0.0343865003,0.333441868

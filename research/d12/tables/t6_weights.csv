@@ -1,0 +1,123 @@
+index,year,symbol,commodity,price_proxy,weight_pct,previous_pct,change_pp,measure
+BCOM,2025,CT,Cotton,,1.607105,,,target
+BCOM,2025,SB,Sugar,,2.995634,,,target
+BCOM,2025,KC,Coffee,,3.006921,,,target
+BCOM,2025,ZC,Corn,,5.624109,,,target
+BCOM,2025,ZS,Soybeans,,5.966032,,,target
+BCOM,2025,ZM,Soybean meal,,3.529002,,,target
+BCOM,2025,ZL,Soybean oil,,3.364288,,,target
+BCOM,2025,ZW,Chicago wheat,,2.825083,,,target
+BCOM,2025,KE,KC wheat,,1.842212,,,target
+BCOM,2025,LE,Live cattle,,3.591860,,,target
+BCOM,2025,HE,Lean hogs,,1.733701,,,target
+BCOM,2025,CL,WTI crude,CL,6.966005,,,target
+BCOM,2025,BRN,Brent crude,BZ,8.033995,,,target
+BCOM,2025,HO,ULSD,HO,2.203933,,,target
+BCOM,2025,RB,RBOB gasoline,,2.170256,,,target
+BCOM,2025,ULS,Gasoil,,2.858314,,,target
+BCOM,2025,NG,Natural gas,NG,7.778369,,,target
+BCOM,2025,GC,Gold,GC,14.290753,,,target
+BCOM,2025,SI,Silver,SI,4.491389,,,target
+BCOM,2025,HG,Copper (COMEX),HG,5.374782,,,target
+BCOM,2025,LAH,Aluminium (LME),,4.159500,,,target
+BCOM,2025,LZS,Zinc (LME),,2.265476,,,target
+BCOM,2025,LNI,Nickel (LME),,2.399307,,,target
+BCOM,2025,LPB,Lead (LME),,0.921970,,,target
+BCOM,2026,CT,Cotton,,1.594979,1.607105,-0.012126,target
+BCOM,2026,SB,Sugar,,2.951423,2.995634,-0.044211,target
+BCOM,2026,KC,Coffee,,2.914551,3.006921,-0.092370,target
+BCOM,2026,CC,Cocoa,,1.713699,,,target
+BCOM,2026,ZC,Corn,,5.528201,5.624109,-0.095908,target
+BCOM,2026,ZS,Soybeans,,5.355331,5.966032,-0.610701,target
+BCOM,2026,ZM,Soybean meal,,2.933473,3.529002,-0.595529,target
+BCOM,2026,ZL,Soybean oil,,2.823843,3.364288,-0.540445,target
+BCOM,2026,ZW,Chicago wheat,,2.721705,2.825083,-0.103378,target
+BCOM,2026,KE,KC wheat,,1.791142,1.842212,-0.051070,target
+BCOM,2026,LE,Live cattle,,3.858015,3.591860,0.266155,target
+BCOM,2026,HE,Lean hogs,,1.778640,1.733701,0.044939,target
+BCOM,2026,CL,WTI crude,CL,6.639844,6.966005,-0.326161,target
+BCOM,2026,BRN,Brent crude,BZ,8.360156,8.033995,0.326161,target
+BCOM,2026,HO,ULSD,HO,2.192250,2.203933,-0.011683,target
+BCOM,2026,RB,RBOB gasoline,,2.154721,2.170256,-0.015535,target
+BCOM,2026,ULS,Gasoil,,2.890565,2.858314,0.032251,target
+BCOM,2026,NG,Natural gas,NG,7.197939,7.778369,-0.580430,target
+BCOM,2026,GC,Gold,GC,14.895729,14.290753,0.604976,target
+BCOM,2026,SI,Silver,SI,3.943644,4.491389,-0.547745,target
+BCOM,2026,HG,Copper (COMEX),HG,6.361980,5.374782,0.987198,target
+BCOM,2026,LAH,Aluminium (LME),,3.970642,4.159500,-0.188858,target
+BCOM,2026,LZS,Zinc (LME),,2.249931,2.265476,-0.015545,target
+BCOM,2026,LNI,Nickel (LME),,2.227777,2.399307,-0.171530,target
+BCOM,2026,LPB,Lead (LME),,0.949821,0.921970,0.027851,target
+BCOM,2027,CT,Cotton,,1.564615,1.594979,-0.030364,target
+BCOM,2027,SB,Sugar,,2.702224,2.951423,-0.249199,target
+BCOM,2027,KC,Coffee,,2.874396,2.914551,-0.040155,target
+BCOM,2027,CC,Cocoa,,1.699595,1.713699,-0.014104,target
+BCOM,2027,ZC,Corn,,5.238828,5.528201,-0.289373,target
+BCOM,2027,ZS,Soybeans,,5.132293,5.355331,-0.223038,target
+BCOM,2027,ZM,Soybean meal,,2.949103,2.933473,0.015630,target
+BCOM,2027,ZL,Soybean oil,,2.958928,2.823843,0.135085,target
+BCOM,2027,ZW,Chicago wheat,,2.575555,2.721705,-0.146150,target
+BCOM,2027,KE,KC wheat,,1.753943,1.791142,-0.037199,target
+BCOM,2027,LE,Live cattle,,4.199775,3.858015,0.341760,target
+BCOM,2027,HE,Lean hogs,,1.741730,1.778640,-0.036910,target
+BCOM,2027,CL,WTI crude,CL,6.414431,6.639844,-0.225413,target
+BCOM,2027,BRN,Brent crude,BZ,8.585569,8.360156,0.225413,target
+BCOM,2027,HO,ULSD,HO,2.239038,2.192250,0.046788,target
+BCOM,2027,RB,RBOB gasoline,,2.095656,2.154721,-0.059065,target
+BCOM,2027,ULS,Gasoil,,3.013251,2.890565,0.122686,target
+BCOM,2027,NG,Natural gas,NG,7.021738,7.197939,-0.176201,target
+BCOM,2027,GC,Gold,GC,14.929757,14.895729,0.034028,target
+BCOM,2027,SI,Silver,SI,4.555981,3.943644,0.612337,target
+BCOM,2027,HG,Copper (COMEX),HG,6.520811,6.361980,0.158831,target
+BCOM,2027,LAH,Aluminium (LME),,3.906235,3.970642,-0.064407,target
+BCOM,2027,LZS,Zinc (LME),,2.213910,2.249931,-0.036021,target
+BCOM,2027,LNI,Nickel (LME),,2.156694,2.227777,-0.071083,target
+BCOM,2027,LPB,Lead (LME),,0.955944,0.949821,0.006123,target
+GSCI,2026,CT,Cotton,,0.877353,,,reference dollar weight
+GSCI,2026,SB,Sugar,,1.715561,,,reference dollar weight
+GSCI,2026,KC,Coffee,,1.849040,,,reference dollar weight
+GSCI,2026,CC,Cocoa,,1.178418,,,reference dollar weight
+GSCI,2026,ZC,Corn,,4.671894,,,reference dollar weight
+GSCI,2026,ZS,Soybeans,,3.102528,,,reference dollar weight
+GSCI,2026,ZW,Chicago wheat,,2.375319,,,reference dollar weight
+GSCI,2026,KE,KC wheat,,1.241523,,,reference dollar weight
+GSCI,2026,LE,Live cattle,,5.202291,,,reference dollar weight
+GSCI,2026,HE,Lean hogs,,3.310959,,,reference dollar weight
+GSCI,2026,GF,Feeder cattle,,2.677597,,,reference dollar weight
+GSCI,2026,CL,WTI crude,CL,17.789200,,,reference dollar weight
+GSCI,2026,BRN,Brent crude,BZ,18.224560,,,reference dollar weight
+GSCI,2026,HO,ULSD,HO,3.686760,,,reference dollar weight
+GSCI,2026,RB,RBOB gasoline,,3.290147,,,reference dollar weight
+GSCI,2026,ULS,Gasoil,,5.220289,,,reference dollar weight
+GSCI,2026,NG,Natural gas,NG,3.571871,,,reference dollar weight
+GSCI,2026,GC,Gold,GC,7.242292,,,reference dollar weight
+GSCI,2026,SI,Silver,SI,0.645104,,,reference dollar weight
+GSCI,2026,LCA,Copper (LME),HG,5.474302,,,reference dollar weight
+GSCI,2026,LAH,Aluminium (LME),,4.278730,,,reference dollar weight
+GSCI,2026,LZS,Zinc (LME),,0.885345,,,reference dollar weight
+GSCI,2026,LNI,Nickel (LME),,0.932302,,,reference dollar weight
+GSCI,2026,LPB,Lead (LME),,0.556615,,,reference dollar weight
+GSCI,2027,CT,Cotton,,0.789690,0.877353,-0.087663,reference dollar weight
+GSCI,2027,SB,Sugar,,1.164924,1.715561,-0.550637,reference dollar weight
+GSCI,2027,KC,Coffee,,1.543806,1.849040,-0.305234,reference dollar weight
+GSCI,2027,CC,Cocoa,,0.544520,1.178418,-0.633898,reference dollar weight
+GSCI,2027,ZC,Corn,,4.122386,4.671894,-0.549508,reference dollar weight
+GSCI,2027,ZS,Soybeans,,2.976123,3.102528,-0.126405,reference dollar weight
+GSCI,2027,ZW,Chicago wheat,,2.216362,2.375319,-0.158957,reference dollar weight
+GSCI,2027,KE,KC wheat,,1.191603,1.241523,-0.049920,reference dollar weight
+GSCI,2027,LE,Live cattle,,4.635234,5.202291,-0.567057,reference dollar weight
+GSCI,2027,HE,Lean hogs,,3.374133,3.310959,0.063174,reference dollar weight
+GSCI,2027,GF,Feeder cattle,,3.043986,2.677597,0.366389,reference dollar weight
+GSCI,2027,CL,WTI crude,CL,15.900960,17.789200,-1.888240,reference dollar weight
+GSCI,2027,BRN,Brent crude,BZ,18.379630,18.224560,0.155070,reference dollar weight
+GSCI,2027,HO,ULSD,HO,4.067858,3.686760,0.381098,reference dollar weight
+GSCI,2027,RB,RBOB gasoline,,3.473768,3.290147,0.183621,reference dollar weight
+GSCI,2027,ULS,Gasoil,,6.104250,5.220289,0.883961,reference dollar weight
+GSCI,2027,NG,Natural gas,NG,3.229634,3.571871,-0.342237,reference dollar weight
+GSCI,2027,GC,Gold,GC,8.938670,7.242292,1.696378,reference dollar weight
+GSCI,2027,SI,Silver,SI,1.088508,0.645104,0.443404,reference dollar weight
+GSCI,2027,LCA,Copper (LME),HG,6.356276,5.474302,0.881974,reference dollar weight
+GSCI,2027,LAH,Aluminium (LME),,4.547822,4.278730,0.269092,reference dollar weight
+GSCI,2027,LZS,Zinc (LME),,0.914371,0.885345,0.029026,reference dollar weight
+GSCI,2027,LNI,Nickel (LME),,0.936198,0.932302,0.003896,reference dollar weight
+GSCI,2027,LPB,Lead (LME),,0.459288,0.556615,-0.097327,reference dollar weight
