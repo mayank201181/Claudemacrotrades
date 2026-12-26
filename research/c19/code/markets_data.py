@@ -6,6 +6,7 @@ for a replay from the dated event ledger without downloading anything.
 """
 from dataclasses import dataclass
 from hashlib import sha256
+from functools import lru_cache
 from io import BytesIO
 import json
 from pathlib import Path
@@ -60,8 +61,9 @@ def cache():
             print(f"{name} has changed since 26 Dec 2026. Rechecking against the dated records.")
 
 
-def yahoo(symbol, gran, start):
-    x, = json.loads((DATA / f"{symbol}_{gran}_{start}.json").read_text())["chart"]["result"]
+def yahoo(symbol, gran, start=None, filename=None):
+    name = filename or f"{symbol}_{gran}_{start}.json"
+    x, = json.loads((DATA / name).read_text())["chart"]["result"]
     assert x["meta"]["symbol"] == symbol and x["meta"]["dataGranularity"] == gran
     zone = x["meta"]["exchangeTimezoneName"] if gran == "1d" else NY
     t = pd.to_datetime(x["timestamp"], unit="s", utc=True).tz_convert(zone)
@@ -109,6 +111,21 @@ def futures(symbol):
     return x
 
 
+@lru_cache(None)
+def dxy_minutes():
+    """Additional dated 1m cash archive, tested independently against DX."""
+    raw = pd.read_csv(DATA / "kg_DXY_1m.csv", index_col=0, parse_dates=[0])
+    ny = pd.to_datetime(raw["US/Eastern Timezone"], utc=True)
+    assert len(raw) == 251334 and ny.eq(raw.index).all()
+    assert raw.index.is_unique and raw.index.is_monotonic_increasing
+    assert raw.Close.between(raw.Low, raw.High).all()
+    x = raw.tz_convert(NY)
+    valid = x.index.to_series().diff(4).eq(pd.Timedelta(minutes=4))
+    close = x.Close.where(valid).shift(freq="-4min")
+    blocks = pd.DataFrame(dict(open=x.Open, close=close))
+    return x.Close, blocks[blocks.index.minute % 5 == 0]
+
+
 def controls():
     frames = {}
     for code in ("ZN", "6E"):
@@ -124,12 +141,16 @@ def controls():
     dollar = pd.read_csv(DATA / "dxy_2018_2026_5m.csv", index_col=0, parse_dates=[0])
     assert dollar.index.is_unique and dollar.index.is_monotonic_increasing
     frames["DOLLARIDXUSD"] = dollar.tz_convert(NY).between_time("10:30", "15:00")
+    frames["DXY 1m"] = dxy_minutes()[1].between_time("10:30", "15:00")
     return frames
 
 
 def compare(rows, symbol, source, primary, other, level=False):
     """Market-clock diagnostic at midday, away from the two ISM event windows."""
-    left = primary.between_time("12:00", "13:55").rename("left")
+    # The shorter, nine-month 1m check adds the half hour from 11:30
+    # to meet the same 2,000-bar minimum without touching an ISM hour.
+    start = "11:30" if source == "DXY 1m" else "12:00"
+    left = primary.between_time(start, "13:55").rename("left")
     shifts = (0, -1, 1, -5, 5, -60, 60) if level else (0, -5, 5, -60, 60)
     changes = []
     for minutes in shifts:
@@ -150,10 +171,39 @@ def compare(rows, symbol, source, primary, other, level=False):
     rows.extend(changes)
 
 
+def after_april(symbol, primary, calendar, checks):
+    """Validate later ZT/ZN bars against the earlier regular-session archive."""
+    code = {"TY": "ZN", "TU": "ZT"}[symbol]
+    tapes = []
+    series = {}
+    for gran, width in (("5m", 5), ("1h", 60)):
+        q = yahoo(code + "=F", gran, filename=f"{code}_yf_{gran}.json").dropna()
+        assert q.close.between(q.low, q.high).all()
+        # Reject the exceptional :30-start hourly bars on short days.
+        close = q.close[(q.volume > 0) & (q.index.minute % width == 0)]
+        series[gran] = close
+        recent = close.loc["2026-04-11":]
+        assert primary.index.max().date() == pd.Timestamp("2026-04-10").date()
+        tapes.append(make_tape(symbol, f"{code}=F {gran}", width, recent, calendar, end_hour=15))
+    # Independent regular-session front quotes at noon, 13:00 and 14:00 NY.
+    # The source timestamps are bar opens. Compare the completed-hour closes.
+    hourly = series["1h"].between_time("11:00", "13:00")
+    earlier = primary.close.where(primary.volume > 0).shift(freq="-55min")
+    later = series["5m"].shift(freq="-55min")
+    for label, reference in (("regular archive", earlier), ("Yahoo 5m", later)):
+        for shift in (0, -5, 5, -60, 60):
+            moved = reference.shift(freq=pd.Timedelta(minutes=shift))
+            diff = (hourly - moved).abs().dropna()
+            for zone, x in diff.groupby(diff.index.strftime("%Z")):
+                checks.append(dict(asset=symbol, reference=label, zone=zone,
+                                   shift_min=shift, n=len(x), matched=(x < .00001).mean()))
+    return tapes
+
+
 def futures_book(calendar, rows):
     refs = controls()
-    out = {}
-    for symbol, controls_used in (("TY", ["ZN"]), ("TU", ["ZN"]), ("DX", ["6E", "DOLLARIDXUSD"])):
+    out, checks = {}, []
+    for symbol, controls_used in (("TY", ["ZN"]), ("TU", ["ZN"]), ("DX", ["6E", "DOLLARIDXUSD", "DXY 1m"])):
         x = futures(symbol)
         for key in controls_used:
             r = refs[key]
@@ -161,6 +211,13 @@ def futures_book(calendar, rows):
                     x.close - x.open, (r.close - r.open) * (-1 if key == "6E" else 1))
         out[symbol] = [make_tape(symbol, f"{symbol} 5m", 5, x.close.where(x.volume > 0),
                                  calendar, end_hour=15)]
+        if symbol in ("TU", "TY"):
+            out[symbol] += after_april(symbol, x, calendar, checks)
+    checks = pd.DataFrame(checks)
+    for key, g in checks.groupby(["asset", "reference", "zone"]):
+        aligned = g.loc[g.shift_min == 0, "matched"].item()
+        assert aligned > .95 and aligned > g.loc[g.shift_min != 0, "matched"].max(), key
+    checks.to_csv(TABLES / "market_futures_checks.csv", index=False, float_format="%.10g")
     # Exact replication of the independent TY alignment test used in D12b.
     check = ref("i2_zn_clock")
     ours = pd.DataFrame(rows).query("asset == 'TY'")
@@ -214,6 +271,47 @@ def spx_book(daily, rows):
     return [direct, backup]
 
 
+def archived_cash_dxy(calendar, hourly, daily):
+    """Short public DX-Y.NYB histories. Compare bar timing with two references."""
+    rows = []
+    tapes = []
+    dx = futures("DX").between_time("11:30", "14:55")
+    for name, width in [("hs_DXY_5m.csv", 5), ("tk_DXY_15m.csv", 15)]:
+        x = pd.read_csv(DATA / name, index_col=0, parse_dates=[0])
+        x.columns = x.columns.str.lower()
+        assert x.index.is_unique and x.index.is_monotonic_increasing
+        if x.index.tz is None:
+            x = x.tz_localize("UTC")
+        x = x.tz_convert(NY)
+        assert x.close.between(x.low, x.high).all() and (x.index.minute % width == 0).all()
+        # Require one dominant time alignment against independent dollar
+        # futures outside the study hour. Each archive spans one DST state.
+        zones = set(x.index.strftime("%Z"))
+        assert len(zones) == 1
+        contract = dx.close.shift(freq=pd.Timedelta(minutes=5-width)) - dx.open
+        cash = x.close - x.open
+        checks = []
+        other = hourly[(hourly.index.minute == 0) & ~hourly.index.hour.isin([9, 10])]
+        for shift in (0, -width, width, -60, 60):
+            move = cash.shift(freq=pd.Timedelta(minutes=shift))
+            matched = pd.concat([contract, move], axis=1, join="inner").dropna()
+            stamp = x.close.shift(freq=pd.Timedelta(minutes=shift+width-60))
+            diff = (other - stamp).abs().dropna()
+            checks.append(dict(file=name, zone=next(iter(zones)), shift_min=shift,
+                               n_dx=len(matched), dx_corr=matched.corr().iat[0, 1],
+                               n_hourly=len(diff), fraction_within_0p001=(diff < .001).mean()))
+        first = checks[0]
+        assert first["n_dx"] > 200 and first["dx_corr"] > .90
+        assert first["n_hourly"] > 300 and first["fraction_within_0p001"] > .99
+        for alternate in checks[1:]:
+            assert first["dx_corr"] > alternate["dx_corr"]
+            assert first["fraction_within_0p001"] > alternate["fraction_within_0p001"]
+        rows.extend(checks)
+        tapes.append(make_tape("DXY", name, width, x.close.round(3), calendar, daily=daily))
+    pd.DataFrame(rows).to_csv(TABLES / "market_cash_checks.csv", index=False, float_format="%.10g")
+    return tapes
+
+
 def dxy_book(calendar):
     spot = yahoo("DX-Y.NYB", "1d", "1996-01-01").close.round(3)
     old = pd.read_csv(DATA / "AFRP_DXY_1h.csv", index_col=0, parse_dates=[0]).tz_convert(NY)
@@ -223,9 +321,19 @@ def dxy_book(calendar):
     assert len(error) > 9300 and (error < .001).mean() > .995 and error.max() < .03
     joined = pd.concat([old.close.loc[:"2024-12-31"], hour]).round(3)
     minute = yahoo("DX-Y.NYB", "5m", "2026-10-29").close.round(3)
-    # These are separate paths. If a 5m path is incomplete an hourly path
-    # can still supply +60m, never +30m or Chicago's 09:45 anchor.
+    raw, blocks = dxy_minutes()
+    midpoint = joined.between_time("11:00", "14:00")
+    diff = (midpoint - raw.shift(freq="-59min")).abs().dropna()
+    assert len(diff) >= 700 and (diff < .001).mean() > .99
+    for minute_shift in (-1, 1):
+        offset = pd.Timedelta(minutes=-59 + minute_shift)
+        moved = (midpoint - raw.shift(freq=offset)).abs().dropna()
+        assert len(moved) >= 700 and (moved < .001).mean() < .20
+    # Each path is separate. An hourly fallback can supply +60m,
+    # never +30m or Chicago's 09:45 anchor.
     return [make_tape("DXY", "DX-Y.NYB 5m", 5, minute, calendar, daily=spot),
+            make_tape("DXY", "DXY 1m to 5m", 5, blocks.close.round(3), calendar, daily=spot),
+            *archived_cash_dxy(calendar, joined, spot),
             make_tape("DXY", "DX-Y.NYB 1h", 60, joined, calendar, daily=spot)]
 
 
@@ -251,6 +359,12 @@ def load_tapes():
     book["SPX"] = spx_book(daily, rows)
     book["US10Y"] = cash_book(daily.index)
     book["DXY"] = dxy_book(daily.index)
+    # An absent cash quote on an equity holiday need not mean there was no
+    # rates or dollar session. Count the dated futures sessions as well.
+    for cash, contract in (("US10Y", "TY"), ("DXY", "DX")):
+        for tape in book[cash]:
+            for control in book[contract]:
+                tape.sessions = tape.sessions.union(control.sessions)
     pd.DataFrame(rows).to_csv(TABLES / "market_clocks.csv", index=False, float_format="%.10g")
     return book
 
@@ -283,8 +397,6 @@ def reconcile(events):
             compare_path(asset, "D12b yield bp", q.close, old.bp_close)
     for asset in ("SPX", "DXY"):
         q = x[(x.target == "M") & (x.asset == asset)].set_index("release")
-        if asset == "DXY":
-            q = q[q.bar_minutes == 60]
         r = pre[pre.asset == asset].set_index("release")
         compare_path(asset, "D12 price bp", q.m60, r.pre10_to_11, 100)
         compare_path(asset, "D12 price bp", q.close, r.pre10_to_D0, 100)

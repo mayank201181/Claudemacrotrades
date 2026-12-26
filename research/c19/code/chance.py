@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from engine import BASELINES, slices
-from inputs import write
+from inputs import NOW, write
 
 SEED = 20261226
 N = 10_000
@@ -69,14 +69,15 @@ def placebo(p, tapes):
     return tab
 
 
-def combinations(p, states, tapes):
+def combinations(p, states, tapes, stage="final"):
     """Complete list for both signs, including the empty cells."""
     counts, dates = [], []
     for t in ("M","S"):
-        h = p[(p.target==t)&(p.vintage=="first")&(p.stage=="final")&(p.model=="ridge")]
+        h = p[(p.target==t)&(p.vintage=="first")&(p.stage==stage)&(p.model=="ridge")]
         h = h.sort_values("month").set_index("month")
-        x = states[(states.target==t)&(states.stage=="final")&(states.vintage=="first")]
-        x = x.set_index("month").reindex(h.index)
+        x = states[(states.target==t)&(states.stage==stage)&(states.vintage=="first")]
+        labels = list(h.index)+([NOW] if stage=="snapshot" else [])
+        x = x.set_index("month").reindex(labels)
         yy = tapes[t]
         for side in (-1,1):
             c = "up" if side==1 else "down"
@@ -98,11 +99,15 @@ def combinations(p, states, tapes):
                 rules.update(flash_and_mfg=flash&mf,flash_chicago_mfg=flash&pos&mf,
                              all_changes_mfg=moves&mf,changes_flash_mfg=moves&flash&mf)
             for rule, mask in rules.items():
+                live = bool(mask.at[NOW]) if stage=="snapshot" else None
+                mask = mask.reindex(h.index)
                 g = h[mask]
                 n = len(g)
                 hits = int((g.surprise*side>0).sum())
                 draws = (yy[:,mask.to_numpy()]*side>0).sum(axis=1)
                 spec = dict(target=t,rule=rule,side=side,vintage="first")
+                if stage=="snapshot":
+                    spec["current"] = live
                 counts.append(dict(**spec,n=n,hits=hits,draws=N,
                                    ties=int((g.surprise==0).sum()),rate=hits/n if n else np.nan,
                                    null_rate=draws.mean()/n if n else np.nan,
@@ -113,8 +118,9 @@ def combinations(p, states, tapes):
                                       n_polled=int(z.poll_n),n_out=int(z.n_out)))
     summ = pd.DataFrame(counts)
     summ["q_exploratory"] = bh(summ.p)
-    write(summ,"combinations")
-    write(pd.DataFrame(dates).merge(summ,on=["target","vintage","rule","side"]),"combination_dates")
+    prefix = "snapshot_" if stage=="snapshot" else ""
+    write(summ,prefix+"combinations")
+    write(pd.DataFrame(dates).merge(summ,on=list(spec),validate="m:1"),prefix+"combination_dates")
 
 
 def inference(p, states):
@@ -126,6 +132,9 @@ def inference(p, states):
     tab = placebo(p,tapes)
     write(tab,"placebo")
     combinations(p,states,tapes)
+    # A reporting extension using the same frozen definitions and draws.
+    # Never count an as-yet unobserved December outcome.
+    combinations(p,states,tapes,stage="snapshot")
     # The test of an improvement over consensus is the MAE-gain statistic.
     q = tab[tab.q_primary.notna() & (tab.test=="gain")].set_index(ID)
     gain = tab[(tab.gate=="surprise") & (tab.test=="gain") & (tab.stage=="final")]

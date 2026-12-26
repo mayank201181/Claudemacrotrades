@@ -32,6 +32,25 @@ def archived():
             assert r["gercek"] is None
             rows.append(dict(month=stamp[:7],snapshot=stamp,release_date=r["tarih"],poll=r["tahmin"],
                              target="M" if "Manufacturing" in r["olay"] else "S",source=url,sha256=digest))
+    # Another provider at the same early information point. Do not pool
+    # the two quotes as independent target observations.
+    rev = "9e4279880a12e92cc208668b8a6d47f30fbff4a3"
+    digest = "914436b40bb3a0e5af0ad14f8f46b7dc61b4d3651382d3f8ed480e0fab130b27"
+    url = ("https://api.github.com/repos/QuarkFX/forex-economic-calendar/contents/"
+           "output/myfxbook_21days.json?ref="+rev)
+    path = CACHE/"mfb-2026-11-26.json"
+    if not path.exists():
+        path.write_bytes(urlopen(Request(url,headers={"Accept":"application/vnd.github.raw+json"}),
+                                  timeout=45).read())
+    data = path.read_bytes()
+    assert sha256(data).hexdigest()==digest
+    rec = json.loads(data)
+    for e in rec["events"]:
+        if e["id"] in ("mfb_317681","mfb_317837"):
+            assert not e["actual"]
+            rows.append(dict(month="2026-11",snapshot=rec["updated_at"],release_date=e["date"],
+                             poll=float(e["forecast"]),target="M" if e["id"]=="mfb_317681" else "S",
+                             source=url,sha256=digest))
     return rows
 
 
@@ -51,6 +70,10 @@ def dated(base,data,fits,history):
         output.append(dict(**r,forecast=f,threshold=h,side=int(f>h)-int(f< -h),
                            actual=actual,error=actual-r["poll"],final_ff=base.at[key,"consensus"]))
     write(pd.DataFrame(output),"early_polls")
+    early_tables(data,history,"early_history")
+
+
+def early_tables(data, history, name):
     # Also require exactly the currently reported survey names and flash.
     rows = []
     for v, frame in data.items():
@@ -68,4 +91,4 @@ def dated(base,data,fits,history):
                         z = subset[subset.band==band] if matched else subset
                         rows.append(dict(vintage=v,target=t,model=model,scope=label,same_band=matched,
                                          today_band=band,**score(z)))
-    write(pd.DataFrame(rows),"early_history")
+    write(pd.DataFrame(rows),name)

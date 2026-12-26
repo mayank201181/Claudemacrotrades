@@ -170,7 +170,9 @@ def likelihood(y, bins):
 
 def calls(base, f, model, own=False):
     """One series only. Gate a correction, and leave consensus intact off-signal."""
-    scale = past(f).std() if own else base.sd
+    # A constant warm-up path has no usable scale. This matters for
+    # services in January 2010, after 12 identical 2009 ridge estimates.
+    scale = past(f).std().replace(0., NAN) if own else base.sd
     side = np.sign(f).where(f.abs() > .5 * scale, 0).astype(int)
     if model in ("above", "below"):
         side[:] = 1 if model == "above" else -1

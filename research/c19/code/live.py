@@ -1,9 +1,11 @@
 """Build offline state and solve exact one-variable boundaries for the update CSV."""
+import json
+
 import numpy as np
 import pandas as pd
 
 from engine import KEY, PARTS, REGIONS, PRIOR_MASS, SIMPLE, BASELINES, FIRST_YEAR, bin_id, design, predict, standardise
-from inputs import ASOF, NOW, TABLES, ROOT, write, information
+from inputs import ASOF, NOW, TABLES, ROOT, write, public, MFB
 
 
 def calibration(history):
@@ -35,15 +37,23 @@ def state(base,data,history):
         h = h[~((h.key == "mfg_now") & (h.target == "M"))]
         frames.append(h.assign(vintage=v))
     frame = pd.concat(frames,ignore_index=True)
-    table = frame[frame.key!="mfg_now"].drop_duplicates(["target","key"]).copy()
+    # The revenue or activity headline is also the activity component.
+    duplicate = (frame.target=="S") & frame.key.isin(["NY.production","RIC.production","DAL.production"])
+    table = frame[(frame.key!="mfg_now")&~duplicate].drop_duplicates(["target","key"]).copy()
     # Common fields must use the first-print input, even in a vintage comparison.
-    table = table[["target","key","utc","actual","consensus","source"]]
+    table = table[["target","key","utc","actual","consensus","source","vintage"]]
     for t in targets.itertuples():
-        table.loc[len(table)+10000] = [t.target,"ISM",t.release_utc,np.nan,t.consensus,t.source]
+        table.loc[len(table)+10000] = [t.target,"ISM",t.release_utc,np.nan,t.consensus,t.source,"target"]
     table.loc[table.key=="chicago","target"] = "both"
     table = table.drop_duplicates(["target","key"]).sort_values(["utc","target","key"])
     table = table.rename(columns={"utc":"release_utc"}).reset_index(drop=True)
     assert not table.duplicated(["target","key"]).any()
+    vendor = {r["id"]:r["forecast"] for r in json.loads(public("mfb_dec.json"))["events"]}
+    table["vendor_reference"] = np.nan
+    for j, r in table.iterrows():
+        code = ("S" if r.target=="S" else "") + r.key
+        if code in MFB and code!="RIC":
+            table.at[j,"vendor_reference"] = float(vendor[MFB[code]])
     table.to_csv(ROOT/"inputs.csv",index=False,float_format="%.10g")
     for name, f in [("live_targets",targets),("live_state",frame),("live_bands",calibration(history))]:
         write(f,name)
@@ -58,7 +68,13 @@ def load_state():
 def calculate(entered, saved, cutoff=ASOF, scenario=False, details=False):
     targets, state_frame, bands, annual = saved
     table = entered.copy()
-    template = pd.read_csv(ROOT/"inputs.csv")
+    template = state_frame[["target","key","utc"]].copy()
+    template = template[~((template.target=="S") & template.key.isin(
+        ["mfg_now","NY.production","RIC.production","DAL.production"]))]
+    template.loc[template.key=="chicago","target"] = "both"
+    template = pd.concat([template.rename(columns={"utc":"release_utc"}),
+                          targets[["target","release_utc"]].assign(key="ISM")],
+                         ignore_index=True).drop_duplicates().assign(actual=np.nan,consensus=np.nan)
     for frame in (template,table):
         if not {"target","key","release_utc","actual","consensus"}.issubset(frame.columns):
             raise ValueError("Missing CSV fields")
@@ -66,13 +82,15 @@ def calculate(entered, saved, cutoff=ASOF, scenario=False, details=False):
         frame.set_index(["target","key"],inplace=True,verify_integrity=True)
     if set(table.index)!=set(template.index):
         raise ValueError("Expected one row per template target/key")
-    table = table.reindex(template.index)
+    template = template.reindex(table.index)
     if not table.release_utc.equals(template.release_utc):
         raise ValueError("The pinned event clocks must match inputs.csv")
     for k in ["actual","consensus"]:
         table[k] = pd.to_numeric(table[k],errors="raise")
         if np.isinf(table[k]).any():
             raise ValueError("Non-finite input")
+    if not scenario and cutoff < ASOF:
+        raise ValueError("This snapshot starts at 2026-12-26 03:45 UTC")
     if not scenario and ((table.release_utc > cutoff)&table.actual.notna()).any():
         raise ValueError("A future actual was supplied. Use --scenario only for hypothetical prints.")
     targets = targets.copy().set_index(KEY)
@@ -87,10 +105,13 @@ def calculate(entered, saved, cutoff=ASOF, scenario=False, details=False):
     for v,raw in state_frame.groupby("vintage"):
         x = raw.copy()
         link = [("M","ISM") if r.key=="mfg_now" else ("both","chicago")
-                if r.key=="chicago" else (r.target,r.key) for r in x.itertuples()]
+                if r.key=="chicago" else ("S",r.key.split(".")[0])
+                if r.target=="S" and r.key in ("NY.production","RIC.production","DAL.production")
+                else (r.target,r.key) for r in x.itertuples()]
         mapped = table.reindex(pd.MultiIndex.from_tuples(link,names=["target","key"]))
         for k in ("actual","consensus"):
             x[k] = mapped[k].to_numpy()
+        x.loc[x.key.str.contains(".",regex=False), "consensus"] = np.nan
         x["utc"] = mapped.release_utc.to_numpy()
         x["release_utc"] = pd.to_datetime(x.release_utc,utc=True)
         x.loc[~x.utc.lt(x.release_utc),"actual"] = np.nan
@@ -136,16 +157,17 @@ def boundaries(table,saved):
     """
     i = table.set_index(["target","key"])
     result = []
+    ref = i.consensus.fillna(i.vendor_reference)
     for t in ("M","S"):
         pending = [(t,"DAL"),("both","chicago")] + ([("M","ISM")] if t=="S" else [])
-        for mode in ("only","others_at_poll"):
+        for mode in ("only","others_at_reference"):
             for address in [*pending,(t,"ISM")]:
                 case = i.copy()
-                if mode=="others_at_poll":
+                if mode=="others_at_reference":
                     for item in pending:
-                        case.at[item,"actual"] = case.at[item,"consensus"]
+                        case.at[item,"actual"] = ref.at[item]
                 field = "consensus" if address==(t,"ISM") else "actual"
-                initial = case.at[address,"consensus"]
+                initial = ref.at[address]
                 case.at[address,field] = initial
                 a = calculate(case.reset_index(),saved,scenario=True)
                 case.at[address,field] = initial+1
@@ -155,7 +177,8 @@ def boundaries(table,saved):
                     if not np.isfinite(slope) or abs(slope)<1.e-10:
                         continue
                     result.append(dict(target=t,vintage=h.vintage,model=h.model,basket=mode,
-                                input=address[0]+"."+address[1]+"."+field,poll=initial,at_poll=h.forecast,
+                                input=address[0]+"."+address[1]+"."+field,reference=initial,at_reference=h.forecast,
+                                reference_type="vendor" if pd.isna(i.at[address,"consensus"]) else "poll",
                                 slope=slope,threshold=h.threshold,
                                 below_boundary=initial+(-h.threshold-h.forecast)/slope,
                                 above_boundary=initial+(h.threshold-h.forecast)/slope))
@@ -167,7 +190,8 @@ def export_today(base,data,history,coefs):
     saved = load_state()
     current,inputs,terms = calculate(table,saved,details=True)
     write(current,"today")
-    write(inputs[["target","vintage","key","status","utc","source","actual","consensus","news",
+    inputs = inputs.merge(table[["target","key","vendor_reference"]],on=["target","key"],how="left")
+    write(inputs[["target","vintage","key","status","utc","source","actual","consensus","vendor_reference","news",
                   "previous","delta","ism_equivalent","actual_n","news_n","delta_n"]],"today_inputs")
     write(boundaries(table,saved),"flip")
     expected = history[(history.month==NOW)&(history.stage=="snapshot")]
@@ -176,3 +200,42 @@ def export_today(base,data,history,coefs):
     for k in ("forecast","threshold","side","p_up","p_down","p_flat"):
         np.testing.assert_allclose(match[k],match[k+"_walk"],atol=1.e-8,equal_nan=True,err_msg=k)
     assert not inputs.loc[inputs.actual.notna(),"utc"].gt(ASOF).any()
+
+
+def forecast_gate(primary, bands):
+    """Prespecified alternate gate. Keep every raw forecast and fitted slope."""
+    rows = []
+    keys = ["target","vintage","stage","model"]
+    thresholds = bands.drop_duplicates(keys).set_index(keys).threshold
+    counts = bands.set_index(keys+["band"])
+    for row in primary.to_dict(orient="records"):
+        key = tuple(row[k] for k in keys)
+        gate = thresholds.at[key]
+        raw = row["forecast"]
+        band = bin_id(pd.Series([raw]),2*gate)[0]
+        side = int(np.sign(raw)) if abs(raw)>gate else 0
+        row.update(threshold=gate,side=side,adjusted=row["consensus"]+(raw if side else 0.),band=band)
+        cols = ["p_up","p_down","p_flat","oos_n","oos_up","oos_down","oos_flat","n_prior"]
+        row.update({k:np.nan for k in cols} if pd.isna(band) else counts.loc[key+(band,),cols].to_dict())
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def export_own(alt):
+    keys = ["target","vintage","stage","model"]
+    current = alt[alt.month==NOW]
+    bands = calibration(alt).merge(current[keys+["threshold"]],on=keys,validate="m:1")
+    write(bands,"own_live_bands")
+    today = forecast_gate(pd.read_csv(TABLES/"today.csv"),bands)
+    expected = current[current.stage=="snapshot"]
+    match = today.merge(expected,on=keys,suffixes=("","_walk"),validate="1:1")
+    assert len(match)==len(today)==len(expected)
+    for k in ("forecast","threshold","side","p_up","p_down","p_flat"):
+        np.testing.assert_allclose(match[k],match[k+"_walk"],atol=1.e-8,equal_nan=True,err_msg=k)
+    write(today,"own_today")
+    flip = pd.read_csv(TABLES/"flip.csv").drop(columns="threshold")
+    flip["stage"] = np.where((flip.basket=="only")&flip.input.str.endswith(".consensus"),"snapshot","final")
+    flip = flip.merge(current[keys+["threshold"]],on=keys,validate="m:1")
+    for j,name in [(-1,"below_boundary"),(1,"above_boundary")]:
+        flip[name] = flip.reference+(j*flip.threshold-flip.at_reference)/flip.slope
+    write(flip,"own_flip")

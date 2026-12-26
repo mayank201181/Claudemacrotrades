@@ -31,10 +31,17 @@ with (TABLES / "regional_sources.csv").open(encoding="utf-8") as stream:
 
 
 @lru_cache(None)
-def _source(filename: str) -> bytes:
-    item = SOURCES[filename]
-    source = item["source"]
-    digest = item["sha256"]
+def _source(filename: str, audit=False) -> bytes:
+    if audit:
+        with (TABLES / "regional_audit_sources.csv").open(encoding="utf-8") as stream:
+            item = next(r for r in csv.DictReader(stream) if r["file"] == filename)
+    else:
+        item = SOURCES[filename]
+    return _pinned(filename, item["source"], item["sha256"])
+
+
+@lru_cache(None)
+def _pinned(filename: str, source: str, digest: str) -> bytes:
     if source.startswith("https://raw.githubusercontent.com/"):
         dest = CACHE / filename
         if dest.is_file():
@@ -49,14 +56,14 @@ def _source(filename: str) -> bytes:
                         url, headers={"Accept": "application/vnd.github.raw+json"}
                     )
                     with urllib.request.urlopen(req, timeout=35) as response:
-                        body = response.read(4_000_000)
+                        body = response.read(10_000_000)
                     if hashlib.sha256(body).hexdigest() == digest:
                         break
                 except OSError:
                     continue
             else:
                 raise RuntimeError(f"No verified response for {filename} at {sha}")
-            CACHE.mkdir(parents=True, exist_ok=True)
+            dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(body)
     else:
         body = subprocess.check_output(["git", "show", source], cwd=BASE)
@@ -178,7 +185,7 @@ def _archive():
     return prints, pd.DataFrame(issues)
 
 
-def _east_coast():
+def _vintages():
     """Explicit source evidence only. Never extrapolate a calendar rule backward."""
     rows, timing = [], []
     for name in ("quarkOct.json", "quarkNov.json"):
@@ -186,17 +193,22 @@ def _east_coast():
         [item] = [o for o in items if o["title"].startswith("NY Fed Services Activity Index")]
         stamp = pd.Timestamp(item["datetime"])
         assert stamp.tz_convert(ET).strftime("%H:%M") == "08:30"
+        # Myfxbook substitutes a vendor forecast in its consensus field when
+        # a survey is unavailable. See the paired evidence in regional_checks.
         rows.append(dict(target="S", region="NY", month=stamp.strftime("%Y-%m"),
-                         headline=float(item["actual"]), consensus=float(item["consensus"]),
+                         headline=float(item["actual"]), consensus=np.nan,
                          release_utc=stamp, clock="exact", source=name))
     name = "nber_releases_list.csv"
     releases = list(csv.DictReader(io.StringIO(_source(name).decode("utf-8-sig"))))
     [entry] = [item for item in releases if item["title"] == "Business Leaders Survey"]
     assert (entry["latest_update"], entry["usual_time"]) == ("Apr. 16, 2026", "8:30 a.m.")
-    # Last update date is observed, usual time alone is not an exact clock.
-    timing.append(dict(target="S", region="NY", month="2026-04",
-                       release_utc=pd.Timestamp("2026-04-16 23:59:59", tz=ET).tz_convert("UTC"),
-                       clock="bound", timing=name))
+    calendar = pd.read_csv(TABLES / "regional_ny_calendar.csv")
+    assert len(calendar) == 24 and calendar.release_day.is_unique
+    for event in calendar.itertuples():
+        stamp = pd.Timestamp(event.release_day + " " + event.local_time, tz=event.time_zone)
+        timing.append(dict(target="S", region="NY", month=event.release_day[:7],
+                           release_utc=stamp.tz_convert("UTC"), clock="exact",
+                           timing="regional_ny_calendar.csv"))
     schedule = "philly-fed-nbos-2026-11-24.json"
     source = json.loads(_source(schedule))["source"]
     dates = re.findall(r"([A-Z][a-z]{2}) ([0-9]{2})", source.split("all twelve 2026 NBOS rows (")[1].split(")")[0])
@@ -222,10 +234,151 @@ def _east_coast():
     [line] = [row for row in _source(name).decode("utf-8").splitlines()
               if "Philadelphia Fed Non-Manufacturing Index (Feb)" in row]
     assert "2016-02-23" in line and "3.6, previous 5.1" in line
-    rows.append(dict(target="S", region="PHL", month="2016-02", headline=3.6, consensus=np.nan,
-                     release_utc=pd.Timestamp("2016-02-23 23:59:59", tz=ET).tz_convert("UTC"),
-                     clock="bound", source=name))
-    return pd.DataFrame(rows), pd.DataFrame(timing)
+    # The wire does not identify the adjustment basis. Use it only as date evidence.
+    timing.append(dict(target="S", region="PHL", month="2016-02",
+                       release_utc=pd.Timestamp("2016-02-23 23:59:59", tz=ET).tz_convert("UTC"),
+                       clock="bound", timing=name))
+    wire = pd.DataFrame(rows).set_index(KEY)
+    dated = pd.DataFrame(timing).set_index(KEY)
+    cells = pd.read_csv(TABLES / "regional_alfred.csv").set_index(KEY)
+    cells["release_utc"] = (pd.to_datetime(cells.vintage_day + " 23:59:59")
+                            .dt.tz_localize(ET).dt.tz_convert("UTC"))
+    cells["clock"] = "bound"
+    cells["source"] = "ALFRED " + cells.vintage_day
+    common = wire.index.intersection(cells.index)
+    assert len(common) == len(wire)
+    assert (wire.loc[common, "headline"] == cells.loc[common, "headline"]).all()
+    cells["consensus"] = wire.consensus.reindex(cells.index)
+    cells.loc[common, "source"] += " + " + wire.loc[common, "source"]
+    precise = dated.index.intersection(cells.index)
+    official = dated.loc[precise, "release_utc"].dt.tz_convert(ET).dt.strftime("%Y-%m-%d")
+    assert (official == cells.loc[precise, "vintage_day"]).all()
+    for col in ("release_utc", "clock"):
+        cells.loc[precise, col] = dated.loc[precise, col]
+    cells.loc[precise, "source"] += " + " + dated.loc[precise, "timing"]
+    cells["source"] = cells.source.map(lambda s: " + ".join(dict.fromkeys(s.split(" + "))))
+    # Early Philadelphia nonmanufacturing source is NSA. It dates the release,
+    # but must never supply an SA headline or extend the first-print panel.
+    dates_only = cells.loc[cells.timing_only, ["release_utc", "clock", "source"]]
+    evidence = pd.concat([dated, dates_only.rename(columns={"source": "timing"})])
+    first = cells.loc[~cells.timing_only, ["release_utc", "clock", "headline",
+                                          "consensus", *COMPONENTS, "source"]]
+    return first.reset_index(), evidence.reset_index()
+
+
+def _wire_polls(archive):
+    """Add explicit release estimates only to blank same-release polls.
+
+    Timing and prints always come from an independently matched calendar or
+    a selected first vintage. The wire contributes a poll only. See the line
+    evidence and reproducible raw checks in regional_wires.py.
+    """
+    ledger = pd.read_csv(TABLES / "regional_wires.csv")
+    selected = ledger[ledger.action == "fill"].set_index(KEY)
+    assert selected.index.is_unique and selected.calendar_poll.isna().all()
+    assert selected.estimate.notna().all()
+    selected["release_utc"] = pd.to_datetime(selected.release_utc, utc=True)
+    # From July 2026, these prints are in TV. Check the exact district and period.
+    tv = pd.read_csv(io.BytesIO(_source("us_calendar_tradingview_20261226.csv")))
+    columns = ["target", "region", "month", "release_utc", "clock", "headline", "consensus", "source"]
+    supplementary = []
+    for key in selected.index:
+        target, region, month = key
+        if target == "M" and month >= "2026-07":
+            title = {"KC": "Kansas Fed Composite Index", "DAL": "Dallas Fed Manufacturing Index"}[region]
+            labels = tv.period.str.replace(".", "", regex=False)
+            mask = (tv.title == title) & (labels == pd.Period(month, freq="M").strftime("%b %Y"))
+            [r] = tv[mask].itertuples()
+            assert pd.isna(r.forecast)
+            supplementary.append((*key, pd.Timestamp(r.date), "exact", float(r.actual), np.nan,
+                                  "us_calendar_tradingview_20261226.csv"))
+    extra = pd.DataFrame(supplementary, columns=columns).set_index(KEY)
+    both = extra.index.intersection(archive.index)
+    assert extra.loc[both, "headline"].eq(archive.loc[both, "headline"]).all()
+    extra.loc[both, "source"] += " + " + archive.loc[both, "source"]
+    archive = extra.combine_first(archive)
+    own = archive.loc[selected.index]
+    assert own.release_utc.eq(selected.release_utc).all()
+    assert own.headline.eq(selected.calendar_actual).all()
+    assert own.consensus.isna().all()
+    assert selected.wire_actual.fillna(own.headline).eq(own.headline).all()
+    archive.loc[selected.index, "consensus"] = selected.estimate
+    archive.loc[selected.index, "source"] += " + " + selected.provider + " (regional_wires.csv)"
+    return archive
+
+
+PARTS = {
+    "KC Fed Manufacturing Index": ("KC", "production"),
+    "Richmond Manufacturing Shipments": ("RIC", "production"),
+    "Philly Fed New Orders": ("PHL", "orders"),
+    "Philly Fed Employment": ("PHL", "employment"),
+}
+TV_PARTS = {
+    "Kansas Fed Manufacturing Index": PARTS["KC Fed Manufacturing Index"],
+    "Richmond Fed Manufacturing Shipments Index": PARTS["Richmond Manufacturing Shipments"],
+    "Philly Fed New Orders": PARTS["Philly Fed New Orders"],
+    "Philly Fed Employment": PARTS["Philly Fed Employment"],
+}
+
+
+def _calendar_components():
+    rows = []
+
+    def append(name, raw, stamp, source, region, part):
+        et = stamp.tz_convert(ET)
+        month = et.strftime("%Y-%m")
+        hour = {"PHL": "10:00" if month < "2015-11" else "08:30",
+                "KC": "11:00", "RIC": "10:00"}[region]
+        assert et.strftime("%H:%M") == hour and et.day >= 14 and et.dayofweek < 5
+        rows.append(dict(target="M", region=region, month=month, part=part,
+                         component_utc=stamp, value=float(raw), source=source, event=name))
+
+    for year in range(2013, 2027):
+        source = f"yiyousiow000814_{year}_calendar.csv"
+        for r in csv.DictReader(io.StringIO(_source(source).decode("utf-8-sig"))):
+            title = r["Event"].partition("(")[0].strip()
+            if r["Cur."] != "USD" or title not in PARTS or not r["Actual"]:
+                continue
+            if r["Time"] == "17:00" and r["Date"].endswith("-01"):
+                continue
+            utc = pd.Timestamp(r["Date"] + " " + r["Time"], tz="Asia/Singapore").tz_convert("UTC")
+            if utc.strftime("%Y-%m") <= "2026-06":
+                append(title, r["Actual"], utc, source, *PARTS[title])
+    source = "us_calendar_tradingview_20261226.csv"
+    for r in csv.DictReader(io.StringIO(_source(source).decode("utf-8-sig"))):
+        if r["title"] in TV_PARTS and r["actual"] and "2026-07" <= r["date"][:7] <= "2026-12":
+            stamp = pd.Timestamp(r["date"])
+            assert r["period"].replace(".", "") == stamp.strftime("%b %Y")
+            append(r["title"], r["actual"], stamp, source, *TV_PARTS[r["title"]])
+    panel = pd.DataFrame(rows).sort_values(KEY + ["part"])
+    assert panel.groupby(["region", "part"]).size().to_dict() == {
+        ("KC", "production"): 149, ("RIC", "production"): 148,
+        ("PHL", "orders"): 148, ("PHL", "employment"): 163}
+    assert not panel.duplicated(KEY + ["part"]).any()
+    return panel
+
+
+def _with_calendar_components(first):
+    panel = _calendar_components()
+    assert panel.groupby(KEY).component_utc.nunique().eq(1).all()
+    supplements = panel.pivot(index=KEY, columns="part", values="value")
+    dates = panel.drop_duplicates(KEY).set_index(KEY)
+    supplements["release_utc"] = dates.component_utc
+    supplements["clock"] = "exact"
+    supplements["source"] = dates.source
+    both = first.index.intersection(supplements.index)
+    for col in ["production", "orders", "employment"]:
+        a, b = first.loc[both, col], supplements.loc[both, col]
+        assert a.eq(b).where(a.notna() & b.notna(), True).all()
+    def day(x):
+        return x.dt.tz_convert(ET).dt.strftime("%Y-%m-%d")
+    assert day(first.loc[both, "release_utc"]).eq(day(dates.loc[both, "component_utc"])).all()
+    # A calendar timestamp for two specific Philadelphia fields is not a new
+    # timing assumption on the other fields. The FF join supplies that clock.
+    first.loc[both, "source"] += " + " + dates.loc[both, "source"]
+    result = first.combine_first(supplements)
+    result["source"] = result.source.map(lambda s: " + ".join(dict.fromkeys(s.split(" + "))))
+    return result
 
 
 def load() -> pd.DataFrame:
@@ -236,15 +389,21 @@ def load() -> pd.DataFrame:
     """
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(_source, SOURCES))
-    midwest, _ = _archive()
-    east, supplementary = _east_coast()
-    pieces = [midwest, east]
-    router = TABLES / "evidence_regional.csv"
-    if router.is_file():
-        reuters = pd.read_csv(router)
-        reuters["release_utc"] = pd.to_datetime(reuters.release_utc, utc=True)
-        reuters["source"] = "evidence_regional.csv"
-        pieces.append(reuters[KEY + ["release_utc", "headline", "consensus", "clock", "source"]])
+    histories, _ = _archive()
+    east, supplementary = _vintages()
+    archive = histories.set_index(KEY)
+    extra = east.set_index(KEY)
+    overlap = archive.index.intersection(extra.index)
+    assert all(r == "DAL" for _, r, _ in overlap)
+    # Retain the independent calendar's first timestamp, poll and headline.
+    archive["source"] = archive.source.astype("object")
+    archive.loc[overlap, "source"] += " + " + extra.loc[overlap, "source"]
+    merged = _wire_polls(archive.combine_first(extra))
+    pieces = [_with_calendar_components(merged).reset_index()]
+    reuters = pd.read_csv(TABLES / "evidence_regional.csv")
+    reuters["release_utc"] = pd.to_datetime(reuters.release_utc, utc=True)
+    reuters["source"] = "evidence_regional.csv"
+    pieces.append(reuters[KEY + ["release_utc", "headline", "consensus", "clock", "source"]])
     first = pd.concat(pieces, ignore_index=True).assign(vintage="first")
     if first.duplicated(KEY).any():
         raise ValueError("Duplicate regional first print")
@@ -259,6 +418,7 @@ def load() -> pd.DataFrame:
 
 def audit():
     panel = load()
+    _calendar_components().to_csv(TABLES / "regional_components.csv", index=False)
     prints, issues = _archive()
     issues.to_csv(TABLES / "regional_clock_flags.csv", index=False)
     tv = pd.read_csv(io.BytesIO(_source("us_calendar_tradingview_20261226.csv")))

@@ -8,6 +8,8 @@ from engine import (KEY, REGIONS, PARTS, SIMPLE, BASELINES, FEATURES, STAGES, FI
 from inputs import assemble, information, write, NOW
 
 ID = ["target", "vintage", "stage", "model"]
+OWN = ["threshold","side","adjustment","p_side","p_up","p_down","p_flat","band",
+       "n_prior","prior_up","prior_down","prior_flat"]
 DETAIL = ["release_utc", "anchor_utc", "year", "actual", "consensus", "previous", "surprise", "sd"]
 
 
@@ -34,7 +36,7 @@ def forecasts(base, data, extra=True):
                     a = calls(b, f, model)
                     if extra and model not in BASELINES:
                         own = calls(b, f, model, own=True)
-                        a = a.join(own[["threshold","side","adjustment","p_side","p_up"]].add_prefix("own_"))
+                        a = a.join(own[OWN].add_prefix("own_"))
                     info = pd.concat([b[DETAIL],a,diag.reindex(b.index)],axis=1)
                     out.append(info.assign(model=model,vintage=v,stage=stage))
     p = pd.concat(out).reset_index()
@@ -44,19 +46,19 @@ def forecasts(base, data, extra=True):
 
 def own_scale(p):
     alt = p[~p.model.isin(BASELINES)].copy()
-    for k in ("threshold","side","adjustment","p_side","p_up"):
+    for k in OWN:
         alt[k] = alt["own_"+k]
     return alt
 
 
-def report(p):
+def report(p, diagnostics=True):
     rows, reliability, breadth = [], [], []
     for keys,g in p.groupby(ID,sort=True):
         spec = dict(zip(ID,keys))
         for period, mask in slices(g.year).items():
             h = g[mask]
             rows.append(dict(**spec,period=period,**score(h)))
-            if period not in ("all","early","late","late_ex_20_21"):
+            if not diagnostics or period not in ("all","early","late","late_ex_20_21"):
                 continue
             for band, z in h.groupby("band"):
                 reliability.append(dict(**spec,period=period,band=band,n=len(z),
@@ -82,7 +84,7 @@ def report(p):
     return pd.DataFrame(rows),pd.DataFrame(reliability),pd.DataFrame(breadth)
 
 
-def attribution(base,data,ref):
+def attribution(base,data,ref,own=False):
     """Re-estimate annually, never zero a feature on the test set alone."""
     rows = []
     for v, norm in data.items():
@@ -109,7 +111,7 @@ def attribution(base,data,ref):
                     if q.forecast.notna().sum()==0:
                         continue
                     q = q.sort_values("month").set_index(KEY)
-                    z = calls(b,f.reindex(b.index),model).join(b[["year","sd","surprise"]]).reindex(q.index)
+                    z = calls(b,f.reindex(b.index),model,own=own).join(b[["year","sd","surprise"]]).reindex(q.index)
                     for period, mask in slices(q.year).items():
                         h, a = q[mask], z[mask]
                         full = score(h)
@@ -125,7 +127,9 @@ def compare_vintages(p):
     rows = []
     for (t,stage),g in p.groupby(["target","stage"]):
         for rev, first in [("level","level"),("news","news"),("change","change"),
-                           ("components","level"),("ridge","ridge")]:
+                           ("components","level"),("components","components"),("ridge","ridge")]:
+            if not ((g.model==first)&(g.vintage=="first")).any():
+                continue
             a = g[(g.model==rev)&(g.vintage=="revised")].set_index("month")
             b = g[(g.model==first)&(g.vintage=="first")].set_index("month").reindex(a.index)
             for period, mask in slices(a.year).items():
@@ -149,27 +153,35 @@ def main():
     p = pred[pred.surprise.notna()].copy()
     assert p.groupby(ID).size().eq(204).all()
     write(pred,"predictions")
+    write(history.loc[(history.year<FIRST_YEAR)&history.forecast.notna(), ID+["month","year","forecast"]],"warmup")
     write(coefs,"annual_fits")
-    write(states[states.month >= "2009-12"],"features")
+    write(states,"features")
+    write(base.reset_index(),"target_history")
     write(terms,"today_contributions")
     metrics, calibration, breadth = report(p)
     write(metrics,"scores")
     write(calibration,"calibration")
     write(breadth,"breadth")
-    write(report(own_scale(p))[0],"own_sd")
+    secondary = own_scale(p)
+    for a,name in zip(report(secondary),("own_sd","own_calibration","own_breadth")):
+        write(a,name)
     write(compare_vintages(p),"vintages")
     write(attribution(base,data,p),"ablation")
+    write(attribution(base,data,secondary,own=True),"own_ablation")
     # Lock alternative 2014 vendor convention before looking at any results.
     other, books, _ = assemble(original=True, region=region, audit_files=False)
     raw, *_ = forecasts(other, books, extra=False)
     a = raw[(raw.stage=="final") & (raw.year>=FIRST_YEAR) & raw.surprise.notna()]
-    write(report(a)[0],"as_archived")
+    write(report(a, False)[0],"as_archived")
     from chance import inference
     inference(p, states)
-    from live import export_today
+    from live import export_today, export_own
     export_today(base,data,history,coefs)
-    from early import dated
+    alternate = own_scale(history)
+    export_own(alternate)
+    from early import dated, early_tables
     dated(base,data,coefs,history)
+    early_tables(data,alternate,"own_early_history")
     from context import contextual
     contextual(base)
 

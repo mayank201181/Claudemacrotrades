@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1044" viewBox="0 0 1260 1044" role="img" aria-labelledby="title desc">
+<title id="title">The one-hour move depends on which calls qualify</title>
+<desc id="desc">Mean signed price changes after correct or incorrect first-print ridge calls. The largest Treasury futures losses occur on incorrect manufacturing calls. Labels show all observed calls including exact prints.</desc>
+<g font-family="Arial, Liberation Sans, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0.00" y="0.00" width="1260.00" height="1044.00" fill="#ffffff"/>
+<rect x="44.00" y="30.00" width="28.00" height="6.00" fill="#007467"/>
+<text x="83.00" y="39.00" fill="#007467" font-size="16" font-weight="700" text-anchor="start">US SURVEYS     /     ISM SURPRISES</text>
+<text x="1216.00" y="39.00" fill="#4c6171" font-size="16" font-weight="700" text-anchor="end">26 DEC 2026      /      03</text>
+<text x="44.00" y="90.00" fill="#142e42" font-size="37" font-weight="700" text-anchor="start">The one-hour move depends on which calls qualify</text>
+<text x="45.00" y="125.00" fill="#4c6171" font-size="21" font-weight="400" text-anchor="start">Signed price bp from just before ISM to 60 minutes later. Positive means a move in the direction of the call.</text>
+<circle cx="53.00" cy="165.00" r="6" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<text x="69.00" y="171.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">Right, mean</text>
+<polygon points="248.00,157.00 256.00,165.00 248.00,173.00 240.00,165.00" fill="#b34a2f"/>
+<text x="265.00" y="171.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">Wrong, mean</text>
+<text x="476.00" y="171.00" fill="#4c6171" font-size="18" font-weight="400" text-anchor="start">Right and wrong refer to the sign of the ISM surprise.</text>
+<text x="262.00" y="210.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−15</text>
+<text x="347.00" y="210.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−10</text>
+<text x="432.00" y="210.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">−5</text>
+<text x="517.00" y="210.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<text x="602.00" y="210.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">+5</text>
+<text x="687.00" y="210.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">+10</text>
+<text x="772.00" y="210.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="middle">+15</text>
+<text x="878.00" y="210.00" fill="#007467" font-size="16" font-weight="700" text-anchor="end">RIGHT</text>
+<text x="984.00" y="210.00" fill="#b34a2f" font-size="16" font-weight="700" text-anchor="end">WRONG</text>
+<text x="1094.00" y="210.00" fill="#142e42" font-size="16" font-weight="700" text-anchor="end">ALL</text>
+<text x="1212.00" y="210.00" fill="#4c6171" font-size="16" font-weight="700" text-anchor="end">N</text>
+<rect x="44.00" y="224.00" width="1172.00" height="33.00" fill="#f1f5f8"/>
+<text x="53.00" y="247.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="start">Manufacturing   /   surprise SD</text>
+<text x="1208.00" y="247.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="end">Mean price bp</text>
+<path d="M262.00 257.00 L262.00 397.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M347.00 257.00 L347.00 397.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M432.00 257.00 L432.00 397.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M517.00 257.00 L517.00 397.00" stroke="#4c6171" stroke-width="1.6" fill="none"/>
+<path d="M602.00 257.00 L602.00 397.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M687.00 257.00 L687.00 397.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M772.00 257.00 L772.00 397.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="52.00" y="281.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">10-year futures</text>
+<path d="M592.37 271.00 L365.98 279.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="592.37" cy="271.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="365.98,271.00 373.98,279.00 365.98,287.00 357.98,279.00" fill="#b34a2f"/>
+<text x="878.00" y="281.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+4.43</text>
+<text x="984.00" y="281.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−8.88</text>
+<text x="1094.00" y="281.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">−2.73</text>
+<text x="1212.00" y="281.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">22</text>
+<text x="52.00" y="315.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">2-year futures</text>
+<path d="M528.42 305.00 L512.44 313.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="528.42" cy="305.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="512.44,305.00 520.44,313.00 512.44,321.00 504.44,313.00" fill="#b34a2f"/>
+<text x="878.00" y="315.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+0.67</text>
+<text x="984.00" y="315.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−0.27</text>
+<text x="1094.00" y="315.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">−0.03</text>
+<text x="1212.00" y="315.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">22</text>
+<text x="52.00" y="349.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">Dollar futures</text>
+<path d="M591.81 339.00 L406.91 347.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="591.81" cy="339.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="406.91,339.00 414.91,347.00 406.91,355.00 398.91,347.00" fill="#b34a2f"/>
+<text x="878.00" y="349.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+4.40</text>
+<text x="984.00" y="349.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−6.48</text>
+<text x="1094.00" y="349.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">−0.79</text>
+<text x="1212.00" y="349.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">22</text>
+<text x="52.00" y="383.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">S&amp;P 500</text>
+<path d="M563.12 373.00 L693.38 381.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="563.12" cy="373.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="693.38,373.00 701.38,381.00 693.38,389.00 685.38,381.00" fill="#b34a2f"/>
+<text x="878.00" y="383.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+2.71</text>
+<text x="984.00" y="383.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">+10.38</text>
+<text x="1094.00" y="383.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+4.05</text>
+<text x="1212.00" y="383.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">22</text>
+<rect x="44.00" y="406.00" width="1172.00" height="33.00" fill="#f1f5f8"/>
+<text x="53.00" y="429.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="start">Services   /   surprise SD</text>
+<text x="1208.00" y="429.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="end">Mean price bp</text>
+<path d="M262.00 439.00 L262.00 579.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M347.00 439.00 L347.00 579.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M432.00 439.00 L432.00 579.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M517.00 439.00 L517.00 579.00" stroke="#4c6171" stroke-width="1.6" fill="none"/>
+<path d="M602.00 439.00 L602.00 579.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M687.00 439.00 L687.00 579.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M772.00 439.00 L772.00 579.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="52.00" y="463.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">10-year futures</text>
+<path d="M530.13 453.00 L534.73 461.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="530.13" cy="453.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="534.73,453.00 542.73,461.00 534.73,469.00 526.73,461.00" fill="#b34a2f"/>
+<text x="878.00" y="463.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+0.77</text>
+<text x="984.00" y="463.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">+1.04</text>
+<text x="1094.00" y="463.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+0.87</text>
+<text x="1212.00" y="463.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">19</text>
+<text x="52.00" y="497.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">2-year futures</text>
+<path d="M527.90 487.00 L513.60 495.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="527.90" cy="487.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="513.60,487.00 521.60,495.00 513.60,503.00 505.60,495.00" fill="#b34a2f"/>
+<text x="878.00" y="497.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+0.64</text>
+<text x="984.00" y="497.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−0.20</text>
+<text x="1094.00" y="497.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+0.31</text>
+<text x="1212.00" y="497.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">18</text>
+<text x="52.00" y="531.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">Dollar futures</text>
+<path d="M710.33 521.00 L408.54 529.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="710.33" cy="521.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="408.54,521.00 416.54,529.00 408.54,537.00 400.54,529.00" fill="#b34a2f"/>
+<text x="878.00" y="531.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+11.37</text>
+<text x="984.00" y="531.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−6.38</text>
+<text x="1094.00" y="531.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+4.83</text>
+<text x="1212.00" y="531.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">19</text>
+<text x="52.00" y="565.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">S&amp;P 500</text>
+<path d="M471.54 555.00 L616.25 563.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="471.54" cy="555.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="616.25,555.00 624.25,563.00 616.25,571.00 608.25,563.00" fill="#b34a2f"/>
+<text x="878.00" y="565.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">−2.67</text>
+<text x="984.00" y="565.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">+5.84</text>
+<text x="1094.00" y="565.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+0.46</text>
+<text x="1212.00" y="565.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">19</text>
+<rect x="44.00" y="588.00" width="1172.00" height="33.00" fill="#f1f5f8"/>
+<text x="53.00" y="611.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="start">Manufacturing   /   forecast SD</text>
+<text x="1208.00" y="611.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="end">Mean price bp</text>
+<path d="M262.00 621.00 L262.00 761.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M347.00 621.00 L347.00 761.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M432.00 621.00 L432.00 761.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M517.00 621.00 L517.00 761.00" stroke="#4c6171" stroke-width="1.6" fill="none"/>
+<path d="M602.00 621.00 L602.00 761.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M687.00 621.00 L687.00 761.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M772.00 621.00 L772.00 761.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="52.00" y="645.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">10-year futures</text>
+<path d="M589.44 635.00 L375.38 643.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="589.44" cy="635.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="375.38,635.00 383.38,643.00 375.38,651.00 367.38,643.00" fill="#b34a2f"/>
+<text x="878.00" y="645.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+4.26</text>
+<text x="984.00" y="645.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−8.33</text>
+<text x="1094.00" y="645.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">−0.85</text>
+<text x="1212.00" y="645.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">133</text>
+<text x="52.00" y="679.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">2-year futures</text>
+<path d="M536.32 669.00 L484.27 677.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="536.32" cy="669.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="484.27,669.00 492.27,677.00 484.27,685.00 476.27,677.00" fill="#b34a2f"/>
+<text x="878.00" y="679.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+1.14</text>
+<text x="984.00" y="679.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−1.93</text>
+<text x="1094.00" y="679.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">−0.08</text>
+<text x="1212.00" y="679.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">133</text>
+<text x="52.00" y="713.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">Dollar futures</text>
+<path d="M522.11 703.00 L488.31 711.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="522.11" cy="703.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="488.31,703.00 496.31,711.00 488.31,719.00 480.31,711.00" fill="#b34a2f"/>
+<text x="878.00" y="713.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+0.30</text>
+<text x="984.00" y="713.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−1.69</text>
+<text x="1094.00" y="713.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">−0.60</text>
+<text x="1212.00" y="713.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">129</text>
+<text x="52.00" y="747.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">S&amp;P 500</text>
+<path d="M734.08 737.00 L391.45 745.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="734.08" cy="737.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="391.45,737.00 399.45,745.00 391.45,753.00 383.45,745.00" fill="#b34a2f"/>
+<text x="878.00" y="747.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+12.77</text>
+<text x="984.00" y="747.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−7.39</text>
+<text x="1094.00" y="747.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+4.89</text>
+<text x="1212.00" y="747.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">132</text>
+<rect x="44.00" y="770.00" width="1172.00" height="33.00" fill="#f1f5f8"/>
+<text x="53.00" y="793.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="start">Services   /   forecast SD</text>
+<text x="1208.00" y="793.00" fill="#4c6171" font-size="16" font-weight="400" text-anchor="end">Mean price bp</text>
+<path d="M262.00 803.00 L262.00 943.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M347.00 803.00 L347.00 943.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M432.00 803.00 L432.00 943.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M517.00 803.00 L517.00 943.00" stroke="#4c6171" stroke-width="1.6" fill="none"/>
+<path d="M602.00 803.00 L602.00 943.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M687.00 803.00 L687.00 943.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<path d="M772.00 803.00 L772.00 943.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="52.00" y="827.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">10-year futures</text>
+<path d="M631.78 817.00 L445.62 825.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="631.78" cy="817.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="445.62,817.00 453.62,825.00 445.62,833.00 437.62,825.00" fill="#b34a2f"/>
+<text x="878.00" y="827.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+6.75</text>
+<text x="984.00" y="827.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−4.20</text>
+<text x="1094.00" y="827.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+2.37</text>
+<text x="1212.00" y="827.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">120</text>
+<text x="52.00" y="861.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">2-year futures</text>
+<path d="M543.54 851.00 L496.38 859.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="543.54" cy="851.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="496.38,851.00 504.38,859.00 496.38,867.00 488.38,859.00" fill="#b34a2f"/>
+<text x="878.00" y="861.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+1.56</text>
+<text x="984.00" y="861.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−1.21</text>
+<text x="1094.00" y="861.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+0.46</text>
+<text x="1212.00" y="861.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">118</text>
+<text x="52.00" y="895.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">Dollar futures</text>
+<path d="M607.91 885.00 L434.36 893.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="607.91" cy="885.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="434.36,885.00 442.36,893.00 434.36,901.00 426.36,893.00" fill="#b34a2f"/>
+<text x="878.00" y="895.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+5.35</text>
+<text x="984.00" y="895.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−4.86</text>
+<text x="1094.00" y="895.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+1.30</text>
+<text x="1212.00" y="895.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">116</text>
+<text x="52.00" y="929.00" fill="#142e42" font-size="18" font-weight="400" text-anchor="start">S&amp;P 500</text>
+<path d="M688.35 919.00 L503.81 927.00" stroke="#9fb1b9" stroke-width="2.5" fill="none"/>
+<circle cx="688.35" cy="919.00" r="5.5" stroke="#007467" stroke-width="2.5" fill="#007467"/>
+<polygon points="503.81,919.00 511.81,927.00 503.81,935.00 495.81,927.00" fill="#b34a2f"/>
+<text x="878.00" y="929.00" fill="#007467" font-size="19" font-weight="700" text-anchor="end">+10.08</text>
+<text x="984.00" y="929.00" fill="#b34a2f" font-size="19" font-weight="700" text-anchor="end">−0.78</text>
+<text x="1094.00" y="929.00" fill="#142e42" font-size="19" font-weight="700" text-anchor="end">+5.76</text>
+<text x="1212.00" y="929.00" fill="#4c6171" font-size="19" font-weight="400" text-anchor="end">118</text>
+<path d="M44.00 957.00 L1216.00 957.00" stroke="#d8e1e6" stroke-width="1" fill="none"/>
+<text x="44.00" y="979.00" fill="#4c6171" font-size="17" font-weight="400" text-anchor="start">First-print ridge, 2010–26. All includes exact prints. Price bp for futures and cash S&amp;P 500. Treasury futures signs are reversed.</text>
+<text x="44.00" y="1005.00" fill="#4c6171" font-size="17" font-weight="400" text-anchor="start">The dollar series is DX futures. See markets.md for cash DXY and yields, group counts, medians, clocks and the ordinary-release comparison.</text>
+</g>
+</svg>

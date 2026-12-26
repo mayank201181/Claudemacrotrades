@@ -1,0 +1,115 @@
+target,vintage,key,use,period,status,utc,source,actual,consensus,vendor_reference,news,previous,delta,poll_change,ism_equivalent,sgt
+M,first,ISM lag,prior surprise,2026-11,out,2026-12-01 15:00:00+00:00,FF,55.4,55,,0.4,55.5,-0.1,,55.4,2026-12-01 23:00:00+08:00
+M,first,jolts,context only,latest release,out,2026-12-01 15:00:00+00:00,TV,7.739,7.45,,0.289,7.52,0.219,,56.6648359655,2026-12-01 23:00:00+08:00
+M,first,prices,old context,latest release,out,2026-12-01 15:00:00+00:00,TV,70.2,72,,-1.8,75.2,-5,,56.4172173165,2026-12-01 23:00:00+08:00
+S,first,jolts,old context,latest release,out,2026-12-01 15:00:00+00:00,TV,7.739,7.45,,0.289,7.52,0.219,,57.8849980774,2026-12-01 23:00:00+08:00
+S,first,prices,old context,latest release,out,2026-12-01 15:00:00+00:00,TV,70.2,72,,-1.8,75.2,-5,,57.6774966063,2026-12-01 23:00:00+08:00
+M,first,adp,context only,latest release,out,2026-12-02 13:15:00+00:00,TV,76,80,,-4,86,-10,,52.7533193625,2026-12-02 21:15:00+08:00
+S,first,adp,old context,latest release,out,2026-12-02 13:15:00+00:00,TV,76,80,,-4,86,-10,,54.6071938709,2026-12-02 21:15:00+08:00
+S,first,ISM lag,prior surprise,2026-11,out,2026-12-03 15:00:00+00:00,FF,55.8,54.6,,1.2,54.5,1.3,,55.8,2026-12-03 23:00:00+08:00
+M,first,michigan,context only,latest release,out,2026-12-04 15:00:00+00:00,TV,55.7,53,,2.7,51,4.7,,45.2945863535,2026-12-04 23:00:00+08:00
+S,first,michigan,context only,latest release,out,2026-12-04 15:00:00+00:00,TV,55.7,53,,2.7,51,4.7,,48.3568646731,2026-12-04 23:00:00+08:00
+M,first,nfib,context only,latest release,out,2026-12-08 11:00:00+00:00,TV+ff_146954,95.2,98,,-2.8,97.8,-2.6,,52.2920242302,2026-12-08 19:00:00+08:00
+S,first,nfib,context only,latest release,out,2026-12-08 11:00:00+00:00,TV+ff_146954,95.2,98,,-2.8,97.8,-2.6,,54.2206340583,2026-12-08 19:00:00+08:00
+M,first,NY,regional,2026-12,out,2026-12-15 13:30:00+00:00,TV + ALFRED 2026-12-15,15.9,10,,5.9,7.8,8.1,2.2,56.3864613826,2026-12-15 21:30:00+08:00
+M,revised,NY,regional,2026-12,out,2026-12-15 13:30:00+00:00,empire_sa_diffusion.csv + TV + ALFRED 2026-12-15,15.9,10,,5.9,7.8,8.1,2.2,56.7069482882,2026-12-15 21:30:00+08:00
+M,first,NY.deliveries,component,2026-12,out,2026-12-15 13:30:00+00:00,TV + ALFRED 2026-12-15,7.4,,,,13.8,-6.4,,54.5008866529,2026-12-15 21:30:00+08:00
+M,revised,NY.deliveries,component,2026-12,out,2026-12-15 13:30:00+00:00,empire_sa_diffusion.csv + TV + ALFRED 2026-12-15,7.4,,,,13.8,-6.4,,55.9713801524,2026-12-15 21:30:00+08:00
+M,first,NY.employment,component,2026-12,out,2026-12-15 13:30:00+00:00,TV + ALFRED 2026-12-15,25,,,,18.1,6.9,,62.8606096078,2026-12-15 21:30:00+08:00
+M,revised,NY.employment,component,2026-12,out,2026-12-15 13:30:00+00:00,empire_sa_diffusion.csv + TV + ALFRED 2026-12-15,25,,,,18.1,6.9,,62.6609269635,2026-12-15 21:30:00+08:00
+M,first,NY.inventories,component,2026-12,out,2026-12-15 13:30:00+00:00,TV + ALFRED 2026-12-15,12.6,,,,9.2,3.4,,59.9078899542,2026-12-15 21:30:00+08:00
+M,revised,NY.inventories,component,2026-12,out,2026-12-15 13:30:00+00:00,empire_sa_diffusion.csv + TV + ALFRED 2026-12-15,12.6,,,,9.2,3.4,,60.3480798891,2026-12-15 21:30:00+08:00
+M,first,NY.orders,component,2026-12,out,2026-12-15 13:30:00+00:00,TV + ALFRED 2026-12-15,9,,,,3,6,,54.4325695396,2026-12-15 21:30:00+08:00
+M,revised,NY.orders,component,2026-12,out,2026-12-15 13:30:00+00:00,empire_sa_diffusion.csv + TV + ALFRED 2026-12-15,9,,,,3,6,,54.780728751,2026-12-15 21:30:00+08:00
+M,first,NY.production,component,2026-12,out,2026-12-15 13:30:00+00:00,TV + ALFRED 2026-12-15,12.1,,,,8.8,3.3,,54.1367547038,2026-12-15 21:30:00+08:00
+M,revised,NY.production,component,2026-12,out,2026-12-15 13:30:00+00:00,empire_sa_diffusion.csv + TV + ALFRED 2026-12-15,12.1,,,,8.8,3.3,,54.2814660558,2026-12-15 21:30:00+08:00
+M,first,retail,context only,latest release,out,2026-12-16 13:30:00+00:00,TV,0,0,,0,0.2,-0.2,,51.8762895615,2026-12-16 21:30:00+08:00
+S,first,NY,regional,2026-12,out,2026-12-16 13:30:00+00:00,mfb_318756 + ALFRED 2026-12-16 + regional_ny_calendar.csv + LiveSquawk (regional_wires.csv),-8.3,-5.6,-8,-2.7,-10.6,2.3,5,52.4357548095,2026-12-16 21:30:00+08:00
+S,revised,NY,regional,2026-12,out,2026-12-16 13:30:00+00:00,nyfed_services_nsa_diffusion.csv + mfb_318756 + ALFRED 2026-12-16 + regional_ny_calendar.csv + LiveSquawk (regional_wires.csv),-8.3,-5.6,-8,-2.7,-10.6,2.3,5,52.4358281054,2026-12-16 21:30:00+08:00
+S,first,NY.employment,component,2026-12,out,2026-12-16 13:30:00+00:00,mfb_318756 + ALFRED 2026-12-16 + regional_ny_calendar.csv + LiveSquawk (regional_wires.csv),-5.4,,,,-0.5,-4.9,,50.1324468,2026-12-16 21:30:00+08:00
+S,revised,NY.employment,component,2026-12,out,2026-12-16 13:30:00+00:00,nyfed_services_nsa_diffusion.csv + mfb_318756 + ALFRED 2026-12-16 + regional_ny_calendar.csv + LiveSquawk (regional_wires.csv),-5.4,,,,-0.5,-4.9,,50.1325876636,2026-12-16 21:30:00+08:00
+S,first,NY.production,component,2026-12,out,2026-12-16 13:30:00+00:00,mfb_318756 + ALFRED 2026-12-16 + regional_ny_calendar.csv + LiveSquawk (regional_wires.csv),-8.3,,,,-10.6,2.3,,52.4357548095,2026-12-16 21:30:00+08:00
+S,revised,NY.production,component,2026-12,out,2026-12-16 13:30:00+00:00,nyfed_services_nsa_diffusion.csv + mfb_318756 + ALFRED 2026-12-16 + regional_ny_calendar.csv + LiveSquawk (regional_wires.csv),-8.3,,,,-10.6,2.3,,52.4358281054,2026-12-16 21:30:00+08:00
+S,first,retail,context only,latest release,out,2026-12-16 13:30:00+00:00,TV,0,0,,0,0.2,-0.2,,53.8722533702,2026-12-16 21:30:00+08:00
+M,first,flash,PMI news,2026-12,out,2026-12-16 14:45:00+00:00,TV+ff_149773,52.2,54,,-1.8,54.5,-2.3,-0.5,51.4004630159,2026-12-16 22:45:00+08:00
+M,revised,flash,PMI news,2026-12,out,2026-12-16 14:45:00+00:00,TV+ff_149773,52.2,54,,-1.8,54.5,-2.3,-0.5,51.4004630159,2026-12-16 22:45:00+08:00
+S,first,flash,PMI news,2026-12,out,2026-12-16 14:45:00+00:00,TV+ff_149785,51.7,54.4,,-2.7,54.7,-3,-0.3,52.55136863,2026-12-16 22:45:00+08:00
+S,revised,flash,PMI news,2026-12,out,2026-12-16 14:45:00+00:00,TV+ff_149785,51.7,54.4,,-2.7,54.7,-3,-0.3,52.55136863,2026-12-16 22:45:00+08:00
+M,first,PHL,regional,2026-12,out,2026-12-17 13:30:00+00:00,TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,2.3,12,,-9.7,6.3,-4,5.7,51.288193529,2026-12-17 21:30:00+08:00
+M,revised,PHL,regional,2026-12,out,2026-12-17 13:30:00+00:00,philly_mbos_diffusion.csv + TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,2.3,12,,-9.7,6.3,-4,5.7,51.2261810901,2026-12-17 21:30:00+08:00
+M,first,PHL.deliveries,component,2026-12,out,2026-12-17 13:30:00+00:00,TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,18.1,,,,3.5,14.6,,57.656790926,2026-12-17 21:30:00+08:00
+M,revised,PHL.deliveries,component,2026-12,out,2026-12-17 13:30:00+00:00,philly_mbos_diffusion.csv + TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,18.1,,,,3.5,14.6,,59.9816971683,2026-12-17 21:30:00+08:00
+M,first,PHL.employment,component,2026-12,out,2026-12-17 13:30:00+00:00,TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,5.3,,,,11.6,-6.3,,50.7829788943,2026-12-17 21:30:00+08:00
+M,revised,PHL.employment,component,2026-12,out,2026-12-17 13:30:00+00:00,philly_mbos_diffusion.csv + TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,5.3,,,,11.6,-6.3,,52.3170588455,2026-12-17 21:30:00+08:00
+M,first,PHL.inventories,component,2026-12,out,2026-12-17 13:30:00+00:00,TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,13.2,,,,5.3,7.9,,59.1833278913,2026-12-17 21:30:00+08:00
+M,revised,PHL.inventories,component,2026-12,out,2026-12-17 13:30:00+00:00,philly_mbos_diffusion.csv + TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,13.2,,,,5.3,7.9,,60.1613689796,2026-12-17 21:30:00+08:00
+M,first,PHL.orders,component,2026-12,out,2026-12-17 13:30:00+00:00,TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,21.5,,,,-0.4,21.9,,55.7795529259,2026-12-17 21:30:00+08:00
+M,revised,PHL.orders,component,2026-12,out,2026-12-17 13:30:00+00:00,philly_mbos_diffusion.csv + TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,21.5,,,,-0.4,21.9,,57.229308701,2026-12-17 21:30:00+08:00
+M,first,PHL.production,component,2026-12,out,2026-12-17 13:30:00+00:00,TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,26.7,,,,25.7,1,,56.8357046892,2026-12-17 21:30:00+08:00
+M,revised,PHL.production,component,2026-12,out,2026-12-17 13:30:00+00:00,philly_mbos_diffusion.csv + TV + ALFRED 2026-12-17 + us_calendar_tradingview_20261226.csv,26.7,,,,25.7,1,,58.6421971885,2026-12-17 21:30:00+08:00
+M,first,KC,regional,2026-12,out,2026-12-17 16:00:00+00:00,TV+mfb_318939 + us_calendar_tradingview_20261226.csv + MKTNews (regional_wires.csv),14,14,19,0,18,-4,-4,56.8344568128,2026-12-18 00:00:00+08:00
+M,revised,KC,regional,2026-12,out,2026-12-17 16:00:00+00:00,TV+mfb_318939 + us_calendar_tradingview_20261226.csv + MKTNews (regional_wires.csv),14,14,19,0,18,-4,-4,56.8344568128,2026-12-18 00:00:00+08:00
+M,first,KC.production,component,2026-12,out,2026-12-17 16:00:00+00:00,TV+mfb_318939 + us_calendar_tradingview_20261226.csv + MKTNews (regional_wires.csv),20,,,,23,-3,,57.305207153,2026-12-18 00:00:00+08:00
+M,revised,KC.production,component,2026-12,out,2026-12-17 16:00:00+00:00,TV+mfb_318939 + us_calendar_tradingview_20261226.csv + MKTNews (regional_wires.csv),20,,,,23,-3,,57.305207153,2026-12-18 00:00:00+08:00
+S,first,PHL,regional,2026-12,out,2026-12-22 13:30:00+00:00,ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,-12.7,-8.9,,-3.8,-1.5,-11.2,-7.4,53.0580948786,2026-12-22 21:30:00+08:00
+S,revised,PHL,regional,2026-12,out,2026-12-22 13:30:00+00:00,philly_nbos_history.xlsx + ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,-12.7,-8.9,,-3.8,-1.5,-11.2,-7.4,51.5454533461,2026-12-22 21:30:00+08:00
+S,first,PHL.employment,component,2026-12,out,2026-12-22 13:30:00+00:00,ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,10.2,,,,2.8,7.4,,55.871061483,2026-12-22 21:30:00+08:00
+S,revised,PHL.employment,component,2026-12,out,2026-12-22 13:30:00+00:00,philly_nbos_history.xlsx + ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,10.2,,,,2.8,7.4,,54.7519702021,2026-12-22 21:30:00+08:00
+S,first,PHL.inventories,unused in S,2026-12,out,2026-12-22 13:30:00+00:00,ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,-2.2,,,,8.2,-10.4,,53.5889447316,2026-12-22 21:30:00+08:00
+S,revised,PHL.inventories,unused in S,2026-12,out,2026-12-22 13:30:00+00:00,philly_nbos_history.xlsx + ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,-2.2,,,,8.2,-10.4,,52.2320543669,2026-12-22 21:30:00+08:00
+S,first,PHL.orders,component,2026-12,out,2026-12-22 13:30:00+00:00,ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,-6.7,,,,-0.6,-6.1,,52.3514349243,2026-12-22 21:30:00+08:00
+S,revised,PHL.orders,component,2026-12,out,2026-12-22 13:30:00+00:00,philly_nbos_history.xlsx + ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,-6.7,,,,-0.6,-6.1,,50.8538051967,2026-12-22 21:30:00+08:00
+S,first,PHL.production,component,2026-12,out,2026-12-22 13:30:00+00:00,ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,-4.3,,,,5.2,-9.5,,51.2784121285,2026-12-22 21:30:00+08:00
+S,revised,PHL.production,component,2026-12,out,2026-12-22 13:30:00+00:00,philly_nbos_history.xlsx + ALFRED 2026-12-22 + 2026-12-22-posts.md + philly-fed-nbos-2026-11-24.json,-4.3,,,,5.2,-9.5,,50.0133178345,2026-12-22 21:30:00+08:00
+M,first,RIC,regional,2026-12,out,2026-12-22 15:00:00+00:00,TV+ff_146978 + us_calendar_tradingview_20261226.csv,4,4,,0,3,1,1,53.5710046724,2026-12-22 23:00:00+08:00
+M,revised,RIC,regional,2026-12,out,2026-12-22 15:00:00+00:00,richmond_mfg_history.xlsx + TV+ff_146978 + us_calendar_tradingview_20261226.csv,4,4,,0,3,1,1,53.8431116898,2026-12-22 23:00:00+08:00
+M,revised,RIC.deliveries,component,2026-12,out,2026-12-22 15:00:00+00:00,richmond_mfg_history.xlsx + TV+ff_146978 + us_calendar_tradingview_20261226.csv,19,,,,16,3,,56.386294829,2026-12-22 23:00:00+08:00
+M,revised,RIC.employment,component,2026-12,out,2026-12-22 15:00:00+00:00,richmond_mfg_history.xlsx + TV+ff_146978 + us_calendar_tradingview_20261226.csv,10,,,,6,4,,55.5900572977,2026-12-22 23:00:00+08:00
+M,revised,RIC.inventories,component,2026-12,out,2026-12-22 15:00:00+00:00,richmond_mfg_history.xlsx + TV+ff_146978 + us_calendar_tradingview_20261226.csv,-5,,,,4,-9,,43.8822354236,2026-12-22 23:00:00+08:00
+M,revised,RIC.orders,component,2026-12,out,2026-12-22 15:00:00+00:00,richmond_mfg_history.xlsx + TV+ff_146978 + us_calendar_tradingview_20261226.csv,-3,,,,2,-5,,51.7424045081,2026-12-22 23:00:00+08:00
+M,first,RIC.production,component,2026-12,out,2026-12-22 15:00:00+00:00,TV+ff_146978 + us_calendar_tradingview_20261226.csv,7,,,,2,5,,54.4858731831,2026-12-22 23:00:00+08:00
+M,revised,RIC.production,component,2026-12,out,2026-12-22 15:00:00+00:00,richmond_mfg_history.xlsx + TV+ff_146978 + us_calendar_tradingview_20261226.csv,7,,,,2,5,,54.9897438866,2026-12-22 23:00:00+08:00
+M,first,confidence,context only,latest release,out,2026-12-22 15:00:00+00:00,TV,92.2,102,,-9.8,103.3,-11.1,,52.7593676448,2026-12-22 23:00:00+08:00
+S,first,RIC,regional,2026-12,out,2026-12-22 15:00:00+00:00,TV+mfb_319183,-8,,-6,,-7,-1,,51.3444500988,2026-12-22 23:00:00+08:00
+S,revised,RIC,regional,2026-12,out,2026-12-22 15:00:00+00:00,TV+mfb_319183,-8,,-6,,-7,-1,,51.3444500988,2026-12-22 23:00:00+08:00
+S,first,RIC.production,component,2026-12,out,2026-12-22 15:00:00+00:00,TV+mfb_319183,-8,,,,-7,-1,,51.3444500988,2026-12-22 23:00:00+08:00
+S,revised,RIC.production,component,2026-12,out,2026-12-22 15:00:00+00:00,TV+mfb_319183,-8,,,,-7,-1,,51.3444500988,2026-12-22 23:00:00+08:00
+S,first,confidence,context only,latest release,out,2026-12-22 15:00:00+00:00,TV,92.2,102,,-9.8,103.3,-11.1,,54.6122622592,2026-12-22 23:00:00+08:00
+M,first,claims,context only,latest release,out,2026-12-23 13:30:00+00:00,TV,181,190,,-9,189,-8,,54.9377855981,2026-12-23 21:30:00+08:00
+S,first,claims,context only,latest release,out,2026-12-23 13:30:00+00:00,TV,181,190,,-9,189,-8,,56.4377504919,2026-12-23 21:30:00+08:00
+M,first,DAL,regional,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,6.5,,6.8,,,,2026-12-28 23:30:00+08:00
+M,revised,DAL,regional,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,6.5,,6.8,,,,2026-12-28 23:30:00+08:00
+M,first,DAL.deliveries,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,14.3,,,,2026-12-28 23:30:00+08:00
+M,revised,DAL.deliveries,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,14.3,,,,2026-12-28 23:30:00+08:00
+M,first,DAL.employment,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,11.6,,,,2026-12-28 23:30:00+08:00
+M,revised,DAL.employment,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,11.6,,,,2026-12-28 23:30:00+08:00
+M,first,DAL.inventories,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,-3,,,,2026-12-28 23:30:00+08:00
+M,revised,DAL.inventories,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,-3,,,,2026-12-28 23:30:00+08:00
+M,first,DAL.orders,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,-1,,,,2026-12-28 23:30:00+08:00
+M,revised,DAL.orders,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,-1,,,,2026-12-28 23:30:00+08:00
+M,first,DAL.production,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,4.4,,,,2026-12-28 23:30:00+08:00
+M,revised,DAL.production,component,2026-12,due,2026-12-28 15:30:00+00:00,TV+mfb_319648,,,,,4.4,,,,2026-12-28 23:30:00+08:00
+S,first,DAL,regional,2026-12,due,2026-12-29 15:30:00+00:00,TV+mfb_319688,,,5,,4.5,,,,2026-12-29 23:30:00+08:00
+S,revised,DAL,regional,2026-12,due,2026-12-29 15:30:00+00:00,TV+mfb_319688,,,5,,4.5,,,,2026-12-29 23:30:00+08:00
+S,first,DAL.employment,component,2026-12,due,2026-12-29 15:30:00+00:00,TV+mfb_319688,,,,,0.5,,,,2026-12-29 23:30:00+08:00
+S,revised,DAL.employment,component,2026-12,due,2026-12-29 15:30:00+00:00,TV+mfb_319688,,,,,0.5,,,,2026-12-29 23:30:00+08:00
+S,first,DAL.production,component,2026-12,due,2026-12-29 15:30:00+00:00,TV+mfb_319688,,,,,4.5,,,,2026-12-29 23:30:00+08:00
+S,revised,DAL.production,component,2026-12,due,2026-12-29 15:30:00+00:00,TV+mfb_319688,,,,,4.5,,,,2026-12-29 23:30:00+08:00
+M,first,chicago,PMI news,2026-12,due,2026-12-30 14:45:00+00:00,TV,,55.9,,,57.4,,-1.5,,2026-12-30 22:45:00+08:00
+M,revised,chicago,PMI news,2026-12,due,2026-12-30 14:45:00+00:00,TV,,55.9,,,57.4,,-1.5,,2026-12-30 22:45:00+08:00
+S,first,chicago,PMI news,2026-12,due,2026-12-30 14:45:00+00:00,TV,,55.9,,,57.4,,-1.5,,2026-12-30 22:45:00+08:00
+S,revised,chicago,PMI news,2026-12,due,2026-12-30 14:45:00+00:00,TV,,55.9,,,57.4,,-1.5,,2026-12-30 22:45:00+08:00
+M,first,claims,context only,"w/o Dec. 21, 2026",due,2026-12-31 13:30:00+00:00,TV 1001695589302,,190,,,181,,,,2026-12-31 21:30:00+08:00
+S,first,claims,context only,"w/o Dec. 21, 2026",due,2026-12-31 13:30:00+00:00,TV 1001695589302,,190,,,181,,,,2026-12-31 21:30:00+08:00
+M,target,ISM,implied change,2026-12,due,2027-01-05 15:00:00+00:00,TV,,55,,,55.4,,-0.4,,2027-01-05 23:00:00+08:00
+M,first,jolts,not before target,Nov. 2026,due,2027-01-05 15:00:00+00:00,TV 1001699839601,,7.75,,,7.739,,,,2027-01-05 23:00:00+08:00
+M,first,prices,not before target,Dec. 2026,due,2027-01-05 15:00:00+00:00,TV 1001701202003,,,,,70.2,,,,2027-01-05 23:00:00+08:00
+S,first,jolts,context only,Nov. 2026,due,2027-01-05 15:00:00+00:00,TV 1001699839601,,7.75,,,7.739,,,,2027-01-05 23:00:00+08:00
+S,first,mfg_now,M for S,2026-12,due,2027-01-05 15:00:00+00:00,TV,,55,,,55.4,,-0.4,,2027-01-05 23:00:00+08:00
+S,revised,mfg_now,M for S,2026-12,due,2027-01-05 15:00:00+00:00,TV,,55,,,55.4,,-0.4,,2027-01-05 23:00:00+08:00
+S,first,prices,context only,Dec. 2026,due,2027-01-05 15:00:00+00:00,TV 1001701202003,,,,,70.2,,,,2027-01-05 23:00:00+08:00
+M,first,adp,not before target,Dec. 2026,due,2027-01-06 13:15:00+00:00,TV 1001696152501,,40,,,76,,,,2027-01-06 21:15:00+08:00
+S,first,adp,context only,Dec. 2026,due,2027-01-06 13:15:00+00:00,TV 1001696152501,,40,,,76,,,,2027-01-06 21:15:00+08:00
+M,first,claims,not before target,"w/o Dec. 28, 2026",due,2027-01-07 13:30:00+00:00,TV 1001695589402,,,,,,,,,2027-01-07 21:30:00+08:00
+S,first,claims,context only,"w/o Dec. 28, 2026",due,2027-01-07 13:30:00+00:00,TV 1001695589402,,,,,,,,,2027-01-07 21:30:00+08:00
+S,target,ISM,implied change,2026-12,due,2027-01-07 15:00:00+00:00,TV,,55.3,,,55.8,,-0.5,,2027-01-07 23:00:00+08:00
