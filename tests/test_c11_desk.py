@@ -126,13 +126,14 @@ def test_countries_take_no_seat_and_flag_no_market():
 
 def test_analogs_that_disagree_stay_on_their_own_tab():
     """Owner 26 Dec 2026: an analog earns a place on the desk list when its past paths agree."""
-    apart, agree, gap = (row("analogs", i, s) for i, s in (("HYG", 99.5), ("CAC", 88), ("KRE", 75)))
-    apart["x"]["metric"], gap["x"]["metric"] = "dispersion", "distance"
+    apart, agree, near, none = (row("analogs", i, s) for i, s in (("HYG", 99.5), ("CAC", 88), ("EIS", 75), ("KRE", 76)))
+    apart["x"]["metric"], near["x"]["metric"], none["x"]["metric"] = "dispersion", "distance", "distance"
+    near.update(pctl=1.9, signal="EXTREME LOW")  # a closer match than usual. KRE keeps p99: nothing in the past fits
     apart["chg_1w_sd"] = 3.9
     agree["x"].update(metric="agreement", up=5, usual=60.4)
     peers, change = [], {**apart, "id": "OSX"}
-    d = desk.build({"analogs": {**source(apart, agree, gap), "extra_changes": []}}, NOW, peer_rows=peers)
-    assert [r["id"] for r in d["rows"]] == ["CAC", "KRE"] == [r["id"] for r in peers]
+    d = desk.build({"analogs": {**source(apart, agree, near, none), "extra_changes": []}}, NOW, peer_rows=peers)
+    assert [r["id"] for r in d["rows"]] == ["CAC", "EIS"] == [r["id"] for r in peers]
     assert d["rows"][0]["x"]["up"] == 5 and d["rows"][0]["x"]["usual"] == 60.4
     assert list(desk._changes("analogs", dict(count=9, extra_changes=[change]), [], NOW.date(), NOW, NOW)) == []
 

@@ -133,9 +133,10 @@ def _row(r, source, day, built, now):
             or not all(r[k] is None or _number(r[k]) for k in ("z", "chg_1w_sd", "chg_1m_sd"))
             or not (r["pctl"] is None and tab == "hybrid" or _number(r["pctl"]) and 0 <= r["pctl"] <= 100)):
         raise ValueError("Invalid row")
-    # Owner's card yes, 26 Dec 2026: an analog earns a place here when its past paths agree. How far they
-    # disagree stays on the Analogs tab, in its own Attention strip.
-    if r["stale"] or tab == "analogs" and extra.get("metric") == "dispersion":
+    # Owner, 26 Dec 2026: an analog is here to show something that matches. How far the past paths disagree, and a
+    # closest match that is worse than this market's usual one, stay in the Analogs tab's own Attention strip.
+    if r["stale"] or tab == "analogs" and (extra.get("metric") == "dispersion"
+                                           or extra.get("metric") == "distance" and r["pctl"] >= 50):
         return None
     if tab == "cftc" or (tab == "scanner" and extra.get("study") == "CFTC"):
         if any(r["obs_date"] != expected_report(t)[0] for t in (built, now)):
