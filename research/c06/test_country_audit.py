@@ -438,9 +438,14 @@ def test_policy_splice_checks_overlap_and_updates_change_date(monkeypatch):
     lr = repeated['series']['United Kingdom/last_rate_change']
     assert lr['state']=='ok' and lr['value']=='2026-12-15' and 'error' not in lr
     assert lr['source_agency']=='Bank of England'
-    # A later print cannot advance the change date if the merged feed
-    # lost the previously accepted observation and is rolled back.
-    partial = collect(official.replace(b'15 Dec 2026,4', b'16 Dec 2026,5'), kept)['series']
+    # A strictly newer release now carries the previous accepted print into the merge.
+    later = collect(official.replace(b'15 Dec 2026,4', b'16 Dec 2026,5'), kept)['series']
+    assert later['United Kingdom/policy_rate']['state'] == 'ok'
+    assert later['United Kingdom/last_rate_change']['value'] == '2026-12-16'
+    unchanged = collect(official.replace(b'15 Dec 2026,4', b'16 Dec 2026,5'), raised)['series']
+    assert unchanged['United Kingdom/last_rate_change']['value'] == '2026-12-15'
+    # Without a new print the rollback and unchanged last-change date still apply.
+    partial = collect(official.replace(b'15 Dec 2026,4\n', b''), kept)['series']
     assert partial['United Kingdom/policy_rate']['state']=='retained'
     assert partial['United Kingdom/last_rate_change']['value']=='2026-12-11'
     for invalid in [official.replace(b'14 Dec 2026,4', b'14 Dec 2026,4.01'),
@@ -527,7 +532,7 @@ const env = {window:{},fetch:async()=>{
   return {ok:true,json:async()=>({a:{p:[['2026-03-31',1],[day,x]]}})};
 }};
 vm.createContext(env);
-vm.runInContext(fs.readFileSync('site/countries.js','utf8').replace('{ render };','{ render, histPanel };'),env);
+vm.runInContext(fs.readFileSync('site/countries.js','utf8').replace('window.MacroDeskCountries = {','window.MacroDeskCountries = { histPanel,'),env);
 (async()=>{
   const output = [];
   for (const [c,v] of [['A',1],['B',1],['B',10],['C',10],['D',0],['E',-10]]) {
@@ -553,7 +558,7 @@ const ctx = {document:{createElement:()=>anchor,body:{appendChild(){}}},
   window:{URL:{createObjectURL:b=>{csv=b;}}}, Blob,
   fetch:async()=>({ok:true,json:async()=>({consumer_confidence:h})})};
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync('site/countries.js','utf8').replace('{ render };','{ render, histPanel };'),ctx);
+vm.runInContext(fs.readFileSync('site/countries.js','utf8').replace('window.MacroDeskCountries = {','window.MacroDeskCountries = { histPanel,'),ctx);
 const row = {c:'New Zealand',i:'consumer_confidence',d:h.p[1][0],u:'Index, Westpac'};
 (async()=>{
   const panel = ctx.window.MacroDeskCountries.histPanel;

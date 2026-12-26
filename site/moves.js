@@ -4,11 +4,17 @@
    edition's says so on its row. app.js calls MacroDeskMoves.tab(el, deps). */
 (() => {
   'use strict';
-  const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/moves.json';
+  const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/';
   const GROUPS = ['FX', 'FX crosses', 'Rates', 'Bonds', 'Commodities', 'Equities', 'Credit', 'Vol'];
   const SHOWN = 30, HORIZONS = [1, 2, 5, 10, 20], DAY = 86400e3;
-  const ui = {h: 0, group: '', way: 0, all: false};
-  let cache = null;
+  const YEARS = [1, 2, 5, 10, 20, 0];
+  const lookbacks = YEARS.map((y, i) => [i, y ? y + 'Y' : 'Max']);
+  const ui = {h: 0, group: '', way: 0, all: false, look: 3};
+  try {
+    const saved = sessionStorage.getItem('moves-lookback');
+    if (saved && /^[0-5]$/.test(saved)) ui.look = Number(saved);
+  } catch { /* private browsing */ }
+  let cache, ranks, sheet;
 
   const fin = v => typeof v === 'number' && Number.isFinite(v);
   const node = (tag, cls, txt) => {
@@ -17,7 +23,7 @@
     if (txt != null) el.textContent = String(txt);
     return el;
   };
-  const iso = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && fin(Date.parse(s));
+  const iso = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && fin(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
   const dateText = new Intl.DateTimeFormat('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
   const day = s => dateText.format(new Date(s)).replace(',', '');
   const signed = (v, d) => (Number(v.toFixed(d)) > 0 ? '+' : '') + (Number(v.toFixed(d)) === 0 ? (0).toFixed(d) : v.toFixed(d));
@@ -41,19 +47,55 @@
         ['%', 'bp', 'pts'].includes(r.unit) && [r.move, r.sigma].every(x => Array.isArray(x) && x.length === 5));
   }
 
-  async function load() {
-    if (cache && Date.now() - cache.at < 5 * 60e3) return cache.data;
-    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
+  async function get(file, timeout = 10000) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), timeout);
     try {
-      const res = await fetch(URL_ + '?t=' + Math.floor(Date.now() / 300e3), {cache: 'no-cache', credentials: 'omit',
+      const res = await fetch(URL_ + file + '?t=' + Math.floor(Date.now() / 300e3), {cache: 'no-cache', credentials: 'omit',
         referrerPolicy: 'no-referrer', redirect: 'error', signal: ctl.signal});
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const d = await res.json();
-      if (!valid(d)) throw new Error('Unexpected file');
-      cache = {data: d, at: Date.now()};
-      return d;
+      return await res.json();
     } finally { clearTimeout(timer); }
   }
+
+  async function load() {
+    if (cache && Date.now() - cache.at < 5 * 60e3) return cache.data;
+    const d = await get('moves.json');
+    if (!valid(d)) throw new Error('Unexpected file');
+    cache = {data: d, at: Date.now()};
+    return d;
+  }
+
+  // A late settlement or a failed history build can leave two editions in flight.
+  // Never hold up the moves table for the optional ranks.
+  async function loadRanks() {
+    if (ranks && Date.now() - ranks.at < 5 * 60e3) return ranks.rows;
+    try {
+      const d = await get('moves_rank.json', 6000);
+      if (d?.version === 1 && d.rows && !Array.isArray(d.rows)) {
+        ranks = {rows: d.rows, at: Date.now()};
+        return ranks.rows;
+      }
+    } catch { /* the moves stand on their own */ }
+    return {};
+  }
+  function percentile(r, rank, i, look) {
+    if (!fin(r.move[i]) || rank?.last !== r.last || rank.move?.[i] !== r.move[i]) return null;
+    const p = rank.p?.[i]?.[look];
+    return Number.isInteger(p) && p >= 0 && p <= 100 ? p : null;
+  }
+  function ordinal(p) {
+    const suffix = p >= 11 && p <= 13 ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'})[p % 10] || 'th';
+    return fin(p) ? p + suffix : '—';
+  }
+  function cutoff(last, look) {
+    if (!YEARS[look]) return '';
+    const d = new Date(last);
+    d.setUTCFullYear(d.getUTCFullYear() - YEARS[look]);
+    if (d.getUTCDate() === 1 && last.endsWith('02-29')) d.setUTCDate(0);
+    return d.toISOString().slice(0, 10);
+  }
+  const fullDate = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+  const date = d => fullDate.format(new Date(d));
 
   // Biggest first in the chosen direction. "All" leaves the crosses to their own list.
   function pick(rows, {h, group, way}) {
@@ -77,18 +119,42 @@
     return box;
   }
 
-  function draw(box, d) {
-    const again = change => { Object.assign(ui, change); draw(box, d); };
+  // The large detail module and that market's file load only on a cell click.
+  async function detail(button, r, i, d, context, choose) {
+    if (button.ariaBusy === 'true') return;
+    button.ariaBusy = 'true';
+    const notice = button.closest('.att-tab').querySelector('.mv-notice');
+    notice.textContent = '';
+    try {
+      const {open} = await import('./moves-history.js');
+      if (!context.live() || !button.isConnected || document.querySelector('.mv-sheet')) return;
+      sheet = open({button, row: r, i, asof: d.asof, look: ui.look, choose, ranks: context.reading},
+        {node, seg, get, move, sigma, date, iso, cutoff, percentile, lookbacks, HORIZONS, YEARS, expected});
+    } catch {
+      notice.textContent = 'Move history did not load. Select the move to retry.';
+    } finally { button.removeAttribute('aria-busy'); }
+  }
+
+  function draw(box, d, context) {
+    const again = change => { Object.assign(ui, change); draw(box, d, context); };
     const count = g => d.rows.filter(r => g ? r.group === g : r.group !== 'FX crosses').length;
     const rows = pick(d.rows, ui), h = HORIZONS[ui.h];
     const scope = pick(d.rows, {...ui, way: 0}).filter(r => fin(r.sigma[ui.h]));
     const many = scope.filter(r => big(r.sigma[ui.h])).length;
 
-    const filters = node('div', 'att-filters mv-filters');
+    const filters = node('div', 'att-filters mv-filters'), paints = [];
+    const look = seg('Lookback', lookbacks, ui.look, choose);
+    function choose(value) {
+      ui.look = value;
+      try { sessionStorage.setItem('moves-lookback', String(value)); } catch { /* private browsing */ }
+      context.paint();
+    }
+    const years = node('div', 'mv-look');
+    years.append(node('span', 'small muted', 'Lookback'), look);
     filters.append(
       seg('Asset class', [['', `All ${count('')}`], ...GROUPS.filter(count).map(g => [g, `${g} ${count(g)}`])], ui.group,
         group => again({group, all: false})),
-      seg('Direction', [[0, 'Absolute'], [1, 'Up'], [-1, 'Down']], ui.way, way => again({way, all: false})));
+      seg('Direction', [[0, 'Absolute'], [1, 'Up'], [-1, 'Down']], ui.way, way => again({way, all: false})), years);
 
     const table = node('table', 'mv-table');
     const head = table.createTHead().insertRow();
@@ -114,11 +180,32 @@
         (r.behind ? `, stale by ${r.behind} session${r.behind === 1 ? '' : 's'}` : ' (market closed since)')));
       if (r.last > d.asof) name.append(node('small', 'muted', `${day(r.last)} close`)); // an Asian close, on a daytime rebuild
       if (r.disputed?.length) name.append(node('small', 'warn', `second source differs on ${r.disputed.map(day).join(', ')}`));
+      const short = node('small', 'muted');
+      name.append(short);
       tr.append(name);
+      paints.push(() => {
+        const rank = context.rows?.[r.id], from = cutoff(r.last, ui.look);
+        short.hidden = !(from && rank?.last === r.last && iso(rank.first) && rank.first > from && rank.first < r.last);
+        short.textContent = short.hidden ? '' : '* Since ' + date(rank.first);
+      });
       HORIZONS.forEach((n, i) => {
         const s = r.sigma[i], td = node('td', 'num' + (i === ui.h ? ' mv-on' : ''));
         const value = node('strong', !fin(s) ? 'muted' : big(s) ? 'mv-big' : '', sigma(s));
-        td.append(value, node('small', '', move(r.move[i], r.unit)));
+        const b = node('button', 'mv-cell'), badge = node('span', 'mv-rank');
+        b.type = 'button';
+        b.setAttribute('aria-haspopup', 'dialog');
+        b.onclick = () => detail(b, r, i, d, context, choose);
+        const change = move(r.move[i], r.unit);
+        b.append(value, node('small', '', change), badge);
+        td.append(b);
+        paints.push(() => {
+          const p = percentile(r, context.rows?.[r.id], i, ui.look);
+          badge.textContent = ordinal(p);
+          badge.classList.toggle('mv-rare', p >= 90);
+          badge.classList.toggle('mv-rarest', p >= 99);
+          b.setAttribute('aria-label', [r.name, n + '-day move', fin(s) ? sigma(s) : 'no sigma', change,
+            fin(p) ? ordinal(p) + ' percentile' : 'no percentile', lookbacks[ui.look][1], short.textContent].filter(Boolean).join(', '));
+        });
         if (fin(s) && Math.abs(s) >= .05) {
           td.classList.add(s > 0 ? 'mv-up' : 'mv-down');
           td.style.setProperty('--mv', Math.min(34, Math.round(Math.abs(s) * 9)) + '%');
@@ -127,11 +214,22 @@
       });
     }
 
-    const wrap = node('div', 'mv-wrap');
+    context.paint = () => {
+      [...look.children].forEach((b, i) => {
+        b.classList.toggle('active', i === ui.look);
+        b.setAttribute('aria-pressed', String(i === ui.look));
+      });
+      paints.forEach(paint => paint());
+    };
+    context.paint();
+    const wrap = node('div', 'mv-wrap'), legend = node('p', 'small mv-legend'), notice = node('p', 'warn small mv-notice');
+    notice.setAttribute('role', 'status');
+    legend.append(node('span', 'mv-rank mv-rare', '90th'), ' or higher  ', node('span', 'mv-rank mv-rare mv-rarest', '99th'),
+      ' or higher · * shorter history');
     wrap.append(table);
     box.replaceChildren(filters,
       node('p', 'small', `${many} of ${scope.length} moved 2σ or more over ${h} day${h > 1 ? 's' : ''}.` +
-        (ui.group ? '' : ' FX crosses have their own list, so one currency does not fill the top.')), wrap);
+        (ui.group ? '' : ' FX crosses have their own list, so one currency does not fill the top.')), legend, notice, wrap);
     if (!rows.length) box.append(node('p', 'muted', 'No markets match.'));
     if (rows.length > SHOWN) {
       const more = node('button', 'ghost', ui.all ? `Top ${SHOWN} ▴` : `Show all ${rows.length} ▾`);
@@ -142,15 +240,22 @@
     }
     const notes = node('details', 'mv-notes small');
     notes.append(node('summary', '', 'How it is measured, and what is missing'),
+      node('p', '', 'The percentile compares the size of the move in either direction with earlier moves over the same number ' +
+        'of sessions. Ties count half. It needs 120 past moves. The lookback counts calendar years from each market’s close. ' +
+        'Max uses all available history. Select any move to see the dates and what followed.'),
+      node('p', '', 'Bands use σ before rounding. A move of exactly +3σ goes in +3 to +4, and −3σ in −4 to −3. ' +
+        'Windows overlap, so one shock can count on several days. For separate times, start with the oldest move in the ' +
+        'band and count another only when it starts at or after the previous one ended.'),
       node('p', '', 'σ = the move divided by the market’s usual day, scaled by the square root of the number of days so the ' +
         'five columns compare. The usual day is the average daily move over the month (1, 2, 5 days) or three months (10, ' +
         '20 days) before the move began, times 1.25 to turn an average move into a standard deviation.'),
       node('p', '', 'Yields, swaps, curves, spreads, fed funds and bank bills are in basis points: up means a higher yield or a ' +
         'wider spread. Volatility indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses ' +
-        'are built from the dollar pairs at that close. Each commodity stays on one futures contract throughout, at the ' +
+        'are built from the dollar pairs at that close. Each current commodity move stays on one futures contract at the ' +
         'exchange’s settlement, except the London Metal Exchange metals, which are the official 3-month price set at ' +
         'midday. A row that says “settlement window” was built before the settlement was out: it has the average price of the ' +
-        'minutes in which the exchange sets it, 0.02% away on average. Bond and equity funds are adjusted for dividends.'),
+        'minutes in which the exchange sets it, 0.02% away on average. Older moves can use the front month. See each market ' +
+        'for which roll days are left out. Bond and equity funds are adjusted for dividends.'),
       node('p', '', 'Swap rates come from the trades reported to DTCC: the median of those done on trading venues from 15:00 to ' +
         '17:00 where the swap trades, or of the last three before 17:00. Large private trades at old prices are left out; they ' +
         'can pull a whole-day median 30 to 80bp off the market. Against official yields over the past year the daily change ' +
@@ -210,16 +315,24 @@
   async function render(box, meta, live) {
     stop();
     let shown = null, busy = false;
+    const context = {live};
     // While the view stays open: a new edition replaces the table, and an old one starts calling itself stale.
     async function refresh() {
       if (!live()) return stop();
       if (busy || document.hidden) return;
       busy = true;
       try {
+        context.reading = loadRanks();
         const d = await load();
         if (!live()) return;
-        if (d.built_at !== shown?.built_at) draw(box, d);
+        if (d.built_at !== shown?.built_at) {
+          if (shown) sheet?.superseded();
+          draw(box, d, context);
+        }
         shown = d;
+        stamp(meta, shown);
+        context.rows = await context.reading;
+        if (live()) context.paint();
       } catch {
         if (live() && !shown) {
           box.replaceChildren();
@@ -233,6 +346,8 @@
     stop = () => {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', refresh);
+      sheet?.close();
+      sheet = null;
     };
     await refresh();
   }
@@ -244,5 +359,5 @@
     el.replaceChildren(toolbar, box);
     return render(box, meta, () => deps.active() && box.isConnected);
   }
-  window.MacroDeskMoves = {tab, list, aim, _test: {pick, expected, move, sigma, valid}};
+  window.MacroDeskMoves = {tab, list, aim, unmount: () => stop(), _test: {pick, expected, move, sigma, valid}};
 })();

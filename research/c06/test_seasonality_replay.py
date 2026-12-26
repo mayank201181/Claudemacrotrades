@@ -47,7 +47,10 @@ def test_partial_series_is_absent_from_all_views_and_hashes(tmp_path, monkeypatc
     for name, digest in meta["sha256"].items():
         blob = (tmp_path / name).read_bytes()
         assert digest == hashlib.sha256(blob).hexdigest()
-        if not name.startswith("deep/"):
+        if name == "screen.json":
+            screen = json.loads(blob)
+            assert screen["n_series"] == 1 and {e["series"] for e in screen["episodes"]} == {"BBB"}
+        elif not name.startswith("deep/"):
             assert list(json.loads(blob)) == ["BBB"]
     with pytest.raises(ValueError, match="No complete"):
         build.build(doc, rows[:1], tmp_path)

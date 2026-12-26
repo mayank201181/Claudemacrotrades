@@ -676,6 +676,7 @@
 
   function render() {
     window.MacroDeskHistory?.unmount();
+    if (state.tab !== 'movers') window.MacroDeskMoves?.unmount?.();
     window.MacroDeskAnalogs?.unmount();
     if (state.tab !== 'countries') $('#visitorsBox').innerHTML = '';
     const ft = feedTab();
@@ -684,8 +685,8 @@
     if (grokLive()) return renderGrok();
     // Positioning lives in positioning.js and draws into the scores panel.
     if (state.tab === 'positioning') return window.MacroDeskPositioning.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'positioning' });
-    // Either tab can be the first one opened. History always excludes share views.
-    if (state.tab === 'trend' || state.tab === 'technicals') {
+    // Any of these can be the first tab opened. History always excludes share views.
+    if (state.tab === 'trend' || state.tab === 'technicals' || state.tab === 'movers') {
       window.MacroDeskChartData?.configure(sb, cfg, {shared:!!SHARE,
         shareKey: ALL || SCAN ? shareKey : '', device: ALL || SCAN ? tradesDevice : ''});
     }
@@ -702,7 +703,7 @@
     // Alternative data lives in altdata.js (public series from the alt-data branch, no database call).
     // Attention (combined desk list) lives in attention.js (attention-data branch, no database call).
     if (state.tab === 'attention') return window.MacroDeskAttentionTab.render($('#scoresBody'), { active: () => state.tab === 'attention' });
-    // Movers (a view of Attention until 25 Dec 2026) lives in moves.js (seasonality-data branch, no database call).
+    // Movers reads the public seasonality-data branch. Only a chart needs a private History read.
     if (state.tab === 'movers') return window.MacroDeskMoves.tab($('#scoresBody'), { active: () => state.tab === 'movers' });
     if (state.tab === 'altdata') return window.MacroDeskAlt.render($('#scoresBody'), { esc, store, active: () => state.tab === 'altdata' });
     // Asia flows live in asiaflows.js (public flows from the asiaflows-data branch, no database call).
@@ -2993,6 +2994,7 @@
   sb.auth.onAuthStateChange((ev) => {
     if (ev === 'SIGNED_OUT') {
       window.MacroDeskAnalogs?.unmount();
+      window.MacroDeskMoves?.unmount?.();
       window.MacroDeskHistory?.clear();
       location.reload();
     }

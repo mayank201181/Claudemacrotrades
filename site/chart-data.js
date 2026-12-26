@@ -47,6 +47,32 @@
     return {series:new Map(index.series.map(meta => [meta.id,meta])), read};
   }
 
+  // Native bars for an event in Movers. Keep the History units and earlier
+  // sources, including close-only stretches. No private tape is cached here.
+  async function historySeries(id, signal) {
+    const reader = await historyReader(signal);
+    const meta = reader?.series.get(id);
+    if (!meta?.rows || !meta.sha256) return null;
+    const data = await reader.read(meta);
+    if (shared() || signal?.aborted) return null;
+    const held = new Set(meta.quarantine?.filter(q => q.action === 'quarantine').map(q => q.date));
+    const removed = data.withheld || [], fields = ['d','o','h','l','c'];
+    const dates = removed.length ? data.d.concat(removed).sort() : data.d;
+    if (data.id !== meta.id || !removed.every(d => held.has(d)) ||
+        dates.length !== meta.rows || dates[0] !== meta.first || dates.at(-1) !== meta.last ||
+        new Set(dates).size !== dates.length || data.d.some((d,i) => i && d <= data.d[i-1]) ||
+        !fields.every(k => Array.isArray(data[k]) && data[k].length === data.d.length))
+      throw Error('History revision mismatch');
+    // Also protect against a response that predates the withholding.
+    if (held.size) {
+      const keep = data.d.map(d => !held.has(d));
+      for (const k of fields) data[k] = data[k].filter((_,i) => keep[i]);
+      data.rolls = (data.rolls || []).filter(d => !held.has(d));
+    }
+    if (!data.c.every(Number.isFinite)) throw Error('Missing History close');
+    return {meta, data};
+  }
+
   // Only load the join/aggregation code for a computed series or a request
   // beyond the native windows. Cache no observations or session credentials.
   async function tapes() {
@@ -63,7 +89,7 @@
   }
 
   window.MacroDeskChartData = {
-    chart, shared,
+    chart, shared, historySeries,
     loadCountry(country, indicator, sha) {
       return request('/api/countries/history', {country, indicator, sha});
     },

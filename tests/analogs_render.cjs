@@ -109,6 +109,7 @@ async function gateChecks(){
   }
   {
     const {p,close}=await open('https://desk.test/?view=all&k='+key);
+    await p.click('[data-group=analytics]');
     await p.click('[data-tab=analogs]');
     await p.waitForSelector('.ag-svg');
     assert.equal(await p.locator('[data-tab=history]').isVisible(),false);

@@ -33,6 +33,8 @@ async function setup(t, flags, extra={}) {
   w.fetch = async () => ({ok:true,json:()=>report});
   w.eval(readFileSync(path.join(__dirname,'../site/attention.js'),'utf8'));
   await w.MacroDeskAttentionTab.render(box,{active:()=>true});
+  box.querySelector('[data-view=desk_attention]').click();
+  await new Promise(resolve=>setImmediate(resolve));
   t.after(()=>w.close());
   return {box, jumped:()=>jumped, advance(minutes) {
     now = Date.parse(stamp(minutes));

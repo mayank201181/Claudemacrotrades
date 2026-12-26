@@ -62,7 +62,9 @@ def test_failed_scan_preserves_the_restored_file(monkeypatch, tmp_path):
     assert snapshot.read_text() == '{"old":true}'
 
 
-def test_tokyo_previous_session_is_needed_after_todays_asian_close():
+def test_tokyo_previous_session_is_needed_after_todays_asian_close(monkeypatch):
+    # Exercise the hourly fallback independently of the live Nikkei file.
+    monkeypatch.setattr(drivers, "nikkei_closes", lambda: {})
     # Three adjacent Tokyo weekdays. The current day must not hide a
     # missing previous close needed for the US pairing.
     clock = NOW + timedelta(hours=10)

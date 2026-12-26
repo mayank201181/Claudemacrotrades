@@ -51,7 +51,8 @@ def visible(data, meta):
     return d, [np.nan if x is None else x for x in c]
 
 
-def load_history():
+def load_history(*, rolls=None):
+    """Optional roll dates for Movers, without changing the index or (meta, d, c) tuples."""
     from history.store import Store, unpack
     store = Store()
     raw = store.transfer()
@@ -73,6 +74,11 @@ def load_history():
     for m, data in loaded:
         if data is None or data.get("id") != m["id"]:
             continue
+        if rolls is not None and isinstance(data.get("rolls"), (list, tuple)):
+            # A malformed optional field must never lose a good close or the rest of the edition.
+            confirmed = tuple(d for d in data["rolls"] if isinstance(d, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d))
+            if confirmed:
+                rolls[m["id"]] = confirmed
         d, c = visible(data, m)
         out.append((m, d, c))
     return index, out
@@ -253,13 +259,14 @@ def main():
     ap.add_argument("--out", default="out")
     ap.add_argument("--demo", action="store_true")
     a = ap.parse_args()
-    index, rows = demo_history() if a.demo else load_history()
+    rolls = {}
+    index, rows = demo_history() if a.demo else load_history(rolls=rolls)
     if not a.demo and any(d.year == 2027 for d in core.weekdays_after(date.fromisoformat(index["asof"]), core.OFFSETS)):
         alignment.load_india_2027()
     # Attention > Moves (seasonality/moves.py) reads the same closes. It never fails the Seasonality tab.
     if not a.demo:
         try:
-            doc = moves.write(index, rows, Path(a.out))
+            doc = moves.write(index, rows, Path(a.out), rolls=rolls)
             print(f"moves: {doc['count']} ranked, {len(doc['late'])} late, {len(doc['short'])} short, "
                   f"{sum('disputed' in r for r in doc['rows'])} disputed, missing: {'; '.join(doc['missing']) or 'none'}")
         except Exception as exc:  # noqa: BLE001 - counts, names and class names only, this log is public
