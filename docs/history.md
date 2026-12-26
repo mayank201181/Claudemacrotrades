@@ -12,6 +12,19 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+### 27 Dec 2026: Movers measures each move against its own history
+
+The owner asked at 00:20 SGT for a lookback, a percentile beside the sigma and a table of past moves for every cell, down to
+the dates and the chart. Codex built it (PR #1101, replaced by #1110); Claude checked it, added the futures roll dates from the
+exchanges' expiry rules and put it live at 01:39 SGT. A separate calculation on Yahoo closes gave the same counts in 45 of 45
+tables for the S&P 500, US 10Y and HYG, and the live S&P 500 file matched for 1, 2 and 5 days over 5 years. The public
+page's code was opened on the live files at 390 and 1280 px; the signed-in page and the chart click on real data were not.
+
+The first run showed two faults, fixed in #1112 and gone after the 02:47 SGT run: a run on a UTC Saturday lost 14 swap rows,
+because DTCC lists no intraday files that day, and Japan 2Y was over the file cap. The rows equal the 26 Dec morning
+edition's in all 350 markets. Claude also pushed a scratch file of public Yahoo futures prices to the branch of #1101 by
+mistake; it was removed, is not on `main`, and stays in that branch's history.
+
 ### 26 Dec 2026: Attention becomes Watch, and a two-year study of what moves on which release
 
 The owner asked for a page of the next two days' releases with the markets each one usually moves, and for the big tab
