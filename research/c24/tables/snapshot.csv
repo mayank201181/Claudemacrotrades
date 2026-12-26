@@ -1,0 +1,57 @@
+rank,market,origin,state_date,last_age_hours,end,holiday_thinned,estimate,normal,n,ratio21_250,rv_rank,driver1,driver2,reason
+1,USDPHP,2026-12-24,2026-12-24,1,2027-01-04,True,0.644426859,0.357758621,696,0.494812698,0.023715415,slow_ratio,year_end,21-day vs 250-day movement raises the estimate. Year-end raises the estimate.
+2,USDJPY,2026-12-24,2026-12-24,0,2027-01-04,True,0.494413857,0.308774953,6963,0.548472148,0.0830039526,slow_ratio,year_end,21-day vs 250-day movement raises the estimate. Year-end raises the estimate.
+3,HSI,2026-12-24,2026-12-24,0,2027-01-04,True,0.477707813,0.306890299,6618,0.809254178,0.126482213,year_end,rv_rank,Year-end raises the estimate. Realised-vol rank raises the estimate.
+4,USDTWD,2026-12-24,2026-12-24,0,2027-01-04,True,0.463478147,0.288659794,679,0.748941202,0.28458498,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+5,HSCEI,2026-12-24,2026-12-24,0,2027-01-04,True,0.457298363,0.282864914,6618,0.809109383,0.0869565217,year_end,rv_rank,Year-end raises the estimate. Realised-vol rank raises the estimate.
+6,SILVER,2026-12-24,2026-12-24,0,2027-01-04,True,0.431972476,0.338892198,5037,0.824373467,0.395256917,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+7,USDINR,2026-12-24,2026-12-24,8,2027-01-04,True,0.428748106,0.373563218,696,0.948424198,0.383399209,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+8,USDTHB,2026-12-24,2026-12-24,0,2027-01-04,True,0.415903923,0.304966944,5899,0.841419324,0.288537549,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+9,DE2Y,2026-12-23,2026-12-21,0,2027-01-04,True,0.400376984,0.33260041,6822,0.841750842,0.256916996,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+10,USDSGD,2026-12-24,2026-12-24,0,2027-01-04,True,0.400331546,0.281323877,6345,0.751665365,0.229249012,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+11,GOLD,2026-12-24,2026-12-24,0,2027-01-04,True,0.398409551,0.328557784,5235,0.865813758,0.359683794,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+12,USDCNH,2026-12-24,2026-12-24,0,2027-01-04,True,0.394870592,0.289460784,4080,0.864180127,0.553359684,year_end,big3,Year-end raises the estimate. Big day in the last three sessions raises the estimate.
+13,JCI,2026-12-23,2026-12-23,0,2027-01-05,True,0.383875184,0.292248657,6515,0.712702549,0.359683794,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+14,USDKRW,2026-12-24,2026-12-24,0,2027-01-04,True,0.375446109,0.314456036,671,0.894500939,0.312252964,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+15,WTI,2026-12-24,2026-12-24,0,2027-01-04,True,0.370730201,0.269519865,6519,0.744873402,0.33201581,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+16,KOSPI,2026-12-24,2026-12-24,0,2027-01-05,True,0.369616967,0.305761379,6613,0.802144483,0.324110672,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+17,NIFTY,2026-12-24,2026-12-24,0,2027-01-01,True,0.368550755,0.272864701,6615,0.808309864,0.411067194,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+18,COPPER,2026-12-24,2026-12-24,0,2027-01-04,True,0.356506637,0.30761563,5016,0.90711715,0.375494071,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+19,USDZAR,2026-12-24,2026-12-24,0,2027-01-04,True,0.354442085,0.267287654,6334,0.733981764,0.288537549,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+20,GBPUSD,2026-12-24,2026-12-24,0,2027-01-04,True,0.350335918,0.29137931,6960,0.813845059,0.335968379,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+21,CSI300,2026-12-24,2026-12-24,0,2026-12-31,True,0.344590855,0.305857661,5241,0.720946629,0.557312253,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+22,BRENT,2026-12-24,2026-12-24,0,2027-01-04,True,0.338135932,0.280502291,5893,0.818707562,0.446640316,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.
+23,US2Y,2026-12-24,2026-12-23,0,2027-01-04,True,0.336264652,0.310154854,6716,0.911078717,0.442687747,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+24,DE10Y,2026-12-23,2026-12-21,0,2027-01-04,True,0.327201799,0.290530636,6822,0.94406042,0.341897233,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+25,USDMYR,2026-12-24,2026-12-24,12,2027-01-04,True,0.321357414,0.362406015,665,1.01496631,0.549407115,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+26,N225,2026-12-24,2026-12-24,0,2027-01-04,True,0.307380111,0.287560827,6576,0.941779315,0.33201581,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+27,SX5E,2026-12-24,2026-12-24,0,2027-01-04,True,0.305916273,0.312983313,4914,0.969024441,0.600790514,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+28,DAX,2026-12-23,2026-12-23,0,2027-01-05,True,0.292764492,0.293651957,6821,1.08385282,0.588932806,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+29,NZDUSD,2026-12-24,2026-12-24,0,2027-01-04,True,0.289959224,0.275395683,6950,0.939989561,0.422924901,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+30,USDIDR,2026-12-24,2026-12-24,5,2027-01-04,True,0.285537116,0.26911315,654,1.02130458,0.644268775,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+31,JP10Y,2026-12-24,2026-12-23,0,2027-01-04,True,0.278705134,0.302827607,6578,1.01868765,0.703557312,year_end,rv_rank,Year-end raises the estimate. Realised-vol rank lowers the estimate.
+32,TOPIX,2026-12-24,2026-12-24,0,2027-01-04,True,0.276559641,0.275968151,5526,0.959685528,0.513833992,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+33,USDCHF,2026-12-24,2026-12-24,0,2027-01-04,True,0.272250513,0.303417576,6964,1.03774065,0.727272727,year_end,rv_rank,Year-end raises the estimate. Realised-vol rank lowers the estimate.
+34,RUT,2026-12-24,2026-12-24,0,2027-01-04,True,0.270105395,0.258031088,6755,0.910435392,0.490118577,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+35,NATGAS,2026-12-24,2026-12-24,0,2027-01-04,True,0.269359523,0.270807645,6488,0.916642675,0.660079051,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+36,USDMXN,2026-12-24,2026-12-24,0,2027-01-04,True,0.267500969,0.275405703,6347,1.04979588,0.529644269,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+37,USDSEK,2026-12-24,2026-12-24,0,2027-01-04,True,0.267446131,0.281244827,6041,0.895019915,0.656126482,year_end,short_ratio,Year-end raises the estimate. 5-day vs 21-day movement lowers the estimate.
+38,USDCAD,2026-12-24,2026-12-24,0,2027-01-04,True,0.267065668,0.273549684,6964,0.993153242,0.608695652,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+39,ASX200,2026-12-24,2026-12-24,0,2027-01-05,True,0.259725199,0.273862623,6726,1.09202175,0.596837945,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+40,AUDUSD,2026-12-24,2026-12-24,0,2027-01-04,True,0.259334534,0.282309018,6964,0.981167853,0.679841897,year_end,rv_rank,Year-end raises the estimate. Realised-vol rank lowers the estimate.
+41,USDNOK,2026-12-24,2026-12-24,0,2027-01-04,True,0.255833069,0.280417149,6041,1.01324816,0.600790514,year_end,post_holiday,Year-end raises the estimate. First session back after a long holiday raises the estimate.
+42,US5Y,2026-12-24,2026-12-24,0,2027-01-04,True,0.251749266,0.272767725,6742,0.965745619,0.557312253,year_end,short_ratio,Year-end raises the estimate. 5-day vs 21-day movement lowers the estimate.
+43,FTSE,2026-12-24,2026-12-24,0,2027-01-05,True,0.249307955,0.300324197,6786,1.15404949,0.652173913,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+44,STI,2026-12-24,2026-12-24,0,2027-01-04,True,0.237901521,0.295150253,6722,1.15484179,0.802371542,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+45,US10Y,2026-12-24,2026-12-24,0,2027-01-04,True,0.237048268,0.271256863,6739,0.982716666,0.636363636,year_end,short_ratio,Year-end raises the estimate. 5-day vs 21-day movement lowers the estimate.
+46,EURUSD,2026-12-24,2026-12-24,0,2027-01-04,True,0.235321521,0.29178633,6964,1.17857322,0.814229249,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+47,VIX,2026-12-24,2026-12-24,0,2027-01-04,True,0.233828014,0.302160402,6758,1.30791846,0.794466403,slow_ratio,year_end,21-day vs 250-day movement lowers the estimate. Year-end raises the estimate.
+48,TTF,2026-12-24,2026-12-24,0,2027-01-05,True,0.219858078,0.239698201,1723,1.17050678,0.747035573,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+49,IBOV,2026-12-23,2026-12-23,0,2027-01-05,True,0.215542762,0.262248272,6654,1.11148381,0.802371542,year_end,rv_rank,Year-end raises the estimate. Realised-vol rank lowers the estimate.
+50,US30Y,2026-12-24,2026-12-24,0,2027-01-04,True,0.214321438,0.261584193,5719,1.04619386,0.766798419,year_end,rv_rank,Year-end raises the estimate. Realised-vol rank lowers the estimate.
+51,NDX,2026-12-24,2026-12-24,0,2027-01-04,True,0.209411182,0.305995559,6755,1.32116562,0.806324111,slow_ratio,year_end,21-day vs 250-day movement lowers the estimate. Year-end raises the estimate.
+52,TAIEX,2026-12-24,2026-12-24,0,2027-01-04,True,0.209134043,0.302855407,6584,1.39021297,0.845849802,slow_ratio,year_end,21-day vs 250-day movement lowers the estimate. Year-end raises the estimate.
+53,SPX,2026-12-24,2026-12-24,0,2027-01-04,True,0.20089918,0.298593634,6755,1.36388563,0.877470356,slow_ratio,year_end,21-day vs 250-day movement lowers the estimate. Year-end raises the estimate.
+54,AU10Y,2026-12-16,2026-12-09,0,2026-12-23,False,0.200107976,0.243783304,6756,0.916040894,0.584980237,lpr,big3,Loan prime rate lowers the estimate. Big day in the last three sessions raises the estimate.
+55,USDBRL,2026-12-24,2026-12-24,0,2027-01-04,True,0.197842341,0.297145531,2137,1.13327332,0.723320158,year_end,slow_ratio,Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.
+56,GB10Y,2026-12-17,2026-12-14,0,2026-12-24,True,0.177506946,0.27300885,6780,0.964255445,0.557312253,lpr,fed,Loan prime rate lowers the estimate. No Fed meeting lowers the estimate.
