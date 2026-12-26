@@ -941,6 +941,8 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   font-size: clamp(.75rem, 2.7vw, .85rem); overflow-wrap: anywhere; }
 .af-regimes > :nth-child(4n+1) { text-align: left; }
 .af-regimes small { display: block; font-size: .9em; color: var(--muted); font-weight: 400; }
+.att-about > summary { margin: 0; padding: .35rem 0; line-height: 1.5; }
+.att-about > p { max-width: 60rem; }
 .att-filters { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
   margin: .75rem 0; gap: .55rem; }
 .att-filters .seg { flex-wrap: wrap; min-width: 0; }
