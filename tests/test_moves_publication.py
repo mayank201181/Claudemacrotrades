@@ -55,7 +55,7 @@ def test_rolls_reach_only_the_optional_consumer(monkeypatch):
     days = ["2026-12-21", "2026-12-22", "2026-12-23"]
     m = dict(id="WTI", rows=3, sha256="fixture", quarantine=[dict(date=days[2], action="quarantine")])
     index = dict(series=[m])
-    data = dict(id="WTI", d=days, c=[1, 2, 3], rolls=[days[1]])
+    data = dict(id="WTI", d=days, c=[1, 2, 3], rolls=["2026-11-31", days[1], "2026-12-00"])
 
     class Shards:
         def transfer(self):
@@ -70,7 +70,7 @@ def test_rolls_reach_only_the_optional_consumer(monkeypatch):
     new = build.load_history(rolls=rolls)
     assert new == build.load_history() == (index, [(m, days[:2], [1, 2])])
     assert rolls == {"WTI": (days[1],)} and "rolls" not in new[1][0][0]
-    for malformed in (True, [None, 99, "bad date"], "invalid"):
+    for malformed in (True, [None, 99, "bad date", "20260228", "2026-02-29", "2026-13-03"], "invalid"):
         data["rolls"] = malformed
         rolls = {}
         assert build.load_history(rolls=rolls) == new and not rolls

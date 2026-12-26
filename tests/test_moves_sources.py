@@ -274,7 +274,9 @@ def test_westmetall_earlier_years_take_three_month_prices_and_stop_at_a_missing_
         called.append(year)
         if year == 2021:
             raise OSError
-        return (f"<td>29. December {year}</td><td>1,250.00</td><td>1,508.50</td>"
+        # The historical tables sometimes list the cash price with no three-month quote.
+        return (f"<td>20. February {year}</td><td>1,250.00</td><td>-</td>"
+                f"<td>29. December {year}</td><td>1,250.00</td><td>1,508.50</td>"
                 f"<td>03. January {year + 1}</td><td>1,250.00</td><td>19,542.50</td>").encode()
     line = prepare({}, row, fetch=fetch)["LMEAL"]
     assert called == [2023, 2022, 2021]

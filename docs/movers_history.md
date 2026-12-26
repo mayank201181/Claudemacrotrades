@@ -41,13 +41,16 @@ The first usable window, first σ and private chart can start later. Coverage va
 | Bonds | Government yields and exchange settlements. US 10Y 2 Jan 1962, Japan 10Y 5 Jul 1986, Australia 3Y 3 Jan 1995, Germany 10Y 7 Aug 1997. |
 | Rates | Same-day yield differences for slopes and spreads. UK real yields and breakevens from 2 Jan 1985, US from 2 Jan 2003. DTCC swap histories start Dec 2024, USD 5Y SOFR on 3 Dec. Tenors without stored history use the recent reports only. |
 | Credit | FRED offers about three years of spreads, including US IG and HY from 12 Dec 2023. Funds use Yahoo adjusted closes. |
-| Commodities | History front months, WTI 23 Aug 2000, Brent 30 Jul 2007, platinum 29 Oct 1997. Westmetall annual tables supply LME three-month prices back to the earliest year available. |
+| Commodities | History front months, WTI 23 Aug 2000, Brent 30 Jul 2007, platinum 29 Oct 1997. Westmetall’s LME three-month tables start 2 Jan 2008 for aluminium, lead, nickel, tin and zinc. |
 | Vol | History and Cboe indices, VIX from 2 Jan 1990. Extra indices use daily Yahoo adjusted closes, VVIX from 3 Jan 2007. |
 
 Keep the edition’s own series. For an older History prefix use the median ratio or difference on the
 latest 20 shared dates, requiring 10 and the existing agreement checks. Units follow the current row.
 Disputed or quarantined closes cannot be endpoints. Percentage returns require positive endpoints.
 A 1d move of at least 5σ that reverses by more than 80% the next session stays in the sample with “Check print”.
+
+Westmetall has no three-month quote on 80 dates from 20 Feb through 16 Jun 2008 for those five metals.
+Those cells stay missing. Cash settlements are never substituted.
 
 Today’s commodity move uses one delivery. Join its recent closes to the front on a shared date.
 Yahoo drops expired contracts, so the switch days come from each exchange's expiry rule (`seasonality/moves_rolls.py`,

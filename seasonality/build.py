@@ -76,9 +76,15 @@ def load_history(*, rolls=None):
             continue
         if rolls is not None and isinstance(data.get("rolls"), (list, tuple)):
             # A malformed optional field must never lose a good close or the rest of the edition.
-            confirmed = tuple(d for d in data["rolls"] if isinstance(d, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d))
+            confirmed = []
+            for day in data["rolls"]:
+                try:
+                    if date.fromisoformat(day).isoformat() == day:
+                        confirmed.append(day)
+                except (TypeError, ValueError):
+                    continue
             if confirmed:
-                rolls[m["id"]] = confirmed
+                rolls[m["id"]] = tuple(confirmed)
         d, c = visible(data, m)
         out.append((m, d, c))
     return index, out
