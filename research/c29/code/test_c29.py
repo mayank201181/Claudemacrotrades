@@ -392,7 +392,8 @@ def test_end_to_end_on_artificial_data(monkeypatch, tmp_path):
     book.z[hd] = book.bp[hd] / book.norm[hd, :, None]
     book.path[hd] = art.normal(size=book.path[hd].shape)
     book.fee[hd] = 2
-    book.sz[hd] = np.linspace(0.0008, 0.012, hd.sum())[:, None]
+    # Same size distribution on the four lenses, including the forward bucket.
+    book.sz[hd] = np.tile(np.linspace(0.0008, 0.012, len(years)), 4)[:, None]
     book.sign[hd] = 1
     book.a[hd] = book.anchor[hd, None] - 12
     book.b[hd] = book.anchor[hd, None] + 10
@@ -424,6 +425,13 @@ def test_end_to_end_on_artificial_data(monkeypatch, tmp_path):
     u = reporting.enrich_upcoming(book, e, t)
     assert len(u) == 10 and u.type_day_n.eq(len(years)).all()
     assert u.reaction.eq("too few cases").all()
+    assert u.market_size_n.gt(0).all() and u.market_size_n.eq(u.same_size_n).all()
+    assert u.fix_market_size_n.eq(u.fix_size_n).all()
+    picked = t[(t.scope == "market") & (t.lens == "usd") & t.fit_choice].iloc[0]
+    other = t[(t.scope == "market") & (t.lens == "peer") & (t.window == picked.window)].iloc[0]
+    assert u.market_choice_window.eq(picked.window).all() and u.market_choice_n.eq(picked.n).all()
+    assert u.market_choice_peer_grade.eq(other.grade).all()
+    assert u.market_choice_peer_net.eq(other.net).all()
     reporting.top(u)
     today = json.loads((tmp_path / "today.json").read_text())
     assert today["flows"][0]["event_id"] == d.event_id.iloc[-1]
@@ -445,3 +453,38 @@ def test_first_half_peak_and_trough():
 def test_type_reaction_never_calls_missing_an_effect():
     values = reporting.reaction(pd.Series([4, 30, 30, 30]), pd.Series([0.009, np.nan, 0.1, 0.7]))
     assert list(values) == ["too few cases", "too few cases", "moved", "did not move"]
+
+
+def test_eia_published_precision_and_contract_mismatch():
+    for name in ["RBOB", "HO", "NATGAS"]:
+        assert abs(1.2335 - 1.234) < md.settlement_tolerance(name) < abs(1.233 - 1.234)
+    assert 0.005 < md.settlement_tolerance("WTI") < 0.01
+
+
+def test_flat_spread_is_exactly_flat():
+    earlier = pd.Series([0.25 - 0.21, 1.50 - 1.51])
+    later = pd.Series([0.26 - 0.22, 2.50 - 2.51])
+    assert md.spread_change(later, earlier).eq(0).all()
+    np.testing.assert_allclose(md.spread_change(later + 0.001, earlier), 0.001)
+
+
+def test_dukascopy_hourly_offer_side_codes():
+    from urllib.parse import parse_qs, urlparse
+
+    for side, expected in [("BID", "B"), ("ASK", "A")]:
+        q = parse_qs(urlparse(md.p.spread_url("EUR", side)).query)
+        assert q["offer_side"] == [expected]
+        assert q["last_update"] == ["1546300800000"]
+
+
+def test_clock_order_respects_utc_day_boundary():
+    x = pd.DataFrame(
+        {
+            "mark_clock": ["15:30 Asia/Tokyo", "17:00 America/New_York", "23:59 America/New_York"],
+            "utc_jan": ["06:30", "22:00", "04:59"],
+            "utc_jul": ["06:30", "21:00", "03:59"],
+        }
+    )
+    clocks = panel.ordered_clocks(x)
+    assert clocks.order_jan.tolist() == clocks.order_jul.tolist() == [1, 2, 3]
+    assert clocks.utc_day_offset_jan.tolist() == clocks.utc_day_offset_jul.tolist() == [0, 0, 1]

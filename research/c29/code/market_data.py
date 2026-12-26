@@ -217,6 +217,8 @@ def spread_check(c):
             d.loc[d.volume.gt(0) & d.index.hour.isin([13, 14, 15, 16]) & (d.index.year == 2018), "close"]
         )
     b, a = pd.concat(pairs, axis=1).dropna().to_numpy().T
+    if len(a) and np.array_equal(a, b):
+        raise ValueError(f"Identical bid and ask pages for {c}")
     spreads = (a / b - 1) * 10000
     s = spreads[(spreads > 0) & np.isfinite(spreads)]
     p95 = np.quantile(s, 0.95) if len(s) >= 50 else np.nan
@@ -908,6 +910,8 @@ def rates_data():
     jp = []
     for name in ("historical/jgbcme_all.csv", "jgbcme.csv"):
         d = pd.read_csv(dl(rates.MOF + name), encoding="cp932", skiprows=1, na_values=["-"])
+        # MOF appends a download instruction in Date, with every tenor blank.
+        d = d.dropna(how="all", subset=[col for col in d if col.endswith("Y")])
         d.index = pd.to_datetime(d.pop("Date"), format="%Y/%m/%d")
         jp.append(d)
     for n in (1, 3, 4, 6, 7, 8, 9, 15, 20, 25, 40):
@@ -1059,6 +1063,19 @@ def front_three(k):
     return trim(data.dropna(subset="f1")), urls
 
 
+def settlement_tolerance(k):
+    # EIA PET_PRI_FUT_S1_D rounds both gasoline and heating oil to three
+    # decimal places, irrespective of the finer tick in the vendor OHLC.
+    decimals = {"WTI": 2, "NATGAS": 3, "RBOB": 3, "HO": 3}
+    return 0.51 * 10 ** (-decimals[k])
+
+
+def spread_change(spread, previous):
+    # All EIA legs have at most three decimals here. Equivalent cent or
+    # mill spreads must give exact ties even at different outright levels.
+    return (spread - previous).round(8)
+
+
 def futures():
     get(CFTC_COST)
     deadlines = pd.DataFrame(contracts())
@@ -1075,7 +1092,7 @@ def futures():
                 pair = pair.loc["2007":]
             urls += links
             difference = (pair.f1 - x.close).abs().dropna()
-            tolerance = {"WTI": 0.0051, "NATGAS": 0.00051}.get(k, 0.000051)
+            tolerance = settlement_tolerance(k)
             same = difference.index[difference.le(tolerance)]
             if len(difference) < 500 or difference.tail(1250).le(tolerance).mean() < 0.90:
                 raise ValueError("Not the same front-month contract " + k)
@@ -1139,7 +1156,7 @@ def futures():
             curve = pd.DataFrame(
                 {
                     "near_minus_second": spread,
-                    "move": (spread - prior_spread) / scale.replace(0, np.nan) * 1e4,
+                    "move": spread_change(spread, prior_spread) / scale.replace(0, np.nan) * 1e4,
                     "roll": x.roll.reindex(pair.index),
                 }
             )

@@ -179,7 +179,8 @@ def spread_url(ccy, side="BID"):
     options = dict(
         path="chart/json3",
         instrument=symbol[:3] + "/" + symbol[3:],
-        offer_side=side,
+        # The server silently defaults unknown side strings to bid.
+        offer_side={"BID": "B", "ASK": "A"}[side],
         interval="1HOUR",
         time_direction="P",
         last_update=1546300800000,

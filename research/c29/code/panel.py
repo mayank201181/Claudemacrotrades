@@ -312,14 +312,32 @@ def selected_market(k):
     return pd.read_csv(CACHE / (k + "_manifest.csv"), keep_default_na=False, dtype={"market": str})
 
 
+def ordered_clocks(records):
+    """Rank the UTC instants corresponding to the same local market date.
+
+    A late American reporting label can fall on the next UTC day. Ranking the
+    HH:MM strings alone would put these diagnostic archives before Asia.
+    """
+    for season, month in [("jan", 1), ("jul", 7)]:
+        date = f"2026-{month:02}-15"
+        times = {}
+        for clock in records.mark_clock.unique():
+            wall, zone = clock.split()
+            times[clock] = pd.Timestamp(f"{date} {wall}", tz=zone).tz_convert("UTC")
+        utc = records.mark_clock.map(times)
+        assert (utc.dt.strftime("%H:%M") == records["utc_" + season]).all()
+        records["utc_day_offset_" + season] = (utc - pd.Timestamp(date, tz="UTC")).dt.days
+        records["order_" + season] = utc.rank(method="dense").astype(int)
+    return records
+
+
 def market_summary():
     records = pd.concat(
         [selected_market(k) for k in ["fx", "equity", "rates", "commodity", "shares"]], ignore_index=True
     )
     assert records.market.is_unique
-    for season in ["jan", "jul"]:
-        records["order_" + season] = records["utc_" + season].rank(method="dense").astype(int)
-    records.sort_values(["utc_jan", "market"]).to_csv(
+    records = ordered_clocks(records)
+    records.sort_values(["order_jan", "market"]).to_csv(
         OUT / "markets.csv", index=False, float_format="%.7g"
     )
     aux = pd.DataFrame(
