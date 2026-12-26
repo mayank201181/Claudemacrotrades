@@ -4,12 +4,14 @@
 - The 10y JGB yield rose 3.5 bp after September’s ¥200bn cut, the only completed exact nominal match with a confirmed after-close release and no policy meeting.
 - **The BoJ put ¥180bn of the new ¥200bn monthly cut in 1–10y** and left buying beyond 25y unchanged for the fourth consecutive quarter of roughly ¥200bn cuts.
 
-## EURAUD | The sign is persistent only in the sample that suggested it
+[All 41 EURAUD turns](tables/euraud_years.csv) · [Japanese notices, missing periods and reactions](tables/jgb_notices.csv)
+
+## EURAUD | The strongest results came early in the discovery sample
 
 **The original numbers cannot all be reproduced.** Both contiguous 20-year samples give 15 declines with a −0.87% median. [Rebuilding the two C18 legs](tables/fx_c18_replay.csv) gives 21 complete turns from 2005 through 2025, 16 lower with a −0.84% median. Ordinary rolling eight-session windows fell 51.7% of the time. The other 231 month ends fell 52.8% of the time. Neither comparison establishes the source of the quoted −0.58% median.
 
 - [Earlier history](tables/fx_robustness.csv) gives −0.21% median and a one-sided p of .377. Before the 1998 conversion turn, DEM/AUD rose in eight of 13 years. The original RBA DEM series failed a [workbook check](changes.md) after the first run. BIS replaced it under a second lock. UK daily spot confirms the weak early result.
-- [The G10 search](tables/fx_placebo.csv) raises EURAUD’s two-sided p from .026 to .472 using the best standardized score. Its BH q is .578. No cross or designated peer clears 10%. In 51–53% of the two 20-year shuffle samples, at least one cross met **both** original hurdles of 15/20 and a median of −0.58% or lower.
+- [The G10 search](tables/fx_placebo.csv) raises EURAUD’s two-sided p from .026 to .472 using the best standardized score. Its BH q is .578. No cross or designated peer clears 10%. At least one cross met **both** original hurdles of 15/20 and a median of −0.58% or lower in 52.9% of shuffles for 2005–24 and 51.0% for 2006–25.
 - [The joint equity, metals and China residual](fx.md#removing-contemporaneous-risk) still falls in 15/21 recent turns. Repeating the search on residuals gives maximum p .501. Simple equity beta is insufficient, and a recurring directional flow remains unproven.
 - **The endpoint hides the exposure.** By 31 December just 24% of the eventual decline had occurred in the median winning year. The median adverse move using intraday ranges was 0.92%. The 2018 turn finished 0.24% lower after trading 3.91% above entry on 3 January 2019.
 

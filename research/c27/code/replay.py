@@ -52,6 +52,7 @@ def main():
             run('jgb_sgx.py --score')
         else:
             print('Retaining the published BoE sensitivity and derived SGX appendix.')
+        run('reading_tables.py')
         run('charts.py')
     for command in ['fx_c18.py','fx_verify.py','state_check.py','jgb_verify.py','verify.py']:
         run(command)

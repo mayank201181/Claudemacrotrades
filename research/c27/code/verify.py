@@ -141,7 +141,19 @@ def check_headlines():
     assert b.incl_linker_bn==2100 and b.nominal_total_bn==2070
     assert b.change_gt1_le3+b.change_gt3_le5+b.change_gt5_le10==-180
     assert b.change_gt10_le25==-20 and b.change_gt25==0
-    print('Verified headline values and censoring of all current-event outcomes')
+    yearly=csvfile('euraud_years')
+    assert len(yearly)==41 and yearly.joint_resid_log_pct.notna().sum()==35
+    src=e[e['sample'].isin(['fresh','spent'])].sort_values('year')
+    np.testing.assert_allclose(yearly.ret_pct,src.ret_pct)
+    reading=csvfile('jgb_notices')
+    assert reading.row_type.value_counts().to_dict()=={'observation':103,'missing notice':32,'median':4}
+    assert reading[reading.row_type=='missing notice'].filter(regex=r'^D[01]_').isna().all().all()
+    obs=reading[reading.row_type=='observation'].set_index('event_id')
+    for window in ('D0','D1'):
+        linked=x[x.window==window].set_index('event_id').loc[obs.index]
+        for field in keys+['usdjpy_pct','h10_pct','future_points']:
+            np.testing.assert_allclose(obs[window+'_'+field],linked[field],equal_nan=True)
+    print('Verified reading views, headline values and censoring of all current-event outcomes')
 
 
 if __name__=='__main__':

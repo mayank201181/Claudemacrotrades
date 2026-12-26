@@ -10,6 +10,12 @@ This is a dated research snapshot for 26 December 2026. The latest completed sta
 | What changes at this Christmas? | [State and positioning](state.md) | [Snapshot](tables/state_snapshot.csv), [neighbours](tables/state_nearest.csv), [state cells](tables/state_cells.csv) |
 | How did JGBs react? | [Event study](jgb.md), [dated sources](jp_sources.md) | [Releases](inputs/jp_events.csv), [individual windows](tables/jgb_windows.csv), [groups](tables/jgb_stats.csv) |
 
+## Two reading tables
+
+- [EURAUD by December year](tables/euraud_years.csv) puts the dates, both halves, leg contributions, equity and joint residuals, path, net result at a 5 bp cost assumption and 2026 state rank on one line per turn. The joint history uses the extended controls in 1991–2004 and Yahoo in 2005–25. Earlier blanks mean insufficient Shanghai history.
+- [Japanese notices with D0 and D1](tables/jgb_notices.csv) starts with four comparison medians. Filter `row_type` to `observation` for the 103 dated records. Another 32 rows identify missing schedule periods. Filter `kind` to `schedule` and `change` to `cut` to isolate the 15 schedule cuts, including the censored one. Use `timing` for the cash classification. The reported clock can be a press time, as identified by `clock_type`. The cash count on a median row only applies to yields and the slope. See [individual counts](tables/jgb_stats.csv) for other markets.
+- [The join script](code/reading_tables.py) copies values from the locked outputs. No rows from the two tables are used for inference.
+
 ## What was fixed when
 
 The supplied task SHA-256 matches the file fetched from main at `c662d83d9041e178af0f8ae5adc6648f755cfc6a`. The [frozen rules and manifests](frozen.md) and [dated change log](changes.md) distinguish the original test from repairs, supplementary checks and reporting code. Read the log before interpreting the grade.
