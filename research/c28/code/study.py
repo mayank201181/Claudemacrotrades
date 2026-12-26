@@ -93,7 +93,8 @@ def stage(name, processes):
 def append_diagnostics():
     root = WORK / "diag"
     for label, filename, markets in (("dates", "dates.csv.gz", PANEL),
-                                     ("paths", "paths.csv.gz", PANEL),
+                                     *(("paths", f"paths_{key}.csv.gz", markets)
+                                       for key, markets in CLASSES.items()),
                                      ("monitoring", "monitoring.csv.gz", PANEL),
                                      *[(name, name+".csv", list(FIGURES)) for name in EVENTS]):
         frames = [pd.read_pickle(root / f"{s}_{label}.pkl") for s in markets]
