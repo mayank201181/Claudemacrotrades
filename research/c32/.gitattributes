@@ -1,0 +1,5 @@
+*.csv linguist-generated=true
+prior_research.csv linguist-generated=false
+*.csv.gz binary
+today.json linguist-generated=true
+watch_candidates.json linguist-generated=true

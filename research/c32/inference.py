@@ -161,36 +161,53 @@ def stress(gain, years, normal, byear):
     return out
 
 
-def _num(x):
-    return "missing" if not np.isfinite(x) else f"{x:+.3g}"
-
-
 def judgement(r):
-    """A failure ledger for every weak row, including untestable specifications."""
+    """Present the locked comparisons in words. No effect on scores or grades."""
     if r["grade"] in ("A", "B"):
         return ""
+    target = r["target"]
+    names = {"future_rho": "stock-bond correlation", "stock_risk": "daily S&P 500 move size",
+             "rate_risk": "daily US 10y move size", "cover_z": "relative auction cover",
+             "tail_z": "relative auction tail", "HY": "high-yield spreads", "USD9": "the dollar basket",
+             "gap": "the gap", "curve": "the curve measure", "spread": "the spread",
+             "CuAu": "copper relative to gold", "DE2s10s": "the German 2s10s slope"}
+    label = names.get(target, target.replace("spot", " physical price"))
+    aim = (f"a {'rise' if r['sign'] > 0 else 'fall'} in {label}" if r["scope"] == "single"
+           else "a move in the stated direction across issuers")
     if not r["n"]:
-        return (f"The case for {r['target']} {r['expected']} has {r['anchors']} qualifying dates "
-                "and zero usable outcomes. The direction remains untested.")
+        if not r["eligible"]:
+            return (f"The hypothesis was {aim}. Zero dates have both valid history and a complete "
+                    "outcome. There is no evidence either way.")
+        return (f"The hypothesis was {aim}. Of {r['anchors']} qualifying dates, none has a complete "
+                f"outcome. The {r['normal_n']} ordinary observations alone cannot settle it.")
     unit = r["unit"]
+    def value(key):
+        if not np.isfinite(r[key]):
+            return "unavailable"
+        tag = {"%":"%", "rho":""}.get(unit, " " + unit)
+        return ("0" if abs(r[key]) < 1e-10 else f"{r[key]:+.3g}") + tag
+    subject = (f"The hypothesis was {aim}. The median was {value('median')} against "
+               f"{value('normal')} normally.")
+    if r["metric"] == "move":
+        subject += f" {r['positive_n']} of {r['n']} cleared cost."
     if r["grade"] == "D":
-        broken = (f"The later gross advantage was {_num(r['post_gross_edge'])} {unit}, "
-                  "against the proposed direction.")
+        broken = (f"Since 2019 the gross advantage was {value('post_gross_edge')} on "
+                  f"{r['post_n']} dates, against the hypothesis.")
     elif r["n"] < 10:
-        broken = f"Only {r['n']} dates finished. This is descriptive."
+        broken = f"Only {r['n']} dates finished, with shift p {r['p']:.4f}."
     elif not r["holds"]:
-        broken = (f"After costs the early and late advantages were {_num(r['pre_edge'])} and "
-                  f"{_num(r['post_edge'])} {unit} on {r['pre_n']} and {r['post_n']} dates.")
+        broken = (f"Early and late advantages were {value('pre_edge')} and {value('post_edge')} "
+                  f"on {r['pre_n']} and {r['post_n']} dates.")
     elif not r["beats_match"]:
-        broken = f"The matched advantage was {_num(r['matched_edge'])} {unit} on {r['matched_n']} dates."
+        broken = f"The matched advantage was {value('matched_edge')} on {r['matched_n']} dates."
     else:
         broken = f"The adjusted probability was {r['q']:.3f}."
-    support = next((f"{name} was {_num(r[key])} {unit}." for name, key in
-                    [("The matched advantage", "matched_edge"), ("The early advantage", "pre_edge"),
-                     ("The later advantage", "post_edge"), ("The result without 2008 and 2020", "drop_crises_edge")]
-                    if r[key] > 0), "None of these comparisons favoured the proposed direction.")
-    return (f"The case for {r['target']} {r['expected']} began with {r['positive_n']} of {r['n']} "
-            f"outcomes clearing cost. {broken} {support}")
+    support = next((f"{name} was {value(key)}." for name, key in
+                    [("The matched advantage", "matched_edge"),
+                     ("The advantage without 2008 and 2020", "drop_crises_edge"),
+                     ("The early advantage", "pre_edge"), ("The later advantage", "post_edge")]
+                    if r[key] > 0), "Neither era, the matches nor the crisis exclusion supported it.")
+    return f"{subject} {broken} {support}"
 
 
 def date_strings(days):

@@ -208,35 +208,59 @@ def auction_paths(book, raw):
 
 def caption(a, result):
     """One sentence per condition. Repeated hits are marked separately in JSON."""
-    names = {"BRN": "Brent", "NG": "Henry Hub", "SPX": "S&P 500", "GOLD": "Gold",
-             "USD9": "dollar basket", "REAL10": "US real 10y", "HY": "US high yield",
-             "future_rho": "stock-bond correlation", "three-down": "stocks, bonds and gold"}
-    label = a["market"].replace("_", " ").replace("1v", "month 1 minus ")
-    for k, name in names.items():
-        if label.startswith(k):
-            label = name + label[len(k):]
-    cond = a["condition"].replace("_", " ")
+    label = a["market"]
+    rule = a["signal"].split(".")[-1]
+    subject = a["target"].replace("_", " ")
+    condition = a["condition"]
     if a["family"] == "curve":
-        if "5% of" in cond:
-            cond = "in the " + cond.replace("high", "top").replace("low", "bottom")
+        region, shape = label.split("_")
+        if shape == "10y":
+            name = region.replace("-", " minus ") + " at 10 years"
         else:
-            cond = "after a " + cond
-    elif a["family"] in ("equity", "metal"):
-        cond = "with " + cond.replace("A ", "the first leg ")
+            cc = {"DE": "German", "US": "US", "UK": "UK", "JP": "Japanese",
+                  "AU": "Australian"}[region]
+            name = cc + " " + shape + (" fly" if shape == "2s5s10s" else "")
+        if "5% of" in condition:
+            span, which = rule.split("_")
+            period = "year" if span == "1y" else span[:-1] + " years"
+            band = "top" if which == "high" else "bottom"
+            condition = f"with {name} in the {band} 5% of the prior {period}"
+        else:
+            condition = f"after a {condition} in {name}"
+        subject = "spread" if shape == "10y" else "fly" if "fly" in name else "slope"
     elif a["family"] == "energy":
-        cond = "after a " + cond
+        name = {"321": "3-2-1 refining margin", "gasoline": "gasoline crack",
+                "distillate": "distillate crack", "TTF-Henry": "TTF minus Henry Hub spread",
+                "Brent-WTI": "Brent minus WTI spread"}.get(label, label)
+        if "_1v" in label:
+            root, rank = label.split("_1v")
+            name = {"BRN":"Brent", "NG":"Henry Hub"}.get(root, root) + " month 1 minus month " + rank
+        action = {"collapse":"a sharp drop", "jump":"a sharp rise",
+                  "into_backwardation":"a jump into backwardation",
+                  "out_of_backwardation":"a fall out of backwardation"}[rule]
+        condition = f"after {action} in the {name}"
+    elif label == "GOLD-real" and rule.startswith("broken_"):
+        condition = ("with gold " + rule.split("_")[-1] +
+                     " after 20 sessions of positive correlation with real yields")
+    elif subject == "future rho":
+        subject = "stock-bond correlation"
+        condition = "after the " + condition
+    elif a["family"] in ("equity", "metal", "auction"):
+        condition = "with " + label + " showing " + condition
     else:
-        label = ""
-    description = (label + " " + cond).strip()
+        condition = "when " + condition
     n = result["n"]
     if not n:
-        return f"There is no completed 20-session comparison for {description}."
-    target = names.get(a["target"], a["target"])
+        return f"There is no completed 20-session case {condition}."
     days = "case" if n == 1 else "cases"
-    quantity = "level" if a["target"] == "future_rho" else "change"
-    unit = "" if a["target"] == "future_rho" else " " + result["unit"]
-    return (f"For {description}, the median 20-session {target} {quantity} was "
-            f"{result['median']:+.2f}{unit} in {n} earlier {days} versus {result['normal']:+.2f}{unit} normally.")
+    quantity = "" if a["target"] == "future_rho" else " change"
+    def number(x):
+        unit = result["unit"]
+        suffix = {"rho":"", "%":"%"}.get(unit, " "+unit)
+        value = f"{x:+.2f}" if abs(x) >= .005 else "0.00"
+        return value.replace("-", "−") + suffix
+    return (f"In {n} {days} {condition}, the median 20-session {subject}{quantity} was "
+            f"{number(result['median'])} versus {number(result['normal'])} normally.")
 
 
 def screen(tests, cases, live, market, out):
