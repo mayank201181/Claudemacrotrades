@@ -75,7 +75,7 @@ async function checkPotential(p,width,reads,errors) {
   assert.equal(await box.locator('.att-table .pill').last().textContent(),'▼ CONFLUENCE LOW');
   const fold = box.locator('details.att-about'), notes = fold.locator('p');
   assert.equal(await notes.first().isVisible(),false,'The notes start folded');
-  assert.match(await fold.locator('summary').textContent(),/^How to read · built 2026-12-18 06:15 SGT/);
+  assert.match(await fold.locator('summary').textContent(),/^How to read · built 18 Dec 06:15 SGT/);
   await width_ok('Attention');
   await p.screenshot({fullPage:true,path:path.join(out,'attention-'+width+'.png')});
   await fold.locator('summary').click();

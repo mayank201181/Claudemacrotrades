@@ -192,7 +192,10 @@
     const fold = node('details', 'att-about'), line = node('summary', '', 'How to read'), old = ageH(d.built_at);
     const gaps = downed(d.sources);
     if (d.squeeze_sources && uncrowded(d.squeeze_sources).length) gaps.push('crowding check incomplete');
-    line.append(node('span', 'muted', ' · built ' + sgt(d.built_at)));
+    // No year, so the line fits a phone.
+    const when = new Date(d.built_at).toLocaleString('en-GB',
+      {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23', timeZone:'Asia/Singapore'}).replace(',', '');
+    line.append(node('span', 'muted', ` · built ${when} SGT`));
     if (old > MAX_HOURS) line.append(node('span', 'warn', ` · STALE (${Math.floor(old)}h old)`));
     if (gaps.length) line.append(node('span', 'warn', ' · ' + gaps.join(', ')));
     fold.open = ui.about;
