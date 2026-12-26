@@ -156,7 +156,7 @@ def windows(series: core.Series, calendar="", loose=False):
     one does no harm, and a long one may start up to two sessions early.
     """
     last, out = series.n - 1, {}
-    day = [d.astype(object) for d in series.d]
+    day = series.d.astype(object)  # one conversion for the whole tape
     if loose:
         back, i, n = {}, last, 0            # sessions back from the last rate -> its place
         while i > 0 and n < HORIZONS[-1] + 2:

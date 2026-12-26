@@ -6,7 +6,7 @@ from urllib.parse import unquote
 import numpy as np
 import pytest
 
-from seasonality import core, moves, moves_sources as sources
+from seasonality import build, core, moves, moves_history, moves_sources as sources
 
 
 def weekdays(n=500):
@@ -69,6 +69,38 @@ def test_baskets_keep_the_dollar_legs_even_with_a_longer_independent_series(sid)
     assert "Fed H.10" in " ".join(line.source) and line.chart == sid
 
 
+def test_an_fx_leg_quarantined_before_loading_still_counts_in_the_derived_sheet():
+    d = weekdays()
+    price = 10 + np.sin(np.arange(500)) / 10
+    meta, days, closes = archive("USDCNH", d, price, quarantine=[dict(date=str(d[25]), action="quarantine")])
+    h = {"USDCNH": (meta, *build.visible(dict(d=days, c=closes), meta)),
+         "USDJPY": archive("USDJPY", d, price + 2, accuracy=finding(d[40]))}
+    m, dates, values, _ = moves.basket(h, moves.dollar_legs("CNHJPY"))
+    row, cap = example("CNHJPY", "CNH/JPY", np.array(dates), values, group="FX crosses", **m)
+    line = prepare(h, (row, cap))["CNHJPY"]
+    doc, _ = moves_history.detail(row, line, cap[id(row)])
+    assert doc["left"]["quarantine"] == doc["left"]["doubt"] == 1
+    # First close and today are not past ends. Both days either side of each rejected close are lost.
+    assert doc["h"][0]["tables"][-1]["a"][0] == 500 - 2 - 4
+
+
+def test_direct_chart_starts_later_and_stops_earlier_than_the_basket():
+    d = weekdays()
+    p = 10 + np.sin(np.arange(500))
+    h = {"USDCNH": archive("USDCNH", d, p), "USDJPY": archive("USDJPY", d, p * 3),
+         "CNHJPY": archive("CNHJPY", d[250:-17], np.r_[np.nan, p[251:-18], np.nan])}
+    m, days, closes, _ = moves.basket(h, moves.dollar_legs("CNHJPY"))
+    row, cap = example("CNHJPY", "CNH/JPY", np.array(days), closes, group="FX crosses", **m)
+    line = prepare(h, (row, cap))["CNHJPY"]
+    assert line.series.n == 500 and line.chart == "CNHJPY"
+    assert line.chart_first == str(d[251]) and line.chart_last == str(d[-19])
+    doc, _ = moves_history.detail(row, line, cap[id(row)])
+    assert doc["chartFirst"] == line.chart_first and doc["chartLast"] == line.chart_last
+    h.pop("CNHJPY")
+    line = prepare(h, (row, cap))["CNHJPY"]
+    assert line.series.n == 500 and line.chart is None and line.chart_first is None and line.chart_last is None
+
+
 def test_early_swaps_in_percent_join_the_later_bp_tape_once():
     sid, d = "CRV_US_SWAP_2Y", weekdays()
     p = 400 + np.sin(np.arange(len(d)))
@@ -110,12 +142,16 @@ def test_slopes_use_both_yields_even_when_there_is_no_curve_row_in_history():
                                        quarantine=[dict(date=str(d[t]), action="quarantine")])
          for cc in ("US", "AU") for t, p in ((2, x), (3, x), (10, y))}
     h["US2Y10Y"] = archive("US2Y10Y", d, y - x, asset_class="Rates", unit="bp")
+    for t in (2, 10):
+        h[f"CRV_US_GOV_{t}Y"][0].update(prefix="Fed H.15 via FRED", prefix_last=str(d[249]),
+                                        primary_first=str(d[250]), source="US Treasury")
     aust = example("XT-YT", "Australia 3s10s curve", d[-120:], (y - x)[-120:], group="Rates", asset_class="Rates", unit="bp")
     us = example("US2s10s", "US 2s10s curve", d, y - x, group="Rates", asset_class="Rates", unit="bp")
     lines = prepare(h, aust, us)
     assert lines["XT-YT"].series.c == pytest.approx(y - x)
     assert lines["XT-YT"].quarantine == {str(d[3]), str(d[10])}
     assert lines["US2s10s"].quarantine == {str(d[2]), str(d[10])} and lines["US2s10s"].chart == "US2Y10Y"
+    assert "Fed H.15" in lines["US2s10s"].source[1] and "US Treasury" in lines["US2s10s"].source[1]
 
 
 def test_a_front_roll_is_a_jump_end_and_the_join_does_not_add_a_second_jump():
@@ -137,6 +173,21 @@ def test_a_front_roll_is_a_jump_end_and_the_join_does_not_add_a_second_jump():
                   contract="CLZ27")
     dated = prepare(h, far, seconds=0)["CLZ"]
     assert dated.series.n == 120 and dated.chart is None and not dated.rolls
+
+
+def test_a_switch_on_the_first_matching_close_is_removed_exactly_once():
+    d = weekdays()
+    contract = 110 + np.arange(len(d)) % 2 * .01
+    jump = 478
+    front = contract.copy()
+    front[:jump] /= 1.1
+    h = {"WTI": archive("WTI", d, front, asset_class="Commodities", _rolls=[str(d[jump])])}
+    row, cap = example("CL", "WTI crude", d[-120:], contract[-120:], group="Commodities", asset_class="Commodities")
+    line = prepare(h, (row, cap))["CL"]
+    assert line.rolls == {str(d[jump])}
+    doc, _ = moves_history.detail(row, line, cap[id(row)])
+    assert doc["left"]["roll"] == 1 and not doc["h"][0]["events"]
+    assert doc["h"][0]["tables"][-1]["a"][0] == len(d) - 3
 
 
 def yahoo(symbol, d, values, interval="1d", plain=None):
@@ -165,6 +216,10 @@ def test_yahoo_daily_adjusted_closes_older_cboe_and_independent_failures():
     lines = prepare(h, row("XLK", "Equities"), row("HYG", "Credit"), row("VVIX", "Vol"), row("VXTLT", "Vol"), fetch=fetch)
     assert lines["XLK"].series.c == pytest.approx(p)
     assert lines["VXTLT"].series.c == pytest.approx(p) and "Cboe" in lines["VXTLT"].source[0]
+    assert lines["VXTLT"].chart == "VXTLT"
+    h["VXTLT"][0]["symbol"] = "TLT"
+    vol = prepare(h, row("VXTLT", "Vol"), fetch=fetch)["VXTLT"]
+    assert vol.chart is None and vol.series.n == 350
     for sid in ("HYG", "VVIX"):
         assert lines[sid].series.n == 120 and "did not load" in lines[sid].source[-1]
         assert "must never" not in " ".join(lines[sid].source)
@@ -180,6 +235,23 @@ def test_yahoo_december_rate_is_the_same_contract_in_bp():
         return yahoo("ZQZ27.CBT", d, np.zeros(500), plain=px)
     line = prepare({}, row, fetch=fetch)["ZQZ"]
     assert line.series.c == pytest.approx(-100 * px) and line.chart is None
+
+
+@pytest.mark.parametrize("ticker", ["KEH27.CBT", "LEG27.CME", "GFH27.CME", "HEG27.CME"])
+def test_a_listed_future_without_a_front_archive_only_receives_the_same_delivery(ticker):
+    d = weekdays()
+    p = 100 + np.sin(np.arange(500))
+    sid = ticker[:2]
+    row = example(sid, moves.FUTURES[sid][2], d[-120:], p[-120:], group="Commodities",
+                  asset_class="Commodities", contract=ticker.split(".")[0] + ", last trade")
+    def fetch(url, **kwargs):
+        assert ticker + "?" in url
+        return yahoo(ticker, d, np.zeros(500), plain=p)
+    line = prepare({}, row, fetch=fetch)[sid]
+    assert line.series.c == pytest.approx(p) and line.chart is None and not line.rolls
+    wrong = yahoo(ticker.replace("27", "26"), d, p)
+    line = prepare({}, row, fetch=lambda *a, **kw: wrong)[sid]
+    assert line.series.n == 120 and "did not load" in line.source[-1]
 
 
 def test_westmetall_earlier_years_take_three_month_prices_and_stop_at_a_missing_year():

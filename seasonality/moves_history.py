@@ -42,9 +42,12 @@ def _usual(step, need):
 
     count = rolling(np.isfinite(step))
     live = rolling(step > 1e-9)
-    # A local sum avoids losing small changes to a large accumulated prefix (e.g. after a peg).
-    samples = np.lib.stride_tricks.sliding_window_view(np.pad(np.nan_to_num(step), (need - 1, 0)), need)
-    total = samples.sum(axis=1)
+    # Sum each base oldest first, in the same order as measure(). Subtracting a
+    # large cumulative prefix can lose small changes, especially after a peg.
+    clean = np.nan_to_num(step)
+    total = np.zeros_like(clean)
+    for lag in range(min(need, len(step)) - 1, -1, -1):
+        total[lag:] += clean[:len(step) - lag]
     ok = (count >= moves.MIN_BASE[need]) & (2 * live > count) & (total > 0)
     return np.divide(total, count, out=np.full(len(step), np.nan), where=ok)
 
@@ -90,7 +93,7 @@ def _adjust(series, unit, calendar, rolls, excluded):
     return d, c, good, clock, barrier
 
 
-def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=()):
+def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=(), targets=None):
     """Vector equivalent of moves.measure on every prefix, plus exact forward sessions.
 
     The winning row sets the move unit. One nonpositive old oil close must not turn
@@ -132,6 +135,8 @@ def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rol
     for h in NEXT:
         j = np.minimum(np.searchsorted(trade_clock, trade_clock + h), len(d) - 1)
         forward[h] = change(end, j, trade_clock[j] - trade_clock == h)
+        if targets is not None:
+            targets[h] = j
     return d, result, forward
 
 
@@ -185,7 +190,13 @@ def _summary(window, ends, forward):
         complete = np.isfinite(values)
         v = values[complete]
         same = np.count_nonzero(signs[complete] * v > 0)
-        out.extend((_number(np.median(v)) if len(v) else None, len(v), int(same)))
+        median = None
+        if len(v):
+            # v is a private copy. Partition it in place for the two central order statistics.
+            lo, hi = (len(v) - 1) // 2, len(v) // 2
+            v.partition((lo, hi))
+            median = _number((v[lo] + v[hi]) * .5)
+        out.extend((median, len(v), int(same)))
     return out
 
 
@@ -214,6 +225,41 @@ def _today(row, captured, excluded):
     return out
 
 
+def _privacy_blocks(windows, forward, targets, stop):
+    """A persistent trend can put *every* day in a tail, disclosing a daily path.
+
+    Count all endpoints across all five horizons, including next moves and today's
+    already public windows. Split dense runs long enough to rank (half a short
+    series, minimum a month). Do not publish a move that bridges the split, even
+    via a longer horizon. Dates and aggregate statistics still cover every event.
+    """
+    used = np.zeros(len(forward[1]), dtype=bool)
+    events = np.zeros_like(used)
+    reserved = {len(used) - 1}
+    for w in windows.values():
+        tail = np.flatnonzero(np.abs(w.sigma[:stop]) >= 3)
+        events[tail] = True
+        used[w.start[tail]] = True
+        reserved.add(int(w.start[-1]))
+    used |= events
+    used[list(reserved)] = True
+    for h in NEXT:
+        used[targets[h][events & np.isfinite(forward[h])]] = True
+    limit = min(MIN_RANK, max(21, len(used) // 2))
+    gaps = np.r_[-1, np.flatnonzero(~used), len(used)]
+    split = np.zeros_like(used)
+    for k in np.flatnonzero(np.diff(gaps) > limit):
+        # Cut from the right so the edition's own already public moves stay together.
+        left, right = gaps[k], gaps[k + 1]
+        while right - left > limit:
+            i = min(right - limit + 1, min(reserved))
+            if i <= left + 1:
+                break
+            split[i] = True
+            right = i
+    return np.cumsum(split)
+
+
 def detail(row, line, captured):
     """Build one public sheet and its small table entry, using eligible past ends only."""
     s = line.series
@@ -221,8 +267,9 @@ def detail(row, line, captured):
         raise ValueError("History does not end on this close")
     excluded = line.doubt | line.quarantine
     today = _today(row, captured, excluded)
+    targets = {}
     d, windows, forward = measure_all(s, line.calendar, line.loose, unit=row["unit"], rolls=line.rolls,
-                                      excluded=excluded)
+                                      excluded=excluded, targets=targets)
     last = s.d[-1].astype(object)
     starts = [int(d.searchsorted(np.datetime64(core.shift_year(last, years)))) if years else 0 for years in LOOKBACKS]
     # Even if a bad endpoint was removed, the cutoff remains the actual row date.
@@ -234,11 +281,20 @@ def detail(row, line, captured):
     doc = dict(version=1, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"], asof=row["last"],
                first=str(days[0]), source=list(line.source), left=left, chart=line.chart,
                move=row["move"], sigma=row["sigma"], band=[], h=[])
+    if line.chart and line.chart_first and line.chart_first > doc["first"]:
+        doc["chartFirst"] = line.chart_first
+    if line.chart and line.chart_last and line.chart_last < doc["asof"]:
+        doc["chartLast"] = line.chart_last
+    block = _privacy_blocks(windows, forward, targets, stop)
+    if block[-1]:
+        doc["source"].append("A few event values are hidden to keep the daily series private.")
     rank = dict(first=doc["first"], last=row["last"], move=row["move"], p=[])
     one = windows[1]
     # Measure a retracement in the same units as the initial move, including a price's changed base.
     retrace = forward[1] * (1 + one.move / 100 if price else 1)
-    check = (np.abs(one.sigma) >= 5) & (-np.sign(one.move) * retrace > .8 * np.abs(one.move))
+    giveback = -np.sign(one.move) * retrace
+    # Exactly 80% must stay unflagged, even after converting two percentage changes.
+    check = (np.abs(one.sigma) >= 5) & (giveback - .8 * np.abs(one.move) > 1e-12)
     for h in moves.HORIZONS:
         current, z = today.get(h, (None, None))
         doc["band"].append(int(bands(z)) if z is not None else None)
@@ -255,8 +311,10 @@ def detail(row, line, captured):
             # A displayed 90th or 99th must actually have reached that threshold.
             ranks.append(None if p is None else math.floor(p))
         for j in np.flatnonzero(np.abs(w.sigma[:stop]) >= 3):
-            events.append([str(days[j]), str(days[w.start[j]]), int(band[j]), _number(w.move[j]),
-                           _number(w.sigma[j], 2), *(_number(forward[n][j]) for n in NEXT), int(check[j])])
+            mask = block[j] != block[w.start[j]]
+            after = [None if block[j] != block[targets[n][j]] else _number(forward[n][j]) for n in NEXT]
+            events.append([str(days[j]), str(days[w.start[j]]), int(band[j]), None if mask else _number(w.move[j]),
+                           None if mask else _number(w.sigma[j], 2), *after, int(check[j])])
         doc["h"].append(dict(tables=tables, events=events))
         rank["p"].append(ranks)
     return doc, rank
@@ -290,7 +348,7 @@ def _packed(doc, scale):
             if day not in by_day:
                 by_day[day] = [tick(a), tick(b), tick(c), check]
             age = (day - date.fromisoformat(start)).days
-            by_day[day].extend((i * 12 + band, age, tick(move), round(sigma * 100)))
+            by_day[day].extend((i * 12 + band, age, tick(move), None if sigma is None else round(sigma * 100)))
     previous, packed = EPOCH, []
     for day, values in sorted(by_day.items()):
         packed.append([(day - previous).days, *values])
@@ -317,7 +375,7 @@ def unavailable(row):
     first = row["last"]
     empty = dict(b=[[] for _ in range(12)], a=[0, 0, *([None, 0, 0] * 3)], q=[])
     doc = dict(version=1, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"],
-               first=first, asof=first, source=["History is unavailable for this close."],
+               first=first, asof=first, unavailable=True, source=["History is unavailable for this close."],
                left=dict(doubt=0, quarantine=0, roll=0, price=0), chart=None,
                move=row["move"], sigma=row["sigma"], band=[None] * len(moves.HORIZONS),
                h=[dict(tables=[empty] * len(LOOKBACKS), events=[]) for _ in moves.HORIZONS])

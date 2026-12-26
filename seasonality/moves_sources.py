@@ -25,6 +25,8 @@ class Line:
     rolls: set[str]
     source: list[str]
     chart: str | None
+    chart_first: str | None = None
+    chart_last: str | None = None
 
 
 # Never echo an upstream source note, URL, finding or exception in a public file.
@@ -34,7 +36,7 @@ _SOURCES = {
     "Fed H.10 · noon NY": "Fed H.10, noon New York",
     "DTCC SDR 5Y median": "DTCC swap trades", "DTCC public CFTC Part 43": "DTCC swap trades",
     "Same-date USD legs, NY 17:00": "Dollar pairs at 17:00 New York",
-    "Bank Negara Malaysia · traded MGS": "Bank Negara Malaysia",
+    "Bank Negara Malaysia · traded MGS": "Bank Negara Malaysia traded yields",
     **{name: name for name in (
         "ECB reference fixing", "Fed H.15 via FRED", "Cboe", "Stooq", "FRED", "ECB", "ECB AAA spot curve", "Japan MoF",
         "Bundesbank", "Bank of England", "RBA", "US Treasury", "Bank of Canada", "ChinaBond", "Sveriges Riksbank",
@@ -44,6 +46,8 @@ _SOURCES = {
 }
 _LME = {"LME" + k.upper(): k for k in feeds.METALS}
 _DECEMBER = dict(CLZ="NYM", BZZ="NYM", ZQZ="CBT")
+_DATED = _DECEMBER | {k: venue for k, (venue, _, _) in moves.FUTURES.items()
+                      if k not in extremes.FRONTS and k not in moves.SGX}
 _CHARTS = {"US2s10s": "US2Y10Y", "US5s30s": "US5Y30Y"}
 _SLOPES = {f"{cc}{a}s{b}s" for cc, pairs in moves.SLOPES.items() for a, b in pairs}
 
@@ -70,6 +74,20 @@ def _issues(line, meta, through=None):
     line.quarantine.update(d for d in held if through is None or d <= through)
 
 
+def _legs(line, ids, history, *, fx=False):
+    """Include each leg's disputed dates and any source change within the shared period."""
+    s = line.series
+    changed = {}
+    for k in ids:
+        meta = history[k][0]
+        _issues(line, meta)
+        if meta.get("prefix_last") and str(s.d[0]) <= meta["prefix_last"]:
+            name = f"{k[:3]}/{k[3:]}" if fx else k.split("_")[-1]
+            changed.setdefault(_description(meta, s.d[0], s.d[-1]), []).append(name)
+    for description, names in changed.items():
+        line.source.append(f"{', '.join(names)} {'uses' if len(names) == 1 else 'use'} {description}.")
+
+
 def _caption(row, s):
     sid, title = row["id"], row["name"]
     if sid in moves.FUNDS or sid in moves.MORE_VOLS:
@@ -83,7 +101,7 @@ def _caption(row, s):
     if sid in {"IRZ", "BBZ"}:
         return "ASX, this December contract only"
     if sid in moves.FUTURES:
-        return "One listed contract"
+        return "SGX, one listed contract" if sid in moves.SGX else "Yahoo, one listed contract"
     if sid.split("-")[0] in feeds.EUREX:
         return "Eurex settlement changes"
     if sid in {"YT", "XT", "XT-YT"}:
@@ -220,17 +238,19 @@ def _line(row, captured, history, paths, keys):
     if sid in _DECEMBER or sid in {"IRZ", "BBZ"}:
         line.chart = None
         return line
+    if line.chart and (sid in moves.FUNDS or sid in moves.MORE_VOLS):
+        # The chart must show the same fund or volatility index, never its underlying or a related contract.
+        meta = history[line.chart][0]
+        if meta.get("symbol", sid) not in (sid, "^" + sid):
+            line.chart = None
+            return line
     if sid in history:
         _issues(line, history[sid][0])
     powers = moves.DXY if sid == "DXY" else moves.dollar_legs(sid) if row["group"] == "FX crosses" else None
     if powers and powers.keys() <= history.keys():
         # moves.basket already made the longest synchronous tape. Never prepend a different index or direct cross.
         line.source = ["Built from the dollar pairs on shared dates."]
-        for k in powers:
-            meta = history[k][0]
-            _issues(line, meta)
-            if meta.get("prefix_last") and str(s.d[0]) <= meta["prefix_last"]:
-                line.source.append(f"{k} uses {_description(meta, s.d[0], s.d[-1])}.")
+        _legs(line, powers, history, fx=True)
         if sid == "DXY" and line.chart:
             line.source.append("The chart uses the published dollar index.")
         return line
@@ -244,8 +264,7 @@ def _line(row, captured, history, paths, keys):
                 _issues(line, history[k][0])
     ids = keys.get(title, ())
     if sid in _SLOPES:
-        for k in ids:
-            _issues(line, history[k][0])
+        _legs(line, ids, history)
     if len(ids) == 1 and not line.chart:
         line.chart = ids[0]
         if sid.split("-")[0] in feeds.EUREX or sid in {"YT", "XT"}:
@@ -271,14 +290,15 @@ def _line(row, captured, history, paths, keys):
 def _yahoo(row, line, read):
     """An explicit period retains daily resolution. range=max can silently downsample to monthly."""
     sid = row["id"]
-    adjusted = sid not in _DECEMBER
+    adjusted = sid not in _DATED
     if adjusted:
         symbol = "^" + sid if sid in moves.MORE_VOLS else sid
     else:
         ticker = row["contract"].split(",")[0]
-        if not re.fullmatch(sid + r"\d{2}", ticker):
-            raise ValueError("Unexpected December delivery")
-        symbol = ticker + "." + _DECEMBER[sid]
+        month = "" if sid in _DECEMBER else f"[{moves.FUTURES[sid][1]}]"
+        if not re.fullmatch(sid + month + r"\d{2}", ticker):
+            raise ValueError("Unexpected delivery")
+        symbol = ticker + "." + _DATED[sid]
     # The last session is always taken from the edition (including any late settlement).
     end = int(datetime.fromisoformat(row["last"]).replace(tzinfo=timezone.utc).timestamp())
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol)}"
@@ -325,6 +345,19 @@ def _westmetall(row, line, read):
                                   np.r_[[prices[d] for d in past], s.c])
 
 
+def _chart_dates(line, history):
+    """A cross, yield or newly admitted market can have a shorter chart than the derived line."""
+    if line.chart:
+        _, days, closes = history[line.chart]
+        valid = np.flatnonzero(np.isfinite(np.asarray(closes, dtype=float)))
+        if len(valid):
+            first, last = (date.fromisoformat(str(days[i])).isoformat() for i in (valid[0], valid[-1]))
+            if first <= str(line.series.d[-1]):
+                line.chart_first, line.chart_last = first, last
+                return
+        line.chart = None
+
+
 def prepare(rows, captured, history, older, *, fetch=None, seconds=55):
     """Use the winning row's own tape. No third-party failure can remove another market's history."""
     paths, keys = _prefixes(history, older)
@@ -336,11 +369,12 @@ def prepare(rows, captured, history, older, *, fetch=None, seconds=55):
             continue
         try:
             line = _line(row, captured[id(row)], history, paths, keys)
+            _chart_dates(line, history)
         except Exception:  # noqa: BLE001 - a failure here must not cost the edition
             s, cal, loose, doubt = captured[id(row)]
             line = Line(s, cal, loose, set(doubt), set(), set(), ["Earlier history did not load."], None)
         lines[sid] = line
-        if sid in _LME or sid in moves.FUNDS or sid in moves.MORE_VOLS or sid in _DECEMBER:
+        if sid in _LME or sid in moves.FUNDS or sid in moves.MORE_VOLS or sid in _DATED:
             extra.append((row, line))
 
     until = time.monotonic() + seconds
@@ -359,7 +393,7 @@ def prepare(rows, captured, history, older, *, fetch=None, seconds=55):
             line.source.append("Earlier daily prices did not load.")
         # Two of the six additional indices also have an earlier Cboe archive in History.
         sid = row["id"]
-        if sid in moves.MORE_VOLS and sid in history:
+        if sid in moves.MORE_VOLS and line.chart and history[sid][0].get("source") == "Cboe":
             try:
                 start = line.series.d[0]
                 earlier = extremes.line(core.Series(*history[sid]))
