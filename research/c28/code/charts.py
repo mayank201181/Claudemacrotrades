@@ -44,8 +44,9 @@ def term():
     x = pd.read_csv(OUT/"panel.csv")
     x = x[(x.group == "FX") & (x["mode"] == "hl") & (x["sample"] == "overlap") &
           (x.tag.isin(["vol_low", "vol_high"])) & (x.period != "all") & (x.k == 1)]
-    fig = base(1, "One expected move away, across 27 FX pairs",
-               "Observed share of paths in %   ·   Each start date gets one vote   ·   21-session realized volatility at entry",
+    x = x[x.side.isin(["up", "down", "dnt"])]
+    fig = base(1, "Quiet starts produced more FX touches at every horizon",
+               "27 pairs   ·   Walls at 1× RV21 × √sessions   ·   Observed share of paths in %   ·   Each start date gets one vote",
                (14, 8.8))
     for t, (era, title) in enumerate((("through_2018", "Through 2018"), ("2019_26", "2019–26"))):
         for col, side in enumerate(["up", "down", "dnt"]):
@@ -99,7 +100,7 @@ def table(no, markets, labels, cuts, matrix, title, subtitle, name, msg, separat
             color = CMAP(np.clip(.5+v/(2*scale), 0, 1)) if np.isfinite(v) else PALE
             ax.add_patch(plt.Rectangle((c-.5, r-.5), 1, 1, facecolor=color,
                                        edgecolor=BG, linewidth=1.4))
-            label = f"{v:+.1f}" if np.isfinite(v) else "—"
+            label = (f"{v:+.1f}" if abs(v) >= .05 else "0.0") if np.isfinite(v) else "—"
             ax.text(c, r, label, ha="center", va="center", size=10,
                     color="white" if abs(v)>.66*scale else INK)
     for row in separators:
@@ -146,7 +147,7 @@ def maps(data):
           "Yield, equity and commodity touch gaps",
           "21 sessions   ·   Actual minus reflection in percentage points   ·   60-session yield volatility in bp, 21-session volatility elsewhere",
           "03_other_markets.png",
-          "C28 tests.csv   ·   Intraday ranges only. Blank periods have fewer than 20 valid starts. US 2y, Bund and JGB have limited candle history.\n"
+          "C28 tests.csv   ·   Intraday ranges only. Dashes indicate fewer than 20 valid starts. US 2y, Bund and JGB have limited candle history.\n"
           "An upper yield touch means yields rose. Colour limits are ±10 pt for 1× and ±6 pt for 2×. Local sessions through 25 Dec 2026.", (4, 12))
 
 

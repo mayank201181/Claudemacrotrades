@@ -1,0 +1,11 @@
+{
+  "topic": "C28 | One-touch, terminal and double no-touch frequencies",
+  "headline": "USDJPY stayed within one expected move on either side over 21 sessions in 25.9% of low-volatility windows and 53.1% of high-volatility windows. The constant-volatility model gives 37.1% in both states.",
+  "n": 2810,
+  "base_rate": 0.37077743,
+  "caveat": "The count and model rate refer to the USDJPY low-volatility double no-touch at 17:00 New York. There were 727 survivors in 2,810 overlapping starts and 1,298 in 2,445 high-volatility starts. Both walls use the trailing 21-session sample volatility, with states split by its preceding 252-session median. The same estimator sets the state and the width. This measures historical calibration, with no USDJPY option surface or dealer margin observed.",
+  "assets": ["FX", "Rates", "Equity", "Commodity"],
+  "as_of": "2026-12-24",
+  "grade": "A",
+  "why_rejected": "Both USDJPY corridor tests passed at q=0.0413. The evidence does not establish an executable price discrepancy. No unconditional 21-session FX touch test earned A and none of the 1,104 FX tests using dated option volatility or proxies passed the joint cut."
+}
