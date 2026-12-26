@@ -196,6 +196,29 @@ class InferenceTests(unittest.TestCase):
                 for col,key in enumerate(("break5","hold1","hold5","run5"),1):
                     self.assertEqual(sim[r,q,col], result[key].sum())
 
+    def test_synthetic_integrated_cells(self):
+        from grid import primary, peer_path, regime
+        from events import levels, calm
+        from current import snapshot
+        x = build_features("USDINR", prices(975, "2017-01-02"), auxiliary=False)
+        f = forward(x,21)
+        bank = np.zeros((5, 4, N, 6), dtype=np.int16)
+        r = regime(x)
+        ok = r < 4
+        for j,k in enumerate(STRIKES):
+            bank[j,r[ok],x.slot.to_numpy()[ok]] = 2*peer_path("USDINR",x,f,21,k)[ok]
+        b = Book("USDINR",x)
+        primary(b,x,f,21,"rv21",bank)
+        levels(b,x,forward(x,10),[],[])
+        calm(b,x,f,[],[])
+        rates=pd.DataFrame(b.rows)
+        self.assertTrue(rates.id.is_unique)
+        self.assertEqual(len(rates[rates.family=="touch"]),20)
+        self.assertEqual(len(rates[rates.family=="finish"]),20)
+        self.assertEqual(rates[rates.feature=="month"].state.nunique(),12)
+        self.assertTrue(rates.p_joint.between(0,1).all())
+        self.assertEqual(len(snapshot("USDINR",x)["windows"]["10"]["touch"]),4)
+
     def test_step_up_cut_and_grade(self):
         np.testing.assert_allclose(bh([.03,.01,.2,.08]), [.06,.04,.2,.08*4/3])
         self.assertEqual(grade(.01,.2,.1,40,30,.1,.2,65,70)[0], "A")

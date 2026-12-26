@@ -337,8 +337,9 @@ LABELS = dict(vol={1: "low", 0: "high"}, trend={1: "up", 0: "flat_down"},
 
 def forward(x, h, mode="hl"):
     """Unscaled forward excursions, including zero. First observed session t+1."""
-    high, low = {"hl": (x.hi, x.lo), "close": (x.p, x.p),
-                 "hour": (x.hour_hi, x.hour_lo)}[mode]
+    upper, lower = {"hl": ("hi", "lo"), "close": ("p", "p"),
+                    "hour": ("hour_hi", "hour_lo")}[mode]
+    high, low = x[upper], x[lower]
     out = pd.DataFrame(index=x.index)
     out["up"] = (high.rolling(h).max().shift(-h) - x.p).clip(lower=0)
     out["down"] = (x.p - low.rolling(h).min().shift(-h)).clip(lower=0)
