@@ -75,6 +75,11 @@ def released():
     for s in FOCUS:
         x=z[z.market==s]
         for mode in (["overlap", "close_overlap"] if s in RATES else ["overlap"]):
+            scales = set(x.vol)
+            for v in scales:
+                for kind in (mode, mode.replace("overlap", "nonoverlap")):
+                    rows = x[(x["sample"] == kind) & (x.vol == v)]
+                    assert len(rows) == 40, (s, kind, v, len(rows))
             col=x[(x["sample"]==mode)&(x.vol==BASE[s])]
             assert len(col)==40, (s,mode,len(col))
             for _, g in col.groupby(["h","side"]):

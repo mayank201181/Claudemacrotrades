@@ -219,6 +219,19 @@ class InferenceTests(unittest.TestCase):
         self.assertTrue(rates.p_joint.between(0,1).all())
         self.assertEqual(len(snapshot("USDINR",x)["windows"]["10"]["touch"]),4)
 
+    def test_empty_secondary_scale_remains_in_family(self):
+        from grid import primary
+        x = build_features("TAIEX", prices(140, "2017-01-02"), auxiliary=False)
+        f = forward(x, 21)
+        bank = np.zeros((5, 4, N, 6), dtype=np.int16)
+        b = Book("TAIEX", x)
+        primary(b, x, f, 21, "blend", bank)
+        rows = pd.DataFrame(b.rows)
+        self.assertEqual(len(rows), 40)
+        self.assertTrue(rows.n.eq(0).all())
+        self.assertTrue(rows.p_joint.eq(1.).all())
+        self.assertTrue(rows.p_shift.eq(1.).all())
+
     def test_step_up_cut_and_grade(self):
         np.testing.assert_allclose(bh([.03,.01,.2,.08]), [.06,.04,.2,.08*4/3])
         self.assertEqual(grade(.01,.2,.1,40,30,.1,.2,65,70)[0], "A")

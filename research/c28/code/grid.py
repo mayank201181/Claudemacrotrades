@@ -96,8 +96,7 @@ def primary(book, x, fw, h, vol, bank, mode="hl"):
     s = book.s
     scale, valid = common(x, fw, h, vol)
     book.window(fw, scale)
-    if not valid.any() and vol != BASE[s]:
-        return
+    # An unavailable horizon still occupies its preregistered cells at p=1.
     slots = x.slot.to_numpy()
     cost = effective_cost(s, x, scale)
     paths = fw[["up", "down", "terminal"]].to_numpy()
