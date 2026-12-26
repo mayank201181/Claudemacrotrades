@@ -1293,8 +1293,9 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 #gkList .rich h3 { font-size: 15.5px; margin: 14px 0 4px; }
 #gkList .rich ul, #gkList .rich ol { padding-left: 18px; }
 
-/* Search (search.js, 25 Dec 2026): a button in the top bar, and a panel over the page. On a phone the button is the icon alone. */
-#searchBtn { display: inline-flex; align-items: center; gap: 6px; }
+/* Search (search.js, 25 Dec 2026): a button among the tabs since 26 Dec, and a panel over the page. On a phone the button is the icon alone. */
+#searchBtn svg { vertical-align: -2px; }
+#searchBtn span { margin-left: 6px; }
 .searchbox { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.35); display: flex; justify-content: center; align-items: flex-start; }
 .sr-panel { width: min(720px, 100%); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); margin-top: 24px; padding: 12px 16px; overflow-y: auto; overscroll-behavior: contain;
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
