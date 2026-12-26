@@ -710,8 +710,8 @@
     if (state.tab === 'asiaflows') return window.MacroDeskAsiaFlows.render($('#scoresBody'), { esc, store, active: () => state.tab === 'asiaflows' });
     // Seasonality lives in seasonality.js (derived statistics from the seasonality-data branch, no database call).
     if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
-    // Research (19 Dec 2026): every verified Codex study and daily scan item (research.js, rpc dash_research, migration 047).
-    if (state.tab === 'research') return window.MacroDeskResearch.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
+    // Studies (27 Dec 2026, was Research): every study by Codex, Gemini and Opus (studies.js, rpc dash_research). The tab id stays 'research' so a remembered tab still opens.
+    if (state.tab === 'research') return window.MacroDeskStudies.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
     // Milton Berg is an independent project tab (miltonberg.js, milton-data branch); nothing else reads it.
     if (state.tab === 'miltonberg') return window.MacroDeskMilton.render($('#scoresBody'), { esc, store, active: () => state.tab === 'miltonberg' });
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });

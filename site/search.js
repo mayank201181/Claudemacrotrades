@@ -114,10 +114,14 @@
       sel: `#tradesBody tr[data-id="${CSS.escape(`${t.model || model}-${t.pid}`)}"]`, go: () => d.goTrade(model) }))) });
     out.push({ tab: 'attention', name: 'Next 2 days', whole: true, load: () => window.MacroDeskAttentionTab.events(() => d.goTab('attention')) });
     out.push({ tab: 'attention', name: 'Attention', whole: true, load: () => window.MacroDeskAttentionTab.list() });
-    if (!d.share) out.push({ tab: 'research', name: 'Research', load: async () => {
-      const x = await d.rpc('dash_research', {}), go = () => { window.MacroDeskResearch.clear(); d.goTab('research'); };
-      return [...(x?.runs || []).flatMap((r) => [r.title, ...(r.items || [])].map((text) => ({ d: r.date, from: r.id, head: r.title === text ? '' : r.title, text: flat(text), key: keyOf(text), go }))),
-        ...(x?.scans || []).map((s) => ({ d: s.date, from: 'Daily scan', head: s.topic, text: flat(`${s.headline} ${(s.assets || []).join(' ')}`), key: keyOf(s.headline), go }))];
+    if (!d.share) out.push({ tab: 'research', name: 'Studies', load: async () => {
+      const x = await d.rpc('dash_research', {});
+      return window.MacroDeskStudies.entries(x || {}).flatMap((e) => {
+        const go = () => { window.MacroDeskStudies.aim(e.by); d.goTab('research'); };
+        const row = (text, head = e.title) => ({ d: e.d, from: e.id, head, text: flat(text), key: keyOf(text), go });
+        return [row(e.title, ''), ...(e.what ? [row(`Studied: ${e.what}`)] : []), ...(e.take ? [row(`Takeaway: ${e.take}`)] : []), ...(e.more || []).map((t) => row(t)),
+          ...e.r.flatMap((r) => (r.items || []).map((t) => row(t))), ...e.c.map((s) => ({ ...row(`${s.topic || ''}: ${s.headline} ${(s.assets || []).join(' ')}`), key: keyOf(`${s.topic || ''}: ${s.headline}`) }))];
+      });
     } });
     out.push(feed('deepdive', 'Deep dives'));
     out.push({ tab: 'countries', name: 'Countries', whole: true, load: async () => (await window.MacroDeskCountries.list(d.esc)).map((x) => ({ ...x, go: () => { window.MacroDeskCountries.aim(x.id); d.goTab('countries'); } })) });
