@@ -5,9 +5,10 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binom
 
-from design import FLAGS, SHOW, SEED, NDRAW
+from design import SHOW, SEED, NDRAW
 from panel import gridfile, drivers
-from feeds import table
+from feeds import table, h10
+from acquire import G10, INV
 
 OWN = ["SPXabove","DXYabove","flat","US10above","lowVIX"]
 TEXT = {"SPXabove":"S&P above its 50-day mean","DXYabove":"DXY above its 50-day mean",
@@ -29,20 +30,49 @@ def pack(rule):
     return c,pivot[SHOW],state
 
 
+def supplemental_noon():
+    """Whole-path H.10 for missing July 2008 NY observations in the case book only."""
+    from acquire import CACHE, TABLES
+    if not (CACHE/"h10.zip").exists():
+        # An offline case-book rerun can reuse the already labelled supplemental cells.
+        path = TABLES / "thin_cases.csv"
+        if path.exists():
+            old = pd.read_csv(path)
+            v = old.loc[old.period=="2008-07"]
+            if "W1b_D_noon_pct" in v:
+                return {k:v[k].dropna().iat[0] for k in v if k.endswith("_noon_pct") and v[k].notna().any()}
+        raise ValueError("Obtain h10.zip with acquire.py for the missing July 2008 NY case")
+    us = h10().loc["2008-05-01":"2008-08-07",G10].dropna()
+    out = {}
+    for w,a,b in [("W1b","2008-07-28","2008-07-31"),("W2","2008-07-31","2008-08-07")]:
+        r = np.log(us.loc[:a].tail(21)).diff().dropna()
+        assert len(r)==20
+        inv = 1/r.std()
+        v = (us.loc[b]/us.loc[a]-1)*100
+        v.loc[list(INV)] *= -1
+        out[w+"_D_noon_pct"] = v@(inv/inv.sum())
+        out[w+"_USDSEK_noon_pct"] = v.USDSEK
+    return out
+
+
 def book():
     # Each year block keeps month, both legs and all four targets together.
     rng = np.random.default_rng(SEED)
     perms = np.array([rng.permutation(21) for _ in range(NDRAW)])
     packets = {w:pack(w) for w in ["W1b","W2"]}
-    f1,p1,_ = packets["W1b"]
-    f2,p2,_ = packets["W2"]
+    f1,_,_ = packets["W1b"]
+    f2,_,_ = packets["W2"]
     assert f1.index.equals(f2.index) and (f1.end==f2.entry).all()
     rows = []
+    extra = supplemental_noon()
     for anchor,(f,price,state) in packets.items():
         for family,label in FAMILIES.items():
             fam = f[family].values==1
-            y = price.values[fam]
-            pool = y.reshape(21,-1,len(SHOW))[perms].reshape(NDRAW,len(y),len(SHOW))
+            other = "W2" if anchor=="W1b" else "W1b"
+            paired = np.column_stack([price.values,packets[other][1].values])
+            y = paired[fam]
+            width = y.shape[1]
+            pool = y.reshape(21,-1,width)[perms].reshape(NDRAW,len(y),width)
             for k in [2,3,5]:
                 for fields in combinations(OWN,k):
                     for mode in (["required","only"] if k<5 else ["required"]):
@@ -57,8 +87,9 @@ def book():
                         r = dict(anchor=anchor,family=family,mode=mode,flags=title,
                                  flags_n=k,n=n,available=fam.sum(),
                                  meaning=", ".join(TEXT[v] for v in fields))
-                        for j,p in enumerate(SHOW):
-                            obs = price.values[mask,j]
+                        r["other_leg"] = other
+                        for j,p in enumerate(SHOW+["other_"+x for x in SHOW]):
+                            obs = paired[mask,j]
                             nn = int(np.isfinite(obs).sum())
                             down = int((obs<0).sum())
                             r[p+"_n"] = nn
@@ -73,13 +104,17 @@ def book():
                                 r[p+"_year_shuffle"] = (1+(ok&large).sum())/(1+ok.sum())
                                 r[p+"_draws"] = int(ok.sum())
                         qualifier = " and the other requested flags off" if mode=="only" else ""
-                        start = f"With {r['meaning']}{qualifier}"
-                        span = "into the boundary" if anchor=="W1b" else "after the boundary"
-                        if n:
-                            r["takeaway"] = (f"{start}, the dollar fell {span} at {r['D_down']} of {n} {label}. "
-                                             f"A fair coin is this one-sided either way {r['D_coin']:.1%} of the time.")
+                        words = [TEXT[v] for v in fields]
+                        description = ", ".join(words[:-1])+" and "+words[-1]
+                        start = f"With the {description}{qualifier}"
+                        span = "into" if anchor=="W1b" else "after"
+                        known = r["D_n"]
+                        if known:
+                            count = f"{known} {label}" if known==n else f"{known} observed {label} ({n} matches)"
+                            r["takeaway"] = (f"{start}, the dollar fell {span} {r['D_down']} of {count}. "
+                                             f"A fair coin gives at least this much imbalance either way {r['D_coin']:.1%} of the time.")
                         else:
-                            r["takeaway"] = f"{start}, no {label} matched at the {anchor} entry."
+                            r["takeaway"] = f"{start}, no {label} supplied a complete dollar return at the {anchor} entry."
                         for per in f.index[mask].tolist() or [None]:
                             row = dict(r,period=per)
                             if per is not None:
@@ -94,10 +129,25 @@ def book():
                                         row[w+"_"+p+"_pct"] = val
                                         row[w+"_"+p+"_direction"] = ("missing" if not np.isfinite(val) else
                                              ("lower" if val<0 else "higher" if val>0 else "flat"))
+                            if per is not None:
+                                def move(v):
+                                    if not np.isfinite(v):
+                                        return "was unavailable"
+                                    return "was flat" if v==0 else ("fell " if v<0 else "rose ")+f"{abs(v):.3f}%"
+                                def describe(w):
+                                    return ", ".join([("D" if p=="D" else "USD/"+p[3:])+" "+move(row[w+"_"+p+"_pct"])
+                                                      for p in SHOW])
+                                row["case_takeaway"] = (f"From {row['W1b_entry']} to {row['boundary']}, {describe('W1b')}. "
+                                                        f"From {row['boundary']} to {row['W2_exit']}, {describe('W2')}.")
+                            if per=="2008-07":
+                                row.update(extra)
+                                row["clock_note"] = "July 2008 SEK holes. Noon columns use a separate all-Fed panel outside all tests and counts."
                             rows.append(row)
     # No case from this file enters a validation, ranking or grade.
     z = pd.DataFrame(rows)
-    first = "anchor family flags_n flags mode n D_down D_coin D_year_shuffle entry period W1b_entry boundary W2_exit".split()
+    first = "anchor family flags_n flags mode n D_n D_down D_coin D_year_shuffle entry period W1b_entry boundary W2_exit".split()
+    first += [w+"_"+p+"_pct" for w in packets for p in SHOW]
+    first += ["takeaway","case_takeaway","active"]
     table("thin_cases",z[first+[k for k in z if k not in first]])
 
 

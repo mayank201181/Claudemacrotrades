@@ -40,7 +40,10 @@ def features(d, clock, variant="base"):
         a[:,1:4] = clock[["M","Q","Y"]]
         a[:,4:14] = code(d[LINKS].shift(g).reindex(clock.entry))
         a[:,14] = code(d.gap_D.shift(g).reindex(clock.entry),1.5)
-        a[:,15:23] = code(changes.shift(g).reindex(clock.entry))
+        flags = changes.shift(g).reindex(clock.entry).values
+        # Strictly positive turns the flag on. Equality is off. Only a
+        # genuinely missing print is neutral in the fit.
+        a[:,15:23] = np.where(np.isfinite(flags),(flags>0).astype(float)-.5,0.)
         for j in range(3):
             a[:,23+8*j:31+8*j] = a[:,1+j,None]*a[:,15:23]
     return x
@@ -148,6 +151,9 @@ def custom_panel(file,rule,date,drivers_file=None,invert=False):
     sig,_ = residuals(np.log(s).diff()*100,d[["dlog"]].rename(columns={"dlog":"D"}),
                       d.rv_custom,"custom",d.index)
     d["gap_custom"] = sig.z
+    # The standalone series occupies the primary slot in the design matrix.
+    # Its gap is against the supplied broad dollar history.
+    d["gap_D"] = sig.z
     full = calendar(end=f"{date.year+1}-02-28")
     g = grid(rule,start=max(1990,d.index[0].year+1),stop=date.year-1,idx=full)
     g = g[g.end<date]
@@ -164,8 +170,8 @@ def custom_panel(file,rule,date,drivers_file=None,invert=False):
         f.append(z.assign(asset="custom",em=np.where(valid,path[:,-1]/scale,np.nan),
                           c_lo=np.where(valid,down<up,np.nan),c_hi=np.where(valid,up<down,np.nan)))
     f = pd.concat(f)
-    if f.em.notna().sum()<50 or f.loc[(f.Y==1)&(f.entry.dt.year>=2005),"em"].count()<2:
-        raise ValueError("Need 50 dated windows and two completed annual anchors for a fitted ladder")
+    if f.loc[(f.Y==1)&(f.entry.dt.year>=2005),"em"].count()<2:
+        raise ValueError("Need two completed annual anchors for walk-forward selection")
     return make(rule,date,data=d,frame=f,names=["custom"])
 
 

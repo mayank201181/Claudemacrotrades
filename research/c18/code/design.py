@@ -143,7 +143,9 @@ class Tape:
             a[name] = asof(series,self.ix,lag=int(name in ("UK2","JP2","DE2","EU2")))
         a["DXY"] = asof(self.px.DXY,self.ix)
         a["FX"] = self.vols.D
-        a["slope"] = (a.US10-a.US2)*100
+        # The Treasury quotes are decimal percentage points. Preserve exact
+        # bp equality at both the level and change thresholds.
+        a["slope"] = ((a.US10-a.US2)*100).round(8)
         a["US10rv"] = a.US10.diff().rolling(20).std()*100
         # German two-year until 2004, then the C12 AAA euro zero.
         eu = a.DE2.where(a.index.year < 2005,a.EU2)
@@ -168,7 +170,7 @@ class Tape:
         u.loc[u.index<cutoff,"lowBond"] = relative(a.US10rv)
         u["lowFX"] = relative(a.FX)
         assert list(u)==FLAGS
-        return u
+        return u.mask(u.abs()<1e-12,0.)
 
     @cached_property
     def moves(self):
@@ -438,7 +440,7 @@ def construct():
     for w,d in panels.items():
         writezip(d,"grid_"+w)
     prices = tape.market.loc[END].to_dict()
-    table("snapshot",[dict(as_of=END,**prices,**drivers.loc[END].to_dict())])
+    table("snapshot",[dict(as_of=END) | prices | drivers.loc[END].to_dict()])
     table("basket", [dict(asset=p,day=END,weight=tape.weight[0].at[END,p],
                           daily_vol_pct=tape.vols.at[END,p],usd_sign=SIGN[p]) for p in G10])
     t = tape.ix[(tape.ix.year>=1990)&(tape.ix.year<=2025)]

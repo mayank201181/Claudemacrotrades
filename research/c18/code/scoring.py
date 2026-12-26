@@ -1,5 +1,6 @@
 """Walk-forward losses, yearly uncertainty and full-search placebo engine."""
 import argparse
+from hashlib import sha256
 from dataclasses import replace
 import time
 from pathlib import Path
@@ -151,13 +152,22 @@ def nulls(w,n=NDRAW,chunk=50):
     p = make(w)
     starts,ends = boundaries(p.a)
     t0 = time.monotonic()
+    # A warm cache is valid only for these exact inputs, folds and engine.
+    key = sha256(Path(model.__file__).read_bytes())
+    for obj in (p.x,p.own,p.group,p.y,p.folds,starts,ends):
+        key.update(obj.tobytes())
+    key.update(str(SEED).encode())
+    cache = WORK / ("replications_"+key.hexdigest()[:18])
+    cache.mkdir(exist_ok=True,parents=True)
     output = []
     for i in range(0,n,chunk):
-        file = WORK / f"rep_{w}_{i}_{min(i+chunk,n)}.npz"
+        file = cache / f"rep_{w}_{i}_{min(i+chunk,n)}.npz"
         if not file.exists():
             seeds = SEED+np.arange(i,min(i+chunk,n),dtype=np.int64)
             v,masks = model.placebos(p.x,p.own,p.group,p.y,p.folds,starts,ends,seeds)
-            np.savez(file,v=v,masks=masks)
+            tmp = file.with_suffix(".building.npz")
+            np.savez(tmp,v=v,masks=masks)
+            tmp.replace(file)
         stored = np.load(file)
         output.append((stored["v"],stored["masks"]))
         print(w,i+len(stored["masks"]),"of",n,"at",round(time.monotonic()-t0,1),"seconds",flush=True)
