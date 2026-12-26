@@ -347,5 +347,9 @@
     }
   }
 
-  window.MacroDeskHistoryChart = {open,close:() => active?.(),aggregate,horizon,interval,change};
+  // A chart request can download its renderer in parallel with the private read.
+  // open() handles failures and can retry after the failed script has been removed.
+  function prepare() { library().catch(() => {}); }
+
+  window.MacroDeskHistoryChart = {open,prepare,close:() => active?.(),aggregate,horizon,interval,change};
 })();

@@ -571,8 +571,9 @@
   // restricts the extract only. Ties count in full, as in the original rank.
   function closeRanks(data, meta, day) {
     const held = heldDays(meta);
-    const valid = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d))
-      && new Date(d).toISOString().slice(0,10) === d;
+    // Long daily histories only need the calendar check for the last three days of a month.
+    const valid = d => typeof d === 'string' && /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/.test(d)
+      && (d.slice(8) < '29' || (Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d));
     // Use completed sessions on every leg, independent of the selected end.
     let latest = new Date(Date.now() + 8*3600000).toISOString().slice(0,10);
     for (const {expected} of [meta,...(meta.checkInputs || [])]) {
@@ -663,7 +664,11 @@
   const num = v => v == null ? '' : String(+v.toPrecision(8));
   const tenors = Object.keys(periods);
   const classes = ['All', 'FX', 'Rates', 'Commodities', 'Equities', 'Vol'];
-  const openChart = () => window.MacroDeskHistoryChart || import('./history-chart.js').then(() => window.MacroDeskHistoryChart);
+  async function openChart() {
+    if (!window.MacroDeskHistoryChart) await import('./history-chart.js');
+    window.MacroDeskHistoryChart.prepare?.();
+    return window.MacroDeskHistoryChart;
+  }
   const exportModule = () => window.MacroDeskHistoryExport || import('./history-export.js').then(() => window.MacroDeskHistoryExport);
 
   async function render(el, {esc, session, active}) {
@@ -1283,6 +1288,8 @@
         const mobile = window.matchMedia('(max-width: 799px)').matches;
         expand(!mobile);
         if (mobile && host.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+        // Wrapped Analytics tabs can push the first observation below a phone screen.
+        if (mobile && !withChart) view.querySelector('.hist-scroll tbody tr')?.scrollIntoView?.({block:'nearest'});
         if (withChart && rows.length) await chart(selected, version, service);
       } catch {
         if (!alive() || version !== slot) return;

@@ -84,13 +84,17 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
     feedback.textContent = 'Loading chart…';
     try {
       if (reader.shared()) { feedback.textContent = login; return; }
-      const item = await reader.historySeries(detail.chart, request.signal);
+      const load = async () => {
+        if (!window.MacroDeskHistoryChart) await import('./history-chart.js');
+        window.MacroDeskHistoryChart.prepare?.();
+        return window.MacroDeskHistoryChart;
+      };
+      const [item, viewer] = await Promise.all([reader.historySeries(detail.chart, request.signal), load()]);
       if (!item) { feedback.textContent = noChart; return; }
       if (!item.data.d.includes(event.end)) { feedback.textContent = 'No daily chart for this date'; return; }
-      if (!window.MacroDeskHistoryChart) await import('./history-chart.js');
       if (!sheet.open || !feedback.isConnected || request.signal.aborted || reader.shared()) return;
       feedback.textContent = '';
-      await window.MacroDeskHistoryChart.open({...item, event});
+      await viewer.open({...item, event});
     } catch (err) {
       feedback.textContent = [401,403].includes(err.status) ? login : 'Chart unavailable. Try again.';
     } finally {
@@ -202,7 +206,7 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
       }
     }
     for (let b = bands.length - 1; b >= 0; b--) add(b, data.b[b], bands[b]);
-    const missing = total - data.b.reduce((n, r) => n + (r[0] || 0), 0);
+    const missing = data.u ?? total - data.b.reduce((n, r) => n + (r[0] || 0), 0);
     if (missing) {
       const tr = body.insertRow();
       tr.className = 'muted';

@@ -124,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
             if f.name == "index.html":
                 body = body.replace(b'<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>',
                                     ("<script>"+STUB+"</script>").encode())
-            typ = {".html":"text/html", ".css":"text/css", ".js":"text/javascript"}[f.suffix]
+            typ = {".html":"text/html", ".css":"text/css", ".js":"text/javascript", ".svg":"image/svg+xml"}[f.suffix]
             raw = gzip.compress(body)
         self.send_response(200)
         self.send_header("Content-Type", typ+"; charset=utf-8")
@@ -140,6 +140,8 @@ def exercise(browser, theme, desktop=False):
     context.add_init_script("localStorage.setItem('theme2','"+theme+"')")
     context.add_init_script(PAINT)
     page = context.new_page()
+    # Keep the generated edition and its publication clock on the same weekend.
+    page.add_init_script("Date.now = () => Date.parse('2026-12-13T00:10:00Z')")
     page.set_default_timeout(12000)
     calls, errors = [], []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -150,7 +152,9 @@ def exercise(browser, theme, desktop=False):
     cdp.send("Network.emulateNetworkConditions", PROFILE)
     cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4 if not desktop else 1})
     page.goto(url + ("/?view=history" if desktop else "/"))
-    hist = page.locator("#mainTabs [data-tab=history]")
+    if not desktop:
+        page.locator("#mainTabs [data-group=analytics]").tap()
+    hist = page.locator("#analyticsTabs [data-tab=history]")
     hist.wait_for()
     boot = calls.copy()
     if not desktop:
@@ -170,7 +174,7 @@ def exercise(browser, theme, desktop=False):
         page.wait_for_function("window.probe?.table>0")
         cold_table = page.evaluate("Math.round(probe.table)")
         y = page.locator(".hist tbody tr").first.bounding_box()["y"]
-        print("First table row",y,flush=True)
+        print("First table row", y, "displayed in", cold_table, "ms", flush=True)
         assert y < 844
         assert cold_table < 2000
         search.fill("yen")
