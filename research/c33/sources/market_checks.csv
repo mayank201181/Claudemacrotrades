@@ -1,0 +1,66 @@
+market,source,reference,n,first,last,median_absolute_bp,p95_absolute_bp,unit
+TOPIX,JPX archive,Yahoo Japan snapshot,1158,2021-12-20,2026-09-15,0,0,relative bp
+CSI300,CSI 000300 archive,Tencent SH000300 archive,1340,2018-06-20,2026-12-24,0,0,relative bp
+CSI300,CSI publisher,Current daily candles,99,2026-07-03,2026-11-26,0,0,relative bp
+CSI300,CSI publisher and current,Tencent SH000300,2068,2018-06-20,2026-12-24,0,0,relative bp
+NIFTY,NIFTY50 archive,Yahoo ^NSEI,4184,2007-09-17,2024-10-11,0.000201482,0.000444874,relative bp
+US5Y,^FVX,Treasury par,6735,2000-01-03,2026-12-24,0.799997,5.00001,yield bp
+US10Y,^TNX,Treasury par,6736,2000-01-03,2026-12-24,0.899979,3.39998,yield bp
+US30Y,^TYX,Treasury par,5742,2000-01-03,2026-12-24,0.499998,1.8,yield bp
+DE2Y,BBSIS zero,Earlier BBSIS mirror,6843,2000-01-03,2026-12-07,0,0,yield bp
+DE2Y,BBSIS zero,BBSSY current issue,3239,2014-01-02,2026-10-09,2,7,yield bp
+DE10Y,BBSIS zero,Earlier BBSIS mirror,6843,2000-01-03,2026-12-07,0,0,yield bp
+DE10Y,BBSIS zero,BBSSY current issue,6356,2001-10-01,2026-10-09,6,26,yield bp
+GB10Y,BoE IUDMNPY,IADB mirror,6814,2000-01-04,2026-12-17,0,0,yield bp
+GB10Y,BoE IUDMNPY,Reconstructed semiannual par,6814,2000-01-04,2026-12-17,0.894804,5.86084,yield bp
+BRENT,C18 nearby,Brent05,1801,2005-01-04,2011-12-30,0,0,relative bp
+BRENT,C18 nearby,Yahoo BZ=F,1082,2007-07-30,2011-12-30,0.00021774,0.000498356,relative bp
+WTI,Yahoo front,EIA nearby,5876,2000-08-23,2024-04-05,0.000217769,0.000511164,relative bp
+NATGAS,Yahoo front,EIA nearby,5850,2000-08-30,2024-04-05,0.000234992,8.78658,relative bp
+EURUSD,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,2.74974,4.33881,relative bp
+EURUSD,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+USDJPY,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,1.81733,5.07074,relative bp
+USDJPY,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+GBPUSD,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,0.50308,1.8835,relative bp
+GBPUSD,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+USDCHF,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,3.47457,10.8137,relative bp
+USDCHF,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+AUDUSD,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,2.97734,4.74942,relative bp
+AUDUSD,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+NZDUSD,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,3.02034,4.65397,relative bp
+NZDUSD,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+USDCAD,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,1.6907,4.24818,relative bp
+USDCAD,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+USDSEK,Yahoo hourly NY17,OANDA NY17,700,2024-03-12,2026-11-30,5.49534,20.5721,relative bp
+USDSEK,C24 NY17 terminal H1,main C13 NY17 terminal H1,718,2024-03-12,2026-12-24,0,0,relative bp
+USDNOK,Yahoo hourly NY17,OANDA NY17,704,2024-03-12,2026-11-30,6.61434,14.3088,relative bp
+USDNOK,C24 NY17 terminal H1,main C13 NY17 terminal H1,722,2024-03-12,2026-12-24,0,0,relative bp
+USDCNH,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,2.07429,4.68706,relative bp
+USDCNH,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+USDKRW,Yahoo NY17,ECB common reference,688,2024-03-12,2026-12-24,17.2783,67.9216,relative bp
+USDKRW,C24 NY17 terminal H1,main C13 NY17 terminal H1,697,2024-03-12,2026-12-24,0,0,relative bp
+USDINR,Yahoo last active by NY17,ECB common reference,711,2024-03-12,2026-12-24,4.4156,19.0517,relative bp
+USDINR,Yahoo 17 direct,Yahoo simultaneous crosses,243,2024-03-12,2026-11-23,1.14646,5.2794,relative bp
+USDINR,C24 NY17 terminal H1,main C13 NY17 terminal H1,257,2024-03-12,2026-11-23,0,0,relative bp
+USDIDR,Yahoo last active by NY17,ECB common reference,671,2024-03-12,2026-12-24,13.9661,46.1509,relative bp
+USDIDR,Yahoo 17 direct,Yahoo simultaneous crosses,110,2024-03-12,2026-11-23,1.39178,8.66519,relative bp
+USDIDR,C24 NY17 terminal H1,main C13 NY17 terminal H1,116,2024-03-12,2026-11-23,0,0,relative bp
+USDTHB,Yahoo hourly NY17,OANDA NY17,691,2024-03-12,2026-11-30,10.3295,31.4729,relative bp
+USDTHB,C24 NY17 terminal H1,main C13 NY17 terminal H1,709,2024-03-12,2026-12-24,0,0,relative bp
+USDSGD,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,2.67993,9.06901,relative bp
+USDSGD,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+USDTWD,Yahoo NY17,Fed H.10 noon,676,2024-03-12,2026-12-18,9.26194,38.3519,relative bp
+USDTWD,C24 NY17 terminal H1,main C13 NY17 terminal H1,705,2024-03-12,2026-12-24,0,0,relative bp
+USDMYR,Yahoo last active by NY17,ECB common reference,685,2024-03-12,2026-12-24,6.13966,12.2689,relative bp
+USDMYR,Yahoo 17 direct,Yahoo simultaneous crosses,4,2024-03-14,2026-08-24,2.78076,4.48906,relative bp
+USDMYR,C24 NY17 terminal H1,main C13 NY17 terminal H1,4,2024-03-14,2026-08-24,0,0,relative bp
+USDPHP,Yahoo last active by NY17,ECB common reference,711,2024-03-12,2026-12-24,8.78243,35.0838,relative bp
+USDPHP,Yahoo 17 direct,Yahoo simultaneous crosses,274,2024-05-06,2026-12-22,3.41573,7.34531,relative bp
+USDPHP,C24 NY17 terminal H1,main C13 NY17 terminal H1,276,2024-05-06,2026-12-22,0,0,relative bp
+USDBRL,Yahoo 17 direct,Yahoo simultaneous crosses,696,2024-03-12,2026-12-23,3.5088,12.3722,relative bp
+USDBRL,Yahoo NY17,ECB common reference,706,2024-03-12,2026-12-24,37.2947,141.034,relative bp
+USDBRL,C24 NY17 terminal H1,main C13 NY17 terminal H1,697,2024-03-12,2026-12-23,0,0,relative bp
+USDMXN,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,4.34205,15.7374,relative bp
+USDMXN,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
+USDZAR,Yahoo hourly NY17,OANDA NY17,705,2024-03-12,2026-11-30,6.6754,20.2611,relative bp
+USDZAR,C24 NY17 terminal H1,main C13 NY17 terminal H1,723,2024-03-12,2026-12-24,0,0,relative bp
