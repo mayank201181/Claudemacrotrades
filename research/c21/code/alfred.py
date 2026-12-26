@@ -22,6 +22,10 @@ def queries():
     claims = f.loc[f.e.eq('Unemployment Claims'),'t'].str[:10].tolist()
     out = {}
     def add(name, records):
+        first = {'AWHAETP':'2010-06-04','CES0500000003':'2011-03-04','CCSA':'2009-09-10'}
+        records = [r for r in records if r[1]>=first.get(r[0],'1900-01-01')]
+        if not records:
+            return
         url = BASE + urlencode(dict(zip(['id','vintage_date','cosd','coed'],
                                           [','.join(x) for x in zip(*records)])), safe=',')
         out[name] = url
@@ -43,6 +47,35 @@ def queries():
             cc.append(['CCSA',d,str(end-pd.Timedelta(days=7)),str(end)])
     for j in range(0,len(cc),12):
         add('CCSA_'+str(j//12),cc[j:j+12])
+    for yr in (1964,1974,1984,1994,2004):
+        add('final_USREC_'+str(yr),[['USREC','2026-12-24',str(yr)+'-01-01',
+             min('2005-12-31',str(yr+9)+'-12-31')]])
+    # Continuing-claims calendars can contain later rebases. Match weekly
+    # current-year observations to the original issue, including late inputs.
+    extra=[]
+    for d in claims + ['2026-12-10','2026-12-17','2026-12-23']:
+        if d<'2026-07-16':
+            continue
+        when=pd.Timestamp(d)
+        end=(when-pd.Timedelta(days=7+(when.weekday()-5)%7)).date()
+        if not 12<=end.day<=18 or d=='2026-12-23':
+            v='2026-12-24' if d=='2026-12-23' else d
+            extra.append(['CCSA',v,str(end-pd.Timedelta(days=7)),str(end)])
+    for j in range(0,len(extra),10):
+        add('weekly_'+str(j),extra[j:j+10])
+    # Atlanta overall series available from May 2023. Date the observation at a
+    # conservative day-24 checkpoint, not at an assumed publication hour.
+    for yr in range(2023,2027):
+        cols=[]
+        for m in pd.period_range(max('2023-05',str(yr)+'-01'),str(yr)+'-12',freq='M'):
+            cols.append(['FRBATLWGTUMHWGO',str(m)+'-24',str(m-2)+'-01',str(m-1)+'-01'])
+        add('WGT_'+str(yr),cols)
+    for code in SERIES+['CCSA','FRBATLWGTUMHWGO','USREC']:
+        start=2006
+        step=4 if code=='CCSA' else 10
+        for yr in range(start,2027,step):
+            add('final_'+code+'_'+str(yr),[[code,'2026-12-24',str(yr)+'-01-01',
+                min('2026-12-24',str(yr+step-1)+'-12-31')]])
     return out
 
 
@@ -99,7 +132,7 @@ def verify():
     meta = pd.read_csv(ROOT/'data/alfred_queries.csv')
     for r in meta.itertuples():
         cells = a[a['query']==r.query].iloc[:,1:].values.tolist()
-        assert len(cells)==r.observations and digest(cells)==r.selection_sha256, r.query
+        assert 0<len(cells)==r.observations and digest(cells)==r.selection_sha256, r.query
     assert a.vintage.max() <= '2026-12-26'
     return a
 
