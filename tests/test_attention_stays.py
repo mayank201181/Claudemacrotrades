@@ -88,7 +88,7 @@ def book(**change):
     return dict(base, **change)
 
 
-def edition(tmp_path, tail, **change):
+def edition(tmp_path, tail, curve_lag=0, **change):
     bars = series(tail)
     asof = bars.days[-1]
     history = dict(cut=bars.days[-len(tail) - 1], markets={"SILVER_FUT": book(season={asof[5:]: [51, 31, .21, 34, .53]}, **change)})
@@ -102,7 +102,7 @@ def edition(tmp_path, tail, **change):
             raise OSError("offline")
         return cftc
     stays.mark(tmp_path, datetime.now(UTC), history=history, collect=lambda markets, now: {"SILVER_FUT": bars},
-               macro=lambda now: dict(vix=[], dollar=[], curve=[(asof, 19.0)]), fetch=fetch)
+               macro=lambda now: dict(vix=[], dollar=[], curve=[(bars.days[-1 - curve_lag], 19.0)]), fetch=fetch)
     return json.loads((tmp_path / "desk_attention.json").read_text())["rows"]
 
 
@@ -210,3 +210,16 @@ def test_a_late_sentence_names_its_last_close():
     f = dict(name="The dollar index (DXY)", side="high", n=10, since=1975, asof="2026-12-23", late=1, crowd=None, season=None, mix=None,
              company={}, split=dict(shorter=9), now=dict(day=65, out=0, start="2026-09-23", away=0))
     assert stays.sentence(f).startswith("By its close of 23 December, the dollar index (DXY) had spent 65 sessions in the top tenth")
+
+
+def test_a_late_regime_input_shows_its_date(tmp_path):
+    line = edition(tmp_path, [105.0] * 6, curve_lag=2)[0]["stay"]["regime"][0][0]
+    assert line.startswith("2s10s flat (19 bp) on ") and line.endswith(", its latest reading")
+
+
+def test_an_old_positioning_report_is_dated_in_the_sentence():
+    f = dict(name="Silver", side="low", n=10, since=1975, asof="2026-12-23", crowd=dict(words="are near their smallest net long in silver futures in three years", turn=True, date="2026-12-07"),
+             season=None, mix=None, company={}, split=dict(shorter=9), now=dict(day=41, out=0, start="2026-10-28", away=0))
+    assert "Speculators on 7 December, the latest report, were near their smallest net long" in stays.sentence(f)
+    f["crowd"]["date"] = "2026-12-14"
+    assert "Speculators are near" in stays.sentence(f)

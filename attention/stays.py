@@ -236,6 +236,7 @@ def regime(series):
             past = [(d, x) for d, x in state[name] if d <= day]
             out += past[-1][1] if past and (date.fromisoformat(day) - date.fromisoformat(past[-1][0])).days <= 7 else "n"
         return out
+    at.dates = lambda day: [max((d for d, _ in state[name] if d <= day), default=None) for name in ("vix", "dollar", "curve")]
     return at
 
 
@@ -288,7 +289,7 @@ def paths_ahead(market, fetch):
     data = doc["data"]
     refs = data["groups"]["120"]["vol"]["60"]["refs"][:5]
     moves = [data["traces"][str(r[0])]["legs"][0]["moves"]["60"] for r in refs]
-    return sum(m > 0 for m in moves) if len(moves) == 5 and len(data["legs"]) == 1 else None
+    return (sum(m > 0 for m in moves), doc["cutoff"][:10]) if len(moves) == 5 and len(data["legs"]) == 1 else None
 
 
 def company(market, side, running):
@@ -351,6 +352,8 @@ def sentence(f):
         k = f["now"]["away"]
         text += f" The last {'close was' if k == 1 else 'two closes were'} clear of the zone, and three in a row would end the stay."
     c, s, mix = f["crowd"], f["season"], f["mix"]
+    if c and (date.fromisoformat(f["asof"]) - date.fromisoformat(c["date"])).days > 12:     # one weekly report missed
+        c = dict(c, words=f"on {when(c['date'])}, the latest report, {c['words'].replace('are ', 'were ', 1)}")
     turn = "turns " + ("up" if f["side"] == "low" else "down")
     if c and c["turn"] and s and s["turn"]:
         text += f" Speculators {c['words']} and the season {turn}" + (f": {mix['words']}." if mix else ".")
@@ -433,8 +436,10 @@ def details(f):
     if f["season"]:
         t = f["season"]
         other.append(["Season", f"From {when(f['asof'])} it rose in {t['up20']} of {t['n']} years over the next 20 sessions, {t['up10']} of {t['n']} over 10."])
-    if f["ahead"] is not None:
-        other.append(["Analogs", f"{'All' if f['ahead'] == 5 else f"{f['ahead'] or 'None'} of the"} 5 closest past price paths rose over the next 60 sessions."])
+    if f["ahead"]:
+        rose, made = f["ahead"]
+        other.append(["Analogs", f"{'All' if rose == 5 else f'{rose or 'None'} of the'} 5 closest past price paths rose over the next 60 sessions"
+                      + (f" (matched on {when(made)})." if made < f["asof"] else ".")])
     above, since, run, rsi = f["momentum"]
     word = "above" if above else "below"
     other.append(["Momentum", (f"First close back {word} the 5-day average on {when(since)}." if run == 1 else
@@ -468,7 +473,8 @@ def details(f):
             continue
         match = tally(c["d10"] for c in cases if c["r"][k] == now[k])
         same = sum(c["r"][k] == now[k] for c in cases)
-        conditions.append([label.format(state) + (f" ({f['curve']:.0f} bp)" if k == 2 and f["curve"] is not None else ""),
+        old = f" on {when(f['readings'][k])}, its latest reading" if missed(f["readings"][k], f["asof"]) else ""
+        conditions.append([label.format(state) + (f" ({f['curve']:.0f} bp)" if k == 2 and f["curve"] is not None else "") + old,
                            f"{same} of {len(cases)} {'case' if len(cases) == 1 else 'cases'}" + (f", {match['up']} up after 10 sessions" if match else "")])
     if cases and "n" not in now:
         score = [(sum(a == b for a, b in zip(c["r"], now)), c["date"]) for c in cases]
@@ -498,7 +504,7 @@ def _seeds(book, cut):
     return {"cut": cut, **({at["side"]: (at["s"], at["z"])} if at else {})}
 
 
-def rare(market, side, now, past, book, bars, running, regimes, curve, cftc, fetch):
+def rare(market, side, now, past, book, bars, running, regimes, levels, cftc, fetch):
     """Everything one card says about a stay that at least four in five past ones did not reach."""
     asof, unit = bars.days[-1], book["unit"]
     ahead, c, s = None, crowd(market, side, cftc), season(book.get("season"), bars.days[-1], side)
@@ -512,14 +518,14 @@ def rare(market, side, now, past, book, bars, running, regimes, curve, cftc, fet
                 since=book["start_year"], source=re.sub(r"\d{4}-\d\d-\d\d", lambda m: when(m[0], True), book["source"]),
                 split=split(past, now["day"], side, unit == "bp"), longest=max(past, key=lambda p: p["n"]),
                 proxy=any(p.get("px") for p in past), crowd=c, season=s, momentum=momentum(bars.close, bars.days),
-                company=company(market, side, running), regime=regimes(asof), curve=curve, ahead=ahead,
+                company=company(market, side, running), regime=regimes(asof), readings=regimes.dates(asof), curve=next((v for d, v in reversed(levels) if d <= asof), None), ahead=ahead,
                 mix=mix_of(evidence, key, int(asof[:4])) if key and now["day"] >= MONTH else None)
 
 
 def study(history, feed, series, wanted, cftc, fetch):
     """{market: facts} for the wanted markets that are in a rare stay now."""
     regimes, running, tracks, out, cut = regime(series), {}, {}, {}, history["cut"]
-    curve = series["curve"][-1][1] if series.get("curve") else None
+    levels = series.get("curve") or []
     for market, bars in feed.items():
         book = history["markets"][market]
         tracks[market] = track(bars, book.get("atr_ratio") or 1.0, _seeds(book, cut))
@@ -532,7 +538,7 @@ def study(history, feed, series, wanted, cftc, fetch):
             past = [_paths(s, book["unit"] == "bp") for s in book[side]]
             past += [dict(close_of(bars, s, book["unit"], regimes), live=True) for s in tracks[market][side]["finished"] if s["ended"] > cut]
             if past and sum(s["n"] < now["day"] for s in past) >= SHARE * len(past):
-                out[market] = rare(market, side, now, past, book, bars, running, regimes, curve, cftc, fetch)
+                out[market] = rare(market, side, now, past, book, bars, running, regimes, levels, cftc, fetch)
         except Exception as exc:  # noqa: BLE001 - one market's fault does not cost the others
             print("Stay skipped:", market, side, type(exc).__name__, exc)
     return out
@@ -545,8 +551,12 @@ def load(path=HISTORY):
 def behind(row, asof, day):
     """Sessions the stay's last close is behind the card: its own last close if it prints one, else the last full session."""
     shown = [p["date"] for p in row.get("places") or [] if p.get("date")]
-    end = date.fromisoformat(max(shown)) if shown else date.fromisoformat(day) - timedelta(days=1)
-    at, late = date.fromisoformat(asof), 0
+    return missed(asof, max(shown) if shown else str(date.fromisoformat(day) - timedelta(days=1)))
+
+
+def missed(start, stop):
+    """Weekdays after ``start`` up to ``stop``, without 25 December and 1 January."""
+    at, end, late = date.fromisoformat(start), date.fromisoformat(stop), 0
     while at < end:
         at += timedelta(days=1)
         late += at.weekday() < 5 and str(at)[5:] not in stays_feed.SHUT
