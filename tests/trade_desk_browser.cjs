@@ -50,10 +50,15 @@ async function open(browser, sub, tab = 'trades', share = '') {
   await page.clock.install({ time: new Date(Date.parse(DAY + 'T10:00:00+08:00')) });
   await page.addInitScript(([t, s]) => { localStorage.setItem('tab', t); localStorage.setItem('model', 'fable'); localStorage.setItem('sub', s); localStorage.setItem('tfilter', 'all'); localStorage.setItem('tview', s === 'entered' ? 'list' : 'others'); }, [tab, sub]);
   const data = { dash_index: { digests: [{ model: 'fable', d: DAY }], book: {} }, dash_trades: { trades: real ? [] : trades, tested: [], book: null } };
+  if (share) Object.assign(data, { dash_trades_access: 'approved', dash_share_trades: data.dash_trades });
   const stub = `window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{email:'t@example.com'}}}}),onAuthStateChange(){},signOut:async()=>({})},
     rpc:async(fn,a)=>{const d=${JSON.stringify(data)};if(fn==='dash_digest')return {data:a.p_d===${JSON.stringify(DAY)}?${JSON.stringify(digest)}:null,error:null};return {data:fn in d?d[fn]:null,error:null};}})};`;
   await page.route('**/*', (route) => {
     const u = new URL(route.request().url());
+    if (u.hostname === 'raw.githubusercontent.com' && u.pathname.endsWith('/seasonality-data/meta.json'))
+      return route.fulfill({ json: { asof: DAY, generated: DAY + 'T01:00:00Z', series: [], groups: [] } });
+    if (u.hostname === 'raw.githubusercontent.com' && u.pathname.endsWith('/seasonality-data/upcoming.json'))
+      return route.fulfill({ json: [] });
     if (u.hostname !== 'desk.test') return /supabase/.test(u.pathname) ? route.fulfill({ contentType: 'text/javascript', body: stub }) : route.abort();
     const name = u.pathname === '/' ? 'index.html' : u.pathname.slice(1);
     const file = path.join(site, name);
@@ -98,16 +103,20 @@ async function open(browser, sub, tab = 'trades', share = '') {
     }
     for (const tab of ['cftc', 'seasonality']) {
       const { page, errors, close } = await open(browser, 'entered', tab);
-      await page.waitForFunction(() => !document.querySelector('#scanBox').hidden, null, { timeout: 8000 });
-      const txt = await page.evaluate(() => document.querySelector('#scanBox').innerText);
-      assert.match(txt, tab === 'cftc' ? /CFTC crowding in today's Takeaways/ : /Seasonal windows in today's Takeaways/);
+      // Seasonality moved the edition lines to Commentary. CFTC still uses the scanner box.
+      if (tab === 'seasonality') await page.click('.ss-views [data-view=commentary]');
+      const box = page.locator(tab === 'cftc' ? '#scanBox' : '#ssBody');
+      await box.locator('li').first().waitFor({ timeout: 8000 });
+      const txt = await box.innerText();
+      assert.match(txt, tab === 'cftc' ? /CFTC crowding in today's Takeaways/ : /The seasonal windows each Fable Takeaways edition wrote/);
+      if (!real) assert.match(txt, tab === 'cftc' ? /CROWDED SHORT/ : /Made-up equities, seasonal window UP/);
       assert.doesNotMatch(txt, /orchestrator|Scanner:/);
       if (shots) await page.screenshot({ path: path.join(shots, `${tab}_box.png`) });
       await close();
       void errors; // the tab itself fetches public branches, aborted here
     }
-    if (!real) { // Themes tab: source links on the card, full theme opens in place, grey made readable
-      const { page, errors, close } = await open(browser, 'entered', 'themes');
+    if (!real) { // Fable themes under Sources: source links on the card, full theme opens in place, grey made readable
+      const { page, errors, close } = await open(browser, 'entered', 'olderpages');
       await page.waitForSelector('#themesBody .theme');
       const r = await page.evaluate(() => ({
         chips: [...document.querySelectorAll('#themesBody .theme a.tl')].map((a) => a.className.replace('tl ', '') + ':' + a.textContent),
@@ -127,9 +136,9 @@ async function open(browser, sub, tab = 'trades', share = '') {
       assert.deepEqual(errors, []);
       await close();
     }
-    { // the standalone Trades share link has no digest access: the four sub-tabs stay hidden
+    { // the standalone Trades share link has no digest access: the five sub-tabs stay hidden
       const { page, close } = await open(browser, 'armed', 'trades', '?view=trades&k=test');
-      await page.waitForTimeout(800);
+      await page.waitForSelector('#app:not([hidden]) #tradeSeg [data-sub=tested]');
       const hidden = await page.evaluate(() => [...document.querySelectorAll('#tradeSeg button')].filter((b) => b.hidden).map((b) => b.dataset.sub));
       assert.deepEqual(hidden.sort(), ['armed', 'book', 'leads', 'odds', 'washout']);
       await close();
