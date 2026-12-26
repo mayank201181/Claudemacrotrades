@@ -1,0 +1,27 @@
+SEASONALITY as of 2026-12-24 (entry at that close, per-year windows, own-history only). Top 25 by score = |median| / sample SD of the five annual 5D moves. Zero SD ranks last. Ties by ID.
+GBPINR DOWN 5D: 5/5 years, median -0.47% (2026-12-24) | threshold 0.40% | score 2.48x
+CRV_HK_GOV_10Y UP 5D: 5/5 years, median +12.90 bp (2026-12-23, older close) | threshold 4.00 bp | score 2.36x
+CRV_DE_GOV_20Y UP 5D: 5/5 years, median +13.00 bp (2026-12-23, older close, stale by 1 session) | threshold 4.00 bp | score 2.16x
+CRV_SE_GOV_10Y UP 5D: 5/5 years, median +10.90 bp (2026-12-23, older close) | threshold 4.00 bp | score 2.12x
+SE10Y UP 5D: 5/5 years, median +10.90 bp (2026-12-23, older close) | threshold 4.00 bp | score 2.12x
+CRV_DE_GOV_30Y UP 5D: 5/5 years, median +12.00 bp (2026-12-23, older close, stale by 1 session) | threshold 4.00 bp | score 2.09x
+CRV_EU_GOV_20Y UP 5D: 5/5 years, median +9.90 bp (2026-12-23, older close) | threshold 4.00 bp | score 2.09x
+DE30Y UP 5D: 5/5 years, median +13.00 bp (2026-12-23, older close, stale by 1 session) | threshold 4.00 bp | score 2.07x
+EURTWD DOWN 5D: 5/5 years, median -0.70% (2026-12-24, mismatch) | threshold 0.40% | score 2.04x
+CRV_JP_GOV_20Y UP 5D: 5/5 years, median +4.80 bp (2026-12-24, mismatch) | threshold 4.00 bp | score 1.97x
+CRV_EU_GOV_30Y UP 5D: 5/5 years, median +9.90 bp (2026-12-23, older close) | threshold 4.00 bp | score 1.88x
+EU30Y UP 5D: 5/5 years, median +9.90 bp (2026-12-23, older close) | threshold 4.00 bp | score 1.88x
+CRV_JP_GOV_1Y UP 5D: 5/5 years, median +5.20 bp (2026-12-24) | threshold 4.00 bp | score 1.78x
+NIFTY UP 5D: 5/5 years, median +1.68% (2026-12-24) | threshold 0.40% | score 1.67x
+CRV_JP_GOV_30Y UP 5D: 5/5 years, median +4.30 bp (2026-12-24, mismatch) | threshold 4.00 bp | score 1.60x
+AUDNZD UP 5D: 5/5 years, median +0.45% (2026-12-24) | threshold 0.40% | score 1.39x
+CADNOK UP 5D: 5/5 years, median +0.63% (2026-12-24) | threshold 0.40% | score 1.30x
+SMI UP 5D: 5/5 years, median +1.20% (2026-12-23, older close) | threshold 0.40% | score 1.23x
+BIZD DOWN 5D: 5/5 years, median -1.04% (2026-12-24) | threshold 0.40% | score 1.20x
+IXIC DOWN 5D: 5/5 years, median -1.51% (2026-12-24) | threshold 0.40% | score 1.12x
+VXEEM UP 5D: 5/5 years, median +0.87 pts (2026-12-24) | threshold 0.40 pts | score 1.09x
+CRV_SE_GOV_7Y UP 5D: 5/5 years, median +5.10 bp (2026-12-23, older close) | threshold 4.00 bp | score 1.08x
+PALL DOWN 5D: 5/5 years, median -3.53% (2026-12-24) | threshold 0.40% | score 0.94x
+NATGAS DOWN 5D: 5/5 years, median -7.25% (2026-12-24) | threshold 0.40% | score 0.80x
+CRV_UK_REAL_15Y UP 5D: 5/5 years, median +5.20 bp (2026-12-17, older close) | threshold 4.00 bp | score 0.66x
+28 of 365 eligible series pass both filters. Fair signs alone imply ~23 at 5/5 before the magnitude filter.
