@@ -159,6 +159,35 @@ def records_and_scenarios():
           f"{len(index)} research items and the two-sided survey and Dallas cutoffs.")
 
 
+def attribution():
+    """Reconcile the frozen call dates and today's single-input sensitivities."""
+    x = read("regional_inputs")
+    hist = read("walk")
+    live = read("live_models")
+    assert not x.duplicated(["release","model","series"]).any()
+    for (release, model), group in x.groupby(["release","model"]):
+        calls = hist[(hist.release == release) & (hist.model == model) &
+                     (hist.benchmark == "consensus") & (hist.lean != 0) &
+                     (hist.components == len(group))].set_index("period")
+        now, = live[(live.release == release) & (live.model == model) &
+                    (live.benchmark == "consensus")].itertuples()
+        for row in group.itertuples():
+            lost = [] if pd.isna(row.lost_call_periods) else row.lost_call_periods.split()
+            assert len(set(lost)) == len(lost)
+            assert row.complete_calls == len(calls) == row.retained + len(lost)
+            assert row.complete_down == (calls.lean < 0).sum()
+            assert row.down_retained == row.complete_down - (calls.loc[lost].lean < 0).sum()
+            close(row.live_gate, now.rule_sd/2)
+            if pd.isna(row.input_z):
+                assert row.series == "dallas" and pd.isna(row.live_raw_without)
+                continue
+            n = group.input_z.count()
+            pulse = (group.input_z.sum() - row.input_z) / (n - 1)
+            close((row.target_mean + row.target_sd * pulse - now.base)/4, row.live_raw_without)
+    assert set(x[(x.live_raw_without >= -x.live_gate)].series) == {"philly"}
+    print(f"Checked {len(x)} regional input sensitivities against original calls and live means.")
+
+
 def times():
     clocks = read("input_clocks")
     assert (clocks.min_lead_hours>0).all()
@@ -202,6 +231,7 @@ if __name__=="__main__":
     args = p.parse_args()
     fdr_and_scores()
     records_and_scenarios()
+    attribution()
     times()
     if args.replay:
         for name in ("scores","grades","placebo","calibration","thin_cases"):

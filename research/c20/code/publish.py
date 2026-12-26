@@ -103,7 +103,9 @@ def build():
                 return result
             same = us.loc[idx+(label(side),)]
             result["same_direction"] = {k:same[k] for k in
-                ("right_n","right_med","wrong_n","wrong_med","pre_positive","pre_n","ordinary_med")}
+                ("right_n","right_med","wrong_n","wrong_med","pre_positive","pre_n","ordinary_med",
+                 "right_excess_n","right_excess_med","right_excess_positive",
+                 "wrong_excess_n","wrong_excess_med","wrong_excess_positive")}
         return result
 
     def model(key):

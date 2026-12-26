@@ -85,12 +85,26 @@ def chicago(panel, ledger):
         np.testing.assert_allclose(((implied-q.base)/4)[good],q.raw[good],rtol=1e-7,atol=1e-9)
         columns = list(levels.columns)
         live = q.iloc[-1]
+        # Attribution on the original decisions with every input present.
+        # Hold scales, threshold, survey and sample fixed. No recutting
+        # history, scoring new predictions or searching the omitted sets.
+        complete = good & y.notna() & q.lean.ne(0) & scores.notna().all(axis=1)
+        below = complete & q.lean.lt(0)
         for label in columns:
             history = levels[label].dropna() if pd.isna(levels[label].iloc[-1]) else levels[label].iloc[:-1].dropna()
             history = history.iloc[-60:]
+            reduced = (mu + sigma*scores.drop(columns=label).mean(axis=1) - q.base)/4
+            retain = q.lean*reduced > q.rule_sd/2
+            unavailable = pd.isna(scores[label].iloc[-1])
             detail.append(dict(release=release,model=name,series=label,n=len(history),past_mean=history.mean(),
                 past_sd=history.std(),current=levels[label].iloc[-1],input_z=scores[label].iloc[-1],
-                target_mean=mu.iloc[-1],target_sd=sigma.iloc[-1]))
+                target_mean=mu.iloc[-1],target_sd=sigma.iloc[-1],
+                live_raw_without=np.nan if unavailable else reduced.iloc[-1],
+                live_gate=live.rule_sd/2,complete_calls=int(complete.sum()),
+                retained=int((complete&retain).sum()),complete_down=int(below.sum()),
+                down_retained=int((below&retain).sum()),
+                median_abs_raw_shift=(q.raw-reduced)[complete].abs().median(),
+                lost_call_periods=" ".join(q.index[complete&~retain])))
         names = scores.apply(lambda r:"+".join(r.dropna().index),axis=1)
         names = names.loc[good & y.notna() & q.lean.ne(0)]
         now = "+".join(scores.iloc[-1].dropna().index)

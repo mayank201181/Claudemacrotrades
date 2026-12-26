@@ -9,6 +9,7 @@ import pandas as pd
 from markets import (ASSETS, D, H, KEYS, MARKET, NY, TABLES, ZONES, clock,
                      close_info, daily, exact, load_events, local_day, move, side, sign_for)
 from markets_data import Tape
+from markets_sources import EVENTS
 
 
 def synthetic():
@@ -114,10 +115,63 @@ def validate_stats(events, x):
     assert strict.loc[strict.pair_clear, 'ordinary_start'].notna().all()
 
 
+def published_calls(events):
+    """Cross-check market windows using the committed walk, even on a clean clone."""
+    names = pd.read_csv(TABLES / 'grades.csv')[['release','benchmark','model']]
+    names = names[~names.model.str.endswith('_revised')]
+    history = pd.read_csv(TABLES / 'walk.csv', parse_dates=['time_utc'])
+    key = KEYS + ['model']
+    scope = events[KEYS].drop_duplicates().merge(names, on=['release','benchmark'])
+    # The public walk starts on each rule's first eligible date. Earlier
+    # windows count toward event medians but cannot have a directional call.
+    x = scope.merge(history[key + ['lean','surprise']], on=key, how='left', validate='1:1')
+    x['lean'] = x.lean.fillna(0).astype(int)
+    if EVENTS.exists():
+        raw = x.merge(load_events(), on=key, how='left', validate='1:1', suffixes=('', '_source'))
+        assert (raw.lean == raw.lean_source).all()
+        active = raw.lean.ne(0)
+        np.testing.assert_allclose(raw.surprise[active],raw.surprise_source[active])
+    return x
+
+
+def check_pairs(events, x):
+    # Independent signed pair differences for every quoted US split.
+    filters = pd.read_csv(TABLES / 'market_us_overlap.csv', parse_dates=['time_utc'])
+    z = events[events.horizon.eq('60m') & events.release.str.startswith('us_')]
+    z = z.merge(filters[KEYS + ['asset','event_clear','pair_clear']], on=KEYS + ['asset'],
+                validate='1:1', how='left')
+    assert z.event_clear.notna().all()
+    z = z.merge(x[x.lean.ne(0)], on=KEYS)
+    z['diff'] = (z.change - z.ordinary)*z.lean*z.polarity
+    z['right'] = np.sign(z.surprise)*z.lean
+    columns = MARKET + ['model']
+    results = pd.read_csv(TABLES / 'market_us_directions.csv').set_index(columns + ['sample','side'])
+    assert results.index.is_unique
+    count = 0
+    for key, group in z.groupby(columns):
+        for sample in ['full','event_clear','pair_clear']:
+            g = group if sample == 'full' else group[group[sample]]
+            for tag, h in [('both',g),('above',g[g.lean>0]),('below',g[g.lean<0])]:
+                if not len(h):
+                    continue
+                row = results.loc[key + (sample,tag)]
+                count += 1
+                if sample != 'full':
+                    h = h[h.pair_clear]
+                for label, outcome in [('right_excess',1), ('wrong_excess',-1)]:
+                    v = h.loc[h.right.eq(outcome),'diff'].dropna()
+                    assert len(v) == row[label + '_n']
+                    assert int((v > 0).sum()) == row[label + '_positive']
+                    assert int((v == 0).sum()) == row[label + '_flat']
+                    assert np.isclose(median(v) if len(v) else np.nan, row[label + '_med'], equal_nan=True)
+    assert count == len(results)
+    print(f'Checked {count} US ordinary-hour comparisons on matched dates.')
+
+
 def main():
     synthetic()
     data = pd.read_csv(TABLES / 'market_events.csv', parse_dates=['time_utc'])
-    x = load_events()
+    x = published_calls(data)
     validate_intervals(data)
     extra = pd.read_csv(TABLES / 'market_without_survey.csv', parse_dates=['time_utc'])
     validate_intervals(extra)
@@ -131,6 +185,7 @@ def main():
             if len(sample):
                 assert np.isclose(median(abs(sample.change)), counts.loc[key, tag + "_abs"])
     validate_stats(data, x)
+    check_pairs(data, x)
     print(f'Checked {len(data)} market rows, {data.release.nunique()} releases, clocks and conditional medians.')
 
 

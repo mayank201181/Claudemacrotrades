@@ -7,7 +7,7 @@ The information cutoff is **26 Dec 2026, 12:55 Singapore**. The week runs from 2
 | Use | Files |
 |---|---|
 | Current week | [Brief](brief.md), [JSON](leans.json), [all live models](tables/live_models.csv), [current inputs](tables/live_inputs.csv), [thresholds](tables/breakpoints.csv) |
-| Monday ahead of Chicago | [Dallas scenarios](tables/chicago_scenarios.csv), [components](tables/regional_inputs.csv), [observed input sets](tables/regional_coverage.csv), [calculator](code/update_week.py) |
+| Monday ahead of Chicago | [Dallas scenarios](tables/chicago_scenarios.csv), [components and sensitivity](tables/regional_inputs.csv), [observed input sets](tables/regional_coverage.csv), [calculator](code/update_week.py) |
 | Research record | [Fifteen findings](codex_research.json), [frozen plan](frozen.md), [rule list](code/rules.json), [summary scores](tables/scorecard.csv), [every split](tables/scores.csv), [small samples](tables/thin_cases.csv), [pooled tests](tables/placebo.csv) |
 | Dated sources | [Japan, China and US](asia_notes.md), [Korea and India](krin_notes.md), [market data](market_notes.md), [source conflicts](tables/exceptions.csv) |
 | Prices | [Above, below and near](tables/market_summary.csv), [right, wrong and pre-release drift](tables/market_leans.csv), [holidays](tables/market_holiday.csv), [individual windows](tables/market_events.csv) |
@@ -31,6 +31,8 @@ The information cutoff is **26 Dec 2026, 12:55 Singapore**. The week runs from 2
 
 **Data repairs after freezing.** Forecasts were filled only where missing. Initial headlines supersede later actuals in the staged extracts. The initial US regional panel had a ten-month hole in both Dallas and Kansas City and sparse Dallas forecasts. [Contemporaneous captures](tables/regional_clocks.csv) restore the ten observations apiece and twelve pre-release Dallas forecasts including three existing print dates. The [source manifest](code/regional_sources.csv) fixes every snapshot to a digest. The [US audit](tables/us_first_prints.csv) corrects the 10 December claims first issue and two prior ADP paces. The [Japanese](tables/asia_first_prints.csv), [Korean](tables/krin_korea_releases.csv) and [Indian](tables/krin_india_releases.csv) checks identify print differences and survey sources. All scores and market windows were rerun on the final common panel.
 
+**Input sensitivity.** In [regional inputs](tables/regional_inputs.csv), each row removes the named contribution from the cross-sectional average, leaving the other inputs equally weighted. The original scales, survey and threshold stay fixed. **Retained** counts existing calls with all inputs observed whose direction still clears that threshold. **Down retained** is the corresponding subset for below calls. **Lost call periods** gives the reference months of the exceptions. The last calculation on current data omits each available input in turn and leaves pending Dallas blank. There are no new accuracy scores or alternative selections.
+
 **Source order and clocks**
 
 1. Use [ForexFactory](https://github.com/amedrycki/ForexFactoryScraper/blob/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv) first on covered events. Raw time is UTC. The [Investing archive](https://github.com/omarbesbes/Economic-Calendar-Scraper-Investing.com/tree/6e6b463ef1b3db163203d3d8ea08e0676de7f8ff) uses fixed UTC−04, including winter. [Comparisons](tables/crosscheck.csv) and [disputed clocks](tables/market_disputed.csv) cover the overlap. [Survey sensitivity](tables/survey_sensitivity.csv) keeps original decisions, prints and corrections fixed on paired dates with matching prints and clocks within 15 minutes. It changes only the comparison forecast. It is a diagnostic with no new selection or p-value.
@@ -43,11 +45,12 @@ The information cutoff is **26 Dec 2026, 12:55 Singapore**. The week runs from 2
 
 The [standalone engine](code/lean_engine.py) needs Python, NumPy and pandas. The weekly data adapters also use the [tested dependencies](code/requirements.txt) on Python 3.12. Use timezone-qualified input timestamps. Calendar sources stay in the ignored local cache. Public data and the pinned git objects are needed for a fresh raw-input build. No raw calendar dump is redistributed.
 
-**No-download checks and scenarios** work from this directory with the repository files alone. The calculator itself uses only the standard library. The example values are scenarios. It prints JSON to stdout and never changes the archive.
+**No-download checks and scenarios** work from this directory with the repository files alone. The market check reconstructs all calls from the published walk and verifies 422 US conditional comparisons against the event ledger. The calculator itself uses only the standard library. The example values are scenarios. It prints JSON to stdout and never changes the archive.
 
 ```sh
 python -B code/test_engine.py
 python -B code/check.py
+python -B code/markets_check.py
 python -B code/update_week.py us_chicago --survey 55.9 --dallas 6.5
 python -B code/update_week.py us_chicago --survey 56.6 --dallas 29.6
 ```

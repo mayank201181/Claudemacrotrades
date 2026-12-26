@@ -84,6 +84,15 @@ def direction(z, models):
                     row.update(stats(v, name))
                     row[name + '_positive'] = int(v.gt(0).sum())
                     row[name + '_flat'] = int(v.eq(0).sum())
+                # Subtract the ordinary change within each pair before
+                # summarising. Positive = a larger move in the call direction.
+                paired = h if sample == 'full' else h[h.pair_clear]
+                gap = paired.post - paired.match
+                for label2, v in [('right_excess', gap[paired.result > 0]),
+                                  ('wrong_excess', gap[paired.result < 0])]:
+                    row.update(stats(v, label2))
+                    row[label2 + '_positive'] = int(v.gt(0).sum())
+                    row[label2 + '_flat'] = int(v.eq(0).sum())
                 outputs.append(row)
     csv_out(pd.DataFrame(outputs), 'us_directions')
 

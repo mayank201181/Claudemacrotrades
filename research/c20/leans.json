@@ -649,7 +649,13 @@
         "wrong_med": 0.5,
         "pre_positive": 19,
         "pre_n": 28,
-        "ordinary_med": -1.0
+        "ordinary_med": -1.0,
+        "right_excess_n": 25,
+        "right_excess_med": 3.0,
+        "right_excess_positive": 18,
+        "wrong_excess_n": 16,
+        "wrong_excess_med": 3.5,
+        "wrong_excess_positive": 10
       }
     },
     "inputs": [
@@ -719,7 +725,13 @@
             "wrong_med": 0.5,
             "pre_positive": 19,
             "pre_n": 28,
-            "ordinary_med": -1.0
+            "ordinary_med": -1.0,
+            "right_excess_n": 25,
+            "right_excess_med": 3.0,
+            "right_excess_positive": 18,
+            "wrong_excess_n": 16,
+            "wrong_excess_med": 3.5,
+            "wrong_excess_positive": 10
           }
         },
         "sensitivity": {
@@ -816,7 +828,13 @@
             "wrong_med": 1.0,
             "pre_positive": 12,
             "pre_n": 17,
-            "ordinary_med": 0.5
+            "ordinary_med": 0.5,
+            "right_excess_n": 13,
+            "right_excess_med": 3.0,
+            "right_excess_positive": 7,
+            "wrong_excess_n": 11,
+            "wrong_excess_med": 0.0,
+            "wrong_excess_positive": 5
           }
         },
         "sensitivity": {
@@ -991,7 +1009,13 @@
             "wrong_med": -3.0,
             "pre_positive": 17,
             "pre_n": 29,
-            "ordinary_med": 1.0
+            "ordinary_med": 1.0,
+            "right_excess_n": 24,
+            "right_excess_med": 1.0,
+            "right_excess_positive": 13,
+            "wrong_excess_n": 5,
+            "wrong_excess_med": -2.0,
+            "wrong_excess_positive": 1
           }
         },
         "sensitivity": {
@@ -1265,7 +1289,13 @@
             "wrong_med": -1.5,
             "pre_positive": 20,
             "pre_n": 39,
-            "ordinary_med": 2.0
+            "ordinary_med": 2.0,
+            "right_excess_n": 25,
+            "right_excess_med": -1.0,
+            "right_excess_positive": 12,
+            "wrong_excess_n": 14,
+            "wrong_excess_med": -4.0,
+            "wrong_excess_positive": 5
           }
         },
         "sensitivity": {
