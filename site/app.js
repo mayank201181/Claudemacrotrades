@@ -211,7 +211,7 @@
       $('#themesBody').innerHTML = `<div class="card empty">Signed in as ${esc(data.session.user.email)}, but this account is not on the allow-list.</div>`;
       return;
     }
-    syncChrome(); render();
+    syncChrome(); samePlace(); render();
   }
   // Countries share link: a visitor types a name once per device (no password); the name shows top left
   // and each open is logged for the owner (dash_country_visit). Not security, just who is looking.
@@ -313,7 +313,7 @@
       try { state.index = await rpc('dash_index'); indexAt = Date.now(); } catch (e) {
         $('#themesBody').innerHTML = '<div class="card empty">This link is not active.</div>'; return;
       }
-      syncChrome(); render(); return;
+      syncChrome(); samePlace(); render(); return;
     }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
     // The Trades link shows all three books (Gemini added 1 Dec 2026); the other links have no Gemini view.
@@ -328,7 +328,7 @@
     }
     shareReady = SHARE === 'trades' || SHARE === 'grok';
     indexAt = Date.now();
-    syncChrome(); render();
+    syncChrome(); samePlace(); render();
   }
   $('#loginForm').onsubmit = async (e) => {
     e.preventDefault();
@@ -374,33 +374,120 @@
   }
   const refreshAfter = 10 * 60000;
   let indexAt = 0, refreshing = false, shareReady = false, indexFailed = false;
+  // ---------- the reader's place (place.js; owner's ask, 26 Dec 2026) ----------
+  // While he is part way down a page, a refresh never replaces it under him: an unchanged page is left alone, a new or
+  // changed one is offered at the foot of the screen, and a failed read says so there. At the top it opens by itself.
+  const Place = window.MacroDeskPlace;
+  const viewKey = () => [state.tab, state.model, state.tab === 'grok' ? grokView : '', state.tab === 'trades' ? `${state.tview}/${state.sub}` : ''].join('|');
+  let calm = null; // the view a background refresh is reading for, until he taps something
+  const still = () => !!calm && calm === viewKey();
+  document.addEventListener('click', () => { calm = null; }, true);
+  document.addEventListener('change', () => { calm = null; }, true);
+  let placeNote = null;
+  function offer(text, label, go) {
+    placeNote?.box.remove();
+    const box = document.createElement('div');
+    box.className = 'place-note'; box.setAttribute('role', 'status');
+    box.innerHTML = `<span>${esc(text)}</span> <button type="button" class="primary">${esc(label)}</button> <button type="button" class="ghost" aria-label="Close">✕</button>`;
+    const [yes, no] = box.querySelectorAll('button');
+    yes.onclick = () => { clearOffer(); go(); };
+    no.onclick = () => clearOffer();
+    document.body.appendChild(box);
+    placeNote = { box, key: viewKey() };
+  }
+  function clearOffer() { placeNote?.box.remove(); placeNote = null; }
+  const offerPage = (d, changed, open) => offer(`${changed ? 'Updated' : 'New'} page for ${dayLabel(d)} is ready.`, 'Open', () => { Place.drop(); window.scrollTo(0, 0); open(); });
+  // After a reload of the same visit: the day, version and small tab he had open. A newer day opens at its top.
+  function samePlace() {
+    const old = Place?.begin({ view: viewKey, more: () => {
+      const family = feedTab(), fs = family ? feedState[feedView(family)] : null;
+      const d = family ? fs?.date : onThemes() ? state.date : null, first = family ? fs?.index?.[0]?.d : datesFor(state.model)[0];
+      return { d, older: !!d && !!first && d < first, source: fs?.source || null, mail: dayPages.shown, part: window.MacroDeskThemes?.keep(), notes: notesOpen, layout, effort };
+    } });
+    if (!old) return;
+    const family = feedTab(), newest = ownThemes() ? newestPage(state.model) : null;
+    if (old.d && !old.older && newest && newest !== old.d) { Place.drop(); return; }
+    window.MacroDeskThemes?.keep(old.part);
+    notesOpen = !!old.notes; layout = old.layout || null; effort = old.effort || '';
+    if (family) feedState[feedView(family)] = { index: null, date: old.older ? old.d : null, source: old.source, rows: {} };
+    else if (onThemes() && old.older) state.date = old.d;
+    if (old.mail) dayPages = { model: state.model, shown: old.mail };
+    syncChrome();
+  }
+  // The feed on screen, checked without touching it.
+  async function quietFeed(family) {
+    const view = feedView(family), fs = feedState[view], mine = inView(family), my = seq;
+    const active = () => my === seq && feedTab() === family && feedView(family) === view;
+    const was = fs?.date || fs?.index?.[0]?.d;
+    if (!was || (!fs.rows[was] && !listOf(family, was))) return renderFeed(family, true);
+    const print = (rows) => JSON.stringify([...rows.map((x) => JSON.stringify([x.source, x.subject, x.intro, x.sections])), listOf(family, was)?.built_at || ''].sort());
+    const newest = (index) => [...index, ...(SHARE ? [] : sourceLists || []).filter((x) => x.family === family)].map((x) => x.d).sort().pop();
+    const before = print(fs.rows[was] || []), first = newest(fs.index);
+    try {
+      const [next, got] = await Promise.all([rpc('dash_feed_index', { p_family: family }), rpc('dash_feed', { p_family: family, p_d: was }), LISTED.includes(family) ? readLists(true) : null]);
+      if (!active()) return;
+      if (!Array.isArray(next) || !Array.isArray(got)) throw new Error();
+      const index = next.filter((x) => markDay(x?.d) && x.d <= sgtToday() && (view === family || (Array.isArray(x.sources) && x.sources.some(mine))));
+      const rows = got.filter((x) => x?.source && (!x.d || x.d === was) && (!x.family || x.family === family) && mine(x.source));
+      if (view !== family) { feedIndex = next; syncChrome(); }
+      const last = newest(index), later = was === first && last > was;
+      if (later || print(rows) !== before) {
+        const open = () => { if (later) fs.date = null; dayPages.shown = ''; renderFeed(family, true); };
+        if (still()) offerPage(later ? last : was, !later, open); else open();
+        return;
+      }
+      Object.assign(fs, { index, at: Date.now(), rows: { [was]: rows } });
+      if (family !== 'deepdive') delivery(family, index, was, rows, active, fs.title || '');
+    } catch {
+      if (active()) { fs.at = 0; if (still()) keepPage(); else failedRead('feed', () => renderFeed(family, true)); }
+    }
+  }
+  // A read that failed while he is reading leaves the page and says that it could not be checked.
+  function keepPage() {
+    offer(`Could not check for updates at ${sgtTime(Date.now()).slice(11, 16)} SGT. This is the page as loaded before.`, 'Retry', () => { indexAt = 0; refreshIndex(true); });
+    placeNote.failed = true;
+  }
+
   async function refreshIndex(resume = false) {
     // Standalone Trades and Grok shares have no dash_index. Wait for their own gate.
     if (document.hidden || refreshing || (!state.index && !shareReady)) return;
     if (Date.now() - indexAt < (resume ? 60000 : refreshAfter)) return;
     refreshing = true;
+    calm = Place?.reading() ? viewKey() : null;
+    if (placeNote?.failed) clearOffer();
     try {
       if (state.index) {
         try {
           clearDeskCache();
+          const pageKey = () => { const p = state.date && pageOn(state.model, state.date); return p ? `${p.effort}/${p.built_at}` : ''; }, oldPage = pageKey();
           const latest = datesFor(SHARE ? state.model : pageModel())[0], [next] = await Promise.all([rpc('dash_index'), loadPages()]);
           if (!Array.isArray(next?.digests)) throw new Error();
-          if (state.date === latest) state.date = null;
+          const onLatest = state.date === latest, keep = still() && onThemes() && !feedTab();
+          if (onLatest && !keep) state.date = null;
           state.index = next;
           indexFailed = false;
           syncChrome();
+          if (keep) {
+            const now = datesFor(state.model)[0], later = onLatest && now !== latest;
+            if (later || pageKey() !== oldPage) {
+              offerPage(later ? now : state.date, !later, () => { if (later) state.date = null; renderThemes(); });
+              indexAt = Date.now();
+              return;
+            }
+          }
         } catch {
           indexFailed = true;
           // A failed index must not suppress independent book and feed refreshes.
           if (onThemes() && !feedTab()) {
             delivery('digest', null, null, [], () => false, 'Edition list unavailable · showing previous view');
+            if (still()) keepPage();
             return;
           }
         }
       }
       indexAt = Date.now();
       const feed = feedTab();
-      if (feed) await renderFeed(feed, true);
+      if (feed) await (still() ? quietFeed(feed) : renderFeed(feed, true));
       else if (onThemes()) await renderThemes();
       else if (state.tab === 'trades') await renderTrades();
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
@@ -408,7 +495,7 @@
       else if (state.tab === 'next48') await renderNext48();
       else if (grokLive()) await renderGrok();
     } finally {
-      refreshing = false;
+      refreshing = false; calm = null;
     }
   }
   document.addEventListener('visibilitychange', () => refreshIndex(true));
@@ -416,6 +503,7 @@
   setInterval(refreshIndex, 5 * 60000);
 
   function failedRead(tab, retry) {
+    if (still()) { keepPage(); return; }
     const body = $('#'+tab+'Body');
     body.innerHTML = `<div class="card empty" role="alert">Could not load ${tab} at ${sgtTime(Date.now())}. <button id="retry-${tab}">Retry</button></div>`;
     $('#retry-'+tab).onclick = retry;
@@ -429,6 +517,7 @@
   let dayPages = { model: '', shown: '' }, shownModel = '', notesOpen = false;
   const mailTime = (r) => sgtTime(r.sent_at).slice(11);
   function syncChrome() {
+    if (placeNote && placeNote.key !== viewKey()) clearOffer();
     // A browser may still have a button saved that is gone or that this tab does not have.
     if (!SHARE) state.model = ownThemes() ? pageModel() : state.book;
     else if (!BOOKS.includes(state.model)) state.model = 'fable';
@@ -826,6 +915,7 @@
 
   async function renderFeed(family, force = false) {
     if (feedTab() !== family) return; // a previous family's date control may still be settling
+    clearOffer();
     const my = ++seq;
     const view = feedView(family), mine = inView(family);
     const fs = (feedState[view] ||= { index: null, date: null, source: null, rows: {} });
@@ -903,7 +993,8 @@
       parts = [old || parts[0]];
     }
     const listed = src === 'antigravity' ? ` · on the dashboard since ${sgtTime(list.built_at)}` : Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
-    delivery(family, fs.index, key, rows, active, `Viewing ${SOURCE_NAME[src] || src} · ${key}${listed}`);
+    fs.title = `Viewing ${SOURCE_NAME[src] || src} · ${key}${listed}`;
+    delivery(family, fs.index, key, rows, active, fs.title);
     if (src === 'antigravity') {
       try {
         const kept = list.payload || (list.payload = await rpc('dash_source_list', { p_family: family, p_d: key }));
@@ -1105,6 +1196,7 @@
 
   async function renderThemes() {
     const my = ++seq;
+    if (!still()) clearOffer();
     const active = () => my === seq && onThemes() && !feedTab();
     const status = (g, title) => delivery('digest', editionList(), g || title ? state.date : null, g ? [g] : [], active, title);
     $('#digestMeta').textContent = '';
@@ -1126,7 +1218,7 @@
       renderThemes();
     }; });
     if (showPage) return renderPage(page, layouts, bindLayouts, status, active);
-    $('#themesBody').innerHTML = '<div class="muted">Loading…</div>';
+    if (!still()) $('#themesBody').innerHTML = '<div class="muted">Loading…</div>';
     let g;
     try {
       g = await rpc('dash_digest', { p_model: state.model, p_d: state.date });
@@ -1237,20 +1329,22 @@
   async function renderTrades() {
     const my = ++seq;
     const active = () => my === seq && state.tab === 'trades';
-    $('#freshness').textContent = '';
-    $('#tradeMeta').textContent = '';
-    $('#analytics').innerHTML = '';
-    if ($('#scorecard')) $('#scorecard').innerHTML = '';
-    if ($('#annualBridge')) $('#annualBridge').textContent = '';
-    if ($('#periodNote')) $('#periodNote').textContent = '';
-    $('#tradesBody').innerHTML = '<div class="muted">Loading…</div>';
+    if (!still()) {
+      $('#freshness').textContent = '';
+      $('#tradeMeta').textContent = '';
+      $('#analytics').innerHTML = '';
+      if ($('#scorecard')) $('#scorecard').innerHTML = '';
+      if ($('#annualBridge')) $('#annualBridge').textContent = '';
+      if ($('#periodNote')) $('#periodNote').textContent = '';
+      $('#tradesBody').innerHTML = '<div class="muted">Loading…</div>';
+    }
     let full;
     try {
       full = await rpc('dash_trades', { p_model: state.model });
       if (!Array.isArray(full?.trades)) throw new Error();
     } catch {
       if (active()) {
-        $('#tradeDate').innerHTML = '';
+        if (!still()) $('#tradeDate').innerHTML = '';
         failedRead('trades', renderTrades);
       }
       return;
@@ -1379,7 +1473,7 @@
   // Next 48h (owner's ask 19 Dec 2026): the Fable edition's RADAR (SGT) section, out of the email and onto its own tab.
   async function renderNext48() {
     const el = $('#scoresBody');
-    el.innerHTML = '<div class="muted">Loading…</div>';
+    if (!still()) el.innerHTML = '<div class="muted">Loading…</div>';
     const e = DESK_OK() ? await deskLatest('fable', sgtToday()) : null;
     if (state.tab !== 'next48') return;
     const h = sectionHtml(e, /^RADAR/i);
@@ -2393,7 +2487,7 @@
 
   async function renderScores(tab, force = false) {
     const body = $('#scoresBody');
-    body.innerHTML = '<div class="muted">Loading…</div>';
+    if (!still()) body.innerHTML = '<div class="muted">Loading…</div>';
     const my = ++seq, active = () => my === seq && state.tab === tab;
     const key = tab === 'voices' ? `voices:${vscope()}` : tab;
     if (force || !scoreCache[key] || Date.now() - scoreCache[key].at >= refreshAfter) {
