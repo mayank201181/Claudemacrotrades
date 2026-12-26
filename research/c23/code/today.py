@@ -294,7 +294,8 @@ def card(row, number=""):
     name = row["name"]
     if row["asset_class"] == "Fund" and row["market"] not in name:
         name = f'{row["market"]} ({name})'
-    title = f'### {number}{name} · Day {day}{tag} near the one-year {end} · {outside}'
+    from card_pages import link
+    title = f'### {number}[{name}]({link(row["market"])}) · Day {day}{tag} near the one-year {end} · {outside}'
     full, since = row["groups"], row["since_2000"]["groups"]
     sources = providers(full, row["source"])
     line = f"**Shorter stays** · {count_line(full)}"
@@ -357,7 +358,7 @@ def cards(doc):
               "The year marks the start of each sample. One count means the history starts in 2000 or later. "
               "The calendar comparison starts on 24 December or the next session within seven days "
               "in each prior year. † marks an age or count that relies on at least one daily range estimated from closing moves.", "",
-              "[All dates and endings](today.json) · [Ten checks](card_checks.md) · [Market sources](data_sources.csv) · [Study](verdict.md)", ""]
+              "[All cards](card_index.md) · [Silver detail](silver.md) · [Full data](today.json) · [Ten checks](card_checks.md) · [Market sources](data_sources.csv) · [Study](verdict.md)", ""]
     return "\n".join(lines)
 
 
