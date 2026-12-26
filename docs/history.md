@@ -12,6 +12,27 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+### 26 Dec 2026: Attention becomes Watch, and a two-year study of what moves on which release
+
+The owner asked for a page of the next two days' releases with the markets each one usually moves, and for the big tab
+to be called Watch, next to Movers. The rename went live the same evening (PR #1088, Codex clear, order read on the live
+page; the signed-in page was not opened and `health.json` was not compared).
+
+The study covers 92 release types and 769 release and market pairs. The size of the move from the last price before the
+release to 24 trading hours later is divided by that market's own ordinary move at the same hour, over the last two
+years; the same pairs were checked on daily closes from 2010 to 2024 (Fed H.10 and ECB rates for currencies). The two
+periods agree (correlation 0.47 across all pairs), but only 0.29 to 0.36 inside one release, so which releases matter
+is firmer than the exact order of the three markets. 19 types are clear movers, 35 show some reaction and 38 none. The
+clearest are the RBNZ, the Fed, US payrolls, the SNB, Australian jobs, the BoC and the Riksbank; most mid-tier data
+(US claims, JOLTS, durables, China activity, IFO, ZEW) add nothing that can be measured over a day.
+
+"Critical levels" were tested on the 21 biggest releases since 2010 (8,112 pairs). Moves were 11% larger than usual
+near a 52-week high or low (range 5 to 17) and 13% larger with RSI above 70 or below 30 (6 to 18); the 50-day and
+200-day averages added nothing. Ordinary days near those levels are larger by about as much, so the extra belongs to
+the stretched market and not to the release.
+
+Data trap: Yahoo's daily FX rows sit a day late and the lag changed over the years, so they were not used.
+
 ### 25 Dec 2026: the live Grok tab
 
 The owner asked for every Grok email of the day on the dashboard as it arrives, newest first, in a small main tab after Movers,
