@@ -91,19 +91,22 @@ def prepricing(y):
 
 def fading():
     x=read('rounding_events')
-    x=x[x.release.ne('gdp')&x.bucket.ne('missing')]
+    x=x[x.bucket.ne('missing')]
     q=read('market_events')
     q=q[q.asset.isin(['TU','TY','TNX'])]
     a=x.merge(q,on='time_utc')
     other={'core_m':'headline_m','headline_m':'core_m','core_y':'core_m','headline_y':'headline_m',
-           'pce_m':'pce_y','pce_y':'pce_m'}
+           'pce_m':'pce_y','pce_y':'pce_m','gdp':'deflator'}
     companion=x.set_index(['release','time_utc']).surprise.to_dict()
-    a['companion']=[companion.get((other[r.release],r.time_utc),np.nan) for r in a.itertuples()]
+    prices=read('gdp_concurrent').query('item=="deflator"')
+    companion.update({('deflator',r.time_utc):r.surprise for r in prices.itertuples()})
+    a['companion_name']=a.release.map(other)
+    a['companion']=[companion.get((r.companion_name,r.time_utc),np.nan) for r in a.itertuples()]
     a['agree']=np.select([a.companion.isna(),a.companion.eq(0),a.surprise*a.companion>0],
                          ['missing','flat','same'],default='other')
     b=a[a.bucket.ne('exact')].copy()
     b=orient(b,np.sign(b.surprise),['m30','m60','eod'])
-    save(b[ID+['asset','bucket','surprise','true_gap','companion','agree','m30','m60','eod']],'yield_event_paths')
+    save(b[ID+['asset','bucket','surprise','true_gap','companion_name','companion','agree','m30','m60','eod']],'yield_event_paths')
     rows=[]
     for (release,asset,bucket),g in b.groupby(['release','asset','bucket']):
         for w in ['m30','m60']:

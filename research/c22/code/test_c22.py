@@ -136,6 +136,13 @@ class DataChecks(unittest.TestCase):
         self.assertEqual((y.n,y.model,y.poll,y.true_poll,y.right,y.wrong,y.on_poll),(31,2,29,26,2,8,21))
         r=read('rounding_counts').query('part=="full" and release!="gdp"')
         self.assertEqual((r.off_poll.sum(),r.within_half.sum()),(641,0))
+        paths=read('yield_event_paths')
+        self.assertEqual(set(paths.release.unique()),set(ORDER))
+        g=paths.query('release=="gdp" and bucket=="boundary"')
+        self.assertEqual(set(g.asset),{'TU','TY'})
+        self.assertEqual(set(g.time_utc.dt.strftime('%Y-%m-%d')),{'2017-07-28'})
+        self.assertTrue(g.companion_name.eq('deflator').all())
+        self.assertTrue((g.m30<0).all() and (g.eod<g.m30).all())
         for value,label in [(.25,'within_half'),(.275,'boundary'),(.276,'other_tenth')]:
             self.assertEqual(rounding_class(.3,.2,value),label)
         self.assertEqual(rounding_class(.2,.2,.21),'exact')

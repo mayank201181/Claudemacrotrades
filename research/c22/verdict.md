@@ -102,6 +102,20 @@ Across the six correlated inflation labels, **zero of 641 off-poll prints** had 
 
 Signed for the realised surprise, with a Treasury price fall positive on upside data. The two medians use identical observations. A fade counts a smaller signed move by the close among initially aligned moves. In the boundary group TU faded 6/21, four reversing, and TY 8/20, six reversing. Starting at +60 gives 9/24 and 11/25. Restricting to a flat or reinforcing headline gives 5/20 and 6/18 at +30. The initial response is smaller. There is little evidence of systematic retracement. Of 75 exact core prints, 33 hid at least 0.025 pp. [All measures](tables/rounding_counts.csv) · [Matched paths](tables/yield_event_paths.csv) · [Fade definitions and counts](tables/yield_fade.csv)
 
+The table below uses the same near-boundary definition on all seven numbers. Each fade fraction uses only moves with the expected initial sign and a matched close. The labels overlap within release packets.
+
+| Target | Near boundary / off poll with precision | Matched TU / TY | TU fades after +30 | TY fades after +30 |
+|---|---:|---:|---:|---:|
+| CPI m/m | 26/125 | 26 / 26 | 4/13 | 3/12 |
+| Core CPI m/m | 40/127 | 40 / 40 | 6/21 | 8/20 |
+| CPI y/y | 37/129 | 36 / 36 | 9/20 | 10/20 |
+| Core CPI y/y | 26/107 | 24 / 24 | 5/15 | 5/12 |
+| Core PCE m/m | 43/84 | 40 / 40 | 9/21 | 9/19 |
+| Core PCE y/y | 21/69 | 21 / 21 | 3/6 | 3/6 |
+| Real GDP q/q SAAR | 1/49 | 1 / 1 | No initial alignment | No initial alignment |
+
+**The sole GDP boundary case depends on the survey source.** On 28 July 2017 the first estimate was 2.56771%, printed at 2.6%, against the specified FF poll of 2.5%. The [alternate survey](tables/alternate_polls.csv) was 2.6%. The [GDP price index](tables/gdp_concurrent.csv) missed by 0.3 pp. TU and TY prices rose 1.44 and 4.97 price bp by +30, reaching +4.33 and +26.12 by the close. Yields were already moving against the growth surprise. There is no initially aligned move to fade. Only 50 quarters have sufficient published precision for this exercise.
+
 ## GDPNow is a useful late check, with a different rates problem
 
 ![GDP surprises, frozen Atlanta calls and release responses since 2022](charts/atlanta.svg)
@@ -112,7 +126,7 @@ Signed for the realised surprise, with a Treasury price fall positive on upside 
 - The eight correct calls since 2022 came on 27 Jan, 28 Jul and 27 Oct 2022, 26 Jan, 27 Apr and 26 Oct 2023, 30 Apr 2025 and 30 Apr 2026. Removing 2020–21 from training narrows the filter and yields **15/15 on the same post-2021 window**, 20/25 across the full exclusion replay. Given the year-specific mix of surprises, the descriptive chance of these exact all-right patterns is 1.56% and 0.058%. The observations overlap. These are split descriptions without a new selection test. [Threshold path](tables/atlanta_gate.csv) · [Exact dates and chance](tables/split_paths.csv)
 - Five out of five large downside calls looks stronger than it is. Conditional chance was **18.75%**. Four out of four Q1 downside calls had 4.69% chance and q = 0.424. NY’s five active calls were all opposite, a 4.17% all-wrong pattern. No sign reversal or new filter follows. [All small cases](scorecard.md#small-samples-with-one-outcome-throughout)
 
-**How much depends on the poll supplier?** On 60 growth releases with a second poll, identical actual and identical clock, 22 surveys differed. Six would change the beat, exact or miss classification, including one outright reversal. Since 2022 four of 20 polls differed, yet **all 20 realised surprise signs agree**. That checks the labels behind the recent run. It does not guarantee that the same gaps would clear the gate. The scores use the frozen source order throughout. [Alternative survey by date](tables/alternate_polls.csv) · [All seven sensitivity counts](tables/survey_sensitivity.csv)
+**How much depends on the poll supplier?** On 60 growth releases with a second poll, identical actual and identical clock, 22 surveys differed. Six would change the beat, exact or miss classification, including one outright reversal on 29 April 2021. Since 2022 four of 20 polls differed, yet **all 20 realised surprise signs agree**. That checks the labels behind the recent run. It does not guarantee that the same gaps would clear the gate. The scores use the frozen source order throughout. [Alternative survey by date](tables/alternate_polls.csv) · [All seven sensitivity counts](tables/survey_sensitivity.csv)
 
 **Prices did not consistently follow either model.** From prior close to release, the raw Atlanta direction aligned with TY in 20/47, DX in 25/47, USDJPY in 28/50 and the S&P proxy in 23/50. Corresponding NY counts were 4/10, 6/10, 5/13 and 9/13. On nine Atlanta updates where date and rounded value matched an intraday calendar, the pre-release move aligned in 4/7 TY, 3/7 DX, 5/9 USDJPY and 2/9 S&P observations. These timestamps are proxies. [All updates](tables/gdp_follow.csv) · [Drift from dated inputs](tables/gdp_from_input.csv)
 
