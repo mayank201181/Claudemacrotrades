@@ -29,8 +29,8 @@ Signed-in readers can open available History charts. Share links never request p
 
 ## Coverage
 
-Examples below are source starts from the public 24 Dec 2026 Seasonality inventory and Yahoo daily
-histories. Each sheet reports the actual first close after joins and names source changes when known.
+Examples show the first closes in the [24 Dec 2026 Movers edition](https://github.com/mayank201181/Claudemacrotrades/tree/5b413bc27f84100b0073a620134b25728d41f84d/moves_history).
+Each sheet reports the actual first close after joins and names source changes when known.
 The first usable window, first σ and private chart can start later. Coverage varies with the edition.
 
 | Group | Sources and examples |
@@ -38,13 +38,14 @@ The first usable window, first σ and private chart can start later. Coverage va
 | FX | History, including earlier Fed H.10 or ECB fixings where available. USD/JPY 4 Jan 1971, EUR/USD 4 Jan 1999, USD/CNH 22 Apr 2014, CLP/COP/PEN 13 Dec 2024. |
 | FX crosses | Shared dates of the dollar pairs. AUD/JPY legs from 4 Jan 1971. The dollar index needs all six legs, from 4 Jan 1999. |
 | Equities | History indices, S&P 500 from 30 Dec 1927, Nikkei 225 from 5 Jan 1965. Yahoo adjusted funds, XLK from 22 Dec 1998. |
-| Bonds | Government yields and exchange settlements. US 10Y 2 Jan 1962, Japan 10Y 5 Jul 1986, Australia 3Y 3 Jan 1995, Germany 10Y 7 Aug 1997. |
-| Rates | Same-day yield differences for slopes and spreads. UK real yields and breakevens from 2 Jan 1985, US from 2 Jan 2003. DTCC swap histories start Dec 2024, USD 5Y SOFR on 3 Dec. Tenors without stored history use the recent reports only. |
+| Bonds | Government yields and exchange settlements. US 10Y 2 Jan 1962, Japan 10Y 5 Jul 1986, Australia 3Y 2 Sep 2013 and 10Y 3 Jan 1995, Germany 10Y 7 Aug 1997. |
+| Rates | Same-day yield differences for slopes and spreads. UK real yields and breakevens from 2 Jan 1985, US from 2 Jan 2003. DTCC swap histories begin in December 2024, including USD 5Y SOFR on 3 Dec 2024. Tenors without stored history use recent reports only. |
 | Credit | FRED offers about three years of spreads, including US IG and HY from 12 Dec 2023. Funds use Yahoo adjusted closes. |
-| Commodities | History front months, WTI 23 Aug 2000, Brent 30 Jul 2007, platinum 29 Oct 1997. Westmetall’s LME three-month tables start 2 Jan 2008 for aluminium, lead, nickel, tin and zinc. |
+| Commodities | History front months, WTI 23 Aug 2000, Brent 30 Jul 2007, platinum 29 Sep 2009. Westmetall’s LME three-month tables start 2 Jan 2008 for aluminium, lead, nickel, tin and zinc. |
 | Vol | History and Cboe indices, VIX from 2 Jan 1990. Extra indices use daily Yahoo adjusted closes, VVIX from 3 Jan 2007. |
 
-Keep the edition’s own series. For an older History prefix use the median ratio or difference on the
+Keep the edition’s own series. History prefixes start after the last gap longer than 30 calendar days,
+so the underlying archive can start earlier. Join an older prefix using the median ratio or difference on the
 latest 20 shared dates, requiring 10 and the existing agreement checks. Units follow the current row.
 Disputed or quarantined closes cannot be endpoints. Percentage returns require positive endpoints.
 A 1d move of at least 5σ that reverses by more than 80% the next session stays in the sample with “Check print”.
