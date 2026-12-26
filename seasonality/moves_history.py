@@ -1,8 +1,14 @@
 """Movers history. All close arrays and complete paths are private to this process."""
 from __future__ import annotations
 
+import base64
+import gzip
+import json
 import math
+import time
 from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
 from functools import lru_cache
 
 import numpy as np
@@ -155,3 +161,202 @@ def separate(start, ends):
             times += 1
             last = j
     return times
+
+
+# Five-point spacing through 90, one point through 100. No dates on the grid.
+GRID = (*range(0, 90, 5), *range(90, 101))
+
+
+def _number(x, places=3):
+    if x is None or not math.isfinite(x):
+        return None
+    y = round(float(x), places)
+    return int(y) if y.is_integer() else y
+
+
+def _summary(window, ends, forward):
+    """Days, separate times, then (median, completed, continued) for 1, 2 and 5 days."""
+    if not len(ends):
+        return []
+    out = [len(ends), separate(window.start, ends)]
+    signs = np.sign(window.move[ends])
+    for n in NEXT:
+        values = forward[n][ends]
+        complete = np.isfinite(values)
+        v = values[complete]
+        same = np.count_nonzero(signs[complete] * v > 0)
+        out.extend((_number(np.median(v)) if len(v) else None, len(v), int(same)))
+    return out
+
+
+def _table(window, band, ends, forward):
+    samples = np.abs(window.move[ends])
+    q = [] if len(ends) < MIN_RANK else [_number(x, 4) for x in np.percentile(samples, GRID)]
+    bins = band[ends]
+    return dict(b=[_summary(window, ends[bins == k], forward) for k in range(12)],
+                a=_summary(window, ends, forward) or [0, 0, *([None, 0, 0] * 3)], q=q)
+
+
+def _today(row, captured, excluded):
+    """The actual contract/print used by this edition, before display rounding."""
+    s, calendar, loose, _ = captured
+    raw = moves.measure(s, calendar, loose)
+    starts = moves.windows(s, calendar, loose)
+    if row["last"] != str(s.d[-1]) or row["unit"] != s.label:
+        raise ValueError("Row and captured closes disagree")
+    out = {}
+    for k, h in enumerate(moves.HORIZONS):
+        pair = raw[h]
+        if pair and not excluded.intersection((str(s.d[starts[h][0]]), row["last"])):
+            move, sigma = pair
+            if _number(move) == row["move"][k] and _number(sigma, 2) == row["sigma"][k]:
+                out[h] = pair
+    return out
+
+
+def detail(row, line, captured):
+    """Build one public sheet and its small table entry, using eligible past ends only."""
+    s = line.series
+    if str(s.d[-1]) != row["last"]:
+        raise ValueError("History does not end on this close")
+    excluded = line.doubt | line.quarantine
+    today = _today(row, captured, excluded)
+    d, windows, forward = measure_all(s, line.calendar, line.loose, unit=row["unit"], rolls=line.rolls,
+                                      excluded=excluded)
+    last = s.d[-1].astype(object)
+    starts = [int(d.searchsorted(np.datetime64(core.shift_year(last, years)))) if years else 0 for years in LOOKBACKS]
+    # Even if a bad endpoint was removed, the cutoff remains the actual row date.
+    stop = int(d.searchsorted(s.d[-1]))
+    days = d.astype(str)
+    price = row["unit"] == "%"
+    left = dict(doubt=len(line.doubt), quarantine=len(line.quarantine), roll=s.n - len(d),
+                price=int(np.count_nonzero(s.c <= 0)) if price else 0)
+    doc = dict(version=1, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"], asof=row["last"],
+               first=str(days[0]), source=list(line.source), left=left, chart=line.chart,
+               move=row["move"], sigma=row["sigma"], band=[], h=[])
+    rank = dict(first=doc["first"], last=row["last"], move=row["move"], p=[])
+    one = windows[1]
+    # Measure a retracement in the same units as the initial move, including a price's changed base.
+    retrace = forward[1] * (1 + one.move / 100 if price else 1)
+    check = (np.abs(one.sigma) >= 5) & (-np.sign(one.move) * retrace > .8 * np.abs(one.move))
+    for h in moves.HORIZONS:
+        current, z = today.get(h, (None, None))
+        doc["band"].append(int(bands(z)) if z is not None else None)
+        w, tables, ranks, events = windows[h], [], [], []
+        band = bands(w.sigma)
+        eligible = np.flatnonzero(np.isfinite(w.move[:stop]))
+        for start in starts:
+            ends = eligible[eligible.searchsorted(start):]
+            # Reuse identical tables on young contracts. Max still means all dates held.
+            if not tables or tables[-1]["a"][0] != len(ends):
+                table = _table(w, band, ends, forward)
+                p = percentile(w.move[ends], current)
+            tables.append(table)
+            # A displayed 90th or 99th must actually have reached that threshold.
+            ranks.append(None if p is None else math.floor(p))
+        for j in np.flatnonzero(np.abs(w.sigma[:stop]) >= 3):
+            events.append([str(days[j]), str(days[w.start[j]]), int(band[j]), _number(w.move[j]),
+                           _number(w.sigma[j], 2), *(_number(forward[n][j]) for n in NEXT), int(check[j])])
+        doc["h"].append(dict(tables=tables, events=events))
+        rank["p"].append(ranks)
+    return doc, rank
+
+
+# Limits apply to the actual bytes the artifact will publish, including any base64 wrapper.
+MAX_DETAIL = 60_000
+MAX_INDEX = 150_000
+MAX_TOTAL = 12_000_000
+EPOCH = date(1970, 1, 1)
+
+
+def _json(obj):
+    return json.dumps(obj, separators=(",", ":"), allow_nan=False, ensure_ascii=False).encode()
+
+
+def _packed(doc, scale):
+    """Store identical next moves once per event date, even if all five horizons qualify.
+
+    A row starts with calendar days since the previous event (initially 1970-01-01),
+    next 1/2/5 and the print flag. Each following quartet holds horizon*12+band,
+    calendar days back to the start, move and hundredths of sigma.
+    """
+    def tick(x):
+        return None if x is None else round(x * scale)
+
+    by_day = {}
+    for i, h in enumerate(doc["h"]):
+        for end, start, band, move, sigma, a, b, c, check in h["events"]:
+            day = date.fromisoformat(end)
+            if day not in by_day:
+                by_day[day] = [tick(a), tick(b), tick(c), check]
+            age = (day - date.fromisoformat(start)).days
+            by_day[day].extend((i * 12 + band, age, tick(move), round(sigma * 100)))
+    previous, packed = EPOCH, []
+    for day, values in sorted(by_day.items()):
+        packed.append([(day - previous).days, *values])
+        previous = day
+    return dict(doc, h=[dict(tables=h["tables"]) for h in doc["h"]], packed=packed, scale=scale)
+
+
+def encode(doc):
+    """JSON for short histories. Compress only derived data, never the private tape."""
+    raw = _json(doc)
+    if len(raw) <= 26_000:
+        return raw
+    for scale in (1000, 100):
+        packed = _json(_packed(doc, scale))
+        zipped = gzip.compress(packed, compresslevel=6, mtime=0)
+        body = _json(dict(version=1, id=doc["id"], asof=doc["asof"], gzip=base64.b64encode(zipped).decode("ascii")))
+        if len(body) <= MAX_DETAIL:
+            return body
+    raise ValueError("History detail exceeds publication budget")
+
+
+def unavailable(row):
+    """A failed history never removes a row or leaves a stale percentile behind."""
+    first = row["last"]
+    empty = dict(b=[[] for _ in range(12)], a=[0, 0, *([None, 0, 0] * 3)], q=[])
+    doc = dict(version=1, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"],
+               first=first, asof=first, source=["History is unavailable for this close."],
+               left=dict(doubt=0, quarantine=0, roll=0, price=0), chart=None,
+               move=row["move"], sigma=row["sigma"], band=[None] * len(moves.HORIZONS),
+               h=[dict(tables=[empty] * len(LOOKBACKS), events=[]) for _ in moves.HORIZONS])
+    return doc, dict(first=first, last=first, move=row["move"], p=[[None] * len(LOOKBACKS) for _ in moves.HORIZONS])
+
+
+def publish(out: Path, rows, captured, history, older):
+    """Build and size-check the entire supplement in memory. Publish the index last."""
+    from . import moves_sources
+    from .build import slug
+
+    start = time.monotonic()
+    lines = moves_sources.prepare(rows, captured, history, older)
+    files, ranks = {}, {}
+    failed = 0
+    for row in rows:
+        sid = row["id"]
+        key = slug(sid)
+        if key in files or not key or sid in ranks:
+            raise ValueError("Ambiguous Movers id")
+        try:
+            if time.monotonic() - start > 175:
+                raise TimeoutError
+            doc, rank = detail(row, lines[sid], captured[id(row)])
+            body = encode(doc)
+        except Exception as exc:  # noqa: BLE001 - safely isolate a missing or malformed market
+            failed += 1
+            print(f"Movers history: {key} unavailable ({type(exc).__name__})")
+            doc, rank = unavailable(row)
+            body = _json(doc)
+        files[key] = body
+        ranks[sid] = dict(rank, slug=key)
+    index = _json(dict(version=1, rows=ranks))
+    total = len(index) + sum(map(len, files.values()))
+    if len(index) >= MAX_INDEX or total > MAX_TOTAL or any(len(b) > MAX_DETAIL for b in files.values()):
+        raise ValueError("Movers publication exceeds budget")
+    directory = out / "moves_history"
+    directory.mkdir(parents=True, exist_ok=True)
+    for key, data in files.items():
+        (directory / f"{key}.json").write_bytes(data)
+    (out / "moves_rank.json").write_bytes(index)
+    print(f"Movers history: {len(files)} files, {failed} unavailable, {total} bytes in {time.monotonic() - start:.1f}s")
