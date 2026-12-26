@@ -10,8 +10,9 @@ MODELS = {'equity':['SPX'], 'metals':['SPX','Copper','Gold'],
 
 
 def align(panel,clock,ctrl):
-    # At 16 Sydney, neither the US close nor Shanghai 15:00 is known on that date.
-    dates = panel.index-(DAY if clock=='RBA' else 0*DAY)
+    # The US close is later than the European reference. Leave China at the
+    # preceding date too, conservatively retaining the initial early-sample lag.
+    dates = panel.index-(DAY if clock=='BIS' else 0*DAY)
     vals, stamps = {},{}
     for key in ['SPX','Copper','Gold','China','FXI']:
         x = ctrl[key].dropna()

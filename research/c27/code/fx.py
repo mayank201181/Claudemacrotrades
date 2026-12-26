@@ -16,12 +16,13 @@ CLASSES = ['target','core','core','core','control','extension','extension']
 CATEGORIES = dict(zip(DIRECTIONS,CLASSES))
 FRESH = range(1985,2005)
 SPENT = range(2005,2026)
-MAIN = [('fresh','RBA',FRESH),('spent','NY17',SPENT)]
+MAIN = [('fresh','BIS',FRESH),('spent','NY17',SPENT)]
 DAY = pd.Timedelta(1,'D')
 
 
 def load():
     raw = pd.read_csv(INPUT/'fx_daily.csv.gz',parse_dates=['date'],index_col='date')
+    raw = pd.concat([raw,pd.read_csv(INPUT/'fx_europe.csv.gz',parse_dates=['date'],index_col='date')])
     panels = {k:f.sort_index().drop(columns='clock') for k,f in raw.groupby('clock')}
     panels['H10'] = panels['H10'].dropna(subset=['EUR','AUD'])
     ctrl = pd.read_csv(INPUT/'fx_controls.csv.gz',parse_dates=['date'],index_col='date')
@@ -145,7 +146,7 @@ def years(g):
 
 def build_turns(panels,controls):
     events,legs,path,days,variants = [],[],[],[],[]
-    extra = [('spent_RBA','RBA',SPENT),('latter_fresh_H10','H10',range(1999,2005)),
+    extra = [('spent_BIS','BIS',SPENT),('spent_RBA','RBA',SPENT),('latter_fresh_H10','H10',range(1999,2005)),
              ('spent_H10','H10',SPENT)]
     for sample,clock,anchors in MAIN + extra:
         f = panels[clock]

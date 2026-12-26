@@ -35,6 +35,7 @@ class Japan(unittest.TestCase):
             self.m[term] = .9 + step * np.arange(len(self.i))
         self.m["future_price"] = 100.0 - np.arange(len(self.i)) * .05
         self.m["contract"] = "20250600"
+        self.m["future_source"] = "PST"
         self.m.loc[self.i[3]:, "contract"] = "20250900"
         self.fx = pd.Series(100.0 + np.arange(len(self.i)), index=self.i)
         self.rates = {"NY17": self.fx, "H10": self.fx.drop(self.i[3])}
@@ -63,6 +64,13 @@ class Japan(unittest.TestCase):
         self.assertAlmostEqual(a["x_pct"], 2.0)
         self.fx.loc[self.i[1]] = np.nan
         self.assertTrue(np.isnan(fx_change(self.fx, self.i[1], "D01", "x")["x_pct"]))
+
+    def test_same_expiry_different_source_is_missing(self):
+        self.m.loc[self.i[1], "future_source"] = "fork"
+        output = cash_change(self.m, self.i[1], self.i[2])
+        self.assertEqual(output["future_status"], "source_boundary")
+        self.assertTrue(np.isnan(output["future_points"]))
+        self.assertEqual(output["10y_bp"], 1)
 
     def test_after_close_and_other_clocks(self):
         self.assertEqual(clock_label("after_close", "D0"), "pre_news")

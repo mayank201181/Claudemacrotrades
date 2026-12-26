@@ -20,6 +20,13 @@ FIELDS = ["event_id", "date", "period", "kind", "timing", "cut", "change", "expe
 def data():
     marks = pd.read_csv(INPUT / "jgb_marks.csv.gz", index_col="date", parse_dates=["date"],
                         dtype={"contract": str})
+    extended = pd.read_csv(INPUT / "jgb_extended.csv.gz", index_col="date", parse_dates=["date"],
+                           dtype={"contract": str})
+    assert extended.index.equals(marks.index)
+    original = marks.future_price.notna()
+    assert extended.loc[original, ["contract", "future_price"]].equals(
+        marks.loc[original, ["contract", "future_price"]])
+    marks = marks[list(TERMS)].join(extended)
     fx = pd.read_csv(INPUT / "fx_daily.csv.gz", parse_dates=["date"],
                      usecols=["date", "clock", "JPY"])
     rates = {}
@@ -132,7 +139,7 @@ def implementation_dates(marks, g):
 
 def cash_change(marks, start, stop):
     out = {c: np.nan for c in CASH + ["future_points"]}
-    out.update(future_contract="", future_status="no_cash_window")
+    out.update(future_contract="", future_source="", future_status="no_cash_window")
     if pd.isna(start) or pd.isna(stop):
         return out
     a, b = marks.loc[start], marks.loc[stop]
@@ -143,10 +150,13 @@ def cash_change(marks, start, stop):
     # Missing marks, including a missing intervening close, never become zeros.
     if panel[["contract", "future_price"]].isna().any().any():
         out["future_status"] = "missing_daily_mark"
+    elif panel.future_source.nunique(dropna=False) != 1 or panel.future_source.isna().any():
+        out["future_status"] = "source_boundary"
     elif panel.contract.nunique() != 1:
         out["future_status"] = "roll"
     else:
-        out.update(future_contract=str(a.contract)[:6], future_status="same_expiry",
+        out.update(future_contract=str(a.contract)[:6], future_source=a.future_source,
+                   future_status="same_expiry",
                    future_points=round(b.future_price - a.future_price, 8))
     return out
 

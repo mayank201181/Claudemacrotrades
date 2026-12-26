@@ -113,7 +113,7 @@ def position_state(y, tff):
 
 def build_cases(panel, fx, tff, turns):
     selected = turns[(turns.pair == "EURAUD") &
-                     (((turns.clock == "RBA") & (turns["sample"] == "fresh") &
+                     (((turns.clock == "BIS") & (turns["sample"] == "fresh") &
                        turns.year.between(1985, 2004)) |
                       ((turns.clock == "NY17") & (turns["sample"] == "spent") &
                        turns.year.between(2005, 2025)))].copy()
@@ -124,7 +124,7 @@ def build_cases(panel, fx, tff, turns):
     # Preserve any missing event years as missing, never as unchanged.
     rows, cot = [], []
     for y in range(1985, CURRENT + 1):
-        clock = "RBA" if y <= 2004 else "NY17"
+        clock = "BIS" if y <= 2004 else "NY17"
         sample = "fresh" if y <= 2004 else "spent" if y < CURRENT else "query"
         spot = fx[fx.clock == clock].set_index("date").EURAUD.sort_index()
         assert spot.index.is_unique
@@ -259,7 +259,8 @@ def main():
     panel = pd.read_csv(INPUTS / "state_daily.csv.gz", index_col="date", parse_dates=["date"])
     assert panel.index.is_monotonic_increasing and panel.index.is_unique and panel.index.max() == ANCHOR
     tff = pd.read_csv(INPUTS / "state_tff.csv.gz", parse_dates=["position_date"])
-    fx = pd.read_csv(INPUTS / "fx_daily.csv.gz", usecols=["date", "clock", "EURAUD"], parse_dates=["date"])
+    fx = pd.concat([pd.read_csv(INPUTS / file, usecols=["date", "clock", "EURAUD"], parse_dates=["date"])
+                    for file in ("fx_daily.csv.gz", "fx_europe.csv.gz")], ignore_index=True)
     events = pd.read_csv(TABLES / "fx_turns.csv", parse_dates=["entry", "split", "exit"])
     cases, cot = build_cases(panel, fx, tff, events)
     near, stats = neighbours(cases)

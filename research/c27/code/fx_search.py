@@ -163,13 +163,13 @@ def peers(actual,pools):
 
 def robustness(panels):
     out = []
-    for clock,yy in [('RBA',FRESH),('NY17',SPENT)]:
+    for clock,yy in [('BIS',FRESH),('NY17',SPENT)]:
         actual,pools,_ = panel(panels[clock],yy,['EURAUD'])
         ret = actual[:,0]
         yy = np.array(yy)
         scenarios = {'all':np.ones(len(yy),bool),'first10':yy<yy.min()+10,'later':yy>=yy.min()+10,
                      'drop_two_best':~np.isin(yy,yy[np.argsort(ret)[:2]])}
-        if clock=='RBA':
+        if clock=='BIS':
             scenarios.update(DEM_only=yy<=1997,exclude_transition=yy!=1998,EUR_only=yy>=1999)
         scenarios.update({f'drop_{year}':yy!=year for year in yy})
         for s,mask in scenarios.items():
@@ -184,7 +184,7 @@ def robustness(panels):
 
 def run():
     panels,_ = load()
-    fresh,fr_audit = check_fresh(panels['RBA'])
+    fresh,fr_audit = check_fresh(panels['BIS'])
     a,pp,spent_audit = panel(panels['NY17'],SPENT,PAIRS)
     for row,pool in zip(spent_audit,pp):
         row['down_probability'] = (pool[:,PAIRS.index('EURAUD')]<0).mean()

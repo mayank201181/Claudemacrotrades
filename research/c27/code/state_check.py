@@ -27,8 +27,8 @@ def check_rates_and_prices(cases):
                 series[name].append((record["date"], float(record[name])))
         if record["US2"] and record["US10"]:
             series["slope"].append((record["date"], 100 * (float(record["US10"]) - float(record["US2"]))))
-    for rec in rows("inputs/fx_daily.csv.gz"):
-        if rec["clock"] in ("NY17", "RBA") and rec["EUR"] and rec["AUD"]:
+    for rec in rows("inputs/fx_daily.csv.gz") + rows("inputs/fx_europe.csv.gz"):
+        if rec["clock"] in ("NY17", "BIS") and rec["EUR"] and rec["AUD"]:
             series[rec["clock"]].append((rec["date"], float(rec["EUR"]) / float(rec["AUD"])))
     for year, case in cases.items():
         anchor = f"{year}-12-24"
@@ -36,14 +36,14 @@ def check_rates_and_prices(cases):
         if case["entry"]:
             assert case["entry"] > anchor
         for name, native in series.items():
-            if name in ("RBA", "NY17") and case["clock"] != name:
+            if name in ("BIS", "NY17") and case["clock"] != name:
                 continue
             vals = [x for x in native if x[0] <= anchor]
             if not vals:
                 assert name == "VIX" and not case["vix_gap_pct"]
                 continue
             when, last = vals[-1]
-            var = {"RBA": "euraud", "NY17": "euraud", "US2": "curve", "slope": "curve"}.get(name, name.lower())
+            var = {"BIS": "euraud", "NY17": "euraud", "US2": "curve", "slope": "curve"}.get(name, name.lower())
             assert case[var + "_date"] == when
             assert 0 <= (date.fromisoformat(anchor) - date.fromisoformat(when)).days <= 5
 
@@ -57,7 +57,7 @@ def check_rates_and_prices(cases):
                 test("curve_bp", last)
                 test("curve_change63_bp", last - vals[-64][1])
                 assert case["curve_63_date"] == vals[-64][0]
-            elif name in ("RBA", "NY17"):
+            elif name in ("BIS", "NY17"):
                 test("euraud", last)
                 for h in (5, 21):
                     test(f"euraud_{h}_pct", 100 * (last / vals[-1 - h][1] - 1))
