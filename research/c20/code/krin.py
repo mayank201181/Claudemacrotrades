@@ -217,6 +217,7 @@ def build():
     prices = _price_series()
     customs = _customs()
     customs20 = customs.loc[customs.through_day == 20]
+    features.extend(_customs_audit(customs20))
     base = _oecd_dec_base()
     for series, frame, value in [
         ("kr_10d", customs.loc[customs.through_day == 10], "world_yoy"),
@@ -274,3 +275,54 @@ def build():
     assert not x.duplicated(["series", "period"]).any()
     assert x.time_utc.max() <= ASOF and t.loc[t.actual.isna()].shape[0] == 3
     return t.reset_index(drop=True), x.reset_index(drop=True)
+
+
+def _mirror(repo, rev, part, name, fingerprint):
+    base = f"https://api.github.com/repos/{repo}/contents/{part}?ref={rev}"
+    return _fetch(name, base, fingerprint)
+
+
+def _customs_audit(official):
+    """Supplemental sensitivity. Dates sourced independently, values potentially revised."""
+    times = _mirror(
+        "zacharyrognon05-alt/chip-canary", "211106934db2e2270e5d388a0ac24f88a8932654",
+        "outputs/v2_reactions_by_event.csv", "event_clocks.csv",
+        "23d865549275827c2e7d30e40ee4e211f9337e933978b7db9f0f799cbba29085")
+    # Only the issuer-date columns are used, never any market or return data.
+    dates = pd.read_csv(BytesIO(times), usecols=[
+        "event_type", "ref_month", "release_date", "rule_based_date", "main_sample"])
+    dates = dates.loc[(dates.event_type == "first20") & ~dates.rule_based_date
+                      & dates.main_sample & (dates.ref_month != "2016-09")].drop_duplicates()
+    assert not dates.ref_month.duplicated().any()
+    clocks = dict(zip(dates.ref_month, dates.release_date))
+    # Keep the later of press-office publication and any private transcription of its file date.
+    for r in official.itertuples():
+        clocks[r.period] = max(clocks.get(r.period, ""), r.published_kst)
+    data = _mirror("excelsior00/trade-stat", "27e0fb76b4756ac5b58858003f052781f7033fdd",
+                   "data/tenday.csv", "tenday.csv",
+                   "a95821c678b126c18328893b83f6dee4c4a2f8e00302a876ac89233d16cd117f")
+    api = pd.read_csv(BytesIO(data))
+    api = api.loc[(api.period == "D20") & api.cnty.isin(["TOTAL", "CN"])]
+    amounts = api.pivot(index="yymm", columns="cnty", values="exp")
+    amounts.index = pd.to_datetime(amounts.index, format="%Y%m").to_period("M")
+    features, audit = [], []
+    for month, publication in sorted(clocks.items()):
+        p = pd.Period(month, freq="M")
+        if p not in amounts.index or p - 12 not in amounts.index:
+            continue
+        stamp = (pd.Timestamp(publication, tz="Asia/Seoul") + pd.Timedelta(days=1)).tz_convert("UTC")
+        assert publication.startswith(month) and int(publication[-2:]) > 20
+        ratios = amounts.loc[p] / amounts.loc[p - 12]
+        world = round(100 * (ratios.TOTAL - 1), 1)
+        china = round(100 * (ratios.CN - 1), 1)
+        adjusted = ((100 + world) * _days(p - 12, 20) / _days(p, 20)
+                    * _days(p) / _days(p - 12) - 100)
+        source = "KCS API • revised • " + ("HWPX" if month in set(official.period) else "KCS calendar")
+        for label, value in [("kr_20wd_rev", adjusted), ("kr_cn20_rev", china)]:
+            features.append([label, stamp, month, value, float("nan"), source])
+        audit.append([month, stamp, source, world, china, adjusted])
+    cols = ["period", "time_utc", "source", "api_world_yoy", "api_china_yoy", "api_extrapolated_yoy"]
+    out = pd.DataFrame(audit, columns=cols).merge(
+        official[["period", "world_yoy", "china_yoy"]], how="left", on="period", validate="one_to_one")
+    out.to_csv(ROOT / "tables" / "krin_vintage.csv", index=False, float_format="%.6f")
+    return features

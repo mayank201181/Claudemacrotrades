@@ -5,6 +5,7 @@ This module constructs ex-ante inputs only. No target outcomes enter their value
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import struct
 from pathlib import Path
@@ -67,19 +68,19 @@ def _jp() -> pd.DataFrame:
     return pd.concat(parts + [b[COLUMNS]], ignore_index=True)
 
 
-def _mot_bytes() -> bytes:
-    path = CACHE / "asia" / "logistics.db"
+def _pinned(name, url, sha) -> bytes:
+    path = CACHE / "asia" / name
     if path.exists():
         data = path.read_bytes()
     else:
         session = requests.Session()
         retry = Retry(total=4, backoff_factor=0.5, status_forcelist=[429, 500, 502, 503, 504])
         session.mount("https://", HTTPAdapter(max_retries=retry))
-        res = session.get(MOT_URL, timeout=45)
+        res = session.get(url, timeout=45)
         res.raise_for_status()
         data = res.content
-    if hashlib.sha256(data).hexdigest() != MOT_SHA:
-        raise ValueError("Unexpected weekly archive digest")
+    if hashlib.sha256(data).hexdigest() != sha:
+        raise ValueError(f"Unexpected digest for {name}")
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
@@ -148,7 +149,7 @@ def _weekly_records(data: bytes):
 
 def _cn() -> pd.DataFrame:
     weeks = {}
-    for r in _weekly_records(_mot_bytes()):
+    for r in _weekly_records(_pinned("logistics.db", MOT_URL, MOT_SHA)):
         start, end = pd.Timestamp(r[1]), pd.Timestamp(r[2])
         if start.weekday() != 0 or end - start != pd.Timedelta(days=6):
             continue
@@ -195,8 +196,24 @@ def _cn() -> pd.DataFrame:
     return result[COLUMNS]
 
 
+def _flash() -> pd.DataFrame:
+    """Supplement the missing US flash manufacturing print with timestamped news."""
+    url = ("https://raw.githubusercontent.com/448776129/news-aggregator/"
+           "55db39372964ca02da1e4af91f8e8fb916b96576/data/2026-12-16/finance.json")
+    raw = _pinned("2026-12-16_finance.json", url,
+                  "54ac13475adada23c430f81c62e464bacfb6bedd0925a089e8b1a6c490025e8c")
+    tape = {d["id"]: d for d in json.loads(raw)["items"]}
+    flash = tape["jin10:20261216224502151800"]
+    when = pd.Timestamp(flash["published_at"]).tz_convert("UTC")
+    actual, consensus, previous = map(float, re.findall(r"\d+(?:\.\d+)?", flash["title"])[-3:])
+    if (actual, consensus, previous) != (52.2, 54.0, 53.8):
+        raise ValueError("US flash release failed the second-source check")
+    return pd.DataFrame([["flash", when, "2026-12", actual, consensus,
+                          "Jin10 20261216224502151800 • 55db393"]], columns=COLUMNS)
+
+
 def build() -> pd.DataFrame:
-    data = pd.concat([_jp(), _cn()], ignore_index=True)
+    data = pd.concat([_jp(), _cn(), _flash()], ignore_index=True)
     if data.duplicated(["series", "period"]).any() or data.actual.isna().any():
         raise ValueError("Duplicate or missing supplementary input")
     return data.sort_values(["series", "time_utc"]).reset_index(drop=True)
