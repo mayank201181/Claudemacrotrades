@@ -26,7 +26,7 @@ async function unpack(d) {
       for (let i = 0; i < entries.length; i += 4) {
         const [code, age, change, z] = entries.slice(i, i + 4);
         d.h[Math.floor(code / 12)].events.push([date(day), date(day - age), code % 12,
-          value(change), z / 100, value(one), value(two), value(five), check]);
+          value(change), z == null ? null : z / 100, value(one), value(two), value(five), check]);
       }
     }
   }
@@ -48,7 +48,16 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
   status.setAttribute('role', 'status');
   sheet.append(heading, status, content);
   const token = String(Date.now());
-  let detail, rank, pending, metric = 0, expanded = -1;
+  let detail, rank, pending, metric = 0, expanded = -1, old = false;
+  function superseded() {
+    if (!sheet.open || old) return;
+    old = true;
+    const notice = node('p', 'small warn', 'A new edition is available. Reopen the move to update.');
+    notice.setAttribute('role', 'status');
+    heading.after(notice);
+    const marker = sheet.querySelector('.mv-current small');
+    if (marker) marker.textContent = 'This close';
+  }
   const back = () => { if (history.state?.deskMove !== token) close(false); };
   function close(pop = true) {
     if (!sheet.open) return;
@@ -74,10 +83,10 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
     const reader = window.MacroDeskChartData;
     feedback.textContent = 'Loading chart…';
     try {
-      if (reader.shared()) return void (feedback.textContent = login);
+      if (reader.shared()) { feedback.textContent = login; return; }
       const item = await reader.historySeries(detail.chart, request.signal);
-      if (!item) return void (feedback.textContent = noChart);
-      if (!item.data.d.includes(event.end)) return void (feedback.textContent = 'No daily chart for this date');
+      if (!item) { feedback.textContent = noChart; return; }
+      if (!item.data.d.includes(event.end)) { feedback.textContent = 'No daily chart for this date'; return; }
       if (!window.MacroDeskHistoryChart) await import('./history-chart.js');
       if (!sheet.open || !feedback.isConnected || request.signal.aborted || reader.shared()) return;
       feedback.textContent = '';
@@ -110,12 +119,19 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
       .sort((a, b) => b[0].localeCompare(a[0]));
     if (entries.length !== count) return node('p', 'small warn', 'The dates do not match this count. Reopen to retry.');
     const why = !detail.chart ? noChart : !window.MacroDeskChartData || window.MacroDeskChartData.shared() ? login : '';
-    box.append(node('p', 'small', 'Moves in ' + row.unit + ' · ' + (why || 'Select a date for its chart')));
+    const {chartFirst, chartLast} = detail;
+    const covered = end => (!chartFirst || end >= chartFirst) && (!chartLast || end <= chartLast);
+    let hint = why || 'Select a date for its chart';
+    if (!why && entries.some(([end]) => !covered(end))) {
+      const range = [chartFirst && 'from ' + date(chartFirst), chartLast && 'through ' + date(chartLast)];
+      hint = 'Daily charts only ' + range.filter(Boolean).join(' ');
+    }
+    box.append(node('p', 'small', 'Moves in ' + row.unit + ' · ' + hint));
     const t = table('mv-dates', ['Date', 'Move', 'σ', '1d', '2d', '5d']);
     for (const [end,start,,change,s,one,two,five,check] of entries) {
       const tr = t.tBodies[0].insertRow(), cell = node('th');
       cell.scope = 'row';
-      if (why) cell.textContent = date(end);
+      if (why || !covered(end)) cell.textContent = date(end);
       else {
         const link = node('button', '', date(end));
         link.type = 'button';
@@ -156,14 +172,19 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
         tr.onclick = () => {
           expanded = expanded === b ? -1 : b;
           render();
-          content.querySelector('[data-band="' + b + '"] button').focus({preventScroll:true});
+          const anchor = content.querySelector('[data-band="' + b + '"] button');
+          anchor.focus({preventScroll:true});
+          // Make room for the first few dates, also when switching from a long list.
+          const rect = anchor.getBoundingClientRect();
+          if (rect.top < heading.getBoundingClientRect().bottom || rect.bottom > sheet.getBoundingClientRect().bottom - 150)
+            anchor.scrollIntoView({block:'center'});
         };
         head.append(control);
       } else head.textContent = label;
       if (b >= 0) tr.dataset.band = b;
-      if (mark) head.append(node('small', '', row.behind ? 'This close' : 'Today'));
+      if (mark) head.append(node('small', '', old || row.behind || row.last !== asof || asof < expected(Date.now()) ? 'This close' : 'Today'));
       const fraction = node('td', 'mv-fraction', share(n, total));
-      if (n && b >= 0) fraction.style.setProperty('--fraction', 100 * n / total + '%');
+      if (n && b >= 0) fraction.style.setProperty('--fraction', 'max(1px,' + 100 * n / total + '%)');
       tr.append(head, node('td', '', n), fraction, node('td', '', line[1] || 0));
       next.forEach((h, k) => {
         const [median, cases, same] = line.slice(2 + k * 3, 5 + k * 3);
@@ -196,20 +217,22 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
     return t;
   }
 
-  function summary(data, from) {
+  function summary(data, matches) {
     const h = HORIZONS[i], p = percentile(row, rank, i, look);
     const line = node('p', 'mv-summary');
     if (!finite(row.move[i])) {
       line.textContent = 'No ' + h + '-day move for this close.';
       return line;
     }
-    line.append(node('strong', '', move(row.move[i], row.unit) + (finite(row.sigma[i]) ? ', ' + sigma(row.sigma[i]) : '')));
+    line.append(node('strong', '', move(row.move[i], row.unit) + (finite(row.sigma[i]) ? ' (' + sigma(row.sigma[i]) + ')' : '')));
     if (!finite(p)) {
-      line.append(data.a[0] < 120 ? ' · Fewer than 120 earlier moves.' : ' · No percentile for this close.');
+      line.append(matches && data.a[0] < 120 ? ' · Fewer than 120 earlier moves.' : ' · No percentile for this close.');
       return line;
     }
     const years = YEARS[look], start = cutoff(row.last, look);
-    const span = years && start >= detail.first ? ' in the last ' + years + (years === 1 ? ' year' : ' years') + ',' : '';
+    const first = iso(rank.first) ? rank.first : detail.first;
+    const from = start > first ? start : first;
+    const span = years && start >= first ? ' in the last ' + years + (years === 1 ? ' year' : ' years') + ',' : '';
     line.append(' is bigger than ', node('strong', '', p + '%'), ' of ' + h + '-day moves' + span + ' since ' + date(from) + '.');
     return line;
   }
@@ -227,7 +250,9 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
     if (asof !== row.last) info.append(' · Edition ' + date(asof));
     if (asof < expected(Date.now())) info.append(node('span', 'warn', ' · Stale edition'));
     if (start && start < detail.first) info.append(node('div', 'warn', '* Only available since ' + date(detail.first) + '.'));
-    if (!matches) info.append(node('div', 'warn', 'History is from the ' + date(detail.asof) + ' build. This move is not marked.'));
+    if (!matches) info.append(node('div', 'warn', 'These counts are from the ' + date(detail.asof) + ' edition. This move is not marked.'));
+    else if (finite(row.move[i]) && !finite(row.sigma[i])) info.append(node('div', 'muted', 'No usual day for this move.'));
+    if (row.disputed?.length) info.append(node('div', 'warn', 'Second source differs on ' + row.disputed.map(date).join(', ') + '.'));
     const controls = node('div', 'mv-controls');
     function select(label, choices, current, apply) {
       const group = node('div', 'mv-look');
@@ -242,28 +267,40 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
     select('Horizon', HORIZONS.map((h, k) => [k, h + 'd']), i, n => { i = n; expanded = -1; });
     select('Next move', [[0, 'Median (' + row.unit + ')'], [1, 'Same way'], [2, 'Cases']], metric, n => { metric = n; });
     const notes = node('div', 'small muted mv-method');
-    notes.append(node('p', '', 'Times counts separate moves in each band. Overlapping windows can count on several days. ' +
-      'Same way counts moves that continued in the same direction. Cases counts only completed moves for each column.'));
+    notes.append(node('p', '', 'Bands use σ before rounding. Days can overlap. Times shows separate moves in each band. ' +
+      'Same way shows how often the move continued. Cases shows how many had all the next days needed.'));
     notes.append(node('p', '', 'History starts ' + date(detail.first) + '. ' + detail.source.join(' ')
       .replace(/\b\d{4}-\d\d-\d\d\b/g, d => iso(d) ? date(d) : d)));
     const labels = {doubt:'disputed', quarantine:'withheld', roll:'roll', price:'non-positive price'};
     const left = Object.entries(labels).filter(([k]) => detail.left[k]).map(([k, text]) => detail.left[k] + ' ' + text);
     if (left.length) notes.append(node('p', '', 'Days left out · ' + left.join(' · ')));
-    content.replaceChildren(summary(data, from), info, controls, distribution(data, matches ? detail.band[i] : null, from), notes);
+    content.replaceChildren(summary(data, matches), info, controls, distribution(data, matches ? detail.band[i] : null, from), notes);
     if (focus) controls.querySelector('[aria-label="' + focus + '"] [aria-pressed=true]').focus({preventScroll:true});
   }
 
   async function load() {
     try {
       rank = (await ranks)[row.id];
+      if (!sheet.open) return;
       const slug = rank?.slug || row.id.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
       if (!/^[A-Za-z0-9_-]+$/.test(slug)) throw Error('Invalid file name');
       detail = await unpack(await get('moves_history/' + slug + '.json'));
       if (!sheet.open) return;
       if (detail.version !== 1 || detail.id !== row.id || detail.name !== row.name || detail.group !== row.group ||
-          detail.unit !== row.unit || !iso(detail.asof) || !iso(detail.first) || detail.first > detail.asof ||
-          detail.asof > row.last || !detail.h?.every(h => h.tables.length === YEARS.length && Array.isArray(h.events)))
-        throw Error('Different market or edition');
+          detail.unit !== row.unit || !iso(detail.asof) || detail.asof > row.last) throw Error('Different market or edition');
+      if (detail.unavailable || detail.first === detail.asof) {
+        status.className = 'small warn';
+        status.textContent = 'History unavailable for the ' + date(row.last) + ' close.';
+        return;
+      }
+      if (!iso(detail.first) || detail.first > detail.asof || !Array.isArray(detail.source) ||
+          (detail.chartFirst && !iso(detail.chartFirst)) || (detail.chartLast && !iso(detail.chartLast)) ||
+          detail.h?.length !== HORIZONS.length ||
+          ![detail.move,detail.sigma,detail.band].every(a => a?.length === HORIZONS.length) ||
+          !detail.h.every(h => h.tables.length === YEARS.length && h.tables.every(t =>
+            t.b.length === bands.length && t.b.every(b => b.length === 0 || b.length === 11) && t.a.length === 11) &&
+            h.events.every(e => iso(e[0]) && iso(e[1]) && e[1] < e[0])))
+        throw Error('Invalid history');
       render();
       status.hidden = true;
     } catch {
@@ -272,5 +309,5 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
     }
   }
   load();
-  return {close};
+  return {close, superseded};
 }

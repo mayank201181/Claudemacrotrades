@@ -3,6 +3,8 @@
 (() => {
   'use strict';
   const TENORS = {'1M':1, '3M':3, '6M':6, '1Y':12, '2Y':24, '5Y':60, '10Y':120, '20Y':240};
+  const eventFormat = new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+  const eventDay = d => eventFormat.format(new Date(d));
   let loading, active;
 
   function library() {
@@ -116,7 +118,7 @@
         if (b.candle !== candle) return {time};
         if (b.rolls.length) markers.push({time,position:'belowBar',shape:'circle',size:.65,color:color('warn')});
         // On longer tenors the marker belongs to the week or month containing the day.
-        if (event && b.first <= event.start && event.start <= time)
+        if (event?.start && b.first <= event.start && event.start <= time)
           markers.push({time,position:'belowBar',shape:'arrowUp',color:color('accent'),text:'Start'});
         if (event && b.first <= event.end && event.end <= time)
           markers.push({time,position:'aboveBar',shape:'arrowDown',color:color('warn'),text:'End'});
@@ -131,7 +133,7 @@
     const label = find('[data-events]');
     function readout(b) {
       time.dateTime = b.time;
-      time.textContent = b.time;
+      time.textContent = event ? eventDay(b.time) : b.time;
       (b.derived || [b.open,b.high,b.low,b.close]).forEach((v,i) => {
         values[i].textContent = v == null ? '—' : b.derived ? String(+v.toPrecision(8)) : v.toFixed(precision);
       });
@@ -154,7 +156,7 @@
       // fitContent can return a fractional rounding residue at either edge.
       const left = bars[Math.max(0,Math.min(bars.length-1,Math.ceil(range.from-1e-8)))];
       const right = bars[Math.max(0,Math.min(bars.length-1,Math.floor(range.to+1e-8)))];
-      dates.textContent = left.first + ' – ' + right.time;
+      dates.textContent = event ? eventDay(left.first) + ' – ' + eventDay(right.time) : left.first + ' – ' + right.time;
       move.textContent = change(meta,left.firstClose,right.close);
     }
     const focus = byTime.get(event?.end) || last;
@@ -179,6 +181,8 @@
     if (active || !data.d.length) return;
     const at = event && data.d.indexOf(event.end);
     if (event && at < 0) throw Error('No bar for this event');
+    // A missing start must not reappear on a weekly or monthly candle.
+    const marked = event && !data.d.includes(event.start) ? {end:event.end} : event;
     const dialog = document.createElement('dialog');
     dialog.className = 'tc-sheet history-chart';
     dialog.setAttribute('aria-labelledby','history-chart-title');
@@ -186,6 +190,7 @@
       <style>
         .history-chart { overflow-wrap:anywhere; }
         .history-chart .tc-horizons button { flex:1; padding-inline:2px; min-width:30px; }
+        .history-chart .tc-horizons [data-tenor="Event"] { flex:0 0 auto; padding-inline:6px; white-space:nowrap; }
         .history-chart .tc-plot { height:clamp(188px,calc(100dvh - 340px),560px); touch-action:none; }
         .history-chart .tc-tools strong { font-size:1.1rem; font-variant-numeric:tabular-nums; }
         .history-chart .tc-quote { gap:.15rem .6rem; min-height:3.3rem; }
@@ -226,12 +231,10 @@
     find('h2').textContent = meta.name || meta.id;
     if (event) {
       const label = document.createElement('p');
-      const fmt = new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
-      const day = d => fmt.format(new Date(d));
       label.dataset.start = event.start;
       label.dataset.end = event.end;
-      label.textContent = 'Start ' + day(event.start) + (data.d.includes(event.start) ? '' : ' (no bar)') +
-        ' · End ' + day(event.end);
+      label.textContent = 'Start ' + eventDay(event.start) + (marked.start ? '' : ' (no bar)') +
+        ' · End ' + eventDay(event.end);
       label.style.color = 'var(--ink)';
       title.after(label);
     }
@@ -247,7 +250,7 @@
         banner.textContent = clock.banner;
         if (!banner.parentNode) section.before(banner);
       } else banner.remove();
-      const labels = clock ? [clock.banner ? '' : clock.note] : ['As of ' + last, lag, failure];
+      const labels = clock ? [clock.banner ? '' : clock.note] : ['As of ' + (event ? eventDay(last) : last), lag, failure];
       title.textContent = [meta.id, ...labels, data.forward && data.origin].filter(Boolean).join(' · ');
       const warn = clock ? !clock.banner && clock.warning : lag || failure;
       title.style.color = warn ? 'var(--warn)' : data.forward ? 'var(--accent)' : '';
@@ -313,7 +316,7 @@
         find('details').hidden = !rolls.length;
         find('summary').textContent = '● Roll dates (' + rolls.length + ')';
         find('details p').textContent = rolls.join(' · ');
-        chart = draw(api,dialog,meta,bars,log,frame,event);
+        chart = draw(api,dialog,meta,bars,log,frame,marked);
         section.dataset.state = 'ready';
       }
       const focus = () => show(data.d[Math.max(0,at-60)],data.d[Math.min(data.d.length-1,at+60)],'Event');

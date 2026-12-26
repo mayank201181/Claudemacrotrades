@@ -23,7 +23,7 @@
     if (txt != null) el.textContent = String(txt);
     return el;
   };
-  const iso = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && fin(Date.parse(s));
+  const iso = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && fin(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
   const dateText = new Intl.DateTimeFormat('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
   const day = s => dateText.format(new Date(s)).replace(',', '');
   const signed = (v, d) => (Number(v.toFixed(d)) > 0 ? '+' : '') + (Number(v.toFixed(d)) === 0 ? (0).toFixed(d) : v.toFixed(d));
@@ -147,10 +147,6 @@
     function choose(value) {
       ui.look = value;
       try { sessionStorage.setItem('moves-lookback', String(value)); } catch { /* private browsing */ }
-      [...look.children].forEach((b, i) => {
-        b.classList.toggle('active', i === value);
-        b.setAttribute('aria-pressed', String(i === value));
-      });
       context.paint();
     }
     const years = node('div', 'mv-look');
@@ -189,7 +185,7 @@
       tr.append(name);
       paints.push(() => {
         const rank = context.rows?.[r.id], from = cutoff(r.last, ui.look);
-        short.hidden = !(from && rank?.last === r.last && iso(rank.first) && rank.first > from && rank.first <= r.last);
+        short.hidden = !(from && rank?.last === r.last && iso(rank.first) && rank.first > from && rank.first < r.last);
         short.textContent = short.hidden ? '' : '* Since ' + date(rank.first);
       });
       HORIZONS.forEach((n, i) => {
@@ -218,7 +214,13 @@
       });
     }
 
-    context.paint = () => paints.forEach(paint => paint());
+    context.paint = () => {
+      [...look.children].forEach((b, i) => {
+        b.classList.toggle('active', i === ui.look);
+        b.setAttribute('aria-pressed', String(i === ui.look));
+      });
+      paints.forEach(paint => paint());
+    };
     context.paint();
     const wrap = node('div', 'mv-wrap'), legend = node('p', 'small mv-legend'), notice = node('p', 'warn small mv-notice');
     notice.setAttribute('role', 'status');
@@ -241,17 +243,19 @@
       node('p', '', 'The percentile compares the size of the move in either direction with earlier moves over the same number ' +
         'of sessions. Ties count half. It needs 120 past moves. The lookback counts calendar years from each market’s close. ' +
         'Max uses all available history. Select any move to see the dates and what followed.'),
-      node('p', '', 'Bands use σ before rounding. A move of exactly 3σ goes in the 3 to 4 band, and −3σ in the −3 to −4 band. ' +
-        'Windows overlap, so one shock can count on several days. Times counts separate windows, oldest first within each band.'),
+      node('p', '', 'Bands use σ before rounding. A move of exactly +3σ goes in +3 to +4, and −3σ in −4 to −3. ' +
+        'Windows overlap, so one shock can count on several days. For separate times, start with the oldest move in the ' +
+        'band and count another only when it starts at or after the previous one ended.'),
       node('p', '', 'σ = the move divided by the market’s usual day, scaled by the square root of the number of days so the ' +
         'five columns compare. The usual day is the average daily move over the month (1, 2, 5 days) or three months (10, ' +
         '20 days) before the move began, times 1.25 to turn an average move into a standard deviation.'),
       node('p', '', 'Yields, swaps, curves, spreads, fed funds and bank bills are in basis points: up means a higher yield or a ' +
         'wider spread. Volatility indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses ' +
-        'are built from the dollar pairs at that close. Each commodity stays on one futures contract throughout, at the ' +
+        'are built from the dollar pairs at that close. Each current commodity move stays on one futures contract at the ' +
         'exchange’s settlement, except the London Metal Exchange metals, which are the official 3-month price set at ' +
         'midday. A row that says “settlement window” was built before the settlement was out: it has the average price of the ' +
-        'minutes in which the exchange sets it, 0.02% away on average. Bond and equity funds are adjusted for dividends.'),
+        'minutes in which the exchange sets it, 0.02% away on average. Older moves can use the front month. See each market ' +
+        'for which roll days are left out. Bond and equity funds are adjusted for dividends.'),
       node('p', '', 'Swap rates come from the trades reported to DTCC: the median of those done on trading venues from 15:00 to ' +
         '17:00 where the swap trades, or of the last three before 17:00. Large private trades at old prices are left out; they ' +
         'can pull a whole-day median 30 to 80bp off the market. Against official yields over the past year the daily change ' +
@@ -321,7 +325,10 @@
         context.reading = loadRanks();
         const d = await load();
         if (!live()) return;
-        if (d.built_at !== shown?.built_at) draw(box, d, context);
+        if (d.built_at !== shown?.built_at) {
+          if (shown) sheet?.superseded();
+          draw(box, d, context);
+        }
         shown = d;
         stamp(meta, shown);
         context.rows = await context.reading;

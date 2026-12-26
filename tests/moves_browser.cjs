@@ -109,14 +109,16 @@ function fixture() {
 
 async function historyCheck(browser, width, dark) {
   const page = await browser.newPage({viewport:{width,height:844},colorScheme:dark ? 'dark' : 'light'});
-  page.setDefaultTimeout(7000);
+  page.setDefaultTimeout(15000);
   const f = fixture(), errors = [], calls = [], privateReads = [];
+  let edition = sample;
   // Exercise both event encodings, plain and gzipped.
   if (width === 1280) {
     f.detail.scale = 1000;
     f.detail.packed = [f.old, f.end].map((end, j) => [
       (Date.parse(end) - (j ? Date.parse(f.old) : 0)) / 86400e3, 100, -610, j ? null : 1230, 1 - j,
-      ...f.detail.h.flatMap((h, i) => [12*i + 9, (Date.parse(end)-Date.parse(h.events[j][1])) / 86400e3, 1260, 328])
+      ...f.detail.h.flatMap((h, i) => [12*i + 9, (Date.parse(end)-Date.parse(h.events[j][1])) / 86400e3,
+        j ? 1260 : null, j ? 328 : null])
     ]);
     for (const h of f.detail.h) delete h.events;
   }
@@ -128,19 +130,33 @@ async function historyCheck(browser, width, dark) {
     assert.deepEqual(clipped, [], 'clipped at ' + width);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at ' + width);
   };
+  // Exercise app.js itself in both desk and approved share mode. The only server is the local fixture.
+  const html = readFileSync(path.join(site,'index.html'),'utf8').replace(/<script[^>]*><\/script>/g,'').replace(/<link[^>]*>/g,'')
+    .replace('</head>','<link rel="stylesheet" href="style.css"><script src="moves.js"></script><script src="chart-data.js"></script>'+
+      '<script>const invoke = MacroDeskMoves.tab; MacroDeskMoves.tab = (...args) => (window.tabReady = invoke(...args));</script>'+
+      '<script src="app.js"></script></head>');
+  await page.addInitScript(dark => {
+    Date.now = () => Date.parse('2026-12-22T01:00:00Z');
+    localStorage.setItem('tab','movers');
+    localStorage.setItem('theme2',dark ? 'dark' : 'light');
+    window.DASH_CONFIG = {};
+    const session = {user:{id:'test'},access_token:'fixture'};
+    window.supabase={createClient: () => ({
+      auth:{getSession:async () => ({data:{session}}),onAuthStateChange() {}},
+      rpc:async name => ({data:name === 'dash_all_access' ? 'approved' : ['dash_index','dash_share_all'].includes(name) ? {digests:[],book:{}} : []})
+    })};
+  }, dark);
   page.on('pageerror', e => errors.push(e.message));
   await page.route('**/*', r => {
     const req = r.request(), url = new URL(req.url()), file = url.pathname;
     calls.push(file);
     if (url.origin === 'https://desk.invalid') {
-      if (file === '/') return r.fulfill({contentType:'text/html', body:'<!doctype html><meta charset="utf-8">' +
-        '<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="style.css"><main></main>' +
-        '<script src="moves.js"></script><script src="chart-data.js"></script>'});
+      if (file === '/') return r.fulfill({contentType:'text/html', body:html});
       if (file === '/api/history/read') {
         privateReads.push([url.search, req.headers().authorization]);
         return r.fulfill({json:url.search ? f.data : {version:1, series:[f.meta]}});
       }
-      if (['/style.css','/moves.js','/moves-history.js','/chart-data.js','/history-chart.js'].includes(file))
+      if (['/app.js','/style.css','/moves.js','/moves-history.js','/chart-data.js','/history-chart.js'].includes(file))
         return r.fulfill({path:path.join(site,file)});
       if (file.endsWith('/lightweight-charts.standalone.production.js')) {
         // Observe exactly which bars get arrows, still drawing with the bundled vendor code.
@@ -152,7 +168,7 @@ async function historyCheck(browser, width, dark) {
     }
     if (url.origin === 'https://raw.githubusercontent.com') {
       assert(!req.headers().authorization && !req.headers().referer);
-      const json = file.endsWith('/moves.json') ? sample : file.endsWith('/moves_rank.json') ? f.ranks :
+      const json = file.endsWith('/moves.json') ? edition : file.endsWith('/moves_rank.json') ? f.ranks :
         file.endsWith('/moves_history/usdcnh.json') ? f.detail : null;
       if (json) return r.fulfill({json:dark && json === f.detail ?
         {version:1, gzip:gzipSync(JSON.stringify(json)).toString('base64')} : json});
@@ -160,13 +176,10 @@ async function historyCheck(browser, width, dark) {
     return r.fulfill({status:404});
   });
   const visit = async shared => {
-    await page.goto('https://desk.invalid/');
-    await page.evaluate(async shared => {
-      Date.now = () => Date.parse('2026-12-22T01:00:00Z');
-      const session = {user:{id:'test'},access_token:'fixture'};
-      MacroDeskChartData.configure({auth:{getSession:async () => ({data:{session}})}},null,{shared});
-      await MacroDeskMoves.tab(document.querySelector('main'),{active:() => true});
-    }, shared);
+    await page.goto('https://desk.invalid/' + (shared ? '?view=all&k=fixture' : ''));
+    await page.waitForFunction(() => !!window.tabReady);
+    await page.evaluate(() => window.tabReady);
+    assert.equal(await page.evaluate(() => MacroDeskChartData.shared()),shared);
   };
   await visit(false);
   assert(!calls.some(f => /history/.test(f)), 'no detail load before selecting a move');
@@ -232,6 +245,8 @@ async function historyCheck(browser, width, dark) {
   assert.deepEqual(await dates.allTextContents(),['24 Mar 2026','5 Aug 2024']);
   if (width === 1280) assert.deepEqual(await sheet.locator('.mv-dates tbody tr').first().locator('td').allTextContents(),
     ['+1.26','+3.3','+0.10','-0.61','—']);
+  if (width === 1280) assert.deepEqual(await sheet.locator('.mv-dates tbody tr').last().locator('td').allTextContents(),
+    ['—','—','+0.10','-0.61','+1.23'], 'withheld moves and sigma must never display as zero');
   assert.match(await sheet.locator('.mv-dates').innerText(),/Check print/);
   assert.deepEqual(privateReads,[]);
   await fits('.mv-sheet,.mv-sheet td,.mv-sheet th,.mv-sheet button');
@@ -242,7 +257,9 @@ async function historyCheck(browser, width, dark) {
     assert.equal(await chart.locator('[data-frame]').textContent(),'Daily · price');
     assert.equal(await chart.locator('[data-shape]').textContent(),shape);
     const j = f.available.indexOf(end);
-    assert.equal(await chart.locator('.tc-window').textContent(),f.available[j-60] + ' – ' + f.available[j+60]);
+    const day = d => new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    assert.equal(await chart.locator('.tc-window').textContent(),day(f.available[j-60]) + ' – ' + day(f.available[j+60]));
+    assert.equal(await chart.locator('.tc-quote time').getAttribute('datetime'), end, 'selected day in quote until a chart gesture');
     assert.deepEqual(await page.evaluate(() => window.marks.map(m => [m.time,m.text])),[[f.available[j-2],'Start'],[end,'End']]);
     await fits('.history-chart,.history-chart .tc-horizons');
   };
@@ -281,6 +298,76 @@ async function historyCheck(browser, width, dark) {
   assert.equal(await dates.count(),0);
   await buttons.first().click();
   await sheet.waitFor({state:'detached'});
+  if (width === 390 && !dark) {
+    // Some movers extend beyond their History chart in one or both directions.
+    f.detail.chart = cn.id;
+    f.detail.chartFirst = '2025-01-01';
+    f.detail.chartLast = f.end;
+    await visit(false);
+    await view();
+    await band.click();
+    assert.deepEqual(await dates.allTextContents(), ['24 Mar 2026']);
+    assert.match(await sheet.innerText(), /Daily charts only from 1 Jan 2025 through 24 Mar 2026/);
+    // The start can be missing even if its week and the exact end bar exist.
+    const start = f.available[f.available.indexOf(f.end)-5];
+    f.meta.quarantine.push({action:'quarantine',date:start});
+    await choose('Horizon','5d');
+    await band.click();
+    await dates.first().click();
+    await chart.locator('[data-state=ready]').waitFor();
+    assert.match(await chart.locator('[data-start]').textContent(),/17 Mar 2026 \(no bar\)/);
+    await chart.locator('[data-tenor="5Y"]').click();
+    assert.deepEqual(await page.evaluate(() => window.marks.map(m => m.text)),['End']);
+    await page.goBack();
+    await chart.waitFor({state:'detached'});
+    // A withdrawal after publication must not open the nearest day.
+    f.meta.quarantine.push({action:'quarantine',date:f.end});
+    await visit(false);
+    await view();
+    await band.click();
+    await dates.first().click();
+    await sheet.getByText('No daily chart for this date').waitFor();
+    assert.equal(await chart.count(),0);
+    // Same last day and absolute size, different signed move. Other horizons
+    // still match. Check the comparison again on every horizon change.
+    f.detail.move = f.ranks.rows.USDCNH.move = [...cn.move];
+    f.detail.move[1] *= -1;
+    await visit(false);
+    await view();
+    assert.equal(await cell.locator('.mv-rank').textContent(),'—');
+    assert.equal(await sheet.locator('.mv-current').count(),0);
+    assert.match(await sheet.locator('.mv-summary').innerText(), /No percentile/);
+    await choose('Horizon','1d');
+    assert.equal(await sheet.locator('.mv-current').count(),1);
+    await choose('Horizon','2d');
+    assert.equal(await sheet.locator('.mv-current').count(),0);
+    // Late arrival without a matching ranking. Dates from the older sheet are
+    // still available with an explicit cutoff and no current marker.
+    f.ranks = null;
+    f.detail.asof = '2026-12-18';
+    await visit(false);
+    await view();
+    assert.deepEqual(await row.locator('.mv-rank').allTextContents(),Array(5).fill('—'));
+    assert.match(await sheet.innerText(),/18 Dec 2026 edition/);
+    assert.equal(await sheet.locator('.mv-current').count(),0);
+    await choose('Horizon','1d');
+    assert.equal(await sheet.locator('.mv-current').count(),0);
+    edition = {...sample, asof:'2026-12-22', built_at:'2026-12-22T23:25:00+00:00'};
+    await page.evaluate(() => {
+      Date.now = () => Date.parse('2026-12-23T01:00:00Z');
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await sheet.getByText(/new edition is available/).waitFor();
+    edition = sample;
+    f.detail.unavailable = true;
+    f.detail.first = f.detail.asof = cn.last;
+    f.ranks = {version:1, rows:{USDCNH:{last:cn.last,move:cn.move,first:cn.last,p:Array(5).fill(Array(6).fill(null))}}};
+    await visit(false);
+    assert.doesNotMatch(await row.innerText(), /Since/);
+    await cell.press('Enter');
+    await sheet.getByText(/History unavailable/).waitFor();
+    assert.equal(await sheet.locator('.mv-bands').count(),0,'a failed source is not a table of zeros');
+  }
   assert.deepEqual(errors,[]);
   await page.close();
 }
