@@ -1,0 +1,83 @@
+release,provider,check,n
+ADP,Investing-OM,actual,1
+ADP,Investing-OM,matched,46
+ADP,Investing-OM,poll,79
+ADP,Investing-SG,actual,1
+ADP,Investing-SG,matched,58
+ADP,Investing-SG,poll,110
+ADP,Investing-occ,actual,2
+ADP,Investing-occ,clock,1
+ADP,Investing-occ,matched,71
+ADP,Investing-occ,poll,143
+ADP,TV,actual,4
+ADP,TV,matched,1
+ADP,TV,poll,2
+ADP,WSCN,matched,22
+ADP,WSCN,no poll,1
+ADP,WSCN,poll,139
+AHE,Investing-OM,matched,118
+AHE,Investing-OM,no poll,1
+AHE,Investing-OM,poll,9
+AHE,Investing-SG,actual,1
+AHE,Investing-SG,matched,161
+AHE,Investing-SG,no poll,1
+AHE,Investing-SG,poll,9
+AHE,Investing-occ,actual,2
+AHE,Investing-occ,clock,3
+AHE,Investing-occ,matched,200
+AHE,Investing-occ,no poll,1
+AHE,Investing-occ,poll,14
+AHE,TV,actual,2
+AHE,TV,matched,5
+JOLTS,Investing-OM,matched,39
+JOLTS,Investing-OM,no poll,3
+JOLTS,Investing-OM,poll,86
+JOLTS,Investing-SG,actual,1
+JOLTS,Investing-SG,clock,3
+JOLTS,Investing-SG,matched,57
+JOLTS,Investing-SG,no poll,3
+JOLTS,Investing-SG,poll,92
+JOLTS,Investing-occ,actual,1
+JOLTS,Investing-occ,clock,3
+JOLTS,Investing-occ,matched,55
+JOLTS,Investing-occ,no poll,4
+JOLTS,Investing-occ,poll,90
+JOLTS,TV,actual,5
+JOLTS,TV,poll,2
+NFP,Investing-OM,actual,1
+NFP,Investing-OM,clock,1
+NFP,Investing-OM,matched,36
+NFP,Investing-OM,poll,90
+NFP,Investing-SG,actual,2
+NFP,Investing-SG,clock,1
+NFP,Investing-SG,matched,51
+NFP,Investing-SG,poll,118
+NFP,Investing-occ,actual,10
+NFP,Investing-occ,clock,8
+NFP,Investing-occ,matched,61
+NFP,Investing-occ,poll,153
+NFP,LiveMacroEval,actual,1
+NFP,LiveMacroEval,clock,1
+NFP,LiveMacroEval,matched,45
+NFP,LiveMacroEval,poll,142
+NFP,TV,actual,6
+NFP,TV,poll,1
+NFP,WSCN,matched,29
+NFP,WSCN,poll,173
+U3,Investing-OM,clock,1
+U3,Investing-OM,matched,121
+U3,Investing-OM,poll,6
+U3,Investing-SG,clock,1
+U3,Investing-SG,matched,164
+U3,Investing-SG,poll,6
+U3,Investing-occ,actual,1
+U3,Investing-occ,clock,2
+U3,Investing-occ,matched,204
+U3,Investing-occ,no poll,1
+U3,Investing-occ,poll,7
+U3,LiveMacroEval,clock,1
+U3,LiveMacroEval,matched,181
+U3,LiveMacroEval,poll,7
+U3,TV,matched,7
+U3,WSCN,matched,195
+U3,WSCN,poll,7

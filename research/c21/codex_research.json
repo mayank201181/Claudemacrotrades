@@ -1,0 +1,122 @@
+[
+  {
+    "topic": "December payrolls against 70k",
+    "headline": "Both survey-week claims series undershot their polls. Payrolls beat in 31 of 55 such months. The frozen news rule is silent.",
+    "n": 55,
+    "base_rate": "Payrolls beat in 111 of 203 releases overall. In this subset 31 beat and 24 missed.",
+    "caveat": "The final news rule fell from 33/59 through 2018 to 22/46 thereafter. The historical early walk still uses the final payroll poll.",
+    "assets": [
+      "NFP",
+      "TU",
+      "TY",
+      "USDJPY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "No gate crossing. The later error is higher and the sign test fails."
+  },
+  {
+    "topic": "Negative payroll first releases",
+    "headline": "Outside recession months the next payroll print beat only 8/17 times. The negative print itself was revised up 10/17 times.",
+    "n": 17,
+    "base_rate": "Median next error −17k. Median first revision +15k. All 37 forward pairs gave 16 beats and 15 upward revisions.",
+    "caveat": "NBER classification is retrospective. October 2025 was first released alongside November. November 2026 is pending.",
+    "assets": [
+      "NFP",
+      "TU",
+      "TY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "The two outcomes differ. Neither direction survives the joint shuffle test."
+  },
+  {
+    "topic": "Unemployment rounding and the poll",
+    "headline": "When the prior exact rate was above the displayed tenth and the poll was up 0.1 point, unemployment missed low 10 times and matched six. No upside miss.",
+    "n": 16,
+    "base_rate": "Among all 27 polls up a tenth, 17 missed low, seven matched and three missed high.",
+    "caveat": "The upper-half subset has the same low-miss frequency as the broader group. The prior was 4.0280%, just 0.0220 point below 4.05%.",
+    "assets": [
+      "U3",
+      "TU",
+      "TY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "The independent rounding rule got 58/132 and raises absolute error in both halves. The cell was inspected after the freeze."
+  },
+  {
+    "topic": "Hourly earnings calendar",
+    "headline": "With 20 weekdays and the 15th outside the reference week, 53/88 wage prints missed low. At a 0.3% poll it was 16/30.",
+    "n": 88,
+    "base_rate": "All 203 reports gave 88 below, 53 exact and 62 above. Among matching December calendars, four missed low out of eight.",
+    "caveat": "Full calendar signs survive the pooled test. The hit count fell from 44/80 to 32/72 and later MAE rose.",
+    "assets": [
+      "AHE",
+      "TU",
+      "TY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "B",
+    "why_rejected": "The two calendar inputs partially offset this month. No gate crossing or later error improvement."
+  },
+  {
+    "topic": "ADP at 40k",
+    "headline": "The early claims model got 41/84, with 42 wrong and one exact. Current weekly data point the other way from the final-window claims calculation.",
+    "n": 84,
+    "base_rate": "On early upside calls 26/54 were correct. On downside calls 15/30 were correct.",
+    "caveat": "The weekly bridge has no prior early calls. Claims on 7 January arrive after ADP.",
+    "assets": [
+      "ADP",
+      "USDJPY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "The early claims rule raises absolute error in both halves."
+  },
+  {
+    "topic": "ADP as a payroll input after August 2022",
+    "headline": "Only 22/51 surprises agreed. After 30 ADP misses, payrolls still beat 21 times.",
+    "n": 51,
+    "base_rate": "Payrolls beat on 34/51 dates. The gated single-input rule got 1/7 in the new regime.",
+    "caveat": "The old Pearson correlation was dominated by 2020. The new rank correlation is −0.016.",
+    "assets": [
+      "NFP",
+      "ADP"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "The full gated rule got 45/93 and raised absolute error in both halves."
+  },
+  {
+    "topic": "November job openings at 7.75m",
+    "headline": "The hiring rule gives a mechanical downside indication. Below calls got 21/38, or 55% with smoothing.",
+    "n": 76,
+    "base_rate": "All calls 45/76 versus 40 always above and 35 always below, with one exact print.",
+    "caveat": "ISM manufacturing and JOLTS coincide. Neither the opening count nor the market move can be inferred from the manufacturing release.",
+    "assets": [
+      "JOLTS",
+      "TY",
+      "USDJPY"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "B",
+    "why_rejected": "Small improvements in both halves, no pooled rejection. January reference-month streaks do not apply to November."
+  },
+  {
+    "topic": "Two-year reaction when payrolls and unemployment conflict",
+    "headline": "Since 2019 the first-hour two-year direction followed unemployment in all eight conflicts where the two revisions erased or reversed the headline miss.",
+    "n": 8,
+    "base_rate": "On 28 other complete conflicts the split was 15 for payrolls and 13 for unemployment. One further event lacked a comparable revision.",
+    "caveat": "Price response, not a forecast. Revisions arrive with the print. Same-clock news and annual benchmarks can confound the result.",
+    "assets": [
+      "TU",
+      "TY",
+      "US 2y",
+      "US 10y"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Eight observations. Within-year shuffle p 0.0046, pooled q 0.223. No pre-release information in this cell."
+  }
+]

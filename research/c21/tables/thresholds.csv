@@ -1,0 +1,83 @@
+event,release,model,setup,side,criterion,threshold,basis,unit,implied_level,z_needed,status,n_inputs,gate
+initial_31,NFP,news,isolated,below,>,,miss,k,,-3.92082545469,impossible at cap,3,25.422926728
+initial_31,NFP,news,isolated,above,<,-15.4069319716,miss,k,174.593068028,1.37117398171,cross,3,25.422926728
+initial_31,NFP,news,other_claims_on_poll,below,>,,miss,k,,-4.72843171949,impossible at cap,4,25.422926728
+initial_31,NFP,news,other_claims_on_poll,above,<,-25.8161387032,miss,k,164.183861297,2.32756752905,cross,4,25.422926728
+initial_31,ADP,claims,isolated,below,>,25.6508494379,miss,k,215.650849438,-2.47994679727,cross,3,11.142547118
+initial_31,ADP,claims,isolated,above,<,-4.58232381326,miss,k,185.417676187,-0.0871395004299,cross,3,11.142547118
+initial_31,ADP,claims,other_claims_on_poll,below,>,21.8404916585,miss,k,211.840491658,-2.17837567794,cross,4,11.142547118
+initial_31,ADP,claims,other_claims_on_poll,above,<,-18.4704060098,miss,k,171.52959399,1.01203405118,cross,4,11.142547118
+continuing_31,NFP,news,isolated,below,>,,miss,k,,-5.58533312094,impossible at cap,4,25.422926728
+continuing_31,NFP,news,isolated,above,<,-88.6131516263,miss,k,,1.4706661276,cross,4,25.422926728
+continuing_31,NFP,news,other_claims_on_poll,below,>,,miss,k,,-4.75841689687,impossible at cap,4,25.422926728
+continuing_31,NFP,news,other_claims_on_poll,above,<,-136.038923899,miss,k,,2.29758235166,cross,4,25.422926728
+continuing_31,ADP,claims,isolated,below,>,,miss,k,,-3.1412459039,impossible at cap,4,11.142547118
+continuing_31,ADP,claims,isolated,above,<,-50.4776109157,miss,k,,0.0491638252224,cross,4,11.142547118
+continuing_31,ADP,claims,other_claims_on_poll,below,>,116.410620517,miss,k,,-2.42894007042,cross,4,11.142547118
+continuing_31,ADP,claims,other_claims_on_poll,above,<,-98.4479405694,miss,k,,0.761469658708,cross,4,11.142547118
+continuing_31,U3,slack,isolated,below,<,-80.8823962016,miss,k,,-1.33587260124,cross,4,0.00999887443229
+continuing_31,U3,slack,isolated,above,>,60.4972222055,miss,k,,1.12922379281,cross,4,0.00999887443229
+continuing_31,U3,slack,other_claims_on_poll,below,<,-80.8823962016,miss,k,,-1.33587260124,cross,4,0.00999887443229
+continuing_31,U3,slack,other_claims_on_poll,above,>,60.4972222055,miss,k,,1.12922379281,cross,4,0.00999887443229
+initial_07,NFP,news,isolated,below,>,,miss,k,,-3.92082545469,impossible at cap,3,25.422926728
+initial_07,NFP,news,isolated,above,<,-15.4069319716,miss,k,,1.37117398171,cross,3,25.422926728
+initial_07,NFP,news,other_claims_on_poll,below,>,,miss,k,,-4.72843171949,impossible at cap,4,25.422926728
+initial_07,NFP,news,other_claims_on_poll,above,<,-25.8161387032,miss,k,,2.32756752905,cross,4,25.422926728
+initial_07,NFP,news,other_data_on_poll,below,>,,miss,k,,-6.34889041648,impossible at cap,6,25.422926728
+initial_07,NFP,news,other_data_on_poll,above,<,,miss,k,,4.23510845633,impossible at cap,6,25.422926728
+continuing_07,NFP,news,isolated,below,>,,miss,k,,-5.58533312094,impossible at cap,4,25.422926728
+continuing_07,NFP,news,isolated,above,<,-88.6131516263,miss,k,,1.4706661276,cross,4,25.422926728
+continuing_07,NFP,news,other_claims_on_poll,below,>,,miss,k,,-4.75841689687,impossible at cap,4,25.422926728
+continuing_07,NFP,news,other_claims_on_poll,above,<,-136.038923899,miss,k,,2.29758235166,cross,4,25.422926728
+continuing_07,NFP,news,other_data_on_poll,below,>,,miss,k,,-6.37887559386,impossible at cap,6,25.422926728
+continuing_07,NFP,news,other_data_on_poll,above,<,,miss,k,,4.20512327894,impossible at cap,6,25.422926728
+continuing_07,U3,slack,isolated,below,<,-80.8823962016,miss,k,,-1.33587260124,cross,4,0.00999887443229
+continuing_07,U3,slack,isolated,above,>,60.4972222055,miss,k,,1.12922379281,cross,4,0.00999887443229
+continuing_07,U3,slack,other_claims_on_poll,below,<,-80.8823962016,miss,k,,-1.33587260124,cross,4,0.00999887443229
+continuing_07,U3,slack,other_claims_on_poll,above,>,60.4972222055,miss,k,,1.12922379281,cross,4,0.00999887443229
+continuing_07,U3,slack,other_data_on_poll,below,<,-80.8823962016,miss,k,,-1.33587260124,cross,4,0.00999887443229
+continuing_07,U3,slack,other_data_on_poll,above,>,60.4972222055,miss,k,,1.12922379281,cross,4,0.00999887443229
+ism_m,ADP,business,isolated,below,<,,level,index,,-10.2082189164,impossible at cap,5,49.1601605316
+ism_m,ADP,business,isolated,above,>,,level,index,,7.38661967669,impossible at cap,5,49.1601605316
+ism_m,ADP,business,prior_data_on_poll,below,<,,level,index,,-10.2082189164,impossible at cap,5,49.1601605316
+ism_m,ADP,business,prior_data_on_poll,above,>,,level,index,,7.38661967669,impossible at cap,5,49.1601605316
+ism_m,NFP,demand,isolated,below,<,,level,index,,-13.4438566725,impossible at cap,6,64.3319516191
+ism_m,NFP,demand,isolated,above,>,,level,index,,13.3386342148,impossible at cap,6,64.3319516191
+ism_m,NFP,demand,prior_data_on_poll,below,<,,level,index,,-13.4438566725,impossible at cap,6,64.3319516191
+ism_m,NFP,demand,prior_data_on_poll,above,>,,level,index,,13.3386342148,impossible at cap,6,64.3319516191
+ism_m,NFP,demand,other_data_on_poll,below,<,,level,index,,-15.6411402557,impossible at cap,7,64.3319516191
+ism_m,NFP,demand,other_data_on_poll,above,>,,level,index,,15.6050991129,impossible at cap,7,64.3319516191
+ism_s,NFP,demand,isolated,below,<,,level,index,,-13.4438566725,impossible at cap,6,64.3319516191
+ism_s,NFP,demand,isolated,above,>,,level,index,,13.3386342148,impossible at cap,6,64.3319516191
+ism_s,NFP,demand,prior_data_on_poll,below,<,,level,index,,-16.062758907,impossible at cap,7,64.3319516191
+ism_s,NFP,demand,prior_data_on_poll,above,>,,level,index,,15.1834804616,impossible at cap,7,64.3319516191
+ism_s,NFP,demand,other_data_on_poll,below,<,,level,index,,-16.062758907,impossible at cap,7,64.3319516191
+ism_s,NFP,demand,other_data_on_poll,above,>,,level,index,,15.1834804616,impossible at cap,7,64.3319516191
+JOLTS,NFP,news,isolated,below,<,,miss,m,,-5.58533312094,impossible at cap,4,25.422926728
+JOLTS,NFP,news,isolated,above,>,0.690519653515,miss,m,8.44051965352,1.4706661276,cross,4,25.422926728
+JOLTS,NFP,news,prior_data_on_poll,below,<,,miss,m,,-5.56602316167,impossible at cap,5,25.422926728
+JOLTS,NFP,news,prior_data_on_poll,above,>,,miss,m,,3.253975899,impossible at cap,5,25.422926728
+JOLTS,NFP,news,other_data_on_poll,below,<,,miss,m,,-6.44169771831,impossible at cap,6,25.422926728
+JOLTS,NFP,news,other_data_on_poll,above,>,,miss,m,,4.14230115449,impossible at cap,6,25.422926728
+ADP,NFP,news,isolated,below,<,,miss,k,,-5.58533312094,impossible at cap,4,25.422926728
+ADP,NFP,news,isolated,above,>,167.34420301,miss,k,207.34420301,1.4706661276,cross,4,25.422926728
+ADP,NFP,news,prior_data_on_poll,below,<,,miss,k,,-6.31080730202,impossible at cap,6,25.422926728
+ADP,NFP,news,prior_data_on_poll,above,>,,miss,k,,4.27319157078,impossible at cap,6,25.422926728
+ADP,NFP,news,other_data_on_poll,below,<,,miss,k,,-6.31080730202,impossible at cap,6,25.422926728
+ADP,NFP,news,other_data_on_poll,above,>,,miss,k,,4.27319157078,impossible at cap,6,25.422926728
+ADP,NFP,adp_only,isolated,below,<,-91.4537768312,miss,k,-51.4537768312,-0.813502691048,cross,1,23.448550465
+ADP,NFP,adp_only,isolated,above,>,92.8871101645,miss,k,132.887110165,0.813502691048,cross,1,23.448550465
+ADP,NFP,adp_only,prior_data_on_poll,below,<,-91.4537768312,miss,k,-51.4537768312,-0.813502691048,cross,1,23.448550465
+ADP,NFP,adp_only,prior_data_on_poll,above,>,92.8871101645,miss,k,132.887110165,0.813502691048,cross,1,23.448550465
+ADP,NFP,adp_only,other_data_on_poll,below,<,-91.4537768312,miss,k,-51.4537768312,-0.813502691048,cross,1,23.448550465
+ADP,NFP,adp_only,other_data_on_poll,above,>,92.8871101645,miss,k,132.887110165,0.813502691048,cross,1,23.448550465
+M_DAL,ADP,business,isolated,below,<,,level,index,,-10.2082189164,impossible at cap,5,49.1601605316
+M_DAL,ADP,business,isolated,above,>,,level,index,,7.38661967669,impossible at cap,5,49.1601605316
+M_DAL,NFP,demand,isolated,below,<,,level,index,,-13.4438566725,impossible at cap,6,64.3319516191
+M_DAL,NFP,demand,isolated,above,>,,level,index,,13.3386342148,impossible at cap,6,64.3319516191
+S_DAL,ADP,business,isolated,below,<,,level,index,,-10.2082189164,impossible at cap,5,49.1601605316
+S_DAL,ADP,business,isolated,above,>,,level,index,,7.38661967669,impossible at cap,5,49.1601605316
+S_DAL,NFP,demand,isolated,below,<,,level,index,,-13.4438566725,impossible at cap,6,64.3319516191
+S_DAL,NFP,demand,isolated,above,>,,level,index,,13.3386342148,impossible at cap,6,64.3319516191
+cuts_yoy,NFP,demand,isolated,below,>,,level,percent,,-13.4438566725,impossible at cap,6,64.3319516191
+cuts_yoy,NFP,demand,isolated,above,<,,level,percent,,13.3386342148,impossible at cap,6,64.3319516191

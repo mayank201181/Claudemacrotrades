@@ -1,0 +1,5 @@
+release,series,source,matched_months,audit_rank_corr,first_only_rule,first_eligible,first_calls,first_hits,first_mae,benchmark
+NFP,gap,Fed Fig 5 2018-04-06,98,0.101134305951,demand,81,58,30,49.1294865359,48.4489795918
+U3,gap,Fed Fig 5 2018-04-06,98,0.181730032437,slack,98,48,16,0.117558898593,0.112244897959
+NFP,hiring,"SBET layout check 2026-06, uncertain",65,0.0172627227502,demand,65,47,19,191.697853067,109.276923077
+NFP,hiring,SBOIHIRE 2020-06 snapshot,128,0.0703527772992,demand,110,78,38,168.3626213,160.5703125

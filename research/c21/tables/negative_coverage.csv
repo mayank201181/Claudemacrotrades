@@ -1,0 +1,7 @@
+sample,group,n,revision_n,revised_up,revised_down,unchanged,median_revision,paired_n,beat,miss,median_surprise
+vintage_only,all,112,112,57,55,0,2,0,0,0,
+vintage_only,outside,58,58,32,26,0,5,0,0,0,
+timed_from_2007,all,38,37,15,21,1,-5,37,16,21,-4
+timed_from_2007,outside,18,17,10,7,0,15,17,8,9,-17
+add_concurrent,all,39,38,15,22,1,-5.5,38,17,21,-4
+add_concurrent,outside,19,18,10,8,0,15,18,9,9,-5
