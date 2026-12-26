@@ -414,7 +414,16 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
 # last traded price, and bounding the carry by elapsed hours would leave every Monday session of the onshore pairs
 # (no print before ~20:30 New York) incomplete, the 27 Aug freeze again. The cost is a Monday range that can include
 # Friday's close.
+# 26 Dec 2026: spot FX has no session on 25 December or 1 January (scripts/freshness.py). Yahoo's quotes stop there about
+# 03:00 New York, and carrying that print for the remaining hours made a "17:00 close" nobody traded. Hours of a
+# closed day therefore stay empty, and its session incomplete, unless the source really quoted all 24.
 QUIET_HOURS = 16
+FX_CLOSED = ((1, 1), (12, 25))
+
+
+def fx_closed(session):
+    """True where a DatetimeIndex of 17:00 New York session dates is a global FX closure."""
+    return pd.MultiIndex.from_arrays([session.month, session.day]).isin(FX_CLOSED)
 
 
 def _absent_session_hours(frame):
@@ -448,7 +457,8 @@ def fill_quiet_hours(frame):
     carried = hours.close.where(~empty[on_hour]).ffill(limit=QUIET_HOURS)
     out = frame.copy()
     out[OHLC] = out[OHLC].astype(float)
-    fill = empty[on_hour] & carried.notna()
+    session = (hours.index.tz_convert("America/New_York").tz_localize(None) + pd.Timedelta(hours=7)).normalize()
+    fill = empty[on_hour] & carried.notna() & ~fx_closed(session)
     for column in OHLC:
         out.loc[fill[fill].index, column] = carried[fill]
     return out
