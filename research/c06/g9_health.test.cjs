@@ -18,7 +18,7 @@ function setup(t) {
   w.Date.now = () => now;
   w.fetch = async () => ({ok:true, json:receipt});
   w.eval(source('health.js'));
-  const button = key => w.document.querySelector('#mainTabs [data-tab=' + key + ']');
+  const button = key => w.document.querySelector('.tabs [data-tab=' + key + ']');
   const warned = key => button(key).textContent.includes('⚠');
   return {w, ...w.MacroDeskHealth, button, warned};
 }
