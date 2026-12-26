@@ -207,6 +207,10 @@ def evaluate(d, s, t, h, null, number, thin):
     row.update(period_summary(calendar, x, y, calendar >= BOUNDARY, "late"))
     row.update(stress(YEAR[calendar], gap))
     if t.kind != "basket":
+        # Include the already-scored strict FX subset as its own dated audit sample.
+        if t.kind == "FX" and 3 <= row["strict_n"] <= 9:
+            thin.extend(audit_rows(d, s, t, h, code, i[strict], j[strict],
+                                   row["strict_p"], "strict", price))
         if 3 <= n <= 9:
             thin.extend(audit_rows(d, s, t, h, code, i, j, p, "matched", price))
         if 3 <= raw_n <= 9 and raw_n != n:

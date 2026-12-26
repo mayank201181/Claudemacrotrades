@@ -79,8 +79,13 @@ def words(line, lookup):
     beginning = f"Net {description} of ${abs(amount)/1000:,.2f}bn over {text}"
     a = latest["after"]["fx"]["5"]
     if a[3] >= 10:
-        return (f"{beginning} had {a[3]} matched release dates with a five-session "
-                f"{line.home[0][3:]} median of {a[6]:+.2f}% against {a[4]:+.2f}% on ordinary dates.")
+        def move(x):
+            return "0.00%" if round(x, 2) == 0 else f"{x:+.2f}%"
+        qualifier = (f"net {description} of at least ${abs(amount)/1000:,.2f}bn over {text}"
+                     if amount else f"any net flow over {text}")
+        warning = "" if a[8] else ", but no case had fresh New York closes throughout"
+        return (f"On {a[3]} matched dates with {qualifier}, the median five-session "
+                f"{line.home[0][3:]} move was {move(a[6])} versus {move(a[4])} on ordinary dates{warning}.")
     if a[0]:
         return (f"{beginning} had {a[0]} prior release dates with a five-session "
                 f"{line.home[0][3:]} move and only {a[3]} with a price match.")

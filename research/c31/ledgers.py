@@ -206,9 +206,9 @@ def quiet_days(designs, panel, state, fx, out):
     put(pd.concat(tables, ignore_index=True), out/"quiet.csv")
 
 
-def double_check(designs, panel, null, reference):
+def double_check(designs, panel, null, reference, thin=None):
     """Second-clock diagnostic. No return at a noon fixing is called a New York close."""
-    from .study import exposures
+    from .study import exposures, audit_rows
     from .match import screens, SCREENS, DIRECTIONS, Screen, Design
     from .inference import cluster
     rows = []
@@ -245,7 +245,10 @@ def double_check(designs, panel, null, reference):
                 diff = x-y
                 early = YEAR[when] <= 2018
                 p, valid = null.paired(path.obs, a, b, mean(diff))
-                rows.append(dict(line=d.key, window=d.w, family=s.family, side=s.direction, tail=s.threshold,
+                code = f"F{len(rows)+1:05d}"
+                if thin is not None and 3 <= len(when) <= 9:
+                    thin.extend(audit_rows(design, s, t, h, code, i, j, p, "fixing", d.backward(t)))
+                rows.append(dict(test_id=code, line=d.key, window=d.w, family=s.family, side=s.direction, tail=s.threshold,
                                  market=k, h=h, unit="%", cost=t.cost,
                                  benchmark=reference_label(k),
                                  n=len(when), median=median(x), normal_median=median(y), up=up(x),

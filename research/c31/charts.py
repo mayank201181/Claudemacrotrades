@@ -97,10 +97,13 @@ def yearly(currency,out):
                     "Foreign cash equity purchases against same-day local currency returns. Each slope includes an intercept.",
                     height=8.1,rows=2)
     for ax,(key,label) in zip(axes,[("kr_foreign_kospi","KOSPI  ·  won"), ("tw_foreign","TWSE  ·  Taiwan dollar")]):
-        for mode,name,color,shift in [("Fed H10","Fed noon fixing",BLUE,0),("NY17_asof","NY 17:00 mark",ORANGE,.17)]:
+        for mode,name,color,shift in [("Fed H10","Fed noon fixing",BLUE,0),("NY17_asof","As of NY 17:00",ORANGE,.17)]:
             b=currency[(currency.line==key)&(currency.clock==mode)&currency.period.str.match(r"^\d{4}$")
                        &(currency.n>=30)].sort_values("period")
-            x=b.period.astype(int)+shift
+            # An omitted year must leave a break in the line.
+            years=np.arange(2004,2027)
+            b=b.set_index("period").reindex(years.astype(str))
+            x=years+shift
             y=b.beta
             ax.errorbar(x,y,yerr=1.96*b.hac_se,marker="o",ms=4.8,color=color,elinewidth=1.2,
                         ecolor=color,linewidth=1.6,capsize=2,label=name,zorder=3)

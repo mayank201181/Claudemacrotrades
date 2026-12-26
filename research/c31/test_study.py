@@ -187,6 +187,17 @@ def test_tab_signed_rank_and_ties():
     assert not historical(np.array([-1,np.nan])).any()
 
 
+def test_tab_text_shows_paired_median_and_missing_fresh_closes():
+    from .build_flows_stats import words
+    marks = [40, 0.71, 0.6, 13, -0.0004, 0.4, 0.21, 0.6, 0]
+    data = {"20": {"sum": -3500, "after": {"fx": {"5": marks}}}}
+    text = words(line(), data)
+    assert "13 matched dates" in text and "net sales of at least $3.50bn" in text
+    assert "+0.21% versus 0.00%" in text and "no case had fresh New York closes" in text
+    marks[8] = 11
+    assert "no case" not in words(line(), data)
+
+
 def test_clustering_and_common_shifts():
     a,b=cluster(np.array([7,7,8]),np.array([1.,3.,6.]))
     np.testing.assert_equal(a,[7,8])
@@ -411,3 +422,17 @@ def test_compact_payload_order_ignores_unrelated_universe():
     study = {**multi, "N225":fake("N225")}
     flow = {KR:line()}
     assert json.dumps(payload(state, flow, study)) == json.dumps(payload(state,flow,small))
+
+
+def test_thin_strict_audit_rows_share_the_already_scored_p():
+    from .match import Screen
+    t=fake("USDKRW")
+    d=design(line(),1,{"KOSPI":fake()})
+    keep=np.zeros(len(d.gate),dtype=bool)
+    keep[np.flatnonzero(d.matches>=0)[:5]]=True
+    s=Screen("tail","p10","sell",keep,d.matches,10)
+    rows=[]
+    r=evaluate(d,s,t,5,Placebo(23),1,rows)
+    strict=[a for a in rows if a["sample"]=="strict"]
+    assert r["n"]==r["strict_n"]==len(strict)==5
+    assert all(a["p"]==r["strict_p"] for a in strict)

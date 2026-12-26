@@ -2,6 +2,13 @@
 
 **Coverage is uneven.** France has one measure throughout the Japan MoF sample. Hong Kong ends in 2023. Taiwan after 2025 has occasional issue trades. The Philippines starts in August 2022. The panel leaves holes open. An unobserved yield response cannot establish that the market absorbed a flow.
 
+## What the checks showed
+
+- **Treat the first French session cautiously.** In [alignment.csv](alignment.csv) TEC10 daily changes correlate more with the prior GFRN10 move (0.554) than with the same date (0.418). Against the separate OAT cash series the corresponding figures are 0.486 and 0.453. The clock conventions and measures differ. These checks cannot establish an exact observation hour. Keep the original TEC10 dates under the [frozen rules](../frozen.md). Avoid reading the first session as a synchronous late Paris close.
+- Korea has exact agreement on all 392 shared ECOS observations. In Hong Kong 48 of 49 monthly checks match exactly. Neither result proves an intraday timestamp. Taiwan matches all 12 shared TPEx monthly checkpoints in 2024, while the vendor and the daily TPEx curve have a median absolute difference of 1.5 bp.
+- Vietnam’s two vendor archives agree on 1,606 of 1,607 common dates. The later VIRA series differs in level from the vendor by a median absolute 13.1 bp over 95 dates even though their daily changes correlate 0.812. Do not calculate a yield move across that switch.
+- [Coverage](coverage.csv) includes 44 actual Taiwan observations across four issues in 2026. No issue reaches 21 observations. PDEx has a 35-day interval from 27 June to 1 August 2025. India has a 32-day interval between vendor and RBI. The [study](../prices.py) breaks changes at every source switch or gap over seven days, with a 0.25 bp floor for the past-only daily scale. A calendar-bounded raw change can still exist when the scale is unavailable.
+
 ## Rebuild
 
 Run from the checkout root with the C31 dependencies, including `holidays==0.111`, `openpyxl` and `requests`.

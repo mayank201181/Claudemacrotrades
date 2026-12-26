@@ -71,7 +71,7 @@ def run(work=WORK, out=HERE):
     resolution = resolves(designs,panel,null)
     ref = references(work,panel)
     slopes = currency_tables(designs,panel,ref,null)
-    official = double_check(designs,panel,null,ref)
+    official = double_check(designs,panel,null,ref,thin)
     counts = fdr(primary,flows,slopes,official,resolution)
     counts.update(as_of=state["built_at"], paired=sum(r["n"]>=3 for r in primary))
     (out/"inference.json").write_text(json.dumps(counts, indent=2)+"\n")
