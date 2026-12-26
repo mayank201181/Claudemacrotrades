@@ -1,0 +1,58 @@
+market,date,action,evidence
+AU10Y,2026-08-03,retain publisher date,RBA F2 reports a yield on the AUD settlement holiday.
+BRENT,2026-10-29,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+BRENT,2026-10-30,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+BRENT,2026-11-02,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+COPPER,2026-10-29,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+COPPER,2026-10-30,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+COPPER,2026-11-02,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+EURBRL,2000-02-11,quarantine,ECB versus Fed H.10 discrepancy over 15%.
+EURBRL,2026-01-30,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+EURBRL,2026-02-16,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar closed.
+EURBRL,2026-09-07,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar closed.
+EURKRW,2026-01-30,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+GOLD_FUT,2026-10-29,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+GOLD_FUT,2026-10-30,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+GOLD_FUT,2026-11-02,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+NATGAS,2026-10-29,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+NATGAS,2026-10-30,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+NATGAS,2026-11-02,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+NIFTY,2026-01-15,closed,See calendar exception source. No competing Yahoo hourly bar.
+SILVER_FUT,1983-02-05,exclude bad date,Saturday in LBMA public copy.
+SILVER_FUT,2026-10-29,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+SILVER_FUT,2026-10-30,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+SILVER_FUT,2026-11-02,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+SX5E,2026-01-02,omit absent quote,"Swiss holiday on Zurich feed, XPAR open. Daily and hourly absent."
+SX5E,2026-05-14,omit absent quote,"Swiss holiday on Zurich feed, XPAR open. Daily and hourly absent."
+SX5E,2026-05-25,omit absent quote,"Swiss holiday on Zurich feed, XPAR open. Daily and hourly absent."
+SX5E,2026-12-24,keep changed daily quote,"Yahoo 18:00 CET. XPAR open, XSWX closed. No daily range."
+TAIEX,2026-07-10,closed,See calendar exception source. No competing Yahoo hourly bar.
+TAIEX,2026-10-23,closed,See calendar exception source. No competing Yahoo hourly bar.
+USDBRL,2000-02-11,quarantine,ECB versus Fed H.10 discrepancy over 15%.
+USDCNH,2026-01-07,use synchronous cross,"EURCNH / EURUSD, AUD and SGD within 15 bp. No high/low."
+USDKRW,2026-01-30,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDKRW,2026-03-03,omit absent NY cut,Zero range on second Yahoo 60m query. Local calendar open.
+USDKRW,2026-03-20,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDKRW,2026-04-02,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDTHB,2026-01-30,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDTHB,2026-03-20,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDTHB,2026-04-02,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDTHB,2026-04-03,omit absent NY cut,Zero range on second Yahoo 60m query. Local calendar open.
+USDTHB,2026-07-27,omit absent NY cut,Zero range on second Yahoo 60m query. Local calendar open.
+USDTHB,2026-11-27,omit absent NY cut,Zero range on second Yahoo 60m query. Local calendar open.
+USDTWD,2026-01-30,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDTWD,2026-02-13,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar closed.
+USDTWD,2026-02-20,omit absent NY cut,Zero range on second Yahoo 60m query. Local calendar closed.
+USDTWD,2026-02-26,omit absent NY cut,Zero range on second Yahoo 60m query. Local calendar open.
+USDTWD,2026-03-03,omit absent NY cut,Zero range on second Yahoo 60m query. Local calendar open.
+USDTWD,2026-03-05,omit absent NY cut,Zero range on second Yahoo 60m query. Local calendar open.
+USDTWD,2026-03-20,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDTWD,2026-04-02,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDTWD,2026-09-16,omit absent NY cut,Missing on second Yahoo 60m query. Local calendar open.
+USDTWD,2026-10-22,omit absent NY cut,Zero range on second Yahoo 60m query. Local calendar open.
+VIX,2026-05-25,keep shortened session,9 nonempty hourly Cboe index bars.
+VIX,2026-09-07,keep shortened session,9 nonempty hourly Cboe index bars.
+VIX,2026-11-26,keep shortened session,9 nonempty hourly Cboe index bars.
+WTI,2026-10-29,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+WTI,2026-10-30,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.
+WTI,2026-11-02,keep NY dates,Narrow Yahoo daily request agrees on either side of the DST change.

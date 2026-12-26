@@ -1,0 +1,7 @@
+series,comparison,period,start,end,common,same_tag,settled_both,same_side,different_side,agreement_pct
+VXO,VIX,all,1990-03-19,2021-09-23,7937,6932,4826,4821,5,99.8964
+VXO,VIX,since_1999,1999-01-04,2021-09-23,5719,5131,3608,3608,0,100.0
+VXO,VIX,since_2000,2000-01-03,2021-09-23,5467,4899,3479,3479,0,100.0
+our dollar basket,DXY,all,1975-03-20,2026-12-24,12920,11139,9862,9738,124,98.7426
+our dollar basket,DXY,since_1999,1999-01-04,2026-12-24,6980,6061,5241,5206,35,99.3322
+our dollar basket,DXY,since_2000,2000-01-03,2026-12-24,6729,5826,5022,4987,35,99.3031

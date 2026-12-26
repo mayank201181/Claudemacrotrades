@@ -1,0 +1,19 @@
+{
+  "topic": "C23 | Duration at the edge of the one-year range",
+  "headline": "Ten sessions after low stays reached day 45, 52.4% bounced against 50.2% on ordinary days in the same markets. From highs, 47.3% reversed against 46.2% normally. Use the age as a rarity measure.",
+  "n": 1270,
+  "base_rate": 0.50151462,
+  "caveat": "n and base_rate refer to the low-side ten-session comparison, with 273 effective months. Highs have 1,999 observations and 237 effective months. The public panel starts in 1975 where available, using Yahoo, Dukascopy, LBMA, EIA, Fed, ECB, Treasury and other official series. Some exit ranges are estimated. Grade B applies to both ten-session comparisons of day 45 with day 1 at the 0.5 ATR margin. Raw gold, silver and copper front moves retain carry. The post-freeze correction left ages and counts unchanged.",
+  "assets": [
+    "FX",
+    "Equity",
+    "Fund",
+    "Rates",
+    "Curve",
+    "Commodity",
+    "Volatility"
+  ],
+  "as_of": "2026-12-24",
+  "grade": "B",
+  "why_rejected": "The drift-adjusted gaps of +2.33 points at lows and +2.45 at highs had the same sign in both periods and beat matched days. Both adjusted probabilities were 0.501 against a 0.10 cut. None of the 18 primary comparisons cleared it. The 87 of 106 shorter silver low stays since 1975 on LBMA then Yahoo measure rarity. Ten sessions after day 41 the 19 survivors split nine up, nine down and one flat."
+}
