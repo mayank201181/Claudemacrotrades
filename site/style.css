@@ -1190,16 +1190,30 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 
 /* Movers (site/moves.js) */
 .mv-filters { gap: .5rem; }
+.mv-look { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.mv-look .seg { flex-wrap: wrap; }
+.mv-look button { min-height: 32px; }
 .mv-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
 .mv-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.mv-table th, .mv-table td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mv-table th, .mv-table td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .mv-table thead th { background: var(--panel-2); text-align: left; vertical-align: middle; font-size: .85rem; color: var(--muted); }
 .mv-table thead th:first-child { width: 34%; }
 .mv-table thead button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: .35rem 0; width: 100%; text-align: right; cursor: pointer; }
 .mv-table thead [aria-sort] button { color: var(--ink); }
 .mv-table tbody th { text-align: left; font-weight: 600; overflow-wrap: anywhere; }
 .mv-table small { display: block; font-weight: 400; font-size: .78rem; line-height: 1.3; }
-.mv-table td.num { text-align: right; }
+.mv-table td.num { text-align: right; padding: 0; }
+.mv-cell { display: block; width: 100%; text-align: right; padding: .35rem .5rem; background: none; border: none;
+  border-radius: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.32; }
+.mv-cell small { min-height: 1.3em; }
+.mv-cell:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.mv-cell:focus-visible, .mv-sheet button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.mv-cell[aria-busy=true] { cursor: progress; }
+.mv-notice:empty { display: none; }
+.mv-legend { margin: -.3rem 0 .6rem; }
+.mv-rank { display: inline-block; font-size: .78rem; line-height: 1.25; border: 1px solid transparent; font-weight: 500; }
+.mv-rare { background: var(--panel); border-color: var(--warn); border-radius: 4px; color: var(--warn); padding: 0 .25em; font-weight: 700; }
+.mv-rarest { background: var(--warn); color: var(--panel); }
 .mv-table td strong { font-weight: 500; }
 .mv-table td strong.mv-big { font-weight: 700; }
 .mv-up { background: color-mix(in srgb, var(--pos) var(--mv), transparent); }
@@ -1207,10 +1221,68 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .mv-table td.mv-on { box-shadow: inset 1px 0 var(--muted), inset -1px 0 var(--muted); }
 .mv-notes { margin-top: .75rem; max-width: 48rem; }
 .mv-notes summary { cursor: pointer; color: var(--accent); }
+.mv-sheet { width: min(790px,calc(100% - 2rem)); padding-top: 0; overflow-wrap: anywhere; }
+.mv-sheet .tc-heading { position: sticky; top: 0; z-index: 1; background: var(--panel); padding: 1rem 0 .55rem; margin: 0; }
+.mv-sheet h2 { font: 650 1.25rem/1.25 var(--sans); }
+.mv-summary { margin: 0 0 .2rem; font-size: 1.05rem; }
+.mv-info { color: var(--muted); }
+.mv-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: .85rem 0 .55rem; gap: .4rem .75rem; }
+.mv-controls .seg { font-size: .9rem; }
+.mv-controls button { flex: 1 0 auto; padding: .25rem .6rem; }
+.mv-sheet table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: right; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.mv-sheet th, .mv-sheet td { padding: .48rem .5rem; border-bottom: 1px solid var(--line); }
+.mv-sheet th { font-weight: 550; }
+.mv-sheet th:first-child { width: 19%; text-align: left; }
+.mv-sheet thead { background: var(--panel-2); color: var(--muted); font-size: .9em; }
+.mv-bands > thead th:nth-child(2), .mv-bands > thead th:nth-child(4) { width: 11%; }
+.mv-bands > thead th:nth-child(3) { width: 12%; }
+.mv-bands tfoot { background: var(--panel-2); font-weight: 650; }
+.mv-bands .mv-fraction { background: linear-gradient(var(--muted),var(--muted)) right .5rem bottom 2px / var(--fraction,0) 2px no-repeat; }
+.mv-sheet .mv-inset { padding: 0; }
+.mv-bands .mv-current { background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); font-weight: 650; }
+.mv-bands .mv-current small { display: block; color: var(--accent); font-weight: 650; }
+.mv-more { cursor: pointer; }
+.mv-more:hover { background: var(--panel-2); }
+.mv-more th, .mv-dates th { padding-block: 0; }
+.mv-more button, .mv-dates button { background: none; border: 0; color: var(--accent); padding: .25rem 0; text-align: left;
+  width: 100%; min-height: 36px; font-weight: 650; }
+.mv-more button::after { content: ' ▸'; }
+.mv-more button[aria-expanded=true]::after { content: ' ▾'; }
+.mv-events { background: var(--panel-2); padding: .45rem; }
+.mv-events p { text-align: left; margin: .12rem 0; }
+.mv-events .mv-dates th:first-child { width: 26%; }
+.mv-dates tbody { background: var(--panel); }
+.mv-dates small { display: block; font-size: .9em; }
+.mv-dates button { text-decoration: underline; text-underline-offset: 2px; }
+.mv-method p { margin: .55rem 0 0; }
+@media (max-width: 690px) {
+  .mv-sheet { width: 100%; }
+  .mv-sheet .tc-heading { padding-top: max(.75rem,env(safe-area-inset-top)); }
+  .mv-controls { flex-direction: column; align-items: stretch; }
+  .mv-controls .mv-look > span { min-width: 4.5rem; }
+  .mv-controls .seg { flex: 1; }
+  .mv-look .seg button { padding-inline: .45rem; }
+  .mv-sheet table { font-size: clamp(10.5px, 3.03vw, 13px); line-height: 1.35; }
+  .mv-sheet th, .mv-sheet td { padding-inline: .2rem; }
+  .mv-bands .mv-fraction { background-position: right .2rem bottom 2px; }
+  .mv-events { padding-inline: 0; }
+  .mv-events p { padding-inline: .25rem; }
+  .mv-more button { letter-spacing: -.02em; }
+}
 @media (max-width: 540px) {
   .mv-table th, .mv-table td { padding: .35rem .2rem; font-size: .82rem; }
   .mv-table thead th:first-child { width: 30%; }
-  .mv-table small { font-size: .69rem; }
+  .mv-cell { padding-inline: .15rem; }
+  .mv-table small { font-size: clamp(.68rem, 2.7vw, .78rem); }
+  .mv-table .mv-rank { font-size: .74rem; }
+  .mv-legend { font-size: .8rem; }
+  .mv-filters .mv-look { width: 100%; }
+  .mv-look .seg { flex: 1; }
+  .mv-look button { flex: 1 0 auto; }
+}
+@media (max-width: 360px) {
+  .mv-look .seg button { padding-inline: .25rem; }
+  .mv-sheet th, .mv-sheet td { padding-inline: .1rem; }
 }
 
 /* New-format Themes pages (22 Dec 2026): one page, every item with its own Sources button. */

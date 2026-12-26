@@ -230,15 +230,24 @@ def asx(kept, read=asx_report, today=None, reports=12):
 METALS = dict(Al="Aluminium", Zn="Zinc", Ni="Nickel", Pb="Lead", Sn="Tin")
 
 
+def lme_year(metal, year, read=None):
+    """The third column is the three-month official price. An unavailable year can repeat the latest table."""
+    page = (read or fetch)("https://www.westmetall.com/en/markdaten.php?action=table"
+                           f"&field=LME_{metal}_cash&year={year}").decode("utf-8", "replace")
+    prices = {}
+    for day, price in re.findall(r"<td[^>]*>(\d{1,2}\. \w+ \d{4})</td>\s*<td[^>]*>[^<]*</td>\s*<td[^>]*>([\d,]+\.\d\d)</td>",
+                                 page):
+        d = datetime.strptime(day, "%d. %B %Y").date()
+        if d.year == year:
+            prices[d] = float(price.replace(",", ""))
+    return prices
+
+
 def lme(metal, start):
     """The London Metal Exchange's official 3-month price, set at midday, from Westmetall's table of each year."""
     closes = {}
     for year in range(start.year, date.today().year + 1):
-        page = fetch("https://www.westmetall.com/en/markdaten.php?action=table"
-                     f"&field=LME_{metal}_cash&year={year}").decode("utf-8", "replace")
-        for day, price in re.findall(r"<td[^>]*>(\d\d\. \w+ \d{4})</td>\s*<td[^>]*>[^<]*</td>\s*<td[^>]*>([\d,]+\.\d\d)</td>",
-                                     page):
-            closes[datetime.strptime(day, "%d. %B %Y").date()] = float(price.replace(",", ""))
+        closes.update(lme_year(metal, year))
     days = sorted(closes)
     yield ("LME" + metal.upper(), "Commodities", f"{METALS[metal]}, LME 3-month", dict(asset_class="Commodities", unit="price"),
            days, [closes[d] for d in days], "XLON")

@@ -156,7 +156,7 @@ def windows(series: core.Series, calendar="", loose=False):
     one does no harm, and a long one may start up to two sessions early.
     """
     last, out = series.n - 1, {}
-    day = [d.astype(object) for d in series.d]
+    day = series.d.astype(object)  # one conversion for the whole tape
     if loose:
         back, i, n = {}, last, 0            # sessions back from the last rate -> its place
         while i > 0 and n < HORIZONS[-1] + 2:
@@ -191,7 +191,8 @@ def measure(series: core.Series, calendar="", loose=False):
     return out
 
 
-def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, doubt=(), older=None, other=None, basis=""):
+def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, doubt=(), older=None, other=None, basis="",
+        captured=None):
     """One table row. doubt holds the dates on which another source disputes this market's close. older, other and basis
     are for its highs and lows: {name: a longer history}, the closes to look at instead, and what they are."""
     got = measure(series, calendar, loose)
@@ -207,6 +208,10 @@ def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, d
         item["disputed"] = sorted(used & set(doubt))
     if found := extremes.mark(series, (older or {}).get(name), other, basis):
         item["extreme"] = found
+    if captured is not None:
+        # Multiple candidates can share an id or name. Keep only a private reference
+        # by object identity, so edition() also selects the exact winning tape.
+        captured[id(item)] = series, calendar, loose, set(doubt)
     return item
 
 
@@ -240,6 +245,8 @@ def basket(history, powers):
         return None
     legs = [(dict(zip(history[k][1], history[k][2])), p) for k, p in powers.items()]
     days = sorted(set.intersection(*(set(x) for x, _ in legs)))
+    # A nonpositive FX leg cannot be inverted or raised to a fractional basket weight.
+    days = [d for d in days if all(x[d] > 0 for x, _ in legs)]
     calendar = "+".join(sorted({c for k in powers for c in (history[k][0].get("calendar") or "FX").split("+")}))
     return (dict(asset_class="FX", unit="price", calendar=calendar), days,
             [math.prod(x[d] ** p for x, p in legs) for d in days], set().union(*(doubts(history[k][0]) for k in powers)))
@@ -402,7 +409,7 @@ def single(asof, sid, group, name, meta, d, c, calendar, contract="", doubt=(), 
     return [row(sid, group, name, s, calendar, asof, contract=contract, doubt=doubt, loose=loose, **history)] if s.n >= 22 else []
 
 
-def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=feeds.sgx, older=None):
+def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=feeds.sgx, older=None, captured=None):
     """(rows, names of what did not load, what the next run needs from this one). older: long histories by name."""
     if mp is None:
         from scripts.marketpack import marketpack as mp
@@ -411,7 +418,7 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
     today = datetime.fromtimestamp(now, timezone.utc).date()
     start = today - timedelta(days=250)
     older = older or {}
-    kept, made = {}, partial(single, asof, older=older)
+    kept, made = {}, partial(single, asof, older=older, captured=captured)
     december = [f"{root}Z{(today.year + 1) % 100:02d}.NYM" for root in FAR]
     december += [f"ZQZ{year % 100:02d}.CBT" for year in (feeds.policy_year(today), today.year)]
     settles = settlements(mp, [s for root in FUTURES if root not in SGX for s in listed(root, today)] + december)
@@ -531,11 +538,15 @@ def long_histories(history):
     return extremes.longest([(name, *extremes.line(s)) for name, s in lines if s.n])
 
 
-def build(index, rows, extra=None, swaps=moves_swaps.replace):
+def build(index, rows, extra=None, swaps=moves_swaps.replace, *, archive=None):
     """(moves.json, what the next run needs from this one)."""
     asof = date.fromisoformat(index["asof"])
     history = {m["id"]: (m, d, c) for m, d, c in rows}
     older = long_histories(history)
+    captured = {} if archive is not None else None
+    if archive is not None:
+        # Preserve original History ids, dates and quality findings before swap / SET replacements.
+        archive.update(history=history.copy(), older=older, captured=captured)
     try:
         swaps(history, universe())
     except Exception as exc:  # noqa: BLE001 - History's own medians then stand, and the rows say so
@@ -552,7 +563,7 @@ def build(index, rows, extra=None, swaps=moves_swaps.replace):
         if s.n >= 2:
             items.append(row(meta["id"], group, name, s, meta.get("calendar", ""), asof,
                              contract=meta.get("struck") or struck(name), loose=meta.get("cadence") == "print", doubt=doubt,
-                             older=older))
+                             older=older, captured=captured))
 
     for sid, (group, name) in universe().items():
         powers = DXY if sid == "DXY" else dollar_legs(sid) if group == "FX crosses" else None
@@ -565,7 +576,7 @@ def build(index, rows, extra=None, swaps=moves_swaps.replace):
             add(m, group, name, d, c, doubts(m))
     for meta, name, d, c, doubt in slopes(history):
         add(meta, "Rates", name, d, c, doubt)
-    more, missing, kept = extra(asof) if extra else outside_rows(asof, older=older)
+    more, missing, kept = extra(asof) if extra else outside_rows(asof, older=older, captured=captured)
     items.extend(more)
     return edition(items, missing, index["asof"]), kept
 
@@ -576,9 +587,21 @@ def save(out: Path, doc, kept):
         (out / name).write_text(json.dumps(body, separators=(",", ":"), allow_nan=False))
 
 
-def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace):
-    doc, kept = build(index, rows, extra, swaps)
+def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, rolls=None):
+    archive = {}
+    doc, kept = build(index, rows, extra, swaps, archive=archive)
     save(out, doc, kept)
+    # An optional supplement. Never replace a fresh edition with keep_last if it fails.
+    try:
+        from . import moves_history
+
+        for sid, dates in (rolls or {}).items():
+            if sid in archive["history"]:
+                m, d, c = archive["history"][sid]
+                archive["history"][sid] = dict(m, _rolls=dates), d, c
+        moves_history.publish(out, doc["rows"], **archive)
+    except Exception as exc:  # noqa: BLE001 - no upstream text or observations in public logs
+        print(f"Movers history unavailable ({type(exc).__name__})")
     return doc
 
 

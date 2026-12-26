@@ -43,7 +43,7 @@ def kind(meta, closes):
         return "pts", 100, lambda a, b: b - a
     if unit in ("count", "rho"):
         return unit, 100, lambda a, b: b - a
-    if np.nanmin(closes) <= 0:
+    if len(closes) and np.nanmin(closes) <= 0:
         return "pts", 100, lambda a, b: b - a
     return "%", 100, lambda a, b: (b / a - 1.0) * 100.0
 

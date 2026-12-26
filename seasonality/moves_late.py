@@ -86,12 +86,32 @@ def add(doc, rows):
     return new
 
 
+def drop_ranks(folder, doc):
+    """Late rows lack the private path for an exact new rank. Keep only unchanged readings."""
+    path = folder / "moves_rank.json"
+    if not path.exists():
+        return
+    try:
+        ranks = json.loads(path.read_text())
+        by_id = ranks["rows"]
+        good = {row["id"]: r for row in doc["rows"] if (r := by_id.get(row["id"]))
+                and r["last"] == row["last"] and r["move"] == row["move"]}
+        if len(good) != len(by_id):
+            ranks["rows"] = good
+            path.write_text(json.dumps(ranks, separators=(",", ":"), allow_nan=False))
+    except (ValueError, OSError, KeyError, TypeError, AttributeError):
+        # A bad optional file cannot block the settlement. The browser repeats the match.
+        print("Movers ranks unavailable for late closes")
+
+
 def main(folder, read=feeds.settlements, refresh=feeds.refresh, pause=feeds.PAUSE, tokyo=feeds.japan):
     doc, kept = (json.loads((folder / name).read_text()) for name in ("moves.json", "moves_kept.json"))
     got = [japan(doc, tokyo), euro(doc, kept, read, refresh, pause)]
     rows, left = [r for x, _ in got for r in x], any(x for _, x in got)
     if rows:
-        moves.save(folder, add(doc, rows), kept)
+        updated = add(doc, rows)
+        moves.save(folder, updated, kept)
+        drop_ranks(folder, updated)
     if not left:
         print(f"Moves: the edition of {doc['asof']} is complete")
     return WAIT if left else 0

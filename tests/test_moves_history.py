@@ -1,0 +1,277 @@
+"""Movers history arithmetic and publication, using generated prices only."""
+from datetime import date
+import math
+
+import numpy as np
+import pytest
+
+from seasonality import core, moves, moves_history as history
+
+
+def walk(n=510, *, seed=15, unit="price", asset="FX", holes=False):
+    rng = np.random.default_rng(seed)
+    days = np.arange("2020-01-02", "2026-12-01", dtype="datetime64[D]")
+    days = days[np.is_busday(days)]
+    if holes:
+        days = np.delete(days, rng.choice(700, 73, replace=False))
+    closes = np.cumsum(rng.normal(0, 0.01, n)) + (0 if unit == "%" else 10)
+    return core.Series(dict(id="X", asset_class=asset, unit=unit), days[:n], closes)
+
+
+@pytest.mark.parametrize("asset,unit,loose,calendar", [
+    ("FX", "price", False, "FX"), ("Rates", "%", False, "XSIF"),
+    ("Vol", "vol_pt", False, "XNYS"), ("Rates", "bp", True, "USD"),
+])
+def test_vector_equals_live_measure_on_last_and_200_earlier_cuts(asset, unit, loose, calendar):
+    s = walk(unit=unit, asset=asset, holes=True)
+    d, windows, _ = history.measure_all(s, calendar, loose)
+    assert np.array_equal(d, s.d)
+    rng = np.random.default_rng(22)
+    for j in [s.n - 1, *rng.choice(s.n - 1, 200, replace=False)]:
+        cut = core.Series(s.meta, s.d[:j + 1], s.c[:j + 1])
+        for h, pair in moves.measure(cut, calendar, loose).items():
+            expected = pair or (None, None)
+            for x, y in zip((windows[h].move[j], windows[h].sigma[j]), expected):
+                assert np.isnan(x) if y is None else x == pytest.approx(y, abs=1e-12, rel=1e-12)
+
+
+def test_no_lookahead_and_no_shock_in_its_own_usual_day():
+    s = walk(asset="Rates", unit="bp")
+    s.c[:] = np.arange(s.n) % 2
+    _, before, _ = history.measure_all(s)
+    s.c[201:] += 100
+    _, after, _ = history.measure_all(s)
+    for h in moves.HORIZONS:
+        np.testing.assert_equal(before[h].sigma[:201], after[h].sigma[:201])
+        assert after[h].sigma[201] == pytest.approx(after[h].move[201] / (moves.TO_SD * math.sqrt(h)))
+
+
+def test_edges_ties_minimum_and_greedy_overlap():
+    edges = [-10, -5, -4.999, -4, -3, -2, -1, -.99, -.01, 0, .99, 1, 2, 3, 4, 4.999, 5, 10, np.nan]
+    assert list(history.bands(edges)) == [0, 0, 1, 1, 2, 3, 4, 5, 5, 6, 6, 7, 8, 9, 10, 10, 11, 11, -1]
+    past = [1, -2, 2, -5, -9] * 24
+    assert history.percentile(past, -2) == 40
+    assert history.percentile(past[:-1] + [np.nan], 10) is None
+    assert history.percentile(past, 10) == 100
+    assert history.separate(np.arange(100) - 5, np.array([10, 12, 15, 17, 20])) == 3
+
+
+def with_tape(s, *, unit=None, calendar="", loose=False, excluded=(), held=(), rolls=(), own=None):
+    from seasonality.moves_sources import Line
+
+    own = own or s
+    captured = {}
+    row = moves.row("X", "FX", "Market X", own, calendar, own.d[-1].astype(object),
+                    loose=loose, captured=captured)
+    if unit:
+        assert row["unit"] == unit
+    line = Line(s, calendar, loose, set(excluded), set(held), set(rolls), ["History closes."], "X")
+    doc, rank = history.detail(row, line, captured[id(row)])
+    return row, doc, rank
+
+
+def test_calendar_lookbacks_include_the_cut_exclude_today_and_show_first_close():
+    # Thursday, 29 Feb 2024: the 1Y start is Tuesday, 28 Feb 2023.
+    days = np.arange("2021-11-02", "2024-03-01", dtype="datetime64[D]")
+    d = days[np.is_busday(days)]
+    s = core.Series(dict(id="X", asset_class="Rates", unit="bp"), d, np.cumsum(np.sin(np.arange(len(d)))))
+    row, doc, rank = with_tape(s)
+    assert doc["first"] == rank["first"] == "2021-11-02"
+    assert doc["asof"] == rank["last"] == "2024-02-29"
+    assert rank["move"] == row["move"]
+    for k, h in enumerate(moves.HORIZONS):
+        tables = doc["h"][k]["tables"]
+        assert tables[0]["a"][0] == np.count_nonzero(d[:-1] >= np.datetime64("2023-02-28"))
+        assert tables[1]["a"][0] == np.count_nonzero(d[:-1] >= np.datetime64("2022-02-28"))
+        assert tables[2] == tables[3] == tables[4] == tables[5]
+        assert tables[5]["a"][0] == len(d) - h - 1
+        assert len(tables[5]["q"]) == len(history.GRID)
+        assert tables[5]["q"] == sorted(tables[5]["q"])
+        prior = s.c[h:-1] - s.c[:-h-1]
+        current = s.c[-1] - s.c[-1-h]
+        assert rank["p"][k][-1] == int(100 * np.mean(np.abs(prior) < abs(current)))
+        assert sum(r[0] for r in tables[-1]["b"] if r) + moves.MIN_BASE[moves.BASE[h]] == len(prior)
+        assert all(e[0] < row["last"] for e in doc["h"][k]["events"])
+
+
+def test_120_windows_do_not_include_today_or_require_a_usual_day():
+    s = walk(n=122, unit="bp", asset="Rates")
+    s.c[:] = 0
+    s.c[-1] = 25
+    _, doc, rank = with_tape(s)
+    assert rank["p"][0][-1] == 100 and rank["p"][1][-1] is None
+    assert doc["band"] == [None] * 5
+    assert not any(doc["h"][0]["tables"][-1]["b"])
+    assert doc["h"][0]["tables"][-1]["u"] == 120
+    assert doc["h"][0]["tables"][-1]["a"][0] == 120
+    assert doc["h"][1]["tables"][-1]["q"] == []
+
+
+def test_next_session_medians_counts_and_flat_is_neither_direction():
+    s = walk(n=150, asset="Rates", unit="bp")
+    s.c[:] = np.arange(s.n)
+    _, doc, _ = with_tape(s)
+    table = doc["h"][0]["tables"][-1]
+    assert table["a"] == [148, 148, 1, 148, 148, 2, 147, 147, 5, 144, 144]
+    assert table["b"][6] == [133, 133, 1, 133, 133, 2, 132, 132, 5, 129, 129]
+    s.c[-1] = s.c[-2]
+    _, doc, _ = with_tape(s)
+    assert doc["h"][0]["tables"][-1]["a"][3:5] == [148, 147]  # a completed flat day
+    s.c[-2:] = s.c[-3]
+    _, doc, _ = with_tape(s)
+    assert doc["h"][0]["tables"][-1]["a"][3:5] == [148, 146]
+    # Off the right edge: whole past windows count, only unfinished next columns are empty.
+    s.c[-2:] = (200, 201)
+    _, doc, _ = with_tape(s)
+    event = doc["h"][0]["events"][-1]
+    assert event[0:3] == [str(s.d[-2]), str(s.d[-3]), 11]
+    assert event[5:8] == [1, None, None]
+
+
+def test_forward_uses_exact_sessions_and_never_a_later_print():
+    s = walk(n=220, asset="Rates", unit="bp")
+    thinned = core.Series(s.meta, np.delete(s.d, 180), np.delete(s.c, 180))
+    for loose in (False, True):
+        d, _, fwd = history.measure_all(thinned, loose=loose)
+        assert d[179] == s.d[179] and d[180] == s.d[181]
+        assert np.isnan(fwd[1][179]) and np.isnan(fwd[2][178]) and np.isnan(fwd[5][175])
+        assert fwd[2][179] == pytest.approx(s.move(179, 181))
+        assert fwd[5][179] == pytest.approx(s.move(179, 184))
+
+
+@pytest.mark.parametrize("loose", [False, True])
+def test_10_percent_roll_excluded_from_every_window_base_and_follow_through(loose):
+    s = walk(n=265)
+    # No genuine move on the changeover. The first real close after it is up 1%.
+    s.c[110] = s.c[109]
+    s.c[111] = s.c[110] * 1.01
+    rolled = core.Series(s.meta, s.d, s.c * np.where(np.arange(s.n) >= 110, 1.1, 1))
+    days = np.delete(s.d, 110)
+    clean = core.Series(s.meta, s.d[:-1], np.delete(s.c, 110))
+    d, win, next_ = history.measure_all(rolled, loose=loose, rolls=[str(s.d[110])])
+    _, control, after = history.measure_all(clean, loose=loose)
+    np.testing.assert_equal(d, days)
+    assert win[1].move[110] == pytest.approx(1)
+    for h in moves.HORIZONS:
+        np.testing.assert_allclose(win[h].move, control[h].move, atol=1e-11)
+        np.testing.assert_allclose(win[h].sigma, control[h].sigma, atol=1e-10)
+    for h in history.NEXT:
+        np.testing.assert_allclose(next_[h], after[h], atol=1e-11)
+    _, doc, _ = with_tape(rolled, rolls=[str(s.d[110])], loose=loose)
+    assert doc["left"]["roll"] == 1
+    assert all(e[0] != str(s.d[110]) and e[1] != str(s.d[110]) for block in doc["h"] for e in block["events"])
+
+
+def test_absent_roll_quote_is_a_barrier_and_not_an_invented_price():
+    s = walk()
+    x = core.Series(s.meta, np.delete(s.d, 110), np.delete(s.c, 110))
+    _, win, fwd = history.measure_all(x, rolls={str(s.d[110])})
+    assert np.isnan(win[5].move[111]) and np.isnan(fwd[5][108])
+    assert np.isfinite(win[5].move[115])
+
+
+def test_bad_closes_never_form_endpoints_forward_samples_or_the_usual_day():
+    s = walk(asset="Rates", unit="bp")
+    s.c[:] = np.arange(s.n)
+    s.c[112] = 50_000
+    s.c[207] = -50_000
+    bad = {str(s.d[112]), str(s.d[207])}
+    _, win, forward = history.measure_all(s, excluded=bad)
+    for j in (112, 207):
+        for h in moves.HORIZONS:
+            assert np.isnan(win[h].move[j]) and np.isnan(win[h].move[j+h])
+        for h in history.NEXT:
+            assert np.isnan(forward[h][j]) and np.isnan(forward[h][j-h])
+        assert win[1].sigma[j+2] == pytest.approx(1 / moves.TO_SD)
+    _, doc, _ = with_tape(s, excluded=[str(s.d[112])], held=[str(s.d[207])])
+    assert doc["left"] == dict(doubt=1, quarantine=1, roll=0, price=0)
+    assert doc["h"][0]["tables"][-1]["a"][0] == s.n - 2 - 4
+    # A steady trend can itself be >3 sigma over 20 sessions. The bad prints cannot appear.
+    assert not doc["h"][0]["events"]
+    for h, block in zip(moves.HORIZONS, doc["h"]):
+        for e in block["events"]:
+            assert not bad.intersection(e[:2])
+            assert e[3] in (h, None)
+    _, doc, ranks = with_tape(s, excluded={str(s.d[-2])})
+    assert ranks["p"][0] == [None] * 6 and doc["band"][0] is None
+    assert ranks["p"][1][-1] is not None
+    _, doc, ranks = with_tape(s, held={str(s.d[-1])})
+    assert all(p is None for row in ranks["p"] for p in row) and not any(doc["band"])
+
+
+def test_nonpositive_history_does_not_change_a_current_price_row_to_points():
+    s = walk(n=400)
+    s.c[64:66] = [-1, 0]
+    old = core.Series(s.meta, s.d, s.c)
+    assert old.label == "pts"
+    own = core.Series(s.meta, s.d[-150:], s.c[-150:])
+    assert own.label == "%"
+    _, win, forward = history.measure_all(old, unit=own.label)
+    assert np.isnan(win[1].move[64:67]).all() and np.isnan(forward[1][63:66]).all()
+    assert win[1].move[67] == pytest.approx(100 * (s.c[67] / s.c[66] - 1))
+    _, doc, rank = with_tape(old, own=own)
+    assert doc["left"]["price"] == 2 and doc["unit"] == "%"
+    assert doc["h"][0]["tables"][-1]["a"][0] == s.n - 2 - 3
+    assert rank["p"][0][-1] is not None
+    # A signed yield and volatility points use differences, including at zero.
+    for kind in ("bp", "pts"):
+        _, win, _ = history.measure_all(old, unit=kind)
+        assert win[1].move[65] == 1
+
+
+def test_peg_has_no_sigma_until_a_majority_of_prior_steps_moved():
+    s = walk()
+    s.c[:] = 7.8
+    s.c[300:] += .001 * np.arange(1, s.n - 299)
+    _, windows, _ = history.measure_all(s)
+    assert np.isnan(windows[1].sigma[310]) and np.isfinite(windows[1].sigma[311])
+    assert np.isnan(windows[20].sigma[350]) and np.isfinite(windows[20].sigma[351])
+
+
+@pytest.mark.parametrize("sign,amount,flag", [(1, 9, 1), (-1, 9, 1), (1, 8, 0), (-1, 7, 0)])
+def test_check_print_marks_and_retains_reversals(sign, amount, flag):
+    s = walk(n=200, asset="Rates", unit="bp")
+    s.c[:] = 400 + np.arange(s.n) % 2
+    s.c[80] = s.c[79] + 10 * sign
+    s.c[81] = s.c[80] - amount * sign
+    _, doc, _ = with_tape(s)
+    event = next(e for e in doc["h"][0]["events"] if e[0] == str(s.d[80]))
+    assert event[-1] == flag and event[3] == sign * 10 and event[5] == -amount * sign
+    assert event[2] == (11 if sign == 1 else 0)
+
+
+@pytest.mark.parametrize("next_close,flag", [(101.8, 1), (102, 0), (102.2, 0)])
+def test_percent_reversal_is_measured_against_the_original_base(next_close, flag):
+    s = walk(n=200)
+    s.c[:] = 100 + np.arange(s.n) % 2
+    s.c[81:83] = (110, next_close)  # 8.2 back on 10, but only 7.45% of the new price
+    _, doc, _ = with_tape(s)
+    assert next(e[-1] for e in doc["h"][0]["events"] if e[0] == str(s.d[81])) == flag
+
+
+def test_current_move_and_historical_events_use_the_unrounded_reading():
+    s = walk(n=350, asset="Rates", unit="bp")
+    s.c[:] = np.arange(s.n) % 2
+    s.c[-1] = s.c[-2] + 1.0004
+    row, _, rank = with_tape(s)
+    assert row["move"][0] == 1 and rank["p"][0][-1] == 100
+    s.c[120] = s.c[119] + 2.9999 * moves.TO_SD
+    s.c[-1] = s.c[-2] + 2.9999 * moves.TO_SD
+    row, doc, _ = with_tape(s)
+    assert row["sigma"][0] == 3 and doc["band"][0] == 8
+    assert str(s.d[120]) not in {ev[0] for ev in doc["h"][0]["events"]}
+    s.c[120] = s.c[119] + 3.0001 * moves.TO_SD
+    _, doc, _ = with_tape(s)
+    event = next(ev for ev in doc["h"][0]["events"] if ev[0] == str(s.d[120]))
+    assert event[2] == 9 and event[4] == 3
+
+
+def test_roll_with_a_withheld_switch_quote_cannot_create_a_bridge():
+    s = walk(n=230)
+    s.c[140:] *= 1.10
+    d, win, fwd = history.measure_all(s, rolls=[str(s.d[140])], excluded=[str(s.d[140])])
+    assert s.d[140] not in d
+    assert np.isnan(win[1].move[140]) and np.isnan(fwd[1][139])
+    assert np.isnan(win[5].move[143]) and np.isnan(fwd[5][138])
+    assert win[1].move[141] == pytest.approx(s.move(141, 142))
+    assert fwd[2][140] == pytest.approx(s.move(141, 143))

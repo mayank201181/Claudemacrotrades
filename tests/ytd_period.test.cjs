@@ -102,7 +102,7 @@ function render(period) {
   const app = fs.readFileSync(path.join(__dirname, '..', 'site', 'app.js'), 'utf8');
   vm.runInNewContext(app.replace(/\n  boot\(\);\s*\n\}\)\(\);\s*$/, '\n  window.api = {state, renderTrades};\n})();'), context);
   const { state, renderTrades } = window.api;
-  Object.assign(state, { tab: 'trades', model: 'fable', asof: null, sub: 'entered', period });
+  Object.assign(state, { tab: 'trades', model: 'fable', asof: null, sub: 'entered', tfilter: 'all', period });
   return renderTrades().then(() => ({ a: node('#analytics').innerHTML, body: node('#tradesBody').innerHTML, note: node('#periodNote').innerHTML }));
 }
 
@@ -112,6 +112,7 @@ test('the Trades tab: ITD sums the whole book, YTD the year alone', async () => 
   assert.match(itd.a, /\+5\.20R/);
   assert.match(itd.a, /<div class="v ">7<\/div><div class="s">4 wins/);
   assert.match(itd.note, /inception to date/);
+  assert.match(itd.body, /P01/);
   const ytd = await render('ytd');
   // YTD: P05 -1.5, P06 +2, P07 +2 (flagged), P08 +1.2, P09 -1 = +2.70R, 3 wins of 5
   assert.match(ytd.a, /Realised 2027/);
@@ -119,7 +120,7 @@ test('the Trades tab: ITD sums the whole book, YTD the year alone', async () => 
   assert.match(ytd.a, /<div class="v ">5<\/div><div class="s">3 wins/);
   assert.match(ytd.note, /2027 only · 5 trades carried in from 2026/);
   assert.match(ytd.note, /no year-end mark: P07/);
-  assert.match(ytd.body, /carried from 31 Dec at 103 \(\+1\.50R booked in 2026\)/);
+  assert.match(ytd.body, /carried from 31 Dec at 103\.00 \(\+1\.50R booked in 2026\)/);
   assert.ok(!/P01|P02|P03/.test(ytd.body));
 });
 
