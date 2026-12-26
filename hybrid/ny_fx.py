@@ -196,7 +196,7 @@ def _get_direct(symbol, cache_root, root, now, end, row, canonical, refresh):
     saved = {d:b for d,b in read_panel(cache_root, symbol).items()
              if START <= d <= end and b.source in (DUKA, YAHOO, NATIVE)
              # Panels saved before 26 Dec 2026 can hold a Christmas or New Year bar made of
-             # carried Yahoo hours. A day the source really quoted in full returns below.
+             # carried or frozen Yahoo hours (technicals/feeds.fill_quiet_hours).
              and not (b.source == YAHOO and tuple(map(int, d.split("-")[1:])) in feeds.FX_CLOSED)}
     bar_file = root / "bars" / (symbol + ".csv")
     current = _canonical_rows(bar_file, end, row) if canonical else {}
