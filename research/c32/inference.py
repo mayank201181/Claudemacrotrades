@@ -20,6 +20,15 @@ ERA = CAL >= SPLIT
 NAN = float("nan")
 
 
+def precise(value):
+    """Restore the ten-decimal increment precision of instruments.combine.
+
+    Subtracting cumulative sums can turn exact ties into tiny signed numbers.
+    Apply this only to scoring, never to event selection.
+    """
+    return np.round(value, 10)
+
+
 def bh(p):
     p = np.asarray(p, dtype=float)
     i = np.argsort(p, kind="stable")
@@ -36,7 +45,7 @@ def percentile_scores(y, era):
         take = (era == period) & np.isfinite(y)
         n = int(take.sum())
         if n:
-            r[take] = (rankdata(y[take]) - .5 * (n + 1)) / n * np.sqrt(12)
+            r[take] = (rankdata(precise(y[take])) - .5 * (n + 1)) / n * np.sqrt(12)
     return r
 
 
@@ -128,27 +137,27 @@ def avg(values):
 def summary(y, fees, baseline, costs, side, controls):
     """Quote medians are always unflipped. Edges pay the full event cost."""
     normal = med(baseline)
-    net = side * y - fees
-    normwin = side * baseline > costs
+    net = precise(side * y - fees)
+    normwin = precise(side * baseline - costs) > 0
     paired = np.isfinite(controls)
     return dict(n=len(y), median=med(y), normal=normal, normal_n=len(baseline),
-                cost=med(fees), net=med(net), gross_edge=side*(med(y) - normal),
-                edge=med(net) - side*normal, positive_n=int((net > 0).sum()),
+                cost=med(fees), net=med(net), gross_edge=precise(side*(med(y) - normal)),
+                edge=precise(med(net) - side*normal), positive_n=int((net > 0).sum()),
                 hit=avg(net > 0), base_rate=avg(normwin), matched_n=int(paired.sum()),
-                matched=med(controls[paired]), matched_edge=med(net[paired] - side*controls[paired]))
+                matched=med(controls[paired]), matched_edge=precise(med(net[paired] - side*controls[paired])))
 
 
 def stress(gain, years, normal, byear):
     if not len(years):
         return dict(best_years="", drop_best_n=0, drop_best_edge=NAN,
                     drop_crises_n=0, drop_crises_edge=NAN)
-    annual = [(gain[years == yr].sum(), yr) for yr in np.unique(years)]
+    annual = [(precise(gain[years == yr].sum()), yr) for yr in np.unique(years)]
     best = [v[1] for v in sorted(annual, key=lambda a: (-a[0], a[1]))[:2]]
     out = {"best_years": "|".join(map(str, best))}
     for label, remove in [("drop_best", best), ("drop_crises", [2008, 2020])]:
         stay = ~np.isin(years, remove)
         out[label + "_n"] = int(stay.sum())
-        out[label + "_edge"] = med(gain[stay]) - med(normal[~np.isin(byear, remove)])
+        out[label + "_edge"] = precise(med(gain[stay]) - med(normal[~np.isin(byear, remove)]))
     return out
 
 
@@ -200,7 +209,7 @@ def evaluate(info, base, hit, out, contributors=None):
         take, group = (d >= SPLIT) == choose, (ref >= SPLIT) == choose
         part = summary(y[take], fees[take], u[group], costs[group], sign, match[take])
         r.update({tag + "_" + k: v for k, v in part.items()})
-    r.update(stress(sign*y - fees, d.year.to_numpy(), sign*u, ref.year.to_numpy()))
+    r.update(stress(precise(sign*y - fees), d.year.to_numpy(), sign*u, ref.year.to_numpy()))
     t, dist, p, count, support, scores = shift_test(ref, u, d, sign, contributors)
     r.update(first=stamp(d[0]) if len(d) else "", last=stamp(d[-1]) if len(d) else "",
              z_median=med(hit.z.to_numpy()), statistic=t, p=p, exceed=count, usable_draws=support,
@@ -211,9 +220,9 @@ def evaluate(info, base, hit, out, contributors=None):
     if len(y):
         hit = hit.copy()
         hit["test"] = info["test"]
-        hit["net"] = sign * y - fees
+        hit["net"] = precise(sign * y - fees)
         hit["rank"] = scores
-        hit["excess"] = hit.net - np.where(d < SPLIT, sign * r["pre_normal"], sign * r["post_normal"])
+        hit["excess"] = precise(hit.net - np.where(d < SPLIT, sign * r["pre_normal"], sign * r["post_normal"]))
         out.tape.append(hit)
     return r
 
@@ -262,10 +271,11 @@ def pool_tests(results):
             s = item["sign"]
             normals.append(b.assign(y=b.y * s))
             hits.append(x.assign(y=x.y * s, control=x.control * s))
-        b = pd.concat(normals).groupby(level=0)[["y", "cost"]].mean()
+        b = pd.concat(normals).groupby(level=0)[["y", "cost"]].mean().round(10)
         x = pd.concat(hits)
         by = x.groupby(level=0)
         v = by[["y", "cost", "control", "z"]].mean()
+        v[["y", "cost", "control"]] = v[["y", "cost", "control"]].round(10)
         v["legs"] = by.size()
         v["obs"] = by.obs.max()
         v["entry"] = by.entry.min()
@@ -299,7 +309,8 @@ def run_one(test, out):
         for h in test.horizons:
             y, cost, start, end = arm.outcomes(test.date, h)
             eligible = good & np.isfinite(y) & np.isfinite(cost)
-            y = np.where(eligible, y, np.nan)
+            y = precise(np.where(eligible, y, np.nan))
+            cost = precise(cost)
             ix = chosen[eligible[chosen]]
             control, donors = matched(y, strata, flag, ix)
             b = pd.DataFrame({"y": y[eligible], "cost": cost[eligible]}, index=test.date[eligible])

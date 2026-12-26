@@ -268,3 +268,11 @@ def test_bundesbank_metadata_is_not_a_date():
     result = bund_csv(raw.encode())
     assert list(result.index) == [pd.Timestamp("2004-12-31")]
     assert result.iloc[0] == pytest.approx(1.35)
+
+def test_exact_quoted_tie_is_never_a_win_or_reversal():
+    y = np.asarray([1.5 + 7.105e-15, 1.5-7.105e-15, 1.5-2.931e-14])
+    ref = np.full(3, 1.5)
+    r = inf.summary(y, ref, ref, ref, 1, ref)
+    assert r["gross_edge"] == 0 and r["net"] == 0 and r["hit"] == 0
+    assert (inf.percentile_scores(y, np.ones(3, bool)) == 0).all()
+    assert inf.precise(1e-9) == 1e-9
