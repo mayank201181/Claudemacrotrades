@@ -186,6 +186,9 @@
 
   function draw(box, d) {
     box.replaceChildren();
+    // Owner's ask, 26 Dec 2026: score 100 beside percentile 0 read as a contradiction.
+    box.append(node('p', 'small', 'Score 100 = most unusual. Pctl 0 = the signal at its lowest, 100 = at its highest, so both ends can score 100. ' +
+      'Neither says which way the market goes next.'));
     const line = node('p', 'muted small', 'Score 0-100: 35% magnitude, 30% significance, 20% rarity, 15% depth. ' +
       'Top 20: the best 2 from each tab are always in (marked "tab seat" when the score alone would not have made it), the rest by score, at most 8 from one tab; ranks 21-50 follow by score.' +
       missing(d.sources));
@@ -257,6 +260,12 @@
         };
       }
       Array.from(tr.children).forEach((td,j) => { td.dataset.column = hr.children[j].textContent; });
+      const say = node('tr', 'att-say' + (stale ? ' muted' : '')), words = node('td', '', window.MacroDeskAttentionWords?.(r));
+      words.colSpan = hr.children.length;
+      say.hidden = tr.hidden;
+      if (tr.onclick) { say.style.cursor = 'pointer'; say.title = tr.title; say.onclick = tr.onclick; }
+      say.append(words);
+      if (words.textContent) tbody.append(say);
       tbody.append(tr, detail);
     });
     table.append(tbody); wrap.append(table); box.append(wrap);
