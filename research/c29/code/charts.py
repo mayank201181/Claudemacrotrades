@@ -188,7 +188,7 @@ def size(t):
     masthead(
         f,
         "02",
-        "Does more turnover predict a larger move?",
+        "Do larger flows relative to turnover move prices more?",
         "Event-day response in normal days, with the same date weighting for observed events and shifted controls.",
     )
     colors = [(TEAL, "Observed, gross"), (GRAY, "Shifted dates"), (RUST, "After costs")]
@@ -251,7 +251,7 @@ def size(t):
             f.text(
                 x,
                 0.186,
-                f"Per 10× in turnover    {row.slope:+.3f} normal days",
+                f"10× the size ratio    {row.slope:+.3f} normal days",
                 fontsize=11,
                 fontweight="bold",
             )
@@ -284,7 +284,7 @@ def fixes(t):
         ("Full day vs USD", "usd", "day"),
         ("Full day vs peers", "peer", "day"),
     ]
-    groups = [("hedge_month", "Month-end excluding quarters"), ("hedge_quarter", "Quarter-end")]
+    groups = [("hedge_month", "Other month-ends"), ("hedge_quarter", "Quarter-end")]
     points = {
         (kind, lens, win): view(t, "type", kind, lens).reindex([win]).iloc[0]
         for kind, _ in groups

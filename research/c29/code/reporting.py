@@ -139,7 +139,11 @@ def linked(d):
     )
     d["foreign_basis"] = np.select(
         [d.scale_basis.eq("foreign"), d.foreign_share.notna(), d.proxy_share.notna()],
-        ["foreign receivable", "published share × gross", "proxy separate, no foreign amount"],
+        [
+            "foreign receivable",
+            "reported or estimated share × gross",
+            "proxy separate, no foreign amount",
+        ],
         default="",
     )
     d.loc[d.foreign_basis.eq("") & d.scale_basis.eq("estimate"), "foreign_basis"] = "source estimate"
@@ -200,8 +204,8 @@ def history_lookup(book, events):
     x.loc[gross, "size"] = book.ceiling[r[gross.values]]
     out = {}
     keys = ["asset_class", "lens", "kind", "unsigned"]
-    for depth in ["type", "market", "bucket"]:
-        if depth == "bucket":
+    for depth in ["type", "market", "bucket", "market_bucket"]:
+        if depth in ("bucket", "market_bucket"):
             each = (
                 x[x["size"].gt(0)]
                 .groupby(
@@ -216,6 +220,8 @@ def history_lookup(book, events):
             each = each.groupby(cols + ["market", "session"], as_index=False)[
                 ["gross", "cost", "z"]
             ].mean()
+            if depth == "market_bucket":
+                cols = cols + ["market"]
         else:
             each = x.groupby(keys + ["market", "session"], as_index=False)[["gross", "cost", "z"]].mean()
             cols = keys + (["market"] if depth == "market" else [])
@@ -240,6 +246,33 @@ def history_lookup(book, events):
     return out
 
 
+def market_results(x, t):
+    """Forward pointers to existing tests. Never choose a window on later outcomes.
+
+    The peer grade is looked up at the same horizon, even when the peer's own
+    fit selected another one. A missing fit or benchmark remains missing.
+    """
+    tests = t[t.scope.eq("market") & t.condition.eq("all")].rename(
+        columns={"flow": "kind", "lens": "main_lens"}
+    )
+    keys = ["asset_class", "main_lens", "market", "kind", "measure"]
+    day = tests.loc[tests.window.eq("day"), keys + ["q", "grade"]]
+    x = x.merge(
+        day.rename(columns={"q": "market_day_q", "grade": "market_day_grade"}),
+        on=keys,
+        how="left",
+        validate="many_to_one",
+    )
+    cols = "window n gross cost net hit matched q grade fit_n fit_net hold_n hold_net worst_net".split()
+    picked = tests.loc[tests.fit_choice & tests.main_lens.isin(["usd", "local"]), keys + cols]
+    match = tests.loc[tests.main_lens.eq("peer"), keys + ["window", "grade", "net", "n", "q"]].copy()
+    match["main_lens"] = "usd"
+    match = match.rename(columns={k: "peer_" + k for k in ("grade", "net", "n", "q")})
+    picked = picked.merge(match, how="left", on=keys + ["window"], validate="one_to_one")
+    picked = picked.rename(columns={k: "market_choice_" + k for k in picked if k not in keys})
+    return x.merge(picked, on=keys, how="left", validate="many_to_one")
+
+
 def enrich_upcoming(book, events, t):
     x = events[events.upcoming].copy()
     h = history_lookup(book, events)
@@ -247,8 +280,10 @@ def enrich_upcoming(book, events, t):
     for depth, prefix in [
         ("market", "market_day_"),
         ("bucket", "same_size_"),
+        ("market_bucket", "market_size_"),
         ("type", "type_day_"),
         ("bucket", "fix_size_"),
+        ("market_bucket", "fix_market_size_"),
         ("type", "fix_day_"),
         ("type", "peer_day_"),
     ]:
@@ -270,7 +305,7 @@ def enrich_upcoming(book, events, t):
         y = stats.rename(columns={k: prefix + k for k in values})
         x = x.merge(y, on=cols, how="left", validate="many_to_one")
         x[prefix + "n"] = x[prefix + "n"].fillna(0).astype(int)
-    x = x.drop(columns="lens")
+    x = market_results(x.drop(columns="lens"), t)
     x["peer_comparison"] = np.select(
         [
             x.asset_class.eq("fx"),
@@ -288,12 +323,14 @@ def enrich_upcoming(book, events, t):
             x.size_bucket.eq(""),
             x.same_size_n.eq(0),
             x.same_size_n.lt(MIN),
+            x.market_size_n.lt(MIN),
         ],
         [
             "Analogues use first roll day only",
             "No positive measured size",
             "No timely same-size day in primary panel",
             "Fewer than ten same-size dates",
+            "Pooled type and size. Fewer than ten in this market",
         ],
         default="Type and size bucket",
     )
@@ -328,13 +365,26 @@ def enrich_upcoming(book, events, t):
         "same_size_gross",
         "same_size_cost",
         "same_size_hit",
+        "market_size_n",
+        "market_size_gross",
+        "market_size_cost",
         "analog_note",
         "market_day_n",
         "market_day_gross",
+        "market_day_cost",
+        "market_day_grade",
+        "market_choice_window",
+        "market_choice_n",
+        "market_choice_net",
+        "market_choice_grade",
+        "market_choice_peer_grade",
         "fix_day_n",
         "fix_day_gross",
         "fix_size_n",
         "fix_size_gross",
+        "fix_market_size_n",
+        "fix_market_size_gross",
+        "fix_market_size_cost",
     ]
     empty = [k for k in x if k not in keep and x[k].fillna("").eq("").all()]
     return names(x.drop(columns=empty), keep).sort_values(
@@ -361,6 +411,10 @@ def top(upcoming):
         "same_size_n",
         "same_size_gross",
         "same_size_cost",
+        "market_size_n",
+        "market_size_gross",
+        "market_size_cost",
+        "analog_note",
         "denominator_id",
         "turnover_source",
         "turnover_date",
@@ -430,7 +484,10 @@ def rankings(t, e):
     )
     missing = stubs.merge(choices[by_type], how="left", on=by_type, indicator=True)
     miss = missing[missing._merge.eq("left_only")][by_type]
-    day = tests[(tests.window == "day") & (tests.scope == "type")]
+    # Prefer a signed description. When a date is inherently unsigned, give
+    # the already tabled absolute change, e.g. on option and futures expiries.
+    day = t[t.window.eq("day") & t.scope.eq("type")].sort_values("measure")
+    day = day.drop_duplicates(by_type)
     fallback = miss.merge(day, on=by_type, how="left", validate="one_to_one")
     result = pd.concat([choices, fallback], ignore_index=True)
     result["fit_choice"] = result.fit_choice.eq(True)

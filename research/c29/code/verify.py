@@ -122,6 +122,30 @@ def events(s):
     assert u.date.is_monotonic_increasing
     for k in ["amount", "foreign_share", "turnover_multiple", "same_size_n", "type_day_n"]:
         assert u[k].ne("").all()
+    for prefix in ("", "fix_"):
+        whole = u[prefix + ("size_n" if prefix else "same_size_n")].astype(int)
+        local = u[prefix + "market_size_n"].astype(int)
+        assert (local <= whole).all()
+        assert (local <= u[prefix + "day_n" if prefix else "market_day_n"].astype(int)).all()
+        assert u.loc[local.eq(0), prefix + "market_size_gross"].eq("").all()
+        assert u.loc[whole.eq(0), prefix + ("size_gross" if prefix else "same_size_gross")].eq("").all()
+    picked = u[u.market_choice_n.ne("")]
+    assert picked.market_choice_fit_n.astype(int).ge(10).all()
+    assert picked.market_choice_window.isin(CORE).all()
+    assert picked.measure.eq("direction").all()
+    assert picked.loc[picked.asset_class.ne("fx"), "market_choice_peer_grade"].eq("").all()
+    for field in (
+        "date",
+        "market",
+        "asset_class",
+        "amount",
+        "foreign_share",
+        "turnover_multiple",
+        "source",
+    ):
+        assert u[field].equals(e.set_index("event_id").loc[u.event_id, field].reset_index(drop=True)), (
+            field
+        )
     best = json.loads((OUT / "today.json").read_text())
     u["value"] = pd.to_numeric(u.turnover_multiple.replace("not published", np.nan))
     assert u.value.dropna().ge(0).all()
@@ -164,6 +188,13 @@ def tests():
     assert t.loc[t.grade == "A", ["passes", "holds", "beats"]].all().all()
     assert not t.query("n<10").grade.ne("C").any()
     assert t[t.grade == "D"].gross.lt(0).all()
+    ranking = pd.read_csv(OUT / "ranking.csv", keep_default_na=False)
+    main = ranking[ranking.lens.isin(["local", "usd"])]
+    assert not main.duplicated(["asset_class", "flow"]).any()
+    source = pd.read_csv(OUT / "coverage.csv", keep_default_na=False)
+    assert set(zip(main.asset_class, main.flow)) == set(zip(source.asset_class, source.kind))
+    assert main[main.grade.isin(["C", "D"])][["appeal", "break_point", "residual"]].ne("").all().all()
+    assert main[main.measure == "magnitude"].grade.eq("C").all()
     assert t.query("asset_class=='all' and scope=='pool'").lens.nunique() == 2
     verify = t.copy()
     n = rr.correct(verify)
