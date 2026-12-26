@@ -11,7 +11,7 @@ from feeds import table, h10
 from acquire import G10, INV
 
 OWN = ["SPXabove","DXYabove","flat","US10above","lowVIX"]
-TEXT = {"SPXabove":"S&P above its 50-day mean","DXYabove":"DXY above its 50-day mean",
+TEXT = {"SPXabove":"the S&P above its 50-day mean","DXYabove":"DXY above its 50-day mean",
         "flat":"2s10s below 50 bp","US10above":"10y above its 50-day mean","lowVIX":"VIX below its one-year median"}
 FAMILIES = {"M":"month-ends","Q":"quarter-ends","Y":"year-ends"}
 
@@ -71,6 +71,8 @@ def book():
             other = "W2" if anchor=="W1b" else "W1b"
             paired = np.column_stack([price.values,packets[other][1].values])
             y = paired[fam]
+            base_down = int((y[:,0]<0).sum())
+            base_n = int(np.isfinite(y[:,0]).sum())
             width = y.shape[1]
             pool = y.reshape(21,-1,width)[perms].reshape(NDRAW,len(y),width)
             for k in [2,3,5]:
@@ -88,6 +90,8 @@ def book():
                                  flags_n=k,n=n,available=fam.sum(),
                                  meaning=", ".join(TEXT[v] for v in fields))
                         r["other_leg"] = other
+                        r["family_D_n"] = base_n
+                        r["family_D_down"] = base_down
                         for j,p in enumerate(SHOW+["other_"+x for x in SHOW]):
                             obs = paired[mask,j]
                             nn = int(np.isfinite(obs).sum())
@@ -103,18 +107,27 @@ def book():
                                 large = abs(2*pos-nn)>=abs(2*down-nn)
                                 r[p+"_year_shuffle"] = (1+(ok&large).sum())/(1+ok.sum())
                                 r[p+"_draws"] = int(ok.sum())
-                        qualifier = " and the other requested flags off" if mode=="only" else ""
+                        # Spell out the complementary conditions so an isolated row is readable.
+                        off = {"SPXabove":"S&P at or below its 50-day mean","DXYabove":"DXY at or below its 50-day mean",
+                               "flat":"2s10s at least 50 bp","US10above":"10y at or below its 50-day mean",
+                               "lowVIX":"VIX at or above its one-year median"}
+                        qualifier = (" ("+", ".join(off[v] for v in OWN if v not in fields)+")"
+                                     if mode=="only" else "")
                         words = [TEXT[v] for v in fields]
                         description = ", ".join(words[:-1])+" and "+words[-1]
-                        start = f"With the {description}{qualifier}"
+                        start = f"With {description}{qualifier}"
                         span = "into" if anchor=="W1b" else "after"
                         known = r["D_n"]
                         if known:
-                            count = f"{known} {label}" if known==n else f"{known} observed {label} ({n} matches)"
-                            r["takeaway"] = (f"{start}, the dollar fell {span} {r['D_down']} of {count}. "
-                                             f"A fair coin gives at least this much imbalance either way {r['D_coin']:.1%} of the time.")
+                            noun = label if known!=1 else label[:-1]
+                            count = f"{known} {noun}" if known==n else f"{known} observed {noun} ({n} matches)"
+                            r["takeaway"] = (f"{start}, the dollar fell {span} {r['D_down']} of {count},"
+                                             f" against {base_down} of {base_n} overall in 2005–25. "
+                                             f"Either direction was at least this lopsided {r['D_coin']:.1%} of the time"
+                                             f" with fair signs and {r['D_year_shuffle']:.1%} when shuffling years within the calendar.")
                         else:
-                            r["takeaway"] = f"{start}, no {label} supplied a complete dollar return at the {anchor} entry."
+                            r["takeaway"] = (f"{start}, no {label} supplied a complete dollar return at the {anchor} entry."
+                                             if n else f"No {label} in 2005–25 matched the {anchor} entry conditions {description}{qualifier}.")
                         for per in f.index[mask].tolist() or [None]:
                             row = dict(r,period=per)
                             if per is not None:
@@ -135,7 +148,7 @@ def book():
                                         return "was unavailable"
                                     return "was flat" if v==0 else ("fell " if v<0 else "rose ")+f"{abs(v):.3f}%"
                                 def describe(w):
-                                    return ", ".join([("D" if p=="D" else "USD/"+p[3:])+" "+move(row[w+"_"+p+"_pct"])
+                                    return ", ".join([("the dollar basket" if p=="D" else "USD/"+p[3:])+" "+move(row[w+"_"+p+"_pct"])
                                                       for p in SHOW])
                                 row["case_takeaway"] = (f"From {row['W1b_entry']} to {row['boundary']}, {describe('W1b')}. "
                                                         f"From {row['boundary']} to {row['W2_exit']}, {describe('W2')}.")
