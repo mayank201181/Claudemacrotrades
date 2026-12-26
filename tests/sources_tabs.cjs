@@ -36,7 +36,7 @@ function load(url, session, storage = {}) {
   return { dom, w, d, calls, errors };
 }
 
-const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden).map((b) => b.dataset.tab || b.dataset.group);
+const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden).map((b) => b.dataset.tab || b.dataset.group || b.id);
 
 (async () => {
   // Owner view.
@@ -45,9 +45,10 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   await until(() => !d.querySelector('#app').hidden, 'owner app');
   const top = visible(d, '#mainTabs button');
   for (const t of ['youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg',
-    'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata']) assert.ok(!top.includes(t), t + ' left the top bar');
-  // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026.
-  assert.deepEqual(top, ['themes', 'movers', 'attention', 'grok', 'sources', 'analytics', 'research', 'countries', 'asiaflows', 'health']);
+    'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata', 'countries']) assert.ok(!top.includes(t), t + ' left the top bar');
+  // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026;
+  // the same night Asia flows then Search went after Watch, and Countries into Sources.
+  assert.deepEqual(top, ['themes', 'movers', 'attention', 'asiaflows', 'searchBtn', 'grok', 'sources', 'analytics', 'research', 'health']);
   // Its main button is Watch (his word, 26 Dec 2026); the tab id stays `attention`, so old links and tags keep working.
   assert.equal(d.querySelector('#mainTabs [data-tab="attention"]').textContent, 'Watch');
   for (const r of ['#sourceTabs', '#analyticsTabs', '#researchTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');
@@ -103,6 +104,16 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   assert.equal(d.querySelector('#view-scores').hidden, false);
   d.querySelector('#sourceTabs [data-tab="voices"]').click();
 
+  // Search is no tab: pressing it leaves the open one as it is.
+  d.querySelector('#searchBtn').click();
+  assert.ok(d.querySelector('#sourceTabs [data-tab="voices"]').classList.contains('active'), 'Search leaves the tab open');
+
+  // Countries opens inside Sources.
+  d.querySelector('#sourceTabs [data-tab="countries"]').click();
+  assert.equal(d.querySelector('#view-scores').hidden, false);
+  assert.ok(d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
+  d.querySelector('#sourceTabs [data-tab="voices"]').click();
+
   d.querySelector('#mainTabs [data-group="analytics"]').click();
   assert.ok(d.querySelector('#sourceTabs').hidden, 'row hides on an analytics tab');
   assert.ok(!d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
@@ -126,9 +137,16 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   g.d.querySelector('#nameForm').dispatchEvent(new g.w.Event('submit', { bubbles: true, cancelable: true }));
   await until(() => visible(g.d, '#mainTabs button, #sourceTabs button').length === 1, 'single tab');
   assert.deepEqual(visible(g.d, '#mainTabs button, #sourceTabs button'), ['grok']);
+  assert.equal(g.d.querySelector('#mainTabs').nextElementSibling.id, 'searchBtn', 'Search after the one tab');
+
+  // Countries share link: its one tab stands on the top row, with no sub-tab row under it.
+  const c = load('https://desk.test/?view=countries', null, { visitorName: 'Desk Reader' });
+  await until(() => c.d.querySelector('#mainTabs [data-tab="countries"]'), 'countries link');
+  assert.deepEqual(visible(c.d, '#mainTabs button, .subtabs button'), ['countries']);
+  for (const x of c.d.querySelectorAll('.subtabs')) assert.ok(x.hidden, x.id);
 
 
-  const errs = [...o.errors, ...r.errors, ...g.errors].filter((e) => !/Not implemented/.test(e));
+  const errs = [...o.errors, ...r.errors, ...g.errors, ...c.errors].filter((e) => !/Not implemented/.test(e));
   assert.deepEqual(errs, []);
   console.log('sources tabs: owner grouping, last-source memory, analytics row hide, reload, Grok share scope OK');
   process.exit(0);

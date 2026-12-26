@@ -64,15 +64,16 @@
   const onThemes = () => PAGE_TABS.includes(state.tab), ownThemes = () => !SHARE && onThemes();
   const pageModel = () => state.tab === 'olderpages' ? state.old : state.tab === 'comparison' ? 'compare' : state.page;
 
-  // Top-level tab buttons plus the Sources sub-tab row; every tab keeps its own data-tab and share link.
-  const TAB_BUTTONS = '#mainTabs button, .subtabs button';
+  // Top-level tab buttons plus the sub-tab rows; every tab keeps its own data-tab and share link. Search stands among them
+  // after Asia flows (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
+  const TAB_BUTTONS = '#mainTabs button:not(#searchBtn), .subtabs button';
   // Groups (owner's asks 19 and 21 Dec 2026): each group button on the top row opens its own sub-tab row and reopens
   // the tab used last in it. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days); Deep dives and Alt data under Research. Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
     analytics: { row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
     research: { row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
-    sources: { row: 'sourceTabs', tabs: ['youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'olderpages', 'comparison'] },
+    sources: { row: 'sourceTabs', tabs: ['youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
   };
   const SOURCE_TABS = GROUPS.sources.tabs;
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
@@ -316,6 +317,10 @@
       syncChrome(); samePlace(); render(); return;
     }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
+    // A link with one tab shows its name on the top row, Search after it, and no sub-tab row.
+    const only = tabButton(SCAN ? 'technicals' : SHARE);
+    if (only) $('#mainTabs').append(only);
+    $('#mainTabs').after($('#searchBtn'));
     // The Trades link shows all three books (Gemini added 1 Dec 2026); the other links have no Gemini view.
     // The Themes-only code link (?view=th) shows Gemini too (16 Dec 2026): migration 044 serves its editions stripped.
     if (SHARE !== 'trades' && !TH) document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
@@ -540,7 +545,7 @@
     document.querySelectorAll('.tt-about').forEach((b) => { b.hidden = !notes; b.setAttribute('aria-expanded', String(notesOpen)); });
     // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
     const grp = groupOf(state.tab);
-    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp; }
+    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp || (!!SHARE && !ALL); }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
