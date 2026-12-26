@@ -58,16 +58,16 @@ Each of 50,000 draws per sample chooses one ordinary start per year, common to a
 | EURNOK lower | Oil extension | 12/20 | .238 | 15/21 | −1.17% | .215 |
 | GBPAUD lower | Sterling control | 12/20 | .238 | 14/21 | −0.66% | .215 |
 
-The [three closest relatives](prior.md) pair growth-sensitive currencies with more plausible European funding or defensive legs. CAD and NOK add an oil channel. Sterling is itself cyclical. **The sterling control beat every core peer on recent hit count.** Even EURNOK, with a one-sided raw p of .036, fails within the [six-pair family](tables/fx_peers.csv). The [early check](tables/fx_early_peers.csv) also has no survivor. Shared dates and legs limit replication. These are new comparisons of a story, not six independent pieces of evidence.
+The [three closest relatives](prior.md) pair growth-sensitive currencies with more plausible European funding or defensive legs. CAD and NOK add an oil channel. Sterling is itself cyclical. **The sterling control beat every core peer on recent hit count.** Even EURNOK, with a one-sided raw p of .036, fails within the [six-pair family](tables/fx_peers.csv). The [early check](tables/fx_early_peers.csv) also has no survivor. Shared dates and legs limit replication. These are new comparisons of a story. They cannot count as six independent replications.
 
 ## The average switches legs
 
 | Mean contribution, log bp | EURUSD or DEM equivalent | Minus AUDUSD | EURAUD | Lower | Median simple return |
 |---|---:|---:|---:|---:|---:|
-| Early December half | +28.4 | −20.4 | +8.0 | 8/20 | +0.13% |
-| Early January half | −57.9 | −10.3 | −68.2 | 12/20 | −0.45% |
-| Recent December half | +21.4 | −61.3 | −39.9 | 12/21 | −0.18% |
-| Recent January half | −63.1 | −1.7 | −64.8 | 16/21 | −0.91% |
+| 1985–2004, December | +28.4 | −20.4 | +8.0 | 8/20 | +0.13% |
+| 1985–2004, January | −57.9 | −10.3 | −68.2 | 12/20 | −0.45% |
+| 2005–25, December | +21.4 | −61.3 | −39.9 | 12/21 | −0.18% |
+| 2005–25, January | −63.1 | −1.7 | −64.8 | 16/21 | −0.91% |
 
 The [contributions](tables/fx_leg_summary.csv) are additive before rounding. January EUR weakness is the common feature across eras. AUDUSD still rose in 13 of 21 recent January halves, with a +0.41% median. Its near-zero **mean log contribution** reflects a left tail including −4.68% in the January 2016 AUDUSD leg. [Year-by-year legs](tables/fx_legs.csv).
 
@@ -94,7 +94,7 @@ Each regression uses up to 252 session changes available at entry, minimum 180. 
 | Recent closes | 8 | 2 | 11 | 1.41% | 0.37% | 3.87% on 8 Jan 2016 |
 | Recent direct daily ranges | 13 | 4 | 4 | 1.40% | 0.92% | 3.92% on 8 Jan 2016 |
 
-- The [band](tables/fx_paths.csv) is the trailing 20-session log standard deviation through entry times the square root of actual sessions. Intraday uses independent direct EURAUD highs and lows and its own close and volatility. The 2010 turn touched both, lower first. No initial same-day ties. Direct closes give 16/21 lower and −0.83% median. The largest absolute entry difference from the two-leg cross was 15.3 bp in 2008. The [daily paths](tables/fx_daily_paths.csv) exclude the entry day's range.
+- The [band](tables/fx_paths.csv) is the trailing 20-session log standard deviation through entry times the square root of actual sessions. Intraday uses independent direct EURAUD highs and lows and its own close and volatility. The 2010 turn touched both, lower first. There were no same-day first-touch ties. Direct closes give 16/21 lower and −0.83% median. The largest absolute entry difference from the two-leg cross was 15.3 bp in 2008. The [daily paths](tables/fx_daily_paths.csv) exclude the entry day's range.
 - The 2018 turn ended **−0.24% after a +3.91% adverse excursion on 3 January 2019**. The corresponding worst close was only +1.26%. The [RBA account of that session](prior.md) supports the liquidity concern.
 - [By 31 December](tables/fx_path_summary.csv), 11 of the 16 eventual recent declines were already negative. December contributed 38.6% of pooled net declines on equal entry notionals across all 21, but the median share within the 16 was 24.3%. Early, only 6/11 were down at both dates. December offset 14.5% of the aggregate early decline.
 - For the lower direction the static BIS policy differential gives median carry of +8.1 bp early and +5.9 bp recently. Median gross break-even cost was 21.3 and 88.2 bp respectively. A 5 bp round trip leaves +16.3 bp early (12/20 positive) and +83.2 bp recently (16/21). At 20 bp the early median is +1.3 bp, 10/20 positive. [All five stresses](tables/fx_costs.csv) omit the actual turn basis, forward points, spreads, slippage and option premia. They cannot establish executable returns.
