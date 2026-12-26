@@ -35,3 +35,18 @@ f81ba6e98cbd4b9119f4a23ab91e56c1aa4d7f07cfbdc24896d0a7214514e702  code/state_che
 ## 26 Dec 2026, 16:16 UTC · Additional 2025 positioning coverage
 
 The original state result and the original positioning comparison exclude 2025 from the latter owing to the shutdown backlog. Following verification of the CFTC's [9 December revision](https://www.cftc.gov/PressRoom/PressReleases/9147-25) to the [18 November calendar](https://www.cftc.gov/PressRoom/PressReleases/9138-25), test restoration of the 16 Dec 2025 observation scheduled for 23 Dec only in a supplemental 2010–25 same-sample seven- versus nine-feature comparison. No additional feature or threshold. Code locked before the extra comparison in `code/state_2025.py`.
+
+## 26 Dec 2026, 16:33 UTC · Longer control histories before the supplementary calculations
+
+The initial FX diagnostics cover all 21 spent turns with the joint model but only four early turns, because both Yahoo metal histories begin on 30 August 2000. Retain those results. For a separate early diagnostic apply the **same** 252-session loadings, minimum 180 valid observations, prior-day cut, five-day staleness limit and matching rules from the freeze. Compare S&P 500 plus gold and copper, then add Shanghai from inception with sufficient training history. No substitute market before that. No change to the grade.
+
+- Build rebased returns from 242 dated public [contract files](inputs/fx_legacy_sources.csv) in a pinned PST archive. Use the active delivery months March, May, July, September and December for copper, even months for gold. Use the highest preceding volume per metal, earlier expiry breaking a tie. Require a positive final and volume on both dates and expiry after the observation month. Compound same-expiry returns only. Keep the chosen contract codes. The US daily FINAL field is a historical proxy with no guaranteed timestamp.
+- Use the archived TongdaXin Shanghai Composite close (000001.SH) from 19 December 1990. The HQChart archive has the same 3,474 dates through January 2005. Their return correlation is 0.999998. The [input checks](inputs/fx_legacy_checks.csv) also show differences against Yahoo on common dates. These mirrors may share upstream data. No adjustment to outliers or selection on event returns.
+- Extend the six pre-specified relative tests with a separate BH family in 1985–2004. Original observed directions and medians were already visible. Use eligible dates shared by the six and the same exact upper tails. No pooling with the later family.
+- The first commit containing this note pins both scripts and the extra input panel before any new fitted results or six-pair early significance calculations. Earlier raw returns remain known.
+
+```text
+cfc577a4c1d3a00a30d4800b914381101e5a94db8e704713cf7167c89b00cd64  code/fx_legacy.py
+652bbf578a22f3f304b8c2f47ba3838139b3dbe901a0da61c040ca04a0ff3ff3  code/fx_legacy_inputs.py
+f93ee1994580754b4a7077343310a353a49c915a8f0c06bbb8c738dcec8425fa  inputs/fx_legacy.csv.gz
+```

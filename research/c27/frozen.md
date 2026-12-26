@@ -62,3 +62,7 @@ d48fd3dff3f245ab67e716c70a160e2b235a584111ef0a9e1c9059a28fe62184  code/jgb_tests
 fafccbb1ecf35037d530f38319c017886d614680be7d9e439cc136e7acb6f511  code/state_check.py
 412b1a7c2357d0a902f91971d938d634330da69c48cf8d495eaeb8c09b60e53a  code/state_fetch.py
 ```
+
+## Dated addenda
+
+The original freeze above is unchanged. See [the chronological record](changes.md) for the failed RBA quality check and pre-replay BIS replacement, the supplementary histories and separate Japan data locks. The uncorrected test remains in the repository. Use the corrected BIS results in the verdict.
