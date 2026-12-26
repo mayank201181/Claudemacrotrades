@@ -1,0 +1,73 @@
+4H + TREND STATS built 2026-12-26 01:47 UTC | descriptive context, not tested as a signal
+A 4-HOUR FRAME (New York 17:00 grid, completed bars; same 23 studies as daily). Columns: asset strength(-100..+100, bull-bear share of study states) bull/bear votes flagged studies last bar/last 5 bars (includes neutral flags) TL1 on 4h bars primary/short+bars (! short flipped on the last bar, ^ momentum turned) bar end UTC. XAUUSD/XAGUSD use the same COMEX futures as GOLD_FUT/SILVER_FUT. Sorted by |strength|.
+CSI300 -100 0/16 3/8 -/-18 2026-12-25 10:00
+DAX +100 18/0 3/7 -/+7 2026-12-23 18:00
+FTSE +100 17/0 1/8 -/+5 2026-12-24 14:00
+VIX -90 1/18 4/7 -/-22 2026-12-24 22:00
+OVX -87 1/14 2/6 -/-37 2026-12-24 22:00
+ASX200 +76 15/2 3/9 -/-16 2026-12-24 06:00
+VXN -76 2/15 4/7 +/-13 2026-12-24 22:00
+SET +57 11/3 2/10 -/+6 2026-12-25 14:00
+NIFTY -50 4/12 1/6 -/-18 2026-12-24 14:00
+BOVESPA +23 8/5 1/6 -/+5 2026-12-23 22:00
+KOSPI +23 8/5 2/6 -/-16 2026-12-24 10:00
+TAIEX -20 4/6 1/2 -/-26 2026-12-24 10:00
+N225 +0 7/7 1/4 +/+17 2026-12-25 10:00
+4H matched 2026-12-24 22:00 UTC · largest same-bar group, 3 distinct markets excluding USDHKD/TRY · calendar year vs 1,512 bars differ 1/1 · non-flat raw sign reverses excluding one family 0/3
+4H not current: AUDCAD, AUDCHF, AUDCNH, AUDJPY, AUDNOK, AUDNZD, AUDSEK, AUDSGD, AUDUSD, BRENT, CADCHF, CADJPY, CADNOK, CADSEK, CHFJPY, CHFNOK, CHFSEK, COPPER, CPER, DXY, EURAUD, EURBRL, EURCAD, EURCHF, EURCNH, EURGBP, EURHUF, EURINR, EURJPY, EURKRW, EURMXN, EURNOK, EURNZD, EURSEK, EURSGD, EURUSD, EURZAR, EWZ, GBPAUD, GBPCAD, GBPCHF, GBPJPY, GBPNOK, GBPNZD, GBPSEK, GBPSGD, GBPUSD, GBPZAR, GLD, GOLD_FUT, HSCEI, HSI, HSTECH, MOVE, NATGAS, NDX, NOKJPY, NOKSEK, NZDCAD, NZDCHF, NZDJPY, NZDNOK, NZDUSD, RTY, SEKJPY, SGDCNH, SGDJPY, SILVER_FUT, SPX, STI, SX5E, USDBRL, USDCAD, USDCHF, USDCNH, USDCNY, USDHKD, USDHUF, USDIDR, USDINR, USDJPY, USDKRW, USDMXN, USDMYR, USDNOK, USDPHP, USDSEK, USDSGD, USDTHB, USDTWD, USDZAR, USO, WTI, XAGUSD, XAUUSD
+4H unavailable: FTXIN9, NZDSEK
+B TREND STATISTICS (daily TL1 rows; labels built 2026-12-25 22:15 UTC, run 2026-12-26; 5 of 54 rows STALE; date = the asset's own bar, STALE rows say how many sessions behind). COUNTER = short trend against the primary: how far from MA20 and how past episodes this deep ended. ALIGNED = how stretched the MA5-MA35 gap is vs the asset's own aligned history. Sorted by attention.
+US2Y10Y 2026-12-24 att 8 ALIGNED down MA5-MA35 gap 5.8bp p45 (P90 17.37bp, max 63.34bp, n 2600)
+USDCHF 2026-12-24 att 7.7 ALIGNED up MA5-MA35 gap 2.04% p88 (P90 2.1%, max 3.16%, n 196)
+GOLD_SILVER 2026-12-24 att 7.3 ALIGNED up MA5-MA35 gap 3.48% p56 (P90 7.18%, max 11.57%, n 498)
+USDSGD 2026-12-24 att 7.1 ALIGNED up MA5-MA35 gap 0.63% p55 (P90 1.14%, max 1.82%, n 168)
+USDCNH 2026-12-24 att 6.8 COUNTER close vs MA20 -0.07% p56 (P95 0.93%); at this depth 4/9 realigned, 5 flipped first; held 30 4/4
+SPX 2026-12-24 att 6.6 COUNTER close vs MA20 +2.62% p86 (P95 4.42%); at this depth 4/17 realigned, 13 flipped first; held 30 3/4
+UST30Y 2026-12-24 att 5.8 ALIGNED up MA5-MA35 gap 5.8bp p30 (P90 26.37bp, max 40.83bp, n 421)
+SX5E 2026-12-23 att 5.1 ALIGNED down MA5-MA35 gap 0.11% p2 (P90 4.82%, max 8.47%, n 236)
+SPX_UTEN 2026-12-23 STALE 1 session behind (expected 2026-12-24) att 5.1 ALIGNED down MA5-MA35 gap -0.13% p0 (P90 6.03%, max 9.27%, n 121)
+VIX 2026-12-24 att 4.9 COUNTER close vs MA20 -28.62% p0 (P95 21.79%); at this depth 0/10 realigned, 10 flipped first
+EURUSD 2026-12-24 att 3 ALIGNED down MA5-MA35 gap 1.83% p84 (P90 2.09%, max 2.43%, n 225)
+GBPUSD 2026-12-24 att 3 ALIGNED down MA5-MA35 gap 1.96% p88 (P90 2.1%, max 2.51%, n 183)
+DXY 2026-12-24 att 3 ALIGNED up MA5-MA35 gap 1.67% p79 (P90 1.91%, max 3.53%, n 425)
+NDX_SPX 2026-12-24 att 3 COUNTER close vs MA20 +1.08% p79 (P95 2.75%); at this depth 8/25 realigned, 17 flipped first; held 30 2/8
+HSI_SPX 2026-12-24 att 3 ALIGNED down MA5-MA35 gap 3.15% p55 (P90 6.28%, max 14.57%, n 657)
+US_DE_10Y 2026-12-23 STALE 1 session behind (expected 2026-12-24) att 2.8 ALIGNED up MA5-MA35 gap 8.63bp p46 (P90 20.11bp, max 27.14bp, n 305)
+UST2Y 2026-12-24 att 2.7 ALIGNED up MA5-MA35 gap 10.0bp p56 (P90 29.23bp, max 41.03bp, n 357)
+AUDUSD 2026-12-24 att 2.6 ALIGNED down MA5-MA35 gap 1.93% p60 (P90 3.06%, max 3.76%, n 174)
+USDMXN 2026-12-24 att 2.5 ALIGNED up MA5-MA35 gap 2.69% p60 (P90 4.34%, max 5.19%, n 185)
+USDZAR 2026-12-24 att 2.4 ALIGNED up MA5-MA35 gap 2.42% p58 (P90 3.76%, max 5.11%, n 119)
+COPPER 2026-12-24 att 2.1 ALIGNED down MA5-MA35 gap 4.09% p62 (P90 10.17%, max 16.19%, n 291)
+KOSPI_SPX 2026-12-24 att 2.1 COUNTER close vs MA20 -1.87% p23 (P95 9.05%); at this depth 22/31 realigned, 9 flipped first; held 30 9/22
+USDJPY 2026-12-24 att 1.9 ALIGNED up MA5-MA35 gap 0.91% p42 (P90 2.15%, max 3.64%, n 265)
+US_JP_2Y 2026-12-24 att 1.9 ALIGNED up MA5-MA35 gap 5.91bp p33 (P90 27.09bp, max 38.49bp, n 241)
+SILVER 2026-12-24 att 1.8 ALIGNED down MA5-MA35 gap 6.75% p62 (P90 10.86%, max 19.12%, n 313)
+NZDUSD 2026-12-24 att 1.7 ALIGNED down MA5-MA35 gap 1.23% p32 (P90 2.69%, max 3.32%, n 248)
+EURJPY 2026-12-24 att 1.7 ALIGNED down MA5-MA35 gap 0.93% p31 (P90 2.5%, max 5.9%, n 166)
+EUR10Y_AAA 2026-12-23 STALE 1 session behind (expected 2026-12-24) att 1.7 ALIGNED down MA5-MA35 gap 3.74bp p22 (P90 30.45bp, max 40.1bp, n 160)
+USDIDR 2026-12-23 att 1.6 ALIGNED up MA5-MA35 gap 0.79% p59 (P90 1.51%, max 2.71%, n 356)
+UST5Y 2026-12-24 att 1.5 ALIGNED up MA5-MA35 gap 5.6bp p23 (P90 30.31bp, max 40.63bp, n 369)
+NDX 2026-12-24 att 1.4 COUNTER close vs MA20 +3.73% p86 (P95 6.09%); at this depth 7/17 realigned, 10 flipped first; held 30 2/7
+HSI 2026-12-24 att 1.4 ALIGNED down MA5-MA35 gap 1.97% p31 (P90 5.89%, max 12.33%, n 385)
+AUDJPY 2026-12-24 att 1.2 ALIGNED down MA5-MA35 gap 1.02% p38 (P90 3.0%, max 8.49%, n 204)
+UST10Y 2026-12-24 att 1.2 ALIGNED up MA5-MA35 gap 4.2bp p18 (P90 27.83bp, max 36.17bp, n 393)
+GOLD 2026-12-24 att 1.2 ALIGNED down MA5-MA35 gap 3.22% p61 (P90 5.16%, max 9.81%, n 270)
+US_JP_10Y 2026-12-24 att 1.2 ALIGNED up MA5-MA35 gap 4.74bp p17 (P90 24.06bp, max 28.86bp, n 223)
+USDCAD 2026-12-24 att 1.0 ALIGNED up MA5-MA35 gap 0.48% p26 (P90 1.63%, max 2.12%, n 258)
+USDINR 2026-12-23 STALE 1 session behind (expected 2026-12-24) att 1.0 ALIGNED down MA5-MA35 gap 0.48% p14 (P90 1.55%, max 1.87%, n 66)
+CSI300 2026-12-25 att 1.0 ALIGNED down MA5-MA35 gap 1.36% p28 (P90 4.57%, max 6.46%, n 404)
+NKY 2026-12-25 att 0.9 COUNTER close vs MA20 +0.60% p48 (P95 6.39%); at this depth 10/26 realigned, 16 flipped first; held 30 3/10
+TWSE 2026-12-24 att 0.9 ALIGNED down MA5-MA35 gap 2.91% p36 (P90 9.2%, max 14.5%, n 181)
+COPPER_GOLD 2026-12-24 att 0.8 ALIGNED down MA5-MA35 gap 0.86% p20 (P90 8.15%, max 14.16%, n 553)
+USDBRL 2026-12-24 att 0.7 COUNTER close vs MA20 -0.45% p43 (P95 2.81%); at this depth 7/15 realigned, 8 flipped first; held 30 3/7
+HSCEI 2026-12-24 att 0.6 ALIGNED down MA5-MA35 gap 0.82% p10 (P90 6.11%, max 12.86%, n 410)
+WTI 2026-12-24 att 0.5 ALIGNED down MA5-MA35 gap 1.8% p27 (P90 8.83%, max 20.37%, n 477)
+KOSPI 2026-12-24 att 0.4 COUNTER close vs MA20 +0.72% p53 (P95 9.74%); at this depth 11/21 realigned, 10 flipped first; held 30 8/11
+USDTWD 2026-12-25 att 0.3 ALIGNED up MA5-MA35 gap 0.14% p5 (P90 1.42%, max 2.23%, n 290)
+NATGAS 2026-12-24 att 0.3 ALIGNED up MA5-MA35 gap 1.89% p5 (P90 20.11%, max 48.49%, n 352)
+USDKRW 2026-12-24 att 0.2 COUNTER close vs MA20 +0.29% p56 (P95 2.19%); at this depth 5/12 realigned, 7 flipped first; held 30 1/5
+BRENT 2026-12-24 att 0.2 ALIGNED down MA5-MA35 gap 0.67% p9 (P90 8.45%, max 20.3%, n 469)
+AS51 2026-12-24 att 0.2 COUNTER close vs MA20 +0.78% p60 (P95 4.2%); at this depth 13/32 realigned, 19 flipped first; held 30 3/13
+US5Y30Y 2026-12-24 att 0.2 COUNTER close vs MA20 +2.75bp p64 (P95 18.3bp); at this depth 70/135 realigned, 65 flipped first; held 30 27/70
+JGB10Y 2026-12-24 STALE 1 session behind (expected 2026-12-25) att 0.1 ALIGNED down MA5-MA35 gap 0.15bp p0 (P90 11.73bp, max 18.34bp, n 136)
+NIFTY 2026-12-24 att 0.0 ALIGNED up MA5-MA35 gap -0.05% p0 (P90 4.43%, max 8.2%, n 521)
