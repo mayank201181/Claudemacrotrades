@@ -43,3 +43,17 @@ here, because the present stay has already outlived that group. Print section 2'
 The owner accepts this and makes the regime and seasonality call himself. Put the block into `today.json` as `groups` (own market), and for the asset
 class as `groups_class`. With fewer than five in the second group list every case. Known check from the desk (Yahoo SI=F closes, 52-week range,
 since 2000): silver lows, N = 40: 49 ended before, 4 reached it. Reconcile any difference.
+
+## 6. The whole history, not only since 2000 (added 18:35 SGT, same day; the owner's ask)
+Use up to 50 years of daily closes wherever a sound series exists, and print the START YEAR and the source beside every count, on the card too.
+- **Gold and silver**: London fixings from 1968 (LBMA; public copy in `github.com/unbalancedparentheses/forex-centuries`, `data/sources/lbma/`), used from 1975
+  until futures closes begin in August 2000, futures after. Drop silver's bad row of Saturday 1983-02-05. Check the overlap (desk: median gap 0.5% gold, 1.1% silver).
+- **Other markets**: longer series that you can reach (for example FRED H.10 currencies from 1971, Treasury yields from 1962, index closes, EIA crude from 1986). A
+  noon rate or a fixing is not a close: say so, check the overlap, and never mix two sources inside one stay. No sound longer series: keep what you have, and say from when.
+- Show results for the whole history and since 2000 side by side. The whole history is the main count.
+- **Missing sessions**: Yahoo's daily futures file lacks one session at the end of October 2026 (its 29 Oct row holds the 30 Oct close). Compare every series
+  with its exchange calendar over the last 252 sessions and correct the present ages; list what you corrected.
+- **Gaps**: beside the age by the rule, give for each present stay the number of sessions since the market first entered the zone, if every return to the zone came
+  within 10 sessions and it never closed above 20% (below 80%) of its range in between. Label it `sessions_in_area`. It is context; the rule in section 1 stays the main count.
+- Desk check to reconcile: lows since 1975, two closes outside allowed. Gold: 92 finished stays, 11 of 45 sessions or more (all 1976 to 1999, longest 110), present stay day 9
+  from 14 Dec, 46 sessions in the area. Silver: 145 finished, 129 ended before day 40, 16 reached it; present stay day 41.
