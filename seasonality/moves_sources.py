@@ -191,7 +191,7 @@ def _future(line, front, key, meta, root):
     """Join on one shared date: a commodity's calendar spread can change even within the overlap.
 
     history.sources._switch marks the FIRST day on the new delivery after two differing and at least
-    three matching full bars. It checks only a still-listed contract, so older switches come from the
+    three matching full bars. It checks only a still-listed contract. Estimate older switches from the
     exchange's expiry rule (moves_rolls). Neither infers a switch from a price jump.
     """
     own = line.series
@@ -216,12 +216,16 @@ def _future(line, front, key, meta, root):
     line.series = core.Series(own.meta, np.r_[days[:a], own.d[b:]],
                               np.r_[prices[:a] * (own.c[b] / prices[a]), own.c[b:]])
     line.chart = key
-    known = moves_rolls.switches(root, days)
-    line.rolls = {d for d in known | set(meta.get("_rolls", ())) if str(days[0]) < d <= seam}
-    line.source = [f"Front month through {_day(seam)}, then one contract. The chart uses the front month.",
-                   "Each day the front month changed contract is left out." if known else
-                   "Only confirmed rolls are removed. Unverified rolls may remain." if line.rolls else
-                   "Rolls are not removed because the dates are unknown."]
+    confirmed = set(meta.get("_rolls", ()))
+    first = str(days[0])
+    estimated = {d for d in moves_rolls.switches(root, days, confirmed=confirmed) if first < d <= seam}
+    line.rolls = estimated | {d for d in confirmed if first < d <= seam}
+    note = ("Only confirmed rolls are removed. Unverified rolls may remain." if line.rolls else
+            "Rolls are not removed because the dates are unknown.")
+    if estimated:
+        note = (f"Expiry rules give {len(estimated)} estimated roll date{'s' if len(estimated) != 1 else ''}. Confirmed dates take priority. "
+                "The actual switch can differ, so some jumps may remain.")
+    line.source = [f"Front month through {_day(seam)}, then one contract. The chart uses the front month.", note]
 
 
 def _line(row, captured, history, paths, keys):

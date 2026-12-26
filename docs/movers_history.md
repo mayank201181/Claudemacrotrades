@@ -53,10 +53,13 @@ Westmetall has no three-month quote on 80 dates from 20 Feb through 16 Jun 2008 
 Those cells stay missing. Cash settlements are never substituted.
 
 Today’s commodity move uses one delivery. Join its recent closes to the front on a shared date.
-Yahoo drops expired contracts, so the switch days come from each exchange's expiry rule (`seasonality/moves_rolls.py`,
-checked on EIA contract prices for crude and gas and on volume for the rest), plus those History confirmed itself.
-Never infer one from a jump. Remove each switch return and its session, adjust older prices and block crossings
-without a usable switch quote. Cocoa has no checked rule: its sheet warns that rolls remain. The chart shows the quoted front.
+History marks the first new-contract day using at least three matching OHLC bars after two different ones.
+Yahoo drops expired contracts. For 22 fronts, estimate earlier switches from exchange expiry rules and
+the next quoted session (`moves_rolls.py`). The price check on crude and gas and volume checks on other
+fronts support the timing but do not prove every date. Holidays and vendor conventions can differ.
+Within a week of a confirmed switch use only the confirmed date. Cocoa uses confirmed dates alone.
+Remove each switch return and its session. Block crossings without a usable switch quote.
+The sheet warns about remaining roll risk. The chart shows the quoted front.
 December crude, December fed funds, bills and contracts without a front archive use only their own life.
 Early trading can be thin. SGX uses the available one-year feed. A failed extension leaves a shorter sample.
 

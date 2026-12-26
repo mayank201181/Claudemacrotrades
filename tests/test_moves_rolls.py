@@ -35,3 +35,15 @@ def test_every_year_and_delivery_once_and_no_rule_for_an_unchecked_market():
     assert rolls.switches("CC", days) == set() and rolls.switches("CL", days[:1]) == set()
     assert set(moves_extremes.FRONTS) - set(rolls.RULES) == {"CC"}
     assert date(2016, 1, 29) == rolls.last_trade("BZ", 2016, 3)
+
+
+@pytest.mark.parametrize("seen", ["2026-12-21", "2026-12-22", "2026-12-23"])
+def test_observed_roll_displaces_a_nearby_estimate_without_removing_the_adjacent_month(seen):
+    days = np.arange("2026-11-01", "2026-12-25", dtype="datetime64[D]")
+    days = days[np.is_busday(days)]
+    expected = rolls.switches("CL", days)
+    assert len(expected) == 2 and "2026-12-22" in expected
+    estimated = rolls.switches("CL", days, confirmed={seen})
+    assert estimated == expected - {"2026-12-22"}
+    # The verified date can itself be absent from the visible tape.
+    assert rolls.switches("CL", days[days != np.datetime64(seen)], confirmed={seen}) == estimated

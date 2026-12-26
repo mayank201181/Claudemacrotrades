@@ -164,7 +164,7 @@ def test_a_front_roll_is_a_jump_end_and_the_join_does_not_add_a_second_jump():
     own = example("CL", "WTI crude", d[-120:], p[-120:] * .95, group="Commodities", asset_class="Commodities")
     line = prepare(h, own)["CL"]
     assert line.series.c == pytest.approx(p * .95) and line.chart == "WTI"
-    assert str(d[200]) in line.rolls and "changed contract is left out" in line.source[-1]
+    assert str(d[200]) in line.rolls and "Expiry rules" in line.source[-1] and "jumps may remain" in line.source[-1]
     assert own[0]["unit"] == "%" and line.series.c[100] < 0
     h["WTI"][0].pop("_rolls")
     line = prepare(h, own)["CL"]
@@ -192,11 +192,11 @@ def test_a_switch_on_the_first_matching_close_is_removed_exactly_once():
     h = {"WTI": archive("WTI", d, front, asset_class="Commodities", _rolls=[str(d[jump])])}
     row, cap = example("CL", "WTI crude", d[-120:], contract[-120:], group="Commodities", asset_class="Commodities")
     line = prepare(h, (row, cap))["CL"]
-    line.rolls &= {str(d[jump])}
-    assert line.rolls
+    assert str(d[jump]) in line.rolls
+    assert not any(0 < abs(int((np.datetime64(k) - d[jump]).astype(int))) <= 7 for k in line.rolls)
     doc, _ = moves_history.detail(row, line, cap[id(row)])
-    assert doc["left"]["roll"] == 1 and not doc["h"][0]["events"]
-    assert doc["h"][0]["tables"][-1]["a"][0] == len(d) - 3
+    assert doc["left"]["roll"] == len(line.rolls) and not doc["h"][0]["events"]
+    assert doc["h"][0]["tables"][-1]["a"][0] == len(d) - len(line.rolls) - 2
 
 
 def yahoo(symbol, d, values, interval="1d", plain=None):

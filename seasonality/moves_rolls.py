@@ -1,7 +1,7 @@
-"""The day Yahoo's front-month future changes contract, from each exchange's own expiry rule.
+"""Estimate where Yahoo's front-month future changes contract, from exchange expiry rules.
 
 Yahoo removes an expired contract, so history.sources._switch can only confirm the latest roll of a front month. The rest
-come from the rule for the last trading day: the front's close is on the next contract from the session after it.
+are estimates. The front is normally on the next contract from the session after the last trading day.
 
 Checked on 27 December 2026, on Yahoo's daily fronts since 2000 and never by looking for a price jump:
 - EIA's first and second contracts to April 2024: crude followed the expired contract on its last day and the next one
@@ -66,18 +66,22 @@ def last_trade(root, year, month):
     return _back(first - timedelta(days=14), 1, "XLON")
 
 
-def switches(root, days):
-    """Sessions of days (ordered, unique) whose close is the first on a new contract."""
+def switches(root, days, *, confirmed=()):
+    """Estimated first closes on new contracts, excluding rolls already observed by History.
+
+    Exchange holidays and vendor switch dates can differ. The delivery months are at
+    least four weeks apart. Within a week of a confirmed change, use just the observation,
+    even if its quote was withheld. Never lose two sessions to a single roll.
+    """
     if root not in RULES or len(days) < 2:
         return set()
     days = np.asarray(days, dtype="datetime64[D]")
     first, last = days[0].astype(object), days[-1].astype(object)
+    protected = {str(date.fromisoformat(d) + timedelta(days=n)) for d in confirmed for n in range(-7, 8)}
     out = set()
     for year in range(first.year, last.year + 2):
         for month in (ALL.index(m) + 1 for m in RULES[root][0]):
-            if not first.year - 1 < year or (year, month) > (last.year + (last.month + 2) // 12, (last.month + 2) % 12 + 1):
-                continue
             i = int(days.searchsorted(np.datetime64(last_trade(root, year, month)), side="right"))
             if 0 < i < len(days):
                 out.add(str(days[i]))
-    return out
+    return out - protected
