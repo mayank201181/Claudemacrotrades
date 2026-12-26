@@ -62,8 +62,8 @@ Early trading can be thin. SGX uses the available one-year feed. A failed extens
 The History job saves `moves.json` first. `moves_rank.json` holds each row’s slug, first and last dates,
 five moves and five × six ranks. Late updates drop changed ranks. The browser checks date and move again.
 `moves_history/<slug>.json` holds the source, exclusions, chart id and coverage, today’s bands and five horizons.
-For each lookback, `b` contains 12 bands in ascending order, `a` is all days and `q` holds absolute quantiles
-at 0, 5, …, 90, 91, …, 100. Each nonempty line holds days, times, then median, cases and same-way count
+For each lookback, `b` contains 12 bands in ascending order, `u` counts moves without a usual day,
+`a` is all days and `q` holds absolute quantiles at 0, 5, …, 90, 91, …, 100. Each nonempty line holds days, times, then median, cases and same-way count
 for 1d, 2d and 5d. Events hold end, start, band, move, σ, the three next moves and a check flag.
 Large sheets gzip only these derived figures. A packed date stores a day delta from 1 Jan 1970 or
 the prior event, three next moves, the flag and groups of horizon index × 12 + band, days back,

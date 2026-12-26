@@ -70,6 +70,10 @@ def test_rolls_reach_only_the_optional_consumer(monkeypatch):
     new = build.load_history(rolls=rolls)
     assert new == build.load_history() == (index, [(m, days[:2], [1, 2])])
     assert rolls == {"WTI": (days[1],)} and "rolls" not in new[1][0][0]
+    for malformed in (True, [None, 99, "bad date"], "invalid"):
+        data["rolls"] = malformed
+        rolls = {}
+        assert build.load_history(rolls=rolls) == new and not rolls
 
 
 def test_edition_stays_identical_even_if_history_fails_after_save(tmp_path, monkeypatch, capsys):
@@ -180,7 +184,8 @@ def test_no_level_leaks_or_chain_across_horizons_even_on_a_sustained_trend(lengt
         assert set(block) == {"tables", "events"}
         connect(s.n - 1 - h, s.n - 1)  # already in moves.json
         for table in block["tables"]:
-            assert set(table) == {"a", "b", "q"} and len(table["b"]) == 12
+            assert set(table) == {"a", "b", "q", "u"} and len(table["b"]) == 12
+            assert table["u"] + sum(r[0] for r in table["b"] if r) == table["a"][0]
             assert len(table["q"]) in (0, len(history.GRID))
             assert all(len(c) in (0, 11) for c in [*table["b"], table["a"]])
         for end, start, b, change, z, *tail in block["events"]:

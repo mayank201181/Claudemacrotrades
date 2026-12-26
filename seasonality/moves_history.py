@@ -204,7 +204,7 @@ def _table(window, band, ends, forward):
     samples = np.abs(window.move[ends])
     q = [] if len(ends) < MIN_RANK else [_number(x, 4) for x in np.percentile(samples, GRID)]
     bins = band[ends]
-    return dict(b=[_summary(window, ends[bins == k], forward) for k in range(12)],
+    return dict(b=[_summary(window, ends[bins == k], forward) for k in range(12)], u=int(np.count_nonzero(bins < 0)),
                 a=_summary(window, ends, forward) or [0, 0, *([None, 0, 0] * 3)], q=q)
 
 
@@ -373,7 +373,7 @@ def encode(doc):
 def unavailable(row):
     """A failed history never removes a row or leaves a stale percentile behind."""
     first = row["last"]
-    empty = dict(b=[[] for _ in range(12)], a=[0, 0, *([None, 0, 0] * 3)], q=[])
+    empty = dict(b=[[] for _ in range(12)], u=0, a=[0, 0, *([None, 0, 0] * 3)], q=[])
     doc = dict(version=1, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"],
                first=first, asof=first, unavailable=True, source=["History is unavailable for this close."],
                left=dict(doubt=0, quarantine=0, roll=0, price=0), chart=None,

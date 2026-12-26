@@ -74,8 +74,11 @@ def load_history(*, rolls=None):
     for m, data in loaded:
         if data is None or data.get("id") != m["id"]:
             continue
-        if rolls is not None and data.get("rolls"):
-            rolls[m["id"]] = tuple(data["rolls"])
+        if rolls is not None and isinstance(data.get("rolls"), (list, tuple)):
+            # A malformed optional field must never lose a good close or the rest of the edition.
+            confirmed = tuple(d for d in data["rolls"] if isinstance(d, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d))
+            if confirmed:
+                rolls[m["id"]] = confirmed
         d, c = visible(data, m)
         out.append((m, d, c))
     return index, out

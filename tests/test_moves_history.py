@@ -102,6 +102,7 @@ def test_120_windows_do_not_include_today_or_require_a_usual_day():
     assert rank["p"][0][-1] == 100 and rank["p"][1][-1] is None
     assert doc["band"] == [None] * 5
     assert not any(doc["h"][0]["tables"][-1]["b"])
+    assert doc["h"][0]["tables"][-1]["u"] == 120
     assert doc["h"][0]["tables"][-1]["a"][0] == 120
     assert doc["h"][1]["tables"][-1]["q"] == []
 
@@ -246,3 +247,31 @@ def test_percent_reversal_is_measured_against_the_original_base(next_close, flag
     s.c[81:83] = (110, next_close)  # 8.2 back on 10, but only 7.45% of the new price
     _, doc, _ = with_tape(s)
     assert next(e[-1] for e in doc["h"][0]["events"] if e[0] == str(s.d[81])) == flag
+
+
+def test_current_move_and_historical_events_use_the_unrounded_reading():
+    s = walk(n=350, asset="Rates", unit="bp")
+    s.c[:] = np.arange(s.n) % 2
+    s.c[-1] = s.c[-2] + 1.0004
+    row, _, rank = with_tape(s)
+    assert row["move"][0] == 1 and rank["p"][0][-1] == 100
+    s.c[120] = s.c[119] + 2.9999 * moves.TO_SD
+    s.c[-1] = s.c[-2] + 2.9999 * moves.TO_SD
+    row, doc, _ = with_tape(s)
+    assert row["sigma"][0] == 3 and doc["band"][0] == 8
+    assert str(s.d[120]) not in {ev[0] for ev in doc["h"][0]["events"]}
+    s.c[120] = s.c[119] + 3.0001 * moves.TO_SD
+    _, doc, _ = with_tape(s)
+    event = next(ev for ev in doc["h"][0]["events"] if ev[0] == str(s.d[120]))
+    assert event[2] == 9 and event[4] == 3
+
+
+def test_roll_with_a_withheld_switch_quote_cannot_create_a_bridge():
+    s = walk(n=230)
+    s.c[140:] *= 1.10
+    d, win, fwd = history.measure_all(s, rolls=[str(s.d[140])], excluded=[str(s.d[140])])
+    assert s.d[140] not in d
+    assert np.isnan(win[1].move[140]) and np.isnan(fwd[1][139])
+    assert np.isnan(win[5].move[143]) and np.isnan(fwd[5][138])
+    assert win[1].move[141] == pytest.approx(s.move(141, 142))
+    assert fwd[2][140] == pytest.approx(s.move(141, 143))
