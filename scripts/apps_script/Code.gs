@@ -9,6 +9,9 @@ const ENDPOINT = 'https://diiwqbxyhtgvozhncoef.supabase.co/functions/v1/dash-ing
 const MARK = 'https://diiwqbxyhtgvozhncoef.supabase.co/functions/v1/dash-mark';
 const TOKEN = 'PASTE_INGEST_TOKEN_HERE';
 const BOOK_FOLDERS = { fable: '13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ', opus: '1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm' };
+// Only these emails carry trades. Refreshing marks holds the run for over two minutes of the 90 a day, so other emails
+// leave it to the database's own hourly refresh (measured 26 Dec 2026: 9 such waits took 21 minutes).
+const TRADE_FEEDS = /^(macro|gemini_macro)$/;
 const TIME_BUDGET_MS = 4.5 * 60 * 1000; // stop early; the next 10-minute run carries on
 
 function post_(url, body) {
@@ -97,7 +100,10 @@ function syncMacroDesk() {
         const res = post_(ENDPOINT, { kind: 'gmail_thread', data: { messages: [{
           id: m.getId(), subject: subject, date: m.getDate().toISOString(), htmlBody: b.html }] } });
         console.log(spec.key + ' ' + subject.slice(0, 70) + ' → ' + res.code + ' ' + res.text.slice(0, 120));
-        if (res.code === 200) { props.setProperty('s:' + m.getId(), String(Date.now())); changed = true; } else { allOk = clean = false; }
+        if (res.code === 200) {
+          props.setProperty('s:' + m.getId(), String(Date.now()));
+          if (TRADE_FEEDS.test(spec.key)) changed = true;
+        } else { allOk = clean = false; }
       });
     });
     if (allOk && !outOfTime) props.setProperty('backfilled_' + spec.key, '1');
