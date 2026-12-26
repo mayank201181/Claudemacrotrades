@@ -1,0 +1,311 @@
+{
+  "as_of": "2026-12-24T17:00:00-05:00",
+  "run_utc": "2026-12-26",
+  "sessions": [
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+  ],
+  "threshold_abs_z": 2,
+  "big_moves": [],
+  "coverage": [
+    {
+      "source": "US2Y",
+      "mode": "CC",
+      "z": [
+        0.0,
+        0.98563,
+        -0.19483,
+        0.22643,
+        null
+      ],
+      "n": 4,
+      "missing": [
+        {
+          "date": "2026-12-24",
+          "reason": "later release withheld"
+        }
+      ]
+    },
+    {
+      "source": "US10Y",
+      "mode": "NY",
+      "z": [
+        0.0,
+        0.0885,
+        -0.35309,
+        0.2162,
+        0.0
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "SPX",
+      "mode": "NY",
+      "z": [
+        1.10656,
+        0.04001,
+        0.05179,
+        0.87357,
+        0.46634
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "SOX",
+      "mode": "NY",
+      "z": [
+        0.59373,
+        0.0123,
+        0.13291,
+        1.0869,
+        -0.17174
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "NDX",
+      "mode": "NY",
+      "z": [
+        1.03592,
+        -0.03615,
+        0.05388,
+        1.03414,
+        0.15131
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "DXY",
+      "mode": "NY",
+      "z": [
+        0.98117,
+        0.17672,
+        -0.25999,
+        -0.03902,
+        -0.40901
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "BRENT",
+      "mode": "NY",
+      "z": [
+        0.91387,
+        -0.01983,
+        0.6105,
+        -0.66081,
+        -0.37252
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "GOLD",
+      "mode": "NY",
+      "z": [
+        -0.1806,
+        -0.42511,
+        0.63206,
+        0.44735,
+        -0.19773
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "COPPER",
+      "mode": "NY",
+      "z": [
+        null,
+        -0.25511,
+        0.49837,
+        0.28756,
+        0.01378
+      ],
+      "n": 4,
+      "missing": [
+        {
+          "date": "2026-12-18",
+          "reason": "incomplete prior 21-session scale"
+        }
+      ]
+    },
+    {
+      "source": "VIX",
+      "mode": "NY",
+      "z": [
+        -1.5281,
+        -0.18358,
+        -0.34798,
+        -0.84659,
+        -0.43452
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "US2_F",
+      "mode": "NY",
+      "z": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "n": 0,
+      "missing": [
+        {
+          "date": "2026-12-18",
+          "reason": "incomplete prior 21-session scale"
+        },
+        {
+          "date": "2026-12-21",
+          "reason": "incomplete prior 21-session scale"
+        },
+        {
+          "date": "2026-12-22",
+          "reason": "incomplete prior 21-session scale"
+        },
+        {
+          "date": "2026-12-23",
+          "reason": "incomplete prior 21-session scale"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "missing session mark"
+        }
+      ]
+    }
+  ],
+  "units": "USD per foreign unit is inverted to foreign units per USD. Yields rise with rates. Gap = observed minus 250-session forecast in target normal days. Null marks are unknown.",
+  "clocks": "Latest NY close. No Christmas Day Asian closes. US2Y par observation published later is withheld. US2_F is a two-year note futures sensitivity. Brent and copper intraday use labelled CFDs. Regional and indicative clocks are separated from domestic venue prices.",
+  "daily_crosscheck": [],
+  "daily_coverage": [
+    {
+      "source": "US10Y",
+      "mode": "CC",
+      "z": [
+        0.15061,
+        0.60329,
+        0.01908,
+        0.38545,
+        0.0
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "SPX",
+      "mode": "CC",
+      "z": [
+        0.87824,
+        0.38016,
+        -0.25931,
+        0.57243,
+        0.58658
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "SOX",
+      "mode": "CC",
+      "z": [
+        0.02477,
+        -0.11876,
+        -0.83638,
+        0.33288,
+        -0.19909
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "NDX",
+      "mode": "CC",
+      "z": [
+        0.58513,
+        0.09574,
+        -0.52319,
+        0.53227,
+        0.25277
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "DXY",
+      "mode": "CC",
+      "z": [
+        0.95714,
+        -0.67178,
+        -0.07657,
+        0.49761,
+        -0.56401
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "BRENT",
+      "mode": "CC",
+      "z": [
+        0.16123,
+        0.26857,
+        1.44425,
+        -1.33214,
+        0.06252
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "GOLD",
+      "mode": "CC",
+      "z": [
+        -0.72847,
+        -0.57441,
+        -0.39937,
+        0.17949,
+        0.50405
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "COPPER",
+      "mode": "CC",
+      "z": [
+        -0.23287,
+        0.30955,
+        -0.25783,
+        0.22577,
+        0.47383
+      ],
+      "n": 5,
+      "missing": []
+    },
+    {
+      "source": "VIX",
+      "mode": "CC",
+      "z": [
+        -1.1765,
+        -0.15953,
+        0.15121,
+        -0.82883,
+        -0.51134
+      ],
+      "n": 5,
+      "missing": []
+    }
+  ]
+}

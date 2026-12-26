@@ -1,0 +1,59 @@
+market,asset,base_name,kind,ohlc,first_ohlc,last_ohlc,clock,scope,source
+EUR,FX,True,daily,6120,2003-05-05,2026-12-24,17 New York,daily range,Dukascopy BID 1h EURUSD
+JPY,FX,True,daily,5898,2003-05-05,2026-12-24,17 New York,daily range,Dukascopy BID 1h USDJPY
+GBP,FX,True,daily,6119,2003-05-05,2026-12-24,17 New York,daily range,Dukascopy BID 1h GBPUSD
+CHF,FX,True,daily,6121,2003-05-05,2026-12-24,17 New York,daily range,Dukascopy BID 1h USDCHF
+AUD,FX,True,daily,6011,2003-08-04,2026-12-24,17 New York,daily range,Dukascopy BID 1h AUDUSD
+NZD,FX,True,daily,4756,2003-08-04,2026-12-24,17 New York,daily range,Dukascopy BID 1h NZDUSD
+CAD,FX,True,daily,6056,2003-08-04,2026-12-24,17 New York,daily range,Dukascopy BID 1h USDCAD
+SEK,FX,True,daily,6004,2003-08-04,2026-12-24,17 New York,daily range,Dukascopy BID 1h USDSEK
+NOK,FX,True,daily,5988,2003-08-04,2026-12-24,17 New York,daily range,Dukascopy BID 1h USDNOK
+CNH,FX,True,daily,3025,2014-04-23,2026-12-24,17 New York,daily range,Dukascopy BID 1h USDCNH
+KRW,FX,True,onshore,6101,2000-01-04,2024-09-13,Seoul opening print to regular close (modern 15:30 KST),daily range,Bank of Korea ECOS via https://raw.githubusercontent.com/Jayden-Jaehoon/bayesian/3504b2b3608491a4385c727ed3298bbc5f22dd00/%EA%B0%95%EA%B7%9C%ED%98%B8%EA%B5%90%EC%88%98%EB%8B%98%EC%B1%85/2%EC%9E%A5%20%EA%B9%81%EC%8A%A4%EC%83%98%ED%94%8C%EB%A7%81/data/usd_krw_raw.csv | https://raw.githubusercontent.com/lloydknam/econ-dashboard/d0b12db5d9997b0a94538864486d3cc7f53df9b6/data/hist/731Y003-d2cdca86.json
+INR,FX,True,onshore,5959,2000-08-08,2026-06-30,Mumbai interbank opening and closing rates (IST),daily range,RBI DBIE via https://raw.githubusercontent.com/analyticsazimuth-ux/Project-1-USD-INR-Currency-Exchange-Rate/bf768389471b241db14f2dd473defd495fc45c2e/data/data.xlsx | https://raw.githubusercontent.com/interestandprinciples/India-Macro/4406927c178de116d0e38fb196eb141cdc8955ce/data/reference_rates.json
+IDR,FX,True,reference,5882,2001-06-28,2026-12-23,"Europe/London label, cut unknown","inventory only, use other clocks for analysis",Yahoo IDR=X 1d
+THB,FX,True,reference,5837,2003-12-01,2026-12-24,"Europe/London label, cut unknown","inventory only, use other clocks for analysis",Yahoo THB=X 1d
+SGD,FX,True,daily,5693,2004-11-17,2026-12-24,17 New York,daily range,Dukascopy BID 1h USDSGD
+TWD,FX,True,reference,4623,2004-04-20,2026-12-24,"Europe/London label, cut unknown","inventory only, use other clocks for analysis",Yahoo TWD=X 1d
+MYR,FX,True,reference,5399,2003-12-01,2026-12-24,"Europe/London label, cut unknown","inventory only, use other clocks for analysis",Yahoo MYR=X 1d
+PHP,FX,True,reference,5109,2003-12-01,2026-12-24,"Europe/London label, cut unknown","inventory only, use other clocks for analysis",Yahoo PHP=X 1d
+BRL,FX,True,reference,5284,2003-12-01,2026-12-24,"Europe/London label, cut unknown","inventory only, use other clocks for analysis",Yahoo BRL=X 1d
+MXN,FX,True,daily,4522,2007-03-20,2026-12-24,17 New York,daily range,Dukascopy BID 1h USDMXN
+ZAR,FX,True,daily,5507,2004-11-19,2026-12-24,17 New York,daily range,Dukascopy BID 1h USDZAR
+US2Y,rates,True,tvc,1000,2023-01-04,2026-12-24,Vendor date only,"inventory only, use other clocks for analysis",TVC:US02Y via ckamonkoson-cloud acaba96
+US5Y,rates,True,daily,6735,2000-01-03,2026-12-24,"08:20–15:00 NY regular, 10:30–14:00 NY vendor short-day labels",daily range,Cboe via Yahoo ^FVX
+US10Y,rates,True,daily,6736,2000-01-03,2026-12-24,"08:20–15:00 NY regular, 10:30–14:00 NY vendor short-day labels",daily range,Cboe via Yahoo ^TNX
+US30Y,rates,True,daily,6736,2000-01-03,2026-12-24,"08:20–15:00 NY regular, 10:30–14:00 NY vendor short-day labels",daily range,Cboe via Yahoo ^TYX
+DE2Y,rates,True,inventory,2250,2018-01-02,2026-12-11,Vendor date only,"inventory only, use other clocks for analysis",Investing.com via TahaAghlotat29/EGB_swap_spreads 9a26076
+DE10Y,rates,True,inventory,2259,2018-01-02,2026-12-11,Vendor date only,"inventory only, use other clocks for analysis",Investing.com via TahaAghlotat29/EGB_swap_spreads 9a26076
+UK10Y,rates,True,inventory,1263,2017-12-13,2022-12-13,Vendor date only,"inventory only, use other clocks for analysis","maltamiranomontero/DSM-bocd 9d05117, UK 10-Year Bond Yield, upstream vendor unspecified"
+JP10Y,rates,True,inventory,4421,2006-02-07,2024-03-15,Vendor date only,"inventory only, use other clocks for analysis","detsubh/tail-risk-intercon 837c432, Japan 10-Year Bond Yield, upstream vendor unspecified"
+AU10Y,rates,True,daily,0,,,Sydney closing assessment. Fridays 14:00 through two business days earlier.,"official close only, vendor OHLC failed overlap minimum",RBA F2 FCMYGBAG10D
+SPX,equities,True,daily,6786,2000-01-03,2026-12-24,09:30–16:00 New York,daily range,Yahoo Finance ^GSPC
+NDX,equities,True,daily,6786,2000-01-03,2026-12-24,09:30–16:00 New York,daily range,Yahoo Finance ^NDX
+RUT,equities,True,daily,6786,2000-01-03,2026-12-24,09:30–16:00 New York,daily range,Yahoo Finance ^RUT
+SX5E,equities,True,daily,4941,2007-03-30,2026-12-23,09:00–17:50 Central Europe,daily range,Yahoo Finance ^STOXX50E
+DAX,equities,True,daily,6852,2000-01-03,2026-12-23,09:00–17:40 Frankfurt,daily range,Yahoo Finance ^GDAXI
+FTSE,equities,True,daily,6817,2000-01-04,2026-12-24,08:00–16:35 London,daily range,Yahoo Finance ^FTSE
+N225,equities,True,daily,6606,2000-01-04,2026-12-25,"09:00–15:00 Tokyo, 15:30 from 5 Nov 2024",daily range,Yahoo Finance ^N225
+TOPIX,equities,True,daily,6610,2000-01-04,2026-12-25,"09:00–15:00 Tokyo, 15:30 from 5 Nov 2024",daily range,https://raw.githubusercontent.com/takahiro1127/LearningGo/eca2ca684849f06e90b10604ef20c7f200549588/tokyo-tech/portfolioselection/TOPIX4%E6%9C%AC%E5%80%A4.csv | https://raw.githubusercontent.com/kohta-MGU/2026_DataVisualization/7215388021cf5863ff69bac551d10f34df8877f1/Lecture06/topix.csv | https://raw.githubusercontent.com/ckamonkoson-cloud/Global_Market_Technical_Dashboard/acaba967dbdea6ee0a849a3cd9d739871b70c8bf/site/data/assets/TOPIX.json
+KOSPI,equities,True,daily,6642,2000-01-04,2026-12-24,"09:00–15:00 Seoul, 15:30 from Aug 2016",daily range,Yahoo Finance ^KS11
+TAIEX,equities,True,daily,6612,2000-01-04,2026-12-24,09:00–13:30 Taipei,daily range,Yahoo Finance ^TWII
+HSI,equities,True,daily,6649,2000-01-03,2026-12-24,"09:30–16:10 Hong Kong, 10:00 before Mar 2011",daily range,Yahoo Finance ^HSI
+HSCEI,equities,True,daily,6649,2000-01-03,2026-12-24,"09:30–16:10 Hong Kong, 10:00 before Mar 2011",daily range,Yahoo Finance ^HSCE
+CSI300,equities,True,daily,5278,2005-04-08,2026-12-25,09:30–15:00 Shanghai,daily range,https://raw.githubusercontent.com/ytzmzmq/financial_analysis/03b099938dc0c86eb496a201168de86107cce171/agriculture/data/raw/cache/idx_hs300.csv
+NIFTY,equities,True,daily,6662,2000-01-03,2026-12-24,"09:15–15:30 India, earlier start conventions before 2010",daily range,Yahoo Finance ^NSEI | https://raw.githubusercontent.com/Raj11gitHUB/nifty_backtested/b77029f3635e97b4a40a6d2a2369f77694389da2/NIFTY%2050-01-01-{0}-to-31-12-{0}.csv
+STI,equities,True,daily,6750,2000-01-03,2026-12-24,09:00–17:05 Singapore,daily range,Yahoo Finance ^STI
+ASX200,equities,True,daily,6750,2000-04-03,2026-12-24,"10:00–16:15 Sydney, staggered opens",daily range,Yahoo Finance ^AXJO
+JCI,equities,True,daily,6535,2000-01-04,2026-12-23,09:00–16:15 Jakarta,daily range,Yahoo Finance ^JKSE
+BOVESPA,equities,True,daily,6684,2000-01-03,2026-12-23,"10:00–18:00 Sao Paulo, seasonal",daily range,Yahoo Finance ^BVSP
+SOX,equities,False,daily,6784,2000-01-03,2026-12-24,09:30–16:00 New York,daily range,Yahoo Finance ^SOX
+BRENT,commodities,True,daily,4675,2007-07-30,2026-12-24,"17:00 New York availability bound, vendor settlement",daily range,Yahoo Finance BZ=F
+WTI,commodities,True,daily,6607,2000-08-23,2026-12-24,"17:00 New York availability bound, vendor settlement",daily range,Yahoo Finance CL=F
+NATGAS,commodities,True,daily,6578,2000-08-30,2026-12-24,"17:00 New York availability bound, vendor settlement",daily range,Yahoo Finance NG=F
+TTF,commodities,True,daily,1775,2018-03-14,2026-12-23,"NY dated Dutch TTF calendar future, by NY 17",daily range,Yahoo Finance TTF=F
+GOLD,commodities,True,daily,5414,2000-08-31,2026-12-24,"17:00 New York availability bound, vendor settlement",daily range,Yahoo Finance GC=F
+SILVER,commodities,True,daily,4682,2000-08-30,2026-12-24,"17:00 New York availability bound, vendor settlement",daily range,Yahoo Finance SI=F
+COPPER,commodities,True,daily,6184,2000-08-30,2026-12-24,"17:00 New York availability bound, vendor settlement",daily range,Yahoo Finance HG=F
+VIX,volatility,True,daily,6764,2000-01-03,2026-12-24,"Cboe session, 16:15 New York (early closes apply)",daily range,https://raw.githubusercontent.com/datasets/finance-vix/d3dd383f5ddfafe5a3aa4db7af5f6fdf2002b479/data/vix-daily.csv
+DXY,FX,False,reference,6815,2000-01-03,2026-12-24,"ICE US dollar index, NY date","inventory only, use other clocks for analysis",Yahoo Finance DX-Y.NYB

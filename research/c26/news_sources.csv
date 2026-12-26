@@ -1,0 +1,31 @@
+country,source,first,last,dates
+AU,C03 published release census,2009-01-15,2026-12-08,509
+AU,Forex Factory,2007-01-09,2026-12-03,1161
+AU,Investing,2015-01-06,2025-08-14,620
+AU,TradingView,2026-06-02,2026-12-17,45
+AU,Weiland & Yeo,2006-05-03,2023-12-05,183
+CN,C03 published release census,2009-01-04,2026-12-09,632
+CN,Forex Factory,2007-01-01,2026-12-03,1427
+CN,Investing,2015-01-09,2025-08-15,585
+CN,TradingView,2026-06-01,2026-12-21,45
+HK,Investing,2015-01-19,2025-08-15,586
+ID,C03 published release census,2012-01-02,2026-12-01,363
+IN,C03 published release census,2012-02-21,2026-12-14,271
+IN,Investing,2015-01-12,2025-08-14,473
+IN,TradingView,2026-06-01,2026-12-16,52
+IN,Weiland & Yeo,2000-04-27,2023-10-06,106
+JP,C03 published release census,2009-01-22,2026-11-27,481
+JP,Forex Factory,2007-01-16,2026-12-01,1686
+JP,Investing,2015-01-19,2025-08-15,941
+JP,TradingView,2026-06-01,2026-12-25,63
+JP,Weiland & Yeo,2000-01-17,2023-09-22,306
+KR,C03 published release census,2010-12-31,2026-12-02,484
+KR,Investing,2015-01-02,2025-08-13,751
+KR,TradingView,2026-06-01,2026-12-16,38
+KR,Weiland & Yeo,2000-02-25,2023-11-30,258
+PH,C03 published release census,2012-01-05,2026-12-04,297
+SG,Investing,2015-01-02,2025-08-12,761
+TH,C03 published release census,2011-01-12,2026-12-04,297
+TH,TradingView,2026-06-02,2026-12-25,34
+TH,Weiland & Yeo,2000-05-23,2023-11-29,179
+TW,C03 published release census,2012-01-09,2026-12-09,180

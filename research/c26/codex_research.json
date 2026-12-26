@@ -1,0 +1,11 @@
+{
+  "topic": "C26 | Overnight moves into Asia and the return to the West",
+  "headline": "After large Nasdaq 100 moves in New York, the Nikkei continued in the same direction after costs on 58.3% of 432 days, against 47.2% on matched days. On 56 recent dates with hourly prices, 97.6% of the average gross continuation came in the first hour.",
+  "n": 432,
+  "base_rate": 0.4722093023,
+  "caveat": "Grade A applies to the cash index open through close after a 5 bp round trip. Controls were available on 430 dates, with a 58.4% hit rate on those shock dates. The first opening print can include stale component prices. The hourly comparison covers January 2024 to November 2026. Across 1,643 direct New York shock dates, 95.9% of the five-session Asian response was already in the opening mark.",
+  "assets": ["Equity", "FX", "Rates", "Commodity", "Volatility"],
+  "as_of": "2026-12-24",
+  "grade": "A",
+  "why_rejected": "The Nasdaq 100 to Nikkei cash result passed all three gates. Extending it to a 10:00 Tokyo start failed. A gross 0.019 normal days faced 0.039 of costs, with an adjusted probability of 0.943 and no pre-2019 hourly history. Broad Asian continuation also failed, losing 0.138 normal days after costs."
+}
