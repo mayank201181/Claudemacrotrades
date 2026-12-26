@@ -1,17 +1,21 @@
 """Fetchers for the Asia flows tab. Every source here answers from outside its home country (checked 16 Dec 2026
 from a cloud machine); SEIBro (Korea residents' overseas buying) does not: since about Nov 2026 it serves a
-"SERVICE NOTICE: Access Restrictions for Overseas IP Addresses" page to every non-Korean IP, so it is not used.
+"SERVICE NOTICE: Access Restrictions for Overseas IP Addresses" page to every non-Korean IP, so it is not read. Its
+daily list of the 50 most-traded US names is read from a public Korean page that reprints it (ksd_us).
 
 Each fetcher returns plain dicts keyed by ISO date. Units are the publisher's own; build.py converts to USD mn.
 """
 import csv
 import datetime as dt
 import io
+import json
 import math
+import pathlib
 import re
 import time
 from zoneinfo import ZoneInfo
 
+import holidays
 import requests
 
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; MacroDesk-asiaflows/1.0)"}
@@ -539,6 +543,104 @@ def pse_week(wy, wk):
         text = pypdf.PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
         return parse_pse(text, wy, wk, include_cash=True)
     return None
+
+
+# ---------------------------------------------------------------- Korea: residents buying US stocks (KSD settlements)
+# Korea Securities Depository (KSD, SEIBro) settlements of US stocks and ETFs, USD, by KSD settlement date. KSD books a
+# US trade on the next weekday in Seoul, Korean and US holidays included, and the day after a US market holiday is
+# zero. The page reprints KSD's 50 most-traded US names each day with purchases and sales. Against KSD's own totals
+# for all US stocks (190 days, 5 Jan to 16 Nov 2026) the net of the 50 has a correlation of 0.98 a day and 0.94 over 20
+# days. It gives direction and timing; a 20-day sum misses the total by USD 0.6bn on average and 2.3bn at worst.
+KSD_PAGE = "https://grpick.com/whales/korean-retail"
+KSD_SEED = pathlib.Path(__file__).with_name("ksd_us_seed.csv")
+KSD_TOP = 50
+
+
+def ksd_after_us_holiday(day):
+    """True when the weekday before day was a US market holiday: nothing traded, so KSD has nothing to settle."""
+    p = day - dt.timedelta(days=1)
+    while p.weekday() > 4:
+        p -= dt.timedelta(days=1)
+    return p in holidays.financial_holidays("XNYS", years=p.year)
+
+
+def _ksd_net(items):
+    """Net purchases in USD mn of one day's 50 names. None unless the list is whole and every line adds up."""
+    if len(items) != KSD_TOP or len({x["isin"] for x in items}) != KSD_TOP:
+        return None
+    net = 0.0
+    for x in items:
+        b, s, n = (float(x[k]) for k in ("buyAmtUsd", "sellAmtUsd", "netBuyAmtUsd"))
+        if not all(map(math.isfinite, (b, s, n))) or min(b, s) < 0 or abs(b - s - n) > 2:
+            return None
+        net += n
+    return round(net / 1e6, 2)
+
+
+def parse_ksd(page):
+    """{KSD settlement date: {net}} from one page: the month's list, and the newest day, which the page prints apart
+    (its list leaves out settlement dates that are US holidays)."""
+    text = "".join(json.loads(f'"{p}"') for p in
+                   re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)</script>', page, flags=re.S))
+    read = json.JSONDecoder().raw_decode
+    out = {}
+    m = re.search(r'\{"days":\[\{"date"', text)
+    if not m:
+        raise ValueError("KSD page layout changed: no day list")
+    for day in read(text, m.start())[0]["days"]:
+        net = _ksd_net(day["items"])
+        if net is not None:
+            out[day["date"]] = dict(net=net)
+    shown = re.findall(r'"selectedSettlementDate":"(\d{4}-\d{2}-\d{2})"', text)
+    if len(set(shown)) == 1 and shown[0] not in out:
+        items = [x for m in re.finditer(r'"(?:buys|sells)":(?=\[)', text) for x in read(text, m.end())[0]]
+        net = _ksd_net(items)
+        if net is not None:
+            out[shown[0]] = dict(net=net)
+    return out
+
+
+def ksd_seed():
+    """2026 history. KSD's total for all US stocks to 16 Nov (basis total), then the 50 names (top50). 26 Nov is what
+    brings November to KSD's published month total (month). closed = the day after a US market holiday."""
+    with KSD_SEED.open(newline="") as f:
+        return {r["date"]: dict(net=float(r["net"])) for r in csv.DictReader(f)}
+
+
+def ksd_us(raw, through):
+    """Refresh raw in place up to through, the last finished settlement day."""
+    for d, row in ksd_seed().items():
+        raw.setdefault(d, row)
+    got = parse_ksd(get(KSD_PAGE).text)
+    if not got:
+        raise ValueError("KSD page holds no complete day")
+    raw.update({d: v for d, v in got.items() if d <= str(through)})
+    d = dt.date.fromisoformat(min(got))
+    while d <= through:
+        if d.weekday() < 5 and str(d) not in raw and ksd_after_us_holiday(d):
+            raw[str(d)] = dict(net=0.0)
+        d += dt.timedelta(days=1)
+
+
+# Bank of Korea balance of payments, monthly: foreign equities bought by households and non-financial firms (item
+# BOPF21142000), USD mn net. The official check on the KSD line. The public sample key returns 10 rows a call.
+BOK = "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/301Y013/M/{a}/{b}/BOPF21142000"
+BOK_START = (2007, 1)
+
+
+def bok_households(raw, today):
+    """Refresh the last 10 months every run and fill older blocks of 10 months once."""
+    n0, n1 = (y * 12 + m - 1 for y, m in (BOK_START, (today.year, today.month)))
+    ym = lambda n: f"{n // 12}{n % 12 + 1:02d}"  # noqa: E731
+    have = {int(k[:4]) * 12 + int(k[5:]) - 1 for k in raw}
+    blocks = [(n1 - 10, n1 - 1)] + [(a, min(a + 9, n1 - 11)) for a in range(n0, n1 - 10, 10)
+                                    if not set(range(a, min(a + 9, n1 - 11) + 1)) <= have]
+    for a, b in blocks:
+        rows = get(BOK.format(a=ym(a), b=ym(b)), timeout=30).json()["StatisticSearch"]["row"]
+        for r in rows:
+            v = num(r["DATA_VALUE"])
+            if v is not None and r["UNIT_NAME"].strip() == "백만달러":
+                raw[f"{r['TIME'][:4]}-{r['TIME'][4:]}"] = dict(hh=v)
 
 
 # ---------------------------------------------------------------- FX: completed 17:00 New York closes

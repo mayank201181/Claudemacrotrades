@@ -49,7 +49,18 @@ SERIES = [
          freq="daily", fx_sign=0, source="KRX + Nextrade via Naver Pay Securities (investor trend)",
          url="https://stock.naver.com/market/stock/kr/trend/trader",
          why="Domestic individuals: usually the other side of foreign flow. Not an FX flow itself, but heavy retail "
-             "selling of local stocks often goes with buying US stocks (the SEIBro line this tab cannot reach)."),
+             "selling of local stocks often goes with buying US stocks (next line)."),
+    dict(id="kr_res_us_equity", name="Korean retail buying US stocks", country="Korea", ccy="KRW", src="ksd",
+         key="net", freq="daily", fx_sign=-1,
+         source="Korea Securities Depository settlements (SEIBro), 50 most-traded US names, via Gorapick",
+         url="https://grpick.com/whales/korean-retail",
+         why="Net purchases of US stocks and US-listed ETFs settled through Korean brokers: dollars bought against KRW. "
+             "Mostly individuals, but institutions that settle through the depository are in it. Dated by settlement, "
+             "one weekday after the US trade, so the dollar buying came earlier; money already held in dollars needs no "
+             "new KRW sale. US bonds and other countries are not included. To 16 Nov 2026 the line is KSD's total for "
+             "all US stocks. From 17 Nov it is the 50 most-traded names, a guide to direction more than size: earlier in "
+             "2026 their 20-day sum had a 0.94 correlation with the total and missed it by $0.6bn on average, $2.3bn "
+             "at worst. 26 Nov is set so that November matches KSD's published month."),
     dict(id="kr_inst_kospi", name="Korean institutions in KOSPI", country="Korea", ccy="KRW", src="kospi",
          key="institutional", freq="daily", fx_sign=0,
          source="KRX + Nextrade via Naver Pay Securities (investor trend)", url="https://stock.naver.com/market/stock/kr/trend/trader",
@@ -116,7 +127,8 @@ SERIES = [
 # this job itself found closed; ready = SGT hour:minute after which that day's print is out.
 # Korea is KRX + Nextrade: NXT's after-market runs to 20:00 KST (19:00 SGT), so a day is complete from 19:30 SGT.
 VENUE = dict(kospi=("XKRX", (19, 30)), kosdaq=("XKRX", (19, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)),
-             hk=(("XHKG", "XSHG"), (17, 30)), vn=("XSTC", (17, 0)), ph=("XPHS", (19, 0)))
+             hk=(("XHKG", "XSHG"), (17, 30)), vn=("XSTC", (17, 0)), ph=("XPHS", (19, 0)),
+             ksd=((), (12, 0)))       # KSD settles every weekday; due by noon the day after (our estimate)
 PH_START = (2023, 1)                  # PSE weekly reports: ISO year and week of the first one read
 PH_CASH_WEEKS = 14                    # refresh published denominators without adding raw amounts to carry
 # Exceptional exchange closures outside XTAI (TWSE press releases).
@@ -130,8 +142,8 @@ BULK = dict(kospi=lambda since: S.naver_bulk("KOSPI", since), kosdaq=lambda sinc
 MOF_READY = (3, (9, 0))               # Thursday 09:00 SGT (08:50 JST + margin) for the week ending the Saturday before
 FX_SYM = dict(KRW="KRW=X", TWD="TWD=X", JPY="JPY=X", INR="INR=X", HKD="HKD=X", VND="VND=X", PHP="PHP=X")
 GAPS = [
-    "Korea residents' overseas stock and bond buying (SEIBro): since about Nov 2026 SEIBro blocks every non-Korean "
-    "IP address. The KSD API on data.go.kr answers from overseas but needs a service key. Not shown until then.",
+    "Korean buying of foreign bonds and of stocks outside the US: SEIBro has blocked every non-Korean IP address since "
+    "about Nov 2026, and the KSD API on data.go.kr needs a service key. US stocks were 95% of the turnover in January to October 2026.",
     "China northbound (foreigners buying A-shares): HKEX stopped publishing daily net buying in Aug 2024; only "
     "turnover is out, so no flow line.",
     "Thailand: SET sells its investor-type data (paid API). Indonesia (IDX) and Malaysia (Bursa) block servers "
@@ -165,6 +177,8 @@ def expected_asof(src, now, closed):
             d -= dt.timedelta(days=1)
         return d - dt.timedelta(days=(d.weekday() - 5) % 7)          # Saturday before that Thursday
     d = now.date() if ready_passed(src, now) else now.date() - dt.timedelta(days=1)
+    if src == "ksd":                  # the day before's settlements
+        d -= dt.timedelta(days=1)
     if src == "ph":                   # PSE posts the week's days on Friday evening: last session up to that Friday
         while d.weekday() != 4:
             d -= dt.timedelta(days=1)
@@ -181,6 +195,8 @@ def next_cash_print(src, expected, closed):
         d = expected + dt.timedelta(days=1)
         while not is_session(src, d, closed):
             d += dt.timedelta(days=1)
+    if src == "ksd":
+        d += dt.timedelta(days=1)
     return dt.datetime.combine(d, dt.time(*VENUE[src][1]), SGT).isoformat()
 
 
@@ -433,6 +449,16 @@ def fetch_all(prev, today):
     except Exception as e:  # noqa: BLE001
         traceback.print_exc()
         errors["mof"] = f"{type(e).__name__}: {str(e)[:160]}"
+    try:
+        S.ksd_us(raw.setdefault("ksd", {}), today - dt.timedelta(days=1))
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        errors["ksd"] = f"{type(e).__name__}: {str(e)[:160]}"
+    try:
+        S.bok_households(raw.setdefault("bok", {}), today)
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        errors["bok"] = f"{type(e).__name__}: {str(e)[:160]}"
     fx = {}
     for ccy, sym in FX_SYM.items():
         try:
@@ -445,6 +471,7 @@ def fetch_all(prev, today):
 
 
 # ---------------------------------------------------------------- statistics
+USD_SRC = ("nsdl", "ksd")               # publishers that give USD mn
 FX_MAX_AGE = 5                         # calendar days between a flow date and the FX close used to convert it
 
 
@@ -475,8 +502,8 @@ def to_usd(spec, raw, fx):
         v = rows[d].get(spec["key"]) if isinstance(rows[d], dict) else None
         if v is None:
             continue
-        if spec["src"] == "nsdl":
-            usd = v                                   # NSDL already gives USD mn
+        if spec["src"] in USD_SRC:
+            usd = v                                   # already USD mn
         else:
             rate = fx_at(fx.get(spec["ccy"]) or {}, d)
             if not rate:
@@ -610,7 +637,7 @@ def stats(spec, rows, fx, today, closed=frozenset()):
         n_obs=sum(1 for x in v if x is not None), ytd=ytd, ytd_prev=ytd_prev,
         streak=streak * sign, fx_chg_mid=fxc,
         fx_window_start=start, fx_window_end=end,
-        fx_conversion_date=end if spec["src"] != "nsdl" else None,
+        fx_conversion_date=end if spec["src"] not in USD_SRC else None,
         hist=dict(d=d[-n_hist:], v=v[-n_hist:], mid=r_mid[-n_hist:], sums=sums),
     )
 
@@ -649,6 +676,17 @@ def read(spec, st):
             agree = st["sum_mid"] * spec["fx_sign"] * c < 0
             s += " (flow and currency agree)" if agree else " (currency moved against the flow)"
     return s
+
+
+def bok_check(rows):
+    """One sentence: the newest months of the Bank of Korea line, ranked against every month since 2007."""
+    if not rows:
+        return ""
+    months = sorted(rows)
+    v = [rows[m]["hh"] for m in months]
+    prev = f" after {fmt_usd(v[-2])} in {months[-2]}" if len(v) > 1 else ""
+    return (f". Bank of Korea check, households and firms buying foreign stocks: {fmt_usd(v[-1])} in {months[-1]}{prev} "
+            f"({ordinal(pct_rank(v, v[-1]))} pct of months since {months[0][:4]})")
 
 
 def _prior_panel(prev, spec, raw, closed):
@@ -773,7 +811,7 @@ def build(prev, today=None, *, load_context=None):
         if spec["id"] in context:
             meta["context"] = context[spec["id"]]
         failed_fx = errors.get(f"fx_{spec['ccy']}")
-        needs_fx = spec["src"] != "nsdl"
+        needs_fx = spec["src"] not in USD_SRC
         err = "; ".join(e for e in (errors.get(spec["src"]), failed_fx) if e) or None
         prior = _prior_panel(prev, spec, raw, closed) if failed_fx and needs_fx else None
         if prior:
@@ -815,7 +853,7 @@ def build(prev, today=None, *, load_context=None):
         unit = "week" if spec["freq"] == "weekly" else "session"
         panels.append(dict(meta, **st, expected=exp.isoformat(), overdue=late,
                            state="current" if not late else f"BEHIND by {late} {unit}{'s' if late > 1 else ''} (expected {exp.isoformat()})",
-                           read=read(spec, st), warning=err, backlog=backlog.get(spec["src"]) or 0,
+                           read=read(spec, st) + (bok_check(raw.get("bok")) if src == "ksd" else ""), warning=err, backlog=backlog.get(spec["src"]) or 0,
                            missing=n_miss))          # all holes since the series starts (older ones only thin the percentiles)
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels,
                errors=sorted(errors), error_text=errors, gaps=GAPS, backlog=backlog)

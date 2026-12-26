@@ -14,10 +14,25 @@ Built 16 Dec 2026 on the owner's ask, after the ChatGPT-built SEIBro flows dashb
 | Vietnam: foreigners on HOSE (VNINDEX) | VNDirect `api-finfo.vndirect.com.vn/v4/foreigns?q=code:VNINDEX` (equals CafeF's daily foreign report) | daily | VND | yes, keyless; whole history each run (since 2019) |
 | Philippines: foreigners on the PSE (net foreign buying) | PSE weekly report page 1, "Daily Foreign Transactions" (`documents.pse.com.ph/wp-content/uploads/sites/15/{yyyy}/{mm}/page01_PSEWeeklyReport{yyyy}_wk{ww}.pdf`, month of that week's Friday; read with pypdf) | daily rows, posted each Friday ~16:00-18:30 SGT | PHP thousand | yes; history from 2023 W01 (80 PDFs a run) |
 | FPI into Indian equity and debt (General, VRR, FAR) | NSDL `Reports/Latest.aspx`, `Reports/Archive.aspx` (one postback = one month) | daily, shown by trading day (NSDL's report date is the next session) | USD mn as NSDL converts | yes, needs a browser-like User-Agent; archive month summaries ("Total for ...") are skipped |
+| Korea: residents buying US stocks and US-listed ETFs (`ksd`), positive = buying abroad = outflow from KRW | Korea Securities Depository (SEIBro) settlements, the 50 most-traded US names, reprinted by Gorapick (`grpick.com/whales/korean-retail`, one page a run); monthly check from the Bank of Korea balance of payments (ECOS table 301Y013, item BOPF21142000: households and non-financial firms buying foreign equity) | daily by settlement date, one weekday after the US trade; BoK monthly, about 6 weeks later | USD mn | yes, both keyless |
 | Japan: non-residents in Japanese stocks and long bonds; residents in foreign stocks and long bonds | MOF `itn_transactions_in_securities/week.csv` | weekly, Thursday | 100m JPY | yes |
 | FX for USD conversion | Yahoo, completed 17:00 New York closes (hourly bar 16:00-17:00 NY; before the ~730-day hourly history, the next day's open) for KRW=X, TWD=X, JPY=X, INR=X, HKD=X, VND=X, PHP=X; the unfinished session is never used | daily | local per USD | yes |
 
-Not covered: Korea residents' overseas stock and bond buying (SEIBro). The KSD API
+**Korean buying of US stocks (added 26 Dec 2026 on the owner's ask).** `asiaflows/ksd_us_seed.csv` holds 2026 to 25 Dec:
+`total` = KSD's net for all US stocks (1 Jan to 16 Nov, from the owner's own dashboard before SEIBro closed to it),
+`top50` = the 50 most-traded names, `closed` = the weekday after a US market holiday (nothing traded, so nothing
+settles), `month` = 26 Nov, which the page omits, set so that November adds to KSD's published 5,550.21m. The job adds
+new days as `top50`. The page's month list leaves out settlement dates that are US holidays; the newest day is
+printed apart, so such a day is read while it is the latest. Missed, it is a gap and the sums over it are withheld.
+How good the 50 names are, against the totals on 190 days from 5 Jan to 16 Nov 2026: correlation 0.98 a day, 0.95 over
+5 days, 0.94 over 20 and 0.93 over 60; same sign 93%, 89%, 86% and 94%; average miss $0.07bn, $0.2bn, $0.6bn and $1.1bn, worst
+20-day miss $2.3bn. So direction and timing, less so size. The line is all accounts settling through KSD, mostly
+individuals; it leaves out bonds and other countries, and dollars already held need no new KRW sale.
+Due by 12:00 SGT the day after settlement, any day of the week: our estimate, KSD states no time for this page.
+The Bank of Korea sentence ranks the newest month against every month since January 2007 and failing to refresh it
+does not touch the flow line.
+
+Not covered: Korean buying of foreign bonds and of stocks outside the US (SEIBro). The KSD API
 `apis.data.go.kr/1160100/GetDrForeSecuSettInfoService_V2/getForeSecuSettInfo_V2` answers from overseas but needs a
 data.go.kr service key; its fields are not yet checked. China northbound: HKEX stopped publishing daily net buying in
 Aug 2024. Thailand: SET's investor-type data is a paid API product. Indonesia (IDX) and Malaysia (Bursa) answer GitHub's
@@ -71,7 +86,7 @@ run lands, the tab keeps the last dated numbers (turnover ratios and dated compa
 print due"; before 22 Dec 2026 it replaced them with "unavailable".
 
 **Reading** Positive means net buying. A positive foreign purchase is an inflow and a positive Japanese resident
-purchase abroad is an outflow. Korean domestic flows have no FX comparison. USD/local FX changes use the last
+purchase abroad is an outflow. Korean investors in KOSPI have no FX comparison. USD/local FX changes use the last
 completed NY observation at or before each endpoint of the middle flow window, up to five calendar days earlier.
 Rows give the actual dates and omit directional agreement for missing or flat flows or flat FX. These comparisons
 describe historical transactions. No predictive relationship has been established.
