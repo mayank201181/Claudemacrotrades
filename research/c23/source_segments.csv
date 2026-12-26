@@ -1,0 +1,253 @@
+market,segment,start,end,n,candles,basis,compared_with,overlap_n,overlap_start,overlap_end,gap_unit,median_gap,mean_gap,p95_gap
+ACWI,Yahoo,2008-03-28,2026-12-24,4717,4716,Yahoo exchange daily close,,,,,,,,
+ARGT,Yahoo,2011-03-03,2026-12-24,3923,3823,Yahoo exchange daily close,,,,,,,,
+ASHR,Yahoo,2013-11-06,2026-12-24,3303,3303,Yahoo exchange daily close,,,,,,,,
+ASX200,Yahoo,2000-04-03,2026-12-24,6757,6754,Yahoo exchange daily close,,,,,,,,
+AU10Y,Official,1995-01-03,2026-12-16,8059,0,RBA F2,,,,,,,,
+AUDCAD,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+AUDCAD,DukaNY,2003-08-04,2026-12-24,6072,4360,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.115911,0.162903,0.464661
+AUDCHF,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+AUDCHF,DukaNY,2003-08-04,2026-12-24,6072,5337,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.126568,0.190114,0.540156
+AUDCNH,DukaNY,2014-04-22,2026-12-24,3287,673,"Dukascopy BID at 17:00 New York, direct or synchronous legs",,,,,,,,
+AUDJPY,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+AUDJPY,DukaNY,2003-08-04,2026-12-24,6072,5958,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.135758,0.219013,0.699065
+AUDNOK,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+AUDNOK,DukaNY,2003-08-04,2026-12-24,6072,656,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.134287,0.184469,0.507505
+AUDNZD,FedNoon,1975-01-02,2005-12-30,7781,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+AUDNZD,DukaNY,2006-01-03,2026-12-24,5441,4900,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5250,2006-01-03,2026-12-18,pct,0.08181,0.125232,0.366222
+AUDSEK,FedNoon,1975-01-02,2003-08-01,7177,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+AUDSEK,DukaNY,2003-08-04,2026-12-24,6072,670,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.129711,0.179276,0.495686
+AUDSGD,FedNoon,1981-01-02,2004-11-15,5996,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+AUDSGD,DukaNY,2004-11-16,2026-12-24,5738,4968,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5536,2004-11-16,2026-12-18,pct,0.11277,0.163631,0.482911
+AUDUSD,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+AUDUSD,DukaNY,2003-08-04,2026-12-24,6072,5940,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.132592,0.201795,0.60683
+BOVESPA,Yahoo,1993-04-27,2026-12-23,8337,8336,Yahoo exchange daily close,,,,,,,,
+BRENT,Yahoo,2007-07-30,2026-12-24,4831,4675,Yahoo exchange daily close,,,,,,,,
+CADCHF,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+CADCHF,DukaNY,2003-08-04,2026-12-24,6072,5375,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.135731,0.189771,0.537969
+CADJPY,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+CADJPY,DukaNY,2003-08-04,2026-12-24,6072,5323,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.138034,0.212667,0.633436
+CADNOK,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+CADNOK,DukaNY,2003-08-04,2026-12-24,6072,635,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.140472,0.185011,0.499671
+CADSEK,FedNoon,1975-01-02,2003-08-01,7177,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+CADSEK,DukaNY,2003-08-04,2026-12-24,6072,654,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.139471,0.184133,0.500399
+CHFJPY,FedNoon,1975-01-02,2003-05-02,7115,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+CHFJPY,DukaNY,2003-05-05,2026-12-24,6136,6039,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5921,2003-05-05,2026-12-18,pct,0.103712,0.150706,0.441112
+CHFNOK,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+CHFNOK,DukaNY,2003-08-04,2026-12-24,6072,636,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.116363,0.165229,0.466296
+CHFSEK,FedNoon,1975-01-02,2003-08-01,7177,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+CHFSEK,DukaNY,2003-08-04,2026-12-24,6072,652,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.10686,0.153019,0.435653
+COPPER,Yahoo,2000-08-30,2026-12-24,6610,6184,Yahoo exchange daily close,,,,,,,,
+CPER,Yahoo,2011-11-15,2026-12-24,3470,3204,Yahoo exchange daily close,,,,,,,,
+DAX,Yahoo,1987-12-30,2026-12-23,9860,8370,Yahoo exchange daily close,,,,,,,,
+DFII10,Treasury,2003-01-02,2026-12-24,5999,0,US Treasury par curve,,,,,,,,
+DXY,Yahoo,1975-01-02,2026-12-24,13192,10488,Yahoo exchange daily close,,,,,,,,
+ECH,Yahoo,2007-11-20,2026-12-24,4804,4804,Yahoo exchange daily close,,,,,,,,
+EEM,Yahoo,2003-04-14,2026-12-24,5964,5963,Yahoo exchange daily close,,,,,,,,
+EFA,Yahoo,2001-08-27,2026-12-24,6370,6370,Yahoo exchange daily close,,,,,,,,
+EIS,Yahoo,2008-03-28,2026-12-24,4717,4717,Yahoo exchange daily close,,,,,,,,
+EPHE,Yahoo,2010-09-29,2026-12-24,4085,4085,Yahoo exchange daily close,,,,,,,,
+EPOL,Yahoo,2010-05-26,2026-12-24,4172,4172,Yahoo exchange daily close,,,,,,,,
+EU10Y,Official,2004-09-06,2026-12-23,5702,0,ECB AAA spot curve,,,,,,,,
+EU2Y,Official,2004-09-06,2026-12-23,5702,0,ECB AAA spot curve,,,,,,,,
+EURAUD,FedNoon,1999-01-04,2003-08-01,1153,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURAUD,DukaNY,2003-08-04,2026-12-24,6072,5127,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.104297,0.150932,0.430045
+EURBRL,FedNoon,1999-01-04,2000-01-12,260,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURBRL,ECB,2000-01-13,2024-03-11,6184,0,ECB euro reference fixing,FedNoon,6661,2000-01-13,2026-12-18,pct,0.371642,0.491763,1.361554
+EURBRL,YahooNY,2024-03-12,2026-12-24,714,4,Yahoo observed hour ending at 17:00 New York,ECB,706,2024-03-12,2026-12-24,pct,0.346002,0.46193,1.281848
+EURCAD,FedNoon,1999-01-04,2003-08-01,1153,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURCAD,DukaNY,2003-08-04,2026-12-24,6072,5672,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.111753,0.15814,0.442858
+EURCHF,FedNoon,1999-01-04,2003-05-02,1090,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURCHF,DukaNY,2003-05-05,2026-12-24,6136,6056,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5921,2003-05-05,2026-12-18,pct,0.059665,0.090591,0.268784
+EURCNH,DukaNY,2014-04-22,2026-12-24,3287,667,"Dukascopy BID at 17:00 New York, direct or synchronous legs",,,,,,,,
+EURGBP,FedNoon,1999-01-04,2003-05-02,1090,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURGBP,DukaNY,2003-05-05,2026-12-24,6136,6054,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5921,2003-05-05,2026-12-18,pct,0.078264,0.110679,0.320398
+EURHUF,ECB,1999-01-04,2014-04-30,3925,0,ECB euro reference fixing,,,,,,,,
+EURHUF,DukaNY,2014-05-02,2026-12-24,3212,576,"Dukascopy BID at 17:00 New York, direct or synchronous legs",ECB,3172,2014-05-02,2026-12-24,pct,0.179243,0.242166,0.689798
+EURINR,FedNoon,1999-01-04,2000-01-12,260,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURINR,ECB,2000-01-13,2026-12-24,6898,0,ECB euro reference fixing,FedNoon,6661,2000-01-13,2026-12-18,pct,0.19317,0.269076,0.778592
+EURJPY,FedNoon,1999-01-04,2003-05-02,1090,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURJPY,DukaNY,2003-05-05,2026-12-24,6136,6054,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5921,2003-05-05,2026-12-18,pct,0.105305,0.157464,0.474382
+EURKRW,ECB,1999-01-04,2024-03-11,6452,0,ECB euro reference fixing,,,,,,,,
+EURKRW,YahooNY,2024-03-12,2026-12-24,710,226,Yahoo observed hour ending at 17:00 New York,ECB,701,2024-03-12,2026-12-24,pct,0.165094,0.208751,0.524247
+EURMXN,FedNoon,1999-01-04,2007-03-12,2059,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURMXN,DukaNY,2007-03-13,2026-12-24,5130,2708,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,4950,2007-03-13,2026-12-18,pct,0.191233,0.264722,0.738062
+EURNOK,FedNoon,1999-01-04,2003-08-01,1153,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURNOK,DukaNY,2003-08-04,2026-12-24,6072,4373,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.106508,0.138707,0.371899
+EURNZD,FedNoon,1999-01-04,2005-12-30,1760,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURNZD,DukaNY,2006-01-03,2026-12-24,5441,5372,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5250,2006-01-03,2026-12-18,pct,0.112337,0.174347,0.539943
+EURSEK,FedNoon,1999-01-04,2003-08-01,1153,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURSEK,DukaNY,2003-08-04,2026-12-24,6072,5690,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.083862,0.114717,0.312409
+EURSGD,FedNoon,1999-01-04,2004-11-15,1476,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURSGD,DukaNY,2004-11-16,2026-12-24,5738,5034,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5536,2004-11-16,2026-12-18,pct,0.081447,0.113378,0.321246
+EURUSD,FedNoon,1999-01-04,2003-05-02,1090,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURUSD,DukaNY,2003-05-05,2026-12-24,6136,6120,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5921,2003-05-05,2026-12-18,pct,0.100655,0.147588,0.446123
+EURZAR,FedNoon,1999-01-04,2004-11-15,1476,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+EURZAR,DukaNY,2004-11-16,2026-12-24,5729,2652,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5532,2004-11-16,2026-12-18,pct,0.204217,0.277581,0.766962
+EWH,Yahoo,1996-03-18,2026-12-24,7738,7692,Yahoo exchange daily close,,,,,,,,
+EWJ,Yahoo,1996-03-18,2026-12-24,7744,7731,Yahoo exchange daily close,,,,,,,,
+EWT,Yahoo,2000-06-23,2026-12-24,6650,6624,Yahoo exchange daily close,,,,,,,,
+EWW,Yahoo,1996-03-18,2026-12-24,7733,7657,Yahoo exchange daily close,,,,,,,,
+EWY,Yahoo,2000-05-12,2026-12-24,6692,6668,Yahoo exchange daily close,,,,,,,,
+EWZ,Yahoo,2000-07-14,2026-12-24,6619,6553,Yahoo exchange daily close,,,,,,,,
+FTSE,Yahoo,1984-01-03,2026-12-24,10859,10854,Yahoo exchange daily close,,,,,,,,
+GBPAUD,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPAUD,DukaNY,2003-08-04,2026-12-24,6072,5315,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.110395,0.157673,0.451262
+GBPCAD,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPCAD,DukaNY,2003-08-04,2026-12-24,6072,4137,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.114197,0.158623,0.440577
+GBPCHF,FedNoon,1975-01-02,2003-05-02,7115,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPCHF,DukaNY,2003-05-05,2026-12-24,6136,6040,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5921,2003-05-05,2026-12-18,pct,0.096896,0.137655,0.386168
+GBPJPY,FedNoon,1975-01-02,2003-05-02,7115,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPJPY,DukaNY,2003-05-05,2026-12-24,6136,4759,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5921,2003-05-05,2026-12-18,pct,0.109808,0.166249,0.507341
+GBPNOK,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPNOK,DukaNY,2003-08-04,2026-12-24,6072,630,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.125505,0.169491,0.458343
+GBPNZD,FedNoon,1975-01-02,2005-12-30,7781,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPNZD,DukaNY,2006-01-03,2026-12-24,5441,5120,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5250,2006-01-03,2026-12-18,pct,0.11788,0.178777,0.538708
+GBPSEK,FedNoon,1975-01-02,2003-08-01,7177,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPSEK,DukaNY,2003-08-04,2026-12-24,6072,650,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.122354,0.162599,0.441417
+GBPSGD,FedNoon,1981-01-02,2004-11-15,5996,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPSGD,DukaNY,2004-11-16,2026-12-24,5738,661,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5536,2004-11-16,2026-12-18,pct,0.088642,0.122109,0.322079
+GBPUSD,FedNoon,1975-01-02,2003-05-02,7115,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPUSD,DukaNY,2003-05-05,2026-12-24,6136,6117,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5921,2003-05-05,2026-12-18,pct,0.100142,0.142053,0.403112
+GBPZAR,FedNoon,1980-01-02,2004-11-15,6239,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+GBPZAR,DukaNY,2004-11-16,2026-12-24,5729,645,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5532,2004-11-16,2026-12-18,pct,0.213873,0.287422,0.790496
+GDX,Yahoo,2006-05-22,2026-12-24,5182,5182,Yahoo exchange daily close,,,,,,,,
+GLD,Yahoo,2004-11-18,2026-12-24,5560,5560,Yahoo exchange daily close,,,,,,,,
+GOLD_FUT,LBMA,1975-01-02,2000-08-29,6444,0,"London USD fixing, gold PM or silver noon",,,,,,,,
+GOLD_FUT,Yahoo,2000-08-30,2026-12-24,6599,5414,Yahoo exchange daily close,LBMA,6228,2000-08-30,2026-02-25,pct,0.303998,0.443595,1.33021
+HSCEI,Yahoo,1993-07-15,2026-12-24,8247,7983,Yahoo exchange daily close,,,,,,,,
+HSI,Yahoo,1986-12-31,2026-12-24,9863,9296,Yahoo exchange daily close,,,,,,,,
+ICLN,Yahoo,2008-06-25,2026-12-24,4655,4655,Yahoo exchange daily close,,,,,,,,
+IGV,Yahoo,2001-07-17,2026-12-24,6392,6379,Yahoo exchange daily close,,,,,,,,
+IHF,Yahoo,2006-05-05,2026-12-24,5193,5192,Yahoo exchange daily close,,,,,,,,
+INDA,Yahoo,2012-02-03,2026-12-24,3720,3689,Yahoo exchange daily close,,,,,,,,
+ITA,Yahoo,2006-05-05,2026-12-24,5193,5193,Yahoo exchange daily close,,,,,,,,
+IWM,Yahoo,2000-05-26,2026-12-24,6685,6685,Yahoo exchange daily close,,,,,,,,
+IYR,Yahoo,2000-06-19,2026-12-24,6665,6657,Yahoo exchange daily close,,,,,,,,
+IYT,Yahoo,2004-01-02,2026-12-24,5782,5774,Yahoo exchange daily close,,,,,,,,
+JP10Y,Official,1986-07-07,2026-12-24,9936,0,Japan MoF,,,,,,,,
+KBE,Yahoo,2005-11-15,2026-12-24,5310,5310,Yahoo exchange daily close,,,,,,,,
+KOSPI,Yahoo,1996-12-11,2026-12-24,7394,7392,Yahoo exchange daily close,,,,,,,,
+KRE,Yahoo,2006-06-22,2026-12-24,5160,5160,Yahoo exchange daily close,,,,,,,,
+KSA,Yahoo,2015-09-17,2026-12-24,2752,2694,Yahoo exchange daily close,,,,,,,,
+MCHI,Yahoo,2011-03-31,2026-12-24,3951,3933,Yahoo exchange daily close,,,,,,,,
+N225,Yahoo,1989-03-01,2026-12-24,9283,9282,Yahoo exchange daily close,,,,,,,,
+NATGAS,EIA,1994-01-13,2024-04-05,7496,5067,EIA NYMEX F1 settlement,,,,,,,,
+NATGAS,Yahoo,2024-04-08,2026-12-24,685,685,Yahoo exchange daily close,EIA,5850,2000-08-30,2024-04-05,pct,2e-06,0.03131,0.087866
+NDX,Yahoo,1985-10-01,2026-12-24,10389,10388,Yahoo exchange daily close,,,,,,,,
+NIFTY,Yahoo,2007-09-17,2026-12-24,4727,4727,Yahoo exchange daily close,,,,,,,,
+NOKJPY,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+NOKJPY,DukaNY,2003-08-04,2026-12-24,6072,625,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.154587,0.225445,0.670896
+NOKSEK,FedNoon,1975-01-02,2003-08-01,7177,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+NOKSEK,DukaNY,2003-08-04,2026-12-24,6072,623,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.097441,0.129976,0.350213
+NZDCAD,FedNoon,1975-01-02,2005-12-30,7781,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+NZDCAD,DukaNY,2006-01-03,2026-12-24,5441,5381,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5250,2006-01-03,2026-12-18,pct,0.13536,0.192135,0.54279
+NZDCHF,FedNoon,1975-01-02,2005-12-30,7781,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+NZDCHF,DukaNY,2006-01-03,2026-12-24,5441,5374,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5250,2006-01-03,2026-12-18,pct,0.150342,0.221932,0.681019
+NZDJPY,FedNoon,1975-01-02,2005-12-30,7781,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+NZDJPY,DukaNY,2006-01-03,2026-12-24,5441,5383,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5250,2006-01-03,2026-12-18,pct,0.152044,0.247717,0.837161
+NZDNOK,FedNoon,1975-01-02,2005-12-30,7781,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+NZDNOK,DukaNY,2006-01-03,2026-12-24,5424,637,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5233,2006-01-03,2026-12-18,pct,0.156303,0.211595,0.5935
+NZDSEK,FedNoon,1975-01-02,2005-12-30,7780,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+NZDSEK,DukaNY,2006-01-03,2026-12-24,5424,639,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5233,2006-01-03,2026-12-18,pct,0.150222,0.206127,0.589356
+NZDUSD,FedNoon,1975-01-02,2005-12-30,7781,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+NZDUSD,DukaNY,2006-01-03,2026-12-24,5424,4390,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5233,2006-01-03,2026-12-18,pct,0.150197,0.226598,0.705859
+OVX,Yahoo,2007-05-10,2026-12-24,4922,4625,Yahoo exchange daily close,,,,,,,,
+RSP,Yahoo,2003-05-01,2026-12-24,5952,5951,Yahoo exchange daily close,,,,,,,,
+RTY,Yahoo,1987-09-10,2026-12-24,9898,9898,Yahoo exchange daily close,,,,,,,,
+SEKJPY,FedNoon,1975-01-02,2003-08-01,7177,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+SEKJPY,DukaNY,2003-08-04,2026-12-24,6072,637,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.147513,0.215318,0.626853
+SGDCNH,DukaNY,2014-04-22,2026-12-24,3287,580,"Dukascopy BID at 17:00 New York, direct or synchronous legs",,,,,,,,
+SGDJPY,FedNoon,1981-01-02,2004-11-15,5996,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+SGDJPY,DukaNY,2004-11-16,2026-12-24,5738,5058,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5536,2004-11-16,2026-12-18,pct,0.104969,0.154951,0.458649
+SILVER_FUT,LBMA,1975-01-02,2000-08-29,6485,0,"London USD fixing, gold PM or silver noon",,,,,,,,
+SILVER_FUT,Yahoo,2000-08-30,2026-12-24,6601,4682,Yahoo exchange daily close,LBMA,6276,2000-08-30,2026-02-25,pct,0.799672,1.101301,3.153251
+SMH,Yahoo,2011-12-21,2026-12-24,3774,3774,Yahoo exchange daily close,,,,,,,,
+SOXX,Yahoo,2001-07-13,2026-12-24,6401,6401,Yahoo exchange daily close,,,,,,,,
+SPX,Yahoo,1975-01-02,2026-12-24,13105,13103,Yahoo exchange daily close,,,,,,,,
+STI,Yahoo,1987-12-28,2026-12-24,9735,8643,Yahoo exchange daily close,,,,,,,,
+SX5E,Yahoo,2007-03-30,2026-12-24,4945,4941,Yahoo exchange daily close,,,,,,,,
+T10YIE,Treasury,2003-01-02,2026-12-24,5999,0,US Treasury par curve,,,,,,,,
+TAIEX,Yahoo,1997-07-02,2026-12-24,7225,7225,Yahoo exchange daily close,,,,,,,,
+THD,Yahoo,2008-04-01,2026-12-24,4715,4715,Yahoo exchange daily close,,,,,,,,
+TLT,Yahoo,2002-07-30,2026-12-24,6142,6142,Yahoo exchange daily close,,,,,,,,
+UK10Y,Official,1979-01-02,2026-12-17,12109,0,Bank of England nominal spot curve,,,,,,,,
+US10Y,FedH15,1975-01-02,1989-12-29,3739,0,Federal Reserve H.15 constant maturity,,,,,,,,
+US10Y,Treasury,1990-01-02,2026-12-24,9251,0,US Treasury par curve,FedH15,9249,1990-01-02,2026-12-22,bp,0.0,0.0,0.0
+US2Y,FedH15,1976-06-01,1989-12-29,3387,0,Federal Reserve H.15 constant maturity,,,,,,,,
+US2Y,Treasury,1990-01-02,2026-12-24,9251,0,US Treasury par curve,FedH15,9249,1990-01-02,2026-12-22,bp,0.0,0.0,0.0
+US2Y10Y,FedH15,1976-06-01,1989-12-29,3387,0,Federal Reserve H.15 constant maturity,,,,,,,,
+US2Y10Y,Treasury,1990-01-02,2026-12-24,9251,0,US Treasury par curve,FedH15,9249,1990-01-02,2026-12-22,bp,0.0,0.0,0.0
+US2Y30Y,FedH15,1977-02-15,1989-12-29,3209,0,Federal Reserve H.15 constant maturity,,,,,,,,
+US2Y30Y,Treasury1,1990-01-02,2002-02-15,3034,0,US Treasury par curve before 30Y suspension,FedH15,8255,1990-01-02,2026-12-22,bp,0.0,0.0,0.0
+US2Y30Y,Treasury,2006-02-09,2026-12-24,5223,0,US Treasury par curve,,,,,,,,
+US30Y,FedH15,1977-02-15,1989-12-29,3209,0,Federal Reserve H.15 constant maturity,,,,,,,,
+US30Y,Treasury1,1990-01-02,2002-02-15,3034,0,US Treasury par curve before 30Y suspension,FedH15,8255,1990-01-02,2026-12-22,bp,0.0,0.0,0.0
+US30Y,Treasury,2006-02-09,2026-12-24,5223,0,US Treasury par curve,,,,,,,,
+US5Y,FedH15,1975-01-02,1989-12-29,3739,0,Federal Reserve H.15 constant maturity,,,,,,,,
+US5Y,Treasury,1990-01-02,2026-12-24,9251,0,US Treasury par curve,FedH15,9249,1990-01-02,2026-12-22,bp,0.0,0.0,0.0
+US5Y30Y,FedH15,1977-02-15,1989-12-29,3209,0,Federal Reserve H.15 constant maturity,,,,,,,,
+US5Y30Y,Treasury1,1990-01-02,2002-02-15,3034,0,US Treasury par curve before 30Y suspension,FedH15,8255,1990-01-02,2026-12-22,bp,0.0,0.0,0.0
+US5Y30Y,Treasury,2006-02-09,2026-12-24,5223,0,US Treasury par curve,,,,,,,,
+USDBRL,FedNoon,1995-01-02,2000-01-12,1264,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDBRL,ECB,2000-01-13,2026-12-24,6897,0,ECB euro reference fixing,FedNoon,6661,2000-01-13,2026-12-18,pct,0.350339,0.474377,1.304942
+USDCAD,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDCAD,DukaNY,2003-08-04,2026-12-24,6072,6055,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.113715,0.165326,0.472964
+USDCHF,FedNoon,1975-01-02,2003-05-02,7115,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDCHF,DukaNY,2003-05-05,2026-12-24,6137,6119,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5922,2003-05-05,2026-12-18,pct,0.110268,0.158722,0.468296
+USDCNH,DukaNY,2014-04-22,2026-12-24,3286,3025,"Dukascopy BID at 17:00 New York, direct or synchronous legs",,,,,,,,
+USDCNY,ECB,2005-07-22,2026-12-24,5486,0,ECB euro reference fixing,,,,,,,,
+USDHKD,FedNoon,1981-01-02,2007-03-12,6580,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDHKD,DukaNY,2007-03-13,2026-12-24,5132,4985,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,4952,2007-03-13,2026-12-18,pct,0.005806,0.009659,0.031917
+USDHUF,ECB,1999-01-04,2014-04-30,3925,0,ECB euro reference fixing,,,,,,,,
+USDHUF,DukaNY,2014-05-02,2026-12-24,3212,314,"Dukascopy BID at 17:00 New York, direct or synchronous legs",ECB,3172,2014-05-02,2026-12-24,pct,0.278702,0.378607,1.036357
+USDIDR,ECB,1999-01-04,2026-12-24,7165,0,ECB euro reference fixing,,,,,,,,
+USDINR,FedNoon,1994-02-18,2000-01-12,1484,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDINR,ECB,2000-01-13,2026-12-24,6898,0,ECB euro reference fixing,FedNoon,6661,2000-01-13,2026-12-18,pct,0.086375,0.12169,0.347685
+USDJPY,FedNoon,1975-01-02,2003-05-02,7115,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDJPY,DukaNY,2003-05-05,2026-12-24,6136,5897,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5921,2003-05-05,2026-12-18,pct,0.094909,0.147085,0.458892
+USDKRW,FedNoon,1981-04-13,1998-12-31,4407,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDKRW,ECB,1999-01-04,2024-03-11,6452,0,ECB euro reference fixing,FedNoon,6921,1999-01-04,2026-12-18,pct,0.101122,0.17354,0.507964
+USDKRW,YahooNY,2024-03-12,2026-12-24,697,85,Yahoo observed hour ending at 17:00 New York,ECB,688,2024-03-12,2026-12-24,pct,0.172783,0.235402,0.679216
+USDMXN,FedNoon,1993-11-08,2007-03-12,3348,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDMXN,DukaNY,2007-03-13,2026-12-24,5128,4517,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,4948,2007-03-13,2026-12-18,pct,0.19401,0.276955,0.817129
+USDMYR,ECB,2005-07-22,2026-12-24,5486,0,ECB euro reference fixing,,,,,,,,
+USDNOK,FedNoon,1975-01-02,2003-08-01,7178,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDNOK,DukaNY,2003-08-04,2026-12-24,6072,5985,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.153148,0.212789,0.60571
+USDPHP,ECB,1999-01-04,2026-12-24,7165,0,ECB euro reference fixing,,,,,,,,
+USDSEK,FedNoon,1975-01-02,2003-08-01,7177,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDSEK,DukaNY,2003-08-04,2026-12-24,6072,6004,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5859,2003-08-04,2026-12-18,pct,0.146965,0.204585,0.588033
+USDSGD,FedNoon,1981-01-02,2004-11-15,5996,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDSGD,DukaNY,2004-11-16,2026-12-24,5738,5690,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5536,2004-11-16,2026-12-18,pct,0.064573,0.08868,0.250102
+USDTHB,FedNoon,1984-06-27,2024-03-11,9881,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDTHB,YahooNY,2024-03-12,2026-12-24,709,456,Yahoo observed hour ending at 17:00 New York,FedNoon,680,2024-03-12,2026-12-18,pct,0.094967,0.142806,0.399046
+USDTWD,FedNoon,1991-03-15,2024-03-11,8209,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDTWD,YahooNY,2024-03-12,2026-12-24,705,334,Yahoo observed hour ending at 17:00 New York,FedNoon,676,2024-03-12,2026-12-18,pct,0.092619,0.134806,0.383519
+USDZAR,FedNoon,1980-01-02,2004-11-15,6239,0,Federal Reserve H.10 noon New York fixing,,,,,,,,
+USDZAR,DukaNY,2004-11-16,2026-12-24,5729,5504,"Dukascopy BID at 17:00 New York, direct or synchronous legs",FedNoon,5532,2004-11-16,2026-12-18,pct,0.21844,0.304916,0.8449
+USO,Yahoo,2006-04-10,2026-12-24,5211,5211,Yahoo exchange daily close,,,,,,,,
+VIX,Yahoo,1990-01-02,2026-12-24,9313,8809,Yahoo exchange daily close,,,,,,,,
+VNQ,Yahoo,2004-09-29,2026-12-24,5596,5596,Yahoo exchange daily close,,,,,,,,
+VNQI,Yahoo,2010-11-01,2026-12-24,4062,4062,Yahoo exchange daily close,,,,,,,,
+VXN,Yahoo,2001-01-23,2026-12-24,6516,6516,Yahoo exchange daily close,,,,,,,,
+WTI,EIA,1985-01-02,2024-04-05,9753,5638,EIA NYMEX F1 settlement,,,,,,,,
+WTI,Yahoo,2024-04-08,2026-12-24,685,685,Yahoo exchange daily close,EIA,5876,2000-08-23,2024-04-05,pct,2e-06,0.00927,5e-06
+XAGUSD,SpotNY,2014-07-25,2026-12-24,3205,3185,"Dukascopy hourly spot BID, including identified short days",,,,,,,,
+XAUUSD,SpotNY,2003-05-05,2026-12-24,6114,6039,"Dukascopy hourly spot BID, including identified short days",,,,,,,,
+XBI,Yahoo,2006-02-06,2026-12-24,5255,5254,Yahoo exchange daily close,,,,,,,,
+XHB,Yahoo,2006-02-06,2026-12-24,5255,5255,Yahoo exchange daily close,,,,,,,,
+XLB,Yahoo,1998-12-22,2026-12-24,7045,7043,Yahoo exchange daily close,,,,,,,,
+XLC,Yahoo,2018-06-19,2026-12-24,2142,2142,Yahoo exchange daily close,,,,,,,,
+XLE,Yahoo,1998-12-22,2026-12-24,7045,7045,Yahoo exchange daily close,,,,,,,,
+XLF,Yahoo,1998-12-22,2026-12-24,7045,7045,Yahoo exchange daily close,,,,,,,,
+XLI,Yahoo,1998-12-22,2026-12-24,7044,7044,Yahoo exchange daily close,,,,,,,,
+XLK,Yahoo,1998-12-22,2026-12-24,7045,7045,Yahoo exchange daily close,,,,,,,,
+XLP,Yahoo,1998-12-22,2026-12-24,7045,7045,Yahoo exchange daily close,,,,,,,,
+XLRE,Yahoo,2015-10-08,2026-12-24,2815,2801,Yahoo exchange daily close,,,,,,,,
+XLU,Yahoo,1998-12-22,2026-12-24,7045,7045,Yahoo exchange daily close,,,,,,,,
+XLV,Yahoo,1998-12-22,2026-12-24,7045,7045,Yahoo exchange daily close,,,,,,,,
+XLY,Yahoo,1998-12-22,2026-12-24,7045,7045,Yahoo exchange daily close,,,,,,,,
+XME,Yahoo,2006-06-22,2026-12-24,5159,5159,Yahoo exchange daily close,,,,,,,,
+XOP,Yahoo,2006-06-22,2026-12-24,5159,5159,Yahoo exchange daily close,,,,,,,,
+XRT,Yahoo,2006-06-22,2026-12-24,5158,5157,Yahoo exchange daily close,,,,,,,,
+XSW,Yahoo,2011-09-29,2026-12-24,3744,3624,Yahoo exchange daily close,,,,,,,,
