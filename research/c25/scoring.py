@@ -95,8 +95,10 @@ def explain(t):
         return ""
     fmt = lambda val: signed_text(val, t.test)
     if not np.isfinite(t.early):
+        evidence = (f"Matched difference {fmt(t.effect)}." if np.isfinite(t.effect)
+                    else "No matching ordinary outcome.")
         return (f"Only later evidence ({fmt(t.late)}). No early direction to validate. "
-                f"Matched difference {fmt(t.effect)}.")
+                f"{evidence}")
     start = f"Early {fmt(t.early)}."
     if t.grade == "D":
         why = f"Later reversed to {fmt(t.late)}."
@@ -106,6 +108,9 @@ def explain(t):
         why = f"Later {fmt(t.late)}. Early and late hurdles {fmt(t.cost_early)}, {fmt(t.cost_late)}."
     elif not np.isfinite(t.q_early):
         why = f"Only {t.n_match_early} early matched dates."
+    elif not t.passes and t.q_early <= FDR:
+        why = (f"Early q {t.q_early:.3f} clears the cut. The matched difference "
+               f"of {fmt(t.effect_early)} does not support the early direction.")
     elif not t.passes:
         why = f"Early q {t.q_early:.3f} misses the cut."
     else:
@@ -118,6 +123,8 @@ def explain(t):
         still = f"Early q {t.q_early:.3f} passed."
     elif np.isfinite(t.effect) and t.orientation * t.effect > 0:
         still = f"Matched difference {fmt(t.effect)} still points that way."
+    elif not np.isfinite(t.effect):
+        still = "Only the initial pattern remains. No matching ordinary outcome."
     else:
         still = f"Only the initial pattern remains. Pooled gap to ordinary days {fmt(t.effect)}."
     return " ".join([start, why, still])

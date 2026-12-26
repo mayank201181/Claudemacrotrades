@@ -55,10 +55,10 @@ def direction():
     labels = ["All shocks", "Up   2–3", "Up   3–4", "Up   4+", "Down   2–3", "Down   3–4", "Down   4+"]
     f = canvas(1, "Five sessions after the shock",
                "Signed mean in normal days. A positive number means the move continued. The shaded interval is the round-trip hurdle.",
-               "Each date carries one vote. The price gap between the close and the first opening print is missing from the open entry.",
+               "Counts refer to close-entry dates. The open entry excludes the initial gap. The matched sample can be smaller.",
                "Source   C25 directions.csv.gz   /   Requested markets with native observations. Fixings and sparse FX are separate.")
     key(f, [marker("Big day, close", BLUE), marker("Big day, next open", RUST, "s"),
-            marker("Matched days, close", INK, "D", False, 6), Patch(color=FOG, label="Close cost, ±N")])
+            marker("Matched days, close", INK, "D", False, 6), Patch(color=FOG, label="Round-trip cost at the close")])
     parts = []
     for p in ("2000-18", "2019-26"):
         x = d.loc[(d.period == p) & (d.h == 5)]

@@ -1,4 +1,4 @@
-"""Post-freeze regression for the standalone ECB publication clock."""
+"""Post-freeze regressions for the standalone ECB clock and report wording."""
 import numpy as np
 import pandas as pd
 
@@ -19,3 +19,17 @@ def test_reference_standalone_has_publication_clock(monkeypatch):
     assert set(result.h) == {1, 2, 5, 10}
     assert result[result.group.eq("managed")].eval("n == 7 * dates").all()
     assert result[result.group.eq("free")].eval("n == 5 * dates").all()
+
+
+def test_sign_disagreement_is_distinct_from_missing_the_cut():
+    from types import SimpleNamespace
+    from scoring import explain
+    t = SimpleNamespace(test="same_1", grade="C", passes=False, holds=True, beats=False,
+                        early=-.02, late=-.03, effect_early=.01, dates_early=200,
+                        dates_late=150, q_early=.05)
+    assert "clears the cut" in explain(t)
+    assert "of +1.00pp does not support the early direction" in explain(t)
+    t.q_early = .15
+    assert "misses the cut" in explain(t)
+    t.early = t.effect = np.nan
+    assert "No matching ordinary outcome" in explain(t)
