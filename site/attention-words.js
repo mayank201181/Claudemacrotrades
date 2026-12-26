@@ -51,7 +51,7 @@
       const where = !end ? 'at an extreme, but not on one side' + split
         : split || Math.max(low, high) < +tails ? `at an extreme, mostly on the ${word} side` + split : `at an extreme ${word}`;
       return `${tails} of ${of(m)} ${all} ${frame} indicators are ${where} at the same time. ` +
-        'Pctl ranks how many are extreme, not the price.';
+        'The score ranks how many are extreme, not the price.';
     }
     const average = (fast, slow, kind = 'average') =>
       `${of(m)} ${fast}-${bar} ${kind} is ${side} against its ${slow}-${bar} ${kind} ${past}.`;
@@ -110,8 +110,10 @@
     const over = change(r, 'four weeks').over;
     if (metric === 'agreement') {
       const way = r.x.up ? 'rise' : 'fall';
+      // The share as the row prints it: 60.5 rounds to 60 in the job and to 61 here.
+      const usual = /normally (\d+)% of the time/.exec(r.reason)?.[1] ?? Math.round(r.x.usual);
       return `All five past periods most like ${of(m)} recent chart were followed by a ${way} over the next 60 sessions. ` +
-        `For comparison, any 60 sessions in this market end in a ${way} about ${Math.round(r.x.usual)}% of the time.`;
+        `For comparison, any 60 sessions in this market end in a ${way} about ${usual}% of the time.`;
     }
     if (metric === 'dispersion') {
       const five = `The five past periods most like ${of(m)} recent chart`;

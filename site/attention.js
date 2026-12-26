@@ -186,9 +186,8 @@
 
   function draw(box, d) {
     box.replaceChildren();
-    // Owner's ask, 26 Dec 2026: score 100 beside percentile 0 read as a contradiction.
-    box.append(node('p', 'small', 'Score 100 = most unusual. Pctl 0 = the signal at its lowest, 100 = at its highest, so both ends can score 100. ' +
-      'Neither says which way the market goes next.'));
+    // Owner, 26 Dec 2026: score 100 beside percentile 0 read as a contradiction, so the percentile sits in the row's details.
+    box.append(node('p', 'small', 'Score 100 = most unusual, at either end. It does not say which way the market goes next.'));
     const line = node('p', 'muted small', 'Score 0-100: 35% magnitude, 30% significance, 20% rarity, 15% depth. ' +
       'Top 20: the best 2 from each tab are always in (marked "tab seat" when the score alone would not have made it), the rest by score, at most 8 from one tab; ranks 21-50 follow by score.' +
       missing(d.sources));
@@ -216,8 +215,8 @@
     const wrap = node('div', 'tablewrap');
     const table = node('table', 'att-table');
     const hr = node('tr');
-    for (const h of ['#', 'Tab', 'Signal', 'Item', 'Score', 'Pctl', '1w σ', '1m σ', 'After similar', 'Why it stands out', 'Observed', 'Also flagged by'])
-      hr.append(node('th', /Score|Pctl|σ|#/.test(h) ? 'num' : '', h));
+    for (const h of ['#', 'Tab', 'Signal', 'Item', 'Score', '1w σ', '1m σ', 'After similar', 'Why it stands out', 'Observed', 'Also flagged by'])
+      hr.append(node('th', /Score|σ|#/.test(h) ? 'num' : '', h));
     const thead = node('thead'); thead.append(hr); table.append(thead);
     const tbody = node('tbody');
     rows.forEach(({r, rank}, i) => {
@@ -236,15 +235,20 @@
       detail.append(panel);
       detail.hidden = true;
       const similar = node('td');
-      if (after) after.tableCell(similar, r, panel, stale, d.as_of);
-      else similar.textContent = '—';
+      if (after) {
+        after.tableCell(similar, r, panel, stale, d.as_of);
+        // The panel fills itself on the button's first click, before this listener runs.
+        if (fin(r.pctl)) similar.querySelector('button')?.addEventListener('click', () => {
+          if (panel.childNodes.length && !panel.querySelector('.att-pctl')) panel.append(node('p', 'small muted att-pctl',
+            `Percentile of the reading against its own past: ${r.pctl.toFixed(1)} (0 = its lowest, 100 = its highest).`));
+        });
+      } else similar.textContent = '—';
       tr.append(node('td', 'num', rank), node('td', '', (NAMES[r.tab] || r.tab) + frame), sig,
         node('td', '', r.label), node('td', 'num', fin(r.score) ? r.score.toFixed(1) : '—'),
-        node('td', 'num', fin(r.pctl) ? r.pctl.toFixed(0) : '—'), node('td', 'num', sd(r.chg_1w_sd)),
-        node('td', 'num', sd(r.chg_1m_sd)), similar, node('td', 'small', r.reason),
+        node('td', 'num', sd(r.chg_1w_sd)), node('td', 'num', sd(r.chg_1m_sd)), similar, node('td', 'small', r.reason),
         node('td', 'small', r.obs_date + time + (stale ? ' (expired, check the tab)' : '')),
         node('td', 'small', (r.also_flagged_by || []).map(k => NAMES[k] || k).join(', ')));
-      markCrowd(sig, tr.children[9], r, d);
+      markCrowd(sig, tr.children[8], r, d);
       tr.children[3].style.fontWeight = '600';
       markPlaces(tr.children[3], r);
       if (/^\?view=/.test(r.link || '')) {
