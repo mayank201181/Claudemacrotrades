@@ -242,3 +242,11 @@ def test_a_companion_behind_the_card_is_not_counted(monkeypatch):
     feed = dict(EURUSD=bars, EURGBP=bars, EURJPY=old, EURCHF=old)
     facts = stays.study(history, feed, {}, ["EURUSD"], None, lambda url, **_: b"{}")
     assert facts["EURUSD"]["company"]["weak"] == ("EUR", [("USD", 6), ("GBP", 6)], 2)
+
+
+def test_the_analogs_date_is_the_markets_own_last_close():
+    # Gaps of 1, 3 and a long one of 20 days, as analogs/paths.py packs them.
+    spec = dict(start="2026-01-01", count=4, breaks=[20], gaps="E/A=")
+    assert stays.last_date(spec) == "2026-01-25"
+    with pytest.raises(ValueError):
+        stays.last_date(dict(spec, count=9))

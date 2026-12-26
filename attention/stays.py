@@ -12,6 +12,7 @@ then come from stays_feed. Runs last, on the written desk file: row["plain"] is 
 the writers, row["stay"] the opened details. It describes and never says which way a market goes. A fault leaves the
 edition as it was. Standard library only.
 """
+from base64 import b64decode
 from bisect import bisect_right
 from collections import Counter
 from datetime import date, timedelta
@@ -283,13 +284,21 @@ def momentum(close, days):
     return above[-1], days[-run], run, 100 * up / (up + down) if up + down else 50.0
 
 
+def last_date(spec):
+    """The last close in an Analogs file: one gap in days per half byte, 15 = look it up in ``breaks``."""
+    gaps = [g for byte in b64decode(spec["gaps"], validate=True) for g in (byte >> 4, byte & 15)][:spec["count"]-1]
+    if len(gaps) + 1 != spec["count"] or gaps.count(15) != len(spec["breaks"]):
+        raise ValueError("Analogs calendar")
+    return str(date.fromisoformat(spec["start"]) + timedelta(days=sum(g for g in gaps if g < 15) + sum(spec["breaks"])))
+
+
 def paths_ahead(market, fetch):
     """The Analogs tab's own default: five closest past 120-session paths, and their next 60 sessions."""
     doc = json.loads(fetch(ANALOGS + market + ".json"))
     data = doc["data"]
     refs = data["groups"]["120"]["vol"]["60"]["refs"][:5]
     moves = [data["traces"][str(r[0])]["legs"][0]["moves"]["60"] for r in refs]
-    return (sum(m > 0 for m in moves), doc["cutoff"][:10]) if len(moves) == 5 and len(data["legs"]) == 1 else None
+    return (sum(m > 0 for m in moves), last_date(data["dates"])) if len(moves) == 5 and len(data["legs"]) == 1 else None
 
 
 def company(market, side, running):
