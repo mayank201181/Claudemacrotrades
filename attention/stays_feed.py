@@ -144,23 +144,25 @@ def collect(markets, now):
 
 
 def basket(now):
-    """[(date, level)] of our dollar basket at 16:00 New York, up = stronger dollar. All legs or nothing."""
-    due, legs = str(last_close(now)), {}
-    for pair, weight in BASKET.items():
-        leg = legs[pair] = {}
+    """[(date, level)] of our dollar basket at 16:00 New York, up = stronger dollar.
+
+    A day counts only if every currency has a quote from noon New York on (won, rupee and Taiwan dollar: from 08:00,
+    their own markets have shut by then). A missed day's move is in the next full one.
+    """
+    due, legs, last = str(last_close(now)), {}, {}
+    for pair in BASKET:
+        leg = {}
         for t, _, _, close in _yahoo(pair + "=X", "2y", "60m"):
             at = datetime.fromtimestamp(t, NY)
-            if at.weekday() < 5 and 12 <= at.hour < 16 and str(at.date())[5:] not in SHUT:
-                leg[str(at.date())] = close
-    level, out, last = 0.0, [], {}
-    for day in sorted(set().union(*legs.values())):
-        if day > due:
-            break
-        for pair, leg in legs.items():
-            if day in leg:
-                level += BASKET[pair] / 100 * math.log(leg[day] / last.get(pair, leg[day]))
-                last[pair] = leg[day]
-        if len(last) == len(BASKET):
+            if at.weekday() < 5 and at.hour < 16 and str(at.date())[5:] not in SHUT:
+                leg[str(at.date())] = at.hour, close
+        least = 8 if pair in ("USDKRW", "USDINR", "USDTWD") else 12
+        legs[pair] = {day: close for day, (hour, close) in leg.items() if hour >= least}
+    level, out = 0.0, []
+    for day in sorted(set.intersection(*map(set, legs.values()))):
+        if day <= due:
+            level += sum(w / 100 * math.log(legs[p][day] / last.get(p, legs[p][day])) for p, w in BASKET.items())
+            last = {p: legs[p][day] for p in BASKET}
             out.append((day, level))
     return out
 

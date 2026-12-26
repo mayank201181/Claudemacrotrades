@@ -223,3 +223,13 @@ def test_an_old_positioning_report_is_dated_in_the_sentence():
     assert "Speculators on 7 December, the latest report, were near their smallest net long" in stays.sentence(f)
     f["crowd"]["date"] = "2026-12-14"
     assert "Speculators are near" in stays.sentence(f)
+
+
+def test_a_basket_day_needs_every_currency(monkeypatch):
+    def feed(symbol, *_):
+        days = ["2026-12-21", "2026-12-22"] + ([] if symbol == "USDJPY=X" else ["2026-12-23"])
+        last = 9 if symbol == "USDINR=X" else 15
+        return [(datetime.fromisoformat(f"{d}T{h:02d}:00:00-05:00").timestamp(), 2, 1, 1.5) for d in days for h in range(last + 1)]
+    monkeypatch.setattr(stays_feed, "_yahoo", feed)
+    got = stays_feed.basket(datetime(2026, 12, 24, 3, tzinfo=UTC))
+    assert [d for d, _ in got] == ["2026-12-21", "2026-12-22"]          # no yen on the 23rd, so no basket that day
