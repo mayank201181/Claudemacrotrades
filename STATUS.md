@@ -2303,7 +2303,16 @@ a compliance view). Details in `docs/history.md`.
     flagged as a trade. Logged (latest.json = D12b + D12 + D11b + D11 + D10b; Research tab 31 runs, 148 scans).
     His rule 26 Dec: a finding with real trading potential is flagged until he taps Acknowledged (card held by the
     coordinator in the project chat); everything else only feeds the themes. In the daily task's stored prompt.
-    Open for Sun 27 Dec: strict test of the dollar from 31 Dec to 8 Jan; JGBs after past BoJ purchase cuts.
+    26 Dec, three layered or lead studies, all scope checked and recounted: C18 (prompt PR #1054, output draft PR #1057) dollar
+    over the year turn, odds of a fall cut from 72% to 62% by the regime, 50/50 after 31 Dec, his Acknowledged 13:08 SGT; C19
+    (PR #1055, output #1058) regional surveys no longer lead the ISM surprise since 2019, no lean for 5 and 7 Jan; C20 (PR
+    #1056, output #1060) next week's data, leans below consensus for Dallas and Chicago only, no rates pay-off.
+    Logged (latest.json starts with C20, C19, C18; Research tab 34 runs).
+    Standing since 26 Dec (his ask): a week-ahead leans brief every Sunday 17:41 SGT and a three-day check in the 08:13 run;
+    rules, state and next steps in project files codex/daily_procedure.md, scores in codex/leans_log.csv. His bar for cards:
+    the takeaway must go beyond what a trader would guess.
+    Open for Sun 27 Dec: strict test of EURAUD into 8 Jan; C21 payrolls, unemployment, earnings; JGBs after past BoJ purchase
+    cuts; first brief by 18:30 SGT. Mon 28 Dec: C22 CPI and GDP.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
