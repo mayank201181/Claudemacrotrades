@@ -31,7 +31,7 @@ function load(url, session, storage = {}) {
     auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session } }) },
   }) };
   w.MacroDeskTrend = { render() {} }; w.MacroDeskMiltonBerg = { render() {} };
-  for (const k of ['Alt', 'Analogs', 'AsiaFlows', 'AttentionTab', 'Cftc', 'Countries', 'Drivers', 'History', 'Hybrid', 'Milton', 'Positioning', 'Research', 'Seasonality', 'Technicals', 'Vol']) w['MacroDesk' + k] = { render() {}, unmount() {} };
+  for (const k of ['Alt', 'Analogs', 'AsiaFlows', 'AttentionTab', 'Cftc', 'Countries', 'Drivers', 'History', 'Hybrid', 'Milton', 'Positioning', 'Seasonality', 'Studies', 'Technicals', 'Vol']) w['MacroDesk' + k] = { render() {}, unmount() {} };
   w.eval(app);
   return { dom, w, d, calls, errors };
 }
