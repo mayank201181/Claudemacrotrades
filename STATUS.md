@@ -2296,6 +2296,14 @@ a compliance view). Details in `docs/history.md`.
     D11b 25 Dec (his ask: test the record leveraged-fund short in 10-year futures; prompt PR #999, output draft PR #1004,
     scope checked, recounted): grade D, rejected. Original 7/8 holds, fresh evidence 8/25 the other way. Positioning is
     neutral for ZN and ZF. Logged (Research tab 29 runs, 137 scans); 17% of the weekly limit left at 11:31 SGT.
+    D12 26 Dec (eight topics, prompt PR #1040, output draft PR #1050, scope checked, one count recounted): run 09:46 to 10:45
+    SGT once the owner's Mac was awake; 83 of 117 checklist lines done, 31 partial, 3 not done. D12b (strict test of three
+    items, prompt PR #1051, output draft PR #1052, scope checked) 10:49 to 11:22 SGT, 19 of 21 checks complete: ISM
+    manufacturing misses and the 10-year yield B, Thai trade deficits and USDTHB C, December Brent and Nifty D. Nothing
+    flagged as a trade. Logged (latest.json = D12b + D12 + D11b + D11 + D10b; Research tab 31 runs, 148 scans).
+    His rule 26 Dec: a finding with real trading potential is flagged until he taps Acknowledged (card held by the
+    coordinator in the project chat); everything else only feeds the themes. In the daily task's stored prompt.
+    Open for Sun 27 Dec: strict test of the dollar from 31 Dec to 8 Jan; JGBs after past BoJ purchase cuts.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
