@@ -3087,8 +3087,8 @@ a compliance view). Details in `docs/history.md`.
     any tab in a row shows on its group button. Code looking up a tab button must query `#mainTabs` and `.subtabs`.
     STUDIES (27 Dec 2026; owner's ask, thread "Collect all studies in one tab", PR #1117) took the place of the Research
     sub-tab: inner tabs Codex, Gemini, Opus, each study with what was studied and its takeaway, full findings behind a
-    tap. 110 studies loaded (66, 21, 23). Data, fields and how new ones land: `docs/studies.md`. C29 and C33 are shown as
-    not yet recounted by us; add their full findings when they are.
+    tap. 110 studies loaded (66, 21, 23). Data, fields and how new ones land: `docs/studies.md`. Live 27 Dec, 05:50 SGT;
+    not yet seen on the live page with his sign-in, only with the same data in a local copy.
     Trades: ITD | YTD | Trades | Others; Trades shows the status chips directly, Others holds Not entered, Study leads,
     Armed, Washout watch, Book check and Odds board. Phone tab rows tighter (14px).
 127. **Trades columns sortable (21 Dec 2026 SGT; owner's ask, same thread).** Every Entered-table header sorts
