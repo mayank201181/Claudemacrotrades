@@ -3758,6 +3758,12 @@ a compliance view). Details in `docs/history.md`.
   before good to know in each, can miss last; three fresh readers rank the whole day and Opus sees their lists after its own order;
   the ten struck rules are out of its texts (old ones in project files gemini_race/antigravity/roles/before_rules_review_25dec/).
   OPEN: first real run tonight, check on Sat 26 Dec whether the lighter texts hold up.
+    25 AND 26 DEC, HYBRID PAGE (Antigravity reads, Opus writes; how-to in project files `gemini_race/antigravity/roles/README.md`):
+    a last look at the largest market moves; finished desk studies may stand inside a theme (his yes 25 Dec 21:57 SGT); a daily
+    05:00 backup start in Antigravity, Gemini Pro (his card yes 17:25). SAT 26 AND SUN 27 DEC he starts Claude Duet at 08:45 and Duet
+    writes and mails the page, no Opus writer in the thread (his words 25 Dec 21:56). Sat 26 Dec worked: reading done 08:16 SGT,
+    mail 09:42, dashboard 09:49, 154 entries. OPEN: Sunday's comparison with the page GPT Astra writes from the same notes; who writes
+    from Mon 28 Dec; Mon 28 Dec compare Antigravity's show lists with the Gemini and Opus digests; the backup start has never run.
 
 141. **Rules review (25 Dec 2026 SGT; owner's ask 13:56 SGT, six answers 14:20 to 14:47 SGT, thread "Review all our existing
     rules").** Every rule behind the three themes pages and the old Takeaways was listed for the owner; the list is in project files
