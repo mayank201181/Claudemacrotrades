@@ -5,6 +5,7 @@ market horizons are independent. No post-print move enters the lean engine.
 """
 from __future__ import annotations
 
+import argparse
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -12,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from markets_data import build, csv_out
-from markets_sources import (D, H, EVENTS, LAST, NY, chart_jobs, fetch, hour_jobs,
+from markets_sources import (D, H, ROOT, EVENTS, LAST, NY, TABLES, chart_jobs, fetch, hour_jobs,
                             manifest, sources)
 
 ZONES = {'jp': 'Asia/Tokyo', 'cn': 'Asia/Shanghai', 'in': 'Asia/Kolkata',
@@ -95,10 +96,17 @@ def hour(src, t, asset, extra=None):
                 prev_name if before is not None else '')
 
 
+def close_info(asset, horizon):
+    if asset not in FX:
+        return CLOSE[asset]
+    if horizon == '15:30 IST':
+        return 'Asia/Kolkata', '15:30'
+    return NY, '12:00' if horizon == 'noon NY' else '17:00'
+
+
 def daily(src, t, asset, horizon, local_zone):
     """Session on D0 or D+1 by local release clock. Exclude skipped FX marks."""
-    market, hm = ((NY, '12:00' if horizon == 'noon NY' else '17:00')
-                  if asset in FX else CLOSE[asset])
+    market, hm = close_info(asset, horizon)
     label = local_day(t, market)
     if clock(label, market, hm) <= t:
         label += D
@@ -117,7 +125,7 @@ def daily(src, t, asset, horizon, local_zone):
         d, e = x.index[j - 1], x.index[j]
         if (e - d).days > 7:
             return np.nan
-        if asset in FX and horizon == 'close':
+        if asset in FX and horizon in ('close', '15:30 IST'):
             between = pd.bdate_range(d + D, e - D)
             if any(day.strftime('%m-%d') not in ('01-01', '12-25') for day in between):
                 return np.nan
@@ -171,17 +179,38 @@ def load_events(file=EVENTS):
     return x.sort_values(KEYS + ['model']).reset_index(drop=True)
 
 
+def disputed_clocks():
+    """Quarantine conflicting first-hour clocks, keeping uncontested dates."""
+    bad = pd.read_csv(TABLES / 'exceptions.csv')
+    bad['time_utc'] = pd.to_datetime(bad.time_utc, format='mixed', utc=True, errors='coerce')
+    alt = bad.decision.str.extract(r'\balt (\d{4}-\d{2}-\d{2}T[^, ]+)', expand=False)
+    bad['alt_utc'] = pd.to_datetime(alt, format='mixed', utc=True, errors='coerce')
+    bad = bad.loc[(bad.time_utc - bad.alt_utc).abs() > pd.Timedelta(minutes=15)]
+    csv_out(bad[['series', 'time_utc', 'alt_utc', 'source']], 'disputed')
+    return set(zip(bad.series, bad.time_utc))
+
+
 def ledger(x, tapes, extra):
+    disputed = disputed_clocks()
     unique = x[KEYS + ['surprise', 'sd']].drop_duplicates(KEYS)
     unique['country'] = unique.release.str[:2]
     unique['side'] = [side(r.surprise, r.sd) for r in unique.itertuples()]
     unique['local'] = [local_day(r.time_utc, ZONES[r.country]) for r in unique.itertuples()]
+    # A calendar report with no usable forecast still disqualifies its date
+    # as an ordinary control. Do not count such a report as a surprise.
+    dates = pd.read_csv(ROOT / '.cache/events.csv', usecols=['release', 'time_utc', 'actual'])
+    dates['time_utc'] = pd.to_datetime(dates.time_utc, utc=True, format='mixed')
+    dates = dates[dates.actual.notna() & dates.time_utc.lt(LAST)].copy()
+    dates['country'] = dates.release.str[:2]
+    dates['local'] = [local_day(r.time_utc, ZONES[r.country]) for r in dates.itertuples()]
     rows = []
     for country, data in unique.groupby('country'):
         zone = ZONES[country]
-        exclude = set(data.local)
-        stamps = pd.DatetimeIndex(data.time_utc).unique().sort_values()
-        releases = list(data.drop_duplicates(['release', 'time_utc']).itertuples())
+        all_dates = dates.loc[dates.country == country]
+        exclude = set(all_dates.local)
+        stamps = pd.DatetimeIndex(all_dates.time_utc).unique().sort_values()
+        releases = list(all_dates.drop_duplicates(['release', 'time_utc']).itertuples())
+        calendar = {day: list(g.itertuples()) for day, g in all_dates.groupby('local')}
         # Discuss co-prints without attributing the same response twice.
         day_groups = {day: list(g.itertuples()) for day, g in data.groupby('local')}
         for r in data.itertuples():
@@ -189,11 +218,13 @@ def ledger(x, tapes, extra):
             for (asset, horizon), feeds in tapes.items():
                 if asset not in ASSETS[country]:
                     continue
+                if horizon == '60m' and (r.release, r.time_utc) in disputed:
+                    continue
                 obs, ctrl = paths_for(r.time_utc, asset, horizon, feeds, zone, exclude, stamps, extra)
                 if obs is None:
                     continue
                 if horizon == '60m':
-                    other = [p for p in day_groups[r.local] if p.release != r.release
+                    other = [p for p in calendar[r.local] if p.release != r.release
                              and abs(p.time_utc - r.time_utc) < H]
                 else:
                     other = [p for p in releases if p.release != r.release and obs.start < p.time_utc < obs.stop]
@@ -207,19 +238,34 @@ def ledger(x, tapes, extra):
                 intraday = horizon == '60m'
                 def mark(stamp):
                     return stamp.isoformat() if intraday else str(stamp.tz_convert(
-                        NY if asset in FX else CLOSE[asset][0]).date())
+                        close_info(asset, horizon)[0]).date())
+                # Supplemental timing audit for the Chicago 09:45 clock.
+                extra_clock = {}
+                if r.release == 'us_chicago' and intraday and asset in ('TY', 'DX'):
+                    src = feeds[0]
+                    for label, window in [('event', obs), ('control', ctrl)]:
+                        if window and np.isfinite(window.pre) and window.pre_src == src.name:
+                            p = src.price
+                            end = window.start
+                            split = end - pd.Timedelta(minutes=5)
+                            extra_clock[label + '_55'] = move(asset, p[end - H], p[split])
+                            extra_clock[label + '_5'] = move(asset, p[split], p[end])
                 rows.append(dict(release=r.release, time_utc=r.time_utc, benchmark=r.benchmark,
                     asset=asset, horizon=horizon, unit=UNITS.get(asset, '%'),
                     polarity=sign_for(r.release, asset), local_date=str(r.local.date()), holiday=holiday,
                     group=r.side, other_releases=','.join(labels), co_state=companion, tape=obs.src,
                     start=mark(obs.start), end=mark(obs.stop), change=obs.value, pre=obs.pre, pre_tape=obs.pre_src,
                     ordinary_start=mark(ctrl.start) if ctrl else '', ordinary_end=mark(ctrl.stop) if ctrl else '',
-                    ordinary=ctrl.value if ctrl else np.nan))
+                    ordinary=ctrl.value if ctrl else np.nan, **extra_clock))
     df = pd.DataFrame(rows).sort_values(KEYS + ['asset', 'horizon']).reset_index(drop=True)
     assert not df.duplicated(KEYS + ['asset', 'horizon']).any()
     assert df.change.notna().all()
-    csv_out(df, 'events')
-    return df
+    # Preserve the original survey and seasonal panels. Also record windows
+    # without a forecast for the calendar-only holiday comparison.
+    unquoted = df.benchmark.eq('no_forecast')
+    csv_out(df.loc[unquoted], 'without_survey')
+    csv_out(df.loc[~unquoted], 'events')
+    return df.loc[~unquoted]
 
 
 def stats(v, prefix):
@@ -279,13 +325,53 @@ def conditioned(df, x):
     csv_out(pd.DataFrame(rows), 'leans')
 
 
+def unquoted_dates():
+    dates = pd.read_csv(ROOT / '.cache/events.csv')
+    dates['time_utc'] = pd.to_datetime(dates.time_utc, utc=True, format='mixed')
+    take = dates.actual.notna() & dates.time_utc.lt(LAST) & dates.consensus.isna()
+    return dates.loc[take, ['release','time_utc']].assign(benchmark='no_forecast',
+                                                          surprise=np.nan, sd=np.nan)
+
+
+def calendar_comparison(outcomes):
+    # Calendar effects do not require a forecast. Use one copy per print.
+    added = pd.read_csv(TABLES / 'market_without_survey.csv', parse_dates=['time_utc'])
+    check = added.merge(unquoted_dates()[KEYS], how='left', on=KEYS, indicator=True)
+    assert check._merge.eq('both').all() and added.group.eq('unclassified').all()
+    all_dates = pd.concat([outcomes[outcomes.benchmark.eq('consensus')], added], ignore_index=True)
+    grouping = [c for c in MARKET if c != 'benchmark']
+    assert not all_dates.duplicated(grouping + ['time_utc']).any()
+    rows = []
+    for key, g in all_dates.groupby(grouping, sort=True):
+        row = dict(zip(grouping, key))
+        for label, part in [('holiday', g[g.holiday]), ('other', g[~g.holiday])]:
+            row.update(stats(part.change, label))
+            row.update(stats(part.ordinary, label + '_ordinary'))
+            row.update(stats(part[part.ordinary.notna()].change, label + '_matched'))
+            row[label + '_no_survey_n'] = int(part.benchmark.eq('no_forecast').sum())
+        rows.append(row)
+    csv_out(pd.DataFrame(rows), 'holiday')
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--from-ledger', action='store_true',
+                        help='replay the published event changes without rolling vendor feeds')
+    args = parser.parse_args()
     x = load_events()
-    jobs = {**sources(), **hour_jobs(), **chart_jobs(x)}
-    fetch(jobs)
-    manifest(jobs)
-    tapes, extra = build(jobs)
-    outcomes = ledger(x, tapes, extra)
+    if not args.from_ledger:
+        dates = pd.concat([x[KEYS + ['surprise', 'sd']], unquoted_dates()], ignore_index=True)
+        jobs = {**sources(), **hour_jobs(), **chart_jobs(dates)}
+        fetch(jobs)
+        manifest(jobs)
+        tapes, extra = build(jobs)
+        ledger(dates, tapes, extra)
+    # Summaries always use precisely the stored changes, including rounding.
+    outcomes = pd.read_csv(TABLES / 'market_events.csv', parse_dates=['time_utc'])
+    joined = outcomes.merge(x.drop_duplicates(KEYS), how='left', on=KEYS, validate='many_to_one')
+    assert joined.model.notna().all()
+    assert joined.group.eq([side(a, b) for a, b in zip(joined.surprise, joined.sd)]).all()
+    calendar_comparison(outcomes)
     summary(outcomes)
     conditioned(outcomes, x)
 

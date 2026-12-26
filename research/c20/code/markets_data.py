@@ -5,11 +5,12 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 import re
+import zipfile
 
 import numpy as np
 import pandas as pd
 
-from markets_sources import CACHE, D, H, LAST, NY, PIN, TABLES, chart_rows
+from markets_sources import AUSSIE, CACHE, H, LAST, NY, PIN, TABLES, chart_rows
 
 UTC = 'UTC'
 BANDS = {'JPY': (40, 300), 'AUD': (.2, 2), 'CNH': (3, 15), 'Copper CFD': (.5, 15)}
@@ -177,6 +178,72 @@ def duka(asset, width, jobs, audit):
     return Tape('Dukascopy ' + asset + f' {width}m', x, width)
 
 
+def aud_archive():
+    """Early BID backup. Read only known CSV members and explicit UTC offsets."""
+    pieces = []
+    with zipfile.ZipFile(CACHE / AUSSIE.replace('/', '_')) as archive:
+        for year in range(2010, 2013):
+            file = f'5M/AUDUSD_Candlestick_5_M_BID_01.01.{year}-31.12.{year}.csv'
+            with archive.open(file) as handle:
+                x = pd.read_csv(handle)
+            ts = x.pop('Local time')
+            assert ts.str[-8:].isin(['GMT-0400', 'GMT-0500']).all()
+            wall = pd.to_datetime(ts.str[:19], format='%d.%m.%Y %H:%M:%S')
+            opening = wall.dt.tz_localize('UTC') + pd.to_timedelta(ts.str[-4:-2].astype(int), unit='h')
+            x.index = opening + pd.Timedelta(minutes=5)
+            active = (x.Volume > 0) & x.Close.between(x.Low, x.High) & x.Close.between(*BANDS['AUD'])
+            pieces.append(x.loc[active, 'Close'])
+    p = pd.concat(pieces).sort_index()
+    return p[~p.index.duplicated(keep=False)]
+
+
+def five_second_archive(asset):
+    """Gap cover only. Fold timestamped UTC bars to exact 5m end labels.
+
+    A five-second observation at the release enters the post-print interval.
+    Require observations in all 13 five-minute buckets in exact(). The vendor
+    does not specify the quote side. Never mix levels across sources.
+    """
+    blocks = []
+    for file in sorted(PIN):
+        if not file.startswith('data/USD_' + asset + '/'):
+            continue
+        year = int(file[-8:-4])
+        x = pd.read_csv(CACHE / file.replace('/', '_'), compression='zip',
+                        usecols=['utc', 'low', 'high', 'close', 'volumn'])
+        epoch = x.utc.to_numpy(dtype='int64')
+        assert (x.utc == epoch).all() and (epoch % 5 == 0).all() and (np.diff(epoch) > 0).all()
+        low, high = BANDS[asset]
+        good = (x.close.between(x.low, x.high) & (x.low >= low) & (x.high <= high) & (x.volumn > 0))
+        bucket = (epoch // 300 + 1) * 300
+        last = np.r_[bucket[:-1] != bucket[1:], True]
+        t = pd.to_datetime(bucket[last], unit='s', utc=True)
+        c = pd.Series(x.close.where(good).to_numpy()[last], index=t)
+        blocks.append(c.loc[(c.index - pd.Timedelta(minutes=5)).year == year])
+    return pd.concat(blocks).sort_index()
+
+
+def archive_check(asset, hourly, direct, rows):
+    q = aud_archive() if asset == 'AUD' else five_second_archive(asset)
+    # Hourly clock validation across the historical overlap. Check exact 5m
+    # alignment against the denser later overlap as a second test.
+    for width, ref in ((60, hourly), (5, direct)):
+        delta = pd.Timedelta(minutes=width)
+        local = q[q.index.minute % width == 0]
+        results = {}
+        for offset in (0, -width, width):
+            sample = pd.concat([local.shift(freq=pd.Timedelta(minutes=offset)), ref.price],
+                               join='inner', axis=1).dropna()
+            change = sample.diff().loc[sample.index.to_series().diff().eq(delta)]
+            rho = change.corr().iloc[0, 1]
+            rows.append(dict(asset=asset + ' archive', reference='Dukascopy ' + str(width) + 'm',
+                             zone='UTC', shift_unit='min', shift=offset, n=len(change), corr=rho))
+            results[offset] = rho
+        assert results[0] > .5 and results[0] > max(abs(results[-width]), abs(results[width]))
+    name = 'BID archive AUD 5m' if asset == 'AUD' else 'UTC 5s archive ' + asset + ' to 5m'
+    return Tape(name, q, 5)
+
+
 def ny_close(tape):
     q = tape.price.tz_convert(NY)
     v = q.loc[(q.index.hour == 17) & (q.index.minute == 0) & (q.index.dayofweek < 5)]
@@ -208,12 +275,23 @@ def build(jobs):
         tapes[key, '60m'] = [yahoo(key + '=X', '5m'), hourly]
         tapes[key, 'close'] = [ny_close(hourly)]
         tapes[key, 'noon NY'] = [fed(code)]
+        if key == 'INR':
+            # Supplement only. The 15:30 local mark coincides with the Nifty
+            # cut and precedes a 16:00 IIP, so require the following session.
+            mark = hourly.price.tz_convert('Asia/Kolkata')
+            mark = mark[(mark.index.hour == 15) & (mark.index.minute == 30)
+                        & (mark.index.dayofweek < 5)]
+            mark.index = mark.index.tz_localize(None).normalize()
+            tapes[key, '15:30 IST'] = [Tape('INR=X 1h India 15:30', mark)]
     for key in ('JPY', 'AUD', 'CNH', 'Copper CFD'):
         bars = [duka(key, n, jobs, audit) for n in (5, 1)]
         tapes[key, '60m'] = [x for x in bars if x is not None]
         if key != 'Copper CFD':
             hourly = duka(key, 60, jobs, audit)
             tapes[key, 'close'] = [ny_close(hourly)] if hourly is not None else []
+            archive = archive_check(key, hourly, bars[0], clocks)
+            tapes[key, '60m'].append(archive)
+            tapes[key, 'close'].append(ny_close(archive))
             if key == 'CNH':
                 # Separate complete windows only. Never bridge quote sources.
                 tapes[key, 'close'].append(ny_close(yahoo('CNH=X', '1h')))

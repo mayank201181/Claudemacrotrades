@@ -35,7 +35,19 @@ GIT = 'https://api.github.com/repos/'
 FUT = 'nl2992/MATH5360_Final_Project/contents/data/'
 WILDER = 'DexWilder/algo-lab/contents/data/processed/'
 CARVER = 'robcarver17/pysystemtrade/contents/data/futures/'
+FIVE = 'xinlut/fx_dataset/contents/'
+AUSSIE = 'AUDUSD/AUDUSD%20(2007-2023)%20Timeframe%20(5M-H-D-W-M).zip'
 PIN = {
+    AUSSIE: ('EPSOFT/Database-Currency-Pair/contents/', 'd34d6497b2fcf9e2f1b6ea13fd2ed22f4ad708ea', '5e03351a53cb74c42d23d53b1617cbd485e3925d0893a62eb4f09b3ee949e7bc'),
+    'data/USD_CNH/USD_CNH_S5_2013.zip': (FIVE, '9f0c71614109c2ec64649dc5fac4be82be950b93', 'c11086b2b15a455f67ccf94da9d5ad9ed8d9e3bbbf6ac2f1b9fc99bae3b6853c'),
+    'data/USD_CNH/USD_CNH_S5_2014.zip': (FIVE, '9f0c71614109c2ec64649dc5fac4be82be950b93', '681fafaf88bb7abccebd75612f324988067743aee465443ef743b01e0840cf8f'),
+    'data/USD_CNH/USD_CNH_S5_2015.zip': (FIVE, '9f0c71614109c2ec64649dc5fac4be82be950b93', 'a334e8e7569e46c603d9136e62541dd675be38eb74dc280f96c9b7091761a9b2'),
+    'data/USD_JPY/USD_JPY_S5_2007.zip': (FIVE, '9f0c71614109c2ec64649dc5fac4be82be950b93', '081dc96e7b07bdc34d6dba9c3a427f81c8b226eaa20eb26328e893ced392dbf7'),
+    'data/USD_JPY/USD_JPY_S5_2008.zip': (FIVE, '9f0c71614109c2ec64649dc5fac4be82be950b93', '8398e9bd42b48663681a0b4e34e6032635bc5b048954417c9ba99387c42527b0'),
+    'data/USD_JPY/USD_JPY_S5_2009.zip': (FIVE, '9f0c71614109c2ec64649dc5fac4be82be950b93', 'bb951f61d6dddba78d56248a5a3576cbe979f70c2aedbcd5c37e65a92c657923'),
+    'data/USD_JPY/USD_JPY_S5_2010.zip': (FIVE, '9f0c71614109c2ec64649dc5fac4be82be950b93', 'c0a285fd7a49fb9aeaec8499338c5ccf0118fc66f45d00786eb278698ea43120'),
+    'data/USD_JPY/USD_JPY_S5_2011.zip': (FIVE, '9f0c71614109c2ec64649dc5fac4be82be950b93', '8629d1fbb392f92bc285a164a47707d0eef873def6bee2e31fa5958b8f318b2f'),
+    'data/USD_JPY/USD_JPY_S5_2012.zip': (FIVE, '9f0c71614109c2ec64649dc5fac4be82be950b93', '20a6af4b5fde81cb3f6450448c74e5172aed36d389642abfd39864847c5dde4f'),
     'TY-5minHLV.csv': (FUT, '51afcb113e2139577df1b1408463231b2e1e0eaf', 'f27735447d748b6602fcd478d486ec6a3d81a1bd9cba9adadb9acfe825096a79'),
     'DX-5minHLV.csv': (FUT, '51afcb113e2139577df1b1408463231b2e1e0eaf', '2580ac396396439ebc17bc8a02d5945c232982debeb39708de9903d4d60dd2f8'),
     'ZN_5m.csv': (WILDER, '3d4a27fdb14982ba25fee2dac2f05a0a071eba83', '4cb7d2552028d278bb023b977fcdfeb2b2a924d04395c8a4e78b5f1f64cfdaf0'),
