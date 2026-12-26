@@ -1,3 +1,6 @@
 __pycache__/
 tests/node_modules/
 site/node_modules/
+# Local market-history replay caches can contain complete price paths.
+*.pkl
+*.pickle
