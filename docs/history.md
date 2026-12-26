@@ -33,6 +33,13 @@ the stretched market and not to the release.
 
 Data trap: Yahoo's daily FX rows sit a day late and the lag changed over the years, so they were not used.
 
+The page itself went live the same night on his yes (22:01 SGT, PR #1090, Codex: four findings, all about marking old data, fixed).
+He then asked for the missing Asian countries and for the season to be explained. The release days of Indonesia, Malaysia,
+the Philippines, Singapore, Korea, Thailand and India now come from the IMF's release calendars, and the season is counted from the
+day of the event, with its dates printed, never from the day the page is opened. CHECKED on the
+live edition of 22:33 SGT: all nine sources in; gold over the five sessions from 30 December rose in 9 of the past 10 years and KOSPI
+moves about 2.14% on an ordinary day, both counted again from raw closes; 390 px and desktop pictures looked at.
+
 ### 25 Dec 2026: the live Grok tab
 
 The owner asked for every Grok email of the day on the dashboard as it arrives, newest first, in a small main tab after Movers,
