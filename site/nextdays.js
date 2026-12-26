@@ -92,7 +92,7 @@
   function market(m, d) {
     const now = d.markets[m.m], row = node('div', 'nd-market'), who = node('div'), size = node('div'), facts = node('div');
     who.append(node('b', '', now?.name || m.m));
-    if (now) who.append(node('div', now.late ? 'small warn' : 'small muted', (now.late ? 'last close only ' : 'close of ') + date(now.last)));
+    if (now) who.append(node('div', now.late ? 'small warn' : 'small muted', `close of ${date(now.last)}` + (now.late ? `, stale by ${many(now.late, 'session', 'sessions')}` : '')));
     const bar = node('div', 'nd-bar'), fill = node('i'), mid = node('u');
     fill.style.width = Math.min(100, m.est * 50) + '%';
     bar.setAttribute('role', 'img');
@@ -200,7 +200,9 @@
 
   function stamp(meta, d) {
     const old = (Date.now() - Date.parse(d.built_at)) / HOUR, gaps = Object.entries(d.sources).filter(([, v]) => v !== 'ok').map(([k, v]) => `${k} ${v}`);
-    meta.textContent = 'Built ' + when(d.built_at) + (old > MAX_HOURS ? ` · STALE (${Math.floor(old)}h old)` : '') + (gaps.length ? ' · ' + gaps.join('; ') : '');
+    const words = meta.querySelector('.nd-built') || node('span', 'nd-built');
+    if (!words.isConnected) meta.replaceChildren(words);        // the button for a newer edition stays beside it
+    words.textContent = 'Built ' + when(d.built_at) + (old > MAX_HOURS ? ` · STALE (${Math.floor(old)}h old)` : '') + (gaps.length ? ' · ' + gaps.join('; ') : '');
     meta.className = old > MAX_HOURS || gaps.length ? 'small warn' : 'small muted';
   }
 
@@ -210,6 +212,7 @@
     const d = await load();
     if (!live()) return;
     draw(box, d);
+    meta.replaceChildren();
     stamp(meta, d);
     let busy = false;
     const look = async () => {
@@ -219,12 +222,11 @@
       try {
         const got = await load();
         if (!live() || got.built_at === d.built_at || meta.querySelector('button')) return;
-        stamp(meta, d);
         const b = node('button', 'ghost', 'Show the edition of ' + when(got.built_at));
         b.type = 'button';
         b.onclick = () => render(box, meta, live);
         meta.append(' ', b);
-      } catch { if (live()) stamp(meta, d); } finally { busy = false; }
+      } catch { /* the age below says it */ } finally { busy = false; if (live()) stamp(meta, d); }
     };
     const timer = setInterval(look, 10 * 60e3);
     document.addEventListener('visibilitychange', look);

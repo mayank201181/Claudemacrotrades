@@ -118,10 +118,36 @@ def test_facts_name_the_extreme_the_pace_and_the_rare_stay():
     assert str(round(up[-1], 2)) not in json.dumps(hot)
 
 
-def test_a_close_two_weekdays_old_is_marked_and_christmas_does_not_count():
+def test_every_missed_close_is_marked_and_christmas_does_not_count():
     calm = [100 + math.sin(i / 3) for i in range(300)]
     assert "late" not in M.describe("X", *bars(calm, date(2026, 12, 24)), NOW)
     assert M.describe("UK2Y", *bars(calm, date(2026, 12, 17)), NOW)["late"] == 5
+    assert M.describe("USDCAD", *bars(calm, date(2026, 12, 23)), NOW)["late"] == 1
+
+
+def test_a_local_holiday_is_not_a_missed_close():
+    pytest.importorskip("exchange_calendars")
+    zurich, tokyo, dollar = B.trading("SMI"), B.trading("JP10Y"), B.trading("USDCAD")
+    eve = date(2026, 12, 24)
+    assert (zurich(eve), tokyo(eve), dollar(eve)) == (False, True, True)
+    assert not dollar(date(2026, 12, 25)) and B.trading("SG2Y")(date(2028, 1, 5))     # beyond the library: counts
+
+
+def test_an_expired_attention_row_is_left_out(tmp_path):
+    def read(url, *_):
+        if "desk_attention.json" not in url:
+            return feeds()(url)
+        return json.dumps(dict(built_at="2026-12-26T06:20:00+08:00", rows=[
+            dict(id="EURUSD", tab="technicals", signal="EXTREME LOW", label=f"EURUSD · {n}", stale=False, x=dict(stale_after=end))
+            for n, end in (("Old bar", "2026-12-26T14:00:00Z"), ("Live bar", "2026-12-26T18:00:00Z"))]))
+    text = json.dumps(B.build(NOW, read, closes, lambda now, days: [], tmp_path, 0)["markets"]["EURUSD"])
+    assert "Live bar" in text and "Old bar" not in text
+
+
+def test_closes_that_are_mostly_behind_are_named(tmp_path):
+    def old(markets, now):
+        return {m: bars([100 + math.sin(i / 3) for i in range(300)], date(2026, 12, 22)) for m in markets}
+    assert B.build(NOW, feeds(), old, lambda now, days: [], tmp_path, 0)["sources"]["closes"].startswith("behind for ")
 
 
 def test_pace_matches_a_plain_count():

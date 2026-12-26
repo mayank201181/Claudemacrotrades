@@ -21,7 +21,8 @@ async function run(browser, width, dark) {
     await page.evaluate(([d, now]) => {
       window.clock = now;
       Date.now = () => window.clock;
-      window.fetch = async () => ({ok: true, json: async () => d});
+      window.edition = d;
+      window.fetch = async () => ({ok: true, json: async () => window.edition});
       MacroDeskAttentionTab.render(document.querySelector('main'), {active: () => true});
     }, [doc, clock]);
     await page.waitForSelector('.nd-lead');
@@ -50,6 +51,22 @@ async function run(browser, width, dark) {
   assert.doesNotMatch(await page.textContent('main'), /undefined|NaN|null|Invalid/);
   await start(built + 22 * 3600e3);
   assert.match(await page.textContent('.toolbar'), /STALE \(22h old\)/);
+  // Left open: the age is written again on every look, with the same edition and beside the button for a newer one.
+  await start(built + 6e4);
+  const look = change => page.evaluate(async x => {
+    window.clock = x.clock;
+    if (x.built) window.edition = {...window.edition, built_at: x.built};
+    document.dispatchEvent(new Event('visibilitychange'));
+    await new Promise(r => setTimeout(r, 50));
+    return document.querySelector('.toolbar').textContent;
+  }, change);
+  assert.doesNotMatch(await look({clock: built + 36e5}), /STALE/);
+  assert.match(await look({clock: built + 20.5 * 36e5}), /STALE \(20h old\)$/);
+  const newer = new Date(built + 21 * 36e5).toISOString();
+  assert.match(await look({clock: built + 21 * 36e5 + 6e4, built: newer}), /STALE \(21h old\).*Show the edition of/);
+  assert.match(await look({clock: built + 23 * 36e5}), /STALE \(23h old\).*Show the edition of/);
+  await page.click('.toolbar button:has-text("Show the edition of")');
+  await page.waitForFunction(() => !/STALE|Show the edition/.test(document.querySelector('.toolbar').textContent));
   assert.deepEqual(errors, []);
   await page.close();
 }

@@ -25,7 +25,25 @@ EXCHANGE = {"New York": "XNYS", "Toronto": "XTSE", "London": "XLON", "Frankfurt"
             "Zurich": "XSWX", "Stockholm": "XSTO", "Oslo": "XOSL", "Tokyo": "XTKS", "Shanghai": "XSHG", "Hong Kong": "XHKG",
             "Seoul": "XKRX", "Taipei": "XTAI", "Mumbai": "XBOM", "Jakarta": "XIDX", "Manila": "XPHS", "Bangkok": "XBKK",
             "Kuala Lumpur": "XKLS", "Singapore": "XSES", "Sydney": "XASX", "Wellington": "XNZE"}
+HOME = dict(JKSE="Jakarta", PSEI="Manila", SMI="Zurich", KOSPI="Seoul", KOSDAQ="Seoul", N225="Tokyo", TAIEX="Taipei",
+            HSI="Hong Kong", HSCEI="Hong Kong", ASX200="Sydney", SPX="New York", RTY="New York", US="New York", UK="London",
+            JP="Tokyo", AU="Sydney", CA="Toronto", SE="Stockholm", KR="Seoul", SG="Singapore")
 FRESH = timedelta(hours=30)
+
+
+def trading(market):
+    """day -> did this market trade? By its own exchange, so a local holiday is not a missed close. Every working day
+    counts for currencies and futures, and where the library cannot say."""
+    code = EXCHANGE.get(HOME.get(market[:2] if markets.is_yield(market) else market))
+    try:
+        import exchange_calendars as xc
+        book = xc.get_calendar(code) if code else None
+    except Exception:  # noqa: BLE001  a missing library may only make a close look later, never fresher
+        book = None
+
+    def on(day):
+        return book.is_session(str(day)) if book and day <= book.last_session.date() else calendar.workday(day)
+    return on
 
 
 def shut(now, days):
@@ -72,7 +90,8 @@ def table(now, closes, listed, vols):
     out = {}
     for market, (days, values) in closes.items():
         ids = {market, *markets.ATTENTION.get(market, ())}
-        row = markets.describe(market, days, values, now, [r for r in listed if re.split(r"[:_]W$|:", r["id"])[0] in ids])
+        row = markets.describe(market, days, values, now, [r for r in listed if re.split(r"[:_]W$|:", r["id"])[0] in ids],
+                               trading(market))
         vol = vols.get(markets.IMPLIED.get(market, market))
         if vol and row["unit"] == "%":
             # One-month implied volatility as the average one-day move it prices: sigma / sqrt(252) * sqrt(2 / pi).
@@ -128,7 +147,9 @@ def build(now, read=calendar.get, closes=markets.closes, closed=shut, folder="su
         if not fresh(doc["built_at"], now):
             state["Attention list"] = "more than a day old, left out"
             return []
-        return [r for r in doc["rows"] if not r.get("stale")]
+        # A four-hour or daily reading can expire after the morning list was written.
+        ends = [(r, (r.get("x") or {}).get("stale_after")) for r in doc["rows"] if not r.get("stale")]
+        return [r for r, end in ends if not end or datetime.fromisoformat(end.replace("Z", "+00:00")) > now]
 
     def seasonality():
         folder = calendar.DESK + "seasonality-data/"
@@ -142,7 +163,9 @@ def build(now, read=calendar.get, closes=markets.closes, closed=shut, folder="su
     lost = [markets.name(m) for m in need if m not in got]
     if len(lost) > len(need) / 2:
         raise SystemExit("Most closes failed: the last edition stays")
-    state["closes"] = "missing for " + ", ".join(lost) if lost else "ok"
+    late = sum("late" in m for m in got.values())
+    state["closes"] = ("missing for " + ", ".join(lost) if lost else
+                       f"behind for {late} of {len(got)} markets" if late > len(got) / 2 else "ok")
     return dict(version=1, built_at=stamp(now), until=stamp(now + timedelta(days=DAYS)), sources=state, shut=holidays,
                 markets=got, events=events(rows, types, got, season),
                 smaller=[dict(utc=stamp(r["t"]), country=r["country"], name=r["name"][:1].upper() + r["name"][1:],
