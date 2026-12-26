@@ -704,8 +704,11 @@ a compliance view). Details in `docs/history.md`.
     (16 of 16 pages each day, aggregator flashes set aside as the fix intends); both Mon 30 Nov Takeaways printed the
     "Exa:" footer and used the day's one H item (Korea's stock stabilisation fund capital call). 26 DEC: Exa out of credits (402) from about
     06:11 SGT; Asia and angle sweeps ran without it and said so; the Exa sweep's prompt now keeps the central banks'
-    free feeds and labels the gap instead of a one-line file. Open: a top-up is the owner's choice (the free USD 10 a
-    month returns on the 1st). Open only: R40 review
+    free feeds and labels the gap instead of a one-line file. TOPPED UP by the owner 26 Dec 09:20 SGT (auto recharge USD 10 at
+    a balance of USD 5). COST, measured that day: USD 0.007 a search, USD 0.001 a page; the four daily sweeps together 55 to 85
+    calls, about USD 14 to 18 a month. About USD 80 of the USD 100 paid on 26 Nov is not explained by them (the calls of threads and
+    helpers are not logged). Proposed, not decided: no Exa agent runs unless he asks, helpers use the built-in search first, the
+    sweeps stay as they are. A recharge within 3 days would mean another heavy user. Open only: R40 review
     27 Dec (revert if four weeks add no item the other inputs missed, or an Exa item reaches the email wrong).
 
 21. **Fable only on the Fable Macro Takeaways (21 Nov 2026, owner's ask: "use Fable mainly for that macro takeaways digest").**
@@ -3363,8 +3366,10 @@ a compliance view). Details in `docs/history.md`.
     (story list not built from Claude's pages alone), then a short check by code each day. ALLOWANCE: 75% used on 24 Dec 11:57, reset Wed 30 Dec
     22:00 SGT, a full run takes about 6 points (estimate), so not every morning fits. PAID USAGE IS ALLOWED for the daily steps since
     25 Dec 21:56 SGT (his words; before that it was not): no hold for it, no amount given, so runs stay lean; the meter is still read
-    before each start (`runs/METER.md`) and the first run that goes into paid usage is reported. On Sat 26 and Sun 27 Dec the Hybrid page
-    is written by Claude Duet, started by him at about 08:45, to save Opus; Opus alone stays paused to 30 Dec.
+    before each start (`runs/METER.md`) and the first run that goes into paid usage is reported. From Sat 26 to Wed 30 Dec the Hybrid page
+    is written by Claude Duet, which he starts himself, to save Opus (his words 25 Dec 21:56 and 26 Dec 09:54 SGT); Opus alone stays
+    paused to 30 Dec. CHECKED Sat 26 Dec 10:45 SGT: Hybrid and Carbon are on the dashboard with the five age groups and no labels, the
+    three Antigravity source lists are in place; one Hybrid story stood under 2nd day though its news was of Friday.
     Gemini: he picks one of Carbon, Neon and Pipeline Neon after 4 to 5 days in the new format.
     WHAT WAS READ (owner 10:42: "ensure tomorrow onwards everything is read to the end"). On 23 Dec 469 of 810: the rest were 274
     transcripts, 12 central bank and ministry pages, 54 web searches counted as sources and one overwritten digest. Now
