@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from technicals.feeds import OHLC, QUIET_HOURS, fill_quiet_hours
+from technicals.feeds import OHLC, QUIET_HOURS, fill_quiet_hours, fx_closed
 
 
 def frame(values):
@@ -38,3 +38,32 @@ def test_absent_sunday_open_rows_are_added_and_carried():
     assert pd.Timestamp("2026-12-12T12:00Z") not in out.index
     assert pd.Timestamp("2026-12-13T21:00Z") not in out.index
     assert len(out) == len(f) + 2
+
+
+def test_no_price_is_carried_into_a_day_with_no_fx_session():
+    # Yahoo EURUSD, 24-25 Dec 2026: last quote about 02:00 New York on Christmas Day, then empty rows or none at all.
+    idx = pd.date_range("2026-12-23T22:00Z", "2026-12-25T21:00Z", freq="h")
+    f = pd.DataFrame({k: 1.07 for k in OHLC}, index=idx)
+    f.loc["2026-12-24T03:00Z"] = np.nan  # a quiet hour of the 24 December session
+    f.loc["2026-12-25T08:00Z":] = np.nan
+    for observed in (f, f.dropna().reindex(f.dropna().index.append(idx[-1:]))):
+        out = fill_quiet_hours(observed)
+        assert out.close.loc[:"2026-12-24T21:00Z"].notna().all()
+        assert out.close.loc["2026-12-25T08:00Z":].isna().all()
+
+
+def test_the_session_after_a_closed_day_still_carries_the_last_trade():
+    # 1 January 2026 is a Thursday: an onshore pair's quiet reopening hours belong to Friday's session.
+    idx = pd.date_range("2025-12-31T22:00Z", "2026-01-02T01:00Z", freq="h")
+    f = pd.DataFrame({k: np.nan for k in OHLC}, index=idx)
+    f.loc["2026-01-01T14:00Z"] = 1.0
+    out = fill_quiet_hours(f)
+    assert out.close.loc["2026-01-01T15:00Z":"2026-01-01T21:00Z"].isna().all()
+    assert out.close.loc["2026-01-01T22:00Z":].eq(1.0).all()
+
+
+def test_closed_days_match_the_publication_calendar():
+    from scripts.freshness import is_session
+
+    days = pd.bdate_range("2020-01-01", "2030-12-31")
+    assert list(fx_closed(days)) == [not is_session("FX", d.date()) for d in days]

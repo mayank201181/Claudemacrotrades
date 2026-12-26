@@ -141,3 +141,16 @@ def test_non_technicals_pair_retries_primary_after_a_same_day_yahoo_close(tmp_pa
     # Once the primary has arrived the same-day replay needs no requests.
     second = ny_fx.build(cache, root, [symbol], day, {})
     assert calls == ["primary"] and second == result
+
+
+@pytest.mark.parametrize("symbol", ("EURUSD", "USDTWD"))
+def test_a_saved_christmas_carry_is_dropped_but_a_dukascopy_session_is_kept(tmp_path, symbol):
+    cache = tmp_path / "hybrid"
+    bar = lambda p, source: ny_fx.Bar(p, p+.1, p-.1, p, source)
+    ny_fx._write_panel(cache, symbol, {
+        "2025-12-25": bar(1., ny_fx.DUKA), "2025-12-26": bar(2., ny_fx.YAHOO),
+        "2026-01-01": bar(3., ny_fx.YAHOO), "2026-12-24": bar(4., ny_fx.YAHOO),
+        "2026-12-25": bar(5., ny_fx.YAHOO)})
+    panel = ny_fx.build(cache, tmp_path / "technicals", [symbol], "2026-12-25", {}, refresh=False)[symbol]
+    assert sorted(panel) == ["2025-12-25", "2025-12-26", "2026-12-24"]
+    assert ny_fx.read_panel(cache, symbol) == panel
