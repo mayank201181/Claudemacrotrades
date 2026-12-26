@@ -66,10 +66,11 @@ test("Grok's daytime mails are their own owner-only family, dated by the SGT sen
     'DESK INPUT — Grok bank calls — 25 Dec 2026 05:40 SGT · 0 new': 'bank_calls',
     'DESK INPUT — Grok missed — 25 Dec 2026 · 6 gaps': 'missed',
     'DESK INPUT — Grok policy posts — 25 Dec 2026': 'policy_posts',
+    'VIRAL FINTWIT · Commodities · Sat 26 Dec 17:19 SGT · 3 posts': 'viral',
     'GROK SOMETHING NEW · Fri 25 Dec': 'other',
   };
   for (const [s, want] of Object.entries(src)) { assert.equal(feedFamily(s), 'groklive', s); assert.equal(feedSource(s), want, s); }
-  for (const s of ['DESK INPUT — Grok bank calls — 24 Dec 2026 20:42 SGT · 1 new TEST', 'Re: GROK FINDS · Fri 25 Dec', 'DESK INPUT — Gemini central banks', 'Re: [a/b] Grok tab (PR #1)', "STATUS: Grok's sweeps"]) assert.equal(feedFamily(s), null, s);
+  for (const s of ['Re: VIRAL FINTWIT · FX', 'DESK INPUT — Grok bank calls — 24 Dec 2026 20:42 SGT · 1 new TEST', 'Re: GROK FINDS · Fri 25 Dec', 'DESK INPUT — Gemini central banks', 'Re: [a/b] Grok tab (PR #1)', "STATUS: Grok's sweeps"]) assert.equal(feedFamily(s), null, s);
   assert.equal(feedFamily('Grok Bot — GROK FULL CONSOLIDATED — 25 Dec 2026'), 'grok');
   const f = parseFeed({ id: 'g1', subject: 'GROK FINDS · Thu 24 Dec 23:59 SGT · 1 items', date: '2026-12-24T16:01:00Z',
     htmlBody: '<div style="color:#111"><h2 style="color:#111">Head</h2><ul><li style="color:#111">Up 2% <a href="https://x.com/a/status/1">@a</a><script>x()</script></li></ul></div>' });
