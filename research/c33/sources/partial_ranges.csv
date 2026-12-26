@@ -1,0 +1,8 @@
+market,extra_candles,n_obs,n_ohlc,meaning
+USDKRW,611,697,696,at least 6 active NY hours
+USDINR,483,722,487,at least 6 active NY hours
+USDIDR,257,680,257,at least 6 active NY hours
+USDTWD,370,705,704,at least 6 active NY hours
+USDMYR,267,691,267,at least 6 active NY hours
+USDPHP,431,722,483,at least 6 active NY hours
+USDBRL,691,715,692,at least 6 active NY hours

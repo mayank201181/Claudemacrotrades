@@ -1,0 +1,33 @@
+input,fetched_utc,sha256,bytes,url,use
+C23 cftc_clock.csv,2026-12-26T18:11:55.717117+00:00,5d2d457d51aabd34225cefb7f8b261298a3a5b1437555e3b4ebbdf8fbf7518e3,68825,https://github.com/mayank201181/Claudemacrotrades/blob/b4c4555ac7683de6496729f564091696234231bc/research/c23/cftc_clock.csv,contract map and release evidence
+C23 code/positioning.py,2026-12-26T18:11:55.705972+00:00,8b848258d26216650026c4fb6d505f39cc603d090d0fecef3af9eb26e16becac,12858,https://github.com/mayank201181/Claudemacrotrades/blob/b4c4555ac7683de6496729f564091696234231bc/research/c23/code/positioning.py,contract map and release evidence
+CFTC 2000,2026-12-26T18:11:56.362753+00:00,b4c06549db2f9a193ea5ee93851c090cdd76917595e76cdd01ca67a792c8277c,602915,https://www.cftc.gov/files/dea/history/deacot2000.zip,Legacy Futures Only
+CFTC 2001,2026-12-26T18:11:57.043263+00:00,d3227702d8fdbc6684de5f01a4b5652a72ec8950862dedd7f1d42c656453759e,543513,https://www.cftc.gov/files/dea/history/deacot2001.zip,Legacy Futures Only
+CFTC 2002,2026-12-26T18:11:57.724106+00:00,7cb90880840b5c91519d4eddca3d43ffd77109e645f9e588926b98c3b31f400b,554233,https://www.cftc.gov/files/dea/history/deacot2002.zip,Legacy Futures Only
+CFTC 2003,2026-12-26T18:11:58.394673+00:00,0290e2148f7adc7b5cece86a2aebd512ddc226d70fa9a79697e5834c1272e300,599665,https://www.cftc.gov/files/dea/history/deacot2003.zip,Legacy Futures Only
+CFTC 2004,2026-12-26T18:11:59.079591+00:00,e1b4940a7e8a24d381e1ba38c0633bb23e6cf67312631975a6e8356914773e44,649177,https://www.cftc.gov/files/dea/history/deacot2004.zip,Legacy Futures Only
+CFTC 2005,2026-12-26T18:11:59.924947+00:00,af1d5fdfe6994d33afda5b2c3ff3941f84ea18f9e5f3167969bf2598835624c1,718285,https://www.cftc.gov/files/dea/history/deacot2005.zip,Legacy Futures Only
+CFTC 2006,2026-12-26T18:12:00.797286+00:00,9e1dfcd978321cc93303f37d3f7f13c5e10b965c72afa6862d93243b87de0901,871821,https://www.cftc.gov/files/dea/history/deacot2006.zip,Legacy Futures Only
+CFTC 2007,2026-12-26T18:12:01.744292+00:00,5c82366a086509465478014b269f90266e38a82f41c23136e964d71cd7b794a9,868266,https://www.cftc.gov/files/dea/history/deacot2007.zip,Legacy Futures Only
+CFTC 2008,2026-12-26T18:12:02.981759+00:00,97a76edebe3cf7cc93a6fa862799076e9863fb7cbc42e8dba4c8762c07249fb9,893057,https://www.cftc.gov/files/dea/history/deacot2008.zip,Legacy Futures Only
+CFTC 2009,2026-12-26T18:12:03.956305+00:00,5558e169e558ee15a861fb623e2a986aaafcdc178d7ab2eaf7dc628ed217b32b,959612,https://www.cftc.gov/files/dea/history/deacot2009.zip,Legacy Futures Only
+CFTC 2010,2026-12-26T18:12:04.951653+00:00,ba52af024b2cc24f4bf7699950b70b0ae70ce2a123fca63e88c93f5d67561253,1021288,https://www.cftc.gov/files/dea/history/deacot2010.zip,Legacy Futures Only
+CFTC 2011,2026-12-26T18:12:05.890482+00:00,8872d6e7d43cc09d5d5834122dcbf4dd426dc0590faa394d041f603234e8d16a,1046419,https://www.cftc.gov/files/dea/history/deacot2011.zip,Legacy Futures Only
+CFTC 2012,2026-12-26T18:12:06.809766+00:00,018de1a8b9c8c87ccdcac31652f56828f9af3b44f89df2de474fd460a0dfd6de,1103492,https://www.cftc.gov/files/dea/history/deacot2012.zip,Legacy Futures Only
+CFTC 2013,2026-12-26T18:12:07.652827+00:00,881bed5906e156c23dc2036f6b4312f3c2215a7b9aebe51ee7973458ec0bf845,1336525,https://www.cftc.gov/files/dea/history/deacot2013.zip,Legacy Futures Only
+CFTC 2014,2026-12-26T18:12:08.530317+00:00,65e8c7111bc628c1bc2801a246e7872c574fdead67f210a5dd58303b384dba1a,1545256,https://www.cftc.gov/files/dea/history/deacot2014.zip,Legacy Futures Only
+CFTC 2015,2026-12-26T18:12:09.345108+00:00,768b7be61d0f9895dd6c3ddcef9f1449c85773bd61dc8cc656fd43d30531871b,1598000,https://www.cftc.gov/files/dea/history/deacot2015.zip,Legacy Futures Only
+CFTC 2016,2026-12-26T18:12:10.116304+00:00,186c95a12c71fdbd241b83679afcfff2cc900c779b67bfe9bcd091d16a7ca0ce,1710723,https://www.cftc.gov/files/dea/history/deacot2016.zip,Legacy Futures Only
+CFTC 2017,2026-12-26T18:12:10.929885+00:00,5e910b93b5af5e1c8f4006eaeee10109754ee5dd2c7f9d04520bd9770c8ece2b,1711091,https://www.cftc.gov/files/dea/history/deacot2017.zip,Legacy Futures Only
+CFTC 2018,2026-12-26T18:12:11.714206+00:00,adaecbfadf54f117308cc8a135cd9ba827deac3eb1489a5febc642c403728527,1900546,https://www.cftc.gov/files/dea/history/deacot2018.zip,Legacy Futures Only
+CFTC 2019,2026-12-26T18:12:12.551995+00:00,3f2707b5fcab1491329684c82cc03759ab66899839f533e09ff0a5dcf517b0c5,1904592,https://www.cftc.gov/files/dea/history/deacot2019.zip,Legacy Futures Only
+CFTC 2020,2026-12-26T18:12:13.404484+00:00,8c83c820e5f6fd193a0923aa02cfe520d20dbe74bba571a576c92baf7a186317,1838852,https://www.cftc.gov/files/dea/history/deacot2020.zip,Legacy Futures Only
+CFTC 2021,2026-12-26T18:12:14.175240+00:00,423d20412ec3fb629500fcbfbaa7b6973c5868965000d13963e9b63700c90952,1882568,https://www.cftc.gov/files/dea/history/deacot2021.zip,Legacy Futures Only
+CFTC 2022,2026-12-26T18:12:14.949496+00:00,206364f467eb0013b0a5f8e9526426cc6fcfc5bad4e4f91b25e00311a0184cfa,1983765,https://www.cftc.gov/files/dea/history/deacot2022.zip,Legacy Futures Only
+CFTC 2023,2026-12-26T18:12:15.771396+00:00,fd17a44cb7c9acb068515380f5c9ff450052d4a89f45d6b97f0d71ca2d69425c,2116244,https://www.cftc.gov/files/dea/history/deacot2023.zip,Legacy Futures Only
+CFTC 2024,2026-12-26T18:12:16.597108+00:00,3a33564a5677a4dad90b2513b07a81d8d55308318f9dcd6c8e80690a25c6b768,2302771,https://www.cftc.gov/files/dea/history/deacot2024.zip,Legacy Futures Only
+CFTC 2025,2026-12-26T18:12:17.486367+00:00,e5ae323dadda5ebbf69b6989af0d912fb1a4aebd954372f999eccb3a692352f9,2392119,https://www.cftc.gov/files/dea/history/deacot2025.zip,Legacy Futures Only
+CFTC 2026,2026-12-26T18:12:18.358072+00:00,583b78c34c09e63b963e5b87023529963c8938b0fd479a11b48c99f1db90406e,2585758,https://www.cftc.gov/files/dea/history/deacot2026.zip,Legacy Futures Only
+CFTC history,2026-12-26T18:11:55.686252+00:00,c1f95e425a6e1a39316a892f39c682be0b7448301f29e42146b6409d9f3a196d,79869,https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm,publication and correction notices
+CFTC notices,2026-12-26T18:11:54.346224+00:00,1d555e2fb7d4bed1d3a2a3c2145e560e7c585c05bf27dc0f04a3e8ce8dd9b5ed,123961,https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalSpecialAnnouncements/index.htm,publication and correction notices
+CFTC schedule,2026-12-26T18:11:53.681094+00:00,edc03d544d5ce0c0f7b010a965a4d4d7ab0e00469dcdc17f38e67a39b9b549f0,43218,https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm,publication and correction notices
