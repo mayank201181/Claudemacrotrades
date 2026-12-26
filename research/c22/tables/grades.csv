@@ -1,0 +1,84 @@
+release,benchmark,model,grade,why,q,both_halves
+core_m,consensus,carry,C,"first MAE, second MAE, pooled FDR",0.946860442161,False
+core_m,consensus,carry_revised,C,"first MAE, second MAE, pooled FDR",1,False
+core_m,consensus,cleveland,C,"first MAE, second MAE, pooled FDR",0.711478852115,False
+core_m,consensus,cleveland_day26,C,"first MAE, second MAE, pooled FDR",0.711478852115,False
+core_m,consensus,pressure,D,more wrong signs than right,1,False
+core_m,consensus,pressure_revised,C,"first MAE, pooled FDR",0.572476085725,False
+core_m,consensus,repeat,C,"first MAE, second MAE, pooled FDR",0.711478852115,False
+core_m,consensus,unbiased,C,zero correction,,False
+core_m,seasonal,carry,D,more wrong signs than right,1,False
+core_m,seasonal,cleveland,A,,0.00527725005277,True
+core_m,seasonal,pressure,C,"first MAE, second MAE, pooled FDR",0.911253702216,False
+core_m,seasonal,repeat,D,more wrong signs than right,1,False
+core_m,seasonal,unbiased,C,zero correction,,False
+core_y,consensus,carry,C,"first MAE, second MAE, pooled FDR",0.405106548169,False
+core_y,consensus,carry_revised,C,"first MAE, second MAE, pooled FDR",1,False
+core_y,consensus,cleveland,C,"second MAE, pooled FDR",0.519103019276,False
+core_y,consensus,cleveland_day26,C,"first MAE, second MAE, pooled FDR",0.64147906197,False
+core_y,consensus,pressure,C,"first MAE, pooled FDR",0.821340279765,False
+core_y,consensus,pressure_revised,C,"first MAE, pooled FDR",0.64147906197,False
+core_y,consensus,repeat,C,"first MAE, second MAE, pooled FDR",0.780983222432,False
+core_y,consensus,unbiased,C,zero correction,,False
+core_y,seasonal,carry,C,"first MAE, pooled FDR",1,False
+core_y,seasonal,cleveland,A,,0.00527725005277,True
+core_y,seasonal,pressure,C,"first MAE, pooled FDR",0.90453641203,False
+core_y,seasonal,repeat,C,"first MAE, pooled FDR",0.313932021432,False
+core_y,seasonal,unbiased,C,zero correction,,False
+gdp,consensus,atlanta,B,pooled FDR,0.504354326472,True
+gdp,consensus,atlanta_day26,C,thin history,1,False
+gdp,consensus,new_york,D,more wrong signs than right,1,False
+gdp,consensus,repeat,D,more wrong signs than right,1,False
+gdp,consensus,unbiased,C,zero correction,,False
+gdp,seasonal,atlanta,C,thin history,0.0791587507916,True
+gdp,seasonal,new_york,C,thin history,1,False
+gdp,seasonal,repeat,D,more wrong signs than right,1,False
+gdp,seasonal,unbiased,C,zero correction,,False
+headline_m,consensus,cleveland,C,"second MAE, pooled FDR",0.321158360354,False
+headline_m,consensus,cleveland_day26,C,"first MAE, second MAE, pooled FDR",0.831945493975,False
+headline_m,consensus,food,C,"first MAE, second MAE, pooled FDR",1,False
+headline_m,consensus,food_revised,C,"first MAE, second MAE, pooled FDR",1,False
+headline_m,consensus,gas,C,"first MAE, second MAE, pooled FDR",0.497492623619,False
+headline_m,consensus,gas_unadjusted,B,second MAE,0.083815147897,False
+headline_m,consensus,repeat,C,"first MAE, second MAE, pooled FDR",1,False
+headline_m,consensus,unbiased,C,zero correction,,False
+headline_m,seasonal,cleveland,A,,0.00527725005277,True
+headline_m,seasonal,food,C,"first MAE, second MAE, pooled FDR",1,False
+headline_m,seasonal,gas,A,,0.00527725005277,True
+headline_m,seasonal,repeat,D,more wrong signs than right,1,False
+headline_m,seasonal,unbiased,C,zero correction,,False
+headline_y,consensus,cleveland,C,"first MAE, second MAE, pooled FDR",0.711478852115,False
+headline_y,consensus,cleveland_day26,C,"first MAE, second MAE, pooled FDR",1,False
+headline_y,consensus,food,C,"first MAE, pooled FDR",1,False
+headline_y,consensus,food_revised,C,"first MAE, pooled FDR",0.821340279765,False
+headline_y,consensus,gas,C,"first MAE, second MAE, pooled FDR",0.711478852115,False
+headline_y,consensus,gas_unadjusted,C,"first MAE, second MAE, pooled FDR",0.497492623619,False
+headline_y,consensus,repeat,C,"first MAE, second MAE, pooled FDR",1,False
+headline_y,consensus,unbiased,C,zero correction,,False
+headline_y,seasonal,cleveland,A,,0.00527725005277,True
+headline_y,seasonal,food,D,more wrong signs than right,1,False
+headline_y,seasonal,gas,A,,0.00527725005277,True
+headline_y,seasonal,repeat,B,"first MAE, second MAE",0.0610653220392,False
+headline_y,seasonal,unbiased,C,zero correction,,False
+pce_m,consensus,cleveland,D,more wrong signs than right,1,False
+pce_m,consensus,cleveland_day26,C,"first MAE, second MAE, pooled FDR",1,False
+pce_m,consensus,cpi,C,"first MAE, second MAE, pooled FDR",1,False
+pce_m,consensus,joint,C,"first MAE, second MAE, pooled FDR",1,False
+pce_m,consensus,repeat,D,more wrong signs than right,1,False
+pce_m,consensus,unbiased,C,zero correction,,False
+pce_m,seasonal,cleveland,A,,0.00527725005277,True
+pce_m,seasonal,cpi,C,"first MAE, pooled FDR",0.313718628137,False
+pce_m,seasonal,joint,C,"first MAE, second MAE, pooled FDR",0.510057689883,False
+pce_m,seasonal,repeat,D,more wrong signs than right,1,False
+pce_m,seasonal,unbiased,C,zero correction,,False
+pce_y,consensus,cleveland,C,"first MAE, second MAE, pooled FDR",0.800883214431,False
+pce_y,consensus,cleveland_day26,C,"first MAE, second MAE, pooled FDR",0.375919854823,False
+pce_y,consensus,cpi,D,more wrong signs than right,1,False
+pce_y,consensus,joint,C,"first MAE, second MAE, pooled FDR",0.893345779926,False
+pce_y,consensus,repeat,D,more wrong signs than right,1,False
+pce_y,consensus,unbiased,C,zero correction,,False
+pce_y,seasonal,cleveland,A,,0.00527725005277,True
+pce_y,seasonal,cpi,C,thin history,0.121112888711,True
+pce_y,seasonal,joint,A,,0.0345420003454,True
+pce_y,seasonal,repeat,C,"first MAE, second MAE, pooled FDR",1,False
+pce_y,seasonal,unbiased,C,zero correction,,False
