@@ -1,0 +1,2185 @@
+{
+  "as_of": "2026-12-26",
+  "latest_possible_session": "2026-12-25",
+  "scope": {
+    "requested": 56,
+    "extra_indices": 11,
+    "screened": 67
+  },
+  "reading": [
+    "Every big close in the last five observed sessions of each series, including stale and proxy histories.",
+    "Estimate from the event close, not a residual probability from today. Positive N follows the move.",
+    "Same market, sign and observation basis. Earlier cases must already have finished ten sessions.",
+    "Wilson intervals describe case counts, not independence across overlapping windows.",
+    "OHLC uses a continuous walk with pre-event N. Closes-only rows use a discrete walk and are not barrier quotes.",
+    "Null means unobserved. Fixings, delayed releases and sparse FX are history, not executable marks.",
+    "Calendar lag is measured in days from a local exchange or weekday proxy, not a valuation-day override."
+  ],
+  "signals": [
+    {
+      "market": "CNH",
+      "quote": "USDCNH",
+      "tier": "core",
+      "date": "2026-12-24",
+      "z": -4.266166,
+      "band": "4+",
+      "clock_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "last_close_date": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "source": "Dukascopy BID NY17",
+      "quote_age_hours_at_cut": 0.0,
+      "floor_used": true,
+      "round_trip_N": 0.129711,
+      "kind": {
+        "scheduled": "no-listed",
+        "action": "no-action",
+        "company": "alone",
+        "breakout": "inside",
+        "trend": "against-trend",
+        "trend_up": "rising",
+        "month_end": "other",
+        "quarter_end": "other",
+        "expiry": "other",
+        "thin": "holiday",
+        "finish": "extreme",
+        "vix_high": "low",
+        "move_high": "high",
+        "evz_high": null,
+        "fxrv_high": "high",
+        "carry_support": "opposed",
+        "linked_seen": 15,
+        "linked_same": 0,
+        "scheduled_names": null,
+        "official_names": null
+      },
+      "nearest": [
+        {
+          "date": "2025-08-28",
+          "z": -3.687129,
+          "distance": 1.039489,
+          "source": "OANDA NY17",
+          "round_trip_N": 0.120545,
+          "close": {
+            "signed_N": {
+              "1": -0.244676,
+              "2": -1.68781,
+              "5": -1.923424,
+              "10": 0.799728
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 0.0
+            },
+            "rv10_to_prior": 0.632094
+          },
+          "next_open": {
+            "signed_N": {
+              "1": -0.246941,
+              "2": -1.690076,
+              "5": -1.92569,
+              "10": 0.797462
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 0.0
+            },
+            "rv10_to_prior": 0.632166
+          }
+        },
+        {
+          "date": "2017-12-20",
+          "z": -3.83907,
+          "distance": 1.040728,
+          "source": "OANDA NY17",
+          "round_trip_N": 0.104633,
+          "close": {
+            "signed_N": {
+              "1": -0.121654,
+              "2": -0.013001,
+              "5": 3.129575,
+              "10": 7.952093
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 0.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 1.24367
+          },
+          "next_open": {
+            "signed_N": {
+              "1": 0.081722,
+              "2": 0.190375,
+              "5": 3.332951,
+              "10": 8.155469
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 0.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 1.243381
+          }
+        },
+        {
+          "date": "2021-10-19",
+          "z": -4.729347,
+          "distance": 1.373764,
+          "source": "OANDA NY17",
+          "round_trip_N": 0.109015,
+          "close": {
+            "signed_N": {
+              "1": -1.655362,
+              "2": -1.648989,
+              "5": -0.157523,
+              "10": -2.427501
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 0.0
+            },
+            "rv10_to_prior": 0.980499
+          },
+          "next_open": {
+            "signed_N": {
+              "1": -1.816528,
+              "2": -1.810154,
+              "5": -0.318689,
+              "10": -2.588666
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 0.0
+            },
+            "rv10_to_prior": 1.006288
+          }
+        },
+        {
+          "date": "2021-05-07",
+          "z": -4.3824,
+          "distance": 1.419648,
+          "source": "OANDA NY17",
+          "round_trip_N": 0.099623,
+          "close": {
+            "signed_N": {
+              "1": -0.604837,
+              "2": -1.186548,
+              "5": -2.103588,
+              "10": -1.925694
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 0.0
+            },
+            "rv10_to_prior": 1.415574
+          },
+          "next_open": {
+            "signed_N": {
+              "1": -0.209025,
+              "2": -0.790735,
+              "5": -1.707775,
+              "10": -1.529882
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 0.0
+            },
+            "rv10_to_prior": 1.40216
+          }
+        },
+        {
+          "date": "2024-07-11",
+          "z": -3.366643,
+          "distance": 1.524523,
+          "source": "OANDA NY17",
+          "round_trip_N": 0.119331,
+          "close": {
+            "signed_N": {
+              "1": -0.600648,
+              "2": -1.028506,
+              "5": -1.365856,
+              "10": 3.742391
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 2.26602
+          },
+          "next_open": {
+            "signed_N": {
+              "1": -0.595162,
+              "2": -1.023021,
+              "5": -1.360371,
+              "10": 3.747876
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 2.265812
+          }
+        }
+      ],
+      "ten_sessions_from_big_close": {
+        "monitoring": "OHLC",
+        "cohort": "same side, all sizes",
+        "n": 151,
+        "thin": false,
+        "band_n": 13,
+        "full": {
+          "hits": 64,
+          "rate": 0.423841,
+          "wilson_95": [
+            0.347872,
+            0.503589
+          ],
+          "walk_at_current_z": 0.177311,
+          "walk_on_same_cases": 0.394417
+        },
+        "half": {
+          "hits": 107,
+          "rate": 0.708609,
+          "wilson_95": [
+            0.631675,
+            0.775193
+          ],
+          "walk_at_current_z": 0.499968,
+          "walk_on_same_cases": 0.661452
+        },
+        "one": {
+          "hits": 114,
+          "rate": 0.754967,
+          "wilson_95": [
+            0.680601,
+            0.816682
+          ],
+          "walk_at_current_z": 0.75183,
+          "walk_on_same_cases": 0.75183
+        }
+      }
+    },
+    {
+      "market": "MXX",
+      "quote": "MXX",
+      "tier": "extra",
+      "date": "2026-12-18",
+      "z": 2.206916,
+      "band": "2-3",
+      "clock_utc": "2026-12-18T21:00:00+00:00",
+      "public_by_utc": "2026-12-18T21:00:00+00:00",
+      "last_close_date": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "source": "Yahoo ^MXX",
+      "quote_age_hours_at_cut": null,
+      "floor_used": false,
+      "round_trip_N": 0.083477,
+      "kind": {
+        "scheduled": "no-listed",
+        "action": "no-action",
+        "company": "some",
+        "breakout": "inside",
+        "trend": "with-trend",
+        "trend_up": "rising",
+        "month_end": "other",
+        "quarter_end": "other",
+        "expiry": "expiry",
+        "thin": "other",
+        "finish": "extreme",
+        "vix_high": "high",
+        "move_high": "high",
+        "evz_high": null,
+        "fxrv_high": "high",
+        "carry_support": null,
+        "linked_seen": 19,
+        "linked_same": 1,
+        "scheduled_names": null,
+        "official_names": null
+      },
+      "nearest": [
+        {
+          "date": "2022-02-08",
+          "z": 2.038233,
+          "distance": 0.259131,
+          "source": "Yahoo ^MXX",
+          "round_trip_N": 0.087012,
+          "close": {
+            "signed_N": {
+              "1": 0.91654,
+              "2": 0.598171,
+              "5": 1.797187,
+              "10": 0.59988
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 1.256468
+          },
+          "next_open": {
+            "signed_N": {
+              "1": 0.571051,
+              "2": 0.252683,
+              "5": 1.451699,
+              "10": 0.254391
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 1.234445
+          }
+        },
+        {
+          "date": "2026-10-16",
+          "z": 2.151419,
+          "distance": 0.280031,
+          "source": "Yahoo ^MXX",
+          "round_trip_N": 0.085001,
+          "close": {
+            "signed_N": {
+              "1": 0.137524,
+              "2": 0.558668,
+              "5": 1.613693,
+              "10": 1.443109
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 0.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.75465
+          },
+          "next_open": {
+            "signed_N": {
+              "1": 0.114882,
+              "2": 0.536026,
+              "5": 1.591052,
+              "10": 1.420468
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 0.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.75428
+          }
+        },
+        {
+          "date": "2021-12-17",
+          "z": 2.274809,
+          "distance": 0.31388,
+          "source": "Yahoo ^MXX",
+          "round_trip_N": 0.095857,
+          "close": {
+            "signed_N": {
+              "1": -1.726739,
+              "2": -0.672149,
+              "5": 1.083356,
+              "10": 2.041132
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.818876
+          },
+          "next_open": {
+            "signed_N": {
+              "1": -1.621355,
+              "2": -0.566765,
+              "5": 1.18874,
+              "10": 2.146516
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.801382
+          }
+        },
+        {
+          "date": "2005-10-17",
+          "z": 2.195423,
+          "distance": 0.352179,
+          "source": "Yahoo ^MXX",
+          "round_trip_N": 0.083189,
+          "close": {
+            "signed_N": {
+              "1": -1.114411,
+              "2": -0.96174,
+              "5": 0.414417,
+              "10": 2.6862
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 1.283343
+          },
+          "next_open": {
+            "signed_N": {
+              "1": -1.114411,
+              "2": -0.96174,
+              "5": 0.414417,
+              "10": 2.6862
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 1.283343
+          }
+        },
+        {
+          "date": "2022-06-24",
+          "z": 2.103137,
+          "distance": 0.367751,
+          "source": "Yahoo ^MXX",
+          "round_trip_N": 0.085531,
+          "close": {
+            "signed_N": {
+              "1": 1.073922,
+              "2": 1.346846,
+              "5": 0.003199,
+              "10": -0.309352
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.810671
+          },
+          "next_open": {
+            "signed_N": {
+              "1": 0.996577,
+              "2": 1.2695,
+              "5": -0.074146,
+              "10": -0.386698
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.797903
+          }
+        }
+      ],
+      "ten_sessions_from_big_close": {
+        "monitoring": "OHLC",
+        "cohort": "same side and size",
+        "n": 182,
+        "thin": false,
+        "band_n": 182,
+        "full": {
+          "hits": 72,
+          "rate": 0.395604,
+          "wilson_95": [
+            0.327427,
+            0.468097
+          ],
+          "walk_at_current_z": 0.485247,
+          "walk_on_same_cases": 0.448139
+        },
+        "half": {
+          "hits": 111,
+          "rate": 0.60989,
+          "wilson_95": [
+            0.537453,
+            0.677784
+          ],
+          "walk_at_current_z": 0.727131,
+          "walk_on_same_cases": 0.703635
+        },
+        "one": {
+          "hits": 152,
+          "rate": 0.835165,
+          "wilson_95": [
+            0.774444,
+            0.882029
+          ],
+          "walk_at_current_z": 0.75183,
+          "walk_on_same_cases": 0.75183
+        }
+      }
+    },
+    {
+      "market": "JCI",
+      "quote": "JCI",
+      "tier": "core",
+      "date": "2026-12-18",
+      "z": 2.110646,
+      "band": "2-3",
+      "clock_utc": "2026-12-18T08:50:00+00:00",
+      "public_by_utc": "2026-12-18T08:50:00+00:00",
+      "last_close_date": "2026-12-23",
+      "stale_by_calendar_days": 0,
+      "source": "Yahoo ^JKSE",
+      "quote_age_hours_at_cut": null,
+      "floor_used": false,
+      "round_trip_N": 0.093497,
+      "kind": {
+        "scheduled": "no-listed",
+        "action": "no-action",
+        "company": "some",
+        "breakout": "inside",
+        "trend": "against-trend",
+        "trend_up": "falling",
+        "month_end": "other",
+        "quarter_end": "other",
+        "expiry": "expiry",
+        "thin": "other",
+        "finish": "extreme",
+        "vix_high": "high",
+        "move_high": "high",
+        "evz_high": null,
+        "fxrv_high": "high",
+        "carry_support": null,
+        "linked_seen": 18,
+        "linked_same": 1,
+        "scheduled_names": null,
+        "official_names": null
+      },
+      "nearest": [
+        {
+          "date": "2020-09-11",
+          "z": 2.263854,
+          "distance": 0.228046,
+          "source": "Yahoo ^JKSE",
+          "round_trip_N": 0.079064,
+          "close": {
+            "signed_N": {
+              "1": 2.622909,
+              "2": 1.521033,
+              "5": 0.768371,
+              "10": -1.281863
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 1.052733
+          },
+          "next_open": {
+            "signed_N": {
+              "1": 1.840065,
+              "2": 0.738188,
+              "5": -0.014474,
+              "10": -2.064708
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.937404
+          }
+        },
+        {
+          "date": "2008-07-21",
+          "z": 2.112281,
+          "distance": 0.273615,
+          "source": "Yahoo ^JKSE",
+          "round_trip_N": 0.091139,
+          "close": {
+            "signed_N": {
+              "1": 0.692724,
+              "2": 1.205407,
+              "5": 3.157114,
+              "10": -0.370038
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 1.023357
+          },
+          "next_open": {
+            "signed_N": {
+              "1": 0.714258,
+              "2": 1.226941,
+              "5": 3.178648,
+              "10": -0.348504
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 1.024626
+          }
+        },
+        {
+          "date": "2022-07-20",
+          "z": 2.160525,
+          "distance": 0.296345,
+          "source": "Yahoo ^JKSE",
+          "round_trip_N": 0.088789,
+          "close": {
+            "signed_N": {
+              "1": -0.165365,
+              "2": 0.190398,
+              "5": 0.365761,
+              "10": 2.678488
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 0.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.487633
+          },
+          "next_open": {
+            "signed_N": {
+              "1": -0.165989,
+              "2": 0.189774,
+              "5": 0.365137,
+              "10": 2.677864
+            },
+            "hit": {
+              "full": 0.0,
+              "half": 0.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.487654
+          }
+        },
+        {
+          "date": "2020-03-04",
+          "z": 2.065366,
+          "distance": 0.350245,
+          "source": "Yahoo ^JKSE",
+          "round_trip_N": 0.07501,
+          "close": {
+            "signed_N": {
+              "1": -0.188562,
+              "2": -2.380851,
+              "5": -7.790279,
+              "10": -20.722444
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 3.01988
+          },
+          "next_open": {
+            "signed_N": {
+              "1": -0.795452,
+              "2": -2.987741,
+              "5": -8.397169,
+              "10": -21.329334
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 3.028461
+          }
+        },
+        {
+          "date": "2022-05-18",
+          "z": 2.055815,
+          "distance": 0.416294,
+          "source": "Yahoo ^JKSE",
+          "round_trip_N": 0.097671,
+          "close": {
+            "signed_N": {
+              "1": 0.412977,
+              "2": 1.721561,
+              "5": 1.243447,
+              "10": 5.376643
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.819458
+          },
+          "next_open": {
+            "signed_N": {
+              "1": 1.429617,
+              "2": 2.7382,
+              "5": 2.260086,
+              "10": 6.393283
+            },
+            "hit": {
+              "full": 1.0,
+              "half": 1.0,
+              "one": 1.0
+            },
+            "rv10_to_prior": 0.892103
+          }
+        }
+      ],
+      "ten_sessions_from_big_close": {
+        "monitoring": "OHLC",
+        "cohort": "same side and size",
+        "n": 192,
+        "thin": false,
+        "band_n": 192,
+        "full": {
+          "hits": 72,
+          "rate": 0.375,
+          "wilson_95": [
+            0.309604,
+            0.4453
+          ],
+          "walk_at_current_z": 0.504488,
+          "walk_on_same_cases": 0.454318
+        },
+        "half": {
+          "hits": 118,
+          "rate": 0.614583,
+          "wilson_95": [
+            0.544135,
+            0.680536
+          ],
+          "walk_at_current_z": 0.738589,
+          "walk_on_same_cases": 0.707537
+        },
+        "one": {
+          "hits": 154,
+          "rate": 0.802083,
+          "wilson_95": [
+            0.740043,
+            0.852273
+          ],
+          "walk_at_current_z": 0.75183,
+          "walk_on_same_cases": 0.75183
+        }
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "market": "EUR",
+      "quote": "EURUSD",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "JPY",
+      "quote": "USDJPY",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "GBP",
+      "quote": "GBPUSD",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "CHF",
+      "quote": "USDCHF",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "AUD",
+      "quote": "AUDUSD",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "NZD",
+      "quote": "NZDUSD",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "CAD",
+      "quote": "USDCAD",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "SEK",
+      "quote": "USDSEK",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "NOK",
+      "quote": "USDNOK",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "BRL",
+      "quote": "USDBRL",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "scorable": 2,
+      "hits": 0,
+      "last_close_date": "2026-12-23",
+      "source": "Yahoo NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 1,
+      "last_close_utc": "2026-12-23T22:00:00+00:00",
+      "public_by_utc": "2026-12-23T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "MXN",
+      "quote": "USDMXN",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "ZAR",
+      "quote": "USDZAR",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "CNH",
+      "quote": "USDCNH",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 1,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "INR",
+      "quote": "USDINR",
+      "tier": "proxy",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo within-session proxy",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 8.0
+    },
+    {
+      "market": "IDR",
+      "quote": "USDIDR",
+      "tier": "proxy",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo within-session proxy",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 5.0
+    },
+    {
+      "market": "MYR",
+      "quote": "USDMYR",
+      "tier": "proxy",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo within-session proxy",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 12.0
+    },
+    {
+      "market": "SGD",
+      "quote": "USDSGD",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy BID NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "TWD",
+      "quote": "USDTWD",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "KRW",
+      "quote": "USDKRW",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "PHP",
+      "quote": "USDPHP",
+      "tier": "proxy",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo within-session proxy",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 1.0
+    },
+    {
+      "market": "THB",
+      "quote": "USDTHB",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo NY17",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T22:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": 0.0
+    },
+    {
+      "market": "US2",
+      "quote": "US2",
+      "tier": "fixing",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "US Treasury par",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T19:00:00+00:00",
+      "public_by_utc": "2026-12-24T23:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "US5",
+      "quote": "US5",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Cboe ^FVX via Yahoo",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T19:00:00+00:00",
+      "public_by_utc": "2026-12-24T19:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "US10",
+      "quote": "US10",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Cboe ^TNX via Yahoo",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T19:00:00+00:00",
+      "public_by_utc": "2026-12-24T19:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "US30",
+      "quote": "US30",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Cboe ^TYX via Yahoo",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T19:00:00+00:00",
+      "public_by_utc": "2026-12-24T19:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "DE2",
+      "quote": "DE2",
+      "tier": "fixing",
+      "dates_screened": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-23",
+      "source": "Bundesbank BBSIS 2Y zero",
+      "calendar_reference": "2026-12-23",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-23T10:00:00+00:00",
+      "public_by_utc": "2026-12-23T16:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "DE10",
+      "quote": "DE10",
+      "tier": "fixing",
+      "dates_screened": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-23",
+      "source": "Bundesbank BBSIS 10Y zero",
+      "calendar_reference": "2026-12-23",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-23T10:00:00+00:00",
+      "public_by_utc": "2026-12-23T16:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "UK10",
+      "quote": "UK10",
+      "tier": "fixing",
+      "dates_screened": [
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-17",
+      "source": "BoE par from nominal spot curve",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 7,
+      "last_close_utc": "2026-12-17T16:30:00+00:00",
+      "public_by_utc": "2026-12-18T13:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "JP10",
+      "quote": "JP10",
+      "tier": "fixing",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Japan MoF",
+      "calendar_reference": "2026-12-25",
+      "stale_by_calendar_days": 1,
+      "last_close_utc": "2026-12-24T06:00:00+00:00",
+      "public_by_utc": "2026-12-25T01:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "AU10",
+      "quote": "AU10",
+      "tier": "fixing",
+      "dates_screened": [
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-16",
+      "source": "RBA F2 FCMYGBAG10D",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 8,
+      "last_close_utc": "2026-12-16T06:00:00+00:00",
+      "public_by_utc": "2026-12-18T04:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "SPX",
+      "quote": "SPX",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^GSPC",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T18:00:00+00:00",
+      "public_by_utc": "2026-12-24T18:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "NDX",
+      "quote": "NDX",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^NDX",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T18:00:00+00:00",
+      "public_by_utc": "2026-12-24T18:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "RUT",
+      "quote": "RUT",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^RUT",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T18:00:00+00:00",
+      "public_by_utc": "2026-12-24T18:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "SX5E",
+      "quote": "SX5E",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^STOXX50E",
+      "calendar_reference": "2026-12-23",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T16:30:00+00:00",
+      "public_by_utc": "2026-12-24T16:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "DAX",
+      "quote": "DAX",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-23",
+      "source": "Yahoo ^GDAXI",
+      "calendar_reference": "2026-12-23",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-23T16:30:00+00:00",
+      "public_by_utc": "2026-12-23T16:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "FTSE",
+      "quote": "FTSE",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^FTSE",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T12:30:00+00:00",
+      "public_by_utc": "2026-12-24T12:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "N225",
+      "quote": "N225",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-25",
+      "source": "Yahoo ^N225",
+      "calendar_reference": "2026-12-25",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-25T06:30:00+00:00",
+      "public_by_utc": "2026-12-25T06:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "TOPIX",
+      "quote": "TOPIX",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-25",
+      "source": "JPX TOPIX archive",
+      "calendar_reference": "2026-12-25",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-25T06:30:00+00:00",
+      "public_by_utc": "2026-12-25T06:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "KOSPI",
+      "quote": "KOSPI",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^KS11",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T06:30:00+00:00",
+      "public_by_utc": "2026-12-24T06:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "TAIEX",
+      "quote": "TAIEX",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^TWII",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T05:30:00+00:00",
+      "public_by_utc": "2026-12-24T05:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "HSI",
+      "quote": "HSI",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^HSI",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T04:00:00+00:00",
+      "public_by_utc": "2026-12-24T04:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "HSCEI",
+      "quote": "HSCEI",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^HSCE",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T04:00:00+00:00",
+      "public_by_utc": "2026-12-24T04:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "CSI300",
+      "quote": "CSI300",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-25",
+      "source": "CSI 300 daily_CN_000300",
+      "calendar_reference": "2026-12-25",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-25T07:00:00+00:00",
+      "public_by_utc": "2026-12-25T07:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "NIFTY",
+      "quote": "NIFTY",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^NSEI",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T10:00:00+00:00",
+      "public_by_utc": "2026-12-24T10:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "STI",
+      "quote": "STI",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^STI",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T09:00:00+00:00",
+      "public_by_utc": "2026-12-24T09:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "ASX200",
+      "quote": "ASX200",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^AXJO",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T03:10:00+00:00",
+      "public_by_utc": "2026-12-24T03:10:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "JCI",
+      "quote": "JCI",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "scorable": 5,
+      "hits": 1,
+      "last_close_date": "2026-12-23",
+      "source": "Yahoo ^JKSE",
+      "calendar_reference": "2026-12-23",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-23T08:50:00+00:00",
+      "public_by_utc": "2026-12-23T08:50:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "BOVESPA",
+      "quote": "BOVESPA",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-23",
+      "source": "Yahoo ^BVSP",
+      "calendar_reference": "2026-12-23",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-23T21:00:00+00:00",
+      "public_by_utc": "2026-12-23T21:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "BRENT",
+      "quote": "BRENT",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo BZ=F",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T17:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "WTI",
+      "quote": "WTI",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo CL=F",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T17:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "NG",
+      "quote": "NG",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo NG=F",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T17:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "TTF",
+      "quote": "TTF",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo TTF=F",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T12:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "GOLD",
+      "quote": "GOLD",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy XAUUSD hourly BID",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T19:00:00+00:00",
+      "public_by_utc": "2026-12-24T19:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "SILVER",
+      "quote": "SILVER",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Dukascopy XAGUSD hourly BID",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T19:00:00+00:00",
+      "public_by_utc": "2026-12-24T19:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "COPPER",
+      "quote": "COPPER",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo HG=F",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T17:00:00+00:00",
+      "public_by_utc": "2026-12-24T22:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "VIX",
+      "quote": "VIX",
+      "tier": "core",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^VIX",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T18:15:00+00:00",
+      "public_by_utc": "2026-12-24T18:15:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "DJI",
+      "quote": "DJI",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^DJI",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T18:00:00+00:00",
+      "public_by_utc": "2026-12-24T18:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "SOX",
+      "quote": "SOX",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^SOX",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T18:00:00+00:00",
+      "public_by_utc": "2026-12-24T18:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "TSX",
+      "quote": "TSX",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^GSPTSE",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T18:00:00+00:00",
+      "public_by_utc": "2026-12-24T18:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "CAC",
+      "quote": "CAC",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^FCHI",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T13:05:00+00:00",
+      "public_by_utc": "2026-12-24T13:05:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "SMI",
+      "quote": "SMI",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-23",
+      "source": "Yahoo ^SSMI",
+      "calendar_reference": "2026-12-23",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-23T16:30:00+00:00",
+      "public_by_utc": "2026-12-23T16:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "IBEX",
+      "quote": "IBEX",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^IBEX",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T13:00:00+00:00",
+      "public_by_utc": "2026-12-24T13:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "SENSEX",
+      "quote": "SENSEX",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^BSESN",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T10:00:00+00:00",
+      "public_by_utc": "2026-12-24T10:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "SHCOMP",
+      "quote": "SHCOMP",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-25",
+      "source": "Yahoo 000001.SS",
+      "calendar_reference": "2026-12-25",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-25T07:00:00+00:00",
+      "public_by_utc": "2026-12-25T07:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "MXX",
+      "quote": "MXX",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 1,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^MXX",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T21:00:00+00:00",
+      "public_by_utc": "2026-12-24T21:00:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "KOSDAQ",
+      "quote": "KOSDAQ",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^KQ11",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T06:30:00+00:00",
+      "public_by_utc": "2026-12-24T06:30:00+00:00",
+      "quote_age_hours_at_cut": null
+    },
+    {
+      "market": "AEX",
+      "quote": "AEX",
+      "tier": "extra",
+      "dates_screened": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scorable": 5,
+      "hits": 0,
+      "last_close_date": "2026-12-24",
+      "source": "Yahoo ^AEX",
+      "calendar_reference": "2026-12-24",
+      "stale_by_calendar_days": 0,
+      "last_close_utc": "2026-12-24T13:05:00+00:00",
+      "public_by_utc": "2026-12-24T13:05:00+00:00",
+      "quote_age_hours_at_cut": null
+    }
+  ]
+}
