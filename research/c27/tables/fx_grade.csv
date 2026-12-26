@@ -1,0 +1,2 @@
+n,down,down_rate,median_pct,matched_rate,exact_one_sided_p,ci_low,ci_high,fresh_pass,reversed,search_pass,grade
+20,11,0.55,-0.2072744199,0.4905474849,0.377009671,0.315278133,0.7694221032,False,False,False,C

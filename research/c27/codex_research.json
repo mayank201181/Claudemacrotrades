@@ -1,0 +1,57 @@
+[
+  {
+    "topic": "C27 | EURAUD | earlier history",
+    "headline": "From the first full close after Christmas through 8 January, EURAUD fell in 11 of 20 turns in 1985–2004. The median was −0.21%. Before the conversion turn, DEM/AUD fell in just 5 of 13.",
+    "n": 20,
+    "base_rate": "49.1% lower on ordinary dates matched by year and horizon, versus 55.0% at the turn. The exact one-sided p was 0.377.",
+    "caveat": "BIS European observations use converted DEM before 1999. A failed Sydney DEM workbook check forced a disclosed replacement after the first run. UK daily spot gave 10/20 lower.",
+    "assets": ["EURAUD", "EURUSD", "AUDUSD"],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Earlier history has no decisive excess. The separate 45-cross search also fails. The corrected sample does not meet the reversal criterion."
+  },
+  {
+    "topic": "C27 | EURAUD | selection and attribution",
+    "headline": "New York closes gave 16 declines in 21 turns in 2005–25 and a −0.84% median. AUD strength drove December and EUR weakness drove January on average.",
+    "n": 21,
+    "base_rate": "50.9% lower on the matched ordinary panel. In 50,000 shared-date shuffles, 55.7% of best crosses reached 16 hits and 21.3% reached both 16 and the observed median.",
+    "caveat": "Both contiguous 20-year slices gave 15 declines and a −0.87% median. The reported −0.58% is unresolved. Median intraday adversity was 0.92%. The joint equity, metals and Shanghai residual fell in 15 of 21.",
+    "assets": ["EURAUD", "EURNZD", "AUDCHF", "NZDCHF", "GBPAUD", "EURCAD", "EURNOK"],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "The sample was used for discovery. The standardized maximum p was 0.472 and BH q was 0.578. No pair survived 10%. The residual maximum p was 0.501."
+  },
+  {
+    "topic": "C27 | EURAUD | state at Christmas",
+    "headline": "Only one of the five closest historical turns fell and the median was +0.96%. Eight of eight broad macro sign matches fell, with no overlap between the two sets.",
+    "n": 5,
+    "base_rate": "The other 30 of 35 complete historical states had 23 declines and a −0.92% median. Zero of 35 matched all eight signs and curve conditions.",
+    "caveat": "EURAUD had fallen 1.25% over five sessions by the 24 December close. Leveraged EUR positioning for 21 December was the most net short as a share of open interest in 156 weeks. Separate USD contracts cannot establish paired positions.",
+    "assets": ["EURAUD", "EURUSD", "AUDUSD", "SPX", "DXY", "US10Y", "VIX"],
+    "as_of": "2026-12-24",
+    "grade": "C",
+    "why_rejected": "The rank-based state comparison weakens the lower hypothesis across three, five and seven neighbours. It is a small descriptive split with no independent forecasting record."
+  },
+  {
+    "topic": "C27 | Japan | announced purchase schedules",
+    "headline": "The next-session 10y JGB change across completed schedule cuts was flat at the median, with five yield rises, three unchanged and six falls. The median 10s30s change was +0.35 bp.",
+    "n": 14,
+    "base_rate": "Across 35 quarter ends without a known overlapping cut, the median next-session 10y rose 0.5 bp and 10s30s steepened 0.2 bp.",
+    "caveat": "The archive documents notices in 53 of 85 target periods. Early cuts can apply to one bucket or a frequency. Single offers are separate. The latest notice is censored.",
+    "assets": ["JGB5Y", "JGB10Y", "JGB20Y", "JGB30Y", "USDJPY"],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Only two schedule cuts had a qualifying prior press call in the same direction. No contrary call was verified. Most release hours were unresolved."
+  },
+  {
+    "topic": "C27 | Japan | ¥200bn monthly steps",
+    "headline": "Next-session median 5y, 10y, 20y and 30y changes were −4.8, −4.2, −3.0 and −3.8 bp. On 1 October, after the only completed exact ¥200bn nominal match, all four yields rose.",
+    "n": 3,
+    "base_rate": "The 35 ordinary quarter-end medians were +0.5, +0.5, +0.6 and +0.8 bp. The 10s30s median was −1.1 bp across the three steps versus +0.2 bp ordinarily.",
+    "caveat": "The 31 March 2026 release time is unknown and 16 June coincided with the cash fix on a policy day. On 30 September the schedule followed the fix. The 25 December Q1 2027 notice removes ¥180bn from 1–10y and zero beyond 25y. Its first subsequent Tokyo close is outside the study.",
+    "assets": ["JGB5Y", "JGB10Y", "JGB20Y", "JGB30Y", "USDJPY"],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "All three cuts followed official guidance. The two timed next-session reactions had opposite signs and the median 10y change switches to +2.1 bp at implementation quarter ends."
+  }
+]

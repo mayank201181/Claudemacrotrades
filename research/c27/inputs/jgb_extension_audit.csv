@@ -1,0 +1,2 @@
+fork,sha256,exact_pst_rows,fork_fetched_utc,paired_levels,same_expiry,within_tick,pass_check
+https://raw.githubusercontent.com/BorderCollieLover/pysystemtrade/22342a773e310abd63d8281b1b7bee4c0de3f92e/data/futures/multiple_prices_csv_spliced/JGB.csv,d5c2fb100d926fd059efb474c28113735920ae8a9c4326bf34bba1df75240181,5434,2026-12-26T16:12:44+00:00,95,81,9,False

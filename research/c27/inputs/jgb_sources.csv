@@ -1,0 +1,6 @@
+series,source,fetched_utc,sha256,bytes
+mof,git:7347b50e9ea982b251341c058608c93cbc1b2d0a:jp/mof_jgb_yields.csv,2026-12-26T16:00:43+00:00,85710e5037db557a8e1a81455f477c0e07738e3b041c7dda6d7c8248eda15908,1199564
+dec,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv,2026-12-26T16:00:43+00:00,2c961f633a6c1b9465890cb855b7f7cb1d42db553f9f987999d3f933c85afa5d,2045
+dated,https://raw.githubusercontent.com/pst-group/pysystemtrade/a62269d27707806ba61f516791b71a9cd14cf268/data/futures/multiple_prices_csv/JGB.csv,2026-12-26T16:00:44+00:00,2f12c32c5430ea740b56ab8379a57682626c3fb2f1a5ed05337d584a9548e9da,1250986
+instrument,https://raw.githubusercontent.com/pst-group/pysystemtrade/a62269d27707806ba61f516791b71a9cd14cf268/data/futures/csvconfig/instrumentconfig.csv,2026-12-26T16:00:44+00:00,33d4cecb6eacebf8400e23727036b28cfead50b7c74030f28487e0c119a5776b,35500
+clock,https://raw.githubusercontent.com/pst-group/pysystemtrade/a62269d27707806ba61f516791b71a9cd14cf268/syscore/dateutils.py,2026-12-26T16:00:44+00:00,ffd25f0f9c3f299fc4db4c8595e7d56759a31d94795a7f4d9956a2d8dae9faab,22386
