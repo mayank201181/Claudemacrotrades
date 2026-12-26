@@ -1,0 +1,3 @@
+quote,date,study_z,source,observations,first,active_hours,age_hours,single_feed_z,same_event
+USDCNH,2026-12-24,-4.266166,Yahoo hourly,23,2026-11-24,24,0,-4.24569726,True
+USDCNH,2026-12-24,-4.266166,Dukascopy hourly BID,23,2026-11-24,24,0,-4.26616582,True
