@@ -233,3 +233,12 @@ def test_a_basket_day_needs_every_currency(monkeypatch):
     monkeypatch.setattr(stays_feed, "_yahoo", feed)
     got = stays_feed.basket(datetime(2026, 12, 24, 3, tzinfo=UTC))
     assert [d for d, _ in got] == ["2026-12-21", "2026-12-22"]          # no yen on the 23rd, so no basket that day
+
+
+def test_a_companion_behind_the_card_is_not_counted(monkeypatch):
+    bars = series([105.0] * 6)
+    old = stays_feed.Bars(bars.days[:-1], bars.close[:-1], None, None)
+    history = dict(cut=bars.days[-7], markets={m: book() for m in ("EURUSD", "EURGBP", "EURJPY", "EURCHF")})
+    feed = dict(EURUSD=bars, EURGBP=bars, EURJPY=old, EURCHF=old)
+    facts = stays.study(history, feed, {}, ["EURUSD"], None, lambda url, **_: b"{}")
+    assert facts["EURUSD"]["company"]["weak"] == ("EUR", [("USD", 6), ("GBP", 6)], 2)

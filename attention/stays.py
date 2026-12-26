@@ -538,7 +538,9 @@ def study(history, feed, series, wanted, cftc, fetch):
             past = [_paths(s, book["unit"] == "bp") for s in book[side]]
             past += [dict(close_of(bars, s, book["unit"], regimes), live=True) for s in tracks[market][side]["finished"] if s["ended"] > cut]
             if past and sum(s["n"] < now["day"] for s in past) >= SHARE * len(past):
-                out[market] = rare(market, side, now, past, book, bars, running, regimes, levels, cftc, fetch)
+                # A companion whose last close is older is left out of both numbers in "x of y currencies".
+                level = {m: r for m, r in running.items() if feed[m].days[-1] >= bars.days[-1]}
+                out[market] = rare(market, side, now, past, book, bars, level, regimes, levels, cftc, fetch)
         except Exception as exc:  # noqa: BLE001 - one market's fault does not cost the others
             print("Stay skipped:", market, side, type(exc).__name__, exc)
     return out
