@@ -138,7 +138,8 @@ class Panel:
                     self.opened[h][:, j] = paths(a, h, opening=True)[0].reindex(self.days)
             if k in DELAYED:
                 # A receipt at D+1 or later cannot change the size filter on D.
-                assert (a.pub.dt.tz_convert(NY).dt.date > a.index.date).all()
+                # The following Tokyo morning can still be the same NY date.
+                assert (a.pub > clock(a.index, CUT, NY)).all()
             strict = a.fx_ny.eq(1) if CLASS.get(k) == "FX" else pd.Series(True, index=a.index)
             ohlc = int((a.high.notna() & strict).sum()) if "high" in a else 0
             dates = a.index[(a.pub <= FINAL) & strict]

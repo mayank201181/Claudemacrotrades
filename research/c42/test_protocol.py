@@ -191,3 +191,11 @@ def test_card_excludes_future_analogues():
     assert c["following"]["20"]["like"]["n"]==7
     p.y[20][7:]=9000.
     assert c==card(p,z,26)
+
+
+def test_next_tokyo_release_is_late_on_same_new_york_date():
+    f = mock_bars().assign(zone="Asia/Tokyo",cut="15:00",pub_cut="10:00",lag=1)
+    a = observations("JP10Y",f,.5)
+    assert (a.pub.dt.tz_convert(NY).dt.date == a.index.date).all()
+    assert (a.pub > clock(a.index,"18:30",NY)).all()
+    assert a.feature.isna().all()
