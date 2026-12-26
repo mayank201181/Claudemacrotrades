@@ -33,7 +33,9 @@ async function run(browser, width, dark) {
       MacroDeskMoves.tab(document.querySelector('main'), {active: () => true});
     }, [data, Date.parse(clock)]);
   };
-  await start({...doc, built_at: '2026-12-21T23:25:00+00:00'}, '2026-12-22T01:00:00Z');
+  // A supplied edition may be any date. Use its own as-of day for the layout and sorting checks.
+  const fresh = new Date(Date.parse(doc.asof) + 25 * 3600e3).toISOString();
+  await start({...doc, built_at: doc.asof + 'T23:25:00Z'}, fresh);
   await page.waitForSelector('.mv-table tbody tr');
   const shown = i => page.$$eval('.mv-table tbody tr', (rows, i) => rows.map(r => Math.abs(parseFloat(r.cells[i + 1].querySelector('strong').textContent) || 0)), i);
   for (let i = 0; i < 5; i++) {
@@ -53,12 +55,12 @@ async function run(browser, width, dark) {
   assert.match(await page.textContent('.mv-table'), /[A-Z]{2,4}[FGHJKMNQUVXZ]\d\d/, 'a future names its contract');
   await page.click('.mv-filters button:text-is("Down")');
   assert((await page.$$eval('.mv-table td.mv-on strong', c => c.map(x => x.textContent))).every(t => t.startsWith('-') || parseFloat(t) === 0));
-  // Two days later the same file must call itself stale.
-  await start({...doc, built_at: '2026-12-21T23:25:00+00:00'}, '2026-12-24T01:05:00Z');
+  // Keep the visibility and offline checks on fixed weekdays, even for a holiday-week input.
+  await start(sample, '2026-12-24T01:05:00Z');
   await page.waitForSelector('.mv-table tbody tr');
   assert((await page.textContent('.toolbar')).includes('STALE by 2d'));
   // Left open past the next edition's deadline: stale even when the reload fails, then the new edition replaces it.
-  await start({...doc, built_at: '2026-12-21T23:25:00+00:00'}, '2026-12-22T01:00:00Z');
+  await start(sample, '2026-12-22T01:00:00Z');
   await page.waitForSelector('.mv-table tbody tr');
   const wake = (clock, data) => page.evaluate(([now, d]) => {
     window.clock = now;
@@ -68,7 +70,7 @@ async function run(browser, width, dark) {
   await wake('2026-12-23T01:05:00Z', null);
   await page.waitForFunction(() => document.querySelector('.toolbar').textContent.includes('STALE by 1d'));
   assert.equal((await shown(0)).length, 30, 'table kept when a reload fails');
-  await wake('2026-12-23T01:10:00Z', {...doc, asof: '2026-12-22', built_at: '2026-12-22T23:25:00+00:00'});
+  await wake('2026-12-23T01:10:00Z', {...sample, asof: '2026-12-22', built_at: '2026-12-22T23:25:00+00:00'});
   await page.waitForFunction(() => document.querySelector('.toolbar').textContent.includes('Tue 22 Dec'));
   assert(!(await page.textContent('.toolbar')).includes('STALE'));
   assert.deepEqual(errors, []);
