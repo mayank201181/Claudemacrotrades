@@ -46,6 +46,17 @@ def strata(g):
 def report():
     x=split_table()
     save(revision_tape(),'revision_packet')
+    # Hold the original eight events fixed. Check robustness of the amount
+    # of offset to an alternative dated poll, without adding a new screen.
+    alt=pd.read_csv(T/'crosscheck.csv')
+    alt=alt[(alt.source_alt=='WSCN')&(alt.minutes==0)&(alt.delta_actual==0)&(alt.release=='NFP')]
+    eight=x[(x.year>=2019)&(x.NFP*x.U3>0)&(x.with_both*x.NFP<=0)].copy()
+    eight=eight.merge(alt[['time_utc','consensus','consensus_alt']],on='time_utc',how='left',validate='1:1')
+    eight['alt_net']=eight['first']-eight.consensus_alt+eight.two_month_revision
+    assert len(eight)==8 and eight.alt_net.notna().all()
+    save(eight[['period','time_utc','first','consensus','consensus_alt','NFP','U3','AHE',
+         'prior_revision_alfred','second_month_revision','two_month_revision','with_both','alt_net',
+         'TU_m30','TU_m60','TY_m60','CMT2_close','CMT10_close','other_60']],'offset_dates')
     rows=[]
     for part,case,cond in strata(x):
         for col in ['TU_m30','TY_m30','TU_m60','TY_m60','CMT2_close','CMT10_close']:

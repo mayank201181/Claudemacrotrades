@@ -49,9 +49,10 @@ python code/wires.py
 python code/features.py
 python code/strikes.py
 python code/context_inputs.py
+python code/federal.py --extract
 python code/market_download.py
 python code/market_windows.py
 bash code/rebuild.sh
 ```
 
-These optional steps depend on external availability. [ISM headings](data/wire_employment.csv) and [strike snapshots](data/strike_vintages.csv) record their own URLs and checksums. The [market register](tables/market_sources.csv) records raw file hashes including explicitly empty responses. Rolling vendor windows can expire. The saved [coverage](tables/market_coverage.csv) and [clock comparisons](tables/market_clocks.csv) document which price series were actually used.
+These optional steps depend on external availability. [ISM headings](data/wire_employment.csv) and [strike snapshots](data/strike_vintages.csv) record their own URLs and checksums. The [federal claims extract](data/ucfe_proxy.csv) carries its own 29 November 2026 commit stamp, URL and raw chart digest. Only plotted points that exactly recover a Saturday and an integer count are included. The [market register](tables/market_sources.csv) records raw file hashes including explicitly empty responses. Rolling vendor windows can expire. The saved [coverage](tables/market_coverage.csv) and [clock comparisons](tables/market_clocks.csv) document which price series were actually used.

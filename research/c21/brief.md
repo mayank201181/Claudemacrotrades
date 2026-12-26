@@ -4,7 +4,7 @@
 
 - In the new ADP regime, payrolls beat **21 of 30 times after ADP missed**, versus 13 of 21 after ADP beat. Most of that is the payroll base rate. Even outside recessions, a negative payroll print was revised up 10/17 times but the next print beat only 8/17.
 - The prior jobless rate was 4.0280%. When the prior was above its displayed tenth and the poll was up a tenth, **10 came in low, six matched and none came in high**. The low-miss rate is almost identical to that for *all* polls up a tenth. Rounding adds little.
-- Since 2019, when payrolls and unemployment conflicted **and two months of revisions erased or reversed the payroll surprise**, the first-hour two-year yield direction followed unemployment 8/8 times. With the headline sign intact it was 13/28. Revisions arrive with the print. The eight cases are exploratory, with shuffle p 0.0046 and pooled q 0.223.
+- Since 2019, when payrolls and unemployment conflicted **and two months of revisions erased or reversed the payroll surprise**, the first-hour two-year yield direction followed unemployment 8/8 times. With the headline sign intact it was 13/28. Revisions arrive with the print. One [borderline case](tables/offset_dates.csv) depends on the poll vendor. The eight cases are exploratory, with shuffle p 0.0046 and pooled q 0.223.
 
 ## Release sheet · Singapore, January 2027
 
@@ -27,7 +27,7 @@
 All times SGT. These are **mechanical** changes on the final information scale. No scheduled print can upgrade the historical grade.
 
 - **31 Dec 21:30** · Initial claims poll 190k. With no continuing poll, below 174.6k turns payrolls up on the partial panel. With continuing claims at consensus the threshold is 164.2k. An absent poll contributes no observation.
-- **5 Jan 23:00 and 6 Jan 21:15** · JOLTS and ADP enter payrolls as surprises. With no intervening additions, openings above 8.441m or ADP above 207.3k would cross upward. Once preceding inputs meet consensus neither can do it alone. Manufacturing ISM employment affects the secondary demand rules only.
+- **5 Jan 23:00 and 6 Jan 21:15** · JOLTS and ADP enter payrolls as surprises. With no intervening additions, openings above 8.441m or ADP above 207.3k would cross upward. Once preceding inputs meet consensus neither can do it alone. Manufacturing ISM employment affects the secondary demand rules only. It is early this month. [Historically it was 90 minutes late on 13/203 payroll dates](tables/ism_timing.csv).
 - **7 Jan 21:30 and 23:00** · Claims replace the latest post-survey observations when polls exist. Services ISM employment completes the demand evidence. Both arrive after ADP. With claims 15k/40k below poll, openings 350k high and ADP 75k high, the payroll correction is still just +21.9k against a 25.4k threshold. The [larger joint shocks](tables/scenarios.csv) cross in both directions.
 
 [Evidence and exceptions](verdict.md) · [Numbers and denominators](tables/front_page.csv) · [Update guide](README.md) · [Source gaps](completeness.md)

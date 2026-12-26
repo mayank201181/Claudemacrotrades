@@ -283,12 +283,39 @@ def resets(e):
     save(pd.DataFrame(out),'annual_summary')
 
 
+def ism_clocks(e):
+    """Check even the ISM months without an archived employment component."""
+    releases=pd.read_csv(D/'other_releases.csv',parse_dates=['time_utc'])
+    used=pd.read_csv(T/'input_clocks.csv',parse_dates=['time_utc'])
+    rows=[]
+    for series,title in [('ism_m','ISM Manufacturing PMI'),('ism_s','ISM Services PMI')]:
+        item=releases[releases.event==title].copy()
+        item['period']=item.time_utc.dt.strftime('%Y-%m').map(prior_month)
+        t=item.set_index('period').time_utc
+        for code,rule in [('NFP','demand'),('ADP','business'),('JOLTS','vacancies')]:
+            obs=e[(e.release==code)&e.surprise.notna()&(e.year>=2010)]
+            a=obs[['period','time_utc']].copy()
+            parts=used[(used.release==code)&(used.model==rule)&(used.series==series)].set_index('period')
+            a['release']=code
+            a['series']=series
+            a['headline_utc']=a.period.map(t)
+            a['minutes_before']=(a.time_utc-a.headline_utc).dt.total_seconds()/60
+            a['component_utc']=a.period.map(parts.time_utc)
+            a['component_value']=a.period.map(parts.actual)
+            a['status']=np.select([a.headline_utc.isna(),a.minutes_before<=0,a.component_utc.isna()],
+                                   ['missing clock','same or later','earlier but no verified component'],'earlier and used')
+            assert a.component_utc.notna().eq(a.status.eq('earlier and used')).all()
+            rows.append(a)
+    save(pd.concat(rows,ignore_index=True),'ism_timing')
+
+
 def run():
     e=pd.read_csv(D/'events.csv',parse_dates=['time_utc'])
     e['year']=e.time_utc.dt.year
     e['month']=e.period.str[-2:].astype(int)
     w=pd.read_csv(T/'walk.csv')
     w=w[w.surprise.notna()&w.run.eq('all')]
+    ism_clocks(e)
     condition(e,w)
     adp(e,w)
     resets(e)

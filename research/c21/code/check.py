@@ -45,7 +45,19 @@ def windows():
     r=file('revision_packet')
     assert (r.ff_revision-r.prior_revision_alfred).abs().dropna().max()==0
     assert r.two_month_revision.notna().sum()==202
-    print('Market endpoints, overlap clocks and revision packets verified')
+    o=file('offset_dates')
+    assert len(o)==8 and (o.TU_m60*o.U3<0).all()
+    assert (o.with_both*o.NFP<=0).all() and (o.with_both*o.alt_net<0).sum()==1
+    assert (o.AHE*o.U3<0).sum()==5 and o.AHE.eq(0).sum()==2
+    v=file('prior_vintages').query("vintage=='first' and time_utc>='2010'")
+    assert v.nfp_change.eq(v.archive_nfp).all()
+    for name in ['rate_residual','ahe_residual']:
+        assert v[name].abs().dropna().max()<=.0501
+    fed=file('federal_dates')
+    assert fed.dropna(subset=['surprise','ucfe_initial']).shape[0]==41
+    assert fed.loc[fed.ucfe_initial.idxmax(),'period']=='2025-10'
+    assert not file('input_clocks').series.str.contains('ucfe|_revised|_audit').any()
+    print('Market endpoints, overlap clocks, BLS vintages and revision packets verified')
 
 
 def scores():
@@ -66,6 +78,12 @@ def scores():
     assert (t<=pd.Timestamp(ASOF)).all()
     cut={k:cutoff26(*k) for k in set(zip(x.period,x.release))}
     assert x.by_26th.eq(t<=pd.Series([cut[k] for k in zip(x.period,x.release)])).all()
+    ism=file('ism_timing')
+    a=ism[ism.release.eq('NFP') & ism.series.eq('ism_m')]
+    b=ism[ism.release.eq('NFP') & ism.series.eq('ism_s')]
+    assert len(a)==len(b)==203 and (a.minutes_before==-90).sum()==13
+    assert (a.minutes_before>0).sum()==190 and a.component_utc.count()==143
+    assert (b.minutes_before>0).sum()==b.component_utc.count()==135
     tests=file('placebo')
     np.testing.assert_allclose(engine.benjamini_hochberg(tests.p_shuffle),tests.q,rtol=2e-10)
     assert tests.q.le(.1).equals(tests.pass_10pct)
