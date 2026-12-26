@@ -172,6 +172,8 @@ async function fixture(t,files) {
     assert.fail(main.textContent.slice(-900));
   };
   w.MacroDeskSeasonality.render(main,{active:()=>true,esc:s=>String(s).replaceAll('<','&lt;')});
+  await until('Briefing');
+  main.querySelector('[data-view=briefing]').click();
   await until('no fires');
   return {main, until, click:selector=>main.querySelector(selector).click()};
 }

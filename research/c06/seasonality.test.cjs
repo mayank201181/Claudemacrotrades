@@ -33,7 +33,12 @@ function fixture(t) {
     return new Response(JSON.stringify(files[name]), {status:files[name] ? 200 : 503});
   };
   w.eval(readFileSync('site/seasonality.js', 'utf8'));
-  const render = () => w.MacroDeskSeasonality.render(el, {esc:String, active:() => true});
+  const render = async () => {
+    w.MacroDeskSeasonality.render(el, {esc:String, active:() => true});
+    // Briefing is a subtab. A failed refresh can show an edition warning before the subtabs.
+    await until(() => el.querySelector('[data-view=briefing]') || el.textContent.includes('edition changed'));
+    el.querySelector('[data-view=briefing]:not(.active)')?.click();
+  };
   const until = async fn => {
     for (let j=0; j<100; j++) {
       if (fn()) return;
@@ -46,7 +51,7 @@ function fixture(t) {
 
 test('returning re-reads data, mixed editions fail closed and refresh recovers', async t => {
   const {el, calls, render, files, meta, until} = fixture(t);
-  render();
+  await render();
   await until(() => el.textContent.includes('2/3'));
   assert.match(el.textContent, /source mismatch/);
   assert.match(el.textContent, /1d behind/);
@@ -54,7 +59,7 @@ test('returning re-reads data, mixed editions fail closed and refresh recovers',
     [k, createHash('sha256').update(JSON.stringify(files[k])).digest('hex')]));
   const good = files['upcoming.json'];
   files['upcoming.json'] = {};
-  render();
+  await render();
   await until(() => el.textContent.includes('edition changed'));
   assert.equal(el.querySelector('table'), null);
   files['upcoming.json'] = good;
@@ -65,7 +70,7 @@ test('returning re-reads data, mixed editions fail closed and refresh recovers',
 
 test('a month-only scan survives absent weeks and short paths say how many years', async t => {
   const {el, render, until, luck} = fixture(t);
-  render();
+  await render();
   await until(() => el.textContent.includes('2/3'));
   el.querySelector('[data-view=align]').click();
   el.querySelector('[data-k=period] [data-v=m]').click();
@@ -81,7 +86,7 @@ test('a month-only scan survives absent weeks and short paths say how many years
 test('a failed subview does not leave a perpetual pending state', async t => {
   const {el, render, files, until} = fixture(t);
   delete files['bt.json'];
-  render();
+  await render();
   await until(() => el.textContent.includes('Walk-forward unavailable'));
   el.querySelector('[data-view=analogs]').click();
   await until(() => el.textContent.includes('Analogs unavailable'));
@@ -105,7 +110,7 @@ test('both scanners show the actual cut for points and pips', async t => {
     files['upcoming.json'][unit] = [[[grid * series.scale, grid * series.scale, grid * series.scale]]];
     files['bt.json'][unit] = files['bt.json'][meta.series[0].id];
   }
-  render();
+  await render();
   for (const view of ['briefing', 'upcoming']) {
     if (view === 'upcoming') el.querySelector('[data-view=upcoming]').click();
     await until(() => el.querySelector('[data-sid=pips]'));
