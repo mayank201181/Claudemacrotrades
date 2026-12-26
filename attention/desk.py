@@ -48,7 +48,7 @@ ALIASES = {
 }
 FIELDS = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason".split()
 EXTRAS = "instrument n z_plain depth rarity magnitude significance frame study metric group bar_end_utc stale_after original_signal pctl_metric".split()
-EXTRAS += "indicator country block flip direction event lead_pctl a b adir bdir tenor n_low n_high place".split()
+EXTRAS += "indicator country block flip direction event lead_pctl a b adir bdir tenor n_low n_high place up usual".split()
 VOL_FIELDS = "kind unit value iv_date iv_status lookback first straddle range range_start".split()
 MAX_BYTES = 2_000_000
 DIGEST = 20          # rows printed for the Takeaways (desk_attention.txt); the JSON keeps TOP
@@ -133,7 +133,9 @@ def _row(r, source, day, built, now):
             or not all(r[k] is None or _number(r[k]) for k in ("z", "chg_1w_sd", "chg_1m_sd"))
             or not (r["pctl"] is None and tab == "hybrid" or _number(r["pctl"]) and 0 <= r["pctl"] <= 100)):
         raise ValueError("Invalid row")
-    if r["stale"]:
+    # Owner's card yes, 26 Dec 2026: an analog earns a place here when its past paths agree. How far they
+    # disagree stays on the Analogs tab, in its own Attention strip.
+    if r["stale"] or tab == "analogs" and extra.get("metric") == "dispersion":
         return None
     if tab == "cftc" or (tab == "scanner" and extra.get("study") == "CFTC"):
         if any(r["obs_date"] != expected_report(t)[0] for t in (built, now)):

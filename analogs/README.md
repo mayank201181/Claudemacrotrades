@@ -115,6 +115,9 @@ The weekly strip uses **Asset → 120 sessions → Vol-scaled → +60**. It keep
 - **Match distance** measures the gap to the closest path. A smaller value means a closer historical match.
 - **Episode turnover** counts new episodes among the five versus one calendar week earlier. To allow a match to move forward with the reference, dates less than 30 sessions apart count as one episode. Half of the 60-session spacing keeps this pairing unique. The file also gives the number of exact date changes and the new episode dates.
 - **Path disagreement** takes the root mean square of the cross-sectional standard deviation of the five historical paths from +1 through +60, in each path's daily volatility units. It catches differences along the way even if the paths end together. A wider spread means less agreement.
+- **Past paths agree** (owner's yes, 26 Dec 2026) appears when all five periods moved the same way over the 60 sessions and their spread is below the median of the prior weeks. It then stands for that market in place of the three readings above. It ranks on the size of the average 60-session move divided by that spread, against the same measure in the prior weeks. The reason gives how often any 60-session spell of that market went the same way, because five rises mean less in a market that usually rises.
+
+The main Attention list takes no Path disagreement rows. They stay in this strip.
 
 The baseline repeats the search on the previous 156 weekly cutoffs using each market's latest available close within that week. The display uses at least 52 prior comparisons. Missing weeks remain empty. The histories use today's rebased chart data, with small rounding differences possible near ties. Each search limits the comparison sample to what had finished before the start of that reference path. The 1w and 4w changes use the earlier changes at the same horizon. The comparisons describe historical resemblance only.
 

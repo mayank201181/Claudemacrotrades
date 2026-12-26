@@ -18,7 +18,7 @@ def check_history(frame, unit, row, live):
         date_end = frame.index[-1] - pd.Timedelta(weeks=w)
         prefix = frame.loc[:date_end]
         refs = []
-        distance = dispersion = turnover = None
+        distance = dispersion = turnover = agreement = None
         if len(prefix) > 300 and date_end - prefix.index[-1] < pd.Timedelta(days=7):
             tape = paths.Tape.make(prefix, {row["id"]: unit})
             if not w:
@@ -34,10 +34,14 @@ def check_history(frame, unit, row, live):
             if len(refs) == 5:
                 moves = [tape.multiplier[i, 0] * (tape.values[i+1:i+61, 0] - tape.values[i, 0]) for i in refs]
                 dispersion = np.sqrt(np.mean(np.var(moves, axis=0)))
+                end = np.array([m[-1] for m in moves])
+                agreement = abs(end.mean()) / dispersion if dispersion > 1e-9 else None
+                if not w and key == "agreement":
+                    assert (end > 0).all() if row["x"]["up"] else (end < 0).all()
                 if len(old) == 5:
                     turnover = sum(min(abs(i-j) for j in old) >= 30 for i in refs)
         if w < 157:
-            history.append(dict(distance=distance, dispersion=dispersion, turnover=turnover)[key])
+            history.append(dict(distance=distance, dispersion=dispersion, turnover=turnover, agreement=agreement)[key])
         old = refs
     values = pd.Series(history, dtype=float)
     h, value = values.iloc[:-1], values.iloc[-1]
@@ -97,7 +101,12 @@ def check(folder, full):
                 paths_ahead.append(line / book["traces"][str(p)]["legs"][0]["sigma"])
             rms = np.sqrt(np.mean(np.var(paths_ahead, axis=0)))
             # Chart sigma is stored before quantisation of the rebased histories.
-            np.testing.assert_allclose(rms, x["value"], rtol=2e-5, atol=1e-6)
+            spread = x["spread"] if x["metric"] == "agreement" else x["value"]
+            np.testing.assert_allclose(rms, spread, rtol=2e-5, atol=1e-6)
+            if x["metric"] == "agreement":
+                end = np.array([p[-1] for p in paths_ahead])
+                assert (end > 0).all() if x["up"] else (end < 0).all()
+                np.testing.assert_allclose([abs(end.mean()) / rms, np.median(end)], [x["value"], x["move"]], rtol=4e-5, atol=1e-5)
         print(row["obs_date"], row["label"], row["score"], row["pctl"], row["reason"])
 
 

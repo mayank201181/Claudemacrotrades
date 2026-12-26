@@ -124,6 +124,19 @@ def test_countries_take_no_seat_and_flag_no_market():
         desk.build({"countries": docs["countries"]}, NOW)
 
 
+def test_analogs_that_disagree_stay_on_their_own_tab():
+    """Owner 26 Dec 2026: an analog earns a place on the desk list when its past paths agree."""
+    apart, agree, gap = (row("analogs", i, s) for i, s in (("HYG", 99.5), ("CAC", 88), ("KRE", 75)))
+    apart["x"]["metric"], gap["x"]["metric"] = "dispersion", "distance"
+    apart["chg_1w_sd"] = 3.9
+    agree["x"].update(metric="agreement", up=5, usual=60.4)
+    peers, change = [], {**apart, "id": "OSX"}
+    d = desk.build({"analogs": {**source(apart, agree, gap), "extra_changes": []}}, NOW, peer_rows=peers)
+    assert [r["id"] for r in d["rows"]] == ["CAC", "KRE"] == [r["id"] for r in peers]
+    assert d["rows"][0]["x"]["up"] == 5 and d["rows"][0]["x"]["usual"] == 60.4
+    assert list(desk._changes("analogs", dict(count=9, extra_changes=[change]), [], NOW.date(), NOW, NOW)) == []
+
+
 def test_invalid_or_missing_inputs_are_isolated_and_reported(monkeypatch):
     bar = row(H4)
     bar["x"]["bar_end_utc"] = (NOW + timedelta(minutes=1)).isoformat()
