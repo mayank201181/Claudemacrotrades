@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="872" viewBox="0 0 1080 872" role="img" aria-labelledby="title desc">
+<title id="title">US 10-year cash yield into the first hour after ISM manufacturing</title>
+<desc id="desc">Each qualifying miss is paired with an ordinary release matched on the prior week. Horizontal strokes give the range from entry and dots show 11 am changes.</desc>
+<rect width="1080" height="872" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="37" font-size="26" font-weight="700" text-anchor="start" fill="#112E44">US 10-year yield in the first hour after ISM manufacturing</text>
+<text x="32" y="66" font-size="17" font-weight="400" text-anchor="start" fill="#456176">Change from the last completed bar before 10:00 New York   ·   basis points</text>
+<text x="32" y="102" font-size="16" font-weight="700" text-anchor="start" fill="#006C60">●   Miss of at least 1 SD</text>
+<text x="270" y="102" font-size="16" font-weight="700" text-anchor="start" fill="#8D5315">●   Matched ordinary release</text>
+<text x="590" y="102" font-size="15" font-weight="400" text-anchor="start" fill="#456176">Line shows excursion range including entry. Dot marks 11:00.</text>
+<rect x="18" y="155" width="1044" height="67" fill="#F3F7F9"/>
+<rect x="18" y="289" width="1044" height="67" fill="#F3F7F9"/>
+<rect x="18" y="423" width="1044" height="67" fill="#F3F7F9"/>
+<rect x="18" y="557" width="1044" height="67" fill="#F3F7F9"/>
+<rect x="18" y="691" width="1044" height="67" fill="#F3F7F9"/>
+<text x="212.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">-10</text>
+<line x1="212.00" y1="150" x2="212.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="277.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">-8</text>
+<line x1="277.00" y1="150" x2="277.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="342.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">-6</text>
+<line x1="342.00" y1="150" x2="342.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="407.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">-4</text>
+<line x1="407.00" y1="150" x2="407.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="472.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">-2</text>
+<line x1="472.00" y1="150" x2="472.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="537.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">0</text>
+<line x1="537.00" y1="150" x2="537.00" y2="758" stroke="#8798A7" stroke-linecap="round" stroke-width="1.5"/>
+<text x="602.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">+2</text>
+<line x1="602.00" y1="150" x2="602.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="667.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">+4</text>
+<line x1="667.00" y1="150" x2="667.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="732.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">+6</text>
+<line x1="732.00" y1="150" x2="732.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="797.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">+8</text>
+<line x1="797.00" y1="150" x2="797.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="862.0" y="140" font-size="14" font-weight="600" text-anchor="middle" fill="#456176">+10</text>
+<line x1="862.00" y1="150" x2="862.00" y2="758" stroke="#DDE6EB" stroke-linecap="round" stroke-width="1"/>
+<text x="32" y="140" font-size="14" font-weight="600" text-anchor="start" fill="#456176">Release date</text>
+<text x="952" y="140" font-size="14" font-weight="600" text-anchor="end" fill="#456176">11:00</text>
+<text x="1045" y="140" font-size="14" font-weight="600" text-anchor="end" fill="#456176">Prior 5d</text>
+<text x="32" y="182" font-size="16" font-weight="600" text-anchor="start" fill="#006C60">2019-01-03</text>
+<line x1="336.48" y1="177" x2="537.00" y2="177" stroke="#006C60" stroke-linecap="round" stroke-width="3"/>
+<circle cx="336.48" cy="177" r="6" fill="#006C60" stroke="white" stroke-width="1.4"/>
+<text x="952" y="182" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-6.17</text>
+<text x="1045" y="182" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-5 / -3</text>
+<text x="32" y="207" font-size="16" font-weight="600" text-anchor="start" fill="#8D5315">2019-11-01</text>
+<line x1="537.00" y1="202" x2="588.35" y2="202" stroke="#8D5315" stroke-linecap="round" stroke-width="3"/>
+<circle cx="588.35" cy="202" r="6" fill="#8D5315" stroke="white" stroke-width="1.4"/>
+<text x="952" y="207" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">+1.58</text>
+<text x="1045" y="207" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-8</text>
+<text x="32" y="249" font-size="16" font-weight="600" text-anchor="start" fill="#006C60">2019-05-01</text>
+<line x1="455.43" y1="244" x2="537.00" y2="244" stroke="#006C60" stroke-linecap="round" stroke-width="3"/>
+<circle cx="455.43" cy="244" r="6" fill="#006C60" stroke="white" stroke-width="1.4"/>
+<text x="952" y="249" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-2.51</text>
+<text x="1045" y="249" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-6</text>
+<text x="32" y="274" font-size="16" font-weight="600" text-anchor="start" fill="#8D5315">2021-08-02</text>
+<line x1="413.50" y1="269" x2="537.00" y2="269" stroke="#8D5315" stroke-linecap="round" stroke-width="3"/>
+<circle cx="420.00" cy="269" r="6" fill="#8D5315" stroke="white" stroke-width="1.4"/>
+<text x="952" y="274" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-3.60</text>
+<text x="1045" y="274" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-6</text>
+<text x="32" y="316" font-size="16" font-weight="600" text-anchor="start" fill="#006C60">2019-09-03</text>
+<line x1="329.32" y1="311" x2="537.00" y2="311" stroke="#006C60" stroke-linecap="round" stroke-width="3"/>
+<circle cx="329.32" cy="311" r="6" fill="#006C60" stroke="white" stroke-width="1.4"/>
+<text x="952" y="316" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-6.39</text>
+<text x="1045" y="316" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-2</text>
+<text x="32" y="341" font-size="16" font-weight="600" text-anchor="start" fill="#8D5315">2022-04-01</text>
+<line x1="472.00" y1="336" x2="543.50" y2="336" stroke="#8D5315" stroke-linecap="round" stroke-width="3"/>
+<circle cx="472.00" cy="336" r="6" fill="#8D5315" stroke="white" stroke-width="1.4"/>
+<text x="952" y="341" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-2.00</text>
+<text x="1045" y="341" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-2</text>
+<text x="32" y="383" font-size="16" font-weight="600" text-anchor="start" fill="#006C60">2019-10-01</text>
+<line x1="228.25" y1="378" x2="537.00" y2="378" stroke="#006C60" stroke-linecap="round" stroke-width="3"/>
+<circle cx="228.25" cy="378" r="6" fill="#006C60" stroke="white" stroke-width="1.4"/>
+<text x="952" y="383" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-9.50</text>
+<text x="1045" y="383" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-4</text>
+<text x="32" y="408" font-size="16" font-weight="600" text-anchor="start" fill="#8D5315">2020-08-03</text>
+<line x1="488.25" y1="403" x2="546.75" y2="403" stroke="#8D5315" stroke-linecap="round" stroke-width="3"/>
+<circle cx="488.25" cy="403" r="6" fill="#8D5315" stroke="white" stroke-width="1.4"/>
+<text x="952" y="408" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-1.50</text>
+<text x="1045" y="408" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-4</text>
+<text x="32" y="450" font-size="16" font-weight="600" text-anchor="start" fill="#006C60">2020-01-03</text>
+<line x1="474.60" y1="445" x2="537.00" y2="445" stroke="#006C60" stroke-linecap="round" stroke-width="3"/>
+<circle cx="474.60" cy="445" r="6" fill="#006C60" stroke="white" stroke-width="1.4"/>
+<text x="952" y="450" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-1.92</text>
+<text x="1045" y="450" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">+2 / -4</text>
+<text x="32" y="475" font-size="16" font-weight="600" text-anchor="start" fill="#8D5315">2025-01-03</text>
+<line x1="537.00" y1="470" x2="628.00" y2="470" stroke="#8D5315" stroke-linecap="round" stroke-width="3"/>
+<circle cx="621.50" cy="470" r="6" fill="#8D5315" stroke="white" stroke-width="1.4"/>
+<text x="952" y="475" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">+2.60</text>
+<text x="1045" y="475" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-1 / -1</text>
+<text x="32" y="517" font-size="16" font-weight="600" text-anchor="start" fill="#006C60">2021-05-03</text>
+<line x1="421.62" y1="512" x2="537.00" y2="512" stroke="#006C60" stroke-linecap="round" stroke-width="3"/>
+<circle cx="467.77" cy="512" r="6" fill="#006C60" stroke="white" stroke-width="1.4"/>
+<text x="952" y="517" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-2.13</text>
+<text x="1045" y="517" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">+7</text>
+<text x="32" y="542" font-size="16" font-weight="600" text-anchor="start" fill="#8D5315">2020-09-01</text>
+<line x1="504.50" y1="537" x2="589.00" y2="537" stroke="#8D5315" stroke-linecap="round" stroke-width="3"/>
+<circle cx="527.25" cy="537" r="6" fill="#8D5315" stroke="white" stroke-width="1.4"/>
+<text x="952" y="542" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-0.30</text>
+<text x="1045" y="542" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">+7</text>
+<text x="32" y="584" font-size="16" font-weight="600" text-anchor="start" fill="#006C60">2022-05-02</text>
+<line x1="465.50" y1="579" x2="553.25" y2="579" stroke="#006C60" stroke-linecap="round" stroke-width="3"/>
+<circle cx="504.50" cy="579" r="6" fill="#006C60" stroke="white" stroke-width="1.4"/>
+<text x="952" y="584" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-1.00</text>
+<text x="1045" y="584" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-1</text>
+<text x="32" y="609" font-size="16" font-weight="600" text-anchor="start" fill="#8D5315">2022-06-01</text>
+<line x1="537.00" y1="604" x2="826.25" y2="604" stroke="#8D5315" stroke-linecap="round" stroke-width="3"/>
+<circle cx="761.25" cy="604" r="6" fill="#8D5315" stroke="white" stroke-width="1.4"/>
+<text x="952" y="609" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">+6.90</text>
+<text x="1045" y="609" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-1</text>
+<text x="32" y="651" font-size="16" font-weight="600" text-anchor="start" fill="#006C60">2023-11-01</text>
+<line x1="358.25" y1="646" x2="537.00" y2="646" stroke="#006C60" stroke-linecap="round" stroke-width="3"/>
+<circle cx="429.75" cy="646" r="6" fill="#006C60" stroke="white" stroke-width="1.4"/>
+<text x="952" y="651" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-3.30</text>
+<text x="1045" y="651" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">+5</text>
+<text x="32" y="676" font-size="16" font-weight="600" text-anchor="start" fill="#8D5315">2024-01-03</text>
+<line x1="446.00" y1="671" x2="621.50" y2="671" stroke="#8D5315" stroke-linecap="round" stroke-width="3"/>
+<circle cx="530.50" cy="671" r="6" fill="#8D5315" stroke="white" stroke-width="1.4"/>
+<text x="952" y="676" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-0.20</text>
+<text x="1045" y="676" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-2 / +7</text>
+<text x="32" y="718" font-size="16" font-weight="600" text-anchor="start" fill="#006C60">2024-08-01</text>
+<line x1="387.50" y1="713" x2="537.00" y2="713" stroke="#006C60" stroke-linecap="round" stroke-width="3"/>
+<circle cx="387.50" cy="713" r="6" fill="#006C60" stroke="white" stroke-width="1.4"/>
+<text x="952" y="718" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-4.60</text>
+<text x="1045" y="718" font-size="16" font-weight="600" text-anchor="end" fill="#006C60">-19</text>
+<text x="32" y="743" font-size="16" font-weight="600" text-anchor="start" fill="#8D5315">2025-03-03</text>
+<line x1="368.00" y1="738" x2="559.75" y2="738" stroke="#8D5315" stroke-linecap="round" stroke-width="3"/>
+<circle cx="426.50" cy="738" r="6" fill="#8D5315" stroke="white" stroke-width="1.4"/>
+<text x="952" y="743" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-3.40</text>
+<text x="1045" y="743" font-size="16" font-weight="600" text-anchor="end" fill="#8D5315">-18</text>
+<line x1="20.00" y1="758" x2="1060.00" y2="758" stroke="#C3D2DC" stroke-linecap="round" stroke-width="1"/>
+<text x="32" y="789" font-size="15" font-weight="400" text-anchor="start" fill="#456176">Matches minimize the difference in prior five-close yield changes, with no reuse and a 5 bp limit.</text>
+<text x="32" y="815" font-size="15" font-weight="400" text-anchor="start" fill="#456176">Prior 5d shows the yield move into the release. A slash separates the December and January legs.</text>
+<text x="32" y="841" font-size="14" font-weight="400" text-anchor="start" fill="#456176">Sources   ForexFactory consensus, TradingView US10Y, Yahoo Finance ^TNX and US Treasury constant maturities.</text>
+</g></svg>

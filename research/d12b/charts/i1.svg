@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="716" viewBox="0 0 1120 716" role="img" aria-labelledby="title description">
+<title id="title">First five local sessions after a Brent fall of at least five percent</title>
+<desc id="description">Rate of negative equity index returns in highlighted periods versus all starts. The importer mean gives each January equal weight.</desc>
+<rect width="1120" height="716" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-variant-numeric="tabular-nums">
+<text x="34" y="41" font-size="29" fill="#152f42" font-weight="700" text-anchor="start">How often did equities finish lower after five sessions?</text>
+<text x="34" y="73" font-size="18" fill="#496273" font-weight="400" text-anchor="start">Local price index from the preceding month-end to session five. All starts are in 2002–26 unless shown.</text>
+<circle cx="43" cy="106" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<text x="60" y="112" font-size="17" fill="#bc490d" font-weight="600" text-anchor="start">After Brent fell at least 5% in the prior month</text>
+<rect x="469" y="100" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="492" y="112" font-size="17" fill="#006b67" font-weight="600" text-anchor="start">All comparable starts</text>
+<text x="34" y="156" font-size="16" fill="#496273" font-weight="600" text-anchor="start">Sample</text>
+<text x="309.0" y="156" font-size="15" fill="#496273" font-weight="400" text-anchor="middle">0%</text>
+<line x1="309.0" x2="309.0" y1="169" y2="612" stroke="#dfe7eb" stroke-width="1"/>
+<text x="397.0" y="156" font-size="15" fill="#496273" font-weight="400" text-anchor="middle">20%</text>
+<line x1="397.0" x2="397.0" y1="169" y2="612" stroke="#dfe7eb" stroke-width="1"/>
+<text x="485.0" y="156" font-size="15" fill="#496273" font-weight="400" text-anchor="middle">40%</text>
+<line x1="485.0" x2="485.0" y1="169" y2="612" stroke="#dfe7eb" stroke-width="1"/>
+<text x="573.0" y="156" font-size="15" fill="#496273" font-weight="400" text-anchor="middle">60%</text>
+<line x1="573.0" x2="573.0" y1="169" y2="612" stroke="#dfe7eb" stroke-width="1"/>
+<text x="661.0" y="156" font-size="15" fill="#496273" font-weight="400" text-anchor="middle">80%</text>
+<line x1="661.0" x2="661.0" y1="169" y2="612" stroke="#dfe7eb" stroke-width="1"/>
+<text x="749.0" y="156" font-size="15" fill="#496273" font-weight="400" text-anchor="middle">100%</text>
+<line x1="749.0" x2="749.0" y1="169" y2="612" stroke="#dfe7eb" stroke-width="1"/>
+<text x="844" y="156" font-size="16" fill="#496273" font-weight="600" text-anchor="end">After fall</text>
+<text x="929" y="156" font-size="16" fill="#496273" font-weight="600" text-anchor="end">All</text>
+<text x="1080" y="156" font-size="16" fill="#496273" font-weight="600" text-anchor="end">n · fall / all</text>
+<line x1="31" x2="1083" y1="169" y2="169" stroke="#b6c9d2" stroke-width="1"/>
+<text x="34" y="204" font-size="18" fill="#152f42" font-weight="700" text-anchor="start">Nifty · January</text>
+<line x1="520.2" x2="749.0" y1="202" y2="194" stroke="#9faeb7" stroke-width="3"/>
+<circle cx="749.0" cy="194" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<rect x="514.2" y="196" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="844" y="204" font-size="18" fill="#bc490d" font-weight="700" text-anchor="end">100.0%</text>
+<text x="929" y="204" font-size="18" fill="#006b67" font-weight="700" text-anchor="end">48.0%</text>
+<text x="1080" y="204" font-size="18" fill="#152f42" font-weight="700" text-anchor="end">7 / 25</text>
+<line x1="31" x2="1083" y1="227" y2="227" stroke="#b6c9d2" stroke-width="1"/>
+<text x="34" y="263" font-size="18" fill="#152f42" font-weight="400" text-anchor="start">Sensex · Jan 1989–2001</text>
+<line x1="512.07692306" x2="309.0" y1="261" y2="253" stroke="#9faeb7" stroke-width="3"/>
+<circle cx="309.0" cy="253" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<rect x="506.07692306" y="255" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="844" y="263" font-size="18" fill="#bc490d" font-weight="400" text-anchor="end">0.0%</text>
+<text x="929" y="263" font-size="18" fill="#006b67" font-weight="400" text-anchor="end">46.2%</text>
+<text x="1080" y="263" font-size="18" fill="#152f42" font-weight="400" text-anchor="end">4 / 13</text>
+<text x="34" y="309" font-size="18" fill="#152f42" font-weight="400" text-anchor="start">Nifty · February–December</text>
+<line x1="472.199999996" x2="471.461538448" y1="307" y2="299" stroke="#9faeb7" stroke-width="3"/>
+<circle cx="471.461538448" cy="299" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<rect x="466.199999996" y="301" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="844" y="309" font-size="18" fill="#bc490d" font-weight="400" text-anchor="end">36.9%</text>
+<text x="929" y="309" font-size="18" fill="#006b67" font-weight="400" text-anchor="end">37.1%</text>
+<text x="1080" y="309" font-size="18" fill="#152f42" font-weight="400" text-anchor="end">65 / 275</text>
+<text x="34" y="355" font-size="18" fill="#152f42" font-weight="700" text-anchor="start">Importer mean · January</text>
+<line x1="492.04" x2="598.1428571240001" y1="353" y2="345" stroke="#9faeb7" stroke-width="3"/>
+<circle cx="598.1428571240001" cy="345" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<rect x="486.04" y="347" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="844" y="355" font-size="18" fill="#bc490d" font-weight="700" text-anchor="end">65.7%</text>
+<text x="929" y="355" font-size="18" fill="#006b67" font-weight="700" text-anchor="end">41.6%</text>
+<text x="1080" y="355" font-size="18" fill="#152f42" font-weight="700" text-anchor="end">7 / 25</text>
+<line x1="31" x2="1083" y1="378" y2="378" stroke="#b6c9d2" stroke-width="1"/>
+<text x="53" y="414" font-size="18" fill="#152f42" font-weight="400" text-anchor="start">KOSPI</text>
+<line x1="485.0" x2="686.1428571240001" y1="412" y2="404" stroke="#9faeb7" stroke-width="3"/>
+<circle cx="686.1428571240001" cy="404" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<rect x="479.0" y="406" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="844" y="414" font-size="18" fill="#bc490d" font-weight="400" text-anchor="end">85.7%</text>
+<text x="929" y="414" font-size="18" fill="#006b67" font-weight="400" text-anchor="end">40.0%</text>
+<text x="1080" y="414" font-size="18" fill="#152f42" font-weight="400" text-anchor="end">7 / 25</text>
+<text x="53" y="460" font-size="18" fill="#152f42" font-weight="400" text-anchor="start">TAIEX</text>
+<line x1="520.2" x2="749.0" y1="458" y2="450" stroke="#9faeb7" stroke-width="3"/>
+<circle cx="749.0" cy="450" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<rect x="514.2" y="452" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="844" y="460" font-size="18" fill="#bc490d" font-weight="400" text-anchor="end">100.0%</text>
+<text x="929" y="460" font-size="18" fill="#006b67" font-weight="400" text-anchor="end">48.0%</text>
+<text x="1080" y="460" font-size="18" fill="#152f42" font-weight="400" text-anchor="end">7 / 25</text>
+<text x="53" y="506" font-size="18" fill="#152f42" font-weight="400" text-anchor="start">Nikkei 225</text>
+<line x1="502.6" x2="560.4285714160001" y1="504" y2="496" stroke="#9faeb7" stroke-width="3"/>
+<circle cx="560.4285714160001" cy="496" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<rect x="496.6" y="498" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="844" y="506" font-size="18" fill="#bc490d" font-weight="400" text-anchor="end">57.1%</text>
+<text x="929" y="506" font-size="18" fill="#006b67" font-weight="400" text-anchor="end">44.0%</text>
+<text x="1080" y="506" font-size="18" fill="#152f42" font-weight="400" text-anchor="end">7 / 25</text>
+<text x="53" y="552" font-size="18" fill="#152f42" font-weight="400" text-anchor="start">SET</text>
+<line x1="467.4" x2="434.71428570800003" y1="550" y2="542" stroke="#9faeb7" stroke-width="3"/>
+<circle cx="434.71428570800003" cy="542" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<rect x="461.4" y="544" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="844" y="552" font-size="18" fill="#bc490d" font-weight="400" text-anchor="end">28.6%</text>
+<text x="929" y="552" font-size="18" fill="#006b67" font-weight="400" text-anchor="end">36.0%</text>
+<text x="1080" y="552" font-size="18" fill="#152f42" font-weight="400" text-anchor="end">7 / 25</text>
+<text x="53" y="598" font-size="18" fill="#152f42" font-weight="400" text-anchor="start">TOPIX</text>
+<line x1="485.0" x2="560.4285714160001" y1="596" y2="588" stroke="#9faeb7" stroke-width="3"/>
+<circle cx="560.4285714160001" cy="588" r="7" fill="#bc490d" stroke="white" stroke-width="1.5"/>
+<rect x="479.0" y="590" width="12" height="12" fill="#006b67" stroke="white" stroke-width="1.5"/>
+<text x="844" y="598" font-size="18" fill="#bc490d" font-weight="400" text-anchor="end">57.1%</text>
+<text x="929" y="598" font-size="18" fill="#006b67" font-weight="400" text-anchor="end">40.0%</text>
+<text x="1080" y="598" font-size="18" fill="#152f42" font-weight="400" text-anchor="end">7 / 25</text>
+<line x1="31" x2="1083" y1="618" y2="618" stroke="#b6c9d2" stroke-width="1"/>
+<text x="34" y="648" font-size="17" fill="#496273" font-weight="400" text-anchor="start">The first row came from the scan. Each importer year contributes one mean of five decline indicators.</text>
+<text x="34" y="679" font-size="15" fill="#496273" font-weight="400" text-anchor="start">Source  ·  D12 paired Brent closes and dated local cash index files in i1_sources.csv. Cut 26 Dec 2026 SGT.</text>
+</g>
+</svg>

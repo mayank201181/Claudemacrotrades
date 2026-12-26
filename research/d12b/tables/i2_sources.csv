@@ -1,0 +1,11 @@
+file,url,sha256,fetched_utc
+ff.csv,https://raw.githubusercontent.com/amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv,bd1ae1c482d5c1af28693b30f338bda4fdcdb89b81909bf4ac1b73e86eeab9f5,2026-12-26T02:51:35+00:00
+tv_current.json,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/a42ff7517214fac796e5dc35672e3e4e383b0ead/data.json,84a7d022dcef0d474c2060975f0f416425dc1ad0a8ea31d64acdfd9a8c666e30,2026-12-26T02:51:35+00:00
+tv_latest.json,https://api.github.com/repos/worrawoot-git/economic-calendar/contents/data.json?ref=cd26bb5653032e8c6002e1e7297506a8b9e9cf12,d760ad9c6844dec620def83e8813a3b77eb7951d27df517df614ef3f3376809a,2026-12-26T03:05:17+00:00
+t8_FUENTES_DATOS.txt,https://raw.githubusercontent.com/Seggov/seasonal-market-dashboard/58b54c115ee12efc48376831b5def3e272057baf/data/FUENTES_DATOS.txt,2f5d2e2f9bc6553d508b7f75e260b79206c361c94a9bae29e75b859275a9e55d,2026-12-26T02:51:34+00:00
+t8_US10Y_1h.csv,https://raw.githubusercontent.com/Seggov/seasonal-market-dashboard/58b54c115ee12efc48376831b5def3e272057baf/data/US10Y_1h.csv,a9e9c072451a12306d2b239e1634aa445132884fc891fb730abd0b7fda35fd1f,2026-12-26T02:51:35+00:00
+^TNX_5m_2026-10-29.json,https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?period1=1793232000&period2=1798243200&interval=5m,839b86b0a1baceec1f3e3ee5e5fd944e162651e4863988d64d462d0c94bb7c8e,2026-12-26T02:51:34+00:00
+tnx1d.raw,https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?period1=1541030400&period2=1798243200&interval=1d,0887304ae94e961abdcd8a037a238585ff8f0e0d491e4e240f468fec36e6acb2,2026-12-26T02:52:56+00:00
+ZN_5m.csv,https://api.github.com/repos/DexWilder/algo-lab/contents/data/processed/ZN_5m.csv?ref=3d4a27fdb14982ba25fee2dac2f05a0a071eba83,4cb7d2552028d278bb023b977fcdfeb2b2a924d04395c8a4e78b5f1f64cfdaf0,2026-12-26T02:58:27+00:00
+ZN_5m.json,https://api.github.com/repos/DexWilder/algo-lab/contents/data/processed/ZN_5m.json?ref=3d4a27fdb14982ba25fee2dac2f05a0a071eba83,5c5f92da955a7e0aab7db0dcae40dbdefe4d213dcbc9b10acae198dca6069609,2026-12-26T02:58:23+00:00
+TY-5minHLV.csv,https://api.github.com/repos/nl2992/MATH5360_Final_Project/contents/data/TY-5minHLV.csv?ref=51afcb113e2139577df1b1408463231b2e1e0eaf,f27735447d748b6602fcd478d486ec6a3d81a1bd9cba9adadb9acfe825096a79,2026-12-26T03:00:09+00:00
