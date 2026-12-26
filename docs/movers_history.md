@@ -50,10 +50,10 @@ Disputed or quarantined closes cannot be endpoints. Percentage returns require p
 A 1d move of at least 5σ that reverses by more than 80% the next session stays in the sample with “Check print”.
 
 Today’s commodity move uses one delivery. Join its recent closes to the front on a shared date.
-History identifies the first new-contract day from three or more matching OHLC bars after two differing
-ones. It can check only listed contracts. Older roll dates are incomplete. Never infer one from a jump.
-Remove each confirmed switch return and its session, adjust older prices and block crossings without
-a usable switch quote. The sheet warns when unknown rolls may remain. The chart shows the quoted front.
+Yahoo drops expired contracts, so the switch days come from each exchange's expiry rule (`seasonality/moves_rolls.py`,
+checked on EIA contract prices for crude and gas and on volume for the rest), plus those History confirmed itself.
+Never infer one from a jump. Remove each switch return and its session, adjust older prices and block crossings
+without a usable switch quote. Cocoa has no checked rule: its sheet warns that rolls remain. The chart shows the quoted front.
 December crude, December fed funds, bills and contracts without a front archive use only their own life.
 Early trading can be thin. SGX uses the available one-year feed. A failed extension leaves a shorter sample.
 

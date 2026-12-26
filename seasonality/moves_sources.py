@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
-from . import core, moves, moves_extremes as extremes, moves_feeds as feeds
+from . import core, moves, moves_extremes as extremes, moves_feeds as feeds, moves_rolls
 
 
 @dataclass
@@ -187,12 +187,12 @@ def _extend(line, earlier, unit):
     return True
 
 
-def _future(line, front, key, meta):
+def _future(line, front, key, meta, root):
     """Join on one shared date: a commodity's calendar spread can change even within the overlap.
 
     history.sources._switch marks the FIRST day on the new delivery after two differing and at least
-    three matching full bars. It checks only a still-listed contract. history.engine accumulates that
-    evidence, so the old archive is never a complete roll calendar. Do not infer switches from jumps.
+    three matching full bars. It checks only a still-listed contract, so older switches come from the
+    exchange's expiry rule (moves_rolls). Neither infers a switch from a price jump.
     """
     own = line.series
     if front is None or not len(front[0]) or front[0][0] >= own.d[0]:
@@ -216,8 +216,10 @@ def _future(line, front, key, meta):
     line.series = core.Series(own.meta, np.r_[days[:a], own.d[b:]],
                               np.r_[prices[:a] * (own.c[b] / prices[a]), own.c[b:]])
     line.chart = key
-    line.rolls = {d for d in meta.get("_rolls", ()) if str(days[0]) < d <= seam}
+    known = moves_rolls.switches(root, days)
+    line.rolls = {d for d in known | set(meta.get("_rolls", ())) if str(days[0]) < d <= seam}
     line.source = [f"Front month through {_day(seam)}, then one contract. The chart uses the front month.",
+                   "Each day the front month changed contract is left out." if known else
                    "Only confirmed rolls are removed. Unverified rolls may remain." if line.rolls else
                    "Rolls are not removed because the dates are unknown."]
 
@@ -233,7 +235,7 @@ def _line(row, captured, history, paths, keys):
         key = extremes.FRONTS.get(sid)
         if key in history:
             _issues(line, history[key][0])
-            _future(line, paths.get(key), key, history[key][0])
+            _future(line, paths.get(key), key, history[key][0], sid)
         return line
     if sid in _DECEMBER or sid in {"IRZ", "BBZ"}:
         line.chart = None
