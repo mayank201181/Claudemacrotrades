@@ -7,7 +7,7 @@ import numpy as np
 
 from card_groups import (FIELDS, OFF, RegimeRows, Tape, _measurements, _summary, groups,
                          neighbors, past, relatives)
-from today import priority
+from today import CUT, _outcomes, evidence, priority, seasonal, sentence
 from stay import mark
 
 
@@ -98,11 +98,65 @@ class SplitTests(unittest.TestCase):
         self.assertEqual(hits[60][100], OFF)
         self.assertEqual(hits[60][150], OFF)
 
+    def test_first_hit_is_the_first_close_in_either_direction(self):
+        # Nonzero SD at entry. Changes over the first ten sessions stay small.
+        x = [100 + i % 2 for i in range(61)] + [100] * 100
+        x[71], x[72] = 110, 80
+        _, _, hits, _ = _measurements(x, x, "%", False, [0]*len(x))
+        self.assertEqual(hits[10][60], 0)
+        self.assertEqual(hits[60][60], 1)
+        x[63] = 90
+        _, _, hits, _ = _measurements(x, x, "%", False, [0]*len(x))
+        self.assertEqual(hits[10][60], -1)
+        self.assertEqual(hits[60][60], -1)
+        self.assertEqual(hits[60][110], OFF)
+
+    def test_source_break_blocks_scaled_but_retains_native_outcome(self):
+        tp = fixture()
+        tp.blocks = [0]*90 + [1]*210
+        tp.move, tp.sigma, tp.hits, tp.divisor = _measurements(tp.close, tp.values, tp.unit, False, tp.blocks)
+        stats = groups({"A": tp}, "A", 252, "low", 5)
+        self.assertEqual(stats["reached"]["from_age"]["5"]["n"], 1)
+        self.assertEqual(stats["conditional_on_reaching"]["5"]["n"], 0)
+        self.assertIsNone(stats["conditional_on_reaching"]["5"]["bounce_share"])
+        self.assertEqual(stats["conditional_on_reaching"]["first_hit_10"]["n"], 0)
+
     def test_futures_move_uses_front_denominator(self):
         close = [100+i for i in range(150)]
         value = [200+i for i in range(150)]
         move, _, _, _ = _measurements(close, value, "%", True, [0] * len(close))
         self.assertAlmostEqual(move[10][0], 10)
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_card_keeps_flats_and_separates_the_no_match_fallback(self):
+        self.assertIn("9 were up, 9 down and 1 flat", _outcomes(19, 9, 9))
+        self.assertIn("one was up and one down", _outcomes(2, 1, 1))
+        row = dict(market="A", name="Example", past=[dict(next_10=None)],
+                   analogs=dict(n=5, up=4, down=1),
+                   seasonality={"10": dict(n=20, up=8, down=12)})
+        wording = sentence(row)
+        self.assertIn("60 sessions after 4 of the 5 closest price patterns", wording)
+        self.assertIn("ten sessions around 24 December", wording)
+        self.assertIn("fell in 12 of 20 years", wording)
+
+    def test_both_seasonal_thresholds_are_inclusive(self):
+        r = dict(season10_n=20, season10_up=13, season10_down=7, season10_median=.25)
+        self.assertEqual(seasonal(r, 10)["direction"], "up")
+        self.assertIsNone(seasonal(dict(r, season10_median=.249), 10)["direction"])
+        self.assertIsNone(seasonal(dict(r, season10_n=9, season10_up=8, season10_down=1), 10)["direction"])
+        r.update(season10_up=7, season10_down=13, season10_median=-.25)
+        self.assertEqual(seasonal(r, 10)["direction"], "down")
+
+    def test_evidence_rejects_mixed_clocks_and_mismatched_case_counts(self):
+        meta = {"group": "FX"}
+        raw = dict(date=CUT, analog_n=1, analog_dates="2020-12-01", analog_outcomes="down",
+                   peers=0, peer_ids=[], peer_observed=9, cftc_release="2026-12-21")
+        self.assertEqual(evidence(meta, raw)["analogs"]["outcomes"], ["down"])
+        for alteration in (dict(date="2026-12-23"), dict(cftc_release="2026-12-25"),
+                           dict(peers=1), dict(analog_n=2), dict(analog_dates=CUT)):
+            with self.subTest(alteration=alteration), self.assertRaises(ValueError):
+                evidence(meta, dict(raw, **alteration))
 
 
 class RarityGateTests(unittest.TestCase):

@@ -152,11 +152,28 @@ def check_contracts():
         observed = same.index[same]
         if not len(observed) or not observed.equals(recent.index[recent.index >= expected]):
             raise ValueError('Roll schedule contradicts dated contract for ' + symbol)
+        # Compare the original vendor fields before removing incomplete
+        # candles. Generic ticker metadata may already reflect a later leg.
+        raw = yahoo(TICKERS[symbol])
+        idx = pd.to_datetime(raw['timestamp'], unit='s', utc=True).tz_convert(NY)
+        daily = pd.DataFrame(raw['indicators']['quote'][0], index=idx.tz_localize(None).normalize())
+        daily = daily[~daily.index.duplicated(keep='last')].loc[observed]
+        cols = ['open', 'high', 'low', 'close', 'volume']
+        matches = (daily[cols] - y.loc[observed, cols]).abs().lt(.0001).all(axis=1)
+        if not matches.all():
+            raise ValueError('Daily candle differs from the dated contract')
+        header = raw['meta']
+        stamp = pd.to_datetime(header['regularMarketTime'], unit='s', utc=True).tz_convert(NY)
+        difference = 10000 * (header['regularMarketPrice'] / daily.close.iat[-1] - 1)
         encoded = '/' + dated + '?'
         receipt, = (record for url, record in RECEIPTS.items() if encoded in url)
         output.append(dict(market=symbol, continuous=TICKERS[symbol], dated=dated,
                            expected_first=expected.date(), observed_first=observed[0].date(),
-                           last=observed[-1].date(), matching_sessions=len(observed), **receipt))
+                           last=observed[-1].date(), matching_sessions=len(observed),
+                           matched_ohlcv=int(matches.sum()), header_time_ny=stamp.isoformat(),
+                           header_name=header['shortName'], dated_name=meta['shortName'],
+                           header_gap_bp=round(difference, 3) if stamp.date() == DAY.date() else None,
+                           **receipt))
     pd.DataFrame(output).to_csv(OUT / 'roll_checks.csv', index=False)
     print('Last six estimated futures switches verified against dated Yahoo contracts.')
 

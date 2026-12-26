@@ -179,6 +179,9 @@ class Calendar(unittest.TestCase):
     def test_weekly_rank_does_not_rewrite_monday_when_wednesday_arrives(self):
         weeks = pd.date_range(end="2026-12-08", periods=156, freq="W-TUE")
         d = list(weeks.strftime("%Y-%m-%d")) + ["2026-12-14", "2026-12-16"]
+        # The archived Veterans Day observation was Monday Nov 10. A
+        # synthetic Nov 11 inside the shutdown has no release timestamp.
+        d[d.index("2025-11-11")] = "2025-11-10"
         frame = pd.DataFrame({p.CODE: "TEST", p.DATE: d, p.LONG: [10]*156+[20, 2], p.SHORT: 0})
         data = p.ranks(frame)["TEST"]
         self.assertTrue(np.isnan(data["rank"].iloc[154]))

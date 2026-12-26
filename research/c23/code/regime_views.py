@@ -127,7 +127,20 @@ def filtered(members, signal, m, s, age, now, scope, name, archive, results):
     return docs
 
 
-def add_regime_views(doc, tapes):
+def active_panels(row):
+    """Card primary at each margin plus all supplementary price and oscillator clocks."""
+    for panel in (row, row["one_margin"]):
+        primary = panel.get("past_signal")
+        if not primary or not panel.get("age"):
+            continue
+        yield panel, primary, panel["margin"] if primary.isdigit() else None
+        clocks = {**panel["zones"], **{k: panel[k] for k in ("rsi", "macd") if k in panel}}
+        for name, current in clocks.items():
+            if name != primary and current.get("groups"):
+                yield current, name, panel["margin"] if name.isdigit() else None
+
+
+def add_regime_views(doc, tapes, output=ROOT):
     now = {k: doc["regime_now"][k]["state"] for k in SWITCHES}
     if any(not state or state.startswith("no ") for state in now.values()):
         raise ValueError("Missing current state. Do not match missing histories to missing states.")
@@ -137,7 +150,8 @@ def add_regime_views(doc, tapes):
         "Their last_inside and confirmation filters each use their own date. Do not add these two counts. "
         "Single switches compare with regime_now. Curve slope is a tag only. All-three lists contain "
         "[market, start, anchor date]. See regime_cases.csv.gz for the full dates, source tags and moves. "
-        "Fewer than ten is thin. Missing readings are in the unfiltered view. Class keys use the 252-session rule.")
+        "Fewer than ten is thin. Missing readings are in the unfiltered view. Secondary clocks with "
+        "their own history carry their own views. Class keys use the 252-session rule.")
     base = ["scope", "population", "margin", "signal", "side", "N", "unit"]
     case_cols = base + ["dollar_difference", "market", "source", "first_close", "start", "end", "confirmed", "length", "anchor",
                         "date", "proxy", *FIELDS, "all_three", *["move"+str(h) for h in H], "further"]
@@ -145,18 +159,14 @@ def add_regime_views(doc, tapes):
                         "n", "proxy_n", "fewer_than_ten"] + [
                             label+"_"+measure for label in [*["move"+str(h) for h in H], "further"]
                             for measure in ("n", "median", "mean", "worst")]
-    with (table(ROOT/"regime_cases.csv.gz", case_cols) as cases,
-          table(ROOT/"dollar_case_differences.csv.gz", case_cols) as gaps,
-          table(ROOT/"regime_views.csv.gz", view_cols) as results):
+    with (table(output/"regime_cases.csv.gz", case_cols) as cases,
+          table(output/"dollar_case_differences.csv.gz", case_cols) as gaps,
+          table(output/"regime_views.csv.gz", view_cols) as results):
         archive = (cases, gaps)
         for row in doc["markets"]:
             market = row["market"]
             tp = tapes[market]
-            for section in (row, row["one_margin"]):
-                if not section.get("age"):
-                    continue
-                signal = section["past_signal"]
-                m = section["margin"] if signal.isdigit() else None
+            for section, signal, m in active_panels(row):
                 side = 1 if section["side"] == "low" else -1
                 panels = filtered([tp], signal, m, side, section["age"], now, "market", market, archive, results)
                 for label, dest in (("all", section), ("since_2000", section["since_2000"])):

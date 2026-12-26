@@ -16,8 +16,8 @@ from card_groups import CUT, OUT, groups, neighbors, past, read_tapes, relatives
 
 SILVER = ("XAGUSD", "SILVER_FUT")
 NAMES = {"XAGUSD": "Spot silver", "SILVER_FUT": "Silver futures",
-         "XAUUSD": "Spot gold", "GOLD_FUT": "Gold futures"}
-FEEDS = {"LBMA": "London fix", "Yahoo": "Yahoo", "EIA": "EIA", "FedNoon": "Fed noon rate",
+         "XAUUSD": "Spot gold", "GOLD_FUT": "Gold futures", "AUDNOK": "AUD/NOK"}
+FEEDS = {"LBMA": "LBMA London fix", "Yahoo": "Yahoo", "EIA": "EIA", "FedNoon": "Fed noon rate",
          "ECB": "ECB fixing", "DukaNY": "Dukascopy", "YahooNY": "Yahoo hourly",
          "Treasury": "US Treasury", "Treasury1": "US Treasury", "FedH15": "Fed H.15", "SpotNY": "Dukascopy"}
 RECENT = "2000-01-01"
@@ -36,7 +36,7 @@ METHOD = {
     "past": "Every completed spell reaching this age. If none, the five longest with no entry and null moves. End is the last day inside, confirmed_on the third consecutive close beyond the required margin.",
     "regime_now": "Latest end-of-day states. Compare our dollar basket with DXY. VIX and dollar states need five closes on the same side of their own 50-session average, else just crossed. The US 2s10s is flat at 0 through 50 bp, inverted below and steep above.",
     "regime": "Past state fields carry source and observation date. Before a reading exists, a named missing state is retained. For shorter fallback spells the hypothetical entry is absent. Their last inside and later confirmation each have a separate regime.",
-    "entry": "First qualifying close at or beyond this age. The age includes any intervening breaks. Regime at entry, start_regime at first close of the spell. Each uses only data known by that close.",
+    "entry": "First qualifying close at or beyond this age. The age includes any intervening breaks. Regime at entry, start_regime at first close of the spell. Dates respect the market close. Our dollar basket and early volatility history include backcasts. Proxy ranges use a later calibration. Exact live historical vintages are unavailable.",
     "moves": "Signed change from entry over 2, 5, 10 or 20 sessions. Percent of absolute entry value, or absolute front close for adjusted commodity futures. Rates and curves in bp. Positive means a rise.",
     "next_10_and_next_60": "Direction from entry. after_end_60 starts at the last qualifying close. No price proxy for missing return data.",
     "record_held_60": "No stricter closing extreme than during the stay over 60 sessions after the last qualifying close. Null without the full 60 sessions.",
@@ -106,10 +106,6 @@ def evidence(meta, raw):
 
 def signal(row, key):
     return row[key] if key in ("rsi", "macd") else row["zones"][key]
-
-
-def source_line(year, labels):
-    return str(year) + " · " + " then ".join(dict.fromkeys(FEEDS.get(s, s) for s in labels))
 
 
 def priority(row):
@@ -229,61 +225,65 @@ def load(work, tapes=None):
                       stale=stale, silver_outside_screen=silver))
 
 
-def majority(counts):
-    """State a count even when both directions have support."""
-    n = int(counts["n"] or 0)
-    if not n:
-        return None
-    up, down = int(counts["up"]), int(counts["down"])
-    if not up and not down:
-        return ("was flat", n, n)
-    if up == down and up + down == n:
-        return ("split", up, n)
-    return ("rose", up, n) if up >= down else ("fell", down, n)
+def _outcomes(n, up, down):
+    """Spell out split and flat observations, including a single historical case."""
+    flat = n - up - down
+    if n == 1:
+        state = "up" if up else "down" if down else "flat"
+        return f"The only match was {state} ten sessions later."
+    if up == down and not flat:
+        return ("Ten sessions later, one was up and one down." if n == 2 else
+                f"Ten sessions later, {up} were up and {down} down.")
+    if up == n or down == n:
+        which = "Both matches" if n == 2 else f"All {n} matches"
+        return f"{which} were {'up' if up else 'down'} ten sessions later."
+    if flat:
+        return f"Ten sessions later, {up} were up, {down} down and {flat} flat."
+    return f"Ten sessions later, {max(up, down)} of {n} were {'up' if up > down else 'down'}."
 
 
 def sentence(row):
-    past_10 = [r["next_10"] for r in row["past"] if r["next_10"]]
-    observed = dict(n=len(past_10), up=past_10.count("up"), down=past_10.count("down"))
-    prior = majority(observed)
-    seasonal = majority(row["seasonality"]["10"])
-    analog = majority(row["analogs"])
-    if prior:
-        verb, count, total = prior
-        if verb == "split":
-            detail = f"The {total} cases split evenly"
-        elif total == 1:
-            detail = f"It {verb} the one other time"
-        else:
-            detail = f"It {verb} in {count} of {total} cases"
-    elif analog:
-        verb, count, total = analog
-        detail = f"It {verb} over 60 sessions in {count} of {total} similar stretches"
-        prior = analog
+    past = [r["next_10"] for r in row["past"] if r["next_10"]]
+    a = row["analogs"]
+    short = {"SILVER_FUT": "Silver", "XAGUSD": "Silver", "XAUUSD": "Gold", "DXY": "The index"}
+    subject = short.get(row["market"], row["name"])
+    if past:
+        first = _outcomes(len(past), past.count("up"), past.count("down"))
+    elif a["n"]:
+        higher = a["up"] >= a["down"]
+        count = int(a["up"] if higher else a["down"])
+        direction = "rose" if higher else "fell"
+        first = (f"{subject} {direction} over 60 sessions after {count} of the {int(a['n'])} "
+                 "closest price patterns.")
     else:
-        detail = None
-    if seasonal:
-        verb, count, total = seasonal
-        other = (f"these dates split evenly over {total} years" if verb == "split" else
-                 f"it {verb} in {count} of {total} years around these dates")
-        if detail:
-            opposed = {verb, prior[0]} == {"rose", "fell"}
-            glue = ", but " if opposed else " and "
-            return f"{detail}{glue}{other}."
-        return f"{other.capitalize()}."
-    if detail:
-        relative = row["ma5"]["side"]
-        return f"{detail} and now sits {relative} its five-day average."
-    return f'It now sits {row["ma5"]["side"]} its five-day average.'
+        first = f'{subject} is {row["ma5"]["side"]} its five-day average.'
+    year = row["seasonality"]["10"]
+    if not year["n"]:
+        return first
+    n, up, down = (int(year[k]) for k in ("n", "up", "down"))
+    if up == down:
+        second = f"Around 24 December, {up} years were up and {down} down over ten sessions."
+    else:
+        direction = "rose" if up > down else "fell"
+        if not past and a["n"]:
+            second = f"Over ten sessions around 24 December, it {direction} in {max(up, down)} of {n} years."
+        else:
+            second = f"{subject} {direction} in {max(up, down)} of {n} years around 24 December."
+    return f"{first} {second}"
+
+
+def providers(group, source=None):
+    names = [source if source and k == "Official" else k for k in group["sources"]]
+    return " then ".join(dict.fromkeys(FEEDS.get(s, s) for s in names))
 
 
 def label(group, source=None):
-    providers = [source if source and k == "Official" else k for k in group["sources"]]
-    return source_line(group["start_year"], providers) + ("†" if group["using_proxy"] else "")
+    return str(group["start_year"]) + " · " + providers(group, source) + ("†" if group["using_proxy"] else "")
 
 
-def count_line(group, source):
-    return f'**{label(group, source)}** {group["ended_before"]["n"]} of {group["completed"]} ended sooner'
+def count_line(group):
+    marker = "†" if group["using_proxy"] else ""
+    return f'{group["ended_before"]["n"]} of {group["completed"]} since {group["start_year"]}{marker}'
 
 
 def card(row, number=""):
@@ -296,9 +296,19 @@ def card(row, number=""):
         name = f'{row["market"]} ({name})'
     title = f'### {number}{name} · Day {day}{tag} near the one-year {end} · {outside}'
     full, since = row["groups"], row["since_2000"]["groups"]
-    line = count_line(full, row["source"])
+    sources = providers(full, row["source"])
+    line = f"**Shorter stays** · {count_line(full)}"
     if full["start_year"] < 2000:
-        line += "  |  " + count_line(since, row["source"])
+        if full["sources"] != since["sources"]:
+            line += f' ({sources})'
+            sources = providers(since, row["source"])
+        line += " · " + count_line(since)
+    line += " · " + sources
+    reached = full["reached"]["n"]
+    if not reached:
+        line += " · *No earlier stay lasted this long*"
+    elif reached < 5:
+        line += " · *Thin sample*"
     return [title, "", line, "", sentence(row), ""]
 
 
@@ -316,10 +326,11 @@ def cards(doc):
     top = [r for r in doc["markets"] if r["list_rank"]][:10]
     n = doc["coverage"]
     lines = ["# Unusual stays at the 24 December 2026 close", "",
-             f'**{n["interesting"]} of {n["flagged"]} flagged markets** would show a line. '
-             f'{n["one_year"]} are near a one-year high or low. [Inputs and start dates](data_sources.csv).', "",
-             "The first count measures rarity. The next compares the **following ten sessions** "
-             "with the same dates in past years. Only earlier stays that lasted this long count toward what happened next.", ""]
+             f'**{n["interesting"]} of {n["flagged"]} flagged markets would show this line.** '
+             "They are near a one-year high or low and at least four in five previous stays there ended sooner.", "",
+             f'Of {n["fresh"]} [fresh closes](data_sources.csv), {n["one_year"]} were in the outer tenth of their one-year range. '
+             "The ten below rank by the share of shorter stays. The comparisons use the full history and the next "
+             "ten sessions unless stated. Matches are earlier stays on the same side that lasted at least as long.", ""]
     for i, row in enumerate(top, 1):
         lines.extend(card(row, f"{i}. "))
     names = {r["market"] for r in top}
@@ -330,21 +341,23 @@ def cards(doc):
         lines += ["## Silver outside the ten", ""]
         for row in extra:
             if row["zones"].get("252", {}).get("age"):
-                lines.extend(card(row))
+                lines.extend(card(row, f'{row["list_rank"]}. ' if row.get("list_rank") else ""))
             else:
                 lines += [silver_line(row), ""]
         for item in late:
             lines += [f'**{NAMES[item["market"]]}** last closed on {item["last_close"]}, {item["status"]}.', ""]
     lines += ["## How to read the counts", "",
-              "Show the line when at least four in five earlier stays on that side ended sooner. "
-              "The ten here rank by that share, then by more history. No later price move enters the rule. "
-              "Fewer than five matches give context only.", "",
-              "A stay starts in the outer tenth. Three closes beyond it by more than half the 14-day average range "
-              "confirm the last close inside as the end. The comparison starts at the first qualifying close at "
-              "this age or later. If none got this far, the five closest price paths provide separate context over 60 sessions.", "",
-              "† A daily range had to be estimated from closing moves. The year is the first available year. "
-              "Where the series begins in 2000 or later the two samples coincide.", "",
-              "[All dates and endings](today.json) · [Market sources](data_sources.csv) · [Study](verdict.md)", ""]
+              "The wider screen covers five price ranges, RSI and MACD. Only one-year stays enter this ranking. "
+              "A tie in length counts as a match. More completed stays break ties "
+              "in the ranking. Fewer than five matches give context only. If no stay lasted this long, the separate "
+              "60-session comparison uses the closest 120-session price patterns.", "",
+              "A stay starts in the outer tenth. Age includes intervening closes outside it. Three consecutive closes "
+              "beyond that line by more than half the 14-day average true range confirm the last close inside as the end. "
+              "Historical comparisons start at the first close inside at this age or later.", "",
+              "The year marks the start of each sample. One count means the history starts in 2000 or later. "
+              "The calendar comparison starts on 24 December or the next session within seven days "
+              "in each prior year. † marks an age or count that relies on at least one daily range estimated from closing moves.", "",
+              "[All dates and endings](today.json) · [Ten checks](card_checks.md) · [Market sources](data_sources.csv) · [Study](verdict.md)", ""]
     return "\n".join(lines)
 
 
@@ -376,7 +389,11 @@ def main():
     parser.add_argument("work", type=Path, nargs="?", default=Path(os.environ.get("C23_WORK", "/workspace/scratch/c23")))
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
-    write(load(args.work), args.output)
+    from regime_views import add_regime_views
+    args.output.mkdir(exist_ok=True, parents=True)
+    tapes = read_tapes(args.work)
+    payload = load(args.work, tapes)
+    write(add_regime_views(payload, tapes, args.output), args.output)
 
 
 if __name__ == "__main__":

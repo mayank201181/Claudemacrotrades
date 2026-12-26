@@ -154,6 +154,15 @@ def restricted_controls(x, q, side, h, universe):
     return values
 
 
+def used_sample(x, pair):
+    """Identify the actual first year and all sources of the retained arms."""
+    use = np.concatenate(pair)
+    if not len(use):
+        return {"source": "no cases", "start_year": np.nan}
+    return {"source": "/".join(sorted(set(x["segment"][use]))),
+            "start_year": x["year"][use].min()}
+
+
 def stress(x, key, pair, pooled):
     test, side, h = key
     tag = dict(test=test, side=SIDES[side], h=h)
@@ -176,14 +185,14 @@ def stress(x, key, pair, pooled):
             ne = min(out["eff_a"], out["eff_b"])
             w = ne/(ne+24)
             out.update(pool_weight=w, partial_effect=w*out["effect"]+(1-w)*pooled)
-        yield dict(**tag, check=label, excluded_years=" ".join(map(str, drop or [])), **out)
+        yield dict(**tag, **used_sample(x, selection), check=label, excluded_years=" ".join(map(str, drop or [])), **out)
     # Diagnostic for dependence on the retrospective proxy multiplier.
     a, b = pair
     use_a, use_b = [~x[SIDES[side]+"_proxy"][q] for q in (a, b)]
     if test == "C":
         use_a = use_b = use_a & use_b
     clean = (a[use_a], b[use_b])
-    yield dict(**tag, check="real_ATR_to_entry", excluded_years="", **contrast(x, key, clean))
+    yield dict(**tag, **used_sample(x, clean), check="real_ATR_to_entry", excluded_years="", **contrast(x, key, clean))
 
 
 def grade(row):

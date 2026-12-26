@@ -12,7 +12,7 @@ import pandas as pd
 
 from build import Study
 from durations import eff
-from panel import OUT, SIDES, YEARS, H, K, write
+from panel import OUT, SIDES, YEARS, H, K, WORK, MARGIN, load, range_arrays, runs, write
 
 
 def average(a):
@@ -70,6 +70,45 @@ def end_stats(x, idx, side):
     return row
 
 
+def sensitivity_proxy(x):
+    """Reconstruct only the ATR flags used up to each sensitivity signal.
+
+    Entry dates stay fixed. Non-ATR rules never use the calibrated proxy.
+    """
+    specs = {k[:2] for k in x.grid if k[2] == "grace"}
+    used = {(length, cut, s): np.zeros(len(x["market"]), bool)
+            for length, cut in specs for s in SIDES}
+    for name, meta in x.meta.iterrows():
+        start = int(meta.offset)
+        f = load(name, meta)
+        cal = pd.read_csv(WORK / "atr" / (name+".csv"), float_precision="round_trip")
+        assert list(cal.date) == f.date.dt.strftime("%Y-%m-%d").tolist()
+        f["atr"] = cal.atr
+        proxy = np.r_[0, cal.is_proxy.cumsum().to_numpy()]
+        arrays = {n: range_arrays(f, n) for n in set(t[0] for t in specs)}
+        for (length, cut, side), arr in used.items():
+            pos, atr = arrays[length]
+            r = runs(pos, side, cut, "grace", f.block.to_numpy(), atr)
+            arr[start:start+len(f)] = (r.start >= 0) & (proxy[1:] > proxy[np.maximum(0, r.start)])
+    return used
+
+
+def common_horizon(x, key, idx, h, era):
+    """C pairs and intersections retain joint horizon coverage on all arms."""
+    section, age, signal, arm, s = key
+    if not section.startswith("C") or not arm.startswith(("paired_", "common_")):
+        return idx
+    labels = (["paired_ma5", "paired_bar"] if arm.startswith("paired_") else
+              ["common_ma5", "common_bar", "common_both", "common_neither", "common_no_wait"])
+    valid = np.ones(len(idx), bool)
+    starts = x[SIDES[s]+"_start"]
+    for name in labels:
+        other = x.cases[section, age, signal, name, s]
+        assert np.array_equal(starts[idx], starts[other])
+        valid &= x.valid(other, h, era)
+    return idx[valid]
+
+
 def all_tests(x):
     rows, ends = [], []
     for (section, age, signal, arm, s), idx in x.cases.items():
@@ -87,12 +126,14 @@ def all_tests(x):
                        arm=arm, period=era, cases=len(cases))
             if section.startswith("C"):
                 which = SIDES[s]+("_fail_live" if section == "C_live" else "_new10")
-                fail = x[which][cases[x.valid(cases, 10, era)]]
+                pair = common_horizon(x, (section, age, signal, arm, s), idx, 10, era)
+                fail = x[which][pair[x.valid(pair, 10, era)]]
                 row.update(failure_n=np.isfinite(fail).sum(), failure10=average(fail))
             for h in H:
                 if h == 60 and section.startswith("C"):
                     continue
-                rows.append(dict(**row, h=h, **summary(x, idx, s, h, era)))
+                pair = common_horizon(x, (section, age, signal, arm, s), idx, h, era)
+                rows.append(dict(**row, h=h, **summary(x, pair, s, h, era)))
     table = pd.DataFrame(rows)
     keys = ["section", "age", "side", "signal", "period", "h"]
     for section, positive, negative in [("E", "with", "without"), ("D_price", "with", "without"),
@@ -107,10 +148,20 @@ def all_tests(x):
         if section != "E_any":
             for field in ["bounce", "base_excess", "match_excess", "mean_turn_s"]:
                 table.loc[loc, field+"_vs_without"] = (pos[field]-neg[field]).to_numpy()
+    # The raw-arm sample can differ from a joint pair after horizon censoring.
+    # Only the contrast file carries inference. Identify its components here.
     table.insert(0, "status", "scan")
+    component = (((table.section == "B") & table.age.isin(["1", "45"])) |
+                 ((table.section == "C") & (table.age == "21+") &
+                  table.arm.isin(["paired_ma5", "paired_bar"])) |
+                 ((table.section == "E") & (table.signal == "season_for")))
+    primary = component & (table.period == "all") & table.h.isin([2, 5, 10])
+    table.loc[primary, "status"] = "primary_arm" if MARGIN == .5 else "check_arm"
+    table.loc[table.section == "D", "proxy_n"] = 0
     write(table, "tests.csv")
     write(pd.DataFrame(ends), "age_exits.csv")
     counts = []
+    proxy = sensitivity_proxy(x)
     for (L, zone, rule, test, arm, side), idx in x.grid.items():
         for era in YEARS:
             for h in (2, 5, 10, 20, 60):
@@ -119,7 +170,8 @@ def all_tests(x):
                 data = summary(x, idx, side, h, era)
                 # Only 252/10 has the same matched control population.
                 data = {k: v for k, v in data.items() if not k.startswith("match")}
-                data.pop("proxy_n", None)
+                data["proxy_n"] = (proxy[L, zone, side][idx[x.valid(idx, h, era)]].sum()
+                                   if rule == "grace" else 0)
                 counts.append(dict(L=L, zone_pct=zone, rule=rule, section=test,
                                    arm=arm, side=SIDES[side], period=era, h=h, **data))
     write(pd.DataFrame(counts), "sensitivity.csv.gz")
@@ -163,7 +215,9 @@ def thin(x):
                         m = pos[j]
                         a = q[ends[j]-n[j]:ends[j]]
                         start_year = max(starts[m], {"since_2000": 2000, "2016_2026": 2016}.get(era, 0))
-                        row = [x.labels[m], start_year, sources[m], x[SIDES[side]+"_proxy"][a].sum(), SIDES[side], section, age, signal, arm, era,
+                        row = [x.labels[m], start_year, sources[m],
+                               0 if section == "D" else x[SIDES[side]+"_proxy"][a].sum(),
+                               SIDES[side], section, age, signal, arm, era,
                                len(a), len(np.unique(x["month"][a])), x.units[m], " ".join(dates[a])]
                         for h in H:
                             ok = x.valid(a, h, era)
