@@ -108,7 +108,7 @@ class Panel:
         return x,own,group
 
 
-def make(rule, date=END, variant="base", data=None, frame=None, names=None):
+def make(rule, date=END, variant="base", data=None, frame=None, names=None, horizon=None):
     date = pd.Timestamp(date)
     d = drivers() if data is None else data
     names = ASSETS if names is None else names
@@ -130,7 +130,7 @@ def make(rule, date=END, variant="base", data=None, frame=None, names=None):
         a,b = c.entry.searchsorted([dt,pd.Timestamp(year+1,1,1)])
         if a<b:
             folds.append((c.entry.searchsorted(pd.Timestamp(year-21,1,1)),c.end.searchsorted(dt),a,b))
-    h = length(date.year,rule,calendar(end=f"{date.year+1}-02-28"))
+    h = horizon if horizon is not None else length(date.year,rule,calendar(end=f"{date.year+1}-02-28"))
     panel = Panel(rule,names,c,f,d,x,np.ascontiguousarray(own),group,None,
                   np.asarray(folds,dtype=np.int64),date,h)
     em = panel.matrix("em")
@@ -138,41 +138,87 @@ def make(rule, date=END, variant="base", data=None, frame=None, names=None):
     return panel
 
 
-def custom_panel(file,rule,date,drivers_file=None,invert=False):
-    """User-supplied, positive NY close target. Any missing endpoint stays missing."""
+def supplied_grid(file, dates, date):
+    """An external calendar is a realized, non-overlapping schedule, one row per entry date."""
+    schedule = pd.read_csv(file,parse_dates=["entry","end"]).sort_values("entry")
+    g = schedule[(schedule.end<date)&(schedule.entry.dt.year<date.year)].copy()
+    if (g.empty or not g.entry.is_unique or (g.end<=g.entry).any()
+            or (g.end.values[:-1]>g.entry.values[1:]).any()):
+        raise ValueError("Require completed, ordered windows without shared returns")
+    if not g.family.isin(["any","M","Q","Y"]).all():
+        raise ValueError("Family must be any, M, Q or Y")
+    for name,levels in [("Y",["Y"]),("Q",["Q","Y"]),("M",["M","Q","Y"])]:
+        g[name] = g.family.isin(levels).astype(int)
+    if g[g.Y==1].entry.dt.year.duplicated().any():
+        raise ValueError("At most one Y anchor per year")
+    a,b = dates.get_indexer(g.entry),dates.get_indexer(g.end)
+    if min(a.min(),b.min())<0:
+        raise ValueError("Supply a driver history covering the requested schedule")
+    g["h"] = b-a
+    g["period"] = g.entry.dt.strftime("%Y-%m")
+    return g.drop(columns="family")
+
+
+def custom_panel(file,rule,date,drivers_file=None,invert=False,units="percent",horizon=None):
+    """Standalone NY series. Use signed level changes for rates or nonpositive series."""
+    date = pd.Timestamp(date)
     d = drivers() if not drivers_file else pd.read_csv(drivers_file,index_col="date",parse_dates=["date"])
+    if not d.index.is_unique or not d.index.is_monotonic_increasing or date not in d.index:
+        raise ValueError("Provide ordered, unique daily drivers through the query date")
     d = d.loc[:date].copy()
-    s = pd.read_csv(file,parse_dates=["date"],index_col="date").close.sort_index()
-    assert s.index.is_unique and s.dropna().gt(0).all()
+    s = pd.read_csv(file,parse_dates=["date"],index_col="date").close.sort_index().loc[:date]
+    if not s.index.is_unique or not np.isfinite(s.dropna()).all():
+        raise ValueError("Target dates must be unique and observed closes finite")
+    if units=="percent" and not s.dropna().gt(0).all():
+        raise ValueError("Use --units change for rates, spreads or nonpositive series")
+    if units=="change" and invert:
+        raise ValueError("Inversion is only for positive percentage quotes")
     s = (1/s if invert else s).reindex(d.index)
     if pd.isna(s.at[date]):
         raise ValueError("No actual target observation on the requested state date")
-    d["rv_custom"] = native_vol(s)
-    sig,_ = residuals(np.log(s).diff()*100,d[["dlog"]].rename(columns={"dlog":"D"}),
+    if units=="percent":
+        changes = np.log(s).diff()*100
+        d["rv_custom"] = native_vol(s)
+    else:
+        changes = s.diff()
+        d["rv_custom"] = s.dropna().diff().rolling(20).std().reindex(s.index)
+    if not d.at[date,"rv_custom"]>0:
+        raise ValueError("Need 20 changes with positive risk at the query close")
+    sig,_ = residuals(changes,d[["dlog"]].rename(columns={"dlog":"D"}),
                       d.rv_custom,"custom",d.index)
     d["gap_custom"] = sig.z
     # The standalone series occupies the primary slot in the design matrix.
     # Its gap is against the supplied broad dollar history.
     d["gap_D"] = sig.z
-    full = calendar(end=f"{date.year+1}-02-28")
-    g = grid(rule,start=max(1990,d.index[0].year+1),stop=date.year-1,idx=full)
-    g = g[g.end<date]
+    if Path(rule).is_file():
+        if not horizon or horizon<1:
+            raise ValueError("Pass --sessions for the horizon of an external window rule")
+        g = supplied_grid(rule,d.index,date)
+        rule = "custom"
+    else:
+        if horizon is not None:
+            raise ValueError("Only an external calendar needs --sessions")
+        full = calendar(end=f"{date.year+1}-02-28")
+        g = grid(rule,start=max(1990,d.index[0].year+1),stop=date.year-1,idx=full)
+        g = g[g.end<date]
     f = []
     for h,z in g.groupby("h"):
         a = d.index.get_indexer(z.entry)
         end = d.index.get_indexer(z.end)
         assert (a>=0).all() and np.all(end-a==h), "driver file lacks required sessions"
-        path = (s.values[a[:,None]+np.arange(1,h+1)]/s.values[a,None]-1)*100
+        future = s.values[a[:,None]+np.arange(1,h+1)]
+        path = (future/s.values[a,None]-1)*100 if units=="percent" else future-s.values[a,None]
         scale = d.rv_custom.values[a]*np.sqrt(h)
         valid = np.isfinite(path).all(axis=1)&(scale>0)
         down = np.where(path<=-scale[:,None],np.arange(h),h).min(axis=1)
         up = np.where(path>=scale[:,None],np.arange(h),h).min(axis=1)
-        f.append(z.assign(asset="custom",em=np.where(valid,path[:,-1]/scale,np.nan),
+        normalized = np.divide(path[:,-1],scale,out=np.full(len(z),np.nan),where=valid)
+        f.append(z.assign(asset="custom",em=normalized,
                           c_lo=np.where(valid,down<up,np.nan),c_hi=np.where(valid,up<down,np.nan)))
     f = pd.concat(f)
     if f.loc[(f.Y==1)&(f.entry.dt.year>=2005),"em"].count()<2:
         raise ValueError("Need two completed annual anchors for walk-forward selection")
-    return make(rule,date,data=d,frame=f,names=["custom"])
+    return make(rule,date,data=d,frame=f,names=["custom"],horizon=horizon)
 
 
 def year_weights(years,n,seed=SEED):

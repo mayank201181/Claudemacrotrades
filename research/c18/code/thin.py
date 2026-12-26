@@ -30,28 +30,36 @@ def pack(rule):
     return c,pivot[SHOW],state
 
 
-def supplemental_noon():
-    """Whole-path H.10 for missing July 2008 NY observations in the case book only."""
+def supplemental_noon(c1,c2):
+    """Separate all-H.10 panels for dates with incomplete NY inputs. Never impute NY observations."""
     from acquire import CACHE, TABLES
-    if not (CACHE/"h10.zip").exists():
-        # An offline case-book rerun can reuse the already labelled supplemental cells.
-        path = TABLES / "thin_cases.csv"
-        if path.exists():
-            old = pd.read_csv(path)
-            v = old.loc[old.period=="2008-07"]
-            if "W1b_D_noon_pct" in v:
-                return {k:v[k].dropna().iat[0] for k in v if k.endswith("_noon_pct") and v[k].notna().any()}
-        raise ValueError("Obtain h10.zip with acquire.py for the missing July 2008 NY case")
-    us = h10().loc["2008-05-01":"2008-08-07",G10].dropna()
+    notes = {"2005-01":"December 2004 NZD and CAD holes affect the W1b risk window.",
+             "2008-07":"July 2008 SEK holes affect W1b entry and the risk window."}
     out = {}
-    for w,a,b in [("W1b","2008-07-28","2008-07-31"),("W2","2008-07-31","2008-08-07")]:
-        r = np.log(us.loc[:a].tail(21)).diff().dropna()
-        assert len(r)==20
-        inv = 1/r.std()
-        v = (us.loc[b]/us.loc[a]-1)*100
-        v.loc[list(INV)] *= -1
-        out[w+"_D_noon_pct"] = v@(inv/inv.sum())
-        out[w+"_USDSEK_noon_pct"] = v.USDSEK
+    if not (CACHE/"h10.zip").exists():
+        # An offline rerun reuses the separately labelled cells, never as inputs to a test.
+        old = pd.read_csv(TABLES/"thin_cases.csv")
+        for period,note in notes.items():
+            v = old[old.period==period]
+            out[period] = {k:v[k].dropna().iat[0] for k in v if k.endswith("_noon_pct") and v[k].notna().any()}
+            assert len(out[period])==8, "Obtain h10.zip to check both supplemental dates"
+    else:
+        us = h10()[G10+["USDSGD"]].dropna(subset=G10).sort_index()
+        for period in notes:
+            out[period] = {}
+            for w,dates in [("W1b",c1),("W2",c2)]:
+                a,b = dates.at[period,"entry"],dates.at[period,"end"]
+                r = np.log(us.loc[:a,G10].tail(21)).diff().dropna()
+                assert len(r)==20 and a==r.index[-1]
+                inv = 1/r.std()
+                v = (us.loc[b]/us.loc[a]-1)*100
+                v.loc[list(INV)] *= -1
+                v.loc["D"] = v[G10]@(inv/inv.sum())
+                for p in SHOW:
+                    assert np.isfinite(v[p])
+                    out[period][w+"_"+p+"_noon_pct"] = v[p]
+    for period,note in notes.items():
+        out[period]["clock_note"] = note+" Noon columns use a separate all-Fed panel outside all tests and counts."
     return out
 
 
@@ -64,7 +72,7 @@ def book():
     f2,_,_ = packets["W2"]
     assert f1.index.equals(f2.index) and (f1.end==f2.entry).all()
     rows = []
-    extra = supplemental_noon()
+    extra = supplemental_noon(f1,f2)
     for anchor,(f,price,state) in packets.items():
         for family,label in FAMILIES.items():
             fam = f[family].values==1
@@ -147,14 +155,19 @@ def book():
                                     if not np.isfinite(v):
                                         return "was unavailable"
                                     return "was flat" if v==0 else ("fell " if v<0 else "rose ")+f"{abs(v):.3f}%"
+                                if per in extra:
+                                    row.update(extra[per])
                                 def describe(w):
-                                    return ", ".join([("the dollar basket" if p=="D" else "USD/"+p[3:])+" "+move(row[w+"_"+p+"_pct"])
-                                                      for p in SHOW])
+                                    def detail(p):
+                                        value = row[w+"_"+p+"_pct"]
+                                        subject = "the dollar basket" if p=="D" else "USD/"+p[3:]
+                                        if np.isfinite(value):
+                                            return subject+" "+move(value)
+                                        return (subject+" lacked full NY data (separate Fed noon series "
+                                                +move(row[w+"_"+p+"_noon_pct"])+")")
+                                    return ", ".join(detail(p) for p in SHOW)
                                 row["case_takeaway"] = (f"From {row['W1b_entry']} to {row['boundary']}, {describe('W1b')}. "
                                                         f"From {row['boundary']} to {row['W2_exit']}, {describe('W2')}.")
-                            if per=="2008-07":
-                                row.update(extra)
-                                row["clock_note"] = "July 2008 SEK holes. Noon columns use a separate all-Fed panel outside all tests and counts."
                             rows.append(row)
     # No case from this file enters a validation, ranking or grade.
     z = pd.DataFrame(rows)
