@@ -101,6 +101,7 @@ def ecb_check():
     chunks = []
     for m in ("INR IDR MYR PHP KRW SGD THB BRL MXN ZAR NOK SEK").split():
         f = proxy(m, h, e).rename_axis("date").reset_index()
+        f["available_utc"] = f.close_utc  # ECB reference publication cut, as in panel.read.
         f["native_close"] = f.close
         f[["open", "high", "low"]] = np.nan
         f["segment"] = f.date.diff().gt("7D").cumsum()
