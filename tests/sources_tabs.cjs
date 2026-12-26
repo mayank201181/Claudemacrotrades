@@ -46,8 +46,8 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   const top = visible(d, '#mainTabs button');
   for (const t of ['youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'next48',
     'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata']) assert.ok(!top.includes(t), t + ' left the top bar');
-  // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own.
-  assert.deepEqual(top, ['themes', 'movers', 'grok', 'sources', 'analytics', 'attention', 'research', 'countries', 'asiaflows', 'health']);
+  // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026.
+  assert.deepEqual(top, ['themes', 'movers', 'attention', 'grok', 'sources', 'analytics', 'research', 'countries', 'asiaflows', 'health']);
   for (const r of ['#sourceTabs', '#analyticsTabs', '#researchTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');
 
   let drawn = 0;
