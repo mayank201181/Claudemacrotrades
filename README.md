@@ -100,7 +100,7 @@ Only current observations qualify. The strongest score per instrument wins, with
 on the same row. The best 2 eligible rows of each dashboard tab (CFTC, Trend, Technicals, Countries,
 Analogs, Hybrid and Vol) take seats in the top 20. A row carries `floor=true` if needed to qualify.
 The remaining seats go by score. Each tab gets at most 8 of the top 20 and 20 of the 50 kept.
-The heading lists missing or expired sources.
+The notes above the list are folded; the line that opens them gives the build time and any missing or expired source.
 If all sources fail, the previous edition retains its original date. Desk pack B and bundle section 2g
 read the same text and withhold it when over 20 hours old (so a failed morning publish never passes yesterday's rows on). Sync the project-folder copies of
 `scripts/deskpack/deskpack.py` and `scripts/bundle/bundle.py` together after review and merge.

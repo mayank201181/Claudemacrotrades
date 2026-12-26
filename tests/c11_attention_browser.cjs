@@ -73,8 +73,20 @@ async function checkPotential(p,width,reads,errors) {
   assert.deepEqual(await box.locator('.att-table .att-places').allTextContents(),
     ['LONGESTNAME▼ LOW 0%USDINR▲ HIGH 100% 11 Dec','▼ LOW 4%']);
   assert.equal(await box.locator('.att-table .pill').last().textContent(),'▼ CONFLUENCE LOW');
+  const fold = box.locator('details.att-about'), notes = fold.locator('p');
+  assert.equal(await notes.first().isVisible(),false,'The notes start folded');
+  assert.match(await fold.locator('summary').textContent(),/^How to read · built 2026-12-18 06:15 SGT/);
   await width_ok('Attention');
   await p.screenshot({fullPage:true,path:path.join(out,'attention-'+width+'.png')});
+  await fold.locator('summary').click();
+  assert.ok(await notes.last().isVisible());
+  await width_ok('Notes');
+  await p.screenshot({path:path.join(out,'notes-'+width+'.png')});
+  await box.locator('.att-filters button').nth(1).click();
+  assert.ok(await notes.first().isVisible(),'A filter must not fold the notes');
+  await box.locator('.att-filters button').first().click();
+  await fold.locator('summary').click();
+  assert.equal(await notes.first().isVisible(),false);
   const card = box.locator('.st-card'), more = card.locator('button');
   assert.equal(await card.count(),1);
   assert.match(await card.textContent(),/^EURJPY has spent 41 sessions.*Closes to 17 Dec 2026$/);

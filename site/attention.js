@@ -14,7 +14,7 @@
   const KINDS = {meeting:'Meeting or speech',data:'Data release',seasonality:'Seasonal shift',momentum:'Momentum turn',
     leader:'Peer turned first',change:'Reading change',runup:'Run-up'};
   const SOURCE = {...NAMES, 'technicals-h4':'Technicals 4H'};
-  const ui = {view:'desk_attention', tab:'', all:false};
+  const ui = {view:'desk_attention', tab:'', all:false, about:false};
   const filter = {tab:'', kind:'', desk:false, all:false};
   const cache = new Map();
   let gen = 0, expiryTimer;
@@ -72,9 +72,10 @@
     }
   }
 
+  const downed = sources => Object.entries(sources || {}).filter(([, v]) => v?.state !== 'ok')
+    .map(([k, v]) => `${SOURCE[k] || k} ${v?.state || 'missing'}`);
   function missing(sources) {
-    const down = Object.entries(sources || {}).filter(([, v]) => v?.state !== 'ok')
-      .map(([k, v]) => `${SOURCE[k] || k} ${v?.state || 'missing'}`);
+    const down = downed(sources);
     return down.length ? ' Not in this edition: ' + down.join(', ') + '.' : '';
   }
 
@@ -84,8 +85,9 @@
   const utcClock = t => typeof t === 'string' && day(t.slice(0,10)) && fin(Date.parse(t)) &&
     /^T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|\+00:00)$/.test(t.slice(10));
 
+  const uncrowded = sources => ['cftc','trend','technicals-h4'].filter(k => sources?.[k] !== true);
   function crowdNote(box, sources) {
-    const omitted = ['cftc','trend','technicals-h4'].filter(k => sources?.[k] !== true);
+    const omitted = uncrowded(sources);
     const gaps = omitted.length ? ' Stale or unavailable at publication · ' + omitted.map(k => SOURCE[k]).join(', ') + '.' : '';
     box.append(node('p','small muted',
       'Crowding · CFTC futures net vs 3y (|z| ≥ 1.8, p ≥ 90 or p ≤ 10) with an opposing TL1 momentum turn or CTA proxy flip after release. ' +
@@ -184,8 +186,24 @@
     box.append(line);
   }
 
-  function draw(box, d) {
-    box.replaceChildren();
+  // Owner, 26 Dec 2026: the notes stay folded until he opens them, so the first card sits near the top. The line itself
+  // keeps what a reader must not miss: the time of the list, its age once stale, and any source it lacks.
+  function about(d) {
+    const fold = node('details', 'att-about'), line = node('summary', '', 'How to read'), old = ageH(d.built_at);
+    const gaps = downed(d.sources);
+    if (d.squeeze_sources && uncrowded(d.squeeze_sources).length) gaps.push('crowding check incomplete');
+    line.append(node('span', 'muted', ' · built ' + sgt(d.built_at)));
+    if (old > MAX_HOURS) line.append(node('span', 'warn', ` · STALE (${Math.floor(old)}h old)`));
+    if (gaps.length) line.append(node('span', 'warn', ' · ' + gaps.join(', ')));
+    fold.open = ui.about;
+    fold.ontoggle = () => { ui.about = fold.open; };
+    fold.append(line, node('p', 'small muted', 'Unusual vs own history.'));
+    return fold;
+  }
+
+  function draw(desk, d) {
+    const box = about(d);
+    desk.replaceChildren(box);
     // Owner, 26 Dec 2026: score 100 beside percentile 0 read as a contradiction, so the percentile sits in the row's details.
     box.append(node('p', 'small', 'Score 100 = most unusual, at either end. It does not say which way the market goes next.'));
     const line = node('p', 'muted small', 'Score 0-100: 35% magnitude, 30% significance, 20% rarity, 15% depth. ' +
@@ -201,7 +219,7 @@
     for (const k of ['', ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])]) {
       const b = node('button', ui.tab === k ? 'active' : '', k ? `${NAMES[k] || k} ${counts[k]}` : `All ${d.rows.length}`);
       b.type = 'button';
-      b.onclick = () => { ui.tab = k; draw(box, d); };
+      b.onclick = () => { ui.tab = k; draw(desk, d); };
       chips.append(b);
     }
     // A cached pre-C13 strip must not take down the desk during rollout.
@@ -209,7 +227,7 @@
     const filters = node('div','att-filters');
     filters.append(chips);
     if (after) filters.append(after.controls);
-    box.append(filters);
+    desk.append(filters);
 
     const rows = d.rows.map((r, i) => ({r, rank: i + 1})).filter(({r}) => !ui.tab || r.tab === ui.tab);
     const wrap = node('div', 'tablewrap');
@@ -279,14 +297,14 @@
       if (words.textContent) tbody.append(say);
       tbody.append(tr, detail);
     });
-    table.append(tbody); wrap.append(table); box.append(wrap);
-    if (!rows.length) box.append(node('p', 'muted', 'No rows in this edition.'));
+    table.append(tbody); wrap.append(table); desk.append(wrap);
+    if (!rows.length) desk.append(node('p', 'muted', 'No rows in this edition.'));
     if (rows.length > SHOWN) {
       const more = node('button', 'ghost', ui.all ? `Top ${SHOWN} ▴` : `Show all ${rows.length} ▾`);
       more.type = 'button';
       more.setAttribute('aria-expanded', String(ui.all));
-      more.onclick = () => { ui.all = !ui.all; draw(box, d); };
-      box.append(more);
+      more.onclick = () => { ui.all = !ui.all; draw(desk, d); };
+      desk.append(more);
     }
   }
 
@@ -476,8 +494,9 @@
           const now = Date.now(), old = ageH(d.built_at);
           const scope = count(d.desk_checked) && count(d.additional_changes) ?
             `Checked ${d.desk_checked} desk rows and ${d.additional_changes} other changes` : 'Extremes and reading changes';
-          meta.textContent = (view === 'desk_attention' ? 'Unusual vs own history' : scope) +
-            ' · built ' + sgt(d.built_at) + (old > MAX_HOURS ? ` · STALE (${Math.floor(old)}h old)` : '');
+          // The desk list carries its own time, on the line that opens its notes.
+          meta.textContent = view === 'desk_attention' ? '' :
+            scope + ' · built ' + sgt(d.built_at) + (old > MAX_HOURS ? ` · STALE (${Math.floor(old)}h old)` : '');
           if (old > MAX_HOURS) meta.className = 'small warn';
           // Retire a 4H comparison or watch prompt even on a phone left on the page.
           const ends = [];
@@ -514,6 +533,7 @@
       b.onclick = () => show(key);
       views.append(b);
     }
+    ui.about = false;
     toolbar.append(views,meta);
     el.replaceChildren(toolbar,box);
     // A tag on the Themes page can ask for one row of the list.
