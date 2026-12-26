@@ -371,6 +371,9 @@ def test_naver_reported_zero_survives_null_and_missing_buckets():
     ("kospi", "2026-12-24T20:00", "2026-12-28T19:30"),   # Christmas, then the weekend
     ("twse", "2026-12-22T15:59", "2026-12-22T16:30"),
     ("ph", "2026-12-22T15:59", "2026-12-25T19:00"),      # weekly, Friday evening
+    ("ksd", "2026-12-24T11:59", "2026-12-24T12:00"),     # Wednesday's settlements
+    ("ksd", "2026-12-25T20:00", "2026-12-26T12:00"),     # Friday's, on Saturday; KSD settles on Christmas Day
+    ("ksd", "2026-12-26T12:00", "2026-12-29T12:00"),
     ("mof", "2026-12-24T08:59", "2026-12-24T09:00"),
     ("mof", "2026-12-24T09:00", "2026-12-31T09:00"),
 ])
@@ -401,3 +404,58 @@ def test_chart_sums_follow_the_table_and_restart_each_year():
 def test_running_ytd_never_bridges_a_gap_or_a_late_start():
     d = ["2025-06-02", "2025-06-03", "2026-01-01", "2026-01-02", "2026-01-05", "2027-01-01"]
     assert B.running_ytd(d, [1, 2, 3, None, 5, 6]) == [None, None, 3, None, None, 6]
+
+
+# ---------------------------------------------------------------- Korean buying of US stocks
+def _ksd_items(net, n=50):
+    return [dict(isin=f"US{i:03d}", buyAmtUsd=5e6, sellAmtUsd=5e6 - net * 1e6 / n, netBuyAmtUsd=net * 1e6 / n)
+            for i in range(n)]
+
+
+def _ksd_page(days, shown, items):
+    head = json.dumps(dict(buys=items[:25], sells=items[25:], selectedSettlementDate=shown), separators=(",", ":"))
+    text = json.dumps(dict(days=[dict(date=d, items=i) for d, i in days]), separators=(",", ":")) + head
+    cut = len(text) // 2                                          # Next.js streams the data in pieces
+    return "".join(f"<script>self.__next_f.push([1,{json.dumps(p)}])</script>" for p in (text[:cut], text[cut:]))
+
+
+def test_ksd_page_days_newest_day_and_incomplete_days():
+    page = _ksd_page([("2026-12-23", _ksd_items(100)), ("2026-12-24", _ksd_items(9, 49)), ("2026-12-28", [])],
+                     "2026-12-25", _ksd_items(-20))
+    assert S.parse_ksd(page) == {"2026-12-23": {"net": 100.0}, "2026-12-25": {"net": -20.0}}
+    bad = _ksd_items(100)
+    bad[0]["netBuyAmtUsd"] = 7e6                                  # does not equal purchases less sales
+    assert S.parse_ksd(_ksd_page([("2026-12-23", bad)], "2026-12-23", bad)) == {}
+    with pytest.raises(ValueError):
+        S.parse_ksd("<html>maintenance</html>")
+
+
+def test_ksd_refresh_fills_only_days_after_us_holidays(monkeypatch):
+    class R:
+        text = _ksd_page([("2026-12-24", _ksd_items(9)), ("2026-12-29", _ksd_items(50)), ("2026-12-30", _ksd_items(1))],
+                         "2026-12-30", _ksd_items(1))
+    monkeypatch.setattr(S, "get", lambda *a, **k: R)
+    raw = {}
+    S.ksd_us(raw, dt.date(2026, 12, 29))
+    assert raw["2026-12-28"] == {"net": 0.0}                      # Friday 25 Dec: New York closed
+    assert raw["2026-12-29"] == {"net": 50.0} and raw["2026-12-24"] == {"net": 9.0}
+    assert "2026-12-30" not in raw and "2026-12-26" not in raw
+    assert raw["2026-01-01"] == {"net": 504.35}                   # history comes from the seed
+
+
+def test_ksd_seed_is_whole():
+    seed = S.ksd_seed()
+    days = B.weekdays(dt.date(2026, 1, 1), dt.date(2026, 12, 25))
+    assert sorted(seed) == [str(d) for d in days]
+    assert round(sum(v["net"] for d, v in seed.items() if d[:7] == "2026-11"), 1) == 5550.2
+    assert all(abs(seed[str(d)]["net"]) < 0.1 for d in days if S.ksd_after_us_holiday(d) and str(d) != "2026-01-01")
+
+
+def test_ksd_line_is_usd_and_a_krw_outflow():
+    spec = next(s for s in B.SERIES if s["src"] == "ksd")
+    raw = {"ksd": {"2026-12-24": {"net": 9.0}}}
+    assert B.to_usd(spec, raw, {}) == [("2026-12-24", 9.0)] and spec["fx_sign"] == -1
+    assert B.expected_asof("ksd", dt.datetime(2026, 12, 26, 12, 0, tzinfo=B.SGT), set()) == dt.date(2026, 12, 25)
+    assert B.bok_check({}) == ""
+    assert "+5.71bn in 2026-10 after +1.10bn in 2026-09 (75th pct of months since 2026)" in B.bok_check(
+        {"2026-09": {"hh": 1096.9}, "2026-10": {"hh": 5709.2}})

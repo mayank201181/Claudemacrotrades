@@ -4,6 +4,8 @@ import requests
 
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; MacroDesk-asiaflows/1.0)", "Accept": "application/json, text/html"}
 URLS = [
+    "https://grpick.com/whales/korean-retail",
+    "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/301Y013/M/202608/202610/BOPF21142000",
     "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_MUTUAL_DEAL_HISTORY&columns=TRADE_DATE,NET_DEAL_AMT&source=WEB&sortColumns=TRADE_DATE&sortTypes=-1&pageSize=2&pageNumber=1&filter=(MUTUAL_TYPE%3D%22002%22)",
     "https://api-finfo.vndirect.com.vn/v4/foreigns?q=code:VNINDEX&sort=tradingDate:desc&size=2",
     "https://www.idx.co.id/primary/TradingSummary/GetStockSummary?length=3&start=0&date=20261215",
