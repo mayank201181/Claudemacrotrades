@@ -76,3 +76,20 @@ A close that is only just above the 10% line should not end a stay.
 - **Only where it is interesting** (the owner, same time): the time-at-extreme line goes on a card only when it says something for that market. Give each market in `today.json` a field
   `interesting` (yes or no) with one plain sentence why, and propose a simple rule for it from rarity, for example the present stay is longer than about 80% of that market's earlier
   ones. Show how many of today's cards would carry the line. The rule may not use the later returns; the owner sees it before it is used.
+
+## 8. The regime filter for every past case (added 18:35 SGT, the owner's yes; replaces the definitions in section 3)
+Tag every past stay, all markets, whole history, at the day it reached the present age (day N), using only data known then.
+- **VIX**: above or below its 50-day average. FRED `VIXCLS` from 1990; `VXOCLS` for 1986 to 1989, marked as VXO (desk check: same side on 99.9% of days where both are settled).
+- **Dollar**: above or below its 50-day average. The owner prefers BBDXY, because DXY is mostly the euro. Its daily history is licensed, so use the Federal Reserve's
+  trade-weighted indices: `DTWEXM` (majors) 1973 to 1994, `DTWEXB` (broad) 1995 to 2005, `DTWEXBGS` (broad) from 2006. Never compute an average across a join: each index
+  needs its own 50 days. The Fed index is published about a week late: for today's reading use fund USDU (built on a Bloomberg dollar index, from December 2013), with DXY
+  beside it, and say so. Desk check with both settled: Fed broad agrees with USDU on 97% and with DXY on 95% of days. If you find BBDXY itself legally, use it and show the overlap.
+- **Settled**: VIX and the dollar count as above or below only when the last FIVE closes were all on that side. Otherwise the tag is "just crossed", its own group.
+- **2s10s** (`T10Y2Y`, from June 1976): inverted below 0; flat from 0 to the lowest third of all positive readings (58 bp on the desk's count); steep above that. Print the level
+  used. Add steeper or flatter than 63 sessions ago as a second tag, not as a filter.
+- **No reading**: a case before a series starts is shown as "no VIX reading" (or dollar, or curve) and counted. It never drops out silently.
+- **Views**: (1) today's state of each of the three, one at a time: both groups of section 5 again, with counts; (2) all three together: a list of the cases, however few;
+  (3) the unfiltered result beside both. Do this at day N for each market, and for its class at days 10, 20 and 45. Context, NOT odds: no test, no p-value, no claim, and
+  no other cut-off tried after seeing the results. Say where a filtered group has fewer than ten cases.
+- `today.json`: `regime_now` (value, average, state, date, source of each), and in `past` the three tags with their sources for every case. Desk reading: VIX 15.68 on 23 Dec against
+  a 50-day average of 21.39, below; dollar above (USDU 28.20 against 27.61, 24 Dec); 2s10s 19 bp on 24 Dec, flat.
