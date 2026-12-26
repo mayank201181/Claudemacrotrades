@@ -31,3 +31,7 @@ f81ba6e98cbd4b9119f4a23ab91e56c1aa4d7f07cfbdc24896d0a7214514e702  code/state_che
 2f27647a6b6c126bc02aa9b4762c5168acce51686adfa33f41967b9447093487  code/jgb_extension.py
 5cda89b1a0e9282fec50cbde0044045c5dc58235982de2e7d962600dd0cb269e  code/jgb_tests.py
 ```
+
+## 26 Dec 2026, 16:16 UTC · Additional 2025 positioning coverage
+
+The original state result and the original positioning comparison exclude 2025 from the latter owing to the shutdown backlog. Following verification of the CFTC's [9 December revision](https://www.cftc.gov/PressRoom/PressReleases/9147-25) to the [18 November calendar](https://www.cftc.gov/PressRoom/PressReleases/9138-25), test restoration of the 16 Dec 2025 observation scheduled for 23 Dec only in a supplemental 2010–25 same-sample seven- versus nine-feature comparison. No additional feature or threshold. Code locked before the extra comparison in `code/state_2025.py`.
