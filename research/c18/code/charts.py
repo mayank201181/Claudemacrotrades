@@ -98,7 +98,7 @@ def history():
         ax.set_yticklabels(years if not j else [""]*27,fontsize=9)
         ax.tick_params(axis="y",pad=8)
         ax.tick_params(axis="x",labelsize=9)
-    text(f,.045,.093,"Grey rows use Fed noon fixes for 1999–2004. The counts above use 2005–25 NY closes. Both of the last two December windows reversed.",10.1,TEXT)
+    text(f,.045,.093,"Grey rows use Fed noon fixes for 1999–2004. The counts above use 2005–25 NY closes. D rose in both December windows in 2024 and 2025.",10.1,TEXT)
     finish(f,"turns","Source  /  OANDA daily, Fed H.10 and C18 calculations in turns.csv. No synthetic euro. One year is one observation. W2 is assigned to its December year.")
 
 

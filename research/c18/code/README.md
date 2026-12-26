@@ -73,6 +73,7 @@ python code/acquire.py
 python code/design.py
 python code/analysis.py
 python code/audit_inputs.py
+python code/audit_gaps.py
 ```
 
 The [manifest](../tables/sources.csv) gives URL, retrieval time in UTC, byte count, HTTP status and SHA-256. There were 121 successful downloads. The unused Cboe file redirected and was not followed. VIX uses the dated Yahoo series. Vendor minute feeds expire and daily histories can change. The acquisition script stops if a fresh response differs from the manifest and saves the attempted receipts in `.work/replay_sources.csv`. Raw archives, credentials and caches are absent from the PR. Use the committed panels for a fixed-vintage replay. After a verified raw rebuild follow the analysis sequence above.
@@ -107,7 +108,7 @@ The [manifest](../tables/sources.csv) gives URL, retrieval time in UTC, byte cou
 
 ## Verification and correction log
 
-- [Source audit](audit_inputs.py) checks raw hashes and independently rebuilds the 63 NY D turns from broker timestamps, explicit covariance and unaggregated prices. [Model audit](audit_model.py) uses a stacked SciPy fit for D and the three displayed pairs in 2005, 2015, 2025 and the current scenario. [Search audit](audit_search.py) reconciles all 3,249 marginal statistics and reconstructs 900 model gains on the first, middle and last draws of each rule with a separate shuffler, scorer and gate.
+- [Source audit](audit_inputs.py) checks raw hashes and independently rebuilds the 63 NY D turns from broker timestamps, explicit covariance and unaggregated prices. [Gap audit](audit_gaps.py) solves the 250-observation least-squares problems directly. It checks 19 current sets of coefficients and z scores, 1,136 trigger dates and 1,132 complete D and USD/CHF closure paths. [Model audit](audit_model.py) uses a stacked SciPy fit for D and the three displayed pairs in 2005, 2015, 2025 and the current scenario. [Search audit](audit_search.py) reconciles all 3,249 marginal statistics and reconstructs 900 model gains on the first, middle and last draws of each rule with a separate shuffler, scorer and gate.
 - [Offline checks](check.py) verify thresholds, chronology, path accounting, score levels, layer contributions, BH, grades, charts and links. They independently enumerate match membership and both chance measures for all eight target/leg combinations. The [63-turn audit](../tables/turn_audit.csv) and [fit audit](../tables/model_audit.csv) are retained.
 - After the freeze, a duplicate S&P field stopped the snapshot writer. It was resolved without changing the inputs. Rounding noise at equal bp values was then removed and exact ties coded off, reserving neutral values for missing data. Preliminary results were discarded and the complete analysis rerun. The null cache is keyed by the actual design. The standalone series now uses its own residual against D and no arbitrary sample-size floor beyond the data needed to score prior turns.
 - Later changes added independent checks, source and support details, signed-series and schedule input for standalone use, presentation and the isolated owner appendix. The additional noon columns do not repair the primary panel. No cut, penalty, rank, scoring rule or selection criterion was changed.

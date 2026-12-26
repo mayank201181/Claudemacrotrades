@@ -6,8 +6,8 @@
 
 ## Ladder
 
-D is the nine-currency USD basket. All directions are for USD. Δ is the change from the previous row in percentage points, or from normal for **retained**. First hits are −1 EM / +1 EM. The rest hit neither side first. Median is signed USD change.
-Each row uses the listed non-overlapping dates / annual turns. The 95% ranges resample whole years 2,000 times with terms fixed. [Full ladder](tables/ladder.csv) includes first-hit, move and Δ intervals for all 19 targets. [Chart](charts/ladder.png).
+D is the nine-currency USD basket. All directions are for USD. Driftless means a symmetric 50% sign benchmark. No positioning or option-implied odds are assumed. Δ is the change from the previous row in percentage points, or from normal for **retained**. First hits are −1 EM / +1 EM. The rest hit neither side first. Median is signed USD change.
+Counts show non-overlapping dates / annual turns. The 95% ranges come from 2,000 whole-year refits conditional on the included terms. [Full ladder](tables/ladder.csv) includes first-hit, move and Δ intervals for all 19 targets. [Chart](charts/ladder.png).
 
 ### W1b · Mon 28 Dec close to Thu 31 Dec close · 3 sessions
 
@@ -42,33 +42,34 @@ Each row uses the listed non-overlapping dates / annual turns. The 95% ranges re
 
 | USD | Through | Lower [95%] | Δ pp | First ↓ / ↑ % | Median % | Dates / Y |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| D | 0 · Normal | 50.0% [47.5–52.6] | — | 24.1 / 23.2 | −0.000 | 1,011 / 21 |
+| D | 0 · Normal | 50.0% [47.5–52.6] | — | 24.1 / 23.2 | 0.000 | 1,011 / 21 |
 | D | 1 · Calendar | 40.3% [29.5–52.5] | −9.7 | 23.9 / 36.4 | +0.214 | 1,011 / 21 |
 | D | 2 · Linked | 37.8% [25.0–52.4] | −2.4 | 21.7 / 38.0 | +0.259 | 1,011 / 21 |
 | D | 3 · Regime | 33.9% [22.3–49.3] | −4.0 | 17.2 / 39.2 | +0.375 | 1,011 / 21 |
 | D | All incl. interaction | 30.8% [17.1–52.6] | −3.1 | 14.0 / 46.2 | +0.488 | 1,011 / 21 |
-| **D** | **Retained** | **50.0% [47.5–52.6]** | **+0.0** | **24.1 / 23.2** | **−0.000** | **1,011 / 21** |
+| **D** | **Retained** | **50.0% [47.5–52.6]** | **0.0** | **24.1 / 23.2** | **0.000** | **1,011 / 21** |
 | USD/NOK | 0 · Normal | 49.8% [47.0–52.7] | — | 31.2 / 31.5 | +0.014 | 1,020 / 21 |
 | USD/NOK | 1 · Calendar | 42.2% [31.3–54.2] | −7.6 | 32.4 / 35.0 | +0.196 | 1,020 / 21 |
 | USD/NOK | 2 · Linked | 39.7% [26.3–54.7] | −2.5 | 29.4 / 36.0 | +0.268 | 1,020 / 21 |
 | USD/NOK | 3 · Regime | 35.6% [23.0–51.7] | −4.1 | 25.1 / 38.0 | +0.453 | 1,020 / 21 |
 | USD/NOK | All incl. interaction | 32.5% [17.7–54.9] | −3.2 | 22.0 / 43.4 | +0.633 | 1,020 / 21 |
-| **USD/NOK** | **Retained** | **49.8% [47.0–52.7]** | **+0.0** | **31.2 / 31.5** | **+0.014** | **1,020 / 21** |
+| **USD/NOK** | **Retained** | **49.8% [47.0–52.7]** | **0.0** | **31.2 / 31.5** | **+0.014** | **1,020 / 21** |
 | USD/SGD | 0 · Normal | 50.1% [46.8–53.5] | — | 32.5 / 32.0 | −0.002 | 1,020 / 21 |
 | USD/SGD | 1 · Calendar | 43.1% [31.9–54.9] | −7.0 | 29.4 / 44.0 | +0.078 | 1,020 / 21 |
 | USD/SGD | 2 · Linked | 40.6% [26.8–56.0] | −2.5 | 26.6 / 45.1 | +0.100 | 1,020 / 21 |
 | USD/SGD | 3 · Regime | 36.5% [24.1–52.7] | −4.1 | 22.6 / 47.2 | +0.155 | 1,020 / 21 |
 | USD/SGD | All incl. interaction | 33.3% [18.7–56.2] | −3.2 | 19.7 / 52.8 | +0.208 | 1,020 / 21 |
-| **USD/SGD** | **Retained** | **50.1% [46.8–53.5]** | **+0.0** | **32.5 / 32.0** | **−0.002** | **1,020 / 21** |
+| **USD/SGD** | **Retained** | **50.1% [46.8–53.5]** | **0.0** | **32.5 / 32.0** | **−0.002** | **1,020 / 21** |
 | USD/SEK | 0 · Normal | 49.2% [46.4–52.0] | — | 31.1 / 31.6 | +0.030 | 1,018 / 21 |
 | USD/SEK | 1 · Calendar | 35.8% [26.0–46.7] | −13.4 | 23.9 / 45.7 | +0.417 | 1,018 / 21 |
 | USD/SEK | 2 · Linked | 33.5% [21.0–47.4] | −2.3 | 21.5 / 46.7 | +0.491 | 1,018 / 21 |
 | USD/SEK | 3 · Regime | 29.7% [18.9–44.7] | −3.7 | 18.1 / 48.9 | +0.684 | 1,018 / 21 |
 | USD/SEK | All incl. interaction | 26.9% [14.2–47.8] | −2.8 | 15.6 / 54.5 | +0.872 | 1,018 / 21 |
-| **USD/SEK** | **Retained** | **49.2% [46.4–52.0]** | **+0.0** | **31.1 / 31.6** | **+0.030** | **1,018 / 21** |
+| **USD/SEK** | **Retained** | **49.2% [46.4–52.0]** | **0.0** | **31.1 / 31.6** | **+0.030** | **1,018 / 21** |
 
-1 EM for D is 0.613% / 0.792% in W1b / W2. D uses close hits. The pairs use observed ranges, with same-bar ties unassigned. The median shifts the empirical median by the ridge mean change. D10b supplied NOK, SGD and SEK in advance from its full-coverage ranking. All three inherit that selection.
-The model keeps missing controls neutral. D has all linked and regime inputs on 1,343 W1b dates and 835 W2 dates, including 18 turns each. The 21 annual dates are the units of year-end evidence, even when 19 targets quote. [Support by layer](tables/support.csv).
+- 1 EM for D is 0.613% / 0.792% in W1b / W2. D uses close hits. The pairs use observed ranges, with same-bar ties unassigned. The median shifts the empirical median by the ridge mean change. D10b supplied NOK, SGD and SEK in advance from its full-coverage ranking. All three inherit that selection.
+- USD/SGD has the largest retained December tilt of the three, 10.2 points above driftless. All three intervals straddle 50%. Their W1b calendar grades are B. The W2 calendar grades are B for NOK and SEK, C for SGD, but the common gate excludes the calendar for all three.
+- The model keeps missing controls neutral. D has all linked and regime inputs on 1,343 W1b dates and 835 W2 dates, including 18 turns each. The 21 annual dates are the units of year-end evidence, even when 19 targets quote. [Support by layer](tables/support.csv).
 
 ## Who is out of line on 24 December?
 
@@ -82,8 +83,8 @@ The model keeps missing controls neutral. D has all linked and regime inputs on 
 | USD/SEK vs D | −0.35 | 12/38 | 6.5 | 2/38 | 94.7% | 88% / 12% | 1/2 |
 | USD/CHF vs D | +1.56 | 15/33 | 8 | 5/33 | 84.8% | 157% / −57% | 5/5 |
 
-- **C · Rich USD/CHF gaps seldom closed.** Five-day compression averaged +0.31 EM and was positive in 25/33. Yet only five fully closed in 21 sessions. In all five the pair fell back more than D moved toward it. Negative hedge share means the hedge moved against closure. The current label expires below +1.5.
-- **C · D gaps failed to confirm the older +0.13 SD / 55% desk result.** In 84 episodes, five-day compression was −0.017 EM [−0.226, +0.221], positive 41/84. At 21 days it was −0.103 EM. Only 32 halved (median 9½ sessions) and eight closed. On those eight the laggard supplied 66% on average, the leader 34%, and the laggard contributed most in five.
+- **C · Rich USD/CHF gaps seldom closed.** Five-day compression averaged +0.31 EM and was positive in 25/33. Yet only five fully closed in 21 sessions. In all five the pair accounted for most of the convergence. D moved against closure on average. The worst five-session excursion was −1.93 EM. The current label expires below +1.5.
+- **C · D gaps failed to confirm the older +0.13 SD / 55% desk result.** In 84 episodes, five-day compression was −0.017 EM [−0.226, +0.221], positive 41/84. At 21 days it was −0.103 EM. The worst five-session excursion was −3.01 EM. Only 32 halved (median 9½ sessions) and eight closed. On those eight the laggard supplied 66% on average, the leader 34%, and the laggard contributed most in five.
 - W1b compression averaged −0.082 EM across 201 eligible gap starts and −0.118 at 24 month-ends. W2 gave +0.027 on 118 and +0.094 at 32. Only one and two year-end gaps respectively. With the curve flattening, five-day compression was positive in 19/46 spaced episodes against 22/38 otherwise. This does not establish a calendar or regime exception.
 - [Current residuals](tables/current_gaps.csv) · [Every gap and both legs](tables/gap_events.csv.gz) · [Closures](tables/gap_closure.csv) · [Episode splits](tables/gap_regime.csv) · [Window odds](tables/gap_calendar.csv). Closure is a first crossing, distinct from positive compression or ending closed. New independent episodes with reliable net compression would change this assessment.
 
@@ -108,7 +109,7 @@ The [BIS year-end study](https://www.bis.org/publications/financial-markets-rema
 
 ## Which layers earned their place?
 
-Annual past-only refits, 21 turns. Gains over the preceding layer are positive when better. **Retain** requires improvement in Brier, log loss and mean payoff for both D and the date-weighted pool, then a recheck after exclusions. Grades separately require walk success, adjusted placebo survival and both halves. B passes two. C is descriptive. D reverses.
+Annual past-only refits, 21 turns. Gains over the preceding layer are positive when better. **Retain** requires improvement in Brier, log loss and mean payoff for both D and the date-weighted pool, then a recheck after exclusions. Grades separately require walk success, adjusted placebo survival and both halves. A passes all three. B passes two. C is descriptive. D reverses.
 
 | D | Layer | Grade | Brier gain [95%] | Log gain | Payoff Δ EM | p / q | Keep |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -121,16 +122,16 @@ Annual past-only refits, 21 turns. Gains over the preceding layer are positive w
 | W2 | Regime | D | −0.0043 [−0.0186, +0.0091] | −0.0104 | −0.0313 | 0.711 / 1.000 | No |
 | W2 | Interaction | D | −0.0014 [−0.0252, +0.0204] | −0.0018 | −0.0036 | 0.428 / 1.000 | No |
 
-- **No A.** Across 300 model and 3,249 marginal tests the smallest BH q was 0.127. Calendar grades use two-sided shifts of the raw down-rate lift. Other grades test incremental Brier gain. W1b’s calendar Brier p was 0.0005, q 0.127. Each of 2,000 draws per rule shifts dates, shuffles intact linked and regime rows and repeats the entire model search.
+- **No A.** Across 300 model and 3,249 marginal tests the smallest BH q was 0.127. Calendar grades use two-sided shifts of the raw down-rate lift. Other grades test incremental Brier gain. W1b’s calendar Brier p was 0.0005, q 0.127. The best of 300 model gains matched or beat the retained W1b gain in about 1% of draws. That narrower comparison omits the marginal search. Each of 2,000 draws per rule shifts dates, shuffles intact linked and regime rows and repeats the entire model search.
 - **W1b.** Linked markets barely helped payoff and lost 0.00006 in early Brier. Regime gained 0.0049 early then lost 0.0023 late. Both pass the aggregate gate. The interaction lifted payoff but hurt both scoring rules. Calendar alone has the clearer support. W1 also retains only calendar (B, 67.4% lower).
 - **W2.** The higher-USD calendar sign held in both halves but the six earlier fixes lean the other way. Calendar and links cost payoff. Regime and interaction recovered in 2015–25 but lost across all years. Require fresh improvement in all three scores before treating January as directional.
 - Full-sample selection is retrospective. A gate using only earlier completed folds improves W1b Brier by 0.0764 [0.0065, 0.1354] vs normal and loses 0.0075 in W2. [Chart](charts/walk.png) · [All scores, ridge and intervals](tables/walk.csv) · [Placebos](tables/placebo.csv) · [Marginal tests](tables/marginal_null.csv) · [228 graded claims, failure points and cancellation tests](tables/statements.csv).
 
 ## What was known at the close
 
-On 24 Dec 2026, S&P 7,430.93 vs 7,405.69, DXY 106.053 vs 103.689 and US 10y 5.04% vs 4.9944% all cleared their 50-day means. US 2y was 4.85%. The slope was 19 bp vs 50 and 32 bp 63 sessions earlier. VIX 14.82 was below 17.505. MOVE 82.73 vs 75.115 and D daily risk 0.354% vs 0.325% were above trailing one-year medians.
-The two-year US spread was +171.92 bp. Its foreign leg used ECB AAA as a German proxy (3.027%) and Japan MoF (1.883%), both 23 Dec, plus BoE nominal spot 4.483% from 17 Dec, **stale by 7 days**. Brent Feb was $90.80 and nearby COMEX gold $3,646.70. [Yield and quote receipts](tables/state_inputs.csv) give each date, source and clock.
-The table conditions on one input at a time at its own historical entry. Rates use bp, prices log %. The eight flags use the side seen today. Odds show D down / valid observations. Δ is against that window’s all-month normal. The year columns are descriptive.
+- On 24 Dec 2026, S&P 7,430.93 vs 7,405.69, DXY 106.053 vs 103.689 and US 10y 5.04% vs 4.9944% all cleared their 50-day means. US 2y was 4.85%. The slope was 19 bp vs 50 and 32 bp 63 sessions earlier. VIX 14.82 was below 17.505. MOVE 82.73 vs 75.115 and D daily risk 0.354% vs 0.325% were above trailing one-year medians.
+- The two-year US spread was +171.92 bp. Its foreign leg used ECB AAA as a German proxy (3.027%) and Japan MoF (1.883%), both 23 Dec, plus BoE nominal spot 4.483% from 17 Dec, **stale by 7 days**. Brent Feb was $90.80 and nearby COMEX gold $3,646.70. [Yield and quote receipts](tables/state_inputs.csv) give each date, source and clock.
+- The table conditions on one input at a time at its own historical entry. Rates use bp, prices log %. The eight flags use the side seen today. Odds show D down / valid observations. Δ is against that window’s all-month normal. The year columns are descriptive.
 
 | Current sign or flag | W1b all | Δ pp | W1b Y | W2 all | Δ pp | W2 Y |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -150,7 +151,7 @@ The table conditions on one input at a time at its own historical entry. Rates u
 | Slope below 50 bp | 319/621 | −0.1 | 6/7 | 188/375 | +0.1 | 2/7 |
 | Flatter over 63 days | 424/874 | −3.0 | 9/10 | 259/549 | −2.9 | 4/9 |
 | Low VIX | 439/868 | −0.9 | 12/13 | 278/562 | −0.6 | 4/12 |
-| MOVE at/above median | 353/683 | +0.2 | 8/8 | 214/428 | −0.0 | 4/9 |
+| MOVE at/above median | 353/683 | +0.2 | 8/8 | 214/428 | 0.0 | 4/9 |
 | FX vol at/above median | 325/650 | −1.5 | 7/9 | 201/403 | −0.2 | 1/6 |
 
 - In the joint W1b fit, the 21-day spread move takes off 1.6 points, flattening 2.1, low VIX 1.4 and elevated FX vol 1.3. Conditional and one-input effects differ. Every incremental year-end effect in the separate single-flag fits spans zero at 95% for both windows. [Attribution](tables/contributions.csv) · [Signs](tables/directions.csv) · [Flags](tables/flags.csv) · [Pooled interactions](tables/interactions.csv).
@@ -160,8 +161,8 @@ The table conditions on one input at a time at its own historical entry. Rates u
 
 ## Thin but interesting
 
-**No five-flag December** at either entry. The original four flags, excluding VIX, occurred only on 26 Dec 2024 for W1b and never for W2. These overlapping examples play no role in ranking, estimates, tests, retention or grades.
-S = S&P above its 50-day mean, X = DXY above its 50-day mean, F = 2s10s below 50 bp, H = 10y above its 50-day mean, V = VIX below its one-year median. Other flags are free here. Read **D down / observed · two-sided fair-sign chance** of a run at least this uneven. A dash means no observations. Each window uses its own entry state.
+**No five-flag December** at either entry. The original four flags, excluding VIX, occurred once at W1b entry (26 Dec 2024) and never at W2 entry. These overlapping examples play no role in ranking, estimates, tests, retention or grades.
+S = S&P above its 50-day mean, X = DXY above its 50-day mean, F = 2s10s below 50 bp, H = 10y above its 50-day mean, V = VIX below its one-year median. Other flags are free here. Read **D down / observed · two-sided fair-sign chance** of a run at least this uneven. A dash means zero observations. Each window uses its own entry state.
 
 | Flags | W1b Year | Quarter | Month | W2 Year | Quarter | Month |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -193,5 +194,5 @@ S = S&P above its 50-day mean, X = DXY above its 50-day mean, F = 2s10s below 50
 
 ## Measurement and replay
 
-D fixes inverse 20-day risk weights at entry, one unit gross, and includes covariance in EM. EUR, GBP, AUD and NZD returns are sign-flipped. W1 is 24–31 Dec. Weekends roll back. W1b begins after the first full broker session. W2 ends on 8 Jan. The windows stay separate. [Definitions](frozen.md) · [Replay](code/README.md) · [Coverage and limitations](completeness.md).
-Broker closes use 17:00 New York and Yahoo’s last eligible minute at the cut. DXY closed early at 13:00. KRW, INR, IDR and MYR use ECB crosses, TWD primarily Fed noon. Earlier fixings use lagged predictors. Daily vintages may be revised. [Dated inputs](tables/sources.csv) · [Coverage](tables/coverage.csv) · [Source checks](tables/reconciliation.csv).
+- D fixes inverse 20-day risk weights at entry, one unit gross, and includes covariance in EM. EUR, GBP, AUD and NZD returns are sign-flipped. W1 is 24–31 Dec. Weekends roll back. W1b begins after the first full broker session. W2 ends on 8 Jan. The windows stay separate. [Definitions](frozen.md) · [Replay](code/README.md) · [Coverage and limitations](completeness.md).
+- Broker closes use 17:00 New York and Yahoo’s last eligible minute at the cut. DXY closed early at 13:00. KRW, INR, IDR and MYR use ECB crosses and have only 7 W1b turns each. TWD is primarily Fed noon. Earlier fixings use lagged predictors. Daily vintages may be revised. [Dated inputs](tables/sources.csv) · [Coverage](tables/coverage.csv) · [Source checks](tables/reconciliation.csv).

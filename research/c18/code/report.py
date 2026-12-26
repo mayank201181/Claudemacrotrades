@@ -27,6 +27,8 @@ def pct(x,n=1):
 
 
 def signed(x,n=2):
+    if not round(x,n):
+        return f"{0:.{n}f}"
     return m(f"{x:+.{n}f}")
 
 
@@ -64,8 +66,8 @@ def opening():
 def ladders():
     a = read("ladder").set_index(["window","asset","stage"])
     section("Ladder")
-    line("D is the nine-currency USD basket. All directions are for USD. Δ is the change from the previous row in percentage points, or from normal for **retained**. First hits are −1 EM / +1 EM. The rest hit neither side first. Median is signed USD change.")
-    line("Each row uses the listed non-overlapping dates / annual turns. The 95% ranges resample whole years 2,000 times with terms fixed. [Full ladder](tables/ladder.csv) includes first-hit, move and Δ intervals for all 19 targets. [Chart](charts/ladder.png).")
+    line("D is the nine-currency USD basket. All directions are for USD. Driftless means a symmetric 50% sign benchmark. No positioning or option-implied odds are assumed. Δ is the change from the previous row in percentage points, or from normal for **retained**. First hits are −1 EM / +1 EM. The rest hit neither side first. Median is signed USD change.")
+    line("Counts show non-overlapping dates / annual turns. The 95% ranges come from 2,000 whole-year refits conditional on the included terms. [Full ladder](tables/ladder.csv) includes first-hit, move and Δ intervals for all 19 targets. [Chart](charts/ladder.png).")
     for w,title in [("W1b","W1b · Mon 28 Dec close to Thu 31 Dec close · 3 sessions"),("W2","W2 · Thu 31 Dec close to Fri 8 Jan close · 5 sessions")]:
         line("")
         line("### "+title)
@@ -79,8 +81,9 @@ def ladders():
                       f"{100*r.lo_first:.1f} / {100*r.hi_first:.1f}",signed(r.median_pct,3),
                       f"{r.dates:,} / {r.turns}",bold=stage=="selected")
     line("")
-    line("1 EM for D is 0.613% / 0.792% in W1b / W2. D uses close hits. The pairs use observed ranges, with same-bar ties unassigned. The median shifts the empirical median by the ridge mean change. D10b supplied NOK, SGD and SEK in advance from its full-coverage ranking. All three inherit that selection.")
-    line("The model keeps missing controls neutral. D has all linked and regime inputs on 1,343 W1b dates and 835 W2 dates, including 18 turns each. The 21 annual dates are the units of year-end evidence, even when 19 targets quote. [Support by layer](tables/support.csv).")
+    line("- 1 EM for D is 0.613% / 0.792% in W1b / W2. D uses close hits. The pairs use observed ranges, with same-bar ties unassigned. The median shifts the empirical median by the ridge mean change. D10b supplied NOK, SGD and SEK in advance from its full-coverage ranking. All three inherit that selection.")
+    line("- USD/SGD has the largest retained December tilt of the three, 10.2 points above driftless. All three intervals straddle 50%. Their W1b calendar grades are B. The W2 calendar grades are B for NOK and SEK, C for SGD, but the common gate excludes the calendar for all three.")
+    line("- The model keeps missing controls neutral. D has all linked and regime inputs on 1,343 W1b dates and 835 W2 dates, including 18 turns each. The 21 annual dates are the units of year-end evidence, even when 19 targets quote. [Support by layer](tables/support.csv).")
 
 
 def gaps():
@@ -97,8 +100,8 @@ def gaps():
               pct(a.never21),m(f"{a.target_share:.0%} / {a.hedge_share:.0%}"),
               f"{round(a.target_majority*a.full_n)}/{int(a.full_n)}")
     line("")
-    line("- **C · Rich USD/CHF gaps seldom closed.** Five-day compression averaged +0.31 EM and was positive in 25/33. Yet only five fully closed in 21 sessions. In all five the pair fell back more than D moved toward it. Negative hedge share means the hedge moved against closure. The current label expires below +1.5.")
-    line("- **C · D gaps failed to confirm the older +0.13 SD / 55% desk result.** In 84 episodes, five-day compression was −0.017 EM [−0.226, +0.221], positive 41/84. At 21 days it was −0.103 EM. Only 32 halved (median 9½ sessions) and eight closed. On those eight the laggard supplied 66% on average, the leader 34%, and the laggard contributed most in five.")
+    line("- **C · Rich USD/CHF gaps seldom closed.** Five-day compression averaged +0.31 EM and was positive in 25/33. Yet only five fully closed in 21 sessions. In all five the pair accounted for most of the convergence. D moved against closure on average. The worst five-session excursion was −1.93 EM. The current label expires below +1.5.")
+    line("- **C · D gaps failed to confirm the older +0.13 SD / 55% desk result.** In 84 episodes, five-day compression was −0.017 EM [−0.226, +0.221], positive 41/84. At 21 days it was −0.103 EM. The worst five-session excursion was −3.01 EM. Only 32 halved (median 9½ sessions) and eight closed. On those eight the laggard supplied 66% on average, the leader 34%, and the laggard contributed most in five.")
     line("- W1b compression averaged −0.082 EM across 201 eligible gap starts and −0.118 at 24 month-ends. W2 gave +0.027 on 118 and +0.094 at 32. Only one and two year-end gaps respectively. With the curve flattening, five-day compression was positive in 19/46 spaced episodes against 22/38 otherwise. This does not establish a calendar or regime exception.")
     line("- [Current residuals](tables/current_gaps.csv) · [Every gap and both legs](tables/gap_events.csv.gz) · [Closures](tables/gap_closure.csv) · [Episode splits](tables/gap_regime.csv) · [Window odds](tables/gap_calendar.csv). Closure is a first crossing, distinct from positive compression or ending closed. New independent episodes with reliable net compression would change this assessment.")
 
@@ -126,9 +129,9 @@ def calendar():
 
 def controls():
     section("What was known at the close")
-    line("On 24 Dec 2026, S&P 7,430.93 vs 7,405.69, DXY 106.053 vs 103.689 and US 10y 5.04% vs 4.9944% all cleared their 50-day means. US 2y was 4.85%. The slope was 19 bp vs 50 and 32 bp 63 sessions earlier. VIX 14.82 was below 17.505. MOVE 82.73 vs 75.115 and D daily risk 0.354% vs 0.325% were above trailing one-year medians.")
-    line("The two-year US spread was +171.92 bp. Its foreign leg used ECB AAA as a German proxy (3.027%) and Japan MoF (1.883%), both 23 Dec, plus BoE nominal spot 4.483% from 17 Dec, **stale by 7 days**. Brent Feb was $90.80 and nearby COMEX gold $3,646.70. [Yield and quote receipts](tables/state_inputs.csv) give each date, source and clock.")
-    line("The table conditions on one input at a time at its own historical entry. Rates use bp, prices log %. The eight flags use the side seen today. Odds show D down / valid observations. Δ is against that window’s all-month normal. The year columns are descriptive.")
+    line("- On 24 Dec 2026, S&P 7,430.93 vs 7,405.69, DXY 106.053 vs 103.689 and US 10y 5.04% vs 4.9944% all cleared their 50-day means. US 2y was 4.85%. The slope was 19 bp vs 50 and 32 bp 63 sessions earlier. VIX 14.82 was below 17.505. MOVE 82.73 vs 75.115 and D daily risk 0.354% vs 0.325% were above trailing one-year medians.")
+    line("- The two-year US spread was +171.92 bp. Its foreign leg used ECB AAA as a German proxy (3.027%) and Japan MoF (1.883%), both 23 Dec, plus BoE nominal spot 4.483% from 17 Dec, **stale by 7 days**. Brent Feb was $90.80 and nearby COMEX gold $3,646.70. [Yield and quote receipts](tables/state_inputs.csv) give each date, source and clock.")
+    line("- The table conditions on one input at a time at its own historical entry. Rates use bp, prices log %. The eight flags use the side seen today. Odds show D down / valid observations. Δ is against that window’s all-month normal. The year columns are descriptive.")
     header("Current sign or flag","W1b all","Δ pp","W1b Y","W2 all","Δ pp","W2 Y")
     a = read("directions")
     b = read("flags")
@@ -159,7 +162,7 @@ def controls():
 
 def validation():
     section("Which layers earned their place?")
-    line("Annual past-only refits, 21 turns. Gains over the preceding layer are positive when better. **Retain** requires improvement in Brier, log loss and mean payoff for both D and the date-weighted pool, then a recheck after exclusions. Grades separately require walk success, adjusted placebo survival and both halves. B passes two. C is descriptive. D reverses.")
+    line("Annual past-only refits, 21 turns. Gains over the preceding layer are positive when better. **Retain** requires improvement in Brier, log loss and mean payoff for both D and the date-weighted pool, then a recheck after exclusions. Grades separately require walk success, adjusted placebo survival and both halves. A passes all three. B passes two. C is descriptive. D reverses.")
     a = read("walk").query("asset=='D' and family=='Y'").set_index(["window","stage"])
     grades = read("grades").query("asset=='D'").set_index(["window","stage"])
     header("D","Layer","Grade","Brier gain [95%]","Log gain","Payoff Δ EM","p / q","Keep",left=2)
@@ -170,7 +173,7 @@ def validation():
             mdrow(w,k.title(),g.grade,f"{signed(v.brier_gain,4)} [{signed(v.brier_gain_l,4)}, {signed(v.brier_gain_u,4)}]",
                   signed(v.logloss_gain,4),signed(v.payoff_gain,4),f"{g.p:.3f} / {g.q:.3f}","Yes" if g.retained else "No")
     line("")
-    line("- **No A.** Across 300 model and 3,249 marginal tests the smallest BH q was 0.127. Calendar grades use two-sided shifts of the raw down-rate lift. Other grades test incremental Brier gain. W1b’s calendar Brier p was 0.0005, q 0.127. Each of 2,000 draws per rule shifts dates, shuffles intact linked and regime rows and repeats the entire model search.")
+    line("- **No A.** Across 300 model and 3,249 marginal tests the smallest BH q was 0.127. Calendar grades use two-sided shifts of the raw down-rate lift. Other grades test incremental Brier gain. W1b’s calendar Brier p was 0.0005, q 0.127. The best of 300 model gains matched or beat the retained W1b gain in about 1% of draws. That narrower comparison omits the marginal search. Each of 2,000 draws per rule shifts dates, shuffles intact linked and regime rows and repeats the entire model search.")
     line("- **W1b.** Linked markets barely helped payoff and lost 0.00006 in early Brier. Regime gained 0.0049 early then lost 0.0023 late. Both pass the aggregate gate. The interaction lifted payoff but hurt both scoring rules. Calendar alone has the clearer support. W1 also retains only calendar (B, 67.4% lower).")
     line("- **W2.** The higher-USD calendar sign held in both halves but the six earlier fixes lean the other way. Calendar and links cost payoff. Regime and interaction recovered in 2015–25 but lost across all years. Require fresh improvement in all three scores before treating January as directional.")
     line("- Full-sample selection is retrospective. A gate using only earlier completed folds improves W1b Brier by 0.0764 [0.0065, 0.1354] vs normal and loses 0.0075 in W2. [Chart](charts/walk.png) · [All scores, ridge and intervals](tables/walk.csv) · [Placebos](tables/placebo.csv) · [Marginal tests](tables/marginal_null.csv) · [228 graded claims, failure points and cancellation tests](tables/statements.csv).")
@@ -179,8 +182,8 @@ def validation():
 def thin():
     # Read the owner's appendix only after every modelling and selection result is final.
     section("Thin but interesting")
-    line("**No five-flag December** at either entry. The original four flags, excluding VIX, occurred only on 26 Dec 2024 for W1b and never for W2. These overlapping examples play no role in ranking, estimates, tests, retention or grades.")
-    line("S = S&P above its 50-day mean, X = DXY above its 50-day mean, F = 2s10s below 50 bp, H = 10y above its 50-day mean, V = VIX below its one-year median. Other flags are free here. Read **D down / observed · two-sided fair-sign chance** of a run at least this uneven. A dash means no observations. Each window uses its own entry state.")
+    line("**No five-flag December** at either entry. The original four flags, excluding VIX, occurred once at W1b entry (26 Dec 2024) and never at W2 entry. These overlapping examples play no role in ranking, estimates, tests, retention or grades.")
+    line("S = S&P above its 50-day mean, X = DXY above its 50-day mean, F = 2s10s below 50 bp, H = 10y above its 50-day mean, V = VIX below its one-year median. Other flags are free here. Read **D down / observed · two-sided fair-sign chance** of a run at least this uneven. A dash means zero observations. Each window uses its own entry state.")
     keys = ["SPXabove","DXYabove","flat","US10above","lowVIX"]
     a = read("thin_cases").query("mode=='required'").drop_duplicates(["flags","anchor","family"]).set_index(["flags","anchor","family"])
     header("Flags","W1b Year","Quarter","Month","W2 Year","Quarter","Month")
@@ -202,8 +205,8 @@ def thin():
 
 def closing():
     section("Measurement and replay")
-    line("D fixes inverse 20-day risk weights at entry, one unit gross, and includes covariance in EM. EUR, GBP, AUD and NZD returns are sign-flipped. W1 is 24–31 Dec. Weekends roll back. W1b begins after the first full broker session. W2 ends on 8 Jan. The windows stay separate. [Definitions](frozen.md) · [Replay](code/README.md) · [Coverage and limitations](completeness.md).")
-    line("Broker closes use 17:00 New York and Yahoo’s last eligible minute at the cut. DXY closed early at 13:00. KRW, INR, IDR and MYR use ECB crosses, TWD primarily Fed noon. Earlier fixings use lagged predictors. Daily vintages may be revised. [Dated inputs](tables/sources.csv) · [Coverage](tables/coverage.csv) · [Source checks](tables/reconciliation.csv).")
+    line("- D fixes inverse 20-day risk weights at entry, one unit gross, and includes covariance in EM. EUR, GBP, AUD and NZD returns are sign-flipped. W1 is 24–31 Dec. Weekends roll back. W1b begins after the first full broker session. W2 ends on 8 Jan. The windows stay separate. [Definitions](frozen.md) · [Replay](code/README.md) · [Coverage and limitations](completeness.md).")
+    line("- Broker closes use 17:00 New York and Yahoo’s last eligible minute at the cut. DXY closed early at 13:00. KRW, INR, IDR and MYR use ECB crosses and have only 7 W1b turns each. TWD is primarily Fed noon. Earlier fixings use lagged predictors. Daily vintages may be revised. [Dated inputs](tables/sources.csv) · [Coverage](tables/coverage.csv) · [Source checks](tables/reconciliation.csv).")
 
 
 if __name__=="__main__":

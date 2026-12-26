@@ -103,6 +103,15 @@ def grids():
 def thin(d,frames):
     # Rebuild membership from the dated driver file and check the wide case book.
     book = read("thin_cases")
+    # Auxiliary noon fields must stay separate and cover every NY hole.
+    dated = book[book.period.notna()]
+    assert set(dated.loc[dated.clock_note.notna(),"period"])=={"2005-01","2008-07"}
+    for leg in ["W1b","W2"]:
+        for target in SHOW:
+            key = leg+"_"+target
+            holes = dated[key+"_pct"].isna()
+            assert dated.loc[holes,key+"_noon_pct"].notna().all()
+            assert dated.loc[holes,key+"_direction"].eq("missing").all()
     keys = ["anchor","flags","mode","family"]
     cells = book.groupby(keys)
     assert len(cells)==2*3*(2*(10+10)+1)
@@ -273,7 +282,9 @@ def delivery():
     assert len(statements)==228
     payload = json.loads((ROOT/"codex_research.json").read_text())
     fields = set("topic headline n base_rate caveat assets as_of grade why_rejected".split())
-    assert isinstance(payload,list) and len(payload)>=12
+    assert isinstance(payload,list) and len(payload)==72
+    assert len({x["topic"] for x in payload})==len(payload)
+    assert all(x["grade"]=="C" for x in payload[-6:])
     for x in payload:
         assert set(x)==fields and x["grade"] in list("ABCD") and x["as_of"]==CUT
         assert isinstance(x["n"],int) and x["n"]>0 and x["assets"] and x["why_rejected"]
