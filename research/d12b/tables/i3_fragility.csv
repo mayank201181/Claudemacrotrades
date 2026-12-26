@@ -1,0 +1,17 @@
+cut,sample,measure,miss_n,miss_median_abs,ordinary_n,ordinary_median_abs,difference
+0.5,symmetrical ordinary band,spot_exact_1h,24,0.06182829165,32,0.0466991037,0.01512918795
+0.5,symmetrical ordinary band,spot_1h,30,0.0636624809,49,0.036357026,0.0273054549
+0.5,symmetrical ordinary band,spot_d0,29,0.227214542,49,0.12691966,0.100294882
+0.5,symmetrical ordinary band,spot_d1,29,0.453637198,49,0.216545318,0.23709188
+0.75,symmetrical ordinary band,spot_exact_1h,21,0.0574712644,43,0.0476914364,0.009779828
+0.75,symmetrical ordinary band,spot_1h,24,0.0670368946,70,0.0413094443,0.0257274503
+0.75,symmetrical ordinary band,spot_d0,23,0.241580219,70,0.1374181345,0.1041620845
+0.75,symmetrical ordinary band,spot_d1,23,0.497328184,70,0.2177721355,0.2795560485
+1,symmetrical ordinary band,spot_exact_1h,17,0.0493705258,57,0.0471059295,0.0022645963
+1,symmetrical ordinary band,spot_1h,20,0.0534208951,85,0.04011479,0.0133061051
+1,symmetrical ordinary band,spot_d0,19,0.227214542,85,0.147916609,0.079297933
+1,symmetrical ordinary band,spot_d1,19,0.453637198,85,0.221487047,0.232150151
+1.5,symmetrical ordinary band,spot_exact_1h,11,0.0766025248,74,0.0466991037,0.0299034211
+1.5,symmetrical ordinary band,spot_1h,13,0.0766025248,109,0.036357026,0.0402454988
+1.5,symmetrical ordinary band,spot_d0,12,0.2259937605,109,0.128550075,0.0974436855
+1.5,symmetrical ordinary band,spot_d1,12,0.4595404445,109,0.247981546,0.2115588985
