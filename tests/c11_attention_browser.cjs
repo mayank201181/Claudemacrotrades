@@ -121,6 +121,13 @@ async function run(browser, tab, width) {
     const m = /^\/mayank201181\/Claudemacrotrades\/([a-z0-9-]+)-data\/([\w./-]+\.json)$/.exec(url.pathname);
     if (m?.[1]==='health' && m[2]==='health.json')
       return route.fulfill({json:{checked_utc:new Date().toISOString(),tabs:[{tab:modules[tab],status:'ok'}]}});
+    // The Technicals overview also mounts the optional RMB comparison.
+    if (tab==='technicals' && url.origin==='https://raw.githubusercontent.com' &&
+        m?.[1]==='drivers' && m[2]==='drivers.json') {
+      if (h.authorization || h.cookie || url.searchParams.has('k') ||
+          (h.referer && h.referer!=='https://desk.invalid/')) errors.push('non-public request');
+      return route.fulfill({json:{},headers:{'access-control-allow-origin':'*'}});
+    }
     if (url.origin !== 'https://raw.githubusercontent.com' || !m ||
         !(m[1]===tab || tab==='attention' && m[1]==='nextdays' || m[1]==='technicals-h4' && ['trend','technicals'].includes(tab)) || m[2].includes('..')) {
       errors.push('unexpected request');
@@ -158,16 +165,13 @@ async function run(browser, tab, width) {
   const inputs = docs.flatMap(rows);
   const n = Math.min(50,new Set(inputs.map(r=>r.id)).size), shown = Math.min(20,n);
   const selector = p.locator('.at-tabs');
-  const tabsEnabled = tab !== 'trend';
-  if (tabsEnabled) {
-    await selector.waitFor();
-    assert.ok(await p.locator('.at-main').isVisible());
-    assert.ok(await strip.isHidden());
-    if (tab==='technicals') await p.screenshot({path:path.join(out,'studies-'+width+'.png')});
-    await selector.locator('[data-sub=attention]').press('Enter');
-    assert.ok(await p.locator('.at-main').isHidden());
-    assert.ok(await selector.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth));
-  }
+  await selector.waitFor();
+  assert.ok(await p.locator('.at-main').isVisible());
+  assert.ok(await strip.isHidden());
+  if (tab==='technicals') await p.screenshot({path:path.join(out,'studies-'+width+'.png')});
+  await selector.locator('[data-sub=attention]').press('Enter');
+  assert.ok(await p.locator('.at-main').isHidden());
+  assert.ok(await selector.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.getBoundingClientRect().right<=innerWidth));
   await strip.waitFor({state:'visible'});
   if (tab==='technicals') await p.waitForFunction(()=>{
     const text = document.querySelector('.at-info')?.textContent;
@@ -185,7 +189,7 @@ async function run(browser, tab, width) {
   };
   await checkWidth();
   await p.mouse.move(0,0);
-  if (tabsEnabled) await p.screenshot({path:path.join(out,tab+'-attention-'+width+'.png')});
+  await p.screenshot({path:path.join(out,tab+'-attention-'+width+'.png')});
   await strip.screenshot({path:path.join(out,tab+'-'+width+'.png')});
   if (n>20) {
     await p.locator('.at-more').press('Enter');
@@ -218,10 +222,8 @@ async function run(browser, tab, width) {
     jumps.add(frame);
     if (short) await item.press('Enter');
     else await item.click();
-    if (tabsEnabled) {
-      assert.ok(await p.locator('.at-main').isVisible());
-      assert.ok(await strip.isHidden());
-    }
+    assert.ok(await p.locator('.at-main').isVisible());
+    assert.ok(await strip.isHidden());
     if (tab==='cftc') {
       await p.locator('tr.at-target').waitFor();
       assert.equal(await p.locator('tr.at-target').getAttribute('data-id'),r.id);
@@ -251,7 +253,7 @@ async function run(browser, tab, width) {
       assert.equal(await p.locator('[data-picker]').inputValue(),r.id);
       assert.equal(await p.locator('tr.at-target').getAttribute('data-card-study'),r.x.study);
     }
-    if (tabsEnabled) await selector.locator('[data-sub=attention]').click();
+    await selector.locator('[data-sub=attention]').click();
   }
   assert.deepEqual(errors,[]);
   console.log(tab,width+'px',n+' rows, '+await p.locator('.at-stale').count()+' stale,',
