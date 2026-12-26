@@ -1,0 +1,44 @@
+[
+  {
+    "key": "Japan/wages",
+    "matched_final": "2026-09-30",
+    "first_issue": "2026-11-06",
+    "last_issue": "2026-11-25",
+    "revised_pp": "-0.2",
+    "newer_period": "2026-10-31",
+    "newer_issue": "2026-12-08",
+    "newer_preliminary": true,
+    "scheduled_date_agrees": true
+  },
+  {
+    "key": "South Africa/current_account",
+    "old_release": "2026-09-10",
+    "release": "2026-12-03",
+    "prior_period": "2026-06-30",
+    "current_period": "2026-09-30",
+    "old_quarters_matched": 5,
+    "revised_shared_quarters": 4,
+    "revision_at_print_precision_bn": "-11.7",
+    "history_http": 404,
+    "publisher_captions": [
+      "Historical current account tables - September 2026",
+      "historical-current-account-tables-december-2026"
+    ],
+    "template_matches_caption": false,
+    "ratio_agrees_at_two_places": true,
+    "quarterly_ratios_outside_rounding": 4,
+    "quarterly_ratios_checked": 5,
+    "release_minus_api_3m_pp": "0.1508",
+    "joint_rounding_max_pp": "0.05505"
+  },
+  {
+    "key": "New Zealand/current_account",
+    "prior": "2026-06-30",
+    "release": "2026-12-16",
+    "newer_period": "2026-09-30",
+    "sa_local_component_identities": 81,
+    "tolerance_local_millions": 2,
+    "comparable": false,
+    "reason": "Seasonally adjusted domestic currency versus unadjusted converted quarterly balance"
+  }
+]

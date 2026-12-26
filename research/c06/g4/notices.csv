@@ -1,0 +1,8 @@
+key,observation,latest,comparison,detail,url
+South Africa/current_account,2026-06-30,2026-09-30,period_only,SARB reports Q3. Separate GDP ratio agrees after rounding. SAAR rand balance cannot be inferred from the ratio,https://www.resbank.co.za/en/home/publications/publication-detail-pages/quarterly-bulletins/current-account/2026/current-account-release-december-2026
+New Zealand/current_account,2026-06-30,2026-09-30,period_only,Stats NZ SA local balance. The dashboard requires an NSA USD conversion,https://www.stats.govt.nz/news/current-account-deficit-4-5-billion-in-the-september-2026-quarter/
+Mexico/ppi,2026-10-31,2026-11-30,newer_release,Total including oil. Monthly down but annual up confirmed by headline,https://inegi.org.mx/app/saladeprensa/noticia/11501
+Canada/building_permits,2026-09-30,2026-10-31,period_only,StatsCan published dwelling counts. Headline permit dollar values differ from OECD dwelling index,https://www150.statcan.gc.ca/n1/daily-quotidien/261211/dq261211b-eng.pdf
+United Kingdom/construction_output,2026-09-30,2026-10-31,period_only,ONS construction output with revised deflators. Check GB coverage and OECD vintage before splicing,https://www.ons.gov.uk/businessindustryandtrade/constructionindustry/bulletins/constructionoutputingreatbritain/october2026
+Japan/wages,2026-09-30,2026-10-31,newer_preliminary,MHLW nominal cash earnings all workers at establishments with five or more. Flash vintage,https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2610p/dl/houdou2610p.pdf
+Indonesia/cpi_yoy,2026-10-31,2026-11-30,newer_release,Bank Indonesia cites national all-items BPS y/y and matches the displayed previous month,https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2826226.aspx

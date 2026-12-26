@@ -1,0 +1,28 @@
+{
+  "dtcc": {
+    "accepted_under_catalog_key": 100,
+    "catalog": 106,
+    "misrouted_symbols_with_public_prints": [],
+    "no_spot_route": [
+      "EURDKK",
+      "EURPLN",
+      "USDCZK",
+      "USDDKK",
+      "USDILS",
+      "USDPLN"
+    ],
+    "synthetic_marks_outside_catalog": {}
+  },
+  "rates": {
+    "bad_move_ranks": 0,
+    "bad_rv_ranks": 0,
+    "bad_terminal_counts": 0,
+    "cells": 14
+  },
+  "scanner": {
+    "four_shards_standalone": [
+      52.5
+    ],
+    "published_unrelated_cutoff": 76.9
+  }
+}

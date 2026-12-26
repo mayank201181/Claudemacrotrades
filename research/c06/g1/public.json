@@ -1,0 +1,152 @@
+{
+  "refs": {
+    "technicals": "2cf7cf6a072415da8658eed9570524f5ffb288a6",
+    "technicals-h4": "a92bfbe3c356b9d755146672cad2e367227afda5",
+    "trend": "4719e24fce24269270e52dc571b210349134cf4f"
+  },
+  "technicals": {
+    "generated": "2026-12-16T12:52:54.686399+00:00",
+    "counts": {
+      "fresh": 125,
+      "stale": 16,
+      "unavailable": 1
+    },
+    "rows": 142,
+    "retained": 2,
+    "shard_clock_comparisons": 3266,
+    "study_count": 23,
+    "n_overview_checks": 2272,
+    "mismatches": {},
+    "stale": {
+      "AU10Y": [
+        "2026-12-09",
+        5
+      ],
+      "BOVESPA": [
+        "2026-12-14",
+        1
+      ],
+      "CPER": [
+        "2026-12-14",
+        1
+      ],
+      "DE10Y": [
+        "2026-12-03",
+        8
+      ],
+      "DE2Y": [
+        "2026-12-03",
+        8
+      ],
+      "EWZ": [
+        "2026-12-14",
+        1
+      ],
+      "GLD": [
+        "2026-12-14",
+        1
+      ],
+      "JP10Y": [
+        "2026-12-15",
+        1
+      ],
+      "MYR5YKLIBOR3M": [
+        null,
+        null
+      ],
+      "OVX": [
+        "2026-12-14",
+        1
+      ],
+      "SET": [
+        "2026-12-15",
+        1
+      ],
+      "SX5E": [
+        "2026-12-14",
+        1
+      ],
+      "TLT": [
+        "2026-12-14",
+        1
+      ],
+      "UK10Y": [
+        "2026-12-14",
+        1
+      ],
+      "USO": [
+        "2026-12-14",
+        1
+      ],
+      "VIX": [
+        "2026-12-14",
+        1
+      ],
+      "VXN": [
+        "2026-12-14",
+        1
+      ]
+    }
+  },
+  "h4": {
+    "generated": "2026-12-16T15:19:20.099598+00:00",
+    "eligible": 111,
+    "published": 109,
+    "current": 99,
+    "no_data": [
+      "FTXIN9",
+      "NZDSEK"
+    ],
+    "off_grid": 0,
+    "future_bar_ends": 0,
+    "current_missing_trend": 0,
+    "wrong_strength": 0,
+    "bad_windows": 0,
+    "same_future_proxy_pairs": 2,
+    "prior_date_current": [
+      "SET"
+    ],
+    "digest_bytes": 8693,
+    "missing_or_extra_digest_ids": [],
+    "digest_dated_rows": 0
+  },
+  "trend": {
+    "generated": "2026-12-16T13:37:06+00:00",
+    "rows": 54,
+    "tl1_stale": [
+      "JGB10Y"
+    ],
+    "summary_rows": 151,
+    "summary_status": {
+      "fresh": 144,
+      "stale": 6,
+      "unavailable": 1
+    },
+    "matched_confluence": 125,
+    "link_mismatches": [],
+    "unit_or_outcome_errors": [],
+    "recomputed_attention_diffs": 0,
+    "unavailable_stats": 0,
+    "attention_inputs_missing": 1,
+    "ratio_references": 12
+  },
+  "last_release": {
+    "technicals": {
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-data/indicators.json",
+      "utc": "2026-12-16T17:47:56+00:00",
+      "current_build_utc": "2026-12-16T12:52:54.686399+00:00"
+    },
+    "technicals-h4": {
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-h4-data/h4.json",
+      "utc": "2026-12-16T17:47:56+00:00",
+      "current_build_utc": "2026-12-16T15:19:20.099598+00:00",
+      "current": 99,
+      "set": "2026-12-15T10:00:00+00:00"
+    },
+    "trend": {
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/labels.json",
+      "utc": "2026-12-16T17:47:56+00:00",
+      "current_build_utc": "2026-12-16T13:37:06+00:00"
+    }
+  }
+}

@@ -1,0 +1,1102 @@
+quantity,series,left,right,left_date,right_date,result,difference,units,explanation
+Edition,daily studies,Technicals,Trend summary,2026-12-16T12:52:54.686399+00:00,2026-12-16T13:37:06+00:00,match,,,"Indicator build matches summary input. The separate chart index shares the snapshot timestamp, not its build ID."
+Daily state,AS51,Trend TL1,Technicals summary,2026-12-16,2026-12-16,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,AUDJPY,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,AUDUSD,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,BRENT,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,COPPER,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,COPPER_GOLD,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,CSI300,Trend TL1,Technicals summary,2026-12-16,2026-12-16,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,DXY,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,EUR10Y_AAA,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,EURJPY,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,EURUSD,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,GBPUSD,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,GOLD,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,GOLD_SILVER,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,HSCEI,Trend TL1,Technicals summary,2026-12-16,2026-12-16,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,HSI,Trend TL1,Technicals summary,2026-12-16,2026-12-16,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,HSI_SPX,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,JGB10Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,KOSPI,Trend TL1,Technicals summary,2026-12-16,2026-12-16,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,KOSPI_SPX,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,NATGAS,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,NDX,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,NDX_SPX,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,NIFTY,Trend TL1,Technicals summary,2026-12-16,2026-12-16,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,NKY,Trend TL1,Technicals summary,2026-12-16,2026-12-16,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,NZDUSD,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,SILVER,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,SPX,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,SPX_UTEN,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,SX5E,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,TWSE,Trend TL1,Technicals summary,2026-12-16,2026-12-16,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,US2Y10Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,US5Y30Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDBRL,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDCAD,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDCHF,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDCNH,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDIDR,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDINR,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDJPY,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDKRW,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDMXN,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDSGD,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDTWD,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,USDZAR,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,UST10Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,UST2Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,UST30Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,UST5Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,US_DE_10Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,US_JP_10Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,US_JP_2Y,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,VIX,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+Daily state,WTI,Trend TL1,Technicals summary,2026-12-15,2026-12-15,match,0,fields different,"Compared primary, short, momentum, read and last observation."
+State and sample,AS51,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AS51,Technicals ASX200,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,AU10Y,Technicals summary,Trend context,2026-12-09,2026-12-09,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AU10Y,Technicals AU10Y,Trend summary,2026-12-09,2026-12-09,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,AUDCAD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AUDCAD,Technicals AUDCAD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,AUDCHF,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AUDCHF,Technicals AUDCHF,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,AUDCNH,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AUDCNH,Technicals AUDCNH,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,AUDJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AUDJPY,Technicals AUDJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,AUDNOK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AUDNOK,Technicals AUDNOK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,AUDNZD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AUDNZD,Technicals AUDNZD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,AUDSEK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AUDSEK,Technicals AUDSEK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,AUDSGD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AUDSGD,Technicals AUDSGD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,AUDUSD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,AUDUSD,Technicals AUDUSD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,BOVESPA,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,BOVESPA,Technicals BOVESPA,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,BRENT,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,BRENT,Technicals BRENT,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,CAD5YCORRA,Technicals summary,Trend context,2026-12-14,2026-12-14,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CAD5YCORRA,Technicals CAD5YCORRA,Trend summary,2026-12-14,2026-12-14,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,CADCHF,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CADCHF,Technicals CADCHF,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,CADJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CADJPY,Technicals CADJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,CADNOK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CADNOK,Technicals CADNOK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,CADSEK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CADSEK,Technicals CADSEK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,CHFJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CHFJPY,Technicals CHFJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,CHFNOK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CHFNOK,Technicals CHFNOK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,CHFSEK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CHFSEK,Technicals CHFSEK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,CLP5YICP,Technicals summary,Trend context,2026-12-14,2026-12-14,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CLP5YICP,Technicals CLP5YICP,Trend summary,2026-12-14,2026-12-14,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,COP5YIBR,Technicals summary,Trend context,2026-12-14,2026-12-14,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,COP5YIBR,Technicals COP5YIBR,Trend summary,2026-12-14,2026-12-14,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,COPPER,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,COPPER,Technicals COPPER,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,COPPER_GOLD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,CPER,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CPER,Technicals CPER,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,CSI300,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,CSI300,Technicals CSI300,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,DAX,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,DAX,Technicals DAX,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,DE10Y,Technicals summary,Trend context,2026-12-03,,withheld,,,"No panel bars. Summary dates the unmatched external study, context has no dated sample."
+Daily confluence,DE10Y,Technicals DE10Y,Trend summary,2026-12-03,2026-12-03,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,DE2Y,Technicals summary,Trend context,2026-12-03,,withheld,,,"No panel bars. Summary dates the unmatched external study, context has no dated sample."
+Daily confluence,DE2Y,Technicals DE2Y,Trend summary,2026-12-03,2026-12-03,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,DXY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,DXY,Technicals DXY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EU2Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EU2Y,Technicals EU2Y,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EUR10Y_AAA,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EUR10Y_AAA,Technicals EU10Y,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EUR5YESTR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EUR5YESTR,Technicals EUR5YESTR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EUR5YEURIBOR6M,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EUR5YEURIBOR6M,Technicals EUR5YEURIBOR6M,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURAUD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURAUD,Technicals EURAUD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURBRL,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURBRL,Technicals EURBRL,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURCAD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURCAD,Technicals EURCAD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURCHF,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURCHF,Technicals EURCHF,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURCNH,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURCNH,Technicals EURCNH,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURGBP,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURGBP,Technicals EURGBP,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURHUF,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURHUF,Technicals EURHUF,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURINR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURINR,Technicals EURINR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURJPY,Technicals EURJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURKRW,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURKRW,Technicals EURKRW,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURMXN,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURMXN,Technicals EURMXN,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURNOK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURNOK,Technicals EURNOK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURNZD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURNZD,Technicals EURNZD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURSEK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURSEK,Technicals EURSEK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURSGD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURSGD,Technicals EURSGD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURUSD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURUSD,Technicals EURUSD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EURZAR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EURZAR,Technicals EURZAR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,EWZ,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,EWZ,Technicals EWZ,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,FTSE,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,FTSE,Technicals FTSE,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,FTXIN9,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,FTXIN9,Technicals FTXIN9,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBP5YSONIA,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBP5YSONIA,Technicals GBP5YSONIA,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPAUD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPAUD,Technicals GBPAUD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPCAD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPCAD,Technicals GBPCAD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPCHF,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPCHF,Technicals GBPCHF,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPJPY,Technicals GBPJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPNOK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPNOK,Technicals GBPNOK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPNZD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPNZD,Technicals GBPNZD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPSEK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPSEK,Technicals GBPSEK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPSGD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPSGD,Technicals GBPSGD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPUSD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPUSD,Technicals GBPUSD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GBPZAR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GBPZAR,Technicals GBPZAR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GLD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GLD,Technicals GLD,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,GOLD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,GOLD,Technicals GOLD_FUT,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,GOLD_SILVER,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,HSCEI,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,HSCEI,Technicals HSCEI,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,HSI,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,HSI,Technicals HSI,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,HSI_SPX,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,HSTECH,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,HSTECH,Technicals HSTECH,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,HUF5YIRS,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,HUF5YIRS,Technicals HUF5YIRS,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,INR5YMIBOR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,INR5YMIBOR,Technicals INR5YMIBOR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,JGB10Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,JGB10Y,Technicals JP10Y,Trend summary,2026-12-15,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,KOSPI,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,KOSPI,Technicals KOSPI,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,KOSPI_SPX,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,KRW5YCD91D,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,KRW5YCD91D,Technicals KRW5YCD91D,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,MOVE,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,MOVE,Technicals MOVE,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,MXN5YFTIIE,Technicals summary,Trend context,2026-12-14,2026-12-14,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,MXN5YFTIIE,Technicals MXN5YFTIIE,Trend summary,2026-12-14,2026-12-14,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,MYR5YKLIBOR3M,Technicals summary,Trend context,,,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,NATGAS,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NATGAS,Technicals NATGAS,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NDX,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NDX,Technicals NDX,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NDX_SPX,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,NIFTY,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NIFTY,Technicals NIFTY,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NKY,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NKY,Technicals N225,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NOKJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NOKJPY,Technicals NOKJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NOKSEK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NOKSEK,Technicals NOKSEK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NZDCAD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NZDCAD,Technicals NZDCAD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NZDCHF,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NZDCHF,Technicals NZDCHF,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NZDJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NZDJPY,Technicals NZDJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NZDNOK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NZDNOK,Technicals NZDNOK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NZDSEK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NZDSEK,Technicals NZDSEK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,NZDUSD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,NZDUSD,Technicals NZDUSD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,OVX,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,OVX,Technicals OVX,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,PLN5YWIBOR6M,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,PLN5YWIBOR6M,Technicals PLN5YWIBOR6M,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,RTY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,RTY,Technicals RTY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,SEKJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,SEKJPY,Technicals SEKJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,SET,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,SET,Technicals SET,Trend summary,2026-12-15,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,SGD5YSORA,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,SGD5YSORA,Technicals SGD5YSORA,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,SGDCNH,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,SGDCNH,Technicals SGDCNH,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,SGDJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,SGDJPY,Technicals SGDJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,SILVER,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,SILVER,Technicals SILVER_FUT,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,SPX,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,SPX,Technicals SPX,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,SPX_UTEN,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,STI,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,STI,Technicals STI,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,SX5E,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,SX5E,Technicals SX5E,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,THB5YTHOR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,THB5YTHOR,Technicals THB5YTHOR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,TLT,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,TLT,Technicals TLT,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,TWD5YTAIBOR3M,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,TWD5YTAIBOR3M,Technicals TWD5YTAIBOR3M,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,TWSE,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,TWSE,Technicals TAIEX,Trend summary,2026-12-16,2026-12-16,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,UK10Y,Technicals summary,Trend context,2026-12-14,2026-12-14,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,UK10Y,Technicals UK10Y,Trend summary,2026-12-14,2026-12-14,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,US2Y10Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,US2Y10Y,Technicals US2Y10Y,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,US2Y30Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,US2Y30Y,Technicals US2Y30Y,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,US5Y30Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,US5Y30Y,Technicals US5Y30Y,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USD5YSOFR,Technicals summary,Trend context,2026-12-14,2026-12-14,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USD5YSOFR,Technicals USD5YSOFR,Trend summary,2026-12-14,2026-12-14,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDBRL,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDBRL,Technicals USDBRL,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDCAD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDCAD,Technicals USDCAD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDCHF,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDCHF,Technicals USDCHF,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDCNH,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDCNH,Technicals USDCNH,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDCNY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDCNY,Technicals USDCNY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDHKD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDHKD,Technicals USDHKD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDHUF,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDHUF,Technicals USDHUF,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDIDR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDIDR,Technicals USDIDR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDINR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDINR,Technicals USDINR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDJPY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDJPY,Technicals USDJPY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDKRW,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDKRW,Technicals USDKRW,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDMXN,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDMXN,Technicals USDMXN,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDMYR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDMYR,Technicals USDMYR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDNOK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDNOK,Technicals USDNOK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDPHP,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDPHP,Technicals USDPHP,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDSEK,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDSEK,Technicals USDSEK,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDSGD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDSGD,Technicals USDSGD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDTHB,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDTHB,Technicals USDTHB,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDTRY,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDTRY,Technicals USDTRY,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDTWD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDTWD,Technicals USDTWD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USDZAR,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USDZAR,Technicals USDZAR,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,USO,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,USO,Technicals USO,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,UST10Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,UST10Y,Technicals US10Y,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,UST2Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,UST2Y,Technicals US2Y,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,UST30Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,UST30Y,Technicals US30Y,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,UST5Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,UST5Y,Technicals US5Y,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,US_DE_10Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,US_JP_10Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,US_JP_2Y,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+State and sample,VIX,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,VIX,Technicals VIX,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,VXN,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,VXN,Technicals VXN,Trend summary,2026-12-14,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.
+State and sample,WTI,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,WTI,Technicals WTI,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,XAGUSD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,XAGUSD,Technicals XAGUSD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+State and sample,XAUUSD,Technicals summary,Trend context,2026-12-15,2026-12-15,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.
+Daily confluence,XAUUSD,Technicals XAUUSD,Trend summary,2026-12-15,2026-12-15,match,0,votes,"Family net, 1/5 changes, prior date and new study IDs. One-bar count checked separately from two-bar freshness."
+Target clock,AUDUSD,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,DXY,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,EURUSD,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,GBPUSD,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,GOLD,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,NKY,Trend summary,Drivers,2026-12-16,2026-12-16,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,SPX,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,USDCAD,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,USDCNY,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,USDIDR,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,USDINR,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,USDJPY,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,USDKRW,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,USDSGD,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Target clock,USDTWD,Trend summary,Drivers,2026-12-15,2026-12-15,same_cut,,,"Drivers reports simple changes, attribution and beta. No daily TL1 label to equate."
+Residual z 3m,AUDUSD,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,AUDUSD,Drivers,Laggards,2026-12-15,2026-12-15,match,-2.4e-05,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 1m,AUDUSD,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.003564,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 3m,AUDUSD,Drivers,Laggards,2026-12-15,2026-12-15,match,0.002386,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+Residual z 3m,EURUSD,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,EURUSD,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.000314,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 1m,EURUSD,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.003816,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 3m,EURUSD,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.003327,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+Residual z 1w,GBPUSD,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,GBPUSD,Drivers,Laggards,2026-12-15,2026-12-15,match,6.3e-05,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 1m,GBPUSD,Drivers,Laggards,2026-12-15,2026-12-15,match,0.003549,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 3m,GBPUSD,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.004392,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+Residual z 3m,NZDUSD,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Residual z 3m,USDBRL,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Residual z 1w,USDCAD,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,USDCAD,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.003208,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 1m,USDCAD,Drivers,Laggards,2026-12-15,2026-12-15,match,0.003677,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 3m,USDCAD,Drivers,Laggards,2026-12-15,2026-12-15,match,0.002973,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+Residual z 1m,USDCHF,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Residual z 3m,USDCNH,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Residual z 3m,USDIDR,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,USDIDR,Drivers,Laggards,2026-12-15,2026-12-15,different_basis,0.563117,percentage points,"Drivers starts by 2026-12-04, Laggards no earlier than 2026-12-07. Observed sessions vs carried weekday grid. See challenge/g1g6/fx_window.json."
+FX move 1m,USDIDR,Drivers,Laggards,2026-12-15,2026-12-15,different_basis,-0.675956,percentage points,"Drivers starts by 2026-11-12, Laggards no earlier than 2026-11-13. Observed sessions vs carried weekday grid. See challenge/g1g6/fx_window.json."
+FX move 3m,USDIDR,Drivers,Laggards,2026-12-15,2026-12-15,different_basis,0.885464,percentage points,"Drivers starts by 2026-09-15, Laggards no earlier than 2026-09-16. Observed sessions vs carried weekday grid. See challenge/g1g6/fx_window.json."
+Residual z 3m,USDINR,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,USDINR,Drivers,Laggards,2026-12-15,2026-12-15,different_basis,0.469594,percentage points,"Drivers starts by 2026-12-04, Laggards no earlier than 2026-12-07. Observed sessions vs carried weekday grid. See challenge/g1g6/fx_window.json."
+FX move 1m,USDINR,Drivers,Laggards,2026-12-15,2026-12-15,different_basis,0.004577,percentage points,"Drivers starts by 2026-11-12, Laggards no earlier than 2026-11-13. Observed sessions vs carried weekday grid. See challenge/g1g6/fx_window.json."
+FX move 3m,USDINR,Drivers,Laggards,2026-12-15,2026-12-15,different_basis,0.66392,percentage points,"Drivers starts by 2026-09-15, Laggards no earlier than 2026-09-16. Observed sessions vs carried weekday grid. See challenge/g1g6/fx_window.json."
+Residual z 3m,USDJPY,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,USDJPY,Drivers,Laggards,2026-12-15,2026-12-15,match,0.003228,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 1m,USDJPY,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.001271,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 3m,USDJPY,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.002963,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+Residual z 3m,USDKRW,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,USDKRW,Drivers,Laggards,2026-12-15,2026-12-15,match,0.00019,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 1m,USDKRW,Drivers,Laggards,2026-12-15,2026-12-15,match,0.000511,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 3m,USDKRW,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.004277,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+Residual z 3m,USDMXN,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Residual z 3m,USDMYR,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Residual z 1w,USDNOK,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Residual z 1w,USDPHP,Laggards,Trend summary,2026-12-14,2026-12-14,match,0.0,z,USD-positive z converted to quote. Join explicitly withheld for dates.
+Residual z 1m,USDSEK,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Residual z 3m,USDSGD,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,USDSGD,Drivers,Laggards,2026-12-15,2026-12-15,match,0.004332,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 1m,USDSGD,Drivers,Laggards,2026-12-15,2026-12-15,match,0.004584,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 3m,USDSGD,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.000398,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+Residual z 1m,USDTHB,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Residual z 1m,USDTWD,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+FX move 1w,USDTWD,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.004099,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 1m,USDTWD,Drivers,Laggards,2026-12-15,2026-12-15,match,-0.003779,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+FX move 3m,USDTWD,Drivers,Laggards,2026-12-15,2026-12-15,match,0.001829,percentage points,Simple return converted to USD-positive log change. Within 0.0056 pp rounding tolerance. Start not independently known.
+Residual z 3m,USDZAR,Laggards,Trend summary,2026-12-15,2026-12-15,match,0.0,z,USD-positive z converted to quote. Aligned.
+Horizon,USDJPY,Technicals 4H,Trend TL1,2026-12-16T14:00:00+00:00,2026-12-15,different_basis,,,Four-hour label and daily 17:00 NY state use different closes and horizons. Drivers measures changes and has no trend vote.
+Net contracts,EUR/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,EUR/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,EUR/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,EUR/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,EUR/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,JPY/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,JPY/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,JPY/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,JPY/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,JPY/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GBP/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GBP/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GBP/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GBP/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GBP/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CHF/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CHF/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CHF/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CHF/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CHF/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CAD/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CAD/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CAD/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CAD/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,CAD/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,AUD/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,AUD/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,AUD/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,AUD/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,AUD/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NZD/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NZD/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NZD/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NZD/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NZD/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DXY/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DXY/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DXY/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DXY/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DXY/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MXN/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MXN/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MXN/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MXN/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MXN/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRL/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRL/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRL/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRL/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRL/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ZAR/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ZAR/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ZAR/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ZAR/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ZAR/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST2/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST2/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST2/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST2/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST2/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST5/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST5/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST5/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST5/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST5/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST10/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST10/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST10/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST10/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,UST10/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA10/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA10/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA10/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA10/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA10/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BOND/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BOND/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BOND/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BOND/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BOND/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULTRA/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SOFR3/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SOFR3/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SOFR3/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SOFR3/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SOFR3/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,FF/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,FF/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,FF/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,FF/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,FF/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SPX/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SPX/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SPX/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SPX/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SPX/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NDX/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NDX/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NDX/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NDX/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NDX/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DJIA/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DJIA/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DJIA/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DJIA/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,DJIA/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RTY/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RTY/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RTY/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RTY/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RTY/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NKY/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NKY/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NKY/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NKY/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NKY/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEM/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEM/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEM/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEM/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEM/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEAFE/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEAFE/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEAFE/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEAFE/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,MSEAFE/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,VIX/lev,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,VIX/am,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,VIX/dealer,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,VIX/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,VIX/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,WTI/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,WTI/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,WTI/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,WTI/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,WTI/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRENT/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRENT/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRENT/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRENT/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,BRENT/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RBOB/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RBOB/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RBOB/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RBOB/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,RBOB/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULSD/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULSD/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULSD/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULSD/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,ULSD/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NATGAS/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NATGAS/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NATGAS/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NATGAS/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,NATGAS/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GOLD/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GOLD/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GOLD/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GOLD/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,GOLD/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SILVER/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SILVER/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SILVER/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SILVER/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,SILVER/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PLAT/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PLAT/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PLAT/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PLAT/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PLAT/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PALL/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PALL/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PALL/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PALL/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,PALL/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,COPPER/mm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,COPPER/pm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,COPPER/sd,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,COPPER/nc,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Net contracts,COPPER/cm,CFTC gross legs,CFTC dated history,2026-12-08,2026-12-08,match,,,Long minus short vs current net and last historical value.
+Quote z,AUDUSD,CFTC AUD/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,BRENT,CFTC BRENT/mm,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,COPPER,CFTC COPPER/mm,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,DXY,CFTC DXY/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,EURUSD,CFTC EUR/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,GBPUSD,CFTC GBP/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,GOLD,CFTC GOLD/mm,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,NATGAS,CFTC NATGAS/mm,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,NDX,CFTC NDX/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,NKY,CFTC NKY/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,NZDUSD,CFTC NZD/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,RTY,CFTC RTY/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,SILVER,CFTC SILVER/mm,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,SPX,CFTC SPX/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,USDBRL,CFTC BRL/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,USDCAD,CFTC CAD/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,USDCHF,CFTC CHF/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,USDJPY,CFTC JPY/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,USDMXN,CFTC MXN/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,USDZAR,CFTC ZAR/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,UST10Y,CFTC UST10/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,UST2Y,CFTC UST2/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,UST30Y,CFTC ULTRA/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,UST5Y,CFTC UST5/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Quote direction reversed.
+Quote z,VIX,CFTC VIX/lev,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,WTI,CFTC WTI/mm,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,XAGUSD,CFTC SILVER/mm,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Quote z,XAUUSD,CFTC GOLD/mm,Trend summary,2026-12-08,2026-12-08,match,0.0,z,156 weekly observations ending in the latest available report. Sample SD. Contract direction unchanged.
+Positioning definition,FX_USD.POS_COT_NET_PCT_OI,CFTC DXY/nc,Positioning metadata,2026-12-08,,private_unverified,,,"Legacy noncommercial net / OI by label. Private code, date and value unverified."
+Positioning definition,FX_EURUSD.POS_COT_NET_PCT_OI,CFTC EUR/nc,Positioning metadata,2026-12-08,,private_unverified,,,"Legacy noncommercial net / OI by label. Private code, date and value unverified."
+Positioning definition,FX_AUDUSD.POS_COT_NET_PCT_OI,CFTC AUD/nc,Positioning metadata,2026-12-08,,private_unverified,,,"Legacy noncommercial net / OI by label. Private code, date and value unverified."
+Positioning definition,FX_USDJPY.POS_COT_NET_PCT_OI,CFTC JPY/nc,Positioning metadata,2026-12-08,,private_unverified,,,"Legacy noncommercial net / OI by label. Private code, date and value unverified. Positive denotes long yen here. Technicals quote z reverses it."
+Positioning definition,RT_UST2.POS_TFF_LEV_NET_TU,CFTC UST2/lev,Positioning metadata,2026-12-08,,private_unverified,,,"TFF leveraged funds, contracts by label. Private code, date and value unverified."
+Positioning definition,RT_UST5.POS_TFF_LEV_NET_FV,CFTC UST5/lev,Positioning metadata,2026-12-08,,private_unverified,,,"TFF leveraged funds, contracts by label. Private code, date and value unverified."
+Positioning definition,RT_UST10.POS_TFF_LEV_NET_TY,CFTC UST10/lev,Positioning metadata,2026-12-08,,private_unverified,,,"TFF leveraged funds, contracts by label. Private code, date and value unverified."
+Positioning definition,RT_UST30.POS_TFF_LEV_NET_US,CFTC BOND/lev,Positioning metadata,2026-12-08,,private_unverified,,,"TFF leveraged funds, contracts by label. Private code, date and value unverified. Classic bond here, Ultra in the TA yield proxy."
+Positioning definition,EQ_SPX.POS_TFF_ASSETMGR_NET_ES,CFTC SPX/am,Positioning metadata,2026-12-08,,private_unverified,,,"TFF asset managers, contracts by label. Private code, date and value unverified. Label says E-mini. Public CFTC tab uses Consolidated."
+Positioning definition,EQ_SPX.POS_TFF_LEV_NET_ES,CFTC SPX/lev,Positioning metadata,2026-12-08,,private_unverified,,,"TFF leveraged funds, contracts by label. Private code, date and value unverified. Label says E-mini. Public CFTC tab uses Consolidated."
+Positioning definition,EQ_NDX.POS_TFF_LEV_NET_NQ,CFTC NDX/lev,Positioning metadata,2026-12-08,,private_unverified,,,"TFF leveraged funds, contracts by label. Private code, date and value unverified. Label says E-mini. Public CFTC tab uses Consolidated."
+Positioning definition,CM_GOLD.POS_CFTC_MM_NET,CFTC GOLD/mm,Positioning metadata,2026-12-08,,private_unverified,,,"Disaggregated managed money, contracts by label. Private code, date and value unverified."
+Positioning definition,CM_COPPER.POS_CFTC_MM_NET,CFTC COPPER/mm,Positioning metadata,2026-12-08,,private_unverified,,,"Disaggregated managed money, contracts by label. Private code, date and value unverified."
+Positioning definition,CM_WTI.POS_CFTC_MM_NET,CFTC WTI/mm,Positioning metadata,2026-12-08,,private_unverified,,,"Disaggregated managed money, contracts by label. Private code, date and value unverified."
+Positioning definition,CM_HH.POS_CFTC_MM_NET,CFTC NATGAS/mm,Positioning metadata,2026-12-08,,private_unverified,,,"Disaggregated managed money, contracts by label. Private code, date and value unverified."
+Positioning definition,Brent,CFTC BRENT/mm,Positioning metadata,2026-12-08,,different_basis,,,CFTC NYMEX financial Brent vs ICE Brent lots. Private observations unavailable.
+USD basket,am,CFTC DXY,Drivers,2026-12-08,2026-12-08,different_basis,,,Single ICE index contract vs seven translated currency futures. Different universe and percentile rule.
+USD basket,lev,CFTC DXY,Drivers,2026-12-08,2026-12-08,different_basis,,,Single ICE index contract vs seven translated currency futures. Different universe and percentile rule.
+policy_rate,Australia,Countries main,Countries rates curve,2026-12-03,2026-12-03,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Australia,Official announcement,Countries,2026-12-08,2026-12-03,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Australia,Countries main,Countries rates curve,2026-11-30,2026-11-30,different_basis,16.3,bp,OECD monthly mean vs RBA zero-coupon yield. A common date can mask different measures.
+yield_2y,Australia,Countries main,Countries rates curve,2026-11-30,2026-11-30,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,Brazil,Countries main,Countries rates curve,2026-12-10,2026-12-10,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Brazil,Official announcement,Countries,2026-12-09,2026-12-10,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+policy_rate,Canada,Countries main,Countries rates curve,2026-12-08,2026-12-08,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Canada,Official announcement,Countries,2026-12-09,2026-12-08,newer_decision,25.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Canada,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,Canada,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_10y,China,Countries main,Countries rates curve,2026-12-16,2026-12-16,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,China,Countries main,Countries rates curve,2026-12-16,2026-12-16,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,Euro area,Countries main,Countries rates curve,2026-12-10,2026-12-10,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Euro area,Official announcement,Countries,2026-10-29,2026-12-10,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Euro area,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,Euro area,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,India,Countries main,Countries rates curve,2026-10-19,2026-10-19,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,India,Official announcement,Countries,2026-12-04,2026-10-19,newer_decision,50.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+policy_rate,Indonesia,Countries main,Countries rates curve,2026-12-09,2026-12-09,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Indonesia,Official announcement,Countries,2026-12-16,2026-12-09,newer_decision,25.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Indonesia,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,Indonesia,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,Japan,Countries main,Countries rates curve,2026-12-10,2026-12-10,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Japan,Official announcement,Countries,2026-10-30,2026-12-10,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Japan,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,Japan,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,Malaysia,Countries main,Countries rates curve,2026-11-05,2026-11-05,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Malaysia,Official announcement,Countries,2026-11-05,2026-11-05,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Malaysia,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,Malaysia,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,Mexico,Countries main,Countries rates curve,2026-12-10,2026-12-10,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Mexico,Official announcement,Countries,2026-11-05,2026-12-10,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Mexico,Countries main,Countries rates curve,2026-11-30,2026-11-30,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,New Zealand,Countries main,Countries rates curve,2026-12-04,2026-12-04,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,New Zealand,Official announcement,Countries,2026-12-09,2026-12-04,newer_decision,25.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,New Zealand,Countries main,Countries rates curve,2026-11-26,2026-11-26,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,New Zealand,Countries main,Countries rates curve,2026-11-26,2026-11-26,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,Philippines,Countries main,Countries rates curve,2026-12-04,2026-12-04,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Philippines,Official announcement,Countries,2026-10-22,2026-12-04,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Philippines,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,Philippines,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_10y,Singapore,Countries main,Countries rates curve,2026-12-16,2026-12-16,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,Singapore,Countries main,Countries rates curve,2026-12-16,2026-12-16,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,South Africa,Countries main,Countries rates curve,2026-12-09,2026-12-09,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,South Africa,Official announcement,Countries,2026-11-19,2026-12-09,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,South Africa,Countries main,Countries rates curve,2026-11-30,2026-11-30,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,South Korea,Countries main,Countries rates curve,2026-11-26,2026-11-26,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,South Korea,Official announcement,Countries,2026-11-26,2026-11-26,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,South Korea,Countries main,Countries rates curve,2026-11-30,2026-12-15,different_basis,32.2,bp,OECD monthly mean vs ADB daily closing yield. A common date can mask different measures.
+yield_2y,South Korea,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,Switzerland,Countries main,Countries rates curve,2026-12-10,2026-12-10,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Switzerland,Official announcement,Countries,2026-12-10,2026-12-10,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Switzerland,Countries main,Countries rates curve,2026-11-30,2026-11-30,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,Switzerland,Countries main,Countries rates curve,2026-11-30,2026-11-30,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,Taiwan,Countries main,Countries rates curve,2024-03-22,2024-03-22,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Taiwan,Official announcement,Countries,2026-09-17,2024-03-22,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+policy_rate,Thailand,Countries main,Countries rates curve,2026-12-03,2026-12-03,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,Thailand,Official announcement,Countries,2026-10-28,2026-12-03,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,Thailand,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,Thailand,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,United Kingdom,Countries main,Countries rates curve,2026-12-09,2026-12-09,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,United Kingdom,Official announcement,Countries,2026-11-05,2026-12-09,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,United Kingdom,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,United Kingdom,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+policy_rate,United States,Countries main,Countries rates curve,2026-12-10,2026-12-10,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy decision,United States,Official announcement,Countries,2026-12-09,2026-12-10,value_match,0.0,bp,Decision date may precede effectiveness. See policy/decisions.csv and g4/rollforward.csv for later data.
+yield_10y,United States,Countries main,Countries rates curve,2026-12-14,2026-12-14,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+yield_2y,United States,Countries main,Countries rates curve,2026-12-14,2026-12-14,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.
+Policy rate,all,Countries,Drivers,,,no_counterpart,,,"Drivers has only two-year yield differentials, no policy-rate series. Compare those yield legs separately."
+Yield differential,EUR,Drivers component yields,Drivers spread,2026-12-14,2026-12-14,match,-0.0,bp,"US minus other, both two-year yields at the last common date."
+Two-year input,EUR/United States,Drivers,Countries,2026-12-14,2026-12-14,match,0.0,bp,Common-date leg compared to the latest single-country release. Same cut.
+Two-year input,EUR/Euro area,Drivers,Countries,2026-12-14,2026-12-15,different_cut,1.66,bp,Common-date leg compared to the latest single-country release. Delta spans different sessions.
+Yield differential,JPY,Drivers component yields,Drivers spread,2026-12-15,2026-12-15,match,-0.0,bp,"US minus other, both two-year yields at the last common date."
+Two-year input,JPY/United States,Drivers,Countries,2026-12-15,2026-12-14,different_cut,-5.0,bp,Common-date leg compared to the latest single-country release. Delta spans different sessions.
+Two-year input,JPY/Japan,Drivers,Countries,2026-12-15,2026-12-15,match,0.0,bp,Common-date leg compared to the latest single-country release. Same cut.
+US TIC population,US equities,Countries,Flows study definition,2026-09-30,2026-09-30,different_basis,313,USD millions,"TIC All Countries 69995 excludes international and regional organisations. The study defines Grand Total 99996. The difference uses the rounded Treasury release, not a stored study estimate or the live fund panel."
+Initial claims,jobless_claims,US Countries,Alt data,2026-12-05,2026-12-05,match,,,"Initial claims, persons. Same week ending date."
+Initial claims,weekly_claims,US Countries,Alt data,2026-12-05,2026-12-05,match,,,"Initial claims, persons. Same week ending date."
+MOF inward,bond,Japan Countries,Asia flows,2026-12-05,2026-12-05,match,,,"Nonresident net buying in JPY 100m, before USD conversion. Resident purchases abroad are the other direction."
+MOF inward,equity,Japan Countries,Asia flows,2026-12-05,2026-12-05,match,,,"Nonresident net buying in JPY 100m, before USD conversion. Resident purchases abroad are the other direction."
+Foreign equity flows,Taiwan,Countries,Asia flows,2026-12-16,2026-12-16,different_basis,,,TWSE foreign plus foreign dealers in Asia flows. Countries excludes the dealer line.
+Foreign equity flows,South Korea,Countries,Asia flows,2026-11-27,2026-12-16,different_basis,,,Asia flows KOSPI via Naver includes Nextrade. Countries KRX-only coverage and earlier date.
+Foreign equity flows,India,Countries,Asia flows,2026-12-16,2026-12-16,different_basis,,,Exchange provisional cash versus NSDL FPI with primary activity. Different source and population.
+Country flow label,Japan,Asia flows,Drivers / Flows,2026-12-05,2026-12-15,different_basis,,,National cross-border securities transactions vs a selected set of US equity funds domiciled in Japan.
+Other coverage,ASX200,Hybrid,Vol,2026-12-15,2026-12-16,different_cut,,,Vol accepts verified local closes after Hybrid's global cut.
+FX coverage,AUDCAD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,AUDCHF,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,AUDCNH,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,AUDJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,AUDNZD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,AUDSGD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,AUDUSD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+Other coverage,BRENT_FUT,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+FX coverage,CADCHF,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,CADJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,CHFJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+Other coverage,COPPER,Hybrid,Vol,2026-12-15,2026-12-14,different_basis,,,Different source or instrument. No price comparison.
+Other coverage,DAX,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,DE10Y,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,DXY,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+FX coverage,EURAUD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURBRL,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURCAD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURCHF,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURCNH,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURGBP,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURHUF,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURINR,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURKRW,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURMXN,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURNOK,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURNZD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURSEK,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURSGD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURUSD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,EURZAR,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+Other coverage,EWZ,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+FX coverage,GBPAUD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,GBPCAD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,GBPCHF,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,GBPJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,GBPNZD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,GBPSGD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,GBPUSD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,GBPZAR,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+Other coverage,GLD,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,HSCEI,Hybrid,Vol,2026-12-15,2026-12-16,different_cut,,,Vol accepts verified local closes after Hybrid's global cut.
+Other coverage,HSI,Hybrid,Vol,2026-12-15,2026-12-16,different_cut,,,Vol accepts verified local closes after Hybrid's global cut.
+Other coverage,JP10Y,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,KOSPI,Hybrid,Vol,2026-12-15,2026-12-16,different_cut,,,Vol accepts verified local closes after Hybrid's global cut.
+Other coverage,N225,Hybrid,Vol,2026-12-15,2026-12-16,different_cut,,,Vol accepts verified local closes after Hybrid's global cut.
+Other coverage,NATGAS_FUT,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,NDX,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,NIFTY,Hybrid,Vol,2026-12-15,2026-12-16,different_cut,,,Vol accepts verified local closes after Hybrid's global cut.
+FX coverage,NOKJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,NOKSEK,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,NZDCAD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,NZDCHF,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,NZDJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,NZDUSD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+Other coverage,RTY,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+FX coverage,SEKJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,SGDCNH,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,SGDJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+Other coverage,SPX,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,SX5E,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,TAIEX,Hybrid,Vol,2026-12-15,2026-12-16,different_cut,,,Vol accepts verified local closes after Hybrid's global cut.
+Other coverage,TLT,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,US10Y,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,US2Y,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+FX coverage,USDBRL,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDCAD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDCHF,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDCNH,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDCNY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDHUF,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDIDR,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDINR,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDJPY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDKRW,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDMXN,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDNOK,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDPHP,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDSEK,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDSGD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDTHB,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDTRY,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDTWD,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+FX coverage,USDZAR,Hybrid,Vol,2026-12-15,2026-12-15,match,,,First and last observations and stale bit. NY close with documented H.10 fill exceptions. No level assertion.
+Other coverage,USO,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,WTI_FUT,Hybrid,Vol,2026-12-15,2026-12-15,same_cut,,,Dates only. Same provider.
+Other coverage,XAGUSD,Hybrid,Vol,2026-12-15,2026-12-14,different_basis,,,Different source or instrument. No price comparison.
+Other coverage,XAUUSD,Hybrid,Vol,2026-12-15,2026-12-14,different_basis,,,Different source or instrument. No price comparison.
+FX reference,Australia/AUDUSD,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Brazil/USDBRL,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Canada/USDCAD,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,China/USDCNY,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Euro area/EURUSD,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,India/USDINR,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Indonesia/USDIDR,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Japan/USDJPY,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Malaysia/USDMYR,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Mexico/USDMXN,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,New Zealand/NZDUSD,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Philippines/USDPHP,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Singapore/USDSGD,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,South Africa/USDZAR,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,South Korea/USDKRW,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Switzerland/USDCHF,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Taiwan/USDTWD,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,BIS reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,Thailand/USDTHB,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX reference,United Kingdom/GBPUSD,Countries,Trend,2026-12-16,2026-12-15,different_basis,,,ECB cross via Banca d'Italia reference vs New York roll. Direction can differ. Not interchangeable.
+FX sessions,AUDCAD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDCAD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDCAD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDCAD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,AUDCHF,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDCHF,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDCHF,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDCHF,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,AUDCNH,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDCNH,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDCNH,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,AUDJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,AUDNZD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDNZD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDNZD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDNZD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,AUDSGD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDSGD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDSGD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDSGD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,AUDUSD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDUSD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDUSD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,AUDUSD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,CADCHF,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,CADCHF,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,CADCHF,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,CADCHF,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,CADJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,CADJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,CADJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,CADJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,CHFJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,CHFJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,CHFJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,CHFJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURAUD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURAUD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURAUD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURAUD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURBRL,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURBRL,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURBRL,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURBRL,Trend,Analogs,2026-12-15,2026-12-02,withheld,,,No usable comparison book in the weekly edition.
+FX sessions,EURCAD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURCAD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURCAD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURCAD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURCHF,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURCHF,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURCHF,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURCHF,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURCNH,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURCNH,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURCNH,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURGBP,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURGBP,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURGBP,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURGBP,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURHUF,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURHUF,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURHUF,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURHUF,Trend,Analogs,2026-12-15,2026-12-11,different_cut,,,Weekly Analogs vs daily Trend. Already behind the weekly build's expected date.
+FX sessions,EURINR,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURINR,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURINR,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURINR,Trend,Analogs,2026-12-15,2026-05-05,withheld,,,No usable comparison book in the weekly edition.
+FX sessions,EURJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURKRW,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURKRW,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURKRW,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURKRW,Trend,Analogs,2026-12-15,2026-12-11,withheld,,,No usable comparison book in the weekly edition.
+FX sessions,EURMXN,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURMXN,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURMXN,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURMXN,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURNOK,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURNOK,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURNOK,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURNOK,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURNZD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURNZD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURNZD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURNZD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURSEK,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURSEK,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURSEK,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURSEK,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURSGD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURSGD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURSGD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURSGD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURUSD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURUSD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURUSD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURUSD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,EURZAR,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURZAR,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURZAR,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,EURZAR,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,GBPAUD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPAUD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPAUD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPAUD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,GBPCAD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPCAD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPCAD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPCAD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,GBPCHF,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPCHF,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPCHF,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPCHF,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,GBPJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,GBPNZD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPNZD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPNZD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPNZD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,GBPSGD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPSGD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPSGD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPSGD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,GBPUSD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPUSD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPUSD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPUSD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,GBPZAR,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPZAR,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPZAR,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,GBPZAR,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,NOKJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NOKJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NOKJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NOKJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,NOKSEK,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NOKSEK,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NOKSEK,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NOKSEK,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,NZDCAD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDCAD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDCAD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDCAD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,NZDCHF,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDCHF,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDCHF,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDCHF,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,NZDJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,NZDUSD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDUSD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDUSD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,NZDUSD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,SEKJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,SEKJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,SEKJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,SEKJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,SGDCNH,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,SGDCNH,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,SGDCNH,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,SGDJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,SGDJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,SGDJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,SGDJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,USDBRL,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDBRL,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDBRL,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDBRL,Trend,Analogs,2026-12-15,2026-12-02,withheld,,,No usable comparison book in the weekly edition.
+FX sessions,USDCAD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCAD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCAD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCAD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,USDCHF,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCHF,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCHF,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCHF,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,USDCNH,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCNH,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCNH,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCNH,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,USDCNY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCNY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCNY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDCNY,Trend,Analogs,2026-12-15,2026-12-10,withheld,,,No usable comparison book in the weekly edition.
+FX sessions,USDHUF,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDHUF,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDHUF,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDHUF,Trend,Analogs,2026-12-15,2026-12-11,different_cut,,,Weekly Analogs vs daily Trend. Already behind the weekly build's expected date.
+FX sessions,USDIDR,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDIDR,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDIDR,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDIDR,Trend,Analogs,2026-12-15,,withheld,,,No usable comparison book in the weekly edition.
+FX sessions,USDINR,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDINR,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDINR,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDINR,Trend,Analogs,2026-12-15,2026-03-06,withheld,,,No usable comparison book in the weekly edition.
+FX sessions,USDJPY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDJPY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDJPY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDJPY,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,USDKRW,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDKRW,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDKRW,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDKRW,Trend,Analogs,2026-12-15,2026-12-11,withheld,,,No usable comparison book in the weekly edition.
+FX sessions,USDMXN,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDMXN,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDMXN,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDMXN,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,USDNOK,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDNOK,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDNOK,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDNOK,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,USDPHP,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDPHP,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDPHP,Trend,Seasonality,2026-12-15,2026-12-14,different_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDPHP,Trend,Analogs,2026-12-15,2026-12-10,withheld,,,No usable comparison book in the weekly edition.
+FX sessions,USDSEK,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDSEK,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDSEK,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDSEK,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,USDSGD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDSGD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDSGD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDSGD,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+FX sessions,USDTHB,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDTHB,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDTHB,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDTHB,Trend,Analogs,2026-12-15,2026-12-11,different_cut,,,Weekly Analogs vs daily Trend. Already behind the weekly build's expected date.
+FX sessions,USDTRY,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDTRY,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDTRY,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDTRY,Trend,Analogs,2026-12-15,2026-12-11,different_cut,,,Weekly Analogs vs daily Trend. Already behind the weekly build's expected date.
+FX sessions,USDTWD,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDTWD,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDTWD,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDTWD,Trend,Analogs,2026-12-15,2026-12-11,different_cut,,,Weekly Analogs vs daily Trend. Already behind the weekly build's expected date.
+FX sessions,USDZAR,Trend,Hybrid,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDZAR,Trend,Vol,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDZAR,Trend,Seasonality,2026-12-15,2026-12-15,same_cut,,,NY close dates. Provider and fallback coverage can differ. No spot values required.
+FX sessions,USDZAR,Trend,Analogs,2026-12-15,2026-12-14,different_cut,,,Weekly Analogs vs daily Trend. Through the expected weekly cut.
+Watchdog,Alt data,Health,Alt data,2026-12-16,2026-12-16,same_cut,,,"2026-12-16T15:46:32+00:00 ok. Build day in Singapore, not the latest individual observation."
+Watchdog,Asia flows,Health,Asia flows,2026-12-16,2026-12-16,same_cut,,,"2026-12-16T15:46:32+00:00 ok. Build day in Singapore, not the latest individual observation."
+Watchdog,CFTC,Health,CFTC,2026-12-08,2026-12-08,same_cut,,,"2026-12-16T15:46:32+00:00 ok. Position date, not release day."
+Watchdog,Countries,Health,Countries,2026-12-16,2026-12-16,same_cut,,,2026-12-16T15:46:32+00:00 warn. Countries publication day. Age of a single release must be checked separately.
+Watchdog,Drivers,Health,Drivers,2026-12-15,2026-12-15,same_cut,,,"2026-12-16T15:46:32+00:00 warn. Newest FX spot in the freshness ledger, not the build time."
+Watchdog,Flows,Health,Flows,2026-12-15,2026-12-15,same_cut,,,2026-12-16T15:46:32+00:00 fail. Collection cadence is separate. Receipt had an older generation than the captured data branch.
+Watchdog,History,Health,History,2026-12-15,,private_unverified,,,2026-12-16T15:46:32+00:00 warn. Private History unavailable. Receipt dates and counts only.
+Watchdog,Hybrid,Health,Hybrid,2026-12-15,2026-12-15,same_cut,,,"2026-12-16T15:46:32+00:00 ok. Newest FX spot in the freshness ledger, not the build time."
+Watchdog,Technicals,Health,Technicals,2026-12-15,2026-12-15,same_cut,,,"2026-12-16T15:46:32+00:00 warn. Newest FX spot in the freshness ledger, not the build time."
+Watchdog,Trend,Health,Trend,2026-12-15,2026-12-15,same_cut,,,2026-12-16T15:46:32+00:00 ok. Oldest FX label by design.
+Watchdog,Vol,Health,Vol,2026-12-15,2026-12-15,same_cut,,,"2026-12-16T15:46:32+00:00 warn. Newest FX spot in the freshness ledger, not the build time."
+Watchdog,Seasonality,Health,Seasonality,,2026-12-15,no_counterpart,,,Absent in the pinned receipt. See G9 publication-clock tests.
+Watchdog,Technicals 4H,Health,Technicals 4H,,2026-12-16T15:19:20.099598+00:00,no_counterpart,,,Absent in the pinned receipt. See G9 publication-clock tests.
+Watchdog,Analogs,Health,Analogs,,2026-12-15T12:44:22+00:00,no_counterpart,,,Absent in the pinned receipt. See G9 publication-clock tests.

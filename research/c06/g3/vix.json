@@ -1,0 +1,8 @@
+{
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=912384000&period2=1797292800&interval=1d&includePrePost=false",
+  "checked_utc": "2026-12-16T18:16:21+00:00",
+  "http": 200,
+  "total_points": 324,
+  "compared": 324,
+  "outside_half_tick": 0
+}

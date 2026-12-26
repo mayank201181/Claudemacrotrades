@@ -1,0 +1,118 @@
+{
+  "checked_utc": "2026-12-16T20:32:58+00:00",
+  "direct": {
+    "tff": {
+      "url": "https://www.cftc.gov/dea/newcot/FinFutWk.txt",
+      "date": "2026-12-14",
+      "report_rows": 96,
+      "matched": 26,
+      "absent": [
+        "NKY"
+      ],
+      "sha256": "91b4c3a6efce9a52106f10aef6f85ecfa845873174847d3d7ec9063587dcb9e4",
+      "cached_utc": "2026-12-16T20:32:17+00:00"
+    },
+    "disagg": {
+      "url": "https://www.cftc.gov/dea/newcot/f_disagg.txt",
+      "date": "2026-12-14",
+      "report_rows": 281,
+      "matched": 10,
+      "absent": [],
+      "sha256": "5d5da94de55939fc259956d462fa600caf5a9e75c8879faf52fd42970d8213eb",
+      "cached_utc": "2026-12-16T20:32:17+00:00"
+    },
+    "legacy": {
+      "url": "https://www.cftc.gov/dea/newcot/deafut.txt",
+      "date": "2026-12-14",
+      "report_rows": 377,
+      "matched": 36,
+      "absent": [
+        "NKY"
+      ],
+      "sha256": "1cea44657dfa847fc59f31ca36d19857ca67d4b232f10b033ffbd6e8b1bf5bbe",
+      "cached_utc": "2026-12-16T20:32:17+00:00"
+    }
+  },
+  "live_api_dated": {
+    "tff": 26,
+    "disagg": 10,
+    "legacy": 36
+  },
+  "live_api_comparisons": {
+    "legacy": 180,
+    "tff": 182,
+    "disagg": 70
+  },
+  "mismatches": 0,
+  "tff_first": {
+    "current": 26,
+    "lagging": [
+      "BRENT",
+      "COPPER",
+      "GOLD",
+      "NATGAS",
+      "NKY",
+      "PALL",
+      "PLAT",
+      "RBOB",
+      "SILVER",
+      "ULSD",
+      "WTI"
+    ],
+    "missing_groups": 52,
+    "old_statistics": 364,
+    "trend_imports": 28,
+    "trend_late": [
+      "BRENT",
+      "COPPER",
+      "GOLD",
+      "NATGAS",
+      "NKY",
+      "SILVER",
+      "WTI"
+    ]
+  },
+  "legacy_pending": {
+    "current": 36,
+    "lagging": [
+      "NKY"
+    ],
+    "missing_groups": 72,
+    "old_statistics": 504,
+    "trend_imports": 28,
+    "trend_late": [
+      "NKY"
+    ]
+  },
+  "complete_files": {
+    "current": 36,
+    "lagging": [
+      "NKY"
+    ],
+    "missing_groups": 0,
+    "old_statistics": 0,
+    "trend_imports": 28,
+    "trend_late": [
+      "NKY"
+    ]
+  },
+  "checks": {
+    "report": "2026-12-14",
+    "released": "2026-12-16T20:30:00+00:00",
+    "dated_contracts": {
+      "legacy": 36,
+      "tff": 26,
+      "disagg": 10
+    },
+    "state": "checked",
+    "checks": 3441,
+    "mismatches": 0,
+    "markets": 37,
+    "groups": 185,
+    "distinct_week_and_last": 0,
+    "separate_previous_date": 0,
+    "retained_first_date": 36,
+    "latest_observation_count": 36,
+    "lagging_markets": 1
+  }
+}

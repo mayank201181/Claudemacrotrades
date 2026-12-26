@@ -1,0 +1,6 @@
+report 2026-12-08, expected 2026-12-08, 37 markets, lagging []
+entire public history unchanged True
+sparse observation spans {'NKY': {'1y': {'reports': 52, 'weeks': 150}, '3y': {'reports': 156, 'weeks': 271}, '5y': {'reports': 248, 'weeks': 393}}}
+all original row fields unchanged True
+missing markets []
+other missing latest legs 0

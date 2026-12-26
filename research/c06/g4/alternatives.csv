@@ -1,0 +1,11 @@
+key,source,code,raw_unit,transform,old,latest,comparison,matched,utc,digest
+Australia/yield_10y,OECD FINMARK,AUS.M.IRLT.PA,percent per annum,monthly mean,2026-11-30,2026-11-30,match,True,2026-12-16T18:19:21+00:00,9c06cae8359760e7
+Mexico/yield_10y,OECD FINMARK,MEX.M.IRLT.PA,percent per annum,monthly mean,2026-11-30,2026-11-30,match,True,2026-12-16T18:19:21+00:00,9c06cae8359760e7
+South Africa/yield_10y,OECD FINMARK,ZAF.M.IRLT.PA,percent per annum,monthly mean,2026-11-30,2026-11-30,match,True,2026-12-16T18:19:21+00:00,9c06cae8359760e7
+South Korea/yield_10y,OECD FINMARK,KOR.M.IRLT.PA,percent per annum,monthly mean,2026-11-30,2026-11-30,match,True,2026-12-16T18:19:21+00:00,9c06cae8359760e7
+United States/bank_lending_survey,SLOOS,SUBLPDCILS_N.Q,Percentage,level,2026-10-01,2026-10-01,match,True,2026-12-16T18:19:19+00:00,f52f43bbb0631d5d
+United States/capacity_utilisation,G17,CAPUTL.B50001.S,Percentage,level,2026-11-30,2026-11-30,match,True,2026-12-16T18:18:27+00:00,1e2d22d789e77514
+United States/cb_balance_sheet,H41,RESPPMA_N.WW,Currency,52 weeks,2026-12-09,2026-12-09,match,True,2026-12-16T17:33:27+00:00,0d58de73c7b49f09
+United States/consumer_credit,G19,DTCTL.M,Currency,annual,2026-10-31,2026-10-31,match,True,2026-12-16T18:18:30+00:00,7c80ce5e5b0dfea4
+United States/industrial_production,G17,IP.B50001.S,Index:_2022_100,annual,2026-11-01,2026-11-01,match,True,2026-12-16T18:18:27+00:00,1e2d22d789e77514
+United States/retail_fuel_price,US EIA,EMM_EPMR_PTE_NUS_DPG,USD per gallon,52 weeks,2026-12-14,2026-12-14,match,True,2026-12-16T18:23:52+00:00,11fe06acc9fdfdf2

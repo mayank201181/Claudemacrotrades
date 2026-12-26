@@ -1,0 +1,78 @@
+{
+  "checked_utc": "2026-12-16T18:06:06+00:00",
+  "width": 320,
+  "body_overflow": 0,
+  "legend_overflow": 0,
+  "legends": 901,
+  "wrong_spans": 0,
+  "wrong_tails": 0,
+  "daily_age": 1,
+  "mean_shape_label": true,
+  "macro_inputs": [
+    {
+      "name": "2s10s",
+      "displays_observation": true,
+      "stale": true
+    },
+    {
+      "name": "DXY",
+      "displays_observation": true,
+      "stale": true
+    },
+    {
+      "name": "Oil",
+      "displays_observation": true,
+      "stale": true
+    }
+  ],
+  "unqualified_stale_counts": 1,
+  "reference_month_difference_explained": true,
+  "accounts": [
+    {
+      "id": "capex-cash",
+      "duplicate_headers": 0,
+      "names_in_header": true,
+      "cells": 6,
+      "numeric_cells": 6,
+      "contextual_cells": 6
+    },
+    {
+      "id": "capex-sales",
+      "duplicate_headers": 0,
+      "names_in_header": true,
+      "cells": 6,
+      "numeric_cells": 6,
+      "contextual_cells": 6
+    },
+    {
+      "id": "capex-debt",
+      "duplicate_headers": 0,
+      "names_in_header": true,
+      "cells": 6,
+      "numeric_cells": 6,
+      "contextual_cells": 6
+    },
+    {
+      "id": "capex-revenue",
+      "duplicate_headers": 0,
+      "names_in_header": true,
+      "cells": 12,
+      "numeric_cells": 8,
+      "contextual_cells": 8
+    },
+    {
+      "id": "capex-profit",
+      "duplicate_headers": 0,
+      "names_in_header": true,
+      "cells": 12,
+      "numeric_cells": 8,
+      "contextual_cells": 8
+    }
+  ],
+  "inverse_vol_name": true,
+  "calls_reference_today": false,
+  "scale_control_overflow": 0,
+  "visible_common_age": 3,
+  "korea_blocked": true,
+  "page_errors": []
+}

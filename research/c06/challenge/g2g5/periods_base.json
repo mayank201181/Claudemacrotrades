@@ -1,0 +1,161 @@
+{
+  "cut": "2026-12-15",
+  "checks": {
+    "inspected_w": 353,
+    "inspected_m": 353,
+    "completed_m": 16,
+    "completed_dropped_m": 0,
+    "completed_w": 1,
+    "completed_dropped_w": 0,
+    "print_w_partial": 1,
+    "print_w_retained": 1,
+    "print_w_medians": 2,
+    "print_w_medians_changed_if_removed": 1,
+    "daily_w_partial": 4,
+    "daily_w_retained": 4,
+    "daily_w_medians": 16,
+    "daily_w_medians_changed_if_removed": 8,
+    "archive_w_partial": 4,
+    "archive_w_retained": 4,
+    "archive_w_medians": 12,
+    "archive_w_medians_changed_if_removed": 3
+  },
+  "cases": [
+    {
+      "id": "TW2Y",
+      "cadence": "print",
+      "normal_lag": 0,
+      "reported_stale": 0,
+      "label": "w",
+      "period": 50,
+      "last": "2026-12-10",
+      "calendar": "TWD",
+      "final_session": "2026-12-11",
+      "retained": true,
+      "lookbacks_changed_if_removed": [
+        3
+      ]
+    },
+    {
+      "id": "CRV_AU_GOV_2Y",
+      "cadence": "daily",
+      "normal_lag": 2,
+      "reported_stale": 2,
+      "label": "w",
+      "period": 50,
+      "last": "2026-12-09",
+      "calendar": "AUD",
+      "final_session": "2026-12-11",
+      "retained": true,
+      "lookbacks_changed_if_removed": [
+        5,
+        20
+      ]
+    },
+    {
+      "id": "CRV_AU_GOV_3Y",
+      "cadence": "daily",
+      "normal_lag": 2,
+      "reported_stale": 2,
+      "label": "w",
+      "period": 50,
+      "last": "2026-12-09",
+      "calendar": "AUD",
+      "final_session": "2026-12-11",
+      "retained": true,
+      "lookbacks_changed_if_removed": [
+        5,
+        20
+      ]
+    },
+    {
+      "id": "CRV_AU_GOV_5Y",
+      "cadence": "daily",
+      "normal_lag": 2,
+      "reported_stale": 2,
+      "label": "w",
+      "period": 50,
+      "last": "2026-12-09",
+      "calendar": "AUD",
+      "final_session": "2026-12-11",
+      "retained": true,
+      "lookbacks_changed_if_removed": [
+        10,
+        20
+      ]
+    },
+    {
+      "id": "CRV_AU_GOV_10Y",
+      "cadence": "daily",
+      "normal_lag": 2,
+      "reported_stale": 2,
+      "label": "w",
+      "period": 50,
+      "last": "2026-12-09",
+      "calendar": "AUD",
+      "final_session": "2026-12-11",
+      "retained": true,
+      "lookbacks_changed_if_removed": [
+        10,
+        20
+      ]
+    },
+    {
+      "id": "FWD_GBPUSD_1M_B",
+      "cadence": "archive",
+      "normal_lag": 0,
+      "reported_stale": 0,
+      "label": "w",
+      "period": 26,
+      "last": "2021-06-30",
+      "calendar": "FX",
+      "final_session": "2021-07-02",
+      "retained": true,
+      "lookbacks_changed_if_removed": []
+    },
+    {
+      "id": "FWD_GBPUSD_3M_B",
+      "cadence": "archive",
+      "normal_lag": 0,
+      "reported_stale": 0,
+      "label": "w",
+      "period": 26,
+      "last": "2021-06-30",
+      "calendar": "FX",
+      "final_session": "2021-07-02",
+      "retained": true,
+      "lookbacks_changed_if_removed": []
+    },
+    {
+      "id": "FWD_GBPUSD_6M_B",
+      "cadence": "archive",
+      "normal_lag": 0,
+      "reported_stale": 0,
+      "label": "w",
+      "period": 26,
+      "last": "2021-06-30",
+      "calendar": "FX",
+      "final_session": "2021-07-02",
+      "retained": true,
+      "lookbacks_changed_if_removed": [
+        3,
+        10
+      ]
+    },
+    {
+      "id": "FWD_GBPUSD_1Y_B",
+      "cadence": "archive",
+      "normal_lag": 0,
+      "reported_stale": 0,
+      "label": "w",
+      "period": 26,
+      "last": "2021-06-30",
+      "calendar": "FX",
+      "final_session": "2021-07-02",
+      "retained": true,
+      "lookbacks_changed_if_removed": [
+        3
+      ]
+    }
+  ]
+}

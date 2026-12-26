@@ -1,0 +1,21 @@
+{
+  "width": 390,
+  "briefing": {
+    "label": "0.2% · 2 bp · 0.2 pts/pips",
+    "filtered": {
+      "%": 43,
+      "bp": 21,
+      "pts": 1
+    },
+    "cut_buttons_outside_phone": 0
+  },
+  "upcoming": {
+    "label": "0.2% · 2 bp · 0.2 pts/pips",
+    "filtered": {
+      "%": 162,
+      "pts": 16,
+      "bp": 85
+    },
+    "cut_buttons_outside_phone": 0
+  }
+}

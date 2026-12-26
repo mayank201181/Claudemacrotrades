@@ -1,0 +1,4 @@
+table,indicator,year,url,sha256,cached_utc
+6.8,net_fdi_inflows_gdp,2025,https://wdi.worldbank.org/table/6.8,d8caeec1dd6ceffeafbca0270e22ec9b5549109c1c3cace4004322b279c9ca04,2026-12-16T19:44:42+00:00
+4.8,trade_openness_gdp,2024,https://wdi.worldbank.org/table/4.8,7ccc3036f69ac9d98e8722990d185eea31c3a8480b36492b5278d88cde4e184b,2026-12-16T19:44:43+00:00
+4.4,commodity_export_share,2023,https://wdi.worldbank.org/table/4.4,1f1dd99912826d8f5279a8d78e72251c259af764b04e6606b4272fe792f8d1a2,2026-12-16T19:44:50+00:00

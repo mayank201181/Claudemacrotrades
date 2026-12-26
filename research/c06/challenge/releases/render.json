@@ -1,0 +1,50 @@
+{
+  "3939674": {
+    "apiBasisBothViews": true,
+    "apiBasisGlance": true,
+    "unclearBrokenLink": false,
+    "failedWorkbookDisclosed": true,
+    "healthyLinkSurvives": true,
+    "otherCountryMisattributed": false,
+    "changedProviderMisattributed": false,
+    "panels": 1882,
+    "originalAvailable": 1882,
+    "changedSameDateAvailable": 0,
+    "changedDateAvailable": 0,
+    "smallScale": 1239,
+    "largeScale": 643,
+    "indiaExcluded": 73
+  },
+  "9a73870": {
+    "apiBasisBothViews": false,
+    "apiBasisGlance": false,
+    "unclearBrokenLink": true,
+    "failedWorkbookDisclosed": false,
+    "healthyLinkSurvives": true,
+    "otherCountryMisattributed": false,
+    "changedProviderMisattributed": false,
+    "panels": 1882,
+    "originalAvailable": 1882,
+    "changedSameDateAvailable": 1882,
+    "changedDateAvailable": 1882,
+    "smallScale": 1239,
+    "largeScale": 643,
+    "indiaExcluded": 73
+  },
+  "4f7f2a8": {
+    "apiBasisBothViews": false,
+    "apiBasisGlance": false,
+    "unclearBrokenLink": true,
+    "failedWorkbookDisclosed": false,
+    "healthyLinkSurvives": true,
+    "otherCountryMisattributed": false,
+    "changedProviderMisattributed": false,
+    "panels": 1882,
+    "originalAvailable": 1882,
+    "changedSameDateAvailable": 1882,
+    "changedDateAvailable": 0,
+    "smallScale": 1239,
+    "largeScale": 643,
+    "indiaExcluded": 73
+  }
+}

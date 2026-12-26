@@ -1,0 +1,255 @@
+{
+  "attention": {
+    "1Y": {
+      "all_tenors": [
+        21,
+        63
+      ],
+      "headlines": {
+        "correl_fall": 32,
+        "correl_rise": 11,
+        "joint_drop": 22,
+        "joint_surge": 74,
+        "rho_flip": 2
+      },
+      "matching_rows": {
+        "correl_fall": 46,
+        "correl_rise": 11,
+        "extreme": 36,
+        "joint_drop": 22,
+        "joint_surge": 74,
+        "rho_flip": 14
+      },
+      "printed_curve_and_own_leg": [
+        [
+          "US5Y",
+          "US5Y30Y",
+          63
+        ],
+        [
+          "US2Y",
+          "US2Y30Y",
+          63
+        ]
+      ]
+    },
+    "2Y": {
+      "all_tenors": [
+        21,
+        63,
+        126
+      ],
+      "headlines": {
+        "correl_fall": 67,
+        "correl_rise": 1,
+        "joint_drop": 6,
+        "joint_surge": 106,
+        "rho_flip": 3
+      },
+      "matching_rows": {
+        "correl_fall": 76,
+        "correl_rise": 11,
+        "joint_drop": 6,
+        "joint_surge": 106,
+        "rho_flip": 4
+      },
+      "printed_curve_and_own_leg": []
+    },
+    "3M": {
+      "all_tenors": [
+        21
+      ],
+      "headlines": {
+        "correl_fall": 37,
+        "correl_rise": 20,
+        "joint_surge": 40,
+        "rho_flip": 13
+      },
+      "matching_rows": {
+        "correl_fall": 49,
+        "correl_rise": 20,
+        "extreme": 14,
+        "joint_surge": 40,
+        "rho_flip": 14
+      },
+      "printed_curve_and_own_leg": []
+    },
+    "6M": {
+      "all_tenors": [
+        21
+      ],
+      "headlines": {
+        "correl_fall": 43,
+        "correl_rise": 34,
+        "joint_surge": 18,
+        "rho_flip": 39
+      },
+      "matching_rows": {
+        "correl_fall": 43,
+        "correl_rise": 35,
+        "extreme": 24,
+        "joint_surge": 18,
+        "rho_flip": 43
+      },
+      "printed_curve_and_own_leg": []
+    }
+  },
+  "correlation_shift": {
+    "eligible_pairs": 5671,
+    "top50_correct_flags_from_rounded_rhos": 50,
+    "unrelated_nominal_significant": 607
+  },
+  "cuts": {
+    "hybrid": [
+      "2026-12-15",
+      "e1e126d0442a12e492a343b4901968b8e7b65019"
+    ],
+    "vol": [
+      "2026-12-15",
+      "cfafe9287ef1956e4aa97b1903a840506126ed4b"
+    ]
+  },
+  "dual_digital": {
+    "by_tenor": {
+      "21": 20,
+      "63": 4
+    },
+    "cells": 24,
+    "fresh_triangles": 6,
+    "max_probability_error": 5.345116710353537e-17,
+    "priced_forward": 0,
+    "stale_triangles": 7
+  },
+  "evolving": {
+    "brief": [
+      "BRENT_FUT"
+    ],
+    "dates": {
+      "BRENT_FUT": [
+        "2026-12-15",
+        "2026-12-14"
+      ],
+      "FXI": [
+        "2026-12-15",
+        "2026-12-14"
+      ]
+    },
+    "files": 20,
+    "rows": 10145,
+    "wrong_end": {
+      "BRENT_FUT": 116,
+      "FXI": 40
+    }
+  },
+  "fx_coverage_differences": [],
+  "other_cuts": {
+    "ASX200": [
+      "2026-12-15",
+      "2026-12-16",
+      "Yahoo Finance",
+      "Yahoo Finance"
+    ],
+    "COPPER": [
+      "2026-12-15",
+      "2026-12-14",
+      "Yahoo Finance",
+      "Westmetall / LME"
+    ],
+    "HSCEI": [
+      "2026-12-15",
+      "2026-12-16",
+      "Yahoo Finance",
+      "Yahoo Finance"
+    ],
+    "HSI": [
+      "2026-12-15",
+      "2026-12-16",
+      "Yahoo Finance",
+      "Yahoo Finance"
+    ],
+    "KOSPI": [
+      "2026-12-15",
+      "2026-12-16",
+      "Yahoo Finance",
+      "Yahoo Finance"
+    ],
+    "N225": [
+      "2026-12-15",
+      "2026-12-16",
+      "Yahoo Finance",
+      "Yahoo Finance"
+    ],
+    "NIFTY": [
+      "2026-12-15",
+      "2026-12-16",
+      "Yahoo Finance",
+      "Yahoo Finance"
+    ],
+    "TAIEX": [
+      "2026-12-15",
+      "2026-12-16",
+      "Yahoo Finance",
+      "Yahoo Finance"
+    ],
+    "XAGUSD": [
+      "2026-12-15",
+      "2026-12-14",
+      "Investing.com",
+      "Dukascopy"
+    ],
+    "XAUUSD": [
+      "2026-12-15",
+      "2026-12-14",
+      "Investing.com",
+      "Dukascopy"
+    ]
+  },
+  "shared_ny_fx": 63,
+  "stale": {
+    "hybrid": {
+      "AU10Y": "2026-12-09",
+      "UK10Y": "2026-12-14"
+    },
+    "vol": {
+      "BRENT_FUT/range": "2026-12-14",
+      "COPPER": "2026-12-14",
+      "FXI/range": "2026-12-14",
+      "XAGUSD": "2026-12-14",
+      "XAGUSD/range": "2026-12-14",
+      "XAUUSD": "2026-12-14",
+      "XAUUSD/range": "2026-12-14"
+    }
+  },
+  "standalone": [
+    {
+      "a": "KOSPI",
+      "b": "STI",
+      "max_z": 2.137,
+      "months": 260,
+      "other_flag": false,
+      "p": 99.231,
+      "side": "down",
+      "tenor": 63
+    }
+  ],
+  "vol": {
+    "AUDUSD_21_IV": 1,
+    "AUDUSD_21_forward_matched": 6,
+    "AUDUSD_21_spot_fallback": 6,
+    "BRENT_FUT_21_FIXED": 1,
+    "EURUSD_21_IV": 1,
+    "EURUSD_21_forward_matched": 3,
+    "EURUSD_21_spot_fallback": 5,
+    "US2Y_21_FIXED": 1,
+    "completed": 952,
+    "dtcc": 98,
+    "iv": 111,
+    "iv_over_rv": 111,
+    "matched_iv_slopes": 20,
+    "matched_rv_slopes": 680,
+    "midrank_grid": 10328,
+    "no_eligible_iv": 841,
+    "prior_common_iv_slopes": 15,
+    "ratio": 105
+  }
+}

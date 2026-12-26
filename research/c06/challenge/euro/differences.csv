@@ -1,0 +1,6 @@
+key,period,original_minus_alt_pp,alternate_status,sha256
+Euro area/budget_balance_gdp,2024-12-31,-0.1,A,21da6b9ad788871d030b5d62e61d143c88732c1be0f3c67b10c06ae6556cd4f1
+Euro area/budget_balance_gdp,2025-03-31,0.1,A,21da6b9ad788871d030b5d62e61d143c88732c1be0f3c67b10c06ae6556cd4f1
+Euro area/budget_balance_gdp,2025-06-30,0.1,A,21da6b9ad788871d030b5d62e61d143c88732c1be0f3c67b10c06ae6556cd4f1
+Euro area/budget_balance_gdp,2025-12-31,-0.1,A,21da6b9ad788871d030b5d62e61d143c88732c1be0f3c67b10c06ae6556cd4f1
+Euro area/budget_balance_gdp,2026-03-31,0.1,P,21da6b9ad788871d030b5d62e61d143c88732c1be0f3c67b10c06ae6556cd4f1

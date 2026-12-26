@@ -1,0 +1,21 @@
+{
+  "meta_reads_on_two_visits": 2,
+  "luck_reported_if_all_flat_20": 1,
+  "fx_mismatch_symbols": 5,
+  "badges_on_two_fx_tables": 10,
+  "month_only": {
+    "id": "HSTECH",
+    "month": 10,
+    "unselected_week": 53,
+    "row": true,
+    "error": null
+  },
+  "analogs": {
+    "id": "TW30Y",
+    "total_available": 4,
+    "denominator": 4
+  },
+  "chart_years": [
+    "4Y average"
+  ]
+}

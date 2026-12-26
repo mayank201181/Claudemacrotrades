@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "daily_sigma": 13732,
+    "native_120": 13244,
+    "native_20": 13487,
+    "native_250": 12614,
+    "native_60": 13487,
+    "groups": 10755,
+    "ranked_references": 52319,
+    "unique_dtw": 6126,
+    "unique_shape": 6103,
+    "unique_vol": 6145,
+    "books": 240,
+    "strip_points": 151365,
+    "credit_display_only": 386
+  },
+  "maximum_error": {
+    "daily_sd_abs": 2.0684565749107264e-07,
+    "native_horizon_abs": 4.045527020934969e-06,
+    "distance_dtw": 5.402935070897286e-06,
+    "distance_shape": 8.599336264875079e-07,
+    "distance_vol": 8.107709345672731e-06
+  },
+  "outside_tolerance": {
+    "calendar": [],
+    "sigma": [],
+    "strip": [],
+    "horizon": [],
+    "vol": [],
+    "shape": [],
+    "dtw": []
+  }
+}

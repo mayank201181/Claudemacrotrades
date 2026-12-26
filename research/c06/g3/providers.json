@@ -1,0 +1,23 @@
+{
+  "url": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
+  "checked_utc": "2026-12-16T18:14:28+00:00",
+  "http": 200,
+  "mirror_last_month": "2026-12",
+  "points": {
+    "US-equity-average": {
+      "overlapping_points": 324,
+      "missing": 0,
+      "above_rounding": 0
+    },
+    "Long-yield": {
+      "overlapping_points": 324,
+      "missing": 0,
+      "above_rounding": 0
+    },
+    "CAPE": {
+      "overlapping_points": 324,
+      "missing": 0,
+      "above_rounding": 0
+    }
+  }
+}

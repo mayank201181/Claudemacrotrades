@@ -1,0 +1,5 @@
+# One global food index appears in twenty country views
+
+The [4 December FAO release](https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en) confirms November and the displayed annual change to the publisher’s one-decimal precision. The monthly move has the opposite sign. Substituting it or inverting the annual sign fails in all twenty views. Each row identifies the series as global. This is one source observation with twenty presentations. The news release cannot validate the underlying CSV to four decimals, the three-month comparison or the percentile history. The mapped CSV stays `source_blocked`.
+
+Use [fetch.mjs](fetch.mjs) with the Exa text reader for this separate FAO news article and save the response as `$C06_CACHE/fao-paper/november.md`. After `snapshot.py`, run `python research/c06/challenge/fao/check.py` from the repo root. [Receipt](receipt.json) gives the date and text hash. [Checks](checks.csv) give the matched keys. Reader formatting can affect the hash.

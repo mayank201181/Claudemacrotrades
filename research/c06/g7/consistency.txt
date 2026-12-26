@@ -1,0 +1,16 @@
+Trend proxy NKY NKY lev quote sign reversed False
+Trend proxy UST30Y ULTRA lev quote sign reversed True
+Trend exact comparisons {'mapped': 28, 'date': 28, 'category': 28, 'net z': 28, 'quote z': 28}
+CFTC {'1y': 52, '3y': 156, '5y': 260} midrank with endpoints, latest included
+Drivers seven-contract USD basket dates {'lev': '2026-12-08', 'am': '2026-12-08'}
+market pack cap ['157', '157'] including latest
+Positioning CFTC labels 15 {'Legacy non-commercial %OI': 4, 'TFF funds': 6, 'TFF asset managers': 1, 'Disaggregated managed money': 4} SPX/Nasdaq described as e-mini, code unverified
+static match distinct on (x.series_id, x.as_of) 172
+static match lag(o.v, m.k4) 180
+static match w.d > l.d - interval '3 years' 207
+static match pct >= 0.9 257
+static match sa.n_all >= m.nmin_all 234
+static match biggest inflow 297
+static match most long ' 304
+synthetic vintages 12 latest per date 11 latest per ISO week 9
+four-report lag (days) 14 four-week lag (days) 27

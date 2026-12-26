@@ -1,0 +1,20 @@
+suite,coverage,result
+0,Python regression excluding separate Asia environment,"1338 passed, 19 subtests passed"
+1,Standalone pack freshness,passed
+2,Bundle,6 passed
+3,Node regression,313 passed
+4,Share gate,9 checks passed
+5,Trades render,all 6 checks passed
+6,Analogs generated render,passed
+7,History XLSX and CSV,"5135 XLSX cells per reader, 4035 CSV cells and 91406 XLSX cells per reader, 65290 CSV cells"
+8,Asia flows,17 passed
+9,Hybrid public render,"111 assets, 22 checks, 12 states"
+10,Vol public render,"136 assets, 14 checks, 16 states"
+11,C06 Python,133 passed
+12,C06 Node,70 passed
+13,Hybrid and Vol synthetic,both passed
+14,Hybrid and Vol public,both passed
+15,Asia and Alt synthetic,1 flow and 3 Alt panels
+16,Asia and Alt public,14 flow and 57 Alt panels
+17,Technicals public,"98 dated rows, 54 statistics rows"
+18,Analogs public,"72 weekly cases, 3 input dates"

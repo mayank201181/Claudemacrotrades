@@ -1,0 +1,21 @@
+{
+  "weekly": {
+    "gap_after": 79,
+    "invalid_at": 120,
+    "expected_first_valid": 160,
+    "selected": [],
+    "sample": "SPX120"
+  },
+  "daily_inputs": {
+    "state": "2026-12-16",
+    "expected_last_input": "2026-12-15",
+    "dated": 0,
+    "fields": [
+      "2s10s",
+      "CP",
+      "DXY",
+      "Oil",
+      "TIPS"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "amplitude_diff": 0,
+  "before_treasury_sample": 87,
+  "calendar_diff": 0,
+  "cutoff_breach": 0,
+  "distance_diff": 0,
+  "forwards_checked": 99,
+  "forwards_diff": 0,
+  "length_diff": 0,
+  "months": 2006,
+  "overlaps": 0,
+  "selected_windows": 120,
+  "weeks": 8738,
+  "windows_checked": 33
+}

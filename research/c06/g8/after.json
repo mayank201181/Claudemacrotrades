@@ -1,0 +1,102 @@
+{
+  "daily": {
+    "current_week_retained": true,
+    "duplicate_year_labels": 0,
+    "overlay_seasons": [
+      "2026",
+      "2025",
+      "2024",
+      "2023",
+      "2019"
+    ],
+    "samples": [
+      1366,
+      1345,
+      1282
+    ],
+    "zero_base_drops_entire_panel": false
+  },
+  "flows": {
+    "carried_derived_panels": 12,
+    "changed_metrics": {
+      "jp_nonres_bonds": [
+        "pct_last",
+        "ytd",
+        "ytd_prev"
+      ],
+      "jp_nonres_equity": [
+        "pct_last",
+        "pct_mid",
+        "pct_long",
+        "ytd",
+        "ytd_prev"
+      ],
+      "jp_res_bonds": [
+        "pct_last",
+        "pct_long",
+        "ytd",
+        "ytd_prev"
+      ],
+      "jp_res_equity": [
+        "pct_last",
+        "pct_mid",
+        "ytd",
+        "ytd_prev"
+      ]
+    },
+    "dated_fx_pairs": 14,
+    "exported_fx_observations": 0,
+    "mof": {
+      "missing_from_parser": 0,
+      "read": 1144
+    },
+    "panels": 14,
+    "prior_ytd_unavailable": [
+      "ph_foreign"
+    ],
+    "short_rank_matches": 14,
+    "twse_full_record_match": true
+  },
+  "fuel": {
+    "gasoline": {
+      "date": "2026-12-04",
+      "pct_n": 720,
+      "pct_n_13": 711,
+      "pct_yoy13": 50.6,
+      "pct_yoy4": 74.9
+    },
+    "jet": {
+      "date": "2026-12-04",
+      "pct_n": 720,
+      "pct_n_13": 711,
+      "pct_yoy13": 42.7,
+      "pct_yoy4": 25.8
+    }
+  },
+  "nsdl": {
+    "malformed_equity_reads_zero": true,
+    "omitted_date_counts_as_gap": false,
+    "valid_equity_parses": true
+  },
+  "postings": {
+    "changed_ranks": 5,
+    "indexes": 10,
+    "sample_sizes": [
+      1732
+    ]
+  },
+  "synthetic": {
+    "empty_prior_ytd_treated_as_zero": false,
+    "empty_terminal_session_hidden": false,
+    "first_saturday_missing_ytd_reported": false,
+    "hourly_1630_to_1730_accepted": false,
+    "incomplete_mtd": false,
+    "missing_mid_alignment_claim": false,
+    "missing_prior_drops_level_panel": false,
+    "sign_flip_from_zero": false,
+    "twse_ex_dealer_only_accepted": false,
+    "twse_wrong_date_accepted": false,
+    "weekly_gap_shifted_prior_base": false,
+    "weekly_gap_treated_as_complete": false
+  }
+}

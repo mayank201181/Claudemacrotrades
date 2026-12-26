@@ -1,0 +1,2 @@
+{"coverage": {"built": 1, "error": 1, "index": 2, "loaded": 2, "short": 0}, "hashes": 5, "referenced": ["PASS"], "with_replay": ["PASS"], "with_upcoming": ["PASS"]}
+{"behind_without_session_flag": 82, "positive_stale_field": 13, "all_flat_examples": 14, "short_analog_arrays": 2}

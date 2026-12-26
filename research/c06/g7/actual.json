@@ -1,0 +1,31 @@
+{
+  "checked_utc": "2026-12-16T20:32:56+00:00",
+  "history_cut": "2026-12-08",
+  "mode": "published",
+  "results": [
+    {
+      "report": "2026-12-14",
+      "released": "2026-12-16T20:30:00+00:00",
+      "dated_contracts": {
+        "legacy": 36,
+        "tff": 26,
+        "disagg": 10
+      },
+      "state": "checked",
+      "checks": 3441,
+      "mismatches": 0,
+      "markets": 37,
+      "groups": 185,
+      "distinct_week_and_last": 0,
+      "separate_previous_date": 0,
+      "retained_first_date": 36,
+      "latest_observation_count": 36,
+      "lagging_markets": 1
+    },
+    {
+      "report": "2026-12-16",
+      "state": "not due",
+      "released": "2026-12-18T20:30:00+00:00"
+    }
+  ]
+}

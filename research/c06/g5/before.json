@@ -1,0 +1,35 @@
+{
+  "dtcc": {
+    "accepted_under_catalog_key": 92,
+    "catalog": 106,
+    "misrouted_symbols_with_public_prints": [],
+    "no_spot_route": [
+      "EURDKK",
+      "EURPLN",
+      "USDCZK",
+      "USDDKK",
+      "USDILS",
+      "USDPLN"
+    ],
+    "synthetic_marks_outside_catalog": {
+      "GBPCNH": "CNHGBP",
+      "KRWJPY": "JPYKRW",
+      "NZDNOK": "NOKNZD",
+      "SGDHKD": "HKDSGD",
+      "SGDINR": "INRSGD",
+      "SGDKRW": "KRWSGD",
+      "THBJPY": "JPYTHB",
+      "TWDJPY": "JPYTWD"
+    }
+  },
+  "rates": {
+    "bad_move_ranks": 10,
+    "bad_rv_ranks": 7,
+    "bad_terminal_counts": 6,
+    "cells": 14
+  },
+  "scanner": {
+    "four_shards_standalone": [],
+    "published_unrelated_cutoff": 76.9
+  }
+}

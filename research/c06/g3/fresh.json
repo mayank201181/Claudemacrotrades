@@ -1,0 +1,125 @@
+{
+  "checked_utc": "2026-12-16T18:06:06+00:00",
+  "published_cutoff": "2026-12-15T12:44:22+00:00",
+  "available": 240,
+  "late_at_build": 26,
+  "late_at_check": 240,
+  "late_counts_by_clock": {
+    "US": 80,
+    "NL": 1,
+    "AU": 1,
+    "AT": 1,
+    "RAU": 7,
+    "FX": 65,
+    "BE": 1,
+    "TR": 1,
+    "BR": 1,
+    "FU": 6,
+    "UT": 1,
+    "FR": 1,
+    "CN": 5,
+    "DA": 1,
+    "DX": 1,
+    "JP": 2,
+    "HK": 3,
+    "DE": 3,
+    "UK": 2,
+    "IT": 1,
+    "VO": 7,
+    "ES": 1,
+    "ID": 2,
+    "RJP": 12,
+    "ZA": 1,
+    "MY": 1,
+    "KR": 3,
+    "MX": 1,
+    "IN": 4,
+    "NZ": 1,
+    "SE": 1,
+    "DK": 1,
+    "FI": 1,
+    "NO": 1,
+    "CH": 1,
+    "SG": 1,
+    "TW": 1,
+    "TH": 1,
+    "CA": 1,
+    "RUS": 12,
+    "OAS": 2
+  },
+  "published_refusals": [
+    {
+      "symbol": "UK10Y",
+      "status": "source_blocked",
+      "reason": "HTTP 403",
+      "alternative": "UK zero-curve releases are different tenors and definitions. No equivalent par series verified."
+    }
+  ],
+  "macro_daily_inputs": {
+    "2s10s": {
+      "market": "US2Y10Y",
+      "state_label": "2026-12-15",
+      "latest_published_input": "2026-12-14",
+      "expected": "2026-12-15",
+      "note_discloses_date": false
+    },
+    "DXY": {
+      "market": "DXY",
+      "state_label": "2026-12-15",
+      "latest_published_input": "2026-12-14",
+      "expected": "2026-12-15",
+      "note_discloses_date": false
+    },
+    "Oil": {
+      "market": "WTI",
+      "state_label": "2026-12-15",
+      "latest_published_input": "2026-12-14",
+      "expected": "2026-12-15",
+      "note_discloses_date": false
+    }
+  },
+  "Treasury": {
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    "checked_utc": "2026-12-16T18:06:06+00:00",
+    "http": 200,
+    "publisher_last": "2026-12-15",
+    "symbols": 12,
+    "published_last": "2026-12-14",
+    "expected_now": "2026-12-15",
+    "differences_checked": 2844,
+    "mismatches": {}
+  },
+  "MOF": {
+    "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+    "checked_utc": "2026-12-16T18:06:07+00:00",
+    "http": 200,
+    "publisher_last": "2026-12-15",
+    "symbols": 12,
+    "published_last": "2026-12-14",
+    "expected_now": "2026-12-16",
+    "differences_checked": 108,
+    "mismatches": {}
+  },
+  "EURUSD": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EURUSD%3DX?interval=60m&range=3mo&includePrePost=false",
+    "checked_utc": "2026-12-16T18:06:08+00:00",
+    "http": 200,
+    "secondary_24h_last": "2026-12-15",
+    "published_last": "2026-12-14",
+    "expected_now": "2026-12-15",
+    "secondary_common_returns": 49,
+    "median_absolute_return_difference_bp": 1.135,
+    "source": "Dukascopy BID hourly \u00b7 17:00 New York"
+  },
+  "USDJPY": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/JPY%3DX?interval=60m&range=3mo&includePrePost=false",
+    "checked_utc": "2026-12-16T18:06:08+00:00",
+    "http": 200,
+    "secondary_24h_last": "2026-12-15",
+    "published_last": "2026-12-14",
+    "expected_now": "2026-12-15",
+    "secondary_common_returns": 49,
+    "median_absolute_return_difference_bp": 0.763,
+    "source": "Dukascopy BID hourly \u00b7 17:00 New York"
+  }
+}

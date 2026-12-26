@@ -1,0 +1,45 @@
+{
+  "checked_utc": "2026-12-16T19:27:20+00:00",
+  "history_cut": "2026-12-08",
+  "mode": "synthetic dates, historical observations",
+  "results": [
+    {
+      "report": "2026-12-14",
+      "released": "2026-12-16T20:30:00+00:00",
+      "dated_contracts": {
+        "legacy": 37,
+        "tff": 27,
+        "disagg": 10
+      },
+      "state": "checked",
+      "checks": 3441,
+      "mismatches": 0,
+      "markets": 37,
+      "groups": 185,
+      "distinct_week_and_last": 0,
+      "separate_previous_date": 0,
+      "retained_first_date": 37,
+      "latest_observation_count": 37,
+      "lagging_markets": 0
+    },
+    {
+      "report": "2026-12-16",
+      "released": "2026-12-18T20:30:00+00:00",
+      "dated_contracts": {
+        "legacy": 37,
+        "tff": 27,
+        "disagg": 10
+      },
+      "state": "checked",
+      "checks": 3441,
+      "mismatches": 0,
+      "markets": 37,
+      "groups": 185,
+      "distinct_week_and_last": 185,
+      "separate_previous_date": 37,
+      "retained_first_date": 0,
+      "latest_observation_count": 37,
+      "lagging_markets": 0
+    }
+  ]
+}

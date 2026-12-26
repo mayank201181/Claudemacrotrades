@@ -1,0 +1,151 @@
+{
+  "sources": {
+    "codes": {
+      "url": "https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/contact-tic-using-tic/country-names-and-country-codes-reference-lists",
+      "sha256": "2de94fbfb2d593323b0df3fc5800375f931990609ba919d2ab32f4a7ff770f06",
+      "fetched_utc": "2026-12-16T19:03:06+00:00"
+    },
+    "october": {
+      "url": "https://home.treasury.gov/news/press-releases/sb0712/",
+      "sha256": "df789ecb3e85d23df397cc7f3276d90e97022985c41982eedd0f4449657f83d7",
+      "fetched_utc": "2026-12-16T19:01:07+00:00",
+      "release_utc": "2026-12-15T21:00:00+00:00"
+    }
+  },
+  "mapped_rows": 72,
+  "original_notes_inclusive": 72,
+  "study_last_month": "2026-09",
+  "countries_code": 69995,
+  "broader_code": 99996,
+  "omitted_code": 79995,
+  "comparisons": [
+    {
+      "indicator": "tic_net_us_securities",
+      "period": "2026-07-31",
+      "lines": [
+        3
+      ],
+      "countries_minus_broader_usd_m": -2017,
+      "rounding_tolerance_usd_m": 50,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_securities",
+      "period": "2026-08-31",
+      "lines": [
+        3
+      ],
+      "countries_minus_broader_usd_m": -3265,
+      "rounding_tolerance_usd_m": 50,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_securities",
+      "period": "2026-09-30",
+      "lines": [
+        3
+      ],
+      "countries_minus_broader_usd_m": 3717,
+      "rounding_tolerance_usd_m": 50,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_securities",
+      "period": "2026-10-31",
+      "lines": [
+        3
+      ],
+      "countries_minus_broader_usd_m": -2236,
+      "rounding_tolerance_usd_m": 50,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_treasuries",
+      "period": "2026-07-31",
+      "lines": [
+        5,
+        10
+      ],
+      "countries_minus_broader_usd_m": -245,
+      "rounding_tolerance_usd_m": 100,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_treasuries",
+      "period": "2026-08-31",
+      "lines": [
+        5,
+        10
+      ],
+      "countries_minus_broader_usd_m": -894,
+      "rounding_tolerance_usd_m": 100,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_treasuries",
+      "period": "2026-09-30",
+      "lines": [
+        5,
+        10
+      ],
+      "countries_minus_broader_usd_m": 2754,
+      "rounding_tolerance_usd_m": 100,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_treasuries",
+      "period": "2026-10-31",
+      "lines": [
+        5,
+        10
+      ],
+      "countries_minus_broader_usd_m": -624,
+      "rounding_tolerance_usd_m": 100,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_equities",
+      "period": "2026-07-31",
+      "lines": [
+        8,
+        13
+      ],
+      "countries_minus_broader_usd_m": -892,
+      "rounding_tolerance_usd_m": 100,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_equities",
+      "period": "2026-08-31",
+      "lines": [
+        8,
+        13
+      ],
+      "countries_minus_broader_usd_m": 5,
+      "rounding_tolerance_usd_m": 100,
+      "outside_rounding": false
+    },
+    {
+      "indicator": "tic_net_us_equities",
+      "period": "2026-09-30",
+      "lines": [
+        8,
+        13
+      ],
+      "countries_minus_broader_usd_m": 313,
+      "rounding_tolerance_usd_m": 100,
+      "outside_rounding": true
+    },
+    {
+      "indicator": "tic_net_us_equities",
+      "period": "2026-10-31",
+      "lines": [
+        8,
+        13
+      ],
+      "countries_minus_broader_usd_m": -849,
+      "rounding_tolerance_usd_m": 100,
+      "outside_rounding": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+6ca027b baseline code
+published release instants 110 computed 111 matched 39
+missing (UTC) ['2027-03-17T19:30:00+00:00', '2027-03-19T19:30:00+00:00', '2027-03-24T19:30:00+00:00', '2027-03-26T19:30:00+00:00', '2027-03-31T19:30:00+00:00', '2027-04-02T19:30:00+00:00', '2027-04-07T19:30:00+00:00', '2027-04-09T19:30:00+00:00']
+early/unscheduled (UTC) ['2027-03-17T20:30:00+00:00', '2027-03-19T20:30:00+00:00', '2027-03-24T20:30:00+00:00', '2027-03-26T20:30:00+00:00', '2027-03-31T20:30:00+00:00', '2027-04-02T20:30:00+00:00', '2027-04-07T20:30:00+00:00', '2027-04-09T20:30:00+00:00']
+checks each side of release 219 Python mismatches 71 JS mismatches 71
+switch 2026-12-14 first due 2026-12-16T20:30:00+00:00
+G7 fix
+published release instants 110 computed 110 matched 110
+missing (UTC) []
+early/unscheduled (UTC) []
+checks each side of release 219 Python mismatches 0 JS mismatches 0
+switch 2026-12-14 first due 2026-12-16T20:30:00+00:00

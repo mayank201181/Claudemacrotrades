@@ -1,0 +1,29 @@
+Drivers built 2026-12-16T09:57:43+00:00 latest target 2026-12-16 DXY 2026-12-15
+Inputs by date {'2026-12-15': 20, '2026-12-16': 1, '2026-12-14': 2}
+Freshness ledger {'fresh': 161, 'stale': 35, 'source_schedule': 2}
+Pairs ending before driver 11 of 137 models ending before target 5
+NKY 2026-12-16 paired dates {'2026-12-14': 9}
+DXY candidates ['BRENT', 'COPPER', 'DIFF_EUR', 'DIFF_JPY', 'GOLD', 'SOX', 'SPX', 'US2Y', 'UST10', 'VIX'] multivariate ['DIFF_EUR', 'SPX', 'BRENT']
+Quote signs use the target. Dollar panel uses USD direction.
+Linked attribution and R² endpoint identities 15 correlation endpoints 137
+CFTC report 2026-12-08 available common weeks in query 164 pack weekly cap 157
+Scan built 2026-12-16T09:58:21+00:00 published 60 of 61 failures 0
+Absent ['ZAR ZARONIA 1Y']
+No date ['NZD BKBM 1Y']
+Missing windows {'NOK NIBOR 1Y': ['1m'], 'NZD BKBM 1Y': ['1m', '1w', '3m'], 'USDPHP': ['3m']}
+Classifications {'unflagged': 46, 'laggard': 5, 'near': 3, 'leader': 6}
+Carried comparisons 10
+Residual identities 175 flag directions, dates, thresholds and range implications 5
+Matched signed FX log moves within rounded precision 25 of 30 different sample candidates [('USDINR', '1w'), ('USDINR', '3m'), ('USDIDR', '1w'), ('USDIDR', '1m'), ('USDIDR', '3m')]
+Flow snapshot 2026-12-16T15:44:46+00:00 daily 2026-12-15 weekly 2026-12-11
+Reported origins [('Japan', '2026-12-15', '2026-12-15'), ('Europe', '2026-12-15', '2026-12-14')]
+Unavailable ['Korea', 'Taiwan', 'Canada', 'Australia', 'Other']
+Classes 80 prospective pilots 2 MUFG {'registered': 41, 'failed': 41, 'refused': True} HTTP {'policy': {'403': 1}, 'files': {}}
+Days 1507 weeks 301 buckets 5
+daily two-origin reconciliations 1500 absent total 7
+weekly two-origin reconciliations 294 absent total 7
+Five-day sums 1476 of 1476 4w means 1402 incomplete means withheld 103
+daily compatible ranks 7506 rounded-tie ambiguity 2 sample z matches 7506
+weekly compatible ranks 3478 rounded-tie ambiguity 0 sample z matches 2878
+DXY Friday gaps ['2021-04-02', '2023-04-07', '2025-07-04', '2026-04-03', '2026-06-19', '2026-07-03']
+Origin table later report dates than week 2

@@ -1,0 +1,16 @@
+{
+  "cached_hour": {
+    "offered": 2,
+    "accepted": 1,
+    "prior_only": true
+  },
+  "provider_text_absent": true,
+  "h4_provider_text_absent": false,
+  "rejected_feed_diagnostics": 3,
+  "costs_unused_numpy_absent": true,
+  "upper_middle": true,
+  "flat_marked_aligned": true,
+  "flat_counted_as_flip": 1,
+  "native_bp_zero_base_available": false,
+  "yield_zero_base_available": false
+}

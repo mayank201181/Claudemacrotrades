@@ -1,0 +1,38 @@
+{
+  "base": 719,
+  "acquisition": 933,
+  "base_only": 39,
+  "acquisition_only": 253,
+  "common": 680,
+  "desktop_wheel_drag": true,
+  "prints": 449,
+  "bars": 13045,
+  "profiles": [
+    {
+      "theme": "light",
+      "queries": 4,
+      "tenors": 9,
+      "workbook": 3,
+      "source_links": 3,
+      "csv": true,
+      "timing_ms": {
+        "table": 828,
+        "chart": 1454,
+        "table_with_chart": 764
+      }
+    },
+    {
+      "theme": "dark",
+      "queries": 4,
+      "tenors": 9,
+      "workbook": 3,
+      "source_links": 3,
+      "csv": true,
+      "timing_ms": {
+        "table": 852,
+        "chart": 1598,
+        "table_with_chart": 879
+      }
+    }
+  ]
+}

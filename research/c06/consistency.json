@@ -1,0 +1,130 @@
+{
+  "checks": {
+    "Country flow label": {
+      "different_basis": 1
+    },
+    "Daily confluence": {
+      "match": 125,
+      "withheld": 16
+    },
+    "Daily state": {
+      "match": 54
+    },
+    "Edition": {
+      "match": 1
+    },
+    "FX coverage": {
+      "match": 63
+    },
+    "FX move 1m": {
+      "different_basis": 2,
+      "match": 8
+    },
+    "FX move 1w": {
+      "different_basis": 2,
+      "match": 8
+    },
+    "FX move 3m": {
+      "different_basis": 2,
+      "match": 8
+    },
+    "FX reference": {
+      "different_basis": 19
+    },
+    "FX sessions": {
+      "different_cut": 55,
+      "same_cut": 185,
+      "withheld": 9
+    },
+    "Foreign equity flows": {
+      "different_basis": 3
+    },
+    "Horizon": {
+      "different_basis": 1
+    },
+    "Initial claims": {
+      "match": 2
+    },
+    "MOF inward": {
+      "match": 2
+    },
+    "Net contracts": {
+      "match": 185
+    },
+    "Other coverage": {
+      "different_basis": 3,
+      "different_cut": 7,
+      "same_cut": 17
+    },
+    "Policy decision": {
+      "newer_decision": 4,
+      "value_match": 14
+    },
+    "Policy rate": {
+      "no_counterpart": 1
+    },
+    "Positioning definition": {
+      "different_basis": 1,
+      "private_unverified": 15
+    },
+    "Quote z": {
+      "match": 28
+    },
+    "Residual z 1m": {
+      "match": 4
+    },
+    "Residual z 1w": {
+      "match": 4
+    },
+    "Residual z 3m": {
+      "match": 13
+    },
+    "State and sample": {
+      "match": 149,
+      "withheld": 2
+    },
+    "Target clock": {
+      "same_cut": 15
+    },
+    "Two-year input": {
+      "different_cut": 2,
+      "match": 2
+    },
+    "US TIC population": {
+      "different_basis": 1
+    },
+    "USD basket": {
+      "different_basis": 2
+    },
+    "Watchdog": {
+      "no_counterpart": 3,
+      "private_unverified": 1,
+      "same_cut": 10
+    },
+    "Yield differential": {
+      "match": 2
+    },
+    "policy_rate": {
+      "match": 18
+    },
+    "yield_10y": {
+      "different_basis": 2,
+      "match": 15
+    },
+    "yield_2y": {
+      "match": 15
+    }
+  },
+  "rows": 1101,
+  "verdicts": {
+    "different_basis": 39,
+    "different_cut": 64,
+    "match": 706,
+    "newer_decision": 4,
+    "no_counterpart": 4,
+    "private_unverified": 16,
+    "same_cut": 227,
+    "value_match": 14,
+    "withheld": 27
+  }
+}

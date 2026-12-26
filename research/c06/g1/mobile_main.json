@@ -1,0 +1,142 @@
+{
+  "technicals_320": {
+    "page_overflow": 0,
+    "tl1_rows": 0,
+    "tl1_cells": [],
+    "tl1_longest_row_px": 0,
+    "tl1_cell_overflow": 0,
+    "tl1_wrapper_overflow": 0,
+    "tm1_wrapper_overflow": 0,
+    "overview_cell_overflow": 0,
+    "study_chip_overflow": 0,
+    "overview_overflow": 376
+  },
+  "trend_320": {
+    "page_overflow": 0,
+    "tl1_rows": 54,
+    "tl1_cells": [
+      74,
+      38,
+      35,
+      53,
+      14,
+      14,
+      14,
+      14,
+      14,
+      26
+    ],
+    "tl1_longest_row_px": 2213,
+    "tl1_cell_overflow": 1,
+    "tl1_wrapper_overflow": 0,
+    "tm1_wrapper_overflow": 0,
+    "overview_cell_overflow": 0,
+    "study_chip_overflow": 0,
+    "overview_overflow": 0
+  },
+  "technicals_360": {
+    "page_overflow": 0,
+    "tl1_rows": 0,
+    "tl1_cells": [],
+    "tl1_longest_row_px": 0,
+    "tl1_cell_overflow": 0,
+    "tl1_wrapper_overflow": 0,
+    "tm1_wrapper_overflow": 0,
+    "overview_cell_overflow": 0,
+    "study_chip_overflow": 0,
+    "overview_overflow": 336
+  },
+  "trend_360": {
+    "page_overflow": 0,
+    "tl1_rows": 54,
+    "tl1_cells": [
+      84,
+      43,
+      40,
+      60,
+      15,
+      15,
+      15,
+      15,
+      15,
+      30
+    ],
+    "tl1_longest_row_px": 2164,
+    "tl1_cell_overflow": 0,
+    "tl1_wrapper_overflow": 0,
+    "tm1_wrapper_overflow": 0,
+    "overview_cell_overflow": 0,
+    "study_chip_overflow": 0,
+    "overview_overflow": 0
+  },
+  "technicals_390": {
+    "page_overflow": 0,
+    "tl1_rows": 0,
+    "tl1_cells": [],
+    "tl1_longest_row_px": 0,
+    "tl1_cell_overflow": 0,
+    "tl1_wrapper_overflow": 0,
+    "tm1_wrapper_overflow": 0,
+    "overview_cell_overflow": 0,
+    "study_chip_overflow": 0,
+    "overview_overflow": 306
+  },
+  "trend_390": {
+    "page_overflow": 0,
+    "tl1_rows": 54,
+    "tl1_cells": [
+      91,
+      47,
+      44,
+      66,
+      17,
+      17,
+      17,
+      17,
+      17,
+      33
+    ],
+    "tl1_longest_row_px": 1873,
+    "tl1_cell_overflow": 0,
+    "tl1_wrapper_overflow": 0,
+    "tm1_wrapper_overflow": 0,
+    "overview_cell_overflow": 0,
+    "study_chip_overflow": 0,
+    "overview_overflow": 0
+  },
+  "technicals_1366": {
+    "page_overflow": 0,
+    "tl1_rows": 0,
+    "tl1_cells": [],
+    "tl1_longest_row_px": 0,
+    "tl1_cell_overflow": 0,
+    "tl1_wrapper_overflow": 0,
+    "tm1_wrapper_overflow": 0,
+    "overview_cell_overflow": 0,
+    "study_chip_overflow": 0,
+    "overview_overflow": 0
+  },
+  "trend_1366": {
+    "page_overflow": 0,
+    "tl1_rows": 54,
+    "tl1_cells": [
+      132,
+      49,
+      46,
+      64,
+      180,
+      25,
+      46,
+      533,
+      68,
+      63
+    ],
+    "tl1_longest_row_px": 45,
+    "tl1_cell_overflow": 0,
+    "tl1_wrapper_overflow": 0,
+    "tm1_wrapper_overflow": 0,
+    "overview_cell_overflow": 0,
+    "study_chip_overflow": 0,
+    "overview_overflow": 0
+  }
+}

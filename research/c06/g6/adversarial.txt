@@ -1,0 +1,20 @@
+c3d95ab
+Pooled date promoted despite no accepted print True
+MA5 evaluated with six closes False
+Restored snapshot survived two failed sections False
+Tokyo prior completed session recovered False
+Flat spread produced directional tag True
+Used Wednesday when Thursday missing before Friday closure True
+Derived FX / index observations lost after three-week roll 3 3
+Latest report per week, 157-week rank matched False
+Accepted a missing Wednesday FX close at Monday's conversion True
+ecd69b6
+Pooled date promoted despite no accepted print False
+MA5 evaluated with six closes True
+Restored snapshot survived two failed sections True
+Tokyo prior completed session recovered True
+Flat spread produced directional tag False
+Used Wednesday when Thursday missing before Friday closure False
+Derived FX / index observations lost after three-week roll 0 0
+Latest report per week, 157-week rank matched True
+Accepted a missing Wednesday FX close at Monday's conversion False

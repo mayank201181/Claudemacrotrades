@@ -1,0 +1,208 @@
+{
+  "mapped": 160,
+  "scenarios": [
+    {
+      "test": "previous desk day",
+      "clock": "2026-12-31T15:00:00+00:00",
+      "desk_date": "2026-12-31",
+      "groups": {
+        "next": {
+          "visible": 75,
+          "retained": 0,
+          "wrong_numeric_note": 0,
+          "relative_year_conflict_sgt": 0,
+          "kept_marker": 0,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        },
+        "this": {
+          "visible": 75,
+          "retained": 0,
+          "wrong_numeric_note": 0,
+          "relative_year_conflict_sgt": 0,
+          "kept_marker": 0,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        }
+      }
+    },
+    {
+      "test": "new desk year before UTC",
+      "clock": "2026-12-31T23:00:00+00:00",
+      "desk_date": "2027-01-01",
+      "groups": {
+        "next": {
+          "visible": 75,
+          "retained": 0,
+          "wrong_numeric_note": 0,
+          "relative_year_conflict_sgt": 75,
+          "kept_marker": 0,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        },
+        "this": {
+          "visible": 75,
+          "retained": 0,
+          "wrong_numeric_note": 0,
+          "relative_year_conflict_sgt": 75,
+          "kept_marker": 0,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        }
+      }
+    },
+    {
+      "test": "outage with previous year's public pair",
+      "clock": "2027-01-01T00:00:00+00:00",
+      "desk_date": "2027-01-01",
+      "groups": {
+        "next": {
+          "visible": 75,
+          "retained": 75,
+          "wrong_numeric_note": 0,
+          "relative_year_conflict_sgt": 75,
+          "kept_marker": 75,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        },
+        "this": {
+          "visible": 75,
+          "retained": 75,
+          "wrong_numeric_note": 0,
+          "relative_year_conflict_sgt": 75,
+          "kept_marker": 75,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        }
+      }
+    },
+    {
+      "test": "roll with current target available",
+      "clock": "2027-01-01T00:00:00+00:00",
+      "desk_date": "2027-01-01",
+      "groups": {
+        "next": {
+          "visible": 75,
+          "retained": 75,
+          "wrong_numeric_note": 0,
+          "relative_year_conflict_sgt": 75,
+          "kept_marker": 75,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        },
+        "this": {
+          "visible": 75,
+          "retained": 0,
+          "wrong_numeric_note": 75,
+          "relative_year_conflict_sgt": 0,
+          "kept_marker": 0,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        }
+      }
+    },
+    {
+      "test": "outage after the roll",
+      "clock": "2027-01-02T00:00:00+00:00",
+      "desk_date": "2027-01-02",
+      "groups": {
+        "next": {
+          "visible": 75,
+          "retained": 75,
+          "wrong_numeric_note": 0,
+          "relative_year_conflict_sgt": 75,
+          "kept_marker": 75,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        },
+        "this": {
+          "visible": 75,
+          "retained": 75,
+          "wrong_numeric_note": 75,
+          "relative_year_conflict_sgt": 0,
+          "kept_marker": 75,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        }
+      }
+    },
+    {
+      "test": "both targets roll, synthetic third horizon",
+      "clock": "2027-01-01T00:00:00+00:00",
+      "desk_date": "2027-01-01",
+      "groups": {
+        "next": {
+          "visible": 75,
+          "retained": 0,
+          "wrong_numeric_note": 75,
+          "relative_year_conflict_sgt": 0,
+          "kept_marker": 0,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        },
+        "this": {
+          "visible": 75,
+          "retained": 0,
+          "wrong_numeric_note": 75,
+          "relative_year_conflict_sgt": 0,
+          "kept_marker": 0,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        }
+      }
+    },
+    {
+      "test": "outage after both targets rolled",
+      "clock": "2027-01-02T00:00:00+00:00",
+      "desk_date": "2027-01-02",
+      "groups": {
+        "next": {
+          "visible": 75,
+          "retained": 75,
+          "wrong_numeric_note": 75,
+          "relative_year_conflict_sgt": 0,
+          "kept_marker": 75,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        },
+        "this": {
+          "visible": 75,
+          "retained": 75,
+          "wrong_numeric_note": 75,
+          "relative_year_conflict_sgt": 0,
+          "kept_marker": 75,
+          "tagged": 0,
+          "country_year": 0,
+          "indicator_year": 0,
+          "unverified_both": 0
+        }
+      }
+    }
+  ]
+}

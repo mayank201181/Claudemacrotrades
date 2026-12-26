@@ -1,0 +1,40 @@
+{
+  "pinned": {
+    "flows": {
+      "same_window_legacy_claims": 12,
+      "prior_ytd_missing_but_claimed": 1,
+      "raw_short_without_comparison": 14,
+      "missing_count_visible": 0,
+      "ph_backlog_labelled_weeks": false,
+      "nonzero_points": 3071,
+      "opposite_side": 770,
+      "on_guide": 0,
+      "latest_opposite": 1
+    },
+    "alt": {
+      "level_headers_and_units": 0,
+      "excluded_seasons_plotted": 42,
+      "visible_dates": 57,
+      "alert_count_matches": true
+    }
+  },
+  "draft": {
+    "flows": {
+      "same_window_legacy_claims": 0,
+      "prior_ytd_missing_but_claimed": 0,
+      "raw_short_without_comparison": 0,
+      "missing_count_visible": 5,
+      "ph_backlog_labelled_weeks": true,
+      "nonzero_points": 3071,
+      "opposite_side": 0,
+      "on_guide": 4,
+      "latest_opposite": 0
+    },
+    "alt": {
+      "level_headers_and_units": 11,
+      "excluded_seasons_plotted": 0,
+      "visible_dates": 57,
+      "alert_count_matches": true
+    }
+  }
+}
