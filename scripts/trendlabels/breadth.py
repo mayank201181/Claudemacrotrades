@@ -277,6 +277,25 @@ def _strength(frames, classes, behind, as_of, days):
     return output
 
 
+def _common_fx(frames, states, classes):
+    """Leave out closes made on a global FX closure (25 December, 1 January).
+
+    An onshore pair can trade then on its own calendar (USDTWD, 25 Dec 2026), but the common FX panel has no such
+    session. An unfinished FX session is not touched here, and _clock still refuses it.
+    """
+    frames, states = dict(frames), dict(states)
+    for name, cls in classes.items():
+        frame = frames.get(name)
+        if not cls.endswith("_fx") or frame is None or not len(frame):
+            continue
+        closed = {d for d in frame.index[frame.index.weekday < 5] if not freshness.is_session("FX", d.date())}
+        if closed:
+            frames[name] = frame[~frame.index.isin(closed)]
+            if states.get(name):
+                states[name] = [r for r in states[name] if pd.Timestamp(r["date"]) not in closed]
+    return frames, states
+
+
 def build_breadth(frames, classes, as_of, *, states, behind):
     """Build E3 from E1's canonical frames, internal states and native lags."""
     now = dt.datetime.fromisoformat(as_of)
@@ -297,6 +316,7 @@ def build_breadth(frames, classes, as_of, *, states, behind):
             or idx[-1].date() > now.astimezone(dt.UTC).date()
         ):
             raise ValueError(f"{name}: invalid session index")
+    frames, states = _common_fx(frames, states, classes)
     breadth = {}
     for cls in CLASSES:
         names = sorted(s for s, group in classes.items() if group == cls and s not in EXCLUDE)
