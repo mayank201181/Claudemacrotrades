@@ -9,7 +9,9 @@
   let rows = [], more = false, home = null;
 
   // The count Grok prints at the end of a subject ("· 5 items", "· 3 new, 4 updates").
-  const count = (s) => String(s || '').match(/·\s*(\d+ (?:item|new|gap|update|change)[^·]*)$/i)?.[1] || '';
+  const count = (s) => String(s || '').match(/·\s*(\d+ (?:item|post|new|gap|update|change)[^·]*)$/i)?.[1] || '';
+  // "VIRAL FINTWIT · FX · Sat 26 Dec 14:28 SGT · 3 posts": the market is in the subject.
+  const label = (r) => r.source === 'viral' ? ['Viral posts', String(r.subject || '').split(/\s*·\s*/)[1]].filter(Boolean).join(' · ') : NAME[r.source];
   const bare = (s) => String(s || '').replace(/^DESK INPUT\s*[—–-]+\s*/i, '');
 
   function card(r, d) {
@@ -19,7 +21,7 @@
       return `<div class="card gk-report">${head(REPORT[r.source] || 'Report', '')} <button type="button" class="linkbtn" data-report="${d.esc(r.d)}" data-src="${d.esc(r.source)}">Open</button></div>`;
     }
     const html = (r.sections || []).map((s) => s.html).join('');
-    return `<div class="card"><details open><summary>${head(NAME[r.source] || bare(r.subject), NAME[r.source] ? count(r.subject) : '')}</summary><div class="rich">${html}</div></details></div>`;
+    return `<div class="card"><details open><summary>${head(label(r) || bare(r.subject), label(r) ? count(r.subject) : '')}</summary><div class="rich">${html}</div></details></div>`;
   }
 
   // Only what is new is added, so a refresh never moves the page or reopens a mail he closed.

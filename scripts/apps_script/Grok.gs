@@ -4,7 +4,10 @@
 // The morning report and the crowding check still come through Code.gs. Uses post_, bodyOf_, INLINE and ENDPOINT of
 // Code.gs, so it needs no new permission. Setup: add this file to the same Apps Script project, run `setupGrok` once.
 
-const GROK_LIVE = /^(GROK\b(?!.*(FULL CONSOLIDATED|CROWDING CHECK))|DESK INPUT\s*[—–-]+\s*Grok\b)/i;
+// Most of Grok's subjects say Grok; its six daily "VIRAL FINTWIT" emails do not (26 Dec 2026), so the search names both.
+// GROK_OK is renamed when a kind is added: the next run then reads the past week again and sends only what is missing.
+const GROK_OK = 'grok_ok_viral';
+const GROK_LIVE = /^(GROK\b(?!.*(FULL CONSOLIDATED|CROWDING CHECK))|DESK INPUT\s*[—–-]+\s*Grok\b|VIRAL FINTWIT\b)/i;
 
 function syncGrok() {
   const lock = LockService.getScriptLock();
@@ -13,9 +16,9 @@ function syncGrok() {
     const started = Date.now();
     const props = PropertiesService.getScriptProperties();
     // From an hour before the last clean run, so nothing is lost after an outage; the first run takes a week.
-    const last = Number(props.getProperty('grok_ok')) || started - 7 * 86400000;
+    const last = Number(props.getProperty(GROK_OK)) || started - 7 * 86400000;
     let clean = true;
-    GmailApp.search('from:me subject:grok after:' + Math.floor((last - 3600000) / 1000), 0, 300).forEach(function (thread) {
+    GmailApp.search('from:me {subject:grok subject:viral} after:' + Math.floor((last - 3600000) / 1000), 0, 300).forEach(function (thread) {
       if (Date.now() - started > 4 * 60 * 1000) { clean = false; return; } // the next run carries on
       thread.getMessages().forEach(function (m) {
         const subject = m.getSubject();
@@ -26,7 +29,7 @@ function syncGrok() {
         if (res.code === 200) props.setProperty('s:' + m.getId(), String(Date.now())); else clean = false; // Code.gs clears old ids
       });
     });
-    if (clean) props.setProperty('grok_ok', String(started));
+    if (clean) props.setProperty(GROK_OK, String(started));
   } finally { lock.releaseLock(); }
 }
 

@@ -10,7 +10,7 @@ const long = 'Made-up finding with enough words to run over several lines on a p
 const live = (n, min, source = 'finds') => ({ gmail_id: 'm' + n, family: 'groklive', source, d: at(min).slice(0, 10), subject: `GROK FINDS · Fri 25 Dec · ${n} items`, sent_at: at(min), parsed_at: at(min),
   sections: [{ title: '', html: `<p>Intro ${n}</p><h3>Head ${n}</h3><ul><li><strong>${long}</strong> <a href="https://x.com/a/status/${n}">@a</a></li><li>${long}</li></ul>` }] });
 const report = { gmail_id: 'r1', family: 'grok', source: 'grokbot', d: '2026-12-25', subject: 'Grok Bot — GROK FULL CONSOLIDATED — 25 Dec 2026', sent_at: at(659), parsed_at: at(658), sections: [] };
-const ROWS = [live(40, 0), live(39, 18, 'data_apac'), live(38, 72, 'asia_colour'), report, ...Array.from({ length: 36 }, (_, i) => live(37 - i, 700 + i * 30))];
+const ROWS = [live(40, 0), live(39, 18, 'data_apac'), live(38, 72, 'asia_colour'), report, { ...live(103, 690, 'viral'), subject: 'VIRAL FINTWIT · FX · Fri 25 Dec 06:28 SGT · 3 posts' }, ...Array.from({ length: 35 }, (_, i) => live(37 - i, 700 + i * 30))];
 
 (async () => {
   const browser = await chromium.launch();
@@ -41,7 +41,7 @@ const ROWS = [live(40, 0), live(39, 18, 'data_apac'), live(38, 72, 'asia_colour'
     await page.waitForSelector('#gkList .card');
     let h = await heads();
     assert.equal(h.length, 25);
-    assert.deepEqual(h.slice(0, 4), ['17:58 · Finds 40 items', '17:40 · Data · Asia 39 items', '16:46 · Asia colour 38 items', '06:59 · Morning report Open']);
+    assert.deepEqual(h.slice(0, 5), ['17:58 · Finds 40 items', '17:40 · Data · Asia 39 items', '16:46 · Asia colour 38 items', '06:59 · Morning report Open', '06:28 · Viral posts · FX 3 posts']);
     assert.match(await page.textContent('#gkList h2'), /Today, Fri 25 Dec/);
     assert.match(await page.textContent('#grokNote'), /Last email 7m ago · checked 18:05 SGT/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no sideways scroll');

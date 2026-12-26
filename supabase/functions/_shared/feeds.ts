@@ -33,7 +33,8 @@ export function feedFamily(subject: string): Family | null {
   if (/GROK FULL CONSOLIDATED|GROK CROWDING CHECK/i.test(subject)) return 'grok';
   // Everything else Grok mails during the day (25 Dec 2026, his ask): hourly finds, data reactions and the "DESK INPUT — Grok ..."
   // sweeps, shown live on the Grok tab. Own family (migration 060), so no share link serves it. Grok's trial runs end in TEST.
-  if (/^(?:GROK\b|DESK INPUT\s*[—–-]+\s*Grok\b)/i.test(subject)) return /\bTEST\s*$/.test(subject) ? null : 'groklive';
+  // Its six daily "VIRAL FINTWIT · FX · ..." emails do not say Grok (26 Dec 2026).
+  if (/^(?:GROK\b|VIRAL FINTWIT\b|DESK INPUT\s*[—–-]+\s*Grok\b)/i.test(subject)) return /\bTEST\s*$/.test(subject) ? null : 'groklive';
   if (/Email Digest/i.test(subject) && !/source alert/i.test(subject)) return 'substack';
   return null;
 }
@@ -53,6 +54,7 @@ export function feedSource(subject: string): string {
   if (/^MACRO TOP LIST \[PRE-LONDON/i.test(subject)) return 'prelondon';
   if (/^MACRO TOP LIST \[PRE-NEW YORK/i.test(subject)) return 'preny';
   if (feedFamily(subject) === 'groklive') {
+    if (/^VIRAL FINTWIT\b/i.test(subject)) return 'viral';
     const m = subject.match(/^GROK FINDS\s*·\s*DATA\s+(APAC|AMER|EMEA)\b/i) || subject.match(/^DESK INPUT\s*[—–-]+\s*Grok (bank calls|Asia colour|missed|policy posts)\b/i);
     if (m) return `${/^GROK/i.test(subject) ? 'data ' : ''}${m[1]}`.toLowerCase().replace(/ /g, '_');
     return /^GROK FINDS\b/i.test(subject) ? 'finds' : 'other';
