@@ -62,9 +62,10 @@ Use up to 50 years of daily closes wherever a sound series exists, and print the
 A close that is only just above the 10% line should not end a stay.
 - **Exit**: three closes IN A ROW, each above the 10% line by more than m x ATR (below the 90% line for highs). ATR = simple 14-day average true range. A close between the line
   and the margin neither ends the stay nor counts towards the three: it breaks the run. Entry is unchanged: a close at or inside the 10% line.
-- **m = 1 is the main rule, m = 0.5 the check, m = 0 (section 1 as first written) for reference.** Fixed now, before any results of this study. Primary tests use m = 1.
+- **m = 0.5 is the main rule (the owner's decision, 26 Dec 18:25 SGT), m = 1 the check, m = 0 (section 1 as first written) for reference.** Fixed now, before any results of
+  this study. Primary tests use m = 0.5.
   Give both m = 1 and m = 0.5 in full for each market, so that the owner can pick either: `today.json` carries `groups` and age for each.
-- The age counts sessions from the first close inside to today. Beside it print how many of those closes were outside the line (`closes_outside`): with m = 1 a stay can hold weeks above
+- The age counts sessions from the first close inside to today. Beside it print how many of those closes were outside the line (`closes_outside`): above all with m = 1 a stay can hold weeks above
   the line. This replaces `sessions_in_area` of section 6.
 - **No highs and lows** (London fixings, yields, noon rates; Yahoo futures show no range on about half of the days in 2000 to 2005): use the 14-day mean absolute
   close-to-close change times the median ratio of ATR to it in the same market when both exist (since 2006). If a market never has both, use its class's median ratio. Mark each count that rests on this.
@@ -72,3 +73,6 @@ A close that is only just above the 10% line should not end a stay.
 - Results of the ended group are still measured from the last close inside, and from the confirming third close.
 - Desk check to reconcile (lows since 1975, stand-in ATR throughout). Gold m = 1: 58 finished, 44 ended before day 45, 14 reached it, present day 45 from 22 Oct, 13 closes outside;
   m = 0.5: 72 finished, present day 9. Silver at day 41: m = 1: 93 finished, 68 before; m = 0.5: 111 finished, 92 before.
+- **Only where it is interesting** (the owner, same time): the time-at-extreme line goes on a card only when it says something for that market. Give each market in `today.json` a field
+  `interesting` (yes or no) with one plain sentence why, and propose a simple rule for it from rarity, for example the present stay is longer than about 80% of that market's earlier
+  ones. Show how many of today's cards would carry the line. The rule may not use the later returns; the owner sees it before it is used.
