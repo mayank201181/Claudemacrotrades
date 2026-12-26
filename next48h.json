@@ -1,0 +1,166 @@
+{
+ "built_sgt": "2026-12-27T05:58+08:00",
+ "calendar_as_of": "2026-12-27",
+ "events": [
+  {
+   "date": "2026-12-28",
+   "time_sgt": "12:00",
+   "country": "Malaysia",
+   "kind": "data",
+   "event": "Producer Price Index: Nov 2026",
+   "period": "Nov 2026",
+   "source": "https://storage.dosm.gov.my/meta/arc.csv",
+   "status": "DUE"
+  },
+  {
+   "date": "2026-12-28",
+   "time_sgt": "22:30",
+   "country": "Brazil",
+   "kind": "data",
+   "event": "Estat\u00edsticas monet\u00e1rias e de cr\u00e9dito",
+   "period": "November 2026",
+   "source": "https://www.bcb.gov.br/estatisticas/notas_calendario",
+   "status": "DUE"
+  },
+  {
+   "date": "2026-12-28",
+   "time_sgt": null,
+   "country": "India",
+   "kind": "data",
+   "event": "All India Index of Industrial",
+   "period": "",
+   "source": "https://www.mospi.gov.in/uploads/documents/releaseCalender/1793948871564-ARC%202026-27%20updated%20till%20October%202026.pdf",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-28",
+   "time_sgt": null,
+   "country": "Japan",
+   "kind": "data",
+   "event": "Production Index",
+   "period": "Nov/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FJPN%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=JPN&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-28",
+   "time_sgt": null,
+   "country": "Singapore",
+   "kind": "data",
+   "event": "Production index",
+   "period": "Nov/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds%2Fcountry%2FSGP%2Fadvance-release-calendar-base&countryType=SDDS&CountryCode=SGP&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Brazil",
+   "kind": "data",
+   "event": "Employment",
+   "period": "Nov/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FBRA%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=BRA&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Brazil",
+   "kind": "data",
+   "event": "Unemployment",
+   "period": "Nov/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FBRA%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=BRA&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Brazil",
+   "kind": "data",
+   "event": "Wages/Earnings",
+   "period": "Nov/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FBRA%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=BRA&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Canada",
+   "kind": "data",
+   "event": "Central Government Operations",
+   "period": "Oct/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FCAN%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=CAN&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Canada",
+   "kind": "data",
+   "event": "Nonperforming Loans Net Of Provisions To Capital",
+   "period": "Q3/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FCAN%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=CAN&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Euro area",
+   "kind": "data",
+   "event": "Consolidated weekly financial statement",
+   "period": "2026-12-25",
+   "source": "https://www.ecb.europa.eu/press/annual-reports-financial-statements/wfs/html/index.en.html",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Philippines",
+   "kind": "data",
+   "event": "Price index: producer prices",
+   "period": "Nov/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds%2Fcountry%2FPHL%2Fadvance-release-calendar-base&countryType=SDDS&CountryCode=PHL&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Philippines",
+   "kind": "data",
+   "event": "Depository Corporations Survey",
+   "period": "Nov/26",
+   "source": "https://www.bsp.gov.ph/Statistics/Advance%20Release%20Schedule/AdvanceReleaseSchedule.aspx/AdvanceReleaseSchedule_files/filelist.xml",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Philippines",
+   "kind": "data",
+   "event": "Loans Outstanding for Production and Consumer Loans:",
+   "period": "Nov/26",
+   "source": "https://www.bsp.gov.ph/Statistics/Advance%20Release%20Schedule/AdvanceReleaseSchedule.aspx/AdvanceReleaseSchedule_files/filelist.xml",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Singapore",
+   "kind": "data",
+   "event": "Price index: producer prices",
+   "period": "Nov/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds%2Fcountry%2FSGP%2Fadvance-release-calendar-base&countryType=SDDS&CountryCode=SGP&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  },
+  {
+   "date": "2026-12-29",
+   "time_sgt": null,
+   "country": "Spain",
+   "kind": "data",
+   "event": "Nonperforming Loans Net Of Provisions To Capital",
+   "period": "Q3/26",
+   "source": "https://dsbb.imf.org/api/report/getARCMetadataReportBase?clientLocPath=https%3A%2F%2Fdsbb.imf.org%2Fsdds-plus%2Fcountry%2FESP%2Fadvance-release-calendar-base&countryType=SDDSPlus&CountryCode=ESP&CategoryCode=ARC&ContainerID=SDDS_ARCWeekaheadlink",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  }
+ ]
+}

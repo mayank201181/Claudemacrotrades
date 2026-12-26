@@ -1,0 +1,28 @@
+MACRO DESK EVENT TRACKER — next 48 hours (Singapore time, SGT = UTC+8)
+Built Sun 27 Dec 2026 05:58 SGT. Window 26 Dec 17:58 to 29 Dec 05:58 SGT. Calendar as of 2026-12-27.
+Dates with a time are Singapore dates; "time?" lines sit on the issuer's local date.
+16 events. CB = central bank decision (tier 1, always report). Prior and consensus are not held here:
+take both from the publisher release and consensus sources at release time.
+Status: DUE = not out yet; CHECK OUTCOME = scheduled time has passed, report actual vs consensus and prior;
+TIME NOT HELD, CHECK IF OUT = due that day (issuer local date) at a time this calendar does not hold: look up the time, report it if already out, else track it.
+
+=== Mon 28 Dec 2026 ===
+12:00 SGT  DATA  Malaysia: Producer Price Index: Nov 2026 [Nov 2026]  | DUE
+22:30 SGT  DATA  Brazil: Estatísticas monetárias e de crédito [November 2026]  | DUE
+time? SGT  DATA  India: All India Index of Industrial  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Japan: Production Index [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Singapore: Production index [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+=== Tue 29 Dec 2026 ===
+time? SGT  DATA  Brazil: Employment [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Brazil: Unemployment [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Brazil: Wages/Earnings [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Canada: Central Government Operations [Oct/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Canada: Nonperforming Loans Net Of Provisions To Capital [Q3/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Euro area: Consolidated weekly financial statement [2026-12-25]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Philippines: Price index: producer prices [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Philippines: Depository Corporations Survey [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Philippines: Loans Outstanding for Production and Consumer Loans: [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Singapore: Price index: producer prices [Nov/26]  | TIME NOT HELD, CHECK IF OUT
+time? SGT  DATA  Spain: Nonperforming Loans Net Of Provisions To Capital [Q3/26]  | TIME NOT HELD, CHECK IF OUT
+
+Source: Macro Desk calendar (publisher release calendars and central bank schedules).
