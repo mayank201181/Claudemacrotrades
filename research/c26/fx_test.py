@@ -193,3 +193,9 @@ class FXClocks(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_unavailable_spread_when_side_is_ignored():
+    days = pd.bdate_range('2003-02-03',periods=3)
+    row = fx_spread.summarize('JPY',pd.DataFrame(dict(open=0.,close=0.),index=days),{})
+    assert row['pairs_checked'] == 3 and row['n'] == 0 and np.isnan(row['rt_p90_bp'])

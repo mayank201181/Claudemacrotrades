@@ -72,9 +72,17 @@ def paired_spreads(bids, asks, dates):
 
 
 def summarize(code, frame, excluded):
+    # Some chart endpoints ignore the requested side. Identical BID and
+    # ASK across every paired mark are not evidence of a zero spread.
+    n = len(frame)
+    valid = n > 0 and frame.gt(0).any().any()
+    dates = frame.index
+    if not valid:
+        frame = frame.iloc[0:0]
     rt = (frame.open + frame.close) / 2
-    return dict(market=code, first=frame.index.min().date() if len(frame) else '',
-                last=frame.index.max().date() if len(frame) else '', n=len(frame),
+    return dict(market=code, pairs_checked=n, status='observed' if valid else
+                ('identical sides, no estimate' if n else 'no overlap'), first=dates.min().date() if n else '',
+                last=dates.max().date() if n else '', n=len(frame),
                 sg08_median_full_bp=frame.open.median(),
                 sg17_median_full_bp=frame.close.median(),
                 rt_median_bp=rt.median(), rt_p90_bp=rt.quantile(.90),

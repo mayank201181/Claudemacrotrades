@@ -202,3 +202,91 @@ def test_complete_synthetic_clock_and_scoring(monkeypatch, tmp_path):
     finally:
         panels.source.cache_clear()
         panels.target.cache_clear()
+
+
+def test_repeated_bars_include_copied_ranges_and_closed_endpoints():
+    from exchanges import stale_copies
+    t = pd.bdate_range('2011-01-03', periods=6)
+    x = pd.DataFrame(dict(open=[12,12,12,12,11,12],high=[15,15,13,13,13,16],
+                          low=[11,11,12,12,11,12],close=[13,13,13,13,12,12]),index=t)
+    assert stale_copies(x, t[[0,1,4]]).tolist() == [False,True,True,True,False,False]
+
+
+def test_vix_invalid_range_and_early_vendor_disagreement():
+    from exchanges import vix_audit
+    d = pd.DataFrame(dict(open=[11.,9.,11.,11.], low=10, high=12, close=11),
+                     index=pd.bdate_range('2016-04-12',periods=4))
+    y = d.copy()
+    y.loc[y.index[2]:,'open'] = 10.9
+    bad, notes = vix_audit(d,y)
+    assert bad.tolist() == [False,True,True,False]
+    assert notes.discard_open.sum() == 2
+
+
+def test_many_rows_one_date_do_not_qualify_for_placebo():
+    from inference import p_value
+    records = np.zeros(20,dtype=CASES)
+    records['date'][10:]=1
+    assert np.isnan(p_value(records,0.,None,None)[0])
+
+
+def test_like_for_like_matched_rates_count_each_date_once():
+    from inference import one_score
+    r = np.zeros(5, dtype=CASES)
+    r['date'] = [0, 0, 0, 1, 2]
+    r['gross'] = [3., -1., 8., 2., -10.]
+    r['base'] = [1., 0., np.nan, 1.5, np.nan]
+    r['base_hit'] = [.25, .75, np.nan, 1., np.nan]
+    s = one_score(r)
+    assert s['n'] == 3 and s['matched_n'] == 2
+    assert s['hit'] == 2/3 and s['paired_hit'] == s['matched_hit'] == .75
+    assert s['paired_net'] == 1.5 and s['matched'] == 1.0 and s['edge'] == .5
+
+
+def test_snapshot_never_uses_a_later_open_or_a_future_outcome(monkeypatch):
+    import snapshot
+    ix = pd.bdate_range(end=snapshot.CUT, periods=350)
+    m = len(ix)
+    rng = np.random.default_rng(412)
+    z = rng.normal(0., .5, m)
+    z[-1] = 3.
+    s = pd.DataFrame(dict(z=z, sigma=1., big=np.abs(z)>=2), index=ix)
+    values = np.r_[0., z[:-1]] * 40
+    cl = 100*np.exp(np.cumsum(values)/1e4)
+    extra = pd.bdate_range(ix[-1], periods=5)[1:]
+    y = pd.DataFrame(dict(base=np.r_[np.nan, cl[:-1]], open=cl, close=cl,
+                          move=values, sigma=40.), index=ix)
+    future = pd.DataFrame(1.e9, index=extra, columns=y.columns)
+    monkeypatch.setattr(snapshot, 'source', lambda *args: s)
+    monkeypatch.setattr(snapshot, 'target', lambda *args: pd.concat([y, future]))
+    pending = snapshot.snapshot_target('NDX', 'NY', ix[-1], 'N225', 5.)
+    assert pending['status'] == 'awaiting local session or publication'
+    assert pending['first_session'] is None and pending['done_z'] is None
+    assert pending['expected_z'] == 3. and pending['last_published_observation'] == snapshot.NY_CUT
+    s.loc[ix[-3], ['big','z']] = [True, 2.5]
+    received = snapshot.snapshot_target('NDX', 'NY', ix[-3], 'N225', 5.)
+    assert received['status'] == 'published local close'
+    assert received['first_session'] == snapshot.day(ix[-2])
+    assert received['as_of'] == snapshot.NY_CUT and received['expected_z'] == 2.5
+    assert received['past_gaps']['checkpoint'] == 'close+1'
+
+
+def test_snapshot_bands_and_endpoint_embargo_for_ny17_and_close(monkeypatch):
+    import snapshot
+    ix = pd.bdate_range('2019-02-01', periods=14)
+    # A +1.00 opening miss belongs to [1,2). A +2.00 miss and a -1.00
+    # miss are ineligible, as is a return ending exactly on the new shock.
+    r = np.array([1.,1.2,1.9,2.,-1.,1.,1.,1.,1.,1.,1.,1.,1.,1.])
+    d = pd.DataFrame(dict(event=ix-pd.offsets.BDay(1), last=ix-pd.offsets.BDay(1),
+                          sigma=10., pred=-r, shocks=1, shock=2.1), index=ix)
+    marks = np.full(len(ix), 100.)  # Exact ties without log rounding error
+    price = pd.DataFrame(dict(base=100., close=marks), index=ix)
+    ny = pd.DataFrame(dict(close=marks), index=pd.DatetimeIndex(d['last']))
+    monkeypatch.setattr(snapshot,'tape',lambda _:ny)
+    first = snapshot.past_gaps(d,price,1.2,0.,0,ix[10],'JPY',2.)
+    interim = snapshot.past_gaps(d,price,1.2,0.,'NY17',ix[10],'JPY',2.)
+    assert first['absolute_gap_from'] == 1 and first['absolute_gap_below'] == 2
+    assert first['next_5']['n'] == 3 and interim['next_5']['n'] == 4
+    assert all(v < snapshot.day(ix[10]) for v in first['next_5']['thin']['through'])
+    assert interim['next_1']['n'] == 8 and interim['next_1']['mean_toward_z'] == 0.
+    assert interim['next_1']['net_toward_z'] == -.2

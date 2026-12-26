@@ -142,18 +142,29 @@ def build():
                   clocks='Latest NY close. No Christmas Day Asian closes. US2Y par observation published later is withheld. '
                          'US2_F is a two-year note futures sensitivity. Brent and copper intraday use labelled CFDs. '
                          'Regional and indicative clocks are separated from domestic venue prices.',
-                  daily_crosscheck=[])
+                  daily_crosscheck=[], daily_coverage=[])
+
+    def coverage(src, mode, d):
+        missing = []
+        for t in d.index[d.z.isna()]:
+            cause = ('later release withheld' if src == 'US2Y' and t == CUT else
+                     'missing session mark' if pd.isna(d.at[t,'move']) else
+                     'incomplete prior 21-session scale')
+            missing.append(dict(date=day(t), reason=cause))
+        return dict(source=src, mode=mode, z=[value(z) for z in d.z], n=int(d.z.count()), missing=missing)
+
     for src in NY_SOURCES + ['US2_F']:
         mode = 'CC' if src == 'US2Y' else 'NY'
         d = source(src, mode).reindex(dates)
         if src == 'US2Y':
             d.loc[CUT, 'z'] = np.nan
-        result['coverage'].append(dict(source=src, mode=mode, z=[value(z) for z in d.z], n=int(d.z.count())))
+        result['coverage'].append(coverage(src, mode, d))
         for t, z in d.loc[d.z.abs() >= 2, 'z'].items():
             result['big_moves'].append(dict(source=src, mode=mode, date=day(t), z=value(z),
                 targets=[snapshot_target(src, mode, t, dst, budgets[dst]) for dst in EAST]))
         if src in NY_SOURCES and src != 'US2Y':
             cc = source(src, 'CC').reindex(dates)
+            result['daily_coverage'].append(coverage(src, 'CC', cc))
             for t, z in cc.loc[cc.z.abs() >= 2, 'z'].items():
                 result['daily_crosscheck'].append(dict(source=src, mode='CC', date=day(t), z=value(z),
                     targets=[snapshot_target(src, 'CC', t, dst, budgets[dst]) for dst in EAST]))

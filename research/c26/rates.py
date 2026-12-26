@@ -13,10 +13,11 @@ from hashlib import sha256
 from io import BytesIO
 import json
 
+import exchange_calendars as xc
 import numpy as np
 import pandas as pd
 
-from public import AS_OF, NY, NY_CUT, ROOT, dukascopy, get, save, yahoo
+from public import AS_OF, NY, NY_CUT, ROOT, dukascopy, get, read, save, yahoo
 from analogs import rates as curves
 from fx import cut
 
@@ -234,6 +235,16 @@ def germany():
                    'Frankfurt midday reference', 'Specific benchmark yield in bp, no session open.', 'benchmark')
 
 
+def keep_sessions(bars, dates):
+    """An absent candle on an otherwise open day is not a holiday.
+
+    Retain exceptional observed sessions and restrict to the actual archive.
+    Do not manufacture a session after the archive ends.
+    """
+    dates = dates[(dates >= bars.index.min()) & (dates <= bars.index.max())]
+    return bars.reindex(bars.index.union(dates))
+
+
 def europe(daily, checks):
     if b'US10Y es un rendimiento porcentual' not in archive('tv_notes'):
         raise ValueError('Yield archive units')
@@ -246,7 +257,8 @@ def europe(daily, checks):
     yield_check('US10Y 1h', '^TNX', cut(h, 'close', NY, 15), daily.close, 1000, 4, checks)
     frame = pd.DataFrame({'open': cut(h, 'open', LONDON, 8), 'late': cut(h, 'open', LONDON, 10), 'later': cut(h, 'open', LONDON, 11),
                           'close': cut(h, 'close', NY, 8)})
-    return save('US10Y', frame[frame.index.weekday < 5], 'TradingView US10Y via Seggov 58b54c1',
+    frame = keep_sessions(frame[frame.index.weekday < 5], daily.index)
+    return save('US10Y', frame, 'TradingView US10Y via Seggov 58b54c1',
                 '08:00/10:00/11:00 London to 08:00 NY', 'Yield bp, UTC start-stamped hours.', 'europe')
 
 
@@ -293,11 +305,30 @@ def jgb_future(dates):
             or b'astimezone(tz.tzlocal())' not in archive('ib_clock')):
         raise ValueError('Unexpected JGB futures contract or clock')
     hours = pd.read_csv(BytesIO(archive('JGB')), index_col='DATETIME', parse_dates=True)
-    bars = jgb_bars(hours, dates)
+    bars = keep_sessions(jgb_bars(hours, dates), dates)
     return save('JGB_F', bars, '10Y JGB future via pysystemtrade bbf5cf8',
                 '09:00–15:00 Tokyo proxy, inferred UK-local clock',
                 'Raw price. Same-contract intraday only. First 15 minutes omitted. '
                 'Exclude overnight on flagged contract changes. Not the MoF yield.')
+
+
+def intraday_chain(hours, days, zone_a, hour_a, zone_b, hour_b):
+    """Chain complete hourly changes, leaving out all inter-hour jumps.
+
+    This is needed for Bund switches at e.g. 16 Berlin within the day.
+    The mask is calendar-only. Never infer a switch from a large change.
+    """
+    start = (days + pd.Timedelta(hours=hour_a)).tz_localize(zone_a).tz_convert('UTC')
+    finish = (days + pd.Timedelta(hours=hour_b)).tz_localize(zone_b).tz_convert('UTC')
+    size = ((finish - start) // pd.Timedelta(hours=1)).to_numpy()
+    if not len(days) or not ((size > 0) & (size < 24)).all():
+        raise ValueError('Bund clock')
+    within = -1e4 * np.log(hours.close / hours.open)
+    total = np.zeros(len(days))
+    for i in range(size.max()):
+        part = within.reindex(start + pd.Timedelta(hours=i)).to_numpy()
+        total += np.where(size > i, part, 0.)
+    return total
 
 
 def bund_future():
@@ -312,28 +343,34 @@ def bund_future():
     d = pd.DataFrame({'open': cut(x, 'open', LONDON, 8), 'late': cut(x, 'open', LONDON, 10), 'later': cut(x, 'open', LONDON, 11),
                       'ny': cut(x, 'open', NY, 9), 'close': cut(x, 'close', BERLIN, 22)})
     d = d.loc[d.index.weekday < 5].copy()
+    calendar = xc.get_calendar('XETR',start='2000-01-01',end=AS_OF).sessions
+    d = keep_sessions(d,calendar)
     d['roll'] = switch_window(d.index, 'BUND_F')
+    scheduled = d.index[d['roll'].eq(1)]
+    for tag, start in [('open', 8), ('late', 10), ('later', 11)]:
+        d.loc[scheduled, tag+'_chain'] = intraday_chain(x, scheduled, LONDON, start, NY, 9)
+    d.loc[scheduled, 'ny_chain'] = intraday_chain(x, scheduled, NY, 9, BERLIN, 22)
     return save('BUND_F', d, 'Dukascopy BUND.TR/EUR hourly BID',
                 '08:00/10:00/11:00 London, 09:00 NY, 22:00 Frankfurt',
-                'Euro Bund CFD price. Use intraday only. Possible quarterly switch windows flagged.', 'west')
+                'Euro Bund CFD price. Use intraday only. Exclude all inter-hour jumps on flagged quarterly dates.', 'west')
 
 
-def tu_window(x, minutes):
-    """Exact 08–15 NY endpoints with documented activity, no mark carried
+def tu_window(x, minutes, opening_minute=0):
+    """Exact 08:00–15:00 NY endpoints (08:20 for the pit archive) with documented activity, no mark carried
     forward from a shortened session. Bounds require the full intraday grid.
     """
     if x.index.has_duplicates or not x.index.is_monotonic_increasing:
         raise ValueError('Unordered US2 future')
     local = x.index.tz_convert(NY)
     t = local.hour * 60 + local.minute
-    valid = ((t >= 8 * 60) & (t < 15 * 60) & (t % minutes == 0) & (local.second == 0)
+    valid = ((t >= 8 * 60 + opening_minute) & (t < 15 * 60) & (t % minutes == 0) & (local.second == 0)
              & x.open.between(x.low, x.high) & x.close.between(x.low, x.high)
              & (x.low > 0) & ((x.volume > 0) | (x.high > x.low)))
     h = x.loc[valid]
     grouped = h.groupby(h.index.tz_convert(NY).tz_localize(None).normalize())
-    d = pd.DataFrame({'open': cut(h, 'open', NY, 8, width=minutes),
+    d = pd.DataFrame({'open': cut(h, 'open', NY, 8, opening_minute, width=minutes),
                       'close': cut(h, 'close', NY, 15, width=minutes)})
-    complete = grouped.size().eq(420 // minutes)
+    complete = grouped.size().eq((420 - opening_minute) // minutes)
     d['high'] = grouped.high.max().where(complete)
     d['low'] = grouped.low.min().where(complete)
     return d.loc[d.index.weekday < 5].dropna(subset=['open', 'close'])
@@ -350,17 +387,23 @@ def tu_future():
     t = pd.to_datetime(old.pop('date') + ' ' + old.pop('time'), format='%m/%d/%Y %H:%M')
     old.index = pd.DatetimeIndex(t).tz_localize('America/Chicago') - pd.Timedelta(minutes=5)
     zt = chart(json.loads(get(ZT))['chart']['result'][0], 'ZT=F', '1h')
-    a = tu_window(old, 5).loc[:'2026-04-10']
+    # The pit file starts with the 07:25 CT close every day. No 08:00 NY
+    # print exists. Use its actual 08:20 opening, also the Cboe yield start.
+    if (old.index.hour * 60 + old.index.minute).min() != 440:
+        raise ValueError('Unexpected historical pit opening')
+    a = tu_window(old, 5, 20).loc[:'2026-04-10']
     b = tu_window(zt, 60).loc['2026-04-11':]
     if a.empty or b.empty or a.index[-1] != pd.Timestamp('2026-04-10'):
         raise ValueError('US2 future archive boundary')
     d = pd.concat([a, b], verify_integrity=True)
+    d = keep_sessions(d,read('US2Y').index)
     d['roll'] = switch_window(d.index, 'US2_F')
     d.loc[b.index[0], 'roll'] = 1
     return save('US2_F', d, 'TU 5m via nl2992 51afcb1 through 10 Apr 2026, then Yahoo ZT=F 1h',
-                '08:00–15:00 New York',
+                '08:20–15:00 New York through 10 Apr 2026, then 08:00–15:00',
                 'Two-year note futures price. Includes the 08:30 data window. Intraday only. '
-                'Possible quarterly switches and the first Yahoo observation flagged.')
+                'Possible quarterly switches and the first Yahoo observation flagged. '
+                'Par publication days without exact futures endpoints are holes.')
 
 
 def run():

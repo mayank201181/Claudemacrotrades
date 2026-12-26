@@ -125,6 +125,15 @@ def nifty_prefix():
     return prefix
 
 
+def stale_copies(frame, schedule):
+    # A repeated complete candle can have a positive intraday range.
+    # Some closed days reproduce just the prior endpoints or lone close.
+    closed = ~frame.index.isin(schedule)
+    copied = frame[FIELDS].eq(frame[FIELDS].shift()).all(axis=1)
+    endpoints = frame.open.eq(frame.open.shift()) | frame.open.isna() | ~frame.high.gt(frame.low)
+    return copied | (closed & endpoints & frame.close.eq(frame.close.shift()))
+
+
 def cash(symbol):
     exch, clock = CASH[symbol]
     if symbol == 'TOPIX':
@@ -150,7 +159,12 @@ def cash(symbol):
         raise ValueError(symbol)
     # Keep actual trading on exceptional dates. A missing bar on an expected
     # trading day is a hole, never an excuse to wait for a more convenient open.
-    expected = sessions(exch) if symbol not in ('JCI', 'BOVESPA', 'SX5E', 'FTSE', 'DAX') else x.index
+    schedule = sessions(exch)
+    repeated = stale_copies(x, schedule)
+    audit = [dict(market=symbol, date=day.date(), action='missing scheduled print' if day in schedule
+                  else 'closed, remove copy') for day in x.index[repeated]]
+    x = x.loc[~repeated].copy()
+    expected = schedule if symbol not in ('JCI', 'BOVESPA', 'SX5E', 'FTSE', 'DAX') else x.index
     if exch == 'XTKS':
         x = x.drop(pd.Timestamp('2020-10-01'), errors='ignore')
         expected = expected.drop(pd.Timestamp('2020-10-01'), errors='ignore')
@@ -163,6 +177,7 @@ def cash(symbol):
     notes = (f'{exch} local dates. {int(x.usable.sum())} opens pass the stale-print screen. '
              f'{int(x.missing.sum())} expected sessions missing. Close is retained on opening failures.')
     save(symbol, x, name, clock, notes)
+    return audit
 
 
 def hourly(ticker):
@@ -208,14 +223,30 @@ def auction_check():
              'Delayed entry sensitivity only. No substitution for first print.', 'hour')
 
 
+def vix_audit(x, check):
+    # The historical archive contains isolated opening-field corruption.
+    # No substitution. Compare only like-session opens at published precision.
+    complete = (x.high.gt(x.low) & x.close.between(x.low,x.high) & x.open.between(x.low,x.high))
+    agree = x.open.round(2).eq(check.open.reindex(x.index).round(2))
+    rejected = ~complete | (~agree & (x.index < '2016-04-15'))
+    status = pd.DataFrame({'invalid_range':~complete,'opening_disagrees':~agree,
+                           'discard_open':rejected,
+                           'close_differs_keep_cboe':x.close.round(2).ne(check.close.reindex(x.index).round(2))})
+    return rejected, status.loc[status.any(axis=1)]
+
+
 def volatility():
     x = github(VIX).reindex(sessions('XNYS'))
     y = exchange_frame('^VIX')
     common = (x.close - y.close).abs().dropna()
     if len(common) < 5000 or common.median() > .011:
         raise ValueError('VIX failed independent check')
+    rejected, audit = vix_audit(x,y)
+    audit.to_csv(ROOT/'vix_dates.csv',index_label='date')
+    x.loc[rejected,['open','low','high']] = np.nan
     save('VIX', x, RAW + VIX, 'Cboe session, 16:15 New York (early closes apply)',
-         'Extended session open in recent years. Only close used for regimes.')
+         'Extended session open in recent years. Only close used for regimes. '
+         'Invalid or unconfirmed early opening fields omitted. See vix_dates.csv.')
     h = hourly('^VIX')
     z = x.copy()
     # Regular-hour open before extended dissemination began, separate modern NY clock.
@@ -312,8 +343,8 @@ def commodities():
 
 
 def main():
-    for symbol in CASH:
-        cash(symbol)
+    copies = [item for symbol in CASH for item in cash(symbol)]
+    pd.DataFrame(copies).to_csv(ROOT/'repeated_bars.csv',index=False)
     save('DXY', exchange_frame('DX-Y.NYB'), 'Yahoo Finance DX-Y.NYB',
          'ICE US dollar index, NY date', 'Official index inventory and independent date audit only.', 'reference')
     auction_check()

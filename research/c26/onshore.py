@@ -229,7 +229,9 @@ def india_candles(raw, verification, overlap):
     candles['low'] = limits.min(axis=1, skipna=False)
     # Quarantine the internally contradictory 2010-01-11 record (range
     # exceeds 30%, published close >20% away from same-file reference).
-    candles.loc[candles.index == '2010-01-11', :] = np.nan
+    # On 2 Aug 2024 all four prints disagree with both the RBI reference
+    # and the independent Fed H.10 print by a full rupee. No imputation.
+    candles.loc[candles.index.isin(pd.to_datetime(['2010-01-11','2024-08-02'])), :] = np.nan
     return checked_open(candles)
 
 
@@ -246,7 +248,7 @@ def india():
     tape = sessions_frame(data, data.index)
     notes = ('RBI DBIE r691. All weekday release rows including reference-only holes. '
              'RBI reference used only for the independent date check (235 exact matches). '
-             'Printed bounds sorted, malformed opens withheld, 2010-01-11 quarantined. '
+             'Printed bounds sorted, malformed opens withheld, 2010-01-11 and 2024-08-02 quarantined. '
              'RBI OTC hours were 09–17 IST just before 2020-04-07, then 10–14 '
              '(10–16 on 2020-10-09), 10–15:30 from 2020-11-09, 09–15:30 from 2022-04-18. '
              'Earlier hours vary. Session labels only, no quote/trade or auction claim.')

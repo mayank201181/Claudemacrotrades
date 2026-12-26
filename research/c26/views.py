@@ -19,7 +19,8 @@ def outcome_views():
         & coverage.lane.isin(['direct','proxy','regional','par'])].copy()
     if len(chosen)!=len(NY_SOURCES)*len(EAST) or chosen.duplicated(['source','target']).any():
         raise ValueError('Incomplete source-target grid')
-    columns = ['pid','sample','dates','carry','no_beta','raw_gap','raw_day','raw_total','close_n','close_z',
+    columns = ['pid','sample','dates','carry','no_beta','raw_gap_n','raw_gap','raw_day_n','raw_day',
+               'raw_total_n','raw_total','raw_next_n','raw_next','raw_next5_n','raw_next5','close_n','close_z',
                'gap_n','gap_z','day_n','day_z','direction','day_open_fraction','day_weak',
                'next_n','next_z','next5_n','next5_z','five_paired','five_total','five_post',
                'five_open_fraction','five_weak','plus5_open_fraction']
@@ -29,7 +30,7 @@ def outcome_views():
     panel = core.loc[core.measure == 'day']
     scores = []
     for tag, prefix in [('all',''),('to18','to18_'),('from19','from19_')]:
-        fields = ['n','cost','net','hit','matched_n','edge','q']
+        fields = ['n','cost','net','hit','matched_n','paired_net','paired_hit','matched','matched_hit','edge','q']
         d = panel[['pid','grade']+[prefix + a for a in fields]].copy()
         d.columns = ['pid','day_grade_full']+['scored_day_'+a for a in fields]
         scores.append(d.assign(sample=tag))
@@ -41,7 +42,7 @@ def outcome_views():
     if len(west) != 2*len(ASIA_SOURCES)*len(WEST):
         raise ValueError('Incomplete western grid')
     cross = core.loc[core.pid.isin(west.pid)]
-    fields = ['pid','test','n','gross','cost','net','hit','matched_n','matched','matched_hit','edge',
+    fields = ['pid','test','n','gross','cost','net','hit','matched_n','paired_net','paired_hit','matched','matched_hit','edge',
               'to18_n','to18_net','from19_n','from19_net','p','to18_q','q','grade','drop_best','drop_crises']
     observed = load_cases()
     d = observed.loc[observed.pid.isin(west.pid)].copy()

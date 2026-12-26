@@ -354,6 +354,8 @@ def west_window(src, dst, region, kind='main'):
         nine = 'ny' if dst == 'BUND_F' else 'nine'
         a, b = (start, nine) if region == 'EU' else (nine, 'close')
     w = session_values(x, dst, a, b)
+    if dst == 'BUND_F':
+        w = w.where(x['roll'].eq(0), x[a+'_chain'])
     return w, normal(w, floor(dst))
 
 

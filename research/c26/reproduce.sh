@@ -18,5 +18,7 @@ C26_RECORD=study python "$dir/study.py" both
 C26_RECORD=snapshot python "$dir/snapshot.py"
 python "$dir/results.py"
 python "$dir/views.py"
+python "$dir/accounting.py"
 python "$dir/charts.py"
+python "$dir/validate.py" "$C26_WORK/tables" --blind
 printf 'Outputs in %s/tables\n' "$C26_WORK"

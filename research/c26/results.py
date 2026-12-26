@@ -15,6 +15,31 @@ from definitions import CLASSES, STATES, UNIVERSE, EAST, ASIA_SOURCES, NY_SOURCE
 from study import TABLES, export
 
 
+def inventory(frame):
+    """One daily inventory record per requested name, including clock caveats.
+
+    A vendor range can contribute to OHLC coverage without passing the much
+    stricter time and liquidity tests for a shock or response.
+    """
+    kinds = {'US2Y':'tvc','DE2Y':'inventory','DE10Y':'inventory','UK10Y':'inventory',
+             'JP10Y':'inventory','DXY':'reference','KRW':'onshore','INR':'onshore',
+             **dict.fromkeys(['IDR','PHP','TWD','MYR','THB','BRL'],'reference')}
+    rows = []
+    lookup = frame.set_index(['market','kind'])
+    for name in UNIVERSE:
+        kind = kinds.get(name,'daily')
+        item = lookup.loc[name,kind]
+        label = 'daily range'
+        if kind in ('tvc','inventory','reference'):
+            label = 'inventory only, use other clocks for analysis'
+        if name == 'AU10Y':
+            label = 'official close only, vendor OHLC failed overlap minimum'
+        rows.append(dict(market=name, asset=CLASSES[name], base_name=name not in ('SOX','DXY'),
+                         kind=kind, ohlc=item.ohlc, first_ohlc=item.first_ohlc, last_ohlc=item.last_ohlc,
+                         clock=item.clock, scope=label, source=item.source))
+    export(pd.DataFrame(rows), 'universe.csv')
+
+
 def inputs():
     rows, rolls = [], []
     for path in sorted(BARS.glob('*/*.json')):
@@ -23,17 +48,25 @@ def inputs():
         b = read(name, rec['kind'])
         rec.update(asset=CLASSES.get(name, 'state'), retrieved_utc='2026-12-26',
                    starts_used=int(b.usable.sum()) if 'usable' in b else rec['opens'])
+        usable = b.open.notna() if 'usable' not in b else b.usable.eq(1)
+        for stem, mask in [('open',usable), ('close',b.close.notna()),
+                           ('ohlc',b[['open','high','low','close']].notna().all(axis=1))]:
+            rec['first_'+stem] = b.index[mask].min()
+            rec['last_'+stem] = b.index[mask].max()
         rows.append(rec)
         if 'roll' in b:
             kind = 'estimated first new leg, night link dropped'
             if name == 'JGB_F':
                 kind = 'identified new contract, no overnight link'
-            if name in ('US2_F', 'BUND_F'):
+            if name == 'US2_F':
                 kind = 'possible switch date, intraday only on all dates'
+            if name == 'BUND_F':
+                kind = 'possible switch date, remove inter-hour jumps'
             for day in b.index[b['roll'].eq(1)]:
                 rolls.append({'market': name, 'date': day, 'rule': kind})
     frame = pd.DataFrame(rows)
     export(frame, 'markets.csv')
+    inventory(frame)
     export(pd.DataFrame(rolls), 'roll_days.csv')
     # Publish provenance, not bytes. Include only the allowlisted data
     # used by the pipeline. Exploratory coverage probes are not a source.
@@ -56,6 +89,8 @@ def inputs():
     for filename in ['fx/fx_shift.csv', 'fx/fx_spread.csv', 'fx/twd_open_checks.csv', 'rates/checks.csv', 'rates/inventory_checks.csv']:
         p = ROOT / filename
         export(pd.read_csv(p), 'rate_checks.csv' if p.name == 'checks.csv' else p.name)
+    export(pd.read_csv(ROOT / 'repeated_bars.csv'), 'repeated_bars.csv')
+    export(pd.read_csv(ROOT / 'vix_dates.csv'), 'vix_dates.csv')
     calendar = pd.read_csv(ROOT / 'local_events.csv')
     counts = calendar.groupby(['country', 'source']).day.agg(first='min', last='max', dates='nunique')
     export(counts.reset_index(), 'news_sources.csv')
@@ -89,6 +124,7 @@ def projected(d):
     for col in ['gap', 'ny17', 'day', 'total', 'next1', 'next4', 'next5', 'after', 'after5', 'session']:
         z[col + '_z'] = z.side*z[col]
     z['five'] = z.gap_z + z.after_z
+    z['day_cost'] = z.target_cost.where(z.day_z.notna())
     z['day_net'] = z.day_z - z.target_cost
     z['after_net'] = z.after_z - z.target_cost
     z['day_win'] = z.day_net.gt(0).where(z.day_net.notna()).astype(float)
@@ -100,6 +136,8 @@ def projected(d):
     z['raw_gap'] = np.sign(z.shock)*z.gap
     z['raw_day'] = np.sign(z.shock)*z.day
     z['raw_total'] = np.sign(z.shock)*z.total
+    z['raw_next'] = np.sign(z.shock)*z.next1
+    z['raw_next5'] = np.sign(z.shock)*z.next5
     z['no_beta'] = z['beta'].isna().astype(int)
     return z
 
@@ -112,11 +150,13 @@ def response(d, key):
     # Numerators and denominators always use the same paths.
     g = d.groupby(key, sort=False, observed=True)
     out = g.agg(dates=('event','nunique'), carry=('carry','sum'), no_beta=('no_beta','sum'),
-                raw_gap_n=('raw_gap','count'), raw_gap=('raw_gap','mean'), raw_day=('raw_day','mean'),
-                raw_total=('raw_total','mean'), beta_abs=('beta_abs','mean'), expected=('expected','mean'),
+                raw_gap_n=('raw_gap','count'), raw_gap=('raw_gap','mean'), raw_day_n=('raw_day','count'),
+                raw_day=('raw_day','mean'),raw_total_n=('raw_total','count'),raw_total=('raw_total','mean'),
+                raw_next_n=('raw_next','count'),raw_next=('raw_next','mean'),
+                raw_next5_n=('raw_next5','count'),raw_next5=('raw_next5','mean'), beta_abs=('beta_abs','mean'), expected=('expected','mean'),
                 close_n=('total_z','count'), close_z=('total_z','mean'), ny17_n=('ny17_z','count'),
                 ny17_z=('ny17_z','mean'), gap_n=('gap_z','count'), gap_z=('gap_z','mean'),
-                day_n=('day_z','count'), day_z=('day_z','mean'), cost_z=('target_cost','mean'),
+                day_n=('day_z','count'), day_z=('day_z','mean'), cost_z=('day_cost','mean'),
                 day_net=('day_net','mean'), day_hit=('day_win','mean'),
                 next_n=('next1_z','count'), next_z=('next1_z','mean'),
                 next5_n=('next5_z','count'), next5_z=('next5_z','mean'),
@@ -127,6 +167,8 @@ def response(d, key):
         out[suffix + '_total'] = matched[end].mean()
         out[suffix + '_gap'] = matched.gap_z.mean()
         out[suffix + '_post'] = matched[leg].mean()
+        out[suffix + '_cost'] = matched.target_cost.mean()
+        out[suffix + '_net'] = out[suffix + '_post'] - out[suffix + '_cost']
         out[suffix + '_open_fraction'] = ratio(out[suffix + '_gap'], out[suffix + '_total'])
         out[suffix + '_weak'] = (out[suffix + '_total'] < .1) | (out[suffix + '_paired'].fillna(0) < 20)
     out['direction'] = np.select([out.day_z > 0, out.day_z < 0, out.day_z == 0],
@@ -244,6 +286,15 @@ def delayed_entry(z):
             lines.append(dict(sample=label, target=target, n=len(by_date), rows=len(grp),
                               first=by_date.index.min(), last=by_date.index.max(), **by_date.mean().to_dict()))
     export(pd.DataFrame(lines), 'first_hour.csv')
+    paired = x.loc[x.matched_open]
+    result = paired.groupby(['source','target']).agg(
+        dates=('event','nunique'),first=('event','min'),last=('event','max'),
+        gap=('gap_z_start','mean'),gap_hour=('gap_z_hour','mean'),
+        day=('day_z_start','mean'),day_net=('day_net_start','mean'),
+        first_hour=('first_hour_z','mean'),remaining=('day_z_hour','mean'),
+        remaining_net=('day_net_hour','mean')).reset_index()
+    result['cost'] = result.day - result.day_net
+    export(result,'hour_pairs.csv',10)
 
 
 def tables():

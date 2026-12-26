@@ -138,7 +138,7 @@ def timing_null(dates, ids, signs, values, shifts):
 
 
 def p_value(records, observed, values, shifts):
-    if len(records) < 3:
+    if len(records) < 3 or np.count_nonzero(np.diff(records['date'])) < 2:
         return np.nan, np.nan
     r = records
     sims, sizes = timing_null(r['date'], r['path'], r['aim'], values, shifts)
@@ -217,6 +217,14 @@ def panel_blocks(d, pid, cost, responses, reverse):
     for h in hypotheses(d, reverse):
         y = d[h.value].to_numpy()
         ends = int_days(d['end' + str(h.horizon)]) if h.horizon else day
+        # No official-yield control can enter a match before publication.
+        # As with the slope, use two JP or ten AU subsequent sessions. A
+        # compressed receipt can only move that date later.
+        available = ends
+        if dst in ('JP10Y', 'AU10Y'):
+            delay = 2 if dst == 'JP10Y' else 10
+            future = np.searchsorted(day, ends, side='left') + delay
+            available = np.where(future < len(day), day[future.clip(max=len(day)-1)], 10**8)
         if h.value not in outcomes:
             outcomes[h.value] = len(responses)
             path = np.full(len(GRID), np.nan)
@@ -243,7 +251,7 @@ def panel_blocks(d, pid, cost, responses, reverse):
             if not len(idx):
                 continue
             known_vol = d.vol.notna().to_numpy()
-            base, odds = matched(a, ends, groups, controls & valid & state & known_vol, idx, net)
+            base, odds = matched(a, available, groups, controls & valid & state & known_vol, idx, net)
             base[~known_vol[idx]], odds[~known_vol[idx]] = np.nan, np.nan
             block = np.empty(len(idx), dtype=CASES)
             block['date'], block['day'], block['end'] = grid[idx], day[idx], ends[idx]
@@ -281,9 +289,15 @@ def one_score(r):
     ok, baseline = date_means(t[have], r['base'][have])
     _, odds = date_means(t[have], r['base_hit'][have])
     _, edge = date_means(t[have], z[have] - r['base'][have])
+    # Like-for-like comparisons on precisely the rows that had controls.
+    # In a pool, average constituent hit fractions within date on both
+    # sides. "hit" above all dates remains the sign of the date mean.
+    _, paired = date_means(t[have], z[have])
+    _, paired_hit = date_means(t[have], (z[have] > 0).astype(float))
     n = len(days)
     return dict(n=n, gross=mean(gross), cost=mean(gross-net), net=mean(net), hit=mean(net > 0),
-                matched_n=len(ok), matched=mean(baseline), matched_hit=mean(odds), edge=mean(edge))
+                matched_n=len(ok), paired_net=mean(paired), paired_hit=mean(paired_hit),
+                matched=mean(baseline), matched_hit=mean(odds), edge=mean(edge))
 
 
 def remove_years(r):
@@ -349,7 +363,7 @@ def assess(r, keys, paths, shifts, pooled=False):
 
 
 def render(x):
-    return f'{x:+.2f}' if np.isfinite(x) else 'unavailable'
+    return f'{x:+.4g}' if np.isfinite(x) else 'unavailable'
 
 
 def grade(row):
@@ -367,11 +381,19 @@ def grade(row):
         label = {3: 'A', 2: 'B'}.get(passes, 'C')
     appeal = breaker = support = ''
     if label in ('C', 'D'):
-        appeal = f"{100*row['hit']:.0f}% positive on {int(row['n'])} dates"
+        measure = row.get('measure','')
+        idea = {'open':'The open may reflect the move', 'day':'The move may continue',
+                'next':'The next session may follow', 'next5':'The next five may follow',
+                'after':'A response may take five sessions', 'close':'The close may follow',
+                'close_next':'The following close may follow', 'close_next5':'The next five may follow',
+                'EU':'Europe may follow','NY':'New York may follow'}.get(
+            measure, 'The first mover may close the gap' if measure.endswith(('_sync','_source'))
+            else 'The local market may close the gap')
+        appeal = f"{idea}. {100*row['hit']:.0f}% positive on {int(row['n'])} " + ('date' if row['n']==1 else 'dates')
         if label == 'D':
             breaker = 'Opposite sign even before costs at ' + render(row['gross'])
         elif row['n'] < 10:
-            breaker = f"Only {row['n']} dates"
+            breaker = f"Only {row['n']} " + ('date' if row['n']==1 else 'dates')
         elif row['net'] <= 0:
             breaker = 'After costs ' + render(row['net'])
         elif not stable:
@@ -383,7 +405,8 @@ def grade(row):
         else:
             breaker = f"Excess {render(row['edge'])} on {row['matched_n']} matched dates"
         if row['edge'] > 0:
-            support = f"Matched excess {render(row['edge'])} on {row['matched_n']} dates"
+            support = f"Matched excess {render(row['edge'])} on {row['matched_n']} " + (
+                'date' if row['matched_n']==1 else 'dates')
         elif row['from19_net'] > 0:
             support = 'Later period ' + render(row['from19_net'])
         elif row['to18_net'] > 0:

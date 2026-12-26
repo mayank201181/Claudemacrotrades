@@ -106,3 +106,35 @@ def test_inventory_needs_500_matching_official_dates_and_six_bp_limit():
     assert not rates_inventory.identity('A', 'B', ref + 6.01, ref)['passed']
     rejected = rates_inventory.identity('A', 'B', ref.iloc[:-1], ref)
     assert rejected['n'] == 499 and not rejected['passed']
+
+
+def test_pit_only_uses_observed_0820():
+    t = pd.date_range('2018-02-01 08:20', '2018-02-01 14:55', freq='5min',tz=rates.NY)
+    x = pd.DataFrame(dict(open=100.,high=101.,low=99.,close=100.5,volume=1.),index=t)
+    assert rates.tu_window(x, 5).empty
+    d = rates.tu_window(x, 5, 20)
+    assert d.shape == (1,4) and d.high.item() == 101 and d.close.item()==100.5
+    assert rates.tu_window(x.iloc[1:], 5, 20).empty
+
+
+def test_intraday_chain_quarantines_switch_jumps_and_missing_intervals():
+    dates = pd.to_datetime(['2020-03-04','2020-03-17'])
+    idx = pd.date_range('2020-03-04 00:00', '2020-03-17 23:00', freq='h', tz='UTC')
+    px = np.arange(len(idx)) + 40.
+    d = pd.DataFrame({'open':px, 'close':px*.999},index=idx)
+    z = rates.intraday_chain(d,dates,rates.LONDON,8,rates.NY,9)
+    assert np.allclose(z, -1e4*np.log(.999)*np.array([6,5]))
+    # Re-price an entire incoming contract. This must not affect the chain.
+    d.loc['2020-03-04 10:00':] *= 3
+    assert np.allclose(z, rates.intraday_chain(d,dates,rates.LONDON,8,rates.NY,9))
+    d = d.drop(pd.Timestamp('2020-03-04 14:00Z'))
+    actual = rates.intraday_chain(d,dates,rates.NY,9,rates.BERLIN,22)
+    assert np.isnan(actual[0]) and np.isclose(actual[1],-1e4*np.log(.999)*8)
+
+
+def test_session_gap_prevents_false_holiday_carry():
+    idx = pd.date_range('2024-04-01', periods=6)
+    x = pd.DataFrame(dict(open=[10.,11.,12.], close=[10.,11.,12.]),index=idx[[1,3,4]])
+    out = rates.keep_sessions(x,idx[[0,1,2,4,5]])
+    assert out.index.equals(idx[1:5])
+    assert out.loc[idx[2]].isna().all() and out.loc[idx[3],'open']==11
