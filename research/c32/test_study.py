@@ -261,3 +261,10 @@ def test_screen_suppresses_old_events(tmp_path):
     today = json.loads((tmp_path/"today.json").read_text())
     assert today["current"] == 0 and today["stale_active"] == ["a"]
     assert today["signals"][0]["stale_days"] == 7
+
+def test_bundesbank_metadata_is_not_a_date():
+    from .sources import bund_csv
+    raw = "Kommentar;Test;\nStand vom;01.01.2005 12:00 Uhr;\n2004-12-31;1,35;\n2005-01-01;.;Kein Wert"
+    result = bund_csv(raw.encode())
+    assert list(result.index) == [pd.Timestamp("2004-12-31")]
+    assert result.iloc[0] == pytest.approx(1.35)

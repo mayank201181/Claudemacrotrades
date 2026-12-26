@@ -293,6 +293,18 @@ def aus_long(raw):
     return sessions(x)
 
 
+def bund_csv(raw):
+    # The metadata ends with "Stand vom". The date shown there is the
+    # publisher's update timestamp, never a Svensson observation.
+    stamp_row, = [i for i, line in enumerate(raw.splitlines()) if line.startswith(b"Stand vom;")]
+    src = pd.read_csv(BytesIO(raw), sep=";", decimal=",", skiprows=stamp_row+1, header=None,
+                      names=["date", "value", "flag"], na_values=".")
+    src = src[~src.flag.fillna("").str.contains("Geschätzter")]
+    x = src.dropna(subset=["value"]).set_index("date").value
+    x.index = pd.to_datetime(x.index, format="%Y-%m-%d")
+    return x
+
+
 def sovereign(c):
     end = date.fromisoformat(END)
     marks = {}
@@ -335,12 +347,7 @@ def sovereign(c):
         raw = c.repo(BUND + f"zero_{n:02}y.csv")
         if slug.encode() not in raw.splitlines()[0]:
             raise ValueError("Wrong Bundesbank curve")
-        src = pd.read_csv(BytesIO(raw), sep=";", decimal=",", skiprows=8, header=None,
-                          names=["date", "value", "flag"], na_values=".")
-        if src.flag.fillna("").str.contains("Geschätzter").any():
-            src = src[~src.flag.fillna("").str.contains("Geschätzter")]
-        x = src.dropna(subset=["value"]).set_index("date").value
-        x.index = pd.to_datetime(x.index)
+        x = bund_csv(raw)
         y = latest[f"{n}Y"].dropna()
         c.compare(f"DE{n}", x, y, .01)
         save(f"DE{n}", pd.concat([x, y.loc[y.index > x.index.max()]]) * 100)
