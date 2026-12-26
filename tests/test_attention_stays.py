@@ -133,12 +133,26 @@ def test_fewer_than_four_in_five_says_nothing(tmp_path):
     assert "plain" not in rows[0]
 
 
+def hourly(day, hours):
+    """Bars of the session of ``day``, by hours since 17:00 New York the evening before. The close is the hour / 10."""
+    start = datetime.fromisoformat(day + "T17:00:00-05:00").timestamp() - 86400
+    return [(start + 3600 * h, 9, 1, h / 10) for h in hours]
+
+
 def test_hourly_bars_close_at_seventeen_new_york():
-    def at(s):
-        return datetime.fromisoformat(s).timestamp()
-    bars = [(at("2026-12-22T20:00:00+00:00") + 3600 * i, 2 + i, 1, 1.5 + i / 10) for i in range(4)]   # 15:00 to 18:00
-    got = stays_feed.sessions(bars, date(2026, 12, 23), 1)
-    assert got.days == ["2026-12-22", "2026-12-23"] and got.close == [1.6, 1.8]
+    bars = hourly("2026-12-22", range(24)) + hourly("2026-12-23", range(24)) + hourly("2026-12-24", [0, 1, 2])
+    got = stays_feed.sessions(bars, date(2026, 12, 23), 4)
+    assert got.days == ["2026-12-22", "2026-12-23"] and got.close == [2.3, 2.3]
+
+
+def test_a_session_without_its_closing_hours_is_not_a_close():
+    full = [b for d in ("21", "22", "23") for b in hourly("2026-12-" + d, range(24))]
+    due = date(2026, 12, 24)
+    assert stays_feed.sessions(full + hourly("2026-12-24", range(10)), due, 4).days[-1] == "2026-12-23"
+    assert stays_feed.sessions(full + hourly("2026-12-24", range(20)), due, 4).days[-1] == "2026-12-23"
+    assert stays_feed.sessions(full + hourly("2026-12-24", range(21)), due, 4).days[-1] == "2026-12-24"    # early close
+    assert "2026-12-22" not in stays_feed.sessions(hourly("2026-12-21", range(24)) + hourly("2026-12-22", range(18))
+                                                   + hourly("2026-12-23", range(24)), due, 4).days
 
 
 def test_the_frozen_file_has_no_levels_and_every_rare_path():

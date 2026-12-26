@@ -12,6 +12,7 @@ import csv
 import io
 import json
 import math
+from statistics import median
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -26,6 +27,7 @@ YAHOO = {**LISTED, **dict(pair.split("|") for pair in """SILVER_FUT|SI=F GOLD_FU
     KOSPI|^KS11 NIFTY|^NSEI TAIEX|^TWII ASX200|^AXJO SX5E|^STOXX50E FTSE|^FTSE STI|^STI DAX|^GDAXI BOVESPA|^BVSP
     CPER|CPER GLD|GLD TLT|TLT USO|USO EWZ|EWZ""".split())}
 SHUT = ("12-25", "01-01")  # Yahoo still prints hourly bars, the market has no session
+NOON = 19                  # noon New York, in hours since the session began at 17:00
 METALS = ("XAUUSD", "XAGUSD")
 YIELDS = {"US2Y": ("2 Yr",), "US5Y": ("5 Yr",), "US10Y": ("10 Yr",), "US30Y": ("30 Yr",), "US2Y10Y": ("10 Yr", "2 Yr"),
           "US2Y30Y": ("30 Yr", "2 Yr"), "US5Y30Y": ("30 Yr", "5 Yr")}
@@ -73,14 +75,21 @@ def _bars(found, due):
 
 
 def sessions(hourly, due, least):
-    """Hourly bars grouped into sessions that end at 17:00 New York. Too few bars is a holiday, not a session."""
+    """Hourly bars grouped into sessions that end at 17:00 New York. Too few bars is a holiday, not a session.
+
+    A session needs a quote from noon New York on (metals stop at 13:00 on US holidays), else its last quote is not a
+    close: Yahoo lost the afternoon of 30 January 2026 in most pairs. The newest one must also run to within three hours
+    of where this market's sessions usually stop. A dropped newest session shows up as a stale count on the card.
+    """
     found = {}
     for t, high, low, close in hourly:
-        day = (datetime.fromtimestamp(t, NY) + timedelta(hours=7)).date()
-        if day.weekday() < 5 and str(day)[5:] not in SHUT:
-            hi, lo, _, n = found.get(day, (high, low, close, 0))
-            found[day] = max(hi, high), min(lo, low), close, n + 1
-    return _bars({d: v for d, v in found.items() if v[3] >= least}, due)
+        at = datetime.fromtimestamp(t, NY) + timedelta(hours=7)
+        day = at.date()
+        if day.weekday() < 5 and str(day)[5:] not in SHUT and day <= due:
+            hi, lo, _, n, _ = found.get(day, (high, low, close, 0, 0))
+            found[day] = max(hi, high), min(lo, low), close, n + 1, at.hour
+    usual, newest = median(v[4] for v in found.values()), max(found)
+    return _bars({d: v for d, v in found.items() if v[3] >= least and v[4] >= NOON and (d < newest or v[4] >= usual - 3)}, due)
 
 
 @cache
@@ -141,7 +150,7 @@ def basket(now):
         leg = legs[pair] = {}
         for t, _, _, close in _yahoo(pair + "=X", "2y", "60m"):
             at = datetime.fromtimestamp(t, NY)
-            if at.weekday() < 5 and at.hour < 16 and str(at.date())[5:] not in SHUT:
+            if at.weekday() < 5 and 12 <= at.hour < 16 and str(at.date())[5:] not in SHUT:
                 leg[str(at.date())] = close
     level, out, last = 0.0, [], {}
     for day in sorted(set().union(*legs.values())):
