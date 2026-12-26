@@ -10,6 +10,9 @@ import csv
 import datetime as dt
 import re
 import subprocess
+import time
+from http.client import IncompleteRead
+from urllib.error import URLError
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
@@ -36,18 +39,33 @@ def norm(text):
     return re.sub(r'\s+', ' ', text).strip().lower()
 
 
-def verify(doc):
-    url = doc['url']
+def twitter_clock(post_id):
+    # Legacy Twitter post identifiers include server UTC in their high bits.
+    ms = (int(post_id) >> 22) + 1288834974657
+    return dt.datetime.fromtimestamp(ms / 1000, dt.timezone(dt.timedelta(hours=9)))
+
+
+def verify(group):
+    url, records = group
     assert urlparse(url).hostname in {'www.mof.go.jp', 'www.bis.org',
                                       'raw.githubusercontent.com', 'www.federalreserve.gov',
                                       'stooq.com', 'www.rba.gov.au', 'www.bankofengland.co.uk'}
-    data = urlopen(url, timeout=45).read()
+    for attempt in range(3):
+        try:
+            with urlopen(url, timeout=45) as response:
+                data = response.read()
+            break
+        except (IncompleteRead, URLError, TimeoutError, ConnectionError) as exc:
+            if attempt == 2:
+                raise RuntimeError(f'Could not verify {url}') from exc
+            time.sleep(2 ** attempt)
     if data.startswith(b'%PDF'):
         data = subprocess.check_output(['pdftotext', '-layout', '-', '-'], input=data)
     text = norm(data.decode('utf8', 'replace'))
-    for token in doc['locator'].split('|'):
-        assert token and norm(token) in text, (doc['source_id'], token)
-    print('Verified', doc['source_id'])
+    for doc in records:
+        for token in doc['locator'].split('|'):
+            assert token and norm(token) in text, (doc['source_id'], token)
+        print('Verified', doc['source_id'])
 
 
 def target_table(docs):
@@ -68,14 +86,19 @@ def release_table(docs, targets):
         assert '2016-01-01' <= date <= LAST and dt.date.fromisoformat(date).weekday() <= 4
         assert record['kind'] in ('schedule', 'policy', 'midquarter', 'operation')
         assert record['change'] in ('cut', 'hike', 'flat', 'unknown', 'mixed')
-        assert record['timing'] in ('pre_close', 'after_close', 'unknown')
+        assert record['timing'] in ('pre_close', 'at_close', 'after_close', 'unknown')
         assert record['guidance'] in ('preannounced', 'new', 'unknown')
         assert record['expected'] in ('yes', 'no', 'unknown')
         assert record['mpm'] in ('yes', 'no', 'unknown')
         prior = record['prior_id']
         if record['expected'] != 'unknown':
             assert prior and docs[prior]['type'] == 'press'
-        if prior:
+        if prior and docs[prior]['date'] == date:
+            # Same-day pre-release call and result both carry dated post IDs.
+            result = docs[record['source_id'].split('|')[0]]
+            assert prior.startswith('FL') and result['source_id'].startswith('FL')
+            assert twitter_clock(docs[prior]['locator']) < twitter_clock(result['locator'])
+        elif prior:
             assert docs[prior]['date'] < date
         for key in record['source_id'].split('|'):
             assert key in docs
@@ -162,9 +185,14 @@ def main():
         dt.date.fromisoformat(doc['date'])
         if doc['url'].startswith('https://raw.githubusercontent.com/'):
             assert re.search(r'/[a-f0-9]{40}/', doc['url']), doc['url']
+        if doc['source_id'].startswith('FL'):
+            assert twitter_clock(doc['locator']).date().isoformat() == doc['date']
     if args.verify:
+        groups = {}
+        for doc in rows:
+            groups.setdefault(doc['url'], []).append(doc)
         with ThreadPoolExecutor(4) as pool:
-            list(pool.map(verify, rows))
+            list(pool.map(verify, groups.items()))
     targets = target_table(docs)
     events = release_table(docs, targets)
     coverage(events, targets)

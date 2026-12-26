@@ -66,3 +66,27 @@ fafccbb1ecf35037d530f38319c017886d614680be7d9e439cc136e7acb6f511  code/state_che
 ## Dated addenda
 
 The original freeze above is unchanged. See [the chronological record](changes.md) for the failed RBA quality check and pre-replay BIS replacement, the supplementary histories and separate Japan data locks. The uncorrected test remains in the repository. Use the corrected BIS results in the verdict.
+
+## Japan pre-reaction code and source lock
+
+Use the [Japan addendum](changes.md) for the concurrent-fix case, dated mini future, clock checks and extra control splits. This manifest identifies the evidence used for the first reactions. It supplements the earlier rules and retains all unmatched periods.
+
+```text
+40e113c0b06caa361d72b600f82efbfec75d9d033d8541594639d07cd3df3d05  code/jgb.py
+3bc365fe4754faa74c7b49ace53dac5d3fabd52d1fb4caf5243c1f945392b767  code/jgb_tests.py
+cd2993618ed10d1bdb0b9a132217ca5ca1cd9a42c682c363e83991ab78b30546  code/jgb_sgx.py
+f190a489656313f63754c0317d064ca11d12b3774a776fef3d22f3a73af507ee  code/jgb_verify.py
+fb9a2801d57ebd4e813c16feb70afb6ecb00358788b485c060280641fcac34c4  code/jp_sources.py
+6ae35d1a052b4b3b43348ced685ce6e6d7c37fc0275d3f92f33b42a96364bc75  code/jp_sources_clocks.py
+af1015385d9b2f11d2e4bafe0c57f47150e96ff6aab982341700e7b72a1bcd66  inputs/jgb_sgx_sources.csv
+fa4ff5c18d53422cec5ce1475503b97010c418fb65c99624d4a251827a7a88b2  inputs/jp_buckets.csv
+76315475c28821e8c2fac219301a9958adb1520a1ef34d3619e858d23b094f2c  inputs/jp_calibration.csv
+5238d4ade65eeba8102182661784c98cbc2e8d43ddf7feb1c788212d2fe95d85  inputs/jp_clocks.csv
+a19e2e605d0fd83820adacfa360da36997844881bdd689b6145a495d0881187c  inputs/jp_coverage.csv
+2f61afef7943da790796c7ea78f13d118da261ff5e2f767f533aaca9d335671f  inputs/jp_documents.csv
+eea47c86911f245543c3921db505f7b1769ad78199452ef0dd4c06bdeb86a421  inputs/jp_events.csv
+f4a90f255c4242c4068d048872862f3653423d4adbf5f53c26040b404581fc90  inputs/jp_exclusions.csv
+dbafe1643cea2bd04a0d797ab0d3b163858900ff44df671ff76f8f374cc1f7aa  inputs/jp_guidance.csv
+904e2781faf737dceb27043b4ed52854444a5aea2c85cba31765a3000bfbf92e  inputs/jp_maturities.csv
+04e28b56843f2a6be16be1c0233e2ba02497646225345b2ac31c58d65dd83d68  inputs/jp_notices.csv
+```

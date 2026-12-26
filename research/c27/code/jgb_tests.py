@@ -73,6 +73,8 @@ class Japan(unittest.TestCase):
         self.assertEqual(output["10y_bp"], 1)
 
     def test_after_close_and_other_clocks(self):
+        self.assertEqual(clock_label("at_close", "D0"), "at_fix")
+        self.assertEqual(clock_label("at_close", "D1"), "first_post")
         self.assertEqual(clock_label("after_close", "D0"), "pre_news")
         self.assertEqual(clock_label("after_close", "D1"), "first_post")
         self.assertEqual(clock_label("unknown", "D0"), "timing_unverified")
@@ -117,12 +119,21 @@ class Japan(unittest.TestCase):
         self.assertEqual(qe.no_cut.tolist(), [False, False, True])
         self.assertEqual(qe.no_event.tolist(), [False, False, False])
         self.assertEqual(qe.overlap_cut.tolist(), ["E1|E2|E3", "E4", ""])
+        self.r.loc[self.r.event_id.isin(["E1", "E3"]), "expected"] = "yes"
         e, q, p = [windows(self.m, self.rates, o) for o in (self.r, qe, proxy)]
         z = summaries(e, q, p).set_index(["group", "window", "asset"])
         self.assertEqual(z.loc[("cuts", "D0", "10y_bp"), "n"], 4)
         self.assertEqual(z.loc[("cuts", "D0", "10y_bp"), "n_windows"], 5)
         self.assertEqual(z.loc[("near_200bn", "D01", "10s30s_bp"), "median"], 6)
         self.assertEqual(z.loc[("qe_no_event", "D0", "10y_bp"), "n"], 0)
+        self.assertEqual(z.loc[("qe_no_cut_pre_exit", "D0", "10y_bp"), "n"], 0)
+        self.assertEqual(z.loc[("qe_no_cut_post_exit", "D0", "10y_bp"), "n"], 1)
+        self.assertEqual(z.loc[("cut_expected_yes", "D0", "10y_bp"), "n"], 2)
+        self.assertEqual(z.loc[("cuts_ex_operation_expected_yes", "D0", "10y_bp"), "n"], 1)
+        self.assertEqual(z.loc[("cut_schedule_expected_yes", "D0", "10y_bp"), "n"], 0)
+        self.assertEqual(z.loc[("cut_schedule_expected_no", "D0", "10y_bp"), "n_windows"], 0)
+        self.assertEqual(z.loc[("cut_schedule_expected_unknown", "D0", "10y_bp"), "n_windows"], 3)
+        self.assertEqual(z.loc[("cut_schedule_expected_unknown", "D0", "10y_bp"), "n"], 2)
 
 
 if __name__ == "__main__":

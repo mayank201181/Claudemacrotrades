@@ -9,6 +9,7 @@ INPUT = ROOT / "inputs"
 TABLE = ROOT / "tables"
 END = pd.Timestamp("2026-12-25")
 START = pd.Timestamp("2016-01-01")
+YCC_EXIT = pd.Timestamp("2024-03-19")
 WINDOWS = ("D0", "D1", "D01")
 TERMS = ("5Y", "10Y", "20Y", "30Y")
 CASH = [x.lower() + "_bp" for x in TERMS] + ["10s30s_bp"]
@@ -51,7 +52,7 @@ def releases():
     assert r.event_id.is_unique and r.date.is_unique
     assert r.date.between(START, END).all()
     assert r.kind.isin(["schedule", "midquarter", "policy", "operation"]).all()
-    assert r.timing.isin(["pre_close", "after_close", "unknown"]).all()
+    assert r.timing.isin(["pre_close", "at_close", "after_close", "unknown"]).all()
     assert r.cut.isin(["yes", "no", "unknown"]).all()
     assert r.expected.isin(["yes", "no", "unknown", "mixed"]).all()
     assert r.mpm.isin(["yes", "no", "unknown"]).all()
@@ -173,6 +174,8 @@ def clock_label(timing, w):
         return "calendar_only"
     if timing == "unknown":
         return "timing_unverified" if w != "D1" else "next_close"
+    if timing == "at_close":
+        return dict(D0="at_fix", D1="first_post", D01="includes_fix")[w]
     if timing == "after_close":
         return dict(D0="pre_news", D1="first_post", D01="includes_pre_news")[w]
     return dict(D0="first_post", D1="following", D01="two_daily_changes")[w]
@@ -198,6 +201,9 @@ def windows(marks, rates, rows):
 def groups(events, qe, impl):
     yield "qe_all", qe
     yield "qe_no_cut", qe[qe.no_cut]
+    # Secondary regime checks retain the same overlap exclusions as the pooled base.
+    yield "qe_no_cut_pre_exit", qe[qe.no_cut & qe.date.lt(YCC_EXIT)]
+    yield "qe_no_cut_post_exit", qe[qe.no_cut & qe.date.ge(YCC_EXIT)]
     yield "qe_no_event", qe[qe.no_event]
     yield "qe_no_cut_or_step", qe[qe.no_cut_or_step]
     yield "guided_200bn_proxy", impl[np.isclose(impl.delta_tn, -0.2)]
@@ -208,12 +214,18 @@ def groups(events, qe, impl):
     cuts = events[events.cut.eq("yes")]
     yield "cuts", cuts
     # An operation can reduce one bucket while leaving total monthly targets unknown.
-    yield "cuts_ex_operation", cuts[cuts.kind.ne("operation")]
+    plans = cuts[cuts.kind.ne("operation")]
+    yield "cuts_ex_operation", plans
     for kind in ["schedule", "midquarter", "policy", "operation"]:
         yield "cut_"+kind, cuts[cuts.kind.eq(kind)]
+    # Prior press evidence on a single offer cannot classify a schedule.
+    for name, subset in [("cuts_ex_operation", plans),
+                         ("cut_schedule", plans[plans.kind.eq("schedule")])]:
+        for label in ["yes", "no", "mixed", "unknown"]:
+            yield f"{name}_expected_{label}", subset[subset.expected.eq(label)]
     for feature, categories in {
             "expected": ["yes", "no", "mixed", "unknown"],
-            "timing": ["pre_close", "after_close", "unknown"],
+            "timing": ["pre_close", "at_close", "after_close", "unknown"],
             "guidance": ["preannounced", "new", "unknown"],
             "mpm": ["yes", "no", "unknown"]}.items():
         for key in categories:
@@ -224,7 +236,7 @@ def groups(events, qe, impl):
         if name == "near_200bn":
             yield name+"_non_mpm", peers[peers.mpm.eq("no")]
             yield name+"_schedule", peers[peers.kind.eq("schedule")]
-            for timing in ["pre_close", "after_close", "unknown"]:
+            for timing in ["pre_close", "at_close", "after_close", "unknown"]:
                 yield name+"_"+timing, peers[peers.timing.eq(timing)]
     yield "exact_400bn", cuts[cuts.monthly_peer & np.isclose(cuts.delta_tn, -0.4)]
 
