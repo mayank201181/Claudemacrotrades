@@ -196,7 +196,7 @@ def subgroups(x):
                           ('ex2020_21',sample[~sample.year.isin([2020,2021])])]:
             if len(g):
                 sets.append(dict(release=code,category=category,group=label,part=segment,**counts(g.surprise),
-                         dates='|'.join(g.time_utc.dt.strftime('%Y-%m-%d')) if len(g)<=14 else ''))
+                         dates='|'.join(g.time_utc.dt.strftime('%Y-%m-%d')) if len(g)<=30 else ''))
     for j,m in [('all',r.notna()),('upper_half',r>0),('lower_half',r<0),('upper_quarter',r>=.025),
                 ('lower_quarter',r<=-.025)]:
         for label,q in [('all',r.notna()),('flat',u.implied_change==0),('higher',u.implied_change>0),
@@ -208,7 +208,7 @@ def subgroups(x):
     for k in ['weather_n','gov_mentions','strikes_begun','strikes_large_closed','strikes_large_seen']:
         for label,cond in [('observed',n[k]>0),('absent',n[k]==0)]:
             add('NFP','disruptions',k+'_'+label,n[cond])
-    for name,cond in [('initial_only',n.initial_week_news<0),('continuing_only',n.continuing_week_news<0),
+    for name,cond in [('initial_low',n.initial_week_news<0),('continuing_low',n.continuing_week_news<0),
                       ('both_low',(n.initial_week_news<0)&(n.continuing_week_news<0)),
                       ('both_high',(n.initial_week_news>0)&(n.continuing_week_news>0))]:
         add('NFP','claims',name,n[cond])
@@ -278,7 +278,7 @@ def resets(e):
         out.append(dict(ref=name,**counts(g.surprise),revisions_measured=g.seasonal_revision_pp.count(),
             revisions_changed=(g.seasonal_revision_pp.abs()>1e-6).sum(),
             round_changed=(g.published_tenth_shift.abs()>0).sum(),
-            revision_mean_abs=g.seasonal_revision_pp.abs().mean(),median_pop_change=g.population_step_k.median(),
+            revision_mean_abs=g.seasonal_revision_pp.abs().mean(),median_pop_change=g.population_step_k.median() if g.population_step_k.notna().any() else np.nan,
             min_step=g.population_step_k.min(),max_step=g.population_step_k.max()))
     save(pd.DataFrame(out),'annual_summary')
 

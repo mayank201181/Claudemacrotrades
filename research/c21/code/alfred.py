@@ -36,6 +36,16 @@ def queries():
                 month = pd.Period(day[:7],'M') - (2 if day=='2025-11-20' else 1)
                 cols.append([code,day,str(month-2)+'-01',str(month)+'-01'])
             add(code+'_'+str(i//12+2007),cols)
+    # Three months back permits a two-month revision calculation within
+    # a single issue. It never appears on the prediction side of that issue.
+    long=[]
+    for d in jobs:
+        if d<'2010-01-01':
+            continue
+        p=pd.Period(d[:7],'M')-(2 if d=='2025-11-20' else 1)
+        long.append(['PAYEMS',d,str(p-3)+'-01',str(p-3)+'-01'])
+    for j in range(0,len(long),12):
+        add('revisions_'+str(j),long[j:j+12])
     # Noninstitutional civilian population in the January and February reports.
     # A discontinuity here can flag delayed control resets. Never a predictor.
     pop=[]

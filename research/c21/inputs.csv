@@ -1,0 +1,15 @@
+id,time_utc,actual,consensus,poll_utc,unit,source
+M_DAL,2026-12-28T15:30:00Z,,,,index,Dallas Fed manufacturing employment
+S_DAL,2026-12-29T15:30:00Z,,,,index,Dallas Fed services employment
+initial_31,2026-12-31T13:30:00Z,,190,2026-12-26T03:45:00Z,k,TV 4261
+continuing_31,2026-12-31T13:30:00Z,,,,k,TV 4262
+ism_m,2027-01-05T15:00:00Z,,,,index,ISM manufacturing employment component
+JOLTS,2027-01-05T15:00:00Z,,7.75,2026-12-26T03:45:00Z,m,TV 4290
+ADP,2027-01-06T13:15:00Z,,40,2026-12-26T03:45:00Z,k,TV 4304
+cuts_yoy,2027-01-07T10:30:00Z,,,,percent,Challenger cuts year on year
+initial_07,2027-01-07T13:30:00Z,,,,k,TV 4330
+continuing_07,2027-01-07T13:30:00Z,,,,k,TV 4331
+ism_s,2027-01-07T15:00:00Z,,,,index,ISM services employment component
+NFP,2027-01-08T13:30:00Z,,70,2026-12-26T03:45:00Z,k,TV 4382
+U3,2027-01-08T13:30:00Z,,4.1,2026-12-26T03:45:00Z,percent,TV 4385
+AHE,2027-01-08T13:30:00Z,,0.3,2026-12-26T03:45:00Z,percent m/m,TV 4377

@@ -111,6 +111,13 @@ def score(p,events):
                         thin.append({**labels,'case':case,'period':r.period,'time_utc':r.time_utc,
                                      'direction':SIDE[r.lean],'actual':r.actual,'consensus':r.consensus,
                                      'surprise':r.surprise,'right':int(r.lean*r.surprise>0)})
+    from extra_tests import extra,price_cells
+    checks,contexts=extra(p)
+    px,sub=price_cells()
+    tests.extend(px)
+    thin.extend(sub)
+    tests.extend(checks)
+    thin.extend(contexts)
     tests=pd.DataFrame(tests)
     tests['draws']=DRAWS
     tests['q']=engine.benjamini_hochberg(tests.p_shuffle)
