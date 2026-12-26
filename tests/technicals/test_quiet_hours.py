@@ -49,7 +49,15 @@ def test_no_price_is_carried_into_a_day_with_no_fx_session():
     for observed in (f, f.dropna().reindex(f.dropna().index.append(idx[-1:]))):
         out = fill_quiet_hours(observed)
         assert out.close.loc[:"2026-12-24T21:00Z"].notna().all()
-        assert out.close.loc["2026-12-25T08:00Z":].isna().all()
+        assert out.close.loc["2026-12-24T22:00Z":].isna().all()
+
+
+def test_a_frozen_quote_repeated_all_day_is_not_a_session():
+    # Yahoo USDHUF, 25 Dec 2026: all 24 hours present, every one at the same frozen price.
+    idx = pd.date_range("2026-12-23T22:00Z", "2026-12-25T21:00Z", freq="h")
+    out = fill_quiet_hours(pd.DataFrame({k: 341.68 for k in OHLC}, index=idx))
+    assert out.close.loc[:"2026-12-24T21:00Z"].notna().all()
+    assert out.close.loc["2026-12-24T22:00Z":].isna().all()
 
 
 def test_the_session_after_a_closed_day_still_carries_the_last_trade():

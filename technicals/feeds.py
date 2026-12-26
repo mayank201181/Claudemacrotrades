@@ -416,7 +416,9 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
 # Friday's close.
 # 26 Dec 2026: spot FX has no session on 25 December or 1 January (scripts/freshness.py). Yahoo's quotes stop there about
 # 03:00 New York, and carrying that print for the remaining hours made a "17:00 close" nobody traded. Hours of a
-# closed day therefore stay empty, and its session incomplete, unless the source really quoted all 24.
+# closed day therefore stay empty, and its session incomplete. Yahoo later fills some pairs' missing hours with the same
+# frozen quote (USDHUF and USDCAD, 25 Dec 2026), so the hours it does return for a closed day are left out as well; the
+# last of them still carries into the next session.
 QUIET_HOURS = 16
 FX_CLOSED = ((1, 1), (12, 25))
 
@@ -451,16 +453,18 @@ def fill_quiet_hours(frame):
         frame = pd.concat([frame, pd.DataFrame(float("nan"), index=absent, columns=frame.columns)]).sort_index()
     on_hour = (frame.index.minute == 0) & (frame.index.second == 0)
     empty = frame[OHLC].isna().all(axis=1) & on_hour
-    if not empty.any():
+    every = (frame.index.tz_convert("America/New_York").tz_localize(None) + pd.Timedelta(hours=7)).normalize()
+    closed = fx_closed(every)
+    if not empty.any() and not closed.any():
         return frame
     hours = frame[on_hour]
     carried = hours.close.where(~empty[on_hour]).ffill(limit=QUIET_HOURS)
     out = frame.copy()
     out[OHLC] = out[OHLC].astype(float)
-    session = (hours.index.tz_convert("America/New_York").tz_localize(None) + pd.Timedelta(hours=7)).normalize()
-    fill = empty[on_hour] & carried.notna() & ~fx_closed(session)
+    fill = empty[on_hour] & carried.notna()
     for column in OHLC:
         out.loc[fill[fill].index, column] = carried[fill]
+    out.loc[closed, OHLC] = float("nan")
     return out
 
 
