@@ -50,3 +50,11 @@ cfc577a4c1d3a00a30d4800b914381101e5a94db8e704713cf7167c89b00cd64  code/fx_legacy
 652bbf578a22f3f304b8c2f47ba3838139b3dbe901a0da61c040ca04a0ff3ff3  code/fx_legacy_inputs.py
 f93ee1994580754b4a7077343310a353a49c915a8f0c06bbb8c738dcec8425fa  inputs/fx_legacy.csv.gz
 ```
+
+## 26 Dec 2026, 16:35 UTC · Search penalty for the four-control residual
+
+The raw search and EURAUD residuals are already known. Before computing cross-sectional residual scores, lock one **exploratory** check. Repeat the 21-year, both-direction 45-cross standardized maximum and BH tests on residual log changes from the joint S&P 500, copper, gold and Shanghai model only. Keep the original seed, 50,000 draws, paired dates and horizons. Re-estimate the trailing regression of each cross for every eligible date, retaining each pair's valid training rows. A shared null date must have all 45 eligible residuals and a complete FX path. Require at least 100 anchors per year. Check that these actual EURAUD residuals reproduce the frozen single-pair model. This tests whether the apparent ex-post residual survives the same breadth penalty. No grade change and no search over control specifications.
+
+```text
+c63cdf7dba8979bbcb2280a7d18d647357dd336c00870b8f1f0cac620bd7a7f6  code/fx_residual_search.py
+```
