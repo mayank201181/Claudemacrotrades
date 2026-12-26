@@ -15,6 +15,8 @@ import numpy as np
 from card_groups import H, REGIME, FIELDS, MISSING, read_tapes
 from panel import ROOT, WORK, SIDES
 import today
+import roll_cards
+import card_controls
 
 SWITCHES = ("vix", "dollar", "curve_level")
 ANCHORS = ("last_inside", "confirmation", "reached")
@@ -52,6 +54,15 @@ def case_rows(members, signal, m, side, age):
                            anchor=anchor, date=tp.days[t], proxy=int(m is not None and any(tp.proxy[a:c+1])),
                            further=further, **tp.regimes[t])
                 row.update({"move"+str(h): float(tp.move[h][t]) for h in H})
+                if tp.adjusted is not None:
+                    row.update({f"adjusted_check_move{h}": float(tp.adjusted.move[h][t]) for h in H})
+                    if anchor == "reached":
+                        row["adjusted_check_further"] = tp.adjusted.native(t, j)
+                if tp.brent_dates:
+                    risk = roll_cards.exposure(tp, t, scale=anchor == "reached",
+                                                further=j if anchor == "reached" else None)
+                    row["brent_switch_flag"] = int(bool(risk))
+                    row.update({"brent_"+key: " ".join(days) for key, days in risk.items()})
                 yield row
 
 
@@ -155,6 +166,8 @@ def add_regime_views(doc, tapes, output=ROOT):
     base = ["scope", "population", "margin", "signal", "side", "N", "unit"]
     case_cols = base + ["dollar_difference", "market", "source", "first_close", "start", "end", "confirmed", "length", "anchor",
                         "date", "proxy", *FIELDS, "all_three", *["move"+str(h) for h in H], "further"]
+    case_cols += [f"adjusted_check_move{h}" for h in H] + ["adjusted_check_further", "brent_switch_flag",
+                  "brent_scale60", "brent_further"] + [f"brent_move{h}" for h in H]
     view_cols = base + ["period", "start_year", "source", "anchor", "view", "state", "no_reading",
                         "n", "proxy_n", "fewer_than_ten"] + [
                             label+"_"+measure for label in [*["move"+str(h) for h in H], "further"]
@@ -186,6 +199,8 @@ def add_regime_views(doc, tapes, output=ROOT):
                     for age in (10, 20, 45):
                         panels = filtered(members, "252", m, s, age, now, "class", klass, archive, results)
                         classes[klass].append(dict(margin=m, side=SIDES[s], age=age, unit=members[0].unit, **panels))
+    roll_cards.mark_current(doc, tapes)
+    card_controls.add(doc, tapes)
     return doc
 
 

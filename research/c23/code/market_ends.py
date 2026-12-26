@@ -24,7 +24,8 @@ def end_details(x):
 
 
 def risk_from_dates():
-    table = pd.read_csv(OUT / "stays.csv", usecols=["market", "asset_class", "L", "start", "end",
+    table = pd.read_csv(OUT / "stays.csv", float_precision="round_trip", low_memory=False,
+                        usecols=["market", "asset_class", "L", "start", "end",
                         "age", "side", "proxy_atr", "lasting60", "from_record_s20", "from_record_s60"])
     table = table[table.L == 252]
     risks, post = [], []

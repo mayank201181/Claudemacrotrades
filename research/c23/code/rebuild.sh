@@ -11,10 +11,14 @@ case "${1:-}" in
     --inputs)
         "$P" code/sources.py
         "$P" code/source_checks.py --check-contracts
+        "$P" code/switches.py --check-open
         "$P" code/calendar_audit.py
         "$P" code/positioning.py
         ;;
-    --tapes) "$P" code/source_checks.py ;;
+    --tapes)
+        "$P" code/source_checks.py
+        "$P" code/switches.py
+        ;;
     *) echo 'Specify --inputs to process source responses or --tapes for existing normalized tapes.' >&2
        exit 2 ;;
 esac
@@ -49,7 +53,10 @@ check_tables=$!
 "$P" -u code/position_at_cut.py
 "$P" -u code/today.py
 "$P" -u code/card_pages.py
+"$P" -u code/group_pages.py
 "$P" -u code/silver_page.py
 wait "$main_tables"
 wait "$check_tables"
+"$P" -u code/correction.py
 "$PLOT" -u code/charts.py
+"$P" -u code/reading_tables.py

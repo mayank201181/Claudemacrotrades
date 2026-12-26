@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from source_fetch import BARS, NY, OUT, RECEIPTS, TICKERS, universe, yahoo
-from sources import COLUMNS, DAY, _expiry_days, exchange_frame
+from sources import COLUMNS, RAW_FRONT, DAY, _expiry_days, exchange_frame
 from source_segments import FLOOR
 
 DELIVERIES = {
@@ -31,7 +31,11 @@ def read(row):
     if sha256(path.read_bytes()).hexdigest() != row.tape_sha256:
         raise ValueError('Digest mismatch for ' + row.market)
     x = pd.read_csv(path, parse_dates=['date'], index_col='date')
-    if (list(x) != COLUMNS or not x.index.is_monotonic_increasing or not x.index.is_unique
+    expected = COLUMNS + (['value_adjusted'] if row.market in RAW_FRONT else [])
+    if row.market in RAW_FRONT and (not x.close.equals(x.value)
+                                    or not np.isfinite(x.value_adjusted).all()):
+        raise ValueError('Need both the raw front and the original check series for ' + row.market)
+    if (list(x) != expected or not x.index.is_monotonic_increasing or not x.index.is_unique
             or not x.index.min() >= FLOOR or x.index.max() > DAY or (x.index.weekday > 4).any()
             or (len(x), x.high.count(), x.clock.eq('FX').sum()) != (row.n, row.candles, row.ny17)
             or (x.index[0], x.index[-1]) != (pd.Timestamp(row.start), pd.Timestamp(row.end))

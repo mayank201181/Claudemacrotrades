@@ -3,6 +3,8 @@
 Only completed historical episodes enter these lists. No raw series is
 written. The daily entry and the later retrospective end are separate dates.
 """
+from __future__ import annotations
+
 from bisect import bisect_left
 from collections import Counter
 import csv
@@ -15,6 +17,7 @@ from sys import intern
 import numpy as np
 
 import stay
+import roll_cards
 
 OUT = Path(__file__).resolve().parents[1]
 CUT = "2026-12-24"
@@ -109,6 +112,8 @@ class Tape:
     blocks: list
     proxy: list
     atr_method: str
+    adjusted: Tape | None = None
+    brent_dates: tuple = ()
 
     def sample(self, since):
         start = bisect_left(self.days, since) if since else 0
@@ -159,6 +164,7 @@ def read_tapes(work):
         out[market] = Tape(market, meta, unit, facts, states, days, close, values, regimes,
                            paired, move, sigma, hits, divisor, bars[-1].get("clock") or meta["session"],
                            segments, blocks, proxy, atr_rows[-1]["method"])
+        roll_cards.prepare(out[market], bars)
     return out
 
 
@@ -184,6 +190,7 @@ def annotate(tape, case):
         result["confirmation_regime"] = tape.regimes[c]
         result["from_last_inside_ex_post"] = {str(h): _numeric(tape.move[h][end]) for h in H}
         result["from_third_outside"] = {str(h): _numeric(tape.move[h][c]) for h in H}
+    roll_cards.annotate(tape, result, i)
     return result
 
 
@@ -318,6 +325,7 @@ def groups(tapes, market, signal, side, age, by_class=False, *, m=.5, since=None
     own, s = tapes[market], 1 if side == "low" else -1
     universe = same_class(tapes, own) if by_class else [own]
     early, confirmed, reached, examples = [], [], [], []
+    gaps = []
     start_years, sources = [], {}
     early_proxy = reached_proxy = 0
     further, entire = [], []
@@ -336,6 +344,8 @@ def groups(tapes, market, signal, side, age, by_class=False, *, m=.5, since=None
                 early_proxy += proxy
                 early.append((tp, b))
                 confirmed.append((tp, c))
+                roll_cards.warning(gaps, tp, a, b, "last_inside", b)
+                roll_cards.warning(gaps, tp, a, b, "confirmation", c)
                 continue
             i = next(t for t in range(a+age-1, b+1) if flags[t] == s)
             reached.append((tp, i))
@@ -345,6 +355,7 @@ def groups(tapes, market, signal, side, age, by_class=False, *, m=.5, since=None
             past_record = extreme(tp.close[a:i+1])
             j = extreme(range(i, b+1), key=tp.close.__getitem__)
             past_j = extreme(range(a, b+1), key=tp.close.__getitem__)
+            roll_cards.warning(gaps, tp, a, b, "reached", i, j)
             further.append(tp.native(i, j))
             entire.append(tp.native(i, past_j))
             for h in (5, 10):
@@ -369,8 +380,11 @@ def groups(tapes, market, signal, side, age, by_class=False, *, m=.5, since=None
     for h in (5, 10):
         odds[str(h)].update(ended=_binary(ended[h]), confirmed=_binary(known[h]),
                             new_record=_binary(record[h]))
-    return dict(scope=own.meta["asset_class"] if by_class else market, unit=own.unit,
+    result = dict(scope=own.meta["asset_class"] if by_class else market, unit=own.unit,
                 start_year=min(start_years), sources=sorted(sources) if by_class else list(sources), margin=key[1],
                 using_proxy=early_proxy+reached_proxy, signal=key[0], side=side, age=age,
                 completed=n, ended_before=before,
                 reached=survived, conditional_on_reaching=odds)
+    if any(tp.brent_dates for tp in universe):
+        result.update(brent_switch_flag=bool(gaps), brent_switches=gaps)
+    return result

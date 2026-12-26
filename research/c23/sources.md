@@ -25,20 +25,20 @@ The desk's 0.5% and 1.1% estimates are closer to the **means**. The comparison u
 
 Separately, NY spot BID history reaches 5 May 2003 for gold and 25 July 2014 for silver. Earlier hourly archive calls failed. Stooq offered a browser page and Yahoo had no matching spot-metal daily symbol. The 17:00 New York hour is primary. A short metal session needs at least 18 active hours and a final hour ending between 13:00 and 16:00 New York. This includes 24 December 2026. These data are dealer bids, and some shortened sessions can reflect source outages.
 
-**Futures ranges use the unadjusted front.** Moves use additive back-adjustment. At a planned change of contract we remove the spread between the new and old contract, carrying the cumulative offset back over earlier observations. The final anchor cancels in a price difference. This also works through the negative WTI settlement in April 2020. Spot and London fixings carry no roll.
+**Futures ranges use the unadjusted front.** After the [dated data correction](data_correction.md), gold, silver and copper moves and volatility also use the raw front. About a month of carry remains at a monthly switch. The original adjustment survives as a check. Brent, WTI and gas retain additive adjustment. On those paths we remove the estimated spread at a planned change of contract, carrying the cumulative offset back over earlier observations. The final anchor cancels in a price difference. This also works through the negative WTI settlement in April 2020. Spot and London fixings carry no roll.
 
-| Market | Same-day EIA pair | Earlier EIA pair within 7 days | Estimated open link |
+| Start and source of adjustment | Same-day EIA pair | Earlier EIA pair within 7 days | Estimated open link |
 |---|---:|---:|---:|
-| WTI | 451 | 20 | 33 |
-| Natural gas | 346 | 17 | 32 |
-| Gold | 0 | 0 | 269 |
-| Silver | 0 | 0 | 315 |
-| Copper | 0 | 0 | 315 |
-| Brent | 0 | 0 | 232 |
+| 1985 WTI · EIA / Yahoo | 451 | 20 | 33 |
+| 1994 gas · EIA / Yahoo | 346 | 17 | 32 |
+| 2000 gold · Yahoo check | 0 | 0 | 269 |
+| 2000 silver · Yahoo check | 0 | 0 | 315 |
+| 2000 copper · Yahoo check | 0 | 0 | 315 |
+| 2007 Brent · Yahoo | 0 | 0 | 232 |
 
 - EIA contract 1 starts when paired contract history is available, 2 January 1985 for WTI and 13 January 1994 for gas. Yahoo supplies the front from 8 April 2024 after EIA's 5 April cutoff. During the EIA interval, use Yahoo bounds only where the closes agree within about half a tick and the official settlement lies inside them. Same-day median absolute gaps are below 0.001% for each front.
 - The [calendar rules](code/sources.py) use planned US business holidays. [WTI and gas](../../analogs/markets.py) expire three business days before the adjusted 25th and next month's first day respectively. For SI, HG and early GC, the incoming leg starts on the penultimate business day each month. From May 2020 GC uses the last business day of January, March, May, July and November. Brent uses the earlier midmonth rule through 2015, then month-end with a December adjustment.
-- Outside the EIA pair history, link the previous close to the new open. This omits the entire switch-night move, including any genuine overnight shock. Calendar approximation, unreported early rolls and sparse trading can leave residual jumps. The [latest switch check](roll_checks.csv) matches all four daily prices and volume against each dated contract for all 100 observed contract sessions from the inferred switches through 24 December. This verifies six recent examples. Earlier expired contracts were unavailable, so these are estimates throughout the longer tape.
+- For the adjusted paths outside the EIA pair history, link the previous close to the new open. [All 31 Brent gaps above 3%](brent_switches.csv) from Yahoo since 2007 carry warnings on affected card comparisons. This omits the entire switch-night move, including any genuine overnight shock. Calendar approximation, unreported early rolls and sparse trading can leave residual jumps. The [latest switch check](roll_checks.csv) matches all four daily prices and volume against each dated contract for all 100 observed contract sessions from the inferred switches through 24 December. This verifies six recent examples. Earlier expired contracts were unavailable, so these are estimates throughout the longer tape.
 
 **On 24 December the Yahoo headline quote differs from the historical close.** For silver and copper the generic headers name March 2027 while the daily rows match December 2026. The header stands 77.55 bp higher for silver and 107.24 bp higher for copper. Brent and gas headers are 284.14 bp and 926.25 bp lower respectively. We use the consistent dated history, including for the current reading. The owner may see a different quote on a screen already displaying a more liquid delivery.
 

@@ -21,6 +21,18 @@ def frame(values, start='2024-06-03', basis='DukaNY'):
     return pd.DataFrame(dict(close=c, high=c*1.001, low=c*.999, clock='FX', segment=basis))
 
 
+class MoveBasisTests(unittest.TestCase):
+    def test_metal_primary_keeps_overnight_move(self):
+        x = pd.DataFrame(dict(close=[100., 95., 96.], value=[95., 95., 96.]))
+        for market in ('GOLD_FUT', 'SILVER_FUT', 'COPPER'):
+            corrected = sources.move_basis(market, x.copy())
+            self.assertEqual(corrected.value.diff().iloc[1:].tolist(), [-5., 1.])
+            self.assertTrue(corrected.value_adjusted.equals(x.value))
+            self.assertTrue(corrected.close.equals(x.close))
+        for market in ('BRENT', 'WTI', 'NATGAS', 'XAUUSD', 'GLD'):
+            pd.testing.assert_frame_equal(sources.move_basis(market, x.copy()), x)
+
+
 class ClockTests(unittest.TestCase):
     def test_new_york_week_and_dst(self):
         # Friday 16:00 is UTC 20:00. Following Monday 16:00 is UTC 21:00.

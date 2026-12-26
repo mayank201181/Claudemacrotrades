@@ -34,6 +34,21 @@ def fixture(market="A", direction=1, unit="%", klass="FX"):
 
 
 class SplitTests(unittest.TestCase):
+    def test_own_controls_and_no_lookahead_from_unfinished_stay(self):
+        from card_controls import compare
+        tape = fixture()
+        panel = groups({"A": tape}, "A", "252", "low", 5)
+        bins = np.zeros(len(tape.days), int)
+        out = compare(tape, bins, panel, None)["5"]
+        self.assertEqual(out["reached_with_match"]["n"], 1)
+        self.assertEqual(out["qualifying_days"]["n"], 3)
+        self.assertEqual(out["reached_with_match"]["mean"], 4)
+        self.assertLess(out["matched"]["n"], out["normal"]["n"])
+        bins[100] = -1
+        missing = compare(tape, bins, panel, None)["5"]
+        self.assertIsNone(missing["matched"]["bounce"])
+        self.assertEqual(missing["qualifying_days"]["n"], 3)
+
     def test_two_samples_and_two_exit_times(self):
         tapes = {"A": fixture()}
         full = groups(tapes, "A", 252, "low", 5)

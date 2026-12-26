@@ -11,6 +11,7 @@ import math
 import os
 from pathlib import Path
 
+import roll_cards
 from card_groups import CUT, OUT, groups, neighbors, past, read_tapes, relatives
 
 
@@ -140,9 +141,11 @@ def silver_lows(tp, m, since=None):
 def _window(tapes, own, signal_key, side, age, cached, since):
     key, m = signal_key
     panel = groups(tapes, own.market, key, side, age, m=m, since=since)
+    roll_cards.annotate_group(panel, tapes, own.market, key, side, age, False, m, since)
     index = (own.meta["asset_class"], own.unit, key, m, side, age, since)
     if index not in cached:
         cached[index] = groups(tapes, own.market, key, side, age, by_class=True, m=m, since=since)
+        roll_cards.annotate_group(cached[index], tapes, own.market, key, side, age, True, m, since)
     cases, basis = past(own, signal_key, side, age, since)
     close_relatives = []
     if panel["reached"]["n"] < 5:
@@ -310,6 +313,8 @@ def card(row, number=""):
         line += " · *No earlier stay lasted this long*"
     elif reached < 5:
         line += " · *Thin sample*"
+    if row.get("brent_warning"):
+        line += " · [Brent switch in " + ("history" if row.get("brent_case_flag") else "class only") + "](brent_switches.csv)"
     return [title, "", line, "", sentence(row), ""]
 
 
@@ -358,6 +363,8 @@ def cards(doc):
               "The year marks the start of each sample. One count means the history starts in 2000 or later. "
               "The calendar comparison starts on 24 December or the next session within seven days "
               "in each prior year. † marks an age or count that relies on at least one daily range estimated from closing moves.", "",
+              "Gold, silver and copper futures use raw front closes for moves, keeping the carry at switches. [The earlier adjustment](primary_before_after.md) is a check. "
+              "Brent stays adjusted. The class warning flags Brent windows crossing a removed gap greater than 3% in either direction.", "",
               "[All cards](card_index.md) · [Silver detail](silver.md) · [Full data](today.json) · [Ten checks](card_checks.md) · [Market sources](data_sources.csv) · [Study](verdict.md)", ""]
     return "\n".join(lines)
 

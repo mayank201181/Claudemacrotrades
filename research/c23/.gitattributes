@@ -1,0 +1,5 @@
+# Keep the review focused on the protocol, code and conclusions.
+*.csv linguist-generated=true
+*.csv.gz linguist-generated=true
+today.json linguist-generated=true
+card_dates.md linguist-generated=true

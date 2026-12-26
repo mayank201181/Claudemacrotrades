@@ -34,6 +34,7 @@ from technicals.feeds import FUTURES, fx_closed
 DAY = pd.Timestamp(AS_OF)
 COLUMNS = ['close', 'high', 'low', 'value', 'clock', 'segment']
 YAHOO = 'https://query1.finance.yahoo.com/v8/finance/chart/'
+RAW_FRONT = {'SILVER_FUT', 'GOLD_FUT', 'COPPER'}
 METALS = {'XAUUSD', 'XAGUSD', 'SILVER_FUT', 'GOLD_FUT', 'COPPER', 'GLD', 'CPER'}
 ENERGY = {'WTI', 'BRENT', 'NATGAS', 'USO'}
 ASIA = set('N225 ASX200 KOSPI NIFTY TAIEX SET STI HSI HSCEI HSTECH CSI300 FTXIN9 JP10Y AU10Y'.split())
@@ -81,6 +82,18 @@ def empty():
     return pd.DataFrame(index=pd.DatetimeIndex([]), columns=COLUMNS, dtype=float)
 
 
+def move_basis(symbol, x):
+    """Owner correction dated 26 Dec 2026. Keep the original additive path for checks.
+
+    Never discard the close-to-open move on a guessed metals switch date.
+    The price of retaining it is the term spread at actual front switches.
+    """
+    if symbol in RAW_FRONT:
+        x['value_adjusted'] = x.value
+        x['value'] = x.close
+    return x
+
+
 def store(symbol, frame, source, notes, urls, *, issue=''):
     item = universe()[symbol]
     cls, group, session = classify(symbol, item)
@@ -111,6 +124,9 @@ def store(symbol, frame, source, notes, urls, *, issue=''):
     digest = ''
     basis = ''
     if status == 'use':
+        x = move_basis(symbol, x)
+        if symbol in RAW_FRONT:
+            notes = 'Raw front for moves and volatility, including carry. Adjusted check only. ' + notes
         basis = segments.report(symbol, x, source)
         BARS.mkdir(parents=True, exist_ok=True)
         path = BARS / f'{symbol}.csv'
@@ -231,7 +247,8 @@ def _read_curve(url):
 
 def _expiry_days(symbol, idx):
     """Expected last day of the outgoing leg, based on the exchange calendar.
-    Outside EIA history we drop the entire estimated switch-night gap.
+    The adjusted path removes the switch-night gap outside EIA history.
+    For metal futures this path is a comparison only.
     """
     if symbol in ('WTI', 'NATGAS'):
         return markets._rolls(symbol, idx)

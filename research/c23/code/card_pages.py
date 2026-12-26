@@ -22,7 +22,7 @@ def signed(x):
     return f"{x:+.2f}".replace("-", "−") if abs(x) >= .005 else "0.00"
 
 
-def date_row(obs):
+def date_row(obs, show_check=False):
     u = obs["regime"] or obs["last_inside_regime"]
     vix = u["vix"]
     if (u["vix_source"] or "").startswith("VXO"):
@@ -36,14 +36,22 @@ def date_row(obs):
     entry = f'{obs["entry"]} ({obs["entry_age"]})' if obs["entry"] else "—"
     record = {True: "Yes", False: "No", None: "—"}[obs["record_held_60"]]
     moves = [signed(obs["moves"][str(k)]) for k in (2, 5, 10, 20)]
+    if obs.get("brent_switch_flag"):
+        feed += " ⚠"
+    old = obs.get("moves_adjusted_check")
+    if show_check:
+        moves.append(" / ".join(signed(old[str(k)]) for k in (2, 5, 10, 20)) if old else "—")
     return "| "+" | ".join([feed, obs["start"], entry, obs["end"], obs["confirmed_on"],
                             str(obs["length"]), *moves, vix, dollar, curve, record])+" |"
 
 
 def tabulate(out, rows):
-    out.extend(["| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | VIX | Basket / DXY | Curve / change | Held 60 |",
-                "|---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---|---|"])
-    out.extend(date_row(r) for r in sorted(rows, key=lambda r: r["start"], reverse=True))
+    check = any("moves_adjusted_check" in r for r in rows)
+    comparison = " Adjusted check 2 / 5 / 10 / 20 |" if check else ""
+    out.extend(["| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d |"
+                + comparison + " VIX | Basket / DXY | Curve / change | Held 60 |",
+                "|---|---|---|---|---|---:|---:|---:|---:|---:|" + ("---:|" if check else "") + "---|---|---|---|"])
+    out.extend(date_row(r, check) for r in sorted(rows, key=lambda r: r["start"], reverse=True))
     out.append("")
 
 
@@ -51,8 +59,9 @@ def build():
     doc = json.loads((ROOT/"today.json").read_text())
     cards = doc["markets"]
     head = ["# Card index · 24 December 2026", "",
-            "Choose an age to see the underlying dates. **Show** uses only 252-session rarity at half ATR. A shorter price window or oscillator alone cannot qualify. For the other markets the table shows the first active clock on the card. The counts refer to that clock at half ATR.", "",
+            "Choose an age to see the underlying dates. **Show** uses only 252-session rarity at half ATR. A shorter price window or oscillator alone cannot qualify. For the other markets the table shows the first active clock on the card. The counts refer to that clock at half ATR. The market name opens the two groups and context, while the age opens the dates.", "",
             "Day / outside gives elapsed sessions and the number outside the zone. **Shorter** is the share of previous completed stays that ended sooner. A tie counts as reaching the age. † marks an estimated range somewhere in the count or current age. An oscillator-only signal uses its own clock independently of the exit margin.", "",
+            "⚠ marks a [large removed Brent gap](brent_switches.csv) in a comparison. On these cards that exposure is confined to the commodity class. Metal futures use raw fronts, with the old adjustment alongside in the date lists.", "",
             "Each row shows the first available year. Since 2000 keeps the later start where applicable. Source codes resolve in the [dated segments](source_segments.csv). [Top ten and silver](cards.md) · [Snapshot](today.json) · [Study](verdict.md)", "",
             "| Market | Show | Clock | Side | Day / outside | 1 ATR day / outside | Start and feed | Shorter | Since 2000 |",
             "|---|---|---:|---|---:|---:|---|---:|---:|"]
@@ -64,7 +73,11 @@ def build():
             txt = f'{v["age"]} / {v["closes_outside"]}'+("†" if v["proxy_used"] else "")
             return f"[{txt}]({link(m,wide)})"
         src = str(g["start_year"])+" · "+" → ".join(g["sources"])
-        title = f'**{m}**' if r["interesting"] == "yes" else m
+        title = f'[{m}](card_groups.md#{m.lower()})'
+        if r["interesting"] == "yes":
+            title = "**"+title+"**"
+        if r.get("brent_warning"):
+            title += " [⚠](brent_switches.csv)"
         head.append("| "+" | ".join([title, r["interesting"], r["past_signal"].upper(), r["side"],
                                      age(r), age(r["one_margin"], True), src, count(g), count(r["since_2000"]["groups"])])+" |")
     (ROOT/"card_index.md").write_text("\n".join(head)+"\n")
@@ -75,6 +88,7 @@ def build():
         out = [f"# Earlier cases · {title} · 24 December 2026", "",
                f"[All cards]({prefix}card_index.md) · [Sources and years]({prefix}source_segments.csv) · [Regime timing]({prefix}evidence_sources.md) · [Full data]({prefix}today.json)", "",
                "Every earlier completed stay reaching the current age on the selected side, newest first. The first eligible date is inside the zone at or after that age. All changes are signed from this close, in the unit beside the market. A dash means unavailable. † marks proxy use. Held 60 asks whether the record held for 60 sessions after the last inside close.", "",
+               f"Gold, silver and copper use raw front changes including carry. The adjusted check gives the earlier estimate on the same dates. ⚠ flags an estimated [Brent gap over 3%]({prefix}brent_switches.csv). Class warnings do not change any own-market count.", "",
                "Regime tags are the available observations at entry. The two dollar columns show our dollar basket and DXY, with differences in bold. The curve column gives the band and the 63-session change. A previously shorter stay has no eligible date. If none qualified, the five longest examples show the regime at the last inside close and no subsequent moves from a hypothetical entry.", ""]
         for r in cards:
             m = r["market"]
@@ -86,9 +100,11 @@ def build():
             other_name = "0.5 ATR" if check else "1 ATR"
             alt = f" · [{other_name}]({other}#{m.lower()})" if r["one_margin"].get("age") else ""
             out += [f"## {m}", "",
-                    f'**{panel["past_signal"].upper()} {panel["side"]} · day {panel["age"]} · {panel["closes_outside"]} outside · moves in {g["unit"]}**{alt} · [Index]({prefix}card_index.md)', "",
+                    f'**{panel["past_signal"].upper()} {panel["side"]} · day {panel["age"]} · {panel["closes_outside"]} outside · moves in {g["unit"]}** · [Groups and context](card_groups.md#{m.lower()}){alt} · [Index]({prefix}card_index.md)', "",
                     f'{g["start_year"]} · {" → ".join(g["sources"])}. Shorter {count(g)}. Since 2000 or start, shorter {count(panel["since_2000"]["groups"])}. '
                     + ("All earlier matches appear below." if panel["past_basis"] == "reached_age" else "No earlier match. Longest prior stays below."), ""]
+            if r.get("brent_warning"):
+                out += ["⚠ "+r["brent_warning"], ""]
             if panel["past"]:
                 tabulate(out, panel["past"])
             if panel["relatives"]:
