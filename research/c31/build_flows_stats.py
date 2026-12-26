@@ -103,7 +103,7 @@ def payload(state, lines, panel):
                    "tab_long": "13 weeks, separately supplied"},
         "prices": {k: {"through": t.last, "from": t.first,
                        "age_days": int(cut - t.d[-1]), "round_trip": t.cost}
-                   for k, t in panel.items() if any(k in ln.home or k == ln.reference for ln in lines.values())},
+                   for k, t in sorted(panel.items()) if any(k in ln.home or k == ln.reference for ln in lines.values())},
         "lines": {}
     }
     now = pd.Timestamp(state["built_at"]).tz_convert("Asia/Singapore").to_pydatetime()

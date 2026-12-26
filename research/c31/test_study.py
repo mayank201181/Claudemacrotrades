@@ -401,3 +401,13 @@ def test_negative_tail_is_required_for_divergent_sales():
     x=list(screens(d,{"USDKRW":fake("USDKRW")},{}))
     assert d.tail("sell",10).any()
     assert not any(s.mask.any() for s in x if s.family=="divergence" and s.direction=="sell")
+
+
+
+def test_compact_payload_order_ignores_unrelated_universe():
+    multi = {k:fake(k) for k in ("KR10", "USDKRW", "KOSPI")}
+    small = {k:multi[k] for k in ("KOSPI","USDKRW","KR10")}
+    state = {"built_at":"2017-12-12T13:00:00+00:00"}
+    study = {**multi, "N225":fake("N225")}
+    flow = {KR:line()}
+    assert json.dumps(payload(state, flow, study)) == json.dumps(payload(state,flow,small))
