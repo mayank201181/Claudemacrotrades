@@ -106,5 +106,7 @@
     box.querySelectorAll('[data-part]').forEach((x) => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
     box.querySelectorAll('[data-part-body]').forEach((x) => { x.hidden = x.dataset.partBody !== b.dataset.part; });
   });
-  window.MacroDeskThemes = { split, ages, bare, name, plain, unlabel, parts, peek };
+  // The tab he is reading, for a reload of the same visit (place.js).
+  const keep = (v) => { if (v?.key) kept = { key: v.key, part: v.part }; return kept; };
+  window.MacroDeskThemes = { split, ages, bare, name, plain, unlabel, parts, peek, keep };
 })();
