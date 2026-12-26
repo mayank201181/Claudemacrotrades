@@ -1,0 +1,170 @@
+series,source,time_utc,reason
+headline_y,FF,2009-11-18 12:30:00+00:00,"same release as CPI m/m, use 08:30 ET"
+headline_y,FF,2009-12-16 12:30:00+00:00,"same release as CPI m/m, use 08:30 ET"
+pce_m,FF,2012-10-29 12:32:00+00:00,"irregular FF clock retained, do not force five-minute event window"
+pce_m,FF,2019-03-01 13:30:00+00:00,explicit reference month 2018-12 from shutdown calendar
+pce_m,FF,2019-03-29 12:30:00+00:00,explicit reference month 2019-01 from shutdown calendar
+pce_m,FF,2019-04-29 12:30:00+00:00,explicit reference month 2019-03 from shutdown calendar
+ny,FF,2019-10-14 20:00:00+00:00,"Empire October holiday, C19 issue-day check 15 Oct"
+gdp,FF,2020-04-29 12:32:00+00:00,"08:30 ET per both dated calendar mirrors, FF stamped 08:32"
+headline_y,FF,2021-03-10 12:30:00+00:00,"same release as CPI m/m, use 08:30 ET"
+headline_y,FF,2022-03-10 12:30:00+00:00,"same release as CPI m/m, use 08:30 ET"
+ppi,FF,2025-11-25 13:30:00+00:00,explicit reference month 2025-09 from shutdown calendar
+import,FF,2025-12-03 13:30:00+00:00,explicit reference month 2025-09 from shutdown calendar
+pce_m,FF,2025-12-05 15:00:00+00:00,explicit reference month 2025-09 from shutdown calendar
+gdp,FF,2025-12-23 13:30:00+00:00,"first Q3 release after shutdown, not a second estimate"
+ppi,FF,2026-01-14 13:30:00+00:00,explicit reference month 2025-11 from shutdown calendar
+import,FF,2026-01-15 13:30:00+00:00,explicit reference month 2025-11 from shutdown calendar
+pce_m,FF,2026-01-22 15:00:00+00:00,explicit reference month 2025-11 from shutdown calendar
+import,FF,2026-02-10 13:30:00+00:00,explicit reference month 2025-12 from shutdown calendar
+pce_m,FF,2026-02-20 13:30:00+00:00,explicit reference month 2025-12 from shutdown calendar
+import,FF,2026-03-05 13:30:00+00:00,explicit reference month 2026-01 from shutdown calendar
+pce_m,FF,2026-03-13 12:30:00+00:00,explicit reference month 2026-01 from shutdown calendar
+pce_m,FF,2026-04-09 12:30:00+00:00,explicit reference month 2026-02 from shutdown calendar
+pce_y,XAU,2012-01-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-01-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-01-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-02-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-02-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-02-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-03-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-03-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-03-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-04-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-04-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-04-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-05-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-05-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-05-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-06-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-06-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-06-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-07-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-07-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-07-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-08-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-08-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-08-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-09-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-09-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-09-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-10-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-10-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-10-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-11-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-11-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-11-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2012-12-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2012-12-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2012-12-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-01-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-01-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-01-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-02-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-02-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-02-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-03-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-03-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-03-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-04-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-04-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-04-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-05-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-05-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-05-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-06-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-06-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-06-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-07-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-07-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-07-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-08-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-08-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-08-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-09-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-09-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-09-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-10-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-10-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-10-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-11-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-11-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-11-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2013-12-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2013-12-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2013-12-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2014-01-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2014-01-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2014-02-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2014-02-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2014-03-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2014-03-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2014-04-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2014-04-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2014-05-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2014-05-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2014-06-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2014-06-01 09:00:00+00:00,excluded non-release clock or placeholder
+pce_y,XAU,2014-07-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2014-07-01 09:00:00+00:00,excluded non-release clock or placeholder
+phl_paid,XAU,2014-08-01 09:00:00+00:00,excluded non-release clock or placeholder
+ism_m,XAU,2015-08-03 13:25:00+00:00,excluded non-release clock or placeholder
+ism_s,XAU,2017-09-06 14:00:00+00:00,"excluded ISM Non-Manufacturing Prices  (Jan) whose period 01 differs from 2017-08, check simultaneous releases"
+pce_m,XAU,2019-03-01 13:30:00+00:00,explicit reference month 2018-12 from shutdown calendar
+pce_y,XAU,2019-03-01 13:30:00+00:00,explicit reference month 2018-12 from shutdown calendar
+pce_m,XAU,2019-03-29 12:30:00+00:00,explicit reference month 2019-01 from shutdown calendar
+pce_y,XAU,2019-03-29 12:30:00+00:00,explicit reference month 2019-01 from shutdown calendar
+pce_m,XAU,2019-04-29 12:30:00+00:00,"excluded Core PCE Price Index (MoM)  (Feb) whose period 02 differs from 2019-03, check simultaneous releases"
+pce_m,XAU,2019-04-29 12:30:00+00:00,explicit reference month 2019-03 from shutdown calendar
+pce_y,XAU,2019-04-29 12:30:00+00:00,"excluded Core PCE Price Index (YoY)  (Feb) whose period 02 differs from 2019-03, check simultaneous releases"
+pce_y,XAU,2019-04-29 12:30:00+00:00,explicit reference month 2019-03 from shutdown calendar
+pce_m,XAU,2021-03-26 13:30:00+00:00,"DST error, use common Personal Income and Outlays m/m FF clock 08:30 ET"
+pce_y,XAU,2021-03-26 13:30:00+00:00,"DST error, use common Personal Income and Outlays m/m FF clock 08:30 ET"
+ppi,XAU,2025-11-25 13:30:00+00:00,explicit reference month 2025-09 from shutdown calendar
+import,XAU,2025-12-03 13:30:00+00:00,explicit reference month 2025-09 from shutdown calendar
+pce_m,XAU,2025-12-05 15:00:00+00:00,explicit reference month 2025-09 from shutdown calendar
+pce_y,XAU,2025-12-05 15:00:00+00:00,explicit reference month 2025-09 from shutdown calendar
+ppi,XAU,2026-01-14 13:30:00+00:00,explicit reference month 2025-11 from shutdown calendar
+ppi,XAU,2026-01-14 13:30:00+00:00,"excluded Core PPI (MoM)  (Oct) whose period 10 differs from 2025-11, check simultaneous releases"
+import,XAU,2026-01-15 13:30:00+00:00,explicit reference month 2025-11 from shutdown calendar
+pce_m,XAU,2026-01-22 15:00:00+00:00,explicit reference month 2025-11 from shutdown calendar
+pce_m,XAU,2026-01-22 15:00:00+00:00,"excluded Core PCE Price Index (MoM)  (Oct) whose period 10 differs from 2025-11, check simultaneous releases"
+pce_y,XAU,2026-01-22 15:00:00+00:00,explicit reference month 2025-11 from shutdown calendar
+pce_y,XAU,2026-01-22 15:00:00+00:00,"excluded Core PCE Price Index (YoY)  (Oct) whose period 10 differs from 2025-11, check simultaneous releases"
+import,XAU,2026-02-10 13:30:00+00:00,explicit reference month 2025-12 from shutdown calendar
+pce_m,XAU,2026-02-20 13:30:00+00:00,explicit reference month 2025-12 from shutdown calendar
+pce_y,XAU,2026-02-20 13:30:00+00:00,explicit reference month 2025-12 from shutdown calendar
+import,XAU,2026-03-05 13:30:00+00:00,explicit reference month 2026-01 from shutdown calendar
+pce_m,XAU,2026-03-13 12:30:00+00:00,explicit reference month 2026-01 from shutdown calendar
+pce_y,XAU,2026-03-13 12:30:00+00:00,explicit reference month 2026-01 from shutdown calendar
+pce_m,XAU,2026-04-09 12:30:00+00:00,explicit reference month 2026-02 from shutdown calendar
+pce_y,XAU,2026-04-09 12:30:00+00:00,explicit reference month 2026-02 from shutdown calendar
+ism_m,Investing,2015-08-03 13:25:00+00:00,excluded non-release clock or placeholder
+ism_s,Investing,2017-09-06 14:00:00+00:00,"excluded ISM Non-Manufacturing Prices (Jan) whose period 01 differs from 2017-08, check simultaneous releases"
+pce_m,Investing,2019-03-01 13:30:00+00:00,explicit reference month 2018-12 from shutdown calendar
+pce_y,Investing,2019-03-01 13:30:00+00:00,explicit reference month 2018-12 from shutdown calendar
+pce_y,Investing,2019-03-29 12:30:00+00:00,explicit reference month 2019-01 from shutdown calendar
+pce_m,Investing,2019-03-29 12:30:00+00:00,explicit reference month 2019-01 from shutdown calendar
+pce_m,Investing,2019-04-29 12:30:00+00:00,explicit reference month 2019-03 from shutdown calendar
+pce_y,Investing,2019-04-29 12:30:00+00:00,"excluded Core PCE Price Index (YoY) (Feb) whose period 02 differs from 2019-03, check simultaneous releases"
+pce_m,Investing,2019-04-29 12:30:00+00:00,"excluded Core PCE Price Index (MoM) (Feb) whose period 02 differs from 2019-03, check simultaneous releases"
+pce_y,Investing,2019-04-29 12:30:00+00:00,explicit reference month 2019-03 from shutdown calendar
+pce_m,Investing,2021-03-26 13:30:00+00:00,"DST error, use common Personal Income and Outlays m/m FF clock 08:30 ET"
+pce_y,Investing,2021-03-26 13:30:00+00:00,"DST error, use common Personal Income and Outlays m/m FF clock 08:30 ET"
+import,TV,2026-06-16 12:30:00+00:00,"2026-05 minus FF actual -0.1, time +0 min. Keep source order"
+import,TV,2026-07-17 12:30:00+00:00,"2026-06 minus FF actual -0.6, time +0 min. Keep source order"
+import,TV,2026-08-18 12:30:00+00:00,"2026-07 minus FF actual +0.1, time +0 min. Keep source order"
+import,TV,2026-09-16 12:30:00+00:00,"2026-08 minus FF actual -0.2, time +0 min. Keep source order"
+import,TV,2026-10-16 12:30:00+00:00,"2026-09 minus FF actual -0.1, time +0 min. Keep source order"
+pce_m,XAU,2012-10-29 12:30:00+00:00,"2012-09 minus FF actual +0, time -2 min. Keep source order"
+pce_m,TV,2026-08-26 12:30:00+00:00,"2026-07 minus FF actual -0.1, time +0 min. Keep source order"
+pce_m,TV,2026-09-30 12:30:00+00:00,"2026-08 minus FF actual +0.1, time +0 min. Keep source order"
+pce_m,TV,2026-10-29 12:30:00+00:00,"2026-09 minus FF actual +0.1, time +0 min. Keep source order"
+pce_y,XAU,2026-06-25 12:30:00+00:00,"2026-05 minus TV actual +0.2, time +0 min. Keep source order"
+ppi,XAU,2021-04-09 12:30:00+00:00,"2021-03 minus FF actual +0, time -26 min. Keep source order"
+ppi,Investing,2021-04-09 12:30:00+00:00,"2021-03 minus FF actual +0, time -26 min. Keep source order"
+ppi,TV,2026-06-11 12:30:00+00:00,"2026-05 minus FF actual -0.4, time +0 min. Keep source order"
+ppi,TV,2026-07-15 12:30:00+00:00,"2026-06 minus FF actual +0.2, time +0 min. Keep source order"
+ppi,TV,2026-08-13 12:30:00+00:00,"2026-07 minus FF actual +0.1, time +0 min. Keep source order"
+ppi,TV,2026-10-15 12:30:00+00:00,"2026-09 minus FF actual +0.1, time +0 min. Keep source order"
+ppi,TV,2026-11-13 13:30:00+00:00,"2026-10 minus FF actual -0.3, time +0 min. Keep source order"

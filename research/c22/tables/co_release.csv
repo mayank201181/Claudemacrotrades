@@ -1,0 +1,120 @@
+release,other,asset,condition,result,n,median,mean,positive
+core_m,headline_m,TU,other against call,exact,8,-1.7966876429,-3.59258532545,2
+core_m,headline_m,TU,other against call,right,3,-0.367107195302,0.590976559873,1
+core_m,headline_m,TU,other against call,wrong,21,-3.56226845255,-5.46918424132,3
+core_m,headline_m,TU,other exact,exact,18,-0.738486866234,-0.592979728934,7
+core_m,headline_m,TU,other exact,right,17,1.41984949595,1.42659380806,12
+core_m,headline_m,TU,other exact,wrong,4,-3.82774811675,-3.42225186664,1
+core_m,headline_m,TU,other supports call,exact,6,2.00636658572,3.99983841918,5
+core_m,headline_m,TU,other supports call,right,22,1.82372097803,6.00261456152,15
+core_m,headline_m,TY,other against call,exact,8,-1.2336540834,-5.57038863826,3
+core_m,headline_m,TY,other against call,right,3,-1.26358352287,-0.0930336697567,1
+core_m,headline_m,TY,other against call,wrong,21,-14.7112909158,-15.5367781734,5
+core_m,headline_m,TY,other exact,exact,18,-1.97836982326,-1.9593230124,8
+core_m,headline_m,TY,other exact,right,17,8.27520983568,6.52975485873,11
+core_m,headline_m,TY,other exact,wrong,4,-13.2329988321,-13.9716728217,1
+core_m,headline_m,TY,other supports call,exact,6,11.3436449596,13.8176237722,4
+core_m,headline_m,TY,other supports call,right,22,5.348310055,19.9735253251,14
+core_m,headline_m,DX,other against call,exact,8,-4.28402611743,-5.84887378354,4
+core_m,headline_m,DX,other against call,right,3,-13.9816684791,-1.7599808193,1
+core_m,headline_m,DX,other against call,wrong,21,-6.36739891754,-13.4260781838,7
+core_m,headline_m,DX,other exact,exact,18,0.864911238196,-1.87012292092,9
+core_m,headline_m,DX,other exact,right,17,6.80440430533,3.51940414618,10
+core_m,headline_m,DX,other exact,wrong,4,-16.3429147313,-27.4753300749,0
+core_m,headline_m,DX,other supports call,exact,6,4.24839430071,8.30219978582,3
+core_m,headline_m,DX,other supports call,right,22,14.6144140224,23.5575367119,18
+core_m,headline_m,USDJPY,other against call,exact,8,-0.936853129435,-3.83021271436,4
+core_m,headline_m,USDJPY,other against call,right,3,-2.0692012883,-1.54420395737,1
+core_m,headline_m,USDJPY,other against call,wrong,22,-12.4938139503,-20.6977121731,8
+core_m,headline_m,USDJPY,other exact,exact,18,-0.588133845055,-1.16947478726,9
+core_m,headline_m,USDJPY,other exact,right,18,2.80193441142,4.3154289958,13
+core_m,headline_m,USDJPY,other exact,wrong,5,-4.8304242413,-19.2811797956,2
+core_m,headline_m,USDJPY,other supports call,exact,6,10.9870639144,10.4832774399,4
+core_m,headline_m,USDJPY,other supports call,right,22,9.48180467098,25.1848900178,15
+core_m,headline_m,SP500,other against call,exact,8,-1.9156135674,-7.10817640267,4
+core_m,headline_m,SP500,other against call,right,3,16.1150600154,12.6771769921,3
+core_m,headline_m,SP500,other against call,wrong,21,-14.5975280607,-27.3372729353,5
+core_m,headline_m,SP500,other exact,exact,18,0.42701084672,8.6497666194,9
+core_m,headline_m,SP500,other exact,right,18,5.96170954833,2.28673961814,14
+core_m,headline_m,SP500,other exact,wrong,5,-5.21360657408,-4.08438965432,2
+core_m,headline_m,SP500,other supports call,exact,6,15.5683093398,15.4286190019,6
+core_m,headline_m,SP500,other supports call,right,22,13.4375971103,46.013378491,21
+headline_m,core_m,TU,other against call,exact,9,-1.45507457257,-2.28338966565,1
+headline_m,core_m,TU,other against call,right,3,0.367107195302,-0.590976559873,2
+headline_m,core_m,TU,other against call,wrong,22,-2.49176526664,-9.30944206258,3
+headline_m,core_m,TU,other exact,exact,15,0.353769413097,0.0201462973635,8
+headline_m,core_m,TU,other exact,right,15,1.87125269461,2.66582010613,11
+headline_m,core_m,TU,other exact,wrong,2,-10.1587305618,-10.1587305618,1
+headline_m,core_m,TU,other supports call,exact,8,0.354019895919,0.289729599221,4
+headline_m,core_m,TU,other supports call,right,19,3.60984766443,7.99183152212,14
+headline_m,core_m,TY,other against call,exact,9,-7.27184583687,-9.78312343347,2
+headline_m,core_m,TY,other against call,right,3,1.26358352287,0.0930336697567,2
+headline_m,core_m,TY,other against call,wrong,22,-16.9262206727,-27.1054160118,6
+headline_m,core_m,TY,other exact,exact,15,3.84418247053,3.23596111132,9
+headline_m,core_m,TY,other exact,right,15,2.46730816679,8.26168408185,9
+headline_m,core_m,TY,other exact,wrong,2,-17.4746212673,-17.4746212673,1
+headline_m,core_m,TY,other supports call,exact,8,3.45323590607,1.48057489183,4
+headline_m,core_m,TY,other supports call,right,19,11.9189511323,22.353287474,13
+headline_m,core_m,DX,other against call,exact,9,-3.08689612595,-2.91158444102,2
+headline_m,core_m,DX,other against call,right,3,13.9816684791,1.7599808193,2
+headline_m,core_m,DX,other against call,wrong,21,-14.926909615,-29.6125118801,4
+headline_m,core_m,DX,other exact,exact,15,-4.8288442966,-2.4742558874,4
+headline_m,core_m,DX,other exact,right,15,7.92686149131,9.12130077512,10
+headline_m,core_m,DX,other exact,wrong,2,-11.2322215047,-11.2322215047,1
+headline_m,core_m,DX,other supports call,exact,8,1.2836210457,-0.12735210213,4
+headline_m,core_m,DX,other supports call,right,19,11.9257492482,21.8237158024,14
+headline_m,core_m,USDJPY,other against call,exact,11,-5.90527931971,-9.69853762135,3
+headline_m,core_m,USDJPY,other against call,right,3,2.0692012883,1.54420395737,2
+headline_m,core_m,USDJPY,other against call,wrong,23,-17.2611633632,-32.4238656526,5
+headline_m,core_m,USDJPY,other exact,exact,15,10.0635202009,1.54657070538,8
+headline_m,core_m,USDJPY,other exact,right,15,5.22236498529,6.3769436301,8
+headline_m,core_m,USDJPY,other exact,wrong,2,-16.8446012352,-16.8446012352,1
+headline_m,core_m,USDJPY,other supports call,exact,8,1.45570757158,-1.07865608714,5
+headline_m,core_m,USDJPY,other supports call,right,20,9.48180467098,24.9509049034,12
+headline_m,core_m,SP500,other against call,exact,10,-5.63701223296,-6.91119726541,1
+headline_m,core_m,SP500,other against call,right,3,-16.1150600154,-12.6771769921,0
+headline_m,core_m,SP500,other against call,wrong,22,-22.878940289,-58.4079839276,2
+headline_m,core_m,SP500,other exact,exact,15,-4.22658734771,-1.89731802422,5
+headline_m,core_m,SP500,other exact,right,15,10.1782317431,15.0419243759,11
+headline_m,core_m,SP500,other exact,wrong,2,-7.644270586,-7.644270586,1
+headline_m,core_m,SP500,other supports call,exact,8,10.4343952678,7.87565490001,5
+headline_m,core_m,SP500,other supports call,right,19,19.4855119932,56.9034766608,18
+pce_m,gdp,TU,no other,exact,56,0,0.0565175740209,27
+pce_m,gdp,TU,no other,right,16,0,1.40101010382,6
+pce_m,gdp,TU,no other,wrong,21,-0.353932186593,-0.678698401215,8
+pce_m,gdp,TU,other supports call,wrong,1,-2.62083462629,-2.62083462629,0
+pce_m,gdp,TY,no other,exact,56,-1.22870298384,-0.813831860573,24
+pce_m,gdp,TY,no other,right,16,-2.42201608812,3.11496551533,6
+pce_m,gdp,TY,no other,wrong,21,2.60078023407,-0.53680127617,12
+pce_m,gdp,TY,other supports call,wrong,1,-6.9098949696,-6.9098949696,0
+pce_m,gdp,DX,no other,exact,55,0.543212559074,0.758763248575,28
+pce_m,gdp,DX,no other,right,16,0.896982271395,-0.491993984395,8
+pce_m,gdp,DX,no other,wrong,21,-3.49772647779,-4.18300273627,9
+pce_m,gdp,DX,other supports call,wrong,1,-6.13747954173,-6.13747954173,0
+pce_m,gdp,USDJPY,no other,exact,58,0.734701301592,-0.151863575033,32
+pce_m,gdp,USDJPY,no other,right,16,0.765352151743,1.29865985933,8
+pce_m,gdp,USDJPY,no other,wrong,21,3.38527218529,-1.32762755823,11
+pce_m,gdp,USDJPY,other supports call,exact,1,-8.87147215379,-8.87147215379,0
+pce_m,gdp,USDJPY,other supports call,wrong,1,-16.2407759482,-16.2407759482,0
+pce_m,gdp,SP500,no other,exact,58,1.78484391449,0.792159435669,32
+pce_m,gdp,SP500,no other,right,15,7.06393534241,12.0597271449,12
+pce_m,gdp,SP500,no other,wrong,21,-10.4171756291,-9.36474451545,5
+pce_m,gdp,SP500,other supports call,exact,1,-7.68110770626,-7.68110770626,0
+pce_m,gdp,SP500,other supports call,wrong,1,-21.3462382283,-21.3462382283,0
+gdp,pce_m,TU,no other,exact,1,0.361559042592,0.361559042592,1
+gdp,pce_m,TU,no other,right,16,-0.891172032319,-1.75368139226,5
+gdp,pce_m,TU,no other,wrong,8,-0.360516259284,-0.882342011651,3
+gdp,pce_m,TY,no other,exact,1,-3.57227911407,-3.57227911407,0
+gdp,pce_m,TY,no other,right,16,-6.84373776826,-7.04610194354,4
+gdp,pce_m,TY,no other,wrong,8,-0.024890380255,-1.14533760825,4
+gdp,pce_m,DX,no other,exact,1,0,0,0
+gdp,pce_m,DX,no other,right,16,-0.738588802995,0.738971879756,7
+gdp,pce_m,DX,no other,wrong,8,-7.30591095487,-7.76462909608,2
+gdp,pce_m,USDJPY,no other,exact,1,-5.42090078833,-5.42090078833,0
+gdp,pce_m,USDJPY,no other,right,16,-1.59354115763,3.24329261602,8
+gdp,pce_m,USDJPY,no other,wrong,8,-2.14882611351,-3.86582620709,3
+gdp,pce_m,USDJPY,other exact,right,1,-8.87147215379,-8.87147215379,0
+gdp,pce_m,SP500,no other,exact,1,-4.47295706761,-4.47295706761,0
+gdp,pce_m,SP500,no other,right,16,3.61429747613,8.98545475834,11
+gdp,pce_m,SP500,no other,wrong,8,-0.61518067998,18.5355289624,4
+gdp,pce_m,SP500,other exact,right,1,7.68110770626,7.68110770626,1

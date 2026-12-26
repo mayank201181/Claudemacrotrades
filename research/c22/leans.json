@@ -1,0 +1,4214 @@
+[
+  {
+    "release": "headline_m",
+    "name": "Headline CPI m/m",
+    "time_utc": "2027-01-13T13:30:00Z",
+    "time_sgt": "2027-01-13T21:30:00+08:00",
+    "period": "2026-12",
+    "consensus": null,
+    "source": "TV blank",
+    "survey_utc": null,
+    "snapshot": "TradingView recheck 2026-12-26T09:58:21Z",
+    "last_first": -0.1,
+    "last_period": "2026-11",
+    "last_release_utc": "2026-12-10T13:30:00Z",
+    "as_of": "2026-12-26T15:52:51Z",
+    "reference": "cleveland",
+    "grade": "C",
+    "market": {
+      "units": "Oriented price bp, UST2 UST10 and TNX in yield bp. cc is close to close.",
+      "priced": "No current survey. Historical drift is descriptive only.",
+      "TY_prior_close_proxy": {
+        "n": 91,
+        "aligned": 35,
+        "median_bp": -2.78667967117
+      },
+      "history": {
+        "DX": {
+          "exact": {
+            "m30": {
+              "n": 32,
+              "median": -3.95787021127
+            },
+            "m60": {
+              "n": 32,
+              "median": -2.52680035655
+            },
+            "eod": {
+              "n": 32,
+              "median": -7.34244776338
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 37,
+              "median": 9.49836746809
+            },
+            "m60": {
+              "n": 37,
+              "median": 8.45531892406
+            },
+            "eod": {
+              "n": 37,
+              "median": 7.61344025987
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 23,
+              "median": -14.926909615
+            },
+            "m60": {
+              "n": 23,
+              "median": -16.131033627
+            },
+            "eod": {
+              "n": 23,
+              "median": -14.5674002393
+            }
+          }
+        },
+        "DXY": {
+          "right": {
+            "m30": {
+              "n": 5,
+              "median": 13.2941538329
+            },
+            "m60": {
+              "n": 5,
+              "median": 11.5991393824
+            },
+            "eod": {
+              "n": 5,
+              "median": 37.1537150133
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 2,
+              "median": -30.8806015621
+            },
+            "m60": {
+              "n": 2,
+              "median": -23.1777954655
+            },
+            "eod": {
+              "n": 2,
+              "median": -20.6981982199
+            }
+          }
+        },
+        "DXY_cash": {
+          "exact": {
+            "cc": {
+              "n": 34,
+              "median": -9.6752311622
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 37,
+              "median": -5.14885923264
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 24,
+              "median": -29.2486704712
+            }
+          }
+        },
+        "DollarCFD": {
+          "exact": {
+            "m30": {
+              "n": 24,
+              "median": -5.40525751277
+            },
+            "m60": {
+              "n": 24,
+              "median": -3.85650449753
+            },
+            "eod": {
+              "n": 23,
+              "median": -18.9168071719
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 22,
+              "median": 8.64729303167
+            },
+            "m60": {
+              "n": 22,
+              "median": 9.1508783066
+            },
+            "eod": {
+              "n": 22,
+              "median": 11.064571371
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 20,
+              "median": -19.6091371465
+            },
+            "m60": {
+              "n": 20,
+              "median": -21.6324534908
+            },
+            "eod": {
+              "n": 19,
+              "median": -46.3327299913
+            }
+          }
+        },
+        "ES": {
+          "exact": {
+            "m30": {
+              "n": 22,
+              "median": -6.46603940487
+            },
+            "m60": {
+              "n": 22,
+              "median": -4.9301301556
+            },
+            "eod": {
+              "n": 22,
+              "median": 3.26238985038
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 26,
+              "median": 20.1607080986
+            },
+            "m60": {
+              "n": 26,
+              "median": 6.59043056576
+            },
+            "eod": {
+              "n": 26,
+              "median": 2.34108111091
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 20,
+              "median": -35.3601107327
+            },
+            "m60": {
+              "n": 20,
+              "median": -27.9007454352
+            },
+            "eod": {
+              "n": 20,
+              "median": -38.7140626273
+            }
+          }
+        },
+        "SP500": {
+          "exact": {
+            "m30": {
+              "n": 33,
+              "median": -4.22658734771
+            },
+            "m60": {
+              "n": 33,
+              "median": -4.69223108235
+            },
+            "eod": {
+              "n": 33,
+              "median": 27.8353159909
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 37,
+              "median": 10.8354804804
+            },
+            "m60": {
+              "n": 37,
+              "median": 6.77590563868
+            },
+            "eod": {
+              "n": 37,
+              "median": 3.63871784815
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 24,
+              "median": -22.878940289
+            },
+            "m60": {
+              "n": 24,
+              "median": -19.2677158922
+            },
+            "eod": {
+              "n": 24,
+              "median": -29.9896043955
+            }
+          }
+        },
+        "SPX": {
+          "exact": {
+            "cc": {
+              "n": 34,
+              "median": -5.44157573157
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 37,
+              "median": 6.71055578387
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 24,
+              "median": -31.2033968648
+            }
+          }
+        },
+        "TNX": {
+          "wrong": {
+            "m30": {
+              "n": 1,
+              "median": -5.10001182556
+            },
+            "m60": {
+              "n": 1,
+              "median": -6.99996948242
+            },
+            "eod": {
+              "n": 1,
+              "median": -8.20002555847
+            }
+          }
+        },
+        "TU": {
+          "exact": {
+            "m30": {
+              "n": 32,
+              "median": -0.723029577812
+            },
+            "m60": {
+              "n": 31,
+              "median": 0.0
+            },
+            "eod": {
+              "n": 32,
+              "median": 0.893510359499
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 37,
+              "median": 2.14530892448
+            },
+            "m60": {
+              "n": 37,
+              "median": 2.14193916893
+            },
+            "eod": {
+              "n": 37,
+              "median": 0.710631040364
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 24,
+              "median": -2.49176526664
+            },
+            "m60": {
+              "n": 24,
+              "median": -2.30718018191
+            },
+            "eod": {
+              "n": 24,
+              "median": -4.99609041929
+            }
+          }
+        },
+        "TY": {
+          "exact": {
+            "m30": {
+              "n": 32,
+              "median": -0.68436901177
+            },
+            "m60": {
+              "n": 32,
+              "median": 2.96697680657
+            },
+            "eod": {
+              "n": 32,
+              "median": 6.25366954973
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 37,
+              "median": 5.02575700465
+            },
+            "m60": {
+              "n": 37,
+              "median": 4.52847277256
+            },
+            "eod": {
+              "n": 37,
+              "median": -0.0
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 24,
+              "median": -16.9262206727
+            },
+            "m60": {
+              "n": 24,
+              "median": -12.4253978885
+            },
+            "eod": {
+              "n": 24,
+              "median": -28.612147139
+            }
+          }
+        },
+        "USDJPY": {
+          "exact": {
+            "m30": {
+              "n": 34,
+              "median": -2.34587966576
+            },
+            "m60": {
+              "n": 34,
+              "median": 1.89634940976
+            },
+            "eod": {
+              "n": 34,
+              "median": 2.73823143632
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 38,
+              "median": 7.57651269361
+            },
+            "m60": {
+              "n": 38,
+              "median": 8.50712680045
+            },
+            "eod": {
+              "n": 38,
+              "median": 0.359066697492
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 25,
+              "median": -17.2611633632
+            },
+            "m60": {
+              "n": 25,
+              "median": -16.2454708905
+            },
+            "eod": {
+              "n": 25,
+              "median": -22.8367138479
+            }
+          }
+        },
+        "UST10": {
+          "exact": {
+            "cc": {
+              "n": 34,
+              "median": 1.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 37,
+              "median": -1.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 24,
+              "median": -4.0
+            }
+          }
+        },
+        "UST2": {
+          "exact": {
+            "cc": {
+              "n": 34,
+              "median": 0.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 37,
+              "median": -0.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 24,
+              "median": -2.5
+            }
+          }
+        }
+      }
+    },
+    "n": 97,
+    "hits": 38,
+    "wrong": 25,
+    "exact": 34,
+    "p_smoothed": null,
+    "day26": {
+      "vintage": "2026-12-24",
+      "nowcast": 0.0216360539986,
+      "threshold": 0.0538833505734,
+      "above_if_poll_below": -0.032247296574799994,
+      "below_if_poll_above": 0.075519404572,
+      "grade": "C",
+      "mechanical": "none",
+      "p": null,
+      "above": {
+        "n": 38,
+        "hits": 15,
+        "wrong": 9,
+        "exact": 14,
+        "p_smoothed": 0.4
+      },
+      "below": {
+        "n": 50,
+        "hits": 16,
+        "wrong": 13,
+        "exact": 21,
+        "p_smoothed": 0.3269230769230769
+      },
+      "note": "Fixed day-26 estimate against the supplied poll. Historical polls are final surveys."
+    },
+    "lean": "none",
+    "p": null,
+    "status": "no survey",
+    "rules": [
+      {
+        "model": "cleveland",
+        "grade": "C",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.0243889112640427,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 43,
+          "hits": 17,
+          "wrong": 12,
+          "exact": 14,
+          "p_smoothed": 0.4
+        },
+        "below": {
+          "n": 54,
+          "hits": 21,
+          "wrong": 13,
+          "exact": 20,
+          "p_smoothed": 0.39285714285714285
+        },
+        "nowcast": 0.0216360539986,
+        "gap_threshold": 0.0487778225280854,
+        "above_if_poll_below": -0.0271417685294854,
+        "below_if_poll_above": 0.0704138765266854,
+        "above_if_cast_over": null,
+        "below_if_cast_under": null,
+        "day26_threshold": 0.0538833505734
+      },
+      {
+        "model": "gas",
+        "grade": "C",
+        "components": 0,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.036118224385085655,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 46,
+          "hits": 13,
+          "wrong": 9,
+          "exact": 24,
+          "p_smoothed": 0.2916666666666667
+        },
+        "below": {
+          "n": 38,
+          "hits": 19,
+          "wrong": 12,
+          "exact": 7,
+          "p_smoothed": 0.5
+        }
+      },
+      {
+        "model": "food",
+        "grade": "C",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.040111690297700064,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 53,
+          "hits": 21,
+          "wrong": 16,
+          "exact": 16,
+          "p_smoothed": 0.4
+        },
+        "below": {
+          "n": 63,
+          "hits": 19,
+          "wrong": 16,
+          "exact": 28,
+          "p_smoothed": 0.3076923076923077
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "series": "cle_headline_m",
+        "value": 0.0216360539986,
+        "poll": null,
+        "time_utc": "2026-12-25T04:59:59Z",
+        "source": "Cleveland dated chart"
+      },
+      {
+        "series": "food_l1",
+        "value": 0.521960390079,
+        "poll": null,
+        "time_utc": "2026-12-10T13:30:00Z",
+        "source": "ALFRED issue CPIUFDSL"
+      }
+    ],
+    "seasonal_only": {
+      "base": -0.15,
+      "direction": "above",
+      "p": 0.9069767441860465,
+      "note": "Relative to the seasonal baseline. Not a survey probability."
+    }
+  },
+  {
+    "release": "core_m",
+    "name": "Core CPI m/m",
+    "time_utc": "2027-01-13T13:30:00Z",
+    "time_sgt": "2027-01-13T21:30:00+08:00",
+    "period": "2026-12",
+    "consensus": null,
+    "source": "TV blank",
+    "survey_utc": null,
+    "snapshot": "TradingView recheck 2026-12-26T09:58:21Z",
+    "last_first": 0.2,
+    "last_period": "2026-11",
+    "last_release_utc": "2026-12-10T13:30:00Z",
+    "as_of": "2026-12-26T15:52:51Z",
+    "reference": "cleveland",
+    "grade": "C",
+    "market": {
+      "units": "Oriented price bp, UST2 UST10 and TNX in yield bp. cc is close to close.",
+      "priced": "No current survey. Historical drift is descriptive only.",
+      "TY_prior_close_proxy": {
+        "n": 97,
+        "aligned": 44,
+        "median_bp": -2.38293816275
+      },
+      "history": {
+        "DX": {
+          "exact": {
+            "m30": {
+              "n": 32,
+              "median": 0.843482543606
+            },
+            "m60": {
+              "n": 32,
+              "median": -2.49417442827
+            },
+            "eod": {
+              "n": 32,
+              "median": 9.07577460805
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 42,
+              "median": 9.34994030291
+            },
+            "m60": {
+              "n": 42,
+              "median": 10.2965410175
+            },
+            "eod": {
+              "n": 42,
+              "median": 6.84841905704
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 25,
+              "median": -11.9257492482
+            },
+            "m60": {
+              "n": 25,
+              "median": -12.8899200825
+            },
+            "eod": {
+              "n": 25,
+              "median": -14.5674002393
+            }
+          }
+        },
+        "DXY": {
+          "exact": {
+            "m30": {
+              "n": 3,
+              "median": 22.1534488913
+            },
+            "m60": {
+              "n": 3,
+              "median": 14.2004496783
+            },
+            "eod": {
+              "n": 3,
+              "median": 43.8987546416
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 4,
+              "median": 11.1314798334
+            },
+            "m60": {
+              "n": 4,
+              "median": 8.93026337245
+            },
+            "eod": {
+              "n": 4,
+              "median": 15.9536973263
+            }
+          }
+        },
+        "DXY_cash": {
+          "exact": {
+            "cc": {
+              "n": 32,
+              "median": 2.18199356985
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 43,
+              "median": 6.18546404153
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 26,
+              "median": -13.0833084329
+            }
+          }
+        },
+        "DollarCFD": {
+          "exact": {
+            "m30": {
+              "n": 19,
+              "median": 2.10554311931
+            },
+            "m60": {
+              "n": 19,
+              "median": 10.5277155965
+            },
+            "eod": {
+              "n": 19,
+              "median": 21.2496002806
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 25,
+              "median": 9.40791491973
+            },
+            "m60": {
+              "n": 25,
+              "median": 5.90779829375
+            },
+            "eod": {
+              "n": 25,
+              "median": 2.90056250194
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 21,
+              "median": -9.34077732446
+            },
+            "m60": {
+              "n": 21,
+              "median": -8.37449001503
+            },
+            "eod": {
+              "n": 19,
+              "median": -13.6323429939
+            }
+          }
+        },
+        "ES": {
+          "exact": {
+            "m30": {
+              "n": 22,
+              "median": 2.38599557658
+            },
+            "m60": {
+              "n": 22,
+              "median": 2.11876601772
+            },
+            "eod": {
+              "n": 22,
+              "median": 4.71799881217
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 29,
+              "median": 13.2897158045
+            },
+            "m60": {
+              "n": 29,
+              "median": 13.0208333333
+            },
+            "eod": {
+              "n": 29,
+              "median": -2.72758267985
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 20,
+              "median": -12.2370361153
+            },
+            "m60": {
+              "n": 20,
+              "median": -10.3791869567
+            },
+            "eod": {
+              "n": 20,
+              "median": 44.8901502669
+            }
+          }
+        },
+        "SP500": {
+          "exact": {
+            "m30": {
+              "n": 32,
+              "median": 3.94516230997
+            },
+            "m60": {
+              "n": 32,
+              "median": 3.09099997042
+            },
+            "eod": {
+              "n": 32,
+              "median": 4.6552295621
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 43,
+              "median": 10.6141358403
+            },
+            "m60": {
+              "n": 43,
+              "median": 12.6144065013
+            },
+            "eod": {
+              "n": 43,
+              "median": -3.17985575018
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 26,
+              "median": -13.6556725127
+            },
+            "m60": {
+              "n": 26,
+              "median": -11.5783507084
+            },
+            "eod": {
+              "n": 26,
+              "median": 17.3870343885
+            }
+          }
+        },
+        "SPX": {
+          "exact": {
+            "cc": {
+              "n": 32,
+              "median": -12.2004843222
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 43,
+              "median": -4.72957090668
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 26,
+              "median": 22.2889789937
+            }
+          }
+        },
+        "TU": {
+          "exact": {
+            "m30": {
+              "n": 32,
+              "median": -0.738486866234
+            },
+            "m60": {
+              "n": 31,
+              "median": -0.707538826192
+            },
+            "eod": {
+              "n": 32,
+              "median": 0.357961053837
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 42,
+              "median": 1.42055578834
+            },
+            "m60": {
+              "n": 42,
+              "median": 1.30114824804
+            },
+            "eod": {
+              "n": 42,
+              "median": 1.07598813654
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 25,
+              "median": -3.56226845255
+            },
+            "m60": {
+              "n": 25,
+              "median": -2.48244556351
+            },
+            "eod": {
+              "n": 25,
+              "median": -6.02495038276
+            }
+          }
+        },
+        "TY": {
+          "exact": {
+            "m30": {
+              "n": 32,
+              "median": 0.0
+            },
+            "m60": {
+              "n": 32,
+              "median": -1.81956275853
+            },
+            "eod": {
+              "n": 32,
+              "median": -0.033942164765
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 42,
+              "median": 5.348310055
+            },
+            "m60": {
+              "n": 42,
+              "median": 8.8597239051
+            },
+            "eod": {
+              "n": 42,
+              "median": 10.0415265498
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 25,
+              "median": -14.7112909158
+            },
+            "m60": {
+              "n": 25,
+              "median": -13.1233595801
+            },
+            "eod": {
+              "n": 25,
+              "median": -35.5522863798
+            }
+          }
+        },
+        "USDJPY": {
+          "exact": {
+            "m30": {
+              "n": 32,
+              "median": 2.02781661625
+            },
+            "m60": {
+              "n": 32,
+              "median": -4.18628944614
+            },
+            "eod": {
+              "n": 32,
+              "median": 0.624042519315
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 43,
+              "median": 4.41665766977
+            },
+            "m60": {
+              "n": 43,
+              "median": 5.01280543935
+            },
+            "eod": {
+              "n": 43,
+              "median": 7.23276067764
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 27,
+              "median": -7.72646453739
+            },
+            "m60": {
+              "n": 27,
+              "median": -13.1604515183
+            },
+            "eod": {
+              "n": 27,
+              "median": -21.7954210987
+            }
+          }
+        },
+        "UST10": {
+          "exact": {
+            "cc": {
+              "n": 32,
+              "median": 2.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 43,
+              "median": 2.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 26,
+              "median": -4.0
+            }
+          }
+        },
+        "UST2": {
+          "exact": {
+            "cc": {
+              "n": 32,
+              "median": 0.5
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 43,
+              "median": 2.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 26,
+              "median": -3.0
+            }
+          }
+        }
+      }
+    },
+    "n": 102,
+    "hits": 43,
+    "wrong": 27,
+    "exact": 32,
+    "p_smoothed": null,
+    "day26": {
+      "vintage": "2026-12-24",
+      "nowcast": 0.240733183865,
+      "threshold": 0.0400291862736,
+      "above_if_poll_below": 0.2007039975914,
+      "below_if_poll_above": 0.2807623701386,
+      "grade": "C",
+      "mechanical": "none",
+      "p": null,
+      "above": {
+        "n": 35,
+        "hits": 15,
+        "wrong": 8,
+        "exact": 12,
+        "p_smoothed": 0.43243243243243246
+      },
+      "below": {
+        "n": 67,
+        "hits": 28,
+        "wrong": 19,
+        "exact": 20,
+        "p_smoothed": 0.42028985507246375
+      },
+      "note": "Fixed day-26 estimate against the supplied poll. Historical polls are final surveys."
+    },
+    "lean": "none",
+    "p": null,
+    "status": "no survey",
+    "rules": [
+      {
+        "model": "cleveland",
+        "grade": "C",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.020021454216986707,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 35,
+          "hits": 15,
+          "wrong": 8,
+          "exact": 12,
+          "p_smoothed": 0.43243243243243246
+        },
+        "below": {
+          "n": 67,
+          "hits": 28,
+          "wrong": 19,
+          "exact": 20,
+          "p_smoothed": 0.42028985507246375
+        },
+        "nowcast": 0.240733183865,
+        "gap_threshold": 0.040042908433973415,
+        "above_if_poll_below": 0.20069027543102658,
+        "below_if_poll_above": 0.28077609229897343,
+        "above_if_cast_over": null,
+        "below_if_cast_under": null,
+        "day26_threshold": 0.0400291862736
+      },
+      {
+        "model": "pressure",
+        "grade": "D",
+        "components": 8,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.03015712867176671,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 61,
+          "hits": 19,
+          "wrong": 19,
+          "exact": 23,
+          "p_smoothed": 0.31746031746031744
+        },
+        "below": {
+          "n": 43,
+          "hits": 13,
+          "wrong": 14,
+          "exact": 16,
+          "p_smoothed": 0.3111111111111111
+        }
+      },
+      {
+        "model": "carry",
+        "grade": "C",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.029502336297876644,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 60,
+          "hits": 21,
+          "wrong": 19,
+          "exact": 20,
+          "p_smoothed": 0.3548387096774194
+        },
+        "below": {
+          "n": 66,
+          "hits": 26,
+          "wrong": 14,
+          "exact": 26,
+          "p_smoothed": 0.39705882352941174
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "series": "air_l1",
+        "value": -0.000304582752075,
+        "poll": null,
+        "time_utc": "2026-12-10T13:30:00Z",
+        "source": "ALFRED issue CUSR0000SETG01"
+      },
+      {
+        "series": "cle_core_m",
+        "value": 0.240733183865,
+        "poll": null,
+        "time_utc": "2026-12-25T04:59:59Z",
+        "source": "Cleveland dated chart"
+      },
+      {
+        "series": "import_l1",
+        "value": 0.8,
+        "poll": null,
+        "time_utc": "2026-12-17T13:30:00Z",
+        "source": "TV"
+      },
+      {
+        "series": "ny_paid",
+        "value": 58.0,
+        "poll": null,
+        "time_utc": "2026-12-15T13:30:00Z",
+        "source": "ALFRED issue PPCDISA066MSFRBNY"
+      },
+      {
+        "series": "ny_received",
+        "value": 35.5,
+        "poll": null,
+        "time_utc": "2026-12-15T13:30:00Z",
+        "source": "ALFRED issue PRCDISA066MSFRBNY"
+      },
+      {
+        "series": "phl_paid",
+        "value": 51.3,
+        "poll": null,
+        "time_utc": "2026-12-17T13:30:00Z",
+        "source": "ALFRED issue PPCDFSA066MSFRBPHI"
+      },
+      {
+        "series": "phl_received",
+        "value": 23.2,
+        "poll": null,
+        "time_utc": "2026-12-17T13:30:00Z",
+        "source": "ALFRED issue PRCDFSA066MSFRBPHI"
+      },
+      {
+        "series": "rent_l12",
+        "value": 2.11540589891,
+        "poll": null,
+        "time_utc": "2026-05-29T20:39:45Z",
+        "source": "zdata0.csv"
+      },
+      {
+        "series": "unrounded_l1",
+        "value": 0.244777875846,
+        "poll": 0.2,
+        "time_utc": "2026-12-10T13:30:00Z",
+        "source": "ALFRED issue CPILFESL"
+      },
+      {
+        "series": "wholesale_l1",
+        "value": 0.0967117988395,
+        "poll": null,
+        "time_utc": "2026-12-24T16:25:21Z",
+        "source": "mb_2026-12-24.json"
+      }
+    ],
+    "seasonal_only": {
+      "base": 0.2,
+      "direction": "none",
+      "p": null,
+      "note": "Relative to the seasonal baseline. Not a survey probability."
+    }
+  },
+  {
+    "release": "headline_y",
+    "name": "Headline CPI y/y",
+    "time_utc": "2027-01-13T13:30:00Z",
+    "time_sgt": "2027-01-13T21:30:00+08:00",
+    "period": "2026-12",
+    "consensus": null,
+    "source": "TV blank",
+    "survey_utc": null,
+    "snapshot": "TradingView recheck 2026-12-26T09:58:21Z",
+    "last_first": 3.7,
+    "last_period": "2026-11",
+    "last_release_utc": "2026-12-10T13:30:00Z",
+    "as_of": "2026-12-26T15:52:51Z",
+    "reference": "cleveland",
+    "grade": "C",
+    "market": {
+      "units": "Oriented price bp, UST2 UST10 and TNX in yield bp. cc is close to close.",
+      "priced": "No current survey. Historical drift is descriptive only.",
+      "TY_prior_close_proxy": {
+        "n": 94,
+        "aligned": 37,
+        "median_bp": -2.59425252923
+      },
+      "history": {
+        "DX": {
+          "exact": {
+            "m30": {
+              "n": 33,
+              "median": -2.57003341044
+            },
+            "m60": {
+              "n": 33,
+              "median": -2.7505776213
+            },
+            "eod": {
+              "n": 33,
+              "median": -8.71333139704
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 38,
+              "median": 12.0267354333
+            },
+            "m60": {
+              "n": 38,
+              "median": 13.7476356637
+            },
+            "eod": {
+              "n": 38,
+              "median": 9.55570627826
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 25,
+              "median": -17.9923067378
+            },
+            "m60": {
+              "n": 25,
+              "median": -16.3132137031
+            },
+            "eod": {
+              "n": 25,
+              "median": -16.7514579973
+            }
+          }
+        },
+        "DXY": {
+          "exact": {
+            "m30": {
+              "n": 1,
+              "median": 22.1534488913
+            },
+            "m60": {
+              "n": 1,
+              "median": 27.1563179662
+            },
+            "eod": {
+              "n": 1,
+              "median": 43.8987546416
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 6,
+              "median": 15.5917354425
+            },
+            "m60": {
+              "n": 6,
+              "median": 15.2295601251
+            },
+            "eod": {
+              "n": 6,
+              "median": 27.3369405266
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 1,
+              "median": 12.1440576933
+            },
+            "m60": {
+              "n": 1,
+              "median": 10.5897348915
+            },
+            "eod": {
+              "n": 1,
+              "median": 5.24632036072
+            }
+          }
+        },
+        "DXY_cash": {
+          "exact": {
+            "cc": {
+              "n": 33,
+              "median": -4.22797962893
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 38,
+              "median": 5.44427757896
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 27,
+              "median": -30.9255352355
+            }
+          }
+        },
+        "DollarCFD": {
+          "exact": {
+            "m30": {
+              "n": 26,
+              "median": -2.95473315031
+            },
+            "m60": {
+              "n": 26,
+              "median": -4.32931067412
+            },
+            "eod": {
+              "n": 25,
+              "median": -10.019431625
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 26,
+              "median": 12.4405720557
+            },
+            "m60": {
+              "n": 26,
+              "median": 14.2039675689
+            },
+            "eod": {
+              "n": 26,
+              "median": 17.3226059463
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 19,
+              "median": -9.34077732446
+            },
+            "m60": {
+              "n": 19,
+              "median": -22.7053728665
+            },
+            "eod": {
+              "n": 18,
+              "median": -40.2403219806
+            }
+          }
+        },
+        "ES": {
+          "exact": {
+            "m30": {
+              "n": 27,
+              "median": -2.89995166747
+            },
+            "m60": {
+              "n": 27,
+              "median": -4.48350071736
+            },
+            "eod": {
+              "n": 27,
+              "median": 16.1725067385
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 29,
+              "median": 23.3952332212
+            },
+            "m60": {
+              "n": 29,
+              "median": 13.0208333333
+            },
+            "eod": {
+              "n": 29,
+              "median": 5.81781914894
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 18,
+              "median": -28.1406992847
+            },
+            "m60": {
+              "n": 18,
+              "median": -19.2063920005
+            },
+            "eod": {
+              "n": 18,
+              "median": -23.3499093931
+            }
+          }
+        },
+        "SP500": {
+          "exact": {
+            "m30": {
+              "n": 33,
+              "median": 0.759887080781
+            },
+            "m60": {
+              "n": 33,
+              "median": 5.00561107929
+            },
+            "eod": {
+              "n": 33,
+              "median": 20.7917076584
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 38,
+              "median": 13.5533763784
+            },
+            "m60": {
+              "n": 38,
+              "median": 10.5049148173
+            },
+            "eod": {
+              "n": 38,
+              "median": 12.189804207
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 27,
+              "median": -22.4605251172
+            },
+            "m60": {
+              "n": 27,
+              "median": -17.1207600822
+            },
+            "eod": {
+              "n": 27,
+              "median": -3.45446543709
+            }
+          }
+        },
+        "SPX": {
+          "exact": {
+            "cc": {
+              "n": 33,
+              "median": 3.45184932359
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 38,
+              "median": 10.7683864587
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 27,
+              "median": -16.0260886015
+            }
+          }
+        },
+        "TU": {
+          "exact": {
+            "m30": {
+              "n": 33,
+              "median": -0.353806962921
+            },
+            "m60": {
+              "n": 33,
+              "median": 0.0
+            },
+            "eod": {
+              "n": 33,
+              "median": -0.0
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 38,
+              "median": 2.49391654297
+            },
+            "m60": {
+              "n": 37,
+              "median": 2.6339602649
+            },
+            "eod": {
+              "n": 38,
+              "median": 2.55663413442
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 25,
+              "median": -3.56125356125
+            },
+            "m60": {
+              "n": 25,
+              "median": -3.57551487414
+            },
+            "eod": {
+              "n": 25,
+              "median": -4.98575498575
+            }
+          }
+        },
+        "TY": {
+          "exact": {
+            "m30": {
+              "n": 33,
+              "median": -1.27000254
+            },
+            "m60": {
+              "n": 33,
+              "median": -2.47218788628
+            },
+            "eod": {
+              "n": 33,
+              "median": 2.59807742271
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 38,
+              "median": 7.24668702462
+            },
+            "m60": {
+              "n": 38,
+              "median": 5.66444039852
+            },
+            "eod": {
+              "n": 38,
+              "median": 10.2875531078
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 25,
+              "median": -15.8189340472
+            },
+            "m60": {
+              "n": 25,
+              "median": -14.2500890631
+            },
+            "eod": {
+              "n": 25,
+              "median": -19.3213380027
+            }
+          }
+        },
+        "USDJPY": {
+          "exact": {
+            "m30": {
+              "n": 33,
+              "median": -2.88688979531
+            },
+            "m60": {
+              "n": 33,
+              "median": -3.47736964439
+            },
+            "eod": {
+              "n": 33,
+              "median": -1.31120518488
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 38,
+              "median": 9.58462647929
+            },
+            "m60": {
+              "n": 38,
+              "median": 11.9184440878
+            },
+            "eod": {
+              "n": 38,
+              "median": 12.6667546873
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 28,
+              "median": -12.9863338327
+            },
+            "m60": {
+              "n": 28,
+              "median": -15.8706440003
+            },
+            "eod": {
+              "n": 28,
+              "median": -12.5681461237
+            }
+          }
+        },
+        "UST10": {
+          "exact": {
+            "cc": {
+              "n": 33,
+              "median": 1.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 38,
+              "median": 1.5
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 27,
+              "median": -4.0
+            }
+          }
+        },
+        "UST2": {
+          "exact": {
+            "cc": {
+              "n": 33,
+              "median": 0.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 38,
+              "median": 2.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 27,
+              "median": -2.0
+            }
+          }
+        }
+      }
+    },
+    "n": 99,
+    "hits": 38,
+    "wrong": 28,
+    "exact": 33,
+    "p_smoothed": null,
+    "day26": {
+      "vintage": "2026-12-24",
+      "nowcast": 3.40492875413,
+      "threshold": 0.0573987446392,
+      "above_if_poll_below": 3.3475300094908,
+      "below_if_poll_above": 3.4623274987692003,
+      "grade": "C",
+      "mechanical": "none",
+      "p": null,
+      "above": {
+        "n": 44,
+        "hits": 17,
+        "wrong": 12,
+        "exact": 15,
+        "p_smoothed": 0.391304347826087
+      },
+      "below": {
+        "n": 52,
+        "hits": 17,
+        "wrong": 16,
+        "exact": 19,
+        "p_smoothed": 0.3333333333333333
+      },
+      "note": "Fixed day-26 estimate against the supplied poll. Historical polls are final surveys."
+    },
+    "lean": "none",
+    "p": null,
+    "status": "no survey",
+    "rules": [
+      {
+        "model": "cleveland",
+        "grade": "C",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.02635498162457458,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 44,
+          "hits": 18,
+          "wrong": 13,
+          "exact": 13,
+          "p_smoothed": 0.41304347826086957
+        },
+        "below": {
+          "n": 55,
+          "hits": 20,
+          "wrong": 15,
+          "exact": 20,
+          "p_smoothed": 0.3684210526315789
+        },
+        "nowcast": 3.40492875413,
+        "gap_threshold": 0.05270996324914916,
+        "above_if_poll_below": 3.352218790880851,
+        "below_if_poll_above": 3.457638717379149,
+        "above_if_cast_over": null,
+        "below_if_cast_under": null,
+        "day26_threshold": 0.0573987446392
+      },
+      {
+        "model": "gas",
+        "grade": "C",
+        "components": 0,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.03998966123722129,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 49,
+          "hits": 19,
+          "wrong": 10,
+          "exact": 20,
+          "p_smoothed": 0.39215686274509803
+        },
+        "below": {
+          "n": 40,
+          "hits": 16,
+          "wrong": 13,
+          "exact": 11,
+          "p_smoothed": 0.40476190476190477
+        }
+      },
+      {
+        "model": "food",
+        "grade": "C",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.042970078331393616,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 47,
+          "hits": 24,
+          "wrong": 11,
+          "exact": 12,
+          "p_smoothed": 0.5102040816326531
+        },
+        "below": {
+          "n": 57,
+          "hits": 18,
+          "wrong": 18,
+          "exact": 21,
+          "p_smoothed": 0.3220338983050847
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "series": "cle_headline_y",
+        "value": 3.40492875413,
+        "poll": null,
+        "time_utc": "2026-12-25T04:59:59Z",
+        "source": "Cleveland dated chart"
+      },
+      {
+        "series": "food_l1",
+        "value": 0.521960390079,
+        "poll": null,
+        "time_utc": "2026-12-10T13:30:00Z",
+        "source": "ALFRED issue CPIUFDSL"
+      }
+    ],
+    "seasonal_only": {
+      "base": 3.9,
+      "direction": "below",
+      "p": 0.9347826086956522,
+      "note": "Relative to the seasonal baseline. Not a survey probability."
+    }
+  },
+  {
+    "release": "core_y",
+    "name": "Core CPI y/y",
+    "time_utc": "2027-01-13T13:30:00Z",
+    "time_sgt": "2027-01-13T21:30:00+08:00",
+    "period": "2026-12",
+    "consensus": null,
+    "source": "TV blank",
+    "survey_utc": null,
+    "snapshot": "TradingView recheck 2026-12-26T09:58:21Z",
+    "last_first": 2.9,
+    "last_period": "2026-11",
+    "last_release_utc": "2026-12-10T13:30:00Z",
+    "as_of": "2026-12-26T15:52:51Z",
+    "reference": "cleveland",
+    "grade": "C",
+    "market": {
+      "units": "Oriented price bp, UST2 UST10 and TNX in yield bp. cc is close to close.",
+      "priced": "No current survey. Historical drift is descriptive only.",
+      "TY_prior_close_proxy": {
+        "n": 85,
+        "aligned": 29,
+        "median_bp": -7.12250712251
+      },
+      "history": {
+        "DX": {
+          "exact": {
+            "m30": {
+              "n": 25,
+              "median": 2.21594371503
+            },
+            "m60": {
+              "n": 25,
+              "median": -6.35963750066
+            },
+            "eod": {
+              "n": 25,
+              "median": -2.53961804145
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 36,
+              "median": 11.1892294706
+            },
+            "m60": {
+              "n": 36,
+              "median": 16.6366865888
+            },
+            "eod": {
+              "n": 36,
+              "median": 12.684225782
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 26,
+              "median": -9.84862328172
+            },
+            "m60": {
+              "n": 26,
+              "median": -14.445190618
+            },
+            "eod": {
+              "n": 26,
+              "median": -7.04045030209
+            }
+          }
+        },
+        "DXY": {
+          "right": {
+            "m30": {
+              "n": 2,
+              "median": 20.4968098556
+            },
+            "m60": {
+              "n": 2,
+              "median": 17.5693136076
+            },
+            "eod": {
+              "n": 2,
+              "median": 24.4846187703
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 1,
+              "median": 12.1440576933
+            },
+            "m60": {
+              "n": 1,
+              "median": 10.5897348915
+            },
+            "eod": {
+              "n": 1,
+              "median": 5.24632036072
+            }
+          }
+        },
+        "DXY_cash": {
+          "exact": {
+            "cc": {
+              "n": 26,
+              "median": -2.31711387954
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 36,
+              "median": 7.39205651923
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 29,
+              "median": -19.8726535083
+            }
+          }
+        },
+        "DollarCFD": {
+          "exact": {
+            "m30": {
+              "n": 15,
+              "median": 2.10554311931
+            },
+            "m60": {
+              "n": 15,
+              "median": -3.51818461674
+            },
+            "eod": {
+              "n": 15,
+              "median": 0.668461964513
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 22,
+              "median": 10.567890457
+            },
+            "m60": {
+              "n": 22,
+              "median": 13.310575382
+            },
+            "eod": {
+              "n": 22,
+              "median": 21.2684935353
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 24,
+              "median": -11.3985402837
+            },
+            "m60": {
+              "n": 24,
+              "median": -15.7412258543
+            },
+            "eod": {
+              "n": 22,
+              "median": -9.09298098812
+            }
+          }
+        },
+        "ES": {
+          "exact": {
+            "m30": {
+              "n": 16,
+              "median": -8.05722141582
+            },
+            "m60": {
+              "n": 16,
+              "median": -11.4470093929
+            },
+            "eod": {
+              "n": 16,
+              "median": -12.2405803136
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 25,
+              "median": 22.4537452847
+            },
+            "m60": {
+              "n": 25,
+              "median": 15.3401591096
+            },
+            "eod": {
+              "n": 25,
+              "median": 2.60416666667
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 21,
+              "median": -18.8543226307
+            },
+            "m60": {
+              "n": 21,
+              "median": -11.7148778949
+            },
+            "eod": {
+              "n": 21,
+              "median": 45.6242223144
+            }
+          }
+        },
+        "SP500": {
+          "exact": {
+            "m30": {
+              "n": 26,
+              "median": -5.7008515196
+            },
+            "m60": {
+              "n": 26,
+              "median": -6.33288535305
+            },
+            "eod": {
+              "n": 26,
+              "median": -9.86098962583
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 36,
+              "median": 14.4986012628
+            },
+            "m60": {
+              "n": 36,
+              "median": 13.8424657394
+            },
+            "eod": {
+              "n": 36,
+              "median": 20.2736242516
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 28,
+              "median": -18.8469435984
+            },
+            "m60": {
+              "n": 28,
+              "median": -17.327896041
+            },
+            "eod": {
+              "n": 28,
+              "median": 21.644329307
+            }
+          }
+        },
+        "SPX": {
+          "exact": {
+            "cc": {
+              "n": 26,
+              "median": -10.8528981319
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 36,
+              "median": 10.8687550831
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 29,
+              "median": 5.33072190594
+            }
+          }
+        },
+        "TU": {
+          "exact": {
+            "m30": {
+              "n": 25,
+              "median": 0.0
+            },
+            "m60": {
+              "n": 24,
+              "median": 0.0
+            },
+            "eod": {
+              "n": 25,
+              "median": 0.710631040364
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 36,
+              "median": 3.58555061284
+            },
+            "m60": {
+              "n": 36,
+              "median": 3.467155054
+            },
+            "eod": {
+              "n": 36,
+              "median": 2.72772941128
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 26,
+              "median": -1.77453628187
+            },
+            "m60": {
+              "n": 26,
+              "median": -2.30718018191
+            },
+            "eod": {
+              "n": 26,
+              "median": -1.78224444128
+            }
+          }
+        },
+        "TY": {
+          "exact": {
+            "m30": {
+              "n": 25,
+              "median": 0.0
+            },
+            "m60": {
+              "n": 25,
+              "median": -1.21285627653
+            },
+            "eod": {
+              "n": 25,
+              "median": -4.12201154163
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 36,
+              "median": 13.610584977
+            },
+            "m60": {
+              "n": 36,
+              "median": 16.6921246592
+            },
+            "eod": {
+              "n": 36,
+              "median": 23.085621489
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 26,
+              "median": -12.9396596643
+            },
+            "m60": {
+              "n": 26,
+              "median": -9.98200129697
+            },
+            "eod": {
+              "n": 26,
+              "median": -9.41677259234
+            }
+          }
+        },
+        "USDJPY": {
+          "exact": {
+            "m30": {
+              "n": 26,
+              "median": 3.63880755541
+            },
+            "m60": {
+              "n": 26,
+              "median": 1.03777683477
+            },
+            "eod": {
+              "n": 26,
+              "median": -1.57949243726
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 36,
+              "median": 12.6548814952
+            },
+            "m60": {
+              "n": 36,
+              "median": 14.6233430752
+            },
+            "eod": {
+              "n": 36,
+              "median": 10.6906067584
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 30,
+              "median": -7.42263319414
+            },
+            "m60": {
+              "n": 30,
+              "median": -11.118962741
+            },
+            "eod": {
+              "n": 30,
+              "median": -2.78251019757
+            }
+          }
+        },
+        "UST10": {
+          "exact": {
+            "cc": {
+              "n": 26,
+              "median": 0.5
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 36,
+              "median": 2.5
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 29,
+              "median": -4.0
+            }
+          }
+        },
+        "UST2": {
+          "exact": {
+            "cc": {
+              "n": 26,
+              "median": 1.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 36,
+              "median": 2.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 29,
+              "median": -2.0
+            }
+          }
+        }
+      }
+    },
+    "n": 92,
+    "hits": 36,
+    "wrong": 30,
+    "exact": 26,
+    "p_smoothed": null,
+    "day26": {
+      "vintage": "2026-12-24",
+      "nowcast": 2.92645959136,
+      "threshold": 0.0515412403548,
+      "above_if_poll_below": 2.8749183510052,
+      "below_if_poll_above": 2.9780008317148,
+      "grade": "C",
+      "mechanical": "none",
+      "p": null,
+      "above": {
+        "n": 39,
+        "hits": 12,
+        "wrong": 13,
+        "exact": 14,
+        "p_smoothed": 0.3170731707317073
+      },
+      "below": {
+        "n": 51,
+        "hits": 23,
+        "wrong": 17,
+        "exact": 11,
+        "p_smoothed": 0.4528301886792453
+      },
+      "note": "Fixed day-26 estimate against the supplied poll. Historical polls are final surveys."
+    },
+    "lean": "none",
+    "p": null,
+    "status": "no survey",
+    "rules": [
+      {
+        "model": "cleveland",
+        "grade": "C",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.025818340264923932,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 41,
+          "hits": 13,
+          "wrong": 13,
+          "exact": 15,
+          "p_smoothed": 0.32558139534883723
+        },
+        "below": {
+          "n": 51,
+          "hits": 23,
+          "wrong": 17,
+          "exact": 11,
+          "p_smoothed": 0.4528301886792453
+        },
+        "nowcast": 2.92645959136,
+        "gap_threshold": 0.051636680529847864,
+        "above_if_poll_below": 2.874822910830152,
+        "below_if_poll_above": 2.978096271889848,
+        "above_if_cast_over": null,
+        "below_if_cast_under": null,
+        "day26_threshold": 0.0515412403548
+      },
+      {
+        "model": "pressure",
+        "grade": "C",
+        "components": 8,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.03509511261021554,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 58,
+          "hits": 20,
+          "wrong": 18,
+          "exact": 20,
+          "p_smoothed": 0.35
+        },
+        "below": {
+          "n": 37,
+          "hits": 13,
+          "wrong": 9,
+          "exact": 15,
+          "p_smoothed": 0.358974358974359
+        }
+      },
+      {
+        "model": "carry",
+        "grade": "C",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.03368222127994367,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 50,
+          "hits": 22,
+          "wrong": 13,
+          "exact": 15,
+          "p_smoothed": 0.4423076923076923
+        },
+        "below": {
+          "n": 52,
+          "hits": 22,
+          "wrong": 13,
+          "exact": 17,
+          "p_smoothed": 0.42592592592592593
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "series": "air_l1",
+        "value": -0.000304582752075,
+        "poll": null,
+        "time_utc": "2026-12-10T13:30:00Z",
+        "source": "ALFRED issue CUSR0000SETG01"
+      },
+      {
+        "series": "cle_core_y",
+        "value": 2.92645959136,
+        "poll": null,
+        "time_utc": "2026-12-25T04:59:59Z",
+        "source": "Cleveland dated chart"
+      },
+      {
+        "series": "import_l1",
+        "value": 0.8,
+        "poll": null,
+        "time_utc": "2026-12-17T13:30:00Z",
+        "source": "TV"
+      },
+      {
+        "series": "ny_paid",
+        "value": 58.0,
+        "poll": null,
+        "time_utc": "2026-12-15T13:30:00Z",
+        "source": "ALFRED issue PPCDISA066MSFRBNY"
+      },
+      {
+        "series": "ny_received",
+        "value": 35.5,
+        "poll": null,
+        "time_utc": "2026-12-15T13:30:00Z",
+        "source": "ALFRED issue PRCDISA066MSFRBNY"
+      },
+      {
+        "series": "phl_paid",
+        "value": 51.3,
+        "poll": null,
+        "time_utc": "2026-12-17T13:30:00Z",
+        "source": "ALFRED issue PPCDFSA066MSFRBPHI"
+      },
+      {
+        "series": "phl_received",
+        "value": 23.2,
+        "poll": null,
+        "time_utc": "2026-12-17T13:30:00Z",
+        "source": "ALFRED issue PRCDFSA066MSFRBPHI"
+      },
+      {
+        "series": "rent_l12",
+        "value": 2.11540589891,
+        "poll": null,
+        "time_utc": "2026-05-29T20:39:45Z",
+        "source": "zdata0.csv"
+      },
+      {
+        "series": "unrounded_l1",
+        "value": 0.244777875846,
+        "poll": 0.2,
+        "time_utc": "2026-12-10T13:30:00Z",
+        "source": "ALFRED issue CPILFESL"
+      },
+      {
+        "series": "wholesale_l1",
+        "value": 0.0967117988395,
+        "poll": null,
+        "time_utc": "2026-12-24T16:25:21Z",
+        "source": "mb_2026-12-24.json"
+      }
+    ],
+    "seasonal_only": {
+      "base": 2.9,
+      "direction": "none",
+      "p": null,
+      "note": "Relative to the seasonal baseline. Not a survey probability."
+    }
+  },
+  {
+    "release": "pce_m",
+    "name": "Core PCE m/m",
+    "time_utc": "2027-01-28T13:30:00Z",
+    "time_sgt": "2027-01-28T21:30:00+08:00",
+    "period": "2026-12",
+    "consensus": null,
+    "source": "no matching TV row",
+    "survey_utc": null,
+    "snapshot": "TradingView recheck 2026-12-26T09:58:21Z",
+    "last_first": 0.2,
+    "last_period": "2026-11",
+    "last_release_utc": "2026-12-23T13:30:00Z",
+    "as_of": "2026-12-26T15:52:51Z",
+    "reference": "cleveland",
+    "grade": "D",
+    "market": {
+      "units": "Oriented price bp, UST2 UST10 and TNX in yield bp. cc is close to close.",
+      "priced": "No current survey. Historical drift is descriptive only.",
+      "TY_prior_close_proxy": {
+        "n": 93,
+        "aligned": 41,
+        "median_bp": -2.4313153416
+      },
+      "history": {
+        "DX": {
+          "exact": {
+            "m30": {
+              "n": 55,
+              "median": 0.543212559074
+            },
+            "m60": {
+              "n": 55,
+              "median": 2.62701623496
+            },
+            "eod": {
+              "n": 55,
+              "median": 2.40430852087
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 16,
+              "median": 0.896982271395
+            },
+            "m60": {
+              "n": 16,
+              "median": 6.39549204186
+            },
+            "eod": {
+              "n": 16,
+              "median": 0.829500123163
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 22,
+              "median": -4.0596365777
+            },
+            "m60": {
+              "n": 22,
+              "median": -1.28075638965
+            },
+            "eod": {
+              "n": 22,
+              "median": -7.62021489045
+            }
+          }
+        },
+        "DXY": {
+          "exact": {
+            "m30": {
+              "n": 7,
+              "median": 1.58513114276
+            },
+            "m60": {
+              "n": 7,
+              "median": 2.34519642323
+            },
+            "eod": {
+              "n": 7,
+              "median": 3.6555850095
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 1,
+              "median": -17.2822751197
+            },
+            "m60": {
+              "n": 1,
+              "median": 0.514073124589
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 3,
+              "median": -7.15604275749
+            },
+            "m60": {
+              "n": 3,
+              "median": -0.369913469191
+            },
+            "eod": {
+              "n": 3,
+              "median": 6.23570156361
+            }
+          }
+        },
+        "DXY_cash": {
+          "exact": {
+            "cc": {
+              "n": 59,
+              "median": 4.08965509925
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 16,
+              "median": 2.93212424761
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 22,
+              "median": -10.2252247631
+            }
+          }
+        },
+        "DollarCFD": {
+          "exact": {
+            "m30": {
+              "n": 42,
+              "median": 2.32001546306
+            },
+            "m60": {
+              "n": 42,
+              "median": 3.6825535005
+            },
+            "eod": {
+              "n": 42,
+              "median": 2.64812335947
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 9,
+              "median": 4.16963286891
+            },
+            "m60": {
+              "n": 9,
+              "median": 5.28047443032
+            },
+            "eod": {
+              "n": 9,
+              "median": -5.07036423841
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 20,
+              "median": -2.75811393534
+            },
+            "m60": {
+              "n": 20,
+              "median": -2.87422020482
+            },
+            "eod": {
+              "n": 20,
+              "median": -5.84893810489
+            }
+          }
+        },
+        "ES": {
+          "exact": {
+            "m30": {
+              "n": 41,
+              "median": -1.94893782888
+            },
+            "m60": {
+              "n": 41,
+              "median": -1.01667344449
+            },
+            "eod": {
+              "n": 41,
+              "median": -14.4947542794
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 8,
+              "median": 3.57442092365
+            },
+            "m60": {
+              "n": 8,
+              "median": 4.69946382235
+            },
+            "eod": {
+              "n": 8,
+              "median": 16.6763214819
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 21,
+              "median": -10.8441299013
+            },
+            "m60": {
+              "n": 21,
+              "median": -11.5112645946
+            },
+            "eod": {
+              "n": 20,
+              "median": -16.1808647888
+            }
+          }
+        },
+        "SP500": {
+          "exact": {
+            "m30": {
+              "n": 59,
+              "median": 1.78376242136
+            },
+            "m60": {
+              "n": 58,
+              "median": -0.0285010716394
+            },
+            "eod": {
+              "n": 59,
+              "median": -10.8797383142
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 15,
+              "median": 7.06393534241
+            },
+            "m60": {
+              "n": 15,
+              "median": 5.36365327606
+            },
+            "eod": {
+              "n": 15,
+              "median": -0.11532955661
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 22,
+              "median": -10.6660615787
+            },
+            "m60": {
+              "n": 22,
+              "median": -11.1309656966
+            },
+            "eod": {
+              "n": 22,
+              "median": -17.2087616897
+            }
+          }
+        },
+        "SPX": {
+          "exact": {
+            "cc": {
+              "n": 59,
+              "median": 7.5840333
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 16,
+              "median": -14.7599499109
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 22,
+              "median": -11.3807338024
+            }
+          }
+        },
+        "TNX": {
+          "exact": {
+            "m30": {
+              "n": 1,
+              "median": -0.19998550415
+            },
+            "m60": {
+              "n": 1,
+              "median": -0.400018692017
+            },
+            "eod": {
+              "n": 1,
+              "median": 0.399971008301
+            }
+          }
+        },
+        "TU": {
+          "exact": {
+            "m30": {
+              "n": 56,
+              "median": 0.0
+            },
+            "m60": {
+              "n": 56,
+              "median": 0.0
+            },
+            "eod": {
+              "n": 56,
+              "median": 0.0
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 16,
+              "median": 0.0
+            },
+            "m60": {
+              "n": 16,
+              "median": 0.0
+            },
+            "eod": {
+              "n": 16,
+              "median": -0.357270453734
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 22,
+              "median": -0.354032457769
+            },
+            "m60": {
+              "n": 22,
+              "median": -0.358316062467
+            },
+            "eod": {
+              "n": 22,
+              "median": 0.707476416669
+            }
+          }
+        },
+        "TY": {
+          "exact": {
+            "m30": {
+              "n": 56,
+              "median": -1.22870298384
+            },
+            "m60": {
+              "n": 56,
+              "median": -1.8566010863
+            },
+            "eod": {
+              "n": 56,
+              "median": 1.94196403269
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 16,
+              "median": -2.42201608812
+            },
+            "m60": {
+              "n": 16,
+              "median": 1.23368214619
+            },
+            "eod": {
+              "n": 16,
+              "median": 0.597371565115
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 22,
+              "median": 1.92050669896
+            },
+            "m60": {
+              "n": 22,
+              "median": 2.28634214327
+            },
+            "eod": {
+              "n": 22,
+              "median": 1.76636834668
+            }
+          }
+        },
+        "USDJPY": {
+          "exact": {
+            "m30": {
+              "n": 59,
+              "median": 0.503125668214
+            },
+            "m60": {
+              "n": 59,
+              "median": 0.480847830896
+            },
+            "eod": {
+              "n": 59,
+              "median": 6.17749169127
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 16,
+              "median": 0.765352151743
+            },
+            "m60": {
+              "n": 16,
+              "median": 6.73199307477
+            },
+            "eod": {
+              "n": 16,
+              "median": -7.57208122873
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 22,
+              "median": 1.03164416409
+            },
+            "m60": {
+              "n": 22,
+              "median": -1.84580738142
+            },
+            "eod": {
+              "n": 22,
+              "median": -1.59339767121
+            }
+          }
+        },
+        "UST10": {
+          "exact": {
+            "cc": {
+              "n": 59,
+              "median": 0.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 16,
+              "median": -0.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 22,
+              "median": 0.0
+            }
+          }
+        },
+        "UST2": {
+          "exact": {
+            "cc": {
+              "n": 59,
+              "median": 1.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 16,
+              "median": 1.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 22,
+              "median": 0.0
+            }
+          }
+        }
+      }
+    },
+    "n": 97,
+    "hits": 16,
+    "wrong": 22,
+    "exact": 59,
+    "p_smoothed": null,
+    "day26": {
+      "vintage": "2026-12-24",
+      "nowcast": 0.28009667318,
+      "threshold": 0.0478952145,
+      "above_if_poll_below": 0.23220145867999997,
+      "below_if_poll_above": 0.32799188768,
+      "grade": "C",
+      "mechanical": "none",
+      "p": null,
+      "above": {
+        "n": 45,
+        "hits": 7,
+        "wrong": 12,
+        "exact": 26,
+        "p_smoothed": 0.1702127659574468
+      },
+      "below": {
+        "n": 58,
+        "hits": 16,
+        "wrong": 7,
+        "exact": 35,
+        "p_smoothed": 0.2833333333333333
+      },
+      "note": "Fixed day-26 estimate against the supplied poll. Historical polls are final surveys."
+    },
+    "lean": "none",
+    "p": null,
+    "status": "no survey",
+    "rules": [
+      {
+        "model": "cleveland",
+        "grade": "D",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.017153892815882272,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 40,
+          "hits": 6,
+          "wrong": 11,
+          "exact": 23,
+          "p_smoothed": 0.16666666666666666
+        },
+        "below": {
+          "n": 57,
+          "hits": 10,
+          "wrong": 11,
+          "exact": 36,
+          "p_smoothed": 0.1864406779661017
+        },
+        "nowcast": 0.28009667318,
+        "gap_threshold": 0.034307785631764544,
+        "above_if_poll_below": 0.24578888754823544,
+        "below_if_poll_above": 0.31440445881176454,
+        "above_if_cast_over": null,
+        "below_if_cast_under": null,
+        "day26_threshold": 0.0478952145
+      },
+      {
+        "model": "joint",
+        "grade": "C",
+        "components": 0,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.0140242030949766,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 56,
+          "hits": 11,
+          "wrong": 13,
+          "exact": 32,
+          "p_smoothed": 0.20689655172413793
+        },
+        "below": {
+          "n": 68,
+          "hits": 19,
+          "wrong": 9,
+          "exact": 40,
+          "p_smoothed": 0.2857142857142857
+        }
+      },
+      {
+        "model": "cpi",
+        "grade": "C",
+        "components": 0,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.015215052126189559,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 45,
+          "hits": 7,
+          "wrong": 14,
+          "exact": 24,
+          "p_smoothed": 0.1702127659574468
+        },
+        "below": {
+          "n": 71,
+          "hits": 19,
+          "wrong": 12,
+          "exact": 40,
+          "p_smoothed": 0.273972602739726
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "series": "cle_pce_m",
+        "value": 0.28009667318,
+        "poll": null,
+        "time_utc": "2026-12-25T04:59:59Z",
+        "source": "Cleveland dated chart"
+      }
+    ],
+    "seasonal_only": {
+      "base": 0.30000000000000004,
+      "direction": "none",
+      "p": null,
+      "note": "Relative to the seasonal baseline. Not a survey probability."
+    }
+  },
+  {
+    "release": "pce_y",
+    "name": "Core PCE y/y",
+    "time_utc": "2027-01-28T13:30:00Z",
+    "time_sgt": "2027-01-28T21:30:00+08:00",
+    "period": "2026-12",
+    "consensus": null,
+    "source": "no matching TV row",
+    "survey_utc": null,
+    "snapshot": "TradingView recheck 2026-12-26T09:58:21Z",
+    "last_first": 3.4,
+    "last_period": "2026-11",
+    "last_release_utc": "2026-12-23T13:30:00Z",
+    "as_of": "2026-12-26T15:52:51Z",
+    "reference": "cleveland",
+    "grade": "C",
+    "market": {
+      "units": "Oriented price bp, UST2 UST10 and TNX in yield bp. cc is close to close.",
+      "priced": "No current survey. Historical drift is descriptive only.",
+      "TY_prior_close_proxy": {
+        "n": 71,
+        "aligned": 32,
+        "median_bp": -1.43947027494
+      },
+      "history": {
+        "DX": {
+          "exact": {
+            "m30": {
+              "n": 37,
+              "median": 0.543212559074
+            },
+            "m60": {
+              "n": 37,
+              "median": 2.94999754167
+            },
+            "eod": {
+              "n": 37,
+              "median": -0.983332513889
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 21,
+              "median": 3.05064063453
+            },
+            "m60": {
+              "n": 21,
+              "median": 2.4531449318
+            },
+            "eod": {
+              "n": 21,
+              "median": -4.13843050023
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 13,
+              "median": -6.41975308642
+            },
+            "m60": {
+              "n": 13,
+              "median": -5.13505186402
+            },
+            "eod": {
+              "n": 13,
+              "median": -3.08103111841
+            }
+          }
+        },
+        "DXY": {
+          "exact": {
+            "m30": {
+              "n": 6,
+              "median": -4.19617651437
+            },
+            "m60": {
+              "n": 6,
+              "median": -1.25821840656
+            },
+            "eod": {
+              "n": 6,
+              "median": -10.8634784175
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 4,
+              "median": -7.63514500687
+            },
+            "m60": {
+              "n": 4,
+              "median": -6.6764819521
+            },
+            "eod": {
+              "n": 4,
+              "median": -9.00346046285
+            }
+          }
+        },
+        "DXY_cash": {
+          "exact": {
+            "cc": {
+              "n": 41,
+              "median": 4.77492849264
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 21,
+              "median": 0.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 14,
+              "median": -8.09482531627
+            }
+          }
+        },
+        "DollarCFD": {
+          "exact": {
+            "m30": {
+              "n": 35,
+              "median": 1.50332234238
+            },
+            "m60": {
+              "n": 35,
+              "median": 3.02474239277
+            },
+            "eod": {
+              "n": 35,
+              "median": 1.91442519384
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 16,
+              "median": 4.07007708465
+            },
+            "m60": {
+              "n": 16,
+              "median": 0.0508491813285
+            },
+            "eod": {
+              "n": 16,
+              "median": -10.7007825769
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 14,
+              "median": -5.89333360297
+            },
+            "m60": {
+              "n": 14,
+              "median": -5.04575423121
+            },
+            "eod": {
+              "n": 14,
+              "median": 1.11730745296
+            }
+          }
+        },
+        "ES": {
+          "exact": {
+            "m30": {
+              "n": 32,
+              "median": 2.61565325336
+            },
+            "m60": {
+              "n": 32,
+              "median": 1.1816988054
+            },
+            "eod": {
+              "n": 32,
+              "median": 14.6088645273
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 18,
+              "median": 0.91424392028
+            },
+            "m60": {
+              "n": 18,
+              "median": 3.07490940825
+            },
+            "eod": {
+              "n": 18,
+              "median": 16.6763214819
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 13,
+              "median": -6.83682771194
+            },
+            "m60": {
+              "n": 13,
+              "median": -11.6202502227
+            },
+            "eod": {
+              "n": 11,
+              "median": -56.1797752809
+            }
+          }
+        },
+        "SP500": {
+          "exact": {
+            "m30": {
+              "n": 41,
+              "median": 2.75904767607
+            },
+            "m60": {
+              "n": 40,
+              "median": 1.35449823709
+            },
+            "eod": {
+              "n": 41,
+              "median": 11.2043888006
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 21,
+              "median": -1.11477985752
+            },
+            "m60": {
+              "n": 21,
+              "median": 2.22238472373
+            },
+            "eod": {
+              "n": 21,
+              "median": 17.7823242594
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 14,
+              "median": -11.1936152345
+            },
+            "m60": {
+              "n": 14,
+              "median": -11.1896930627
+            },
+            "eod": {
+              "n": 14,
+              "median": -69.3652397177
+            }
+          }
+        },
+        "SPX": {
+          "exact": {
+            "cc": {
+              "n": 41,
+              "median": 0.811851613016
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 21,
+              "median": 5.45255485831
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 14,
+              "median": -26.7743893402
+            }
+          }
+        },
+        "TNX": {
+          "exact": {
+            "m30": {
+              "n": 2,
+              "median": 1.25000476837
+            },
+            "m60": {
+              "n": 2,
+              "median": 1.75001621246
+            },
+            "eod": {
+              "n": 2,
+              "median": 1.65002346039
+            }
+          }
+        },
+        "TU": {
+          "exact": {
+            "m30": {
+              "n": 39,
+              "median": 0.0
+            },
+            "m60": {
+              "n": 39,
+              "median": -0.362699938341
+            },
+            "eod": {
+              "n": 39,
+              "median": 0.0
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 21,
+              "median": -0.0
+            },
+            "m60": {
+              "n": 21,
+              "median": -0.739207569486
+            },
+            "eod": {
+              "n": 21,
+              "median": -1.81238219516
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 13,
+              "median": -0.353932186593
+            },
+            "m60": {
+              "n": 13,
+              "median": 0.0
+            },
+            "eod": {
+              "n": 13,
+              "median": 0.707138563801
+            }
+          }
+        },
+        "TY": {
+          "exact": {
+            "m30": {
+              "n": 39,
+              "median": 0.0
+            },
+            "m60": {
+              "n": 39,
+              "median": -1.17370892019
+            },
+            "eod": {
+              "n": 39,
+              "median": 5.86854460094
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 21,
+              "median": -4.46030330062
+            },
+            "m60": {
+              "n": 21,
+              "median": -7.11828212125
+            },
+            "eod": {
+              "n": 21,
+              "median": -10.1203193523
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 13,
+              "median": -2.28102189781
+            },
+            "m60": {
+              "n": 13,
+              "median": -3.42153284672
+            },
+            "eod": {
+              "n": 13,
+              "median": 0.0
+            }
+          }
+        },
+        "USDJPY": {
+          "exact": {
+            "m30": {
+              "n": 41,
+              "median": 1.19415049971
+            },
+            "m60": {
+              "n": 41,
+              "median": 2.34788080279
+            },
+            "eod": {
+              "n": 41,
+              "median": 6.17749169127
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 21,
+              "median": -0.0896780557791
+            },
+            "m60": {
+              "n": 21,
+              "median": -2.36077958188
+            },
+            "eod": {
+              "n": 21,
+              "median": -2.05472917935
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 14,
+              "median": -6.93646104801
+            },
+            "m60": {
+              "n": 14,
+              "median": -6.98956412316
+            },
+            "eod": {
+              "n": 14,
+              "median": 3.95943069425
+            }
+          }
+        },
+        "UST10": {
+          "exact": {
+            "cc": {
+              "n": 41,
+              "median": 1.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 21,
+              "median": -3.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 14,
+              "median": 1.0
+            }
+          }
+        },
+        "UST2": {
+          "exact": {
+            "cc": {
+              "n": 41,
+              "median": 1.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 21,
+              "median": -1.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 14,
+              "median": 0.0
+            }
+          }
+        }
+      }
+    },
+    "n": 76,
+    "hits": 21,
+    "wrong": 14,
+    "exact": 41,
+    "p_smoothed": null,
+    "day26": {
+      "vintage": "2026-12-24",
+      "nowcast": 3.37644529272,
+      "threshold": 0.0765173144542,
+      "above_if_poll_below": 3.2999279782658,
+      "below_if_poll_above": 3.4529626071742,
+      "grade": "C",
+      "mechanical": "none",
+      "p": null,
+      "above": {
+        "n": 32,
+        "hits": 9,
+        "wrong": 6,
+        "exact": 17,
+        "p_smoothed": 0.29411764705882354
+      },
+      "below": {
+        "n": 44,
+        "hits": 15,
+        "wrong": 9,
+        "exact": 20,
+        "p_smoothed": 0.34782608695652173
+      },
+      "note": "Fixed day-26 estimate against the supplied poll. Historical polls are final surveys."
+    },
+    "lean": "none",
+    "p": null,
+    "status": "no survey",
+    "rules": [
+      {
+        "model": "cleveland",
+        "grade": "C",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.01631346620204193,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 33,
+          "hits": 11,
+          "wrong": 7,
+          "exact": 15,
+          "p_smoothed": 0.34285714285714286
+        },
+        "below": {
+          "n": 43,
+          "hits": 10,
+          "wrong": 7,
+          "exact": 26,
+          "p_smoothed": 0.24444444444444444
+        },
+        "nowcast": 3.37644529272,
+        "gap_threshold": 0.03262693240408386,
+        "above_if_poll_below": 3.3438183603159164,
+        "below_if_poll_above": 3.409072225124084,
+        "above_if_cast_over": null,
+        "below_if_cast_under": null,
+        "day26_threshold": 0.0765173144542
+      },
+      {
+        "model": "joint",
+        "grade": "C",
+        "components": 0,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.018441190466892417,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 37,
+          "hits": 10,
+          "wrong": 9,
+          "exact": 18,
+          "p_smoothed": 0.28205128205128205
+        },
+        "below": {
+          "n": 39,
+          "hits": 11,
+          "wrong": 8,
+          "exact": 20,
+          "p_smoothed": 0.2926829268292683
+        }
+      },
+      {
+        "model": "cpi",
+        "grade": "D",
+        "components": 0,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.019112841077678484,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 33,
+          "hits": 11,
+          "wrong": 9,
+          "exact": 13,
+          "p_smoothed": 0.34285714285714286
+        },
+        "below": {
+          "n": 43,
+          "hits": 7,
+          "wrong": 10,
+          "exact": 26,
+          "p_smoothed": 0.17777777777777778
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "series": "cle_pce_y",
+        "value": 3.37644529272,
+        "poll": null,
+        "time_utc": "2026-12-25T04:59:59Z",
+        "source": "Cleveland dated chart"
+      }
+    ],
+    "seasonal_only": {
+      "base": 3.4,
+      "direction": "none",
+      "p": null,
+      "note": "Relative to the seasonal baseline. Not a survey probability."
+    }
+  },
+  {
+    "release": "gdp",
+    "name": "Advance real GDP q/q SAAR",
+    "time_utc": "2027-01-28T13:30:00Z",
+    "time_sgt": "2027-01-28T21:30:00+08:00",
+    "period": "2026-12",
+    "consensus": null,
+    "source": "no matching TV row",
+    "survey_utc": null,
+    "snapshot": "TradingView recheck 2026-12-26T09:58:21Z",
+    "last_first": 3.4,
+    "last_period": "2026-09",
+    "last_release_utc": "2026-10-29T12:30:00Z",
+    "as_of": "2026-12-26T15:52:51Z",
+    "reference": "atlanta",
+    "grade": "B",
+    "market": {
+      "units": "Oriented price bp, UST2 UST10 and TNX in yield bp. cc is close to close.",
+      "priced": "No current survey. Historical drift is descriptive only.",
+      "TY_prior_close_proxy": {
+        "n": 24,
+        "aligned": 11,
+        "median_bp": -0.58186896311
+      },
+      "history": {
+        "DX": {
+          "exact": {
+            "m30": {
+              "n": 1,
+              "median": -0.0
+            },
+            "m60": {
+              "n": 1,
+              "median": -2.04655922231
+            },
+            "eod": {
+              "n": 1,
+              "median": 2.55819902788
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 16,
+              "median": -0.738588802995
+            },
+            "m60": {
+              "n": 16,
+              "median": -3.74086671917
+            },
+            "eod": {
+              "n": 16,
+              "median": 9.6238137767
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 8,
+              "median": -7.30591095487
+            },
+            "m60": {
+              "n": 8,
+              "median": -6.27800830074
+            },
+            "eod": {
+              "n": 8,
+              "median": -13.1077959899
+            }
+          }
+        },
+        "DXY": {
+          "right": {
+            "m30": {
+              "n": 1,
+              "median": -2.91858260238
+            },
+            "m60": {
+              "n": 1,
+              "median": -7.34675041819
+            },
+            "eod": {
+              "n": 1,
+              "median": -25.2613651764
+            }
+          }
+        },
+        "DXY_cash": {
+          "exact": {
+            "cc": {
+              "n": 1,
+              "median": 12.245649536
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 17,
+              "median": 9.39393865551
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 8,
+              "median": -10.2319720977
+            }
+          }
+        },
+        "DollarCFD": {
+          "exact": {
+            "m30": {
+              "n": 1,
+              "median": -0.102348907427
+            },
+            "m60": {
+              "n": 1,
+              "median": -2.86576940791
+            },
+            "eod": {
+              "n": 1,
+              "median": 5.52684100097
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 14,
+              "median": -4.58163174447
+            },
+            "m60": {
+              "n": 14,
+              "median": -3.89947086552
+            },
+            "eod": {
+              "n": 14,
+              "median": 10.6909508033
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 6,
+              "median": -8.67535174291
+            },
+            "m60": {
+              "n": 6,
+              "median": -6.36839733323
+            },
+            "eod": {
+              "n": 6,
+              "median": -20.938372341
+            }
+          }
+        },
+        "ES": {
+          "exact": {
+            "m30": {
+              "n": 1,
+              "median": -4.61538461539
+            },
+            "m60": {
+              "n": 1,
+              "median": 3.84615384615
+            },
+            "eod": {
+              "n": 1,
+              "median": -100.769230769
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 15,
+              "median": 5.06996552423
+            },
+            "m60": {
+              "n": 15,
+              "median": 5.06996552423
+            },
+            "eod": {
+              "n": 15,
+              "median": -22.1490231713
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 7,
+              "median": 2.63157894737
+            },
+            "m60": {
+              "n": 7,
+              "median": -1.75438596491
+            },
+            "eod": {
+              "n": 7,
+              "median": 13.446884805
+            }
+          }
+        },
+        "SP500": {
+          "exact": {
+            "m30": {
+              "n": 1,
+              "median": -4.47295706761
+            },
+            "m60": {
+              "n": 1,
+              "median": 2.78713831036
+            },
+            "eod": {
+              "n": 1,
+              "median": -101.536740697
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 17,
+              "median": 4.05020798365
+            },
+            "m60": {
+              "n": 17,
+              "median": 4.05020798365
+            },
+            "eod": {
+              "n": 17,
+              "median": -25.2884871855
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 8,
+              "median": -0.61518067998
+            },
+            "m60": {
+              "n": 8,
+              "median": 0.0963329895795
+            },
+            "eod": {
+              "n": 8,
+              "median": 19.7386490702
+            }
+          }
+        },
+        "SPX": {
+          "exact": {
+            "cc": {
+              "n": 1,
+              "median": -31.3435879261
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 17,
+              "median": -37.5025193739
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 8,
+              "median": 49.3555303878
+            }
+          }
+        },
+        "TU": {
+          "exact": {
+            "m30": {
+              "n": 1,
+              "median": 0.361559042592
+            },
+            "m60": {
+              "n": 1,
+              "median": 1.44623617037
+            },
+            "eod": {
+              "n": 1,
+              "median": 3.61559042592
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 16,
+              "median": -0.891172032319
+            },
+            "m60": {
+              "n": 16,
+              "median": -0.534493959298
+            },
+            "eod": {
+              "n": 16,
+              "median": 1.60571578834
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 8,
+              "median": -0.360516259284
+            },
+            "m60": {
+              "n": 8,
+              "median": 0.530704327304
+            },
+            "eod": {
+              "n": 8,
+              "median": -0.0
+            }
+          }
+        },
+        "TY": {
+          "exact": {
+            "m30": {
+              "n": 1,
+              "median": -3.57227911407
+            },
+            "m60": {
+              "n": 1,
+              "median": 2.38151940938
+            },
+            "eod": {
+              "n": 1,
+              "median": 10.7168373422
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 16,
+              "median": -6.84373776826
+            },
+            "m60": {
+              "n": 16,
+              "median": -7.22249935561
+            },
+            "eod": {
+              "n": 16,
+              "median": -8.81022767267
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 8,
+              "median": -0.024890380255
+            },
+            "m60": {
+              "n": 8,
+              "median": 6.33300661909
+            },
+            "eod": {
+              "n": 8,
+              "median": 8.8733027823
+            }
+          }
+        },
+        "USDJPY": {
+          "exact": {
+            "m30": {
+              "n": 1,
+              "median": -5.42090078833
+            },
+            "m60": {
+              "n": 1,
+              "median": -4.77774306768
+            },
+            "eod": {
+              "n": 1,
+              "median": -10.2905235304
+            }
+          },
+          "right": {
+            "m30": {
+              "n": 17,
+              "median": -4.58727974311
+            },
+            "m60": {
+              "n": 17,
+              "median": -0.420059228352
+            },
+            "eod": {
+              "n": 17,
+              "median": 3.87286442334
+            }
+          },
+          "wrong": {
+            "m30": {
+              "n": 8,
+              "median": -2.14882611351
+            },
+            "m60": {
+              "n": 8,
+              "median": -2.78166067754
+            },
+            "eod": {
+              "n": 8,
+              "median": -6.09920415137
+            }
+          }
+        },
+        "UST10": {
+          "exact": {
+            "cc": {
+              "n": 1,
+              "median": 3.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 17,
+              "median": -2.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 8,
+              "median": 0.5
+            }
+          }
+        },
+        "UST2": {
+          "exact": {
+            "cc": {
+              "n": 1,
+              "median": 1.0
+            }
+          },
+          "right": {
+            "cc": {
+              "n": 17,
+              "median": 0.0
+            }
+          },
+          "wrong": {
+            "cc": {
+              "n": 8,
+              "median": 0.0
+            }
+          }
+        }
+      }
+    },
+    "n": 26,
+    "hits": 17,
+    "wrong": 8,
+    "exact": 1,
+    "p_smoothed": null,
+    "day26": {
+      "vintage": "2026-12-23",
+      "nowcast": 0.775832803637,
+      "threshold": 1.177438097516,
+      "above_if_poll_below": -0.4016052938789999,
+      "below_if_poll_above": 1.953270901153,
+      "grade": "C",
+      "mechanical": "none",
+      "p": null,
+      "above": {
+        "n": 12,
+        "hits": 7,
+        "wrong": 5,
+        "exact": 0,
+        "p_smoothed": 0.5714285714285714
+      },
+      "below": {
+        "n": 6,
+        "hits": 2,
+        "wrong": 4,
+        "exact": 0,
+        "p_smoothed": 0.375
+      },
+      "note": "Fixed day-26 estimate against the supplied poll. Historical polls are final surveys."
+    },
+    "lean": "none",
+    "p": null,
+    "status": "no survey",
+    "rules": [
+      {
+        "model": "atlanta",
+        "grade": "B",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.32671929324139126,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 13,
+          "hits": 8,
+          "wrong": 5,
+          "exact": 0,
+          "p_smoothed": 0.6
+        },
+        "below": {
+          "n": 13,
+          "hits": 9,
+          "wrong": 3,
+          "exact": 1,
+          "p_smoothed": 0.6666666666666666
+        },
+        "nowcast": 0.775832803637,
+        "gap_threshold": 0.6534385864827825,
+        "above_if_poll_below": 0.1223942171542175,
+        "below_if_poll_above": 1.4292713901197827,
+        "above_if_cast_over": null,
+        "below_if_cast_under": null,
+        "day26_threshold": 1.177438097516
+      },
+      {
+        "model": "new_york",
+        "grade": "D",
+        "components": 1,
+        "ready": false,
+        "mechanical": "none",
+        "past_sd": 0.2537800774772499,
+        "correction_pp": null,
+        "p": null,
+        "above": {
+          "n": 2,
+          "hits": 0,
+          "wrong": 2,
+          "exact": 0,
+          "p_smoothed": 0.25
+        },
+        "below": {
+          "n": 3,
+          "hits": 0,
+          "wrong": 3,
+          "exact": 0,
+          "p_smoothed": 0.2
+        },
+        "nowcast": 2.95,
+        "gap_threshold": 0.5075601549544998,
+        "above_if_poll_below": 2.4424398450455005,
+        "below_if_poll_above": 3.4575601549545,
+        "above_if_cast_over": null,
+        "below_if_cast_under": null
+      }
+    ],
+    "inputs": [
+      {
+        "series": "atlanta",
+        "value": 0.775832803637,
+        "poll": null,
+        "time_utc": "2026-12-24T04:59:59Z",
+        "source": "TrackingHistory"
+      },
+      {
+        "series": "new_york",
+        "value": 2.95,
+        "poll": null,
+        "time_utc": "2026-12-26T04:59:59Z",
+        "source": "Forecasts By Quarter"
+      }
+    ],
+    "seasonal_only": {
+      "base": 2.5999999999999996,
+      "direction": "none",
+      "p": null,
+      "note": "Relative to the seasonal baseline. Not a survey probability."
+    }
+  }
+]
