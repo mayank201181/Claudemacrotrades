@@ -114,6 +114,15 @@ the top fifth. `attention/place.py` adds them to the two finished JSON files, fr
 tab, else (funds and indices only) Yahoo's daily closes. A close that misses a session prints its date. They cannot move a
 score, a seat or the digest text, and a market nobody has gets no bar.
 
+Since 26 Dec 2026 a market that has sat near its 52-week low or high for unusually long says so first (`attention/stays.py`,
+study C23). A stay starts at the first close in the outer tenth of the past 252 closes and ends after three closes in a row
+more than half an average daily range beyond it. The sentence (`plain` on the row) appears only where at least four in five
+past stays on that side ended sooner. `stay` holds what the opened card shows: past stays split at today's day count, the
+market's positioning, season, analogs, momentum and company, today's regime, and the dates of the past stays. Past stays are
+frozen in `attention/stays_history.json.gz` (cut 24 Dec 2026, changes only, no price levels). `attention/stays_feed.py` reads
+the closes since. Currencies have two years of hourly closes there, so export a new file before the end of 2027. Not
+counted: USDIDR and USDMYR (the study used a midday fixing), real and non-US yields, and NZDSEK (no daily feed in this job).
+
 ### Movers
 
 A main tab since 25 Dec 2026, before that the Moves view of Attention (code comments may still say so).

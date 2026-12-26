@@ -391,6 +391,13 @@ def main():
         mark(args.out, docs, _time(doc["built_at"]), fetch=None if args.root else yahoo)
     except Exception as exc:  # noqa: BLE001
         print("Places in the yearly range skipped:", type(exc).__name__)
+    # Then the markets that have sat near a 52-week low or high for unusually long, with what else they show.
+    if not args.root:
+        try:
+            from .stays import mark as stays
+            stays(args.out, _time(doc["built_at"]))
+        except Exception as exc:  # noqa: BLE001
+            print("Rare stays skipped:", type(exc).__name__, exc)
 
 
 if __name__ == "__main__":

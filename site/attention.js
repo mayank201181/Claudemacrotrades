@@ -268,6 +268,13 @@
       words.colSpan = hr.children.length;
       say.hidden = tr.hidden;
       if (tr.onclick) { say.style.cursor = 'pointer'; say.title = tr.title; say.onclick = tr.onclick; }
+      // A rare stay leads (attention-stays.js). A row about positions, vol or past paths keeps its own sentence above it.
+      const own = words.textContent, price = ['technicals','trend'].includes(r.tab);
+      const stay = window.MacroDeskStays?.(r, price ? own : '');
+      if (stay) {
+        if (price) words.textContent = '';
+        words.append(stay);
+      }
       say.append(words);
       if (words.textContent) tbody.append(say);
       tbody.append(tr, detail);
