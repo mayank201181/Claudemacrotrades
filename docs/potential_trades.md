@@ -1,6 +1,9 @@
 # Potential trades
 
-**Attention → Potential trades** is a list of questions for the morning review.
+Since 26 December 2026 the dashboard no longer shows this list; [Next 2 days](next2days.md) took its place in Watch (owner's
+yes). The two files below are still published every morning, because the Takeaways read them.
+
+It is a list of questions for the morning review.
 A catalyst names the observation that prompted a closer look. It makes no claim
 about what the market will do.
 

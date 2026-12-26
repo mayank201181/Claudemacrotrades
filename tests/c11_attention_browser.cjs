@@ -36,40 +36,28 @@ const stay = {market:'EURJPY',side:'low',day:41,start:'2026-10-28',asof:'2026-12
   combo:['Same end, positioning and season together','30 October 2008: −10.1% after 10 sessions, +22.3% after 60.'],
   regime:[['Our dollar basket above its 50-day average','10 of the 19 cases, 4 up after 10 sessions']],now:['below','above','flat'],reached:true,
   table:[['2018-09-06',56,.5,-11.1,-31.8,'above','cross','inv.'],['2016-01-08',101,-.2,null,0,'below','above','flat']],foot:'Closes to 17 December 2026.'};
-const hist = {n:22,median_sd:-.4,up:7,down:15,read:'nothing',role:'own',unit:'%',base_n:690,base_median_sd:.08,
-  without_n:146,without_median_sd:-.03,as_of:'2026-12-15'};
-const reports = {
-  'desk_attention.json':{...stamp,count:2,rows:[reading,{...count,plain,stay}]},
-  'potential_trades.json':{...stamp,count:3,desk_checked:2,additional_changes:2,rows:[
-    {...reading,desk_rank:2,watch:'A second close below the five-day average.',catalysts:[
-      {kind:'meeting',what:'BoE',when:'2026-12-24',hist},
-      {kind:'data',what:'AU CPI',when:'2026-12-23',hist:{...hist,n:19,up:5,down:14}},
-      {kind:'data',what:'AU wages',when:'2026-12-24',hist:{...hist,n:19,up:5,down:14}},
-      {kind:'momentum',what:'5d MA turned',hist:null},
-      {kind:'runup',what:'Run-up 1.8σ',hist},
-    ]},
-    {...reading,tab:'cftc',id:'JPY',x:{instrument:'USDJPY'},signal:'FLIP',label:'Example change',
-      score:53.4,watch:'A follow-through reading.',catalysts:[
-      {kind:'data',what:'AU CPI',when:'2026-12-23',hist},
-      {kind:'change',what:'CFTC flip',hist:null},
-    ]},
-    {...reading,tab:'technicals',label:'<img src=x>'+'X'.repeat(70),watch:'Expired prompt',catalysts:[
-      {kind:'leader',what:'SPX turned first',lead:'SPX',hist:null},
-      {kind:'seasonality',what:'Seasonal flips',hist:null},
-    ],x:{frame:'H4',stale_after:'2026-12-17T23:59:59Z'}},
-  ]},
-};
+const events = {version:1,built_at:'2026-12-17T22:40:00Z',sources:{closes:'ok'},shut:[],smaller:[],
+  markets:{EURUSD:{name:'EURUSD',unit:'%',day:.33,last:'2026-12-17',facts:['Nothing unusual'],score:0}},
+  events:[{id:'JOBS',name:'US jobs',country:'US',utc:'2026-12-18T13:30:00Z',tier:'clear',est:1.6,crit:0,
+    markets:[{m:'EURUSD',est:1.6,r24:1.7,n24:24,ab24:18,usual:.53}]}]};
+const reports = {'desk_attention.json':{...stamp,count:2,rows:[reading,{...count,plain,stay}]}, 'nextdays.json':events};
 
-async function checkPotential(p,width,reads,errors) {
-  const box = p.locator('#scoresBody'), views = box.locator('.att-views button'), potential = views.nth(1);
+async function checkWatch(p,width,reads,errors) {
+  const box = p.locator('#scoresBody'), views = box.locator('.att-views button');
   const width_ok = async name => assert.deepEqual(await box.evaluate(el=>[el,...el.querySelectorAll('*')].filter(e=>{
     const r=e.getBoundingClientRect();
     return e.clientWidth && (e.scrollWidth>e.clientWidth+1 || r.left < -1 || r.right > innerWidth+1);
   }).map(e=>e.className||e.tagName)),[],name+' '+width+'px');
+  await box.locator('.nd-event').waitFor();
+  assert.deepEqual([...reads],['nextdays.json']);
+  assert.deepEqual(await views.allTextContents(),['Next 2 days','Attention']);
+  assert.match(await box.locator('.nd-event').textContent(),/Fri 18 Dec 21:30 SGT.*US jobs.*EURUSD.*1\.6x an ordinary day/);
+  await width_ok('Next 2 days');
+  await p.screenshot({fullPage:true,path:path.join(out,'nextdays-'+width+'.png')});
+  if (width===320) await views.nth(1).press('Enter');
+  else await views.nth(1).click();
   await box.locator('.att-table').waitFor();
-  assert.deepEqual([...reads],['desk_attention.json']);
-  assert.equal(await p.locator('#mainTabs button').filter({hasText:'Potential trades'}).count(),0);
-  assert.deepEqual(await views.allTextContents(),['Attention','Potential trades']);
+  assert.deepEqual([...reads],['nextdays.json','desk_attention.json']);
   assert.deepEqual(await box.locator('.att-table .att-places').allTextContents(),
     ['LONGESTNAME▼ LOW 0%USDINR▲ HIGH 100% 11 Dec','▼ LOW 4%']);
   assert.equal(await box.locator('.att-table .pill').last().textContent(),'▼ CONFLUENCE LOW');
@@ -103,42 +91,8 @@ async function checkPotential(p,width,reads,errors) {
   await p.screenshot({fullPage:true,path:path.join(out,'stay-'+width+'.png')});
   await more.click();
   assert.ok(await body.isHidden());
-  if (width===320) await potential.press('Enter');
-  else await potential.click();
-  const table = box.locator('.att-potential');
-  await table.waitFor();
-  assert.deepEqual([...reads],Object.keys(reports));
-  assert.match(await box.textContent(),/Checked 2 desk rows and 2 other changes/);
-  assert.equal(await potential.getAttribute('aria-pressed'),'true');
-  assert.equal(await table.locator('tbody').count(),3);
-  const first = table.locator('tbody').first();
-  assert.match(await first.locator('.att-reading').textContent(),/Example FX.*EXTREME HIGH.*96\.5/);
-  assert.match(await first.locator('.att-tag').first().textContent(),/BoE Thu 24 Dec/);
-  assert.match(await first.locator('.att-history').first().textContent(),/5d median -0\.4σ · 7↑ 15↓ · n 22.*Without.*146.*Baseline.*690/);
-  assert.equal(await first.locator('.att-tag').nth(1).locator('.pill').count(),2);
-  assert.match(await first.locator('.att-history').nth(1).textContent(),/thin · n 19 · 5↑ 14↓/);
-  assert.match(await first.locator('.att-history').nth(2).textContent(),/History unavailable/);
-  assert.match(await first.locator('.att-watch').textContent(),/second close/);
-  assert.equal(await table.locator('img').count(),0);
-  assert.equal(await table.locator('tbody').last().locator('.att-history').count(),1);
-  assert.match(await table.locator('tbody').last().textContent(),/Expired.*<img src=x>.*Check the source/);
-  assert.doesNotMatch(await table.textContent(),/Expired prompt/);
-  await width_ok('Potential trades');
-  await p.screenshot({fullPage:true,path:path.join(out,'potential-'+width+'.png')});
-  const source = box.getByLabel('All sources'), kind = box.getByLabel('All catalysts');
-  await kind.selectOption('data');
-  assert.equal(await table.locator('tbody:visible').count(),2);
-  await source.selectOption('cftc');
-  assert.match(await table.locator('tbody:visible').textContent(),/#2 .*JPY vs USD/);
-  await box.getByLabel('Desk list only').check();
-  assert.equal(await table.isVisible(),false);
-  await source.selectOption('');
-  assert.equal(await table.locator('tbody:visible').count(),1);
-  await views.first().click();
-  await box.locator('.att-table').waitFor();
-  assert.equal(await table.count(),0);
   assert.deepEqual(errors,[]);
-  console.log('attention',width+'px · potential trades, gate, dates, comparisons and width passed');
+  console.log('attention',width+'px · Next 2 days, the list, gate, notes and width passed');
   await p.close();
 }
 
@@ -168,7 +122,7 @@ async function run(browser, tab, width) {
     if (m?.[1]==='health' && m[2]==='health.json')
       return route.fulfill({json:{checked_utc:new Date().toISOString(),tabs:[{tab:modules[tab],status:'ok'}]}});
     if (url.origin !== 'https://raw.githubusercontent.com' || !m ||
-        !(m[1]===tab || m[1]==='technicals-h4' && ['trend','technicals'].includes(tab)) || m[2].includes('..')) {
+        !(m[1]===tab || tab==='attention' && m[1]==='nextdays' || m[1]==='technicals-h4' && ['trend','technicals'].includes(tab)) || m[2].includes('..')) {
       errors.push('unexpected request');
       return route.abort();
     }
@@ -198,7 +152,7 @@ async function run(browser, tab, width) {
     await p.fill('#visitorName','Synthetic visitor');
     await p.click('#nameForm button');
   }
-  if (tab==='attention') return checkPotential(p,width,reads,errors);
+  if (tab==='attention') return checkWatch(p,width,reads,errors);
   const strip = p.locator('.at-strip');
   const docs = tab==='technicals' ? [tab,'technicals-h4'] : [tab];
   const inputs = docs.flatMap(rows);

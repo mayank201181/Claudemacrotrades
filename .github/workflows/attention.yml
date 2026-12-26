@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 34
     permissions:
       contents: write
-      actions: read
+      actions: write  # starts Next 2 days at the end
     env:
       STARTED: ${{ inputs.started }}
       PYTHONUNBUFFERED: '1'
@@ -84,3 +84,10 @@ jobs:
           chmod 700 "$GIT_ASKPASS"
           git -c http.followRedirects=false push -q --force-with-lease="refs/heads/attention-data:$PREVIOUS" \
             "https://github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/attention-data
+      # Next 2 days quotes this list, so it follows it. A run made with GITHUB_TOKEN starts no workflow_run.
+      - name: Start Next 2 days
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/nextdays.yml/dispatches" -f ref=main

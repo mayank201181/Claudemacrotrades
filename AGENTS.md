@@ -18,7 +18,7 @@ These paths run in production; a change to them deserves a full review:
 - `site/` (Vercel app, reads only the `dash_*` RPCs and the data branches).
 - `scripts/` (Apps Script feeders under `scripts/apps_script/`, and Python the scheduled tasks run).
 - `.github/workflows/` and the data-job code they run (`hybrid/`, `drivers_live/`, `technicals/`, `vol/`,
-  `cftc_live/`, `countries/`).
+  `cftc_live/`, `countries/`, `nextdays/`).
 
 ### Check for
 

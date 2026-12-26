@@ -1,0 +1,43 @@
+name: Next 2 days
+# Watch > Next 2 days (owner's yes, 26 Dec 2026, 22:01 SGT). nextdays/build.py reads public calendars and closes in about a
+# minute and publishes dates, moves and ratios only to nextdays-data. attention.yml starts it as its last step each
+# morning, so the Attention list it quotes is today's; the schedule keeps it current through the day.
+on:
+  schedule:
+    - cron: '42 1,5,9,13,17,23 * * *'
+  push:
+    branches: [main]
+    paths: ['nextdays/**', '.github/workflows/nextdays.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nextdays-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # The package's readers of closes need numpy; the holidays need exchange-calendars.
+      - run: python -m pip install pandas==2.2.3 numpy==2.3.5 exchange-calendars==4.13.4
+      - name: Read the calendars and the markets
+        run: python -m nextdays.build --out out
+      - name: Publish to nextdays-data
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          # Data-only branch: turn Vercel deployments off for it (root directory is site/).
+          mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b nextdays-data
+          git add nextdays.json site/vercel.json
+          git -c user.name='nextdays bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Next 2 days $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/nextdays-data

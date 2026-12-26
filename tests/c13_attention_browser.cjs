@@ -27,7 +27,7 @@ async function run(browser,width) {
       const main=document.querySelector('main');
       window.jumped=false;
       window.fetch=async()=>({ok:true,json:async()=>d});
-      window.desk=()=>MacroDeskAttentionTab.render(main,{active:()=>true});
+      window.desk=async()=>{ await MacroDeskAttentionTab.render(main,{active:()=>true}); main.querySelector('[data-view=desk_attention]').click(); };
       window.strip=()=>MacroDeskAttention.create('cftc',()=>true)(main,[{
         built:s.built_at,read:()=>s,match:()=>true,lag:()=>0,
       }],()=>{window.jumped=true;});

@@ -1,0 +1,1667 @@
+{
+ "made": "2026-12-26",
+ "note": "Size of the move in the 24 trading hours after each release, over the market's ordinary day. docs/next2days.md has the method.",
+ "types": {
+  "US_FOMC": {
+   "name": "Fed decision",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "14:00",
+   "tier": "clear",
+   "est": 1.49,
+   "tv": [
+    ["US", "Interest Rate"]
+   ],
+   "ff": [
+    ["USD", "Federal Funds Rate"]
+   ],
+   "cal": ["US_FOMC_DECISION"],
+   "markets": [
+    {"m": "USDJPY", "est": 1.49, "r24": 2.49, "n24": 16, "ab24": 15, "r4": 3.74, "n4": 16, "rL": 1.32, "nL": 120},
+    {"m": "USDSGD", "est": 1.49, "r24": 2.04, "n24": 16, "ab24": 12, "r4": 3.4, "n4": 16, "rL": 1.51, "nL": 119},
+    {"m": "US2Y", "est": 1.36, "r24": 1.53, "n24": 16, "ab24": 11, "r4": null, "n4": null, "rL": 1.61, "nL": 120}
+   ]
+  },
+  "US_NFP": {
+   "name": "US payrolls",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "clear",
+   "est": 1.44,
+   "tv": [
+    ["US", "Non Farm Payrolls"]
+   ],
+   "ff": [
+    ["USD", "Non-Farm Employment Change"]
+   ],
+   "cal": ["US_NFP"],
+   "markets": [
+    {"m": "US2Y", "est": 1.44, "r24": 1.85, "n24": 23, "ab24": 19, "r4": null, "n4": null, "rL": 1.6, "nL": 178},
+    {"m": "USDKRW", "est": 1.25, "r24": 1.33, "n24": 23, "ab24": 13, "r4": 2.04, "n4": 23, "rL": 1.31, "nL": 178},
+    {"m": "GOLD", "est": 1.22, "r24": 1.32, "n24": 23, "ab24": 12, "r4": 1.73, "n4": 22, "rL": 1.3, "nL": 178}
+   ]
+  },
+  "US_CPI": {
+   "name": "US CPI",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "clear",
+   "est": 1.22,
+   "tv": [
+    ["US", "Core Inflation Rate MoM"],
+    ["US", "Inflation Rate YoY"]
+   ],
+   "ff": [
+    ["USD", "Core CPI m/m"]
+   ],
+   "cal": ["US_CPI"],
+   "markets": [
+    {"m": "AUDUSD", "est": 1.22, "r24": 1.4, "n24": 22, "ab24": 16, "r4": 1.83, "n4": 22, "rL": 1.22, "nL": 179},
+    {"m": "EURUSD", "est": 1.2, "r24": 1.3, "n24": 22, "ab24": 14, "r4": 1.7, "n4": 22, "rL": 1.27, "nL": 179},
+    {"m": "US2Y", "est": 1.18, "r24": 1.39, "n24": 22, "ab24": 13, "r4": null, "n4": null, "rL": 1.21, "nL": 179}
+   ]
+  },
+  "US_PCE": {
+   "name": "US core PCE",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.11,
+   "tv": [
+    ["US", "Core PCE Price Index MoM"]
+   ],
+   "ff": [
+    ["USD", "Core PCE Price Index m/m"]
+   ],
+   "cal": ["US_PCE"],
+   "markets": [
+    {"m": "USDCNH", "est": 1.11, "r24": 1.3, "n24": 24, "ab24": 13, "r4": 1.34, "n4": 24, "rL": null, "nL": null},
+    {"m": "GOLD", "est": 1.1, "r24": 1.27, "n24": 24, "ab24": 16, "r4": 1.29, "n4": 24, "rL": 1.05, "nL": 177},
+    {"m": "GBPUSD", "est": 1.08, "r24": 1.2, "n24": 24, "ab24": 14, "r4": 1.43, "n4": 24, "rL": 0.97, "nL": 177}
+   ]
+  },
+  "US_PPI": {
+   "name": "US PPI",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "some",
+   "est": 1.13,
+   "tv": [
+    ["US", "PPI MoM"]
+   ],
+   "ff": [
+    ["USD", "Core PPI m/m"]
+   ],
+   "cal": ["US_PPI"],
+   "markets": [
+    {"m": "US2Y", "est": 1.13, "r24": 1.35, "n24": 23, "ab24": 18, "r4": null, "n4": null, "rL": 1.03, "nL": 179},
+    {"m": "USDKRW", "est": 1.07, "r24": 1.18, "n24": 23, "ab24": 13, "r4": 1.24, "n4": 23, "rL": 1.02, "nL": 179},
+    {"m": "GBPUSD", "est": 1.06, "r24": 1.16, "n24": 23, "ab24": 15, "r4": 0.97, "n4": 23, "rL": 1.09, "nL": 179}
+   ]
+  },
+  "US_RETAIL": {
+   "name": "US retail sales",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "some",
+   "est": 1.1,
+   "tv": [
+    ["US", "Retail Sales MoM"]
+   ],
+   "ff": [
+    ["USD", "Core Retail Sales m/m"]
+   ],
+   "cal": ["US_RETAIL_SALES"],
+   "markets": [
+    {"m": "GBPUSD", "est": 1.1, "r24": 1.38, "n24": 24, "ab24": 13, "r4": 0.87, "n4": 24, "rL": 1.23, "nL": 178},
+    {"m": "US10Y", "est": 1.1, "r24": 1.03, "n24": 24, "ab24": 15, "r4": null, "n4": null, "rL": 1.22, "nL": 178},
+    {"m": "USDKRW", "est": 1.07, "r24": 1.07, "n24": 24, "ab24": 13, "r4": 1.23, "n4": 24, "rL": 1.12, "nL": 178}
+   ]
+  },
+  "US_ISM_M": {
+   "name": "US ISM manufacturing",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "10:00",
+   "tier": "clear",
+   "est": 1.23,
+   "tv": [
+    ["US", "ISM Manufacturing PMI"]
+   ],
+   "ff": [
+    ["USD", "ISM Manufacturing PMI"]
+   ],
+   "cal": ["US_ISM_MFG"],
+   "markets": [
+    {"m": "US10Y", "est": 1.23, "r24": 1.34, "n24": 24, "ab24": 16, "r4": null, "n4": null, "rL": 1.3, "nL": 178},
+    {"m": "DXY", "est": 1.16, "r24": 1.34, "n24": 24, "ab24": 18, "r4": 1.61, "n4": 24, "rL": 1.12, "nL": 178},
+    {"m": "USDJPY", "est": 1.16, "r24": 1.48, "n24": 24, "ab24": 17, "r4": 1.55, "n4": 23, "rL": 1.11, "nL": 178}
+   ]
+  },
+  "US_ISM_S": {
+   "name": "US ISM services",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "10:00",
+   "tier": "some",
+   "est": 1.1,
+   "tv": [
+    ["US", "ISM Services PMI"]
+   ],
+   "ff": [
+    ["USD", "ISM Services PMI"],
+    ["USD", "ISM Non-Manufacturing PMI"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "EURUSD", "est": 1.1, "r24": 1.15, "n24": 24, "ab24": 14, "r4": 1.04, "n4": 24, "rL": 1.21, "nL": 177},
+    {"m": "AUDUSD", "est": 1.08, "r24": 1.17, "n24": 24, "ab24": 12, "r4": 1.06, "n4": 24, "rL": 1.14, "nL": 178},
+    {"m": "SPX", "est": 1.07, "r24": 1.13, "n24": 24, "ab24": 14, "r4": 1.14, "n4": 24, "rL": 1.11, "nL": 178}
+   ]
+  },
+  "US_JOLTS": {
+   "name": "US job openings (JOLTS)",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "10:00",
+   "tier": "none",
+   "est": 1.06,
+   "tv": [
+    ["US", "JOLTs Job Openings"]
+   ],
+   "ff": [
+    ["USD", "JOLTS Job Openings"]
+   ],
+   "cal": ["US_JOLTS"],
+   "markets": [
+    {"m": "USDJPY", "est": 1.06, "r24": 1.13, "n24": 23, "ab24": 11, "r4": 1.31, "n4": 23, "rL": 1.02, "nL": 178},
+    {"m": "AUDUSD", "est": 1.05, "r24": 1.18, "n24": 23, "ab24": 14, "r4": 1.0, "n4": 23, "rL": 1.02, "nL": 178}
+   ]
+  },
+  "US_ADP": {
+   "name": "US ADP jobs",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:15",
+   "tier": "some",
+   "est": 1.14,
+   "tv": [
+    ["US", "ADP Employment Change"]
+   ],
+   "ff": [
+    ["USD", "ADP Non-Farm Employment Change"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "USDJPY", "est": 1.14, "r24": 1.58, "n24": 24, "ab24": 13, "r4": 1.38, "n4": 24, "rL": 1.12, "nL": 176},
+    {"m": "EURUSD", "est": 1.07, "r24": 1.16, "n24": 24, "ab24": 14, "r4": 1.06, "n4": 24, "rL": 1.09, "nL": 175}
+   ]
+  },
+  "US_CLAIMS": {
+   "name": "US jobless claims",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.08,
+   "tv": [
+    ["US", "Initial Jobless Claims"]
+   ],
+   "ff": [
+    ["USD", "Unemployment Claims"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "USDCNH", "est": 1.08, "r24": 1.12, "n24": 99, "ab24": 53, "r4": 1.17, "n4": 100, "rL": null, "nL": null},
+    {"m": "AUDUSD", "est": 1.08, "r24": 1.12, "n24": 100, "ab24": 48, "r4": 1.28, "n4": 100, "rL": 1.02, "nL": 774},
+    {"m": "USDKRW", "est": 1.06, "r24": 1.07, "n24": 100, "ab24": 51, "r4": 1.21, "n4": 99, "rL": 1.04, "nL": 773}
+   ]
+  },
+  "US_GDP": {
+   "name": "US GDP, first estimate",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "some",
+   "est": 1.2,
+   "tv": [
+    ["US", "GDP Growth Rate QoQ Adv"]
+   ],
+   "ff": [
+    ["USD", "Advance GDP q/q"]
+   ],
+   "cal": ["US_GDP_ADV"],
+   "markets": [
+    {"m": "USDJPY", "est": 1.2, "r24": 1.92, "n24": 7, "ab24": 5, "r4": 1.67, "n4": 7, "rL": 1.33, "nL": 59},
+    {"m": "DXY", "est": 1.17, "r24": 1.4, "n24": 7, "ab24": 6, "r4": 1.8, "n4": 7, "rL": 1.18, "nL": 59},
+    {"m": "GOLD", "est": 1.1, "r24": 1.31, "n24": 7, "ab24": 6, "r4": 1.27, "n4": 7, "rL": 1.12, "nL": 59}
+   ]
+  },
+  "US_CONF": {
+   "name": "US consumer confidence",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "10:00",
+   "tier": "none",
+   "est": 1.01,
+   "tv": [
+    ["US", "CB Consumer Confidence"]
+   ],
+   "ff": [
+    ["USD", "CB Consumer Confidence"]
+   ],
+   "cal": [],
+   "markets": []
+  },
+  "US_UMICH": {
+   "name": "Michigan sentiment, preliminary",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "10:00",
+   "tier": "some",
+   "est": 1.12,
+   "tv": [
+    ["US", "Michigan Consumer Sentiment Prel"]
+   ],
+   "ff": [
+    ["USD", "Prelim UoM Consumer Sentiment"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "US2Y", "est": 1.12, "r24": 1.34, "n24": 24, "ab24": 16, "r4": null, "n4": null, "rL": 1.03, "nL": 178},
+    {"m": "SPX", "est": 1.05, "r24": 1.23, "n24": 24, "ab24": 14, "r4": 1.22, "n4": 24, "rL": 0.98, "nL": 178}
+   ]
+  },
+  "US_CHICAGO": {
+   "name": "Chicago PMI",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "09:45",
+   "tier": "some",
+   "est": 1.16,
+   "tv": [
+    ["US", "Chicago PMI"]
+   ],
+   "ff": [
+    ["USD", "Chicago PMI"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "EURUSD", "est": 1.16, "r24": 1.5, "n24": 24, "ab24": 19, "r4": 1.41, "n4": 24, "rL": 1.08, "nL": 178},
+    {"m": "USDJPY", "est": 1.14, "r24": 1.28, "n24": 24, "ab24": 14, "r4": 1.12, "n4": 24, "rL": 1.28, "nL": 178},
+    {"m": "GOLD", "est": 1.1, "r24": 1.24, "n24": 24, "ab24": 13, "r4": 1.41, "n4": 24, "rL": 1.06, "nL": 178}
+   ]
+  },
+  "US_EMPIRE": {
+   "name": "Empire State survey",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.03,
+   "tv": [
+    ["US", "NY Empire State Manufacturing Index"]
+   ],
+   "ff": [
+    ["USD", "Empire State Manufacturing Index"]
+   ],
+   "cal": [],
+   "markets": []
+  },
+  "US_PHILLY": {
+   "name": "Philadelphia Fed survey",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.07,
+   "tv": [
+    ["US", "Philadelphia Fed Manufacturing Index"]
+   ],
+   "ff": [
+    ["USD", "Philly Fed Manufacturing Index"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "RTY", "est": 1.07, "r24": 1.19, "n24": 24, "ab24": 16, "r4": 1.13, "n4": 24, "rL": 1.04, "nL": 88},
+    {"m": "USDJPY", "est": 1.05, "r24": 1.07, "n24": 24, "ab24": 14, "r4": 1.18, "n4": 24, "rL": 1.07, "nL": 178}
+   ]
+  },
+  "US_PMI": {
+   "name": "US flash PMI",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "09:45",
+   "tier": "none",
+   "est": 1.06,
+   "tv": [
+    ["US", "S&P Global Services PMI Flash"]
+   ],
+   "ff": [
+    ["USD", "Flash Services PMI"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "USDJPY", "est": 1.06, "r24": 1.3, "n24": 24, "ab24": 13, "r4": 1.41, "n4": 24, "rL": 0.94, "nL": 134},
+    {"m": "USDSGD", "est": 1.06, "r24": 1.16, "n24": 24, "ab24": 11, "r4": 1.34, "n4": 24, "rL": 1.0, "nL": 134},
+    {"m": "USDCNH", "est": 1.05, "r24": 1.14, "n24": 24, "ab24": 12, "r4": 1.09, "n4": 24, "rL": null, "nL": null}
+   ]
+  },
+  "US_DURABLES": {
+   "name": "US durable goods",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.05,
+   "tv": [
+    ["US", "Durable Goods Orders MoM"]
+   ],
+   "ff": [
+    ["USD", "Core Durable Goods Orders m/m"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "USDCNH", "est": 1.05, "r24": 1.06, "n24": 25, "ab24": 10, "r4": 1.25, "n4": 25, "rL": null, "nL": null}
+   ]
+  },
+  "US_ECI": {
+   "name": "US employment cost index",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "clear",
+   "est": 1.33,
+   "tv": [
+    ["US", "Employment Cost Index QoQ"]
+   ],
+   "ff": [
+    ["USD", "Employment Cost Index q/q"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "USDJPY", "est": 1.33, "r24": 1.94, "n24": 8, "ab24": 6, "r4": 2.07, "n4": 8, "rL": 1.64, "nL": 59},
+    {"m": "DXY", "est": 1.1, "r24": 1.71, "n24": 8, "ab24": 7, "r4": 1.19, "n4": 8, "rL": 1.11, "nL": 59},
+    {"m": "RTY", "est": 1.08, "r24": 1.2, "n24": 8, "ab24": 4, "r4": 1.09, "n4": 8, "rL": 1.24, "nL": 29}
+   ]
+  },
+  "US_MINUTES": {
+   "name": "Fed minutes",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "14:00",
+   "tier": "none",
+   "est": 1.08,
+   "tv": [
+    ["US", "FOMC Minutes"]
+   ],
+   "ff": [
+    ["USD", "FOMC Meeting Minutes"]
+   ],
+   "cal": ["US_FOMC_MINUTES"],
+   "markets": [
+    {"m": "USDCNH", "est": 1.08, "r24": 1.4, "n24": 16, "ab24": 8, "r4": 1.18, "n4": 16, "rL": null, "nL": null},
+    {"m": "USDJPY", "est": 1.07, "r24": 1.01, "n24": 16, "ab24": 8, "r4": 1.34, "n4": 16, "rL": 1.12, "nL": 119}
+   ]
+  },
+  "US_CHAIR": {
+   "name": "Fed Chair speaks",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "some",
+   "est": 1.18,
+   "tv": [],
+   "ff": [
+    ["USD", "Fed Chair Powell Speaks"],
+    ["USD", "Fed Chair Warsh Speaks"],
+    ["USD", "Fed Chairman Warsh Speaks"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "GBPUSD", "est": 1.18, "r24": 1.54, "n24": 17, "ab24": 12, "r4": 1.57, "n4": 17, "rL": 1.16, "nL": 104},
+    {"m": "AUDUSD", "est": 1.17, "r24": 1.15, "n24": 17, "ab24": 10, "r4": 1.72, "n4": 17, "rL": 1.25, "nL": 105},
+    {"m": "USDCNH", "est": 1.15, "r24": 1.54, "n24": 17, "ab24": 12, "r4": 1.39, "n4": 17, "rL": null, "nL": null}
+   ]
+  },
+  "US_GOODS": {
+   "name": "US goods trade",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.03,
+   "tv": [
+    ["US", "Goods Trade Balance Adv"]
+   ],
+   "ff": [
+    ["USD", "Goods Trade Balance"]
+   ],
+   "cal": [],
+   "markets": []
+  },
+  "US_HOMES": {
+   "name": "US pending home sales",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "10:00",
+   "tier": "none",
+   "est": 1.0,
+   "tv": [
+    ["US", "Pending Home Sales MoM"]
+   ],
+   "ff": [
+    ["USD", "Pending Home Sales m/m"]
+   ],
+   "cal": [],
+   "markets": []
+  },
+  "US_30Y": {
+   "name": "US 30-year auction",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "13:01",
+   "tier": "some",
+   "est": 1.11,
+   "tv": [
+    ["US", "30-Year Bond Auction Allotted at High"]
+   ],
+   "ff": [
+    ["USD", "30-y Bond Auction"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "USDKRW", "est": 1.11, "r24": 1.01, "n24": 24, "ab24": 10, "r4": 1.51, "n4": 24, "rL": 1.18, "nL": 177},
+    {"m": "US2Y", "est": 1.1, "r24": 1.24, "n24": 24, "ab24": 13, "r4": null, "n4": null, "rL": 1.1, "nL": 178},
+    {"m": "SPX", "est": 1.08, "r24": 1.09, "n24": 24, "ab24": 12, "r4": 1.19, "n4": 24, "rL": 1.16, "nL": 178}
+   ]
+  },
+  "US_10Y": {
+   "name": "US 10-year auction",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "13:01",
+   "tier": "none",
+   "est": 1.06,
+   "tv": [
+    ["US", "10-Year Note Auction Allotted at High"]
+   ],
+   "ff": [
+    ["USD", "10-y Bond Auction"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "GBPUSD", "est": 1.06, "r24": 1.15, "n24": 24, "ab24": 16, "r4": 0.99, "n4": 24, "rL": 1.12, "nL": 178}
+   ]
+  },
+  "US_REFUND": {
+   "name": "US refunding statement",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.08,
+   "tv": [],
+   "ff": [],
+   "cal": ["US_REFUNDING_STATEMENT"],
+   "markets": [
+    {"m": "GBPUSD", "est": 1.08, "r24": 1.68, "n24": 8, "ab24": 5, "r4": 1.66, "n4": 8, "rL": 0.97, "nL": 42},
+    {"m": "GOLD", "est": 1.08, "r24": 1.35, "n24": 8, "ab24": 7, "r4": 1.46, "n4": 8, "rL": 0.96, "nL": 42},
+    {"m": "AUDUSD", "est": 1.05, "r24": 0.9, "n24": 8, "ab24": 3, "r4": 1.22, "n4": 8, "rL": 1.18, "nL": 42}
+   ]
+  },
+  "US_EIA": {
+   "name": "US crude stocks",
+   "country": "US",
+   "tz": "America/New_York",
+   "time": "10:30",
+   "tier": "some",
+   "est": 1.13,
+   "tv": [
+    ["US", "EIA Crude Oil Stocks Change"]
+   ],
+   "ff": [
+    ["USD", "Crude Oil Inventories"]
+   ],
+   "cal": ["US_EIA_CRUDE"],
+   "markets": [
+    {"m": "USDCAD", "est": 1.13, "r24": 1.2, "n24": 105, "ab24": 63, "r4": 1.11, "n4": 105, "rL": 1.13, "nL": 773},
+    {"m": "USDNOK", "est": 1.1, "r24": 1.14, "n24": 105, "ab24": 65, "r4": 1.17, "n4": 105, "rL": 1.11, "nL": 766}
+   ]
+  },
+  "OPEC": {
+   "name": "OPEC+ meeting",
+   "country": "Global",
+   "tz": "UTC",
+   "time": "21:59",
+   "tier": "some",
+   "est": 1.16,
+   "tv": [],
+   "ff": [
+    ["All", "OPEC Meetings"],
+    ["All", "OPEC-JMMC Meetings"]
+   ],
+   "cal": ["OPEC_MEETING"],
+   "markets": [
+    {"m": "WTI", "est": 1.16, "r24": 1.7, "n24": 8, "ab24": 4, "r4": 1.41, "n4": 8, "rL": 1.24, "nL": 104},
+    {"m": "USDCAD", "est": 1.15, "r24": 1.87, "n24": 8, "ab24": 7, "r4": 1.61, "n4": 7, "rL": 1.13, "nL": 101},
+    {"m": "USDNOK", "est": 1.11, "r24": 1.65, "n24": 8, "ab24": 6, "r4": 1.44, "n4": 7, "rL": 1.08, "nL": 98}
+   ]
+  },
+  "EZ_ECB": {
+   "name": "ECB decision",
+   "country": "Euro area",
+   "tz": "Europe/Brussels",
+   "time": "14:15",
+   "tier": "some",
+   "est": 1.18,
+   "tv": [
+    ["EU", "ECB Interest Rate Decision"],
+    ["EU", "Deposit Facility Rate"]
+   ],
+   "ff": [
+    ["EUR", "Main Refinancing Rate"],
+    ["EUR", "Minimum Bid Rate"]
+   ],
+   "cal": ["EZ_ECB"],
+   "markets": [
+    {"m": "EU2Y", "est": 1.18, "r24": 1.31, "n24": 16, "ab24": 13, "r4": null, "n4": null, "rL": 1.26, "nL": 137},
+    {"m": "EURJPY", "est": 1.17, "r24": 0.97, "n24": 16, "ab24": 8, "r4": 1.16, "n4": 16, "rL": 1.55, "nL": 138},
+    {"m": "EURGBP", "est": 1.15, "r24": 0.94, "n24": 16, "ab24": 6, "r4": 1.16, "n4": 16, "rL": 1.52, "nL": 138}
+   ]
+  },
+  "EZ_CPI": {
+   "name": "Euro area flash CPI",
+   "country": "Euro area",
+   "tz": "Europe/Brussels",
+   "time": "11:00",
+   "tier": "some",
+   "est": 1.18,
+   "tv": [
+    ["EU", "Inflation Rate YoY Flash"]
+   ],
+   "ff": [
+    ["EUR", "CPI Flash Estimate y/y"]
+   ],
+   "cal": ["EZ_HICP_FLASH"],
+   "markets": [
+    {"m": "EURJPY", "est": 1.18, "r24": 1.61, "n24": 24, "ab24": 17, "r4": 1.54, "n4": 24, "rL": 1.16, "nL": 178},
+    {"m": "EURUSD", "est": 1.12, "r24": 1.3, "n24": 24, "ab24": 15, "r4": 1.29, "n4": 24, "rL": 1.11, "nL": 178},
+    {"m": "EURGBP", "est": 1.11, "r24": 1.62, "n24": 24, "ab24": 15, "r4": 1.21, "n4": 24, "rL": 1.08, "nL": 178}
+   ]
+  },
+  "DE_CPI": {
+   "name": "German flash CPI",
+   "country": "Germany",
+   "tz": "Europe/Berlin",
+   "time": "23:59",
+   "tier": "some",
+   "est": 1.17,
+   "tv": [
+    ["DE", "Inflation Rate YoY Prel"],
+    ["DE", "Inflation Rate MoM Prel"]
+   ],
+   "ff": [
+    ["EUR", "German Prelim CPI m/m"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "EURJPY", "est": 1.17, "r24": 1.6, "n24": 18, "ab24": 12, "r4": 1.55, "n4": 18, "rL": 1.17, "nL": 177},
+    {"m": "EURCHF", "est": 1.07, "r24": 1.72, "n24": 18, "ab24": 11, "r4": 1.02, "n4": 18, "rL": 1.03, "nL": 177},
+    {"m": "EURGBP", "est": 1.06, "r24": 1.46, "n24": 18, "ab24": 11, "r4": 0.88, "n4": 18, "rL": 1.07, "nL": 174}
+   ]
+  },
+  "ES_CPI": {
+   "name": "Spanish flash CPI",
+   "country": "Spain",
+   "tz": "Europe/Madrid",
+   "time": "09:00",
+   "tier": "none",
+   "est": 1.03,
+   "tv": [],
+   "ff": [
+    ["EUR", "Spanish Flash CPI y/y"]
+   ],
+   "cal": [],
+   "markets": []
+  },
+  "FR_CPI": {
+   "name": "French flash CPI",
+   "country": "France",
+   "tz": "Europe/Paris",
+   "time": "08:45",
+   "tier": "some",
+   "est": 1.2,
+   "tv": [
+    ["FR", "Inflation Rate YoY Prel"]
+   ],
+   "ff": [
+    ["EUR", "French Prelim CPI m/m"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "EURJPY", "est": 1.2, "r24": 1.64, "n24": 24, "ab24": 18, "r4": 1.23, "n4": 24, "rL": 1.32, "nL": 107},
+    {"m": "EURCHF", "est": 1.08, "r24": 1.2, "n24": 24, "ab24": 8, "r4": 1.18, "n4": 24, "rL": 1.12, "nL": 107}
+   ]
+  },
+  "EZ_PMI": {
+   "name": "Euro area flash PMIs",
+   "country": "Euro area",
+   "tz": "Europe/Brussels",
+   "time": "09:30",
+   "tier": "some",
+   "est": 1.14,
+   "tv": [
+    ["DE", "S&P Global Manufacturing PMI Flash"],
+    ["EU", "S&P Global Manufacturing PMI Flash"]
+   ],
+   "ff": [
+    ["EUR", "German Flash Manufacturing PMI"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "EU2Y", "est": 1.14, "r24": 1.48, "n24": 24, "ab24": 16, "r4": null, "n4": null, "rL": 1.06, "nL": 179},
+    {"m": "EURGBP", "est": 1.06, "r24": 1.04, "n24": 24, "ab24": 15, "r4": 1.04, "n4": 24, "rL": 1.17, "nL": 179}
+   ]
+  },
+  "DE_IFO": {
+   "name": "German Ifo",
+   "country": "Germany",
+   "tz": "Europe/Berlin",
+   "time": "10:00",
+   "tier": "none",
+   "est": 1.06,
+   "tv": [
+    ["DE", "Ifo Business Climate"]
+   ],
+   "ff": [
+    ["EUR", "German ifo Business Climate"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "EURCHF", "est": 1.06, "r24": 1.03, "n24": 24, "ab24": 17, "r4": 1.17, "n4": 24, "rL": 1.14, "nL": 180}
+   ]
+  },
+  "DE_ZEW": {
+   "name": "German ZEW",
+   "country": "Germany",
+   "tz": "Europe/Berlin",
+   "time": "11:00",
+   "tier": "none",
+   "est": 1.04,
+   "tv": [
+    ["DE", "ZEW Economic Sentiment Index"]
+   ],
+   "ff": [
+    ["EUR", "German ZEW Economic Sentiment"]
+   ],
+   "cal": [],
+   "markets": []
+  },
+  "UK_BOE": {
+   "name": "Bank of England decision",
+   "country": "United Kingdom",
+   "tz": "Europe/London",
+   "time": "12:00",
+   "tier": "clear",
+   "est": 1.3,
+   "tv": [
+    ["GB", "Interest Rate"]
+   ],
+   "ff": [
+    ["GBP", "Official Bank Rate"]
+   ],
+   "cal": ["UK_BOE"],
+   "markets": [
+    {"m": "GBPJPY", "est": 1.3, "r24": 1.61, "n24": 16, "ab24": 12, "r4": 1.92, "n4": 16, "rL": 1.42, "nL": 147},
+    {"m": "GBPAUD", "est": 1.27, "r24": 1.37, "n24": 16, "ab24": 9, "r4": 2.12, "n4": 16, "rL": 1.36, "nL": 147},
+    {"m": "EURGBP", "est": 1.26, "r24": 1.15, "n24": 16, "ab24": 8, "r4": 2.21, "n4": 16, "rL": 1.4, "nL": 147}
+   ]
+  },
+  "UK_CPI": {
+   "name": "UK CPI",
+   "country": "United Kingdom",
+   "tz": "Europe/London",
+   "time": "07:00",
+   "tier": "some",
+   "est": 1.13,
+   "tv": [
+    ["GB", "Inflation Rate YoY"]
+   ],
+   "ff": [
+    ["GBP", "CPI y/y"]
+   ],
+   "cal": ["UK_CPI"],
+   "markets": [
+    {"m": "UK2Y", "est": 1.13, "r24": 1.39, "n24": 24, "ab24": 15, "r4": null, "n4": null, "rL": 1.12, "nL": 180},
+    {"m": "GBPAUD", "est": 1.06, "r24": 0.94, "n24": 24, "ab24": 10, "r4": 1.33, "n4": 24, "rL": 1.14, "nL": 177},
+    {"m": "GBPUSD", "est": 1.06, "r24": 1.1, "n24": 24, "ab24": 13, "r4": 1.27, "n4": 24, "rL": 1.03, "nL": 178}
+   ]
+  },
+  "UK_JOBS": {
+   "name": "UK jobs and pay",
+   "country": "United Kingdom",
+   "tz": "Europe/London",
+   "time": "07:00",
+   "tier": "clear",
+   "est": 1.27,
+   "tv": [
+    ["GB", "Average Earnings incl. Bonus (3Mo/Yr)"],
+    ["GB", "Unemployment Rate"]
+   ],
+   "ff": [
+    ["GBP", "Average Earnings Index 3m/y"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "EURGBP", "est": 1.27, "r24": 1.55, "n24": 24, "ab24": 17, "r4": 1.98, "n4": 24, "rL": 1.16, "nL": 178},
+    {"m": "UK2Y", "est": 1.12, "r24": 1.24, "n24": 24, "ab24": 14, "r4": null, "n4": null, "rL": 1.13, "nL": 180},
+    {"m": "GBPUSD", "est": 1.08, "r24": 0.94, "n24": 24, "ab24": 11, "r4": 1.23, "n4": 24, "rL": 1.3, "nL": 178}
+   ]
+  },
+  "UK_GDP": {
+   "name": "UK monthly GDP",
+   "country": "United Kingdom",
+   "tz": "Europe/London",
+   "time": "07:00",
+   "tier": "some",
+   "est": 1.18,
+   "tv": [
+    ["GB", "GDP MoM"]
+   ],
+   "ff": [
+    ["GBP", "GDP m/m"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "UK10Y", "est": 1.18, "r24": 1.23, "n24": 24, "ab24": 19, "r4": null, "n4": null, "rL": 1.28, "nL": 78},
+    {"m": "EURGBP", "est": 1.13, "r24": 1.27, "n24": 24, "ab24": 13, "r4": 1.36, "n4": 24, "rL": 1.16, "nL": 78},
+    {"m": "GBPAUD", "est": 1.1, "r24": 1.14, "n24": 24, "ab24": 15, "r4": 1.42, "n4": 24, "rL": 1.08, "nL": 77}
+   ]
+  },
+  "UK_RETAIL": {
+   "name": "UK retail sales",
+   "country": "United Kingdom",
+   "tz": "Europe/London",
+   "time": "07:00",
+   "tier": "none",
+   "est": 1.06,
+   "tv": [
+    ["GB", "Retail Sales MoM"]
+   ],
+   "ff": [
+    ["GBP", "Retail Sales m/m"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "UK10Y", "est": 1.06, "r24": 1.13, "n24": 24, "ab24": 15, "r4": null, "n4": null, "rL": 1.05, "nL": 179}
+   ]
+  },
+  "UK_PMI": {
+   "name": "UK flash PMIs",
+   "country": "United Kingdom",
+   "tz": "Europe/London",
+   "time": "09:30",
+   "tier": "none",
+   "est": 1.03,
+   "tv": [
+    ["GB", "S&P Global Services PMI Flash"]
+   ],
+   "ff": [
+    ["GBP", "Flash Services PMI"]
+   ],
+   "cal": [],
+   "markets": []
+  },
+  "JP_BOJ": {
+   "name": "Bank of Japan decision",
+   "country": "Japan",
+   "tz": "Asia/Tokyo",
+   "time": "12:19",
+   "tier": "clear",
+   "est": 1.33,
+   "tv": [
+    ["JP", "Interest Rate"]
+   ],
+   "ff": [
+    ["JPY", "BOJ Policy Rate"],
+    ["JPY", "Overnight Call Rate"],
+    ["JPY", "Monetary Policy Statement"]
+   ],
+   "cal": ["JP_BOJ"],
+   "markets": [
+    {"m": "USDJPY", "est": 1.33, "r24": 2.05, "n24": 16, "ab24": 10, "r4": 1.91, "n4": 16, "rL": 1.49, "nL": 157},
+    {"m": "EURJPY", "est": 1.31, "r24": 1.98, "n24": 16, "ab24": 10, "r4": 2.04, "n4": 16, "rL": 1.42, "nL": 156},
+    {"m": "AUDJPY", "est": 1.19, "r24": 1.71, "n24": 16, "ab24": 11, "r4": 1.4, "n4": 16, "rL": 1.27, "nL": 155}
+   ]
+  },
+  "JP_TOKYO": {
+   "name": "Tokyo CPI",
+   "country": "Japan",
+   "tz": "Asia/Tokyo",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.07,
+   "tv": [
+    ["JP", "Tokyo Core CPI YoY"],
+    ["JP", "Tokyo CPI Ex Food and Energy YoY"]
+   ],
+   "ff": [
+    ["JPY", "Tokyo Core CPI y/y"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "N225", "est": 1.07, "r24": 1.27, "n24": 19, "ab24": 11, "r4": 1.26, "n4": 19, "rL": 1.0, "nL": 175}
+   ]
+  },
+  "JP_CPI": {
+   "name": "Japan CPI",
+   "country": "Japan",
+   "tz": "Asia/Tokyo",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.03,
+   "tv": [
+    ["JP", "Core Inflation Rate YoY"],
+    ["JP", "Inflation Rate YoY"]
+   ],
+   "ff": [
+    ["JPY", "National Core CPI y/y"]
+   ],
+   "cal": ["JP_CPI"],
+   "markets": []
+  },
+  "JP_WAGES": {
+   "name": "Japan wages",
+   "country": "Japan",
+   "tz": "Asia/Tokyo",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.08,
+   "tv": [
+    ["JP", "Average Cash Earnings YoY"]
+   ],
+   "ff": [
+    ["JPY", "Average Cash Earnings y/y"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "JP10Y", "est": 1.08, "r24": 1.15, "n24": 21, "ab24": 16, "r4": null, "n4": null, "rL": 1.06, "nL": 178},
+    {"m": "USDJPY", "est": 1.06, "r24": 1.02, "n24": 21, "ab24": 12, "r4": 1.32, "n4": 21, "rL": 1.08, "nL": 178}
+   ]
+  },
+  "JP_TANKAN": {
+   "name": "Tankan survey",
+   "country": "Japan",
+   "tz": "Asia/Tokyo",
+   "time": "08:50",
+   "tier": "some",
+   "est": 1.21,
+   "tv": [
+    ["JP", "Tankan Large Manufacturers Index"]
+   ],
+   "ff": [
+    ["JPY", "Tankan Manufacturing Index"]
+   ],
+   "cal": ["JP_TANKAN"],
+   "markets": [
+    {"m": "JP2Y", "est": 1.21, "r24": null, "n24": null, "ab24": null, "r4": null, "n4": null, "rL": 1.59, "nL": 45},
+    {"m": "JP10Y", "est": 1.09, "r24": null, "n24": null, "ab24": null, "r4": null, "n4": null, "rL": 1.19, "nL": 45}
+   ]
+  },
+  "JP_GDP": {
+   "name": "Japan GDP, first estimate",
+   "country": "Japan",
+   "tz": "Asia/Tokyo",
+   "time": "08:50",
+   "tier": "none",
+   "est": 1.13,
+   "tv": [
+    ["JP", "GDP Growth Rate QoQ Prel"]
+   ],
+   "ff": [
+    ["JPY", "Prelim GDP q/q"]
+   ],
+   "cal": ["JP_GDP"],
+   "markets": [
+    {"m": "JP2Y", "est": 1.13, "r24": 1.1, "n24": 7, "ab24": 4, "r4": null, "n4": null, "rL": 1.32, "nL": 60},
+    {"m": "USDJPY", "est": 1.05, "r24": 0.79, "n24": 7, "ab24": 4, "r4": 1.27, "n4": 7, "rL": 1.15, "nL": 60}
+   ]
+  },
+  "JP_IP": {
+   "name": "Japan industrial output and retail sales",
+   "country": "Japan",
+   "tz": "Asia/Tokyo",
+   "time": "08:50",
+   "tier": "none",
+   "est": 1.06,
+   "tv": [
+    ["JP", "Industrial Production MoM Prel"]
+   ],
+   "ff": [
+    ["JPY", "Prelim Industrial Production m/m"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "N225", "est": 1.06, "r24": 1.22, "n24": 17, "ab24": 8, "r4": 1.3, "n4": 17, "rL": 1.03, "nL": 178}
+   ]
+  },
+  "JP_UEDA": {
+   "name": "BoJ Governor speaks",
+   "country": "Japan",
+   "tz": "Asia/Tokyo",
+   "time": "10:05",
+   "tier": "none",
+   "est": 1.06,
+   "tv": [],
+   "ff": [
+    ["JPY", "BOJ Gov Ueda Speaks"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "JP2Y", "est": 1.06, "r24": 1.24, "n24": 17, "ab24": 10, "r4": null, "n4": null, "rL": 0.91, "nL": 14}
+   ]
+  },
+  "CN_PMI": {
+   "name": "China official PMI",
+   "country": "China",
+   "tz": "Asia/Shanghai",
+   "time": "09:30",
+   "tier": "some",
+   "est": 1.1,
+   "tv": [
+    ["CN", "NBS Manufacturing PMI"]
+   ],
+   "ff": [
+    ["CNY", "Manufacturing PMI"]
+   ],
+   "cal": ["CN_PMI_NBS"],
+   "markets": [
+    {"m": "USDKRW", "est": 1.1, "r24": 1.28, "n24": 17, "ab24": 12, "r4": 1.23, "n4": 17, "rL": 1.05, "nL": 178},
+    {"m": "USDCNH", "est": 1.07, "r24": 1.34, "n24": 17, "ab24": 9, "r4": 1.02, "n4": 17, "rL": null, "nL": null}
+   ]
+  },
+  "CN_CAIXIN": {
+   "name": "China private PMI (RatingDog, was Caixin)",
+   "country": "China",
+   "tz": "Asia/Shanghai",
+   "time": "09:45",
+   "tier": "some",
+   "est": 1.12,
+   "tv": [
+    ["CN", "RatingDog Manufacturing PMI"]
+   ],
+   "ff": [
+    ["CNY", "Caixin Manufacturing PMI"],
+    ["CNY", "RatingDog Manufacturing PMI"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "USDCNH", "est": 1.12, "r24": 1.3, "n24": 24, "ab24": 16, "r4": 1.26, "n4": 23, "rL": null, "nL": null},
+    {"m": "HSI", "est": 1.07, "r24": 1.13, "n24": 21, "ab24": 13, "r4": 1.06, "n4": 20, "rL": 1.11, "nL": 176}
+   ]
+  },
+  "CN_CPI": {
+   "name": "China CPI and PPI",
+   "country": "China",
+   "tz": "Asia/Shanghai",
+   "time": "09:30",
+   "tier": "some",
+   "est": 1.11,
+   "tv": [
+    ["CN", "Inflation Rate YoY"]
+   ],
+   "ff": [
+    ["CNY", "CPI y/y"]
+   ],
+   "cal": ["CN_CPI"],
+   "markets": [
+    {"m": "COPPER", "est": 1.11, "r24": 1.22, "n24": 18, "ab24": 14, "r4": 1.3, "n4": 18, "rL": 1.12, "nL": 178}
+   ]
+  },
+  "CN_ACT": {
+   "name": "China monthly activity data",
+   "country": "China",
+   "tz": "Asia/Shanghai",
+   "time": "10:00",
+   "tier": "none",
+   "est": 1.07,
+   "tv": [
+    ["CN", "Industrial Production YoY"]
+   ],
+   "ff": [
+    ["CNY", "Industrial Production y/y"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "HSCEI", "est": 1.07, "r24": 1.11, "n24": 21, "ab24": 13, "r4": 1.16, "n4": 21, "rL": 1.08, "nL": 164}
+   ]
+  },
+  "CN_TRADE": {
+   "name": "China trade",
+   "country": "China",
+   "tz": "Asia/Shanghai",
+   "time": "11:01",
+   "tier": "none",
+   "est": 1.05,
+   "tv": [
+    ["CN", "Balance of Trade"]
+   ],
+   "ff": [
+    ["CNY", "USD-Denominated Trade Balance"],
+    ["CNY", "Trade Balance"]
+   ],
+   "cal": ["CN_TRADE"],
+   "markets": [
+    {"m": "AUDUSD", "est": 1.05, "r24": 1.21, "n24": 21, "ab24": 13, "r4": 1.04, "n4": 21, "rL": 1.0, "nL": 173}
+   ]
+  },
+  "CN_CREDIT": {
+   "name": "China new loans",
+   "country": "China",
+   "tz": "Asia/Shanghai",
+   "time": "17:01",
+   "tier": "some",
+   "est": 1.1,
+   "tv": [
+    ["CN", "New Yuan Loans"]
+   ],
+   "ff": [
+    ["CNY", "New Loans"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "AUDUSD", "est": 1.1, "r24": 1.23, "n24": 23, "ab24": 14, "r4": 1.25, "n4": 23, "rL": 1.09, "nL": 177},
+    {"m": "COPPER", "est": 1.09, "r24": 1.32, "n24": 23, "ab24": 17, "r4": 0.82, "n4": 23, "rL": 1.13, "nL": 178}
+   ]
+  },
+  "CN_LPR": {
+   "name": "China loan prime rate",
+   "country": "China",
+   "tz": "Asia/Shanghai",
+   "time": "09:00",
+   "tier": "none",
+   "est": 1.04,
+   "tv": [
+    ["CN", "Loan Prime Rate 1Y"]
+   ],
+   "ff": [
+    ["CNY", "1-y Loan Prime Rate"]
+   ],
+   "cal": ["CN_LPR"],
+   "markets": []
+  },
+  "AU_RBA": {
+   "name": "RBA decision",
+   "country": "Australia",
+   "tz": "Australia/Sydney",
+   "time": "14:30",
+   "tier": "clear",
+   "est": 1.29,
+   "tv": [
+    ["AU", "RBA Interest Rate Decision"]
+   ],
+   "ff": [
+    ["AUD", "Cash Rate"]
+   ],
+   "cal": ["AU_RBA"],
+   "markets": [
+    {"m": "AU2Y", "est": 1.29, "r24": 1.48, "n24": 16, "ab24": 9, "r4": null, "n4": null, "rL": 1.48, "nL": 121},
+    {"m": "EURAUD", "est": 1.28, "r24": 1.49, "n24": 16, "ab24": 13, "r4": 1.91, "n4": 16, "rL": 1.35, "nL": 161},
+    {"m": "AUDNZD", "est": 1.27, "r24": 1.2, "n24": 16, "ab24": 12, "r4": 2.19, "n4": 16, "rL": 1.39, "nL": 161}
+   ]
+  },
+  "AU_CPI": {
+   "name": "Australian CPI",
+   "country": "Australia",
+   "tz": "Australia/Sydney",
+   "time": "11:30",
+   "tier": "clear",
+   "est": 1.31,
+   "tv": [
+    ["AU", "Inflation Rate YoY"],
+    ["AU", "Monthly CPI Indicator"]
+   ],
+   "ff": [
+    ["AUD", "CPI y/y"],
+    ["AUD", "Trimmed Mean CPI q/q"]
+   ],
+   "cal": ["AU_CPI"],
+   "markets": [
+    {"m": "AUDNZD", "est": 1.31, "r24": 1.66, "n24": 24, "ab24": 18, "r4": 2.28, "n4": 24, "rL": 1.32, "nL": 26},
+    {"m": "AU2Y", "est": 1.26, "r24": 1.43, "n24": 24, "ab24": 16, "r4": null, "n4": null, "rL": 1.69, "nL": 26},
+    {"m": "EURAUD", "est": 1.18, "r24": 1.3, "n24": 24, "ab24": 15, "r4": 1.74, "n4": 24, "rL": 1.11, "nL": 26}
+   ]
+  },
+  "AU_JOBS": {
+   "name": "Australian jobs",
+   "country": "Australia",
+   "tz": "Australia/Sydney",
+   "time": "11:30",
+   "tier": "clear",
+   "est": 1.4,
+   "tv": [
+    ["AU", "Employment Change"],
+    ["AU", "Unemployment Rate"]
+   ],
+   "ff": [
+    ["AUD", "Employment Change"]
+   ],
+   "cal": ["AU_EMPLOYMENT"],
+   "markets": [
+    {"m": "AU2Y", "est": 1.4, "r24": 1.86, "n24": 23, "ab24": 18, "r4": null, "n4": null, "rL": 1.48, "nL": 134},
+    {"m": "EURAUD", "est": 1.18, "r24": 1.25, "n24": 24, "ab24": 16, "r4": 1.78, "n4": 24, "rL": 1.19, "nL": 177},
+    {"m": "AUDNZD", "est": 1.16, "r24": 1.19, "n24": 24, "ab24": 13, "r4": 1.86, "n4": 24, "rL": 1.13, "nL": 177}
+   ]
+  },
+  "AU_WAGES": {
+   "name": "Australian wages",
+   "country": "Australia",
+   "tz": "Australia/Sydney",
+   "time": "11:30",
+   "tier": "some",
+   "est": 1.18,
+   "tv": [
+    ["AU", "Wage Price Index QoQ"]
+   ],
+   "ff": [
+    ["AUD", "Wage Price Index q/q"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "AUDNZD", "est": 1.18, "r24": 1.87, "n24": 8, "ab24": 5, "r4": 1.45, "n4": 8, "rL": 1.26, "nL": 59}
+   ]
+  },
+  "AU_GDP": {
+   "name": "Australian GDP",
+   "country": "Australia",
+   "tz": "Australia/Sydney",
+   "time": "11:30",
+   "tier": "clear",
+   "est": 1.27,
+   "tv": [
+    ["AU", "GDP Growth Rate QoQ"]
+   ],
+   "ff": [
+    ["AUD", "GDP q/q"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "AU2Y", "est": 1.27, "r24": 1.45, "n24": 8, "ab24": 6, "r4": null, "n4": null, "rL": 1.47, "nL": 45},
+    {"m": "AUDNZD", "est": 1.18, "r24": 1.08, "n24": 8, "ab24": 3, "r4": 1.6, "n4": 8, "rL": 1.35, "nL": 60},
+    {"m": "ASX200", "est": 1.06, "r24": 0.84, "n24": 8, "ab24": 4, "r4": 1.49, "n4": 8, "rL": 1.14, "nL": 60}
+   ]
+  },
+  "AU_MINUTES": {
+   "name": "RBA minutes",
+   "country": "Australia",
+   "tz": "Australia/Sydney",
+   "time": "11:30",
+   "tier": "none",
+   "est": 1.01,
+   "tv": [
+    ["AU", "RBA Meeting Minutes"]
+   ],
+   "ff": [
+    ["AUD", "Monetary Policy Meeting Minutes"]
+   ],
+   "cal": [],
+   "markets": []
+  },
+  "NZ_RBNZ": {
+   "name": "RBNZ decision",
+   "country": "New Zealand",
+   "tz": "Pacific/Auckland",
+   "time": "14:00",
+   "tier": "clear",
+   "est": 1.82,
+   "tv": [],
+   "ff": [
+    ["NZD", "Official Cash Rate"]
+   ],
+   "cal": ["NZ_RBNZ"],
+   "markets": [
+    {"m": "AUDNZD", "est": 1.82, "r24": 2.97, "n24": 14, "ab24": 11, "r4": 3.92, "n4": 14, "rL": 2.31, "nL": 111},
+    {"m": "EURNZD", "est": 1.6, "r24": 2.51, "n24": 14, "ab24": 11, "r4": 3.89, "n4": 14, "rL": 1.7, "nL": 112},
+    {"m": "NZDUSD", "est": 1.48, "r24": 1.81, "n24": 14, "ab24": 9, "r4": 3.49, "n4": 14, "rL": 1.58, "nL": 112}
+   ]
+  },
+  "NZ_CPI": {
+   "name": "New Zealand CPI",
+   "country": "New Zealand",
+   "tz": "Pacific/Auckland",
+   "time": "10:45",
+   "tier": "some",
+   "est": 1.22,
+   "tv": [],
+   "ff": [
+    ["NZD", "CPI q/q"]
+   ],
+   "cal": ["NZ_CPI"],
+   "markets": [
+    {"m": "NZDJPY", "est": 1.22, "r24": 1.88, "n24": 7, "ab24": 6, "r4": 1.98, "n4": 7, "rL": 1.14, "nL": 58},
+    {"m": "AUDNZD", "est": 1.18, "r24": 0.96, "n24": 7, "ab24": 4, "r4": 2.01, "n4": 7, "rL": 1.34, "nL": 58},
+    {"m": "EURNZD", "est": 1.12, "r24": 0.91, "n24": 7, "ab24": 3, "r4": 2.08, "n4": 7, "rL": 1.18, "nL": 58}
+   ]
+  },
+  "NZ_JOBS": {
+   "name": "New Zealand jobs",
+   "country": "New Zealand",
+   "tz": "Pacific/Auckland",
+   "time": "10:45",
+   "tier": "clear",
+   "est": 1.31,
+   "tv": [],
+   "ff": [
+    ["NZD", "Employment Change q/q"]
+   ],
+   "cal": ["NZ_LFS", "NZ_EMPLOYMENT"],
+   "markets": [
+    {"m": "EURNZD", "est": 1.31, "r24": 1.44, "n24": 8, "ab24": 5, "r4": 2.52, "n4": 8, "rL": 1.39, "nL": 55},
+    {"m": "NZDUSD", "est": 1.25, "r24": 1.4, "n24": 8, "ab24": 5, "r4": 1.85, "n4": 8, "rL": 1.4, "nL": 57},
+    {"m": "AUDNZD", "est": 1.22, "r24": 1.21, "n24": 8, "ab24": 5, "r4": 1.84, "n4": 8, "rL": 1.42, "nL": 55}
+   ]
+  },
+  "CA_BOC": {
+   "name": "Bank of Canada decision",
+   "country": "Canada",
+   "tz": "America/Toronto",
+   "time": "09:45",
+   "tier": "clear",
+   "est": 1.39,
+   "tv": [
+    ["CA", "Interest Rate"]
+   ],
+   "ff": [
+    ["CAD", "Overnight Rate"]
+   ],
+   "cal": ["CA_BOC"],
+   "markets": [
+    {"m": "CA2Y", "est": 1.39, "r24": 1.71, "n24": 16, "ab24": 12, "r4": null, "n4": null, "rL": 1.64, "nL": 121},
+    {"m": "USDCAD", "est": 1.22, "r24": 1.52, "n24": 16, "ab24": 13, "r4": 1.07, "n4": 16, "rL": 1.49, "nL": 121},
+    {"m": "CADJPY", "est": 1.13, "r24": 1.9, "n24": 16, "ab24": 14, "r4": 0.94, "n4": 16, "rL": 1.2, "nL": 121}
+   ]
+  },
+  "CA_CPI": {
+   "name": "Canadian CPI",
+   "country": "Canada",
+   "tz": "America/Toronto",
+   "time": "08:30",
+   "tier": "none",
+   "est": 1.07,
+   "tv": [
+    ["CA", "Inflation Rate YoY"]
+   ],
+   "ff": [
+    ["CAD", "CPI m/m"]
+   ],
+   "cal": ["CA_CPI"],
+   "markets": [
+    {"m": "CA2Y", "est": 1.07, "r24": 1.19, "n24": 24, "ab24": 13, "r4": null, "n4": null, "rL": 1.04, "nL": 179}
+   ]
+  },
+  "CA_JOBS": {
+   "name": "Canadian jobs",
+   "country": "Canada",
+   "tz": "America/Toronto",
+   "time": "08:30",
+   "tier": "clear",
+   "est": 1.35,
+   "tv": [
+    ["CA", "Employment Change"]
+   ],
+   "ff": [
+    ["CAD", "Employment Change"]
+   ],
+   "cal": ["CA_LFS"],
+   "markets": [
+    {"m": "CA2Y", "est": 1.35, "r24": 1.66, "n24": 24, "ab24": 19, "r4": null, "n4": null, "rL": 1.47, "nL": 178},
+    {"m": "AUDCAD", "est": 1.32, "r24": 1.41, "n24": 24, "ab24": 14, "r4": 2.29, "n4": 24, "rL": 1.4, "nL": 178},
+    {"m": "EURCAD", "est": 1.28, "r24": 1.44, "n24": 24, "ab24": 18, "r4": 1.88, "n4": 24, "rL": 1.34, "nL": 178}
+   ]
+  },
+  "CA_GDP": {
+   "name": "Canadian GDP",
+   "country": "Canada",
+   "tz": "America/Toronto",
+   "time": "08:30",
+   "tier": "some",
+   "est": 1.14,
+   "tv": [
+    ["CA", "Monthly GDP MoM"]
+   ],
+   "ff": [
+    ["CAD", "GDP m/m"]
+   ],
+   "cal": [],
+   "markets": [
+    {"m": "CADJPY", "est": 1.14, "r24": 1.34, "n24": 25, "ab24": 14, "r4": 1.25, "n4": 25, "rL": 1.2, "nL": 178},
+    {"m": "CA2Y", "est": 1.12, "r24": 1.18, "n24": 25, "ab24": 16, "r4": null, "n4": null, "rL": 1.15, "nL": 178},
+    {"m": "EURCAD", "est": 1.1, "r24": 1.21, "n24": 25, "ab24": 18, "r4": 1.05, "n4": 25, "rL": 1.19, "nL": 178}
+   ]
+  },
+  "CH_SNB": {
+   "name": "SNB decision",
+   "country": "Switzerland",
+   "tz": "Europe/Zurich",
+   "time": "09:30",
+   "tier": "clear",
+   "est": 1.41,
+   "tv": [],
+   "ff": [
+    ["CHF", "SNB Policy Rate"],
+    ["CHF", "Libor Rate"]
+   ],
+   "cal": ["CH_SNB"],
+   "markets": [
+    {"m": "USDCHF", "est": 1.41, "r24": 1.88, "n24": 8, "ab24": 8, "r4": 2.68, "n4": 8, "rL": 1.48, "nL": 63},
+    {"m": "CHFJPY", "est": 1.38, "r24": 1.59, "n24": 8, "ab24": 5, "r4": 2.8, "n4": 8, "rL": 1.6, "nL": 63},
+    {"m": "EURCHF", "est": 1.36, "r24": 1.81, "n24": 8, "ab24": 7, "r4": 2.43, "n4": 8, "rL": 1.54, "nL": 61}
+   ]
+  },
+  "CH_CPI": {
+   "name": "Swiss CPI",
+   "country": "Switzerland",
+   "tz": "Europe/Zurich",
+   "time": "08:30",
+   "tier": "some",
+   "est": 1.12,
+   "tv": [],
+   "ff": [
+    ["CHF", "CPI m/m"]
+   ],
+   "cal": ["CH_CPI"],
+   "markets": [
+    {"m": "EURCHF", "est": 1.12, "r24": 1.33, "n24": 24, "ab24": 14, "r4": 1.53, "n4": 24, "rL": 1.09, "nL": 179},
+    {"m": "GBPCHF", "est": 1.11, "r24": 1.37, "n24": 24, "ab24": 17, "r4": 1.31, "n4": 24, "rL": 1.09, "nL": 178},
+    {"m": "SMI", "est": 1.1, "r24": 1.29, "n24": 24, "ab24": 12, "r4": 1.32, "n4": 24, "rL": 1.07, "nL": 178}
+   ]
+  },
+  "SE_RIKS": {
+   "name": "Riksbank decision",
+   "country": "Sweden",
+   "tz": "Europe/Stockholm",
+   "time": "09:30",
+   "tier": "clear",
+   "est": 1.38,
+   "tv": [],
+   "ff": [],
+   "cal": ["SE_RIKSBANK"],
+   "markets": [
+    {"m": "SE2Y", "est": 1.38, "r24": 1.22, "n24": 16, "ab24": 10, "r4": null, "n4": null, "rL": 1.97, "nL": 99},
+    {"m": "EURSEK", "est": 1.29, "r24": 1.09, "n24": 16, "ab24": 6, "r4": 1.65, "n4": 16, "rL": 1.77, "nL": 96},
+    {"m": "NOKSEK", "est": 1.2, "r24": 1.16, "n24": 16, "ab24": 10, "r4": 1.39, "n4": 16, "rL": 1.56, "nL": 96}
+   ]
+  },
+  "NO_NORGES": {
+   "name": "Norges Bank decision",
+   "country": "Norway",
+   "tz": "Europe/Oslo",
+   "time": "10:00",
+   "tier": "some",
+   "est": 1.27,
+   "tv": [],
+   "ff": [],
+   "cal": ["NO_NORGES"],
+   "markets": [
+    {"m": "EURNOK", "est": 1.27, "r24": 1.26, "n24": 16, "ab24": 9, "r4": 1.3, "n4": 16, "rL": 1.81, "nL": 102},
+    {"m": "NOKSEK", "est": 1.2, "r24": 0.96, "n24": 16, "ab24": 7, "r4": 1.18, "n4": 16, "rL": 1.84, "nL": 102}
+   ]
+  },
+  "KR_BOK": {
+   "name": "Bank of Korea decision",
+   "country": "South Korea",
+   "tz": "Asia/Seoul",
+   "time": "10:00",
+   "tier": "some",
+   "est": 1.21,
+   "tv": [
+    ["KR", "Interest Rate Decision"]
+   ],
+   "ff": [],
+   "cal": ["KR_BOK"],
+   "markets": [
+    {"m": "KR3Y", "est": 1.21, "r24": 1.63, "n24": 16, "ab24": 12, "r4": null, "n4": null, "rL": null, "nL": null}
+   ]
+  },
+  "KR_CPI": {
+   "name": "Korean CPI",
+   "country": "South Korea",
+   "tz": "Asia/Seoul",
+   "time": "08:00",
+   "tier": "some",
+   "est": 1.11,
+   "tv": [
+    ["KR", "Inflation Rate YoY"]
+   ],
+   "ff": [],
+   "cal": ["KR_CPI"],
+   "markets": [
+    {"m": "KRWJPY", "est": 1.11, "r24": 1.17, "n24": 24, "ab24": 12, "r4": 1.22, "n4": 24, "rL": 1.17, "nL": 163},
+    {"m": "KOSPI", "est": 1.1, "r24": 1.38, "n24": 22, "ab24": 15, "r4": 1.36, "n4": 22, "rL": 1.02, "nL": 162}
+   ]
+  },
+  "KR_EXPORTS": {
+   "name": "Korean exports",
+   "country": "South Korea",
+   "tz": "Asia/Seoul",
+   "time": "09:00",
+   "tier": "none",
+   "est": 1.16,
+   "tv": [
+    ["KR", "Exports YoY"]
+   ],
+   "ff": [],
+   "cal": ["KR_TRADE"],
+   "markets": [
+    {"m": "KR10Y", "est": 1.16, "r24": 1.42, "n24": 16, "ab24": 10, "r4": null, "n4": null, "rL": null, "nL": null},
+    {"m": "KOSDAQ", "est": 1.09, "r24": 1.4, "n24": 12, "ab24": 7, "r4": 1.47, "n4": 12, "rL": 1.05, "nL": 154}
+   ]
+  },
+  "KR_GDP": {
+   "name": "Korean GDP",
+   "country": "South Korea",
+   "tz": "Asia/Seoul",
+   "time": "08:00",
+   "tier": "none",
+   "est": 0.97,
+   "tv": [
+    ["KR", "GDP Growth Rate QoQ Adv"]
+   ],
+   "ff": [],
+   "cal": ["KR_GDP"],
+   "markets": []
+  },
+  "IN_RBI": {
+   "name": "RBI decision",
+   "country": "India",
+   "tz": "Asia/Kolkata",
+   "time": "10:00",
+   "tier": "some",
+   "est": 1.12,
+   "tv": [
+    ["IN", "RBI Interest Rate Decision"]
+   ],
+   "ff": [],
+   "cal": ["IN_RBI"],
+   "markets": [
+    {"m": "USDINR", "est": 1.12, "r24": 1.07, "n24": 12, "ab24": 6, "r4": 1.53, "n4": 12, "rL": 1.22, "nL": 83}
+   ]
+  },
+  "IN_CPI": {
+   "name": "Indian CPI",
+   "country": "India",
+   "tz": "Asia/Kolkata",
+   "time": "16:00",
+   "tier": "none",
+   "est": 1.03,
+   "tv": [
+    ["IN", "Inflation Rate YoY"]
+   ],
+   "ff": [],
+   "cal": ["IN_CPI"],
+   "markets": []
+  },
+  "ID_BI": {
+   "name": "Bank Indonesia decision",
+   "country": "Indonesia",
+   "tz": "Asia/Jakarta",
+   "time": "14:00",
+   "tier": "some",
+   "est": 1.16,
+   "tv": [],
+   "ff": [],
+   "cal": ["ID_BI"],
+   "markets": [
+    {"m": "USDIDR", "est": 1.16, "r24": 1.45, "n24": 25, "ab24": 16, "r4": 1.94, "n4": 23, "rL": 1.01, "nL": 158}
+   ]
+  },
+  "ID_CPI": {
+   "name": "Indonesian CPI",
+   "country": "Indonesia",
+   "tz": "Asia/Jakarta",
+   "time": "11:00",
+   "tier": "some",
+   "est": 1.19,
+   "tv": [],
+   "ff": [],
+   "cal": ["ID_CPI"],
+   "markets": [
+    {"m": "USDIDR", "est": 1.19, "r24": 1.29, "n24": 24, "ab24": 17, "r4": 1.78, "n4": 21, "rL": 1.19, "nL": 156},
+    {"m": "JKSE", "est": 1.06, "r24": 1.12, "n24": 23, "ab24": 13, "r4": 0.91, "n4": 22, "rL": 1.17, "nL": 156}
+   ]
+  },
+  "PH_BSP": {
+   "name": "BSP decision",
+   "country": "Philippines",
+   "tz": "Asia/Manila",
+   "time": "14:30",
+   "tier": "none",
+   "est": 1.04,
+   "tv": [],
+   "ff": [],
+   "cal": ["PH_BSP"],
+   "markets": []
+  },
+  "PH_CPI": {
+   "name": "Philippine CPI",
+   "country": "Philippines",
+   "tz": "Asia/Manila",
+   "time": "09:00",
+   "tier": "some",
+   "est": 1.13,
+   "tv": [],
+   "ff": [],
+   "cal": ["PH_CPI"],
+   "markets": [
+    {"m": "USDPHP", "est": 1.13, "r24": 1.41, "n24": 24, "ab24": 18, "r4": 1.44, "n4": 24, "rL": 1.02, "nL": 156},
+    {"m": "PSEI", "est": 1.06, "r24": 1.1, "n24": 24, "ab24": 15, "r4": 1.22, "n4": 24, "rL": null, "nL": null}
+   ]
+  },
+  "TH_BOT": {
+   "name": "Bank of Thailand decision",
+   "country": "Thailand",
+   "tz": "Asia/Bangkok",
+   "time": "14:00",
+   "tier": "none",
+   "est": 0.98,
+   "tv": [
+    ["TH", "Interest Rate Decision"]
+   ],
+   "ff": [],
+   "cal": ["TH_BOT"],
+   "markets": []
+  },
+  "TH_CPI": {
+   "name": "Thai CPI",
+   "country": "Thailand",
+   "tz": "Asia/Bangkok",
+   "time": "10:30",
+   "tier": "some",
+   "est": 1.11,
+   "tv": [
+    ["TH", "Inflation Rate YoY"]
+   ],
+   "ff": [],
+   "cal": ["TH_CPI"],
+   "markets": [
+    {"m": "USDTHB", "est": 1.11, "r24": 1.23, "n24": 24, "ab24": 16, "r4": 1.12, "n4": 24, "rL": 1.16, "nL": 156}
+   ]
+  },
+  "TW_CBC": {
+   "name": "Taiwan CBC decision",
+   "country": "Taiwan",
+   "tz": "Asia/Taipei",
+   "time": "16:30",
+   "tier": "none",
+   "est": 1.07,
+   "tv": [],
+   "ff": [],
+   "cal": ["TW_CBC"],
+   "markets": [
+    {"m": "TWDJPY", "est": 1.07, "r24": 1.54, "n24": 8, "ab24": 7, "r4": 0.95, "n4": 8, "rL": 1.14, "nL": 43}
+   ]
+  },
+  "TW_EXPORTS": {
+   "name": "Taiwan exports",
+   "country": "Taiwan",
+   "tz": "Asia/Taipei",
+   "time": "16:00",
+   "tier": "none",
+   "est": 0.96,
+   "tv": [],
+   "ff": [],
+   "cal": ["TW_TRADE"],
+   "markets": []
+  },
+  "TW_CPI": {
+   "name": "Taiwan CPI",
+   "country": "Taiwan",
+   "tz": "Asia/Taipei",
+   "time": "16:00",
+   "tier": "none",
+   "est": 1.07,
+   "tv": [],
+   "ff": [],
+   "cal": ["TW_CPI"],
+   "markets": [
+    {"m": "TAIEX", "est": 1.07, "r24": 1.11, "n24": 22, "ab24": 11, "r4": null, "n4": null, "rL": 1.12, "nL": 123}
+   ]
+  },
+  "MY_BNM": {
+   "name": "Bank Negara decision",
+   "country": "Malaysia",
+   "tz": "Asia/Kuala_Lumpur",
+   "time": "15:00",
+   "tier": "none",
+   "est": 1.07,
+   "tv": [],
+   "ff": [],
+   "cal": ["MY_BNM"],
+   "markets": [
+    {"m": "USDMYR", "est": 1.07, "r24": 1.18, "n24": 12, "ab24": 7, "r4": 0.85, "n4": 12, "rL": 1.27, "nL": 63}
+   ]
+  },
+  "SG_MAS": {
+   "name": "MAS policy statement",
+   "country": "Singapore",
+   "tz": "Asia/Singapore",
+   "time": "08:00",
+   "tier": "clear",
+   "est": 1.25,
+   "tv": [],
+   "ff": [],
+   "cal": ["SG_MAS"],
+   "markets": [
+    {"m": "USDSGD", "est": 1.25, "r24": 1.73, "n24": 8, "ab24": 6, "r4": 1.75, "n4": 8, "rL": 1.58, "nL": 26},
+    {"m": "SG2Y", "est": 1.16, "r24": 1.2, "n24": 8, "ab24": 7, "r4": null, "n4": null, "rL": 1.51, "nL": 24},
+    {"m": "EURSGD", "est": 1.14, "r24": 1.12, "n24": 8, "ab24": 5, "r4": 1.73, "n4": 8, "rL": 1.18, "nL": 26}
+   ]
+  }
+ }
+}

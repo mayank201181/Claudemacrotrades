@@ -1,0 +1,12 @@
+type,date,source
+US_ISM_M,2027-01-05,"ISM's own release calendar, read 26 Dec 2026 (Tuesday, not the first business day)"
+US_ISM_S,2027-01-07,"ISM's own release calendar, read 26 Dec 2026"
+US_ISM_M,2027-02-01,"ISM's own release calendar, read 26 Dec 2026"
+US_ISM_S,2027-02-03,"ISM's own release calendar, read 26 Dec 2026"
+US_ISM_M,2027-03-01,"ISM's own release calendar, read 26 Dec 2026"
+US_ISM_S,2027-03-03,"ISM's own release calendar, read 26 Dec 2026"
+US_ISM_M,2027-04-01,"ISM's own release calendar, read 26 Dec 2026"
+US_ISM_S,2027-04-05,"ISM's own release calendar, read 26 Dec 2026"
+US_ISM_M,2027-05-03,"ISM's own release calendar, read 26 Dec 2026"
+US_ISM_S,2027-05-05,"ISM's own release calendar, read 26 Dec 2026"
+US_MINUTES,2026-12-30,"Federal Reserve calendar: three weeks after the decision of 9 Dec"
