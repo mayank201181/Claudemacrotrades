@@ -1,0 +1,57 @@
+market,asset_class,floor,round_trip,units,option_extra_fraction_of_premium,basis,source_context
+EURUSD,FX,1,4,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDJPY,FX,1,4,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+GBPUSD,FX,1,4,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDCHF,FX,1,4,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+AUDUSD,FX,1,4,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+NZDUSD,FX,1,4,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDCAD,FX,1,4,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDSEK,FX,1,6,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDNOK,FX,1,6,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDCNH,FX,5,6,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDKRW,FX,5,10,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDINR,FX,5,10,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDIDR,FX,5,20,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDTHB,FX,5,12,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDSGD,FX,5,5,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDTWD,FX,5,10,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDMYR,FX,5,15,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDPHP,FX,5,15,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDBRL,FX,1,15,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDMXN,FX,1,8,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+USDZAR,FX,1,12,bp of price,0.1,"Conservative scenario, not an observed spread",https://www.bis.org/publ/work93.htm
+US2Y,rates,0.5,0.75,yield bp,0.1,"Conservative scenario, not an observed spread",https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html
+US5Y,rates,0.5,0.6,yield bp,0.1,"Conservative scenario, not an observed spread",https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html
+US10Y,rates,0.5,0.5,yield bp,0.1,"Conservative scenario, not an observed spread",https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html
+US30Y,rates,0.5,0.6,yield bp,0.1,"Conservative scenario, not an observed spread",https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html
+DE2Y,rates,0.5,0.8,yield bp,0.1,"Conservative scenario, not an observed spread",https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html
+DE10Y,rates,0.5,0.6,yield bp,0.1,"Conservative scenario, not an observed spread",https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html
+GB10Y,rates,0.5,0.8,yield bp,0.1,"Conservative scenario, not an observed spread",https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html
+JP10Y,rates,0.5,0.8,yield bp,0.1,"Conservative scenario, not an observed spread",https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html
+AU10Y,rates,0.5,1,yield bp,0.1,"Conservative scenario, not an observed spread",https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html
+SPX,equity,2,2,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+NDX,equity,2,3,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+RUT,equity,2,5,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+SX5E,equity,2,4,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+DAX,equity,2,4,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+FTSE,equity,2,5,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+N225,equity,2,5,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+TOPIX,equity,2,6,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+KOSPI,equity,2,6,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+TAIEX,equity,2,8,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+HSI,equity,2,8,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+HSCEI,equity,2,9,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+CSI300,equity,2,10,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+NIFTY,equity,2,10,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+STI,equity,2,10,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+ASX200,equity,2,6,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+JCI,equity,2,15,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+IBOV,equity,2,12,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+BRENT,commodity,2,10,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+WTI,commodity,2,10,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+NATGAS,commodity,2,20,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+TTF,commodity,2,25,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+GOLD,commodity,2,5,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+SILVER,commodity,2,10,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+COPPER,commodity,2,8,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv
+VIX,vol,2,75,bp of price,0.1,"Conservative scenario, not an observed spread",https://github.com/pst-group/pysystemtrade/blob/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv

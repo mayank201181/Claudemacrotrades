@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Big-day odds · C24 | 24 December 2026</title>
+<style>
+:root{--ink:#102f45;--teal:#006d66;--line:#d7dfdf;--sub:#506576;--low:#a34121;--paper:#f5f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header>div{max-width:1480px;margin:auto;padding:0 4vw}
+header{background:var(--ink);color:white;padding:27px 0 0}
+.kicker{display:flex;justify-content:space-between;align-items:center;color:#98ddd4;font-size:12px;letter-spacing:.1em;font-weight:700;text-transform:uppercase}
+h1{font:normal clamp(32px,4.2vw,56px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:24px 0 10px}
+header p{margin:0;max-width:900px;color:#def0f3}
+nav{display:flex;gap:28px;margin-top:25px;overflow:auto}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0;font-weight:600}
+nav button{color:#b9cfda;padding:13px 0;white-space:nowrap;border-bottom:4px solid transparent}
+nav button[aria-pressed=true]{color:white;border-color:#77d4c9}
+section{margin:22px 0}
+.filters{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+label,.field{display:grid;gap:6px;font-size:12px;letter-spacing:.005em;font-weight:650;color:var(--sub)}
+input,select,.switch,.utility{box-sizing:border-box;min-height:42px;padding:8px 13px;border-radius:5px;border:1px solid #b3c3c6;color:var(--ink);background:white;font-size:14px;font-weight:500;letter-spacing:0}
+label select{min-width:172px;max-width:100%}
+.switch{padding:3px;display:flex;align-items:center;gap:2px}
+.switch button{padding:6px 17px;min-width:52px;border-radius:3px;font-weight:550}
+.switch button[aria-pressed=true]{background:#13565a;color:white}
+button:disabled{opacity:.35;cursor:default}
+input{width:184px}
+[hidden]{display:none!important}
+.utility{margin-left:auto;color:var(--teal);font-weight:650}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #de9725;outline-offset:3px}
+.explain{border-left:3px solid var(--teal);padding:0 13px;font-size:14px;max-width:1040px;color:var(--sub);margin:18px 0 22px}
+h2{font-size:19px;line-height:1.4;letter-spacing:-.02em;margin:0}
+.topline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 11px}
+#count{color:var(--sub);font-size:13px;text-align:right}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:6px;background:white;max-height:68vh;isolation:isolate}
+table{border-spacing:0;width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:12px 14px;border-bottom:1px solid #e5ebee}
+thead th{position:sticky;top:0;background:#e5edef;z-index:3;font-size:12px;letter-spacing:.01em;color:#385164;font-weight:650}
+th:first-child{text-align:left;position:sticky;left:0;z-index:1;background:white;box-shadow:1px 0 0 #e1e8eb;max-width:305px}
+thead th:first-child{background:#e5edef;z-index:4}
+tbody th{font-weight:580}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover>*,tbody tr:hover>th:first-child{background:#f6f9f9}
+tr.leader>*,tr.leader>th:first-child{background:#edf7f4}
+td.price{font-weight:680}
+td.note{white-space:normal;text-align:left;min-width:270px;color:#435b6c;font-size:13px}
+.up{color:var(--teal);font-weight:650}
+.down{color:var(--low);font-weight:650}
+.rank{font:650 11px ui-monospace,monospace;display:inline-block;text-align:center;margin-right:9px;border-radius:3px;min-width:22px;padding:4px;color:white;background:var(--teal)}
+.small{margin-left:7px;color:var(--sub);font-size:12px;font-weight:500}
+.grade{display:inline-block;padding:2px 7px;font-weight:700;font-size:12px;border-radius:3px;background:#edf1f4;color:#536371}
+.A{background:#ccebe0;color:#03574e}.B{background:#e1ecf5;color:#335775}.D{background:#f6e7df;color:#923c23}
+tr.expanded td{background:#f9fbfb}
+tr.expanded p{text-align:left;max-width:min(86vw,1000px);position:sticky;left:12px;white-space:normal;color:var(--sub);font-size:13px;line-height:1.6;margin:0;padding:4px 0 7px}
+tbody button{text-align:left;font-weight:600}
+tbody button:hover{text-decoration:underline}
+details{margin:22px 0;font-size:14px;color:var(--sub);max-width:950px}
+summary{color:var(--ink);font-weight:600;cursor:pointer}
+details li{margin:7px 0}
+a{color:var(--teal)}
+footer{font-size:12px;color:var(--sub);margin:13px 0 28px}
+@media(max-width:780px){header{padding-top:18px}header p{font-size:14px}.kicker{font-size:10px}nav{gap:19px;font-size:14px;margin-top:13px}.filters{gap:10px}.filters>*{min-width:0}.filters label:first-child{width:100%}input,label select{width:100%;min-width:0}.utility{margin:0}td,th{padding:10px 11px}table{font-size:13px}th:first-child{max-width:145px;white-space:normal;min-width:126px}.small{display:block;margin:2px 0}.switch button{padding:6px 12px;min-width:40px}.explain{font-size:13px}.scroll{max-height:62vh}.topline{align-items:center}h2{font-size:17px}}
+@media(max-width:600px){.filters{display:grid;grid-template-columns:1fr 1fr;gap:11px}.filters label:first-child,#periodBox{grid-column:span 2}#filter{width:100%}.utility{grid-column:2;justify-self:end;min-height:26px;font-size:12px;border:0;background:none;padding:0}.filters:has(#hBox[hidden]) .utility{align-self:center}.switch button{flex:1}#h{width:100%}.explain{margin:11px 0 15px}section{margin:16px 0}.filters{margin:0 0 10px}}
+@media print{header{background:white;color:var(--ink)}.kicker,header p{color:var(--ink)}.filters,nav,details{display:none}.scroll{max-height:none;overflow:visible}td,th{padding:5px;font-size:10px}main,header>div{padding:0}}
+</style></head>
+<body>
+<header><div>
+<div class="kicker"><span>C24 &nbsp; / &nbsp; Cross-market research</span><span>24 Dec 2026</span></div>
+<h1>Big-day odds</h1>
+<p>One move of at least two normal days in either direction. See what changed the odds across 56 markets and how much was in option prices.</p>
+<nav id="nav" aria-label="Views"><button data-mode="market">By market</button><button data-mode="event">By event</button><button data-mode="price">Options</button><button data-mode="today">24 Dec outlook</button></nav>
+</div></header>
+<main>
+<section>
+<div class="filters">
+<label id="assetBox"><span id="what">Market</span><select id="asset"></select></label>
+<div id="hBox" class="field"><span>Sessions ahead</span><div class="switch" role="group" aria-label="Sessions ahead" id="h"><button data-h="1">1</button><button data-h="3">3</button><button data-h="5">5</button></div></div>
+<label id="periodBox" hidden>Period<select id="period"><option value="all">Full sample</option><option value="early">Through 2018</option><option value="late">2019–26</option></select></label>
+<label>Filter rows<input type="search" id="filter" placeholder="Name or ticker" autocomplete="off"></label>
+<button class="utility" id="export">Save visible rows ↓</button>
+</div>
+<div class="explain" id="note"></div>
+<div class="topline"><h2 id="title"></h2><span aria-live="polite" id="count"></span></div>
+<div tabindex="0" role="region" aria-label="Study results" class="scroll" id="wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<details><summary>Definitions, grades and limits</summary>
+<ul><li>The daily scale is 1.2533 times the mean absolute move of the preceding 21 valid sessions, subject to a market floor. The 250-day rows change only the outcome scale. The horizon counts at least one qualifying day.</li>
+<li>Normal uses each market’s eligible starts, including flagged dates. All-markets rows give each entry date one vote. Dates count distinct starts. PP means percentage points. A blank dash marks unavailable evidence.</li>
+<li>A passes the 10% false-discovery cut, has positive lifts in both eras and beats matched controls. B passes two gates. C is descriptive and D reversed. A grade does not imply positive net option value. Fewer than ten dates cannot establish an effect.</li>
+<li>The first three market ranks and first five event ranks use only positive lifts through 2018 with at least 20 dates. Identical domestic and named bank labels occupy one market rank. † marks a pooled reference where market history was too short. A star marks the preselected watch list. Click a signal or ticker for the robustness checks.</li>
+<li>Options use terminal absolute moves and scaled ATM-forward premium proxies in price or yield basis points. Long and short results both deduct round-trip costs and 10% of the proxy premium. The 30-day measures can miss the actual event term structure. EOD marks later than the forecast cut are excluded.</li>
+<li>The 24 December view uses annual walk-forward forecasts. The four Asian FX as-of series can use earlier intraday prints. The UK and Australian yield forecast windows ended by 24 December. Check the date and price state before comparing markets.</li></ul></details>
+<footer>Frozen C24 study &nbsp; · &nbsp; Public histories from 2000 or first clean observation &nbsp; · &nbsp; This file works offline.</footer>
+</section>
+</main>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const unpack=t=>t.slice(1).map(row=>Object.fromEntries(t[0].map((key,i)=>[key,row[i]])));
+const odds=unpack(data.odds), prices=unpack(data.prices), mr=unpack(data.mr), er=unpack(data.er);
+const esc=x=>String(x??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const fmt=(n,d=1)=>n==null?"—":n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=n=>n==null?"—":fmt(n*100)+"%";
+const sign=(n,d=1)=>n==null?"—":(n>0?"+":"")+fmt(n,d);
+const tone=n=>n>0?"up":n<0?"down":"";
+const pp=n=>n==null?"—":sign(n*100);
+const q=n=>n==null?"—":n<.001?"<0.001":fmt(n,3);
+const label=k=>data.labels[k]||k.replaceAll("_"," ").replace(/^\w/,c=>c.toUpperCase());
+const keyOf=r=>[r.market,r.index,r.event,r.horizon].join("/");
+const gaps=new Map(unpack(data.gaps).map(r=>[keyOf(r),r]));
+const paired=new Map(unpack(data.paired).map(r=>[keyOf(r)+"/"+r.period,r]));
+const names=Object.keys(data.assets);
+const indexes=[...new Set(prices.map(r=>r.market+" / "+r.index))].sort();
+const markets=[["ALL","All markets"],...names.map(n=>[n,n+"  ·  "+data.assets[n]])];
+const signals=[...new Set(odds.map(r=>r.event))].map(s=>[s,label(s)]).sort((x,y)=>x[1].localeCompare(y[1]));
+let mode="market", h=1, out=[], textRows=[], headers=[];
+const picks={market:"SPX",event:"payrolls",price:"SPX / VIX1D_CASH"};
+function setMode(m){
+ mode=m; $("assetBox").hidden=m==="today"; $("hBox").hidden=m==="today"; $("periodBox").hidden=m!=="price";
+ document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ $("what").textContent=mode==="market"?"Market":mode==="event"?"Event or state":"Underlying / volatility index";
+ const choices=m==="market"?markets:m==="event"?signals:indexes.map(x=>[x,x]);
+ $("asset").innerHTML=choices.map(x=>'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join("");
+ if(m!=="today")$("asset").value=picks[mode];
+ $("filter").value=""; render();
+}
+function reset(cols,title,note){
+ headers=cols;textRows=[];out=[];$("title").textContent=title;$("note").innerHTML=note;
+ $("head").innerHTML="<tr>"+cols.map(k=>"<th scope='col'>"+esc(k)+"</th>").join("")+"</tr>";
+}
+function add(first,entries,detail="",top=false){
+ const key=$("filter").value.trim().toLowerCase();
+ if(key&&!first.toLowerCase().includes(key))return;
+ const i=out.length;
+ let title=esc(first);
+ if(top)title=title.replace(/^([0-9]†?)  /,"<span class='rank'>$1</span>");
+ const tag=detail?"<button type='button' data-i='"+i+"' aria-expanded='false'>"+title+"</button>":title;
+ let line="<tr"+(top?" class='leader'":"")+"><th scope='row'>"+tag+"</th>";
+ entries.forEach(v=>{line+="<td class='"+(v[1]||"")+"'>"+(v[1]==="letter"?"<span class='grade "+esc(v[0])+"'>"+esc(v[0])+"</span>":esc(v[0]))+"</td>"});
+ out.push(line+"</tr>"+(detail?"<tr class='expanded' hidden id='more"+i+"'><td colspan='"+headers.length+"'><p>"+esc(detail)+"</p></td></tr>":""));
+ textRows.push([first,...entries.map(v=>v[0])]);
+}
+function render(){
+ const a=$("asset").value;
+ const only1=mode==="price"&&a.endsWith("VIX1D_CASH");
+ if(only1)h=1;
+ document.querySelectorAll("#h button").forEach(b=>{b.disabled=only1&&b.dataset.h!=="1"; b.setAttribute("aria-pressed",Number(b.dataset.h)===h)});
+ if(mode==="market"||mode==="event"){
+  const m=mode==="market";
+  const ranks=(m?mr:er).filter(r=>r.horizon===h&&(m?r.market:r.event)===a);
+  const pick=r=>r.denominator===21?ranks.find(s=>s.market===r.market&&s.event===r.event&&(!m||s.index===r.index)):null;
+  const cells=odds.filter(r=>r.horizon===h&&(m?r.market:r.event)===a);
+  cells.forEach(r=>{r.pick=pick(r)});
+  cells.sort((x,y)=>(x.pick?.rank||99)-(y.pick?.rank||99)||(m?x.item-y.item:0)||(m?label(x.event):x.market).localeCompare(m?label(y.event):y.market)||x.denominator-y.denominator);
+  const note="Ranks use only data through 2018. Lifts are percentage points above each eligible normal. "+
+   (m?"† marks a pooled fallback. Identical central bank labels share one rank.":"★ marks a watch market. Zero or negative lift means no measured increase.")+
+   " Select a name for matched coverage, stress tests and the reason for its grade.";
+  reset([m?"Signal":"Market","Dates","Normal","Flagged","Lift · pp","≤ 2018","2019–26","Matched","q","Grade"],
+    (m?(a==="ALL"?"All markets":a):label(a))+" · "+h+(h===1?" session":" sessions"),note);
+  cells.forEach(r=>{
+   let title=m?label(r.event):r.market;
+   if(r.index)title+=" · "+r.index;
+   if(r.denominator===250)title+=" · 250d";
+   if(!m&&data.watch[r.event+"/"+r.market])title+=" ★";
+   if(r.pick?.rank)title=r.pick.rank+(r.pick.selection==="early pooled reference"?"†":"")+"  "+title;
+   const extra=fmt(r.early_n,0)+" dates through 2018 and "+fmt(r.late_n,0)+" from 2019. "+fmt(r.matched_n,0)+" matched dates. "+
+     "Lift in pp after removing "+(r.best_two||"the two best years")+" was "+pp(r.drop_best)+", excluding 2008 and 2020 "+pp(r.drop_crises)+", and on exact session alignment "+pp(r.calendar_exact)+". "+
+     "Global placebo q = "+q(r.q_global)+". "+[r.what_looked_good,r.what_broke,r.what_remains].filter(Boolean).join(" ");
+   add(title,[[fmt(r.n,0)],[pct(r.normal)],[pct(r.raised),"price"],[pp(r.lift),tone(r.lift)],[pp(r.early_lift)],[pp(r.late_lift)],[pp(r.matched_lift)],[q(r.q)],[r.grade,"letter"]],extra,!!r.pick?.rank);
+  });
+ }else if(mode==="price"){
+  const [m,i]=a.split(" / ");
+  const unit=data.assets[m]==="rates"?"yield bp":"bp of spot";
+  reset(["Signal","Dates","Realised","Premium","Gross","Cost","Long net","Short net","q long","q short"],
+        a+" · "+h+(h===1?" session":" sessions")+" · "+unit,
+        esc(data.basis[i])+". The proxy uses the latest eligible mark. Both sides deduct round trip plus 10% of premium. "+
+        "The q columns test full-sample net levels. Select a row for the comparison with normal, matched hit rates and double costs. <a target='_blank' rel='noreferrer' href='"+esc(data.cost[m])+"'>Cost context</a>");
+  prices.filter(r=>r.market===m&&r.index===i&&r.horizon===h&&r.period===$("period").value).forEach(r=>{
+    const test=gaps.get(keyOf(r)), pair=paired.get(keyOf(r)+"/"+r.period);
+    const detail=[
+      "Cost includes a round trip of "+fmt(r.round_trip_bp,2)+" and a premium allowance of "+fmt(r.extra_cost_bp,2)+" "+unit+".",
+      "Median long net "+sign(r.median_net_bp,2)+". Double costs leave "+sign(r.double_cost_long_bp,2)+" long and "+sign(r.double_cost_short_bp,2)+" short.",
+      "Median quote age "+fmt(r.iv_median_age_hours,2)+" hours.",
+      (r.long_95_low!=null&&r.long_95_high!=null&&r.n>=30?"Long mean 95% HAC interval "+sign(r.long_95_low,2)+" to "+sign(r.long_95_high,2)+" before adjustment.":""),
+      (pair&&pair.paired?"After matching on IV and realised risk, "+fmt(pair.paired,0)+" dates have a "+pct(pair.raised)+" hit rate versus "+pct(pair.controls)+" on controls.":""),
+      (test&&r.period==="all"?"Long net relative to normal ("+sign(test.normal,2)+") changed by "+sign(test.lift,2)+" "+unit+
+       ". Grade "+test.grade+" on that change, q = "+q(test.q)+". Through 2018 "+sign(test.early_lift,2)+" and from 2019 "+sign(test.late_lift,2)+". "+
+       [test.what_looked_good,test.what_broke,test.what_remains].filter(Boolean).join(" "):""),
+      (r.n<10?"Thin sample. Descriptive only.":"Index proxy only. No executable straddle quote.")
+    ].filter(Boolean).join(" ");
+    add(label(r.event),[[fmt(r.n,0)],[fmt(r.avg_abs_bp,2)],[fmt(r.implied_abs_bp,2)],[sign(r.gross_bp,2)],[fmt(r.total_cost_bp,2)],[sign(r.mean_net_bp,2),tone(r.mean_net_bp)],[sign(r.mean_short_bp,2),tone(r.mean_short_bp)],[q(r.q_long)],[q(r.q_short)]],
+      detail,r.event==="all");
+  });
+ }else{
+  reset(["Market","5-day odds","Normal","Origin","Days stale","Holiday","Main drivers"],
+        "24 December 2026 · next five sessions",
+        "Ordered by absolute probability. The AU10Y and GB10Y windows already ended by 24 December. Select a market for session dates, price state and FX quote age.");
+  data.snapshot.forEach(r=>add(r.market,[[pct(r.probability),"price"],[pct(r.normal)],[r.close],[r.stale_by_calendar_days,r.stale_by_calendar_days?"down":""],[r.holiday_thinned?"Thin":"—"],[(r.target_sessions[4]<="2026-12-24"?"Window ended "+r.target_sessions[4]+". ":"")+r.reason,"note"]],
+    "Five sessions ending "+r.target_sessions[4]+" ("+r.target_sessions.join(", ")+"). Last public price state on "+r.last_price_state+" at the "+r.basis+" cut. "+(r.exact_ny17===false?"Quote age "+r.last_quote_age_hours+" hours. ":"")+fmt(r.normal_n,0)+" eligible five-session starts."));
+ }
+ $("count").textContent=out.length+" rows";
+ $("body").innerHTML=out.join("")||"<tr><td class='note' colspan='"+headers.length+"'>No eligible rows for this selection. Change the filter, period or horizon.</td></tr>";
+ $("wrap").scrollTop=0;$("wrap").scrollLeft=0;
+}
+$("nav").onclick=e=>{if(e.target.dataset.mode)setMode(e.target.dataset.mode)};
+$("asset").onchange=()=>{picks[mode]=$("asset").value;$("filter").value="";render()};
+$("period").onchange=render;
+$("filter").oninput=render;
+$("h").onclick=e=>{if(e.target.dataset.h){h=Number(e.target.dataset.h);render()}};
+$("body").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const tr=$("more"+b.dataset.i);tr.hidden=!tr.hidden;b.setAttribute("aria-expanded",!tr.hidden);
+};
+$("export").onclick=()=>{
+ const csv=[headers,...textRows].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\r\n");
+ const link=document.createElement("a");link.href=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
+ link.download="C24-"+mode+"-"+(mode==="today"?"2026-12-24":$("asset").value.replace(/\W+/g,"_")+"-"+h+"d")+".csv";
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),200);
+};
+setMode("market");
+</script></body></html>
