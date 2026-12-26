@@ -31,3 +31,15 @@ four cases are welcome: list them, call them context and not odds.
 In `today.json` add for each market `past`: every earlier stay on the same side that reached the present age (or, if none did, the five longest), with start, end, length,
 regime at entry, and the move 2, 5, 10 and 20 sessions after reaching the present age, in % (bp for yields). If the market has fewer than five, add the closest
 relatives in its class in a separate list. The owner will open a card and read these dates, so they must be right: check ten by hand.
+
+## 5. The two groups the owner wants on the card (added 18:20 SGT, same day)
+For a market whose present stay is on day N, split ALL its earlier stays on that side into two groups, one stay = one case:
+- **Ended before day N**: how many, what share. The 5-session move (also 2 and 10) measured from (a) the last close inside the zone, and (b) the close that ended
+  the stay (third in a row outside). (a) holds the bounce itself and could not be known at the time; (b) could be traded. Always give both, always
+  say which.
+- **Reached day N**: how many, what share. The 2, 5 and 10-session move from day N, and the further fall (rise) from day N to the most extreme close of that stay.
+In % (bp for yields), median first, average beside it, worst case. The share that ended before N says how UNUSUAL the present stay is. It is not the chance of a bounce from
+here, because the present stay has already outlived that group. Print section 2's odds from day N onward beside it and never merge the two.
+The owner accepts this and makes the regime and seasonality call himself. Put the block into `today.json` as `groups` (own market), and for the asset
+class as `groups_class`. With fewer than five in the second group list every case. Known check from the desk (Yahoo SI=F closes, 52-week range,
+since 2000): silver lows, N = 40: 49 ended before, 4 reached it. Reconcile any difference.
