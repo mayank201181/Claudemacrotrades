@@ -1,0 +1,10 @@
+# 26 December 2026 · Owner-requested data correction after outcomes
+
+**Recorded at 11:25 UTC, after the original run and before rerunning the study.** The [protocol](frozen.md) stays as committed. The [original delivery](https://github.com/mayank201181/Claudemacrotrades/tree/4778297ddc7a40207b5a729ccc56be8eac90caad/research/c23) contains the original adjusted histories' results, [18 tests](before_correction/primary.csv) and [descriptive 1 ATR comparison](before_correction/one_atr_primary.csv). All original outcomes used the final owner-selected rules, full history and basket. Those outcomes were visible when the owner reported this data fault.
+
+The estimated switch method removed the entire overnight change at some genuine metal sell-offs. The owner identified the 28 October 2014 SI=F entry across the 30 October switch and requested the following changes.
+
+- **GOLD_FUT, SILVER_FUT and COPPER** use the raw front for every change, forward move, volatility scale, path, control and feature derived from moves. The raw front retains the next contract's carry, roughly a month at monthly switches. Retain the prior additive adjustment as a check. The London fixing interval is unchanged.
+- **BRENT** keeps the original adjustment. List every estimated switch night where the absolute removed gap exceeds 3% of the previous close. Flag historical and current card windows that touch them. WTI and gas are unchanged.
+- **No change** to any price range, stay date, duration, exit margin, oscillator rule, age, inclusion criterion, spread band, statistical contrast, placebo seed, test family or grading rule. Evidence derived from a changed price path can change, including seasonal eligibility. Rebuild both margins, the common 18 tests, cards and verification. Show the before and after results side by side.
+- Compare every dated stay and rarity count to the stored version. Check the reported silver example directly from dated closes. Preserve earlier outcomes in the original commit, with both sets of primary figures visible here. The corrected outcomes replace the original results for interpretation.
