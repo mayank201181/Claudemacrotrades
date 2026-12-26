@@ -2311,8 +2311,11 @@ a compliance view). Details in `docs/history.md`.
     Standing since 26 Dec (his ask): a week-ahead leans brief every Sunday 17:41 SGT and a three-day check in the 08:13 run;
     rules, state and next steps in project files codex/daily_procedure.md, scores in codex/leans_log.csv. His bar for cards:
     the takeaway must go beyond what a trader would guess.
-    Open for Sun 27 Dec: strict test of EURAUD into 8 Jan; C21 payrolls, unemployment, earnings; JGBs after past BoJ purchase
-    cuts; first brief by 18:30 SGT. Mon 28 Dec: C22 CPI and GDP.
+    Night of 26 to 27 Dec, brought forward (prompts PR #1097), all scope checked and recounted: C27 (output draft PR #1102)
+    EURAUD into 8 Jan grade C, no trade, JGBs after BoJ purchase cuts no pattern; C21 (#1103) no lean for the US jobs report
+    of 8 Jan; C22 (#1104) Cleveland nowcast does not beat consensus, no consensus yet for 13 and 28 Jan. Logged (latest.json,
+    leans_log.csv, Research tab 37 runs). Open: first brief Sun 27 Dec by 18:30 SGT; rerun C21 as claims, ISM, JOLTS and ADP
+    arrive; rerun C22 once CPI consensus appears.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
