@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from shared import TABLES
-from i1_inputs import PEERS, nifty, oil, peer_data, read, scan, yahoo
+from i1_inputs import PEERS, full_curve, nifty, oil, peer_data, read, scan, yahoo
 
 JAN = range(2002, 2027)
 HORIZONS = (1, 3, 5, 8, 10)
@@ -85,6 +85,15 @@ def panel(records):
     out = pd.DataFrame(records)
     out['signal'] = qualify(out.oil_start_usd, out.oil_end_usd, 5)
     assert out[['oil_start_usd', 'oil_end_usd', 'base_px', 's5_px']].notna().all().all()
+    # In either year-crossing comparison, the base is the last actual December
+    # close. Make the two legs explicit. No placeholder 31 December bar.
+    for prefix, start, end, move in [('equity', 'equity_base', 's5', 'return_pct'),
+                                     ('oil', 'oil_start', 'oil_end', 'oil_pct')]:
+        spans = out[start].dt.year != out[end].dt.year
+        assert out.loc[spans, start].dt.month.eq(12).all()
+        out[prefix + '_pivot'] = out[start].where(spans)
+        out[prefix + '_to_turn_pct'] = np.where(spans, 0., np.nan)
+        out[prefix + '_from_turn_pct'] = out[move].where(spans)
     return out
 
 
@@ -101,14 +110,16 @@ def fresh(nse):
         for y in JAN:
             last = sessions[(sessions.year == y - 1) & (sessions.month == 12)][-1]
             dates = sessions[(sessions.year == y) & (sessions.month == 1)][:5]
-            # The package omits 3 Jan 2023 in Bangkok. Two cash index files contain it.
-            if name == 'SET' and y == 2023:
-                d = pd.Timestamp('2023-01-03')
+            # XBKK omits two Bangkok sessions. Each has two cash-index prints.
+            if name == 'SET' and y in (2023, 2024):
+                d = pd.Timestamp({2023: '2023-01-03', 2024: '2024-01-02'}[y])
                 assert px.loc[d] == check.loc[d]
                 dates = dates.union([d])[:5]
             expect = pd.DatetimeIndex([last, *dates])
             assert px.loc[last:dates[-1]].dropna().index.equals(expect), (name, y)
-            row = event(name, px, pd.Period(f'{y}-01', 'M'), dates)
+            # A closed 31 December can be an explicit blank vendor row. Slice to
+            # the independently verified six cash dates *after* checking every one.
+            row = event(name, px.loc[expect], pd.Period(f'{y}-01', 'M'), dates)
             assert row['equity_base'] == last
             others.append(row)
             for d in expect:
@@ -149,6 +160,8 @@ def january(nse, jan):
                    ('oil_end', 'brent_end')]:
         assert jan[k].equals(pd.to_datetime(prev[old])), k
     market = yahoo('^GSPC').dropna()
+    full = full_curve()
+    verified = []
     for y, row in jan.iterrows():
         d = row.equity_base
         prices = nse.Close.loc[:d]
@@ -173,11 +186,25 @@ def january(nse, jan):
         jan.loc[y, 'sp_post_turn_pct'] = change(market[pivot], market[sp5])
         jan.loc[y, 'sp_pct'] = change(market[sp0], market[sp5])
         jan.loc[y, 'sp_sessions'] = len(market.loc[sp0:sp5]) - 1
-        second = oil_month(pd.Period(f'{y}-01', 'M'), second=True)
-        if second:
-            assert (second['oil_start'], second['oil_end']) == (row.oil_start, row.oil_end)
-            for k in ['oil_start_usd', 'oil_end_usd', 'oil_pct']:
-                jan.loc[y, 'second_' + k] = second[k]
+        # A second public archive provides both ranks from 1998. Require its
+        # observed month-end quotes at D12's exact dates. Never carry a mark.
+        comparison = oil_month(pd.Period(f'{y}-01', 'M'), second=True)
+        for key in ['oil_start', 'oil_end']:
+            t = row[key]
+            monthly = full.loc[t.strftime('%Y-%m')]
+            assert all(monthly[c].last_valid_index() == t for c in full.columns)
+            co1, co2 = full.loc[t]
+            assert co1 == row[key + '_usd'] and co2 > 0
+            jan.loc[y, 'second_' + key + '_usd'] = co2
+            if comparison:
+                assert comparison[key] == t and comparison[key + '_usd'] == co2
+            verified.append(dict(january=y, date=t, CO1=co1, CO2=co2, d12_source=row.nearby,
+                                 d12_price=row[key + '_usd'], d12_curve_CO2=comparison.get(key + '_usd')))
+        jan.loc[y, 'second_oil_pct'] = change(jan.loc[y, 'second_oil_start_usd'],
+                                             jan.loc[y, 'second_oil_end_usd'])
+    checks = pd.DataFrame(verified)
+    assert len(checks) == 50 and checks.d12_curve_CO2.notna().sum() == 42
+    write(checks, 'contracts')
     np.testing.assert_allclose(jan.ma200, prev.Nifty_ma200_level, atol=1e-7, rtol=0)
     np.testing.assert_allclose(jan.s10_ret_pct, prev.Nifty_S10_pct, atol=1e-7, rtol=0)
     assert jan.pre21_start.dt.year.equals(jan.equity_base.dt.year)

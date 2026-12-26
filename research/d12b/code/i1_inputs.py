@@ -4,6 +4,7 @@ from functools import lru_cache
 import hashlib
 from io import BytesIO
 import json
+import time
 from urllib.parse import urlparse
 import warnings
 
@@ -28,21 +29,26 @@ def raw(name):
     file = RAW / name
     url = urlparse(rec.url)
     assert url.scheme == 'https' and file.parent == RAW
-    assert url.hostname in {'query1.finance.yahoo.com', 'raw.githubusercontent.com', 'api.github.com'}
+    assert url.hostname in {'query1.finance.yahoo.com', 'raw.githubusercontent.com',
+                            'api.github.com', 'www.twse.com.tw'}
     if not file.exists():
-        response = requests.get(rec.url, headers={'User-Agent': 'Mozilla/5.0'},
-                                allow_redirects=False, timeout=40)
+        if url.hostname == 'www.twse.com.tw':
+            time.sleep(1.5)
+        headers = {'User-Agent': 'Mozilla/5.0'}
+        if name.startswith('bloomberg_raw'):
+            headers['Accept'] = 'application/vnd.github.raw+json'
+        response = requests.get(rec.url, headers=headers, allow_redirects=False, timeout=40)
         response.raise_for_status()
         assert response.status_code == 200
         body = response.content
-        if url.hostname == 'api.github.com':
+        if url.hostname == 'api.github.com' and body.lstrip().startswith(b'{') and not name.startswith('bloomberg_raw'):
             assert response.json()['encoding'] == 'base64'
             body = base64.b64decode(response.json()['content'])
         file.write_bytes(body)
     body = file.read_bytes()
     if hashlib.sha256(body).hexdigest() != rec.sha256:
-        if url.hostname == 'query1.finance.yahoo.com':
-            warnings.warn(f'{name}: Yahoo payload changed. Check the new ledger against the saved one.')
+        if url.hostname in {'query1.finance.yahoo.com', 'www.twse.com.tw'}:
+            warnings.warn(f'{name}: public payload changed. Check the new ledger against the saved one.')
         else:
             raise ValueError('Pinned input changed: ' + name)
     return body
@@ -89,6 +95,18 @@ def oil():
             'CO2': archive.CO2, 'BZ': yahoo('BZ=F')}
 
 
+def full_curve():
+    """Public export labelled as unadjusted generic Brent PX_LAST for both ranks."""
+    fields = ['brent_1', 'brent_2']
+    mapping = pd.read_csv(BytesIO(raw('bloomberg_raw_metadata.csv')), index_col='friendly_name')
+    assert mapping.loc[fields, 'bloomberg_ticker'].tolist() == ['CO1 Comdty', 'CO2 Comdty']
+    assert mapping.loc[fields, 'field'].eq('PX_LAST').all()
+    px = pd.read_csv(BytesIO(raw('bloomberg_raw.csv')), usecols=['date', *fields],
+                     index_col='date', parse_dates=['date'])
+    assert px.index.is_unique and px.index.is_monotonic_increasing
+    return px
+
+
 def peer_data(name):
     """Primary and independent same-index checks. No ETF or futures substitutions."""
     symbol, calendar, key = PEERS[name]
@@ -108,6 +126,9 @@ def peer_data(name):
             check = check.combine_first(read('ks2.csv')['종가'])
         if name == 'SET':
             check = check.combine_first(read('set_recent.csv', '%d/%m/%Y')['Set Index'])
+            dated = pd.read_csv(BytesIO(raw('setA.csv')), index_col='时间', parse_dates=['时间'])
+            for d in ['2023-01-03', '2024-01-02']:
+                assert check.loc[d] == dated.loc[d, '收盘']
     sessions = xc.get_calendar(calendar, start='2001-11-01', end='2026-02-01').sessions
     return px, check, sessions
 

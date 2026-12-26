@@ -26,6 +26,15 @@ def save(df, name):
     df.to_csv(TABLES/f'i3_{name}.csv', index=False, float_format='%.10g')
 
 
+def verify(df, name):
+    # Compare with the same date serialisation as save(). Allow the rounding of
+    # input columns on replay, but never overwrite a reference file in this mode.
+    got=pd.read_csv(io.StringIO(df.to_csv(index=False,float_format='%.10g')))
+    expected=pd.read_csv(TABLES/f'i3_{name}.csv')
+    pd.testing.assert_frame_equal(got,expected,rtol=2e-7,atol=2e-8,check_dtype=False)
+
+
+
 def surprises(actual, consensus):
     # D12 t3_inputs.calendar, applied separately to each report.
     errors = (actual-consensus).round(6)
@@ -194,6 +203,15 @@ def attach(q):
     paths=pd.DataFrame([path(r) for r in q.itertuples()])
     out=q.join(paths)
     assert (out.loc[out.spot_d1.notna(),'path_status']=='complete').all()
+    # Independent auditable coverage check. The last November minute archive
+    # ends at 07:56 UTC on 30 Nov. D+1 is wholly inside the outcome window.
+    # The full D+1 candle must be contained in the recorded extrema. If not,
+    # fail rather than silently retain a truncated path or invent its timestamp.
+    out['d1_high_thb']=t.high.reindex(out.after).to_numpy()
+    out['d1_low_thb']=t.low.reindex(out.after).to_numpy()
+    full=out[out.spot_d1.notna()]
+    assert (full.d1_high_thb<=full.thb_start+full.favourable_thb+1e-8).all()
+    assert (full.d1_low_thb>=full.thb_start+full.adverse_thb-1e-8).all()
     return out
 
 
@@ -206,7 +224,7 @@ def compare(x, column, label):
                 ordinary_n=len(b),ordinary_median_abs=mb,difference=ma-mb)
 
 
-def matched(q):
+def matched(q, emit=save):
     """Nearest ordinary with replacement in log RV. Max ratio 1.25, ties earlier."""
     pairs=[]
     summaries=[]
@@ -235,11 +253,11 @@ def matched(q):
                              paired_larger=(y[a]>y[b]).sum(),paired_median_diff=(y[a]-y[b]).median(),
                              miss_median_rv=y.rv_pct.median(),ordinary_median_rv=y.ordinary_rv_pct.median(),
                              largest_rv_ratio=y.rv_max_min_ratio.max()))
-    save(pd.DataFrame(pairs),'matched_pairs')
-    save(pd.DataFrame(summaries),'controls')
+    emit(pd.DataFrame(pairs),'matched_pairs')
+    emit(pd.DataFrame(summaries),'controls')
 
 
-def fragility(q):
+def fragility(q, emit=save):
     rows=[]
     for cut in [.5,.75,1.,1.5]:
         d=q.copy()
@@ -247,34 +265,47 @@ def fragility(q):
                                        ['miss','ordinary'],default='other')
         for k in ['spot_exact_1h','spot_1h','spot_d0','spot_d1']:
             rows.append(dict(cut=cut,**compare(d,k,'symmetrical ordinary band')))
-    save(pd.DataFrame(rows),'fragility')
+    emit(pd.DataFrame(rows),'fragility')
 
 
-def main():
+def main(offline=False):
     from i3_transfer import transfers
-    acquire()
-    q=attach(thai_panel())
-    save(q,'events')
+    if offline:
+        q=pd.read_csv(TABLES/'i3_events.csv', parse_dates=['day'])
+        foreign=pd.read_csv(TABLES/'i3_transfer_events.csv', parse_dates=['day'])
+        emit=verify
+    else:
+        acquire()
+        q=attach(thai_panel())
+        save(q,'events')
+        foreign=None
+        emit=save
     cols=['day','classification','path_status','first_utc','thb_start','after','path_to_utc','bars',
-          'last_active_bar_utc','min_utc','max_utc','adverse_thb','favourable_thb','atr20_thb',
+          'last_active_bar_utc','d1_high_thb','d1_low_thb','min_utc','max_utc','adverse_thb','favourable_thb','atr20_thb',
           'adverse_atr','favourable_atr','rv20_daily_pct','daily_sigma_thb','spot_d1','abs_end_atr',
           'abs_end_in_daily_sigma','at_400min_utc','at_400min_thb','spot_400min']
-    save(q.loc[q.classification.isin(['miss','ordinary']),cols],'paths')
+    emit(q.loc[q.classification.isin(['miss','ordinary']),cols],'paths')
     rows=[compare(q,'spot_d1','Thai full')]
     for half in ['first','second']:
         x=q[q.half.eq(half)]
         rows.append(dict(**compare(x,'spot_d1',half),first=x.day.min(),last=x.day.max(),eligible=len(x)))
-    rows.extend(transfers())
-    save(pd.DataFrame(rows),'fresh')
-    matched(q)
-    fragility(q)
+    rows.extend(transfers(foreign))
+    emit(pd.DataFrame(rows),'fresh')
+    matched(q,emit)
+    fragility(q,emit)
     complete=q[q.spot_d1.notna()]
     path_cols=['adverse_thb','favourable_thb','adverse_atr','favourable_atr','atr20_thb',
                'rv20_daily_pct','abs_end_in_daily_sigma','abs_end_atr','spot_400min','spot_exact_1h']
-    save(pd.DataFrame([compare(complete,c,'completed, absolute magnitudes') for c in path_cols]),'path_summary')
-    from i3_chart import draw
-    draw()
+    emit(pd.DataFrame([compare(complete,c,'completed, absolute magnitudes') for c in path_cols]),'path_summary')
+    if offline:
+        print('Thai paths, transfers, matches, fragility and summaries replayed from published ledgers.')
+    else:
+        from i3_chart import draw
+        draw()
 
 
 if __name__=='__main__':
-    main()
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--offline',action='store_true',help='Verify derived tables from saved event ledgers')
+    main(parser.parse_args().offline)

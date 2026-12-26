@@ -1,12 +1,12 @@
 """Single chart for the primary ISM rule. Native units, distinct matched controls."""
 from html import escape
-from math import ceil
+from math import ceil, isfinite
 
 from shared import CHARTS
 
 
 def chart(m, pairs):
-    w, h = 1080, 239 + 67 * len(pairs)
+    w, h = 1080, 269 + 67 * len(pairs)
     dark, slate, green, blue = "#112E44", "#456176", "#006C60", "#8D5315"
     doc = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
            f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc">',
@@ -61,10 +61,15 @@ def chart(m, pairs):
             doc.append(f'<circle cx="{x(change):.2f}" cy="{y}" r="6" fill="{color}" '
                        'stroke="white" stroke-width="1.4"/>')
             text(952, y + 5, f"{change:+.2f}", 16, color, 600, "end")
-            text(1045, y + 5, f"{row[key + '_week_bp']:+.0f}", 16, color, 600, "end")
+            prior = f"{row[key + '_week_bp']:+.0f}"
+            if isfinite(row[key + "_week_to_year_end"]):
+                before, after = row[key + "_week_to_year_end"], row[key + "_week_from_year_end"]
+                prior = f"{before:+.0f} / {after:+.0f}"
+            text(1045, y + 5, prior, 16, color, 600, "end")
     y = 155 + 67 * len(pairs)
     line(20, y, 1060, y, "#C3D2DC")
     text(32, y + 31, "Matches minimize the difference in prior five-close yield changes, with no reuse and a 5 bp limit.", 15, slate)
-    text(32, y + 57, "Sources   ForexFactory consensus, TradingView US10Y, Yahoo Finance ^TNX and US Treasury constant maturities.", 14, slate)
+    text(32, y + 57, "Prior 5d shows the yield move into the release. A slash separates the December and January legs.", 15, slate)
+    text(32, y + 83, "Sources   ForexFactory consensus, TradingView US10Y, Yahoo Finance ^TNX and US Treasury constant maturities.", 14, slate)
     doc.append("</g></svg>")
     (CHARTS / "i2.svg").write_text("\n".join(doc) + "\n")

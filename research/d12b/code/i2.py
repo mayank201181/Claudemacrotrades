@@ -10,7 +10,7 @@ import pandas as pd
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
-from i2_sources import (MFG, SVC, FLASH, NY, DIR, releases, source_files, tapes, path,
+from i2_sources import (MFG, SVC, FLASH, NY, DIR, CURRENT, CURRENT_URL, releases, source_files, tapes, path,
                         atr_daily, scan, write, manufacturing_audit, zn_tapes, zn_path)
 from i2_plot import chart
 
@@ -148,7 +148,9 @@ def controls(m):
 
 def today(x):
     """TradingView forecast for the publisher-confirmed date, FF historical error SD."""
-    raw = json.loads((DIR / "tv_current.json").read_text())
+    old = json.loads((DIR / "tv_current.json").read_text())
+    raw = json.loads((DIR / CURRENT).read_text())
+    assert raw["fetched"] >= old["fetched"]
     pinned = scan("schedule")
     chosen = pinned.loc[pinned.selected].iloc[0]
     t = pd.Timestamp(chosen.date_ny).tz_convert(NY)
@@ -167,7 +169,7 @@ def today(x):
                              id=chosen.id, period=row["period"], consensus=row["forecast"],
                              error_source="ForexFactory", previous_n=len(history), previous_sd=sd,
                              unrounded_cut=float(limit), maximum_qualifying_print=float(print_cut),
-                             archive=chosen.calendar_url, schedule=chosen.calendar_transcription)]), "next")
+                             archive=CURRENT_URL, schedule=chosen.calendar_transcription)]), "next")
 
 
 def main():

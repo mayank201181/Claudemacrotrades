@@ -21,6 +21,14 @@ DIR.mkdir(exist_ok=True)
 NY = "America/New_York"
 END = pd.Timestamp("2026-12-25")  # exclusive
 TICK = "^TNX_5m_2026-10-29.json"
+TICK_SHA = "839b86b0a1baceec1f3e3ee5e5fd944e162651e4863988d64d462d0c94bb7c8e"
+TICK_FETCHED = "2026-12-26T02:51:34+00:00"
+CHECKPOINT = TABLES / "i2_tnx_bars.csv"
+CHECKPOINT_SHA = "468bce076bad6dffd3fc49a710a169dcac7f215019612bcb96af151a19522555"
+CURRENT = "tv_latest.json"
+CURRENT_URL = ("https://api.github.com/repos/worrawoot-git/economic-calendar/contents/"
+               "data.json?ref=cd26bb5653032e8c6002e1e7297506a8b9e9cf12")
+CURRENT_SHA = "d760ad9c6844dec620def83e8813a3b77eb7951d27df517df614ef3f3376809a"
 HOURLY = "t8_US10Y_1h.csv"
 DAILY = "tnx1d.raw"
 DAILY_URL = ("https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?"
@@ -42,14 +50,23 @@ def write(data, name):
 def source_files():
     refs = scan("sources").set_index("file")
     items = []
-    for name in ("ff.csv", "tv_current.json", "t8_FUENTES_DATOS.txt", HOURLY, TICK, DAILY, *FUTURES):
+    for name in ("ff.csv", "tv_current.json", CURRENT, "t8_FUENTES_DATOS.txt",
+                 HOURLY, TICK, DAILY, *FUTURES):
         if name in FUTURES:
             url = FUTURES[name][0]
+        elif name == CURRENT:
+            url = CURRENT_URL
         elif name == DAILY:
             url = DAILY_URL
         else:
             url = refs.at[name, "url"]
         path = DIR / name
+        if name == TICK and CHECKPOINT.exists() and not path.exists():
+            # The provider rolls away old five-minute bars. Record the original
+            # receipt, never a current timestamp for an archived observation.
+            assert sha256(CHECKPOINT.read_bytes()).hexdigest() == CHECKPOINT_SHA
+            items.append(dict(file=TICK, url=url, sha256=TICK_SHA, fetched_utc=TICK_FETCHED))
+            continue
         if not path.exists():
             for attempt in range(3):
                 headers = {"User-Agent": "Mozilla/5.0"}
@@ -64,6 +81,8 @@ def source_files():
         digest = sha256(path.read_bytes()).hexdigest()
         if name in FUTURES:
             assert digest == FUTURES[name][1]
+        elif name == CURRENT:
+            assert digest == CURRENT_SHA
         elif name not in (TICK, DAILY):
             assert digest == refs.at[name, "sha256"], name
         items.append(dict(file=name, url=url, sha256=digest,
@@ -115,13 +134,37 @@ def yahoo(path):
     return x
 
 
+def recent_bars():
+    """Only H/L/C for five events, with 13 consecutive bars and one close apiece."""
+    if (DIR / TICK).exists():
+        source = yahoo(TICK)
+        cal = releases()
+        blocks = []
+        for r in cal.loc[cal.release >= "2026-10-29"].itertuples():
+            start = pd.Timestamp(r.release + " " + r.time_ny, tz=NY)
+            idx = pd.date_range(start - pd.Timedelta(minutes=5), periods=13, freq="5min")
+            end = start.normalize() + pd.Timedelta(hours=14, minutes=55)
+            idx = idx.append(pd.DatetimeIndex([end]))
+            blocks.append(source.loc[idx, ["high", "low", "close"]])
+        bars = pd.concat(blocks).sort_index().tz_convert("UTC")
+        assert len(bars) == 70 and bars.index.is_unique
+        data = bars.rename_axis("open_utc").reset_index().to_csv(index=False, float_format="%.10g")
+        assert sha256(data.encode()).hexdigest() == CHECKPOINT_SHA
+        if not CHECKPOINT.exists():
+            CHECKPOINT.write_text(data)
+    assert sha256(CHECKPOINT.read_bytes()).hexdigest() == CHECKPOINT_SHA
+    recent = pd.read_csv(CHECKPOINT, parse_dates=["open_utc"], index_col="open_utc")
+    assert recent.close.between(recent.low, recent.high).all()
+    return recent.tz_convert(NY)
+
+
 def tapes():
     tv = pd.read_csv(DIR / HOURLY, index_col="timestamp_utc", parse_dates=["timestamp_utc"])
     tv = tv.tz_convert(NY)[["open", "high", "low", "close"]].round(4)
     assert tv.index.is_unique and tv.index.is_monotonic_increasing and len(tv) == 42173
     assert (tv.index.minute == 0).all() and tv.close.between(tv.low, tv.high).all()
     return [("TradingView US10Y 1h", tv, 60, 17),
-            ("^TNX 5m", yahoo(TICK), 5, 15)]
+            ("^TNX 5m", recent_bars(), 5, 15)]
 
 
 def atr_daily():
@@ -227,7 +270,11 @@ def audit_futures(tape):
     meta = json.loads((DIR / "ZN_5m.json").read_text())
     assert meta["symbol"] == "ZN" and meta["timeframe"] == "5m"
     ref = pd.read_csv(DIR / "ZN_5m.csv", parse_dates=["datetime"], index_col="datetime")
-    assert len(ref) == meta["bar_count"] and ref.index.is_unique
+    # The pinned vendor mirror CSV includes more rows than its stale
+    # sidecar count. Validate the actual file and disclose both counts.
+    assert len(ref) == 398572 and ref.index.is_unique and ref.index.is_monotonic_increasing
+    assert ref.index[0] == pd.Timestamp(meta["start_date"])
+    assert ref.index[-1] == pd.Timestamp(meta["end_date"])
     ref = ref.between_time("10:30", "15:00").tz_localize(NY)
     ref_move = (ref.close - ref.open) * 64
     main = tape.between_time("12:00", "13:55")
@@ -239,7 +286,8 @@ def audit_futures(tape):
                          join="inner").dropna()
         for zone in ("EST", "EDT"):
             group = both.loc[both.index.strftime("%Z") == zone]
-            rows.append(dict(reference="ZN.c.0", zone=zone, shift_minutes=shift, n=len(group),
+            rows.append(dict(reference="ZN.c.0", csv_n=398572, metadata_n=meta["bar_count"],
+                             zone=zone, shift_minutes=shift, n=len(group),
                              corr=group.ty.corr(group.zn), exact=group.ty.eq(group.zn).mean(),
                              within_one_tick=(group.ty - group.zn).abs().le(1).mean()))
     audit = pd.DataFrame(rows)

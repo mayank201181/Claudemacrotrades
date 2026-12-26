@@ -37,7 +37,7 @@ def chart():
         else:
             parts.append(f'<rect x="{x-6}" y="{y-6}" width="12" height="12" fill="{teal}" stroke="white" stroke-width="1.5"/>')
 
-    txt(34, 41, 'How often did equities fall in the first five sessions?', 29, navy, 700)
+    txt(34, 41, 'How often did equities finish lower after five sessions?', 29, navy, 700)
     txt(34, 73, 'Local price index from the preceding month-end to session five. All starts are in 2002–26 unless shown.', 18, gray)
     marker(43, 106, True)
     txt(60, 112, 'After Brent fell at least 5% in the prior month', 17, orange, 600)

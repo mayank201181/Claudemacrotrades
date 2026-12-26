@@ -97,7 +97,7 @@ def acquire(save=True):
                 assert row['sha256']==old[row['file']]['sha256'], ('Input vintage changed',row['file'])
         else:
             with LEDGER.open('w') as f:
-                writer=csv.DictWriter(f, fieldnames=list(rows[0]))
+                writer=csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
                 writer.writeheader()
                 writer.writerows(rows)
 

@@ -137,7 +137,7 @@ def take(r,ecb):
     return out
 
 
-def transfers():
+def build_events():
     p=calendar()
     ecb=pd.read_csv(LOCAL/'ecb.csv',usecols=['TIME_PERIOD','CURRENCY','OBS_VALUE'],parse_dates=['TIME_PERIOD'])
     fx=ecb.pivot(index='TIME_PERIOD',columns='CURRENCY',values='OBS_VALUE')
@@ -147,6 +147,11 @@ def transfers():
         if k not in p:
             p[k]=np.nan
     save(p,'transfer_events')
+    return p
+
+
+def transfers(saved=None):
+    p=build_events() if saved is None else saved
     rows=[]
     for measure in ['timed_pct','ecb_pct']:
         for report in SERIES:

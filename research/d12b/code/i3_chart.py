@@ -55,6 +55,6 @@ def draw():
         text(1064,y+6,f'{b:.3f}  ({int(row.ordinary_n)})',18,normal,700,'end')
     line(34,536,1066,536,'#d4dee4',1)
     text(34,567,'A deficit at least 1 prior SD below consensus versus releases inside ±1 SD. NY close at 17:00.',16,secondary)
-    text(34,592,'RV20 uses the previous 20 daily returns. Matched counts include reused controls. D12 public releases and OANDA.',15,secondary)
+    text(34,592,'RV20 uses the previous 20 daily returns. Matched counts include reused controls. D12 surveys, OANDA and Yahoo.',15,secondary)
     svg.append('</svg>')
     (CHARTS/'i3.svg').write_text('\n'.join(svg)+'\n')
