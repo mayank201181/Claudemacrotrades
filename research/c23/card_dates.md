@@ -4,13 +4,17 @@
 
 Every earlier completed stay reaching the current age on the selected side, newest first. The first eligible date is inside the zone at or after that age. All changes are signed from this close, in the unit beside the market. A dash means unavailable. † marks proxy use. Held 60 asks whether the record held for 60 sessions after the last inside close.
 
+Gold, silver and copper use raw front changes including carry. The adjusted check gives the earlier estimate on the same dates. ⚠ flags an estimated [Brent gap over 3%](brent_switches.csv). Class warnings do not change any own-market count.
+
 Regime tags are the available observations at entry. The two dollar columns show our dollar basket and DXY, with differences in bold. The curve column gives the band and the 63-session change. A previously shorter stay has no eligible date. If none qualified, the five longest examples show the regime at the last inside close and no subsequent moves from a hypothetical entry.
 
 ## XAUUSD
 
-**252 low · day 46 · 11 outside · moves in %** · [1 ATR](one_atr/card_dates.md#xauusd) · [Index](card_index.md)
+**252 low · day 46 · 11 outside · moves in %** · [Groups and context](card_groups.md#xauusd) · [1 ATR](one_atr/card_dates.md#xauusd) · [Index](card_index.md)
 
 2003 · SpotNY. Shorter 21/21† (100.0%). Since 2000 or start, shorter 21/21† (100.0%). No earlier match. Longest prior stays below.
+
+⚠ Only the commodity-class comparison includes Brent windows with estimated switch gaps over 3%.
 
 | Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | VIX | Basket / DXY | Curve / change | Held 60 |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---|---|
@@ -22,17 +26,17 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 **Other markets** · separate from the counts above. One recent example per related market.
 
-| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | VIX | Basket / DXY | Curve / change | Held 60 |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---|---|
-| NATGAS Yahoo | 2026-07-09 | 2026-09-11 (46) | 2026-10-01 | 2026-10-08 | 60 | +3.11 | +2.86 | +12.89 | +8.48 | just crossed | below / below | flat / flatter | — |
-| SILVER_FUT Yahoo† | 2018-07-11 | 2018-09-13 (46) | 2018-09-27 | 2018-10-04 | 56 | −0.15 | +0.51 | +0.30 | +2.67 | above | **above / just crossed** | flat / flatter | No |
-| XAGUSD SpotNY | 2018-07-02 | 2018-09-03 (46) | 2018-09-27 | 2018-10-04 | 64 | −2.12 | −2.20 | −2.15 | −0.08 | just crossed | just crossed / just crossed | flat / flatter | No |
-| COPPER Yahoo | 2015-10-29 | 2016-01-05 (46) | 2016-01-26 | 2016-02-05 | 60 | −3.50 | −6.49 | −6.34 | +0.31 | just crossed | **above / just crossed** | steep / flatter | Yes |
-| GOLD_FUT Yahoo† | 2000-09-26 | 2000-12-01 (47) | 2000-12-01 | 2000-12-06 | 47 | +0.63 | +1.30 | +0.63 | +0.63 | above | **above / just crossed** | inverted / steeper | No |
+| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | Adjusted check 2 / 5 / 10 / 20 | VIX | Basket / DXY | Curve / change | Held 60 |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| NATGAS Yahoo | 2026-07-09 | 2026-09-11 (46) | 2026-10-01 | 2026-10-08 | 60 | +3.11 | +2.86 | +12.89 | +8.48 | — | just crossed | below / below | flat / flatter | — |
+| SILVER_FUT Yahoo† | 2018-07-11 | 2018-09-13 (46) | 2018-09-27 | 2018-10-04 | 56 | −0.15 | +0.51 | +0.41 | +2.77 | −0.15 / +0.51 / +0.30 / +2.67 | above | **above / just crossed** | flat / flatter | No |
+| XAGUSD SpotNY | 2018-07-02 | 2018-09-03 (46) | 2018-09-27 | 2018-10-04 | 64 | −2.12 | −2.20 | −2.15 | −0.08 | — | just crossed | just crossed / just crossed | flat / flatter | No |
+| COPPER Yahoo | 2015-10-29 | 2016-01-05 (46) | 2016-01-26 | 2016-02-05 | 60 | −3.50 | −6.49 | −6.34 | +0.17 | −3.50 / −6.49 / −6.34 / +0.31 | just crossed | **above / just crossed** | steep / flatter | Yes |
+| GOLD_FUT Yahoo† | 2000-09-26 | 2000-12-01 (47) | 2000-12-01 | 2000-12-06 | 47 | +0.63 | +1.30 | +0.63 | −0.11 | +0.63 / +1.30 / +0.63 / +0.63 | above | **above / just crossed** | inverted / steeper | No |
 
 ## EURJPY
 
-**252 low · day 55 · 10 outside · moves in %** · [1 ATR](one_atr/card_dates.md#eurjpy) · [Index](card_index.md)
+**252 low · day 55 · 10 outside · moves in %** · [Groups and context](card_groups.md#eurjpy) · [1 ATR](one_atr/card_dates.md#eurjpy) · [Index](card_index.md)
 
 1999 · FedNoon → DukaNY. Shorter 48/49† (98.0%). Since 2000 or start, shorter 48/49† (98.0%). All earlier matches appear below.
 
@@ -52,7 +56,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EURKRW
 
-**252 low · day 100 · 9 outside · moves in %** · [1 ATR](one_atr/card_dates.md#eurkrw) · [Index](card_index.md)
+**252 low · day 100 · 9 outside · moves in %** · [Groups and context](card_groups.md#eurkrw) · [1 ATR](one_atr/card_dates.md#eurkrw) · [Index](card_index.md)
 
 1999 · ECB → YahooNY. Shorter 36/37† (97.3%). Since 2000 or start, shorter 36/37† (97.3%). All earlier matches appear below.
 
@@ -72,7 +76,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EURGBP
 
-**252 low · day 60 · 6 outside · moves in %** · [1 ATR](one_atr/card_dates.md#eurgbp) · [Index](card_index.md)
+**252 low · day 60 · 6 outside · moves in %** · [Groups and context](card_groups.md#eurgbp) · [1 ATR](one_atr/card_dates.md#eurgbp) · [Index](card_index.md)
 
 1999 · FedNoon → DukaNY. Shorter 59/61† (96.7%). Since 2000 or start, shorter 59/61† (96.7%). All earlier matches appear below.
 
@@ -93,7 +97,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EURUSD
 
-**252 low · day 67 · 3 outside · moves in %** · [1 ATR](one_atr/card_dates.md#eurusd) · [Index](card_index.md)
+**252 low · day 67 · 3 outside · moves in %** · [Groups and context](card_groups.md#eurusd) · [1 ATR](one_atr/card_dates.md#eurusd) · [Index](card_index.md)
 
 1999 · FedNoon → DukaNY. Shorter 44/46† (95.7%). Since 2000 or start, shorter 44/46† (95.7%). All earlier matches appear below.
 
@@ -114,7 +118,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EURCNH
 
-**252 low · day 74 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#eurcnh) · [Index](card_index.md)
+**252 low · day 74 · 0 outside · moves in %** · [Groups and context](card_groups.md#eurcnh) · [1 ATR](one_atr/card_dates.md#eurcnh) · [Index](card_index.md)
 
 2014 · DukaNY. Shorter 18/19† (94.7%). Since 2000 or start, shorter 18/19† (94.7%). All earlier matches appear below.
 
@@ -134,7 +138,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## DXY
 
-**252 high · day 66 · 12 outside · moves in %** · [1 ATR](one_atr/card_dates.md#dxy) · [Index](card_index.md)
+**252 high · day 66 · 12 outside · moves in %** · [Groups and context](card_groups.md#dxy) · [1 ATR](one_atr/card_dates.md#dxy) · [Index](card_index.md)
 
 1975 · Yahoo. Shorter 93/99† (93.9%). Since 2000 or start, shorter 44/46† (95.7%). All earlier matches appear below.
 
@@ -149,7 +153,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## AUDNOK
 
-**252 low · day 51 · 21 outside · moves in %** · [1 ATR](one_atr/card_dates.md#audnok) · [Index](card_index.md)
+**252 low · day 51 · 21 outside · moves in %** · [Groups and context](card_groups.md#audnok) · [1 ATR](one_atr/card_dates.md#audnok) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 64/70† (91.4%). Since 2000 or start, shorter 40/41† (97.6%). All earlier matches appear below.
 
@@ -164,9 +168,11 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## XAGUSD
 
-**252 low · day 45 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#xagusd) · [Index](card_index.md)
+**252 low · day 45 · 0 outside · moves in %** · [Groups and context](card_groups.md#xagusd) · [1 ATR](one_atr/card_dates.md#xagusd) · [Index](card_index.md)
 
 2014 · SpotNY. Shorter 20/22 (90.9%). Since 2000 or start, shorter 20/22 (90.9%). All earlier matches appear below.
+
+⚠ Only the commodity-class comparison includes Brent windows with estimated switch gaps over 3%.
 
 | Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | VIX | Basket / DXY | Curve / change | Held 60 |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---|---|
@@ -175,15 +181,15 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 **Other markets** · separate from the counts above. One recent example per related market.
 
-| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | VIX | Basket / DXY | Curve / change | Held 60 |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---|---|
-| SILVER_FUT Yahoo† | 2018-07-11 | 2018-09-12 (45) | 2018-09-27 | 2018-10-04 | 56 | −1.06 | −0.02 | +0.80 | +0.34 | above | **above / just crossed** | flat / flatter | No |
-| COPPER Yahoo | 2015-10-29 | 2016-01-04 (45) | 2016-01-26 | 2016-02-05 | 60 | +0.48 | −4.97 | −4.68 | −0.75 | just crossed | **above / just crossed** | steep / flatter | Yes |
-| GOLD_FUT Yahoo† | 2000-09-26 | 2000-11-29 (45) | 2000-12-01 | 2000-12-06 | 47 | +0.86 | +2.97 | +0.83 | +2.74 | above | above / above | inverted / steeper | No |
+| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | Adjusted check 2 / 5 / 10 / 20 | VIX | Basket / DXY | Curve / change | Held 60 |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| SILVER_FUT Yahoo† | 2018-07-11 | 2018-09-12 (45) | 2018-09-27 | 2018-10-04 | 56 | −1.06 | −0.02 | +0.80 | +0.44 | −1.06 / −0.02 / +0.80 / +0.34 | above | **above / just crossed** | flat / flatter | No |
+| COPPER Yahoo | 2015-10-29 | 2016-01-04 (45) | 2016-01-26 | 2016-02-05 | 60 | +0.48 | −4.97 | −4.68 | −0.89 | +0.48 / −4.97 / −4.68 / −0.75 | just crossed | **above / just crossed** | steep / flatter | Yes |
+| GOLD_FUT Yahoo† | 2000-09-26 | 2000-11-29 (45) | 2000-12-01 | 2000-12-06 | 47 | +0.86 | +2.97 | +0.83 | +1.99 | +0.86 / +2.97 / +0.83 / +2.74 | above | above / above | inverted / steeper | No |
 
 ## USDTHB
 
-**252 high · day 63 · 5 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdthb) · [Index](card_index.md)
+**252 high · day 63 · 5 outside · moves in %** · [Groups and context](card_groups.md#usdthb) · [1 ATR](one_atr/card_dates.md#usdthb) · [Index](card_index.md)
 
 1984 · FedNoon → YahooNY. Shorter 58/64† (90.6%). Since 2000 or start, shorter 36/41† (87.8%). All earlier matches appear below.
 
@@ -198,7 +204,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EURSGD
 
-**252 low · day 74 · 5 outside · moves in %** · [1 ATR](one_atr/card_dates.md#eursgd) · [Index](card_index.md)
+**252 low · day 74 · 5 outside · moves in %** · [Groups and context](card_groups.md#eursgd) · [1 ATR](one_atr/card_dates.md#eursgd) · [Index](card_index.md)
 
 1999 · FedNoon → DukaNY. Shorter 42/48† (87.5%). Since 2000 or start, shorter 42/48† (87.5%). All earlier matches appear below.
 
@@ -213,7 +219,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDKRW
 
-**252 low · day 68 · 10 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdkrw) · [Index](card_index.md)
+**252 low · day 68 · 10 outside · moves in %** · [Groups and context](card_groups.md#usdkrw) · [1 ATR](one_atr/card_dates.md#usdkrw) · [Index](card_index.md)
 
 1981 · FedNoon → ECB → YahooNY. Shorter 45/53† (84.9%). Since 2000 or start, shorter 39/44† (88.6%). All earlier matches appear below.
 
@@ -230,7 +236,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## MCHI
 
-**252 low · day 30 · 1 outside · moves in %** · [1 ATR](one_atr/card_dates.md#mchi) · [Index](card_index.md)
+**252 low · day 30 · 1 outside · moves in %** · [Groups and context](card_groups.md#mchi) · [1 ATR](one_atr/card_dates.md#mchi) · [Index](card_index.md)
 
 2011 · Yahoo. Shorter 21/25 (84.0%). Since 2000 or start, shorter 21/25 (84.0%). All earlier matches appear below.
 
@@ -253,35 +259,37 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## SILVER_FUT
 
-**252 low · day 41 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#silver_fut) · [Index](card_index.md)
+**252 low · day 41 · 0 outside · moves in %** · [Groups and context](card_groups.md#silver_fut) · [1 ATR](one_atr/card_dates.md#silver_fut) · [Index](card_index.md)
 
 1975 · LBMA → Yahoo. Shorter 87/106† (82.1%). Since 2000 or start, shorter 43/51† (84.3%). All earlier matches appear below.
 
-| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | VIX | Basket / DXY | Curve / change | Held 60 |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---|---|
-| Yahoo† | 2018-07-11 | 2018-09-06 (41) | 2018-09-27 | 2018-10-04 | 56 | +0.03 | +0.48 | +0.99 | +2.98 | just crossed | just crossed / just crossed | flat / flatter | No |
-| Yahoo† | 2014-09-02 | 2014-10-28 (41) | 2014-11-17 | 2014-11-25 | 55 | +0.44 | −2.26 | −3.79 | +1.38 | above | above / above | steep / flatter | Yes |
-| Yahoo† | 2013-04-12 | 2013-06-10 (41) | 2013-08-07 | 2013-08-13 | 82 | −0.57 | −0.75 | −11.08 | −12.36 | above | **just crossed / below** | steep / steeper | Yes |
-| Yahoo† | 2012-05-14 | 2012-07-11 (41) | 2012-08-15 | 2012-08-22 | 66 | +1.29 | +0.28 | +1.67 | +3.63 | below | **just crossed / above** | steep / flatter | Yes |
-| Yahoo† | 2008-10-02 | 2008-12-01 (42) | 2008-12-09 | 2008-12-15 | 48 | +2.29 | +6.31 | +13.25 | +16.07 | just crossed | above / above | steep / steeper | Yes |
-| Yahoo† | 2001-06-20 | 2001-08-16 (41) | 2001-09-11 | 2001-09-18 | 58 | −1.07 | +0.57 | −0.88 | +5.97 | just crossed | below / below | steep / flatter | No |
-| Yahoo† | 2001-02-08 | 2001-04-10 (41) | 2001-04-18 | 2001-04-24 | 46 | +1.09 | +1.07 | +1.53 | +0.21 | above | above / above | steep / steeper | No |
-| Yahoo† | 2000-10-19 | 2000-12-19 (41) | 2001-01-11 | 2001-01-17 | 56 | +0.31 | −0.04 | −0.65 | +4.08 | just crossed | below / below | inverted / flat | No |
-| LBMA† | 1998-10-09 | 1998-12-04 (41) | 1999-01-05 | 1999-01-08 | 60 | −0.06 | +1.09 | +3.18 | +7.74 | below | **just crossed / above** | flat / steeper | Yes |
-| LBMA† | 1996-11-15 | 1997-01-15 (41) | 1997-01-23 | 1997-01-28 | 47 | +2.04 | +0.95 | +5.67 | +3.57 | above | above / above | steep / flatter | Yes |
-| LBMA† | 1992-12-23 | 1993-02-22 (41) | 1993-03-11 | 1993-03-18 | 54 | +0.56 | +0.03 | −0.20 | +2.82 | above | above / above | steep / flatter | Yes |
-| LBMA† | 1990-08-29 | 1990-10-24 (41) | 1990-12-24 | 1991-01-08 | 84 | −0.17 | −0.09 | 0.00 | −2.77 | just crossed | below / below | steep / steeper | No |
-| LBMA† | 1990-06-07 | 1990-08-03 (42) | 1990-08-09 | 1990-08-15 | 46 | +2.18 | +2.36 | +7.96 | +0.50 | above | below / below | steep / steeper | No |
-| LBMA† | 1989-03-29 | 1989-05-25 (41) | 1989-09-21 | 1989-09-26 | 124 | +0.15 | +0.17 | +3.49 | +1.84 | VXO above | above / above | inverted / steeper | No |
-| LBMA† | 1988-11-18 | 1989-01-18 (41) | 1989-01-20 | 1989-01-25 | 43 | +0.93 | +3.12 | −1.92 | −2.31 | VXO below | above / above | inverted / flatter | No |
-| LBMA† | 1984-11-28 | 1985-01-29 (41) | 1985-03-18 | 1985-03-21 | 75 | +1.46 | −1.51 | −0.35 | −10.56 | no VIX reading | above / above | steep / steeper | Yes |
-| LBMA† | 1982-02-18 | 1982-04-20 (41) | 1982-06-29 | 1982-07-02 | 89 | −0.15 | −0.31 | −5.16 | −5.99 | no VIX reading | above / above | inverted / flatter | Yes |
-| LBMA† | 1981-09-25 | 1981-11-20 (41) | 1982-02-03 | 1982-02-12 | 91 | −1.00 | +0.51 | +6.84 | +7.08 | no VIX reading | below / below | steep / steeper | No |
-| LBMA† | 1981-04-01 | 1981-06-02 (41) | 1981-09-03 | 1981-09-10 | 106 | −4.29 | −2.19 | −3.15 | −20.80 | no VIX reading | above / above | inverted / flatter | No |
+⚠ Only the commodity-class comparison includes Brent windows with estimated switch gaps over 3%.
+
+| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | Adjusted check 2 / 5 / 10 / 20 | VIX | Basket / DXY | Curve / change | Held 60 |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| Yahoo† | 2018-07-11 | 2018-09-06 (41) | 2018-09-27 | 2018-10-04 | 56 | +0.03 | +0.48 | +0.99 | +3.09 | +0.03 / +0.48 / +0.99 / +2.98 | just crossed | just crossed / just crossed | flat / flatter | No |
+| Yahoo† | 2014-09-02 | 2014-10-28 (41) | 2014-11-17 | 2014-11-25 | 55 | −4.62 | −7.32 | −8.85 | −3.67 | +0.44 / −2.26 / −3.79 / +1.38 | above | above / above | steep / flatter | Yes |
+| Yahoo† | 2013-04-12 | 2013-06-10 (41) | 2013-08-07 | 2013-08-13 | 82 | −0.57 | −0.75 | −11.08 | −12.75 | −0.57 / −0.75 / −11.08 / −12.36 | above | **just crossed / below** | steep / steeper | Yes |
+| Yahoo† | 2012-05-14 | 2012-07-11 (41) | 2012-08-15 | 2012-08-22 | 66 | +1.29 | +0.28 | +1.67 | +3.97 | +1.29 / +0.28 / +1.67 / +3.63 | below | **just crossed / above** | steep / flatter | Yes |
+| Yahoo† | 2008-10-02 | 2008-12-01 (42) | 2008-12-09 | 2008-12-15 | 48 | +2.29 | +6.31 | +13.25 | +17.17 | +2.29 / +6.31 / +13.25 / +16.07 | just crossed | above / above | steep / steeper | Yes |
+| Yahoo† | 2001-06-20 | 2001-08-16 (41) | 2001-09-11 | 2001-09-18 | 58 | −1.07 | +0.57 | −0.81 | +6.04 | −1.07 / +0.57 / −0.88 / +5.97 | just crossed | below / below | steep / flatter | No |
+| Yahoo† | 2001-02-08 | 2001-04-10 (41) | 2001-04-18 | 2001-04-24 | 46 | +1.09 | +1.07 | +1.53 | +0.28 | +1.09 / +1.07 / +1.53 / +0.21 | above | above / above | steep / steeper | No |
+| Yahoo† | 2000-10-19 | 2000-12-19 (41) | 2001-01-11 | 2001-01-17 | 56 | +0.31 | −0.04 | −1.16 | +3.58 | +0.31 / −0.04 / −0.65 / +4.08 | just crossed | below / below | inverted / flat | No |
+| LBMA† | 1998-10-09 | 1998-12-04 (41) | 1999-01-05 | 1999-01-08 | 60 | −0.06 | +1.09 | +3.18 | +7.74 | −0.06 / +1.09 / +3.18 / +7.74 | below | **just crossed / above** | flat / steeper | Yes |
+| LBMA† | 1996-11-15 | 1997-01-15 (41) | 1997-01-23 | 1997-01-28 | 47 | +2.04 | +0.95 | +5.67 | +3.57 | +2.04 / +0.95 / +5.67 / +3.57 | above | above / above | steep / flatter | Yes |
+| LBMA† | 1992-12-23 | 1993-02-22 (41) | 1993-03-11 | 1993-03-18 | 54 | +0.56 | +0.03 | −0.20 | +2.82 | +0.56 / +0.03 / −0.20 / +2.82 | above | above / above | steep / flatter | Yes |
+| LBMA† | 1990-08-29 | 1990-10-24 (41) | 1990-12-24 | 1991-01-08 | 84 | −0.17 | −0.09 | 0.00 | −2.77 | −0.17 / −0.09 / 0.00 / −2.77 | just crossed | below / below | steep / steeper | No |
+| LBMA† | 1990-06-07 | 1990-08-03 (42) | 1990-08-09 | 1990-08-15 | 46 | +2.18 | +2.36 | +7.96 | +0.50 | +2.18 / +2.36 / +7.96 / +0.50 | above | below / below | steep / steeper | No |
+| LBMA† | 1989-03-29 | 1989-05-25 (41) | 1989-09-21 | 1989-09-26 | 124 | +0.15 | +0.17 | +3.49 | +1.84 | +0.15 / +0.17 / +3.49 / +1.84 | VXO above | above / above | inverted / steeper | No |
+| LBMA† | 1988-11-18 | 1989-01-18 (41) | 1989-01-20 | 1989-01-25 | 43 | +0.93 | +3.12 | −1.92 | −2.31 | +0.93 / +3.12 / −1.92 / −2.31 | VXO below | above / above | inverted / flatter | No |
+| LBMA† | 1984-11-28 | 1985-01-29 (41) | 1985-03-18 | 1985-03-21 | 75 | +1.46 | −1.51 | −0.35 | −10.56 | +1.46 / −1.51 / −0.35 / −10.56 | no VIX reading | above / above | steep / steeper | Yes |
+| LBMA† | 1982-02-18 | 1982-04-20 (41) | 1982-06-29 | 1982-07-02 | 89 | −0.15 | −0.31 | −5.16 | −5.99 | −0.15 / −0.31 / −5.16 / −5.99 | no VIX reading | above / above | inverted / flatter | Yes |
+| LBMA† | 1981-09-25 | 1981-11-20 (41) | 1982-02-03 | 1982-02-12 | 91 | −1.00 | +0.51 | +6.84 | +7.08 | −1.00 / +0.51 / +6.84 / +7.08 | no VIX reading | below / below | steep / steeper | No |
+| LBMA† | 1981-04-01 | 1981-06-02 (41) | 1981-09-03 | 1981-09-10 | 106 | −4.29 | −2.19 | −3.15 | −20.80 | −4.29 / −2.19 / −3.15 / −20.80 | no VIX reading | above / above | inverted / flatter | No |
 
 ## USDTWD
 
-**252 high · day 50 · 10 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdtwd) · [Index](card_index.md)
+**252 high · day 50 · 10 outside · moves in %** · [Groups and context](card_groups.md#usdtwd) · [1 ATR](one_atr/card_dates.md#usdtwd) · [Index](card_index.md)
 
 1991 · FedNoon → YahooNY. Shorter 42/52† (80.8%). Since 2000 or start, shorter 33/40† (82.5%). All earlier matches appear below.
 
@@ -300,7 +308,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDIDR
 
-**252 high · day 50 · 1 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdidr) · [Index](card_index.md)
+**252 high · day 50 · 1 outside · moves in %** · [Groups and context](card_groups.md#usdidr) · [1 ATR](one_atr/card_dates.md#usdidr) · [Index](card_index.md)
 
 1999 · ECB. Shorter 46/57† (80.7%). Since 2000 or start, shorter 46/57† (80.7%). All earlier matches appear below.
 
@@ -320,7 +328,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## NZDUSD
 
-**252 low · day 42 · 3 outside · moves in %** · [1 ATR](one_atr/card_dates.md#nzdusd) · [Index](card_index.md)
+**252 low · day 42 · 3 outside · moves in %** · [Groups and context](card_groups.md#nzdusd) · [1 ATR](one_atr/card_dates.md#nzdusd) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 74/92† (80.4%). Since 2000 or start, shorter 35/41† (85.4%). All earlier matches appear below.
 
@@ -347,7 +355,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDCHF
 
-**252 high · day 32 · 2 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdchf) · [Index](card_index.md)
+**252 high · day 32 · 2 outside · moves in %** · [Groups and context](card_groups.md#usdchf) · [1 ATR](one_atr/card_dates.md#usdchf) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 68/88† (77.3%). Since 2000 or start, shorter 44/50† (88.0%). All earlier matches appear below.
 
@@ -376,7 +384,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## GBPUSD
 
-**252 low · day 30 · 2 outside · moves in %** · [1 ATR](one_atr/card_dates.md#gbpusd) · [Index](card_index.md)
+**252 low · day 30 · 2 outside · moves in %** · [Groups and context](card_groups.md#gbpusd) · [1 ATR](one_atr/card_dates.md#gbpusd) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 67/87† (77.0%). Since 2000 or start, shorter 44/54† (81.5%). All earlier matches appear below.
 
@@ -405,7 +413,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## SGDCNH
 
-**252 low · day 72 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#sgdcnh) · [Index](card_index.md)
+**252 low · day 72 · 0 outside · moves in %** · [Groups and context](card_groups.md#sgdcnh) · [1 ATR](one_atr/card_dates.md#sgdcnh) · [Index](card_index.md)
 
 2014 · DukaNY. Shorter 10/13† (76.9%). Since 2000 or start, shorter 10/13† (76.9%). All earlier matches appear below.
 
@@ -427,7 +435,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDMXN
 
-**252 high · day 27 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdmxn) · [Index](card_index.md)
+**252 high · day 27 · 0 outside · moves in %** · [Groups and context](card_groups.md#usdmxn) · [1 ATR](one_atr/card_dates.md#usdmxn) · [Index](card_index.md)
 
 1993 · FedNoon → DukaNY. Shorter 49/64† (76.6%). Since 2000 or start, shorter 41/52† (78.8%). All earlier matches appear below.
 
@@ -451,7 +459,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## SEKJPY
 
-**252 low · day 30 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#sekjpy) · [Index](card_index.md)
+**252 low · day 30 · 0 outside · moves in %** · [Groups and context](card_groups.md#sekjpy) · [1 ATR](one_atr/card_dates.md#sekjpy) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 83/112† (74.1%). Since 2000 or start, shorter 44/53† (83.0%). All earlier matches appear below.
 
@@ -489,7 +497,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDZAR
 
-**252 high · day 27 · 7 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdzar) · [Index](card_index.md)
+**252 high · day 27 · 7 outside · moves in %** · [Groups and context](card_groups.md#usdzar) · [1 ATR](one_atr/card_dates.md#usdzar) · [Index](card_index.md)
 
 1980 · FedNoon → DukaNY. Shorter 79/109† (72.5%). Since 2000 or start, shorter 51/65† (78.5%). All earlier matches appear below.
 
@@ -528,7 +536,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDHUF
 
-**252 high · day 26 · 12 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdhuf) · [Index](card_index.md)
+**252 high · day 26 · 12 outside · moves in %** · [Groups and context](card_groups.md#usdhuf) · [1 ATR](one_atr/card_dates.md#usdhuf) · [Index](card_index.md)
 
 1999 · ECB → DukaNY. Shorter 42/58† (72.4%). Since 2000 or start, shorter 42/58† (72.4%). All earlier matches appear below.
 
@@ -553,7 +561,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDSEK
 
-**252 high · day 32 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdsek) · [Index](card_index.md)
+**252 high · day 32 · 0 outside · moves in %** · [Groups and context](card_groups.md#usdsek) · [1 ATR](one_atr/card_dates.md#usdsek) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 67/94† (71.3%). Since 2000 or start, shorter 38/49† (77.6%). All earlier matches appear below.
 
@@ -589,7 +597,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDMYR
 
-**252 high · day 24 · 7 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdmyr) · [Index](card_index.md)
+**252 high · day 24 · 7 outside · moves in %** · [Groups and context](card_groups.md#usdmyr) · [1 ATR](one_atr/card_dates.md#usdmyr) · [Index](card_index.md)
 
 2005 · ECB. Shorter 27/38† (71.1%). Since 2000 or start, shorter 27/38† (71.1%). All earlier matches appear below.
 
@@ -609,7 +617,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## GBPJPY
 
-**252 low · day 24 · 12 outside · moves in %** · [1 ATR](one_atr/card_dates.md#gbpjpy) · [Index](card_index.md)
+**252 low · day 24 · 12 outside · moves in %** · [Groups and context](card_groups.md#gbpjpy) · [1 ATR](one_atr/card_dates.md#gbpjpy) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 62/90† (68.9%). Since 2000 or start, shorter 32/39† (82.1%). All earlier matches appear below.
 
@@ -646,7 +654,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EURINR
 
-**252 low · day 28 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#eurinr) · [Index](card_index.md)
+**252 low · day 28 · 0 outside · moves in %** · [Groups and context](card_groups.md#eurinr) · [1 ATR](one_atr/card_dates.md#eurinr) · [Index](card_index.md)
 
 1999 · FedNoon → ECB. Shorter 19/28† (67.9%). Since 2000 or start, shorter 19/28† (67.9%). All earlier matches appear below.
 
@@ -664,7 +672,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## GBPSGD
 
-**252 low · day 27 · 4 outside · moves in %** · [1 ATR](one_atr/card_dates.md#gbpsgd) · [Index](card_index.md)
+**252 low · day 27 · 4 outside · moves in %** · [Groups and context](card_groups.md#gbpsgd) · [1 ATR](one_atr/card_dates.md#gbpsgd) · [Index](card_index.md)
 
 1981 · FedNoon → DukaNY. Shorter 55/82† (67.1%). Since 2000 or start, shorter 29/42† (69.0%). All earlier matches appear below.
 
@@ -700,7 +708,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## CADSEK
 
-**252 high · day 30 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#cadsek) · [Index](card_index.md)
+**252 high · day 30 · 0 outside · moves in %** · [Groups and context](card_groups.md#cadsek) · [1 ATR](one_atr/card_dates.md#cadsek) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 63/95† (66.3%). Since 2000 or start, shorter 43/57† (75.4%). All earlier matches appear below.
 
@@ -741,7 +749,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDPHP
 
-**252 high · day 31 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdphp) · [Index](card_index.md)
+**252 high · day 31 · 0 outside · moves in %** · [Groups and context](card_groups.md#usdphp) · [1 ATR](one_atr/card_dates.md#usdphp) · [Index](card_index.md)
 
 1999 · ECB. Shorter 38/58† (65.5%). Since 2000 or start, shorter 38/58† (65.5%). All earlier matches appear below.
 
@@ -770,7 +778,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## US2Y10Y
 
-**252 low · day 21 · 0 outside · moves in bp** · [1 ATR](one_atr/card_dates.md#us2y10y) · [Index](card_index.md)
+**252 low · day 21 · 0 outside · moves in bp** · [Groups and context](card_groups.md#us2y10y) · [1 ATR](one_atr/card_dates.md#us2y10y) · [Index](card_index.md)
 
 1976 · FedH15 → Treasury. Shorter 63/98† (64.3%). Since 2000 or start, shorter 37/57† (64.9%). All earlier matches appear below.
 
@@ -814,7 +822,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## KRE
 
-**252 low · day 11 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#kre) · [Index](card_index.md)
+**252 low · day 11 · 0 outside · moves in %** · [Groups and context](card_groups.md#kre) · [1 ATR](one_atr/card_dates.md#kre) · [Index](card_index.md)
 
 2006 · Yahoo. Shorter 19/30 (63.3%). Since 2000 or start, shorter 19/30 (63.3%). All earlier matches appear below.
 
@@ -834,7 +842,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EURCAD
 
-**252 low · day 24 · 3 outside · moves in %** · [1 ATR](one_atr/card_dates.md#eurcad) · [Index](card_index.md)
+**252 low · day 24 · 3 outside · moves in %** · [Groups and context](card_groups.md#eurcad) · [1 ATR](one_atr/card_dates.md#eurcad) · [Index](card_index.md)
 
 1999 · FedNoon → DukaNY. Shorter 28/45† (62.2%). Since 2000 or start, shorter 28/45† (62.2%). All earlier matches appear below.
 
@@ -860,7 +868,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## ECH
 
-**252 low · day 13 · 6 outside · moves in %** · [1 ATR](one_atr/card_dates.md#ech) · [Index](card_index.md)
+**252 low · day 13 · 6 outside · moves in %** · [Groups and context](card_groups.md#ech) · [1 ATR](one_atr/card_dates.md#ech) · [Index](card_index.md)
 
 2007 · Yahoo. Shorter 22/36 (61.1%). Since 2000 or start, shorter 22/36 (61.1%). All earlier matches appear below.
 
@@ -883,7 +891,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## CADCHF
 
-**252 high · day 19 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#cadchf) · [Index](card_index.md)
+**252 high · day 19 · 0 outside · moves in %** · [Groups and context](card_groups.md#cadchf) · [1 ATR](one_atr/card_dates.md#cadchf) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 41/73† (56.2%). Since 2000 or start, shorter 36/50† (72.0%). All earlier matches appear below.
 
@@ -924,7 +932,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## KSA
 
-**252 low · day 8 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#ksa) · [Index](card_index.md)
+**252 low · day 8 · 0 outside · moves in %** · [Groups and context](card_groups.md#ksa) · [1 ATR](one_atr/card_dates.md#ksa) · [Index](card_index.md)
 
 2015 · Yahoo. Shorter 8/15 (53.3%). Since 2000 or start, shorter 8/15 (53.3%). All earlier matches appear below.
 
@@ -940,7 +948,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## US2Y30Y
 
-**252 low · day 19 · 0 outside · moves in bp** · [1 ATR](one_atr/card_dates.md#us2y30y) · [Index](card_index.md)
+**252 low · day 19 · 0 outside · moves in bp** · [Groups and context](card_groups.md#us2y30y) · [1 ATR](one_atr/card_dates.md#us2y30y) · [Index](card_index.md)
 
 1977 · FedH15 → Treasury1 → Treasury. Shorter 33/65† (50.8%). Since 2000 or start, shorter 16/33† (48.5%). All earlier matches appear below.
 
@@ -981,7 +989,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## GLD
 
-**252 low · day 11 · 1 outside · moves in %** · [1 ATR](one_atr/card_dates.md#gld) · [Index](card_index.md)
+**252 low · day 11 · 1 outside · moves in %** · [Groups and context](card_groups.md#gld) · [1 ATR](one_atr/card_dates.md#gld) · [Index](card_index.md)
 
 2004 · Yahoo. Shorter 8/20 (40.0%). Since 2000 or start, shorter 8/20 (40.0%). All earlier matches appear below.
 
@@ -1002,7 +1010,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## NZDSEK
 
-**252 high · day 8 · 2 outside · moves in %** · [1 ATR](one_atr/card_dates.md#nzdsek) · [Index](card_index.md)
+**252 high · day 8 · 2 outside · moves in %** · [Groups and context](card_groups.md#nzdsek) · [1 ATR](one_atr/card_dates.md#nzdsek) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 33/87† (37.9%). Since 2000 or start, shorter 19/52† (36.5%). All earlier matches appear below.
 
@@ -1065,64 +1073,66 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## GOLD_FUT
 
-**252 low · day 9 · 2 outside · moves in %** · [1 ATR](one_atr/card_dates.md#gold_fut) · [Index](card_index.md)
+**252 low · day 9 · 2 outside · moves in %** · [Groups and context](card_groups.md#gold_fut) · [1 ATR](one_atr/card_dates.md#gold_fut) · [Index](card_index.md)
 
 1975 · LBMA → Yahoo. Shorter 20/68† (29.4%). Since 2000 or start, shorter 10/26† (38.5%). All earlier matches appear below.
 
-| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | VIX | Basket / DXY | Curve / change | Held 60 |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---|---|
-| Yahoo | 2026-10-22 | 2026-11-03 (9) | 2026-12-02 | 2026-12-07 | 29 | +4.39 | +2.28 | −1.93 | −7.75 | above | above / above | flat / flatter | — |
-| Yahoo | 2022-10-14 | 2022-10-26 (9) | 2022-11-03 | 2022-11-10 | 15 | −1.46 | −1.15 | +2.67 | +4.58 | above | above / above | inverted / flatter | Yes |
-| Yahoo | 2022-08-31 | 2022-09-13 (9) | 2022-09-30 | 2022-10-05 | 22 | −2.33 | −2.70 | −4.73 | −1.83 | just crossed | above / above | inverted / flatter | No |
-| Yahoo | 2022-07-06 | 2022-07-18 (9) | 2022-07-27 | 2022-08-01 | 16 | −0.58 | +0.52 | +4.32 | +4.92 | below | above / above | inverted / flatter | No |
-| Yahoo† | 2018-09-04 | 2018-09-26 (17) | 2018-10-10 | 2018-10-15 | 27 | −0.26 | +0.31 | −0.44 | +2.78 | below | below / below | flat / flatter | Yes |
-| Yahoo† | 2018-07-16 | 2018-07-26 (9) | 2018-08-23 | 2018-08-28 | 29 | −0.32 | −1.19 | −1.09 | −3.12 | below | above / above | flat / flatter | Yes |
-| Yahoo | 2015-11-04 | 2015-11-16 (9) | 2016-01-04 | 2016-01-08 | 41 | −1.37 | −1.56 | −1.85 | −1.94 | just crossed | above / above | steep / flatter | Yes |
-| Yahoo | 2015-07-07 | 2015-07-17 (9) | 2015-08-11 | 2015-08-19 | 26 | −2.51 | −4.08 | −3.56 | −1.97 | just crossed | above / above | steep / steeper | Yes |
-| Yahoo | 2015-03-06 | 2015-03-18 (9) | 2015-03-18 | 2015-03-24 | 9 | +2.90 | +3.99 | +5.08 | +4.20 | below | above / above | steep / flatter | Yes |
-| Yahoo† | 2014-10-30 | 2014-11-11 (9) | 2014-11-13 | 2014-11-18 | 11 | −0.15 | +2.92 | +2.95 | +5.39 | below | above / above | steep / flatter | Yes |
-| Yahoo | 2013-11-20 | 2013-12-03 (9) | 2014-01-22 | 2014-01-27 | 42 | +0.94 | +3.33 | +0.78 | +0.36 | below | above / above | steep / steeper | Yes |
-| Yahoo† | 2013-05-15 | 2013-05-28 (9) | 2013-07-10 | 2013-07-22 | 39 | +2.29 | +1.25 | −0.21 | −7.62 | just crossed | above / above | steep / steeper | Yes |
-| Yahoo† | 2008-10-21 | 2008-10-31 (9) | 2008-11-18 | 2008-11-24 | 21 | +5.47 | +2.29 | +3.57 | +7.97 | above | above / above | steep / steeper | Yes |
-| Yahoo† | 2001-03-30 | 2001-04-11 (9) | 2001-04-11 | 2001-04-17 | 9 | +1.78 | +2.55 | +2.20 | +3.75 | above | above / above | steep / steeper | Yes |
-| Yahoo† | 2001-01-02 | 2001-01-16 (9) | 2001-02-22 | 2001-02-28 | 35 | +0.34 | +1.06 | +0.80 | −1.18 | just crossed | below / below | flat / steeper | Yes |
-| Yahoo† | 2000-09-26 | 2000-10-06 (9) | 2000-12-01 | 2000-12-06 | 47 | +1.15 | +1.15 | +0.71 | −1.71 | above | above / above | inverted / steeper | No |
-| LBMA† | 1999-08-23 | 1999-09-03 (9) | 1999-09-20 | 1999-09-23 | 20 | +0.47 | +0.63 | +0.28 | +20.87 | just crossed | below / below | flat / steeper | Yes |
-| LBMA† | 1999-05-14 | 1999-05-26 (9) | 1999-08-10 | 1999-08-16 | 62 | −0.33 | −1.76 | −4.04 | −3.47 | just crossed | above / above | flat / steeper | Yes |
-| LBMA† | 1998-08-13 | 1998-08-25 (9) | 1998-09-03 | 1998-09-08 | 15 | −1.61 | −1.02 | +0.14 | +2.07 | above | above / above | flat / steeper | Yes |
-| LBMA† | 1997-10-20 | 1997-10-30 (9) | 1998-01-15 | 1998-01-23 | 59 | −0.93 | −1.48 | −2.72 | −6.55 | above | **just crossed / below** | flat / flatter | Yes |
-| LBMA† | 1997-08-01 | 1997-08-18 (12) | 1997-09-24 | 1997-09-30 | 38 | −0.17 | +0.90 | −0.06 | −0.50 | above | above / above | flat / flatter | No |
-| LBMA† | 1997-05-19 | 1997-06-04 (12) | 1997-07-25 | 1997-07-31 | 49 | +0.66 | +0.60 | −0.04 | −2.81 | just crossed | **below / just crossed** | flat / flatter | Yes |
-| LBMA† | 1997-04-15 | 1997-04-25 (9) | 1997-05-07 | 1997-05-13 | 16 | −0.88 | −0.76 | +1.74 | +0.41 | just crossed | above / above | flat / flatter | No |
-| LBMA† | 1996-10-29 | 1996-11-08 (9) | 1997-02-17 | 1997-02-25 | 75 | +0.99 | +0.29 | −0.30 | −2.09 | above | **just crossed / below** | steep / flatter | Yes |
-| LBMA† | 1996-09-10 | 1996-09-20 (9) | 1996-10-21 | 1996-10-24 | 30 | +0.14 | −0.28 | −0.28 | −0.46 | below | above / above | steep / flatter | No |
-| LBMA† | 1996-06-28 | 1996-07-11 (10) | 1996-07-15 | 1996-07-22 | 12 | +0.01 | +0.34 | +0.55 | +1.28 | just crossed | **above / just crossed** | steep / steeper | No |
-| LBMA† | 1992-12-22 | 1993-01-08 (9) | 1993-03-17 | 1993-03-23 | 57 | +0.03 | −0.43 | −0.11 | −0.41 | just crossed | above / above | steep / flatter | Yes |
-| LBMA† | 1992-10-27 | 1992-11-06 (9) | 1992-11-30 | 1992-12-04 | 25 | −2.00 | −0.80 | −0.30 | −0.44 | just crossed | above / above | steep / steeper | No |
-| LBMA† | 1992-08-13 | 1992-08-26 (10) | 1992-08-26 | 1992-09-08 | 10 | +0.44 | +0.10 | +1.11 | +2.88 | just crossed | below / below | steep / steeper | No |
-| LBMA† | 1992-03-16 | 1992-03-26 (9) | 1992-06-11 | 1992-06-16 | 60 | +0.85 | +0.03 | −0.57 | −1.38 | below | above / above | steep / flatter | Yes |
-| LBMA† | 1991-08-05 | 1991-08-20 (12) | 1991-09-27 | 1991-10-02 | 39 | +0.68 | +0.20 | −1.44 | −1.55 | just crossed | just crossed / just crossed | steep / steeper | Yes |
-| LBMA† | 1990-06-04 | 1990-06-14 (9) | 1990-06-29 | 1990-07-04 | 20 | +0.98 | +1.13 | +1.86 | +1.62 | below | **below / just crossed** | flat / steeper | Yes |
-| LBMA† | 1989-08-07 | 1989-08-17 (9) | 1989-09-21 | 1989-09-26 | 33 | +0.27 | −0.74 | −1.51 | −2.51 | VXO above | just crossed / just crossed | inverted / steeper | Yes |
-| LBMA† | 1989-03-29 | 1989-04-10 (9) | 1989-06-21 | 1989-06-28 | 59 | +1.51 | +0.96 | +0.54 | −1.42 | VXO just crossed | above / above | inverted / flatter | No |
-| LBMA† | 1989-01-27 | 1989-02-08 (9) | 1989-03-06 | 1989-03-10 | 27 | −0.24 | −2.45 | −0.97 | +1.04 | VXO just crossed | above / above | inverted / flatter | No |
-| LBMA† | 1988-07-26 | 1988-08-05 (9) | 1988-10-07 | 1988-10-19 | 53 | −1.63 | +0.09 | −0.06 | −1.26 | VXO below | above / above | steep / flatter | Yes |
-| LBMA† | 1984-11-21 | 1984-12-03 (9) | 1985-03-15 | 1985-03-20 | 78 | +0.12 | −0.99 | −4.40 | −9.48 | no VIX reading | above / above | steep / steeper | Yes |
-| LBMA† | 1984-10-08 | 1984-10-18 (9) | 1984-11-01 | 1984-11-06 | 19 | −0.32 | −0.29 | −1.68 | +1.25 | no VIX reading | above / above | steep / steeper | No |
-| LBMA† | 1984-09-04 | 1984-09-14 (9) | 1984-09-20 | 1984-10-03 | 13 | −1.38 | +0.60 | +0.67 | −0.75 | no VIX reading | above / above | flat / flatter | No |
-| LBMA† | 1984-06-15 | 1984-06-27 (9) | 1984-08-13 | 1984-08-16 | 42 | +1.01 | −0.09 | −8.14 | −7.47 | no VIX reading | above / above | steep / flatter | No |
-| LBMA† | 1983-12-16 | 1984-01-04 (9) | 1984-02-14 | 1984-02-17 | 38 | +0.33 | −1.67 | −1.40 | +1.11 | no VIX reading | above / above | steep / steeper | Yes |
-| LBMA† | 1983-10-03 | 1983-10-13 (9) | 1983-11-25 | 1983-11-30 | 40 | −0.92 | −2.23 | −3.55 | −4.23 | no VIX reading | below / below | steep / steeper | No |
-| LBMA† | 1982-05-24 | 1982-06-04 (9) | 1982-07-07 | 1982-07-13 | 32 | +3.14 | +2.04 | −3.14 | −1.88 | no VIX reading | **above / just crossed** | flat / steeper | Yes |
-| LBMA† | 1981-11-11 | 1981-11-23 (9) | 1982-04-02 | 1982-04-08 | 98 | +3.21 | +4.47 | +5.04 | +3.47 | no VIX reading | below / below | steep / steeper | No |
-| LBMA† | 1981-04-13 | 1981-04-27 (9) | 1981-09-01 | 1981-09-04 | 96 | −1.19 | −1.40 | +0.21 | −3.36 | no VIX reading | above / above | inverted / steeper | Yes |
-| LBMA† | 1981-01-29 | 1981-02-11 (10) | 1981-03-12 | 1981-03-20 | 31 | −1.90 | +0.80 | −0.10 | −4.94 | no VIX reading | above / above | inverted / flatter | No |
-| LBMA† | 1976-03-30 | 1976-04-09 (9) | 1976-09-03 | 1976-09-08 | 110 | +0.31 | +0.12 | +0.78 | +0.12 | no VIX reading | above / above | no curve reading / no curve slope reading | Yes |
-| LBMA† | 1976-01-13 | 1976-01-23 (9) | 1976-02-17 | 1976-02-24 | 26 | −2.13 | −0.66 | +1.24 | +2.13 | no VIX reading | **below / just crossed** | no curve reading / no curve slope reading | Yes |
+⚠ Only the commodity-class comparison includes Brent windows with estimated switch gaps over 3%.
+
+| Source | Start | First eligible (day) | Last in | Confirmed | Days | 2d | 5d | 10d | 20d | Adjusted check 2 / 5 / 10 / 20 | VIX | Basket / DXY | Curve / change | Held 60 |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|
+| Yahoo | 2026-10-22 | 2026-11-03 (9) | 2026-12-02 | 2026-12-07 | 29 | +4.39 | +2.28 | −1.93 | −6.62 | +4.39 / +2.28 / −1.93 / −7.75 | above | above / above | flat / flatter | — |
+| Yahoo | 2022-10-14 | 2022-10-26 (9) | 2022-11-03 | 2022-11-10 | 15 | −1.46 | −1.15 | +2.67 | +4.58 | −1.46 / −1.15 / +2.67 / +4.58 | above | above / above | inverted / flatter | Yes |
+| Yahoo | 2022-08-31 | 2022-09-13 (9) | 2022-09-30 | 2022-10-05 | 22 | −2.33 | −2.70 | −4.73 | −1.83 | −2.33 / −2.70 / −4.73 / −1.83 | just crossed | above / above | inverted / flatter | No |
+| Yahoo | 2022-07-06 | 2022-07-18 (9) | 2022-07-27 | 2022-08-01 | 16 | −0.58 | +0.52 | +4.53 | +5.14 | −0.58 / +0.52 / +4.32 / +4.92 | below | above / above | inverted / flatter | No |
+| Yahoo† | 2018-09-04 | 2018-09-26 (17) | 2018-10-10 | 2018-10-15 | 27 | −0.21 | +0.36 | −0.39 | +2.83 | −0.26 / +0.31 / −0.44 / +2.78 | below | below / below | flat / flatter | Yes |
+| Yahoo† | 2018-07-16 | 2018-07-26 (9) | 2018-08-23 | 2018-08-28 | 29 | −0.33 | −1.20 | −1.09 | −3.13 | −0.32 / −1.19 / −1.09 / −3.12 | below | above / above | flat / flatter | Yes |
+| Yahoo | 2015-11-04 | 2015-11-16 (9) | 2016-01-04 | 2016-01-08 | 41 | −1.37 | −1.56 | −1.84 | −1.92 | −1.37 / −1.56 / −1.85 / −1.94 | just crossed | above / above | steep / flatter | Yes |
+| Yahoo | 2015-07-07 | 2015-07-17 (9) | 2015-08-11 | 2015-08-19 | 26 | −2.51 | −4.08 | −3.26 | −1.67 | −2.51 / −4.08 / −3.56 / −1.97 | just crossed | above / above | steep / steeper | Yes |
+| Yahoo | 2015-03-06 | 2015-03-18 (9) | 2015-03-18 | 2015-03-24 | 9 | +2.90 | +3.99 | +4.92 | +4.05 | +2.90 / +3.99 / +5.08 / +4.20 | below | above / above | steep / flatter | Yes |
+| Yahoo† | 2014-10-30 | 2014-11-11 (9) | 2014-11-13 | 2014-11-18 | 11 | −0.15 | +2.92 | +2.95 | +5.68 | −0.15 / +2.92 / +2.95 / +5.39 | below | above / above | steep / flatter | Yes |
+| Yahoo | 2013-11-20 | 2013-12-03 (9) | 2014-01-22 | 2014-01-27 | 42 | +0.94 | +3.33 | +0.78 | +0.27 | +0.94 / +3.33 / +0.78 / +0.36 | below | above / above | steep / steeper | Yes |
+| Yahoo† | 2013-05-15 | 2013-05-28 (9) | 2013-07-10 | 2013-07-22 | 39 | +2.35 | +1.31 | −0.15 | −7.56 | +2.29 / +1.25 / −0.21 / −7.62 | just crossed | above / above | steep / steeper | Yes |
+| Yahoo† | 2008-10-21 | 2008-10-31 (9) | 2008-11-18 | 2008-11-24 | 21 | +5.47 | +2.29 | +3.57 | +8.06 | +5.47 / +2.29 / +3.57 / +7.97 | above | above / above | steep / steeper | Yes |
+| Yahoo† | 2001-03-30 | 2001-04-11 (9) | 2001-04-11 | 2001-04-17 | 9 | +1.78 | +2.55 | +2.20 | +3.56 | +1.78 / +2.55 / +2.20 / +3.75 | above | above / above | steep / steeper | Yes |
+| Yahoo† | 2001-01-02 | 2001-01-16 (9) | 2001-02-22 | 2001-02-28 | 35 | +0.34 | +1.06 | +0.84 | −1.14 | +0.34 / +1.06 / +0.80 / −1.18 | just crossed | below / below | flat / steeper | Yes |
+| Yahoo† | 2000-09-26 | 2000-10-06 (9) | 2000-12-01 | 2000-12-06 | 47 | +1.15 | +1.15 | +0.71 | −1.75 | +1.15 / +1.15 / +0.71 / −1.71 | above | above / above | inverted / steeper | No |
+| LBMA† | 1999-08-23 | 1999-09-03 (9) | 1999-09-20 | 1999-09-23 | 20 | +0.47 | +0.63 | +0.28 | +20.87 | +0.47 / +0.63 / +0.28 / +20.87 | just crossed | below / below | flat / steeper | Yes |
+| LBMA† | 1999-05-14 | 1999-05-26 (9) | 1999-08-10 | 1999-08-16 | 62 | −0.33 | −1.76 | −4.04 | −3.47 | −0.33 / −1.76 / −4.04 / −3.47 | just crossed | above / above | flat / steeper | Yes |
+| LBMA† | 1998-08-13 | 1998-08-25 (9) | 1998-09-03 | 1998-09-08 | 15 | −1.61 | −1.02 | +0.14 | +2.07 | −1.61 / −1.02 / +0.14 / +2.07 | above | above / above | flat / steeper | Yes |
+| LBMA† | 1997-10-20 | 1997-10-30 (9) | 1998-01-15 | 1998-01-23 | 59 | −0.93 | −1.48 | −2.72 | −6.55 | −0.93 / −1.48 / −2.72 / −6.55 | above | **just crossed / below** | flat / flatter | Yes |
+| LBMA† | 1997-08-01 | 1997-08-18 (12) | 1997-09-24 | 1997-09-30 | 38 | −0.17 | +0.90 | −0.06 | −0.50 | −0.17 / +0.90 / −0.06 / −0.50 | above | above / above | flat / flatter | No |
+| LBMA† | 1997-05-19 | 1997-06-04 (12) | 1997-07-25 | 1997-07-31 | 49 | +0.66 | +0.60 | −0.04 | −2.81 | +0.66 / +0.60 / −0.04 / −2.81 | just crossed | **below / just crossed** | flat / flatter | Yes |
+| LBMA† | 1997-04-15 | 1997-04-25 (9) | 1997-05-07 | 1997-05-13 | 16 | −0.88 | −0.76 | +1.74 | +0.41 | −0.88 / −0.76 / +1.74 / +0.41 | just crossed | above / above | flat / flatter | No |
+| LBMA† | 1996-10-29 | 1996-11-08 (9) | 1997-02-17 | 1997-02-25 | 75 | +0.99 | +0.29 | −0.30 | −2.09 | +0.99 / +0.29 / −0.30 / −2.09 | above | **just crossed / below** | steep / flatter | Yes |
+| LBMA† | 1996-09-10 | 1996-09-20 (9) | 1996-10-21 | 1996-10-24 | 30 | +0.14 | −0.28 | −0.28 | −0.46 | +0.14 / −0.28 / −0.28 / −0.46 | below | above / above | steep / flatter | No |
+| LBMA† | 1996-06-28 | 1996-07-11 (10) | 1996-07-15 | 1996-07-22 | 12 | +0.01 | +0.34 | +0.55 | +1.28 | +0.01 / +0.34 / +0.55 / +1.28 | just crossed | **above / just crossed** | steep / steeper | No |
+| LBMA† | 1992-12-22 | 1993-01-08 (9) | 1993-03-17 | 1993-03-23 | 57 | +0.03 | −0.43 | −0.11 | −0.41 | +0.03 / −0.43 / −0.11 / −0.41 | just crossed | above / above | steep / flatter | Yes |
+| LBMA† | 1992-10-27 | 1992-11-06 (9) | 1992-11-30 | 1992-12-04 | 25 | −2.00 | −0.80 | −0.30 | −0.44 | −2.00 / −0.80 / −0.30 / −0.44 | just crossed | above / above | steep / steeper | No |
+| LBMA† | 1992-08-13 | 1992-08-26 (10) | 1992-08-26 | 1992-09-08 | 10 | +0.44 | +0.10 | +1.11 | +2.88 | +0.44 / +0.10 / +1.11 / +2.88 | just crossed | below / below | steep / steeper | No |
+| LBMA† | 1992-03-16 | 1992-03-26 (9) | 1992-06-11 | 1992-06-16 | 60 | +0.85 | +0.03 | −0.57 | −1.38 | +0.85 / +0.03 / −0.57 / −1.38 | below | above / above | steep / flatter | Yes |
+| LBMA† | 1991-08-05 | 1991-08-20 (12) | 1991-09-27 | 1991-10-02 | 39 | +0.68 | +0.20 | −1.44 | −1.55 | +0.68 / +0.20 / −1.44 / −1.55 | just crossed | just crossed / just crossed | steep / steeper | Yes |
+| LBMA† | 1990-06-04 | 1990-06-14 (9) | 1990-06-29 | 1990-07-04 | 20 | +0.98 | +1.13 | +1.86 | +1.62 | +0.98 / +1.13 / +1.86 / +1.62 | below | **below / just crossed** | flat / steeper | Yes |
+| LBMA† | 1989-08-07 | 1989-08-17 (9) | 1989-09-21 | 1989-09-26 | 33 | +0.27 | −0.74 | −1.51 | −2.51 | +0.27 / −0.74 / −1.51 / −2.51 | VXO above | just crossed / just crossed | inverted / steeper | Yes |
+| LBMA† | 1989-03-29 | 1989-04-10 (9) | 1989-06-21 | 1989-06-28 | 59 | +1.51 | +0.96 | +0.54 | −1.42 | +1.51 / +0.96 / +0.54 / −1.42 | VXO just crossed | above / above | inverted / flatter | No |
+| LBMA† | 1989-01-27 | 1989-02-08 (9) | 1989-03-06 | 1989-03-10 | 27 | −0.24 | −2.45 | −0.97 | +1.04 | −0.24 / −2.45 / −0.97 / +1.04 | VXO just crossed | above / above | inverted / flatter | No |
+| LBMA† | 1988-07-26 | 1988-08-05 (9) | 1988-10-07 | 1988-10-19 | 53 | −1.63 | +0.09 | −0.06 | −1.26 | −1.63 / +0.09 / −0.06 / −1.26 | VXO below | above / above | steep / flatter | Yes |
+| LBMA† | 1984-11-21 | 1984-12-03 (9) | 1985-03-15 | 1985-03-20 | 78 | +0.12 | −0.99 | −4.40 | −9.48 | +0.12 / −0.99 / −4.40 / −9.48 | no VIX reading | above / above | steep / steeper | Yes |
+| LBMA† | 1984-10-08 | 1984-10-18 (9) | 1984-11-01 | 1984-11-06 | 19 | −0.32 | −0.29 | −1.68 | +1.25 | −0.32 / −0.29 / −1.68 / +1.25 | no VIX reading | above / above | steep / steeper | No |
+| LBMA† | 1984-09-04 | 1984-09-14 (9) | 1984-09-20 | 1984-10-03 | 13 | −1.38 | +0.60 | +0.67 | −0.75 | −1.38 / +0.60 / +0.67 / −0.75 | no VIX reading | above / above | flat / flatter | No |
+| LBMA† | 1984-06-15 | 1984-06-27 (9) | 1984-08-13 | 1984-08-16 | 42 | +1.01 | −0.09 | −8.14 | −7.47 | +1.01 / −0.09 / −8.14 / −7.47 | no VIX reading | above / above | steep / flatter | No |
+| LBMA† | 1983-12-16 | 1984-01-04 (9) | 1984-02-14 | 1984-02-17 | 38 | +0.33 | −1.67 | −1.40 | +1.11 | +0.33 / −1.67 / −1.40 / +1.11 | no VIX reading | above / above | steep / steeper | Yes |
+| LBMA† | 1983-10-03 | 1983-10-13 (9) | 1983-11-25 | 1983-11-30 | 40 | −0.92 | −2.23 | −3.55 | −4.23 | −0.92 / −2.23 / −3.55 / −4.23 | no VIX reading | below / below | steep / steeper | No |
+| LBMA† | 1982-05-24 | 1982-06-04 (9) | 1982-07-07 | 1982-07-13 | 32 | +3.14 | +2.04 | −3.14 | −1.88 | +3.14 / +2.04 / −3.14 / −1.88 | no VIX reading | **above / just crossed** | flat / steeper | Yes |
+| LBMA† | 1981-11-11 | 1981-11-23 (9) | 1982-04-02 | 1982-04-08 | 98 | +3.21 | +4.47 | +5.04 | +3.47 | +3.21 / +4.47 / +5.04 / +3.47 | no VIX reading | below / below | steep / steeper | No |
+| LBMA† | 1981-04-13 | 1981-04-27 (9) | 1981-09-01 | 1981-09-04 | 96 | −1.19 | −1.40 | +0.21 | −3.36 | −1.19 / −1.40 / +0.21 / −3.36 | no VIX reading | above / above | inverted / steeper | Yes |
+| LBMA† | 1981-01-29 | 1981-02-11 (10) | 1981-03-12 | 1981-03-20 | 31 | −1.90 | +0.80 | −0.10 | −4.94 | −1.90 / +0.80 / −0.10 / −4.94 | no VIX reading | above / above | inverted / flatter | No |
+| LBMA† | 1976-03-30 | 1976-04-09 (9) | 1976-09-03 | 1976-09-08 | 110 | +0.31 | +0.12 | +0.78 | +0.12 | +0.31 / +0.12 / +0.78 / +0.12 | no VIX reading | above / above | no curve reading / no curve slope reading | Yes |
+| LBMA† | 1976-01-13 | 1976-01-23 (9) | 1976-02-17 | 1976-02-24 | 26 | −2.13 | −0.66 | +1.24 | +2.13 | −2.13 / −0.66 / +1.24 / +2.13 | no VIX reading | **below / just crossed** | no curve reading / no curve slope reading | Yes |
 
 ## ASHR
 
-**252 low · day 11 · 2 outside · moves in %** · [1 ATR](one_atr/card_dates.md#ashr) · [Index](card_index.md)
+**252 low · day 11 · 2 outside · moves in %** · [Groups and context](card_groups.md#ashr) · [1 ATR](one_atr/card_dates.md#ashr) · [Index](card_index.md)
 
 2013 · Yahoo. Shorter 5/17 (29.4%). Since 2000 or start, shorter 5/17 (29.4%). All earlier matches appear below.
 
@@ -1143,7 +1153,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## DFII10
 
-**252 high · day 6 · 0 outside · moves in bp** · [1 ATR](one_atr/card_dates.md#dfii10) · [Index](card_index.md)
+**252 high · day 6 · 0 outside · moves in bp** · [Groups and context](card_groups.md#dfii10) · [1 ATR](one_atr/card_dates.md#dfii10) · [Index](card_index.md)
 
 2003 · Treasury. Shorter 10/42† (23.8%). Since 2000 or start, shorter 10/42† (23.8%). All earlier matches appear below.
 
@@ -1184,7 +1194,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## US2Y
 
-**252 high · day 6 · 0 outside · moves in bp** · [1 ATR](one_atr/card_dates.md#us2y) · [Index](card_index.md)
+**252 high · day 6 · 0 outside · moves in bp** · [Groups and context](card_groups.md#us2y) · [1 ATR](one_atr/card_dates.md#us2y) · [Index](card_index.md)
 
 1976 · FedH15 → Treasury. Shorter 14/74† (18.9%). Since 2000 or start, shorter 10/46† (21.7%). All earlier matches appear below.
 
@@ -1253,7 +1263,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## VIX
 
-**252 low · day 2 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#vix) · [Index](card_index.md)
+**252 low · day 2 · 0 outside · moves in %** · [Groups and context](card_groups.md#vix) · [1 ATR](one_atr/card_dates.md#vix) · [Index](card_index.md)
 
 1990 · Yahoo. Shorter 23/147† (15.6%). Since 2000 or start, shorter 15/108 (13.9%). All earlier matches appear below.
 
@@ -1386,7 +1396,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## FTSE
 
-**252 high · day 2 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#ftse) · [Index](card_index.md)
+**252 high · day 2 · 0 outside · moves in %** · [Groups and context](card_groups.md#ftse) · [1 ATR](one_atr/card_dates.md#ftse) · [Index](card_index.md)
 
 1984 · Yahoo. Shorter 14/133 (10.5%). Since 2000 or start, shorter 11/79 (13.9%). All earlier matches appear below.
 
@@ -1514,7 +1524,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## OVX
 
-**252 low · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#ovx) · [Index](card_index.md)
+**252 low · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#ovx) · [1 ATR](one_atr/card_dates.md#ovx) · [Index](card_index.md)
 
 2007 · Yahoo. Shorter 0/44 (0.0%). Since 2000 or start, shorter 0/44 (0.0%). All earlier matches appear below.
 
@@ -1567,7 +1577,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDCNY
 
-**252 low · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdcny) · [Index](card_index.md)
+**252 low · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#usdcny) · [1 ATR](one_atr/card_dates.md#usdcny) · [Index](card_index.md)
 
 2005 · ECB. Shorter 0/25† (0.0%). Since 2000 or start, shorter 0/25† (0.0%). All earlier matches appear below.
 
@@ -1601,7 +1611,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDCNH
 
-**252 low · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdcnh) · [Index](card_index.md)
+**252 low · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#usdcnh) · [1 ATR](one_atr/card_dates.md#usdcnh) · [Index](card_index.md)
 
 2014 · DukaNY. Shorter 0/16† (0.0%). Since 2000 or start, shorter 0/16† (0.0%). All earlier matches appear below.
 
@@ -1626,7 +1636,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## ASX200
 
-**1260 high · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#asx200) · [Index](card_index.md)
+**1260 high · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#asx200) · [1 ATR](one_atr/card_dates.md#asx200) · [Index](card_index.md)
 
 2000 · Yahoo. Shorter 0/49† (0.0%). Since 2000 or start, shorter 0/49† (0.0%). All earlier matches appear below.
 
@@ -1684,7 +1694,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## AUDCAD
 
-**MACD low · day 31 · 0 outside · moves in %** · [Index](card_index.md)
+**MACD low · day 31 · 0 outside · moves in %** · [Groups and context](card_groups.md#audcad) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 19/20 (95.0%). Since 2000 or start, shorter 19/20 (95.0%). All earlier matches appear below.
 
@@ -1704,7 +1714,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## AUDUSD
 
-**MACD low · day 30 · 0 outside · moves in %** · [Index](card_index.md)
+**MACD low · day 30 · 0 outside · moves in %** · [Groups and context](card_groups.md#audusd) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 33/33 (100.0%). Since 2000 or start, shorter 33/33 (100.0%). No earlier match. Longest prior stays below.
 
@@ -1728,7 +1738,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EPHE
 
-**1260 low · day 66 · 1 outside · moves in %** · [1 ATR](one_atr/card_dates.md#ephe) · [Index](card_index.md)
+**1260 low · day 66 · 1 outside · moves in %** · [Groups and context](card_groups.md#ephe) · [1 ATR](one_atr/card_dates.md#ephe) · [Index](card_index.md)
 
 2010 · Yahoo. Shorter 4/4 (100.0%). Since 2000 or start, shorter 4/4 (100.0%). No earlier match. Longest prior stays below.
 
@@ -1751,7 +1761,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EPOL
 
-**MACD low · day 10 · 0 outside · moves in %** · [Index](card_index.md)
+**MACD low · day 10 · 0 outside · moves in %** · [Groups and context](card_groups.md#epol) · [Index](card_index.md)
 
 2010 · Yahoo. Shorter 8/14 (57.1%). Since 2000 or start, shorter 8/14 (57.1%). All earlier matches appear below.
 
@@ -1766,7 +1776,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EWT
 
-**126 low · day 2 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#ewt) · [Index](card_index.md)
+**126 low · day 2 · 0 outside · moves in %** · [Groups and context](card_groups.md#ewt) · [1 ATR](one_atr/card_dates.md#ewt) · [Index](card_index.md)
 
 2000 · Yahoo. Shorter 5/54 (9.3%). Since 2000 or start, shorter 5/54 (9.3%). All earlier matches appear below.
 
@@ -1824,7 +1834,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## EWY
 
-**126 low · day 8 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#ewy) · [Index](card_index.md)
+**126 low · day 8 · 0 outside · moves in %** · [Groups and context](card_groups.md#ewy) · [1 ATR](one_atr/card_dates.md#ewy) · [Index](card_index.md)
 
 2000 · Yahoo. Shorter 31/65† (47.7%). Since 2000 or start, shorter 31/65† (47.7%). All earlier matches appear below.
 
@@ -1867,7 +1877,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## GBPCAD
 
-**126 low · day 19 · 4 outside · moves in %** · [1 ATR](one_atr/card_dates.md#gbpcad) · [Index](card_index.md)
+**126 low · day 19 · 4 outside · moves in %** · [Groups and context](card_groups.md#gbpcad) · [1 ATR](one_atr/card_dates.md#gbpcad) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 77/121† (63.6%). Since 2000 or start, shorter 53/76† (69.7%). All earlier matches appear below.
 
@@ -1920,7 +1930,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## GBPNZD
 
-**1260 high · day 78 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#gbpnzd) · [Index](card_index.md)
+**1260 high · day 78 · 0 outside · moves in %** · [Groups and context](card_groups.md#gbpnzd) · [1 ATR](one_atr/card_dates.md#gbpnzd) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 31/35† (88.6%). Since 2000 or start, shorter 16/18† (88.9%). All earlier matches appear below.
 
@@ -1943,7 +1953,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## ITA
 
-**63 high · day 5 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#ita) · [Index](card_index.md)
+**63 high · day 5 · 0 outside · moves in %** · [Groups and context](card_groups.md#ita) · [1 ATR](one_atr/card_dates.md#ita) · [Index](card_index.md)
 
 2006 · Yahoo. Shorter 30/115 (26.1%). Since 2000 or start, shorter 30/115 (26.1%). All earlier matches appear below.
 
@@ -2037,7 +2047,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## IYR
 
-**63 high · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#iyr) · [Index](card_index.md)
+**63 high · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#iyr) · [1 ATR](one_atr/card_dates.md#iyr) · [Index](card_index.md)
 
 2000 · Yahoo. Shorter 0/130 (0.0%). Since 2000 or start, shorter 0/130 (0.0%). All earlier matches appear below.
 
@@ -2176,7 +2186,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## KBE
 
-**MACD low · day 12 · 0 outside · moves in %** · [Index](card_index.md)
+**MACD low · day 12 · 0 outside · moves in %** · [Groups and context](card_groups.md#kbe) · [Index](card_index.md)
 
 2005 · Yahoo. Shorter 20/27 (74.1%). Since 2000 or start, shorter 20/27 (74.1%). All earlier matches appear below.
 
@@ -2192,7 +2202,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## NIFTY
 
-**1260 high · day 31 · 1 outside · moves in %** · [1 ATR](one_atr/card_dates.md#nifty) · [Index](card_index.md)
+**1260 high · day 31 · 1 outside · moves in %** · [Groups and context](card_groups.md#nifty) · [1 ATR](one_atr/card_dates.md#nifty) · [Index](card_index.md)
 
 2007 · Yahoo. Shorter 19/31 (61.3%). Since 2000 or start, shorter 19/31 (61.3%). All earlier matches appear below.
 
@@ -2213,7 +2223,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## NZDCAD
 
-**1260 low · day 19 · 1 outside · moves in %** · [1 ATR](one_atr/card_dates.md#nzdcad) · [Index](card_index.md)
+**1260 low · day 19 · 1 outside · moves in %** · [Groups and context](card_groups.md#nzdcad) · [1 ATR](one_atr/card_dates.md#nzdcad) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 13/26† (50.0%). Since 2000 or start, shorter 6/14† (42.9%). All earlier matches appear below.
 
@@ -2235,7 +2245,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## NZDCHF
 
-**1260 low · day 42 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#nzdchf) · [Index](card_index.md)
+**1260 low · day 42 · 0 outside · moves in %** · [Groups and context](card_groups.md#nzdchf) · [1 ATR](one_atr/card_dates.md#nzdchf) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 46/62† (74.2%). Since 2000 or start, shorter 27/32† (84.4%). All earlier matches appear below.
 
@@ -2260,7 +2270,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## RSP
 
-**504 high · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#rsp) · [Index](card_index.md)
+**504 high · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#rsp) · [1 ATR](one_atr/card_dates.md#rsp) · [Index](card_index.md)
 
 2003 · Yahoo. Shorter 0/44 (0.0%). Since 2000 or start, shorter 0/44 (0.0%). All earlier matches appear below.
 
@@ -2313,7 +2323,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## SGDJPY
 
-**63 high · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#sgdjpy) · [Index](card_index.md)
+**63 high · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#sgdjpy) · [1 ATR](one_atr/card_dates.md#sgdjpy) · [Index](card_index.md)
 
 1981 · FedNoon → DukaNY. Shorter 0/186† (0.0%). Since 2000 or start, shorter 0/126† (0.0%). All earlier matches appear below.
 
@@ -2508,7 +2518,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## SPX
 
-**1260 high · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#spx) · [Index](card_index.md)
+**1260 high · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#spx) · [1 ATR](one_atr/card_dates.md#spx) · [Index](card_index.md)
 
 1975 · Yahoo. Shorter 0/74† (0.0%). Since 2000 or start, shorter 0/36 (0.0%). All earlier matches appear below.
 
@@ -2591,7 +2601,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## STI
 
-**MACD low · day 54 · 0 outside · moves in %** · [Index](card_index.md)
+**MACD low · day 54 · 0 outside · moves in %** · [Groups and context](card_groups.md#sti) · [Index](card_index.md)
 
 1987 · Yahoo. Shorter 44/44 (100.0%). Since 2000 or start, shorter 37/37 (100.0%). No earlier match. Longest prior stays below.
 
@@ -2605,7 +2615,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## SX5E
 
-**1260 high · day 2 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#sx5e) · [Index](card_index.md)
+**1260 high · day 2 · 0 outside · moves in %** · [Groups and context](card_groups.md#sx5e) · [1 ATR](one_atr/card_dates.md#sx5e) · [Index](card_index.md)
 
 2007 · Yahoo. Shorter 4/29 (13.8%). Since 2000 or start, shorter 4/29 (13.8%). All earlier matches appear below.
 
@@ -2639,7 +2649,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## TLT
 
-**1260 low · day 290 · 2 outside · moves in %** · [1 ATR](one_atr/card_dates.md#tlt) · [Index](card_index.md)
+**1260 low · day 290 · 2 outside · moves in %** · [Groups and context](card_groups.md#tlt) · [1 ATR](one_atr/card_dates.md#tlt) · [Index](card_index.md)
 
 2002 · Yahoo. Shorter 13/13 (100.0%). Since 2000 or start, shorter 13/13 (100.0%). No earlier match. Longest prior stays below.
 
@@ -2659,7 +2669,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## US10Y
 
-**1260 high · day 6 · 0 outside · moves in bp** · [1 ATR](one_atr/card_dates.md#us10y) · [Index](card_index.md)
+**1260 high · day 6 · 0 outside · moves in bp** · [Groups and context](card_groups.md#us10y) · [1 ATR](one_atr/card_dates.md#us10y) · [Index](card_index.md)
 
 1975 · FedH15 → Treasury. Shorter 10/29† (34.5%). Since 2000 or start, shorter 8/23† (34.8%). All earlier matches appear below.
 
@@ -2687,7 +2697,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## US30Y
 
-**1260 high · day 203 · 8 outside · moves in bp** · [1 ATR](one_atr/card_dates.md#us30y) · [Index](card_index.md)
+**1260 high · day 203 · 8 outside · moves in bp** · [Groups and context](card_groups.md#us30y) · [1 ATR](one_atr/card_dates.md#us30y) · [Index](card_index.md)
 
 1977 · FedH15 → Treasury1 → Treasury. Shorter 12/12† (100.0%). Since 2000 or start, shorter 12/12† (100.0%). No earlier match. Longest prior stays below.
 
@@ -2711,7 +2721,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## US5Y
 
-**1260 high · day 79 · 6 outside · moves in bp** · [1 ATR](one_atr/card_dates.md#us5y) · [Index](card_index.md)
+**1260 high · day 79 · 6 outside · moves in bp** · [Groups and context](card_groups.md#us5y) · [1 ATR](one_atr/card_dates.md#us5y) · [Index](card_index.md)
 
 1975 · FedH15 → Treasury. Shorter 21/25† (84.0%). Since 2000 or start, shorter 16/20† (80.0%). All earlier matches appear below.
 
@@ -2734,7 +2744,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDCAD
 
-**1260 high · day 11 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdcad) · [Index](card_index.md)
+**1260 high · day 11 · 0 outside · moves in %** · [Groups and context](card_groups.md#usdcad) · [1 ATR](one_atr/card_dates.md#usdcad) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 17/43† (39.5%). Since 2000 or start, shorter 7/16† (43.8%). All earlier matches appear below.
 
@@ -2769,7 +2779,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## USDJPY
 
-**504 high · day 11 · 2 outside · moves in %** · [1 ATR](one_atr/card_dates.md#usdjpy) · [Index](card_index.md)
+**504 high · day 11 · 2 outside · moves in %** · [Groups and context](card_groups.md#usdjpy) · [1 ATR](one_atr/card_dates.md#usdjpy) · [Index](card_index.md)
 
 1975 · FedNoon → DukaNY. Shorter 18/54† (33.3%). Since 2000 or start, shorter 13/37† (35.1%). All earlier matches appear below.
 
@@ -2814,7 +2824,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## VNQ
 
-**63 high · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#vnq) · [Index](card_index.md)
+**63 high · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#vnq) · [1 ATR](one_atr/card_dates.md#vnq) · [Index](card_index.md)
 
 2004 · Yahoo. Shorter 0/107 (0.0%). Since 2000 or start, shorter 0/107 (0.0%). All earlier matches appear below.
 
@@ -2930,7 +2940,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## VXN
 
-**126 low · day 2 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#vxn) · [Index](card_index.md)
+**126 low · day 2 · 0 outside · moves in %** · [Groups and context](card_groups.md#vxn) · [1 ATR](one_atr/card_dates.md#vxn) · [Index](card_index.md)
 
 2001 · Yahoo. Shorter 14/115 (12.2%). Since 2000 or start, shorter 14/115 (12.2%). All earlier matches appear below.
 
@@ -3040,7 +3050,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## XLC
 
-**126 high · day 5 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#xlc) · [Index](card_index.md)
+**126 high · day 5 · 0 outside · moves in %** · [Groups and context](card_groups.md#xlc) · [1 ATR](one_atr/card_dates.md#xlc) · [Index](card_index.md)
 
 2018 · Yahoo. Shorter 9/30 (30.0%). Since 2000 or start, shorter 9/30 (30.0%). All earlier matches appear below.
 
@@ -3070,7 +3080,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## XLRE
 
-**504 high · day 1 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#xlre) · [Index](card_index.md)
+**504 high · day 1 · 0 outside · moves in %** · [Groups and context](card_groups.md#xlre) · [1 ATR](one_atr/card_dates.md#xlre) · [Index](card_index.md)
 
 2015 · Yahoo. Shorter 0/23 (0.0%). Since 2000 or start, shorter 0/23 (0.0%). All earlier matches appear below.
 
@@ -3102,7 +3112,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## XLY
 
-**1260 high · day 2 · 0 outside · moves in %** · [1 ATR](one_atr/card_dates.md#xly) · [Index](card_index.md)
+**1260 high · day 2 · 0 outside · moves in %** · [Groups and context](card_groups.md#xly) · [1 ATR](one_atr/card_dates.md#xly) · [Index](card_index.md)
 
 1998 · Yahoo. Shorter 1/44 (2.3%). Since 2000 or start, shorter 1/44 (2.3%). All earlier matches appear below.
 
@@ -3154,7 +3164,7 @@ Regime tags are the available observations at entry. The two dollar columns show
 
 ## XOP
 
-**MACD low · day 10 · 0 outside · moves in %** · [Index](card_index.md)
+**MACD low · day 10 · 0 outside · moves in %** · [Groups and context](card_groups.md#xop) · [Index](card_index.md)
 
 2006 · Yahoo. Shorter 19/29 (65.5%). Since 2000 or start, shorter 19/29 (65.5%). All earlier matches appear below.
 

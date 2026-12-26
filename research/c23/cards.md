@@ -6,7 +6,7 @@ Of 164 [fresh closes](data_sources.csv), 49 were in the outer tenth of their one
 
 ### 1. [Spot gold](card_dates.md#xauusd) · Day 46 near the one-year low · 11 closes outside
 
-**Shorter stays** · 21 of 21 since 2003† · Dukascopy · *No earlier stay lasted this long*
+**Shorter stays** · 21 of 21 since 2003† · Dukascopy · *No earlier stay lasted this long* · [Brent switch in class only](brent_switches.csv)
 
 Gold rose over 60 sessions after 4 of the 5 closest price patterns. Over ten sessions around 24 December, it rose in 16 of 23 years.
 
@@ -54,7 +54,7 @@ Ten sessions later, 4 of 6 were up. AUD/NOK rose in 28 of 51 years around 24 Dec
 
 ### 9. [Spot silver](card_dates.md#xagusd) · Day 45 near the one-year low · 0 closes outside
 
-**Shorter stays** · 20 of 22 since 2014 · Dukascopy · *Thin sample*
+**Shorter stays** · 20 of 22 since 2014 · Dukascopy · *Thin sample* · [Brent switch in class only](brent_switches.csv)
 
 Ten sessions later, one was up and one down. Silver rose in 7 of 12 years around 24 December.
 
@@ -68,7 +68,7 @@ Ten sessions later, 3 were up and 3 down. USD/THB rose in 22 of 41 years around 
 
 ### 14. [Silver futures](card_dates.md#silver_fut) · Day 41† near the one-year low · 0 closes outside
 
-**Shorter stays** · 87 of 106 since 1975† · 43 of 51 since 2000† · LBMA London fix then Yahoo
+**Shorter stays** · 87 of 106 since 1975† · 43 of 51 since 2000† · LBMA London fix then Yahoo · [Brent switch in class only](brent_switches.csv)
 
 Ten sessions later, 9 were up, 9 down and 1 flat. Silver rose in 31 of 51 years around 24 December.
 
@@ -79,5 +79,7 @@ The wider screen covers five price ranges, RSI and MACD. Only one-year stays ent
 A stay starts in the outer tenth. Age includes intervening closes outside it. Three consecutive closes beyond that line by more than half the 14-day average true range confirm the last close inside as the end. Historical comparisons start at the first close inside at this age or later.
 
 The year marks the start of each sample. One count means the history starts in 2000 or later. The calendar comparison starts on 24 December or the next session within seven days in each prior year. † marks an age or count that relies on at least one daily range estimated from closing moves.
+
+Gold, silver and copper futures use raw front closes for moves, keeping the carry at switches. [The earlier adjustment](primary_before_after.md) is a check. Brent stays adjusted. The class warning flags Brent windows crossing a removed gap greater than 3% in either direction.
 
 [All cards](card_index.md) · [Silver detail](silver.md) · [Full data](today.json) · [Ten checks](card_checks.md) · [Market sources](data_sources.csv) · [Study](verdict.md)

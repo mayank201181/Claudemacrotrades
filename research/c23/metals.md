@@ -2,6 +2,8 @@
 
 **The silver futures stay is 41 sessions old with every close inside. In the long series 87 of 106 previous stays ended sooner. Of the 19 that lasted this long, nine rose, nine fell and one was unchanged ten sessions later.** The spot count is two comparable stays since 2014. These are different histories.
 
+**[Correction dated 26 December](data_correction.md).** The raw and previously adjusted runs have identical ranges, stays, ages and counts. Restoring the 30 October 2014 fall changes silver's ten-session mean from +0.92% to +0.63% across those 19 cases and from +0.13% to −0.56% across the eight from 2000. The raw metal fronts retain about a month of carry on a monthly switch.
+
 ![Past lengths and today's ages](01_metals.png)
 
 ## Four weeks at the low

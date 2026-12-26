@@ -1,6 +1,6 @@
 # Card checks · 24 December 2026
 
-**All ten historical examples matched the card dates and four forward moves.** The two silver series use different closes. The current Yahoo futures stay began on 28 October and has 41 sessions in the bottom tenth (LBMA and Yahoo since 1975, proxy used). The Dukascopy spot stay began on 23 October and has 45 (history since 2014). Neither has an intervening close outside.
+**The ten original examples and the additional October 2014 silver entry match the rebuilt cards.** After the [26 December correction](data_correction.md) I checked the same ten cases again, without changing the selection. Only the 20-session results in rows 2 and 4 moved. The two silver series use different closes. The current Yahoo futures stay began on 28 October and has 41 sessions in the bottom tenth (LBMA and Yahoo since 1975, proxy used). The Dukascopy spot stay began on 23 October and has 45 (history since 2014). Neither has an intervening close outside.
 
 I checked the first and last matches in the joined silver history, the first gold match, the last match at the wider gold margin, the latest spot silver example and one each for a currency high, a currency low, a yield, a fund and an index. I required observable 20-session moves. The choice did not use the direction or size.
 
@@ -27,20 +27,37 @@ The LBMA observations in rows 1 and 3 are fixings. Row 10 had 13 closes outside,
 
 ## Forward checks from the entry column
 
-Signed moves are percentages except for row 8 in basis points. I checked the next 2, 5, 10 and 20 observed sessions using the adjusted change for funds and futures and the absolute front close as the futures denominator. Positive means a rise on either side.
+Signed moves are percentages except for row 8 in basis points. I checked the next 2, 5, 10 and 20 observed sessions using distribution-adjusted changes for the fund, raw front closes for metals and the quoted change for each other series. At switches, roughly one month of carry stays in a monthly metal front. Positive means a rise on either side.
 
 | # | +2 sessions | +5 sessions | +10 sessions | +20 sessions |
 |---:|---:|---:|---:|---:|
 | 1 | 1981-06-04 −4.2939 | 1981-06-09 −2.1947 | 1981-06-16 −3.1489 | 1981-06-30 −20.8015 |
-| 2 | 2018-09-10 +0.0284 | 2018-09-13 +0.4831 | 2018-09-20 +0.9947 | 2018-10-04 +2.9840 |
+| 2 | 2018-09-10 +0.0284 | 2018-09-13 +0.4831 | 2018-09-20 +0.9947 | 2018-10-04 +3.0906 |
 | 3 | 1976-01-27 −2.1318 | 1976-01-30 −0.6589 | 1976-02-06 +1.2403 | 1976-02-20 +2.1318 |
-| 4 | 2000-12-01 +0.8634 | 2000-12-06 +2.9655 | 2000-12-13 +0.8258 | 2000-12-28 +2.7402 |
+| 4 | 2000-12-01 +0.8634 | 2000-12-06 +2.9655 | 2000-12-13 +0.8258 | 2000-12-28 +1.9895 |
 | 5 | 2018-09-04 −2.3870 | 2018-09-07 −2.4836 | 2018-09-14 −3.3874 | 2018-09-28 +0.8555 |
 | 6 | 2022-05-12 +0.6089 | 2022-05-17 +1.4798 | 2022-05-24 −2.0520 | 2022-06-07 +1.5623 |
 | 7 | 2001-03-27 +0.5740 | 2001-03-30 −0.7024 | 2001-04-06 −0.2055 | 2001-04-20 +3.9405 |
 | 8 | 2026-11-23 −9 bp | 2026-11-27 −9 bp | 2026-12-04 +2 bp | 2026-12-18 −4 bp |
 | 9 | 2026-10-29 −1.2671 | 2026-11-03 −1.7219 | 2026-11-10 −0.7148 | 2026-11-24 −3.5738 |
 | 10 | 2026-10-20 −1.3683 | 2026-10-23 −1.7598 | 2026-10-30 −1.3977 | 2026-11-13 +0.1902 |
+
+Row 2 had +2.9840% and row 4 had +2.7402% under the earlier adjustment at 20 sessions. The [decimal replay](code/audit/hand_examples.py) verifies the raw and adjusted columns using the same dated entry close as denominator.
+
+## Additional check requested on 26 December · 28 October 2014 silver
+
+[Yahoo SI=F, daily New York dates from August 2000](data_sources.csv), within the joined silver history from 1975. The two margins give the same [entry and last inside date](silver.md). The first close was 2 September. Session 41 was 28 October, with two outside closes so far. The stay last closed inside on 17 November, length 55 with three outside closes. On the half-range rule the path to confirmation was `·x·xxx`, on the full range `···xxx`. Both confirmed on 25 November. An estimated range was needed.
+
+The 30 October open was 5.047% below the 29 October close. The estimated switch removed the overnight decline. The corrected percentages below use the change from 17.185 on 28 October divided by that same entry close. Each scaled figure uses its own 60 daily changes through entry and the square root of the horizon.
+
+| Sessions | Endpoint | Raw % | Adjusted check % | Raw σ | Adjusted check σ |
+|---:|---|---:|---:|---:|---:|
+| 2 | 2014-10-30 | −4.6203 | +0.4364 | −2.9593 | +0.2805 |
+| 5 | 2014-11-04 | −7.3203 | −2.2636 | −2.9653 | −0.9201 |
+| 10 | 2014-11-11 | −8.8507 | −3.7940 | −2.5352 | −1.0905 |
+| 20 | 2014-11-25 | −3.6718 | +1.3849 | −0.7437 | +0.2815 |
+
+The overnight gap changed the sign at two and twenty sessions. [Both paths on every metal date](metals_move_check.csv.gz) include the volatility scales. The [31 Brent switches over 3%](brent_switches.csv) retain the original adjustment. Four cards refer to those windows through their commodity-class comparison. Brent itself had no qualifying flag on 24 December.
 
 ## Gaps, ties and publication dates
 
@@ -50,7 +67,7 @@ Signed moves are percentages except for row 8 in basis points. I checked the nex
 
 ## Independent replay
 
-The second calculation used the same [public histories](input_receipts.csv) from 1975 where available. It recomputed the rolling ranges directly and searched the resulting sequences for three consecutive clearances, separately by source. A second indicator calculation used exponentially weighted averages after the initial simple means and rolling quantiles of lagged observations.
+The [independent checks](code/audit) used the same [public histories](input_receipts.csv) from 1975 where available. They recomputed the rolling ranges directly and searched the resulting sequences for three consecutive clearances, separately by source. A second indicator calculation used exponentially weighted averages after the initial simple means and rolling quantiles of lagged observations.
 
 - The screen agreed on all 164 fresh markets. It identified 81 flags, including 19 extreme MACD readings and one extreme RSI. These counts can overlap price flags.
 - All 513 active price ages and ranks agreed over the five lookbacks and three margins. The two main margins also matched [the half-range ledger](stays.csv) and [the full-range ledger](one_atr/stays.csv) on 342 current observations and 15,597 historical entries across the full and post-1999 samples.
