@@ -44,7 +44,7 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   const { d } = o;
   await until(() => !d.querySelector('#app').hidden, 'owner app');
   const top = visible(d, '#mainTabs button');
-  for (const t of ['youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'next48',
+  for (const t of ['youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg',
     'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata']) assert.ok(!top.includes(t), t + ' left the top bar');
   // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026.
   assert.deepEqual(top, ['themes', 'movers', 'attention', 'grok', 'sources', 'analytics', 'research', 'countries', 'asiaflows', 'health']);
@@ -84,7 +84,8 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   d.querySelector('#mainTabs [data-group="sources"]').click();
   assert.equal(d.querySelector('#sourceTabs').hidden, false);
   assert.ok(d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
-  assert.ok(d.querySelector('#sourceTabs [data-tab="next48"]').classList.contains('active'), 'Next 48h first time');
+  assert.ok(d.querySelector('#sourceTabs [data-tab="youtube"]').classList.contains('active'), 'YouTube first time');
+  assert.equal(d.querySelector('[data-tab="next48"]'), null, 'Next 48h left Sources, 26 Dec 2026');
   d.querySelector('#sourceTabs [data-tab="youtube"]').click();
   assert.equal(d.querySelector('#view-feed').hidden, false, 'feed view shown');
 

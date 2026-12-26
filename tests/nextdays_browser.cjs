@@ -7,6 +7,14 @@ const path = require('node:path');
 const site = path.join(__dirname, '..', 'site');
 const doc = JSON.parse(readFileSync(process.argv[2])), out = process.argv[3];
 
+// The New York close (17:00) of the nth business day from now, walked hour by hour.
+function nyClose(now, n) {
+  const zone = o => new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', ...o});
+  const hour = zone({hour: 'numeric', hourCycle: 'h23'}), day = zone({weekday: 'short'}), date = zone({month: 'numeric', day: 'numeric'});
+  for (let t = Math.floor(now / 36e5) * 36e5 + 36e5; ; t += 36e5)
+    if (+hour.format(t) === 17 && !['Sat', 'Sun'].includes(day.format(t)) && !['1/1', '12/25'].includes(date.format(t)) && !--n) return t;
+}
+
 async function run(browser, width, dark) {
   const page = await browser.newPage({viewport: {width, height: 900}, colorScheme: dark ? 'dark' : 'light', deviceScaleFactor: 2});
   const errors = [], built = Date.parse(doc.built_at);
@@ -35,7 +43,7 @@ async function run(browser, width, dark) {
   assert.deepEqual(await page.$$eval('.att-views button', b => b.map(x => x.textContent)), ['Next 2 days', 'Attention']);
   await fits('two');
   await page.click('button:text-is("5 days")');
-  const due = doc.events.filter(e => Date.parse(e.utc) < built + 6e4 + 5 * 864e5 && e.tier !== 'none').map(e => e.id + '/' + e.utc);
+  const until = nyClose(built + 6e4, 5), due = doc.events.filter(e => Date.parse(e.utc) < until && e.tier !== 'none').map(e => e.id + '/' + e.utc);
   const ids = () => page.$$eval('.nd-event', x => x.map(e => e.dataset.id));
   assert.deepEqual(await ids(), due, 'by time, and only releases with a record');
   await page.click('button:text-is("By critical level")');
@@ -49,6 +57,21 @@ async function run(browser, width, dark) {
   assert(!(await page.textContent('.nd-lead')).includes('US '));
   assert.equal(await page.$$eval('details[open]', d => d.length), 2, 'a filter keeps the folds open');
   assert.doesNotMatch(await page.textContent('main'), /undefined|NaN|null|Invalid/);
+  for (const [clock, days, text] of [
+    ['2026-12-26T15:00:00Z', 2, 'Mon 28 Dec and Tue 29 Dec, until the New York close (Wed 30 Dec 06:00 SGT)'],   // a weekend
+    ['2026-12-28T01:00:00Z', 2, 'Mon 28 Dec and Tue 29 Dec, until the New York close (Wed 30 Dec 06:00 SGT)'],   // a working day counts
+    ['2026-12-28T21:30:00Z', 2, 'Mon 28 Dec and Tue 29 Dec, until'],     // Tuesday morning in Singapore, New York still on Monday
+    ['2026-12-28T22:30:00Z', 2, 'Tue 29 Dec and Wed 30 Dec, until'],
+    ['2026-12-31T02:00:00Z', 2, 'Thu 31 Dec and Mon 4 Jan, until the New York close (Tue 5 Jan 06:00 SGT)'],     // New Year and a weekend
+    ['2026-12-26T15:00:00Z', 5, 'Mon 28 Dec to Mon 4 Jan, until'],
+    ['2027-07-02T02:00:00Z', 2, 'Fri 2 Jul and Mon 5 Jul, until the New York close (Tue 6 Jul 05:00 SGT)'],      // summer time
+  ]) {
+    await page.evaluate(x => { window.clock = x; }, Date.parse(clock));
+    await page.click('button:text-is("2 days")');
+    if (days === 5) await page.click('button:text-is("5 days")');
+    const got = await page.textContent('main');
+    assert(got.includes(`${days} business days: ${text}`), `${clock}: ${got.match(/. business days.{0,120}/)}`);
+  }
   await start(built + 22 * 3600e3);
   assert.match(await page.textContent('.toolbar'), /STALE \(22h old\)/);
   // Left open: the age is written again on every look, with the same edition and beside the button for a newer one.
