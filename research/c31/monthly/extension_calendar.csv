@@ -1,0 +1,179 @@
+id,date,kind,evidence
+in_fpi_debt,2021-04-12,missing_report,XNSE prior session
+in_fpi_debt,2021-05-25,missing_report,XNSE prior session
+in_fpi_debt,2021-08-13,missing_report,XNSE prior session
+in_fpi_debt,2021-10-18,missing_report,XNSE prior session
+in_fpi_debt,2022-03-31,missing_report,XNSE prior session
+in_fpi_debt,2022-05-13,missing_report,XNSE prior session
+in_fpi_debt,2022-08-12,missing_report,XNSE prior session
+in_fpi_debt,2023-03-21,missing_report,XNSE prior session
+in_fpi_debt,2023-05-04,missing_report,XNSE prior session
+in_fpi_debt,2023-08-14,missing_report,XNSE prior session
+in_fpi_debt,2023-09-28,missing_report,XNSE prior session
+in_fpi_equity,2010-03-15,missing_report,XNSE prior session
+in_fpi_equity,2010-03-31,missing_report,XNSE prior session
+in_fpi_equity,2010-05-26,missing_report,XNSE prior session
+in_fpi_equity,2010-06-30,missing_report,XNSE prior session
+in_fpi_equity,2010-08-18,missing_report,XNSE prior session
+in_fpi_equity,2010-08-23,missing_report,XNSE prior session
+in_fpi_equity,2010-09-29,missing_report,XNSE prior session
+in_fpi_equity,2011-02-15,missing_report,XNSE prior session
+in_fpi_equity,2011-03-31,missing_report,XNSE prior session
+in_fpi_equity,2011-04-01,missing_report,XNSE prior session
+in_fpi_equity,2011-05-16,missing_report,XNSE prior session
+in_fpi_equity,2011-06-30,missing_report,XNSE prior session
+in_fpi_equity,2011-08-18,missing_report,XNSE prior session
+in_fpi_equity,2011-09-29,missing_report,XNSE prior session
+in_fpi_equity,2012-02-15,missing_report,XNSE prior session
+in_fpi_equity,2012-03-22,missing_report,XNSE prior session
+in_fpi_equity,2012-03-30,missing_report,XNSE prior session
+in_fpi_equity,2012-06-29,missing_report,XNSE prior session
+in_fpi_equity,2012-10-25,missing_report,XNSE prior session
+in_fpi_equity,2013-01-24,missing_report,XNSE prior session
+in_fpi_equity,2013-02-18,missing_report,XNSE prior session
+in_fpi_equity,2013-03-28,missing_report,XNSE prior session
+in_fpi_equity,2013-04-10,missing_report,XNSE prior session
+in_fpi_equity,2013-06-28,missing_report,XNSE prior session
+in_fpi_equity,2013-08-22,missing_report,XNSE prior session
+in_fpi_equity,2013-11-13,missing_report,XNSE prior session
+in_fpi_equity,2013-12-06,missing_report,XNSE prior session
+in_fpi_equity,2013-12-13,missing_report,XNSE prior session
+in_fpi_equity,2013-12-23,missing_report,XNSE prior session
+in_fpi_equity,2014-01-13,missing_report,XNSE prior session
+in_fpi_equity,2014-02-18,missing_report,XNSE prior session
+in_fpi_equity,2014-03-28,missing_report,XNSE prior session
+in_fpi_equity,2014-03-31,missing_report,XNSE prior session
+in_fpi_equity,2014-04-23,missing_report,XNSE prior session
+in_fpi_equity,2014-05-13,missing_report,XNSE prior session
+in_fpi_equity,2014-06-30,missing_report,XNSE prior session
+in_fpi_equity,2014-08-14,missing_report,XNSE prior session
+in_fpi_equity,2014-10-14,missing_report,XNSE prior session
+in_fpi_equity,2015-02-18,missing_report,XNSE prior session
+in_fpi_equity,2015-03-31,missing_report,XNSE prior session
+in_fpi_equity,2015-04-30,missing_report,XNSE prior session
+in_fpi_equity,2015-08-17,missing_report,XNSE prior session
+in_fpi_equity,2015-12-23,missing_report,XNSE prior session
+in_fpi_equity,2016-02-18,missing_report,XNSE prior session
+in_fpi_equity,2016-03-31,missing_report,XNSE prior session
+in_fpi_equity,2016-04-07,missing_report,XNSE prior session
+in_fpi_equity,2016-08-16,missing_report,XNSE prior session
+in_fpi_equity,2016-12-09,missing_report,XNSE prior session
+in_fpi_equity,2017-02-20,missing_report,XNSE prior session
+in_fpi_equity,2017-03-27,missing_report,XNSE prior session
+in_fpi_equity,2017-05-09,missing_report,XNSE prior session
+in_fpi_equity,2017-08-16,missing_report,XNSE prior session
+in_fpi_equity,2017-11-30,missing_report,XNSE prior session
+in_fpi_equity,2018-02-16,missing_report,XNSE prior session
+in_fpi_equity,2018-03-28,missing_report,XNSE prior session
+in_fpi_equity,2018-04-27,missing_report,XNSE prior session
+in_fpi_equity,2018-08-16,missing_report,XNSE prior session
+in_fpi_equity,2018-11-20,missing_report,XNSE prior session
+in_fpi_equity,2019-02-18,missing_report,XNSE prior session
+in_fpi_equity,2019-03-29,missing_report,XNSE prior session
+in_fpi_equity,2019-04-26,missing_report,XNSE prior session
+in_fpi_equity,2019-10-18,missing_report,XNSE prior session
+in_fpi_equity,2020-02-18,missing_report,XNSE prior session
+in_fpi_equity,2020-03-24,missing_report,XNSE prior session
+in_fpi_equity,2020-03-31,missing_report,XNSE prior session
+in_fpi_equity,2020-05-06,missing_report,XNSE prior session
+in_fpi_equity,2020-10-29,missing_report,XNSE prior session
+in_fpi_equity,2021-02-18,missing_report,XNSE prior session
+in_fpi_equity,2021-03-31,missing_report,XNSE prior session
+in_fpi_equity,2021-04-12,missing_report,XNSE prior session
+in_fpi_equity,2021-05-25,missing_report,XNSE prior session
+in_fpi_equity,2021-08-13,missing_report,XNSE prior session
+in_fpi_equity,2021-10-18,missing_report,XNSE prior session
+in_fpi_equity,2022-03-31,missing_report,XNSE prior session
+in_fpi_equity,2022-05-13,missing_report,XNSE prior session
+in_fpi_equity,2022-08-12,missing_report,XNSE prior session
+in_fpi_equity,2023-03-21,missing_report,XNSE prior session
+in_fpi_equity,2023-05-04,missing_report,XNSE prior session
+in_fpi_equity,2023-08-14,missing_report,XNSE prior session
+in_fpi_equity,2023-09-28,missing_report,XNSE prior session
+tw_foreign,2004-06-22,verified_closed,FMTQIK-2004-06
+tw_foreign,2004-08-24,verified_closed,FMTQIK-2004-08
+tw_foreign,2004-08-25,verified_closed,FMTQIK-2004-08
+tw_foreign,2004-09-28,verified_closed,FMTQIK-2004-09
+tw_foreign,2004-10-25,verified_closed,FMTQIK-2004-10
+tw_foreign,2005-02-04,verified_closed,FMTQIK-2005-02
+tw_foreign,2005-02-07,verified_closed,FMTQIK-2005-02
+tw_foreign,2005-02-08,verified_closed,FMTQIK-2005-02
+tw_foreign,2005-02-09,verified_closed,FMTQIK-2005-02
+tw_foreign,2005-02-10,verified_closed,FMTQIK-2005-02
+tw_foreign,2005-02-11,verified_closed,FMTQIK-2005-02
+tw_foreign,2005-02-28,verified_closed,FMTQIK-2005-02
+tw_foreign,2005-04-05,verified_closed,FMTQIK-2005-04
+tw_foreign,2005-05-02,verified_closed,FMTQIK-2005-05
+tw_foreign,2005-07-18,verified_closed,FMTQIK-2005-07
+tw_foreign,2005-08-05,verified_closed,FMTQIK-2005-08
+tw_foreign,2005-09-01,verified_closed,FMTQIK-2005-09
+tw_foreign,2005-10-10,verified_closed,FMTQIK-2005-10
+tw_foreign,2006-01-26,verified_closed,FMTQIK-2006-01
+tw_foreign,2006-01-27,verified_closed,FMTQIK-2006-01
+tw_foreign,2006-01-30,verified_closed,FMTQIK-2006-01
+tw_foreign,2006-01-31,verified_closed,FMTQIK-2006-01
+tw_foreign,2006-02-01,verified_closed,FMTQIK-2006-02
+tw_foreign,2006-02-02,verified_closed,FMTQIK-2006-02
+tw_foreign,2006-02-28,verified_closed,FMTQIK-2006-02
+tw_foreign,2006-04-05,verified_closed,FMTQIK-2006-04
+tw_foreign,2006-05-01,verified_closed,FMTQIK-2006-05
+tw_foreign,2006-05-31,verified_closed,FMTQIK-2006-05
+tw_foreign,2006-10-06,verified_closed,FMTQIK-2006-10
+tw_foreign,2006-10-09,verified_closed,FMTQIK-2006-10
+tw_foreign,2006-10-10,verified_closed,FMTQIK-2006-10
+tw_foreign,2006-10-14,verified_open,FMTQIK-2006-10
+tw_foreign,2007-01-01,verified_closed,FMTQIK-2007-01
+tw_foreign,2007-02-15,verified_closed,FMTQIK-2007-02
+tw_foreign,2007-02-16,verified_closed,FMTQIK-2007-02
+tw_foreign,2007-02-19,verified_closed,FMTQIK-2007-02
+tw_foreign,2007-02-20,verified_closed,FMTQIK-2007-02
+tw_foreign,2007-02-21,verified_closed,FMTQIK-2007-02
+tw_foreign,2007-02-22,verified_closed,FMTQIK-2007-02
+tw_foreign,2007-02-23,verified_closed,FMTQIK-2007-02
+tw_foreign,2007-02-28,verified_closed,FMTQIK-2007-02
+tw_foreign,2007-03-03,verified_open,FMTQIK-2007-03
+tw_foreign,2007-04-05,verified_closed,FMTQIK-2007-04
+tw_foreign,2007-04-06,verified_closed,FMTQIK-2007-04
+tw_foreign,2007-04-14,verified_open,FMTQIK-2007-04
+tw_foreign,2007-05-01,verified_closed,FMTQIK-2007-05
+tw_foreign,2007-06-18,verified_closed,FMTQIK-2007-06
+tw_foreign,2007-06-19,verified_closed,FMTQIK-2007-06
+tw_foreign,2007-06-23,verified_open,FMTQIK-2007-06
+tw_foreign,2007-09-18,verified_closed,FMTQIK-2007-09
+tw_foreign,2007-09-24,verified_closed,FMTQIK-2007-09
+tw_foreign,2007-09-25,verified_closed,FMTQIK-2007-09
+tw_foreign,2007-09-29,verified_open,FMTQIK-2007-09
+tw_foreign,2007-10-10,verified_closed,FMTQIK-2007-10
+tw_foreign,2008-07-28,verified_closed,FMTQIK-2008-07
+tw_foreign,2008-09-29,verified_closed,FMTQIK-2008-09
+tw_foreign,2009-01-10,verified_open,FMTQIK-2009-01
+tw_foreign,2009-01-17,verified_open,FMTQIK-2009-01
+tw_foreign,2009-06-06,verified_open,FMTQIK-2009-06
+tw_foreign,2009-08-07,verified_closed,FMTQIK-2009-08
+tw_foreign,2010-02-06,verified_open,FMTQIK-2010-02
+tw_foreign,2010-04-30,verified_open,FMTQIK-2010-04
+tw_foreign,2012-02-04,verified_open,FMTQIK-2012-02
+tw_foreign,2012-03-03,verified_open,FMTQIK-2012-03
+tw_foreign,2012-08-02,verified_closed,FMTQIK-2012-08
+tw_foreign,2012-12-22,verified_open,FMTQIK-2012-12
+tw_foreign,2013-02-23,verified_open,FMTQIK-2013-02
+tw_foreign,2013-08-21,verified_closed,FMTQIK-2013-08
+tw_foreign,2013-09-14,verified_open,FMTQIK-2013-09
+tw_foreign,2014-07-23,verified_closed,FMTQIK-2014-07
+tw_foreign,2014-12-27,verified_open,FMTQIK-2014-12
+tw_foreign,2015-07-10,verified_closed,FMTQIK-2015-07
+tw_foreign,2015-09-29,verified_closed,FMTQIK-2015-09
+tw_foreign,2016-01-30,verified_open,FMTQIK-2016-01
+tw_foreign,2016-06-04,verified_open,FMTQIK-2016-06
+tw_foreign,2016-07-08,verified_closed,FMTQIK-2016-07
+tw_foreign,2016-09-10,verified_open,FMTQIK-2016-09
+tw_foreign,2016-09-27,verified_closed,FMTQIK-2016-09
+tw_foreign,2016-09-28,verified_closed,FMTQIK-2016-09
+tw_foreign,2017-02-18,verified_open,FMTQIK-2017-02
+tw_foreign,2017-06-03,verified_open,FMTQIK-2017-06
+tw_foreign,2017-09-30,verified_open,FMTQIK-2017-09
+tw_foreign,2018-03-31,verified_open,FMTQIK-2018-03
+tw_foreign,2018-12-22,verified_open,FMTQIK-2018-12
+tw_foreign,2019-08-09,verified_closed,FMTQIK-2019-08
+tw_foreign,2019-09-30,verified_closed,FMTQIK-2019-09
+tw_foreign,2023-08-03,verified_closed,FMTQIK-2023-08

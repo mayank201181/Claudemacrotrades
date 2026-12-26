@@ -1,0 +1,106 @@
+id,period,daily_n,daily_less_monthly,unit,tolerance
+in_fpi_equity,2024-01,21,0.45,INR crore,0.605
+in_fpi_debt,2024-01,21,-0.94,INR crore,1.815
+in_fpi_equity,2024-02,20,-0.12,INR crore,0.6
+in_fpi_debt,2024-02,20,0.01,INR crore,1.8
+in_fpi_equity,2024-03,18,0.32,INR crore,0.59
+in_fpi_debt,2024-03,18,0.22,INR crore,1.77
+in_fpi_equity,2024-04,18,-0.27,INR crore,0.59
+in_fpi_debt,2024-04,18,-0.31,INR crore,1.77
+in_fpi_equity,2024-05,20,-0.33,INR crore,0.6
+in_fpi_debt,2024-05,20,0.07,INR crore,1.8
+in_fpi_equity,2024-06,19,-0.46,INR crore,0.595
+in_fpi_debt,2024-06,19,-0.48,INR crore,1.785
+in_fpi_equity,2024-07,22,-0.16,INR crore,0.61
+in_fpi_debt,2024-07,22,0.07,INR crore,1.83
+in_fpi_equity,2024-08,21,0.12,INR crore,0.605
+in_fpi_debt,2024-08,21,-0.03,INR crore,1.815
+in_fpi_equity,2024-09,19,-0.36,INR crore,0.595
+in_fpi_debt,2024-09,19,-0.16,INR crore,1.785
+in_fpi_equity,2024-10,22,0.05,INR crore,0.61
+in_fpi_debt,2024-10,22,-0.1,INR crore,1.83
+in_fpi_equity,2024-11,18,0.2,INR crore,0.59
+in_fpi_debt,2024-11,18,-0.04,INR crore,1.77
+in_fpi_equity,2024-12,21,0.5,INR crore,0.605
+in_fpi_debt,2024-12,21,0.29,INR crore,1.815
+in_fpi_equity,2025-01,23,0.06,INR crore,0.615
+in_fpi_debt,2025-01,23,0.22,INR crore,1.845
+in_fpi_equity,2025-02,18,-0.35,INR crore,0.59
+in_fpi_debt,2025-02,18,-0.19,INR crore,1.77
+in_fpi_equity,2025-03,19,0.39,INR crore,0.595
+in_fpi_debt,2025-03,19,-0.65,INR crore,1.785
+in_fpi_equity,2025-04,18,0.31,INR crore,0.59
+in_fpi_debt,2025-04,18,0.62,INR crore,1.77
+in_fpi_equity,2025-05,20,0.23,INR crore,0.6
+in_fpi_debt,2025-05,20,0.01,INR crore,1.8
+in_fpi_equity,2025-06,21,0.28,INR crore,0.605
+in_fpi_debt,2025-06,21,0.24,INR crore,1.815
+in_fpi_equity,2025-07,23,0.42,INR crore,0.615
+in_fpi_debt,2025-07,23,-0.07,INR crore,1.845
+in_fpi_equity,2025-08,19,-0.43,INR crore,0.595
+in_fpi_debt,2025-08,19,-0.46,INR crore,1.785
+in_fpi_equity,2025-09,20,0.28,INR crore,0.6
+in_fpi_debt,2025-09,20,-0.55,INR crore,1.8
+in_fpi_equity,2025-10,20,0.31,INR crore,0.6
+in_fpi_debt,2025-10,20,0.39,INR crore,1.8
+in_fpi_equity,2025-11,19,0.38,INR crore,0.595
+in_fpi_debt,2025-11,19,-0.41,INR crore,1.785
+in_fpi_equity,2025-12,22,0.48,INR crore,0.61
+in_fpi_debt,2025-12,22,0.44,INR crore,1.83
+in_fpi_equity,2026-01,20,0.2,INR crore,0.6
+in_fpi_debt,2026-01,20,0.03,INR crore,1.8
+in_fpi_equity,2026-02,19,-0.08,INR crore,0.595
+in_fpi_debt,2026-02,19,-0.28,INR crore,1.785
+in_fpi_equity,2026-03,18,0.35,INR crore,0.59
+in_fpi_debt,2026-03,18,0.41,INR crore,1.77
+in_fpi_equity,2026-04,19,-0.44,INR crore,0.595
+in_fpi_debt,2026-04,19,-0.07,INR crore,1.785
+in_fpi_equity,2026-05,19,-0.48,INR crore,0.595
+in_fpi_debt,2026-05,19,0.22,INR crore,1.785
+in_fpi_equity,2026-06,21,-0.45,INR crore,0.605
+in_fpi_debt,2026-06,21,0.41,INR crore,1.815
+in_fpi_equity,2026-07,23,-0.16,INR crore,0.615
+in_fpi_debt,2026-07,23,-0.63,INR crore,1.845
+in_fpi_equity,2026-08,20,-0.37,INR crore,0.6
+in_fpi_debt,2026-08,20,0.66,INR crore,1.8
+in_fpi_equity,2026-09,21,0.44,INR crore,0.605
+in_fpi_debt,2026-09,21,0.59,INR crore,1.815
+in_fpi_equity,2026-10,20,0.08,INR crore,0.6
+in_fpi_debt,2026-10,20,-0.37,INR crore,1.8
+in_fpi_equity,2026-11,19,0.0,INR crore,0.595
+in_fpi_debt,2026-11,19,0.71,INR crore,1.785
+tw_foreign,2024-01,22,0.0,TWD,0
+tw_foreign,2024-02,13,0.0,TWD,0
+tw_foreign,2024-03,21,0.0,TWD,0
+tw_foreign,2024-04,20,0.0,TWD,0
+tw_foreign,2024-05,22,0.0,TWD,0
+tw_foreign,2024-06,19,0.0,TWD,0
+tw_foreign,2024-07,21,0.0,TWD,0
+tw_foreign,2024-08,22,0.0,TWD,0
+tw_foreign,2024-09,20,0.0,TWD,0
+tw_foreign,2024-10,19,0.0,TWD,0
+tw_foreign,2024-11,21,0.0,TWD,0
+tw_foreign,2024-12,22,0.0,TWD,0
+tw_foreign,2025-01,15,0.0,TWD,0
+tw_foreign,2025-02,19,0.0,TWD,0
+tw_foreign,2025-03,21,0.0,TWD,0
+tw_foreign,2025-04,20,0.0,TWD,0
+tw_foreign,2025-05,20,0.0,TWD,0
+tw_foreign,2025-06,21,0.0,TWD,0
+tw_foreign,2025-07,23,0.0,TWD,0
+tw_foreign,2025-08,21,0.0,TWD,0
+tw_foreign,2025-09,21,0.0,TWD,0
+tw_foreign,2025-10,20,0.0,TWD,0
+tw_foreign,2025-11,20,0.0,TWD,0
+tw_foreign,2025-12,22,0.0,TWD,0
+tw_foreign,2026-01,21,0.0,TWD,0
+tw_foreign,2026-02,12,0.0,TWD,0
+tw_foreign,2026-03,22,0.0,TWD,0
+tw_foreign,2026-04,20,0.0,TWD,0
+tw_foreign,2026-05,20,0.0,TWD,0
+tw_foreign,2026-06,21,0.0,TWD,0
+tw_foreign,2026-07,22,0.0,TWD,0
+tw_foreign,2026-08,21,0.0,TWD,0
+tw_foreign,2026-09,20,0.0,TWD,0
+tw_foreign,2026-10,19,0.0,TWD,0
+tw_foreign,2026-11,21,0.0,TWD,0

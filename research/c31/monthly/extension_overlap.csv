@@ -1,0 +1,18 @@
+id,source,reference,unit,first,last,n,max_abs_difference,tolerance,exceptions
+kr_foreign_kospi,KRX,state pre-NXT,KRW 100 mn,2019-01-02,2025-02-28,1515,0.01678614,0.02,
+kr_foreign_kospi,KRX,KRX-check,KRW,2005-01-03,2018-12-28,3463,0.0,0,
+kr_foreign_kosdaq,KRX,state pre-NXT,KRW 100 mn,2019-01-02,2025-02-28,1515,0.0162664,0.02,
+kr_foreign_kosdaq,KRX,KRX-check,KRW,2005-01-03,2018-12-28,3463,0.0,0,
+kr_retail_kospi,KRX,state pre-NXT,KRW 100 mn,2019-01-02,2025-02-28,1515,0.00956756,0.01,
+kr_inst_kospi,KRX,state pre-NXT,KRW 100 mn,2019-01-02,2025-02-28,1515,0.03599484,0.08,
+tw_foreign,TW-old,TW-ex,TWD,2013-01-02,2026-12-24,3413,500,500,
+tw_foreign,TW-ex,state less foreign dealers,TWD,2024-01-02,2026-12-24,722,0.0,0,
+tw_foreign,TW-all,state,TWD,2024-01-02,2026-12-08,710,97543572.0,500000,2026-11-20
+in_fpi_equity,NSDL-layout,IN-equity,USD mn,2017-01-02,2025-12-31,2176,0.0,0.02,
+in_fpi_equity,IN-debt equity subtotal,IN-equity,USD mn,2021-04-05,2026-12-24,1384,0.0,0.02,
+in_fpi_equity,IN-equity,state,USD mn,2024-01-01,2026-12-24,718,0.0,0.02,
+in_fpi_debt,IN-debt,state,USD mn,2024-01-01,2026-12-24,718,0.0,0.02,
+tw_foreign,TW-old,BFI82U daily,TWD,2004-05-03,2004-05-03,1,336.0,500,
+tw_foreign,TW-ex,BFI82U daily,TWD,2013-01-02,2017-12-29,2,0.0,0,
+tw_foreign,TW-all,BFI82U daily,TWD,2018-01-02,2023-12-29,4,448522.0,500000,
+tw_foreign,state,BFI82U daily,TWD,2026-11-20,2026-11-20,1,0.0,0,
