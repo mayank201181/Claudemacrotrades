@@ -43,25 +43,29 @@
     return `<li><div><b>${esc(v.n)}</b> <span class="db-meta">${v.a ? `${esc(v.a)} · ` : ''}${date}${held}</span>${old(v) ? ' <span class="db-old">old view</span>' : ''}</div>
       <div>${esc(v.t)}</div>${v.was ? `<div class="db-was">Changed. Was: ${esc(v.was)}</div>` : ''}</li>`;
   }
-  function reason(t, r, esc) {
+  // A bar as long as the number of people (his ask, 27 Dec 2026, 10:33): teal for the first side, orange for the second.
+  // `most` is the longest bar of the page: one scale for all themes on the list, one for both sides inside a theme.
+  const bar = (n, most, i) => `<i class="db-bar db-${'ab'[i]}" style="width:${most ? Math.round((1000 * n) / most) / 10 : 0}%" aria-hidden="true"></i>`;
+  function reason(t, r, i, most, esc) {
     const key = `${t.k}|${r.code}`, then = data.before?.[key], more = then == null || r.none ? 0 : now(r.who).length - then;
     return `<details class="db-why${r.none ? ' db-none' : ''}" data-key="${esc(key)}" ${open.has(key) ? 'open' : ''}>
-      <summary><span>${esc(r.text)}</span> <small>${people(r.who)}${more ? `, ${more > 0 ? '+' : '−'}${Math.abs(more)} since ${day(data.since)}` : ''}</small></summary>
+      <summary><span>${esc(r.text)}</span> <small>${people(r.who)}${more ? `, ${more > 0 ? '+' : '−'}${Math.abs(more)} since ${day(data.since)}` : ''}</small>${r.none ? '' : bar(now(r.who).length, most, i)}</summary>
       <ul class="db-voices">${r.who.map((v) => voice(v, esc)).join('')}</ul></details>`;
   }
   function speakers(t, i, kind, vs, esc) {
     const key = `${t.k}|${kind}${i}`, all = open.has(key);
-    return `<section><h4>${esc(t.sides[i].t)} <small>${people(vs)}</small></h4>
+    return `<section class="db-side-${'ab'[i]}"><h4>${esc(t.sides[i].t)} <small>${people(vs)}</small></h4>
       ${vs.length ? `<ul class="db-voices">${(all ? vs : vs.slice(0, FEW)).map((v) => voice(v, esc)).join('')}</ul>` : '<p class="muted small">Nobody on this side yet.</p>'}
       ${vs.length > FEW ? `<button type="button" class="linkbtn" data-more="${esc(key)}">${all ? 'Show fewer' : `Show all ${vs.length}`}</button>` : ''}</section>`;
   }
   const two = (f) => `<div class="db-two">${f(0)}${f(1)}</div>`;
 
   function theme(t, esc) {
+    const why = [reasons(t, 0), reasons(t, 1)], most = Math.max(1, ...why.flat().filter((r) => !r.none).map((r) => now(r.who).length));
     return `<button type="button" class="linkbtn db-back">‹ All themes</button>
       <h2>${esc(t.name)}</h2><p class="muted">${esc(t.q)}</p>
       <h3>Main reasons <small>tap one to see who gives it</small></h3>
-      ${two((i) => `<section><h4>${esc(t.sides[i].t)} <small>${people(side(t, i))}</small></h4>${reasons(t, i).map((r) => reason(t, r, esc)).join('')}</section>`)}
+      ${two((i) => `<section class="db-side-${'ab'[i]}"><h4>${esc(t.sides[i].t)} <small>${people(side(t, i))}</small></h4>${why[i].map((r) => reason(t, r, i, most, esc)).join('')}</section>`)}
       <h3>Latest views <small>a changed mind first, then the newest</small></h3>
       ${two((i) => speakers(t, i, 'new', latest(side(t, i)), esc))}
       <h3>Held the longest <small>the same view for two months or more, with their latest words</small></h3>
@@ -69,9 +73,10 @@
       <p class="small muted">One person counts once in a theme and can give several reasons. Our own record starts in September 2026; earlier start dates come from a list of past calls read back over three years, so a view may be older than shown. A view older than ${OLD} days is marked old and left out of the counts.</p>`;
   }
   function list(esc) {
-    return `<p class="small muted">Lasting market themes, for and against, from what people say on YouTube, podcasts and in print. The ones most people spoke about in the last two weeks stand first; a quiet one moves down and is never removed. Tap a theme. Updated ${esc(day(data.d))}.</p>
+    const most = Math.max(1, ...data.themes.flatMap((t) => [0, 1].map((i) => now(side(t, i)).length)));
+    return `<p class="small muted">Lasting market themes, for and against, from what people say on YouTube, podcasts and in print. The ones most people spoke about in the last two weeks stand first; a quiet one moves down and is never removed. The longer a bar, the more people, on one scale for all themes. Tap a theme. Updated ${esc(day(data.d))}.</p>
       <div class="db-list">${[...data.themes].sort((a, b) => talked(b) - talked(a)).map((t) => `<button type="button" class="card db-theme" data-theme-key="${esc(t.k)}"><b>${esc(t.name)}</b><span class="muted">${esc(t.q)}</span>
-        ${[0, 1].map((i) => { const top = reasons(t, i).find((r) => !r.none); return `<span><b>${now(side(t, i)).length}</b> ${esc(t.sides[i].t)}${top ? `<small>${esc(top.text)}</small>` : ''}</span>`; }).join('')}</button>`).join('')}</div>`;
+        ${[0, 1].map((i) => { const top = reasons(t, i).find((r) => !r.none); return `<span><b>${now(side(t, i)).length}</b> ${esc(t.sides[i].t)}${bar(now(side(t, i)).length, most, i)}${top ? `<small>${esc(top.text)}</small>` : ''}</span>`; }).join('')}</button>`).join('')}</div>`;
   }
 
   function draw(el, deps) {
