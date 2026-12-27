@@ -2,6 +2,7 @@
 
 **Leave all seven published surveys unchanged at the 27 December 2026, 08:17 Singapore cutoff.** Seven more releases lack a verified poll. The strongest conditional result for this week is **euro headline upside after sizeable national beats**. Spain, France and Germany all beat on 15 occasions. Eurostat then beat 13 times and matched twice. EUR/USD fell in 12 of the 15 first hours. The median German two-year yield change was zero from noon to noon.
 
+- **The latest polls leave much less.** On all 24 euro releases in 2025–26 with a poll observed after the national figures, the headline adjustment slightly increased MAE, from 0.0583 to 0.0591 pp. Only two calls were up. Treat the long-run upside result as conditional evidence with little recent confirmation.
 - **Watch Germany on 5 January at 21:00 SGT.** If Spain and France match 3.7% and 2.9%, a German 3.2% versus 2.9% triggers headline upside, 3.3% triggers core too. Downside needs 2.5% and 2.4% respectively. These are conditional thresholds. The three prints are still missing.
 - **The useful Asian asymmetry is lower Thai CPI when baht oil falls sharply.** The December drop was too small. In the Philippines the central bank's midpoint can still change the answer. Both the December band and poll are missing.
 - **Four references pass the frozen A test.** Euro headline, euro core, Thai fuel and the Philippine band. Only the Thai rule beat a constant 50% hit probability on the walk-forward Brier score. Treat a core A as a small reduction in forecast error. The hit probability on either side is barely above half.
@@ -45,6 +46,23 @@ MAE includes all 118 eligible dates for each reference, including silence. An ex
 - On an alternative calendar for each of the 118 eligible dates, 23 headline polls differed and five outcome classifications changed. The 43/70 count held. No matched series identifies the survey submission deadline. A new euro poll changes the benchmark in the updater. The national-error rule itself does **not** estimate how much of the news the new poll has absorbed. An upward revision of a tenth after German upside would materially weaken confidence.
 
 [Every timestamp](tables/poll_windows.csv) · [One row per release and window](tables/survey_days.csv) · [Provider counts](tables/poll_window_summary.csv) · [Other providers](tables/alternate_polls.csv) · [Vintage audit](europe.md)
+
+### Would the adjustment have improved the last observed poll?
+
+**Essentially no in 2025–26.** To see the remaining error we need a pre-Eurostat poll observed after all three national prints. To measure a poll revision we also need the same provider before the last country. The first requirement covers **all 24 releases** for each euro series across these two years. The second drops two headline dates and six core dates.
+
+| Poll observations available | Dates | Calls | Right / exact / wrong | Poll MAE → adjusted MAE, pp | Saving if any single date is omitted, pp |
+|---|---:|---:|---:|---:|---:|
+| Headline after all three | 24 | 11 | 4 / 6 / 1 | 0.05833 → 0.05911 | −0.00332 to +0.00114 |
+| Headline also seen before the last | 22 | 10 | 4 / 6 / 0 | 0.05000 → 0.04986 | −0.00260 to +0.00229 |
+| Core after all three | 24 | 6 | 3 / 1 / 2 | 0.08333 → 0.08252 | −0.00065 to +0.00219 |
+| Core also seen before the last | 18 | 4 | 3 / 1 / 0 | 0.07778 → 0.07453 | +0.00141 to +0.00526 |
+
+- **One omitted call changes the sign.** On 3 March 2025 a 2.3% quote observed at 09:12:57 UTC preceded the 2.4% release by 47 minutes. A downward correction of 0.0218 pp made the error larger. This date lacks a same-provider observation before the last country. The other excluded headline date, 3 March 2026, was an abstention.
+- **Two upside calls, nine downside.** The upside dates gave one exact on 31 July 2026 and one beat on 2 October. Downside recorded three hits, five exacts and one outright error. The long-run 69.4% above probability has little recent evidence either way. The apparent decay could reflect the mix of signals.
+- **Benchmark choice does not explain the loss of accuracy.** The final observed quote differed from the primary archive on three dates for each series. Applying the identical corrections to the primary quotes on these 24 dates changed headline MAE from 0.05417 to 0.05494 and core from 0.07917 to 0.07835. Both savings are the same as with the later observations to five decimals. Interpreting an unchanged displayed poll as unused information would be a mistake.
+
+Use the last pre-flash observation of each provider after the three countries. Where several providers qualify they agree. Count each date once and retain the original correction including zeros. This is a descriptive check on the dates with observed quotes. It leaves the training history, grade, gate and probability unchanged. [Every date, quote and time](tables/post_country_dates.csv) · [Same-date MAE and sensitivity](tables/post_country_summary.csv) · [Underlying captures](tables/poll_snapshots.csv).
 
 ### Was the information already in prices?
 

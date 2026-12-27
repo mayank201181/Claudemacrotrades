@@ -189,10 +189,10 @@
   },
   {
     "topic": "Euro flash HICP · Three countries",
-    "headline": "After Spain, France and Germany beat, euro headline beat 13 times and matched twice. The two-year German yield had a zero median noon-to-noon change.",
+    "headline": "After Spain, France and Germany beat, euro headline beat 13 times and matched twice. Recent forecasts left less. On all 24 dates in 2025–26 with a later poll, the frozen headline adjustment slightly increased absolute error.",
     "n": 70,
     "base_rate": "On the same 70 calls, 30 above, 21 below and 19 exact.",
-    "caveat": "Some country inputs are monthly. The annual-only result is 10 of 11. The paired survey history is short.",
+    "caveat": "Some country inputs are monthly. The annual-only result is 10 of 11. Only two upside calls appear in the last 24 observations.",
     "assets": [
       "Bund CFD",
       "DE10Y",

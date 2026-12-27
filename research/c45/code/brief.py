@@ -34,7 +34,7 @@ INSIGHTS={
     "fr":"Spain rarely leads a French annual survey with enough history. Regulated power produced only a handful of dated first calls.",
     "de":"The first state packet got 13 of 14 calls right with one exact print. All 43 paired third-state clocks were tied. Only six of the 14 survive every eligible tied set.",
     "au":"The previous two prints gave only 5 hits in 18 calls. The MI and NZ gauge gave 12 in 18, confined to one era.",
-    "ea":"After Spain, France and Germany beat, euro headline beat 13 times and matched twice. The two-year German yield had a zero median noon-to-noon change.",
+    "ea":"After Spain, France and Germany beat, euro headline beat 13 times and matched twice. Recent forecasts left less. On all 24 dates in 2025–26 with a later poll, the frozen headline adjustment slightly increased absolute error.",
     "ec":"Headline and core were both right on just 14 of 32 joint upside calls. Core gained only about 0.002 pp in mean absolute error.",
     "jp":"Scheduled pay is not an adequate substitute for a verified prior total-pay surprise. One extra working day did not make the calendar rule dependable.",
     "ca":"Eleven of 17 December payroll releases beat. The December rule cleared its own threshold only twice, one right and one wrong."
@@ -51,7 +51,7 @@ CAVEATS={
     "fr":"The annual survey archive is discontinuous. Monthly proxies in the euro rules never replace the French target.",
     "de":"No pre-2019 state sample. Cash and futures coverage differ across regimes.",
     "au":"The monthly indicator and complete index differ. The support proxy tracks direction, not individual bills.",
-    "ea":"Some country inputs are monthly. The annual-only result is 10 of 11. The paired survey history is short.",
+    "ea":"Some country inputs are monthly. The annual-only result is 10 of 11. Only two upside calls appear in the last 24 observations.",
     "ec":"Core and headline share one market event. The annual-only unanimity sample is small.",
     "jp":"Settlement growth does not identify November payroll payments. The older scheduled-pay panel differs in scope.",
     "ca":"US payrolls at the same minute can cancel a Canadian move in USD/CAD. Use peers for attribution."
@@ -146,7 +146,9 @@ def build():
            "## What changes before Eurostat",
            """On 30 Dec, record the Spanish national error versus **its own** last poll. On 5 Jan at 15:45 SGT, add France. Both euro references still abstain. The German states at 17:00 inform the national diagnostic. Only the German national print at 21:00 completes the reference. At unchanged polls, these are the last German tenths that trigger downside and the first that trigger upside. Between the two, abstain.""",
            grid_table(),
-           """A +0.1 pp beat in **each** country still leaves both rules silent. Their combined standardised surprise is too small. A +0.2 pp beat in each activates both. Each euro signal refers to its own latest survey, so check that survey again if it moves after Germany. The archive cannot tell whether an individual pollster updated. [All 242 combinations](tables/euro_grid.csv) · [Thresholds and current inputs](tables/triggers.csv) · [Method and rerun](README.md) · [Verdict](verdict.md)."""]
+           """A +0.1 pp beat in **each** country still leaves both rules silent. Their combined standardised surprise is too small. A +0.2 pp beat in each activates both. Each euro signal refers to its own latest survey.
+
+**The recent check is weaker.** In 2025–26, the headline rule made 11 calls against polls observed after all three countries. Four were right, six matched and one was wrong. Across all 24 releases MAE rose from 0.0583 to 0.0591 pp. Only two calls were up. The 69.4% estimate comes from the longer history. [Dated polls](tables/post_country_dates.csv) · [Paired comparison](tables/post_country_summary.csv). [All 242 combinations](tables/euro_grid.csv) · [Thresholds and current inputs](tables/triggers.csv) · [Method and rerun](README.md) · [Verdict](verdict.md)."""]
     (ROOT/"brief.md").write_text("\n\n".join(parts)+"\n")
 
 

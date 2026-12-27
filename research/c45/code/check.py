@@ -121,6 +121,45 @@ def clocks_and_scores():
     print(f"{len(c):,} input clocks and {len(scores):,} scores verified from {len(f):,} walk rows.")
 
 
+def post_country_checks():
+    # Recreate the final timestamp from the source observations, independently
+    # of the paired-poll selection and the output of poll_snapshots.
+    dates=read("post_country_dates")
+    assert (dates.last_input_utc<dates.latest_observed_utc).all()
+    assert (dates.latest_observed_utc<dates.time_utc).all()
+    polls=pd.concat([read("poll_vintages",I),read("euro_poll_vintages",I)])
+    obs=polls[polls.actual.isna()&polls.consensus.notna()&(polls.observed_utc<polls.time_utc)]
+    panel=read("panel").query("run=='all' and model=='three' and ready and year>=2010")
+    keys=["release","time_utc"]
+    linked=obs.merge(panel[keys+["last_input_utc","correction"]],on=keys,validate="m:1")
+    last=linked[linked.observed_utc>linked.last_input_utc].sort_values("observed_utc").drop_duplicates(keys,keep="last")
+    d=dates.merge(last[keys+["observed_utc","consensus","correction"]],on=keys,validate="1:1",suffixes=("","_walk"))
+    assert len(d)==len(dates)==len(last)==48
+    assert d.latest_observed_utc.eq(d.observed_utc).all()
+    close(d.observed_poll,d.consensus)
+    close(d.correction,d.correction_walk)
+    close(d.observed_error,d.actual-d.consensus)
+    close(d.saving,d.observed_error.abs()-(d.observed_error-d.correction).abs())
+    summary=read("post_country_summary")
+    assert len(summary)==48
+    for r in summary.itertuples():
+        x=d[d.release==r.release]
+        if r.sample=="paired last leader":x=x[x.paired_last]
+        if r.sample=="paired full sequence":x=x[x.paired_sequence]
+        if r.subset=="called":x=x[x.lean!=0]
+        elif r.subset in ("above","below"):x=x[x.lean=={"above":1,"below":-1}[r.subset]]
+        e=(x.actual-x[r.benchmark+"_poll"]).round(9)
+        correct=e*x.lean
+        gain=e.abs()-(e-x.correction).abs()
+        loo=[gain.drop(i).mean() for i in gain.index] if len(gain)>1 else [np.nan]
+        close([r.n,r.calls,r.hits,r.wrong,r.exact,r.mae_poll,r.mae_adjusted,r.saving,
+               r.min_saving_leave_one_out,r.max_saving_leave_one_out],
+              [len(x),x.lean.ne(0).sum(),correct.gt(0).sum(),correct.lt(0).sum(),
+               (x.lean.ne(0)&e.eq(0)).sum(),e.abs().mean(),(e-x.correction).abs().mean(),
+               gain.mean(),min(loo),max(loo)])
+    print("All post-country quotes, 24 headline and core dates, paired subsets and MAE sensitivities verified.")
+
+
 def family():
     fam=read("placebo")
     assert fam.draws.eq(10000).all() and fam.p_shuffle.between(1/10001-1e-12,1).all()
@@ -205,7 +244,13 @@ def updater_checks():
     invalid(change(es=dict(poll_utc="2026-12-30T08:00:00Z")),"survey must")
     invalid(change(es=dict(poll_utc="2026-12-25T00:00:00")),"timezone")
     invalid(change(es=dict(actual=np.inf)),"Nonfinite")
+    invalid(change(es=dict(time_utc=np.nan,consensus=np.nan)),"release time")
+    invalid(u.drop(columns=["high"]),"Missing update columns")
     invalid(change(ph_mid=dict(low=8,high=7,time_utc="2026-12-31T00:00:00Z")),"low < high",scenario=True)
+    invalid(change(ph_mid=dict(actual=7.7,time_utc="2026-12-31T00:00:00Z")),"low < high",scenario=True)
+    invalid(change(ph_mid=dict(low=7.2,time_utc="2026-12-31T00:00:00Z")),"low < high",scenario=True)
+    invalid(change(ph_mid=dict(low=7.2,high=8.2,time_utc="2026-12-31T00:00:00Z")),"Supply a source")
+    assert overlay(template())[1]==ASOF
     invalid(pd.concat([u,u.head(1)]),"Duplicate")
     def euro(**prints):
         v=change(**{k:dict(actual=x) for k,x in prints.items()})
@@ -296,6 +341,7 @@ def main():
     args=ap.parse_args()
     source_checks()
     clocks_and_scores()
+    post_country_checks()
     family()
     fixture()
     all_grid()

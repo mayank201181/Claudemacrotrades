@@ -49,4 +49,6 @@ On 30 Dec, record the Spanish national error versus **its own** last poll. On 5 
 | 3.9 | 2.9 | ≤2.4 / ≥3.1 | ≤2.3 / ≥3.2 |
 | 3.9 | 3.1 | ≤2.2 / ≥2.9 | ≤2.1 / ≥3.0 |
 
-A +0.1 pp beat in **each** country still leaves both rules silent. Their combined standardised surprise is too small. A +0.2 pp beat in each activates both. Each euro signal refers to its own latest survey, so check that survey again if it moves after Germany. The archive cannot tell whether an individual pollster updated. [All 242 combinations](tables/euro_grid.csv) · [Thresholds and current inputs](tables/triggers.csv) · [Method and rerun](README.md) · [Verdict](verdict.md).
+A +0.1 pp beat in **each** country still leaves both rules silent. Their combined standardised surprise is too small. A +0.2 pp beat in each activates both. Each euro signal refers to its own latest survey.
+
+**The recent check is weaker.** In 2025–26, the headline rule made 11 calls against polls observed after all three countries. Four were right, six matched and one was wrong. Across all 24 releases MAE rose from 0.0583 to 0.0591 pp. Only two calls were up. The 69.4% estimate comes from the longer history. [Dated polls](tables/post_country_dates.csv) · [Paired comparison](tables/post_country_summary.csv). [All 242 combinations](tables/euro_grid.csv) · [Thresholds and current inputs](tables/triggers.csv) · [Method and rerun](README.md) · [Verdict](verdict.md).

@@ -65,7 +65,11 @@ def overlay(updates, *, as_of=ASOF, scenario=False):
         raise ValueError("This release packet supports only updates from the published cutoff onward")
     if not scenario and cut > pd.Timestamp.now(tz="UTC") + pd.Timedelta(minutes=1):
         raise ValueError("For a future as-of use --scenario")
-    defaults = template().set_index("series")
+    form = template()
+    absent = set(form.columns)-set(updates.columns)
+    if absent:
+        raise ValueError("Missing update columns: "+", ".join(sorted(absent)))
+    defaults = form.set_index("series")
     if updates.series.duplicated().any():
         raise ValueError("Duplicate update key")
     data = list(source_data())
@@ -78,18 +82,23 @@ def overlay(updates, *, as_of=ASOF, scenario=False):
         vals = [v.actual, v.consensus, v.low, v.high]
         if any(not math.isfinite(float(x)) for x in vals if pd.notna(x)):
             raise ValueError(f"Nonfinite input for {s}")
-        if pd.isna(v.time_utc) and all(pd.isna(x) for x in vals):
-            continue
+        if pd.isna(v.time_utc) or not str(v.time_utc).strip():
+            if s in AUX+OTHERS and s!="nbs" and all(pd.isna(x) for x in vals):
+                continue
+            raise ValueError(f"Supply a release time for {s}")
         when = utc(v.time_utc)
         if when <= ASOF:
             raise ValueError(f"{s} release cannot predate this packet")
         actual = v.actual
+        named_source = pd.notna(v.source) and str(v.source).strip().lower() not in ("none","")
+        if s in ("it", *AUX) and v.source==defaults.at[s,"source"]:
+            named_source = False  # The instructions on a blank form are not a citation.
         if pd.notna(v.consensus) and not scenario and v.consensus!=defaults.at[s,"consensus"]:
-            if pd.isna(v.source) or v.source in ("none",""):
+            if not named_source:
                 raise ValueError(f"Supply a dated source for {s}")
-        if s=="ph_mid" and (pd.notna(v.low) or pd.notna(v.high)):
-            if not v.low < v.high or pd.notna(actual):
-                raise ValueError("BSP requires low < high, without simultaneous midpoint")
+        if s=="ph_mid" and any(pd.notna(x) for x in [actual,v.low,v.high]):
+            if pd.notna(actual) or pd.isna(v.low) or pd.isna(v.high) or not v.low < v.high:
+                raise ValueError("BSP requires low < high, with actual left blank")
             actual = (v.low+v.high)/2
         elif pd.notna(v.low) or pd.notna(v.high):
             raise ValueError("Range reserved for BSP")
@@ -103,7 +112,7 @@ def overlay(updates, *, as_of=ASOF, scenario=False):
                 cut = max(cut, polled)
             if v.consensus != defaults.at[s,"consensus"] and not scenario and polled <= ASOF:
                 raise ValueError(f"Supply the new {s} survey observation time")
-        if pd.notna(actual) and not scenario and (pd.isna(v.source) or v.source in ("none","")):
+        if pd.notna(actual) and not scenario and not named_source:
             raise ValueError(f"Supply a source for the {s} observation")
         if pd.notna(actual) and when>cut:
             if not scenario:
