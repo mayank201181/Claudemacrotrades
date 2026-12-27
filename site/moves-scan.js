@@ -108,20 +108,15 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
     return button;
   }
 
-  // Each kind of market carries its own past record. A strong total can hide a weak kind.
-  function section(name, tier) {
-    const part = node('section', 'mv-scan-kind'), r = data.record.nextClose[tier].kinds[name], line = node('p');
-    if (r) line.append('Past ' + tier + ' cards here: ', node('strong', '', percent(r.hits / r.n) + ' right'),
-      ' against ' + percent(r.normal) + ' normally (' + number.format(r.hits) + ' of ' + number.format(r.n) +
-        ' since ' + r.since.slice(0,4) + ').');
-    else line.append('No past ' + tier + ' cards here since 2010.');
-    if (name === 'Vol') line.append(' An index is not directly tradable.');
-    const grid = node('div', 'mv-scan-grid');
-    part.append(node('h3', '', KINDS[name] || name), line, grid);
+  function section(name) {
+    const part = node('section', 'mv-scan-kind'), grid = node('div', 'mv-scan-grid');
+    part.append(node('h3', '', KINDS[name] || name));
+    if (name === 'Vol') part.append(node('p', '', 'An index is not directly tradable.'));
+    part.append(grid);
     return {part, grid};
   }
 
-  function list(cards, tier) {
+  function list(cards) {
     const box = node('div', 'mv-scan-list'), sections = new Map();
     const ordered = groups(cards);
     function add([first, ...others]) {
@@ -135,7 +130,7 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
       }
       const name = kind(rows.get(first.id));
       if (!sections.has(name)) {
-        sections.set(name, section(name, tier));
+        sections.set(name, section(name));
         box.append(sections.get(name).part);
       }
       sections.get(name).grid.append(group);
@@ -165,17 +160,17 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
   if (!data.main.length) {
     box.classList.add('mv-scan-quiet');
     summary.append('After similar moves · no main cards, thin list ' + rowsText + ' ', node('span', 'muted small', background));
-    thin.append(summary, node('p', 'small muted', checked + '.'), list(data.thin, 'thin'), luck);
+    thin.append(summary, node('p', 'small muted', checked + '.'), list(data.thin), luck);
     box.append(thin);
     return box;
   }
 
   const heading = node('div', 'mv-scan-heading');
   heading.append(node('h2', '', 'After similar moves'), node('span', 'muted small', background + ' · ' + checked));
-  box.append(heading, list(data.main, 'main'));
+  box.append(heading, list(data.main));
   if (data.thin.length) {
     summary.textContent = 'Thin list · ' + rowsText;
-    thin.append(summary, list(data.thin, 'thin'));
+    thin.append(summary, list(data.thin));
     box.append(thin);
   }
   box.append(luck);
