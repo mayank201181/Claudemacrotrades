@@ -549,7 +549,7 @@
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
-      if (['olderpages', 'comparison'].includes(b.dataset.tab)) b.hidden = !!SHARE;
+      if (['olderpages', 'comparison', 'debates'].includes(b.dataset.tab)) b.hidden = !!SHARE;
       b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
     groupWarnings();
@@ -560,12 +560,12 @@
     $('#view-themes').hidden = !onThemes() || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
     $('#grokBar').hidden = !!SHARE || state.tab !== 'grok';
     $('#grokNote').hidden = !grokLive();
     document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' || own ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
@@ -594,7 +594,7 @@
   }
   document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
-    if (['history', 'olderpages', 'comparison'].includes(b.dataset.tab) && SHARE) return;
+    if (['history', 'olderpages', 'comparison', 'debates'].includes(b.dataset.tab) && SHARE) return;
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group;
     if (g) {
@@ -708,6 +708,8 @@
     if (state.tab === 'altdata') return window.MacroDeskAlt.render($('#scoresBody'), { esc, store, active: () => state.tab === 'altdata' });
     // Asia flows live in asiaflows.js (public flows from the asiaflows-data branch, no database call).
     if (state.tab === 'asiaflows') return window.MacroDeskAsiaFlows.render($('#scoresBody'), { esc, store, active: () => state.tab === 'asiaflows' });
+    // Themes, the lasting debates (27 Dec 2026, debates.js, rpc dash_debates, owner only). The tab id `themes` is the News page.
+    if (state.tab === 'debates' && !SHARE) return window.MacroDeskDebates.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'debates' });
     // Seasonality lives in seasonality.js (derived statistics from the seasonality-data branch, no database call).
     if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
     // Studies (27 Dec 2026, was Research): every study by Codex, Gemini and Opus (studies.js, rpc dash_research). The tab id stays 'research' so a remembered tab still opens.
