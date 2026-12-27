@@ -10,7 +10,7 @@
 
 ## Where I would act next
 
-1. **Make access changes verifiable.** A failed Revoke or Allow can silently leave the old setting in place. Two quick presses can spend two code attempts. A failed sign-out can reload the signed-in desk. [Nine faults and proposed repairs](buttons.md) cover the main problems. The failures are local reproductions on invented accounts.
+1. **Make access changes verifiable.** A failed Revoke or Allow can silently leave the old setting in place. Two quick presses can spend two code attempts. A failed sign-out can reload the signed-in desk. [Nine faults and proposed repairs](buttons.md) accompany the [control inventory](buttons.csv). The failures are local reproductions on invented accounts.
 2. **Defer Upcoming on Seasonality.** The [longest phone wait](speed.md) was 5.54 seconds cold and 3.85 warm. Both testers saved about a second on the first table in the median pair. The warm-cache change was noisy. Reusing the News index removed one read, with variable time saved. Among recurring scheduled jobs, Countries took 14m 55s at the median. Its fetch step led every time.
 3. **Keep the root install intact for now.** It accounts for 1,534 tracked paths. The checkout and test lock supply different jsdom versions. Four compiler caches are still in the broader comparison. See [cleanup evidence](dead.md) and the [full inventory](dead.csv).
 4. **Use the short [README proposal #1187](https://github.com/mayank201181/Claudemacrotrades/pull/1187)** as the return guide. The old paragraphs are mapped. The [STATUS proposal](completeness.md#bringing-status-back-under-200-lines) would keep 182 lines in the handover.
