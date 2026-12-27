@@ -290,6 +290,26 @@ def test_reported_vs_available_coverage():
     assert np.isnan(r.book("SEK").scale[101])
 
 
+@pytest.mark.skipif(not (OUT / "inventory.csv").exists(), reason="needs audit tables")
+def test_inventory_uses_one_vintage_per_id():
+    def get(name):
+        return pd.read_csv(OUT / f"{name}.csv", low_memory=False, dtype=str, keep_default_na=False)
+
+    inventory = get("inventory").set_index("id", verify_integrity=True)
+    assert inventory.vintage.value_counts().to_dict() == {"frozen": 540, "revisited": 39, "added": 45}
+    assert inventory.query("vintage == 'added'").frozen_tests.eq("").all()
+    assert inventory.loc["TR201306", "start"] == ""
+    assert inventory.loc["TR201106", "news_in_flow"] == "True"
+    for vintage, key in [(False, "stages"), (True, "archive_stages")]:
+        ids = inventory.index[inventory.vintage.ne("frozen") == vintage]
+        paths = get(key).set_index(["book", "stage", "id"], verify_integrity=True).sort_index()
+        for book in ("main", "basket"):
+            for stage in ("news", "wait", "first20", "rest"):
+                rows = paths.loc[(book, stage), :].loc[ids]
+                for col in ("gross_bp", "net_bp", "z", "worst_bp", "reason"):
+                    assert rows[col].equals(inventory.loc[ids, f"{stage}_{book}_{col}"])
+
+
 def test_provenance_instruments_and_chronology():
     rows = {r["id"]: r for r in read_terms()}
     data = pd.read_csv(OUT / "evidence" / "turkey_forwards.csv")

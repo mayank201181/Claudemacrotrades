@@ -98,7 +98,8 @@ def report(late, programmes, usd, survey, refs, policy, positions):
     output = []
     for item in programmes.to_dict(orient="records"):
         revised = linked.get(item["id"], {})
-        output.append({**item, **{f"archive_{k}": revised.get(k, "") for k in LINK_FIELDS}})
+        # None keeps all percentage columns numeric, with identical rounding in both tables.
+        output.append({**item, **{f"archive_{k}": revised.get(k) for k in LINK_FIELDS}})
     frame("programmes", output)
 
     def windows(observed):

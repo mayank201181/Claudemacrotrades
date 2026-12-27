@@ -13,6 +13,8 @@ The [16 December release](https://www.riksbank.se/sv/press-och-publicerat/nyhete
 - At 20 sessions per month the range is $76–123m per day, or 0.096–0.156% of the 2025 BIS SEK spot plus outright total of $79.13bn per day. Midpoint 0.126%, below the corresponding 0.154% midpoint for 2023. These pace equivalents use pre-news FX. Actual dealer flow may differ.
 - The bank expects little exchange-rate impact. The financing intention was public on 4 November. The December FX notice at 09:29 Stockholm came 75 seconds before the unchanged 2% policy decision and a lower assessed probability of a near-term hike. Neither daily nor hourly data separate the two releases.
 
+**The earlier SEK sales started in 2021.** The governor raised the idea in [December 2020](evidence/sweden_terms.csv). On 13 January 2021 the Riksbank specified SEK 5bn a month from February. Its [1 March report](https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/notices/2021/riksbank-reports-currency-exchanges-for-a-self-financed-foreign-exchange-reserve/) confirmed a 1 February start only afterwards, so it stays outside the timing sample. SEK lost 84 bp against EUR on the news, was flat in the wait and lost 39 bp over the first 20 sessions. The 3 February 2022 acceleration to SEK 11.6bn a month from 7 February kept the total unchanged. SEK lost 276 bp in those first 20 sessions. [Terms and dates](programmes.csv) · [Weekly amounts](evidence/sweden_weekly_2021_22.csv)
+
 ## Four stages
 
 Positive means domestic strength when the bank buys domestic currency and weakness when it sells. Gross moves are in log bp. One entry date gets one vote. “Paid” means the gross move exceeded the round trip, charged separately in each window. The sign on a news day was unavailable at the preceding close.
@@ -37,13 +39,15 @@ A positive mean in bp can coexist with a negative score. For the main pair the e
 - The first-20 score falls from +0.261 to slightly below zero without those Swedish dates. Double costs leave +47 bp, equal currency weights +65 bp. The worst observed path lost 271 bp gross in Turkey in August 2014. The **remaining** basket window averaged −42 bp net on 13 dates, despite eight positive outcomes. A recurring flow offers little protection against a large adverse move.
 - Coverage itself matters. Of 2,000 shifts, only 1,183 retain at least half the first-20 ex-Norway basket dates. The rest count against the result. The minimum adjusted p across the 18 pooled tests is 0.516. No test clears in either period separately.
 
+**Selection limits the inference.** Of 93 eligible announcements, 50 are Norwegian. All the eligible Chilean, Colombian, Israeli and Icelandic cases lack usable New York windows. [Additional archive evidence](evidence/archive_notes.md) recovered after the freeze adds 45 records and revisits 39 more. Its [paths](archive_stages.csv) are separate from these counts and grades.
+
 [All 18 tests and both splits](tests.csv) · [Dated cases](cases.csv) · [Single-market groups with 3–9 dates](thin.csv) · [Sensitivity](sensitivity.csv)
 
 ## Sweden in 2023
 
 The bank announced a review on 29 June. The 21 September hedge announcement coincided with a rate rise. SEK initially rose 31 bp against EUR in the release hour, then gave back 51 bp by the close on direct bids. Over the full day the common NY series lost 27 bp. Most of the eventual rise came after the first trade.
 
-| Window, ending at NY close | SEK vs EUR | vs USD | vs NOK | ACWI in USD | 10y SE less DE¹ | USD / EUR sold, mn² |
+| Window, ending at NY close | SEK vs EUR | vs USD | vs NOK | ACWI in USD | Full-month 10y SE less DE¹ | USD / EUR sold, mn² |
 |---|---:|---:|---:|---:|---:|---:|
 | 21 Sep, news | −27 | −26 | −33 | −167 | — | — |
 | 22 Sep, only waiting day | +56 | +41 | +25 | −6 | — | — |
@@ -112,4 +116,4 @@ Last common close **24 December, 17:00 New York**. These are **quoted pair** cha
 
 **What would change the conclusion.** Evidence for an independent SEK effect would strengthen if the reported pace were sustained and SEK also gained against NOK through the first 20 sessions without help from rates or global equities. Continued NOK outperformance, a slowdown in reported sales or a reversal of the equity backdrop would weaken it. The prior hedge lost 205 bp against EUR during its final January stretch despite the last sales.
 
-[Scope and omissions](completeness.md) · [Frozen definitions](frozen.md) · [Replication and data guide](README.md)
+[Programme-by-programme results](inventory.csv) · [Scope and omissions](completeness.md) · [Frozen definitions](frozen.md) · [Replication and data guide](README.md)

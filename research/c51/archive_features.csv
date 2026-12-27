@@ -1,0 +1,85 @@
+id,currency,sample,news_ny,through,prior_pct,pace,surprise,change_pct,change_pace,expected,trend63_bp,signed_trend_bp,trend,cot_contract,cot_asof,cot_released,cot_basis,spec_net_contracts,positioning,policy90_bp,policy
+CLP_state_200903,CLP,archive only,2009-03-19,2009-03-18,,unknown,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-600,opposed
+CLP_202608,CLP,archive only,2026-08-07,2026-08-06,,unknown,unknown,,unknown,Continuing programme,-196.6895,196.6895,aligned,,,,,,unknown,0,flat
+RU2017,RUB,archive only,2017-02-03,2017-02-02,0.3549943,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2017-01-24,2017-01-27T20:30:00+00:00,estimated calendar,17465,opposed,0,flat
+RU201703,RUB,archive only,2017-03-03,2017-03-02,0.1859025,<0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2017-02-21,2017-02-27T20:30:00+00:00,estimated calendar,17660,opposed,0,flat
+RU201704,RUB,archive only,2017-04-05,2017-04-04,0.2114706,<0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2017-03-28,2017-04-04T19:30:00+00:00,exception,19376,opposed,-25,aligned
+RU201706,RUB,archive only,2017-06-05,2017-06-02,0.1256282,<0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2017-05-23,2017-05-26T19:30:00+00:00,estimated calendar,8125,opposed,-75,aligned
+RU201707,RUB,archive only,2017-07-05,2017-07-04,0.0001995973,<0.25%,unknown,,unknown,"Framework public, amount expectation unknown",-525.4909,525.4909,aligned,089741,2017-06-27,2017-06-30T19:30:00+00:00,estimated calendar,-668,aligned,-75,aligned
+RU201708,RUB,archive only,2017-08-03,2017-08-02,0.115778,<0.25%,unknown,,unknown,"Framework public, amount expectation unknown",-449.1013,449.1013,aligned,089741,2017-07-25,2017-07-28T19:30:00+00:00,estimated calendar,-6304,aligned,-25,aligned
+RU201709,RUB,archive only,2017-09-05,2017-09-04,0.1992058,<0.25%,unknown,,unknown,"Framework public, amount expectation unknown",-118.1623,118.1623,aligned,089741,2017-08-29,2017-09-01T19:30:00+00:00,estimated calendar,-43,aligned,-25,aligned
+RU201712,RUB,archive only,2017-12-05,2017-12-04,0.7336229,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2017-11-28,2017-12-01T20:30:00+00:00,estimated calendar,16443,opposed,-75,aligned
+RU201801,RUB,archive only,2018-01-11,2018-01-10,0.8968621,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2018-01-02,2018-01-08T20:30:00+00:00,estimated calendar,25821,opposed,-75,aligned
+RU201804,RUB,archive only,2018-04-04,2018-04-03,0.6766125,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2018-03-27,2018-03-30T19:30:00+00:00,estimated calendar,18176,opposed,-50,aligned
+RU201805,RUB,archive only,2018-05-07,2018-05-04,0.8727253,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2018-05-01,2018-05-04T19:30:00+00:00,weekly archive,9480,opposed,-50,aligned
+RU201806,RUB,archive only,2018-06-05,2018-06-04,1.037211,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2018-05-29,2018-06-04T19:30:00+00:00,estimated calendar,11637,opposed,-25,aligned
+RU201808,RUB,archive only,2018-08-03,2018-08-02,0.8928722,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",-72.27796,72.27796,aligned,089741,2018-07-24,2018-07-27T19:30:00+00:00,estimated calendar,8157,opposed,0,flat
+RU201809,RUB,archive only,2018-09-05,2018-09-04,1.059505,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",-872.2604,872.2604,aligned,089741,2018-08-28,2018-08-31T19:30:00+00:00,estimated calendar,5049,opposed,0,flat
+RU201810,RUB,archive only,2018-10-03,2018-10-02,1.07099,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",-366.7864,366.7864,aligned,089741,2018-09-25,2018-09-28T19:30:00+00:00,weekly archive,-4215,aligned,25,opposed
+RU201812,RUB,archive only,2018-12-05,2018-12-04,0.8853683,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2018-11-27,2018-11-30T20:30:00+00:00,weekly archive,10212,opposed,25,opposed
+RU201901,RUB,archive only,2019-01-11,2019-01-10,0.7872663,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,,,,,,unknown,25,opposed
+RU201902,RUB,archive only,2019-02-05,2019-02-04,0.5017845,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,,,,,,unknown,25,opposed
+RU201903,RUB,archive only,2019-03-05,2019-03-04,0.7969935,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2019-02-19,2019-03-01T20:30:00+00:00,exception and archive,19047,opposed,25,opposed
+RU201905,RUB,archive only,2019-05-08,2019-05-07,0.8654536,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2019-04-30,2019-05-03T19:30:00+00:00,weekly archive,33594,opposed,0,flat
+RU201908,RUB,archive only,2019-08-05,2019-08-02,0.5816379,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",20.8932,-20.8932,opposed,089741,2019-07-30,2019-08-02T19:30:00+00:00,weekly archive,33412,opposed,-50,aligned
+RU201909,RUB,archive only,2019-09-04,2019-09-03,0.4516382,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",-255.383,255.383,aligned,089741,2019-08-27,2019-08-30T19:30:00+00:00,weekly archive,27249,opposed,-50,aligned
+RU201910,RUB,archive only,2019-10-03,2019-10-02,0.4780449,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",-217.6941,217.6941,aligned,089741,2019-09-24,2019-09-27T19:30:00+00:00,weekly archive,24612,opposed,-50,aligned
+RU201911,RUB,archive only,2019-11-06,2019-11-05,0.6105778,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2019-10-29,2019-11-01T19:30:00+00:00,weekly archive,25776,opposed,-75,aligned
+RU202005,RUB,archive only,2020-05-08,2020-05-07,0.3526784,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2020-04-28,2020-05-01T19:36:27+00:00,weekly archive,5567,aligned,-75,opposed
+RU202006,RUB,archive only,2020-06-03,2020-06-02,0.3404985,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2020-05-26,2020-05-29T19:30:00+00:00,weekly archive,7201,aligned,-50,opposed
+RU202007,RUB,archive only,2020-07-06,2020-07-03,0.1831031,<0.25%,unknown,,unknown,"Framework public, amount expectation unknown",562.3371,562.3371,aligned,089741,2020-06-23,2020-06-26T19:30:00+00:00,weekly archive,12068,aligned,-150,opposed
+RU202011,RUB,archive only,2020-11-05,2020-11-04,0.07219104,<0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,089741,2020-10-27,2020-10-30T19:30:00+00:00,weekly archive,-4124,opposed,0,flat
+RU202107,RUB,archive only,2021-07-05,2021-07-02,0.4226786,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",524.4592,-524.4592,opposed,089741,2021-06-29,2021-07-02T19:30:00+00:00,weekly archive,10338,opposed,100,opposed
+RU202608,RUB,archive only,2026-08-05,2026-08-04,3.415873,>=0.25%,unknown,,unknown,"Framework public, amount expectation unknown",,,unknown,,,,,,unknown,-50,aligned
+TR200103,TRY,archive only,2001-03-29,2001-03-28,,unknown,unknown,,unknown,unknown,,,unknown,,,,,,unknown,,unknown
+TR200107,TRY,archive only,2001-07-11,2001-07-10,,unknown,unknown,,unknown,unknown,,,unknown,,,,,,unknown,,unknown
+TR200108,TRY,archive only,2001-08-01,2001-07-31,,unknown,unknown,,unknown,August minimum public 11 July,,,unknown,,,,,,unknown,,unknown
+TR200109,TRY,archive only,2001-09-04,2001-09-03,,unknown,unknown,,unknown,unknown,,,unknown,,,,,,unknown,,unknown
+TR200109b,TRY,archive only,2001-09-13,2001-09-12,,unknown,unknown,,unknown,unknown,,,unknown,,,,,,unknown,,unknown
+TR200110,TRY,archive only,2001-10-01,2001-09-28,,unknown,unknown,,unknown,unknown,,,unknown,,,,,,unknown,,unknown
+TR200111,TRY,archive only,2001-11-01,2001-10-31,,unknown,unknown,,unknown,unknown,,,unknown,,,,,,unknown,,unknown
+TR200204,TRY,archive only,2002-03-28,2002-03-27,4.768713,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,,unknown
+TR200205,TRY,archive only,2002-04-29,2002-04-26,4.768713,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,,unknown
+TR200206,TRY,archive only,2002-05-31,2002-05-30,4.768713,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-900,aligned
+TR200305,TRY,archive only,2003-05-05,2003-05-02,4.768713,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-300,aligned
+TR200306,TRY,archive only,2003-05-29,2003-05-28,7.153069,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-300,aligned
+TR200307,TRY,archive only,2003-06-30,2003-06-27,9.537425,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-600,aligned
+TR200307b,TRY,archive only,2003-07-16,2003-07-15,11.92178,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-600,aligned
+TR200308,TRY,archive only,2003-07-31,2003-07-30,11.92178,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-600,aligned
+TR200309,TRY,archive only,2003-08-29,2003-08-28,9.537425,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-900,aligned
+TR200309b,TRY,archive only,2003-09-10,2003-09-09,11.92178,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-600,aligned
+TR200310,TRY,archive only,2003-09-30,2003-09-29,11.92178,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-900,aligned
+TR200310b,TRY,archive only,2003-10-06,2003-10-03,19.07485,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-900,aligned
+TR200310c,TRY,archive only,2003-10-20,2003-10-17,9.537425,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-900,aligned
+TR200401,TRY,archive only,2004-01-22,2004-01-21,7.153069,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,0,flat
+TR200402,TRY,archive only,2004-01-30,2004-01-29,7.153069,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,0,flat
+TR200403,TRY,archive only,2004-02-27,2004-02-26,9.537425,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-200,aligned
+TR200404,TRY,archive only,2004-03-31,2004-03-30,11.92178,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-400,aligned
+TR200404b,TRY,archive only,2004-04-06,2004-04-05,16.69049,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-400,aligned
+TR200404c,TRY,archive only,2004-04-14,2004-04-13,9.537425,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,-400,aligned
+TR200412,TRY,archive only,2004-12-20,2004-12-17,3.576534,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,0,flat
+TR200606a,TRY,archive only,2006-06-26,2006-06-23,47.39651,>=0.25%,unknown,,unknown,unknown,,,unknown,,,,,,unknown,150,aligned
+TR200606,TRY,archive only,2006-06-27,2006-06-26,47.39651,>=0.25%,intention flagged,,unknown,Sales mechanism flagged on 26 June,,,unknown,,,,,,unknown,375,aligned
+TR200707,TRY,archive only,2007-07-24,2007-07-23,3.791721,>=0.25%,unknown,,unknown,unknown,618.2496,-618.2496,opposed,,,,,,unknown,0,flat
+TR200708,TRY,archive only,2007-08-15,2007-08-14,1.421895,>=0.25%,unknown,,unknown,unknown,-9.945676,9.945676,aligned,,,,,,unknown,0,flat
+TR200710,TRY,archive only,2007-10-05,2007-10-04,2.843791,>=0.25%,unknown,,unknown,unknown,661.7809,-661.7809,opposed,,,,,,unknown,-25,aligned
+TR200803,TRY,archive only,2008-03-10,2008-03-07,0.4390729,>=0.25%,unknown,,unknown,unknown,-654.1031,654.1031,aligned,,,,,,unknown,-100,aligned
+TR200810,TRY,archive only,2008-10-24,2008-10-23,1.463576,>=0.25%,unknown,,unknown,unknown,-3143.585,-3143.585,opposed,,,,,,unknown,0,flat
+TR200903,TRY,archive only,2009-03-09,2009-03-06,1.463576,>=0.25%,unknown,,unknown,unknown,-1133.376,-1133.376,opposed,,,,,,unknown,-475,opposed
+TR200908,TRY,archive only,2009-08-03,2009-07-31,0.8781459,>=0.25%,unknown,,unknown,unknown,633.8214,-633.8214,opposed,,,,,,unknown,-150,aligned
+TR201008,TRY,archive only,2010-08-03,2010-08-02,1.170861,>=0.25%,unknown,,unknown,unknown,270.7256,-270.7256,opposed,,,,,,unknown,50,opposed
+TR201010,TRY,archive only,2010-10-01,2010-09-30,1.756292,>=0.25%,unknown,,unknown,unknown,778.4529,-778.4529,opposed,,,,,,unknown,0,flat
+TR201105,TRY,archive only,2011-05-30,2011-05-27,0.3640957,>=0.25%,unknown,,unknown,unknown,64.89154,-64.89154,opposed,,,,,,unknown,0,flat
+TR201106,TRY,archive only,2011-06-29,2011-06-28,0.2730718,>=0.25%,unknown,,unknown,unknown,-607.2889,607.2889,aligned,,,,,,unknown,0,flat
+TR201111,TRY,archive only,2011-11-29,2011-11-28,0.4551196,>=0.25%,unknown,,unknown,unknown,-804.9369,-804.9369,opposed,,,,,,unknown,0,flat
+TR201112,TRY,archive only,2011-12-26,2011-12-23,12.28823,>=0.25%,unknown,,unknown,unknown,-266.1075,-266.1075,opposed,,,,,,unknown,0,flat
+TR201201intraday,TRY,archive only,2012-01-06,2012-01-05,0.4551196,>=0.25%,unknown,,unknown,unknown,-279.0227,-279.0227,opposed,,,,,,unknown,0,flat
+TR201201,TRY,archive only,2012-01-24,2012-01-23,4.551196,>=0.25%,unknown,,unknown,unknown,-337.6844,-337.6844,opposed,,,,,,unknown,0,flat
+TR201306intraday,TRY,archive only,2013-06-11,2013-06-10,0.4551196,>=0.25%,unknown,,unknown,unknown,-479.3068,-479.3068,opposed,,,,,,unknown,-100,opposed
+TR201306,TRY,archive only,2013-06-24,2013-06-21,1.365359,>=0.25%,unknown,,unknown,unknown,-669.7915,-669.7915,opposed,,,,,,unknown,-100,opposed
+TR201307,TRY,archive only,2013-07-02,2013-07-01,0.4551196,>=0.25%,unknown,,unknown,unknown,-616.982,-616.982,opposed,,,,,,unknown,-100,opposed
+TR201308tight,TRY,archive only,2013-08-21,2013-08-20,0.9102393,>=0.25%,unknown,,unknown,unknown,-543.0383,-543.0383,opposed,,,,,,unknown,0,flat
+TR201309,TRY,archive only,2013-09-19,2013-09-18,0.1820479,<0.25%,unknown,,unknown,unknown,-60.05592,-60.05592,opposed,,,,,,unknown,0,flat
+TR201312,TRY,archive only,2013-12-09,2013-12-06,0.4551196,>=0.25%,unknown,,unknown,unknown,-61.0896,-61.0896,opposed,,,,,,unknown,0,flat
+TR201312b,TRY,archive only,2013-12-24,2013-12-23,4.096077,>=0.25%,unknown,,unknown,unknown,-395.9074,-395.9074,opposed,,,,,,unknown,0,flat
+TR201401,TRY,archive only,2013-12-24,2013-12-23,0.9102393,>=0.25%,unknown,,unknown,unknown,-395.9074,-395.9074,opposed,,,,,,unknown,0,flat

@@ -14,8 +14,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
 
-from . import acquire
-from .design import END, HOME, OUT, PRIMARY, WINDOWS
+from . import acquire, archive
+from .design import END, HOME, OUT, PRIMARY, WINDOWS, frame
 from .features import read_terms
 
 EVIDENCE = OUT / "evidence"
@@ -253,6 +253,65 @@ def reconcile():
     return result
 
 
+def inventory(events):
+    """Reader's index only. Copy the most recent evidence and paths as a unit, never mix vintages."""
+
+    def rows(name):
+        with (OUT / f"{name}.csv").open() as handle:
+            return list(csv.DictReader(handle))
+
+    original = {r["id"]: r for r in rows("programmes")}
+    archived = {r["id"]: r for r in rows("archive_programmes")}
+    pinned = archive.read_notices(read_terms())
+    assert {r["id"] for r in pinned} == archived.keys()
+    for source in pinned:
+        assert all(archived[source["id"]][k] == v for k, v in source.items())
+    assert {k for k, r in original.items() if r["archive_source"]} == original.keys() & archived.keys()
+    for key in original.keys() & archived.keys():
+        assert all(original[key]["archive_" + k] == archived[key][k] for k in archive.LINK_FIELDS)
+    evidence = original | archived
+    tests = events.groupby("id").test.agg("|".join).to_dict()
+    fields = (
+        "id currency kind sign sample news hour zone news_ny start plan_end end "
+        "total pace prior_bis prior_pct same_year_pct news_year_pct"
+    ).split()
+    references = (
+        "authority motive expected stopped_early start_status time_basis original source sentence notes"
+    )
+    output = {}
+    for key, r in evidence.items():
+        vintage = (
+            "revisited" if key in archived and key in original else "added" if key in archived else "frozen"
+        )
+        output[key] = dict(
+            vintage=vintage,
+            **{k: r[k] for k in fields},
+            frozen_sample=original.get(key, {}).get("sample", ""),
+            frozen_tests=tests.get(key, ""),
+        )
+    for name, late in [("stages", False), ("archive_stages", True)]:
+        for v in rows(name):
+            key, stage, book = v["id"], v["stage"], v["book"]
+            if stage not in WINDOWS or late != (key in archived):
+                continue
+            row = output[key]
+            assert v["news_ny"] == row["news_ny"] and v["sign"] == row["sign"]
+            if stage == "news":
+                row[book + "_cost_bp"] = v["cost_bp"]
+                if book == "main":
+                    row["main_pair"] = v["pair"]
+            if book == "main" and stage == "first20":
+                row["news_in_flow"] = v["news_in_flow"]
+            for field in ("gross_bp", "net_bp", "z", "worst_bp", "reason"):
+                col = f"{stage}_{book}_{field}"
+                assert col not in row
+                row[col] = v[field]
+    for key, row in output.items():
+        assert sum(k.endswith("_gross_bp") for k in row) == 2 * len(WINDOWS)
+        row.update({k: evidence[key][k] for k in references.split()})
+    frame("inventory", sorted(output.values(), key=lambda r: (r["currency"], r["news"], r["id"])))
+
+
 def catalogue(events, tests):
     """Use the 17-date grade-B comparison. The baseline is the control mean hit rate by date."""
     r = tests[tests.test.eq("exNO_basket.first20") & tests.period.eq("all")].iloc[0]
@@ -297,6 +356,7 @@ def main():
     events = official_coverage()
     tests = check_design(events)
     dated_cases(events, tests)
+    inventory(events)
     print(reconcile().to_string())
     catalogue(events, tests)
 
