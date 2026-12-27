@@ -254,3 +254,20 @@ def test_gulf_tax_proxy_cannot_see_later_publications():
     other = gulf_window(gulf, 2023, pd.Timestamp("2022-12-28"))
     assert answer["prior_gulf_kbbl"] == other["prior_gulf_kbbl"]
     assert other["after_gulf_kbbl"] == -300
+
+
+def test_exact_decimal_ties_in_costs_and_ranks():
+    # A genuine tick above cost still wins. A decimal break-even must count
+    # as zero even when binary operands reproduce the value differently.
+    m = market()
+    m.cost = .036
+    m.f["move"] = 0.
+    m.f.loc[m.f.index[2:5], "move"] = [1.12-1.084, .036, .037]
+    b = Book({m.key: m})
+    v = b.window(m.key, 1, "next")
+    dates = m.f.index[:3]
+    assert list(v.frame.loc[dates, "y"]) == [.036, .036, .037]
+    assert len(set(v.score[DAYS.get_indexer(dates[:2])])) == 1
+    b.test("check", "exact", m.key, 1, m.f.loc[dates, ["z"]], mode="next")
+    assert b.rows[0]["hit_pct"] == pytest.approx(100/3)
+    assert list(b.cases[0].net.round(12)) == [0., 0., .001]

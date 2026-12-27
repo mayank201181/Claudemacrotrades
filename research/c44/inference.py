@@ -24,6 +24,11 @@ OFFSETS = np.random.default_rng(20261227).choice(np.arange(1, N), 2000, replace=
 PERIODS = (("", np.ones(N, bool)), ("pre_", ERA == 0), ("post_", ERA == 1))
 CLASSES = ("energy", "FX", "rates", "equity", "metals", "volatility")
 
+# Apply the existing 1e-12 comparison precision to quoted outcomes before
+# midranking or comparing them to costs. Binary subtraction of quoted ticks
+# can otherwise turn an exactly flat result into a win or a reversal.
+PLACES = 12
+
 
 @njit(cache=False)
 def rotate(event, sign, score, shifts):
@@ -88,14 +93,14 @@ def path(market, h, mode):
         valid = finish.notna()
     valid &= known.le("2026-12-26")
 
-    y = forward(f.move, h, mode).where(valid)
+    y = forward(f.move, h, mode).where(valid).round(PLACES)
     if "charge" in f:
         cost = f.charge.shift(-initial) if initial >= 0 else f.charge
     else:
         switches = forward(f.switches, h, mode).fillna(0)
         cost = market.cost*(1+switches/max(1, len(market.legs)))
-    ans = pd.DataFrame({"y": y, "entry": entry, "exit": finish, "cost": cost,
-                        "scale": f.normal, "day": f.move, "day_z": f.z,
+    ans = pd.DataFrame({"y": y, "entry": entry, "exit": finish, "cost": cost.round(PLACES),
+                        "scale": f.normal, "day": f.move.round(PLACES), "day_z": f.z,
                         "prior_step": f.move.shift(), "known": known}, index=f.index)
     for leg in ("a", "b", "fx"):
         if leg in f:
@@ -130,7 +135,7 @@ def scores(y):
 
 
 def med(x):
-    return float(np.median(x)) if len(x) else np.nan
+    return round(float(np.median(x)), PLACES) if len(x) else np.nan
 
 
 def mean(x):
@@ -168,7 +173,7 @@ def excess(y, cost, side, event, available):
     if not len(event):
         return np.array([])
     refs = np.array([med(y[available & mask]) for _, mask in PERIODS[1:]])
-    return side*(y[event]-refs[ERA[event]])-cost[event]
+    return (side*(y[event]-refs[ERA[event]])-cost[event]).round(PLACES)
 
 
 def summarize(y, cost, hit, side, ctl, available, subset):

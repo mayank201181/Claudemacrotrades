@@ -10,7 +10,7 @@ import pandas as pd
 from .curves import scale, BASIS, CRACKS, SPREADS, TENORS, WINTER, Market
 from .features import (DAYS, FLOWS, WEATHER, collapse, flow, lookup, news, positions,
                        regime, seasonal, space, stocks, weather)
-from .inference import Book, CLASSES, PERIODS
+from .inference import Book, CLASSES, PERIODS, PLACES
 from .inputs import END
 
 H = (0, 1, 5, 20)
@@ -306,7 +306,7 @@ class Study:
                     direction = -1 if name in ("relief", "opec_raise") else 1
                     self.grid("supply", name, key, a, direction)
                 # Once the move is known, compare retention of that move.
-                hit = signed(a, a.z.notna())
+                hit = signed(a, a.z.notna() & f.move.reindex(a.index).round(PLACES).ne(0))
                 hit["known"] = f.known.reindex(hit.index)
                 hit["fact"] = hit.known
                 hit = collapse(hit, f.index)
@@ -314,7 +314,7 @@ class Study:
                 for h in (5, 20):
                     response = self.b.window(key, h, "event").frame.reindex(a.index)
                     first = self.b.window(key, 0, "event").frame.reindex(a.index)
-                    total = first.y+response.y
+                    total = (first.y+response.y).round(PLACES)
                     keep = first.y.abs().gt(first.cost) & total.notna()
                     b = pd.DataFrame({"target": key, "shock": name, "h": h, "initial": first.y,
                                       "z": first.day_z, "post": response.y, "cum": total,
@@ -419,7 +419,7 @@ class Study:
                   horizons=H, donors=x.index[~independent], comparison="other forecast days")
         for h in H:
             future = self.b.window(key, h, "event").frame.reindex(x.index)
-            give = first.y if h == 0 else first.y+future.y
+            give = first.y if h == 0 else (first.y+future.y).round(PLACES)
             # Include only a move in the last forecast's direction larger than its friction.
             good = independent & adjacent & (initial*np.sign(prev) > initial_cost) & give.notna()
             d = pd.DataFrame({"target": key, "source": kind, "h": h, "obs": x.obs, "fact": x.known,
