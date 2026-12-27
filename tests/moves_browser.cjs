@@ -531,7 +531,7 @@ async function scanCheck(browser, width, dark) {
   const entry = (row, h = 1, rest = {}) => {
     const i = sample.horizons.indexOf(h);
     return {id:row.id, h, k:5, direction:-1, floor:Math.abs(row.sigma[i]) > 3 ? 3 : 2, fallback:false, n:31, hits:24, normal:.52,
-      older:11, recent:13, median:.73, gain:1.24, loss:-.56, worst:-2.34, worstDate:'2020-08-12', age:3,
+      older:11, recent:13, median:.73, gain:1.24, loss:-.56, worst:-2.34, worstDate:'2020-08-12', age:3, later:16, laterN:31,
       move:row.move[i], sigma:row.sigma[i], p:.01, ...rest};
   };
   const first = entry(cn, 2, {p:.001});
@@ -539,8 +539,9 @@ async function scanCheck(browser, width, dark) {
   const recent = {main:{...record(13,25),normal:.49,since:'2011-03-02'},thin:{...record(15,20),since:'2010-01-04'}};
   const one = {version:1, asof:edition.asof, built_at:edition.built_at, looks:360, checked:180, chance:1.3,
     main:[first], thin:[], record:{main:record(740,1250),thin:record(105,200),tradable2010:recent,
-      kinds:{main:{FX:{...record(59,127),normal:.479,since:'2010-02-03'},Vol:record(40,50)},thin:{}}}};
-  const thin = entry(cn, 5, {direction:1,floor:2,fallback:true,n:19,hits:15,older:8,recent:7,p:.08,age:1,loss:null});
+      nextClose:{main:{tradable2010:{...record(12,25),normal:.49},kinds:{FX:{...record(59,127),normal:.479,since:'2010-02-03'},Vol:record(40,50)}},
+        thin:{tradable2010:{...record(11,20)},kinds:{}}}}};
+  const thin = entry(cn, 5, {direction:1,floor:2,fallback:true,n:19,hits:15,later:9,laterN:19,older:8,recent:7,p:.08,age:1,loss:null});
   const others = [...sample.rows.slice(1,11),extra[5]].filter(r => !r.behind).map(r => entry(r,1,{k:2,p:.03}));
   const many = {...one, main:[...others, entry(cn), entry(extra[0]), entry(extra[1],1,{direction:1}),
     entry(extra[2]), entry(extra[3]), entry(extra[4],1,{p:.002}), first], thin:[thin]};
@@ -614,8 +615,8 @@ async function scanCheck(browser, width, dark) {
   assert.match(await card.innerText(), /USD\/CNH rose 0.61% in 2 days, \+2.3σ/);
   assert.match(await card.innerText(), /next 5 days it went down in 24 of 31 separate cases, 77.4%. Normally 52%/);
   assert.match(await card.innerText(), /\+0.73σ[\s\S]*\+1.24σ[\s\S]*-0.56σ[\s\S]*-2.34σ on 12 Aug 2020/);
-  assert.match(await card.innerText(), /Older half 11 of 15 · Recent half 13 of 16[\s\S]*Day 3 of this episode/);
-  assert.match(await panel.innerText(), /52% against 49% normally[\s\S]*59.2% against 51% normally \(1,250 cards in 625 weeks\)/);
+  assert.match(await card.innerText(), /Older half 11 of 15 · Recent half 13 of 16[\s\S]*next close 16 of 31[\s\S]*Day 3 of this episode/);
+  assert.match(await panel.innerText(), /48% against 49% normally, counted from the next close \(25 cards in 13 weeks\)[\s\S]*flagged close itself it was 52%/);
   assert.match(await panel.locator('.mv-scan-kind').innerText(),
     /^Currencies\s+Past main cards here: 46.5% right against 47.9% normally \(59 of 127 since 2010\)\./);
   assert.match(await panel.innerText(), /Background, not a signal/);
@@ -666,7 +667,7 @@ async function scanCheck(browser, width, dark) {
   assert(!await short.isVisible());
   assert.match(await panel.innerText(),/Thin list.*10–29 cases[\s\S]*Chance alone.*1.3 rows/);
   await folded.locator('summary').click();
-  assert.match(await folded.innerText(),/75% against 51% normally[\s\S]*52.5% against 51% normally/);
+  assert.match(await folded.innerText(),/55% against 51% normally[\s\S]*itself it was 75%/);
   assert.match(await short.innerText(),/fell 1.22% in 5 days, -3.3σ[\s\S]*up in 15 of 19[\s\S]*—[\s\S]*Fewer than 30 cases at 3σ.*2σ or more/);
   assert.doesNotMatch(await short.innerText(),/episode/);
   await fits();
@@ -677,7 +678,8 @@ async function scanCheck(browser, width, dark) {
   await sheet.waitFor({state:'detached'});
   assert(await short.evaluate(el => el === document.activeElement));
   const none = {n:0,hits:0,normal:null,weeks:0,since:null};
-  await refresh({...one, main:[], thin:[thin], chance:.02, record:{...one.record, main:none, tradable2010:{...recent,main:none}}});
+  await refresh({...one, main:[], thin:[thin], chance:.02, record:{...one.record, main:none,
+    tradable2010:{...recent,main:none}, nextClose:{...one.record.nextClose,main:{tradable2010:none,kinds:{}}}}});
   await panel.getByText('No main cards today.').waitFor();
   assert.equal(await cards.count(),0);
   assert.match(await panel.innerText(), /No past main cards.*[\s\S]*Thin list.*[\s\S]*fewer than 0.1 rows/);
@@ -696,7 +698,7 @@ async function scanCheck(browser, width, dark) {
       {...one,cardFields,main:[['short']]},
       {...one,version:2}, {...one,main:[{...first,sigma:2.7}]}, {...one,main:[{...first,move:.6}]},
       {...one,main:[entry(sample.rows[2])]}, {...one,record:{}},
-      {...one,record:{...one.record,kinds:undefined}}]) {
+      {...one,record:{...one.record,nextClose:undefined}}]) {
     await refresh(fail);
     await panel.waitFor({state:'detached'});
     assert.equal(await empty.count(),0);

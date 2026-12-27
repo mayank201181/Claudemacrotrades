@@ -46,7 +46,7 @@ function validate(data, edition, rows, iso) {
       typeof c.fallback === 'boolean' && (!c.fallback || c.floor === 2) &&
       count(c.age) && c.age > 0 && count(c.n) && c.n >= 10 && (c.n < 30) === thin &&
       count(c.older) && c.older <= Math.floor(c.n / 2) && count(c.recent) && c.recent <= Math.ceil(c.n / 2) &&
-      c.older + c.recent === c.hits && rate(c.normal) && rate(c.p) &&
+      c.older + c.recent === c.hits && count(c.later) && count(c.laterN) && c.later <= c.laterN && c.laterN <= c.n && rate(c.normal) && rate(c.p) &&
       Number.isFinite(c.median) && Number.isFinite(c.worst) && iso(c.worstDate) && c.worstDate < asof &&
       [c.gain, c.loss].every(v => v === null || Number.isFinite(v));
   }
@@ -54,7 +54,8 @@ function validate(data, edition, rows, iso) {
       !count(data.checked) || data.checked > rows.size * horizons.length || data.looks !== 2 * data.checked ||
       !Number.isFinite(data.chance) || data.chance < 0 ||
       !['main','thin'].every(key => record(data.record?.[key]) && record(data.record?.tradable2010?.[key]) &&
-        data.record.kinds?.[key] && Object.values(data.record.kinds[key]).every(r => record(r) && r.n > 0) &&
+        record(data.record.nextClose?.[key]?.tradable2010) && data.record.nextClose[key].kinds &&
+        Object.values(data.record.nextClose[key].kinds).every(r => record(r) && r.n > 0) &&
         Array.isArray(data[key]) && data[key].every(c => validCard(c, key === 'thin'))) ||
       seen.size > data.looks) throw Error('No matching Movers scan');
 }
@@ -80,23 +81,19 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
   heading.append(node('h2', '', 'After similar moves'), node('span', 'muted small', 'Background, not a signal · ' + checked));
   box.append(heading);
 
+  // The flagged close itself flatters the record: a print that is off "reverses" the next day.
   function record(key) {
-    const all = data.record[key], recent = data.record.tradable2010[key];
+    const later = data.record.nextClose[key].tradable2010, first = data.record.tradable2010[key];
     const line = node('div', 'mv-scan-record');
-    function result(r) {
-      line.append(node('strong', '', percent(r.hits / r.n)), ' against ' + percent(r.normal) + ' normally',
-        ' (' + label(r.n, 'card') + ' in ' + label(r.weeks, 'week') + ').');
+    if (!later.n) {
+      line.append('No past ' + key + ' cards outside volatility have a result since 2010.');
+      return line;
     }
-    if (recent.n) {
-      line.append('Since 2010, excluding volatility indices, past ' + key + ' cards went the flagged way ');
-      result(recent);
-    }
-    if (all.n) {
-      if (recent.n) line.append(node('br'));
-      line.append('All markets since ' + all.since.slice(0,4) + ' · ');
-      if (!recent.n) line.append('Past ' + key + ' cards went the flagged way ');
-      result(all);
-    } else line.append('No past ' + key + ' cards have a result yet.');
+    line.append('Since 2010, excluding volatility indices, past ' + key + ' cards went the flagged way ',
+      node('strong', '', percent(later.hits / later.n)), ' against ' + percent(later.normal) + ' normally, counted from the next close (' +
+        label(later.n, 'card') + ' in ' + label(later.weeks, 'week') + ').');
+    if (first.n) line.append(node('br'), 'From the flagged close itself it was ' + percent(first.hits / first.n) +
+      '. Some spreads and crosses jump at one close and snap back at the next, which nobody could trade.');
     return line;
   }
 
@@ -123,7 +120,8 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
     button.append(title, point, stats, node('span', '', 'A ' + (c.direction > 0 ? 'rise' : 'fall') +
       ' counts as a gain. Worst case ' + size(c.worst) + ' on ' + date(c.worstDate) + '.'),
       node('span', '', 'Older half ' + c.older + ' of ' + Math.floor(c.n / 2) +
-        ' · Recent half ' + c.recent + ' of ' + Math.ceil(c.n / 2)));
+        ' · Recent half ' + c.recent + ' of ' + Math.ceil(c.n / 2)),
+      node('span', '', 'Counted from the next close ' + c.later + ' of ' + c.laterN));
     if (c.fallback) button.append(node('span', 'small warn', 'Fewer than 30 cases at 3σ. Used moves of 2σ or more.'));
     if (c.age > 1) button.append(node('span', 'small muted', 'Day ' + c.age + ' of this episode'));
     return button;
@@ -131,7 +129,7 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
 
   // Each kind of market carries its own past record. A strong total can hide a weak kind.
   function section(name, tier) {
-    const part = node('section', 'mv-scan-kind'), r = data.record.kinds[tier][name], line = node('p');
+    const part = node('section', 'mv-scan-kind'), r = data.record.nextClose[tier].kinds[name], line = node('p');
     if (r) line.append('Past ' + tier + ' cards here: ', node('strong', '', percent(r.hits / r.n) + ' right'),
       ' against ' + percent(r.normal) + ' normally (' + number.format(r.hits) + ' of ' + number.format(r.n) +
         ' since ' + r.since.slice(0,4) + ').');

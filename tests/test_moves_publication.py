@@ -329,7 +329,7 @@ def test_scan_has_only_today_and_labelled_aggregates(tmp_path):
     assert len(scan["main"]) == 8 and len(scan["thin"]) == 2
     for c in scan["main"] + scan["thin"]:
         assert set(c) == {"id", "h", "k", "move", "sigma", "direction", "floor", "fallback", "n", "hits", "normal",
-                          "older", "recent", "median", "gain", "loss", "worst", "worstDate", "age", "p"}
+                          "older", "recent", "median", "gain", "loss", "worst", "worstDate", "later", "laterN", "age", "p"}
         j = moves.HORIZONS.index(c["h"])
         assert c["move"] == edition["rows"][0]["move"][j] and c["sigma"] == edition["rows"][0]["sigma"][j]
         assert c["worstDate"] < edition["asof"] and c["age"] == 1
@@ -497,19 +497,33 @@ def test_weekly_resampling_preserves_cross_market_clusters_and_matched_normals()
 
 
 def test_record_first_days_tiers_2010_and_vol_are_separate():
-    def scored(day, group="FX", tier="main", first=True):
-        return history.Result(day, "A", group, tier, 5, 5, first, True, True, .4, 1, False)
+    def scored(day, group="FX", tier="main", first=True, later=False):
+        return history.Result(day, "A", group, tier, 5, 5, first, True, True, .4, 1, False, later)
 
     rows = [scored("2009-12-31"), scored("2010-01-01"), scored("2010-01-04", first=False),
-            scored("2010-01-05", group="Vol"), scored("2010-01-06", tier="thin")]
+            scored("2010-01-05", group="Vol", later=True), scored("2010-01-08", group="Rates", later=None), scored("2010-01-06", tier="thin")]
     got = history.scan_record(rows, {"main": "2009-12-28", "thin": "2010-01-01"}, "2010-01-15")
-    assert got["main"]["n"] == 3 and got["allDays"]["main"]["n"] == 4
-    assert got["since2010"]["main"]["n"] == got["tradable"]["main"]["n"] == 2
-    assert got["tradable2010"]["main"]["n"] == got["tradable2010"]["thin"]["n"] == 1
+    assert got["main"]["n"] == 4 and got["allDays"]["main"]["n"] == 5
+    assert got["since2010"]["main"]["n"] == got["tradable"]["main"]["n"] == 3
+    assert got["tradable2010"]["main"]["n"] == 2 and got["tradable2010"]["thin"]["n"] == 1
     assert got["tradable2010"]["main"]["since"] == "2010-01-01"
-    assert got["kinds"] == dict(main=dict(FX=dict(n=1, hits=1, normal=.4, weeks=1, since="2010-01-01"),
-                                          Vol=dict(n=1, hits=1, normal=.4, weeks=1, since="2010-01-05")),
-                                thin=dict(FX=dict(n=1, hits=1, normal=.4, weeks=1, since="2010-01-06")))
+    fx, vol, thin = (dict(n=1, hits=hits, normal=.4, weeks=1, since=day) for hits, day in
+                     ((0, "2010-01-01"), (1, "2010-01-05"), (0, "2010-01-06")))
+    assert got["nextClose"] == dict(main=dict(tradable2010=fx, kinds=dict(FX=fx, Vol=vol)),
+                                    thin=dict(tradable2010=thin, kinds=dict(FX=thin)))
+
+
+def test_next_close_count_starts_one_session_later_and_never_bridges_a_gap():
+    values = 100 + np.cumsum(np.random.default_rng(4).normal(size=400))
+    days = np.arange("2024-01-01", "2026-01-01", dtype="datetime64[D]")
+    days = days[np.is_busday(days)][:400]
+    tape = history.measurements(history.core.Series({"id": "X", "unit": "%", "asset_class": "rates"}, days, values),
+                                unit="bp")
+    tape.clock[200:] += 1  # a missing session
+    got = history.Outcomes.at_close(tape, 2)
+    assert np.isnan(got.later[199]) and np.isnan(got.later[-1])
+    for i in (150, 198, 200, 390):
+        assert got.later[i] == pytest.approx((values[i + 3] - values[i + 1]) * 100)
 
 
 def test_bad_print_reporting_never_changes_headlines_and_ranks_after_filtering():
