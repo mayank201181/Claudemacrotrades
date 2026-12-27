@@ -171,7 +171,7 @@ def load():
                 dates = pd.to_datetime(sym['timestamp'], unit='s', utc=True)
                 dates = dates.tz_convert(sym['meta']['exchangeTimezoneName']).tz_localize(None).normalize()
                 x = pd.Series(sym['indicators']['quote'][0]['close'], index=dates).loc[:CUT]
-                rec.update(first=x.first_valid_index(), last=x.last_valid_index(), label=sym['meta'].get('shortName', key))
+                rec.update(first=x.first_valid_index(), last=x.last_valid_index(), label=sym['meta'].get('shortName', key).strip())
             receipt.append(rec)
         else:
             receipt.append(dict(key=key, source=URLS[key], label='unavailable'))
