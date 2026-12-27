@@ -17,8 +17,9 @@
 <link rel="stylesheet" href="close-health.css">
 </head>
 <body>
+<div id="sessionStatus" class="login" role="status" hidden>Checking your session…</div>
 <div id="login" class="login" hidden>
-  <form id="loginForm" class="card login-card">
+  <form id="loginForm" aria-label="Sign in" class="card login-card">
     <h1>Macro Desk</h1>
     <p class="muted">Private. Sign in with the allowed account.</p>
     <label>Email <input id="email" type="email" autocomplete="username" required></label>
@@ -27,29 +28,31 @@
       <button type="submit" class="primary">Sign in</button>
       <button type="button" id="signupBtn" class="ghost">First time? Create password</button>
     </div>
-    <p id="loginMsg" class="muted small"></p>
+    <p id="loginMsg" class="muted small" role="status"></p>
   </form>
 </div>
 
 <div id="nameGate" class="login" hidden>
-  <form id="nameForm" class="card login-card">
+  <form id="nameForm" aria-label="Name for shared access" class="card login-card">
     <h1>Macro Desk</h1>
     <p class="muted">Enter your name to open this page. You'll only be asked once on this device.</p>
     <label>Your name <input id="visitorName" maxlength="60" autocomplete="name" required></label>
+    <p id="nameMsg" role="status"></p>
     <div class="row"><button type="submit" class="primary">Open</button></div>
   </form>
 </div>
 
 <div id="codeGate" class="login" hidden>
-  <form id="codeForm" class="card login-card">
+  <form id="codeForm" aria-label="Access code" class="card login-card">
     <h1>Macro Desk</h1>
     <p class="muted">Your request has gone to Mayank. Enter the 8-character code he gives you. You'll only be asked once on this device.</p>
     <label>Code <input id="visitorCode" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" required style="letter-spacing:.3em;text-transform:uppercase"></label>
-    <div id="codeMsg" class="muted small"></div>
+    <div id="codeMsg" role="status" class="muted small"></div>
     <div class="row"><button type="submit" class="primary">Open</button></div>
   </form>
 </div>
 
+<div id="shareStatus" class="login" role="status" hidden>Checking access…</div>
 <div id="app" hidden>
   <header class="topbar">
     <div id="alertBar" class="alertbar" role="alert" hidden></div>
@@ -115,7 +118,7 @@
   <!-- Search (search.js, 25 Dec 2026): over the page, on every tab. -->
   <div id="searchBox" class="searchbox" role="dialog" aria-label="Search" hidden>
     <div class="sr-panel">
-      <form role="search"><input type="search" placeholder="Search the dashboard" aria-label="Search the dashboard" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="ghost" data-close>Close</button><div id="searchIn" class="sr-in" role="group" aria-label="Where to search"></div></form>
+      <form role="search" aria-label="Search the dashboard"><input type="search" placeholder="Search the dashboard" aria-label="Search the dashboard" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="ghost" data-close>Close</button><div id="searchIn" class="sr-in" role="group" aria-label="Where to search"></div></form>
       <div id="searchOut" aria-live="polite"></div>
       <p id="searchFoot" class="muted small"></p>
     </div>
@@ -129,9 +132,9 @@
     </div>
     <section id="view-themes">
       <div class="toolbar">
-        <button id="prevDay" class="ghost">‹</button>
-        <select id="dateSel"></select>
-        <button id="nextDay" class="ghost">›</button>
+        <button id="prevDay" aria-label="Older edition" class="ghost">‹</button>
+        <select id="dateSel" aria-label="Edition date"></select>
+        <button id="nextDay" aria-label="Newer edition" class="ghost">›</button>
         <button type="button" class="ghost small tt-about" aria-expanded="false" title="Next 48 hours, key data, the closes this page rests on, what was read" hidden>Notes &amp; data</button>
         <span id="digestMeta" class="muted small"></span>
       </div>
@@ -140,9 +143,9 @@
 
     <section id="view-feed" hidden>
       <div class="toolbar">
-        <button id="feedPrev" class="ghost">‹</button>
-        <select id="feedDate"></select>
-        <button id="feedNext" class="ghost">›</button>
+        <button id="feedPrev" aria-label="Older feed" class="ghost">‹</button>
+        <select id="feedDate" aria-label="Feed date"></select>
+        <button id="feedNext" aria-label="Newer feed" class="ghost">›</button>
         <div class="seg" id="sourceSeg"></div>
         <button type="button" class="ghost small tt-about" aria-expanded="false" title="Next 48 hours, key data, the closes this page rests on, what was read" hidden>Notes &amp; data</button>
         <span id="feedMeta" class="muted small"></span>

@@ -20,7 +20,7 @@ async function open(browser, view, answers, opts = {}) {
     window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange(){},signOut:async()=>({})},
       rpc:async(fn,args)=>{window.__calls.push({fn,args});
         if(fn==='${ACC}'||fn==='${UNL}'){const a=window.__ans[fn].shift();if(a==='THROW')return{data:null,error:{message:'not authorised'}};return{data:a,error:null};}
-        return {data:fn==='dash_share_trades'?{trades:[],tested:[],book:null}:null,error:null};}})};`;
+        return {data:fn==='dash_share_trades'?{trades:[],tested:[],book:null}:fn==='dash_share_all'&&args.p_fn==='dash_index'?{digests:[]}:null,error:null};}})};`;
   await page.route('**/*', (route) => {
     const u = new URL(route.request().url());
     if (u.hostname !== 'desk.test') return /supabase/.test(u.pathname) ? route.fulfill({ contentType: 'text/javascript', body: stub }) : route.abort();

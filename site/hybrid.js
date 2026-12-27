@@ -29,7 +29,7 @@
     if(nonce) query.set('r',String(nonce));
     const url=BASE+file+(query.size?'?'+query.toString():'');
     if (version && cache.has(url)) return cache.get(url);
-    const task=fetch(url,{cache:'no-cache',credentials:'omit'}).then(async r=>{
+    const task=(window.MacroDeskRead || fetch)(url,{cache:'no-cache',credentials:'omit'}).then(async r=>{
       if (!r.ok) throw Error('HTTP '+r.status);
       const data=await r.json();
       if (data.codec === 'gzip+base64+json') {
@@ -792,7 +792,7 @@
           save();
         }
         await paint(refreshAllowed);
-      } catch(err){if(alive())el.innerHTML='<article class="hy"><h1>Hybrid</h1>'+errorBox('Market snapshot unavailable. '+err.message)+'</article>';}
+      } catch(err){if(alive())el.innerHTML='<article class="hy"><h1>Hybrid</h1>'+errorBox('Could not load the market snapshot. Check your connection and retry.')+'</article>';}
     }
     // The scores element is shared with Countries and other tabs. Attach to its
     // replaceable child wrapper so a future render never inherits these handlers.

@@ -109,7 +109,7 @@
     const my = ++gen;
     if (!data) el.innerHTML = '<div class="muted">Loading themes…</div>';
     try { await load(deps.rpc); } catch (e) {
-      if (!data) { if (my === gen && deps.active()) el.innerHTML = `<div class="muted">Themes unavailable (${deps.esc(String(e.message || e))}).</div>`; return; }
+      if (!data) { if (my === gen && deps.active()) el.innerHTML = `<div class="muted" role="alert">Themes unavailable. Select the tab again to retry.</div>`; return; }
     }
     if (my === gen && deps.active()) draw(el, deps);
   }

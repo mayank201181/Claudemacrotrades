@@ -401,7 +401,7 @@
       el.querySelectorAll('#posOnly button').forEach((b) => (b.onclick = () => { store('posonly', b.dataset.o); draw(); }));
       el.querySelectorAll('#posSort button').forEach((b) => (b.onclick = () => { store('possort', b.dataset.s); draw(); }));
       el.querySelector('#posRefresh').onclick = () => { boardAt = 0; render(el, deps); };
-      el.querySelectorAll('tr.click[data-jump]').forEach((tr) => (tr.onclick = () => {
+      el.querySelectorAll('tr.click[data-jump]').forEach((tr) => (tr.tabIndex = 0, tr.onclick = () => {
         const id = `pos-${tr.dataset.jump}`; open.add(id);
         const r = all.find((x) => x.id === tr.dataset.jump);
         if (r && grp !== 'All' && r.grp !== grp) store('posgrp', 'All');
@@ -409,7 +409,7 @@
         draw();
         const target = el.querySelector(`tr[data-id="${CSS.escape(id)}"]`); if (target) target.scrollIntoView({ block: 'center' });
       }));
-      el.querySelectorAll('tr.click[data-series]').forEach((tr) => (tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
+      el.querySelectorAll('tr.click[data-series]').forEach((tr) => (tr.tabIndex = 0, tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
       // Fill open detail rows, fetching each series' history once.
       rows.filter((r) => open.has(`pos-${r.id}`)).forEach(async (r) => {
         const cell = el.querySelector(`#pd-${r.id.replace(/[^A-Za-z0-9_]/g, '_')}`); if (!cell) return;

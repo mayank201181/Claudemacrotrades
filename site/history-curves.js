@@ -397,7 +397,7 @@
       $('thead').innerHTML = '<tr><th>Tenor</th>' + columns.map(c => '<th>' + c.label + '</th>').join('') + '</tr>';
       $('tbody').innerHTML = legs.map((x,i) => '<tr><td>' + x.tenor + '</td>' +
         columns.map(c => '<td>' + pct(c.values[i]) + '</td>').join('') + '</tr>').join('');
-      $('tbody').querySelectorAll('tr').forEach((r,i) => { r.onclick = () => readout(i); });
+      $('tbody').querySelectorAll('tr').forEach((r,i) => { r.tabIndex = 0; r.onclick = () => readout(i); });
       readout(Math.max(0,legs.findIndex(x => x.meta.id === meta.id)));
       chart?.remove();
       chart = null;

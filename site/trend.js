@@ -126,7 +126,7 @@
   // Trend labels TL1 (spec v1, 12 Dec 2026): scripts/trendlabels on the public branch trend-data, built by the
   // "Trend labels" GitHub job after the New York close. Shown above the TM1 board, with TM1's state beside each row.
   const TL_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/labels.json';
-  const fetchLabels = () => fetch(TL_URL, { cache: 'no-cache', credentials: 'omit' })
+  const fetchLabels = () => (window.MacroDeskRead || fetch)(TL_URL, { cache: 'no-cache', credentials: 'omit' })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`labels.json ${r.status}`))));
   const TL_CLASS = [['all', 'All'], ['fx', 'FX'], ['rates', 'Rates'], ['commodities', 'Cmdty'], ['equities', 'Equity'], ['ratio', 'Ratio']];
   const tl = { sort: 'act', dir: -1, cls: 'all', win: 1, unrev: false, x4: 'any' };
@@ -308,13 +308,13 @@
       box.querySelectorAll('.tl-grid tbody tr').forEach(tr => Array.from(tr.cells).forEach((td,i) => {
         if (i) td.dataset.field = headings[i];
       }));
-      box.querySelectorAll('th.tl-th').forEach((e) => (e.onclick = () => {
+      box.querySelectorAll('th.tl-th').forEach((e) => (e.tabIndex = 0, e.onclick = () => {
         const k2 = e.dataset.k;
         if (k2 === 'dx') { if (tl.sort === 'act') { tl.sort = 'chg'; tl.dir = -1; } else if (tl.sort === 'chg' && tl.dir < 0) tl.dir = 1; else { tl.sort = 'act'; tl.dir = -1; } return draw(); }
         if (tl.sort === k2) tl.dir = -tl.dir; else { tl.sort = k2; tl.dir = k2 === 'asset' || k2 === 'mom' || k2 === 'read' ? 1 : -1; }
         draw();
       }));
-      box.querySelectorAll('b.tl-name').forEach((e) => { if (e.dataset.full !== e.dataset.short) { e.style.cursor = 'pointer'; e.onclick = () => { e.textContent = e.textContent === e.dataset.short ? e.dataset.full : e.dataset.short; }; } });
+      box.querySelectorAll('b.tl-name').forEach((e) => { if (e.dataset.full !== e.dataset.short) { e.tabIndex = 0; e.setAttribute('role', 'button'); e.style.cursor = 'pointer'; e.onclick = () => { e.textContent = e.textContent === e.dataset.short ? e.dataset.full : e.dataset.short; }; } });
       box.querySelectorAll('[data-c]').forEach((e) => (e.onclick = () => { tl.cls = e.dataset.c; draw(); }));
       box.querySelectorAll('[data-w]').forEach((e) => (e.onclick = () => { tl.win = Number(e.dataset.w); draw(); }));
       box.querySelectorAll('[data-x4]').forEach((e) => (e.onclick = () => { tl.x4 = e.dataset.x4; draw(); }));
@@ -352,7 +352,7 @@
     equities:'Indices', commodities:'Commodities', ratio:'Ratios', volatility:'Vol', other:'Other' };
   const views = { read:'Desk read', breadth:'Breadth', strength:'FX strength', divergence:'Divergence' };
   const ui = { view:'read', group:'all', search:'', order:'score', desc:true, more:false };
-  const readFile = name => fetch(TL_URL.replace('labels.json',name),{cache:'no-cache',credentials:'omit'})
+  const readFile = name => (window.MacroDeskRead || fetch)(TL_URL.replace('labels.json',name),{cache:'no-cache',credentials:'omit'})
     .then(r=>{ if (!r.ok) throw Error(name); return r.json(); });
   const signed = (x,d=1) => Number.isFinite(x) ? sgn(x,d) : '—';
   const rank = x => Number.isFinite(x) ? 'p'+num(x) : '—';
@@ -665,11 +665,11 @@
         'Actual vs implied · signed residual in ATR. A flag requires more than 2σ vs prior residuals. The fit ends before the measured move.';
       if (ui.view==='read') {
         pane.innerHTML=`<p class="dr-guide">${GRID_LEGEND}</p>`+gridHtml(list,esc,active);
-        pane.querySelectorAll('th[data-gk]').forEach(th=>th.onclick=()=>{
+        pane.querySelectorAll('th[data-gk]').forEach(th=>{ th.tabIndex=0; th.onclick=()=>{
           const k=th.dataset.gk;
           if (ui.order===k) ui.desc=!ui.desc; else { ui.order=k; ui.desc=k!=='asset'; }
           draw();
-        });
+        }; });
         return;
       }
       pane.innerHTML=`<p class="dr-guide">${legend}</p>`+(list.map(r=>stripHtml(r,doc,esc)).join('')||'<p>No matching markets in this view.</p>');
@@ -815,7 +815,7 @@
     if (!want && (window.MacroDeskCftc?.freshness || window.MacroDeskFXCarry) && window.setTimeout) reportTick();
     // Memoize only for this render. Refresh must also fetch a new H4 release.
     let h4Request;
-    const loadH4 = () => h4Request ||= fetch(H4_URL, {cache:'no-cache', credentials:'omit'})
+    const loadH4 = () => h4Request ||= (window.MacroDeskRead || fetch)(H4_URL, {cache:'no-cache', credentials:'omit'})
       .then(r => r.ok ? r.json() : null).catch(() => null);
     const draw = (d) => {
       if (!live()) return;

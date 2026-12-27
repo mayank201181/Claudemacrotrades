@@ -458,14 +458,14 @@
         });
       }
       el.querySelector('#altRefresh').onclick = () => { data = null; render(el, deps); };
-      el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
+      el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.tabIndex = 0, tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
     };
     if (data && Date.now() - dataAt < 30 * 60 * 1000) return draw();
     el.innerHTML = '<div class="muted">Loading alternative data…</div>';
-    fetch(URL_ + '?t=' + Math.floor(Date.now() / 600000), { credentials: 'omit', cache: 'no-cache' })
+    (window.MacroDeskRead || fetch)(URL_ + '?t=' + Math.floor(Date.now() / 600000), { credentials: 'omit', cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then((d) => { data = d; dataAt = Date.now(); draw(); })
-      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the alternative data: ${esc(e.message || e)}</div>`; });
+      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty" role="alert">Could not load the alternative data. Select the tab again to retry.</div>`; });
   }
 
   window.MacroDeskAlt = { render, fresh };

@@ -100,7 +100,7 @@
         if (!got || !Array.isArray(got.runs)) throw new Error('nothing stored yet');
         data = got; dataAt = Date.now();
       } catch (e) {
-        if (my === gen && deps.active()) el.innerHTML = `<div class="muted">Studies unavailable (${deps.esc(String(e.message || e))}).</div>`;
+        if (my === gen && deps.active()) el.innerHTML = `<div class="muted" role="alert">Studies unavailable. Select the tab again to retry.</div>`;
         return;
       }
     }

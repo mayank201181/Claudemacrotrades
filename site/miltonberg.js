@@ -142,11 +142,11 @@
     if (!data || Date.now() - dataAt > 10 * 60000) {
       el.innerHTML = '<div class="muted">Loading the Milton Berg model…</div>';
       try {
-        const r = await fetch(`${URL_}?t=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store' });
+        const r = await (window.MacroDeskRead || fetch)(`${URL_}?t=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store' });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         data = await r.json(); dataAt = Date.now();
       } catch (e) {
-        if (my === gen && deps.active()) el.innerHTML = `<div class="muted">Milton Berg data unavailable (${deps.esc(String(e.message || e))}).</div>`;
+        if (my === gen && deps.active()) el.innerHTML = `<div class="muted" role="alert">Milton Berg data unavailable. Select the tab again to retry.</div>`;
         return;
       }
     }

@@ -423,7 +423,7 @@
         <li>CFTC: net USD of leveraged funds and asset managers against seven G10 futures, USD bn at weekly spot.</li>
         <li>Rebuilt by a GitHub job after the New York close (about 06:40 SGT) and after the Asia close (about 18:40 SGT). The October 2026 drivers engine snapshot that failed its holdout is retired.</li>
       </ul></details>`;
-    el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
+    el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.tabIndex = 0, tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
     // The user can leave and reopen the cached view before rates arrive.
     if (cache?.d === d) cache.refreshRates = () => { if (deps.active()) showRates(el); };
@@ -444,11 +444,11 @@
     el.innerHTML = '<div class="muted">Loading…</div>';
     const bust = '?t=' + Math.floor(Date.now() / 300000);
     // Keep the dollar report independent of the Technicals response time.
-    const ratesP = window.MacroDeskRealRates && fetch(RATES_URL + bust, {credentials:'omit', cache:'no-cache'})
+    const ratesP = window.MacroDeskRealRates && (window.MacroDeskRead || fetch)(RATES_URL + bust, {credentials:'omit', cache:'no-cache'})
       .then(r => r.ok ? r.json() : null).catch(() => null);
-    const lagP = fetch(LAG_URL + bust, { credentials: 'omit', cache: 'no-cache' })
+    const lagP = (window.MacroDeskRead || fetch)(LAG_URL + bust, { credentials: 'omit', cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    fetch(URL + '?t=' + Math.floor(Date.now() / 300000), { credentials: 'omit', cache: 'no-cache' })
+    (window.MacroDeskRead || fetch)(URL + '?t=' + Math.floor(Date.now() / 300000), { credentials: 'omit', cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then((d) => lagP.then((l) => {
         if (!live()) return;
@@ -461,7 +461,7 @@
         });
         draw(el, d, deps);
       }))
-      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the live drivers: ${esc(e.message || e)}</div>`; });
+      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty" role="alert">Could not load the live drivers. Select the tab again to retry.</div>`; });
   }
 
   window.MacroDeskDrivers = { render };

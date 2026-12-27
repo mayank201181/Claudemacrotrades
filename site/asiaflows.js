@@ -23,7 +23,7 @@
   const usd = (v) => (!fin(v) ? '—' : Math.abs(v) >= 1000 ? `${v > 0 ? '+' : ''}${(v / 1000).toFixed(2)}bn` : `${v > 0 ? '+' : ''}${v && Math.abs(v) < 1 ? v.toFixed(2) : Math.round(v)}m`);
   const tone = (v) => (!fin(v) || v === 0 ? '' : v > 0 ? 'color:var(--pos)' : 'color:var(--neg)');
   async function get(file, signal) {
-    const res = await fetch(URL_ + file + '?t=' + Math.floor(Date.now() / 600000), {
+    const res = await (window.MacroDeskRead || fetch)(URL_ + file + '?t=' + Math.floor(Date.now() / 600000), {
       credentials: 'omit', cache: 'no-cache', redirect: 'error', referrerPolicy: 'no-referrer', signal,
     });
     if (!res.ok) throw Error('HTTP ' + res.status);
@@ -287,7 +287,7 @@
         choose(btn.dataset.look);
         el.querySelector('[data-look="' + look + '"]').focus({preventScroll:true});
       });
-      el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
+      el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.tabIndex = 0, tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
       // A delayed rank, publisher cutoff or lookback change can replace the original button.
       const restoreCell = btn => {
         const id = btn.closest('tr').dataset.id, cell = btn.closest('td').cellIndex;
@@ -335,7 +335,7 @@
     }).catch(() => {});
     get('asiaflows.json')
       .then((d) => { if (live()) { data = d; dataAt = Date.now(); draw(); } })
-      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load Asia flows: ${esc(e.message || e)}</div>`; });
+      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty" role="alert">Could not load Asia flows. Select the tab again to retry.</div>`; });
   }
 
   window.MacroDeskAsiaFlows = { render, fresh };

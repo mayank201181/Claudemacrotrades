@@ -81,7 +81,7 @@
       if(version&&cache.has(url))return cache.get(url);
       const options={credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer',redirect:'error'};
       if(path==='attention.json'&&AbortSignal.timeout)options.signal=AbortSignal.timeout(8000);
-      const task=fetch(url,options).then(async r=>{
+      const task=(window.MacroDeskRead || fetch)(url,options).then(async r=>{
         if(!r.ok)throw Error('HTTP '+r.status+' for '+path);const d=await r.json();
         if(version&&(d.build_id!==version||d.as_of!==idx.as_of))throw new Mixed('Publication updated. Please retry.');
         if(d.codec==='gzip+base64+json'){d.rows=await unpackChart(d);delete d.data;}return d;
@@ -490,7 +490,7 @@
         if(!panes&&list)panes=attention.subtabs?.(el,{tab:'vol',mainLabel:'Vol monitor',mount:showScanner});
         else if(panes&&!panes.attention.hidden)showScanner(panes.attention,panes.showMain);
         await paint(retry);
-      }catch(ex){if(alive()&&ticket===serial)html('<h1>Vol</h1>'+error(ex.message));}
+      }catch(ex){if(alive()&&ticket===serial)html('<h1>Vol</h1>'+error('Could not load the market snapshot. Check your connection and retry.'));}
     }
     root.addEventListener('click',ev=>{
       const b=ev.target.closest('button');if(!b||!root.contains(b))return;

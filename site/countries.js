@@ -430,7 +430,7 @@
   const HIST_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/countries-data/hist/';
   const histCache = {};
   const slug = (c) => c.toLowerCase().replace(/[^a-z]+/g, '_').replace(/^_|_$/g, '');
-  const loadHist = (c) => (histCache[c] ||= fetch(HIST_URL + slug(c) + '.json', { cache: 'no-cache' })
+  const loadHist = (c) => (histCache[c] ||= (window.MacroDeskRead || fetch)(HIST_URL + slug(c) + '.json', { cache: 'no-cache' })
     .then((x) => { if (!x.ok) throw new Error(`HTTP ${x.status}`); return x.json(); }).catch((e) => { delete histCache[c]; throw e; }));
   let histWin = '10';
   try { histWin = localStorage.getItem('md.cty.hwin') || histWin; } catch (_) {}
@@ -522,7 +522,7 @@
   function calendarHtml(d, esc) {
     const t0 = todaySgt();
     const evs = (d.cal || []).filter((e) => upcoming(e) && daysTo(e.d) <= calN && (calC === 'All' || e.c === calC || (calC === 'Central banks' && e.k === 'cb')));
-    const tools = `<div class="cal-tools"><select id="calC">${['All', 'Central banks', ...COUNTRIES].map((c) => `<option${c === calC ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+    const tools = `<div class="cal-tools"><select id="calC" aria-label="Calendar country or group">${['All', 'Central banks', ...COUNTRIES].map((c) => `<option${c === calC ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
       <div class="seg" id="calN">${[7, 14, 30, 90].map((n) => `<button data-n="${n}" class="${n === calN ? 'active' : ''}">${n}d</button>`).join('')}</div>
       <span class="small muted">${evs.length} events · times SGT · * usual release time, untimed dates local</span></div>`;
     if (!d.cal) return tools + '<div class="card empty">The calendar arrives with the next daily run.</div>';
@@ -538,7 +538,7 @@
   const refreshMs = 5 * 60e3;
   async function load() {
     if (data && !failed && checkedDay === todaySgt() && Date.now() - checkedAt < refreshMs) return data;
-    if (!loading) loading = fetch(URL, { cache: 'no-cache' }).then((x) => { if (!x.ok) throw new Error(`HTTP ${x.status}`); return x.json(); })
+    if (!loading) loading = (window.MacroDeskRead || fetch)(URL, { cache: 'no-cache' }).then((x) => { if (!x.ok) throw new Error(`HTTP ${x.status}`); return x.json(); })
       .then((j) => {
         if (!j || !j.as_of || !Array.isArray(j.rows) || !j.rows.length) throw new Error('Missing country data');
         if (data && (j.as_of < data.as_of || (j.fetch_utc && data.fetch_utc && j.fetch_utc < data.fetch_utc)))
@@ -564,7 +564,7 @@
     el.innerHTML = '<div class="empty">Loading…</div>';
     let d;
     try { d = await load(); } catch (e) {
-      if (my === gen && active()) el.innerHTML = `<div class="empty">Countries data not available yet (${esc(String(e.message || e))}). It is written each morning at 05:40 SGT.</div>`;
+      if (my === gen && active()) el.innerHTML = `<div class="empty" role="alert">Could not load Countries. Select the tab again to retry.</div>`;
       return;
     }
     if (my !== gen || !active()) return;
@@ -576,7 +576,7 @@
       const head = `<div data-attention></div><div class="toolbar"><div class="seg" id="ctyView"><button data-v="country" class="${view === 'country' ? 'active' : ''}">By country</button>
         <button data-v="indicator" class="${view === 'indicator' ? 'active' : ''}">By indicator</button>
         <button data-v="calendar" class="${view === 'calendar' ? 'active' : ''}">Calendar</button></div>
-        ${view === 'indicator' ? `<select id="ctyInd">${BLOCKS.map(([b, n]) => `<optgroup label="${esc(n)}">${indicators.filter((i) => !HIDE.has(i) && d.rows.some((r) => displayIndicator(r) === i && r.b === b))
+        ${view === 'indicator' ? `<select id="ctyInd" aria-label="Indicator">${BLOCKS.map(([b, n]) => `<optgroup label="${esc(n)}">${indicators.filter((i) => !HIDE.has(i) && d.rows.some((r) => displayIndicator(r) === i && r.b === b))
           .map((i) => `<option value="${esc(i)}"${i === ind ? ' selected' : ''}>${esc(lbl(i))}</option>`).join('')}</optgroup>`).join('')}</select>` : ''}
         <div class="seg" id="ctyWin" title="Percentile window">${WINS.map((w) => `<button data-w="${w}" class="${w === win ? 'active' : ''}">${w}y</button>`).join('')}</div>
         <span class="small muted">as of ${esc(d.as_of)} · ${d.ok} of ${d.total} lines fetched · ${d.rows.filter(sessionWarning).length} daily alerts
@@ -616,7 +616,7 @@
         if (x.open) openBlocks.add(x.dataset.b); else openBlocks.delete(x.dataset.b);
         try { localStorage.setItem('md.cty.open', JSON.stringify([...openBlocks])); } catch (_) {}
       }));
-      el.querySelectorAll('.cty-row').forEach((row) => (row.onclick = (event) => {
+      el.querySelectorAll('.cty-row').forEach((row) => (row.tabIndex = 0, row.onclick = (event) => {
         if (event?.target?.closest?.('a')) return;
         const nx = row.nextElementSibling;
         if (nx && nx.classList.contains('cty-more')) { nx.remove(); return; }
