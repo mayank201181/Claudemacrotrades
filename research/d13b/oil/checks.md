@@ -2,7 +2,7 @@
 | 1 | Frozen rule and dated attacks | partial | [78 weekends](attacks.csv), 37 precise clocks, 41 date-level reports. D13 9/10 vs 26/55 replicated. |
 | 1 | Named WTI | partial | [First trade minute](../wti_named.csv) where delivery and three settlements could be checked. The [directly named archive](../wti_crosscheck.csv) agrees on all 27 overlapping openings. Some expired contracts and later marks are missing. |
 | 1 | Ceasefire and peace mirror | partial | [43 reports](ceasefires.csv), two eligible gaps. Broader archive dates lack publication times. |
-| 1 | Weekday overnight attacks | partial | [51 nights](weekday_reports.csv) in 2026, six eligible. UKMTO publication and first full hourly bar, without a complete global wire history. |
+| 1 | Weekday overnight attacks | partial | [51 nights](weekday_reports.csv) in 2026, six eligible. A [separate 2007–09 screen](wire_design.md) prices 13/23 nights, three qualify at the hour. Incomplete wire and trade coverage. |
 | 1 | Heating oil | done | HO front with month-end exclusion, HOF27 robustness and [individual paths](paths.csv). |
 | 1 | First trade and timing bias | partial | [ICE 2019 and 18:00 hourly comparisons](opening_check.csv). Full ICE tape unavailable. WTI first positive-volume minute checked separately. |
 | 1 | Raw and search-adjusted shuffles | done | 100,000 raw, 20,000 joint [oil searches](search_family.csv), second 100,000 and full-topic bound. A further 20,000 draws covered [all 2,425 archived rows](search_replay.csv). Consecutive July weekends grouped. |

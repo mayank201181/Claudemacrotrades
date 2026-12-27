@@ -16,7 +16,7 @@ The [task file](../../astra_tasks/D13b_confirm_2026-12-27.md) was read after fet
 
 - `ddb09f3` fixed the rules, linked dates, direction tests and grading. `5aea244` implemented Benjamini–Hochberg. `204e6fe` fixed the named WTI test. `06996dc` committed the three analyses before their outcomes.
 - `879f1f1` recorded item 1 first. The TTF input reader then needed a date-format fix for Gassco timestamps with and without fractional seconds, committed as `8e27195` before rerunning.
-- Later checks were committed before their own execution and kept separate from the original grade. These include the second named WTI archive, all 2,425 original oil search rows, direct ICE gas histories, dated nickel prices, calendar-implied contract bridges and reconstructed equity sessions. A later edit strips whitespace from a fund name in the source manifest.
+- Later checks were committed before their own execution and kept separate from the original grade. These include the second named WTI archive, all 2,425 original oil search rows, direct ICE gas histories, dated nickel prices, calendar-implied contract bridges and reconstructed equity sessions. The [weekday archive check](oil/wire_design.md) uses report keys and code fixed in `7afa5e7`. A later edit strips whitespace from a fund name in the source manifest.
 - The original search inputs are [D13 at 5205a4d](https://github.com/mayank201181/Claudemacrotrades/tree/5205a4d9ca2bd47aacc48511af12c3b03ad902cf/research/d13) and [C33 at b10de2c](https://github.com/mayank201181/Claudemacrotrades/tree/b10de2c4b4a95db5ecc7ab7349a35f8b288a5fba/research/c33). The scripts read those objects with `git show`. No source branch needs to be checked out or written.
 
 ## Check the saved results offline
@@ -29,7 +29,7 @@ python -B research/d13b/verify.py
 
 ## Reproduce the calculations
 
-Use a Python 3.12 environment with [these dependencies](requirements.txt). The historical D13 and C33 Git objects must be present locally. Missing objects can be fetched from origin with the first command. For an existing environment with a separate calendar interpreter, set `CALENDAR_PYTHON` to that executable. A full replay uses public internet access and local, ignored caches. The WTI audit downloads three identified Git LFS objects and checks their SHA-256 values.
+Use a Python 3.12 environment with [these dependencies](requirements.txt). The historical D13 and C33 Git objects must be present locally. Missing objects can be fetched from origin with the first command. For an existing environment with a separate calendar interpreter, set `CALENDAR_PYTHON` to that executable. A full replay uses public internet access and local, ignored caches. The WTI audit downloads three identified Git LFS objects and checks their SHA-256 values. The historical weekday supplement downloads a 466 MB news archive, checks its hash and reads it as inert bytes.
 
 ```sh
 git fetch --no-tags origin 5205a4d9ca2bd47aacc48511af12c3b03ad902cf b10de2c4b4a95db5ecc7ab7349a35f8b288a5fba
@@ -42,6 +42,7 @@ python -B oil/oil.py
 python -B oil/price_checks.py
 python -B oil/replay_inputs.py
 python -B oil/search_replay.py
+python -B oil/wire_history.py
 python -B oil/verify.py
 python -B gas/inputs.py
 python -B gas/run.py

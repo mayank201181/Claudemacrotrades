@@ -4,10 +4,9 @@ The Reuters archive is read as inert bytes only. Validate hand-screened keys
 against the source. Do not store headline text or raw price files in Git.
 """
 import csv
-from datetime import datetime, timedelta
+from datetime import datetime
 from hashlib import file_digest, sha256
 import io
-from pathlib import Path
 import re
 import tarfile
 import urllib.request
@@ -213,7 +212,7 @@ def run():
         frame.to_csv(OIL/(name+'.csv'), index=False, float_format='%.9g')
     print(obs.groupby(['clock', 'status']).size())
     for clock, group in obs[obs.status == 'ok'].groupby('clock'):
-        print(clock, len(group), group[['hit1', 'hit', 'quote_hit']].sum().to_dict(),
+        print(clock, len(group), group[['hit1', 'hit', 'quote_hit']].astype(int).sum().to_dict(),
               'matched rate', (group.control_hits/group.control_n).mean())
 
 

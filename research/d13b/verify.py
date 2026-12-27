@@ -168,6 +168,46 @@ def check_oil():
     assert len(set((r['clock'],r['cut'],r['end'],r['retention']) for r in grid))==len(grid)==96
 
 
+def check_wire_history():
+    news = read('oil/wire_selection')
+    obs, controls = read('oil/wire_paths'), read('oil/wire_controls')
+    assert len(news) == 23 and len(obs) == 46
+    ids = {r['story_id'] for r in news}
+    assert all({r['story_id'] for r in obs if r['clock'] == c} == ids for c in ('minute', 'hour'))
+    matched = defaultdict(list)
+    for r in controls:
+        matched[r['clock'], r['matched_session']].append(r)
+        assert r['session'] not in {x['session'] for x in obs}
+    for r in obs + controls:
+        if not r['entry_quote']:
+            assert not r['hit']
+            continue
+        gap = float(r['entry_quote']) - float(r['prior_quote'])
+        close(r['gap_usd'], gap)
+        close(r['gap_pct'], 100*gap/float(r['prior']))
+        assert r['scheduled_roll'] == '0' and 0 <= int(r['delay_min']) <= 5
+        if 'adverse' in r:
+            assert float(r['adverse']) <= 0 <= float(r['favourable'])
+            for name in ('adverse', 'favourable'):
+                close(r[name], float(r[name+'_adr'])*float(r['adr']))
+        if r['status'] == 'below 1%':
+            assert float(r['gap_pct']) < 1
+            continue
+        assert r['status'] == 'ok' and float(r['gap_pct']) >= 1
+        for d, name in [('d1','hit1'), ('d2','hit')]:
+            assert yes(r[name]) == (float(r[d])-float(r['prior']) >= gap/2-1e-8)
+        assert yes(r['quote_hit']) == (float(r['d2_quote'])-float(r['prior_quote']) >= gap/2-1e-8)
+        if 'control_n' in r:
+            pool = matched[r['clock'],r['session']]
+            assert len(pool) == int(r['control_n'])
+            assert sum(yes(v['hit']) for v in pool) == int(r['control_hits'])
+            assert all(v['target_ny'][11:] == r['target_ny'][11:] for v in pool)
+    for clock, counts in [('minute',(1,1,1)), ('hour',(3,1,2))]:
+        cohort = [r for r in obs if r['clock']==clock and r['status']=='ok']
+        assert (len(cohort),sum(yes(r['hit']) for r in cohort),
+                sum(yes(r['quote_hit']) for r in cohort)) == counts
+
+
 def check_gas():
     s, a = obj('gas/stats'),obj('gas/audit')
     assert s['shuffles']>=10000
@@ -307,7 +347,7 @@ if __name__=='__main__':
     args.add_argument('--ledgers',action='store_true',help='Skip final document validation')
     if not __debug__:
         raise RuntimeError('Run without -O to keep assertions active')
-    for test in (check_protocol,check_wti,check_oil,check_gas,check_equity):
+    for test in (check_protocol,check_wti,check_oil,check_wire_history,check_gas,check_equity):
         test()
         print(test.__name__, 'passed')
     if not args.parse_args().ledgers:

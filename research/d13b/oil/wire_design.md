@@ -1,9 +1,24 @@
 # Item 1 · Earlier weekday attack reports
 
-This is a separate coverage check on the weekday test. No change to the D13 weekend rule, the 2026 UKMTO result, the four votes, shuffles or grading. The daily and hourly results above were already known when this check was designed.
+This is a separate coverage check on the weekday test. No change to the D13 weekend rule, the 2026 UKMTO result, the four votes, shuffles or grading. The original daily and hourly results were already known when this check was designed.
 
 - Inspect [the C33 Reuters mirror](https://github.com/mike0sv/Reuters-full-data-set/tree/f364f74ff3ac1652f16ac9127405684d000230b7/data) for January 2007 through October 2009. Restrict to explicit EST or EDT timestamps consistent with New York. Ignore records labelled UTC because the historical archive changes clock conventions. Use public story identifiers and one-based record numbers. The binary archive is scanned as text. No deserialization.
 - [Fixed list](wire_selection.csv) before matching to prices. Take the earliest located explicit report of an attack, sabotage or attempted armed attack on an oil pipeline, well, field, rig or tanker, after 14:30 Mon–Thu and before 09:00 the next day New York. A claim suffices. The first record in this screen need not be the first global report. The code preserves the keyword filter, followed by manual reading to remove repeats, threats, seizures alone, accidents, gas-only or unspecified lines, unspecified facilities, explosions without an attack indication and follow-ups to an already reported blast. For example, exclude the November 2007 Forcados blast followed by a later attack description, and the repeated September 2007 Iraq story first seen on Sunday.
 - Take the D13 UKOIL minute archive. First positive-volume valid quote from the minute **after** the timestamp or 18:00 NY if later. Also apply the original next-full-hour rule on the same tape. Require the mark within five minutes of the target. At each 14:30 NY close require a quote in the last three completed minutes as in D13. Use the CO1 ranked front closing proxy, verified against the D13 historical daily series to the cent at both ends and intervening sessions. Reject scheduled C33 rolls, missing sessions and year changes. Show any year-turn case in two parts. No synthetic substitution across deliveries.
 - A screen quote can carry a basis to nearby futures. Measure its dollar change since the prior 14:30 mark, add that change to the prior CO1 close, then test the 1% threshold against that close and half retention using CO1 at D+2. Report D+1 and the same-screen D+2 check separately. The latter tests the move from the same prior quote with the same dollar gap. Show extremes after entry through D+2 from the minute screen in dollars per barrel and trailing 20 daily Brent ranges. These are observed quote bounds. There is no trade or official first print claim.
 - Keep the earliest non-overlapping eligible path at each clock. For each qualifying observation show the hit rate on non-selected gap nights at that exact NY target time, pooled over the study period and requiring archived news dates on both sides. Average these rates across selected observations. No test of statistical significance on this small, manually screened supplement.
+
+
+## Data and interpretation
+
+[Reuters snapshot](https://codeload.github.com/mike0sv/Reuters-full-data-set/tar.gz/f364f74ff3ac1652f16ac9127405684d000230b7) retrieved 27 December 2026 at 02:17 UTC, 465,773,370 bytes, SHA-256 `f96766648ef0eff522259a27f82354fc8b7d8611fb69da5321b087332903f1fa`. The [minute archive](search_sources.csv) and [CO1 daily archive](price_check_sources.csv) are separate sources. See [paths](wire_paths.csv) and [control nights](wire_controls.csv). The [calculation](wire_history.py) checks the archive, record IDs and timestamps before joining prices.
+
+| NY session | Report time | First minute gap | Next hour gap | CO1 kept D+2 at hour | Screen kept D+2 at hour |
+|---|---:|---:|---:|---:|---:|
+| 27 Mar 2008 | 05:18 | +0.52% | +1.24% | −285.4% | −295.4% |
+| 17 Sep 2008 | 05:54 | +2.36% | +2.25% | +517.7% | +501.2% |
+| 21 Apr 2009 | 04:11 | +0.34% | +1.06% | +47.3% | +79.7% |
+
+Of 23 selected nights, 13 can be measured on both clocks. Five lack a timely entry, three lack at least one 14:30 quote, one crosses a scheduled roll and one is Christmas. On both clocks the only CO1 success at D+1 and D+2 was 17 September 2008. That week also included the global financial crisis. The move cannot be attributed to the Nigerian claim.
+
+At the next full hour, 1/3 versus an average control rate of 57.9%. Two observations use the same 06:00 pool (47/81) and the third uses the 05:00 pool (38/66). At the first minute, 1/1 against 47/79. The hour on 21 April leaves $0.25 of a $0.528 gap using CO1. The screen shows $0.421 left. That one discrepancy changes the hourly numerator from one to two. The earlier archive gives little independent support. Missing observations, a shifting quote basis and simultaneous news matter more than the point estimate.
