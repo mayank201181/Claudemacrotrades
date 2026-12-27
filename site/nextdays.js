@@ -25,9 +25,11 @@
   const fmt = (o, zone) => new Intl.DateTimeFormat('en-GB', {...o, timeZone: zone});
   const CLOCK = fmt({weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}, 'Asia/Singapore');
   const DATE = fmt({weekday: 'short', day: 'numeric', month: 'short'}, 'UTC'), SHORT = fmt({day: 'numeric', month: 'short'}, 'UTC');
-  const when = utc => CLOCK.format(new Date(utc)).replace(/,/g, '') + ' SGT';
   const date = d => DATE.format(new Date(d)).replace(/,/g, '');
   const short = d => SHORT.format(new Date(d));
+  const meetingDay = (utc, kind) => kind === 'OPEC' && new Date(utc).getUTCMinutes() === 59;
+  const when = (utc, kind) => meetingDay(utc, kind)
+    ? date(utc) + ', meeting date only' : CLOCK.format(new Date(utc)).replace(/,/g, '') + ' SGT';
   const move = (v, unit) => unit === 'bp' ? v.toFixed(1) + 'bp' : v.toFixed(2) + '%';
   const names = list => list.join(', ').replace(/, ([^,]*)$/, ' and $1');
   const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
@@ -102,9 +104,36 @@
   const season = s => s?.strong ? `Season, counted from this event: over the 5 sessions ${short(s.start)} to ${short(s.end)} it rose in ` +
     `${s.up} of the past ${s.n} years, median ${s.median > 0 ? '+' : ''}${s.median.toFixed(s.unit === 'bp' ? 1 : 2)}${s.unit}` : '';
 
-  function market(m, d) {
+  // Only the 92 studied releases have a history file. Keep the rest as plain text.
+  function past(e, label, marketId) {
+    const b = node('button', label ? 'nd-past small' : 'nd-link', label || e.name);
+    b.type = 'button';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.onclick = async () => {
+      if (b.ariaBusy === 'true') return;
+      b.ariaBusy = 'true';
+      const notice = b.parentElement.querySelector('.nd-notice');
+      notice?.remove();
+      try {
+        const {open} = await import('./nextdays-history.js');
+        if (!b.isConnected || document.querySelector('.nd-sheet')) return;
+        open({button: b, event: e, marketId}, {node, seg, when, base: URL_});
+      } catch {
+        const error = node('span', 'nd-notice small warn', 'Past releases did not load. Select again to retry.');
+        error.setAttribute('role', 'status');
+        b.after(error);
+      } finally { b.removeAttribute('aria-busy'); }
+    };
+    return b;
+  }
+
+  function market(m, d, e) {
     const now = d.markets[m.m], row = node('div', 'nd-market'), who = node('div'), size = node('div'), facts = node('div');
-    who.append(node('b', '', now?.name || m.m));
+    const link = past(e, null, m.m);
+    link.textContent = now?.name || m.m;
+    link.setAttribute('aria-label', link.textContent + ' past releases for ' + e.name);
+    who.append(link);
+    row.onclick = ev => { if (!link.contains(ev.target)) link.click(); };
     if (now) who.append(node('div', now.late ? 'small warn' : 'small muted', `close of ${date(now.last)}` + (now.late ? `, stale by ${many(now.late, 'session')}` : '')));
     const bar = node('div', 'nd-bar'), fill = node('i'), mid = node('u');
     fill.style.width = Math.min(100, m.est * 50) + '%';
@@ -127,13 +156,15 @@
   function event(e, d) {
     const box = node('section', 'nd-event'), head = node('div', 'nd-head');
     box.dataset.id = e.id + '/' + e.utc;
-    head.append(node('span', 'nd-when', when(e.utc)), node('h3', '', e.name), node('span', 'pill nd-' + e.tier, TIER[e.tier]));
+    const title = node('h3');
+    title.append(past(e));
+    head.append(node('span', 'nd-when', when(e.utc, e.id)), title, past(e, 'Past releases'), node('span', 'pill nd-' + e.tier, TIER[e.tier]));
     if (at(e) <= Date.now()) head.append(node('span', 'small warn', 'already out'));
     if (e.estimated) head.append(node('span', 'small warn', 'date estimated from past releases'));
     head.append(node('span', 'small muted', [e.cons && 'consensus ' + e.cons, e.prev && 'previous ' + e.prev].filter(Boolean).join(', ') || 'no consensus published'));
     box.append(head);
-    if (Array.isArray(e.also) && e.also.length) box.append(node('p', 'small warn', `Another calendar has it on ${names(e.also.map(u => when(u)))}.`));
-    for (const m of e.markets) box.append(market(m, d));
+    if (Array.isArray(e.also) && e.also.length) box.append(node('p', 'small warn', `Another calendar has it on ${names(e.also.map(u => when(u, e.id)))}.`));
+    for (const m of e.markets) box.append(market(m, d, e));
     return box;
   }
 
@@ -189,7 +220,7 @@
     box.replaceChildren(bar, chips, lead);
     const next = !clear.length && d.events.filter(e => e.tier !== 'none' && picked(e.country) && at(e) > Date.now() && !inSpan.includes(e) &&
       (shown.length ? e.tier === 'clear' : true)).sort(byTime)[0];
-    if (next) box.append(node('p', '', `The next ${shown.length ? 'clear mover' : 'one that does'}: ${next.name}, ${when(next.utc)}.`));
+    if (next) box.append(node('p', '', `The next ${shown.length ? 'clear mover' : 'one that does'}: ${next.name}, ${when(next.utc, next.id)}.`));
     box.append(node('p', 'small muted', `${ui.span} business days: ${date(days[0])}${days.length > 2 ? ' to ' : ' and '}${date(days.at(-1))}, until the New York close (${when(end)}). ` +
       'Weekends, Christmas Day and New Year\'s Day are not counted; a holiday in one country is. Releases on those days still show.'));
     const shutLine = closed(d, days.at(-1));
@@ -199,8 +230,12 @@
       if (quiet.length) {
         f.append(node('p', 'small muted', 'Tested, no clear reaction in the past:'));
         const ul = node('ul');
-        for (const e of quiet) ul.append(node('li', '', `${when(e.utc)}: ${e.name}${e.cons ? ', consensus ' + e.cons : ''}${e.estimated ? ' (date estimated)' : ''}` +
-          (e.also?.length ? ` (another calendar has ${names(e.also.map(u => when(u)))})` : '')));
+        for (const e of quiet) {
+          const li = node('li');
+          li.append(when(e.utc, e.id) + ': ', past(e), e.cons ? ', consensus ' + e.cons : '', e.estimated ? ' (date estimated)' : '',
+            e.also?.length ? ` (another calendar has ${names(e.also.map(u => when(u, e.id)))})` : '');
+          ul.append(li);
+        }
         f.append(ul);
       }
       if (rest.length) {
@@ -251,8 +286,9 @@
   // Search: every coming release of the file with its date; a tap opens Watch on Next 2 days with that release in view.
   async function list(go) {
     const d = await load(), old = (Date.now() - Date.parse(d.built_at)) / HOUR > MAX_HOURS ? ` · STALE, built ${when(d.built_at)}` : '';
-    const hit = (e, more) => ({d: new Date(at(e) + 8 * HOUR).toISOString().slice(0, 10), from: 'Next 2 days', words: `${e.name} ${e.country}`,
-      text: `${e.allday ? date(e.allday) : when(e.utc)} · ${e.country === 'Global' || e.name.startsWith(e.country) ? '' : e.country + ', '}${e.name}${e.cons ? ', consensus ' + e.cons : ''}${more}${old}`,
+    const hit = (e, more) => ({d: meetingDay(e.utc, e.id) ? e.utc.slice(0, 10) : new Date(at(e) + 8 * HOUR).toISOString().slice(0, 10),
+      from: 'Next 2 days', words: `${e.name} ${e.country}`,
+      text: `${e.allday ? date(e.allday) : when(e.utc, e.id)} · ${e.country === 'Global' || e.name.startsWith(e.country) ? '' : e.country + ', '}${e.name}${e.cons ? ', consensus ' + e.cons : ''}${more}${old}`,
       go: () => { ui.who.clear(); if (at(e) > reach(2).end) ui.span = 5; if (!RANK[e.tier]) ui.folds.add('rest'); go(); }});
     return [...d.events.filter(e => at(e) > Date.now() - OUT).map(e => hit(e, ` · ${TIER[e.tier]}` +
       (e.tier === 'none' ? '' : ': ' + e.markets.map(m => `${d.markets[m.m]?.name || m.m} ${m.est.toFixed(1)}x`).join(', ')))),
