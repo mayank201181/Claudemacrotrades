@@ -425,3 +425,113 @@ def test_public_replay_adjusts_only_funds_and_rejects_monthly_or_conflicting_row
     for bad in (yahoo("EEM", days, [1, 2, 3], "1mo"), yahoo("EEM", days[[0, 0]], [1, 2]), yahoo("X", days, [1, 2, 3])):
         with pytest.raises(ValueError):
             public_closes(["EEM"], lambda url: bad)
+
+
+# Reproducible public experiment. Only called explicitly, outside the daily publishing job.
+def public_tapes(data):
+    from seasonality.moves_rolls import switches
+
+    for sid, (group, calendar, _) in PUBLIC_MARKETS.items():
+        if sid + "_d" not in data:
+            continue
+        unit = {"Rates": "%", "Vol": "vol_pt"}.get(group, "price")
+        series = core.Series(dict(id=sid, asset_class=group, unit=unit), data[sid + "_d"], data[sid + "_c"])
+        # A nonpositive historical oil print cannot turn the whole series into point differences.
+        rolls = switches(sid, series.d) if group == "Commodities" else set()
+        yield sid, moves_history.measurements(series, calendar, unit="%" if unit == "price" else series.label,
+                                              rolls=rolls)
+
+
+def shifted_dates(days, trial):
+    """Common rotations of four 13-week blocks per 52 weeks. All venues and both k use one calendar."""
+    offset = (days - np.datetime64("1900-01-01")).astype(int)
+    year, within = divmod(offset, 364)
+    rotations = np.random.default_rng(20261227 + trial).integers(1, 4, size=int(year.max()) + 1)
+    donor = year * 364 + (within + 91 * rotations[year]) % 364
+    i = np.minimum(offset.searchsorted(donor), len(days) - 1)
+    return np.where(offset[i] == donor, i, -1)  # No forward fill over a holiday or a missing close.
+
+
+def test_shift_keeps_common_dates_weekdays_and_missing_donors():
+    days = np.arange("1998-01-01", "2026-01-01", dtype="datetime64[D]")
+    days = days[np.is_busday(days)]
+    for trial in range(5):
+        i = shifted_dates(days, trial)
+        ok = i >= 0
+        assert np.all(np.isin(abs(days[i[ok]] - days[ok]).astype(int), [91, 182, 273]))
+        assert len(set(i[ok])) == ok.sum()
+        struck = np.delete(days, np.arange(0, len(days), 17))
+        j = shifted_dates(struck, trial)
+        expected = days[i[days.searchsorted(struck)]]
+        assert np.all(struck[j[j >= 0]] == expected[j >= 0])
+        assert np.any((j < 0) & (i[days.searchsorted(struck)] >= 0))
+
+
+def replay(tapes, *, rule=moves_history.Rule(), lengths=(2, 5), shift=None, favorite=False):
+    """Every issued card, withheld scores counted separately, and when each list could first exist."""
+    from collections import Counter
+
+    rows, starts, missed = [], {}, Counter()
+    for sid, tape in tapes.items():
+        donor = None if shift is None else shifted_dates(tape.days, shift)
+        for k in lengths:
+            outcomes = moves_history.Outcomes.at_close(tape, k, shifted=donor)
+            for card in moves_history.scan(tape, k, rule=rule, outcomes=outcomes, starts=starts):
+                scored = moves_history.score(sid, PUBLIC_MARKETS[sid][0], tape, card, outcomes, favorite=favorite)
+                if scored:
+                    rows.append(scored)
+                else:
+                    missed[card.tier, card.age == 1] += 1
+    return rows, starts, missed
+
+
+def shift_control(tapes, trials=200):
+    """Refit and reissue on each shifted panel. Include both lists, full history and modern tradables."""
+    results = {}
+    for trial in range(trials):
+        rows, _, _ = replay(tapes, shift=trial)
+        for tier in ("main", "thin"):
+            for modern in (False, True):
+                sample = [r for r in rows if r.first and r.tier == tier
+                          and (not modern or (r.group != "Vol" and r.date >= "2010-01-01"))]
+                n = len(sample)
+                hits = sum(r.hit for r in sample)
+                normal = sum(r.normal for r in sample)
+                results.setdefault((tier, modern), []).append([n, hits / n, (hits - normal) / n])
+    return results
+
+
+def fixed_grid(tapes):
+    """All 81 cells, no choice based on performance. The same replay supplies the 2016 split."""
+    from itertools import product
+
+    end = max(str(t.days[-1]) for t in tapes.values())
+    for floor, minimum, share, k in product((2, 2.5, 3), (20, 30, 50), (65, 70, 75), (1, 2, 5)):
+        rule = moves_history.Rule(floor, minimum, share)
+        scored, starts, _ = replay(tapes, rule=rule, lengths=(k,))
+        main = [r for r in scored if r.tier == "main" and r.first]
+        start = starts.get("main", end)
+        yield (floor, minimum, share, k), {
+            "all": moves_history.summary(main, start, end),
+            "before": moves_history.summary([r for r in main if r.date < "2016"], start, "2015-12-31", draws=0),
+            "after": moves_history.summary([r for r in main if r.date >= "2016"], "2016-01-01", end, draws=0),
+            "modern": moves_history.summary([r for r in main if r.date >= "2010" and r.group != "Vol"],
+                                            "2010-01-01", end, draws=0),
+        }
+
+
+def omit_past_givebacks(tapes):
+    """Sensitivity only. Remove completed suspect comparisons, leaving today's eligibility and normal intact."""
+    from dataclasses import replace
+
+    for sid, tape in tapes.items():
+        for k in (2, 5):
+            actual = moves_history.Outcomes.at_close(tape, k)
+            for h, window in tape.windows.items():
+                bad = moves_history.giveback(window.move, tape.forward[1], tape.unit)
+                # Past k is complete, so even the next-day check on a comparison is observable.
+                past = replace(actual, move=np.where(bad, np.nan, actual.move))
+                for card in moves_history.scan(replace(tape, windows={h: window}), k, outcomes=past):
+                    scored = moves_history.score(sid, PUBLIC_MARKETS[sid][0], tape, card, actual)
+                    if scored:
+                        yield scored
