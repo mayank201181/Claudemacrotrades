@@ -117,18 +117,19 @@ async function renderer(browser,width,clock,reuse){
   if(reuse)renderers.set(key,slot);
   return slot;
 }
-async function open(browser,width,{signed=true,view='',start='',clock=false,bundle=false,fault=()=>'',annotate=(n,b)=>b,init,expired=false}={}) {
+async function open(browser,width,{signed=true,searchTab=false,view='',start='',clock=false,bundle=false,fault=()=>'',annotate=(n,b)=>b,init,expired=false}={}) {
   const reuse=!!process.env.REUSE&&bundle&&!init;
   const slot=await renderer(browser,width,clock,reuse);
   const {p,ctx}=slot,calls=[],errors=[],miss=[],state={},held=[],ctxState={};
-  const seed=({signed,start,expired,s})=>{
+  const seed=({signed,start,searchTab,expired,s})=>{
+    if(searchTab)localStorage.setItem("searchIn","tab");
     if(signed && !sessionStorage['started']){
       if(expired)s.expires_at=1;
       localStorage.setItem('sb-desk-auth-token',JSON.stringify(s));sessionStorage['started']=1;
     }
     if(start)localStorage.setItem('tab',start);
   };
-  const seeded={signed,start,expired,s:session()};
+  const seeded={signed,start,searchTab,expired,s:session()};
   if(reuse){
     // A real navigation disposes the previous page, its listeners, timers and module caches.
     // Routing disables the browser HTTP cache. The lab never loads an external page.

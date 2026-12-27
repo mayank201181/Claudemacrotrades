@@ -6,6 +6,17 @@ module.exports=function exercise(width,app,presses){
   const baseline=JSON.parse(fs.readFileSync(path.join(out,'walk-'+width+'-ok.json')));
   const pathKeys=new Set(baseline.results.map(x=>x.key));
   const done=new Set();
+  // One optional last pass prioritises controls never reached by either width's
+  // activation sweep. Leave the initial delegated row intact for a cached retry.
+  if(process.env.REMAIN){
+    for(const label of ['walk','press','revisit'])for(const w of [390,1280]){
+      const file=path.join(out,label+'-'+w+'-ok.json');
+      if(!fs.existsSync(file))continue;
+      const prev=JSON.parse(fs.readFileSync(file));
+      for(const event of prev.results)if(event.key)done.add(event.key);
+      for(const event of prev.presses||[])done.add(event.ref);
+    }
+  }
   const excluded=x=>x.tag==='a'||x.id==='signout'||x.tag==='form'||x.id==='searchBtn'||
     x.origin.startsWith('index.html:118:')||x.origin.startsWith('search.js:')||
     x.data.some(([k])=>['acc','tab','group','tcReload','hit','tabGo','gtGo','own','go','deskAsset'].includes(k));
@@ -36,6 +47,7 @@ module.exports=function exercise(width,app,presses){
     return {focused:true,keyPressed:key,...first,...second};
   }
   return async function measure(rows,tab,step){
+    if(process.env.REMAIN&&tab==='technicals'&&step==='open')return;
     for(const x of rows.sort((a,b)=>priority(a)-priority(b))){
       const ref=x.branch;
       if(x.disabled||done.has(ref)||pathKeys.has(ref)||excluded(x))continue;

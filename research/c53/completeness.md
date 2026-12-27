@@ -69,16 +69,16 @@ Start with [the four ingest faults](summary.md). Supporting detail is in [the cl
 | Brief item | Result | Evidence |
 |---|---|---|
 | Walk tabs, subviews, gates and share views at 390 and 1280 px, then match to code | Done | All 31 primary entries, 12 share routes and two signed-in shortcuts. First walks had 237 and 244 checkpoints. See [route counts](#counting-controls) below |
-| Catalogue all kinds of control, one row per distinct choice | Partial | [CSV](buttons.csv) covers 584 source sites and 1,541 choices. 64 choices were found only in code. Conditional runtime values can add destinations |
-| Verify activation, a real destination, and repeat behaviour for each | Partial | 997 direct actions, 259 activated twice in the walks. 245 visible without activation, 51 disabled, 37 with effect unconfirmed. Additional gate checks below |
-| Internal, external and robot-blocked targets | Partial | No missing known internal target. Single HEAD per 95 unique public links. 15 responded, 80 inconclusive, 4 other destinations unseen. No confirmed 404 or 410, no explicit robots block |
-| Failure, timeout, 401, 403, 503, empty, malformed JSON and held read | Partial | Eight conditions on all 31 primary entries and 22 access rows at both widths. 135 of 269 rows with recorded requests still have a gap for a mode or width. [Counts below](#how-to-read-the-failure-columns) |
-| Clear messages, recovery and remaining Loading states | Partial | 26 initial views per width still showed Loading at 31 seconds. Trades hid it. Retry and secondary results vary by control. 211 rows marked message not checked |
-| Keyboard access and names | Partial | All 37 shortcut variants tested. 710 direct key trials by control, 700 with an event or change. 20 arrow-only and 18 unnamed rows. Remaining reachability includes focus and code checks |
+| Catalogue all kinds of control, one row per distinct choice | Partial | [CSV](buttons.csv) covers 584 source sites and 1,538 choices. 63 choices were found only in code. Conditional runtime values can add destinations |
+| Verify activation, a real destination, and repeat behaviour for each | Partial | 1,106 direct actions, 320 activated twice in the walks. 128 visible without activation, 50 disabled, 35 with effect unconfirmed. Additional gate checks below |
+| Internal, external and robot-blocked targets | Partial | No missing known internal target. Single HEAD per 104 unique public links. 15 responded, 89 inconclusive, 4 other destinations unseen. No confirmed 404 or 410, no explicit robots block |
+| Failure, timeout, 401, 403, 503, empty, malformed JSON and held read | Partial | Eight conditions on all 31 primary entries, 22 access rows and 14 view URLs at both widths. 35 of 275 rows with recorded requests still have a gap for a mode or width. [Counts below](#how-to-read-the-failure-columns) |
+| Clear messages, recovery and remaining Loading states | Partial | 26 initial views per width still showed Loading at 31 seconds. Trades hid it. Retry and secondary results vary by control. 135 rows marked message not checked |
+| Keyboard access and names | Partial | All 37 shortcut variants tested. 816 direct key trials by control, 804 with an event or change. 20 arrow-only and 18 unnamed rows. Remaining reachability includes focus and code checks |
 | Login, creation, name, code, incorrect credentials, no network, expiry and sign-out | Done | 246 primary gate cases, 123 per width. Six missing-key prompts per width. Extra state checks and native double clicks. Synthetic accounts only |
 | Worst first, steps, screenshots, messages and ready diffs | Done | [B1 through B9](buttons.md), 19 named screenshots held outside Git. All nine reproduced independently. Trial results and limits below |
 
-These figures cover the first published sheet at `d9386ab`. Additional secondary checks are under way. The early 390 px pass missed four supplementary file reads and the first revisit missed one file per width. Local cache misses are not evidence of broken public links.
+This snapshot adds targeted second visits and groups duplicate menu contexts. It supersedes the first inventory. Secondary control checks continue. No repeated link probes.
 
 ### Counting controls
 
@@ -87,30 +87,30 @@ The [CSV](buttons.csv) uses the source location, area and choice together as the
 | Unit | Count | Interpretation |
 |---|---:|---|
 | Source locations | 584 | Creation sites, handlers for shortcuts, gate checks and routes |
-| Source locations seen in the browser | 529 | 55 conditional sites remained unseen |
-| Choices at 390 px | 1,468 | 13 seen only on the phone |
-| Choices at 1280 px | 1,464 | 9 seen only on desktop |
-| Both widths | 1,455 | Same logical choice |
-| Either width | 1,477 | Union of the two browser sets |
-| Additional code-only choices | 64 | 55 unseen sites and 9 additional variants |
-| **Total choices** | **1,541** | 289 reference one or more fault groups, including affected families |
+| Source locations seen in the browser | 530 | 54 conditional sites remained unseen |
+| Choices at 390 px | 1,466 | 19 seen only on the phone |
+| Choices at 1280 px | 1,456 | 9 seen only on desktop |
+| Both widths | 1,447 | Same logical choice |
+| Either width | 1,475 | Union of the two browser sets |
+| Additional code-only choices | 63 | 54 unseen sites and 9 additional variants |
+| **Total choices** | **1,538** | 296 reference one or more fault groups, including affected families |
 
-The inventory includes 1,041 buttons, 131 disclosures, 120 links, 72 select choices, 48 inputs, 5 forms and 30 clickable column headings. Chips and toggles are counted by their HTML element. Other rows include shortcuts, gates, rows, cells, charts, text targets and URL views.
+The inventory includes 1,033 buttons, 130 disclosures, 127 links, 72 select choices, 47 inputs, 5 forms and 30 clickable column headings. Chips and toggles are counted by their HTML element. Other rows include shortcuts, gates, rows, cells, charts, text targets and URL views.
 
 | Browser evidence | Phone | Desktop | Either | Both |
 |---|---:|---:|---:|---:|
-| Clicked, pressed or submitted | 975 | 645 | 997 | 623 |
-| Actual second activation in the walk | 252 | 180 | 259 | 173 |
-| Key sent directly | 687 | 399 | 710 | 376 |
-| Key produced an event or a visible change | 677 | 395 | 700 | 372 |
+| Clicked, pressed or submitted | 1,074 | 999 | 1,106 | 967 |
+| Actual second activation in the walk | 306 | 263 | 320 | 249 |
+| Key sent directly | 784 | 713 | 816 | 681 |
+| Key produced an event or a visible change | 772 | 703 | 804 | 671 |
 | Keyboard shortcut | 37 | 37 | 37 | 37 |
 | Gate or owner list | 22 | 22 | 22 | 22 |
 | View URL | 14 | 14 | 14 | 14 |
-| Link address inspected | 111 | 111 | 111 | 111 |
+| Link address inspected | 118 | 109 | 118 | 109 |
 
-These rows overlap. A keypress may also trigger a click. The direct keyboard line excludes checks copied from a representative row, shortcut-only entries and filling a field before submitting. Programmatic focus or a tab stop alone does not prove that Enter or Space activates the right action. The repetition check distinguishes a second activation, redraw, disabling, hiding or a still-available control. `second_press` records 287 unexercised entries. An observed change to the page does not establish that a number or external write is correct.
+These rows overlap. A keypress may also trigger a click. The direct keyboard line excludes checks copied from a representative row, shortcut-only entries and filling a field before submitting. Programmatic focus or a tab stop alone does not prove that Enter or Space activates the right action. The repetition check distinguishes a second activation, redraw, disabling, hiding or a still-available control. `second_press` records 167 unexercised entries. An observed change to the page does not establish that a number or external write is correct.
 
-**Destinations.** The external log uses one request per distinct actual public address. 98 link rows shared the 95 public URLs. Fifteen returned 200. Of the other 80, the proxy rejected 76 CONNECT attempts, one 403 had a transport error, two returned 503 and one 405. None explicitly identified robots or returned 404 or 410. Inconclusive checks remain unverified. The sheet uses the host and a short address hash. 4 conditional link addresses never appeared. No request was made to a fictional link, an object URL or a private share. Internal page and route matches were checked locally.
+**Destinations.** The external log uses one request per distinct actual public address. 106 link rows shared the 104 public URLs. 15 returned 200. Of the other 89, the proxy rejected 85 CONNECT attempts, one 403 had a transport error, two returned 503 and one 405. None explicitly identified robots or returned 404 or 410. Inconclusive checks remain unverified. The sheet uses the host and a short address hash. 4 conditional link addresses never appeared. No request was made to a fictional link, an object URL or a private share. Internal page and route matches were checked locally.
 
 ### How to read the failure columns
 
@@ -118,17 +118,18 @@ A gap means a mode or width says `not exercised`, `no sample` or `not run`. A co
 
 | Scope | Rows | Any gap | All eight absent | Offline | Timeout | 401 | 403 | 503 | Empty | Bad JSON | Held |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| All rows | 1,541 | 341 | 211 | 225 | 337 | 338 | 338 | 338 | 338 | 338 | 340 |
+| All rows | 1,538 | 170 | 135 | 136 | 146 | 163 | 163 | 163 | 163 | 167 | 169 |
 | Initial views | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Gates and access lists | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Recorded a request | 269 | 135 | 7 | 21 | 132 | 132 | 132 | 132 | 132 | 132 | 135 |
-| Secondary reads | 167 | 134 | 7 | 21 | 132 | 132 | 132 | 132 | 132 | 132 | 134 |
+| View URLs | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Recorded a request | 275 | 35 | 1 | 2 | 12 | 28 | 28 | 28 | 28 | 32 | 35 |
+| Secondary reads | 169 | 35 | 1 | 2 | 12 | 28 | 28 | 28 | 28 | 32 | 35 |
 
-Of the secondary reads, 58 rows have direct injections, 11 rely on a same-handler sample, 91 use the same request family in the same tab and 7 have no direct injection. The flags in `failure_scope` and individual cells identify these limits. 761 actions showed no request, 140 were judged local from code and 199 controls were not activated. Other rows cover links, gates, shortcuts, navigation and retries. Tests do not establish server-side effects, private access rights or the usability of every response.
+Of the secondary reads, 63 rows have direct injections for at least one scenario, 5 rely on a same-handler sample, 100 use the same request family in the same tab and one has no direct injection. The flags in `failure_scope` and individual cells identify these limits. 863 actions showed no request, 92 were judged local from code and 129 controls were not activated. Other rows cover links, gates, shortcuts, navigation and retries. Tests do not establish server-side effects, private access rights or the usability of every response.
 
 Run `python3 research/c53/control_counts.py` on the report checkout to reproduce these counts without a browser or network. The per-row diagnostics are in [buttons.csv](buttons.csv). All 496 primary tab openings reached the intended view across both widths and eight failure modes. Four Trades opens had not logged a call when first sampled. In those cells the sheet uses the follow-up pass that did record a call. That pass covered all 18 Retry-bearing views per width and condition, with reactivation where a Retry button was visible. Two empty-body dashboard checks raised an uncaught error in Countries, one per width. The empty visitor and access lists also produced errors in the separate state checks, covered by B1.
 
-The gate and route checks used invented names, wrong codes, a short code, rejected credentials, a locked response, interrupted requests, saved sessions and both accepted and rejected reads. Double pressing Sign in, Create password, the access name and code sent two requests per button. The checks count browser requests, not attempts stored by the server. Revoke, Allow and Sign out each sent one. All 27 selectable destinations on a full share were also checked by the second reviewer. The two extra signed-in entries in the route count are Analogs and History. A saved tab disallowed under a share is the separate B6 case.
+The 14 route variants include 224 post-entry observations across both widths and eight conditions. The gate and route checks used invented names, wrong codes, a short code, rejected credentials, a locked response, interrupted requests, saved sessions and both accepted and rejected reads. Double pressing Sign in, Create password, the access name and code sent two requests per button. The checks count browser requests, not attempts stored by the server. Revoke, Allow and Sign out each sent one. All 27 selectable destinations on a full share were also checked by the second reviewer. The two extra signed-in entries in the route count are Analogs and History. A saved tab disallowed under a share is the separate B6 case.
 
 ### Independent check of B1–B9
 
@@ -159,30 +160,35 @@ To repeat the spot checks, use the setup below with `C53_SITE` pointing to the p
 
 ### Replaying the controls audit
 
-Use a clean checkout of `42c1062` and the report scripts, Node, Playwright, Chromium, Python and an empty output directory outside the checkout. Point `C53_CACHE` at the pinned public files from the speed audit and the exact client script as `supabase.min.js`. The harness checks its SHA-256. No credentials are needed. A fresh browser context intercepts all HTTP requests. No dashboard, Supabase or mail endpoint is contacted. The public analytics files come from the local cache. Identities, codes, sessions, private responses and historical series are fixtures. Error injections use the client's transport boundary.
+Use the speed replay's `$W/before`, public cache in `$W/data`, SDK in `$W/supabase.min.js` and the same Node, Playwright, Chromium and Python installations. Use a new output directory outside the checkout. Chromium intercepts every HTTP request, including popups. The SDK hash is checked. No credentials or live dashboard calls are needed. All sessions, names, codes, private replies and History data are invented. Some probes reuse a renderer with fresh navigation, cleared storage, cookies and new route state. The gate and recovery passes can inline local classic scripts. Attribution adds source markers only in the intercepted response. No site file changes.
 
 ```sh
-B=/path/to/report/research/c53
-export C53_SITE=/path/to/base/site C53_CACHE=/path/to/cache C53_OUT=/tmp/c53-buttons CHROME=/usr/bin/chromium
+B="$PWD/research/c53"
+export C53_SITE="$W/before/site" C53_CACHE="$W" C53_OUT="$W/buttons" CHROME=/usr/bin/chromium
 mkdir -p "$C53_OUT"
 node "$B/button_routes.cjs" >"$C53_OUT/definitions.json"
 RUN=walk ONLY='^ok-' node "$B/button_walk.cjs"
 RUN=network ONLY='^(?!ok-)' node "$B/button_walk.cjs"
 RUN=realgates node "$B/button_gates.cjs"
-RUN=view-content CONTENT=1 node "$B/button_gates.cjs"
-RUN=states-extra BUNDLE=1 node "$B/button_states.cjs"
-RUN=revisit MORE=1 HISTORY_FULL=1 ONLY='^ok-' node "$B/button_walk.cjs"
-RUN=press KBD=1 PRESS=1 HISTORY_FULL=1 ONLY='^ok-' node "$B/button_walk.cjs"
+RUN=states-extra REUSE=1 BUNDLE=1 node "$B/button_states.cjs"
 RUN=keys HISTORY_FULL=1 node "$B/button_keys.cjs"
-RUN=recovery RETRY=1 ONLY='^(?!ok-)' node "$B/button_walk.cjs"
-RUN=reads HISTORY_FULL=1 node "$B/button_reads.cjs"
+RUN=press KBD=1 PRESS=1 HISTORY_FULL=1 ONLY='^ok-' node "$B/button_walk.cjs"
+RUN=revisit MORE=1 HISTORY_FULL=1 ONLY='^ok-' TABS='themes|attention|deepdive|questions|comparison|positioning|history|technicals|cftc|seasonality' node "$B/button_walk.cjs"
+RUN=recovery RETRY=1 REUSE=1 BUNDLE=1 ONLY='^(?!ok-)' TABS='themes|grok|youtube|podcast|substack|voices|review|questions|olderpages|comparison|deepdive|history|hybrid|vol|analogs|technicals|seasonality|trades' node "$B/button_walk.cjs"
+RUN=view-content REUSE=1 CONTENT=reselect node "$B/button_gates.cjs"
+RUN=reads SAMPLE=1 HISTORY_FULL=1 ONLY='^offline-390' node "$B/button_reads.cjs"
+RUN=reads-extra BATCH=1 SAMPLE=2 WIDE=1 HISTORY_FULL=1 node "$B/button_reads.cjs"
 python3 "$B/button_links.py" >"$C53_OUT/candidates.txt"
 python3 "$B/button_sheet.py" >"$C53_OUT/buttons.csv"
 ```
 
-The address listing is offline. On a new audit only, review it for public destinations and run `python3 "$B/button_links.py" --check "$C53_OUT/approved.txt"` before creating the sheet. The ledger in that output directory skips previously checked addresses. There is one HEAD per unique non-fictional public address, with no follow-up or redirect. Addresses in the public sheet use host plus a short SHA-256 prefix for matching. A block, timeout, service error or unsupported method does not establish a dead link.
+Populate additional public JSON files seen in `miss` arrays with `python3 "$B/snapshot.py" "$W" branch/file.json` and rerun the affected walk. The cache records pinned branch versions. Our initial phone walk had four fixture misses on three files. The expanded phone pass had 28 on 18 files, and each alternate walk missed the same one additional Technicals file. The 22 distinct files were subsequently cached. The CSV flags affected rows as fixture misses and distinguishes an observed second successful cache route from a file only added later. An issued request proves dispatch only. Fixture 404s are not site defects. Date-sensitive controls, asynchronous navigation, cached data and the time a public file first became available can change observed row counts.
 
-The two routes measure different things. Source counts creation sites in templates and helpers plus registered shortcuts, gate checkpoints and URL variants. The browser counts usable choices by handler and context, including distinct stable sort keys and individual observed public destinations. Repeated data rows that exercise the same handler count once. Source-only paths include transient states and helpers. In the sheet `failure_scope` separates direct failures, equivalent or parent samples, and untested transitions. A 200 without bytes, a malformed 200, an aborted request, a timeout reported by the browser, and a request still open after advancing page timers 31 seconds are separate checks. The keyboard columns separate tab order and focus from an actual keypress. A DOM change alone cannot confirm the result is correct.
+The commands consolidate focused repeats for the gates and keyboard. The original passes included extra checks of restore and sign-out, and unfolding Watch before Escape. In the batched run, a visible control is exercised again for the next fault until the expected request is absent. Reselected share pages undergo the same gate only once. Fresh navigation covers index-gated routes. The sheet separates hand-picked and batched injections from same-handler, same-request-family and parent samples. A sample is never proof of another control's wording. The hold column advances browser page timers 31 seconds. Timeout is a rejected transport request. Other failure columns mean offline, 401, 403, 503, HTTP 200 with no bytes and malformed HTTP 200. A prompt response can still have progress text at an early sample. Focusability, actual key dispatch, and a witnessed event or DOM change are separate. A DOM change alone cannot prove the result correct.
+
+The address list is offline. On a new audit only, review it for public destinations and run `python3 "$B/button_links.py" --check "$C53_OUT/approved.txt"` before the last command. The local ledger skips previously checked addresses. One HEAD per unique public address, no retries or redirects. The sheet identifies an address by host and a short SHA-256 prefix. A block, timeout, service error or unsupported method does not establish a dead link.
+
+Code counts creation sites in templates and helpers, registered shortcuts, gate checkpoints and URL variants. The browser counts observed choices by handler and context, including stable sort keys and individual public destinations. Repeated data rows using the same handler count once. Code-only paths include transient states, download helpers and conditional choices of a template otherwise seen. The extra conditional variants expand the count without adding new creation sites.
 
 ## What can overwrite a good number?
 

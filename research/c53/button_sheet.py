@@ -13,12 +13,18 @@ modes = ('offline', 'timeout', '401', '403', '503', 'empty', 'bad', 'hold')
 defs, links = read('definitions.json'), read('links.json', {})
 entries, navigation, retry, faults, gates, states, interactions, hotkeys = {}, {}, {}, {}, {}, {}, {}, {}
 reads={}
+details={}
 wire_samples={}
 def families(names):
     # Match only within a tab. Per-asset and per-study files share one route family.
     return frozenset(re.sub(r'(/[^/]+)/[^/]+\.json$',r'\1/*',n) for n in names)
 for width in widths:
     for mode in modes:
+        for event in read(f'details-{width}-{mode}.json',[]):
+            if event.get('injected'):
+                details[event['source'],event['area'],event['choice'],width,mode]=event
+                family=families(event['injected'])
+                wire_samples[event['area'],family,width,mode]=dict(event,representative=True,byWire=True)
         for name in ('reads','reads-extra','reads-more'):
             for event in read(f'{name}-{width}-{mode}.json',[]):
                 if event.get('injected'):
@@ -69,10 +75,15 @@ def item(ref, area, variant='', w=None, sample=None):
         row['examples'].append(sample)
         row['links'].update(sample.get('addresses',[]))
         acted=interactions.get((w,sample['branch']),[])
+        if ref=='technicals.js:164:1':
+            # The same chart button is also rendered inside Trend.
+            acted=[event for event in acted if event.get('tab')==area]
         row['actions'].extend(acted)
         row['proof'][w].extend(acted)
         for mode in modes:
             if event:=reads.get((sample['branch'],w,mode)):
+                if ref=='technicals.js:164:1' and event.get('tab')!=area:
+                    event=dict(event,representative=True)
                 events=row.setdefault('reads',{})
                 if not event.get('representative') or (w,mode) not in events:
                     events[w,mode]=event
@@ -86,6 +97,10 @@ def identify(x):
     ref = source(x)
     d = fields(x)
     area = x['tab'] if x['tab']!='boot' else 'health'
+    # On a restricted walk, opening a group first lands on its default child.
+    # Attribute that transient screen to the actual child, not the next requested one.
+    if x['step'].startswith('group '):
+        area={'sources':'youtube','analytics':'positioning','research':'research'}[x['step'].split()[1]]
     if ref.startswith('index.html'):
         area = d.get('tab') or ('navigation' if d.get('group') or x['id'] in ['signout','themeToggle'] else area)
     if ref.startswith('search.js:') or x['id']=='searchBtn' or ref.startswith('index.html:118:'):
@@ -108,9 +123,16 @@ def identify(x):
 
 retry_sources = dict(history='history.js:748:1',hybrid='hybrid.js:85:1',vol='vol.js:35:1',
                      analogs='analogs.js:332:1',technicals='technicals.js:778:1',seasonality='seasonality.js:745:1')
+missing_files,loaded_files=set(),set()
 for w in widths:
     for label in ('walk','revisit','press','follow'):
         p = read(f'{label}-{w}-ok.json',{})
+        absent=set(p.get('miss',[]))
+        missing_files.update(absent)
+        for event in (*p.get('results',[]),*p.get('presses',[])):
+            urls=set(event.get('effects',event.get('calls',[])))
+            loaded_files.update(urls-absent)
+            event['missing']=urls & absent
         for r in p.get('results',[]):
             if r.get('key'):
                 interactions.setdefault((w,r['key']),[]).append(r)
@@ -426,6 +448,8 @@ names.update({
  'trend.js:966:1':'Model fetch notes','vol.js:231:1':'Report counts'
 })
 def label(ref,d,x,v):
+    if ref=='analogs.js:912:1':
+        return 'Toggle comparison path'
     if ref in ('analogs-multi.js:148:1','analogs-multi.js:333:1','app.js:2145:1') and v in conditional_names:
         return conditional_names[v]
     if ref=='app.js:2145:1':
@@ -512,7 +536,7 @@ def destination(ref,x,row):
 
 route_first={'sources':'youtube','analytics':'positioning','research':'research'}
 def route_for(t,d,x,row):
-    if x.get('origin','').startswith('close-health.js:53'):
+    if 'close-health.js:53' in x.get('origin',''):
         return 'health','.close-health button','refresh'
     if 'tab' in d and x.get('origin','').startswith('index.html:'):
         return d['tab'],'open','tab'
@@ -520,6 +544,8 @@ def route_for(t,d,x,row):
         return route_first[d['group']],'group '+d['group'],'group'
     if row.get('retry'):
         return t,row['retry'],'retry source'
+    if x.get('origin')=='analogs.js:332:1' and d.get('action')=='retry':
+        return t,'open','same read'
     if x.get('id')=='tradeDate' or t=='trades' and ('p' in d or d.get('v') in ('list','others') or 'sub' in d):
         return t,'[data-v=list]' if d.get('v') in ('list','others') or 'sub' in d else 'open','same read'
     if d.get('model') and t=='themes':
@@ -580,12 +606,17 @@ def outcomes(ref,t,v,row):
     observed=row['seen']
     calls={name for a in row['actions'] for name in a.get('effects',a.get('calls',[]))}
     # Exclude unrelated feed completion, owner-list loads and periodic refreshes.
-    if ref in ('index.html:71:1','countries.js:596:1'):
+    if ref in ('index.html:71:1','countries.js:596:1','search.js:238:1'):
         calls.clear()
     if ref=='vol.js:63:1':
         calls={n for n in calls if n.startswith('vol-data/')}
     if ref=='countries.js:363:1':
         calls-={'dash_country_visitors','dash_trade_access_list'}
+    for w in widths:
+        for mode in modes:
+            if event:=details.get((ref,t,v,w,mode)):
+                row.setdefault('reads',{})[w,mode]=event
+                calls.update(event['injected'])
     attempted=row['actions']
     doubles=[a for a in attempted if 'repeat' in a]
     gate=row.get('gate')
@@ -740,6 +771,10 @@ def outcomes(ref,t,v,row):
         coverage='shortcut'
     elif tag=='a':
         coverage='destination'
+    elif observed and ref=='search.js:238:1':
+        coverage='local in source'
+        target='expand matches already in memory'
+        matrix=['local in source']*8
     elif observed and not attempted and (ref in local_when_visible or tag=='summary' and
             not ref.startswith(('hybrid.js:180:','hybrid.js:499:','trend.js:511:'))):
         coverage='local in source'
@@ -832,9 +867,14 @@ def outcomes(ref,t,v,row):
             def response(mode,w):
                 event=samples.get((w,mode))
                 if not event:
+                    origin=faults.get((t,'open',mode,w),{})
+                    if calls and calls.issubset(set(origin.get('calls',[]))):
+                        return 'parent '+tab_effect(t,'open',mode,w)
                     return 'not exercised'
                 return ('sample ' if event.get('representative') else '')+read_effect(event,mode)
             matrix=[combined(lambda w:response(m,w)) for m in modes]
+            if any('parent ' in value for value in matrix):
+                coverage+=', parent where indicated'
             if 'still loading' in matrix[-1]:
                 faults_here.add('B4')
             if t in raw and any(e.get('technical') for e in samples.values()):
@@ -880,6 +920,8 @@ def outcomes(ref,t,v,row):
             return 'opened twice' if any(a.get('again') for a in row['proof'][w]) else 'tab opened'
         evidence=row['proof'][w]
         if not evidence:
+            if any((ref,t,v,w,m) in details for m in modes):
+                return 'activated'
             return 'visible, disabled' if x.get('disabled') else 'visible only'
         if any(a.get('again') or a.get('repeat')=='enabled' for a in evidence):
             return 'pressed twice'
@@ -926,6 +968,10 @@ def outcomes(ref,t,v,row):
             if not tested['focused'] and tested['changed']:
                 return 'sample refused focus, click changed DOM'
         return 'not tested'
+    absent=set().union(*(e.get('missing',set()) for e in attempted)) & calls
+    if absent:
+        caveat='fixture 404, also served from cache' if absent<=loaded_files else 'fixture 404, exact file not re-observed'
+        edge_case=(edge_case+', ' if edge_case else '')+caveat
     wire=sorted(set('public '+n.split('/')[0] if '-data/' in n else n for n in calls))
     return [t,name,tag,ref,name if tag=='key' else v,*map(proof,widths),effect,target,', '.join(wire),coverage,*matrix,
             hint,repeat,keyboard,combined(keyboard_action),named,edge_case,', '.join(sorted(faults_here))]
@@ -951,5 +997,6 @@ observed_sites={k[0] for k,x in entries.items() if x['seen']}
 stats={'source_sites':len(defs),'matched_sites':len(observed_sites),'source_only_sites':len(defs)-len(observed_sites),
        'visible_variants':sum(bool(x['seen']) for x in entries.values()),'total_rows':len(entries),'fault_scopes':scopes,'missing_any':partial,'missing_all':unexercised,
        'both_widths':sum(len(x['seen'])==2 for x in entries.values()),'activation':tally}
+stats.update(fixture_misses=len(missing_files),also_served=len(missing_files & loaded_files))
 stats.update({f'w{w}':sum(w in x['seen'] for x in entries.values()) for w in widths})
 (root/'control-stats.json').write_text(json.dumps(stats,indent=2)+'\n')

@@ -57,8 +57,9 @@ gaps('All',rows)
 gaps('Tabs',[r for r in rows if r['failure_scope']=='tab'])
 gaps('Access',[r for r in rows if r['failure_scope'].endswith(' boundary')
                or r['failure_scope'] in ('access-list read','visitors read')])
+gaps('View URLs',[r for r in rows if r['kind']=='view'])
 gaps('Request recorded',[r for r in rows if r['observed_requests']])
-gaps('Secondary',[r for r in rows if r['failure_scope'] in
+gaps('Secondary',[r for r in rows if r['failure_scope'].split(', parent')[0] in
      ('secondary injection','secondary read, no direct injection','same request family sample','same handler sample')])
 for column in ('kind','failure_scope','second_press','label','error_message'):
     print(column,dict(Counter(r[column] for r in rows)))

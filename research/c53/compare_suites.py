@@ -20,6 +20,11 @@ def counts(tag,key):
     end={k.removesuffix('s'):int(n) for n,k in re.findall(r'\b(\d+) (passed|failed|skipped|errors?|xfailed|xpassed)\b',line)}
     assert ' in ' in line and end, f
     failures=Counter(re.findall(r'^(?:FAILED|ERROR) ([^ \n]+)',s,re.M))
+    # pytest counts failing unittest subtests in "failed", but prints passing
+    # subtests separately. Preserve parameters so that different viewports
+    # cannot compare equal just because they share a parent test.
+    for parameters,node in re.findall(r'^SUBFAILED(\([^\n]*?\))? ([^ \n]+)',s,re.M):
+        failures[node+parameters]+=1
     res=tuple(end.get(x.removesuffix('s'),0) for x in ('passed','failed','skipped','error'))
     assert res[1]+res[3]==sum(failures.values()),(f,res,sum(failures.values()))
     return res,failures
@@ -58,7 +63,7 @@ def table():
             print('Only after',list((new-old).items()),file=sys.stderr)
         if old:
             print(name,Counter(n.split('::')[0].split(':')[0] for n in old.elements()),file=sys.stderr)
-    print(f'| **Test cases** | **{num(totals[0])}** | **{num(totals[1])}** | |')
+    print(f'| **Runner totals** | **{num(totals[0])}** | **{num(totals[1])}** | |')
     print('\nSeparate executable checks count one script per exit, regardless of internal assertions.\n')
     print('| Group | Before passed / ran | Omit four passed / ran | Same exits |')
     print('|---|---:|---:|---|')

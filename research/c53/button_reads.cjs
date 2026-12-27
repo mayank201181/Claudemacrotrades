@@ -122,9 +122,112 @@ async function replay(browser,width,mode){
     }
   }finally{await app.close()}
 }
+// Fresh pages for selectors whose second use can close a detail or hit the first result's cache.
+// These recipes use the stock markup and inject only the named request after the gesture.
+async function detail(browser,width,mode){
+  const stamp='details-'+width+'-'+mode, rows=[];
+  let fail=null;
+  const app=await open(browser,width,{start:'health',bundle:true,clock:mode==='hold',searchTab:true,
+    fault:f=>fail?.test(f)?mode:''});
+  const {p,calls,held,errors}=app;
+  const active=async(css,change=false)=>{
+    const click=()=>p.evaluate(({css,change})=>{
+      const el=[...document.querySelectorAll(css)].find(x=>!x.disabled&&x.getClientRects().length);
+      if(!el)return false;
+      el.focus({preventScroll:true});
+      if(change){
+        el.selectedIndex=(el.selectedIndex+1)%el.options.length;
+        el.dispatchEvent(new Event('change',{bubbles:true}));
+      }else el.click();
+      return true;
+    },{css,change});
+    if(!await click()){
+      await app.settle(270);
+      if(!await click())return false;
+    }
+    await app.settle(85);
+    return true;
+  };
+  const close=async()=>{
+    if(await p.locator('dialog[open],#searchBox:visible').count()){
+      await p.keyboard.press('Escape');await app.settle(100);
+    }
+  };
+  let current='';
+  const visit=async tab=>{
+    if(tab===current)return;
+    await close();
+    const target='[data-tab="'+tab+'"]';
+    const group=await p.evaluate(s=>{const b=document.querySelector(s);return b?.getClientRects().length?'':b?.closest('.subtabs')?.id},target);
+    if(group)await active('[data-group="'+(group==='sourceTabs'?'sources':group.replace('Tabs',''))+'"]');
+    await active(target); current=tab;
+    await app.settle(110);
+  };
+  const definitions=[
+    ['voices','app.js:2803:1','','tr[data-voice]',/^dash_voice$/],
+    ['voices','app.js:2849:2','s=live','#vscopeSeg [data-s=live]',/^dash_voices$/],
+    ['positioning','positioning.js:164:1','','tr[data-series]',/^dash_positioning_series$/],
+    ['positioning','positioning.js:391:1','','#posRefresh',/^dash_positioning$/],
+    ['cftc','cftc.js:423:1','','tr.click[data-id]',/^cftc-data\/hist\.json$/],
+    ['cftc','cftc.js:415:1','','#cfRefresh',/^cftc-data[\/]/],
+    ['countries','countries.js:363:1','','.cty-row:not(.cty-txt)',/^countries-data\/hist\//],
+    ['trend','trend.js:554:1','','.tg-row',/^technicals-data\/indicators\.json$/],
+    ['hybrid','hybrid.js:323:1','','tr[data-evrow]',/^hybrid-data\/evolving\//],
+    ['hybrid','hybrid.js:64:1','key=imShow','select[data-key=imShow]',/^hybrid-data\/implied\//,['[data-view=implied]']],
+    ['attention','nextdays-history.js:380:1','','.nd-release .nd-link',/^api\/history\/read$/,['.nd-fold summary','.nd-link']],
+    ['asiaflows','asiaflows-history.js:46:1','Event date','.asf-dates tbody th button',/^api\/history\/read$/,['.asf-cell']],
+    ['altdata','altdata.js:429:1','','#altRefresh',/^alt-data[\/]/],
+    ['drivers','drivers.js:405:1','','#dvRefresh',/^drivers-data[\/]/],
+    ['history','history.js:971:1','','[data-table=DEMOA]',/^api\/history\/read$/],
+    ['analogs','analogs.js:378:1','','[data-case]',/^analogs-data\/cases\.json$/],
+    ['analogs','analogs.js:637:2','action=retry','.ag-tools [data-action=retry]',/^analogs-data\/index\.json$/],
+    ['seasonality','seasonality.js:687:1','view=commentary','[data-view=commentary]',/^dash_digest$/],
+    ['seasonality','seasonality.js:144:1','ssRefresh=','[data-ss-refresh]',/^seasonality-data[\/]/],
+    ['comparison','index.html:132:1','','#prevDay',/^dash_edition_compare$/],
+    ['trades','index.html:76:1','model=fable','[data-model=fable]',/^dash_trades$/],
+    ['technicals','technicals.js:288:1','picker=','select[data-picker]',/^technicals-data\/indicator-assets[\/]/],
+    ...['youtube','podcast','substack','themes','grok','olderpages','questions'].map(tab=>
+      [tab,'index.html:143:1','','#feedPrev',/^dash_feed$/,tab==='grok'?['[data-report]']:
+       ['olderpages','questions'].includes(tab)?['[data-model=gemini]']:[]]),
+    ['olderpages','index.html:132:1','','#prevDay',/^dash_digest$/,['[data-model=fable]']],
+    ['themes','app.js:1220:1','layout=max','[data-layout=max]',/^dash_theme_page$/,['[data-model=opus]']],
+    ['themes','app.js:1220:1','layout=old','[data-layout=old]',/^dash_digest$/],
+    ['search','search.js:194:1','in=all','#searchBox [data-in=all]',/^dash_(feed|source_list|source_lists)$/,['#searchBtn']]
+  ];
+  try{
+    await p.waitForSelector('.close-health');
+    for(const [area,source,choice,css,match,steps=[]] of definitions){
+      if(process.env.TABS&&!new RegExp('^('+process.env.TABS+')$').test(area))continue;
+      const row={area,source,choice};
+      try{
+        await visit(area==='search'?'health':area);
+        for(const step of steps)await active(step);
+        if(['attention','asiaflows'].includes(area))await app.settle(490);
+        await p.evaluate(status,true);
+        const n=calls.length,e=errors.length;
+        fail=match;
+        if(await active(css,css.startsWith('select'))){
+          await app.settle(140);
+          if(held.length){await p.clock.fastForward(31000);await app.settle(190)}
+          Object.assign(row,await p.evaluate(status,false));
+          if(row.loading&&mode!=='hold'){await app.settle(320);Object.assign(row,await p.evaluate(status,false))}
+          row.injected=calls.slice(n).filter(q=>q.effect===mode).map(q=>q.fn);
+          row.errors=errors.slice(e);
+        }
+      }catch(e){row.failure=e.message.slice(0,100)}
+      fail=null;
+      if(held.length){for(const r of held.splice(0))await r.abort('timedout').catch(()=>{});await app.settle(90)}
+      rows.push(row);save(stamp+'.json',rows);
+      console.log(stamp,area,source,row.injected?.length||0,row.loading?'busy':'',row.failure||'');
+    }
+  }finally{await app.close()}
+}
+
 (async()=>{
   const b=await browse();
   try{for(const mode of repeat?['']:failures)for(const width of (process.env.WIDE?[1280,390]:[390,1280])){
-    if(repeat||new RegExp(process.env.ONLY||'.').test(mode+'-'+width))await replay(b,width,mode);
+    if(repeat||new RegExp(process.env.ONLY||'.').test(mode+'-'+width)){
+      await (process.env.DETAIL?detail:replay)(b,width,mode);
+    }
   }}finally{await b.close()}
 })()
