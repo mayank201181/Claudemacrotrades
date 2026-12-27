@@ -33,7 +33,7 @@ def fixture():
     ranks = dict(as_of=AS_OF, first="2005-01-03", windows={})
     history = dict(version=1, id=ID, as_of=AS_OF, first="2005-01-03", sources=["Generated from 2005-01-03."],
                    gaps=2, index="KOSPI", fx="KRW", unit="%", index_first="2005-01-03", noon_first="2005-01-03",
-                   ny_first="2024-03-04", chart=dict(index="KOSPI", fx="USDKRW"), windows={})
+                   ny_first="2024-03-13", chart=dict(index="KOSPI", fx="USDKRW"), windows={})
 
     def band(n):
         ix = [[-1.1, 40, n, -1.2, 44, n, -1.1], [.4, 50, n, .3, 51, n, .4], [.18, 53, n, .32, 59, n, .12]]
@@ -44,7 +44,8 @@ def fixture():
                                          (20, 11200, 4, 99, 9), (60, -55000, .7, 42, 1)]:
         p = {look: pct if look == "Max" else 43 for look in LOOKS}
         ranks["windows"][width] = dict(sum=amount, size=size, pct=p)
-        event = [PEAK, "2026-03-18", 3242, 3.7, 6, 1.2, .8, -.4, 1, .5, 0, "2025-09-03", .4, .2, .1, -.7]
+        event = [PEAK, "2026-03-18", 3242, 3.7, 6, 1.2, .8, -.4, 1, .5, 0, "2025-09-03", .4, .2, .1, -.7,
+                 None, None, "2026-03-13", "2026-03-27"]
         old = ["2015-08-24", "2015-08-18", -3150, 4.2, 3, 0, 2, 0, 0, .02, 0, None, None, None, None, None]
         looks = {look: dict(first="2005-01-03" if look == "Max" else "2025-12-24", pct=p[look], dollar_pct=86,
                             n=129, dollar_n=142, b=[band(41 if i < 9 else 7) for i in range(10)], all=band(450))
@@ -210,6 +211,7 @@ class HistoryBrowser(unittest.TestCase):
         self.assertIn("+0.18%", sheet.locator("[aria-current]").text_content())
         self.assertIn("+0.32%", sheet.locator("[aria-current]").text_content())
         self.assertEqual(sheet.locator(".asf-dates button").all_text_contents(), ["24 Mar 2026", "24 Aug 2015"])
+        self.assertIn("Episode from 13 Mar 2026 to 27 Mar 2026", sheet.text_content())
         self.assertFalse(any("/api/" in path for path in requests))
         fits()
 

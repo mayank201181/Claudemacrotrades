@@ -194,7 +194,7 @@ export function open({p, horizon, look, looks, choose, get, ordinal, usd, restor
     if (row) {
       if (row.times < 10) next.className = 'muted';
       if (five[5] && finite(five[6]) && finite(five[3])) {
-        next.append('After ' + count(five[5]) + ' separate ' + (five[5] === 1 ? 'case' : 'cases') + ' like this, ' +
+        next.append('After ' + count(five[5]) + ' separate ' + (five[5] === 1 ? 'case' : 'cases') + ' with a match, ' +
           market + ' moved ', node('strong', '', move(five[6], detail.unit)),
           ' over 5 sessions (median) against ', node('strong', '', move(five[3], detail.unit)),
           ' on ordinary days with a similar move. ');
@@ -306,6 +306,12 @@ export function open({p, horizon, look, looks, choose, get, ordinal, usd, restor
       const k = fx ? 8 : 5, m = fx ? 14 : 12;
       tr.append(head, amount, node('td', '', count(days)), node('td', '', move(e[k], units)),
         node('td', '', move(e[k + 1], units)), node('td', '', move(e[k + 2], units)));
+      if (days > 1 && e[18] && e[19]) {
+        const span = t.tBodies[0].insertRow(), label = node('th', '', 'Episode from ' + date(e[18]) + ' to ' + date(e[19]));
+        span.className = 'asf-match';
+        label.colSpan = 6;
+        span.append(label);
+      }
       if (e[11]) {
         const pair = t.tBodies[0].insertRow(), left = node('th', '', 'Ordinary · ' + date(e[11]));
         left.colSpan = 4;
@@ -390,7 +396,8 @@ export function open({p, horizon, look, looks, choose, get, ordinal, usd, restor
                 [r.fx,r.ix].every(a => a?.length === 3 && a.every(m => m?.length === 7)));
             }) && h.events.every(e => iso(e[0]) && iso(e[1]) && e[1] <= e[0] && e[0] < detail.as_of &&
               finite(e[2]) && finite(e[3]) && e[3] >= 2 && (!e[11] || iso(e[11]) && e[11] < e[0]) &&
-              [e[16],e[17]].every(d => !d || iso(d) && d <= e[0] && Date.parse(e[0]) - Date.parse(d) <= 5 * 86400000));
+              [e[16],e[17]].every(d => !d || iso(d) && d <= e[0] && Date.parse(e[0]) - Date.parse(d) <= 5 * 86400000) &&
+              (e.length <= 18 || iso(e[18]) && iso(e[19]) && e[18] <= e[1] && e[0] <= e[19] && e[19] < detail.as_of));
           })) throw Error('Unmatched history');
       updateStamp();
       render();

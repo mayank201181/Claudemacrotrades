@@ -22,6 +22,8 @@ def test_seed_stops_before_live_and_does_not_repair_a_gap():
     day = h.iso(flow.days[-2])
     overlap = h.join_rows("kr_foreign_kospi", [(day, None, day)], "Naver")
     assert len(overlap.days) == 3463 and np.isnan(overlap.values[-1])
+    gap = h.join_rows("kr_foreign_kospi", [("2019-01-03", 1., "2019-01-03")], "Naver")
+    assert h.iso(gap.days[-2]) == "2019-01-02" and np.isnan(h.window(gap.values, 5)[0][-1])
     with pytest.raises(ValueError):
         h.join_rows("test", [(day, 1, "2001-01-01")], "test")
 
@@ -71,8 +73,8 @@ def test_exact_edges_disjoint_times_and_episode_peaks():
     assert h.bands(a, sizes).tolist() == [*range(10), -1, -1]
     assert h.separate([0, 1, 4, 5, 8, 9, 14], 5).tolist() == [0, 5, 14]
     a = np.array([-1., -1., 1., -1., 1., -1., 1.])
-    assert h.episodes(a, np.array([2., 3., 4., 3., .4, 5., 10.]), 3) == [[5, 4], [2, 1]]
-    assert h.episodes(a, np.array([2., 3., 4., 3., .4, .1, 10.]), 3) == [[2, 1], [1, 3]]
+    assert h.episodes(a, np.array([2., 3., 4., 3., .4, 5., 10.]), 3) == [[5, 4, 0, 5], [2, 1, 2, 2]]
+    assert h.episodes(a, np.array([2., 3., 4., 3., .4, .1, 10.]), 3) == [[2, 1, 2, 2], [1, 3, 0, 3]]
 
 
 def tab_rows(spec, count=90):
@@ -310,7 +312,12 @@ def test_lookbacks_file_size_and_no_daily_level_arrays():
         assert window["looks"]["1Y"]["all"]["days"] in (365, 366)
         assert window["looks"]["Max"]["all"]["days"] == len(flow.days) - int(width)
         assert window["events"] == sorted(window["events"], reverse=True)
-        assert all(16 <= len(r) <= 18 and r[3] >= 2 and r[0] < doc["as_of"] for r in window["events"])
+        for e in window["events"]:
+            assert e[3] >= 2 and e[1] <= e[0] < doc["as_of"]
+            if e[4] > 1:
+                assert len(e) == 20 and e[18] <= e[1] <= e[0] <= e[19] < doc["as_of"]
+            else:
+                assert len(e) in (16, 18)
         assert h.rank(doc)["windows"][width]["pct"]["Max"] == window["looks"]["Max"]["pct"]
     with pytest.raises(ValueError, match="100 KB"):
         h.encode(dict(id="test", as_of=doc["as_of"], many=list(range(60000))))
@@ -374,3 +381,95 @@ def test_market_outage_is_local_to_failed_input(monkeypatch):
     assert set(markets.indices) == set(h.REFERENCE.values()) - {"KOSDAQ"}
     assert set(markets.currencies) == {"VND", "PHP"}
     assert len(markets.conversions) == 7
+    monkeypatch.setattr(h, "noon_rates", lambda: {"JPY": {"2000-01-03": -1.}, "KRW": {"2000-01-03": 1.}})
+    assert set(h.load_markets(now).currencies) == {"VND", "PHP", "KRW"}
+
+
+def test_asian_closes_can_be_complete_before_the_new_york_day():
+    at = datetime(2026, 12, 22, 10, 20, tzinfo=timezone.utc)
+    assert h.price_cut(at, "KOSPI") == at.date()
+    assert h.price_cut(at, "NIFTY") == at.date() - timedelta(days=1)
+    assert h.price_cut(at, "SPX") == h.price_cut(at) == at.date() - timedelta(days=1)
+
+
+def test_archive_holiday_and_single_print_yield(monkeypatch):
+    def data(symbol, cut, hourly):
+        if hourly:
+            assert symbol == "PSEI.PS"
+            zone = "Asia/Manila"
+            days = ["2023-04-24T13:30", "2023-04-24T14:30"]
+            q = {"close": [20., 21.]}
+        else:
+            assert symbol == "^TNX"
+            zone = "America/Chicago"
+            days = ["2023-04-20T07:20", "2023-04-21T07:20", "2023-04-24T07:20", "2023-04-25T07:20"]
+            q = {"close": [1., 1., 1.02, 1.02], "volume": [0] * 4,
+                 "high": [1., 1., 1.02, 1.05], "low": [1., 1., 1.02, 1.]}
+        stamps = [datetime.fromisoformat(d).replace(tzinfo=h.ZoneInfo(zone)).timestamp() for d in days]
+        return dict(meta=dict(exchangeTimezoneName=zone, instrumentType="INDEX"),
+                    timestamp=stamps, indicators=dict(quote=[q]))
+    monkeypatch.setattr(h, "yahoo", data)
+    monkeypatch.setattr(h, "records", lambda url: [
+        dict(Date="04/21/2023", Price="10", High="10", Low="10"),
+        dict(Date="04/20/2023", Price="10", High="12", Low="9")])
+    ix = h.index_tape("PSEI", date(2023, 4, 25))
+    assert list(map(h.iso, ix.days)) == ["2023-04-20", "2023-04-24"]
+    assert ix.group[0] != ix.group[1]  # no returns across vendors
+    assert ix.level[-1] == pytest.approx(100 * np.log(21.))
+    ten = h.index_tape("US10Y", date(2023, 4, 25))
+    assert list(map(h.iso, ten.days)) == ["2023-04-20", "2023-04-24", "2023-04-25"]
+    assert ten.level.tolist() == [100., 102., 102.]
+    assert h.index_tape("US10Y", date(2023, 4, 21)).level.tolist() == [100.]
+
+
+def test_india_yield_uses_only_a_valid_original_vintage(monkeypatch):
+    def series(url):
+        if url == h.ARCHIVES["IN10"]:
+            return [dict(Date="2026-09-25", Close="1.2")]
+        if "revisions" in url:
+            return [dict(period=d, old_vintage="2026-11-03", old_value="1.3",
+                         new_vintage=v, new_value="1.4") for d, v in days]
+        return [dict(period=d, vintage=v, value="1.4", note="benchmark test") for d, v in days]
+    days = [("2026-11-02", "2026-11-04"), ("2026-11-30", "2026-12-01")]
+    monkeypatch.setattr(h, "records", series)
+    ix = h.india_yield(date(2026, 12, 1))
+    assert ix.level.tolist() == [120., 130., 140.]
+    assert [h.iso(x) for x in ix.available] == ["2026-09-25", "2026-11-03", "2026-12-01"]
+    assert h.india_yield(date(2026, 11, 30)).level.tolist() == [120., 130.]
+
+
+def test_fx_alias_retry_is_bounded_and_validates_instrument(monkeypatch):
+    calls = []
+    meta = {"symbol": "USDJPY=X", "dataGranularity": "1h"}
+
+    class Response:
+        def __init__(self, url, **kwargs):
+            calls.append(url)
+            self.status_code = 503 if len(calls) == 1 else 200
+            assert not kwargs["allow_redirects"] and kwargs["timeout"]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def iter_content(self, size):
+            yield h.json_bytes({"chart": {"result": [{"meta": meta}]}})
+
+    monkeypatch.setattr(h.requests, "get", Response)
+    assert h.yahoo("JPY=X", date(2026, 12, 25), True)["meta"] == meta
+    assert len(calls) == 2 and calls[0].replace("/JPY=X?", "/USDJPY=X?") == calls[1]
+    meta["symbol"] = "USDKRW=X"
+    with pytest.raises(ValueError, match="instrument"):
+        h.yahoo("JPY=X", date(2026, 12, 25), True)
+    calls.clear()
+
+    def offline(url, **kwargs):
+        calls.append(url)
+        raise h.requests.Timeout
+
+    monkeypatch.setattr(h.requests, "get", offline)
+    with pytest.raises(h.requests.Timeout):
+        h.fetch("https://example.invalid/")
+    assert len(calls) == 2

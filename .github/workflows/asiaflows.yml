@@ -49,7 +49,7 @@ jobs:
           if timeout 15s git fetch -q --no-tags --depth=1 origin refs/heads/asiaflows-data; then
             carry=git
           fi
-          timeout 25s python -m pip install -q numpy==2.3.5
+          timeout 25s python -m pip install -q numpy==2.3.5 openpyxl==3.1.5
           timeout -k 3s 185s python -m asiaflows.history --out out --carry "$carry"
       - name: Publish to asiaflows-data
         env:

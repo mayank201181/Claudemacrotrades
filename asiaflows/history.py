@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from itertools import pairwise
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote, urlencode
@@ -50,6 +51,15 @@ REFERENCE = {
 }
 TICKERS = dict(KOSPI="^KS11", KOSDAQ="^KQ11", TAIEX="^TWII", HSI="^HSI", SPX="^GSPC",
                NIFTY="^NSEI", N225="^N225", US10Y="^TNX", VNINDEX="^VNINDEX.VN", PSEI="PSEI.PS")
+# Conservative local completion times. A finished Asian session can precede
+# today's NY cutoff. US benchmarks and all FX remain on the NY17 cut.
+LOCAL_CUTS = {
+    "KOSPI": ("Asia/Seoul", 1600), "KOSDAQ": ("Asia/Seoul", 1600),
+    "TAIEX": ("Asia/Taipei", 1400), "HSI": ("Asia/Hong_Kong", 1630),
+    "N225": ("Asia/Tokyo", 1600), "JP10Y": ("Asia/Tokyo", 1100),
+    "PSEI": ("Asia/Manila", 1600), "VNINDEX": ("Asia/Bangkok", 1530),
+    "NIFTY": ("Asia/Kolkata", 1600), "IN10": ("Asia/Kolkata", 1730),
+}
 YIELDS = {"IN10", "JP10Y", "US10Y"}
 # C31 estimated round trips, in percentage points or basis points for yields.
 COST = dict(KOSPI=.20, KOSDAQ=.25, TAIEX=.20, HSI=.20, PSEI=.40, VNINDEX=.40, SPX=.12,
@@ -76,7 +86,16 @@ class Flows:
     sources: list[str]
 
 
-def join_rows(key, live, source, seed=SEED):
+def venue_days(src, start, stop, closed):
+    """The tab's expected sessions up to, but excluding, stop."""
+    calendars = build.VENUE[src][0]
+    calendars = (calendars,) if isinstance(calendars, str) else calendars
+    for day in build.weekdays(start, stop - timedelta(days=1)):
+        if str(day) not in closed and context._open(day, *calendars):
+            yield day
+
+
+def join_rows(key, live, source, seed=SEED, *, closed=()):
     """Join once, before the first live date. A live gap must stay a gap."""
     if not live:
         raise ValueError("No published flows")
@@ -95,6 +114,13 @@ def join_rows(key, live, source, seed=SEED):
                     sources.append(f"{SOURCES[code]} from {day}.")
                     previous = code
                 rows.append((day, float(value) if value else None, known))
+    if rows:
+        # A truncated live prefix must not make the first new row consecutive
+        # with an old seed row. Missing slots do not carry a flow or a price.
+        src = next(s["src"] for s in build.SERIES if s["id"] == key)
+        begin = date.fromisoformat(rows[-1][0]) + timedelta(days=1)
+        for day in venue_days(src, begin, date.fromisoformat(live[0][0]), closed):
+            rows.append((str(day), None, str(day)))
     sources.append(f"{source} from {live[0][0]}.")
     rows.extend(live)
     days = np.array([ordinal(d) for d, _, _ in rows])
@@ -164,15 +190,16 @@ def separate(ends, length):
 
 
 def episodes(amount, size, length):
-    """Group overlapping >=2x windows on the same side. Keep the earliest peak on ties."""
+    """Each group holds its peak end, count, first end and last end."""
     peaks = []
     for side in (-1, 1):
         last = -length
         for end in np.flatnonzero((size[:-1] >= 2) & (np.sign(amount[:-1]) == side)):
             if end - last >= length:
-                peaks.append([end, 1])
+                peaks.append([end, 1, end, end])
             else:
                 peaks[-1][1] += 1
+                peaks[-1][3] = end
                 if size[end] > size[peaks[-1][0]]:
                     peaks[-1][0] = end
             last = end
@@ -219,23 +246,23 @@ def live_flows(spec, panel, state, conversion):
     amounts = dict(build.to_usd(spec, raw, conversion))
     start = hist["d"][0]
     past = {d: amounts.get(r) for d, r in reports.items() if d < start}
+    closed = set(state["closed_days"].get(src, ()))
     if past and not any(v is not None for v in past.values()):
         raise ValueError("Missing historical conversions")
     if past and src != "nsdl":
         # Same venue calendar as build.align, cached by venue and year.
-        closed = set(state["closed_days"].get(src, ()))
         a, b = date.fromisoformat(min(past)), date.fromisoformat(start)
         if src == "mof":
             expected = (a + timedelta(weeks=i) for i in range((b-a).days // 7))
         else:
-            venues = build.VENUE[src][0]
-            venues = (venues,) if isinstance(venues, str) else venues
-            expected = (d for d in build.weekdays(a, b - timedelta(days=1))
-                        if str(d) not in closed and context._open(d, *venues))
+            expected = venue_days(src, a, b, closed)
         for day in expected:
             past.setdefault(str(day), None)
     rows = sorted(past.items()) + list(zip(hist["d"], hist["v"]))
-    result = join_rows(spec["id"], [(d, v, published(src, d, reports.get(d))) for d, v in rows], spec["source"])
+    source = {"kospi": "KRX via Naver", "kosdaq": "KRX via Naver",
+              "ksd": "Korea Securities Depository settlements via Gorapick"}.get(src, spec["source"])
+    result = join_rows(spec["id"], [(d, v, published(src, d, reports.get(d))) for d, v in rows],
+                       source, closed=closed)
     actual = [window(result.values, w, spec["freq"] == "weekly")[0][-1] for w in (1, panel["n_short"],
                                                                                   panel["n_mid"], panel["n_long"])]
     if [number(x, 2) for x in actual] != [panel[k] for k in ("last", "sum_short", "sum_mid", "sum_long")]:
@@ -281,7 +308,10 @@ class Tape:
         # The scale at j uses 21 consecutive steps THROUGH j, preceding the window.
         valid = _rolling(~reset, 21) == 21
         floor = .25 if kind == "yield" else .05
-        self.scale = np.where(valid, np.maximum(floor, 1.2533 * _rolling(steps, 21) / 21), np.nan)
+        # A difference of two long floating-point prefix sums can change the
+        # nearest match for near-identical bond moves. Sum just these 21 steps.
+        trailing = np.convolve(steps, np.ones(21))[:len(steps)]
+        self.scale = np.where(valid, np.maximum(floor, (trailing / 21) * 1.2533), np.nan)
         self.links = {}
 
     def _move(self, i, j, ok):
@@ -466,7 +496,8 @@ class Study:
                     b=[self.summary(ends[self.band[ends] == b], len(ends)) for b in range(10)],
                     all=self.summary(ends, len(ends)))
 
-    def event(self, peak, count):
+    def event(self, peak, count, first, last):
+        """Dates 0–1 identify the peak window. Overlaps also carry the full span."""
         days = self.flow.days
         j = self.pair[peak]
         actual, matched, marks = [], [], []
@@ -484,6 +515,8 @@ class Study:
             marks.append(iso(mark) if self.weekly and 0 < days[peak] - mark <= 5 else None)
         event = [iso(days[peak]), iso(days[peak-self.length+1]), number(self.amount[peak], 2),
                  number(self.size[peak], 4), count, *actual, iso(days[j]) if j >= 0 else None, *matched]
+        if count > 1:
+            return event + marks + [iso(days[first - self.length + 1]), iso(days[last])]
         return event + marks if any(marks) else event
 
     def payload(self):
@@ -496,7 +529,7 @@ class Study:
             looks[label] = cache[start]
         # If a dense run needs a break for price privacy, retain its biggest peaks first.
         peaks = sorted(episodes(self.amount, self.size, self.length), key=lambda t: -self.size[t[0]])
-        events = sorted((self.event(i, count) for i, count in peaks), reverse=True)
+        events = sorted((self.event(*group) for group in peaks), reverse=True)
         during = [t.disclose(self.moves[k][0], len(days) - 1) if t and np.isfinite(self.amount[-1]) else None
                   for k, t in self.tapes.items()]
         return dict(sum=number(self.amount[-1], 2), size=number(self.size[-1], 6),
@@ -543,17 +576,25 @@ def encode(doc):
 
 
 # Public downloads only. No quote cache, no price logging, no shipping raw arrays.
-def fetch(url, limit=12_000_000, headers=None):
-    with requests.get(url, headers=headers or sources.UA, stream=True, allow_redirects=False,
-                      timeout=(4, 12)) as response:
-        if response.status_code != 200:
-            raise ValueError("Market source unavailable")
-        data = bytearray()
-        for part in response.iter_content(64 * 1024):
-            data.extend(part)
-            if len(data) > limit:
-                raise ValueError("Oversized response")
-        return bytes(data)
+def fetch(url, limit=12_000_000, headers=None, alternate=None):
+    """One retry for transport failures or a transient server error."""
+    for attempt in range(2):
+        try:
+            with requests.get(alternate if attempt and alternate else url, headers=headers or sources.UA,
+                              stream=True, allow_redirects=False, timeout=(4, 12)) as response:
+                if response.status_code in (500, 502, 503, 504) and not attempt:
+                    continue
+                if response.status_code != 200:
+                    raise ValueError("Market source unavailable")
+                data = bytearray()
+                for part in response.iter_content(64 * 1024):
+                    data.extend(part)
+                    if len(data) > limit:
+                        raise ValueError("Oversized response")
+                return bytes(data)
+        except (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError):
+            if attempt:
+                raise
 
 
 def yahoo(symbol, cut, hourly=False):
@@ -561,8 +602,10 @@ def yahoo(symbol, cut, hourly=False):
     query = "interval=1h&range=729d" if hourly else f"interval=1d&period1=946684800&period2={end}"
     if hourly and symbol.endswith("=X"):
         query = "range=730d&interval=60m"  # Same translation history as the tab and C31.
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/" + quote(symbol, safe="=")
-    result = json.loads(fetch(url + "?" + query))["chart"]["result"][0]
+    base = "https://query1.finance.yahoo.com/v8/finance/chart/"
+    url = base + quote(symbol, safe="=") + "?" + query
+    alternate = base + "USD" + symbol + "?" + query if symbol in build.FX_SYM.values() else None
+    result = json.loads(fetch(url, alternate=alternate))["chart"]["result"][0]
     meta = result["meta"]
     aliases = {symbol, "USD" + symbol} if symbol.endswith("=X") else {symbol}
     intervals = ("1h", "60m") if hourly else ("1d",)
@@ -580,6 +623,12 @@ ARCHIVES = {
 }
 RBI = "https://raw.githubusercontent.com/indiamacrofinance/indiamacrofinance/main/data/"
 MOF = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/"
+JGB_EARLY = "https://raw.githubusercontent.com/DarshitSarda/Global_Macro_Pulse/72e82880e2f2bcba8a46f4c1befe9dff2f46251a/rates/GJGB10_Index.xlsx"
+JGB_CASH = {
+    "2006-02-07": "https://raw.githubusercontent.com/detsubh/tail-risk-intercon/837c4324202d56de2c185bc655ef9ac1747eeac7/Japan%2010-Year%20Bond%20Yield%20Historical%20Data.csv",
+    "2023-11-01": "https://raw.githubusercontent.com/conquerv0/PortfolioAgent/bd5433a6e403572a9f457c5306a1f809c5c7bfac/data/Government%20Bond%20Yield%20Data/Japan%2010-Year%20Bond%20Yield%20Historical%20Data.csv",
+}
+JGB_OFFICIAL = "2025-03-31"
 
 
 def records(url, japanese=False):
@@ -590,8 +639,39 @@ def records(url, japanese=False):
     return csv.DictReader(lines)
 
 
+def japan_archive(calendar):
+    """Use C31's contemporary JGB benchmarks on the ministry's session dates."""
+    import openpyxl
+    book = openpyxl.load_workbook(io.BytesIO(fetch(JGB_EARLY)), read_only=True, data_only=True)
+    try:
+        source = book.active.iter_rows(max_col=2, values_only=True)
+        if next(source)[1] != "GJGB10 Index":
+            raise ValueError("Unexpected JGB series")
+        rows = {}
+        for d, v in source:
+            if isinstance(d, datetime) and v is not None:
+                day = str(d.date())
+                if day in calendar and day < min(JGB_CASH):
+                    rows[day] = round(float(v) * 100, 7)
+    finally:
+        book.close()
+    for start, end in pairwise([*JGB_CASH, JGB_OFFICIAL]):
+        cash = {}
+        for r in records(JGB_CASH[start]):
+            day = str(datetime.strptime(r["Date"], "%m/%d/%Y").date())
+            if start <= day < end and day in calendar:
+                cash[day] = r
+        previous = None
+        for day, r in sorted(cash.items()):
+            value = round(float(r["Price"]) * 100, 7)
+            if r["High"] != r["Low"] or value != previous:
+                rows[day] = value
+            previous = value
+    return rows
+
+
 def japan_yield(cut):
-    rows, releases = {}, {}
+    rows, releases, calendar = {}, {}, set()
     for file in ("historical/jgbcme_all.csv", "jgbcme.csv"):
         for r in records(MOF + file, japanese=True):
             if not re.fullmatch(r"\d{4}/\d{1,2}/\d{1,2}", r["Date"]) or r["10Y"] in ("", "-"):
@@ -599,14 +679,18 @@ def japan_yield(cut):
             d = datetime.strptime(r["Date"], "%Y/%m/%d").date()
             if d.year < 2000 or d >= cut:
                 continue
+            if str(d) < JGB_OFFICIAL:
+                calendar.add(str(d))
+                continue
             # MoF constant maturity is released the following Tokyo banking day.
             release = d + timedelta(days=1)
             while not context._open(release, "XJPX"):
                 release += timedelta(days=1)
             if release <= cut:
-                rows[str(d)] = round(float(r["10Y"]) * 100, 5)
+                rows[str(d)] = round(float(r["10Y"]) * 100, 7)
                 releases[str(d)] = str(release)
-    return Tape(rows, "yield", availability=releases)
+    rows.update(japan_archive(calendar))
+    return Tape(rows, "yield", availability=releases, breaks=[*JGB_CASH, JGB_OFFICIAL])
 
 
 def india_yield(cut):
@@ -647,14 +731,19 @@ def index_tape(name, cut):
     if data["meta"]["instrumentType"] != "INDEX":
         raise ValueError("Expected a cash index")
     tz = ZoneInfo(data["meta"]["exchangeTimezoneName"])
+    if name in LOCAL_CUTS and tz.key != LOCAL_CUTS[name][0]:
+        raise ValueError("Unexpected venue clock")
     q = data["indicators"]["quote"][0]
     rows, breaks = {}, []
     if hourly:
         fmt = "%m/%d/%Y" if name == "PSEI" else "%Y-%m-%d"
-        for r in records(ARCHIVES[name]):
-            d = datetime.strptime(r["Date"], fmt).date()
+        archive = {datetime.strptime(r["Date"], fmt).date(): r for r in records(ARCHIVES[name])}
+        for d, r in sorted(archive.items()):
             if d <= cut and d.weekday() < 5:
-                rows[str(d)] = float(r["Price"].replace(",", ""))
+                close = float(r["Price"].replace(",", ""))
+                if rows and r["High"] == r["Low"] and close == rows[next(reversed(rows))]:
+                    continue  # holiday carry in the archive
+                rows[str(d)] = close
         last = max(rows)
     for i, stamp in enumerate(data["timestamp"]):
         local = datetime.fromtimestamp(stamp, tz)
@@ -662,17 +751,18 @@ def index_tape(name, cut):
         close = q["close"][i]
         if day > cut or day.weekday() >= 5 or close is None:
             continue
+        value = round(close * 100, 4) if name in YIELDS else close
         if hourly:
             if str(day) <= last or (local.hour, local.minute) != (14, 30 if name == "PSEI" else 0):
                 continue
             if not breaks:
                 breaks.append(str(day))
-        elif not q["volume"][i] and q["high"][i] == q["low"][i]:
-            if name == "US10Y" or (rows and close == rows[next(reversed(rows))]):
-                continue
+        elif (rows and not q["volume"][i] and q["high"][i] == q["low"][i]
+              and value == rows[next(reversed(rows))]):
+            continue
         if str(day) in rows:
             raise ValueError("Duplicate index session")
-        rows[str(day)] = round(close * 100, 5) if name in YIELDS else close
+        rows[str(day)] = value
     return Tape(rows, "yield" if name in YIELDS else "index", breaks=breaks)
 
 
@@ -713,10 +803,10 @@ def currency_tape(noon, ny):
     return Tape({**noon, **ny}, "fx", availability=available, breaks=[NY_START])
 
 
-def price_cut(now):
-    """Conservative common cut for completed daily bars, including US proxies."""
-    local = now.astimezone(sources.NY)
-    return local.date() - timedelta(days=int(local.hour < 17))
+def price_cut(now, market=None):
+    zone, cutoff = LOCAL_CUTS.get(market, ("America/New_York", 1700))
+    local = now.astimezone(ZoneInfo(zone))
+    return local.date() - timedelta(days=int(local.hour * 100 + local.minute < cutoff))
 
 
 
@@ -754,7 +844,7 @@ def load_markets(now):
         for ccy in ccys:
             jobs[pool.submit(fx_inputs, ccy, now)] = ccy
         for name in sorted(set(REFERENCE.values())):
-            jobs[pool.submit(index_tape, name, cut)] = name
+            jobs[pool.submit(index_tape, name, price_cut(now, name))] = name
         for job in as_completed(jobs):
             try:
                 results[jobs[job]] = job.result()
@@ -779,7 +869,11 @@ def load_markets(now):
             except Exception:
                 pass  # Same NY clock from Yahoo. Label the source on the sheet.
         if ny and max(ny) >= recent and (noon or ccy not in H10.values()):
-            currencies[ccy] = currency_tape(noon, ny)
+            try:
+                currencies[ccy] = currency_tape(noon, ny)
+            except ValueError:
+                print(f"Invalid currency history for {ccy}")
+                continue
             providers[ccy] = ("Federal Reserve H.10, then " if noon else "") + provider + "."
     return Markets(conversions, indices, currencies, providers)
 
@@ -789,13 +883,17 @@ def market_notes(spec, markets):
     source = {
         "PSEI": "PSEi cash archive and Yahoo Finance",
         "VNINDEX": "VN-Index cash archive and Yahoo Finance",
-        "JP10Y": "Japan Ministry of Finance, constant maturity",
+        "JP10Y": "GJGB10, cash benchmarks from 7 Feb 2006 and MoF constant maturity from 31 Mar 2025",
         "IN10": "Indian market archive and RBI via India Macro Finance",
         "US10Y": "Yahoo Finance, Cboe 10-year yield",
     }.get(name, "Yahoo Finance")
     notes = []
-    if spec["src"] == "ksd":
+    if spec["src"] in ("kospi", "kosdaq"):
+        notes.append("Includes Nextrade from 4 Mar 2025.")
+    elif spec["src"] == "ksd":
         notes.append("All US stocks to 16 Nov 2026, top 50 thereafter. 26 Nov is a monthly residual.")
+    elif spec["src"] == "mof" and spec["id"].startswith("jp_res_"):
+        notes.append("US market proxy. This report does not give destinations or hedge ratios.")
     if name in markets.indices:
         notes.append(f"{name} from {source} through {iso(markets.indices[name].days[-1])}.")
     else:
