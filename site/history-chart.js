@@ -231,10 +231,10 @@
     find('h2').textContent = meta.name || meta.id;
     if (event) {
       const label = document.createElement('p');
-      label.dataset.start = event.start;
+      if (event.start) label.dataset.start = event.start;
       label.dataset.end = event.end;
-      label.textContent = 'Start ' + eventDay(event.start) + (marked.start ? '' : ' (no bar)') +
-        ' · End ' + eventDay(event.end);
+      label.textContent = (event.start ? 'Start ' + eventDay(event.start) + (marked.start ? '' : ' (no bar)') + ' · ' : '') +
+        'End ' + eventDay(event.end);
       label.style.color = 'var(--ink)';
       title.after(label);
     }
