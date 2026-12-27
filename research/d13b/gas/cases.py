@@ -249,7 +249,7 @@ def gassco():
     """
     raw = pd.read_csv(common.CACHE/'gassco.csv')
     for a,b in [('published','published_at_utc'),('start','event_start_utc'),('end','event_stop_utc')]:
-        raw[a] = pd.to_datetime(raw[b],utc=True).dt.tz_convert('Europe/Amsterdam')
+        raw[a] = pd.to_datetime(raw[b],utc=True,format='ISO8601').dt.tz_convert('Europe/Amsterdam')
     df = raw[raw.interval_index.eq(0)].sort_values(['published','version'])
     initial = df.drop_duplicates('thread_id',keep='first')
     initial = initial[(initial.version==1)&(initial.event_status=='Active')&
