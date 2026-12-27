@@ -704,10 +704,12 @@ def test_claims_with_hourly_windows_for_all_260_weeks_still_fits():
     assert len(H._json(full)) < 100_000
 
 
-def test_release_job_keeps_the_edition_and_two_minute_budget():
+def test_release_job_keeps_the_edition_whatever_the_histories_do():
     workflow = (H._HERE.parents[1]/".github/workflows/nextdays.yml").read_text()
     assert workflow.index("nextdays.build --out out") < workflow.index("nextdays.history --out out")
-    assert "timeout-minutes: 2\n        run: python -m nextdays.history --out out" in workflow
+    # A failed or stuck history step must still leave files to publish beside the calendar.
+    assert "timeout -k 5 150 python -m nextdays.history --out out || {" in workflow
+    assert "cp nextdays/history/*.json out/events_history/" in workflow
     assert "git add nextdays.json events_history/*.json site/vercel.json" in workflow
 
 
