@@ -17,6 +17,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from functools import lru_cache
+from http.client import HTTPException
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -217,6 +218,11 @@ def _sessions(market, year):
 
 def is_session(calendar, day):
     return all(day in _sessions(k, day.year) for k in calendar.split("+"))
+
+
+def last_fx_session(day):
+    """The latest 17:00 New York FX close on or before `day` (none on a weekend, 25 December or 1 January)."""
+    return prior_close(day + DAY, "FX", "daily")
 
 
 @lru_cache(maxsize=4096)
@@ -539,14 +545,33 @@ def build(branch, root, day):
     return validate_report(dict(schema=1, branch=branch, as_of=day.isoformat(), series=series), branch)
 
 
+RAW_FILE = re.compile(r"https://raw\.githubusercontent\.com/([^/]+/[^/]+)/([^/]+)/(.+)")
+
+
 def download(url):
+    """Read a URL. A raw.githubusercontent.com file it cannot get is read once more through the GitHub API.
+
+    26 Dec 2026, 16:17-17:17 UTC: raw downloads failed on the runners for an hour while the API still answered. Every
+    tab read as behind, and the watchdog lost its record of first sightings and of the day's re-runs.
+    """
+    try:
+        return _open(url)
+    except (OSError, HTTPException):
+        raw = RAW_FILE.fullmatch(url)
+        if not raw or not (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")):
+            raise
+        repo, ref, path = raw.groups()
+        return _open(f"https://api.github.com/repos/{repo}/contents/{path}?ref={ref}", "application/vnd.github.raw+json")
+
+
+def _open(url, accept="application/vnd.github+json"):
     headers = {"User-Agent": "MacroDesk-freshness"}
     # Unauthenticated API calls from shared Actions runners hit the 60-an-hour limit (Desk health 403s, 14-15 Dec
     # 2026), so send the job's own token to the GitHub API only; raw downloads stay anonymous.
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if token and url.startswith("https://api.github.com/"):
         headers["Authorization"] = f"Bearer {token}"
-        headers["Accept"] = "application/vnd.github+json"
+        headers["Accept"] = accept
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=35) as f:
         return f.read()

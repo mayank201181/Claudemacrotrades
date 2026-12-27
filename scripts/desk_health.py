@@ -18,6 +18,7 @@ import csv
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -26,7 +27,7 @@ from zoneinfo import ZoneInfo
 from history import coverage
 from history.diagnostics import PUBLISHERS
 from scripts import close_consensus
-from scripts.freshness import BRANCHES, build, prior_close, remote  # noqa: F401  (remote used by --all style fetch)
+from scripts.freshness import BRANCHES, build, download, prior_close, remote  # noqa: F401  (remote used by --all style fetch)
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "mayank201181/Claudemacrotrades")
 RAW = f"https://raw.githubusercontent.com/{REPO}"
@@ -80,6 +81,21 @@ def get(url, token=None, raw=False):
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=40) as f:
         body = f.read()
     return body if raw else json.loads(body)
+
+
+def published(url):
+    return json.loads(download(url))
+
+
+def last_report():
+    """The report this run follows, or None before the first one. Any other failure stops the run: publishing
+    without it would erase every first-seen date and the count of today's re-runs."""
+    try:
+        return published(f"{RAW}/health-data/health.json")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
 
 
 def post(url, token, payload):
@@ -569,7 +585,7 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                              ("asiaflows", "asiaflows.json", lambda d: asiaflows_tab(d, now)),
                              ("nextdays", "nextdays.json", lambda d: nextdays_tab(d, now))):
         try:
-            doc = get(f"{RAW}/{branch}-data/{name}")
+            doc = published(f"{RAW}/{branch}-data/{name}")
             if branch == "cftc" and not any(r.get("d") == doc["meta"]["report_date"] for r in doc["rows"]):
                 raise ValueError("No rows for the published report")
             tabs.append(fn(doc))
@@ -580,7 +596,7 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
     for branch, path in (("seasonality", "seasonality-data/meta.json"), ("moves", "seasonality-data/moves.json"),
                          ("analogs", "analogs-data/index.json"), ("technicals-h4", "technicals-h4-data/h4.json")):
         try:
-            doc = get(f"{RAW}/{path}")
+            doc = published(f"{RAW}/{path}")
             tabs.append(publication_tab(branch, doc, now))
             if branch == "seasonality":
                 meta = doc
@@ -589,7 +605,7 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                              error="Publication missing or invalid", repair=None))
     if flows_enabled():
         try:
-            tabs.append(flows_tab(get(f"{RAW}/flows-data/flows.json"), now))
+            tabs.append(flows_tab(published(f"{RAW}/flows-data/flows.json"), now))
         except Exception:  # Never echo raw values, parse errors or publisher text into health-data.
             tabs.append(dict(tab=TAB["flows"], branch="flows", status="fail", as_of=None,
                              expected=flow_run_due(now).isoformat(timespec="minutes"),
@@ -656,11 +672,13 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--previous", type=Path)
+    cli.add_argument("--follow", action="store_true", help="continue from the published health-data report")
     cli.add_argument("--repair", action="store_true")
     cli.add_argument("--as-of", type=datetime.fromisoformat)
     a = cli.parse_args()
     now = a.as_of or datetime.now(UTC)
-    prev = json.loads(a.previous.read_text()) if a.previous and a.previous.exists() else None
+    prev = last_report() if a.follow else (
+        json.loads(a.previous.read_text()) if a.previous and a.previous.exists() else None)
     result = check(now, os.environ.get("GH_TOKEN"), prev, a.repair)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(result, indent=1) + "\n")

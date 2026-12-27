@@ -37,6 +37,26 @@ def test_ny_migration_replaces_legacy_cache_and_records_real_cut(tmp_path, monke
     assert receipt == dict(as_of=close, fx_history=fx_sources.FX_HISTORY, symbols=sorted(symbols))
 
 
+@pytest.mark.parametrize("as_of,last,stale", [
+    ("2026-12-25", "2026-12-24", False),  # spot FX has no session on 25 December or 1 January
+    ("2027-01-01", "2026-12-31", False),
+    ("2026-12-25", "2026-12-23", True),
+    ("2026-12-28", "2026-12-24", True),
+])
+def test_closed_fx_day_leaves_the_close_before_it_current(tmp_path, monkeypatch, as_of, last, stale):
+    panel = {last: ny_fx.Bar(1.1, 1.2, 1.05, 1.15, ny_fx.DUKA)}
+    monkeypatch.setattr(fx_sources, "official_history", lambda *_: {})
+    monkeypatch.setattr(vol_sources, "fx_universe", lambda: {"EURUSD"})
+    monkeypatch.setattr(ny_fx, "build", lambda *_: {"EURUSD": panel})
+    [row] = fx_sources.fetch_fx(tmp_path, date.fromisoformat(as_of))
+    assert (row["stale"], row["status"], row["as_of"]) == (stale, "stale" if stale else "ok", as_of)
+    ny_fx._write_panel(tmp_path, "EURUSD", panel)
+    monkeypatch.setattr(vol_sources.b, "ny_label", lambda now: None)
+    vol_sources.refresh_ny_fx(tmp_path / "vol", tmp_path, "EURUSD", date.fromisoformat(as_of), None)
+    meta = json.loads((tmp_path / "vol/metadata/EURUSD.json").read_text())
+    assert (meta["stale"], meta["status"]) == (stale, "stale" if stale else "ok")
+
+
 def test_incomplete_ny_migration_cannot_fall_back_to_legacy_inputs(tmp_path, monkeypatch):
     cache.store_series(tmp_path, "EURUSD", {"2025-03-04": 1.13})
     monkeypatch.setattr(fx_sources, "official_history", lambda *_: {})

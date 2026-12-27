@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 from statistics import median
 
+from scripts.freshness import last_fx_session
 from hybrid import cache as legacy, collect, fx_sources, market_sources, transport, duka_guard
 from . import source_bars as b
 
@@ -209,7 +210,8 @@ def refresh_ny_fx(root, hybrid, symbol, as_of, now):
     days = [date.fromisoformat(d) for d in sorted(panel)]
     epoch = date(1970, 1, 1)
     breaks = [(right - epoch).days for left, right in zip(days, days[1:]) if (right - left).days > 20]
-    fresh = coverage["last_date"] == str(as_of)
+    # On 25 December and 1 January the latest close is the session before (scripts/freshness.py).
+    fresh = coverage["last_date"] == str(last_fx_session(as_of))
     source = coverage["latest_source"]
     part = error = None
     live_session = b.ny_label(now)

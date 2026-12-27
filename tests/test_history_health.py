@@ -149,6 +149,7 @@ def test_missed_history_reaches_health_output_without_leaking_details(monkeypatc
 
     monkeypatch.setenv("CHECK_FLOWS", "false")  # Separate integration in test_a68_flows_job.py.
     monkeypatch.setattr(h, "get", get)
+    monkeypatch.setattr(h, "published", get)
     monkeypatch.setattr(h, "remote", remote)
     monkeypatch.setattr(h, "failing_runs", lambda _: [])
     doc = h.check(NOW, token="fixture", work=tmp_path)
