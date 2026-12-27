@@ -14,7 +14,7 @@
   // ---------- text of a page, line by line; the same reading of a stored page and of the screen, so a hit is found again ----------
   const BLOCK = 'p,div,h1,h2,h3,h4,h5,h6,li,ul,ol,table,thead,tbody,tr,td,th,section,article,blockquote,details,summary,dl,dt,dd,header,footer,pre,form';
   const LINE = 'article.tt-item,.sl-item,.cty-row,.cal-ev,tr'; // read as one line, whatever is inside
-  const SKIP = 'script,style,svg,canvas,select,button,input,textarea,nav,.seg,[hidden]:not([data-part-body])';
+  const SKIP = 'script,style,svg,canvas,select,button,input,textarea,nav,.seg,[hidden]';
   const textOf = (el) => {
     let s = '';
     for (const n of el.childNodes) s += n.nodeType === 3 ? n.nodeValue : n.nodeType !== 1 || n.matches(SKIP) ? '' : n.matches(BLOCK) || n.nodeName === 'BR' ? ` ${textOf(n)} ` : textOf(n);
@@ -160,7 +160,6 @@
   function show(el) {
     for (let x = el; x && x !== document.body; x = x.parentElement) {
       if (x.nodeName === 'DETAILS') x.open = true;
-      if (x.dataset.partBody && x.hidden) x.closest('[data-parts]')?.querySelector(`[data-part="${x.dataset.partBody}"]`)?.click();
       if (x.hasAttribute('data-about') && document.querySelector('#app.notes-shut')) [...document.querySelectorAll('.tt-about')].find((b) => b.offsetParent)?.click();
     }
     if (el.nodeName === 'SUMMARY') el.parentElement.open = true;

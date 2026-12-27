@@ -130,7 +130,7 @@ async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) retu
   assert.ok(last && !last.open && last.querySelectorAll('a').length === 2, 'Miscellaneous stands closed, with its links');
   assert.ok(misc.querySelector('.tt-group').compareDocumentPosition(last) & 4, 'and after the items');
   const v = d.createElement('div'); v.innerHTML = G.html(e, { canGo: true });
-  same([...v.querySelectorAll('[data-part]')].map((b) => b.textContent), ['New 3', '2nd day 0', '3rd to 5th day 0', 'Longer 0', 'Misc 1']);
+  assert.equal(v.querySelector('[data-part]'), null, 'no small tabs'); assert.equal(v.querySelectorAll('.tt-days > .tt-group > h3').length, 3, 'every group under its heading');
   for (const word of ['Closes of Thursday', 'Delta prices', 'Epsilon 3.1%', '800 of 801']) assert.match(v.querySelector('[data-about]').textContent, new RegExp(word));
   assert.match(v.querySelector('.gt-item').textContent, /First sentence with a link\.Second line\./);
   assert.match(v.querySelector('.gt-item .gt-meta').textContent, /^new today · Wednesday 21:30 · Move: ALPHA \+1% · Attention ALPHA, two-year high$/);
