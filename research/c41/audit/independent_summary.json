@@ -1,0 +1,60 @@
+{
+  "all": {
+    "new_dates": 642,
+    "paired": 628,
+    "reversed": 330,
+    "reversal_rate": 0.5254777070063694,
+    "matched_rate": 0.5084925690021233,
+    "kept": 0.8442027693711838,
+    "mean_fade_z": 0.14491410107286842,
+    "mean_fade_net_z": 0.05583179337238741,
+    "touch_paired": 604,
+    "touched": 475,
+    "touch_rate": 0.7864238410596026,
+    "touch_matched": 0.8043598233995586,
+    "touch_walk": 0.8020490408648067,
+    "c33_weak": 55,
+    "c33_declines": 21
+  },
+  "2007_2018": {
+    "new_dates": 383,
+    "paired": 375,
+    "reversed": 203,
+    "reversal_rate": 0.5413333333333333,
+    "matched_rate": 0.516888888888889,
+    "kept": 0.7033615294456296,
+    "mean_fade_z": 0.27773293505663443,
+    "mean_fade_net_z": 0.19636381482794407,
+    "touch_paired": 359,
+    "touched": 286,
+    "touch_rate": 0.7966573816155988,
+    "touch_matched": 0.8050139275766016,
+    "touch_walk": 0.8032782299246994,
+    "c33_weak": 34,
+    "c33_declines": 17
+  },
+  "2019_2026": {
+    "new_dates": 259,
+    "paired": 253,
+    "reversed": 127,
+    "reversal_rate": 0.5019762845849802,
+    "matched_rate": 0.49604743083003955,
+    "kept": 1.0564036035569742,
+    "mean_fade_z": -0.051951759575006216,
+    "mean_fade_net_z": -0.15246665740165896,
+    "touch_paired": 245,
+    "touched": 189,
+    "touch_rate": 0.7714285714285715,
+    "touch_matched": 0.8034013605442176,
+    "touch_walk": 0.8002479026096985,
+    "c33_weak": 21,
+    "c33_declines": 4
+  },
+  "block_rule": "timestamp",
+  "raw_sha256": {
+    "ff.csv": "bd1ae1c482d5c1af28693b30f338bda4fdcdb89b81909bf4ac1b73e86eeab9f5",
+    "USDJPY.zip": "1d6cb33c4cd91c2dbc14385e5267084dda7f8d2087de84d9938839a8d304f2e1",
+    "USDJPY_60.json": "582f0f891cf27cedb74f40a160b34935c55c4065c44e53b044fe8c6307288713",
+    "USDJPY_5.json": "70bcd859f0e0653eed7059a2bc95f523f30bdaffa547a8695a86bb50f7facdd6"
+  }
+}

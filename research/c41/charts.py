@@ -36,8 +36,12 @@ def save(f, number, note):
 
 
 def reversal(t):
-    f = canvas("Does the first day unwind after the New York close?",
-               "USDJPY   /   Other surprise dates after removing all events in C33. Each comparison uses matched ordinary days.")
+    five = t.loc["USDJPY/new/close/5/fade"]
+    interval = pd.read_csv(HERE / "precision.csv").query(
+        'basis == "close" and h == 5 and era == "all" and metric == "excess"').iloc[0]
+    f = canvas("USDJPY reversals look ordinary after five sessions",
+               f"Excluding C33 dates   /   Five-session gap {100*five.edge:+.1f} pp   •   95% quarterly bootstrap interval "
+               f"{100*interval.low:+.1f} to {100*interval.high:+.1f} pp   •   Shift p = {five.p:.3f}")
     a, b = [f.add_axes(pos) for pos in ([.075, .235, .40, .48], [.568, .235, .37, .48])]
     x = np.arange(4)
     d = t.loc[[f"USDJPY/new/close/{h}/fade" for h in HS]]
@@ -45,6 +49,7 @@ def reversal(t):
                                       (b, "kept", "base_kept", "Share of day one still in the price", 1.)]:
         y, m = d[col].to_numpy(), d[base].to_numpy()
         ax.set_title(label, loc="left", color=NAVY)
+        ax.axvspan(1.81, 2.19, color="#eef6f5", zorder=-1)
         ax.axhline(ref, c=GREY, lw=1, ls=":")
         ax.grid(axis="y", color=PALE)
         ax.plot(x, m, "o--", color=GREY, lw=1.8, ms=6, label="Ordinary days")
@@ -65,13 +70,15 @@ def reversal(t):
 def markets(t):
     d = t.loc[[f"{m}/new/close/5/fade" for m in FOCUS]]
     f = canvas("How much of day one remains after five sessions?",
-               "First local close after the release   /   100% means no net follow-through. A negative reading means the move reversed in full.", 9)
+               "First local close after the release   /   Below 100% means partial giveback. Above 100% means the initial move extended.", 9)
     a = f.add_axes([.16, .15, .50, .595])
     levels = np.arange(len(d))[::-1]
     a.set_yticks(levels, FOCUS, fontsize=11)
     a.grid(axis="x", color=PALE)
     a.axvline(1., c=GREY, lw=1.2, ls=":")
-    a.axvline(0., c=GREY, lw=.7)
+    a.set_xlim(.60, 1.25)
+    a.set_xticks(np.arange(.60, 1.21, .1))
+    a.axhspan(levels[0]-.5, levels[0]+.5, color="#eef6f5", zorder=-1)
     a.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     for k, (label, col, mark, color) in enumerate([("2007–18", "early_kept", "o", NAVY), ("2019–26", "late_kept", "D", RED)]):
         a.scatter(d[col], levels + (.085 if not k else -.085), s=52, c=color, marker=mark, label=label, zorder=4)
@@ -91,17 +98,17 @@ def markets(t):
 def touch(t):
     keys = ["new"] + SIDES
     labels = ["Fresh dates"] + [LABEL[tag.rsplit("_", 1)[0]] + "  " + ("+" if tag.endswith("above") else "−") for tag in SIDES]
-    f = canvas("How often does USDJPY trade back to the pre-release level?",
-               "Probability of a touch after 17:00 New York   /   The individual sides include previously studied dates. Their pooled counts overlap.", 9.2)
+    f = canvas("USDJPY often revisits the pre-release level",
+               "The two benchmarks imply similar odds. Monitoring starts at 17:00 New York. Individual sides include C33 dates and can overlap.", 9.2)
     for j, h in enumerate((5, 10)):
         d = t.loc[[f"USDJPY/{tag}/pre/{h}/touch" for tag in keys]]
         a = f.add_axes([.25 + j * .375, .15, .295, .575])
         y = np.arange(len(d))[::-1]
         a.set_title(f"Within {h} sessions", loc="left", color=NAVY)
         a.set_yticks(y, labels if j == 0 else [""] * len(d), fontsize=10)
-        a.set_xticks(np.arange(0, 1.01, .25))
+        a.set_xticks(np.arange(.6, 1.01, .1))
         a.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-        a.set_xlim(-.02, 1.03)
+        a.set_xlim(.55, 1.01)
         a.set_ylim(-.65, len(d)-.4)
         a.grid(axis="x", color=PALE)
         a.axhspan(y[0]-.5, y[0]+.5, color="#eff6f6", zorder=-1)

@@ -128,13 +128,13 @@ def summarize(data, use, measure, detail=True):
     else:
         raw, ctl = ev, base
     s = dict(n=n, value=raw, compare=ctl, excess=raw-ctl, kept=kept, base_kept=bk,
-             rate=ev, matched=base, fee_z=mean(a["cost"]), gross_z=gross, net_z=gross-mean(a["cost"]))
+             rate=ev, matched=base, fee_z=mean(a["cost"]), gross_z=gross, net_z=gross-mean(a["cost"]),
+             matched_gross_z=bg, matched_fee_z=mean(a["base_cost"]), matched_net_z=bg-mean(a["base_cost"]))
     if not detail:
         return s
     s.update(hits=a["event"].sum(), first_abs_z=mean(a["distance"]), median_kept=median(a["unit_kept"]),
              full_retrace=mean(a["full"]), big_n=a["big"].sum(), matched_abs_z=mean(a["base_distance"]),
-             matched_gross_z=bg, matched_fee_z=mean(a["base_cost"]),
-             matched_net_z=bg-mean(a["base_cost"]), net_2cost_z=gross-2*mean(a["cost"]),
+             matched_net_2cost_z=bg-2*mean(a["base_cost"]), net_2cost_z=gross-2*mean(a["cost"]),
              median_gross_z=median(a["gross"]), median_net_z=median(a["gross"] - a["cost"]),
              median_fee_z=median(a["cost"]), average_controls=mean(a["controls"]))
     if "walk" in a:
@@ -200,46 +200,60 @@ def grade(q, samples, contrast=False, kind="fade"):
 
 
 def explain(row, e, l):
-    """Even a null cell gets its own numbers. Do not invent a favourable case."""
-    def points(v):
-        return "unavailable" if not np.isfinite(v) else f"{v*100:+.1f} percentage points"
-    def pct(v):
-        return "unavailable" if not np.isfinite(v) else f"{v:.1%}"
-    def gap(arm):
-        if row["contrast"]:
-            return arm["edge"]
-        return arm["value"] - arm["compare"]
-    if not row["n"]:
-        return ("There is a dated hypothesis.", "No valid pair survived.",
-                "The missing comparison says nothing about direction.")
-    if row["contrast"] and not row["ref_n"]:
-        return (f"The flagged state has {row['n']} paired dates.", "The comparison state has none.",
-                f"The observed rate was {pct(row['rate'])} in the flagged state alone.")
-    name = {"fade": "reversed", "touch": "touched", "walk": "touched",
-            "news": "went against the news", "kept": "was given back"}[row["metric"]]
-    if row["contrast"]:
-        opening = f"The early difference in reversal rates after matching was {points(gap(e))}."
-        support = f"Later, {pct(l['rate'])} reversed in the flagged group and {pct(l['ref_rate'])} in the other."
-    else:
-        opening = f"Through 2018, {pct(e['value'])} {name} against {pct(e['compare'])} for the comparison."
-        support = f"From 2019, {pct(l['value'])} {name} against {pct(l['compare'])} for the comparison."
-    if not e["n"]:
-        opening = f"Across {row['n']} paired dates, {pct(row['value'])} {name}."
-    if not l["n"]:
-        support = f"The pooled difference was {points(row['edge'])}. There was no later pair."
+    """Show the best evidence, the failing number and what survives for each cell."""
+    metric = row["metric"]
+    contrast = row["contrast"]
+    def available(s):
+        return s["n"] and (not contrast or s["ref_n"])
+    def fact(s, when):
+        if not available(s):
+            counts = str(s['n']) + (f" and {s['ref_n']}" if contrast else "")
+            return f"{when} there was no usable comparison ({counts} dates)."
+        if contrast:
+            return (f"{when} reversal gaps were {s['excess']*100:+.1f} points in the state "
+                    f"and {s['ref_excess']*100:+.1f} outside it.")
+        if metric == "kept":
+            return f"{when} {s['kept']:.1%} remained against {s['base_kept']:.1%} on ordinary days."
+        if metric in ("touch", "walk"):
+            return (f"{when} {s['rate']:.1%} touched against {s['matched']:.1%} on ordinary days "
+                    f"and {s['walk']:.1%} for the walk.")
+        verb = "moved against the news" if metric == "news" else "reversed"
+        return f"{when} {s['rate']:.1%} {verb} against {s['matched']:.1%} on ordinary days."
+    if not available(row):
+        return ("The comparison was specified in advance.", fact(row, "In total"),
+                "No directional conclusion survives the data gap.")
+    early, late = fact(e, "Through 2018"), fact(l, "From 2019")
+    if not available(e):
+        early = fact(row, "In total")
+    if not available(l):
+        late = "No later sample can check this." if not contrast else fact(l, "From 2019")
+    smallest = min(row["n"], row["ref_n"]) if contrast else row["n"]
     if row["grade"] == "D":
-        broken = f"Late reversal of sign. The later difference from the comparison was {points(gap(l))}."
-    elif row["n"] < 10:
-        broken = f"Only {row['n']} dates. The shift probability was {row['p']:.3f}."
+        if contrast:
+            broken = f"The state difference changed from {100*e['edge']:+.1f} to {100*l['edge']:+.1f} points."
+        elif metric == "kept":
+            broken = f"Later retention reached {l['kept']:.1%}, above the 100% no-change mark."
+        elif metric in ("touch", "walk"):
+            broken = f"Later touches fell {100*(l['walk']-l['rate']):.1f} points below the walk."
+        else:
+            broken = f"The later frequency fell to {l['rate']:.1%}, below half."
+    elif smallest < 10:
+        broken = f"Only {smallest} dates support this comparison. The shift p-value is {row['p']:.3f}."
     elif not row["pass_cut"]:
-        broken = f"The adjusted probability was {row['q']:.3f}, above 0.10."
+        broken = f"The shift p-value is {row['p']:.3f} and the adjusted value is {row['q']:.3f}, above 0.10."
     elif not row["holds_both"]:
         broken = f"The two periods did not confirm it on {e['n']} and {l['n']} dates."
     elif not row["beats_matches"]:
-        broken = f"The matched difference was {points(row['edge'])}."
+        broken = f"The matched difference was {row['edge']*100:+.1f} percentage points."
     else:
-        broken = f"All three checks passed with an adjusted probability of {row['q']:.3f}."
-    return opening, broken, support
+        broken = f"All three checks passed with adjusted p of {row['q']:.3f}."
+    # Put the more favourable of the two descriptive observations first.
+    # This changes text only. State interactions keep their early orientation.
+    if not contrast and available(l) and (not available(e) or l["edge"] > e["edge"]):
+        early, late = late, early
+    if not contrast and row["edge"] <= 0 and (not available(e) or e["edge"] <= 0) and (not available(l) or l["edge"] <= 0):
+        late = "No period beats the comparison. " + late
+    return early, broken, late
 
 
 @dataclass
@@ -322,6 +336,8 @@ class Family:
                                 if field in values:
                                     entry[field + ("_z" if field in ("first", "after", "gross", "cost", "run_low", "run_high") else "")] = values[field][j]
                             entry["net_z"] = values["gross"][j] - values["cost"][j]
+                            entry["cost_source"] = "markets.csv#" + market
+                            entry["kept"] = values["unit_kept"][j]
                             self.weak.append(entry)
         self.groups[key] = by_era
         self.deletions(desc, y, values, yes[0], no[0] if comparison else None, by_era)
@@ -355,7 +371,7 @@ class Family:
                     r = summarize(v, b & keep, kind, detail=False)
                     edge -= r["excess"]
                     s.update(prefix(r, "ref_"))
-                self.sensitivity.append(dict(test=desc["test"], era=era, method=method,
+                self.sensitivity.append(dict(test=desc["test"], era=era, method=method, cost_source="markets.csv#" + desc["market"],
                                              years="|".join(map(str, drop)), **s, edge=edge))
 
     def finish(self):
@@ -387,5 +403,5 @@ class Family:
         csv(tests, "tests.csv")
         csv(pd.DataFrame(self.weak), "thin.csv")
         csv(pd.DataFrame(self.sensitivity), "robustness.csv.gz")
-        csv(self.class_drops, "asset_drops.csv")
+        csv(self.class_drops.assign(cost_source="markets.csv#surviving_markets"), "asset_drops.csv")
         return tests

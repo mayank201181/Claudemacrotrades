@@ -1,0 +1,13 @@
+{
+  "topic": "C41 | After a US data surprise",
+  "headline": "Over five sessions after a US data surprise, USDJPY moved against its first day on 330 of 628 dates (52.5% versus 50.8% on matched ordinary days). By the fifth close it retained 84% of the initial move overall and 106% since 2019.",
+  "n": 628,
+  "base_rate": 0.50849257,
+  "caveat": "The original weak-payroll observation was selected after inspection. C33 dates are excluded here. Archived surveys begin in 2007 and most lack a verifiable pre-release capture.",
+  "assets": [
+    "USDJPY"
+  ],
+  "as_of": "2026-12-24",
+  "grade": "B",
+  "why_rejected": "The +1.7 percentage point gap was consistent with chance (shift p = 0.409, adjusted p = 0.962). Since 2019 the gap was +0.6 points."
+}
