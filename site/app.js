@@ -1017,6 +1017,7 @@
     }
     if (family === 'takeaways' && onThemes()) {
       $('#feedBody').innerHTML = which + (parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>');
+      window.MacroDeskPosts?.items($('#feedBody'));
       const latest = $('#latestPage'); if (latest) latest.onclick = () => { dayPages.shown = ''; renderFeed(family); };
       document.querySelectorAll('#feedBody [data-mail]').forEach((b) => (b.onclick = () => { dayPages.shown = b.dataset.mail; renderFeed(family); }));
       return;
@@ -1303,6 +1304,7 @@
     }
     pageShown = key;
     stamp(); bindLayouts();
+    window.MacroDeskPosts?.items(body);
     window.MacroDeskThemePages.bind(body, (t, row) => { pageBack = window.scrollY; if (row) window.MacroDeskAttention?.aim?.(t, row); [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === t)?.click(); });
     back();
   }

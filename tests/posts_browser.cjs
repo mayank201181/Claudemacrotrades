@@ -57,6 +57,18 @@ const card = `<div class="rich">
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
     assert.deepEqual(errors, []);
 
+    // The News pages: one post under the text of an item; the mail's "Chart:" line opens it, other posts have the button.
+    await page.evaluate((h) => { const m = document.querySelector('main'); m.innerHTML = h; window.scrollTo(0, 0); MacroDeskPosts.items(m); MacroDeskPosts.items(m); },
+      `<article class="tt-item"><p class="tt-text"><b>Breadth.</b> Says ${post(7000001, 'a post')} and more.<br>${post(7000002, 'Chart: @someone on X')}</p></article>
+       <article class="tt-item"><p class="tt-text">A remark ${post(7000003, 'he says')} here.</p><details class="tt-src"><div class="rich">${post(7000004, 'chart')}</div></details></article>
+       <article class="tt-item"><p class="tt-text">No post, though a chart is named.</p></article>`);
+    await page.waitForFunction(() => document.querySelectorAll('iframe').length === 1);
+    assert.deepEqual(await page.$$eval('.px-box', (l) => l.map((b) => [b.dataset.post, b.hidden, b.previousElementSibling.className])),
+      [['7000002', false, 'tt-text'], ['7000003', true, 'tt-text']]);
+    assert.equal(await page.locator('.px-btn').count(), 1);
+    await page.locator('.px-btn').click();
+    await page.waitForFunction(() => document.querySelectorAll('iframe').length === 2);
+
     // X stays silent: a frame off the screen keeps waiting, one he can see gives way to a line of text.
     await page.unroute('**/*');
     await page.route('**/*', (r) => r.fulfill({ contentType: 'text/html', body: '' }));
