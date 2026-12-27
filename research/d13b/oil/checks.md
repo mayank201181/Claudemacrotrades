@@ -1,0 +1,15 @@
+| 1 | Prior research | done | Four EIA studies. None tests the exact Tuesday threshold. |
+| 1 | Frozen rule and dated attacks | partial | [78 weekends](attacks.csv), 37 precise clocks, 41 date-level reports. D13 9/10 vs 26/55 replicated. |
+| 1 | Named WTI | partial | [First trade minute](../wti_named.csv) where delivery and three settlements could be checked. Some expired contracts and later marks missing. |
+| 1 | Ceasefire and peace mirror | partial | [43 reports](ceasefires.csv), two eligible gaps. Broader archive dates lack publication times. |
+| 1 | Weekday overnight attacks | partial | [51 nights](weekday_reports.csv) in 2026, six eligible. UKMTO publication and first full hourly bar, without a complete global wire history. |
+| 1 | Heating oil | done | HO front with month-end exclusion, HOF27 robustness and [individual paths](paths.csv). |
+| 1 | First trade and timing bias | partial | [ICE 2019 and 18:00 hourly comparisons](opening_check.csv). Full ICE tape unavailable. WTI first positive-volume minute checked separately. |
+| 1 | Raw and search-adjusted shuffles | done | 100,000 raw, 20,000 joint [oil searches](search_family.csv), second 100,000 and full-topic bound. Consecutive July weekends grouped. |
+| 1 | Matched controls and 2026 | done | [Daily matches](matched.csv) and [revised marks](matched_dated.csv). Abqaiq outside caliper. Control reuse disclosed. |
+| 1 | Fragility | done | [96 cells](fragility.csv) across two clocks. All six thresholds, four closes and two retention levels. |
+| 1 | Excursions and range multiples | partial | [Daily envelopes](paths.csv), available hourly extrema and separate weekday and WTI ledgers. Exact settlement-cutoff tape incomplete. |
+| 1 | Contract roll and year-end | partial | [Roll ledger](excluded_rolls.csv) identifies 16 exclusions, seven paired bridges. Zero scheduled roll in scored cases. Year-crossing lead-ins split. |
+| 1 | 24 Dec contracts and 1% price | partial | [Six dated closes](christmas.csv) with exact and tick thresholds. NYMEX close proxies only, no official ICE settlement or Friday anchor. |
+| 1 | Weekend reports since settlement | partial | UKMTO 270 and Ras Isa distinguished. Archive coverage limited, second-side confirmation unavailable. |
+| 1 | Chart, grade and holder implications | done | [Opening-price comparison](opening.svg), explicit rejection and remaining evidence. |

@@ -1,0 +1,71 @@
+label,url,accessed,sha256,size,error
+RCLC1.xls,https://www.eia.gov/dnav/pet/hist_xls/RCLC1d.xls,2026-12-27T01:27:32+00:00,5a041a1f5d692d5fc810194c0ffe276028c82aac0e46cc419fa13f07ef4bb09d,494592,
+RCLC2.xls,https://www.eia.gov/dnav/pet/hist_xls/RCLC2d.xls,2026-12-27T01:27:33+00:00,a8f7c4026d99b09cec8ad2157ea28dafa8dfb71cf15fcdd4a92edb4651cce03b,468480,
+alerts.json,https://raw.githubusercontent.com/sjbe/hormuz-incident-log/354ae200f2aa276b3eee4b1ae08039e9e8d14624/data/incidents.json,2026-12-27T01:25:19+00:00,e46521e08d4711ff4629a6f7e469b7a99a240919841c3d3440c1dfcc6704f1e9,214654,
+eia41413.html,https://www.eia.gov/todayinenergy/detail.php?id=41413,2026-12-27T01:26:08+00:00,74a6a72927d167707bf3f5364830debb6f8f7237ab74a615b66079a71036539e,56682,
+eia42675.html,https://www.eia.gov/todayinenergy/detail.php?id=42675,2026-12-27T01:26:09+00:00,e0663b0afe0049e13c56fdf32c6291edc1f611a0c25c76fb62fdb3cb83709886,53876,
+eia47917.html,https://www.eia.gov/todayinenergy/detail.php?id=47917,2026-12-27T01:26:12+00:00,6318caee3d1a29030106f86409be57d4ef10c12bec3f4ddc7edc29470bc85346,54137,
+eia67604.html,https://www.eia.gov/todayinenergy/detail.php?id=67604,2026-12-27T01:26:10+00:00,b37444661f35dff11ad6d8d8681b0c0e3351346bfc604be3251e368bac4cb3b4,55196,
+eia68485.html,https://www.eia.gov/todayinenergy/detail.php?id=68485,2026-12-27T01:26:11+00:00,fcd9637cda301262cc5945a3f9908e849c1dc025807b75ca5b5f7b2c7bd8e055,54220,
+flow.tgz,https://codeload.github.com/chanhao2016-maker/attention-flow/tar.gz/d3ac6094d202cd83cf3bb068f94860c1d024f5ad,2026-12-27T01:34:08+00:00,78afea635c660503446e71f2d98414787c859791bc7a7586b36d4bf882d5ceea,1.5551892e+08,
+maritime,https://raw.githubusercontent.com/iMariner/maritime-security-tracker/004fad2f07ae5917c945209418bc9f3eec03f76d/data/incidents.json,2026-12-27T01:36:39+00:00,840a731fdbcffcb1538afbad0b799a9f6baf59ada4920b1f967f98ea7a44f79b,6726751,
+old.csv,https://raw.githubusercontent.com/abdoulayebalde-bit/exchange-rate-forecast/63f20c4a27d983f38130eebf1e5e207479358b70/data/raw/Brent_Oil_Futures_Historical_Data.csv,2026-12-27T01:25:17+00:00,6ee2a264a2ff1f585c2a83990d2f254e3f7be9bdce5f0b5860259ca1eb583add,320837,
+truths,https://raw.githubusercontent.com/msoos/trump-truths-analysis/0796fece1fa353cfc32a8dd5ddde0fdb0251db7d/truth_archive.json,2026-12-27T01:32:10+00:00,3a3c0fdadc7e21bf2978a4c7e02e66d8c33df16fbaad8bc945c15cbe5e18af82,21909023,
+weekend24.html.gz,https://raw.githubusercontent.com/chanhao2016-maker/attention-flow/d3ac6094d202cd83cf3bb068f94860c1d024f5ad/data/raw/events/2026/12-24.html.gz,2026-12-27T01:36:22+00:00,645f4ffa9d7059fabc96ca0ceb5f1aefee8e175e59e2e34ddaf0d2c71e5c6801,6416,
+weekend26.html.gz,https://raw.githubusercontent.com/chanhao2016-maker/attention-flow/d3ac6094d202cd83cf3bb068f94860c1d024f5ad/data/raw/events/2026/12-26.html.gz,2026-12-27T01:36:22+00:00,c25294ed857bd53587acb9addb469e6f3e79c03313ff67a34e22d631769433cd,5166,
+wiki.tgz,https://codeload.github.com/nixworks/wiki-raw/tar.gz/96090c10f91c8c1be0c91201e217f4aef78f0989,2026-12-27T01:32:28+00:00,973fd6a9a66432b0816de46ea5ddacc1aa9ca6281db68a8801905e9c5f5d1ec7,8909383,
+xmas.html.gz,https://raw.githubusercontent.com/chanhao2016-maker/attention-flow/d3ac6094d202cd83cf3bb068f94860c1d024f5ad/data/raw/events/2026/12-25.html.gz,2026-12-27T01:33:20+00:00,0f4b6b98a5b72ea0dd3f3496e32e5e99a8c6a1f66f5feefb7213bc48e437c50d,5630,
+y_BZ=F_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:20+00:00,44a50bbf3db85391e8a7dc89de7c32931de79abdd7f276f15b430780b997ef15,508667,
+y_BZ=F_1h,https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:25:21+00:00,4d59204bec668449fbf1938cabf55b242cdb164f17ad323ace508ce3dcee01f1,1130559,
+y_BZF27.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZF27.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_BZG27.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZG27.NYM?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:27+00:00,41fd488128e9e945af0fad51701dd1718f33861300859d0f12debd81f32a68d0,207996,
+y_BZG27.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/BZG27.NYM?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:25:28+00:00,3620c00a3ce10f15f0f6c310672b453040ce9013794f9d474367038ee91bee73,421461,
+y_BZH27.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZH27.NYM?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:32+00:00,74ede1ba003262805dee799cb0607ac3a54b0315ec7fa1414fe30225b0e8291d,208515,
+y_BZH27.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/BZH27.NYM?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:25:33+00:00,32694e531a00ce175f5dddd7d6af6f86f9460628dfd06195e05479d5de31d30b,350075,
+y_BZJ26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZJ26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_BZK26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZK26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_BZM26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZM26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_BZN26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZN26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_BZQ26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZQ26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_BZU26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZU26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_BZV26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZV26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_BZX26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZX26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_BZZ26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/BZZ26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CL=F_1d,https://query1.finance.yahoo.com/v8/finance/chart/CL=F?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:22+00:00,7c5cb041b6b36039f67ebdb6b903c044a5fe178fe447b35bc519b4ecc23739d2,698403,
+y_CL=F_1h,https://query1.finance.yahoo.com/v8/finance/chart/CL=F?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:25:23+00:00,a6bfba75e0f35ed37283179f6eca2f5a64c6bd89b049d536cb19043cc44b9975,1136619,
+y_CLF26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLF26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLF26.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/CLF26.NYM?period1=1735430400&period2=1798243200&interval=1h,,,,HTTP Error 404: Not Found
+y_CLF27.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLF27.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLF27.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/CLF27.NYM?period1=1735430400&period2=1798243200&interval=1h,,,,HTTP Error 404: Not Found
+y_CLG09.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLG09.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLG26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLG26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLG26.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/CLG26.NYM?period1=1735430400&period2=1798243200&interval=1h,,,,HTTP Error 404: Not Found
+y_CLG27.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLG27.NYM?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:29+00:00,c23c33c1e4cd911e82fab48c8d252d27bf1d43ece2bde38f23c5fead7ccbf48e,229710,
+y_CLG27.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/CLG27.NYM?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:25:30+00:00,e66c0d798c7ba857232da03e2e79f54b6892a91fef6344958276cf6b8dbd1600,752967,
+y_CLH10.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLH10.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLH26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLH26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLH26.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/CLH26.NYM?period1=1735430400&period2=1798243200&interval=1h,,,,HTTP Error 404: Not Found
+y_CLH27.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLH27.NYM?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:34+00:00,e119c84e778135adc20979d4dcd1f88d053c0714edc700ef9937a05e5dc84727,208769,
+y_CLH27.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/CLH27.NYM?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:25:36+00:00,5874ec4e1cc4aac9653b44ff62a8d36a6d9d84def1dbecf5089090dc28051be4,790148,
+y_CLJ26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLJ26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLK26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLK26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLM21.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLM21.NYM?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:40+00:00,421ab4c5eb60a8cb07cc46a86864eb4e80cc54715bd068626293941d2c48fc3d,1028,
+y_CLM26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLM26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLM26.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/CLM26.NYM?period1=1735430400&period2=1798243200&interval=1h,,,,HTTP Error 404: Not Found
+y_CLN12.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLN12.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLN26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLN26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLQ26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLQ26.NYM?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:43+00:00,01f3782e515710b4d00747cda29c7513b505beb9ab6bc267cedcdd338a36511a,223023,
+y_CLQ26.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/CLQ26.NYM?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:26:56+00:00,b8f87fa0c5cee33747edc8a80db09e9fd6b3dcdf7d0f2959c5035bef3677f1fd,772715,
+y_CLU26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLU26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLV19.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLV19.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLV26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLV26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLX26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLX26.NYM?period1=473385600&period2=1798243200&interval=1d,,,,HTTP Error 404: Not Found
+y_CLZ26.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/CLZ26.NYM?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:46+00:00,0aac9e8875ad80a360a0ef73e460001bc697abdac9bff1c78a3e5937929a0a05,231871,
+y_CLZ26.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/CLZ26.NYM?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:26:58+00:00,6baec26b6ef179b175725d8aab531e4cc518a0bdb39541154e681ab97e031a97,1098713,
+y_HO=F_1d,https://query1.finance.yahoo.com/v8/finance/chart/HO=F?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:24+00:00,087424e7bb445d4d72f87507e6f56794aec4c2384738e3d7ab14bdfce5245d33,730360,
+y_HO=F_1h,https://query1.finance.yahoo.com/v8/finance/chart/HO=F?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:25:25+00:00,8028fcd5895f2b4398e92a199299182ab709214561a4d2e24d3b1525e1f1aea8,1161152,
+y_HOF27.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/HOF27.NYM?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:30+00:00,36e9728a683a747b0a29c239edcc3015dbeea805e263c0cc3107115008ee5f25,109705,
+y_HOF27.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/HOF27.NYM?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:25:31+00:00,0eff3b59e057b242a54cfb88a83753b452d4f4d72eff16b191037ed6636a4c5c,779744,
+y_HOG27.NYM_1d,https://query1.finance.yahoo.com/v8/finance/chart/HOG27.NYM?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:36+00:00,c1b141a7d1f2ee1b6711d53d3cc06c42b8e4f963f383b1d633111f044a50a46a,83235,
+y_HOG27.NYM_1h,https://query1.finance.yahoo.com/v8/finance/chart/HOG27.NYM?period1=1735430400&period2=1798243200&interval=1h,2026-12-27T01:25:38+00:00,3cf2885f53464cf1b5b1836bfbd5f11f26f8b6ed1898f3c7927145338380fad8,720440,
+y_^OVX_1d,https://query1.finance.yahoo.com/v8/finance/chart/%5EOVX?period1=473385600&period2=1798243200&interval=1d,2026-12-27T01:25:26+00:00,14ab021a97e0ab37fb46b9497476cbfa222fa7345448d07ebd9f54c40727d058,507599,

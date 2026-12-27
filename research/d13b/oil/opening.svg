@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 685" width="1140" height="685">
+<title>How often did Brent retain half the opening gap?</title>
+<desc>Weekend attacks for which either the daily or the dated opening mark gives an up gap of at least one percent. Repeated episode members are flagged.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="30" y="35" font-size="15" fill="#006c64" text-anchor="start" font-weight="700">BRENT   /   WEEKEND ATTACK REPORTS   /   2005–2026</text>
+<text x="30" y="76" font-size="30" fill="#153348" text-anchor="start" font-weight="700">Does Tuesday keep half of the opening gap?</text>
+<text x="30" y="105" font-size="17" fill="#435c6b" text-anchor="start" font-weight="400">All weekends qualifying on either clock. The last column shows the alternative mark used for the gap.</text>
+<text x="30" y="151" font-size="16" fill="#435c6b" text-anchor="start" font-weight="700">Monday</text>
+<text x="310" y="151" font-size="16" fill="#435c6b" text-anchor="end" font-weight="700">Daily gap</text>
+<text x="474" y="151" font-size="16" fill="#435c6b" text-anchor="end" font-weight="700">Kept Tue</text>
+<text x="667" y="151" font-size="16" fill="#435c6b" text-anchor="end" font-weight="700">Revised gap</text>
+<text x="835" y="151" font-size="16" fill="#435c6b" text-anchor="end" font-weight="700">Kept Tue</text>
+<text x="875" y="151" font-size="16" fill="#435c6b" text-anchor="start" font-weight="700">Source</text>
+<path d="M30,165 L1105,165" stroke="#153348" stroke-width="2" />
+<rect x="30" y="167" width="1075" height="38" fill="#f2f7f9"/>
+<text x="35" y="191" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2009-01-05</text>
+<text x="310" y="191" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+2.75%</text>
+<path d="M346,185 L418,185" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,185 L391.674418604651,185" stroke="#006c64" stroke-width="7" />
+<path d="M364,178 L364,192" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="191" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">281%</text>
+<circle cx="492" cy="185" r="5" fill="#006c64"/>
+<text x="667" y="191" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+2.75%</text>
+<path d="M707,185 L779,185" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,185 L752.674418604651,185" stroke="#006c64" stroke-width="7" />
+<path d="M725,178 L725,192" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="191" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">281%</text>
+<circle cx="853" cy="185" r="5" fill="#006c64"/>
+<text x="875" y="191" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">Daily only</text>
+<text x="35" y="230" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2010-02-08</text>
+<text x="310" y="230" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+1.11%</text>
+<path d="M346,224 L418,224" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,224 L397.58441558441564,224" stroke="#006c64" stroke-width="7" />
+<path d="M364,217 L364,231" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="230" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">330%</text>
+<circle cx="492" cy="224" r="5" fill="#006c64"/>
+<text x="667" y="230" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+1.11%</text>
+<path d="M707,224 L779,224" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,224 L758.5844155844156,224" stroke="#006c64" stroke-width="7" />
+<path d="M725,217 L725,231" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="230" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">330%</text>
+<circle cx="853" cy="224" r="5" fill="#006c64"/>
+<text x="875" y="230" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">Daily only</text>
+<rect x="30" y="245" width="1075" height="38" fill="#f2f7f9"/>
+<text x="35" y="269" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2014-10-20</text>
+<text x="310" y="269" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+1.99%</text>
+<path d="M346,263 L418,263" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,263 L370.0,263" stroke="#006c64" stroke-width="7" />
+<path d="M364,256 L364,270" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="269" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">100%</text>
+<circle cx="492" cy="263" r="5" fill="#006c64"/>
+<text x="667" y="269" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+1.99%</text>
+<path d="M707,263 L779,263" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,263 L731.0,263" stroke="#006c64" stroke-width="7" />
+<path d="M725,256 L725,270" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="269" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">100%</text>
+<circle cx="853" cy="263" r="5" fill="#006c64"/>
+<text x="875" y="269" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">Daily only</text>
+<text x="35" y="308" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2019-09-16</text>
+<text x="310" y="308" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+11.26%</text>
+<path d="M346,302 L418,302" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,302 L365.6637168141593,302" stroke="#006c64" stroke-width="7" />
+<path d="M364,295 L364,309" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="308" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">64%</text>
+<circle cx="492" cy="302" r="5" fill="#006c64"/>
+<text x="667" y="308" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+18.85%</text>
+<path d="M707,302 L779,302" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,302 L723.5779735682819,302" stroke="#aa4229" stroke-width="7" />
+<path d="M725,295 L725,309" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="308" font-size="17" fill="#aa4229" text-anchor="end" font-weight="700">38%</text>
+<circle cx="853" cy="302" r="5" fill="#aa4229"/>
+<text x="875" y="308" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">ICE via EIA</text>
+<rect x="30" y="323" width="1075" height="38" fill="#f2f7f9"/>
+<text x="35" y="347" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2026-04-20</text>
+<text x="310" y="347" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+6.45%</text>
+<path d="M346,341 L418,341" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,341 L374.67238421955403,341" stroke="#006c64" stroke-width="7" />
+<path d="M364,334 L364,348" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="347" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">139%</text>
+<circle cx="492" cy="341" r="5" fill="#006c64"/>
+<text x="667" y="347" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+6.45%</text>
+<path d="M707,341 L779,341" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,341 L735.672384219554,341" stroke="#006c64" stroke-width="7" />
+<path d="M725,334 L725,348" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="347" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">139%</text>
+<circle cx="853" cy="341" r="5" fill="#006c64"/>
+<text x="875" y="347" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">Daily only</text>
+<text x="35" y="386" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2026-06-08</text>
+<text x="310" y="386" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+2.59%</text>
+<path d="M346,380 L418,380" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,380 L349.83402489626553,380" stroke="#aa4229" stroke-width="7" />
+<path d="M364,373 L364,387" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="386" font-size="17" fill="#aa4229" text-anchor="end" font-weight="700">-68%</text>
+<circle cx="492" cy="380" r="5" fill="#aa4229"/>
+<text x="667" y="386" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+2.92%</text>
+<path d="M707,380 L779,380" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,380 L711.7647058823529,380" stroke="#aa4229" stroke-width="7" />
+<path d="M725,373 L725,387" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="386" font-size="17" fill="#aa4229" text-anchor="end" font-weight="700">-60%</text>
+<circle cx="853" cy="380" r="5" fill="#aa4229"/>
+<text x="875" y="386" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">18:00 NY bar</text>
+<rect x="30" y="401" width="1075" height="38" fill="#f2f7f9"/>
+<text x="35" y="425" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2026-06-29</text>
+<text x="310" y="425" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+1.64%</text>
+<path d="M346,419 L418,419" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,419 L367.4576271186441,419" stroke="#006c64" stroke-width="7" />
+<path d="M364,412 L364,426" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="425" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">79%</text>
+<circle cx="492" cy="419" r="5" fill="#006c64"/>
+<text x="667" y="425" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+1.67%</text>
+<path d="M707,419 L779,419" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,419 L728.3000000000001,419" stroke="#006c64" stroke-width="7" />
+<path d="M725,412 L725,426" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="425" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">78%</text>
+<circle cx="853" cy="419" r="5" fill="#006c64"/>
+<text x="875" y="425" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">18:00 NY bar</text>
+<text x="35" y="464" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2026-07-13</text>
+<text x="310" y="464" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+2.68%</text>
+<path d="M346,458 L418,458" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,458 L409.294117647059,458" stroke="#006c64" stroke-width="7" />
+<path d="M364,451 L364,465" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="464" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">427%</text>
+<circle cx="492" cy="458" r="5" fill="#006c64"/>
+<text x="667" y="464" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+3.64%</text>
+<path d="M707,458 L779,458" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,458 L756.7761732851986,458" stroke="#006c64" stroke-width="7" />
+<path d="M725,451 L725,465" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="464" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">315%</text>
+<circle cx="853" cy="458" r="5" fill="#006c64"/>
+<text x="875" y="464" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">18:00 NY bar</text>
+<rect x="30" y="479" width="1075" height="38" fill="#f2f7f9"/>
+<text x="35" y="503" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2026-07-20</text>
+<text x="310" y="503" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+1.03%</text>
+<path d="M346,497 L418,497" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,497 L396.37362637362605,497" stroke="#006c64" stroke-width="7" />
+<path d="M364,490 L364,504" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="503" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">320% *</text>
+<circle cx="492" cy="497" r="5" fill="#006c64"/>
+<text x="667" y="503" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+2.92%</text>
+<path d="M707,497 L779,497" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,497 L732.5875486381323,497" stroke="#006c64" stroke-width="7" />
+<path d="M725,490 L725,504" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="503" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">113% *</text>
+<circle cx="853" cy="497" r="5" fill="#006c64"/>
+<text x="875" y="503" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">18:00 NY bar</text>
+<text x="35" y="542" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2026-08-10</text>
+<text x="310" y="542" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+0.01%</text>
+<text x="474" y="542" font-size="15" fill="#435c6b" text-anchor="end" font-weight="400">outside</text>
+<text x="667" y="542" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+1.47%</text>
+<path d="M707,536 L779,536" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,536 L771.2926829268291,536" stroke="#006c64" stroke-width="7" />
+<path d="M725,529 L725,543" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="542" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">436%</text>
+<circle cx="853" cy="536" r="5" fill="#006c64"/>
+<text x="875" y="542" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">18:00 NY bar</text>
+<rect x="30" y="557" width="1075" height="38" fill="#f2f7f9"/>
+<text x="35" y="581" font-size="17" fill="#153348" text-anchor="start" font-weight="700">2026-09-14</text>
+<text x="310" y="581" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+2.18%</text>
+<path d="M346,575 L418,575" stroke="#dce9ed" stroke-width="3" />
+<path d="M358,575 L379.7894736842105,575" stroke="#006c64" stroke-width="7" />
+<path d="M364,568 L364,582" stroke="#153348" stroke-width="1.5" />
+<text x="474" y="581" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">182%</text>
+<circle cx="492" cy="575" r="5" fill="#006c64"/>
+<text x="667" y="581" font-size="17" fill="#153348" text-anchor="end" font-weight="400">+3.19%</text>
+<path d="M707,575 L779,575" stroke="#dce9ed" stroke-width="3" />
+<path d="M719,575 L733.874251497006,575" stroke="#006c64" stroke-width="7" />
+<path d="M725,568 L725,582" stroke="#153348" stroke-width="1.5" />
+<text x="835" y="581" font-size="17" fill="#006c64" text-anchor="end" font-weight="700">124%</text>
+<circle cx="853" cy="575" r="5" fill="#006c64"/>
+<text x="875" y="581" font-size="16" fill="#435c6b" text-anchor="start" font-weight="400">18:00 NY bar</text>
+<path d="M30,613 L1105,613" stroke="#dce9ed" stroke-width="1" />
+<text x="30" y="639" font-size="15" fill="#435c6b" text-anchor="start" font-weight="400">Tick = 50% retained. Red = below 50%.  * Later linked weekend, excluded from the count.</text>
+<text x="30" y="665" font-size="15" fill="#435c6b" text-anchor="start" font-weight="400">D13, EIA and Yahoo Finance. The hourly bar is a proxy. ICE and NYMEX BZ can give different opens.</text>
+</g></svg>

@@ -1,0 +1,7 @@
+symbol,session,close,one_percent,first_cent,volume,url
+BZG27.NYM,2026-12-24,90.8,91.708,91.71,22265,https://query1.finance.yahoo.com/v8/finance/chart/BZG27.NYM?period1=473385600&period2=1798243200&interval=1d
+BZH27.NYM,2026-12-24,88.22,89.1022,89.11,27925,https://query1.finance.yahoo.com/v8/finance/chart/BZH27.NYM?period1=473385600&period2=1798243200&interval=1d
+CLG27.NYM,2026-12-24,80.93,,,190959,https://query1.finance.yahoo.com/v8/finance/chart/CLG27.NYM?period1=473385600&period2=1798243200&interval=1d
+CLH27.NYM,2026-12-24,80.03,,,85483,https://query1.finance.yahoo.com/v8/finance/chart/CLH27.NYM?period1=473385600&period2=1798243200&interval=1d
+HOF27.NYM,2026-12-24,3.16,,,22177,https://query1.finance.yahoo.com/v8/finance/chart/HOF27.NYM?period1=473385600&period2=1798243200&interval=1d
+HOG27.NYM,2026-12-24,3.1708,,,46692,https://query1.finance.yahoo.com/v8/finance/chart/HOG27.NYM?period1=473385600&period2=1798243200&interval=1d
