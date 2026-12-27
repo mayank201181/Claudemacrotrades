@@ -1,0 +1,84 @@
+provider,url,read_2026_12_27,repeat_2026_12_27
+Korea KIND,https://kind.krx.co.kr/disclosure/todaydisclosure.do?method=searchTodayDisclosureMain,blocked at tunnel (403),blocked at tunnel (403)
+Korea DART,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800269,blocked at tunnel (403),blocked at tunnel (403)
+Taiwan TWSE ownership,https://www.twse.com.tw/rwd/zh/fund/MI_QFIIS?date=20261216&selectType=ALLBUT0999&response=json,200 application/json,200 application/json
+Taiwan TWSE distributions,https://openapi.twse.com.tw/v1/opendata/t187ap45_L,blocked at tunnel (403),blocked at tunnel (403)
+Taiwan TDCC,https://openapi.tdcc.com.tw/tdcc-opendata-api-docs,blocked at tunnel (403),blocked at tunnel (403)
+Taiwan issuer,https://investor.tsmc.com/english/dividends,blocked at tunnel (403),blocked at tunnel (403)
+Japan TDnet,https://www.release.tdnet.info/inbs/I_list_001_20261225.html,blocked at tunnel (403),blocked at tunnel (403)
+Japan exchange,https://www2.jpx.co.jp/disc/23710/140120261214596295.pdf,blocked at tunnel (403),blocked at tunnel (403)
+Hong Kong HKEX,https://www.hkexnews.hk/ncms/json/eds/lcisehk1relsde_1.json,blocked at tunnel (403),blocked at tunnel (403)
+Singapore SGX,https://api2.sgx.com/announcements/v1.1/?periodstart=20261221&periodend=20261225&cat=CORPAC,blocked at tunnel (403),blocked at tunnel (403)
+India NSE,https://www.nseindia.com/api/corporates-corporateActions?index=equities,blocked at tunnel (403),blocked at tunnel (403)
+India BSE,https://api.bseindia.com/BseIndiaAPI/api/DefaultData/w?Fdate=20261201&ToDate=20270131&segment=Equity&strSearch=S&strscripcode=&strSector=&strIndustry=&strPurpose=,blocked at tunnel (403),blocked at tunnel (403)
+Indonesia IDX,https://www.idx.co.id/en/listed-companies/corporate-actions/,blocked at tunnel (403),blocked at tunnel (403)
+Indonesia KSEI,https://web.ksei.co.id/publications/corporate-action-schedules/cash-dividend,blocked at tunnel (403),blocked at tunnel (403)
+Thailand SET,https://www.set.or.th/en/market/news-and-alert/news,blocked at tunnel (403),blocked at tunnel (403)
+US Treasury auctions,https://home.treasury.gov/system/files/221/TentativeAuctionScheduleQ42026.xml,200 text/xml,200 text/xml
+Treasury investor classes,https://home.treasury.gov/data/investor-class-auction-allotments,200 text/html,200 text/html
+TreasuryDirect,https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json,blocked at tunnel (403),blocked at tunnel (403)
+Fiscal Data,https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3_market,blocked at tunnel (403),blocked at tunnel (403)
+Japan Ministry of Finance,https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2701e.htm,200 text/html,200 text/html
+UK Debt Management Office,https://www.dmo.gov.uk/data/xml/D1A,blocked at tunnel (403),blocked at tunnel (403)
+Nikkei,https://indexes.nikkei.co.jp/en/nkave/newsroom,200 text/html,200 text/html
+MSCI,https://www.msci.com/index-announcements,blocked at tunnel (403),blocked at tunnel (403)
+FTSE Russell,https://www.lseg.com/en/ftse-russell/index-resources/index-notices,blocked at tunnel (403),blocked at tunnel (403)
+Philippines Treasury,https://www.treasury.gov.ph/wp-content/uploads/2026/04/Final-Press-Release-JP-Morgan-Government-Bond-Index-Emerging-Markets.pdf,blocked at tunnel (403),blocked at tunnel (403)
+European Central Bank,https://data-api.ecb.europa.eu/service/data/OMO/B.U2.T.OT....USD?startPeriod=2007-01-01&format=csvdata,200 text/csv,200 text/csv
+Bank of Japan,https://www.boj.or.jp/en/statistics/boj/fm/ope/index.htm,blocked at tunnel (403),blocked at tunnel (403)
+Bank of England,https://www.bankofengland.co.uk/markets/bank-of-england-market-operations-guide/results-and-usage-data,200 text/html,200 text/html
+US Federal Reserve,https://www.federalreserve.gov/releases/h10/current/,200 text/html,200 text/html
+Central bank survey,https://data.bis.org/static/bulk/WS_DER_OTC_TOV_csv_col.zip,200 application/zip,200 application/zip
+Korea anchor company filing,https://kind.krx.co.kr/external/2026/10/28/000045/20261007000694/61500.htm,blocked at tunnel (403),blocked at tunnel (403)
+Taiwan open records,https://mops.twse.com.tw/mops/web/t108sb30,blocked at tunnel (403),blocked at tunnel (403)
+Taiwan FinMind calendar,https://raw.githubusercontent.com/wenchiehlee/Python-Actions.FinMind/main/data/stage1_raw/raw_dividend_schedule.csv,200 text/plain,200 text/plain
+Indonesian schedule archive,https://codeload.github.com/mitbal/daguerreo-data/zip/refs/heads/main,200 application/zip,200 application/zip
+Indonesian ownership directory,https://api.github.com/repos/yufyfirdiansyah/ksei-foreign-flow/contents/data/snapshots,200 application/json,200 application/json
+Indonesian ownership snapshot,https://raw.githubusercontent.com/yufyfirdiansyah/ksei-foreign-flow/main/data/snapshots/2026-11.json,200 text/plain,200 text/plain
+Thai exchange calendar archive,https://raw.githubusercontent.com/kidchenko/thaidividends/main/data/set-dividends.json,200 text/plain,200 text/plain
+Japanese filing list,https://api.github.com/repos/yukizi1113/tdnet/contents/XBRL,200 application/json,200 application/json
+Japanese filing archive,https://raw.githubusercontent.com/yukizi1113/tdnet/dcdc3d7ff3a9d7d4f6cdd52cd75a995c7f92aaea/XBRL/20261124/manifest.json,200 text/plain,200 text/plain
+US Treasury refunding,https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/most-recent-quarterly-refunding-documents,200 text/html,200 text/html
+Treasury award archive,https://raw.githubusercontent.com/tonyinme/treasury-rates/master/data/treasury_auction_cache.json,200 text/plain,200 text/plain
+Treasury statement archive,https://raw.githubusercontent.com/hplendl/predictive-hourglass-model/main/data/mspd3.json,200 text/plain,200 text/plain
+Repurchases by security,https://raw.githubusercontent.com/SecondOrderEdge/duration-monitor/main/data/processed/buybacks_security_details.parquet,200 application/octet-stream,200 application/octet-stream
+Repurchase totals,https://raw.githubusercontent.com/SecondOrderEdge/duration-monitor/main/data/processed/buybacks.parquet,200 application/octet-stream,200 application/octet-stream
+Japan Ministry holdings,https://www.mof.go.jp/english/policy/jgbs/reference/Others/holdings01.pdf,200 application/pdf,200 application/pdf
+Japan loan calendar,https://www.mof.go.jp/jgbs/auction/calendar/2701.htm,200 text/html,200 text/html
+Japanese maturity schedule,https://www.mof.go.jp/jgbs/reference/appendix/maturity.xlsx,200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Japanese auction results,https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/Auction_Results_for_JGBs.xls,200 application/vnd.ms-excel,200 application/vnd.ms-excel
+British register archive,https://raw.githubusercontent.com/sanderdayan1982/mesa-macro-fx/main/logs/gbp/raw/dmo_d1a.xml,200 text/plain,200 text/plain
+British ownership,https://www.dmo.gov.uk/media/rtfb2i0z/jul-sep26.pdf,blocked at tunnel (403),blocked at tunnel (403)
+Index-linked gilt interest,https://www.bankofengland.co.uk/news/2026/june/index-linked-treasury-stock-jun-2026,200 text/html,200 text/html
+German register,https://www.deutsche-finanzagentur.de/fileadmin/user_upload/Institutionelle-investoren/berichtswesen/einzelaufstellung_en.xlsx,blocked at tunnel (403),blocked at tunnel (403)
+German archive,https://raw.githubusercontent.com/Jozzanova/Bond_liquidity_dashboard/main/rawData/maturity/de_einzelaufstellung_en.xlsx,200 application/octet-stream,200 application/octet-stream
+French register,https://www.aft.gouv.fr/en/encours-detaille-oat,blocked at tunnel (403),blocked at tunnel (403)
+French archive,https://raw.githubusercontent.com/Jozzanova/Bond_liquidity_dashboard/main/rawData/maturity/fr_encours_oat.html,200 text/plain,200 text/plain
+Spanish Treasury,https://www.tesoro.es/deuda-publica/valores-del-tesoro/valores-en-circulacion,blocked at tunnel (403),blocked at tunnel (403)
+Italian Treasury,https://www.dt.mef.gov.it/it/debito_pubblico/dati_statistici/scadenze_titoli_suddivise_anno/,blocked at tunnel (403),blocked at tunnel (403)
+Italian and Spanish auctions,https://raw.githubusercontent.com/sanderdayan1982/mesa-macro-fx/main/history/eur/issuance_records.csv,200 text/plain,200 text/plain
+Australian debt office,https://www.aofm.gov.au/securities/treasury-indexed-bonds,blocked at tunnel (403),blocked at tunnel (403)
+Australian auction archive,https://raw.githubusercontent.com/sanderdayan1982/mesa-macro-fx/main/logs/aud/raw/aofm_tib_issuance.xlsx,200 application/octet-stream,200 application/octet-stream
+New Zealand debt office,https://debtmanagement.treasury.govt.nz/government-securities/nominal-bonds,blocked at tunnel (403),blocked at tunnel (403)
+New Zealand calendar archive,https://raw.githubusercontent.com/sanderdayan1982/mesa-macro-fx/main/logs/nzd/raw/nzdm_bond_listing.html,200 text/plain,200 text/plain
+Canadian register,https://www.bankofcanada.ca/markets/government-securities-auctions/government-of-canada-debt-securities-in-issue/,blocked at tunnel (403),blocked at tunnel (403)
+Canadian archive,https://raw.githubusercontent.com/sanderdayan1982/mesa-macro-fx/main/history/cad/goc_outstanding.csv,200 text/plain,200 text/plain
+Swiss register,https://www.efv.admin.ch/dam/en/sd-web/K9gjjBZzAoPz/ausstehende-anleihen.xlsx,blocked at tunnel (403),blocked at tunnel (403)
+Swiss archive,https://raw.githubusercontent.com/sanderdayan1982/mesa-macro-fx/main/logs/chf/raw/efv_outstanding.xlsx,200 application/octet-stream,200 application/octet-stream
+European Commission,https://commission.europa.eu/strategy-and-policy/eu-budget/eu-borrower-investor-relations/eu-debt-securities-data_en,blocked at tunnel (403),blocked at tunnel (403)
+European Commission archive,https://raw.githubusercontent.com/sanderdayan1982/mesa-macro-fx/main/history/eur/eu_qlik_outstanding.csv,200 text/plain,200 text/plain
+Stability funds,https://www.esm.europa.eu/investors/transactions,blocked at tunnel (403),blocked at tunnel (403)
+Stability funds archive,https://raw.githubusercontent.com/sanderdayan1982/mesa-macro-fx/main/history/eur/esm_transactions_outstanding.csv,200 text/plain,200 text/plain
+Nikkei notice,https://indexes.nikkei.co.jp/en/nkave/archives/news/20261225E_1.pdf,200 application/pdf,200 application/pdf
+Bank of England six-month,https://www.bankofengland.co.uk/-/media/boe/files/markets/sterling-monetary-framework/indexed-long-term-repo-omos-by-operation.xlsx,200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Bank of England short-term,https://www.bankofengland.co.uk/-/media/boe/files/markets/other-market-operations/short-term-repo-omos-by-operation.xlsx,200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Bank of England dollars,https://www.bankofengland.co.uk/-/media/boe/files/markets/other-market-operations/us-dollar-repo-operational-results.xlsx,200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Bank of Japan archive,https://raw.githubusercontent.com/sanderdayan1982/mesa-macro-fx/main/history/jpy/boj_ops_v04.csv,200 text/plain,200 text/plain
+Eurosystem operation history,https://www.ecb.europa.eu/mopo/implement/omo/html/top_history.en.html,blocked at tunnel (403),blocked at tunnel (403)
+European reference conversions,https://data-api.ecb.europa.eu/service/data/EXR/D..EUR.SP00.A?lastNObservations=5&format=csvdata,200 text/csv,200 text/csv
+New York close sample,https://query1.finance.yahoo.com/v8/finance/chart/KRW=X?range=1mo&interval=1h,200 application/json,200 application/json
+Currency survey table,https://www.bis.org/publications/202509-commentary-otc-derivatives.pdf,200 application/pdf,200 application/pdf
+Indian bulk trades,https://nsearchives.nseindia.com/content/equities/bulk.csv,blocked at tunnel (403),blocked at tunnel (403)
+Currency option expiries,https://tradersweek.com/forex/option-expiries,blocked at tunnel (403),blocked at tunnel (403)
+US depository currency trades,https://pddata.dtcc.com/ppd/api/report/cumulative/cftc/CFTC_CUMULATIVE_FOREX_2026_12_24.zip,blocked at tunnel (403),blocked at tunnel (403)
+US consumer price index,https://fred.stlouisfed.org/data/cpiaucns,503,503
