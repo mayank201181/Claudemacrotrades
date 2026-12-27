@@ -283,6 +283,32 @@ def test_a_close_yahoo_left_blank_is_filled_and_never_stretches_a_window(monkeyp
     assert loose and got[0] is None and got[1] == pytest.approx(100 * (price[days[-1]] / (0.99 * price[days[-3]]) - 1), abs=0.001)
 
 
+def test_short_fund_read_extends_only_on_matching_adjusted_closes(monkeypatch):
+    days = list(series(np.arange(190)).d.astype(object))
+    calls = []
+
+    def chart(mp, symbol, adjusted, span="1y"):
+        assert adjusted and symbol == "HYG"
+        calls.append(span)
+        if span == "2y" and shift is None:
+            raise OSError("unavailable")
+        return {}, span
+
+    def session_bars(meta, span, now, **opts):
+        days_used = days if span == "2y" else days[-105:]
+        prices = {d: i + 100.0 + (shift if span == "2y" else 0) for i, d in enumerate(days)}
+        return days_used, [(None, None, None, None, prices[d], 1) for d in days_used], {"gaps": []}
+
+    monkeypatch.setattr(moves, "chart", chart)
+    for shift in (0, 2, None):
+        d, c, _, loose = moves.filled(SimpleNamespace(session_bars=session_bars), "HYG", True, 0)
+        assert not loose and d == (days if shift == 0 else days[-105:])
+        assert c[-105:] == list(range(185, 290))
+        s = core.Series(dict(id="HYG", asset_class="Credit", unit="price"), d, c)
+        assert (moves.measure(s)[20][1] is not None) == (shift == 0)
+    assert calls == ["1y", "2y"] * 3
+
+
 def ny(day, hour=0, minute=0):
     return int(datetime(2026, 12, day, hour, minute, tzinfo=marketpack.NY).timestamp())
 
@@ -500,6 +526,11 @@ def test_korea_backfills_in_overlapping_ten_row_pages_without_losing_latest(monk
                for d in weekdays(170, "2026-12-22")[:-103])
     feeds.korea(kept)
     assert calls.count(calls[0]) == 2 and len(calls) == len(set(calls)) + 1
+    # A long store with a hole must restart from its last unbroken stretch.
+    hole = str(weekdays(48, "2026-12-22")[0])
+    del recent[hole]
+    feeds.korea(kept)
+    assert hole in recent and len(feeds.path(recent, "KRW")) >= 170
 
 
 def test_switzerland_joins_the_monthly_file_and_the_last_five_days(monkeypatch):

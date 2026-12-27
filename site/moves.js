@@ -29,11 +29,11 @@
   const signed = (v, d) => (Number(v.toFixed(d)) > 0 ? '+' : '') + (Number(v.toFixed(d)) === 0 ? (0).toFixed(d) : v.toFixed(d));
   const sigma = v => fin(v) ? signed(v, 1) + 'σ' : '—';
   const big = v => fin(v) && Number(Math.abs(v).toFixed(1)) >= 2;      // whatever the table prints as 2.0
-  function move(v, unit) {
+  function move(v, unit, minimum = 0) {
     if (!fin(v)) return '';
     const a = Math.abs(v);
     const places = a && a < .01 ? 3 : unit === '%' ? (a >= 9.995 ? 1 : 2) : a && a < .1 ? 2 : 1;
-    return signed(v, places) + (unit === 'pts' ? ' pts' : unit);
+    return signed(v, Math.max(places, minimum)) + (unit === 'pts' ? ' pts' : unit);
   }
 
   // The latest New York close the edition should hold: 17:00 New York in winter plus three hours for the build.

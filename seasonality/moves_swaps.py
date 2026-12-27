@@ -143,6 +143,6 @@ def replace(history, ids, read=rates):
         meta, days, closes = history["CRV_US_GOV_5Y"]
         par = {str(d): c * (1 if meta.get("unit") == "bp" else 100) for d, c in zip(days, closes)}
         swap = dict(zip(*history["USD5YSOFR"][1:]))
-        # The par yield's own disputed days travel with the spread.
+        # A gap where the par yield was withheld must also block the spread's base.
         rate("USD5YSPREAD", meta.get("calendar", ""), {d: swap[d] - par[d] for d in swap if d in par},
-             accuracy=meta.get("accuracy"))
+             accuracy=meta.get("accuracy"), quarantine=meta.get("quarantine"))

@@ -459,6 +459,33 @@ async function historyCheck(browser, width, dark) {
   await page.goBack();
   await sheet.waitFor({state:'detached'});
   assert(await cell.evaluate(b => b === document.activeElement));
+  if (width === 390) {
+    // Even with no usable sigma, a small raw move has a band and a date list.
+    Object.assign(f, twoTables(false));
+    const small = {...cn,unit:'bp',move:[.31,.012,-1.22,2.21,3.14],sigma:[2.1,null,-3.3,1.7,3]};
+    edition = {...edition,rows:[small,...sample.rows.slice(1)]};
+    Object.assign(f.detail, small);
+    f.ranks.rows.USDCNH.move = small.move;
+    f.detail.band[1] = null;
+    const h = f.detail.h[1];
+    Object.assign(h,{step:.0025, sizeBand:10, usual:null});
+    for (const t of h.tables) Object.assign(t,{b:Array(12).fill([]),u:t.a[0],span:[]});
+    for (const e of h.events) e.splice(2,3,-1,.009,null);
+    await visit(false);
+    await cell.press('Enter');
+    await size.waitFor();
+    assert.equal(await sheet.locator('.mv-current').count(),1);
+    assert.equal(await size.locator('.mv-current').getAttribute('data-band'),'10');
+    assert.match(await sheet.locator('.mv-summary').innerText(), /\+0\.012bp is bigger/);
+    assert.match(await sheet.locator('.mv-usual').textContent(), /No usual 2-day move/);
+    assert.match(await size.locator('.mv-current th').textContent(), /0\.01bp to 0\.0125bp/);
+    await size.locator('[data-band="9"] button').click();
+    assert.deepEqual((await size.locator('.mv-dates tbody tr').first().locator('td').allTextContents()).slice(0,2),
+      ['+0.009','—']);
+    await fits('.mv-sheet,.mv-sheet td,.mv-sheet th,.mv-sheet button,.mv-controls .seg');
+    await page.goBack();
+    await sheet.waitFor({state:'detached'});
+  }
   // A future detail must fail closed even when its market and date match.
   f.detail.version = 3;
   await visit(false);

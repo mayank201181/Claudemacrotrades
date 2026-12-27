@@ -421,6 +421,18 @@ def filled(mp, symbol, adjusted, now):
                 book[gap] = price[gap] * after, 0
             else:       # a dividend in between: which side of it the close is on is not known here
                 left.append(gap)
+    if adjusted and 10 <= len(book) < WARMUP:
+        # A truncated one-year fund response can lack the 20d base. Only
+        # prepend adjusted closes on the same basis, never replace a recent fill.
+        try:
+            past, prices, volumes = bars(mp, *chart(mp, symbol, True, "2y"), now, "US", False)
+            earlier = dict(zip(past, zip(prices, volumes)))
+            shared = sorted(book.keys() & earlier.keys())[-20:]
+            if len(shared) >= 10 and all(math.isclose(book[d][0], earlier[d][0], rel_tol=1e-5) for d in shared):
+                first = min(book)
+                book.update({d: pair for d, pair in earlier.items() if d < first})
+        except Exception:  # noqa: BLE001 - a failed extension must leave the current fund intact
+            pass
     dates = sorted(book)
     return dates, [book[d][0] for d in dates], [book[d][1] for d in dates], bool(left)
 

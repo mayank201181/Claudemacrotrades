@@ -162,13 +162,15 @@ def korea(kept):
                 closes = sorted((str(date.fromisoformat(r["TIME"])), 100 * float(r["DATA_VALUE"])) for r in rows)
             except FAILED:
                 break
-            if len(closes) < 2:
+            if len(closes) < 2 or (page and closes[-1][0] != str(end)):
                 break
             line = kept["moves"].setdefault("KTB", {}).setdefault(tenor, {})
             line.update({day: round(b - a, 2) for (_, a), (day, b) in zip(closes, closes[1:])})
-            if len(line) >= 170:
+            # A missing report can leave a large store but only a short usable tail.
+            linked = path(line, "KRW")
+            if len(linked) >= 170:
                 break
-            earliest = date.fromisoformat(min(line))
+            earliest = date.fromisoformat(min(linked))
             if earliest >= end:
                 break
             end = earliest

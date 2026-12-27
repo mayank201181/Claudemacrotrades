@@ -8,6 +8,7 @@ import math
 import time
 from datetime import date
 from pathlib import Path
+from sys import float_info
 
 import numpy as np
 
@@ -104,7 +105,7 @@ def round_step(target, tick=PRECISION):
 
 
 def _valid_step(x):
-    return (type(x) in (int, float) and PRECISION <= x < math.inf
+    return (type(x) in (int, float) and PRECISION <= x <= float_info.max
             and math.isclose(x, round_step(x), rel_tol=1e-12))
 
 
@@ -120,7 +121,7 @@ def _tick(series, unit, last):
         c = series.c[:-1]
     if unit == "%":
         c = c[c > 0]
-    if len(c) < 2:
+    if not len(c):
         return PRECISION
     tick = series.meta.get("tick_size")
     if not isinstance(tick, (int, float)) or not math.isfinite(tick) or tick <= 0:
@@ -478,15 +479,21 @@ def unavailable(row):
     return doc, dict(first=first, last=first, move=row["move"], p=[[None] * len(LOOKBACKS) for _ in moves.HORIZONS])
 
 
-def _previous_steps(read):
+def _previous_steps(out, read):
     """Recover annual steps separately from ranks. Late rows can lose a rank but keep their step."""
-    if read:
+    def local():
+        return (out / "moves_rank.json").read_bytes()
+
+    def published():
+        return read(feeds.PUBLISHED + "moves_rank.json", timeout=8, waits=(0, 1))
+
+    for load in (published, local) if read else (local,):
         try:
-            index = json.loads(read(feeds.PUBLISHED + "moves_rank.json", timeout=8, waits=(0,)))
+            index = json.loads(load())
             if index.get("version") == 1 and isinstance(index.get("steps"), dict):
                 return index["steps"]
         except (*feeds.FAILED, AttributeError):
-            pass  # first edition, or recompute from the calendar anchor after a read failure
+            continue
     return {}
 
 
@@ -497,7 +504,7 @@ def publish(out: Path, rows, captured, history, older, *, read=None):
 
     start = time.monotonic()
     lines = moves_sources.prepare(rows, captured, history, older)
-    prior = _previous_steps(read)
+    prior = _previous_steps(out, read)
     files, ranks, steps = {}, {}, {}
     failed = 0
     for row in rows:

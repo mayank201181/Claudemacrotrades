@@ -103,9 +103,11 @@ def test_a_block_reported_many_times_has_one_vote():
 def test_the_rates_replace_historys_and_the_spread_follows():
     days = ["2026-12-17", "2026-12-18"]
     disputed = dict(verdicts=dict(groups=[1]))
+    withheld = [dict(date="2026-12-16", action="quarantine")]
     history = {"USD5YSOFR": (dict(unit="bp", accuracy=disputed), days, [310.0, 389.0]),
                "EURUSD": (dict(unit="price"), days, [1.1, 1.2]),
-               "CRV_US_GOV_5Y": (dict(unit="%", calendar="UST", accuracy=disputed), [*days, "2026-12-21"], [4.1, 4.1, 4.2]),
+               "CRV_US_GOV_5Y": (dict(unit="%", calendar="UST", accuracy=disputed, quarantine=withheld),
+                                 [*days, "2026-12-21"], [4.1, 4.1, 4.2]),
                "USD5YSPREAD": (dict(unit="bp"), days, [-100.0, -21.0])}
     asked = []
 
@@ -123,6 +125,7 @@ def test_the_rates_replace_historys_and_the_spread_follows():
     meta, *closes = history["USD5YSPREAD"]
     assert closes == [["2026-12-18", "2026-12-21"], [pytest.approx(-20.5), pytest.approx(-29)]]     # no par yield later
     assert meta["accuracy"] is disputed and meta["calendar"] == "UST" and history["EURUSD"][1] == days
+    assert moves.quarantined(meta) == {"2026-12-16"}
 
 
 def test_every_swap_on_the_page_has_a_contract_and_nothing_else_does():

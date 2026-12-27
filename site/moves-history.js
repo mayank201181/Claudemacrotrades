@@ -183,8 +183,14 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
     return t;
   }
 
+  // Keep small size bands distinguishable up to the precision of published moves.
+  function digits() {
+    const step = detail.h[i].step;
+    return !step ? 0 : Math.min(3, String(Number(step.toFixed(6))).split('.')[1]?.length || 0);
+  }
+  const reading = v => move(v, row.unit, digits());
   // Units are printed once above each table to leave space for the dates on mobile.
-  const value = v => finite(v) ? move(v, row.unit).replace(/(%|bp| pts)$/, '') : '—';
+  const value = v => finite(v) ? reading(v).replace(/(%|bp| pts)$/, '') : '—';
   function dates(kind, b, count, from) {
     const box = node('div', 'mv-events');
     const entries = detail.h[i].events.filter(e => e[kind === 'size' ? 9 : 2] === b && e[0] >= from && e[0] < detail.asof)
@@ -286,7 +292,7 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
         const rate = share(same, cases);
         const scaled = finite(z) ? (z >= .005 ? '+' : '') + (Math.abs(z) < .005 ? 0 : z).toFixed(2) : '—';
         const cell = node('td', '', [value(median), rate, cases || 0, scaled][metric]);
-        cell.title = cases ? 'Next ' + h + 'd median ' + move(median, row.unit) + ', ' + rate +
+        cell.title = cases ? 'Next ' + h + 'd median ' + reading(median) + ', ' + rate +
           ' in the same direction, ' + cases + ' cases' : 'No complete cases';
         if (metric === 3) cell.title = known ? 'Median ' + scaled + 'σ from ' + known + ' cases' : 'No usable scale';
         tr.append(cell);
@@ -317,7 +323,7 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
   function usualLine(data, matches) {
     const u = detail.h[i].usual, h = HORIZONS[i];
     const fmt = v => {
-      const places = v < .01 ? 4 : row.unit === '%' || v < 1 ? 2 : 1;
+      const places = Math.max(digits(), v < .01 ? 4 : row.unit === '%' || v < 1 ? 2 : 1);
       return (v < .0001 ? '<0.0001' : v.toFixed(places)) + (row.unit === 'pts' ? ' pts' : row.unit);
     };
     const current = !old && !row.behind && row.last === asof && asof >= expected(Date.now());
@@ -340,7 +346,7 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
       line.textContent = 'No ' + h + '-day move for this close.';
       return line;
     }
-    line.append(node('strong', '', move(row.move[i], row.unit) + (finite(row.sigma[i]) ? ' (' + sigma(row.sigma[i]) + ')' : '')));
+    line.append(node('strong', '', reading(row.move[i]) + (finite(row.sigma[i]) ? ' (' + sigma(row.sigma[i]) + ')' : '')));
     if (!finite(p)) {
       line.append(matches && data.a[0] < 120 ? ' · Fewer than 120 earlier moves.' : ' · No percentile for this close.');
       return line;

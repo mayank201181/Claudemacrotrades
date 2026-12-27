@@ -172,6 +172,8 @@ def test_steps_persist_for_a_year_on_a_sliding_feed_and_refresh_in_january(tmp_p
         return data, keys[2:]
 
     first, steps = edition("2026-01-02", 1)
+    # Losing the remote index during a rebuild must not discard an available local pin.
+    assert edition("2026-06-30", 4, b'bad response')[1] == steps
     dec, same = edition("2026-12-31", 10, first)
     assert same == steps
     _, renewed = edition("2027-01-04", 10, dec)
