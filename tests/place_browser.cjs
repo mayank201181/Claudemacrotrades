@@ -82,11 +82,10 @@ async function daily(browser, width) {
   // The browser threw the page away while the phone was locked: a reload of the same visit.
   await page.evaluate(() => lock()); await page.reload(); await page.waitForSelector('text=Old headline 16.'); await page.waitForTimeout(500);
   near(await at(page, 'Old headline 16.'), y, 'reload');
-  // The same in another small tab.
-  await page.click('[data-part="d2"]'); await page.waitForTimeout(600);
+  // The same further down, among the older days.
   await goTo(page, 'Old older 38.'); const y2 = await at(page, 'Old older 38.');
   await page.waitForTimeout(400); await page.reload(); await page.waitForSelector('text=Old older 38.'); await page.waitForTimeout(500);
-  near(await at(page, 'Old older 38.'), y2, 'reload, second tab');
+  near(await at(page, 'Old older 38.'), y2, 'reload, older days');
   await page.waitForTimeout(700);
   // Today's page arrives: offered, not forced.
   data.feedIndex = [{ d: TODAY, sources: [H] }, { d: YDAY, sources: [H] }]; data.feed[TODAY] = [edition(TODAY, 'Fresh')];

@@ -68,9 +68,9 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   assert.ok(!o.calls.includes('dash_digest fable 2026-12-24'), 'a day with a page only is not looked up among the editions');
   assert.match(d.querySelector('#digestMeta').textContent, /Viewing 2026-12-24 · loaded 2026-12-24 09:30 SGT.*accepted/);
   assert.equal(d.querySelector('#alertBar').hidden, true, 'a page counts as the edition of the day');
-  assert.deepEqual([...body.querySelectorAll('[data-part]')].map((x) => `${x.textContent}${x.disabled ? ' off' : ''}`), ['New 2', '2nd day 1', '3rd to 5th day 0 off', 'Longer 0 off', 'Misc 0 off']);
-  assert.deepEqual([...body.querySelectorAll('.tt-group h3')].map((x) => x.textContent), ['Key data'], 'the tab says the age, the card does not repeat it');
-  assert.ok(body.querySelector('[data-part-body="misc"]').contains(body.querySelector('#tt-left')) && body.querySelector('[data-about]').contains(body.querySelector('#tt-cov')));
+  assert.equal(body.querySelector('[data-part]'), null, 'no small tabs');
+  assert.deepEqual([...body.querySelectorAll('.tt-group h3')].map((x) => x.textContent), ['Key data', 'New in the last 24 hours 2', 'Second day 1'], 'each day under its heading');
+  assert.ok(body.querySelector('.tt-days').lastElementChild === body.querySelector('#tt-left') && body.querySelector('[data-about]').contains(body.querySelector('#tt-cov')));
   // Text is escaped, only web links become links.
   assert.equal(body.querySelector('img'), null);
   assert.equal(body.querySelectorAll('a[href^="javascript"]').length, 0);

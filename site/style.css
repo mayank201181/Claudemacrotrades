@@ -1480,13 +1480,7 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .tt-src li { margin: 0 0 6px; }
 .tt-src a, .tt-text a { overflow-wrap: anywhere; }
 .tt-layout { margin-bottom: 10px; }
-.tt-parts { margin: 8px 0 4px; }
-.tt-parts button { padding: 8px 14px; font-size: 15px; white-space: nowrap; }
-.tt-parts button:disabled { opacity: .5; cursor: default; }
-@media (max-width: 640px) {
-  .tt-parts { display: flex; margin: 0 0 8px; }
-  .tt-parts button { flex: 1 1 auto; padding: 8px 2px; font-size: 13px; }
-}
+.tt-days > .tt-group > h3 { margin: 0 0 8px; font-size: 20px; }
 .cmp-runs > * { margin-bottom: 12px; } .cmp-many td { vertical-align: top; } .cmp-many td:first-child { min-width: 150px; overflow-wrap: anywhere; }
 .tt-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tt-cov { table-layout: fixed; }

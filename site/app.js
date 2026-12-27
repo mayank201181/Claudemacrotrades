@@ -402,17 +402,16 @@
   }
   function clearOffer() { placeNote?.box.remove(); placeNote = null; }
   const offerPage = (d, changed, open) => offer(`${changed ? 'Updated' : 'New'} page for ${dayLabel(d)} is ready.`, 'Open', () => { Place.drop(); window.scrollTo(0, 0); open(); });
-  // After a reload of the same visit: the day, version and small tab he had open. A newer day opens at its top.
+  // After a reload of the same visit: the day and version he had open. A newer day opens at its top.
   function samePlace() {
     const old = Place?.begin({ view: viewKey, more: () => {
       const family = feedTab(), fs = family ? feedState[feedView(family)] : null;
       const d = family ? fs?.date : onThemes() ? state.date : null, first = family ? fs?.index?.[0]?.d : datesFor(state.model)[0];
-      return { d, older: !!d && !!first && d < first, source: fs?.source || null, mail: dayPages.shown, part: window.MacroDeskThemes?.keep(), notes: notesOpen, layout, effort };
+      return { d, older: !!d && !!first && d < first, source: fs?.source || null, mail: dayPages.shown, notes: notesOpen, layout, effort };
     } });
     if (!old) return;
     const family = feedTab(), newest = ownThemes() ? newestPage(state.model) : null;
     if (old.d && !old.older && newest && newest !== old.d) { Place.drop(); return; }
-    window.MacroDeskThemes?.keep(old.part);
     notesOpen = !!old.notes; layout = old.layout || null; effort = old.effort || '';
     if (family) feedState[feedView(family)] = { index: null, date: old.older ? old.d : null, source: old.source, rows: {} };
     else if (onThemes() && old.older) state.date = old.d;
@@ -2964,16 +2963,15 @@
     pages: () => [...DAILY.flatMap((m) => (feedIndex || []).filter((x) => markDay(x?.d) && Array.isArray(x.sources) && x.sources.includes(m)).map((x) => ({ m, d: x.d }))),
       ...[...new Set(pageList.filter((x) => x.model === 'opus').map((x) => x.d))].map((d) => ({ m: 'opus', d }))],
     pageHtml: async ({ m, d }) => {
-      const V = window.MacroDeskThemes;
       if (m === 'opus') {
         const page = pageOn(m, d), key = `${m}/${d}/${page.effort || ''}/${page.built_at}`;
         const p = pageCache.get(key) || await rpc('dash_theme_page', { p_model: m, p_d: d, p_effort: page.effort || '' });
         if (p?.model !== m || p.d !== d) throw new Error('no page');
         pageCache.set(key, p);
-        return { name: 'Opus 5.6', at: page.built_at, html: V.peek(() => window.MacroDeskThemePages.peek(p)) };
+        return { name: 'Opus 5.6', at: page.built_at, html: window.MacroDeskThemePages.peek(p) };
       }
       const rows = (await rpc('dash_feed', { p_family: 'takeaways', p_d: d })).filter((r) => r?.source === m).sort((a, b) => String(b.sent_at).localeCompare(String(a.sent_at)));
-      return { name: SOURCE_NAME[m], at: rows[0]?.sent_at, html: rows[0] ? V.peek(() => geminiThemes(rows[0], false, 0)) : '' };
+      return { name: SOURCE_NAME[m], at: rows[0]?.sent_at, html: rows[0] ? geminiThemes(rows[0], false, 0) : '' };
     },
     goPage: ({ m, d }) => {
       state.page = m; visit(m); state.date = d; shownModel = m;
