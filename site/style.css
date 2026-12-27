@@ -1340,7 +1340,7 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .mv-scan h2 { margin: 0; font-size: 1.15rem; font-weight: 650; }
 .mv-scan h3 { margin: 0; font-size: 1rem; font-weight: 650; }
 .mv-scan-kind { margin-top: .9rem; }
-.mv-scan p, .mv-scan-record { margin: .3rem 0; font-size: .92rem; }
+.mv-scan p { margin: .3rem 0; font-size: .92rem; }
 .mv-scan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
   align-items: start; gap: .75rem; margin-top: .7rem; }
 .mv-scan-card { border: 1px solid var(--line); background: var(--panel); border-radius: .7rem; }
@@ -1364,6 +1364,10 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .mv-scan-more { width: 100%; margin-top: .7rem; min-height: 40px; }
 .mv-scan-thin { margin-top: .8rem; border-top: 1px solid var(--line); }
 .mv-scan-thin > summary { padding-bottom: .4rem; }
+.mv-scan-quiet { margin-bottom: .6rem; }
+.mv-scan-quiet .mv-scan-thin { margin: 0; border: 0; }
+.mv-scan-quiet .mv-scan-thin > summary { padding: .3rem 0; }
+.mv-scan-quiet summary span { font-weight: 400; }
 .mv-scan-note { background: var(--accent-soft); padding: .55rem .7rem; border-radius: .35rem; }
 .mv-filters { gap: .5rem; }
 .mv-look { display: flex; align-items: center; gap: .55rem; min-width: 0; }
