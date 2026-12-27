@@ -75,20 +75,36 @@
       a.dataset.px = '1';
       if (done.has(pic || id)) return;
       done.add(pic || id);
-      const box = document.createElement('div');
-      box.className = 'px-box';
-      if (pic) box.dataset.pic = pic; else box.dataset.post = id;
-      if (pic || all || charted(words(a))) { a.after(box); if (near) near.observe(box); else open(box); return; }
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'linkbtn px-btn'; b.textContent = 'Show post'; b.setAttribute('aria-expanded', 'false');
-      box.hidden = true;
-      b.onclick = () => {
-        box.hidden = !box.hidden;
-        b.textContent = box.hidden ? 'Show post' : 'Hide post'; b.setAttribute('aria-expanded', String(!box.hidden));
-        if (!box.hidden) open(box);
-      };
-      a.after(b, box);
+      attach(a, a, id, pic, all || charted(words(a)));
     });
   }
-  window.MacroDeskPosts = { wire };
+  // Puts the post, or the small button that opens it, after the element `at`.
+  function attach(at, a, id, pic, show) {
+    const box = document.createElement('div');
+    box.className = 'px-box';
+    if (pic) box.dataset.pic = pic; else box.dataset.post = id;
+    if (pic || show) { at.after(box); if (near) near.observe(box); else open(box); return; }
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'linkbtn px-btn'; b.textContent = 'Show post'; b.setAttribute('aria-expanded', 'false');
+    box.hidden = true;
+    b.onclick = () => {
+      box.hidden = !box.hidden;
+      b.textContent = box.hidden ? 'Show post' : 'Hide post'; b.setAttribute('aria-expanded', String(!box.hidden));
+      if (!box.hidden) open(box);
+    };
+    a.after(b); at.after(box);
+  }
+  // The News pages (owner's ask, 27 Dec 2026, 16:56 SGT): one post for each item, under its text and never inside a sentence.
+  // The mail's own line "Chart: @name on X" says that the post has a chart; its link is taken before any other of the item.
+  function items(root) {
+    root.querySelectorAll('.tt-item').forEach((it) => {
+      if (it.dataset.px) return;
+      const text = it.querySelector('.tt-text'), links = [...(text?.querySelectorAll('a[href]') || [])].filter((a) => POST.test(a.href));
+      const a = links.find((x) => /^\s*chart\b/i.test(x.textContent)) || links[0];
+      if (!a) return;
+      it.dataset.px = '1';
+      attach(text, a, a.href.match(POST)[1], '', charted(text.textContent));
+    });
+  }
+  window.MacroDeskPosts = { wire, items };
 })();
