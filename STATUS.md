@@ -3894,8 +3894,13 @@ a compliance view). Details in `docs/history.md`.
     saved nothing. Gemini app trial on Sunday's 251 shows: first reading 661 facts against Antigravity's 674, second reading 199 more,
     every hidden test sentence found in both. MON 28 DEC both sides read every show twice, plus a checker, compared like for like (his
     words 10:33 SGT); if Gemini is on par it takes over and Antigravity reads once as backup. How-to: project files
-    `gemini_race/night_shows/README.md`. OPEN: the four Gemini night tasks are not saved yet (Google shows its robot check to the
-    built-in browser since 10:52 SGT). TUE 29 DEC, by 10:15 SGT: one proposal for Thu 31 Dec onward, with the test he asked for at
+    `gemini_race/night_shows/README.md`. Night tasks for 01:00 and 03:00 are saved; the
+    late one (05:00) follows after 18:00 SGT, since the Gemini app holds 40 active scheduled tasks. For that three Gemini tasks (NY session
+    USD pulse, GAID Asia close, GAID London open; his yes 27 Dec 12:04 SGT) and the weekly retail crowding one are paused: RESUME ALL
+    FOUR MON 28 DEC BEFORE 15:00 SGT. CODEX READING TEST (his ask 11:02 SGT), done 27 Dec: all 307 Sunday sources read twice in 3 h 16 min,
+    three readers at a time; 160 of 160 hidden sentences, 8,004 of 8,008 quotes exact, 7,166 facts against Antigravity's 1,806 (much of the
+    surplus is small detail), at most 16 points of the Codex week. Result: project files `gemini_race/codex/reading_27dec/RESULT.md`.
+    TUE 29 DEC, by 10:15 SGT: one proposal for Thu 31 Dec onward, with the test he asked for at
     10:37 SGT: Opus reads nothing in bulk, Opus 5.6 max for the writing only, after the Wed 30 Dec 22:00 SGT reset.
 
 141. **Rules review (25 Dec 2026 SGT; owner's ask 13:56 SGT, six answers 14:20 to 14:47 SGT, thread "Review all our existing
