@@ -7,7 +7,7 @@ const shared = () => document.body.classList.contains('share') || new URLSearchP
   || !window.MacroDeskChartData || window.MacroDeskChartData.shared();
 // A public file cannot choose a different private History series. The last two
 // fields are the matching market and the currency, independent of flow direction.
-const subjects = {
+export const subjects = {
   kr_foreign_kospi: ['Foreigners', 'KOSPI shares', 'KOSPI', 'KRW'],
   kr_foreign_kosdaq: ['Foreigners', 'KOSDAQ shares', 'KOSDAQ', 'KRW'],
   kr_retail_kospi: ['Korean individuals', 'KOSPI shares', 'KOSPI', 'KRW'],
@@ -24,7 +24,7 @@ const subjects = {
   jp_res_equity: ['Japanese residents', 'foreign shares and funds', 'SPX', 'JPY'],
   jp_res_bonds: ['Japanese residents', 'foreign long bonds', 'US10Y', 'JPY'],
 };
-const names = {N225:'Nikkei 225', SPX:'S&P 500', HSI:'Hang Seng', NIFTY:'Nifty 50', PSEI:'PSEi',
+export const names = {N225:'Nikkei 225', SPX:'S&P 500', HSI:'Hang Seng', NIFTY:'Nifty 50', PSEI:'PSEi',
   IN10:'India 10Y yield', JP10Y:'Japan 10Y yield', US10Y:'US 10Y yield'};
 const charts = {JP10Y:'CRV_JP_GOV_10Y', US10Y:'CRV_US_GOV_10Y', IN10:null, VNINDEX:null};
 const count = n => Number.isInteger(n) && n >= 0 ? n.toLocaleString('en-US') : '—';
@@ -36,7 +36,7 @@ function move(n, unit) {
   const rounded = n.toFixed(unit === 'bp' ? 1 : 2);
   return (+rounded > 0 ? '+' : '') + (+rounded ? rounded : rounded.replace('-', '')) + unit;
 }
-function node(tag, cls, text) {
+export function node(tag, cls, text) {
   const el = document.createElement(tag);
   if (cls) el.className = cls;
   if (text != null) el.textContent = text;
@@ -84,7 +84,7 @@ async function series(id, signal) {
   return reader.historySeries(id, signal);
 }
 
-export function open({p, horizon, look, looks, choose, get, ordinal, usd, restore, fresh, iso, date, dates, shorter}) {
+export function open({p, horizon, look, looks, choose, get, ordinal, usd, restore, fresh, iso, date, dates, shorter, scanRow}) {
   const [who, what, ref, ccy] = subjects[p.id] || [];
   const market = names[ref] || ref;
   const expected = {index:Object.hasOwn(charts, ref) ? charts[ref] : ref, fx:ccy === 'VND' ? null : 'USD' + ccy};
@@ -101,7 +101,8 @@ export function open({p, horizon, look, looks, choose, get, ordinal, usd, restor
   status.setAttribute('role', 'status');
   sheet.append(heading, status, content);
   const token = String(Date.now());
-  let detail, pending, asset = 'ix', chartAsset = 'ix', metric = 0, period = 2, showAll = false;
+  let asset = scanRow?.market === 'USD/' + ccy ? 'fx' : 'ix';
+  let detail, pending, chartAsset = asset, metric = 0, period = scanRow?.next === 2 ? 1 : 2, showAll = false;
 
   function updateStamp() {
     const f = fresh();
@@ -354,6 +355,10 @@ export function open({p, horizon, look, looks, choose, get, ordinal, usd, restor
       (period ? 'Next moves start at the first close after publication.' : '“During” covers the flow window itself.') +
       (asset === 'fx' ? ' Positive means ' + ccy + ' strengthened against USD.' : detail.unit === 'bp' ? ' Positive means yields rose.' : '');
     const info = node('p', 'small muted', note + ' Times count separate windows. Ordinary days had similar market moves and flows in the middle half of their history.');
+    if (scanRow) {
+      info.append(node('span', 'asf-scan-note', 'The scanner pools separate cases at or above its floor. This sheet uses individual bands.' +
+        (scanRow.market === 'USD/' + ccy ? ' A rise in USD/' + ccy + ' is a fall in ' + ccy + ' here.' : '')));
+    }
     const unscaled = data.all.days - data.b.reduce((n, r) => n + r.days, 0);
     const noBand = node('p', 'small muted', unscaled > 0 ? 'The total includes ' + count(unscaled) +
       (weekly ? ' weeks' : ' days') + ' with zero net flow or too little history for a band.' : '');

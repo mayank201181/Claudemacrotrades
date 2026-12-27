@@ -4,6 +4,8 @@ Tap a sum in Asia flows. Max uses all available history. Buy and sell ranks run 
 The table uses a history badge only when its date and USD sum both match the tab. “Live pct” ranks signed dollars over the shorter tab history.
 A dash can mean a missing report, an immature outcome, a clock break, no match or too few earlier cases. A flat move is zero.
 
+The [Asia flows scanner](asiaflows_scanner.md) uses the same release clocks and moves. Its preview pools separate cases at or above a size floor. The sheet below uses individual bands.
+
 ## Flow coverage
 
 First session or Saturday, source and benchmark as of the 27 Dec 2026 edition. Positive flow is net buying. Figures are USD millions.

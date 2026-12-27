@@ -1,0 +1,19 @@
+/* Shared card typography and theme colours come from Movers. */
+.asf-scan { margin-top:1rem; }
+.asf-scan .asf-scan-floor { margin:.3rem 0 .45rem; color:var(--accent); font-size:.92rem; }
+.asf-scan .mv-scan-title { text-wrap:balance; }
+.asf-scan .mv-scan-title strong { white-space:nowrap; }
+.asf-scan .mv-scan-point { font-size:1rem; }
+.asf-scan .mv-scan-sizes { font-variant-numeric:tabular-nums; }
+.asf-scan .mv-scan-open:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+.asf-scan summary { margin:0; }
+.asf-scan-note { display:block; background:var(--accent-soft); margin-top:.45rem; padding:.5rem; border-radius:6px; }
+.asf-scan-marks { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:3px; margin:.2rem 0; }
+.asf-scan-mark { padding:1px 5px; min-height:26px; font:600 12px var(--sans); border:0;
+  color:var(--accent); background:var(--accent-soft); border-radius:5px; }
+.asf-scan-mark:focus-visible, .asf-scan-mark:hover { outline:1px solid var(--accent); }
+@media (max-width:760px) {
+  .asf-scan.mv-scan-quiet summary { font-size:12px; }
+  .asf-scan-marks { justify-content:flex-start; }
+  .asf-scan-mark { min-height:32px; }
+}
