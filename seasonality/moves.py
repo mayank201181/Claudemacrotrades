@@ -201,12 +201,12 @@ def _usual(values, one, clock, need):
     return np.divide(total, n, out=np.full_like(total, np.nan), where=ok)
 
 
-def rolling(clock, loose, change, blocked, switches=None):
+def rolling(clock, loose, change, bad, switches=None):
     """Shared live and historical measurements. Only the denominator uses past windows.
 
     clock counts venue sessions. The print clock also counts a real observation
-    when a calendar marked it closed. blocked marks unusable steps for the base,
-    including withdrawn observations already removed by History.
+    when a calendar marked it closed. bad marks closes no base move may start or end
+    on. One inside a window does not matter: the move never reads it.
     """
     end = np.arange(len(clock))
     traded = np.cumsum(np.r_[0, np.maximum(1, np.diff(clock))])
@@ -223,7 +223,7 @@ def rolling(clock, loose, change, blocked, switches=None):
             valid = (end >= h) & (length <= h + int(h >= 5))
         move = change(i, end, valid)
         normalized = move * np.sqrt(h / np.maximum(length, h))
-        usable = blocked[i] == blocked[end]
+        usable = ~(bad[i] | bad[end])
         if switches is not None:
             # At a verified roll the preceding adjusted close doubles as the
             # new contract's first close. Keep that first genuine step.
@@ -236,8 +236,13 @@ def rolling(clock, loose, change, blocked, switches=None):
     return result, traded
 
 
-def base_blocks(days, excluded):
-    """Cumulative breaks on both sides of a rejected close, even one absent from the tape."""
+def rejected(days, excluded):
+    """Closes another source disputes, or History withdrew."""
+    return np.isin(days, np.array(list(excluded), dtype="datetime64[D]"))
+
+
+def switch_blocks(days, excluded):
+    """Cumulative breaks on both sides of a contract switch, even one absent from the tape."""
     breaks = np.zeros(len(days), dtype=int)
     if excluded:
         bad = np.asarray(list(excluded), dtype="datetime64[D]")
@@ -258,7 +263,7 @@ def _latest(series, calendar, loose, excluded):
     def change(a, b, valid):
         return np.where(valid, series.move(a + offset, b + offset), np.nan)
 
-    return rolling(clock, loose, change, base_blocks(days, excluded))[0], offset
+    return rolling(clock, loose, change, rejected(days, excluded))[0], offset
 
 
 def windows(series: core.Series, calendar="", loose=False):
