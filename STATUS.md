@@ -4027,17 +4027,24 @@ a compliance view). Details in `docs/history.md`.
      27 Dec 08:45 SGT "Yes, sites and desks", thread "Backtest what flagged big market moves").** 183 of 205 causes of large
      moves (Sep to Dec 2026) had a public page before the move, 159 of them on sites the desk already sees, 24 only on new
      ones. Quiet days had good stories too: a wider search captures more, it does not say which day will be large.
-     LIVE since 27 Dec: 25 sites added to the 02:00 local press search; a new Gemini task at 01:00 SGT, "Search five subjects
+     LIVE since 27 Dec: 25 sites added to the local press search; a new Gemini task, both now at 23:00 SGT (files carry the next day's date), "Search five subjects
      across countries" (oil and Gulf, chips and AI, China-US, Washington, gas), first used by Carbon on Mon 28 Dec. Trial 27 Dec
      09:39 SGT: ten minutes, 136 finds, 2 links shared with the local search; 103 confirmed on the page by program, 14 pages
      not opened, 19 to be read by eye. Texts, fingerprints and undo: project files `themes_new/tools/gemini_search/README.md`.
      CODEX STUDIES of this thread, all in the Studies tab, draft PRs kept unmerged: C24 to C26, C28, C29, C31 to C33, C41 to
      C44, C44b. No trade came out. Two leads were rejected on a second test: USDJPY giving back a payroll move (C41, #1121) and
      the US gas curve after a sharp fall (C44b, #1134).
-     OPEN: his answer on giving Codex work for the other tabs; check on Mon 28 Dec that Carbon's page used the new searches.
+     MONEY DUE, LIVE 27 Dec 13:09 SGT (his yes 27 Dec 10:33 SGT; PR #1158, Codex clear): third view of Watch, payments with a
+     known day that may cross a currency border, 327 rows to 1 March, twice daily at 07:03 and 19:03 SGT by the workflow
+     "Money due" to `flowcal-data`; guide `docs/flowcal.md`. Built by Codex (#1157), checked by a separate Gemini search that
+     added nine payments. 107 rows are kept by hand in `flowcal/dates.csv`, each with a review day. Not in the health check
+     yet. Partial: share offerings, index flows, central bank swaps.
+     OPEN: C51 (what a currency does around an announced official programme, for the Riksbank sales from 1 Feb); check on
+     Mon 28 Dec that Carbon's page used the new searches; add `flowcal-data` to the health check.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
+- 27 Dec: Watch gets a third view, Money due, a calendar of dated currency flows (his words 10:33 SGT; PR #1158; Open items 152).
 - 26 Dec: Watch opens on "Next 2 days" with a 5-day switch, Attention second, Potential trades off the page; only releases with a record of moving markets stand open (his card yes and words; PR #1090; Open items 149).
 - 25 Dec: no GARCH volatility forecast on the desk; it does not beat simple methods or implied (Open items 143).
 - 25 Dec: every Grok email goes to a main tab "Grok" after Movers as it arrives, checked every 5 minutes, visible to him only (Open items 142).
