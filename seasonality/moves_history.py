@@ -7,7 +7,7 @@ import json
 import math
 import time
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from sys import float_info
@@ -587,6 +587,7 @@ class Outcomes:
     total: np.ndarray
     up: np.ndarray
     down: np.ndarray
+    later: np.ndarray  # the same length, but starting at the next close
 
     @classmethod
     def at_close(cls, tape, k, *, shifted=None):
@@ -600,7 +601,9 @@ class Outcomes:
         def completed(mask):
             return np.bincount(tape.targets[k][mask], minlength=len(move)).cumsum()
 
-        return cls(move, sigma, completed(np.isfinite(move)), completed(move > 0), completed(move < 0))
+        later = np.full(len(move), np.nan)
+        later[:-1] = np.where(np.diff(tape.clock) == 1, move[1:], np.nan)
+        return cls(move, sigma, completed(np.isfinite(move)), completed(move > 0), completed(move < 0), later)
 
 
 @dataclass
@@ -623,6 +626,8 @@ class Card:
     loss: float | None
     worst: float
     worst_i: int
+    later: int      # of the same cases, wins counted from the next close (shown, never a gate)
+    later_n: int
     age: int = 1
 
 
@@ -657,15 +662,17 @@ def _passes(n, wins, normal_wins, total, older, rule):
 
 
 def _sizes(outcomes, cases, direction):
+    after = direction * outcomes.later[cases]
+    later = int(np.count_nonzero(after > 0)), int(np.count_nonzero(np.isfinite(after)))
     values = direction * outcomes.sigma[cases]
     valid = np.isfinite(values)
     z = values[valid]
     if not len(z):
-        return math.nan, math.nan, None, None, math.nan, -1
+        return math.nan, math.nan, None, None, math.nan, -1, *later
     gains, losses = z[z > 0], z[z < 0]
     worst = int(z.argmin())
     return (float(np.median(z)), float(z.mean()), float(gains.mean()) if len(gains) else None,
-            float(losses.mean()) if len(losses) else None, float(z[worst]), int(cases[valid][worst]))
+            float(losses.mean()) if len(losses) else None, float(z[worst]), int(cases[valid][worst]), *later)
 
 
 def _thin_chance(outcomes, complete, n, t):
@@ -765,6 +772,7 @@ class Result:
     normal: float
     sigma: float
     undone: bool
+    later: bool | None = None  # the same call, entered at the next close
 
 
 def giveback(move, next_move, unit):
@@ -785,7 +793,8 @@ def score(sid, group, tape, card, outcomes, *, favorite=False):
     move = tape.windows[card.h].move[i]
     return Result(str(tape.days[i]), sid, group, card.tier, card.h, card.k, card.age == 1,
                   bool(direction * move > 0), bool(direction * outcomes.move[i] > 0), float(normal),
-                  float(direction * outcomes.sigma[i]), bool(giveback(move, tape.forward[1][i], tape.unit)))
+                  float(direction * outcomes.sigma[i]), bool(giveback(move, tape.forward[1][i], tape.unit)),
+                  bool(direction * outcomes.later[i] > 0) if np.isfinite(outcomes.later[i]) else None)
 
 
 def _week(day):
@@ -858,6 +867,16 @@ def _rounded(stats):
             _number(value, 5) if isinstance(value, float) else value for key, value in stats.items()}
 
 
+def next_close(rows, start, end):
+    """Score the same calls from the following close.
+
+    A spread or cross whose two closes were taken at different times "reverses" the next day. Nobody
+    could have dealt at that close, so the page leads with this count.
+    """
+    stats = _rounded(summary([replace(r, hit=r.later) for r in rows if r.later is not None], start, end, draws=0))
+    return {f: stats[f] for f in ("n", "hits", "normal", "weeks", "since")}
+
+
 def scan_record(results, starts, asof):
     """Rescore the actual input universe. Headlines stay readable even when the long tables are compressed."""
     fields = ("n", "weeks", "perWeek", "hits", "normal", "scaled", "median", "mean", "gain", "loss", "worst",
@@ -871,7 +890,7 @@ def scan_record(results, starts, asof):
         return sorted(Counter(r.sid for r in sample).items(), key=lambda pair: (-pair[1], pair[0]))[:10]
 
     table = {"fields": fields}
-    record = dict(allDays={}, tradable={}, since2010={}, tradable2010={}, kinds={}, start=starts)
+    record = dict(allDays={}, tradable={}, since2010={}, tradable2010={}, nextClose={}, start=starts)
     for tier in ("main", "thin"):
         first_day = starts.get(tier, asof)
         daily = [r for r in results if r.tier == tier]
@@ -893,12 +912,13 @@ def scan_record(results, starts, asof):
                 for group in sorted({r.group for r in subset}):
                     sample = [r for r in subset if r.group == group]
                     detail[key][group] = values(summary(sample, start, asof))
-        # What the page prints above each kind of market. Volatility indices keep their own line here.
-        recent = [r for r in first if r.date >= "2010-01-01"]
-        record["kinds"][tier] = {}
-        for group in sorted({r.group for r in recent}):
-            stats = summary([r for r in recent if r.group == group], max(first_day, "2010-01-01"), asof, draws=0)
-            record["kinds"][tier][group] = {f: _rounded(stats)[f] for f in ("n", "hits", "normal", "weeks", "since")}
+        # What the page prints. Volatility indices keep their own line and stay out of the total.
+        recent = [r for r in first if r.date >= "2010-01-01" and r.later is not None]
+        since = max(first_day, "2010-01-01")
+        record["nextClose"][tier] = dict(
+            tradable2010=next_close([r for r in recent if r.group != "Vol"], since, asof),
+            kinds={group: next_close([r for r in recent if r.group == group], since, asof)
+                   for group in sorted({r.group for r in recent})})
         for group, key, stats in breakdown(first, first_day, asof):
             if stats["n"]:
                 detail.setdefault(group, {})[str(key)] = values(stats)
@@ -916,7 +936,7 @@ def _public_card(row, tape, card):
                     abs(tape.windows[card.h].sigma[card.i]) >= 3),
                 n=card.n, hits=card.hits, normal=_number(card.normal, 6), older=card.older, recent=card.recent,
                 median=_number(card.median), gain=_number(card.gain), loss=_number(card.loss),
-                worst=_number(card.worst), worstDate=str(tape.days[card.worst_i]), age=card.age,
+                worst=_number(card.worst), worstDate=str(tape.days[card.worst_i]), later=card.later, laterN=card.later_n, age=card.age,
                 p=float(betainc(card.hits, card.n - card.hits + 1, card.normal)))
 
 
