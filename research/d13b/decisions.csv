@@ -1,0 +1,4 @@
+topic,raw_p,search_p,bh_q,fresh,matched,fdr_pass,grade
+Brent,0.006309936900630994,1.0,1.0,agree,True,False,C
+TTF,0.1023948802559872,1.0,1.0,reverse,True,False,D
+Equity ranks,0.0029498525073746312,0.9622518874056297,1.0,agree,True,False,C
