@@ -6,6 +6,7 @@ import math
 import re
 from datetime import UTC, date, datetime, timedelta
 
+import numpy as np
 import pytest
 
 from nextdays import build as B
@@ -112,7 +113,7 @@ def test_facts_name_the_extreme_the_pace_and_the_rare_stay():
     days, up = bars(calm + [101 + .5 * i for i in range(1, 11)])
     hot = M.describe("USDCAD", days, up, NOW)
     assert hot["facts"][0].startswith("At a new 52-week high, and ") and "overbought" in hot["facts"][1]
-    assert "times its usual pace" in hot["facts"][2] and hot["score"] >= 6
+    assert "σ move" in hot["facts"][2] and hot["score"] >= 6
     rare = M.describe("USDCAD", days, up, NOW, [dict(plain="USDCAD has spent 10 sessions there.")])
     assert "sessions in that end" not in " ".join(rare["facts"]) and rare["facts"][-1] == "On the Attention list. USDCAD has spent 10 sessions there."
     assert str(round(up[-1], 2)) not in json.dumps(hot)
@@ -157,6 +158,13 @@ def test_pace_matches_a_plain_count():
     v.append(v[-1] + 3)
     move, sd = M.pace(v, 1)
     assert move == 3 and sd == pytest.approx(3 / math.sqrt(math.pi / 2))
+    # The same bases as Movers, of real moves over the same number of sessions, none of them inside the move itself.
+    rng = np.random.default_rng(4)
+    v = list(np.cumsum(rng.normal(size=260)))
+    for h, n in ((1, 21), (2, 21), (5, 63), (10, 63), (20, 126)):
+        start = len(v) - 1 - h
+        usual = np.mean([abs(v[i] - v[i - h]) for i in range(start - n + 1, start + 1)])
+        assert M.pace(v, h)[1] == pytest.approx((v[-1] - v[start]) / (1.2533141373155 * usual))
 
 
 def test_the_season_counts_from_the_event_and_not_from_today():

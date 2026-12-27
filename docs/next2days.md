@@ -37,7 +37,7 @@ Checks: `python -m pytest -q tests/test_nextdays.py`, `node --test tests/c11_att
   appears when at least 8 of 10 years went the same way, which one market in nine does by luck alone. Korean and Singapore
   yields and the Philippine index have no season history here.
 - "By critical level" adds points: 3 within half an ordinary day of a 52-week extreme, 2 in the outer tenth of the range, 2 for
-  RSI at or beyond 70 or 30, 2 for a move of 2.5 times the usual pace or more (1 from 1.8), 2 for a row on the Attention list, 1
+  RSI at or beyond 70 or 30, 2 for a move of 2.5σ or more (1 from 1.8σ; σ as on Movers, since 27 December 2026), 2 for a row on the Attention list, 1
   for sitting on the 200-day average (0.5 for the 50-day), 1 for the season. The highest of the release's markets counts. The
   weights are a judgment, not an estimate.
 
