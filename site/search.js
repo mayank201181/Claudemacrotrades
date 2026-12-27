@@ -93,13 +93,16 @@
         { d: day, from: 'Antigravity', go: () => d.goFeed(family, day, 'antigravity') }));
     });
     const out = [];
-    if (!d.share) out.push({ tab: 'themes', name: 'Themes', says: `the last ${DAYS} days of Themes`, load: async () => {
+    if (!d.share) out.push({ tab: 'themes', name: 'News', says: `the last ${DAYS} days of News`, load: async () => {
       const pages = d.pages(), days = recent(pages.map((p) => p.d));
       return all(pages.filter((p) => days.includes(p.d)), async (p) => {
         const x = await d.pageHtml(p);
         return fromHtml(x.html, { d: p.d, at: x.at, from: x.name, go: () => d.goPage(p) });
       });
     } });
+    if (!d.share) out.push({ tab: 'debates', name: 'Themes', whole: true, load: async () => (await window.MacroDeskDebates.entries(d.rpc)).map((e) => ({
+      d: e.d, from: e.theme, head: `${e.n}${e.a ? `, ${e.a}` : ''}: ${e.side}`, text: flat(e.t), words: [e.theme, e.side, e.n, e.a, e.t, ...e.why].join(' '), key: keyOf(e.t),
+      go: () => { window.MacroDeskDebates.aim(e.k); d.goTab('debates'); } })) });
     out.push({ tab: 'movers', name: 'Movers', whole: true, load: async () => (await window.MacroDeskMoves.list()).map((x) => ({ ...x, go: () => { window.MacroDeskMoves.aim(x.name); d.goTab('movers'); } })) });
     // Signed in: the live emails and the morning report. On the whole-dashboard link: the report alone.
     const reports = feed('grok', 'Grok');
@@ -245,7 +248,7 @@
       const busy = names((x) => x.busy), failed = names((x) => x.failed);
       foot.textContent = (busy ? `Still loading: ${busy}. ` : '') + (failed ? `Could not load: ${failed}. ` : '')
         + (d.oneTab ? 'Searches this page.' : only ? (mine ? `Searches ${mine.says ? `${mine.says}, and the page as it is open now` : `all of ${mine.name}`}.${mine.says ? ' For an older day, open it first.' : ''}`
-          : `Searches ${d.tabName(d.tab())} as it is open now: its text, tables, lists and buttons, not the drawings. For another view or market, open it first.`) : `Searches the open tab, and the last ${DAYS} editions of ${d.share ? '' : 'Themes, '}Grok, YouTube, Podcast, Substack and Deep dives. Movers, Attention, Countries${d.share ? '' : ', Research'} and Trades are searched whole. For an older day, or any other tab, open it first.`);
+          : `Searches ${d.tabName(d.tab())} as it is open now: its text, tables, lists and buttons, not the drawings. For another view or market, open it first.`) : `Searches the open tab, and the last ${DAYS} editions of ${d.share ? '' : 'News, '}Grok, YouTube, Podcast, Substack and Deep dives. Movers, Attention, Countries${d.share ? '' : ', Themes, Research'} and Trades are searched whole. For an older day, or any other tab, open it first.`);
     }
     function open() {
       here = screen().flatMap(lines).map((l) => ({ from: 'On screen', head: l.head, text: l.text, key: keyOf(l.text), go: () => {} }));

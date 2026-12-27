@@ -20,6 +20,8 @@ const MOVES = { version: 1, asof: '2026-12-23', built_at: '2026-12-25T00:00:00Z'
   { name: 'ZEBRA/JPY', group: 'FX crosses', last: '2026-12-24', unit: '%', move: [.1, .1, .1, .1, .1], sigma: [.1, .1, .1, .1, .1], behind: 2 }] };
 const COUNTRIES = { as_of: '2026-12-25', fetch_utc: '2026-12-25T00:00:00Z', ok: 1, total: 1, sessions: {}, cal: [{ c: 'Japan', d: '2026-12-29', t: '07:50', k: 'data', ev: 'Zebra output', per: 'Nov', i: [], src: '' }],
   rows: [{ c: 'Japan', b: 'inflation', i: 'cpi_yoy', v: 2.9, u: '%', d: '2026-11-30', age: 25, dir: 'up', chg: .1, pct: 80, pcts: { 10: 80 }, st: 'ok', f: 'Daily', ag: 'x', src: 'https://example.test/' }] };
+const DEBATES = { d: '2026-12-25', themes: [{ k: 'zoo', name: 'Zoo prices', q: 'Up or down?', sides: [{ t: 'Up', why: [['a1', 'Fewer animals']] }, { t: 'Down', why: [] }],
+  voices: [{ n: 'Ann Keeper', a: 'Zoo Weekly', d: '2026-12-23', s: 'a', r: ['a1'], t: 'Zebra shortage lasts into spring.', u: '', since: '', was: '' }] }] };
 const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', status: 'closed-target', opened: '2026-12-01', closed: '2026-12-10', entry: 1, stop: .9, target: 1.2, marks: [], meta: {} }], book: {} };
 
 (async () => {
@@ -33,7 +35,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
       const read=(fn,a)=>fn==='dash_grok_live'?G.filter(r=>!a.p_before||r.sent_at<a.p_before).slice(0,a.p_limit)
         :fn==='dash_feed_index'||fn==='dash_share_feed_index'?[...new Set(F.filter(r=>r.family===a.p_family).map(r=>r.d))].map(d=>({d,sources:F.filter(r=>r.family===a.p_family&&r.d===d).map(r=>r.source)}))
         :fn==='dash_feed'||fn==='dash_share_feed'?F.filter(r=>r.family===a.p_family&&r.d===a.p_d)
-        :fn==='dash_index'?{digests:[],book:{}}:fn==='dash_trades'?(a.p_model==='opus'?T:{trades:[],book:{}}):fn==='dash_research'?{runs:[],scans:[]}:/access$/.test(fn)?'approved':[];
+        :fn==='dash_index'?{digests:[],book:{}}:fn==='dash_trades'?(a.p_model==='opus'?T:{trades:[],book:{}}):fn==='dash_research'?{runs:[],scans:[]}:fn==='dash_debates'?${JSON.stringify(DEBATES)}:/access$/.test(fn)?'approved':[];
       window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:${session ? "{user:{email:'o@example.test'}}" : 'null'}}}),onAuthStateChange(){},signOut:async()=>({})},
         rpc:async(fn,a)=>{if(fn==='dash_share_all'){fn=a.p_fn;a=a.p_args;window.__calls.push('all:'+fn);if(!/^dash_(index|digest|trades|feed_index|feed|questions|voices?|review|drivers)$/.test(fn))return{data:null,error:{message:'no'}};}else window.__calls.push(fn);return{data:read(fn,a||{}),error:null};}})};})();`;
     await p.route('**/*', (route) => {
@@ -63,19 +65,19 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     assert.equal((await p.evaluate(() => window.__calls)).includes('dash_grok_live'), false, 'nothing loads before the box opens');
     await ask(p, 'zebra');
     let g = await groups(p);
-    assert.match(g[0][0], /^Themes this tab/); assert.equal(g[0][1].length, 1, 'the line on screen and in the index is one hit');
+    assert.match(g[0][0], /^News this tab/); assert.equal(g[0][1].length, 1, 'the line on screen and in the index is one hit');
     const by = Object.fromEntries(g.map(([k, v]) => [k.replace(/ .*$/, ''), v]));
-    assert.deepEqual(Object.keys(by), ['Themes', 'Movers', 'Grok', 'YouTube', 'Podcast', 'Substack', 'Trades', 'Deep', 'Countries']);
+    assert.deepEqual(Object.keys(by), ['News', 'Themes', 'Movers', 'Grok', 'YouTube', 'Podcast', 'Substack', 'Trades', 'Deep', 'Countries']);
     assert.match(by.Movers[0], /stale by 2 sessions.*STALE by 1d, Thu 24 Dec close is out/); assert.match(by.YouTube[0], /^Today/); assert.match(by.YouTube[1], /^Thu,? 24 Dec/); assert.match(by.Substack[0], /^Sun,? 20 Dec/);
     assert.equal(await p.locator('#searchOut img').count(), 0, 'page text is never markup');
     // A hit under another age tab of the same page.
     await tapped(p, 'intervention', 'zebra intervention'); assert.equal(await p.isVisible('#searchBox'), false);
     // USDJPY finds USD/JPY; part of a word does not count.
-    await ask(p, 'usdjpy'); g = await groups(p); assert.ok(g.some(([k, v]) => /Themes/.test(k) && /USD\/JPY/.test(v[0]))); assert.ok(g.some(([k]) => /Podcast/.test(k)));
+    await ask(p, 'usdjpy'); g = await groups(p); assert.ok(g.some(([k, v]) => /News/.test(k) && /USD\/JPY/.test(v[0]))); assert.ok(g.some(([k]) => /Podcast/.test(k)));
     await p.fill('#searchBox input', 'ebra'); await p.waitForTimeout(300); assert.match(await p.textContent('#searchOut'), /Nothing found/);
     await p.keyboard.press('Escape'); assert.equal(await p.isVisible('#searchBox'), false);
     for (const [hit, seen, tab] of [['Old zebra', 'Old zebra call', 'youtube'], ['gold higher', 'Zebra strategist', 'youtube'], ['zebra far down', 'Mail 40', 'grok'], ['Morning zebra', 'Morning zebra', 'grok'], ['ZEBRA/JPY', 'ZEBRA/JPY', 'movers'],
-      ['Zebra output', 'Zebra output', 'countries'], ['Long zebra', 'Long zebra', 'trades'], ['Deep zebra', 'Deep zebra', 'deepdive'], ['intervention', 'zebra intervention', 'themes']]) {
+      ['Zebra shortage', 'Zebra shortage', 'debates'], ['Zebra output', 'Zebra output', 'countries'], ['Long zebra', 'Long zebra', 'trades'], ['Deep zebra', 'Deep zebra', 'deepdive'], ['intervention', 'zebra intervention', 'themes']]) {
       await ask(p, 'zebra');
       for (const b of await p.$$('[data-wide]')) await b.click();
       await tapped(p, hit, seen).catch((e) => { throw new Error(`${hit}: ${e.message}`); });
