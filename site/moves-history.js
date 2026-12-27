@@ -126,7 +126,7 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
     const notice = node('p', 'small warn', 'A new edition is available. Reopen the move to update.');
     notice.setAttribute('role', 'status');
     heading.after(notice);
-    for (const marker of sheet.querySelectorAll('.mv-current small')) marker.textContent = 'This close';
+    for (const marker of sheet.querySelectorAll('.mv-current small:not(.warn), .mv-now small:not(.warn)')) marker.textContent = 'This close';
     const now = sheet.querySelector('.mv-usual strong');
     if (now) now.textContent = now.textContent.replace(' now ', ' at this close ');
   }
@@ -162,6 +162,13 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
       if (!window.MacroDeskHistoryChart) await import('./history-chart.js');
       if (!sheet.open || !feedback.isConnected || request.signal.aborted || reader.shared()) return;
       feedback.textContent = '';
+      // The file holds no start for the current move. Name one only if these closes give the same move.
+      const {d, c} = item.data, at = d.indexOf(event.end), h = HORIZONS[i], from = c[at - h];
+      if (!event.start && finite(from)) {
+        const v = row.unit === '%' ? (c[at] / from - 1) * 100 : c[at] - from;
+        const near = scale => Math.abs(v * scale - row.move[i]) <= (row.unit === 'bp' ? .06 : .006);
+        if (near(1) || (row.unit === 'bp' && near(100))) event = {...event, start:d[at - h]};
+      }
       await window.MacroDeskHistoryChart.open({...item, event});
     } catch (err) {
       feedback.textContent = [401,403].includes(err.status) ? login : 'Chart unavailable. Try again.';
@@ -191,16 +198,28 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
   const reading = v => move(v, row.unit, digits());
   // Units are printed once above each table to leave space for the dates on mobile.
   const value = v => finite(v) ? reading(v).replace(/(%|bp| pts)$/, '') : '—';
-  function dates(kind, b, count, from) {
+  const blocked = () => !detail.chart ? noChart : !window.MacroDeskChartData || window.MacroDeskChartData.shared() ? login : '';
+  const covered = end => (!detail.chartFirst || end >= detail.chartFirst) && (!detail.chartLast || end <= detail.chartLast);
+  const nowLabel = () => old || row.behind || row.last !== asof || asof < expected(Date.now()) ? 'This close' : 'Today';
+  function chartLink(event, text) {
+    const link = node('button', '', text), feedback = node('small', 'warn');
+    link.type = 'button';
+    link.setAttribute('aria-haspopup', 'dialog');
+    feedback.setAttribute('role', 'status');
+    link.onclick = e => {
+      e.stopPropagation(); // the row around it opens its dates
+      chart(event, feedback);
+    };
+    return [link, feedback];
+  }
+  function dates(kind, b, count, from, mark) {
     const box = node('div', 'mv-events');
     const entries = detail.h[i].events.filter(e => e[kind === 'size' ? 9 : 2] === b && e[0] >= from && e[0] < detail.asof)
       .sort((a, b) => b[0].localeCompare(a[0]));
     if (entries.length !== count) return node('p', 'small warn', 'The dates do not match this count. Reopen to retry.');
-    const why = !detail.chart ? noChart : !window.MacroDeskChartData || window.MacroDeskChartData.shared() ? login : '';
-    const {chartFirst, chartLast} = detail;
-    const covered = end => (!chartFirst || end >= chartFirst) && (!chartLast || end <= chartLast);
+    const why = blocked(), {chartFirst, chartLast} = detail;
     let hint = why || 'Select a date for its chart';
-    if (!why && entries.some(([end]) => !covered(end))) {
+    if (!why && (entries.some(([end]) => !covered(end)) || (mark && !covered(detail.asof)))) {
       const range = [chartFirst && 'from ' + date(chartFirst), chartLast && 'through ' + date(chartLast)];
       hint = 'Daily charts only ' + range.filter(Boolean).join(' ');
     }
@@ -209,31 +228,31 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
     const eventValue = v => coarse && finite(v) ? (v > 0 ? '+' : '') + v.toFixed(1) : value(v);
     if (coarse) box.append(node('p', 'small', 'Events rounded to 0.1%. Bands use the original moves.'));
     const t = table('mv-dates', ['Date', 'Move', 'σ', '1d', '2d', '5d']);
-    function add([end,start,,change,s,one,two,five,check]) {
-      const tr = t.tBodies[0].insertRow(), cell = node('th');
+    const body = t.tBodies[0];
+    function add([end,start,,change,s,one,two,five,check], into = body) {
+      const tr = into.insertRow(), cell = node('th');
       cell.scope = 'row';
       if (why || !covered(end)) cell.textContent = date(end);
-      else {
-        const link = node('button', '', date(end));
-        link.type = 'button';
-        link.setAttribute('aria-haspopup', 'dialog');
-        const feedback = node('small', 'warn');
-        feedback.setAttribute('role', 'status');
-        link.onclick = () => chart({start, end}, feedback);
-        cell.append(link, feedback);
-      }
+      else cell.append(...chartLink({start, end}, date(end)));
       if (check) cell.append(node('small', 'warn', 'Check print'));
       tr.append(cell, node('td', '', eventValue(change)), node('td', '', sigma(s).replace('σ', '')));
       for (const v of [one, two, five]) tr.append(node('td', '', eventValue(v)));
+      return cell;
+    }
+    // The current move leads the list. The counts are past moves only, so it stays out of them.
+    if (mark) {
+      const now = node('tbody', 'mv-now');
+      t.insertBefore(now, body);
+      add([detail.asof, null, b, row.move[i], row.sigma[i]], now).append(node('small', '', nowLabel()));
     }
     const more = node('button', 'ghost mv-show-more', 'Show more');
     more.type = 'button';
     function append() {
-      const first = t.tBodies[0].rows.length;
-      entries.slice(first, visible).forEach(add);
+      const first = body.rows.length;
+      entries.slice(first, visible).forEach(e => add(e));
       more.hidden = visible >= entries.length;
       if (first) {
-        const row = t.tBodies[0].rows[first];
+        const row = body.rows[first];
         row.tabIndex = -1;
         row.focus({preventScroll:true});
       }
@@ -282,7 +301,17 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
         head.append(control);
       } else head.textContent = label;
       if (b >= 0) tr.dataset.band = b;
-      if (mark) head.append(node('small', '', old || row.behind || row.last !== asof || asof < expected(Date.now()) ? 'This close' : 'Today'));
+      if (mark) {
+        const label = node('small', '', nowLabel());
+        if (blocked() || !covered(detail.asof)) head.append(label);
+        else {
+          const [link, feedback] = chartLink({end:detail.asof}, '');
+          link.className = 'mv-today';
+          link.setAttribute('aria-label', label.textContent + ', chart of ' + date(detail.asof));
+          link.append(label);
+          head.append(link, feedback);
+        }
+      }
       const fraction = node('td', 'mv-fraction', share(n, total));
       if (n && b >= 0) fraction.style.setProperty('--fraction', 'max(1px,' + 100 * n / total + '%)');
       tr.append(head, node('td', '', n), fraction, node('td', '', line[1] || 0));
@@ -301,7 +330,7 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
         const cell = body.insertRow().insertCell();
         cell.colSpan = 7;
         cell.className = 'mv-inset';
-        cell.append(dates(kind, b, n, from));
+        cell.append(dates(kind, b, n, from, mark));
       }
     }
     for (let b = bands.length - 1; b >= 0; b--) add(b, lines[b], labels[b]);

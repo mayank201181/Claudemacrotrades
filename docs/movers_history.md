@@ -2,7 +2,7 @@
 
 Select 1Y, 2Y, 5Y, 10Y, 20Y or Max above Movers. The visit starts at 10Y.
 Open a cell for both tables. Bands from ±3σ or ±3 size steps open dates, newest first, 60 at a time.
-Each date pairs move and σ. Signed-in readers can open History charts. Share links never request private bars.
+Each date pairs move and σ. Signed-in readers can open History charts. The current move opens its own chart from the “Today” label in any band, and leads the opened list (not counted, no next moves yet). Share links never request private bars.
 
 ## Reading the table
 

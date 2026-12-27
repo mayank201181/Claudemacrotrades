@@ -85,6 +85,7 @@ function fixture() {
   const meta = {id, name:cn.name, asset_class:'FX', unit:'price', first, last:cn.last, rows:days.length,
     sha256:'a'.repeat(64), quarantine:[{action:'quarantine',date:held}]};
   const c = days.map((_,i) => 50 + 2*Math.sin(i/20) + .2*Math.sin(i/3));
+  c[c.length-3] = c.at(-1) / 1.00614; // the close where today's 2-day move began
   const field = x => days.map((d,i) => d < '2025' ? null : c[i] + x);
   const data = {id,d:days,c,o:field(-.01),h:field(.04),l:field(-.04),rolls:[]};
   const available = days.filter(d => d !== held);
@@ -215,8 +216,8 @@ async function historyCheck(browser, width, dark) {
   const row = page.locator('tr[data-name="USD/CNH"]'), cell = row.locator('.mv-cell').nth(1);
   const sheet = page.locator('.mv-sheet'), chart = page.locator('.history-chart');
   const buttons = sheet.locator('button');
-  const band = sheet.locator('[data-band="9"] button');
-  const dates = sheet.locator('.mv-dates button');
+  const band = sheet.locator('[data-band="9"] button:not(.mv-today)');
+  const dates = sheet.locator('.mv-dates tbody:not(.mv-now) button');
   const choose = (group, label) => sheet.getByRole('group',{name:group}).getByRole('button',{name:label,exact:true}).click();
   const view = async () => {
     await cell.press('Enter');
@@ -252,7 +253,7 @@ async function historyCheck(browser, width, dark) {
   assert.equal(await sheet.locator('.mv-size').count(),0);
   assert.equal(await sheet.getByText('Median (σ)').count(),0);
   assert.equal(await sheet.locator('.mv-bands [data-band]').first().getAttribute('data-band'),'11');
-  assert.equal(await sheet.locator('.mv-bands [data-band="8"] button').count(),0);
+  assert.equal(await sheet.locator('.mv-bands [data-band="8"] button:not(.mv-today)').count(),0);
   if (width === 390) assert.equal((await sheet.boundingBox()).height,844);
   else assert((await sheet.boundingBox()).width < width);
   await fits('.mv-sheet,.mv-sheet td,.mv-sheet th,.mv-sheet button');
@@ -274,9 +275,9 @@ async function historyCheck(browser, width, dark) {
   await choose('Lookback','10Y');
   await band.click();
   assert.deepEqual(await dates.allTextContents(),['24 Mar 2026','5 Aug 2024']);
-  if (width === 1280) assert.deepEqual(await sheet.locator('.mv-dates tbody tr').first().locator('td').allTextContents(),
+  if (width === 1280) assert.deepEqual(await sheet.locator('.mv-dates tbody:not(.mv-now) tr').first().locator('td').allTextContents(),
     ['+1.26','+3.3','+0.10','-0.61','—']);
-  if (width === 1280) assert.deepEqual(await sheet.locator('.mv-dates tbody tr').last().locator('td').allTextContents(),
+  if (width === 1280) assert.deepEqual(await sheet.locator('.mv-dates tbody:not(.mv-now) tr').last().locator('td').allTextContents(),
     ['—','—','+0.10','-0.61','+1.23'], 'withheld moves and sigma must never display as zero');
   assert.match(await sheet.locator('.mv-dates').innerText(),/Check print/);
   assert.deepEqual(privateReads,[]);
@@ -303,6 +304,27 @@ async function historyCheck(browser, width, dark) {
   await page.goBack();
   await chart.waitFor({state:'detached'});
   assert.equal(await dates.count(),2,'first Back leaves the event list open');
+  // The current move opens its own chart from the label, also in a band with no list of dates.
+  const today = sheet.locator('.mv-today');
+  const openToday = async (button, start) => {
+    const opened = await expandedBand.count();
+    await button.click();
+    await chart.locator('[data-state=ready]').waitFor();
+    assert.equal(await chart.locator('.tc-quote time').getAttribute('datetime'), cn.last);
+    assert.deepEqual(await page.evaluate(() => window.marks.map(m => [m.time,m.text])),
+      [...(start ? [[f.available.at(-1-start),'Start']] : []),[cn.last,'End']]);
+    assert.match(await chart.innerText(), start ? /Start 17 Dec 2026 · End 21 Dec 2026/ : /\nEnd 21 Dec 2026/);
+    await page.goBack();
+    await chart.waitFor({state:'detached'});
+    assert.equal(await expandedBand.count(), opened, 'the label never opens or closes the dates');
+  };
+  const expandedBand = sheet.locator('.mv-bands [aria-expanded=true]');
+  assert.equal(await sheet.locator('.mv-current').getAttribute('data-band'),'8');
+  await openToday(today, 2);
+  await choose('Horizon','1d');
+  await openToday(today, 0); // the closes do not give the published move, so no start is claimed
+  await choose('Horizon','2d');
+  await band.click();
   await openChart(1, f.old, 'Close only');
   await page.goBack();
   await chart.waitFor({state:'detached'});
@@ -317,8 +339,10 @@ async function historyCheck(browser, width, dark) {
   await band.click();
   assert.match(await sheet.textContent(), /The chart needs the desk login/);
   assert.equal(await dates.count(),0);
+  assert.equal(await today.count(),0);
+  assert.equal(await sheet.locator('.mv-current small').textContent(),'Today');
   assert.equal(await page.evaluate(() => MacroDeskChartData.historySeries('USDCNH')),null);
-  assert.equal(privateReads.length,4);
+  assert.equal(privateReads.length,8);
   await page.keyboard.press('Escape');
   await sheet.waitFor({state:'detached'});
   f.detail.chart = null;
@@ -412,13 +436,13 @@ async function historyCheck(browser, width, dark) {
   assert.deepEqual(await sheet.locator('h3').allTextContents(), ['By σ: against the usual move just before each date','By size of the move']);
   assert.equal(await sheet.locator('.mv-sigma + .mv-usual').textContent(),
     'Usual 2-day move now 0.08%. In this lookback it ranged from 0.05% to 0.31% (highest Sep 2019).');
-  assert.deepEqual(await sheet.locator('.mv-current small').allTextContents(),['Today','Today']);
+  assert.deepEqual(await sheet.locator('.mv-current small:not(.warn)').allTextContents(),['Today','Today']);
   assert.deepEqual(await sheet.locator('.mv-current').evaluateAll(nodes => nodes.map(n => n.dataset.band)),['8','9']);
   const size = sheet.locator('.mv-size');
   assert.equal(await size.locator('[data-band]').count(),12);
   assert.equal(await size.locator('[data-band]').first().getAttribute('data-band'),'11');
   assert.equal(await size.locator('[data-band="3"] th').textContent(),'-0.4% to -0.6%');
-  assert.equal(await size.locator('[data-band="9"] button').textContent(),'0.6% to 0.8%');
+  assert.equal(await size.locator('[data-band="9"] button:not(.mv-today)').textContent(),'0.6% to 0.8%');
   await fits('.mv-sheet,.mv-sheet td,.mv-sheet th,.mv-sheet button,.mv-controls .seg');
   await photo('size');
   await choose('Next move','Median (σ)');
@@ -429,12 +453,17 @@ async function historyCheck(browser, width, dark) {
       assert.match(await cells.nth(3).getAttribute('title'), /σ from \d+ cases/);
     }
   }
-  await sheet.locator('.mv-sigma [data-band="9"] button').click();
+  await sheet.locator('.mv-sigma [data-band="9"] button:not(.mv-today)').click();
   assert.deepEqual(await dates.allTextContents(),['23 Mar 2026']);
-  await size.locator('[data-band="9"] button').click();
+  await size.locator('[data-band="9"] button:not(.mv-today)').click();
   assert.equal(await dates.count(),60);
+  assert.match(await size.locator('.mv-now').innerText(), /21 Dec 2026\s+Today\s+\+0.61\s+\+2.3\s+—\s+—\s+—/);
+  assert.equal(await sheet.locator('.mv-now').count(),1);
+  await size.locator('[data-band="9"]').scrollIntoViewIfNeeded();
+  await photo('today');
+  await openToday(size.locator('.mv-now button'), 2);
   assert.equal(await dates.first().textContent(),'24 Mar 2026');
-  assert.deepEqual(await size.locator('.mv-dates tbody tr').first().locator('td').allTextContents(),
+  assert.deepEqual(await size.locator('.mv-dates tbody:not(.mv-now) tr').first().locator('td').allTextContents(),
     ['+0.67','+1.6','+0.10','-0.61','+1.23']);
   const more = sheet.getByRole('button',{name:'Show more'});
   await more.click();
@@ -451,7 +480,7 @@ async function historyCheck(browser, width, dark) {
   assert.equal(await dates.count(),125);
   await choose('Lookback','1Y');
   assert.equal(await dates.count(),0);
-  await size.locator('[data-band="9"] button').click();
+  await size.locator('[data-band="9"] button:not(.mv-today)').click();
   assert.equal(await dates.count(),60);
   await choose('Horizon','1d');
   assert.equal(await dates.count(),0);
@@ -479,8 +508,8 @@ async function historyCheck(browser, width, dark) {
     assert.match(await sheet.locator('.mv-summary').innerText(), /\+0\.012bp is bigger/);
     assert.match(await sheet.locator('.mv-usual').textContent(), /No usual 2-day move/);
     assert.match(await size.locator('.mv-current th').textContent(), /0\.01bp to 0\.0125bp/);
-    await size.locator('[data-band="9"] button').click();
-    assert.deepEqual((await size.locator('.mv-dates tbody tr').first().locator('td').allTextContents()).slice(0,2),
+    await size.locator('[data-band="9"] button:not(.mv-today)').click();
+    assert.deepEqual((await size.locator('.mv-dates tbody:not(.mv-now) tr').first().locator('td').allTextContents()).slice(0,2),
       ['+0.009','—']);
     await fits('.mv-sheet,.mv-sheet td,.mv-sheet th,.mv-sheet button,.mv-controls .seg');
     await page.goBack();
