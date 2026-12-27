@@ -22,6 +22,24 @@ and Pipeline Neon collect it with no change of code; Carbon and Neon get it thro
   Prompt box, press the arrow (the return key does not send). The bot edits its own routines.
 - **Review.** One week of real use, about Thu 31 Dec 2026: count what each sweep gave that no other input had.
 
+## X Voices, for the Themes tab (from Sun 27 Dec 2026)
+
+Owner's ask, 27 Dec 2026, 10:50 SGT, thread "Bring X voices into Themes". Two more routines in the same bot. Their
+subjects leave out "Grok" and "DESK INPUT" on purpose, so that the News pages and the Grok tab do not take old views as
+news; only the daily Themes update (10:37 SGT) reads them.
+
+| Routine | When (SGT) | Subject starts | X calls |
+|---|---|---|---|
+| X Voices daily | daily about 09:37, in by 10:10 | X VOICES — daily | up to 12 |
+| X Voices, the rest of the three months | daily about 11:15, until all 96 accounts are read | X VOICES — add | up to 80 a day |
+
+- Both stop at 450 X calls left on a Sunday, because the Sunday 17:00 crowding check needs its share of the same 1,000.
+  These caps are ours, not the owner's words; put to him 27 Dec 2026.
+- A post is always sent in full text. Short quotes of 40 words hid the meaning of several posts on 27 Dec.
+- Reading one account at a time over the whole period finds what a search by subject misses.
+- A second look at a post works without a visit: ask Grok at grok.com, in his Chrome, to open the post by its number.
+- Prompts, format and checks: project files `themes_tab/x_voices/README.md`.
+
 ## The text the bot was given
 
 ```
