@@ -43,6 +43,12 @@ if(process.env.MORE){
     'select[data-sort]=new','[data-newwin]','[data-neworder]','[data-more=sorted]','tr[data-row]','[data-back]',
     'select[data-sort]=high','select[data-sort]=low','select[data-sort]=','button[data-group]'];
 }
+if(process.env.FOCUSED==='local'){
+  panes.technicals=['[data-study=rsi]','[data-study=outside]'];
+  panes.analogs=['[data-value=multi]','[data-ma=find]','[data-ma=book]'];
+  panes.asiaflows=[];
+  panes.seasonality=[];
+}else if(process.env.FOCUSED)panes.technicals=[];
 const matrix=['[data-view]','#ctyView button','[data-set=view]','[data-study]','[data-frame]','.ss-views button','#tradeSeg button',
   '#tfilterSeg button','#stBy button','nav [data-view]','[data-action=ev-mode]','[data-newwin]','[data-neworder]','button[data-group]'];
 const faultPanes={

@@ -59,8 +59,41 @@ gaps('Access',[r for r in rows if r['failure_scope'].endswith(' boundary')
                or r['failure_scope'] in ('access-list read','visitors read')])
 gaps('View URLs',[r for r in rows if r['kind']=='view'])
 gaps('Request recorded',[r for r in rows if r['observed_requests']])
-gaps('Secondary',[r for r in rows if r['failure_scope'].split(', parent')[0] in
-     ('secondary injection','secondary read, no direct injection','same request family sample','same handler sample')])
+secondary=[r for r in rows if r['failure_scope'].split(', parent')[0] in
+           ('secondary injection','secondary read, no direct injection','same request family sample','same handler sample')]
+gaps('Secondary',secondary)
+
+# A single substituted result can mark a whole row as a sample. Expand the
+# two widths before counting the underlying evidence for each failure mode.
+def evidence(v):
+    if v in unseen:
+        return 'missing'
+    if v.startswith('sample '):
+        return 'sample'
+    if v.startswith('parent '):
+        return 'parent'
+    return 'direct'
+
+by_mode={m:Counter() for m in modes}
+direct_per_row=Counter()
+for row in secondary:
+    observations=[]
+    for mode in modes:
+        value=row[mode]
+        pair=value[4:].split(' / 1280 ') if value.startswith('390 ') else [value,value]
+        assert len(pair)==2
+        types=[evidence(v) for v in pair]
+        by_mode[mode].update(types)
+        observations.extend(types)
+    direct_per_row[observations.count('direct')]+=1
+print('Secondary cells • mode, direct, sample, parent, missing')
+for mode,c in by_mode.items():
+    print(mode,*(c[k] for k in ('direct','sample','parent','missing')))
+total=sum(by_mode.values(),Counter())
+assert total.total()==len(secondary)*2*len(modes)
+print('Secondary cells • total',dict(total))
+print('Secondary rows • at least one direct, entirely direct',
+      len(secondary)-direct_per_row[0],direct_per_row[2*len(modes)])
 for column in ('kind','failure_scope','second_press','label','error_message'):
     print(column,dict(Counter(r[column] for r in rows)))
 print('Address results, counting rows',dict(Counter(r['destination'] for r in rows if r['kind']=='a')))

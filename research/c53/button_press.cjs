@@ -50,7 +50,24 @@ module.exports=function exercise(width,app,presses){
     if(process.env.REMAIN&&tab==='technicals'&&step==='open')return;
     for(const x of rows.sort((a,b)=>priority(a)-priority(b))){
       const ref=x.branch;
-      if(x.disabled||done.has(ref)||pathKeys.has(ref)||excluded(x))continue;
+      // Isolate stable controls that another step can remove from the screen.
+      // Only the observed tab's own controls are eligible. In particular,
+      // data-group also identifies the top-level navigation.
+      if(process.env.FOCUSED){
+        const data=Object.fromEntries(x.data);
+        const eligible=(tab==='vol'&&x.origin==='vol.js:63:1'&&data.tableId==='cross')||
+          (tab==='technicals'&&x.origin==='technicals.js:286:1'&&data.group)||
+          (['podcast','substack'].includes(tab)&&x.origin==='source-lists.js:28:1'&&data.gtJump)||
+          (tab==='movers'&&x.origin.includes('moves-history.js:265'));
+        if(process.env.FOCUSED==='local'){
+          const target=/^(?:analogs-multi\.js:(?:148|163|167|195|333)|hybrid\.js:(?:64|65|100|211)|asiaflows\.js:86|vol\.js:32|technicals\.js:(?:635|679)|seasonality\.js:301):/.test(x.origin);
+          if(!target||!['button','input','select'].includes(x.tag))continue;
+        }else if(!eligible||x.tag!=='button')continue;
+      }
+      // A fully expanded episode list can contain hundreds of instances of the
+      // same date-to-chart handler. The first pass already tested that family.
+      if(process.env.REMAIN&&x.origin.split(',')[2]==='asiaflows-history.js:299')continue;
+      if(x.disabled||done.has(ref)||(!process.env.FOCUSED&&(pathKeys.has(ref)||excluded(x))))continue;
       const n=app.calls.length,m=app.errors.length;
       const result=process.env.KBD&&await byKeyboard(x)||await app.p.evaluate(inspect,{ref,action:'double'});
       if(!result||Array.isArray(result)||typeof result!=='object')continue;

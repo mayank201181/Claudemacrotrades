@@ -76,18 +76,50 @@ async function replay(browser,width,mode){
   }
   try{
     await p.waitForSelector('.close-health');
+    if(process.env.REFRESH&&width===1280){
+      // Verify late cache additions through the actual picker. Count only the file
+      // served, not a second success for the row gesture that originally requested it.
+      const walk=JSON.parse(fs.readFileSync(path.join(out,'follow-1280-ok.json')));
+      const late=[...new Set(walk.miss)].filter(f=>/^technicals-data\/indicator-assets\/[\w.-]+\.json$/.test(f));
+      const confirmed=[];
+      if(late.length)await visit('technicals');
+      for(const name of late){
+        const start=calls.length;
+        const picker=p.locator('main select[data-picker]:visible').first();
+        try{await picker.selectOption(path.basename(name,'.json'),{timeout:12000})}
+        catch(e){console.warn('Picker did not resolve',e.name);continue}
+        await app.settle(260);
+        if(!app.miss.includes(name)&&calls.slice(start).some(c=>c.fn===name&&c.effect==='ok'))confirmed.push(name);
+      }
+      save('picker-check.json',confirmed);
+    }
     let current='';
     const variants=repeat?failures.filter(m=>new RegExp(process.env.ONLY||'.').test(m+'-'+width)):[mode];
     for(const action of requests(width)){
       const {tab,ref,step}=action;
+      const layout=process.env.REFRESH&&ref.includes('app.js:1220:')&&step.match(/^\[data-(layout=\w+)\]$/)?.[1];
+      if(process.env.REFRESH&&!ref.includes('trend.js:828:')&&!layout)continue;
       if(process.env.TABS&&!new RegExp('^('+process.env.TABS+')$').test(tab))continue;
       // In batch mode keep the parent page alive and repeat that action under each failure.
       // If an action disappears, reopen it from the healthy tab. Never score a cache hit.
       for(const test of variants){
         mode=test;
+        if(layout&&['details','targeted'].some(pass=>{
+          const file=path.join(out,pass+'-'+width+'-'+mode+'.json');
+          return fs.existsSync(file)&&JSON.parse(fs.readFileSync(file)).some(
+            e=>e.area===tab&&e.choice===layout&&e.injected?.length);
+        }))continue;
         let row={tab,ref,step,similar:action.similar,byWire:process.env.SAMPLE==='2'};
         try{
           if(current!==tab){await visit(tab);current=tab}
+          if(layout){
+            // Select a fresh version if the earlier gesture hit an already cached page.
+            for(const model of ['carbon','opus']){
+              await p.locator('[data-model='+model+']:visible').first().click({timeout:5000});
+              await app.settle(280);
+            }
+            await p.evaluate(inspect,{action:'cache'});
+          }
           const visible=async()=>!Array.isArray(await p.evaluate(inspect,{ref,action:'focus'}));
           if(ref.includes('search.js:')&&!await p.locator('#searchBox').isVisible()){
             await p.locator('#searchBtn').evaluate(b=>b.click());await app.settle(120);
@@ -117,7 +149,7 @@ async function replay(browser,width,mode){
         (rows[mode]??=[]).push(row);save(stamp+mode+'.json',rows[mode]);
         console.log(stamp+mode,tab,step,row.injected?.length||0,row.loading?'busy':'',row.failure||'');
         await close();
-        if(repeat&&!row.injected?.length)break;
+        if(repeat&&!layout&&!row.injected?.length)break;
       }
     }
   }finally{await app.close()}
@@ -125,7 +157,7 @@ async function replay(browser,width,mode){
 // Fresh pages for selectors whose second use can close a detail or hit the first result's cache.
 // These recipes use the stock markup and inject only the named request after the gesture.
 async function detail(browser,width,mode){
-  const stamp='details-'+width+'-'+mode, rows=[];
+  const stamp=(process.env.TARGETED?'targeted-':'details-')+width+'-'+mode, rows=[];
   let fail=null;
   const app=await open(browser,width,{start:'health',bundle:true,clock:mode==='hold',searchTab:true,
     fault:f=>fail?.test(f)?mode:''});
@@ -163,7 +195,17 @@ async function detail(browser,width,mode){
     await active(target); current=tab;
     await app.settle(110);
   };
-  const definitions=[
+  // Enter these before any other tab has primed their caches. In particular the
+  // seasonal text and an opened card can ask for the same edition.
+  const definitions=process.env.TARGETED?[
+    ['trades','app.js:2209:1','','#tradesBody tr.click[data-id]',/^dash_digest$/,['[data-v=list]']],
+    ['themes','app.js:1220:1','layout=max','[data-layout=max]',/^dash_theme_page$/,['[data-model=carbon]','[data-model=opus]']],
+    ['themes','app.js:1220:1','layout=old','[data-layout=old]',/^dash_digest$/,['[data-model=carbon]','[data-model=opus]']],
+    ['seasonality','app.js:1446:1','cm=model cmv=gemini','[data-cm=model][data-cmv=gemini]',/^dash_digest$/,['.ss-views [data-view=commentary]']],
+    ['technicals','technicals.js:164:1','','[data-chart]',/^api\/technicals\/candles$/],
+    ['technicals','technicals.js:627:1','','tr[data-row]',/^(technicals-data\/indicator-assets\/|api\/technicals\/candles)/],
+    ['podcast','app.js:987:1','src=antigravity','[data-src=antigravity]',/^dash_source_list$/],
+  ]:[
     ['voices','app.js:2803:1','','tr[data-voice]',/^dash_voice$/],
     ['voices','app.js:2849:2','s=live','#vscopeSeg [data-s=live]',/^dash_voices$/],
     ['positioning','positioning.js:164:1','','tr[data-series]',/^dash_positioning_series$/],
@@ -198,9 +240,17 @@ async function detail(browser,width,mode){
     await p.waitForSelector('.close-health');
     for(const [area,source,choice,css,match,steps=[]] of definitions){
       if(process.env.TABS&&!new RegExp('^('+process.env.TABS+')$').test(area))continue;
+      if(process.env.TARGETED){
+        if((area==='podcast'||source==='technicals.js:164:1')&&mode!=='hold')continue;
+        if(area==='seasonality'&&!['hold','bad'].includes(mode))continue;
+      }
       const row={area,source,choice};
       try{
         await visit(area==='search'?'health':area);
+        if(process.env.TARGETED){
+          if(source==='technicals.js:627:1')await close();
+          await app.settle(140);
+        }
         for(const step of steps)await active(step);
         if(['attention','asiaflows'].includes(area))await app.settle(490);
         await p.evaluate(status,true);
@@ -225,7 +275,7 @@ async function detail(browser,width,mode){
 
 (async()=>{
   const b=await browse();
-  try{for(const mode of repeat?['']:failures)for(const width of (process.env.WIDE?[1280,390]:[390,1280])){
+  try{for(const mode of repeat?['']:process.env.TARGETED?[...failures].reverse():failures)for(const width of (process.env.WIDE?[1280,390]:[390,1280])){
     if(repeat||new RegExp(process.env.ONLY||'.').test(mode+'-'+width)){
       await (process.env.DETAIL?detail:replay)(b,width,mode);
     }

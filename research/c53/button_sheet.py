@@ -20,7 +20,7 @@ def families(names):
     return frozenset(re.sub(r'(/[^/]+)/[^/]+\.json$',r'\1/*',n) for n in names)
 for width in widths:
     for mode in modes:
-        for event in read(f'details-{width}-{mode}.json',[]):
+        for event in (*read(f'details-{width}-{mode}.json',[]), *read(f'targeted-{width}-{mode}.json',[])):
             if event.get('injected'):
                 details[event['source'],event['area'],event['choice'],width,mode]=event
                 family=families(event['injected'])
@@ -123,7 +123,7 @@ def identify(x):
 
 retry_sources = dict(history='history.js:748:1',hybrid='hybrid.js:85:1',vol='vol.js:35:1',
                      analogs='analogs.js:332:1',technicals='technicals.js:778:1',seasonality='seasonality.js:745:1')
-missing_files,loaded_files=set(),set()
+missing_files,loaded_files=set(),set(read('picker-check.json',[]))
 for w in widths:
     for label in ('walk','revisit','press','follow'):
         p = read(f'{label}-{w}-ok.json',{})
@@ -140,6 +140,14 @@ for w in widths:
                 navigation[r['tab'],w] = r
         for r in p.get('presses',[]):
             interactions.setdefault((w,r['ref']),[]).append(r)
+    # The focused repeat adds actions only. It must not replace initial
+    # navigation or change the set of distinct templates and addresses.
+    for name in ('focus','local'):
+        focused=read(f'{name}-{w}-ok.json',{})
+        for event in focused.get('presses',[]):
+            addresses=set(event.get('effects',[]))
+            event['missing']=addresses & set(focused.get('miss',[]))
+            interactions.setdefault((w,event['ref']),[]).append(event)
     for label in ('walk','revisit','press','follow'):
         for x in read(f'{label}-{w}-ok.json',{}).get('controls',[]):
             source_ref,area,sig=identify(x)
@@ -281,7 +289,7 @@ def view_effect(name,mode,w):
         return 'not run'
     content=result.get('main','')
     if result.get('loading'):
-        return 'still loading'
+        return 'still loading' if mode=='hold' else 'loading at quick sample'
     if 'link is not active' in content:
         return 'calls link inactive'
     if name=='trades':
@@ -347,7 +355,7 @@ def tab_effect(t,step,mode,w):
     if not r or not r.get('calls'):
         return 'no sample'
     if r['loading']:
-        return 'still loading'
+        return 'still loading' if mode=='hold' else 'loading at quick sample'
     if t=='health' and 'checked ' in r['main'].lower():
         return 'previous check visible'
     if t=='trades' and step=='open':
