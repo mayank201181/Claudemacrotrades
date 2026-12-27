@@ -96,7 +96,7 @@ def bars():
     return dict(version=1, series=meta), data
 
 
-def desk(browser, width, dark, shared, live, rank, details, *, preview=False, scan=None):
+def desk(browser, width, dark, shared, live, rank, details, *, scan=None):
     """Exercise app.js from a cold start, with only the test server and generated data."""
     page = browser.new_page(viewport=dict(width=width, height=844), color_scheme="dark" if dark else "light")
     page.set_default_timeout(6000)
@@ -152,7 +152,7 @@ def desk(browser, width, dark, shared, live, rank, details, *, preview=False, sc
         return r.fulfill(status=404)
 
     page.route("**/*", route)
-    args = (["view=all", "k=fixture"] if shared else []) + (["flowscan=1"] if preview else [])
+    args = ["view=all", "k=fixture"] if shared else []
     page.goto("https://desk.invalid/" + ("?" + "&".join(args) if args else ""))
     page.locator(".asf-cell").first.wait_for()
     return page, requests, errors

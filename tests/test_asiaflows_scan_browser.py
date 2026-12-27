@@ -50,7 +50,7 @@ def fits(page):
 
 @pytest.mark.parametrize("width", [390, 1280])
 @pytest.mark.parametrize("dark", [False, True])
-@pytest.mark.parametrize("case", ["off", "none", "one", "many", "thin", "stale", "missing"])
+@pytest.mark.parametrize("case", ["none", "one", "many", "thin", "stale", "missing"])
 def test_scanner(chromium, width, dark, case):
     live, rank, details, data = example()
     if case == "none":
@@ -62,17 +62,15 @@ def test_scanner(chromium, width, dark, case):
     if case == "stale":
         data["main"][0]["sum"] += .01
     page, requests, errors = desk(chromium, width, dark, False, live, rank, details,
-                                  preview=case != "off", scan=None if case == "missing" else data)
+                                  scan=None if case == "missing" else data)
     try:
         box = page.locator(".asf-scan")
         marks = page.locator(".asf-scan-mark")
         cell = page.locator(f'tr[data-id="{ID}"] [data-window="5"]')
-        if case in ("off", "missing", "stale"):
+        if case in ("missing", "stale"):
             page.wait_for_load_state("networkidle")
             assert not box.count() and not marks.count()
-            assert any(p.endswith("flows_scan.json") for p in requests) == (case != "off")
-            if case == "off":
-                assert not any("asiaflows-scan" in p for p in requests)
+            assert any(p.endswith("flows_scan.json") for p in requests)
             assert cell.is_visible() and not errors
             fits(page)
             return
@@ -156,7 +154,7 @@ def test_edition_refresh_and_row_by_row_validation(chromium):
                      dict(first, market="USD/JPY"), dict(first, next=2, known="2027-01-01"),
                      dict(first, next=2, n=30, hits=24, halves=[9, 15], normal=.6),
                      dict(first, market="KOSPI", sum=-4200.01)]
-    page, requests, errors = desk(chromium, 390, False, True, live, rank, details, preview=True, scan=data)
+    page, requests, errors = desk(chromium, 390, False, True, live, rank, details, scan=data)
     try:
         card = page.locator(".asf-scan-open")
         card.first.wait_for()
@@ -180,7 +178,7 @@ def test_compact_encoding_and_expiry_on_resume(chromium):
     live, rank, details, data = example()
     row = data["main"][0]
     data.update(rowFields=list(row), main=[list(row.values())])
-    page, _, errors = desk(chromium, 390, True, False, live, rank, details, preview=True, scan=data)
+    page, _, errors = desk(chromium, 390, True, False, live, rank, details, scan=data)
     try:
         page.locator(".asf-scan-open").wait_for()
         page.evaluate("Date.now = () => Date.parse('2026-12-27T14:00:00Z'); window.dispatchEvent(new Event('pageshow'))")
@@ -194,7 +192,7 @@ def test_mark_reveals_ninth_group_and_opens_its_weekly_window(chromium):
     live, rank, details, data = example()
     many(data)
     data["main"][-1]["next"] = 2
-    page, _, errors = desk(chromium, 390, True, False, live, rank, details, preview=True, scan=data)
+    page, _, errors = desk(chromium, 390, True, False, live, rank, details, scan=data)
     try:
         card = page.locator(f'[data-scan-key="{WEEK}/4/N225/2"]')
         card.wait_for(state="attached")
@@ -224,7 +222,7 @@ def test_expired_publisher_and_yield_units(chromium):
                                next_print_at="2026-12-27T02:01:00Z"))
     data["thin"] = [dict(data["main"][0], id=key, market="JP10Y", as_of="2026-12-19",
                          direction=-1, window=4, n=11, hits=8, halves=[4, 4], floor=1, loss=None, worst=0)]
-    page, _, errors = desk(chromium, 390, False, False, live, rank, details, preview=True, scan=data)
+    page, _, errors = desk(chromium, 390, False, False, live, rank, details, scan=data)
     try:
         mark = page.locator(f'tr[data-id="{key}"] .asf-scan-mark')
         mark.click()
