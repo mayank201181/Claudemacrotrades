@@ -21,6 +21,7 @@ function desk(t, tab, share = '') {
   w.matchMedia = () => ({});
   w.HTMLCanvasElement.prototype.getContext = () => ({});
   w.DASH_CONFIG = {};
+  w.MD_UPKEEP_STOPPED = '';
   const src = { dash_index: () => ({ digests: [] }) };
   const rpc = async (name, args) => ({ data: await src[name](args) });
   w.supabase = { createClient: () => ({ auth: { onAuthStateChange() {} }, rpc }) };

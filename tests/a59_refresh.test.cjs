@@ -19,7 +19,7 @@ function app() {
     if (val instanceof Error) return {error: val};
     return {data:typeof val === 'function' ? await val(args) : val};
   };
-  const window = {DASH_CONFIG:{}, supabase:{createClient:()=>({auth:{onAuthStateChange(){}},rpc})}};
+  const window = {DASH_CONFIG:{}, MD_UPKEEP_STOPPED: '', supabase:{createClient:()=>({auth:{onAuthStateChange(){}},rpc})}};
   let now = Date.parse(today+'T01:00Z');
   const ctx = {
     window, document, URLSearchParams, location:{search:''}, matchMedia:()=>({}),

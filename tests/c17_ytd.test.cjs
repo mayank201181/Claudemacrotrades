@@ -20,6 +20,7 @@ function desk(t) {
   t.after(() => w.close());
   let data;
   w.DASH_CONFIG = {};
+  w.MD_UPKEEP_STOPPED = '';
   w.matchMedia = () => ({});
   w.HTMLCanvasElement.prototype.getContext = () => ({});
   w.supabase = {createClient: () => ({auth: {onAuthStateChange() {}}, rpc: async () => ({data})})};

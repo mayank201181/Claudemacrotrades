@@ -6,7 +6,9 @@
    Inception to date (ITD) is the book exactly as stored. Calibration and stops, targets and 1R never change.
    ytdView returns a copy of the book in which every R the Trades tab reads (result_r, live.r, live.daily_r, marks)
    is already rebased, so the same figures and filters then describe the year alone. Trades that ended before
-   1 Jan, and ideas tested before it, are left out. The original values stay on t.itd. */
+   1 Jan, and ideas tested before it, are left out. The original values stay on t.itd.
+   `stopped` (trade upkeep switched off, 27 Dec 2026): no year-end mark is written any more, so an open trade whose last
+   price is from the earlier year starts the new year at that price. */
 (function (root) {
   const d10 = (x) => String(x || '').slice(0, 10);
   const num = (x) => (x == null || x === '' || !Number.isFinite(Number(x)) ? null : Number(x));
@@ -36,6 +38,13 @@
     const m = marks.reduce((last, x) => !last || d10(x.d) >= d10(last.d) ? x : last, null);
     if (m) return { r: num(m.r), mark: num(m.mark), d: d10(m.d), basis: 'book mark', src: 'book mark (no year-end mark written)' };
     return null;
+  }
+
+  // The last hourly price of an open trade (Singapore date), when it was taken in the earlier year.
+  function lastPrice(t, prevEnd) {
+    const at = Date.parse(t.live?.as_of), d = Number.isFinite(at) ? new Date(at + 8 * 3600000).toISOString().slice(0, 10) : '';
+    return d && d <= prevEnd && num(t.live.r) != null
+      ? { r: num(t.live.r), mark: num(t.live.price), d, basis: 'last price before upkeep stopped', src: 'last price' } : null;
   }
 
   const valid = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
@@ -183,7 +192,7 @@
 
   // `day`: the date the view is for (today, or the as-of date picked). The year is that date's year.
   // `sim` (tests only): {start: 'YYYY-MM-DD'} treats that day as 1 Jan, so a year-end can be replayed on today's book.
-  function ytdView(data, day, sim, observe) {
+  function ytdView(data, day, sim, observe, stopped) {
     const year = Number(d10(day).slice(0, 4));
     const B = sim?.start || `${year}-01-01`;
     const prevEnd = new Date(Date.parse(B + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
@@ -198,7 +207,8 @@
       const hasYe = !sim && validFreeze(ye, prevEnd);
       const keep = v => { trades.push(v); if (observe) pairs.push([t, v]); };
       if (!hasYe && (!fd || fd >= B || t.status === 'pending')) { keep(t); continue; } // a new-year trade: all of it counts
-      const c = carryOf(t, year, prevEnd);
+      const last = stopped && !hasYe && t.status === 'open' && lastPrice(t, prevEnd);
+      const c = last || carryOf(t, year, prevEnd);
       const itd = { result_r: t.result_r, live_r: t.live?.r ?? null, live_daily_r: t.live?.daily_r ?? null };
       if (!c) { unmarked.push(t.pid); keep({ ...t, itd, carry: { missing: true } }); continue; }
       const less = (x) => (num(x) == null ? x : Math.round((num(x) - c.r) * 10000) / 10000);

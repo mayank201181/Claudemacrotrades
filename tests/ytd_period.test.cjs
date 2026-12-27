@@ -92,7 +92,7 @@ function render(period) {
     querySelectorAll: () => [], createElement: () => ({ getContext: () => ({}) }),
   };
   const sb = { auth: { onAuthStateChange() {} }, rpc: async () => ({ data: book(), error: null }) };
-  const window = { DASH_CONFIG: {}, supabase: { createClient: () => sb } };
+  const window = { DASH_CONFIG: {}, MD_UPKEEP_STOPPED: '', supabase: { createClient: () => sb } };
   const context = {
     window, document, location: { search: '' }, URLSearchParams, matchMedia: () => ({}),
     Date: class extends Date { static now() { return Date.parse('2027-01-06T04:00:00Z'); } },
