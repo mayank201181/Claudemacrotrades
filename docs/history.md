@@ -12,6 +12,12 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+- **27 Dec 2026, Movers scanner and today's chart** (asked 13:54 and 18:17 SGT; card tap 16:55 "Show it, with its record on
+  top"). Codex built the scanner (C52, #1164, carried in #1174). The first record on our own closes read 61.8% against 50.7%,
+  far above the 55.7% on public data. Counting the same cards from the next close cut it to 51.7% (3,126 of 6,047): many
+  hits were one-close jumps in spreads and crosses that reversed the next day. #1181 leads with the next-close figure and was
+  checked live at 18:43 SGT. #1190 makes "Today" in a sheet open its chart; the real chart needs the owner's login, so it
+  was tested with made-up prices. Lesson: measure a daily-close pattern from the next close before quoting it. No Mac visit.
 - **27 Dec 2026, histories behind Movers, Asia flows and Watch** (his asks 00:20, 10:33, 11:02, 11:07 SGT; Themes left out on his
   word). Codex built C46 (flows), C47 (past releases) and C50 (Movers sigma and size table); each was recalculated on its own
   code before merging: 0 differences on 9,870 later moves (flows), about 81,000 moves (releases) and 57,191 figures (Movers).
