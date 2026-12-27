@@ -115,13 +115,14 @@ def drop_cards(folder, before, after):
             raise ValueError("Wrong scan edition")
         old = {r["id"]: r for r in before["rows"]}
         same = {r["id"] for r in after["rows"] if r == old.get(r["id"])}
+        key = scan["cardFields"].index("id") if "cardFields" in scan else "id"
         for tier in ("main", "thin"):
-            scan[tier] = [c for c in scan[tier] if c["id"] in same]
+            scan[tier] = [c for c in scan[tier] if c[key] in same]
         scan["coverage"] = {sid: v for sid, v in scan["coverage"].items() if sid in same}
         moves.scan_totals(scan)
         scan["built_at"] = after["built_at"]
         path.write_text(json.dumps(scan, separators=(",", ":"), allow_nan=False, ensure_ascii=False))
-    except (ValueError, OSError, KeyError, TypeError, AttributeError):
+    except (ValueError, OSError, KeyError, TypeError, AttributeError, IndexError, OverflowError):
         # A missing file is safer than a partial record. The page checks both stamps and current moves too.
         try:
             path.unlink(missing_ok=True)

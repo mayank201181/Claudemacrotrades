@@ -510,13 +510,15 @@ def fixed_grid(tapes):
         rule = moves_history.Rule(floor, minimum, share)
         scored, starts, _ = replay(tapes, rule=rule, lengths=(k,))
         main = [r for r in scored if r.tier == "main" and r.first]
+        modern = [r for r in main if r.date >= "2010-01-01" and r.group != "Vol"]
         start = starts.get("main", end)
         yield (floor, minimum, share, k), {
             "all": moves_history.summary(main, start, end),
             "before": moves_history.summary([r for r in main if r.date < "2016"], start, "2015-12-31", draws=0),
             "after": moves_history.summary([r for r in main if r.date >= "2016"], "2016-01-01", end, draws=0),
-            "modern": moves_history.summary([r for r in main if r.date >= "2010" and r.group != "Vol"],
-                                            "2010-01-01", end, draws=0),
+            "modern": moves_history.summary(modern, "2010-01-01", end),
+            "early": moves_history.summary([r for r in modern if r.date < "2016"], "2010-01-01", "2015-12-31", draws=0),
+            "later": moves_history.summary([r for r in modern if r.date >= "2016"], "2016-01-01", end, draws=0),
         }
 
 

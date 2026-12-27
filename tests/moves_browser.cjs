@@ -676,8 +676,18 @@ async function scanCheck(browser, width, dark) {
   assert.equal(await cards.count(),0);
   assert.match(await panel.innerText(), /No past main cards.*[\s\S]*Thin list.*[\s\S]*fewer than 0.1 rows/);
   assert(!await short.isVisible());
+  // Busy editions share column names without losing a single card or changing the group order.
+  const cardFields = Object.keys(first).reverse();
+  const compact = rows => rows.map(c => cardFields.map(k => c[k]));
+  await refresh({...many, cardFields, main:compact(many.main), thin:compact(many.thin)});
+  await panel.locator('.mv-scan-more').waitFor();
+  assert.equal(await cards.count(),8);
+  assert.match(await card.innerText(), /USD\/CNH rose 0.61% in 2 days/);
+  await folded.locator('summary').first().click();
+  assert.match(await short.innerText(), /15 of 19/);
   // A bad late row or old supplement must not masquerade as an empty but current scan.
   for (const fail of [null, {...one,asof:'2026-12-18'}, {...one,built_at:'2026-12-21T21:00:00Z'},
+      {...one,cardFields,main:[['short']]},
       {...one,version:2}, {...one,main:[{...first,sigma:2.7}]}, {...one,main:[{...first,move:.6}]},
       {...one,main:[entry(sample.rows[2])]}, {...one,record:{}}]) {
     await refresh(fail);

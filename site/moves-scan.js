@@ -57,6 +57,15 @@ function validate(data, edition, rows, iso) {
 }
 
 export function panel(data, edition, {node, move, sigma, date, iso, open}) {
+  // A busy close can have enough cards to share a single set of column names.
+  if (data?.cardFields) {
+    const fields = data.cardFields;
+    function expand(row) {
+      if (!Array.isArray(row) || row.length !== fields.length) throw Error('Incomplete Movers card');
+      return Object.fromEntries(fields.map((name, i) => [name, row[i]]));
+    }
+    data = {...data, main:data.main.map(expand), thin:data.thin.map(expand)};
+  }
   const rows = new Map(edition.rows.map(r => [r.id, r]));
   validate(data, edition, rows, iso);
   const checked = label(data.checked, 'move') + ' checked';

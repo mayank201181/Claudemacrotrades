@@ -371,6 +371,35 @@ def test_scan_needs_current_unrounded_winning_reading():
     assert not early["checked"] and not early["main"] and not early["thin"]
 
 
+def test_busy_edition_shares_fields_losslessly_and_can_still_drop_late_rows(tmp_path, monkeypatch):
+    ed, lines, cap = scanner_edition()
+    row = ed["rows"][0]
+    for i in range(17):
+        extra = dict(row, id=f"M{i}", name=f"Market {i}")
+        ed["rows"].append(extra)
+        lines[extra["id"]] = lines["Q"]
+        cap[id(extra)] = cap[id(row)]
+    path = tmp_path / "moves_scan.json"
+    path.write_bytes(history.scan_bytes(ed, lines, cap))
+    assert path.stat().st_size < 40_000
+    dense = json.loads(path.read_bytes())
+    fields = dense["cardFields"]
+    with monkeypatch.context() as context:
+        context.setattr(history, "MAX_SCAN", 200_000)
+        plain = history.scan_bytes(ed, lines, cap)
+        assert len(plain) > 40_000
+        full = json.loads(plain)
+    for tier in ("main", "thin"):
+        assert [dict(zip(fields, r, strict=True)) for r in dense[tier]] == full[tier]
+    assert full["record"] == dense["record"]
+    after = dict(ed, rows=ed["rows"][1:], built_at=ed["asof"] + "T23:55:00Z")
+    moves_late.drop_cards(tmp_path, ed, after)
+    late = json.loads(path.read_bytes())
+    assert late["built_at"] == after["built_at"] and late["looks"] == 170
+    for key in ("main", "thin"):
+        assert [dict(zip(fields, r, strict=True)) for r in late[key]] == [c for c in full[key] if c["id"] != "Q"]
+
+
 def test_scan_publication_is_optional_even_on_oversize_or_timeout(tmp_path, monkeypatch, capfd):
     import time
 
@@ -416,6 +445,7 @@ def test_write_scanner_fails_after_sheet_and_edition_are_safe(tmp_path, monkeypa
         raise RuntimeError("private text 874321.123456")
 
     monkeypatch.setattr(history, "publish_scan", failed)
+    (tmp_path / "moves_scan.json").write_bytes(b"previous edition")
     edition = moves.write(index, rows, tmp_path, **options)
     assert seen and json.loads((tmp_path / "moves.json").read_text()) == edition
     assert not (tmp_path / "moves_scan.json").exists()
@@ -477,6 +507,19 @@ def test_record_first_days_tiers_2010_and_vol_are_separate():
     assert got["since2010"]["main"]["n"] == got["tradable"]["main"]["n"] == 2
     assert got["tradable2010"]["main"]["n"] == got["tradable2010"]["thin"]["n"] == 1
     assert got["tradable2010"]["main"]["since"] == "2010-01-01"
+
+
+def test_bad_print_reporting_never_changes_headlines_and_ranks_after_filtering():
+    rows = [history.Result("2020-02-03", sid, group, "main", 1, 2, True, False, True, .51, .5, undone)
+            for sid, group, undone in (("Z", "FX", True), ("Z", "FX", True), ("A", "Equities", False),
+                                       ("V", "Vol", False), ("B", "Rates", False))]
+    got = history.scan_record(rows, {"main": "2020-01-01"}, "2020-03-01")
+    assert got["main"]["n"] == 5 and got["tradable2010"]["main"]["n"] == 4
+    detail = json.loads(gzip.decompress(base64.b64decode(got["breakdownGzip"])))["main"]
+    assert detail["tradable2010"]["FX"][0] == 2 and "Vol" not in detail["tradable2010"]
+    assert detail["withoutGivebacks"]["all"][0] == 3 and detail["withoutGivebacks"]["tradable2010"][0] == 2
+    assert detail["top"]["tradable2010"] == dict(all=[["Z", 2], ["A", 1], ["B", 1]],
+                                                   withoutGivebacks=[["A", 1], ["B", 1]])
 
 
 @pytest.mark.parametrize("move,after,unit,undone", [

@@ -6,6 +6,7 @@ import gzip
 import json
 import math
 import time
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -861,23 +862,40 @@ def scan_record(results, starts, asof):
     """Rescore the actual input universe. Headlines stay readable even when the long tables are compressed."""
     fields = ("n", "weeks", "perWeek", "hits", "normal", "scaled", "median", "mean", "gain", "loss", "worst",
               "hit95", "edge95", "mean95")
+
+    def values(stats):
+        rounded = _rounded(stats)
+        return [rounded[f] for f in fields]
+
+    def frequent(sample):
+        return sorted(Counter(r.sid for r in sample).items(), key=lambda pair: (-pair[1], pair[0]))[:10]
+
     table = {"fields": fields}
     record = dict(allDays={}, tradable={}, since2010={}, tradable2010={}, start=starts)
     for tier in ("main", "thin"):
         first_day = starts.get(tier, asof)
         daily = [r for r in results if r.tier == tier]
         first = [r for r in daily if r.first]
-        record[tier] = _rounded(summary(first, first_day, asof))
         record["allDays"][tier] = _rounded(summary(daily, first_day, asof))
-        for key, cutoff, exclude_vol in (("tradable", first_day, True), ("since2010", "2010-01-01", False),
+        detail = table[tier] = dict(withoutGivebacks={}, top={}, tradable2010={})
+        for key, cutoff, exclude_vol in (("all", first_day, False), ("tradable", first_day, True),
+                                         ("since2010", "2010-01-01", False),
                                          ("tradable2010", "2010-01-01", True)):
             subset = [r for r in first if r.date >= cutoff and (not exclude_vol or r.group != "Vol")]
-            record[key][tier] = _rounded(summary(subset, max(first_day, cutoff), asof))
-        table[tier] = {}
+            start = max(first_day, cutoff)
+            section = record if key == "all" else record[key]
+            section[tier] = _rounded(summary(subset, start, asof))
+            # Reporting only. Never feed this next-day test back into the comparison set or today's list.
+            kept = [r for r in subset if not r.undone]
+            detail["withoutGivebacks"][key] = values(summary(kept, start, asof))
+            detail["top"][key] = dict(all=frequent(subset), withoutGivebacks=frequent(kept))
+            if key == "tradable2010":
+                for group in sorted({r.group for r in subset}):
+                    sample = [r for r in subset if r.group == group]
+                    detail[key][group] = values(summary(sample, start, asof))
         for group, key, stats in breakdown(first, first_day, asof):
             if stats["n"]:
-                rounded = _rounded(stats)
-                table[tier].setdefault(group, {})[str(key)] = [rounded[f] for f in fields]
+                detail.setdefault(group, {})[str(key)] = values(stats)
     # A century of year rows would otherwise crowd out the cards. Only the labelled aggregates are encoded.
     record["breakdownGzip"] = base64.b64encode(gzip.compress(_json(table), mtime=0)).decode("ascii")
     return record
@@ -898,7 +916,7 @@ def _public_card(row, tape, card):
 
 def _scan_market(row, line, captured, asof, results, starts, cards):
     s = line.series
-    if row["last"] > asof:  # A daytime rerun can already have a later Asian close.
+    if str(s.d[-1]) > asof:  # A daytime rerun can already have a later Asian close.
         through = int(s.d.searchsorted(np.datetime64(asof), side="right"))
         if not through:
             return
@@ -938,6 +956,12 @@ def scan_bytes(edition, lines, captured):
     cards["record"] = scan_record(results, starts, asof)
     moves.scan_totals(cards)
     body = _json(cards)
+    if len(body) >= MAX_SCAN and (cards["main"] or cards["thin"]):
+        # On clustered days spend the bytes on cards, not repeated field names. No rows are dropped.
+        fields = cards["cardFields"] = list((cards["main"] or cards["thin"])[0])
+        for tier in ("main", "thin"):
+            cards[tier] = [[row[field] for field in fields] for row in cards[tier]]
+        body = _json(cards)
     if len(body) >= MAX_SCAN:
         raise ValueError("Movers scan exceeds budget")
     return body

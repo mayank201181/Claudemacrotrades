@@ -716,6 +716,14 @@ def scan_totals(scan):
     scan["chance"] = round(sum(expected for _, expected in scan["coverage"].values()), 4)
 
 
+def _drop_scan(out):
+    try:
+        (out / "moves_scan.json").unlink(missing_ok=True)
+    except OSError:
+        # The reader also rejects a mismatch in either edition stamp.
+        print("Movers scan could not be removed")
+
+
 def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, rolls=None):
     archive = {}
     doc, kept = build(index, rows, extra, swaps, archive=archive)
@@ -736,8 +744,9 @@ def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, roll
         if lines:
             moves_history.publish_scan(out, doc, lines, archive["captured"])
         else:
-            (out / "moves_scan.json").unlink(missing_ok=True)
+            _drop_scan(out)
     except Exception as exc:  # noqa: BLE001 - independently optional, even after a successful history build
+        _drop_scan(out)
         print(f"Movers scan unavailable ({type(exc).__name__})")
     return doc
 
@@ -745,5 +754,6 @@ def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, roll
 def keep_last(out: Path):
     """After a failed build, publish the previous edition again: the table then calls itself stale."""
     out.mkdir(parents=True, exist_ok=True)
+    _drop_scan(out)
     for name in ("moves.json", "moves_kept.json"):
         (out / name).write_bytes(feeds.fetch(feeds.PUBLISHED + name))
