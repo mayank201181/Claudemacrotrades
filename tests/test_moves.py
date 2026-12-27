@@ -823,9 +823,30 @@ def test_a_late_settlement_joins_the_edition_that_was_built_without_it(monkeypat
     assert moves_late.missing(dict(asof="2026-12-25"), dict(moves={}))[0] == "2026-12-23"
 
 
+def test_late_settlement_uses_all_six_months_and_same_20d_denominator(monkeypatch):
+    assert feeds.KEEP >= moves.WARMUP
+    monkeypatch.setattr(feeds, "EUREX", {"FGBL": (1, "Germany 10Y")})
+    monkeypatch.setattr(feeds, "EUREX_GAPS", ())
+    d = series(np.arange(moves.WARMUP), end="2026-12-22").d.astype(str).tolist()
+    changes = {day: 3. if j < 80 else 1. for j, day in enumerate(d)}
+    kept = dict(front={"FGBL": "20270308"}, moves={"FGBL": {"front": dict(list(changes.items())[:-1])}})
+
+    def refresh(store):
+        store["moves"]["FGBL"]["front"].update(changes)
+
+    (late,), waiting = moves_late.euro(dict(asof=d[-1]), kept, lambda _: (d, {}), refresh, 0)
+    assert not waiting
+    s = series(np.cumsum(list(changes.values())), end=d[-1], asset_class="Rates", unit="bp")
+    normal = moves.row("FGBL", "Bonds", "Germany 10Y yield", s, "XETR", date.fromisoformat(d[-1]))
+    assert late["move"] == normal["move"] and late["sigma"] == normal["sigma"]
+    end = len(d) - 20
+    base = np.mean(s.c[end-126:end] - s.c[end-146:end-20])
+    assert late["sigma"][-1] == round(20 / (moves.TO_SD * base), 2)
+
+
 def test_japans_yields_join_once_the_ministry_has_posted_the_day(monkeypatch, tmp_path):
-    days = [d.astype(object) for d in series(zigzag(100, 1.0), end="2026-12-22").d]
-    curve = {t: [1 + t / 10 + 0.01 * ((-1) ** i) * (1 + t / 10) for i in range(len(days))] for t in (2, 5, 10, 30)}
+    days = [d.astype(object) for d in series(zigzag(180, 1.0), end="2026-12-22").d]
+    curve = {t: [1 + t / 10 + .001 * i + 0.01 * ((-1) ** i) * (1 + t / 10) for i in range(len(days))] for t in (2, 5, 10, 30)}
 
     def page(rows):
         lines = [f"{d.year}/{d.month}/{d.day},-," + ",".join(f"{curve[t][days.index(d)]:.3f}" for t in curve) for d in rows]
@@ -858,6 +879,7 @@ def test_japans_yields_join_once_the_ministry_has_posted_the_day(monkeypatch, tm
     after = {r["name"]: r for r in new["rows"] if r["name"] in names}
     assert {(r["last"], r["behind"]) for r in after.values()} == {("2026-12-22", 0)} and new["count"] == built["count"]
     assert after["Japan 10Y yield"]["move"][0] == pytest.approx(100 * (curve[10][-1] - curve[10][-2]), abs=0.11)
+    assert after["Japan 10Y yield"]["sigma"][-1] == round(1 / moves.TO_SD, 2)
     assert after["Japan 2s10s curve"]["move"][0] == pytest.approx(
         after["Japan 10Y yield"]["move"][0] - after["Japan 2Y yield"]["move"][0], abs=0.002)
     assert after["Japan 5Y yield"]["disputed"] == [str(days[-2])] and "disputed" not in after["Japan 2Y yield"]

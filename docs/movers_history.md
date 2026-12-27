@@ -1,8 +1,8 @@
 # Movers · How rare was the move, and what followed?
 
 Select 1Y, 2Y, 5Y, 10Y, 20Y or Max above Movers. The visit starts at 10Y.
-Open a cell for its distribution, then a band at or beyond ±3σ for every date, newest first.
-Signed-in readers can open available History charts. Share links never request private bars.
+Open a cell for both tables. Bands from ±3σ or ±3 size steps open dates, newest first, 60 at a time.
+Each date pairs move and σ. Signed-in readers can open History charts. Share links never request private bars.
 
 ## Reading the table
 
@@ -14,20 +14,27 @@ Signed-in readers can open available History charts. Share links never request p
   Whole percentiles round down so the 90th and 99th badges only appear at their thresholds.
 - For each h, BASE is the mean absolute h-session close-to-close move over overlapping windows ending
   in the N sessions up to and including the starting close. Nothing inside the measured move enters.
-  Use 21 sessions (at least 15 valid) for 1d and 2d, 63 (45) for 5d and 10d, 126 (90) for 20d.
+  Use one month (21 sessions, at least 15 valid) for 1d and 2d, three months (63, 45) for 5d and 10d,
+  and six months (126, 90) for 20d. The line between tables compares this move’s BASE with historical bases.
   Fewer independent windows make 10d and 20d rougher. More than half the valid one-session changes
   must exceed 0.000000001 in magnitude. An absent or zero base means “No usual day”.
-- σ = move / (√(π/2) × BASE). Regular moves allow one missing close at 5d and longer. Irregular
+- σ = move / (1.2533 × BASE), using √(π/2) in full. Regular moves allow one missing close at 5d and longer. Irregular
   prints count sessions and allow up to two extra at 5d and longer. Only a longer window is scaled
   by √(h / actual sessions), both in BASE and the numerator. Raw moves and percentiles stay unscaled.
   A missing end consumes a slot. Base windows crossing excluded closes or switches do not count.
 - Unrounded bands are ≤−5, (−5,−4], (−4,−3], (−3,−2], (−2,−1], (−1,0), [0,1), [1,2),
   [2,3), [3,4), [4,5), ≥5. Shares use all eligible days, including those without σ.
+- Size uses the same edges in multiples of a step, with zero in the first positive band. Divide the 99th
+  percentile of absolute moves in the ten calendar years through last December by five. Pick the nearest
+  1, 2, 2.5 or 5 times a power of ten, respecting the quote tick and the 0.001 reporting floor.
+  Use all available earlier moves even below 250, including this year only if no earlier year has a sample.
+  The step stays fixed across lookbacks for the year. A failed cache read falls back to the calendar sample.
 - Windows overlap. Times counts the oldest case in the band, then the first window starting
   at or after its end, and repeats. Next columns use all days in the band, including overlaps.
 - Next 1d, 2d and 5d each require an exact, completed endpoint after that close. Choose median,
   same direction or completed cases. A flat move counts in cases and never as a continuation.
-  All days uses the same calculations on every eligible past window in the selected lookback.
+  Median (σ) takes the median after dividing each next move by 1.2533 times that length’s BASE known
+  at the event close, omitting missing scales. Both tables and All days follow these rules.
 
 ## Coverage
 
@@ -61,15 +68,13 @@ Early trading can be thin. SGX uses the available one-year feed. A failed extens
 
 ## Publication
 
-The History job saves `moves.json` first. `moves_rank.json` holds each row’s slug, first and last dates,
-five moves and five × six ranks. Late updates drop changed ranks. The browser checks date and move again.
-`moves_history/<slug>.json` holds the source, exclusions, chart id and coverage, today’s bands and five horizons.
-For each lookback, `b` contains 12 bands in ascending order, `u` counts moves without a usual day,
-`a` is all days and `q` holds absolute quantiles at 0, 5, …, 90, 91, …, 100. Each nonempty line holds days, times, then median, cases and same-way count
-for 1d, 2d and 5d. Events hold end, start, band, move, σ, the three next moves and a check flag.
-Large sheets gzip only these derived figures. A packed date stores a day delta from 1 Jan 1970 or
-the prior event, three next moves, the flag and groups of horizon index × 12 + band, days back,
-move and σ in hundredths. Divide moves by `scale`. A dense run can otherwise expose daily changes,
-so values linking long consecutive runs are withheld. Counts and dates remain complete.
-Files are capped at 100 KB per detail, 150 KB for ranks and 12 MB together. A failed market
-shows unavailable. A failed supplement leaves the edition intact. No private levels are published.
+The History job saves `moves.json` first. Version 1 `moves_rank.json` retains the dates, moves, slugs
+and ranks, plus annual steps by market and unit. Late updates drop changed ranks and preserve steps.
+Version 2 `moves_history/<slug>.json` adds size bands (`s`) to σ bands (`b`), All days (`a`), missing σ
+counts (`u`) and quantiles (`q`). Lines hold days, times, then median, cases, same-way count, median σ
+and its own cases for 1d, 2d and 5d. The page also reads v1. Older pages reject v2.
+Each event stores end, start, both bands, move, σ, three next moves and a check flag. Long sheets gzip
+a JSON header and compact columns sharing each date’s next moves. Dense runs across either table have
+linking values withheld, preserving dates and counts. No levels or daily paths leave the job.
+Limits are 180 KB per detail, 200 KB for ranks, 25 MB together and five minutes. A failed market
+shows unavailable. A failed supplement leaves the edition intact.

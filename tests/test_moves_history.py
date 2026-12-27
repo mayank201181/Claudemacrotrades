@@ -108,6 +108,37 @@ def test_edges_ties_minimum_and_greedy_overlap():
     assert history.separate(np.arange(100) - 5, np.array([10, 12, 15, 17, 20])) == 3
 
 
+def test_size_rounding_tiny_ticks_and_symmetric_inclusive_edges():
+    for factor in (.001, .1, 1, 100):
+        for target, rounded in [(1, 1), (1.5, 1), (1.51, 2), (2.25, 2), (2.3, 2.5),
+                                (3.75, 2.5), (3.76, 5), (7.5, 5), (7.51, 10)]:
+            assert history.round_step(target * factor) == pytest.approx(rounded * factor)
+    assert history.round_step(.000001) == .001
+    assert history.round_step(.0015, .0024) == .0025
+    assert history.round_step(.02, .03125) == .05
+    for step in (.0025, .2, 5):
+        x = np.arange(-6, 7) * step
+        assert list(history.size_bands(x, step)) == [0, 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 11]
+    assert list(history.size_bands([-.6, -.59999, -.00001, 0, .59999, .6, np.nan], .2)) == [2, 3, 5, 6, 8, 9, -1]
+
+
+def test_tick_in_the_move_unit_and_ten_calendar_year_anchor_before_today():
+    s = walk(120, asset="Rates", unit="%")
+    s.c[:] = np.arange(s.n) * .01
+    assert history._tick(s, "bp", date(2020, 6, 30)) == pytest.approx(1)
+    s.meta["tick_size"] = .001
+    assert history._tick(s, "bp", date(2020, 6, 30)) == pytest.approx(.1)
+    assert history._tick(s, "%", date(2020, 6, 30)) == pytest.approx(.1 / s.c[-2])
+    days = np.array(["2015-12-31", "2016-01-01", "2025-12-31", "2026-01-02", "2026-12-30"], "datetime64[D]")
+    move = np.array([999, -1., .5, -100., 5000.])
+    # A short history uses the available windows. Neither a decade-old outlier
+    # nor a new shock in the current year changes this year's round step.
+    for last in (date(2026, 1, 2), date(2026, 12, 31)):
+        assert history.size_step(days, move, last) == .2
+    assert history.size_step(days, move, date(2027, 1, 1)) == 1000
+    assert history.size_step(days[-2:], move[-2:], date(2026, 12, 30)) == 20
+
+
 def with_tape(s, *, unit=None, calendar="", loose=False, excluded=(), held=(), rolls=(), own=None):
     from seasonality.moves_sources import Line
 
@@ -120,6 +151,63 @@ def with_tape(s, *, unit=None, calendar="", loose=False, excluded=(), held=(), r
     line = Line(s, calendar, loose, set(excluded), set(held), set(rolls), ["History closes."], "X")
     doc, rank = history.detail(row, line, captured[id(row)])
     return row, doc, rank
+
+
+def test_both_tables_count_all_moves_and_their_correct_event_dates_and_bases():
+    s = walk(n=810, asset="Rates", unit="bp")
+    s.c[450:] += .4
+    row, doc, _ = with_tape(s)
+    days, windows, _ = history.measure_all(s)
+    for k, (h, w) in enumerate(windows.items()):
+        block = doc["h"][k]
+        assert block["usual"] == pytest.approx(w.base[-h-1], abs=5e-7)
+        assert block["sizeBand"] == history.size_bands(w.move[-1], block["step"])
+        assert doc["band"][k] == history.bands(w.sigma[-1])
+        for look, table in zip(history.LOOKBACKS, block["tables"]):
+            start = str(core.shift_year(days[-1].astype(object), look)) if look else str(days[0])
+            ends = np.arange(max(h, days.searchsorted(np.datetime64(start))), len(days)-1)
+            events = [e for e in block["events"] if start <= e[0] < row["last"]]
+            assert len({e[0] for e in events}) == len(events)
+            assert sum(r[0] for r in table["b"] if r) + table["u"] == table["a"][0] == len(ends)
+            assert sum(r[0] for r in table["s"] if r) == len(ends)
+            for key, column in (("b", 2), ("s", 9)):
+                for band in (0, 1, 2, 9, 10, 11):
+                    assert sum(e[column] == band for e in events) == (table[key][band] or [0])[0]
+            bases = w.base[ends-h]
+            lo, hi, peak = table["span"]
+            assert lo == pytest.approx(np.nanmin(bases), abs=5e-7)
+            assert hi == pytest.approx(np.nanmax(bases), abs=5e-7)
+            assert peak == str(days[ends[np.nanargmax(bases)]])[:7]
+
+
+def test_median_sigma_is_the_median_of_individually_scaled_next_moves():
+    s = walk(n=500, asset="Rates", unit="bp")
+    # Changing volatility makes dividing the two medians give the wrong result.
+    s.c[:] = np.cumsum(np.random.default_rng(71).normal(.4, 1, s.n) * np.repeat([1, 8, 2, 30, 4], 100))
+    _, doc, _ = with_tape(s)
+    table = doc["h"][3]["tables"][-1]  # 10d events. Follow-through uses 1d, 2d or 5d bases.
+    events = np.arange(10, s.n - 1)
+    initial = s.c[events] - s.c[events-10]
+    for k, (n, slots, minimum) in enumerate(((1, 21, 15), (2, 21, 15), (5, 63, 45))):
+        changes = s.c[n:] - s.c[:-n]
+        ratios = []
+        for j in events:
+            prior = np.abs(changes[max(0, j-n-slots+1):j-n+1])
+            ratios.append(changes[j] / (math.sqrt(math.pi / 2) * prior.mean())
+                          if len(prior) >= minimum and j < len(changes) else np.nan)
+        def expect(line, mask):
+            eligible = np.asarray(ratios)[mask]
+            eligible = eligible[np.isfinite(eligible)]
+            if not len(eligible):
+                assert not line or line[5 + 5*k:7 + 5*k] == [None, 0]
+            else:
+                assert line[5 + 5*k:7 + 5*k] == [round(float(np.median(eligible)), 3), len(eligible)]
+        expect(table["a"], np.ones(len(events), dtype=bool))
+        expect(table["s"][6], (initial >= 0) & (initial < doc["h"][3]["step"]))
+        # Independently compute the 10d band using only windows ending before the event.
+        scale = np.array([np.mean(np.abs(initial[max(0, j-10-10-63+1):j-10-10+1])) if j >= 64 else np.nan
+                          for j in events])
+        expect(table["b"][6], (initial >= 0) & (initial < math.sqrt(math.pi / 2) * scale))
 
 
 def test_calendar_lookbacks_include_the_cut_exclude_today_and_show_first_close():
@@ -164,8 +252,8 @@ def test_next_session_medians_counts_and_flat_is_neither_direction():
     s.c[:] = np.arange(s.n)
     _, doc, _ = with_tape(s)
     table = doc["h"][0]["tables"][-1]
-    assert table["a"] == [148, 148, 1, 148, 148, 2, 147, 147, 5, 144, 144]
-    assert table["b"][6] == [133, 133, 1, 133, 133, 2, 132, 132, 5, 129, 129]
+    assert table["a"] == [148, 148, 1, 148, 148, .798, 134, 2, 147, 147, .798, 132, 5, 144, 144, .798, 96]
+    assert table["b"][6] == [133, 133, 1, 133, 133, .798, 133, 2, 132, 132, .798, 132, 5, 129, 129, .798, 96]
     s.c[-1] = s.c[-2]
     _, doc, _ = with_tape(s)
     assert doc["h"][0]["tables"][-1]["a"][3:5] == [148, 147]  # a completed flat day
@@ -299,7 +387,7 @@ def test_check_print_marks_and_retains_reversals(sign, amount, flag):
     s.c[81] = s.c[80] - amount * sign
     _, doc, _ = with_tape(s)
     event = next(e for e in doc["h"][0]["events"] if e[0] == str(s.d[80]))
-    assert event[-1] == flag and event[3] == sign * 10 and event[5] == -amount * sign
+    assert event[8] == flag and event[3] == sign * 10 and event[5] == -amount * sign
     assert event[2] == (11 if sign == 1 else 0)
 
 
@@ -309,7 +397,7 @@ def test_percent_reversal_is_measured_against_the_original_base(next_close, flag
     s.c[:] = 100 + np.arange(s.n) % 2
     s.c[81:83] = (110, next_close)  # 8.2 back on 10, but only 7.45% of the new price
     _, doc, _ = with_tape(s)
-    assert next(e[-1] for e in doc["h"][0]["events"] if e[0] == str(s.d[81])) == flag
+    assert next(e[8] for e in doc["h"][0]["events"] if e[0] == str(s.d[81])) == flag
 
 
 def test_current_move_and_historical_events_use_the_unrounded_reading():
@@ -322,7 +410,8 @@ def test_current_move_and_historical_events_use_the_unrounded_reading():
     s.c[-1] = s.c[-2] + 2.9999 * moves.TO_SD
     row, doc, _ = with_tape(s)
     assert row["sigma"][0] == 3 and doc["band"][0] == 8
-    assert str(s.d[120]) not in {ev[0] for ev in doc["h"][0]["events"]}
+    # A size event can be below the sigma cutoff, even when sigma prints as 3.00.
+    assert str(s.d[120]) not in {ev[0] for ev in doc["h"][0]["events"] if ev[2] >= 9}
     s.c[120] = s.c[119] + 3.0001 * moves.TO_SD
     _, doc, _ = with_tape(s)
     event = next(ev for ev in doc["h"][0]["events"] if ev[0] == str(s.d[120]))

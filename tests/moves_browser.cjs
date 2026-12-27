@@ -2,6 +2,7 @@
 'use strict';
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
 const {readFileSync, mkdirSync} = require('node:fs');
 const path = require('node:path');
 const site = path.join(__dirname, '..', 'site');
@@ -107,6 +108,34 @@ function fixture() {
   return {meta, data, available, old, end, detail, ranks};
 }
 
+function twoTables(packed) {
+  const f = fixture();
+  const dates = f.available.filter(d => d <= f.end).slice(-125);
+  const line = n => !n ? [] : [n,n,.1,n,n,.345,n,-.61,n,0,-.423,n,1.23,n,n,.786,n];
+  const group = counts => Array.from({length:12}, (_,k) => line(counts[k]));
+  f.detail.version = 2;
+  f.detail.h = sample.horizons.map((h, k) => ({
+    step:.2, sizeBand:[7,9,0,11,11][k], usual:.081,
+    tables:[1,2,5,10,20,0].map(y => {
+      const n = dates.filter(d => !y || d >= (2026-y) + '-12-21').length;
+      return {b:group({7:n-1,9:1}), s:group({9:n}), u:0, a:line(n), q:[], span:[.05,.31,'2019-09']};
+    }),
+    // The most recent date is only in the size tail.
+    events:dates.map(d => {
+      const big = d === '2026-03-23';
+      return [d,f.available[f.available.indexOf(d)-h],big ? 9 : 7,.67,big ? 3.28 : 1.56,.1,-.61,1.23,0,9];
+    })
+  }));
+  if (packed) {
+    // Exercise the real cross-language wire format, including negative values and date deltas.
+    f.detail = JSON.parse(execFileSync(process.env.PYTHON || 'python3', ['-B','-c',
+      'import json,sys; from seasonality.moves_history import encode; sys.stdout.buffer.write(encode(json.load(sys.stdin)))'],
+    {input:JSON.stringify(f.detail),cwd:path.join(site,'..')}));
+    assert(f.detail.gzip);
+  }
+  return f;
+}
+
 async function historyCheck(browser, width, dark) {
   const page = await browser.newPage({viewport:{width,height:844},colorScheme:dark ? 'dark' : 'light'});
   page.setDefaultTimeout(15000);
@@ -170,7 +199,7 @@ async function historyCheck(browser, width, dark) {
       assert(!req.headers().authorization && !req.headers().referer);
       const json = file.endsWith('/moves.json') ? edition : file.endsWith('/moves_rank.json') ? f.ranks :
         file.endsWith('/moves_history/usdcnh.json') ? f.detail : null;
-      if (json) return r.fulfill({json:dark && json === f.detail ?
+      if (json) return r.fulfill({json:dark && json === f.detail && json.version === 1 ?
         {version:1, gzip:gzipSync(JSON.stringify(json)).toString('base64')} : json});
     }
     return r.fulfill({status:404});
@@ -220,6 +249,8 @@ async function historyCheck(browser, width, dark) {
   assert.match(await sheet.textContent(), /No usual day7.*All days.*1 disputed.*1 withheld/);
   assert.equal(await sheet.locator('.mv-current').getAttribute('data-band'),'8');
   assert.equal(await sheet.locator('.mv-bands [data-band]').count(),12);
+  assert.equal(await sheet.locator('.mv-size').count(),0);
+  assert.equal(await sheet.getByText('Median (σ)').count(),0);
   assert.equal(await sheet.locator('.mv-bands [data-band]').first().getAttribute('data-band'),'11');
   assert.equal(await sheet.locator('.mv-bands [data-band="8"] button').count(),0);
   if (width === 390) assert.equal((await sheet.boundingBox()).height,844);
@@ -367,7 +398,73 @@ async function historyCheck(browser, width, dark) {
     await cell.press('Enter');
     await sheet.getByText(/History unavailable/).waitFor();
     assert.equal(await sheet.locator('.mv-bands').count(),0,'a failed source is not a table of zeros');
+    await page.goBack();
+    await sheet.waitFor({state:'detached'});
   }
+  Object.assign(f, twoTables(width === 1280));
+  edition = {...sample, base:[21,21,63,63,126]};
+  await visit(false);
+  await cell.press('Enter');
+  await sheet.locator('.mv-size').waitFor();
+  await choose('Lookback','10Y');
+  assert.match(await page.textContent('.mv-notes'), /month \(1d and 2d\), three months \(5d and 10d\) or six months \(20d\).*rougher/);
+  assert.match(await sheet.locator('.mv-summary').innerText(), /\+0.61% \(\+2.3σ\) is bigger than 97% of 2-day moves/);
+  assert.deepEqual(await sheet.locator('h3').allTextContents(), ['By σ: against the usual move just before each date','By size of the move']);
+  assert.equal(await sheet.locator('.mv-sigma + .mv-usual').textContent(),
+    'Usual 2-day move now 0.08%. In this lookback it ranged from 0.05% to 0.31% (highest Sep 2019).');
+  assert.deepEqual(await sheet.locator('.mv-current small').allTextContents(),['Today','Today']);
+  assert.deepEqual(await sheet.locator('.mv-current').evaluateAll(nodes => nodes.map(n => n.dataset.band)),['8','9']);
+  const size = sheet.locator('.mv-size');
+  assert.equal(await size.locator('[data-band]').count(),12);
+  assert.equal(await size.locator('[data-band]').first().getAttribute('data-band'),'11');
+  assert.equal(await size.locator('[data-band="3"] th').textContent(),'-0.4% to -0.6%');
+  assert.equal(await size.locator('[data-band="9"] button').textContent(),'0.6% to 0.8%');
+  await fits('.mv-sheet,.mv-sheet td,.mv-sheet th,.mv-sheet button,.mv-controls .seg');
+  await photo('size');
+  await choose('Next move','Median (σ)');
+  for (const group of ['.mv-sigma','.mv-size']) {
+    for (const sel of ['[data-band="9"]','tfoot']) {
+      const cells = sheet.locator(group + ' ' + sel + ' td');
+      assert.deepEqual((await cells.allTextContents()).slice(3),['+0.34','-0.42','+0.79']);
+      assert.match(await cells.nth(3).getAttribute('title'), /σ from \d+ cases/);
+    }
+  }
+  await sheet.locator('.mv-sigma [data-band="9"] button').click();
+  assert.deepEqual(await dates.allTextContents(),['23 Mar 2026']);
+  await size.locator('[data-band="9"] button').click();
+  assert.equal(await dates.count(),60);
+  assert.equal(await dates.first().textContent(),'24 Mar 2026');
+  assert.deepEqual(await size.locator('.mv-dates tbody tr').first().locator('td').allTextContents(),
+    ['+0.67','+1.6','+0.10','-0.61','+1.23']);
+  const more = sheet.getByRole('button',{name:'Show more'});
+  await more.click();
+  assert.equal(await dates.count(),120);
+  await more.click();
+  assert.equal(await dates.count(),125);
+  assert(!await more.isVisible());
+  const datesShown = (await dates.allTextContents()).map(d => Date.parse(d));
+  assert(datesShown.every((d,i) => !i || d < datesShown[i-1]));
+  await fits('.mv-sheet,.mv-sheet td,.mv-sheet th,.mv-sheet button');
+  await openChart(0,f.end,'OHLC');
+  await page.goBack();
+  await chart.waitFor({state:'detached'});
+  assert.equal(await dates.count(),125);
+  await choose('Lookback','1Y');
+  assert.equal(await dates.count(),0);
+  await size.locator('[data-band="9"] button').click();
+  assert.equal(await dates.count(),60);
+  await choose('Horizon','1d');
+  assert.equal(await dates.count(),0);
+  assert.equal(await size.locator('.mv-current').getAttribute('data-band'),'7');
+  await page.goBack();
+  await sheet.waitFor({state:'detached'});
+  assert(await cell.evaluate(b => b === document.activeElement));
+  // A future detail must fail closed even when its market and date match.
+  f.detail.version = 3;
+  await visit(false);
+  await cell.press('Enter');
+  await sheet.getByText(/No matching history/).waitFor();
+  assert.equal(await sheet.locator('.mv-bands').count(),0);
   assert.deepEqual(errors,[]);
   await page.close();
 }

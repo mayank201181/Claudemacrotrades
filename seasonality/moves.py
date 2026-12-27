@@ -704,7 +704,7 @@ def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, roll
             if sid in archive["history"]:
                 m, d, c = archive["history"][sid]
                 archive["history"][sid] = dict(m, _rolls=dates), d, c
-        moves_history.publish(out, doc["rows"], **archive)
+        moves_history.publish(out, doc["rows"], **archive, read=feeds.fetch if extra is None else None)
     except Exception as exc:  # noqa: BLE001 - no upstream text or observations in public logs
         print(f"Movers history unavailable ({type(exc).__name__})")
     return doc

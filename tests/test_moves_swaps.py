@@ -74,6 +74,25 @@ def test_a_recent_day_that_cannot_be_read_stops_the_read_and_an_old_one_does_not
     assert moves_swaps.rates(["USD5YSOFR"], now, full, report)["USD5YSOFR"][1]["2026-12-22"] == 397
 
 
+def test_extra_months_keep_report_order_and_an_older_failure_cannot_erase_the_close(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import timedelta
+
+    assert moves_swaps.REPORTS * 5 // 7 > moves.WARMUP
+    days = [MONDAY + timedelta(days=i) for i in range(moves_swaps.REPORTS)]
+    monkeypatch.setattr(moves_swaps, "ProcessPoolExecutor", lambda n, **kwargs: ThreadPoolExecutor(n))
+
+    def read(day):
+        if day == days[0]:
+            raise OSError("older report offline")
+        return day
+
+    monkeypatch.setattr(moves_swaps, "full_day", read)
+    assert moves_swaps.full_days(days) == [None, *days[1:]]
+    with pytest.raises(OSError):
+        moves_swaps.full_days(days[:moves_swaps.REQUIRED])
+
+
 def test_a_block_reported_many_times_has_one_vote():
     block = [(SOFR, "2026-12-21", "21T20:15", 385, "TWEM")] * 5
     found, _ = read(2026, 12, 22, 23, 26, trades=TRADES | {MONDAY: TRADES[MONDAY] + block})

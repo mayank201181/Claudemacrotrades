@@ -1,7 +1,6 @@
 """Offline end-to-end checks for the two public Movers artifacts. No live stores or feeds."""
 import base64
 from datetime import date, timedelta
-from itertools import batched
 import gzip
 import json
 
@@ -31,21 +30,48 @@ def decode(blob):
     doc = json.loads(blob)
     if "gzip" not in doc:
         return doc
-    data = json.loads(gzip.decompress(base64.b64decode(doc["gzip"])))
+    header, body = gzip.decompress(base64.b64decode(doc["gzip"])).split(b"\n", 1)
+    data = json.loads(header)
     assert doc["id"] == data["id"] and doc["asof"] == data["asof"]
-    scale = data.pop("scale")
-    day = date(1970, 1, 1)
+    assert doc["version"] == data["version"] == 2
+    it = iter(body)
+
+    def column(n, scale=None):
+        values = []
+        for _ in range(n):
+            v, shift = 0, 0
+            while True:
+                part = next(it)
+                v += (part & 127) << shift
+                if part < 128:
+                    break
+                shift += 7
+            if scale:
+                v = None if not v else (v // 2 if v & 1 else -v // 2) / scale
+            values.append(v)
+        return values
+
+    count, scale = data.pop("count"), data.pop("scale")
+    deltas = column(count)
+    masks = [next(it) for _ in range(count)]
+    forward = [column(count, scale) for _ in range(3)]
+    events = sum((mask & 31).bit_count() for mask in masks)
+    codes = [next(it) for _ in range(events)]
+    ages, changes, sigmas = column(events), column(events, scale), column(events, data.pop("zscale"))
+    assert next(it, None) is None
+    day = date.fromisoformat(data["first"])
     for h in data["h"]:
         h["events"] = []
-    for delta, a, b, c, check, *items in data.pop("packed"):
-        day += timedelta(days=delta)
-        assert len(items) % 4 == 0
-        for code, age, change, z in batched(items, 4):
-            k, band = divmod(code, 12)
-            start = day - timedelta(days=age)
-            data["h"][k]["events"].append([str(day), str(start), band, None if change is None else change / scale,
-                                             None if z is None else z / 100,
-                                             *(None if x is None else x / scale for x in (a, b, c)), check])
+    j = 0
+    for i, mask in enumerate(masks):
+        day += timedelta(days=deltas[i])
+        for k, h in enumerate(data["h"]):
+            if mask & (1 << k):
+                band, size = divmod(codes[j], 12)
+                h["events"].append([str(day), str(day - timedelta(days=ages[j])), band - 1, changes[j],
+                                    sigmas[j], *(x[i] for x in forward), mask >> 5, size])
+                j += 1
+    assert j == events
     return data
 
 
@@ -82,7 +108,8 @@ def test_edition_stays_identical_even_if_history_fails_after_save(tmp_path, monk
     expected, kept = moves.build(index, rows, **options)
     called = []
 
-    def failure(out, edition, captured, history, older):
+    def failure(out, edition, captured, history, older, *, read):
+        assert read is None
         assert json.loads((out / "moves.json").read_text())["rows"] == expected["rows"]
         assert json.loads((out / "moves_kept.json").read_text()) == kept
         assert all(id(row) in captured for row in edition)
@@ -107,7 +134,8 @@ def test_late_edition_drops_changed_moves_dates_and_replaced_ids(tmp_path, monke
     ranks = {r["id"]: dict(move=r["move"], last=r["last"], p=[[70] * 6] * 5) for r in doc["rows"]}
     a, b, c, same = doc["rows"][:4]
     ranks[b["id"]]["last"] = "1928-01-01"
-    path.write_text(json.dumps(dict(version=1, rows=ranks)))
+    pinned = {a["id"]: [a["last"][:4], a["unit"], .2, .2, .5, .5, 1]}
+    path.write_text(json.dumps(dict(version=1, rows=ranks, steps=pinned)))
     updates = [dict(a, move=[1 + a["move"][0], *a["move"][1:]]), dict(c, id="replacement")]
     monkeypatch.setattr(moves_late, "japan", lambda *_: (updates, False))
     monkeypatch.setattr(moves_late, "euro", lambda *_: ([], False))
@@ -115,10 +143,59 @@ def test_late_edition_drops_changed_moves_dates_and_replaced_ids(tmp_path, monke
     saved = json.loads((tmp_path / "moves.json").read_text())
     assert all(x in saved["rows"] for x in updates)
     left = json.loads(path.read_text())["rows"]
+    assert json.loads(path.read_text())["steps"] == pinned
     assert set(left) == ranks.keys() - {x["id"] for x in (a, b, c)}
     assert left[same["id"]] == ranks[same["id"]]
     path.write_text("{broken")
     assert moves_late.main(tmp_path) == 0  # the optional file cannot block the late data
+
+
+def test_steps_persist_for_a_year_on_a_sliding_feed_and_refresh_in_january(tmp_path):
+    def edition(end, scale, previous=None):
+        s = synthetic(196)
+        s.d[:] = np.busday_offset(np.datetime64(end), np.arange(-195, 1))
+        s.c[:] = scale * (s.c - s.c[0])
+        captured = {}
+        row = moves.row("Q", "Rates", "Market Q", s, "", s.d[-1].astype(object), captured=captured)
+
+        def read(url, **kwargs):
+            assert url.endswith("/moves_rank.json")
+            return previous or b'{"version":1,"rows":{}}'
+
+        history.publish(tmp_path, [row], captured, {}, {}, read=read)
+        data = (tmp_path / "moves_rank.json").read_bytes()
+        index = json.loads(data)
+        detail = decode((tmp_path / "moves_history/q.json").read_bytes())
+        keys = index["steps"]["Q"]
+        assert keys[:2] == [end[:4], "bp"]
+        assert keys[2:] == [h["step"] for h in detail["h"]]
+        return data, keys[2:]
+
+    first, steps = edition("2026-01-02", 1)
+    dec, same = edition("2026-12-31", 10, first)
+    assert same == steps
+    _, renewed = edition("2027-01-04", 10, dec)
+    assert renewed == pytest.approx(np.array(steps) * 10)
+    # An older index, damaged cache or a different unit cannot inject fields or a step.
+    for old in (b'broken', b'{"version":1,"rows":{}}',
+                b'{"version":1,"steps":{"Q":["2026","%",20,20,20,20,20]}}',
+                b'{"version":1,"steps":{"Q":["2026","bp","private text",true,-1,3,0]}}'):
+        assert edition("2026-01-02", 1, old)[1] == steps
+
+
+def test_short_v2_sheets_are_plain_and_failures_do_not_echo_cache_fields(tmp_path):
+    s = synthetic(22)
+    s.c[:] = 0
+    cap = {}
+    r = moves.row("Q", "Rates", "Q", s, "", s.d[-1].astype(object), captured=cap)
+    history.publish(tmp_path, [r], cap, {}, {})
+    doc = json.loads((tmp_path / "moves_history/q.json").read_bytes())
+    assert doc["version"] == 2 and "gzip" not in doc
+    assert doc["h"][0]["tables"][0]["u"] == 20
+    assert doc["h"][0]["tables"][0]["s"][6][0] == 20
+    previous = b'{"version":1,"steps":{"Q":["1928","bp","private text",true,-1,3,0]}}'
+    history.publish(tmp_path, [r], {}, {}, {}, read=lambda *a, **kw: previous)
+    assert json.loads((tmp_path / "moves_rank.json").read_bytes())["steps"]["Q"][2:] == [None] * 5
 
 
 def test_rehearse_350_rows_with_long_history_and_one_failed_load(tmp_path, capsys):
@@ -131,9 +208,9 @@ def test_rehearse_350_rows_with_long_history_and_one_failed_load(tmp_path, capsy
     history.publish(tmp_path, rows, captured, {}, {})
     rank = tmp_path / "moves_rank.json"
     files = list((tmp_path / "moves_history").glob("*.json"))
-    assert len(files) == 350 and rank.stat().st_size < 150_000
-    assert max(f.stat().st_size for f in files) <= 100_000
-    assert sum(f.stat().st_size for f in files) + rank.stat().st_size <= 12_000_000
+    assert len(files) == 350 and rank.stat().st_size < 200_000
+    assert max(f.stat().st_size for f in files) <= 180_000
+    assert sum(f.stat().st_size for f in files) + rank.stat().st_size <= 25_000_000
     index = json.loads(rank.read_text())["rows"]
     assert len(index) == 350 and set(index) == {r["id"] for r in rows}
     for i, r in enumerate(rows):
@@ -151,23 +228,25 @@ def test_rehearse_350_rows_with_long_history_and_one_failed_load(tmp_path, capsy
             assert doc["unavailable"] and entry["p"] == [[None] * 6] * 5
         else:
             assert not doc.get("unavailable") and entry["p"][0][-1] is not None
-            assert ("gzip" in json.loads(blob)) == (i == 0)
+            assert "gzip" in json.loads(blob) and doc["version"] == 2
     assert "1 unavailable" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("length", [165, 1500])
-def test_no_level_leaks_or_chain_across_horizons_even_on_a_sustained_trend(length):
+@pytest.mark.parametrize("length,size_only", [(165, False), (1500, False), (460, True)])
+def test_no_level_leaks_or_chain_across_horizons_even_on_a_sustained_trend(length, size_only):
     from seasonality.moves_sources import prepare
 
     s = synthetic(length)
-    s.c[:] = 874321.123456 + np.cumsum(np.resize([100, 1, 1, 1], length))  # a shock every fourth day
+    # A sustained trend has no sigma tails but can put every day in a size tail.
+    pattern = [1] if size_only else [100, 1, 1, 1]
+    s.c[:] = 874321.123456 + np.cumsum(np.resize(pattern, length))
     captured = {}
     row = moves.row("Q", "Rates", "Market Q", s, "", s.d[-1].astype(object), captured=captured)
     line = prepare([row], captured, {}, {})["Q"]
     doc, rank = history.detail(row, line, captured[id(row)])
     blob = history.encode(doc)
     assert decode(blob) == doc
-    assert ("gzip" in json.loads(blob)) == (length > 1000)
+    assert doc["version"] == 2
     assert set(doc) == {"version", "id", "name", "group", "unit", "asof", "first", "source",
                         "left", "chart", "move", "sigma", "band", "h"}
     for text in (str(doc), str(rank)):
@@ -181,25 +260,32 @@ def test_no_level_leaks_or_chain_across_horizons_even_on_a_sustained_trend(lengt
         links[b].add(a)
 
     for h, block in zip(moves.HORIZONS, doc["h"]):
-        assert set(block) == {"tables", "events"}
+        assert set(block) == {"tables", "events", "step", "sizeBand", "usual"}
         connect(s.n - 1 - h, s.n - 1)  # already in moves.json
         for table in block["tables"]:
-            assert set(table) == {"a", "b", "q", "u"} and len(table["b"]) == 12
+            assert set(table) == {"a", "b", "s", "q", "u", "span"} and len(table["b"]) == len(table["s"]) == 12
+            assert sum(r[0] for r in table["s"] if r) == table["a"][0]
             assert table["u"] + sum(r[0] for r in table["b"] if r) == table["a"][0]
             assert len(table["q"]) in (0, len(history.GRID))
-            assert all(len(c) in (0, 11) for c in [*table["b"], table["a"]])
+            assert all(len(c) in (0, 17) for c in [*table["b"], *table["s"], table["a"]])
         for end, start, b, change, z, *tail in block["events"]:
-            assert b <= 2 or b >= 9
-            assert (change is None) == (z is None)
+            size = tail[-1]
+            assert 0 <= b <= 2 or b >= 9 or size <= 2 or size >= 9
+            assert (z is None) == (change is None or b == -1)
             j = positions[end]
             if change is not None:
                 connect(positions[start], j)
             for k, x in zip(history.NEXT, tail[:3]):
                 if x is not None:
                     connect(j, j + k)
-    events = doc["h"][0]["events"]
-    assert len(events) == sum(r[0] for r in doc["h"][0]["tables"][-1]["b"][9:] if r)
-    assert len(events) >= (length - 24) // 4
+    if size_only:
+        events = doc["h"][-1]["events"]
+        assert len(events) == length - 21
+        assert all(e[2] in (-1, 6) and e[9] >= 9 for e in events)
+    else:
+        events = doc["h"][0]["events"]
+        assert sum(e[2] >= 9 for e in events) == sum(r[0] for r in doc["h"][0]["tables"][-1]["b"][9:] if r)
+        assert len(events) >= (length - 24) // 4
     assert any(e[3] is None for e in events) and any(e[3] is not None for e in events)
     # Even the union of all disclosed moves, including every next column, cannot span the series.
     seen = set()
