@@ -6,7 +6,7 @@
 - **An older message can win within a minute.** A copy sent 58 seconds earlier takes the current-book update path because the comparison has lost the seconds.
 - **A separator changes the level basis.** Move the forward label behind a vertical bar. The parser still records the spot reference but passes through unshifted entry, stop and target levels.
 
-[Draft tests #1185](https://github.com/mayank201181/Claudemacrotrades/pull/1185) pair today's behaviour with executable expected failures. The tests exercise the real handler with invented inputs and a recording driver. They show what it asks to write. No SQL was executed, no private rows were inspected and no actual loss is established.
+[Draft tests #1185](https://github.com/mayank201181/Claudemacrotrades/pull/1185) pair today's behaviour with executable expected failures. The tests exercise the real handler with invented inputs and a recording driver. They show what it asks to write. The [risk and mutation checks](completeness.md) caught 20 of 20 deliberate breaks, including 14 the old offline checks missed. No SQL was executed, no private rows were inspected and no actual loss is established.
 
 ## Cleanup decision
 
