@@ -7,6 +7,7 @@
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/';
   const GROUPS = ['FX', 'FX crosses', 'Rates', 'Bonds', 'Commodities', 'Equities', 'Credit', 'Vol'];
   const SHOWN = 30, HORIZONS = [1, 2, 5, 10, 20], DAY = 86400e3;
+  const ON = false; // Movers scanner. Review with ?scan=1 before enabling it.
   const YEARS = [1, 2, 5, 10, 20, 0];
   const lookbacks = YEARS.map((y, i) => [i, y ? y + 'Y' : 'Max']);
   const ui = {h: 0, group: '', way: 0, all: false, look: 3};
@@ -123,8 +124,8 @@
     return box;
   }
 
-  // The large detail module and that market's file load only on a cell click.
-  async function detail(button, r, i, d, context, choose) {
+  // The large detail module and that market's file load only on a cell or card click.
+  async function detail(button, r, i, d, context, card) {
     if (button.ariaBusy === 'true') return;
     button.ariaBusy = 'true';
     const notice = button.closest('.att-tab').querySelector('.mv-notice');
@@ -132,7 +133,8 @@
     try {
       const {open} = await import('./moves-history.js');
       if (!context.live() || !button.isConnected || document.querySelector('.mv-sheet')) return;
-      sheet = open({button, row: r, i, asof: d.asof, look: ui.look, choose, ranks: context.reading},
+      sheet = open({button, row: r, i, asof: d.asof, look: card ? YEARS.indexOf(0) : ui.look,
+        choose: context.choose, ranks: context.reading, card},
         {node, seg, get, move, sigma, date, iso, cutoff, percentile, lookbacks, HORIZONS, YEARS, expected});
     } catch {
       notice.textContent = 'Move history did not load. Select the move to retry.';
@@ -147,12 +149,7 @@
     const many = scope.filter(r => big(r.sigma[ui.h])).length;
 
     const filters = node('div', 'att-filters mv-filters'), paints = [];
-    const look = seg('Lookback', lookbacks, ui.look, choose);
-    function choose(value) {
-      ui.look = value;
-      try { sessionStorage.setItem('moves-lookback', String(value)); } catch { /* private browsing */ }
-      context.paint();
-    }
+    const look = seg('Lookback', lookbacks, ui.look, context.choose);
     const years = node('div', 'mv-look');
     years.append(node('span', 'small muted', 'Lookback'), look);
     filters.append(
@@ -198,7 +195,7 @@
         const b = node('button', 'mv-cell'), badge = node('span', 'mv-rank');
         b.type = 'button';
         b.setAttribute('aria-haspopup', 'dialog');
-        b.onclick = () => detail(b, r, i, d, context, choose);
+        b.onclick = () => detail(b, r, i, d, context);
         const change = move(r.move[i], r.unit);
         b.append(value, node('small', '', change), badge);
         td.append(b);
@@ -234,6 +231,7 @@
     box.replaceChildren(filters,
       node('p', 'small', `${many} of ${scope.length} moved 2σ or more over ${h} day${h > 1 ? 's' : ''}.` +
         (ui.group ? '' : ' FX crosses have their own list, so one currency does not fill the top.')), legend, notice, wrap);
+    if (context.scan) box.prepend(context.scan);
     if (!rows.length) box.append(node('p', 'muted', 'No markets match.'));
     if (rows.length > SHOWN) {
       const more = node('button', 'ghost', ui.all ? `Top ${SHOWN} ▴` : `Show all ${rows.length} ▾`);
@@ -310,47 +308,77 @@
     if (r) { Object.assign(ui, {group: r.group, way: 0, all: true}); wanted = name; }
   }
 
-  function stamp(meta, d) {
-    const due = expected(Date.now()), late = d.asof < due;
-    meta.textContent = `Closes to ${day(d.asof)} · built ` +
-      new Date(Date.parse(d.built_at) + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' SGT' +
-      (late ? ` · STALE by ${Math.round((Date.parse(due) - Date.parse(d.asof)) / DAY)}d, ${day(due)} close is out` : '');
-    meta.className = late ? 'small warn' : 'small muted';
-  }
-
   let stop = () => {};
   async function render(box, meta, live) {
     stop();
     let shown = null, busy = false;
-    const context = {live};
+    const scan = (ON || new URLSearchParams(location.search).get('scan') === '1') ? node('div') : null;
+    const context = {live, scan, choose(value) {
+      ui.look = value;
+      try { sessionStorage.setItem('moves-lookback', String(value)); } catch { /* private browsing */ }
+      context.paint();
+    }};
+    // Never hold up the table. A late settlement can change the edition without changing its date.
+    let request = 0, lastScan;
+    function clearScan() {
+      request++;
+      lastScan = null;
+      scan?.replaceChildren();
+    }
+    function stamp(d) {
+      const due = expected(Date.now()), late = d.asof < due;
+      meta.textContent = `Closes to ${day(d.asof)} · built ` +
+        new Date(Date.parse(d.built_at) + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' SGT' +
+        (late ? ` · STALE by ${Math.round((Date.parse(due) - Date.parse(d.asof)) / DAY)}d, ${day(due)} close is out` : '');
+      meta.className = late ? 'small warn' : 'small muted';
+      if (late) clearScan(); // A request can straddle the next edition's deadline.
+    }
+    async function refreshScan(d) {
+      const token = ++request;
+      try {
+        const [{panel}, data] = await Promise.all([import('./moves-scan.js'), get('moves_scan.json', 6000)]);
+        if (token !== request || !live()) return;
+        if (d.asof < expected(Date.now())) return clearScan();
+        const text = JSON.stringify(data);
+        if (text === lastScan) return; // Keep expanded groups and the Back button's focus target.
+        const open = (b, r, card) => detail(b, r, HORIZONS.indexOf(card.h), d, context, card);
+        scan.replaceChildren(panel(data, d, {node, move, sigma, date, iso, open}));
+        lastScan = text;
+      } catch { if (token === request) clearScan(); }
+    }
     // While the view stays open: a new edition replaces the table, and an old one starts calling itself stale.
     async function refresh() {
       if (!live()) return stop();
+      if (shown && shown.asof < expected(Date.now())) stamp(shown);
       if (busy || document.hidden) return;
       busy = true;
       try {
         context.reading = loadRanks();
         const d = await load();
         if (!live()) return;
-        if (d.built_at !== shown?.built_at) {
+        if (d.built_at !== shown?.built_at || d.asof !== shown?.asof) {
+          clearScan();
           if (shown) sheet?.superseded();
           draw(box, d, context);
         }
         shown = d;
-        stamp(meta, shown);
+        stamp(shown);
+        if (scan && d.asof >= expected(Date.now())) refreshScan(d);
         context.rows = await context.reading;
         if (live()) context.paint();
       } catch {
+        clearScan();
         if (live() && !shown) {
           box.replaceChildren();
           meta.textContent = 'Movers unavailable right now. Select the tab again to retry.';
         }
       } finally { busy = false; }
-      if (live() && shown) stamp(meta, shown);
+      if (live() && shown) stamp(shown);
     }
     const timer = setInterval(refresh, 5 * 60e3);
     document.addEventListener('visibilitychange', refresh);
     stop = () => {
+      clearScan();
       clearInterval(timer);
       document.removeEventListener('visibilitychange', refresh);
       sheet?.close();
