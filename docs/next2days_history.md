@@ -7,7 +7,7 @@ Select a date for the private History chart at the two actual closes. A share vi
 ## Reading a row
 
 - Dates and times are Singapore time. A date-only meeting keeps its meeting date and has no hourly result.
-- Prices use 100 × the log change. Yields use signed basis points. Positive means the quoted market rose.
+- The files hold 100 × the log change for prices; the page shows it as an ordinary percentage, like Movers. Yields use signed basis points. Positive means the quoted market rose.
 - Before covers one and five sessions to the last close strictly before release, including a same-day close.
   For yields the close must precede the release by more than five minutes.
 - Day 1 runs from that base to the first close at least 20 minutes after release. Two days uses the next
@@ -21,8 +21,9 @@ Select a date for the private History chart at the two actual closes. A share vi
 - The lead gives the median absolute day 1 move and median size on comparable dates. Largest ranks by size.
   Directional medians are signed. Up counts strictly positive moves among all observed moves in that group.
   Fewer than eight observations are marked “few cases”. Each window has its own denominator.
-- An overlap names other tested releases, including payrolls, between these two day 1 closes. Without overlaps
-  drops those rows throughout. A sparse sample can disappear entirely. These summaries describe past moves.
+- An overlap names other tested releases, including payrolls, between these two day 1 closes. Nearly every date
+  has one, so No other big release drops only the dates shared with another clear mover of `study.json` (19 kinds).
+  A sparse sample can disappear entirely. These summaries describe past moves.
 
 ## Dates and figures
 
@@ -68,7 +69,7 @@ Select a date for the private History chart at the two actual closes. A share vi
 - Only event changes, ratios, shares, dates and published statistics leave the job. Breaks at quiet sessions
   prevent a continuous public path across files. The aggregate cap is 5 MB and the individual cap is 100 KB.
 - `events_history/<KIND>.json` has market metadata, gzip row headers, a 34-byte columnar record per
-  release and market, and all/clean summaries. `unpack` decodes scaled moves, sizes, shares, flags and dates.
+  release and market, and all/clean summaries (clean means no other tested release at all). `unpack` decodes scaled moves, sizes, shares, flags and dates.
   Dense files use base85 for the compressed columns. Day 1 keeps 0.001% or 0.01 bp and 0.001× precision.
 - `--freeze` rebuilds the committed archive. `--check-study` compares both clipped study ratios on the
   original and checked dates. The page uses the actual minute and uncapped sizes. The study’s tier is

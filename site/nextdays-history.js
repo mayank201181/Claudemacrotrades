@@ -14,6 +14,7 @@ const iso = d => /^\d{4}-\d\d-\d\d$/.test(d) && finite(Date.parse(d));
 const sign = n => n > 0 ? '+' : n < 0 ? '−' : '';
 const move = (n, u) => {
   if (!finite(n)) return dash;
+  if (u === '%') n = 100 * Math.expm1(n / 100);     // the file holds logs, the page shows ordinary percentages as Movers does
   const places = u === 'bp' ? 1 : 2;
   const amount = Math.abs(n);
   return sign(n) + (amount && +amount.toFixed(places) === 0 ? amount.toPrecision(1) : amount.toFixed(places)) + u;
@@ -23,6 +24,14 @@ const published = (n, u, signed = false) => !finite(n) ? dash :
   (signed || n < 0 ? sign(n) : '') + (+Math.abs(n).toFixed(6)) + u;
 const change = (n, prev) => finite(n) && finite(prev) ? published((n - prev) * 100, 'bp', true) : dash;
 const direction = n => n > 0 ? 'Above' : n < 0 ? 'Below' : 'In line';
+
+// The clear movers of nextdays/study.json. Almost every date shares its window with some release, so only these
+// can explain a move away. A test holds this list to the study.
+export const BIG = [
+  'Australian CPI', 'Australian GDP', 'Australian jobs', 'Bank of Canada decision', 'Bank of England decision',
+  'Bank of Japan decision', 'Canadian jobs', 'Fed decision', 'MAS policy statement', 'New Zealand jobs',
+  'RBA decision', 'RBNZ decision', 'Riksbank decision', 'SNB decision', 'UK jobs and pay', 'US CPI',
+  'US ISM manufacturing', 'US employment cost index', 'US payrolls'];
 
 const shared = () => !window.MacroDeskChartData || window.MacroDeskChartData.shared();
 
@@ -297,7 +306,7 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
     detail.markets.forEach(m => choice.add(new Option(m.name, m.id)));
     choice.selectedIndex = index;
     choice.onchange = () => { index = choice.selectedIndex; render('select'); };
-    const groups = [[false, 'All releases (' + all.length + ')'], [true, 'Without overlaps (' + clean.length + ')']];
+    const groups = [[false, 'All releases (' + all.length + ')'], [true, 'No other big release (' + clean.length + ')']];
     const overlaps = seg('Releases', groups, alone, v => {
       alone = v;
       render('[aria-label="Releases"] .active');
@@ -437,13 +446,13 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
   function render(focus) {
     const market = detail.markets[index], start = cutoff(years);
     const all = detail.rows.filter(r => day(r.t) >= start).map(r => observation(r, index));
-    const clean = all.filter(r => !r.overlap), rows = alone ? clean : all;
+    const clean = all.filter(r => !BIG.some(name => r.overlap?.includes(name))), rows = alone ? clean : all;
     const next = Date.parse(event.utc) > Date.now() && 'Coming · ' + when(event.utc, event.id) + ' · ' + coming(event, detail);
     const {lead, by, facts} = summary(rows, market);
     const filters = controls(all, clean);
     const notes = node('div', 'small muted nd-method');
     notes.append(node('p', '', 'Sizes compare the absolute move with its average over the previous 42 sessions. ' +
-      'Day 1 runs from the last close before release to the first close after it. Choose Without overlaps to omit dates when another release fell between those closes. ' +
+      'Day 1 runs from the last close before release to the first close after it. No other big release omits the dates when one of the other clear movers fell between those closes. ' +
       'Blank windows reflect data gaps, contract switches or breaks that keep the public files from revealing a continuous daily price path.'),
       node('p', '', (market.first ? 'Daily moves from ' + date(market.first) + '. ' : '') +
         (market.hourly ? 'Hourly moves from ' + date(market.hourly) + '. ' : '') +
@@ -454,7 +463,7 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
     if (detail.gaps.length) body.append(node('p', 'small warn', detail.gaps.join(' ')));
     if (rows.length) body.append(facts, dates(rows, market, next));
     else {
-      lead.textContent = all.length ? 'Every day 1 window for ' + market.name + ' included another release. Select All releases to see the dates.' :
+      lead.textContent = all.length ? 'Every day 1 window for ' + market.name + ' included another big release. Select All releases to see the dates.' :
         'No releases in this period. Select a longer history to see earlier dates.';
       if (next) body.append(node('p', 'small', next));
     }

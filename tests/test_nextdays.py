@@ -7,6 +7,7 @@ import math
 import re
 import zipfile
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -708,3 +709,11 @@ def test_release_job_keeps_the_edition_and_two_minute_budget():
     assert workflow.index("nextdays.build --out out") < workflow.index("nextdays.history --out out")
     assert "timeout-minutes: 2\n        run: python -m nextdays.history --out out" in workflow
     assert "git add nextdays.json events_history/*.json site/vercel.json" in workflow
+
+
+def test_the_page_drops_only_dates_shared_with_a_clear_mover():
+    root = Path(__file__).resolve().parents[1]
+    page = (root / "site/nextdays-history.js").read_text()
+    listed = re.findall(r"'([^']+)'", page.split("export const BIG = [")[1].split("];")[0])
+    types = json.loads((root / "nextdays/study.json").read_text())["types"]
+    assert sorted(listed) == sorted(t["name"] for t in types.values() if t["tier"] == "clear")

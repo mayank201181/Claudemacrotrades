@@ -205,7 +205,8 @@ async function checkPublished(page, files, close) {
       for (const [g, values] of groups.entries()) {
         if (!reactions.length) { assert.equal(values[0] + values[3],0); continue; }
         const step = file.markets[i].unit === 'bp' ? .0501 : .0051;
-        values.forEach((value,j) => near(reactions[g][j],value,[0,step,.0551][j%3]));
+        const shown = (v, j) => j % 3 === 1 && v !== null && file.markets[i].unit === '%' ? 100 * Math.expm1(v / 100) : v;
+        values.forEach((value,j) => near(reactions[g][j],shown(value,j),[0,step,.0551][j%3]));
       }
     }
     await close();
@@ -298,7 +299,7 @@ async function historyCheck(browser, width, dark) {
   assert.equal(await dateLinks.first().innerText(), '9 Dec 2026');
   assert.match(await dates.first().innerText(), /21:30/);
   await dates.first().locator('.nd-size').click();
-  assert.match(await sheet.locator('.nd-extra').innerText(), /Previous 0\.1%[\s\S]*\+33\.50%[\s\S]*24 trading hours[\s\S]*18%/);
+  assert.match(await sheet.locator('.nd-extra').innerText(), /Previous 0\.1%[\s\S]*\+39\.79%[\s\S]*24 trading hours[\s\S]*18%/);
   await fits('windows');
   const sort = async key => sheet.locator('.nd-dates > thead').getByText(key, {exact:true}).click();
   await sort('Size');
@@ -314,7 +315,7 @@ async function historyCheck(browser, width, dark) {
   await sort('Date');
   assert.match(await sheet.locator('.nd-dates tbody tr').first().innerText(), /Coming/);
   assert.deepEqual(await sheet.locator('[aria-label="Releases"] small').allTextContents(), ['Day 1 median 1.00x','Day 1 median 0.65x']);
-  await sheet.getByText('Without overlaps', {exact:false}).first().click();
+  await sheet.getByText('No other big release', {exact:false}).first().click();
   assert.equal(await dates.count(),4);
   assert.match(await sheet.innerText(), /4 releases since Jul 2016/);
   await sheet.locator('button:text-matches("^All releases")').click();
