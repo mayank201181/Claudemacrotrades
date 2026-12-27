@@ -19,11 +19,11 @@ test('sends each daytime mail once, retries a refused one, and never skips past 
     GmailApp: { search: (q) => { queries.push(q); return box.map((m) => ({ getMessages: () => [m] })); } } };
   vm.runInNewContext(code + ';globalThis.run = syncGrok;', ctx);
   status = 500; ctx.run();
-  assert.deepEqual(posts, ['a', 'b', 'h']); assert.equal(props.grok_ok_viral, undefined);
+  assert.deepEqual(posts, ['a', 'b', 'h']); assert.equal(props.grok_ok_trash, undefined);
   status = 200; ctx.run(); ctx.run();
   assert.deepEqual(posts, ['a', 'b', 'h', 'a', 'b', 'h']);
-  assert.ok(Number(props.grok_ok_viral) > Date.now() - 60000);
-  const from = queries.map((q) => Number(q.match(/^from:me \{subject:grok subject:viral\} after:(\d+)$/)[1]) * 1000);
+  assert.ok(Number(props.grok_ok_trash) > Date.now() - 60000);
+  const from = queries.map((q) => Number(q.match(/^in:anywhere -in:spam from:me \{subject:grok subject:viral\} after:(\d+)$/)[1]) * 1000);
   assert.ok(Date.now() - from[1] > 7 * 86400000); assert.ok(Math.abs(Date.now() - 3600000 - from[2]) < 60000);
   busy = true; ctx.run(); assert.equal(queries.length, 3);
 });

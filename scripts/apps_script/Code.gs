@@ -81,7 +81,8 @@ function syncMacroDesk() {
   (cfg.feeds || []).forEach(function (spec) {
     if (outOfTime) return;
     const done = props.getProperty('backfilled_' + spec.key);
-    const query = spec.query + ' ' + (done ? recent : 'after:' + since);
+    // in:anywhere: deleted mail counts too (owner, 27 Dec 2026); a plain Gmail search leaves the Trash out.
+    const query = 'in:anywhere -in:spam ' + spec.query + ' ' + (done ? recent : 'after:' + since);
     const re = new RegExp(spec.match, 'i');
     let allOk = true;
     GmailApp.search(query, 0, 200).forEach(function (thread) {
