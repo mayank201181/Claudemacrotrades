@@ -1,0 +1,61 @@
+market,rt_from_2003,unit,source,note,rt_to_2002
+EURUSD,0.06,%,AQR B1,2 x 3 bp,0.12
+USDJPY,0.06,%,AQR B1,2 x 3 bp,0.12
+GBPUSD,0.06,%,AQR B1,2 x 3 bp,0.12
+USDCHF,0.06,%,AQR B1,2 x 3 bp,0.12
+AUDUSD,0.06,%,AQR B1,2 x 3 bp,0.12
+NZDUSD,0.06,%,AQR B1,2 x 3 bp,0.12
+USDCAD,0.06,%,AQR B1,2 x 3 bp,0.12
+USDSEK,0.1,%,AQR B1 + C28,Assumed Nordic floor,0.2
+USDNOK,0.1,%,AQR B1 + C28,Assumed Nordic floor,0.2
+USDCNH,0.12,%,AQR B1 + C28,Assumed offshore floor,0.24
+USDKRW,0.15,%,AQR B1 + C28 + BIS,Assumed Asian EM floor,0.3
+USDINR,0.15,%,AQR B1 + C28 + BIS,Assumed Asian EM floor,0.3
+USDIDR,0.25,%,AQR B1 + C28 + BIS,Assumed Asian EM floor,0.5
+USDTHB,0.15,%,AQR B1 + C28 + BIS,Assumed Asian EM floor,0.3
+USDSGD,0.06,%,AQR B1,2 x 3 bp,0.12
+USDTWD,0.15,%,AQR B1 + C28 + BIS,Assumed Asian EM floor,0.3
+USDMYR,0.2,%,AQR B1 + C28 + BIS,Assumed Asian EM floor,0.4
+USDPHP,0.2,%,AQR B1 + C28 + BIS,Assumed Asian EM floor,0.4
+USDBRL,0.2,%,AQR B1 + C28 + Galati,Assumed EM floor,0.4
+USDMXN,0.12,%,AQR B1 + C28 + Galati,Assumed EM floor,0.24
+USDZAR,0.2,%,AQR B1 + C28 + Galati,Assumed EM floor,0.4
+XAUUSD,0.2,%,AQR B1,2 x 10 bp,0.4
+US2Y,1.25,bp,AQR B1 + C28,2 bp notional divided by 1.6 duration,2.5
+US5Y,0.5,bp,AQR B1 + C28,2 bp notional divided by 4 duration,1
+US10Y,0.5,bp,AQR B1 + C31,Assumed yield floor after duration conversion,1
+US30Y,0.5,bp,AQR B1 + C31,Assumed yield floor after duration conversion,1
+DE2Y,1.25,bp,AQR B1 + C28,2 bp notional divided by 1.6 duration,2.5
+DE10Y,0.5,bp,AQR B1 + C31,Assumed yield floor after duration conversion,1
+JP10Y,0.5,bp,AQR B1 + C31,Assumed yield floor after duration conversion,1
+AU10Y,0.5,bp,AQR B1 + C31,Assumed yield floor after duration conversion,1
+UK10Y,0.5,bp,AQR B1 + C31,Assumed yield floor after duration conversion,1
+SPX,0.12,%,AQR B1,2 x 6 bp,0.24
+NDX,0.12,%,AQR B1,2 x 6 bp,0.24
+RUT,0.12,%,AQR B1,2 x 6 bp,0.24
+SX5E,0.12,%,AQR B1,2 x 6 bp,0.24
+DAX,0.12,%,AQR B1,2 x 6 bp,0.24
+FTSE,0.12,%,AQR B1,2 x 6 bp,0.24
+N225,0.12,%,AQR B1,2 x 6 bp,0.24
+TOPIX,0.12,%,AQR B1,2 x 6 bp,0.24
+KOSPI,0.2,%,AQR B1 + C31,Assumed regional equity floor,0.4
+TAIEX,0.2,%,AQR B1 + C31,Assumed regional equity floor,0.4
+HSI,0.2,%,AQR B1 + C31,Assumed regional equity floor,0.4
+HSCEI,0.2,%,AQR B1 + C31,Assumed regional equity floor,0.4
+CSI300,0.2,%,AQR B1 + C31,Assumed regional equity floor,0.4
+NIFTY,0.2,%,AQR B1 + C31,Assumed regional equity floor,0.4
+STI,0.2,%,AQR B1 + C31,Assumed regional equity floor,0.4
+ASX200,0.12,%,AQR B1,2 x 6 bp,0.24
+JCI,0.25,%,AQR B1 + C31,Assumed EM equity floor,0.5
+BOVESPA,0.25,%,AQR B1 + C31,Assumed EM equity floor,0.5
+BRENT,0.2,%,AQR B1,2 x 10 bp,0.4
+WTI,0.2,%,AQR B1,2 x 10 bp,0.4
+NATGAS,0.2,%,AQR B1,2 x 10 bp,0.4
+TTF,0.4,%,AQR B1 + C28,Assumed gas floor,0.8
+SILVER,0.2,%,AQR B1,2 x 10 bp,0.4
+COPPER,0.2,%,AQR B1,2 x 10 bp,0.4
+VIX,0.4,%,C28,Index stress only with no literal spot fill,0.8
+KOSDAQ,0.25,%,AQR B1 + C31,Assumed secondary board floor,0.5
+SOX,0.12,%,AQR B1,2 x 6 bp,0.24
+510050,0.25,%,AQR B1 + C43,Assumed local ETF stress,0.5
+K200,0.2,%,AQR B1 + C31,Assumed regional equity floor,0.4

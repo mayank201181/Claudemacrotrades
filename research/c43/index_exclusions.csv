@@ -1,0 +1,100 @@
+index,date,reason,action,abs_difference
+VIXTWN,2026-08-21,TAIFEX mirrors differ by more than 0.011,omit both,0.02
+VIXTWN,2026-08-24,TAIFEX mirrors differ by more than 0.011,omit both,0.03
+VIXTWN,2026-09-16,TAIFEX mirrors differ by more than 0.011,omit both,0.02
+VIXTWN,2026-09-18,TAIFEX mirrors differ by more than 0.011,omit both,0.04
+VIXTWN,2026-09-21,TAIFEX mirrors differ by more than 0.011,omit both,0.03
+VIXTWN,2026-09-23,TAIFEX mirrors differ by more than 0.011,omit both,0.02
+VIXTWN,2026-09-29,TAIFEX mirrors differ by more than 0.011,omit both,0.02
+QVIX50,2026-11-02,duplicate date in both mirrors,omit both,0.02
+iVX,2018-02-22,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-02-23,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-02-26,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-02-27,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-02-28,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-01,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-02,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-05,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-06,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-07,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-08,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-09,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-12,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-13,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-14,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-15,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-16,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-19,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-20,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-21,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-22,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-23,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-26,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-27,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-28,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-29,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-03-30,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-02,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-03,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-04,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-09,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-10,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-11,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-12,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-13,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-16,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-17,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-18,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-19,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-20,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-23,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-24,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-25,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-26,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-04-27,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-02,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-03,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-04,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-07,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-08,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-09,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-10,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-11,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-14,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-15,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-16,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-17,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-18,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-21,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-22,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-23,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-24,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-25,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-28,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-29,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-30,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-05-31,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-01,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-04,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-05,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-06,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-07,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-08,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-11,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-12,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-13,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-14,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-15,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-19,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-20,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-21,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-22,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-25,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-26,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-27,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-28,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-06-29,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-07-02,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-07-03,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-07-04,post-suspension carry in SSE archive,omit stale quote,0
+iVX,2018-07-05,post-suspension carry in SSE archive,omit stale quote,0
