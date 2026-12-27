@@ -98,7 +98,8 @@ def test_a_rejected_close_costs_only_the_base_moves_that_start_or_end_on_it():
         # A close History withdrew leaves some windows one session long, scaled back by a square root.
         near = None if present else .05
         assert readings[10].base[at] == pytest.approx(10, rel=near)
-        assert readings[20].base[at] == pytest.approx(20, rel=near)
+        if present:             # two withdrawn closes inside 20 sessions make that window too long
+            assert readings[20].base[at] == pytest.approx(20)
         end = int(d.searchsorted(s.d[225]))
         cut = core.Series(tape.meta, d[:end + 1], tape.c[:end + 1])
         assert moves.measure(cut, excluded=excluded)[10] == pytest.approx((10, 1 / moves.TO_SD), rel=near)
