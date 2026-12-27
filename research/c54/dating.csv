@@ -1,0 +1,109 @@
+pair,series,reference,period,first,last,n,median_abs_bp_previous,median_abs_bp_same,median_abs_bp_next,closest
+USDCAD,Yahoo daily,OANDA,through_2018,2005-01-04,2018-12-28,3574,8.535941,14.820114,40.211600,previous
+USDCAD,Yahoo daily,OANDA,2019_on,2019-01-03,2026-11-27,2026,3.211945,21.691150,31.371997,previous
+USDCAD,Yahoo terminal,OANDA,through_2018,,,0,,,,insufficient
+USDCAD,Yahoo terminal,OANDA,2019_on,2024-03-12,2026-11-27,693,18.155244,1.692419,19.205800,same
+USDCAD,Dukascopy,OANDA,through_2018,,,0,,,,insufficient
+USDCAD,Dukascopy,OANDA,2019_on,2022-03-04,2026-11-27,1215,20.997567,1.495561,21.592751,same
+USDCHF,Yahoo daily,OANDA,through_2018,2005-01-04,2018-12-28,3572,8.179747,14.364144,42.875076,previous
+USDCHF,Yahoo daily,OANDA,2019_on,2019-01-03,2026-11-27,2026,3.765422,27.059354,39.835307,previous
+USDCHF,Yahoo terminal,OANDA,through_2018,,,0,,,,insufficient
+USDCHF,Yahoo terminal,OANDA,2019_on,2024-03-12,2026-11-27,693,27.487138,3.494535,30.002560,same
+USDCHF,Dukascopy,OANDA,through_2018,,,0,,,,insufficient
+USDCHF,Dukascopy,OANDA,2019_on,2022-03-03,2026-11-27,1216,29.297234,3.113070,30.914749,same
+USDCNH,Yahoo daily,OANDA,through_2018,,,0,,,,insufficient
+USDCNH,Yahoo daily,OANDA,2019_on,,,0,,,,insufficient
+USDCNH,Yahoo terminal,OANDA,through_2018,,,0,,,,insufficient
+USDCNH,Yahoo terminal,OANDA,2019_on,2024-03-12,2026-11-27,693,10.165717,2.073224,10.248979,same
+USDCNH,Dukascopy,OANDA,through_2018,,,0,,,,insufficient
+USDCNH,Dukascopy,OANDA,2019_on,2022-03-02,2026-11-27,1206,13.838638,1.822611,13.436192,same
+USDCNY,Yahoo daily,Fed noon,through_2018,2003-01-03,2018-12-28,3562,12.089978,12.344236,12.217807,previous
+USDCNY,Yahoo daily,Fed noon,2019_on,2019-01-03,2026-12-17,1815,0.777389,11.001624,16.277062,previous
+USDCNY,Yahoo terminal,Fed noon,through_2018,,,0,,,,insufficient
+USDCNY,Yahoo terminal,Fed noon,2019_on,2024-07-12,2026-12-15,32,10.962302,4.242476,11.571749,same
+USDCNY,Yahoo as of,Fed noon,through_2018,,,0,,,,insufficient
+USDCNY,Yahoo as of,Fed noon,2019_on,2024-03-12,2026-12-17,633,7.240686,0.701930,7.594167,same
+EURUSD,Yahoo daily,OANDA,through_2018,2005-01-04,2018-12-28,3559,8.288725,14.196055,41.542493,previous
+EURUSD,Yahoo daily,OANDA,2019_on,2019-01-03,2026-11-27,2026,3.421807,25.877800,35.630762,previous
+EURUSD,Yahoo terminal,OANDA,through_2018,,,0,,,,insufficient
+EURUSD,Yahoo terminal,OANDA,2019_on,2024-03-12,2026-11-27,693,24.327713,2.745692,24.655895,same
+EURUSD,Dukascopy,OANDA,through_2018,2005-01-04,2018-12-28,3586,33.630329,1.019251,33.423757,same
+EURUSD,Dukascopy,OANDA,2019_on,2019-01-03,2026-11-27,2029,25.383849,0.982543,25.490989,same
+GBPUSD,Yahoo daily,OANDA,through_2018,2005-01-04,2018-12-28,3571,7.526714,13.996215,41.529413,previous
+GBPUSD,Yahoo daily,OANDA,2019_on,2019-01-03,2026-11-27,2026,3.584114,29.828857,42.418264,previous
+GBPUSD,Yahoo terminal,OANDA,through_2018,,,0,,,,insufficient
+GBPUSD,Yahoo terminal,OANDA,2019_on,2024-03-12,2026-11-27,693,26.427550,0.506884,26.738579,same
+GBPUSD,Dukascopy,OANDA,through_2018,,,0,,,,insufficient
+GBPUSD,Dukascopy,OANDA,2019_on,2022-03-04,2026-11-27,1215,29.748211,1.688829,29.787386,same
+USDIDR,Yahoo daily,ECB ratio,through_2018,2003-01-03,2018-12-28,3812,25.959967,24.448830,35.155975,same
+USDIDR,Yahoo daily,ECB ratio,2019_on,2019-01-03,2026-12-23,1992,16.182478,25.383963,34.570050,previous
+USDIDR,Yahoo terminal,ECB ratio,through_2018,,,0,,,,insufficient
+USDIDR,Yahoo terminal,ECB ratio,2019_on,2024-03-12,2026-11-23,108,24.525174,19.116314,23.968684,same
+USDIDR,Yahoo as of,ECB ratio,through_2018,,,0,,,,insufficient
+USDIDR,Yahoo as of,ECB ratio,2019_on,2024-03-12,2026-12-23,690,18.812023,14.439724,27.730018,same
+USDINR,Yahoo daily,Fed noon,through_2018,2003-12-01,2018-12-28,3462,12.382649,17.027941,27.983267,previous
+USDINR,Yahoo daily,Fed noon,2019_on,2019-01-03,2026-12-17,1815,6.063171,15.111944,20.876940,previous
+USDINR,Yahoo terminal,Fed noon,through_2018,,,0,,,,insufficient
+USDINR,Yahoo terminal,Fed noon,2019_on,2024-03-12,2026-11-23,223,12.794277,6.092760,11.827780,same
+USDINR,Yahoo as of,Fed noon,through_2018,,,0,,,,insufficient
+USDINR,Yahoo as of,Fed noon,2019_on,2024-03-12,2026-12-17,634,11.605998,2.692496,11.102600,same
+USDJPY,Yahoo daily,OANDA,through_2018,2005-01-04,2018-12-28,3559,11.263911,15.091960,41.075763,previous
+USDJPY,Yahoo daily,OANDA,2019_on,2019-01-03,2026-11-27,2026,5.557778,27.253232,41.144303,previous
+USDJPY,Yahoo terminal,OANDA,through_2018,,,0,,,,insufficient
+USDJPY,Yahoo terminal,OANDA,2019_on,2024-03-12,2026-11-27,693,30.497910,1.810614,32.227691,same
+USDJPY,Dukascopy,OANDA,through_2018,,,0,,,,insufficient
+USDJPY,Dukascopy,OANDA,2019_on,2022-03-04,2026-11-27,1215,33.944124,1.919533,34.398286,same
+USDKRW,Yahoo daily,Fed noon,through_2018,2003-12-01,2018-12-28,3465,19.821612,29.863450,47.953182,previous
+USDKRW,Yahoo daily,Fed noon,2019_on,2019-01-03,2026-12-17,1815,16.171815,29.296197,41.226540,previous
+USDKRW,Yahoo terminal,Fed noon,through_2018,,,0,,,,insufficient
+USDKRW,Yahoo terminal,Fed noon,2019_on,2024-03-12,2026-12-17,609,36.861621,10.328312,30.873966,same
+USDKRW,Yahoo as of,Fed noon,through_2018,,,0,,,,insufficient
+USDKRW,Yahoo as of,Fed noon,2019_on,2024-03-12,2026-12-17,636,36.613036,10.169489,31.554048,same
+USDMYR,Yahoo daily,Fed noon,through_2018,2003-12-01,2018-12-28,3488,20.318153,9.926043,19.569687,same
+USDMYR,Yahoo daily,Fed noon,2019_on,2019-01-03,2026-12-17,1815,2.648631,14.694599,22.712340,previous
+USDMYR,Yahoo terminal,Fed noon,through_2018,,,0,,,,insufficient
+USDMYR,Yahoo terminal,Fed noon,2019_on,2024-03-14,2026-08-24,4,11.283087,0.000170,7.566801,insufficient
+USDMYR,Yahoo as of,Fed noon,through_2018,,,0,,,,insufficient
+USDMYR,Yahoo as of,Fed noon,2019_on,2024-03-12,2026-12-17,628,17.689861,1.126174,17.163615,same
+USDPHP,Yahoo daily,ECB ratio,through_2018,2003-12-01,2018-12-28,3732,28.547470,28.851331,35.639526,previous
+USDPHP,Yahoo daily,ECB ratio,2019_on,2019-01-03,2026-12-23,1992,15.607368,21.719959,30.943790,previous
+USDPHP,Yahoo terminal,ECB ratio,through_2018,,,0,,,,insufficient
+USDPHP,Yahoo terminal,ECB ratio,2019_on,2024-05-06,2026-12-22,263,19.319155,8.622762,18.476253,same
+USDPHP,Yahoo as of,ECB ratio,through_2018,,,0,,,,insufficient
+USDPHP,Yahoo as of,ECB ratio,2019_on,2024-03-12,2026-12-23,689,20.573672,8.334545,18.476253,same
+USDSEK,Yahoo daily,OANDA,through_2018,2005-01-04,2018-12-28,3553,11.614078,18.639163,51.849546,previous
+USDSEK,Yahoo daily,OANDA,2019_on,2019-01-03,2026-11-27,2026,6.524940,38.485054,53.894260,previous
+USDSEK,Yahoo terminal,OANDA,through_2018,,,0,,,,insufficient
+USDSEK,Yahoo terminal,OANDA,2019_on,2024-03-12,2026-11-27,689,39.979342,5.466607,38.307740,same
+USDSEK,Dukascopy,OANDA,through_2018,2005-01-04,2018-12-28,3580,43.526398,6.006775,43.248393,same
+USDSEK,Dukascopy,OANDA,2019_on,2019-01-03,2026-11-27,2029,38.374216,6.281328,38.591920,same
+USDSGD,Yahoo daily,OANDA,through_2018,2005-01-04,2018-12-28,3573,6.446165,9.642429,23.341439,previous
+USDSGD,Yahoo daily,OANDA,2019_on,2019-01-03,2026-11-27,2026,3.062065,16.144457,22.474696,previous
+USDSGD,Yahoo terminal,OANDA,through_2018,,,0,,,,insufficient
+USDSGD,Yahoo terminal,OANDA,2019_on,2024-03-12,2026-11-27,693,16.449598,2.673376,16.134869,same
+USDSGD,Dukascopy,OANDA,through_2018,2005-01-04,2018-12-28,3583,19.458564,3.735374,19.324917,same
+USDSGD,Dukascopy,OANDA,2019_on,2019-01-03,2026-11-27,2029,16.550000,2.749447,16.039692,same
+USDTHB,Yahoo daily,OANDA,through_2018,2005-01-04,2018-12-28,3528,13.731258,23.156191,32.702553,previous
+USDTHB,Yahoo daily,OANDA,2019_on,2019-01-03,2026-11-27,2026,7.018986,24.650512,35.207384,previous
+USDTHB,Yahoo terminal,OANDA,through_2018,,,0,,,,insufficient
+USDTHB,Yahoo terminal,OANDA,2019_on,2024-03-12,2026-11-26,679,30.030053,10.306721,29.490941,same
+USDTWD,Yahoo daily,Fed noon,through_2018,2004-03-24,2018-12-28,3019,14.803852,16.630689,24.684082,previous
+USDTWD,Yahoo daily,Fed noon,2019_on,2019-01-03,2026-12-17,1815,12.541845,17.711324,23.012187,previous
+USDTWD,Yahoo terminal,Fed noon,through_2018,,,0,,,,insufficient
+USDTWD,Yahoo terminal,Fed noon,2019_on,2024-03-12,2026-12-17,616,20.263005,9.438802,16.603265,same
+USDTWD,Yahoo as of,Fed noon,through_2018,,,0,,,,insufficient
+USDTWD,Yahoo as of,Fed noon,2019_on,2024-03-12,2026-12-17,634,20.301451,9.321004,16.666578,same
+USDCNY,direct,cross quorum,through_2018,,,0,,,,insufficient
+USDCNY,direct,cross quorum,2019_on,2025-01-08,2026-12-23,31,11.812311,13.830079,11.952060,previous
+USDINR,direct,cross quorum,through_2018,,,0,,,,insufficient
+USDINR,direct,cross quorum,2019_on,2024-03-15,2026-11-23,181,16.346103,1.076685,15.881107,same
+USDIDR,direct,cross quorum,through_2018,,,0,,,,insufficient
+USDIDR,direct,cross quorum,2019_on,2024-03-14,2026-11-23,36,25.536086,1.160474,19.581349,same
+USDMYR,direct,cross quorum,through_2018,,,0,,,,insufficient
+USDMYR,direct,cross quorum,2019_on,2026-04-06,2026-04-06,1,12.599709,4.646790,17.471310,insufficient
+USDPHP,direct,cross quorum,through_2018,,,0,,,,insufficient
+USDPHP,direct,cross quorum,2019_on,2024-11-19,2026-12-16,195,19.752315,2.977911,18.604732,same
+USDKRW,direct,cross quorum,through_2018,,,0,,,,insufficient
+USDKRW,direct,cross quorum,2019_on,2024-03-13,2026-12-23,660,35.103118,4.138053,33.454017,same
+USDTWD,direct,cross quorum,through_2018,,,0,,,,insufficient
+USDTWD,direct,cross quorum,2019_on,2024-03-13,2026-12-23,672,19.388025,11.077724,21.967214,same

@@ -1,0 +1,13 @@
+{
+  "topic": "C54 | Asian FX after changes to currency rules",
+  "headline": "None of 342 tests cleared a 10% false-discovery cut. Lock-up and cost changes averaged +20.4 bp net in the intended direction on the news day, falling to −2.7 bp without 2006 and 2026.",
+  "n": 23,
+  "base_rate": 0.4444444444444444,
+  "caveat": "Grade B applies to the news day for lock-up and cost rules. Of 23 dates, 15 covered costs. On the 18 dates with controls, 11 covered costs versus 8 for the mean of each date’s prior matches. The news move starts before publication.",
+  "assets": [
+    "FX"
+  ],
+  "as_of": "2026-12-24",
+  "grade": "B",
+  "why_rejected": "Adjusted p was 0.114. Dropping the two strongest years reverses the sign. After the news close the next five sessions averaged −2.0 bp across 24 dates. No grade A."
+}
