@@ -37,11 +37,11 @@ The nominal +20 closures were 27 Jun 2008, 18 Mar 2020 and 1 Mar 2022 by trigger
 | BE +20 | 0/1 · 0/17 · 28/361 | 0/1 · 0/18 · 48/352 |
 | BE +60 | 0/7 · 0/93 · 226/1,121 | 0/7 · 10/94 · 212/914 |
 
-[Exact endpoints and outcomes](../data/t04_paths.csv) · [Formation and run-up legs](../data/t04_formation.csv) · [All closure rates, including half closure, thin dates and chance](../data/t04_odds.csv). For n below 10, the chance column is the binomial probability of that many or more hits above the chosen base, or that few or fewer below it. It is illustrative only given overlapping base dates and small cells. Incomplete paths, including the open December 2026 episode, never count as failures.
+[Exact endpoints and outcomes](../data/t04_paths.csv) · [Formation and run-up legs](../data/t04_formation.csv) · [All closure rates, including half closure, thin dates and chance](../data/t04_odds.csv). For n ≤ 10, the chance column is the binomial probability of that many or more hits above the chosen base, or that few or fewer below it. It is illustrative only given overlapping base dates and small cells. Incomplete paths, including the open December 2026 episode, never count as failures.
 
 ## What the layers changed
 
-Supply proxy = opposite WTI and S&P signs from t−5 to t, where t is the trigger close. Demand proxy = same sign. These labels cannot identify the source of the shock. At +60 within calendar years, nominal gaps closed in 4/14 supply and 5/27 demand episodes against 123/795 wide and 2,304/4,623 all dates. From 2016, that ordering reversed to 1/6 THIN and 2/10 versus 33/363 wide and 1,084/2,081 all dates.
+Supply proxy = opposite WTI and S&P signs from t−5 to t, where t is the trigger close. Demand proxy = same sign. These labels cannot identify the source of the shock. At +60 within calendar years, nominal gaps closed in 4/14 supply and 5/27 demand episodes against 123/795 wide and 2,304/4,623 all dates. From 2016, that ordering reversed to 1/6 THIN and 2/10 THIN versus 33/363 wide and 1,084/2,081 all dates.
 
 For each of 2y, breakeven, CAD, NOK and XLE, take the 60-session standardized change and identify which of WTI and nominal 10y is closer. For BE episodes substitute nominal for BE among the links. On 24 Dec, BE and NOK were closer to oil in the nominal comparison. The other three were closer to the yield. The 5-session signs opposed one another. The seven regime flags at that close were:
 

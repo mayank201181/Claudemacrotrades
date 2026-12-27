@@ -1,0 +1,1059 @@
+asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme,base_rule
+USDINR,all,d0,"Eve close to D0 close, 1 session",0,26,13,0.028067571,5605,2810,0.00027249526,,,,all venue dates
+USDINR,all,d1,"Eve close to D+1 close, 2 sessions",0,26,15,0.070251519,5546,2845,0.011102343,,,,all venue dates
+USDINR,all,d2,"Eve close to D+2 close, 3 sessions",0,26,18,0.12259738,5505,2873,0.019762611,,,,all venue dates
+USDINR,all,next,"D0 close to D+1 close, 1 session",0,26,13,-0.0012888488,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,all,second,"D+1 close to D+2 close, 1 session",0,26,15,0.067338883,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,all,after,"D0 close to D+2 close, 2 sessions",0,26,17,0.086634745,5528,2836,0.011102343,,,,all venue dates
+USDINR,all,run,"First January close to eve close, variable sessions, not caused by the event",0,21,10,-0.21285455,182,104,0.2889179,,,,same calendar anchors
+USDINR,first budget of year,d0,"Eve close to D0 close, 1 session",0,22,10,-0.017561688,5605,2810,0.00027249526,,,,all venue dates
+USDINR,first budget of year,d1,"Eve close to D+1 close, 2 sessions",0,22,11,0.022073303,5546,2845,0.011102343,,,,all venue dates
+USDINR,first budget of year,d2,"Eve close to D+2 close, 3 sessions",0,22,14,0.1193174,5505,2873,0.019762611,,,,all venue dates
+USDINR,first budget of year,next,"D0 close to D+1 close, 1 session",0,22,11,0.014079481,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,first budget of year,second,"D+1 close to D+2 close, 1 session",0,22,12,0.06214014,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,first budget of year,after,"D0 close to D+2 close, 2 sessions",0,22,14,0.10864436,5528,2836,0.011102343,,,,all venue dates
+USDINR,first budget of year,run,"First January close to eve close, variable sessions, not caused by the event",0,18,9,-0.10288172,126,67,0.09716821,,,,same calendar anchors
+USDINR,election year,d0,"Eve close to D0 close, 1 session",0,8,5,0.15550887,5605,2810,0.00027249526,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.36621222,all venue dates
+USDINR,election year,d1,"Eve close to D+1 close, 2 sessions",0,8,7,0.32821998,5546,2845,0.011102343,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.041216311,all venue dates
+USDINR,election year,d2,"Eve close to D+2 close, 3 sessions",0,8,8,0.46546469,5505,2873,0.019762611,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.005503341,all venue dates
+USDINR,election year,next,"D0 close to D+1 close, 1 session",0,8,5,0.06182691,5569,2786,3.1703578e-05,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.36387061,all venue dates
+USDINR,election year,second,"D+1 close to D+2 close, 1 session",0,8,6,0.12970221,5547,2777,5.6412807e-05,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.14536097,all venue dates
+USDINR,election year,after,"D0 close to D+2 close, 2 sessions",0,8,7,0.29856679,5528,2836,0.011102343,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.041237324,all venue dates
+USDINR,election year,run,"First January close to eve close, variable sessions, not caused by the event",0,6,2,-0.42096817,110,66,0.322758,THIN,2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.1792,same calendar anchors
+USDINR,no election,d0,"Eve close to D0 close, 1 session",0,18,8,-0.017561688,5605,2810,0.00027249526,,,,all venue dates
+USDINR,no election,d1,"Eve close to D+1 close, 2 sessions",0,18,8,-0.084146253,5546,2845,0.011102343,,,,all venue dates
+USDINR,no election,d2,"Eve close to D+2 close, 3 sessions",0,18,10,0.089325066,5505,2873,0.019762611,,,,all venue dates
+USDINR,no election,next,"D0 close to D+1 close, 1 session",0,18,8,-0.017457906,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,no election,second,"D+1 close to D+2 close, 1 session",0,18,9,0.02687627,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,no election,after,"D0 close to D+2 close, 2 sessions",0,18,10,0.065359648,5528,2836,0.011102343,,,,all venue dates
+USDINR,no election,run,"First January close to eve close, variable sessions, not caused by the event",0,15,8,0.0070911121,90,48,0.15262594,,,,same calendar anchors
+USDINR,interim,d0,"Eve close to D0 close, 1 session",0,4,2,0.083345239,5605,2810,0.00027249526,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.68549018,all venue dates
+USDINR,interim,d1,"Eve close to D+1 close, 2 sessions",0,4,3,0.63027955,5546,2845,0.011102343,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.33222184,all venue dates
+USDINR,interim,d2,"Eve close to D+2 close, 3 sessions",0,4,4,0.60603977,5505,2873,0.019762611,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.074184506,all venue dates
+USDINR,interim,next,"D0 close to D+1 close, 1 session",0,4,3,0.57403969,5569,2786,3.1703578e-05,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.31290413,all venue dates
+USDINR,interim,second,"D+1 close to D+2 close, 1 session",0,4,3,0.18152232,5547,2777,5.6412807e-05,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.31344705,all venue dates
+USDINR,interim,after,"D0 close to D+2 close, 2 sessions",0,4,4,0.55023281,5528,2836,0.011102343,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.069271209,all venue dates
+USDINR,interim,run,"First January close to eve close, variable sessions, not caused by the event",0,3,1,-0.32393945,54,29,0.084338679,THIN,2014-02-17 2019-02-01 2024-02-01,0.44454605,same calendar anchors
+USDINR,post-election July,d0,"Eve close to D0 close, 1 session",0,4,3,0.39830209,5605,2810,0.00027249526,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.31450982,all venue dates
+USDINR,post-election July,d1,"Eve close to D+1 close, 2 sessions",0,4,4,0.23618466,5546,2845,0.011102343,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.069248381,all venue dates
+USDINR,post-election July,d2,"Eve close to D+2 close, 3 sessions",0,4,4,0.30041649,5505,2873,0.019762611,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.074184506,all venue dates
+USDINR,post-election July,next,"D0 close to D+1 close, 1 session",0,4,2,-0.17144632,5569,2786,3.1703578e-05,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.68709587,all venue dates
+USDINR,post-election July,second,"D+1 close to D+2 close, 1 session",0,4,3,0.074643955,5547,2777,5.6412807e-05,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.31344705,all venue dates
+USDINR,post-election July,after,"D0 close to D+2 close, 2 sessions",0,4,3,0.064035197,5528,2836,0.011102343,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.33228686,all venue dates
+USDINR,post-election July,run,"First January close to eve close, variable sessions, not caused by the event",0,3,1,-2.3819901,56,37,0.72402336,THIN,2014-07-10 2019-07-05 2024-07-23,0.26723078,same calendar anchors
+USDINR,1 Feb,d0,"Eve close to D0 close, 1 session",0,10,5,0.03105381,5605,2810,0.00027249526,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.61974954,all venue dates
+USDINR,1 Feb,d1,"Eve close to D+1 close, 2 sessions",0,10,5,0.081996435,5546,2845,0.011102343,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.59071266,all venue dates
+USDINR,1 Feb,d2,"Eve close to D+2 close, 3 sessions",0,10,7,0.089325066,5505,2873,0.019762611,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.21013903,all venue dates
+USDINR,1 Feb,next,"D0 close to D+1 close, 1 session",0,10,4,-0.073253594,5569,2786,3.1703578e-05,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.37629045,all venue dates
+USDINR,1 Feb,second,"D+1 close to D+2 close, 1 session",0,10,6,0.10163554,5547,2777,5.6412807e-05,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.37850688,all venue dates
+USDINR,1 Feb,after,"D0 close to D+2 close, 2 sessions",0,10,6,0.10864436,5528,2836,0.011102343,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.40939378,all venue dates
+USDINR,1 Feb,run,"First January close to eve close, variable sessions, not caused by the event",0,10,6,0.060884544,18,10,0.060884544,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.51885646,same calendar anchors
+USDINR,pre-2017 first budget,d0,"Eve close to D0 close, 1 session",0,12,5,-0.12829822,5605,2810,0.00027249526,,,,all venue dates
+USDINR,pre-2017 first budget,d1,"Eve close to D+1 close, 2 sessions",0,12,6,-0.061550834,5546,2845,0.011102343,,,,all venue dates
+USDINR,pre-2017 first budget,d2,"Eve close to D+2 close, 3 sessions",0,12,7,0.14236536,5505,2873,0.019762611,,,,all venue dates
+USDINR,pre-2017 first budget,next,"D0 close to D+1 close, 1 session",0,12,7,0.094168428,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,pre-2017 first budget,second,"D+1 close to D+2 close, 1 session",0,12,6,0.02687627,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,pre-2017 first budget,after,"D0 close to D+2 close, 2 sessions",0,12,8,0.30081013,5528,2836,0.011102343,,,,all venue dates
+USDINR,pre-2017 first budget,run,"First January close to eve close, variable sessions, not caused by the event",0,8,3,-0.68975989,108,57,0.09716821,THIN,2005-02-28 2006-02-28 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.30438464,same calendar anchors
+USDINR,weekend budget,d0,"Eve close to D0 close, 1 session",0,4,2,0.099382568,5605,2810,0.00027249526,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.68549018,all venue dates
+USDINR,weekend budget,d1,"Eve close to D+1 close, 2 sessions",0,4,2,-0.019615545,5546,2845,0.011102343,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.66777816,all venue dates
+USDINR,weekend budget,d2,"Eve close to D+2 close, 3 sessions",0,4,2,0.19306786,5505,2873,0.019762611,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.65396917,all venue dates
+USDINR,weekend budget,next,"D0 close to D+1 close, 1 session",0,4,1,-0.11896918,5569,2786,3.1703578e-05,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.31209609,all venue dates
+USDINR,weekend budget,second,"D+1 close to D+2 close, 1 session",0,4,3,0.31389382,5547,2777,5.6412807e-05,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.31344705,all venue dates
+USDINR,weekend budget,after,"D0 close to D+2 close, 2 sessions",0,4,2,0.0087013358,5528,2836,0.011102343,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.66771314,all venue dates
+USDINR,weekend budget,run,"First January close to eve close, variable sessions, not caused by the event",0,4,3,0.491666,36,20,0.22746714,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.40009145,same calendar anchors
+USDINR,weekday budget,d0,"Eve close to D0 close, 1 session",0,22,11,0.012977456,5605,2810,0.00027249526,,,,all venue dates
+USDINR,weekday budget,d1,"Eve close to D+1 close, 2 sessions",0,22,13,0.070251519,5546,2845,0.011102343,,,,all venue dates
+USDINR,weekday budget,d2,"Eve close to D+2 close, 3 sessions",0,22,16,0.12259738,5505,2873,0.019762611,,,,all venue dates
+USDINR,weekday budget,next,"D0 close to D+1 close, 1 session",0,22,12,0.027546401,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,weekday budget,second,"D+1 close to D+2 close, 1 session",0,22,12,0.059080865,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,weekday budget,after,"D0 close to D+2 close, 2 sessions",0,22,15,0.086634745,5528,2836,0.011102343,,,,all venue dates
+USDINR,weekday budget,run,"First January close to eve close, variable sessions, not caused by the event",0,17,7,-0.32393945,182,104,0.2889179,,,,same calendar anchors
+USDINR,FPI total in,d0,"Eve close to D0 close, 1 session",0,14,7,0.028067571,5605,2810,0.00027249526,,,,all venue dates
+USDINR,FPI total in,d1,"Eve close to D+1 close, 2 sessions",0,14,9,0.12268211,5546,2845,0.011102343,,,,all venue dates
+USDINR,FPI total in,d2,"Eve close to D+2 close, 3 sessions",0,14,10,0.14373974,5505,2873,0.019762611,,,,all venue dates
+USDINR,FPI total in,next,"D0 close to D+1 close, 1 session",0,14,8,0.027546401,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,FPI total in,second,"D+1 close to D+2 close, 1 session",0,14,7,0.032075012,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,FPI total in,after,"D0 close to D+2 close, 2 sessions",0,14,9,0.07289503,5528,2836,0.011102343,,,,all venue dates
+USDINR,FPI total in,run,"First January close to eve close, variable sessions, not caused by the event",0,12,4,-0.68975989,146,83,0.2889179,,,,same calendar anchors
+USDINR,FPI total out,d0,"Eve close to D0 close, 1 session",0,12,6,0.015963695,5605,2810,0.00027249526,,,,all venue dates
+USDINR,FPI total out,d1,"Eve close to D+1 close, 2 sessions",0,12,6,0.022073303,5546,2845,0.011102343,,,,all venue dates
+USDINR,FPI total out,d2,"Eve close to D+2 close, 3 sessions",0,12,8,0.1193174,5505,2873,0.019762611,,,,all venue dates
+USDINR,FPI total out,next,"D0 close to D+1 close, 1 session",0,12,5,-0.034341735,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,FPI total out,second,"D+1 close to D+2 close, 1 session",0,12,8,0.10469651,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,FPI total out,after,"D0 close to D+2 close, 2 sessions",0,12,8,0.12140136,5528,2836,0.011102343,,,,all venue dates
+USDINR,FPI total out,run,"First January close to eve close, variable sessions, not caused by the event",0,9,6,0.58580147,72,41,0.22746714,THIN,2005-02-28 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.40731337,same calendar anchors
+USDINR,FPI equity in,d0,"Eve close to D0 close, 1 session",0,14,8,0.12992171,5605,2810,0.00027249526,,,,all venue dates
+USDINR,FPI equity in,d1,"Eve close to D+1 close, 2 sessions",0,14,10,0.12268211,5546,2845,0.011102343,,,,all venue dates
+USDINR,FPI equity in,d2,"Eve close to D+2 close, 3 sessions",0,14,11,0.14373974,5505,2873,0.019762611,,,,all venue dates
+USDINR,FPI equity in,next,"D0 close to D+1 close, 1 session",0,14,7,-0.0012888488,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,FPI equity in,second,"D+1 close to D+2 close, 1 session",0,14,9,0.067338883,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,FPI equity in,after,"D0 close to D+2 close, 2 sessions",0,14,10,0.07289503,5528,2836,0.011102343,,,,all venue dates
+USDINR,FPI equity in,run,"First January close to eve close, variable sessions, not caused by the event",0,12,4,-0.68975989,128,74,0.2889179,,,,same calendar anchors
+USDINR,FPI equity out,d0,"Eve close to D0 close, 1 session",0,12,5,-0.059186172,5605,2810,0.00027249526,,,,all venue dates
+USDINR,FPI equity out,d1,"Eve close to D+1 close, 2 sessions",0,12,5,-0.083810366,5546,2845,0.011102343,,,,all venue dates
+USDINR,FPI equity out,d2,"Eve close to D+2 close, 3 sessions",0,12,7,0.062208948,5505,2873,0.019762611,,,,all venue dates
+USDINR,FPI equity out,next,"D0 close to D+1 close, 1 session",0,12,6,-0.016638078,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,FPI equity out,second,"D+1 close to D+2 close, 1 session",0,12,6,0.066371674,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,FPI equity out,after,"D0 close to D+2 close, 2 sessions",0,12,7,0.12140136,5528,2836,0.011102343,,,,all venue dates
+USDINR,FPI equity out,run,"First January close to eve close, variable sessions, not caused by the event",0,9,6,0.97624088,90,50,0.22746714,THIN,2011-02-28 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.37431068,same calendar anchors
+USDINR,borrowing above,d0,"Eve close to D0 close, 1 session",0,0,0,,5605,2810,0.00027249526,,,,all venue dates
+USDINR,borrowing above,d1,"Eve close to D+1 close, 2 sessions",0,0,0,,5546,2845,0.011102343,,,,all venue dates
+USDINR,borrowing above,d2,"Eve close to D+2 close, 3 sessions",0,0,0,,5505,2873,0.019762611,,,,all venue dates
+USDINR,borrowing above,next,"D0 close to D+1 close, 1 session",0,0,0,,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,borrowing above,second,"D+1 close to D+2 close, 1 session",0,0,0,,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,borrowing above,after,"D0 close to D+2 close, 2 sessions",0,0,0,,5528,2836,0.011102343,,,,all venue dates
+USDINR,borrowing above,run,"First January close to eve close, variable sessions, not caused by the event",0,0,0,,0,0,,,,,same calendar anchors
+USDINR,borrowing below,d0,"Eve close to D0 close, 1 session",0,1,0,-0.08572054,5605,2810,0.00027249526,THIN,2024-02-01,0.49866191,all venue dates
+USDINR,borrowing below,d1,"Eve close to D+1 close, 2 sessions",0,1,0,-0.16709862,5546,2845,0.011102343,THIN,2024-02-01,0.48701767,all venue dates
+USDINR,borrowing below,d2,"Eve close to D+2 close, 3 sessions",0,1,1,0.007006095,5505,2873,0.019762611,THIN,2024-02-01,0.52188919,all venue dates
+USDINR,borrowing below,next,"D0 close to D+1 close, 1 session",0,1,0,-0.081447893,5569,2786,3.1703578e-05,THIN,2024-02-01,0.49973065,all venue dates
+USDINR,borrowing below,second,"D+1 close to D+2 close, 1 session",0,1,1,0.17439612,5547,2777,5.6412807e-05,THIN,2024-02-01,0.50063097,all venue dates
+USDINR,borrowing below,after,"D0 close to D+2 close, 2 sessions",0,1,1,0.092806189,5528,2836,0.011102343,THIN,2024-02-01,0.5130246,all venue dates
+USDINR,borrowing below,run,"First January close to eve close, variable sessions, not caused by the event",0,1,0,-0.32393945,18,10,0.060884544,THIN,2024-02-01,0.44444444,same calendar anchors
+USDINR,borrowing unknown,d0,"Eve close to D0 close, 1 session",0,25,13,0.058606715,5605,2810,0.00027249526,,,,all venue dates
+USDINR,borrowing unknown,d1,"Eve close to D+1 close, 2 sessions",0,25,15,0.080849231,5546,2845,0.011102343,,,,all venue dates
+USDINR,borrowing unknown,d2,"Eve close to D+2 close, 3 sessions",0,25,17,0.12397176,5505,2873,0.019762611,,,,all venue dates
+USDINR,borrowing unknown,next,"D0 close to D+1 close, 1 session",0,25,13,0.0010464785,5569,2786,3.1703578e-05,,,,all venue dates
+USDINR,borrowing unknown,second,"D+1 close to D+2 close, 1 session",0,25,14,0.064279607,5547,2777,5.6412807e-05,,,,all venue dates
+USDINR,borrowing unknown,after,"D0 close to D+2 close, 2 sessions",0,25,16,0.080463301,5528,2836,0.011102343,,,,all venue dates
+USDINR,borrowing unknown,run,"First January close to eve close, variable sessions, not caused by the event",0,20,10,-0.10288172,182,104,0.2889179,,,,same calendar anchors
+USDINR,all above 0.1%,d2,"Eve close to D+2 close, 3 sessions",0.1,26,15,0.12259738,5505,2314,0.019762611,,,,all venue dates
+USDINR,election year above 0.1%,d2,"Eve close to D+2 close, 3 sessions",0.1,8,6,0.46546469,5505,2314,0.019762611,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.063622873,all venue dates
+USDINR,no election above 0.1%,d2,"Eve close to D+2 close, 3 sessions",0.1,18,9,0.089325066,5505,2314,0.019762611,,,,all venue dates
+USDINR,week > 0,d0,"Eve close to D0 close, 1 session",0,12,5,-0.017561688,2927,1420,-0.0065557017,,,,all venue dates matching state
+USDINR,week > 0,d1,"Eve close to D+1 close, 2 sessions",0,12,5,-0.10481765,2902,1468,0.0028117405,,,,all venue dates matching state
+USDINR,week > 0,d2,"Eve close to D+2 close, 3 sessions",0,12,6,-0.10994745,2882,1511,0.021762466,,,,all venue dates matching state
+USDINR,week > 0,next,"D0 close to D+1 close, 1 session",0,12,5,-0.12909804,2902,1455,0.00032928261,,,,all venue dates matching state
+USDINR,week > 0,second,"D+1 close to D+2 close, 1 session",0,12,6,0.032075012,2885,1473,0.0042381661,,,,all venue dates matching state
+USDINR,week > 0,after,"D0 close to D+2 close, 2 sessions",0,12,5,-0.18799384,2882,1492,0.012815719,,,,all venue dates matching state
+USDINR,week <= 0,d0,"Eve close to D0 close, 1 session",0,14,8,0.22682386,2574,1333,0.0063531588,,,,all venue dates matching state
+USDINR,week <= 0,d1,"Eve close to D+1 close, 2 sessions",0,14,10,0.21740099,2548,1327,0.019349962,,,,all venue dates matching state
+USDINR,week <= 0,d2,"Eve close to D+2 close, 3 sessions",0,14,12,0.5887553,2533,1317,0.017430279,,,,all venue dates matching state
+USDINR,week <= 0,next,"D0 close to D+1 close, 1 session",0,14,8,0.088326833,2548,1268,-0.00033707168,,,,all venue dates matching state
+USDINR,week <= 0,second,"D+1 close to D+2 close, 1 session",0,14,9,0.10163554,2538,1232,-0.0069495214,,,,all venue dates matching state
+USDINR,week <= 0,after,"D0 close to D+2 close, 2 sessions",0,14,12,0.51274218,2533,1282,0.0064368781,,,,all venue dates matching state
+USDINR,month > 0,d0,"Eve close to D0 close, 1 session",0,16,9,0.061592954,2887,1449,0.00047250731,,,,all venue dates matching state
+USDINR,month > 0,d1,"Eve close to D+1 close, 2 sessions",0,16,9,0.16228684,2872,1466,0.0071785808,,,,all venue dates matching state
+USDINR,month > 0,d2,"Eve close to D+2 close, 3 sessions",0,16,11,0.33437037,2861,1483,0.0149575,,,,all venue dates matching state
+USDINR,month > 0,next,"D0 close to D+1 close, 1 session",0,16,10,0.042914731,2872,1449,0.0016898083,,,,all venue dates matching state
+USDINR,month > 0,second,"D+1 close to D+2 close, 1 session",0,16,9,0.067338883,2864,1456,0.0030162782,,,,all venue dates matching state
+USDINR,month > 0,after,"D0 close to D+2 close, 2 sessions",0,16,11,0.13723953,2861,1472,0.01085273,,,,all venue dates matching state
+USDINR,month <= 0,d0,"Eve close to D0 close, 1 session",0,10,4,-0.037179389,2346,1184,0.00086763495,THIN,2005-02-28 2007-02-28 2009-02-16 2011-02-28 2015-02-28 2017-02-01 2019-07-05 2021-02-01 2023-02-01 2024-02-01,0.36546965,all venue dates matching state
+USDINR,month <= 0,d1,"Eve close to D+1 close, 2 sessions",0,10,6,0.062758977,2314,1200,0.020048177,THIN,2005-02-28 2007-02-28 2009-02-16 2011-02-28 2015-02-28 2017-02-01 2019-07-05 2021-02-01 2023-02-01 2024-02-01,0.42344693,all venue dates matching state
+USDINR,month <= 0,d2,"Eve close to D+2 close, 3 sessions",0,10,7,0.041124411,2294,1221,0.028039985,THIN,2005-02-28 2007-02-28 2009-02-16 2011-02-28 2015-02-28 2017-02-01 2019-07-05 2021-02-01 2023-02-01 2024-02-01,0.22989054,all venue dates matching state
+USDINR,month <= 0,next,"D0 close to D+1 close, 1 session",0,10,3,-0.056369765,2314,1156,-6.7808837e-06,THIN,2005-02-28 2007-02-28 2009-02-16 2011-02-28 2015-02-28 2017-02-01 2019-07-05 2021-02-01 2023-02-01 2024-02-01,0.17258492,all venue dates matching state
+USDINR,month <= 0,second,"D+1 close to D+2 close, 1 session",0,10,6,0.065201108,2295,1135,-0.0014912871,THIN,2005-02-28 2007-02-28 2009-02-16 2011-02-28 2015-02-28 2017-02-01 2019-07-05 2021-02-01 2023-02-01 2024-02-01,0.36362443,all venue dates matching state
+USDINR,month <= 0,after,"D0 close to D+2 close, 2 sessions",0,10,6,0.056499814,2294,1179,0.015153796,THIN,2005-02-28 2007-02-28 2009-02-16 2011-02-28 2015-02-28 2017-02-01 2019-07-05 2021-02-01 2023-02-01 2024-02-01,0.41172433,all venue dates matching state
+USDINR,ma50 > 0,d0,"Eve close to D0 close, 1 session",0,9,4,-0.002471574,2859,1429,0,THIN,2005-02-28 2012-03-16 2014-07-10 2016-02-29 2019-02-01 2020-02-01 2024-07-23 2025-02-01 2026-02-01,0.50043038,all venue dates matching state
+USDINR,ma50 > 0,d1,"Eve close to D+1 close, 2 sessions",0,9,4,-0.16777039,2837,1456,0.0086522012,THIN,2005-02-28 2012-03-16 2014-07-10 2016-02-29 2019-02-01 2020-02-01 2024-07-23 2025-02-01 2026-02-01,0.46750116,all venue dates matching state
+USDINR,ma50 > 0,d2,"Eve close to D+2 close, 3 sessions",0,9,5,0.12397176,2820,1470,0.01838715,THIN,2005-02-28 2012-03-16 2014-07-10 2016-02-29 2019-02-01 2020-02-01 2024-07-23 2025-02-01 2026-02-01,0.55223416,all venue dates matching state
+USDINR,ma50 > 0,next,"D0 close to D+1 close, 1 session",0,9,4,-0.0036241761,2837,1420,5.6412807e-05,THIN,2005-02-28 2012-03-16 2014-07-10 2016-02-29 2019-02-01 2020-02-01 2024-07-23 2025-02-01 2026-02-01,0.49869884,all venue dates matching state
+USDINR,ma50 > 0,second,"D+1 close to D+2 close, 1 session",0,9,6,0.064279607,2822,1413,6.2079334e-05,THIN,2005-02-28 2012-03-16 2014-07-10 2016-02-29 2019-02-01 2020-02-01 2024-07-23 2025-02-01 2026-02-01,0.25530351,all venue dates matching state
+USDINR,ma50 > 0,after,"D0 close to D+2 close, 2 sessions",0,9,5,0.050255994,2820,1457,0.011226937,THIN,2005-02-28 2012-03-16 2014-07-10 2016-02-29 2019-02-01 2020-02-01 2024-07-23 2025-02-01 2026-02-01,0.54095492,all venue dates matching state
+USDINR,ma50 <= 0,d0,"Eve close to D0 close, 1 session",0,11,5,-0.032651803,1977,1002,0.0037506595,,,,all venue dates matching state
+USDINR,ma50 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,11,7,0.16451499,1953,1006,0.018405475,,,,all venue dates matching state
+USDINR,ma50 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,11,9,0.1174118,1940,1023,0.023191642,,,,all venue dates matching state
+USDINR,ma50 <= 0,next,"D0 close to D+1 close, 1 session",0,11,5,-0.031291636,1953,982,0.00058809496,,,,all venue dates matching state
+USDINR,ma50 <= 0,second,"D+1 close to D+2 close, 1 session",0,11,6,0.070398158,1941,973,0.00031107508,,,,all venue dates matching state
+USDINR,ma50 <= 0,after,"D0 close to D+2 close, 2 sessions",0,11,8,0.12448253,1940,987,0.0096970916,,,,all venue dates matching state
+USDINR,ma200 > 0,d0,"Eve close to D0 close, 1 session",0,12,5,-0.017561688,2674,1355,0.0020061253,,,,all venue dates matching state
+USDINR,ma200 > 0,d1,"Eve close to D+1 close, 2 sessions",0,12,6,0.029565846,2652,1396,0.016370779,,,,all venue dates matching state
+USDINR,ma200 > 0,d2,"Eve close to D+2 close, 3 sessions",0,12,8,0.12069178,2641,1409,0.026295097,,,,all venue dates matching state
+USDINR,ma200 > 0,next,"D0 close to D+1 close, 1 session",0,12,5,-0.048175465,2652,1348,0.0028250785,,,,all venue dates matching state
+USDINR,ma200 > 0,second,"D+1 close to D+2 close, 1 session",0,12,8,0.15363453,2641,1350,0.0036556767,,,,all venue dates matching state
+USDINR,ma200 > 0,after,"D0 close to D+2 close, 2 sessions",0,12,8,0.12140136,2641,1395,0.016667762,,,,all venue dates matching state
+USDINR,ma200 <= 0,d0,"Eve close to D0 close, 1 session",0,7,4,0.33151706,997,497,-7.8493823e-06,THIN,2005-02-28 2011-02-28 2013-02-28 2014-07-10 2018-02-01 2019-07-05 2021-02-01,0.49670891,all venue dates matching state
+USDINR,ma200 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,7,5,0.16451499,990,508,0.012342594,THIN,2005-02-28 2011-02-28 2013-02-28 2014-07-10 2018-02-01 2019-07-05 2021-02-01,0.24866651,all venue dates matching state
+USDINR,ma200 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,7,5,0.061238332,985,506,0.010326211,THIN,2005-02-28 2011-02-28 2013-02-28 2014-07-10 2018-02-01 2019-07-05 2021-02-01,0.24965849,all venue dates matching state
+USDINR,ma200 <= 0,next,"D0 close to D+1 close, 1 session",0,7,3,-0.0036241761,990,483,-0.0048292973,THIN,2005-02-28 2011-02-28 2013-02-28 2014-07-10 2018-02-01 2019-07-05 2021-02-01,0.52649957,all venue dates matching state
+USDINR,ma200 <= 0,second,"D+1 close to D+2 close, 1 session",0,7,3,-0.00012958369,985,476,-0.0052707552,THIN,2005-02-28 2011-02-28 2013-02-28 2014-07-10 2018-02-01 2019-07-05 2021-02-01,0.5366023,all venue dates matching state
+USDINR,ma200 <= 0,after,"D0 close to D+2 close, 2 sessions",0,7,4,0.050255994,985,501,0.010741982,THIN,2005-02-28 2011-02-28 2013-02-28 2014-07-10 2018-02-01 2019-07-05 2021-02-01,0.51887128,all venue dates matching state
+USDINR,y2w > 0,d0,"Eve close to D0 close, 1 session",0,11,4,-0.08572054,2690,1381,0.004670069,,,,all venue dates matching state
+USDINR,y2w > 0,d1,"Eve close to D+1 close, 2 sessions",0,11,4,-0.16709862,2653,1409,0.024694704,,,,all venue dates matching state
+USDINR,y2w > 0,d2,"Eve close to D+2 close, 3 sessions",0,11,7,0.1174118,2629,1426,0.039032212,,,,all venue dates matching state
+USDINR,y2w > 0,next,"D0 close to D+1 close, 1 session",0,11,5,-0.0036241761,2664,1385,0.0061130268,,,,all venue dates matching state
+USDINR,y2w > 0,second,"D+1 close to D+2 close, 1 session",0,11,8,0.070398158,2652,1373,0.0055014699,,,,all venue dates matching state
+USDINR,y2w > 0,after,"D0 close to D+2 close, 2 sessions",0,11,8,0.080463301,2640,1398,0.022410777,,,,all venue dates matching state
+USDINR,y2w <= 0,d0,"Eve close to D0 close, 1 session",0,15,9,0.23826569,2909,1427,-0.0037072831,,,,all venue dates matching state
+USDINR,y2w <= 0,d1,"Eve close to D+1 close, 2 sessions",0,15,11,0.1698821,2887,1434,-0.0020724486,,,,all venue dates matching state
+USDINR,y2w <= 0,d2,"Eve close to D+2 close, 3 sessions",0,15,11,0.45406816,2870,1444,0.0032965346,,,,all venue dates matching state
+USDINR,y2w <= 0,next,"D0 close to D+1 close, 1 session",0,15,8,0.031783139,2899,1399,-0.0069291439,,,,all venue dates matching state
+USDINR,y2w <= 0,second,"D+1 close to D+2 close, 1 session",0,15,7,-0.00012958369,2889,1401,-0.0068020782,,,,all venue dates matching state
+USDINR,y2w <= 0,after,"D0 close to D+2 close, 2 sessions",0,15,9,0.35224608,2882,1435,-0.00034435148,,,,all venue dates matching state
+USDINR,y2m > 0,d0,"Eve close to D0 close, 1 session",0,13,6,-0.08572054,2819,1449,0.0056011949,,,,all venue dates matching state
+USDINR,y2m > 0,d1,"Eve close to D+1 close, 2 sessions",0,13,5,-0.16709862,2781,1467,0.022380869,,,,all venue dates matching state
+USDINR,y2m > 0,d2,"Eve close to D+2 close, 3 sessions",0,13,8,0.16350772,2754,1490,0.036679569,,,,all venue dates matching state
+USDINR,y2m > 0,next,"D0 close to D+1 close, 1 session",0,13,5,-0.031291636,2795,1439,0.0059911876,,,,all venue dates matching state
+USDINR,y2m > 0,second,"D+1 close to D+2 close, 1 session",0,13,10,0.17439612,2781,1433,0.0063459035,,,,all venue dates matching state
+USDINR,y2m > 0,after,"D0 close to D+2 close, 2 sessions",0,13,9,0.092806189,2768,1464,0.023614366,,,,all venue dates matching state
+USDINR,y2m <= 0,d0,"Eve close to D0 close, 1 session",0,13,7,0.058606715,2764,1354,-0.0052451034,,,,all venue dates matching state
+USDINR,y2m <= 0,d1,"Eve close to D+1 close, 2 sessions",0,13,10,0.16451499,2743,1369,-4.4795849e-05,,,,all venue dates matching state
+USDINR,y2m <= 0,d2,"Eve close to D+2 close, 3 sessions",0,13,10,0.121223,2729,1372,0.0018875157,,,,all venue dates matching state
+USDINR,y2m <= 0,next,"D0 close to D+1 close, 1 session",0,13,8,0.031783139,2752,1339,-0.0061533432,,,,all venue dates matching state
+USDINR,y2m <= 0,second,"D+1 close to D+2 close, 1 session",0,13,5,-0.08881822,2744,1335,-0.0062671214,,,,all venue dates matching state
+USDINR,y2m <= 0,after,"D0 close to D+2 close, 2 sessions",0,13,8,0.065326758,2738,1362,-0.0012301974,,,,all venue dates matching state
+USDINR,rv > 1,d0,"Eve close to D0 close, 1 session",0,2,2,0.30612957,1639,833,0.0030276663,THIN,2022-02-01 2025-02-01,0.25830457,all venue dates matching state
+USDINR,rv > 1,d1,"Eve close to D+1 close, 2 sessions",0,2,1,0.28955752,1628,832,0.0087788127,THIN,2022-02-01 2025-02-01,0.73882124,all venue dates matching state
+USDINR,rv > 1,d2,"Eve close to D+2 close, 3 sessions",0,2,2,0.5582639,1622,860,0.027204838,THIN,2022-02-01 2025-02-01,0.28112224,all venue dates matching state
+USDINR,rv > 1,next,"D0 close to D+1 close, 1 session",0,2,1,-0.016638078,1628,823,0.0021474873,THIN,2022-02-01 2025-02-01,0.74444118,all venue dates matching state
+USDINR,rv > 1,second,"D+1 close to D+2 close, 1 session",0,2,2,0.26777847,1622,832,0.0040114006,THIN,2022-02-01 2025-02-01,0.2631146,all venue dates matching state
+USDINR,rv > 1,after,"D0 close to D+2 close, 2 sessions",0,2,2,0.2511213,1622,845,0.015068738,THIN,2022-02-01 2025-02-01,0.27140117,all venue dates matching state
+USDINR,rv <= 1,d0,"Eve close to D0 close, 1 session",0,14,6,-0.017561688,1838,918,-2.8561925e-06,,,,all venue dates matching state
+USDINR,rv <= 1,d1,"Eve close to D+1 close, 2 sessions",0,14,9,0.12268211,1822,971,0.019870582,,,,all venue dates matching state
+USDINR,rv <= 1,d2,"Eve close to D+2 close, 3 sessions",0,14,10,0.089325066,1814,960,0.020659724,,,,all venue dates matching state
+USDINR,rv <= 1,next,"D0 close to D+1 close, 1 session",0,14,6,-0.056369765,1822,908,-4.3598818e-05,,,,all venue dates matching state
+USDINR,rv <= 1,second,"D+1 close to D+2 close, 1 session",0,14,8,0.067338883,1814,894,-0.0029014998,,,,all venue dates matching state
+USDINR,rv <= 1,after,"D0 close to D+2 close, 2 sessions",0,14,8,0.064035197,1814,951,0.015965963,,,,all venue dates matching state
+USDINR,Feb 1 before 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,8,4,-0.69790721,18,10,0.060884544,THIN,2005-02-01 2006-02-01 2011-02-01 2012-02-01 2013-02-01 2014-02-01 2015-02-01 2016-02-01,0.51005269,all 1 February anchors
+USDINR,Feb 1 since 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,10,6,0.060884544,18,10,0.060884544,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.51885646,all 1 February anchors
+USDINR,Feb 1 before 2017,d0,"Eve close to D0 close, 1 session",0,12,3,-0.12071734,22,8,-0.068552714,,,,all 1 February anchors
+USDINR,Feb 1 since 2017,d0,"Eve close to D0 close, 1 session",0,10,5,0.03105381,22,8,-0.068552714,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.27915369,all 1 February anchors
+USDINR,Feb 1 before 2017,d1,"Eve close to D+1 close, 2 sessions",0,12,5,-0.1865732,22,10,-0.083066156,,,,all 1 February anchors
+USDINR,Feb 1 since 2017,d1,"Eve close to D+1 close, 2 sessions",0,10,5,0.081996435,22,10,-0.083066156,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.50740834,all 1 February anchors
+USDINR,Feb 1 before 2017,d2,"Eve close to D+2 close, 3 sessions",0,12,3,-0.2076951,22,10,-0.09005842,,,,all 1 February anchors
+USDINR,Feb 1 since 2017,d2,"Eve close to D+2 close, 3 sessions",0,10,7,0.089325066,22,10,-0.09005842,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.10736477,all 1 February anchors
+India10y,all,d0,"Eve close to D0 close, 1 session",0,26,17,3,5506,2717,0,,,,all venue dates
+India10y,all,d1,"Eve close to D+1 close, 2 sessions",0,26,15,3.35,5462,2688,0,,,,all venue dates
+India10y,all,d2,"Eve close to D+2 close, 3 sessions",0,26,14,2.05,5440,2695,0,,,,all venue dates
+India10y,all,next,"D0 close to D+1 close, 1 session",0,26,16,0.2,5462,2693,0,,,,all venue dates
+India10y,all,second,"D+1 close to D+2 close, 1 session",0,26,13,-0.35,5440,2682,0,,,,all venue dates
+India10y,all,after,"D0 close to D+2 close, 2 sessions",0,26,11,0,5440,2676,0,,,,all venue dates
+India10y,all,run,"First January close to eve close, variable sessions, not caused by the event",0,26,15,2.8,242,138,6.8,,,,same calendar anchors
+India10y,first budget of year,d0,"Eve close to D0 close, 1 session",0,22,14,3.15,5506,2717,0,,,,all venue dates
+India10y,first budget of year,d1,"Eve close to D+1 close, 2 sessions",0,22,13,3.35,5462,2688,0,,,,all venue dates
+India10y,first budget of year,d2,"Eve close to D+2 close, 3 sessions",0,22,12,2.05,5440,2695,0,,,,all venue dates
+India10y,first budget of year,next,"D0 close to D+1 close, 1 session",0,22,14,0.4,5462,2693,0,,,,all venue dates
+India10y,first budget of year,second,"D+1 close to D+2 close, 1 session",0,22,11,-0.35,5440,2682,0,,,,all venue dates
+India10y,first budget of year,after,"D0 close to D+2 close, 2 sessions",0,22,10,0,5440,2676,0,,,,all venue dates
+India10y,first budget of year,run,"First January close to eve close, variable sessions, not caused by the event",0,22,14,5.15,154,93,6.8,,,,same calendar anchors
+India10y,election year,d0,"Eve close to D0 close, 1 session",0,8,5,2.05,5506,2717,0,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.34907461,all venue dates
+India10y,election year,d1,"Eve close to D+1 close, 2 sessions",0,8,4,1.85,5462,2688,0,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.61936624,all venue dates
+India10y,election year,d2,"Eve close to D+2 close, 3 sessions",0,8,4,1.45,5440,2695,0,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.62662056,all venue dates
+India10y,election year,next,"D0 close to D+1 close, 1 session",0,8,4,-0.2,5462,2693,0,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.62139706,all venue dates
+India10y,election year,second,"D+1 close to D+2 close, 1 session",0,8,4,-0.4,5440,2682,0,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.62133469,all venue dates
+India10y,election year,after,"D0 close to D+2 close, 2 sessions",0,8,3,-1.55,5440,2676,0,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.38111268,all venue dates
+India10y,election year,run,"First January close to eve close, variable sessions, not caused by the event",0,8,3,-4.4,154,84,5.15,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.26913102,same calendar anchors
+India10y,no election,d0,"Eve close to D0 close, 1 session",0,18,12,3.15,5506,2717,0,,,,all venue dates
+India10y,no election,d1,"Eve close to D+1 close, 2 sessions",0,18,11,3.35,5462,2688,0,,,,all venue dates
+India10y,no election,d2,"Eve close to D+2 close, 3 sessions",0,18,10,2.05,5440,2695,0,,,,all venue dates
+India10y,no election,next,"D0 close to D+1 close, 1 session",0,18,12,0.4,5462,2693,0,,,,all venue dates
+India10y,no election,second,"D+1 close to D+2 close, 1 session",0,18,9,-0.35,5440,2682,0,,,,all venue dates
+India10y,no election,after,"D0 close to D+2 close, 2 sessions",0,18,8,0,5440,2676,0,,,,all venue dates
+India10y,no election,run,"First January close to eve close, variable sessions, not caused by the event",0,18,12,5.15,110,67,6.8,,,,same calendar anchors
+India10y,interim,d0,"Eve close to D0 close, 1 session",0,4,2,6.2,5506,2717,0,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.67762896,all venue dates
+India10y,interim,d1,"Eve close to D+1 close, 2 sessions",0,4,2,7.45,5462,2688,0,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.67559916,all venue dates
+India10y,interim,d2,"Eve close to D+2 close, 3 sessions",0,4,2,5.6,5440,2695,0,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.68057513,all venue dates
+India10y,interim,next,"D0 close to D+1 close, 1 session",0,4,2,2.4,5462,2693,0,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.67699234,all venue dates
+India10y,interim,second,"D+1 close to D+2 close, 1 session",0,4,2,-1.85,5440,2682,0,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.67694956,all venue dates
+India10y,interim,after,"D0 close to D+2 close, 2 sessions",0,4,2,-0.6,5440,2676,0,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.67527059,all venue dates
+India10y,interim,run,"First January close to eve close, variable sessions, not caused by the event",0,4,2,1.45,66,39,5.15,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.5404472,same calendar anchors
+India10y,post-election July,d0,"Eve close to D0 close, 1 session",0,4,3,2.05,5506,2717,0,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.3027572,all venue dates
+India10y,post-election July,d1,"Eve close to D+1 close, 2 sessions",0,4,2,1.85,5462,2688,0,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.67559916,all venue dates
+India10y,post-election July,d2,"Eve close to D+2 close, 3 sessions",0,4,2,1.45,5440,2695,0,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.68057513,all venue dates
+India10y,post-election July,next,"D0 close to D+1 close, 1 session",0,4,2,-0.2,5462,2693,0,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.67699234,all venue dates
+India10y,post-election July,second,"D+1 close to D+2 close, 1 session",0,4,2,-0.4,5440,2682,0,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.67694956,all venue dates
+India10y,post-election July,after,"D0 close to D+2 close, 2 sessions",0,4,1,-1.6,5440,2676,0,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.32472941,all venue dates
+India10y,post-election July,run,"First January close to eve close, variable sessions, not caused by the event",0,4,1,-17.3,88,45,6.35,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.29565113,same calendar anchors
+India10y,1 Feb,d0,"Eve close to D0 close, 1 session",0,10,6,4.65,5506,2717,0,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.36097156,all venue dates
+India10y,1 Feb,d1,"Eve close to D+1 close, 2 sessions",0,10,5,0.95,5462,2688,0,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.60352692,all venue dates
+India10y,1 Feb,d2,"Eve close to D+2 close, 3 sessions",0,10,5,0.05,5440,2695,0,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.61168673,all venue dates
+India10y,1 Feb,next,"D0 close to D+1 close, 1 session",0,10,6,0.15,5462,2693,0,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.35995548,all venue dates
+India10y,1 Feb,second,"D+1 close to D+2 close, 1 session",0,10,5,-0.35,5440,2682,0,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.60574094,all venue dates
+India10y,1 Feb,after,"D0 close to D+2 close, 2 sessions",0,10,5,0.1,5440,2676,0,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.60298827,all venue dates
+India10y,1 Feb,run,"First January close to eve close, variable sessions, not caused by the event",0,10,8,5.8,22,13,2.8,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.15307281,same calendar anchors
+India10y,pre-2017 first budget,d0,"Eve close to D0 close, 1 session",0,12,8,3.15,5506,2717,0,,,,all venue dates
+India10y,pre-2017 first budget,d1,"Eve close to D+1 close, 2 sessions",0,12,8,3.7,5462,2688,0,,,,all venue dates
+India10y,pre-2017 first budget,d2,"Eve close to D+2 close, 3 sessions",0,12,7,4.55,5440,2695,0,,,,all venue dates
+India10y,pre-2017 first budget,next,"D0 close to D+1 close, 1 session",0,12,8,0.95,5462,2693,0,,,,all venue dates
+India10y,pre-2017 first budget,second,"D+1 close to D+2 close, 1 session",0,12,6,-0.45,5440,2682,0,,,,all venue dates
+India10y,pre-2017 first budget,after,"D0 close to D+2 close, 2 sessions",0,12,5,-0.3,5440,2676,0,,,,all venue dates
+India10y,pre-2017 first budget,run,"First January close to eve close, variable sessions, not caused by the event",0,12,6,0.8,132,80,8,,,,same calendar anchors
+India10y,weekend budget,d0,"Eve close to D0 close, 1 session",0,4,2,-0.35,5506,2717,0,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.67762896,all venue dates
+India10y,weekend budget,d1,"Eve close to D+1 close, 2 sessions",0,4,2,0.2,5462,2688,0,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.67559916,all venue dates
+India10y,weekend budget,d2,"Eve close to D+2 close, 3 sessions",0,4,0,-3.45,5440,2695,0,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.064829668,all venue dates
+India10y,weekend budget,next,"D0 close to D+1 close, 1 session",0,4,3,0.15,5462,2693,0,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.30213753,all venue dates
+India10y,weekend budget,second,"D+1 close to D+2 close, 1 session",0,4,1,-1.7,5440,2682,0,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.32305044,all venue dates
+India10y,weekend budget,after,"D0 close to D+2 close, 2 sessions",0,4,1,-3.1,5440,2676,0,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.32472941,all venue dates
+India10y,weekend budget,run,"First January close to eve close, variable sessions, not caused by the event",0,4,2,0.65,44,27,5.85,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.5011107,same calendar anchors
+India10y,weekday budget,d0,"Eve close to D0 close, 1 session",0,22,15,3.95,5506,2717,0,,,,all venue dates
+India10y,weekday budget,d1,"Eve close to D+1 close, 2 sessions",0,22,13,3.85,5462,2688,0,,,,all venue dates
+India10y,weekday budget,d2,"Eve close to D+2 close, 3 sessions",0,22,14,4.75,5440,2695,0,,,,all venue dates
+India10y,weekday budget,next,"D0 close to D+1 close, 1 session",0,22,13,0.4,5462,2693,0,,,,all venue dates
+India10y,weekday budget,second,"D+1 close to D+2 close, 1 session",0,22,12,0.35,5440,2682,0,,,,all venue dates
+India10y,weekday budget,after,"D0 close to D+2 close, 2 sessions",0,22,10,0,5440,2676,0,,,,all venue dates
+India10y,weekday budget,run,"First January close to eve close, variable sessions, not caused by the event",0,22,13,2.8,242,138,6.8,,,,same calendar anchors
+India10y,FPI total in,d0,"Eve close to D0 close, 1 session",0,14,10,3,5506,2717,0,,,,all venue dates
+India10y,FPI total in,d1,"Eve close to D+1 close, 2 sessions",0,14,9,3.85,5462,2688,0,,,,all venue dates
+India10y,FPI total in,d2,"Eve close to D+2 close, 3 sessions",0,14,8,4.2,5440,2695,0,,,,all venue dates
+India10y,FPI total in,next,"D0 close to D+1 close, 1 session",0,14,10,0.4,5462,2693,0,,,,all venue dates
+India10y,FPI total in,second,"D+1 close to D+2 close, 1 session",0,14,7,-0.55,5440,2682,0,,,,all venue dates
+India10y,FPI total in,after,"D0 close to D+2 close, 2 sessions",0,14,6,-0.3,5440,2676,0,,,,all venue dates
+India10y,FPI total in,run,"First January close to eve close, variable sessions, not caused by the event",0,14,7,0.75,198,111,6.8,,,,same calendar anchors
+India10y,FPI total out,d0,"Eve close to D0 close, 1 session",0,12,7,4.65,5506,2717,0,,,,all venue dates
+India10y,FPI total out,d1,"Eve close to D+1 close, 2 sessions",0,12,6,0.95,5462,2688,0,,,,all venue dates
+India10y,FPI total out,d2,"Eve close to D+2 close, 3 sessions",0,12,6,0.05,5440,2695,0,,,,all venue dates
+India10y,FPI total out,next,"D0 close to D+1 close, 1 session",0,12,6,-0.6,5462,2693,0,,,,all venue dates
+India10y,FPI total out,second,"D+1 close to D+2 close, 1 session",0,12,6,0,5440,2682,0,,,,all venue dates
+India10y,FPI total out,after,"D0 close to D+2 close, 2 sessions",0,12,5,0,5440,2676,0,,,,all venue dates
+India10y,FPI total out,run,"First January close to eve close, variable sessions, not caused by the event",0,12,8,2.85,88,54,5.85,,,,same calendar anchors
+India10y,FPI equity in,d0,"Eve close to D0 close, 1 session",0,14,11,5,5506,2717,0,,,,all venue dates
+India10y,FPI equity in,d1,"Eve close to D+1 close, 2 sessions",0,14,10,3.85,5462,2688,0,,,,all venue dates
+India10y,FPI equity in,d2,"Eve close to D+2 close, 3 sessions",0,14,9,4.75,5440,2695,0,,,,all venue dates
+India10y,FPI equity in,next,"D0 close to D+1 close, 1 session",0,14,9,0.4,5462,2693,0,,,,all venue dates
+India10y,FPI equity in,second,"D+1 close to D+2 close, 1 session",0,14,7,-0.55,5440,2682,0,,,,all venue dates
+India10y,FPI equity in,after,"D0 close to D+2 close, 2 sessions",0,14,6,-0.3,5440,2676,0,,,,all venue dates
+India10y,FPI equity in,run,"First January close to eve close, variable sessions, not caused by the event",0,14,6,-4.25,176,97,5.25,,,,same calendar anchors
+India10y,FPI equity out,d0,"Eve close to D0 close, 1 session",0,12,6,-0.25,5506,2717,0,,,,all venue dates
+India10y,FPI equity out,d1,"Eve close to D+1 close, 2 sessions",0,12,5,-1.45,5462,2688,0,,,,all venue dates
+India10y,FPI equity out,d2,"Eve close to D+2 close, 3 sessions",0,12,5,-1,5440,2695,0,,,,all venue dates
+India10y,FPI equity out,next,"D0 close to D+1 close, 1 session",0,12,7,0.2,5462,2693,0,,,,all venue dates
+India10y,FPI equity out,second,"D+1 close to D+2 close, 1 session",0,12,6,0,5440,2682,0,,,,all venue dates
+India10y,FPI equity out,after,"D0 close to D+2 close, 2 sessions",0,12,5,0,5440,2676,0,,,,all venue dates
+India10y,FPI equity out,run,"First January close to eve close, variable sessions, not caused by the event",0,12,9,5.85,110,68,7.5,,,,same calendar anchors
+India10y,borrowing above,d0,"Eve close to D0 close, 1 session",0,0,0,,5506,2717,0,,,,all venue dates
+India10y,borrowing above,d1,"Eve close to D+1 close, 2 sessions",0,0,0,,5462,2688,0,,,,all venue dates
+India10y,borrowing above,d2,"Eve close to D+2 close, 3 sessions",0,0,0,,5440,2695,0,,,,all venue dates
+India10y,borrowing above,next,"D0 close to D+1 close, 1 session",0,0,0,,5462,2693,0,,,,all venue dates
+India10y,borrowing above,second,"D+1 close to D+2 close, 1 session",0,0,0,,5440,2682,0,,,,all venue dates
+India10y,borrowing above,after,"D0 close to D+2 close, 2 sessions",0,0,0,,5440,2676,0,,,,all venue dates
+India10y,borrowing above,run,"First January close to eve close, variable sessions, not caused by the event",0,0,0,,0,0,,,,,same calendar anchors
+India10y,borrowing below,d0,"Eve close to D0 close, 1 session",0,1,0,-8,5506,2717,0,THIN,2024-02-01,0.50653832,all venue dates
+India10y,borrowing below,d1,"Eve close to D+1 close, 2 sessions",0,1,0,-9.4,5462,2688,0,THIN,2024-02-01,0.50787257,all venue dates
+India10y,borrowing below,d2,"Eve close to D+2 close, 3 sessions",0,1,0,-5.3,5440,2695,0,THIN,2024-02-01,0.50459559,all venue dates
+India10y,borrowing below,next,"D0 close to D+1 close, 1 session",0,1,0,-1.4,5462,2693,0,THIN,2024-02-01,0.50695716,all venue dates
+India10y,borrowing below,second,"D+1 close to D+2 close, 1 session",0,1,1,4.1,5440,2682,0,THIN,2024-02-01,0.49301471,all venue dates
+India10y,borrowing below,after,"D0 close to D+2 close, 2 sessions",0,1,1,2.7,5440,2676,0,THIN,2024-02-01,0.49191176,all venue dates
+India10y,borrowing below,run,"First January close to eve close, variable sessions, not caused by the event",0,1,0,-5.2,22,13,2.8,THIN,2024-02-01,0.40909091,same calendar anchors
+India10y,borrowing unknown,d0,"Eve close to D0 close, 1 session",0,25,17,3.8,5506,2717,0,,,,all venue dates
+India10y,borrowing unknown,d1,"Eve close to D+1 close, 2 sessions",0,25,15,3.7,5462,2688,0,,,,all venue dates
+India10y,borrowing unknown,d2,"Eve close to D+2 close, 3 sessions",0,25,14,4,5440,2695,0,,,,all venue dates
+India10y,borrowing unknown,next,"D0 close to D+1 close, 1 session",0,25,16,0.2,5462,2693,0,,,,all venue dates
+India10y,borrowing unknown,second,"D+1 close to D+2 close, 1 session",0,25,12,-0.8,5440,2682,0,,,,all venue dates
+India10y,borrowing unknown,after,"D0 close to D+2 close, 2 sessions",0,25,10,0,5440,2676,0,,,,all venue dates
+India10y,borrowing unknown,run,"First January close to eve close, variable sessions, not caused by the event",0,25,15,5.1,242,138,6.8,,,,same calendar anchors
+India10y,week > 0,d0,"Eve close to D0 close, 1 session",0,10,7,3,2720,1327,0,THIN,2006-02-28 2012-03-16 2014-02-17 2014-07-10 2015-02-28 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2026-02-01,0.15269427,all venue dates matching state
+India10y,week > 0,d1,"Eve close to D+1 close, 2 sessions",0,10,7,3.35,2703,1336,0,THIN,2006-02-28 2012-03-16 2014-02-17 2014-07-10 2015-02-28 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2026-02-01,0.16262887,all venue dates matching state
+India10y,week > 0,d2,"Eve close to D+2 close, 3 sessions",0,10,5,2,2693,1335,0,THIN,2006-02-28 2012-03-16 2014-02-17 2014-07-10 2015-02-28 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2026-02-01,0.61249401,all venue dates matching state
+India10y,week > 0,next,"D0 close to D+1 close, 1 session",0,10,6,0.15,2703,1299,0,THIN,2006-02-28 2012-03-16 2014-02-17 2014-07-10 2015-02-28 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2026-02-01,0.3301763,all venue dates matching state
+India10y,week > 0,second,"D+1 close to D+2 close, 1 session",0,10,7,0.35,2693,1326,0,THIN,2006-02-28 2012-03-16 2014-02-17 2014-07-10 2015-02-28 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2026-02-01,0.15967115,all venue dates matching state
+India10y,week > 0,after,"D0 close to D+2 close, 2 sessions",0,10,4,0,2693,1320,0,THIN,2006-02-28 2012-03-16 2014-02-17 2014-07-10 2015-02-28 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2026-02-01,0.40139517,all venue dates matching state
+India10y,week <= 0,d0,"Eve close to D0 close, 1 session",0,16,10,3,2786,1390,0,,,,all venue dates matching state
+India10y,week <= 0,d1,"Eve close to D+1 close, 2 sessions",0,16,8,1.7,2759,1352,0,,,,all venue dates matching state
+India10y,week <= 0,d2,"Eve close to D+2 close, 3 sessions",0,16,9,2.6,2747,1360,0,,,,all venue dates matching state
+India10y,week <= 0,next,"D0 close to D+1 close, 1 session",0,16,10,1.05,2759,1394,0.1,,,,all venue dates matching state
+India10y,week <= 0,second,"D+1 close to D+2 close, 1 session",0,16,6,-1.45,2747,1356,0,,,,all venue dates matching state
+India10y,week <= 0,after,"D0 close to D+2 close, 2 sessions",0,16,7,-0.3,2747,1356,0,,,,all venue dates matching state
+India10y,month > 0,d0,"Eve close to D0 close, 1 session",0,16,12,6.8,2848,1446,0.1,,,,all venue dates matching state
+India10y,month > 0,d1,"Eve close to D+1 close, 2 sessions",0,16,12,5.4,2828,1478,0.3,,,,all venue dates matching state
+India10y,month > 0,d2,"Eve close to D+2 close, 3 sessions",0,16,10,5.35,2816,1489,0.4,,,,all venue dates matching state
+India10y,month > 0,next,"D0 close to D+1 close, 1 session",0,16,11,0.95,2828,1417,0.1,,,,all venue dates matching state
+India10y,month > 0,second,"D+1 close to D+2 close, 1 session",0,16,8,-0.55,2816,1419,0.1,,,,all venue dates matching state
+India10y,month > 0,after,"D0 close to D+2 close, 2 sessions",0,16,7,0,2816,1475,0.3,,,,all venue dates matching state
+India10y,month <= 0,d0,"Eve close to D0 close, 1 session",0,10,5,-1.05,2658,1271,0,THIN,2005-02-28 2006-02-28 2011-02-28 2013-02-28 2016-02-29 2017-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.56831577,all venue dates matching state
+India10y,month <= 0,d1,"Eve close to D+1 close, 2 sessions",0,10,3,-1.45,2634,1210,-0.3,THIN,2005-02-28 2006-02-28 2011-02-28 2013-02-28 2016-02-29 2017-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.24656886,all venue dates matching state
+India10y,month <= 0,d2,"Eve close to D+2 close, 3 sessions",0,10,4,-2.25,2624,1206,-0.3,THIN,2005-02-28 2006-02-28 2011-02-28 2013-02-28 2016-02-29 2017-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.47946968,all venue dates matching state
+India10y,month <= 0,next,"D0 close to D+1 close, 1 session",0,10,5,-0.2,2634,1276,0,THIN,2005-02-28 2006-02-28 2011-02-28 2013-02-28 2016-02-29 2017-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.58419506,all venue dates matching state
+India10y,month <= 0,second,"D+1 close to D+2 close, 1 session",0,10,5,-0.25,2624,1263,0,THIN,2005-02-28 2006-02-28 2011-02-28 2013-02-28 2016-02-29 2017-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.57632146,all venue dates matching state
+India10y,month <= 0,after,"D0 close to D+2 close, 2 sessions",0,10,4,-0.3,2624,1201,-0.3,THIN,2005-02-28 2006-02-28 2011-02-28 2013-02-28 2016-02-29 2017-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.48440926,all venue dates matching state
+India10y,ma50 > 0,d0,"Eve close to D0 close, 1 session",0,17,12,4.1,2855,1426,0,,,,all venue dates matching state
+India10y,ma50 > 0,d1,"Eve close to D+1 close, 2 sessions",0,17,11,3.7,2840,1448,0.2,,,,all venue dates matching state
+India10y,ma50 > 0,d2,"Eve close to D+2 close, 3 sessions",0,17,11,4.4,2829,1467,0.3,,,,all venue dates matching state
+India10y,ma50 > 0,next,"D0 close to D+1 close, 1 session",0,17,10,0.2,2840,1410,0,,,,all venue dates matching state
+India10y,ma50 > 0,second,"D+1 close to D+2 close, 1 session",0,17,11,0.4,2829,1422,0.1,,,,all venue dates matching state
+India10y,ma50 > 0,after,"D0 close to D+2 close, 2 sessions",0,17,7,0,2829,1444,0.2,,,,all venue dates matching state
+India10y,ma50 <= 0,d0,"Eve close to D0 close, 1 session",0,9,5,0.3,2651,1291,0,THIN,2005-02-28 2011-02-28 2013-02-28 2015-02-28 2019-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.46800238,all venue dates matching state
+India10y,ma50 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,9,4,-0.3,2622,1240,-0.1,THIN,2005-02-28 2011-02-28 2013-02-28 2015-02-28 2019-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.56637874,all venue dates matching state
+India10y,ma50 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,9,3,-3,2611,1228,-0.2,THIN,2005-02-28 2011-02-28 2013-02-28 2015-02-28 2019-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.31565637,all venue dates matching state
+India10y,ma50 <= 0,next,"D0 close to D+1 close, 1 session",0,9,6,0.2,2622,1283,0,THIN,2005-02-28 2011-02-28 2013-02-28 2015-02-28 2019-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.23333733,all venue dates matching state
+India10y,ma50 <= 0,second,"D+1 close to D+2 close, 1 session",0,9,2,-1.7,2611,1260,0,THIN,2005-02-28 2011-02-28 2013-02-28 2015-02-28 2019-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.10822046,all venue dates matching state
+India10y,ma50 <= 0,after,"D0 close to D+2 close, 2 sessions",0,9,4,-0.6,2611,1232,-0.2,THIN,2005-02-28 2011-02-28 2013-02-28 2015-02-28 2019-02-01 2019-07-05 2024-02-01 2024-07-23 2025-02-01,0.56898377,all venue dates matching state
+India10y,ma200 > 0,d0,"Eve close to D0 close, 1 session",0,11,7,4.1,2823,1429,0.1,,,,all venue dates matching state
+India10y,ma200 > 0,d1,"Eve close to D+1 close, 2 sessions",0,11,7,3.7,2802,1423,0.2,,,,all venue dates matching state
+India10y,ma200 > 0,d2,"Eve close to D+2 close, 3 sessions",0,11,6,4,2791,1446,0.3,,,,all venue dates matching state
+India10y,ma200 > 0,next,"D0 close to D+1 close, 1 session",0,11,6,0.2,2802,1414,0.1,,,,all venue dates matching state
+India10y,ma200 > 0,second,"D+1 close to D+2 close, 1 session",0,11,7,0.8,2791,1427,0.2,,,,all venue dates matching state
+India10y,ma200 > 0,after,"D0 close to D+2 close, 2 sessions",0,11,3,0,2791,1421,0.2,,,,all venue dates matching state
+India10y,ma200 <= 0,d0,"Eve close to D0 close, 1 session",0,15,10,1.9,2683,1288,0,,,,all venue dates matching state
+India10y,ma200 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,15,8,3,2660,1265,-0.2,,,,all venue dates matching state
+India10y,ma200 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,15,8,0.1,2649,1249,-0.2,,,,all venue dates matching state
+India10y,ma200 <= 0,next,"D0 close to D+1 close, 1 session",0,15,10,0.2,2660,1279,0,,,,all venue dates matching state
+India10y,ma200 <= 0,second,"D+1 close to D+2 close, 1 session",0,15,6,-1.2,2649,1255,0,,,,all venue dates matching state
+India10y,ma200 <= 0,after,"D0 close to D+2 close, 2 sessions",0,15,8,0.2,2649,1255,-0.2,,,,all venue dates matching state
+India10y,y2w > 0,d0,"Eve close to D0 close, 1 session",0,11,8,2.2,2649,1293,0,,,,all venue dates matching state
+India10y,y2w > 0,d1,"Eve close to D+1 close, 2 sessions",0,11,6,3.7,2623,1296,0,,,,all venue dates matching state
+India10y,y2w > 0,d2,"Eve close to D+2 close, 3 sessions",0,11,7,4,2609,1304,0,,,,all venue dates matching state
+India10y,y2w > 0,next,"D0 close to D+1 close, 1 session",0,11,6,0.2,2623,1298,0,,,,all venue dates matching state
+India10y,y2w > 0,second,"D+1 close to D+2 close, 1 session",0,11,7,0.4,2609,1304,0,,,,all venue dates matching state
+India10y,y2w > 0,after,"D0 close to D+2 close, 2 sessions",0,11,5,0,2609,1294,0,,,,all venue dates matching state
+India10y,y2w <= 0,d0,"Eve close to D0 close, 1 session",0,15,9,4.1,2851,1419,0,,,,all venue dates matching state
+India10y,y2w <= 0,d1,"Eve close to D+1 close, 2 sessions",0,15,9,3,2833,1386,0,,,,all venue dates matching state
+India10y,y2w <= 0,d2,"Eve close to D+2 close, 3 sessions",0,15,7,0,2825,1385,0,,,,all venue dates matching state
+India10y,y2w <= 0,next,"D0 close to D+1 close, 1 session",0,15,10,0.2,2833,1391,0,,,,all venue dates matching state
+India10y,y2w <= 0,second,"D+1 close to D+2 close, 1 session",0,15,6,-2.3,2825,1374,0,,,,all venue dates matching state
+India10y,y2w <= 0,after,"D0 close to D+2 close, 2 sessions",0,15,6,-1.4,2825,1377,0,,,,all venue dates matching state
+India10y,y2m > 0,d0,"Eve close to D0 close, 1 session",0,13,11,6.2,2777,1416,0.1,,,,all venue dates matching state
+India10y,y2m > 0,d1,"Eve close to D+1 close, 2 sessions",0,13,11,6.8,2751,1405,0.2,,,,all venue dates matching state
+India10y,y2m > 0,d2,"Eve close to D+2 close, 3 sessions",0,13,9,5.6,2736,1407,0.3,,,,all venue dates matching state
+India10y,y2m > 0,next,"D0 close to D+1 close, 1 session",0,13,10,1.3,2751,1390,0.1,,,,all venue dates matching state
+India10y,y2m > 0,second,"D+1 close to D+2 close, 1 session",0,13,6,-1.2,2736,1379,0.1,,,,all venue dates matching state
+India10y,y2m > 0,after,"D0 close to D+2 close, 2 sessions",0,13,6,0,2736,1379,0.1,,,,all venue dates matching state
+India10y,y2m <= 0,d0,"Eve close to D0 close, 1 session",0,13,6,-0.3,2708,1288,0,,,,all venue dates matching state
+India10y,y2m <= 0,d1,"Eve close to D+1 close, 2 sessions",0,13,4,-2.2,2690,1269,-0.2,,,,all venue dates matching state
+India10y,y2m <= 0,d2,"Eve close to D+2 close, 3 sessions",0,13,5,-2,2683,1276,-0.2,,,,all venue dates matching state
+India10y,y2m <= 0,next,"D0 close to D+1 close, 1 session",0,13,6,-0.6,2690,1291,0,,,,all venue dates matching state
+India10y,y2m <= 0,second,"D+1 close to D+2 close, 1 session",0,13,7,0.1,2683,1292,0,,,,all venue dates matching state
+India10y,y2m <= 0,after,"D0 close to D+2 close, 2 sessions",0,13,5,0,2683,1284,-0.1,,,,all venue dates matching state
+India10y,rv > 1,d0,"Eve close to D0 close, 1 session",0,9,5,1.9,2592,1286,0,THIN,2007-02-28 2008-02-29 2009-02-16 2016-02-29 2017-02-01 2018-02-01 2019-07-05 2022-02-01 2025-02-01,0.4905064,all venue dates matching state
+India10y,rv > 1,d1,"Eve close to D+1 close, 2 sessions",0,9,4,-0.7,2568,1253,-0.1,THIN,2007-02-28 2008-02-29 2009-02-16 2016-02-29 2017-02-01 2018-02-01 2019-07-05 2022-02-01 2025-02-01,0.5296845,all venue dates matching state
+India10y,rv > 1,d2,"Eve close to D+2 close, 3 sessions",0,9,5,0.1,2556,1238,-0.15,THIN,2007-02-28 2008-02-29 2009-02-16 2016-02-29 2017-02-01 2018-02-01 2019-07-05 2022-02-01 2025-02-01,0.46153794,all venue dates matching state
+India10y,rv > 1,next,"D0 close to D+1 close, 1 session",0,9,3,-2.6,2568,1274,0,THIN,2007-02-28 2008-02-29 2009-02-16 2016-02-29 2017-02-01 2018-02-01 2019-07-05 2022-02-01 2025-02-01,0.26163211,all venue dates matching state
+India10y,rv > 1,second,"D+1 close to D+2 close, 1 session",0,9,7,1.4,2556,1272,0,THIN,2007-02-28 2008-02-29 2009-02-16 2016-02-29 2017-02-01 2018-02-01 2019-07-05 2022-02-01 2025-02-01,0.08755464,all venue dates matching state
+India10y,rv > 1,after,"D0 close to D+2 close, 2 sessions",0,9,2,-0.6,2556,1259,0,THIN,2007-02-28 2008-02-29 2009-02-16 2016-02-29 2017-02-01 2018-02-01 2019-07-05 2022-02-01 2025-02-01,0.097380797,all venue dates matching state
+India10y,rv <= 1,d0,"Eve close to D0 close, 1 session",0,17,12,3.8,2914,1431,0,,,,all venue dates matching state
+India10y,rv <= 1,d1,"Eve close to D+1 close, 2 sessions",0,17,11,3.7,2894,1435,0,,,,all venue dates matching state
+India10y,rv <= 1,d2,"Eve close to D+2 close, 3 sessions",0,17,9,4,2884,1457,0.1,,,,all venue dates matching state
+India10y,rv <= 1,next,"D0 close to D+1 close, 1 session",0,17,13,1.3,2894,1419,0,,,,all venue dates matching state
+India10y,rv <= 1,second,"D+1 close to D+2 close, 1 session",0,17,6,-1.7,2884,1410,0,,,,all venue dates matching state
+India10y,rv <= 1,after,"D0 close to D+2 close, 2 sessions",0,17,9,0.2,2884,1417,0,,,,all venue dates matching state
+India10y,Feb 1 before 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,12,5,-7.8,22,13,2.8,,,,all 1 February anchors
+India10y,Feb 1 since 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,10,8,5.8,22,13,2.8,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.15307281,all 1 February anchors
+India10y,Feb 1 before 2017,d0,"Eve close to D0 close, 1 session",0,12,4,-1.25,22,10,-0.55,,,,all 1 February anchors
+India10y,Feb 1 since 2017,d0,"Eve close to D0 close, 1 session",0,10,6,4.65,22,10,-0.55,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.27131705,all 1 February anchors
+India10y,Feb 1 before 2017,d1,"Eve close to D+1 close, 2 sessions",0,12,7,1.25,22,12,1.25,,,,all 1 February anchors
+India10y,Feb 1 since 2017,d1,"Eve close to D+1 close, 2 sessions",0,10,5,0.95,22,12,1.25,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.50740834,all 1 February anchors
+India10y,Feb 1 before 2017,d2,"Eve close to D+2 close, 3 sessions",0,12,8,1.4,22,13,1.25,,,,all 1 February anchors
+India10y,Feb 1 since 2017,d2,"Eve close to D+2 close, 3 sessions",0,10,5,0.05,22,13,1.25,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.38986013,all 1 February anchors
+Nifty,all,d0,"Eve close to D0 close, 1 session",0,26,10,-0.12662456,5451,2930,0.074791985,,,,all venue dates
+Nifty,all,d1,"Eve close to D+1 close, 2 sessions",0,26,12,-0.34183413,5407,2949,0.1580872,,,,all venue dates
+Nifty,all,d2,"Eve close to D+2 close, 3 sessions",0,26,16,0.96833049,5385,2987,0.24048496,,,,all venue dates
+Nifty,all,next,"D0 close to D+1 close, 1 session",0,26,16,0.43149597,5407,2896,0.071543684,,,,all venue dates
+Nifty,all,second,"D+1 close to D+2 close, 1 session",0,26,16,0.22782051,5385,2889,0.074130847,,,,all venue dates
+Nifty,all,after,"D0 close to D+2 close, 2 sessions",0,26,15,0.31192954,5385,2935,0.15743656,,,,all venue dates
+Nifty,all,run,"First January close to eve close, variable sessions, not caused by the event",0,26,9,-1.715466,242,118,-0.4737582,,,,same calendar anchors
+Nifty,first budget of year,d0,"Eve close to D0 close, 1 session",0,22,10,-0.10479871,5451,2930,0.074791985,,,,all venue dates
+Nifty,first budget of year,d1,"Eve close to D+1 close, 2 sessions",0,22,12,0.67012547,5407,2949,0.1580872,,,,all venue dates
+Nifty,first budget of year,d2,"Eve close to D+2 close, 3 sessions",0,22,16,1.1786382,5385,2987,0.24048496,,,,all venue dates
+Nifty,first budget of year,next,"D0 close to D+1 close, 1 session",0,22,15,0.54242018,5407,2896,0.071543684,,,,all venue dates
+Nifty,first budget of year,second,"D+1 close to D+2 close, 1 session",0,22,16,0.37861246,5385,2889,0.074130847,,,,all venue dates
+Nifty,first budget of year,after,"D0 close to D+2 close, 2 sessions",0,22,15,0.71703294,5385,2935,0.15743656,,,,all venue dates
+Nifty,first budget of year,run,"First January close to eve close, variable sessions, not caused by the event",0,22,5,-2.5724725,154,53,-1.7050913,,,,same calendar anchors
+Nifty,election year,d0,"Eve close to D0 close, 1 session",0,8,2,-0.17872644,5451,2930,0.074791985,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.10071646,all venue dates
+Nifty,election year,d1,"Eve close to D+1 close, 2 sessions",0,8,3,-1.0219659,5407,2949,0.1580872,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.26922887,all venue dates
+Nifty,election year,d2,"Eve close to D+2 close, 3 sessions",0,8,3,-1.0729884,5385,2987,0.24048496,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.25149623,all venue dates
+Nifty,election year,next,"D0 close to D+1 close, 1 session",0,8,4,-0.048519165,5407,2896,0.071543684,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.55648138,all venue dates
+Nifty,election year,second,"D+1 close to D+2 close, 1 session",0,8,3,-0.026835164,5385,2889,0.074130847,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.28677217,all venue dates
+Nifty,election year,after,"D0 close to D+2 close, 2 sessions",0,8,3,-0.8995583,5385,2935,0.15743656,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.26995025,all venue dates
+Nifty,election year,run,"First January close to eve close, variable sessions, not caused by the event",0,8,4,4.7136178,154,88,2.3617127,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.47279498,same calendar anchors
+Nifty,no election,d0,"Eve close to D0 close, 1 session",0,18,8,-0.10479871,5451,2930,0.074791985,,,,all venue dates
+Nifty,no election,d1,"Eve close to D+1 close, 2 sessions",0,18,9,0.42363954,5407,2949,0.1580872,,,,all venue dates
+Nifty,no election,d2,"Eve close to D+2 close, 3 sessions",0,18,13,1.4202374,5385,2987,0.24048496,,,,all venue dates
+Nifty,no election,next,"D0 close to D+1 close, 1 session",0,18,12,0.54242018,5407,2896,0.071543684,,,,all venue dates
+Nifty,no election,second,"D+1 close to D+2 close, 1 session",0,18,13,0.4327954,5385,2889,0.074130847,,,,all venue dates
+Nifty,no election,after,"D0 close to D+2 close, 2 sessions",0,18,12,1.077664,5385,2935,0.15743656,,,,all venue dates
+Nifty,no election,run,"First January close to eve close, variable sessions, not caused by the event",0,18,5,-2.5724725,110,37,-2.5488214,,,,same calendar anchors
+Nifty,interim,d0,"Eve close to D0 close, 1 session",0,4,2,0.14123943,5451,2930,0.074791985,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.62922629,all venue dates
+Nifty,interim,d1,"Eve close to D+1 close, 2 sessions",0,4,3,0.67012547,5407,2949,0.1580872,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.3834985,all venue dates
+Nifty,interim,d2,"Eve close to D+2 close, 3 sessions",0,4,3,0.58320119,5385,2987,0.24048496,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.39866578,all venue dates
+Nifty,interim,next,"D0 close to D+1 close, 1 session",0,4,3,0.44566663,5407,2896,0.071543684,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.36770918,all venue dates
+Nifty,interim,second,"D+1 close to D+2 close, 1 session",0,4,3,0.2032295,5385,2889,0.074130847,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.36913019,all venue dates
+Nifty,interim,after,"D0 close to D+2 close, 2 sessions",0,4,3,0.35790913,5385,2935,0.15743656,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.38289565,all venue dates
+Nifty,interim,run,"First January close to eve close, variable sessions, not caused by the event",0,4,0,-1.7654306,66,23,-1.3673451,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.18017647,same calendar anchors
+Nifty,post-election July,d0,"Eve close to D0 close, 1 session",0,4,0,-0.68122963,5451,2930,0.074791985,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.045749532,all venue dates
+Nifty,post-election July,d1,"Eve close to D+1 close, 2 sessions",0,4,0,-2.4511319,5407,2949,0.1580872,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.042707292,all venue dates
+Nifty,post-election July,d2,"Eve close to D+2 close, 3 sessions",0,4,0,-2.4983582,5385,2987,0.24048496,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.039323656,all venue dates
+Nifty,post-election July,next,"D0 close to D+1 close, 1 session",0,4,1,-0.84843527,5407,2896,0.071543684,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.26108369,all venue dates
+Nifty,post-election July,second,"D+1 close to D+2 close, 1 session",0,4,0,-0.051685658,5385,2889,0.074130847,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.046156779,all venue dates
+Nifty,post-election July,after,"D0 close to D+2 close, 2 sessions",0,4,0,-1.792395,5385,2935,0.15743656,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.042847107,all venue dates
+Nifty,post-election July,run,"First January close to eve close, variable sessions, not caused by the event",0,4,4,16.546745,88,65,5.5288954,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.29766155,same calendar anchors
+Nifty,1 Feb,d0,"Eve close to D0 close, 1 session",0,10,4,-0.10479871,5451,2930,0.074791985,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.28874287,all venue dates
+Nifty,1 Feb,d1,"Eve close to D+1 close, 2 sessions",0,10,5,0.14831242,5407,2949,0.1580872,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.50753933,all venue dates
+Nifty,1 Feb,d2,"Eve close to D+2 close, 3 sessions",0,10,9,1.0342468,5385,2987,0.24048496,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.024893878,all venue dates
+Nifty,1 Feb,next,"D0 close to D+1 close, 1 session",0,10,7,0.29983185,5407,2896,0.071543684,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.23647916,all venue dates
+Nifty,1 Feb,second,"D+1 close to D+2 close, 1 session",0,10,7,0.58631646,5385,2889,0.074130847,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.23824704,all venue dates
+Nifty,1 Feb,after,"D0 close to D+2 close, 2 sessions",0,10,8,0.73424317,5385,2935,0.15743656,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.094159051,all venue dates
+Nifty,1 Feb,run,"First January close to eve close, variable sessions, not caused by the event",0,10,2,-1.3047216,22,7,-1.715466,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.3358014,same calendar anchors
+Nifty,pre-2017 first budget,d0,"Eve close to D0 close, 1 session",0,12,6,-0.1855329,5451,2930,0.074791985,,,,all venue dates
+Nifty,pre-2017 first budget,d1,"Eve close to D+1 close, 2 sessions",0,12,7,1.2041419,5407,2949,0.1580872,,,,all venue dates
+Nifty,pre-2017 first budget,d2,"Eve close to D+2 close, 3 sessions",0,12,7,1.642154,5385,2987,0.24048496,,,,all venue dates
+Nifty,pre-2017 first budget,next,"D0 close to D+1 close, 1 session",0,12,8,0.75128517,5407,2896,0.071543684,,,,all venue dates
+Nifty,pre-2017 first budget,second,"D+1 close to D+2 close, 1 session",0,12,9,0.37861246,5385,2889,0.074130847,,,,all venue dates
+Nifty,pre-2017 first budget,after,"D0 close to D+2 close, 2 sessions",0,12,7,0.57809224,5385,2935,0.15743656,,,,all venue dates
+Nifty,pre-2017 first budget,run,"First January close to eve close, variable sessions, not caused by the event",0,12,3,-2.8188235,132,46,-1.7050913,,,,same calendar anchors
+Nifty,weekend budget,d0,"Eve close to D0 close, 1 session",0,4,1,-1.0336891,5451,2930,0.074791985,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.25843676,all venue dates
+Nifty,weekend budget,d1,"Eve close to D+1 close, 2 sessions",0,4,1,-0.77201638,5407,2949,0.1580872,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.24766059,all venue dates
+Nifty,weekend budget,d2,"Eve close to D+2 close, 3 sessions",0,4,4,1.2944891,5385,2987,0.24048496,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.094666879,all venue dates
+Nifty,weekend budget,next,"D0 close to D+1 close, 1 session",0,4,3,0.50580153,5407,2896,0.071543684,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.36770918,all venue dates
+Nifty,weekend budget,second,"D+1 close to D+2 close, 1 session",0,4,4,1.9700082,5385,2889,0.074130847,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.082841382,all venue dates
+Nifty,weekend budget,after,"D0 close to D+2 close, 2 sessions",0,4,4,1.9099996,5385,2935,0.15743656,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.088244895,all venue dates
+Nifty,weekend budget,run,"First January close to eve close, variable sessions, not caused by the event",0,4,1,-1.3984081,44,14,-2.5724725,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.61951455,same calendar anchors
+Nifty,weekday budget,d0,"Eve close to D0 close, 1 session",0,22,9,-0.12662456,5451,2930,0.074791985,,,,all venue dates
+Nifty,weekday budget,d1,"Eve close to D+1 close, 2 sessions",0,22,11,0.14831242,5407,2949,0.1580872,,,,all venue dates
+Nifty,weekday budget,d2,"Eve close to D+2 close, 3 sessions",0,22,12,0.58320119,5385,2987,0.24048496,,,,all venue dates
+Nifty,weekday budget,next,"D0 close to D+1 close, 1 session",0,22,13,0.33645051,5407,2896,0.071543684,,,,all venue dates
+Nifty,weekday budget,second,"D+1 close to D+2 close, 1 session",0,22,12,0.1396171,5385,2889,0.074130847,,,,all venue dates
+Nifty,weekday budget,after,"D0 close to D+2 close, 2 sessions",0,22,11,0.00050194429,5385,2935,0.15743656,,,,all venue dates
+Nifty,weekday budget,run,"First January close to eve close, variable sessions, not caused by the event",0,22,8,-2.0898496,242,118,-0.4737582,,,,same calendar anchors
+Nifty,FPI total in,d0,"Eve close to D0 close, 1 session",0,14,6,-0.11057699,5451,2930,0.074791985,,,,all venue dates
+Nifty,FPI total in,d1,"Eve close to D+1 close, 2 sessions",0,14,6,-0.86120755,5407,2949,0.1580872,,,,all venue dates
+Nifty,FPI total in,d2,"Eve close to D+2 close, 3 sessions",0,14,7,-0.13707407,5385,2987,0.24048496,,,,all venue dates
+Nifty,FPI total in,next,"D0 close to D+1 close, 1 session",0,14,9,0.54242018,5407,2896,0.071543684,,,,all venue dates
+Nifty,FPI total in,second,"D+1 close to D+2 close, 1 session",0,14,8,0.29514983,5385,2889,0.074130847,,,,all venue dates
+Nifty,FPI total in,after,"D0 close to D+2 close, 2 sessions",0,14,8,0.57809224,5385,2935,0.15743656,,,,all venue dates
+Nifty,FPI total in,run,"First January close to eve close, variable sessions, not caused by the event",0,14,8,6.2208079,198,103,0.53480978,,,,same calendar anchors
+Nifty,FPI total out,d0,"Eve close to D0 close, 1 session",0,12,4,-0.1948125,5451,2930,0.074791985,,,,all venue dates
+Nifty,FPI total out,d1,"Eve close to D+1 close, 2 sessions",0,12,6,0.14831242,5407,2949,0.1580872,,,,all venue dates
+Nifty,FPI total out,d2,"Eve close to D+2 close, 3 sessions",0,12,9,1.0342468,5385,2987,0.24048496,,,,all venue dates
+Nifty,FPI total out,next,"D0 close to D+1 close, 1 session",0,12,7,0.18776403,5407,2896,0.071543684,,,,all venue dates
+Nifty,FPI total out,second,"D+1 close to D+2 close, 1 session",0,12,8,0.2032295,5385,2889,0.074130847,,,,all venue dates
+Nifty,FPI total out,after,"D0 close to D+2 close, 2 sessions",0,12,7,0.31192954,5385,2935,0.15743656,,,,all venue dates
+Nifty,FPI total out,run,"First January close to eve close, variable sessions, not caused by the event",0,12,1,-2.6816531,88,29,-1.7556225,,,,same calendar anchors
+Nifty,FPI equity in,d0,"Eve close to D0 close, 1 session",0,14,5,-0.17532066,5451,2930,0.074791985,,,,all venue dates
+Nifty,FPI equity in,d1,"Eve close to D+1 close, 2 sessions",0,14,5,-1.4925046,5407,2949,0.1580872,,,,all venue dates
+Nifty,FPI equity in,d2,"Eve close to D+2 close, 3 sessions",0,14,6,-1.0591602,5385,2987,0.24048496,,,,all venue dates
+Nifty,FPI equity in,next,"D0 close to D+1 close, 1 session",0,14,8,0.43149597,5407,2896,0.071543684,,,,all venue dates
+Nifty,FPI equity in,second,"D+1 close to D+2 close, 1 session",0,14,7,0.15761685,5385,2889,0.074130847,,,,all venue dates
+Nifty,FPI equity in,after,"D0 close to D+2 close, 2 sessions",0,14,6,-0.38673229,5385,2935,0.15743656,,,,all venue dates
+Nifty,FPI equity in,run,"First January close to eve close, variable sessions, not caused by the event",0,14,8,6.2208079,176,96,1.3673074,,,,same calendar anchors
+Nifty,FPI equity out,d0,"Eve close to D0 close, 1 session",0,12,5,-0.12084627,5451,2930,0.074791985,,,,all venue dates
+Nifty,FPI equity out,d1,"Eve close to D+1 close, 2 sessions",0,12,7,0.67012547,5407,2949,0.1580872,,,,all venue dates
+Nifty,FPI equity out,d2,"Eve close to D+2 close, 3 sessions",0,12,10,1.1786382,5385,2987,0.24048496,,,,all venue dates
+Nifty,FPI equity out,next,"D0 close to D+1 close, 1 session",0,12,8,0.46268898,5407,2896,0.071543684,,,,all venue dates
+Nifty,FPI equity out,second,"D+1 close to D+2 close, 1 session",0,12,9,0.22782051,5385,2889,0.074130847,,,,all venue dates
+Nifty,FPI equity out,after,"D0 close to D+2 close, 2 sessions",0,12,9,0.73424317,5385,2935,0.15743656,,,,all venue dates
+Nifty,FPI equity out,run,"First January close to eve close, variable sessions, not caused by the event",0,12,1,-2.8735038,110,36,-1.7586213,,,,same calendar anchors
+Nifty,borrowing above,d0,"Eve close to D0 close, 1 session",0,0,0,,5451,2930,0.074791985,,,,all venue dates
+Nifty,borrowing above,d1,"Eve close to D+1 close, 2 sessions",0,0,0,,5407,2949,0.1580872,,,,all venue dates
+Nifty,borrowing above,d2,"Eve close to D+2 close, 3 sessions",0,0,0,,5385,2987,0.24048496,,,,all venue dates
+Nifty,borrowing above,next,"D0 close to D+1 close, 1 session",0,0,0,,5407,2896,0.071543684,,,,all venue dates
+Nifty,borrowing above,second,"D+1 close to D+2 close, 1 session",0,0,0,,5385,2889,0.074130847,,,,all venue dates
+Nifty,borrowing above,after,"D0 close to D+2 close, 2 sessions",0,0,0,,5385,2935,0.15743656,,,,all venue dates
+Nifty,borrowing above,run,"First January close to eve close, variable sessions, not caused by the event",0,0,0,,0,0,,,,,same calendar anchors
+Nifty,borrowing below,d0,"Eve close to D0 close, 1 session",0,1,0,-0.13003033,5451,2930,0.074791985,THIN,2024-02-01,0.46248395,all venue dates
+Nifty,borrowing below,d1,"Eve close to D+1 close, 2 sessions",0,1,1,0.58962427,5407,2949,0.1580872,THIN,2024-02-01,0.54540411,all venue dates
+Nifty,borrowing below,d2,"Eve close to D+2 close, 3 sessions",0,1,1,0.21173081,5385,2987,0.24048496,THIN,2024-02-01,0.55468895,all venue dates
+Nifty,borrowing below,next,"D0 close to D+1 close, 1 session",0,1,1,0.72059159,5407,2896,0.071543684,THIN,2024-02-01,0.535602,all venue dates
+Nifty,borrowing below,second,"D+1 close to D+2 close, 1 session",0,1,0,-0.37567837,5385,2889,0.074130847,THIN,2024-02-01,0.46350975,all venue dates
+Nifty,borrowing below,after,"D0 close to D+2 close, 2 sessions",0,1,1,0.34220611,5385,2935,0.15743656,THIN,2024-02-01,0.5450325,all venue dates
+Nifty,borrowing below,run,"First January close to eve close, variable sessions, not caused by the event",0,1,0,-0.074510507,22,7,-1.715466,THIN,2024-02-01,0.68181818,same calendar anchors
+Nifty,borrowing unknown,d0,"Eve close to D0 close, 1 session",0,25,10,-0.12321878,5451,2930,0.074791985,,,,all venue dates
+Nifty,borrowing unknown,d1,"Eve close to D+1 close, 2 sessions",0,25,11,-0.39066883,5407,2949,0.1580872,,,,all venue dates
+Nifty,borrowing unknown,d2,"Eve close to D+2 close, 3 sessions",0,25,15,0.98198942,5385,2987,0.24048496,,,,all venue dates
+Nifty,borrowing unknown,next,"D0 close to D+1 close, 1 session",0,25,15,0.39487731,5407,2896,0.071543684,,,,all venue dates
+Nifty,borrowing unknown,second,"D+1 close to D+2 close, 1 session",0,25,16,0.25170672,5385,2889,0.074130847,,,,all venue dates
+Nifty,borrowing unknown,after,"D0 close to D+2 close, 2 sessions",0,25,14,0.28165298,5385,2935,0.15743656,,,,all venue dates
+Nifty,borrowing unknown,run,"First January close to eve close, variable sessions, not caused by the event",0,25,9,-1.8091525,242,118,-0.4737582,,,,same calendar anchors
+Nifty,week > 0,d0,"Eve close to D0 close, 1 session",0,13,4,-0.13003033,3119,1724,0.094934305,,,,all venue dates matching state
+Nifty,week > 0,d1,"Eve close to D+1 close, 2 sessions",0,13,5,-0.62679723,3089,1721,0.17022318,,,,all venue dates matching state
+Nifty,week > 0,d2,"Eve close to D+2 close, 3 sessions",0,13,7,0.21173081,3077,1737,0.24393783,,,,all venue dates matching state
+Nifty,week > 0,next,"D0 close to D+1 close, 1 session",0,13,6,-0.26778,3089,1628,0.043123466,,,,all venue dates matching state
+Nifty,week > 0,second,"D+1 close to D+2 close, 1 session",0,13,8,0.20393431,3077,1634,0.054154807,,,,all venue dates matching state
+Nifty,week > 0,after,"D0 close to D+2 close, 2 sessions",0,13,6,-0.29800993,3077,1662,0.12975547,,,,all venue dates matching state
+Nifty,week <= 0,d0,"Eve close to D0 close, 1 session",0,13,6,-0.0979352,2332,1206,0.040958898,,,,all venue dates matching state
+Nifty,week <= 0,d1,"Eve close to D+1 close, 2 sessions",0,13,7,0.75062668,2318,1228,0.14000382,,,,all venue dates matching state
+Nifty,week <= 0,d2,"Eve close to D+2 close, 3 sessions",0,13,9,1.0865042,2308,1250,0.23575795,,,,all venue dates matching state
+Nifty,week <= 0,next,"D0 close to D+1 close, 1 session",0,13,10,0.8858446,2318,1268,0.12206791,,,,all venue dates matching state
+Nifty,week <= 0,second,"D+1 close to D+2 close, 1 session",0,13,8,0.25170672,2308,1255,0.11868984,,,,all venue dates matching state
+Nifty,week <= 0,after,"D0 close to D+2 close, 2 sessions",0,13,9,1.308185,2308,1273,0.2063537,,,,all venue dates matching state
+Nifty,month > 0,d0,"Eve close to D0 close, 1 session",0,10,6,0.40762463,3371,1843,0.082068954,THIN,2005-02-28 2006-02-28 2008-02-29 2009-02-16 2010-02-26 2017-02-01 2018-02-01 2019-02-01 2022-02-01 2024-07-23,0.49588408,all venue dates matching state
+Nifty,month > 0,d1,"Eve close to D+1 close, 2 sessions",0,10,6,0.9454526,3342,1857,0.17191014,THIN,2005-02-28 2006-02-28 2008-02-29 2009-02-16 2010-02-26 2017-02-01 2018-02-01 2019-02-01 2022-02-01 2024-07-23,0.51911597,all venue dates matching state
+Nifty,month > 0,d2,"Eve close to D+2 close, 3 sessions",0,10,6,1.1127219,3328,1882,0.26820516,THIN,2005-02-28 2006-02-28 2008-02-29 2009-02-16 2010-02-26 2017-02-01 2018-02-01 2019-02-01 2022-02-01 2024-07-23,0.54472707,all venue dates matching state
+Nifty,month > 0,next,"D0 close to D+1 close, 1 session",0,10,5,-0.048519165,3342,1809,0.074011936,THIN,2005-02-28 2006-02-28 2008-02-29 2009-02-16 2010-02-26 2017-02-01 2018-02-01 2019-02-01 2022-02-01 2024-07-23,0.51820746,all venue dates matching state
+Nifty,month > 0,second,"D+1 close to D+2 close, 1 session",0,10,6,0.1396171,3328,1793,0.066794245,THIN,2005-02-28 2006-02-28 2008-02-29 2009-02-16 2010-02-26 2017-02-01 2018-02-01 2019-02-01 2022-02-01 2024-07-23,0.47523712,all venue dates matching state
+Nifty,month > 0,after,"D0 close to D+2 close, 2 sessions",0,10,4,-0.1963684,3328,1846,0.17010702,THIN,2005-02-28 2006-02-28 2008-02-29 2009-02-16 2010-02-26 2017-02-01 2018-02-01 2019-02-01 2022-02-01 2024-07-23,0.25168027,all venue dates matching state
+Nifty,month <= 0,d0,"Eve close to D0 close, 1 session",0,16,4,-0.43350657,2080,1087,0.057898277,,,,all venue dates matching state
+Nifty,month <= 0,d1,"Eve close to D+1 close, 2 sessions",0,16,6,-0.77201638,2065,1092,0.13951568,,,,all venue dates matching state
+Nifty,month <= 0,d2,"Eve close to D+2 close, 3 sessions",0,16,10,0.59686011,2057,1105,0.17450123,,,,all venue dates matching state
+Nifty,month <= 0,next,"D0 close to D+1 close, 1 session",0,16,11,0.66865866,2065,1087,0.06649795,,,,all venue dates matching state
+Nifty,month <= 0,second,"D+1 close to D+2 close, 1 session",0,16,10,0.37861246,2057,1096,0.088640902,,,,all venue dates matching state
+Nifty,month <= 0,after,"D0 close to D+2 close, 2 sessions",0,16,11,1.077664,2057,1089,0.13797893,,,,all venue dates matching state
+Nifty,ma50 > 0,d0,"Eve close to D0 close, 1 session",0,13,5,-0.12321878,3518,1930,0.084775293,,,,all venue dates matching state
+Nifty,ma50 > 0,d1,"Eve close to D+1 close, 2 sessions",0,13,6,-0.39066883,3487,1947,0.18005675,,,,all venue dates matching state
+Nifty,ma50 > 0,d2,"Eve close to D+2 close, 3 sessions",0,13,6,-0.42086151,3471,1966,0.26677772,,,,all venue dates matching state
+Nifty,ma50 > 0,next,"D0 close to D+1 close, 1 session",0,13,6,-0.26778,3487,1888,0.071543684,,,,all venue dates matching state
+Nifty,ma50 > 0,second,"D+1 close to D+2 close, 1 session",0,13,7,0.076709506,3471,1871,0.069370856,,,,all venue dates matching state
+Nifty,ma50 > 0,after,"D0 close to D+2 close, 2 sessions",0,13,5,-0.47545465,3471,1917,0.16103942,,,,all venue dates matching state
+Nifty,ma50 <= 0,d0,"Eve close to D0 close, 1 session",0,13,5,-0.25959467,1933,1000,0.04910506,,,,all venue dates matching state
+Nifty,ma50 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,13,6,-0.29299944,1920,1002,0.098460841,,,,all venue dates matching state
+Nifty,ma50 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,13,10,1.2707722,1914,1021,0.17174991,,,,all venue dates matching state
+Nifty,ma50 <= 0,next,"D0 close to D+1 close, 1 session",0,13,10,1.0591953,1920,1008,0.071283799,,,,all venue dates matching state
+Nifty,ma50 <= 0,second,"D+1 close to D+2 close, 1 session",0,13,9,0.97010824,1914,1018,0.085076127,,,,all venue dates matching state
+Nifty,ma50 <= 0,after,"D0 close to D+2 close, 2 sessions",0,13,10,1.3496024,1914,1018,0.1473496,,,,all venue dates matching state
+Nifty,ma200 > 0,d0,"Eve close to D0 close, 1 session",0,21,8,-0.13003033,4032,2189,0.076283517,,,,all venue dates matching state
+Nifty,ma200 > 0,d1,"Eve close to D+1 close, 2 sessions",0,21,9,-0.39066883,3998,2217,0.1714307,,,,all venue dates matching state
+Nifty,ma200 > 0,d2,"Eve close to D+2 close, 3 sessions",0,21,12,0.21173081,3981,2233,0.24192548,,,,all venue dates matching state
+Nifty,ma200 > 0,next,"D0 close to D+1 close, 1 session",0,21,13,0.46811463,3998,2163,0.075103383,,,,all venue dates matching state
+Nifty,ma200 > 0,second,"D+1 close to D+2 close, 1 session",0,21,11,0.076709506,3981,2151,0.075414781,,,,all venue dates matching state
+Nifty,ma200 > 0,after,"D0 close to D+2 close, 2 sessions",0,21,11,0.095730759,3981,2206,0.17038492,,,,all venue dates matching state
+Nifty,ma200 <= 0,d0,"Eve close to D0 close, 1 session",0,5,2,-0.11166221,1419,741,0.055214613,THIN,2009-02-16 2011-02-28 2016-02-29 2019-02-01 2025-02-01,0.45843204,all venue dates matching state
+Nifty,ma200 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,5,3,0.75062668,1409,732,0.11854571,THIN,2009-02-16 2011-02-28 2016-02-29 2019-02-01 2025-02-01,0.53655795,all venue dates matching state
+Nifty,ma200 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,5,4,0.98198942,1404,754,0.22050556,THIN,2009-02-16 2011-02-28 2016-02-29 2019-02-01 2025-02-01,0.23721596,all venue dates matching state
+Nifty,ma200 <= 0,next,"D0 close to D+1 close, 1 session",0,5,3,0.17074167,1409,733,0.047948619,THIN,2009-02-16 2011-02-28 2016-02-29 2019-02-01 2025-02-01,0.53788448,all venue dates matching state
+Nifty,ma200 <= 0,second,"D+1 close to D+2 close, 1 session",0,5,5,0.25170672,1404,738,0.060745613,THIN,2009-02-16 2011-02-28 2016-02-29 2019-02-01 2025-02-01,0.040127885,all venue dates matching state
+Nifty,ma200 <= 0,after,"D0 close to D+2 close, 2 sessions",0,5,4,1.0948742,1404,729,0.11289817,THIN,2009-02-16 2011-02-28 2016-02-29 2019-02-01 2025-02-01,0.21246232,all venue dates matching state
+Nifty,y2w > 0,d0,"Eve close to D0 close, 1 session",0,11,4,-0.12321878,2609,1382,0.058784011,,,,all venue dates matching state
+Nifty,y2w > 0,d1,"Eve close to D+1 close, 2 sessions",0,11,6,0.58962427,2583,1375,0.11958146,,,,all venue dates matching state
+Nifty,y2w > 0,d2,"Eve close to D+2 close, 3 sessions",0,11,7,1.0865042,2569,1382,0.17783759,,,,all venue dates matching state
+Nifty,y2w > 0,next,"D0 close to D+1 close, 1 session",0,11,5,-0.033491709,2583,1370,0.064439092,,,,all venue dates matching state
+Nifty,y2w > 0,second,"D+1 close to D+2 close, 1 session",0,11,6,0.076709506,2569,1341,0.048996854,,,,all venue dates matching state
+Nifty,y2w > 0,after,"D0 close to D+2 close, 2 sessions",0,11,5,-0.094726871,2569,1375,0.13864902,,,,all venue dates matching state
+Nifty,y2w <= 0,d0,"Eve close to D0 close, 1 session",0,15,6,-1.1350367,2836,1546,0.087068039,,,,all venue dates matching state
+Nifty,y2w <= 0,d1,"Eve close to D+1 close, 2 sessions",0,15,6,-0.91723554,2818,1572,0.20255189,,,,all venue dates matching state
+Nifty,y2w <= 0,d2,"Eve close to D+2 close, 3 sessions",0,15,9,0.95467157,2810,1603,0.28187708,,,,all venue dates matching state
+Nifty,y2w <= 0,next,"D0 close to D+1 close, 1 session",0,15,11,0.61672574,2818,1524,0.077643997,,,,all venue dates matching state
+Nifty,y2w <= 0,second,"D+1 close to D+2 close, 1 session",0,15,10,0.25170672,2810,1546,0.089214436,,,,all venue dates matching state
+Nifty,y2w <= 0,after,"D0 close to D+2 close, 2 sessions",0,15,10,1.0604537,2810,1558,0.17867025,,,,all venue dates matching state
+Nifty,y2m > 0,d0,"Eve close to D0 close, 1 session",0,13,6,-0.0979352,2743,1435,0.046060475,,,,all venue dates matching state
+Nifty,y2m > 0,d1,"Eve close to D+1 close, 2 sessions",0,13,7,0.58962427,2716,1434,0.1166503,,,,all venue dates matching state
+Nifty,y2m > 0,d2,"Eve close to D+2 close, 3 sessions",0,13,8,1.2707722,2701,1453,0.16333627,,,,all venue dates matching state
+Nifty,y2m > 0,next,"D0 close to D+1 close, 1 session",0,13,8,0.72059159,2716,1415,0.04048974,,,,all venue dates matching state
+Nifty,y2m > 0,second,"D+1 close to D+2 close, 1 session",0,13,8,0.25170672,2701,1403,0.038848362,,,,all venue dates matching state
+Nifty,y2m > 0,after,"D0 close to D+2 close, 2 sessions",0,13,6,-0.094726871,2701,1420,0.1125843,,,,all venue dates matching state
+Nifty,y2m <= 0,d0,"Eve close to D0 close, 1 session",0,13,4,-0.25959467,2686,1484,0.10417236,,,,all venue dates matching state
+Nifty,y2m <= 0,d1,"Eve close to D+1 close, 2 sessions",0,13,5,-0.39066883,2669,1503,0.21071808,,,,all venue dates matching state
+Nifty,y2m <= 0,d2,"Eve close to D+2 close, 3 sessions",0,13,8,0.95467157,2662,1524,0.31654406,,,,all venue dates matching state
+Nifty,y2m <= 0,next,"D0 close to D+1 close, 1 session",0,13,8,0.20478638,2669,1471,0.10213546,,,,all venue dates matching state
+Nifty,y2m <= 0,second,"D+1 close to D+2 close, 1 session",0,13,8,0.20252469,2662,1475,0.11019524,,,,all venue dates matching state
+Nifty,y2m <= 0,after,"D0 close to D+2 close, 2 sessions",0,13,9,0.37361215,2662,1504,0.22147143,,,,all venue dates matching state
+Nifty,rv > 1,d0,"Eve close to D0 close, 1 session",0,11,4,-0.13003033,2668,1426,0.069762637,,,,all venue dates matching state
+Nifty,rv > 1,d1,"Eve close to D+1 close, 2 sessions",0,11,6,0.58962427,2649,1437,0.17038492,,,,all venue dates matching state
+Nifty,rv > 1,d2,"Eve close to D+2 close, 3 sessions",0,11,8,0.98198942,2638,1457,0.23654446,,,,all venue dates matching state
+Nifty,rv > 1,next,"D0 close to D+1 close, 1 session",0,11,8,0.72059159,2649,1411,0.06866057,,,,all venue dates matching state
+Nifty,rv > 1,second,"D+1 close to D+2 close, 1 session",0,11,7,0.33859294,2638,1410,0.085871219,,,,all venue dates matching state
+Nifty,rv > 1,after,"D0 close to D+2 close, 2 sessions",0,11,7,1.0604537,2638,1429,0.16496246,,,,all venue dates matching state
+Nifty,rv <= 1,d0,"Eve close to D0 close, 1 session",0,15,6,-0.12321878,2783,1504,0.076709506,,,,all venue dates matching state
+Nifty,rv <= 1,d1,"Eve close to D+1 close, 2 sessions",0,15,6,-0.39066883,2758,1512,0.14754593,,,,all venue dates matching state
+Nifty,rv <= 1,d2,"Eve close to D+2 close, 3 sessions",0,15,8,0.95467157,2747,1530,0.24374735,,,,all venue dates matching state
+Nifty,rv <= 1,next,"D0 close to D+1 close, 1 session",0,15,8,0.17074167,2758,1485,0.074011936,,,,all venue dates matching state
+Nifty,rv <= 1,second,"D+1 close to D+2 close, 1 session",0,15,9,0.20252469,2747,1479,0.069370856,,,,all venue dates matching state
+Nifty,rv <= 1,after,"D0 close to D+2 close, 2 sessions",0,15,8,0.095730759,2747,1506,0.15022559,,,,all venue dates matching state
+Nifty,Feb 1 before 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,12,5,-3.0402633,22,7,-1.715466,,,,all 1 February anchors
+Nifty,Feb 1 since 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,10,2,-1.3047216,22,7,-1.715466,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.3358014,all 1 February anchors
+Nifty,Feb 1 before 2017,d0,"Eve close to D0 close, 1 session",0,12,5,-0.11551585,22,9,-0.10607207,,,,all 1 February anchors
+Nifty,Feb 1 since 2017,d0,"Eve close to D0 close, 1 session",0,10,4,-0.10479871,22,9,-0.10607207,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.61013987,all 1 February anchors
+Nifty,Feb 1 before 2017,d1,"Eve close to D+1 close, 2 sessions",0,12,3,-0.92560508,22,8,-0.61054128,,,,all 1 February anchors
+Nifty,Feb 1 since 2017,d1,"Eve close to D+1 close, 2 sessions",0,10,5,0.14831242,22,8,-0.61054128,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.27915369,all 1 February anchors
+Nifty,Feb 1 before 2017,d2,"Eve close to D+2 close, 3 sessions",0,12,6,-0.29425947,22,15,0.96833049,,,,all 1 February anchors
+Nifty,Feb 1 since 2017,d2,"Eve close to D+2 close, 3 sessions",0,10,9,1.0342468,22,15,0.96833049,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.12303069,all 1 February anchors
+IndiaVIX,all,d0,"Eve close to D0 close, 1 session",0,22,1,-8.9918032,4646,2181,-0.25674012,,,,all venue dates
+IndiaVIX,all,d1,"Eve close to D+1 close, 2 sessions",0,22,3,-10.665194,4606,2198,-0.25549428,,,,all venue dates
+IndiaVIX,all,d2,"Eve close to D+2 close, 3 sessions",0,22,2,-13.70654,4583,2243,-0.21663448,,,,all venue dates
+IndiaVIX,all,next,"D0 close to D+1 close, 1 session",0,22,6,-4.302381,4611,2161,-0.26560399,,,,all venue dates
+IndiaVIX,all,second,"D+1 close to D+2 close, 1 session",0,22,9,-1.6685283,4592,2152,-0.26527681,,,,all venue dates
+IndiaVIX,all,after,"D0 close to D+2 close, 2 sessions",0,22,6,-4.97292,4588,2187,-0.26270388,,,,all venue dates
+IndiaVIX,all,run,"First January close to eve close, variable sessions, not caused by the event",0,19,17,18.553689,182,123,8.5270645,,,,same calendar anchors
+IndiaVIX,first budget of year,d0,"Eve close to D0 close, 1 session",0,18,1,-8.7080531,4646,2181,-0.25674012,,,,all venue dates
+IndiaVIX,first budget of year,d1,"Eve close to D+1 close, 2 sessions",0,18,2,-9.3959012,4606,2198,-0.25549428,,,,all venue dates
+IndiaVIX,first budget of year,d2,"Eve close to D+2 close, 3 sessions",0,18,1,-13.429367,4583,2243,-0.21663448,,,,all venue dates
+IndiaVIX,first budget of year,next,"D0 close to D+1 close, 1 session",0,18,5,-4.302381,4611,2161,-0.26560399,,,,all venue dates
+IndiaVIX,first budget of year,second,"D+1 close to D+2 close, 1 session",0,18,7,-2.2388288,4592,2152,-0.26527681,,,,all venue dates
+IndiaVIX,first budget of year,after,"D0 close to D+2 close, 2 sessions",0,18,5,-5.4741998,4588,2187,-0.26270388,,,,all venue dates
+IndiaVIX,first budget of year,run,"First January close to eve close, variable sessions, not caused by the event",0,17,16,19.325842,118,91,11.335916,,,,same calendar anchors
+IndiaVIX,election year,d0,"Eve close to D0 close, 1 session",0,8,0,-9.0420553,4646,2181,-0.25674012,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.0062791628,all venue dates
+IndiaVIX,election year,d1,"Eve close to D+1 close, 2 sessions",0,8,2,-8.2943924,4606,2198,-0.25549428,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.17651474,all venue dates
+IndiaVIX,election year,d2,"Eve close to D+2 close, 3 sessions",0,8,1,-8.6854637,4583,2243,-0.21663448,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.040037389,all venue dates
+IndiaVIX,election year,next,"D0 close to D+1 close, 1 session",0,8,3,-0.78271758,4611,2161,-0.26560399,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.43370036,all venue dates
+IndiaVIX,election year,second,"D+1 close to D+2 close, 1 session",0,8,4,-0.31806737,4592,2152,-0.26527681,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.5662519,all venue dates
+IndiaVIX,election year,after,"D0 close to D+2 close, 2 sessions",0,8,4,-0.31896638,4588,2187,-0.26270388,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.58462745,all venue dates
+IndiaVIX,election year,run,"First January close to eve close, variable sessions, not caused by the event",0,5,4,9.3324199,115,76,7.9589203,THIN,2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01,0.44950493,same calendar anchors
+IndiaVIX,no election,d0,"Eve close to D0 close, 1 session",0,14,1,-8.9918032,4646,2181,-0.25674012,,,,all venue dates
+IndiaVIX,no election,d1,"Eve close to D+1 close, 2 sessions",0,14,1,-12.531301,4606,2198,-0.25549428,,,,all venue dates
+IndiaVIX,no election,d2,"Eve close to D+2 close, 3 sessions",0,14,1,-14.207508,4583,2243,-0.21663448,,,,all venue dates
+IndiaVIX,no election,next,"D0 close to D+1 close, 1 session",0,14,3,-6.2620819,4611,2161,-0.26560399,,,,all venue dates
+IndiaVIX,no election,second,"D+1 close to D+2 close, 1 session",0,14,5,-2.5367399,4592,2152,-0.26527681,,,,all venue dates
+IndiaVIX,no election,after,"D0 close to D+2 close, 2 sessions",0,14,2,-5.9572637,4588,2187,-0.26270388,,,,all venue dates
+IndiaVIX,no election,run,"First January close to eve close, variable sessions, not caused by the event",0,14,13,27.275052,84,63,11.458119,,,,same calendar anchors
+IndiaVIX,interim,d0,"Eve close to D0 close, 1 session",0,4,0,-6.5797827,4646,2181,-0.25674012,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.079241169,all venue dates
+IndiaVIX,interim,d1,"Eve close to D+1 close, 2 sessions",0,4,1,-7.8402872,4606,2198,-0.25549428,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.34744954,all venue dates
+IndiaVIX,interim,d2,"Eve close to D+2 close, 3 sessions",0,4,0,-5.2531163,4583,2243,-0.21663448,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.067961664,all venue dates
+IndiaVIX,interim,next,"D0 close to D+1 close, 1 session",0,4,2,0.82987473,4611,2161,-0.26560399,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.63908417,all venue dates
+IndiaVIX,interim,second,"D+1 close to D+2 close, 1 session",0,4,2,-0.90007006,4592,2152,-0.26527681,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.63905118,all venue dates
+IndiaVIX,interim,after,"D0 close to D+2 close, 2 sessions",0,4,3,0.75474721,4588,2187,-0.26270388,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.27835777,all venue dates
+IndiaVIX,interim,run,"First January close to eve close, variable sessions, not caused by the event",0,3,3,9.3324199,51,44,12.011029,THIN,2014-02-17 2019-02-01 2024-02-01,0.64216629,same calendar anchors
+IndiaVIX,post-election July,d0,"Eve close to D0 close, 1 session",0,4,0,-12.611196,4646,2181,-0.25674012,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.079241169,all venue dates
+IndiaVIX,post-election July,d1,"Eve close to D+1 close, 2 sessions",0,4,1,-17.35421,4606,2198,-0.25549428,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.34744954,all venue dates
+IndiaVIX,post-election July,d2,"Eve close to D+2 close, 3 sessions",0,4,1,-16.361371,4583,2243,-0.21663448,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.32853946,all venue dates
+IndiaVIX,post-election July,next,"D0 close to D+1 close, 1 session",0,4,1,-4.6650696,4611,2161,-0.26560399,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.36091583,all venue dates
+IndiaVIX,post-election July,second,"D+1 close to D+2 close, 1 session",0,4,2,1.1637556,4592,2152,-0.26527681,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.63905118,all venue dates
+IndiaVIX,post-election July,after,"D0 close to D+2 close, 2 sessions",0,4,1,-1.7934607,4588,2187,-0.26270388,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.34827216,all venue dates
+IndiaVIX,post-election July,run,"First January close to eve close, variable sessions, not caused by the event",0,2,1,2.5052831,64,32,-2.2516023,THIN,2014-07-10 2019-07-05,0.75,same calendar anchors
+IndiaVIX,1 Feb,d0,"Eve close to D0 close, 1 session",0,10,1,-8.5762607,4646,2181,-0.25674012,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.017406822,all venue dates
+IndiaVIX,1 Feb,d1,"Eve close to D+1 close, 2 sessions",0,10,1,-8.2943924,4606,2198,-0.25549428,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.015447037,all venue dates
+IndiaVIX,1 Feb,d2,"Eve close to D+2 close, 3 sessions",0,10,1,-10.268909,4583,2243,-0.21663448,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.01274589,all venue dates
+IndiaVIX,1 Feb,next,"D0 close to D+1 close, 1 session",0,10,4,-1.6105934,4611,2161,-0.26560399,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.45606964,all venue dates
+IndiaVIX,1 Feb,second,"D+1 close to D+2 close, 1 session",0,10,5,-0.95898749,4592,2152,-0.26527681,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.54387686,all venue dates
+IndiaVIX,1 Feb,after,"D0 close to D+2 close, 2 sessions",0,10,4,-2.3181015,4588,2187,-0.26270388,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.43551293,all venue dates
+IndiaVIX,1 Feb,run,"First January close to eve close, variable sessions, not caused by the event",0,10,10,17.11697,17,16,14.908098,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.54539432,same calendar anchors
+IndiaVIX,pre-2017 first budget,d0,"Eve close to D0 close, 1 session",0,8,0,-8.724908,4646,2181,-0.25674012,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.0062791628,all venue dates
+IndiaVIX,pre-2017 first budget,d1,"Eve close to D+1 close, 2 sessions",0,8,1,-14.001108,4606,2198,-0.25549428,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.046329771,all venue dates
+IndiaVIX,pre-2017 first budget,d2,"Eve close to D+2 close, 3 sessions",0,8,0,-14.731631,4583,2243,-0.21663448,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.0046187877,all venue dates
+IndiaVIX,pre-2017 first budget,next,"D0 close to D+1 close, 1 session",0,8,1,-5.9917275,4611,2161,-0.26560399,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.051180527,all venue dates
+IndiaVIX,pre-2017 first budget,second,"D+1 close to D+2 close, 1 session",0,8,2,-2.2388288,4592,2152,-0.26527681,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.18960249,all venue dates
+IndiaVIX,pre-2017 first budget,after,"D0 close to D+2 close, 2 sessions",0,8,1,-5.8526067,4588,2187,-0.26270388,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.046617121,all venue dates
+IndiaVIX,pre-2017 first budget,run,"First January close to eve close, variable sessions, not caused by the event",0,7,6,25,101,75,11.239781,THIN,2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.4266297,same calendar anchors
+IndiaVIX,weekend budget,d0,"Eve close to D0 close, 1 session",0,4,1,-8.1707831,4646,2181,-0.25674012,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.3596874,all venue dates
+IndiaVIX,weekend budget,d1,"Eve close to D+1 close, 2 sessions",0,4,1,-10.423012,4606,2198,-0.25549428,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.34744954,all venue dates
+IndiaVIX,weekend budget,d2,"Eve close to D+2 close, 3 sessions",0,4,0,-15.468332,4583,2243,-0.21663448,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.067961664,all venue dates
+IndiaVIX,weekend budget,next,"D0 close to D+1 close, 1 session",0,4,1,-6.4332939,4611,2161,-0.26560399,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.36091583,all venue dates
+IndiaVIX,weekend budget,second,"D+1 close to D+2 close, 1 session",0,4,0,-4.6465821,4592,2152,-0.26527681,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.079717154,all venue dates
+IndiaVIX,weekend budget,after,"D0 close to D+2 close, 2 sessions",0,4,0,-11.645407,4588,2187,-0.26270388,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.075002373,all venue dates
+IndiaVIX,weekend budget,run,"First January close to eve close, variable sessions, not caused by the event",0,4,4,39.25982,34,28,16.730894,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.45995618,same calendar anchors
+IndiaVIX,weekday budget,d0,"Eve close to D0 close, 1 session",0,18,0,-8.9918032,4646,2181,-0.25674012,,,,all venue dates
+IndiaVIX,weekday budget,d1,"Eve close to D+1 close, 2 sessions",0,18,2,-11.50419,4606,2198,-0.25549428,,,,all venue dates
+IndiaVIX,weekday budget,d2,"Eve close to D+2 close, 3 sessions",0,18,2,-13.429367,4583,2243,-0.21663448,,,,all venue dates
+IndiaVIX,weekday budget,next,"D0 close to D+1 close, 1 session",0,18,5,-2.9371887,4611,2161,-0.26560399,,,,all venue dates
+IndiaVIX,weekday budget,second,"D+1 close to D+2 close, 1 session",0,18,9,-0.31806737,4592,2152,-0.26527681,,,,all venue dates
+IndiaVIX,weekday budget,after,"D0 close to D+2 close, 2 sessions",0,18,6,-4.4525574,4588,2187,-0.26270388,,,,all venue dates
+IndiaVIX,weekday budget,run,"First January close to eve close, variable sessions, not caused by the event",0,15,13,16.75225,182,123,8.5270645,,,,same calendar anchors
+IndiaVIX,FPI total in,d0,"Eve close to D0 close, 1 session",0,13,0,-10.524389,4646,2181,-0.25674012,,,,all venue dates
+IndiaVIX,FPI total in,d1,"Eve close to D+1 close, 2 sessions",0,13,1,-13.370297,4606,2198,-0.25549428,,,,all venue dates
+IndiaVIX,FPI total in,d2,"Eve close to D+2 close, 3 sessions",0,13,2,-15.773257,4583,2243,-0.21663448,,,,all venue dates
+IndiaVIX,FPI total in,next,"D0 close to D+1 close, 1 session",0,13,3,-5.3835751,4611,2161,-0.26560399,,,,all venue dates
+IndiaVIX,FPI total in,second,"D+1 close to D+2 close, 1 session",0,13,5,-1.1552404,4592,2152,-0.26527681,,,,all venue dates
+IndiaVIX,FPI total in,after,"D0 close to D+2 close, 2 sessions",0,13,3,-5.1448278,4588,2187,-0.26270388,,,,all venue dates
+IndiaVIX,FPI total in,run,"First January close to eve close, variable sessions, not caused by the event",0,11,9,19.325842,148,97,7.8364006,,,,same calendar anchors
+IndiaVIX,FPI total out,d0,"Eve close to D0 close, 1 session",0,9,1,-8.177573,4646,2181,-0.25674012,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.029860487,all venue dates
+IndiaVIX,FPI total out,d1,"Eve close to D+1 close, 2 sessions",0,9,2,-8.4112118,4606,2198,-0.25549428,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.11439,all venue dates
+IndiaVIX,FPI total out,d2,"Eve close to D+2 close, 3 sessions",0,9,0,-12.71071,4583,2243,-0.21663448,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.0023582726,all venue dates
+IndiaVIX,FPI total out,next,"D0 close to D+1 close, 1 session",0,9,3,-3.2211868,4611,2161,-0.26560399,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.31928577,all venue dates
+IndiaVIX,FPI total out,second,"D+1 close to D+2 close, 1 session",0,9,4,-2.1818161,4592,2152,-0.26527681,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.57676894,all venue dates
+IndiaVIX,FPI total out,after,"D0 close to D+2 close, 2 sessions",0,9,3,-4.1041027,4588,2187,-0.26270388,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.30188891,all venue dates
+IndiaVIX,FPI total out,run,"First January close to eve close, variable sessions, not caused by the event",0,8,8,13.459564,68,54,12.459275,THIN,2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.15815349,same calendar anchors
+IndiaVIX,FPI equity in,d0,"Eve close to D0 close, 1 session",0,11,0,-9.0086582,4646,2181,-0.25674012,,,,all venue dates
+IndiaVIX,FPI equity in,d1,"Eve close to D+1 close, 2 sessions",0,11,1,-9.6380832,4606,2198,-0.25549428,,,,all venue dates
+IndiaVIX,FPI equity in,d2,"Eve close to D+2 close, 3 sessions",0,11,2,-14.458494,4583,2243,-0.21663448,,,,all venue dates
+IndiaVIX,FPI equity in,next,"D0 close to D+1 close, 1 session",0,11,3,-2.6531906,4611,2161,-0.26560399,,,,all venue dates
+IndiaVIX,FPI equity in,second,"D+1 close to D+2 close, 1 session",0,11,4,-1.1552404,4592,2152,-0.26527681,,,,all venue dates
+IndiaVIX,FPI equity in,after,"D0 close to D+2 close, 2 sessions",0,11,3,-4.8010122,4588,2187,-0.26270388,,,,all venue dates
+IndiaVIX,FPI equity in,run,"First January close to eve close, variable sessions, not caused by the event",0,9,7,18.553689,131,85,7.7138809,THIN,2012-03-16 2013-02-28 2014-02-17 2014-07-10 2015-02-28 2018-02-01 2019-07-05 2020-02-01 2021-02-01,0.3346128,same calendar anchors
+IndiaVIX,FPI equity out,d0,"Eve close to D0 close, 1 session",0,11,1,-8.9749483,4646,2181,-0.25674012,,,,all venue dates
+IndiaVIX,FPI equity out,d1,"Eve close to D+1 close, 2 sessions",0,11,2,-11.692305,4606,2198,-0.25549428,,,,all venue dates
+IndiaVIX,FPI equity out,d2,"Eve close to D+2 close, 3 sessions",0,11,0,-13.168729,4583,2243,-0.21663448,,,,all venue dates
+IndiaVIX,FPI equity out,next,"D0 close to D+1 close, 1 session",0,11,3,-6.2574559,4611,2161,-0.26560399,,,,all venue dates
+IndiaVIX,FPI equity out,second,"D+1 close to D+2 close, 1 session",0,11,5,-2.1818161,4592,2152,-0.26527681,,,,all venue dates
+IndiaVIX,FPI equity out,after,"D0 close to D+2 close, 2 sessions",0,11,3,-5.8035719,4588,2187,-0.26270388,,,,all venue dates
+IndiaVIX,FPI equity out,run,"First January close to eve close, variable sessions, not caused by the event",0,10,10,19.954049,85,66,12.90752,THIN,2010-02-26 2011-02-28 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.079661797,same calendar anchors
+IndiaVIX,borrowing above,d0,"Eve close to D0 close, 1 session",0,0,0,,4646,2181,-0.25674012,,,,all venue dates
+IndiaVIX,borrowing above,d1,"Eve close to D+1 close, 2 sessions",0,0,0,,4606,2198,-0.25549428,,,,all venue dates
+IndiaVIX,borrowing above,d2,"Eve close to D+2 close, 3 sessions",0,0,0,,4583,2243,-0.21663448,,,,all venue dates
+IndiaVIX,borrowing above,next,"D0 close to D+1 close, 1 session",0,0,0,,4611,2161,-0.26560399,,,,all venue dates
+IndiaVIX,borrowing above,second,"D+1 close to D+2 close, 1 session",0,0,0,,4592,2152,-0.26527681,,,,all venue dates
+IndiaVIX,borrowing above,after,"D0 close to D+2 close, 2 sessions",0,0,0,,4588,2187,-0.26270388,,,,all venue dates
+IndiaVIX,borrowing above,run,"First January close to eve close, variable sessions, not caused by the event",0,0,0,,0,0,,,,,same calendar anchors
+IndiaVIX,borrowing below,d0,"Eve close to D0 close, 1 session",0,1,0,-9.9065375,4646,2181,-0.25674012,THIN,2024-02-01,0.53056393,all venue dates
+IndiaVIX,borrowing below,d1,"Eve close to D+1 close, 2 sessions",0,1,0,-8.4112118,4606,2198,-0.25549428,THIN,2024-02-01,0.52279635,all venue dates
+IndiaVIX,borrowing below,d2,"Eve close to D+2 close, 3 sessions",0,1,0,-2.6791238,4583,2243,-0.21663448,THIN,2024-02-01,0.51058259,all venue dates
+IndiaVIX,borrowing below,next,"D0 close to D+1 close, 1 session",0,1,1,1.6597495,4611,2161,-0.26560399,THIN,2024-02-01,0.4686619,all venue dates
+IndiaVIX,borrowing below,second,"D+1 close to D+2 close, 1 session",0,1,1,6.258504,4592,2152,-0.26527681,THIN,2024-02-01,0.46864111,all venue dates
+IndiaVIX,borrowing below,after,"D0 close to D+2 close, 2 sessions",0,1,1,8.0221289,4588,2187,-0.26270388,THIN,2024-02-01,0.47667829,all venue dates
+IndiaVIX,borrowing below,run,"First January close to eve close, variable sessions, not caused by the event",0,1,1,9.3324199,17,16,14.908098,THIN,2024-02-01,0.94117647,same calendar anchors
+IndiaVIX,borrowing unknown,d0,"Eve close to D0 close, 1 session",0,21,1,-8.9749483,4646,2181,-0.25674012,,,,all venue dates
+IndiaVIX,borrowing unknown,d1,"Eve close to D+1 close, 2 sessions",0,21,3,-11.692305,4606,2198,-0.25549428,,,,all venue dates
+IndiaVIX,borrowing unknown,d2,"Eve close to D+2 close, 3 sessions",0,21,2,-13.723074,4583,2243,-0.21663448,,,,all venue dates
+IndiaVIX,borrowing unknown,next,"D0 close to D+1 close, 1 session",0,21,5,-5.3835751,4611,2161,-0.26560399,,,,all venue dates
+IndiaVIX,borrowing unknown,second,"D+1 close to D+2 close, 1 session",0,21,8,-2.1818161,4592,2152,-0.26527681,,,,all venue dates
+IndiaVIX,borrowing unknown,after,"D0 close to D+2 close, 2 sessions",0,21,5,-5.1448278,4588,2187,-0.26270388,,,,all venue dates
+IndiaVIX,borrowing unknown,run,"First January close to eve close, variable sessions, not caused by the event",0,18,16,18.939765,182,123,8.5270645,,,,same calendar anchors
+IndiaVIX,week > 0,d0,"Eve close to D0 close, 1 session",0,13,1,-8.9749483,2178,992,-0.41867428,,,,all venue dates matching state
+IndiaVIX,week > 0,d1,"Eve close to D+1 close, 2 sessions",0,13,1,-13.578891,2161,992,-0.61523505,,,,all venue dates matching state
+IndiaVIX,week > 0,d2,"Eve close to D+2 close, 3 sessions",0,13,0,-14.691941,2152,1005,-0.79830266,,,,all venue dates matching state
+IndiaVIX,week > 0,next,"D0 close to D+1 close, 1 session",0,13,2,-6.2667079,2161,974,-0.43540978,,,,all venue dates matching state
+IndiaVIX,week > 0,second,"D+1 close to D+2 close, 1 session",0,13,7,1.7130604,2155,986,-0.41322602,,,,all venue dates matching state
+IndiaVIX,week > 0,after,"D0 close to D+2 close, 2 sessions",0,13,2,-5.9016416,2152,985,-0.59790811,,,,all venue dates matching state
+IndiaVIX,week <= 0,d0,"Eve close to D0 close, 1 session",0,9,0,-9.0086582,2438,1179,-0.12747305,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.0026117299,all venue dates matching state
+IndiaVIX,week <= 0,d1,"Eve close to D+1 close, 2 sessions",0,9,2,-8.177573,2415,1195,-0.052269528,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.09504507,all venue dates matching state
+IndiaVIX,week <= 0,d2,"Eve close to D+2 close, 3 sessions",0,9,2,-9.5438185,2401,1226,0.22253815,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.079826873,all venue dates matching state
+IndiaVIX,week <= 0,next,"D0 close to D+1 close, 1 session",0,9,4,0,2415,1175,-0.10352204,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.53308624,all venue dates matching state
+IndiaVIX,week <= 0,second,"D+1 close to D+2 close, 1 session",0,9,2,-2.2063605,2402,1151,-0.18070175,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.11208638,all venue dates matching state
+IndiaVIX,week <= 0,after,"D0 close to D+2 close, 2 sessions",0,9,4,-0.53210034,2401,1187,-0.041729223,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.51383468,all venue dates matching state
+IndiaVIX,month > 0,d0,"Eve close to D0 close, 1 session",0,19,1,-9.0086582,2084,969,-0.36247107,,,,all venue dates matching state
+IndiaVIX,month > 0,d1,"Eve close to D+1 close, 2 sessions",0,19,1,-11.692305,2072,973,-0.48491301,,,,all venue dates matching state
+IndiaVIX,month > 0,d2,"Eve close to D+2 close, 3 sessions",0,19,1,-13.723074,2063,987,-0.47990356,,,,all venue dates matching state
+IndiaVIX,month > 0,next,"D0 close to D+1 close, 1 session",0,19,4,-5.3835751,2072,960,-0.36564623,,,,all venue dates matching state
+IndiaVIX,month > 0,second,"D+1 close to D+2 close, 1 session",0,19,9,-1.0178107,2067,963,-0.33783912,,,,all venue dates matching state
+IndiaVIX,month > 0,after,"D0 close to D+2 close, 2 sessions",0,19,4,-5.1448278,2063,963,-0.50473137,,,,all venue dates matching state
+IndiaVIX,month <= 0,d0,"Eve close to D0 close, 1 session",0,3,0,-3.3998525,2436,1155,-0.21447661,THIN,2009-02-16 2015-02-28 2019-07-05,0.14541712,all venue dates matching state
+IndiaVIX,month <= 0,d1,"Eve close to D+1 close, 2 sessions",0,3,2,1.5931623,2408,1167,-0.11906805,THIN,2009-02-16 2015-02-28 2019-07-05,0.47695908,all venue dates matching state
+IndiaVIX,month <= 0,d2,"Eve close to D+2 close, 3 sessions",0,3,1,-0.62341364,2394,1198,0.032656953,THIN,2009-02-16 2015-02-28 2019-07-05,0.49937343,all venue dates matching state
+IndiaVIX,month <= 0,next,"D0 close to D+1 close, 1 session",0,3,2,3.3834553,2408,1143,-0.21054036,THIN,2009-02-16 2015-02-28 2019-07-05,0.46203417,all venue dates matching state
+IndiaVIX,month <= 0,second,"D+1 close to D+2 close, 1 session",0,3,0,-2.1818161,2394,1129,-0.23266167,THIN,2009-02-16 2015-02-28 2019-07-05,0.14753639,all venue dates matching state
+IndiaVIX,month <= 0,after,"D0 close to D+2 close, 2 sessions",0,3,2,1.1278184,2394,1164,-0.091211389,THIN,2009-02-16 2015-02-28 2019-07-05,0.47932855,all venue dates matching state
+IndiaVIX,ma50 > 0,d0,"Eve close to D0 close, 1 session",0,16,1,-8.9918032,1849,827,-0.60131194,,,,all venue dates matching state
+IndiaVIX,ma50 > 0,d1,"Eve close to D+1 close, 2 sessions",0,16,1,-10.665194,1838,832,-0.86676223,,,,all venue dates matching state
+IndiaVIX,ma50 > 0,d2,"Eve close to D+2 close, 3 sessions",0,16,1,-13.70654,1833,837,-1.0644,,,,all venue dates matching state
+IndiaVIX,ma50 > 0,next,"D0 close to D+1 close, 1 session",0,16,4,-5.8205155,1838,832,-0.53938269,,,,all venue dates matching state
+IndiaVIX,ma50 > 0,second,"D+1 close to D+2 close, 1 session",0,16,7,-2.2854741,1834,827,-0.57712701,,,,all venue dates matching state
+IndiaVIX,ma50 > 0,after,"D0 close to D+2 close, 2 sessions",0,16,4,-5.8526067,1833,838,-0.75187735,,,,all venue dates matching state
+IndiaVIX,ma50 <= 0,d0,"Eve close to D0 close, 1 session",0,5,0,-12.204509,2516,1221,-0.11037672,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.036123985,all venue dates matching state
+IndiaVIX,ma50 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,5,1,-13.578891,2490,1235,0,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.1925604,all venue dates matching state
+IndiaVIX,ma50 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,5,1,-14.458494,2475,1277,0.29218381,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.16818696,all venue dates matching state
+IndiaVIX,ma50 <= 0,next,"D0 close to D+1 close, 1 session",0,5,1,-2.6531906,2490,1195,-0.16321964,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.21360762,all venue dates matching state
+IndiaVIX,ma50 <= 0,second,"D+1 close to D+2 close, 1 session",0,5,2,-1.0178107,2476,1189,-0.16321964,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.53706748,all venue dates matching state
+IndiaVIX,ma50 <= 0,after,"D0 close to D+2 close, 2 sessions",0,5,1,-2.5673127,2475,1215,-0.075295749,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.19907021,all venue dates matching state
+IndiaVIX,ma200 > 0,d0,"Eve close to D0 close, 1 session",0,13,1,-9.0086582,1461,652,-0.60752418,,,,all venue dates matching state
+IndiaVIX,ma200 > 0,d1,"Eve close to D+1 close, 2 sessions",0,13,1,-9.6380832,1452,636,-0.91933459,,,,all venue dates matching state
+IndiaVIX,ma200 > 0,d2,"Eve close to D+2 close, 3 sessions",0,13,1,-13.168729,1447,636,-1.5045192,,,,all venue dates matching state
+IndiaVIX,ma200 > 0,next,"D0 close to D+1 close, 1 session",0,13,4,-3.2211868,1452,650,-0.60136839,,,,all venue dates matching state
+IndiaVIX,ma200 > 0,second,"D+1 close to D+2 close, 1 session",0,13,7,0.38167599,1448,649,-0.56995576,,,,all venue dates matching state
+IndiaVIX,ma200 > 0,after,"D0 close to D+2 close, 2 sessions",0,13,4,-5.1448278,1447,639,-0.86303769,,,,all venue dates matching state
+IndiaVIX,ma200 <= 0,d0,"Eve close to D0 close, 1 session",0,6,0,-6.7115751,2592,1245,-0.17329377,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.019696796,all venue dates matching state
+IndiaVIX,ma200 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,6,1,-10.436649,2565,1276,0,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.11176883,all venue dates matching state
+IndiaVIX,ma200 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,6,1,-14.575218,2551,1325,0.33500807,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.092223798,all venue dates matching state
+IndiaVIX,ma200 <= 0,next,"D0 close to D+1 close, 1 session",0,6,1,-4.0183829,2565,1227,-0.19474642,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.1310013,all venue dates matching state
+IndiaVIX,ma200 <= 0,second,"D+1 close to D+2 close, 1 session",0,6,0,-2.4900947,2551,1219,-0.19646815,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.020265746,all venue dates matching state
+IndiaVIX,ma200 <= 0,after,"D0 close to D+2 close, 2 sessions",0,6,1,-6.4045425,2551,1261,-0.048193874,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.11479512,all venue dates matching state
+IndiaVIX,y2w > 0,d0,"Eve close to D0 close, 1 session",0,9,0,-9.9065375,2208,1055,-0.16345275,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.0028871686,all venue dates matching state
+IndiaVIX,y2w > 0,d1,"Eve close to D+1 close, 2 sessions",0,9,0,-13.578891,2187,1046,-0.2638499,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.0028637279,all venue dates matching state
+IndiaVIX,y2w > 0,d2,"Eve close to D+2 close, 3 sessions",0,9,1,-13.690006,2171,1075,-0.070773028,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.020931582,all venue dates matching state
+IndiaVIX,y2w > 0,next,"D0 close to D+1 close, 1 session",0,9,2,-3.2211868,2187,1045,-0.16834332,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.11366537,all venue dates matching state
+IndiaVIX,y2w > 0,second,"D+1 close to D+2 close, 1 session",0,9,5,1.713978,2171,1036,-0.1694954,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.44404455,all venue dates matching state
+IndiaVIX,y2w > 0,after,"D0 close to D+2 close, 2 sessions",0,9,2,-4.1041027,2171,1045,-0.1598502,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.10961061,all venue dates matching state
+IndiaVIX,y2w <= 0,d0,"Eve close to D0 close, 1 session",0,13,1,-8.177573,2432,1122,-0.40791791,,,,all venue dates matching state
+IndiaVIX,y2w <= 0,d1,"Eve close to D+1 close, 2 sessions",0,13,3,-9.1537192,2413,1147,-0.24610118,,,,all venue dates matching state
+IndiaVIX,y2w <= 0,d2,"Eve close to D+2 close, 3 sessions",0,13,1,-13.723074,2406,1164,-0.34751995,,,,all venue dates matching state
+IndiaVIX,y2w <= 0,next,"D0 close to D+1 close, 1 session",0,13,4,-5.3835751,2418,1112,-0.38182377,,,,all venue dates matching state
+IndiaVIX,y2w <= 0,second,"D+1 close to D+2 close, 1 session",0,13,4,-2.2063605,2415,1113,-0.37932633,,,,all venue dates matching state
+IndiaVIX,y2w <= 0,after,"D0 close to D+2 close, 2 sessions",0,13,4,-5.9016416,2411,1138,-0.37105421,,,,all venue dates matching state
+IndiaVIX,y2m > 0,d0,"Eve close to D0 close, 1 session",0,11,1,-10.524389,2325,1102,-0.2070375,,,,all venue dates matching state
+IndiaVIX,y2m > 0,d1,"Eve close to D+1 close, 2 sessions",0,11,2,-13.578891,2302,1105,-0.22914747,,,,all venue dates matching state
+IndiaVIX,y2m > 0,d2,"Eve close to D+2 close, 3 sessions",0,11,1,-13.690006,2287,1101,-0.38436558,,,,all venue dates matching state
+IndiaVIX,y2m > 0,next,"D0 close to D+1 close, 1 session",0,11,3,-6.5998799,2304,1081,-0.24226978,,,,all venue dates matching state
+IndiaVIX,y2m > 0,second,"D+1 close to D+2 close, 1 session",0,11,5,-1.0178107,2292,1075,-0.24226978,,,,all venue dates matching state
+IndiaVIX,y2m > 0,after,"D0 close to D+2 close, 2 sessions",0,11,3,-5.1448278,2289,1089,-0.25445066,,,,all venue dates matching state
+IndiaVIX,y2m <= 0,d0,"Eve close to D0 close, 1 session",0,11,0,-7.9715882,2299,1067,-0.36337347,,,,all venue dates matching state
+IndiaVIX,y2m <= 0,d1,"Eve close to D+1 close, 2 sessions",0,11,1,-9.1537192,2282,1082,-0.27861557,,,,all venue dates matching state
+IndiaVIX,y2m <= 0,d2,"Eve close to D+2 close, 3 sessions",0,11,1,-13.723074,2274,1133,0,,,,all venue dates matching state
+IndiaVIX,y2m <= 0,next,"D0 close to D+1 close, 1 session",0,11,3,-3.2211868,2285,1067,-0.31000751,,,,all venue dates matching state
+IndiaVIX,y2m <= 0,second,"D+1 close to D+2 close, 1 session",0,11,4,-2.2063605,2278,1065,-0.3155778,,,,all venue dates matching state
+IndiaVIX,y2m <= 0,after,"D0 close to D+2 close, 2 sessions",0,11,3,-4.8010122,2277,1087,-0.27816385,,,,all venue dates matching state
+IndiaVIX,rv > 1,d0,"Eve close to D0 close, 1 session",0,9,1,-7.8189343,1927,870,-0.54200747,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.03779372,all venue dates matching state
+IndiaVIX,rv > 1,d1,"Eve close to D+1 close, 2 sessions",0,9,1,-8.4112118,1907,884,-0.41637381,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.032290651,all venue dates matching state
+IndiaVIX,rv > 1,d2,"Eve close to D+2 close, 3 sessions",0,9,1,-12.71071,1897,916,-0.4249254,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.0248721,all venue dates matching state
+IndiaVIX,rv > 1,next,"D0 close to D+1 close, 1 session",0,9,2,-6.2574559,1907,865,-0.46146923,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.14448802,all venue dates matching state
+IndiaVIX,rv > 1,second,"D+1 close to D+2 close, 1 session",0,9,4,-2.2063605,1897,883,-0.35261065,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.58443378,all venue dates matching state
+IndiaVIX,rv > 1,after,"D0 close to D+2 close, 2 sessions",0,9,2,-5.1448278,1897,894,-0.33085162,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.12149289,all venue dates matching state
+IndiaVIX,rv <= 1,d0,"Eve close to D0 close, 1 session",0,9,0,-10.524389,1980,956,-0.16176339,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.0026467499,all venue dates matching state
+IndiaVIX,rv <= 1,d1,"Eve close to D+1 close, 2 sessions",0,9,1,-13.578891,1968,957,-0.11470571,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.023721329,all venue dates matching state
+IndiaVIX,rv <= 1,d2,"Eve close to D+2 close, 3 sessions",0,9,1,-15.773257,1961,967,-0.14015737,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.021549149,all venue dates matching state
+IndiaVIX,rv <= 1,next,"D0 close to D+1 close, 1 session",0,9,2,-3.2211868,1968,943,-0.1847095,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.11210641,all venue dates matching state
+IndiaVIX,rv <= 1,second,"D+1 close to D+2 close, 1 session",0,9,3,-1.1552404,1962,915,-0.29190848,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.32435895,all venue dates matching state
+IndiaVIX,rv <= 1,after,"D0 close to D+2 close, 2 sessions",0,9,3,-5.9016416,1961,935,-0.21527992,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.30163342,all venue dates matching state
+IndiaVIX,Feb 1 before 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,7,6,10.532994,17,16,14.908098,THIN,2010-02-01 2011-02-01 2012-02-01 2013-02-01 2014-02-01 2015-02-01 2016-02-01,0.34581975,all 1 February anchors
+IndiaVIX,Feb 1 since 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,10,10,17.11697,17,16,14.908098,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.54539432,all 1 February anchors
+IndiaVIX,Feb 1 before 2017,d0,"Eve close to D0 close, 1 session",0,8,6,1.2784104,18,7,-2.3042928,THIN,2009-02-01 2010-02-01 2011-02-01 2012-02-01 2013-02-01 2014-02-01 2015-02-01 2016-02-01,0.043269792,all 1 February anchors
+IndiaVIX,Feb 1 since 2017,d0,"Eve close to D0 close, 1 session",0,10,1,-8.5762607,18,7,-2.3042928,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.053492653,all 1 February anchors
+IndiaVIX,Feb 1 before 2017,d1,"Eve close to D+1 close, 2 sessions",0,8,7,3.3442967,18,8,-3.0267546,THIN,2009-02-01 2010-02-01 2011-02-01 2012-02-01 2013-02-01 2014-02-01 2015-02-01 2016-02-01,0.016746827,all 1 February anchors
+IndiaVIX,Feb 1 since 2017,d1,"Eve close to D+1 close, 2 sessions",0,10,1,-8.2943924,18,8,-3.0267546,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.025206785,all 1 February anchors
+IndiaVIX,Feb 1 before 2017,d2,"Eve close to D+2 close, 3 sessions",0,8,5,4.4182283,18,6,-2.8773648,THIN,2009-02-01 2010-02-01 2011-02-01 2012-02-01 2013-02-01 2014-02-01 2015-02-01 2016-02-01,0.087943911,all 1 February anchors
+IndiaVIX,Feb 1 since 2017,d2,"Eve close to D+2 close, 3 sessions",0,10,1,-10.268909,18,6,-2.8773648,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.10404918,all 1 February anchors
+VIX_points,all,d0,"Eve close to D0 close, 1 session",0,22,1,-1.8950009,4646,2181,-0.049999237,,,,all venue dates
+VIX_points,all,d1,"Eve close to D+1 close, 2 sessions",0,22,3,-2.0799994,4606,2198,-0.039999962,,,,all venue dates
+VIX_points,all,d2,"Eve close to D+2 close, 3 sessions",0,22,2,-2.5949998,4583,2243,-0.030000687,,,,all venue dates
+VIX_points,all,next,"D0 close to D+1 close, 1 session",0,22,6,-0.62499952,4611,2161,-0.049999237,,,,all venue dates
+VIX_points,all,second,"D+1 close to D+2 close, 1 session",0,22,9,-0.24500036,4592,2152,-0.049999237,,,,all venue dates
+VIX_points,all,after,"D0 close to D+2 close, 2 sessions",0,22,6,-0.82999992,4588,2187,-0.040000439,,,,all venue dates
+VIX_points,all,run,"First January close to eve close, variable sessions, not caused by the event",0,19,17,2.5799999,182,123,1.27,,,,same calendar anchors
+VIX_points,first budget of year,d0,"Eve close to D0 close, 1 session",0,18,1,-1.7650008,4646,2181,-0.049999237,,,,all venue dates
+VIX_points,first budget of year,d1,"Eve close to D+1 close, 2 sessions",0,18,2,-1.9449997,4606,2198,-0.039999962,,,,all venue dates
+VIX_points,first budget of year,d2,"Eve close to D+2 close, 3 sessions",0,18,1,-2.5199995,4583,2243,-0.030000687,,,,all venue dates
+VIX_points,first budget of year,next,"D0 close to D+1 close, 1 session",0,18,5,-0.62499952,4611,2161,-0.049999237,,,,all venue dates
+VIX_points,first budget of year,second,"D+1 close to D+2 close, 1 session",0,18,7,-0.35000038,4592,2152,-0.049999237,,,,all venue dates
+VIX_points,first budget of year,after,"D0 close to D+2 close, 2 sessions",0,18,5,-1.0050001,4588,2187,-0.040000439,,,,all venue dates
+VIX_points,first budget of year,run,"First January close to eve close, variable sessions, not caused by the event",0,17,16,2.5799999,118,91,1.8525005,,,,same calendar anchors
+VIX_points,election year,d0,"Eve close to D0 close, 1 session",0,8,0,-1.4949999,4646,2181,-0.049999237,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.0062791628,all venue dates
+VIX_points,election year,d1,"Eve close to D+1 close, 2 sessions",0,8,2,-1.375,4606,2198,-0.039999962,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.17651474,all venue dates
+VIX_points,election year,d2,"Eve close to D+2 close, 3 sessions",0,8,1,-1.4650006,4583,2243,-0.030000687,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.040037389,all venue dates
+VIX_points,election year,next,"D0 close to D+1 close, 1 session",0,8,3,-0.125,4611,2161,-0.049999237,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.43370036,all venue dates
+VIX_points,election year,second,"D+1 close to D+2 close, 1 session",0,8,4,-0.050000191,4592,2152,-0.049999237,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.5662519,all venue dates
+VIX_points,election year,after,"D0 close to D+2 close, 2 sessions",0,8,4,-0.035000324,4588,2187,-0.040000439,THIN,2009-02-16 2009-07-06 2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01 2024-07-23,0.58462745,all venue dates
+VIX_points,election year,run,"First January close to eve close, variable sessions, not caused by the event",0,5,4,1.3699992,115,76,1.2399998,THIN,2014-02-17 2014-07-10 2019-02-01 2019-07-05 2024-02-01,0.44950493,same calendar anchors
+VIX_points,no election,d0,"Eve close to D0 close, 1 session",0,14,1,-1.9950008,4646,2181,-0.049999237,,,,all venue dates
+VIX_points,no election,d1,"Eve close to D+1 close, 2 sessions",0,14,1,-2.3099999,4606,2198,-0.039999962,,,,all venue dates
+VIX_points,no election,d2,"Eve close to D+2 close, 3 sessions",0,14,1,-2.835001,4583,2243,-0.030000687,,,,all venue dates
+VIX_points,no election,next,"D0 close to D+1 close, 1 session",0,14,3,-1.0525007,4611,2161,-0.049999237,,,,all venue dates
+VIX_points,no election,second,"D+1 close to D+2 close, 1 session",0,14,5,-0.37500048,4592,2152,-0.049999237,,,,all venue dates
+VIX_points,no election,after,"D0 close to D+2 close, 2 sessions",0,14,2,-1.1899991,4588,2187,-0.040000439,,,,all venue dates
+VIX_points,no election,run,"First January close to eve close, variable sessions, not caused by the event",0,14,13,4.49,84,63,1.7662505,,,,same calendar anchors
+VIX_points,interim,d0,"Eve close to D0 close, 1 session",0,4,0,-1.1150002,4646,2181,-0.049999237,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.079241169,all venue dates
+VIX_points,interim,d1,"Eve close to D+1 close, 2 sessions",0,4,1,-1.2999997,4606,2198,-0.039999962,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.34744954,all venue dates
+VIX_points,interim,d2,"Eve close to D+2 close, 3 sessions",0,4,0,-0.88500023,4583,2243,-0.030000687,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.067961664,all venue dates
+VIX_points,interim,next,"D0 close to D+1 close, 1 session",0,4,2,0.11999989,4611,2161,-0.049999237,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.63908417,all venue dates
+VIX_points,interim,second,"D+1 close to D+2 close, 1 session",0,4,2,-0.14000034,4592,2152,-0.049999237,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.63905118,all venue dates
+VIX_points,interim,after,"D0 close to D+2 close, 2 sessions",0,4,3,0.2699995,4588,2187,-0.040000439,THIN,2009-02-16 2014-02-17 2019-02-01 2024-02-01,0.27835777,all venue dates
+VIX_points,interim,run,"First January close to eve close, variable sessions, not caused by the event",0,3,3,1.3699992,51,44,2.0224999,THIN,2014-02-17 2019-02-01 2024-02-01,0.64216629,same calendar anchors
+VIX_points,post-election July,d0,"Eve close to D0 close, 1 session",0,4,0,-2.4549999,4646,2181,-0.049999237,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.079241169,all venue dates
+VIX_points,post-election July,d1,"Eve close to D+1 close, 2 sessions",0,4,1,-3.0749998,4606,2198,-0.039999962,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.34744954,all venue dates
+VIX_points,post-election July,d2,"Eve close to D+2 close, 3 sessions",0,4,1,-2.7249999,4583,2243,-0.030000687,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.32853946,all venue dates
+VIX_points,post-election July,next,"D0 close to D+1 close, 1 session",0,4,1,-0.61999989,4611,2161,-0.049999237,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.36091583,all venue dates
+VIX_points,post-election July,second,"D+1 close to D+2 close, 1 session",0,4,2,0.3499999,4592,2152,-0.049999237,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.63905118,all venue dates
+VIX_points,post-election July,after,"D0 close to D+2 close, 2 sessions",0,4,1,-0.26999998,4588,2187,-0.040000439,THIN,2009-07-06 2014-07-10 2019-07-05 2024-07-23,0.34827216,all venue dates
+VIX_points,post-election July,run,"First January close to eve close, variable sessions, not caused by the event",0,2,1,0.40500021,64,32,-0.29500008,THIN,2014-07-10 2019-07-05,0.75,same calendar anchors
+VIX_points,1 Feb,d0,"Eve close to D0 close, 1 session",0,10,1,-1.7049999,4646,2181,-0.049999237,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.017406822,all venue dates
+VIX_points,1 Feb,d1,"Eve close to D+1 close, 2 sessions",0,10,1,-1.4950008,4606,2198,-0.039999962,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.015447037,all venue dates
+VIX_points,1 Feb,d2,"Eve close to D+2 close, 3 sessions",0,10,1,-1.9099998,4583,2243,-0.030000687,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.01274589,all venue dates
+VIX_points,1 Feb,next,"D0 close to D+1 close, 1 session",0,10,4,-0.2249999,4611,2161,-0.049999237,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.45606964,all venue dates
+VIX_points,1 Feb,second,"D+1 close to D+2 close, 1 session",0,10,5,-0.13500023,4592,2152,-0.049999237,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.54387686,all venue dates
+VIX_points,1 Feb,after,"D0 close to D+2 close, 2 sessions",0,10,4,-0.44749962,4588,2187,-0.040000439,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.43551293,all venue dates
+VIX_points,1 Feb,run,"First January close to eve close, variable sessions, not caused by the event",0,10,10,2.3849998,17,16,2.4899998,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.54539432,same calendar anchors
+VIX_points,pre-2017 first budget,d0,"Eve close to D0 close, 1 session",0,8,0,-2.000001,4646,2181,-0.049999237,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.0062791628,all venue dates
+VIX_points,pre-2017 first budget,d1,"Eve close to D+1 close, 2 sessions",0,8,1,-2.8250008,4606,2198,-0.039999962,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.046329771,all venue dates
+VIX_points,pre-2017 first budget,d2,"Eve close to D+2 close, 3 sessions",0,8,0,-3.1800003,4583,2243,-0.030000687,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.0046187877,all venue dates
+VIX_points,pre-2017 first budget,next,"D0 close to D+1 close, 1 session",0,8,1,-0.95999943,4611,2161,-0.049999237,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.051180527,all venue dates
+VIX_points,pre-2017 first budget,second,"D+1 close to D+2 close, 1 session",0,8,2,-0.37500048,4592,2152,-0.049999237,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.18960249,all venue dates
+VIX_points,pre-2017 first budget,after,"D0 close to D+2 close, 2 sessions",0,8,1,-1.1899991,4588,2187,-0.040000439,THIN,2009-02-16 2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.046617121,all venue dates
+VIX_points,pre-2017 first budget,run,"First January close to eve close, variable sessions, not caused by the event",0,7,6,4.54,101,75,1.6499999,THIN,2010-02-26 2011-02-28 2012-03-16 2013-02-28 2014-02-17 2015-02-28 2016-02-29,0.4266297,same calendar anchors
+VIX_points,weekend budget,d0,"Eve close to D0 close, 1 session",0,4,1,-1.3450004,4646,2181,-0.049999237,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.3596874,all venue dates
+VIX_points,weekend budget,d1,"Eve close to D+1 close, 2 sessions",0,4,1,-1.7450004,4606,2198,-0.039999962,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.34744954,all venue dates
+VIX_points,weekend budget,d2,"Eve close to D+2 close, 3 sessions",0,4,0,-2.6100001,4583,2243,-0.030000687,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.067961664,all venue dates
+VIX_points,weekend budget,next,"D0 close to D+1 close, 1 session",0,4,1,-1.0874999,4611,2161,-0.049999237,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.36091583,all venue dates
+VIX_points,weekend budget,second,"D+1 close to D+2 close, 1 session",0,4,0,-0.66500044,4592,2152,-0.049999237,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.079717154,all venue dates
+VIX_points,weekend budget,after,"D0 close to D+2 close, 2 sessions",0,4,0,-1.8400003,4588,2187,-0.040000439,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.075002373,all venue dates
+VIX_points,weekend budget,run,"First January close to eve close, variable sessions, not caused by the event",0,4,4,4.49,34,28,2.5149999,THIN,2015-02-28 2020-02-01 2025-02-01 2026-02-01,0.45995618,same calendar anchors
+VIX_points,weekday budget,d0,"Eve close to D0 close, 1 session",0,18,0,-1.8950009,4646,2181,-0.049999237,,,,all venue dates
+VIX_points,weekday budget,d1,"Eve close to D+1 close, 2 sessions",0,18,2,-2.3099999,4606,2198,-0.039999962,,,,all venue dates
+VIX_points,weekday budget,d2,"Eve close to D+2 close, 3 sessions",0,18,2,-2.5949998,4583,2243,-0.030000687,,,,all venue dates
+VIX_points,weekday budget,next,"D0 close to D+1 close, 1 session",0,18,5,-0.43499994,4611,2161,-0.049999237,,,,all venue dates
+VIX_points,weekday budget,second,"D+1 close to D+2 close, 1 session",0,18,9,-0.050000191,4592,2152,-0.049999237,,,,all venue dates
+VIX_points,weekday budget,after,"D0 close to D+2 close, 2 sessions",0,18,6,-0.78999996,4588,2187,-0.040000439,,,,all venue dates
+VIX_points,weekday budget,run,"First January close to eve close, variable sessions, not caused by the event",0,15,13,2.54,182,123,1.27,,,,same calendar anchors
+VIX_points,FPI total in,d0,"Eve close to D0 close, 1 session",0,13,0,-2.2200003,4646,2181,-0.049999237,,,,all venue dates
+VIX_points,FPI total in,d1,"Eve close to D+1 close, 2 sessions",0,13,1,-2.4500008,4606,2198,-0.039999962,,,,all venue dates
+VIX_points,FPI total in,d2,"Eve close to D+2 close, 3 sessions",0,13,2,-2.8199997,4583,2243,-0.030000687,,,,all venue dates
+VIX_points,FPI total in,next,"D0 close to D+1 close, 1 session",0,13,3,-0.79999924,4611,2161,-0.049999237,,,,all venue dates
+VIX_points,FPI total in,second,"D+1 close to D+2 close, 1 session",0,13,5,-0.1600008,4592,2152,-0.049999237,,,,all venue dates
+VIX_points,FPI total in,after,"D0 close to D+2 close, 2 sessions",0,13,3,-1.1899986,4588,2187,-0.040000439,,,,all venue dates
+VIX_points,FPI total in,run,"First January close to eve close, variable sessions, not caused by the event",0,11,9,2.6100006,148,97,1.2399998,,,,same calendar anchors
+VIX_points,FPI total out,d0,"Eve close to D0 close, 1 session",0,9,1,-1.5899992,4646,2181,-0.049999237,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.029860487,all venue dates
+VIX_points,FPI total out,d1,"Eve close to D+1 close, 2 sessions",0,9,2,-1.4000006,4606,2198,-0.039999962,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.11439,all venue dates
+VIX_points,FPI total out,d2,"Eve close to D+2 close, 3 sessions",0,9,0,-2.2299995,4583,2243,-0.030000687,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.0023582726,all venue dates
+VIX_points,FPI total out,next,"D0 close to D+1 close, 1 session",0,9,3,-0.44999981,4611,2161,-0.049999237,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.31928577,all venue dates
+VIX_points,FPI total out,second,"D+1 close to D+2 close, 1 session",0,9,4,-0.32999992,4592,2152,-0.049999237,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.57676894,all venue dates
+VIX_points,FPI total out,after,"D0 close to D+2 close, 2 sessions",0,9,3,-0.81999969,4588,2187,-0.040000439,THIN,2009-02-16 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.30188891,all venue dates
+VIX_points,FPI total out,run,"First January close to eve close, variable sessions, not caused by the event",0,8,8,1.9900002,68,54,1.9812501,THIN,2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.15815349,same calendar anchors
+VIX_points,FPI equity in,d0,"Eve close to D0 close, 1 session",0,11,0,-2.0200005,4646,2181,-0.049999237,,,,all venue dates
+VIX_points,FPI equity in,d1,"Eve close to D+1 close, 2 sessions",0,11,1,-2.1699991,4606,2198,-0.039999962,,,,all venue dates
+VIX_points,FPI equity in,d2,"Eve close to D+2 close, 3 sessions",0,11,2,-2.6300001,4583,2243,-0.030000687,,,,all venue dates
+VIX_points,FPI equity in,next,"D0 close to D+1 close, 1 session",0,11,3,-0.42000008,4611,2161,-0.049999237,,,,all venue dates
+VIX_points,FPI equity in,second,"D+1 close to D+2 close, 1 session",0,11,4,-0.1600008,4592,2152,-0.049999237,,,,all venue dates
+VIX_points,FPI equity in,after,"D0 close to D+2 close, 2 sessions",0,11,3,-0.76000023,4588,2187,-0.040000439,,,,all venue dates
+VIX_points,FPI equity in,run,"First January close to eve close, variable sessions, not caused by the event",0,9,7,2.5799999,131,85,1.2399998,THIN,2012-03-16 2013-02-28 2014-02-17 2014-07-10 2015-02-28 2018-02-01 2019-07-05 2020-02-01 2021-02-01,0.3346128,same calendar anchors
+VIX_points,FPI equity out,d0,"Eve close to D0 close, 1 session",0,11,1,-1.710001,4646,2181,-0.049999237,,,,all venue dates
+VIX_points,FPI equity out,d1,"Eve close to D+1 close, 2 sessions",0,11,2,-1.8999996,4606,2198,-0.039999962,,,,all venue dates
+VIX_points,FPI equity out,d2,"Eve close to D+2 close, 3 sessions",0,11,0,-2.4799995,4583,2243,-0.030000687,,,,all venue dates
+VIX_points,FPI equity out,next,"D0 close to D+1 close, 1 session",0,11,3,-1.0500011,4611,2161,-0.049999237,,,,all venue dates
+VIX_points,FPI equity out,second,"D+1 close to D+2 close, 1 session",0,11,5,-0.32999992,4592,2152,-0.049999237,,,,all venue dates
+VIX_points,FPI equity out,after,"D0 close to D+2 close, 2 sessions",0,11,3,-0.84000015,4588,2187,-0.040000439,,,,all venue dates
+VIX_points,FPI equity out,run,"First January close to eve close, variable sessions, not caused by the event",0,10,10,3.3149998,85,66,2.0224999,THIN,2010-02-26 2011-02-28 2016-02-29 2017-02-01 2019-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.079661797,same calendar anchors
+VIX_points,borrowing above,d0,"Eve close to D0 close, 1 session",0,0,0,,4646,2181,-0.049999237,,,,all venue dates
+VIX_points,borrowing above,d1,"Eve close to D+1 close, 2 sessions",0,0,0,,4606,2198,-0.039999962,,,,all venue dates
+VIX_points,borrowing above,d2,"Eve close to D+2 close, 3 sessions",0,0,0,,4583,2243,-0.030000687,,,,all venue dates
+VIX_points,borrowing above,next,"D0 close to D+1 close, 1 session",0,0,0,,4611,2161,-0.049999237,,,,all venue dates
+VIX_points,borrowing above,second,"D+1 close to D+2 close, 1 session",0,0,0,,4592,2152,-0.049999237,,,,all venue dates
+VIX_points,borrowing above,after,"D0 close to D+2 close, 2 sessions",0,0,0,,4588,2187,-0.040000439,,,,all venue dates
+VIX_points,borrowing above,run,"First January close to eve close, variable sessions, not caused by the event",0,0,0,,0,0,,,,,same calendar anchors
+VIX_points,borrowing below,d0,"Eve close to D0 close, 1 session",0,1,0,-1.5899992,4646,2181,-0.049999237,THIN,2024-02-01,0.53056393,all venue dates
+VIX_points,borrowing below,d1,"Eve close to D+1 close, 2 sessions",0,1,0,-1.3499994,4606,2198,-0.039999962,THIN,2024-02-01,0.52279635,all venue dates
+VIX_points,borrowing below,d2,"Eve close to D+2 close, 3 sessions",0,1,0,-0.42999935,4583,2243,-0.030000687,THIN,2024-02-01,0.51058259,all venue dates
+VIX_points,borrowing below,next,"D0 close to D+1 close, 1 session",0,1,1,0.23999977,4611,2161,-0.049999237,THIN,2024-02-01,0.4686619,all venue dates
+VIX_points,borrowing below,second,"D+1 close to D+2 close, 1 session",0,1,1,0.92000008,4592,2152,-0.049999237,THIN,2024-02-01,0.46864111,all venue dates
+VIX_points,borrowing below,after,"D0 close to D+2 close, 2 sessions",0,1,1,1.1599998,4588,2187,-0.040000439,THIN,2024-02-01,0.47667829,all venue dates
+VIX_points,borrowing below,run,"First January close to eve close, variable sessions, not caused by the event",0,1,1,1.3699992,17,16,2.4899998,THIN,2024-02-01,0.94117647,same calendar anchors
+VIX_points,borrowing unknown,d0,"Eve close to D0 close, 1 session",0,21,1,-1.9700012,4646,2181,-0.049999237,,,,all venue dates
+VIX_points,borrowing unknown,d1,"Eve close to D+1 close, 2 sessions",0,21,3,-2.1699991,4606,2198,-0.039999962,,,,all venue dates
+VIX_points,borrowing unknown,d2,"Eve close to D+2 close, 3 sessions",0,21,2,-2.6300001,4583,2243,-0.030000687,,,,all venue dates
+VIX_points,borrowing unknown,next,"D0 close to D+1 close, 1 session",0,21,5,-0.79999924,4611,2161,-0.049999237,,,,all venue dates
+VIX_points,borrowing unknown,second,"D+1 close to D+2 close, 1 session",0,21,8,-0.32999992,4592,2152,-0.049999237,,,,all venue dates
+VIX_points,borrowing unknown,after,"D0 close to D+2 close, 2 sessions",0,21,5,-0.84000015,4588,2187,-0.040000439,,,,all venue dates
+VIX_points,borrowing unknown,run,"First January close to eve close, variable sessions, not caused by the event",0,18,16,2.5950003,182,123,1.27,,,,same calendar anchors
+VIX_points,week > 0,d0,"Eve close to D0 close, 1 session",0,13,1,-1.9700012,2178,992,-0.069999695,,,,all venue dates matching state
+VIX_points,week > 0,d1,"Eve close to D+1 close, 2 sessions",0,13,1,-2.4700003,2161,992,-0.090000153,,,,all venue dates matching state
+VIX_points,week > 0,d2,"Eve close to D+2 close, 3 sessions",0,13,0,-2.7900009,2152,1005,-0.13999939,,,,all venue dates matching state
+VIX_points,week > 0,next,"D0 close to D+1 close, 1 session",0,13,2,-1.0500011,2161,974,-0.079999924,,,,all venue dates matching state
+VIX_points,week > 0,second,"D+1 close to D+2 close, 1 session",0,13,7,0.31999969,2155,986,-0.069999695,,,,all venue dates matching state
+VIX_points,week > 0,after,"D0 close to D+2 close, 2 sessions",0,13,2,-1.1700001,2152,985,-0.094999313,,,,all venue dates matching state
+VIX_points,week <= 0,d0,"Eve close to D0 close, 1 session",0,9,0,-1.8200006,2438,1179,-0.020000458,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.0026117299,all venue dates matching state
+VIX_points,week <= 0,d1,"Eve close to D+1 close, 2 sessions",0,9,2,-1.4000006,2415,1195,-0.010000229,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.09504507,all venue dates matching state
+VIX_points,week <= 0,d2,"Eve close to D+2 close, 3 sessions",0,9,2,-1.5900002,2401,1226,0.030000687,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.079826873,all venue dates matching state
+VIX_points,week <= 0,next,"D0 close to D+1 close, 1 session",0,9,4,0,2415,1175,-0.019999504,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.53308624,all venue dates matching state
+VIX_points,week <= 0,second,"D+1 close to D+2 close, 1 session",0,9,2,-0.34000015,2402,1151,-0.029999733,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.11208638,all venue dates matching state
+VIX_points,week <= 0,after,"D0 close to D+2 close, 2 sessions",0,9,4,-0.074999542,2401,1187,-0.0099991608,THIN,2009-02-16 2010-02-26 2012-03-16 2014-02-17 2015-02-28 2018-02-01 2019-02-01 2019-07-05 2025-02-01,0.51383468,all venue dates matching state
+VIX_points,month > 0,d0,"Eve close to D0 close, 1 session",0,19,1,-1.9700012,2084,969,-0.059999466,,,,all venue dates matching state
+VIX_points,month > 0,d1,"Eve close to D+1 close, 2 sessions",0,19,1,-2.1699991,2072,973,-0.079999924,,,,all venue dates matching state
+VIX_points,month > 0,d2,"Eve close to D+2 close, 3 sessions",0,19,1,-2.6300001,2063,987,-0.080001831,,,,all venue dates matching state
+VIX_points,month > 0,next,"D0 close to D+1 close, 1 session",0,19,4,-0.79999924,2072,960,-0.059999466,,,,all venue dates matching state
+VIX_points,month > 0,second,"D+1 close to D+2 close, 1 session",0,19,9,-0.15999985,2067,963,-0.050000191,,,,all venue dates matching state
+VIX_points,month > 0,after,"D0 close to D+2 close, 2 sessions",0,19,4,-0.84000015,2063,963,-0.079999924,,,,all venue dates matching state
+VIX_points,month <= 0,d0,"Eve close to D0 close, 1 session",0,3,0,-0.75,2436,1155,-0.03000021,THIN,2009-02-16 2015-02-28 2019-07-05,0.14541712,all venue dates matching state
+VIX_points,month <= 0,d1,"Eve close to D+1 close, 2 sessions",0,3,2,0.32000065,2408,1167,-0.020000458,THIN,2009-02-16 2015-02-28 2019-07-05,0.47695908,all venue dates matching state
+VIX_points,month <= 0,d2,"Eve close to D+2 close, 3 sessions",0,3,1,-0.27000046,2394,1198,0.0099987984,THIN,2009-02-16 2015-02-28 2019-07-05,0.49937343,all venue dates matching state
+VIX_points,month <= 0,next,"D0 close to D+1 close, 1 session",0,3,2,0.78000069,2408,1143,-0.03000021,THIN,2009-02-16 2015-02-28 2019-07-05,0.46203417,all venue dates matching state
+VIX_points,month <= 0,second,"D+1 close to D+2 close, 1 session",0,3,0,-0.36000061,2394,1129,-0.039999962,THIN,2009-02-16 2015-02-28 2019-07-05,0.14753639,all venue dates matching state
+VIX_points,month <= 0,after,"D0 close to D+2 close, 2 sessions",0,3,2,0.47999954,2394,1164,-0.010000229,THIN,2009-02-16 2015-02-28 2019-07-05,0.47932855,all venue dates matching state
+VIX_points,ma50 > 0,d0,"Eve close to D0 close, 1 session",0,16,1,-1.8950009,1849,827,-0.099998474,,,,all venue dates matching state
+VIX_points,ma50 > 0,d1,"Eve close to D+1 close, 2 sessions",0,16,1,-2.0799994,1838,832,-0.14000034,,,,all venue dates matching state
+VIX_points,ma50 > 0,d2,"Eve close to D+2 close, 3 sessions",0,16,1,-2.6750002,1833,837,-0.19000053,,,,all venue dates matching state
+VIX_points,ma50 > 0,next,"D0 close to D+1 close, 1 session",0,16,4,-0.92500019,1838,832,-0.090000153,,,,all venue dates matching state
+VIX_points,ma50 > 0,second,"D+1 close to D+2 close, 1 session",0,16,7,-0.34500027,1834,827,-0.099998474,,,,all venue dates matching state
+VIX_points,ma50 > 0,after,"D0 close to D+2 close, 2 sessions",0,16,4,-1.1799994,1833,838,-0.12999916,,,,all venue dates matching state
+VIX_points,ma50 <= 0,d0,"Eve close to D0 close, 1 session",0,5,0,-2.2200003,2516,1221,-0.019999504,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.036123985,all venue dates matching state
+VIX_points,ma50 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,5,1,-2.4700003,2490,1235,0,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.1925604,all venue dates matching state
+VIX_points,ma50 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,5,1,-2.6300001,2475,1277,0.040000916,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.16818696,all venue dates matching state
+VIX_points,ma50 <= 0,next,"D0 close to D+1 close, 1 session",0,5,1,-0.42000008,2490,1195,-0.026249466,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.21360762,all venue dates matching state
+VIX_points,ma50 <= 0,second,"D+1 close to D+2 close, 1 session",0,5,2,-0.15999985,2476,1189,-0.021250305,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.53706748,all venue dates matching state
+VIX_points,ma50 <= 0,after,"D0 close to D+2 close, 2 sessions",0,5,1,-0.40999985,2475,1215,-0.010000229,THIN,2009-07-06 2014-02-17 2014-07-10 2019-07-05 2024-07-23,0.19907021,all venue dates matching state
+VIX_points,ma200 > 0,d0,"Eve close to D0 close, 1 session",0,13,1,-1.9700012,1461,652,-0.11000061,,,,all venue dates matching state
+VIX_points,ma200 > 0,d1,"Eve close to D+1 close, 2 sessions",0,13,1,-1.9899998,1452,636,-0.17500019,,,,all venue dates matching state
+VIX_points,ma200 > 0,d2,"Eve close to D+2 close, 3 sessions",0,13,1,-2.7900009,1447,636,-0.30000114,,,,all venue dates matching state
+VIX_points,ma200 > 0,next,"D0 close to D+1 close, 1 session",0,13,4,-0.44999981,1452,650,-0.11000013,,,,all venue dates matching state
+VIX_points,ma200 > 0,second,"D+1 close to D+2 close, 1 session",0,13,7,0.059999466,1448,649,-0.10000038,,,,all venue dates matching state
+VIX_points,ma200 > 0,after,"D0 close to D+2 close, 2 sessions",0,13,4,-0.84000015,1447,639,-0.15000057,,,,all venue dates matching state
+VIX_points,ma200 <= 0,d0,"Eve close to D0 close, 1 session",0,6,0,-1.0999999,2592,1245,-0.029999733,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.019696796,all venue dates matching state
+VIX_points,ma200 <= 0,d1,"Eve close to D+1 close, 2 sessions",0,6,1,-1.7099996,2565,1276,0,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.11176883,all venue dates matching state
+VIX_points,ma200 <= 0,d2,"Eve close to D+2 close, 3 sessions",0,6,1,-2.5199995,2551,1325,0.050000191,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.092223798,all venue dates matching state
+VIX_points,ma200 <= 0,next,"D0 close to D+1 close, 1 session",0,6,1,-0.60999966,2565,1227,-0.029999733,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.1310013,all venue dates matching state
+VIX_points,ma200 <= 0,second,"D+1 close to D+2 close, 1 session",0,6,0,-0.36500025,2551,1219,-0.029999733,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.020265746,all venue dates matching state
+VIX_points,ma200 <= 0,after,"D0 close to D+2 close, 2 sessions",0,6,1,-0.9749999,2551,1261,-0.0099991608,THIN,2010-02-26 2013-02-28 2014-02-17 2014-07-10 2019-07-05 2023-02-01,0.11479512,all venue dates matching state
+VIX_points,y2w > 0,d0,"Eve close to D0 close, 1 session",0,9,0,-1.9700012,2208,1055,-0.020000534,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.0028871686,all venue dates matching state
+VIX_points,y2w > 0,d1,"Eve close to D+1 close, 2 sessions",0,9,0,-2.4700003,2187,1046,-0.039999962,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.0028637279,all venue dates matching state
+VIX_points,y2w > 0,d2,"Eve close to D+2 close, 3 sessions",0,9,1,-2.7900009,2171,1075,-0.010000229,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.020931582,all venue dates matching state
+VIX_points,y2w > 0,next,"D0 close to D+1 close, 1 session",0,9,2,-0.44999981,2187,1045,-0.029999733,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.11366537,all venue dates matching state
+VIX_points,y2w > 0,second,"D+1 close to D+2 close, 1 session",0,9,5,0.31999969,2171,1036,-0.029999733,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.44404455,all venue dates matching state
+VIX_points,y2w > 0,after,"D0 close to D+2 close, 2 sessions",0,9,2,-0.81999969,2171,1045,-0.029999733,THIN,2012-03-16 2014-07-10 2016-02-29 2017-02-01 2018-02-01 2022-02-01 2023-02-01 2024-02-01 2024-07-23,0.10961061,all venue dates matching state
+VIX_points,y2w <= 0,d0,"Eve close to D0 close, 1 session",0,13,1,-1.4000006,2432,1122,-0.06000042,,,,all venue dates matching state
+VIX_points,y2w <= 0,d1,"Eve close to D+1 close, 2 sessions",0,13,3,-1.8999996,2413,1147,-0.049999237,,,,all venue dates matching state
+VIX_points,y2w <= 0,d2,"Eve close to D+2 close, 3 sessions",0,13,1,-2.2299995,2406,1164,-0.059999943,,,,all venue dates matching state
+VIX_points,y2w <= 0,next,"D0 close to D+1 close, 1 session",0,13,4,-0.79999924,2418,1112,-0.059999466,,,,all venue dates matching state
+VIX_points,y2w <= 0,second,"D+1 close to D+2 close, 1 session",0,13,4,-0.34000015,2415,1113,-0.059999466,,,,all venue dates matching state
+VIX_points,y2w <= 0,after,"D0 close to D+2 close, 2 sessions",0,13,4,-1.1899996,2411,1138,-0.06000042,,,,all venue dates matching state
+VIX_points,y2m > 0,d0,"Eve close to D0 close, 1 session",0,11,1,-2.2200003,2325,1102,-0.029999733,,,,all venue dates matching state
+VIX_points,y2m > 0,d1,"Eve close to D+1 close, 2 sessions",0,11,2,-2.4700003,2302,1105,-0.030000687,,,,all venue dates matching state
+VIX_points,y2m > 0,d2,"Eve close to D+2 close, 3 sessions",0,11,1,-2.7900009,2287,1101,-0.059999466,,,,all venue dates matching state
+VIX_points,y2m > 0,next,"D0 close to D+1 close, 1 session",0,11,3,-1.1199996,2304,1081,-0.040000439,,,,all venue dates matching state
+VIX_points,y2m > 0,second,"D+1 close to D+2 close, 1 session",0,11,5,-0.15999985,2292,1075,-0.040000916,,,,all venue dates matching state
+VIX_points,y2m > 0,after,"D0 close to D+2 close, 2 sessions",0,11,3,-1.1899986,2289,1089,-0.030000687,,,,all venue dates matching state
+VIX_points,y2m <= 0,d0,"Eve close to D0 close, 1 session",0,11,0,-1.4000006,2299,1067,-0.050001144,,,,all venue dates matching state
+VIX_points,y2m <= 0,d1,"Eve close to D+1 close, 2 sessions",0,11,1,-1.8999996,2282,1082,-0.049999237,,,,all venue dates matching state
+VIX_points,y2m <= 0,d2,"Eve close to D+2 close, 3 sessions",0,11,1,-2.4799995,2274,1133,0,,,,all venue dates matching state
+VIX_points,y2m <= 0,next,"D0 close to D+1 close, 1 session",0,11,3,-0.44999981,2285,1067,-0.050000191,,,,all venue dates matching state
+VIX_points,y2m <= 0,second,"D+1 close to D+2 close, 1 session",0,11,4,-0.32999992,2278,1065,-0.050000191,,,,all venue dates matching state
+VIX_points,y2m <= 0,after,"D0 close to D+2 close, 2 sessions",0,11,3,-0.76000023,2277,1087,-0.049999237,,,,all venue dates matching state
+VIX_points,rv > 1,d0,"Eve close to D0 close, 1 session",0,9,1,-1.5899992,1927,870,-0.079999924,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.03779372,all venue dates matching state
+VIX_points,rv > 1,d1,"Eve close to D+1 close, 2 sessions",0,9,1,-1.3499994,1907,884,-0.069999695,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.032290651,all venue dates matching state
+VIX_points,rv > 1,d2,"Eve close to D+2 close, 3 sessions",0,9,1,-2.4799995,1897,916,-0.069999695,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.0248721,all venue dates matching state
+VIX_points,rv > 1,next,"D0 close to D+1 close, 1 session",0,9,2,-1.0500011,1907,865,-0.077500114,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.14448802,all venue dates matching state
+VIX_points,rv > 1,second,"D+1 close to D+2 close, 1 session",0,9,4,-0.34000015,1897,883,-0.059999466,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.58443378,all venue dates matching state
+VIX_points,rv > 1,after,"D0 close to D+2 close, 2 sessions",0,9,2,-1.1700001,1897,894,-0.059999466,THIN,2012-03-16 2014-02-17 2016-02-29 2018-02-01 2020-02-01 2022-02-01 2023-02-01 2024-02-01 2026-02-01,0.12149289,all venue dates matching state
+VIX_points,rv <= 1,d0,"Eve close to D0 close, 1 session",0,9,0,-2.2200003,1980,956,-0.020000458,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.0026467499,all venue dates matching state
+VIX_points,rv <= 1,d1,"Eve close to D+1 close, 2 sessions",0,9,1,-2.4700003,1968,957,-0.020000458,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.023721329,all venue dates matching state
+VIX_points,rv <= 1,d2,"Eve close to D+2 close, 3 sessions",0,9,1,-2.6300001,1961,967,-0.020000458,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.021549149,all venue dates matching state
+VIX_points,rv <= 1,next,"D0 close to D+1 close, 1 session",0,9,2,-0.44999981,1968,943,-0.029999733,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.11210641,all venue dates matching state
+VIX_points,rv <= 1,second,"D+1 close to D+2 close, 1 session",0,9,3,-0.1600008,1962,915,-0.045000076,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.32435895,all venue dates matching state
+VIX_points,rv <= 1,after,"D0 close to D+2 close, 2 sessions",0,9,3,-0.84000015,1961,935,-0.029999733,THIN,2010-02-26 2011-02-28 2013-02-28 2014-07-10 2015-02-28 2017-02-01 2019-02-01 2019-07-05 2021-02-01,0.30163342,all venue dates matching state
+VIX_points,Feb 1 before 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,7,6,2.4899998,17,16,2.4899998,THIN,2010-02-01 2011-02-01 2012-02-01 2013-02-01 2014-02-01 2015-02-01 2016-02-01,0.34581975,all 1 February anchors
+VIX_points,Feb 1 since 2017,run,"First January close to eve close, variable sessions, not caused by the event",0,10,10,2.3849998,17,16,2.4899998,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.54539432,all 1 February anchors
+VIX_points,Feb 1 before 2017,d0,"Eve close to D0 close, 1 session",0,8,6,0.27999973,18,7,-0.44499922,THIN,2009-02-01 2010-02-01 2011-02-01 2012-02-01 2013-02-01 2014-02-01 2015-02-01 2016-02-01,0.043269792,all 1 February anchors
+VIX_points,Feb 1 since 2017,d0,"Eve close to D0 close, 1 session",0,10,1,-1.7049999,18,7,-0.44499922,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.053492653,all 1 February anchors
+VIX_points,Feb 1 before 2017,d1,"Eve close to D+1 close, 2 sessions",0,8,7,0.68000126,18,8,-0.52000046,THIN,2009-02-01 2010-02-01 2011-02-01 2012-02-01 2013-02-01 2014-02-01 2015-02-01 2016-02-01,0.016746827,all 1 February anchors
+VIX_points,Feb 1 since 2017,d1,"Eve close to D+1 close, 2 sessions",0,10,1,-1.4950008,18,8,-0.52000046,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.025206785,all 1 February anchors
+VIX_points,Feb 1 before 2017,d2,"Eve close to D+2 close, 3 sessions",0,8,5,0.91499996,18,6,-0.65499878,THIN,2009-02-01 2010-02-01 2011-02-01 2012-02-01 2013-02-01 2014-02-01 2015-02-01 2016-02-01,0.087943911,all 1 February anchors
+VIX_points,Feb 1 since 2017,d2,"Eve close to D+2 close, 3 sessions",0,10,1,-1.9099998,18,6,-0.65499878,THIN,2017-02-01 2018-02-01 2019-02-01 2020-02-01 2021-02-01 2022-02-01 2023-02-01 2024-02-01 2025-02-01 2026-02-01,0.10404918,all 1 February anchors

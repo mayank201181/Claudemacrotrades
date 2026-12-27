@@ -1,0 +1,449 @@
+asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme
+CSI 300,all,d0,last pre close to D0 close (%),0,118,76,0.18713904,2912,1492,0.020982038,,,
+CSI 300,all,d1,last pre close to D0 +1 sessions close (%),0,118,68,0.10410643,2911,1492,0.036676919,,,
+CSI 300,all,d2,last pre close to D0 +2 sessions close (%),0,118,60,0.0074908051,2910,1504,0.054150987,,,
+CSI 300,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,112,61,1.1605821,2852,1477,0.29930962,,,
+CSI 300,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,19,7,-0.58618409,672,379,0.36240843,,,
+CSI 300,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,19,10,0.3833743,672,378,0.86861215,,,
+CSI 300,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,118,61,1,2910,1159,0,,,
+CSI 300,group power,d0,last pre close to D0 close (%),0,4,3,0.2450516,2912,1492,0.020982038,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.33126936
+CSI 300,group power,d1,last pre close to D0 +1 sessions close (%),0,4,3,0.54427072,2911,1492,0.036676919,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.33153978
+CSI 300,group power,d2,last pre close to D0 +2 sessions close (%),0,4,3,0.80922937,2910,1504,0.054150987,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.33817324
+CSI 300,group power,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,4,1,-0.81292889,2852,1477,0.29930962,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.28616751
+CSI 300,group power,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,3,0.21156444,672,379,0.36240843,THIN,2021-10-11 2021-10-12 2021-10-21,0.17939478
+CSI 300,group power,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,0,-1.4624411,672,378,0.86861215,THIN,2021-10-11 2021-10-12 2021-10-21,0.083740234
+CSI 300,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,1,0,2910,1159,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.47817118
+CSI 300,group quota,d0,last pre close to D0 close (%),0,22,14,0.18713904,2912,1492,0.020982038,,,
+CSI 300,group quota,d1,last pre close to D0 +1 sessions close (%),0,22,13,0.25546026,2911,1492,0.036676919,,,
+CSI 300,group quota,d2,last pre close to D0 +2 sessions close (%),0,22,13,0.53072929,2910,1504,0.054150987,,,
+CSI 300,group quota,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,22,15,2.6080008,2852,1477,0.29930962,,,
+CSI 300,group quota,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,672,379,0.36240843,,,
+CSI 300,group quota,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,672,378,0.86861215,,,
+CSI 300,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,22,11,0.5,2910,1159,0,,,
+CSI 300,group rule,d0,last pre close to D0 close (%),0,38,21,0.091278059,2912,1492,0.020982038,,,
+CSI 300,group rule,d1,last pre close to D0 +1 sessions close (%),0,38,22,0.17045192,2911,1492,0.036676919,,,
+CSI 300,group rule,d2,last pre close to D0 +2 sessions close (%),0,38,18,-0.17493269,2910,1504,0.054150987,,,
+CSI 300,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,36,17,-0.22738446,2852,1477,0.29930962,,,
+CSI 300,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,7,2,-0.58618409,672,379,0.36240843,THIN,2015-12-10 2016-11-25 2016-11-28 2016-12-27 2024-11-21 2024-12-18 2025-12-29,0.13537688
+CSI 300,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,7,4,0.88464539,672,378,0.86861215,THIN,2015-12-10 2016-11-25 2016-11-28 2016-12-27 2024-11-21 2024-12-18 2025-12-29,0.63460247
+CSI 300,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,38,18,0,2910,1159,0,,,
+CSI 300,group shutdown,d0,last pre close to D0 close (%),0,1,1,2.1805434,2912,1492,0.020982038,THIN,2016-07-12,0.51236264
+CSI 300,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,2.4830411,2911,1492,0.036676919,THIN,2016-07-12,0.51253865
+CSI 300,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.2923021,2910,1504,0.054150987,THIN,2016-07-12,0.51683849
+CSI 300,group shutdown,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,1,1,3.1005235,2852,1477,0.29930962,THIN,2016-07-12,0.51788219
+CSI 300,group shutdown,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,672,379,0.36240843,,,
+CSI 300,group shutdown,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,672,378,0.86861215,,,
+CSI 300,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2016-07-12,0.60171821
+CSI 300,group words,d0,last pre close to D0 close (%),0,53,37,0.2785854,2912,1492,0.020982038,,,
+CSI 300,group words,d1,last pre close to D0 +1 sessions close (%),0,53,29,0.010864054,2911,1492,0.036676919,,,
+CSI 300,group words,d2,last pre close to D0 +2 sessions close (%),0,53,25,-0.28781334,2910,1504,0.054150987,,,
+CSI 300,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,49,27,1.1605041,2852,1477,0.29930962,,,
+CSI 300,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,9,2,-1.322046,672,379,0.36240843,THIN,2015-11-11 2015-12-22 2016-12-19 2017-11-27 2021-10-25 2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.041502168
+CSI 300,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,9,6,0.61318289,672,378,0.86861215,THIN,2015-11-11 2015-12-22 2016-12-19 2017-11-27 2021-10-25 2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.39069563
+CSI 300,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,53,31,1,2910,1159,0,,,
+Rebar,all,d0,last pre close to D0 close (%),0,92,41,-0.39763081,2912,1461,0.024007151,,,
+Rebar,all,d1,last pre close to D0 +1 sessions close (%),0,92,46,0.027563396,2911,1480,0.063051702,,,
+Rebar,all,d2,last pre close to D0 +2 sessions close (%),0,92,44,-0.30984303,2910,1490,0.096262548,,,
+Rebar,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,89,40,-1.610468,2852,1438,0.10504237,,,
+Rebar,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,15,4,-2.8464927,672,410,1.0723971,,,
+Rebar,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,15,13,6.5816918,672,411,1.36419,,,
+Rebar,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,92,27,0,2871,1134,0,,,
+Rebar,group power,d0,last pre close to D0 close (%),0,4,2,-1.6846769,2912,1461,0.024007151,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.68492004
+Rebar,group power,d1,last pre close to D0 +1 sessions close (%),0,4,1,-4.9663942,2911,1480,0.063051702,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.2999829
+Rebar,group power,d2,last pre close to D0 +2 sessions close (%),0,4,1,-5.8136933,2910,1490,0.096262548,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.29467917
+Rebar,group power,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,4,0,-23.525033,2852,1438,0.10504237,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.06042262
+Rebar,group power,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,0,-24.956522,672,410,1.0723971,THIN,2021-10-11 2021-10-12 2021-10-21,0.059264695
+Rebar,group power,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,3,2.9895713,672,411,1.36419,THIN,2021-10-11 2021-10-12 2021-10-21,0.22877978
+Rebar,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,1,0,2871,1134,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.48388479
+Rebar,group quota,d0,last pre close to D0 close (%),0,15,6,-0.55248619,2912,1461,0.024007151,,,
+Rebar,group quota,d1,last pre close to D0 +1 sessions close (%),0,15,6,-0.35659705,2911,1480,0.063051702,,,
+Rebar,group quota,d2,last pre close to D0 +2 sessions close (%),0,15,8,0.20320041,2910,1490,0.096262548,,,
+Rebar,group quota,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,15,5,-5.3340107,2852,1438,0.10504237,,,
+Rebar,group quota,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,672,410,1.0723971,,,
+Rebar,group quota,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,672,411,1.36419,,,
+Rebar,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,15,3,0,2871,1134,0,,,
+Rebar,group rule,d0,last pre close to D0 close (%),0,24,10,-0.40907612,2912,1461,0.024007151,,,
+Rebar,group rule,d1,last pre close to D0 +1 sessions close (%),0,24,13,0.092561506,2911,1480,0.063051702,,,
+Rebar,group rule,d2,last pre close to D0 +2 sessions close (%),0,24,12,-0.030382102,2910,1490,0.096262548,,,
+Rebar,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,24,11,-1.7306416,2852,1438,0.10504237,,,
+Rebar,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,5,1,-1.8822724,672,410,1.0723971,THIN,2015-12-10 2016-11-25 2016-11-28 2016-12-27 2024-12-18,0.079496248
+Rebar,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,5,4,16.872197,672,411,1.36419,THIN,2015-12-10 2016-11-25 2016-11-28 2016-12-27 2024-12-18,0.35730427
+Rebar,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,24,10,0,2871,1134,0,,,
+Rebar,group shutdown,d0,last pre close to D0 close (%),0,1,1,5.2674897,2912,1461,0.024007151,THIN,2016-07-12,0.50171703
+Rebar,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,3.5390947,2911,1480,0.063051702,THIN,2016-07-12,0.50841635
+Rebar,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,3.8683128,2910,1490,0.096262548,THIN,2016-07-12,0.51202749
+Rebar,group shutdown,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,1,0,-3.127572,2852,1438,0.10504237,THIN,2016-07-12,0.49579243
+Rebar,group shutdown,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,672,410,1.0723971,,,
+Rebar,group shutdown,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,672,411,1.36419,,,
+Rebar,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2871,1134,0,THIN,2016-07-12,0.60501567
+Rebar,group words,d0,last pre close to D0 close (%),0,48,22,-0.25386617,2912,1461,0.024007151,,,
+Rebar,group words,d1,last pre close to D0 +1 sessions close (%),0,48,25,0.076615064,2911,1480,0.063051702,,,
+Rebar,group words,d2,last pre close to D0 +2 sessions close (%),0,48,22,-0.65324506,2910,1490,0.096262548,,,
+Rebar,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,45,24,1.6499515,2852,1438,0.10504237,,,
+Rebar,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,7,3,-0.72342794,672,410,1.0723971,THIN,2015-11-11 2015-12-22 2016-12-19 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.27046257
+Rebar,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,7,6,3.7556054,672,411,1.36419,THIN,2015-11-11 2015-12-22 2016-12-19 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.17431152
+Rebar,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,48,13,0,2871,1134,0,,,
+Aluminium,all,d0,last pre close to D0 close (%),0,58,31,0.029857261,2912,1490,0.03681935,,,
+Aluminium,all,d1,last pre close to D0 +1 sessions close (%),0,58,28,-0.13463355,2911,1505,0.063492063,,,
+Aluminium,all,d2,last pre close to D0 +2 sessions close (%),0,58,29,0.085800086,2910,1514,0.078110605,,,
+Aluminium,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,54,27,-0.052096426,2852,1639,1.0603296,,,
+Aluminium,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,11,5,-0.92915215,672,374,0.73760314,,,
+Aluminium,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,11,9,4.726997,672,359,0.69904341,,,
+Aluminium,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,57,22,0,2854,1112,0,,,
+Aluminium,group power,d0,last pre close to D0 close (%),0,4,3,0.99927442,2912,1490,0.03681935,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.33021498
+Aluminium,group power,d1,last pre close to D0 +1 sessions close (%),0,4,2,0.92877778,2911,1505,0.063492063,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.66156966
+Aluminium,group power,d2,last pre close to D0 +2 sessions close (%),0,4,3,1.7281095,2910,1514,0.078110605,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.3435118
+Aluminium,group power,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,4,0,-10.76308,2852,1639,1.0603296,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.032722398
+Aluminium,group power,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,0,-10.633633,672,374,0.73760314,THIN,2021-10-11 2021-10-12 2021-10-21,0.087204917
+Aluminium,group power,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,1,0,672,359,0.69904341,THIN,2021-10-11 2021-10-12 2021-10-21,0.4487409
+Aluminium,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,2,0.5,2854,1112,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.50680436
+Aluminium,group quota,d0,last pre close to D0 close (%),0,1,0,-0.54495913,2912,1490,0.03681935,THIN,2015-01-20,0.48832418
+Aluminium,group quota,d1,last pre close to D0 +1 sessions close (%),0,1,0,-0.54495913,2911,1505,0.063492063,THIN,2015-01-20,0.48299553
+Aluminium,group quota,d2,last pre close to D0 +2 sessions close (%),0,1,0,-0.15570261,2910,1514,0.078110605,THIN,2015-01-20,0.47972509
+Aluminium,group quota,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,1,1,2.4133904,2852,1639,1.0603296,THIN,2015-01-20,0.57468443
+Aluminium,group quota,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,672,374,0.73760314,,,
+Aluminium,group quota,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,672,359,0.69904341,,,
+Aluminium,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,1,1,2854,1112,0,THIN,2015-01-20,0.38962859
+Aluminium,group rule,d0,last pre close to D0 close (%),0,11,4,-0.73770492,2912,1490,0.03681935,,,
+Aluminium,group rule,d1,last pre close to D0 +1 sessions close (%),0,11,5,-0.49515164,2911,1505,0.063492063,,,
+Aluminium,group rule,d2,last pre close to D0 +2 sessions close (%),0,11,6,0.17160017,2910,1514,0.078110605,,,
+Aluminium,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,10,4,-9.9846891,2852,1639,1.0603296,THIN,2015-09-02 2015-09-15 2015-12-10 2016-01-28 2021-08-27 2025-07-14 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.21164583
+Aluminium,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,1,1,3.4911526,672,374,0.73760314,THIN,2015-12-10,0.55654762
+Aluminium,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,1,1,5.12939,672,359,0.69904341,THIN,2015-12-10,0.53422619
+Aluminium,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,11,4,0,2854,1112,0,,,
+Aluminium,group words,d0,last pre close to D0 close (%),0,42,24,0.055842779,2912,1490,0.03681935,,,
+Aluminium,group words,d1,last pre close to D0 +1 sessions close (%),0,42,21,0.010904014,2911,1505,0.063492063,,,
+Aluminium,group words,d2,last pre close to D0 +2 sessions close (%),0,42,20,0,2910,1514,0.078110605,,,
+Aluminium,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,39,22,1.5805705,2852,1639,1.0603296,,,
+Aluminium,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,7,4,0.27803522,672,374,0.73760314,THIN,2015-11-11 2015-12-22 2016-12-19 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.62212786
+Aluminium,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,7,7,5.9541985,672,359,0.69904341,THIN,2015-11-11 2015-12-22 2016-12-19 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.012418703
+Aluminium,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,41,15,0,2854,1112,0,,,
+Thermal coal,all,d0,last pre close to D0 close (%),0,56,29,0.071306446,1855,943,0.042808219,,,
+Thermal coal,all,d1,last pre close to D0 +1 sessions close (%),0,56,28,0.028011204,1844,940,0.06542576,,,
+Thermal coal,all,d2,last pre close to D0 +2 sessions close (%),0,56,23,-0.21596609,1837,928,0.062833805,,,
+Thermal coal,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,56,32,2.5948013,1751,942,1.2838802,,,
+Thermal coal,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,9,1,-7.572959,428,124,-4.1230446,THIN,2015-11-11 2015-12-10 2015-12-22 2016-12-19 2017-11-27 2021-10-11 2021-10-12 2021-10-21 2021-10-25,0.2149231
+Thermal coal,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,9,9,7.2083879,428,318,4.8967236,THIN,2015-11-11 2015-12-10 2015-12-22 2016-12-19 2017-11-27 2021-10-11 2021-10-12 2021-10-21 2021-10-25,0.06900017
+Thermal coal,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,56,21,0,1808,702,0,,,
+Thermal coal,group power,d0,last pre close to D0 close (%),0,4,3,6.7760383,1855,943,0.042808219,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.32513724
+Thermal coal,group power,d1,last pre close to D0 +1 sessions close (%),0,4,2,3.7013798,1844,940,0.06542576,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.67271688
+Thermal coal,group power,d2,last pre close to D0 +2 sessions close (%),0,4,3,11.168484,1837,928,0.062833805,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.32029705
+Thermal coal,group power,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,4,0,-49.14403,1751,942,1.2838802,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.045566902
+Thermal coal,group power,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,0,-52.265303,428,124,-4.1230446,THIN,2021-10-11 2021-10-12 2021-10-21,0.35833518
+Thermal coal,group power,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,3,4.5224636,428,318,4.8967236,THIN,2021-10-11 2021-10-12 2021-10-21,0.41015693
+Thermal coal,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,0,0,1808,702,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.14003184
+Thermal coal,group quota,d0,last pre close to D0 close (%),0,16,11,0.77501172,1855,943,0.042808219,,,
+Thermal coal,group quota,d1,last pre close to D0 +1 sessions close (%),0,16,10,0.38096402,1844,940,0.06542576,,,
+Thermal coal,group quota,d2,last pre close to D0 +2 sessions close (%),0,16,7,-0.46562977,1837,928,0.062833805,,,
+Thermal coal,group quota,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,16,8,-0.70946578,1751,942,1.2838802,,,
+Thermal coal,group quota,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,428,124,-4.1230446,,,
+Thermal coal,group quota,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,428,318,4.8967236,,,
+Thermal coal,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,16,5,0,1808,702,0,,,
+Thermal coal,group rule,d0,last pre close to D0 close (%),0,10,4,-0.38780458,1855,943,0.042808219,THIN,2015-01-20 2015-09-02 2015-09-15 2015-12-10 2016-01-26 2016-01-28 2016-04-14 2016-08-17 2016-08-22 2021-08-27,0.35656942
+Thermal coal,group rule,d1,last pre close to D0 +1 sessions close (%),0,10,4,-0.021276596,1844,940,0.06542576,THIN,2015-01-20 2015-09-02 2015-09-15 2015-12-10 2016-01-26 2016-01-28 2016-04-14 2016-08-17 2016-08-22 2021-08-27,0.35317747
+Thermal coal,group rule,d2,last pre close to D0 +2 sessions close (%),0,10,4,-0.088243687,1837,928,0.062833805,THIN,2015-01-20 2015-09-02 2015-09-15 2015-12-10 2016-01-26 2016-01-28 2016-04-14 2016-08-17 2016-08-22 2021-08-27,0.36429406
+Thermal coal,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,10,6,14.753593,1751,942,1.2838802,THIN,2015-01-20 2015-09-02 2015-09-15 2015-12-10 2016-01-26 2016-01-28 2016-04-14 2016-08-17 2016-08-22 2021-08-27,0.47320892
+Thermal coal,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,1,1,5.0964187,428,124,-4.1230446,THIN,2015-12-10,0.28971963
+Thermal coal,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,1,1,17.627785,428,318,4.8967236,THIN,2015-12-10,0.74299065
+Thermal coal,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,10,7,1,1808,702,0,THIN,2015-01-20 2015-09-02 2015-09-15 2015-12-10 2016-01-26 2016-01-28 2016-04-14 2016-08-17 2016-08-22 2021-08-27,0.046547592
+Thermal coal,group shutdown,d0,last pre close to D0 close (%),0,1,1,4.1503906,1855,943,0.042808219,THIN,2016-07-12,0.5083558
+Thermal coal,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,4.7363281,1844,940,0.06542576,THIN,2016-07-12,0.50976139
+Thermal coal,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,4.296875,1837,928,0.062833805,THIN,2016-07-12,0.50517148
+Thermal coal,group shutdown,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,1,1,35.9375,1751,942,1.2838802,THIN,2016-07-12,0.5379783
+Thermal coal,group shutdown,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,428,124,-4.1230446,,,
+Thermal coal,group shutdown,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,428,318,4.8967236,,,
+Thermal coal,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,1808,702,0,THIN,2016-07-12,0.61172566
+Thermal coal,group words,d0,last pre close to D0 close (%),0,25,10,-0.45336788,1855,943,0.042808219,,,
+Thermal coal,group words,d1,last pre close to D0 +1 sessions close (%),0,25,11,-0.38860104,1844,940,0.06542576,,,
+Thermal coal,group words,d2,last pre close to D0 +2 sessions close (%),0,25,8,-0.67401961,1837,928,0.062833805,,,
+Thermal coal,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,25,17,11.977856,1751,942,1.2838802,,,
+Thermal coal,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,5,0,-6.6317088,428,124,-4.1230446,THIN,2015-11-11 2015-12-22 2016-12-19 2017-11-27 2021-10-25,0.18077946
+Thermal coal,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,5,5,11.484677,428,318,4.8967236,THIN,2015-11-11 2015-12-22 2016-12-19 2017-11-27 2021-10-25,0.22642103
+Thermal coal,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,25,9,0,1808,702,0,,,
+Coking coal,all,d0,last pre close to D0 close (%),0,84,43,0.088394846,2912,1462,0.035146475,,,
+Coking coal,all,d1,last pre close to D0 +1 sessions close (%),0,84,42,0.0085150625,2911,1502,0.11139993,,,
+Coking coal,all,d2,last pre close to D0 +2 sessions close (%),0,84,46,0.31579937,2910,1479,0.073300548,,,
+Coking coal,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,81,40,-0.32320621,2852,1382,-0.70277778,,,
+Coking coal,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,12,4,-4.7371654,672,264,-2.8071193,,,
+Coking coal,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,12,10,4.317781,672,392,1.8865977,,,
+Coking coal,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,83,32,0,2870,1139,0,,,
+Coking coal,group power,d0,last pre close to D0 close (%),0,4,3,4.8198196,2912,1462,0.035146475,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.31559701
+Coking coal,group power,d1,last pre close to D0 +1 sessions close (%),0,4,3,3.3750643,2911,1502,0.11139993,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.33683524
+Coking coal,group power,d2,last pre close to D0 +2 sessions close (%),0,4,3,5.9531181,2910,1479,0.073300548,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.32497203
+Coking coal,group power,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,4,0,-29.052763,2852,1382,-0.70277778,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.07057831
+Coking coal,group power,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,0,-34.628923,672,264,-2.8071193,THIN,2021-10-11 2021-10-12 2021-10-21,0.22380649
+Coking coal,group power,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,3,4.8687458,672,392,1.8865977,THIN,2021-10-11 2021-10-12 2021-10-21,0.19849537
+Coking coal,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,0,0,2870,1139,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.13233072
+Coking coal,group quota,d0,last pre close to D0 close (%),0,16,7,-0.083982891,2912,1462,0.035146475,,,
+Coking coal,group quota,d1,last pre close to D0 +1 sessions close (%),0,16,7,-0.34709671,2911,1502,0.11139993,,,
+Coking coal,group quota,d2,last pre close to D0 +2 sessions close (%),0,16,8,-0.038721972,2910,1479,0.073300548,,,
+Coking coal,group quota,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,16,4,-8.3948494,2852,1382,-0.70277778,,,
+Coking coal,group quota,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,672,264,-2.8071193,,,
+Coking coal,group quota,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,672,392,1.8865977,,,
+Coking coal,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,16,5,0,2870,1139,0,,,
+Coking coal,group rule,d0,last pre close to D0 close (%),0,15,7,0,2912,1462,0.035146475,,,
+Coking coal,group rule,d1,last pre close to D0 +1 sessions close (%),0,15,9,0.52310375,2911,1502,0.11139993,,,
+Coking coal,group rule,d2,last pre close to D0 +2 sessions close (%),0,15,9,1.0759919,2910,1479,0.073300548,,,
+Coking coal,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,15,8,8.4328883,2852,1382,-0.70277778,,,
+Coking coal,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,1,1,11.220472,672,264,-2.8071193,THIN,2015-12-10,0.39285714
+Coking coal,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,1,1,8.4070796,672,392,1.8865977,THIN,2015-12-10,0.58333333
+Coking coal,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,14,6,0,2870,1139,0,,,
+Coking coal,group shutdown,d0,last pre close to D0 close (%),0,1,1,4.3978349,2912,1462,0.035146475,THIN,2016-07-12,0.50206044
+Coking coal,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,2.165088,2911,1502,0.11139993,THIN,2016-07-12,0.51597389
+Coking coal,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,0.067658999,2910,1479,0.073300548,THIN,2016-07-12,0.50824742
+Coking coal,group shutdown,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,1,1,43.369418,2852,1382,-0.70277778,THIN,2016-07-12,0.48457223
+Coking coal,group shutdown,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,672,264,-2.8071193,,,
+Coking coal,group shutdown,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,672,392,1.8865977,,,
+Coking coal,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,1,1,2870,1139,0,THIN,2016-07-12,0.39686411
+Coking coal,group words,d0,last pre close to D0 close (%),0,48,25,0.39978883,2912,1462,0.035146475,,,
+Coking coal,group words,d1,last pre close to D0 +1 sessions close (%),0,48,22,-0.47935509,2911,1502,0.11139993,,,
+Coking coal,group words,d2,last pre close to D0 +2 sessions close (%),0,48,25,0.28201933,2910,1479,0.073300548,,,
+Coking coal,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,45,27,10.907542,2852,1382,-0.70277778,,,
+Coking coal,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,8,3,-2.4326897,672,264,-2.8071193,THIN,2015-11-11 2015-12-22 2016-12-19 2017-11-27 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.61062172
+Coking coal,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,8,6,3.7568656,672,392,1.8865977,THIN,2015-11-11 2015-12-22 2016-12-19 2017-11-27 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.28154878
+Coking coal,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,48,20,0,2870,1139,0,,,
+Polysilicon,all,d0,last pre close to D0 close (%),0,34,19,0.37617347,484,223,-0.17075666,,,
+Polysilicon,all,d1,last pre close to D0 +1 sessions close (%),0,34,19,0.64852421,483,224,-0.16750419,,,
+Polysilicon,all,d2,last pre close to D0 +2 sessions close (%),0,34,21,0.99144263,482,226,-0.20844854,,,
+Polysilicon,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,29,12,-6.2225877,424,181,-3.4020589,,,
+Polysilicon,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,2,3.8644311,65,52,5.4049136,THIN,2025-10-29 2025-12-12 2025-12-29,0.488
+Polysilicon,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,0,-30.757942,65,7,-17.765884,THIN,2025-10-29 2025-12-12 2025-12-29,0.710467
+Polysilicon,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,34,14,0,480,191,0,,,
+Polysilicon,group rule,d0,last pre close to D0 close (%),0,12,6,0.015421375,484,223,-0.17075666,,,
+Polysilicon,group rule,d1,last pre close to D0 +1 sessions close (%),0,12,5,-0.28222752,483,224,-0.16750419,,,
+Polysilicon,group rule,d2,last pre close to D0 +2 sessions close (%),0,12,5,-0.82313858,482,226,-0.20844854,,,
+Polysilicon,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,11,6,0.013704262,424,181,-3.4020589,,,
+Polysilicon,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,1,0,-1.7555763,65,52,5.4049136,THIN,2025-12-29,0.2
+Polysilicon,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,1,0,-39.148826,65,7,-17.765884,THIN,2025-12-29,0.89230769
+Polysilicon,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,12,5,0,480,191,0,,,
+Polysilicon,group words,d0,last pre close to D0 close (%),0,22,13,0.37617347,484,223,-0.17075666,,,
+Polysilicon,group words,d1,last pre close to D0 +1 sessions close (%),0,22,14,1.1859242,483,224,-0.16750419,,,
+Polysilicon,group words,d2,last pre close to D0 +2 sessions close (%),0,22,16,1.2450486,482,226,-0.20844854,,,
+Polysilicon,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,18,6,-13.064264,424,181,-3.4020589,,,
+Polysilicon,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,2,2,5.2115827,65,52,5.4049136,THIN,2025-10-29 2025-12-12,0.64
+Polysilicon,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,2,0,-21.594441,65,7,-17.765884,THIN,2025-10-29 2025-12-12,0.79621302
+Polysilicon,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,22,9,0,480,191,0,,,
+Lithium carbonate,all,d0,last pre close to D0 close (%),0,35,19,0.17411492,832,410,-0.010926573,,,
+Lithium carbonate,all,d1,last pre close to D0 +1 sessions close (%),0,35,20,1.0849655,831,400,-0.090252708,,,
+Lithium carbonate,all,d2,last pre close to D0 +2 sessions close (%),0,35,18,0.042271382,830,369,-0.50159986,,,
+Lithium carbonate,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,30,12,-10.938377,772,344,-4.4745799,,,
+Lithium carbonate,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,4,4,24.525646,183,112,1.5810277,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.14030325
+Lithium carbonate,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,4,3,25.834841,183,113,2.153048,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.50561916
+Lithium carbonate,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,35,14,0,824,310,0,,,
+Lithium carbonate,group rule,d0,last pre close to D0 close (%),0,9,5,0.18317599,832,410,-0.010926573,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.48225778
+Lithium carbonate,group rule,d1,last pre close to D0 +1 sessions close (%),0,9,6,2.3866685,831,400,-0.090252708,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.21858577
+Lithium carbonate,group rule,d2,last pre close to D0 +2 sessions close (%),0,9,6,1.3683548,830,369,-0.50159986,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.15756167
+Lithium carbonate,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,9,3,-27.710843,772,344,-4.4745799,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.37161799
+Lithium carbonate,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,183,112,1.5810277,,,
+Lithium carbonate,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,183,113,2.153048,,,
+Lithium carbonate,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,3,0,824,310,0,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.54267898
+Lithium carbonate,group words,d0,last pre close to D0 close (%),0,26,14,0.14020654,832,410,-0.010926573,,,
+Lithium carbonate,group words,d1,last pre close to D0 +1 sessions close (%),0,26,14,0.59025235,831,400,-0.090252708,,,
+Lithium carbonate,group words,d2,last pre close to D0 +2 sessions close (%),0,26,12,-0.24461062,830,369,-0.50159986,,,
+Lithium carbonate,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,21,9,-5.7301294,772,344,-4.4745799,,,
+Lithium carbonate,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,4,4,24.525646,183,112,1.5810277,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.14030325
+Lithium carbonate,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,4,3,25.834841,183,113,2.153048,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.50561916
+Lithium carbonate,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,26,11,0,824,310,0,,,
+Baoshan,all,d0,last pre close to D0 close (%),0,84,49,0.27046277,2812,1339,0,,,
+Baoshan,all,d1,last pre close to D0 +1 sessions close (%),0,84,39,-0.30069776,2806,1331,-0.10662758,,,
+Baoshan,all,d2,last pre close to D0 +2 sessions close (%),0,84,34,-0.31750702,2800,1325,0,,,
+Baoshan,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,71,34,-1.0741179,2504,1215,-0.31476884,,,
+Baoshan,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,11,5,-1.2389411,611,303,0,,,
+Baoshan,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,11,5,0,611,369,3.709954,,,
+Baoshan,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,82,42,1,2687,1046,0,,,
+Baoshan,group power,d0,last pre close to D0 close (%),0,4,1,-2.0392331,2812,1339,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.34906322
+Baoshan,group power,d1,last pre close to D0 +1 sessions close (%),0,4,1,-4.2147291,2806,1331,-0.10662758,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.35194146
+Baoshan,group power,d2,last pre close to D0 +2 sessions close (%),0,4,0,-4.2653067,2800,1325,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.07700802
+Baoshan,group power,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,4,0,-15.392802,2504,1215,-0.31476884,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.07022219
+Baoshan,group power,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,0,-14.660315,611,303,0,THIN,2021-10-11 2021-10-12 2021-10-21,0.12809392
+Baoshan,group power,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,2,0.97765605,611,369,3.709954,THIN,2021-10-11 2021-10-12 2021-10-21,0.65364692
+Baoshan,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,1,0,2687,1046,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.49379991
+Baoshan,group quota,d0,last pre close to D0 close (%),0,13,9,0.45385374,2812,1339,0,,,
+Baoshan,group quota,d1,last pre close to D0 +1 sessions close (%),0,13,6,-0.43795231,2806,1331,-0.10662758,,,
+Baoshan,group quota,d2,last pre close to D0 +2 sessions close (%),0,13,6,-0.10741384,2800,1325,0,,,
+Baoshan,group quota,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,10,6,4.2023921,2504,1215,-0.31476884,THIN,2015-03-30 2016-01-08 2016-01-25 2016-02-05 2017-03-06 2017-05-11 2018-01-22 2018-01-25 2018-03-05 2025-09-23,0.34116813
+Baoshan,group quota,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,611,303,0,,,
+Baoshan,group quota,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,611,369,3.709954,,,
+Baoshan,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,13,6,0,2687,1046,0,,,
+Baoshan,group rule,d0,last pre close to D0 close (%),0,22,11,0.17361094,2812,1339,0,,,
+Baoshan,group rule,d1,last pre close to D0 +1 sessions close (%),0,22,12,0.3110805,2806,1331,-0.10662758,,,
+Baoshan,group rule,d2,last pre close to D0 +2 sessions close (%),0,22,11,0.028663656,2800,1325,0,,,
+Baoshan,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,18,11,2.571789,2504,1215,-0.31476884,,,
+Baoshan,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,2,2,2.5915724,611,303,0,THIN,2015-12-10 2024-12-18,0.24592509
+Baoshan,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,2,1,0.058628483,611,369,3.709954,THIN,2015-12-10 2024-12-18,0.63527099
+Baoshan,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,10,0.5,2687,1046,0,,,
+Baoshan,group shutdown,d0,last pre close to D0 close (%),0,0,0,,2812,1339,0,,,
+Baoshan,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2806,1331,-0.10662758,,,
+Baoshan,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2800,1325,0,,,
+Baoshan,group shutdown,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,2504,1215,-0.31476884,,,
+Baoshan,group shutdown,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,611,303,0,,,
+Baoshan,group shutdown,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,611,369,3.709954,,,
+Baoshan,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2687,1046,0,,,
+Baoshan,group words,d0,last pre close to D0 close (%),0,45,28,0.26881695,2812,1339,0,,,
+Baoshan,group words,d1,last pre close to D0 +1 sessions close (%),0,45,20,-0.27027001,2806,1331,-0.10662758,,,
+Baoshan,group words,d2,last pre close to D0 +2 sessions close (%),0,45,17,-0.43540978,2800,1325,0,,,
+Baoshan,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,39,17,-2.0766791,2504,1215,-0.31476884,,,
+Baoshan,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,6,3,0.17878879,611,303,0,THIN,2015-11-11 2015-12-22 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.6485471
+Baoshan,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,6,2,-3.4703284,611,369,3.709954,THIN,2015-11-11 2015-12-22 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.17381448
+Baoshan,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,45,25,1,2687,1046,0,,,
+Chalco,all,d0,last pre close to D0 close (%),0,57,26,0,2792,1329,0,,,
+Chalco,all,d1,last pre close to D0 +1 sessions close (%),0,57,24,-0.22050171,2785,1319,0,,,
+Chalco,all,d2,last pre close to D0 +2 sessions close (%),0,57,22,-1.262625,2778,1314,-0.12602428,,,
+Chalco,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,51,16,-9.3877557,2401,1130,-1.1428561,,,
+Chalco,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,11,3,-6.3694268,577,282,0,,,
+Chalco,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,11,4,-2.2988562,577,359,4.1322273,,,
+Chalco,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,54,17,0,2637,990,0,,,
+Chalco,group power,d0,last pre close to D0 close (%),0,4,1,-1.8679372,2792,1329,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.34933086
+Chalco,group power,d1,last pre close to D0 +1 sessions close (%),0,4,0,-4.8710701,2785,1319,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.076777697
+Chalco,group power,d2,last pre close to D0 +2 sessions close (%),0,4,0,-5.2681537,2778,1314,-0.12602428,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.077132133
+Chalco,group power,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,4,0,-20.635777,2401,1130,-1.1428561,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.078526016
+Chalco,group power,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,0,-18.034989,577,282,0,THIN,2021-10-11 2021-10-12 2021-10-21,0.13364066
+Chalco,group power,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,0,-2.6272631,577,359,4.1322273,THIN,2021-10-11 2021-10-12 2021-10-21,0.053931443
+Chalco,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,1,0,2637,990,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.51804899
+Chalco,group quota,d0,last pre close to D0 close (%),0,1,1,1.7110204,2792,1329,0,THIN,2015-01-20,0.47600287
+Chalco,group quota,d1,last pre close to D0 +1 sessions close (%),0,1,1,6.6539903,2785,1319,0,THIN,2015-01-20,0.47360862
+Chalco,group quota,d2,last pre close to D0 +2 sessions close (%),0,1,1,11.78707,2778,1314,-0.12602428,THIN,2015-01-20,0.47300216
+Chalco,group quota,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,2401,1130,-1.1428561,,,
+Chalco,group quota,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,577,282,0,,,
+Chalco,group quota,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,577,359,4.1322273,,,
+Chalco,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2637,990,0,THIN,2015-01-20,0.62457338
+Chalco,group rule,d0,last pre close to D0 close (%),0,11,3,-1.3443652,2792,1329,0,,,
+Chalco,group rule,d1,last pre close to D0 +1 sessions close (%),0,11,4,-0.79455897,2785,1319,0,,,
+Chalco,group rule,d2,last pre close to D0 +2 sessions close (%),0,11,4,-2.0431362,2778,1314,-0.12602428,,,
+Chalco,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,10,2,-9.2884743,2401,1130,-1.1428561,THIN,2015-09-02 2015-09-15 2015-12-10 2016-01-28 2021-08-27 2025-07-14 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.078553415
+Chalco,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,1,1,1.4285652,577,282,0,THIN,2015-12-10,0.48873484
+Chalco,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,1,0,-10.663979,577,359,4.1322273,THIN,2015-12-10,0.37781629
+Chalco,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,11,4,0,2637,990,0,,,
+Chalco,group words,d0,last pre close to D0 close (%),0,41,21,0.20941889,2792,1329,0,,,
+Chalco,group words,d1,last pre close to D0 +1 sessions close (%),0,41,19,-0.085765257,2785,1319,0,,,
+Chalco,group words,d2,last pre close to D0 +2 sessions close (%),0,41,17,-0.60514313,2778,1314,-0.12602428,,,
+Chalco,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,37,14,-7.7348061,2401,1130,-1.1428561,,,
+Chalco,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,7,2,-5.1526716,577,282,0,THIN,2015-11-11 2015-12-22 2016-12-19 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.24545747
+Chalco,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,7,4,3.4369891,577,359,4.1322273,THIN,2015-11-11 2015-12-22 2016-12-19 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.53098849
+Chalco,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,38,12,0,2637,990,0,,,
+Shenhua,all,d0,last pre close to D0 close (%),0,83,42,0.06519054,2829,1438,0.050522087,,,
+Shenhua,all,d1,last pre close to D0 +1 sessions close (%),0,83,40,0,2823,1459,0.10648855,,,
+Shenhua,all,d2,last pre close to D0 +2 sessions close (%),0,82,43,0.1784171,2817,1466,0.14724263,,,
+Shenhua,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,71,44,5.9423072,2497,1407,1.7987615,,,
+Shenhua,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,12,9,0.53998281,671,342,0.12360751,,,
+Shenhua,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,12,5,-0.2664317,671,440,2.8863215,,,
+Shenhua,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,81,32,0,2781,1087,0,,,
+Shenhua,group power,d0,last pre close to D0 close (%),0,4,3,3.4882751,2829,1438,0.050522087,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.32506258
+Shenhua,group power,d1,last pre close to D0 +1 sessions close (%),0,4,1,-2.5103648,2823,1459,0.10648855,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.28769485
+Shenhua,group power,d2,last pre close to D0 +2 sessions close (%),0,4,3,0.84420078,2817,1466,0.14724263,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.34372511
+Shenhua,group power,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,4,2,1.2071055,2497,1407,1.7987615,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.58680213
+Shenhua,group power,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,3,2.503419,671,342,0.12360751,THIN,2021-10-11 2021-10-12 2021-10-21,0.13240694
+Shenhua,group power,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,1,0,671,440,2.8863215,THIN,2021-10-11 2021-10-12 2021-10-21,0.27394804
+Shenhua,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,2,0.5,2781,1087,0,THIN,2021-09-30 2021-10-11 2021-10-12 2021-10-21,0.50895987
+Shenhua,group quota,d0,last pre close to D0 close (%),0,16,11,0.555057,2829,1438,0.050522087,,,
+Shenhua,group quota,d1,last pre close to D0 +1 sessions close (%),0,16,11,1.3325478,2823,1459,0.10648855,,,
+Shenhua,group quota,d2,last pre close to D0 +2 sessions close (%),0,16,13,1.6151205,2817,1466,0.14724263,,,
+Shenhua,group quota,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,13,7,4.5801482,2497,1407,1.7987615,,,
+Shenhua,group quota,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,671,342,0.12360751,,,
+Shenhua,group quota,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,671,440,2.8863215,,,
+Shenhua,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,16,5,0,2781,1087,0,,,
+Shenhua,group rule,d0,last pre close to D0 close (%),0,15,6,-0.40788864,2829,1438,0.050522087,,,
+Shenhua,group rule,d1,last pre close to D0 +1 sessions close (%),0,15,7,-0.47586468,2823,1459,0.10648855,,,
+Shenhua,group rule,d2,last pre close to D0 +2 sessions close (%),0,15,6,-0.86297592,2817,1466,0.14724263,,,
+Shenhua,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,13,9,5.0515715,2497,1407,1.7987615,,,
+Shenhua,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,1,1,1.7675066,671,342,0.12360751,THIN,2015-12-10,0.50968703
+Shenhua,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,1,0,-7.3480318,671,440,2.8863215,THIN,2015-12-10,0.3442623
+Shenhua,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,15,5,0,2781,1087,0,,,
+Shenhua,group shutdown,d0,last pre close to D0 close (%),0,1,1,4.8644878,2829,1438,0.050522087,THIN,2016-07-12,0.50830682
+Shenhua,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,3.8915876,2823,1459,0.10648855,THIN,2016-07-12,0.51682607
+Shenhua,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.6407235,2817,1466,0.14724263,THIN,2016-07-12,0.52041179
+Shenhua,group shutdown,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,1,1,7.8526761,2497,1407,1.7987615,THIN,2016-07-12,0.56347617
+Shenhua,group shutdown,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,671,342,0.12360751,,,
+Shenhua,group shutdown,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,671,440,2.8863215,,,
+Shenhua,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2781,1087,0,THIN,2016-07-12,0.60913341
+Shenhua,group words,d0,last pre close to D0 close (%),0,47,21,-0.10365617,2829,1438,0.050522087,,,
+Shenhua,group words,d1,last pre close to D0 +1 sessions close (%),0,47,20,-0.31152964,2823,1459,0.10648855,,,
+Shenhua,group words,d2,last pre close to D0 +2 sessions close (%),0,46,20,-0.33750159,2817,1466,0.14724263,,,
+Shenhua,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,40,25,6.629409,2497,1407,1.7987615,,,
+Shenhua,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,8,5,0.49597734,671,342,0.12360751,THIN,2015-11-11 2015-12-22 2016-12-19 2017-11-27 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.38466884
+Shenhua,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,8,4,1.2033192,671,440,2.8863215,THIN,2015-11-11 2015-12-22 2016-12-19 2017-11-27 2021-10-25 2024-12-13 2025-10-29 2025-12-12,0.28139201
+Shenhua,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,45,20,0,2781,1087,0,,,
+Tongwei,all,d0,last pre close to D0 close (%),0,39,22,0.21834561,2743,1302,-0.057571839,,,
+Tongwei,all,d1,last pre close to D0 +1 sessions close (%),0,39,19,-0.14577593,2731,1281,-0.26288719,,,
+Tongwei,all,d2,last pre close to D0 +2 sessions close (%),0,39,22,1.1770465,2719,1285,-0.30120454,,,
+Tongwei,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,28,13,-0.98786511,2139,977,-2.1346488,,,
+Tongwei,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,0,-12.435641,558,251,-1.3205033,THIN,2024-11-21 2024-12-13 2025-10-29,0.16653769
+Tongwei,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,0,-2.8041647,558,266,-0.43565499,THIN,2024-11-21 2024-12-13 2025-10-29,0.14329992
+Tongwei,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,38,13,0,2657,1021,0,,,
+Tongwei,group rule,d0,last pre close to D0 close (%),0,15,12,1.9417499,2743,1302,-0.057571839,,,
+Tongwei,group rule,d1,last pre close to D0 +1 sessions close (%),0,15,8,0.24259697,2731,1281,-0.26288719,,,
+Tongwei,group rule,d2,last pre close to D0 +2 sessions close (%),0,15,10,2.0264276,2719,1285,-0.30120454,,,
+Tongwei,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,11,7,5.4625539,2139,977,-2.1346488,,,
+Tongwei,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,1,0,-18.111109,558,251,-1.3205033,THIN,2024-11-21,0.55017921
+Tongwei,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,1,0,-5.9249269,558,266,-0.43565499,THIN,2024-11-21,0.52329749
+Tongwei,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,15,6,0,2657,1021,0,,,
+Tongwei,group words,d0,last pre close to D0 close (%),0,24,10,-0.31173133,2743,1302,-0.057571839,,,
+Tongwei,group words,d1,last pre close to D0 +1 sessions close (%),0,24,11,-0.28104862,2731,1281,-0.26288719,,,
+Tongwei,group words,d2,last pre close to D0 +2 sessions close (%),0,24,12,0.00015003133,2719,1285,-0.30120454,,,
+Tongwei,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,17,6,-10.305174,2139,977,-2.1346488,,,
+Tongwei,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,2,0,-10.83967,558,251,-1.3205033,THIN,2024-12-13 2025-10-29,0.30269716
+Tongwei,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,2,0,-1.9868771,558,266,-0.43565499,THIN,2024-12-13 2025-10-29,0.27384026
+Tongwei,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,23,7,0,2657,1021,0,,,
+LONGi,all,d0,last pre close to D0 close (%),0,40,23,0.15964294,2885,1417,0,,,
+LONGi,all,d1,last pre close to D0 +1 sessions close (%),0,40,23,0.60700614,2876,1436,0,,,
+LONGi,all,d2,last pre close to D0 +2 sessions close (%),0,40,21,0.25482186,2867,1440,0.045103841,,,
+LONGi,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,35,15,-5.4921167,2426,1207,-0.039981636,,,
+LONGi,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,5,1,-4.3112496,590,248,-1.3883034,THIN,2024-11-21 2024-12-13 2025-10-29 2025-12-12 2025-12-29,0.30272678
+LONGi,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,5,4,4.1374957,590,338,1.8327178,THIN,2024-11-21 2024-12-13 2025-10-29 2025-12-12 2025-12-29,0.29173163
+LONGi,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,40,12,0,2838,1115,0,,,
+LONGi,group rule,d0,last pre close to D0 close (%),0,15,12,1.2851394,2885,1417,0,,,
+LONGi,group rule,d1,last pre close to D0 +1 sessions close (%),0,15,11,0.61585778,2876,1436,0,,,
+LONGi,group rule,d2,last pre close to D0 +2 sessions close (%),0,15,9,0.91826836,2867,1440,0.045103841,,,
+LONGi,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,14,5,-5.8526844,2426,1207,-0.039981636,,,
+LONGi,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,2,0,-9.9244428,590,248,-1.3883034,THIN,2024-11-21 2025-12-29,0.33600689
+LONGi,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,2,1,-0.23894479,590,338,1.8327178,THIN,2024-11-21 2025-12-29,0.67180695
+LONGi,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,15,5,0,2838,1115,0,,,
+LONGi,group words,d0,last pre close to D0 close (%),0,25,11,-0.87939914,2885,1417,0,,,
+LONGi,group words,d1,last pre close to D0 +1 sessions close (%),0,25,12,0,2876,1436,0,,,
+LONGi,group words,d2,last pre close to D0 +2 sessions close (%),0,25,12,-0.45897833,2867,1440,0.045103841,,,
+LONGi,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,21,10,-1.9333331,2426,1207,-0.039981636,,,
+LONGi,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,3,1,-3.7036977,590,248,-1.3883034,THIN,2024-12-13 2025-10-29 2025-12-12,0.61848049
+LONGi,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,3,3,6.318679,590,338,1.8327178,THIN,2024-12-13 2025-10-29 2025-12-12,0.18801568
+LONGi,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,25,7,0,2838,1115,0,,,
+Ganfeng,all,d0,last pre close to D0 close (%),0,35,17,0,2885,1421,-0.036298471,,,
+Ganfeng,all,d1,last pre close to D0 +1 sessions close (%),0,35,17,0,2877,1376,-0.1794864,,,
+Ganfeng,all,d2,last pre close to D0 +2 sessions close (%),0,35,15,-0.69773929,2869,1414,-0.068447833,,,
+Ganfeng,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,30,12,-13.70741,2470,1043,-4.9697258,,,
+Ganfeng,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,4,1,-1.4631155,661,264,-3.6189691,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.47624595
+Ganfeng,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,4,4,6.3523657,661,377,1.9238011,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.105818
+Ganfeng,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,34,12,0,2854,1129,0,,,
+Ganfeng,group rule,d0,last pre close to D0 close (%),0,9,6,0.56905993,2885,1421,-0.036298471,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.23945523
+Ganfeng,group rule,d1,last pre close to D0 +1 sessions close (%),0,9,6,0.41125243,2877,1376,-0.1794864,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.21304389
+Ganfeng,group rule,d2,last pre close to D0 +2 sessions close (%),0,9,4,-0.69773929,2869,1414,-0.068447833,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.51757946
+Ganfeng,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,9,2,-26.47186,2470,1043,-4.9697258,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.1922389
+Ganfeng,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,661,264,-3.6189691,,,
+Ganfeng,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,661,377,1.9238011,,,
+Ganfeng,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,6,1,2854,1129,0,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.094512245
+Ganfeng,group words,d0,last pre close to D0 close (%),0,26,11,-0.53336731,2885,1421,-0.036298471,,,
+Ganfeng,group words,d1,last pre close to D0 +1 sessions close (%),0,26,11,-0.53319094,2877,1376,-0.1794864,,,
+Ganfeng,group words,d2,last pre close to D0 +2 sessions close (%),0,26,11,-0.73688193,2869,1414,-0.068447833,,,
+Ganfeng,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,21,10,-6.8147421,2470,1043,-4.9697258,,,
+Ganfeng,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,4,1,-1.4631155,661,264,-3.6189691,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.47624595
+Ganfeng,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,4,4,6.3523657,661,377,1.9238011,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.105818
+Ganfeng,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,25,6,0,2854,1129,0,,,
+CATL,all,d0,last pre close to D0 close (%),0,35,20,0.21158854,2071,992,-0.079585803,,,
+CATL,all,d1,last pre close to D0 +1 sessions close (%),0,35,15,-0.89719281,2069,1009,-0.092267456,,,
+CATL,all,d2,last pre close to D0 +2 sessions close (%),0,35,12,-0.85170731,2067,1028,-0.017999539,,,
+CATL,all,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,30,11,-4.4955965,1951,1141,3.9788788,,,
+CATL,all,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,4,0,-3.8949688,488,221,-0.49422868,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.089611915
+CATL,all,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,4,1,-4.0075287,488,269,1.293234,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.23984067
+CATL,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,35,20,1,2061,830,0,,,
+CATL,group rule,d0,last pre close to D0 close (%),0,9,5,0.0054222615,2071,992,-0.079585803,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.44843105
+CATL,group rule,d1,last pre close to D0 +1 sessions close (%),0,9,4,-1.3812155,2069,1009,-0.092267456,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.53030599
+CATL,group rule,d2,last pre close to D0 +2 sessions close (%),0,9,2,-1.9091619,2067,1028,-0.017999539,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.092491012
+CATL,group rule,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,9,2,-23.032173,1951,1141,3.9788788,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.031191653
+CATL,group rule,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,0,0,,488,221,-0.49422868,,,
+CATL,group rule,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,0,0,,488,269,1.293234,,,
+CATL,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,6,1,2061,830,0,THIN,2024-05-09 2025-07-14 2026-01-09 2026-04-10 2026-06-25 2026-07-22 2026-09-07 2026-09-14 2026-09-21,0.10241247
+CATL,group words,d0,last pre close to D0 close (%),0,26,15,0.27949886,2071,992,-0.079585803,,,
+CATL,group words,d1,last pre close to D0 +1 sessions close (%),0,26,11,-0.52791139,2069,1009,-0.092267456,,,
+CATL,group words,d2,last pre close to D0 +2 sessions close (%),0,26,10,-0.79770807,2067,1028,-0.017999539,,,
+CATL,group words,d60,"last pre close to D0 +60 sessions close (%) | background, not caused by the event",0,21,9,-3.636151,1951,1141,3.9788788,,,
+CATL,group words,d60_dec,"pre to last Dec close, D0 +60 sessions path (%) | background, not caused by the event",0,4,0,-3.8949688,488,221,-0.49422868,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.089611915
+CATL,group words,d60_jan,"last Dec close to D0 +60 sessions close (%) | background, not caused by the event",0,4,1,-4.0075287,488,269,1.293234,THIN,2024-12-13 2025-10-29 2025-12-01 2025-12-12,0.23984067
+CATL,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,26,14,1,2061,830,0,,,

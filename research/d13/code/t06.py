@@ -174,7 +174,7 @@ def grade(x):
     # A fixed view's background wrong rate uses all December closes in its pair.
     stats = []
     for label, pick in [('YE numeric',x.category.isin(['numeric','house subset'])),
-                        ('Polls incl text', x.ids.str.match('R|P19I',na=False)),
+                        ('Polls incl text', x.ids.str.match('R|P19I|B22G',na=False)),
                         ('All incl wording', x.call_sign.abs()==1)]:
         for matched in [False,True]:
             subset = x[pick & (x.fy.notna() if matched else True)]
@@ -200,6 +200,8 @@ def grade(x):
 def build():
     fx = prices()
     turns = calendar(fx)
+    from t06_surveys import survey_panels
+    survey_panels(fx,turns,dump)
     tips = dated_calls(receipts(),fx)
     x = turns.merge(tips, how='left',on=['pair','year'],validate='1:1')
     for h in HORIZONS:

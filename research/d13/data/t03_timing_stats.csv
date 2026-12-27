@@ -1,0 +1,1057 @@
+asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme
+CSI 300,all,d0,last pre close to D0 close (%),0,88,45,0.02654518,2912,1492,0.020982038,,,
+CSI 300,all,d0_dec,"pre to last Dec close, D0 path (%)",0,1,0,0,12,0,0,THIN,2025-01-02,1
+CSI 300,all,d0_jan,last Dec close to D0 close (%),0,1,0,-2.9101047,12,7,0.69575603,THIN,2025-01-02,0.41666667
+CSI 300,all,d1,last pre close to D0 +1 sessions close (%),0,87,49,0.20095911,2911,1492,0.036676919,,,
+CSI 300,all,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,1,0,0,23,8,0,THIN,2025-01-02,0.65217391
+CSI 300,all,d1_jan,last Dec close to D0 +1 sessions close (%),0,1,0,-4.0598133,23,13,0.55067246,THIN,2025-01-02,0.43478261
+CSI 300,all,d2,last pre close to D0 +2 sessions close (%),0,87,46,0.13660004,2910,1504,0.054150987,,,
+CSI 300,all,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,1,0,0,34,16,0,THIN,2025-01-02,0.52941176
+CSI 300,all,d2_jan,last Dec close to D0 +2 sessions close (%),0,1,0,-4.2171231,34,20,0.81820394,THIN,2025-01-02,0.41176471
+CSI 300,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,87,36,0,2910,1159,0,,,
+CSI 300,week > 0,d0,last pre close to D0 close (%),0,34,20,0.060663116,2912,1492,0.020982038,,,
+CSI 300,week > 0,d1,last pre close to D0 +1 sessions close (%),0,34,15,-0.074343317,2911,1492,0.036676919,,,
+CSI 300,week > 0,d2,last pre close to D0 +2 sessions close (%),0,34,14,-0.18869426,2910,1504,0.054150987,,,
+CSI 300,week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,34,15,0,2910,1159,0,,,
+CSI 300,week <= 0,d0,last pre close to D0 close (%),0,54,25,-0.12472974,2912,1492,0.020982038,,,
+CSI 300,week <= 0,d1,last pre close to D0 +1 sessions close (%),0,53,34,0.55494337,2911,1492,0.036676919,,,
+CSI 300,week <= 0,d2,last pre close to D0 +2 sessions close (%),0,53,32,0.24895098,2910,1504,0.054150987,,,
+CSI 300,week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,53,21,0,2910,1159,0,,,
+CSI 300,month > 0,d0,last pre close to D0 close (%),0,22,13,0.40112146,2912,1492,0.020982038,,,
+CSI 300,month > 0,d1,last pre close to D0 +1 sessions close (%),0,21,12,0.13173911,2911,1492,0.036676919,,,
+CSI 300,month > 0,d2,last pre close to D0 +2 sessions close (%),0,21,12,0.16666464,2910,1504,0.054150987,,,
+CSI 300,month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,21,11,1,2910,1159,0,,,
+CSI 300,month <= 0,d0,last pre close to D0 close (%),0,66,32,-0.094112034,2912,1492,0.020982038,,,
+CSI 300,month <= 0,d1,last pre close to D0 +1 sessions close (%),0,66,37,0.23920498,2911,1492,0.036676919,,,
+CSI 300,month <= 0,d2,last pre close to D0 +2 sessions close (%),0,66,34,0.076318367,2910,1504,0.054150987,,,
+CSI 300,month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,66,25,0,2910,1159,0,,,
+CSI 300,ma50 > 0,d0,last pre close to D0 close (%),0,20,13,0.56102028,2912,1492,0.020982038,,,
+CSI 300,ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,20,13,0.58602916,2911,1492,0.036676919,,,
+CSI 300,ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,20,13,0.37048536,2910,1504,0.054150987,,,
+CSI 300,ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,12,1,2910,1159,0,,,
+CSI 300,ma50 <= 0,d0,last pre close to D0 close (%),0,68,32,-0.094112034,2912,1492,0.020982038,,,
+CSI 300,ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,67,36,0.11913336,2911,1492,0.036676919,,,
+CSI 300,ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,67,33,-0.086939899,2910,1504,0.054150987,,,
+CSI 300,ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,67,24,0,2910,1159,0,,,
+CSI 300,ma200 > 0,d0,last pre close to D0 close (%),0,42,23,0.060663116,2912,1492,0.020982038,,,
+CSI 300,ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,42,23,0.12318941,2911,1492,0.036676919,,,
+CSI 300,ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,42,19,-0.12440612,2910,1504,0.054150987,,,
+CSI 300,ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,42,22,1,2910,1159,0,,,
+CSI 300,ma200 <= 0,d0,last pre close to D0 close (%),0,46,22,-0.085226639,2912,1492,0.020982038,,,
+CSI 300,ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,45,26,0.27745085,2911,1492,0.036676919,,,
+CSI 300,ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,45,27,0.52857721,2910,1504,0.054150987,,,
+CSI 300,ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,45,14,0,2910,1159,0,,,
+CSI 300,y2w > 0,d0,last pre close to D0 close (%),0,32,15,-0.1243985,2912,1492,0.020982038,,,
+CSI 300,y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,31,16,0.13173911,2911,1492,0.036676919,,,
+CSI 300,y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,31,18,0.22144931,2910,1504,0.054150987,,,
+CSI 300,y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,31,12,0,2910,1159,0,,,
+CSI 300,y2w <= 0,d0,last pre close to D0 close (%),0,56,30,0.057317022,2912,1492,0.020982038,,,
+CSI 300,y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,56,33,0.30653112,2911,1492,0.036676919,,,
+CSI 300,y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,56,28,-0.033341829,2910,1504,0.054150987,,,
+CSI 300,y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,56,24,0,2910,1159,0,,,
+CSI 300,y2m > 0,d0,last pre close to D0 close (%),0,41,18,-0.16760824,2912,1492,0.020982038,,,
+CSI 300,y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,40,19,-0.071313036,2911,1492,0.036676919,,,
+CSI 300,y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,40,17,-0.15234241,2910,1504,0.054150987,,,
+CSI 300,y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,40,17,0,2910,1159,0,,,
+CSI 300,y2m <= 0,d0,last pre close to D0 close (%),0,47,27,0.16254439,2912,1492,0.020982038,,,
+CSI 300,y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,47,30,0.35070746,2911,1492,0.036676919,,,
+CSI 300,y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,47,29,0.52830904,2910,1504,0.054150987,,,
+CSI 300,y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,47,19,0,2910,1159,0,,,
+CSI 300,rv > 1,d0,last pre close to D0 close (%),0,64,37,0.14616653,2912,1492,0.020982038,,,
+CSI 300,rv > 1,d1,last pre close to D0 +1 sessions close (%),0,63,35,0.13173911,2911,1492,0.036676919,,,
+CSI 300,rv > 1,d2,last pre close to D0 +2 sessions close (%),0,63,32,0.090102232,2910,1504,0.054150987,,,
+CSI 300,rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,63,26,0,2910,1159,0,,,
+CSI 300,rv <= 1,d0,last pre close to D0 close (%),0,24,8,-0.29902012,2912,1492,0.020982038,,,
+CSI 300,rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,24,14,0.7404912,2911,1492,0.036676919,,,
+CSI 300,rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,24,14,0.37048536,2910,1504,0.054150987,,,
+CSI 300,rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,24,10,0,2910,1159,0,,,
+CSI 300,group cash,d0,last pre close to D0 close (%),0,3,3,0.96446225,2912,1492,0.020982038,THIN,2023-10-24 2024-02-07 2025-04-08,0.13450312
+CSI 300,group cash,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+CSI 300,group cash,d0_jan,last Dec close to D0 close (%),0,0,0,,12,7,0.69575603,,,
+CSI 300,group cash,d1,last pre close to D0 +1 sessions close (%),0,3,3,1.6076384,2911,1492,0.036676919,THIN,2023-10-24 2024-02-07 2025-04-08,0.13464178
+CSI 300,group cash,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,8,0,,,
+CSI 300,group cash,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,13,0.55067246,,,
+CSI 300,group cash,d2,last pre close to D0 +2 sessions close (%),0,3,3,2.7816613,2910,1504,0.054150987,THIN,2023-10-24 2024-02-07 2025-04-08,0.13805894
+CSI 300,group cash,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+CSI 300,group cash,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,20,0.81820394,,,
+CSI 300,group cash,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2910,1159,0,THIN,2023-10-24 2024-02-07 2025-04-08,0.21786099
+CSI 300,group cash / week > 0,d0,last pre close to D0 close (%),0,1,1,0.96446225,2912,1492,0.020982038,THIN,2024-02-07,0.51236264
+CSI 300,group cash / week > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.6076384,2911,1492,0.036676919,THIN,2024-02-07,0.51253865
+CSI 300,group cash / week > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.7816613,2910,1504,0.054150987,THIN,2024-02-07,0.51683849
+CSI 300,group cash / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2024-02-07,0.60171821
+CSI 300,group cash / week <= 0,d0,last pre close to D0 close (%),0,2,2,1.0396804,2912,1492,0.020982038,THIN,2023-10-24 2025-04-08,0.26251547
+CSI 300,group cash / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,1.7909764,2911,1492,0.036676919,THIN,2023-10-24 2025-04-08,0.26269586
+CSI 300,group cash / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,2.6035122,2910,1504,0.054150987,THIN,2023-10-24 2025-04-08,0.26712202
+CSI 300,group cash / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2023-10-24 2025-04-08,0.36206481
+CSI 300,group cash / month > 0,d0,last pre close to D0 close (%),0,1,1,0.96446225,2912,1492,0.020982038,THIN,2024-02-07,0.51236264
+CSI 300,group cash / month > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.6076384,2911,1492,0.036676919,THIN,2024-02-07,0.51253865
+CSI 300,group cash / month > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.7816613,2910,1504,0.054150987,THIN,2024-02-07,0.51683849
+CSI 300,group cash / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2024-02-07,0.60171821
+CSI 300,group cash / month <= 0,d0,last pre close to D0 close (%),0,2,2,1.0396804,2912,1492,0.020982038,THIN,2023-10-24 2025-04-08,0.26251547
+CSI 300,group cash / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,1.7909764,2911,1492,0.036676919,THIN,2023-10-24 2025-04-08,0.26269586
+CSI 300,group cash / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,2.6035122,2910,1504,0.054150987,THIN,2023-10-24 2025-04-08,0.26712202
+CSI 300,group cash / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2023-10-24 2025-04-08,0.36206481
+CSI 300,group cash / ma50 > 0,d0,last pre close to D0 close (%),0,0,0,,2912,1492,0.020982038,,,
+CSI 300,group cash / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2911,1492,0.036676919,,,
+CSI 300,group cash / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2910,1504,0.054150987,,,
+CSI 300,group cash / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2910,1159,0,,,
+CSI 300,group cash / ma50 <= 0,d0,last pre close to D0 close (%),0,3,3,0.96446225,2912,1492,0.020982038,THIN,2023-10-24 2024-02-07 2025-04-08,0.13450312
+CSI 300,group cash / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,3,3,1.6076384,2911,1492,0.036676919,THIN,2023-10-24 2024-02-07 2025-04-08,0.13464178
+CSI 300,group cash / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,3,3,2.7816613,2910,1504,0.054150987,THIN,2023-10-24 2024-02-07 2025-04-08,0.13805894
+CSI 300,group cash / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2910,1159,0,THIN,2023-10-24 2024-02-07 2025-04-08,0.21786099
+CSI 300,group cash / ma200 > 0,d0,last pre close to D0 close (%),0,0,0,,2912,1492,0.020982038,,,
+CSI 300,group cash / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2911,1492,0.036676919,,,
+CSI 300,group cash / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2910,1504,0.054150987,,,
+CSI 300,group cash / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2910,1159,0,,,
+CSI 300,group cash / ma200 <= 0,d0,last pre close to D0 close (%),0,3,3,0.96446225,2912,1492,0.020982038,THIN,2023-10-24 2024-02-07 2025-04-08,0.13450312
+CSI 300,group cash / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,3,3,1.6076384,2911,1492,0.036676919,THIN,2023-10-24 2024-02-07 2025-04-08,0.13464178
+CSI 300,group cash / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,3,3,2.7816613,2910,1504,0.054150987,THIN,2023-10-24 2024-02-07 2025-04-08,0.13805894
+CSI 300,group cash / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2910,1159,0,THIN,2023-10-24 2024-02-07 2025-04-08,0.21786099
+CSI 300,group cash / y2w > 0,d0,last pre close to D0 close (%),0,2,2,0.66773932,2912,1492,0.020982038,THIN,2023-10-24 2024-02-07,0.26251547
+CSI 300,group cash / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,1.2387345,2911,1492,0.036676919,THIN,2023-10-24 2024-02-07,0.26269586
+CSI 300,group cash / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,1.965057,2910,1504,0.054150987,THIN,2023-10-24 2024-02-07,0.26712202
+CSI 300,group cash / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2023-10-24 2024-02-07,0.36206481
+CSI 300,group cash / y2w <= 0,d0,last pre close to D0 close (%),0,1,1,1.7083445,2912,1492,0.020982038,THIN,2025-04-08,0.51236264
+CSI 300,group cash / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,2.7121222,2911,1492,0.036676919,THIN,2025-04-08,0.51253865
+CSI 300,group cash / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,4.0585718,2910,1504,0.054150987,THIN,2025-04-08,0.51683849
+CSI 300,group cash / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2025-04-08,0.60171821
+CSI 300,group cash / y2m > 0,d0,last pre close to D0 close (%),0,1,1,0.96446225,2912,1492,0.020982038,THIN,2024-02-07,0.51236264
+CSI 300,group cash / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.6076384,2911,1492,0.036676919,THIN,2024-02-07,0.51253865
+CSI 300,group cash / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.7816613,2910,1504,0.054150987,THIN,2024-02-07,0.51683849
+CSI 300,group cash / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2024-02-07,0.60171821
+CSI 300,group cash / y2m <= 0,d0,last pre close to D0 close (%),0,2,2,1.0396804,2912,1492,0.020982038,THIN,2023-10-24 2025-04-08,0.26251547
+CSI 300,group cash / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,1.7909764,2911,1492,0.036676919,THIN,2023-10-24 2025-04-08,0.26269586
+CSI 300,group cash / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,2.6035122,2910,1504,0.054150987,THIN,2023-10-24 2025-04-08,0.26712202
+CSI 300,group cash / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2023-10-24 2025-04-08,0.36206481
+CSI 300,group cash / rv > 1,d0,last pre close to D0 close (%),0,2,2,1.3364034,2912,1492,0.020982038,THIN,2024-02-07 2025-04-08,0.26251547
+CSI 300,group cash / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,2,2,2.1598803,2911,1492,0.036676919,THIN,2024-02-07 2025-04-08,0.26269586
+CSI 300,group cash / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,2,2,3.4201166,2910,1504,0.054150987,THIN,2024-02-07 2025-04-08,0.26712202
+CSI 300,group cash / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2024-02-07 2025-04-08,0.36206481
+CSI 300,group cash / rv <= 1,d0,last pre close to D0 close (%),0,1,1,0.37101639,2912,1492,0.020982038,THIN,2023-10-24,0.51236264
+CSI 300,group cash / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,1,1,0.86983052,2911,1492,0.036676919,THIN,2023-10-24,0.51253865
+CSI 300,group cash / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,1,1,1.1484526,2910,1504,0.054150987,THIN,2023-10-24,0.51683849
+CSI 300,group cash / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2023-10-24,0.60171821
+CSI 300,group credit,d0,last pre close to D0 close (%),0,3,2,0.57379549,2912,1492,0.020982038,THIN,2015-07-09 2024-10-22 2026-11-03,0.51854018
+CSI 300,group credit,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+CSI 300,group credit,d0_jan,last Dec close to D0 close (%),0,0,0,,12,7,0.69575603,,,
+CSI 300,group credit,d1,last pre close to D0 +1 sessions close (%),0,3,3,2.1016102,2911,1492,0.036676919,THIN,2015-07-09 2024-10-22 2026-11-03,0.13464178
+CSI 300,group credit,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,8,0,,,
+CSI 300,group credit,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,13,0.55067246,,,
+CSI 300,group credit,d2,last pre close to D0 +2 sessions close (%),0,3,2,2.4020892,2910,1504,0.054150987,THIN,2015-07-09 2024-10-22 2026-11-03,0.52524818
+CSI 300,group credit,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+CSI 300,group credit,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,20,0.81820394,,,
+CSI 300,group credit,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,2,1,2910,1159,0,THIN,2015-07-09 2024-10-22 2026-11-03,0.34952755
+CSI 300,group credit / week > 0,d0,last pre close to D0 close (%),0,0,0,,2912,1492,0.020982038,,,
+CSI 300,group credit / week > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2911,1492,0.036676919,,,
+CSI 300,group credit / week > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2910,1504,0.054150987,,,
+CSI 300,group credit / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2910,1159,0,,,
+CSI 300,group credit / week <= 0,d0,last pre close to D0 close (%),0,3,2,0.57379549,2912,1492,0.020982038,THIN,2015-07-09 2024-10-22 2026-11-03,0.51854018
+CSI 300,group credit / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,3,3,2.1016102,2911,1492,0.036676919,THIN,2015-07-09 2024-10-22 2026-11-03,0.13464178
+CSI 300,group credit / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,3,2,2.4020892,2910,1504,0.054150987,THIN,2015-07-09 2024-10-22 2026-11-03,0.52524818
+CSI 300,group credit / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,2,1,2910,1159,0,THIN,2015-07-09 2024-10-22 2026-11-03,0.34952755
+CSI 300,group credit / month > 0,d0,last pre close to D0 close (%),0,1,1,0.57379549,2912,1492,0.020982038,THIN,2024-10-22,0.51236264
+CSI 300,group credit / month > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,0.96589754,2911,1492,0.036676919,THIN,2024-10-22,0.51253865
+CSI 300,group credit / month > 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-0.16187233,2910,1504,0.054150987,THIN,2024-10-22,0.48316151
+CSI 300,group credit / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,1,1,2910,1159,0,THIN,2024-10-22,0.39828179
+CSI 300,group credit / month <= 0,d0,last pre close to D0 close (%),0,2,1,3.1019206,2912,1492,0.020982038,THIN,2015-07-09 2026-11-03,0.73748453
+CSI 300,group credit / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,7.104793,2911,1492,0.036676919,THIN,2015-07-09 2026-11-03,0.26269586
+CSI 300,group credit / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,8.6916808,2910,1504,0.054150987,THIN,2015-07-09 2026-11-03,0.26712202
+CSI 300,group credit / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2910,1159,0,THIN,2015-07-09 2026-11-03,0.63793519
+CSI 300,group credit / ma50 > 0,d0,last pre close to D0 close (%),0,1,1,0.57379549,2912,1492,0.020982038,THIN,2024-10-22,0.51236264
+CSI 300,group credit / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,0.96589754,2911,1492,0.036676919,THIN,2024-10-22,0.51253865
+CSI 300,group credit / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-0.16187233,2910,1504,0.054150987,THIN,2024-10-22,0.48316151
+CSI 300,group credit / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,1,1,2910,1159,0,THIN,2024-10-22,0.39828179
+CSI 300,group credit / ma50 <= 0,d0,last pre close to D0 close (%),0,2,1,3.1019206,2912,1492,0.020982038,THIN,2015-07-09 2026-11-03,0.73748453
+CSI 300,group credit / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,7.104793,2911,1492,0.036676919,THIN,2015-07-09 2026-11-03,0.26269586
+CSI 300,group credit / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,8.6916808,2910,1504,0.054150987,THIN,2015-07-09 2026-11-03,0.26712202
+CSI 300,group credit / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2910,1159,0,THIN,2015-07-09 2026-11-03,0.63793519
+CSI 300,group credit / ma200 > 0,d0,last pre close to D0 close (%),0,2,2,3.4890195,2912,1492,0.020982038,THIN,2015-07-09 2024-10-22,0.26251547
+CSI 300,group credit / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,6.5369367,2911,1492,0.036676919,THIN,2015-07-09 2024-10-22,0.26269586
+CSI 300,group credit / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,2,1,7.4097,2910,1504,0.054150987,THIN,2015-07-09 2024-10-22,0.73287798
+CSI 300,group credit / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2910,1159,0,THIN,2015-07-09 2024-10-22,0.63793519
+CSI 300,group credit / ma200 <= 0,d0,last pre close to D0 close (%),0,1,0,-0.2004023,2912,1492,0.020982038,THIN,2026-11-03,0.48763736
+CSI 300,group credit / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,2.1016102,2911,1492,0.036676919,THIN,2026-11-03,0.51253865
+CSI 300,group credit / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.4020892,2910,1504,0.054150987,THIN,2026-11-03,0.51683849
+CSI 300,group credit / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,1,1,2910,1159,0,THIN,2026-11-03,0.39828179
+CSI 300,group credit / y2w > 0,d0,last pre close to D0 close (%),0,0,0,,2912,1492,0.020982038,,,
+CSI 300,group credit / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2911,1492,0.036676919,,,
+CSI 300,group credit / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2910,1504,0.054150987,,,
+CSI 300,group credit / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2910,1159,0,,,
+CSI 300,group credit / y2w <= 0,d0,last pre close to D0 close (%),0,3,2,0.57379549,2912,1492,0.020982038,THIN,2015-07-09 2024-10-22 2026-11-03,0.51854018
+CSI 300,group credit / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,3,3,2.1016102,2911,1492,0.036676919,THIN,2015-07-09 2024-10-22 2026-11-03,0.13464178
+CSI 300,group credit / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,3,2,2.4020892,2910,1504,0.054150987,THIN,2015-07-09 2024-10-22 2026-11-03,0.52524818
+CSI 300,group credit / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,2,1,2910,1159,0,THIN,2015-07-09 2024-10-22 2026-11-03,0.34952755
+CSI 300,group credit / y2m > 0,d0,last pre close to D0 close (%),0,1,1,0.57379549,2912,1492,0.020982038,THIN,2024-10-22,0.51236264
+CSI 300,group credit / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,0.96589754,2911,1492,0.036676919,THIN,2024-10-22,0.51253865
+CSI 300,group credit / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-0.16187233,2910,1504,0.054150987,THIN,2024-10-22,0.48316151
+CSI 300,group credit / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,1,1,2910,1159,0,THIN,2024-10-22,0.39828179
+CSI 300,group credit / y2m <= 0,d0,last pre close to D0 close (%),0,2,1,3.1019206,2912,1492,0.020982038,THIN,2015-07-09 2026-11-03,0.73748453
+CSI 300,group credit / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,7.104793,2911,1492,0.036676919,THIN,2015-07-09 2026-11-03,0.26269586
+CSI 300,group credit / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,8.6916808,2910,1504,0.054150987,THIN,2015-07-09 2026-11-03,0.26712202
+CSI 300,group credit / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2910,1159,0,THIN,2015-07-09 2026-11-03,0.63793519
+CSI 300,group credit / rv > 1,d0,last pre close to D0 close (%),0,2,2,3.4890195,2912,1492,0.020982038,THIN,2015-07-09 2024-10-22,0.26251547
+CSI 300,group credit / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,2,2,6.5369367,2911,1492,0.036676919,THIN,2015-07-09 2024-10-22,0.26269586
+CSI 300,group credit / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,2,1,7.4097,2910,1504,0.054150987,THIN,2015-07-09 2024-10-22,0.73287798
+CSI 300,group credit / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2910,1159,0,THIN,2015-07-09 2024-10-22,0.63793519
+CSI 300,group credit / rv <= 1,d0,last pre close to D0 close (%),0,1,0,-0.2004023,2912,1492,0.020982038,THIN,2026-11-03,0.48763736
+CSI 300,group credit / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,1,1,2.1016102,2911,1492,0.036676919,THIN,2026-11-03,0.51253865
+CSI 300,group credit / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.4020892,2910,1504,0.054150987,THIN,2026-11-03,0.51683849
+CSI 300,group credit / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,1,1,2910,1159,0,THIN,2026-11-03,0.39828179
+CSI 300,group disclosure,d0,last pre close to D0 close (%),0,2,1,0.20422531,2912,1492,0.020982038,THIN,2024-04-15 2024-09-02,0.73748453
+CSI 300,group disclosure,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+CSI 300,group disclosure,d0_jan,last Dec close to D0 close (%),0,0,0,,12,7,0.69575603,,,
+CSI 300,group disclosure,d1,last pre close to D0 +1 sessions close (%),0,2,1,-0.21522096,2911,1492,0.036676919,THIN,2024-04-15 2024-09-02,0.73730414
+CSI 300,group disclosure,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,8,0,,,
+CSI 300,group disclosure,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,13,0.55067246,,,
+CSI 300,group disclosure,d2,last pre close to D0 +2 sessions close (%),0,2,1,0.24554793,2910,1504,0.054150987,THIN,2024-04-15 2024-09-02,0.73287798
+CSI 300,group disclosure,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+CSI 300,group disclosure,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,20,0.81820394,,,
+CSI 300,group disclosure,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2024-04-15 2024-09-02,0.36206481
+CSI 300,group disclosure / week > 0,d0,last pre close to D0 close (%),0,0,0,,2912,1492,0.020982038,,,
+CSI 300,group disclosure / week > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2911,1492,0.036676919,,,
+CSI 300,group disclosure / week > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2910,1504,0.054150987,,,
+CSI 300,group disclosure / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2910,1159,0,,,
+CSI 300,group disclosure / week <= 0,d0,last pre close to D0 close (%),0,2,1,0.20422531,2912,1492,0.020982038,THIN,2024-04-15 2024-09-02,0.73748453
+CSI 300,group disclosure / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,1,-0.21522096,2911,1492,0.036676919,THIN,2024-04-15 2024-09-02,0.73730414
+CSI 300,group disclosure / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,1,0.24554793,2910,1504,0.054150987,THIN,2024-04-15 2024-09-02,0.73287798
+CSI 300,group disclosure / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2024-04-15 2024-09-02,0.36206481
+CSI 300,group disclosure / month > 0,d0,last pre close to D0 close (%),0,0,0,,2912,1492,0.020982038,,,
+CSI 300,group disclosure / month > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2911,1492,0.036676919,,,
+CSI 300,group disclosure / month > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2910,1504,0.054150987,,,
+CSI 300,group disclosure / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2910,1159,0,,,
+CSI 300,group disclosure / month <= 0,d0,last pre close to D0 close (%),0,2,1,0.20422531,2912,1492,0.020982038,THIN,2024-04-15 2024-09-02,0.73748453
+CSI 300,group disclosure / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,1,-0.21522096,2911,1492,0.036676919,THIN,2024-04-15 2024-09-02,0.73730414
+CSI 300,group disclosure / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,1,0.24554793,2910,1504,0.054150987,THIN,2024-04-15 2024-09-02,0.73287798
+CSI 300,group disclosure / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2024-04-15 2024-09-02,0.36206481
+CSI 300,group disclosure / ma50 > 0,d0,last pre close to D0 close (%),0,1,1,2.1071166,2912,1492,0.020982038,THIN,2024-04-15,0.51236264
+CSI 300,group disclosure / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.0147187,2911,1492,0.036676919,THIN,2024-04-15,0.51253865
+CSI 300,group disclosure / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.5766433,2910,1504,0.054150987,THIN,2024-04-15,0.51683849
+CSI 300,group disclosure / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2024-04-15,0.60171821
+CSI 300,group disclosure / ma50 <= 0,d0,last pre close to D0 close (%),0,1,0,-1.6986659,2912,1492,0.020982038,THIN,2024-09-02,0.48763736
+CSI 300,group disclosure / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-1.4451607,2911,1492,0.036676919,THIN,2024-09-02,0.48746135
+CSI 300,group disclosure / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-2.0855475,2910,1504,0.054150987,THIN,2024-09-02,0.48316151
+CSI 300,group disclosure / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2024-09-02,0.60171821
+CSI 300,group disclosure / ma200 > 0,d0,last pre close to D0 close (%),0,0,0,,2912,1492,0.020982038,,,
+CSI 300,group disclosure / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2911,1492,0.036676919,,,
+CSI 300,group disclosure / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2910,1504,0.054150987,,,
+CSI 300,group disclosure / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2910,1159,0,,,
+CSI 300,group disclosure / ma200 <= 0,d0,last pre close to D0 close (%),0,2,1,0.20422531,2912,1492,0.020982038,THIN,2024-04-15 2024-09-02,0.73748453
+CSI 300,group disclosure / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,1,-0.21522096,2911,1492,0.036676919,THIN,2024-04-15 2024-09-02,0.73730414
+CSI 300,group disclosure / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,1,0.24554793,2910,1504,0.054150987,THIN,2024-04-15 2024-09-02,0.73287798
+CSI 300,group disclosure / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2024-04-15 2024-09-02,0.36206481
+CSI 300,group disclosure / y2w > 0,d0,last pre close to D0 close (%),0,1,1,2.1071166,2912,1492,0.020982038,THIN,2024-04-15,0.51236264
+CSI 300,group disclosure / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.0147187,2911,1492,0.036676919,THIN,2024-04-15,0.51253865
+CSI 300,group disclosure / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.5766433,2910,1504,0.054150987,THIN,2024-04-15,0.51683849
+CSI 300,group disclosure / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2024-04-15,0.60171821
+CSI 300,group disclosure / y2w <= 0,d0,last pre close to D0 close (%),0,1,0,-1.6986659,2912,1492,0.020982038,THIN,2024-09-02,0.48763736
+CSI 300,group disclosure / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-1.4451607,2911,1492,0.036676919,THIN,2024-09-02,0.48746135
+CSI 300,group disclosure / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-2.0855475,2910,1504,0.054150987,THIN,2024-09-02,0.48316151
+CSI 300,group disclosure / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2024-09-02,0.60171821
+CSI 300,group disclosure / y2m > 0,d0,last pre close to D0 close (%),0,1,1,2.1071166,2912,1492,0.020982038,THIN,2024-04-15,0.51236264
+CSI 300,group disclosure / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.0147187,2911,1492,0.036676919,THIN,2024-04-15,0.51253865
+CSI 300,group disclosure / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.5766433,2910,1504,0.054150987,THIN,2024-04-15,0.51683849
+CSI 300,group disclosure / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2024-04-15,0.60171821
+CSI 300,group disclosure / y2m <= 0,d0,last pre close to D0 close (%),0,1,0,-1.6986659,2912,1492,0.020982038,THIN,2024-09-02,0.48763736
+CSI 300,group disclosure / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-1.4451607,2911,1492,0.036676919,THIN,2024-09-02,0.48746135
+CSI 300,group disclosure / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-2.0855475,2910,1504,0.054150987,THIN,2024-09-02,0.48316151
+CSI 300,group disclosure / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2024-09-02,0.60171821
+CSI 300,group disclosure / rv > 1,d0,last pre close to D0 close (%),0,0,0,,2912,1492,0.020982038,,,
+CSI 300,group disclosure / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2911,1492,0.036676919,,,
+CSI 300,group disclosure / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2910,1504,0.054150987,,,
+CSI 300,group disclosure / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2910,1159,0,,,
+CSI 300,group disclosure / rv <= 1,d0,last pre close to D0 close (%),0,2,1,0.20422531,2912,1492,0.020982038,THIN,2024-04-15 2024-09-02,0.73748453
+CSI 300,group disclosure / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,2,1,-0.21522096,2911,1492,0.036676919,THIN,2024-04-15 2024-09-02,0.73730414
+CSI 300,group disclosure / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,2,1,0.24554793,2910,1504,0.054150987,THIN,2024-04-15 2024-09-02,0.73287798
+CSI 300,group disclosure / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2910,1159,0,THIN,2024-04-15 2024-09-02,0.36206481
+CSI 300,group formal,d0,last pre close to D0 close (%),0,19,7,-0.29157794,2912,1492,0.020982038,,,
+CSI 300,group formal,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+CSI 300,group formal,d0_jan,last Dec close to D0 close (%),0,0,0,,12,7,0.69575603,,,
+CSI 300,group formal,d1,last pre close to D0 +1 sessions close (%),0,18,7,-0.42600081,2911,1492,0.036676919,,,
+CSI 300,group formal,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,8,0,,,
+CSI 300,group formal,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,13,0.55067246,,,
+CSI 300,group formal,d2,last pre close to D0 +2 sessions close (%),0,18,7,-0.23983048,2910,1504,0.054150987,,,
+CSI 300,group formal,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+CSI 300,group formal,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,20,0.81820394,,,
+CSI 300,group formal,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,18,6,0,2910,1159,0,,,
+CSI 300,group formal / week > 0,d0,last pre close to D0 close (%),0,8,4,-0.01802564,2912,1492,0.020982038,THIN,2024-07-22 2024-08-19 2025-03-12 2026-03-16 2026-11-05 2026-11-09 2026-12-15 2026-12-21,0.60935799
+CSI 300,group formal / week > 0,d1,last pre close to D0 +1 sessions close (%),0,8,1,-0.71800672,2911,1492,0.036676919,THIN,2024-07-22 2024-08-19 2025-03-12 2026-03-16 2026-11-05 2026-11-09 2026-12-15 2026-12-21,0.030004267
+CSI 300,group formal / week > 0,d2,last pre close to D0 +2 sessions close (%),0,8,2,-0.47428747,2910,1504,0.054150987,THIN,2024-07-22 2024-08-19 2025-03-12 2026-03-16 2026-11-05 2026-11-09 2026-12-15 2026-12-21,0.12353777
+CSI 300,group formal / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,8,4,0.5,2910,1159,0,THIN,2024-07-22 2024-08-19 2025-03-12 2026-03-16 2026-11-05 2026-11-09 2026-12-15 2026-12-21,0.40192608
+CSI 300,group formal / week <= 0,d0,last pre close to D0 close (%),0,11,3,-0.67845782,2912,1492,0.020982038,,,
+CSI 300,group formal / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,10,6,0.1202803,2911,1492,0.036676919,THIN,2024-04-12 2025-04-09 2026-03-09 2026-09-11 2026-11-12 2026-11-16 2026-11-27 2026-12-07 2026-12-11 2026-12-14,0.40817051
+CSI 300,group formal / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,10,5,-0.055770389,2910,1504,0.054150987,THIN,2024-04-12 2025-04-09 2026-03-09 2026-09-11 2026-11-12 2026-11-16 2026-11-27 2026-12-07 2026-12-11 2026-12-14,0.58097483
+CSI 300,group formal / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,10,2,0,2910,1159,0,THIN,2024-04-12 2025-04-09 2026-03-09 2026-09-11 2026-11-12 2026-11-16 2026-11-27 2026-12-07 2026-12-11 2026-12-14,0.17007614
+CSI 300,group formal / month > 0,d0,last pre close to D0 close (%),0,4,0,-0.51924017,2912,1492,0.020982038,THIN,2024-07-22 2025-03-12 2026-12-21 2026-12-25,0.056544178
+CSI 300,group formal / month > 0,d1,last pre close to D0 +1 sessions close (%),0,3,0,-0.85573959,2911,1492,0.036676919,THIN,2024-07-22 2025-03-12 2026-12-21,0.11582987
+CSI 300,group formal / month > 0,d2,last pre close to D0 +2 sessions close (%),0,3,1,-1.5348185,2910,1504,0.054150987,THIN,2024-07-22 2025-03-12 2026-12-21,0.47475182
+CSI 300,group formal / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,1,0,2910,1159,0,THIN,2024-07-22 2025-03-12 2026-12-21,0.65047245
+CSI 300,group formal / month <= 0,d0,last pre close to D0 close (%),0,15,7,-0.17307572,2912,1492,0.020982038,,,
+CSI 300,group formal / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,15,7,-0.076283374,2911,1492,0.036676919,,,
+CSI 300,group formal / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,15,6,-0.23152015,2910,1504,0.054150987,,,
+CSI 300,group formal / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,15,5,0,2910,1159,0,,,
+CSI 300,group formal / ma50 > 0,d0,last pre close to D0 close (%),0,2,0,-0.58523465,2912,1492,0.020982038,THIN,2024-04-12 2025-03-12,0.2377902
+CSI 300,group formal / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,2,1,0.26125259,2911,1492,0.036676919,THIN,2024-04-12 2025-03-12,0.73730414
+CSI 300,group formal / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,0.92437603,2910,1504,0.054150987,THIN,2024-04-12 2025-03-12,0.26712202
+CSI 300,group formal / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,2,1,2910,1159,0,THIN,2024-04-12 2025-03-12,0.15862838
+CSI 300,group formal / ma50 <= 0,d0,last pre close to D0 close (%),0,17,7,-0.17307572,2912,1492,0.020982038,,,
+CSI 300,group formal / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,16,6,-0.42600081,2911,1492,0.036676919,,,
+CSI 300,group formal / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,16,5,-0.44296907,2910,1504,0.054150987,,,
+CSI 300,group formal / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,16,4,0,2910,1159,0,,,
+CSI 300,group formal / ma200 > 0,d0,last pre close to D0 close (%),0,4,1,-0.52050101,2912,1492,0.020982038,THIN,2024-07-22 2025-03-12 2026-03-09 2026-03-16,0.294189
+CSI 300,group formal / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,4,1,-0.71800672,2911,1492,0.036676919,THIN,2024-07-22 2025-03-12 2026-03-09 2026-03-16,0.29393173
+CSI 300,group formal / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,4,2,0.35694207,2910,1504,0.054150987,THIN,2024-07-22 2025-03-12 2026-03-09 2026-03-16,0.66182676
+CSI 300,group formal / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,3,1,2910,1159,0,THIN,2024-07-22 2025-03-12 2026-03-09 2026-03-16,0.17722629
+CSI 300,group formal / ma200 <= 0,d0,last pre close to D0 close (%),0,15,6,-0.17307572,2912,1492,0.020982038,,,
+CSI 300,group formal / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,14,6,-0.23137884,2911,1492,0.036676919,,,
+CSI 300,group formal / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,14,5,-0.44296907,2910,1504,0.054150987,,,
+CSI 300,group formal / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,14,3,0,2910,1159,0,,,
+CSI 300,group formal / y2w > 0,d0,last pre close to D0 close (%),0,10,2,-0.72909963,2912,1492,0.020982038,THIN,2024-04-12 2024-08-19 2026-03-09 2026-03-16 2026-09-11 2026-11-12 2026-11-16 2026-12-07 2026-12-21 2026-12-25,0.046518169
+CSI 300,group formal / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,9,3,-0.67892588,2911,1492,0.036676919,THIN,2024-04-12 2024-08-19 2026-03-09 2026-03-16 2026-09-11 2026-11-12 2026-11-16 2026-12-07 2026-12-21,0.2298496
+CSI 300,group formal / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,9,2,-0.71705478,2910,1504,0.054150987,THIN,2024-04-12 2024-08-19 2026-03-09 2026-03-16 2026-09-11 2026-11-12 2026-11-16 2026-12-07 2026-12-21,0.074359125
+CSI 300,group formal / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,4,0,2910,1159,0,THIN,2024-04-12 2024-08-19 2026-03-09 2026-03-16 2026-09-11 2026-11-12 2026-11-16 2026-12-07 2026-12-21,0.51307765
+CSI 300,group formal / y2w <= 0,d0,last pre close to D0 close (%),0,9,5,0.045137484,2912,1492,0.020982038,THIN,2024-07-22 2025-03-12 2025-04-09 2026-11-05 2026-11-09 2026-11-27 2026-12-11 2026-12-14 2026-12-15,0.53039889
+CSI 300,group formal / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,9,4,-0.076283374,2911,1492,0.036676919,THIN,2024-07-22 2025-03-12 2025-04-09 2026-11-05 2026-11-09 2026-11-27 2026-12-11 2026-12-14 2026-12-15,0.46916903
+CSI 300,group formal / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,9,5,0.13660004,2910,1504,0.054150987,THIN,2024-07-22 2025-03-12 2025-04-09 2026-11-05 2026-11-09 2026-11-27 2026-12-11 2026-12-14 2026-12-15,0.54137587
+CSI 300,group formal / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,2,0,2910,1159,0,THIN,2024-07-22 2025-03-12 2025-04-09 2026-11-05 2026-11-09 2026-11-27 2026-12-11 2026-12-14 2026-12-15,0.23503314
+CSI 300,group formal / y2m > 0,d0,last pre close to D0 close (%),0,10,2,-0.4843543,2912,1492,0.020982038,THIN,2024-04-12 2026-03-16 2026-09-11 2026-11-16 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21 2026-12-25,0.046518169
+CSI 300,group formal / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,9,3,-0.46552733,2911,1492,0.036676919,THIN,2024-04-12 2026-03-16 2026-09-11 2026-11-16 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.2298496
+CSI 300,group formal / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,9,2,-0.24814082,2910,1504,0.054150987,THIN,2024-04-12 2026-03-16 2026-09-11 2026-11-16 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.074359125
+CSI 300,group formal / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,2,0,2910,1159,0,THIN,2024-04-12 2026-03-16 2026-09-11 2026-11-16 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.23503314
+CSI 300,group formal / y2m <= 0,d0,last pre close to D0 close (%),0,9,5,0.045137484,2912,1492,0.020982038,THIN,2024-07-22 2024-08-19 2025-03-12 2025-04-09 2026-03-09 2026-11-05 2026-11-09 2026-11-12 2026-11-27,0.53039889
+CSI 300,group formal / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,9,4,-0.3864743,2911,1492,0.036676919,THIN,2024-07-22 2024-08-19 2025-03-12 2025-04-09 2026-03-09 2026-11-05 2026-11-09 2026-11-12 2026-11-27,0.46916903
+CSI 300,group formal / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,9,5,0.52857721,2910,1504,0.054150987,THIN,2024-07-22 2024-08-19 2025-03-12 2025-04-09 2026-03-09 2026-11-05 2026-11-09 2026-11-12 2026-11-27,0.54137587
+CSI 300,group formal / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,4,0,2910,1159,0,THIN,2024-07-22 2024-08-19 2025-03-12 2025-04-09 2026-03-09 2026-11-05 2026-11-09 2026-11-12 2026-11-27,0.51307765
+CSI 300,group formal / rv > 1,d0,last pre close to D0 close (%),0,14,6,-0.12713224,2912,1492,0.020982038,,,
+CSI 300,group formal / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,13,5,-0.3864743,2911,1492,0.036676919,,,
+CSI 300,group formal / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,13,4,-0.24814082,2910,1504,0.054150987,,,
+CSI 300,group formal / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,13,4,0,2910,1159,0,,,
+CSI 300,group formal / rv <= 1,d0,last pre close to D0 close (%),0,5,1,-0.68097948,2912,1492,0.020982038,THIN,2024-04-12 2024-07-22 2025-03-12 2026-09-11 2026-11-27,0.17242867
+CSI 300,group formal / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,5,2,-0.75708755,2911,1492,0.036676919,THIN,2024-04-12 2024-07-22 2025-03-12 2026-09-11 2026-11-27,0.47649989
+CSI 300,group formal / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,5,3,0.19604822,2910,1504,0.054150987,THIN,2024-04-12 2024-07-22 2025-03-12 2026-09-11 2026-11-27,0.5315483
+CSI 300,group formal / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,2,0,2910,1159,0,THIN,2024-04-12 2024-07-22 2025-03-12 2026-09-11 2026-11-27,0.66006456
+CSI 300,group rules,d0,last pre close to D0 close (%),0,13,8,0.1769809,2912,1492,0.020982038,,,
+CSI 300,group rules,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+CSI 300,group rules,d0_jan,last Dec close to D0 close (%),0,0,0,,12,7,0.69575603,,,
+CSI 300,group rules,d1,last pre close to D0 +1 sessions close (%),0,13,7,0.11463972,2911,1492,0.036676919,,,
+CSI 300,group rules,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,8,0,,,
+CSI 300,group rules,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,13,0.55067246,,,
+CSI 300,group rules,d2,last pre close to D0 +2 sessions close (%),0,13,5,-0.36086098,2910,1504,0.054150987,,,
+CSI 300,group rules,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+CSI 300,group rules,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,20,0.81820394,,,
+CSI 300,group rules,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,13,3,0,2910,1159,0,,,
+CSI 300,group rules / week > 0,d0,last pre close to D0 close (%),0,5,2,-0.28368266,2912,1492,0.020982038,THIN,2015-08-05 2018-11-08 2024-01-29 2024-09-27 2025-01-23,0.4768295
+CSI 300,group rules / week > 0,d1,last pre close to D0 +1 sessions close (%),0,5,2,-1.6906121,2911,1492,0.036676919,THIN,2015-08-05 2018-11-08 2024-01-29 2024-09-27 2025-01-23,0.47649989
+CSI 300,group rules / week > 0,d2,last pre close to D0 +2 sessions close (%),0,5,2,-0.52049871,2910,1504,0.054150987,THIN,2015-08-05 2018-11-08 2024-01-29 2024-09-27 2025-01-23,0.4684517
+CSI 300,group rules / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,0,0,2910,1159,0,THIN,2015-08-05 2018-11-08 2024-01-29 2024-09-27 2025-01-23,0.078879797
+CSI 300,group rules / week <= 0,d0,last pre close to D0 close (%),0,8,6,1.1575835,2912,1492,0.020982038,THIN,2015-07-02 2015-07-06 2016-01-08 2023-08-28 2024-02-06 2024-06-17 2024-07-11 2025-09-08,0.16136199
+CSI 300,group rules / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,8,5,0.59876178,2911,1492,0.036676919,THIN,2015-07-02 2015-07-06 2016-01-08 2023-08-28 2024-02-06 2024-06-17 2024-07-11 2025-09-08,0.39103589
+CSI 300,group rules / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,8,3,-0.34813146,2910,1504,0.054150987,THIN,2015-07-02 2015-07-06 2016-01-08 2023-08-28 2024-02-06 2024-06-17 2024-07-11 2025-09-08,0.32710798
+CSI 300,group rules / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,8,3,0,2910,1159,0,THIN,2015-07-02 2015-07-06 2016-01-08 2023-08-28 2024-02-06 2024-06-17 2024-07-11 2025-09-08,0.59807392
+CSI 300,group rules / month > 0,d0,last pre close to D0 close (%),0,2,2,2.314639,2912,1492,0.020982038,THIN,2024-09-27 2025-09-08,0.26251547
+CSI 300,group rules / month > 0,d1,last pre close to D0 +1 sessions close (%),0,2,1,6.3944259,2911,1492,0.036676919,THIN,2024-09-27 2025-09-08,0.73730414
+CSI 300,group rules / month > 0,d2,last pre close to D0 +2 sessions close (%),0,2,1,9.8564999,2910,1504,0.054150987,THIN,2024-09-27 2025-09-08,0.73287798
+CSI 300,group rules / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2910,1159,0,THIN,2024-09-27 2025-09-08,0.63793519
+CSI 300,group rules / month <= 0,d0,last pre close to D0 close (%),0,11,6,0.1769809,2912,1492,0.020982038,,,
+CSI 300,group rules / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,11,6,0.11463972,2911,1492,0.036676919,,,
+CSI 300,group rules / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,11,4,-0.52049871,2910,1504,0.054150987,,,
+CSI 300,group rules / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,11,2,0,2910,1159,0,,,
+CSI 300,group rules / ma50 > 0,d0,last pre close to D0 close (%),0,2,2,2.314639,2912,1492,0.020982038,THIN,2024-09-27 2025-09-08,0.26251547
+CSI 300,group rules / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,2,1,6.3944259,2911,1492,0.036676919,THIN,2024-09-27 2025-09-08,0.73730414
+CSI 300,group rules / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,2,1,9.8564999,2910,1504,0.054150987,THIN,2024-09-27 2025-09-08,0.73287798
+CSI 300,group rules / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2910,1159,0,THIN,2024-09-27 2025-09-08,0.63793519
+CSI 300,group rules / ma50 <= 0,d0,last pre close to D0 close (%),0,11,6,0.1769809,2912,1492,0.020982038,,,
+CSI 300,group rules / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,11,6,0.11463972,2911,1492,0.036676919,,,
+CSI 300,group rules / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,11,4,-0.52049871,2910,1504,0.054150987,,,
+CSI 300,group rules / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,11,2,0,2910,1159,0,,,
+CSI 300,group rules / ma200 > 0,d0,last pre close to D0 close (%),0,7,4,0.16254439,2912,1492,0.020982038,THIN,2015-07-02 2015-07-06 2015-08-05 2024-06-17 2024-09-27 2025-01-23 2025-09-08,0.52702674
+CSI 300,group rules / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,7,4,0.11463972,2911,1492,0.036676919,THIN,2015-07-02 2015-07-06 2015-08-05 2024-06-17 2024-09-27 2025-01-23 2025-09-08,0.52741105
+CSI 300,group rules / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,7,2,-0.36086098,2910,1504,0.054150987,THIN,2015-07-02 2015-07-06 2015-08-05 2024-06-17 2024-09-27 2025-01-23 2025-09-08,0.1998766
+CSI 300,group rules / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,7,2,0,2910,1159,0,THIN,2015-07-02 2015-07-06 2015-08-05 2024-06-17 2024-09-27 2025-01-23 2025-09-08,0.42365035
+CSI 300,group rules / ma200 <= 0,d0,last pre close to D0 close (%),0,6,4,1.1575835,2912,1492,0.020982038,THIN,2016-01-08 2018-11-08 2023-08-28 2024-01-29 2024-02-06 2024-07-11,0.36720689
+CSI 300,group rules / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,6,3,-0.2120255,2911,1492,0.036676919,THIN,2016-01-08 2018-11-08 2023-08-28 2024-01-29 2024-02-06 2024-07-11,0.63245529
+CSI 300,group rules / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,6,3,0.4291705,2910,1504,0.054150987,THIN,2016-01-08 2018-11-08 2023-08-28 2024-01-29 2024-02-06 2024-07-11,0.62417067
+CSI 300,group rules / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,6,1,0,2910,1159,0,THIN,2016-01-08 2018-11-08 2023-08-28 2024-01-29 2024-02-06 2024-07-11,0.23596173
+CSI 300,group rules / y2w > 0,d0,last pre close to D0 close (%),0,3,2,1.1719666,2912,1492,0.020982038,THIN,2018-11-08 2023-08-28 2024-02-06,0.51854018
+CSI 300,group rules / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,3,2,2.1827103,2911,1492,0.036676919,THIN,2018-11-08 2023-08-28 2024-02-06,0.51880403
+CSI 300,group rules / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,3,2,2.1395738,2910,1504,0.054150987,THIN,2018-11-08 2023-08-28 2024-02-06,0.52524818
+CSI 300,group rules / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2910,1159,0,THIN,2018-11-08 2023-08-28 2024-02-06,0.21786099
+CSI 300,group rules / y2w <= 0,d0,last pre close to D0 close (%),0,10,6,0.16976264,2912,1492,0.020982038,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.40772767
+CSI 300,group rules / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,10,5,-0.21239173,2911,1492,0.036676919,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.59182949
+CSI 300,group rules / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,10,3,-0.70244581,2910,1504,0.054150987,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.14564281
+CSI 300,group rules / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,10,3,0,2910,1159,0,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.38659946
+CSI 300,group rules / y2m > 0,d0,last pre close to D0 close (%),0,5,3,1.1719666,2912,1492,0.020982038,THIN,2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-02-06,0.5231705
+CSI 300,group rules / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,5,2,-1.6906121,2911,1492,0.036676919,THIN,2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-02-06,0.47649989
+CSI 300,group rules / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,5,2,-0.52049871,2910,1504,0.054150987,THIN,2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-02-06,0.4684517
+CSI 300,group rules / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,1,0,2910,1159,0,THIN,2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-02-06,0.33993544
+CSI 300,group rules / y2m <= 0,d0,last pre close to D0 close (%),0,8,5,0.16976264,2912,1492,0.020982038,THIN,2015-07-02 2015-07-06 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.39064201
+CSI 300,group rules / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,8,5,0.52926891,2911,1492,0.036676919,THIN,2015-07-02 2015-07-06 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.39103589
+CSI 300,group rules / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,8,3,-0.34813146,2910,1504,0.054150987,THIN,2015-07-02 2015-07-06 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.32710798
+CSI 300,group rules / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,8,2,0,2910,1159,0,THIN,2015-07-02 2015-07-06 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.31899621
+CSI 300,group rules / rv > 1,d0,last pre close to D0 close (%),0,10,6,0.16976264,2912,1492,0.020982038,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2018-11-08 2024-01-29 2024-02-06 2024-09-27 2025-01-23 2025-09-08,0.40772767
+CSI 300,group rules / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,10,4,-1.1150176,2911,1492,0.036676919,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2018-11-08 2024-01-29 2024-02-06 2024-09-27 2025-01-23 2025-09-08,0.34650857
+CSI 300,group rules / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,10,3,-0.78226467,2910,1504,0.054150987,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2018-11-08 2024-01-29 2024-02-06 2024-09-27 2025-01-23 2025-09-08,0.14564281
+CSI 300,group rules / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,10,3,0,2910,1159,0,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2018-11-08 2024-01-29 2024-02-06 2024-09-27 2025-01-23 2025-09-08,0.38659946
+CSI 300,group rules / rv <= 1,d0,last pre close to D0 close (%),0,3,2,1.1432004,2912,1492,0.020982038,THIN,2023-08-28 2024-06-17 2024-07-11,0.51854018
+CSI 300,group rules / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,3,3,1.2665611,2911,1492,0.036676919,THIN,2023-08-28 2024-06-17 2024-07-11,0.13464178
+CSI 300,group rules / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,3,2,1.3788397,2910,1504,0.054150987,THIN,2023-08-28 2024-06-17 2024-07-11,0.52524818
+CSI 300,group rules / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2910,1159,0,THIN,2023-08-28 2024-06-17 2024-07-11,0.21786099
+CSI 300,group tools,d0,last pre close to D0 close (%),0,8,5,0.40455704,2912,1492,0.020982038,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.39064201
+CSI 300,group tools,d0_dec,"pre to last Dec close, D0 path (%)",0,1,0,0,12,0,0,THIN,2025-01-02,1
+CSI 300,group tools,d0_jan,last Dec close to D0 close (%),0,1,0,-2.9101047,12,7,0.69575603,THIN,2025-01-02,0.41666667
+CSI 300,group tools,d1,last pre close to D0 +1 sessions close (%),0,8,5,0.60423138,2911,1492,0.036676919,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.39103589
+CSI 300,group tools,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,1,0,0,23,8,0,THIN,2025-01-02,0.65217391
+CSI 300,group tools,d1_jan,last Dec close to D0 +1 sessions close (%),0,1,0,-4.0598133,23,13,0.55067246,THIN,2025-01-02,0.43478261
+CSI 300,group tools,d2,last pre close to D0 +2 sessions close (%),0,8,5,1.1775435,2910,1504,0.054150987,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.40069287
+CSI 300,group tools,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,1,0,0,34,16,0,THIN,2025-01-02,0.52941176
+CSI 300,group tools,d2_jan,last Dec close to D0 +2 sessions close (%),0,1,0,-4.2171231,34,20,0.81820394,THIN,2025-01-02,0.41176471
+CSI 300,group tools,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,8,1,0,2910,1159,0,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.10818297
+CSI 300,group tools / week > 0,d0,last pre close to D0 close (%),0,4,3,0.40455704,2912,1492,0.020982038,THIN,2024-09-25 2024-10-11 2024-10-21 2025-05-08,0.33126936
+CSI 300,group tools / week > 0,d1,last pre close to D0 +1 sessions close (%),0,4,3,0.60423138,2911,1492,0.036676919,THIN,2024-09-25 2024-10-11 2024-10-21 2025-05-08,0.33153978
+CSI 300,group tools / week > 0,d2,last pre close to D0 +2 sessions close (%),0,4,3,1.3808207,2910,1504,0.054150987,THIN,2024-09-25 2024-10-11 2024-10-21 2025-05-08,0.33817324
+CSI 300,group tools / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,0,0,2910,1159,0,THIN,2024-09-25 2024-10-11 2024-10-21 2025-05-08,0.13109093
+CSI 300,group tools / week <= 0,d0,last pre close to D0 close (%),0,4,2,0.56123292,2912,1492,0.020982038,THIN,2015-07-10 2025-01-02 2025-01-03 2026-11-04,0.66873064
+CSI 300,group tools / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,4,2,0.63076164,2911,1492,0.036676919,THIN,2015-07-10 2025-01-02 2025-01-03 2026-11-04,0.66846022
+CSI 300,group tools / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,4,2,0.24847043,2910,1504,0.054150987,THIN,2015-07-10 2025-01-02 2025-01-03 2026-11-04,0.66182676
+CSI 300,group tools / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,1,0,2910,1159,0,THIN,2015-07-10 2025-01-02 2025-01-03 2026-11-04,0.47817118
+CSI 300,group tools / month > 0,d0,last pre close to D0 close (%),0,3,2,0.25399785,2912,1492,0.020982038,THIN,2024-09-25 2024-10-11 2024-10-21,0.51854018
+CSI 300,group tools / month > 0,d1,last pre close to D0 +1 sessions close (%),0,3,2,0.82925077,2911,1492,0.036676919,THIN,2024-09-25 2024-10-11 2024-10-21,0.51880403
+CSI 300,group tools / month > 0,d2,last pre close to D0 +2 sessions close (%),0,3,2,1.2223488,2910,1504,0.054150987,THIN,2024-09-25 2024-10-11 2024-10-21,0.52524818
+CSI 300,group tools / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2910,1159,0,THIN,2024-09-25 2024-10-11 2024-10-21,0.21786099
+CSI 300,group tools / month <= 0,d0,last pre close to D0 close (%),0,5,3,0.55511623,2912,1492,0.020982038,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.5231705
+CSI 300,group tools / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,5,3,0.37921198,2911,1492,0.036676919,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.52350011
+CSI 300,group tools / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,5,3,1.1327382,2910,1504,0.054150987,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.5315483
+CSI 300,group tools / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,1,0,2910,1159,0,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.33993544
+CSI 300,group tools / ma50 > 0,d0,last pre close to D0 close (%),0,3,2,0.25399785,2912,1492,0.020982038,THIN,2024-09-25 2024-10-11 2024-10-21,0.51854018
+CSI 300,group tools / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,3,2,0.82925077,2911,1492,0.036676919,THIN,2024-09-25 2024-10-11 2024-10-21,0.51880403
+CSI 300,group tools / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,3,2,1.2223488,2910,1504,0.054150987,THIN,2024-09-25 2024-10-11 2024-10-21,0.52524818
+CSI 300,group tools / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2910,1159,0,THIN,2024-09-25 2024-10-11 2024-10-21,0.21786099
+CSI 300,group tools / ma50 <= 0,d0,last pre close to D0 close (%),0,5,3,0.55511623,2912,1492,0.020982038,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.5231705
+CSI 300,group tools / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,5,3,0.37921198,2911,1492,0.036676919,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.52350011
+CSI 300,group tools / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,5,3,1.1327382,2910,1504,0.054150987,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.5315483
+CSI 300,group tools / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,1,0,2910,1159,0,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.33993544
+CSI 300,group tools / ma200 > 0,d0,last pre close to D0 close (%),0,6,3,-0.46508567,2912,1492,0.020982038,THIN,2015-07-10 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.63279311
+CSI 300,group tools / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,6,3,-0.26627088,2911,1492,0.036676919,THIN,2015-07-10 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.63245529
+CSI 300,group tools / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,6,3,0.29327573,2910,1504,0.054150987,THIN,2015-07-10 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.62417067
+CSI 300,group tools / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,6,0,0,2910,1159,0,THIN,2015-07-10 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.047463411
+CSI 300,group tools / ma200 <= 0,d0,last pre close to D0 close (%),0,2,2,1.8934925,2912,1492,0.020982038,THIN,2024-09-25 2026-11-04,0.26251547
+CSI 300,group tools / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,4.1889302,2911,1492,0.036676919,THIN,2024-09-25 2026-11-04,0.26269586
+CSI 300,group tools / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,5.8136758,2910,1504,0.054150987,THIN,2024-09-25 2026-11-04,0.26712202
+CSI 300,group tools / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2910,1159,0,THIN,2024-09-25 2026-11-04,0.63793519
+CSI 300,group tools / y2w > 0,d0,last pre close to D0 close (%),0,3,2,0.55511623,2912,1492,0.020982038,THIN,2024-09-25 2024-10-11 2025-05-08,0.51854018
+CSI 300,group tools / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,3,2,0.37921198,2911,1492,0.036676919,THIN,2024-09-25 2024-10-11 2025-05-08,0.51880403
+CSI 300,group tools / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,3,2,1.5392927,2910,1504,0.054150987,THIN,2024-09-25 2024-10-11 2025-05-08,0.52524818
+CSI 300,group tools / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2910,1159,0,THIN,2024-09-25 2024-10-11 2025-05-08,0.21786099
+CSI 300,group tools / y2w <= 0,d0,last pre close to D0 close (%),0,5,3,0.25399785,2912,1492,0.020982038,THIN,2015-07-10 2024-10-21 2025-01-02 2025-01-03 2026-11-04,0.5231705
+CSI 300,group tools / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,5,3,0.82925077,2911,1492,0.036676919,THIN,2015-07-10 2024-10-21 2025-01-02 2025-01-03 2026-11-04,0.52350011
+CSI 300,group tools / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,5,3,1.1327382,2910,1504,0.054150987,THIN,2015-07-10 2024-10-21 2025-01-02 2025-01-03 2026-11-04,0.5315483
+CSI 300,group tools / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,1,0,2910,1159,0,THIN,2015-07-10 2024-10-21 2025-01-02 2025-01-03 2026-11-04,0.33993544
+CSI 300,group tools / y2m > 0,d0,last pre close to D0 close (%),0,5,2,-1.1841692,2912,1492,0.020982038,THIN,2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.4768295
+CSI 300,group tools / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,5,2,-0.91175374,2911,1492,0.036676919,THIN,2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.47649989
+CSI 300,group tools / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,5,2,-0.6357973,2910,1504,0.054150987,THIN,2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.4684517
+CSI 300,group tools / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,0,0,2910,1159,0,THIN,2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.078879797
+CSI 300,group tools / y2m <= 0,d0,last pre close to D0 close (%),0,3,3,2.306635,2912,1492,0.020982038,THIN,2015-07-10 2024-09-25 2026-11-04,0.13450312
+CSI 300,group tools / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,3,3,5.770143,2911,1492,0.036676919,THIN,2015-07-10 2024-09-25 2026-11-04,0.13464178
+CSI 300,group tools / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,3,3,5.5038575,2910,1504,0.054150987,THIN,2015-07-10 2024-09-25 2026-11-04,0.13805894
+CSI 300,group tools / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,1,0,2910,1159,0,THIN,2015-07-10 2024-09-25 2026-11-04,0.65047245
+CSI 300,group tools / rv > 1,d0,last pre close to D0 close (%),0,6,4,0.40455704,2912,1492,0.020982038,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-03 2025-05-08,0.36720689
+CSI 300,group tools / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,6,4,0.60423138,2911,1492,0.036676919,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-03 2025-05-08,0.36754471
+CSI 300,group tools / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,6,4,1.3808207,2910,1504,0.054150987,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-03 2025-05-08,0.37582933
+CSI 300,group tools / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,6,0,0,2910,1159,0,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-03 2025-05-08,0.047463411
+CSI 300,group tools / rv <= 1,d0,last pre close to D0 close (%),0,2,1,-0.30173482,2912,1492,0.020982038,THIN,2025-01-02 2026-11-04,0.73748453
+CSI 300,group tools / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,2,1,-0.72604796,2911,1492,0.036676919,THIN,2025-01-02 2026-11-04,0.73730414
+CSI 300,group tools / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,2,1,-1.5421925,2910,1504,0.054150987,THIN,2025-01-02 2026-11-04,0.73287798
+CSI 300,group tools / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2910,1159,0,THIN,2025-01-02 2026-11-04,0.63793519
+CSI 300,group words,d0,last pre close to D0 close (%),0,40,19,-0.094112034,2912,1492,0.020982038,,,
+CSI 300,group words,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+CSI 300,group words,d0_jan,last Dec close to D0 close (%),0,0,0,,12,7,0.69575603,,,
+CSI 300,group words,d1,last pre close to D0 +1 sessions close (%),0,40,23,0.30653112,2911,1492,0.036676919,,,
+CSI 300,group words,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,8,0,,,
+CSI 300,group words,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,13,0.55067246,,,
+CSI 300,group words,d2,last pre close to D0 +2 sessions close (%),0,40,23,0.19405697,2910,1504,0.054150987,,,
+CSI 300,group words,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+CSI 300,group words,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,20,0.81820394,,,
+CSI 300,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,40,24,1,2910,1159,0,,,
+CSI 300,group words / week > 0,d0,last pre close to D0 close (%),0,16,10,0.26216766,2912,1492,0.020982038,,,
+CSI 300,group words / week > 0,d1,last pre close to D0 +1 sessions close (%),0,16,8,-0.01869509,2911,1492,0.036676919,,,
+CSI 300,group words / week > 0,d2,last pre close to D0 +2 sessions close (%),0,16,6,-0.18869426,2910,1504,0.054150987,,,
+CSI 300,group words / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,16,11,1,2910,1159,0,,,
+CSI 300,group words / week <= 0,d0,last pre close to D0 close (%),0,24,9,-0.1657874,2912,1492,0.020982038,,,
+CSI 300,group words / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,24,15,0.53187386,2911,1492,0.036676919,,,
+CSI 300,group words / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,24,17,0.45867853,2910,1504,0.054150987,,,
+CSI 300,group words / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,24,13,1,2910,1159,0,,,
+CSI 300,group words / month > 0,d0,last pre close to D0 close (%),0,11,7,0.61845789,2912,1492,0.020982038,,,
+CSI 300,group words / month > 0,d1,last pre close to D0 +1 sessions close (%),0,11,7,0.13173911,2911,1492,0.036676919,,,
+CSI 300,group words / month > 0,d2,last pre close to D0 +2 sessions close (%),0,11,7,0.16666464,2910,1504,0.054150987,,,
+CSI 300,group words / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,11,8,1,2910,1159,0,,,
+CSI 300,group words / month <= 0,d0,last pre close to D0 close (%),0,29,12,-0.16396656,2912,1492,0.020982038,,,
+CSI 300,group words / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,29,16,0.33561139,2911,1492,0.036676919,,,
+CSI 300,group words / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,29,16,0.22144931,2910,1504,0.054150987,,,
+CSI 300,group words / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,29,16,1,2910,1159,0,,,
+CSI 300,group words / ma50 > 0,d0,last pre close to D0 close (%),0,11,7,0.61845789,2912,1492,0.020982038,,,
+CSI 300,group words / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,11,7,0.13173911,2911,1492,0.036676919,,,
+CSI 300,group words / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,11,7,0.16666464,2910,1504,0.054150987,,,
+CSI 300,group words / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,11,8,1,2910,1159,0,,,
+CSI 300,group words / ma50 <= 0,d0,last pre close to D0 close (%),0,29,12,-0.16396656,2912,1492,0.020982038,,,
+CSI 300,group words / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,29,16,0.33561139,2911,1492,0.036676919,,,
+CSI 300,group words / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,29,16,0.22144931,2910,1504,0.054150987,,,
+CSI 300,group words / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,29,16,1,2910,1159,0,,,
+CSI 300,group words / ma200 > 0,d0,last pre close to D0 close (%),0,23,13,0.06949656,2912,1492,0.020982038,,,
+CSI 300,group words / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,23,13,0.13173911,2911,1492,0.036676919,,,
+CSI 300,group words / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,23,11,-0.082720354,2910,1504,0.054150987,,,
+CSI 300,group words / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,23,16,1,2910,1159,0,,,
+CSI 300,group words / ma200 <= 0,d0,last pre close to D0 close (%),0,17,6,-0.16760824,2912,1492,0.020982038,,,
+CSI 300,group words / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,17,10,0.50880436,2911,1492,0.036676919,,,
+CSI 300,group words / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,17,12,0.87253244,2910,1504,0.054150987,,,
+CSI 300,group words / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,17,8,0,2910,1159,0,,,
+CSI 300,group words / y2w > 0,d0,last pre close to D0 close (%),0,13,6,-0.16760824,2912,1492,0.020982038,,,
+CSI 300,group words / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,13,6,-0.066342698,2911,1492,0.036676919,,,
+CSI 300,group words / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,13,9,0.24895098,2910,1504,0.054150987,,,
+CSI 300,group words / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,13,8,1,2910,1159,0,,,
+CSI 300,group words / y2w <= 0,d0,last pre close to D0 close (%),0,27,13,-0.089264515,2912,1492,0.020982038,,,
+CSI 300,group words / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,27,17,0.34280756,2911,1492,0.036676919,,,
+CSI 300,group words / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,27,14,0.016036695,2910,1504,0.054150987,,,
+CSI 300,group words / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,27,16,1,2910,1159,0,,,
+CSI 300,group words / y2m > 0,d0,last pre close to D0 close (%),0,18,8,-0.1657874,2912,1492,0.020982038,,,
+CSI 300,group words / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,18,9,0.032698204,2911,1492,0.036676919,,,
+CSI 300,group words / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,18,9,0.041972141,2910,1504,0.054150987,,,
+CSI 300,group words / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,18,13,1,2910,1159,0,,,
+CSI 300,group words / y2m <= 0,d0,last pre close to D0 close (%),0,22,11,-0.040655819,2912,1492,0.020982038,,,
+CSI 300,group words / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,22,14,0.34675751,2911,1492,0.036676919,,,
+CSI 300,group words / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,22,14,0.22281171,2910,1504,0.054150987,,,
+CSI 300,group words / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,22,11,0.5,2910,1159,0,,,
+CSI 300,group words / rv > 1,d0,last pre close to D0 close (%),0,30,17,0.09964261,2912,1492,0.020982038,,,
+CSI 300,group words / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,30,18,0.30653112,2911,1492,0.036676919,,,
+CSI 300,group words / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,30,18,0.22281171,2910,1504,0.054150987,,,
+CSI 300,group words / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,30,18,1,2910,1159,0,,,
+CSI 300,group words / rv <= 1,d0,last pre close to D0 close (%),0,10,2,-0.37544346,2912,1492,0.020982038,THIN,2023-07-24 2023-10-31 2024-03-14 2024-07-30 2024-08-26 2025-02-21 2025-07-03 2025-12-16 2026-02-02 2026-10-20,0.046518169
+CSI 300,group words / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,10,5,0.27240459,2911,1492,0.036676919,THIN,2023-07-24 2023-10-31 2024-03-14 2024-07-30 2024-08-26 2025-02-21 2025-07-03 2025-12-16 2026-02-02 2026-10-20,0.59182949
+CSI 300,group words / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,10,5,-0.033341829,2910,1504,0.054150987,THIN,2023-07-24 2023-10-31 2024-03-14 2024-07-30 2024-08-26 2025-02-21 2025-07-03 2025-12-16 2026-02-02 2026-10-20,0.58097483
+CSI 300,group words / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,10,6,1,2910,1159,0,THIN,2023-07-24 2023-10-31 2024-03-14 2024-07-30 2024-08-26 2025-02-21 2025-07-03 2025-12-16 2026-02-02 2026-10-20,0.16337992
+HSCEI,all,d0,last pre close to D0 close (%),0,88,46,0.32630672,2946,1461,-0.011382769,,,
+HSCEI,all,d0_dec,"pre to last Dec close, D0 path (%)",0,1,0,0,12,0,0,THIN,2025-01-02,1
+HSCEI,all,d0_jan,last Dec close to D0 close (%),0,1,0,-2.7343358,12,6,0.27247618,THIN,2025-01-02,0.5
+HSCEI,all,d1,last pre close to D0 +1 sessions close (%),0,88,51,0.4591987,2942,1459,-0.036298785,,,
+HSCEI,all,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,1,0,0,23,9,0,THIN,2025-01-02,0.60869565
+HSCEI,all,d1_jan,last Dec close to D0 +1 sessions close (%),0,1,0,-1.7916642,23,12,0.33291737,THIN,2025-01-02,0.47826087
+HSCEI,all,d2,last pre close to D0 +2 sessions close (%),0,88,48,0.19538009,2938,1451,-0.054358707,,,
+HSCEI,all,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,1,0,0,34,16,0,THIN,2025-01-02,0.52941176
+HSCEI,all,d2_jan,last Dec close to D0 +2 sessions close (%),0,1,0,-2.1181411,34,17,0.013585936,THIN,2025-01-02,0.5
+HSCEI,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,88,29,0,2938,1134,0,,,
+HSCEI,week > 0,d0,last pre close to D0 close (%),0,45,25,0.46786896,2946,1461,-0.011382769,,,
+HSCEI,week > 0,d1,last pre close to D0 +1 sessions close (%),0,45,26,0.54658752,2942,1459,-0.036298785,,,
+HSCEI,week > 0,d2,last pre close to D0 +2 sessions close (%),0,45,23,0.10853416,2938,1451,-0.054358707,,,
+HSCEI,week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,45,15,0,2938,1134,0,,,
+HSCEI,week <= 0,d0,last pre close to D0 close (%),0,43,21,-0.018513548,2946,1461,-0.011382769,,,
+HSCEI,week <= 0,d1,last pre close to D0 +1 sessions close (%),0,43,25,0.43746131,2942,1459,-0.036298785,,,
+HSCEI,week <= 0,d2,last pre close to D0 +2 sessions close (%),0,43,25,0.51427057,2938,1451,-0.054358707,,,
+HSCEI,week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,43,14,0,2938,1134,0,,,
+HSCEI,month > 0,d0,last pre close to D0 close (%),0,35,15,-0.33243295,2946,1461,-0.011382769,,,
+HSCEI,month > 0,d1,last pre close to D0 +1 sessions close (%),0,35,15,-0.43996706,2942,1459,-0.036298785,,,
+HSCEI,month > 0,d2,last pre close to D0 +2 sessions close (%),0,35,15,-0.57611948,2938,1451,-0.054358707,,,
+HSCEI,month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,35,10,0,2938,1134,0,,,
+HSCEI,month <= 0,d0,last pre close to D0 close (%),0,53,31,0.48356674,2946,1461,-0.011382769,,,
+HSCEI,month <= 0,d1,last pre close to D0 +1 sessions close (%),0,53,36,0.72127304,2942,1459,-0.036298785,,,
+HSCEI,month <= 0,d2,last pre close to D0 +2 sessions close (%),0,53,33,1.381685,2938,1451,-0.054358707,,,
+HSCEI,month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,53,19,0,2938,1134,0,,,
+HSCEI,ma50 > 0,d0,last pre close to D0 close (%),0,32,12,-0.41237811,2946,1461,-0.011382769,,,
+HSCEI,ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,32,12,-0.8753514,2942,1459,-0.036298785,,,
+HSCEI,ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,32,14,-1.0406173,2938,1451,-0.054358707,,,
+HSCEI,ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,32,8,0,2938,1134,0,,,
+HSCEI,ma50 <= 0,d0,last pre close to D0 close (%),0,56,34,0.5563463,2946,1461,-0.011382769,,,
+HSCEI,ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,56,39,0.76453156,2942,1459,-0.036298785,,,
+HSCEI,ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,56,34,0.92327928,2938,1451,-0.054358707,,,
+HSCEI,ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,56,21,0,2938,1134,0,,,
+HSCEI,ma200 > 0,d0,last pre close to D0 close (%),0,41,23,0.3469155,2946,1461,-0.011382769,,,
+HSCEI,ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,41,25,0.63351726,2942,1459,-0.036298785,,,
+HSCEI,ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,41,24,0.13764491,2938,1451,-0.054358707,,,
+HSCEI,ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,41,13,0,2938,1134,0,,,
+HSCEI,ma200 <= 0,d0,last pre close to D0 close (%),0,47,23,-0.031239206,2946,1461,-0.011382769,,,
+HSCEI,ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,47,26,0.16568616,2942,1459,-0.036298785,,,
+HSCEI,ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,47,24,0.51427057,2938,1451,-0.054358707,,,
+HSCEI,ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,47,16,0,2938,1134,0,,,
+HSCEI,y2w > 0,d0,last pre close to D0 close (%),0,32,14,-0.47216786,2946,1461,-0.011382769,,,
+HSCEI,y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,32,16,-0.074977935,2942,1459,-0.036298785,,,
+HSCEI,y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,32,14,-0.26681096,2938,1451,-0.054358707,,,
+HSCEI,y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,32,10,0,2938,1134,0,,,
+HSCEI,y2w <= 0,d0,last pre close to D0 close (%),0,56,32,0.46616452,2946,1461,-0.011382769,,,
+HSCEI,y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,56,35,0.62399456,2942,1459,-0.036298785,,,
+HSCEI,y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,56,34,1.1714439,2938,1451,-0.054358707,,,
+HSCEI,y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,56,19,0,2938,1134,0,,,
+HSCEI,y2m > 0,d0,last pre close to D0 close (%),0,44,20,-0.26034645,2946,1461,-0.011382769,,,
+HSCEI,y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,44,20,-0.31944344,2942,1459,-0.036298785,,,
+HSCEI,y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,44,17,-0.71754545,2938,1451,-0.054358707,,,
+HSCEI,y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,44,13,0,2938,1134,0,,,
+HSCEI,y2m <= 0,d0,last pre close to D0 close (%),0,44,26,0.62195402,2946,1461,-0.011382769,,,
+HSCEI,y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,44,31,1.6410296,2942,1459,-0.036298785,,,
+HSCEI,y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,44,31,2.4652109,2938,1451,-0.054358707,,,
+HSCEI,y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,44,16,0,2938,1134,0,,,
+HSCEI,rv > 1,d0,last pre close to D0 close (%),0,48,28,0.50945894,2946,1461,-0.011382769,,,
+HSCEI,rv > 1,d1,last pre close to D0 +1 sessions close (%),0,48,29,0.69881678,2942,1459,-0.036298785,,,
+HSCEI,rv > 1,d2,last pre close to D0 +2 sessions close (%),0,48,30,1.191162,2938,1451,-0.054358707,,,
+HSCEI,rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,48,15,0,2938,1134,0,,,
+HSCEI,rv <= 1,d0,last pre close to D0 close (%),0,40,18,-0.14298318,2946,1461,-0.011382769,,,
+HSCEI,rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,40,22,0.3522327,2942,1459,-0.036298785,,,
+HSCEI,rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,40,18,-0.20361386,2938,1451,-0.054358707,,,
+HSCEI,rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,40,14,0,2938,1134,0,,,
+HSCEI,group cash,d0,last pre close to D0 close (%),0,3,1,-0.95401169,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-07 2025-04-08,0.50610984
+HSCEI,group cash,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+HSCEI,group cash,d0_jan,last Dec close to D0 close (%),0,0,0,,12,6,0.27247618,,,
+HSCEI,group cash,d1,last pre close to D0 +1 sessions close (%),0,3,1,-0.30212232,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-07 2025-04-08,0.50611815
+HSCEI,group cash,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,9,0,,,
+HSCEI,group cash,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,12,0.33291737,,,
+HSCEI,group cash,d2,last pre close to D0 +2 sessions close (%),0,3,1,-0.20709736,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-07 2025-04-08,0.50918947
+HSCEI,group cash,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+HSCEI,group cash,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,17,0.013585936,,,
+HSCEI,group cash,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,1,0,2938,1134,0,THIN,2023-10-24 2024-02-07 2025-04-08,0.66806982
+HSCEI,group cash / week > 0,d0,last pre close to D0 close (%),0,1,0,-0.95401169,2946,1461,-0.011382769,THIN,2024-02-07,0.50407332
+HSCEI,group cash / week > 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-2.0766371,2942,1459,-0.036298785,THIN,2024-02-07,0.50407886
+HSCEI,group cash / week > 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-3.0501934,2938,1451,-0.054358707,THIN,2024-02-07,0.50612662
+HSCEI,group cash / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-02-07,0.61402314
+HSCEI,group cash / week <= 0,d0,last pre close to D0 close (%),0,2,1,0.53998226,2946,1461,-0.011382769,THIN,2023-10-24 2025-04-08,0.74591009
+HSCEI,group cash / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,1,1.7281243,2942,1459,-0.036298785,THIN,2023-10-24 2025-04-08,0.7459045
+HSCEI,group cash / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,1,2.6892043,2938,1451,-0.054358707,THIN,2023-10-24 2025-04-08,0.74383585
+HSCEI,group cash / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2938,1134,0,THIN,2023-10-24 2025-04-08,0.62297558
+HSCEI,group cash / month > 0,d0,last pre close to D0 close (%),0,0,0,,2946,1461,-0.011382769,,,
+HSCEI,group cash / month > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2942,1459,-0.036298785,,,
+HSCEI,group cash / month > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2938,1451,-0.054358707,,,
+HSCEI,group cash / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2938,1134,0,,,
+HSCEI,group cash / month <= 0,d0,last pre close to D0 close (%),0,3,1,-0.95401169,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-07 2025-04-08,0.50610984
+HSCEI,group cash / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,3,1,-0.30212232,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-07 2025-04-08,0.50611815
+HSCEI,group cash / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,3,1,-0.20709736,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-07 2025-04-08,0.50918947
+HSCEI,group cash / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,1,0,2938,1134,0,THIN,2023-10-24 2024-02-07 2025-04-08,0.66806982
+HSCEI,group cash / ma50 > 0,d0,last pre close to D0 close (%),0,0,0,,2946,1461,-0.011382769,,,
+HSCEI,group cash / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2942,1459,-0.036298785,,,
+HSCEI,group cash / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2938,1451,-0.054358707,,,
+HSCEI,group cash / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2938,1134,0,,,
+HSCEI,group cash / ma50 <= 0,d0,last pre close to D0 close (%),0,3,1,-0.95401169,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-07 2025-04-08,0.50610984
+HSCEI,group cash / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,3,1,-0.30212232,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-07 2025-04-08,0.50611815
+HSCEI,group cash / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,3,1,-0.20709736,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-07 2025-04-08,0.50918947
+HSCEI,group cash / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,1,0,2938,1134,0,THIN,2023-10-24 2024-02-07 2025-04-08,0.66806982
+HSCEI,group cash / ma200 > 0,d0,last pre close to D0 close (%),0,1,1,2.3118046,2946,1461,-0.011382769,THIN,2025-04-08,0.49592668
+HSCEI,group cash / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,3.7583709,2942,1459,-0.036298785,THIN,2025-04-08,0.49592114
+HSCEI,group cash / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,5.5855059,2938,1451,-0.054358707,THIN,2025-04-08,0.49387338
+HSCEI,group cash / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2025-04-08,0.61402314
+HSCEI,group cash / ma200 <= 0,d0,last pre close to D0 close (%),0,2,0,-1.0929259,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-07,0.25408991
+HSCEI,group cash / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,0,-1.1893797,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-07,0.2540955
+HSCEI,group cash / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,0,-1.6286454,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-07,0.25616415
+HSCEI,group cash / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2938,1134,0,THIN,2023-10-24 2024-02-07,0.62297558
+HSCEI,group cash / y2w > 0,d0,last pre close to D0 close (%),0,2,0,-1.0929259,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-07,0.25408991
+HSCEI,group cash / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,2,0,-1.1893797,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-07,0.2540955
+HSCEI,group cash / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,2,0,-1.6286454,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-07,0.25616415
+HSCEI,group cash / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2938,1134,0,THIN,2023-10-24 2024-02-07,0.62297558
+HSCEI,group cash / y2w <= 0,d0,last pre close to D0 close (%),0,1,1,2.3118046,2946,1461,-0.011382769,THIN,2025-04-08,0.49592668
+HSCEI,group cash / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,3.7583709,2942,1459,-0.036298785,THIN,2025-04-08,0.49592114
+HSCEI,group cash / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,5.5855059,2938,1451,-0.054358707,THIN,2025-04-08,0.49387338
+HSCEI,group cash / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2025-04-08,0.61402314
+HSCEI,group cash / y2m > 0,d0,last pre close to D0 close (%),0,2,0,-1.0929259,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-07,0.25408991
+HSCEI,group cash / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,2,0,-1.1893797,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-07,0.2540955
+HSCEI,group cash / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,2,0,-1.6286454,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-07,0.25616415
+HSCEI,group cash / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,1,0.5,2938,1134,0,THIN,2023-10-24 2024-02-07,0.62297558
+HSCEI,group cash / y2m <= 0,d0,last pre close to D0 close (%),0,1,1,2.3118046,2946,1461,-0.011382769,THIN,2025-04-08,0.49592668
+HSCEI,group cash / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,3.7583709,2942,1459,-0.036298785,THIN,2025-04-08,0.49592114
+HSCEI,group cash / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,5.5855059,2938,1451,-0.054358707,THIN,2025-04-08,0.49387338
+HSCEI,group cash / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2025-04-08,0.61402314
+HSCEI,group cash / rv > 1,d0,last pre close to D0 close (%),0,3,1,-0.95401169,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-07 2025-04-08,0.50610984
+HSCEI,group cash / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,3,1,-0.30212232,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-07 2025-04-08,0.50611815
+HSCEI,group cash / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,3,1,-0.20709736,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-07 2025-04-08,0.50918947
+HSCEI,group cash / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,1,0,2938,1134,0,THIN,2023-10-24 2024-02-07 2025-04-08,0.66806982
+HSCEI,group cash / rv <= 1,d0,last pre close to D0 close (%),0,0,0,,2946,1461,-0.011382769,,,
+HSCEI,group cash / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2942,1459,-0.036298785,,,
+HSCEI,group cash / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2938,1451,-0.054358707,,,
+HSCEI,group cash / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2938,1134,0,,,
+HSCEI,group credit,d0,last pre close to D0 close (%),0,3,3,0.46786896,2946,1461,-0.011382769,THIN,2015-07-09 2024-10-22 2026-11-03,0.12196983
+HSCEI,group credit,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+HSCEI,group credit,d0_jan,last Dec close to D0 close (%),0,0,0,,12,6,0.27247618,,,
+HSCEI,group credit,d1,last pre close to D0 +1 sessions close (%),0,3,3,1.9159863,2942,1459,-0.036298785,THIN,2015-07-09 2024-10-22 2026-11-03,0.12196574
+HSCEI,group credit,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,9,0,,,
+HSCEI,group credit,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,12,0.33291737,,,
+HSCEI,group credit,d2,last pre close to D0 +2 sessions close (%),0,3,3,5.8558535,2938,1451,-0.054358707,THIN,2015-07-09 2024-10-22 2026-11-03,0.12046111
+HSCEI,group credit,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+HSCEI,group credit,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,17,0.013585936,,,
+HSCEI,group credit,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2938,1134,0,THIN,2015-07-09 2024-10-22 2026-11-03,0.23150172
+HSCEI,group credit / week > 0,d0,last pre close to D0 close (%),0,1,1,0.46786896,2946,1461,-0.011382769,THIN,2026-11-03,0.49592668
+HSCEI,group credit / week > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.9159863,2942,1459,-0.036298785,THIN,2026-11-03,0.49592114
+HSCEI,group credit / week > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,5.8558535,2938,1451,-0.054358707,THIN,2026-11-03,0.49387338
+HSCEI,group credit / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2026-11-03,0.61402314
+HSCEI,group credit / week <= 0,d0,last pre close to D0 close (%),0,2,2,1.6791889,2946,1461,-0.011382769,THIN,2015-07-09 2024-10-22,0.24594327
+HSCEI,group credit / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,4.3195195,2942,1459,-0.036298785,THIN,2015-07-09 2024-10-22,0.24593778
+HSCEI,group credit / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,4.1623282,2938,1451,-0.054358707,THIN,2015-07-09 2024-10-22,0.24391092
+HSCEI,group credit / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2015-07-09 2024-10-22,0.37702442
+HSCEI,group credit / month > 0,d0,last pre close to D0 close (%),0,1,1,0.30569795,2946,1461,-0.011382769,THIN,2024-10-22,0.49592668
+HSCEI,group credit / month > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.8754689,2942,1459,-0.036298785,THIN,2024-10-22,0.49592114
+HSCEI,group credit / month > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,0.25311527,2938,1451,-0.054358707,THIN,2024-10-22,0.49387338
+HSCEI,group credit / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-10-22,0.61402314
+HSCEI,group credit / month <= 0,d0,last pre close to D0 close (%),0,2,2,1.7602745,2946,1461,-0.011382769,THIN,2015-07-09 2026-11-03,0.24594327
+HSCEI,group credit / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,4.3397782,2942,1459,-0.036298785,THIN,2015-07-09 2026-11-03,0.24593778
+HSCEI,group credit / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,6.9636973,2938,1451,-0.054358707,THIN,2015-07-09 2026-11-03,0.24391092
+HSCEI,group credit / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2015-07-09 2026-11-03,0.37702442
+HSCEI,group credit / ma50 > 0,d0,last pre close to D0 close (%),0,1,1,0.30569795,2946,1461,-0.011382769,THIN,2024-10-22,0.49592668
+HSCEI,group credit / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.8754689,2942,1459,-0.036298785,THIN,2024-10-22,0.49592114
+HSCEI,group credit / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,0.25311527,2938,1451,-0.054358707,THIN,2024-10-22,0.49387338
+HSCEI,group credit / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-10-22,0.61402314
+HSCEI,group credit / ma50 <= 0,d0,last pre close to D0 close (%),0,2,2,1.7602745,2946,1461,-0.011382769,THIN,2015-07-09 2026-11-03,0.24594327
+HSCEI,group credit / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,4.3397782,2942,1459,-0.036298785,THIN,2015-07-09 2026-11-03,0.24593778
+HSCEI,group credit / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,6.9636973,2938,1451,-0.054358707,THIN,2015-07-09 2026-11-03,0.24391092
+HSCEI,group credit / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2015-07-09 2026-11-03,0.37702442
+HSCEI,group credit / ma200 > 0,d0,last pre close to D0 close (%),0,1,1,0.30569795,2946,1461,-0.011382769,THIN,2024-10-22,0.49592668
+HSCEI,group credit / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.8754689,2942,1459,-0.036298785,THIN,2024-10-22,0.49592114
+HSCEI,group credit / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,0.25311527,2938,1451,-0.054358707,THIN,2024-10-22,0.49387338
+HSCEI,group credit / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-10-22,0.61402314
+HSCEI,group credit / ma200 <= 0,d0,last pre close to D0 close (%),0,2,2,1.7602745,2946,1461,-0.011382769,THIN,2015-07-09 2026-11-03,0.24594327
+HSCEI,group credit / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,4.3397782,2942,1459,-0.036298785,THIN,2015-07-09 2026-11-03,0.24593778
+HSCEI,group credit / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,6.9636973,2938,1451,-0.054358707,THIN,2015-07-09 2026-11-03,0.24391092
+HSCEI,group credit / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2015-07-09 2026-11-03,0.37702442
+HSCEI,group credit / y2w > 0,d0,last pre close to D0 close (%),0,0,0,,2946,1461,-0.011382769,,,
+HSCEI,group credit / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2942,1459,-0.036298785,,,
+HSCEI,group credit / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2938,1451,-0.054358707,,,
+HSCEI,group credit / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2938,1134,0,,,
+HSCEI,group credit / y2w <= 0,d0,last pre close to D0 close (%),0,3,3,0.46786896,2946,1461,-0.011382769,THIN,2015-07-09 2024-10-22 2026-11-03,0.12196983
+HSCEI,group credit / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,3,3,1.9159863,2942,1459,-0.036298785,THIN,2015-07-09 2024-10-22 2026-11-03,0.12196574
+HSCEI,group credit / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,3,3,5.8558535,2938,1451,-0.054358707,THIN,2015-07-09 2024-10-22 2026-11-03,0.12046111
+HSCEI,group credit / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2938,1134,0,THIN,2015-07-09 2024-10-22 2026-11-03,0.23150172
+HSCEI,group credit / y2m > 0,d0,last pre close to D0 close (%),0,1,1,0.30569795,2946,1461,-0.011382769,THIN,2024-10-22,0.49592668
+HSCEI,group credit / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.8754689,2942,1459,-0.036298785,THIN,2024-10-22,0.49592114
+HSCEI,group credit / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,1,1,0.25311527,2938,1451,-0.054358707,THIN,2024-10-22,0.49387338
+HSCEI,group credit / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-10-22,0.61402314
+HSCEI,group credit / y2m <= 0,d0,last pre close to D0 close (%),0,2,2,1.7602745,2946,1461,-0.011382769,THIN,2015-07-09 2026-11-03,0.24594327
+HSCEI,group credit / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,2,2,4.3397782,2942,1459,-0.036298785,THIN,2015-07-09 2026-11-03,0.24593778
+HSCEI,group credit / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,2,2,6.9636973,2938,1451,-0.054358707,THIN,2015-07-09 2026-11-03,0.24391092
+HSCEI,group credit / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2015-07-09 2026-11-03,0.37702442
+HSCEI,group credit / rv > 1,d0,last pre close to D0 close (%),0,2,2,1.6791889,2946,1461,-0.011382769,THIN,2015-07-09 2024-10-22,0.24594327
+HSCEI,group credit / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,2,2,4.3195195,2942,1459,-0.036298785,THIN,2015-07-09 2024-10-22,0.24593778
+HSCEI,group credit / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,2,2,4.1623282,2938,1451,-0.054358707,THIN,2015-07-09 2024-10-22,0.24391092
+HSCEI,group credit / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2015-07-09 2024-10-22,0.37702442
+HSCEI,group credit / rv <= 1,d0,last pre close to D0 close (%),0,1,1,0.46786896,2946,1461,-0.011382769,THIN,2026-11-03,0.49592668
+HSCEI,group credit / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,1,1,1.9159863,2942,1459,-0.036298785,THIN,2026-11-03,0.49592114
+HSCEI,group credit / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,1,1,5.8558535,2938,1451,-0.054358707,THIN,2026-11-03,0.49387338
+HSCEI,group credit / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2026-11-03,0.61402314
+HSCEI,group disclosure,d0,last pre close to D0 close (%),0,2,0,-1.1407709,2946,1461,-0.011382769,THIN,2024-04-15 2024-09-02,0.25408991
+HSCEI,group disclosure,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+HSCEI,group disclosure,d0_jan,last Dec close to D0 close (%),0,0,0,,12,6,0.27247618,,,
+HSCEI,group disclosure,d1,last pre close to D0 +1 sessions close (%),0,2,0,-2.1624879,2942,1459,-0.036298785,THIN,2024-04-15 2024-09-02,0.2540955
+HSCEI,group disclosure,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,9,0,,,
+HSCEI,group disclosure,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,12,0.33291737,,,
+HSCEI,group disclosure,d2,last pre close to D0 +2 sessions close (%),0,2,0,-2.6616536,2938,1451,-0.054358707,THIN,2024-04-15 2024-09-02,0.25616415
+HSCEI,group disclosure,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+HSCEI,group disclosure,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,17,0.013585936,,,
+HSCEI,group disclosure,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2024-04-15 2024-09-02,0.37702442
+HSCEI,group disclosure / week > 0,d0,last pre close to D0 close (%),0,2,0,-1.1407709,2946,1461,-0.011382769,THIN,2024-04-15 2024-09-02,0.25408991
+HSCEI,group disclosure / week > 0,d1,last pre close to D0 +1 sessions close (%),0,2,0,-2.1624879,2942,1459,-0.036298785,THIN,2024-04-15 2024-09-02,0.2540955
+HSCEI,group disclosure / week > 0,d2,last pre close to D0 +2 sessions close (%),0,2,0,-2.6616536,2938,1451,-0.054358707,THIN,2024-04-15 2024-09-02,0.25616415
+HSCEI,group disclosure / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2024-04-15 2024-09-02,0.37702442
+HSCEI,group disclosure / week <= 0,d0,last pre close to D0 close (%),0,0,0,,2946,1461,-0.011382769,,,
+HSCEI,group disclosure / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2942,1459,-0.036298785,,,
+HSCEI,group disclosure / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2938,1451,-0.054358707,,,
+HSCEI,group disclosure / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2938,1134,0,,,
+HSCEI,group disclosure / month > 0,d0,last pre close to D0 close (%),0,2,0,-1.1407709,2946,1461,-0.011382769,THIN,2024-04-15 2024-09-02,0.25408991
+HSCEI,group disclosure / month > 0,d1,last pre close to D0 +1 sessions close (%),0,2,0,-2.1624879,2942,1459,-0.036298785,THIN,2024-04-15 2024-09-02,0.2540955
+HSCEI,group disclosure / month > 0,d2,last pre close to D0 +2 sessions close (%),0,2,0,-2.6616536,2938,1451,-0.054358707,THIN,2024-04-15 2024-09-02,0.25616415
+HSCEI,group disclosure / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2024-04-15 2024-09-02,0.37702442
+HSCEI,group disclosure / month <= 0,d0,last pre close to D0 close (%),0,0,0,,2946,1461,-0.011382769,,,
+HSCEI,group disclosure / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2942,1459,-0.036298785,,,
+HSCEI,group disclosure / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2938,1451,-0.054358707,,,
+HSCEI,group disclosure / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2938,1134,0,,,
+HSCEI,group disclosure / ma50 > 0,d0,last pre close to D0 close (%),0,2,0,-1.1407709,2946,1461,-0.011382769,THIN,2024-04-15 2024-09-02,0.25408991
+HSCEI,group disclosure / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,2,0,-2.1624879,2942,1459,-0.036298785,THIN,2024-04-15 2024-09-02,0.2540955
+HSCEI,group disclosure / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,2,0,-2.6616536,2938,1451,-0.054358707,THIN,2024-04-15 2024-09-02,0.25616415
+HSCEI,group disclosure / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2024-04-15 2024-09-02,0.37702442
+HSCEI,group disclosure / ma50 <= 0,d0,last pre close to D0 close (%),0,0,0,,2946,1461,-0.011382769,,,
+HSCEI,group disclosure / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2942,1459,-0.036298785,,,
+HSCEI,group disclosure / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2938,1451,-0.054358707,,,
+HSCEI,group disclosure / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2938,1134,0,,,
+HSCEI,group disclosure / ma200 > 0,d0,last pre close to D0 close (%),0,1,0,-1.8879739,2946,1461,-0.011382769,THIN,2024-09-02,0.50407332
+HSCEI,group disclosure / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-2.0152821,2942,1459,-0.036298785,THIN,2024-09-02,0.50407886
+HSCEI,group disclosure / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-3.1141335,2938,1451,-0.054358707,THIN,2024-09-02,0.50612662
+HSCEI,group disclosure / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-09-02,0.61402314
+HSCEI,group disclosure / ma200 <= 0,d0,last pre close to D0 close (%),0,1,0,-0.39356785,2946,1461,-0.011382769,THIN,2024-04-15,0.50407332
+HSCEI,group disclosure / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-2.3096937,2942,1459,-0.036298785,THIN,2024-04-15,0.50407886
+HSCEI,group disclosure / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-2.2091737,2938,1451,-0.054358707,THIN,2024-04-15,0.50612662
+HSCEI,group disclosure / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-04-15,0.61402314
+HSCEI,group disclosure / y2w > 0,d0,last pre close to D0 close (%),0,1,0,-0.39356785,2946,1461,-0.011382769,THIN,2024-04-15,0.50407332
+HSCEI,group disclosure / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-2.3096937,2942,1459,-0.036298785,THIN,2024-04-15,0.50407886
+HSCEI,group disclosure / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-2.2091737,2938,1451,-0.054358707,THIN,2024-04-15,0.50612662
+HSCEI,group disclosure / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-04-15,0.61402314
+HSCEI,group disclosure / y2w <= 0,d0,last pre close to D0 close (%),0,1,0,-1.8879739,2946,1461,-0.011382769,THIN,2024-09-02,0.50407332
+HSCEI,group disclosure / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-2.0152821,2942,1459,-0.036298785,THIN,2024-09-02,0.50407886
+HSCEI,group disclosure / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-3.1141335,2938,1451,-0.054358707,THIN,2024-09-02,0.50612662
+HSCEI,group disclosure / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-09-02,0.61402314
+HSCEI,group disclosure / y2m > 0,d0,last pre close to D0 close (%),0,1,0,-0.39356785,2946,1461,-0.011382769,THIN,2024-04-15,0.50407332
+HSCEI,group disclosure / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-2.3096937,2942,1459,-0.036298785,THIN,2024-04-15,0.50407886
+HSCEI,group disclosure / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-2.2091737,2938,1451,-0.054358707,THIN,2024-04-15,0.50612662
+HSCEI,group disclosure / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-04-15,0.61402314
+HSCEI,group disclosure / y2m <= 0,d0,last pre close to D0 close (%),0,1,0,-1.8879739,2946,1461,-0.011382769,THIN,2024-09-02,0.50407332
+HSCEI,group disclosure / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,1,0,-2.0152821,2942,1459,-0.036298785,THIN,2024-09-02,0.50407886
+HSCEI,group disclosure / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,1,0,-3.1141335,2938,1451,-0.054358707,THIN,2024-09-02,0.50612662
+HSCEI,group disclosure / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2938,1134,0,THIN,2024-09-02,0.61402314
+HSCEI,group disclosure / rv > 1,d0,last pre close to D0 close (%),0,0,0,,2946,1461,-0.011382769,,,
+HSCEI,group disclosure / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2942,1459,-0.036298785,,,
+HSCEI,group disclosure / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2938,1451,-0.054358707,,,
+HSCEI,group disclosure / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2938,1134,0,,,
+HSCEI,group disclosure / rv <= 1,d0,last pre close to D0 close (%),0,2,0,-1.1407709,2946,1461,-0.011382769,THIN,2024-04-15 2024-09-02,0.25408991
+HSCEI,group disclosure / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,2,0,-2.1624879,2942,1459,-0.036298785,THIN,2024-04-15 2024-09-02,0.2540955
+HSCEI,group disclosure / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,2,0,-2.6616536,2938,1451,-0.054358707,THIN,2024-04-15 2024-09-02,0.25616415
+HSCEI,group disclosure / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,2,0,0,2938,1134,0,THIN,2024-04-15 2024-09-02,0.37702442
+HSCEI,group formal,d0,last pre close to D0 close (%),0,18,10,0.51901228,2946,1461,-0.011382769,,,
+HSCEI,group formal,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+HSCEI,group formal,d0_jan,last Dec close to D0 close (%),0,0,0,,12,6,0.27247618,,,
+HSCEI,group formal,d1,last pre close to D0 +1 sessions close (%),0,18,11,0.5137618,2942,1459,-0.036298785,,,
+HSCEI,group formal,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,9,0,,,
+HSCEI,group formal,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,12,0.33291737,,,
+HSCEI,group formal,d2,last pre close to D0 +2 sessions close (%),0,18,8,-0.20165059,2938,1451,-0.054358707,,,
+HSCEI,group formal,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+HSCEI,group formal,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,17,0.013585936,,,
+HSCEI,group formal,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,18,6,0,2938,1134,0,,,
+HSCEI,group formal / week > 0,d0,last pre close to D0 close (%),0,10,4,-0.13727021,2946,1461,-0.011382769,THIN,2024-04-12 2024-08-19 2025-03-12 2026-03-16 2026-11-05 2026-11-09 2026-11-12 2026-12-11 2026-12-14 2026-12-15,0.38701725
+HSCEI,group formal / week > 0,d1,last pre close to D0 +1 sessions close (%),0,10,5,-0.035493423,2942,1459,-0.036298785,THIN,2024-04-12 2024-08-19 2025-03-12 2026-03-16 2026-11-05 2026-11-09 2026-11-12 2026-12-11 2026-12-14 2026-12-15,0.61296901
+HSCEI,group formal / week > 0,d2,last pre close to D0 +2 sessions close (%),0,10,3,-0.46524996,2938,1451,-0.054358707,THIN,2024-04-12 2024-08-19 2025-03-12 2026-03-16 2026-11-05 2026-11-09 2026-11-12 2026-12-11 2026-12-14 2026-12-15,0.18211119
+HSCEI,group formal / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,10,3,0,2938,1134,0,THIN,2024-04-12 2024-08-19 2025-03-12 2026-03-16 2026-11-05 2026-11-09 2026-11-12 2026-12-11 2026-12-14 2026-12-15,0.4180356
+HSCEI,group formal / week <= 0,d0,last pre close to D0 close (%),0,8,6,0.86645556,2946,1461,-0.011382769,THIN,2024-07-22 2025-04-09 2026-03-09 2026-09-10 2026-11-16 2026-11-27 2026-12-07 2026-12-21,0.13925023
+HSCEI,group formal / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,8,6,0.91566558,2942,1459,-0.036298785,THIN,2024-07-22 2025-04-09 2026-03-09 2026-09-10 2026-11-16 2026-11-27 2026-12-07 2026-12-21,0.13924314
+HSCEI,group formal / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,8,5,0.84373109,2938,1451,-0.054358707,THIN,2024-07-22 2025-04-09 2026-03-09 2026-09-10 2026-11-16 2026-11-27 2026-12-07 2026-12-21,0.34996338
+HSCEI,group formal / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,8,3,0,2938,1134,0,THIN,2024-07-22 2025-04-09 2026-03-09 2026-09-10 2026-11-16 2026-11-27 2026-12-07 2026-12-21,0.62643286
+HSCEI,group formal / month > 0,d0,last pre close to D0 close (%),0,5,1,-0.83651786,2946,1461,-0.011382769,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12,0.19263313
+HSCEI,group formal / month > 0,d1,last pre close to D0 +1 sessions close (%),0,5,1,-1.3107357,2942,1459,-0.036298785,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12,0.19264016
+HSCEI,group formal / month > 0,d2,last pre close to D0 +2 sessions close (%),0,5,2,-1.2406113,2938,1451,-0.054358707,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12,0.51148626
+HSCEI,group formal / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,1,0,2938,1134,0,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12,0.36160986
+HSCEI,group formal / month <= 0,d0,last pre close to D0 close (%),0,13,9,0.72118744,2946,1461,-0.011382769,,,
+HSCEI,group formal / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,13,10,0.61447187,2942,1459,-0.036298785,,,
+HSCEI,group formal / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,13,6,-0.07677661,2938,1451,-0.054358707,,,
+HSCEI,group formal / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,13,5,0,2938,1134,0,,,
+HSCEI,group formal / ma50 > 0,d0,last pre close to D0 close (%),0,5,0,-1.1264066,2946,1461,-0.011382769,THIN,2024-04-12 2025-03-12 2026-09-10 2026-11-09 2026-11-12,0.032543822
+HSCEI,group formal / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,5,0,-1.466352,2942,1459,-0.036298785,THIN,2024-04-12 2025-03-12 2026-09-10 2026-11-09 2026-11-12,0.03254561
+HSCEI,group formal / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,5,1,-1.2406113,2938,1451,-0.054358707,THIN,2024-04-12 2025-03-12 2026-09-10 2026-11-09 2026-11-12,0.1952521
+HSCEI,group formal / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,1,0,2938,1134,0,THIN,2024-04-12 2025-03-12 2026-09-10 2026-11-09 2026-11-12,0.36160986
+HSCEI,group formal / ma50 <= 0,d0,last pre close to D0 close (%),0,13,10,1.0379909,2946,1461,-0.011382769,,,
+HSCEI,group formal / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,13,11,0.87944607,2942,1459,-0.036298785,,,
+HSCEI,group formal / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,13,7,0.80210638,2938,1451,-0.054358707,,,
+HSCEI,group formal / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,13,5,0,2938,1134,0,,,
+HSCEI,group formal / ma200 > 0,d0,last pre close to D0 close (%),0,5,3,1.0379909,2946,1461,-0.011382769,THIN,2024-04-12 2024-07-22 2024-08-19 2025-03-12 2025-04-09,0.49236286
+HSCEI,group formal / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,5,3,0.48093609,2942,1459,-0.036298785,THIN,2024-04-12 2024-07-22 2024-08-19 2025-03-12 2025-04-09,0.49235248
+HSCEI,group formal / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,5,2,-0.32652457,2938,1451,-0.054358707,THIN,2024-04-12 2024-07-22 2024-08-19 2025-03-12 2025-04-09,0.51148626
+HSCEI,group formal / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,3,1,2938,1134,0,THIN,2024-04-12 2024-07-22 2024-08-19 2025-03-12 2025-04-09,0.29350319
+HSCEI,group formal / ma200 <= 0,d0,last pre close to D0 close (%),0,13,7,0.48356674,2946,1461,-0.011382769,,,
+HSCEI,group formal / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,13,8,0.61447187,2942,1459,-0.036298785,,,
+HSCEI,group formal / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,13,6,-0.07677661,2938,1451,-0.054358707,,,
+HSCEI,group formal / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,13,3,0,2938,1134,0,,,
+HSCEI,group formal / y2w > 0,d0,last pre close to D0 close (%),0,9,5,0.48356674,2946,1461,-0.011382769,THIN,2024-04-12 2024-08-19 2026-03-09 2026-03-16 2026-09-10 2026-11-12 2026-11-16 2026-12-07 2026-12-21,0.4899767
+HSCEI,group formal / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,9,5,0.54658752,2942,1459,-0.036298785,THIN,2024-04-12 2024-08-19 2026-03-09 2026-03-16 2026-09-10 2026-11-12 2026-11-16 2026-12-07 2026-12-21,0.48996308
+HSCEI,group formal / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,9,4,-0.32652457,2938,1451,-0.054358707,THIN,2024-04-12 2024-08-19 2026-03-09 2026-03-16 2026-09-10 2026-11-12 2026-11-16 2026-12-07 2026-12-21,0.5150742
+HSCEI,group formal / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,3,0,2938,1134,0,THIN,2024-04-12 2024-08-19 2026-03-09 2026-03-16 2026-09-10 2026-11-12 2026-11-16 2026-12-07 2026-12-21,0.51795108
+HSCEI,group formal / y2w <= 0,d0,last pre close to D0 close (%),0,9,5,0.72118744,2946,1461,-0.011382769,THIN,2024-07-22 2025-03-12 2025-04-09 2026-11-05 2026-11-09 2026-11-27 2026-12-11 2026-12-14 2026-12-15,0.4899767
+HSCEI,group formal / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,9,6,0.48093609,2942,1459,-0.036298785,THIN,2024-07-22 2025-03-12 2025-04-09 2026-11-05 2026-11-09 2026-11-27 2026-12-11 2026-12-14 2026-12-15,0.24594186
+HSCEI,group formal / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,9,4,-0.07677661,2938,1451,-0.054358707,THIN,2024-07-22 2025-03-12 2025-04-09 2026-11-05 2026-11-09 2026-11-27 2026-12-11 2026-12-14 2026-12-15,0.5150742
+HSCEI,group formal / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,3,0,2938,1134,0,THIN,2024-07-22 2025-03-12 2025-04-09 2026-11-05 2026-11-09 2026-11-27 2026-12-11 2026-12-14 2026-12-15,0.51795108
+HSCEI,group formal / y2m > 0,d0,last pre close to D0 close (%),0,9,5,0.48356674,2946,1461,-0.011382769,THIN,2024-04-12 2026-03-16 2026-09-10 2026-11-16 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.4899767
+HSCEI,group formal / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,9,5,0.029205797,2942,1459,-0.036298785,THIN,2024-04-12 2026-03-16 2026-09-10 2026-11-16 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.48996308
+HSCEI,group formal / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,9,3,-0.60397536,2938,1451,-0.054358707,THIN,2024-04-12 2026-03-16 2026-09-10 2026-11-16 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.26611458
+HSCEI,group formal / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,2,0,2938,1134,0,THIN,2024-04-12 2026-03-16 2026-09-10 2026-11-16 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.25908716
+HSCEI,group formal / y2m <= 0,d0,last pre close to D0 close (%),0,9,5,1.0379909,2946,1461,-0.011382769,THIN,2024-07-22 2024-08-19 2025-03-12 2025-04-09 2026-03-09 2026-11-05 2026-11-09 2026-11-12 2026-11-27,0.4899767
+HSCEI,group formal / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,9,6,0.54658752,2942,1459,-0.036298785,THIN,2024-07-22 2024-08-19 2025-03-12 2025-04-09 2026-03-09 2026-11-05 2026-11-09 2026-11-12 2026-11-27,0.24594186
+HSCEI,group formal / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,9,5,0.8853558,2938,1451,-0.054358707,THIN,2024-07-22 2024-08-19 2025-03-12 2025-04-09 2026-03-09 2026-11-05 2026-11-09 2026-11-12 2026-11-27,0.4849258
+HSCEI,group formal / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,4,0,2938,1134,0,THIN,2024-07-22 2024-08-19 2025-03-12 2025-04-09 2026-03-09 2026-11-05 2026-11-09 2026-11-12 2026-11-27,0.48204892
+HSCEI,group formal / rv > 1,d0,last pre close to D0 close (%),0,8,4,0.19293442,2946,1461,-0.011382769,THIN,2025-03-12 2025-04-09 2026-03-09 2026-03-16 2026-11-09 2026-11-12 2026-11-16 2026-11-27,0.62777266
+HSCEI,group formal / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,8,4,0.42584623,2942,1459,-0.036298785,THIN,2025-03-12 2025-04-09 2026-03-09 2026-03-16 2026-11-09 2026-11-12 2026-11-16 2026-11-27,0.62776045
+HSCEI,group formal / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,8,5,1.1429345,2938,1451,-0.054358707,THIN,2025-03-12 2025-04-09 2026-03-09 2026-03-16 2026-11-09 2026-11-12 2026-11-16 2026-11-27,0.34996338
+HSCEI,group formal / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,8,3,0,2938,1134,0,THIN,2025-03-12 2025-04-09 2026-03-09 2026-03-16 2026-11-09 2026-11-12 2026-11-16 2026-11-27,0.62643286
+HSCEI,group formal / rv <= 1,d0,last pre close to D0 close (%),0,10,6,0.60237709,2946,1461,-0.011382769,THIN,2024-04-12 2024-07-22 2024-08-19 2026-09-10 2026-11-05 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.36697065
+HSCEI,group formal / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,10,7,0.5137618,2942,1459,-0.036298785,THIN,2024-04-12 2024-07-22 2024-08-19 2026-09-10 2026-11-05 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.165265
+HSCEI,group formal / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,10,3,-0.34752885,2938,1451,-0.054358707,THIN,2024-04-12 2024-07-22 2024-08-19 2026-09-10 2026-11-05 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.18211119
+HSCEI,group formal / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,10,3,0,2938,1134,0,THIN,2024-04-12 2024-07-22 2024-08-19 2026-09-10 2026-11-05 2026-12-07 2026-12-11 2026-12-14 2026-12-15 2026-12-21,0.4180356
+HSCEI,group rules,d0,last pre close to D0 close (%),0,13,9,0.71148136,2946,1461,-0.011382769,,,
+HSCEI,group rules,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+HSCEI,group rules,d0_jan,last Dec close to D0 close (%),0,0,0,,12,6,0.27247618,,,
+HSCEI,group rules,d1,last pre close to D0 +1 sessions close (%),0,13,7,0.16568616,2942,1459,-0.036298785,,,
+HSCEI,group rules,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,9,0,,,
+HSCEI,group rules,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,12,0.33291737,,,
+HSCEI,group rules,d2,last pre close to D0 +2 sessions close (%),0,13,8,2.7273209,2938,1451,-0.054358707,,,
+HSCEI,group rules,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+HSCEI,group rules,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,17,0.013585936,,,
+HSCEI,group rules,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,13,5,0,2938,1134,0,,,
+HSCEI,group rules / week > 0,d0,last pre close to D0 close (%),0,6,5,0.80991754,2946,1461,-0.011382769,THIN,2018-11-08 2023-08-28 2024-01-29 2024-09-27 2025-01-23 2025-09-08,0.10560276
+HSCEI,group rules / week > 0,d1,last pre close to D0 +1 sessions close (%),0,6,4,1.9629075,2942,1459,-0.036298785,THIN,2018-11-08 2023-08-28 2024-01-29 2024-09-27 2025-01-23 2025-09-08,0.33613367
+HSCEI,group rules / week > 0,d2,last pre close to D0 +2 sessions close (%),0,6,4,2.9000307,2938,1451,-0.054358707,THIN,2018-11-08 2023-08-28 2024-01-29 2024-09-27 2025-01-23 2025-09-08,0.33233411
+HSCEI,group rules / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,6,3,0.5,2938,1134,0,THIN,2018-11-08 2023-08-28 2024-01-29 2024-09-27 2025-01-23 2025-09-08,0.42662157
+HSCEI,group rules / week <= 0,d0,last pre close to D0 close (%),0,7,4,0.45977689,2946,1461,-0.011382769,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-02-06 2024-06-17 2024-07-11,0.4910902
+HSCEI,group rules / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,7,3,-0.10290837,2942,1459,-0.036298785,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-02-06 2024-06-17 2024-07-11,0.50892191
+HSCEI,group rules / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,7,4,1.381685,2938,1451,-0.054358707,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-02-06 2024-06-17 2024-07-11,0.48660004
+HSCEI,group rules / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,7,2,0,2938,1134,0,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-02-06 2024-06-17 2024-07-11,0.45077178
+HSCEI,group rules / month > 0,d0,last pre close to D0 close (%),0,4,3,0.64756744,2946,1461,-0.011382769,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.30641504
+HSCEI,group rules / month > 0,d1,last pre close to D0 +1 sessions close (%),0,4,3,1.9629075,2942,1459,-0.036298785,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.3064068
+HSCEI,group rules / month > 0,d2,last pre close to D0 +2 sessions close (%),0,4,3,2.9285277,2938,1451,-0.054358707,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.30336683
+HSCEI,group rules / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,2,0.5,2938,1134,0,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.50043536
+HSCEI,group rules / month <= 0,d0,last pre close to D0 close (%),0,9,6,0.90835372,2946,1461,-0.011382769,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.24595258
+HSCEI,group rules / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,9,4,-0.10290837,2942,1459,-0.036298785,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.51003692
+HSCEI,group rules / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,9,5,1.381685,2938,1451,-0.054358707,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.4849258
+HSCEI,group rules / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,3,0,2938,1134,0,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.51795108
+HSCEI,group rules / ma50 > 0,d0,last pre close to D0 close (%),0,5,3,0.58365352,2946,1461,-0.011382769,THIN,2018-11-08 2024-06-17 2024-09-27 2025-01-23 2025-09-08,0.49236286
+HSCEI,group rules / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,5,3,1.881251,2942,1459,-0.036298785,THIN,2018-11-08 2024-06-17 2024-09-27 2025-01-23 2025-09-08,0.49235248
+HSCEI,group rules / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,5,4,2.9914305,2938,1451,-0.054358707,THIN,2018-11-08 2024-06-17 2024-09-27 2025-01-23 2025-09-08,0.17993556
+HSCEI,group rules / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,3,1,2938,1134,0,THIN,2018-11-08 2024-06-17 2024-09-27 2025-01-23 2025-09-08,0.29350319
+HSCEI,group rules / ma50 <= 0,d0,last pre close to D0 close (%),0,8,6,0.97919536,2946,1461,-0.011382769,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-07-11,0.13925023
+HSCEI,group rules / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,8,4,-0.70882029,2942,1459,-0.036298785,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-07-11,0.62776045
+HSCEI,group rules / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,8,4,-0.85946297,2938,1451,-0.054358707,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-07-11,0.6232367
+HSCEI,group rules / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,8,2,0,2938,1134,0,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-07-11,0.34537514
+HSCEI,group rules / ma200 > 0,d0,last pre close to D0 close (%),0,7,3,-0.018513548,2946,1461,-0.011382769,THIN,2015-07-02 2015-07-06 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.5089098
+HSCEI,group rules / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,7,4,1.881251,2942,1459,-0.036298785,THIN,2015-07-02 2015-07-06 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.49107809
+HSCEI,group rules / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,7,5,2.865625,2938,1451,-0.054358707,THIN,2015-07-02 2015-07-06 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.21663467
+HSCEI,group rules / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,7,2,0,2938,1134,0,THIN,2015-07-02 2015-07-06 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.45077178
+HSCEI,group rules / ma200 <= 0,d0,last pre close to D0 close (%),0,6,6,0.97919536,2946,1461,-0.011382769,THIN,2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-01-29 2024-02-06,0.01487664
+HSCEI,group rules / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,6,3,-0.70882029,2942,1459,-0.036298785,THIN,2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-01-29 2024-02-06,0.64857129
+HSCEI,group rules / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,6,3,-0.2542357,2938,1451,-0.054358707,THIN,2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-01-29 2024-02-06,0.64469338
+HSCEI,group rules / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,6,3,0.5,2938,1134,0,THIN,2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-01-29 2024-02-06,0.42662157
+HSCEI,group rules / y2w > 0,d0,last pre close to D0 close (%),0,3,3,1.1486129,2946,1461,-0.011382769,THIN,2018-11-08 2023-08-28 2024-02-06,0.12196983
+HSCEI,group rules / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,3,2,3.4250985,2942,1459,-0.036298785,THIN,2018-11-08 2023-08-28 2024-02-06,0.49388185
+HSCEI,group rules / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,3,2,2.7354873,2938,1451,-0.054358707,THIN,2018-11-08 2023-08-28 2024-02-06,0.49081053
+HSCEI,group rules / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,1,0,2938,1134,0,THIN,2018-11-08 2023-08-28 2024-02-06,0.66806982
+HSCEI,group rules / y2w <= 0,d0,last pre close to D0 close (%),0,10,6,0.58562912,2946,1461,-0.011382769,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.36697065
+HSCEI,group rules / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,10,5,0.031388896,2942,1459,-0.036298785,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.61296901
+HSCEI,group rules / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,10,6,2.054503,2938,1451,-0.054358707,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.36197127
+HSCEI,group rules / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,10,4,0,2938,1134,0,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.5819644
+HSCEI,group rules / y2m > 0,d0,last pre close to D0 close (%),0,6,5,0.81684526,2946,1461,-0.011382769,THIN,2015-07-02 2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-02-06,0.10560276
+HSCEI,group rules / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,6,3,-0.90395809,2942,1459,-0.036298785,THIN,2015-07-02 2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-02-06,0.64857129
+HSCEI,group rules / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,6,3,-0.2542357,2938,1451,-0.054358707,THIN,2015-07-02 2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-02-06,0.64469338
+HSCEI,group rules / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,6,2,0,2938,1134,0,THIN,2015-07-02 2015-08-05 2016-01-08 2018-11-08 2023-08-28 2024-02-06,0.57337843
+HSCEI,group rules / y2m <= 0,d0,last pre close to D0 close (%),0,7,4,0.71148136,2946,1461,-0.011382769,THIN,2015-07-06 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.4910902
+HSCEI,group rules / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,7,4,1.881251,2942,1459,-0.036298785,THIN,2015-07-06 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.49107809
+HSCEI,group rules / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,7,5,2.865625,2938,1451,-0.054358707,THIN,2015-07-06 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.21663467
+HSCEI,group rules / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,7,3,0,2938,1134,0,THIN,2015-07-06 2024-01-29 2024-06-17 2024-07-11 2024-09-27 2025-01-23 2025-09-08,0.54922822
+HSCEI,group rules / rv > 1,d0,last pre close to D0 close (%),0,7,5,0.58365352,2946,1461,-0.011382769,THIN,2015-07-02 2015-07-06 2015-08-05 2018-11-08 2024-01-29 2024-02-06 2024-09-27,0.2199343
+HSCEI,group rules / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,7,3,-1.5833267,2942,1459,-0.036298785,THIN,2015-07-02 2015-07-06 2015-08-05 2018-11-08 2024-01-29 2024-02-06 2024-09-27,0.50892191
+HSCEI,group rules / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,7,3,-1.8901564,2938,1451,-0.054358707,THIN,2015-07-02 2015-07-06 2015-08-05 2018-11-08 2024-01-29 2024-02-06 2024-09-27,0.51339996
+HSCEI,group rules / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,7,2,0,2938,1134,0,THIN,2015-07-02 2015-07-06 2015-08-05 2018-11-08 2024-01-29 2024-02-06 2024-09-27,0.45077178
+HSCEI,group rules / rv <= 1,d0,last pre close to D0 close (%),0,6,4,0.88075918,2946,1461,-0.011382769,THIN,2016-01-08 2023-08-28 2024-06-17 2024-07-11 2025-01-23 2025-09-08,0.33614397
+HSCEI,group rules / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,6,4,1.9629075,2942,1459,-0.036298785,THIN,2016-01-08 2023-08-28 2024-06-17 2024-07-11 2025-01-23 2025-09-08,0.33613367
+HSCEI,group rules / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,6,5,2.9000307,2938,1451,-0.054358707,THIN,2016-01-08 2023-08-28 2024-06-17 2024-07-11 2025-01-23 2025-09-08,0.10373629
+HSCEI,group rules / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,6,3,0.5,2938,1134,0,THIN,2016-01-08 2023-08-28 2024-06-17 2024-07-11 2025-01-23 2025-09-08,0.42662157
+HSCEI,group tools,d0,last pre close to D0 close (%),0,9,6,0.70369135,2946,1461,-0.011382769,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.24595258
+HSCEI,group tools,d0_dec,"pre to last Dec close, D0 path (%)",0,1,0,0,12,0,0,THIN,2025-01-02,1
+HSCEI,group tools,d0_jan,last Dec close to D0 close (%),0,1,0,-2.7343358,12,6,0.27247618,THIN,2025-01-02,0.5
+HSCEI,group tools,d1,last pre close to D0 +1 sessions close (%),0,9,6,0.80779008,2942,1459,-0.036298785,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.24594186
+HSCEI,group tools,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,1,0,0,23,9,0,THIN,2025-01-02,0.60869565
+HSCEI,group tools,d1_jan,last Dec close to D0 +1 sessions close (%),0,1,0,-1.7916642,23,12,0.33291737,THIN,2025-01-02,0.47826087
+HSCEI,group tools,d2,last pre close to D0 +2 sessions close (%),0,9,6,2.4849168,2938,1451,-0.054358707,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.24199344
+HSCEI,group tools,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,1,0,0,34,16,0,THIN,2025-01-02,0.52941176
+HSCEI,group tools,d2_jan,last Dec close to D0 +2 sessions close (%),0,1,0,-2.1181411,34,17,0.013585936,THIN,2025-01-02,0.5
+HSCEI,group tools,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,2,0,2938,1134,0,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.25908716
+HSCEI,group tools / week > 0,d0,last pre close to D0 close (%),0,5,4,0.70369135,2946,1461,-0.011382769,THIN,2024-09-25 2025-01-02 2025-05-08 2026-11-02 2026-11-04,0.18244983
+HSCEI,group tools / week > 0,d1,last pre close to D0 +1 sessions close (%),0,5,4,1.0287156,2942,1459,-0.036298785,THIN,2024-09-25 2025-01-02 2025-05-08 2026-11-02 2026-11-04,0.18244302
+HSCEI,group tools / week > 0,d2,last pre close to D0 +2 sessions close (%),0,5,4,3.8458002,2938,1451,-0.054358707,THIN,2024-09-25 2025-01-02 2025-05-08 2026-11-02 2026-11-04,0.17993556
+HSCEI,group tools / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,0,0,2938,1134,0,THIN,2024-09-25 2025-01-02 2025-05-08 2026-11-02 2026-11-04,0.087281803
+HSCEI,group tools / week <= 0,d0,last pre close to D0 close (%),0,4,2,0.21689357,2946,1461,-0.011382769,THIN,2015-07-10 2024-10-14 2024-10-21 2025-01-03,0.68136527
+HSCEI,group tools / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,4,2,-0.41230268,2942,1459,-0.036298785,THIN,2015-07-10 2024-10-14 2024-10-21 2025-01-03,0.68135689
+HSCEI,group tools / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,4,2,-0.24603734,2938,1451,-0.054358707,THIN,2015-07-10 2024-10-14 2024-10-21 2025-01-03,0.67825424
+HSCEI,group tools / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,2,0.5,2938,1134,0,THIN,2015-07-10 2024-10-14 2024-10-21 2025-01-03,0.50043536
+HSCEI,group tools / month > 0,d0,last pre close to D0 close (%),0,5,2,-0.53538491,2946,1461,-0.011382769,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03,0.50763714
+HSCEI,group tools / month > 0,d1,last pre close to D0 +1 sessions close (%),0,5,2,-1.4581226,2942,1459,-0.036298785,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03,0.50764752
+HSCEI,group tools / month > 0,d2,last pre close to D0 +2 sessions close (%),0,5,2,-0.57611948,2938,1451,-0.054358707,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03,0.51148626
+HSCEI,group tools / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,2,0,2938,1134,0,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03,0.63839014
+HSCEI,group tools / month <= 0,d0,last pre close to D0 close (%),0,4,4,1.0725325,2946,1461,-0.011382769,THIN,2015-07-10 2025-05-08 2026-11-02 2026-11-04,0.060488093
+HSCEI,group tools / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,4,4,2.9494527,2942,1459,-0.036298785,THIN,2015-07-10 2025-05-08 2026-11-02 2026-11-04,0.060485391
+HSCEI,group tools / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,4,4,3.6256225,2938,1451,-0.054358707,THIN,2015-07-10 2025-05-08 2026-11-02 2026-11-04,0.059492536
+HSCEI,group tools / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,0,0,2938,1134,0,THIN,2015-07-10 2025-05-08 2026-11-02 2026-11-04,0.14214742
+HSCEI,group tools / ma50 > 0,d0,last pre close to D0 close (%),0,4,1,-1.146915,2946,1461,-0.011382769,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02,0.31863473
+HSCEI,group tools / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,4,1,-1.6248934,2942,1459,-0.036298785,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02,0.31864311
+HSCEI,group tools / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,4,2,-1.0170481,2938,1451,-0.054358707,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02,0.67825424
+HSCEI,group tools / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,1,0,2938,1134,0,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02,0.49956464
+HSCEI,group tools / ma50 <= 0,d0,last pre close to D0 close (%),0,5,5,0.96917205,2946,1461,-0.011382769,THIN,2015-07-10 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.029997659
+HSCEI,group tools / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,5,5,1.0287156,2942,1459,-0.036298785,THIN,2015-07-10 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.029995984
+HSCEI,group tools / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,5,4,3.4054447,2938,1451,-0.054358707,THIN,2015-07-10 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.17993556
+HSCEI,group tools / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,1,0,2938,1134,0,THIN,2015-07-10 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.36160986
+HSCEI,group tools / ma200 > 0,d0,last pre close to D0 close (%),0,6,3,0.08415322,2946,1461,-0.011382769,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.64858176
+HSCEI,group tools / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,6,3,-0.41230268,2942,1459,-0.036298785,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.64857129
+HSCEI,group tools / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,6,3,-0.24603734,2938,1451,-0.054358707,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.64469338
+HSCEI,group tools / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,6,2,0,2938,1134,0,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.57337843
+HSCEI,group tools / ma200 <= 0,d0,last pre close to D0 close (%),0,3,3,1.4413736,2946,1461,-0.011382769,THIN,2015-07-10 2026-11-02 2026-11-04,0.12196983
+HSCEI,group tools / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,3,3,4.8701899,2942,1459,-0.036298785,THIN,2015-07-10 2026-11-02 2026-11-04,0.12196574
+HSCEI,group tools / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,3,3,3.4054447,2938,1451,-0.054358707,THIN,2015-07-10 2026-11-02 2026-11-04,0.12046111
+HSCEI,group tools / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2938,1134,0,THIN,2015-07-10 2026-11-02 2026-11-04,0.23150172
+HSCEI,group tools / y2w > 0,d0,last pre close to D0 close (%),0,3,2,0.70369135,2946,1461,-0.011382769,THIN,2024-09-25 2024-10-14 2025-05-08,0.49389016
+HSCEI,group tools / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,3,2,0.80779008,2942,1459,-0.036298785,THIN,2024-09-25 2024-10-14 2025-05-08,0.49388185
+HSCEI,group tools / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,3,2,3.8458002,2938,1451,-0.054358707,THIN,2024-09-25 2024-10-14 2025-05-08,0.49081053
+HSCEI,group tools / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,3,0,0,2938,1134,0,THIN,2024-09-25 2024-10-14 2025-05-08,0.23150172
+HSCEI,group tools / y2w <= 0,d0,last pre close to D0 close (%),0,6,4,0.76370342,2946,1461,-0.011382769,THIN,2015-07-10 2024-10-21 2025-01-02 2025-01-03 2026-11-02 2026-11-04,0.33614397
+HSCEI,group tools / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,6,4,0.83111641,2942,1459,-0.036298785,THIN,2015-07-10 2024-10-21 2025-01-02 2025-01-03 2026-11-02 2026-11-04,0.33613367
+HSCEI,group tools / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,6,4,1.2844808,2938,1451,-0.054358707,THIN,2015-07-10 2024-10-21 2025-01-02 2025-01-03 2026-11-02 2026-11-04,0.33233411
+HSCEI,group tools / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,6,2,0,2938,1134,0,THIN,2015-07-10 2024-10-21 2025-01-02 2025-01-03 2026-11-02 2026-11-04,0.57337843
+HSCEI,group tools / y2m > 0,d0,last pre close to D0 close (%),0,5,2,-0.53538491,2946,1461,-0.011382769,THIN,2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.50763714
+HSCEI,group tools / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,5,2,-1.4581226,2942,1459,-0.036298785,THIN,2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.50764752
+HSCEI,group tools / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,5,2,-0.57611948,2938,1451,-0.054358707,THIN,2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.51148626
+HSCEI,group tools / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,2,0,2938,1134,0,THIN,2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08,0.63839014
+HSCEI,group tools / y2m <= 0,d0,last pre close to D0 close (%),0,4,4,1.1014308,2946,1461,-0.011382769,THIN,2015-07-10 2024-09-25 2026-11-02 2026-11-04,0.060488093
+HSCEI,group tools / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,4,4,5.1165416,2942,1459,-0.036298785,THIN,2015-07-10 2024-09-25 2026-11-02 2026-11-04,0.060485391
+HSCEI,group tools / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,4,4,3.7862886,2938,1451,-0.054358707,THIN,2015-07-10 2024-09-25 2026-11-02 2026-11-04,0.059492536
+HSCEI,group tools / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,0,0,2938,1134,0,THIN,2015-07-10 2024-09-25 2026-11-02 2026-11-04,0.14214742
+HSCEI,group tools / rv > 1,d0,last pre close to D0 close (%),0,5,3,0.70369135,2946,1461,-0.011382769,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-05-08,0.49236286
+HSCEI,group tools / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,5,3,0.80779008,2942,1459,-0.036298785,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-05-08,0.49235248
+HSCEI,group tools / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,5,4,3.4054447,2938,1451,-0.054358707,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-05-08,0.17993556
+HSCEI,group tools / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,1,0,2938,1134,0,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-05-08,0.36160986
+HSCEI,group tools / rv <= 1,d0,last pre close to D0 close (%),0,4,3,0.76370342,2946,1461,-0.011382769,THIN,2025-01-02 2025-01-03 2026-11-02 2026-11-04,0.30641504
+HSCEI,group tools / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,4,3,0.83111641,2942,1459,-0.036298785,THIN,2025-01-02 2025-01-03 2026-11-02 2026-11-04,0.3064068
+HSCEI,group tools / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,4,2,0.95439865,2938,1451,-0.054358707,THIN,2025-01-02 2025-01-03 2026-11-02 2026-11-04,0.67825424
+HSCEI,group tools / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,1,0,2938,1134,0,THIN,2025-01-02 2025-01-03 2026-11-02 2026-11-04,0.49956464
+HSCEI,group words,d0,last pre close to D0 close (%),0,40,17,-0.38181066,2946,1461,-0.011382769,,,
+HSCEI,group words,d0_dec,"pre to last Dec close, D0 path (%)",0,0,0,,12,0,0,,,
+HSCEI,group words,d0_jan,last Dec close to D0 close (%),0,0,0,,12,6,0.27247618,,,
+HSCEI,group words,d1,last pre close to D0 +1 sessions close (%),0,40,23,0.33637607,2942,1459,-0.036298785,,,
+HSCEI,group words,d1_dec,"pre to last Dec close, D0 +1 sessions path (%)",0,0,0,,23,9,0,,,
+HSCEI,group words,d1_jan,last Dec close to D0 +1 sessions close (%),0,0,0,,23,12,0.33291737,,,
+HSCEI,group words,d2,last pre close to D0 +2 sessions close (%),0,40,22,0.12308953,2938,1451,-0.054358707,,,
+HSCEI,group words,d2_dec,"pre to last Dec close, D0 +2 sessions path (%)",0,0,0,,34,16,0,,,
+HSCEI,group words,d2_jan,last Dec close to D0 +2 sessions close (%),0,0,0,,34,17,0.013585936,,,
+HSCEI,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,40,15,0,2938,1134,0,,,
+HSCEI,group words / week > 0,d0,last pre close to D0 close (%),0,20,11,0.37924743,2946,1461,-0.011382769,,,
+HSCEI,group words / week > 0,d1,last pre close to D0 +1 sessions close (%),0,20,12,0.48302498,2942,1459,-0.036298785,,,
+HSCEI,group words / week > 0,d2,last pre close to D0 +2 sessions close (%),0,20,11,0.12308953,2938,1451,-0.054358707,,,
+HSCEI,group words / week > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,9,0,2938,1134,0,,,
+HSCEI,group words / week <= 0,d0,last pre close to D0 close (%),0,20,6,-0.57963377,2946,1461,-0.011382769,,,
+HSCEI,group words / week <= 0,d1,last pre close to D0 +1 sessions close (%),0,20,11,0.3250334,2942,1459,-0.036298785,,,
+HSCEI,group words / week <= 0,d2,last pre close to D0 +2 sessions close (%),0,20,11,0.30515589,2938,1451,-0.054358707,,,
+HSCEI,group words / week <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,6,0,2938,1134,0,,,
+HSCEI,group words / month > 0,d0,last pre close to D0 close (%),0,18,8,-0.38181066,2946,1461,-0.011382769,,,
+HSCEI,group words / month > 0,d1,last pre close to D0 +1 sessions close (%),0,18,8,-0.26788493,2942,1459,-0.036298785,,,
+HSCEI,group words / month > 0,d2,last pre close to D0 +2 sessions close (%),0,18,7,-0.58484588,2938,1451,-0.054358707,,,
+HSCEI,group words / month > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,18,5,0,2938,1134,0,,,
+HSCEI,group words / month <= 0,d0,last pre close to D0 close (%),0,22,9,-0.35070364,2946,1461,-0.011382769,,,
+HSCEI,group words / month <= 0,d1,last pre close to D0 +1 sessions close (%),0,22,15,0.57936718,2942,1459,-0.036298785,,,
+HSCEI,group words / month <= 0,d2,last pre close to D0 +2 sessions close (%),0,22,15,1.1832198,2938,1451,-0.054358707,,,
+HSCEI,group words / month <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,22,10,0,2938,1134,0,,,
+HSCEI,group words / ma50 > 0,d0,last pre close to D0 close (%),0,15,7,-0.43118838,2946,1461,-0.011382769,,,
+HSCEI,group words / ma50 > 0,d1,last pre close to D0 +1 sessions close (%),0,15,7,-0.095802805,2942,1459,-0.036298785,,,
+HSCEI,group words / ma50 > 0,d2,last pre close to D0 +2 sessions close (%),0,15,6,-1.0719238,2938,1451,-0.054358707,,,
+HSCEI,group words / ma50 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,15,3,0,2938,1134,0,,,
+HSCEI,group words / ma50 <= 0,d0,last pre close to D0 close (%),0,25,10,-0.33243295,2946,1461,-0.011382769,,,
+HSCEI,group words / ma50 <= 0,d1,last pre close to D0 +1 sessions close (%),0,25,16,0.43746131,2942,1459,-0.036298785,,,
+HSCEI,group words / ma50 <= 0,d2,last pre close to D0 +2 sessions close (%),0,25,16,0.51427057,2938,1451,-0.054358707,,,
+HSCEI,group words / ma50 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,25,12,0,2938,1134,0,,,
+HSCEI,group words / ma200 > 0,d0,last pre close to D0 close (%),0,20,12,0.45764347,2946,1461,-0.011382769,,,
+HSCEI,group words / ma200 > 0,d1,last pre close to D0 +1 sessions close (%),0,20,13,1.0385844,2942,1459,-0.036298785,,,
+HSCEI,group words / ma200 > 0,d2,last pre close to D0 +2 sessions close (%),0,20,12,0.12308953,2938,1451,-0.054358707,,,
+HSCEI,group words / ma200 > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,6,0,2938,1134,0,,,
+HSCEI,group words / ma200 <= 0,d0,last pre close to D0 close (%),0,20,5,-0.75180402,2946,1461,-0.011382769,,,
+HSCEI,group words / ma200 <= 0,d1,last pre close to D0 +1 sessions close (%),0,20,10,0.028181821,2942,1459,-0.036298785,,,
+HSCEI,group words / ma200 <= 0,d2,last pre close to D0 +2 sessions close (%),0,20,10,0.20825131,2938,1451,-0.054358707,,,
+HSCEI,group words / ma200 <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,9,0,2938,1134,0,,,
+HSCEI,group words / y2w > 0,d0,last pre close to D0 close (%),0,14,4,-0.8131743,2946,1461,-0.011382769,,,
+HSCEI,group words / y2w > 0,d1,last pre close to D0 +1 sessions close (%),0,14,7,-0.092299061,2942,1459,-0.036298785,,,
+HSCEI,group words / y2w > 0,d2,last pre close to D0 +2 sessions close (%),0,14,6,-0.45590935,2938,1451,-0.054358707,,,
+HSCEI,group words / y2w > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,14,5,0,2938,1134,0,,,
+HSCEI,group words / y2w <= 0,d0,last pre close to D0 close (%),0,26,13,0.13139779,2946,1461,-0.011382769,,,
+HSCEI,group words / y2w <= 0,d1,last pre close to D0 +1 sessions close (%),0,26,16,0.57936718,2942,1459,-0.036298785,,,
+HSCEI,group words / y2w <= 0,d2,last pre close to D0 +2 sessions close (%),0,26,16,0.54942383,2938,1451,-0.054358707,,,
+HSCEI,group words / y2w <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,26,10,0,2938,1134,0,,,
+HSCEI,group words / y2m > 0,d0,last pre close to D0 close (%),0,20,7,-0.47216786,2946,1461,-0.011382769,,,
+HSCEI,group words / y2m > 0,d1,last pre close to D0 +1 sessions close (%),0,20,9,-0.21628369,2942,1459,-0.036298785,,,
+HSCEI,group words / y2m > 0,d2,last pre close to D0 +2 sessions close (%),0,20,8,-0.95151968,2938,1451,-0.054358707,,,
+HSCEI,group words / y2m > 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,6,0,2938,1134,0,,,
+HSCEI,group words / y2m <= 0,d0,last pre close to D0 close (%),0,20,10,0.13139779,2946,1461,-0.011382769,,,
+HSCEI,group words / y2m <= 0,d1,last pre close to D0 +1 sessions close (%),0,20,14,1.0610406,2942,1459,-0.036298785,,,
+HSCEI,group words / y2m <= 0,d2,last pre close to D0 +2 sessions close (%),0,20,14,1.2457166,2938,1451,-0.054358707,,,
+HSCEI,group words / y2m <= 0,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,9,0,2938,1134,0,,,
+HSCEI,group words / rv > 1,d0,last pre close to D0 close (%),0,23,13,0.46446007,2946,1461,-0.011382769,,,
+HSCEI,group words / rv > 1,d1,last pre close to D0 +1 sessions close (%),0,23,16,0.72127304,2942,1459,-0.036298785,,,
+HSCEI,group words / rv > 1,d2,last pre close to D0 +2 sessions close (%),0,23,15,1.4052369,2938,1451,-0.054358707,,,
+HSCEI,group words / rv > 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,23,8,0,2938,1134,0,,,
+HSCEI,group words / rv <= 1,d0,last pre close to D0 close (%),0,17,4,-0.75000666,2946,1461,-0.011382769,,,
+HSCEI,group words / rv <= 1,d1,last pre close to D0 +1 sessions close (%),0,17,7,-1.1291851,2942,1459,-0.036298785,,,
+HSCEI,group words / rv <= 1,d2,last pre close to D0 +2 sessions close (%),0,17,7,-0.82629652,2938,1451,-0.054358707,,,
+HSCEI,group words / rv <= 1,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,17,7,0,2938,1134,0,,,

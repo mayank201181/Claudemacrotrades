@@ -223,6 +223,13 @@ def receipts():
     save('R24I','USDINR','2024-12-05','Reuters via Economic Times','six months','context',
          'Six months after the report date used for context only. No calendar-end target.',ET24,raw,'Indian rupee on gentle one-way path',
          low=85.12,reference=article.Article_URL,timestamp=article.Publication_Date)
+    from t06_surveys import boe
+    for y in range(2022,2027):
+        gbp=boe(y)
+        save(f'B{y%100}G','GBPUSD',gbp['issue'],gbp['source'],gbp['horizon'],
+             'numeric' if y==2022 else 'context',
+             f"Published median. {gbp['respondents']} responses. IQR {gbp['p25']}–{gbp['p75']}.",
+             gbp['url'], fetch(gbp['url'],f'boe_d{y%100}.html'),gbp['question'],low=gbp['median'])
     result = pd.DataFrame(rows)
     assert result.id.is_unique
     return result

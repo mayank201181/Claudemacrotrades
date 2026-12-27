@@ -1,0 +1,8 @@
+asset,id,report,clock_bj,eligible,group,actor,last_slot,event,last_close,reason
+CSI 300,t03-112,2026-12-25,18:14:50,2026-12-26,formal,PBOC,2026-12-25,PBOC support mechanisms and ample liquidity,3902.84,First eligible close beyond data
+CSI 300,t03-113,2026-12-25,19:30:00,2026-12-26,formal,Joint,2026-12-25,"Four departments on stronger national team role, possible overlap with prior meeting",3902.84,First eligible close beyond data
+HSCEI,t03-111,2026-12-24,18:00:12,2026-12-25,formal,Joint,2026-12-24,Pan and Wu discuss improving Huijin role and using both tools,7748.9399,First eligible close beyond data
+HSCEI,t03-112,2026-12-25,18:14:50,2026-12-26,formal,PBOC,2026-12-24,PBOC support mechanisms and ample liquidity,7748.9399,First eligible close beyond data
+HSCEI,t03-113,2026-12-25,19:30:00,2026-12-26,formal,Joint,2026-12-24,"Four departments on stronger national team role, possible overlap with prior meeting",7748.9399,First eligible close beyond data
+USDCNH,t03-112,2026-12-25,18:14:50,2026-12-25,formal,PBOC,2026-12-24,PBOC support mechanisms and ample liquidity,6.6795001,First eligible close beyond data
+USDCNH,t03-113,2026-12-25,19:30:00,2026-12-25,formal,Joint,2026-12-24,"Four departments on stronger national team role, possible overlap with prior meeting",6.6795001,First eligible close beyond data

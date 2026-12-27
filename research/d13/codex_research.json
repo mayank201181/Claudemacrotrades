@@ -1,0 +1,178 @@
+[
+  {
+    "topic": 1,
+    "headline": "THIN · When Brent opened at least 1% above Friday, it kept half that gap or more at Tuesday’s close in 9/10 cases versus 26/55 comparable weekends.",
+    "n": 10,
+    "base_rate": "26/55 all ≥1% up gaps, Fri close to Tue close. Unconditional nonzero gaps 40/59 vs 463/874 overall.",
+    "caveat": "Screen open can be late. Sample concentrated in 2026. The pending Christmas report has no observed reopening.",
+    "assets": [
+      "WTI",
+      "Brent",
+      "USDJPY",
+      "USDINR",
+      "USDKRW",
+      "Nikkei",
+      "KOSPI",
+      "Gold",
+      "US 10y future"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "An attack report alone did not reliably lift Brent at the daily open. Only 31/65 gaps were positive versus 459/950 overall."
+  },
+  {
+    "topic": 2,
+    "headline": "After target-free capacity statements, the CSI 300 gave back at least half of its D0 gain by +2 on 22/31 up-days versus 577/1,491 ordinary up-days.",
+    "n": 31,
+    "base_rate": "577/1,491 positive CSI 300 sessions from 2015 through 25 Dec 2026 with a known +2 close. Gain measured from the last pre-report close to the first eligible close.",
+    "caveat": "CCTV evening summaries account for 25 of 31 cases. A different treatment of publication dates reduces the count to 13/26. The policy sample includes repeats, broad directives and local plans. First public times and product-specific coverage are incomplete.",
+    "assets": [
+      "CSI 300",
+      "AUDUSD",
+      "rebar",
+      "thermal coal",
+      "coking coal",
+      "aluminium",
+      "polysilicon",
+      "lithium carbonate",
+      "Baoshan",
+      "Shenhua",
+      "Chalco",
+      "Tongwei",
+      "LONGi",
+      "Ganfeng",
+      "CATL"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "The CSI reversal did not carry across markets. Rebar reversed half the gain by +2 on 6/20 up-days versus 550/1,460, and AUDUSD on 5/21 versus 647/1,577 through 24 Dec."
+  },
+  {
+    "topic": 3,
+    "headline": "When officials endorsed an equity stabilisation mechanism without new funding, the CSI 300 rose from its pre-report close to D0 plus two sessions on 6/18 dates.",
+    "n": 18,
+    "base_rate": "1,504/2,910 positive CSI 300 paths from the prior close through two sessions after D0, 2015 to 25 Dec 2026.",
+    "caveat": "Thirteen of 18 completed cases are in 2026. Reports can overlap, and the first public time is often unknown. Explicit Huijin endorsements alone produced a THIN 3/5 against the same base.",
+    "assets": [
+      "CSI 300",
+      "HSCEI",
+      "USDCNH"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "A positive initial Hong Kong response often faded. HSCEI was higher in 11/18 cases at D0 versus 1,461/2,946 ordinary days and 7/18 by +2 versus 1,451/2,938 through 24 Dec."
+  },
+  {
+    "topic": 4,
+    "headline": "8–24 Dec 2026, 12 joint closes. The rolling WTI–US 10y gap shrank from −1.53 to −0.20 while the fixed-start gap widened to −1.71. This was the sole such halving with actual widening in 59 same-year episodes.",
+    "n": 59,
+    "base_rate": "29/1,276 wide dates and 287/6,473 all eligible dates over 12 same-year sessions, 1990–24 Dec 2026.",
+    "caveat": "The elapsed 12 sessions were chosen to match today. Base dates overlap, early oil gaps censor paths and front contracts roll.",
+    "assets": [
+      "WTI",
+      "US 10y",
+      "US 10y breakeven",
+      "US 2y",
+      "CAD",
+      "NOK",
+      "XLE"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The rolling gap looked almost closed. Moving the start date from 10 to 28 Sep added 1.49 units. The subsequent $1.36 fall in WTI and 3 bp rise in yields widened the gap by 0.18 units."
+  },
+  {
+    "topic": 5,
+    "headline": "THIN. With DXY above its 50-session mean at the December close, prior-year equity leaders lagged losers over the next 20 local sessions in 9/10 Januaries. The median gap was −1.30 pp.",
+    "n": 10,
+    "base_rate": "13/25 all Januaries (−0.44 pp median) and 63/146 DXY-high month-ends (+0.19 pp), 1995–2026. At five sessions it was 6/10 vs 11/26 Januaries.",
+    "caveat": "Six DXY-high Decembers lack complete baskets. The universe changed. Session 20 can fall in February. DXY was above its mean on 24 Dec but the final ranking is open.",
+    "assets": [
+      "G10 FX",
+      "Asian FX",
+      "20 equity indices",
+      "12 commodity futures",
+      "8 sovereign 10y yields",
+      "DXY"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "A general January reversal looked plausible in equities. Asian FX leaders still beat laggards in 21/32 turns over 20 sessions versus 206/369 all month-ends."
+  },
+  {
+    "topic": 6,
+    "headline": "THIN. Five terminal FX calls missed 3/5 Januaries, 4/5 first quarters and 3/5 full years. Separately, all 29 November RBA responses for Q4 2027 AUDUSD exceeded the 24 Dec ECB fix of 0.65166.",
+    "n": 5,
+    "base_rate": "Same sign and pair across 20 full years per call. January 48/100, Q1 51/100 and full year 34/100. Only 1/20 earlier RBA ranges stood entirely above the 24 Dec mark.",
+    "caveat": "Three of five complete numeric cases are USDINR house calls. BoE GBPUSD switched from a December endpoint to one year ahead. The RBA survey is a separate November comparator with a target quarter.",
+    "assets": [
+      "EURUSD",
+      "USDJPY",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCNY",
+      "USDKRW",
+      "USDINR"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Including directional poll language suggests 5/6 January misses. Actual numeric year-end calls missed 4/8 in January versus 5/8 at Q1. The samples differ and neither establishes a general consensus pattern."
+  },
+  {
+    "topic": 7,
+    "headline": "After manufacturing PMI beat but stayed below 50, Shanghai copper rose on 9/12 paired D0 dates and COMEX on 3/12. Prior local close to first close within two calendar days, 2012–Nov 2026.",
+    "n": 12,
+    "base_rate": "Shanghai 74/142 and COMEX 68/142 across matched release dates, 64/128 and 60/128 for ordinary releases.",
+    "caveat": "Different closing hours, contract rolls and currencies. All 12 surprises were under one historical standard deviation. No services-only survey.",
+    "assets": [
+      "AUDUSD",
+      "USDCNH",
+      "HSCEI",
+      "SHFE copper",
+      "COMEX copper",
+      "Dalian iron ore",
+      "CME iron ore"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "A bigger AUD response above 50 looked plausible. AUDUSD rose in 23/42 first hours above 50 versus 9/12 below, 59/111 ordinary and 65/120 all."
+  },
+  {
+    "topic": 8,
+    "headline": "TTF next month rose in 2 of 13 preannounced Russian supply cuts from the prior close through D+1, two sessions. The median move was −2.33%. Holding delivery fixed also gave 2 of 13.",
+    "n": 13,
+    "base_rate": "Rolling contract up 2,606/5,361 with median −0.09%. Fixed delivery up 2,561/5,418. Same two-session window through 12 Nov 2026.",
+    "caveat": "Seven cases in 2022. January 2025 was one of the two rises. EU18 storage ends 21 Dec and the seasonal curve 12 Nov. EIA confirms the aggregate EU import deadline only.",
+    "assets": [
+      "TTF next month",
+      "TTF winter less summer",
+      "EU gas storage"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The cutoff rally appeared in 5/13 on D0 versus 2,620/5,410 all dates and only 2/13 through D+1 versus 2,606/5,361."
+  },
+  {
+    "topic": 9,
+    "headline": "India VIX rose on just 1 of 22 observed Union Budget days, from the eve to the first NSE close. Median −8.99%. The sole rise on Sunday 1 Feb 2026 reversed by Tuesday.",
+    "n": 22,
+    "base_rate": "Up 2,181/4,646 complete one-session changes, median −0.26%, from March 2008 to 24 Dec 2026.",
+    "caveat": "Includes interim and July budgets in four election years. The 2027 date lacks official verification. Only one like-for-like published gross borrowing forecast.",
+    "assets": [
+      "India VIX",
+      "Nifty 50",
+      "USDINR",
+      "India 10y government yield"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "India VIX rose from the first to last January close into 10/10 February 1 budgets since 2017. It also rose in 16/17 complete Januarys. A perfect ten happens 55% of the time at that base under independent draws."
+  },
+  {
+    "topic": 10,
+    "headline": "USDMYR rose at the first reference mark on 6/7 Malaysian government shocks. MYR lagged equal SGD and CNH on only 2/6 through the third mark.",
+    "n": 7,
+    "base_rate": "USDMYR 2,486/4,847 on D0. MYR weaker against the region 1,573/3,033 from prior mark through +2.",
+    "caveat": "THIN. Two linked 2021 dates, uneven coverage and approximate clocks. December MGS reaction unknown.",
+    "assets": [
+      "USDMYR",
+      "USDSGD",
+      "USDCNH",
+      "KLCI",
+      "MGS 10y"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Six initial USDMYR rises looked persistent. Only 4/7 cleared 0.10% versus 1,760/4,847, and the ringgit lagged its neighbours in 2/6 cases by +2."
+  }
+]

@@ -1,0 +1,991 @@
+asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme,prior_index,month_sign,timing
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,87,41,-0.081188764,2912,1492,0.020982038,,,,CSI 300,all,primary
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,86,43,-0.00017991628,2911,1492,0.036676919,,,,CSI 300,all,primary
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,86,47,0.13646815,2910,1504,0.054150987,,,,CSI 300,all,primary
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,21,11,0.023333908,1491,792,0.046416752,,,,CSI 300,up,primary
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,20,8,-0.39373681,1490,775,0.066560129,,,,CSI 300,up,primary
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,20,9,-0.33933631,1490,777,0.084288373,,,,CSI 300,up,primary
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,66,30,-0.11553289,1421,700,-0.015438009,,,,CSI 300,flat or down,primary
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,66,35,0.11688654,1421,717,0.0042409957,,,,CSI 300,flat or down,primary
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,66,38,0.17706722,1420,727,0.042536234,,,,CSI 300,flat or down,primary
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.0354385,2912,1492,0.020982038,THIN,2023-10-23 2024-02-06 2025-04-07,0.48145982,CSI 300,all,primary
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.66826374,2911,1492,0.036676919,THIN,2023-10-23 2024-02-06 2025-04-07,0.48119597,CSI 300,all,primary
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.17461452,2910,1504,0.054150987,THIN,2023-10-23 2024-02-06 2025-04-07,0.47475182,CSI 300,all,primary
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,0,0,,1491,792,0.046416752,,,,CSI 300,up,primary
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,0,0,,1490,775,0.066560129,,,,CSI 300,up,primary
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,0,0,,1490,777,0.084288373,,,,CSI 300,up,primary
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.0354385,1421,700,-0.015438009,THIN,2023-10-23 2024-02-06 2025-04-07,0.51108294,CSI 300,flat or down,primary
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.66826374,1421,717,0.0042409957,THIN,2023-10-23 2024-02-06 2025-04-07,0.49313883,CSI 300,flat or down,primary
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.17461452,1420,727,0.042536234,THIN,2023-10-23 2024-02-06 2025-04-07,0.48204569,CSI 300,flat or down,primary
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.2004023,2912,1492,0.020982038,THIN,2015-07-08 2024-10-21 2026-11-03,0.48145982,CSI 300,all,primary
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,3,2,0.82925077,2911,1492,0.036676919,THIN,2015-07-08 2024-10-21 2026-11-03,0.51880403,CSI 300,all,primary
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,3,3,2.4020892,2910,1504,0.054150987,THIN,2015-07-08 2024-10-21 2026-11-03,0.13805894,CSI 300,all,primary
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,1,1,0.25399785,1491,792,0.046416752,THIN,2024-10-21,0.53118712,CSI 300,up,primary
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,1,1,0.82925077,1490,775,0.066560129,THIN,2024-10-21,0.52013423,CSI 300,up,primary
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,1,1,1.2223488,1490,777,0.084288373,THIN,2024-10-21,0.52147651,CSI 300,up,primary
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,2,0,-3.4729099,1421,700,-0.015438009,THIN,2015-07-08 2026-11-03,0.25744376,CSI 300,flat or down,primary
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,2,1,0.66422159,1421,717,0.0042409957,THIN,2015-07-08 2026-11-03,0.74540483,CSI 300,flat or down,primary
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,2,2,3.473957,1420,727,0.042536234,THIN,2015-07-08 2026-11-03,0.26211516,CSI 300,flat or down,primary
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.2545564,2912,1492,0.020982038,THIN,2024-04-12 2024-09-02,0.2377902,CSI 300,all,primary
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.082783973,2911,1492,0.036676919,THIN,2024-04-12 2024-09-02,0.73730414,CSI 300,all,primary
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,1,-0.94474964,2910,1504,0.054150987,THIN,2024-04-12 2024-09-02,0.73287798,CSI 300,all,primary
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1491,792,0.046416752,,,,CSI 300,up,primary
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1490,775,0.066560129,,,,CSI 300,up,primary
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1490,777,0.084288373,,,,CSI 300,up,primary
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.2545564,1421,700,-0.015438009,THIN,2024-04-12 2024-09-02,0.25744376,CSI 300,flat or down,primary
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.082783973,1421,717,0.0042409957,THIN,2024-04-12 2024-09-02,0.74540483,CSI 300,flat or down,primary
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,1,-0.94474964,1420,727,0.042536234,THIN,2024-04-12 2024-09-02,0.73788484,CSI 300,flat or down,primary
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,19,9,-0.081188764,2912,1492,0.020982038,,,,CSI 300,all,primary
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,18,6,-0.36390163,2911,1492,0.036676919,,,,CSI 300,all,primary
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,18,6,-0.53804955,2910,1504,0.054150987,,,,CSI 300,all,primary
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,5,1,-0.39295497,1491,792,0.046416752,THIN,2024-07-22 2025-03-11 2026-03-13 2026-12-21 2026-12-25,0.15094308,CSI 300,up,primary
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,4,0,-0.59853428,1490,775,0.066560129,THIN,2024-07-22 2025-03-11 2026-03-13 2026-12-21,0.053024807,CSI 300,up,primary
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,4,0,-1.3020157,1490,777,0.084288373,THIN,2024-07-22 2025-03-11 2026-03-13 2026-12-21,0.052434007,CSI 300,up,primary
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,14,8,0.12909171,1421,700,-0.015438009,,,,CSI 300,flat or down,primary
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,14,6,-0.23137884,1421,717,0.0042409957,,,,CSI 300,flat or down,primary
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,14,6,-0.19547665,1420,727,0.042536234,,,,CSI 300,flat or down,primary
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,14,7,0.25167487,2912,1492,0.020982038,,,,CSI 300,all,primary
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,14,9,0.90397456,2911,1492,0.036676919,,,,CSI 300,all,primary
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,14,9,0.4170827,2910,1504,0.054150987,,,,CSI 300,all,primary
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,2,2,3.2030169,1491,792,0.046416752,THIN,2024-09-26 2025-09-05,0.28215976,CSI 300,up,primary
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,2,2,5.6138359,1490,775,0.066560129,THIN,2024-09-26 2025-09-05,0.27053962,CSI 300,up,primary
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,2,2,9.8732738,1490,777,0.084288373,THIN,2024-09-26 2025-09-05,0.27193775,CSI 300,up,primary
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,12,5,-0.2328168,1421,700,-0.015438009,,,,CSI 300,flat or down,primary
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,12,7,0.46955193,1421,717,0.0042409957,,,,CSI 300,flat or down,primary
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,12,7,0.037341355,1420,727,0.042536234,,,,CSI 300,flat or down,primary
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,8,6,1.681758,2912,1492,0.020982038,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-04,0.16136199,CSI 300,all,primary
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,8,5,1.8862341,2911,1492,0.036676919,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-04,0.39103589,CSI 300,all,primary
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,8,6,1.0602591,2910,1504,0.054150987,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-04,0.16775545,CSI 300,all,primary
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,3,2,1.056881,1491,792,0.046416752,THIN,2024-10-10 2024-10-18 2024-12-31,0.54672002,CSI 300,up,primary
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,3,1,-1.739392,1490,775,0.066560129,THIN,2024-10-10 2024-10-18 2024-12-31,0.46981498,CSI 300,up,primary
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,3,2,0.13549108,1490,777,0.084288373,THIN,2024-10-10 2024-10-18 2024-12-31,0.53219495,CSI 300,up,primary
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,5,4,2.306635,1421,700,-0.015438009,THIN,2015-07-09 2024-09-24 2025-01-02 2025-05-07 2026-11-04,0.17840003,CSI 300,flat or down,primary
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,5,4,2.6077174,1421,717,0.0042409957,THIN,2015-07-09 2024-09-24 2025-01-02 2025-05-07 2026-11-04,0.19327011,CSI 300,flat or down,primary
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,5,4,1.1327382,1420,727,0.042536234,THIN,2015-07-09 2024-09-24 2025-01-02 2025-05-07 2026-11-04,0.202823,CSI 300,flat or down,primary
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,38,17,-0.0851371,2912,1492,0.020982038,,,,CSI 300,all,primary
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,38,19,0.020246264,2911,1492,0.036676919,,,,CSI 300,all,primary
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,38,21,0.16237543,2910,1504,0.054150987,,,,CSI 300,all,primary
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,10,5,-0.09792374,1491,792,0.046416752,THIN,2020-07-31 2023-08-01 2024-03-13 2024-09-27 2024-10-09 2024-11-11 2025-02-24 2025-03-18 2025-07-02 2026-01-30,0.54431901,CSI 300,up,primary
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,10,4,-0.71327522,1490,775,0.066560129,THIN,2020-07-31 2023-08-01 2024-03-13 2024-09-27 2024-10-09 2024-11-11 2025-02-24 2025-03-18 2025-07-02 2026-01-30,0.32850542,CSI 300,up,primary
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,10,4,-0.35268861,1490,777,0.084288373,THIN,2020-07-31 2023-08-01 2024-03-13 2024-09-27 2024-10-09 2024-11-11 2025-02-24 2025-03-18 2025-07-02 2026-01-30,0.32536148,CSI 300,up,primary
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,28,12,-0.0851371,1421,700,-0.015438009,,,,CSI 300,flat or down,primary
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,28,15,0.29021568,1421,717,0.0042409957,,,,CSI 300,flat or down,primary
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,28,17,0.27349537,1420,727,0.042536234,,,,CSI 300,flat or down,primary
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,6,4,0.25367,2912,1492,0.020982038,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15 2026-12-25,0.36720689,CSI 300,all,primary
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,5,3,0.039601479,2911,1492,0.036676919,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.52350011,CSI 300,all,primary
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,0.13660004,2910,1504,0.054150987,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.5315483,CSI 300,all,primary
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,1,0,-0.67845782,1491,792,0.046416752,THIN,2026-12-25,0.46881288,CSI 300,up,primary
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,0,0,,1490,775,0.066560129,,,,CSI 300,up,primary
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,0,0,,1490,777,0.084288373,,,,CSI 300,up,primary
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,5,4,0.29429406,1421,700,-0.015438009,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.17840003,CSI 300,flat or down,primary
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,5,3,0.039601479,1421,717,0.0042409957,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.50857623,CSI 300,flat or down,primary
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,0.13660004,1420,727,0.042536234,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.52243861,CSI 300,flat or down,primary
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,7,5,0.29429406,2912,1492,0.020982038,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15 2026-12-25,0.247342,CSI 300,all,primary
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,4,0.60217614,2911,1492,0.036676919,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.36754471,CSI 300,all,primary
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,0.56219007,2910,1504,0.054150987,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.37582933,CSI 300,all,primary
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,1,0,-0.67845782,1491,792,0.046416752,THIN,2026-12-25,0.46881288,CSI 300,up,primary
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,0,0,,1490,775,0.066560129,,,,CSI 300,up,primary
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,0,0,,1490,777,0.084288373,,,,CSI 300,up,primary
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,5,0.45028156,1421,700,-0.015438009,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.1026002,CSI 300,flat or down,primary
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,4,0.60217614,1421,717,0.0042409957,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.35236546,CSI 300,flat or down,primary
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,0.56219007,1420,727,0.042536234,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.36645719,CSI 300,flat or down,primary
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,0,-4.0404436,2912,1492,0.020982038,THIN,2023-10-23 2025-04-07,0.2377902,CSI 300,all,primary
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,0,-3.0628642,2911,1492,0.036676919,THIN,2023-10-23 2025-04-07,0.23761857,CSI 300,all,primary
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,0,-2.3495111,2910,1504,0.054150987,THIN,2023-10-23 2025-04-07,0.23344505,CSI 300,all,primary
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1491,792,0.046416752,,,,CSI 300,up,primary
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1490,775,0.066560129,,,,CSI 300,up,primary
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1490,777,0.084288373,,,,CSI 300,up,primary
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,0,-4.0404436,1421,700,-0.015438009,THIN,2023-10-23 2025-04-07,0.25744376,CSI 300,flat or down,primary
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,0,-3.0628642,1421,717,0.0042409957,THIN,2023-10-23 2025-04-07,0.24544668,CSI 300,flat or down,primary
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,0,-2.3495111,1420,727,0.042536234,THIN,2023-10-23 2025-04-07,0.23817149,CSI 300,flat or down,primary
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,87,41,-0.081188764,2912,1492,0.020982038,,,,HSCEI,all,primary
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,86,43,-0.00017991628,2911,1492,0.036676919,,,,HSCEI,all,primary
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,86,47,0.13646815,2910,1504,0.054150987,,,,HSCEI,all,primary
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,36,17,-0.12661554,1336,706,0.042628994,,,,HSCEI,up,primary
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,35,16,-0.23695832,1335,692,0.067836257,,,,HSCEI,up,primary
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,35,20,0.16666464,1334,703,0.11547623,,,,HSCEI,up,primary
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,51,24,-0.081009686,1510,753,-0.0025494723,,,,HSCEI,flat or down,primary
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,51,27,0.11463972,1510,766,0.014808484,,,,HSCEI,flat or down,primary
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,51,27,0.13633626,1510,762,0.019222789,,,,HSCEI,flat or down,primary
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.0354385,2912,1492,0.020982038,THIN,2023-10-23 2024-02-06 2025-04-07,0.48145982,HSCEI,all,primary
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.66826374,2911,1492,0.036676919,THIN,2023-10-23 2024-02-06 2025-04-07,0.48119597,HSCEI,all,primary
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.17461452,2910,1504,0.054150987,THIN,2023-10-23 2024-02-06 2025-04-07,0.47475182,HSCEI,all,primary
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,0,0,,1336,706,0.042628994,,,,HSCEI,up,primary
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,0,0,,1335,692,0.067836257,,,,HSCEI,up,primary
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,0,0,,1334,703,0.11547623,,,,HSCEI,up,primary
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.0354385,1510,753,-0.0025494723,THIN,2023-10-23 2024-02-06 2025-04-07,0.50198675,HSCEI,flat or down,primary
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.66826374,1510,766,0.014808484,THIN,2023-10-23 2024-02-06 2025-04-07,0.48907362,HSCEI,flat or down,primary
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.17461452,1510,762,0.019222789,THIN,2023-10-23 2024-02-06 2025-04-07,0.49304656,HSCEI,flat or down,primary
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.2004023,2912,1492,0.020982038,THIN,2015-07-08 2024-10-21 2026-11-03,0.48145982,HSCEI,all,primary
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,3,2,0.82925077,2911,1492,0.036676919,THIN,2015-07-08 2024-10-21 2026-11-03,0.51880403,HSCEI,all,primary
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,3,3,2.4020892,2910,1504,0.054150987,THIN,2015-07-08 2024-10-21 2026-11-03,0.13805894,HSCEI,all,primary
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,1,1,0.25399785,1336,706,0.042628994,THIN,2024-10-21,0.52844311,HSCEI,up,primary
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,1,1,0.82925077,1335,692,0.067836257,THIN,2024-10-21,0.51835206,HSCEI,up,primary
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,1,1,1.2223488,1334,703,0.11547623,THIN,2024-10-21,0.52698651,HSCEI,up,primary
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,2,0,-3.4729099,1510,753,-0.0025494723,THIN,2015-07-08 2026-11-03,0.25132626,HSCEI,flat or down,primary
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,2,1,0.66422159,1510,766,0.014808484,THIN,2015-07-08 2026-11-03,0.74266216,HSCEI,flat or down,primary
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,2,2,3.473957,1510,762,0.019222789,THIN,2015-07-08 2026-11-03,0.25465725,HSCEI,flat or down,primary
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.2545564,2912,1492,0.020982038,THIN,2024-04-12 2024-09-02,0.2377902,HSCEI,all,primary
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.082783973,2911,1492,0.036676919,THIN,2024-04-12 2024-09-02,0.73730414,HSCEI,all,primary
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,1,-0.94474964,2910,1504,0.054150987,THIN,2024-04-12 2024-09-02,0.73287798,HSCEI,all,primary
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.2545564,1336,706,0.042628994,THIN,2024-04-12 2024-09-02,0.2223659,HSCEI,up,primary
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.082783973,1335,692,0.067836257,THIN,2024-04-12 2024-09-02,0.73131114,HSCEI,up,primary
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,1,-0.94474964,1334,703,0.11547623,THIN,2024-04-12 2024-09-02,0.72228522,HSCEI,up,primary
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1510,753,-0.0025494723,,,,HSCEI,flat or down,primary
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1510,766,0.014808484,,,,HSCEI,flat or down,primary
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1510,762,0.019222789,,,,HSCEI,flat or down,primary
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,19,9,-0.081188764,2912,1492,0.020982038,,,,HSCEI,all,primary
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,18,6,-0.36390163,2911,1492,0.036676919,,,,HSCEI,all,primary
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,18,6,-0.53804955,2910,1504,0.054150987,,,,HSCEI,all,primary
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,6,4,0.16971577,1336,706,0.042628994,THIN,2024-04-15 2025-03-11 2026-11-05 2026-11-09 2026-11-12 2026-12-25,0.39847789,HSCEI,up,primary
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,5,2,-0.039961311,1335,692,0.067836257,THIN,2024-04-15 2025-03-11 2026-11-05 2026-11-09 2026-11-12,0.46562078,HSCEI,up,primary
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,5,2,-0.43830177,1334,703,0.11547623,THIN,2024-04-15 2025-03-11 2026-11-05 2026-11-09 2026-11-12,0.44949848,HSCEI,up,primary
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,13,5,-0.17307572,1510,753,-0.0025494723,,,,HSCEI,flat or down,primary
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,13,4,-0.3864743,1510,766,0.014808484,,,,HSCEI,flat or down,primary
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,13,4,-0.63779733,1510,762,0.019222789,,,,HSCEI,flat or down,primary
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,14,7,0.25167487,2912,1492,0.020982038,,,,HSCEI,all,primary
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,14,9,0.90397456,2911,1492,0.036676919,,,,HSCEI,all,primary
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,14,9,0.4170827,2910,1504,0.054150987,,,,HSCEI,all,primary
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,4,2,0.62510421,1336,706,0.042628994,THIN,2018-11-09 2024-09-26 2025-01-22 2025-09-05,0.6436698,HSCEI,up,primary
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,4,2,1.0537073,1335,692,0.067836257,THIN,2018-11-09 2024-09-26 2025-01-22 2025-09-05,0.65947942,HSCEI,up,primary
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,4,4,1.1968239,1334,703,0.11547623,THIN,2018-11-09 2024-09-26 2025-01-22 2025-09-05,0.077125498,HSCEI,up,primary
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,10,5,0.25167487,1510,753,-0.0025494723,THIN,2015-07-01 2015-07-06 2015-07-10 2015-08-04 2016-01-07 2023-08-28 2024-01-29 2024-02-05 2024-06-17 2024-07-10,0.61978307,HSCEI,flat or down,primary
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,10,7,0.90397456,1510,766,0.014808484,THIN,2015-07-01 2015-07-06 2015-07-10 2015-08-04 2016-01-07 2023-08-28 2024-01-29 2024-02-05 2024-06-17 2024-07-10,0.18408769,HSCEI,flat or down,primary
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,10,5,-0.14635062,1510,762,0.019222789,THIN,2015-07-01 2015-07-06 2015-07-10 2015-08-04 2016-01-07 2023-08-28 2024-01-29 2024-02-05 2024-06-17 2024-07-10,0.61158699,HSCEI,flat or down,primary
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,8,6,1.681758,2912,1492,0.020982038,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-04,0.16136199,HSCEI,all,primary
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,8,5,1.8862341,2911,1492,0.036676919,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-04,0.39103589,HSCEI,all,primary
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,8,6,1.0602591,2910,1504,0.054150987,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-04,0.16775545,HSCEI,all,primary
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,5,3,1.056881,1336,706,0.042628994,THIN,2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02,0.5532159,HSCEI,up,primary
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,5,2,-1.739392,1335,692,0.067836257,THIN,2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02,0.46562078,HSCEI,up,primary
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,5,3,0.13549108,1334,703,0.11547623,THIN,2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02,0.55050152,HSCEI,up,primary
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,3,3,2.306635,1510,753,-0.0025494723,THIN,2015-07-09 2025-05-07 2026-11-04,0.12400925,HSCEI,flat or down,primary
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,3,3,2.6077174,1510,766,0.014808484,THIN,2015-07-09 2025-05-07 2026-11-04,0.13054356,HSCEI,flat or down,primary
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,3,3,1.1327382,1510,762,0.019222789,THIN,2015-07-09 2025-05-07 2026-11-04,0.12850916,HSCEI,flat or down,primary
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,38,17,-0.0851371,2912,1492,0.020982038,,,,HSCEI,all,primary
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,38,19,0.020246264,2911,1492,0.036676919,,,,HSCEI,all,primary
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,38,21,0.16237543,2910,1504,0.054150987,,,,HSCEI,all,primary
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,18,7,-0.19157397,1336,706,0.042628994,,,,HSCEI,up,primary
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,18,8,-0.26022198,1335,692,0.067836257,,,,HSCEI,up,primary
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,18,9,-0.036853104,1334,703,0.11547623,,,,HSCEI,up,primary
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,20,10,-0.019559817,1510,753,-0.0025494723,,,,HSCEI,flat or down,primary
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,20,11,0.32624636,1510,766,0.014808484,,,,HSCEI,flat or down,primary
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,20,12,0.24181382,1510,762,0.019222789,,,,HSCEI,flat or down,primary
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,6,4,0.25367,2912,1492,0.020982038,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15 2026-12-25,0.36720689,HSCEI,all,primary
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,5,3,0.039601479,2911,1492,0.036676919,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.52350011,HSCEI,all,primary
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,0.13660004,2910,1504,0.054150987,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.5315483,HSCEI,all,primary
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,2,1,-0.19208188,1336,706,0.042628994,THIN,2026-11-05 2026-12-25,0.72074788,HSCEI,up,primary
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,1,0,-1.1474299,1335,692,0.067836257,THIN,2026-11-05,0.48164794,HSCEI,up,primary
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,1,0,-1.1028103,1334,703,0.11547623,THIN,2026-11-05,0.47301349,HSCEI,up,primary
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,4,3,0.9606952,1510,753,-0.0025494723,THIN,2025-04-08 2026-11-27 2026-12-14 2026-12-15,0.31051588,HSCEI,flat or down,primary
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,4,3,1.3758619,1510,766,0.014808484,THIN,2025-04-08 2026-11-27 2026-12-14 2026-12-15,0.32350597,HSCEI,flat or down,primary
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,4,3,2.0975859,1510,762,0.019222789,THIN,2025-04-08 2026-11-27 2026-12-14 2026-12-15,0.31948568,HSCEI,flat or down,primary
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,7,5,0.29429406,2912,1492,0.020982038,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15 2026-12-25,0.247342,HSCEI,all,primary
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,4,0.60217614,2911,1492,0.036676919,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.36754471,HSCEI,all,primary
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,0.56219007,2910,1504,0.054150987,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.37582933,HSCEI,all,primary
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,2,1,-0.19208188,1336,706,0.042628994,THIN,2026-11-05 2026-12-25,0.72074788,HSCEI,up,primary
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,1,0,-1.1474299,1335,692,0.067836257,THIN,2026-11-05,0.48164794,HSCEI,up,primary
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,1,0,-1.1028103,1334,703,0.11547623,THIN,2026-11-05,0.47301349,HSCEI,up,primary
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,5,4,0.60626907,1510,753,-0.0025494723,THIN,2025-04-08 2025-05-07 2026-11-27 2026-12-14 2026-12-15,0.18584876,HSCEI,flat or down,primary
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,5,4,1.1647508,1510,766,0.014808484,THIN,2025-04-08 2025-05-07 2026-11-27 2026-12-14 2026-12-15,0.19673862,HSCEI,flat or down,primary
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,5,4,0.98778009,1510,762,0.019222789,THIN,2025-04-08 2025-05-07 2026-11-27 2026-12-14 2026-12-15,0.19334843,HSCEI,flat or down,primary
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,0,-4.0404436,2912,1492,0.020982038,THIN,2023-10-23 2025-04-07,0.2377902,HSCEI,all,primary
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,0,-3.0628642,2911,1492,0.036676919,THIN,2023-10-23 2025-04-07,0.23761857,HSCEI,all,primary
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,0,-2.3495111,2910,1504,0.054150987,THIN,2023-10-23 2025-04-07,0.23344505,HSCEI,all,primary
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1336,706,0.042628994,,,,HSCEI,up,primary
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1335,692,0.067836257,,,,HSCEI,up,primary
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1334,703,0.11547623,,,,HSCEI,up,primary
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,0,-4.0404436,1510,753,-0.0025494723,THIN,2023-10-23 2025-04-07,0.25132626,HSCEI,flat or down,primary
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,0,-3.0628642,1510,766,0.014808484,THIN,2023-10-23 2025-04-07,0.2427683,HSCEI,flat or down,primary
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,0,-2.3495111,1510,762,0.019222789,THIN,2023-10-23 2025-04-07,0.24538573,HSCEI,flat or down,primary
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,88,45,0.02654518,2912,1492,0.020982038,,,,CSI 300,all,alternate
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,87,49,0.20095911,2911,1492,0.036676919,,,,CSI 300,all,alternate
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,87,46,0.13660004,2910,1504,0.054150987,,,,CSI 300,all,alternate
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,22,13,0.40112146,1491,792,0.046416752,,,,CSI 300,up,alternate
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,21,12,0.13173911,1490,775,0.066560129,,,,CSI 300,up,alternate
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,21,12,0.16666464,1490,777,0.084288373,,,,CSI 300,up,alternate
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,66,32,-0.094112034,1421,700,-0.015438009,,,,CSI 300,flat or down,alternate
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,66,37,0.23920498,1421,717,0.0042409957,,,,CSI 300,flat or down,alternate
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,66,34,0.076318367,1420,727,0.042536234,,,,CSI 300,flat or down,alternate
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,3,3,0.96446225,2912,1492,0.020982038,THIN,2023-10-24 2024-02-07 2025-04-08,0.13450312,CSI 300,all,alternate
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,3,3,1.6076384,2911,1492,0.036676919,THIN,2023-10-24 2024-02-07 2025-04-08,0.13464178,CSI 300,all,alternate
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,3,3,2.7816613,2910,1504,0.054150987,THIN,2023-10-24 2024-02-07 2025-04-08,0.13805894,CSI 300,all,alternate
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,1,1,0.96446225,1491,792,0.046416752,THIN,2024-02-07,0.53118712,CSI 300,up,alternate
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,1,1,1.6076384,1490,775,0.066560129,THIN,2024-02-07,0.52013423,CSI 300,up,alternate
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,1,1,2.7816613,1490,777,0.084288373,THIN,2024-02-07,0.52147651,CSI 300,up,alternate
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,2,2,1.0396804,1421,700,-0.015438009,THIN,2023-10-24 2025-04-08,0.24266544,CSI 300,flat or down,alternate
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,2,2,1.7909764,1421,717,0.0042409957,THIN,2023-10-24 2025-04-08,0.25459517,CSI 300,flat or down,alternate
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,2,2,2.6035122,1420,727,0.042536234,THIN,2023-10-24 2025-04-08,0.26211516,CSI 300,flat or down,alternate
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,3,2,0.57379549,2912,1492,0.020982038,THIN,2015-07-09 2024-10-22 2026-11-03,0.51854018,CSI 300,all,alternate
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,3,3,2.1016102,2911,1492,0.036676919,THIN,2015-07-09 2024-10-22 2026-11-03,0.13464178,CSI 300,all,alternate
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,3,2,2.4020892,2910,1504,0.054150987,THIN,2015-07-09 2024-10-22 2026-11-03,0.52524818,CSI 300,all,alternate
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,1,1,0.57379549,1491,792,0.046416752,THIN,2024-10-22,0.53118712,CSI 300,up,alternate
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,1,1,0.96589754,1490,775,0.066560129,THIN,2024-10-22,0.52013423,CSI 300,up,alternate
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,1,0,-0.16187233,1490,777,0.084288373,THIN,2024-10-22,0.47852349,CSI 300,up,alternate
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,2,1,3.1019206,1421,700,-0.015438009,THIN,2015-07-09 2026-11-03,0.74255624,CSI 300,flat or down,alternate
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,2,2,7.104793,1421,717,0.0042409957,THIN,2015-07-09 2026-11-03,0.25459517,CSI 300,flat or down,alternate
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,2,2,8.6916808,1420,727,0.042536234,THIN,2015-07-09 2026-11-03,0.26211516,CSI 300,flat or down,alternate
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,1,0.20422531,2912,1492,0.020982038,THIN,2024-04-15 2024-09-02,0.73748453,CSI 300,all,alternate
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.21522096,2911,1492,0.036676919,THIN,2024-04-15 2024-09-02,0.73730414,CSI 300,all,alternate
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,1,0.24554793,2910,1504,0.054150987,THIN,2024-04-15 2024-09-02,0.73287798,CSI 300,all,alternate
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1491,792,0.046416752,,,,CSI 300,up,alternate
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1490,775,0.066560129,,,,CSI 300,up,alternate
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1490,777,0.084288373,,,,CSI 300,up,alternate
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,1,0.20422531,1421,700,-0.015438009,THIN,2024-04-15 2024-09-02,0.74255624,CSI 300,flat or down,alternate
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.21522096,1421,717,0.0042409957,THIN,2024-04-15 2024-09-02,0.74540483,CSI 300,flat or down,alternate
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,1,0.24554793,1420,727,0.042536234,THIN,2024-04-15 2024-09-02,0.73788484,CSI 300,flat or down,alternate
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,19,7,-0.29157794,2912,1492,0.020982038,,,,CSI 300,all,alternate
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,18,7,-0.42600081,2911,1492,0.036676919,,,,CSI 300,all,alternate
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,18,7,-0.23983048,2910,1504,0.054150987,,,,CSI 300,all,alternate
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,4,0,-0.51924017,1491,792,0.046416752,THIN,2024-07-22 2025-03-12 2026-12-21 2026-12-25,0.048305672,CSI 300,up,alternate
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,3,0,-0.85573959,1490,775,0.066560129,THIN,2024-07-22 2025-03-12 2026-12-21,0.11049925,CSI 300,up,alternate
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,3,1,-1.5348185,1490,777,0.084288373,THIN,2024-07-22 2025-03-12 2026-12-21,0.46780505,CSI 300,up,alternate
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,15,7,-0.17307572,1421,700,-0.015438009,,,,CSI 300,flat or down,alternate
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,15,7,-0.076283374,1421,717,0.0042409957,,,,CSI 300,flat or down,alternate
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,15,6,-0.23152015,1420,727,0.042536234,,,,CSI 300,flat or down,alternate
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,13,8,0.1769809,2912,1492,0.020982038,,,,CSI 300,all,alternate
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,13,7,0.11463972,2911,1492,0.036676919,,,,CSI 300,all,alternate
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,13,5,-0.36086098,2910,1504,0.054150987,,,,CSI 300,all,alternate
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,2,2,2.314639,1491,792,0.046416752,THIN,2024-09-27 2025-09-08,0.28215976,CSI 300,up,alternate
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,2,1,6.3944259,1490,775,0.066560129,THIN,2024-09-27 2025-09-08,0.72946038,CSI 300,up,alternate
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,2,1,9.8564999,1490,777,0.084288373,THIN,2024-09-27 2025-09-08,0.72806225,CSI 300,up,alternate
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,11,6,0.1769809,1421,700,-0.015438009,,,,CSI 300,flat or down,alternate
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,11,6,0.11463972,1421,717,0.0042409957,,,,CSI 300,flat or down,alternate
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,11,4,-0.52049871,1420,727,0.042536234,,,,CSI 300,flat or down,alternate
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,8,5,0.40455704,2912,1492,0.020982038,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.39064201,CSI 300,all,alternate
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,8,5,0.60423138,2911,1492,0.036676919,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.39103589,CSI 300,all,alternate
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,8,5,1.1775435,2910,1504,0.054150987,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.40069287,CSI 300,all,alternate
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,3,2,0.25399785,1491,792,0.046416752,THIN,2024-09-25 2024-10-11 2024-10-21,0.54672002,CSI 300,up,alternate
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,3,2,0.82925077,1490,775,0.066560129,THIN,2024-09-25 2024-10-11 2024-10-21,0.53018502,CSI 300,up,alternate
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,3,2,1.2223488,1490,777,0.084288373,THIN,2024-09-25 2024-10-11 2024-10-21,0.53219495,CSI 300,up,alternate
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,5,3,0.55511623,1421,700,-0.015438009,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.48614734,CSI 300,flat or down,alternate
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,5,3,0.37921198,1421,717,0.0042409957,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.50857623,CSI 300,flat or down,alternate
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,5,3,1.1327382,1420,727,0.042536234,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.52243861,CSI 300,flat or down,alternate
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,40,19,-0.094112034,2912,1492,0.020982038,,,,CSI 300,all,alternate
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,40,23,0.30653112,2911,1492,0.036676919,,,,CSI 300,all,alternate
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,40,23,0.19405697,2910,1504,0.054150987,,,,CSI 300,all,alternate
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,11,7,0.61845789,1491,792,0.046416752,,,,CSI 300,up,alternate
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,11,7,0.13173911,1490,775,0.066560129,,,,CSI 300,up,alternate
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,11,7,0.16666464,1490,777,0.084288373,,,,CSI 300,up,alternate
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,29,12,-0.16396656,1421,700,-0.015438009,,,,CSI 300,flat or down,alternate
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,29,16,0.33561139,1421,717,0.0042409957,,,,CSI 300,flat or down,alternate
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,29,16,0.22144931,1420,727,0.042536234,,,,CSI 300,flat or down,alternate
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,6,4,0.25367,2912,1492,0.020982038,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15 2026-12-25,0.36720689,CSI 300,all,alternate
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,5,3,0.039601479,2911,1492,0.036676919,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.52350011,CSI 300,all,alternate
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,0.13660004,2910,1504,0.054150987,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.5315483,CSI 300,all,alternate
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,1,0,-0.67845782,1491,792,0.046416752,THIN,2026-12-25,0.46881288,CSI 300,up,alternate
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,0,0,,1490,775,0.066560129,,,,CSI 300,up,alternate
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,0,0,,1490,777,0.084288373,,,,CSI 300,up,alternate
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,5,4,0.29429406,1421,700,-0.015438009,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.17840003,CSI 300,flat or down,alternate
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,5,3,0.039601479,1421,717,0.0042409957,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.50857623,CSI 300,flat or down,alternate
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,0.13660004,1420,727,0.042536234,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.52243861,CSI 300,flat or down,alternate
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,7,5,0.29429406,2912,1492,0.020982038,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15 2026-12-25,0.247342,CSI 300,all,alternate
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,4,0.20940673,2911,1492,0.036676919,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.36754471,CSI 300,all,alternate
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,0.83794636,2910,1504,0.054150987,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.37582933,CSI 300,all,alternate
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,1,0,-0.67845782,1491,792,0.046416752,THIN,2026-12-25,0.46881288,CSI 300,up,alternate
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,0,0,,1490,775,0.066560129,,,,CSI 300,up,alternate
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,0,0,,1490,777,0.084288373,,,,CSI 300,up,alternate
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,5,0.42470514,1421,700,-0.015438009,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.1026002,CSI 300,flat or down,alternate
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,4,0.20940673,1421,717,0.0042409957,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.35236546,CSI 300,flat or down,alternate
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,0.83794636,1420,727,0.042536234,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.36645719,CSI 300,flat or down,alternate
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,2,1.0396804,2912,1492,0.020982038,THIN,2023-10-24 2025-04-08,0.26251547,CSI 300,all,alternate
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,2,1.7909764,2911,1492,0.036676919,THIN,2023-10-24 2025-04-08,0.26269586,CSI 300,all,alternate
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,2,2.6035122,2910,1504,0.054150987,THIN,2023-10-24 2025-04-08,0.26712202,CSI 300,all,alternate
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1491,792,0.046416752,,,,CSI 300,up,alternate
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1490,775,0.066560129,,,,CSI 300,up,alternate
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1490,777,0.084288373,,,,CSI 300,up,alternate
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,2,1.0396804,1421,700,-0.015438009,THIN,2023-10-24 2025-04-08,0.24266544,CSI 300,flat or down,alternate
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,2,1.7909764,1421,717,0.0042409957,THIN,2023-10-24 2025-04-08,0.25459517,CSI 300,flat or down,alternate
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,2,2.6035122,1420,727,0.042536234,THIN,2023-10-24 2025-04-08,0.26211516,CSI 300,flat or down,alternate
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,88,45,0.02654518,2912,1492,0.020982038,,,,HSCEI,all,alternate
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,87,49,0.20095911,2911,1492,0.036676919,,,,HSCEI,all,alternate
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,87,46,0.13660004,2910,1504,0.054150987,,,,HSCEI,all,alternate
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,37,18,-0.089264515,1336,706,0.042628994,,,,HSCEI,up,alternate
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,36,19,0.074042939,1335,692,0.067836257,,,,HSCEI,up,alternate
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,36,19,0.12838343,1334,703,0.11547623,,,,HSCEI,up,alternate
+CSI 300,all,d0,pre-report close to D0 +0 session close (%),0,51,27,0.051829673,1510,753,-0.0025494723,,,,HSCEI,flat or down,alternate
+CSI 300,all,d1,pre-report close to D0 +1 session close (%),0,51,30,0.33561139,1510,766,0.014808484,,,,HSCEI,flat or down,alternate
+CSI 300,all,d2,pre-report close to D0 +2 session close (%),0,51,27,0.13660004,1510,762,0.019222789,,,,HSCEI,flat or down,alternate
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,3,3,0.96446225,2912,1492,0.020982038,THIN,2023-10-24 2024-02-07 2025-04-08,0.13450312,HSCEI,all,alternate
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,3,3,1.6076384,2911,1492,0.036676919,THIN,2023-10-24 2024-02-07 2025-04-08,0.13464178,HSCEI,all,alternate
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,3,3,2.7816613,2910,1504,0.054150987,THIN,2023-10-24 2024-02-07 2025-04-08,0.13805894,HSCEI,all,alternate
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,0,0,,1336,706,0.042628994,,,,HSCEI,up,alternate
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,0,0,,1335,692,0.067836257,,,,HSCEI,up,alternate
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,0,0,,1334,703,0.11547623,,,,HSCEI,up,alternate
+CSI 300,cash,d0,pre-report close to D0 +0 session close (%),0,3,3,0.96446225,1510,753,-0.0025494723,THIN,2023-10-24 2024-02-07 2025-04-08,0.12400925,HSCEI,flat or down,alternate
+CSI 300,cash,d1,pre-report close to D0 +1 session close (%),0,3,3,1.6076384,1510,766,0.014808484,THIN,2023-10-24 2024-02-07 2025-04-08,0.13054356,HSCEI,flat or down,alternate
+CSI 300,cash,d2,pre-report close to D0 +2 session close (%),0,3,3,2.7816613,1510,762,0.019222789,THIN,2023-10-24 2024-02-07 2025-04-08,0.12850916,HSCEI,flat or down,alternate
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,3,2,0.57379549,2912,1492,0.020982038,THIN,2015-07-09 2024-10-22 2026-11-03,0.51854018,HSCEI,all,alternate
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,3,3,2.1016102,2911,1492,0.036676919,THIN,2015-07-09 2024-10-22 2026-11-03,0.13464178,HSCEI,all,alternate
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,3,2,2.4020892,2910,1504,0.054150987,THIN,2015-07-09 2024-10-22 2026-11-03,0.52524818,HSCEI,all,alternate
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,1,1,0.57379549,1336,706,0.042628994,THIN,2024-10-22,0.52844311,HSCEI,up,alternate
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,1,1,0.96589754,1335,692,0.067836257,THIN,2024-10-22,0.51835206,HSCEI,up,alternate
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,1,0,-0.16187233,1334,703,0.11547623,THIN,2024-10-22,0.47301349,HSCEI,up,alternate
+CSI 300,credit,d0,pre-report close to D0 +0 session close (%),0,2,1,3.1019206,1510,753,-0.0025494723,THIN,2015-07-09 2026-11-03,0.74867374,HSCEI,flat or down,alternate
+CSI 300,credit,d1,pre-report close to D0 +1 session close (%),0,2,2,7.104793,1510,766,0.014808484,THIN,2015-07-09 2026-11-03,0.25733784,HSCEI,flat or down,alternate
+CSI 300,credit,d2,pre-report close to D0 +2 session close (%),0,2,2,8.6916808,1510,762,0.019222789,THIN,2015-07-09 2026-11-03,0.25465725,HSCEI,flat or down,alternate
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,1,0.20422531,2912,1492,0.020982038,THIN,2024-04-15 2024-09-02,0.73748453,HSCEI,all,alternate
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.21522096,2911,1492,0.036676919,THIN,2024-04-15 2024-09-02,0.73730414,HSCEI,all,alternate
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,1,0.24554793,2910,1504,0.054150987,THIN,2024-04-15 2024-09-02,0.73287798,HSCEI,all,alternate
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,1,0.20422531,1336,706,0.042628994,THIN,2024-04-15 2024-09-02,0.72074788,HSCEI,up,alternate
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.21522096,1335,692,0.067836257,THIN,2024-04-15 2024-09-02,0.73131114,HSCEI,up,alternate
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,1,0.24554793,1334,703,0.11547623,THIN,2024-04-15 2024-09-02,0.72228522,HSCEI,up,alternate
+CSI 300,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1510,753,-0.0025494723,,,,HSCEI,flat or down,alternate
+CSI 300,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1510,766,0.014808484,,,,HSCEI,flat or down,alternate
+CSI 300,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1510,762,0.019222789,,,,HSCEI,flat or down,alternate
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,19,7,-0.29157794,2912,1492,0.020982038,,,,HSCEI,all,alternate
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,18,7,-0.42600081,2911,1492,0.036676919,,,,HSCEI,all,alternate
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,18,7,-0.23983048,2910,1504,0.054150987,,,,HSCEI,all,alternate
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,6,2,-0.51924017,1336,706,0.042628994,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12 2026-12-25,0.2920461,HSCEI,up,alternate
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,5,2,-0.75708755,1335,692,0.067836257,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12,0.46562078,HSCEI,up,alternate
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,5,3,0.19604822,1334,703,0.11547623,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12,0.55050152,HSCEI,up,alternate
+CSI 300,formal,d0,pre-report close to D0 +0 session close (%),0,13,5,-0.17307572,1510,753,-0.0025494723,,,,HSCEI,flat or down,alternate
+CSI 300,formal,d1,pre-report close to D0 +1 session close (%),0,13,5,-0.3864743,1510,766,0.014808484,,,,HSCEI,flat or down,alternate
+CSI 300,formal,d2,pre-report close to D0 +2 session close (%),0,13,4,-0.24814082,1510,762,0.019222789,,,,HSCEI,flat or down,alternate
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,13,8,0.1769809,2912,1492,0.020982038,,,,HSCEI,all,alternate
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,13,7,0.11463972,2911,1492,0.036676919,,,,HSCEI,all,alternate
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,13,5,-0.36086098,2910,1504,0.054150987,,,,HSCEI,all,alternate
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,4,3,0.16976264,1336,706,0.042628994,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.3563302,HSCEI,up,alternate
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,4,2,0.20223746,1335,692,0.067836257,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.65947942,HSCEI,up,alternate
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,4,2,0.096453549,1334,703,0.11547623,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.64596873,HSCEI,up,alternate
+CSI 300,rules,d0,pre-report close to D0 +0 session close (%),0,9,5,1.1432004,1510,753,-0.0025494723,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.49674051,HSCEI,flat or down,alternate
+CSI 300,rules,d1,pre-report close to D0 +1 session close (%),0,9,5,0.11463972,1510,766,0.014808484,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.51792229,HSCEI,flat or down,alternate
+CSI 300,rules,d2,pre-report close to D0 +2 session close (%),0,9,3,-1.0440306,1510,762,0.019222789,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.24486472,HSCEI,flat or down,alternate
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,8,5,0.40455704,2912,1492,0.020982038,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.39064201,HSCEI,all,alternate
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,8,5,0.60423138,2911,1492,0.036676919,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.39103589,HSCEI,all,alternate
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,8,5,1.1775435,2910,1504,0.054150987,THIN,2015-07-10 2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-04,0.40069287,HSCEI,all,alternate
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,5,2,-1.1841692,1336,706,0.042628994,THIN,2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03,0.4467841,HSCEI,up,alternate
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,5,2,-0.91175374,1335,692,0.067836257,THIN,2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03,0.46562078,HSCEI,up,alternate
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,5,2,-0.6357973,1334,703,0.11547623,THIN,2024-09-25 2024-10-11 2024-10-21 2025-01-02 2025-01-03,0.44949848,HSCEI,up,alternate
+CSI 300,tools,d0,pre-report close to D0 +0 session close (%),0,3,3,2.306635,1510,753,-0.0025494723,THIN,2015-07-10 2025-05-08 2026-11-04,0.12400925,HSCEI,flat or down,alternate
+CSI 300,tools,d1,pre-report close to D0 +1 session close (%),0,3,3,2.6077174,1510,766,0.014808484,THIN,2015-07-10 2025-05-08 2026-11-04,0.13054356,HSCEI,flat or down,alternate
+CSI 300,tools,d2,pre-report close to D0 +2 session close (%),0,3,3,1.5392927,1510,762,0.019222789,THIN,2015-07-10 2025-05-08 2026-11-04,0.12850916,HSCEI,flat or down,alternate
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,40,19,-0.094112034,2912,1492,0.020982038,,,,HSCEI,all,alternate
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,40,23,0.30653112,2911,1492,0.036676919,,,,HSCEI,all,alternate
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,40,23,0.19405697,2910,1504,0.054150987,,,,HSCEI,all,alternate
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,19,9,-0.089264515,1336,706,0.042628994,,,,HSCEI,up,alternate
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,19,11,0.13173911,1335,692,0.067836257,,,,HSCEI,up,alternate
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,19,11,0.16666464,1334,703,0.11547623,,,,HSCEI,up,alternate
+CSI 300,words,d0,pre-report close to D0 +0 session close (%),0,21,10,-0.098959554,1510,753,-0.0025494723,,,,HSCEI,flat or down,alternate
+CSI 300,words,d1,pre-report close to D0 +1 session close (%),0,21,12,0.50880436,1510,766,0.014808484,,,,HSCEI,flat or down,alternate
+CSI 300,words,d2,pre-report close to D0 +2 session close (%),0,21,12,0.2241741,1510,762,0.019222789,,,,HSCEI,flat or down,alternate
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,6,4,0.25367,2912,1492,0.020982038,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15 2026-12-25,0.36720689,HSCEI,all,alternate
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,5,3,0.039601479,2911,1492,0.036676919,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.52350011,HSCEI,all,alternate
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,0.13660004,2910,1504,0.054150987,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.5315483,HSCEI,all,alternate
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,2,1,-0.19208188,1336,706,0.042628994,THIN,2026-11-05 2026-12-25,0.72074788,HSCEI,up,alternate
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,1,0,-1.1474299,1335,692,0.067836257,THIN,2026-11-05,0.48164794,HSCEI,up,alternate
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,1,0,-1.1028103,1334,703,0.11547623,THIN,2026-11-05,0.47301349,HSCEI,up,alternate
+CSI 300,role only,d0,pre-report close to D0 +0 session close (%),0,4,3,0.59998186,1510,753,-0.0025494723,THIN,2025-04-09 2026-11-27 2026-12-14 2026-12-15,0.31051588,HSCEI,flat or down,alternate
+CSI 300,role only,d1,pre-report close to D0 +1 session close (%),0,4,3,1.1751766,1510,766,0.014808484,THIN,2025-04-09 2026-11-27 2026-12-14 2026-12-15,0.32350597,HSCEI,flat or down,alternate
+CSI 300,role only,d2,pre-report close to D0 +2 session close (%),0,4,3,1.4345909,1510,762,0.019222789,THIN,2025-04-09 2026-11-27 2026-12-14 2026-12-15,0.31948568,HSCEI,flat or down,alternate
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,7,5,0.29429406,2912,1492,0.020982038,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15 2026-12-25,0.247342,HSCEI,all,alternate
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,4,0.20940673,2911,1492,0.036676919,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.36754471,HSCEI,all,alternate
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,0.83794636,2910,1504,0.054150987,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.37582933,HSCEI,all,alternate
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,2,1,-0.19208188,1336,706,0.042628994,THIN,2026-11-05 2026-12-25,0.72074788,HSCEI,up,alternate
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,1,0,-1.1474299,1335,692,0.067836257,THIN,2026-11-05,0.48164794,HSCEI,up,alternate
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,1,0,-1.1028103,1334,703,0.11547623,THIN,2026-11-05,0.47301349,HSCEI,up,alternate
+CSI 300,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,5,4,0.55511623,1510,753,-0.0025494723,THIN,2025-04-09 2025-05-08 2026-11-27 2026-12-14 2026-12-15,0.18584876,HSCEI,flat or down,alternate
+CSI 300,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,5,4,0.37921198,1510,766,0.014808484,THIN,2025-04-09 2025-05-08 2026-11-27 2026-12-14 2026-12-15,0.19673862,HSCEI,flat or down,alternate
+CSI 300,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,5,4,1.5392927,1510,762,0.019222789,THIN,2025-04-09 2025-05-08 2026-11-27 2026-12-14 2026-12-15,0.19334843,HSCEI,flat or down,alternate
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,2,1.0396804,2912,1492,0.020982038,THIN,2023-10-24 2025-04-08,0.26251547,HSCEI,all,alternate
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,2,1.7909764,2911,1492,0.036676919,THIN,2023-10-24 2025-04-08,0.26269586,HSCEI,all,alternate
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,2,2.6035122,2910,1504,0.054150987,THIN,2023-10-24 2025-04-08,0.26712202,HSCEI,all,alternate
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1336,706,0.042628994,,,,HSCEI,up,alternate
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1335,692,0.067836257,,,,HSCEI,up,alternate
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1334,703,0.11547623,,,,HSCEI,up,alternate
+CSI 300,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,2,1.0396804,1510,753,-0.0025494723,THIN,2023-10-24 2025-04-08,0.24867725,HSCEI,flat or down,alternate
+CSI 300,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,2,1.7909764,1510,766,0.014808484,THIN,2023-10-24 2025-04-08,0.25733784,HSCEI,flat or down,alternate
+CSI 300,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,2,2.6035122,1510,762,0.019222789,THIN,2023-10-24 2025-04-08,0.25465725,HSCEI,flat or down,alternate
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,87,41,-0.031239206,2946,1461,-0.011382769,,,,CSI 300,all,primary
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,87,45,0.15216645,2942,1459,-0.036298785,,,,CSI 300,all,primary
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,87,45,0.10853416,2938,1451,-0.054358707,,,,CSI 300,all,primary
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,20,11,0.23861056,1505,746,-0.00926382,,,,CSI 300,up,primary
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,20,10,0.068433338,1503,751,-0.0011138406,,,,CSI 300,up,primary
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,20,11,0.16370921,1502,742,-0.044812227,,,,CSI 300,up,primary
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,67,30,-0.03702672,1441,715,-0.017280896,,,,CSI 300,flat or down,primary
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,67,35,0.15216645,1439,708,-0.082506636,,,,CSI 300,flat or down,primary
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,67,34,0.10853416,1436,709,-0.054358707,,,,CSI 300,flat or down,primary
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.2318401,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-06 2025-04-07,0.50610984,CSI 300,all,primary
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.30212232,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-06 2025-04-07,0.50611815,CSI 300,all,primary
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.20709736,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-06 2025-04-07,0.50918947,CSI 300,all,primary
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,0,0,,1505,746,-0.00926382,,,,CSI 300,up,primary
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,0,0,,1503,751,-0.0011138406,,,,CSI 300,up,primary
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,0,0,,1502,742,-0.044812227,,,,CSI 300,up,primary
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.2318401,1441,715,-0.017280896,THIN,2023-10-24 2024-02-06 2025-04-07,0.50572508,CSI 300,flat or down,primary
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.30212232,1439,708,-0.082506636,THIN,2023-10-24 2024-02-06 2025-04-07,0.51198647,CSI 300,flat or down,primary
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.20709736,1436,709,-0.054358707,THIN,2023-10-24 2024-02-06 2025-04-07,0.50940062,CSI 300,flat or down,primary
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.758445,2946,1461,-0.011382769,THIN,2015-07-08 2024-10-21 2026-11-03,0.50610984,CSI 300,all,primary
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,3,1,-1.4581226,2942,1459,-0.036298785,THIN,2015-07-08 2024-10-21 2026-11-03,0.50611815,CSI 300,all,primary
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,3,3,0.26421923,2938,1451,-0.054358707,THIN,2015-07-08 2024-10-21 2026-11-03,0.12046111,CSI 300,all,primary
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,1,0,-1.758445,1505,746,-0.00926382,THIN,2024-10-21,0.50431894,CSI 300,up,primary
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,1,0,-1.4581226,1503,751,-0.0011138406,THIN,2024-10-21,0.50033267,CSI 300,up,primary
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,1,1,0.084044794,1502,742,-0.044812227,THIN,2024-10-21,0.49400799,CSI 300,up,primary
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,2,1,-2.809871,1441,715,-0.017280896,THIN,2015-07-08 2026-11-03,0.74616864,CSI 300,flat or down,primary
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.65239001,1439,708,-0.082506636,THIN,2015-07-08 2026-11-03,0.74194447,CSI 300,flat or down,primary
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,2,2,3.0600364,1436,709,-0.054358707,THIN,2015-07-08 2026-11-03,0.24377187,CSI 300,flat or down,primary
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.979886,2946,1461,-0.011382769,THIN,2024-04-12 2024-09-02,0.25408991,CSI 300,all,primary
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,0,-2.236247,2942,1459,-0.036298785,THIN,2024-04-12 2024-09-02,0.2540955,CSI 300,all,primary
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,0,-3.7238865,2938,1451,-0.054358707,THIN,2024-04-12 2024-09-02,0.25616415,CSI 300,all,primary
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1505,746,-0.00926382,,,,CSI 300,up,primary
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1503,751,-0.0011138406,,,,CSI 300,up,primary
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1502,742,-0.044812227,,,,CSI 300,up,primary
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.979886,1441,715,-0.017280896,THIN,2024-04-12 2024-09-02,0.25383136,CSI 300,flat or down,primary
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,0,-2.236247,1439,708,-0.082506636,THIN,2024-04-12 2024-09-02,0.25805553,CSI 300,flat or down,primary
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,0,-3.7238865,1436,709,-0.054358707,THIN,2024-04-12 2024-09-02,0.25630669,CSI 300,flat or down,primary
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,18,11,0.51901228,2946,1461,-0.011382769,,,,CSI 300,all,primary
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,18,11,0.5137618,2942,1459,-0.036298785,,,,CSI 300,all,primary
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,18,7,-0.34752885,2938,1451,-0.054358707,,,,CSI 300,all,primary
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,4,3,0.76321128,1505,746,-0.00926382,THIN,2024-07-22 2025-03-11 2026-03-13 2026-12-21,0.30604973,CSI 300,up,primary
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,4,3,0.68019108,1503,751,-0.0011138406,THIN,2024-07-22 2025-03-11 2026-03-13 2026-12-21,0.31200116,CSI 300,up,primary
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,4,2,0.54669462,1502,742,-0.044812227,THIN,2024-07-22 2025-03-11 2026-03-13 2026-12-21,0.67845856,CSI 300,up,primary
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,14,8,0.51901228,1441,715,-0.017280896,,,,CSI 300,flat or down,primary
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,14,8,0.28789666,1439,708,-0.082506636,,,,CSI 300,flat or down,primary
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,14,5,-0.46524996,1436,709,-0.054358707,,,,CSI 300,flat or down,primary
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,14,6,-0.024876377,2946,1461,-0.011382769,,,,CSI 300,all,primary
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,14,7,0.47479606,2942,1459,-0.036298785,,,,CSI 300,all,primary
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,14,8,1.8455555,2938,1451,-0.054358707,,,,CSI 300,all,primary
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,2,2,3.045121,1505,746,-0.00926382,THIN,2024-09-26 2025-09-05,0.24569972,CSI 300,up,primary
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,2,2,4.9812591,1503,751,-0.0011138406,THIN,2024-09-26 2025-09-05,0.24966744,CSI 300,up,primary
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,2,2,7.2079168,1502,742,-0.044812227,THIN,2024-09-26 2025-09-05,0.24404389,CSI 300,up,primary
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,12,4,-0.21049981,1441,715,-0.017280896,,,,CSI 300,flat or down,primary
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,12,5,-0.84311756,1439,708,-0.082506636,,,,CSI 300,flat or down,primary
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,12,6,0.31878348,1436,709,-0.054358707,,,,CSI 300,flat or down,primary
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,9,7,1.4413736,2946,1461,-0.011382769,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.08589905,CSI 300,all,primary
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,9,7,2.2441878,2942,1459,-0.036298785,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.085893774,CSI 300,all,primary
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,9,6,2.4849168,2938,1451,-0.054358707,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.24199344,CSI 300,all,primary
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,3,3,3.4640863,1505,746,-0.00926382,THIN,2024-10-10 2024-10-18 2024-12-31,0.1217887,CSI 300,up,primary
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,3,2,2.2441878,1503,751,-0.0011138406,THIN,2024-10-10 2024-10-18 2024-12-31,0.499501,CSI 300,up,primary
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,3,1,-1.1914832,1502,742,-0.044812227,THIN,2024-10-10 2024-10-18 2024-12-31,0.50898759,CSI 300,up,primary
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,6,4,0.99980418,1441,715,-0.017280896,THIN,2015-07-09 2024-09-24 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.3366211,CSI 300,flat or down,primary
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,6,5,3.1958044,1439,708,-0.082506636,THIN,2015-07-09 2024-09-24 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.10206115,CSI 300,flat or down,primary
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,6,5,3.3260247,1436,709,-0.054358707,THIN,2015-07-09 2024-09-24 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.10360916,CSI 300,flat or down,primary
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,38,15,-0.25748829,2946,1461,-0.011382769,,,,CSI 300,all,primary
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,38,18,-0.12586709,2942,1459,-0.036298785,,,,CSI 300,all,primary
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,38,20,0.17595389,2938,1451,-0.054358707,,,,CSI 300,all,primary
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,10,3,-0.55885204,1505,746,-0.00926382,THIN,2020-07-31 2023-08-01 2024-03-13 2024-09-27 2024-10-09 2024-11-11 2025-02-24 2025-03-18 2025-07-02 2026-01-30,0.17905256,CSI 300,up,primary
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,10,3,-0.67467788,1503,751,-0.0011138406,THIN,2020-07-31 2023-08-01 2024-03-13 2024-09-27 2024-10-09 2024-11-11 2025-02-24 2025-03-18 2025-07-02 2026-01-30,0.17242133,CSI 300,up,primary
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,10,5,-0.27603092,1502,742,-0.044812227,THIN,2020-07-31 2023-08-01 2024-03-13 2024-09-27 2024-10-09 2024-11-11 2025-02-24 2025-03-18 2025-07-02 2026-01-30,0.6082154,CSI 300,up,primary
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,28,12,-0.10852081,1441,715,-0.017280896,,,,CSI 300,flat or down,primary
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,28,15,0.16637917,1439,708,-0.082506636,,,,CSI 300,flat or down,primary
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,28,15,0.25948026,1436,709,-0.054358707,,,,CSI 300,flat or down,primary
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,5,4,2.012992,2946,1461,-0.011382769,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18244983,CSI 300,all,primary
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,5,4,2.6870289,2942,1459,-0.036298785,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18244302,CSI 300,all,primary
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,2.445505,2938,1451,-0.054358707,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.48851374,CSI 300,all,primary
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,0,0,,1505,746,-0.00926382,,,,CSI 300,up,primary
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,0,0,,1503,751,-0.0011138406,,,,CSI 300,up,primary
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,0,0,,1502,742,-0.044812227,,,,CSI 300,up,primary
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,5,4,2.012992,1441,715,-0.017280896,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18276543,CSI 300,flat or down,primary
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,5,4,2.6870289,1439,708,-0.082506636,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.17767007,CSI 300,flat or down,primary
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,2.445505,1436,709,-0.054358707,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.48824984,CSI 300,flat or down,primary
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,4,1.3670897,2946,1461,-0.011382769,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.33614397,CSI 300,all,primary
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,5,1.577365,2942,1459,-0.036298785,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.10559769,CSI 300,all,primary
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,1.5085305,2938,1451,-0.054358707,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.33233411,CSI 300,all,primary
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,0,0,,1505,746,-0.00926382,,,,CSI 300,up,primary
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,0,0,,1503,751,-0.0011138406,,,,CSI 300,up,primary
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,0,0,,1502,742,-0.044812227,,,,CSI 300,up,primary
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,4,1.3670897,1441,715,-0.017280896,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.3366211,CSI 300,flat or down,primary
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,5,1.577365,1439,708,-0.082506636,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.10206115,CSI 300,flat or down,primary
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,1.5085305,1436,709,-0.054358707,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.33207348,CSI 300,flat or down,primary
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,0,-7.4888431,2946,1461,-0.011382769,THIN,2023-10-24 2025-04-07,0.25408991,CSI 300,all,primary
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,0,-6.0269704,2942,1459,-0.036298785,THIN,2023-10-24 2025-04-07,0.2540955,CSI 300,all,primary
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,0,-5.3555962,2938,1451,-0.054358707,THIN,2023-10-24 2025-04-07,0.25616415,CSI 300,all,primary
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1505,746,-0.00926382,,,,CSI 300,up,primary
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1503,751,-0.0011138406,,,,CSI 300,up,primary
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1502,742,-0.044812227,,,,CSI 300,up,primary
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,0,-7.4888431,1441,715,-0.017280896,THIN,2023-10-24 2025-04-07,0.25383136,CSI 300,flat or down,primary
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,0,-6.0269704,1439,708,-0.082506636,THIN,2023-10-24 2025-04-07,0.25805553,CSI 300,flat or down,primary
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,0,-5.3555962,1436,709,-0.054358707,THIN,2023-10-24 2025-04-07,0.25630669,CSI 300,flat or down,primary
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,87,41,-0.031239206,2946,1461,-0.011382769,,,,HSCEI,all,primary
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,87,45,0.15216645,2942,1459,-0.036298785,,,,HSCEI,all,primary
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,87,45,0.10853416,2938,1451,-0.054358707,,,,HSCEI,all,primary
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,34,13,-0.3630004,1360,666,-0.03170842,,,,HSCEI,up,primary
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,34,12,-0.56205821,1358,661,-0.085265791,,,,HSCEI,up,primary
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,34,14,-0.45727154,1355,646,-0.18967664,,,,HSCEI,up,primary
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,53,28,0.48356674,1523,762,0.00094317085,,,,HSCEI,flat or down,primary
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,53,33,0.72127304,1521,768,0.034503539,,,,HSCEI,flat or down,primary
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,53,31,0.80210638,1520,776,0.062699749,,,,HSCEI,flat or down,primary
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.2318401,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-06 2025-04-07,0.50610984,HSCEI,all,primary
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.30212232,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-06 2025-04-07,0.50611815,HSCEI,all,primary
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.20709736,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-06 2025-04-07,0.50918947,HSCEI,all,primary
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,0,0,,1360,666,-0.03170842,,,,HSCEI,up,primary
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,0,0,,1358,661,-0.085265791,,,,HSCEI,up,primary
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,0,0,,1355,646,-0.18967664,,,,HSCEI,up,primary
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.2318401,1523,762,0.00094317085,THIN,2023-10-24 2024-02-06 2025-04-07,0.49950755,HSCEI,flat or down,primary
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.30212232,1521,768,0.034503539,THIN,2023-10-24 2024-02-06 2025-04-07,0.49260379,HSCEI,flat or down,primary
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.20709736,1520,776,0.062699749,THIN,2023-10-24 2024-02-06 2025-04-07,0.48421286,HSCEI,flat or down,primary
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,3,1,-1.758445,2946,1461,-0.011382769,THIN,2015-07-08 2024-10-21 2026-11-03,0.50610984,HSCEI,all,primary
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,3,1,-1.4581226,2942,1459,-0.036298785,THIN,2015-07-08 2024-10-21 2026-11-03,0.50611815,HSCEI,all,primary
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,3,3,0.26421923,2938,1451,-0.054358707,THIN,2015-07-08 2024-10-21 2026-11-03,0.12046111,HSCEI,all,primary
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,1,0,-1.758445,1360,666,-0.03170842,THIN,2024-10-21,0.51029412,HSCEI,up,primary
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,1,0,-1.4581226,1358,661,-0.085265791,THIN,2024-10-21,0.51325479,HSCEI,up,primary
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,1,1,0.084044794,1355,646,-0.18967664,THIN,2024-10-21,0.47675277,HSCEI,up,primary
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,2,1,-2.809871,1523,762,0.00094317085,THIN,2015-07-08 2026-11-03,0.74967159,HSCEI,flat or down,primary
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,2,1,-0.65239001,1521,768,0.034503539,THIN,2015-07-08 2026-11-03,0.74504472,HSCEI,flat or down,primary
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,2,2,3.0600364,1520,776,0.062699749,THIN,2015-07-08 2026-11-03,0.26063712,HSCEI,flat or down,primary
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.979886,2946,1461,-0.011382769,THIN,2024-04-12 2024-09-02,0.25408991,HSCEI,all,primary
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,0,-2.236247,2942,1459,-0.036298785,THIN,2024-04-12 2024-09-02,0.2540955,HSCEI,all,primary
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,0,-3.7238865,2938,1451,-0.054358707,THIN,2024-04-12 2024-09-02,0.25616415,HSCEI,all,primary
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.979886,1360,666,-0.03170842,THIN,2024-04-12 2024-09-02,0.26040009,HSCEI,up,primary
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,0,-2.236247,1358,661,-0.085265791,THIN,2024-04-12 2024-09-02,0.26343048,HSCEI,up,primary
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,0,-3.7238865,1355,646,-0.18967664,THIN,2024-04-12 2024-09-02,0.27378767,HSCEI,up,primary
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1523,762,0.00094317085,,,,HSCEI,flat or down,primary
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1521,768,0.034503539,,,,HSCEI,flat or down,primary
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1520,776,0.062699749,,,,HSCEI,flat or down,primary
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,18,11,0.51901228,2946,1461,-0.011382769,,,,HSCEI,all,primary
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,18,11,0.5137618,2942,1459,-0.036298785,,,,HSCEI,all,primary
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,18,7,-0.34752885,2938,1451,-0.054358707,,,,HSCEI,all,primary
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,5,2,-0.16858896,1360,666,-0.03170842,THIN,2024-04-15 2025-03-11 2026-11-05 2026-11-09 2026-11-12,0.51929602,HSCEI,up,primary
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,5,1,-0.49145942,1358,661,-0.085265791,THIN,2024-04-15 2025-03-11 2026-11-05 2026-11-09 2026-11-12,0.20450755,HSCEI,up,primary
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,5,1,-1.2406113,1355,646,-0.18967664,THIN,2024-04-15 2025-03-11 2026-11-05 2026-11-09 2026-11-12,0.21790864,HSCEI,up,primary
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,13,9,0.72118744,1523,762,0.00094317085,,,,HSCEI,flat or down,primary
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,13,10,0.61447187,1521,768,0.034503539,,,,HSCEI,flat or down,primary
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,13,6,-0.07677661,1520,776,0.062699749,,,,HSCEI,flat or down,primary
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,14,6,-0.024876377,2946,1461,-0.011382769,,,,HSCEI,all,primary
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,14,7,0.47479606,2942,1459,-0.036298785,,,,HSCEI,all,primary
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,14,8,1.8455555,2938,1451,-0.054358707,,,,HSCEI,all,primary
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,4,2,-0.30962473,1360,666,-0.03170842,THIN,2018-11-09 2024-09-26 2025-01-22 2025-09-05,0.67190209,HSCEI,up,primary
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,4,2,-0.037342511,1358,661,-0.085265791,THIN,2018-11-09 2024-09-26 2025-01-22 2025-09-05,0.66735904,HSCEI,up,primary
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,4,2,1.6485556,1355,646,-0.18967664,THIN,2018-11-09 2024-09-26 2025-01-22 2025-09-05,0.6518445,HSCEI,up,primary
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,10,4,-0.024876377,1523,762,0.00094317085,THIN,2015-07-02 2015-07-06 2015-07-10 2015-08-04 2016-01-07 2023-08-28 2024-01-29 2024-02-05 2024-06-17 2024-07-10,0.37614547,HSCEI,flat or down,primary
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,10,5,0.47479606,1521,768,0.034503539,THIN,2015-07-02 2015-07-06 2015-07-10 2015-08-04 2016-01-07 2023-08-28 2024-01-29 2024-02-05 2024-06-17 2024-07-10,0.61085382,HSCEI,flat or down,primary
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,10,6,1.8455555,1520,776,0.062699749,THIN,2015-07-02 2015-07-06 2015-07-10 2015-08-04 2016-01-07 2023-08-28 2024-01-29 2024-02-05 2024-06-17 2024-07-10,0.40311487,HSCEI,flat or down,primary
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,9,7,1.4413736,2946,1461,-0.011382769,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.08589905,HSCEI,all,primary
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,9,7,2.2441878,2942,1459,-0.036298785,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.085893774,HSCEI,all,primary
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,9,6,2.4849168,2938,1451,-0.054358707,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.24199344,HSCEI,all,primary
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,5,4,3.4640863,1360,666,-0.03170842,THIN,2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02,0.17489722,HSCEI,up,primary
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,5,3,2.2441878,1358,661,-0.085265791,THIN,2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02,0.47515892,HSCEI,up,primary
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,5,2,-1.1914832,1355,646,-0.18967664,THIN,2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02,0.54352578,HSCEI,up,primary
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,4,3,0.99980418,1523,762,0.00094317085,THIN,2015-07-09 2025-05-07 2026-11-02 2026-11-04,0.31299261,HSCEI,flat or down,primary
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,4,4,3.1958044,1521,768,0.034503539,THIN,2015-07-09 2025-05-07 2026-11-02 2026-11-04,0.065002195,HSCEI,flat or down,primary
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,4,4,3.3260247,1520,776,0.062699749,THIN,2015-07-09 2025-05-07 2026-11-02 2026-11-04,0.067931708,HSCEI,flat or down,primary
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,38,15,-0.25748829,2946,1461,-0.011382769,,,,HSCEI,all,primary
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,38,18,-0.12586709,2942,1459,-0.036298785,,,,HSCEI,all,primary
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,38,20,0.17595389,2938,1451,-0.054358707,,,,HSCEI,all,primary
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,17,5,-0.55199482,1360,666,-0.03170842,,,,HSCEI,up,primary
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,17,6,-0.43996706,1358,661,-0.085265791,,,,HSCEI,up,primary
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,17,8,-0.080703154,1355,646,-0.18967664,,,,HSCEI,up,primary
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,21,10,-0.0043326022,1523,762,0.00094317085,,,,HSCEI,flat or down,primary
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,21,12,0.72127304,1521,768,0.034503539,,,,HSCEI,flat or down,primary
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,21,12,0.96120275,1520,776,0.062699749,,,,HSCEI,flat or down,primary
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,5,4,2.012992,2946,1461,-0.011382769,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18244983,HSCEI,all,primary
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,5,4,2.6870289,2942,1459,-0.036298785,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18244302,HSCEI,all,primary
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,2.445505,2938,1451,-0.054358707,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.48851374,HSCEI,all,primary
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,1,1,3.8657991,1360,666,-0.03170842,THIN,2026-11-05,0.48970588,HSCEI,up,primary
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,1,1,2.6870289,1358,661,-0.085265791,THIN,2026-11-05,0.48674521,HSCEI,up,primary
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,1,1,2.5139099,1355,646,-0.18967664,THIN,2026-11-05,0.47675277,HSCEI,up,primary
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,4,3,1.3670897,1523,762,0.00094317085,THIN,2025-04-08 2026-11-27 2026-12-14 2026-12-15,0.31299261,HSCEI,flat or down,primary
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,4,3,1.4517483,1521,768,0.034503539,THIN,2025-04-08 2026-11-27 2026-12-14 2026-12-15,0.31993268,HSCEI,flat or down,primary
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,4,2,0.92076482,1520,776,0.062699749,THIN,2025-04-08 2026-11-27 2026-12-14 2026-12-15,0.67154669,HSCEI,flat or down,primary
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,4,1.3670897,2946,1461,-0.011382769,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.33614397,HSCEI,all,primary
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,5,1.577365,2942,1459,-0.036298785,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.10559769,HSCEI,all,primary
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,1.5085305,2938,1451,-0.054358707,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.33233411,HSCEI,all,primary
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,1,1,3.8657991,1360,666,-0.03170842,THIN,2026-11-05,0.48970588,HSCEI,up,primary
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,1,1,2.6870289,1358,661,-0.085265791,THIN,2026-11-05,0.48674521,HSCEI,up,primary
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,1,1,2.5139099,1355,646,-0.18967664,THIN,2026-11-05,0.47675277,HSCEI,up,primary
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,5,3,0.72118744,1523,762,0.00094317085,THIN,2025-04-08 2025-05-07 2026-11-27 2026-12-14 2026-12-15,0.50061556,HSCEI,flat or down,primary
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,5,4,0.46770117,1521,768,0.034503539,THIN,2025-04-08 2025-05-07 2026-11-27 2026-12-14 2026-12-15,0.19372449,HSCEI,flat or down,primary
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,5,3,0.57155596,1520,776,0.062699749,THIN,2025-04-08 2025-05-07 2026-11-27 2026-12-14 2026-12-15,0.51973101,HSCEI,flat or down,primary
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,0,-7.4888431,2946,1461,-0.011382769,THIN,2023-10-24 2025-04-07,0.25408991,HSCEI,all,primary
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,0,-6.0269704,2942,1459,-0.036298785,THIN,2023-10-24 2025-04-07,0.2540955,HSCEI,all,primary
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,0,-5.3555962,2938,1451,-0.054358707,THIN,2023-10-24 2025-04-07,0.25616415,HSCEI,all,primary
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1360,666,-0.03170842,,,,HSCEI,up,primary
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1358,661,-0.085265791,,,,HSCEI,up,primary
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1355,646,-0.18967664,,,,HSCEI,up,primary
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,0,-7.4888431,1523,762,0.00094317085,THIN,2023-10-24 2025-04-07,0.24967181,HSCEI,flat or down,primary
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,0,-6.0269704,1521,768,0.034503539,THIN,2023-10-24 2025-04-07,0.24509335,HSCEI,flat or down,primary
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,0,-5.3555962,1520,776,0.062699749,THIN,2023-10-24 2025-04-07,0.23958449,HSCEI,flat or down,primary
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,88,46,0.32630672,2946,1461,-0.011382769,,,,CSI 300,all,alternate
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,88,51,0.4591987,2942,1459,-0.036298785,,,,CSI 300,all,alternate
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,88,48,0.19538009,2938,1451,-0.054358707,,,,CSI 300,all,alternate
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,21,11,0.30569795,1505,746,-0.00926382,,,,CSI 300,up,alternate
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,21,11,0.48093609,1503,751,-0.0011138406,,,,CSI 300,up,alternate
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,21,11,0.084044794,1502,742,-0.044812227,,,,CSI 300,up,alternate
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,67,35,0.3469155,1441,715,-0.017280896,,,,CSI 300,flat or down,alternate
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,67,40,0.43746131,1439,708,-0.082506636,,,,CSI 300,flat or down,alternate
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,67,37,0.51427057,1436,709,-0.054358707,,,,CSI 300,flat or down,alternate
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.95401169,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-07 2025-04-08,0.50610984,CSI 300,all,alternate
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.30212232,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-07 2025-04-08,0.50611815,CSI 300,all,alternate
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.20709736,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-07 2025-04-08,0.50918947,CSI 300,all,alternate
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,1,0,-0.95401169,1505,746,-0.00926382,THIN,2024-02-07,0.50431894,CSI 300,up,alternate
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,1,0,-2.0766371,1503,751,-0.0011138406,THIN,2024-02-07,0.50033267,CSI 300,up,alternate
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,1,0,-3.0501934,1502,742,-0.044812227,THIN,2024-02-07,0.50599201,CSI 300,up,alternate
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,2,1,0.53998226,1441,715,-0.017280896,THIN,2023-10-24 2025-04-08,0.74616864,CSI 300,flat or down,alternate
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,2,1,1.7281243,1439,708,-0.082506636,THIN,2023-10-24 2025-04-08,0.74194447,CSI 300,flat or down,alternate
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,2,1,2.6892043,1436,709,-0.054358707,THIN,2023-10-24 2025-04-08,0.74369331,CSI 300,flat or down,alternate
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,3,3,0.46786896,2946,1461,-0.011382769,THIN,2015-07-09 2024-10-22 2026-11-03,0.12196983,CSI 300,all,alternate
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,3,3,1.9159863,2942,1459,-0.036298785,THIN,2015-07-09 2024-10-22 2026-11-03,0.12196574,CSI 300,all,alternate
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,3,3,5.8558535,2938,1451,-0.054358707,THIN,2015-07-09 2024-10-22 2026-11-03,0.12046111,CSI 300,all,alternate
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,1,1,0.30569795,1505,746,-0.00926382,THIN,2024-10-22,0.49568106,CSI 300,up,alternate
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,1,1,1.8754689,1503,751,-0.0011138406,THIN,2024-10-22,0.49966733,CSI 300,up,alternate
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,1,1,0.25311527,1502,742,-0.044812227,THIN,2024-10-22,0.49400799,CSI 300,up,alternate
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,2,2,1.7602745,1441,715,-0.017280896,THIN,2015-07-09 2026-11-03,0.24619777,CSI 300,flat or down,alternate
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,2,2,4.3397782,1439,708,-0.082506636,THIN,2015-07-09 2026-11-03,0.24207221,CSI 300,flat or down,alternate
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,2,2,6.9636973,1436,709,-0.054358707,THIN,2015-07-09 2026-11-03,0.24377187,CSI 300,flat or down,alternate
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.1407709,2946,1461,-0.011382769,THIN,2024-04-15 2024-09-02,0.25408991,CSI 300,all,alternate
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,0,-2.1624879,2942,1459,-0.036298785,THIN,2024-04-15 2024-09-02,0.2540955,CSI 300,all,alternate
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,0,-2.6616536,2938,1451,-0.054358707,THIN,2024-04-15 2024-09-02,0.25616415,CSI 300,all,alternate
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1505,746,-0.00926382,,,,CSI 300,up,alternate
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1503,751,-0.0011138406,,,,CSI 300,up,alternate
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1502,742,-0.044812227,,,,CSI 300,up,alternate
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.1407709,1441,715,-0.017280896,THIN,2024-04-15 2024-09-02,0.25383136,CSI 300,flat or down,alternate
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,0,-2.1624879,1439,708,-0.082506636,THIN,2024-04-15 2024-09-02,0.25805553,CSI 300,flat or down,alternate
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,0,-2.6616536,1436,709,-0.054358707,THIN,2024-04-15 2024-09-02,0.25630669,CSI 300,flat or down,alternate
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,18,10,0.51901228,2946,1461,-0.011382769,,,,CSI 300,all,alternate
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,18,11,0.5137618,2942,1459,-0.036298785,,,,CSI 300,all,alternate
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,18,8,-0.20165059,2938,1451,-0.054358707,,,,CSI 300,all,alternate
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,3,2,1.1784533,1505,746,-0.00926382,THIN,2024-07-22 2025-03-12 2026-12-21,0.49352176,CSI 300,up,alternate
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,3,2,0.48093609,1503,751,-0.0011138406,THIN,2024-07-22 2025-03-12 2026-12-21,0.499501,CSI 300,up,alternate
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,3,2,1.4005132,1502,742,-0.044812227,THIN,2024-07-22 2025-03-12 2026-12-21,0.49101241,CSI 300,up,alternate
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,15,8,0.48356674,1441,715,-0.017280896,,,,CSI 300,flat or down,alternate
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,15,9,0.54658752,1439,708,-0.082506636,,,,CSI 300,flat or down,alternate
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,15,6,-0.32652457,1436,709,-0.054358707,,,,CSI 300,flat or down,alternate
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,13,9,0.71148136,2946,1461,-0.011382769,,,,CSI 300,all,alternate
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,13,7,0.16568616,2942,1459,-0.036298785,,,,CSI 300,all,alternate
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,13,8,2.7273209,2938,1451,-0.054358707,,,,CSI 300,all,alternate
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,2,2,1.8599648,1505,746,-0.00926382,THIN,2024-09-27 2025-09-08,0.24569972,CSI 300,up,alternate
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,2,2,4.0073797,1503,751,-0.0011138406,THIN,2024-09-27 2025-09-08,0.24966744,CSI 300,up,alternate
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,2,2,8.2306539,1502,742,-0.044812227,THIN,2024-09-27 2025-09-08,0.24404389,CSI 300,up,alternate
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,11,7,0.58365352,1441,715,-0.017280896,,,,CSI 300,flat or down,alternate
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,11,5,-0.10290837,1439,708,-0.082506636,,,,CSI 300,flat or down,alternate
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,11,6,1.381685,1436,709,-0.054358707,,,,CSI 300,flat or down,alternate
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,9,6,0.70369135,2946,1461,-0.011382769,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.24595258,CSI 300,all,alternate
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,9,6,0.80779008,2942,1459,-0.036298785,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.24594186,CSI 300,all,alternate
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,9,6,2.4849168,2938,1451,-0.054358707,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.24199344,CSI 300,all,alternate
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.53538491,1505,746,-0.00926382,THIN,2024-09-25 2024-10-14 2024-10-21,0.50647824,CSI 300,up,alternate
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,3,1,-1.4581226,1503,751,-0.0011138406,THIN,2024-09-25 2024-10-14 2024-10-21,0.500499,CSI 300,up,alternate
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,3,2,0.084044794,1502,742,-0.044812227,THIN,2024-09-25 2024-10-14 2024-10-21,0.49101241,CSI 300,up,alternate
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,6,5,0.8364317,1441,715,-0.017280896,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.10583759,CSI 300,flat or down,alternate
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,6,5,0.91825282,1439,708,-0.082506636,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.10206115,CSI 300,flat or down,alternate
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,6,4,2.9451807,1436,709,-0.054358707,THIN,2015-07-10 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.33207348,CSI 300,flat or down,alternate
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,40,17,-0.38181066,2946,1461,-0.011382769,,,,CSI 300,all,alternate
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,40,23,0.33637607,2942,1459,-0.036298785,,,,CSI 300,all,alternate
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,40,22,0.12308953,2938,1451,-0.054358707,,,,CSI 300,all,alternate
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,11,5,-0.43118838,1505,746,-0.00926382,,,,CSI 300,up,alternate
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,11,5,-1.3252972,1503,751,-0.0011138406,,,,CSI 300,up,alternate
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,11,4,-1.4211652,1502,742,-0.044812227,,,,CSI 300,up,alternate
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,29,12,-0.33243295,1441,715,-0.017280896,,,,CSI 300,flat or down,alternate
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,29,18,0.3830627,1439,708,-0.082506636,,,,CSI 300,flat or down,alternate
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,29,18,0.51427057,1436,709,-0.054358707,,,,CSI 300,flat or down,alternate
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,5,4,1.4138801,2946,1461,-0.011382769,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18244983,CSI 300,all,alternate
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,5,4,2.6870289,2942,1459,-0.036298785,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18244302,CSI 300,all,alternate
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,2.445505,2938,1451,-0.054358707,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.48851374,CSI 300,all,alternate
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,0,0,,1505,746,-0.00926382,,,,CSI 300,up,alternate
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,0,0,,1503,751,-0.0011138406,,,,CSI 300,up,alternate
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,0,0,,1502,742,-0.044812227,,,,CSI 300,up,alternate
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,5,4,1.4138801,1441,715,-0.017280896,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18276543,CSI 300,flat or down,alternate
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,5,4,2.6870289,1439,708,-0.082506636,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.17767007,CSI 300,flat or down,alternate
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,2.445505,1436,709,-0.054358707,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.48824984,CSI 300,flat or down,alternate
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,5,1.0675338,2946,1461,-0.011382769,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.10560276,CSI 300,all,alternate
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,5,1.7474095,2942,1459,-0.036298785,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.10559769,CSI 300,all,alternate
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,2.4797074,2938,1451,-0.054358707,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.33233411,CSI 300,all,alternate
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,0,0,,1505,746,-0.00926382,,,,CSI 300,up,alternate
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,0,0,,1503,751,-0.0011138406,,,,CSI 300,up,alternate
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,0,0,,1502,742,-0.044812227,,,,CSI 300,up,alternate
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,5,1.0675338,1441,715,-0.017280896,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.10583759,CSI 300,flat or down,alternate
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,5,1.7474095,1439,708,-0.082506636,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.10206115,CSI 300,flat or down,alternate
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,2.4797074,1436,709,-0.054358707,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.33207348,CSI 300,flat or down,alternate
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,1,0.53998226,2946,1461,-0.011382769,THIN,2023-10-24 2025-04-08,0.74591009,CSI 300,all,alternate
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,1,1.7281243,2942,1459,-0.036298785,THIN,2023-10-24 2025-04-08,0.7459045,CSI 300,all,alternate
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,1,2.6892043,2938,1451,-0.054358707,THIN,2023-10-24 2025-04-08,0.74383585,CSI 300,all,alternate
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1505,746,-0.00926382,,,,CSI 300,up,alternate
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1503,751,-0.0011138406,,,,CSI 300,up,alternate
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1502,742,-0.044812227,,,,CSI 300,up,alternate
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,1,0.53998226,1441,715,-0.017280896,THIN,2023-10-24 2025-04-08,0.74616864,CSI 300,flat or down,alternate
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,1,1.7281243,1439,708,-0.082506636,THIN,2023-10-24 2025-04-08,0.74194447,CSI 300,flat or down,alternate
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,1,2.6892043,1436,709,-0.054358707,THIN,2023-10-24 2025-04-08,0.74369331,CSI 300,flat or down,alternate
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,88,46,0.32630672,2946,1461,-0.011382769,,,,HSCEI,all,alternate
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,88,51,0.4591987,2942,1459,-0.036298785,,,,HSCEI,all,alternate
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,88,48,0.19538009,2938,1451,-0.054358707,,,,HSCEI,all,alternate
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,35,15,-0.33243295,1360,666,-0.03170842,,,,HSCEI,up,alternate
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,35,15,-0.43996706,1358,661,-0.085265791,,,,HSCEI,up,alternate
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,35,15,-0.57611948,1355,646,-0.18967664,,,,HSCEI,up,alternate
+HSCEI,all,d0,pre-report close to D0 +0 session close (%),0,53,31,0.48356674,1523,762,0.00094317085,,,,HSCEI,flat or down,alternate
+HSCEI,all,d1,pre-report close to D0 +1 session close (%),0,53,36,0.72127304,1521,768,0.034503539,,,,HSCEI,flat or down,alternate
+HSCEI,all,d2,pre-report close to D0 +2 session close (%),0,53,33,1.381685,1520,776,0.062699749,,,,HSCEI,flat or down,alternate
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.95401169,2946,1461,-0.011382769,THIN,2023-10-24 2024-02-07 2025-04-08,0.50610984,HSCEI,all,alternate
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.30212232,2942,1459,-0.036298785,THIN,2023-10-24 2024-02-07 2025-04-08,0.50611815,HSCEI,all,alternate
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.20709736,2938,1451,-0.054358707,THIN,2023-10-24 2024-02-07 2025-04-08,0.50918947,HSCEI,all,alternate
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,0,0,,1360,666,-0.03170842,,,,HSCEI,up,alternate
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,0,0,,1358,661,-0.085265791,,,,HSCEI,up,alternate
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,0,0,,1355,646,-0.18967664,,,,HSCEI,up,alternate
+HSCEI,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.95401169,1523,762,0.00094317085,THIN,2023-10-24 2024-02-07 2025-04-08,0.49950755,HSCEI,flat or down,alternate
+HSCEI,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.30212232,1521,768,0.034503539,THIN,2023-10-24 2024-02-07 2025-04-08,0.49260379,HSCEI,flat or down,alternate
+HSCEI,cash,d2,pre-report close to D0 +2 session close (%),0,3,1,-0.20709736,1520,776,0.062699749,THIN,2023-10-24 2024-02-07 2025-04-08,0.48421286,HSCEI,flat or down,alternate
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,3,3,0.46786896,2946,1461,-0.011382769,THIN,2015-07-09 2024-10-22 2026-11-03,0.12196983,HSCEI,all,alternate
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,3,3,1.9159863,2942,1459,-0.036298785,THIN,2015-07-09 2024-10-22 2026-11-03,0.12196574,HSCEI,all,alternate
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,3,3,5.8558535,2938,1451,-0.054358707,THIN,2015-07-09 2024-10-22 2026-11-03,0.12046111,HSCEI,all,alternate
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,1,1,0.30569795,1360,666,-0.03170842,THIN,2024-10-22,0.48970588,HSCEI,up,alternate
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,1,1,1.8754689,1358,661,-0.085265791,THIN,2024-10-22,0.48674521,HSCEI,up,alternate
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,1,1,0.25311527,1355,646,-0.18967664,THIN,2024-10-22,0.47675277,HSCEI,up,alternate
+HSCEI,credit,d0,pre-report close to D0 +0 session close (%),0,2,2,1.7602745,1523,762,0.00094317085,THIN,2015-07-09 2026-11-03,0.25032841,HSCEI,flat or down,alternate
+HSCEI,credit,d1,pre-report close to D0 +1 session close (%),0,2,2,4.3397782,1521,768,0.034503539,THIN,2015-07-09 2026-11-03,0.25495528,HSCEI,flat or down,alternate
+HSCEI,credit,d2,pre-report close to D0 +2 session close (%),0,2,2,6.9636973,1520,776,0.062699749,THIN,2015-07-09 2026-11-03,0.26063712,HSCEI,flat or down,alternate
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.1407709,2946,1461,-0.011382769,THIN,2024-04-15 2024-09-02,0.25408991,HSCEI,all,alternate
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,0,-2.1624879,2942,1459,-0.036298785,THIN,2024-04-15 2024-09-02,0.2540955,HSCEI,all,alternate
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,0,-2.6616536,2938,1451,-0.054358707,THIN,2024-04-15 2024-09-02,0.25616415,HSCEI,all,alternate
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,2,0,-1.1407709,1360,666,-0.03170842,THIN,2024-04-15 2024-09-02,0.26040009,HSCEI,up,alternate
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,2,0,-2.1624879,1358,661,-0.085265791,THIN,2024-04-15 2024-09-02,0.26343048,HSCEI,up,alternate
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,2,0,-2.6616536,1355,646,-0.18967664,THIN,2024-04-15 2024-09-02,0.27378767,HSCEI,up,alternate
+HSCEI,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1523,762,0.00094317085,,,,HSCEI,flat or down,alternate
+HSCEI,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1521,768,0.034503539,,,,HSCEI,flat or down,alternate
+HSCEI,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1520,776,0.062699749,,,,HSCEI,flat or down,alternate
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,18,10,0.51901228,2946,1461,-0.011382769,,,,HSCEI,all,alternate
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,18,11,0.5137618,2942,1459,-0.036298785,,,,HSCEI,all,alternate
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,18,8,-0.20165059,2938,1451,-0.054358707,,,,HSCEI,all,alternate
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,5,1,-0.83651786,1360,666,-0.03170842,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12,0.20063251,HSCEI,up,alternate
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,5,1,-1.3107357,1358,661,-0.085265791,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12,0.20450755,HSCEI,up,alternate
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,5,2,-1.2406113,1355,646,-0.18967664,THIN,2024-04-12 2025-03-12 2026-11-05 2026-11-09 2026-11-12,0.54352578,HSCEI,up,alternate
+HSCEI,formal,d0,pre-report close to D0 +0 session close (%),0,13,9,0.72118744,1523,762,0.00094317085,,,,HSCEI,flat or down,alternate
+HSCEI,formal,d1,pre-report close to D0 +1 session close (%),0,13,10,0.61447187,1521,768,0.034503539,,,,HSCEI,flat or down,alternate
+HSCEI,formal,d2,pre-report close to D0 +2 session close (%),0,13,6,-0.07677661,1520,776,0.062699749,,,,HSCEI,flat or down,alternate
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,13,9,0.71148136,2946,1461,-0.011382769,,,,HSCEI,all,alternate
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,13,7,0.16568616,2942,1459,-0.036298785,,,,HSCEI,all,alternate
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,13,8,2.7273209,2938,1451,-0.054358707,,,,HSCEI,all,alternate
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,4,3,0.64756744,1360,666,-0.03170842,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.29721992,HSCEI,up,alternate
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,4,3,1.9629075,1358,661,-0.085265791,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.29288592,HSCEI,up,alternate
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,4,3,2.9285277,1355,646,-0.18967664,THIN,2018-11-08 2024-09-27 2025-01-23 2025-09-08,0.27846405,HSCEI,up,alternate
+HSCEI,rules,d0,pre-report close to D0 +0 session close (%),0,9,6,0.90835372,1523,762,0.00094317085,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.25455301,HSCEI,flat or down,alternate
+HSCEI,rules,d1,pre-report close to D0 +1 session close (%),0,9,4,-0.10290837,1521,768,0.034503539,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.48786677,HSCEI,flat or down,alternate
+HSCEI,rules,d2,pre-report close to D0 +2 session close (%),0,9,5,1.381685,1520,776,0.062699749,THIN,2015-07-02 2015-07-06 2015-08-05 2016-01-08 2023-08-28 2024-01-29 2024-02-06 2024-06-17 2024-07-11,0.5258893,HSCEI,flat or down,alternate
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,9,6,0.70369135,2946,1461,-0.011382769,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.24595258,HSCEI,all,alternate
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,9,6,0.80779008,2942,1459,-0.036298785,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.24594186,HSCEI,all,alternate
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,9,6,2.4849168,2938,1451,-0.054358707,THIN,2015-07-10 2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03 2025-05-08 2026-11-02 2026-11-04,0.24199344,HSCEI,all,alternate
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,5,2,-0.53538491,1360,666,-0.03170842,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03,0.51929602,HSCEI,up,alternate
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,5,2,-1.4581226,1358,661,-0.085265791,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03,0.52484108,HSCEI,up,alternate
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,5,2,-0.57611948,1355,646,-0.18967664,THIN,2024-09-25 2024-10-14 2024-10-21 2025-01-02 2025-01-03,0.54352578,HSCEI,up,alternate
+HSCEI,tools,d0,pre-report close to D0 +0 session close (%),0,4,4,1.0725325,1523,762,0.00094317085,THIN,2015-07-10 2025-05-08 2026-11-02 2026-11-04,0.062664311,HSCEI,flat or down,alternate
+HSCEI,tools,d1,pre-report close to D0 +1 session close (%),0,4,4,2.9494527,1521,768,0.034503539,THIN,2015-07-10 2025-05-08 2026-11-02 2026-11-04,0.065002195,HSCEI,flat or down,alternate
+HSCEI,tools,d2,pre-report close to D0 +2 session close (%),0,4,4,3.6256225,1520,776,0.062699749,THIN,2015-07-10 2025-05-08 2026-11-02 2026-11-04,0.067931708,HSCEI,flat or down,alternate
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,40,17,-0.38181066,2946,1461,-0.011382769,,,,HSCEI,all,alternate
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,40,23,0.33637607,2942,1459,-0.036298785,,,,HSCEI,all,alternate
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,40,22,0.12308953,2938,1451,-0.054358707,,,,HSCEI,all,alternate
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,18,8,-0.38181066,1360,666,-0.03170842,,,,HSCEI,up,alternate
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,18,8,-0.26788493,1358,661,-0.085265791,,,,HSCEI,up,alternate
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,18,7,-0.58484588,1355,646,-0.18967664,,,,HSCEI,up,alternate
+HSCEI,words,d0,pre-report close to D0 +0 session close (%),0,22,9,-0.35070364,1523,762,0.00094317085,,,,HSCEI,flat or down,alternate
+HSCEI,words,d1,pre-report close to D0 +1 session close (%),0,22,15,0.57936718,1521,768,0.034503539,,,,HSCEI,flat or down,alternate
+HSCEI,words,d2,pre-report close to D0 +2 session close (%),0,22,15,1.1832198,1520,776,0.062699749,,,,HSCEI,flat or down,alternate
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,5,4,1.4138801,2946,1461,-0.011382769,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18244983,HSCEI,all,alternate
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,5,4,2.6870289,2942,1459,-0.036298785,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.18244302,HSCEI,all,alternate
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,5,3,2.445505,2938,1451,-0.054358707,THIN,2025-04-09 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.48851374,HSCEI,all,alternate
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,1,1,3.8657991,1360,666,-0.03170842,THIN,2026-11-05,0.48970588,HSCEI,up,alternate
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,1,1,2.6870289,1358,661,-0.085265791,THIN,2026-11-05,0.48674521,HSCEI,up,alternate
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,1,1,2.5139099,1355,646,-0.18967664,THIN,2026-11-05,0.47675277,HSCEI,up,alternate
+HSCEI,role only,d0,pre-report close to D0 +0 session close (%),0,4,3,1.0675338,1523,762,0.00094317085,THIN,2025-04-09 2026-11-27 2026-12-14 2026-12-15,0.31299261,HSCEI,flat or down,alternate
+HSCEI,role only,d1,pre-report close to D0 +1 session close (%),0,4,3,1.4517483,1521,768,0.034503539,THIN,2025-04-09 2026-11-27 2026-12-14 2026-12-15,0.31993268,HSCEI,flat or down,alternate
+HSCEI,role only,d2,pre-report close to D0 +2 session close (%),0,4,2,0.92076482,1520,776,0.062699749,THIN,2025-04-09 2026-11-27 2026-12-14 2026-12-15,0.67154669,HSCEI,flat or down,alternate
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,5,1.0675338,2946,1461,-0.011382769,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.10560276,HSCEI,all,alternate
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,6,5,1.7474095,2942,1459,-0.036298785,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.10559769,HSCEI,all,alternate
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,6,4,2.4797074,2938,1451,-0.054358707,THIN,2025-04-09 2025-05-08 2026-11-05 2026-11-27 2026-12-14 2026-12-15,0.33233411,HSCEI,all,alternate
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,1,1,3.8657991,1360,666,-0.03170842,THIN,2026-11-05,0.48970588,HSCEI,up,alternate
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,1,1,2.6870289,1358,661,-0.085265791,THIN,2026-11-05,0.48674521,HSCEI,up,alternate
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,1,1,2.5139099,1355,646,-0.18967664,THIN,2026-11-05,0.47675277,HSCEI,up,alternate
+HSCEI,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,5,4,0.72118744,1523,762,0.00094317085,THIN,2025-04-09 2025-05-08 2026-11-27 2026-12-14 2026-12-15,0.18791064,HSCEI,flat or down,alternate
+HSCEI,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,5,4,0.80779008,1521,768,0.034503539,THIN,2025-04-09 2025-05-08 2026-11-27 2026-12-14 2026-12-15,0.19372449,HSCEI,flat or down,alternate
+HSCEI,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,5,3,2.445505,1520,776,0.062699749,THIN,2025-04-09 2025-05-08 2026-11-27 2026-12-14 2026-12-15,0.51973101,HSCEI,flat or down,alternate
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,1,0.53998226,2946,1461,-0.011382769,THIN,2023-10-24 2025-04-08,0.74591009,HSCEI,all,alternate
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,1,1.7281243,2942,1459,-0.036298785,THIN,2023-10-24 2025-04-08,0.7459045,HSCEI,all,alternate
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,1,2.6892043,2938,1451,-0.054358707,THIN,2023-10-24 2025-04-08,0.74383585,HSCEI,all,alternate
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1360,666,-0.03170842,,,,HSCEI,up,alternate
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1358,661,-0.085265791,,,,HSCEI,up,alternate
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1355,646,-0.18967664,,,,HSCEI,up,alternate
+HSCEI,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,1,0.53998226,1523,762,0.00094317085,THIN,2023-10-24 2025-04-08,0.74967159,HSCEI,flat or down,alternate
+HSCEI,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,1,1.7281243,1521,768,0.034503539,THIN,2023-10-24 2025-04-08,0.74504472,HSCEI,flat or down,alternate
+HSCEI,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,1,2.6892043,1520,776,0.062699749,THIN,2023-10-24 2025-04-08,0.73936288,HSCEI,flat or down,alternate
+USDCNH,all,d0,pre-report close to D0 +0 session close (%),0,86,45,0.011265293,3104,1570,0.0021383652,,,,CSI 300,all,primary
+USDCNH,all,d1,pre-report close to D0 +1 session close (%),0,85,40,-0.0022419325,3100,1590,0.008893036,,,,CSI 300,all,primary
+USDCNH,all,d2,pre-report close to D0 +2 session close (%),0,85,41,-0.012244004,3096,1558,0.002823054,,,,CSI 300,all,primary
+USDCNH,all,d0,pre-report close to D0 +0 session close (%),0,20,12,0.054890692,1593,781,-0.0047806971,,,,CSI 300,up,primary
+USDCNH,all,d1,pre-report close to D0 +1 session close (%),0,20,11,0.076617538,1592,816,0.0070962747,,,,CSI 300,up,primary
+USDCNH,all,d2,pre-report close to D0 +2 session close (%),0,20,11,0.020597919,1591,803,0.0037839027,,,,CSI 300,up,primary
+USDCNH,all,d0,pre-report close to D0 +0 session close (%),0,66,33,0.0029185347,1511,789,0.0096449855,,,,CSI 300,flat or down,primary
+USDCNH,all,d1,pre-report close to D0 +1 session close (%),0,65,29,-0.046347821,1508,774,0.011110264,,,,CSI 300,flat or down,primary
+USDCNH,all,d2,pre-report close to D0 +2 session close (%),0,65,30,-0.013218495,1505,755,0.0017534603,,,,CSI 300,flat or down,primary
+USDCNH,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.22657971,3104,1570,0.0021383652,THIN,2023-10-23 2024-02-06 2025-04-07,0.49130194,CSI 300,all,primary
+USDCNH,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.097642454,3100,1590,0.008893036,THIN,2023-10-23 2024-02-06 2025-04-07,0.48064946,CSI 300,all,primary
+USDCNH,cash,d2,pre-report close to D0 +2 session close (%),0,3,2,0.053915052,3096,1558,0.002823054,THIN,2023-10-23 2024-02-06 2025-04-07,0.50484489,CSI 300,all,primary
+USDCNH,cash,d0,pre-report close to D0 +0 session close (%),0,0,0,,1593,781,-0.0047806971,,,,CSI 300,up,primary
+USDCNH,cash,d1,pre-report close to D0 +1 session close (%),0,0,0,,1592,816,0.0070962747,,,,CSI 300,up,primary
+USDCNH,cash,d2,pre-report close to D0 +2 session close (%),0,0,0,,1591,803,0.0037839027,,,,CSI 300,up,primary
+USDCNH,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.22657971,1511,789,0.0096449855,THIN,2023-10-23 2024-02-06 2025-04-07,0.46676567,CSI 300,flat or down,primary
+USDCNH,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.097642454,1508,774,0.011110264,THIN,2023-10-23 2024-02-06 2025-04-07,0.48011077,CSI 300,flat or down,primary
+USDCNH,cash,d2,pre-report close to D0 +2 session close (%),0,3,2,0.053915052,1505,755,0.0017534603,THIN,2023-10-23 2024-02-06 2025-04-07,0.50249169,CSI 300,flat or down,primary
+USDCNH,credit,d0,pre-report close to D0 +0 session close (%),0,3,3,0.2593396,3104,1570,0.0021383652,THIN,2015-07-08 2024-10-21 2026-11-03,0.12939986,CSI 300,all,primary
+USDCNH,credit,d1,pre-report close to D0 +1 session close (%),0,3,2,0.24458843,3100,1590,0.008893036,THIN,2015-07-08 2024-10-21 2026-11-03,0.51935054,CSI 300,all,primary
+USDCNH,credit,d2,pre-report close to D0 +2 session close (%),0,3,2,0.25287718,3096,1558,0.002823054,THIN,2015-07-08 2024-10-21 2026-11-03,0.50484489,CSI 300,all,primary
+USDCNH,credit,d0,pre-report close to D0 +0 session close (%),0,1,1,0.2593396,1593,781,-0.0047806971,THIN,2024-10-21,0.49026993,CSI 300,up,primary
+USDCNH,credit,d1,pre-report close to D0 +1 session close (%),0,1,1,0.24458843,1592,816,0.0070962747,THIN,2024-10-21,0.51256281,CSI 300,up,primary
+USDCNH,credit,d2,pre-report close to D0 +2 session close (%),0,1,1,0.25287718,1591,803,0.0037839027,THIN,2024-10-21,0.50471402,CSI 300,up,primary
+USDCNH,credit,d0,pre-report close to D0 +0 session close (%),0,2,2,0.1774469,1511,789,0.0096449855,THIN,2015-07-08 2026-11-03,0.27266229,CSI 300,flat or down,primary
+USDCNH,credit,d1,pre-report close to D0 +1 session close (%),0,2,1,0.15314539,1508,774,0.011110264,THIN,2015-07-08 2026-11-03,0.7365615,CSI 300,flat or down,primary
+USDCNH,credit,d2,pre-report close to D0 +2 session close (%),0,2,1,0.09383879,1505,755,0.0017534603,THIN,2015-07-08 2026-11-03,0.74833611,CSI 300,flat or down,primary
+USDCNH,disclosure,d0,pre-report close to D0 +0 session close (%),0,1,1,0.36623115,3104,1570,0.0021383652,THIN,2024-09-02,0.50579897,CSI 300,all,primary
+USDCNH,disclosure,d1,pre-report close to D0 +1 session close (%),0,1,1,0.41756274,3100,1590,0.008893036,THIN,2024-09-02,0.51290323,CSI 300,all,primary
+USDCNH,disclosure,d2,pre-report close to D0 +2 session close (%),0,1,1,0.31236118,3096,1558,0.002823054,THIN,2024-09-02,0.50322997,CSI 300,all,primary
+USDCNH,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1593,781,-0.0047806971,,,,CSI 300,up,primary
+USDCNH,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1592,816,0.0070962747,,,,CSI 300,up,primary
+USDCNH,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1591,803,0.0037839027,,,,CSI 300,up,primary
+USDCNH,disclosure,d0,pre-report close to D0 +0 session close (%),0,1,1,0.36623115,1511,789,0.0096449855,THIN,2024-09-02,0.52217075,CSI 300,flat or down,primary
+USDCNH,disclosure,d1,pre-report close to D0 +1 session close (%),0,1,1,0.41756274,1508,774,0.011110264,THIN,2024-09-02,0.5132626,CSI 300,flat or down,primary
+USDCNH,disclosure,d2,pre-report close to D0 +2 session close (%),0,1,1,0.31236118,1505,755,0.0017534603,THIN,2024-09-02,0.50166113,CSI 300,flat or down,primary
+USDCNH,formal,d0,pre-report close to D0 +0 session close (%),0,18,9,0.0061545379,3104,1570,0.0021383652,,,,CSI 300,all,primary
+USDCNH,formal,d1,pre-report close to D0 +1 session close (%),0,17,10,0.024453888,3100,1590,0.008893036,,,,CSI 300,all,primary
+USDCNH,formal,d2,pre-report close to D0 +2 session close (%),0,17,8,-0.050214825,3096,1558,0.002823054,,,,CSI 300,all,primary
+USDCNH,formal,d0,pre-report close to D0 +0 session close (%),0,4,2,0.059564647,1593,781,-0.0047806971,THIN,2024-07-22 2025-03-11 2026-03-13 2026-12-18,0.67276475,CSI 300,up,primary
+USDCNH,formal,d1,pre-report close to D0 +1 session close (%),0,4,2,-0.0085347744,1592,816,0.0070962747,THIN,2024-07-22 2025-03-11 2026-03-13 2026-12-18,0.66842308,CSI 300,up,primary
+USDCNH,formal,d2,pre-report close to D0 +2 session close (%),0,4,1,-0.13862585,1591,803,0.0037839027,THIN,2024-07-22 2025-03-11 2026-03-13 2026-12-18,0.30546252,CSI 300,up,primary
+USDCNH,formal,d0,pre-report close to D0 +0 session close (%),0,14,7,0.0061545379,1511,789,0.0096449855,,,,CSI 300,flat or down,primary
+USDCNH,formal,d1,pre-report close to D0 +1 session close (%),0,13,8,0.024453888,1508,774,0.011110264,,,,CSI 300,flat or down,primary
+USDCNH,formal,d2,pre-report close to D0 +2 session close (%),0,13,7,0.044136286,1505,755,0.0017534603,,,,CSI 300,flat or down,primary
+USDCNH,rules,d0,pre-report close to D0 +0 session close (%),0,13,6,-0.016558926,3104,1570,0.0021383652,,,,CSI 300,all,primary
+USDCNH,rules,d1,pre-report close to D0 +1 session close (%),0,13,4,-0.07249739,3100,1590,0.008893036,,,,CSI 300,all,primary
+USDCNH,rules,d2,pre-report close to D0 +2 session close (%),0,13,4,-0.037833119,3096,1558,0.002823054,,,,CSI 300,all,primary
+USDCNH,rules,d0,pre-report close to D0 +0 session close (%),0,2,0,-0.50331778,1593,781,-0.0047806971,THIN,2024-09-26 2025-09-05,0.25982474,CSI 300,up,primary
+USDCNH,rules,d1,pre-report close to D0 +1 session close (%),0,2,0,-0.46545801,1592,816,0.0070962747,THIN,2024-09-26 2025-09-05,0.23759501,CSI 300,up,primary
+USDCNH,rules,d2,pre-report close to D0 +2 session close (%),0,2,0,-0.2759287,1591,803,0.0037839027,THIN,2024-09-26 2025-09-05,0.24530821,CSI 300,up,primary
+USDCNH,rules,d0,pre-report close to D0 +0 session close (%),0,11,6,0.011966216,1511,789,0.0096449855,,,,CSI 300,flat or down,primary
+USDCNH,rules,d1,pre-report close to D0 +1 session close (%),0,11,4,-0.03151019,1508,774,0.011110264,,,,CSI 300,flat or down,primary
+USDCNH,rules,d2,pre-report close to D0 +2 session close (%),0,11,4,-0.013218495,1505,755,0.0017534603,,,,CSI 300,flat or down,primary
+USDCNH,tools,d0,pre-report close to D0 +0 session close (%),0,9,4,-0.076520139,3104,1570,0.0021383652,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.48573166,CSI 300,all,primary
+USDCNH,tools,d1,pre-report close to D0 +1 session close (%),0,9,4,-0.0022419325,3100,1590,0.008893036,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.46827415,CSI 300,all,primary
+USDCNH,tools,d2,pre-report close to D0 +2 session close (%),0,9,6,0.039288845,3096,1558,0.002823054,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.26030616,CSI 300,all,primary
+USDCNH,tools,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.15690155,1593,781,-0.0047806971,THIN,2024-10-10 2024-10-18 2024-12-31,0.51459326,CSI 300,up,primary
+USDCNH,tools,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.0022419325,1592,816,0.0070962747,THIN,2024-10-10 2024-10-18 2024-12-31,0.48115974,CSI 300,up,primary
+USDCNH,tools,d2,pre-report close to D0 +2 session close (%),0,3,2,0.025938801,1591,803,0.0037839027,THIN,2024-10-10 2024-10-18 2024-12-31,0.50707082,CSI 300,up,primary
+USDCNH,tools,d0,pre-report close to D0 +0 session close (%),0,6,3,-0.01778983,1511,789,0.0096449855,THIN,2015-07-09 2024-09-24 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.61381447,CSI 300,flat or down,primary
+USDCNH,tools,d1,pre-report close to D0 +1 session close (%),0,6,3,0.093991335,1508,774,0.011110264,THIN,2015-07-09 2024-09-24 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.63106471,CSI 300,flat or down,primary
+USDCNH,tools,d2,pre-report close to D0 +2 session close (%),0,6,4,0.084250422,1505,755,0.0017534603,THIN,2015-07-09 2024-09-24 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.34686977,CSI 300,flat or down,primary
+USDCNH,words,d0,pre-report close to D0 +0 session close (%),0,39,21,0.010564371,3104,1570,0.0021383652,,,,CSI 300,all,primary
+USDCNH,words,d1,pre-report close to D0 +1 session close (%),0,39,18,-0.046347821,3100,1590,0.008893036,,,,CSI 300,all,primary
+USDCNH,words,d2,pre-report close to D0 +2 session close (%),0,39,18,-0.017966321,3096,1558,0.002823054,,,,CSI 300,all,primary
+USDCNH,words,d0,pre-report close to D0 +0 session close (%),0,10,8,0.094417813,1593,781,-0.0047806971,THIN,2020-07-30 2023-07-31 2024-03-13 2024-09-27 2024-10-08 2024-11-11 2025-02-21 2025-03-17 2025-07-02 2026-01-30,0.048171978,CSI 300,up,primary
+USDCNH,words,d1,pre-report close to D0 +1 session close (%),0,10,7,0.231949,1592,816,0.0070962747,THIN,2020-07-30 2023-07-31 2024-03-13 2024-09-27 2024-10-08 2024-11-11 2025-02-21 2025-03-17 2025-07-02 2026-01-30,0.19326199,CSI 300,up,primary
+USDCNH,words,d2,pre-report close to D0 +2 session close (%),0,10,7,0.19992536,1591,803,0.0037839027,THIN,2020-07-30 2023-07-31 2024-03-13 2024-09-27 2024-10-08 2024-11-11 2025-02-21 2025-03-17 2025-07-02 2026-01-30,0.17971829,CSI 300,up,primary
+USDCNH,words,d0,pre-report close to D0 +0 session close (%),0,29,13,-0.031026346,1511,789,0.0096449855,,,,CSI 300,flat or down,primary
+USDCNH,words,d1,pre-report close to D0 +1 session close (%),0,29,11,-0.05748664,1508,774,0.011110264,,,,CSI 300,flat or down,primary
+USDCNH,words,d2,pre-report close to D0 +2 session close (%),0,29,11,-0.047801006,1505,755,0.0017534603,,,,CSI 300,flat or down,primary
+USDCNH,role only,d0,pre-report close to D0 +0 session close (%),0,5,2,-0.061124248,3104,1570,0.0021383652,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-24,0.48912791,CSI 300,all,primary
+USDCNH,role only,d1,pre-report close to D0 +1 session close (%),0,4,2,0.013606225,3100,1590,0.008893036,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14,0.6678998,CSI 300,all,primary
+USDCNH,role only,d2,pre-report close to D0 +2 session close (%),0,4,2,0.013941207,3096,1558,0.002823054,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14,0.68263946,CSI 300,all,primary
+USDCNH,role only,d0,pre-report close to D0 +0 session close (%),0,0,0,,1593,781,-0.0047806971,,,,CSI 300,up,primary
+USDCNH,role only,d1,pre-report close to D0 +1 session close (%),0,0,0,,1592,816,0.0070962747,,,,CSI 300,up,primary
+USDCNH,role only,d2,pre-report close to D0 +2 session close (%),0,0,0,,1591,803,0.0037839027,,,,CSI 300,up,primary
+USDCNH,role only,d0,pre-report close to D0 +0 session close (%),0,5,2,-0.061124248,1511,789,0.0096449855,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-24,0.4584843,CSI 300,flat or down,primary
+USDCNH,role only,d1,pre-report close to D0 +1 session close (%),0,4,2,0.013606225,1508,774,0.011110264,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14,0.66734701,CSI 300,flat or down,primary
+USDCNH,role only,d2,pre-report close to D0 +2 session close (%),0,4,2,0.013941207,1505,755,0.0017534603,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14,0.68500418,CSI 300,flat or down,primary
+USDCNH,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,3,0.068477245,3104,1570,0.0021383652,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-24,0.64531486,CSI 300,all,primary
+USDCNH,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,5,3,0.028863408,3100,1590,0.008893036,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14,0.52418281,CSI 300,all,primary
+USDCNH,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,5,3,0.078097238,3096,1558,0.002823054,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14,0.50605603,CSI 300,all,primary
+USDCNH,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,0,0,,1593,781,-0.0047806971,,,,CSI 300,up,primary
+USDCNH,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,0,0,,1592,816,0.0070962747,,,,CSI 300,up,primary
+USDCNH,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,0,0,,1591,803,0.0037839027,,,,CSI 300,up,primary
+USDCNH,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,3,0.068477245,1511,789,0.0096449855,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-24,0.61381447,CSI 300,flat or down,primary
+USDCNH,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,5,3,0.028863408,1508,774,0.011110264,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14,0.52485571,CSI 300,flat or down,primary
+USDCNH,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,5,3,0.078097238,1505,755,0.0017534603,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14,0.5031146,CSI 300,flat or down,primary
+USDCNH,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,1,0.21837419,3104,1570,0.0021383652,THIN,2023-10-23 2025-04-07,0.7441674,CSI 300,all,primary
+USDCNH,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,1,0.80199301,3100,1590,0.008893036,THIN,2023-10-23 2025-04-07,0.73693028,CSI 300,all,primary
+USDCNH,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,2,0.37314901,3096,1558,0.002823054,THIN,2023-10-23 2025-04-07,0.25324041,CSI 300,all,primary
+USDCNH,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1593,781,-0.0047806971,,,,CSI 300,up,primary
+USDCNH,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1592,816,0.0070962747,,,,CSI 300,up,primary
+USDCNH,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1591,803,0.0037839027,,,,CSI 300,up,primary
+USDCNH,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,1,0.21837419,1511,789,0.0096449855,THIN,2023-10-23 2025-04-07,0.72733771,CSI 300,flat or down,primary
+USDCNH,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,1,0.80199301,1508,774,0.011110264,THIN,2023-10-23 2025-04-07,0.7365615,CSI 300,flat or down,primary
+USDCNH,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,2,0.37314901,1505,755,0.0017534603,THIN,2023-10-23 2025-04-07,0.25166389,CSI 300,flat or down,primary
+USDCNH,all,d0,pre-report close to D0 +0 session close (%),0,86,45,0.011265293,3104,1570,0.0021383652,,,,HSCEI,all,primary
+USDCNH,all,d1,pre-report close to D0 +1 session close (%),0,85,40,-0.0022419325,3100,1590,0.008893036,,,,HSCEI,all,primary
+USDCNH,all,d2,pre-report close to D0 +2 session close (%),0,85,41,-0.012244004,3096,1558,0.002823054,,,,HSCEI,all,primary
+USDCNH,all,d0,pre-report close to D0 +0 session close (%),0,35,21,0.049067847,1433,722,0.0014819228,,,,HSCEI,up,primary
+USDCNH,all,d1,pre-report close to D0 +1 session close (%),0,34,19,0.05593994,1431,729,0.0051867297,,,,HSCEI,up,primary
+USDCNH,all,d2,pre-report close to D0 +2 session close (%),0,34,18,0.037547111,1429,716,0.0011788769,,,,HSCEI,up,primary
+USDCNH,all,d0,pre-report close to D0 +0 session close (%),0,51,24,-0.017741738,1605,813,0.0026614227,,,,HSCEI,flat or down,primary
+USDCNH,all,d1,pre-report close to D0 +1 session close (%),0,51,21,-0.065249024,1603,820,0.0084707477,,,,HSCEI,flat or down,primary
+USDCNH,all,d2,pre-report close to D0 +2 session close (%),0,51,23,-0.013218495,1601,802,0.0010824452,,,,HSCEI,flat or down,primary
+USDCNH,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.22657971,3104,1570,0.0021383652,THIN,2023-10-23 2024-02-06 2025-04-07,0.49130194,HSCEI,all,primary
+USDCNH,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.097642454,3100,1590,0.008893036,THIN,2023-10-23 2024-02-06 2025-04-07,0.48064946,HSCEI,all,primary
+USDCNH,cash,d2,pre-report close to D0 +2 session close (%),0,3,2,0.053915052,3096,1558,0.002823054,THIN,2023-10-23 2024-02-06 2025-04-07,0.50484489,HSCEI,all,primary
+USDCNH,cash,d0,pre-report close to D0 +0 session close (%),0,0,0,,1433,722,0.0014819228,,,,HSCEI,up,primary
+USDCNH,cash,d1,pre-report close to D0 +1 session close (%),0,0,0,,1431,729,0.0051867297,,,,HSCEI,up,primary
+USDCNH,cash,d2,pre-report close to D0 +2 session close (%),0,0,0,,1429,716,0.0011788769,,,,HSCEI,up,primary
+USDCNH,cash,d0,pre-report close to D0 +0 session close (%),0,3,1,-0.22657971,1605,813,0.0026614227,THIN,2023-10-23 2024-02-06 2025-04-07,0.49018748,HSCEI,flat or down,primary
+USDCNH,cash,d1,pre-report close to D0 +1 session close (%),0,3,1,-0.097642454,1603,820,0.0084707477,THIN,2023-10-23 2024-02-06 2025-04-07,0.48269178,HSCEI,flat or down,primary
+USDCNH,cash,d2,pre-report close to D0 +2 session close (%),0,3,2,0.053915052,1601,802,0.0010824452,THIN,2023-10-23 2024-02-06 2025-04-07,0.50140537,HSCEI,flat or down,primary
+USDCNH,credit,d0,pre-report close to D0 +0 session close (%),0,3,3,0.2593396,3104,1570,0.0021383652,THIN,2015-07-08 2024-10-21 2026-11-03,0.12939986,HSCEI,all,primary
+USDCNH,credit,d1,pre-report close to D0 +1 session close (%),0,3,2,0.24458843,3100,1590,0.008893036,THIN,2015-07-08 2024-10-21 2026-11-03,0.51935054,HSCEI,all,primary
+USDCNH,credit,d2,pre-report close to D0 +2 session close (%),0,3,2,0.25287718,3096,1558,0.002823054,THIN,2015-07-08 2024-10-21 2026-11-03,0.50484489,HSCEI,all,primary
+USDCNH,credit,d0,pre-report close to D0 +0 session close (%),0,1,1,0.2593396,1433,722,0.0014819228,THIN,2024-10-21,0.5038381,HSCEI,up,primary
+USDCNH,credit,d1,pre-report close to D0 +1 session close (%),0,1,1,0.24458843,1431,729,0.0051867297,THIN,2024-10-21,0.50943396,HSCEI,up,primary
+USDCNH,credit,d2,pre-report close to D0 +2 session close (%),0,1,1,0.25287718,1429,716,0.0011788769,THIN,2024-10-21,0.50104969,HSCEI,up,primary
+USDCNH,credit,d0,pre-report close to D0 +0 session close (%),0,2,2,0.1774469,1605,813,0.0026614227,THIN,2015-07-08 2026-11-03,0.25658485,HSCEI,flat or down,primary
+USDCNH,credit,d1,pre-report close to D0 +1 session close (%),0,2,1,0.15314539,1603,820,0.0084707477,THIN,2015-07-08 2026-11-03,0.73832595,HSCEI,flat or down,primary
+USDCNH,credit,d2,pre-report close to D0 +2 session close (%),0,2,1,0.09383879,1601,802,0.0010824452,THIN,2015-07-08 2026-11-03,0.74906221,HSCEI,flat or down,primary
+USDCNH,disclosure,d0,pre-report close to D0 +0 session close (%),0,1,1,0.36623115,3104,1570,0.0021383652,THIN,2024-09-02,0.50579897,HSCEI,all,primary
+USDCNH,disclosure,d1,pre-report close to D0 +1 session close (%),0,1,1,0.41756274,3100,1590,0.008893036,THIN,2024-09-02,0.51290323,HSCEI,all,primary
+USDCNH,disclosure,d2,pre-report close to D0 +2 session close (%),0,1,1,0.31236118,3096,1558,0.002823054,THIN,2024-09-02,0.50322997,HSCEI,all,primary
+USDCNH,disclosure,d0,pre-report close to D0 +0 session close (%),0,1,1,0.36623115,1433,722,0.0014819228,THIN,2024-09-02,0.5038381,HSCEI,up,primary
+USDCNH,disclosure,d1,pre-report close to D0 +1 session close (%),0,1,1,0.41756274,1431,729,0.0051867297,THIN,2024-09-02,0.50943396,HSCEI,up,primary
+USDCNH,disclosure,d2,pre-report close to D0 +2 session close (%),0,1,1,0.31236118,1429,716,0.0011788769,THIN,2024-09-02,0.50104969,HSCEI,up,primary
+USDCNH,disclosure,d0,pre-report close to D0 +0 session close (%),0,0,0,,1605,813,0.0026614227,,,,HSCEI,flat or down,primary
+USDCNH,disclosure,d1,pre-report close to D0 +1 session close (%),0,0,0,,1603,820,0.0084707477,,,,HSCEI,flat or down,primary
+USDCNH,disclosure,d2,pre-report close to D0 +2 session close (%),0,0,0,,1601,802,0.0010824452,,,,HSCEI,flat or down,primary
+USDCNH,formal,d0,pre-report close to D0 +0 session close (%),0,18,9,0.0061545379,3104,1570,0.0021383652,,,,HSCEI,all,primary
+USDCNH,formal,d1,pre-report close to D0 +1 session close (%),0,17,10,0.024453888,3100,1590,0.008893036,,,,HSCEI,all,primary
+USDCNH,formal,d2,pre-report close to D0 +2 session close (%),0,17,8,-0.050214825,3096,1558,0.002823054,,,,HSCEI,all,primary
+USDCNH,formal,d0,pre-report close to D0 +0 session close (%),0,6,2,-0.063178762,1433,722,0.0014819228,THIN,2024-04-12 2025-03-11 2026-11-05 2026-11-06 2026-11-12 2026-12-24,0.33658146,HSCEI,up,primary
+USDCNH,formal,d1,pre-report close to D0 +1 session close (%),0,5,3,0.012883975,1431,729,0.0051867297,THIN,2024-04-12 2025-03-11 2026-11-05 2026-11-06 2026-11-12,0.51768448,HSCEI,up,primary
+USDCNH,formal,d2,pre-report close to D0 +2 session close (%),0,5,2,-0.050214825,1429,716,0.0011788769,THIN,2024-04-12 2025-03-11 2026-11-05 2026-11-06 2026-11-12,0.49803185,HSCEI,up,primary
+USDCNH,formal,d0,pre-report close to D0 +0 session close (%),0,12,7,0.070296483,1605,813,0.0026614227,,,,HSCEI,flat or down,primary
+USDCNH,formal,d1,pre-report close to D0 +1 session close (%),0,12,7,0.026658648,1603,820,0.0084707477,,,,HSCEI,flat or down,primary
+USDCNH,formal,d2,pre-report close to D0 +2 session close (%),0,12,6,-0.023955276,1601,802,0.0010824452,,,,HSCEI,flat or down,primary
+USDCNH,rules,d0,pre-report close to D0 +0 session close (%),0,13,6,-0.016558926,3104,1570,0.0021383652,,,,HSCEI,all,primary
+USDCNH,rules,d1,pre-report close to D0 +1 session close (%),0,13,4,-0.07249739,3100,1590,0.008893036,,,,HSCEI,all,primary
+USDCNH,rules,d2,pre-report close to D0 +2 session close (%),0,13,4,-0.037833119,3096,1558,0.002823054,,,,HSCEI,all,primary
+USDCNH,rules,d0,pre-report close to D0 +0 session close (%),0,4,2,0.032049864,1433,722,0.0014819228,THIN,2018-11-08 2024-09-26 2025-01-22 2025-09-05,0.68172086,HSCEI,up,primary
+USDCNH,rules,d1,pre-report close to D0 +1 session close (%),0,4,2,0.040998379,1431,729,0.0051867297,THIN,2018-11-08 2024-09-26 2025-01-22 2025-09-05,0.67321726,HSCEI,up,primary
+USDCNH,rules,d2,pre-report close to D0 +2 session close (%),0,4,1,-0.24778813,1429,716,0.0011788769,THIN,2018-11-08 2024-09-26 2025-01-22 2025-09-05,0.31092713,HSCEI,up,primary
+USDCNH,rules,d0,pre-report close to D0 +0 session close (%),0,9,4,-0.016558926,1605,813,0.0026614227,THIN,2015-07-01 2015-07-06 2015-08-04 2016-01-07 2023-08-28 2024-01-29 2024-02-05 2024-06-17 2024-07-10,0.48390408,HSCEI,flat or down,primary
+USDCNH,rules,d1,pre-report close to D0 +1 session close (%),0,9,2,-0.07249739,1603,820,0.0084707477,THIN,2015-07-01 2015-07-06 2015-08-04 2016-01-07 2023-08-28 2024-01-29 2024-02-05 2024-06-17 2024-07-10,0.078999453,HSCEI,flat or down,primary
+USDCNH,rules,d2,pre-report close to D0 +2 session close (%),0,9,3,-0.013218495,1601,802,0.0010824452,THIN,2015-07-01 2015-07-06 2015-08-04 2016-01-07 2023-08-28 2024-01-29 2024-02-05 2024-06-17 2024-07-10,0.25206516,HSCEI,flat or down,primary
+USDCNH,tools,d0,pre-report close to D0 +0 session close (%),0,9,4,-0.076520139,3104,1570,0.0021383652,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.48573166,HSCEI,all,primary
+USDCNH,tools,d1,pre-report close to D0 +1 session close (%),0,9,4,-0.0022419325,3100,1590,0.008893036,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.46827415,HSCEI,all,primary
+USDCNH,tools,d2,pre-report close to D0 +2 session close (%),0,9,6,0.039288845,3096,1558,0.002823054,THIN,2015-07-09 2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02 2025-05-07 2026-11-02 2026-11-04,0.26030616,HSCEI,all,primary
+USDCNH,tools,d0,pre-report close to D0 +0 session close (%),0,5,2,-0.15690155,1433,722,0.0014819228,THIN,2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02,0.49280384,HSCEI,up,primary
+USDCNH,tools,d1,pre-report close to D0 +1 session close (%),0,5,2,-0.0022419325,1431,729,0.0051867297,THIN,2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02,0.48231552,HSCEI,up,primary
+USDCNH,tools,d2,pre-report close to D0 +2 session close (%),0,5,3,0.025938801,1429,716,0.0011788769,THIN,2024-09-24 2024-10-10 2024-10-18 2024-12-31 2025-01-02,0.50196815,HSCEI,up,primary
+USDCNH,tools,d0,pre-report close to D0 +0 session close (%),0,4,2,-0.01778983,1605,813,0.0026614227,THIN,2015-07-09 2025-05-07 2026-11-02 2026-11-04,0.67762328,HSCEI,flat or down,primary
+USDCNH,tools,d1,pre-report close to D0 +1 session close (%),0,4,2,0.093991335,1603,820,0.0084707477,THIN,2015-07-09 2025-05-07 2026-11-02 2026-11-04,0.66999205,HSCEI,flat or down,primary
+USDCNH,tools,d2,pre-report close to D0 +2 session close (%),0,4,3,0.17239436,1601,802,0.0010824452,THIN,2015-07-09 2025-05-07 2026-11-02 2026-11-04,0.31390669,HSCEI,flat or down,primary
+USDCNH,words,d0,pre-report close to D0 +0 session close (%),0,39,21,0.010564371,3104,1570,0.0021383652,,,,HSCEI,all,primary
+USDCNH,words,d1,pre-report close to D0 +1 session close (%),0,39,18,-0.046347821,3100,1590,0.008893036,,,,HSCEI,all,primary
+USDCNH,words,d2,pre-report close to D0 +2 session close (%),0,39,18,-0.017966321,3096,1558,0.002823054,,,,HSCEI,all,primary
+USDCNH,words,d0,pre-report close to D0 +0 session close (%),0,18,13,0.074145285,1433,722,0.0014819228,,,,HSCEI,up,primary
+USDCNH,words,d1,pre-report close to D0 +1 session close (%),0,18,10,0.077363803,1431,729,0.0051867297,,,,HSCEI,up,primary
+USDCNH,words,d2,pre-report close to D0 +2 session close (%),0,18,10,0.088026956,1429,716,0.0011788769,,,,HSCEI,up,primary
+USDCNH,words,d0,pre-report close to D0 +0 session close (%),0,21,8,-0.063123514,1605,813,0.0026614227,,,,HSCEI,flat or down,primary
+USDCNH,words,d1,pre-report close to D0 +1 session close (%),0,21,8,-0.103939,1603,820,0.0084707477,,,,HSCEI,flat or down,primary
+USDCNH,words,d2,pre-report close to D0 +2 session close (%),0,21,8,-0.047801006,1601,802,0.0010824452,,,,HSCEI,flat or down,primary
+USDCNH,role only,d0,pre-report close to D0 +0 session close (%),0,5,2,-0.061124248,3104,1570,0.0021383652,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14 2026-12-24,0.48912791,HSCEI,all,primary
+USDCNH,role only,d1,pre-report close to D0 +1 session close (%),0,4,2,0.013606225,3100,1590,0.008893036,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14,0.6678998,HSCEI,all,primary
+USDCNH,role only,d2,pre-report close to D0 +2 session close (%),0,4,2,0.013941207,3096,1558,0.002823054,THIN,2025-04-08 2026-11-05 2026-11-27 2026-12-14,0.68263946,HSCEI,all,primary
+USDCNH,role only,d0,pre-report close to D0 +0 session close (%),0,2,0,-0.27096531,1433,722,0.0014819228,THIN,2026-11-05 2026-12-24,0.24617663,HSCEI,up,primary
+USDCNH,role only,d1,pre-report close to D0 +1 session close (%),0,1,0,-0.0016509571,1431,729,0.0051867297,THIN,2026-11-05,0.49056604,HSCEI,up,primary
+USDCNH,role only,d2,pre-report close to D0 +2 session close (%),0,1,0,-0.050214825,1429,716,0.0011788769,THIN,2026-11-05,0.49895031,HSCEI,up,primary
+USDCNH,role only,d0,pre-report close to D0 +0 session close (%),0,3,2,0.19807874,1605,813,0.0026614227,THIN,2025-04-08 2026-11-27 2026-12-14,0.50981252,HSCEI,flat or down,primary
+USDCNH,role only,d1,pre-report close to D0 +1 session close (%),0,3,2,0.028863408,1603,820,0.0084707477,THIN,2025-04-08 2026-11-27 2026-12-14,0.51730822,HSCEI,flat or down,primary
+USDCNH,role only,d2,pre-report close to D0 +2 session close (%),0,3,2,0.078097238,1601,802,0.0010824452,THIN,2025-04-08 2026-11-27 2026-12-14,0.50140537,HSCEI,flat or down,primary
+USDCNH,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,6,3,0.068477245,3104,1570,0.0021383652,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14 2026-12-24,0.64531486,HSCEI,all,primary
+USDCNH,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,5,3,0.028863408,3100,1590,0.008893036,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14,0.52418281,HSCEI,all,primary
+USDCNH,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,5,3,0.078097238,3096,1558,0.002823054,THIN,2025-04-08 2025-05-07 2026-11-05 2026-11-27 2026-12-14,0.50605603,HSCEI,all,primary
+USDCNH,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,2,0,-0.27096531,1433,722,0.0014819228,THIN,2026-11-05 2026-12-24,0.24617663,HSCEI,up,primary
+USDCNH,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,1,0,-0.0016509571,1431,729,0.0051867297,THIN,2026-11-05,0.49056604,HSCEI,up,primary
+USDCNH,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,1,0,-0.050214825,1429,716,0.0011788769,THIN,2026-11-05,0.49895031,HSCEI,up,primary
+USDCNH,role incl mixed tools,d0,pre-report close to D0 +0 session close (%),0,4,3,0.2231708,1605,813,0.0026614227,THIN,2025-04-08 2025-05-07 2026-11-27 2026-12-14,0.32237672,HSCEI,flat or down,primary
+USDCNH,role incl mixed tools,d1,pre-report close to D0 +1 session close (%),0,4,3,0.16493473,1603,820,0.0084707477,THIN,2025-04-08 2025-05-07 2026-11-27 2026-12-14,0.33000795,HSCEI,flat or down,primary
+USDCNH,role incl mixed tools,d2,pre-report close to D0 +2 session close (%),0,4,3,0.24757555,1601,802,0.0010824452,THIN,2025-04-08 2025-05-07 2026-11-27 2026-12-14,0.31390669,HSCEI,flat or down,primary
+USDCNH,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,1,0.21837419,3104,1570,0.0021383652,THIN,2023-10-23 2025-04-07,0.7441674,HSCEI,all,primary
+USDCNH,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,1,0.80199301,3100,1590,0.008893036,THIN,2023-10-23 2025-04-07,0.73693028,HSCEI,all,primary
+USDCNH,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,2,0.37314901,3096,1558,0.002823054,THIN,2023-10-23 2025-04-07,0.25324041,HSCEI,all,primary
+USDCNH,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,0,0,,1433,722,0.0014819228,,,,HSCEI,up,primary
+USDCNH,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,0,0,,1431,729,0.0051867297,,,,HSCEI,up,primary
+USDCNH,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,0,0,,1429,716,0.0011788769,,,,HSCEI,up,primary
+USDCNH,cash excluding scope change,d0,pre-report close to D0 +0 session close (%),0,2,1,0.21837419,1605,813,0.0026614227,THIN,2023-10-23 2025-04-07,0.74341515,HSCEI,flat or down,primary
+USDCNH,cash excluding scope change,d1,pre-report close to D0 +1 session close (%),0,2,1,0.80199301,1603,820,0.0084707477,THIN,2023-10-23 2025-04-07,0.73832595,HSCEI,flat or down,primary
+USDCNH,cash excluding scope change,d2,pre-report close to D0 +2 session close (%),0,2,2,0.37314901,1601,802,0.0010824452,THIN,2023-10-23 2025-04-07,0.25093779,HSCEI,flat or down,primary

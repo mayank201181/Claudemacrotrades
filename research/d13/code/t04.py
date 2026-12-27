@@ -312,11 +312,11 @@ def summarize(q,buckets,leg, *, after=False):
         for k in [*stats.columns,'n','price_n']:
             out['base_'+k]=out.loc['all dates',k]
             out['wide_'+k]=out.loc['all wide dates',k]
-        out['flag']=np.where(out.n.eq(0),'absent',np.where(out.n.lt(10),'THIN',''))
+        out['flag']=np.where(out.n.eq(0),'absent',np.where(out.n.le(10),'THIN',''))
         out['dates_if_thin']=''
         if h>0:
             from scipy.stats import binom
-            cols=out.index[(out.n>0)&(out.n<10)]
+            cols=out.index[(out.n>0)&(out.n<=10)]
             for label in cols:
                 matches=block.loc[mask[label]&block.close.notna(),'date']
                 out.loc[label,'dates_if_thin']=' '.join(matches.dt.strftime('%Y-%m-%d'))
@@ -396,7 +396,7 @@ def lead_scan(x,sd,metas):
                         touched=frame.loc[isep,key].count(),base_touched=frame[key].count(),
                         median_day_if_touched=frame.loc[isep,key].median() if frame.loc[isep,key].notna().any() else np.nan,
                         base_median_day_if_touched=frame[key].median() if frame[key].notna().any() else np.nan,
-                        flag='THIN' if 0<isep.sum()<10 else ''))
+                        flag='THIN' if 0<isep.sum()<=10 else ''))
     export(pd.concat(detailed,ignore_index=True),'leaders_by_date')
     out=pd.DataFrame(summary)
     export(out,'leaders')
