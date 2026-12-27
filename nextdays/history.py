@@ -12,6 +12,7 @@ import re
 import subprocess
 import time
 import zipfile
+import zlib
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, date, datetime, timedelta
@@ -95,13 +96,14 @@ _UNITS = {k: unit for unit, codes in {
 }.items() for k in codes.split()}
 _MEASURE = {
     "US_FOMC": "Fed funds target, upper bound", "US_GDP": "Advance GDP q/q annualised",
+    "US_CHAIR": "Fed Chair speech", "JP_UEDA": "BoJ Governor speech", "OPEC": "OPEC or JMMC meeting",
     "US_EIA": "Crude stocks change, barrels", "US_GOODS": "Advance goods balance, USD",
     "US_RETAIL": "Retail sales ex autos m/m", "US_DURABLES": "Durable goods ex transport m/m",
     "US_30Y": "Bid-to-cover ratio", "US_10Y": "Bid-to-cover ratio",
     "EZ_ECB": "Main refinancing rate", "UK_JOBS": "Earnings incl. bonuses, 3m y/y",
     "JP_BOJ": "Short rate, upper bound for ranges", "JP_TANKAN": "Large manufacturers",
     "CN_TRADE": "Trade balance, USD", "CN_CREDIT": "New loans, CNY",
-    "CN_CAIXIN": "Private manufacturing PMI", "CH_SNB": "Policy rate, formerly LIBOR target",
+    "CN_CAIXIN": "Private manufacturing PMI", "CH_SNB": "Policy rate, formerly LIBOR or sight deposits",
     "KR_GDP": "Advance GDP q/q", "KR_EXPORTS": "Exports y/y", "TW_EXPORTS": "Exports y/y",
     **dict.fromkeys("IN_CPI KR_CPI ID_CPI PH_CPI TH_CPI TW_CPI".split(), "CPI y/y"),
 }
@@ -140,6 +142,9 @@ _INV = calendar.RAW + ("yiyousiow000814/XAUUSD-Calendar-Agent/ae0ec72cdc79430b0e
                       "data/Economic_Calendar/{0}/{0}_calendar.csv")
 _INV_NAMES = {
     ("EUR", "German CPI (MoM)"): "DE_CPI",
+    ("GBP", "GDP (MoM)"): "UK_GDP",
+    ("JPY", "Tokyo Core CPI (YoY)"): "JP_TOKYO", ("JPY", "National Core CPI (YoY)"): "JP_CPI",
+    ("JPY", "Average Cash Earnings (YoY)"): "JP_WAGES",
     ("JPY", "Tankan Large Manufacturers Index"): "JP_TANKAN", ("JPY", "Industrial Production (MoM)"): "JP_IP",
     ("NZD", "Employment Change (QoQ)"): "NZ_JOBS", ("USD", "Crude Oil Inventories"): "US_EIA",
     ("USD", "Goods Trade Balance"): "US_GOODS", ("KRW", "GDP (QoQ)"): "KR_GDP",
@@ -175,15 +180,27 @@ def _release_inputs(recent, wanted):
         for name, job in jobs.items():
             try:
                 data = job.result().decode("utf-8-sig")
-                docs[name] = data if isinstance(name, int) or name == "Forex Factory" else json.loads(data)
+                if isinstance(name, int) or name == "Forex Factory":
+                    docs[name] = data
+                    continue
+                doc = json.loads(data)
+                if name in {"Week", "FXStreet"}:
+                    records = doc
+                else:
+                    records = doc.get("cal" if name == "Countries" else "events") if isinstance(doc, dict) else None
+                if not isinstance(records, list) or not all(isinstance(r, dict) for r in records):
+                    raise ValueError("Unexpected calendar format")
+                docs[name] = doc
             except (OSError, ValueError) as exc:
                 if not recent:
                     raise
                 print("Release calendar unavailable:", name, type(exc).__name__)
+    if recent and not docs:
+        raise OSError("No calendar available for release history")
     return docs
 
 
-def _investing(docs, wanted, rows, put):
+def _investing(docs, types, wanted, rows, put):
     names = {key: k for key, k in _INV_NAMES.items() if k in wanted}
     for year in range(2010, 2027):
         if year not in docs:
@@ -195,20 +212,25 @@ def _investing(docs, wanted, rows, put):
             k = names.get((r["Cur."], title))
             if not k or not re.fullmatch(r"\d\d:\d\d", r["Time"]):
                 continue
-            day = date.fromisoformat(r["Date"])
-            if day.day == 1 and r["Time"] == "17:00" and not r["Forecast"]:
+            sgt = date.fromisoformat(r["Date"])
+            if sgt.day == 1 and r["Time"] == "17:00" and not r["Forecast"]:
                 continue  # month placeholders
+            t = calendar.at(sgt, r["Time"], "Asia/Singapore")
+            day = t.astimezone(ZoneInfo(types[k]["tz"])).date()
             if (k == "KR_GDP" and day.month not in (1, 4, 7, 10)) or (k == "JP_IP" and r["Time"] != "07:50"):
                 continue  # later estimates
-            t = calendar.at(day, r["Time"], "Asia/Singapore")
             if k == "DE_CPI":
                 if day in rows[k] and day < date(2012, 5, 1):
                     put(k, t, "Investing.com", clock=True)
                 continue
             if k == "US_EIA" and day == date(2022, 6, 29) and r["Time"] == "22:25":
                 continue  # delayed week. The 22:30 print is the latest week with its own poll.
-            if not (day in rows[k] or k in {"JP_TANKAN", "JP_IP", "KR_GDP", "TW_CPI", "TW_CBC", "MY_BNM",
-                                           "NZ_JOBS", "US_EIA", "US_GOODS"}):
+            if k == "UK_GDP" and day == date(2018, 7, 10):
+                put(k, t, "Investing.com", r["Actual"], r["Forecast"], r["Previous"])
+                continue
+            if day not in rows[k] and k not in {"JP_TANKAN", "JP_IP", "JP_TOKYO", "JP_CPI", "JP_WAGES",
+                                                "KR_GDP", "TW_CPI", "TW_CBC", "MY_BNM", "NZ_JOBS",
+                                                "US_EIA", "US_GOODS"}:
                 continue
             put(k, t, "Investing.com", r["Actual"], r["Forecast"], r["Previous"], fallback=True)
 
@@ -258,9 +280,13 @@ def _supplements(types, wanted, rows, put):
         "NO_NORGES": [(0, 1.75), (20100505, 2), (20110512, 2.25), (20111214, 1.75)],
         "SE_RIKS": [(0, 2), (20111220, 1.75)],
     }
-    for d in ("20100319", "20100702"):  # RBI press releases 22208 and 22766, after the local close
-        put("IN_RBI", calendar.at(date.fromisoformat(d), "20:00", "Asia/Kolkata"),
+    # RBI press releases 22208 and 22766 came out after the Indian close. Evening reports give
+    # an upper bound on the clock, not a publication minute. Suppress hourly windows for both.
+    for d, bound in (("20100319", "20:09"), ("20100702", "19:27")):
+        put("IN_RBI", calendar.at(date.fromisoformat(d), bound, "Asia/Kolkata"),
             "RBI", note="Day only. Off-cycle evening decision.")
+    if first_bi := rows.get("ID_BI", {}).get(date(2012, 1, 12)):
+        first_bi["prev"] = 6  # BIS WS_CBPOL, effective since 10 November 2011
     for k in targets.keys() & wanted:
         for day, row in rows[k].items():
             if row["actual"] is not None or day >= date(2014, 5, 8):
@@ -336,7 +362,7 @@ def _factory(docs, types, put):
             a, c, p = str(a).partition("|")[2], "", str(p).partition("|")[2]
         if k in {"US_FOMC", "JP_BOJ"}:
             a, c, p = (str(v).lstrip("<") if v is not None else None for v in (a, c, p))
-        put(k, t, "Forex Factory", a, c, p, fallback=not a)
+        put(k, t, "Forex Factory", a, c, p, fallback=a in (None, ""))
 
     for t, ccy, _, title, a, c, p in csv.reader(io.StringIO(docs.get("Forex Factory", ""))):
         add(t, ccy, title.strip(), a, c, p)
@@ -345,16 +371,24 @@ def _factory(docs, types, put):
             r.get("forecast"), r.get("previous"))
 
 
-def _current(docs, types, put, start, now):
-    for r in calendar.hand(types) + calendar.countries(types, docs.get("Countries", {"cal": []}), start, now)[0]:
-        put(r["type"], r["t"], "Published dates", fallback=True)
+def _current(docs, types, put, start, now, recent):
+    if recent:
+        dated = calendar.hand(types) + calendar.countries(types, docs.get("Countries", {"cal": []}), start, now)[0]
+        # Use the desk's dated notices for publications without a regular numeric feed.
+        for item in calendar.library(types, _ARCHIVE.parents[2] / "supabase/migrations"):
+            if item["type"] in {"SG_MAS", "US_REFUND", "US_MINUTES", "TW_CPI"}:
+                dated.append(item)
+        for r in dated:
+            put(r["type"], r["t"], "Published dates", fallback=True)
     for r in docs.get("FXStreet", []):
         k = _FXS.get((r["country"], r["name"]))
-        if k and r["actual"]:
+        if k and r.get("actual") not in (None, ""):
             a = r["actual"]
-            if k == "TW_CBC" and len(a.partition(".")[2]) < 3 and float(a) * 8 % 1:
-                a = None  # feed rounds some 12.5 bp moves to one decimal place
-            put(k, datetime.fromisoformat(r["date_utc"]), "FXStreet", a, r["consensus"], r["previous"])
+            if k == "TW_CBC":
+                x, _ = parse_number(a)
+                if x is None or x * 8 % 1:
+                    a = None  # feed rounds some 12.5 bp moves to one decimal place
+            put(k, datetime.fromisoformat(r["date_utc"]), "FXStreet", a, r.get("consensus"), r.get("previous"))
     tv = {_TV_MEASURES.get(k, tuple(v["tv"][0])): k for k, v in types.items() if v["tv"]}
     for r in docs.get("TradingView", {}).get("events", []):
         k = tv.get((r["country"], r["title"]))
@@ -433,6 +467,8 @@ _GAPS = {
     "AU_CPI": "Monthly indicator from October 2022, then full monthly CPI from November 2025.",
     "SG_MAS": "Exchange-rate policy statements. No comparable policy rate.",
 }
+for _key in ("ID_BI ID_CPI IN_CPI KR_CPI KR_EXPORTS KR_GDP PH_CPI TH_CPI TW_CBC TW_CPI TW_EXPORTS").split():
+    _GAPS[_key] = (_GAPS.get(_key, "") + " Earlier release dates could not be confirmed.").strip()
 
 
 def _release_sheet(k, kind, by_day, sources, recent):
@@ -440,6 +476,10 @@ def _release_sheet(k, kind, by_day, sources, recent):
     for day, row in sorted(by_day.items()):
         if (k, str(day)) in _DROP:
             continue
+        if recent and row["actual"] is None and _UNITS.get(k, "%") and k not in _POLICY:
+            # A tentative calendar day may survive alongside a rescheduled release.
+            if any(v["actual"] is not None and abs(d - day) <= calendar.NEAR for d, v in by_day.items()):
+                continue
         if k == "OPEC" and row["t"].minute == 59:
             row.update(note="Day only. Announcement time unavailable.")
         if k == "SG_MAS" and day <= date(2026, 10, 14):
@@ -452,6 +492,10 @@ def _release_sheet(k, kind, by_day, sources, recent):
             row["note"] = "Additional reopening of the 12 June issue."
         if k == "JP_BOJ" and date(2013, 4, 4) <= day < date(2016, 1, 29):
             row.update(prev=None)
+        if k == "JP_BOJ" and day == date(2024, 3, 19):
+            row["note"] = "New corridor. Change measured to the upper bound."
+        if k == "NZ_RBNZ" and day in {date(2020, 3, 23), date(2020, 4, 7)}:
+            row["note"] = "Asset purchases announced." if day.month == 3 else "Asset purchases extended."
         if k in _POLICY and row["actual"] is not None:
             if (k, str(day)) in _REGIME:
                 row.update(prev=None, note="New target. No comparable prior rate.")
@@ -483,11 +527,17 @@ def releases(now, kinds, *, recent=False):
         unit = _UNITS.get(k, "%")
         if clock and old:
             old["t"] = t.astimezone(UTC)
-        elif fallback and old and (old["actual"] is not None or not actual):
-            if old["cons"] is None and old["actual"] is None and cons and unit:
-                old["cons"] = _convert(cons, unit)
-            else:
+        elif fallback and old and (old["actual"] is not None or actual in (None, "")):
+            if not unit or old["actual"] != _convert(actual, unit):
                 return
+            previous = _convert(prev, unit) if old["prev"] is None else None
+            survey = _convert(cons, unit) if old["cons"] is None and old["actual"] is None else None
+            if previous is None and survey is None:
+                return
+            if previous is not None:
+                old["prev"] = previous
+            if survey is not None:
+                old["cons"] = survey
         else:
             if old and prev in (None, ""):
                 prev = old["prev"]
@@ -501,9 +551,9 @@ def releases(now, kinds, *, recent=False):
         with _ARCHIVE.open(newline="") as f:
             for r in csv.DictReader(f):
                 put(r["type"], datetime.fromisoformat(r["utc"]), "Study")
-    _current(docs, types, put, start, now)
+    _current(docs, types, put, start, now, recent)
     if not recent:
-        _investing(docs, wanted, rows, put)
+        _investing(docs, types, wanted, rows, put)
         _historic(types, wanted, rows, put)
     return {k: _release_sheet(k, types[k], rows[k], sources[k], recent) for k in sorted(wanted)}
 
@@ -545,6 +595,10 @@ _WEEKLY = {"US_CLAIMS", "US_EIA"}
 _SGT = ZoneInfo("Asia/Singapore")
 _HERE = Path(__file__).with_name("history")
 _TYPES = calendar.study()
+_FREEZE = datetime(2026, 12, 27, tzinfo=UTC)
+_CARRY = "https://codeload.github.com/mayank201181/Claudemacrotrades/zip/refs/heads/nextdays-data"
+_LOST = "Previous history unavailable. Showing the fixed archive through 24 Dec 2026. Later additions may be missing."
+_TIMEOUT = "The history refresh did not finish. The previous releases are still shown."
 
 
 def candidates(kind):
@@ -633,6 +687,124 @@ def treasury(year):
             for tenor in ("2", "10")}
 
 
+def ecb_fx(start, now):
+    series = "https://data-api.ecb.europa.eu/service/data/EXR/D.PHP+IDR+USD.EUR.SP00.A"
+    data = calendar.get(f"{series}?startPeriod={start}&format=csvdata", 20, 2)
+    fx = pd.read_csv(io.BytesIO(data), usecols=["TIME_PERIOD", "CURRENCY", "OBS_VALUE"])
+    rates = fx.pivot(index="TIME_PERIOD", columns="CURRENCY", values="OBS_VALUE")
+    return {"USD"+key: quoted((rates[key] / rates.USD).dropna(), 12.7, now) for key in ("IDR", "PHP")}
+
+
+def uk_spot(start, recent):
+    """BoE 4. spot curve, same two tenors and compounding as yields.py."""
+    import openpyxl
+    out = {"UK2Y": {}, "UK10Y": {}}
+    for file in (["latest-yield-curve-data"] if recent else ["glcnominalddata", "latest-yield-curve-data"]):
+        url = "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/"+file+".zip"
+        with zipfile.ZipFile(io.BytesIO(calendar.get(url, 40, 2))) as archive:
+            for path in archive.namelist():
+                years = [int(y) for y in re.findall(r"\d{4}", path)]
+                if not path.endswith(".xlsx") or "nominal" not in path.lower():
+                    continue
+                if years and max(years) < start.year and "present" not in path.lower():
+                    continue
+                book = openpyxl.load_workbook(io.BytesIO(archive.read(path)), read_only=True, data_only=True)
+                try:
+                    rows = book[next(s for s in book.sheetnames if s.strip().startswith("4"))].values
+                    head = next(r for r in rows if str(r[0]).strip() == "years:")
+                    cols = {f"UK{y}Y": head.index(y) for y in (2, 10)}
+                    for r in rows:
+                        if isinstance(r[0], datetime) and r[0].date() >= start:
+                            for k, i in cols.items():
+                                if isinstance(r[i], (float, int)):
+                                    out[k][r[0].date()] = 100*r[i]
+                finally:
+                    book.close()
+    return out
+
+
+def _rate_archives(cc):
+    """C03 public archives of the named publishers for the one-off build.
+    Keep these vintage reads separate from the direct daily readers."""
+    raw = calendar.RAW
+
+    def records(path):
+        return csv.DictReader(io.StringIO(calendar.get(raw+path).decode("utf-8-sig")))
+
+    out = defaultdict(dict)
+    if cc == "CA":
+        path = ("CanadaObservatory/canada-observatory/76459b7e9e4f6c8c4d7e4b95356dd76ce40e1ff5/"
+                "data/economics/boc_bond_yields.csv")
+        for r in records(path):
+            for y in ("2", "10"):
+                if r["y"+y]:
+                    out["CA"+y+"Y"][date.fromisoformat(r["date"])] = float(r["y"+y])*100
+    elif cc == "SE":
+        path = "danielengerby1/Swedish-rates-monitor/09e4ce791c32504469020f5c56130f6615b03f38/data/rates.json"
+        daily = json.loads(calendar.get(raw+path))["daily"]
+        for y in ("2", "10"):
+            out["SE"+y+"Y"] = {date.fromisoformat(d): float(v)*100
+                              for d, v in zip(daily["dates"], daily["series"]["gb"+y+"y"], strict=True) if v is not None}
+    elif cc == "KR":
+        for y in ("3", "10"):
+            path = ("hyunkyu-grit/dashboard/1ac9351262e40fbd3d42993f4cd535b720881d67/"
+                    f"rateslab/backend/data/raw/bigfoot_ktb{y}y_d.csv")
+            out["KR"+y+"Y"] = {date.fromisoformat(r["TIME"]): float(r["DATA_VALUE"])*100 for r in records(path)}
+        for r in records("dlrjsdndlsepdy/rate-dashboard/03dfc0294fd1bebf04a2ae55dd8b3ffbc5e45e6c/data/rates.csv"):
+            for y in ("3", "10"):
+                if r["ktb"+y]:
+                    out["KR"+y+"Y"].setdefault(date.fromisoformat(r["date"]), float(r["ktb"+y])*100)
+    elif cc == "SG":
+        for yr in range(2010, 2027, 4):
+            path = f"guilhermecorsini/auction-cycle/ef4a2f7d714a984c6204f00ef9e4f82dce83abd7/sgs_{yr}.csv"
+            year = month = ""
+            for r in csv.reader(io.StringIO(calendar.get(raw+path).decode("utf-8-sig", "replace"))):
+                if len(r) >= 6 and r[2].strip().isdigit():
+                    year, month = r[0] or year, r[1] or month
+                    d = datetime.strptime(f"{year} {month} {r[2]}", "%Y %b %d").date()
+                    if r[3]:
+                        out["SG2Y"][d] = 100*float(r[3])
+    return out
+
+
+def official(cc, start, recent):
+    if cc == "JP":
+        return markets.mof(start)
+    if cc == "UK":
+        return uk_spot(start, recent)
+    if cc == "AU":
+        rows = markets._csv("https://www.rba.gov.au/statistics/tables/csv/f2-data.csv")
+        head = next(r for r in rows if r and r[0] == "Series ID")
+        return {f"AU{y}Y": markets._table(rows, 0, head.index(f"FCMYGBAG{y}D"), "%d-%b-%Y", "%d/%m/%Y")
+                for y in (2, 10)}
+    if cc == "EU":
+        out = {}
+        for y in ("2Y", "10Y"):
+            rows = markets._csv("https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_"
+                                f"{y}?startPeriod={start}&format=csvdata")
+            out["EU"+y] = markets._table(rows, rows[0].index("TIME_PERIOD"), rows[0].index("OBS_VALUE"), "%Y-%m-%d")
+        return out
+    if not recent:
+        return _rate_archives(cc)
+    if cc == "KR":
+        return markets.bok(start)
+    if cc == "SG":
+        return markets.mas(start)
+    if cc == "SE":
+        out = {}
+        for y in ("2Y", "10Y"):
+            url = f"https://api.riksbank.se/swea/v1/Observations/SEGVB{y}C/{start}"
+            out["SE"+y] = {date.fromisoformat(r["date"]): 100*r["value"] for r in json.loads(calendar.get(url))}
+        return out
+    if cc == "CA":
+        fields = {"CA2Y": "BD.CDN.2YR.DQ.YLD", "CA10Y": "BD.CDN.10YR.DQ.YLD"}
+        url = "https://www.bankofcanada.ca/valet/observations/" + ",".join(fields.values())
+        rows = json.loads(calendar.get(f"{url}/json?start_date={start}"))["observations"]
+        return {key: {date.fromisoformat(r["d"]): 100*float(r[item]["v"]) for r in rows if r.get(item, {}).get("v")}
+                for key, item in fields.items()}
+    raise ValueError("Unknown yield source")
+
+
 def without_switches(key, daily, hourly):
     """Keep the exchange clock. Subtract the entire switch return, never publish it as a flat day."""
     from seasonality.moves_rolls import switches
@@ -681,6 +853,10 @@ def observations(wanted, now, *, recent=False):
         if needed & {"US2Y", "US10Y"}:
             for year in range(start.year, now.year+1):
                 jobs[pool.submit(treasury, year)] = (f"Treasury {year}", yields)
+        for cc in {k[:2] for k in needed if markets.is_yield(k)} - {"US"}:
+            jobs[pool.submit(official, cc, start, recent)] = (cc, yields)
+        if needed & {"USDPHP", "USDIDR"}:
+            jobs[pool.submit(ecb_fx, start, now)] = ("ECB", daily)
         for job in as_completed(jobs):
             key, target = jobs[job]
             try:
@@ -688,6 +864,8 @@ def observations(wanted, now, *, recent=False):
                 if target is yields:
                     for m, values in data.items():
                         yields[m].update(values)
+                elif key == "ECB":
+                    daily.update({k: 100*np.log(v) for k, v in data.items()})
                 elif target is hourly:
                     series, rejected[key] = clean_bars(data, key in _LEG.values())
                     hourly[key] = 100 * np.log(series)
@@ -699,15 +877,15 @@ def observations(wanted, now, *, recent=False):
         daily[key] = quoted(values, _YCLOCK[key[:2]], now).round(7)
     for key in needed & (_INDEX.keys() | set(_LEG.values())):
         hours = hourly.get(key, _empty())
-        if key in _LEG.values() and not hours.empty:
+        if key in _LEG.values() and key not in {"USDPHP", "USDIDR"} and not hours.empty and key in daily:
             # The study bridges the unreported H.10 week from the 17 UTC bar.
             # Keep its actual time so it can never enter 'before' at 16:30.
-            base = daily.get(key, _empty())
+            base = daily[key]
             tail = hours[(hours.index.hour == 17) & (hours.index.weekday < 5)]
             tail = tail[~((tail.index.month == 12) & (tail.index.day == 25))]
             if len(base):
                 tail = tail[tail.index.normalize() > base.index[-1].normalize()]
-            daily[key] = pd.concat([base, tail])
+                daily[key] = pd.concat([base, tail])
         if key in ("PSEI", "SET") and not hours.empty:
             s = hours.groupby(hours.index.normalize()).last()
             s.index += pd.Timedelta(hours=_CLOSE[key])
@@ -776,6 +954,8 @@ class Tape:
     def __init__(self, key, daily, hourly, bad=(), rolls=(), crossings=()):
         self.key = key
         self.stamps, self.values = _seconds(daily.index), daily.to_numpy()
+        self.blocks = np.zeros(len(daily), int)
+        self.cuts = np.empty(0, dtype="int64")
         self.dates = daily.index.strftime("%Y-%m-%d").to_numpy()
         self.hs, self.hv = _seconds(hourly.index), hourly.to_numpy()
         self.switches = _seconds(crossings)
@@ -815,18 +995,20 @@ class Tape:
             self.grids[key] = days[ok], np.abs(x[ok])
         return self.grids[key]
 
-    def measure(self, events, other):
+    def measure(self, events, other, history=()):
         times = np.array([int(r["t"].timestamp()) for r in events], dtype="int64")
         before, after = self.daily_ends(times)
         stamp, v, n = self.stamps, self.values, len(self.values)
-        end_days = times // _DAY
+        all_times = np.union1d(times, np.asarray(history, dtype="int64"))
+        past, following = self.daily_ends(all_times)
+        end_days = all_times // _DAY
         result = [[None]*18 + [0, None, None, None] for _ in events]
         # Same-kind sessions are excluded from the ordinary-day frequency,
         # including the earlier occurrences outside a weekly display cut.
         controls = {}
         for slot, length in ((BEFORE, 1), (FIVE, 5), (DAY, 1), (TWO, 2)):
             ends, sample = self.samples[length]
-            targets = before if slot in (BEFORE, FIVE) else after + length-1
+            targets = past if slot in (BEFORE, FIVE) else following + length-1
             excluded = np.isin(ends, stamp[targets[(targets >= 0) & (targets < n)]])
             controls[slot] = (ends, sample, excluded)
 
@@ -842,7 +1024,9 @@ class Tape:
             for slot, a, b in ((BEFORE, i-1, i), (FIVE, i-5, i), (DAY, i, j), (TWO, i, j+1)):
                 if a < 0 or b >= n or (slot >= DAY and not valid):
                     continue
-                if b == a+1 and self.roll[b] or slot == TWO and stamp[b]-stamp[j] > 5*_DAY:
+                if self.blocks[a] != self.blocks[b] or (b == a+1 and self.roll[b]):
+                    continue
+                if slot == TWO and stamp[b]-stamp[j] > 5*_DAY:
                     continue
                 row[18] |= int(self.jump[a:b+1].any())
                 move = float(v[b]-v[a])
@@ -859,6 +1043,10 @@ class Tape:
                     if events[k].get("note", "").startswith("Day only"):
                         continue
                     t, row = times[k], result[k]
+                    if len(self.cuts):
+                        begin = self.hs[self.hs.searchsorted(t, "right")-1]
+                        if self.cuts.searchsorted(begin, "right") != self.cuts.searchsorted(trading_end(t, length), "right"):
+                            continue
                     clock = int(t % _DAY) // 60 * 60
                     grid, sample = self.hour_grid(clock, length)
                     if clock not in exclude:
@@ -875,6 +1063,47 @@ class Tape:
                     if row[19] is None and row[DAY] is None:
                         row[19] = other(t, trading_end(t, length))
         return [row if any(x is not None for x in row[:6]) else None for row in result]
+
+
+def _separate(tapes, sheets):
+    """A union of sparse release files can otherwise expose a continuous daily path.
+
+    As on Movers, split long connected runs at most 120 sessions apart. Choose
+    quiet gaps first and never let a 5-day, 2-day or hourly move bridge a cut.
+    Put same-clock FX legs and their crosses on the same side of each break.
+    """
+    by_calendar = defaultdict(list)
+    for key, tape in tapes.items():
+        if len(tape.stamps):
+            by_calendar[(markets.is_yield(key), tape.stamps.tobytes())].append(tape)
+    times = {k: np.array([int(r["t"].timestamp()) for r in s["events"][-260 if k in _WEEKLY else 0:]], dtype="int64")
+             for k, s in sheets.items()}
+    for group in by_calendar.values():
+        keys, tape = {m.key for m in group}, group[0]
+        releases = [t for k, t in times.items() if keys.intersection(candidates(k))]
+        if not releases:
+            continue
+        left, right = tape.daily_ends(np.concatenate(releases))
+        size = len(tape.stamps)
+        ok = (left >= 0) & (right < size)
+        left, right = left[ok], right[ok]
+        def counts(a, b):
+            delta = np.zeros(size+1, int)
+            np.add.at(delta, np.maximum(0, a+1), 1)
+            np.add.at(delta, np.minimum(size, b+1), -1)
+            return delta.cumsum()[:-1]
+        priority = counts(left, right)
+        used = counts(left-5, right+1)
+        boundaries = [0]
+        # A cut inside an unused gap is free. Otherwise minimise the number
+        # of bridging windows, preferring to retain every day-one move.
+        while size-boundaries[-1] > 120:
+            a = boundaries[-1]
+            stop = min(range(a+1, a+121), key=lambda i: (priority[i], used[i] != 0, i < a+85, used[i], -i))
+            boundaries.append(stop)
+        for item in group:
+            item.cuts = tape.stamps[boundaries[1:]]
+            item.blocks = item.cuts.searchsorted(item.stamps, side="right")
 
 
 def release_index(sheets):
@@ -932,14 +1161,15 @@ def _inflate(value, limit):
     return data
 
 
-def _scales(meta):
-    return ([100 if meta["unit"] == "bp" else 1000]*6 + [100, 100, 100, 100, 1000, 100])
+def _scales(meta, compact):
+    step = 100 if meta["unit"] == "bp" else 1000
+    return [step//10 if compact and j != DAY else step for j in range(6)] + [100, 100, 100, 100, 1000, 100]
 
 
-def _encode_markets(rows, meta):
+def _encode_markets(rows, meta, compact):
     """Transpose compact, scaled integers before gzip. 255/65535 mean absent.
     Preserve signs, exact ties at 1x and out-of-range values separately."""
-    scales = [_scales(m) for m in meta]
+    scales = [_scales(m, compact) for m in meta]
     width = len(meta)
     tape = np.full((34, len(rows)*width), 255, dtype=np.uint8)
     header, extra = [], []
@@ -972,15 +1202,19 @@ def _encode_markets(rows, meta):
                 if x[j]:
                     tape[j+12, i] = 127 + (date.fromisoformat(x[j])-base).days
         header.append([*r[:6], overlaps, r[7]])
-    return dict(data=_compress(_json(header)), tape=_compress(tape.tobytes()), **({"extra": extra} if extra else {}))
+    if compact:
+        tape = tape.reshape(34, len(rows), width).transpose(0, 2, 1)
+    return dict(data=_compress(_json([header, extra])), tape=_compress(tape.tobytes()), compact=compact)
 
 
 def unpack(doc):
-    rows = json.loads(_inflate(doc["data"], 2_000_000))
+    rows, extra = json.loads(_inflate(doc["data"], 2_000_000))
     width = len(doc["markets"])
-    scales = [_scales(m) for m in doc["markets"]]
+    scales = [_scales(m, doc["compact"]) for m in doc["markets"]]
     count = width * len(rows)
     tape = np.frombuffer(_inflate(doc["tape"], 34*count), dtype="u1").reshape(34, count).astype(int)
+    if doc["compact"]:
+        tape = tape.reshape(34, width, len(rows)).transpose(0, 2, 1).reshape(34, count)
     for n, r in enumerate(rows):
         base = date.fromisoformat(r[0][:10])
         labels, r[6] = r[6], []
@@ -997,7 +1231,7 @@ def unpack(doc):
             moves.extend([col[30], None if col[31] == 255 else labels[col[31]]])
             moves.extend(None if v == 255 else str(base+timedelta(days=v-127)) for v in col[32:34])
             r[6].append(moves)
-    for i, j, value in doc.get("extra", ()):
+    for i, j, value in extra:
         if not (0 <= i < count and 0 <= j < 12 and math.isfinite(value)):
             raise ValueError("Bad overflow")
         rows[i//width][6][i % width][j] = value
@@ -1008,13 +1242,19 @@ def pack(kind, sheet, meta, rows):
     rows = sorted(rows, key=lambda x: x[0], reverse=True)
     if kind in _WEEKLY:
         rows = rows[:260]
+    compact = kind in {"US_CLAIMS", "US_CHAIR"}
     doc = dict(v=1, kind=kind, name=_TYPES[kind]["name"], measure=sheet["measure"], policy=sheet["policy"],
-               sources=sheet["sources"], gaps=sheet["gaps"], markets=meta, **_encode_markets(rows, meta))
+               sources=sheet["sources"], gaps=sheet["gaps"], markets=meta, **_encode_markets(rows, meta, compact))
     public = unpack(doc)
+    def first(i, window):
+        return next((str(datetime.fromisoformat(r[0]).astimezone(_SGT).date()) for r in reversed(public)
+                     if r[6][i] and r[6][i][window] is not None), None)
     for i, market in enumerate(meta):
-        market["first"] = next((r[0][:10] for r in reversed(public) if r[6][i] and r[6][i][DAY] is not None), None)
-        market["hourly"] = next((r[0][:10] for r in reversed(public) if r[6][i] and r[6][i][FOUR] is not None), None)
-    doc["summary"] = [[summary(public, i), summary(public, i, True)] for i in range(len(meta))]
+        market["first"], market["hourly"] = first(i, DAY), first(i, FOUR)
+    doc["summary"] = _compress(_json([[summary(public, i), summary(public, i, True)] for i in range(len(meta))]))
+    waiting = {r[0]: sheet["pending"][r[0]] for r in rows if r[0] in sheet.get("pending", {})}
+    if waiting:
+        doc["pending"] = waiting
     return doc
 
 
@@ -1022,11 +1262,18 @@ def make_sheet(kind, sheet, tapes, other):
     keys = candidates(kind)
     meta = [market_info(k) for k in keys]
     rows = dated(sheet["events"])
-    for key in keys:
+    waiting = defaultdict(list)
+    for i, key in enumerate(keys):
         moves = tapes[key].measure(sheet["events"], other(kind))
-        for row, values in zip(rows, moves):
+        for row, event, values in zip(rows, sheet["events"], moves, strict=True):
             row[6].append(values)
-    return pack(kind, sheet, meta, rows)
+            if event["t"] >= _FREEZE-timedelta(days=21) and not _two_ready(tapes[key], event["t"]):
+                waiting[row[0]].append(i)
+    return pack(kind, dict(sheet, pending=waiting), meta, rows)
+
+
+def _two_ready(tape, t):
+    return tape.stamps.searchsorted(int(t.timestamp())+1200)+1 < len(tape.stamps)
 
 
 def save(directory, docs):
@@ -1046,18 +1293,449 @@ def freeze(kinds, now):
     keys = sorted({m for k in kinds for m in candidates(k)})
     prices = observations(keys, now)
     tapes = {key: Tape(key, *prices[key]) for key in keys}
+    _separate(tapes, sheets)
     other = release_index(sheets)
     docs = {k: make_sheet(k, s, tapes, other) for k, s in sheets.items()}
     save(_HERE, docs)
     return docs
 
 
+def _long_check(daily, events):
+    """long.py's historical comparison, including its clip and 30-session warm-up.
+    This is a diagnostic only. The live sheet does not use the study's next-minus-one shortcut."""
+    change = daily.diff().abs()
+    x = change.clip(upper=change.quantile(.998))
+    x = (x / x.shift().rolling(42, min_periods=30).mean()).replace(np.inf, np.nan).clip(upper=5).dropna()
+    pos = x.index.searchsorted(events + pd.Timedelta(minutes=20))
+    valid = pos < len(x)
+    lag = x.index[pos[valid]] - events[valid]
+    hit = x.index[np.unique(pos[valid][lag < pd.Timedelta(days=4)])]
+    sample = x[(x.index >= "2010") & (x.index < "2024-12-20")]
+    is_event = sample.index.isin(hit)
+    return float(sample[is_event].mean()/sample[~is_event].mean()), int(is_event.sum())
+
+
+def _short_check(key, daily, hourly, events):
+    """run2y.py's original hourly bucket, winsorisation and non-event control."""
+    events = events[(events >= "2024-12-20") & (events <= "2026-12-24 20:00")]
+    index = pd.date_range("2024-09-10", "2026-12-24", tz="UTC")
+    numerator, denominator = [], []
+    for clock in sorted(set(events.hour)):
+        days = index[index.weekday < 5] if clock < 22 else index[(index.weekday < 4) | (index.weekday == 6)]
+        times = _seconds(days + pd.Timedelta(hours=clock))
+        if markets.is_yield(key):
+            s, v = _seconds(daily.index), daily.to_numpy()
+            a, b = s.searchsorted(times-300)-1, s.searchsorted(times+1200)
+            ok = (a >= 0) & (b < len(s))
+            raw = np.full(len(days), np.nan)
+            raw[ok] = np.where(s[b[ok]]-s[a[ok]] <= 5*_DAY, v[b[ok]]-v[a[ok]], np.nan)
+        else:
+            raw = _hour_moves(_seconds(hourly.index), hourly.to_numpy(), times, 24)
+        moves = pd.Series(np.abs(raw), index=days).dropna()
+        moves = moves.clip(upper=moves.quantile(.995))
+        sizes = (moves / moves.shift().rolling(42, min_periods=20).mean()).clip(upper=5).dropna()
+        numerator.extend(sizes.reindex(events[events.hour == clock].normalize()).dropna())
+        denominator.extend(sizes[(sizes.index >= "2024-12-20") & ~sizes.index.isin(events.normalize())])
+    if len(numerator) < 4 or len(denominator) < 80:
+        return None, len(numerator)
+    return float(np.mean(numerator)/np.mean(denominator)), len(numerator)
+
+
+def study_check(prices, sheets):
+    """Re-run both witnesses on this build's inputs. Print comparisons, never observations."""
+    pairs = []
+    for kind, spec in _TYPES.items():
+        events = pd.DatetimeIndex([r["t"] for r in sheets[kind]["events"]])
+        for m in spec["markets"]:
+            key = m["m"]
+            daily, hourly = prices[key][:2]
+            start = "2024-09-01" if key.startswith("KR") and markets.is_yield(key) else (
+                "2015" if key == "SG2Y" else "2010")
+            if key not in {"USDIDR", "USDPHP"}:
+                daily = daily.loc[start:]
+            for label in ("24", "L"):
+                if m["r"+label] is None:
+                    continue
+                ratio, n = (_short_check(key, daily, hourly, events) if label == "24" else _long_check(daily, events))
+                pairs.append((kind, key, label, m["r"+label], ratio, m["n"+label], n))
+    return pd.DataFrame(pairs, columns=["kind", "market", "window", "study", "ratio", "n_study", "n"])
+
+
+def report_check(pairs):
+    for window, frame in pairs.groupby("window"):
+        diff = frame.ratio-frame.study
+        print(window, "pairs", len(frame), "matched", diff.count(), "correlation", frame.study.corr(frame.ratio),
+              "median difference", diff.median(), "median absolute difference", diff.abs().median(),
+              "exact counts", (frame.n_study == frame.n).sum(), "median count difference", (frame.n-frame.n_study).median())
+        print(frame[(diff.abs() > .3) | diff.isna()].round(4).to_string(index=False))
+
+
+def previous_files():
+    """One snapshot, not 92 potentially mixed reads during a force-publish.
+    Never extract the zip or copy a provider's response to the public directory."""
+    with zipfile.ZipFile(io.BytesIO(calendar.get(_CARRY, 10, 1))) as z:
+        result = {}
+        for info in z.infolist():
+            path = info.filename.partition("/")[2]
+            if path == "nextdays.json" and info.file_size < 2_000_000:
+                result["edition"] = json.loads(z.read(info))
+            elif path.startswith("events_history/") and path.endswith(".json"):
+                kind = path[15:-5]
+                if kind in _TYPES:
+                    try:
+                        result[kind] = z.read(info) if info.file_size <= 100_000 else b""
+                    except (OSError, zipfile.BadZipFile, zlib.error):
+                        result[kind] = b""
+        edition = result.get("edition", {})
+        if edition.get("version") != 1 or not isinstance(edition.get("events"), list):
+            raise ValueError("Unknown data branch")
+        return result
+
+
+def _issuer_day(kind, stamp):
+    return datetime.fromisoformat(stamp).astimezone(ZoneInfo(_TYPES[kind]["tz"])).date()
+
+
+def _checked(kind, fixed, raw, now=None):
+    """Treat the public branch as untrusted. An older or truncated file must
+    never evict a frozen event. A weekly file may age out its oldest rows."""
+    if len(raw) > 100_000:
+        raise ValueError("Oversized carry")
+    doc = json.loads(raw)
+    allowed = set(fixed) | {"pending", "warning", "awaiting"}
+    if set(doc) - allowed or any(doc[k] != fixed[k] for k in ("kind", "v", "name", "measure", "policy", "compact", "gaps")):
+        raise ValueError("Mismatched carry")
+    if doc.get("warning") not in (None, _TIMEOUT, _LOST):
+        raise ValueError("Unexpected warning")
+    if not set(fixed["sources"]) <= set(doc["sources"]) <= set(fixed["sources"]) | {
+            "Forex Factory", "TradingView", "Published dates", "FXStreet"}:
+        raise ValueError("Unrecognised calendar")
+    for m, expected in zip(doc["markets"], fixed["markets"], strict=True):
+        if set(m) != set(expected) or any(m[k] != expected[k] for k in m if k not in {"first", "hourly"}):
+            raise ValueError("Mismatched markets")
+        for k in ("first", "hourly"):
+            if m[k] is not None:
+                date.fromisoformat(m[k])
+    rows, base = unpack(doc), unpack(fixed)
+    days = [_issuer_day(kind, r[0]) for r in rows]
+    if (len(rows) < len(base) or (kind in _WEEKLY and len(rows) != 260)
+            or any(a <= b for a, b in zip(days, days[1:]))):
+        raise ValueError("Incomplete or duplicate carry")
+    known = {r[0]: r for r in base}
+    dates = {r[0] for r in rows}
+    if any(t not in dates for t in known if kind not in _WEEKLY or t >= rows[-1][0]):
+        raise ValueError("Missing fixed release")
+    waiting = doc.get("pending", {})
+    for t, indexes in waiting.items():
+        possible = fixed.get("pending", {}).get(t, [] if t in known else range(len(doc["markets"])))
+        if (t not in dates or not indexes or indexes != sorted(set(indexes)) or
+                any(type(i) is not int or i not in possible for i in indexes)):
+            raise ValueError("Unknown incomplete release")
+    upper = (now or datetime.now(UTC)).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for stamp, numbers in doc.get("awaiting", {}).items():
+        event = _waiting_event(kind, stamp, numbers)
+        if _issuer_day(kind, stamp) in days or event["t"] < _FREEZE or stamp > upper:
+            raise ValueError("Invalid release awaiting its first close")
+    for r in rows:
+        t, a, c, p, surprise, unit, cells, note = r
+        if t in known and t not in fixed.get("pending", {}):
+            if known[t] != r:
+                raise ValueError("Changed fixed release")
+            continue
+        if t in known:
+            if r[:6] != known[t][:6] or any(cell != known[t][6][i] for i, cell in enumerate(cells)
+                                           if i not in fixed["pending"][t]):
+                raise ValueError("Changed completed market")
+        elif (not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", t)
+              or datetime.fromisoformat(t) < _FREEZE or t > upper):
+            raise ValueError("Unexpected release date")
+        if unit != _UNITS.get(kind, "%") or any(v is not None and not math.isfinite(v) for v in (a, c, p, surprise)):
+            raise ValueError("Bad published figure")
+        if surprise != release_row(None, unit, a, c, p)["surprise"]:
+            raise ValueError("Mismatched surprise")
+        if not unit and any(v is not None for v in (a, c, p)):
+            raise ValueError("Figures on a non-numeric release")
+        if kind in _AUCTIONS and c is not None:
+            raise ValueError("Unexpected auction poll")
+        if note != (known[t][7] if t in known else None) and note != "Day only. Announcement time unavailable.":
+            raise ValueError("Unexpected note")
+        for x in cells:
+            if x is None:
+                continue
+            if (x[18] not in (0, 1) or any(v is not None and not 0 <= v <= 100 for v in x[12:18])
+                    or any(v is not None and v < 0 for v in x[6:12])):
+                raise ValueError("Bad market comparison")
+            if x[19] and not _valid_overlap(x[19]):
+                raise ValueError("Bad overlap")
+            if any(d and abs((date.fromisoformat(d)-date.fromisoformat(t[:10])).days) > 6 for d in x[20:]):
+                raise ValueError("Bad close date")
+    stored = json.loads(_inflate(doc["summary"], 200_000))
+    if stored != [[summary(rows, i), summary(rows, i, True)] for i in range(len(doc["markets"]))]:
+        raise ValueError("Mismatched summaries")
+    return doc
+
+
+@lru_cache(maxsize=2048)
+def _valid_overlap(text):
+    # Release names themselves can contain commas.
+    for name in sorted((s["name"] for s in _TYPES.values()), key=len, reverse=True):
+        if text == name:
+            return True
+        if text.startswith(name+", ") and _valid_overlap(text[len(name)+2:]):
+            return True
+    return False
+
+
+def carry(fixed, previous, now=None):
+    if set(previous) == {"edition"}:
+        print("First history publication. Starting with the committed releases.")
+        return dict(fixed)
+    docs, missing = {}, []
+    for kind, doc in fixed.items():
+        try:
+            blob = previous[kind]
+            docs[kind] = doc if blob == _json(doc) else _checked(kind, doc, blob, now)
+        except (KeyError, TypeError, ValueError, IndexError, OSError, EOFError, OverflowError,
+                AttributeError, zlib.error, RecursionError):
+            docs[kind] = dict(doc, warning=_LOST)
+            missing.append(kind)
+    if missing:
+        print("::warning::"+_LOST, ", ".join(missing))
+    return docs
+
+
+def _waiting_event(kind, stamp, numbers):
+    """Only the date and three public statistics can be held across a weekend."""
+    if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", stamp):
+        raise ValueError("Bad announcement time")
+    a, c, p = numbers
+    unit = _UNITS.get(kind, "%")
+    if (any(v is not None and (type(v) not in (float, int) or not math.isfinite(v) or not unit) for v in numbers)
+            or (kind in _AUCTIONS and c is not None)):
+        raise ValueError("Invalid pending figure")
+    when = datetime.fromisoformat(stamp)
+    note = "Day only. Announcement time unavailable." if kind == "OPEC" and when.minute == 59 else ""
+    return release_row(when, unit, a, c, p, note)
+
+
+def _publication_dates(recent, edition, now):
+    """Retain confirmed dates that fall out of a short calendar before the
+    first close. The upcoming page may have polled a different measure, so
+    no figure or previous value is taken from that page."""
+    for entry in edition.get("events", []):
+        kind = entry.get("id")
+        if kind not in recent or entry.get("estimated") or entry.get("also"):
+            continue
+        when = datetime.fromisoformat(entry["utc"])
+        if not max(_FREEZE, now-timedelta(days=21)) <= when <= now:
+            continue
+        s = recent[kind]
+        tolerance = timedelta(hours=12) if kind in {"US_CHAIR", "JP_UEDA"} else calendar.NEAR
+        if any(abs(e["t"]-when) <= tolerance for e in s["events"]):
+            continue
+        s["events"].append(_waiting_event(kind, entry["utc"], [None]*3))
+        s["sources"] = sorted(set(s["sources"]) | {"Published dates"})
+
+
+def _records(kind, doc, updates, now):
+    """Only a new issuer day or unfinished day can change. A later consensus
+    or revision must never replace a completed observation."""
+    old = unpack(doc)
+    held = {_issuer_day(kind, row[0]): row for row in old}
+    work = {}
+    for stamp, numbers in doc.get("awaiting", {}).items():
+        work[_issuer_day(kind, stamp)] = _waiting_event(kind, stamp, numbers)
+    incoming = {}
+    for e in updates:
+        when = e["t"]
+        day = when.astimezone(ZoneInfo(_TYPES[kind]["tz"])).date()
+        if _FREEZE <= when <= now:
+            incoming[day] = e
+            if day not in held and (day not in work or work[day]["actual"] is None):
+                item = e.copy()
+                if day in work:
+                    for field in ("cons", "prev"):
+                        if work[day][field] is not None:
+                            item[field] = work[day][field]
+                    item["surprise"] = release_row(when, item["unit"], item["actual"], item["cons"])["surprise"]
+                work[day] = item
+    for stamp in doc.get("pending", {}):
+        day = _issuer_day(kind, stamp)
+        row = held[day]
+        when = datetime.fromisoformat(stamp)
+        actual, cons, prev = row[1:4]
+        if when >= _FREEZE and actual is None and day in incoming and incoming[day]["t"] == when:
+            published = incoming[day]
+            actual = published["actual"]
+            if cons is None:
+                cons = published["cons"]
+            if prev is None:
+                prev = published["prev"]
+        work[day] = release_row(when, row[5], actual, cons, prev, row[7])
+    return held, work
+
+
+def _live_blocks(tape, events):
+    """Protect future files together, including across different release kinds.
+    From 2027 split every four months on the first quiet close, within two weeks."""
+    if not len(tape.stamps):
+        return
+    start, end = (date.fromisoformat(tape.dates[i]) for i in (0, -1))
+    cuts = []
+    _, ends = tape.daily_ends(events)
+    active = set(ends)
+    for year in range(max(2027, start.year), end.year+1):
+        for month in (1, 5, 9):
+            boundary = tape.dates.searchsorted(str(date(year, month, 1)))
+            k = next((i for i in range(boundary, boundary+10) if i not in active), boundary+10)
+            if k < len(tape.stamps):
+                cuts.append(tape.stamps[k])
+    tape.cuts = np.array(cuts, dtype="int64")
+    tape.blocks = tape.cuts.searchsorted(tape.stamps, side="right")
+
+
+def add_rows(kind, doc, recent, held, work, tapes, other, now):
+    """Append once. While a market is waiting on the second close keep its
+    already measured first day, even when the publisher revises the fixing."""
+    if not work:
+        return doc
+    keys = candidates(kind)
+    history = [int(datetime.fromisoformat(r[0]).timestamp()) for r in held.values()]
+    rows, pending, awaiting, changed = dated(work.values()), {}, {}, False
+    for i, key in enumerate(keys):
+        tape = tapes.get(key)
+        values = tape.measure(list(work.values()), other(kind), history) if tape is not None else [None]*len(rows)
+        for row, x in zip(rows, values, strict=True):
+            row[6].append(x)
+    for (day, event), row in zip(work.items(), rows, strict=True):
+        existing = held.get(day)
+        stamp = row[0]
+        waiting = doc.get("pending", {}).get(stamp, range(len(keys)))
+        if existing:
+            row[7] = existing[7]
+        if not existing and not any(x and (x[DAY] is not None or x[TWO] is not None) for x in row[6]):
+            if now-event["t"] < timedelta(days=28):
+                awaiting[stamp] = row[1:4]
+            continue  # no first close on any market yet
+        for i, key in enumerate(keys):
+            if i not in waiting:
+                row[6][i] = existing[6][i]
+                continue
+            tape = tapes.get(key)
+            x = row[6][i]
+            old = existing[6][i] if existing else None
+            if old:
+                if not x or old[20] != x[20] or (old[21] and old[21] != x[21]):
+                    row[6][i] = old
+                else:
+                    for j in range(18):
+                        if old[j] is not None:
+                            x[j] = old[j]
+                    x[18] |= old[18]
+                    if old[21]:
+                        x[19] = old[19]
+            if (tape is None or not _two_ready(tape, event["t"])) and now-event["t"] < timedelta(days=28):
+                pending.setdefault(stamp, []).append(i)
+        changed |= existing != row
+        held[day] = row
+    if not changed and doc.get("pending", {}) == pending and doc.get("awaiting", {}) == awaiting:
+        return doc
+    sheet = dict(doc, sources=sorted(set(doc["sources"]) | set(recent["sources"])), pending=pending)
+    result = pack(kind, sheet, [dict(m) for m in doc["markets"]], list(held.values()))
+    if awaiting:
+        result["awaiting"] = awaiting
+    if doc.get("warning") == _LOST:
+        result["warning"] = _LOST
+    if len(_json(result)) > 100_000:
+        raise ValueError("New history too large")
+    return result
+
+
+def refresh(docs, now, edition=None, *, load=releases, prices=observations):
+    recent = load(now, docs, recent=True)
+    _publication_dates(recent, edition or {}, now)
+    docs = {k: ({key: value for key, value in d.items() if key != "warning"}
+                if d.get("warning") == _TIMEOUT else d) for k, d in docs.items()}
+    context, todo = defaultdict(lambda: {"events": []}), {}
+    keys = set()
+    for kind, doc in docs.items():
+        held, work = _records(kind, doc, recent[kind]["events"], now)
+        context[kind]["events"] = list(work.values()) + [
+            {"t": datetime.fromisoformat(row[0])} for day, row in held.items()
+            if day not in work and (now.date()-day).days <= 45]
+        if work:
+            todo[kind] = held, work
+            for day in work:
+                markets_needed = doc.get("pending", {}).get(held[day][0]) if day in held else None
+                keys.update(k for i, k in enumerate(candidates(kind)) if markets_needed is None or i in markets_needed)
+    if not keys:
+        return docs
+    observations_now = prices(sorted(keys), now, recent=True)
+    tapes = {k: Tape(k, *p) for k, p in observations_now.items()}
+    all_times = np.array([int(r["t"].timestamp()) for s in context.values() for r in s["events"]], dtype="int64")
+    for tape in tapes.values():
+        _live_blocks(tape, all_times)
+    other = release_index(context)
+    updated = dict(docs)
+    for kind, (held, work) in todo.items():
+        try:
+            updated[kind] = add_rows(kind, docs[kind], recent[kind], held, work, tapes, other, now)
+        except Exception as exc:
+            print("::warning::History update failed", kind, type(exc).__name__)
+            updated[kind] = dict(docs[kind], warning=docs[kind].get("warning", _TIMEOUT))
+    return updated
+
+
+def publish(out, now):
+    """Limit network work with a killable child. Keep a verified whole edition
+    in the parent even if a slow reader exhausts the budget."""
+    import multiprocessing
+    deadline = time.monotonic()+108
+    fixed = {k: json.loads((_HERE/(k+".json")).read_bytes()) for k in _TYPES}
+    try:
+        with multiprocessing.Pool(1) as pool:
+            previous = pool.apply_async(previous_files).get(16)
+    except Exception as exc:
+        print("::warning::Cannot read previous branch", type(exc).__name__)
+        previous = {}
+    docs = carry(fixed, previous, now)
+    if previous:
+        try:
+            with multiprocessing.Pool(1) as pool:
+                fresh = pool.apply_async(refresh, (docs, now, previous["edition"])).get(max(0, deadline-time.monotonic()))
+            if set(fresh) != set(fixed) or sum(len(_json(d)) for d in fresh.values()) > 5_000_000:
+                raise ValueError("Incomplete or oversized publication")
+            docs = fresh
+        except Exception as exc:
+            print("::warning::"+_TIMEOUT, type(exc).__name__)
+            docs = {k: dict(d, warning=d.get("warning", _TIMEOUT)) for k, d in docs.items()}
+    save(out/"events_history", docs)
+    print(len(docs), "release histories,", sum(len(_json(d)) for d in docs.values()), "bytes")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("out"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--freeze", action="store_true", help="Rebuild the fixed release files once")
+    mode.add_argument("--check-study", action="store_true", help="Compare both clipped witnesses with the study")
     args = parser.parse_args()
-    docs = {path.stem: json.loads(path.read_bytes()) for path in _HERE.glob("*.json")}
-    save(args.out / "events_history", docs)
+    if args.freeze:
+        freeze(_TYPES, _FREEZE)
+    elif args.check_study:
+        prices = observations(sorted({m for k in _TYPES for m in candidates(k)}), _FREEZE)
+        original = defaultdict(lambda: {"events": []})
+        with _ARCHIVE.open(newline="") as f:
+            for row in csv.DictReader(f):
+                original[row["type"]]["events"].append(dict(t=datetime.fromisoformat(row["utc"])))
+        print("Study dates")
+        report_check(study_check(prices, original))
+        sheets = releases(_FREEZE, _TYPES)
+        release_audit(sheets)
+        print("Checked dates")
+        report_check(study_check(prices, sheets))
+    else:
+        publish(args.out, datetime.now(UTC))
 
 
 if __name__ == "__main__":

@@ -52,19 +52,21 @@ function unpack(text) {
 
 // The public file groups like bytes across releases for compression. See
 // nextdays/history.py. The two close dates are offsets from the UTC release day.
-function decode(rows, {markets, extra = []}, tape) {
+function decode(rows, {markets, compact}, tape, extra) {
   const width = markets.length, n = rows.length * width;
   if (tape.length !== 34 * n) throw Error('Incomplete market data');
   rows.forEach((row, r) => {
     const start = Date.parse(row[0].slice(0, 10)), overlaps = row[6];
     const session = b => b === 255 ? null : new Date(start + (b - 127) * 86400e3).toISOString().slice(0, 10);
     row[6] = markets.map(({unit}, m) => {
-      const i = r * width + m, byte = col => tape[col * n + i];
+      const i = compact ? m * rows.length + r : r * width + m;
+      const byte = col => tape[col * n + i];
       if (byte(30) === 255) return null;
       const v = [];
       for (let j = 0; j < 12; j++) {
         const u = byte(2 * j) + 256 * byte(2 * j + 1);
-        const scale = j < 6 ? (unit === 'bp' ? 100 : 1000) : (j === 10 ? 1000 : 100);
+        const moveScale = (unit === 'bp' ? 100 : 1000) / (compact && j !== DAILY ? 10 : 1);
+        const scale = j < 6 ? moveScale : (j === 10 ? 1000 : 100);
         v.push(u === 65535 ? null : (u - 32767) / scale);
       }
       for (let col = 24; col < 30; col++) v.push(byte(col) === 255 ? null : byte(col));
@@ -89,8 +91,8 @@ async function load(base, id, request) {
   const d = await res.json();
   if (d?.v !== 1 || d.kind !== id || !d.markets?.length || !Array.isArray(d.sources) || !Array.isArray(d.gaps) ||
       !d.markets.every(m => m.id && m.name && ['%', 'bp'].includes(m.unit))) throw Error('Different release');
-  const [rows, tape] = await Promise.all([unpack(d.data).json(), unpack(d.tape).arrayBuffer()]);
-  decode(rows, d, new Uint8Array(tape));
+  const [[rows, extra], tape] = await Promise.all([unpack(d.data).json(), unpack(d.tape).arrayBuffer()]);
+  decode(rows, d, new Uint8Array(tape), extra);
   d.rows = rows.map(([utc, actual, cons, prev, surprise, unit, markets, note]) => {
     // The calendar puts a date-only OPEC meeting at 23:59 Vienna, after
     // midnight here. Keep the meeting date and suppress the placeholder clock.
@@ -99,7 +101,7 @@ async function load(base, id, request) {
     if (!finite(t) || (finite(surprise) && !(finite(actual) && finite(cons))) ||
         ![actual, cons, prev, surprise].every(n => n === null || finite(n)))
       throw Error('Invalid release');
-    return {t, dayOnly, actual, cons, prev, surprise, unit: unit || '', markets, note};
+    return {t, dayOnly, actual, cons, prev, surprise, unit: unit || '', markets, note, pending: d.pending?.[utc]};
   });
   return d;
 }
@@ -109,7 +111,12 @@ async function load(base, id, request) {
 function observation(row, index) {
   const v = row.markets[index] || [];
   const [check, overlap, start, end] = v.slice(18);
-  return {...row, moves: v.slice(0, 6), sizes: v.slice(6, 12), shares: v.slice(12, 18), check, overlap, start, end};
+  let progress;
+  if (row.pending?.includes(index)) {
+    if (!finite(v[DAILY])) progress = 'Waiting for closes';
+    else if (v[5] == null) progress = 'Day 1 only';
+  }
+  return {...row, moves: v.slice(0, 6), sizes: v.slice(6, 12), shares: v.slice(12, 18), check, overlap, start, end, progress};
 }
 
 function median(values) {
@@ -214,9 +221,10 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
     const largest = usable.reduce((best, r) => !best || r.sizes[DAILY] > best.sizes[DAILY] ? r : best, null);
     if (d.n) {
       const normal = median(usable.map(r => Math.abs(r.moves[DAILY])));
+      const proxy = market.source?.includes('CNY proxy for CNH') ? ' (CNY proxy for daily moves)' : '';
       const count = d.n === rows.length ? d.n + (d.n === 1 ? ' release' : ' releases') :
         d.n + ' of ' + rows.length + ' releases with a day 1 comparison';
-      lead.append('For ' + event.name + ' (' + count + ' since ' + month.format(rows.at(-1).t) + '), ' + market.name + ' moved ',
+      lead.append('For ' + event.name + ' (' + count + ' since ' + month.format(rows.at(-1).t) + '), ' + market.name + proxy + ' moved ',
         node('strong', '', move(normal, u).replace('+', '')), ' on the median day, ',
         node('strong', '', times(d.size)), ' an ordinary day, and more than ordinary on ' + d.bigger + ' of ' + d.n + '.');
     } else lead.textContent = 'No day 1 sizes for ' + market.name + ' in this selection.';
@@ -228,7 +236,7 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
         daily.n < 8);
       if (hourly.n < 8 && daily.n >= 8) {
         for (const cell of [...tr.cells].slice(4)) cell.className = 'muted';
-        if (hourly.n) tr.cells[4].append(node('small', '', 'few cases'));
+        tr.cells[4].append(node('small', '', 'few cases'));
       }
       if (s && daily.n) {
         const lower = daily.median < 0;
@@ -296,7 +304,7 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
     return box;
   }
 
-  function dates(rows, market) {
+  function dates(rows, market, next) {
     const canChart = r => iso(r.start) && iso(r.end);
     const why = shared() ? login :
       !market.chart ? noChart : !rows.some(canChart) ? 'No chart dates in this selection' : '';
@@ -317,11 +325,11 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
         if (sort === key) th.setAttribute('aria-sort', desc ? 'descending' : 'ascending');
         else th.removeAttribute('aria-sort');
       }
-      if (Date.parse(event.utc) > Date.now()) {
+      if (next) {
         const tr = t.tBodies[0].insertRow(), cell = tr.insertCell();
         cell.colSpan = 9;
         tr.className = 'nd-coming';
-        cell.textContent = 'Coming · ' + when(event.utc, event.id) + ' · ' + coming(event, detail);
+        cell.textContent = next;
       }
       const order = rows.slice().sort((a, b) => {
         const x = value(a), y = value(b);
@@ -361,7 +369,7 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
         expand.setAttribute('aria-label', 'Size ' + times(r.sizes[DAILY]) + ' and all moves on ' + date(r.t));
         expand.setAttribute('aria-expanded', 'false');
         tr.insertCell().append(expand);
-        const notes = [r.note, r.check && 'Check print', r.overlap && 'Same day as ' + r.overlap].filter(Boolean);
+        const notes = [r.note, r.progress, r.check && 'Check print', r.overlap && 'Same day as ' + r.overlap].filter(Boolean);
         let last = tr;
         if (notes.length) {
           last = t.tBodies[0].insertRow();
@@ -398,7 +406,6 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
     }
     draw();
     entries.append(t);
-    if (!rows.length) entries.append(node('p', 'small muted', 'No releases in this selection.'));
     return entries;
   }
 
@@ -406,18 +413,27 @@ export function open({button, event, marketId}, {node, seg, when, base}) {
     const market = detail.markets[index], start = cutoff(years);
     const all = detail.rows.filter(r => day(r.t) >= start).map(r => observation(r, index));
     const clean = all.filter(r => !r.overlap), rows = alone ? clean : all;
+    const next = Date.parse(event.utc) > Date.now() && 'Coming · ' + when(event.utc, event.id) + ' · ' + coming(event, detail);
     const {lead, by, facts} = summary(rows, market);
     const filters = controls(all, clean);
     const notes = node('div', 'small muted nd-method');
     notes.append(node('p', '', 'Sizes compare the absolute move with its average over the previous 42 sessions. ' +
-      'Day 1 runs from the last close before release to the first close after it. Choose Without overlaps to omit dates when another release fell between those closes.'),
+      'Day 1 runs from the last close before release to the first close after it. Choose Without overlaps to omit dates when another release fell between those closes. ' +
+      'Blank windows reflect data gaps, contract switches or breaks that keep the public files from revealing a continuous daily price path.'),
       node('p', '', (market.first ? 'Daily moves from ' + date(market.first) + '. ' : '') +
         (market.hourly ? 'Hourly moves from ' + date(market.hourly) + '. ' : '') +
         [market.source, ...detail.sources].filter(Boolean).join(' · ')));
     const foot = node('p', 'small muted', 'These are past moves, not forecasts. The study found that a release’s tier is firm, but the order of its three markets is not.');
     body.replaceChildren(lead, by, filters);
+    if (detail.warning) body.append(node('p', 'small warn', detail.warning));
     if (detail.gaps.length) body.append(node('p', 'small warn', detail.gaps.join(' ')));
-    body.append(facts, dates(rows, market), notes, foot);
+    if (rows.length) body.append(facts, dates(rows, market, next));
+    else {
+      lead.textContent = all.length ? 'Every day 1 window for ' + market.name + ' included another release. Select All releases to see the dates.' :
+        'No releases in this period. Select a longer history to see earlier dates.';
+      if (next) body.append(node('p', 'small', next));
+    }
+    body.append(notes, foot);
     if (focus) filters.querySelector(focus).focus({preventScroll: true});
   }
 
