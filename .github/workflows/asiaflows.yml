@@ -65,6 +65,10 @@ jobs:
           for file in flows_rank.json flows_history/*.json; do
             if [ -f "$file" ]; then git add -- "$file"; fi
           done
+          # This pair is never restored. A timeout between writes publishes neither.
+          if [ -f flows_scan.json ] && [ -f flows_scan.txt ]; then
+            git add -- flows_scan.json flows_scan.txt
+          fi
           git -c user.name='asiaflows-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Asia flows $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/asiaflows-data
   probe:

@@ -263,11 +263,14 @@
       if (Array.isArray(saved)) picked = new Set(saved.filter((k) => LINES.some((l) => l[0] === k)));
     } catch { /* keep the current choice */ }
     const my = ++gen; const live = () => gen === my && active();
+    let scanner, paintScan;
+    const expandedScan = new Set();
     const draw = () => {
       if (!live() || !data) return;
       const builtAt = data.built_at;
       const selected = el.contains(document.activeElement) && document.activeElement.closest('.asf-cell');
       const expanded = el.querySelector('.asf-about')?.open;
+      const focused = el.contains(document.activeElement) && document.activeElement.dataset.scanKey;
       const built = new Date(data.built_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' });
       const countries = [...new Set(data.series.map((p) => p.country))];
       const head = (fq) => `<th>Flow</th><th>As of</th>${(COLS[fq] || COLS.daily).map((c) => `<th class="num">${c}</th>`).join('')}<th class="num" title="Local currency per USD, using completed closes at or before the middle window endpoints">${fq === 'daily' ? 'FX, 20d' : 'FX, 4w'}</th>`;
@@ -278,6 +281,7 @@
         <div class="asf-compare"><span class="muted small">Lookback</span>
           <div role="group" aria-label="Lookback" class="seg">${looks.map(l => `<button type="button" data-look="${l}" aria-pressed="${l === look}" class="${l === look ? 'active' : ''}">${l}</button>`).join('')}</div>
           <span class="small warn" role="status"></span></div>
+        <div class="asf-scan-slot"></div>
         ${countries.map((c) => { const ps = data.series.filter((p) => p.country === c); const fq = ps[0].freq;
           return `<h3 style="margin:14px 0 4px">${esc(c)}</h3><div class="tablewrap asf-grid${fq === 'weekly' ? ' asf-weekly' : ''}"><table class="grid"><thead><tr>${head(fq)}</tr></thead><tbody>${ps.map((p) => row(p, esc, data.built_at)).join('')}</tbody></table></div>${contextBlock(ps, data.built_at)}`; }).join('')}
         ${(data.gaps || []).map((g) => `<p class="note muted small">Not shown: ${esc(g)}</p>`).join('')}`;
@@ -295,20 +299,37 @@
         row?.cells[cell]?.querySelector('button')?.focus({preventScroll:true});
       };
       if (selected) restoreCell(selected);
-      el.querySelectorAll('.asf-cell').forEach(btn => btn.onclick = async e => {
-        e.stopPropagation();
+      const openSheet = async (btn, p, horizon, restore, scanRow) => {
         if (btn.hasAttribute('aria-busy')) return;
-        const tr = btn.closest('tr'), p = data.series.find(row => row.id === tr.dataset.id);
         btn.setAttribute('aria-busy', 'true');
         try {
           const mod = await import('./asiaflows-history.js');
           if (!live() || document.querySelector('.asf-sheet[open]')) return;
-          mod.open({p, horizon: Number(btn.dataset.window), look, looks, choose, get, ordinal, usd, iso, date, dates, shorter,
-            restore: () => restoreCell(btn), fresh: () => fresh(p, builtAt)});
+          mod.open({p, horizon, look:scanRow ? 'Max' : look, looks, choose, get, ordinal, usd, iso, date, dates, shorter,
+            restore, scanRow, fresh: () => fresh(p, builtAt)});
         } catch {
           if (live()) el.querySelector('.asf-compare [role="status"]').textContent = 'History unavailable. Try again.';
         } finally { btn.removeAttribute('aria-busy'); }
+      };
+      el.querySelectorAll('.asf-cell').forEach(btn => btn.onclick = e => {
+        e.stopPropagation();
+        const p = data.series.find(row => row.id === btn.closest('tr').dataset.id);
+        openSheet(btn, p, Number(btn.dataset.window), () => restoreCell(btn));
       });
+      const focus = key => [...el.querySelectorAll('[data-scan-key]')].find(b => b.dataset.scanKey === key)
+        ?.focus({preventScroll:true});
+      const show = (btn, p, row) => openSheet(btn, p, row.window, () => focus(btn.dataset.scanKey), row);
+      paintScan = () => {
+        if (!live() || !scanner) return;
+        try {
+          scanner.panel(el, scanner.file, data, {date, iso, usd, fresh, show, expanded:expandedScan});
+          if (focused) focus(focused);
+        } catch {
+          el.querySelector('.asf-scan-slot')?.replaceChildren();
+          el.querySelectorAll('.asf-scan-marks').forEach(m => m.remove());
+        }
+      };
+      paintScan();
       // Redraw only the charts, so the page keeps its place and the box keeps focus.
       el.querySelectorAll('.asf-picks input').forEach((box) => (box.onchange = () => {
         box.checked ? picked.add(box.dataset.line) : picked.delete(box.dataset.line);
@@ -326,6 +347,13 @@
     resume = () => { if (!document.hidden) draw(); };
     document.addEventListener('visibilitychange', resume);
     window.addEventListener('pageshow', resume);
+    // Never block the underlying table or expose a prior edition on failure.
+    Promise.all([import('./asiaflows-scan.js'), get('flows_scan.json', window.AbortSignal?.timeout?.(8000))])
+      .then(([{panel}, file]) => {
+        if (!live()) return;
+        scanner = {panel, file};
+        paintScan?.();
+      }).catch(() => {});
     if (data && Date.now() - dataAt < 30 * 60 * 1000) return draw();
     el.innerHTML = '<div class="muted">Loading Asia flows…</div>';
     // An unavailable supplement must never hold up the live edition.

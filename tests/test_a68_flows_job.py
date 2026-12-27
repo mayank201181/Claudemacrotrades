@@ -80,6 +80,7 @@ def test_watchdog_integration_skips_disabled_and_rejects_unreadable(monkeypatch)
         return {}
 
     monkeypatch.setattr(h, "get", get)
+    monkeypatch.setattr(h, "published", get)
     monkeypatch.setattr(h, "remote", lambda *args: {})
     monkeypatch.setattr(h, "history_tab", lambda *args: dict(tab="History", branch="history", status="ok"))
     monkeypatch.setenv("CHECK_FLOWS", "false")
