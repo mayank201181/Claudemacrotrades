@@ -37,7 +37,7 @@
     let day = '', at = null;
     const place = (id, make) => {
       let x = have.get(id);
-      if (!x) { x = document.createElement('div'); x.dataset.id = id; x.innerHTML = make(); }
+      if (!x) { x = document.createElement('div'); x.dataset.id = id; x.innerHTML = make(); window.MacroDeskPosts?.wire(x); }
       const next = at ? at.nextSibling : list.firstChild;
       if (x !== next) list.insertBefore(x, next);
       at = x; have.delete(id);
