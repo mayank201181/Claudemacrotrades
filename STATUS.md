@@ -2333,6 +2333,11 @@ a compliance view). Details in `docs/history.md`.
     of 8 Jan; C22 (#1104) Cleveland nowcast does not beat consensus, no consensus yet for 13 and 28 Jan. Logged (latest.json,
     leans_log.csv, Research tab 37 runs). Open: first brief Sun 27 Dec by 18:30 SGT; rerun C21 as claims, ISM, JOLTS and ADP
     arrive; rerun C22 once CPI consensus appears.
+    27 Dec, all scope checked and recounted: D13 (ten topics, prompt PR #1122, output draft PR #1124; 85 lines done, 48 partial,
+    1 not done), D13b strict test (prompt #1128, output #1138): Brent gaps after weekend attacks C, European gas at known supply
+    cuts D, share winners after a strong-dollar December C, nothing flagged as a trade. C45 (output #1129) leans for the
+    European and Asian data of 30 Dec to 8 Jan: none today; rerun after Spain (30 Dec) and Germany (5 Jan). Logged (latest.json,
+    leans_log.csv, Studies tab). 77% of the weekly Codex limit left at 10:37 SGT.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
