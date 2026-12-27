@@ -31,8 +31,13 @@ jobs:
       - name: Read the calendars and the markets
         run: python -m nextdays.build --out out
       - name: Carry prior release histories and add completed windows
-        timeout-minutes: 2
-        run: python -m nextdays.history --out out
+        timeout-minutes: 4
+        # It limits itself to 108 seconds. Whatever goes wrong here, the calendar still publishes.
+        run: |
+          timeout -k 5 150 python -m nextdays.history --out out || {
+            echo "::warning::Release histories fell back to the committed files"
+            mkdir -p out/events_history && cp nextdays/history/*.json out/events_history/
+          }
       - name: Publish to nextdays-data
         env:
           PUBLISH_TOKEN: ${{ github.token }}
