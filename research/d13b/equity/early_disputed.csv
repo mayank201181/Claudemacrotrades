@@ -1,0 +1,5 @@
+sample,year,asset,side,date,critical_close_for_tie,if_closed_exit,if_closed_close,if_closed_pp,if_open_exit,if_open_close,if_open_pp
+original,1990,Straits Times,best,1990-01-29,1376.65538,1990-01-30,1518.09998,4.77433995,1990-01-29,,
+original,1994,Jakarta,best,1994-01-10,745.39294,1994-01-31,592.02002,-6.51242909,1994-01-28,592.650024,-6.4856782
+available,1990,Straits Times,best,1990-01-29,1253.07885,1990-01-30,1518.09998,5.96370559,1990-01-29,,
+available,1994,Jakarta,best,1994-01-10,803.995627,1994-01-31,592.02002,-7.20062504,1994-01-28,592.650024,-7.17922433

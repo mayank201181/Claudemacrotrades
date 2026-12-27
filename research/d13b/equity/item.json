@@ -3,9 +3,17 @@
   "headline": "Prior-year equity winners lagged losers over the next 20 local closes in 9/10 strong-dollar Januaries, against 2/10 matched years. The search-adjusted chance figure was 96.225%.",
   "n": 10,
   "base_rate": "13/25 complete Januaries in 1995–2026, including 4/15 when December DXY was at or below its 50-close mean. Median winners less losers −1.30 pp after a strong dollar and −0.44 pp overall.",
-  "caveat": "Six high-dollar years lacked full baskets. One pre-1995 comparison year outside the high-dollar state triggered the country ETF fallback. Year-end 2026 remains open.",
-  "assets": ["20 equity indices", "DXY", "36 country ETFs", "Fed broad dollar", "MSCI World", "VIX", "AQR equity-index momentum"],
+  "caveat": "Six high-dollar years lacked complete baskets in D13. Secondary calendars give 14/16 vs 19/32, with some sessions inferred from archives. Strict pre-1995 coverage triggered the country ETF fallback. Year-end 2026 remains open.",
+  "assets": [
+    "20 equity indices",
+    "DXY",
+    "36 country ETFs",
+    "Fed broad dollar",
+    "MSCI World",
+    "VIX",
+    "AQR equity-index momentum"
+  ],
   "as_of": "2026-12-25",
-  "why_rejected": "The 9/10 count survived matching. In country ETFs it became 6/13 against 13/29 overall, and median winners led by 1.02 points. The 0.295% fixed result rose to 96.225% across the search and failed the 10% false-discovery test. A holder of laggards could see the prior leaders pull further ahead.",
+  "why_rejected": "The 9/10 count survived matching. Country ETFs showed 6/13 against 13/29 overall, with a median 1.02-point lead for winners. The 0.295% fixed result rose to 96.225% across the search and failed the 10% false-discovery test. A holder of laggards could see prior leaders pull further ahead.",
   "grade": "C"
 }
