@@ -157,7 +157,7 @@ Cash Brent has no roll. The [calendar estimates](estimated_roll.csv) also split 
 
 Legacy means signed **before 17 June 2025**, unchanged apart from specified reductions in quantity, price or fees, confidentiality, operational or address changes, intra-group transfers, judicial or arbitration requirements or specified landlocked national delivery changes. Quantities cannot exceed the original contracted quantities, with limited recognition of make-up quantities paid before 17 June 2025. Natural gas derivatives are excluded from the supply-contract definitions. After a declared emergency and a Commission decision, Article 13 permits suspensions for short contracts only, up to four weeks at a time. Article 14 preserves the separate LNG sanctions. Article 3ra(5)–(6) provides limited third-country transport and transfer exceptions. These confer no general permission to import into the EU. The statutes do not identify private contracts expiring on 1 January or determine cancellation, diversion or payment obligations.
 
-**Market through 24 December 2026.** Data fetched 27 December UTC. Prices below are daily closes or reconstructions, with no official ICE settlement claim.
+**Market through 24 December 2026.** Data fetched 27 December UTC. The [storage recheck](../source_check.csv) at 02:27 UTC showed the same file. Prices below are daily closes or reconstructions, with no official ICE settlement claim.
 
 | Measure | Latest | Comparison and provenance |
 |---|---:|---|

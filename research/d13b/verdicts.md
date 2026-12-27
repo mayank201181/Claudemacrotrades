@@ -130,7 +130,7 @@ Revised opening to Tuesday, USD/bbl with multiples of the preceding 20-session a
 
 **Rolls.** Scored paths have zero scheduled roll contribution. The [C33 calendar](https://github.com/mayank201181/Claudemacrotrades/blob/b10de2c4b4a95db5ecc7ab7349a35f8b288a5fba/research/c33/roll_days.csv) excludes switches. Heating oil also excludes month changes and the final five quoted days of each month. A hidden provider change is still possible. For the excluded 30 Nov Brent weekend the raw −$0.65 includes a −$5.22 roll, leaving +$4.57 excluding the switch. The excluded 21 Dec WTI move of +$3.09 includes −$0.27 of roll. [Seven direct pairs](oil/excluded_rolls.csv) and [three additional ICE rank estimates](oil/roll_checks.csv) cover 10 of 16 exclusions. The 2 Mar 2026 Brent move of +$8.92 includes an estimated +$0.39 switch, leaving +$8.53. The ICE second less first spread is a proxy for the BZ roll only when CO1 agrees with the front close on both sides of the switch. Two 2016 comparisons fail that check and four pairs are missing. No scored event crosses year-end. The prior week for 5 Jan 2009 was +24.53% through 31 Dec and +2.90% thereafter. The paths ledger splits year-crossing lead-ins.
 
-### 7. Christmas weekend, as checked 27 Dec 2026 at 02:07 UTC
+### 7. Christmas weekend, as checked 27 Dec 2026 at 02:27 UTC
 
 [Yahoo daily closes by delivery](oil/christmas.csv), **24 Dec settlement proxies**. These are NYMEX futures. Official ICE settlement and first ICE trade require separate verification.
 
@@ -158,7 +158,7 @@ Two separately dated records reproduce $90.80 and $80.93. [Straits.live’s hour
 | 26 Dec 16:54:59 | [Al Jazeera English](https://raw.githubusercontent.com/chanhao2016-maker/attention-flow/d3ac6094d202cd83cf3bb068f94860c1d024f5ad/data/raw/channel_videos/2026/12.jsonl.gz) relays Iran’s navy saying a tanker caught fire after hitting a mine in Hormuz. | The report refers to five over two days. **Unconfirmed** and counted as a related claim. The [18:28 Tehran Times headline](https://raw.githubusercontent.com/Shrexy2302/hormuz-monitor/ebb90a892fd8154806135ad626f6c7dcfb3352fc/data/status.json) also cites Iran. No independently established flow loss. |
 | 26 Dec 19:41:16 | The IMO mirror first records damage to FEI JING on **24 Dec**, 19 nautical miles northeast of Khasab. | Listed as confirmed. UKMTO 269 already reported a security incident there on 24 Dec at 17:37. This later posting does not verify the new mine claims. |
 
-[Report times and source records](oil/christmas_reports.csv) distinguish archive timestamps from news publication. The latest archived UKMTO record is 270. The mirrors can lag, and a missing update does not establish that shipping has been quiet. [Report source receipts](oil/report_sources.csv) · [Archive sources](oil/archive_sources.csv) · [Public source receipts](oil/sources.csv) · [Additional market sources](oil/price_check_sources.csv)
+[Report times and source records](oil/christmas_reports.csv) distinguish archive timestamps from news publication. The latest archived UKMTO record is 270. The [latest versions of five public files](source_check.csv) matched the study at 02:27 UTC. The mirrors can lag, and a missing update does not establish that shipping has been quiet. [Report source receipts](oil/report_sources.csv) · [Archive sources](oil/archive_sources.csv) · [Public source receipts](oil/sources.csv) · [Additional market sources](oil/price_check_sources.csv)
 
 ## 2 · TTF around supply cut-offs known in advance | D
 
@@ -319,7 +319,7 @@ Cash Brent has no roll. The [calendar estimates](gas/estimated_roll.csv) also sp
 
 Legacy means signed **before 17 June 2025**, unchanged apart from specified reductions in quantity, price or fees, confidentiality, operational or address changes, intra-group transfers, judicial or arbitration requirements or specified landlocked national delivery changes. Quantities cannot exceed the original contracted quantities, with limited recognition of make-up quantities paid before 17 June 2025. Natural gas derivatives are excluded from the supply-contract definitions. After a declared emergency and a Commission decision, Article 13 permits suspensions for short contracts only, up to four weeks at a time. Article 14 preserves the separate LNG sanctions. Article 3ra(5)–(6) provides limited third-country transport and transfer exceptions. These confer no general permission to import into the EU. The statutes do not identify private contracts expiring on 1 January or determine cancellation, diversion or payment obligations.
 
-**Market through 24 December 2026.** Data fetched 27 December UTC. Prices below are daily closes or reconstructions, with no official ICE settlement claim.
+**Market through 24 December 2026.** Data fetched 27 December UTC. The [storage recheck](source_check.csv) at 02:27 UTC showed the same file. Prices below are daily closes or reconstructions, with no official ICE settlement claim.
 
 | Measure | Latest | Comparison and provenance |
 |---|---:|---|

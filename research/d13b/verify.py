@@ -375,6 +375,14 @@ def check_equity():
 
 
 def check_package():
+    receipts = {r['receipt']:r['sha256'] for r in read('oil/report_sources')}
+    receipts['gie'] = next(r['sha256'] for r in read('gas/sources')
+                           if r['url'].endswith('gie_agsi.parquet'))
+    latest = read('source_check')
+    assert {r['source'] for r in latest} == {'aj_12.jsonl.gz','alerts.json','maritime','xmas_md','xmas_sh','gie'}
+    for row in latest:
+        assert row['sha256']==receipts[row['source']] and yes(row['matches_study'])
+        assert datetime.fromisoformat(row['latest_file_commit_utc']) <= datetime.fromisoformat(row['checked_utc'])
     expected = documents(list(decisions()))
     for name, content in expected.items():
         assert (HERE/name).read_text()==content, name+' is stale'
