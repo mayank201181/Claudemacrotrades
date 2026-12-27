@@ -5,6 +5,125 @@ Evidence from `42c10620dbe162e5213399573bf5bfed21ea9dc8` on 27 December 2026. Th
 - The root `node_modules/` arrived in one commit, `9b93d23` (#721, 18 Dec). It accounts for 1,534 of 3,697 tracked paths and 20,156,863 bytes. There is no root package manifest. This looks like an accidental install, but it changes how tests resolve modules. On a bare checkout Node resolves jsdom 31.3.0 here. The lock under `tests/` instead specifies 26.1.0. Investigate that difference before any cleanup.
 - `site/style.css.append` looks redundant. Keep it. The layout harness in `tests/technicals/technicals_layout.py:198` reads it and appends it to a stylesheet missing its suffix.
 
+## Which repetitions matter?
+
+- Both copies of `calendar_markets.py` are imported by relative path. Keep the runtime mapping (`attention/calendar_events.py:11`, `attention/catalysts.py:12`) and the research snapshot (`research/c14/calendar_build.py:14`, `research/c14/peers.py:9`). Replaying a study should not silently pick up a live remapping.
+- Review the 38 shared lines in the Pacific and ANZ readers together when spreadsheet formats change. A type change in the date column could otherwise diverge across the two readers.
+- Compare the cut-off and missing-stamp behaviour in the desk pack and bundle before sharing their four-hour freshness checks. Both also have external consumers. Keep the original and reference asset catalogues separate to preserve the historical comparison.
+- The 16 matching lines in the study and archive writers are column names. Maintaining that contract is more useful than treating it as dead logic.
+
+## Copies and similar files
+
+115 paths share 36 identical Git blobs. Includes empty files and licences. Identical content alone does not make two paths interchangeable.
+
+- `altdata/__init__.py`, `altdata/sources/__init__.py`, `asiaflows/__init__.py`, `cftc_live/__init__.py`, `drivers_live/__init__.py`, `hybrid/__init__.py`, `hybrid/a42/__init__.py`, `hybrid/reference_a37/__init__.py`, `miltonberg/__init__.py`, `nextdays/__init__.py`
+- `attention/calendar_markets.py`, `research/c14/calendar_markets.py`
+- `node_modules/@exodus/bytes/fallback/utf8.auto.js`, `node_modules/@exodus/bytes/fallback/utf8.auto.native.js`
+- `node_modules/bcp-47-match/license`, `node_modules/bcp-47/license`
+- `node_modules/data-urls/LICENSE.txt`, `node_modules/html-encoding-sniffer/LICENSE.txt`, `node_modules/whatwg-mimetype/LICENSE.txt`
+- `node_modules/is-alphabetical/license`, `node_modules/is-alphanumerical/license`, `node_modules/is-decimal/license`
+- `node_modules/is-potential-custom-element-name/LICENSE-MIT.txt`, `node_modules/punycode/LICENSE-MIT.txt`
+- `node_modules/jsdom/lib/generated/idl/Function.js`, `node_modules/whatwg-url/lib/Function.js`
+- `node_modules/jsdom/lib/generated/idl/webidl2js-api.js`, `node_modules/whatwg-url/lib/webidl2js-api.js`
+- `node_modules/jsdom/lib/generated/idl/webidl2js-internals.js`, `node_modules/whatwg-url/lib/webidl2js-internals.js`
+- `node_modules/lru-cache/dist/commonjs/browser/diagnostics-channel-browser.d.ts.map`, `node_modules/lru-cache/dist/esm/browser/diagnostics-channel-browser.d.ts.map`
+- `node_modules/lru-cache/dist/commonjs/browser/diagnostics-channel.d.ts`, `node_modules/lru-cache/dist/esm/browser/diagnostics-channel.d.ts`
+- `node_modules/lru-cache/dist/commonjs/browser/index.d.ts`, `node_modules/lru-cache/dist/commonjs/index.d.ts`, `node_modules/lru-cache/dist/commonjs/node/index.d.ts`, `node_modules/lru-cache/dist/commonjs/react-native/index.d.ts`, `node_modules/lru-cache/dist/esm/browser/index.d.ts`, `node_modules/lru-cache/dist/esm/index.d.ts`, `node_modules/lru-cache/dist/esm/node/index.d.ts`, `node_modules/lru-cache/dist/esm/react-native/index.d.ts`
+- `node_modules/lru-cache/dist/commonjs/browser/index.d.ts.map`, `node_modules/lru-cache/dist/commonjs/node/index.d.ts.map`, `node_modules/lru-cache/dist/commonjs/react-native/index.d.ts.map`, `node_modules/lru-cache/dist/esm/browser/index.d.ts.map`, `node_modules/lru-cache/dist/esm/node/index.d.ts.map`, `node_modules/lru-cache/dist/esm/react-native/index.d.ts.map`
+- `node_modules/lru-cache/dist/commonjs/browser/index.js`, `node_modules/lru-cache/dist/commonjs/index.js`, `node_modules/lru-cache/dist/commonjs/node/index.js`, `node_modules/lru-cache/dist/commonjs/react-native/index.js`
+- `node_modules/lru-cache/dist/commonjs/browser/index.js.map`, `node_modules/lru-cache/dist/commonjs/node/index.js.map`, `node_modules/lru-cache/dist/commonjs/react-native/index.js.map`
+- `node_modules/lru-cache/dist/commonjs/browser/index.min.js`, `node_modules/lru-cache/dist/commonjs/index.min.js`, `node_modules/lru-cache/dist/commonjs/react-native/index.min.js`
+- `node_modules/lru-cache/dist/commonjs/browser/perf.d.ts`, `node_modules/lru-cache/dist/commonjs/node/perf.d.ts`, `node_modules/lru-cache/dist/commonjs/perf.d.ts`, `node_modules/lru-cache/dist/commonjs/react-native/perf.d.ts`, `node_modules/lru-cache/dist/esm/browser/perf.d.ts`, `node_modules/lru-cache/dist/esm/node/perf.d.ts`, `node_modules/lru-cache/dist/esm/perf.d.ts`, `node_modules/lru-cache/dist/esm/react-native/perf.d.ts`
+- `node_modules/lru-cache/dist/commonjs/browser/perf.d.ts.map`, `node_modules/lru-cache/dist/commonjs/node/perf.d.ts.map`, `node_modules/lru-cache/dist/commonjs/react-native/perf.d.ts.map`, `node_modules/lru-cache/dist/esm/browser/perf.d.ts.map`, `node_modules/lru-cache/dist/esm/node/perf.d.ts.map`, `node_modules/lru-cache/dist/esm/react-native/perf.d.ts.map`
+- `node_modules/lru-cache/dist/commonjs/browser/perf.js`, `node_modules/lru-cache/dist/commonjs/node/perf.js`, `node_modules/lru-cache/dist/commonjs/perf.js`, `node_modules/lru-cache/dist/commonjs/react-native/perf.js`
+- `node_modules/lru-cache/dist/commonjs/browser/perf.js.map`, `node_modules/lru-cache/dist/commonjs/node/perf.js.map`, `node_modules/lru-cache/dist/commonjs/react-native/perf.js.map`
+- `node_modules/lru-cache/dist/commonjs/index.d.ts.map`, `node_modules/lru-cache/dist/esm/index.d.ts.map`
+- `node_modules/lru-cache/dist/commonjs/node/diagnostics-channel-node.d.ts.map`, `node_modules/lru-cache/dist/esm/node/diagnostics-channel-node.d.ts.map`
+- `node_modules/lru-cache/dist/commonjs/node/diagnostics-channel.d.ts`, `node_modules/lru-cache/dist/esm/node/diagnostics-channel.d.ts`
+- `node_modules/lru-cache/dist/commonjs/perf.d.ts.map`, `node_modules/lru-cache/dist/esm/perf.d.ts.map`
+- `node_modules/lru-cache/dist/commonjs/react-native/diagnostics-channel-react-native.d.ts.map`, `node_modules/lru-cache/dist/esm/react-native/diagnostics-channel-react-native.d.ts.map`
+- `node_modules/lru-cache/dist/commonjs/react-native/diagnostics-channel.d.ts`, `node_modules/lru-cache/dist/esm/react-native/diagnostics-channel.d.ts`
+- `node_modules/lru-cache/dist/esm/browser/index.js`, `node_modules/lru-cache/dist/esm/index.js`, `node_modules/lru-cache/dist/esm/node/index.js`, `node_modules/lru-cache/dist/esm/react-native/index.js`
+- `node_modules/lru-cache/dist/esm/browser/index.js.map`, `node_modules/lru-cache/dist/esm/node/index.js.map`, `node_modules/lru-cache/dist/esm/react-native/index.js.map`
+- `node_modules/lru-cache/dist/esm/browser/index.min.js`, `node_modules/lru-cache/dist/esm/react-native/index.min.js`
+- `node_modules/lru-cache/dist/esm/browser/perf.js`, `node_modules/lru-cache/dist/esm/node/perf.js`, `node_modules/lru-cache/dist/esm/perf.js`, `node_modules/lru-cache/dist/esm/react-native/perf.js`
+- `node_modules/lru-cache/dist/esm/browser/perf.js.map`, `node_modules/lru-cache/dist/esm/node/perf.js.map`, `node_modules/lru-cache/dist/esm/react-native/perf.js.map`
+- `node_modules/parse5-parser-stream/LICENSE`, `node_modules/parse5/LICENSE`
+- `node_modules/tldts-core/LICENSE`, `node_modules/tldts/LICENSE`
+- `node_modules/tldts-core/dist/cjs/src/lookup/interface.js.map`, `node_modules/tldts-core/dist/es6/src/lookup/interface.js.map`
+- `node_modules/tough-cookie/dist/index.d.cts`, `node_modules/tough-cookie/dist/index.d.ts`
+
+### Similar files (49 pairs)
+
+Distinct blobs sharing at least 85% of the union of their distinct trimmed nonblank lines, minimum five such lines. Order and repeated lines do not affect this screen. Compressed JSON was expanded. Binaries are exact-match only.
+
+- 100.0% `node_modules/tldts-core/src/lookup/interface.ts` and `node_modules/tldts-core/dist/types/src/lookup/interface.d.ts`
+- 99.7% `node_modules/undici/lib/milo/simd.js` and `node_modules/undici/lib/milo/no-simd.js`
+- 99.0% `node_modules/punycode/punycode.js` and `node_modules/punycode/punycode.es6.js`
+- 98.9% `node_modules/decimal.js/decimal.mjs` and `node_modules/decimal.js/decimal.js`
+- 96.9% `node_modules/lru-cache/dist/esm/react-native/index.js` and `node_modules/lru-cache/dist/commonjs/react-native/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/react-native/index.js` and `node_modules/lru-cache/dist/commonjs/node/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/react-native/index.js` and `node_modules/lru-cache/dist/commonjs/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/react-native/index.js` and `node_modules/lru-cache/dist/commonjs/browser/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/node/index.js` and `node_modules/lru-cache/dist/commonjs/react-native/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/node/index.js` and `node_modules/lru-cache/dist/commonjs/node/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/node/index.js` and `node_modules/lru-cache/dist/commonjs/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/node/index.js` and `node_modules/lru-cache/dist/commonjs/browser/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/index.js` and `node_modules/lru-cache/dist/commonjs/react-native/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/index.js` and `node_modules/lru-cache/dist/commonjs/node/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/index.js` and `node_modules/lru-cache/dist/commonjs/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/index.js` and `node_modules/lru-cache/dist/commonjs/browser/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/browser/index.js` and `node_modules/lru-cache/dist/commonjs/react-native/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/browser/index.js` and `node_modules/lru-cache/dist/commonjs/node/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/browser/index.js` and `node_modules/lru-cache/dist/commonjs/index.js`
+- 96.9% `node_modules/lru-cache/dist/esm/browser/index.js` and `node_modules/lru-cache/dist/commonjs/browser/index.js`
+- 96.3% `node_modules/tldts-core/dist/es6/src/extract-hostname.js` and `node_modules/tldts-core/dist/cjs/src/extract-hostname.js`
+- 96.2% `node_modules/tough-cookie/dist/index.js` and `node_modules/tough-cookie/dist/index.cjs`
+- 94.5% `hybrid/reference_a37/hps/asset_catalog.csv` and `hybrid/original_catalog.csv`
+- 93.5% `research/c05/verification/ratios_live.json` and `research/c05/verification/ratios.json`
+- 93.2% `node_modules/tldts-core/dist/es6/src/is-valid.js` and `node_modules/tldts-core/dist/cjs/src/is-valid.js`
+- 91.7% `node_modules/tldts-core/dist/es6/src/is-special-use.js` and `node_modules/tldts-core/dist/cjs/src/is-special-use.js`
+- 91.2% `node_modules/tldts-core/dist/es6/src/is-ip.js` and `node_modules/tldts-core/dist/cjs/src/is-ip.js`
+- 89.5% `node_modules/is-decimal/license` and `node_modules/character-entities/license`
+- 89.5% `node_modules/is-decimal/license` and `node_modules/bcp-47/license`
+- 89.5% `node_modules/is-decimal/license` and `node_modules/bcp-47-match/license`
+- 89.5% `node_modules/is-alphanumerical/license` and `node_modules/character-entities/license`
+- 89.5% `node_modules/is-alphanumerical/license` and `node_modules/bcp-47/license`
+- 89.5% `node_modules/is-alphanumerical/license` and `node_modules/bcp-47-match/license`
+- 89.5% `node_modules/is-alphabetical/license` and `node_modules/character-entities/license`
+- 89.5% `node_modules/is-alphabetical/license` and `node_modules/bcp-47/license`
+- 89.5% `node_modules/is-alphabetical/license` and `node_modules/bcp-47-match/license`
+- 89.5% `node_modules/character-entities/license` and `node_modules/bcp-47/license`
+- 89.5% `node_modules/character-entities/license` and `node_modules/bcp-47-match/license`
+- 88.9% `node_modules/undici/lib/web/fetch/LICENSE` and `node_modules/undici/LICENSE`
+- 88.9% `node_modules/undici/lib/web/fetch/LICENSE` and `node_modules/@exodus/bytes/LICENSE`
+- 88.9% `node_modules/undici/LICENSE` and `node_modules/@exodus/bytes/LICENSE`
+- 88.6% `node_modules/tldts-core/dist/es6/src/lookup/fast-path.js` and `node_modules/tldts-core/dist/cjs/src/lookup/fast-path.js`
+- 88.6% `site/vendor/lightweight-charts-5.3.0/LICENSE` and `node_modules/xml-name-validator/LICENSE.txt`
+- 88.6% `node_modules/tldts-core/dist/es6/src/domain.js` and `node_modules/tldts-core/dist/cjs/src/domain.js`
+- 88.0% `node_modules/tldts-core/dist/es6/src/lookup/extra-suffixes.js` and `node_modules/tldts-core/dist/cjs/src/lookup/extra-suffixes.js`
+- 85.7% `node_modules/is-decimal/package.json` and `node_modules/is-alphabetical/package.json`
+- 85.3% `node_modules/jsdom/lib/generated/idl/StyleSheetList.js` and `node_modules/jsdom/lib/generated/idl/DOMRectList.js`
+- 85.2% `node_modules/jsdom/lib/generated/idl/PopStateEventInit.js` and `node_modules/jsdom/lib/generated/idl/CustomEventInit.js`
+- 85.2% `node_modules/jsdom/lib/generated/idl/GetRootNodeOptions.js` and `node_modules/jsdom/lib/generated/idl/EventInit.js`
+
+### Repeated code (27235 distinct file pairs)
+
+Twelve or more consecutive matching source lines after trimming, ignoring blanks, very short lines and common comment prefixes. Excludes byte-identical file pairs. This flags copied logic as well as standard scaffolding. 27205 pairs touch vendor files and 17 more are SQL pairs. Longest matches for the remaining 13 follow (up to 40, one per pair). Read each pair before drawing conclusions. The script computes the full set.
+
+- 74 lines at `site/style.css.append:33` and `site/style.css:510`
+- 38 lines at `countries/mod/a36_pacific.py:33` and `countries/mod/a35_anz.py:36`
+- 26 lines at `scripts/trendlabels/trendlabels.py:731` and `research/c05/freshness/factor_row.py:30`
+- 18 lines at `scripts/deskpack/deskpack.py:1144` and `scripts/bundle/bundle.py:430`
+- 17 lines at `scripts/trendlabels/test_trendlabels.py:90` and `research/c05/freshness/tl1_edge_patch.py:47`
+- 17 lines at `scripts/tests_a16/test_feeders_a16.py:5` and `scripts/tests_a14/test_feeders_a14.py:7`
+- 16 lines at `technicals/study.py:501` and `technicals/cell_archive.py:23`
+- 15 lines at `.github/workflows/miltonberg.yml:20` and `.github/workflows/alt.yml:21`
+- 14 lines at `tests/test_c05_breadth.py:231` and `scripts/trendlabels/breadth.py:23`
+- 14 lines at `hybrid/transport.py:139` and `altdata/sources/fred.py:14`
+- 13 lines at `.github/workflows/nextdays.yml:16` and `.github/workflows/event_analogs.yml:17`
+- 12 lines at `tests/technicals/independent.py:254` and `technicals/data.py:60`
+- 12 lines at `.github/workflows/technicals_h4.yml:25` and `.github/workflows/technicals.yml:65`
 
 ## Remote heads at the audit cut
 
@@ -168,4 +287,3 @@ All heads except `main`, grouped by most recent same-repo PR matching its tip, t
 - `flows-data`, `flows-mufg`, `health-data`, `hybrid-data`
 - `milton-data`, `nextdays-data`, `seasonality-data`, `seasonality-stories`
 - `technicals-data`, `technicals-h4-data`, `trend-data`, `vol-data`
-
