@@ -1,0 +1,20 @@
+{
+  "topic": 1,
+  "headline": "THIN · When Brent opened at least 1% above Friday, it kept half that gap or more at Tuesday’s close in 9/10 cases versus 26/55 comparable weekends.",
+  "n": 10,
+  "base_rate": "26/55 all ≥1% up gaps, Fri close to Tue close. Unconditional nonzero gaps 40/59 vs 463/874 overall.",
+  "caveat": "Screen open can be late. Sample concentrated in 2026. The pending Christmas report has no observed reopening.",
+  "assets": [
+    "WTI",
+    "Brent",
+    "USDJPY",
+    "USDINR",
+    "USDKRW",
+    "Nikkei",
+    "KOSPI",
+    "Gold",
+    "US 10y future"
+  ],
+  "as_of": "2026-12-24",
+  "why_rejected": "An attack report alone did not reliably lift Brent at the daily open. Only 31/65 gaps were positive versus 459/950 overall."
+}
