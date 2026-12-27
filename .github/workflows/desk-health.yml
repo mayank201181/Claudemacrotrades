@@ -47,8 +47,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p out
-          curl -sf "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/health-data/health.json" -o prev.json || rm -f prev.json
-          python -m scripts.desk_health --out out/health.json --previous prev.json --repair
+          python -m scripts.desk_health --out out/health.json --follow --repair
       # 18 Dec 2026: the clock's own schedule did not fire after it merged, so any Desk health run (these do land,
       # via the data jobs' workflow_run) restarts the clock chain when no clock run is queued or running.
       - name: Keep the Desk health clock running

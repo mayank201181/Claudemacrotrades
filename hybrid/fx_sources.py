@@ -201,6 +201,7 @@ def fetch_fx(raw_dir, as_of):
 def _build_fx(raw_dir, as_of):
     """Build one complete daily clock for Hybrid and Vol before either engine runs."""
     from . import ny_fx
+    from scripts.freshness import last_fx_session
     from vol.sources import fx_universe
 
     root = Path(raw_dir)
@@ -214,6 +215,8 @@ def _build_fx(raw_dir, as_of):
     if not any(s["ny17_rows"] for s in summaries.values()):
         raise ValueError("No native NY-close FX history was recovered")
     cutoff = str(as_of)
+    # Spot FX has no session on 25 December or 1 January. The close before it is still the latest one, not a stale one.
+    due = str(last_fx_session(date.fromisoformat(cutoff)))
     rows = []
     for symbol in symbols:
         bars, coverage = panels[symbol], summaries[symbol]
@@ -223,8 +226,8 @@ def _build_fx(raw_dir, as_of):
         info.update(fx_history=FX_HISTORY, fx_coverage=coverage, source=coverage["latest_source"],
                     first_date=coverage["first_date"], last_date=last, data_through=last,
                     rows=coverage["rows"], history_sufficient=len(bars) >= 252, as_of=cutoff,
-                    expected_lag_days=0, stale=last != cutoff,
-                    status=("missing" if not bars else "ok" if last == cutoff else "stale"),
+                    expected_lag_days=0, stale=last != due,
+                    status=("missing" if not bars else "ok" if last == due else "stale"),
                     error="" if bars else "No qualifying NY-close or official H.10 observation")
         # Replace the entire private input, including corrections, fallback removals
         # and an intentionally empty symbol; a legacy noon CSV can never survive.

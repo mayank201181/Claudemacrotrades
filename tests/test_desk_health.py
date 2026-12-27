@@ -137,6 +137,47 @@ def test_download_sends_token_to_the_api_only(monkeypatch):
     assert seen[1].get_header("Authorization") is None
 
 
+class _Body:
+    def __init__(self, body): self.body = body
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def read(self): return self.body
+
+
+def _outage(monkeypatch, api):
+    """raw.githubusercontent.com is down, as on 26 Dec 2026 16:17-17:17 UTC; `api` answers for the GitHub API."""
+    from urllib.error import HTTPError
+    from scripts import freshness as f
+    calls = []
+
+    def urlopen(req, timeout):
+        calls.append(req)
+        code = 503 if req.full_url.startswith("https://raw.") else api
+        if isinstance(code, int):
+            raise HTTPError(req.full_url, code, "down", {}, None)
+        return _Body(code)
+    monkeypatch.setattr(f.urllib.request, "urlopen", urlopen)
+    monkeypatch.setenv("GH_TOKEN", "tok")
+    return calls
+
+
+def test_raw_outage_reads_the_same_file_through_the_api(monkeypatch):
+    calls = _outage(monkeypatch, b'{"seen": {"x": 1}}')
+    assert h.last_report() == {"seen": {"x": 1}}
+    assert calls[1].full_url == f"{h.API}/contents/health.json?ref=health-data"
+    assert calls[1].get_header("Accept") == "application/vnd.github.raw+json"
+    assert calls[0].get_header("Authorization") is None and calls[1].get_header("Authorization") == "Bearer tok"
+
+
+def test_unreadable_last_report_stops_the_run_but_a_missing_one_does_not(monkeypatch):
+    from urllib.error import HTTPError
+    _outage(monkeypatch, 502)
+    with pytest.raises(HTTPError):
+        h.last_report()
+    _outage(monkeypatch, 404)
+    assert h.last_report() is None
+
+
 def test_h4_rerun_before_it_expires(monkeypatch):
     # 17 Dec 2026: the 23:01 UTC edition expired at 02:01 UTC and the next scheduled run came at 03:12 UTC.
     doc = lambda built: {"generated_utc": built, "assets": [{"id": "EURUSD"}]}
