@@ -12,6 +12,13 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+- **27 Dec 2026, histories behind Movers, Asia flows and Watch** (his asks 00:20, 10:33, 11:02, 11:07 SGT; Themes left out on his
+  word). Codex built C46 (flows), C47 (past releases) and C50 (Movers sigma and size table); each was recalculated on its own
+  code before merging: 0 differences on 9,870 later moves (flows), about 81,000 moves (releases) and 57,191 figures (Movers).
+  Fixed on the way: ordinary percentages instead of logs, the calendar still publishes when its history step fails, and
+  (#1160) one disputed close no longer blanks the 10 and 20 day sigma, which the first live edition did on 45 rows including
+  AUD/USD, DXY and USD/MXN. PRs #1154, #1155, #1156, #1160. No Mac visit.
+
 ### 27 Dec 2026: Movers measures each move against its own history
 
 The owner asked at 00:20 SGT for a lookback, a percentile beside the sigma and a table of past moves for every cell, down to
