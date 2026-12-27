@@ -1629,6 +1629,8 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .db-why .db-voices li:first-child { border-top: 0; }
 .db-meta { font-size: .8rem; color: var(--muted); }
 .db-was { font-size: .85rem; color: var(--warn); }
+.db-because { font-size: .85rem; color: var(--muted); }
+.db-because b { font-weight: 600; }
 .db-old { font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; }
 .db-stale { color: var(--warn); font-weight: 600; }
 @media (max-width: 700px) { .db-two { grid-template-columns: 1fr; } }

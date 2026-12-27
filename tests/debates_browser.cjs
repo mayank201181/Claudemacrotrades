@@ -12,8 +12,8 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
   themes: [
     { k: 'quiet', name: 'Quiet', q: 'Still here?', sides: [{ t: 'Yes', why: [] }, { t: 'No', why: [] }], voices: [v('Kim', 'a', [], ago(90))] },
     { k: 'zebra', name: 'Zebra prices', q: 'Up or down?', sides: [{ t: 'Up', why: [['a2', 'Rain'], ['a1', 'Fewer zebras <b>now</b>'], ['a3', 'Nobody says this']] }, { t: 'Down', why: [['b1', 'More zebras']] }],
-      voices: [v('Ann', 'a', ['a1', 'a2'], ago(7)), v('Bob', 'a', ['a1'], ago(5), { since: '2025-03-04' }), v('Cid', 'a', ['a1'], ago(17), { was: 'down on rain', c: ago(3) }),
-        ...'DEFG'.split('').map((n, i) => v(n + 'x', 'a', [], ago(26 - i), { u: 'javascript:alert(1)' })), v('Zed', 'a', ['a2'], ago(40), { was: 'down' }), v('Hal', 'b', ['b1'], ago(6), { since: '2024-01-02' })] },
+      voices: [v('Ann', 'a', ['a1', 'a2'], ago(7)), v('Bob', 'a', ['a1'], ago(5), { since: '2025-03-04', y: 'Saw <i>none</i> at the zoo.' }), v('Cid', 'a', ['a1'], ago(17), { was: 'down on rain', c: ago(3) }),
+        ...'DEFG'.split('').map((n, i) => v(n + 'x', 'a', [], ago(26 - i), { u: 'javascript:alert(1)', y: ['', 'none', 'unread', 'Price.'][i] })), v('Zed', 'a', ['a2'], ago(40), { was: 'down' }), v('Hal', 'b', ['b1'], ago(6), { since: '2024-01-02' })] },
     { k: 'okapi', name: 'Okapi', q: 'Rare?', sides: [{ t: 'Yes', why: [] }, { t: 'No', why: [] }], voices: [v('Ida', 'a', [], ago(3)), v('Jo', 'b', [], ago(33))] },
   ],
 };
@@ -47,8 +47,8 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
     if (shots) await p.screenshot({ path: path.join(shots, `debates_list_${w}.png`) });
     for (const t of DATA.themes) {
       await p.click(`[data-theme-key="${t.k}"]`);
-      const n = await p.evaluate(() => new Set([...document.querySelectorAll('.db-why .db-voices b')].map((b) => b.textContent)).size);
-      assert.equal(n, new Set(t.voices.map((x) => x.n)).size, `${t.k}: everyone stands under a reason or under No reason given`);
+      const n = await p.evaluate(() => new Set([...document.querySelectorAll('.db-why .db-voices li > div:first-child > b')].map((b) => b.textContent)).size);
+      assert.equal(n, new Set(t.voices.map((x) => x.n)).size, `${t.k}: everyone stands under a reason, Other reasons or No reason found`);
       await p.evaluate(() => { document.querySelector('.db-why').open = true; });
       await fits(t.k);
       if (shots && t.k === (real ? 'dollar' : 'zebra')) await p.screenshot({ path: path.join(shots, `debates_theme_${w}.png`), fullPage: true });
@@ -64,11 +64,13 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
       assert.deepEqual(await p.$$eval('.db-theme', (x) => x.map((y) => y.dataset.themeKey)), ['zebra', 'okapi', 'quiet'], 'a quiet theme moves down and stays');
       await p.click('[data-theme-key="zebra"]');
       const why = await p.$$eval('.db-why summary', (x) => x.map((y) => y.textContent.replace(/\s+/g, ' ').trim()));
-      assert.deepEqual(why, ['Fewer zebras <b>now</b> 3 people, +2 since 1 Dec', 'Rain 1 person, 1 old', 'No reason given 4 people', 'More zebras 1 person'], 'most people first, none last, unused reasons gone');
+      assert.deepEqual(why, ['Fewer zebras <b>now</b> 3 people, +2 since 1 Dec', 'Rain 1 person, 1 old', 'Other reasons 1 person', 'No reason found 3 people', 'More zebras 1 person'], 'most people first, then other reasons, none last, unused reasons gone');
       assert.deepEqual((await p.$$eval('.db-why .db-bar', (x) => x.map((y) => y.style.width))), ['100%', '33.3%', '33.3%'], 'reasons on one scale for both sides, no bar where no reason was given');
       await p.click('.db-why summary');
-      assert.deepEqual(await p.$$eval('.db-why[open] b', (x) => x.map((y) => y.textContent)), ['Bob', 'Ann', 'Cid']);
-      const names = (i) => p.$$eval('.db-two', (x, i) => [...x[i].querySelectorAll('section:first-child li b')].map((y) => y.textContent), i);
+      const said = Object.fromEntries(await p.$$eval('.db-two >> nth=1 >> li', (x) => x.map((y) => [y.querySelector('b').textContent, y.querySelector('.db-because').textContent])));
+      assert.deepEqual([said.Bob, said.Ann, said.Gx, said.Fx, said.Ex], ['Why: Saw <i>none</i> at the zoo.', 'Why: Fewer zebras <b>now</b>; Rain', 'Why: Price.', 'Why: not known, the source could not be read in full', 'Why: gave no reason'], 'the own reason, else the filed ones, else said so');
+      assert.deepEqual(await p.$$eval('.db-why[open] li > div:first-child > b', (x) => x.map((y) => y.textContent)), ['Bob', 'Ann', 'Cid']);
+      const names = (i) => p.$$eval('.db-two', (x, i) => [...x[i].querySelectorAll('section:first-child li > div:first-child > b')].map((y) => y.textContent), i);
       assert.deepEqual(await names(1), ['Cid', 'Bob', 'Ann', 'Gx', 'Fx', 'Ex'], 'a changed mind first, then the newest, six at a time');
       await p.click('[data-more="zebra|new0"]');
       assert.deepEqual((await names(1)).slice(-2), ['Dx', 'Zed'], 'an old view last, a changed mind or not');
