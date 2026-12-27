@@ -111,7 +111,7 @@ def context(day):
 
 def document_index():
     data = []
-    for pattern in ("ngwu_*.json", "aga_*.json", "supp_*.json"):
+    for pattern in ("ngwu_*.json", "aga_*.json", "supp_[0-9]*.json"):
         for path in sorted((WORK/"physical/files").glob(pattern)):
             r = json.loads(path.read_bytes())
             d = pd.to_datetime(r["key"].split("_")[1], format="%Y%m%d")
