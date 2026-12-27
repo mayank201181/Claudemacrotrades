@@ -104,6 +104,32 @@ def drop_ranks(folder, doc):
         print("Movers ranks unavailable for late closes")
 
 
+def drop_cards(folder, before, after):
+    """No tape is available here. Reissue only unchanged rows of this exact build."""
+    path = folder / "moves_scan.json"
+    if not path.exists():
+        return
+    try:
+        scan = json.loads(path.read_text())
+        if (scan["version"] != 1 or scan["asof"] != before["asof"] or scan["built_at"] != before["built_at"]):
+            raise ValueError("Wrong scan edition")
+        old = {r["id"]: r for r in before["rows"]}
+        same = {r["id"] for r in after["rows"] if r == old.get(r["id"])}
+        key = scan["cardFields"].index("id") if "cardFields" in scan else "id"
+        for tier in ("main", "thin"):
+            scan[tier] = [c for c in scan[tier] if c[key] in same]
+        scan["coverage"] = {sid: v for sid, v in scan["coverage"].items() if sid in same}
+        moves.scan_totals(scan)
+        scan["built_at"] = after["built_at"]
+        path.write_text(json.dumps(scan, separators=(",", ":"), allow_nan=False, ensure_ascii=False))
+    except (ValueError, OSError, KeyError, TypeError, AttributeError, IndexError, OverflowError):
+        # A missing file is safer than a partial record. The page checks both stamps and current moves too.
+        try:
+            path.unlink(missing_ok=True)
+        except OSError:
+            print("Movers scan unavailable for late closes")
+
+
 def main(folder, read=feeds.settlements, refresh=feeds.refresh, pause=feeds.PAUSE, tokyo=feeds.japan):
     doc, kept = (json.loads((folder / name).read_text()) for name in ("moves.json", "moves_kept.json"))
     got = [japan(doc, tokyo), euro(doc, kept, read, refresh, pause)]
@@ -112,6 +138,7 @@ def main(folder, read=feeds.settlements, refresh=feeds.refresh, pause=feeds.PAUS
         updated = add(doc, rows)
         moves.save(folder, updated, kept)
         drop_ranks(folder, updated)
+        drop_cards(folder, doc, updated)
     if not left:
         print(f"Moves: the edition of {doc['asof']} is complete")
     return WAIT if left else 0

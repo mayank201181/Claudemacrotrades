@@ -496,10 +496,280 @@ async function historyCheck(browser, width, dark) {
   await page.close();
 }
 
+
+// Exercise the pure grouping function separately from the UI. Reverse the input to catch order-dependent ties.
+async function scanGroups() {
+  const source = readFileSync(path.join(site,'moves-scan.js')).toString('base64');
+  const {groups} = await import('data:text/javascript;base64,' + source);
+  const c = (id, extra) => ({id, h:1, k:5, sigma:2, direction:-1, n:30, hits:24, normal:.5, p:.01, ...extra});
+  const check = (cards, ids) => {
+    const order = list => groups(list).map(group => group.map(x => x.id + x.h));
+    assert.deepEqual(order(cards), ids);
+    assert.deepEqual(order([...cards].reverse()), ids);
+  };
+  // One dollar move across quote conventions. Split changes of horizon ahead, initial sign or forecast direction.
+  check([c('USDJPY'), c('DXY'), c('EURUSD',{sigma:-2,direction:1}), c('USDJPY',{h:2,k:2}),
+    c('USDJPY',{h:5,direction:1}), c('USDJPY',{h:10,sigma:-2}), c('EURJPY'), c('GBPJPY')],
+    [['DXY1','EURUSD1','USDJPY1'], ['EURJPY1'], ['GBPJPY1'], ['USDJPY2'], ['USDJPY5'], ['USDJPY10']]);
+  // Within the same proxy family, use p, count, edge, then stable id / h. No proxy for an unrelated index.
+  check([c('SPY',{n:40,hits:31}), c('SPX',{h:2}), c('SPX'), c('VOO',{normal:.48}), c('IVV',{p:.009}),
+    c('EWY'), c('KOSPI'), c('KOSDAQ'), c('NDX'), c('QQQ')],
+    [['IVV1','SPY1','VOO1','SPX1','SPX2'], ['EWY1','KOSPI1'], ['KOSDAQ1'], ['NDX1','QQQ1']]);
+}
+
+// The scanner is fetched only for the opt-in view. Deliberately serve the supplement
+// late, replace it under an open page and exercise the same detail module as the table.
+async function scanCheck(browser, width, dark) {
+  const page = await browser.newPage({viewport:{width,height:844},colorScheme:dark ? 'dark' : 'light'});
+  page.setDefaultTimeout(8000);
+  const f = twoTables(false), errors = [], requests = [];
+  const fx = (id, name, sign, group = 'FX') => ({...cn,id,name,group,
+    move:cn.move.map(v => v * sign),sigma:cn.sigma.map(v => v * sign)});
+  const extra = [fx('USDJPY','USD/JPY',1), fx('EURUSD','EUR/USD',-1), fx('DXY','Dollar index',1),
+    fx('KOSPI','KOSPI',1,'Equities'), fx('EWY','Korea fund (EWY)',1,'Equities'), {...cn,id:'VIX',name:'VIX',group:'Vol',unit:'pts'}];
+  const edition = {...sample, rows:[...sample.rows,...extra]};
+  const entry = (row, h = 1, rest = {}) => {
+    const i = sample.horizons.indexOf(h);
+    return {id:row.id, h, k:5, direction:-1, floor:Math.abs(row.sigma[i]) > 3 ? 3 : 2, fallback:false, n:31, hits:24, normal:.52,
+      older:11, recent:13, median:.73, gain:1.24, loss:-.56, worst:-2.34, worstDate:'2020-08-12', age:3,
+      move:row.move[i], sigma:row.sigma[i], p:.01, ...rest};
+  };
+  const first = entry(cn, 2, {p:.001});
+  const record = (hits, n) => ({n,hits,normal:.51,weeks:Math.ceil(n / 2),since:'2002-01-01'});
+  const recent = {main:{...record(13,25),normal:.49,since:'2011-03-02'},thin:{...record(15,20),since:'2010-01-04'}};
+  const one = {version:1, asof:edition.asof, built_at:edition.built_at, looks:360, checked:180, chance:1.3,
+    main:[first], thin:[], record:{main:record(740,1250),thin:record(105,200),tradable2010:recent,
+      kinds:{main:{FX:{...record(59,127),normal:.479,since:'2010-02-03'},Vol:record(40,50)},thin:{}}}};
+  const thin = entry(cn, 5, {direction:1,floor:2,fallback:true,n:19,hits:15,older:8,recent:7,p:.08,age:1,loss:null});
+  const others = [...sample.rows.slice(1,11),extra[5]].filter(r => !r.behind).map(r => entry(r,1,{k:2,p:.03}));
+  const many = {...one, main:[...others, entry(cn), entry(extra[0]), entry(extra[1],1,{direction:1}),
+    entry(extra[2]), entry(extra[3]), entry(extra[4],1,{p:.002}), first], thin:[thin]};
+  let file = {...one,main:[]}, hold, offline = false;
+  page.on('pageerror', err => errors.push(err.message));
+  await page.route('**/*', async route => {
+    const req = route.request(), url = new URL(req.url()), name = url.pathname;
+    requests.push(name);
+    if (url.origin === 'https://desk.invalid') {
+      if (name === '/') return route.fulfill({contentType:'text/html',body:
+        '<meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="style.css">' +
+        '<script src="moves.js"></script><main></main>'});
+      if (['/moves.js','/style.css','/moves-scan.js','/moves-history.js'].includes(name))
+        return route.fulfill({path:path.join(site,name)});
+    }
+    if (url.origin === 'https://raw.githubusercontent.com') {
+      assert(!req.headers().authorization && !req.headers().referer);
+      if (offline) return route.abort();
+      if (name.endsWith('/moves_scan.json')) {
+        const payload = file;
+        if (hold) await hold;
+        return payload ? route.fulfill({json:payload}) : route.fulfill({status:404});
+      }
+      if (name.endsWith('/moves.json')) return route.fulfill({json:edition});
+      if (name.endsWith('/moves_rank.json')) return route.fulfill({json:f.ranks});
+      if (name.endsWith('/moves_history/usdcnh.json')) return route.fulfill({json:f.detail});
+    }
+    return route.abort();
+  });
+  const visit = async (query, now = Date.parse('2026-12-22T01:00:00Z')) => {
+    await page.goto('https://desk.invalid/' + query);
+    await page.evaluate(now => {
+      window.clock = now;
+      Date.now = () => window.clock;
+      return MacroDeskMoves.tab(document.querySelector('main'), {active:() => true});
+    }, now);
+    await page.locator('.mv-table').waitFor();
+  };
+  const refresh = async data => {
+    file = data;
+    const response = page.waitForResponse(r => r.url().includes('/moves_scan.json'));
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await response;
+  };
+  const fits = async () => {
+    const overflow = await page.$$eval('.mv-scan, .mv-scan *, .mv-scan-empty, .mv-scan-note', els => els
+      .filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1)
+      .map(e => [e.className,e.textContent.slice(0,30)]));
+    assert.deepEqual(overflow, [], 'clipped scan at ' + width);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'scan wider than screen');
+  };
+  const photo = name => out && page.screenshot({path:path.join(out, 'mv_scan_' + name + '_' + width + (dark ? '_dark' : '') + '.png')});
+  let release;
+  hold = new Promise(resolve => { release = resolve; });
+  const started = page.waitForRequest(req => req.url().includes('/moves_scan.json'));
+  await visit('');
+  await started;
+  assert.equal(await page.locator('.mv-table tbody tr').count(),30,'waiting for the scan cannot hold up the table');
+  release();
+  hold = null;
+  const panel = page.locator('.mv-scan'), empty = page.locator('.mv-scan-empty');
+  const cards = panel.locator(':scope > .mv-scan-list .mv-scan-card');
+  const card = cards.first().locator('> .mv-scan-open');
+  const sheet = page.locator('.mv-sheet');
+  assert.equal(await empty.textContent(),'Nothing passed today · 180 moves checked');
+  await fits();
+  await refresh(one);
+  await card.waitFor();
+  assert(await panel.evaluate(e => !!(e.compareDocumentPosition(document.querySelector('.mv-filters')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+  assert.equal(await cards.count(),1);
+  assert.match(await card.innerText(), /USD\/CNH rose 0.61% in 2 days, \+2.3σ/);
+  assert.match(await card.innerText(), /next 5 days it went down in 24 of 31 separate cases, 77.4%. Normally 52%/);
+  assert.match(await card.innerText(), /\+0.73σ[\s\S]*\+1.24σ[\s\S]*-0.56σ[\s\S]*-2.34σ on 12 Aug 2020/);
+  assert.match(await card.innerText(), /Older half 11 of 15 · Recent half 13 of 16[\s\S]*Day 3 of this episode/);
+  assert.match(await panel.innerText(), /52% against 49% normally[\s\S]*59.2% against 51% normally \(1,250 cards in 625 weeks\)/);
+  assert.match(await panel.locator('.mv-scan-kind').innerText(),
+    /^Currencies\s+Past main cards here: 46.5% right against 47.9% normally \(59 of 127 since 2010\)\./);
+  assert.match(await panel.innerText(), /Background, not a signal/);
+  assert.match(await panel.innerText(), /No thin rows.*Chance alone.*1.3 rows/);
+  await fits();
+  await photo('one');
+  await page.locator('.mv-filters .mv-look button:text-is("1Y")').click();
+  await card.click();
+  await sheet.locator('.mv-size').waitFor();
+  assert.equal(await sheet.locator('h2').textContent(), 'USD/CNH, 2-day moves');
+  for (const [group,choice] of [['Next move','Same way'],['Horizon','2d'],['Lookback','Max']])
+    assert.equal(await sheet.locator('[aria-label="' + group + '"] .active').textContent(),choice);
+  assert.match(await sheet.locator('.mv-scan-note').innerText(),/a reversal.*separate rises.*2σ.*overlap/);
+  await fits();
+  await page.goBack();
+  await sheet.waitFor({state:'detached'});
+  assert(await card.evaluate(el => el === document.activeElement));
+  assert.equal(await page.locator('.mv-filters .mv-look .active').textContent(),'1Y','a card cannot reset the table');
+  await refresh(many);
+  const more = panel.getByRole('button',{name:'Show more'});
+  await more.waitFor();
+  assert.equal(await cards.count(),8);
+  assert.equal(await cards.locator('button:visible').count(),8);
+  assert.match(await card.innerText(), /USD\/CNH rose.*2 days/);
+  const also = cards.first().locator('summary');
+  assert.match(await also.innerText(),/Also.*EUR\/USD.*USD\/CNH \(1d\).*USD\/JPY/);
+  const kinds = panel.locator(':scope > .mv-scan-list .mv-scan-kind');
+  assert.deepEqual((await kinds.locator('h3').allTextContents()).slice(0,2),['Currencies','Equities']);
+  assert.match(await kinds.nth(1).innerText(),/No past main cards here since 2010\./);
+  assert.match(await cards.filter({hasText:'Korea fund'}).innerText(), /Korea fund \(EWY\).*\nAlso.*KOSPI/s);
+  await fits();
+  await photo('many');
+  await also.click();
+  assert.equal(await cards.first().locator('button:visible').count(),5);
+  const linked = cards.first().locator('.mv-scan-also button').filter({hasText:'USD/CNH'});
+  await linked.click();
+  await sheet.locator('.mv-scan-note').waitFor();
+  assert.equal(await sheet.locator('h2').textContent(),'USD/CNH, 1-day moves');
+  await page.goBack();
+  await sheet.waitFor({state:'detached'});
+  assert(await linked.evaluate(el => el === document.activeElement));
+  await more.click();
+  assert.equal(await cards.count(),12);
+  assert.match(await panel.innerText(),/Market 0 fell 1.5bp in 1 day/);
+  assert.match(await kinds.filter({hasText:'VIX'}).innerText(),
+    /Volatility indices[\s\S]*80% right[\s\S]*not directly tradable[\s\S]*VIX rose 0.3 pts in 1 day/);
+  const folded = panel.locator('.mv-scan-thin'), short = folded.locator('.mv-scan-open');
+  assert(!await short.isVisible());
+  assert.match(await panel.innerText(),/Thin list.*10–29 cases[\s\S]*Chance alone.*1.3 rows/);
+  await folded.locator('summary').click();
+  assert.match(await folded.innerText(),/75% against 51% normally[\s\S]*52.5% against 51% normally/);
+  assert.match(await short.innerText(),/fell 1.22% in 5 days, -3.3σ[\s\S]*up in 15 of 19[\s\S]*—[\s\S]*Fewer than 30 cases at 3σ.*2σ or more/);
+  assert.doesNotMatch(await short.innerText(),/episode/);
+  await fits();
+  await short.click();
+  await sheet.locator('.mv-scan-note').waitFor();
+  assert.equal(await sheet.locator('h2').textContent(),'USD/CNH, 5-day moves');
+  await page.goBack();
+  await sheet.waitFor({state:'detached'});
+  assert(await short.evaluate(el => el === document.activeElement));
+  const none = {n:0,hits:0,normal:null,weeks:0,since:null};
+  await refresh({...one, main:[], thin:[thin], chance:.02, record:{...one.record, main:none, tradable2010:{...recent,main:none}}});
+  await panel.getByText('No main cards today.').waitFor();
+  assert.equal(await cards.count(),0);
+  assert.match(await panel.innerText(), /No past main cards.*[\s\S]*Thin list.*[\s\S]*fewer than 0.1 rows/);
+  assert(!await short.isVisible());
+  // Busy editions share column names without losing a single card or changing the group order.
+  const cardFields = Object.keys(first).reverse();
+  const compact = rows => rows.map(c => cardFields.map(k => c[k]));
+  await refresh({...many, cardFields, main:compact(many.main), thin:compact(many.thin)});
+  await panel.locator('.mv-scan-more').waitFor();
+  assert.equal(await cards.count(),8);
+  assert.match(await card.innerText(), /USD\/CNH rose 0.61% in 2 days/);
+  await folded.locator('summary').first().click();
+  assert.match(await short.innerText(), /15 of 19/);
+  // A bad late row or old supplement must not masquerade as an empty but current scan.
+  for (const fail of [null, {...one,asof:'2026-12-18'}, {...one,built_at:'2026-12-21T21:00:00Z'},
+      {...one,cardFields,main:[['short']]},
+      {...one,version:2}, {...one,main:[{...first,sigma:2.7}]}, {...one,main:[{...first,move:.6}]},
+      {...one,main:[entry(sample.rows[2])]}, {...one,record:{}},
+      {...one,record:{...one.record,kinds:undefined}}]) {
+    await refresh(fail);
+    await panel.waitFor({state:'detached'});
+    assert.equal(await empty.count(),0);
+    assert(await page.locator('.mv-table').isVisible());
+    await refresh(one);
+    await card.waitFor();
+  }
+  const intercept = async name => {
+    let capture;
+    const pending = new Promise(resolve => { capture = resolve; });
+    const mask = '**/' + name + '*';
+    await page.route(mask, capture, {times:1});
+    const request = page.waitForRequest(mask);
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await request;
+    return pending;
+  };
+  // An out-of-order response from the old build must lose to a same-date late settlement.
+  const delayed = await intercept('moves_scan.json');
+  edition.built_at = '2026-12-22T00:15:00+00:00';
+  await page.evaluate(() => { window.clock += 301000; });
+  await refresh({...one,built_at:edition.built_at,main:[entry(cn)]});
+  await panel.getByText(/rose 0.31% in 1 day/).waitFor();
+  await delayed.fulfill({json:many});
+  await (await delayed.request().response()).finished();
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  assert.equal(await cards.count(),1);
+  assert.match(await card.innerText(), /rose 0.31% in 1 day/);
+  offline = true;
+  await page.evaluate(() => {
+    window.clock += 301000;
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await panel.waitFor({state:'detached'});
+  assert.equal(await page.locator('.mv-table tbody tr').count(),30);
+  offline = false;
+  // A response requested before the next close was due may turn stale on the wire.
+  await visit('', Date.parse('2026-12-23T00:50:00Z'));
+  await card.waitFor();
+  await page.evaluate(() => { window.clock = Date.parse('2026-12-23T00:59:59Z'); });
+  const onWire = await intercept('moves.json');
+  await page.evaluate(() => { window.clock += 2000; });
+  await onWire.fulfill({json:edition});
+  await panel.waitFor({state:'detached'});
+  await page.getByText(/STALE by 1d/).waitFor();
+  assert.equal(await page.locator('.mv-table tbody tr').count(),30);
+  if (width === 390 && !dark) {
+    // Also read the actual Python builder's output for a generated series, including an empty first-day record.
+    const [ed, scan] = JSON.parse(execFileSync(process.env.PYTHON || 'python3', ['-B','-c',
+      'import json; from tests.test_moves_publication import scanner_edition, history; ' +
+      'ed, lines, cap = scanner_edition(); print(json.dumps([ed,json.loads(history.scan_bytes(ed,lines,cap))]))'],
+    {cwd:path.join(site,'..')}));
+    Object.assign(edition, ed);
+    file = scan;
+    await visit('', Date.parse(ed.built_at) + 7200000);
+    await card.waitFor();
+    assert.equal(await cards.count(),2,'one group for each of the next 2 and 5 days');
+    assert.equal(await panel.locator('.mv-scan-open').count(),10);
+    assert.match(await panel.innerText(),/No past main cards.*[\s\S]*Market Q rose.*bp.*[\s\S]*down in 30 of 30/);
+    await folded.locator('summary').first().click();
+    assert.match(await folded.innerText(),/29 of 29.*[\s\S]*Fewer than 30 cases at 3σ/);
+  }
+  assert(!requests.includes('/api/history/read'));
+  assert.deepEqual(errors,[]);
+  await page.close();
+}
+
 (async () => {
+  await scanGroups();
   const browser = await chromium.launch();
   for (const [w, dark] of [[1280, false], [390, false], [320, true]]) await run(browser, w, dark);
   for (const width of [390, 1280]) for (const dark of [false, true]) await historyCheck(browser, width, dark);
+  for (const width of [390, 1280]) for (const dark of [false, true]) await scanCheck(browser, width, dark);
   await browser.close();
   console.log('ok');
 })().catch(e => { console.error(e); process.exit(1); });

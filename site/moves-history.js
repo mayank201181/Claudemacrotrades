@@ -103,7 +103,7 @@ function sizeLabels(step, unit) {
   });
 }
 
-export function open({button, row, i, asof, look, choose, ranks}, helpers) {
+export function open({button, row, i, asof, look, choose, ranks, card}, helpers) {
   const {node, seg, get, move, sigma, date, iso, cutoff, percentile, lookbacks, HORIZONS, YEARS, expected} = helpers;
   const sheet = node('dialog', 'tc-sheet mv-sheet'), heading = node('header', 'tc-heading');
   const title = node('h2', '', row.name + ', ' + HORIZONS[i] + '-day moves');
@@ -119,7 +119,7 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
   sheet.append(heading, status, content);
   // A reload can leave the previous sheet's state in history, even at the same wall time.
   const token = String(performance.timeOrigin + performance.now());
-  let detail, rank, pending, metric = 0, expanded = '', visible = PAGE, old = false;
+  let detail, rank, pending, metric = card ? 1 : 0, expanded = '', visible = PAGE, old = false;
   function superseded() {
     if (!sheet.open || old) return;
     old = true;
@@ -402,6 +402,12 @@ export function open({button, row, i, asof, look, choose, ranks}, helpers) {
     const left = Object.entries(labels).filter(([k]) => detail.left[k]).map(([k, text]) => detail.left[k] + ' ' + text);
     if (left.length) notes.append(node('p', '', 'Days left out · ' + left.join(' · ')));
     content.replaceChildren(summary(data, matches), info, controls);
+    if (card && metric === 1 && HORIZONS[i] === card.h) {
+      const way = Math.sign(card.sigma) === card.direction ? 'the move continuing' : 'a reversal';
+      content.append(node('p', 'small mv-scan-note', 'The card counted ' + way + ' over ' + card.k +
+        ' days after separate ' + (card.sigma > 0 ? 'rises' : 'falls') + ' of at least ' + card.floor +
+        'σ. “Same way” counts the move continuing within each band. Days can overlap.'));
+    }
     if (detail.version === 2) content.append(node('h3', '', 'By σ: against the usual move just before each date'));
     content.append(distribution('sigma', data, matches ? detail.band[i] : null, from));
     if (detail.version === 2) {

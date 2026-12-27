@@ -1335,6 +1335,36 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .cmp-tally { margin: 0; } .cmp-cols + .card, .tablewrap:has(.cmp-tally) { margin-top: 12px; }
 
 /* Movers (site/moves.js) */
+.mv-scan, .mv-scan-empty { margin: 0 0 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-wrap: pretty; }
+.mv-scan-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; }
+.mv-scan h2 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+.mv-scan h3 { margin: 0; font-size: 1rem; font-weight: 650; }
+.mv-scan-kind { margin-top: .9rem; }
+.mv-scan p, .mv-scan-record { margin: .3rem 0; font-size: .92rem; }
+.mv-scan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  align-items: start; gap: .75rem; margin-top: .7rem; }
+.mv-scan-card { border: 1px solid var(--line); background: var(--panel); border-radius: .7rem; }
+.mv-scan-card:only-child { max-width: 42rem; }
+.mv-scan-open { display: block; padding: .85rem; border: 0; width: 100%; text-align: left; border-radius: inherit;
+  font-size: .95rem; line-height: 1.45; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-wrap: pretty; }
+.mv-scan-open:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.mv-scan-open > span { display: block; }
+.mv-scan-open .mv-scan-title { font-size: 1rem; }
+.mv-scan-title::after { content: ' ›'; color: var(--accent); font-weight: 700; }
+.mv-scan-point { margin-top: .35rem; }
+.mv-scan-open .mv-scan-sizes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .25rem;
+  padding: .45rem .55rem; margin: .55rem 0; background: var(--panel-2); border-radius: .35rem; }
+.mv-scan-sizes small { display: block; font-size: .85rem; }
+.mv-scan-open .small { margin-top: .25rem; }
+.mv-scan summary { color: var(--accent); cursor: pointer; padding: .65rem 0; font-weight: 600; }
+.mv-scan-also { border-top: 1px solid var(--line); }
+.mv-scan-also summary { padding-inline: .85rem; font-size: .9rem; }
+.mv-scan-also button { border-top: 1px solid var(--line); }
+.mv-scan :is(button,summary):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mv-scan-more { width: 100%; margin-top: .7rem; min-height: 40px; }
+.mv-scan-thin { margin-top: .8rem; border-top: 1px solid var(--line); }
+.mv-scan-thin > summary { padding-bottom: .4rem; }
+.mv-scan-note { background: var(--accent-soft); padding: .55rem .7rem; border-radius: .35rem; }
 .mv-filters { gap: .5rem; }
 .mv-look { display: flex; align-items: center; gap: .55rem; min-width: 0; }
 .mv-look .seg { flex-wrap: wrap; }

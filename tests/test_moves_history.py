@@ -434,3 +434,258 @@ def test_roll_with_a_withheld_switch_quote_cannot_create_a_bridge():
     assert np.isnan(win[5].move[143]) and np.isnan(fwd[5][138])
     assert win[1].move[141] == pytest.approx(s.move(141, 142))
     assert fwd[2][140] == pytest.approx(s.move(141, 143))
+
+
+# Scanner. Set the signal and outcome columns directly for exact boundary tests, then run
+# the full pipeline on known closes below. Every fourth date is a possible 1d event.
+def _events(changes, direction=1, extra=0):
+    end = 4 * (len(changes) + 1)
+    tape = history.measurements(walk(end + 1 + extra))
+    past = np.arange(4, end, 4)
+    for w in tape.windows.values():
+        w.sigma[:] = np.nan
+    tape.windows[1].sigma[np.r_[past, end]] = 2
+    tape.forward[2][:-2] = np.resize([-1, 1, -1, 0], len(tape.days) - 2)
+    tape.forward[2][past] = changes
+    tape.forward[2] *= direction
+    tape.windows[2].base[:] = 1
+    return tape, past
+
+
+def _today(tape, **kwargs):
+    return [c for c in history.scan(tape, 2, **kwargs) if c.i == len(tape.days) - 1 and c.h == 1]
+
+
+@pytest.mark.parametrize("direction", [-1, 1])
+def test_scanner_exact_70_percent_flats_scale_at_event_and_sign(direction):
+    changes = [1]*10 + [-1]*4 + [0] + [1]*11 + [-1]*3 + [-3]
+    tape, past = _events(changes, direction)
+    # A different scale at every event, with the largest loss at the very end.
+    scales = np.arange(1, 31)
+    tape.windows[2].base[past] = scales
+    tape.forward[2][past] *= scales
+    tape.windows[1].sigma[2] = -5  # opposite sign, even though its window comes first
+    card, = _today(tape)
+    assert (card.tier, card.floor, card.direction) == ("main", 2, direction)
+    assert (card.n, card.hits, card.older, card.recent) == (30, 21, 10, 11)
+    assert card.normal == (31 + 21) / 123  # all complete two-day moves, including flats
+    assert card.worst_i == past[-1]
+    assert np.array([card.median, card.mean, card.gain, card.loss, card.worst]) * moves.TO_SD == pytest.approx(
+        [1, 11/30, 1, -10/8, -3])
+    tape.windows[1].sigma[-1] = 1.99999
+    assert not _today(tape)
+
+
+def test_scanner_floor_changes_only_on_the_thirtieth_separate_large_case():
+    tape, past = _events([1]*40)
+    z = tape.windows[1].sigma
+    z[-1] = 3
+    z[past[:29]] = 3
+    z[past[1] + 1] = 3  # 30 past readings, only 29 separate
+    z[past[29]] = 2.99999
+    fallback, = _today(tape)
+    assert (fallback.floor, fallback.n) == (2, 40)
+    z[past[29]] = 3
+    large, = _today(tape)
+    assert (large.floor, large.n) == (3, 30)
+    # A failed 3σ test cannot fall back just because the 2σ pool would have passed.
+    tape.forward[2][past[:30:3]] = -1
+    assert not _today(tape)
+    z[-1] = 2.99999
+    low, = _today(tape)
+    assert (low.floor, low.n, low.hits) == (2, 40, 30)
+
+
+def test_scanner_rate_gates_and_one_sided_exact_tail():
+    rule = history.Rule()
+    # 21/30 at 53.5% normal is just outside 5%. Both halves pass.
+    for wins in range(530, 541):
+        tail = sum(math.comb(30, j) * wins**j * (1000-wins)**(30-j) for j in range(21, 31))
+        assert history._passes(30, 21, wins, 1000, 10, rule) == (20 * tail <= 1000**30)
+    assert history._passes(100, 70, 600, 1000, 35, rule)
+    assert not history._passes(100, 70, 601, 1000, 35, rule)
+    for older in (18, 28):  # exactly 60% in one half must still strictly beat normal
+        assert history._passes(60, 46, 599, 1000, older, rule)
+        assert not history._passes(60, 46, 600, 1000, older, rule)
+
+
+def test_scanner_odd_halves_thin_boundaries_and_simple_control():
+    tape, _ = _events([1]*9 + [-1]*7 + [1]*13 + [-1]*2)
+    card, = _today(tape)
+    assert (card.n, card.older, card.recent) == (31, 9, 13)  # 9/15, not 9/16
+    tape, _ = _events([1]*13 + [-1]*2 + [1]*9 + [-1]*7)
+    assert not _today(tape)  # recent 9/16
+    assert _today(tape, rule=history.Rule(simple=True))
+    for changes in ([1]*9, [1]*6 + [0]*4, [1]*5 + [-1]*5):
+        assert not _today(_events(changes)[0])
+    for changes in ([-1]*3 + [1]*7, [-1]*8 + [1]*21):
+        thin, = _today(_events(changes)[0])
+        assert thin.tier == "thin" and thin.n == len(changes)  # older half below 60%
+    assert history._passes(10, 7, 60, 100, 2, history.Rule())
+    assert not history._passes(10, 7, 61, 100, 2, history.Rule())
+    assert not history._passes(30, 21, 60, 100, 10, history.Rule())  # binomial gate returns
+
+
+@pytest.mark.parametrize("n", [10, 30])
+def test_scanner_size_gates_keep_unscaled_cases_in_counts(n):
+    tape, past = _events([.25]*n)
+    card, = _today(tape)
+    assert card.median * moves.TO_SD == pytest.approx(.25)
+    tape.forward[2][past] = .24999
+    assert not _today(tape)
+    tape.windows[2].base[past] = 1 / moves.TO_SD
+    tape.forward[2][past] = [1]*(n-1) + [1-n]  # positive median with exactly zero mean
+    assert not _today(tape)
+    tape.windows[2].base[past[-1]] = np.nan
+    card, = _today(tape)
+    assert (card.n, card.hits, card.mean, card.loss) == (n, n-1, 1, None)
+    tape.windows[2].base[past] = np.nan
+    assert not _today(tape)
+
+
+def test_scanner_completed_by_today_is_in_but_pending_never_enters():
+    tape, past = _events([1]*30, extra=10)
+    t = past[-1] + 4
+    z = tape.windows[1].sigma
+    z[t-1] = 3  # eligible start exactly at the preceding follow-through end
+
+    def issued():
+        return [c for c in history.scan(tape, 2) if c.i == t]
+
+    before, = issued()
+    assert before.n == 30
+    tape.forward[2][t-1:] = -100
+    z[t+1:] = 8
+    assert issued() == [before]
+    # Move the last earlier case so it finishes right at t.
+    z[t-4], z[t-2] = np.nan, 2
+    tape.forward[2][t-2] = 1
+    now, = issued()
+    assert now.n == now.hits == 30 and now.normal == (31 + 30 + 1) / 123
+
+
+def test_scanner_thin_chance_resamples_both_directions_and_tests_sizes_even_on_empty_day():
+    tape, _ = _events([1, -1]*5)
+    tape.forward[2][:-2] = np.resize([1, -1, 1, -1, -1, 1, -1, 1], len(tape.days) - 2)
+    tape.forward[2][0] = np.nan  # equal numbers of +1 and -1
+    chance = []
+    assert not _today(tape, chance=chance)
+    exact = 2 * sum(math.comb(10, i) for i in range(7, 11)) / 2**10
+    assert chance == pytest.approx([exact], abs=.03)
+    tape.forward[2] *= .01  # the median cannot qualify
+    chance = []
+    assert not _today(tape, chance=chance) and chance == [0.]
+
+
+def test_scanner_separate_cases_match_independent_rescans_at_each_cut():
+    rng = np.random.default_rng(42)
+    s = walk(600, holes=True)
+    for loose in (False, True):
+        tape = history.measurements(s, loose=loose, excluded={str(s.d[387])})
+        for h, w in tape.windows.items():
+            events = np.flatnonzero(np.isfinite(w.move) & (rng.random(s.n) < .4))
+            for k in (1, 2, 5):
+                valid, end = np.isfinite(tape.forward[k]), tape.targets[k]
+                taken = history.separate_cases(w.start, events, end, valid)
+                for t in range(20, s.n, 21):
+                    expected = []
+                    for i in events[events < t]:
+                        if not valid[i] or tape.clock[i] + k > tape.clock[t]:
+                            continue
+                        if not expected or tape.clock[w.start[i]] >= tape.clock[expected[-1]] + k:
+                            expected.append(i)
+                    assert taken[end[taken] <= t].tolist() == expected, (loose, h, k, t)
+
+
+def test_scanner_grid_uses_its_own_minimum_and_never_falls_below_its_floor():
+    tape, past = _events([1]*6 + [-1]*4 + [1]*7 + [-1]*3)
+    z = tape.windows[1].sigma
+    z[past], z[-1] = 2.5, 3
+    card, = _today(tape, rule=history.Rule(2.5, 20, 65))
+    assert (card.floor, card.tier, card.hits) == (2.5, "main", 13)
+    assert not _today(tape, rule=history.Rule(3, 20, 65))
+    assert not _today(tape, rule=history.Rule(2.5, 20, 70))
+    z[past] = 3
+    assert _today(tape, rule=history.Rule(2.5, 20, 65))[0].floor == 3
+    thin, = _today(tape, rule=history.Rule(2.5, 30, 65))
+    assert (thin.floor, thin.tier) == (2.5, "thin")
+
+
+def _spikes(extra=0):
+    # At the 31st spike each preceding spike gained 12 bp and then gave back
+    # 12, 11 and 12 bp over one, two and five sessions respectively.
+    n = 31 * 80 + 1 + extra
+    d = np.busday_offset(np.datetime64("2000-01-03"), np.arange(n))
+    c = np.resize([100., 101., 102., 101.], n)
+    c[80::80] = 113.
+    return core.Series(dict(asset_class="Rates", unit="bp"), d, c)
+
+
+@pytest.mark.parametrize("k", [1, 2, 5])
+def test_scanner_live_scale_and_all_cards_unchanged_by_future_closes(k):
+    past, extended = _spikes(), _spikes(extra=23)
+    tape = history.measurements(past)
+    assert tape.windows[1].sigma[-1] == moves.measure(past)[1][1] == 12 / moves.TO_SD
+    before = list(history.scan(tape, k))
+    card, = [c for c in before if c.h == 1 and c.i == past.n-1]
+    assert (card.tier, card.n, card.hits, card.direction, card.floor) == ("main", 30, 30, -1, 3)
+    for shock in (0, 2000):
+        extended.c[past.n:] += shock
+        later = history.measurements(extended)
+        assert [c for c in history.scan(later, k) if c.i < past.n] == before
+        a, b = (history.Outcomes.at_close(x, k) for x in (tape, later))
+        for field in ("total", "up", "down"):
+            np.testing.assert_equal(getattr(a, field), getattr(b, field)[:past.n])
+
+
+def test_scanner_future_price_switch_cannot_push_an_earlier_event_below_2_sigma():
+    series = _spikes(extra=23)
+    t = series.n - 24
+    # Just above 2σ. Back-adjusting all earlier prices with a future quote
+    # moved this reading one rounding step below 2 and erased its card.
+    series.c[t], series.c[t+10] = 103.5055750694736, 100.02
+    meta = dict(asset_class="Commodities", unit="price")
+    before = history.measurements(core.Series(meta, series.d[:t+1], series.c[:t+1]))
+    later = history.measurements(core.Series(meta, series.d, series.c), rolls={str(series.d[t+10])})
+    assert _today(before) and before.windows[1].sigma[t] >= 2
+    assert [c for c in history.scan(later, 2) if c.i <= t] == list(history.scan(before, 2))
+
+
+def test_scanner_episode_resets_at_a_gap_or_change_of_list():
+    s = _spikes(extra=5)
+    s.c[-6:] = 113
+    t = s.n - 6
+
+    def run(series, h):
+        return [(c.tier, c.age) for c in history.scan(history.measurements(series), 2) if c.h == h and c.i >= t]
+
+    assert run(s, 5) == [("main", j) for j in range(1, 6)]
+    assert run(s, 20) == [("thin", 1), ("thin", 2)] + [("main", j) for j in range(1, 5)]
+    gap = core.Series(s.meta, np.delete(s.d, t+2), np.delete(s.c, t+2))
+    assert run(gap, 5) == [("main", j) for j in (1, 2, 1, 2, 3)]
+
+
+def test_scanner_missing_disputed_quarantined_and_switched_closes():
+    s = _spikes()
+    s.meta["quarantine"] = [dict(date=str(s.d[80]), action="quarantine")]
+    missing = core.Series(s.meta, np.delete(s.d, 82), np.delete(s.c, 82))
+    for tape in (history.measurements(missing), history.measurements(s, excluded=moves.quarantined(s.meta)),
+                 history.measurements(s, excluded={str(s.d[79])}), history.measurements(s, excluded={str(s.d[82])})):
+        card, = _today(tape)
+        assert (card.tier, card.n, card.hits, card.floor) == ("thin", 29, 29, 2)
+    assert not _today(history.measurements(s, excluded={str(s.d[-1])}))
+    # The exchange's delivery change is not a 31st comparison case.
+    s.c[120:] += 50
+    s.c[120] = s.c[119] + 50
+    assert _today(history.measurements(s))[0].n == 31
+    card, = _today(history.measurements(s, rolls={str(s.d[120])}))
+    assert card.n == card.hits == 30
+
+
+def test_adjusted_flat_on_two_contract_bases_is_neither_up_nor_down():
+    days = np.busday_offset("2024-01-02", np.arange(6))
+    series = core.Series({"unit": "price"}, days, [100., 101., 98., 98., 98., 98.])
+    tape = history.measurements(series, rolls={str(days[2])})
+    assert tape.forward[2][1] == 0
+    outcomes = history.Outcomes.at_close(tape, 2)
+    assert outcomes.total[-1] == 3 and outcomes.up[-1] == 1 and outcomes.down[-1] == 0
