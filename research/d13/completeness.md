@@ -4,6 +4,8 @@
 
 [Short note](stands_out.md) · [Digest](codex_research.json) · [Frozen candidates](confirm_candidates.md) · [Rebuild](code/README.md)
 
+**122 topic checks** · 74 done · 47 partial · 1 not done. These counts exclude the shared checks. The official 2027 Indian budget date remains unverified.
+
 ## Shared checks
 
 | Scope | Item | Status | Evidence or limitation |

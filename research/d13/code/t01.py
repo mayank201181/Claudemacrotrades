@@ -146,6 +146,12 @@ def oil(asset, events):
         conditional = splits(ev.loc[extras[label]],comp,windows,asset).query('split == "all"')
         conditional['split'] = label+' vs same condition'
         stats = pd.concat([stats,conditional],ignore_index=True)
+    # Daily and hourly futures can reference different delivery months.
+    # Restrict both selection and the waiting comparison to the hourly clock here.
+    large_hourly = q[q.hgap>=1]
+    local = splits(ev[ev.hgap>=1],large_hourly,HOURLY,asset).query('split == "all"')
+    local['split'] = 'hourly gap ≥ 1% vs same hourly condition'
+    stats = pd.concat([stats,local],ignore_index=True)
     target = p.loc['2026-12-24']
     neighbours = nearest(ev.loc[ev.mon.notna() & ev.gap.notna() & ev.tue.notna()],target)
     return ev, stats, neighbours, target, q

@@ -115,6 +115,11 @@ def assemble():
         lines.append(row)
     (ROOT/'stands_out.md').write_text('\n\n'.join(pieces)+'\n')
     (ROOT/'codex_research.json').write_text(json.dumps(records,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+    counts={status:sum(block.count(f' | {status} | ') for block in lines[1:])
+            for status in ('done','partial','not done')}
+    summary=(f"**{sum(counts.values())} topic checks** · {counts['done']} done · {counts['partial']} partial · "
+             f"{counts['not done']} not done. These counts exclude the shared checks. The official 2027 Indian budget date remains unverified.")
+    lines[0]=lines[0].replace('## Shared checks',summary+'\n\n## Shared checks')
     (ROOT/'completeness.md').write_text('\n'.join(lines)+'\n'+BOTTOM)
 
 

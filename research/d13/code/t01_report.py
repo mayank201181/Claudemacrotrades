@@ -158,6 +158,8 @@ def note():
     text += ['', f'**Waiting.** The extension over Sunday 18:00–19:00 NY exceeded the positive giveback by Monday 17:00 NY in '
              f'{w.above}/{w.n} WTI cases versus {w.base_above}/{w.base_n}, and {b.above}/{b.n} Brent versus {b.base_above}/{b.base_n}. '
              'The hourly feed can miss the auction and switch contracts early. The result is a screen-price comparison. By Monday 09:00 Singapore the same test gives ' f'{hit_text(row("WTI","wait_sg"))} for WTI and {hit_text(row("Brent","wait_sg"))} for Brent.',
+             '', '**Large hourly gaps.** For Brent up at least 1% on the hourly feed itself, waiting until Sunday 19:00 NY cost more than the Monday 17:00 NY giveback in '
+             +hit_text(row('Brent','wait_cost','hourly gap ≥ 1% vs same hourly condition'))+'. THIN. These six reports all fall in 2026 and the sample differs from the daily one.',
              '', 'Pre-event split, Friday close to Monday close. Following a rising five-session WTI week, WTI rose '
              +hit_text(row('WTI','mon','week > 0'))+', against '+hit_text(row('WTI','mon','week <= 0'))+
              ' after a non-rising week. [All splits and seven Asian markets](detail/t01_tables.md) · [Separate minute quotes](detail/t01_quotes.md) · [Dated ledger](data/oil_events.csv) · [Five nearest per market](detail/t01_nearest.csv).',
@@ -226,6 +228,13 @@ def details(dates):
               '', 'Hourly open = first available print in Sunday 18:00–19:00 NY. Gap uses Friday 17:00 NY. The final observation of that hour is H1. SG = Monday 09:00 Singapore. '
               'Delay cost = signed extension in the direction of that gap, measured from open to H1 or SG, greater than max(0, directional reversal from open by Monday 17:00 NY). '
               'A report already known at Friday 17:00 is excluded. Counts compare with all usable hourly weekends. Matched opens use the daily Friday and Monday closes only when both open marks agree within one cent.',
+              '', '**THIN · Hourly gaps of at least +1% on their own clock.** Using Friday 17:00 NY through the Sunday 18:00 NY opening bar to qualify the gap, '
+              'the first hour cost more than the Monday giveback on '+hit_text(row('Brent','wait_cost','hourly gap ≥ 1% vs same hourly condition'))+' in Brent and '
+              +hit_text(row('WTI','wait_cost','hourly gap ≥ 1% vs same hourly condition'))+' in WTI. '
+              'For Brent, a zero count in six draws has probability '+f"{(1-1/17)**6:.1%}"+' at the hourly base. '
+              'Only one of the six Brent gaps extended during the first hour. '
+              'The corresponding count for all such openings was 4/17. [Dates and chances](t01_splits.csv) use the separate hourly gap filter. '
+              'The Brent report dates differ from the daily selection. On 29 June 2026, for example, the daily gap was +1.64% and the hourly gap −0.29%.',
               '', '| Market | Hourly gap % | H1 kept % | Cost > giveback H1 | Cost > giveback SG | H1 cost on matched opens |',
               '|---|---:|---:|---:|---:|---:|']
     for a in SYMS:

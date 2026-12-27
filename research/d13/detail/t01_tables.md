@@ -78,6 +78,8 @@ Each cell is up/observed · all up/all observed. No prints are inferred for unkn
 
 Hourly open = first available print in Sunday 18:00–19:00 NY. Gap uses Friday 17:00 NY. The final observation of that hour is H1. SG = Monday 09:00 Singapore. Delay cost = signed extension in the direction of that gap, measured from open to H1 or SG, greater than max(0, directional reversal from open by Monday 17:00 NY). A report already known at Friday 17:00 is excluded. Counts compare with all usable hourly weekends. Matched opens use the daily Friday and Monday closes only when both open marks agree within one cent.
 
+**THIN · Hourly gaps of at least +1% on their own clock.** Using Friday 17:00 NY through the Sunday 18:00 NY opening bar to qualify the gap, the first hour cost more than the Monday giveback on 0/6 vs 1/17 overall in Brent and 1/8 vs 2/16 overall in WTI. For Brent, a zero count in six draws has probability 69.5% at the hourly base. Only one of the six Brent gaps extended during the first hour. The corresponding count for all such openings was 4/17. [Dates and chances](t01_splits.csv) use the separate hourly gap filter. The Brent report dates differ from the daily selection. On 29 June 2026, for example, the daily gap was +1.64% and the hourly gap −0.29%.
+
 | Market | Hourly gap % | H1 kept % | Cost > giveback H1 | Cost > giveback SG | H1 cost on matched opens |
 |---|---:|---:|---:|---:|---:|
 | WTI | +0.26 (22) · +0.18 (80) | +79.32 (22) · +76.62 (77) | 4/22 · 17/71 | 4/22 · 17/71 | 1/2 · 8/33 |

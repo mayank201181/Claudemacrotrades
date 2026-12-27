@@ -178,6 +178,11 @@ def findings():
     large=oil[oil.asset.eq('Brent') & oil.gap.ge(1) & oil.half_tue.notna()]
     assert len(large)==10 and (large.tue>=large.gap*.5).sum()==9
     count(read('t01_splits.csv'),(9,10,26,55),asset='Brent',split='gap ≥ 1% vs same condition',metric='half_tue')
+    for asset,values in [('Brent',(0,6,1,17)),('WTI',(1,8,2,16))]:
+        count(read('t01_splits.csv'), values, asset=asset,
+              split='hourly gap ≥ 1% vs same hourly condition',metric='wait_cost')
+    count(read('t01_splits.csv'),(1,6,4,17),asset='Brent',
+          split='hourly gap ≥ 1% vs same hourly condition',metric='extend')
     for timing,hits,den in [('primary',22,31),('alternate',13,26),('expanded',24,38)]:
         count(read('t02_clock_check.csv'),(hits,den,577,1491),split='all',timing=timing)
     s=read('t03_paths.csv')
