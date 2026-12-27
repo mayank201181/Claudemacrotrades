@@ -6,6 +6,6 @@
   "caveat": "Only one EIA-reported ICE opening price, without tick-level verification. Christmas has no Friday settlement. Several exposures share the same war.",
   "assets": ["Brent", "WTI", "Heating oil", "OVX"],
   "as_of": "2026-12-24",
-  "why_rejected": "The grouped fixed rule gave p=0.63%, but the 427-cell oil search gave 80.22% and the full correction reached 100%. Earlier marks left 2026 reports and their matches tied at 5/6. WTI still held in 6/9, but a holder could give back more than half the reopening gain.",
+  "why_rejected": "The grouped fixed rule gave p=0.63%, but the two-oil search gave 80.22%, the full replay 99.77% and the grading bound 100%. Earlier marks left 2026 reports and their matches tied at 5/6. WTI still held in 6/9, but a holder could give back more than half the reopening gain.",
   "grade": "C"
 }

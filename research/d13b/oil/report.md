@@ -42,9 +42,12 @@ Use Friday’s settlement proxy to the Sunday opening mark. A hit requires Tuesd
 | Exact hypergeometric check | 0.628% |
 | Without grouping / within the two eras / revised opening marks | 0.319% / 0.804% / 1.889% |
 | 20,000 shared date shuffles across 427 oil comparisons, either tail | **80.221%** |
-| Full D13 topic, second 100,000-draw p of 0.640% times 4,490 directional checks, capped at 1 | **100%** |
+| Supplementary replay of all 2,425 archived T01 rows, 19,954 of 20,000 shuffles at least as extreme | **99.770%** |
+| Grading bound for the full topic, second 100,000-draw p of 0.640% times 4,490 directional checks, capped at 1 | **100%** |
 
 The 20 July 2026 hit follows 13 July and counts only once. Other Gulf weekends can still be related. The joint simulation compares the smallest hypergeometric tail across [Brent and WTI choices](search_family.csv) with the fixed tail, preserving label counts and shared date rankings across horizons, size cuts, directions and splits. The broader Bonferroni bound allows both tails for 2,245 nonempty, non-census comparisons in D13’s split and quote tables, including Asian assets. The bound saturating at one is not a probability that the hypothesis is false. Even the narrower joint result misses 5%. The full figure fails the three-test 10% false-discovery check. [Exact results](stats.json) · [Design](design.md)
+
+**Replaying the full search gives much the same conclusion.** I reconstructed the unconditional and report counts and both sign totals for [all 2,425 D13 rows](search_replay.csv). These span Brent and WTI on daily, hourly and minute-quote clocks, the original FX and Asian index responses, gold and the US 10-year future. Grouping linked cases and removing constant outcomes leaves 2,213 variable comparisons. In [19,954 of 20,000 draws](search_replay.json), at least one tail was as small as 0.628%. The precommitted bound remains the grading input. [Replay design](search_replay.md) · [Public source records](search_sources.csv)
 
 ### 4. Matched controls
 

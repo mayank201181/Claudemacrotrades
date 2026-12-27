@@ -45,7 +45,7 @@ def check_protocol():
     assert hashlib.sha256(raw).hexdigest() == DIGEST
     rules = raw.decode().split('## The frozen rules')[1].split('## Tests for each item')[0].strip()
     assert rules in (HERE/'protocol.md').read_text()
-    assert bh([.10,.01,.04]) == [.10,.03,.06] or all(
+    assert all(
         math.isclose(x,y) for x,y in zip(bh([.10,.01,.04]), [.10,.03,.06]))
     assert bh([.03,.03,1.]) == [.045,.045,1.]
     assert grade('agree', True, .04999, .1) == 'A'
@@ -143,6 +143,17 @@ def check_oil():
             assert sum(yes(r['hit']) for r in rows)==tally['hits']
             assert sum(yes(r['control_hit']) for r in rows)==tally['controls_hit']
     assert s['matched']==all(x['hits']>x['controls_hit'] for x in s['matching'].values())
+    replay, manifest = obj('oil/search_replay'), read('oil/search_replay')
+    assert replay['draws']>=10000 and (replay['extreme']+1)/(replay['draws']+1)==replay['search_p']
+    assert replay['rows']==len(manifest)==2425 and replay['testable']*2==s['all_tests']
+    assert sum(yes(r['variable']) for r in manifest)==replay['variable']
+    close(replay['raw_reference'],s['exact_p'],1e-12)
+    for r in manifest:
+        assert int(r['n'])+int(r['linked'])==int(r['d13_n'])
+        assert int(r['base_n'])+int(r['linked'])==int(r['d13_base_n'])
+        assert int(r['d13_above'])-int(r['above'])==int(r['d13_base_above'])-int(r['base_above'])
+    alternative = bh([replay['search_p'],obj('gas/stats')['search_p'],obj('equity/stats')['search_p']])
+    assert all(q>.10 for q in alternative)
     marks = read('oil/christmas')
     assert len(marks)==6 and all(x['session']=='2026-12-24' for x in marks)
     for x in marks:
