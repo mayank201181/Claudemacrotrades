@@ -84,18 +84,25 @@ def test_actual_sessions_scale_each_window_and_missing_ends_use_a_slot(loose):
     assert moves.measure(thin, loose=loose)[5] == pytest.approx((6, 6 * math.sqrt(5/6) / (moves.TO_SD * base)))
 
 
-def test_excluded_interior_and_removed_close_block_the_whole_base_window():
+def test_a_rejected_close_costs_only_the_base_moves_that_start_or_end_on_it():
     s = walk(asset="Rates", unit="bp")
     s.c[:] = np.arange(s.n)
-    s.c[180:] += 800
+    bad = [150, 160, 170, 180, 190, 200]
+    s.c[bad] += 800
     for present in (True, False):
-        tape = s if present else core.Series(s.meta, np.delete(s.d, 180), np.delete(s.c, 180))
-        excluded = {str(s.d[180])}
+        tape = s if present else core.Series(s.meta, np.delete(s.d, bad), np.delete(s.c, bad))
+        excluded = {str(s.d[i]) for i in bad}
         d, readings, _ = history.measure_all(tape, excluded=excluded)
-        at = d.searchsorted(s.d[210])
-        assert readings[10].base[at] == 10
-        cut = core.Series(tape.meta, d[:at + 11], tape.c[:at + 11])
-        assert moves.measure(cut, excluded=excluded)[10] == pytest.approx((10, 1 / moves.TO_SD))
+        at = d.searchsorted(s.d[215])
+        # Six scattered disputes used to void nearly every 10 and 20 session window and blank sigma.
+        # A close History withdrew leaves some windows one session long, scaled back by a square root.
+        near = None if present else .05
+        assert readings[10].base[at] == pytest.approx(10, rel=near)
+        if present:             # two withdrawn closes inside 20 sessions make that window too long
+            assert readings[20].base[at] == pytest.approx(20)
+        end = int(d.searchsorted(s.d[225]))
+        cut = core.Series(tape.meta, d[:end + 1], tape.c[:end + 1])
+        assert moves.measure(cut, excluded=excluded)[10] == pytest.approx((10, 1 / moves.TO_SD), rel=near)
 
 
 def test_edges_ties_minimum_and_greedy_overlap():

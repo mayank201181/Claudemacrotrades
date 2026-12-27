@@ -31,7 +31,7 @@ def _adjust(series, unit, calendar, rolls, excluded):
     d, c = series.d, series.c
     if not len(d) or np.any(d[1:] <= d[:-1]):
         raise ValueError("Need ordered, unique closes")
-    good = ~np.isin(d, np.array(list(excluded), dtype="datetime64[D]"))
+    good = ~moves.rejected(d, excluded)
     if unit == "%":
         good &= c > 0
     clock = moves.session_clock(d, calendar)
@@ -77,9 +77,8 @@ def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rol
             v = (c[b] / c[a] - 1) * 100 if unit == "%" else (c[b] - c[a]) * factor
         return np.where(ok & np.isfinite(v), v, np.nan)
 
-    blocked = moves.base_blocks(d, excluded) + barrier + np.cumsum(~good)
-    switches = moves.base_blocks(d, rolls) if rolls else None
-    result, trade_clock = moves.rolling(clock, loose, change, blocked, switches)
+    switches = moves.switch_blocks(d, rolls) if rolls else None
+    result, trade_clock = moves.rolling(clock, loose, change, ~good, switches)
     forward = {}
     for h in NEXT:
         j = np.minimum(np.searchsorted(trade_clock, trade_clock + h), len(d) - 1)

@@ -21,7 +21,8 @@ Each date pairs move and σ. Signed-in readers can open History charts. Share li
 - σ = move / (1.2533 × BASE), using √(π/2) in full. Regular moves allow one missing close at 5d and longer. Irregular
   prints count sessions and allow up to two extra at 5d and longer. Only a longer window is scaled
   by √(h / actual sessions), both in BASE and the numerator. Raw moves and percentiles stay unscaled.
-  A missing end consumes a slot. Base windows crossing excluded closes or switches do not count.
+  A missing end consumes a slot. Base moves that start or end on an excluded close do not count; one inside
+  the window does not matter. Base windows crossing a switch without a usable quote do not count.
 - Unrounded bands are ≤−5, (−5,−4], (−4,−3], (−3,−2], (−2,−1], (−1,0), [0,1), [1,2),
   [2,3), [3,4), [4,5), ≥5. Shares use all eligible days, including those without σ.
 - Size uses the same edges in multiples of a step, with zero in the first positive band. Divide the 99th
