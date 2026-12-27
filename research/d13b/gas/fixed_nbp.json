@@ -1,0 +1,29 @@
+{
+  "ICE_events": 9,
+  "fixed_hits": 7,
+  "front_hits": 6,
+  "eligible": 7526,
+  "raw_front_lower": 3852,
+  "paired_front_lower": 3849,
+  "paired_n": 7518,
+  "paired_fixed_lower": 3949,
+  "paired_fixed_rate": 0.5252726789039638,
+  "missing_pairs": 8,
+  "first_quote": "1997-01-30",
+  "first_quote_value": 0.106,
+  "missing_D0": [
+    "2026-06-29",
+    "2026-06-30",
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-09-29",
+    "2026-09-30"
+  ],
+  "pooled_n": 24,
+  "pooled_hits": 12,
+  "pooled_base": 0.49403472601684967,
+  "pooled_base_all_missing_up": 0.493825342807082,
+  "pooled_base_all_missing_down": 0.4942239609309193
+}

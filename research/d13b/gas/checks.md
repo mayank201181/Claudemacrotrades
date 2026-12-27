@@ -11,7 +11,7 @@
 | 2 | Adverse and favourable moves | partial | [D0 to D+2](windows.csv), [ICE ranges](direct_windows.csv) for 10/13 TTF cases plus both 2026 stages, [TRPC 2014](holiday_ranges.csv) separately. TTF in 2009 and 2010 and thin contracts have only close bounds or missing scales. |
 | 2 | Ten sessions before and after | done | [Daily paths](paths.csv) and [reaction versus rebound](response.csv) for all 13 originals, both EU stages and contrasts. |
 | 2 | Year-end legs | done | [Separate December and January legs](fragility_legs.csv) use the last available December mark, 30 Dec for 2008. |
-| 2 | Contract roll | partial | [TTF delivery decomposition](ledger.csv) for all 13. Cash Brent has zero roll. NBP [paired quotes](direct_windows.csv) give a conditional bridge. Missing contract IDs or prices limit exact attribution on other futures. |
+| 2 | Contract roll | partial | [TTF delivery decomposition](ledger.csv) for all 13. Cash Brent has zero roll. [Calendar estimates](estimated_roll.csv) split ICE NBP, TTF, Brent and Henry Hub. [Fixing NBP delivery](fixed_nbp.json) changes one sign. Missing contract IDs or named quotes limit exact attribution. |
 | 2 | 1 Jan 2027 Russian contracts | done | Regulation 2026/261 Articles 2–4, 13–14 and 833/2014 Article 3ra establish the import classes. Private termination terms are outside the statutes. |
 | 2 | TTF, spread and storage | done | [24 Dec named months](today.json), [estimated seasonal spread](seasonal.csv) and [24 Dec EU aggregate](storage.csv). Official ICE seasonal settlement unavailable. |
 | 2 | December change beside prior cases | done | [18 and 17 session lead-ins](runup.csv). Eight complete grouped histories. The 2027 deadline is still ahead. |
