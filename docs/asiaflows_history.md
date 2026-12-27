@@ -46,7 +46,7 @@ Earlier records are public transcriptions. Release dates follow C31, without a c
 - During runs from the close before the window to its end. After runs from the first close strictly after release to 2 or 5 sessions later.
   Use the trade date for same-day prints, Friday for PSE, the next day for KSD and the printed report for NSDL.
   MoF uses the fourth open Tokyo day in a week after Saturday. Short weeks roll forward. Shared releases count once for forward outcomes.
-- Report median log moves in percent, share positive and available cases. Positive FX means local strength against USD.
+- Moves are measured in logs and shown on the page as ordinary percentages, like Movers. Report medians, share positive and available cases. Positive FX means local strength against USD.
   Yields use bp. Continuation compares the next five report periods after release with the original direction, including for controls.
 - Ordinary means signed dollars between the 25th and 75th percentiles of earlier flows after 60 sums (52 weekly).
   Match with replacement, 45–1,461 calendar days earlier, before the window and on the same side of 1 Jan 2019.

@@ -31,6 +31,8 @@ const count = n => Number.isInteger(n) && n >= 0 ? n.toLocaleString('en-US') : '
 const percent = n => finite(n) ? (n > 0 && n < .05 ? '<0.1' : +n.toFixed(1)) + '%' : '—';
 function move(n, unit) {
   if (!finite(n)) return '—';
+  // Prices are measured in logs. Shown as an ordinary percentage, like Movers: a log move of -20.3 is -18.4%.
+  if (unit === '%') n = 100 * Math.expm1(n / 100);
   const rounded = n.toFixed(unit === 'bp' ? 1 : 2);
   return (+rounded > 0 ? '+' : '') + (+rounded ? rounded : rounded.replace('-', '')) + unit;
 }
@@ -372,7 +374,7 @@ export function open({p, horizon, look, looks, choose, get, ordinal, usd, restor
       node('p', '', 'The five-session medians must differ by more than round-trip costs and the 90% interval from resampling matched cases must exclude zero for the difference to stand out.'),
       node('p', '', 'A dash means a missing observation, too little history or no usable match. Some individual moves are withheld to protect daily price histories. They still count in the table.'),
       node('p', '', dates(detail.sources.join(' '))));
-    const foot = node('p', 'small muted', 'None of C31’s tests passed the 10% false-discovery cut. Heavy foreign selling in Korea continued over the next five reports in 548 of 695 cases against 340 on matched days.');
+    const foot = node('p', 'small muted', 'A description of the past, not a forecast. In our study of 27 December 2026 none of these patterns held up once the number of patterns tried was allowed for. What did hold: heavy foreign selling in Korea tends to go on, in 548 of 695 cases over the next five reports against 340 on matched days.');
     content.replaceChildren(summary(h, data, matches), controls, measures, info, distribution(data, matches ? h.band : null),
       noBand, episodes(h, data.first), notes, foot);
   }
