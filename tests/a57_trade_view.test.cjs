@@ -30,7 +30,7 @@ function openBook() {
     assert.equal(fn, 'dash_trades');
     return {data: cards, error: null};
   }};
-  const window = {DASH_CONFIG: {}, supabase: {createClient: () => sb}};
+  const window = {DASH_CONFIG: {}, MD_UPKEEP_STOPPED: '', supabase: {createClient: () => sb}};
   const context = {
     window, document, location: {search: ''}, URLSearchParams, matchMedia: () => ({}),
     Date: class extends Date {static now() {return Date.parse('2026-12-10T00:10:00Z');}},
