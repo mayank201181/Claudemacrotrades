@@ -160,7 +160,7 @@ def test_no_level_leaks_or_chain_across_horizons_even_on_a_sustained_trend(lengt
     from seasonality.moves_sources import prepare
 
     s = synthetic(length)
-    s.c[:] = 874321.123456 + np.arange(s.n)  # a 20-day tail on every eligible day
+    s.c[:] = 874321.123456 + np.cumsum(np.resize([100, 1, 1, 1], length))  # a shock every fourth day
     captured = {}
     row = moves.row("Q", "Rates", "Market Q", s, "", s.d[-1].astype(object), captured=captured)
     line = prepare([row], captured, {}, {})["Q"]
@@ -197,8 +197,9 @@ def test_no_level_leaks_or_chain_across_horizons_even_on_a_sustained_trend(lengt
             for k, x in zip(history.NEXT, tail[:3]):
                 if x is not None:
                     connect(j, j + k)
-    events = doc["h"][-1]["events"]
-    assert len(events) == doc["h"][-1]["tables"][-1]["b"][9][0] == s.n - 1 - 20 - 45
+    events = doc["h"][0]["events"]
+    assert len(events) == sum(r[0] for r in doc["h"][0]["tables"][-1]["b"][9:] if r)
+    assert len(events) >= (length - 24) // 4
     assert any(e[3] is None for e in events) and any(e[3] is not None for e in events)
     # Even the union of all disclosed moves, including every next column, cannot span the series.
     seen = set()

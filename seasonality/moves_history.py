@@ -6,10 +6,8 @@ import gzip
 import json
 import math
 import time
-from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from functools import lru_cache
 
 import numpy as np
 
@@ -18,38 +16,6 @@ from . import core, moves
 LOOKBACKS = (1, 2, 5, 10, 20, None)
 NEXT = (1, 2, 5)
 MIN_RANK = 120
-
-
-@dataclass
-class Windows:
-    """Positions in the tape after removing switches. Invalid readings are NaN, never zero."""
-    start: np.ndarray
-    move: np.ndarray
-    sigma: np.ndarray
-
-
-@lru_cache(maxsize=262144)
-def _sessions(calendar, a, b):
-    return moves.sessions_between(calendar, a, b)
-
-
-def _usual(step, need):
-    """At close i include the change ending at i. The tested window has yet to begin."""
-    def rolling(values):
-        sums = np.cumsum(values)
-        sums[need:] -= sums[:-need].copy()
-        return sums
-
-    count = rolling(np.isfinite(step))
-    live = rolling(step > 1e-9)
-    # Sum each base oldest first, in the same order as measure(). Subtracting a
-    # large cumulative prefix can lose small changes, especially after a peg.
-    clean = np.nan_to_num(step)
-    total = np.zeros_like(clean)
-    for lag in range(min(need, len(step)) - 1, -1, -1):
-        total[lag:] += clean[:len(step) - lag]
-    ok = (count >= moves.MIN_BASE[need]) & (2 * live > count) & (total > 0)
-    return np.divide(total, count, out=np.full(len(step), np.nan), where=ok)
 
 
 def _adjust(series, unit, calendar, rolls, excluded):
@@ -62,12 +28,10 @@ def _adjust(series, unit, calendar, rolls, excluded):
     d, c = series.d, series.c
     if not len(d) or np.any(d[1:] <= d[:-1]):
         raise ValueError("Need ordered, unique closes")
-    days = d.astype(object)
-    gaps = np.fromiter((_sessions(calendar, a, b) for a, b in zip(days, days[1:])), int)
     good = ~np.isin(d, np.array(list(excluded), dtype="datetime64[D]"))
     if unit == "%":
         good &= c > 0
-    clock = np.r_[0, gaps]
+    clock = moves.session_clock(d, calendar)
     barrier = np.zeros(len(d), dtype=int)
     if rolls:
         c = c.copy()
@@ -102,8 +66,6 @@ def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rol
     unit = unit or series.label
     d, c, good, clock, barrier = _adjust(series, unit, calendar, rolls, excluded)
     end = np.arange(len(d))
-    sessions = np.r_[0, np.maximum(1, np.diff(clock))]
-    trade_clock = np.cumsum(sessions)
     factor = 100.0 if unit == "bp" and series.meta.get("unit") == "%" else 1.0
 
     def change(a, b, valid):
@@ -112,25 +74,9 @@ def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rol
             v = (c[b] / c[a] - 1) * 100 if unit == "%" else (c[b] - c[a]) * factor
         return np.where(ok & np.isfinite(v), v, np.nan)
 
-    step = np.abs(change(np.maximum(0, end - 1), end, end > 0))
-    if loose:
-        step /= np.sqrt(np.maximum(1, sessions))
-    usual = {n: _usual(step, n) for n in moves.MIN_BASE}
-    result = {}
-    for h in moves.HORIZONS:
-        if loose:
-            # Last print at or before the requested start, with the same grace as windows().
-            start = np.searchsorted(trade_clock, trade_clock - h, side="right") - 1
-            i = np.maximum(start, 0)
-            length = trade_clock - trade_clock[i]
-            valid = (start >= 0) & (length <= h + (2 if h >= 5 else 0))
-        else:
-            i = np.maximum(end - h, 0)
-            length = h
-            valid = (end >= h) & (clock - clock[i] <= h + int(h >= 5))
-        move = change(i, end, valid)
-        scale = moves.TO_SD * usual[moves.BASE[h]][i] * np.sqrt(length)
-        result[h] = Windows(i, move, move / scale)
+    blocked = moves.base_blocks(d, excluded) + barrier + np.cumsum(~good)
+    switches = moves.base_blocks(d, rolls) if rolls else None
+    result, trade_clock = moves.rolling(clock, loose, change, blocked, switches)
     forward = {}
     for h in NEXT:
         j = np.minimum(np.searchsorted(trade_clock, trade_clock + h), len(d) - 1)
@@ -210,15 +156,15 @@ def _table(window, band, ends, forward):
 
 def _today(row, captured, excluded):
     """The actual contract/print used by this edition, before display rounding."""
-    s, calendar, loose, _ = captured
-    raw = moves.measure(s, calendar, loose)
-    starts = moves.windows(s, calendar, loose)
+    s, calendar, loose, doubt = captured
+    starts = {}
+    raw = moves.measure(s, calendar, loose, excluded=doubt | moves.quarantined(s.meta), starts=starts)
     if row["last"] != str(s.d[-1]) or row["unit"] != s.label:
         raise ValueError("Row and captured closes disagree")
     out = {}
     for k, h in enumerate(moves.HORIZONS):
         pair = raw[h]
-        if pair and not excluded.intersection((str(s.d[starts[h][0]]), row["last"])):
+        if pair and not excluded.intersection((str(s.d[starts[h]]), row["last"])):
             move, sigma = pair
             if _number(move) == row["move"][k] and _number(sigma, 2) == row["sigma"][k]:
                 out[h] = pair

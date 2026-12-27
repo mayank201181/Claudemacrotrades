@@ -37,13 +37,65 @@ def test_vector_equals_live_measure_on_last_and_200_earlier_cuts(asset, unit, lo
 
 def test_no_lookahead_and_no_shock_in_its_own_usual_day():
     s = walk(asset="Rates", unit="bp")
-    s.c[:] = np.arange(s.n) % 2
+    s.c[:] = np.arange(s.n)
     _, before, _ = history.measure_all(s)
     s.c[201:] += 100
     _, after, _ = history.measure_all(s)
     for h in moves.HORIZONS:
         np.testing.assert_equal(before[h].sigma[:201], after[h].sigma[:201])
-        assert after[h].sigma[201] == pytest.approx(after[h].move[201] / (moves.TO_SD * math.sqrt(h)))
+        np.testing.assert_equal(before[h].base[:201], after[h].base[:201])
+        assert after[h].sigma[201] == pytest.approx(after[h].move[201] / (moves.TO_SD * h))
+        assert after[h].sigma[200+h] == pytest.approx((100 + h) / (moves.TO_SD * h))
+        if h > 1:
+            # A change strictly inside the measurement cannot change its endpoints or its base.
+            s.c[201] += 1000
+            _, inside, _ = history.measure_all(s)
+            assert inside[h].sigma[200+h] == after[h].sigma[200+h]
+            s.c[201] -= 1000
+
+
+@pytest.mark.parametrize("loose", [False, True])
+def test_actual_sessions_scale_each_window_and_missing_ends_use_a_slot(loose):
+    s = walk(asset="Rates", unit="bp")
+    # Ten missing sessions in the last 21 leave too few one-day ends.
+    s.c[:] = np.arange(s.n)
+    thin = core.Series(s.meta, np.delete(s.d, np.arange(481, 501, 2)), np.delete(s.c, np.arange(481, 501, 2)))
+    _, windows, _ = history.measure_all(thin, loose=loose)
+    assert np.isnan(windows[1].base[np.where(thin.d == s.d[501])[0][0]])
+
+    # The last five observations span six sessions on the regular tape.
+    # On the loose tape a missing start pushes the measured window to six.
+    missing = [440, 471, 504 if loose else 507]
+    kept = np.delete(np.arange(s.n), missing)
+    thin = core.Series(s.meta, s.d[kept], s.c[kept])
+    _, readings, _ = history.measure_all(thin, loose=loose)
+    w = readings[5]
+    at = w.start[-1]
+    assert kept[at] == 503 and w.length[-1] == 6
+    magnitudes = []
+    for j, day in enumerate(kept):
+        if 503 - 63 < day <= 503:
+            i = np.searchsorted(kept, day - 5, side="right") - 1 if loose else j - 5
+            span = day - kept[i]
+            magnitudes.append(span * math.sqrt(5 / span))
+    assert len(magnitudes) == 62 and max(magnitudes) > 5
+    base = sum(magnitudes) / len(magnitudes)
+    assert w.base[at] == pytest.approx(base)
+    assert moves.measure(thin, loose=loose)[5] == pytest.approx((6, 6 * math.sqrt(5/6) / (moves.TO_SD * base)))
+
+
+def test_excluded_interior_and_removed_close_block_the_whole_base_window():
+    s = walk(asset="Rates", unit="bp")
+    s.c[:] = np.arange(s.n)
+    s.c[180:] += 800
+    for present in (True, False):
+        tape = s if present else core.Series(s.meta, np.delete(s.d, 180), np.delete(s.c, 180))
+        excluded = {str(s.d[180])}
+        d, readings, _ = history.measure_all(tape, excluded=excluded)
+        at = d.searchsorted(s.d[210])
+        assert readings[10].base[at] == 10
+        cut = core.Series(tape.meta, d[:at + 11], tape.c[:at + 11])
+        assert moves.measure(cut, excluded=excluded)[10] == pytest.approx((10, 1 / moves.TO_SD))
 
 
 def test_edges_ties_minimum_and_greedy_overlap():
@@ -90,7 +142,7 @@ def test_calendar_lookbacks_include_the_cut_exclude_today_and_show_first_close()
         prior = s.c[h:-1] - s.c[:-h-1]
         current = s.c[-1] - s.c[-1-h]
         assert rank["p"][k][-1] == int(100 * np.mean(np.abs(prior) < abs(current)))
-        assert sum(r[0] for r in tables[-1]["b"] if r) + moves.MIN_BASE[moves.BASE[h]] == len(prior)
+        assert sum(r[0] for r in tables[-1]["b"] if r) + moves.MIN_BASE[moves.BASE[h]] + h - 1 == len(prior)
         assert all(e[0] < row["last"] for e in doc["h"][k]["events"])
 
 
@@ -154,7 +206,16 @@ def test_10_percent_roll_excluded_from_every_window_base_and_follow_through(loos
     assert win[1].move[110] == pytest.approx(1)
     for h in moves.HORIZONS:
         np.testing.assert_allclose(win[h].move, control[h].move, atol=1e-11)
-        np.testing.assert_allclose(win[h].sigma, control[h].sigma, atol=1e-10)
+        # Real moves survive the adjusted seam. Base windows that straddle
+        # the change of contract are unavailable until they roll out.
+        use = (np.arange(len(d)) < 110 + h) | (np.arange(len(d)) >= 110 + 2*h + moves.BASE[h])
+        np.testing.assert_allclose(win[h].sigma[use], control[h].sigma[use], atol=1e-10)
+        if h == 1:
+            np.testing.assert_allclose(win[h].sigma, control[h].sigma, atol=1e-10)
+        if h == 5:
+            ends = [j for j in range(58, 121) if not 110 <= j <= 113]
+            expected = np.mean(np.abs(control[h].move[ends]))
+            assert win[h].base[120] == pytest.approx(expected)
     for h in history.NEXT:
         np.testing.assert_allclose(next_[h], after[h], atol=1e-11)
     _, doc, _ = with_tape(rolled, rolls=[str(s.d[110])], loose=loose)
@@ -225,7 +286,9 @@ def test_peg_has_no_sigma_until_a_majority_of_prior_steps_moved():
     s.c[300:] += .001 * np.arange(1, s.n - 299)
     _, windows, _ = history.measure_all(s)
     assert np.isnan(windows[1].sigma[310]) and np.isfinite(windows[1].sigma[311])
-    assert np.isnan(windows[20].sigma[350]) and np.isfinite(windows[20].sigma[351])
+    for h, half in [(2, 10), (5, 31), (10, 31), (20, 63)]:
+        assert np.isnan(windows[h].sigma[299 + half + h])
+        assert np.isfinite(windows[h].sigma[300 + half + h])
 
 
 @pytest.mark.parametrize("sign,amount,flag", [(1, 9, 1), (-1, 9, 1), (1, 8, 0), (-1, 7, 0)])

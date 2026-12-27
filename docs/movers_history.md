@@ -12,13 +12,15 @@ Signed-in readers can open available History charts. Share links never request p
 - Percentile ranks the absolute move in %, bp or points. Smaller moves count one, ties half.
   A valid move counts even without σ. Fewer than 120 earlier moves gives a dash.
   Whole percentiles round down so the 90th and 99th badges only appear at their thresholds.
-- σ divides the move by the mean absolute step × √(π/2) × √sessions, exactly as in `moves.measure`.
-  The last step in the base ends at the starting close. Nothing inside the window sets its scale.
-  Use 21 prior steps (minimum 15) through 5d, then 63 (minimum 45). More than half must exceed
-  0.000000001 in magnitude. Otherwise the day counts under “No usual day”.
-- Regular windows take that many observations back, allowing one missing session at 5d and longer.
-  For irregular prints count sessions, allow up to two extra at 5d and longer, and divide each
-  base step by √elapsed sessions. Scale the window by the actual session count.
+- For each h, BASE is the mean absolute h-session close-to-close move over overlapping windows ending
+  in the N sessions up to and including the starting close. Nothing inside the measured move enters.
+  Use 21 sessions (at least 15 valid) for 1d and 2d, 63 (45) for 5d and 10d, 126 (90) for 20d.
+  Fewer independent windows make 10d and 20d rougher. More than half the valid one-session changes
+  must exceed 0.000000001 in magnitude. An absent or zero base means “No usual day”.
+- σ = move / (√(π/2) × BASE). Regular moves allow one missing close at 5d and longer. Irregular
+  prints count sessions and allow up to two extra at 5d and longer. Only a longer window is scaled
+  by √(h / actual sessions), both in BASE and the numerator. Raw moves and percentiles stay unscaled.
+  A missing end consumes a slot. Base windows crossing excluded closes or switches do not count.
 - Unrounded bands are ≤−5, (−5,−4], (−4,−3], (−3,−2], (−2,−1], (−1,0), [0,1), [1,2),
   [2,3), [3,4), [4,5), ≥5. Shares use all eligible days, including those without σ.
 - Windows overlap. Times counts the oldest case in the band, then the first window starting
