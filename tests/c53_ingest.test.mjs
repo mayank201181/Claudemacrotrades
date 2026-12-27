@@ -302,3 +302,17 @@ test.todo('an older feed in the same minute must not update known cards or the c
   assert.equal(inserts(earlier, 'trades')[0].text.includes('do nothing'), true);
   assert.equal(inserts(earlier, 'book_state').length, 0);
 });
+
+test('each outgoing row keeps its own thesis and leaves absent optional text empty', async () => {
+  const cards = [
+    ...first, 'THESIS: toy rolls', 'INVALIDATION: toy stops', 'STRUCTURE: round',
+    '## P9902 — toy cube', 'META: pending · proxy CUBE · short · entry 80 · stop 84 · target 72',
+    'THESIS: toy stacks',
+  ];
+  const [tx] = await post('trade_book', book(stamp, cards));
+  assert.deepEqual(inserts(tx, 'trades').map(({values: [t]}) =>
+    [t.pid, t.thesis, t.invalidation, t.structure]), [
+    ['P9901', 'toy rolls', 'toy stops', 'round'],
+    ['P9902', 'toy stacks', null, null],
+  ]);
+});
