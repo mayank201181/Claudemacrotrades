@@ -20,6 +20,10 @@ and Pipeline Neon collect it with no change of code; Carbon and Neon get it thro
   06:00 as in the text below (changed 24 Dec 2026, 20:49 SGT, with: windows run end to end between two runs).
 - **Changing them.** Grok Bot app on the owner's Mac (not grok.com): open Chief of Staff, write the change in the
   Prompt box, press the arrow (the return key does not send). The bot edits its own routines.
+- **Deleted emails count** (owner's words, 27 Dec 2026, 17:49 SGT: "always whenever checking emails, do check deleted
+  folder too"). Since 27 Dec, 18:10 SGT every Gmail search in the bots uses `in:anywhere -in:spam`. Chief of Staff: seven
+  routines, among them Grok missed, Grok Policy Posts, Grok Full Console and the handle audit. Positioning: the Sunday
+  crowding check and its paused backfill. Data Desk and Viral FinTwit read no mail. Test search: 342 found, 9 in Trash.
 - **Review.** One week of real use, about Thu 31 Dec 2026: count what each sweep gave that no other input had.
 
 ## X Voices, for the Themes tab (from Sun 27 Dec 2026)
@@ -31,10 +35,14 @@ news; only the daily Themes update (10:37 SGT) reads them.
 | Routine | When (SGT) | Subject starts | X calls |
 |---|---|---|---|
 | X Voices daily | daily about 09:37, in by 10:10 | X VOICES — daily | up to 12 |
-| X Voices, the rest of the three months | daily about 11:15, until all 96 accounts are read | X VOICES — add | up to 80 a day |
+| X Voices, the rest of the three months | daily about 06:30 (11:15 until 27 Dec), until all 96 accounts are read | X VOICES — add | up to 80 a day |
 
-- Both stop at 450 X calls left on a Sunday, because the Sunday 17:00 crowding check needs its share of the same 1,000.
-  These caps are ours, not the owner's words; put to him 27 Dec 2026.
+- WHY 06:30 (moved 27 Dec 2026, 18:00 SGT, the coordinator's choice, not the owner's words): what is left at that hour
+  is lost at the 08:00 reset, so the evening Interesting Finds and the data runs lose nothing. The run reads the shared
+  counter, leaves enough for the runs still due before 08:00 (Grok Policy Posts, up to about 61) and uses at most the
+  rest. Its email arrives before the 10:37 Themes update and counts the same day.
+- X Voices daily stops at 450 X calls left on a Sunday, because the Sunday 17:00 crowding check needs its share of the
+  same 1,000. The caps are ours, not the owner's words; put to him 27 Dec 2026.
 - A post is always sent in full text. Short quotes of 40 words hid the meaning of several posts on 27 Dec.
 - Reading one account at a time over the whole period finds what a search by subject misses.
 - A second look at a post works without a visit: ask Grok at grok.com, in his Chrome, to open the post by its number.
