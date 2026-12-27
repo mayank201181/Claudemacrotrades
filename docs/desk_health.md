@@ -28,6 +28,8 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
   shown only when the repair log confirms a dispatch on that check.
 - **Morning check 07:55 SGT** (Claude task, see STATUS): reads `health.json` and the database-fed tabs (Themes,
   Trades, Grok, Positioning, marks) and emails the owner only when something is wrong or newly broken.
+  Trades and marks are frozen on purpose since 27 Dec 2026 (row `trade_upkeep_stopped` in `dash.config`, STATUS Open
+  items 134): their old dates are not a fault while that row exists.
 
 ## How the 06:07 SGT start works (since 14 Dec 2026)
 
