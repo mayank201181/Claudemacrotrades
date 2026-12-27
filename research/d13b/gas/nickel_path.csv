@@ -1,0 +1,64 @@
+asset,unit,d0,effective,event,base_lower,base_n,roll,offset,day,leg,start,change,pct,scope
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-10,2019-12-16,same year,2019-12-16,0,0,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-9,2019-12-17,same year,2019-12-16,5,0.0354987575,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-8,2019-12-18,same year,2019-12-16,-235,-1.6684416,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-7,2019-12-19,same year,2019-12-16,-50,-0.354987575,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-6,2019-12-20,same year,2019-12-16,135,0.958466454,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-5,2019-12-23,same year,2019-12-16,310,2.20092297,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-4,2019-12-24,same year,2019-12-16,205,1.45544906,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-3,2019-12-27,same year,2019-12-16,-85,-0.603478878,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-2,2019-12-30,same year,2019-12-16,140,0.993965211,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,-1,2019-12-31,same year,2019-12-16,-85,-0.603478878,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,0,2020-01-02,from Dec close,2019-12-31,75,0.535714286,reaction
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,1,2020-01-03,from Dec close,2019-12-31,-260,-1.85714286,reaction
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,2,2020-01-06,from Dec close,2019-12-31,-205,-1.46428571,reaction
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,3,2020-01-07,from Dec close,2019-12-31,-140,-1,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,4,2020-01-08,from Dec close,2019-12-31,-190,-1.35714286,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,5,2020-01-09,from Dec close,2019-12-31,125,0.892857143,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,6,2020-01-10,from Dec close,2019-12-31,50,0.357142857,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,7,2020-01-13,from Dec close,2019-12-31,190,1.35714286,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,8,2020-01-14,from Dec close,2019-12-31,-320,-2.28571429,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,9,2020-01-15,from Dec close,2019-12-31,-50,-0.357142857,background
+LME cash,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2376,4762,zero cash,10,2020-01-16,from Dec close,2019-12-31,290,2.07142857,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-10,2019-12-16,same year,2019-12-16,0,0,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-9,2019-12-17,same year,2019-12-16,65,0.459851433,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-8,2019-12-18,same year,2019-12-16,-235,-1.66253979,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-7,2019-12-19,same year,2019-12-16,-40,-0.282985497,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-6,2019-12-20,same year,2019-12-16,140,0.990449239,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-5,2019-12-23,same year,2019-12-16,320,2.26388398,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-4,2019-12-24,same year,2019-12-16,215,1.52104705,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-3,2019-12-27,same year,2019-12-16,-85,-0.601344181,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-2,2019-12-30,same year,2019-12-16,100,0.707463742,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,-1,2019-12-31,same year,2019-12-16,-35,-0.24761231,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,0,2020-01-02,from Dec close,2019-12-31,65,0.460992908,reaction
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,1,2020-01-03,from Dec close,2019-12-31,-290,-2.05673759,reaction
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,2,2020-01-06,from Dec close,2019-12-31,-270,-1.91489362,reaction
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,3,2020-01-07,from Dec close,2019-12-31,-160,-1.13475177,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,4,2020-01-08,from Dec close,2019-12-31,-200,-1.41843972,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,5,2020-01-09,from Dec close,2019-12-31,100,0.709219858,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,6,2020-01-10,from Dec close,2019-12-31,40,0.283687943,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,7,2020-01-13,from Dec close,2019-12-31,180,1.27659574,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,8,2020-01-14,from Dec close,2019-12-31,-330,-2.34042553,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,9,2020-01-15,from Dec close,2019-12-31,-50,-0.354609929,background
+LME 3_month,USD/t,2020-01-02,2020-01-01,Indonesia nickel ore,2348,4664,tenor or contract effect unknown,10,2020-01-16,from Dec close,2019-12-31,270,1.91489362,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-10,2019-12-17,same year,2019-12-17,0,0,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-9,2019-12-18,same year,2019-12-17,-9.2,-0.901165638,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-8,2019-12-19,same year,2019-12-17,15.6,1.52806347,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-7,2019-12-20,same year,2019-12-17,33.5,3.28141836,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-6,2019-12-23,same year,2019-12-17,28.6,2.8014497,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-5,2019-12-24,same year,2019-12-17,29.4,2.87981193,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-4,2019-12-26,same year,2019-12-17,27.2,2.6643158,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-3,2019-12-27,same year,2019-12-17,55.7,5.45597022,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-2,2019-12-30,same year,2019-12-17,57.7,5.6518758,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,-1,2019-12-31,same year,2019-12-17,61.7,6.04368694,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,0,2020-01-01,from Dec close,2019-12-31,-53.3,-4.92333272,reaction
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,1,2020-01-02,from Dec close,2019-12-31,-38.1,-3.51930538,reaction
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,2,2020-01-03,from Dec close,2019-12-31,-62.7,-5.79161278,reaction
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,3,2020-01-06,from Dec close,2019-12-31,-58.9,-5.44060595,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,4,2020-01-07,from Dec close,2019-12-31,-49.8,-4.60003695,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,5,2020-01-08,from Dec close,2019-12-31,-43.4,-4.00886754,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,6,2020-01-09,from Dec close,2019-12-31,-45.2,-4.17513394,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,7,2020-01-10,from Dec close,2019-12-31,-40,-3.69480879,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,8,2020-01-13,from Dec close,2019-12-31,-52.8,-4.87714761,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,9,2020-01-14,from Dec close,2019-12-31,-64.3,-5.93940514,background
+MCX,INR/kg,2020-01-01,2020-01-01,Indonesia nickel ore,1377,2743,tenor or contract effect unknown,10,2020-01-15,from Dec close,2019-12-31,-33.1,-3.05745428,background

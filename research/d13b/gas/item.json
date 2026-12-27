@@ -1,0 +1,11 @@
+{
+  "topic": 2,
+  "headline": "TTF fell by D+1 after 7 of 9 grouped cutoffs. Only 7 of 20 fresh UK gas and commodity cases fell against 48.1% normally.",
+  "n": 9,
+  "base_rate": "Strictly lower on 2,741/5,361 comparable TTF dates. D13 included 14 flats in 2,755 non-rises. Matched cases fell 6/8 against 22/40 comparable dates.",
+  "caveat": "ICE NBP fell 6/9, including four declines before UKG history began. Substituting it narrows the fresh reversal to 11/24 versus 48.9%. Ten observations are OPEC+ cuts. The 1 January 2027 change ends the legacy Russian LNG import exemption. Pipeline deadlines come later.",
+  "assets": ["TTF", "UK NBP", "Henry Hub", "Brent", "ULSD", "API2 coal", "Nickel", "Palm oil"],
+  "as_of": "2026-12-24",
+  "why_rejected": "Four of the scan's 11/13 hits came from repeats of one May–June 2022 episode. The grouped annual shuffle gave 10.24% and the gas search 100%. The matched advantage survived, yet the precommitted UKG front fell only 2/5. Both 2026 EU-stage declines reversed by D+2. A holder cannot rely on a persistent fall after a known cutoff.",
+  "grade": "D"
+}
