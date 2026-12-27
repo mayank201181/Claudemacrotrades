@@ -483,8 +483,8 @@ def assign_grade(row):
         "fx_move5": "FX realised was expected to follow equity implied higher",
     }[row["field"]]
     support = [
-        ("early", first),
-        ("late", last),
+        ("through 2018", first),
+        ("since 2019", last),
         ("against prior matches", match),
         ("without the best years", row["without_best"]),
         ("on disjoint windows", row["nonoverlap"]),
@@ -492,7 +492,7 @@ def assign_grade(row):
     goods = [f"{label} {fmt(x)}" for label, x in support if pd.notna(x) and sign * x > 0]
     why = []
     if n == 0:
-        why = ["No eligible dates."]
+        why = ["Zero eligible dates."]
     elif n < 10:
         why = [f"Only {n} dates. This is a description."]
     elif reverse:
@@ -500,7 +500,7 @@ def assign_grade(row):
     else:
         if not timing:
             why.append(
-                f"The adjusted probability was {row['q']:.3f}."
+                f"The adjusted p-value was {row['q']:.3f}."
                 if row["q"] > ALPHA
                 else f"The full effect was {fmt(diff)} in the wrong direction."
             )
@@ -508,11 +508,19 @@ def assign_grade(row):
             why.append(f"The two eras gave {fmt(first)} and {fmt(last)} on {a} and {b} dates.")
         if not beats:
             why.append(f"The matched difference was {fmt(match)} on {m} dates.")
-    merit = f"{expectation}. The full difference was {fmt(diff)}."
+    if n and "mean" in row:
+        comparison = 0.5 if row["field"] == "fv" else row["normal_mean"]
+        basis = "against a half" if row["field"] == "fv" else "against the eligible mean"
+        merit = (
+            f"{expectation}. Observed {fmt(row['mean'])} {basis} "
+            f"({fmt(comparison)}). The era-adjusted difference was {fmt(diff)}."
+        )
+    else:
+        merit = f"{expectation}. The full difference was {fmt(diff)}."
     remnant = (
-        ("Still in its favour, " + ", ".join(goods) + ".")
+        ("The predicted direction held " + ", ".join(goods) + ".")
         if goods
-        else "No measured check favoured it."
+        else "None of the two eras, matching, year removal or disjoint windows supported the direction."
         if n
         else "The dated sample cannot answer this."
     )
@@ -536,6 +544,7 @@ def thin_cases(uid, m, row, q):
     for i in take:
         j = m.loc[i]
         x = f.iloc[j]
+        same_era = pd.notna(x.end21) and (f.index[j] >= SPLIT or x.end21 < SPLIT)
         data.append(
             dict(
                 test=uid,
@@ -548,9 +557,9 @@ def thin_cases(uid, m, row, q):
                 field=m.spec.field,
                 outcome=m.y[i],
                 matched=m.matched[i, 0],
-                premium21=x.premium,
-                ret21_pct=x.ret21,
-                div21=x.div21,
+                premium21=x.premium if same_era else None,
+                ret21_pct=x.ret21 if same_era else None,
+                div21=x.div21 if same_era else None,
                 p=row["p"],
                 q_family=q,
                 p_year=row["p_calendar_year"],
@@ -611,6 +620,7 @@ def run_tests(frames, specs):
     class_drops(t)
     emit("tests", t)
     emit("periods", details)
+    thin.extend(descriptive_thin(specs, frames, clock, fees))
     emit("thin", thin)
     return t.set_index("test"), prepared
 
@@ -639,6 +649,7 @@ def class_drops(t):
             rows.append(
                 dict(
                     test=k,
+                    rt=raw["rt"],
                     omit=cls,
                     family_n=len(q),
                     defined=int(k in q),
@@ -651,3 +662,40 @@ def class_drops(t):
                 )
             )
     emit("class_drops", rows)
+
+
+def descriptive_thin(specs, frames, clock, fees):
+    """Date disclosure for sparse subgroups already displayed in the auxiliary
+    1/5/21-session and named-month exhibits. No additional primary test or selection.
+    Reuse the identical clock, side, controls and conditional directional tail.
+    """
+    from dataclasses import replace
+
+    def horizons(s):
+        f = frames[s.key]
+        if s.group == "T3" and s.field in ("ret21", "div21"):
+            for h in (1, 5):
+                name = s.field[:-2] + str(h)
+                yield replace(s, name=s.name[:-2] + str(h), field=name, outcome=f[name], end=f[f"end{h}"])
+        elif s.group == "T6":
+            field = "div21" if s.field == "div5" else "fx_move21"
+            end = "end21" if s.field == "div5" else "fx_end21"
+            yield replace(
+                s, name=s.name + "_21", field=field, outcome=f[field], end=f[end], reference=s.mask(False)
+            )
+        elif s.group == "T1" and s.name == "2026":
+            for month in range(1, 13):
+                yield replace(s, name=f"2026-{month:02}", signal=s.signal & (f.index.month == month))
+
+    for spec in specs:
+        for alt in horizons(spec):
+            ix = alt.end.index[alt.mask()]
+            labels = [label for label in PERIODS if 3 <= period(ix, label).sum() <= 9]
+            if labels:
+                item = member(alt, frames[alt.key], fees, clock)
+                distribution = nulls([item], clock)
+                for label in labels:
+                    part = estimate([item], clock, label, distribution)
+                    for entry in thin_cases("aux." + alt.uid, item, part, np.nan):
+                        entry["inference"] = "ancillary description only, outside grade family"
+                        yield entry

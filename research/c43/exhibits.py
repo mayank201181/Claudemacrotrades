@@ -486,7 +486,7 @@ def state_object(key, f, tests, expected):
     if len(like) != t.n:
         raise ValueError("Inconsistent state population")
     obj["state"] = dict(
-        close=a.iv,
+        close=round(a.iv, 4),
         percentile_1y=a.p1 * 100,
         percentile_3y=a.p3 * 100,
         percentile_10y=a.p10 * 100,

@@ -87,17 +87,17 @@ def gaps():
     b = read("shocks").set_index(["index", "period"])
     f = canvas(
         "01",
-        "The premium before the shocks",
+        "Where implied volatility fell short",
         "Implied less the next 21 sessions’ realised volatility, in annualised points. Red means realised exceeded implied.",
     )
-    x = [0.24, 0.328, 0.416, 0.515, 0.64, 0.73, 0.82, 0.91]
-    hints = ["To 2018", "2019–26", "Joint", "Worst", "Aug 2015", "Mar 2020", "Aug 2024", "Jan 2026"]
+    x = [0.227, 0.310, 0.393, 0.476, 0.57, 0.667, 0.75, 0.833, 0.916]
+    hints = ["To 2018", "2019–26", "Joint", "2026", "Worst", "Aug 2015", "Mar 2020", "Aug 2024", "Jan 2026"]
     for i, title in enumerate(hints):
         label(f, x[i], 0.718, title, 10.6, INK, "bold", "center")
     for l, r, s in [
-        (0.198, 0.458, "MEDIAN GAP"),
-        (0.474, 0.556, "MONTH"),
-        (0.596, 0.954, "LAST CLOSE BEFORE THE MONTH"),
+        (0.188, 0.515, "MEDIAN GAP BY START DATE"),
+        (0.531, 0.609, "MONTH"),
+        (0.628, 0.955, "LAST CLOSE BEFORE THE MONTH"),
     ]:
         label(f, (l + r) / 2, 0.769, s, 9.3, GREY, "bold", "center")
         line(f, l, r, 0.747, GREY)
@@ -110,7 +110,7 @@ def gaps():
         series += [
             a.loc[("joint9", key, "all"), "median_gap"] if ("joint9", key, "all") in a.index else np.nan
         ]
-        series += [a.loc[("own", key, "all"), "worst_month_gap"]]
+        series += [b.loc[(key, "2026"), "median_gap"], a.loc[("own", key, "all"), "worst_month_gap"]]
         series += [b.loc[(key, g), "before_gap"] for g in ("2015-08", "2020-03", "2024-08", "2026-01")]
         for j, v in enumerate(series):
             strength = min(1.0, np.sqrt(abs(v) / 12)) if np.isfinite(v) else 0.0
@@ -122,8 +122,8 @@ def gaps():
             )
             f.add_artist(
                 Rectangle(
-                    (x[j] - 0.041, y - 0.0205),
-                    0.082,
+                    (x[j] - 0.039, y - 0.0205),
+                    0.078,
                     0.041,
                     color=fill,
                     linewidth=0,
@@ -209,7 +209,7 @@ def paired():
     finish(
         f,
         "spot_vol",
-        "Big fall means at least one loss of two local normals. Figures are changes in probability, in percentage points. Cash returns are gross.",
+        "Big fall means at least one day with z ≤ −2. The last column shows changes in percentage points. Cash returns are gross.",
         "C43 spot_vol.csv and periods.csv, with underlying round trips alongside outcomes. A joint rise cannot identify option order flow.",
     )
 
@@ -219,7 +219,7 @@ def legs():
     a = t.loc[t.period.eq("all")].set_index(["index", "tail"])
     f = canvas(
         "03",
-        "Which side moved when the spread narrowed?",
+        "Which leg closed the gap with VIX?",
         "Mean contributions over 21 local sessions. Positive points close the initial spread, negative points widen it.",
     )
     label(f, 0.045, 0.762, "■   Local IV", 11.3, TEAL, "bold")
@@ -228,10 +228,10 @@ def legs():
     line(f, 0.607, 0.955, 0.733, GREY)
     for x, msg in [
         (0.045, "Entry"),
-        (0.216, "N"),
+        (0.214, "Paths / N"),
         (0.413, "Contribution (pts)"),
         (0.651, "Hit (%)"),
-        (0.757, "Days to hit"),
+        (0.757, "Sessions"),
         (0.89, "Adverse P90"),
     ]:
         label(f, x, 0.697, msg, 10.7, INK, "bold", "left" if x == 0.045 else "center")
@@ -243,7 +243,7 @@ def legs():
         if i == 4:
             line(f, 0.045, 0.955, y + 0.049)
         label(f, 0.045, y, NAMES[entry[0]] + (" high" if entry[1] == "wide" else " low"), 11.5)
-        label(f, 0.216, y, str(int(row.n)), 11.5, GREY, align="center")
+        label(f, 0.214, y, f"{int(row.paths)} / {int(row.n)}", 10.8, GREY, align="center")
         line(f, 0.264, 0.562, y)
         f.add_artist(Rectangle((0.412, y - 0.025), 0.001, 0.050, color=GREY, lw=0, transform=f.transFigure))
         for h, field, c in [(0.011, "local_mean", TEAL), (-0.011, "us_mean", ORANGE)]:
@@ -269,7 +269,7 @@ def legs():
     finish(
         f,
         "relative",
-        "High and low mark fresh outer-decile entries. Days are medians among hits. Adverse is the 90th percentile widening before a hit or timeout.",
+        "High and low are spread decile entries. Time is the median among hits. Adverse is the 90th percentile widening before a hit or timeout.",
         "C43 relative.csv. Hit statistics use complete paths. Each local close is paired with the most recent earlier US date, up to five days old.",
     )
 

@@ -5,11 +5,13 @@ from __future__ import annotations
 import csv
 import importlib
 import io
+import json
 import os
 import sys
 from collections import defaultdict
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.parse import unquote, urlsplit
 
 import numpy as np
 import pandas as pd
@@ -74,11 +76,23 @@ def receipts(r):
     if len({(row["book"], row["url"]) for row in records}) != len(records):
         raise ValueError("Duplicated receipt")
     emit("sources", sorted(records, key=lambda x: (x["book"], x["url"])))
+    # Price-free inventory for the separate raw-feed replication.
+    chart_root = WORK / "markets/cache/raw/other/query1.finance.yahoo.com"
+    inventory = {}
+    for url in r.other_fetch.RECEIPTS:
+        if urlsplit(url).hostname == "query1.finance.yahoo.com" and "interval=1d" in url:
+            symbol = unquote(urlsplit(url).path.rsplit("/", 1)[-1])
+            if symbol.startswith("^"):
+                inventory[symbol] = str(chart_root / sha(url.encode()))
+    (WORK / "ticker_raw.json").write_text(json.dumps(inventory, indent=2))
 
 
 def capture_panel(r):
     """Reproduce C31 on the shared names plus KOSDAQ and SOX. Prices stay in scratch."""
     PANEL.mkdir(exist_ok=True, parents=True)
+    # The installed holidays 0.110 build does not supply XPHS. C43 does
+    # not use C31's optional home-market holiday annotation for FX.
+    r.acquire.VENUES = {k: v for k, v in r.acquire.VENUES.items() if v != "XPHS"}
     s, ins = r.other_sources, r.instruments
     keys = ins.SHARED + ["KOSDAQ", "SOX"]
     if len(set(ins.SHARED)) != 56:
@@ -171,7 +185,7 @@ def contextual_breadth(series):
         z = pd.concat(fields, axis=1)
         share = z.abs().ge(2).where(z.notna()).mean(axis=1).dropna()
         # This is a lagged feature, never an invented close.
-        out[cls] = share.reindex(calendar).ffill(limit=4).shift()
+        out[cls] = share.astype(float).reindex(calendar).ffill(limit=4).shift()
     return out[CLASSES]
 
 
@@ -250,14 +264,14 @@ def quality(r, digests, vi_clocks, spots):
                 market=k,
                 asset="equity",
                 shared=0,
-                first=x.index[0],
-                last=x.index[-1],
+                first=x.index[0].date(),
+                last=x.index[-1].date(),
                 n=len(x),
                 ohlc=len(x.dropna()),
                 accepted=len(x),
                 accepted_ohlc=len(x.dropna()),
-                accepted_first=x.index[0],
-                accepted_last=x.index[-1],
+                accepted_first=x.index[0].date(),
+                accepted_last=x.index[-1].date(),
                 floor=0.05,
                 units="log %",
                 floor_used=clip.sum(),

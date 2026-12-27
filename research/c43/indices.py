@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 from io import BytesIO
 
@@ -50,8 +51,16 @@ def clean(s):
     return s
 
 
+def unique_prints(s):
+    # QVIX repeats 2 November with conflicting closes in both mirrors.
+    # No date guessing, averaging or prioritisation between the prints.
+    return s.loc[~s.index.duplicated(keep=False)]
+
+
 def series(raw, name, col, **kwargs):
     x = pd.read_csv(BytesIO(raw[name]), index_col=0, parse_dates=[0], **kwargs)
+    if name in ("qvix.csv", "qvix_check.csv"):
+        x = unique_prints(x)
     return clean(x[col])
 
 
@@ -128,19 +137,121 @@ def get_inputs(r):
     if b"Daily Index" not in raw["tw_reader.txt"]:
         raise ValueError("Check the TAIFEX column")
     result["VIXTWN"] = series(raw, "tw.csv", "IVIXTWN")
+    tw_ref = series(raw, "tw_official.csv", "close")
+    # Preserve the original comparison including the failures. Keep the
+    # prespecified tolerance. A reconstructed series cannot supply a close.
+    overlap = pd.concat([result["VIXTWN"], tw_ref], axis=1, join="inner").dropna()
+    a, b = overlap.iloc[:, 0], overlap.iloc[:, 1]
+    delta = (a - b).abs()
+    disagreement = delta.gt(0.011)
+    corr = [a.diff().corr(b.shift(k).diff()) for k in (-1, 0, 1)]
+    audit.append(
+        dict(
+            series="VIXTWN",
+            reference="TAIFEX 13:45 via TaiwanStkInf before exclusions",
+            common_dates=len(delta),
+            tolerance_points=0.011,
+            within=int((~disagreement).sum()),
+            first=delta.index.min().date(),
+            last=delta.index.max().date(),
+            corr_minus_one=corr[0],
+            corr_same=corr[1],
+            corr_plus_one=corr[2],
+        )
+    )
+    # Only a clock check. Neither independent reconstruction enters a signal.
     compare(
-        result["VIXTWN"],
-        series(raw, "tw_official.csv", "close"),
+        a,
+        series(raw, "vixtwn.csv", "vix"),
         "VIXTWN",
-        "TAIFEX 13:45 via TaiwanStkInf",
+        "Leverage dashboard (mixed reconstruction and close), diagnostic",
         0.011,
         audit,
         80,
     )
+    check = series(raw, "tw_replica.csv", "vix")
+    # This independent estimator fails the strict change-correlation check.
+    # Show the failure by year rather than relaxing it or substituting its levels.
+    paired = pd.concat([result["VIXTWN"], check], axis=1, join="inner").dropna()
+    paired = paired.loc[paired.index.weekday < 5]
+    timing = []
+    for period, group in [("all", paired), *paired.groupby(paired.index.year)]:
+        lft, rgt = group.iloc[:, 0], group.iloc[:, 1]
+        cor = [lft.diff().corr(rgt.shift(k).diff()) for k in (-1, 0, 1)]
+        err = (lft - rgt).abs()
+        timing.append(
+            dict(
+                period=period,
+                n=len(err),
+                first=group.index.min(),
+                last=group.index.max(),
+                median_abs=err.median(),
+                max_abs=err.max(),
+                worst=err.idxmax(),
+                within_1=err.le(1).sum(),
+                corr_minus_one=cor[0],
+                corr_same=cor[1],
+                corr_plus_one=cor[2],
+                role="TXO reconstruction. Never used as IV.",
+            )
+        )
+    emit("taiwan_timing", timing)
+    omit = delta.loc[disagreement].index
+    result["VIXTWN"] = result["VIXTWN"].drop(omit)
+    compare(
+        result["VIXTWN"],
+        tw_ref,
+        "VIXTWN",
+        "TAIFEX 13:45 via TaiwanStkInf after contested quotes removed",
+        0.011,
+        audit,
+        80,
+    )
+    notes = [
+        dict(
+            index="VIXTWN",
+            date=d,
+            reason="TAIFEX mirrors differ by more than 0.011",
+            action="omit both",
+            abs_difference=delta.loc[d],
+        )
+        for d in omit
+    ]
+    qraw = pd.read_csv(BytesIO(raw["qvix.csv"]), parse_dates=["date"])
+    for d, block in qraw[qraw.date.duplicated(keep=False)].groupby("date"):
+        notes.append(
+            dict(
+                index="QVIX50",
+                date=d,
+                reason="duplicate date in both mirrors",
+                action="omit both",
+                abs_difference=block.close.max() - block.close.min(),
+            )
+        )
     x = pd.read_csv(BytesIO(raw["SSE_pub.csv"]), encoding="gb18030", parse_dates=["日期"])
     if not x["代码"].eq("000188.SH").all():
         raise ValueError("Incorrect SSE index")
-    result["iVX"] = clean(x.set_index("日期")["收盘价(元)"])
+    source = clean(x.set_index("日期")["收盘价(元)"])
+    # The archive pads the final published quote through July. Publication
+    # stopped from the first post-Lunar session, 22 February 2018.
+    stopped = source.loc["2018-02-22":]
+    if (
+        "2018-02-22 起由中证指数公司暂停发布" not in raw["SSE_stop.md"].decode()
+        or not stopped.eq(source.loc["2018-02-14"]).all()
+    ):
+        raise ValueError("Recheck the last published SSE quote")
+    result["iVX"] = source.loc[:"2018-02-14"]
+    notes.extend(
+        dict(
+            index="iVX",
+            date=d,
+            reason="post-suspension carry in SSE archive",
+            action="omit stale quote",
+            abs_difference=0.0,
+        )
+        for d in stopped.index
+    )
+    emit("index_exclusions", notes)
     compare(result["iVX"], series(raw, "sse.csv", "ivix"), "iVX", "A-cyan SSE archive", 0.011, audit, 650)
     result["QVIX50"] = series(raw, "qvix.csv", "close")
     compare(
@@ -209,9 +320,14 @@ def monthly_contract(data, expiry):
     """An expiration is not a roll-adjusted time series. Exclude final settlement."""
     lines = data.decode("utf-8-sig", errors="replace").splitlines()
     start = next(i for i, s in enumerate(lines) if s.startswith("Trade Date,"))
-    d = pd.read_csv(BytesIO(("\n".join(lines[start:])).encode()), dtype=str, on_bad_lines="error")
+    # Some archived CFE records have a single trailing empty field.
+    header, *rows = csv.reader(lines[start:])
+    width = len(header)
+    if any(row and (len(row) < width or row[width:] not in ([], [""])) for row in rows):
+        raise ValueError(f"Ambiguous VX file {expiry}")
+    d = pd.DataFrame([row[:width] for row in rows if row], columns=header, dtype=str)
     day = pd.to_datetime(d["Trade Date"].str.strip(), format="mixed", errors="coerce")
-    price = pd.to_numeric(d.Settle, errors="coerce")
+    price = pd.to_numeric(d.Settle, errors="coerce").astype(float)
     valid = day.notna() & price.gt(0) & day.lt(pd.Timestamp(expiry))
     code = d.Futures.str.strip().str[:1]
     if not code[valid].eq(CODES[expiry.month - 1]).all():

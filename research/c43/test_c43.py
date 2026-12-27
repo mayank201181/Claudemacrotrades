@@ -237,3 +237,14 @@ def test_ambiguous_or_nonpositive_index_rejected():
         clean(pd.Series([1, 2], index=["2001-01-01", "2001-01-01"]))
     with pytest.raises(ValueError):
         clean(pd.Series([0], index=["2001-01-01"]))
+
+
+def test_cfe_old_empty_tail_and_ambiguous_qvix():
+    from indices import unique_prints
+
+    data = b"Trade Date,Futures,Settle\n03/23/2007,J (Apr 07),148,\n"
+    assert monthly_contract(data, pd.Timestamp("2007-04-18")).value.iloc[0] == 14.8
+    with pytest.raises(ValueError):
+        monthly_contract(data.rstrip() + b"column", pd.Timestamp("2007-04-18"))
+    q = pd.Series([12.0, 14.0, 15.0], index=pd.to_datetime(["2010-01-01", "2010-01-02", "2010-01-02"]))
+    assert list(unique_prints(q)) == [12.0]

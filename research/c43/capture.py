@@ -139,7 +139,7 @@ def index_files():
     wanted = (
         "bis/x2409.xlsx bis/x2412.xlsx n225vi.csv n225factsheet.pdf "
         "vkospi.csv vkospi_check.csv vhsi.csv asia_status.json tw_official.csv "
-        "tw_official_notes.txt VIX.csv VXN.csv cb_2003-09-22.html"
+        "tw_official_notes.txt vixtwn.csv vixtwn_source.txt tw_replica.csv tw_replica_notes.txt VIX.csv VXN.csv cb_2003-09-22.html"
     ).split()
     urls = {k: mirror[k] for k in wanted}
     urls.update(
@@ -163,6 +163,8 @@ def index_files():
             + "konmetz111/economic-dashboard/506f740453905a0fe905ef20ac6bcaff7c29e0b5/data/series/vstoxx.json",
             "v2tx_check.csv": RAW
             + "Ethan964/shocks/dfad024703c318d5b740b902628c27c7173e18c0/notebooks/h_v2tx.csv",
+            "SSE_stop.md": RAW
+            + "Zuixi/stock-bot/39d06426df72ff553276a8f40ed7da3c0b7cf8d0/docs/design/data-source.md",
             "SSE_pub.csv": RAW + "nkuguanrui/ivx/0c8f575767c970358283959be922a81eea50ae1d/true_ivx.csv",
             "SSE_pub.md": RAW + "nkuguanrui/ivx/0c8f575767c970358283959be922a81eea50ae1d/README.md",
             "qvix.csv": RAW
