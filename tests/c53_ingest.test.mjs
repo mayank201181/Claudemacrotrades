@@ -62,7 +62,7 @@ function driver(parts) {
 }
 
 driver.begin = async work => {
-  const {txs, winner, ledger, held, fail} = context.getStore();
+  const {txs, winner, ledger, held, stored, fail} = context.getStore();
   const trace = {calls: [], completed: false};
   txs.push(trace);
   function tag(parts, ...values) {
@@ -71,6 +71,7 @@ driver.begin = async work => {
     trace.calls.push({text, values});
     if (fail?.(text, txs.length)) throw new Error('injected child failure');
     if (text === lock) return [];
+    if (text.startsWith('select jsonb_array_length(themes) > 0')) return stored ? [stored] : [];
     if (text.startsWith('select gmail_id from dash.digests')) return [{gmail_id: winner}];
     if (text.startsWith('select count(*)::int n from dash.tested')) return [{n: ledger}];
     if (text.startsWith('select updated from dash.book_state')) return held ? [{updated: held}] : [];
@@ -168,17 +169,30 @@ test('a split tail, impossible date, missing edition and empty list offer no wri
 });
 
 const empty = {...newest, htmlBody: ''};
-test('today an empty body with a valid subject offers an empty replacement and clears children', async () => {
-  const [, tx] = await thread([newest, empty]);
-  assert.deepEqual(inserts(tx, 'digests')[0].values.slice(5), [null, '', [], [], [], null]);
-  assert.deepEqual(operations(tx).slice(2), [
-    'delete from dash.tested', 'delete from dash.q_moves', 'delete from dash.q_events', 'delete from dash.q_scorecard',
-  ]);
+test('an empty body must not replace a complete edition or clear its children', async () => {
+  const [, tx] = await thread([newest, empty], {stored: {full: false, size: 9000, filled: true}});
+  assert.deepEqual(operations(tx), ['insert into dash.raw']);
 });
 
-test.todo('an empty body must not replace a complete edition or clear its children', async () => {
-  const [, tx] = await thread([newest, empty]);
-  assert.equal(inserts(tx, 'digests').length, 0);
+test('a shorter mail without themes never replaces an edition that has them', async () => {
+  const [tx] = await thread([newest], {stored: {full: true, size: 9000, filled: true}});
+  assert.deepEqual(operations(tx), ['insert into dash.raw']);
+});
+
+test('a longer mail without parsed themes still replaces a short edition', async () => {
+  const [tx] = await thread([newest], {stored: {full: true, size: 5, filled: true}});
+  assert.equal(inserts(tx, 'digests').length, 1);
+});
+
+test('a mail without themes still updates a day that has none', async () => {
+  const [tx] = await thread([newest], {stored: {full: false, size: 9000, filled: true}});
+  assert.equal(inserts(tx, 'digests').length, 1);
+});
+
+test('an edition with themes replaces the stored one as before', async () => {
+  const full = {...newest, htmlBody: '<h2>THEMES</h2><h3>1. Toy theme</h3><p>toy</p>' + newest.htmlBody};
+  const [tx] = await thread([full], {stored: {full: true, size: 9000, filled: true}});
+  assert.ok(inserts(tx, 'digests')[0].values[8].length > 0, 'fixture must parse to a theme');
 });
 
 test('a child failure rejects only its own transaction and stops the rest of the batch', async () => {
