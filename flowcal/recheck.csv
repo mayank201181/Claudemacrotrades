@@ -1,0 +1,200 @@
+c29_row,c29_date,kind,label,old_unit,old_amount,references,result,calendar_id,new_date,currency,cash_or_face,reason
+4,2026-12-28,bond_auction,US Treasury 2Y due 2028-12-31,USD,69000000000,S002 S003 S004 S005 S006,combine,us-issue:2026-12:2-year:fixed,2026-12-31,USD,69000000000,Keep settlement. Do not count auction again.
+5,2026-12-28,bond_auction,US Treasury 5Y due 2031-12-31,USD,70000000000,S002 S003 S004 S005 S006,combine,us-issue:2026-12:5-year:fixed,2026-12-31,USD,70000000000,Keep settlement. Do not count auction again.
+9,2026-12-28,bond_settlement,US Treasury 20Y 912810UZ9 due 2046-11-15,USD,13000012100,S002 S003 S006 S007,revise,us-issue:2026-12:20-year:fixed,2026-12-28,USD,13000012100,Earlier quarterly calendar already contains settlement date.
+10,2026-12-28,bond_settlement,US Treasury 2Y FRN due 2028-10-31,USD,28000000000,S002 S003 S004 S005 S006,keep,us-issue:2026-12:2-year:floating,2026-12-28,USD,28000000000,Face amount and settlement date. Separate plans from results.
+17,2026-12-28,share_subscription,Ｇ－リベラウェア | 218A | private issue,shares,1450000,S008 S009 S010,revise,jp:218A:placement,2026-12-28,JPY,1177400000,"Foreign allocation in a separate C29 column. Stock only, excluding warrants. Show yen settlement instead of share count."
+32,2026-12-28,dividend,TW 4749 新應材,TWD,426297893,S011 S012 S001,revise,tw:4749:2026-12-04,2026-12-28,TWD,426297893,Earlier company notice.
+34,2026-12-29,bond_auction,Canada CA1350Z7FL33 due 2027-04-07,CAD,13400000000,S013 S014 S015 S016 S017,omit,,,,,Bill rollover.
+35,2026-12-29,bond_auction,Canada CA1350Z7FV15 due 2027-06-30,CAD,4800000000,S013 S014 S015 S016 S017,omit,,,,,Bill rollover.
+36,2026-12-29,bond_auction,Canada CA1350Z7FW97 due 2027-12-30,CAD,4800000000,S013 S014 S015 S016 S017,omit,,,,,Bill rollover.
+39,2026-12-29,bond_auction,US Treasury 7Y due 2033-12-31,USD,44000000000,S002 S003 S004 S005 S006,combine,us-issue:2026-12:7-year:fixed,2026-12-31,USD,44000000000,Keep settlement. Do not count auction again.
+40,2026-12-29,bond_bill,UK bill (3 entries),GBP,5500000000,S018 S019,omit,,,,,Bill rollover.
+41,2026-12-29,bond_bill,UST Treasury bills (1 line),USD,306849771300,S006 S020 S021 S022 S023,omit,,,,,Bill rollover.
+42,2026-12-29,bond_settlement,UK Treasury bill 3 Months due 2027-03-30,GBP,1999999000,S018 S019,omit,,,,,Bill rollover.
+43,2026-12-29,bond_settlement,UK Treasury bill 6 Months due 2027-06-28,GBP,2500000000,S018 S019,omit,,,,,Bill rollover.
+44,2026-12-29,bond_settlement,UK Treasury bill 1 Month due 2027-01-25,GBP,500000000,S018 S019,omit,,,,,Bill rollover.
+45,2026-12-29,bond_settlement,US Treasury 17W 912797XT9 due 2027-04-27,USD,80726055900,S004 S005 S006 S007,omit,,,,,Bill rollover.
+46,2026-12-29,bond_settlement,US Treasury 4W 912797WR4 due 2027-01-26,USD,96871217400,S004 S005 S006 S007,omit,,,,,Bill rollover.
+47,2026-12-29,bond_settlement,US Treasury 8W 912797XA0 due 2027-02-23,USD,102253628700,S004 S005 S006 S007,omit,,,,,Bill rollover.
+53,2026-12-29,buyback_payment,トヨタ自 | 7203 | tender,shares,108750800,S024 S025 S026 S027 S028 S029,omit,,,,,Own-share purchase. No identified cross-border payment.
+68,2026-12-29,dividend,IDX UNVR interim,IDR,2278873998000,S001 S030 S031 S032,keep,id:UNVR:2026-12-14,2026-12-29,IDR,2278873998000,Date and amount agree.
+71,2026-12-29,dividend,KRX 000660 SK hynix,KRW,14103500000000,S001 S033 S034,revise,kr:000660:2026q3,2026-12-29,KRW,14103466480000,Filing total and earlier press date. Exact day is expected.
+73,2026-12-29,official_bill,UK bill (3 entries),GBP,5500000000,S001 S018,omit,,,,,Bill rollover.
+74,2026-12-29,official_bill,UST Treasury bills (1 line),USD,306849771300,S001 S020 S021 S022 S023,omit,,,,,Bill rollover.
+76,2026-12-30,bond_bill,Canada bill (1 entry),CAD,22200000000,S014 S016 S035 S036 S037,omit,,,,,Bill rollover.
+77,2026-12-30,bond_bill,France bill (6 entries),EUR,9100000000,S038,omit,,,,,Bill rollover.
+78,2026-12-30,bond_settlement,Canada CA1350Z7FL33 due 2027-04-07,CAD,13400000000,S013 S014 S015 S016 S017,omit,,,,,Bill rollover.
+79,2026-12-30,bond_settlement,Canada CA1350Z7FV15 due 2027-06-30,CAD,4800000000,S013 S014 S015 S016 S017,omit,,,,,Bill rollover.
+80,2026-12-30,bond_settlement,Canada CA1350Z7FW97 due 2027-12-30,CAD,4800000000,S013 S014 S015 S016 S017,omit,,,,,Bill rollover.
+123,2026-12-30,dividend,IDX CITA interim,IDR,459400000000,S001 S032 S039 S040,revise,id:CITA:2026-12-21,2026-12-30,IDR,459401905000,Issuer total replaces rounded press total.
+124,2026-12-30,dividend,IDX DVLA interim,IDR,89600000000,S001 S032 S041 S042,keep,id:DVLA:2026-12-09,2026-12-30,IDR,89600000000,Date and amount agree.
+125,2026-12-30,dividend,IDX GEMS interim,USD,100000000,S001 S032 S043 S044,revise,id:GEMS:2026-12-18,2026-12-30,IDR,1838000018380,Rupiah payment estimate. Declared dollars retained.
+126,2026-12-30,dividend,IDX NCKL interim,IDR,1850000000000,S001 S032 S045 S046,revise,id:NCKL:2026-12-21,2026-12-30,IDR,1848693887645,Issuer total replaces rounded press total.
+128,2026-12-30,official_bill,Canada bill (1 entry),CAD,22200000000,S001 S014 S016 S035 S036 S037,omit,,,,,Bill rollover.
+129,2026-12-30,official_bill,France bill (6 entries),EUR,9100000000,S001 S038,omit,,,,,Bill rollover.
+135,2026-12-31,bond_bill,Italy bill (2 entries),EUR,4692775000,S038,omit,,,,,Bill rollover.
+136,2026-12-31,bond_bill,UST Treasury bills (1 line),USD,295325661500,S006 S021 S023 S047,omit,,,,,Bill rollover.
+137,2026-12-31,bond_coupon,UST fixed coupons (28 lines),USD,26572170153.50,S006 S021 S023 S048 S049 S050 S051,combine,us:coupon:2026-12-31,2026-12-31,USD,26572170153.5,Count one payment across the bond and currency records.
+138,2026-12-31,bond_redemption,UST nominal principal (3 lines),USD,168177259300,S006 S021 S023 S048 S049 S050 S051,combine,us:redemption:2026-12-31,2026-12-31,USD,168177259300,Count one payment across the bond and currency records.
+142,2026-12-31,bond_settlement,US Treasury 2Y due 2028-12-31,USD,69000000000,S002 S003 S004 S005 S006,keep,us-issue:2026-12:2-year:fixed,2026-12-31,USD,69000000000,Face amount and settlement date. Separate plans from results.
+143,2026-12-31,bond_settlement,US Treasury 5Y due 2031-12-31,USD,70000000000,S002 S003 S004 S005 S006,keep,us-issue:2026-12:5-year:fixed,2026-12-31,USD,70000000000,Face amount and settlement date. Separate plans from results.
+144,2026-12-31,bond_settlement,US Treasury 5Y TIPS due 2031-10-15,USD,24000000000,S002 S003 S006,revise,us-issue:2026-12:5-year:linked,2026-12-31,USD,24000000000,Earlier quarterly calendar already contains settlement date.
+146,2026-12-31,bond_settlement,US Treasury 7Y due 2033-12-31,USD,44000000000,S002 S003 S004 S005 S006,keep,us-issue:2026-12:7-year:fixed,2026-12-31,USD,44000000000,Face amount and settlement date. Separate plans from results.
+175,2026-12-31,official_bill,Italy bill (2 entries),EUR,4692775000,S001 S038,omit,,,,,Bill rollover.
+176,2026-12-31,official_bill,UST Treasury bills (1 line),USD,295325661500,S001 S021 S023 S047,omit,,,,,Bill rollover.
+177,2026-12-31,official_coupon,UST fixed coupons (28 lines),USD,26572170153.50,S001 S021 S023 S048 S049 S050 S051,keep,us:coupon:2026-12-31,2026-12-31,USD,26572170153.5,Count one payment across the bond and currency records.
+178,2026-12-31,official_redemption,UST nominal principal (3 lines),USD,168177259300,S001 S021 S023 S048 S049 S050 S051,keep,us:redemption:2026-12-31,2026-12-31,USD,168177259300,Count one payment across the bond and currency records.
+183,2027-01-01,cb_purchase_month,BoJ | monthly JGB plan 2027-01,JPY,2100000000000,S052 S053 S054 S055 S056,omit,,,,,Programme total or window edge. No single dated payment.
+186,2027-01-01,buyback_month,Suncor | monthly plan,CAD,1000000000,S057 S058,omit,,,,,Own-share purchase. No identified cross-border payment.
+194,2027-01-04,bond_bill,UK bill (3 entries),GBP,6999999000,S018 S019,omit,,,,,Bill rollover.
+195,2027-01-04,bond_coupon,Germany coupon,EUR,4043125000,S059 S060,combine,eurGer:coupon:2027-01-04,2027-01-04,EUR,4043125000,Count one payment across the bond and currency records.
+198,2027-01-04,bond_redemption,Japan nominal principal (1 line),JPY,2604300000000,S055 S056 S061 S062,combine,jp2:redemption:2027-01-04,2027-01-04,JPY,2604300000000,Count one payment across the bond and currency records.
+199,2027-01-04,bond_settlement,Japan JGB 2Y #492 due 2029-01-01,JPY,2908195000000,S055 S056 S063 S064 S065,keep,jp-issue:2612:2-year,2027-01-04,JPY,2908195000000,Face amount and settlement date. Separate plans from results.
+217,2027-01-04,official_bill,UK bill (3 entries),GBP,6999999000,S001 S018,omit,,,,,Bill rollover.
+218,2027-01-04,official_coupon,Germany coupon,EUR,4043125000,S001 S059 S060,keep,eurGer:coupon:2027-01-04,2027-01-04,EUR,4043125000,Count one payment across the bond and currency records.
+221,2027-01-04,official_redemption,Japan nominal principal (1 line),JPY,2604300000000,S001 S061 S062,keep,jp2:redemption:2027-01-04,2027-01-04,JPY,2604300000000,Count one payment across the bond and currency records.
+223,2027-01-05,bond_auction,Japan JGB 10Y,JPY,2600000000000,S055 S056 S066 S067 S068,combine,jp-issue:2701:10-year,2027-01-06,JPY,2600000000000,Keep settlement. Do not count auction again.
+226,2027-01-05,bond_bill,UST Treasury bills (1 line),USD,304506249300,S006 S021 S023 S069 S070,omit,,,,,Bill rollover.
+248,2027-01-05,official_bill,UST Treasury bills (1 line),USD,304506249300,S001 S021 S023 S069 S070,omit,,,,,Bill rollover.
+251,2027-01-06,bond_bill,Japan Treasury bills (1 line),JPY,3499960000000,S055 S056 S071 S072,omit,,,,,Bill rollover.
+252,2027-01-06,bond_buyback,Treasury buyback Nominal Coupons 20Y to 30Y,USD,6000000000,S002 S006 S073,combine,us-repurchase:2027-01-06,2027-01-07,USD,not published,Operation ceiling is not cash. Show settlement day only.
+254,2027-01-06,bond_settlement,Japan JGB 10Y,JPY,2600000000000,S055 S056 S066 S067 S068 S074,keep,jp-issue:2701:10-year,2027-01-06,JPY,2600000000000,Face amount and settlement date. Separate plans from results.
+272,2027-01-06,official_bill,Japan Treasury bills (1 line),JPY,3499960000000,S001 S071 S072,omit,,,,,Bill rollover.
+275,2027-01-07,bond_auction,Japan JGB 30Y,JPY,600000000000,S055 S056 S066 S067 S068,combine,jp-issue:2701:30-year,2027-01-08,JPY,600000000000,Keep settlement. Do not count auction again.
+281,2027-01-07,bond_bill,Canada bill (1 entry),CAD,3000000000,S035 S036 S037,omit,,,,,Bill rollover.
+283,2027-01-07,bond_bill,UST Treasury bills (1 line),USD,282186864000,S006 S021 S023 S047,omit,,,,,Bill rollover.
+284,2027-01-07,bond_buyback,Treasury buyback Nominal Coupons 2Y to 3Y,USD,4000000000,S002 S006 S073,combine,us-repurchase:2027-01-07,2027-01-08,USD,not published,Operation ceiling is not cash. Show settlement day only.
+285,2027-01-07,bond_buyback_settlement,Treasury buyback Nominal Coupons 20Y to 30Y,USD,6000000000,S002 S006 S073,revise,us-repurchase:2027-01-06,2027-01-07,USD,not published,Operation ceiling is not cash. Show settlement day only.
+290,2027-01-07,iltr_maturity,BoE | six-month ILTR from 2026-06-30,GBP,6079000000,S019 S075,combine,boe:six-month:2027-01-07,2027-01-07,GBP,9764000000,Aggregate only matching maturities from the same facility.
+291,2027-01-07,iltr_maturity,BoE | six-month ILTR from 2026-07-07,GBP,3685000000,S019 S075,combine,boe:six-month:2027-01-07,2027-01-07,GBP,9764000000,Aggregate only matching maturities from the same facility.
+304,2027-01-07,buyback_payment,ＮＥＣ | 6701 | tender,shares,32559037,S076 S077 S078 S079 S080,omit,,,,,Own-share purchase. No identified cross-border payment.
+310,2027-01-07,dividend,TW 2330 TSMC,TWD,181526590469,S011 S001 S081 S082 S083 S084,revise,tw:2330:2026-12-10,2027-01-07,TWD,181526590469,Same total. Dollar default and local election mean the side is open.
+311,2027-01-07,official_bill,Canada bill (1 entry),CAD,3000000000,S001 S035 S036 S037,omit,,,,,Bill rollover.
+313,2027-01-07,official_bill,UST Treasury bills (1 line),USD,282186864000,S001 S021 S023 S047,omit,,,,,Bill rollover.
+319,2027-01-08,bond_bill,EU bill (6 entries),EUR,7956000000,S085,omit,,,,,Bill rollover.
+320,2027-01-08,bond_buyback_settlement,Treasury buyback Nominal Coupons 2Y to 3Y,USD,4000000000,S002 S006 S073,revise,us-repurchase:2027-01-07,2027-01-08,USD,not published,Operation ceiling is not cash. Show settlement day only.
+321,2027-01-08,bond_settlement,Japan JGB 30Y,JPY,600000000000,S055 S056 S066 S067 S068 S074,keep,jp-issue:2701:30-year,2027-01-08,JPY,600000000000,Face amount and settlement date. Separate plans from results.
+364,2027-01-08,official_bill,EU bill (6 entries),EUR,7956000000,S001 S085,omit,,,,,Bill rollover.
+370,2027-01-11,bond_auction,US Treasury 3Y due 2030-01-15,USD,58000000000,S002 S003 S004 S005 S006,combine,us-issue:2027-01:3-year:fixed,2027-01-15,USD,58000000000,Keep settlement. Do not count auction again.
+372,2027-01-11,bond_bill,UK bill (3 entries),GBP,7499991000,S018 S019,omit,,,,,Bill rollover.
+373,2027-01-11,bond_debt_service,Argentina | Bonares and Globales,USD,4378000000,S086 S087,combine,ar:usd:202701,2027-01-11,USD,4378000000,Dollar payment. No peso conversion assumed.
+409,2027-01-11,official_bill,UK bill (3 entries),GBP,7499991000,S001 S018,omit,,,,,Bill rollover.
+410,2027-01-11,official_debt_service,Argentina | Bonares and Globales,USD,4378000000,S001 S086 S087,revise,ar:usd:202701,2027-01-11,USD,4378000000,Dollar payment. No peso conversion assumed.
+412,2027-01-12,bond_auction,US Treasury 10Y due 2036-11-15,USD,39000000000,S002 S003 S004 S005 S006,combine,us-issue:2027-01:10-year:fixed,2027-01-15,USD,39000000000,Keep settlement. Do not count auction again.
+414,2027-01-12,bond_bill,Japan Treasury bills (2 lines),JPY,6999960000000,S055 S056 S071 S088 S089,omit,,,,,Bill rollover.
+415,2027-01-12,bond_bill,UST Treasury bills (1 line),USD,304860297800,S006 S021 S023 S090 S091,omit,,,,,Bill rollover.
+416,2027-01-12,bond_buyback,Treasury buyback Nominal Coupons 10Y to 20Y,USD,6000000000,S002 S006 S073,combine,us-repurchase:2027-01-12,2027-01-13,USD,not published,Operation ceiling is not cash. Show settlement day only.
+471,2027-01-12,share_subscription,Ｇ－ヘリオス | 4593 | private issue,shares,25709100,S092 S093 S094,revise,jp:4593:placement,2027-01-12,JPY,5090401800,"Foreign allocation in a separate C29 column. Stock only, excluding warrants. Show yen settlement instead of share count."
+479,2027-01-12,official_bill,Japan Treasury bills (2 lines),JPY,6999960000000,S001 S071 S088 S089,omit,,,,,Bill rollover.
+480,2027-01-12,official_bill,UST Treasury bills (1 line),USD,304860297800,S001 S021 S023 S090 S091,omit,,,,,Bill rollover.
+482,2027-01-13,bond_auction,Japan JGB 5Y,JPY,2500000000000,S055 S056 S066 S067 S068,combine,jp-issue:2701:5-year,2027-01-14,JPY,2500000000000,Keep settlement. Do not count auction again.
+484,2027-01-13,bond_auction,US Treasury 30Y due 2056-11-15,USD,22000000000,S002 S003 S004 S005 S006,combine,us-issue:2027-01:30-year:fixed,2027-01-15,USD,22000000000,Keep settlement. Do not count auction again.
+485,2027-01-13,bond_bill,Canada bill (1 entry),CAD,24000000000,S014 S016 S035 S036 S037,omit,,,,,Bill rollover.
+486,2027-01-13,bond_bill,Germany bill,EUR,16500000000,S059 S060,omit,,,,,Bill rollover.
+487,2027-01-13,bond_bill,France bill (5 entries),EUR,8325000000,S038,omit,,,,,Bill rollover.
+488,2027-01-13,bond_bill,New Zealand bill (15 entries),NZD,1052000000,S095 S096 S097,omit,,,,,Bill rollover.
+489,2027-01-13,bond_buyback_settlement,Treasury buyback Nominal Coupons 10Y to 20Y,USD,6000000000,S002 S006 S073,revise,us-repurchase:2027-01-12,2027-01-13,USD,not published,Operation ceiling is not cash. Show settlement day only.
+513,2027-01-13,dividend,IDX IBST interim,IDR,150004483094.08,S001 S032 S098 S099,revise,id:IBST:2027-01-07,2027-01-13,IDR,150004483094.08,Local press total. Primary aggregate unconfirmed.
+514,2027-01-13,dividend,IDX LPIN interim,IDR,28900000000,S001 S032 S100 S101,keep,id:LPIN:2026-12-29,2027-01-13,IDR,28900000000,Date and amount agree.
+515,2027-01-13,dividend,IDX RDTX interim,IDR,61800000000,S001 S032 S102 S103,revise,id:RDTX:2026-12-23,2027-01-13,IDR,61824000000,Issuer total replaces rounded press total.
+516,2027-01-13,dividend,IDX SRTG final,IDR,2000000000000,S001 S032 S104 S105,revise,id:SRTG:2026-12-29,2027-01-13,IDR,2000000000000,Saratoga shareholder approval is a ceiling. Mark gross and overseas at the maximum.
+519,2027-01-13,official_bill,Canada bill (1 entry),CAD,24000000000,S001 S014 S016 S035 S036 S037,omit,,,,,Bill rollover.
+520,2027-01-13,official_bill,France bill (5 entries),EUR,8325000000,S001 S038,omit,,,,,Bill rollover.
+521,2027-01-13,official_bill,Germany bill,EUR,16500000000,S001 S059 S060,omit,,,,,Bill rollover.
+522,2027-01-13,official_bill,New Zealand bill (15 entries),NZD,1052000000,S001 S095 S096 S097,omit,,,,,Bill rollover.
+529,2027-01-14,bond_bill,ESM bill (1 entry),EUR,2052400000,S038,omit,,,,,Bill rollover.
+530,2027-01-14,bond_bill,Italy bill (3 entries),EUR,10300000000,S038,omit,,,,,Bill rollover.
+531,2027-01-14,bond_bill,UST Treasury bills (1 line),USD,278366176300,S006 S021 S023 S069 S070,omit,,,,,Bill rollover.
+534,2027-01-14,bond_settlement,Japan JGB 5Y,JPY,2500000000000,S055 S056 S066 S067 S068 S074,keep,jp-issue:2701:5-year,2027-01-14,JPY,2500000000000,Face amount and settlement date. Separate plans from results.
+538,2027-01-14,cb_buy,BoJ | over 1 to 3 years,JPY,295000000000,S052 S053 S054 S055 S056,omit,,,,,Announced purchase operation. No actual settlement or award in the notice.
+539,2027-01-14,cb_window_end,NY Fed | reinvestment,USD,12400000000,S006 S106,omit,,,,,Programme total or window edge. No single dated payment.
+540,2027-01-14,cb_window_end,NY Fed | reserve management,USD,10000000000,S006 S106,omit,,,,,Programme total or window edge. No single dated payment.
+541,2027-01-14,iltr_maturity,BoE | six-month ILTR from 2026-07-14,GBP,7059000000,S019 S075,keep,boe:six-month:2027-01-14,2027-01-14,GBP,7059000000,Aggregate only matching maturities from the same facility.
+572,2027-01-14,official_bill,ESM bill (1 entry),EUR,2052400000,S001 S038,omit,,,,,Bill rollover.
+573,2027-01-14,official_bill,Italy bill (3 entries),EUR,10300000000,S001 S038,omit,,,,,Bill rollover.
+574,2027-01-14,official_bill,UST Treasury bills (1 line),USD,278366176300,S001 S021 S023 S069 S070,omit,,,,,Bill rollover.
+577,2027-01-15,bond_auction,Japan liquidity enhancement 5 11Y,JPY,500000000000,S055 S056 S066 S107,combine,jp-issue:2701:5-11,2027-01-18,JPY,500000000000,Keep settlement. Do not count auction again.
+579,2027-01-15,bond_bill,Spain bill (4 entries),EUR,8780480000,S038,omit,,,,,Bill rollover.
+581,2027-01-15,bond_coupon,UST fixed coupons (6 lines),USD,7743088305.06,S006 S021 S023 S048 S049 S050 S051,combine,us:coupon:2027-01-15,2027-01-15,USD,7743088305.06,Count one payment across the bond and currency records.
+582,2027-01-15,bond_linked_redemption,UST indexed principal (2 lines),USD,80095448624.61,S006 S021 S023 S108 S109 S110 S111,combine,us:linked_redemption:2027-01-15,2027-01-15,USD,80095448624.61,Count one payment across the bond and currency records.
+583,2027-01-15,bond_redemption,UST nominal principal (1 line),USD,51119747600,S006 S021 S023 S048 S049 S050 S051,combine,us:redemption:2027-01-15,2027-01-15,USD,51119747600,Count one payment across the bond and currency records.
+584,2027-01-15,bond_settlement,US Treasury 10Y due 2036-11-15,USD,39000000000,S002 S003 S004 S005 S006,keep,us-issue:2027-01:10-year:fixed,2027-01-15,USD,39000000000,Face amount and settlement date. Separate plans from results.
+585,2027-01-15,bond_settlement,US Treasury 30Y due 2056-11-15,USD,22000000000,S002 S003 S004 S005 S006,keep,us-issue:2027-01:30-year:fixed,2027-01-15,USD,22000000000,Face amount and settlement date. Separate plans from results.
+586,2027-01-15,bond_settlement,US Treasury 3Y due 2030-01-15,USD,58000000000,S002 S003 S004 S005 S006,keep,us-issue:2027-01:3-year:fixed,2027-01-15,USD,58000000000,Face amount and settlement date. Separate plans from results.
+587,2027-01-15,bond_variable_coupon,UST floating or indexed interest (23 lines),USD,6289096499.63,S006 S021 S023 S108 S109 S110 S111,combine,us:variable_coupon:2027-01-15,2027-01-15,USD,6289096499.63,Count one payment across the bond and currency records.
+588,2027-01-15,loan_redemption,Local allocation tax special account loan due 2027-01-15,JPY,1200000000000,S055 S056 S112 S113 S114,keep,jp-loan:kari:260707,2027-01-15,JPY,1200000000000,Ministry result and loan repayment day.
+607,2027-01-15,dividend,IDX AMAR interim,IDR,41071175135.40,S001 S032 S115 S116,keep,id:AMAR:2026-12-29,2027-01-15,IDR,41071175135.4,Date and amount agree.
+608,2027-01-15,dividend,IDX BBRI interim,IDR,21090000000000,S001 S032 S117 S118,revise,id:BBRI:2027-01-04,2027-01-15,IDR,21091231980560,Bank Rakyat Indonesia ceiling. Mark gross and overseas estimates at the maximum.
+609,2027-01-15,dividend,IDX BMRI interim,IDR,12040000000000,S001 S032 S119 S120,revise,id:BMRI:2027-01-04,2027-01-15,IDR,12039999999828,Equal minimum and maximum. Keep exact total.
+610,2027-01-15,dividend,IDX GDST interim,IDR,48061000000,S001 S032 S121 S122,revise,id:GDST:2026-12-29,2027-01-15,IDR,48061000000,Equal minimum and maximum. Keep exact total.
+611,2027-01-15,dividend,IDX IPCM interim,IDR,23250000000,S001 S032 S123 S124,revise,id:IPCM:2027-01-04,2027-01-15,IDR,23253168840,Issuer total replaces rounded press total.
+619,2027-01-15,official_bill,Spain bill (4 entries),EUR,8780480000,S001 S038,omit,,,,,Bill rollover.
+620,2027-01-15,official_coupon,UST fixed coupons (6 lines),USD,7743088305.06,S001 S021 S023 S048 S049 S050 S051,keep,us:coupon:2027-01-15,2027-01-15,USD,7743088305.06,Count one payment across the bond and currency records.
+621,2027-01-15,official_linked_redemption,UST indexed principal (2 lines),USD,80095448624.61,S001 S021 S023 S108 S109 S110 S111,keep,us:linked_redemption:2027-01-15,2027-01-15,USD,80095448624.61,Count one payment across the bond and currency records.
+622,2027-01-15,official_redemption,UST nominal principal (1 line),USD,51119747600,S001 S021 S023 S048 S049 S050 S051,keep,us:redemption:2027-01-15,2027-01-15,USD,51119747600,Count one payment across the bond and currency records.
+623,2027-01-15,official_variable_coupon,UST floating or indexed interest (23 lines),USD,6289096499.63,S001 S021 S023 S108 S109 S110 S111,keep,us:variable_coupon:2027-01-15,2027-01-15,USD,6289096499.63,Count one payment across the bond and currency records.
+628,2027-01-18,bond_bill,Japan Treasury bills (1 line),JPY,3299960000000,S055 S056 S071 S125,omit,,,,,Bill rollover.
+629,2027-01-18,bond_bill,UK bill (3 entries),GBP,7499994000,S018 S019,omit,,,,,Bill rollover.
+631,2027-01-18,bond_settlement,Japan liquidity enhancement 5 11Y,JPY,500000000000,S055 S056 S066 S074 S107,keep,jp-issue:2701:5-11,2027-01-18,JPY,500000000000,Face amount and settlement date. Separate plans from results.
+640,2027-01-18,official_bill,UK bill (3 entries),GBP,7499994000,S001 S018,omit,,,,,Bill rollover.
+641,2027-01-18,official_bill,Japan Treasury bills (1 line),JPY,3299960000000,S001 S071 S125,omit,,,,,Bill rollover.
+645,2027-01-19,bond_auction,Japan JGB 20Y,JPY,700000000000,S055 S056 S066 S067 S068,combine,jp-issue:2701:20-year,2027-01-20,JPY,700000000000,Keep settlement. Do not count auction again.
+651,2027-01-19,bond_bill,UST Treasury bills (1 line),USD,304602240300,S006 S021 S023 S126 S127,omit,,,,,Bill rollover.
+663,2027-01-19,official_bill,UST Treasury bills (1 line),USD,304602240300,S001 S021 S023 S126 S127,omit,,,,,Bill rollover.
+665,2027-01-20,bond_auction,US Treasury 20Y due 2046-11-15,USD,13000000000,S002 S003 S004 S005 S006,combine,us-issue:2027-01:20-year:fixed,2027-01-22,USD,13000000000,Keep settlement. Do not count auction again.
+666,2027-01-20,bond_bill,France bill (2 entries),EUR,6480000000,S038,omit,,,,,Bill rollover.
+667,2027-01-20,bond_bill,Japan Treasury bills (1 line),JPY,3299980000000,S055 S056 S071 S128,omit,,,,,Bill rollover.
+668,2027-01-20,bond_buyback,Treasury buyback Nominal Coupons 3Y to 5Y,USD,4000000000,S002 S006 S073,combine,us-repurchase:2027-01-20,2027-01-21,USD,not published,Operation ceiling is not cash. Show settlement day only.
+670,2027-01-20,bond_settlement,Japan JGB 20Y,JPY,700000000000,S055 S056 S066 S067 S068 S074,keep,jp-issue:2701:20-year,2027-01-20,JPY,700000000000,Face amount and settlement date. Separate plans from results.
+672,2027-01-20,cb_buy,BoJ | over 1 to 3 years,JPY,295000000000,S052 S053 S054 S055 S056,omit,,,,,Announced purchase operation. No actual settlement or award in the notice.
+674,2027-01-20,loan_redemption,Energy special account loan due 2027-01-20,JPY,745500000000,S055 S056 S129 S130 S131,keep,jp-loan:energy:260108,2027-01-20,JPY,745500000000,Ministry result and loan repayment day.
+682,2027-01-20,dividend,IDX KDSI interim,IDR,40500000000,S001 S032 S132 S133,revise,id:KDSI:2027-01-07,2027-01-20,IDR,40500000000,Local press total. Primary aggregate unconfirmed.
+684,2027-01-20,official_bill,France bill (2 entries),EUR,6480000000,S001 S038,omit,,,,,Bill rollover.
+685,2027-01-20,official_bill,Japan Treasury bills (1 line),JPY,3299980000000,S001 S071 S128,omit,,,,,Bill rollover.
+688,2027-01-21,bond_auction,Japan liquidity enhancement 1 5Y,JPY,700000000000,S055 S056 S066 S107,combine,jp-issue:2701:1-5,2027-01-22,JPY,700000000000,Keep settlement. Do not count auction again.
+693,2027-01-21,bond_auction,US Treasury 10Y TIPS due 2037-01-15,USD,21000000000,S002 S003 S004 S005 S006,combine,us-issue:2027-01:10-year:linked,2027-01-29,USD,21000000000,Keep settlement. Do not count auction again.
+697,2027-01-21,bond_bill,UST Treasury bills (1 line),USD,334566153800,S006 S021 S023 S134 S135,omit,,,,,Bill rollover.
+698,2027-01-21,bond_buyback,Treasury buyback Nominal Coupons 1Mo to 2Y,USD,4000000000,S002 S006 S073,combine,us-repurchase:2027-01-21,2027-01-22,USD,not published,Operation ceiling is not cash. Show settlement day only.
+699,2027-01-21,bond_buyback_settlement,Treasury buyback Nominal Coupons 3Y to 5Y,USD,4000000000,S002 S006 S073,revise,us-repurchase:2027-01-20,2027-01-21,USD,not published,Operation ceiling is not cash. Show settlement day only.
+705,2027-01-21,iltr_maturity,BoE | six-month ILTR from 2026-07-21,GBP,7362000000,S019 S075,keep,boe:six-month:2027-01-21,2027-01-21,GBP,7362000000,Aggregate only matching maturities from the same facility.
+712,2027-01-21,official_bill,UST Treasury bills (1 line),USD,334566153800,S001 S021 S023 S134 S135,omit,,,,,Bill rollover.
+715,2027-01-22,bond_bill,Australia bill (5 entries),AUD,5500000000,S136 S137,omit,,,,,Bill rollover.
+716,2027-01-22,bond_buyback_settlement,Treasury buyback Nominal Coupons 1Mo to 2Y,USD,4000000000,S002 S006 S073,revise,us-repurchase:2027-01-21,2027-01-22,USD,not published,Operation ceiling is not cash. Show settlement day only.
+717,2027-01-22,bond_coupon,UK gilt coupon,GBP,4436549106.25,S019 S138 S139 S140,combine,gb:coupon:2027-01-22,2027-01-22,GBP,4436549106.25,Count one payment across the bond and currency records.
+718,2027-01-22,bond_settlement,Japan liquidity enhancement 1 5Y,JPY,700000000000,S055 S056 S066 S074 S107,keep,jp-issue:2701:1-5,2027-01-22,JPY,700000000000,Face amount and settlement date. Separate plans from results.
+719,2027-01-22,bond_settlement,US Treasury 20Y due 2046-11-15,USD,13000000000,S002 S003 S004 S005 S006,keep,us-issue:2027-01:20-year:fixed,2027-01-22,USD,13000000000,Face amount and settlement date. Separate plans from results.
+721,2027-01-22,loan_redemption,Local allocation tax special account loan due 2027-01-22,JPY,1200000000000,S055 S056 S112 S141 S142,keep,jp-loan:kari:260714,2027-01-22,JPY,1200000000000,Ministry result and loan repayment day.
+749,2027-01-22,official_bill,Australia bill (5 entries),AUD,5500000000,S001 S136,omit,,,,,Bill rollover.
+750,2027-01-22,official_coupon,UK gilt coupon,GBP,4436549106.25,S001 S138 S139 S140,keep,gb:coupon:2027-01-22,2027-01-22,GBP,4436549106.25,Count one payment across the bond and currency records.
+759,2027-01-25,bond_auction,US Treasury 2Y due 2029-01-31,USD,69000000000,S002 S003 S004 S005 S006,combine,us-issue:2027-01:2-year:fixed,2027-02-01,USD,69000000000,Payment follows the auction in February.
+761,2027-01-25,bond_bill,Japan Treasury bills (1 line),JPY,3299980000000,S055 S056 S071 S143,omit,,,,,Bill rollover.
+762,2027-01-25,bond_bill,UK bill (3 entries),GBP,6499996000,S018 S019,omit,,,,,Bill rollover.
+776,2027-01-25,official_bill,UK bill (3 entries),GBP,6499996000,S001 S018,omit,,,,,Bill rollover.
+777,2027-01-25,official_bill,Japan Treasury bills (1 line),JPY,3299980000000,S001 S071 S143,omit,,,,,Bill rollover.
+779,2027-01-26,bond_auction,Japan JGB 40Y,JPY,300000000000,S055 S056 S066 S067 S068,combine,jp-issue:2701:40-year,2027-01-27,JPY,300000000000,Keep settlement. Do not count auction again.
+781,2027-01-26,bond_auction,US Treasury 5Y due 2032-01-31,USD,70000000000,S002 S003 S004 S005 S006,combine,us-issue:2027-01:5-year:fixed,2027-02-01,USD,70000000000,Payment follows the auction in February.
+783,2027-01-26,bond_bill,UST Treasury bills (1 line),USD,282543078200,S006 S007 S021 S023 S144,omit,,,,,Bill rollover.
+784,2027-01-26,bond_buyback,Treasury buyback Nominal Coupons 20Y to 30Y,USD,6000000000,S002 S006 S073,combine,us-repurchase:2027-01-26,2027-01-27,USD,not published,Operation ceiling is not cash. Show settlement day only.
+804,2027-01-26,official_bill,UST Treasury bills (1 line),USD,282543078200,S007 S001 S021 S023 S144,omit,,,,,Bill rollover.
+807,2027-01-27,bond_auction,US Treasury 2Y FRN due 2029-01-31,USD,30000000000,S002 S003 S004 S005 S006,combine,us-issue:2027-01:2-year:floating,2027-02-01,USD,30000000000,Payment follows the auction in February.
+808,2027-01-27,bond_bill,Canada bill (1 entry),CAD,23000000000,S014 S016 S035 S036 S037,omit,,,,,Bill rollover.
+810,2027-01-27,bond_buyback_settlement,Treasury buyback Nominal Coupons 20Y to 30Y,USD,6000000000,S002 S006 S073,revise,us-repurchase:2027-01-26,2027-01-27,USD,not published,Operation ceiling is not cash. Show settlement day only.
+811,2027-01-27,bond_settlement,Japan JGB 40Y,JPY,300000000000,S055 S056 S066 S067 S068 S074,keep,jp-issue:2701:40-year,2027-01-27,JPY,300000000000,Face amount and settlement date. Separate plans from results.
+826,2027-01-27,official_bill,Canada bill (1 entry),CAD,23000000000,S001 S014 S016 S035 S036 S037,omit,,,,,Bill rollover.
+829,2027-01-28,bond_auction,Japan JGB 2Y,JPY,2600000000000,S055 S056 S066 S067 S068,combine,jp-issue:2701:2-year,2027-02-01,JPY,2600000000000,Payment follows the auction in February.
+834,2027-01-28,bond_auction,US Treasury 7Y due 2034-01-31,USD,44000000000,S002 S003 S004 S005 S006,combine,us-issue:2027-01:7-year:fixed,2027-02-01,USD,44000000000,Payment follows the auction in February.
+836,2027-01-28,bond_bill,Swiss Confederation bill (1 entry),CHF,438400000,S145,omit,,,,,Bill rollover.
+837,2027-01-28,bond_bill,UST Treasury bills (1 line),USD,285035472100,S006 S021 S023 S126 S127,omit,,,,,Bill rollover.
+842,2027-01-28,iltr_maturity,BoE | six-month ILTR from 2026-07-28,GBP,2379000000,S019 S075,keep,boe:six-month:2027-01-28,2027-01-28,GBP,2379000000,Aggregate only matching maturities from the same facility.
+854,2027-01-28,official_bill,Swiss Confederation bill (1 entry),CHF,438400000,S001 S145,omit,,,,,Bill rollover.
+855,2027-01-28,official_bill,UST Treasury bills (1 line),USD,285035472100,S001 S021 S023 S126 S127,omit,,,,,Bill rollover.
+859,2027-01-29,bond_bill,Italy bill (4 entries),EUR,10857055000,S038,omit,,,,,Bill rollover.
+860,2027-01-29,bond_coupon,UK gilt coupon,GBP,1285074393.75,S019 S138 S139 S140,combine,gb:coupon:2027-01-29,2027-01-29,GBP,1285074393.75,Count one payment across the bond and currency records.
+863,2027-01-29,bond_redemption,UK gilt redemption,GBP,32407950000,S019 S138 S139 S140,combine,gb:redemption:2027-01-29,2027-01-29,GBP,32407950000,Same payment. The 31 August 2022 gilt remit predates the first auction.
+864,2027-01-29,bond_settlement,US Treasury 10Y TIPS due 2037-01-15,USD,21000000000,S002 S003 S004 S005 S006,keep,us-issue:2027-01:10-year:linked,2027-01-29,USD,21000000000,Face amount and settlement date. Separate plans from results.
+873,2027-01-29,loan_redemption,Local allocation tax special account loan due 2027-01-29,JPY,1200000000000,S055 S056 S112 S146 S147,keep,jp-loan:kari:260722,2027-01-29,JPY,1200000000000,Ministry result and loan repayment day.
+925,2027-01-29,dividend,TSE 4666 パーク２４,JPY,11097000000,S001 S079 S148 S149 S150 S151,revise,jp:4666:2026-10-31,2027-01-29,JPY,11097000000,Company overseas ownership. Subject to approval.
+950,2027-01-29,official_bill,Italy bill (4 entries),EUR,10857055000,S001 S038,omit,,,,,Bill rollover.
+951,2027-01-29,official_coupon,UK gilt coupon,GBP,1285074393.75,S001 S138 S139 S140,keep,gb:coupon:2027-01-29,2027-01-29,GBP,1285074393.75,Count one payment across the bond and currency records.
+953,2027-01-29,official_redemption,UK gilt redemption,GBP,32407950000,S001 S138 S139 S140,revise,gb:redemption:2027-01-29,2027-01-29,GBP,32407950000,Same payment. The 31 August 2022 gilt remit predates the first auction.

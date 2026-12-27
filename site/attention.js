@@ -7,7 +7,7 @@
 (() => {
   'use strict';
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/attention-data/';
-  const VIEWS = {next_days:'Next 2 days', desk_attention:'Attention'};
+  const VIEWS = {next_days:'Next 2 days', desk_attention:'Attention', ...(window.MacroDeskFlowCal ? {money_due:'Money due'} : {})};
   const SHOWN = 20, MAX_HOURS = 20;
   const NAMES = {cftc:'CFTC', trend:'Trend', technicals:'Technicals', countries:'Countries', analogs:'Analogs',
     hybrid:'Hybrid', vol:'Vol', scanner:'Extremes scanner', moves:'Angle sweep moves'};
@@ -324,6 +324,7 @@
       box.replaceChildren();
       try {
         if (view === 'next_days') return await window.MacroDeskNextDays.render(box, meta, live);
+        if (view === 'money_due') return await window.MacroDeskFlowCal.render(box, meta, live);
         const d = await load();
         function paint() {
           if (!live()) return;

@@ -1,0 +1,61 @@
+name: Money due
+
+on:
+  schedule:
+    - cron: '3 11,23 * * *'
+  push:
+    branches: [main]
+    paths: ['flowcal/**', '.github/workflows/flowcal.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: flowcal-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Install public readers
+        run: |
+          python -m pip install --only-binary=:all: --no-deps \
+            holidays==0.110 python-dateutil==4.0.0 tzdata==2026.6 \
+            openpyxl==3.1.5 et-xmlfile==2.0.0 xlrd==2.0.1 pyarrow==22.0.0 pypdf==6.21.4 pycryptodome==3.23.0
+      - name: Read the previous edition and refresh each source
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/flowcal-data
+          branch=$(git ls-remote --heads origin "$ref")
+          previous=()
+          if [[ -n "$branch" ]]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            git show FETCH_HEAD:flowcal.json > "$RUNNER_TEMP/previous.json"
+            previous=(--previous "$RUNNER_TEMP/previous.json")
+          fi
+          echo "tip=${branch%%[[:space:]]*}" >> "$GITHUB_OUTPUT"
+          python -m flowcal.build --out out "${previous[@]}"
+      - name: Publish only the calendar with site deployments disabled
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+          PREVIOUS_TIP: ${{ steps.build.outputs.tip }}
+        working-directory: out
+        run: |
+          mkdir -p site
+          echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b flowcal-data
+          git add flowcal.json site/vercel.json
+          git -c user.name='flowcal bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Money due $(date -u +%FT%TZ)"
+          git push -q --force-with-lease="refs/heads/flowcal-data:${PREVIOUS_TIP}" \
+            "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/flowcal-data
