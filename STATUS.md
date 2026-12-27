@@ -3939,6 +3939,9 @@ a compliance view). Details in `docs/history.md`.
     `dash-mark-hourly`. Expected about 71 minutes. OPEN: measure again Mon 28 Dec 19:10 SGT, a weekday; if above 75, run
     `syncMacroDesk` every 15 minutes. To send an old email again, delete `mail_ok` and its `s:<id>` property. Check https://script.google.com/home/executions
     before adding another timed script.
+    TWEETS INSIDE X, NOT DONE (27 Dec 2026, his answer 15:32 SGT, thread "Read Grok's tweets inside X"): Grok Bot could save the
+    emailed tweets to a private X bookmark folder (X's API has it; no write tested). He chose to read them on this tab instead.
+    Nothing was written to his X account. Checked the same day: the tab held every Grok email of 26 and 27 Dec found in the inbox.
 
 143. **Volatility forecast test, not adopted (25 Dec 2026 SGT; owner's yes 20:03 SGT, thread "Add a live Grok tab").** `arch` GARCH and
     GJR forecasts of the next 21 sessions' realised FX vol, 17 dollar pairs, judged 2017-2026; plan frozen before the run. They fail
