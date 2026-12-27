@@ -1,6 +1,6 @@
 // The posts behind Grok's links, with their charts (owner's ask, 27 Dec 2026). X's own embed page draws the post in a
 // frame, so no picture is copied, stored or served by us, and X's code never runs inside the dashboard. A post that is
-// there for its chart opens by itself as he scrolls to it; any other has a small button. When Grok's mail carries the
+// there for its chart, or came in a viral mail, opens by itself as he scrolls to it; any other has a small button. When Grok's mail carries the
 // picture's own address (pbs.twimg.com/media/...), only the picture is shown.
 (() => {
   const POST = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/\w+\/status\/(\d{5,25})(?:[/?#]|$)/i;
@@ -58,7 +58,8 @@
   }
   const charted = (t) => /\b(?:chart|graph|table)s?\b/i.test(t.replace(/\b(?:no|not a|without)(?: \w+){0,2} (?:chart|graph|table)s?\b/gi, ''));
 
-  function wire(root) {
+  // all: open every post, for Grok's viral mails, which hold about three posts each and do not always name the chart.
+  function wire(root, all = false) {
     const seen = new Set();
     root.querySelectorAll('.rich a[href]').forEach((a) => {
       if (a.dataset.px) return;
@@ -70,7 +71,7 @@
       const box = document.createElement('div');
       box.className = 'px-box';
       if (pic) box.dataset.pic = pic; else box.dataset.post = id;
-      if (pic || charted(words(a))) { a.after(box); if (near) near.observe(box); else open(box); return; }
+      if (pic || all || charted(words(a))) { a.after(box); if (near) near.observe(box); else open(box); return; }
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'linkbtn px-btn'; b.textContent = 'Show post'; b.setAttribute('aria-expanded', 'false');
       box.hidden = true;

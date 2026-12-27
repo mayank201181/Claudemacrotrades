@@ -50,6 +50,9 @@ const card = `<div class="rich">
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForFunction(() => document.querySelectorAll('iframe').length === 3);
     assert.equal(ids().at(-1), '5555555');
+    await page.evaluate((h) => { const m = document.querySelector('main'); m.innerHTML = h; window.scrollTo(0, 0); MacroDeskPosts.wire(m, true); }, card);
+    assert.equal(await page.locator('.px-btn').count(), 0, 'a viral mail opens all its posts');
+    await page.waitForFunction(() => document.querySelectorAll('iframe').length === 3);
     assert.ok(asked.every((u) => ['platform.twitter.com', 'pbs.twimg.com'].includes(u.host)));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
     assert.deepEqual(errors, []);
