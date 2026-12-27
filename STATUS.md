@@ -3768,6 +3768,10 @@ a compliance view). Details in `docs/history.md`.
       07:50 and 08:20 SGT) expired on 24 Dec 11:12 SGT. He renewed it at 17:52; the script started an accuracy check with it at 17:54
       SGT (free, accepted by GitHub). First own start of the digest: Fri 25 Dec 06:40; this thread looks at 06:58 and starts it only if
       no run is there. If he picks Neon or Carbon on 29 Dec, the token has no job left.
+    - SUNDAY STRUCTURAL EMAIL PAUSED, 27 Dec 2026, about 20:55 SGT (owner's words 20:39 SGT: "Shall we pause this for now ?"): Gemini app
+      task "Update structural macro book", read back as paused; undo: Resume in its menu. S02, S03, S04 and S08 stay open and keep
+      their hourly mark on the dashboard, but nothing closes them at a weekly stop, target or time limit until it runs again or he
+      decides on Tue 29 Dec.
     - Restarting trade ideas: asked once for all books on Tue 29 Dec (item 134).
     CHECKS (scheduled in the thread): each morning Fri 25 to Tue 29 Dec 04:46, 05:46, 07:18, 07:48 and 09:44 SGT (reading, proof, score);
     Sun 27 Dec 20:30 SGT structural book; Wed 30 Dec 09:30 SGT the coverage verdict of item 115.
@@ -4127,6 +4131,10 @@ a compliance view). Details in `docs/history.md`.
     future too"): Carbon done about 18:00 SGT. Its own Gmail searches use `in:anywhere` (text now `b7d772269741f4fb`), and
     the daily mail list is searched with Trash (`includeTrash`, project files `themes_new/tools/gemini_reads/DAILY_JOB.md`).
     Tested: 0 deleted mails found before, 9 after. The other pages' threads do their own searches.
+    STORY, CHART, SEASON AND SIZE OF MOVE IN ONE ITEM (owner's words 20:35 and 20:38 SGT: "connect the dots ... it's not
+    compulsory"; most helpful when the news is new): `market_picture.py` in project files `themes_new/tools/gemini_reads/` gives
+    one row for each of 201 markets (distance from the year's high and low and the 200-day average, moves, season). Carbon has it
+    live from Mon 28 Dec (text `c312aaf44d0de3bc`, read back); the Hybrid thread has the script and says whether Monday or Tuesday.
     NEXT EVENT OR CHART LEVEL in the market line only where it obviously helps (his words 16:52): `news_like_grok/tools/
     next_and_levels.py`; Hybrid and Carbon from Mon 28 Dec.
     OPEN: compare Monday's two pages with Grok's morning mail; look at the first real mail with charts; one sentence in Carbon on how to read Grok's mails, to be put to him with Monday's
