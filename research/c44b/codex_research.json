@@ -1,0 +1,14 @@
+{
+  "topic": "C44b | Henry Hub after a sharp fall in the prompt premium",
+  "headline": "Henry Hub’s first month narrowed against the sixth by a median 21.5¢/MMBtu over 20 sessions from the next close after 49 large falls from backwardation. On 45 matched dates the fall added only 3.1¢ over quiet days with similar premiums and the same calendar and delivery months, leaving −4.1¢ after event costs.",
+  "n": 49,
+  "base_rate": 0.369082458254,
+  "caveat": "Through 24 December 2026, 35 of 49 cleared their own costs, versus 36.91% of 5,809 ordinary windows. Median cost was 7.2¢. Grouping the 49 dates by overlapping windows leaves 28 episodes. First entries narrowed 4.1¢ net but lagged matched gross outcomes by 21.2¢. The worst widening before day 20 was 243.2¢.",
+  "assets": [
+    "NG",
+    "NG_1_6"
+  ],
+  "as_of": "2026-12-27",
+  "grade": "B",
+  "why_rejected": "The independent 1990s first-minus-fourth test fell 6.25¢ short of matched days after costs. For first minus sixth the after-cost matched difference was −13.75¢ through 2018 and +0.70¢ since 2019. Raw narrowing passed the 10% false-discovery cut, while the matched comparison had q = 0.999. Large rises also preceded 17.55¢ of gross narrowing against 7.2¢ median cost."
+}
