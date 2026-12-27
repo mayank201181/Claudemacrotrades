@@ -49,3 +49,16 @@ python -m research.c44.markets --work "$WORK"
 ```
 
 The final command alone also performs the label tests and exports the dimensionless market diagnostics. Its denominator uses the 21 previous valid daily changes, multiplied after averaging their absolute values by 1.2533. Floors are 0.04% for G10 FX, 0.10% for other currencies, indices and metals, 0.50 bp for yields and breakevens, and 0.10 points for VIX. FX, equity and metal moves are in log percent. Rates, breakevens and VIX use differences.
+
+## Recorded label checks
+
+In the [full diagnostics](../fx_check.csv) through 2018 only six of the 20 testable Yahoo daily close series align best at −1 weekday and 14 on the printed day. In 2019–26 all 20 align best at −1. CNH has no daily test in either period. The hourly 17:00 reconstruction aligns best on the printed day in all 21 later comparisons. Date labels therefore cannot be repaired with one sample-wide remapping. The hourly checks below include cross-derived INR and use the same overlap for each lead and lag within a row.
+
+| Later sample | Daily n | Daily correlation −1 | Daily correlation 0 | Hourly n | Hourly correlation 0 |
+|---|---:|---:|---:|---:|---:|
+| USDNOK | 2,009 | 0.561 | −0.055 | 484 | 0.994 |
+| USDCAD | 2,009 | 0.945 | 0.032 | 484 | 0.997 |
+| USDINR | 1,872 | 0.666 | 0.126 | 223 | 0.805 |
+| USDJPY | 2,009 | 0.935 | 0.036 | 484 | 0.999 |
+
+The G10 reference is the OANDA close. INR is checked against the earlier Fed fixing. Its weaker agreement is material when interpreting a small sample.

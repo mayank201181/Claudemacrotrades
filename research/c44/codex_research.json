@@ -1,0 +1,11 @@
+{
+  "topic": "C44 | Henry Hub after a break in the prompt premium",
+  "headline": "On 49 dates when Henry Hub’s first month started above the sixth and the spread fell by at least two normal daily moves, the median further narrowing was 21.5¢/MMBtu over 20 sessions from the next close, versus 1.8¢ normally. The median narrowing after comparable falls from contango was only 0.5¢ on 147 dates.",
+  "n": 49,
+  "base_rate": 0.369082458,
+  "caveat": "Through 24 December 2026 the move exceeded the estimated round trip on 35 of 49 dates versus 36.91% of 5,809 ordinary windows. Median cost was 7.2¢/MMBtu in both starting states. Joining overlapping windows leaves 28 groups from the 49 dates. Eleven fell in 2022. Net excess over matched days was −0.2¢ through 2018 and +15.0¢ from 2019. The full-grid q was 0.073.",
+  "assets": ["NG", "NG_1_6"],
+  "as_of": "2026-12-27",
+  "grade": "A",
+  "why_rejected": "The conditional comparison passed. The broader momentum explanation failed. From backwardation, large rises also preceded a median 17.55¢/MMBtu narrowing over 20 sessions on 72 dates, against the same 7.2¢ cost. A high seasonal rank alone gave a 2.0¢ narrowing on 105 dates."
+}

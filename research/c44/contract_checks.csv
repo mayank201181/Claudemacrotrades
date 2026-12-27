@@ -1,0 +1,4 @@
+market,rank,reference,n,agree,tolerance
+NG,1,EIA,6097,6063,0.0051
+NG,2,EIA,6096,6047,0.0051
+TTF,1,Yahoo,1839,1832,0.05

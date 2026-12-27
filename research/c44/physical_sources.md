@@ -101,10 +101,10 @@ publication day. Keep this limitation on any estimates using them.
   `--offline`. This uses pandas, NumPy, requests, xlrd and Poppler's `pdftotext`. The
   C13 and C29 spreadsheet layouts, C25 release logic and C32 receipt checks are adapted here.
   The TradingView input comes from the local Git object. `physical/receipts.csv` records
-  3,748 distinct sources fetched 26 December 2026 between 23:13 and 23:38 UTC, with URL,
+  3,750 distinct sources fetched 26 December 2026 between 23:13 and 23:45 UTC, with URL,
   byte count, timestamp and SHA-256. The SHA-256 of the concatenated UTF-8 lines
   `key + " " + sha256 + "\n"` in key order is
-  `3c3a7d207a8d02ae39704df00dea5384b2d5dc3284d85aadaf93f157d38a2486`.
+  `88fa3f0c54b4ddcc068bd7b2413b01ce6bba0fd33e7bf18cfc59af9b1aa2268b`.
   EIA's live pages and spreadsheets can change on a fresh download.
 
 ## Gulf Coast at year end
