@@ -4102,8 +4102,9 @@ a compliance view). Details in `docs/history.md`.
      C51 DONE 27 Dec (draft PR #1178, `research/c51`, key counts recomputed and equal): no timing passes the 10% cut. The news
      day and the wait paid nothing. After the start, outside Norway, 12 of 17 moved with the programme against peers, mean +70 bp
      net; without the two Swedish starts +33 bp. The krona buying is USD 8bn plus EUR 2bn, half of the 210bn plan.
-     OPEN: C54 (Asian currency rule changes, `astra_tasks/C54_asia_fx_rules_2026-12-27.md`, Codex); check on
-     Mon 28 Dec that Carbon's page used the new searches; add `flowcal-data` to the health check.
+     C54 DONE 27 Dec (Asian currency rule changes, public data, draft PR #1193, `research/c54`, main counts recomputed and
+     equal): none of 342 tests passes the 10% cut.
+     OPEN: check on Mon 28 Dec that Carbon's page used the new searches; add `flowcal-data` to the health check.
 
 153. **News page in the manner of Grok's mails (27 Dec 2026 SGT; owner's words 16:08, 16:16, 16:24 and 16:27 SGT, card yes
     16:27 "Yes, both from tomorrow", thread "Make News read like Grok's mornings").** Inside each day group the order is
