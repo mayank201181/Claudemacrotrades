@@ -3845,6 +3845,13 @@ a compliance view). Details in `docs/history.md`.
       Today's page went onto the dashboard once more in the new order at 12:10 (his ask, 12:03), beside the first one.
     - GEMINI NIGHT HOURS since 27 Dec: local press and five-subject searches start 23:00 SGT (were 02:00 and 01:00), so that the double
       reading of the shows has the app's 15 places from 00:45. The schedule page's time picker loses PM: read the time back.
+    27 Dec 2026, 21:18 SGT, his tap "Stop all trade upkeep", Gemini's part (LIVE in the app, read back 21:26 SGT): the 06:10
+    task "Mark macro book and tape" leaves both trade books as they stood on 27 Dec and goes on with the tape, the check of
+    the closes, Asia rates, policy rates and questions; "GAID red team on live cards" is paused; the 23:00 sweep and its mail
+    lost the line on open cards; "Update structural macro book" was paused at 20:50 already. The open Gemini trades stay open
+    and unmarked. Undo: docs/gemini_aids.md, "Trade upkeep stopped". OPEN: Carbon's
+    mail of Mon 28 Dec still copies the trade list with the figures of 27 Dec; the block goes from Tue 29 Dec, after the audit
+    thread says what its program needs.
 
 137. **Attention list: which side of the range (23 Dec 2026 SGT; owner's ask 19:49 SGT, thread "Add Moves subtab to
     Attention").** He could not tell whether a "Weekly Extreme count" row is extreme on the low or the high side: its percentile
