@@ -374,6 +374,30 @@ def check_equity():
     assert 103.97<=d['cutoff_flat']<103.98
 
 
+def check_equity_balance():
+    rows = read('equity/control_balance')
+    original = {r['year']:r for r in read('equity/events') if r['test']=='D13' and r['spread']}
+    assert len(rows)==len(original)==25
+    for r in rows:
+        row = original[r['year']]
+        assert yes(r['strong'])==(float(row['gap50'])>0)
+        assert yes(r['reversed'])==(float(row['spread'])<0)
+        close(r['formation_pp'],row['formation_pp'])
+    high = [r for r in rows if yes(r['strong'])]
+    others = [r for r in rows if not yes(r['strong'])]
+    assert len(high)==10 and sum(yes(r['reversed']) for r in high)==9
+    assert [r['year'] for r in high if yes(r['inside_control_hull'])]==['2011','2022','2025']
+    for name,rate in [('balanced',.446570151),('min_rate',0.),('max_rate',1.)]:
+        weights = [float(r[name]) for r in others]
+        assert min(weights)>=0
+        close(sum(weights),1.)
+        for key in ('world_pct','formation_pp','vix'):
+            close(sum(w*float(r[key]) for w,r in zip(weights,others)),mean(float(r[key]) for r in high))
+        close(sum(w*yes(r['reversed']) for w,r in zip(weights,others)),rate)
+        if name=='balanced':
+            close(1/sum(w*w for w in weights),7.32492644)
+
+
 def check_package():
     receipts = {r['receipt']:r['sha256'] for r in read('oil/report_sources')}
     receipts['gie'] = next(r['sha256'] for r in read('gas/sources')
@@ -437,7 +461,7 @@ if __name__=='__main__':
     args.add_argument('--ledgers',action='store_true',help='Skip final document validation')
     if not __debug__:
         raise RuntimeError('Run without -O to keep assertions active')
-    for test in (check_protocol,check_wti,check_oil,check_distinct,check_wire_history,check_heating,check_gas,check_equity):
+    for test in (check_protocol,check_wti,check_oil,check_distinct,check_wire_history,check_heating,check_gas,check_equity,check_equity_balance):
         test()
         print(test.__name__, 'passed')
     if not args.parse_args().ledgers:

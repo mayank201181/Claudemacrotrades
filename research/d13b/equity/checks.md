@@ -7,7 +7,7 @@
 | 3 | Published country momentum | done | [AQR equity terciles, rank and time-series factors](replications.csv) for whole Januaries. |
 | 3 | Fixed chance | done | [20,000 shuffles plus identity](stats.json) and a hypergeometric cross-check. Each January counts once. |
 | 3 | Search chance | done | [Synchronized year permutations](search.csv) cover both directions, anchors, markets, horizons and conditional splits. Discretionary choices and individual pooled-month masks cannot be recovered. |
-| 3 | Matched controls | done | [Distinct controls](matched.csv) by prior MSCI World return, dispersion and VIX with [balance](balance.csv). |
+| 3 | Matched controls | done | [Distinct controls](matched.csv) by prior MSCI World return, dispersion and VIX with [balance](balance.csv). [Exact mean balance](control_balance.csv) leaves 7.3 effective controls. |
 | 3 | Fragility grid | done | [All 80 combinations](fragility.csv) and [each eligible year omitted once](leave_one_out.csv). |
 | 3 | Omitted years and January-end | done | [Seven omissions examined](calendar_audit.csv), [comparable January-end samples](calendar_counts.csv) and [open/closed scenarios](calendar_scenarios.csv). Historical archive uncertainty remains. |
 | 3 | Path and ranges | partial | [Local closes](paths.csv), [excursions](excursions.csv) and [name-level ranges](leg_excursions.csv). [Eight complete scales and two bounded](range_support.csv) across ten cases. No simultaneous high-low spread. AQR is monthly. |

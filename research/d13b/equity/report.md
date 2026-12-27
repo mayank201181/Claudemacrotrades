@@ -61,6 +61,10 @@ The one-sided test moves the DXY labels among 25 eligible Januaries, retaining t
 
 Eight pairs reversed only on the high-dollar side and one only on the control side. The one-sided paired sign test is 1.95% before allowing for selection. [Balance](balance.csv) improved on rank dispersion but worsened on prior world performance and VIX. World returns still differed by 7.11 points, or 0.39 standard deviations. This passes the frequency comparison and leaves the dollar’s independent contribution unresolved.
 
+**The size of the dollar effect depends on the control weights.** Giving the 15 other years [nonnegative weights](control_balance.csv) that exactly match the three strong-dollar group averages raises their reversal frequency from 20% in the original pairs to **44.7%**, against 90% after a strong dollar. These weights use only information known before January and spread exposure as evenly as the constraints allow. The effective control count falls to 7.3.
+
+Only 2011, 2022 and 2025 among the ten cases have a combination of prior world return, dispersion and VIX that a weighted average of the other 15 years can reproduce individually. Even the three group means can be matched using only reversal years or only non-reversal years if one chooses weights with hindsight. Those extremes illustrate the [limits of matching](supplements.md). The frequency advantage survives mean balancing. Seven years cannot be matched exactly, even by combining control years. That leaves room for other explanations.
+
 ### 5. Fragility
 
 Each entry counts years in which winners lagged. The columns use the number of DXY closes in the trailing mean including that December close. The last column drops the dollar test. Only the bold cell enters the fixed-rule test. [All 80 combinations with mean and median spreads](fragility.csv)

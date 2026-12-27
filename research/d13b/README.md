@@ -16,7 +16,7 @@ The [task file](../../astra_tasks/D13b_confirm_2026-12-27.md) was read after fet
 
 - `ddb09f3` fixed the rules, linked dates, direction tests and grading. `5aea244` implemented Benjamini–Hochberg. `204e6fe` fixed the named WTI test. `06996dc` committed the three analyses before their outcomes.
 - `879f1f1` recorded item 1 first. The TTF input reader then needed a date-format fix for Gassco timestamps with and without fractional seconds, committed as `8e27195` before rerunning.
-- Later checks were committed before their own execution and kept separate from the original grade. These include the second named WTI archive, all 2,425 original oil search rows, direct ICE gas histories, dated nickel prices, calendar-implied contract bridges and reconstructed equity sessions. The [weekday archive check](oil/wire_design.md) uses report keys and code fixed in `7afa5e7`. The [May heating-oil tape](oil/heating_tape.md) uses the endpoint and eligibility rules in `c96da53`. The [distinct controls](oil/distinct_matches.csv) follow the assignment in `274a655`.
+- Later checks were committed before their own execution and kept separate from the original grade. These include the second named WTI archive, all 2,425 original oil search rows, direct ICE gas histories, dated nickel prices, calendar-implied contract bridges and reconstructed equity sessions. The [weekday archive check](oil/wire_design.md) uses report keys and code fixed in `7afa5e7`. The [May heating-oil tape](oil/heating_tape.md) uses the endpoint and eligibility rules in `c96da53`. The [distinct controls](oil/distinct_matches.csv) follow the assignment in `274a655`. Commit `2e074d5` fixes the [equity balance check](equity/control_balance.csv) before measuring the weighted outcomes.
 - The original search inputs are [D13 at 5205a4d](https://github.com/mayank201181/Claudemacrotrades/tree/5205a4d9ca2bd47aacc48511af12c3b03ad902cf/research/d13) and [C33 at b10de2c](https://github.com/mayank201181/Claudemacrotrades/tree/b10de2c4b4a95db5ecc7ab7349a35f8b288a5fba/research/c33). The scripts read those objects with `git show`. No source branch needs to be checked out or written.
 
 ## Check the saved results offline
@@ -59,6 +59,7 @@ python -B equity/study.py
 python -B equity/range_support.py
 python -B equity/calendar_recheck.py
 python -B equity/early_calendar.py
+python -B equity/control_balance.py
 python -B equity/verify.py
 python -B assemble.py
 python -B verify.py

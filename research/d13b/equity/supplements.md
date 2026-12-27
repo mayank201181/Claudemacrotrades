@@ -12,9 +12,18 @@ python -B research/d13b/equity/verify.py
 python -B research/d13b/equity/range_support.py
 python -B research/d13b/equity/calendar_recheck.py
 python -B research/d13b/equity/early_calendar.py
+python -B research/d13b/equity/control_balance.py
 ```
 
 The first command reads the pinned scan tables and downloads public inputs to the ignored local cache. The scripts check hash and URL before cache reuse. A fresh download of the same URL can differ, especially for Yahoo, TWSE and AQR. Compare [primary](sources.csv), [range](range_sources.csv), [calendar](calendar_sources.csv) and [early](early_sources.csv) receipts before interpreting a difference. Only the CSV outputs, chart, analysis code and notes are distributed.
+
+## How far can the control sample reproduce the strong-dollar years?
+
+The [original pairs](matched.csv) assigned distinct years and left a 7.11-point difference in prior world returns. The supplementary [weighting check](control_balance.py) keeps all 25 outcomes and the original rule. It uses the same pre-January covariates and makes no change to the grade.
+
+- The [balanced column](control_balance.csv) minimizes the sum of squared weights subject to a unit sum, nonnegative weights and exact agreement on all three group means. Its inverse sum of squared weights is 7.325 effective controls. The largest weight is 22.6% in 2007. The code also checks the optimality conditions.
+- For each strong-dollar January, test whether any such nonnegative weights match its own three values simultaneously. Only three lie inside the convex hull of the 15 controls. A year just outside this set can still have a near neighbour.
+- The final two columns minimize and maximize the reversal rate under those same group constraints. They use January outcomes explicitly and show the attainable limits of 0% and 100%. They are neither pre-January predictions nor confidence bounds. Matching the means alone cannot establish a distinct causal dollar effect.
 
 ## Ranges
 
