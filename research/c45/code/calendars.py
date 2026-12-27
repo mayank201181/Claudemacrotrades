@@ -15,6 +15,7 @@ FF = {
     ("EUR","French Prelim CPI m/m"):"frm", ("EUR","Italian Prelim CPI m/m"):"itm",
     ("EUR","CPI Flash Estimate y/y"):"ea", ("EUR","Core CPI Flash Estimate y/y"):"ec",
     ("CHF","CPI m/m"):"ch", ("CNY","Manufacturing PMI"):"nbs",
+    ("CNY","Caixin Flash Manufacturing PMI"):"cnflash",
     ("CNY","RatingDog Manufacturing PMI"):"cn", ("AUD","MI Inflation Gauge m/m"):"mi",
     ("NZD","FPI m/m"):"nz", ("AUD","CPI y/y"):"au",
     ("JPY","Average Cash Earnings y/y"):"jp", ("CAD","Employment Change"):"ca",
@@ -31,6 +32,7 @@ INV = {
     ("EUR","CPI (YoY)"):"ea", ("EUR","Core CPI (YoY)"):"ec",
     ("CHF","CPI (MoM)"):"ch", ("AUD","Monthly CPI Indicator (YoY)"):"au",
     ("CNY","Manufacturing PMI"):"nbs", ("CNY","RatingDog Manufacturing PMI (MoM)"):"cn",
+    ("CNY","Caixin Manufacturing PMI (MoM)"):"cn",
     ("CNY","Caixin Manufacturing PMI"):"cn", ("JPY","Average Cash Earnings (YoY)"):"jp",
     ("CAD","Employment Change"):"ca", ("KRW","CPI (YoY)"):"kr",
     ("PHP","CPI (YoY)"):"ph", ("IDR","Inflation (YoY)"):"id", ("THB","CPI (YoY)"):"th",
@@ -65,7 +67,7 @@ ND = dict(zip(("ES_CPI","KR_CPI","CN_CAIXIN","ID_CPI","PH_CPI","TH_CPI","CH_CPI"
 MONTHS = {v:i for i,v in enumerate(calendar.month_abbr) if v}
 FLASH = ("fr","frm","de","dem","es","esm","it","itm","ea","ec")
 SOURCES = pd.read_csv(I/"sources.csv").set_index("file")
-ZONES = {**ZONE, "nbs":"Asia/Shanghai", "mi":"Australia/Sydney","nz":"Pacific/Auckland",
+ZONES = {**ZONE, "nbs":"Asia/Shanghai", "cnflash":"Asia/Shanghai", "mi":"Australia/Sydney","nz":"Pacific/Auckland",
          "nfp":"America/New_York"}
 
 
@@ -81,6 +83,8 @@ def period_of(k,t):
     m = pd.Period(local.strftime("%Y-%m"),"M")
     if k=="nfp" and str(local.date())=="2025-11-20":
         return "2025-09"  # shutdown-delayed release
+    if k=="cnflash":
+        return str(m)  # earlier private flash in 2011-15, diagnostic only
     if k=="jp":
         return str(m-1-int(local.day < 20))
     if k=="mi":
@@ -209,6 +213,8 @@ def schedule(events):
                   r.get("forecast"),r.get("previous"),r["id"])
     for r in json.loads((C/"next.json").read_text())["events"]:
         candidate(ND.get(r["id"]),"next.json",pd.Timestamp(r["utc"]),r.get("cons"),r.get("prev"),r["id"])
+        for alt in r.get("also",[]):
+            candidate(ND.get(r["id"]),"next.json",pd.Timestamp(alt),None,None,r["id"]+" alternate day")
     for r in json.loads((C/"fxs.json").read_text()):
         candidate(FXS.get((r["country"],r["name"])),"fxs.json",pd.Timestamp(r["date_utc"]),
                   r["consensus"],r["previous"],r["id"])

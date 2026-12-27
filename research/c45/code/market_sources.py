@@ -4,6 +4,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote
 import csv
@@ -31,6 +32,10 @@ SPOT = {
     'bund': 'b53de9f6e1e2a4b57d0c673515095598b3ef9836',
 }
 FUT = ['SHATZ', 'BUND', 'OAT', 'BONO', 'CH10']
+MINUTE = {
+    'FGBS': ['20251208','20260306','20260608','20260908','20261208'],
+    'FGBL': ['20261208'],
+}
 CASH = 'https://data-api.ecb.europa.eu/service/data/'
 EM = ['KRW', 'IDR', 'PHP']
 ASIA = ('KRW', 'IDR', 'PHP', 'THB', 'CNY', 'SGD', 'USD', 'JPY', 'AUD')
@@ -45,6 +50,12 @@ def urls():
     for key in FUT:
         prefix = RAW + 'robcarver17/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/'
         jobs['f_' + key + '.csv'] = prefix + 'data/futures/multiple_prices_csv/' + key + '.csv'
+    prefix = RAW+'rellis3/MacroFXModel/6e6fd91597a8d9b9a354cf580d5df2e7f0ccf3ec/analysis/output/stir_1m'
+    for symbol,contracts in MINUTE.items():
+        for expiry in contracts:
+            folder='_bonds' if symbol=='FGBL' else ('_hist' if expiry<'20260908' else '')
+            file=f'EUREX_{symbol}_{expiry}_M.parquet'
+            jobs[file]=prefix+folder+'/'+file
     for key in ('de', 'es'):
         prefix = RAW + 'julesvntr/sovereign-rates/620e74367c6b33fad541d4746fb05488abd1be48/'
         jobs[key + '_curve.csv'] = prefix + 'docs/data/curves/' + key + '.csv'
@@ -55,6 +66,8 @@ def urls():
         'RBA.csv': 'https://www.rba.gov.au/statistics/tables/csv/f2-data.csv',
         'bb2.csv': RAW + 'poctave/gas-bund-curve/51f2fe11001e19edb531f1ccfdde3f0b813bc9d6/data/raw/bbk_bund_2y_BBSSY.D.REN.EUR.A610.000000WT0202.A.csv',
         'bb10.csv': RAW + 'poctave/gas-bund-curve/51f2fe11001e19edb531f1ccfdde3f0b813bc9d6/data/raw/bbk_bund_10y_BBSSY.D.REN.EUR.A630.000000WT1010.A.csv',
+        'phei_igsyc.csv': RAW + 'Seravians/SVAR/d28f09ca1ed3a47c387f4bc6130a895c5d02f083/data/raw/markets/phei_igsyc.csv',
+        'id_curves_data.json': RAW + 'black-knight-research/Dashboard/583ca2a2de7b5677820084c23d973f51f66095e1/indonesia/data/curves.json',
         'id_curve.csv': RAW + 'AsiaDecoded/Asia-vitals/60389a4548176349e8964300da1a9eab3feba6e4/data/id/djppr/id_yield_daily.csv',
         'cn_curve.csv': RAW + 'ericxuzhesheng/China-US-Rate-Mechanism/58043c3a72fd2b226b15d6f0520876fb93308ea4/data/cn_bond_yield.csv',
         'cgb_ytm.json': RAW + 'jy-zhang-sig/bond-yield-curve/fd55ae481545b6906f253e42835a569dc39e9294/data_gov_ytm.json',
@@ -71,10 +84,30 @@ def urls():
                           f'45f4ea3795770de21e3213540e8d58aed636ad25/data%20historical/{nation}{tenor}year.csv')
     jobs['jgb.csv'] = DESK + '7347b50e9ea982b251341c058608c93cbc1b2d0a/jp/mof_jgb_yields.csv'
     jobs['jgb_live.csv'] = 'https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv'
+    jobs['es2.csv'] = (RAW+'LordNeverWinter/datos_master/1cc87f0942586a1724514cada321b93462cabe36/'
+                       +'actividad1_sis_trading/Spain%202-Year%20Bond%20Yield%20Historical%20Data%282%29')
+    for y in [1,10]:
+        jobs[f'th{y}.csv'] = (RAW+'wthanan/MFIN20BLUE/519949a8db72b19d53c2fa4d88d76b2fdf6d6e4b/'
+                              +f'Thailand_{y}Y_Bond_Yield_Historical_Data.csv')
+    # Individual official yield series preserved as dated open archives.
+    ratesplot = RAW + 'TerryJDeveau/ratesplot/e718f8a8837fcf388e493ce9636a02c5c37b7fbd/ratesplot/data/'
+    for y in [2,10]:
+        for nation,stem in {
+            'snb':f'snb/rendeiduebd.CHF.{y}J',
+            'mofcn':f'mofcn/YIELD.{y}Y',
+            'boc':f'boc/BD.CDN.{y}YR.DQ.YLD',
+            'fr':f'webstat/FM.D.FR.EUR.FR2.BB.FRMOYTEC{y}.HSTA',
+            'de':f'bbk/BBSIS.D.I.ZST.ZI.EUR.S1311.B.A604.R{y:02d}XX.R.A.A._Z._Z.A',
+            'jp':f'mof/{y}Y',
+            'au':f'rba/FCMYGBAG{y}D',
+        }.items():
+            jobs[f'{nation}{y}_official.csv'] = ratesplot+stem+'.csv'
     for key in ASIA:
         jobs[key + '_ref.csv'] = CASH + 'EXR/D.' + key + '.EUR.SP00.A?startPeriod=2009-12-01&format=csvdata'
     for symbol in EM + ['SGD','JPY','THB','AUDUSD','CNY','CNH','EURUSD','GBPUSD','CHF','CAD','NZDUSD']:
-        for width, start in [('1h', 1735689600), ('5m', 1793404800)]:
+        for width, start in [('1h', 1735689600), ('5m', 1793404800), ('30m', 1793404800)]:
+            if width=='30m' and symbol not in EM + ['SGD','JPY','AUDUSD']:
+                continue
             jobs[symbol + '_' + width + '.json'] = ('https://query1.finance.yahoo.com/v8/finance/chart/'
                     + quote(symbol + '=X') + f'?period1={start}&period2=1798156800&interval={width}')
     return jobs
@@ -93,8 +126,8 @@ def retrieve(item):
                 resp.raise_for_status()
                 data = resp.content
                 if key.endswith('.zip'):
+                    assert zipfile.is_zipfile(BytesIO(data)), key
                     target.write_bytes(data)
-                    assert zipfile.is_zipfile(target), key
                 elif key.endswith('.json'):
                     assert resp.json()
                     target.write_bytes(data)
@@ -124,11 +157,13 @@ def fetch():
     if dest.exists():
         stored = {r['file']:r['sha256'] for r in csv.DictReader(dest.open())}
         changed = [r['file'] for r in records if stored.get(r['file']) and stored[r['file']] != r['sha256']]
+        if not changed and set(stored)==set(jobs) and all(r['bytes'] for r in records):
+            return
         if changed:
             print('Revised data versus study, inspect before replay', changed)
             dest = CACHE / 'new_sources.csv'
     with dest.open('w', newline='') as fd:
-        writer = csv.DictWriter(fd, fieldnames=records[0].keys())
+        writer = csv.DictWriter(fd, fieldnames=records[0].keys(), lineterminator='\n')
         writer.writeheader()
         writer.writerows(sorted(records,key=lambda r:r['file']))
     if any(not r['bytes'] for r in records):

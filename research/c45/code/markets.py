@@ -11,7 +11,8 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
-from design import ZONE, I, T, RULES, save
+from design import ZONE, I, T, save
+from market_extra import companion_dates, extra
 
 MIN = pd.Timedelta(minutes=1)
 DAY = 1440*MIN
@@ -19,7 +20,7 @@ CUT = pd.Timestamp('2026-12-25T00:00Z')
 EUR = ('es','fr','de','ea','ec')
 KEY = ['release','period','time_utc']
 GROUP = ['release','asset','horizon','unit']
-HORIZONS = ('30m','60m','close','daily','ECB fix','DE midday','Spain reference')
+HORIZONS = ('30m','60m','close','daily','ECB fix','DE midday','Spain reference','DE curve','FR TEC','CN curve','ID curve')
 LOCAL = {**dict.fromkeys(EUR,'EUR'), 'kr':'KRW','cn':'CNH','id':'IDR','ph':'PHP','th':'THB',
          'jp':'JPY','ca':'CAD','ch':'CHF','au':'AUD'}
 
@@ -41,7 +42,7 @@ def inputs():
     p=pd.read_csv(T/'packets.csv')
     for col in ('time_utc','states_utc','first_state_utc','leaders_utc'):
         p[col]=utc(p[col])
-    e=e.merge(p[KEY+['unanimous3','states_utc','first_state_utc','nfp','state_estimate','leaders_utc']],
+    e=e.merge(p[KEY+['unanimous3','all_annual','states_utc','first_state_utc','nfp','state_estimate','leaders_utc']],
               on=KEY,how='left',validate='one_to_one')
     w=pd.read_csv(T/'panel.csv')
     w=w[(w.run=='all') & w.benchmark.eq('consensus') & w.surprise.notna()].copy()
@@ -85,8 +86,10 @@ def exact(src,start,end,continuous=True):
         return np.nan
     if continuous and (j-i)*src.width*MIN!=end-start:
         return np.nan
-    if src.contract is not None and src.contract.iat[i]!=src.contract.iat[j]:
-        return np.nan
+    if src.contract is not None:
+        contracts=src.contract.to_numpy(copy=False)[i:j+1]
+        if (contracts!=contracts[0]).any():
+            return np.nan
     return p.iat[j]-p.iat[i]
 
 
@@ -107,7 +110,7 @@ def observe(src,t,zone):
         if i<1 or i>=len(src.p):
             return None
         start,end=src.p.index[i-1:i+1]
-        if not start<t<end or (end.tz_convert(zone).date()-t.tz_convert(zone).date()).days not in (0,1):
+        if not start<t<end or not short_drift(t,end,zone):
             return None
         if not short_drift(start,end,src.close[0]):
             return None
@@ -147,10 +150,39 @@ def controls(src,t,zone,banned,clocks,event):
     return result
 
 
+def full_pre(src,u,stop):
+    """Additional long drift ending strictly before any release reaction.
+
+    Intraday uses the last completed grid at or before the input.
+    Daily uses the first close on or after it and the last prior close.
+    Never combine two contracts or compound implied yield changes.
+    """
+    if src.direct or u>=stop:
+        return None
+    if src.width:
+        # A CFD may rebase to a new underlying contract over long spans.
+        if src.asset=='Bund CFD' and not short_drift(u,stop,'Europe/Berlin'):
+            return None
+        start=u.floor(f'{src.width}min')
+        kind='bar' if start==u else 'prior bar'
+    else:
+        i=src.p.index.searchsorted(u)
+        if i>=len(src.p):
+            return None
+        start=src.p.index[i]
+        if start!=u and not short_drift(u,start,src.close[0]):
+            return None
+        kind='daily'
+    value=exact(src,start,stop,False)
+    if np.isfinite(value):
+        return dict(start=start,end=stop,kind=kind,change=value)
+    return None
+
+
 def market_ledgers(e,w):
     from market_tapes import load_tapes
     tapes=load_tapes()
-    quotes,drifts,states=[],[],[]
+    quotes,drifts,states,full=[],[],[],[]
     active=w[w.lean.ne(0) & w.last_input_utc.notna()]
     anchors=active.groupby(KEY).last_input_utc.unique().to_dict()
     for code,g in e.groupby('release'):
@@ -178,44 +210,58 @@ def market_ledgers(e,w):
                         q['first_to_pre']=exact(src,a,t)
                         if any(np.isfinite(q.get(k,np.nan)) for k in ['batch_30','batch_60','batch_to_pre']):
                             states.append(q)
-                obs=observe(src,t,zone)
+                # A late PH sentinel means "known on the day" rather than
+                # a 23:59 publication. Keep only the daily release-date mark.
+                date_only=(row.market_ok!=1 and t.tz_convert(zone).strftime('%H:%M')=='23:59')
+                stamp=t.tz_convert(zone).normalize().tz_convert('UTC') if date_only else t
+                obs=observe(src,stamp,zone)
                 if obs is None:
                     continue
-                ctrl=controls(src,t,zone,banned,times,obs)
+                if date_only and obs['end'].tz_convert(zone).date()!=t.tz_convert(zone).date():
+                    continue
+                ctrl=controls(src,stamp,zone,banned,times,obs)
                 for h in HORIZONS:
                     move=obs.get(h,np.nan)
                     if not np.isfinite(move):
                         continue
                     end=t+int(h[:-1])*MIN if h in ('30m','60m') else obs['end']
                     a,b,c=ctrl.get(h,(pd.NaT,pd.NaT,np.nan))
-                    quotes.append(dict(**item,horizon=h,start=obs['start'],end=end,change=move,
+                    quotes.append(dict(**item,horizon=h,date_only=int(date_only),start=obs['start'],end=end,change=move,
                                        pre60=obs.get('pre60',np.nan),ordinary=c,control_start=a,control_end=b))
-                if src.width:
-                    stamps=set(anchors.get((code,row.period,t),[]))
-                    if pd.notna(row.leaders_utc):
-                        stamps.add(row.leaders_utc)
-                    for u in sorted(stamps):
-                        if short_drift(u,t,zone):
-                            drift=exact(src,u,t,False)
-                            if np.isfinite(drift):
-                                drifts.append(dict(**item,last_input_utc=u,change=drift))
+                stamps=set(anchors.get((code,row.period,t),[]))
+                if pd.notna(row.leaders_utc):
+                    stamps.add(row.leaders_utc)
+                for u in sorted(stamps):
+                    if src.width and short_drift(u,t,zone):
+                        drift=exact(src,u,t,False)
+                        if np.isfinite(drift):
+                            drifts.append(dict(**item,last_input_utc=u,change=drift))
+                    extra=full_pre(src,u,obs['start'])
+                    if extra is not None:
+                        full.append(dict(release=code,period=row.period,asset=src.asset,
+                                         source=src.source,last_input_utc=u,**extra))
     windows=pd.DataFrame(quotes)
     # Prefer the shortest complete grid. No across-feed splice, no duplicate intervals.
     windows=windows.drop_duplicates(KEY+['asset','horizon'])
     save(windows.sort_values(KEY+['asset','horizon']),table('events'))
     save(pd.DataFrame(drifts).sort_values(KEY+['asset','last_input_utc','source']),table('drift'))
     save(pd.DataFrame(states).sort_values(['period','asset']),table('states'))
+    save(pd.DataFrame(full).sort_values(['release','period','asset','source','last_input_utc']),table('full_drift'))
 
 
 def load(e,w):
     d=pd.read_csv(table('events'))
     for field in ('time_utc','start','end','control_start','control_end'):
         d[field]=utc(d[field])
-    assert (d.start<=d.time_utc).all() and (d.end>d.time_utc).all()
+    precise=d.date_only.eq(0)
+    assert (d.start<=d.time_utc).all() and (d.end>d.start).all()
+    assert (d.end[precise]>d.time_utc[precise]).all()
+    assert all(r.end.tz_convert(ZONE[r.release]).date()==r.time_utc.tz_convert(ZONE[r.release]).date()
+               for r in d[~precise].itertuples())
     assert (d.end<CUT).all() and d.change.notna().all()
     assert ((d.control_end<=d.start)|d.ordinary.isna()).all()
     assert not d.duplicated(KEY+['asset','horizon']).any()
-    d=d.merge(e,on=KEY,validate='many_to_one',how='left')
+    d=d.merge(e.rename(columns={'source':'event_source'}),on=KEY,validate='many_to_one',how='left')
     assert d.actual.notna().all()
     for m in (30,60):
         z=d[d.horizon==f'{m}m']
@@ -256,7 +302,8 @@ def summary(d,y):
         row.update(stats(q.change[q.ordinary.notna()],'matched'))
         for name,sgn in [('above',1),('below',-1),('tie',0)]:
             row.update(stats(q.change[q.sign.eq(sgn)],name))
-        row.update(stats(g.change,'with_no_poll'))
+        row.update(stats(g.change,'all_dates'))
+        row.update(stats(g.change[g.surprise.isna()],'no_poll'))
         row['first']=g.sgt.min()
         row['last']=g.sgt.max()
         base.append(row)
@@ -306,20 +353,23 @@ def packets(d,y,drift):
     z=d[d.release.isin(['ea','ec']) & d.unanimous3.isin([-1,1])].copy()
     z['last_input_utc']=z.leaders_utc
     z=z.merge(drift.drop(columns='unit'),on=KEY+['asset','source','last_input_utc'],how='left',validate='many_to_one')
-    event_fields=KEY+['asset','source','horizon','unit','unanimous3','surprise','last_input_utc',
+    event_fields=KEY+['asset','source','horizon','unit','unanimous3','all_annual','surprise','last_input_utc',
                       'pre','pre60','change','ordinary']
     save(z[event_fields],table('euro_unanimous'))
-    results=[]
-    for key,g in z[z.surprise.notna()].groupby(GROUP+['unanimous3']):
-        out=dict(zip(GROUP+['unanimous3'],key))
-        out.update(stats(g.change,'raw'))
-        out.update(stats(g.pre,'pre'))
-        out.update(stats(g.pre60,'pre60'))
-        out.update(stats(g.ordinary,'control'))
-        out.update(stats(g.change[g.sign==g.unanimous3],'confirmed'))
-        out.update(stats(g.change[g.sign!=g.unanimous3],'not_confirmed'))
-        results.append(out)
-    save(pd.DataFrame(results),table('euro'))
+    for name,subset in [('euro',z),('euro_annual',z[z.all_annual.eq(True)])]:
+        results=[]
+        for key,g in subset[subset.surprise.notna()].groupby(GROUP+['unanimous3']):
+            out=dict(zip(GROUP+['unanimous3'],key))
+            out.update(stats(g.change,'raw'))
+            out.update(stats(g.pre,'pre'))
+            out.update(stats(g.pre60,'pre60'))
+            out.update(stats(g.ordinary,'control'))
+            out.update(stats(g.change[g.sign==g.unanimous3],'confirmed'))
+            out.update(stats(g.change[g.sign!=g.unanimous3],'not_confirmed'))
+            out['up_n']=int(g.change.gt(0).sum())
+            out['down_n']=int(g.change.lt(0).sum())
+            results.append(out)
+        save(pd.DataFrame(results),table(name))
     # National and third-state clocks are separate information sets.
     st=pd.read_csv(table('states'))
     st.time_utc=utc(st.time_utc)
@@ -362,9 +412,11 @@ def main():
     e,w=inputs()
     if args.bars:
         market_ledgers(e,w)
+        companion_dates(e,table('news'))
     d,y,drift=load(e,w)
     summary(d,y)
     packets(d,y,drift)
+    extra(e,d,y,GROUP,stats,table)
 
 
 if __name__=='__main__':

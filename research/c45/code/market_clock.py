@@ -79,7 +79,7 @@ def parquet_spot(pair, width=5):
 
 def yahoo(pair,width):
     code = pair if pair.endswith('USD') else pair[-3:]
-    frequency = {5:'5m',60:'1h'}[width]
+    frequency = {5:'5m',30:'30m',60:'1h'}[width]
     src = json.loads((CACHE / f'{code}_{frequency}.json').read_text())['chart']['result'][0]
     assert src['meta']['symbol'] in {code+'=X', pair+'=X'} and src['meta']['dataGranularity'] in (frequency,f'{width}m')
     x = pd.DataFrame(src['indicators']['quote'][0],index=utc_index(src['timestamp']))
@@ -97,22 +97,34 @@ def raw_future(symbol):
     return f
 
 
+def carver_start(time, bar):
+    # Before 2020 the fifteen-minute file follows NY + 5h wall time.
+    # For most weeks this equals London, except at asymmetric DST changes.
+    regular = time.tz_localize(LON).tz_convert(UTC)
+    early = (bar==15) & (time.year<2020)
+    corrected = (time-300*MIN).tz_localize(NY).tz_convert(UTC)
+    return regular.where(~early, corrected)
+
+
 def clock_trials(x, asset, ref, bar):
-    """Test offset on fixed London clock years in regular trading hours.
+    """Test offset on the two feed regimes in regular trading hours.
 
     Compare contract-clean changes to an independently timed German ten-year
     CFD over every matched regular-hours interval, independently by DST.
     """
     x = x.between_time('08:00','16:00')
     x = x[(x.index.minute%bar == 0) & (x.index.second==0)].copy()
-    x.index = x.index.tz_localize(LON).tz_convert(UTC)
+    x.index = carver_start(x.index, bar)
     delta = price_change(x.PRICE,bar)
     dx = delta.where(price_change(x.PRICE_CONTRACT,bar).eq(0)).dropna()
     dy = price_change(ref,bar).dropna()
     rows = []
-    for lag in sorted(set([-60,-30,-15,0,15,30,60,75,120])):
+    for lag in sorted(set([-60,-45,-30,-15,0,15,30,60,75,120])):
         z = pd.concat([dx.rename('main'),dy.shift(freq=-lag*MIN).rename('ref')],axis=1,join='inner')
-        for (year,dst), g in z.groupby([z.index.year,z.index.tz_convert(LON).strftime('%Z')]):
+        london=z.index.tz_convert(LON)
+        mixed=((london.hour-z.index.tz_convert(NY).hour)%24==4)&(bar==15)&(london.year<2020)
+        zone=np.where(mixed,'mixed',london.strftime('%Z'))
+        for (year,dst), g in z.groupby([z.index.year,zone]):
             if len(g) < 50:
                 continue
             r = g.main.corr(g.ref) if g.main.nunique()>1 and g.ref.nunique()>1 else np.nan

@@ -1,0 +1,701 @@
+release,period,time_utc,minutes,news
+au,2022-09,2022-10-26 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2022-09,2022-10-26 00:30:00+00:00,0,AUD CPI m/m
+au,2022-12,2023-01-25 00:30:00+00:00,0,AUD CPI m/m
+au,2022-12,2023-01-25 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2023-03,2023-04-26 01:30:00+00:00,0,AUD CPI m/m
+au,2023-03,2023-04-26 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2023-06,2023-07-26 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2023-06,2023-07-26 01:30:00+00:00,0,AUD CPI m/m
+au,2023-09,2023-10-25 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2023-09,2023-10-25 00:30:00+00:00,0,AUD CPI m/m
+au,2023-10,2023-11-29 00:30:00+00:00,30,NZD RBNZ Rate Statement
+au,2023-10,2023-11-29 00:30:00+00:00,30,NZD RBNZ Monetary Policy Statement
+au,2023-10,2023-11-29 00:30:00+00:00,30,NZD Official Cash Rate
+au,2023-12,2024-01-31 00:30:00+00:00,0,AUD CPI m/m
+au,2023-12,2024-01-31 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2024-01,2024-02-28 00:30:00+00:00,30,NZD RBNZ Monetary Policy Statement
+au,2024-01,2024-02-28 00:30:00+00:00,30,NZD RBNZ Rate Statement
+au,2024-01,2024-02-28 00:30:00+00:00,30,NZD Official Cash Rate
+au,2024-03,2024-04-24 01:30:00+00:00,0,AUD CPI m/m
+au,2024-03,2024-04-24 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2024-06,2024-07-31 01:30:00+00:00,0,AUD CPI m/m
+au,2024-06,2024-07-31 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2024-06,2024-07-31 01:30:00+00:00,0,CNY Manufacturing PMI
+au,2024-09,2024-10-30 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2024-09,2024-10-30 00:30:00+00:00,0,AUD CPI m/m
+au,2024-10,2024-11-27 00:30:00+00:00,30,NZD Official Cash Rate
+au,2024-10,2024-11-27 00:30:00+00:00,30,NZD RBNZ Monetary Policy Statement
+au,2024-10,2024-11-27 00:30:00+00:00,30,NZD RBNZ Rate Statement
+au,2024-12,2025-01-29 00:30:00+00:00,0,AUD CPI m/m
+au,2024-12,2025-01-29 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2025-03,2025-04-30 01:30:00+00:00,0,AUD CPI m/m
+au,2025-03,2025-04-30 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2025-03,2025-04-30 01:30:00+00:00,0,CNY Manufacturing PMI
+au,2025-04,2025-05-28 01:30:00+00:00,30,NZD Official Cash Rate
+au,2025-04,2025-05-28 01:30:00+00:00,30,NZD RBNZ Monetary Policy Statement
+au,2025-04,2025-05-28 01:30:00+00:00,30,NZD RBNZ Rate Statement
+au,2025-06,2025-07-30 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2025-06,2025-07-30 01:30:00+00:00,0,AUD CPI m/m
+au,2025-09,2025-10-29 00:30:00+00:00,0,AUD CPI m/m
+au,2025-09,2025-10-29 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2025-10,2025-11-26 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2025-10,2025-11-26 00:30:00+00:00,0,AUD CPI m/m
+au,2025-10,2025-11-26 00:30:00+00:00,30,NZD RBNZ Rate Statement
+au,2025-10,2025-11-26 00:30:00+00:00,30,NZD Official Cash Rate
+au,2025-10,2025-11-26 00:30:00+00:00,30,NZD RBNZ Monetary Policy Statement
+au,2025-11,2026-01-07 00:30:00+00:00,0,AUD CPI m/m
+au,2025-11,2026-01-07 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2025-12,2026-01-28 00:30:00+00:00,0,AUD CPI m/m
+au,2025-12,2026-01-28 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-01,2026-02-25 00:30:00+00:00,0,AUD CPI m/m
+au,2026-01,2026-02-25 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-02,2026-03-25 00:30:00+00:00,0,AUD CPI m/m
+au,2026-02,2026-03-25 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-03,2026-04-29 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-03,2026-04-29 01:30:00+00:00,0,AUD CPI m/m
+au,2026-04,2026-05-27 01:30:00+00:00,0,AUD CPI m/m
+au,2026-04,2026-05-27 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-04,2026-05-27 01:30:00+00:00,30,NZD RBNZ Rate Statement
+au,2026-04,2026-05-27 01:30:00+00:00,30,NZD Official Cash Rate
+au,2026-04,2026-05-27 01:30:00+00:00,30,NZD RBNZ Monetary Policy Statement
+au,2026-05,2026-06-24 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-05,2026-06-24 01:30:00+00:00,0,AUD CPI m/m
+au,2026-06,2026-07-29 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-06,2026-07-29 01:30:00+00:00,0,AUD CPI m/m
+au,2026-07,2026-08-26 01:30:00+00:00,0,AUD CPI m/m
+au,2026-07,2026-08-26 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-08,2026-09-30 01:30:00+00:00,0,AUD CPI m/m
+au,2026-08,2026-09-30 01:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-09,2026-10-28 00:30:00+00:00,0,AUD CPI m/m
+au,2026-09,2026-10-28 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-09,2026-10-28 00:30:00+00:00,30,NZD Official Cash Rate
+au,2026-09,2026-10-28 00:30:00+00:00,30,NZD RBNZ Rate Statement
+au,2026-10,2026-11-25 00:30:00+00:00,0,AUD Trimmed Mean CPI m/m
+au,2026-10,2026-11-25 00:30:00+00:00,0,AUD CPI m/m
+ca,2012-03,2012-04-05 12:30:00+00:00,0,CAD Building Permits m/m
+ca,2012-03,2012-04-05 12:30:00+00:00,0,USD Unemployment Claims
+ca,2012-04,2012-05-11 12:30:00+00:00,0,USD PPI m/m
+ca,2012-05,2012-06-08 12:30:00+00:00,0,CAD Trade Balance
+ca,2012-05,2012-06-08 12:30:00+00:00,0,USD Trade Balance
+ca,2012-06,2012-07-06 12:30:00+00:00,0,CAD Building Permits m/m
+ca,2012-06,2012-07-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2012-06,2012-07-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2012-08,2012-09-07 12:30:00+00:00,0,CAD Building Permits m/m
+ca,2012-08,2012-09-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2012-08,2012-09-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2012-09,2012-10-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2012-09,2012-10-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2012-09,2012-10-05 12:30:00+00:00,0,CAD Building Permits m/m
+ca,2012-10,2012-11-02 12:30:00+00:00,0,USD Unemployment Rate
+ca,2012-10,2012-11-02 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2012-11,2012-12-07 13:30:00+00:00,0,USD Unemployment Rate
+ca,2012-11,2012-12-07 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2012-12,2013-01-04 13:30:00+00:00,0,USD Unemployment Rate
+ca,2012-12,2013-01-04 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2013-01,2013-02-08 13:30:00+00:00,0,USD Trade Balance
+ca,2013-01,2013-02-08 13:30:00+00:00,0,CAD Trade Balance
+ca,2013-02,2013-03-08 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2013-02,2013-03-08 13:30:00+00:00,0,USD Unemployment Rate
+ca,2013-03,2013-04-05 12:30:00+00:00,0,CAD Trade Balance
+ca,2013-03,2013-04-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2013-03,2013-04-05 12:30:00+00:00,0,USD Trade Balance
+ca,2013-03,2013-04-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2013-05,2013-06-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2013-05,2013-06-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2013-06,2013-07-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2013-06,2013-07-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2013-08,2013-09-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2013-08,2013-09-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2013-10,2013-11-08 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2013-10,2013-11-08 13:30:00+00:00,0,USD Unemployment Rate
+ca,2013-11,2013-12-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2013-11,2013-12-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2013-12,2014-01-10 13:30:00+00:00,0,USD Unemployment Rate
+ca,2013-12,2014-01-10 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2014-01,2014-02-07 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2014-01,2014-02-07 13:30:00+00:00,0,USD Unemployment Rate
+ca,2014-02,2014-03-07 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2014-02,2014-03-07 13:30:00+00:00,0,USD Trade Balance
+ca,2014-02,2014-03-07 13:30:00+00:00,0,CAD Trade Balance
+ca,2014-02,2014-03-07 13:30:00+00:00,0,USD Unemployment Rate
+ca,2014-03,2014-04-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2014-03,2014-04-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2014-05,2014-06-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2014-05,2014-06-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2014-08,2014-09-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2014-08,2014-09-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2014-10,2014-11-07 13:30:00+00:00,0,USD Unemployment Rate
+ca,2014-10,2014-11-07 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2014-11,2014-12-05 13:30:00+00:00,0,USD Unemployment Rate
+ca,2014-11,2014-12-05 13:30:00+00:00,0,CAD Trade Balance
+ca,2014-11,2014-12-05 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2014-11,2014-12-05 13:30:00+00:00,0,USD Trade Balance
+ca,2014-12,2015-01-09 13:30:00+00:00,0,USD Unemployment Rate
+ca,2014-12,2015-01-09 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2014-12,2015-01-09 13:30:00+00:00,0,CAD Building Permits m/m
+ca,2015-01,2015-02-06 13:30:00+00:00,0,CAD Building Permits m/m
+ca,2015-01,2015-02-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2015-01,2015-02-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2015-02,2015-03-13 12:30:00+00:00,0,USD PPI m/m
+ca,2015-04,2015-05-08 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2015-04,2015-05-08 12:30:00+00:00,0,USD Unemployment Rate
+ca,2015-05,2015-06-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2015-05,2015-06-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2015-07,2015-08-07 12:30:00+00:00,0,CAD Building Permits m/m
+ca,2015-07,2015-08-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2015-07,2015-08-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2015-07,2015-08-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2015-08,2015-09-04 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2015-08,2015-09-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2015-08,2015-09-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2015-10,2015-11-06 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2015-10,2015-11-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2015-10,2015-11-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2015-11,2015-12-04 13:30:00+00:00,0,USD Unemployment Rate
+ca,2015-11,2015-12-04 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2015-11,2015-12-04 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2015-11,2015-12-04 13:30:00+00:00,0,CAD Trade Balance
+ca,2015-12,2016-01-08 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2015-12,2016-01-08 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2015-12,2016-01-08 13:30:00+00:00,0,USD Unemployment Rate
+ca,2016-01,2016-02-05 13:30:00+00:00,0,USD Unemployment Rate
+ca,2016-01,2016-02-05 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2016-01,2016-02-05 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2016-01,2016-02-05 13:30:00+00:00,0,CAD Trade Balance
+ca,2016-04,2016-05-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2016-04,2016-05-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2016-04,2016-05-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2016-06,2016-07-08 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2016-06,2016-07-08 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2016-06,2016-07-08 12:30:00+00:00,0,USD Unemployment Rate
+ca,2016-07,2016-08-05 12:30:00+00:00,0,CAD Trade Balance
+ca,2016-07,2016-08-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2016-07,2016-08-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2016-07,2016-08-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2016-09,2016-10-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2016-09,2016-10-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2016-09,2016-10-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2016-10,2016-11-04 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2016-10,2016-11-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2016-10,2016-11-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2016-11,2016-12-02 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2016-11,2016-12-02 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2016-11,2016-12-02 13:30:00+00:00,0,USD Unemployment Rate
+ca,2016-12,2017-01-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2016-12,2017-01-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2016-12,2017-01-06 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2016-12,2017-01-06 13:30:00+00:00,0,CAD Trade Balance
+ca,2017-02,2017-03-10 13:30:00+00:00,0,USD Unemployment Rate
+ca,2017-02,2017-03-10 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2017-02,2017-03-10 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2017-03,2017-04-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2017-03,2017-04-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2017-03,2017-04-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2017-04,2017-05-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2017-04,2017-05-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2017-04,2017-05-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2017-06,2017-07-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2017-06,2017-07-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2017-06,2017-07-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2017-07,2017-08-04 12:30:00+00:00,0,CAD Trade Balance
+ca,2017-07,2017-08-04 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2017-07,2017-08-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2017-07,2017-08-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2017-09,2017-10-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2017-09,2017-10-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2017-09,2017-10-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2017-10,2017-11-03 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2017-10,2017-11-03 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2017-10,2017-11-03 12:30:00+00:00,0,USD Unemployment Rate
+ca,2017-10,2017-11-03 12:30:00+00:00,0,CAD Trade Balance
+ca,2017-11,2017-12-01 13:30:00+00:00,0,CAD GDP m/m
+ca,2017-12,2018-01-05 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2017-12,2018-01-05 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2017-12,2018-01-05 13:30:00+00:00,0,USD Unemployment Rate
+ca,2017-12,2018-01-05 13:30:00+00:00,0,CAD Trade Balance
+ca,2018-02,2018-03-09 13:30:00+00:00,0,USD Unemployment Rate
+ca,2018-02,2018-03-09 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2018-02,2018-03-09 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2018-03,2018-04-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2018-03,2018-04-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2018-03,2018-04-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2018-04,2018-05-11 12:30:00+00:00,45,EUR ECB President Draghi Speaks
+ca,2018-06,2018-07-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2018-06,2018-07-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2018-06,2018-07-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2018-06,2018-07-06 12:30:00+00:00,0,CAD Trade Balance
+ca,2018-07,2018-08-10 12:30:00+00:00,0,USD Core CPI m/m
+ca,2018-07,2018-08-10 12:30:00+00:00,0,USD CPI m/m
+ca,2018-07,2018-08-10 12:30:00+00:00,0,USD CPI y/y
+ca,2018-08,2018-09-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2018-08,2018-09-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2018-08,2018-09-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2018-09,2018-10-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2018-09,2018-10-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2018-09,2018-10-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2018-10,2018-11-02 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2018-10,2018-11-02 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2018-10,2018-11-02 12:30:00+00:00,0,USD Unemployment Rate
+ca,2018-11,2018-12-07 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2018-11,2018-12-07 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2018-11,2018-12-07 13:30:00+00:00,0,USD Unemployment Rate
+ca,2018-12,2019-01-04 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2018-12,2019-01-04 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2018-12,2019-01-04 13:30:00+00:00,0,USD Unemployment Rate
+ca,2019-02,2019-03-08 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2019-02,2019-03-08 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2019-02,2019-03-08 13:30:00+00:00,0,USD Unemployment Rate
+ca,2019-03,2019-04-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2019-03,2019-04-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2019-03,2019-04-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2019-04,2019-05-10 12:30:00+00:00,0,USD Core CPI m/m
+ca,2019-04,2019-05-10 12:30:00+00:00,0,USD CPI m/m
+ca,2019-04,2019-05-10 12:30:00+00:00,0,USD CPI y/y
+ca,2019-05,2019-06-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2019-05,2019-06-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2019-05,2019-06-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2019-06,2019-07-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2019-06,2019-07-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2019-06,2019-07-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2019-08,2019-09-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2019-08,2019-09-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2019-08,2019-09-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2019-11,2019-12-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2019-11,2019-12-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2019-11,2019-12-06 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2019-12,2020-01-10 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2019-12,2020-01-10 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2019-12,2020-01-10 13:30:00+00:00,0,USD Unemployment Rate
+ca,2020-01,2020-02-07 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2020-01,2020-02-07 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2020-01,2020-02-07 13:30:00+00:00,0,USD Unemployment Rate
+ca,2020-02,2020-03-06 13:30:00+00:00,0,CAD Trade Balance
+ca,2020-02,2020-03-06 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2020-02,2020-03-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2020-02,2020-03-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2020-03,2020-04-09 12:30:00+00:00,0,USD Fed Announcement
+ca,2020-03,2020-04-09 12:30:00+00:00,0,USD Unemployment Claims
+ca,2020-04,2020-05-08 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2020-04,2020-05-08 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2020-04,2020-05-08 12:30:00+00:00,0,USD Unemployment Rate
+ca,2020-05,2020-06-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2020-05,2020-06-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2020-05,2020-06-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2020-07,2020-08-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2020-07,2020-08-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2020-07,2020-08-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2020-08,2020-09-04 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2020-08,2020-09-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2020-08,2020-09-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2020-10,2020-11-06 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2020-10,2020-11-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2020-10,2020-11-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2020-11,2020-12-04 13:30:00+00:00,0,USD Unemployment Rate
+ca,2020-11,2020-12-04 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2020-11,2020-12-04 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2020-12,2021-01-08 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2020-12,2021-01-08 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2020-12,2021-01-08 13:30:00+00:00,0,USD Unemployment Rate
+ca,2021-01,2021-02-05 13:30:00+00:00,0,USD Unemployment Rate
+ca,2021-01,2021-02-05 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2021-01,2021-02-05 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2021-04,2021-05-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2021-04,2021-05-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2021-04,2021-05-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2021-05,2021-06-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2021-05,2021-06-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2021-05,2021-06-04 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2021-07,2021-08-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2021-07,2021-08-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2021-07,2021-08-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2021-08,2021-09-10 12:30:00+00:00,0,USD PPI m/m
+ca,2021-09,2021-10-08 12:30:00+00:00,0,USD Unemployment Rate
+ca,2021-09,2021-10-08 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2021-09,2021-10-08 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2021-10,2021-11-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2021-10,2021-11-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2021-10,2021-11-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2021-11,2021-12-03 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2021-11,2021-12-03 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2021-11,2021-12-03 13:30:00+00:00,0,USD Unemployment Rate
+ca,2021-11,2021-12-03 13:30:00+00:00,30,USD Treasury Currency Report
+ca,2021-12,2022-01-07 13:30:00+00:00,0,USD Unemployment Rate
+ca,2021-12,2022-01-07 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2021-12,2022-01-07 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2022-01,2022-02-04 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2022-01,2022-02-04 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2022-01,2022-02-04 13:30:00+00:00,0,USD Unemployment Rate
+ca,2022-04,2022-05-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2022-04,2022-05-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2022-04,2022-05-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2022-05,2022-06-10 12:30:00+00:00,0,USD CPI y/y
+ca,2022-05,2022-06-10 12:30:00+00:00,0,USD CPI m/m
+ca,2022-05,2022-06-10 12:30:00+00:00,0,USD Core CPI m/m
+ca,2022-05,2022-06-10 12:30:00+00:00,30,USD Treasury Currency Report
+ca,2022-06,2022-07-08 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2022-06,2022-07-08 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2022-06,2022-07-08 12:30:00+00:00,0,USD Unemployment Rate
+ca,2022-07,2022-08-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2022-07,2022-08-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2022-07,2022-08-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2022-09,2022-10-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2022-09,2022-10-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2022-09,2022-10-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2022-10,2022-11-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2022-10,2022-11-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2022-10,2022-11-04 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2022-11,2022-12-02 13:30:00+00:00,0,USD Unemployment Rate
+ca,2022-11,2022-12-02 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2022-11,2022-12-02 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2022-12,2023-01-06 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2022-12,2023-01-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2022-12,2023-01-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2023-02,2023-03-10 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2023-02,2023-03-10 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2023-02,2023-03-10 13:30:00+00:00,0,USD Unemployment Rate
+ca,2023-03,2023-04-06 12:30:00+00:00,0,USD Unemployment Claims
+ca,2023-04,2023-05-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2023-04,2023-05-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2023-04,2023-05-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2023-06,2023-07-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2023-06,2023-07-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2023-06,2023-07-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2023-07,2023-08-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2023-07,2023-08-04 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2023-07,2023-08-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2023-09,2023-10-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2023-09,2023-10-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2023-09,2023-10-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2023-10,2023-11-03 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2023-10,2023-11-03 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2023-10,2023-11-03 12:30:00+00:00,0,USD Unemployment Rate
+ca,2023-12,2024-01-05 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2023-12,2024-01-05 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2023-12,2024-01-05 13:30:00+00:00,0,USD Unemployment Rate
+ca,2024-02,2024-03-08 13:30:00+00:00,0,USD Unemployment Rate
+ca,2024-02,2024-03-08 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2024-02,2024-03-08 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2024-03,2024-04-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2024-03,2024-04-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2024-03,2024-04-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2024-05,2024-06-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2024-05,2024-06-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2024-05,2024-06-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2024-06,2024-07-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2024-06,2024-07-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2024-06,2024-07-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2024-08,2024-09-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2024-08,2024-09-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2024-08,2024-09-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2024-09,2024-10-11 12:30:00+00:00,0,USD Core PPI m/m
+ca,2024-09,2024-10-11 12:30:00+00:00,0,USD PPI m/m
+ca,2024-11,2024-12-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2024-11,2024-12-06 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2024-11,2024-12-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2024-12,2025-01-10 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2024-12,2025-01-10 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2024-12,2025-01-10 13:30:00+00:00,0,USD Unemployment Rate
+ca,2025-01,2025-02-07 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2025-01,2025-02-07 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2025-01,2025-02-07 13:30:00+00:00,0,USD Unemployment Rate
+ca,2025-02,2025-03-07 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2025-02,2025-03-07 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2025-02,2025-03-07 13:30:00+00:00,0,USD Unemployment Rate
+ca,2025-03,2025-04-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2025-03,2025-04-04 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2025-03,2025-04-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2025-05,2025-06-06 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2025-05,2025-06-06 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2025-05,2025-06-06 12:30:00+00:00,0,USD Unemployment Rate
+ca,2025-08,2025-09-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2025-08,2025-09-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2025-08,2025-09-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2025-12,2026-01-09 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2025-12,2026-01-09 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2025-12,2026-01-09 13:30:00+00:00,0,USD Unemployment Rate
+ca,2026-02,2026-03-13 12:30:00+00:00,0,USD Core PCE Price Index m/m
+ca,2026-02,2026-03-13 12:30:00+00:00,0,USD Prelim GDP q/q
+ca,2026-03,2026-04-10 12:30:00+00:00,0,USD CPI y/y
+ca,2026-03,2026-04-10 12:30:00+00:00,0,USD CPI m/m
+ca,2026-03,2026-04-10 12:30:00+00:00,0,USD Core CPI m/m
+ca,2026-03,2026-04-10 12:30:00+00:00,0,USD Core CPI y/y
+ca,2026-04,2026-05-08 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2026-04,2026-05-08 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2026-04,2026-05-08 12:30:00+00:00,0,USD Unemployment Rate
+ca,2026-05,2026-06-05 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2026-05,2026-06-05 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2026-05,2026-06-05 12:30:00+00:00,0,USD Unemployment Rate
+ca,2026-07,2026-08-07 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2026-07,2026-08-07 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2026-07,2026-08-07 12:30:00+00:00,0,USD Unemployment Rate
+ca,2026-08,2026-09-04 12:30:00+00:00,0,USD Unemployment Rate
+ca,2026-08,2026-09-04 12:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2026-08,2026-09-04 12:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2026-10,2026-11-06 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2026-10,2026-11-06 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2026-10,2026-11-06 13:30:00+00:00,0,USD Unemployment Rate
+ca,2026-11,2026-12-04 13:30:00+00:00,0,USD Average Hourly Earnings m/m
+ca,2026-11,2026-12-04 13:30:00+00:00,0,USD Non-Farm Employment Change
+ca,2026-11,2026-12-04 13:30:00+00:00,0,USD Unemployment Rate
+ch,2009-12,2010-01-07 08:15:00+00:00,45,GBP Halifax HPI m/m
+ch,2010-09,2010-10-05 07:15:00+00:00,14,JPY BOJ Press Conference
+cn,2013-11,2013-12-02 01:45:00+00:00,45,JPY BOJ Gov Kuroda Speaks
+cn,2017-02,2017-03-01 01:45:00+00:00,15,USD President Trump Speaks
+de,2012-06,2012-06-27 12:00:00+00:00,30,USD Core Durable Goods Orders m/m
+de,2012-07,2012-07-27 12:00:00+00:00,30,USD Advance GDP q/q
+de,2012-08,2012-08-29 12:00:00+00:00,30,USD Prelim GDP q/q
+de,2013-01,2013-01-31 13:00:00+00:00,30,CAD GDP m/m
+de,2013-01,2013-01-31 13:00:00+00:00,30,USD Unemployment Claims
+de,2013-02,2013-02-28 13:00:00+00:00,30,USD Prelim GDP q/q
+de,2013-02,2013-02-28 13:00:00+00:00,30,USD Unemployment Claims
+de,2013-06,2013-06-28 12:00:00+00:00,30,CAD GDP m/m
+de,2013-08,2013-08-29 12:00:00+00:00,30,USD Unemployment Claims
+de,2013-08,2013-08-29 12:00:00+00:00,30,USD Prelim GDP q/q
+de,2014-01,2014-01-30 13:00:00+00:00,30,USD Unemployment Claims
+de,2014-01,2014-01-30 13:00:00+00:00,30,USD Advance GDP q/q
+de,2014-02,2014-02-27 13:00:00+00:00,30,USD Core Durable Goods Orders m/m
+de,2014-02,2014-02-27 13:00:00+00:00,30,USD Unemployment Claims
+de,2014-07,2014-07-30 12:00:00+00:00,15,USD ADP Non-Farm Employment Change
+de,2014-07,2014-07-30 12:00:00+00:00,30,USD Advance GDP q/q
+de,2014-08,2014-08-28 12:00:00+00:00,30,USD Prelim GDP q/q
+de,2014-08,2014-08-28 12:00:00+00:00,30,USD Unemployment Claims
+de,2014-10,2014-10-30 13:00:00+00:00,0,USD Fed Chair Yellen Speaks
+de,2015-01,2015-01-29 13:00:00+00:00,30,USD Unemployment Claims
+de,2015-02,2015-02-27 13:00:00+00:00,30,USD Prelim GDP q/q
+de,2015-04,2015-04-29 12:00:00+00:00,30,USD Advance GDP q/q
+de,2015-07,2015-07-30 12:00:00+00:00,30,USD Advance GDP q/q
+de,2015-07,2015-07-30 12:00:00+00:00,30,USD Unemployment Claims
+de,2015-07,2015-07-30 12:00:00+00:00,37,USD Goods Trade Balance
+de,2015-08,2015-08-28 12:00:00+00:00,30,USD Goods Trade Balance
+de,2016-01,2016-01-28 13:00:00+00:00,30,USD Core Durable Goods Orders m/m
+de,2016-01,2016-01-28 13:00:00+00:00,30,USD Unemployment Claims
+de,2016-02,2016-02-26 13:00:00+00:00,30,USD Prelim GDP q/q
+de,2016-03,2016-03-30 12:00:00+00:00,15,USD ADP Non-Farm Employment Change
+de,2016-04,2016-04-28 12:00:00+00:00,30,USD Advance GDP q/q
+de,2016-04,2016-04-28 12:00:00+00:00,30,USD Unemployment Claims
+de,2016-07,2016-07-28 12:00:00+00:00,30,USD Unemployment Claims
+de,2016-09,2016-09-29 12:00:00+00:00,30,USD Final GDP q/q
+de,2016-09,2016-09-29 12:00:00+00:00,30,USD Unemployment Claims
+de,2016-10,2016-10-28 12:00:00+00:00,30,USD Advance GDP q/q
+de,2016-11,2016-11-29 13:00:00+00:00,30,USD Prelim GDP q/q
+de,2017-03,2017-03-30 12:00:00+00:00,30,USD Unemployment Claims
+de,2017-03,2017-03-30 12:00:00+00:00,30,USD Final GDP q/q
+de,2017-04,2017-04-27 12:00:00+00:00,30,EUR ECB Press Conference
+de,2017-04,2017-04-27 12:00:00+00:00,30,USD Core Durable Goods Orders m/m
+de,2017-04,2017-04-27 12:00:00+00:00,30,USD Unemployment Claims
+de,2017-06,2017-06-29 12:00:00+00:00,30,USD Final GDP q/q
+de,2017-06,2017-06-29 12:00:00+00:00,30,USD Unemployment Claims
+de,2017-08,2017-08-30 12:00:00+00:00,15,USD ADP Non-Farm Employment Change
+de,2017-08,2017-08-30 12:00:00+00:00,30,USD Prelim GDP q/q
+de,2017-09,2017-09-28 12:00:00+00:00,30,USD Unemployment Claims
+de,2017-09,2017-09-28 12:00:00+00:00,30,USD Final GDP q/q
+de,2017-11,2017-11-29 13:00:00+00:00,30,USD Prelim GDP q/q
+de,2018-02,2018-02-27 13:00:00+00:00,30,USD Core Durable Goods Orders m/m
+de,2018-02,2018-02-27 13:00:00+00:00,30,USD Fed Chair Powell Testifies
+de,2018-03,2018-03-29 12:00:00+00:00,30,CAD GDP m/m
+de,2018-05,2018-05-30 12:00:00+00:00,15,USD ADP Non-Farm Employment Change
+de,2018-05,2018-05-30 12:00:00+00:00,30,USD Prelim GDP q/q
+de,2018-06,2018-06-28 12:00:00+00:00,30,USD Final GDP q/q
+de,2018-08,2018-08-30 12:00:00+00:00,30,CAD GDP m/m
+de,2018-09,2018-09-27 12:00:00+00:00,30,USD Core Durable Goods Orders m/m
+de,2018-09,2018-09-27 12:00:00+00:00,30,USD Final GDP q/q
+de,2019-02,2019-02-28 13:00:00+00:00,30,USD Advance GDP q/q
+de,2019-04,2019-04-30 12:00:00+00:00,30,CAD GDP m/m
+de,2019-05,2019-05-31 12:00:00+00:00,30,CAD GDP m/m
+de,2019-06,2019-06-27 12:00:00+00:00,30,USD Final GDP q/q
+de,2019-08,2019-08-29 12:00:00+00:00,30,USD Prelim GDP q/q
+de,2020-01,2020-01-30 13:00:00+00:00,30,USD Advance GDP q/q
+de,2020-02,2020-02-28 13:00:00+00:00,30,CAD GDP m/m
+de,2020-04,2020-04-29 12:00:00+00:00,32,USD Advance GDP q/q
+de,2020-05,2020-05-28 12:00:00+00:00,30,USD Prelim GDP q/q
+de,2020-07,2020-07-30 12:00:00+00:00,30,USD Advance GDP q/q
+de,2020-10,2020-10-29 13:00:00+00:00,30,EUR ECB Press Conference
+de,2021-01,2021-01-28 13:00:00+00:00,30,USD Advance GDP q/q
+de,2021-04,2021-04-29 12:00:00+00:00,30,USD Advance GDP q/q
+de,2021-07,2021-07-29 12:00:00+00:00,30,USD Advance GDP q/q
+de,2021-10,2021-10-28 12:00:00+00:00,30,EUR ECB Press Conference
+de,2021-10,2021-10-28 12:00:00+00:00,30,USD Advance GDP q/q
+de,2022-02,2022-03-01 13:00:00+00:00,30,CAD GDP m/m
+de,2022-03,2022-03-30 12:00:00+00:00,15,USD ADP Non-Farm Employment Change
+de,2022-04,2022-04-28 12:00:00+00:00,30,USD Advance GDP q/q
+de,2022-07,2022-07-28 12:00:00+00:00,30,USD Advance GDP q/q
+de,2022-09,2022-09-29 12:00:00+00:00,30,CAD GDP m/m
+de,2022-10,2022-10-28 12:00:00+00:00,30,CAD GDP m/m
+de,2022-10,2022-10-28 12:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2022-11,2022-11-29 13:00:00+00:00,30,CAD GDP m/m
+de,2023-03,2023-03-30 12:00:00+00:00,30,USD Unemployment Claims
+de,2023-03,2023-03-30 12:00:00+00:00,30,USD Final GDP q/q
+de,2023-04,2023-04-28 12:00:00+00:00,30,CAD GDP m/m
+de,2023-04,2023-04-28 12:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2023-04,2023-04-28 12:00:00+00:00,30,USD Employment Cost Index q/q
+de,2023-05,2023-05-31 12:00:00+00:00,30,CAD GDP m/m
+de,2023-06,2023-06-29 12:00:00+00:00,30,USD Final GDP q/q
+de,2023-06,2023-06-29 12:00:00+00:00,32,USD Unemployment Claims
+de,2023-07,2023-07-28 12:00:00+00:00,30,CAD GDP m/m
+de,2023-07,2023-07-28 12:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2023-07,2023-07-28 12:00:00+00:00,30,USD Employment Cost Index q/q
+de,2023-08,2023-08-30 12:00:00+00:00,15,USD ADP Non-Farm Employment Change
+de,2023-08,2023-08-30 12:00:00+00:00,30,USD Prelim GDP q/q
+de,2023-09,2023-09-28 12:00:00+00:00,30,USD Unemployment Claims
+de,2023-09,2023-09-28 12:00:00+00:00,30,USD Final GDP q/q
+de,2023-11,2023-11-29 13:00:00+00:00,30,USD Prelim GDP q/q
+de,2023-12,2024-01-04 13:00:00+00:00,15,USD ADP Non-Farm Employment Change
+de,2023-12,2024-01-04 13:00:00+00:00,30,USD Unemployment Claims
+de,2024-01,2024-01-31 13:00:00+00:00,15,USD ADP Non-Farm Employment Change
+de,2024-01,2024-01-31 13:00:00+00:00,30,CAD GDP m/m
+de,2024-01,2024-01-31 13:00:00+00:00,30,USD Employment Cost Index q/q
+de,2024-02,2024-02-29 13:00:00+00:00,30,CAD GDP m/m
+de,2024-02,2024-02-29 13:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2024-02,2024-02-29 13:00:00+00:00,30,USD Unemployment Claims
+de,2024-08,2024-08-29 12:00:00+00:00,30,USD Prelim GDP q/q
+de,2024-08,2024-08-29 12:00:00+00:00,30,USD Unemployment Claims
+de,2025-01,2025-01-31 13:00:00+00:00,30,CAD GDP m/m
+de,2025-01,2025-01-31 13:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2025-01,2025-01-31 13:00:00+00:00,30,USD Employment Cost Index q/q
+de,2025-02,2025-02-28 13:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2025-02,2025-02-28 13:00:00+00:00,30,CAD GDP m/m
+de,2025-04,2025-04-30 12:00:00+00:00,15,USD ADP Non-Farm Employment Change
+de,2025-04,2025-04-30 12:00:00+00:00,30,USD Employment Cost Index q/q
+de,2025-04,2025-04-30 12:00:00+00:00,30,USD Advance GDP q/q
+de,2025-04,2025-04-30 12:00:00+00:00,30,CAD GDP m/m
+de,2025-05,2025-05-30 12:00:00+00:00,30,CAD GDP m/m
+de,2025-05,2025-05-30 12:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2025-07,2025-07-31 12:00:00+00:00,30,USD Unemployment Claims
+de,2025-07,2025-07-31 12:00:00+00:00,30,USD Employment Cost Index q/q
+de,2025-07,2025-07-31 12:00:00+00:00,30,CAD GDP m/m
+de,2025-07,2025-07-31 12:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2025-08,2025-08-29 12:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2025-08,2025-08-29 12:00:00+00:00,30,CAD GDP m/m
+de,2025-10,2025-10-30 13:00:00+00:00,15,EUR Main Refinancing Rate
+de,2025-10,2025-10-30 13:00:00+00:00,15,EUR Monetary Policy Statement
+de,2025-10,2025-10-30 13:00:00+00:00,45,EUR ECB Press Conference
+de,2025-11,2025-11-28 13:00:00+00:00,30,CAD GDP m/m
+de,2026-01,2026-01-30 13:00:00+00:00,30,CAD GDP m/m
+de,2026-01,2026-01-30 13:00:00+00:00,30,USD Core PPI m/m
+de,2026-01,2026-01-30 13:00:00+00:00,30,USD PPI m/m
+de,2026-02,2026-02-27 13:00:00+00:00,30,USD PPI m/m
+de,2026-02,2026-02-27 13:00:00+00:00,30,USD Core PPI m/m
+de,2026-02,2026-02-27 13:00:00+00:00,30,CAD GDP m/m
+de,2026-05,2026-05-29 12:00:00+00:00,30,CAD GDP m/m
+de,2026-06,2026-06-30 12:00:00+00:00,30,CAD GDP m/m
+de,2026-07,2026-07-30 12:00:00+00:00,0,GBP BOE Gov Bailey Speaks
+de,2026-07,2026-07-30 12:00:00+00:00,30,USD Advance GDP q/q
+de,2026-07,2026-07-30 12:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2026-09,2026-09-30 12:00:00+00:00,30,USD Core PCE Price Index m/m
+de,2026-09,2026-09-30 12:00:00+00:00,30,USD Final GDP q/q
+de,2026-11,2026-11-30 13:00:00+00:00,30,CAD GDP m/m
+ea,2010-01,2010-01-29 10:00:00+00:00,30,CHF KOF Economic Barometer
+ea,2010-03,2010-03-31 09:00:00+00:00,30,CHF KOF Economic Barometer
+ea,2010-04,2010-04-30 09:00:00+00:00,30,CHF KOF Economic Barometer
+ea,2010-06,2010-06-30 09:00:00+00:00,30,CHF KOF Economic Barometer
+ea,2010-07,2010-07-30 09:00:00+00:00,30,CHF KOF Economic Barometer
+ea,2010-10,2010-10-29 09:00:00+00:00,30,CHF KOF Economic Barometer
+ea,2011-02,2011-03-01 10:00:00+00:00,0,GBP Monetary Policy Report Hearings
+ea,2011-04,2011-04-29 09:00:00+00:00,30,CHF KOF Economic Barometer
+ea,2011-09,2011-09-30 09:00:00+00:00,30,CHF KOF Economic Barometer
+ea,2011-11,2011-11-30 10:00:00+00:00,30,CHF KOF Economic Barometer
+ea,2012-06,2012-06-29 09:00:00+00:00,30,GBP BOE Gov King Speaks
+ea,2019-05,2019-06-04 09:00:00+00:00,30,AUD RBA Gov Lowe Speaks
+ea,2019-09,2019-10-01 09:00:00+00:00,20,AUD RBA Gov Lowe Speaks
+ea,2025-11,2025-12-02 10:00:00+00:00,0,GBP BOE Gov Bailey Speaks
+ec,2019-05,2019-06-04 09:00:00+00:00,30,AUD RBA Gov Lowe Speaks
+ec,2019-09,2019-10-01 09:00:00+00:00,20,AUD RBA Gov Lowe Speaks
+ec,2025-11,2025-12-02 10:00:00+00:00,0,GBP BOE Gov Bailey Speaks
+es,2011-06,2011-06-30 07:00:00+00:00,0,EUR ECB President Trichet Speaks
+es,2012-02,2012-02-29 08:00:00+00:00,0,CHF KOF Economic Barometer
+es,2012-04,2012-04-27 07:00:00+00:00,34,JPY BOJ Press Conference
+es,2012-07,2012-07-30 07:00:00+00:00,0,EUR Spanish Flash GDP q/q
+es,2012-10,2012-10-30 08:00:00+00:00,0,EUR ECB President Draghi Speaks
+es,2012-10,2012-10-30 08:00:00+00:00,4,JPY BOJ Press Conference
+es,2012-11,2012-11-30 08:00:00+00:00,0,EUR ECB President Draghi Speaks
+es,2016-03,2016-03-31 07:00:00+00:00,0,GBP BOE Gov Carney Speaks
+es,2017-01,2017-01-31 08:00:00+00:00,0,EUR ECB President Draghi Speaks
+es,2024-11,2024-11-28 08:00:00+00:00,55,AUD RBA Gov Bullock Speaks
+fr,2020-09,2020-09-30 06:45:00+00:00,35,EUR ECB President Lagarde Speaks
+id,2012-04,2012-05-01 04:00:00+00:00,30,AUD Cash Rate
+id,2012-04,2012-05-01 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2013-11,2013-12-02 02:00:00+00:00,30,JPY BOJ Gov Kuroda Speaks
+id,2014-06,2014-07-01 04:00:00+00:00,30,AUD Cash Rate
+id,2014-06,2014-07-01 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2015-08,2015-09-01 04:00:00+00:00,30,AUD Cash Rate
+id,2015-08,2015-09-01 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2017-04,2017-05-02 04:00:00+00:00,30,AUD Cash Rate
+id,2017-04,2017-05-02 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2017-07,2017-08-01 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2019-09,2019-10-01 04:00:00+00:00,30,AUD Cash Rate
+id,2019-09,2019-10-01 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2020-05,2020-06-02 04:00:00+00:00,30,AUD Cash Rate
+id,2020-05,2020-06-02 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2020-08,2020-09-01 04:00:00+00:00,30,AUD Cash Rate
+id,2020-08,2020-09-01 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2023-04,2023-05-02 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2023-04,2023-05-02 04:00:00+00:00,30,AUD Cash Rate
+id,2023-07,2023-08-01 04:00:00+00:00,30,AUD RBA Rate Statement
+id,2023-07,2023-08-01 04:00:00+00:00,30,AUD Cash Rate
+jp,2010-02,2010-03-31 01:30:00+00:00,30,NZD ANZ Business Confidence
+jp,2010-07,2010-08-31 01:30:00+00:00,0,AUD Building Approvals m/m
+jp,2010-07,2010-08-31 01:30:00+00:00,0,AUD Retail Sales m/m
+jp,2011-02,2011-03-31 01:30:00+00:00,30,NZD ANZ Business Confidence
+jp,2011-04,2011-05-31 01:30:00+00:00,0,AUD Building Approvals m/m
+jp,2011-05,2011-07-05 01:30:00+00:00,0,AUD Goods Trade Balance
+jp,2011-06,2011-08-02 01:30:00+00:00,0,AUD Building Approvals m/m
+jp,2012-02,2012-04-03 01:30:00+00:00,0,AUD Retail Sales m/m
+jp,2012-04,2012-05-31 01:30:00+00:00,0,AUD Private Capital Expenditure q/q
+jp,2012-04,2012-05-31 01:30:00+00:00,0,AUD Building Approvals m/m
+jp,2012-05,2012-07-03 01:30:00+00:00,0,AUD Building Approvals m/m
+jp,2012-06,2012-07-31 01:30:00+00:00,0,AUD Building Approvals m/m
+jp,2013-07,2013-09-03 01:30:00+00:00,0,AUD Retail Sales m/m
+jp,2013-08,2013-10-01 01:30:00+00:00,0,AUD Retail Sales m/m
+jp,2014-02,2014-04-01 01:30:00+00:00,15,CNY RatingDog Manufacturing PMI
+jp,2014-04,2014-06-03 01:30:00+00:00,0,AUD Retail Sales m/m
+jp,2014-04,2014-06-03 01:30:00+00:00,15,CNY RatingDog Manufacturing PMI
+jp,2014-05,2014-07-01 01:30:00+00:00,15,CNY RatingDog Manufacturing PMI
+jp,2014-06,2014-07-31 01:30:00+00:00,0,AUD Building Approvals m/m
+jp,2014-08,2014-09-30 01:30:00+00:00,15,CNY RatingDog Manufacturing PMI
+jp,2015-03,2015-05-01 01:30:00+00:00,0,AUD PPI q/q
+jp,2015-06,2015-08-04 01:30:00+00:00,0,AUD Goods Trade Balance
+jp,2015-06,2015-08-04 01:30:00+00:00,0,AUD Retail Sales m/m
+jp,2016-12,2017-02-06 00:00:00+00:00,30,AUD Retail Sales m/m
+jp,2021-06,2021-08-05 23:30:00+00:00,0,AUD RBA Gov Lowe Speaks
+kr,2018-11,2018-12-03 23:00:00+00:00,0,USD Fed Chair Powell Speaks
+ph,2014-04,2014-05-06 01:00:00+00:00,30,AUD Goods Trade Balance
+ph,2014-05,2014-06-05 01:00:00+00:00,30,AUD Goods Trade Balance
+ph,2014-07,2014-08-05 01:00:00+00:00,30,AUD Goods Trade Balance
+ph,2015-03,2015-04-07 01:00:00+00:00,30,AUD Retail Sales m/m
+ph,2015-04,2015-05-05 01:00:00+00:00,30,AUD Goods Trade Balance
+ph,2016-03,2016-04-05 01:00:00+00:00,30,AUD Goods Trade Balance
+ph,2016-04,2016-05-05 01:00:00+00:00,30,AUD Goods Trade Balance
+ph,2016-04,2016-05-05 01:00:00+00:00,30,AUD Retail Sales m/m
+ph,2016-06,2016-07-05 01:00:00+00:00,30,AUD Goods Trade Balance
+ph,2016-06,2016-07-05 01:00:00+00:00,30,AUD Retail Sales m/m
+ph,2016-07,2016-08-05 01:00:00+00:00,30,AUD RBA Monetary Policy Statement
+ph,2017-04,2017-05-05 01:00:00+00:00,30,AUD RBA Monetary Policy Statement
+ph,2017-07,2017-08-04 01:00:00+00:00,30,AUD Retail Sales m/m
+ph,2017-07,2017-08-04 01:00:00+00:00,30,AUD RBA Monetary Policy Statement
+ph,2018-03,2018-04-05 01:00:00+00:00,30,AUD Goods Trade Balance
+ph,2018-04,2018-05-04 01:00:00+00:00,30,AUD RBA Monetary Policy Statement
+ph,2018-08,2018-09-05 01:00:00+00:00,30,AUD GDP q/q
+ph,2018-09,2018-10-05 01:00:00+00:00,30,AUD Retail Sales m/m
+ph,2019-04,2019-05-07 01:00:00+00:00,30,AUD Retail Sales m/m
+ph,2019-05,2019-06-05 01:00:00+00:00,30,AUD GDP q/q
+ph,2019-09,2019-10-04 01:00:00+00:00,30,AUD Retail Sales m/m
+ph,2020-01,2020-02-05 01:00:00+00:00,30,AUD RBA Gov Lowe Speaks
+ph,2022-07,2022-08-05 01:00:00+00:00,30,AUD RBA Monetary Policy Statement
+ph,2022-09,2022-10-05 01:00:00+00:00,0,NZD Official Cash Rate
+ph,2022-09,2022-10-05 01:00:00+00:00,0,NZD RBNZ Rate Statement
+ph,2024-05,2024-06-05 01:00:00+00:00,30,AUD GDP q/q
+th,2012-05,2012-06-01 06:30:00+00:00,45,CHF Retail Sales y/y
+th,2012-08,2012-09-03 07:15:00+00:00,0,CHF Retail Sales y/y
+th,2013-06,2013-07-01 08:30:00+00:00,0,GBP Final Manufacturing PMI
+th,2014-06,2014-07-01 04:30:00+00:00,0,AUD Cash Rate
+th,2014-06,2014-07-01 04:30:00+00:00,0,AUD RBA Rate Statement
+th,2015-05,2015-06-02 04:00:00+00:00,30,AUD Cash Rate
+th,2015-05,2015-06-02 04:00:00+00:00,30,AUD RBA Rate Statement
+th,2016-10,2016-11-01 03:30:00+00:00,0,AUD RBA Rate Statement
+th,2016-10,2016-11-01 03:30:00+00:00,0,AUD Cash Rate
+th,2018-04,2018-05-01 04:00:00+00:00,30,AUD RBA Rate Statement
+th,2023-02,2023-03-07 03:30:00+00:00,0,AUD Cash Rate
+th,2023-02,2023-03-07 03:30:00+00:00,0,AUD RBA Rate Statement
+th,2024-02,2024-03-05 03:30:00+00:00,30,JPY BOJ Gov Ueda Speaks
+th,2025-08,2025-09-04 06:30:00+00:00,0,CHF CPI m/m

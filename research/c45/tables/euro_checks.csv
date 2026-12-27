@@ -1,0 +1,8 @@
+series,paired_sources,matched,different,criterion,largest_difference
+EA flash clock,TV vs tentative ECB calendar transcription,2,0,different release times in minutes,0
+ES daily spot,Ember vs OMIE Spanish column,273,0,differences > EUR 0.01/MWh,2.842170943e-14
+ES hourly spot,MIBEL vs Ember,8760,0,differences > EUR 0.01/MWh,0
+ES hourly spot,Ember vs 2018–22 OMIE files,43824,0,different Spanish prices,0
+ES weekly pump,WOB vs individual issues,473,3,differences > 0.0005 EUR/l,0.01343
+IWB H4,ElCom operator 624 direct vs profile,9,0,different at 0.001 Rp/kWh precision,0
+TTF daily,TFMBMc1 vs TTF=F,1715,139,differences > EUR 0.01/MWh,0.5299996185

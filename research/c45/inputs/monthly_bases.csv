@@ -1,0 +1,1145 @@
+release,period,time_utc,mom,label,file,vintage
+de,2007-01,2007-01-30 22:59:59+00:00,-0.2,flash m/m,ff.csv,first archive
+de,2007-02,2007-02-27 22:59:59+00:00,0.4,flash m/m,ff.csv,first archive
+de,2007-03,2007-03-28 21:59:59+00:00,0.3,flash m/m,ff.csv,first archive
+de,2007-04,2007-04-27 21:59:59+00:00,0.4,flash m/m,ff.csv,first archive
+de,2007-05,2007-05-30 21:59:59+00:00,0.2,flash m/m,ff.csv,first archive
+de,2007-06,2007-06-28 21:59:59+00:00,0.1,flash m/m,ff.csv,first archive
+de,2007-07,2007-07-27 21:59:59+00:00,0.4,flash m/m,ff.csv,first archive
+de,2007-08,2007-08-28 21:59:59+00:00,-0.1,flash m/m,ff.csv,first archive
+de,2007-09,2007-09-27 21:59:59+00:00,0.2,flash m/m,ff.csv,first archive
+de,2007-10,2007-10-30 22:59:59+00:00,0.2,flash m/m,ff.csv,first archive
+de,2007-11,2007-11-27 22:59:59+00:00,0.4,flash m/m,ff.csv,first archive
+de,2007-12,2007-12-28 22:59:59+00:00,0.5,flash m/m,ff.csv,first archive
+de,2008-01,2008-01-31 22:59:59+00:00,-0.3,flash m/m,ff.csv,first archive
+de,2008-02,2008-02-29 22:59:59+00:00,0.5,flash m/m,ff.csv,first archive
+de,2008-03,2008-03-28 22:59:59+00:00,0.5,flash m/m,ff.csv,first archive
+de,2008-04,2008-04-28 21:59:59+00:00,-0.2,flash m/m,ff.csv,first archive
+de,2008-05,2008-05-28 21:59:59+00:00,0.6,flash m/m,ff.csv,first archive
+de,2008-06,2008-06-27 21:59:59+00:00,0.3,flash m/m,ff.csv,first archive
+de,2008-07,2008-07-29 21:59:59+00:00,0.6,flash m/m,ff.csv,first archive
+de,2008-08,2008-08-27 21:59:59+00:00,-0.3,flash m/m,ff.csv,first archive
+de,2008-09,2008-09-26 21:59:59+00:00,-0.1,flash m/m,ff.csv,first archive
+de,2008-10,2008-10-29 22:59:59+00:00,-0.2,flash m/m,ff.csv,first archive
+de,2008-11,2008-11-26 22:59:59+00:00,-0.5,flash m/m,ff.csv,first archive
+de,2008-12,2008-12-30 22:59:59+00:00,0.3,flash m/m,ff.csv,first archive
+de,2009-01,2009-01-28 22:59:59+00:00,-0.5,flash m/m,ff.csv,first archive
+de,2009-02,2009-02-27 22:59:59+00:00,0.6,flash m/m,ff.csv,first archive
+de,2009-03,2009-03-27 22:59:59+00:00,-0.1,flash m/m,ff.csv,first archive
+de,2009-04,2009-04-28 21:59:59+00:00,0,flash m/m,ff.csv,first archive
+de,2009-05,2009-05-27 21:59:59+00:00,-0.1,flash m/m,ff.csv,first archive
+de,2009-06,2009-06-26 21:59:59+00:00,0.4,flash m/m,ff.csv,first archive
+de,2009-07,2009-07-29 21:59:59+00:00,-0.1,flash m/m,ff.csv,first archive
+de,2009-08,2009-08-27 21:59:59+00:00,0.2,flash m/m,ff.csv,first archive
+de,2009-09,2009-09-28 21:59:59+00:00,-0.4,flash m/m,ff.csv,first archive
+de,2009-10,2009-10-28 22:59:59+00:00,0.1,flash m/m,ff.csv,first archive
+de,2009-11,2009-11-26 22:59:59+00:00,-0.2,flash m/m,ff.csv,first archive
+de,2009-12,2009-12-29 22:59:59+00:00,0.7,flash m/m,ff.csv,first archive
+de,2010-01,2010-01-27 22:59:59+00:00,-0.6,flash m/m,ff.csv,first archive
+de,2010-02,2010-02-26 22:59:59+00:00,0.2,flash m/m,ff.csv,first archive
+de,2010-03,2010-03-29 21:59:59+00:00,0.5,flash m/m,ff.csv,first archive
+de,2010-04,2010-04-28 21:59:59+00:00,-0.1,flash m/m,ff.csv,first archive
+de,2010-05,2010-05-27 21:59:59+00:00,0.1,flash m/m,ff.csv,first archive
+de,2010-06,2010-06-28 21:59:59+00:00,0.1,flash m/m,ff.csv,first archive
+de,2010-07,2010-07-28 21:59:59+00:00,0.2,flash m/m,ff.csv,first archive
+de,2010-08,2010-08-27 21:59:59+00:00,0,flash m/m,ff.csv,first archive
+de,2010-09,2010-09-28 21:59:59+00:00,-0.1,flash m/m,ff.csv,first archive
+de,2010-10,2010-10-27 21:59:59+00:00,0.1,flash m/m,ff.csv,first archive
+de,2010-11,2010-11-26 22:59:59+00:00,0.1,flash m/m,ff.csv,first archive
+de,2010-12,2010-12-29 22:59:59+00:00,1,flash m/m,ff.csv,first archive
+de,2011-01,2011-01-27 22:59:59+00:00,-0.5,flash m/m,ff.csv,first archive
+de,2011-02,2011-02-25 22:59:59+00:00,0.5,flash m/m,ff.csv,first archive
+de,2011-03,2011-03-29 21:59:59+00:00,0.5,flash m/m,ff.csv,first archive
+de,2011-04,2011-04-27 21:59:59+00:00,0.2,flash m/m,ff.csv,first archive
+de,2011-05,2011-05-27 21:59:59+00:00,0,flash m/m,ff.csv,first archive
+de,2011-06,2011-06-28 21:59:59+00:00,0.1,flash m/m,ff.csv,first archive
+de,2011-07,2011-07-27 21:59:59+00:00,0.4,flash m/m,ff.csv,first archive
+de,2011-08,2011-08-29 21:59:59+00:00,-0.1,flash m/m,ff.csv,first archive
+de,2011-09,2011-09-28 21:59:59+00:00,0.1,flash m/m,ff.csv,first archive
+de,2011-10,2011-10-27 21:59:59+00:00,0,flash m/m,ff.csv,first archive
+de,2011-11,2011-11-28 22:59:59+00:00,0,flash m/m,ff.csv,first archive
+de,2011-12,2011-12-29 22:59:59+00:00,0.7,flash m/m,ff.csv,first archive
+de,2012-01,2012-01-30 13:00:00+00:00,-0.4,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-02,2012-02-28 13:30:00+00:00,0.7,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-03,2012-03-28 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-04,2012-04-26 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-05,2012-05-29 12:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-06,2012-06-27 12:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-07,2012-07-27 12:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-08,2012-08-29 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-09,2012-09-26 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-10,2012-10-29 13:00:00+00:00,0,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-11,2012-11-28 13:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2012.csv,first archive
+de,2012-12,2013-01-02 13:00:00+00:00,0.9,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-01,2013-01-31 13:00:00+00:00,-0.5,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-02,2013-02-28 13:00:00+00:00,0.6,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-03,2013-04-02 12:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-04,2013-04-29 12:00:00+00:00,-0.5,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-05,2013-05-29 12:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-06,2013-06-28 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-07,2013-07-30 12:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-08,2013-08-29 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-09,2013-09-27 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-10,2013-10-30 13:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-11,2013-11-28 13:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2013.csv,first archive
+de,2013-12,2014-01-06 13:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-01,2014-01-30 13:00:00+00:00,-0.6,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-02,2014-02-27 13:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-03,2014-03-28 13:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-04,2014-04-29 12:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-05,2014-06-02 12:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-06,2014-06-27 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-07,2014-07-30 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-08,2014-08-28 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-09,2014-09-29 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-10,2014-10-30 13:00:00+00:00,-0.3,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-11,2014-11-27 13:00:00+00:00,0,flash m/m,ff.csv + clock xau/2014.csv,first archive
+de,2014-12,2015-01-05 13:00:00+00:00,0,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-01,2015-01-29 13:00:00+00:00,-1,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-02,2015-02-27 13:00:00+00:00,0.9,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-03,2015-03-30 12:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-04,2015-04-29 12:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-05,2015-06-01 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-06,2015-06-29 12:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-07,2015-07-30 12:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-08,2015-08-28 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-09,2015-09-29 12:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-10,2015-10-29 13:00:00+00:00,0,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-11,2015-11-30 13:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2015.csv,first archive
+de,2015-12,2016-01-04 13:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-01,2016-01-28 13:00:00+00:00,-0.8,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-02,2016-02-26 13:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-03,2016-03-30 12:00:00+00:00,0.8,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-04,2016-04-28 12:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-05,2016-05-30 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-06,2016-06-29 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-07,2016-07-28 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-08,2016-08-30 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-09,2016-09-29 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-10,2016-10-28 12:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-11,2016-11-29 13:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2016.csv,first archive
+de,2016-12,2017-01-03 13:00:00+00:00,0.7,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-01,2017-01-30 13:00:00+00:00,-0.6,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-02,2017-03-01 13:00:00+00:00,0.6,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-03,2017-03-30 12:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-04,2017-04-27 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-05,2017-05-30 12:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-06,2017-06-29 12:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-07,2017-07-28 10:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-08,2017-08-30 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-09,2017-09-28 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-10,2017-10-30 13:00:00+00:00,0,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-11,2017-11-29 13:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2017-12,2017-12-29 13:00:00+00:00,0.6,flash m/m,ff.csv + clock xau/2017.csv,first archive
+de,2018-01,2018-01-30 13:00:00+00:00,-0.7,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-02,2018-02-27 13:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-03,2018-03-29 12:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-04,2018-04-30 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-05,2018-05-30 12:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-06,2018-06-28 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-07,2018-07-30 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-08,2018-08-30 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-09,2018-09-27 12:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-10,2018-10-30 13:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-11,2018-11-29 13:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2018-12,2018-12-28 13:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2018.csv,first archive
+de,2019-01,2019-01-30 13:00:00+00:00,-0.8,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-02,2019-02-28 13:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-03,2019-03-28 13:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-04,2019-04-30 12:00:00+00:00,1,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-05,2019-05-31 12:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-06,2019-06-27 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-07,2019-07-30 12:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-08,2019-08-29 12:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-09,2019-09-30 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-10,2019-10-30 13:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-11,2019-11-28 13:00:00+00:00,-0.8,flash m/m,ff.csv + clock xau/2019.csv,first archive
+de,2019-12,2020-01-03 13:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-01,2020-01-30 13:00:00+00:00,-0.6,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-02,2020-02-28 13:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-03,2020-03-30 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-04,2020-04-29 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-05,2020-05-28 12:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-06,2020-06-29 12:00:00+00:00,0.6,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-07,2020-07-30 12:00:00+00:00,-0.5,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-08,2020-08-31 12:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-09,2020-09-29 12:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-10,2020-10-29 13:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-11,2020-11-30 13:00:00+00:00,-0.8,flash m/m,ff.csv + clock xau/2020.csv,first archive
+de,2020-12,2021-01-06 13:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-01,2021-01-28 13:00:00+00:00,0.8,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-02,2021-03-01 13:00:00+00:00,0.7,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-03,2021-03-30 12:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-04,2021-04-29 12:00:00+00:00,0.7,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-05,2021-05-31 12:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-06,2021-06-29 12:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-07,2021-07-29 12:00:00+00:00,0.9,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-08,2021-08-30 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-09,2021-09-30 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-10,2021-10-28 12:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-11,2021-11-29 13:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2021.csv,first archive
+de,2021-12,2022-01-06 13:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-01,2022-01-31 13:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-02,2022-03-01 13:00:00+00:00,0.9,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-03,2022-03-30 12:00:00+00:00,2.5,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-04,2022-04-28 12:00:00+00:00,0.8,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-05,2022-05-30 12:00:00+00:00,0.9,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-06,2022-06-29 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-07,2022-07-28 12:00:00+00:00,0.9,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-08,2022-08-30 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-09,2022-09-29 12:00:00+00:00,1.9,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-10,2022-10-28 12:00:00+00:00,0.9,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-11,2022-11-29 13:00:00+00:00,-0.5,flash m/m,ff.csv + clock xau/2022.csv,first archive
+de,2022-12,2023-01-03 13:00:00+00:00,-0.8,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-01,2023-02-09 07:00:00+00:00,1,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-02,2023-03-01 13:00:00+00:00,0.8,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-03,2023-03-30 12:00:00+00:00,0.8,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-04,2023-04-28 12:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-05,2023-05-31 12:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-06,2023-06-29 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-07,2023-07-28 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-08,2023-08-30 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-09,2023-09-28 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-10,2023-10-30 13:00:00+00:00,0,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-11,2023-11-29 13:00:00+00:00,-0.4,flash m/m,ff.csv + clock xau/2023.csv,first archive
+de,2023-12,2024-01-04 13:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-01,2024-01-31 13:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-02,2024-02-29 13:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-03,2024-04-02 12:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-04,2024-04-29 12:00:00+00:00,0.5,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-05,2024-05-29 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-06,2024-07-01 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-07,2024-07-30 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-08,2024-08-29 12:00:00+00:00,-0.1,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-09,2024-09-30 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-10,2024-10-30 13:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-11,2024-11-28 13:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2024.csv,first archive
+de,2024-12,2025-01-06 13:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-01,2025-01-31 13:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-02,2025-02-28 13:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-03,2025-03-31 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-04,2025-04-30 12:00:00+00:00,0.4,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-05,2025-05-30 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-06,2025-06-30 12:00:00+00:00,0,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-07,2025-07-31 12:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-08,2025-08-29 12:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-09,2025-09-30 12:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-10,2025-10-30 13:00:00+00:00,0.3,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-11,2025-11-28 13:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2025.csv,first archive
+de,2025-12,2026-01-06 13:00:00+00:00,0,flash m/m,ff.csv + clock xau/2026.csv,first archive
+de,2026-01,2026-01-30 13:00:00+00:00,0.1,flash m/m,ff.csv + clock xau/2026.csv,first archive
+de,2026-02,2026-02-27 13:00:00+00:00,0.2,flash m/m,ff.csv + clock xau/2026.csv,first archive
+de,2026-03,2026-03-30 12:00:00+00:00,1.1,flash m/m,ff.csv + clock xau/2026.csv,first archive
+de,2026-04,2026-04-29 12:00:00+00:00,0.6,flash m/m,ff.csv + clock xau/2026.csv,first archive
+de,2026-05,2026-05-29 12:00:00+00:00,-0.2,flash m/m,ff.csv + clock xau/2026.csv,first archive
+de,2026-06,2026-06-30 12:00:00+00:00,-0.3,flash m/m,ff.csv + clock tv.csv,first archive
+de,2026-07,2026-07-30 12:00:00+00:00,0.8,flash m/m,ff.csv + clock tv.csv,first archive
+de,2026-08,2026-08-31 12:00:00+00:00,0.2,flash m/m,ff.csv + clock tv.csv,first archive
+de,2026-09,2026-09-30 12:00:00+00:00,0.6,flash m/m,ff.csv + clock tv.csv,first archive
+de,2026-10,2026-10-30 13:00:00+00:00,-0.2,flash m/m,ff.csv + clock tv.csv,first archive
+de,2026-11,2026-11-30 13:00:00+00:00,-0.5,flash m/m,ff.csv + clock tv.csv,first archive
+es,2014-12,2014-12-30 08:00:00+00:00,-0.6,flash m/m,xau/2014.csv,first archive
+es,2015-01,2015-01-30 08:00:00+00:00,-0.6,flash m/m,xau/2015.csv,first archive
+es,2015-05,2015-05-29 07:00:00+00:00,0.5,flash m/m,xau/2015.csv,first archive
+es,2015-06,2015-06-29 07:00:00+00:00,0.3,flash m/m,xau/2015.csv,first archive
+es,2015-07,2015-07-30 07:00:00+00:00,-1,flash m/m,xau/2015.csv,first archive
+es,2015-08,2015-08-28 07:00:00+00:00,-0.3,flash m/m,xau/2015.csv,first archive
+es,2015-09,2015-09-29 07:00:00+00:00,-0.3,flash m/m,xau/2015.csv,first archive
+es,2015-10,2015-10-29 08:00:00+00:00,0.7,flash m/m,xau/2015.csv,first archive
+es,2015-11,2015-11-27 08:00:00+00:00,0.3,flash m/m,xau/2015.csv,first archive
+es,2015-12,2015-12-30 08:00:00+00:00,-0.3,flash m/m,xau/2015.csv,first archive
+es,2016-01,2016-01-29 08:00:00+00:00,-1.9,flash m/m,xau/2016.csv,first archive
+es,2016-02,2016-02-26 08:00:00+00:00,-0.3,flash m/m,xau/2016.csv,first archive
+es,2016-03,2016-03-31 07:00:00+00:00,0.6,flash m/m,xau/2016.csv,first archive
+es,2016-04,2016-04-28 07:00:00+00:00,0.7,flash m/m,xau/2016.csv,first archive
+es,2016-05,2016-05-30 07:00:00+00:00,0.6,flash m/m,xau/2016.csv,first archive
+es,2016-06,2016-06-29 07:00:00+00:00,0.5,flash m/m,xau/2016.csv,first archive
+es,2016-07,2016-07-29 07:00:00+00:00,-0.7,flash m/m,xau/2016.csv,first archive
+es,2016-08,2016-08-30 07:00:00+00:00,0.1,flash m/m,xau/2016.csv,first archive
+es,2016-09,2016-09-29 07:00:00+00:00,0.1,flash m/m,xau/2016.csv,first archive
+es,2016-10,2016-10-28 07:00:00+00:00,1.1,flash m/m,xau/2016.csv,first archive
+es,2016-12,2016-12-30 08:00:00+00:00,0.6,flash m/m,xau/2016.csv,first archive
+es,2017-01,2017-01-31 08:00:00+00:00,-0.5,flash m/m,xau/2017.csv,first archive
+es,2017-02,2017-02-27 08:00:00+00:00,-0.3,flash m/m,xau/2017.csv,first archive
+es,2017-03,2017-03-30 07:00:00+00:00,0,flash m/m,xau/2017.csv,first archive
+es,2017-04,2017-04-27 07:00:00+00:00,1,flash m/m,xau/2017.csv,first archive
+es,2017-05,2017-05-30 07:00:00+00:00,-0.1,flash m/m,xau/2017.csv,first archive
+es,2017-06,2017-06-29 07:00:00+00:00,0,flash m/m,xau/2017.csv,first archive
+es,2017-07,2017-07-28 07:00:00+00:00,-0.7,flash m/m,xau/2017.csv,first archive
+es,2017-08,2017-08-30 07:00:00+00:00,0.2,flash m/m,xau/2017.csv,first archive
+es,2017-09,2017-09-28 07:00:00+00:00,0.2,flash m/m,xau/2017.csv,first archive
+es,2017-10,2017-10-30 08:00:00+00:00,0.9,flash m/m,xau/2017.csv,first archive
+es,2017-11,2017-11-29 08:00:00+00:00,0.4,flash m/m,xau/2017.csv,first archive
+es,2018-01,2018-01-31 08:00:00+00:00,-1.1,flash m/m,xau/2018.csv,first archive
+es,2018-02,2018-02-27 08:00:00+00:00,0.1,flash m/m,xau/2018.csv,first archive
+es,2018-03,2018-03-27 07:00:00+00:00,0.1,flash m/m,xau/2018.csv,first archive
+es,2018-04,2018-04-27 07:00:00+00:00,0.8,flash m/m,xau/2018.csv,first archive
+es,2018-05,2018-05-30 07:00:00+00:00,0.9,flash m/m,xau/2018.csv,first archive
+es,2018-06,2018-06-28 07:00:00+00:00,0.3,flash m/m,xau/2018.csv,first archive
+es,2018-07,2018-07-30 07:00:00+00:00,-0.7,flash m/m,xau/2018.csv,first archive
+es,2018-08,2018-08-30 07:00:00+00:00,0.2,flash m/m,xau/2018.csv,first archive
+es,2018-09,2018-09-28 07:00:00+00:00,0.2,flash m/m,xau/2018.csv,first archive
+es,2018-10,2018-10-30 08:00:00+00:00,0.2,flash m/m,xau/2018.csv,first archive
+es,2018-11,2018-11-29 08:00:00+00:00,-0.1,flash m/m,xau/2018.csv,first archive
+es,2018-12,2018-12-28 08:00:00+00:00,-0.4,flash m/m,xau/2018.csv,first archive
+es,2019-01,2019-01-31 08:00:00+00:00,-1.3,flash m/m,xau/2019.csv,first archive
+es,2019-02,2019-02-28 08:00:00+00:00,0.2,flash m/m,xau/2019.csv,first archive
+es,2019-03,2019-03-28 08:00:00+00:00,0.4,flash m/m,xau/2019.csv,first archive
+es,2019-04,2019-04-30 07:00:00+00:00,1,flash m/m,xau/2019.csv,first archive
+es,2019-05,2019-05-30 07:00:00+00:00,0.2,flash m/m,xau/2019.csv,first archive
+es,2019-06,2019-06-27 07:00:00+00:00,-0.1,flash m/m,xau/2019.csv,first archive
+es,2019-07,2019-07-29 07:00:00+00:00,-0.6,flash m/m,xau/2019.csv,first archive
+es,2019-08,2019-08-29 07:00:00+00:00,-0.1,flash m/m,xau/2019.csv,first archive
+es,2019-09,2019-09-30 07:00:00+00:00,0,flash m/m,xau/2019.csv,first archive
+es,2019-10,2019-10-30 08:00:00+00:00,0,flash m/m,xau/2019.csv,first archive
+es,2019-11,2019-11-28 08:00:00+00:00,0.2,flash m/m,xau/2019.csv,first archive
+es,2019-12,2019-12-30 08:00:00+00:00,-0.1,flash m/m,xau/2019.csv,first archive
+es,2020-01,2020-01-31 08:00:00+00:00,-0.1,flash m/m,xau/2020.csv,first archive
+es,2020-02,2020-02-27 08:00:00+00:00,-0.1,flash m/m,xau/2020.csv,first archive
+es,2020-03,2020-03-30 07:00:00+00:00,-0.3,flash m/m,xau/2020.csv,first archive
+es,2020-04,2020-04-30 07:00:00+00:00,0.3,flash m/m,xau/2020.csv,first archive
+es,2020-05,2020-05-28 07:00:00+00:00,0,flash m/m,xau/2020.csv,first archive
+es,2020-06,2020-06-29 07:00:00+00:00,0.5,flash m/m,xau/2020.csv,first archive
+es,2020-07,2020-07-30 07:00:00+00:00,-0.9,flash m/m,xau/2020.csv,first archive
+es,2020-08,2020-08-31 07:00:00+00:00,0,flash m/m,xau/2020.csv,first archive
+es,2020-09,2020-09-29 07:00:00+00:00,0.2,flash m/m,xau/2020.csv,first archive
+es,2020-10,2020-10-29 08:00:00+00:00,0.5,flash m/m,xau/2020.csv,first archive
+es,2020-11,2020-11-30 08:00:00+00:00,0.2,flash m/m,xau/2020.csv,first archive
+es,2020-12,2020-12-30 08:00:00+00:00,0.2,flash m/m,xau/2020.csv,first archive
+es,2021-01,2021-01-29 08:00:00+00:00,0.1,flash m/m,xau/2021.csv,first archive
+es,2021-02,2021-02-26 08:00:00+00:00,-0.6,flash m/m,xau/2021.csv,first archive
+es,2021-03,2021-03-30 07:00:00+00:00,1,flash m/m,xau/2021.csv,first archive
+es,2021-04,2021-04-29 07:00:00+00:00,1.2,flash m/m,xau/2021.csv,first archive
+es,2021-05,2021-05-31 07:00:00+00:00,0.4,flash m/m,xau/2021.csv,first archive
+es,2021-06,2021-06-29 07:00:00+00:00,0.4,flash m/m,xau/2021.csv,first archive
+es,2021-07,2021-07-29 07:00:00+00:00,-0.7,flash m/m,xau/2021.csv,first archive
+es,2021-08,2021-08-30 07:00:00+00:00,0.4,flash m/m,xau/2021.csv,first archive
+es,2021-09,2021-09-29 07:00:00+00:00,0.8,flash m/m,xau/2021.csv,first archive
+es,2021-10,2021-10-28 07:00:00+00:00,2,flash m/m,xau/2021.csv,first archive
+es,2021-11,2021-11-29 08:00:00+00:00,0.4,flash m/m,xau/2021.csv,first archive
+es,2021-12,2021-12-30 08:00:00+00:00,1.3,flash m/m,xau/2021.csv,first archive
+es,2022-01,2022-01-31 08:00:00+00:00,-0.5,flash m/m,xau/2022.csv,first archive
+es,2022-02,2022-02-28 08:00:00+00:00,0.6,flash m/m,xau/2022.csv,first archive
+es,2022-03,2022-03-30 07:00:00+00:00,3,flash m/m,xau/2022.csv,first archive
+es,2022-04,2022-04-28 07:00:00+00:00,-0.1,flash m/m,xau/2022.csv,first archive
+es,2022-05,2022-05-30 07:00:00+00:00,0.8,flash m/m,xau/2022.csv,first archive
+es,2022-06,2022-06-29 07:00:00+00:00,1.8,flash m/m,xau/2022.csv,first archive
+es,2022-07,2022-07-29 07:00:00+00:00,-0.2,flash m/m,xau/2022.csv,first archive
+es,2022-08,2022-08-30 07:00:00+00:00,0.1,flash m/m,xau/2022.csv,first archive
+es,2022-09,2022-09-29 07:00:00+00:00,-0.6,flash m/m,xau/2022.csv,first archive
+es,2022-10,2022-10-28 07:00:00+00:00,0.4,flash m/m,xau/2022.csv,first archive
+es,2022-11,2022-11-29 08:00:00+00:00,-0.1,flash m/m,xau/2022.csv,first archive
+es,2022-12,2022-12-30 08:00:00+00:00,0.3,flash m/m,xau/2022.csv,first archive
+es,2023-01,2023-01-30 08:00:00+00:00,-0.3,flash m/m,xau/2023.csv,first archive
+es,2023-02,2023-02-28 08:00:00+00:00,1,flash m/m,xau/2023.csv,first archive
+es,2023-03,2023-03-30 07:00:00+00:00,0.4,flash m/m,xau/2023.csv,first archive
+es,2023-04,2023-04-28 07:00:00+00:00,0.6,flash m/m,xau/2023.csv,first archive
+es,2023-05,2023-05-30 07:00:00+00:00,-0.1,flash m/m,xau/2023.csv,first archive
+es,2023-06,2023-06-29 07:00:00+00:00,0.6,flash m/m,xau/2023.csv,first archive
+es,2023-07,2023-07-28 07:00:00+00:00,0.1,flash m/m,xau/2023.csv,first archive
+es,2023-08,2023-08-30 07:00:00+00:00,0.5,flash m/m,xau/2023.csv,first archive
+es,2023-09,2023-09-28 07:00:00+00:00,0.2,flash m/m,xau/2023.csv,first archive
+es,2023-10,2023-10-30 08:00:00+00:00,0.3,flash m/m,xau/2023.csv,first archive
+es,2023-11,2023-11-29 08:00:00+00:00,-0.4,flash m/m,xau/2023.csv,first archive
+es,2023-12,2023-12-29 08:00:00+00:00,0,flash m/m,xau/2023.csv,first archive
+es,2024-01,2024-01-30 08:00:00+00:00,0.1,flash m/m,xau/2024.csv,first archive
+es,2024-02,2024-02-29 08:00:00+00:00,0.3,flash m/m,xau/2024.csv,first archive
+es,2024-03,2024-03-27 08:00:00+00:00,0.8,flash m/m,xau/2024.csv,first archive
+es,2024-04,2024-04-29 07:00:00+00:00,0.7,flash m/m,xau/2024.csv,first archive
+es,2024-05,2024-05-30 07:00:00+00:00,0.3,flash m/m,xau/2024.csv,first archive
+es,2024-06,2024-06-28 07:00:00+00:00,0.3,flash m/m,xau/2024.csv,first archive
+es,2024-07,2024-07-30 07:00:00+00:00,-0.5,flash m/m,xau/2024.csv,first archive
+es,2024-08,2024-08-29 07:00:00+00:00,0,flash m/m,xau/2024.csv,first archive
+es,2024-09,2024-09-27 07:00:00+00:00,-0.6,flash m/m,xau/2024.csv,first archive
+es,2024-10,2024-10-30 08:00:00+00:00,0.6,flash m/m,xau/2024.csv,first archive
+es,2024-11,2024-11-28 08:00:00+00:00,0.2,flash m/m,xau/2024.csv,first archive
+es,2024-12,2024-12-30 08:00:00+00:00,0.4,flash m/m,xau/2024.csv,first archive
+es,2025-01,2025-01-30 08:00:00+00:00,0.2,flash m/m,xau/2025.csv,first archive
+es,2025-02,2025-02-27 08:00:00+00:00,0.4,flash m/m,xau/2025.csv,first archive
+es,2025-03,2025-03-28 08:00:00+00:00,0.1,flash m/m,xau/2025.csv,first archive
+es,2025-04,2025-04-29 07:00:00+00:00,0.6,flash m/m,xau/2025.csv,first archive
+es,2025-05,2025-05-30 07:00:00+00:00,0,flash m/m,xau/2025.csv,first archive
+es,2025-06,2025-06-27 07:00:00+00:00,0.6,flash m/m,xau/2025.csv,first archive
+es,2025-07,2025-07-30 07:00:00+00:00,-0.1,flash m/m,xau/2025.csv,first archive
+es,2025-08,2025-08-29 07:00:00+00:00,0,flash m/m,xau/2025.csv,first archive
+es,2025-09,2025-09-29 07:00:00+00:00,-0.4,flash m/m,xau/2025.csv,first archive
+es,2025-10,2025-10-30 08:00:00+00:00,0.7,flash m/m,xau/2025.csv,first archive
+es,2025-11,2025-11-28 08:00:00+00:00,0.2,flash m/m,xau/2025.csv,first archive
+es,2025-12,2025-12-30 08:00:00+00:00,0.3,flash m/m,xau/2025.csv,first archive
+es,2026-01,2026-01-30 08:00:00+00:00,-0.4,flash m/m,xau/2026.csv,first archive
+es,2026-02,2026-02-27 08:00:00+00:00,0.4,flash m/m,xau/2026.csv,first archive
+es,2026-03,2026-03-27 08:00:00+00:00,1,flash m/m,xau/2026.csv,first archive
+es,2026-04,2026-04-29 07:00:00+00:00,0.4,flash m/m,xau/2026.csv,first archive
+es,2026-05,2026-05-29 07:00:00+00:00,0.1,flash m/m,xau/2026.csv,first archive
+es,2026-06,2026-06-29 07:00:00+00:00,0.6,flash m/m,xau/2026.csv,first archive
+fr,2016-01,2016-01-29 07:45:00+00:00,-1,flash m/m,ff.csv,first archive
+fr,2016-02,2016-02-26 07:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2016-03,2016-03-31 06:45:00+00:00,0.7,flash m/m,ff.csv,first archive
+fr,2016-04,2016-04-29 06:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2016-05,2016-05-31 06:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2016-06,2016-06-30 06:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2016-07,2016-07-29 06:45:00+00:00,-0.4,flash m/m,ff.csv,first archive
+fr,2016-08,2016-08-31 06:45:00+00:00,0.3,flash m/m,ff.csv,first archive
+fr,2016-09,2016-09-30 06:45:00+00:00,-0.2,flash m/m,ff.csv,first archive
+fr,2016-10,2016-10-28 06:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2016-11,2016-11-30 07:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2016-12,2017-01-03 07:45:00+00:00,0.3,flash m/m,ff.csv,first archive
+fr,2017-01,2017-01-31 07:45:00+00:00,-0.2,flash m/m,ff.csv,first archive
+fr,2017-02,2017-02-28 07:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2017-03,2017-03-31 06:45:00+00:00,0.6,flash m/m,ff.csv,first archive
+fr,2017-04,2017-04-28 06:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2017-05,2017-05-31 06:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2017-06,2017-06-30 06:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2017-07,2017-07-28 06:45:00+00:00,-0.3,flash m/m,ff.csv,first archive
+fr,2017-08,2017-08-31 06:45:00+00:00,0.5,flash m/m,ff.csv,first archive
+fr,2017-09,2017-09-29 06:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2017-10,2017-10-31 07:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2017-11,2017-11-30 07:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2017-12,2018-01-05 07:45:00+00:00,0.3,flash m/m,ff.csv,first archive
+fr,2018-01,2018-01-31 07:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2018-02,2018-02-28 07:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2018-03,2018-03-30 06:45:00+00:00,1,flash m/m,ff.csv,first archive
+fr,2018-04,2018-04-27 06:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2018-05,2018-05-31 06:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2018-06,2018-06-29 06:48:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2018-07,2018-07-31 06:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2018-08,2018-08-31 06:45:00+00:00,0.5,flash m/m,ff.csv,first archive
+fr,2018-09,2018-09-28 06:45:00+00:00,-0.2,flash m/m,ff.csv,first archive
+fr,2018-10,2018-10-31 07:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2018-11,2018-11-30 07:45:00+00:00,-0.2,flash m/m,ff.csv,first archive
+fr,2018-12,2019-01-04 07:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2019-01,2019-01-31 07:45:00+00:00,-0.5,flash m/m,ff.csv,first archive
+fr,2019-02,2019-02-28 07:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2019-03,2019-03-29 07:45:00+00:00,0.8,flash m/m,ff.csv,first archive
+fr,2019-04,2019-04-30 06:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2019-05,2019-05-29 06:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2019-06,2019-06-28 06:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2019-07,2019-07-31 06:45:00+00:00,-0.2,flash m/m,ff.csv,first archive
+fr,2019-08,2019-08-30 06:45:00+00:00,0.5,flash m/m,ff.csv,first archive
+fr,2019-09,2019-09-27 06:45:00+00:00,-0.3,flash m/m,ff.csv,first archive
+fr,2019-10,2019-10-31 07:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2019-11,2019-11-29 07:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2019-12,2020-01-03 07:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2020-01,2020-01-31 07:45:00+00:00,-0.4,flash m/m,ff.csv,first archive
+fr,2020-02,2020-02-28 07:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2020-03,2020-03-31 06:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2020-04,2020-04-30 06:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2020-05,2020-05-29 06:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2020-06,2020-06-30 06:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2020-07,2020-07-31 06:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2020-08,2020-08-28 06:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2020-09,2020-09-30 06:45:00+00:00,-0.5,flash m/m,ff.csv,first archive
+fr,2020-10,2020-10-30 07:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2020-11,2020-11-27 07:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2020-12,2021-01-06 07:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2021-01,2021-02-02 07:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2021-02,2021-02-26 07:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2021-03,2021-03-31 06:45:00+00:00,0.6,flash m/m,ff.csv,first archive
+fr,2021-04,2021-04-30 06:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2021-05,2021-05-28 06:45:00+00:00,0.3,flash m/m,ff.csv,first archive
+fr,2021-06,2021-06-30 06:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2021-07,2021-07-30 06:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2021-08,2021-08-31 06:45:00+00:00,0.6,flash m/m,ff.csv,first archive
+fr,2021-09,2021-09-30 06:45:00+00:00,-0.2,flash m/m,ff.csv,first archive
+fr,2021-10,2021-10-29 06:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2021-11,2021-11-30 07:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2021-12,2022-01-04 07:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2022-01,2022-02-01 07:45:00+00:00,0.3,flash m/m,ff.csv,first archive
+fr,2022-02,2022-02-25 07:45:00+00:00,0.7,flash m/m,ff.csv,first archive
+fr,2022-03,2022-03-31 06:45:00+00:00,1.4,flash m/m,ff.csv,first archive
+fr,2022-04,2022-04-29 06:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2022-05,2022-05-31 06:45:00+00:00,0.6,flash m/m,ff.csv,first archive
+fr,2022-06,2022-06-30 06:45:00+00:00,0.7,flash m/m,ff.csv,first archive
+fr,2022-07,2022-07-29 06:45:00+00:00,0.3,flash m/m,ff.csv,first archive
+fr,2022-08,2022-08-31 06:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2022-09,2022-09-30 06:45:00+00:00,-0.5,flash m/m,ff.csv,first archive
+fr,2022-10,2022-10-28 06:45:00+00:00,1,flash m/m,ff.csv,first archive
+fr,2022-11,2022-11-30 07:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2022-12,2023-01-04 07:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2023-01,2023-01-31 07:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2023-02,2023-02-28 07:45:00+00:00,0.9,flash m/m,ff.csv,first archive
+fr,2023-03,2023-03-31 06:45:00+00:00,0.8,flash m/m,ff.csv,first archive
+fr,2023-04,2023-04-28 06:45:00+00:00,0.6,flash m/m,ff.csv,first archive
+fr,2023-05,2023-05-31 06:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2023-06,2023-06-30 06:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2023-07,2023-07-28 06:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2023-08,2023-08-31 06:45:00+00:00,1,flash m/m,ff.csv,first archive
+fr,2023-09,2023-09-29 06:45:00+00:00,-0.5,flash m/m,ff.csv,first archive
+fr,2023-10,2023-10-31 07:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2023-11,2023-11-30 07:45:00+00:00,-0.2,flash m/m,ff.csv,first archive
+fr,2023-12,2024-01-04 07:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2024-01,2024-01-31 07:45:00+00:00,-0.2,flash m/m,ff.csv,first archive
+fr,2024-02,2024-02-29 07:45:00+00:00,0.8,flash m/m,ff.csv,first archive
+fr,2024-03,2024-03-29 07:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2024-04,2024-04-30 06:45:00+00:00,0.5,flash m/m,ff.csv,first archive
+fr,2024-05,2024-05-31 06:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2024-06,2024-06-28 06:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2024-07,2024-07-31 06:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2024-08,2024-08-30 06:45:00+00:00,0.6,flash m/m,ff.csv,first archive
+fr,2024-09,2024-09-27 06:45:00+00:00,-1.2,flash m/m,ff.csv,first archive
+fr,2024-10,2024-10-31 07:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2024-11,2024-11-29 07:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2024-12,2025-01-07 07:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2025-01,2025-01-31 07:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2025-02,2025-02-28 07:45:00+00:00,0,flash m/m,ff.csv,first archive
+fr,2025-03,2025-03-28 07:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2025-04,2025-04-30 06:45:00+00:00,0.5,flash m/m,ff.csv,first archive
+fr,2025-05,2025-05-27 06:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2025-06,2025-06-27 06:45:00+00:00,0.3,flash m/m,ff.csv,first archive
+fr,2025-07,2025-07-31 06:45:00+00:00,0.2,flash m/m,ff.csv,first archive
+fr,2025-08,2025-08-29 06:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2025-09,2025-09-30 06:45:00+00:00,-1,flash m/m,ff.csv,first archive
+fr,2025-10,2025-10-31 07:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2025-11,2025-11-28 07:45:00+00:00,-0.1,flash m/m,ff.csv,first archive
+fr,2025-12,2026-01-06 07:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2026-01,2026-02-03 07:45:00+00:00,-0.3,flash m/m,ff.csv,first archive
+fr,2026-02,2026-02-27 07:45:00+00:00,0.7,flash m/m,ff.csv,first archive
+fr,2026-03,2026-03-31 06:45:00+00:00,0.9,flash m/m,ff.csv,first archive
+fr,2026-04,2026-04-30 06:45:00+00:00,1,flash m/m,ff.csv,first archive
+fr,2026-05,2026-05-29 06:45:00+00:00,0.1,flash m/m,ff.csv,first archive
+fr,2026-06,2026-06-30 06:45:00+00:00,-0.2,flash m/m,ff.csv,first archive
+fr,2026-07,2026-07-31 06:45:00+00:00,0.6,flash m/m,ff.csv,first archive
+fr,2026-08,2026-08-28 06:45:00+00:00,0.7,flash m/m,ff.csv,first archive
+fr,2026-09,2026-09-30 06:45:00+00:00,-0.3,flash m/m,ff.csv,first archive
+fr,2026-10,2026-10-30 07:45:00+00:00,0.4,flash m/m,ff.csv,first archive
+fr,2026-11,2026-11-27 07:45:00+00:00,-0.7,flash m/m,ff.csv,first archive
+id,2014-02,2014-03-03 04:00:00+00:00,0.26,Inflation (MoM),xau/2014.csv,first archive
+id,2014-03,2014-04-01 04:00:00+00:00,0.08,Inflation (MoM),xau/2014.csv,first archive
+id,2014-04,2014-05-02 02:00:00+00:00,-0.02,Inflation (MoM),xau/2014.csv,first archive
+id,2014-05,2014-06-02 04:00:00+00:00,0.16,Inflation (MoM),xau/2014.csv,first archive
+id,2014-06,2014-07-01 04:00:00+00:00,0.43,Inflation (MoM),xau/2014.csv,first archive
+id,2014-07,2014-08-04 04:00:00+00:00,0.93,Inflation (MoM),xau/2014.csv,first archive
+id,2014-08,2014-09-01 04:00:00+00:00,0.47,Inflation (MoM),xau/2014.csv,first archive
+id,2014-09,2014-10-01 03:00:00+00:00,0.27,Inflation (MoM),xau/2014.csv,first archive
+id,2014-10,2014-11-03 04:00:00+00:00,0.47,Inflation (MoM),xau/2014.csv,first archive
+id,2014-11,2014-12-01 04:00:00+00:00,1.5,Inflation (MoM),xau/2014.csv,first archive
+id,2014-12,2015-01-02 04:00:00+00:00,2.46,Inflation (MoM),xau/2015.csv,first archive
+id,2015-01,2015-02-02 03:00:00+00:00,-0.24,Inflation (MoM),xau/2015.csv,first archive
+id,2015-02,2015-03-02 04:00:00+00:00,-0.36,Inflation (MoM),xau/2015.csv,first archive
+id,2015-03,2015-04-01 04:00:00+00:00,0.17,Inflation (MoM),xau/2015.csv,first archive
+id,2015-04,2015-05-04 04:00:00+00:00,0.36,Inflation (MoM),xau/2015.csv,first archive
+id,2015-05,2015-06-01 04:00:00+00:00,0.5,Inflation (MoM),xau/2015.csv,first archive
+id,2015-06,2015-07-01 04:00:00+00:00,0.54,Inflation (MoM),xau/2015.csv,first archive
+id,2015-07,2015-08-03 04:00:00+00:00,0.93,Inflation (MoM),xau/2015.csv,first archive
+id,2015-08,2015-09-01 04:00:00+00:00,0.39,Inflation (MoM),xau/2015.csv,first archive
+id,2015-09,2015-10-01 04:00:00+00:00,-0.05,Inflation (MoM),xau/2015.csv,first archive
+id,2015-10,2015-11-02 04:00:00+00:00,-0.08,Inflation (MoM),xau/2015.csv,first archive
+id,2015-11,2015-12-01 04:00:00+00:00,0.21,Inflation (MoM),xau/2015.csv,first archive
+id,2015-12,2016-01-04 04:00:00+00:00,0.96,Inflation (MoM),xau/2016.csv,first archive
+id,2016-01,2016-02-01 04:00:00+00:00,0.51,Inflation (MoM),xau/2016.csv,first archive
+id,2016-02,2016-03-01 04:00:00+00:00,-0.09,Inflation (MoM),xau/2016.csv,first archive
+id,2016-03,2016-04-01 02:00:00+00:00,0.19,Inflation (MoM),xau/2016.csv,first archive
+id,2016-04,2016-05-02 04:00:00+00:00,-0.45,Inflation (MoM),xau/2016.csv,first archive
+id,2016-05,2016-06-01 04:00:00+00:00,0.24,Inflation (MoM),xau/2016.csv,first archive
+id,2016-06,2016-07-01 02:00:00+00:00,0.66,Inflation (MoM),xau/2016.csv,first archive
+id,2016-07,2016-08-01 04:00:00+00:00,0.69,Inflation (MoM),xau/2016.csv,first archive
+id,2016-08,2016-09-01 04:00:00+00:00,-0.02,Inflation (MoM),xau/2016.csv,first archive
+id,2016-09,2016-10-03 04:00:00+00:00,0.22,Inflation (MoM),xau/2016.csv,first archive
+id,2016-10,2016-11-01 04:00:00+00:00,0.14,Inflation (MoM),xau/2016.csv,first archive
+id,2016-11,2016-12-01 04:00:00+00:00,0.47,Inflation (MoM),xau/2016.csv,first archive
+id,2016-12,2017-01-03 04:00:00+00:00,0.42,Inflation (MoM),xau/2017.csv,first archive
+id,2017-01,2017-02-01 04:00:00+00:00,0.97,Inflation (MoM),xau/2017.csv,first archive
+id,2017-02,2017-03-01 04:00:00+00:00,0.23,Inflation (MoM),xau/2017.csv,first archive
+id,2017-03,2017-04-03 04:00:00+00:00,-0.02,Inflation (MoM),xau/2017.csv,first archive
+id,2017-04,2017-05-02 04:00:00+00:00,0.09,Inflation (MoM),xau/2017.csv,first archive
+id,2017-05,2017-06-02 04:00:00+00:00,0.39,Inflation (MoM),xau/2017.csv,first archive
+id,2017-06,2017-07-03 04:00:00+00:00,0.69,Inflation (MoM),xau/2017.csv,first archive
+id,2017-07,2017-08-01 04:00:00+00:00,0.22,Inflation (MoM),xau/2017.csv,first archive
+id,2017-08,2017-09-04 04:00:00+00:00,-0.07,Inflation (MoM),xau/2017.csv,first archive
+id,2017-09,2017-10-02 04:00:00+00:00,0.13,Inflation (MoM),xau/2017.csv,first archive
+id,2017-10,2017-11-01 02:00:00+00:00,0.01,Inflation (MoM),xau/2017.csv,first archive
+id,2017-11,2017-12-04 04:00:00+00:00,0.2,Inflation (MoM),xau/2017.csv,first archive
+id,2017-12,2018-01-02 04:05:00+00:00,0.71,Inflation (MoM),xau/2018.csv,first archive
+id,2018-01,2018-02-01 04:05:00+00:00,0.62,Inflation (MoM),xau/2018.csv,first archive
+id,2018-02,2018-03-01 04:00:00+00:00,0.17,Inflation (MoM),xau/2018.csv,first archive
+id,2018-03,2018-04-02 04:00:00+00:00,0.2,Inflation (MoM),xau/2018.csv,first archive
+id,2018-04,2018-05-02 04:00:00+00:00,0.1,Inflation (MoM),xau/2018.csv,first archive
+id,2018-05,2018-06-04 04:00:00+00:00,0.21,Inflation (MoM),xau/2018.csv,first archive
+id,2018-06,2018-07-02 04:00:00+00:00,0.59,Inflation (MoM),xau/2018.csv,first archive
+id,2018-07,2018-08-01 04:00:00+00:00,0.28,Inflation (MoM),xau/2018.csv,first archive
+id,2018-08,2018-09-03 04:00:00+00:00,-0.05,Inflation (MoM),xau/2018.csv,first archive
+id,2018-09,2018-10-01 04:00:00+00:00,-0.18,Inflation (MoM),xau/2018.csv,first archive
+id,2018-10,2018-11-01 04:00:00+00:00,0.28,Inflation (MoM),xau/2018.csv,first archive
+id,2018-11,2018-12-03 04:00:00+00:00,0.27,Inflation (MoM),xau/2018.csv,first archive
+id,2018-12,2019-01-02 04:00:00+00:00,0.62,Inflation (MoM),xau/2019.csv,first archive
+id,2019-01,2019-02-01 02:00:00+00:00,0.32,Inflation (MoM),xau/2019.csv,first archive
+id,2019-02,2019-03-01 02:00:00+00:00,-0.08,Inflation (MoM),xau/2019.csv,first archive
+id,2019-03,2019-04-01 04:00:00+00:00,0.11,Inflation (MoM),xau/2019.csv,first archive
+id,2019-04,2019-05-02 04:00:00+00:00,0.44,Inflation (MoM),xau/2019.csv,first archive
+id,2019-05,2019-06-10 04:00:00+00:00,0.68,Inflation (MoM),xau/2019.csv,first archive
+id,2019-06,2019-07-01 04:00:00+00:00,0.55,Inflation (MoM),xau/2019.csv,first archive
+id,2019-07,2019-08-01 04:00:00+00:00,0.31,Inflation (MoM),xau/2019.csv,first archive
+id,2019-08,2019-09-02 04:00:00+00:00,0.12,Inflation (MoM),xau/2019.csv,first archive
+id,2019-09,2019-10-01 04:00:00+00:00,-0.27,Inflation (MoM),xau/2019.csv,first archive
+id,2019-10,2019-11-01 02:00:00+00:00,0.02,Inflation (MoM),xau/2019.csv,first archive
+id,2019-11,2019-12-02 04:00:00+00:00,0.14,Inflation (MoM),xau/2019.csv,first archive
+id,2019-12,2020-01-02 04:00:00+00:00,0.34,Inflation (MoM),xau/2020.csv,first archive
+id,2020-01,2020-02-03 04:00:00+00:00,0.39,Inflation (MoM),xau/2020.csv,first archive
+id,2020-02,2020-03-02 04:00:00+00:00,0.28,Inflation (MoM),xau/2020.csv,first archive
+id,2020-03,2020-04-01 04:10:00+00:00,0.1,Inflation (MoM),xau/2020.csv,first archive
+id,2020-04,2020-05-04 04:05:00+00:00,0.08,Inflation (MoM),xau/2020.csv,first archive
+id,2020-05,2020-06-02 04:00:00+00:00,0.07,Inflation (MoM),xau/2020.csv,first archive
+id,2020-06,2020-07-01 04:00:00+00:00,0.18,Inflation (MoM),xau/2020.csv,first archive
+id,2020-07,2020-08-03 08:00:00+00:00,-0.1,Inflation (MoM),xau/2020.csv,first archive
+id,2020-08,2020-09-01 04:00:00+00:00,-0.05,Inflation (MoM),xau/2020.csv,first archive
+id,2020-09,2020-10-01 06:10:00+00:00,-0.05,Inflation (MoM),xau/2020.csv,first archive
+id,2020-10,2020-11-02 04:00:00+00:00,0.07,Inflation (MoM),xau/2020.csv,first archive
+id,2020-11,2020-12-01 04:05:00+00:00,0.28,Inflation (MoM),xau/2020.csv,first archive
+id,2020-12,2021-01-04 04:00:00+00:00,0.45,Inflation (MoM),xau/2021.csv,first archive
+id,2021-01,2021-02-01 04:00:00+00:00,0.26,Inflation (MoM),xau/2021.csv,first archive
+id,2021-02,2021-03-01 04:05:00+00:00,0.1,Inflation (MoM),xau/2021.csv,first archive
+id,2021-03,2021-04-01 04:05:00+00:00,0.08,Inflation (MoM),xau/2021.csv,first archive
+id,2021-04,2021-05-03 04:00:00+00:00,0.13,Inflation (MoM),xau/2021.csv,first archive
+id,2021-06,2021-07-01 04:00:00+00:00,-0.16,Inflation (MoM),xau/2021.csv,first archive
+id,2021-07,2021-08-02 04:00:00+00:00,0.08,Inflation (MoM),xau/2021.csv,first archive
+id,2021-08,2021-09-01 04:00:00+00:00,0.03,Inflation (MoM),xau/2021.csv,first archive
+id,2021-09,2021-10-01 04:00:00+00:00,-0.04,Inflation (MoM),xau/2021.csv,first archive
+id,2021-10,2021-11-01 04:00:00+00:00,0.12,Inflation (MoM),xau/2021.csv,first archive
+id,2021-11,2021-12-01 04:00:00+00:00,0.37,Inflation (MoM),xau/2021.csv,first archive
+id,2021-12,2022-01-03 04:00:00+00:00,0.57,Inflation (MoM),xau/2022.csv,first archive
+id,2022-01,2022-02-02 04:00:00+00:00,0.56,Inflation (MoM),xau/2022.csv,first archive
+id,2022-02,2022-03-01 04:00:00+00:00,-0.02,Inflation (MoM),xau/2022.csv,first archive
+id,2022-03,2022-04-01 04:00:00+00:00,0.66,Inflation (MoM),xau/2022.csv,first archive
+id,2022-04,2022-05-09 04:00:00+00:00,0.95,Inflation (MoM),xau/2022.csv,first archive
+id,2022-05,2022-06-02 07:55:00+00:00,0.4,Inflation (MoM),xau/2022.csv,first archive
+id,2022-06,2022-07-01 04:00:00+00:00,0.61,Inflation (MoM),xau/2022.csv,first archive
+id,2022-07,2022-08-01 04:00:00+00:00,0.64,Inflation (MoM),xau/2022.csv,first archive
+id,2022-08,2022-09-01 04:00:00+00:00,-0.21,Inflation (MoM),xau/2022.csv,first archive
+id,2022-09,2022-10-03 04:00:00+00:00,1.17,Inflation (MoM),xau/2022.csv,first archive
+id,2022-10,2022-11-01 04:00:00+00:00,-0.11,Inflation (MoM),xau/2022.csv,first archive
+id,2022-11,2022-12-01 04:00:00+00:00,0.09,Inflation (MoM),xau/2022.csv,first archive
+id,2022-12,2023-01-02 04:00:00+00:00,0.66,Inflation (MoM),xau/2023.csv,first archive
+id,2023-01,2023-02-01 04:00:00+00:00,0.34,Inflation (MoM),xau/2023.csv,first archive
+id,2023-02,2023-03-01 04:00:00+00:00,0.16,Inflation (MoM),xau/2023.csv,first archive
+id,2023-03,2023-04-03 04:00:00+00:00,0.18,Inflation (MoM),xau/2023.csv,first archive
+id,2023-04,2023-05-02 04:00:00+00:00,0.33,Inflation (MoM),xau/2023.csv,first archive
+id,2023-05,2023-06-05 04:00:00+00:00,0.09,Inflation (MoM),xau/2023.csv,first archive
+id,2023-06,2023-07-03 04:00:00+00:00,0.14,Inflation (MoM),xau/2023.csv,first archive
+id,2023-07,2023-08-01 04:00:00+00:00,0.21,Inflation (MoM),xau/2023.csv,first archive
+id,2023-08,2023-09-01 02:00:00+00:00,-0.02,Inflation (MoM),xau/2023.csv,first archive
+id,2023-09,2023-10-02 04:00:00+00:00,0.19,Inflation (MoM),xau/2023.csv,first archive
+id,2023-10,2023-11-01 04:00:00+00:00,0.17,Inflation (MoM),xau/2023.csv,first archive
+id,2023-11,2023-12-01 02:15:00+00:00,0.38,Inflation (MoM),xau/2023.csv,first archive
+id,2023-12,2024-01-02 04:00:00+00:00,0.41,Inflation (MoM),xau/2024.csv,first archive
+id,2024-01,2024-02-01 04:00:00+00:00,0.04,Inflation (MoM),xau/2024.csv,first archive
+id,2024-02,2024-03-01 02:00:00+00:00,0.37,Inflation (MoM),xau/2024.csv,first archive
+id,2024-03,2024-04-01 04:00:00+00:00,0.52,Inflation (MoM),xau/2024.csv,first archive
+id,2024-04,2024-05-02 04:00:00+00:00,0.25,Inflation (MoM),xau/2024.csv,first archive
+id,2024-05,2024-06-03 04:00:00+00:00,-0.03,Inflation (MoM),xau/2024.csv,first archive
+id,2024-06,2024-07-01 04:00:00+00:00,-0.08,Inflation (MoM),xau/2024.csv,first archive
+id,2024-07,2024-08-01 04:00:00+00:00,-0.18,Inflation (MoM),xau/2024.csv,first archive
+id,2024-08,2024-09-02 04:00:00+00:00,-0.03,Inflation (MoM),xau/2024.csv,first archive
+id,2024-09,2024-10-01 04:00:00+00:00,-0.12,Inflation (MoM),xau/2024.csv,first archive
+id,2024-10,2024-11-01 02:00:00+00:00,0.08,Inflation (MoM),xau/2024.csv,first archive
+id,2024-11,2024-12-02 04:00:00+00:00,0.3,Inflation (MoM),xau/2024.csv,first archive
+id,2024-12,2025-01-02 04:00:00+00:00,0.44,Inflation (MoM),xau/2025.csv,first archive
+id,2025-01,2025-02-03 04:00:00+00:00,-0.76,Inflation (MoM),xau/2025.csv,first archive
+id,2025-02,2025-03-03 04:00:00+00:00,-0.48,Inflation (MoM),xau/2025.csv,first archive
+id,2025-03,2025-04-08 04:00:00+00:00,1.65,Inflation (MoM),xau/2025.csv,first archive
+id,2025-04,2025-05-02 04:00:00+00:00,1.17,Inflation (MoM),xau/2025.csv,first archive
+id,2025-05,2025-06-02 04:00:00+00:00,-0.37,Inflation (MoM),xau/2025.csv,first archive
+id,2025-06,2025-07-01 04:00:00+00:00,0.19,Inflation (MoM),xau/2025.csv,first archive
+id,2025-07,2025-08-01 02:00:00+00:00,0.3,Inflation (MoM),xau/2025.csv,first archive
+id,2025-08,2025-09-01 02:00:00+00:00,-0.08,Inflation (MoM),xau/2025.csv,first archive
+id,2025-09,2025-10-01 04:00:00+00:00,0.21,Inflation (MoM),xau/2025.csv,first archive
+id,2025-10,2025-11-03 04:00:00+00:00,0.28,Inflation (MoM),xau/2025.csv,first archive
+id,2025-11,2025-12-01 04:00:00+00:00,0.17,Inflation (MoM),xau/2025.csv,first archive
+id,2025-12,2026-01-05 04:00:00+00:00,0.64,Inflation (MoM),xau/2026.csv,first archive
+id,2026-01,2026-02-02 05:00:00+00:00,-0.15,Inflation (MoM),xau/2026.csv,first archive
+id,2026-02,2026-03-02 04:00:00+00:00,0.68,Inflation (MoM),xau/2026.csv,first archive
+id,2026-03,2026-04-01 04:00:00+00:00,0.41,Inflation (MoM),xau/2026.csv,first archive
+id,2026-04,2026-05-04 04:00:00+00:00,0.13,Inflation (MoM),xau/2026.csv,first archive
+id,2026-06,2026-07-01 04:00:00+00:00,0.44,Inflation (MoM),xau/2026.csv,first archive
+kr,2012-04,2012-04-30 23:00:00+00:00,0,CPI (MoM),xau/2012.csv,first archive
+kr,2012-05,2012-05-31 23:00:00+00:00,0.2,CPI (MoM),xau/2012.csv,first archive
+kr,2012-06,2012-07-01 23:00:00+00:00,-0.2,CPI (MoM),xau/2012.csv,first archive
+kr,2012-07,2012-07-31 23:00:00+00:00,-0.2,CPI (MoM),xau/2012.csv,first archive
+kr,2012-08,2012-09-02 23:00:00+00:00,0.4,CPI (MoM),xau/2012.csv,first archive
+kr,2012-09,2012-10-01 23:00:00+00:00,0.7,CPI (MoM),xau/2012.csv,first archive
+kr,2012-10,2012-10-31 23:00:00+00:00,-0.1,CPI (MoM),xau/2012.csv,first archive
+kr,2012-11,2012-12-02 23:00:00+00:00,-0.4,CPI (MoM),xau/2012.csv,first archive
+kr,2012-12,2012-12-30 23:00:00+00:00,0.2,CPI (MoM),xau/2012.csv,first archive
+kr,2013-01,2013-01-31 23:00:00+00:00,0.6,CPI (MoM),xau/2013.csv,first archive
+kr,2013-02,2013-03-03 23:00:00+00:00,0.3,CPI (MoM),xau/2013.csv,first archive
+kr,2013-03,2013-03-31 23:00:00+00:00,-0.2,CPI (MoM),xau/2013.csv,first archive
+kr,2013-04,2013-04-30 23:00:00+00:00,-0.1,CPI (MoM),xau/2013.csv,first archive
+kr,2013-05,2013-06-02 23:00:00+00:00,-0.1,CPI (MoM),xau/2013.csv,first archive
+kr,2013-06,2013-06-30 23:00:00+00:00,-0.1,CPI (MoM),xau/2013.csv,first archive
+kr,2013-07,2013-07-31 23:00:00+00:00,0.2,CPI (MoM),xau/2013.csv,first archive
+kr,2013-08,2013-09-01 23:00:00+00:00,0.3,CPI (MoM),xau/2013.csv,first archive
+kr,2013-09,2013-09-30 23:00:00+00:00,0.2,CPI (MoM),xau/2013.csv,first archive
+kr,2013-10,2013-10-31 23:00:00+00:00,-0.3,CPI (MoM),xau/2013.csv,first archive
+kr,2013-11,2013-12-01 23:00:00+00:00,-0.1,CPI (MoM),xau/2013.csv,first archive
+kr,2013-12,2013-12-30 23:00:00+00:00,0.1,CPI (MoM),xau/2013.csv,first archive
+kr,2014-01,2014-02-03 23:00:00+00:00,0.5,CPI (MoM),xau/2014.csv,first archive
+kr,2014-02,2014-03-03 23:00:00+00:00,0.3,CPI (MoM),xau/2014.csv,first archive
+kr,2014-04,2014-04-30 23:00:00+00:00,0.1,CPI (MoM),xau/2014.csv,first archive
+kr,2014-05,2014-06-02 23:00:00+00:00,0.2,CPI (MoM),xau/2014.csv,first archive
+kr,2014-06,2014-06-30 23:00:00+00:00,-0.1,CPI (MoM),xau/2014.csv,first archive
+kr,2014-07,2014-07-31 23:00:00+00:00,0.1,CPI (MoM),xau/2014.csv,first archive
+kr,2014-08,2014-09-01 23:00:00+00:00,0.2,CPI (MoM),xau/2014.csv,first archive
+kr,2014-09,2014-09-30 23:00:00+00:00,-0.1,CPI (MoM),xau/2014.csv,first archive
+kr,2014-10,2014-11-03 23:00:00+00:00,-0.3,CPI (MoM),xau/2014.csv,first archive
+kr,2014-11,2014-12-01 23:00:00+00:00,-0.2,CPI (MoM),xau/2014.csv,first archive
+kr,2014-12,2014-12-30 23:00:00+00:00,0,CPI (MoM),xau/2014.csv,first archive
+kr,2015-01,2015-02-02 23:00:00+00:00,0.5,CPI (MoM),xau/2015.csv,first archive
+kr,2015-02,2015-03-02 23:00:00+00:00,0,CPI (MoM),xau/2015.csv,first archive
+kr,2015-03,2015-03-31 23:00:00+00:00,0,CPI (MoM),xau/2015.csv,first archive
+kr,2015-04,2015-04-30 23:00:00+00:00,0.1,CPI (MoM),xau/2015.csv,first archive
+kr,2015-05,2015-06-01 23:00:00+00:00,0.3,CPI (MoM),xau/2015.csv,first archive
+kr,2015-06,2015-06-30 23:00:00+00:00,0,CPI (MoM),xau/2015.csv,first archive
+kr,2015-07,2015-08-03 23:00:00+00:00,0.2,CPI (MoM),xau/2015.csv,first archive
+kr,2015-08,2015-08-31 23:00:00+00:00,0.2,CPI (MoM),xau/2015.csv,first archive
+kr,2015-09,2015-10-01 23:00:00+00:00,-0.2,CPI (MoM),xau/2015.csv,first archive
+kr,2015-10,2015-11-02 23:00:00+00:00,0,CPI (MoM),xau/2015.csv,first archive
+kr,2015-11,2015-11-30 23:00:00+00:00,-0.1,CPI (MoM),xau/2015.csv,first archive
+kr,2015-12,2015-12-30 23:00:00+00:00,0.3,CPI (MoM),xau/2015.csv,first archive
+kr,2016-01,2016-02-01 23:00:00+00:00,0,CPI (MoM),xau/2016.csv,first archive
+kr,2016-02,2016-03-02 23:00:00+00:00,0.5,CPI (MoM),xau/2016.csv,first archive
+kr,2016-03,2016-03-31 23:00:00+00:00,-0.3,CPI (MoM),xau/2016.csv,first archive
+kr,2016-04,2016-05-02 23:00:00+00:00,0.1,CPI (MoM),xau/2016.csv,first archive
+kr,2016-05,2016-05-31 23:00:00+00:00,0,CPI (MoM),xau/2016.csv,first archive
+kr,2016-06,2016-06-30 23:00:00+00:00,0,CPI (MoM),xau/2016.csv,first archive
+kr,2016-07,2016-08-01 23:00:00+00:00,0.1,CPI (MoM),xau/2016.csv,first archive
+kr,2016-08,2016-08-31 23:00:00+00:00,-0.1,CPI (MoM),xau/2016.csv,first archive
+kr,2016-09,2016-10-04 23:00:00+00:00,0.6,CPI (MoM),xau/2016.csv,first archive
+kr,2016-10,2016-10-31 23:00:00+00:00,0.1,CPI (MoM),xau/2016.csv,first archive
+kr,2016-11,2016-11-30 23:00:00+00:00,-0.1,CPI (MoM),xau/2016.csv,first archive
+kr,2016-12,2016-12-29 23:00:00+00:00,0.1,CPI (MoM),xau/2016.csv,first archive
+kr,2017-01,2017-02-01 23:00:00+00:00,0.9,CPI (MoM),xau/2017.csv,first archive
+kr,2017-02,2017-03-02 23:00:00+00:00,0.3,CPI (MoM),xau/2017.csv,first archive
+kr,2017-03,2017-04-03 23:00:00+00:00,0,CPI (MoM),xau/2017.csv,first archive
+kr,2017-04,2017-05-01 23:00:00+00:00,-0.1,CPI (MoM),xau/2017.csv,first archive
+kr,2017-05,2017-05-31 23:00:00+00:00,0.1,CPI (MoM),xau/2017.csv,first archive
+kr,2017-06,2017-07-03 23:00:00+00:00,-0.1,CPI (MoM),xau/2017.csv,first archive
+kr,2017-07,2017-07-31 23:00:00+00:00,0.2,CPI (MoM),xau/2017.csv,first archive
+kr,2017-08,2017-08-31 23:00:00+00:00,0.6,CPI (MoM),xau/2017.csv,first archive
+kr,2017-09,2017-10-01 23:00:00+00:00,0.1,CPI (MoM),xau/2017.csv,first archive
+kr,2017-10,2017-10-31 23:00:00+00:00,-0.2,CPI (MoM),xau/2017.csv,first archive
+kr,2017-11,2017-11-30 23:00:00+00:00,-0.7,CPI (MoM),xau/2017.csv,first archive
+kr,2017-12,2017-12-28 23:00:00+00:00,0.3,CPI (MoM),xau/2017.csv,first archive
+kr,2018-01,2018-01-31 23:00:00+00:00,0.4,CPI (MoM),xau/2018.csv,first archive
+kr,2018-02,2018-03-05 23:00:00+00:00,0.8,CPI (MoM),xau/2018.csv,first archive
+kr,2018-03,2018-04-02 23:00:00+00:00,-0.1,CPI (MoM),xau/2018.csv,first archive
+kr,2018-04,2018-05-01 23:00:00+00:00,0.1,CPI (MoM),xau/2018.csv,first archive
+kr,2018-05,2018-05-31 23:00:00+00:00,0.1,CPI (MoM),xau/2018.csv,first archive
+kr,2018-06,2018-07-02 23:00:00+00:00,-0.2,CPI (MoM),xau/2018.csv,first archive
+kr,2018-07,2018-07-31 23:00:00+00:00,0.2,CPI (MoM),xau/2018.csv,first archive
+kr,2018-08,2018-09-03 23:00:00+00:00,0.5,CPI (MoM),xau/2018.csv,first archive
+kr,2018-09,2018-10-04 23:00:00+00:00,0.7,CPI (MoM),xau/2018.csv,first archive
+kr,2018-10,2018-10-31 23:00:00+00:00,-0.2,CPI (MoM),xau/2018.csv,first archive
+kr,2018-11,2018-12-03 23:00:00+00:00,-0.7,CPI (MoM),xau/2018.csv,first archive
+kr,2018-12,2018-12-30 23:00:00+00:00,-0.3,CPI (MoM),xau/2018.csv,first archive
+kr,2019-01,2019-01-31 23:00:00+00:00,-0.1,CPI (MoM),xau/2019.csv,first archive
+kr,2019-02,2019-03-04 23:00:00+00:00,0.4,CPI (MoM),xau/2019.csv,first archive
+kr,2019-03,2019-04-01 23:00:00+00:00,-0.2,CPI (MoM),xau/2019.csv,first archive
+kr,2019-04,2019-05-01 23:00:00+00:00,0.4,CPI (MoM),xau/2019.csv,first archive
+kr,2019-05,2019-06-03 23:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+kr,2019-06,2019-07-01 23:00:00+00:00,-0.2,CPI (MoM),xau/2019.csv,first archive
+kr,2019-07,2019-07-31 23:00:00+00:00,-0.3,CPI (MoM),xau/2019.csv,first archive
+kr,2019-08,2019-09-02 23:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+kr,2019-09,2019-09-30 23:00:00+00:00,0.4,CPI (MoM),xau/2019.csv,first archive
+kr,2019-10,2019-10-31 23:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+kr,2019-11,2019-12-01 23:00:00+00:00,-0.6,CPI (MoM),xau/2019.csv,first archive
+kr,2019-12,2019-12-30 23:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+kr,2020-01,2020-02-03 23:00:00+00:00,0.6,CPI (MoM),xau/2020.csv,first archive
+kr,2020-02,2020-03-02 23:00:00+00:00,0,CPI (MoM),xau/2020.csv,first archive
+kr,2020-03,2020-04-01 23:00:00+00:00,-0.2,CPI (MoM),xau/2020.csv,first archive
+kr,2020-04,2020-05-03 23:00:00+00:00,-0.6,CPI (MoM),xau/2020.csv,first archive
+kr,2020-05,2020-06-01 23:00:00+00:00,-0.2,CPI (MoM),xau/2020.csv,first archive
+kr,2020-06,2020-07-01 23:00:00+00:00,0.2,CPI (MoM),xau/2020.csv,first archive
+kr,2020-07,2020-08-03 23:00:00+00:00,0,CPI (MoM),xau/2020.csv,first archive
+kr,2020-08,2020-09-01 23:00:00+00:00,0.6,CPI (MoM),xau/2020.csv,first archive
+kr,2020-09,2020-10-05 23:00:00+00:00,0.7,CPI (MoM),xau/2020.csv,first archive
+kr,2020-10,2020-11-02 23:00:00+00:00,-0.6,CPI (MoM),xau/2020.csv,first archive
+kr,2020-11,2020-12-01 23:00:00+00:00,-0.1,CPI (MoM),xau/2020.csv,first archive
+kr,2020-12,2020-12-30 23:00:00+00:00,0.2,CPI (MoM),xau/2020.csv,first archive
+kr,2021-01,2021-02-01 23:00:00+00:00,0.8,CPI (MoM),xau/2021.csv,first archive
+kr,2021-02,2021-03-03 23:00:00+00:00,0.5,CPI (MoM),xau/2021.csv,first archive
+kr,2021-03,2021-04-01 23:00:00+00:00,0.1,CPI (MoM),xau/2021.csv,first archive
+kr,2021-04,2021-05-03 23:00:00+00:00,0.2,CPI (MoM),xau/2021.csv,first archive
+kr,2021-05,2021-06-01 23:00:00+00:00,0.1,CPI (MoM),xau/2021.csv,first archive
+kr,2021-06,2021-07-01 23:00:00+00:00,-0.1,CPI (MoM),xau/2021.csv,first archive
+kr,2021-07,2021-08-02 23:00:00+00:00,0.2,CPI (MoM),xau/2021.csv,first archive
+kr,2021-08,2021-09-01 23:00:00+00:00,0.6,CPI (MoM),xau/2021.csv,first archive
+kr,2021-09,2021-10-05 23:00:00+00:00,0.5,CPI (MoM),xau/2021.csv,first archive
+kr,2021-10,2021-11-01 23:00:00+00:00,0.1,CPI (MoM),xau/2021.csv,first archive
+kr,2021-11,2021-12-01 23:00:00+00:00,0.4,CPI (MoM),xau/2021.csv,first archive
+kr,2021-12,2021-12-30 23:00:00+00:00,0.2,CPI (MoM),xau/2021.csv,first archive
+kr,2022-01,2022-02-03 23:00:00+00:00,0.6,CPI (MoM),xau/2022.csv,first archive
+kr,2022-02,2022-03-03 23:00:00+00:00,0.6,CPI (MoM),xau/2022.csv,first archive
+kr,2022-03,2022-04-04 23:00:00+00:00,0.7,CPI (MoM),xau/2022.csv,first archive
+kr,2022-04,2022-05-02 23:00:00+00:00,0.7,CPI (MoM),xau/2022.csv,first archive
+kr,2022-05,2022-06-02 23:00:00+00:00,0.7,CPI (MoM),xau/2022.csv,first archive
+kr,2022-06,2022-07-04 23:00:00+00:00,0.6,CPI (MoM),xau/2022.csv,first archive
+kr,2022-07,2022-08-01 23:00:00+00:00,0.5,CPI (MoM),xau/2022.csv,first archive
+kr,2022-08,2022-09-01 23:00:00+00:00,-0.1,CPI (MoM),xau/2022.csv,first archive
+kr,2022-09,2022-10-04 23:00:00+00:00,0.3,CPI (MoM),xau/2022.csv,first archive
+kr,2022-10,2022-11-01 23:00:00+00:00,0.3,CPI (MoM),xau/2022.csv,first archive
+kr,2022-11,2022-12-01 23:00:00+00:00,-0.1,CPI (MoM),xau/2022.csv,first archive
+kr,2022-12,2022-12-29 23:00:00+00:00,0.2,CPI (MoM),xau/2022.csv,first archive
+kr,2023-01,2023-02-01 23:00:00+00:00,0.8,CPI (MoM),xau/2023.csv,first archive
+kr,2023-02,2023-03-05 23:00:00+00:00,0.3,CPI (MoM),xau/2023.csv,first archive
+kr,2023-03,2023-04-03 23:00:00+00:00,0.2,CPI (MoM),xau/2023.csv,first archive
+kr,2023-04,2023-05-01 23:00:00+00:00,0.2,CPI (MoM),xau/2023.csv,first archive
+kr,2023-05,2023-06-01 23:00:00+00:00,0.3,CPI (MoM),xau/2023.csv,first archive
+kr,2023-06,2023-07-03 23:00:00+00:00,0,CPI (MoM),xau/2023.csv,first archive
+kr,2023-07,2023-08-01 23:00:00+00:00,0.1,CPI (MoM),xau/2023.csv,first archive
+kr,2023-08,2023-09-04 23:00:00+00:00,1,CPI (MoM),xau/2023.csv,first archive
+kr,2023-09,2023-10-04 23:00:00+00:00,0.6,CPI (MoM),xau/2023.csv,first archive
+kr,2023-10,2023-11-01 23:00:00+00:00,0.3,CPI (MoM),xau/2023.csv,first archive
+kr,2023-11,2023-12-04 23:00:00+00:00,-0.6,CPI (MoM),xau/2023.csv,first archive
+kr,2023-12,2023-12-28 23:00:00+00:00,0,CPI (MoM),xau/2023.csv,first archive
+kr,2024-01,2024-02-01 23:00:00+00:00,0.4,CPI (MoM),xau/2024.csv,first archive
+kr,2024-02,2024-03-05 23:00:00+00:00,0.5,CPI (MoM),xau/2024.csv,first archive
+kr,2024-03,2024-04-01 23:00:00+00:00,0.1,CPI (MoM),xau/2024.csv,first archive
+kr,2024-04,2024-05-01 23:00:00+00:00,0,CPI (MoM),xau/2024.csv,first archive
+kr,2024-05,2024-06-03 23:00:00+00:00,0.1,CPI (MoM),xau/2024.csv,first archive
+kr,2024-06,2024-07-01 23:00:00+00:00,-0.2,CPI (MoM),xau/2024.csv,first archive
+kr,2024-07,2024-08-01 23:00:00+00:00,0.3,CPI (MoM),xau/2024.csv,first archive
+kr,2024-08,2024-09-02 23:00:00+00:00,0.4,CPI (MoM),xau/2024.csv,first archive
+kr,2024-09,2024-10-01 23:00:00+00:00,0.1,CPI (MoM),xau/2024.csv,first archive
+kr,2024-10,2024-11-04 23:00:00+00:00,0,CPI (MoM),xau/2024.csv,first archive
+kr,2024-11,2024-12-02 23:00:00+00:00,-0.3,CPI (MoM),xau/2024.csv,first archive
+kr,2024-12,2024-12-30 23:00:00+00:00,0.4,CPI (MoM),xau/2024.csv,first archive
+kr,2025-01,2025-02-04 23:00:00+00:00,0.7,CPI (MoM),xau/2025.csv,first archive
+kr,2025-02,2025-03-05 23:00:00+00:00,0.3,CPI (MoM),xau/2025.csv,first archive
+kr,2025-03,2025-04-01 23:00:00+00:00,0.2,CPI (MoM),xau/2025.csv,first archive
+kr,2025-04,2025-05-01 23:00:00+00:00,0.1,CPI (MoM),xau/2025.csv,first archive
+kr,2025-05,2025-06-03 23:00:00+00:00,-0.1,CPI (MoM),xau/2025.csv,first archive
+kr,2025-06,2025-07-01 23:00:00+00:00,0,CPI (MoM),xau/2025.csv,first archive
+kr,2025-07,2025-08-04 23:00:00+00:00,0.2,CPI (MoM),xau/2025.csv,first archive
+kr,2025-08,2025-09-01 23:00:00+00:00,-0.1,CPI (MoM),xau/2025.csv,first archive
+kr,2025-09,2025-10-01 23:00:00+00:00,0.5,CPI (MoM),xau/2025.csv,first archive
+kr,2025-10,2025-11-03 23:00:00+00:00,0.3,CPI (MoM),xau/2025.csv,first archive
+kr,2025-11,2025-12-01 23:00:00+00:00,-0.2,CPI (MoM),xau/2025.csv,first archive
+kr,2025-12,2025-12-30 23:00:00+00:00,0.3,CPI (MoM),xau/2025.csv,first archive
+kr,2026-01,2026-02-02 23:00:00+00:00,0.4,CPI (MoM),xau/2026.csv,first archive
+kr,2026-02,2026-03-05 23:00:00+00:00,0.3,CPI (MoM),xau/2026.csv,first archive
+kr,2026-03,2026-04-01 23:00:00+00:00,0.3,CPI (MoM),xau/2026.csv,first archive
+kr,2026-04,2026-05-05 23:00:00+00:00,0.5,CPI (MoM),xau/2026.csv,first archive
+kr,2026-05,2026-06-01 23:00:00+00:00,0.5,CPI (MoM),xau/2026.csv,first archive
+kr,2026-06,2026-07-01 23:00:00+00:00,0.1,CPI (MoM),xau/2026.csv,first archive
+ph,2014-03,2014-04-04 01:00:00+00:00,-0.1,CPI (MoM),xau/2014.csv,first archive
+ph,2014-04,2014-05-06 01:00:00+00:00,0.4,CPI (MoM),xau/2014.csv,first archive
+ph,2014-05,2014-06-05 01:00:00+00:00,0.5,CPI (MoM),xau/2014.csv,first archive
+ph,2014-06,2014-07-04 01:00:00+00:00,0.4,CPI (MoM),xau/2014.csv,first archive
+ph,2014-07,2014-08-05 01:00:00+00:00,0.6,CPI (MoM),xau/2014.csv,first archive
+ph,2014-08,2014-09-05 01:00:00+00:00,0.3,CPI (MoM),xau/2014.csv,first archive
+ph,2014-09,2014-10-08 01:00:00+00:00,0.1,CPI (MoM),xau/2014.csv,first archive
+ph,2014-10,2014-11-05 01:00:00+00:00,0.1,CPI (MoM),xau/2014.csv,first archive
+ph,2014-11,2014-12-05 01:00:00+00:00,-0.1,CPI (MoM),xau/2014.csv,first archive
+ph,2014-12,2015-01-06 01:00:00+00:00,-0.2,CPI (MoM),xau/2015.csv,first archive
+ph,2015-01,2015-02-05 01:00:00+00:00,0.4,CPI (MoM),xau/2015.csv,first archive
+ph,2015-02,2015-03-05 01:00:00+00:00,0.1,CPI (MoM),xau/2015.csv,first archive
+ph,2015-03,2015-04-07 01:00:00+00:00,-0.1,CPI (MoM),xau/2015.csv,first archive
+ph,2015-04,2015-05-05 01:00:00+00:00,0.2,CPI (MoM),xau/2015.csv,first archive
+ph,2015-05,2015-06-05 01:00:00+00:00,-0.1,CPI (MoM),xau/2015.csv,first archive
+ph,2015-06,2015-07-07 01:00:00+00:00,0.1,CPI (MoM),xau/2015.csv,first archive
+ph,2015-07,2015-08-05 01:00:00+00:00,0.1,CPI (MoM),xau/2015.csv,first archive
+ph,2015-08,2015-09-04 01:00:00+00:00,0.1,CPI (MoM),xau/2015.csv,first archive
+ph,2015-09,2015-10-06 01:00:00+00:00,-0.2,CPI (MoM),xau/2015.csv,first archive
+ph,2015-10,2015-11-05 01:00:00+00:00,0.1,CPI (MoM),xau/2015.csv,first archive
+ph,2015-11,2015-12-04 01:00:00+00:00,0.5,CPI (MoM),xau/2015.csv,first archive
+ph,2015-12,2016-01-05 01:00:00+00:00,0.2,CPI (MoM),xau/2016.csv,first archive
+ph,2016-01,2016-02-05 01:00:00+00:00,0.2,CPI (MoM),xau/2016.csv,first archive
+ph,2016-02,2016-03-04 01:00:00+00:00,-0.3,CPI (MoM),xau/2016.csv,first archive
+ph,2016-03,2016-04-05 01:00:00+00:00,0.1,CPI (MoM),xau/2016.csv,first archive
+ph,2016-04,2016-05-05 01:00:00+00:00,0.2,CPI (MoM),xau/2016.csv,first archive
+ph,2016-05,2016-06-07 01:00:00+00:00,0.3,CPI (MoM),xau/2016.csv,first archive
+ph,2016-06,2016-07-05 01:00:00+00:00,0.4,CPI (MoM),xau/2016.csv,first archive
+ph,2016-07,2016-08-05 01:00:00+00:00,0.1,CPI (MoM),xau/2016.csv,first archive
+ph,2016-08,2016-09-06 01:00:00+00:00,0.1,CPI (MoM),xau/2016.csv,first archive
+ph,2016-09,2016-10-05 01:00:00+00:00,0.2,CPI (MoM),xau/2016.csv,first archive
+ph,2016-10,2016-11-04 01:00:00+00:00,0.2,CPI (MoM),xau/2016.csv,first archive
+ph,2016-11,2016-12-06 01:00:00+00:00,0.6,CPI (MoM),xau/2016.csv,first archive
+ph,2016-12,2017-01-05 01:00:00+00:00,0.3,CPI (MoM),xau/2017.csv,first archive
+ph,2017-01,2017-02-07 01:00:00+00:00,0.3,CPI (MoM),xau/2017.csv,first archive
+ph,2017-02,2017-03-07 02:00:00+00:00,0.3,CPI (MoM),xau/2017.csv,first archive
+ph,2017-03,2017-04-05 01:00:00+00:00,0.2,CPI (MoM),xau/2017.csv,first archive
+ph,2017-04,2017-05-05 01:00:00+00:00,0.2,CPI (MoM),xau/2017.csv,first archive
+ph,2017-05,2017-06-06 01:00:00+00:00,0.1,CPI (MoM),xau/2017.csv,first archive
+ph,2017-06,2017-07-05 01:00:00+00:00,0.1,CPI (MoM),xau/2017.csv,first archive
+ph,2017-07,2017-08-04 01:00:00+00:00,0.3,CPI (MoM),xau/2017.csv,first archive
+ph,2017-08,2017-09-05 01:00:00+00:00,0.3,CPI (MoM),xau/2017.csv,first archive
+ph,2017-09,2017-10-05 01:00:00+00:00,0.5,CPI (MoM),xau/2017.csv,first archive
+ph,2017-10,2017-11-07 01:00:00+00:00,0.3,CPI (MoM),xau/2017.csv,first archive
+ph,2017-11,2017-12-05 01:00:00+00:00,0.5,CPI (MoM),xau/2017.csv,first archive
+ph,2017-12,2018-01-05 01:00:00+00:00,0.3,CPI (MoM),xau/2018.csv,first archive
+ph,2018-01,2018-02-06 01:00:00+00:00,1,CPI (MoM),xau/2018.csv,first archive
+ph,2018-02,2018-03-06 01:00:00+00:00,0.8,CPI (MoM),xau/2018.csv,first archive
+ph,2018-03,2018-04-05 01:00:00+00:00,0.5,CPI (MoM),xau/2018.csv,first archive
+ph,2018-04,2018-05-04 01:00:00+00:00,0.5,CPI (MoM),xau/2018.csv,first archive
+ph,2018-05,2018-06-05 01:00:00+00:00,0,CPI (MoM),xau/2018.csv,first archive
+ph,2018-06,2018-07-05 01:00:00+00:00,0.6,CPI (MoM),xau/2018.csv,first archive
+ph,2018-07,2018-08-07 01:00:00+00:00,0.5,CPI (MoM),xau/2018.csv,first archive
+ph,2018-08,2018-09-05 01:00:00+00:00,0.9,CPI (MoM),xau/2018.csv,first archive
+ph,2018-09,2018-10-05 01:00:00+00:00,0.8,CPI (MoM),xau/2018.csv,first archive
+ph,2018-10,2018-11-06 01:00:00+00:00,0.3,CPI (MoM),xau/2018.csv,first archive
+ph,2018-11,2018-12-05 01:00:00+00:00,-0.2,CPI (MoM),xau/2018.csv,first archive
+ph,2018-12,2019-01-04 01:00:00+00:00,-0.6,CPI (MoM),xau/2019.csv,first archive
+ph,2019-01,2019-02-05 01:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+ph,2019-02,2019-03-05 01:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+ph,2019-03,2019-04-05 01:00:00+00:00,0,CPI (MoM),xau/2019.csv,first archive
+ph,2019-04,2019-05-07 01:00:00+00:00,0.3,CPI (MoM),xau/2019.csv,first archive
+ph,2019-05,2019-06-05 01:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+ph,2019-06,2019-07-05 01:00:00+00:00,-0.5,CPI (MoM),xau/2019.csv,first archive
+ph,2019-07,2019-08-06 01:00:00+00:00,-0.3,CPI (MoM),xau/2019.csv,first archive
+ph,2019-08,2019-09-05 01:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+ph,2019-09,2019-10-04 01:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+ph,2019-10,2019-11-05 01:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+ph,2019-11,2019-12-05 01:00:00+00:00,0.2,CPI (MoM),xau/2019.csv,first archive
+ph,2019-12,2020-01-07 01:00:00+00:00,0.7,CPI (MoM),xau/2020.csv,first archive
+ph,2020-01,2020-02-05 01:00:00+00:00,0.6,CPI (MoM),xau/2020.csv,first archive
+ph,2020-02,2020-03-05 01:00:00+00:00,-0.2,CPI (MoM),xau/2020.csv,first archive
+ph,2020-03,2020-04-07 01:00:00+00:00,-0.1,CPI (MoM),xau/2020.csv,first archive
+ph,2020-04,2020-05-05 01:00:00+00:00,-0.1,CPI (MoM),xau/2020.csv,first archive
+ph,2020-05,2020-06-05 01:00:00+00:00,0.1,CPI (MoM),xau/2020.csv,first archive
+ph,2020-06,2020-07-07 01:00:00+00:00,0.5,CPI (MoM),xau/2020.csv,first archive
+ph,2020-07,2020-08-05 01:00:00+00:00,0.2,CPI (MoM),xau/2020.csv,first archive
+ph,2020-08,2020-09-04 01:00:00+00:00,-0.2,CPI (MoM),xau/2020.csv,first archive
+ph,2020-09,2020-10-06 01:00:00+00:00,0.1,CPI (MoM),xau/2020.csv,first archive
+ph,2020-10,2020-11-05 01:00:00+00:00,0.3,CPI (MoM),xau/2020.csv,first archive
+ph,2020-11,2020-12-04 01:00:00+00:00,1.1,CPI (MoM),xau/2020.csv,first archive
+ph,2020-12,2021-01-05 01:00:00+00:00,0.9,CPI (MoM),xau/2021.csv,first archive
+ph,2021-01,2021-02-05 01:00:00+00:00,1.3,CPI (MoM),xau/2021.csv,first archive
+ph,2021-02,2021-03-05 01:00:00+00:00,0.2,CPI (MoM),xau/2021.csv,first archive
+ph,2021-03,2021-04-06 01:00:00+00:00,-0.2,CPI (MoM),xau/2021.csv,first archive
+ph,2021-04,2021-05-05 01:00:00+00:00,-0.1,CPI (MoM),xau/2021.csv,first archive
+ph,2021-05,2021-06-04 01:00:00+00:00,0.1,CPI (MoM),xau/2021.csv,first archive
+ph,2021-06,2021-07-06 01:00:00+00:00,0.1,CPI (MoM),xau/2021.csv,first archive
+ph,2021-07,2021-08-05 01:00:00+00:00,0.4,CPI (MoM),xau/2021.csv,first archive
+ph,2021-08,2021-09-07 01:00:00+00:00,0.6,CPI (MoM),xau/2021.csv,first archive
+ph,2021-09,2021-10-05 01:00:00+00:00,0,CPI (MoM),xau/2021.csv,first archive
+ph,2021-10,2021-11-05 01:00:00+00:00,0.2,CPI (MoM),xau/2021.csv,first archive
+ph,2021-11,2021-12-07 01:00:00+00:00,0.7,CPI (MoM),xau/2021.csv,first archive
+ph,2021-12,2022-01-05 01:00:00+00:00,0.3,CPI (MoM),xau/2022.csv,first archive
+ph,2022-01,2022-02-04 01:00:00+00:00,1,CPI (MoM),xau/2022.csv,first archive
+ph,2022-02,2022-03-04 01:00:00+00:00,0.1,CPI (MoM),xau/2022.csv,first archive
+ph,2022-03,2022-04-05 01:00:00+00:00,0.6,CPI (MoM),xau/2022.csv,first archive
+ph,2022-04,2022-05-05 01:00:00+00:00,0.8,CPI (MoM),xau/2022.csv,first archive
+ph,2022-05,2022-06-07 01:00:00+00:00,0.4,CPI (MoM),xau/2022.csv,first archive
+ph,2022-06,2022-07-05 01:00:00+00:00,0.9,CPI (MoM),xau/2022.csv,first archive
+ph,2022-07,2022-08-05 01:00:00+00:00,0.8,CPI (MoM),xau/2022.csv,first archive
+ph,2022-08,2022-09-06 01:00:00+00:00,0.4,CPI (MoM),xau/2022.csv,first archive
+ph,2022-09,2022-10-05 01:00:00+00:00,0.4,CPI (MoM),xau/2022.csv,first archive
+ph,2022-10,2022-11-04 01:00:00+00:00,0.9,CPI (MoM),xau/2022.csv,first archive
+ph,2022-11,2022-12-06 01:00:00+00:00,0.9,CPI (MoM),xau/2022.csv,first archive
+ph,2022-12,2023-01-05 01:00:00+00:00,0.3,CPI (MoM),xau/2023.csv,first archive
+ph,2023-01,2023-02-07 01:00:00+00:00,1.7,CPI (MoM),xau/2023.csv,first archive
+ph,2023-02,2023-03-07 01:00:00+00:00,0,CPI (MoM),xau/2023.csv,first archive
+ph,2023-03,2023-04-05 01:00:00+00:00,-0.2,CPI (MoM),xau/2023.csv,first archive
+ph,2023-04,2023-05-05 01:00:00+00:00,-0.2,CPI (MoM),xau/2023.csv,first archive
+ph,2023-05,2023-06-06 01:00:00+00:00,0,CPI (MoM),xau/2023.csv,first archive
+ph,2023-06,2023-07-05 01:00:00+00:00,0.2,CPI (MoM),xau/2023.csv,first archive
+ph,2023-07,2023-08-04 01:00:00+00:00,0,CPI (MoM),xau/2023.csv,first archive
+ph,2023-08,2023-09-05 01:00:00+00:00,1.1,CPI (MoM),xau/2023.csv,first archive
+ph,2023-09,2023-10-05 01:00:00+00:00,1.1,CPI (MoM),xau/2023.csv,first archive
+ph,2023-10,2023-11-07 01:00:00+00:00,-0.2,CPI (MoM),xau/2023.csv,first archive
+ph,2023-11,2023-12-05 01:00:00+00:00,0.2,CPI (MoM),xau/2023.csv,first archive
+ph,2023-12,2024-01-05 01:00:00+00:00,0.2,CPI (MoM),xau/2024.csv,first archive
+ph,2024-01,2024-02-06 01:00:00+00:00,0.6,CPI (MoM),xau/2024.csv,first archive
+ph,2024-02,2024-03-05 01:00:00+00:00,0.6,CPI (MoM),xau/2024.csv,first archive
+ph,2024-03,2024-04-05 01:00:00+00:00,0.1,CPI (MoM),xau/2024.csv,first archive
+ph,2024-04,2024-05-07 01:00:00+00:00,-0.1,CPI (MoM),xau/2024.csv,first archive
+ph,2024-05,2024-06-05 01:00:00+00:00,0.1,CPI (MoM),xau/2024.csv,first archive
+ph,2024-06,2024-07-05 01:00:00+00:00,0,CPI (MoM),xau/2024.csv,first archive
+ph,2024-07,2024-08-06 01:00:00+00:00,0.7,CPI (MoM),xau/2024.csv,first archive
+ph,2024-08,2024-09-05 01:00:00+00:00,0.1,CPI (MoM),xau/2024.csv,first archive
+ph,2024-09,2024-10-04 01:00:00+00:00,-0.2,CPI (MoM),xau/2024.csv,first archive
+ph,2024-10,2024-11-05 01:00:00+00:00,0.2,CPI (MoM),xau/2024.csv,first archive
+ph,2024-11,2024-12-05 01:00:00+00:00,0.4,CPI (MoM),xau/2024.csv,first archive
+ph,2024-12,2025-01-07 01:00:00+00:00,0.6,CPI (MoM),xau/2025.csv,first archive
+ph,2025-01,2025-02-05 01:00:00+00:00,0.5,CPI (MoM),xau/2025.csv,first archive
+ph,2025-02,2025-03-05 01:00:00+00:00,-0.2,CPI (MoM),xau/2025.csv,first archive
+ph,2025-03,2025-04-04 01:00:00+00:00,-0.2,CPI (MoM),xau/2025.csv,first archive
+ph,2025-04,2025-05-06 01:00:00+00:00,-0.4,CPI (MoM),xau/2025.csv,first archive
+ph,2025-05,2025-06-05 01:00:00+00:00,-0.1,CPI (MoM),xau/2025.csv,first archive
+ph,2025-06,2025-07-04 01:00:00+00:00,0.1,CPI (MoM),xau/2025.csv,first archive
+ph,2025-07,2025-08-05 01:00:00+00:00,0.3,CPI (MoM),xau/2025.csv,first archive
+ph,2025-08,2025-09-05 01:00:00+00:00,0.6,CPI (MoM),xau/2025.csv,first archive
+ph,2025-09,2025-10-07 01:00:00+00:00,0,CPI (MoM),xau/2025.csv,first archive
+ph,2025-10,2025-11-05 01:00:00+00:00,0.1,CPI (MoM),xau/2025.csv,first archive
+ph,2025-11,2025-12-05 01:00:00+00:00,0.2,CPI (MoM),xau/2025.csv,first archive
+ph,2025-12,2026-01-06 01:00:00+00:00,0.9,CPI (MoM),xau/2026.csv,first archive
+ph,2026-01,2026-02-05 01:00:00+00:00,0.8,CPI (MoM),xau/2026.csv,first archive
+ph,2026-02,2026-03-05 01:00:00+00:00,0.2,CPI (MoM),xau/2026.csv,first archive
+ph,2026-03,2026-04-07 01:00:00+00:00,1.4,CPI (MoM),xau/2026.csv,first archive
+ph,2026-04,2026-05-05 01:00:00+00:00,2.6,CPI (MoM),xau/2026.csv,first archive
+ph,2026-05,2026-06-05 01:00:00+00:00,-0.5,CPI (MoM),xau/2026.csv,first archive
+ph,2026-06,2026-07-07 01:00:00+00:00,-0.3,CPI (MoM),xau/2026.csv,first archive
+th,2012-04,2012-05-01 03:30:00+00:00,0.42,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2012-05,2012-06-01 06:30:00+00:00,0.39,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2012-06,2012-07-02 04:00:00+00:00,0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2012-07,2012-08-01 07:00:00+00:00,0.35,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2012-08,2012-09-03 07:15:00+00:00,0.4,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2012-09,2012-10-01 04:30:00+00:00,0.34,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2012-10,2012-11-01 04:15:00+00:00,0.13,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2012-11,2012-12-03 04:30:00+00:00,-0.35,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2012-12,2013-01-02 04:30:00+00:00,0.39,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-01,2013-02-01 04:30:00+00:00,0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-02,2013-03-01 04:15:00+00:00,0.21,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-03,2013-04-01 04:15:00+00:00,0.07,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-04,2013-05-01 04:00:00+00:00,0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-05,2013-06-03 04:00:00+00:00,0.24,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-06,2013-07-01 08:30:00+00:00,0.15,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-07,2013-08-01 07:00:00+00:00,0.1,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-08,2013-09-02 03:30:00+00:00,-0.01,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-09,2013-10-01 07:00:00+00:00,0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-10,2013-11-01 03:00:00+00:00,0.17,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-11,2013-12-02 07:00:00+00:00,0.09,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2013-12,2014-01-02 04:00:00+00:00,0.14,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-01,2014-02-03 04:30:00+00:00,0.42,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-02,2014-03-03 04:00:00+00:00,0.23,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-03,2014-04-01 04:00:00+00:00,0.22,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-04,2014-05-01 04:00:00+00:00,0.5,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-05,2014-06-02 04:00:00+00:00,0.4,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-06,2014-07-01 04:30:00+00:00,-0.1,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-07,2014-08-01 06:30:00+00:00,-0.08,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-08,2014-09-01 04:30:00+00:00,-0.08,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-09,2014-10-01 06:30:00+00:00,-0.17,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-10,2014-11-03 06:30:00+00:00,-0.1,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-11,2014-12-01 04:30:00+00:00,-0.12,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2014-12,2015-01-05 04:00:00+00:00,-0.5,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-01,2015-02-02 04:00:00+00:00,-0.59,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-02,2015-03-02 04:00:00+00:00,0.12,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-03,2015-04-01 04:30:00+00:00,0.17,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-04,2015-05-01 04:30:00+00:00,0.02,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-05,2015-06-02 04:00:00+00:00,0.17,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-06,2015-07-01 04:30:00+00:00,0.1,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-07,2015-08-03 04:00:00+00:00,-0.07,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-08,2015-09-01 03:30:00+00:00,-0.23,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-09,2015-10-01 03:30:00+00:00,-0.05,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-10,2015-11-02 04:30:00+00:00,0.2,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-11,2015-12-01 04:30:00+00:00,-0.32,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2015-12,2016-01-04 03:30:00+00:00,-0.39,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-01,2016-02-01 03:00:00+00:00,-0.26,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-02,2016-03-01 04:00:00+00:00,0.15,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-03,2016-04-01 03:30:00+00:00,0.21,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-04,2016-05-02 03:30:00+00:00,0.55,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-05,2016-06-01 06:30:00+00:00,0.56,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-06,2016-07-01 07:00:00+00:00,0.03,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-07,2016-08-01 03:30:00+00:00,-0.35,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-08,2016-09-01 03:30:00+00:00,-0.04,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-09,2016-10-03 04:00:00+00:00,0.04,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-10,2016-11-01 03:30:00+00:00,0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-11,2016-12-01 04:00:00+00:00,-0.06,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2016-12,2017-01-04 04:00:00+00:00,0.13,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-01,2017-02-01 04:00:00+00:00,0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-02,2017-03-01 04:00:00+00:00,0.04,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-03,2017-04-03 04:00:00+00:00,-0.46,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-04,2017-05-01 04:00:00+00:00,0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-05,2017-06-01 04:00:00+00:00,0.15,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-06,2017-07-03 04:00:00+00:00,0.02,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-07,2017-08-01 07:00:00+00:00,-0.13,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-08,2017-09-01 04:00:00+00:00,0.11,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-09,2017-10-02 04:00:00+00:00,0.58,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-10,2017-11-01 04:00:00+00:00,0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-11,2017-12-01 04:00:00+00:00,0.07,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2017-12,2018-01-03 04:00:00+00:00,-0.08,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-01,2018-02-01 07:30:00+00:00,0.07,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-02,2018-03-02 04:00:00+00:00,-0.23,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-03,2018-04-02 02:00:00+00:00,-0.09,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-04,2018-05-01 04:00:00+00:00,0.45,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-05,2018-06-01 04:00:00+00:00,0.56,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-06,2018-07-02 04:00:00+00:00,-0.09,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-07,2018-08-01 04:30:00+00:00,-0.05,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-08,2018-09-03 04:00:00+00:00,0.26,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-09,2018-10-01 04:00:00+00:00,0.29,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-10,2018-11-01 04:00:00+00:00,0.06,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-11,2018-12-03 04:00:00+00:00,-0.22,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2018-12,2019-01-02 03:30:00+00:00,-0.65,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-01,2019-02-01 04:00:00+00:00,-0.02,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-02,2019-03-01 04:00:00+00:00,0.24,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-03,2019-04-01 04:00:00+00:00,0.41,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-04,2019-05-01 04:00:00+00:00,0.44,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-05,2019-06-04 03:30:00+00:00,0.48,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-06,2019-07-01 03:00:00+00:00,-0.36,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-07,2019-08-01 04:00:00+00:00,0.06,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-08,2019-09-02 04:00:00+00:00,-0.19,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-09,2019-10-01 03:30:00+00:00,0.1,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-10,2019-11-01 04:00:00+00:00,-0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-11,2019-12-02 04:00:00+00:00,-0.13,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2019-12,2020-01-02 03:30:00+00:00,0.01,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-01,2020-02-06 03:30:00+00:00,0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-02,2020-03-05 03:30:00+00:00,-0.08,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-03,2020-04-07 03:30:00+00:00,-0.86,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-04,2020-05-05 03:30:00+00:00,-2.03,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-05,2020-06-04 04:00:00+00:00,0.01,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-06,2020-07-03 03:35:00+00:00,1.56,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-07,2020-08-06 04:00:00+00:00,0.66,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-08,2020-09-03 03:30:00+00:00,0.29,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-09,2020-10-05 04:00:00+00:00,-0.11,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-10,2020-11-05 04:00:00+00:00,0.05,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-11,2020-12-04 03:35:00+00:00,-0.04,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2020-12,2021-01-05 04:00:00+00:00,0.15,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-01,2021-02-05 03:30:00+00:00,0.09,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-02,2021-03-05 03:30:00+00:00,-0.91,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-03,2021-04-05 17:05:00+00:00,0.23,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-04,2021-05-05 10:55:00+00:00,1.38,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-05,2021-06-04 03:35:00+00:00,-0.93,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-06,2021-07-05 03:30:00+00:00,0.38,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-07,2021-08-05 03:30:00+00:00,-0.12,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-08,2021-09-06 03:30:00+00:00,-0.18,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-09,2021-10-05 04:00:00+00:00,1.59,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-10,2021-11-05 08:00:00+00:00,0.74,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-11,2021-12-03 04:00:00+00:00,0.28,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2021-12,2022-01-05 04:00:00+00:00,-0.38,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-01,2022-02-04 03:30:00+00:00,1.13,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-02,2022-03-04 04:00:00+00:00,1.06,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-03,2022-04-05 03:30:00+00:00,0.66,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-04,2022-05-05 04:00:00+00:00,0.34,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-05,2022-06-06 04:00:00+00:00,1.4,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-06,2022-07-05 02:00:00+00:00,0.9,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-07,2022-08-05 02:30:00+00:00,-0.16,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-08,2022-09-05 03:00:00+00:00,0.05,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-09,2022-10-05 03:30:00+00:00,0.22,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-11,2022-12-07 03:30:00+00:00,-0.13,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2022-12,2023-01-05 04:00:00+00:00,-0.06,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-01,2023-02-06 03:30:00+00:00,0.3,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-02,2023-03-07 03:30:00+00:00,-0.12,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-03,2023-04-05 03:30:00+00:00,-0.27,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-04,2023-05-03 03:30:00+00:00,0.19,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-05,2023-06-06 03:30:00+00:00,-0.71,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-06,2023-07-05 03:30:00+00:00,0.6,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-07,2023-08-07 02:30:00+00:00,-0.01,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-08,2023-09-05 03:30:00+00:00,0.55,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-09,2023-10-05 03:30:00+00:00,-0.36,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-10,2023-11-06 03:30:00+00:00,-0.28,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-11,2023-12-07 03:00:00+00:00,-0.25,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2023-12,2024-01-05 03:30:00+00:00,-0.46,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-01,2024-02-05 03:30:00+00:00,0.02,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-02,2024-03-05 03:30:00+00:00,0.22,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-03,2024-04-05 03:30:00+00:00,0.03,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-04,2024-05-03 03:30:00+00:00,0.85,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-05,2024-06-07 03:30:00+00:00,0.63,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-06,2024-07-05 06:30:00+00:00,-0.31,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-07,2024-08-07 03:00:00+00:00,0.19,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-08,2024-09-05 03:30:00+00:00,0.07,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-09,2024-10-07 03:30:00+00:00,-0.1,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-10,2024-11-06 03:30:00+00:00,-0.06,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-11,2024-12-04 04:00:00+00:00,-0.13,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2024-12,2025-01-06 03:30:00+00:00,-0.18,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-01,2025-02-06 03:30:00+00:00,0.1,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-02,2025-03-07 06:30:00+00:00,-0.02,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-03,2025-04-04 03:30:00+00:00,-0.2,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-04,2025-05-06 03:00:00+00:00,-0.21,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-05,2025-06-06 06:30:00+00:00,0.26,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-06,2025-07-07 03:30:00+00:00,0.02,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-07,2025-08-06 03:30:00+00:00,-0.27,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-08,2025-09-04 06:30:00+00:00,-0.01,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-09,2025-10-06 03:30:00+00:00,-0.03,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-10,2025-11-05 03:30:00+00:00,-0.11,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-11,2025-12-03 03:00:00+00:00,0.15,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2025-12,2026-01-07 03:30:00+00:00,0.04,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-01,2026-02-05 03:30:00+00:00,-0.28,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-02,2026-03-05 03:30:00+00:00,-0.24,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-03,2026-04-07 03:30:00+00:00,0.6,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-04,2026-05-06 03:30:00+00:00,2.75,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-05,2026-06-05 03:30:00+00:00,0.17,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-06,2026-07-06 03:30:00+00:00,-0.34,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-07,2026-08-05 03:30:00+00:00,-0.73,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-08,2026-09-07 03:30:00+00:00,0.56,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-09,2026-10-06 03:30:00+00:00,0.25,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-10,2026-11-06 03:30:00+00:00,0.94,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"
+th,2026-11,2026-12-04 03:30:00+00:00,-0.6,TPSO all items m/m,tpso_cpi.csv,"revised, annual release time proxy"

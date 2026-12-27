@@ -1,5 +1,5 @@
 file,provider,snapshot_utc_or_bound,url,sha256
-ff.csv,FF,downloaded 2026-12-27,https://raw.githubusercontent.com/amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv,bd1ae1c482d5c1af28693b30f338bda4fdcdb89b81909bf4ac1b73e86eeab9f5
+ff.csv,FF,2026-12-05T08:13:12Z,https://raw.githubusercontent.com/amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv,bd1ae1c482d5c1af28693b30f338bda4fdcdb89b81909bf4ac1b73e86eeab9f5
 invest.csv,INV,2025-08-16 export,https://raw.githubusercontent.com/omarbesbes/Economic-Calendar-Scraper-Investing.com/6e6b463ef1b3db163203d3d8ea08e0676de7f8ff/complete_direct_js_scraper_139237_events_20250816_174328.csv,e13d1480f2a855b9c823c0854e08f06edfdc5799456237be22d0924fec9741af
 tv.csv,TV,2026-12-26T04:38:40Z,git:7347b50e9ea982b251341c058608c93cbc1b2d0a:us_surveys/nonus_calendar_tradingview_20261226.csv,dfaea09cc501479a96d4c908cb94781d0a1bf954e4d426eff971d3de22437831
 next.json,ND,2026-12-26T22:23:11Z,https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/27ae15cfd53de3c55c4580bcce9f0a95d9c61db7/nextdays.json,24a97c3a4a3a02a1f9dc76325c32bfeb178d8b6e3655c171bc994cb6a978cbff
@@ -242,3 +242,5 @@ snap/ob-2026-05-29T13_30_00Z,ob,2026-05-29T13:00:25Z,https://raw.githubuserconte
 snap/ob-2026-05-30T09_00_00Z,ob,2026-05-30T08:00:25Z,https://raw.githubusercontent.com/obeya/economic_calendar/5e2ac10a7849e6bce0e024bca9f2226e65d5e57d/economic_ea.ics,7202600a0924909636b29f96e74d8b23069bdf7ec32805b99e695c551bb38cef
 snap/ob-2026-06-02T08_59_00Z,ob,2026-06-02T08:00:25Z,https://raw.githubusercontent.com/obeya/economic_calendar/2d787b931632a19b2ec3c7e781524fa04c848738/economic_ea.ics,9d5070fd925be3a7859fae211c9e86eacaa07bdd7c3182b0e5623e86ee6a76bd
 snap/ob-2026-06-02T19_00_00Z,ob,2026-06-02T18:00:24Z,https://raw.githubusercontent.com/obeya/economic_calendar/350b365b5f4cd18d8a7d508befedd7f988485969/economic_ea.ics,09bebb1d8a220db7bde2e55d3fa67f4eafb480b0aad9fa71d43479cb293cbb26
+tpso_cpi.csv,TPSO mirror,2026-12-26T03:17:41Z,https://raw.githubusercontent.com/Allisterh/thai-inflation-oil-shock-model/7016dc4dda0e51e62a44f63ea8bae9b3904023dd/data/cache/tpso_cpi_long.csv,c55ed4621c50382bcc025c205fad8c7dd06937b62b0ce0d689c7281936cef87d
+philly.xlsx,Philadelphia Fed,2026-12-26 download,git:7347b50e9ea982b251341c058608c93cbc1b2d0a:us_surveys/philly_realtime_payrolls.xlsx,2c12e798f5665982d7eccdb180aee3d73b77f95e1d4c642abc542ea35898b519

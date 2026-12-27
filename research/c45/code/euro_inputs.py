@@ -46,6 +46,7 @@ def prepare(fetch, accept_new):
         if not f.exists():
             if not fetch:
                 raise FileNotFoundError(f"{f}. Fetch inputs first with --fetch")
+            f.parent.mkdir(parents=True, exist_ok=True)
             if key == "TV":
                 body = subprocess.check_output(
                     ["git", "show", row.git_sha + ":us_surveys/nonus_calendar_tradingview_20261226.csv"],
@@ -116,6 +117,42 @@ def monthly(values, name, unit, source_id, vintage, *, days=24, delay=1, delta=F
                        unit, now, old, value, "change" if delta else "pct", src])
 
 
+def snapshot_pump():
+    """Dated workbook captures between the last individual issue and the live file."""
+    basket = ("DE", "ES", "FR", "IT")
+    fuels = ("euro95", "diesel")
+    for key in ("WOB25", "WOB10", "WOB11"):
+        capture = utc(SOURCES.loc[key, "source_date"]).tz_localize(None)
+        p = capture.to_period("M")
+        pairs = {}
+        if key == "WOB25":
+            book = pd.read_excel(source(key), sheet_name="Prices with taxes",
+                                 skiprows=[1, 2], nrows=10, index_col=0)
+            for country in basket:
+                for fuel in fuels:
+                    pairs[country, fuel] = book[f"{country}_price_with_tax_{fuel}"]
+        else:
+            with tarfile.open(source(key)) as archive:
+                for member in archive:
+                    m = re.search(r"/web/public/data/history/(DE|ES|FR|IT)\.json$", member.name)
+                    if not m:
+                        continue
+                    item = json.load(archive.extractfile(member))
+                    assert item["country"] == m[1]
+                    for fuel in fuels:
+                        pair = item["series"][fuel]
+                        pairs[m[1], fuel] = pd.Series(pair["gross"], index=pd.to_datetime(pair["dates"]))
+        rates = pd.DataFrame(pairs).div(1000).sort_index()
+        weeks = pd.date_range((p-1).start_time, p.start_time+13*DAY, freq="W-MON")
+        panel = rates.reindex(weeks)
+        assert panel.shape[1] == 8 and panel.notna().all().all()
+        stamps = pd.Series(capture, index=weeks)
+        for name, data, grade in [("es_pump_first", panel["ES"], "bound"),
+                                  ("ea_pump_first", panel, "proxy")]:
+            monthly(data.mean(axis=1), name, "EUR/l", key, grade, days=14, delay=10,
+                    min_current=1, min_previous=3, first_dates=stamps)
+
+
 def pump():
     """EC Weekly Oil Bulletin with duty. Country issues and the current workbook stay apart."""
     d = pd.read_csv(source("WOB"), parse_dates=["date"])
@@ -147,6 +184,7 @@ def pump():
             CHECKS.append(["ES weekly pump", "WOB vs individual issues", len(matched),
                            int((difference > .0005 + 1e-10).sum()), "differences > 0.0005 EUR/l",
                            difference.max()])
+    snapshot_pump()
     # The contemporaneous Saturday workbook predates the release. Use the
     # identical geographic basket and cut for this live observation only.
     live = pd.read_csv(source("WOBD"), parse_dates=["date"])
@@ -161,6 +199,38 @@ def pump():
         if t in h.index:
             PRICES.append([str(t.date()), r.bulletin, r.url, r.download_date,
                            "bulk" if t < pd.Timestamp("2023-04-28") else "weekly"])
+
+
+def original_hours(prices):
+    """Check each Ember hour against archived pre-2023 OMIE auction files."""
+    originals, corrections = {}, {}
+    with tarfile.open(source("OM18")) as archive:
+        for member in archive:
+            match = re.search(r"/data/\d{4}/marginalpdbc_(\d{8})\.([12])$", member.name)
+            if not match or match[1] >= "20230101":
+                continue
+            day = pd.Timestamp(match[1])
+            lines = archive.extractfile(member).read().decode().strip().splitlines()
+            assert lines[0] == "MARGINALPDBC;" and lines[-1].startswith("*")
+            rows = [line.split(";") for line in lines[1:-1]]
+            length = ((day + DAY).tz_localize("Europe/Madrid") -
+                      day.tz_localize("Europe/Madrid")) / pd.Timedelta(hours=1)
+            assert len(rows) == length
+            assert all(pd.Timestamp(*map(int, row[:3])) == day for row in rows)
+            assert [int(row[3]) for row in rows] == list(range(1, len(rows) + 1))
+            series = originals if match[2] == "1" else corrections
+            assert day not in series
+            series[day] = [float(row[5]) for row in rows]
+    # A later copy can coexist with the original. Keep the original when present.
+    both = {**corrections, **originals}
+    assert sorted(both) == list(pd.date_range("2018-01-01", "2022-12-31"))
+    replay = np.concatenate([both[day] for day in sorted(both)])
+    observed = prices.tz_convert("Europe/Madrid").sort_index().loc["2018":"2022"]
+    difference = np.abs(replay - observed.to_numpy())
+    CHECKS.append(["ES hourly spot", "Ember vs 2018–22 OMIE files", len(difference),
+                   int((difference > 0).sum()), "different Spanish prices", difference.max()])
+    assert difference.max() == 0
+    return {day.to_period("M") for day in corrections.keys() - originals.keys()}
 
 
 def spanish_power():
@@ -190,7 +260,7 @@ def spanish_power():
     expected = ((historic.index + DAY).tz_localize("Europe/Madrid")
                 - historic.index.tz_localize("Europe/Madrid")) / pd.Timedelta(hours=1)
     historic = historic.loc[historic["count"] == expected]
-    omie, replacements = [], set()
+    omie, replacements = [], original_hours(e.set_index(stamp)["Price (EUR/MWhe)"])
     with tarfile.open(source("OM")) as archive:
         for member in archive:
             match = re.search(r"/data/marginalpdbc_(\d{8})\.([12])$", member.name)
@@ -216,7 +286,7 @@ def spanish_power():
                    int((overlap > .01).sum()), "differences > EUR 0.01/MWh", overlap.max()])
     both = pd.concat([historic.loc[:"2022-12"], omie])
     def vintage(p):
-        if p <= pd.Period("2023-01") or p in replacements or p - 1 in replacements:
+        if p <= pd.Period("2018-01") or p in replacements or p - 1 in replacements:
             return "revised"
         return "bound"
     def provenance(p):
@@ -224,7 +294,11 @@ def spanish_power():
             return f"MB{p.year - 1}+MB{p.year}" if p.month <= 2 else f"MB{p.year}"
         if p == pd.Period("2015-01") or p == pd.Period("2015-02"):
             return "MB2014+MB2015+EM"
-        return "EM" if p.year <= 2022 else ("EM+OM" if str(p) == "2023-01" else "OM")
+        if p.year < 2018:
+            return "EM"
+        if p.year <= 2022:
+            return "EM+OM18"
+        return "EM+OM18+OM" if str(p) == "2023-01" else "OM"
     monthly(both["mean"], "es_spot", "EUR/MWh", provenance, vintage, delta=True,
             weight=both["count"])
 
@@ -238,13 +312,33 @@ def market_inputs():
     dt = pd.to_datetime(ttf["timestamp"], unit="s", utc=True)
     day = dt.tz_convert("America/New_York").tz_localize(None).normalize()
     quote = pd.Series(ttf["indicators"]["quote"][0]["close"], index=day)
-    monthly(quote, "ea_gas", "EUR/MWh", "TTF", "proxy")
+    old = pd.read_csv(source("TFM"), parse_dates=["Date"]).drop_duplicates()
+    assert old.ticker.eq("TFMBMc1").all() and old.Date.is_unique
+    old = old.set_index("Date").CLOSE
+    overlap = pd.concat([old, quote], axis=1).dropna()
+    difference = (overlap.iloc[:, 0] - overlap.iloc[:, 1]).abs()
+    CHECKS.append(["TTF daily", "TFMBMc1 vs TTF=F", len(overlap), int((difference > .01).sum()),
+                   "differences > EUR 0.01/MWh", difference.max()])
+    # The two contracts can roll differently. Compute each month and its
+    # reference from one feed. The Yahoo series has a partial October 2017.
+    monthly(old.loc[:"2017-11"], "ea_gas", "EUR/MWh", "TFM", "proxy")
+    monthly(quote.loc["2017-11":], "ea_gas", "EUR/MWh", "TTF", "proxy")
 
 
 def release_clocks():
     ff = pd.read_csv(source("FF"), header=None, names=[
         "time", "currency", "impact", "event", "actual", "consensus", "previous"])
     tv = pd.read_csv(source("TV"))
+    event = next(row for row in json.loads(source("EUSCHED").read_text())["series"]
+                 if row["type"] == "eu-hicp-flash")
+    assert event["status"] == "TENTATIVE"
+    date = next(row["date"] for row in event["entries"] if row["id"] == "eu-hicp-flash-2026-12")
+    when = pd.Timestamp(date + " " + event["time"], tz=event["timezone"]).tz_convert("UTC")
+    current = tv[tv.country.eq("EU") & tv.period.eq("Dec. 2026") & tv.title.isin(
+        ["Inflation Rate YoY Flash", "Core Inflation Rate YoY Flash"])]
+    assert len(current) == 2 and pd.to_datetime(current.date, utc=True).eq(when).all()
+    CHECKS.append(["EA flash clock", "TV vs tentative ECB calendar transcription",
+                   len(current), 0, "different release times in minutes", 0])
     out = {}
     for name, currency, label, tv_label in [
         ("ea", "EUR", "Final CPI y/y", "Inflation Rate YoY Final"),
@@ -308,6 +402,35 @@ def unrounded(clocks):
                         denominator, frac, "RTD+" + release_id, "first ECB actual", ok])
         if ok:
             emit("ea_unrounded_first", prior+1, available, frac, "first", "RTD+" + release_id)
+    snapshot_priors(clocks)
+
+
+def snapshot_priors(clocks):
+    """Supplement missing prior-index vintages only with public pre-flash captures."""
+    autumn = pd.read_parquet(source("EST9"))
+    autumn = autumn[autumn.geo.eq("EA") & autumn.coicop.eq("TOT_X_NRG_FOOD")]
+    autumn = pd.Series(autumn.value.values, index=pd.PeriodIndex(autumn.month, freq="M"))
+    latest = pd.read_csv(source("EST11"))
+    latest = latest[latest.geo.eq("EA")]
+    latest = latest.pivot(index="date", columns="category", values="index_2025")
+    latest.index = pd.PeriodIndex(latest.index, freq="M")
+    issued = json.loads(source("ESTM").read_text())["vintage"]["prc_hicp_minr"]
+    assert utc(issued).date() == clocks["core"][autumn.index.max()][0].date()
+    # Keep the ECB series where present, including Sep 2026 headline.
+    for key, ref, values in [("core", "EST9", autumn), ("ea", "EST11", latest["All items"]),
+                             ("core", "EST11", latest["Core (excluding energy and food)"])]:
+        prior = values.last_valid_index()
+        clock, printed, release_id = clocks[key][prior]
+        captured = utc(SOURCES.loc[ref, "source_date"])
+        assert clock <= captured
+        numerator, denominator = values[prior], values[prior - 12]
+        frac = (numerator / denominator - 1) * 100 - printed
+        src = ref + "+" + release_id
+        ok = abs(frac) < .05
+        INDICES.append([key, str(prior+1), str(prior), captured, printed, numerator, denominator,
+                        frac, src, "pre-flash snapshot", ok])
+        if ok:
+            emit(key + "_unrounded_first", prior+1, captured, frac, "bound", src)
 
 
 def rents(clocks):
@@ -331,6 +454,48 @@ def rents(clocks):
         # Restrict the revised OECD series to a reference month already
         # printed in the national CPI, with another month of release lag.
         emit("ch_rent", p, release + 31 * DAY, value, "revised", src + "+FF")
+    first_rents(clocks["ch"], prior)
+
+
+def first_rents(clock, prior):
+    """Use only the latest rent reset in each release-day FSO file as a first issue."""
+    levels = json.loads(source("FSOMETA").read_text())["dimensions"]["item"]["levels"]
+    assert levels["100_4100"]["label"]["en"] == "Actual rent paid"
+    assert levels["100_4501"]["label"]["en"] == "Electricity"
+    observed = {}
+    for key in ("FSO5", "FSO8", "FSO11"):
+        capture = utc(SOURCES.loc[key, "source_date"])
+        f = pd.read_csv(source(key))
+        data = f[f["item"].isin(["100_4100", "100_4501"])]
+        prices = data.pivot(index="date", columns="item", values="value").sort_index()
+        prices.index = pd.PeriodIndex(prices.index, freq="M")
+        changes = prices.pct_change(fill_method=None) * 100
+        prior_month = prices.index[-1]
+        release = clock[prior_month][0]
+        assert prior_month.month in (2, 5, 8, 11) and capture.date() == release.date()
+        assert capture >= release
+        value = changes.loc[prior_month, "100_4100"]
+        assert abs(value - prior[prior_month][0]) < 1e-6
+        observed[prior_month] = (key, capture, value)
+        # Off-cycle zero is known from the schedule. Restrict those zeros to
+        # the actual snapshot window, so no pre-archive history enters the test.
+        for offset in (1, 2):
+            dest = prior_month + offset
+            emit("ch_rent_first", dest, max(utc(dest.start_time), capture), 0., "bound", key)
+        emit("ch_rent_first", prior_month+3, max(capture, release + 31*DAY), value,
+             "first", key + "+FF")
+    # This national basket comparison is strictly ex post. Never feed the
+    # current month's CPI components into its own forecast.
+    tariffs = {p: value for name, p, _, value, *_ in FEATURES if name == "ch_tariff"}
+    rows = []
+    for p in changes.index[changes.index >= START]:
+        key, stamp, observed_rent = observed.get(p, (None, None, None))
+        rate, item = prior[p]
+        rows.append([str(p), changes.loc[p, "100_4100"], rate, item, observed_rent, key, stamp,
+                     changes.loc[p, "100_4501"], tariffs.get(str(p))])
+    save("ch_check", rows,
+         "period fso11_rent_mom oecd_rent_mom oecd_source first_rent_mom first_source "
+         "capture_utc fso11_electricity_mom basel_h4_mom", ["period"])
 
 
 def tariffs():
@@ -341,7 +506,7 @@ def tariffs():
         price = row["puissances"]["6"]["prix_ttc"]["base"]
         estimate = row["ttc_estime"]
         end = pd.Timestamp(row["date_fin"] or "2026-12-31")
-        TARIFFS.append(["FR", str(day.date()), str(end.date()), "Option Base 6 kVA", "EUR/kWh TTC",
+        TARIFFS.append(["FR", str(day.date()), row["date_fin"], "Option Base 6 kVA", "EUR/kWh TTC",
                         price, estimate, None, None, "FR", row["sources"][0]["url"]])
         for p in pd.period_range(day, end, freq="M"):
             if p.start_time >= day:
@@ -397,6 +562,23 @@ def tariffs():
                  "proxy", key)
 
 
+def gas_context():
+    """CRE's PRVG benchmark is unscored context. Both reports point to the same wire."""
+    first, second = source("FRG1").read_text(), source("FRG2").read_text()
+    french = re.search(r"([\d,]+)\s+€/MWh TTC au 1er novembre à ([\d,]+)\s+€/MWh TTC au 1er décembre",
+                       first)
+    english = re.search(r"([\d.]+) euros in November and ([\d.]+) in December", second)
+    previous, current = (float(x.replace(",", ".")) for x in french.groups())
+    assert (previous, current) == tuple(map(float, english.groups()))
+    assert "9 novembre 2026" in first
+    wire = re.search(r'https://www.connaissancedesenergies.org/afp/france-[^"]+261109', first)[0]
+    assert wire in second
+    save("fr_gas", [["PRVG", "2026-11", "2026-12", "2026-11-09", "EUR/MWh TTC", previous,
+                     current, 100*(current/previous - 1), "FRG1+FRG2", wire, False]],
+         "reference previous current reported_announcement unit previous_price current_price "
+         "pct_change source cited_wire scored", ["current"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
@@ -408,8 +590,9 @@ def main():
     spanish_power()
     market_inputs()
     unrounded(clocks)
-    rents(clocks)
     tariffs()
+    gas_context()
+    rents(clocks)
     save("energy", LEVELS,
          "series period last_observation n_current n_previous units current previous value change_type source",
          ["series", "period"])

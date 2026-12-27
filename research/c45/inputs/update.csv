@@ -1,0 +1,29 @@
+series,period,time_utc,actual,consensus,poll_utc,low,high,units,source
+es,2026-12,2026-12-30T08:00:00Z,,3.7,2026-12-26T02:01:26Z,,,% y/y,mfb.json
+kr,2026-12,2026-12-30T23:00:00Z,,,,,,% y/y,none
+cn,2026-12,2027-01-04T01:45:00Z,,51.3,2026-12-26T04:38:40Z,,,index,tv.csv
+id,2026-12,2027-01-04T04:00:00Z,,,,,,% y/y,none
+ph,2026-12,2027-01-05T01:00:00Z,,,,,,% y/y,none
+th,2026-12,2027-01-05T03:30:00Z,,3.08,2026-12-26T04:38:40Z,,,% y/y,tv.csv
+ch,2026-12,2027-01-05T07:30:00Z,,,,,,% m/m,none
+fr,2026-12,2027-01-05T07:45:00Z,,2.9,2026-12-26T04:38:40Z,,,% y/y,tv.csv
+de,2026-12,2027-01-05T13:00:00Z,,2.9,2026-12-26T04:38:40Z,,,% y/y,tv.csv
+au,2026-11,2027-01-06T00:30:00Z,,,,,,% y/y,none
+ea,2026-12,2027-01-06T10:00:00Z,,3.7,2026-12-26T04:38:40Z,,,% y/y,tv.csv
+ec,2026-12,2027-01-06T10:00:00Z,,2.4,2026-12-26T04:38:40Z,,,% y/y,tv.csv
+jp,2026-11,2027-01-06T23:30:00Z,,,,,,% y/y,none
+ca,2026-12,2027-01-08T13:30:00Z,,,,,,k,none
+nbs,2026-12,2026-12-31T01:30:00Z,,49.5,2026-12-26T04:38:40Z,,,index,tv.csv
+state_Baden Wuerttemberg,2026-12,2027-01-05T09:00:00Z,,,,,,% y/y,tv.csv
+state_Bavaria,2026-12,2027-01-05T09:00:00Z,,,,,,% y/y,tv.csv
+state_Brandenburg,2026-12,2027-01-05T09:00:00Z,,,,,,% y/y,tv.csv
+state_Hesse,2026-12,2027-01-05T09:00:00Z,,,,,,% y/y,tv.csv
+state_Lower Saxony,2026-12,2027-01-05T09:00:00Z,,,,,,% y/y,tv.csv
+state_North Rhine Westphalia,2026-12,2027-01-05T09:00:00Z,,,,,,% y/y,tv.csv
+state_Saxony,2026-12,2027-01-05T09:00:00Z,,,,,,% y/y,tv.csv
+nfp,2026-12,2027-01-08T13:30:00Z,,70,2026-12-26T20:53:46Z,,,k,tvall.json
+selling,2026-12,2027-01-07T10:00:00Z,,,,,,balance,tv.csv
+it,2026-12,,,,,,,% y/y,supply verified time
+cn_orders_first,2026-12,,,,,,,index,supply actual time
+cn_epmi,2026-12,,,,,,,index,supply actual time
+ph_mid,2026-12,,,,,,,% y/y,"BSP range, fill low and high"

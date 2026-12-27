@@ -1,0 +1,105 @@
+country,vintage,file,group,line,item,unit,currency,nov_count,dec_count,nov_mean,dec_mean,minimum,included,mom_pct
+id,bound,price.parquet,rice,com_1,Beras Kualitas Bawah I,kg,IDR,15,15,14990,14990,5,1,0
+id,bound,price.parquet,rice,com_2,Beras Kualitas Bawah II,kg,IDR,15,15,14796.66666667,14816.66666667,5,1,0.1351655778328
+id,bound,price.parquet,rice,com_3,Beras Kualitas Medium I,kg,IDR,15,15,16700,16733.33333333,5,1,0.1996007984032
+id,bound,price.parquet,rice,com_4,Beras Kualitas Medium II,kg,IDR,15,15,16513.33333333,16536.66666667,5,1,0.1412999596286
+id,bound,price.parquet,rice,com_5,Beras Kualitas Super I,kg,IDR,15,15,18030,18056.66666667,5,1,0.1479016454058
+id,bound,price.parquet,rice,com_6,Beras Kualitas Super II,kg,IDR,15,15,17476.66666667,17563.33333333,5,1,0.4958992942971
+id,bound,price.parquet,vegetables,com_11,Bawang Merah Ukuran Sedang,kg,IDR,15,15,38060,40230,5,1,5.701523909616
+id,bound,price.parquet,vegetables,com_12,Bawang Putih Ukuran Sedang,kg,IDR,15,15,38296.66666667,38156.66666667,5,1,-0.3655670641483
+id,bound,price.parquet,vegetables,com_13,Cabai Merah Besar,kg,IDR,15,15,68473.33333333,68393.33333333,5,1,-0.1168338039139
+id,bound,price.parquet,vegetables,com_14,Cabai Merah Keriting,kg,IDR,15,15,85833.33333333,84826.66666667,5,1,-1.172815533981
+id,bound,price.parquet,vegetables,com_15,Cabai Rawit Hijau,kg,IDR,15,15,75570,72740,5,1,-3.744872303824
+id,bound,price.parquet,vegetables,com_16,Cabai Rawit Merah,kg,IDR,15,15,96033.33333333,102413.3333333,5,1,6.64352655328
+id,revised,price.parquet,rice,com_1,Beras Kualitas Bawah I,kg,IDR,15,15,14990,15023.33333333,5,1,0.2223704692017
+id,revised,price.parquet,rice,com_2,Beras Kualitas Bawah II,kg,IDR,15,15,14796.66666667,14863.33333333,5,1,0.4505519261095
+id,revised,price.parquet,rice,com_3,Beras Kualitas Medium I,kg,IDR,15,15,16700,16766.66666667,5,1,0.3992015968064
+id,revised,price.parquet,rice,com_4,Beras Kualitas Medium II,kg,IDR,15,15,16513.33333333,16570,5,1,0.3431570448123
+id,revised,price.parquet,rice,com_5,Beras Kualitas Super I,kg,IDR,15,15,18030,18120,5,1,0.4991680532446
+id,revised,price.parquet,rice,com_6,Beras Kualitas Super II,kg,IDR,15,15,17476.66666667,17590,5,1,0.6484836925424
+id,revised,price.parquet,vegetables,com_11,Bawang Merah Ukuran Sedang,kg,IDR,15,15,38060,40436.66666667,5,1,6.244526186723
+id,revised,price.parquet,vegetables,com_12,Bawang Putih Ukuran Sedang,kg,IDR,15,15,38296.66666667,38146.66666667,5,1,-0.3916789973018
+id,revised,price.parquet,vegetables,com_13,Cabai Merah Besar,kg,IDR,15,15,68473.33333333,68723.33333333,5,1,0.365105637231
+id,revised,price.parquet,vegetables,com_14,Cabai Merah Keriting,kg,IDR,15,15,85833.33333333,85443.33333333,5,1,-0.4543689320388
+id,revised,price.parquet,vegetables,com_15,Cabai Rawit Hijau,kg,IDR,15,15,75570,73113.33333333,5,1,-3.250849102377
+id,revised,price.parquet,vegetables,com_16,Cabai Rawit Merah,kg,IDR,15,15,96033.33333333,101930,5,1,6.140229087123
+kr,bound,v_kr_2026-12.csv,vegetables,200|211|2|4|1포기,배추 여름(고랭지)(1포기) 상품,1포기,KRW,1,0,4343,,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|211|3|4|1포기,배추 가을(1포기) 상품,1포기,KRW,14,12,2814.214285714,2982.833333333,5,1,5.99169183651
+kr,bound,v_kr_2026-12.csv,vegetables,200|211|6|4|1포기,배추 월동(1포기) 상품,1포기,KRW,0,7,,3544.857142857,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|212|0|4|1포기,양배추 양배추(1포기) 상품,1포기,KRW,14,12,4508.857142857,3710.583333333,5,1,-17.70457089749
+kr,bound,v_kr_2026-12.csv,vegetables,200|212|0|5|1포기,양배추 양배추(1포기) 중품,1포기,KRW,14,12,3360.5,2917.75,5,1,-13.17512274959
+kr,bound,v_kr_2026-12.csv,vegetables,200|213|0|4|100g,시금치 시금치(100g) 상품,100g,KRW,14,12,924.5714285714,1139.583333333,5,1,23.25530490317
+kr,bound,v_kr_2026-12.csv,vegetables,200|214|1|4|100g,상추 적(100g) 상품,100g,KRW,14,12,1089,1214.25,5,1,11.50137741047
+kr,bound,v_kr_2026-12.csv,vegetables,200|214|2|4|100g,상추 청(100g) 상품,100g,KRW,14,12,1105,1215.75,5,1,10.02262443439
+kr,bound,v_kr_2026-12.csv,vegetables,200|215|0|4|1kg,얼갈이배추 얼갈이배추(1kg) 상품,1kg,KRW,14,12,2098.142857143,2926,5,1,39.45666235446
+kr,bound,v_kr_2026-12.csv,vegetables,200|216|0|4|1kg,갓 갓(1kg) 상품,1kg,KRW,14,12,3534.214285714,3932.833333333,5,1,11.27885904458
+kr,bound,v_kr_2026-12.csv,vegetables,200|221|0|4|1개,수박 수박(1개) 상품,1개,KRW,14,12,19957,21904.75,5,1,9.759733426868
+kr,bound,v_kr_2026-12.csv,vegetables,200|221|0|5|1개,수박 수박(1개) 중품,1개,KRW,14,12,17483.07142857,18197.75,5,1,4.087831902698
+kr,bound,v_kr_2026-12.csv,vegetables,200|223|1|4|10개,오이 가시계통(10개) 상품,10개,KRW,14,12,11743.85714286,18650,5,1,58.80642767648
+kr,bound,v_kr_2026-12.csv,vegetables,200|223|2|4|10개,오이 다다기계통(10개) 상품,10개,KRW,14,12,9010.214285714,14759.5,5,1,63.80853475817
+kr,bound,v_kr_2026-12.csv,vegetables,200|223|2|5|10개,오이 다다기계통(10개) 중품,10개,KRW,7,4,8014.571428571,13894.75,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|223|3|4|10개,오이 취청(10개) 상품,10개,KRW,14,12,12280.28571429,17872.16666667,5,1,45.53543038397
+kr,bound,v_kr_2026-12.csv,vegetables,200|224|1|4|1개,호박 애호박(1개) 상품,1개,KRW,14,12,1652.714285714,2189.416666667,5,1,32.47399660011
+kr,bound,v_kr_2026-12.csv,vegetables,200|224|2|4|1개,호박 쥬키니(1개) 상품,1개,KRW,14,12,1880.928571429,2652.5,5,1,41.02077241484
+kr,bound,v_kr_2026-12.csv,vegetables,200|225|0|4|1kg,토마토 토마토(1kg) 상품,1kg,KRW,14,12,4302.285714286,4223.333333333,5,1,-1.835126400142
+kr,bound,v_kr_2026-12.csv,vegetables,200|226|0|4|500g,딸기 설향(500g) 상품,500g,KRW,4,12,18070.75,11185.33333333,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|226|0|5|500g,딸기 설향(500g) 중품,500g,KRW,2,10,16775,9628,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|231|2|4|1개,무 고랭지(1개) 상품,1개,KRW,10,0,1967.5,,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|231|3|4|1개,무 가을(1개) 상품,1개,KRW,14,12,1846.642857143,1988,5,1,7.654817622713
+kr,bound,v_kr_2026-12.csv,vegetables,200|231|3|5|1개,무 가을(1개) 중품,1개,KRW,6,7,1703.333333333,1610.857142857,5,1,-5.429130556332
+kr,bound,v_kr_2026-12.csv,vegetables,200|231|6|4|1개,무 월동(1개) 상품,1개,KRW,0,7,,1781.857142857,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|232|1|4|1kg,당근 무세척(국산)(1kg) 상품,1kg,KRW,14,12,4648.785714286,4388.916666667,5,1,-5.590041434271
+kr,bound,v_kr_2026-12.csv,vegetables,200|232|1|5|1kg,당근 무세척(국산)(1kg) 중품,1kg,KRW,14,9,3836.857142857,3973.444444444,5,1,3.559874566651
+kr,bound,v_kr_2026-12.csv,vegetables,200|233|0|4|1kg,열무 열무(1kg) 상품,1kg,KRW,14,12,2468.285714286,3011.833333333,5,1,22.02126017672
+kr,bound,v_kr_2026-12.csv,vegetables,200|241|0|4|600g,건고추 화건(600g) 상품,600g,KRW,14,12,16920,17226.41666667,5,1,1.81097320725
+kr,bound,v_kr_2026-12.csv,vegetables,200|242|0|4|100g,풋고추 풋고추(녹광 등)(100g) 상품,100g,KRW,14,12,1675.5,1625,5,1,-3.014025663981
+kr,bound,v_kr_2026-12.csv,vegetables,200|242|2|4|100g,풋고추 꽈리고추(100g) 상품,100g,KRW,14,12,1494.285714286,1508.416666667,5,1,0.945666029318
+kr,bound,v_kr_2026-12.csv,vegetables,200|242|3|4|100g,풋고추 청양고추(100g) 상품,100g,KRW,14,12,1142,1360.5,5,1,19.13309982487
+kr,bound,v_kr_2026-12.csv,vegetables,200|242|3|5|100g,풋고추 청양고추(100g) 중품,100g,KRW,3,0,835,,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|242|4|4|100g,풋고추 오이맛고추(100g) 상품,100g,KRW,14,12,957,1133.083333333,5,1,18.39951236503
+kr,bound,v_kr_2026-12.csv,vegetables,200|243|0|4|100g,붉은고추 붉은고추(100g) 상품,100g,KRW,14,12,1915.928571429,2044.833333333,5,1,6.728056767202
+kr,bound,v_kr_2026-12.csv,vegetables,200|245|0|4|1kg,양파 양파(1kg) 상품,1kg,KRW,14,12,2025.928571429,2471.166666667,5,1,21.97698879996
+kr,bound,v_kr_2026-12.csv,vegetables,200|246|0|4|1kg,파 대파(1kg) 상품,1kg,KRW,14,12,2444.642857143,3097.583333333,5,1,26.70903335768
+kr,bound,v_kr_2026-12.csv,vegetables,200|246|2|4|1kg,파 쪽파(1kg) 상품,1kg,KRW,14,12,4428.428571429,6161.583333333,5,1,39.13701517253
+kr,bound,v_kr_2026-12.csv,vegetables,200|247|0|4|1kg,생강 국산(1kg) 상품,1kg,KRW,14,12,9741.428571429,11684.66666667,5,1,19.9481839957
+kr,bound,v_kr_2026-12.csv,vegetables,200|248|0|4|1kg,고춧가루 국산(1kg) 상품,1kg,KRW,14,12,30172.71428571,30542.66666667,5,1,1.226115680045
+kr,bound,v_kr_2026-12.csv,vegetables,200|248|1|4|1kg,고춧가루 중국(1kg) 상품,1kg,KRW,14,12,13633.57142857,13573,5,1,-0.444281448106
+kr,bound,v_kr_2026-12.csv,vegetables,200|251|0|4|3개,가지 가지(3개) 상품,3개,KRW,14,12,2826.357142857,3628.666666667,5,1,28.38670002611
+kr,bound,v_kr_2026-12.csv,vegetables,200|252|0|4|100g,미나리 미나리(100g) 상품,100g,KRW,14,12,1645.428571429,1925.916666667,5,1,17.04650691671
+kr,bound,v_kr_2026-12.csv,vegetables,200|253|0|4|50g,깻잎 깻잎(50g) 상품,50g,KRW,14,12,1412.071428571,1482.25,5,1,4.969902372401
+kr,bound,v_kr_2026-12.csv,vegetables,200|254|0|4|100g,부추 부추(100g) 상품,100g,KRW,14,12,758.2857142857,1174.666666667,5,1,54.91082642552
+kr,bound,v_kr_2026-12.csv,vegetables,200|255|0|4|100g,피망 청(100g) 상품,100g,KRW,14,12,1364.714285714,1739.666666667,5,1,27.47478976936
+kr,bound,v_kr_2026-12.csv,vegetables,200|256|0|4|1개,파프리카 파프리카(1개) 상품,1개,KRW,14,12,1334.785714286,1381.25,5,1,3.481029592765
+kr,bound,v_kr_2026-12.csv,vegetables,200|256|0|5|1개,파프리카 파프리카(1개) 중품,1개,KRW,14,7,1285.642857143,1170.714285714,5,1,-8.939385521418
+kr,bound,v_kr_2026-12.csv,vegetables,200|257|0|4|1개,멜론 멜론(1개) 상품,1개,KRW,14,12,9956,12318.41666667,5,1,23.72857238516
+kr,bound,v_kr_2026-12.csv,vegetables,200|257|0|5|1개,멜론 멜론(1개) 중품,1개,KRW,3,0,8340.333333333,,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|258|1|4|1kg,깐마늘(국산) 깐마늘(국산)(1kg) 상품,1kg,KRW,14,12,11451.42857143,10935.75,5,1,-4.503181137725
+kr,bound,v_kr_2026-12.csv,vegetables,200|258|1|5|1kg,깐마늘(국산) 깐마늘(국산)(1kg) 중품,1kg,KRW,14,12,8833.928571429,9293.25,5,1,5.199514857489
+kr,bound,v_kr_2026-12.csv,vegetables,200|279|0|4|1포기,알배기배추 알배기배추(1포기) 상품,1포기,KRW,14,12,2630.714285714,2573.666666667,5,1,-2.168522038194
+kr,bound,v_kr_2026-12.csv,vegetables,200|279|0|5|1포기,알배기배추 알배기배추(1포기) 중품,1포기,KRW,11,12,1838.818181818,1703.083333333,5,1,-7.381635108189
+kr,bound,v_kr_2026-12.csv,vegetables,200|280|0|4|1개,브로콜리 브로콜리(국산)(1개) 상품,1개,KRW,14,12,2331.071428571,1992.25,5,1,-14.53500842654
+kr,bound,v_kr_2026-12.csv,vegetables,200|422|1|4|1kg,방울토마토 방울토마토(1kg) 상품,1kg,KRW,12,0,8395.666666667,,5,0,
+kr,bound,v_kr_2026-12.csv,vegetables,200|422|2|4|1kg,방울토마토 대추방울토마토(1kg) 상품,1kg,KRW,14,12,7124.071428571,6351.25,5,1,-10.84803031974
+ph,bound,v_ph_2026-12.csv,pork,Pork Belly (Liempo)|kg,Pork Belly (Liempo),kg,PHP,21,21,365.7847619048,369.7904761905,5,1,1.095101464822
+ph,bound,v_ph_2026-12.csv,pork,Pork Kasim (Picnic Shoulder)|kg,Pork Kasim (Picnic Shoulder),kg,PHP,21,21,308.870952381,314.4128571429,5,1,1.794246017369
+ph,bound,v_ph_2026-12.csv,pork,Pork Pigue (Hind Leg / Ham)|kg,Pork Pigue (Hind Leg / Ham),kg,PHP,21,21,307.9938095238,313.0142857143,5,1,1.63005749961
+ph,bound,v_ph_2026-12.csv,rice,Premium Rice|kg,Premium Rice,kg,PHP,21,21,54.13619047619,54.27333333333,5,1,0.2533293457418
+ph,bound,v_ph_2026-12.csv,rice,Regular Milled Rice|kg,Regular Milled Rice,kg,PHP,21,21,45.49238095238,45.64142857143,5,1,0.3276320472293
+ph,bound,v_ph_2026-12.csv,rice,Well Milled Rice|kg,Well Milled Rice,kg,PHP,21,21,48.97666666667,49.07619047619,5,1,0.203206580393
+ph,bound,v_ph_2026-12.csv,vegetables,Ampalaya (Bitter Gourd)|kg,Ampalaya (Bitter Gourd),kg,PHP,21,21,110.6633333333,94.0380952381,5,1,-15.02325801552
+ph,bound,v_ph_2026-12.csv,vegetables,Bell Pepper (Green)|kg,Bell Pepper (Green),kg,PHP,21,21,249.2304761905,213.47,5,1,-14.34835608272
+ph,bound,v_ph_2026-12.csv,vegetables,Bell Pepper (Red)|kg,Bell Pepper (Red),kg,PHP,21,21,232.659047619,195.3752380952,5,1,-16.02508473466
+ph,bound,v_ph_2026-12.csv,vegetables,Cabbage (Rare Ball)|kg,Cabbage (Rare Ball),kg,PHP,21,21,153.4542857143,81.60285714286,5,1,-46.82269265859
+ph,bound,v_ph_2026-12.csv,vegetables,Cabbage (Scorpio)|kg,Cabbage (Scorpio),kg,PHP,21,20,155.25,69.322,5,1,-55.34814814815
+ph,bound,v_ph_2026-12.csv,vegetables,Cabbage (Wonder Ball)|kg,Cabbage (Wonder Ball),kg,PHP,21,21,151.4533333333,79.82428571429,5,1,-47.29446757134
+ph,bound,v_ph_2026-12.csv,vegetables,Carrots|kg,Carrots,kg,PHP,21,21,156.5985714286,125.6971428571,5,1,-19.73289302037
+ph,bound,v_ph_2026-12.csv,vegetables,Eggplant|kg,Eggplant,kg,PHP,21,21,121.7471428571,88.62428571429,5,1,-27.2062706077
+ph,bound,v_ph_2026-12.csv,vegetables,Native Pechay|bundle,Native Pechay,bundle,PHP,21,21,91.19285714286,92.44571428571,5,1,1.373854468552
+ph,bound,v_ph_2026-12.csv,vegetables,Squash|kg,Squash,kg,PHP,21,21,61.26285714286,60.88,5,1,-0.6249417031993
+ph,bound,v_ph_2026-12.csv,vegetables,Tomato|kg,Tomato,kg,PHP,21,21,121.0676190476,83.65380952381,5,1,-30.90323392673
+ph,bound,v_ph_2026-12.csv,vegetables,White Potato|kg,White Potato,kg,PHP,21,21,170.5380952381,146.6176190476,5,1,-14.02647083461
+th,revised,th_pig_long.csv,live pig,east,Live pig east,kg,THB,2,1,72,69,2,0,
+th,revised,th_pig_long.csv,live pig,isan,Live pig isan,kg,THB,1,1,72,69,2,0,
+th,revised,th_pig_long.csv,live pig,north,Live pig north,kg,THB,1,1,74,73,2,0,
+th,revised,th_pig_long.csv,live pig,south,Live pig south,kg,THB,0,1,,72,2,0,
+th,revised,th_pig_long.csv,live pig,west,Live pig west,kg,THB,2,1,69,65,2,0,

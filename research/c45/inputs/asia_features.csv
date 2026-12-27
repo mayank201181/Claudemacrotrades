@@ -1,4 +1,36 @@
 series,period,time_utc,actual,consensus,vintage,source
+au_rebate,2024-07,2024-08-06 14:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2024_aug_outlook.html"
+au_rebate,2024-08,2024-08-06 14:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2024_aug_outlook.html"
+au_rebate,2024-09,2024-08-06 14:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2024_aug_outlook.html"
+au_rebate,2024-10,2024-11-05 13:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2024_nov_outlook.html"
+au_rebate,2024-11,2024-11-05 13:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2024_nov_outlook.html"
+au_rebate,2024-12,2024-11-05 13:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2024_nov_outlook.html"
+au_rebate,2025-01,2025-02-18 13:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2025_feb_economic-conditions.html"
+au_rebate,2025-02,2025-02-18 13:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2025_feb_economic-conditions.html"
+au_rebate,2025-03,2025-02-18 13:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2025_feb_economic-conditions.html"
+au_rebate,2025-04,2025-05-20 14:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2025_may_australian-economic-conditions.html"
+au_rebate,2025-05,2025-05-20 14:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2025_may_australian-economic-conditions.html"
+au_rebate,2025-06,2025-05-20 14:00:00+00:00,-1,,proxy,"RBA, net withdrawal y/y rba_2025_may_australian-economic-conditions.html"
+au_rebate,2025-07,2025-08-12 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2025_aug_outlook.html"
+au_rebate,2025-08,2025-08-12 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2025_aug_outlook.html"
+au_rebate,2025-09,2025-08-12 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2025_aug_outlook.html"
+au_rebate,2025-10,2025-11-04 13:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2025_nov_economic-conditions.html"
+au_rebate,2025-11,2025-11-04 13:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2025_nov_economic-conditions.html"
+au_rebate,2025-12,2025-11-04 13:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2025_nov_economic-conditions.html"
+au_rebate,2026-01,2026-02-03 13:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_feb_outlook.html"
+au_rebate,2026-02,2026-02-03 13:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_feb_outlook.html"
+au_rebate,2026-03,2026-02-03 13:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_feb_outlook.html"
+au_rebate,2026-04,2026-05-05 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_may_economic-conditions.html"
+au_rebate,2026-05,2026-05-05 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_may_economic-conditions.html"
+au_rebate,2026-06,2026-05-05 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_may_economic-conditions.html"
+au_rebate,2026-07,2026-05-05 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_may_economic-conditions.html"
+au_rebate,2026-08,2026-05-05 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_may_economic-conditions.html"
+au_rebate,2026-09,2026-05-05 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_may_economic-conditions.html"
+au_rebate,2026-10,2026-05-05 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_may_economic-conditions.html"
+au_rebate,2026-11,2026-05-05 14:00:00+00:00,1,,proxy,"RBA, net withdrawal y/y rba_2026_may_economic-conditions.html"
+cn_epmi,2026-05,2026-05-31 16:00:00+00:00,52.9,,bound,Reported EPMI epmi_7.txt
+cn_epmi,2026-08,2026-08-22 16:00:00+00:00,47.8,,bound,Reported EPMI epmi_33.txt
+cn_epmi,2026-11,2026-11-23 16:00:00+00:00,50.6,,bound,Reported EPMI epmi_32.txt
 cn_orders,2007-02,2007-03-02 01:05:00+00:00,57.1,,revised,"NBS component, historical table china.xlsx"
 cn_orders,2007-03,2007-04-02 01:05:00+00:00,60.8,,revised,"NBS component, historical table china.xlsx"
 cn_orders,2007-04,2007-05-01 01:05:00+00:00,65.1,,revised,"NBS component, historical table china.xlsx"
@@ -138,11 +170,44 @@ cn_orders,2019-06,2019-06-30 01:05:00+00:00,49.6,,revised,"NBS component, histor
 cn_orders,2019-07,2019-07-31 01:05:00+00:00,49.8,,revised,"NBS component, historical table china.xlsx"
 cn_orders,2019-08,2019-08-31 01:05:00+00:00,49.7,,revised,"NBS component, historical table china.xlsx"
 cn_orders,2019-09,2019-09-30 01:05:00+00:00,50.5,,revised,"NBS component, historical table china.xlsx"
-cn_orders,2023-06,2023-06-30 01:35:00+00:00,48.6,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2023-07,2023-07-31 01:35:00+00:00,49.5,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2023-08,2023-08-31 01:35:00+00:00,50.2,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2023-09,2023-09-30 01:35:00+00:00,50.5,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2023-10,2023-10-31 01:35:00+00:00,49.5,,revised,"NBS component, historical table cnkey8_0.txt"
+cn_orders,2019-11,2019-11-30 01:09:34+00:00,51.3,,first,Manufacturing orders cls20191130.csv
+cn_orders,2020-04,2020-04-30 02:23:17+00:00,50.2,,first,Manufacturing orders nbs17_35.txt
+cn_orders,2020-07,2020-07-31 16:00:00+00:00,51.7,,bound,Manufacturing orders nbs3_5.txt
+cn_orders,2020-08,2020-08-31 16:00:00+00:00,52,,bound,Manufacturing orders nbs3_6.txt
+cn_orders,2020-09,2020-09-30 16:00:00+00:00,52.8,,bound,Manufacturing orders nbs3_9.txt
+cn_orders,2020-10,2020-10-31 16:00:00+00:00,52.8,,bound,Manufacturing orders nbs3_4.txt
+cn_orders,2020-11,2020-11-30 07:08:33+00:00,53.9,,first,Manufacturing orders cls20201130.csv
+cn_orders,2021-04,2021-04-30 01:05:00+00:00,52,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2021-05,2021-05-31 01:05:00+00:00,51.3,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2021-06,2021-06-30 01:05:00+00:00,51.5,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2021-07,2021-07-31 01:05:00+00:00,50.9,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2021-08,2021-08-31 01:05:00+00:00,49.6,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2021-09,2021-09-30 01:04:00+00:00,49.3,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2021-10,2021-10-31 01:06:56+00:00,48.8,,first,Manufacturing orders cls20211031.csv
+cn_orders,2021-11,2021-11-30 01:05:00+00:00,49.4,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2021-12,2021-12-31 01:05:00+00:00,49.7,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2022-01,2022-01-30 01:35:00+00:00,49.3,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2022-02,2022-03-01 01:35:00+00:00,50.7,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2022-03,2022-03-31 01:35:00+00:00,48.8,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2022-04,2022-04-30 01:35:00+00:00,42.6,,revised,"NBS component, historical table nbs3_78.txt"
+cn_orders,2022-05,2022-05-31 01:35:00+00:00,48.2,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2022-06,2022-06-30 01:35:00+00:00,50.4,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2022-07,2022-07-31 01:35:00+00:00,48.5,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2022-08,2022-08-31 01:35:00+00:00,49.2,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2022-09,2022-09-30 01:35:00+00:00,49.8,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2022-10,2022-10-31 01:35:00+00:00,48.1,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2022-11,2022-11-30 01:35:00+00:00,46.4,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2022-12,2022-12-31 01:35:00+00:00,43.9,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2023-01,2023-01-31 01:35:00+00:00,50.9,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2023-02,2023-03-01 01:35:00+00:00,54.1,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2023-03,2023-03-31 01:35:00+00:00,53.6,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2023-04,2023-04-30 01:35:00+00:00,48.8,,revised,"NBS component, historical table nbs1_5.txt"
+cn_orders,2023-05,2023-05-31 01:35:00+00:00,48.3,,revised,"NBS component, historical table nbs3_76.txt"
+cn_orders,2023-06,2023-06-30 01:35:00+00:00,48.6,,revised,"NBS component, historical table nbs3_76.txt"
+cn_orders,2023-07,2023-07-31 01:35:00+00:00,49.5,,revised,"NBS component, historical table nbs3_76.txt"
+cn_orders,2023-08,2023-08-31 01:35:00+00:00,50.2,,revised,"NBS component, historical table nbs3_77.txt"
+cn_orders,2023-09,2023-09-30 01:35:00+00:00,50.5,,revised,"NBS component, historical table nbs3_77.txt"
+cn_orders,2023-10,2023-10-31 01:35:00+00:00,49.5,,revised,"NBS component, historical table nbs3_77.txt"
 cn_orders,2023-11,2023-11-30 01:35:00+00:00,49.4,,revised,"NBS component, historical table cnkey8_0.txt"
 cn_orders,2023-12,2023-12-31 01:35:00+00:00,48.7,,revised,"NBS component, historical table cnkey8_0.txt"
 cn_orders,2024-01,2024-01-31 01:35:00+00:00,49,,revised,"NBS component, historical table cnkey8_0.txt"
@@ -151,31 +216,74 @@ cn_orders,2024-03,2024-03-31 01:35:00+00:00,53,,revised,"NBS component, historic
 cn_orders,2024-04,2024-04-30 01:35:00+00:00,51.1,,revised,"NBS component, historical table cnkey8_0.txt"
 cn_orders,2024-05,2024-05-31 01:35:00+00:00,49.6,,revised,"NBS component, historical table cnkey8_0.txt"
 cn_orders,2024-06,2024-06-30 01:35:00+00:00,49.5,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2024-07,2024-07-31 01:35:00+00:00,50.1,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2024-08,2024-08-31 01:35:00+00:00,49.8,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2024-09,2024-09-30 01:35:00+00:00,51.2,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2024-10,2024-10-31 01:35:00+00:00,52,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2024-11,2024-11-30 01:35:00+00:00,52.4,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2024-12,2024-12-31 01:35:00+00:00,52.1,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-01,2025-01-27 01:35:00+00:00,49.8,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-02,2025-03-01 01:35:00+00:00,52.5,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-03,2025-03-31 01:35:00+00:00,52.6,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-04,2025-04-30 01:35:00+00:00,49.8,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-05,2025-05-31 01:35:00+00:00,50.7,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-06,2025-06-30 01:35:00+00:00,51,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-07,2025-07-31 01:35:00+00:00,50.5,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-08,2025-08-31 01:35:00+00:00,50.8,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-09,2025-09-30 01:35:00+00:00,51.9,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-10,2025-10-31 01:35:00+00:00,49.7,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-11,2025-11-30 01:35:00+00:00,50,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2025-12,2025-12-31 01:35:00+00:00,51.7,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2026-01,2026-01-31 01:35:00+00:00,50.6,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2026-02,2026-03-04 01:35:00+00:00,49.6,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2026-03,2026-03-31 01:35:00+00:00,51.4,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2026-04,2026-04-30 01:35:00+00:00,51.5,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2026-05,2026-05-31 01:35:00+00:00,51.2,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2026-06,2026-06-30 01:35:00+00:00,51.4,,revised,"NBS component, historical table cnkey8_0.txt"
-cn_orders,2026-11,2026-11-30 16:00:00+00:00,49.4,,bound,NBS 30 Nov report via dated news
+cn_orders,2024-10,2024-10-31 01:30:27+00:00,50,,first,Manufacturing orders cls20241031.csv
+cn_orders,2024-11,2024-11-30 01:38:59+00:00,50.8,,first,Manufacturing orders cls20241130.csv
+cn_orders,2024-12,2024-12-31 16:00:00+00:00,51,,bound,Manufacturing orders nbs10_26.txt
+cn_orders,2025-02,2025-03-01 16:00:00+00:00,51.1,,bound,Manufacturing orders nbs10_22.txt
+cn_orders,2025-04,2025-04-30 01:35:00+00:00,49.2,,revised,"NBS component, historical table nbs1_8.txt"
+cn_orders,2025-05,2025-05-31 01:35:00+00:00,49.8,,revised,"NBS component, historical table nbs1_8.txt"
+cn_orders,2025-06,2025-06-30 01:35:00+00:00,50.2,,revised,"NBS component, historical table nbs1_8.txt"
+cn_orders,2025-07,2025-07-31 01:35:00+00:00,49.4,,revised,"NBS component, historical table nbs1_8.txt"
+cn_orders,2025-08,2025-08-31 01:35:00+00:00,49.5,,revised,"NBS component, historical table nbs1_8.txt"
+cn_orders,2025-09,2025-09-30 01:35:00+00:00,49.7,,revised,"NBS component, historical table nbs1_8.txt"
+cn_orders,2025-10,2025-10-31 01:35:00+00:00,48.8,,revised,"NBS component, historical table nbs1_8.txt"
+cn_orders,2025-11,2025-11-30 01:35:00+00:00,49.2,,revised,"NBS component, historical table nbs1_8.txt"
+cn_orders,2025-12,2025-12-31 01:35:00+00:00,50.8,,revised,"NBS component, historical table nbs1_8.txt"
+cn_orders,2026-01,2026-01-31 01:35:00+00:00,49.2,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-02,2026-03-04 01:35:00+00:00,48.6,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-03,2026-03-31 01:35:00+00:00,51.6,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-04,2026-04-30 01:35:00+00:00,50.6,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-05,2026-05-31 01:35:00+00:00,49.9,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-06,2026-06-30 01:35:00+00:00,51.2,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-07,2026-07-31 01:35:00+00:00,48.5,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-08,2026-08-31 01:35:00+00:00,50.6,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-09,2026-09-30 01:35:00+00:00,50.5,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-10,2026-10-31 01:35:00+00:00,49.4,,revised,"NBS component, historical table nbs1_3.txt"
+cn_orders,2026-11,2026-11-30 16:00:00+00:00,49.4,,bound,Manufacturing orders nbs_table_cn.txt
+cn_orders_first,2018-02,2018-02-28 16:00:00+00:00,51,,bound,Manufacturing orders nbs10_66.txt
+cn_orders_first,2018-12,2018-12-31 01:03:55+00:00,49.7,,first,Manufacturing orders nbs3_27.txt
+cn_orders_first,2019-11,2019-11-30 01:09:34+00:00,51.3,,first,Manufacturing orders cls20191130.csv
+cn_orders_first,2020-04,2020-04-30 02:23:17+00:00,50.2,,first,Manufacturing orders nbs17_35.txt
+cn_orders_first,2020-07,2020-07-31 16:00:00+00:00,51.7,,bound,Manufacturing orders nbs3_5.txt
+cn_orders_first,2020-08,2020-08-31 16:00:00+00:00,52,,bound,Manufacturing orders nbs3_6.txt
+cn_orders_first,2020-09,2020-09-30 16:00:00+00:00,52.8,,bound,Manufacturing orders nbs3_9.txt
+cn_orders_first,2020-10,2020-10-31 16:00:00+00:00,52.8,,bound,Manufacturing orders nbs3_4.txt
+cn_orders_first,2020-11,2020-11-30 07:08:33+00:00,53.9,,first,Manufacturing orders cls20201130.csv
+cn_orders_first,2021-04,2021-04-30 01:05:28+00:00,52,,first,Manufacturing orders cls20210430.csv
+cn_orders_first,2021-09,2021-09-30 16:00:00+00:00,49.3,,bound,Manufacturing orders nbs3_19.txt
+cn_orders_first,2021-10,2021-10-31 01:06:56+00:00,48.8,,first,Manufacturing orders cls20211031.csv
+cn_orders_first,2022-01,2022-01-30 01:37:18+00:00,49.3,,first,Manufacturing orders cls20220130.csv
+cn_orders_first,2022-02,2022-03-01 01:44:11+00:00,50.7,,first,Manufacturing orders cls20220301.csv
+cn_orders_first,2022-04,2022-04-30 16:00:00+00:00,42.6,,bound,Manufacturing orders nbs3_78.txt
+cn_orders_first,2022-05,2022-05-31 01:32:09+00:00,48.2,,first,Manufacturing orders cls20220531.csv
+cn_orders_first,2022-12,2022-12-31 16:00:00+00:00,43.9,,bound,Manufacturing orders nbs1_4.txt
+cn_orders_first,2023-01,2023-01-31 16:00:00+00:00,50.9,,bound,Manufacturing orders nbs3_48.txt
+cn_orders_first,2023-03,2023-03-31 16:00:00+00:00,53.6,,bound,Manufacturing orders nbs3_24.txt
+cn_orders_first,2023-04,2023-04-30 01:42:00+00:00,48.8,,first,Manufacturing orders nbs1_5.txt
+cn_orders_first,2023-05,2023-05-31 16:00:00+00:00,48.3,,bound,Manufacturing orders nbs3_49.txt
+cn_orders_first,2023-06,2023-06-30 16:00:00+00:00,48.6,,bound,Manufacturing orders nbs3_44.txt
+cn_orders_first,2023-07,2023-07-31 16:00:00+00:00,49.5,,bound,Manufacturing orders nbs3_76.txt
+cn_orders_first,2023-08,2023-08-31 16:00:00+00:00,50.2,,bound,Manufacturing orders nbs3_40.txt
+cn_orders_first,2023-09,2023-09-30 01:33:38+00:00,50.5,,first,Manufacturing orders cls20230930.csv
+cn_orders_first,2023-10,2023-10-31 01:30:00+00:00,49.5,,first,Manufacturing orders nbs3_77.txt
+cn_orders_first,2023-11,2023-11-30 16:00:00+00:00,49.4,,bound,Manufacturing orders nbs3_29.txt
+cn_orders_first,2023-12,2023-12-31 16:00:00+00:00,48.7,,bound,Manufacturing orders nbs3_37.txt
+cn_orders_first,2024-01,2024-01-31 16:00:00+00:00,49,,bound,Manufacturing orders nbs3_26.txt
+cn_orders_first,2024-02,2024-03-01 16:00:00+00:00,49,,bound,Manufacturing orders nbs3_50.txt
+cn_orders_first,2024-03,2024-03-31 16:00:00+00:00,53,,bound,Manufacturing orders nbs3_47.txt
+cn_orders_first,2024-05,2024-05-31 16:00:00+00:00,49.6,,bound,Manufacturing orders nbs10_42.txt
+cn_orders_first,2024-10,2024-10-31 01:30:27+00:00,50,,first,Manufacturing orders cls20241031.csv
+cn_orders_first,2024-11,2024-11-30 01:38:59+00:00,50.8,,first,Manufacturing orders cls20241130.csv
+cn_orders_first,2024-12,2024-12-31 16:00:00+00:00,51,,bound,Manufacturing orders nbs10_26.txt
+cn_orders_first,2025-02,2025-03-01 16:00:00+00:00,51.1,,bound,Manufacturing orders nbs10_22.txt
+cn_orders_first,2025-06,2025-06-30 16:00:00+00:00,50.2,,bound,Manufacturing orders nbs4_0.txt
+cn_orders_first,2025-11,2025-11-30 01:44:52+00:00,49.2,,first,Manufacturing orders cls20251130.csv
+cn_orders_first,2025-12,2025-12-31 01:30:00+00:00,50.8,,first,Manufacturing orders nbs1_8.txt
+cn_orders_first,2026-03,2026-03-31 16:00:00+00:00,51.6,,bound,Manufacturing orders nbs10_19.txt
+cn_orders_first,2026-04,2026-04-30 16:00:00+00:00,50.6,,bound,Manufacturing orders nbs19_93.txt
+cn_orders_first,2026-06,2026-06-30 16:00:00+00:00,51.2,,bound,Manufacturing orders nbs10_8.txt
+cn_orders_first,2026-10,2026-10-31 01:30:00+00:00,49.4,,first,Manufacturing orders nbs1_3.txt
+cn_orders_first,2026-11,2026-11-30 16:00:00+00:00,49.4,,bound,Manufacturing orders nbs_table_cn.txt
 id_food,2018-02,2018-02-26 17:00:00+00:00,1.483776993711,,revised,price.parquet; days 1-21; mean of matched category medians
 id_food,2018-03,2018-03-26 17:00:00+00:00,2.981291721375,,revised,price.parquet; days 1-21; mean of matched category medians
 id_food,2018-04,2018-04-26 17:00:00+00:00,0.3726693643482,,revised,price.parquet; days 1-21; mean of matched category medians
@@ -283,7 +391,8 @@ id_food,2026-09,2026-09-26 17:00:00+00:00,8.020106620765,,revised,price.parquet;
 id_food,2026-10,2026-10-26 17:00:00+00:00,8.443200531652,,revised,price.parquet; days 1-21; mean of matched category medians
 id_food,2026-11,2026-11-26 17:00:00+00:00,-0.4587390886377,,revised,price.parquet; days 1-21; mean of matched category medians
 id_food,2026-12,2026-12-25 17:11:40+00:00,0.2057950407113,,revised,price.parquet; days 1-21; mean of matched category medians
-id_policy,2026-12,2026-12-26 22:42:34+00:00,0,,bound,subsidised fuel price frozen through 31 Dec
+id_food_first,2026-12,2026-12-25 17:11:41+00:00,-0.04829981575696,,bound,price.parquet; days 1-21; mean of matched category medians
+id_policy,2026-12,2026-12-10 22:50:00+00:00,0,,bound,subsidised fuel price frozen through 31 Dec
 jp_days,2007-01,2007-01-31 15:00:00+00:00,1,,bound,JP national holiday calendar 0.110
 jp_days,2007-02,2007-02-28 15:00:00+00:00,-1,,bound,JP national holiday calendar 0.110
 jp_days,2007-03,2007-03-31 15:00:00+00:00,-1,,bound,JP national holiday calendar 0.110
@@ -523,7 +632,8 @@ jp_days,2026-08,2026-08-31 15:00:00+00:00,0,,bound,JP national holiday calendar 
 jp_days,2026-09,2026-09-30 15:00:00+00:00,-1,,bound,JP national holiday calendar 0.110
 jp_days,2026-10,2026-10-31 15:00:00+00:00,-1,,bound,JP national holiday calendar 0.110
 jp_days,2026-11,2026-11-30 15:00:00+00:00,1,,bound,JP national holiday calendar 0.110
-jp_keidanren,2026-11,2026-12-26 15:00:00+00:00,4.49,,bound,"Keidanren winter settlements, 170 firms; not actual payroll"
+jp_keidanren,2021-11,2021-12-22 15:00:00+00:00,-5.16,,bound,"Keidanren winter settlements, 164 firms, no payroll timing"
+jp_keidanren,2026-11,2026-12-26 15:00:00+00:00,4.49,,bound,"Keidanren winter settlements, 170 firms, no payroll timing"
 jp_sched,2007-02,2007-03-03 01:30:00+00:00,0.8,,revised,MHLW 30+ revised TL prior month
 jp_sched,2007-03,2007-03-31 01:30:00+00:00,0.3,,revised,MHLW 30+ revised TL prior month
 jp_sched,2007-04,2007-05-02 01:30:00+00:00,-0.2,,revised,MHLW 30+ revised TL prior month
@@ -748,24 +858,487 @@ jp_sched,2025-06,2025-07-07 23:30:00+00:00,2.1,,revised,MHLW 30+ revised TL prio
 jp_sched,2025-07,2025-08-06 23:30:00+00:00,2.3,,revised,MHLW 30+ revised TL prior month
 jp_sched,2025-08,2025-09-05 23:30:00+00:00,2.2,,revised,MHLW 30+ revised TL prior month
 jp_sched,2025-09,2025-10-08 23:30:00+00:00,2.2,,revised,MHLW 30+ revised TL prior month
-jp_sched,2026-11,2026-12-09 15:00:00+00:00,3.7,,bound,"MHLW Oct preliminary, all 5+"
-kr_food,2025-11,2025-11-26 15:00:00+00:00,-4.575259552127,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2025-12,2025-12-26 15:00:00+00:00,-2.6214123432,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2026-01,2026-01-26 15:00:00+00:00,4.901962468533,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2026-02,2026-02-26 15:00:00+00:00,2.471023427867,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2026-03,2026-03-26 15:00:00+00:00,-8.752083659833,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2026-04,2026-04-26 15:00:00+00:00,-8.358719072739,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2026-05,2026-05-26 15:00:00+00:00,-6.362823695694,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2026-06,2026-06-26 15:00:00+00:00,-2.843894473445,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2026-07,2026-07-26 15:00:00+00:00,-2.668606578511,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2026-08,2026-08-26 15:00:00+00:00,8.119979728742,,revised,fruit.csv; days 1-21; mean of matched category medians
-kr_food,2026-09,2026-09-26 15:00:00+00:00,6.407299637174,,revised,fruit.csv; days 1-21; mean of matched category medians
+jp_sched,2026-03,2026-04-09 15:00:00+00:00,3.3,,bound,"MHLW preliminary 5+, prior month jp39_3.txt"
+jp_sched,2026-10,2026-11-07 15:00:00+00:00,3.7,,bound,"MHLW preliminary 5+, prior month jp1_0.txt"
+jp_sched,2026-11,2026-12-09 15:00:00+00:00,3.7,,bound,"MHLW preliminary 5+, prior month jp1_2.txt"
+jp_sched_first,2021-10,2021-11-09 15:00:00+00:00,0.1,,bound,"MHLW preliminary 5+, prior month nikkei_2021-11-09-09-20-02.csv"
+jp_sched_first,2021-12,2022-01-07 15:00:00+00:00,0.3,,bound,"MHLW preliminary 5+, prior month jp40_2.txt"
+jp_sched_first,2022-01,2022-02-08 15:00:00+00:00,0.2,,bound,"MHLW preliminary 5+, prior month jp40_1.txt"
+jp_sched_first,2022-02,2022-03-08 15:00:00+00:00,0.4,,bound,"MHLW preliminary 5+, prior month jp40_3.txt"
+jp_sched_first,2026-03,2026-04-09 15:00:00+00:00,3.3,,bound,"MHLW preliminary 5+, prior month jp39_3.txt"
+jp_sched_first,2026-10,2026-11-07 15:00:00+00:00,3.7,,bound,"MHLW preliminary 5+, prior month jp1_0.txt"
+jp_sched_first,2026-11,2026-12-09 15:00:00+00:00,3.7,,bound,"MHLW preliminary 5+, prior month jp1_2.txt"
+kr_food,2007-01,2007-01-26 15:00:00+00:00,1.027719985699,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-02,2007-02-26 15:00:00+00:00,1.281041499865,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-03,2007-03-26 15:00:00+00:00,-3.28098950226,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-04,2007-04-26 15:00:00+00:00,-1.961517622599,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-05,2007-05-26 15:00:00+00:00,-4.329812979191,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-06,2007-06-26 15:00:00+00:00,-4.77253285335,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-07,2007-07-26 15:00:00+00:00,-0.2531836568276,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-08,2007-08-26 15:00:00+00:00,-0.4041928568989,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-09,2007-09-26 15:00:00+00:00,16.30102119973,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-10,2007-10-26 15:00:00+00:00,1.430168880493,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-11,2007-11-26 15:00:00+00:00,-1.304813645804,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2007-12,2007-12-26 15:00:00+00:00,1.236520719782,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-01,2008-01-26 15:00:00+00:00,1.076605341728,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-02,2008-02-26 15:00:00+00:00,1.252389532684,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-03,2008-03-26 15:00:00+00:00,-3.862460051153,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-04,2008-04-26 15:00:00+00:00,-3.896664206162,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-05,2008-05-26 15:00:00+00:00,-3.92903789747,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-06,2008-06-26 15:00:00+00:00,-1.752752609418,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-07,2008-07-26 15:00:00+00:00,-0.9351976361015,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-08,2008-08-26 15:00:00+00:00,7.083973074649,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-09,2008-09-26 15:00:00+00:00,1.243164792514,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-10,2008-10-26 15:00:00+00:00,-2.024750459246,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-11,2008-11-26 15:00:00+00:00,-0.2204399085437,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2008-12,2008-12-26 15:00:00+00:00,4.341770158474,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-01,2009-01-26 15:00:00+00:00,5.779389362897,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-02,2009-02-26 15:00:00+00:00,2.341382167051,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-03,2009-03-26 15:00:00+00:00,1.441971381618,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-04,2009-04-26 15:00:00+00:00,-5.002761996853,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-05,2009-05-26 15:00:00+00:00,-4.141386196479,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-06,2009-06-26 15:00:00+00:00,-2.428879632491,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-07,2009-07-26 15:00:00+00:00,-2.573106397397,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-08,2009-08-26 15:00:00+00:00,2.85730772244,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-09,2009-09-26 15:00:00+00:00,-0.2721261959235,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-10,2009-10-26 15:00:00+00:00,-0.2326059640396,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-11,2009-11-26 15:00:00+00:00,-1.129497826836,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2009-12,2009-12-26 15:00:00+00:00,6.107997648069,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-01,2010-01-26 15:00:00+00:00,4.081904021128,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-02,2010-02-26 15:00:00+00:00,3.229721890529,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-03,2010-03-26 15:00:00+00:00,2.343882228303,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-04,2010-04-26 15:00:00+00:00,0.5225303154084,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-05,2010-05-26 15:00:00+00:00,-2.236532435968,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-06,2010-06-26 15:00:00+00:00,-8.194742264782,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-07,2010-07-26 15:00:00+00:00,0.3997248774893,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-08,2010-08-26 15:00:00+00:00,2.92812397356,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-09,2010-09-26 15:00:00+00:00,15.63825180477,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-10,2010-10-26 15:00:00+00:00,1.111856844736,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-11,2010-11-26 15:00:00+00:00,-9.592366896097,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2010-12,2010-12-26 15:00:00+00:00,-1.37819903274,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-01,2011-01-26 15:00:00+00:00,3.289423528028,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-02,2011-02-26 15:00:00+00:00,3.171643399241,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-03,2011-03-26 15:00:00+00:00,-0.1071533952279,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-04,2011-04-26 15:00:00+00:00,-4.863223568337,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-05,2011-05-26 15:00:00+00:00,-6.3516782607,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-06,2011-06-26 15:00:00+00:00,-1.88105369188,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-07,2011-07-26 15:00:00+00:00,6.304760817634,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-08,2011-08-26 15:00:00+00:00,3.193912733355,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-09,2011-09-26 15:00:00+00:00,0.7517345855207,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-10,2011-10-26 15:00:00+00:00,-7.018438350257,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-11,2011-11-26 15:00:00+00:00,-3.279984934865,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2011-12,2011-12-26 15:00:00+00:00,0.2947650215046,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-01,2012-01-26 15:00:00+00:00,8.967560657479,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-02,2012-02-26 15:00:00+00:00,3.420786011655,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-03,2012-03-26 15:00:00+00:00,0.3328040445658,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-04,2012-04-26 15:00:00+00:00,-5.742628355456,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-05,2012-05-26 15:00:00+00:00,-3.527995192762,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-06,2012-06-26 15:00:00+00:00,-6.351066931902,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-07,2012-07-26 15:00:00+00:00,-4.609995489887,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-08,2012-08-26 15:00:00+00:00,2.233374284208,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-09,2012-09-26 15:00:00+00:00,19.10366300702,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-10,2012-10-26 15:00:00+00:00,-0.5557646722252,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-11,2012-11-26 15:00:00+00:00,-0.6066173779918,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2012-12,2012-12-26 15:00:00+00:00,3.410340791529,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-01,2013-01-26 15:00:00+00:00,9.047881561199,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-02,2013-02-26 15:00:00+00:00,1.939596434095,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-03,2013-03-26 15:00:00+00:00,-7.18626827349,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-04,2013-04-26 15:00:00+00:00,-3.290302582346,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-05,2013-05-26 15:00:00+00:00,-6.327037430106,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-06,2013-06-26 15:00:00+00:00,-4.353048484781,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-07,2013-07-26 15:00:00+00:00,-0.5052336120221,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-08,2013-08-26 15:00:00+00:00,5.636631738399,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-09,2013-09-26 15:00:00+00:00,0.989451963327,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-10,2013-10-26 15:00:00+00:00,-5.313235203993,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-11,2013-11-26 15:00:00+00:00,-1.431930212694,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2013-12,2013-12-26 15:00:00+00:00,1.599074012131,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-01,2014-01-26 15:00:00+00:00,1.095630993786,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-02,2014-02-26 15:00:00+00:00,1.341637979131,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-03,2014-03-26 15:00:00+00:00,-2.673498930431,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-04,2014-04-26 15:00:00+00:00,-3.932135215501,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-05,2014-05-26 15:00:00+00:00,-1.780381455877,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-06,2014-06-26 15:00:00+00:00,-3.39397941739,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-07,2014-07-26 15:00:00+00:00,-1.880380899386,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-08,2014-08-26 15:00:00+00:00,3.179553946853,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-09,2014-09-26 15:00:00+00:00,6.802866763846,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-10,2014-10-26 15:00:00+00:00,-6.645467543074,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-11,2014-11-26 15:00:00+00:00,0.6256798146738,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2014-12,2014-12-26 15:00:00+00:00,2.849801361337,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-01,2015-01-26 15:00:00+00:00,4.905133077389,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-02,2015-02-26 15:00:00+00:00,2.697330544364,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-03,2015-03-26 15:00:00+00:00,-7.483025791904,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-04,2015-04-26 15:00:00+00:00,-3.033173780226,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-05,2015-05-26 15:00:00+00:00,0.5518453858903,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-06,2015-06-26 15:00:00+00:00,-5.782797394646,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-07,2015-07-26 15:00:00+00:00,-2.642399093356,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-08,2015-08-26 15:00:00+00:00,0.7287738834594,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-09,2015-09-26 15:00:00+00:00,0.9204535775949,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-10,2015-10-26 15:00:00+00:00,-3.594288409681,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-11,2015-11-26 15:00:00+00:00,-2.095203682171,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2015-12,2015-12-26 15:00:00+00:00,11.16217398408,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-01,2016-01-26 15:00:00+00:00,-0.02140436117767,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-02,2016-02-26 15:00:00+00:00,7.232135872248,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-03,2016-03-26 15:00:00+00:00,-6.793583758623,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-04,2016-04-26 15:00:00+00:00,-5.047305901442,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-05,2016-05-26 15:00:00+00:00,-5.339555151539,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-06,2016-06-26 15:00:00+00:00,-4.445813709003,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-07,2016-07-26 15:00:00+00:00,0.5982332881211,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-08,2016-08-26 15:00:00+00:00,-0.1748016179897,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-09,2016-09-26 15:00:00+00:00,15.29704041781,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-10,2016-10-26 15:00:00+00:00,-3.658677512694,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-11,2016-11-26 15:00:00+00:00,-0.5930082790825,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2016-12,2016-12-26 15:00:00+00:00,-1.552513854849,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-01,2017-01-26 15:00:00+00:00,1.174425907391,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-02,2017-02-26 15:00:00+00:00,-0.6498785442827,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-03,2017-03-26 15:00:00+00:00,-2.524626509539,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-04,2017-04-26 15:00:00+00:00,-5.591184623686,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-05,2017-05-26 15:00:00+00:00,-4.109174668219,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-06,2017-06-26 15:00:00+00:00,-2.331219828994,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-07,2017-07-26 15:00:00+00:00,0.6203782206152,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-08,2017-08-26 15:00:00+00:00,13.38023475179,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-09,2017-09-26 15:00:00+00:00,8.210351057605,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-10,2017-10-26 15:00:00+00:00,-8.142105227133,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-11,2017-11-26 15:00:00+00:00,1.777722188182,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2017-12,2017-12-26 15:00:00+00:00,0.713325539951,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-01,2018-01-26 15:00:00+00:00,4.733064012553,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-02,2018-02-26 15:00:00+00:00,9.503253822971,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-03,2018-03-26 15:00:00+00:00,-7.030148365115,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-04,2018-04-26 15:00:00+00:00,-0.1680399780967,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-05,2018-05-26 15:00:00+00:00,-2.342947581329,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-06,2018-06-26 15:00:00+00:00,-2.221250844332,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-07,2018-07-26 15:00:00+00:00,0.1308354742445,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-08,2018-08-26 15:00:00+00:00,8.093696393368,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-09,2018-09-26 15:00:00+00:00,9.424235730318,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-10,2018-10-26 15:00:00+00:00,-5.403318491359,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-11,2018-11-26 15:00:00+00:00,-1.207022430811,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2018-12,2018-12-26 15:00:00+00:00,-2.737770588444,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-01,2019-01-26 15:00:00+00:00,2.917446120961,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-02,2019-02-26 15:00:00+00:00,0.3166890626164,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-03,2019-03-26 15:00:00+00:00,-3.693280035206,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-04,2019-04-26 15:00:00+00:00,-1.550554656241,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-05,2019-05-26 15:00:00+00:00,-1.637467580094,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-06,2019-06-26 15:00:00+00:00,-1.779619887677,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-07,2019-07-26 15:00:00+00:00,-0.8166537130545,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-08,2019-08-26 15:00:00+00:00,2.069699087694,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-09,2019-09-26 15:00:00+00:00,0.1842510939051,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-10,2019-10-26 15:00:00+00:00,2.286303840788,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-11,2019-11-26 15:00:00+00:00,-3.378078748287,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2019-12,2019-12-26 15:00:00+00:00,1.309825156527,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-01,2020-01-26 15:00:00+00:00,6.062732348436,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-02,2020-02-26 15:00:00+00:00,-0.3317277837254,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-03,2020-03-26 15:00:00+00:00,-1.655218869685,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-04,2020-04-26 15:00:00+00:00,-3.877525059037,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-05,2020-05-26 15:00:00+00:00,-3.776911184258,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-06,2020-06-26 15:00:00+00:00,-0.03960795055312,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-07,2020-07-26 15:00:00+00:00,2.241633928955,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-08,2020-08-26 15:00:00+00:00,10.30063618819,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-09,2020-09-26 15:00:00+00:00,10.4367174343,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-10,2020-10-26 15:00:00+00:00,-1.340781315637,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-11,2020-11-26 15:00:00+00:00,-6.232298927882,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2020-12,2020-12-26 15:00:00+00:00,-0.4261115586283,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-01,2021-01-26 15:00:00+00:00,4.52905992894,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-02,2021-02-26 15:00:00+00:00,3.465792421054,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-03,2021-03-26 15:00:00+00:00,-5.323208767755,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-04,2021-04-26 15:00:00+00:00,-4.490050836114,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-05,2021-05-26 15:00:00+00:00,-2.832917077415,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-06,2021-06-26 15:00:00+00:00,-0.01244353744145,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-07,2021-07-26 15:00:00+00:00,0.3343903794256,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-08,2021-08-26 15:00:00+00:00,2.161798868375,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-09,2021-09-26 15:00:00+00:00,3.273759915851,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-10,2021-10-26 15:00:00+00:00,-7.959221405677,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-11,2021-11-26 15:00:00+00:00,4.645307986846,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2021-12,2021-12-26 15:00:00+00:00,-2.10281545374,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-01,2022-01-26 15:00:00+00:00,-0.08913705007293,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-02,2022-02-26 15:00:00+00:00,-0.7514955174093,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-03,2022-03-26 15:00:00+00:00,-3.239250608252,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-04,2022-04-26 15:00:00+00:00,-1.630877004637,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-05,2022-05-26 15:00:00+00:00,-3.463222798628,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-06,2022-06-26 15:00:00+00:00,-0.3409333454098,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-07,2022-07-26 15:00:00+00:00,6.284167758196,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-08,2022-08-26 15:00:00+00:00,-1.027377535617,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-09,2022-09-26 15:00:00+00:00,6.369960319694,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-10,2022-10-26 15:00:00+00:00,-8.864583255922,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-11,2022-11-26 15:00:00+00:00,1.497858646955,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2022-12,2022-12-26 15:00:00+00:00,-1.996482101209,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-01,2023-01-26 15:00:00+00:00,9.175566672045,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-02,2023-02-26 15:00:00+00:00,2.771617014042,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-03,2023-03-26 15:00:00+00:00,0.8192879619356,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-04,2023-04-26 15:00:00+00:00,-6.830405738047,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-05,2023-05-26 15:00:00+00:00,-2.198997090179,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-06,2023-06-26 15:00:00+00:00,-3.382847242328,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-07,2023-07-26 15:00:00+00:00,0.8657864443279,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-08,2023-08-26 15:00:00+00:00,9.650719227886,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-09,2023-09-26 15:00:00+00:00,5.561721956758,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-10,2023-10-26 15:00:00+00:00,2.688373912958,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-11,2023-11-26 15:00:00+00:00,-7.029562781152,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2023-12,2023-12-26 15:00:00+00:00,1.145973840767,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-01,2024-01-26 15:00:00+00:00,3.635310088251,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-02,2024-02-26 15:00:00+00:00,4.312067026981,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-03,2024-03-26 15:00:00+00:00,-2.250698867214,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-04,2024-04-26 15:00:00+00:00,-9.825218732874,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-05,2024-05-26 15:00:00+00:00,-3.503111063055,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-06,2024-06-26 15:00:00+00:00,-6.457947246858,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-07,2024-07-26 15:00:00+00:00,1.819368902567,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-08,2024-08-26 15:00:00+00:00,6.326562186138,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-09,2024-09-26 15:00:00+00:00,6.381997612263,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-10,2024-10-26 15:00:00+00:00,1.12229583724,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-11,2024-11-26 15:00:00+00:00,-0.3997534882293,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2024-12,2024-12-26 15:00:00+00:00,-1.699589291744,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-01,2025-01-26 15:00:00+00:00,2.278722797602,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-02,2025-02-26 15:00:00+00:00,3.734036599562,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-03,2025-03-26 15:00:00+00:00,0.6935383468714,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-04,2025-04-26 15:00:00+00:00,-5.23430463329,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-05,2025-05-26 15:00:00+00:00,-5.275463288811,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-06,2025-06-26 15:00:00+00:00,-0.497715822404,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-07,2025-07-26 15:00:00+00:00,2.398798832237,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-08,2025-08-26 15:00:00+00:00,7.278917696431,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-09,2025-09-26 15:00:00+00:00,2.59927101099,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-10,2025-10-26 15:00:00+00:00,3.123909179082,,revised,kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-11,2025-11-26 15:00:00+00:00,-3.050164838132,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2025-12,2025-12-26 15:00:00+00:00,-2.787637495153,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2026-01,2026-01-26 15:00:00+00:00,2.827664451471,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2026-02,2026-02-26 15:00:00+00:00,1.281003748042,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2026-03,2026-03-26 15:00:00+00:00,-4.395250209882,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2026-04,2026-04-26 15:00:00+00:00,-4.409130424632,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2026-05,2026-05-26 15:00:00+00:00,-3.298513020851,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2026-06,2026-06-26 15:00:00+00:00,-1.418575676528,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2026-07,2026-07-26 15:00:00+00:00,-2.084173981476,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2026-08,2026-08-26 15:00:00+00:00,4.01485627592,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
+kr_food,2026-09,2026-09-26 15:00:00+00:00,3.084669336781,,revised,fruit.csv+kr_kamis20.csv; days 1-21; mean of matched category medians
 kr_food,2026-10,2026-10-26 15:00:00+00:00,-2.569849362895,,revised,fruit.csv; days 1-21; mean of matched category medians
 kr_food,2026-11,2026-11-26 15:00:00+00:00,-4.62987012987,,revised,fruit.csv; days 1-21; mean of matched category medians
 kr_food,2026-12,2026-12-26 15:37:28+00:00,7.654817622713,,revised,fruit.csv; days 1-21; mean of matched category medians
 kr_food_first,2026-10,2026-10-23 14:10:05+00:00,-2.569849362895,,bound,v_kr_2026-10.csv; days 1-21; mean of matched category medians
 kr_food_first,2026-11,2026-11-25 19:05:27+00:00,-4.62987012987,,bound,v_kr_2026-11.csv; days 1-21; mean of matched category medians
 kr_food_first,2026-12,2026-12-24 16:17:08+00:00,7.654817622713,,bound,v_kr_2026-12.csv; days 1-21; mean of matched category medians
+kr_policy,2026-04,2026-04-24 15:00:00+00:00,0,,bound,Supply cap held at 1934 gasoline and 1923 diesel KRW/l
+kr_policy,2026-05,2026-05-22 15:00:00+00:00,0,,bound,Supply cap held at 1934 gasoline and 1923 diesel KRW/l
+kr_policy,2026-06,2026-06-26 15:00:00+00:00,-1,,bound,Supply cap cut KRW150/l 27 Jun at 1784 gasoline and 1773 diesel KRW/l
+kr_policy,2026-07,2026-07-25 15:00:00+00:00,0,,bound,Supply cap held at 1784 gasoline and 1773 diesel KRW/l
+kr_policy,2026-08,2026-08-22 15:00:00+00:00,0,,bound,Supply cap held at 1784 gasoline and 1773 diesel KRW/l
+kr_policy,2026-09,2026-09-21 15:00:00+00:00,0,,bound,Supply cap held at 1784 gasoline and 1773 diesel KRW/l
+kr_policy,2026-10,2026-10-18 15:00:00+00:00,0,,bound,Supply cap held at 1784 gasoline and 1773 diesel KRW/l
+kr_policy,2026-11,2026-11-14 15:00:00+00:00,0,,bound,Supply cap held at 1784 gasoline and 1773 diesel KRW/l
+kr_policy,2026-12,2026-12-26 00:40:00+00:00,-1,,bound,"Supply cap cut KRW60/l 12 Dec, held 24 Dec at 1724 gasoline and 1713 diesel KRW/l"
+kr_pump,2008-05,2008-05-26 15:00:00+00:00,7.272052165931,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2008-06,2008-06-26 15:00:00+00:00,4.76488408173,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2008-07,2008-07-26 15:00:00+00:00,1.838278434743,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2008-08,2008-08-26 15:00:00+00:00,-9.851553694228,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2008-09,2008-09-26 15:00:00+00:00,-2.262133260214,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2008-10,2008-10-26 15:00:00+00:00,-1.271070042549,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2008-11,2008-11-26 15:00:00+00:00,-13.32003818347,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2008-12,2008-12-26 15:00:00+00:00,-11.33214440905,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-01,2009-01-26 15:00:00+00:00,5.578427653458,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-02,2009-02-26 15:00:00+00:00,10.17331393944,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-03,2009-03-26 15:00:00+00:00,1.338109892875,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-04,2009-04-26 15:00:00+00:00,1.582797511697,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-05,2009-05-26 15:00:00+00:00,-0.7167519253562,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-06,2009-06-26 15:00:00+00:00,6.450155867043,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-07,2009-07-26 15:00:00+00:00,-1.134850916793,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-08,2009-08-26 15:00:00+00:00,3.879554806195,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-09,2009-09-26 15:00:00+00:00,-0.7822101455449,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-10,2009-10-26 15:00:00+00:00,-3.522870322115,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-11,2009-11-26 15:00:00+00:00,2.584605050029,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2009-12,2009-12-26 15:00:00+00:00,-0.8183785121323,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-01,2010-01-26 15:00:00+00:00,1.662204305165,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-02,2010-02-26 15:00:00+00:00,-0.4683690059429,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-03,2010-03-26 15:00:00+00:00,2.244918976496,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-04,2010-04-26 15:00:00+00:00,2.036014960038,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-05,2010-05-26 15:00:00+00:00,-0.1138451561768,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-06,2010-06-26 15:00:00+00:00,-0.9882634695983,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-07,2010-07-26 15:00:00+00:00,0.2692758839258,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-08,2010-08-26 15:00:00+00:00,-0.2322952103736,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-09,2010-09-26 15:00:00+00:00,-0.9829804620161,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-10,2010-10-26 15:00:00+00:00,0.193149020427,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-11,2010-11-26 15:00:00+00:00,1.128984185853,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2010-12,2010-12-26 15:00:00+00:00,3.735254000321,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-01,2011-01-26 15:00:00+00:00,2.334795627533,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-02,2011-02-26 15:00:00+00:00,1.47196590805,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-03,2011-03-26 15:00:00+00:00,5.497653518644,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-04,2011-04-26 15:00:00+00:00,-0.5481937138495,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-05,2011-05-26 15:00:00+00:00,-0.5751087240666,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-06,2011-06-26 15:00:00+00:00,-0.8721104880007,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-07,2011-07-26 15:00:00+00:00,1.253788769926,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-08,2011-08-26 15:00:00+00:00,-0.01892247449328,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-09,2011-09-26 15:00:00+00:00,0.296765704442,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-10,2011-10-26 15:00:00+00:00,1.971022269233,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-11,2011-11-26 15:00:00+00:00,-0.3179262972444,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2011-12,2011-12-26 15:00:00+00:00,-2.102063419298,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-01,2012-01-26 15:00:00+00:00,1.520518681727,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-02,2012-02-26 15:00:00+00:00,1.121053440799,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-03,2012-03-26 15:00:00+00:00,2.347872689998,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-04,2012-04-26 15:00:00+00:00,1.282765902589,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-05,2012-05-26 15:00:00+00:00,-1.710128518749,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-06,2012-06-26 15:00:00+00:00,-3.379682930033,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-07,2012-07-26 15:00:00+00:00,-3.197681468726,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-08,2012-08-26 15:00:00+00:00,4.889200666424,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-09,2012-09-26 15:00:00+00:00,1.867989852336,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-10,2012-10-26 15:00:00+00:00,-1.011337594238,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-11,2012-11-26 15:00:00+00:00,-2.88723105578,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2012-12,2012-12-26 15:00:00+00:00,-0.6977260677391,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-01,2013-01-26 15:00:00+00:00,-0.5510494826276,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-02,2013-02-26 15:00:00+00:00,2.611205682333,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-03,2013-03-26 15:00:00+00:00,0.5334145817722,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-04,2013-04-26 15:00:00+00:00,-2.112004274414,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-05,2013-05-26 15:00:00+00:00,-2.345587468573,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-06,2013-06-26 15:00:00+00:00,0.4099773457856,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-07,2013-07-26 15:00:00+00:00,1.980402749943,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-08,2013-08-26 15:00:00+00:00,0.2720228432245,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-09,2013-09-26 15:00:00+00:00,-0.7376560883107,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-10,2013-10-26 15:00:00+00:00,-1.708874389584,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-11,2013-11-26 15:00:00+00:00,-1.200376088014,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2013-12,2013-12-26 15:00:00+00:00,0.3068034173918,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-01,2014-01-26 15:00:00+00:00,0.1349736426286,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-02,2014-02-26 15:00:00+00:00,-0.2680584756006,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-03,2014-03-26 15:00:00+00:00,0.04181596984463,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-04,2014-04-26 15:00:00+00:00,-0.3227587801752,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-05,2014-05-26 15:00:00+00:00,-0.361204334452,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-06,2014-06-26 15:00:00+00:00,-0.4793371177146,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-07,2014-07-26 15:00:00+00:00,-0.192819685357,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-08,2014-08-26 15:00:00+00:00,-0.8625613998216,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-09,2014-09-26 15:00:00+00:00,-1.6265244845,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-10,2014-10-26 15:00:00+00:00,-1.818497032371,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-11,2014-11-26 15:00:00+00:00,-2.96103797431,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2014-12,2014-12-26 15:00:00+00:00,-5.301329374041,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-01,2015-01-26 15:00:00+00:00,-9.767226081458,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-02,2015-02-26 15:00:00+00:00,-0.8778598105309,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-03,2015-03-26 15:00:00+00:00,3.772099134223,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-04,2015-04-26 15:00:00+00:00,-0.6445147374803,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-05,2015-05-26 15:00:00+00:00,3.232935210959,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-06,2015-06-26 15:00:00+00:00,1.876536975056,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-07,2015-07-26 15:00:00+00:00,-0.6735609374124,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-08,2015-08-26 15:00:00+00:00,-2.106227688434,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-09,2015-09-26 15:00:00+00:00,-2.009477087837,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-10,2015-10-26 15:00:00+00:00,-0.6890295428562,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-11,2015-11-26 15:00:00+00:00,-1.965308660822,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2015-12,2015-12-26 15:00:00+00:00,-3.045055072227,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-01,2016-01-26 15:00:00+00:00,-3.265581240637,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-02,2016-02-26 15:00:00+00:00,-2.313119958338,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-03,2016-03-26 15:00:00+00:00,0.7325187425234,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-04,2016-04-26 15:00:00+00:00,0.4164734280364,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-05,2016-05-26 15:00:00+00:00,2.47947846846,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-06,2016-06-26 15:00:00+00:00,3.349239855784,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-07,2016-07-26 15:00:00+00:00,-0.438583943441,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-08,2016-08-26 15:00:00+00:00,-2.001435007567,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-09,2016-09-26 15:00:00+00:00,0.1081353887054,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-10,2016-10-26 15:00:00+00:00,0.9093265214466,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-11,2016-11-26 15:00:00+00:00,0.292725060977,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2016-12,2016-12-26 15:00:00+00:00,2.783120262473,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-01,2017-01-26 15:00:00+00:00,3.290456626264,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-02,2017-02-26 15:00:00+00:00,0.2180866530968,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-03,2017-03-26 15:00:00+00:00,-0.790822046081,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-04,2017-04-26 15:00:00+00:00,-1.116424914463,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-05,2017-05-26 15:00:00+00:00,-0.5799332345772,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-06,2017-06-26 15:00:00+00:00,-1.56131284149,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-07,2017-07-26 15:00:00+00:00,-1.250900399309,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-08,2017-08-26 15:00:00+00:00,1.295784787048,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-09,2017-09-26 15:00:00+00:00,2.068157532218,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-10,2017-10-26 15:00:00+00:00,1.315347997084,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-11,2017-11-26 15:00:00+00:00,1.353548583082,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2017-12,2017-12-26 15:00:00+00:00,1.011431112378,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-01,2018-01-26 15:00:00+00:00,0.7884120853642,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-02,2018-02-26 15:00:00+00:00,0.719906500635,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-03,2018-03-26 15:00:00+00:00,-0.6360174002349,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-04,2018-04-26 15:00:00+00:00,-0.2752766228662,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-05,2018-05-26 15:00:00+00:00,2.352878597138,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-06,2018-06-26 15:00:00+00:00,1.340816962894,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-07,2018-07-26 15:00:00+00:00,0.195337995338,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-08,2018-08-26 15:00:00+00:00,0.4644385404114,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-09,2018-09-26 15:00:00+00:00,1.572207860576,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-10,2018-10-26 15:00:00+00:00,2.687041510908,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-11,2018-11-26 15:00:00+00:00,-8.608903450118,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2018-12,2018-12-26 15:00:00+00:00,-8.291663393805,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-01,2019-01-26 15:00:00+00:00,-4.933470727385,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-02,2019-02-26 15:00:00+00:00,-0.1795405508077,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-03,2019-03-26 15:00:00+00:00,2.613556849142,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-04,2019-04-26 15:00:00+00:00,4.073297593744,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-05,2019-05-26 15:00:00+00:00,6.777832766408,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-06,2019-06-26 15:00:00+00:00,-1.580984771955,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-07,2019-07-26 15:00:00+00:00,-1.139183518817,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-08,2019-08-26 15:00:00+00:00,0.1790526062428,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-09,2019-09-26 15:00:00+00:00,2.785716797179,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-10,2019-10-26 15:00:00+00:00,0.2962213654038,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-11,2019-11-26 15:00:00+00:00,-0.2300568036478,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2019-12,2019-12-26 15:00:00+00:00,1.033451028079,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-01,2020-01-26 15:00:00+00:00,1.260695448881,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-02,2020-02-26 15:00:00+00:00,-2.288718387714,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-03,2020-03-26 15:00:00+00:00,-5.527121431712,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-04,2020-04-26 15:00:00+00:00,-10.12766558907,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-05,2020-05-26 15:00:00+00:00,-4.06967489015,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-06,2020-06-26 15:00:00+00:00,7.245478573456,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-07,2020-07-26 15:00:00+00:00,1.496605234017,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-08,2020-08-26 15:00:00+00:00,0.009642900437501,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-09,2020-09-26 15:00:00+00:00,-0.9356384683408,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-10,2020-10-26 15:00:00+00:00,-1.296347793845,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-11,2020-11-26 15:00:00+00:00,-0.9988589567202,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2020-12,2020-12-26 15:00:00+00:00,4.911784431297,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-01,2021-01-26 15:00:00+00:00,4.748824096394,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-02,2021-02-26 15:00:00+00:00,1.514659751847,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-03,2021-03-26 15:00:00+00:00,3.845581513998,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-04,2021-04-26 15:00:00+00:00,0.5030092118731,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-05,2021-05-26 15:00:00+00:00,0.6585502768877,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-06,2021-06-26 15:00:00+00:00,2.655575664764,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-07,2021-07-26 15:00:00+00:00,3.288219919025,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-08,2021-08-26 15:00:00+00:00,0.5158058579118,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-09,2021-09-26 15:00:00+00:00,-0.205734439292,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-10,2021-10-26 15:00:00+00:00,5.930959326107,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-11,2021-11-26 15:00:00+00:00,-2.694091547819,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2021-12,2021-12-26 15:00:00+00:00,-3.410851911927,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-01,2022-01-26 15:00:00+00:00,0.2303802267418,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-02,2022-02-26 15:00:00+00:00,5.901534829168,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-03,2022-03-26 15:00:00+00:00,15.3460284358,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-04,2022-04-26 15:00:00+00:00,-1.740877949379,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-05,2022-05-26 15:00:00+00:00,0.5864439323385,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-06,2022-06-26 15:00:00+00:00,6.80597780463,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-07,2022-07-26 15:00:00+00:00,-5.569440583841,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-08,2022-08-26 15:00:00+00:00,-12.14475123035,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-09,2022-09-26 15:00:00+00:00,-1.381824558752,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-10,2022-10-26 15:00:00+00:00,-3.720835420584,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-11,2022-11-26 15:00:00+00:00,-1.010192015316,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2022-12,2022-12-26 15:00:00+00:00,-6.776187550722,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-01,2023-01-26 15:00:00+00:00,1.763608021296,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-02,2023-02-26 15:00:00+00:00,0.9875240345218,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-03,2023-03-26 15:00:00+00:00,1.111896620927,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-04,2023-04-26 15:00:00+00:00,4.1899401974,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-05,2023-05-26 15:00:00+00:00,-2.920608153806,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-06,2023-06-26 15:00:00+00:00,-2.442309523312,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-07,2023-07-26 15:00:00+00:00,0.8347218916131,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-08,2023-08-26 15:00:00+00:00,9.470735430667,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-09,2023-09-26 15:00:00+00:00,2.33514666728,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-10,2023-10-26 15:00:00+00:00,-0.5817392049517,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-11,2023-11-26 15:00:00+00:00,-6.091579646455,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2023-12,2023-12-26 15:00:00+00:00,-4.487642956722,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-01,2024-01-26 15:00:00+00:00,-1.504120083843,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-02,2024-02-26 15:00:00+00:00,4.14133513753,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-03,2024-03-26 15:00:00+00:00,0.6432949726694,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-04,2024-04-26 15:00:00+00:00,4.091092562905,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-05,2024-05-26 15:00:00+00:00,-0.8033303132394,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-06,2024-06-26 15:00:00+00:00,-2.460396811497,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-07,2024-07-26 15:00:00+00:00,3.863957658746,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-08,2024-08-26 15:00:00+00:00,-1.562208230241,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-09,2024-09-26 15:00:00+00:00,-4.68075110761,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-10,2024-10-26 15:00:00+00:00,-0.9460811484197,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-11,2024-11-26 15:00:00+00:00,2.637285363474,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2024-12,2024-12-26 15:00:00+00:00,1.418267264009,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-01,2025-01-26 15:00:00+00:00,4.042173166629,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-02,2025-02-26 15:00:00+00:00,0.02362397587166,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-03,2025-03-26 15:00:00+00:00,-2.814718752717,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-04,2025-04-26 15:00:00+00:00,-2.381639281691,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-05,2025-05-26 15:00:00+00:00,-0.08209359280509,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-06,2025-06-26 15:00:00+00:00,0.8132796700718,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-07,2025-07-26 15:00:00+00:00,1.131119664424,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-08,2025-08-26 15:00:00+00:00,-0.2027036650832,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-09,2025-09-26 15:00:00+00:00,-0.2520914349757,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-10,2025-10-26 15:00:00+00:00,0.07846935063978,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-11,2025-11-26 15:00:00+00:00,4.549835998221,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2025-12,2025-12-26 15:00:00+00:00,0.03857741465108,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2026-01,2026-01-26 15:00:00+00:00,-2.403179970503,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2026-02,2026-02-26 15:00:00+00:00,-0.3804512486482,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2026-03,2026-03-26 15:00:00+00:00,7.899297462013,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2026-04,2026-04-26 15:00:00+00:00,9.881108483708,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2026-05,2026-05-26 15:00:00+00:00,0.4251611518048,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2026-06,2026-06-26 15:00:00+00:00,-0.1304514278185,,revised,"National Korean gasoline, days 17-24"
+kr_pump,2026-07,2026-07-26 15:00:00+00:00,-6.754249876628,,revised,"National Korean gasoline, days 17-24"
 kr_pump,2026-12,2026-12-26 15:45:54+00:00,-2.039802471198,,bound,"Opinet national gasoline and diesel, 17-24"
 kr_pump_first,2026-12,2026-12-26 15:45:54+00:00,-2.039802471198,,bound,"Opinet national gasoline and diesel, 17-24"
 ph_food,2024-02,2024-02-26 16:00:00+00:00,-2.446889958009,,revised,ph_week.csv; days 1-21; mean of matched category medians
@@ -841,7 +1414,156 @@ ph_mid,2021-10,2021-10-30 16:00:00+00:00,4.9,,bound,BSP phhead.csv L12263
 ph_mid,2021-12,2021-12-30 16:00:00+00:00,3.9,,bound,BSP phhead.csv L11037
 ph_mid,2023-01,2023-02-01 16:00:00+00:00,7.9,,bound,BSP phhead.csv L2485
 ph_mid,2023-03,2023-03-31 16:00:00+00:00,7.8,,bound,BSP phhead.csv L1091
+ph_mid,2024-05,2024-06-03 16:00:00+00:00,4.1,,bound,BSP phnews.csv article 4564
+ph_mid,2024-06,2024-07-01 16:00:00+00:00,3.8,,bound,BSP phnews.csv article 10729
 ph_mid,2025-01,2025-01-31 16:00:00+00:00,2.9,,bound,BSP bsp4_0.txt
 ph_mid,2026-11,2026-11-28 16:00:00+00:00,7.7,,bound,BSP bsp10_3.txt
-ph_policy,2026-12,2026-12-26 22:42:34+00:00,0,,bound,"LPG and kerosene excise suspension renewed, no new cut"
-th_policy,2026-12,2026-12-26 22:42:34+00:00,-1,,bound,B7 and B20 cut by 0.70 baht/l on 12 Dec
+ph_policy,2026-12,2026-12-24 15:40:00+00:00,0,,bound,"LPG and kerosene excise suspension renewed, no new cut"
+th_food,2018-02,2018-02-26 17:00:00+00:00,7.299270072993,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2018-03,2018-03-26 17:00:00+00:00,-1.282051282051,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2018-06,2018-06-26 17:00:00+00:00,-3.076923076923,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2018-07,2018-07-26 17:00:00+00:00,1.626016260163,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2018-08,2018-08-26 17:00:00+00:00,3.733333333333,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2018-09,2018-09-26 17:00:00+00:00,1.492537313433,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2018-10,2018-10-26 17:00:00+00:00,-3.911980440098,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2018-11,2018-11-26 17:00:00+00:00,4.27807486631,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2018-12,2018-12-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-01,2019-01-26 17:00:00+00:00,12.12121212121,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-02,2019-02-26 17:00:00+00:00,1.801801801802,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-03,2019-03-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-04,2019-04-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-05,2019-05-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-06,2019-06-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-07,2019-07-26 17:00:00+00:00,-4.444444444444,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-08,2019-08-26 17:00:00+00:00,-4.545454545455,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-09,2019-09-26 17:00:00+00:00,-8.695652173913,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-10,2019-10-26 17:00:00+00:00,-4.761904761905,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-11,2019-11-26 17:00:00+00:00,4.67032967033,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2019-12,2019-12-26 17:00:00+00:00,9.043927648579,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-01,2020-01-26 17:00:00+00:00,14.69879518072,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-02,2020-02-26 17:00:00+00:00,-3.37552742616,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-03,2020-03-26 17:00:00+00:00,-3.267514714259,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-04,2020-04-26 17:00:00+00:00,-6.740597099341,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-05,2020-05-26 17:00:00+00:00,5.339805825243,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-06,2020-06-26 17:00:00+00:00,4.128440366972,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-07,2020-07-26 17:00:00+00:00,4.424778761062,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-08,2020-08-26 17:00:00+00:00,0.6329113924051,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-09,2020-09-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-10,2020-10-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-11,2020-11-26 17:00:00+00:00,-4.30209819777,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2020-12,2020-12-26 17:00:00+00:00,-3.267973856209,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-01,2021-01-26 17:00:00+00:00,8.108108108108,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-02,2021-02-26 17:00:00+00:00,-0.8333333333333,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-03,2021-03-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-04,2021-04-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-05,2021-05-26 17:00:00+00:00,-0.8333333333333,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-06,2021-06-26 17:00:00+00:00,-3.389830508475,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-07,2021-07-26 17:00:00+00:00,-1.716738197425,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-08,2021-08-26 17:00:00+00:00,-3.153153153153,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-09,2021-09-26 17:00:00+00:00,-6.578947368421,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-10,2021-10-26 17:00:00+00:00,12.07729468599,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-11,2021-11-26 17:00:00+00:00,9.375,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2021-12,2021-12-26 17:00:00+00:00,3.238866396761,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2022-01,2022-01-26 17:00:00+00:00,27.34375,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2022-02,2022-02-26 17:00:00+00:00,-11.96319018405,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2022-03,2022-03-26 17:00:00+00:00,-6.620209059233,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2022-04,2022-04-26 17:00:00+00:00,6.870229007634,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-01,2023-01-26 17:00:00+00:00,-1.360544217687,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-02,2023-02-26 17:00:00+00:00,-8.910891089109,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-03,2023-03-26 17:00:00+00:00,-4.347826086957,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-04,2023-04-26 17:00:00+00:00,1.149425287356,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-05,2023-05-26 17:00:00+00:00,-15.15151515152,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-06,2023-06-26 17:00:00+00:00,7.042253521127,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-07,2023-07-26 17:00:00+00:00,-11.97478991597,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-08,2023-08-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-09,2023-09-26 17:00:00+00:00,-2.763819095477,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-10,2023-10-26 17:00:00+00:00,-8.270676691729,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-11,2023-11-26 17:00:00+00:00,14.75409836066,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2023-12,2023-12-26 17:00:00+00:00,2.857142857143,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-01,2024-01-26 17:00:00+00:00,-0.4716981132076,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-02,2024-02-26 17:00:00+00:00,0.2369668246446,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-03,2024-03-26 17:00:00+00:00,-10.79812206573,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-04,2024-04-26 17:00:00+00:00,8.80829015544,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-05,2024-05-26 17:00:00+00:00,8.095238095238,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-06,2024-06-26 17:00:00+00:00,-4.845814977974,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-07,2024-07-26 17:00:00+00:00,2.314814814815,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-08,2024-08-26 17:00:00+00:00,3.485838779956,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-09,2024-09-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-10,2024-10-26 17:00:00+00:00,-1.315789473684,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-11,2024-11-26 17:00:00+00:00,1.333333333333,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2024-12,2024-12-26 17:00:00+00:00,-0.4385964912281,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-01,2025-01-26 17:00:00+00:00,1.762114537445,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-02,2025-02-26 17:00:00+00:00,3.463203463203,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-03,2025-03-26 17:00:00+00:00,4.18410041841,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-04,2025-04-26 17:00:00+00:00,6.024096385542,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-05,2025-05-26 17:00:00+00:00,0,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-06,2025-06-26 17:00:00+00:00,-1.136363636364,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-07,2025-07-26 17:00:00+00:00,-7.421875,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-10,2025-10-26 17:00:00+00:00,-6.874671801155,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-11,2025-11-26 17:00:00+00:00,16.45908445318,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2025-12,2025-12-26 17:00:00+00:00,5.641025641026,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2026-01,2026-01-26 17:00:00+00:00,1.941747572816,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2026-06,2026-06-26 17:00:00+00:00,7.8125,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2026-07,2026-07-26 17:00:00+00:00,1.449275362319,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2026-08,2026-08-26 17:00:00+00:00,8.095238095238,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2026-09,2026-09-26 17:00:00+00:00,-3.193832599119,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2026-10,2026-10-26 17:00:00+00:00,-9.643641141502,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_food,2026-11,2026-11-26 17:00:00+00:00,10.7204539847,,revised,th_pig_long.csv; days 1-21; mean of matched category medians
+th_policy,2026-12,2026-12-13 10:00:00+00:00,-1,,bound,B7 and B20 cut by 0.70 baht/l on 12 Dec
+th_pump,2017-07,2017-07-26 17:00:00+00:00,-1.123364380429,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2017-08,2017-08-26 17:00:00+00:00,3.534173648835,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2017-09,2017-09-26 17:00:00+00:00,1.884902172776,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2017-10,2017-10-26 17:00:00+00:00,1.232248471308,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2017-11,2017-11-26 17:00:00+00:00,1.891763142633,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2017-12,2017-12-26 17:00:00+00:00,0.3292291294315,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-01,2018-01-26 17:00:00+00:00,1.793673285333,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-02,2018-02-26 17:00:00+00:00,-1.041159626933,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-03,2018-03-26 17:00:00+00:00,-1.322854247291,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-04,2018-04-26 17:00:00+00:00,2.564231248847,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-05,2018-05-26 17:00:00+00:00,4.343326233331,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-06,2018-06-26 17:00:00+00:00,-0.07426655440507,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-07,2018-07-26 17:00:00+00:00,0.4751118332223,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-08,2018-08-26 17:00:00+00:00,1.215258994149,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-09,2018-09-26 17:00:00+00:00,2.51278258432,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-10,2018-10-26 17:00:00+00:00,0.9963525142799,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-11,2018-11-26 17:00:00+00:00,-3.628580865002,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2018-12,2018-12-26 17:00:00+00:00,-7.354748100017,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-01,2019-01-26 17:00:00+00:00,-5.490219441688,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-02,2019-02-26 17:00:00+00:00,2.857457304523,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-03,2019-03-26 17:00:00+00:00,5.150203669928,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-04,2019-04-26 17:00:00+00:00,1.65272895143,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-05,2019-05-26 17:00:00+00:00,1.490274302246,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-06,2019-06-26 17:00:00+00:00,-6.724239110289,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-07,2019-07-26 17:00:00+00:00,1.969394972606,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-08,2019-08-26 17:00:00+00:00,-2.034376877277,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-09,2019-09-26 17:00:00+00:00,-0.3433498324567,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-10,2019-10-26 17:00:00+00:00,-1.095097443062,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-11,2019-11-26 17:00:00+00:00,-0.3738444497452,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2019-12,2019-12-26 17:00:00+00:00,1.125761783815,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-01,2020-01-26 17:00:00+00:00,1.183884422557,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-02,2020-02-26 17:00:00+00:00,-4.095161909352,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-03,2020-03-26 17:00:00+00:00,-9.086996762613,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-04,2020-04-26 17:00:00+00:00,-19.40205749398,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-05,2020-05-26 17:00:00+00:00,-1.171775009313,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-06,2020-06-26 17:00:00+00:00,14.29410425592,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-07,2020-07-26 17:00:00+00:00,2.824253480452,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-08,2020-08-26 17:00:00+00:00,0.2416146785593,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-09,2020-09-26 17:00:00+00:00,-2.177995944567,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-10,2020-10-26 17:00:00+00:00,1.466252884875,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-11,2020-11-26 17:00:00+00:00,0.4006647590242,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2020-12,2020-12-26 17:00:00+00:00,6.391744878,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-01,2021-01-26 17:00:00+00:00,3.76057360355,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-02,2021-02-26 17:00:00+00:00,6.211913013591,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-03,2021-03-26 17:00:00+00:00,4.544346247954,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-04,2021-04-26 17:00:00+00:00,-0.5785392106124,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-05,2021-05-26 17:00:00+00:00,3.085199085914,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-06,2021-06-26 17:00:00+00:00,2.846567326455,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-07,2021-07-26 17:00:00+00:00,4.02778985644,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-08,2021-08-26 17:00:00+00:00,0.2178126335319,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-09,2021-09-26 17:00:00+00:00,-0.2389314825118,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-10,2021-10-26 17:00:00+00:00,3.740081506221,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-11,2021-11-26 17:00:00+00:00,1.946490216463,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2021-12,2021-12-26 17:00:00+00:00,-5.658350716139,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2022-01,2022-01-26 17:00:00+00:00,4.914588237307,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2022-02,2022-02-26 17:00:00+00:00,5.126650981851,,revised,"Thai retail B7 and gasohol 95, days 1-21"
+th_pump,2026-12,2026-12-26 03:17:41+00:00,-4.822275996831,,revised,"Thai retail B7 and gasohol 95, days 1-21"
