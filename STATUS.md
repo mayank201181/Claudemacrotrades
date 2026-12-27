@@ -4085,7 +4085,7 @@ a compliance view). Details in `docs/history.md`.
     now importance and interest first, then the later one; this replaces "newest first" of 25 Dec. No quota, no rule on any
     subject. The sentence "has the price noticed, a first that nobody has priced" is out: with markets shut it lifted every
     weekend strike. Arguments, charts and well-known writers can be items; one running story is one item; the small line
-    names the market. Live for Mon 28 Dec: Carbon `ccad5b93748ba0c3`, its second team `62d7369220565898`, Hybrid
+    names the market. Live for Mon 28 Dec: Carbon (`ccad5b93748ba0c3` at 16:35, now `c28ab4256389e4ff`), its second team `62d7369220565898`, Hybrid
     `writer_live.txt` and `E_day_reader.txt`. The Hybrid text was not run on a full page before. Undo: project files
     `gemini_themes_not_trades/v3/before_like_grok/` and `gemini_race/antigravity/roles/before_news_like_grok_27dec/`.
     Links of Grok's posts, lost on the way to the writer until now, are kept from Monday.
@@ -4095,13 +4095,15 @@ a compliance view). Details in `docs/history.md`.
     From Mon 28 Dec also: strikes beside large option expiries (his words 16:33); what misses the first 30 or 40 stays on the
     page in the second half (16:39). WATCH CHECK (his words 16:45: "it's not compulsory to put everything"): once the page
     stands, the Hybrid writer compares it with Attention and Next 2 days (`roles/watch_look.py`), as with the large moves.
-    Carbon: asked of its thread the same evening, not confirmed when this was written.
+    Carbon: live since 17:00 SGT, read back; tried on Sunday's page (107 of 107 rows read, one line and two calendar entries added).
     CHARTS (his words 16:56 "enable the main news tab and emails also to show the charts"): on News the post stands under the
     item (`MacroDeskPosts.items()` in `site/posts.js`, PR #1175, Codex clear, live 17:02, looked at on the live site). For the
     mail: project files `news_like_grok/tools/post_pictures.py` (our side, needs Chromium) and `add_charts.py` (the writer);
-    in the Hybrid kit from Mon 28 Dec, never yet in a real mail; Carbon asked.
+    in the Hybrid kit from Mon 28 Dec, never yet in a real mail. Gmail's tools take linked pictures out, attached ones stay.
+    Carbon: post links go back into the Grok finds by code from Mon 28 Dec; attached charts in its email from Tue 29 Dec, tried
+    with a draft (task text live 17:25 SGT, `c28ab4256389e4ff`; `make_desks.py` writes the list of charts from that day).
     NEXT EVENT OR CHART LEVEL in the market line only where it obviously helps (his words 16:52): `news_like_grok/tools/
-    next_and_levels.py`; Hybrid from Mon 28 Dec, Carbon asked.
+    next_and_levels.py`; Hybrid and Carbon from Mon 28 Dec.
     OPEN: compare Monday's two pages with Grok's morning mail; look at the first real mail with charts; one sentence in Carbon on how to read Grok's mails, to be put to him with Monday's
     page; from Tue 29 Dec the single Grok mails read from `dash.feeds` (audit thread's `build_inputs.py`).
 
