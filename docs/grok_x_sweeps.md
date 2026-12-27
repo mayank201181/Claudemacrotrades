@@ -49,7 +49,8 @@ news; only the daily Themes update (10:37 SGT) reads them.
 - THE REASON (owner's ask, 27 Dec 2026, 20:43 SGT: "put a line or two if they have given any reason ... any rationale
   behind the change of view or that view"): from Mon 28 Dec both routines send a 14th field, the reason in the person's
   exact words from the post, its thread or an own post of the 21 days before, and after a change of side what changed it;
-  NONE GIVEN when there is none. Set on 27 Dec by a message to the bot at grok.com in his Chrome (sidebar, Bots, Chief of
+  empty when the person gave none (his words 27 Dec, 21:07 SGT: "If the actual reason from the person is not there, then
+  don't make up any reason or don't put any generic reason"). Set on 27 Dec by a message to the bot at grok.com in his Chrome (sidebar, Bots, Chief of
   Staff): no visit and no Allow tap needed. The Themes update checks it and writes it as the Why line.
 - Prompts, format and checks: project files `themes_tab/x_voices/README.md`.
 
