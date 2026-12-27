@@ -3873,6 +3873,14 @@ a compliance view). Details in `docs/history.md`.
     writes and mails the page, no Opus writer in the thread (his words 25 Dec 21:56). Sat 26 Dec worked: reading done 08:16 SGT,
     mail 09:42, dashboard 09:49, 154 entries. OPEN: Sunday's comparison with the page GPT Astra writes from the same notes; who writes
     from Mon 28 Dec; Mon 28 Dec compare Antigravity's show lists with the Gemini and Opus digests; the backup start has never run.
+    27 DEC, WHO READS THE SHOWS: Claude Duet writes the Hybrid page until Wed 30 Dec (his words 26 Dec 09:54 SGT); from Thu 31 Dec
+    Opus 5.6 high here again. One Antigravity morning costs about 25 points of its week, so a week pays about four; halving the agents
+    saved nothing. Gemini app trial on Sunday's 251 shows: first reading 661 facts against Antigravity's 674, second reading 199 more,
+    every hidden test sentence found in both. MON 28 DEC both sides read every show twice, plus a checker, compared like for like (his
+    words 10:33 SGT); if Gemini is on par it takes over and Antigravity reads once as backup. How-to: project files
+    `gemini_race/night_shows/README.md`. OPEN: the four Gemini night tasks are not saved yet (Google shows its robot check to the
+    built-in browser since 10:52 SGT). TUE 29 DEC, by 10:15 SGT: one proposal for Thu 31 Dec onward, with the test he asked for at
+    10:37 SGT: Opus reads nothing in bulk, Opus 5.6 max for the writing only, after the Wed 30 Dec 22:00 SGT reset.
 
 141. **Rules review (25 Dec 2026 SGT; owner's ask 13:56 SGT, six answers 14:20 to 14:47 SGT, thread "Review all our existing
     rules").** Every rule behind the three themes pages and the old Takeaways was listed for the owner; the list is in project files
