@@ -132,7 +132,7 @@ def fixed(m, mode="entry", h=20, named=None):
         prompt, far, base = nearby, nearby+5, .036
     else:
         month = int(mode)
-        prompt = pd.PeriodIndex.from_fields(year=entry.year+(entry.month >= 6).astype(int),
+        prompt = pd.PeriodIndex.from_fields(year=(entry.year+(entry.month >= 6).astype(int)).to_numpy(),
                                              month=np.full(len(ix), month), freq="M")
         far, base = prompt+(4-month), .048
     expiry = pd.DatetimeIndex(cal.reindex(prompt).values)

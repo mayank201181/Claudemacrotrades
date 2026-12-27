@@ -219,3 +219,37 @@ def simulated():
 
 if __name__ == "__main__":
     print(simulated())
+
+
+@pytest.mark.parametrize("month", (1, 2, 3))
+def test_winter_year_changes_every_june(monkeypatch, month):
+    """Pandas 2.2 interprets Index-valued year fields as one repeated year."""
+    import tapes
+    ix = pd.bdate_range("2011-05-20", "2014-01-30")
+    columns = pd.period_range("2011-01", "2014-06", freq="M")
+    cal = pd.Series(columns.to_timestamp()-pd.offsets.BDay(3), index=columns)
+    x = pd.DataFrame(np.ones((len(ix), len(columns))), index=ix, columns=columns)
+
+    class Reader:
+        @staticmethod
+        def _delivery(calendar, dates):
+            return calendar.index[calendar.searchsorted(dates)]
+
+        @staticmethod
+        def _select(prices, names):
+            return pd.Series(prices.to_numpy()[np.arange(len(prices)), columns.get_indexer(names)],
+                             index=prices.index)
+
+    named = Reader(), cal, x
+    monkeypatch.setattr(tapes, "hh_raw", lambda: named)
+    m = tapes.winter(month, ix)
+    f = fixed(m, month, named=named).f
+    for year in [2011, 2012, 2013]:
+        new = f"{year+1}-{month:02d}/{year+1}-04"
+        june = pd.Timestamp(year, 6, 1)
+        june = ix[ix.searchsorted(june)]
+        assert m.f.at[june, "contract"] == new
+        assert pd.isna(m.f.at[june, "move"])
+        assert f.at[ix[ix.get_loc(june)-1], "held"] == new
+        assert m.f.loc[f"{year}-11", "close"].notna().all()
+        assert (f.loc[f"{year}-09", "planned"] == 20).all()

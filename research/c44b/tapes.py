@@ -112,7 +112,7 @@ def winter(month, calendar):
     """Each June start a new fixed January, February or March against April."""
     reader, cal, quotes = hh_raw()
     ix = pd.DatetimeIndex(calendar)
-    leg = pd.PeriodIndex.from_fields(year=ix.year+(ix.month >= 6).astype(int),
+    leg = pd.PeriodIndex.from_fields(year=(ix.year+(ix.month >= 6).astype(int)).to_numpy(),
                                      month=np.full(len(ix), month), freq="M")
     far = leg+(4-month)
     x = quotes.reindex(ix)
