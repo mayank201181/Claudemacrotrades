@@ -8,7 +8,6 @@ from UTC days (a different boundary), never mixed in a single denominator.
 """
 import hashlib
 import json
-from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -66,19 +65,18 @@ def range_history(frame):
 def main():
     src = pd.read_csv(HERE / 'wti_named.csv', parse_dates=['friday','monday','tuesday'])
     keys = ['trade_date','contract_id','volume','ohlc_ok','degraded_date','high','low']
-    daily = parquet('daily_contracts',keys)
+    daily = parquet('daily_contracts',keys+['instrument_id'])
     bars = parquet('intraday_15m_contracts',keys+['timestamp','open','instrument_id'])
     bars['timestamp'] = bars.timestamp.dt.tz_convert(NY)
     minute = parquet('minute_front_contracts',keys + ['timestamp','open','instrument_id'])
     minute['timestamp'] = minute.timestamp.dt.tz_convert(NY)
-    minute = minute[(minute.volume > 0) & minute.ohlc_ok]
+    minute = minute[(minute.volume > 0) & minute.ohlc_ok &
+                    (minute.timestamp.dt.weekday == 6) & (minute.timestamp.dt.hour == 18)]
     fixed = [('NY sessions (15 min)',range_history(bars[bars.volume > 0])),
              ('folded UTC days',range_history(daily[daily.volume > 0]))]
     rows = []
     for r in src[src.qualifies].itertuples():
-        start = (r.monday - pd.Timedelta(days=1)).tz_localize(NY) + pd.Timedelta(hours=18)
-        # A change to local DST during that Sunday can make elapsed hours differ.
-        start = start.replace(hour=18)
+        start = (r.monday - pd.Timedelta(hours=6)).tz_localize(NY)
         ix = (minute.contract_id == r.contract) & minute.timestamp.between(
             start, start+pd.Timedelta(minutes=59))
         obs = minute.loc[ix].sort_values('timestamp')
@@ -87,7 +85,7 @@ def main():
                    named_15min_open_usd=np.nan, range20_basis='unavailable', adr20_named_usd=np.nan,
                    adverse_named_adr=np.nan, favourable_named_adr=np.nan)
         day = daily[(daily.trade_date == r.monday) & (daily.contract_id == r.contract)]
-        row['daily_named_id'] = bool(len(day)==1)
+        row['daily_named_id'] = bool(len(day)==1 and day.instrument_id.iloc[0]==r.instrument_id)
         if len(obs):
             first = obs.iloc[0]
             assert first.instrument_id == r.instrument_id
