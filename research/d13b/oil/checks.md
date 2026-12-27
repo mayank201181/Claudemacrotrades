@@ -6,7 +6,7 @@
 | 1 | Heating oil | done | HO front with month-end exclusion, HOF27 robustness and [individual paths](paths.csv). [May 2026 minute tape](heating_tape.md) recovers 2 March separately. |
 | 1 | First trade and timing bias | partial | [ICE 2019 and 18:00 hourly comparisons](opening_check.csv). Full ICE tape unavailable. First positive-volume minutes checked for WTI and the available May heating-oil tape. |
 | 1 | Raw and search-adjusted shuffles | done | 100,000 raw, 20,000 joint [oil searches](search_family.csv), second 100,000 and full-topic bound. A further 20,000 draws covered [all 2,425 archived rows](search_replay.csv). Consecutive July weekends grouped. |
-| 1 | Matched controls and 2026 | done | [Daily matches](matched.csv) and [revised marks](matched_dated.csv). Abqaiq outside caliper. Control reuse disclosed. |
+| 1 | Matched controls and 2026 | done | [Daily matches](matched.csv) and [revised marks](matched_dated.csv). Abqaiq outside caliper. [Distinct pairs](distinct_matches.csv) with and without prior rolls. |
 | 1 | Fragility | done | [96 cells](fragility.csv) across two clocks. All six thresholds, four closes and two retention levels. |
 | 1 | Excursions and range multiples | partial | [Daily envelopes](paths.csv), available hourly extrema and separate weekday and WTI ledgers. Exact settlement-cutoff tape incomplete. June and September intraday discrepancies disclosed. |
 | 1 | Contract roll and year-end | partial | [Roll ledger](excluded_rolls.csv) identifies 16 exclusions, seven paired bridges and [three ICE proxy estimates](roll_checks.csv). Zero scheduled roll in scored cases. Year-crossing lead-ins split. |

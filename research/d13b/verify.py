@@ -168,6 +168,52 @@ def check_oil():
     assert len(set((r['clock'],r['cut'],r['end'],r['retention']) for r in grid))==len(grid)==96
 
 
+def check_distinct():
+    """Independently enumerate feasible small match sets using the saved inputs."""
+    from statistics import stdev
+
+    pairs = read('oil/distinct_matches')
+    inputs = read('oil/eligible_gaps')
+    for test in ('D13 Brent','Dated Brent'):
+        group = [r for r in inputs if r['test']==test and not yes(r['linked'])]
+        def vector(r):
+            return [math.log(float(r['gap_pct'])),float(r['week']) if r['week'] else math.nan,
+                    math.log(float(r['ovx'])) if r['ovx'] else math.nan]
+        sd = [stdev(v for v in col if math.isfinite(v)) for col in zip(*map(vector,group))]
+        for era in ('pre-2026','2026'):
+            for clean in (False,True):
+                data = {r['session']:r for r in group if r['session'].startswith('2026')==(era=='2026')}
+                rows = [r for r in pairs if r['test']==test and r['era']==era and yes(r['exclude_prior_rolls'])==clean]
+                assert sorted(r['case'] for r in rows)==sorted(d for d,r in data.items() if yes(r['report']))
+                best = {frozenset():0.}
+                assigned = []
+                total = 0.
+                for row in rows:
+                    case = data[row['case']]
+                    neighbors = {}
+                    for d,ctrl in data.items():
+                        if yes(ctrl['report']) or (clean and (yes(case['week_switch']) or yes(ctrl['week_switch']))):
+                            continue
+                        dx = [(a-b)/s for a,b,s in zip(vector(case),vector(ctrl),sd)]
+                        if all(abs(x)<=1.5 for x in dx):
+                            neighbors[d]=math.hypot(*dx)
+                    assert len(neighbors)==int(row['options'])
+                    if yes(row['accepted']):
+                        key = row['control']
+                        assigned.append(key)
+                        assert yes(row['hit'])==yes(case['hit']) and yes(row['control_hit'])==yes(data[key]['hit'])
+                        close(neighbors[key],row['distance'])
+                        total+=neighbors[key]
+                    for previous,cost in list(best.items()):
+                        for control,distance in neighbors.items():
+                            if control not in previous:
+                                nxt = previous | {control}
+                                best[nxt]=min(best.get(nxt,math.inf),cost+distance)
+                n = max(len(used) for used in best)
+                assert len(assigned)==len(set(assigned))==n
+                close(total,min(cost for used,cost in best.items() if len(used)==n))
+
+
 def check_wire_history():
     news = read('oil/wire_selection')
     obs, controls = read('oil/wire_paths'), read('oil/wire_controls')
@@ -383,7 +429,7 @@ if __name__=='__main__':
     args.add_argument('--ledgers',action='store_true',help='Skip final document validation')
     if not __debug__:
         raise RuntimeError('Run without -O to keep assertions active')
-    for test in (check_protocol,check_wti,check_oil,check_wire_history,check_heating,check_gas,check_equity):
+    for test in (check_protocol,check_wti,check_oil,check_distinct,check_wire_history,check_heating,check_gas,check_equity):
         test()
         print(test.__name__, 'passed')
     if not args.parse_args().ledgers:

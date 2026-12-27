@@ -89,6 +89,10 @@ The 20 July 2026 hit follows 13 July and counts only once. Other Gulf weekends c
 
 Nearest non-report gap in the same era, with replacement. Compare log gap, prior five-close percentage change and log OVX before Friday, each within 1.5 pooled standard deviations. Abqaiq fails the gap caliper on both clocks. The daily rule passes. With revised marks, five of six 2026 cases match the same 11 May weekend. Earlier years still favour retention, but the recent data cannot separate the headline from the prevailing market. Some five-close inputs span roll dates, flagged in the ledgers.
 
+**Allow each control only once.** At the earlier 2026 opening marks, just two of six reports can be paired with distinct weekends inside the same limits. The 20 April report beat 13 April. The 8 June report lost to 11 May. That leaves **1/2 versus 1/2**. The other four successes cannot supply four more independent pairs. Daily opens still favour reports, 4/5 versus 2/5. Before 2026 both clocks show 3/3 versus 1/3. [Pair assignments and exclusions](oil/distinct_matches.csv) maximize the number of pairs, then minimize total distance without using returns after entry.
+
+Requiring both prior weeks to be free of scheduled rolls changes the revised 2026 comparison to 2/2 versus 1/2 and the daily comparison to 4/4 versus 1/4. Earlier years fall to one pair on each clock. The evidence that the attack itself adds information depends on very few independent comparisons. [Calculation](oil/distinct_matches.py)
+
 ### 5. Fragility
 
 D13 clock, grouped. Each cell gives **half / full** signed gap retained as two hit counts with their own denominators. Friday is background only. [Both clocks and all comparator counts](oil/fragility.csv)
