@@ -9,7 +9,7 @@
 | 1 | Matched controls and 2026 | done | [Daily matches](matched.csv) and [revised marks](matched_dated.csv). Abqaiq outside caliper. Control reuse disclosed. |
 | 1 | Fragility | done | [96 cells](fragility.csv) across two clocks. All six thresholds, four closes and two retention levels. |
 | 1 | Excursions and range multiples | partial | [Daily envelopes](paths.csv), available hourly extrema and separate weekday and WTI ledgers. Exact settlement-cutoff tape incomplete. |
-| 1 | Contract roll and year-end | partial | [Roll ledger](excluded_rolls.csv) identifies 16 exclusions, seven paired bridges. Zero scheduled roll in scored cases. Year-crossing lead-ins split. |
-| 1 | 24 Dec contracts and 1% price | partial | [Six dated closes](christmas.csv) with exact and tick thresholds. NYMEX close proxies only, no official ICE settlement or Friday anchor. |
-| 1 | Weekend reports since settlement | partial | UKMTO 270 and Ras Isa distinguished. Archive coverage limited, second-side confirmation unavailable. |
+| 1 | Contract roll and year-end | partial | [Roll ledger](excluded_rolls.csv) identifies 16 exclusions, seven paired bridges and [three ICE proxy estimates](roll_checks.csv). Zero scheduled roll in scored cases. Year-crossing lead-ins split. |
+| 1 | 24 Dec contracts and 1% price | partial | [Six dated closes](christmas.csv) with exact and tick thresholds. [Same-provider checks](christmas_check.csv) pass. NYMEX close proxies only, no official ICE settlement or Friday anchor. |
+| 1 | Weekend reports since settlement | partial | [Dated reports](christmas_reports.csv) separate Al Jubail, Ras Isa, older IMO entries and Iranian mine claims. Archive coverage limited, second-side confirmation unavailable for the new claims. |
 | 1 | Chart, grade and holder implications | done | [Opening-price comparison](opening.svg), explicit rejection and remaining evidence. |

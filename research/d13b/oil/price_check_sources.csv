@@ -1,0 +1,4 @@
+label,url,accessed,sha256,size
+co1.csv,https://raw.githubusercontent.com/ashish1610dhiman/statistical_factors_brent/dbc6103978166944ef5bd4fffd7d7692087d28be/data/Crude%20oil/Jun23.csv,2026-12-27T01:41:31+00:00,edabd3eb7c6cfb1306d53b7b0f5b795bae3bd29e6a2de7fe4f0951ca00369e8b,117346
+co2.csv,https://raw.githubusercontent.com/ashish1610dhiman/statistical_factors_brent/dbc6103978166944ef5bd4fffd7d7692087d28be/data/Crude%20oil/CO2.csv,2026-12-27T01:41:32+00:00,4ff6c5e74d84762bc137f98569ca5315b705c86383ed7fefd2d540fc7eee8c56,116924
+brent_curve,https://raw.githubusercontent.com/Jorge2215/BreantMonitor/7454a392af93562246f2a081a3315f453c850893/Data/raw.json,2026-12-27T01:41:32+00:00,af5345a8ad3c2b8f29c431a44bcfcff0bff277b5f8d9c573a37ce29aa6c5b0c1,296084
