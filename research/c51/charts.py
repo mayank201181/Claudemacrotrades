@@ -14,7 +14,7 @@ from matplotlib.ticker import MaxNLocator
 
 from .design import DAYS, OUT, WINDOWS, idx, last
 from .inference import cluster, matched
-from .sweden import lookup
+from .sweden import lookup, weekly_sales
 
 INK, GREY, EDGE = "#102c3c", "#4b636e", "#d6e1e5"
 TEAL, BLUE, AMBER, PALE = "#007c75", "#3665af", "#bc4a19", "#e5f5f1"
@@ -58,13 +58,13 @@ def save(f, name, note, source):
 def stages(events, tests):
     f = setup(
         1,
-        "When did the currency move?",
-        "Main pair, in the direction of the programme. Each circle is a dated case. Diamonds show the median across dates.",
+        "No stage clears the 10% false-discovery cut",
+        "Main pair, signed with the programme. Each circle represents one date. Diamonds show median gross moves.",
     )
     axes = f.subplots(4, 1, sharex=True)
     f.subplots_adjust(left=0.208, right=0.80, top=0.735, bottom=0.205, hspace=0.18)
     f.text(0.055, 0.765, "WINDOW", size=8, weight="bold", color=GREY)
-    f.text(0.835, 0.765, "RIGHT / DATES", size=8, weight="bold", color=GREY)
+    f.text(0.862, 0.765, "RIGHT / N", size=8, weight="bold", color=GREY, ha="center")
     f.text(0.947, 0.765, "NET BP", size=8, weight="bold", color=GREY, ha="right")
     series = ["News day", "Wait to start", "First 20¹", "Remainder"]
     for s, ax, name in zip(WINDOWS, axes, series):
@@ -140,19 +140,19 @@ def swedish(engine, world, yields, policy):
     span = DAYS[news - 1 : stop + 1]
     f = setup(
         2,
-        "The Swedish hedge, September 2023 to January 2024",
-        "Krona strength from the close before the policy announcement. Shading marks the confirmed selling window.",
-        8.5,
+        "SEK fell against EUR in two months of the hedge",
+        "SEK strength since 20 Sep 2023. The dotted line marks the 21 Sep news. Shading covers 25 Sep 2023 to 26 Jan 2024.",
+        10.4,
     )
-    axes = f.subplots(2, 1, sharex=True, gridspec_kw={"height_ratios": [2.1, 1]})
-    f.subplots_adjust(left=0.109, right=0.938, top=0.738, bottom=0.173, hspace=0.25)
-    a, b = axes
+    axes = f.subplots(3, 1, sharex=True, gridspec_kw={"height_ratios": [2.1, 1, 0.85]})
+    f.subplots_adjust(left=0.109, right=0.938, top=0.767, bottom=0.15, hspace=0.34)
+    a, volume, b = axes
     for ax in axes:
         ax.axvspan(DAYS[start], DAYS[stop], color=PALE, zorder=0)
         ax.axvline(DAYS[news], color=AMBER, ls=":", lw=1.4)
         ax.axhline(0, color=GREY, lw=0.8)
         ax.grid(axis="y", lw=0.7, color=EDGE)
-        ax.set_xlim(span[0] - pd.Timedelta(days=2), span[-1] + pd.Timedelta(days=2))
+        ax.set_xlim(span[0] - pd.Timedelta(days=2), span[-1] + pd.Timedelta(days=3))
     for code, col in [("EUR", INK), ("USD", BLUE), ("NOK", TEAL)]:
         v = engine.book("SEK", code).value[news - 1 : stop + 1]
         a.plot(span, v - v[0], color=col, lw=2.2, label="vs " + code)
@@ -161,36 +161,66 @@ def swedish(engine, world, yields, policy):
         a.plot(w.index, w - w.iloc[0], color=AMBER, ls="--", lw=1.8, label="ACWI in USD")
     a.legend(loc="lower left", bbox_to_anchor=(0, 1.00), frameon=False, ncol=4)
     a.set_ylabel("Log bp", labelpad=10)
+    flows = weekly_sales()
+    for pos, (col, name, color) in enumerate([("usd_m", "USD sold", BLUE), ("eur_m", "EUR sold", INK)]):
+        offset = pd.Timedelta(days=-1.25 if pos == 0 else 1.25)
+        volume.bar(flows.index + offset, flows[col], width=2.2, color=color, label=name, zorder=2)
+    volume.set_ylabel("Millions per week", labelpad=10)
+    volume.set_ylim(0, 1050)
+    volume.legend(loc="lower left", bbox_to_anchor=(0, 1), frameon=False, ncol=2)
+    volume.text(
+        1,
+        1.05,
+        "Week ending Friday  •  own currency",
+        transform=volume.transAxes,
+        ha="right",
+        color=GREY,
+        size=9,
+    )
     rates = (policy.SEK - policy.EUR) * 100
     sr = rates.loc[span[0] : span[-1]].dropna()
     if len(sr):
-        b.step(sr.index, sr - sr.iloc[0], where="post", color=TEAL, label="Policy gap", lw=1.8)
+        b.step(
+            sr.index,
+            sr - sr.iloc[0],
+            where="post",
+            color=TEAL,
+            label="Riksbank less ECB refinancing rate",
+            lw=1.8,
+        )
     d, m = yields
     if len(d):
         q = d.loc[span[0] : span[-1]]
-        b.plot(q.index, q - q.iloc[0], lw=2, color=INK, label="10y gap")
+        b.plot(q.index, q - q.iloc[0], lw=2, color=INK, label="10y Sweden less Germany")
     elif len(m) and "2023-09" in m.index:
         q = m.loc["2023-09":"2023-12"]
         cut = [pd.Period(month).end_time for month in q.index]
-        b.scatter(cut, q - q.iloc[0], s=57, marker="s", color=INK, label="10y monthly mean vs September")
+        b.scatter(
+            cut,
+            q - q.iloc[0],
+            s=57,
+            marker="s",
+            color=INK,
+            label="10y Sweden less Germany, monthly mean vs September",
+        )
     b.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False)
-    b.set_ylabel("SE − DE change, bp", labelpad=10)
+    b.set_ylabel("Gap change, bp", labelpad=10)
     b.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.TH, interval=2))
     b.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
     b.tick_params(axis="x", pad=8)
     save(
         f,
         "sweden",
-        "By end-December the bank had sold about USD 6.7bn and EUR 1.2bn. Final totals on 26 January were USD 8bn and EUR 2bn.",
-        "Sources   Riksbank annual report and completion notice  /  FX, ACWI and rates in retrievals.csv. Rates are context only.",
+        "The 29 Dec weekly totals are USD 6.600bn and EUR 1.212bn. The 2023 annual report states USD 6.7bn and EUR 1.2bn.",
+        "Sources   Riksbank weekly sales and annual report  /  FX, ACWI and rates in retrievals.csv. Rates are context only.",
     )
 
 
 def norway(events):
     f = setup(
         3,
-        "Norway, changes in the daily amount",
-        "Signed EURNOK moves after costs. Above the diagonal, the move beat its own earlier unchanged-notice controls.",
+        "Norway beat matched dates but fell short of costs",
+        "Each dot marks a change in the daily amount. Above the line, the signed EURNOK move beat its earlier unchanged notices.",
         8.25,
     )
     axes = f.subplots(1, 2)

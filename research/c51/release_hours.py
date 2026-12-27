@@ -7,14 +7,14 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
-from .design import DAYS, NY, cost, event_index, frame, label, split_of
+from .design import DAYS, NY, cost, event_index, frame, label, split_of, uncertain_clock
 from .inference import PERIODS, cluster, filter_period, mean, median
 
 
 def cuts(r):
     """Return price-stamp boundaries. Hour bars are labelled at their start by the vendor."""
     i = event_index(r)
-    if not i or not r["hour"] or i >= len(DAYS):
+    if not i or not r["hour"] or i >= len(DAYS) or uncertain_clock(r):
         return
     news = pd.Timestamp(f"{r['news']} {r['hour']}", tz=r["zone"]).tz_convert("UTC")
     floor = news.floor("h")

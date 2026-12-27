@@ -1,6 +1,6 @@
-month,usd_m,eur_m,status,archive_locator
-2023-09,,,split not yet verified,https://www.riksbank.se/en-gb/markets/the-gold-and-foreign-currency-reserve/the-foreign-currency-reserve/currency-hedging--sales-of-dollars-and-euros/
-2023-10,,,split not yet verified,https://www.riksbank.se/en-gb/markets/the-gold-and-foreign-currency-reserve/the-foreign-currency-reserve/currency-hedging--sales-of-dollars-and-euros/
-2023-11,,,split not yet verified,https://www.riksbank.se/en-gb/markets/the-gold-and-foreign-currency-reserve/the-foreign-currency-reserve/currency-hedging--sales-of-dollars-and-euros/
-2023-12,,,split not yet verified,https://www.riksbank.se/en-gb/markets/the-gold-and-foreign-currency-reserve/the-foreign-currency-reserve/currency-hedging--sales-of-dollars-and-euros/
-2024-01,1300,800,"approximate residual. Annual report USD 6.7bn, EUR 1.2bn through Dec, rounded to 0.1bn. Final USD 8bn, EUR 2bn.",https://www.riksbank.se/globalassets/media/rapporter/arsredovisning/engelska/annual-report-2023.pdf
+month,through_friday,usd_m,friday_usd_m,min_usd_m,max_usd_m,eur_m,friday_eur_m,min_eur_m,max_eur_m,status,archive_locator
+2023-09,2023-09-29,390,390,390,390,0,0,0,0,All sales identified on the weekly reporting basis.,hedge_weekly.csv
+2023-10,2023-10-27,,2320,2320,3010,309,309,309,309,EUR identified. USD bounded by all allocations of the weeks spanning two months.,hedge_weekly.csv
+2023-11,2023-11-24,,2090,1400,2690,351,351,351,351,EUR identified. USD bounded by all allocations of the weeks spanning two months.,hedge_weekly.csv
+2023-12,2023-12-29,,1800,1200,1800,552,552,552,552,EUR identified. USD bounded by all allocations of the weeks spanning two months. See separate annual-report discrepancy in sweden_aggregates.csv.,hedge_weekly.csv
+2024-01,2024-01-26,1400,1400,1400,1400,788,788,788,788,All sales identified on the weekly reporting basis. See separate annual-report discrepancy in sweden_aggregates.csv.,hedge_weekly.csv

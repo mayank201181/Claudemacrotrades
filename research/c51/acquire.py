@@ -17,6 +17,7 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 import requests
+
 from hybrid import duka_guard
 
 from .design import (
@@ -172,7 +173,9 @@ def duka_history(fx, rx, c, side="BID", close_times=None):
         opt = dict(
             path="chart/json3",
             instrument=p[:3] + "/" + p[3:],
-            offer_side=side,
+            # json3 silently returns the default BID when given the word ASK.
+            # A selects the ask. B and the pinned C25 BID give identical bids.
+            offer_side="A" if side == "ASK" else side,
             interval="1HOUR",
             time_direction="P",
             last_update=cursor,
@@ -181,7 +184,7 @@ def duka_history(fx, rx, c, side="BID", close_times=None):
             stocks="true",
             jsonp="a45",
         )
-        name = f"{c}_{side.lower()}_{page}.json"
+        name = f"{c}_{opt['offer_side'].lower()}_{page}.json"
         body = rx.get(
             c,
             "Dukascopy hourly " + side,
@@ -226,6 +229,8 @@ def spreads(pub, fx, rx):
         b, a = bid.reindex(DAYS), ask.reindex(DAYS)
         direct_bid[pair[3:]] = b
         crossed = a <= b
+        if (a.notna() & b.notna()).any() and not (a > b).any():
+            raise ValueError(f"Missing distinct ASK for {pair}")
         x = (10000 * np.log(a / b)).mask(crossed)
         out[pair[3:]] = x
         for y in sorted(set(DAYS.year)):

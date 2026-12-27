@@ -18,6 +18,7 @@ from .design import (
     Q,
     frame,
     idx,
+    uncertain_clock,
 )
 from .features import state as alignment
 
@@ -329,11 +330,7 @@ def robustness(engine, events, extra, shifted, full_terms, spreads, observed):
                 ],
                 "wider_of_quote_or_budget": [stress(r, spreads) for r in sub],
                 "known_hour_only": [
-                    r
-                    for r in sub
-                    if terms[r["id"]]["hour"]
-                    and "proxy" not in terms[r["id"]]["time_basis"]
-                    and "scheduled" not in terms[r["id"]]["time_basis"]
+                    r for r in sub if terms[r["id"]]["hour"] and not uncertain_clock(terms[r["id"]])
                 ],
                 "double_cost": [
                     dict(

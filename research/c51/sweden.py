@@ -29,6 +29,51 @@ def context(series, date, max_days=5):
     return before.index[-1].date().isoformat(), before.iloc[-1]
 
 
+def weekly_sales():
+    """The two issuer exports use the same Friday, cumulative EUR, cumulative USD order."""
+    data = pd.read_csv(OUT / "evidence" / "hedge_weekly.csv", parse_dates=["week_end"])
+    cumulative = data.set_index("week_end")[["cumulative_usd_m", "cumulative_eur_m"]]
+    cumulative.columns = ["usd_m", "eur_m"]
+    expected = pd.date_range("2023-09-29", "2024-01-26", freq="W-FRI")
+    if not cumulative.index.equals(expected) or cumulative.isna().any().any():
+        raise ValueError("Incomplete Riksbank weekly series")
+    amounts = cumulative - cumulative.shift(1, fill_value=0)
+    if (amounts < 0).any().any() or list(amounts.sum()) != [8000, 2000]:
+        raise ValueError("Cumulative Riksbank amounts fail reconciliation")
+    return amounts
+
+
+def monthly_sales(weeks):
+    """No assumption about which day within a week the bank executed.
+
+    Lower bound counts weeks wholly inside a month. Upper adds either
+    adjoining split week. The accounting report is a separate disclosure.
+    """
+    monday, friday = weeks.index - pd.Timedelta(days=4), weeks.index
+    start, finish = monday.to_period("M"), friday.to_period("M")
+    result = []
+    for month in finish.unique():
+        within = weeks[(start == month) & (finish == month)].sum()
+        possible = weeks[(start == month) | (finish == month)].sum()
+        reported = weeks[finish == month]
+        entry = dict(month=str(month), through_friday=str(reported.index[-1].date()))
+        for unit in ("usd_m", "eur_m"):
+            entry[unit] = int(within[unit]) if within[unit] == possible[unit] else ""
+            entry["friday_" + unit] = int(reported[unit].sum())
+            entry["min_" + unit] = int(within[unit])
+            entry["max_" + unit] = int(possible[unit])
+        entry["status"] = (
+            "All sales identified on the weekly reporting basis."
+            if within.equals(possible)
+            else "EUR identified. USD bounded by all allocations of the weeks spanning two months."
+        )
+        if str(month) in {"2023-12", "2024-01"}:
+            entry["status"] += " See separate annual-report discrepancy in sweden_aggregates.csv."
+        entry["archive_locator"] = "hedge_weekly.csv"
+        result.append(entry)
+    return result
+
+
 def history(engine, policy, world, yields):
     daily, monthly = yields
     r = lookup(engine, "SE2023")
@@ -49,7 +94,11 @@ def history(engine, policy, world, yields):
         ("full_execution", j, finish),
         ("from_news_close", i + 1, finish),
     ]
-    sales = {x["month"]: x for x in read_evidence("hedge_months.csv")}
+    # Outcomes only. Never use these ex-post amounts for eligibility, sizing or signs.
+    weeks = weekly_sales()
+    months = monthly_sales(weeks)
+    frame("evidence/hedge_months", months)
+    sales = {x["month"]: x for x in months}
     for month in pd.period_range("2023-09", "2024-01", freq="M"):
         a, b = idx(str(month.start_time.date())), last(str(month.end_time.date()))
         intervals.extend(
@@ -67,12 +116,18 @@ def history(engine, policy, world, yields):
         d0, w0 = context(world, DAYS[a - 1])
         d1, w1 = context(world, DAYS[b])
         month = name.split("_")[-1] if name.startswith(("active_", "calendar_")) else ""
-        complete_month = month and b == last(str(pd.Period(month).end_time.date()))
+        complete_month = (
+            month
+            and a == idx(str(pd.Period(month).start_time.date()))
+            and b == last(str(pd.Period(month).end_time.date()))
+        )
         actuals = sales.get(month, {})
-        if name == "full_execution":
-            actuals = dict(usd_m="8000", eur_m="2000", status="confirmed completed totals")
-        if name == "through_2023":
-            actuals = dict(usd_m="6700", eur_m="1200", status="rounded in 2023 annual report")
+        if name in ("first20", "rest", "full_execution", "through_2023"):
+            assert DAYS[a].weekday() == 0 and DAYS[b].weekday() == 4
+            actuals = weeks.loc[DAYS[a] : DAYS[b]].sum().to_dict()
+            actuals["status"] = "Sum of complete Riksbank reporting weeks."
+            if name == "through_2023":
+                actuals["status"] += " Annual report separately states USD 6.7bn and EUR 1.2bn."
         for other in ("EUR", "USD", "NOK"):
             v = engine.window(r, other, name, a, b)
             lines.append(
@@ -94,6 +149,10 @@ def history(engine, policy, world, yields):
                     acwi_total_return_bp=w1 - w0,
                     usd_sold_m=actuals.get("usd_m", ""),
                     eur_sold_m=actuals.get("eur_m", ""),
+                    usd_sold_min_m=actuals.get("min_usd_m", actuals.get("usd_m", "")),
+                    usd_sold_max_m=actuals.get("max_usd_m", actuals.get("usd_m", "")),
+                    reporting_friday_usd_m=actuals.get("friday_usd_m", ""),
+                    reporting_friday_eur_m=actuals.get("friday_eur_m", ""),
                     sales_basis=actuals.get("status", ""),
                 )
             )

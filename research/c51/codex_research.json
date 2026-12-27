@@ -1,0 +1,13 @@
+{
+  "topic": "C51 | When do currencies respond to announced official FX programmes?",
+  "headline": "Outside Norway, currencies moved with official demand against peers on 12 of 17 starts, averaging +70 bp after costs over the first 20 sessions. None of the 18 timing tests cleared the 10% false-discovery cut.",
+  "n": 17,
+  "base_rate": 0.35294117647058826,
+  "caveat": "Grade B applies to this window only. 10 of 17 dates covered costs. The mean of five earlier matched outcomes covered costs on 6 of the same 17 dates. The evidence is limited to four currencies and three later dates.",
+  "assets": [
+    "FX"
+  ],
+  "as_of": "2026-12-24",
+  "grade": "B",
+  "why_rejected": "Adjusted p was 0.615. Removing the two strongest years, both Swedish starts, left a slightly negative score after scaling by volatility and duration. No grade A."
+}

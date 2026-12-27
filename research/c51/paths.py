@@ -22,6 +22,7 @@ from .design import (
     qualify,
     ranges,
     split_of,
+    uncertain_clock,
     weights,
 )
 from .evidence.prepare_norway import workdays
@@ -174,12 +175,12 @@ class Engine:
             )
         return self.books[key]
 
-    def window(self, r, which, stage, a, b, sign=None, no_oil=False):
+    def window(self, r, which, stage, a, b, sign=None, no_oil=False, notice=None):
         c = r["currency"]
         direction = int(r["sign"]) if sign is None else int(sign)
         book = self.book(c, which, no_oil)
         metrics = book.measure(a, b, direction)
-        i = event_index(r)
+        i = event_index(r) if notice is None else notice
         group = qualify(r)
         denominator = MAIN[c] if which == "main" else which
         if which == "Nordic_peer":
@@ -217,21 +218,13 @@ class Engine:
                 r = dict(
                     r, news=r["full_terms_day"], hour=r.get("full_terms_hour", ""), time_basis="full terms"
                 )
-            unknown = (
-                not r["hour"]
-                and r["time_basis"] not in ("before NY close", "after NY close")
-                or any(x in r["time_basis"].lower() for x in ("proxy", "scheduled", "unknown"))
-            )
-            bounds = ranges(r, shift=int(late_clock and unknown), observed=observed)
+            bounds = ranges(r, shift=int(late_clock and uncertain_clock(r)), observed=observed)
+            # Both the common and the Norwegian paths use the same displaced
+            # notice, including the overlap check for the first calendar day.
+            notice = bounds["news"][0]
             for stage in (*WINDOWS, "fixed20"):
                 for which in ["main", "basket"]:
-                    ob = self.window(r, which, stage, *bounds[stage], no_oil=no_oil)
-                    if late_clock and unknown:
-                        news = bounds["news"][0]
-                        ob["news_ny"] = label(news)
-                        a, b = bounds[stage]
-                        if stage in ("first20", "fixed20") and None not in (a, b, news):
-                            ob["news_in_flow"] = a <= news <= b
+                    ob = self.window(r, which, stage, *bounds[stage], no_oil=no_oil, notice=notice)
                     all_stages.append(ob)
             if r["currency"] == "NOK" and r.get("release_class") in ("monthly", "revision", "restart"):
                 delta = r["delta_nok_m"]
@@ -245,7 +238,7 @@ class Engine:
                             if sign_type == "change"
                             else (int(r["sign"]) if sign_type == "level" else 1)
                         )
-                        ob = self.window(r, "main", stage, *bounds[stage], sign=sign)
+                        ob = self.window(r, "main", stage, *bounds[stage], sign=sign, notice=notice)
                         if not r["news"] or r["date_conflict"] == "yes":
                             ob = {
                                 k: ob[k]

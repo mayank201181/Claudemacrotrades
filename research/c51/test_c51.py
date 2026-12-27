@@ -36,6 +36,22 @@ def fake():
     return Engine(v, [])
 
 
+def test_ledger_survives_interrupted_write(tmp_path, monkeypatch):
+    from . import design
+
+    monkeypatch.setattr(design, "OUT", tmp_path)
+    design.frame("programmes", [{"id": "frozen"}])
+
+    def interrupt(self, handle, **kwargs):
+        handle.write("incomplete")
+        raise OSError("interrupted")
+
+    monkeypatch.setattr(pd.DataFrame, "to_csv", interrupt)
+    with pytest.raises(OSError):
+        design.frame("programmes", [{"id": "unwritten"}])
+    assert (tmp_path / "programmes.csv").read_text() == "id\nfrozen\n"
+
+
 def test_clocks_and_integrity():
     ledger = {x["id"]: x for x in read_terms()}
     # UTC offset changes in Brazil during southern summer. Local dateline != NY bucket.
@@ -94,6 +110,13 @@ def test_bis_sizing_skips_same_year_for_features():
     row = size(fixed, usd, known)
     assert row["prior_bis"] == 2019 and row["prior_pct"] == pytest.approx(2.0)
     assert row["same_year_pct"] == pytest.approx(1.0)
+    no_notice = size(dict(fixed, news=""), usd, known)
+    assert no_notice["fx_conversion_date"] == "2022-02-25"
+    assert no_notice["same_year_pct"] == pytest.approx(10 * np.exp(777 / 10000))
+    assert np.isnan(no_notice["news_year_pct"])
+    no_start = size(dict(fixed, start=""), usd, known)
+    assert no_start["start_year"] == "" and np.isnan(no_start["same_year_pct"])
+    assert no_start["news_year_pct"] == pytest.approx(1.0)
 
 
 def test_no_leakage_and_floor():
@@ -318,3 +341,63 @@ def test_intraday_decomposition_and_stamps():
     ) == pytest.approx(observed["day"]["gross_bp"])
     p.pop(k[2])
     assert set(slices(fake(), s, p, 1)) == {"before", "day"}
+
+
+def test_direct_ask_query_and_separate_cache():
+    from types import SimpleNamespace
+    from urllib.parse import parse_qs, urlparse
+
+    from .acquire import duka_history
+
+    class Recorder:
+        def get(self, pair, source, name, url, headers):
+            assert name == "EURNOK_a_0.json"
+            assert parse_qs(urlparse(url).query)["offer_side"] == ["A"]
+            return b"a45([]);"
+
+    assert duka_history(SimpleNamespace(DUKA="https://example.org/?"), Recorder(), "EURNOK", "ASK").empty
+
+
+def test_displaced_notice_cannot_overlap_its_month():
+    from .release_hours import cuts
+
+    term = next(r for r in read_terms() if r["id"] == "NO201712")
+    assert "unknown" in term["time_basis"]
+    assert cuts(term) is None
+    engine = Engine(fake().usd, [term])
+    for shifted, stamp in [(False, "2017-11-30"), (True, "2017-12-01")]:
+        annual, no = engine.stages(late_clock=shifted)
+        assert all(r["news_ny"] == stamp for r in annual + no)
+        assert all(r["news_in_flow"] == shifted for r in no if r["stage"] == "month")
+        assert bool([r for r in eligible(annual, no) if r["test"] == "NO.month"]) != shifted
+
+
+@pytest.mark.skipif(not (OUT / "sweden.csv").exists(), reason="needs completed output")
+def test_full_month_rates_and_original_release_time():
+    s = pd.read_csv(OUT / "sweden.csv")
+    partial = s.stage.isin(["active_2023-09", "active_2024-01"])
+    columns = ["gov10_calendar_month_avg_bp", "gov10_avg_change_from_prior_month_bp"]
+    assert partial.sum() == 6 and s.loc[partial, columns].isna().all().all()
+    assert s.loc[s.stage.str.startswith("calendar_"), columns].notna().all().all()
+    h = pd.read_csv(OUT / "release_hours.csv")
+    assert not h.time_basis.str.contains("unknown|scheduled|proxy", case=False).any()
+
+
+def test_issuer_sales_cutoffs_and_no_interpolation():
+    from .sweden import monthly_sales, weekly_sales
+
+    weekly = weekly_sales()
+    assert weekly.loc["2023-12-29"].tolist() == [0, 0]
+    assert weekly.loc[:"2023-12-29"].sum().tolist() == [6600, 1212]
+    assert weekly.loc[:"2023-10-20"].sum().tolist() == [2200, 195]
+    rows = monthly_sales(weekly)
+    assert [r["friday_usd_m"] for r in rows] == [390, 2320, 2090, 1800, 1400]
+    assert [r["eur_m"] for r in rows] == [0, 309, 351, 552, 788]
+    assert [r["usd_m"] for r in rows] == [390, "", "", "", 1400]
+    assert [(r["min_usd_m"], r["max_usd_m"]) for r in rows[1:4]] == [
+        (2320, 3010),
+        (1400, 2690),
+        (1200, 1800),
+    ]
+    assert sum(r["friday_usd_m"] for r in rows) == 8000
+    assert sum(r["friday_eur_m"] for r in rows) == 2000

@@ -56,12 +56,13 @@ def size(r, usd, survey, refs=None):
     if i is None and r["start"] and 0 < idx(r["start"]) < N:
         i = idx(r["start"]) - 1  # descriptive conversion only for an undated schedule
     year = int((r["news"] or r["start"] or r.get("month", ""))[:4])
-    start_year = int((r["start"] or r["news"] or r.get("month", ""))[:4])
+    start_year = int(r["start"][:4]) if r["start"] else ""
     c = r["currency"]
     candidates = [y for (symbol, y) in survey if symbol == c and y < year]
     known = max(candidates) if candidates else None
     by_year = survey.get((c, start_year), (None, None))
-    at_notice = survey.get((c, year), (None, None))
+    # A dated first auction can support descriptive sizing, never a missing notice year.
+    at_notice = survey.get((c, year), (None, None)) if r["news"] else (None, None)
     old = survey.get((c, known), (None, None))
     amount, lo, hi = np.nan, np.nan, np.nan
     den = r["pace_ccy"]

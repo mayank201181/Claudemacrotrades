@@ -7,6 +7,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+
+from hybrid.cache import atomic_text
 from technicals.feeds import fx_closed
 
 OUT = Path(__file__).resolve().parent
@@ -109,6 +111,14 @@ def event_index(row):
     return idx(day)
 
 
+def uncertain_clock(row):
+    """Bounds can settle a date. A correction time cannot timestamp the initial release."""
+    basis = row["time_basis"].lower()
+    return (not row["hour"] and basis not in ("before ny close", "after ny close")) or any(
+        word in basis for word in ("proxy", "scheduled", "unknown")
+    )
+
+
 def qualify(r):
     if not r["news"] or not r["start"]:
         return "missing date"
@@ -201,7 +211,11 @@ def frame(name, rows, cols=None):
     df = pd.DataFrame(rows, columns=cols)
     if df.shape[1] == 0:
         raise ValueError(f"Missing columns for {name}")
-    df.to_csv(OUT / (name + ".csv"), index=False, float_format="%.7g", lineterminator="\n")
+    # programmes.csv doubles as an input. An interrupted write must leave it replayable.
+    atomic_text(
+        OUT / (name + ".csv"),
+        lambda f: df.to_csv(f, index=False, float_format="%.7g", lineterminator="\n"),
+    )
     return df
 
 

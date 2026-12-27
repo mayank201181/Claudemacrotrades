@@ -1,0 +1,58 @@
+currency,book,pair,leg,weight,leg_budget_bp,contribution_bp,round_trip_bp,normal_floor_bp,source,basis
+BRL,main,USDBRL,BRL,1,15,15,15,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+BRL,basket,basket,BRL,1,15,15,25,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+BRL,basket,basket,MXN,-0.5,8,4,25,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+BRL,basket,basket,ZAR,-0.5,12,6,25,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+CLP,main,USDCLP,CLP,1,25,25,25,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+CLP,basket,basket,CLP,1,25,25,31,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+CLP,basket,basket,MXN,-0.5,8,4,31,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+CLP,basket,basket,CAD,-0.5,4,2,31,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+COP,main,USDCOP,COP,1,25,25,25,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+COP,basket,basket,COP,1,25,25,31,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+COP,basket,basket,MXN,-0.5,8,4,31,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+COP,basket,basket,CAD,-0.5,4,2,31,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+HUF,main,EURHUF,HUF,1,15,15,19,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+HUF,main,EURHUF,EUR,-1,4,4,19,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+HUF,basket,basket,HUF,1,15,15,23,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+HUF,basket,basket,EUR,-0.5,4,2,23,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+HUF,basket,basket,ZAR,-0.5,12,6,23,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+ILS,main,USDILS,ILS,1,15,15,15,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+ILS,basket,basket,ILS,1,15,15,23,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+ILS,basket,basket,EUR,-0.5,4,2,23,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+ILS,basket,basket,ZAR,-0.5,12,6,23,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+INR,main,USDINR,INR,1,10,10,10,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+INR,basket,basket,INR,1,10,10,18.5,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+INR,basket,basket,SGD,-0.5,5,2.5,18.5,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+INR,basket,basket,THB,-0.5,12,6,18.5,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+ISK,main,EURISK,ISK,1,40,40,44,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+ISK,main,EURISK,EUR,-1,4,4,44,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+ISK,basket,basket,ISK,1,40,40,45,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+ISK,basket,basket,EUR,-0.5,4,2,45,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+ISK,basket,basket,NOK,-0.5,6,3,45,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+KRW,main,USDKRW,KRW,1,10,10,10,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+KRW,basket,basket,KRW,1,10,10,18.5,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+KRW,basket,basket,SGD,-0.5,5,2.5,18.5,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+KRW,basket,basket,THB,-0.5,12,6,18.5,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+MXN,main,USDMXN,MXN,1,8,8,8,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+MXN,basket,basket,MXN,1,8,8,16,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+MXN,basket,basket,ZAR,-0.5,12,6,16,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+MXN,basket,basket,CAD,-0.5,4,2,16,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+NOK,main,EURNOK,NOK,1,6,6,10,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+NOK,main,EURNOK,EUR,-1,4,4,10,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+NOK,basket,basket,NOK,1,6,6,12,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+NOK,basket,basket,EUR,-0.5,4,2,12,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+NOK,basket,basket,SEK,-0.5,6,3,12,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+NOK,basket,basket,Brent,-0.1,10,1,12,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+RUB,main,USDRUB,RUB,1,35,35,35,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+RUB,basket,basket,RUB,1,35,35,40,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+RUB,basket,basket,NOK,-0.5,6,3,40,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+RUB,basket,basket,CAD,-0.5,4,2,40,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+SEK,main,EURSEK,SEK,1,6,6,10,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+SEK,main,EURSEK,EUR,-1,4,4,10,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+SEK,basket,basket,SEK,1,6,6,11,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+SEK,basket,basket,EUR,-0.5,4,2,11,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+SEK,basket,basket,NOK,-0.5,6,3,11,5,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+TRY,main,USDTRY,TRY,1,20,20,20,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+TRY,basket,basket,TRY,1,20,20,30,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C51 assumption extending C24 budgets
+TRY,basket,basket,ZAR,-0.5,12,6,30,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
+TRY,basket,basket,MXN,-0.5,8,4,30,10,https://github.com/mayank201181/Claudemacrotrades/blob/9565b1ed99593c02856414964d0bfcf63778697b/research/c24/code/design.py#L39-L53,C24 budget
