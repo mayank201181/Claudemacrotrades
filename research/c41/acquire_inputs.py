@@ -119,11 +119,12 @@ def export_audit():
     cov["same_as_C33"] = cov.tape_sha256 == specs.tape_sha256.reindex(cov.index)
     for season in ("january", "july"):
         clocks[season + "_order"] = clocks[season + "_utc"].rank(method="dense").astype(int)
-    cov = cov.join(clocks.set_index("market").drop(columns=["zone"]))
+    cov = cov.join(clocks.set_index("market").drop(columns=["zone", "last_age_hours"]))
     cov["stale_calendar_days"] = (ASOF.tz_localize(None).normalize() - pd.to_datetime(cov.last_observation_by_snapshot)).dt.days
     csv(cov.reset_index(), "markets.csv")
     for k in ("roll_days", "roll_checks", "fx_scope", "fx_asof", "fx_clock", "partial_ranges", "market_checks",
-              "market_receipts", "options_receipts", "cot_releases", "yield_ranges", "range_sources"):
+              "market_segments", "market_receipts", "options_receipts", "cot_releases",
+              "yield_ranges", "range_sources"):
         t = table(k)
         if "market" in t:
             t = t[t.market.isin(CLASS)]

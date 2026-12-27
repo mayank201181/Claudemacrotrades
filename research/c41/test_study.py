@@ -8,7 +8,7 @@ from inference import (Family, Set, bh, date_pool, grade, measures, rotate,
                        rotations, summarize, tail, with_news, SIZE, MID)
 from intraday import endpoints, half_flags, route, walk_hit
 from releases import implied_move, next_meetings, surprise
-from tapes import (Tape, clocks, matching, rolling_scale, view, utc_minutes,
+from tapes import (Tape, clocks, donor_mask, matching, rolling_scale, view, utc_minutes,
                    SPLIT, grid_indices, TIMES)
 
 
@@ -73,6 +73,25 @@ def test_donor_order_size_and_no_future():
     ctrl = matching(first, vol, ordinary, np.zeros(8), offset=2, history=7)
     assert list(ctrl[7]) == [4, 2, -1]
     assert ((ctrl < 0) | (ctrl + 2 <= np.arange(len(ctrl))[:, None])).all()
+
+
+def test_weekend_and_post_close_news_block_next_active_close():
+    t = fake_tape()
+    states = pd.DataFrame({"ordinary": True}, index=DAYS)
+    stamps = utc_minutes(["2011-11-06 10:00", "2011-11-08 17:00"], NY)
+    states.attrs["excluded_utc_minutes"] = tuple(stamps)
+    # The Sunday headline affects Monday. Tuesday 17:00 is known only
+    # after the start of the new FX session. Wednesday must also be blocked.
+    states.loc["2011-11-08", "ordinary"] = False
+    assert donor_mask(t, states).tolist() == [True, False, False, False, True]
+    assert states.ordinary.sum() == len(DAYS) - 1
+
+
+def test_day_of_week_penalty_applied_before_recency():
+    dx = np.array([.6, .7, .8, .8])
+    dow = np.array([1, 2, 3, 1])
+    ids = matching(dx, np.ones(4), np.ones(4, bool), dow, offset=2, history=3)
+    assert ids[-1].tolist() == [0, 1, -1]
 
 
 def test_unmatched_outcome_does_not_become_zero():

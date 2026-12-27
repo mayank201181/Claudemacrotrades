@@ -203,7 +203,8 @@ def main():
     family = Family(shifts)
     samples = samples_for(ledger, shifts)
     yen_tape = Tape.load("USDJPY")
-    states = states.join(yen_features(yen_tape))
+    for col, feature in yen_features(yen_tape).items():
+        states[col] = feature
     yen = daily_panel(yen_tape, states)
     ref = daily_panel(Tape.load("US10Y"), states)[5]
     us10 = ref["first"].where(ref.announced & ref.same_date).to_numpy()

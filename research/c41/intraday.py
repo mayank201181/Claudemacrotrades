@@ -9,7 +9,7 @@ import pandas as pd
 from scipy.special import erfc
 
 from config import ASOF, CLASS, DAYS, HS, MARKET, MINUTES, NY, SOURCES
-from tapes import CLIP, GRID, NS, TIMES, matching, view
+from tapes import CLIP, GRID, NS, TIMES, donor_mask, matching, view
 
 
 def oanda(name):
@@ -202,7 +202,7 @@ def intervals(tape, states, daily):
     to_close = (tape.data.close.to_numpy()[i] - pre) / unit
     h1 = (hour - pre) / unit
     half = half_flags(h1, to_close)
-    ordinary = np.tile(states.ordinary.to_numpy(), 2)
+    ordinary = np.tile(states.ordinary.to_numpy(), 2) & donor_mask(tape, states)[i]
     ctrl = matching_clock(to_close, tape.scale[i], ordinary)
     first_ctrl = matching_clock(h1, tape.scale[i], ordinary, half)
     paths = {h: route(tape, i, pre, to_close, h) for h in (5, 10)}

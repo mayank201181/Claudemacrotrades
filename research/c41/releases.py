@@ -201,14 +201,15 @@ def pricing(frame):
             out.append((pd.NaT, pd.NaT, np.nan))
             continue
         pos = q.index.searchsorted(d) - 1
-        trade = q.index[pos] if pos >= 0 else pd.NaT
+        trade = q.index[pos] if pos >= 1 else pd.NaT
         if pd.isna(trade) or trade.month != d.month or (d - trade).days > 4:
             out.append((pd.NaT, pd.NaT, np.nan))
             continue
         # Allow two completed US business days, avoiding use of the release
         # morning's EFFR. Require a printed futures price, no rolled returns.
         before = q.index[pos - 1]
-        last = hist.index[hist.index.searchsorted(before, "right") - 1]
+        idx = hist.index.searchsorted(before, "right") - 1
+        last = hist.index[idx] if idx >= 0 else pd.NaT
         est = implied_move(q.iloc[pos], meeting, hist, last)
         out.append((trade, last, est))
     return pd.DataFrame(out, index=dates, columns=["zq_prior", "effr_cut", "priced_bp"])
@@ -225,8 +226,20 @@ def positions(days):
     c = c.sort_values("safe")
     x = pd.merge_asof(pd.DataFrame({"date": days}), c, left_on="date", right_on="safe",
                       allow_exact_matches=False, tolerance=pd.Timedelta(days=15)).set_index("date")
-    x.loc[(days.to_series() - pd.to_datetime(x["asof"])).dt.days > 25, ["yen_long", "yen_short"]] = np.nan
+    old = (days.to_series() - pd.to_datetime(x["asof"])).dt.days > 25
+    for name in ("yen_long", "yen_short"):
+        x[name] = x[name].astype(object).mask(old)
     return x[["asof", "release", "timing", "safe", "yen_long", "yen_short"]].add_prefix("cot_")
+
+
+def control_stamps(ledger, ff, fed):
+    """Keep the actual time of excluded news, even outside the weekday grid."""
+    assert fed.zone.eq(NY).all()
+    scheduled = (fed.date + pd.to_timedelta(fed.time + ":00")).dt.tz_localize(NY).dt.tz_convert("UTC")
+    times = pd.concat([ledger.utc, ff.loc[ff.impact.eq("High Impact Expected"), "utc"], scheduled])
+    stamps = pd.DatetimeIndex(times).as_unit("ns").unique().sort_values()
+    stamps = stamps[(stamps >= DAYS[0].tz_localize(NY)) & (stamps <= ASOF)]
+    return tuple((stamps.asi8 // 60_000_000_000).tolist())
 
 
 def load():
@@ -240,6 +253,7 @@ def load():
     states["ordinary"] = ~DAYS.isin(blocked)
     states["january"] = DAYS.month == 1
     states["turn"] = ((DAYS.month == 12) & (DAYS.day >= 25)) | ((DAYS.month == 1) & (DAYS.day <= 7))
+    states.attrs["excluded_utc_minutes"] = control_stamps(ledger, ff, fed)
     cols = ["date", "utc", "series", "source", "row", "archive_override", "precise", "gap", "cut", "units",
             "u3_gap", "revision", "revision2", "side", "c33_date", "c33_jobs_or_cpi", "fresh_leader", "same_day_count",
             "signed_pre_units", "same_pre_side", "capture_utc", "quote_source", "reason"]

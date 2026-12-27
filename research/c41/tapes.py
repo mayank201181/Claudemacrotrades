@@ -173,14 +173,24 @@ def view(dates, first, after, fee, ctrl, extra=None, keep_dates=True):
     return pd.DataFrame(out)
 
 
+def donor_mask(tape, states):
+    """Exclude blocked dates, their grid closes and first closes after actual news.
+
+    A Sunday announcement can be reflected in Monday's close. Weekday
+    grid membership alone cannot establish an ordinary date.
+    """
+    ordinary = states.ordinary.reindex(tape.data.index, fill_value=False).to_numpy(copy=True)
+    blocked = np.tile(~states.ordinary.to_numpy(), 2)
+    stamps = np.concatenate((TIMES[blocked], states.attrs["excluded_utc_minutes"]))
+    ix = np.searchsorted(tape.bell, stamps, side="right")
+    ordinary[ix[ix < len(ordinary)]] = False
+    return ordinary
+
+
 def daily_panel(tape, states):
     """Create a common US release grid with two fixed intraday clocks."""
     i, ok = tape.locate()
-    ordinary = states.ordinary.reindex(tape.data.index, fill_value=False).to_numpy()
-    # Do not use the next local session carrying blocked US news as a donor.
-    blocked = np.tile(~states.ordinary.to_numpy(), 2)
-    ix = np.searchsorted(tape.bell, TIMES[blocked], side="right")
-    ordinary[ix[ix < len(ordinary)]] = False
+    ordinary = donor_mask(tape, states)
     z = tape.increment / tape.scale
     ctrl = matching(z, tape.scale, ordinary, tape.data.index.weekday.to_numpy())
     panels = {}
