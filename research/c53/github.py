@@ -96,7 +96,7 @@ def history(all_runs, group):
             continue
         if group == 'cron' and r['event'] != 'schedule':
             continue
-        if group == 'related' and r['event'] not in ('workflow_dispatch','workflow_run','workflow_call','repository_dispatch') and not (r['event']=='push' and 'marker' in name):
+        if group == 'related' and r['event'] not in ('workflow_dispatch','workflow_run','workflow_call','repository_dispatch') and not (r['event']=='push' and name in ('desk-jobs-marker.yml','desk-jobs-trigger.yml')):
             continue
         if r['status'] != 'completed' or not r['run_started_at'] or date(r['updated_at']) >= cut:
             continue
@@ -115,7 +115,10 @@ def history(all_runs, group):
         freq = collections.Counter(x[3][1] for x in rows)
         leader, count = freq.most_common(1)[0]
         peak, num, _, (sec, which) = max(rows)
-        esc = lambda x:x.replace('|','/').replace('\n',' ')[:100]
+        def esc(x):
+            if x.startswith('Run if '):
+                return 'Event and date gate'
+            return x.replace('|','/').replace(chr(10),' ')[:100]
         typical = statistics.median(x[3][0] for x in rows if x[3][1]==leader)
         fails = sum(r[2]!='success' for r in rows)
         url = f'https://github.com/{repo}/actions/runs/{num}'
