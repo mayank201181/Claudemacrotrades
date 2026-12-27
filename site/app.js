@@ -686,7 +686,7 @@
     // Positioning lives in positioning.js and draws into the scores panel.
     if (state.tab === 'positioning') return window.MacroDeskPositioning.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'positioning' });
     // Any of these can be the first tab opened. History always excludes share views.
-    if (state.tab === 'trend' || state.tab === 'technicals' || state.tab === 'movers') {
+    if (state.tab === 'trend' || state.tab === 'technicals' || state.tab === 'movers' || state.tab === 'attention') {
       window.MacroDeskChartData?.configure(sb, cfg, {shared:!!SHARE,
         shareKey: ALL || SCAN ? shareKey : '', device: ALL || SCAN ? tradesDevice : ''});
     }

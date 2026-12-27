@@ -239,3 +239,19 @@ def test_health_reads_the_edition():
     assert (t["status"], t["repair"]) == ("fail", "nextdays.yml")
     with pytest.raises(ValueError):
         h.nextdays_tab(doc, NOW - timedelta(hours=11))
+
+
+def test_cpi_sheet_contains_all_markets_and_no_market_levels():
+    from nextdays import history as H
+    path = H._HERE / "US_CPI.json"
+    sheet = json.loads(path.read_bytes())
+    rows = H.unpack(sheet)
+    assert [m["id"] for m in sheet["markets"]] == H.candidates("US_CPI")
+    assert 0 < path.stat().st_size <= 100_000
+    assert len(rows) >= 200
+    assert all(a[0] > b[0] for a, b in zip(rows, rows[1:]))
+    assert all(len(row) == 8 and len(row[6]) == 14 for row in rows)
+    assert all(x is None or len(x) == 22 for row in rows for x in row[6])
+    assert H.summary(rows, 0) == sheet["summary"][0][0]
+    assert H.summary(rows, 0, True) == sheet["summary"][0][1]
+    assert not re.search(r'"(level|price|yield|close|ohlc|bars|series)"\s*:', json.dumps(sheet))
