@@ -320,3 +320,17 @@ The one-off audit commands are `python -m flowcal.probe`, `python -m flowcal.rev
 checkout for new receipts, since audit downloads are cached under the ignored `flowcal/.scratch/`.
 The reference command uses `pdftotext`. Neither the archive branch nor the audit cache is needed
 by the twice-daily job.
+
+## Second search, 27 December 2026
+
+A separate search by Gemini (ten helpers, 87 finds, not shown this calendar) looked for the same payments. It gave the
+same day and total for SK hynix, Taiwan Semiconductor, Hyundai Motor, Bank Rakyat Indonesia, Bank Mandiri, MediaTek,
+the 31 December Treasury notes, the Kakaku.com offer, Argentina and the 7 January Eurosystem dollar loan.
+
+Nine payments it found were missing here and are now in `dates.csv` (107 hand records), each read at its source again:
+Ashtead Technology takeover, Ambev (press only), Riksbank currency sales from 1 February, China Merchants Bank,
+British American Tobacco, Experian, APL Apollo Tubes open offer, Petrobras and Compass Group.
+
+- A dividend set in dollars and paid in pounds has `fixed_usd` and no local total; it may carry an overseas share.
+- `official_fx_sale` rows have no one-day size and stay in view on the page.
+- Left out on purpose: bills, stock figures, payments without a day, and those already settled.

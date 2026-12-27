@@ -183,7 +183,7 @@
       short(r.sg_date) + (r.sg_date === r.sg_end ? '' : ' to ' + short(r.sg_end))));
     for (const note of warnings(r,close,today)) main.append(el('span','warn',note));
     const total = el('span','total');
-    const local = amount(r.amount,r.currency);
+    const local = r.amount ? amount(r.amount,r.currency) : amount(r.usd);
     total.append(el('span','hint',r.estimate ? 'Total estimate' : 'Total'), el('span','number',local));
     const foreign = el('span','foreign');
     const estimate = r.foreign_usd && (r.foreign_basis !== 'company' || r.estimate || r.conversion_date);
@@ -227,8 +227,10 @@
         note.append(el('summary','reveal',r.milestone_text), detail(r));
         section.append(note);
       }
-      const rest = list.filter(r => !sized(r));
-      for (const r of list.filter(sized)) section.append(entry(r,scale,close,today));
+      // Central bank currency sales run for weeks, so no one-day comparison exists. They still stay in view.
+      const shown = r => sized(r) || r.kind === 'official_fx_sale';
+      const rest = list.filter(r => !shown(r));
+      for (const r of list.filter(shown)) section.append(entry(r,scale,close,today));
       if (rest.length) {
         const fold = el('details','more');
         fold.append(el('summary','reveal',rest.length + (rest.length === 1 ? ' entry' : ' entries') +

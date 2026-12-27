@@ -9,7 +9,7 @@ import unittest
 import openpyxl
 
 from flowcal import build, dividends, feeds, japan, operations, treasury
-from flowcal.model import DAY, HERE, TURNOVER, dividend, hand, last_close, number, singapore, size, stamp, website
+from flowcal.model import DAY, HERE, TURNOVER, dividend, flow, hand, last_close, number, singapore, size, stamp, website
 
 
 NOW = datetime(2026, 12, 27, 2, 15, tzinfo=UTC)
@@ -210,6 +210,13 @@ class AmountsAndCalendar(unittest.TestCase):
         self.assertEqual(singapore(date(2026,12,31),"America/New_York"),("2026-12-31","2027-01-01"))
         self.assertEqual(singapore(date(2026,12,31),"America/New_York","10:00"),("2026-12-31",)*2)
         self.assertEqual(singapore(date(2027,1,7),"Asia/Taipei"),("2027-01-07",)*2)
+
+    def test_dollar_set_dividend_paid_in_pounds_is_sized_in_dollars(self):
+        row = flow("x", "2027-02-25", "GBP", "dividend", "X", "X", "Holders", "X pays.", "https://example.com/", "X",
+                   fixed_usd=824000000, share=1, basis="our estimate", note="The most it can be.", side="buys", reason="Pounds.")
+        sized = size(row, {})
+        self.assertEqual((sized["usd"], sized["foreign_usd"], sized["conversion_date"]), (824000000, 824000000, None))
+        self.assertAlmostEqual(sized["pct"], 100 * 824 / 459000)
 
     def test_one_review_per_currency_at_quarter_end(self):
         gates = operations.hedges(TODAY)

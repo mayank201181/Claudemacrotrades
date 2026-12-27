@@ -87,7 +87,7 @@ def flow(key, day, currency, kind, name, payer, recipient, event, url, publisher
     amount, fixed_usd, share = number(amount), number(fixed_usd), number(share)
     if basis not in FOREIGN or (share is None) != (basis == "not known"):
         raise ValueError("missing foreign basis")
-    if share and (share > 1 or not note or not amount):
+    if share and (share > 1 or not note or not (amount or fixed_usd)):
         raise ValueError("unbacked foreign amount")
     if public and iso(public) > str(day):
         raise ValueError("publication after payment")

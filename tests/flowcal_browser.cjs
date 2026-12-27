@@ -93,7 +93,7 @@ async function check(browser, width, theme) {
   const four = await dates();
   assert.ok(four.includes('2027-01-07') && four.includes('2027-01-22') && four.every(d => d < '2027-01-24'));
   assert.equal(await page.locator('.fc-wrap > .fc-day .fc-lead').count(),0);
-  assert.match(await page.locator('[data-day="2027-01-15"] .fc-marker').innerText(),/Steadfast.*19 January/);
+  assert.match(await page.locator('.fc-marker[data-id="reminder-au:SDF:scheme"]').innerText(),/Steadfast.*19 January/);
   assert.equal(await row('au:SDF:scheme').count(),1);
   assert.match(await page.locator('[data-day="2027-01-14"] .fc-marker').innerText(), /TotalEnergies.*22 January/);
   assert.equal(await row('au:SDF:scheme').locator('.fc-track').count(),0);
