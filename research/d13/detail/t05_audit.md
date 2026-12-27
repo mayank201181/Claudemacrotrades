@@ -13,6 +13,6 @@
 | 5 | Pre-event week, month, 50/200-day trend, 2y and volatility | done | [C12 splits](../data/t05_pre.csv) by side and class with n and distinct years, using US 2y and bp changes for yields. |
 | 5 | Pre-event leveraged funds | partial | [CFTC codes](../data/t05_dates.csv) for 12 directly related markets. No invented substitute for other markets. |
 | 5 | Nearest five | partial | [Five matches](../data/t05_nearest.csv) for each of 57 timely assets, separately for December and June, all matched on at least three blocks. |
-| 5 | Comparable bases and THIN cases | done | [Layer file](../data/t05_layers.csv) includes the same filter at all month-ends, the same season without filters and all turns. [Dated THIN example and chance](../detail/t05_extra.md). |
+| 5 | Comparable bases and THIN cases | done | [Layer file](../data/t05_layers.csv) includes the same filter at all month-ends, the same season without filters and all turns. Small cells carry dates and one-sided independent-draw reference probabilities. [Dated THIN example and chance](../detail/t05_extra.md). |
 | 5 | Seasonal mechanism | done | [US tax-loss evidence](https://www.nber.org/papers/w6616) is narrow. Other mechanisms remain unknown. |
 | 5 | Chart | done | [Twenty-index reversal comparison](../charts/t05.png) includes 5 and 20 local closes, both DXY states, January, July and all turns. |

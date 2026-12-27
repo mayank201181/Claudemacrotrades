@@ -2,7 +2,7 @@
 
 ## What stands out for the next two weeks
 
-- **[Brent reopening](detail/t01_tables.md) · THIN.** After an attack report and a gap ≥1% above Friday, Tuesday still held at least half in **9/10** vs **26/55** such gaps. Six were in 2026. The screen open can be late.
+- **[Brent reopening](detail/t01_tables.md) · THIN.** After an attack report and a gap ≥1% above Friday, Tuesday still held at least half in **9/10** vs **26/55** such gaps. Six were in 2026. On 24 Dec daily BZ matched February and hourly BZ matched March.
 - **[China support](detail/t03_tables.md).** From the prior close through +2, CSI rose **6/18** after formal backing without new funds vs **1,504/2,910** overall. Explicit Huijin endorsements alone gave **3/5** (THIN) against that base, all after a down month.
 - **[Gas cutoff](detail/t08_tape.md).** TTF rose from the prior close through the second close on **2/13** preannounced cuts vs **2,606/5,361** all dates. Seven cluster in 2022. January 2025 was one of the two rises.
 - **[31 Dec PMI](detail/t07_tables.md).** After a manufacturing beat below 50, copper rose from the prior close to matched D0 dates in **9/12** Shanghai and **3/12** COMEX observations vs **74/142** and **68/142**. The closing hours differ.
@@ -17,9 +17,11 @@
 
 ## 1. Weekend oil scares
 
-**THIN · When Brent opened at least 1% above Friday, it kept half that gap or more at Tuesday’s close in 9/10 cases versus 26/55 comparable weekends.** It finished Monday above Friday in 10/10 versus 44/58. The chance of at least 9 of 10 at that Tuesday base is 0.7% under independent draws. 6 of these 10 observations are from 2026, so independence is doubtful. Before 2026 it was 4/4 versus 18/41 at Tuesday’s close.
+**THIN · When Brent opened at least 1% above Friday, it kept half that gap or more at Tuesday’s close in 9/10 cases versus 26/55 comparable weekends.** It finished Monday above Friday in 10/10 versus 44/58. The chance of at least 9 of 10 at that Tuesday base is 0.7% under independent draws. Of these 10 observations, 6 are from 2026, so independence is doubtful. Before 2026 it was 4/4 versus 18/41 at Tuesday’s close. Only one of the ten had a verified flow cut. Nine were unknown.
 
 **Pending as of 27 Dec.** [UKMTO 270-26](detail/oil_sources.md) was a third-party report of a tanker strike off Al Jubail on 25 Dec at 15:02 UTC. The last oil close was Thursday 24 Dec. A physical interruption and the opening gap are unknown. The historical ledger has 78 dated weekends. Its coverage is uneven.
+
+**Check delivery month first.** On 24 Dec, the daily BZ=F close matched February at $90.80. Its final hourly close matched March at $88.22. Switching months would show a 2.84% fall before any weekend news. Both WTI marks matched February at $80.93. [Same-contract checks](detail/t01_delivery.csv) use New York dates. The holiday start also differs from the Friday sample.
 
 Median changes from Friday’s close, in %. Each cell shows **reports (n) · all comparable weekends (n)**. Daily opens are the provider’s Monday marks. They can miss the first trade. The 19:00 NY column uses Friday 17:00 NY as its own starting mark.
 
@@ -114,7 +116,7 @@ Last December, June or any month-end close → local session 5 or 20, 1995–202
 
 ## 6. January missed no more often than the full year
 
-**THIN.** The same five numeric year-end calls missed three times in January, four by March and three by year-end. Three were single-house USDINR forecasts. Broadening the sample to poll headlines makes January look worse, but several give no end-of-year level.
+**THIN.** The same five numeric year-end calls missed three times in January, four by March and three by year-end. Three were single-house USDINR forecasts. Broadening the sample to poll headlines makes January look worse, but several give no end-of-year level. The January story is unknown.
 
 Final December ECB reference rate → final January, March or following December rate. Cells show **misses / calls vs misses / comparable turns**. Replay each direction in the same pair over all 20 complete years since December 2005, or 21 for January and Q1 where available. Repeated pairs get repeated weight.
 
@@ -150,7 +152,7 @@ Manufacturing, Jan 2012–Nov 2026. Cells give **up/n · median % · median abso
 | Dalian ore D0 | 8/12 · +0.50 · 0.70 | 30/47 · +0.76 · 1.18 | 69/129 · +0.14 · 1.11 | 76/141 · +0.17 · 1.13 |
 | CME ore D0 | 6/13 · -0.02 · 0.22 | 28/59 · +0.00 · 0.79 | 63/152 · -0.06 · 0.53 | 73/170 · -0.06 · 0.61 |
 
-**THIN, 30–31 Dec.** COMEX rose 1/8 at D0 versus 72/156 ordinary and 84/174 overall. The chance of at most one rise at that base is 4.3% under independent draws. The five-session run-up also mattered descriptively in Shanghai. After an up week the D0 count was 43/91, after a flat or down week 39/67, versus 72/144 ordinary and 82/158 overall.
+**THIN, 30–31 Dec.** COMEX rose 1/8 at D0 versus 72/156 ordinary and 84/174 overall. The chance of at most one rise at that base is 4.3% under independent draws. The year-end story is unknown. Across all manufacturing dates, Shanghai copper rose at D0 on 43/91 after a positive five-session run-up and 39/67 otherwise, versus 72/144 ordinary and 82/158 overall.
 
 The staged 26 Dec calendar lists **31 Dec, 09:30 Singapore**, manufacturing forecast 49.5. No non-manufacturing forecast is shown there. Forex Factory supplies the historical consensus. Its official non-manufacturing series includes construction. Pure services consensus is unavailable.
 

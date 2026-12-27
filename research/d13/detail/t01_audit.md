@@ -1,5 +1,6 @@
 | 1 | Weekend inventory 2005–25 Dec 2026 | partial | 78 sourced weekends. First report time and exhaustive coverage cannot be guaranteed. Christmas week pending. |
 | 1 | Brent and WTI open, +60 min, Monday and next settlement | partial | Daily close proxies plus Wednesday. Exchange-labelled hourly marks only from late 2024, often different opens. Separate [minute quote check](../detail/t01_quotes.md) for 2005–25. ICE screen and expired named contracts incomplete. |
+| 1 | Christmas starting marks and generic contract identification | done | [February and March price matches](../detail/t01_delivery.csv) compare hourly and daily CL and BZ through 24 Dec. No Sunday outcome observed. |
 | 1 | Percentage kept and cost of waiting | done | Signed gap at H1 and each close, half-gap retention, extension versus giveback at H1 and 09:00 Singapore with like-clock bases in [tables](../detail/t01_tables.md). |
 | 1 | Second-side corroboration and physical interruption | partial | 25 uncertain confirmations and 55 unresolved flow outcomes kept separate. |
 | 1 | Prior week, OVX and last two December weeks | done | Weekly signs, prior 252-close OVX threshold with one-session lag check, 18–31 Dec. Unknown values stay out of both sides. |

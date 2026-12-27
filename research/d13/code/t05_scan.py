@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from states import panel, nearest, THRESH
+from event_stats import thin_context
 from t05_inputs import DATA, SCRATCH, inputs, COMMODITIES, TFF, CUT
 
 CLASSES = ['G10 FX', 'Asia FX', 'Equities', 'Commodities', '10Y yields']
@@ -242,8 +243,11 @@ def summarise(all_spreads, rules):
                 for rule in rules:
                     subset = use[use.rule == rule]
                     reference = stats(data.loc[data.rule == rule, name])
+                    result = stats(subset[name])
+                    turn_dates = subset.loc[subset[name].notna(),'turn']
+                    small = thin_context(result['positive'],result['n'],base['positive'],base['n'],turn_dates)
                     records.append(dict(group=group, entry=month, horizon=h, rule=rule,
-                                        **stats(subset[name]),
+                                        **result, **small,
                                         **{'same_rule_all_turns_'+k:v for k,v in reference.items()},
                                         **{'same_season_'+k:v for k,v in base.items()},
                                         **{'all_turns_'+k:v for k,v in universe.items()}))
@@ -266,9 +270,12 @@ def setup_splits(df):
                 for k, t in THRESH.items():
                     for desc, select in [('>',subset[k]>t),('<=',subset[k]<=t)]:
                         cells = subset.loc[select & subset[col].notna()]
+                        observations = (str(r.turn)+'/'+str(r.asset).replace(' ','_') for r in cells.itertuples())
+                        small = thin_context((cells[col]>0).sum(),len(cells),unfiltered['positive'],
+                                             unfiltered['n'],observations)
                         records.append(dict(group=group, side=side, entry=month, horizon=h,
                                             setup=f'{k}{desc}{t}', distinct_turns=cells.turn.nunique(),
-                                            **stats(cells[col]),
+                                            **stats(cells[col]), **small,
                                             **{'same_season_'+a:v for a,v in unfiltered.items()},
                                             **{'all_turns_'+a:v for a,v in base.items()}))
     splits = pd.DataFrame(records)

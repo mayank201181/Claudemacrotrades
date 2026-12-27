@@ -28,6 +28,7 @@
 |---|---|---|---|
 | 1 | Weekend inventory 2005–25 Dec 2026 | partial | 78 sourced weekends. First report time and exhaustive coverage cannot be guaranteed. Christmas week pending. |
 | 1 | Brent and WTI open, +60 min, Monday and next settlement | partial | Daily close proxies plus Wednesday. Exchange-labelled hourly marks only from late 2024, often different opens. Separate [minute quote check](detail/t01_quotes.md) for 2005–25. ICE screen and expired named contracts incomplete. |
+| 1 | Christmas starting marks and generic contract identification | done | [February and March price matches](detail/t01_delivery.csv) compare hourly and daily CL and BZ through 24 Dec. No Sunday outcome observed. |
 | 1 | Percentage kept and cost of waiting | done | Signed gap at H1 and each close, half-gap retention, extension versus giveback at H1 and 09:00 Singapore with like-clock bases in [tables](detail/t01_tables.md). |
 | 1 | Second-side corroboration and physical interruption | partial | 25 uncertain confirmations and 55 unresolved flow outcomes kept separate. |
 | 1 | Prior week, OVX and last two December weeks | done | Weekly signs, prior 252-close OVX threshold with one-session lag check, 18–31 Dec. Unknown values stay out of both sides. |
@@ -90,7 +91,7 @@
 | 5 | Pre-event week, month, 50/200-day trend, 2y and volatility | done | [C12 splits](data/t05_pre.csv) by side and class with n and distinct years, using US 2y and bp changes for yields. |
 | 5 | Pre-event leveraged funds | partial | [CFTC codes](data/t05_dates.csv) for 12 directly related markets. No invented substitute for other markets. |
 | 5 | Nearest five | partial | [Five matches](data/t05_nearest.csv) for each of 57 timely assets, separately for December and June, all matched on at least three blocks. |
-| 5 | Comparable bases and THIN cases | done | [Layer file](data/t05_layers.csv) includes the same filter at all month-ends, the same season without filters and all turns. [Dated THIN example and chance](detail/t05_extra.md). |
+| 5 | Comparable bases and THIN cases | done | [Layer file](data/t05_layers.csv) includes the same filter at all month-ends, the same season without filters and all turns. Small cells carry dates and one-sided independent-draw reference probabilities. [Dated THIN example and chance](detail/t05_extra.md). |
 | 5 | Seasonal mechanism | done | [US tax-loss evidence](https://www.nber.org/papers/w6616) is narrow. Other mechanisms remain unknown. |
 | 5 | Chart | done | [Twenty-index reversal comparison](charts/t05.png) includes 5 and 20 local closes, both DXY states, January, July and all turns. |
 | 6 | Dated December polls and published outlooks, 2005–26 | partial | [47 records](data/t06_sources.csv) including exclusions. Ten numeric year-end pair-years, two prospective. Coverage is discontinuous and includes public secondary transcriptions. |
@@ -98,7 +99,7 @@
 | 6 | GBPUSD and AUDUSD | partial | [BoE December GBPUSD polls](data/t06_surveys.csv) cover 2022–26, with end-2023 specified then a one-year horizon. Separate RBA AUDUSD survey is November for the December quarter, 2005–26 except 2009. No qualifying December AUD terminal target. |
 | 6 | Next-year medians and directional agreement | partial | Published BoE median, quartiles and n, USDJPY median and range, four-house EURUSD median interval and agreement. Exact BoE and USDJPY side counts unavailable. RBA full agreement against current spot follows from its published low. |
 | 6 | January, Q1, full-year spot and December split | done | [154 pair-years](data/t06_turns.csv) including 147 January and Q1 results each, 140 completed years. No partial-year substitution. [First legs](data/t06_sources.csv) when the exact issue day is known. |
-| 6 | Did calls miss more often in January? | partial | [Matched samples](data/t06_grades.csv) separate five complete numeric cases from broader polls. [Central-bank survey comparisons](data/t06_survey_grades.csv) distinguish horizons. No comprehensive seven-pair poll history. |
+| 6 | Did calls miss more often in January? | partial | [Matched samples](data/t06_grades.csv) separate five complete numeric cases from broader polls. [Central-bank survey comparisons](data/t06_survey_grades.csv) distinguish horizons. No comprehensive seven-pair poll history. THIN dates and chance references in the grades. January story unknown. |
 | 6 | Pre-turn prices, vol, yield and positioning | done | [Each split with n](data/t06_pre.csv) for calendar turns and available calls, plus BoE and RBA splits. CFTC TFF for EUR, GBP, AUD and JPY. No onshore CNY, INR or KRW series in that archive. |
 | 6 | Nearest five, base rates, chart and mark audit | done | [35 historical matches](data/t06_nearest.csv) on December spot states. [Chart](charts/t06.png) includes direction-weighted [baselines](data/t06_grades.csv). [ECB mark audit](data/t06_dates.csv) through 24 Dec. |
 | 7 | Dated manufacturing prints and consensus since 2012 | done | [180 dates](data/t07_calendar.csv) to Nov 2026 from ForexFactoryScraper, plus the 31 Dec calendar entry in the text. Earlier expanding history starts in 2009. |

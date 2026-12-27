@@ -40,3 +40,18 @@ def splits(rows, base, windows, asset, extras=None):
 
 def save(df, path, index=False):
     df.to_csv(path, index=index, float_format='%.8g', date_format='%Y-%m-%d',lineterminator='\n')
+
+
+def thin_context(k, n, reference_hits, reference_count, dates, prefix=''):
+    """Attach an illustrative one-sided binomial frequency to one small cell."""
+    k,n=int(k),int(n)
+    if n<1 or n>10:
+        return {}
+    labels=list(map(str,dates))
+    assert len(labels)==n
+    result={prefix+'thin':'THIN', prefix+'dates':' '.join(labels)}
+    if reference_count:
+        p=reference_hits/reference_count
+        tail=range(k,n+1) if k>=n*p else range(k+1)
+        result[prefix+'iid_chance']=sum(math.comb(n,i)*p**i*(1-p)**(n-i) for i in tail)
+    return result

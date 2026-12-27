@@ -9,6 +9,7 @@ from clocks import EXR, ecb
 from common import ROOT
 from states import panel, nearest, THRESH
 from t06_sources import receipts
+from event_stats import thin_context
 
 OUT = ROOT/'data'
 PAIRS = ('EURUSD','USDJPY','GBPUSD','AUDUSD','USDCNY','USDKRW','USDINR')
@@ -140,6 +141,10 @@ def dated_calls(rows, fx):
     return pd.DataFrame(calls)
 
 
+def call_labels(df):
+    return (r.pair+'/'+str(r.anchor_date)[:10] for r in df.itertuples())
+
+
 def describe_turns(x):
     out = []
     for pair, g in x.groupby('pair'):
@@ -159,7 +164,12 @@ def describe_turns(x):
                 allp = t[t.call_sign.abs()==1]
                 numeric = pred[pred.category.isin(['numeric','house subset'])]
                 all_numeric = allp[allp.category.isin(['numeric','house subset'])]
-                stats.append(dict(pair=pair,horizon=h,split=k,turns=len(group),
+                small = thin_context((group[h]>0).sum(),len(group),(t[h]>0).sum(),len(t),
+                                     call_labels(group),'turn_')
+                for part,full,tag in [(numeric,all_numeric,'numeric_'),(pred,allp,'mixed_')]:
+                    small.update(thin_context((part.call_sign*part[h]<0).sum(),len(part),
+                                              (full.call_sign*full[h]<0).sum(),len(full),call_labels(part),tag))
+                stats.append(dict(pair=pair,horizon=h,split=k,turns=len(group),**small,
                     up=(group[h]>0).sum(), median_pct=group[h].median() if len(group) else None,
                     all_n=len(t), all_up=(t[h]>0).sum(), all_median_pct=t[h].median(),
                     numeric_n=len(numeric), numeric_wrong=(numeric.call_sign*numeric[h]<0).sum(),
@@ -185,7 +195,9 @@ def grade(x):
                     continue
                 b = f[['pair','call_sign']].merge(base[['pair','year',h]],on='pair',how='left')
                 # Repeated pair rows are weights, not independent sample sizes.
-                stats.append(dict(sample=label,matched_fy=matched,horizon=h,
+                small=thin_context((f[h]*f.call_sign<0).sum(),len(f),(b[h]*b.call_sign<0).sum(),len(b),
+                                   call_labels(f))
+                stats.append(dict(sample=label,matched_fy=matched,horizon=h,**small,
                     n=len(f), years=f.year.nunique(), wrong=(f[h]*f.call_sign<0).sum(),
                     median_signed_pct=(f[h]*f.call_sign).median(),
                     base_wrong=(b[h]*b.call_sign<0).sum(), base_combinations=len(b),

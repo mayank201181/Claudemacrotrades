@@ -91,6 +91,45 @@ def december():
     save(pd.DataFrame(out),OUT/'t01_february_contracts.csv')
 
 
+def delivery_check():
+    """Use each hourly label as a point comparison. Never bridge missing bars."""
+    out=[]
+    for name,contracts in [('Brent',('BZ=F','BZG27.NYM','BZH27.NYM')),
+                           ('WTI',('CL=F','CLG27.NYM','CLH27.NYM'))]:
+        for interval in ['1d','1h']:
+            cols={}
+            for key,symbol in zip(['generic','february','march'],contracts):
+                mark=yahoo(symbol,interval).close.round(2)
+                if interval=='1h':
+                    mark=mark.tz_convert('America/New_York')
+                cols[key]=mark.loc['2026-12-01':'2026-12-25']
+            series=pd.DataFrame(cols)
+            ok=series.notna().all(axis=1)
+            last=series.index[-1]
+            for start in ['2026-12-01','2026-12-22']:
+                period=series.loc[start:]
+                eligible=ok.loc[start:]
+                row=dict(asset=name,interval=interval,start_ny=start,end_ny='2026-12-25',
+                         last_label_ny=str(last),labels=len(period),common=int(eligible.sum()),
+                         incomplete=int((~eligible).sum()))
+                for key,symbol in zip(cols,contracts):
+                    row[key+'_symbol']=symbol
+                    row[key+'_last']=period.loc[last,key]
+                    if key!='generic':
+                        row[key+'_equal']=int(((period.generic==period[key])&eligible).sum())
+                out.append(row)
+    df=pd.DataFrame(out)
+    latest=df[df.start_ny.eq('2026-12-22')].set_index(['asset','interval'])
+    assert (latest.common==[3,51,3,51]).all()
+    assert latest.loc[('Brent','1h'),'march_equal']==51
+    assert latest.loc[('WTI','1h'),'february_equal']==51
+    assert latest.loc[('Brent','1d'),'february_equal']==3
+    assert latest.loc[('Brent','1d'),'generic_last']==90.80
+    assert latest.loc[('Brent','1h'),'generic_last']==88.22
+    assert latest.loc[('WTI','1d'),'generic_last']==80.93
+    save(df,OUT/'t01_delivery.csv')
+
+
 def note():
     r = row('Brent','half_tue',BIG)
     h = row('Brent','mon',BIG)
@@ -105,10 +144,13 @@ def note():
     text = ['## 1. Weekend oil scares', '', '**'+substantial+'** '
             f'It finished Monday above Friday in {h.above}/{h.n} versus {h.base_above}/{h.base_n}. '
             f'The chance of at least {r.above} of {r.n} at that Tuesday base is {tail(r):.1%} under independent draws. '
-            f'{sum(d.startswith("2026") for d in dates)} of these {len(dates)} observations are from 2026, so independence is doubtful. Before 2026 it was 4/4 versus 18/41 at Tuesday’s close.',
+            f'Of these {len(dates)} observations, {sum(d.startswith("2026") for d in dates)} are from 2026, so independence is doubtful. Before 2026 it was 4/4 versus 18/41 at Tuesday’s close. Only one of the ten had a verified flow cut. Nine were unknown.',
             '',f'**Pending as of 27 Dec.** [UKMTO 270-26](detail/oil_sources.md) was a third-party report of a tanker strike off Al Jubail on 25 Dec at 15:02 UTC. '
             'The last oil close was Thursday 24 Dec. A physical interruption and the opening gap are unknown. The historical ledger has '
-            f'{len(E)} dated weekends. Its coverage is uneven.', '',caption,'',
+            f'{len(E)} dated weekends. Its coverage is uneven.',
+            '', '**Check delivery month first.** On 24 Dec, the daily BZ=F close matched February at $90.80. Its final hourly close matched March at $88.22. '
+            'Switching months would show a 2.84% fall before any weekend news. Both WTI marks matched February at $80.93. '
+            '[Same-contract checks](detail/t01_delivery.csv) use New York dates. The holiday start also differs from the Friday sample.', '',caption,'',
             '| Contract | Reopen | Sun 19:00 NY | Mon close | Tue close | Wed close |',
             '|---|---:|---:|---:|---:|---:|']
     for name in SYMS:
@@ -123,7 +165,7 @@ def note():
     (OUT/'t01.md').write_text('\n'.join(text)+'\n')
     payload = dict(topic=1,headline=substantial,n=int(r.n),
                    base_rate=f'{r.base_above}/{r.base_n} all ≥1% up gaps, Fri close to Tue close. Unconditional nonzero gaps {hit_text(row("Brent","half_tue"))}.',
-                   caveat='Screen open can be late. Sample concentrated in 2026. The pending Christmas report has no observed reopening.',
+                   caveat='Six cases in 2026. Screen opens can be late. On 24 Dec daily BZ matched February at $90.80 and hourly BZ matched March at $88.22. The holiday report has no observed reopening.',
                    assets=[*SYMS,*ASIA],as_of='2026-12-24',
                    why_rejected=f'An attack report alone did not reliably lift Brent at the daily open. Only {g.above}/{g.n} gaps were positive versus {g.base_above}/{g.base_n} overall.')
     (OUT/'t01.json').write_text(json.dumps(payload,indent=2,ensure_ascii=False)+'\n')
@@ -147,9 +189,32 @@ def details(dates):
         for key,txt in [('all','all gaps'),('absolute gap ≥ 0.5% vs same condition','abs ≥0.5%'),(BIG,'up ≥1%'),('gap ≥ 1% before 2026 vs same condition','up ≥1% before 2026'),('gap ≥ 1% in 2026 vs same condition','up ≥1% in 2026')]:
             lines.append('| '+name+' '+txt+' | '+' | '.join(med(row(name,x,key)) for x in ['retain_mon','retain_tue'])+
                          ' | '+' | '.join(hits(row(name,x,key)) for x in ['half_mon','half_tue'])+' |')
-    lines.extend(['','Brent ≥1% up-gap dates with Tuesday marks, by Monday session — '+', '.join(dates)+'.',
+    # Timing audit. A timestamp in the archive need not be the first public time.
+    from scipy.stats import binom
+    cases=O[(O.asset=='Brent') & O.monday.isin(dates)].merge(E[['monday','reported','event']],on='monday')
+    precise=cases.reported.str.contains('T')
+    r=row('Brent','half_tue',BIG)
+    assert len(cases)==r.n and cases.half_tue.sum()==r.above
+    assert cases.cut.value_counts().to_dict()=={'unknown':9,'yes':1}
+    checks=[]
+    for label,sub in [('timestamped reports',cases[precise]),('day-only reports',cases[~precise])]:
+        k,n=int(sub.half_tue.sum()),len(sub)
+        prob=binom.sf(k-1,n,r.base_above/r.base_n)
+        checks.append(f'{label} {k}/{n} vs {r.base_above}/{r.base_n} ({prob:.1%} chance of at least {k})')
+    lines.extend(['','### Ten Brent gaps of at least 1% with completed Tuesday marks','',
+        '**THIN.** At least half remained at Tuesday’s close, '+', '.join(checks)+'. The chance references assume independent draws. '
+        'Only the Abqaiq case had a verified physical cut in this subset. Nine remain unknown. A timestamp identifies a report in the archive and may follow the initial news.',
+        '', 'Prices are cumulative % from Friday’s close to the Monday-session daily open, Monday close and Tuesday close. '
+        'H1 is separate, from Friday 17:00 NY to Sunday 19:00 NY. The retained fraction uses the daily open. The [ledger](../data/oil_events.csv) provides evidence by date.',
+        '', '| Monday | Report and precision | Open % | H1 % | Mon % | Tue % | Gap kept Tue |',
+        '|---|---|---:|---:|---:|---:|---:|'])
+    for a in cases.itertuples():
+        precision='timed' if 'T' in a.reported else 'day only'
+        h1=f'{a.h1:+.2f}' if pd.notna(a.h1) else '—'
+        lines.append(f'| {a.monday} | {a.event} · {precision} | {a.gap:+.2f} | {h1} | {a.mon:+.2f} | {a.tue:+.2f} | {a.retain_tue:+.1f}% |')
+    lines.extend([
         '', '### Friday close to Monday close by report and state',
-        '', 'Each cell is up/observed · all up/all observed. No prints are inferred for unknown states. Late December uses Monday 18–31 Dec. The dedicated late-December denominator uses those dates only. The CSV also gives the full sample. THIN at n ≤ 10.',
+        '', 'Each cell is up/observed · all up/all observed. No prints are inferred for unknown states. Late December uses Monday 18–31 Dec. The dedicated late-December denominator uses those dates only. The CSV also gives the full sample. THIN at n ≤ 10. Late-December story unknown.',
         '', '| Split | WTI up | Brent up | WTI median % | Brent median % |','|---|---:|---:|---:|---:|'])
     for split in ['all','confirmed yes','confirmed no','confirmed unknown','cut yes','cut no','cut unknown',
                   'week > 0','week <= 0','month > 0','month <= 0','ma50 > 0','ma50 <= 0','ma200 > 0',
@@ -169,6 +234,21 @@ def details(dates):
     lines += ['', 'An opening print can be economically important. [EIA on Abqaiq](https://www.eia.gov/todayinenergy/detail.php?id=42675) gives ICE Brent $71.57 at the 15 Sep 2019 reopening and $67.00 within 23 minutes. '
               'The BZ daily open for 16 Sep is $67.00. A Brent Last Day contract and ICE Brent are distinct. No ICE hour mark is inferred. '
               '[Named February 2027 contracts](t01_february_contracts.csv) separately track December weekends over the WTI roll and show the intraday discrepancy even within a named contract.',
+              '', '### The 24 December starting mark','',
+              'The [delivery-month check](t01_delivery.csv) compares each Yahoo close with the named February and March 2027 close at the identical label to one cent. '
+              'The requested dates are 22–25 December New York. Each series ends on 24 December. The last intraday label is 13:00 NY, the provider’s bar timestamp. '
+              'Exactly 51 common hourly observations are present, with blank 17:00 rows on the 22nd and 23rd. No return is calculated across those blanks. '
+              'The right column covers 1–25 December on the same clock. These counts describe quote identity, with repeated marks, not independent events.',
+              '', '| Feed and delivery | Last generic | Last named | Equal closes on 22–25 Dec | Equal closes on 1–25 Dec |',
+              '|---|---:|---:|---:|---:|',
+              '| Brent daily, February | 90.80 | 90.80 | 3/3 | 18/18 |',
+              '| Brent hourly, February | 88.22 | 90.80 | 0/51 | 112/396 |',
+              '| Brent hourly, March | 88.22 | 88.22 | 51/51 | 284/396 |',
+              '| WTI daily, February | 80.93 | 80.93 | 3/3 | 3/18 |',
+              '| WTI hourly, February | 80.93 | 80.93 | 51/51 | 117/396 |',
+              '', 'At the final Thursday mark, March less February Brent was −$2.58/bbl, or −2.84% of February. The two prices are contemporaneous. '
+              'The generic daily series alone cannot fix the contract of a future hourly reopening. The February and March clocks must each start and finish in their own delivery. '
+              'For WTI, the front series and the February-only history also differ over the five-session run-up because the generic daily contract changed on 22 Dec.',
               '', '### Monday in Asia','', 'Local stock indices use Friday close to Monday close. Others use Friday 15:00 to Monday 15:00 Singapore. Intraday is Monday 08:00–09:00 Singapore except INR 12:00–13:00. Positive is up in the printed quote. '
               'Each cell shows reports · all comparable dates. Holiday closures and absent endpoints stay blank.',
               '', '| Asset | Weekend up | Weekend median % | First hour up | First hour median % |','|---|---:|---:|---:|---:|']
@@ -187,4 +267,5 @@ def details(dates):
 if __name__=='__main__':
     plot()
     december()
+    delivery_check()
     details(note())

@@ -4,7 +4,7 @@
     "headline": "THIN · When Brent opened at least 1% above Friday, it kept half that gap or more at Tuesday’s close in 9/10 cases versus 26/55 comparable weekends.",
     "n": 10,
     "base_rate": "26/55 all ≥1% up gaps, Fri close to Tue close. Unconditional nonzero gaps 40/59 vs 463/874 overall.",
-    "caveat": "Screen open can be late. Sample concentrated in 2026. The pending Christmas report has no observed reopening.",
+    "caveat": "Six cases in 2026. Screen opens can be late. On 24 Dec daily BZ matched February at $90.80 and hourly BZ matched March at $88.22. The holiday report has no observed reopening.",
     "assets": [
       "WTI",
       "Brent",

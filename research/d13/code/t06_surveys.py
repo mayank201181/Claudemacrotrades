@@ -6,6 +6,7 @@ import io
 import re
 import numpy as np
 import pandas as pd
+from event_stats import thin_context
 
 from t06_sources import fetch
 from states import THRESH
@@ -115,7 +116,9 @@ def survey_panels(fx, turns, dump):
                         continue
                     signed = sel.call_side*sel[h]
                     base = np.outer(sel.call_side,ref[h])
-                    stats.append(dict(sample=sample,matched_fy=matched,horizon=h,split=key,n=len(sel),
+                    small=thin_context((signed<0).sum(),len(sel),(base<0).sum(),base.size,
+                                       (str(v)[:10] for v in sel.anchor_date))
+                    stats.append(dict(sample=sample,matched_fy=matched,horizon=h,split=key,n=len(sel),**small,
                                       misses=(signed<0).sum(),median_signed=signed.median(),
                                       all_n=len(g),all_misses=(g[h]*g.call_side<0).sum(),
                                       all_median_signed=(g[h]*g.call_side).median(),

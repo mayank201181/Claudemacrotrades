@@ -27,7 +27,7 @@ TOP="""# D13 · 27 December 2026
 
 ## What stands out for the next two weeks
 
-- **[Brent reopening](detail/t01_tables.md) · THIN.** After an attack report and a gap ≥1% above Friday, Tuesday still held at least half in **9/10** vs **26/55** such gaps. Six were in 2026. The screen open can be late.
+- **[Brent reopening](detail/t01_tables.md) · THIN.** After an attack report and a gap ≥1% above Friday, Tuesday still held at least half in **9/10** vs **26/55** such gaps. Six were in 2026. On 24 Dec daily BZ matched February and hourly BZ matched March.
 - **[China support](detail/t03_tables.md).** From the prior close through +2, CSI rose **6/18** after formal backing without new funds vs **1,504/2,910** overall. Explicit Huijin endorsements alone gave **3/5** (THIN) against that base, all after a down month.
 - **[Gas cutoff](detail/t08_tape.md).** TTF rose from the prior close through the second close on **2/13** preannounced cuts vs **2,606/5,361** all dates. Seven cluster in 2022. January 2025 was one of the two rises.
 - **[31 Dec PMI](detail/t07_tables.md).** After a manufacturing beat below 50, copper rose from the prior close to matched D0 dates in **9/12** Shanghai and **3/12** COMEX observations vs **74/142** and **68/142**. The closing hours differ.

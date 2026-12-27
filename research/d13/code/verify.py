@@ -99,6 +99,31 @@ def outcomes():
     print(f'{total:,} split rows checked for valid numerators, thin labels, dates and chance bounds.')
 
 
+def seasonal_checks():
+    """Check thin flags, row locators and one-sided probabilities against raw counts."""
+    from scipy.stats import binom
+    checked=0
+    for fn,tag,num,den,bnum,bden in [
+        ('t05_layers','','positive','n','same_season_positive','same_season_n'),
+        ('t05_pre','','positive','n','same_season_positive','same_season_n'),
+        ('t06_grades','','wrong','n','base_wrong','base_combinations'),
+        ('t06_survey_grades','','misses','n','base_misses','base_n'),
+        ('t06_pre','turn_','up','turns','all_up','all_n'),
+        ('t06_pre','numeric_','numeric_wrong','numeric_n','numeric_all_wrong','numeric_all_n'),
+        ('t06_pre','mixed_','mixed_wrong','mixed_calls_n','mixed_all_wrong','mixed_all_n')]:
+        x=read(fn+'.csv')
+        assert x[num].between(0,x[den]).all() and x[bnum].between(0,x[bden]).all()
+        keep=x[den].between(1,10)
+        assert x[tag+'thin'].eq('THIN').equals(keep)
+        g=x.loc[keep]
+        assert (g[tag+'dates'].str.split().str.len()==g[den]).all(),(fn,tag)
+        k,n,prob=g[num],g[den],g[bnum]/g[bden]
+        expected=np.where(k>=n*prob,binom.sf(k-1,n,prob),binom.cdf(k,n,prob))
+        close(g[tag+'iid_chance'],expected,tol=1e-6)
+        checked+=len(g)
+    print(f'{checked:,} small ranking and forecast cells checked against their dated reference counts.')
+
+
 def prices():
     n, turns=0,0
     for fn in ['t02_paths','t02_timing_paths','t02_expanded_paths','t02_expanded_delayed_paths',
@@ -142,6 +167,13 @@ def count(q, expected, **filters):
 
 
 def findings():
+    delivery=read('t01_delivery.csv')
+    late=delivery[delivery.start_ny.eq('2026-12-22')].set_index(['asset','interval'])
+    brent=late.loc[('Brent','1h')]
+    assert brent.march_equal==brent.common==51 and brent.february_equal==0
+    assert late.loc[('Brent','1d'),'february_equal']==3
+    assert late.loc[('WTI','1h'),'february_equal']==51
+    assert round(100*(brent.march_last/brent.february_last-1),2)==-2.84
     oil=read('t01_oil.csv')
     large=oil[oil.asset.eq('Brent') & oil.gap.ge(1) & oil.half_tue.notna()]
     assert len(large)==10 and (large.tue>=large.gap*.5).sum()==9
@@ -192,5 +224,6 @@ def findings():
 if __name__=='__main__':
     files()
     outcomes()
+    seasonal_checks()
     prices()
     findings()

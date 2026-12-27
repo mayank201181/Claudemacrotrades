@@ -1,6 +1,6 @@
 # 6 · Which FX calls actually had a December target?
 
-**The five complete numeric year-end forecasts missed direction 3/5 in both January and the full year.** Three were for higher USDINR. Two forecast gaps were small. The 2008 Reuters USDCNY headline described its call as steady, 0.34% below the eventual December fix. The 2022 BoE median was 0.21% below the GBPUSD fix. Removing those two leaves one January miss among three INR calls, against 11/20 down Januaries for USDINR over the same complete years. Even the largest miss count in the primary sample, four of five by March, occurs at least that often in 18.75% of five independent fair tosses. Shared dollar exposure and selective coverage limit that comparison.
+**The five complete numeric year-end forecasts missed direction 3/5 in both January and the full year.** Three were for higher USDINR. Two forecast gaps were small. The 2008 Reuters USDCNY headline described its call as steady, 0.34% below the eventual December fix. The 2022 BoE median was 0.21% below the GBPUSD fix. Removing those two leaves one January miss among three INR calls, against 11/20 down Januaries for USDINR over the same complete years. At the direction-matched rates of 48/100, 51/100 and 34/100, the chance of at least as many misses as observed is 46.3% for January, 20.0% for Q1 and 22.0% for the full year. **THIN.** [Dated grades](../data/t06_grades.csv) assume independent draws for these simple chance references. Shared dollar exposure and selective coverage limit the comparison.
 
 ### What can be scored
 

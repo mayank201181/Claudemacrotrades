@@ -31,6 +31,7 @@ DATES14 = RAW+'dhruvkmhadeshwar-web/Indian-Macro-Event-Study/09203d35e0c822a2458
 ET = RAW+'coderishabh11/Media-Bias-Analysis-in-Indian-News-Articles/45b87abfbfa8fa3ae605dfa2b9504e38fa8c5298/economic_times_articles_2020_to_2024.zip'
 ALLDATES = RAW+'akshitaaa11/arth-drishti/0f8daadb3bbefbe4516937b499aa7aaff180cacc/budget_data/budget_data/config/budget_events.csv'
 FLOWBASE = RAW+'kksimsr/macro-data-cache/55a1c54d6a1b122a699d80a1a1900ec74a9d7534/data/india/'
+CITI20 = RAW+'firobeid/Language-Models-Research/b5396b7f6443e9080a7657152c336d0b6f9f3ad8/ByteLevelLanguageModelDevelopment/new_headlines.csv'
 AUDIT = []
 
 
@@ -206,8 +207,18 @@ def calendar_events(flows):
         '2024-07-23':(14.01,SPEECH,'Full speech paragraph 113'),
         '2025-02-01':(14.82,SPEECH,'Speech, gross market borrowings'),
         '2026-02-01':(17.2,SPEECH,'Speech, gross market borrowings')}
+    # Separate verified preview. No assignment without an initial gross announcement.
+    archive=ROOT/'.cache/t06/firo.csv'
+    if not archive.exists():
+        archive,_=read(CITI20,'firobeid_new_headlines.csv')
+    text=archive.read_bytes()
+    assert hashlib.sha256(text).hexdigest()=='c6ca184681012bd4f85f6e2973d4ab2ab8bb62b1d82e4fe6d054f38c24c088c3'
+    item=text.splitlines()[229835]
+    assert item.startswith(b'2020-01-17') and b'India May Gross Borrow INR7.8 Tln Next FY' in item and b'Citi' in item
+    assert 'net market borrowings for the year 2019-20' in script[2020]
     forecasts={
         '2011-02-28':(4.5,'2011-02-22',wire('20110222'),'Reuters preview #4365, basis unclear, excluded'),
+        '2020-02-01':(7.8,'2020-01-17',CITI20,'Citi line 229836, gross, initial gross programme unverified, excluded'),
         '2023-02-01':(16.0,'2023-01-23',ET,'Economic Times #97242196, record annual central borrowing, gross basis unconfirmed, excluded'),
         '2024-02-01':(15.3,'2024-01-24',ET,'Economic Times #107110165, SBI Research gross')}
     for k,(v,src,note) in actual.items():

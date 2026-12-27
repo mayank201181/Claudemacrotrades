@@ -19,11 +19,28 @@ Nonzero signed gap = Monday-session open less Friday close. At each close, retai
 | Brent up ≥1% before 2026 | +98.66 (4) · +69.29 (44) | +190.31 (4) · +30.00 (41) | 4/4 · 25/44 | 4/4 · 18/41 |
 | Brent up ≥1% in 2026 | +92.89 (6) · +89.86 (14) | +160.26 (6) · +108.88 (14) | 4/6 · 9/14 | 5/6 · 8/14 |
 
-Brent ≥1% up-gap dates with Tuesday marks, by Monday session — 2009-01-05, 2010-02-08, 2014-10-20, 2019-09-16, 2026-04-20, 2026-06-08, 2026-06-29, 2026-07-13, 2026-07-20, 2026-09-14.
+### Ten Brent gaps of at least 1% with completed Tuesday marks
+
+**THIN.** At least half remained at Tuesday’s close, timestamped reports 5/5 vs 26/55 (2.4% chance of at least 5), day-only reports 4/5 vs 26/55 (15.5% chance of at least 4). The chance references assume independent draws. Only the Abqaiq case had a verified physical cut in this subset. Nine remain unknown. A timestamp identifies a report in the archive and may follow the initial news.
+
+Prices are cumulative % from Friday’s close to the Monday-session daily open, Monday close and Tuesday close. H1 is separate, from Friday 17:00 NY to Sunday 19:00 NY. The retained fraction uses the daily open. The [ledger](../data/oil_events.csv) provides evidence by date.
+
+| Monday | Report and precision | Open % | H1 % | Mon % | Tue % | Gap kept Tue |
+|---|---|---:|---:|---:|---:|---:|
+| 2009-01-05 | Agip pipeline sabotaged, Nigeria · timed | +2.75 | — | +5.78 | +7.72 | +280.6% |
+| 2010-02-08 | Militants claim Shell pipeline disabled · day only | +1.11 | — | +0.75 | +3.65 | +329.9% |
+| 2014-10-20 | Saudi pipeline fire after shots at patrol · day only | +1.99 | — | +1.02 | +1.99 | +100.0% |
+| 2019-09-16 | Abqaiq and Khurais struck · day only | +11.26 | — | +14.61 | +7.19 | +63.9% |
+| 2026-04-20 | Tanker fired upon off Oman · timed | +6.45 | — | +5.64 | +8.96 | +138.9% |
+| 2026-06-08 | Gunfire at four tankers in Hormuz · day only | +2.59 | +2.59 | +1.25 | -1.76 | -68.0% |
+| 2026-06-29 | Kiku struck in Hormuz · timed | +1.64 | -0.20 | +1.61 | +1.29 | +78.8% |
+| 2026-07-13 | Container ship hit in Hormuz · timed | +2.68 | +3.22 | +9.59 | +11.47 | +427.5% |
+| 2026-07-20 | IRGC claims two tanker mine strikes · day only | +1.03 | +3.25 | +1.27 | +3.30 | +319.8% |
+| 2026-09-14 | Projectile strike in Hormuz · timed | +2.18 | +2.86 | +1.02 | +3.96 | +181.6% |
 
 ### Friday close to Monday close by report and state
 
-Each cell is up/observed · all up/all observed. No prints are inferred for unknown states. Late December uses Monday 18–31 Dec. The dedicated late-December denominator uses those dates only. The CSV also gives the full sample. THIN at n ≤ 10.
+Each cell is up/observed · all up/all observed. No prints are inferred for unknown states. Late December uses Monday 18–31 Dec. The dedicated late-December denominator uses those dates only. The CSV also gives the full sample. THIN at n ≤ 10. Late-December story unknown.
 
 | Split | WTI up | Brent up | WTI median % | Brent median % |
 |---|---:|---:|---:|---:|
@@ -67,6 +84,20 @@ Hourly open = first available print in Sunday 18:00–19:00 NY. Gap uses Friday 
 | Brent | +0.11 (21) · +0.11 (79) | +88.45 (21) · +76.00 (77) | 4/21 · 14/71 | 6/21 · 16/71 | 0/1 · 2/23 |
 
 An opening print can be economically important. [EIA on Abqaiq](https://www.eia.gov/todayinenergy/detail.php?id=42675) gives ICE Brent $71.57 at the 15 Sep 2019 reopening and $67.00 within 23 minutes. The BZ daily open for 16 Sep is $67.00. A Brent Last Day contract and ICE Brent are distinct. No ICE hour mark is inferred. [Named February 2027 contracts](t01_february_contracts.csv) separately track December weekends over the WTI roll and show the intraday discrepancy even within a named contract.
+
+### The 24 December starting mark
+
+The [delivery-month check](t01_delivery.csv) compares each Yahoo close with the named February and March 2027 close at the identical label to one cent. The requested dates are 22–25 December New York. Each series ends on 24 December. The last intraday label is 13:00 NY, the provider’s bar timestamp. Exactly 51 common hourly observations are present, with blank 17:00 rows on the 22nd and 23rd. No return is calculated across those blanks. The right column covers 1–25 December on the same clock. These counts describe quote identity, with repeated marks, not independent events.
+
+| Feed and delivery | Last generic | Last named | Equal closes on 22–25 Dec | Equal closes on 1–25 Dec |
+|---|---:|---:|---:|---:|
+| Brent daily, February | 90.80 | 90.80 | 3/3 | 18/18 |
+| Brent hourly, February | 88.22 | 90.80 | 0/51 | 112/396 |
+| Brent hourly, March | 88.22 | 88.22 | 51/51 | 284/396 |
+| WTI daily, February | 80.93 | 80.93 | 3/3 | 3/18 |
+| WTI hourly, February | 80.93 | 80.93 | 51/51 | 117/396 |
+
+At the final Thursday mark, March less February Brent was −$2.58/bbl, or −2.84% of February. The two prices are contemporaneous. The generic daily series alone cannot fix the contract of a future hourly reopening. The February and March clocks must each start and finish in their own delivery. For WTI, the front series and the February-only history also differ over the five-session run-up because the generic daily contract changed on 22 Dec.
 
 ### Monday in Asia
 
