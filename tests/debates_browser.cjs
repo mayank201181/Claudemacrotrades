@@ -57,11 +57,15 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
       await p.click('.db-back');
     }
     if (!real) {
+      const wide = (sel) => p.$$eval(sel, (x) => x.map((y) => Math.round(y.getBoundingClientRect().width)));
+      const [up, down] = await wide('[data-theme-key="zebra"] .db-bar'), [okapi, none] = await wide('[data-theme-key="okapi"] .db-bar');
+      assert.ok(up > 0 && Math.abs(up / down - 7) < .3 && okapi === down && none === 0, `bars as long as the people, one scale for all themes: ${[up, down, okapi, none]}`);
       assert.match(await p.innerText('[data-theme-key="zebra"]'), /7 Up\s+Fewer zebras <b>now<\/b>\s+1 Down/);
       assert.deepEqual(await p.$$eval('.db-theme', (x) => x.map((y) => y.dataset.themeKey)), ['zebra', 'okapi', 'quiet'], 'a quiet theme moves down and stays');
       await p.click('[data-theme-key="zebra"]');
       const why = await p.$$eval('.db-why summary', (x) => x.map((y) => y.textContent.replace(/\s+/g, ' ').trim()));
       assert.deepEqual(why, ['Fewer zebras <b>now</b> 3 people, +2 since 1 Dec', 'Rain 1 person, 1 old', 'No reason given 4 people', 'More zebras 1 person'], 'most people first, none last, unused reasons gone');
+      assert.deepEqual((await p.$$eval('.db-why .db-bar', (x) => x.map((y) => y.style.width))), ['100%', '33.3%', '33.3%'], 'reasons on one scale for both sides, no bar where no reason was given');
       await p.click('.db-why summary');
       assert.deepEqual(await p.$$eval('.db-why[open] b', (x) => x.map((y) => y.textContent)), ['Bob', 'Ann', 'Cid']);
       const names = (i) => p.$$eval('.db-two', (x, i) => [...x[i].querySelectorAll('section:first-child li b')].map((y) => y.textContent), i);
