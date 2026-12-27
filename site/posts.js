@@ -1,7 +1,7 @@
 // The posts behind Grok's links, with their charts (owner's ask, 27 Dec 2026). X's own embed page draws the post in a
 // frame, so no picture is copied, stored or served by us, and X's code never runs inside the dashboard. A post that is
-// there for its chart, or came in a viral mail, opens by itself as he scrolls to it; any other has a small button. When Grok's mail carries the
-// picture's own address (pbs.twimg.com/media/...), only the picture is shown.
+// there for its chart, or came in a viral mail, opens by itself as he scrolls to it; any other has a small button. When
+// Grok's mail carries the picture's own address (pbs.twimg.com/media/...), only the picture is shown.
 (() => {
   const POST = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/\w+\/status\/(\d{5,25})(?:[/?#]|$)/i;
   const PIC = /^https:\/\/pbs\.twimg\.com\/media\/[\w-]+(?:\.(?:jpe?g|png|webp))?(?:\?[\w=&]*)?$/i;
@@ -35,9 +35,16 @@
     f.src = `${X}/embed/Tweet.html?id=${box.dataset.post}&conversation=none&dnt=true&theme=${dark ? 'dark' : 'light'}`;
     box.append(f);
     frames.set(f.contentWindow, f);
-    setTimeout(() => { if (!f.dataset.ready && f.isConnected) fail(box); }, WAIT);
+    if (seen) seen.observe(f);
   }
   function fail(box) { box.textContent = 'X did not show this post here. The link above opens it.'; box.classList.add('muted', 'small'); }
+
+  // A browser holds back a frame that is off the screen, so the wait for X counts only while the frame can be seen.
+  const seen = 'IntersectionObserver' in window ? new IntersectionObserver((list) => list.forEach(({ target: f, isIntersecting }) => {
+    clearTimeout(f.wait);
+    if (f.dataset.ready || !f.isConnected) seen.unobserve(f);
+    else if (isIntersecting) f.wait = setTimeout(() => { if (!f.dataset.ready && f.isConnected) fail(f.parentNode); }, WAIT);
+  })) : null;
 
   const near = 'IntersectionObserver' in window ? new IntersectionObserver((list) => list.forEach((x) => {
     if (x.isIntersecting) { near.unobserve(x.target); open(x.target); }
@@ -60,14 +67,14 @@
 
   // all: open every post, for Grok's viral mails, which hold about three posts each and do not always name the chart.
   function wire(root, all = false) {
-    const seen = new Set();
+    const done = new Set();
     root.querySelectorAll('.rich a[href]').forEach((a) => {
       if (a.dataset.px) return;
       const pic = PIC.test(a.href) ? a.href : '', id = a.href.match(POST)?.[1];
       if (!pic && !id) return;
       a.dataset.px = '1';
-      if (seen.has(pic || id)) return;
-      seen.add(pic || id);
+      if (done.has(pic || id)) return;
+      done.add(pic || id);
       const box = document.createElement('div');
       box.className = 'px-box';
       if (pic) box.dataset.pic = pic; else box.dataset.post = id;

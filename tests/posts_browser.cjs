@@ -56,6 +56,21 @@ const card = `<div class="rich">
     assert.ok(asked.every((u) => ['platform.twitter.com', 'pbs.twimg.com'].includes(u.host)));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
     assert.deepEqual(errors, []);
+
+    // X stays silent: a frame off the screen keeps waiting, one he can see gives way to a line of text.
+    await page.unroute('**/*');
+    await page.route('**/*', (r) => r.fulfill({ contentType: 'text/html', body: '' }));
+    await page.clock.install();
+    await page.evaluate((h) => { const m = document.querySelector('main'); m.innerHTML = '<div style="height:900px"></div>' + h; window.scrollTo(0, 0); MacroDeskPosts.wire(m); }, card);
+    const box = page.locator('.px-box[data-post="1111111"]');
+    await box.locator('iframe').waitFor({ state: 'attached' });
+    await page.waitForTimeout(200);
+    await page.clock.fastForward(20000);
+    assert.equal(await box.locator('iframe').count(), 1, 'off the screen: still waiting');
+    await box.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    await page.clock.fastForward(20000);
+    assert.match(await box.textContent(), /did not show/);
     await page.close();
   }
   await browser.close();
