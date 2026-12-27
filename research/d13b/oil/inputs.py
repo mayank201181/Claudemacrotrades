@@ -31,26 +31,50 @@ exec(compile(source('d13/code/common.py'), common.__file__, 'exec'), vars(common
 get, yahoo = common.get, common.yahoo
 
 
+ARTICLES = ('41413','42675','67604','68485','47917')
+DAILY = (
+    'BZ=F', 'BZF27.NYM', 'BZG27.NYM', 'BZH27.NYM', 'BZJ26.NYM', 'BZK26.NYM',
+    'BZM26.NYM', 'BZN26.NYM', 'BZQ26.NYM', 'BZU26.NYM', 'BZV26.NYM', 'BZX26.NYM',
+    'BZZ26.NYM', 'CL=F', 'CLF26.NYM', 'CLF27.NYM', 'CLG09.NYM', 'CLG26.NYM',
+    'CLG27.NYM', 'CLH10.NYM', 'CLH26.NYM', 'CLH27.NYM', 'CLJ26.NYM', 'CLK26.NYM',
+    'CLM21.NYM', 'CLM26.NYM', 'CLN12.NYM', 'CLN26.NYM', 'CLQ26.NYM', 'CLU26.NYM',
+    'CLV19.NYM', 'CLV26.NYM', 'CLX26.NYM', 'CLZ26.NYM', 'HO=F', 'HOF27.NYM',
+    'HOG27.NYM', '^OVX',
+)
+HOURLY = (
+    'BZ=F', 'BZG27.NYM', 'BZH27.NYM', 'CL=F', 'CLF26.NYM', 'CLF27.NYM',
+    'CLG26.NYM', 'CLG27.NYM', 'CLH26.NYM', 'CLH27.NYM', 'CLM26.NYM', 'CLQ26.NYM',
+    'CLZ26.NYM', 'HO=F', 'HOF27.NYM', 'HOG27.NYM',
+)
+
+
+def requests():
+    for symbol in DAILY:
+        yield symbol, '1d'
+        if symbol in HOURLY:
+            yield symbol, '1h'
+
+
+def receipt_keys():
+    yield from ('old.csv','alerts.json','RCLC1.xls','RCLC2.xls')
+    yield from ('eia'+code+'.html' for code in ARTICLES)
+    yield from ('y_'+symbol+'_'+interval for symbol, interval in requests())
+
+
 def downloads():
     for remote, key in [(OLD, 'old.csv'), (UKMTO, 'alerts.json')]:
         print(key, len(get(remote, key)), flush=True)
     for i in (1,2):
         get(f'https://www.eia.gov/dnav/pet/hist_xls/RCLC{i}d.xls',f'RCLC{i}.xls')
-    for article in ('41413','42675','67604','68485','47917'):
+    for article in ARTICLES:
         get('https://www.eia.gov/todayinenergy/detail.php?id='+article,'eia'+article+'.html')
-    for s in ('BZ=F','CL=F','HO=F','^OVX','BZG27.NYM','CLG27.NYM','HOF27.NYM',
-              'BZH27.NYM','CLH27.NYM','HOG27.NYM','CLG09.NYM','CLH10.NYM','CLN12.NYM',
-              'CLV19.NYM','CLM21.NYM','CLJ26.NYM','CLK26.NYM','CLN26.NYM','CLQ26.NYM',
-              'CLU26.NYM','CLV26.NYM','CLX26.NYM','CLZ26.NYM','CLF27.NYM',
-              'CLM26.NYM','CLG26.NYM','CLH26.NYM','CLF26.NYM',
-              'BZJ26.NYM','BZK26.NYM','BZU26.NYM','BZF27.NYM','BZZ26.NYM',
-              'BZQ26.NYM','BZN26.NYM','BZM26.NYM','BZV26.NYM','BZX26.NYM'):
-        for interval in (['1d','1h'] if s in ('BZ=F','CL=F','HO=F') or s.endswith('27.NYM') or s in ('CLQ26.NYM','CLZ26.NYM') else ['1d']):
-            try:
-                f = yahoo(s, interval)
-                print(s, interval, len(f), f.index.min(), f.index.max(), flush=True)
-            except Exception as e:
-                print(s, interval, str(e), flush=True)
+    for symbol, interval in requests():
+        try:
+            f = yahoo(symbol, interval)
+            print(symbol, interval, len(f), f.index.min(), f.index.max(), flush=True)
+        except Exception as e:
+            # Most expired named futures have no longer-retained Yahoo history.
+            print(symbol, interval, str(e), flush=True)
 
 
 if __name__ == '__main__':

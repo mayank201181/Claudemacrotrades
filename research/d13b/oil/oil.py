@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import hypergeom
 from chart import chart
-from inputs import OIL, C33, OLD, UKMTO, get, source, table, yahoo
+from inputs import OIL, C33, OLD, UKMTO, get, source, table, yahoo, receipt_keys
 
 NY = 'America/New_York'
 ONE = pd.Timedelta(days=1)
@@ -577,17 +577,16 @@ def today():
 
 
 def source_receipts():
+    """Only price and report inputs requested by this step, regardless of cache history."""
     receipts = []
     cache = OIL / '.cache/public'
-    for file in sorted(cache.glob('*')):
-        if file.name.startswith('y_CLJ27') or file.name=='RHO1.xls.err':
-            continue
-        if file.name=='alerts.json' or file.suffix not in ('.json','.err'):
-            continue
-        rec = json.loads(file.read_text())
-        if 'url' not in rec:
-            continue
-        receipts.append(dict(label=file.stem,**rec))
+    for key in sorted(receipt_keys()):
+        receipt = cache / (key + '.json')
+        if not receipt.is_file():
+            receipt = cache / (key + '.err')
+        rec = json.loads(receipt.read_text())
+        assert rec['url'].startswith('https://')
+        receipts.append(dict(label=key,**rec))
     save(pd.DataFrame(receipts),'sources',False)
 
 
