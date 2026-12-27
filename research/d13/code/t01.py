@@ -118,7 +118,10 @@ def oil(asset, events):
     p = panel(d.close, early=True)
     q = q.join(p.reindex(FRI).set_axis(MON))
     ovx = yahoo('^OVX').close
-    q['ovx'] = take(ovx/ovx.shift().rolling(252).median(),FRI)
+    ratio = ovx/ovx.shift().rolling(252).median()
+    q['ovx'] = take(ratio,FRI)
+    # Strict prior-session measure also covers Friday news before OVX's own close.
+    q['ovx_prior'] = take(ratio.shift(1),FRI)
     q['dec'] = (MON.month==12)&(MON.day>=18)
     q = q.join(events[['confirmed','cut']])
     ev = q.loc[q.index.isin(events.index)]
@@ -128,12 +131,17 @@ def oil(asset, events):
                    'prior to 2026':ev.index.year<2026, 'gap ≥ 1%':ev.gap>=1,
                    'absolute gap ≥ 0.5%':ev.gap.abs()>=.5, 'up hourly gap':ev.hgap>0,
                    'down hourly gap':ev.hgap<0})
+    extras.update({'prior OVX high':ev.ovx_prior>1,'prior OVX low':ev.ovx_prior<=1,
+                   'gap ≥ 1% before 2026':(ev.gap>=1)&(ev.index.year<2026),
+                   'gap ≥ 1% in 2026':(ev.gap>=1)&(ev.index.year==2026)})
     windows = {**DAILY,**HOURLY}
     stats = splits(ev,q,windows,asset,extras)
     # Additional like-for-like weekend denominators, once gap size/direction is known.
     for label,condition in [('gap ≥ 1%',q.gap>=1),('absolute gap ≥ 0.5%',q.gap.abs()>=.5),
                             ('2026 only',q.index.year==2026),('up gap',q.gap>0),('down gap',q.gap<0),
-                            ('Dec 18–31',q.dec),('up hourly gap',q.hgap>0),('down hourly gap',q.hgap<0)]:
+                            ('Dec 18–31',q.dec),('prior OVX high',q.ovx_prior>1),('prior OVX low',q.ovx_prior<=1),
+                            ('gap ≥ 1% before 2026',(q.gap>=1)&(q.index.year<2026)),
+                            ('gap ≥ 1% in 2026',(q.gap>=1)&(q.index.year==2026)),('up hourly gap',q.hgap>0),('down hourly gap',q.hgap<0)]:
         comp = q.loc[condition]
         conditional = splits(ev.loc[extras[label]],comp,windows,asset).query('split == "all"')
         conditional['split'] = label+' vs same condition'

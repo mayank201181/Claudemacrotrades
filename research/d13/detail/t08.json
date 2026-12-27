@@ -1,0 +1,10 @@
+{
+  "topic": 8,
+  "headline": "TTF next month rose in 2 of 13 preannounced Russian supply cuts from the prior close through D+1, two sessions. The median move was −2.33%. Holding delivery fixed also gave 2 of 13.",
+  "n": 13,
+  "base_rate": "Rolling contract up 2,606/5,361 with median −0.09%. Fixed delivery up 2,561/5,418. Same two-session window through 12 Nov 2026.",
+  "caveat": "Seven cases in 2022. January 2025 was one of the two rises. EU18 storage ends 21 Dec and the seasonal curve 12 Nov. EIA confirms the aggregate EU import deadline only.",
+  "assets": ["TTF next month", "TTF winter less summer", "EU gas storage"],
+  "as_of": "2026-12-24",
+  "why_rejected": "The cutoff rally appeared in 5/13 on D0 versus 2,620/5,410 all dates and only 2/13 through D+1 versus 2,606/5,361."
+}

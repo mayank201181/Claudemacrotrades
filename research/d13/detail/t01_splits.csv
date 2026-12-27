@@ -41,13 +41,13 @@ WTI,week <= 0,retain_mon,100 × (Mon close − Fri close) / (Mon session open �
 WTI,week <= 0,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,30,23,256.16075,864,498,132.66667,,,
 WTI,week <= 0,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,31,20,1,918,520,1,,,
 WTI,week <= 0,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,30,21,1,864,476,1,,,
-WTI,week <= 0,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,5,0.058640732,80,49,0.18067536,,,
-WTI,week <= 0,h1,Fri 17 NY → Sun 19 NY (%),0,10,4,-0.11099801,80,48,0.17354208,,,
-WTI,week <= 0,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,7,70.384665,77,57,76.623377,,,
-WTI,week <= 0,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,4,-0.31678419,83,44,0.081886669,,,
-WTI,week <= 0,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,1,0,77,25,0,,,
-WTI,week <= 0,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,1,0,71,17,0,,,
-WTI,week <= 0,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,1,0,71,17,0,,,
+WTI,week <= 0,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,5,0.058640732,80,49,0.18067536,THIN,2025-10-20 2026-06-15 2026-06-29 2026-08-03 2026-08-10 2026-08-31 2026-10-05 2026-11-09 2026-11-16 2026-12-14,0.33589968
+WTI,week <= 0,h1,Fri 17 NY → Sun 19 NY (%),0,10,4,-0.11099801,80,48,0.17354208,THIN,2025-10-20 2026-06-15 2026-06-29 2026-08-03 2026-08-10 2026-08-31 2026-10-05 2026-11-09 2026-11-16 2026-12-14,0.16623862
+WTI,week <= 0,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,7,70.384665,77,57,76.623377,THIN,2025-10-20 2026-06-15 2026-06-29 2026-08-03 2026-08-10 2026-08-31 2026-10-05 2026-11-09 2026-11-16 2026-12-14,0.50345172
+WTI,week <= 0,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,4,-0.31678419,83,44,0.081886669,THIN,2025-10-20 2026-06-15 2026-06-29 2026-08-03 2026-08-10 2026-08-31 2026-10-05 2026-11-09 2026-11-16 2026-12-14,0.30540252
+WTI,week <= 0,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,1,0,77,25,0,THIN,2025-10-20 2026-06-15 2026-06-29 2026-08-03 2026-08-10 2026-08-31 2026-10-05 2026-11-09 2026-11-16 2026-12-14,0.11458553
+WTI,week <= 0,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,1,0,71,17,0,THIN,2025-10-20 2026-06-15 2026-06-29 2026-08-03 2026-08-10 2026-08-31 2026-10-05 2026-11-09 2026-11-16 2026-12-14,0.26866332
+WTI,week <= 0,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,1,0,71,17,0,THIN,2025-10-20 2026-06-15 2026-06-29 2026-08-03 2026-08-10 2026-08-31 2026-10-05 2026-11-09 2026-11-16 2026-12-14,0.26866332
 WTI,week <= 0,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,1,1,0.017379214,34,20,0.10928782,THIN,2025-10-20,0.58823529
 WTI,week <= 0,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,1,0,0,33,8,0,THIN,2025-10-20,0.75757576
 WTI,month > 0,gap,Fri daily close → Mon session daily open (%),0,28,15,0.091163981,951,474,0,,,
@@ -92,13 +92,13 @@ WTI,ma50 > 0,retain_mon,100 × (Mon close − Fri close) / (Mon session open −
 WTI,ma50 > 0,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,30,22,363.14554,864,498,132.66667,,,
 WTI,ma50 > 0,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,31,22,1,918,520,1,,,
 WTI,ma50 > 0,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,30,22,1,864,476,1,,,
-WTI,ma50 > 0,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,6,0.2597162,80,49,0.18067536,,,
-WTI,ma50 > 0,h1,Fri 17 NY → Sun 19 NY (%),0,10,4,-0.038995192,80,48,0.17354208,,,
-WTI,ma50 > 0,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,8,77.827817,77,57,76.623377,,,
-WTI,ma50 > 0,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,3,-1.0762247,83,44,0.081886669,,,
-WTI,ma50 > 0,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,3,0,77,25,0,,,
-WTI,ma50 > 0,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,17,0,,,
-WTI,ma50 > 0,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,17,0,,,
+WTI,ma50 > 0,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,6,0.2597162,80,49,0.18067536,THIN,2026-03-02 2026-05-04 2026-08-03 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-12 2026-10-19 2026-10-26,0.58590122
+WTI,ma50 > 0,h1,Fri 17 NY → Sun 19 NY (%),0,10,4,-0.038995192,80,48,0.17354208,THIN,2026-03-02 2026-05-04 2026-08-03 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-12 2026-10-19 2026-10-26,0.16623862
+WTI,ma50 > 0,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,8,77.827817,77,57,76.623377,THIN,2026-03-02 2026-05-04 2026-08-03 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-12 2026-10-19 2026-10-26,0.49654828
+WTI,ma50 > 0,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,3,-1.0762247,83,44,0.081886669,THIN,2026-03-02 2026-05-04 2026-08-03 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-12 2026-10-19 2026-10-26,0.12690313
+WTI,ma50 > 0,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,3,0,77,25,0,THIN,2026-03-02 2026-05-04 2026-08-03 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-12 2026-10-19 2026-10-26,0.58289984
+WTI,ma50 > 0,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,17,0,THIN,2026-03-02 2026-05-04 2026-08-03 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-12 2026-10-19 2026-10-26,0.55751636
+WTI,ma50 > 0,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,17,0,THIN,2026-03-02 2026-05-04 2026-08-03 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-12 2026-10-19 2026-10-26,0.55751636
 WTI,ma50 > 0,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,1,0,-1.7479831,34,20,0.10928782,THIN,2026-11-02,0.41176471
 WTI,ma50 > 0,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,1,1,1,33,8,0,THIN,2026-11-02,0.24242424
 WTI,ma50 <= 0,gap,Fri daily close → Mon session daily open (%),0,30,19,0.31611391,951,474,0,,,
@@ -305,14 +305,14 @@ WTI,confirmed unknown,wait_cost,"extension by Sun 19 NY > positive giveback by M
 WTI,confirmed unknown,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,6,1,0,71,17,0,THIN,2026-03-02 2026-07-13 2026-08-10 2026-10-12 2026-11-09 2026-12-07,0.55916928
 WTI,confirmed unknown,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,34,20,0.10928782,,,
 WTI,confirmed unknown,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,33,8,0,,,
-WTI,cut yes,gap,Fri daily close → Mon session daily open (%),0,10,4,-0.056075261,951,474,0,,,
-WTI,cut yes,mon,Fri close → Mon settlement proxy (%),0,10,6,0.055079053,950,472,-0.010119897,,,
-WTI,cut yes,tue,"Fri close → Tue settlement proxy (+1, %)",0,10,4,-0.28959489,895,450,0.014645577,,,
-WTI,cut yes,wed,"Fri close → Wed settlement proxy (+2, %)",0,10,7,0.58564887,805,404,0.019278967,,,
-WTI,cut yes,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,10,8,144.04223,918,555,120.34483,,,
-WTI,cut yes,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,10,8,164.81068,864,498,132.66667,,,
-WTI,cut yes,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,7,1,918,520,1,,,
-WTI,cut yes,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,8,1,864,476,1,,,
+WTI,cut yes,gap,Fri daily close → Mon session daily open (%),0,10,4,-0.056075261,951,474,0,THIN,2010-02-01 2013-07-29 2013-08-05 2014-02-03 2014-03-24 2014-07-14 2016-05-02 2019-09-16 2021-05-10 2026-03-02,0.3808408
+WTI,cut yes,mon,Fri close → Mon settlement proxy (%),0,10,6,0.055079053,950,472,-0.010119897,THIN,2010-02-01 2013-07-29 2013-08-05 2014-02-03 2014-03-24 2014-07-14 2016-05-02 2019-09-16 2021-05-10 2026-03-02,0.3692067
+WTI,cut yes,tue,"Fri close → Tue settlement proxy (+1, %)",0,10,4,-0.28959489,895,450,0.014645577,THIN,2010-02-01 2013-07-29 2013-08-05 2014-02-03 2014-03-24 2014-07-14 2016-05-02 2019-09-16 2021-05-10 2026-03-02,0.37009848
+WTI,cut yes,wed,"Fri close → Wed settlement proxy (+2, %)",0,10,7,0.58564887,805,404,0.019278967,THIN,2010-02-01 2013-07-29 2013-08-05 2014-02-03 2014-03-24 2014-07-14 2016-05-02 2019-09-16 2021-05-10 2026-03-02,0.17494915
+WTI,cut yes,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,10,8,144.04223,918,555,120.34483,THIN,2010-02-01 2013-07-29 2013-08-05 2014-02-03 2014-03-24 2014-07-14 2016-05-02 2019-09-16 2021-05-10 2026-03-02,0.17477971
+WTI,cut yes,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,10,8,164.81068,864,498,132.66667,THIN,2010-02-01 2013-07-29 2013-08-05 2014-02-03 2014-03-24 2014-07-14 2016-05-02 2019-09-16 2021-05-10 2026-03-02,0.1321639
+WTI,cut yes,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,7,1,918,520,1,THIN,2010-02-01 2013-07-29 2013-08-05 2014-02-03 2014-03-24 2014-07-14 2016-05-02 2019-09-16 2021-05-10 2026-03-02,0.30207745
+WTI,cut yes,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,8,1,864,476,1,THIN,2010-02-01 2013-07-29 2013-08-05 2014-02-03 2014-03-24 2014-07-14 2016-05-02 2019-09-16 2021-05-10 2026-03-02,0.10059124
 WTI,cut yes,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,1,1,6.7914995,80,49,0.18067536,THIN,2026-03-02,0.6125
 WTI,cut yes,h1,Fri 17 NY → Sun 19 NY (%),0,1,1,6.954971,80,48,0.17354208,THIN,2026-03-02,0.6
 WTI,cut yes,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,1,1,102.407,77,57,76.623377,THIN,2026-03-02,0.74025974
@@ -529,7 +529,7 @@ WTI,absolute gap ≥ 0.5%,wait_agree,Sun 19 NY extension > giveback by Mon settl
 WTI,up hourly gap,gap,Fri daily close → Mon session daily open (%),0,13,12,1.5395806,951,474,0,,,
 WTI,up hourly gap,mon,Fri close → Mon settlement proxy (%),0,13,11,2.0577028,950,472,-0.010119897,,,
 WTI,up hourly gap,tue,"Fri close → Tue settlement proxy (+1, %)",0,12,10,3.0081066,895,450,0.014645577,,,
-WTI,up hourly gap,wed,"Fri close → Wed settlement proxy (+2, %)",0,10,7,3.8450559,805,404,0.019278967,,,
+WTI,up hourly gap,wed,"Fri close → Wed settlement proxy (+2, %)",0,10,7,3.8450559,805,404,0.019278967,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-08-10 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-12,0.17494915
 WTI,up hourly gap,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,13,10,60.909091,918,555,120.34483,,,
 WTI,up hourly gap,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,12,9,168.9598,864,498,132.66667,,,
 WTI,up hourly gap,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,13,9,1,918,520,1,,,
@@ -560,6 +560,74 @@ WTI,down hourly gap,wait_cost,"extension by Sun 19 NY > positive giveback by Mon
 WTI,down hourly gap,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,9,3,0,71,17,0,THIN,2026-05-04 2026-06-15 2026-08-03 2026-10-19 2026-10-26 2026-11-09 2026-11-16 2026-12-07 2026-12-14,0.36973547
 WTI,down hourly gap,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,34,20,0.10928782,,,
 WTI,down hourly gap,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,33,8,0,,,
+WTI,prior OVX high,gap,Fri daily close → Mon session daily open (%),0,31,19,0.32524393,951,474,0,,,
+WTI,prior OVX high,mon,Fri close → Mon settlement proxy (%),0,31,12,-1.0055141,950,472,-0.010119897,,,
+WTI,prior OVX high,tue,"Fri close → Tue settlement proxy (+1, %)",0,31,15,-0.9274673,895,450,0.014645577,,,
+WTI,prior OVX high,wed,"Fri close → Wed settlement proxy (+2, %)",0,26,10,-1.3493545,805,404,0.019278967,,,
+WTI,prior OVX high,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,29,20,111.84466,918,555,120.34483,,,
+WTI,prior OVX high,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,29,21,190.55118,864,498,132.66667,,,
+WTI,prior OVX high,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,29,19,1,918,520,1,,,
+WTI,prior OVX high,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,29,19,1,864,476,1,,,
+WTI,prior OVX high,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,15,10,0.26699029,80,49,0.18067536,,,
+WTI,prior OVX high,h1,Fri 17 NY → Sun 19 NY (%),0,15,7,-0.012135922,80,48,0.17354208,,,
+WTI,prior OVX high,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,15,12,79.605263,77,57,76.623377,,,
+WTI,prior OVX high,asia1,Fri 17 NY → Mon 09 Singapore (%),0,15,7,-0.16514367,83,44,0.081886669,,,
+WTI,prior OVX high,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,15,3,0,77,25,0,,,
+WTI,prior OVX high,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,15,1,0,71,17,0,,,
+WTI,prior OVX high,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,15,2,0,71,17,0,,,
+WTI,prior OVX high,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,2,1,-0.86530194,34,20,0.10928782,THIN,2025-10-20 2026-11-02,0.65397924
+WTI,prior OVX high,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,2,1,0.5,33,8,0,THIN,2025-10-20 2026-11-02,0.42607897
+WTI,prior OVX low,gap,Fri daily close → Mon session daily open (%),0,31,17,0.024560973,951,474,0,,,
+WTI,prior OVX low,mon,Fri close → Mon settlement proxy (%),0,31,16,0.030816641,950,472,-0.010119897,,,
+WTI,prior OVX low,tue,"Fri close → Tue settlement proxy (+1, %)",0,28,15,0.24773014,895,450,0.014645577,,,
+WTI,prior OVX low,wed,"Fri close → Wed settlement proxy (+2, %)",0,26,18,1.1848259,805,404,0.019278967,,,
+WTI,prior OVX low,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,30,19,196.01832,918,555,120.34483,,,
+WTI,prior OVX low,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,27,18,287.17949,864,498,132.66667,,,
+WTI,prior OVX low,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,30,18,1,918,520,1,,,
+WTI,prior OVX low,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,27,18,1,864,476,1,,,
+WTI,prior OVX low,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,7,3,-0.038860104,80,49,0.18067536,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.26599088
+WTI,prior OVX low,h1,Fri 17 NY → Sun 19 NY (%),0,7,4,0.14248705,80,48,0.17354208,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.580096
+WTI,prior OVX low,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,7,6,79.032258,77,57,76.623377,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.42099824
+WTI,prior OVX low,asia1,Fri 17 NY → Mon 09 Singapore (%),0,7,4,0.19242333,83,44,0.081886669,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.56564997
+WTI,prior OVX low,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,7,3,0,77,25,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.40940944
+WTI,prior OVX low,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,7,3,0,71,17,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.22197925
+WTI,prior OVX low,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,7,2,0,71,17,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.5283713
+WTI,prior OVX low,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,34,20,0.10928782,,,
+WTI,prior OVX low,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,33,8,0,,,
+WTI,gap ≥ 1% before 2026,gap,Fri daily close → Mon session daily open (%),0,5,5,1.510574,951,474,0,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.030760198
+WTI,gap ≥ 1% before 2026,mon,Fri close → Mon settlement proxy (%),0,5,4,0.98328417,950,472,-0.010119897,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.18357756
+WTI,gap ≥ 1% before 2026,tue,"Fri close → Tue settlement proxy (+1, %)",0,5,4,3.5960107,895,450,0.014645577,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.19101113
+WTI,gap ≥ 1% before 2026,wed,"Fri close → Wed settlement proxy (+2, %)",0,5,3,1.8181818,805,404,0.019278967,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.50349376
+WTI,gap ≥ 1% before 2026,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,5,4,70.707071,918,555,120.34483,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.34491086
+WTI,gap ≥ 1% before 2026,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,5,4,67.722474,864,498,132.66667,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.29739361
+WTI,gap ≥ 1% before 2026,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,5,3,1,918,520,1,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.62313227
+WTI,gap ≥ 1% before 2026,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,5,4,1,864,476,1,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.25760603
+WTI,gap ≥ 1% before 2026,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,0,0,,80,49,0.18067536,,,
+WTI,gap ≥ 1% before 2026,h1,Fri 17 NY → Sun 19 NY (%),0,0,0,,80,48,0.17354208,,,
+WTI,gap ≥ 1% before 2026,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,0,0,,77,57,76.623377,,,
+WTI,gap ≥ 1% before 2026,asia1,Fri 17 NY → Mon 09 Singapore (%),0,0,0,,83,44,0.081886669,,,
+WTI,gap ≥ 1% before 2026,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,0,0,,77,25,0,,,
+WTI,gap ≥ 1% before 2026,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,0,0,,71,17,0,,,
+WTI,gap ≥ 1% before 2026,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,0,0,,71,17,0,,,
+WTI,gap ≥ 1% before 2026,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,34,20,0.10928782,,,
+WTI,gap ≥ 1% before 2026,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,33,8,0,,,
+WTI,gap ≥ 1% in 2026,gap,Fri daily close → Mon session daily open (%),0,8,8,2.4579658,951,474,0,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.0038087511
+WTI,gap ≥ 1% in 2026,mon,Fri close → Mon settlement proxy (%),0,8,8,2.5126581,950,472,-0.010119897,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.0037131898
+WTI,gap ≥ 1% in 2026,tue,"Fri close → Tue settlement proxy (+1, %)",0,8,7,6.9772847,895,450,0.014645577,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.0363955
+WTI,gap ≥ 1% in 2026,wed,"Fri close → Wed settlement proxy (+2, %)",0,6,4,5.7517554,805,404,0.019278967,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-08-31 2026-09-14,0.34725027
+WTI,gap ≥ 1% in 2026,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,8,8,86.376876,918,555,120.34483,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.017848528
+WTI,gap ≥ 1% in 2026,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,8,7,175.66394,864,498,132.66667,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.083807487
+WTI,gap ≥ 1% in 2026,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,8,7,1,918,520,1,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.07550104
+WTI,gap ≥ 1% in 2026,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,8,6,1,864,476,1,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.22171905
+WTI,gap ≥ 1% in 2026,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,7,7,3.0784608,80,49,0.18067536,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.032340196
+WTI,gap ≥ 1% in 2026,h1,Fri 17 NY → Sun 19 NY (%),0,7,7,2.5734482,80,48,0.17354208,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.0279936
+WTI,gap ≥ 1% in 2026,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,7,7,84.758364,77,57,76.623377,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.12181167
+WTI,gap ≥ 1% in 2026,asia1,Fri 17 NY → Mon 09 Singapore (%),0,7,7,2.1887992,83,44,0.081886669,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.011765817
+WTI,gap ≥ 1% in 2026,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,7,3,0,77,25,0,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.40940944
+WTI,gap ≥ 1% in 2026,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,7,1,0,71,17,0,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.4716287
+WTI,gap ≥ 1% in 2026,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,7,1,0,71,17,0,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.4716287
+WTI,gap ≥ 1% in 2026,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,34,20,0.10928782,,,
+WTI,gap ≥ 1% in 2026,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,33,8,0,,,
 WTI,gap ≥ 1% vs same condition,gap,Fri daily close → Mon session daily open (%),0,13,13,1.9262782,58,58,1.8796176,,,
 WTI,gap ≥ 1% vs same condition,mon,Fri close → Mon settlement proxy (%),0,13,12,2.19558,58,48,2.2472316,,,
 WTI,gap ≥ 1% vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,13,11,4.8338369,55,37,2.5486435,,,
@@ -662,10 +730,78 @@ WTI,Dec 18–31 vs same condition,wait_cost,"extension by Sun 19 NY > positive g
 WTI,Dec 18–31 vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,1,0,0,2,1,0.5,THIN,2026-12-21,0.5
 WTI,Dec 18–31 vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,1,0,-0.2266289,,,
 WTI,Dec 18–31 vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,1,0,0,,,
+WTI,prior OVX high vs same condition,gap,Fri daily close → Mon session daily open (%),0,31,19,0.32524393,353,174,0,,,
+WTI,prior OVX high vs same condition,mon,Fri close → Mon settlement proxy (%),0,31,12,-1.0055141,352,168,-0.095553386,,,
+WTI,prior OVX high vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,31,15,-0.9274673,334,163,-0.063504495,,,
+WTI,prior OVX high vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,26,10,-1.3493545,305,152,-0.029770765,,,
+WTI,prior OVX high vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,29,20,111.84466,339,212,110.81081,,,
+WTI,prior OVX high vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,29,21,190.55118,321,192,141.9469,,,
+WTI,prior OVX high vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,29,19,1,339,194,1,,,
+WTI,prior OVX high vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,29,19,1,321,181,1,,,
+WTI,prior OVX high vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,15,10,0.26699029,55,36,0.26699029,,,
+WTI,prior OVX high vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,15,7,-0.012135922,55,30,0.24003841,,,
+WTI,prior OVX high vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,15,12,79.605263,53,40,82.564103,,,
+WTI,prior OVX high vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,15,7,-0.16514367,56,28,0.0079617834,,,
+WTI,prior OVX high vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,15,3,0,53,16,0,,,
+WTI,prior OVX high vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,15,1,0,48,10,0,,,
+WTI,prior OVX high vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,15,2,0,48,11,0,,,
+WTI,prior OVX high vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,2,1,-0.86530194,21,12,0.092908021,THIN,2025-10-20 2026-11-02,0.67346939
+WTI,prior OVX high vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,2,1,0.5,20,7,0,THIN,2025-10-20 2026-11-02,0.5775
+WTI,prior OVX low vs same condition,gap,Fri daily close → Mon session daily open (%),0,31,17,0.024560973,452,241,0.029424526,,,
+WTI,prior OVX low vs same condition,mon,Fri close → Mon settlement proxy (%),0,31,16,0.030816641,452,230,0.033032571,,,
+WTI,prior OVX low vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,28,15,0.24773014,425,222,0.064453754,,,
+WTI,prior OVX low vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,26,18,1.1848259,375,192,0.21057847,,,
+WTI,prior OVX low vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,30,19,196.01832,439,256,120.68966,,,
+WTI,prior OVX low vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,27,18,287.17949,413,235,135.71429,,,
+WTI,prior OVX low vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,30,18,1,439,243,1,,,
+WTI,prior OVX low vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,27,18,1,413,226,1,,,
+WTI,prior OVX low vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,7,3,-0.038860104,25,13,0.033472803,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.45631993
+WTI,prior OVX low vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,7,4,0.14248705,25,18,0.16203079,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.30807345
+WTI,prior OVX low vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,7,6,79.032258,24,17,67.58209,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.34734318
+WTI,prior OVX low vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,7,4,0.19242333,27,16,0.19242333,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.59612141
+WTI,prior OVX low vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,7,3,0,24,9,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.52465296
+WTI,prior OVX low vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,7,3,0,23,7,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.36281499
+WTI,prior OVX low vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,7,2,0,23,6,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-12-07 2026-12-14 2026-12-21,0.58173581
+WTI,prior OVX low vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,12,8,0.14364842,,,
+WTI,prior OVX low vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,12,1,0,,,
+WTI,gap ≥ 1% before 2026 vs same condition,gap,Fri daily close → Mon session daily open (%),0,5,5,1.510574,42,42,1.6125935,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,1
+WTI,gap ≥ 1% before 2026 vs same condition,mon,Fri close → Mon settlement proxy (%),0,5,4,0.98328417,42,33,1.9312275,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.70778917
+WTI,gap ≥ 1% before 2026 vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,5,4,3.5960107,39,26,1.6823553,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.46090535
+WTI,gap ≥ 1% before 2026 vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,5,3,1.8181818,36,19,0.78222914,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.55197627
+WTI,gap ≥ 1% before 2026 vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,5,4,70.707071,42,33,104.81037,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.70778917
+WTI,gap ≥ 1% before 2026 vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,5,4,67.722474,39,26,67.722474,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.46090535
+WTI,gap ≥ 1% before 2026 vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,5,3,1,42,26,1,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.62935956
+WTI,gap ≥ 1% before 2026 vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,5,4,1,39,22,1,THIN,2009-01-05 2010-02-08 2012-06-11 2019-09-16 2021-05-10,0.2778123
+WTI,gap ≥ 1% before 2026 vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,0,0,,2,2,2.5192562,,,
+WTI,gap ≥ 1% before 2026 vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,0,0,,2,2,0.96226993,,,
+WTI,gap ≥ 1% before 2026 vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,0,0,,2,2,46.942641,,,
+WTI,gap ≥ 1% before 2026 vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,0,0,,2,1,0.30810255,,,
+WTI,gap ≥ 1% before 2026 vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,0,0,,2,0,0,,,
+WTI,gap ≥ 1% before 2026 vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,0,0,,2,0,0,,,
+WTI,gap ≥ 1% before 2026 vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,0,0,,2,0,0,,,
+WTI,gap ≥ 1% before 2026 vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,2,2,1.9862431,,,
+WTI,gap ≥ 1% before 2026 vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,2,0,0,,,
+WTI,gap ≥ 1% in 2026 vs same condition,gap,Fri daily close → Mon session daily open (%),0,8,8,2.4579658,16,16,2.4830217,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,1
+WTI,gap ≥ 1% in 2026 vs same condition,mon,Fri close → Mon settlement proxy (%),0,8,8,2.5126581,16,15,2.6881732,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.59671947
+WTI,gap ≥ 1% in 2026 vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,8,7,6.9772847,16,11,4.3554002,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.23139774
+WTI,gap ≥ 1% in 2026 vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,6,4,5.7517554,14,8,1.4302724,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-08-31 2026-09-14,0.48523999
+WTI,gap ≥ 1% in 2026 vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,8,8,86.376876,16,15,78.28848,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.59671947
+WTI,gap ≥ 1% in 2026 vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,8,7,175.66394,16,11,127.63146,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.23139774
+WTI,gap ≥ 1% in 2026 vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,8,7,1,16,12,1,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.36708069
+WTI,gap ≥ 1% in 2026 vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,8,6,1,16,10,1,THIN,2026-03-02 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.36973506
+WTI,gap ≥ 1% in 2026 vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,7,7,3.0784608,15,15,2.6723957,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,1
+WTI,gap ≥ 1% in 2026 vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,7,7,2.5734482,15,15,2.5526557,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,1
+WTI,gap ≥ 1% in 2026 vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,7,7,84.758364,15,15,84.758364,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,1
+WTI,gap ≥ 1% in 2026 vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,7,7,2.1887992,15,14,2.1887992,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.61696061
+WTI,gap ≥ 1% in 2026 vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,7,3,0,15,5,0,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.42935528
+WTI,gap ≥ 1% in 2026 vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,7,1,0,15,3,0,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.5767168
+WTI,gap ≥ 1% in 2026 vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,7,1,0,15,3,0,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-08-31 2026-09-14,0.5767168
+WTI,gap ≥ 1% in 2026 vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,0,0,,,,
+WTI,gap ≥ 1% in 2026 vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,0,0,,,,
 WTI,up hourly gap vs same condition,gap,Fri daily close → Mon session daily open (%),0,13,12,1.5395806,46,42,0.52756495,,,
 WTI,up hourly gap vs same condition,mon,Fri close → Mon settlement proxy (%),0,13,11,2.0577028,46,36,0.98015155,,,
 WTI,up hourly gap vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,12,10,3.0081066,45,28,1.0544815,,,
-WTI,up hourly gap vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,10,7,3.8450559,40,26,1.7918399,,,
+WTI,up hourly gap vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,10,7,3.8450559,40,26,1.7918399,THIN,2026-03-02 2026-06-08 2026-06-29 2026-07-13 2026-08-10 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-12,0.51382702
 WTI,up hourly gap vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,13,10,60.909091,46,34,102.56366,,,
 WTI,up hourly gap vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,12,9,168.9598,45,28,58.783784,,,
 WTI,up hourly gap vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,13,9,1,46,29,1,,,
@@ -721,13 +857,13 @@ Brent,week > 0,retain_mon,100 × (Mon close − Fri close) / (Mon session open �
 Brent,week > 0,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,32,21,146.34503,874,495,93.908472,,,
 Brent,week > 0,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,34,16,0,913,507,1,,,
 Brent,week > 0,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,32,21,1,874,463,1,,,
-Brent,week > 0,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,7,0.36844319,79,45,0.11408083,,,
-Brent,week > 0,h1,Fri 17 NY → Sun 19 NY (%),0,10,7,0.6523851,79,46,0.11522634,,,
-Brent,week > 0,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,10,89.06195,77,58,76,,,
-Brent,week > 0,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,5,-0.044168493,80,45,0.17845837,,,
-Brent,week > 0,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,4,0,77,21,0,,,
-Brent,week > 0,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,14,0,,,
-Brent,week > 0,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,16,0,,,
+Brent,week > 0,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,7,0.36844319,79,45,0.11408083,THIN,2026-05-04 2026-06-08 2026-07-13 2026-07-20 2026-08-17 2026-09-14 2026-10-12 2026-10-19 2026-10-26 2026-12-21,0.30929066
+Brent,week > 0,h1,Fri 17 NY → Sun 19 NY (%),0,10,7,0.6523851,79,46,0.11522634,THIN,2026-05-04 2026-06-08 2026-07-13 2026-07-20 2026-08-17 2026-09-14 2026-10-12 2026-10-19 2026-10-26 2026-12-21,0.33888051
+Brent,week > 0,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,10,89.06195,77,58,76,THIN,2026-05-04 2026-06-08 2026-07-13 2026-07-20 2026-08-17 2026-09-14 2026-10-12 2026-10-19 2026-10-26 2026-12-21,0.058799371
+Brent,week > 0,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,5,-0.044168493,80,45,0.17845837,THIN,2026-05-04 2026-06-08 2026-07-13 2026-07-20 2026-08-17 2026-09-14 2026-10-12 2026-10-19 2026-10-26 2026-12-21,0.46308061
+Brent,week > 0,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,4,0,77,21,0,THIN,2026-05-04 2026-06-08 2026-07-13 2026-07-20 2026-08-17 2026-09-14 2026-10-12 2026-10-19 2026-10-26 2026-12-21,0.27942658
+Brent,week > 0,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,14,0,THIN,2026-05-04 2026-06-08 2026-07-13 2026-07-20 2026-08-17 2026-09-14 2026-10-12 2026-10-19 2026-10-26 2026-12-21,0.61562384
+Brent,week > 0,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,16,0,THIN,2026-05-04 2026-06-08 2026-07-13 2026-07-20 2026-08-17 2026-09-14 2026-10-12 2026-10-19 2026-10-26 2026-12-21,0.60049847
 Brent,week > 0,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,23,10,-0.11942081,,,
 Brent,week > 0,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,23,2,0,,,
 Brent,week <= 0,gap,Fri daily close → Mon session daily open (%),0,31,15,0,950,459,0,,,
@@ -1189,14 +1325,14 @@ Brent,prior to 2026,wait_cost,"extension by Sun 19 NY > positive giveback by Mon
 Brent,prior to 2026,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,1,0,0,71,16,0,THIN,2025-10-20,0.77464789
 Brent,prior to 2026,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,1,0,-0.032631751,23,10,-0.11942081,THIN,2025-10-20,0.56521739
 Brent,prior to 2026,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,1,0,0,23,2,0,THIN,2025-10-20,0.91304348
-Brent,gap ≥ 1%,gap,Fri daily close → Mon session daily open (%),0,10,10,2.3842082,950,459,0,,,
-Brent,gap ≥ 1%,mon,Fri close → Mon settlement proxy (%),0,10,10,1.4413088,950,454,-0.048123856,,,
-Brent,gap ≥ 1%,tue,"Fri close → Tue settlement proxy (+1, %)",0,10,9,3.8037532,910,450,-0.036929028,,,
+Brent,gap ≥ 1%,gap,Fri daily close → Mon session daily open (%),0,10,10,2.3842082,950,459,0,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.00069325148
+Brent,gap ≥ 1%,mon,Fri close → Mon settlement proxy (%),0,10,10,1.4413088,950,454,-0.048123856,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.00062133022
+Brent,gap ≥ 1%,tue,"Fri close → Tue settlement proxy (+1, %)",0,10,9,3.8037532,910,450,-0.036929028,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.0098127352
 Brent,gap ≥ 1%,wed,"Fri close → Wed settlement proxy (+2, %)",0,9,8,4.2391148,868,441,0.082377885,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-07-13 2026-07-20 2026-09-14,0.021911931
-Brent,gap ≥ 1%,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,10,10,92.891822,913,558,92.307692,,,
-Brent,gap ≥ 1%,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,10,9,160.25774,874,495,93.908472,,,
-Brent,gap ≥ 1%,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,8,1,913,507,1,,,
-Brent,gap ≥ 1%,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,9,1,874,463,1,,,
+Brent,gap ≥ 1%,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,10,10,92.891822,913,558,92.307692,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.0072716709
+Brent,gap ≥ 1%,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,10,9,160.25774,874,495,93.908472,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.029395665
+Brent,gap ≥ 1%,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,8,1,913,507,1,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.10558606
+Brent,gap ≥ 1%,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,9,1,874,463,1,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.01719158
 Brent,gap ≥ 1%,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,5,4,2.9219035,79,45,0.11408083,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.28651876
 Brent,gap ≥ 1%,h1,Fri 17 NY → Sun 19 NY (%),0,5,4,2.8582354,79,46,0.11522634,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.30702824
 Brent,gap ≥ 1%,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,5,5,88.602941,77,58,76,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.24248582
@@ -1214,13 +1350,13 @@ Brent,absolute gap ≥ 0.5%,retain_mon,100 × (Mon close − Fri close) / (Mon s
 Brent,absolute gap ≥ 0.5%,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,24,19,181.19351,874,495,93.908472,,,
 Brent,absolute gap ≥ 0.5%,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,26,18,1,913,507,1,,,
 Brent,absolute gap ≥ 0.5%,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,24,19,1,874,463,1,,,
-Brent,absolute gap ≥ 0.5%,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,6,0.42673112,79,45,0.11408083,,,
-Brent,absolute gap ≥ 0.5%,h1,Fri 17 NY → Sun 19 NY (%),0,10,6,0.47055711,79,46,0.11522634,,,
-Brent,absolute gap ≥ 0.5%,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,10,88.525297,77,58,76,,,
-Brent,absolute gap ≥ 0.5%,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,5,-0.065450957,80,45,0.17845837,,,
-Brent,absolute gap ≥ 0.5%,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,2,0,77,21,0,,,
-Brent,absolute gap ≥ 0.5%,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,1,0,71,14,0,,,
-Brent,absolute gap ≥ 0.5%,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,16,0,,,
+Brent,absolute gap ≥ 0.5%,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,6,0.42673112,79,45,0.11408083,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.55540626
+Brent,absolute gap ≥ 0.5%,h1,Fri 17 NY → Sun 19 NY (%),0,10,6,0.47055711,79,46,0.11522634,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.58808229
+Brent,absolute gap ≥ 0.5%,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,10,88.525297,77,58,76,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.058799371
+Brent,absolute gap ≥ 0.5%,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,5,-0.065450957,80,45,0.17845837,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.46308061
+Brent,absolute gap ≥ 0.5%,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,2,0,77,21,0,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.45860552
+Brent,absolute gap ≥ 0.5%,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,1,0,71,14,0,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.38437616
+Brent,absolute gap ≥ 0.5%,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,71,16,0,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.60049847
 Brent,absolute gap ≥ 0.5%,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,23,10,-0.11942081,,,
 Brent,absolute gap ≥ 0.5%,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,23,2,0,,,
 Brent,up hourly gap,gap,Fri daily close → Mon session daily open (%),0,12,9,0.47524201,950,459,0,,,
@@ -1257,14 +1393,82 @@ Brent,down hourly gap,wait_cost,"extension by Sun 19 NY > positive giveback by M
 Brent,down hourly gap,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,9,4,0,71,16,0,THIN,2026-05-04 2026-06-15 2026-06-29 2026-10-19 2026-10-26 2026-11-09 2026-11-16 2026-11-23 2026-12-07,0.12281257
 Brent,down hourly gap,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,23,10,-0.11942081,,,
 Brent,down hourly gap,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,23,2,0,,,
-Brent,gap ≥ 1% vs same condition,gap,Fri daily close → Mon session daily open (%),0,10,10,2.3842082,58,58,1.6296512,,,
-Brent,gap ≥ 1% vs same condition,mon,Fri close → Mon settlement proxy (%),0,10,10,1.4413088,58,44,1.0036845,,,
-Brent,gap ≥ 1% vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,10,9,3.8037532,55,35,0.59387232,,,
+Brent,prior OVX high,gap,Fri daily close → Mon session daily open (%),0,31,18,0.22593764,950,459,0,,,
+Brent,prior OVX high,mon,Fri close → Mon settlement proxy (%),0,31,14,-0.30319244,950,454,-0.048123856,,,
+Brent,prior OVX high,tue,"Fri close → Tue settlement proxy (+1, %)",0,30,16,0.43020586,910,450,-0.036929028,,,
+Brent,prior OVX high,wed,"Fri close → Wed settlement proxy (+2, %)",0,29,15,0.010742292,868,441,0.082377885,,,
+Brent,prior OVX high,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,31,21,98.347107,913,558,92.307692,,,
+Brent,prior OVX high,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,30,24,201.50376,874,495,93.908472,,,
+Brent,prior OVX high,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,31,19,1,913,507,1,,,
+Brent,prior OVX high,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,30,23,1,874,463,1,,,
+Brent,prior OVX high,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,13,8,0.36150023,79,45,0.11408083,,,
+Brent,prior OVX high,h1,Fri 17 NY → Sun 19 NY (%),0,13,7,0.15815635,79,46,0.11522634,,,
+Brent,prior OVX high,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,13,12,76,77,58,76,,,
+Brent,prior OVX high,asia1,Fri 17 NY → Mon 09 Singapore (%),0,13,5,-0.33890646,80,45,0.17845837,,,
+Brent,prior OVX high,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,13,1,0,77,21,0,,,
+Brent,prior OVX high,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,13,0,0,71,14,0,,,
+Brent,prior OVX high,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,13,2,0,71,16,0,,,
+Brent,prior OVX high,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,1,0,-0.032631751,23,10,-0.11942081,THIN,2025-10-20,0.56521739
+Brent,prior OVX high,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,1,0,0,23,2,0,THIN,2025-10-20,0.91304348
+Brent,prior OVX low,gap,Fri daily close → Mon session daily open (%),0,31,12,-0.024052916,950,459,0,,,
+Brent,prior OVX low,mon,Fri close → Mon settlement proxy (%),0,31,18,0.17655367,950,454,-0.048123856,,,
+Brent,prior OVX low,tue,"Fri close → Tue settlement proxy (+1, %)",0,28,15,0.23045004,910,450,-0.036929028,,,
+Brent,prior OVX low,wed,"Fri close → Wed settlement proxy (+2, %)",0,27,19,1.4300847,868,441,0.082377885,,,
+Brent,prior OVX low,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,28,17,66.324373,913,558,92.307692,,,
+Brent,prior OVX low,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,26,14,74.705882,874,495,93.908472,,,
+Brent,prior OVX low,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,28,15,1,913,507,1,,,
+Brent,prior OVX low,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,26,14,1,874,463,1,,,
+Brent,prior OVX low,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,8,4,-0.12211795,79,45,0.11408083,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.47704454
+Brent,prior OVX low,h1,Fri 17 NY → Sun 19 NY (%),0,8,4,-0.017123244,79,46,0.11522634,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.44731159
+Brent,prior OVX low,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,8,8,120.04826,77,58,76,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.10363302
+Brent,prior OVX low,asia1,Fri 17 NY → Mon 09 Singapore (%),0,8,4,-0.21953823,80,45,0.17845837,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.49376955
+Brent,prior OVX low,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,8,5,1,77,21,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.039280822
+Brent,prior OVX low,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,8,4,0.5,71,14,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.053733418
+Brent,prior OVX low,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,8,4,0.5,71,16,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.08252637
+Brent,prior OVX low,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,23,10,-0.11942081,,,
+Brent,prior OVX low,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,23,2,0,,,
+Brent,gap ≥ 1% before 2026,gap,Fri daily close → Mon session daily open (%),0,4,4,2.3685858,950,459,0,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.054494958
+Brent,gap ≥ 1% before 2026,mon,Fri close → Mon settlement proxy (%),0,4,4,3.3971449,950,454,-0.048123856,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.052158968
+Brent,gap ≥ 1% before 2026,tue,"Fri close → Tue settlement proxy (+1, %)",0,4,4,5.420126,910,450,-0.036929028,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.059797701
+Brent,gap ≥ 1% before 2026,wed,"Fri close → Wed settlement proxy (+2, %)",0,4,3,2.2201015,868,441,0.082377885,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.32469327
+Brent,gap ≥ 1% before 2026,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,4,4,98.662989,913,558,92.307692,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.13952553
+Brent,gap ≥ 1% before 2026,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,4,4,190.31008,874,495,93.908472,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.10289045
+Brent,gap ≥ 1% before 2026,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,4,4,1,913,507,1,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.095093039
+Brent,gap ≥ 1% before 2026,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,4,4,1,874,463,1,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.078755018
+Brent,gap ≥ 1% before 2026,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,0,0,,79,45,0.11408083,,,
+Brent,gap ≥ 1% before 2026,h1,Fri 17 NY → Sun 19 NY (%),0,0,0,,79,46,0.11522634,,,
+Brent,gap ≥ 1% before 2026,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,0,0,,77,58,76,,,
+Brent,gap ≥ 1% before 2026,asia1,Fri 17 NY → Mon 09 Singapore (%),0,0,0,,80,45,0.17845837,,,
+Brent,gap ≥ 1% before 2026,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,0,0,,77,21,0,,,
+Brent,gap ≥ 1% before 2026,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,0,0,,71,14,0,,,
+Brent,gap ≥ 1% before 2026,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,0,0,,71,16,0,,,
+Brent,gap ≥ 1% before 2026,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,23,10,-0.11942081,,,
+Brent,gap ≥ 1% before 2026,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,23,2,0,,,
+Brent,gap ≥ 1% in 2026,gap,Fri daily close → Mon session daily open (%),0,6,6,2.3842082,950,459,0,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.012721387
+Brent,gap ≥ 1% in 2026,mon,Fri close → Mon settlement proxy (%),0,6,6,1.4413088,950,454,-0.048123856,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.011912241
+Brent,gap ≥ 1% in 2026,tue,"Fri close → Tue settlement proxy (+1, %)",0,6,5,3.6303107,910,450,-0.036929028,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.10430839
+Brent,gap ≥ 1% in 2026,wed,"Fri close → Wed settlement proxy (+2, %)",0,5,5,6.7763905,868,441,0.082377885,THIN,2026-04-20 2026-06-08 2026-07-13 2026-07-20 2026-09-14,0.033852779
+Brent,gap ≥ 1% in 2026,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,6,6,92.891822,913,558,92.307692,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.052117134
+Brent,gap ≥ 1% in 2026,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,6,5,160.25774,874,495,93.908472,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.18462068
+Brent,gap ≥ 1% in 2026,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,6,4,1,913,507,1,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.45228381
+Brent,gap ≥ 1% in 2026,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,6,5,1,874,463,1,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.13981563
+Brent,gap ≥ 1% in 2026,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,5,4,2.9219035,79,45,0.11408083,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.28651876
+Brent,gap ≥ 1% in 2026,h1,Fri 17 NY → Sun 19 NY (%),0,5,4,2.8582354,79,46,0.11522634,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.30702824
+Brent,gap ≥ 1% in 2026,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,5,5,88.602941,77,58,76,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.24248582
+Brent,gap ≥ 1% in 2026,asia1,Fri 17 NY → Mon 09 Singapore (%),0,5,4,2.553916,80,45,0.17845837,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.27531052
+Brent,gap ≥ 1% in 2026,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,5,1,0,77,21,0,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.58495756
+Brent,gap ≥ 1% in 2026,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,5,0,0,71,14,0,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.33348978
+Brent,gap ≥ 1% in 2026,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,5,1,0,71,16,0,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.6846881
+Brent,gap ≥ 1% in 2026,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,23,10,-0.11942081,,,
+Brent,gap ≥ 1% in 2026,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,23,2,0,,,
+Brent,gap ≥ 1% vs same condition,gap,Fri daily close → Mon session daily open (%),0,10,10,2.3842082,58,58,1.6296512,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,1
+Brent,gap ≥ 1% vs same condition,mon,Fri close → Mon settlement proxy (%),0,10,10,1.4413088,58,44,1.0036845,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.063131605
+Brent,gap ≥ 1% vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,10,9,3.8037532,55,35,0.59387232,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.073122893
 Brent,gap ≥ 1% vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,9,8,4.2391148,51,27,0.20108824,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-07-13 2026-07-20 2026-09-14,0.029402537
-Brent,gap ≥ 1% vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,10,10,92.891822,58,44,72.159979,,,
-Brent,gap ≥ 1% vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,10,9,160.25774,55,35,32.58427,,,
-Brent,gap ≥ 1% vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,8,1,58,34,1,,,
-Brent,gap ≥ 1% vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,9,1,55,26,0,,,
+Brent,gap ≥ 1% vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,10,10,92.891822,58,44,72.159979,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.063131605
+Brent,gap ≥ 1% vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,10,9,160.25774,55,35,32.58427,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.073122893
+Brent,gap ≥ 1% vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,8,1,58,34,1,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.14606226
+Brent,gap ≥ 1% vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,10,9,1,55,26,0,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16 2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.0067736121
 Brent,gap ≥ 1% vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,5,4,2.9219035,15,13,2.9171396,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.51105449
 Brent,gap ≥ 1% vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,5,4,2.8582354,15,13,1.8864118,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.51105449
 Brent,gap ≥ 1% vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,5,5,88.602941,15,15,88.602941,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,1
@@ -1282,13 +1486,13 @@ Brent,absolute gap ≥ 0.5% vs same condition,retain_mon,100 × (Mon close − F
 Brent,absolute gap ≥ 0.5% vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,24,19,181.19351,286,177,80.843816,,,
 Brent,absolute gap ≥ 0.5% vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,26,18,1,302,185,1,,,
 Brent,absolute gap ≥ 0.5% vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,24,19,1,286,157,1,,,
-Brent,absolute gap ≥ 0.5% vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,6,0.42673112,36,21,0.33894876,,,
-Brent,absolute gap ≥ 0.5% vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,10,6,0.47055711,36,19,0.12351676,,,
-Brent,absolute gap ≥ 0.5% vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,10,88.525297,36,34,88.745915,,,
-Brent,absolute gap ≥ 0.5% vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,5,-0.065450957,36,18,-0.16449188,,,
-Brent,absolute gap ≥ 0.5% vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,2,0,36,12,0,,,
-Brent,absolute gap ≥ 0.5% vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,1,0,36,8,0,,,
-Brent,absolute gap ≥ 0.5% vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,36,9,0,,,
+Brent,absolute gap ≥ 0.5% vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,10,6,0.42673112,36,21,0.33894876,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.59078957
+Brent,absolute gap ≥ 0.5% vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,10,6,0.47055711,36,19,0.12351676,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.44691915
+Brent,absolute gap ≥ 0.5% vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,10,10,88.525297,36,34,88.745915,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.56463028
+Brent,absolute gap ≥ 0.5% vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,10,5,-0.065450957,36,18,-0.16449188,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.62304688
+Brent,absolute gap ≥ 0.5% vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,10,2,0,36,12,0,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.29914139
+Brent,absolute gap ≥ 0.5% vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,10,1,0,36,8,0,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.31247914
+Brent,absolute gap ≥ 0.5% vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,10,2,0,36,9,0,THIN,2026-05-04 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-07-20 2026-09-14 2026-10-05 2026-10-26 2026-12-21,0.5255928
 Brent,absolute gap ≥ 0.5% vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,8,3,-0.42858483,,,
 Brent,absolute gap ≥ 0.5% vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,8,1,0,,,
 Brent,2026 only vs same condition,gap,Fri daily close → Mon session daily open (%),0,22,11,0.0059844405,39,24,0.28840316,,,
@@ -1359,6 +1563,74 @@ Brent,Dec 18–31 vs same condition,wait_cost,"extension by Sun 19 NY > positive
 Brent,Dec 18–31 vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,1,0,0,3,1,0,THIN,2026-12-21,0.66666667
 Brent,Dec 18–31 vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,0,0,,,,
 Brent,Dec 18–31 vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,0,0,,,,
+Brent,prior OVX high vs same condition,gap,Fri daily close → Mon session daily open (%),0,31,18,0.22593764,354,163,-0.038846009,,,
+Brent,prior OVX high vs same condition,mon,Fri close → Mon settlement proxy (%),0,31,14,-0.30319244,354,152,-0.325443,,,
+Brent,prior OVX high vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,30,16,0.43020586,341,154,-0.23984924,,,
+Brent,prior OVX high vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,29,15,0.010742292,329,155,-0.18596002,,,
+Brent,prior OVX high vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,31,21,98.347107,345,215,110.58201,,,
+Brent,prior OVX high vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,30,24,201.50376,332,188,91.969697,,,
+Brent,prior OVX high vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,31,19,1,345,198,1,,,
+Brent,prior OVX high vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,30,23,1,332,175,1,,,
+Brent,prior OVX high vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,13,8,0.36150023,53,32,0.19806883,,,
+Brent,prior OVX high vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,13,7,0.15815635,53,29,0.15815635,,,
+Brent,prior OVX high vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,13,12,76,53,38,69.105691,,,
+Brent,prior OVX high vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,13,5,-0.33890646,53,28,0.029850746,,,
+Brent,prior OVX high vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,13,1,0,53,10,0,,,
+Brent,prior OVX high vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,13,0,0,48,5,0,,,
+Brent,prior OVX high vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,13,2,0,48,8,0,,,
+Brent,prior OVX high vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,1,0,-0.032631751,16,7,-0.19095521,THIN,2025-10-20,0.5625
+Brent,prior OVX high vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,1,0,0,16,2,0,THIN,2025-10-20,0.875
+Brent,prior OVX low vs same condition,gap,Fri daily close → Mon session daily open (%),0,31,12,-0.024052916,436,227,0.023368915,,,
+Brent,prior OVX low vs same condition,mon,Fri close → Mon settlement proxy (%),0,31,18,0.17655367,436,221,0.027129349,,,
+Brent,prior OVX low vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,28,15,0.23045004,416,223,0.19254669,,,
+Brent,prior OVX low vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,27,19,1.4300847,393,208,0.24373731,,,
+Brent,prior OVX low vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,28,17,66.324373,414,256,81.564772,,,
+Brent,prior OVX low vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,26,14,74.705882,395,231,94.117647,,,
+Brent,prior OVX low vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,28,15,1,414,226,1,,,
+Brent,prior OVX low vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,26,14,1,395,214,1,,,
+Brent,prior OVX low vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,8,4,-0.12211795,26,13,0.0072243895,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.63671875
+Brent,prior OVX low vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,8,4,-0.017123244,26,17,0.10983931,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.28539727
+Brent,prior OVX low vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,8,8,120.04826,24,20,96.153846,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.23256804
+Brent,prior OVX low vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,8,4,-0.21953823,27,17,0.25145372,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.33824189
+Brent,prior OVX low vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,8,5,1,24,11,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.27652411
+Brent,prior OVX low vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,8,4,0.5,23,9,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.38579912
+Brent,prior OVX low vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,8,4,0.5,23,8,0,THIN,2026-08-31 2026-10-12 2026-10-19 2026-11-16 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.28895428
+Brent,prior OVX low vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,6,3,0.039526237,,,
+Brent,prior OVX low vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,6,0,0,,,
+Brent,gap ≥ 1% before 2026 vs same condition,gap,Fri daily close → Mon session daily open (%),0,4,4,2.3685858,44,44,1.4929467,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,1
+Brent,gap ≥ 1% before 2026 vs same condition,mon,Fri close → Mon settlement proxy (%),0,4,4,3.3971449,44,32,0.84827302,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.27976231
+Brent,gap ≥ 1% before 2026 vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,4,4,5.420126,41,26,0.39889959,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.16171785
+Brent,gap ≥ 1% before 2026 vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,4,3,2.2201015,39,19,-1.2010635,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.29351991
+Brent,gap ≥ 1% before 2026 vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,4,4,98.662989,44,32,69.29255,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.27976231
+Brent,gap ≥ 1% before 2026 vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,4,4,190.31008,41,26,30,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.16171785
+Brent,gap ≥ 1% before 2026 vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,4,4,1,44,25,1,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.10421958
+Brent,gap ≥ 1% before 2026 vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,4,4,1,41,18,0,THIN,2009-01-05 2010-02-08 2014-10-20 2019-09-16,0.037149639
+Brent,gap ≥ 1% before 2026 vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,0,0,,2,2,3.288765,,,
+Brent,gap ≥ 1% before 2026 vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,0,0,,2,2,1.5336703,,,
+Brent,gap ≥ 1% before 2026 vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,0,0,,2,2,46.781539,,,
+Brent,gap ≥ 1% before 2026 vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,0,0,,2,2,1.4862064,,,
+Brent,gap ≥ 1% before 2026 vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,0,0,,2,0,0,,,
+Brent,gap ≥ 1% before 2026 vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,0,0,,2,0,0,,,
+Brent,gap ≥ 1% before 2026 vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,0,0,,2,0,0,,,
+Brent,gap ≥ 1% before 2026 vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,2,2,1.9238934,,,
+Brent,gap ≥ 1% before 2026 vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,2,0,0,,,
+Brent,gap ≥ 1% in 2026 vs same condition,gap,Fri daily close → Mon session daily open (%),0,6,6,2.3842082,14,14,2.5022188,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,1
+Brent,gap ≥ 1% in 2026 vs same condition,mon,Fri close → Mon settlement proxy (%),0,6,6,1.4413088,14,12,1.4413088,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.39656946
+Brent,gap ≥ 1% in 2026 vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,6,5,3.6303107,14,9,2.2974554,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.30585032
+Brent,gap ≥ 1% in 2026 vs same condition,wed,"Fri close → Wed settlement proxy (+2, %)",0,5,5,6.7763905,12,8,2.6385768,THIN,2026-04-20 2026-06-08 2026-07-13 2026-07-20 2026-09-14,0.13168724
+Brent,gap ≥ 1% in 2026 vs same condition,retain_mon,100 × (Mon close − Fri close) / (Mon session open − Fri close),0,6,6,92.891822,14,12,89.859014,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.39656946
+Brent,gap ≥ 1% in 2026 vs same condition,retain_tue,100 × (Tue close − Fri close) / (Mon session open − Fri close),0,6,5,160.25774,14,9,108.87505,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.30585032
+Brent,gap ≥ 1% in 2026 vs same condition,half_mon,"Mon close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,6,4,1,14,9,1,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.63261348
+Brent,gap ≥ 1% in 2026 vs same condition,half_tue,"Tue close retains ≥ half of signed gap, nonzero gaps only (1=yes)",0,6,5,1,14,8,1,THIN,2026-04-20 2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.19148484
+Brent,gap ≥ 1% in 2026 vs same condition,hgap,Fri 17 NY → first print in Sun 18–19 NY bar (%),0,5,4,2.9219035,13,11,2.7544674,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.56624283
+Brent,gap ≥ 1% in 2026 vs same condition,h1,Fri 17 NY → Sun 19 NY (%),0,5,4,2.8582354,13,11,2.5888925,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.56624283
+Brent,gap ≥ 1% in 2026 vs same condition,h1_kept,100 × (Sun 19 NY − Fri 17 NY) / (Sun 18 NY open − Fri 17 NY),0,5,5,88.602941,13,13,89.520958,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,1
+Brent,gap ≥ 1% in 2026 vs same condition,asia1,Fri 17 NY → Mon 09 Singapore (%),0,5,4,2.553916,13,11,2.2644334,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.56624283
+Brent,gap ≥ 1% in 2026 vs same condition,extend,gap direction continued from Sun 18 to 19 NY (1=yes),0,5,1,0,13,5,0,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.36404672
+Brent,gap ≥ 1% in 2026 vs same condition,wait_cost,"extension by Sun 19 NY > positive giveback by Mon 17 NY, 1=yes",0,5,0,0,13,2,0,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.43375717
+Brent,gap ≥ 1% in 2026 vs same condition,wait_sg,"extension by Mon 09 Singapore > positive giveback by Mon 17 NY, 1=yes",0,5,1,0,13,4,0,THIN,2026-06-08 2026-06-29 2026-07-13 2026-07-20 2026-09-14,0.51244974
+Brent,gap ≥ 1% in 2026 vs same condition,h1_daily,Fri settlement proxy → Sun 19 NY if hourly/daily open within $0.01 (%),0,0,0,,0,0,,,,
+Brent,gap ≥ 1% in 2026 vs same condition,wait_agree,Sun 19 NY extension > giveback by Mon settlement if opens agree to $0.01,0,0,0,,0,0,,,,
 Brent,up hourly gap vs same condition,gap,Fri daily close → Mon session daily open (%),0,12,9,0.47524201,42,36,0.33183582,,,
 Brent,up hourly gap vs same condition,mon,Fri close → Mon settlement proxy (%),0,12,10,1.2586943,42,29,0.81532358,,,
 Brent,up hourly gap vs same condition,tue,"Fri close → Tue settlement proxy (+1, %)",0,11,8,2.8242205,40,20,0.010305493,,,
@@ -1464,7 +1736,7 @@ USDINR,y2m <= 0,first_hour,Mon 12–13 Singapore (%),0,8,6,0.063449501,103,63,0.
 USDINR,rv > 1,asia,Fri 15 Singapore → Mon 15 Singapore (%),0,14,5,-0.18956384,99,50,0.0031482068,,,
 USDINR,rv > 1,first_hour,Mon 12–13 Singapore (%),0,15,8,0.04505723,103,63,0.01859088,,,
 USDINR,rv <= 1,asia,Fri 15 Singapore → Mon 15 Singapore (%),0,9,4,-0.023814225,99,50,0.0031482068,THIN,2026-07-13 2026-07-20 2026-08-10 2026-08-17 2026-08-31 2026-09-07 2026-10-12 2026-11-16 2026-11-23,0.48757271
-USDINR,rv <= 1,first_hour,Mon 12–13 Singapore (%),0,10,5,0.0078647078,103,63,0.01859088,,,
+USDINR,rv <= 1,first_hour,Mon 12–13 Singapore (%),0,10,5,0.0078647078,103,63,0.01859088,THIN,2026-07-13 2026-07-20 2026-08-10 2026-08-17 2026-08-31 2026-09-07 2026-10-05 2026-10-12 2026-11-16 2026-11-23,0.33798204
 USDKRW,all,asia,Fri 15 Singapore → Mon 15 Singapore (%),0,26,8,-0.17809738,101,43,-0.079782553,,,
 USDKRW,all,first_hour,Mon 08–09 Singapore (%),0,25,8,-0.07039741,101,48,-0.01347236,,,
 USDKRW,week > 0,asia,Fri 15 Singapore → Mon 15 Singapore (%),0,7,3,-0.42281575,101,43,-0.079782553,THIN,2026-06-08 2026-06-29 2026-11-02 2026-11-09 2026-11-23 2026-12-14 2026-12-21,0.63481908
@@ -1536,7 +1808,7 @@ Nikkei,pctile <= 50,first_hour,Mon 08–09 Singapore (%),0,18,8,-0.2890111,88,39
 Nikkei,change > 0,asia,Fri local close → Mon local close (%),0,29,18,0.92459674,948,510,0.098494961,,,
 Nikkei,change > 0,first_hour,Mon 08–09 Singapore (%),0,13,9,0.35186296,88,39,-0.10201158,,,
 Nikkei,change <= 0,asia,Fri local close → Mon local close (%),0,22,9,-0.19698619,948,510,0.098494961,,,
-Nikkei,change <= 0,first_hour,Mon 08–09 Singapore (%),0,10,2,-0.98595447,88,39,-0.10201158,,,
+Nikkei,change <= 0,first_hour,Mon 08–09 Singapore (%),0,10,2,-0.98595447,88,39,-0.10201158,THIN,2026-06-08 2026-06-29 2026-08-03 2026-08-17 2026-08-31 2026-09-14 2026-10-05 2026-10-19 2026-12-07 2026-12-14,0.10734259
 KOSPI,all,asia,Fri local close → Mon local close (%),0,65,33,0.036845741,1014,533,0.04261894,,,
 KOSPI,all,first_hour,Mon 08–09 Singapore (%),0,23,10,-0.01007173,94,51,0.059460333,,,
 KOSPI,week > 0,asia,Fri local close → Mon local close (%),0,31,17,0.037291467,1014,533,0.04261894,,,
@@ -1552,9 +1824,9 @@ KOSPI,ma50 > 0,first_hour,Mon 08–09 Singapore (%),0,5,2,-0.17031127,94,51,0.05
 KOSPI,ma50 <= 0,asia,Fri local close → Mon local close (%),0,30,16,0.23129214,1014,533,0.04261894,,,
 KOSPI,ma50 <= 0,first_hour,Mon 08–09 Singapore (%),0,15,7,-0.01007173,94,51,0.059460333,,,
 KOSPI,ma200 > 0,asia,Fri local close → Mon local close (%),0,30,16,0.12459605,1014,533,0.04261894,,,
-KOSPI,ma200 > 0,first_hour,Mon 08–09 Singapore (%),0,10,4,-0.17466918,94,51,0.059460333,,,
+KOSPI,ma200 > 0,first_hour,Mon 08–09 Singapore (%),0,10,4,-0.17466918,94,51,0.059460333,THIN,2025-10-20 2026-04-20 2026-06-08 2026-06-15 2026-06-29 2026-07-13 2026-08-03 2026-08-10 2026-08-31 2026-09-07,0.27762926
 KOSPI,ma200 <= 0,asia,Fri local close → Mon local close (%),0,17,8,-0.33596673,1014,533,0.04261894,,,
-KOSPI,ma200 <= 0,first_hour,Mon 08–09 Singapore (%),0,10,5,0.073342378,94,51,0.059460333,,,
+KOSPI,ma200 <= 0,first_hour,Mon 08–09 Singapore (%),0,10,5,0.073342378,94,51,0.059460333,THIN,2026-10-19 2026-10-26 2026-11-02 2026-11-09 2026-11-16 2026-11-23 2026-11-30 2026-12-07 2026-12-14 2026-12-21,0.51493878
 KOSPI,y2w > 0,asia,Fri local close → Mon local close (%),0,20,10,-0.026400934,1014,533,0.04261894,,,
 KOSPI,y2w > 0,first_hour,Mon 08–09 Singapore (%),0,7,1,-0.54359415,94,51,0.059460333,THIN,2026-06-08 2026-08-10 2026-08-31 2026-09-07 2026-11-16 2026-12-07 2026-12-21,0.038992021
 KOSPI,y2w <= 0,asia,Fri local close → Mon local close (%),0,45,23,0.21234636,1014,533,0.04261894,,,
@@ -1604,7 +1876,7 @@ US 10y future,week > 0,first_hour,Mon 08–09 Singapore (%),0,14,5,-0.014720194,
 US 10y future,week <= 0,asia,Fri 15 Singapore → Mon 15 Singapore (%),0,11,1,-0.10449321,89,33,-0.088994364,,,
 US 10y future,week <= 0,first_hour,Mon 08–09 Singapore (%),0,11,7,0.028847541,86,44,0.013806434,,,
 US 10y future,month > 0,asia,Fri 15 Singapore → Mon 15 Singapore (%),0,9,4,-0.014647722,89,33,-0.088994364,THIN,2025-10-20 2026-03-02 2026-06-29 2026-10-26 2026-11-02 2026-11-09 2026-11-23 2026-12-14 2026-12-21,0.44356619
-US 10y future,month > 0,first_hour,Mon 08–09 Singapore (%),0,10,3,-0.028588807,86,44,0.013806434,,,
+US 10y future,month > 0,first_hour,Mon 08–09 Singapore (%),0,10,3,-0.028588807,86,44,0.013806434,THIN,2026-03-02 2026-04-20 2026-06-29 2026-10-26 2026-11-02 2026-11-09 2026-11-23 2026-11-30 2026-12-14 2026-12-21,0.15346297
 US 10y future,month <= 0,asia,Fri 15 Singapore → Mon 15 Singapore (%),0,15,4,-0.10048808,89,33,-0.088994364,,,
 US 10y future,month <= 0,first_hour,Mon 08–09 Singapore (%),0,15,9,0.014956626,86,44,0.013806434,,,
 US 10y future,ma50 > 0,asia,Fri 15 Singapore → Mon 15 Singapore (%),0,9,4,-0.014647722,89,33,-0.088994364,THIN,2025-10-20 2026-03-02 2026-06-29 2026-11-02 2026-11-09 2026-11-23 2026-12-07 2026-12-14 2026-12-21,0.44356619

@@ -68,7 +68,7 @@ def plot():
     for spine in ax.spines.values():
         spine.set_visible(False)
     fig.text(.03,.071,'Filled = reports     ○ = all.    Daily price moves run from Friday close to Monday or Tuesday close. Gap uses Monday session open.',fontsize=9,color=GREY)
-    fig.text(.03,.031,'Last row only, 2025–26 hourly data. Extension from Sunday 18 to 19 NY versus the amount given back by Monday 17 NY. Thin if n < 10.',fontsize=9,color=GREY)
+    fig.text(.03,.031,'Last row only, 2025–26 hourly data. Extension from Sunday 18 to 19 NY versus the amount given back by Monday 17 NY. THIN if n ≤ 10.',fontsize=9,color=GREY)
     fig.savefig(ROOT/'charts/t01.png',dpi=165,facecolor='white',metadata={'Software':'D13'})
     plt.close(fig)
 
@@ -105,7 +105,7 @@ def note():
     text = ['## 1. Weekend oil scares', '', '**'+substantial+'** '
             f'It finished Monday above Friday in {h.above}/{h.n} versus {h.base_above}/{h.base_n}. '
             f'The chance of at least {r.above} of {r.n} at that Tuesday base is {tail(r):.1%} under independent draws. '
-            f'{sum(d.startswith("2026") for d in dates)} of these {len(dates)} observations are from 2026, so independence is doubtful.',
+            f'{sum(d.startswith("2026") for d in dates)} of these {len(dates)} observations are from 2026, so independence is doubtful. Before 2026 it was 4/4 versus 18/41 at Tuesday’s close.',
             '',f'**Pending as of 27 Dec.** [UKMTO 270-26](detail/oil_sources.md) was a third-party report of a tanker strike off Al Jubail on 25 Dec at 15:02 UTC. '
             'The last oil close was Thursday 24 Dec. A physical interruption and the opening gap are unknown. The historical ledger has '
             f'{len(E)} dated weekends. Its coverage is uneven.', '',caption,'',
@@ -118,7 +118,7 @@ def note():
              'The hourly feed can miss the auction and switch contracts early. The result is a screen-price comparison. By Monday 09:00 Singapore the same test gives ' f'{hit_text(row("WTI","wait_sg"))} for WTI and {hit_text(row("Brent","wait_sg"))} for Brent.',
              '', 'Pre-event split, Friday close to Monday close. Following a rising five-session WTI week, WTI rose '
              +hit_text(row('WTI','mon','week > 0'))+', against '+hit_text(row('WTI','mon','week <= 0'))+
-             ' after a non-rising week. [All splits and seven Asian markets](detail/t01_tables.md) · [Dated ledger](data/oil_events.csv) · [Five nearest per market](detail/t01_nearest.csv).',
+             ' after a non-rising week. [All splits and seven Asian markets](detail/t01_tables.md) · [Separate minute quotes](detail/t01_quotes.md) · [Dated ledger](data/oil_events.csv) · [Five nearest per market](detail/t01_nearest.csv).',
              '', '![Weekend oil price paths and waiting cost](charts/t01.png)']
     (OUT/'t01.md').write_text('\n'.join(text)+'\n')
     payload = dict(topic=1,headline=substantial,n=int(r.n),
@@ -136,7 +136,7 @@ def hit_text(r):
 
 def details(dates):
     lines = ['# Weekend oil reports | audit and splits','',
-             'The analysis counts report weekends once. [Event rules](oil_sources.md) · [Prices, rolls and states](t01_oil.csv) · [Asia](t01_asia.csv) · [Full conditional tables](t01_splits.csv) · [Pre-close targets](t01_state.csv).',
+             'The analysis counts report weekends once. [Event rules](oil_sources.md) · [Prices, rolls and states](t01_oil.csv) · [Asia](t01_asia.csv) · [Full conditional tables](t01_splits.csv) · [Pre-close targets](t01_state.csv) · [Additional 2005–25 oil and gold quote checks](t01_quotes.md).',
              '', '### Reopening and retention',
              '', 'Nonzero signed gap = Monday-session open less Friday close. At each close, retained % = 100 × (close − Friday close) / gap. '
              'Negative values cross back through Friday’s mark. Tiny denominators can dominate. Medians show value (n) · base (n), counts show cases · base. '
@@ -144,17 +144,17 @@ def details(dates):
              '', '| Daily mark | % kept Mon | % kept Tue | Kept ≥ half Mon | Kept ≥ half Tue |',
              '|---|---:|---:|---:|---:|']
     for name in SYMS:
-        for key,txt in [('all','all gaps'),('absolute gap ≥ 0.5% vs same condition','abs ≥0.5%'),(BIG,'up ≥1%')]:
+        for key,txt in [('all','all gaps'),('absolute gap ≥ 0.5% vs same condition','abs ≥0.5%'),(BIG,'up ≥1%'),('gap ≥ 1% before 2026 vs same condition','up ≥1% before 2026'),('gap ≥ 1% in 2026 vs same condition','up ≥1% in 2026')]:
             lines.append('| '+name+' '+txt+' | '+' | '.join(med(row(name,x,key)) for x in ['retain_mon','retain_tue'])+
                          ' | '+' | '.join(hits(row(name,x,key)) for x in ['half_mon','half_tue'])+' |')
     lines.extend(['','Brent ≥1% up-gap dates with Tuesday marks, by Monday session — '+', '.join(dates)+'.',
         '', '### Friday close to Monday close by report and state',
-        '', 'Each cell is up/observed · all up/all observed. No prints are inferred for unknown states. Late December uses Monday 18–31 Dec. The dedicated late-December denominator uses those dates only. The CSV also gives the full sample. THIN below 10.',
+        '', 'Each cell is up/observed · all up/all observed. No prints are inferred for unknown states. Late December uses Monday 18–31 Dec. The dedicated late-December denominator uses those dates only. The CSV also gives the full sample. THIN at n ≤ 10.',
         '', '| Split | WTI up | Brent up | WTI median % | Brent median % |','|---|---:|---:|---:|---:|'])
     for split in ['all','confirmed yes','confirmed no','confirmed unknown','cut yes','cut no','cut unknown',
                   'week > 0','week <= 0','month > 0','month <= 0','ma50 > 0','ma50 <= 0','ma200 > 0',
                   'ma200 <= 0','y2w > 0','y2w <= 0','y2m > 0','y2m <= 0','rv > 1','rv <= 1',
-                  'OVX high','OVX low','Dec 18–31 vs same condition','other dates','prior to 2026','2026 only vs same condition']:
+                  'OVX high','OVX low','prior OVX high vs same condition','prior OVX low vs same condition','Dec 18–31 vs same condition','other dates','prior to 2026','2026 only vs same condition']:
         rows = [row(a,'mon',split) for a in SYMS]
         lines.append('| '+split+' | '+' | '.join(f(x) for f in (hits,med) for x in rows)+' |')
     lines += ['', '### Independent intraday paths',
@@ -177,7 +177,7 @@ def details(dates):
     lines += ['', '### Clocks and omissions','',
               '- Daily Brent comes from the [dated archive](https://github.com/abdoulayebalde-bit/exchange-rate-forecast/blob/63f20c4a27d983f38130eebf1e5e207479358b70/data/raw/Brent_Oil_Futures_Historical_Data.csv) through 2011 and Yahoo BZ=F thereafter. WTI uses CL=F. Daily closes proxy settlements. Exclude roll crossings by horizon using the [C33 calendar](https://github.com/mayank201181/Claudemacrotrades/blob/'+C33+'/research/c33/roll_days.csv). The Monday move needs both Friday and Monday closes. Tuesday also needs Monday, Wednesday needs Tuesday. Year-crossing controls are excluded. Zero gaps cannot have retention ratios.',
               '- All oil daily data, OVX and Treasury futures through 24 Dec 2026. Nikkei through 25 Dec. KOSPI, gold and FX observations used through 24 Dec. Yahoo hourly data start 30 Dec 2024 or later for local sessions. For USDJPY, OANDA completed minutes precede Yahoo from October 2026. Missing first minutes, indirect quotes, contract rolls and holidays all limit comparability. [Series audit](../data/market_dates.csv).',
-              '- State uses the last Friday mark, ECB same-date reference cross for FX. The US two-year control uses the latest prior US date to avoid intraday lookahead. OVX is Friday’s index vs the preceding 252 closes, a weekend context variable that can include news after the oil settlement. Weekly and monthly moves use 5 and 21 closes, trend signs use 50 and 200 sessions, and RV is 20-day volatility over its prior 252-day median. CFTC leveraged funds are available for JPY, Nikkei and TY. Oil has no direct TFF series. Commodity managed money is a different population.',
+              '- State uses the last Friday mark, ECB same-date reference cross for FX. The US two-year control uses the latest prior US date to avoid intraday lookahead. OVX is Friday’s index vs the preceding 252 closes, a weekend context variable that can include news after the oil settlement. “Prior OVX” moves back one OVX session, with its own earlier 252-close median. Weekly and monthly moves use 5 and 21 closes, trend signs use 50 and 200 sessions, and RV is 20-day volatility over its prior 252-day median. CFTC leveraged funds are available for JPY, Nikkei and TY. Oil has no direct TFF series. Commodity managed money is a different population.',
               '- [Nearest five](t01_nearest.csv) use the 24/25 Dec target, at least three common C12 blocks and completed price comparisons. The first five for each asset are ordered by distance. For oil, gap and Monday and Tuesday closes must all be available. The thin-case probability in the CSV is the one-direction binomial tail at the displayed reference rate. Clustering makes it illustrative.',
               '', '### Sources wanted','',
               'Exchange first trades and 60-minute marks, ICE contracts and unbroken settlement histories, complete wire timestamps and independent throughput reports. Cboe OVX CSV was blocked (403), FRED graph returned 503, and Dukascopy oil minute requests timed out or returned 503. Expired January 2027 named Yahoo oil contracts returned 404. The Yahoo OVX index is used directly.']

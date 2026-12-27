@@ -1,6 +1,6 @@
 # Weekend oil reports | audit and splits
 
-The analysis counts report weekends once. [Event rules](oil_sources.md) · [Prices, rolls and states](t01_oil.csv) · [Asia](t01_asia.csv) · [Full conditional tables](t01_splits.csv) · [Pre-close targets](t01_state.csv).
+The analysis counts report weekends once. [Event rules](oil_sources.md) · [Prices, rolls and states](t01_oil.csv) · [Asia](t01_asia.csv) · [Full conditional tables](t01_splits.csv) · [Pre-close targets](t01_state.csv) · [Additional 2005–25 oil and gold quote checks](t01_quotes.md).
 
 ### Reopening and retention
 
@@ -11,15 +11,19 @@ Nonzero signed gap = Monday-session open less Friday close. At each close, retai
 | WTI all gaps | +121.42 (61) · +120.34 (918) | +256.16 (58) · +132.67 (864) | 39/61 · 520/918 | 39/58 · 476/864 |
 | WTI abs ≥0.5% | +70.71 (25) · +109.46 (251) | +194.75 (25) · +129.27 (237) | 16/25 · 154/251 | 18/25 · 139/237 |
 | WTI up ≥1% | +70.71 (13) · +101.20 (58) | +160.78 (13) · +80.77 (55) | 10/13 · 38/58 | 10/13 · 32/55 |
+| WTI up ≥1% before 2026 | +70.71 (5) · +104.81 (42) | +67.72 (5) · +67.72 (39) | 3/5 · 26/42 | 4/5 · 22/39 |
+| WTI up ≥1% in 2026 | +86.38 (8) · +78.29 (16) | +175.66 (8) · +127.63 (16) | 7/8 · 12/16 | 6/8 · 10/16 |
 | Brent all gaps | +89.12 (62) · +92.31 (913) | +181.58 (59) · +93.91 (874) | 37/62 · 507/913 | 40/59 · 463/874 |
 | Brent abs ≥0.5% | +97.90 (26) · +91.73 (302) | +181.19 (24) · +80.84 (286) | 18/26 · 185/302 | 19/24 · 157/286 |
 | Brent up ≥1% | +92.89 (10) · +72.16 (58) | +160.26 (10) · +32.58 (55) | 8/10 · 34/58 | 9/10 · 26/55 |
+| Brent up ≥1% before 2026 | +98.66 (4) · +69.29 (44) | +190.31 (4) · +30.00 (41) | 4/4 · 25/44 | 4/4 · 18/41 |
+| Brent up ≥1% in 2026 | +92.89 (6) · +89.86 (14) | +160.26 (6) · +108.88 (14) | 4/6 · 9/14 | 5/6 · 8/14 |
 
 Brent ≥1% up-gap dates with Tuesday marks, by Monday session — 2009-01-05, 2010-02-08, 2014-10-20, 2019-09-16, 2026-04-20, 2026-06-08, 2026-06-29, 2026-07-13, 2026-07-20, 2026-09-14.
 
 ### Friday close to Monday close by report and state
 
-Each cell is up/observed · all up/all observed. No prints are inferred for unknown states. Late December uses Monday 18–31 Dec. The dedicated late-December denominator uses those dates only. The CSV also gives the full sample. THIN below 10.
+Each cell is up/observed · all up/all observed. No prints are inferred for unknown states. Late December uses Monday 18–31 Dec. The dedicated late-December denominator uses those dates only. The CSV also gives the full sample. THIN at n ≤ 10.
 
 | Split | WTI up | Brent up | WTI median % | Brent median % |
 |---|---:|---:|---:|---:|
@@ -46,6 +50,8 @@ Each cell is up/observed · all up/all observed. No prints are inferred for unkn
 | rv <= 1 | 13/26 · 472/950 | 15/27 · 454/950 | -0.13 (26) · -0.01 (950) | +0.06 (27) · -0.05 (950) |
 | OVX high | 12/28 · 472/950 | 14/27 · 454/950 | -0.49 (28) · -0.01 (950) | +0.78 (27) · -0.05 (950) |
 | OVX low | 16/34 · 472/950 | 18/35 · 454/950 | -0.12 (34) · -0.01 (950) | +0.01 (35) · -0.05 (950) |
+| prior OVX high vs same condition | 12/31 · 168/352 | 14/31 · 152/354 | -1.01 (31) · -0.10 (352) | -0.30 (31) · -0.33 (354) |
+| prior OVX low vs same condition | 16/31 · 230/452 | 18/31 · 221/436 | +0.03 (31) · +0.03 (452) | +0.18 (31) · +0.03 (436) |
 | Dec 18–31 vs same condition | 1/2 · 14/28 | 1/2 · 15/31 | -0.18 (2) · +0.00 (28) | -0.19 (2) · -0.03 (31) |
 | other dates | 28/62 · 472/950 | 32/63 · 454/950 | -0.12 (62) · -0.01 (950) | +0.01 (63) · -0.05 (950) |
 | prior to 2026 | 14/40 · 472/950 | 19/43 · 454/950 | -0.59 (40) · -0.01 (950) | -0.25 (43) · -0.05 (950) |
@@ -80,7 +86,7 @@ Local stock indices use Friday close to Monday close. Others use Friday 15:00 to
 
 - Daily Brent comes from the [dated archive](https://github.com/abdoulayebalde-bit/exchange-rate-forecast/blob/63f20c4a27d983f38130eebf1e5e207479358b70/data/raw/Brent_Oil_Futures_Historical_Data.csv) through 2011 and Yahoo BZ=F thereafter. WTI uses CL=F. Daily closes proxy settlements. Exclude roll crossings by horizon using the [C33 calendar](https://github.com/mayank201181/Claudemacrotrades/blob/b10de2c4b4a95db5ecc7ab7349a35f8b288a5fba/research/c33/roll_days.csv). The Monday move needs both Friday and Monday closes. Tuesday also needs Monday, Wednesday needs Tuesday. Year-crossing controls are excluded. Zero gaps cannot have retention ratios.
 - All oil daily data, OVX and Treasury futures through 24 Dec 2026. Nikkei through 25 Dec. KOSPI, gold and FX observations used through 24 Dec. Yahoo hourly data start 30 Dec 2024 or later for local sessions. For USDJPY, OANDA completed minutes precede Yahoo from October 2026. Missing first minutes, indirect quotes, contract rolls and holidays all limit comparability. [Series audit](../data/market_dates.csv).
-- State uses the last Friday mark, ECB same-date reference cross for FX. The US two-year control uses the latest prior US date to avoid intraday lookahead. OVX is Friday’s index vs the preceding 252 closes, a weekend context variable that can include news after the oil settlement. Weekly and monthly moves use 5 and 21 closes, trend signs use 50 and 200 sessions, and RV is 20-day volatility over its prior 252-day median. CFTC leveraged funds are available for JPY, Nikkei and TY. Oil has no direct TFF series. Commodity managed money is a different population.
+- State uses the last Friday mark, ECB same-date reference cross for FX. The US two-year control uses the latest prior US date to avoid intraday lookahead. OVX is Friday’s index vs the preceding 252 closes, a weekend context variable that can include news after the oil settlement. “Prior OVX” moves back one OVX session, with its own earlier 252-close median. Weekly and monthly moves use 5 and 21 closes, trend signs use 50 and 200 sessions, and RV is 20-day volatility over its prior 252-day median. CFTC leveraged funds are available for JPY, Nikkei and TY. Oil has no direct TFF series. Commodity managed money is a different population.
 - [Nearest five](t01_nearest.csv) use the 24/25 Dec target, at least three common C12 blocks and completed price comparisons. The first five for each asset are ordered by distance. For oil, gap and Monday and Tuesday closes must all be available. The thin-case probability in the CSV is the one-direction binomial tail at the displayed reference rate. Clustering makes it illustrative.
 
 ### Sources wanted

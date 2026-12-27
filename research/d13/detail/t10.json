@@ -1,0 +1,16 @@
+{
+  "topic": 10,
+  "headline": "USDMYR rose at the first reference mark on 6/7 Malaysian government shocks. MYR lagged equal SGD and CNH on only 2/6 through the third mark.",
+  "n": 7,
+  "base_rate": "USDMYR 2,486/4,847 on D0. MYR weaker against the region 1,573/3,033 from prior mark through +2.",
+  "caveat": "THIN. Two linked 2021 dates, uneven coverage and approximate clocks. December MGS reaction unknown.",
+  "assets": [
+    "USDMYR",
+    "USDSGD",
+    "USDCNH",
+    "KLCI",
+    "MGS 10y"
+  ],
+  "as_of": "2026-12-24",
+  "why_rejected": "Six initial USDMYR rises looked persistent. Only 4/7 cleared 0.10% versus 1,760/4,847, and the ringgit lagged its neighbours in 2/6 cases by +2."
+}

@@ -1,0 +1,17 @@
+{
+  "topic": 5,
+  "headline": "THIN. With DXY above its 50-session mean at the December close, prior-year equity leaders lagged losers over the next 20 local sessions in 9/10 Januaries. The median gap was −1.30 pp.",
+  "n": 10,
+  "base_rate": "13/25 all Januaries (−0.44 pp median) and 63/146 DXY-high month-ends (+0.19 pp), 1995–2026. At five sessions it was 6/10 vs 11/26 Januaries.",
+  "caveat": "Six DXY-high Decembers lack complete baskets. The universe changed. Session 20 can fall in February. DXY was above its mean on 24 Dec but the final ranking is open.",
+  "assets": [
+    "G10 FX",
+    "Asian FX",
+    "20 equity indices",
+    "12 commodity futures",
+    "8 sovereign 10y yields",
+    "DXY"
+  ],
+  "as_of": "2026-12-25",
+  "why_rejected": "A general January reversal looked plausible in equities. Asian FX leaders still beat laggards in 21/32 turns over 20 sessions versus 206/369 all month-ends."
+}

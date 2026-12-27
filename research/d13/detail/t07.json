@@ -1,0 +1,18 @@
+{
+  "topic": 7,
+  "headline": "After manufacturing PMI beat but stayed below 50, Shanghai copper rose on 9/12 paired D0 dates and COMEX on 3/12. Prior local close to first close within two calendar days, 2012–Nov 2026.",
+  "n": 12,
+  "base_rate": "Shanghai 74/142 and COMEX 68/142 across matched release dates, 64/128 and 60/128 for ordinary releases.",
+  "caveat": "Different closing hours, contract rolls and currencies. All 12 surprises were under one historical standard deviation. No services-only survey.",
+  "assets": [
+    "AUDUSD",
+    "USDCNH",
+    "HSCEI",
+    "SHFE copper",
+    "COMEX copper",
+    "Dalian iron ore",
+    "CME iron ore"
+  ],
+  "as_of": "2026-12-25",
+  "why_rejected": "A bigger AUD response above 50 looked plausible. AUDUSD rose in 23/42 first hours above 50 versus 9/12 below, 59/111 ordinary and 65/120 all."
+}

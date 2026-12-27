@@ -1,0 +1,10 @@
+{
+  "topic": 6,
+  "headline": "THIN. Four numeric year-end calls missed direction in 2/4 Januaries, 3/4 first quarters and 2/4 full years. The Dec 23 survey snapshot put USDJPY at 153 for end-2027 versus the Dec 24 ECB cross of 161.95.",
+  "n": 4,
+  "base_rate": "Same direction and currency over 20 complete years per call. January 40/80, Q1 41/80 and year-end 24/80. Including open 2026, January misses were 3/7 versus 67/147.",
+  "caveat": "Three of four complete forecasts are USDINR house calls. The 2008 CNY headline said steady. No continuous median-poll history or respondent shares. More than 40 USDJPY forecasts collected since mid-November span 145–165.",
+  "assets": ["EURUSD", "USDJPY", "GBPUSD", "AUDUSD", "USDCNY", "USDKRW", "USDINR"],
+  "as_of": "2026-12-24",
+  "why_rejected": "Including directional poll language suggests 4/5 January misses. Numeric year-end forecasts missed only 3/7 in January versus 4/7 at Q1. The samples differ and neither supports a broad consensus claim."
+}
