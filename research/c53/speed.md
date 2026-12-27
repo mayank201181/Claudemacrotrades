@@ -43,7 +43,12 @@ The direction of all three median changes agreed. The timings measure the entire
 ### Patch boundaries
 
 
-The diffs below are independent against the pinned tree. They were applied only to isolated copies. Applying them all would change the work each can save. Savings must not be added. The login proposal in [B3](buttons.md) touches the same startup code as the third timing change. A future combined patch must retain the error checks and pass the freshly validated owner index to the initial render.
+Each diff applies and reverses against the pinned tree in its own scratch copy. The savings overlap and must not be added. I also checked how they fit with the [interface proposals](buttons.md). After applying B1–B9 in order, change 1 still applied. Two lines of work need reconciliation before anyone combines them.
+
+- **2 and B4** both change the Seasonality fetch at line 28. Keep the timeout wrapper and pass the hash-dependent cache policy into that call.
+- **3 and B3** both change sign-in at `app.js` line 207. Keep the error and expiry checks. Only pass the freshly validated owner index to the first render after a successful sign-in.
+
+The measurements in the tables are for individual changes against the audit version. No combined patch is proposed.
 
 ### 1. Fetch Upcoming only when a view needs it
 

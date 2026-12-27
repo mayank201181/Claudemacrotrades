@@ -2,8 +2,169 @@
 
 Evidence from `42c10620dbe162e5213399573bf5bfed21ea9dc8` on 27 December 2026. This is an inventory for review only.
 
+**Four generated compiler caches are the only candidates.** They remain CHECK OUTSIDE while the broader omission comparison is under way. No live code, SQL, data or dependency is a candidate.
+
 - The root `node_modules/` arrived in one commit, `9b93d23` (#721, 18 Dec). It accounts for 1,534 of 3,697 tracked paths and 20,156,863 bytes. There is no root package manifest. This looks like an accidental install, but it changes how tests resolve modules. On a bare checkout Node resolves jsdom 31.3.0 here. The lock under `tests/` instead specifies 26.1.0. Investigate that difference before any cleanup.
 - `site/style.css.append` looks redundant. Keep it. The layout harness in `tests/technicals/technicals_layout.py:198` reads it and appends it to a stylesheet missing its suffix.
+
+## What was counted
+
+The [inventory](dead.csv) contains **54,721 rows**. The file rows cover exactly **3,697 Git entries and 78,212,275 bytes**. Other rows refer to overlapping parts of those files. The last column counts entries for which the static search found no other text match for the name. It excludes anonymous entries.
+
+| Kind | Total | KEEP | CHECK OUTSIDE | SAFE | No name match |
+|---|---:|---:|---:|---:|---:|
+| Tracked file | 3,697 | 1,730 | 1,967 | 0 | 568 |
+| Function, including non-RPC SQL | 46,384 | 14,813 | 31,571 | 0 | 2,831 |
+| CSS rule | 2,770 | 60 | 2,710 | 0 | 21 |
+| RPC definition | 79 | 0 | 79 | 0 | 0 |
+| Workflow | 29 | 0 | 29 | 0 | 0 |
+| Dependency occurrence | 1,762 | 1,376 | 386 | 0 | 84 |
+| **All** | **54,721** | **17,979** | **36,742** | **0** | **3,504** |
+
+The [raw CSV](https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/astra/c53-report/research/c53/dead.csv) is too large for a normal GitHub preview. Filter on `kind`, `verdict` and `evidence`. A path-token count can include the other package’s same-named file. It is not a caller or a second content reference.
+
+## What changes if the four compiler files are absent?
+
+**Nothing in the deployed paths was tried or changed.** Both worktrees point at the same commit. The second was created without checking out the four generated build records. Its index still contains them. No existing worktree was stripped, and there is no deletion patch. A clean reinstallation could recreate the same files.
+
+| Path below `node_modules/` | Bytes | Contents |
+|---|---:|---|
+| `tldts-core/dist/cjs/tsconfig.tsbuildinfo` | 40,020 | TypeScript 6.0.3 state, 195 source entries |
+| `tldts-core/dist/es6/tsconfig.bundle.tsbuildinfo` | 38,723 | TypeScript 6.0.3 state, 195 source entries |
+| `tldts/dist/cjs/tsconfig.tsbuildinfo` | 38,441 | TypeScript 6.0.3 state, 189 source entries |
+| `tldts/dist/es6/tsconfig.bundle.tsbuildinfo` | 38,145 | TypeScript 6.0.3 state, 189 source entries |
+| **Total** | **155,329** | **0.20% of tracked bytes** |
+
+A second reviewer got the four paths without the first review's results. They read the Git objects into two fresh snapshots using [check_buildinfo.py](check_buildinfo.py). No other blob referred to `tsbuildinfo`. There was no tracked `tsconfig*.json` to consume this incremental state. **All 3,693 retained entries matched in path, bytes and mode**. The reviewer then loaded CommonJS and all 16 ES modules through [check_buildinfo.cjs](check_buildinfo.cjs), verified the public-suffix and cookie cases through jsdom 31.3.0 and ran the Attention tests. Both trees gave the same answers and **30/30 passed** on each. We agree on these four. This evidence does not apply to other parts of the install.
+
+### Matched suites
+
+P/F/S/E means passed, failed, skipped, errors. All counts below come from the base and omission trees. The new ingest tests are a separate comparison in [completeness.md](completeness.md#run-just-the-new-tests). A failure reproduced on the reference tree remains a failure. It cannot establish a regression caused by omitting the files.
+
+The broad suite comparison is in progress. The initial Node top-level and nested checks together passed 209/209 in each tree. All 140 additional Node cases and 147 shared TypeScript checks also passed on each side. Legacy research tests have failures on the unmodified tree. Final counts and the limits of the comparison will follow.
+
+### Local tab test
+
+Both trees opened News, all 30 other entries and News again at 390 and 1280 px on cold and warm documents. In **128 matched pairs** the selected view reached content, without a page exception, failed HTTP response or outstanding request. Every pair agreed on the sorted requested paths, number of server requests and decoded size. This is a functional comparison with [the timing baseline](speed.md#measurements-by-tab), separate from the deeper [control checks](completeness.md#5-interface).
+
+| Width | Cache | Valid before / after | Requests before / after | Decoded bytes before / after |
+|---|---|---:|---:|---:|
+| 390 | Cold | 32 / 32 | 128 / 128 | 21,228,921 / 21,228,921 |
+| 390 | Warm | 32 / 32 | 68 / 68 | 21,228,921 / 21,228,921 |
+| 1280 | Cold | 32 / 32 | 128 / 128 | 21,228,921 / 21,228,921 |
+| 1280 | Warm | 32 / 32 | 68 / 68 | 21,228,921 / 21,228,921 |
+
+Some conditional reads returned bodies in one walk and used cached bodies in the other. Their compressed transfer sizes can therefore differ. An empty state counts as content where the synthetic reply is empty. Exercising a tab says nothing about use of a dependency by a private tool.
+
+### Replay the omission test
+
+Use Git with the pinned commit and its history available. Start with a fresh external directory. Run these from the report checkout. Keep this comparison separate from the timed trials. The snapshot and browser dependency setup is described in [the timing recipe](speed.md#replay).
+
+```sh
+R="$PWD/research/c53"
+BASE=42c10620dbe162e5213399573bf5bfed21ea9dc8
+W=$(mktemp -d)
+git worktree add --detach "$W/before" "$BASE"
+git worktree add --no-checkout --detach "$W/after" "$BASE"
+git -C "$W/after" read-tree HEAD
+git -C "$W/after" ls-files -z -- ':(exclude)*.tsbuildinfo' |
+  git -C "$W/after" checkout-index --stdin -z
+git -C "$W/after" diff --name-status
+python3 "$R/check_buildinfo.py" "$W/check"
+for state in full omit; do
+  (cd "$W/check/$state" && node --experimental-vm-modules "$R/check_buildinfo.cjs" &&
+   node --test tests/*attention*.test.cjs)
+done
+```
+
+The broader run used Linux, Python 3.12.14 and Node 24.22.3. Python packages included pytest 9.2.0, pandas 2.2.3, NumPy 2.3.5, SciPy 1.17.0, exchange-calendars 4.13.4, holidays 0.110, OpenPyXL 3.1.5, pypdf 6.21.4, xlrd 2.0.1, requests 2.32.3, QuantLib 1.44 and Playwright 1.62.0. The optional FinancePy 1.1.3 check uses a separate dependency directory at `$W/finance` with its own compatible SciPy, NumPy, pandas, Numba and llvmlite. Node resolves Playwright 1.66.1, the two scoped installs below, then the tracked root install. Use the same Chromium 156 browser on both sides. Set `CHROMIUM` to its executable. Both Playwright installations must be able to launch it.
+
+Run the public setup in [speed.md](speed.md#replay) with the existing `$W` and `before` tree. The two render scripts that explore beyond the default view also need all JSON files from the pinned Vol and Hybrid branches. The comparison used the GitHub archives of those exact commits. Put their JSON trees under `$W/data/vol-data` and `$W/data/hybrid-data`. For the optional technicals layout probe supply the matching indicator studies and assets under `$W/data/technicals-data`. All trial output stays outside Git.
+
+```sh
+mkdir -p "$W/guards" "$W/public"
+cp "$R/offline.py" "$W/guards/sitecustomize.py"
+cp "$R/offline.cjs" "$W/guards/node.cjs"
+for dir in "$W"/data/*-data; do
+  ln -s "$dir" "$W/public/$(basename -- "$dir" -data)"
+done
+for tag in before after; do
+  (cd "$W/$tag" &&
+    npm ci --prefix site --ignore-scripts --no-audit --no-fund &&
+    npm ci --prefix tests --ignore-scripts --no-audit --no-fund)
+done
+export PYTHONPATH="$W/guards"
+for tag in before after; do
+  (cd "$W/$tag" && python3 "$R/suites.py" "$W") > "$W/$tag-status" 2>&1
+done
+python3 "$R/compare_suites.py" "$W"
+for width in 390 1280; do
+  SMOKE=1 node "$R/bench.cjs" "$W" "$W/after" "$width" 1 > "$W/smoke-$width.jsonl"
+done
+python3 "$R/speed_table.py" "$W" omission
+```
+
+[suites.py](suites.py) accepts one or more group names after the scratch directory. It records each group's exit and continues even if another group fails. For reproduction, inspect nonzero exits before interpreting totals. [compare_suites.py](compare_suites.py) compares failure locations, with TAP numbers as a fallback. [speed_table.py](speed_table.py) compares the omission smoke walks with the first sweep on each unmodified browser profile. The smoke walks have the same screen sizes and inputs with no artificial network or CPU delay. Durations from them are excluded from all speed claims.
+
+**Boundary.** The no-SQL rule took precedence. No PostgreSQL, Deno database or SQLite test was run. The exclusions include `tests/a59_shared_fields.py`, `tests/test_a59_review_windows.py`, the third case in `tests/a59_order_timing.mjs`, the two `dash-ingest/*_db.test.ts` files, the weekly review database cases and the shell database harnesses. The weekly review prompt-only check used an inert command. The other Python and Node guards reject SQLite connections and fence normal test requests to loopback. This does not certify a deployment, a private task, a real share or a database migration. Manual comparisons requiring private charts, signed-in pages, external publishers, old captures or a release job are outside the automated test counts.
+
+## Where apparent dead ends lead
+
+1. **Private entry points.** Mark the deployed Edge modules and script entry points CHECK OUTSIDE. A deployment can import a specific commit from raw GitHub. A scheduled job can fetch a file directly or run an older copy. Apps Script names can be installed triggers or manual commands. For instance, `resendSleeve` at [Sleeve.gs line 207](../../scripts/apps_script/Sleeve.gs#L207) has no second name hit in the tree. Ask for a trigger and manual-use inventory before retiring it. The same applies to `modelOfState` in [questions.ts](../../supabase/functions/_shared/questions.ts#L284), an exported helper with no independent token match. A reviewed commit alone would leave old pinned or pasted copies running.
+2. **Scheduled data readers.** The registry imports the provider named in each row at [countries/fetch_all.py line 417](../../countries/fetch_all.py#L417). A reader such as `countries/mod/eu35_hmrc.py` with no plain-text call merits a registry and external-reader check. `hybrid/cnh.py:164` (`fetch_cnh`), `vol/source_bars.py:87,224` (`from_hourly`, `cnh_history`) and `flows/sources.py:134` (`ny_rates`) have only definition hits. Confirm the historical refill path and any copied jobs before treating these as redundant. A bad call here risks gaps in the historical series. The two panel builders at `flows/panel.py:12,24` explicitly target a frozen study. Losing reproducibility is the main risk there.
+3. **Code assembled from strings.** Keep the seed files under `asiaflows/history_seed` and `nextdays/history`. [One](../../asiaflows/history.py#L98-L103) constructs a CSV name from the series key and [the other](../../nextdays/history.py#L1788) does the same for JSON. The [restore action](../../.github/actions/restore-technical-fx/action.yml) is invoked by directory by Flows, History, Hybrid and Vol. The `.fc-*` rules look unused if one searches for complete selectors. [The element builder](../../site/flowcal.js#L36) supplies that prefix, as [the event renderer](../../site/nextdays.js#L161) does for `.nd-clear`. A missing literal is weak evidence in the dashboard. Retain the historical [HAC calculation](../../hybrid/monitor.py#L14) in the A37 reference tree.
+4. **Packages with no import by distribution name.** Installed metadata shows that `exchange-calendars` needs `korean-lunar-calendar`, `pyluach` and `toolz`. Pandas requires `pytz`. Openpyxl needs `et-xmlfile`. [Money due](../../.github/workflows/flowcal.yml#L31-L33) suppresses automatic dependency installation. Its `pycryptodome` is an optional pypdf provider, so check encrypted-source coverage before dropping the pin. Keep package manifests and lockfiles even where no source text opens them. Review the chart distribution and its notices as a unit.
+5. **RPCs and migration history.** Keep every migration file and `docs/history.md` as a record. Treat functions inside the migration chain separately. A later version may have superseded one, yet clients, grants, pg_cron, a private schedule or a share link can still reach that name or signature. A dashboard read can go through a share wrapper. No live catalog, scheduler or grants were queried. SQL was parsed strictly as text, including the formatted definition at [052 line 44](../../supabase/migrations/052_positioning_wording.sql#L44). Test-only routines are fixtures.
+
+### Pauses and deliberate stops
+
+[STATUS](../../STATUS.md) contains dated decisions. Use the latest instruction for each path before inferring inactivity.
+
+- Keep the two intraday top-list entry points in view (78–79, 2558) and the earlier paused task copies (131–134). Lines 3295 onward describe deliberate switches during the change of daily format. They do not establish that the files are disposable.
+- Account for the standalone edition pause through 30 Dec and the next planned date at [app.js lines 362–365](../../site/app.js#L362-L365). The old edition still has to render. Reconcile subsequent decisions against STATUS 3394, 3444–3457, 3769 and 3878.
+- Line 3671 distinguishes pausing a review from freezing the year-end result. The research sweeps around 3908 have explicit restart instructions. No change to any timer, paused item, database routine, private file or trigger follows from this inventory.
+
+### Nine RPC names a search of the web client misses
+
+Across the migrations there are 79 public RPC definitions covering 47 distinct names. All 38 distinct literal web-client names had a corresponding definition in the migration chain. Here is the difference. Each row remains **CHECK OUTSIDE**. A historical definition, grant or branch in a dispatcher is evidence of a possible route. It does not establish what is installed now.
+
+| Absent from the site search | Where to look before considering removal |
+|---|---|
+| `dash_sleeve_upsert` | The endpoint in [Sleeve.gs](../../scripts/apps_script/Sleeve.gs#L14) is used from Google |
+| `dash_trades_mail` | The access mailer in [Access.gs](../../scripts/apps_script/Access.gs#L9) has its own endpoint |
+| `dash_drivers` | [030](../../supabase/migrations/030_share_all.sql#L92) includes this name in a share dispatcher. Check deployed versions and older clients |
+| `dash_scan_ok` | The permission check in [031](../../supabase/migrations/031_share_scan.sql#L58-L70) has a grant. Verify active devices and any older share page |
+| `dash_themes_test` | [055](../../supabase/migrations/055_theme_pages.sql#L3-L7) explicitly describes a transition from this reader. Confirm old clients have retired |
+| `dash_themes_test_put` | [055](../../supabase/migrations/055_theme_pages.sql#L21) precedes the newer writer. Check which private publisher contract is in use |
+| `dash_theme_page_put` | [056](../../supabase/migrations/056_theme_pages_effort.sql#L32) accepts the added effort field. The caller can live outside this checkout |
+| `dash_source_list_put` | Check the private source-list writer against [059](../../supabase/migrations/059_source_lists.sql#L30) |
+| `dash_debates_put` | Check the external publication route against [062](../../supabase/migrations/062_debates.sql#L26) |
+
+The other 87 migration definitions are under `dash`. Retain the old records even if an owner later verifies that a deployed version can be retired. The 20 test definitions have no production-retirement implication.
+
+### Reading the CSV
+
+[dead.csv](dead.csv) has one file row per tracked blob at the audit commit, including vendor, data, fixtures, legal notices and generated files. For a large CSV, download the raw file. Filter on `kind` first. A symbol row is one definition or dependency occurrence. Its path, one-based line and column, parser and name distinguish it from another version. The workflow row records the entry point separately from the YAML file. Sizes are bytes. A workflow uses file size. Definitions use source spans, selectors use serialized rules, and package rows use the declaration line, token or import span. Nested definitions and repeated dependency occurrences overlap. Only **file** rows add to the repository total.
+
+- [symbols.py](symbols.py) traverses Python ASTs, JavaScript, Apps Script, TypeScript, C++, Bash, workflow shell blocks and embedded Python heredocs via tree-sitter, and CSS via tinycss2. It counts lambdas, anonymous callbacks, methods, function signatures, inline HTML scripts, literal style blocks and four injected stylesheet templates. A grouped selector is one rule. At-rules and their nested rules count separately. Long selectors are shortened in the display field. SQL definitions are counted per source version and the RPC label covers the public `dash_*` wrappers. Other SQL definitions appear as functions. Five additional SQL test definitions live inside shell and TypeScript. Four further Python routines are embedded in workflow, shell or setup text.
+- Dependencies cover the manifests, nonempty lockfile package entries, tracked installed manifests, requirements lists, pip and npm install lines in jobs, bare package imports, npm imports in the Edge files, the CDN client, bundled chart library and optional test CLI. A pin, a direct import and a locked resolution are separate evidence. Python package aliases are mapped to their distribution names. A development dependency in a tracked vendor manifest is metadata of that package and need not be installed.
+- [inventory.py](inventory.py) reads the pinned Git objects. The name index checks tracked paths and searchable text, including decompressed gzip, docs, tests, application code, research, SQL, lockfiles, vendor and automation. Binary files have path and blob coverage only. Keys include basenames, stems, terminal identifiers and CSS class or ID tokens. Evidence gives a representative hit with a line and the number of additional files for that token. A same-file count discounts the declaration. Anonymous functions inherit the enclosing expression. Short common names require manual inspection to establish a call. External schedules, dynamic code generation, arbitrary string interpolation, pasted scripts and database consumers cannot be resolved from these objects.
+- Last commit date uses Git committer dates. A file or workflow has the last edit of the path. [touch.py](touch.py) supplies per-line dates on paths edited on multiple days. For each symbol the date is the most recent surviving line within its span, falling back to the file date on single-day paths. This misses edits consisting solely of removed lines. It does not imply a deployment date.
+- Confidence measures how strongly the cleanup decision is supported. CHECK OUTSIDE is deliberately broad where the brief identifies an external route, even with internal users. KEEP includes historical evidence, known consumers and tests. No item becomes SAFE just because only its own declaration was found. All published conclusions are proposals.
+
+### Reproducing the search
+
+Use Python 3.12 with `tinycss2==1.5.1`, `tree-sitter==0.27.0`, `tree-sitter-javascript==0.25.0`, `tree-sitter-typescript==0.23.2`, `tree-sitter-cpp==0.23.4` and `tree-sitter-bash==0.25.1` in an isolated environment. From the root of the report checkout, use an empty external scratch directory for `$W`. All generated results go there.
+
+```sh
+python3 research/c53/touch.py "$W/dates"
+python3 research/c53/inventory.py --dates "$W/dates" > "$W/review.csv"
+python3 research/c53/similar.py > "$W/copies.md"
+git ls-remote --heads origin > "$W/heads"
+python3 research/c53/github.py "$W" branches > "$W/branches.md"
+```
+
+The inventory command without `--verified` leaves the four generated files for outside review. That switch only records a completed omission check. It never removes files or runs tests. The branch list is a historical observation. A fresh `ls-remote` will include later work. The PR lookup uses the original cut time, reads public metadata only and does not change refs.
 
 ## Which repetitions matter?
 

@@ -1,17 +1,80 @@
 # C53 verification ledger
 
-Draft review at `42c10620dbe162e5213399573bf5bfed21ea9dc8` on 27 December 2026. No live edits. The [brief](../../astra_tasks/C53_repo_cleanup_tests_speed_readme_buttons_2026-12-27.md) matched SHA-256 `702bf919df71eb287aed8a4ca0d3d92fb99782d3e386474ce15fa9684b27eb45`.
+Review of `42c10620dbe162e5213399573bf5bfed21ea9dc8`, fetched from `origin/main` on 27 December 2026. The [task file](../../astra_tasks/C53_repo_cleanup_tests_speed_readme_buttons_2026-12-27.md) matched the supplied SHA-256 `702bf919df71eb287aed8a4ca0d3d92fb99782d3e386474ce15fa9684b27eb45`.
 
-| Work | Status at this checkpoint |
-|---|---|
-| Three drafts | Done. [Report #1186](https://github.com/mayank201181/Claudemacrotrades/pull/1186), [tests #1185](https://github.com/mayank201181/Claudemacrotrades/pull/1185), [README #1187](https://github.com/mayank201181/Claudemacrotrades/pull/1187) |
-| Cleanup audit | Partial. [Branches and duplicates](dead.md) ready, paired offline runs in progress |
-| Characterization, ranking, mutations | Done. See below |
-| Performance | Partial. Scheduled-run step history collected, browser measurements in progress |
-| README and STATUS plan | Done with the external verification limits below |
-| Controls | Partial. Browser walks and independent fault checks in progress |
+A later fetch at 11:13 UTC found `736ca99` on main, eight commits and 24 changed paths later. The task digest was unchanged. None of those paths overlaps a proposed PR file or the 20 targets of the Markdown patches. All three timing diffs and nine interface diffs passed `git apply --check` separately on that version. This is a compatibility check only. Browser observations, STATUS line numbers, links to source and inventory sizes still refer to the starting tree. Changes to branch names and later edits to Movers, History, input scripts, styling or STATUS are outside the snapshot.
 
-## 2. What can overwrite a good number?
+Start with [the four ingest faults](summary.md). Supporting detail is in [the cleanup review](dead.md), [speed measurements](speed.md), [the control ledger](buttons.csv) and [the proposed interface repairs](buttons.md). “Partial” means an observable limit remains, even where the proposed file is complete.
+
+## Scope and handling
+
+| Brief item | Result | Evidence |
+|---|---|---|
+| Fetch main, verify checksum and read the operating instructions before work | Done | Pinned tree above. STATUS, README, AGENTS, verification and permissions reviewed, including dated pauses |
+| Report draft, new files under `research/c53/` only | Done | [#1186](https://github.com/mayank201181/Claudemacrotrades/pull/1186), `astra/c53-report` |
+| Tests draft, only new tests and synthetic fixtures | Done | [#1185](https://github.com/mayank201181/Claudemacrotrades/pull/1185), `astra/c53-tests`, one new file |
+| README draft, README and new docs only | Done | [#1187](https://github.com/mayank201181/Claudemacrotrades/pull/1187), `astra/c53-readme`, README and four new documents |
+| No deletion, move, rename, live edit or STATUS edit | Done | Explicit path staging and scope checks against the pinned tree. Four paths withheld at checkout in an isolated comparison. No existing files removed |
+| No SQL, dispatch, re-run, deployment, credential request, main or data push, ready or merge | Done | Read-only public metadata. Browser failures and incoming records use local substitutes. Only the three proposal branches were pushed |
+| Public content and scratch separation | Done | No private content, installed packages, downloaded editions, screenshots or traces in the three PRs. Names and messages in fixtures are artificial |
+| Pilot, widening, early drafts, ≤20 agents, three-hour limit | Done | Four workers including coordinator. Duplicate and stylesheet checks, one forward parser case, one page, a command and link check and the login probe preceded the larger passes. All three drafts were open before the final measurements |
+| Independent checks and differences | Partial | Separate reviewer for the cache files, fresh browser harness for the controls, and separately implemented timed tests. See the comparisons below and in [speed.md](speed.md) |
+
+## 1. Repository cleanup
+
+| Brief item | Result | Evidence |
+|---|---|---|
+| Every tracked file including binaries, generated paths and historic records | Done | 3,697 paths, 78,212,275 bytes, exact path and size reconciliation with Git |
+| Functions, CSS, RPC, SQL, workflows and npm or pip uses | Done | 54,721 rows in total. 46,384 function definitions, 2,770 CSS rules, 79 RPC definitions, 29 workflows and 1,762 dependency occurrences. Includes callbacks, dynamic styles and test-only routines. These are static definition counts, not deployed-object counts |
+| Size, date, suspicion, searched places, consequences, verdict, confidence | Done | [CSV](dead.csv) also includes source locations, extraction route and a search result. Limits of token matches and surviving-line dates are explained in [dead.md](dead.md) |
+| Pinned imports, private copies, manual triggers, dynamic web paths, grants, cron, shares, pauses and records | Done | Outside checks retained. No attempt to infer a running private version or remove an old migration |
+| Omission test with matched Python, Node, TypeScript and every tab | Partial | All 128 browser comparisons matched across both widths and cache states. 209 Node cases, another 140 Node cases and 147 shared TypeScript tests passed on each side. The broader suite comparison is still running. SQL tests cannot run under this brief |
+| Tracked mistakes, copies, nearly identical files, repeated code | Done | Investigated the root install, 36 identical blob groups, 49 near pairs and 27,235 source overlaps. No deletion proposal based solely on similarity |
+| Branches, list only | Done | 582 non-main heads. 453 linked to merged PRs, 45 closed, 52 open, 32 without a matching PR. No ref was pruned |
+| Blind review of all potential SAFE paths | Done | Four caches independently withheld. Every other path matched byte for byte. Module and cookie checks and 30 Attention tests passed on both trees |
+
+## 2. Risk and tests
+
+| Brief item | Result | Evidence |
+|---|---|---|
+| Rank five with consequences, break history, change counts and measured line and branch coverage | Done | [Ranking](#ranking-before-c53) and links to source and incident records below |
+| Choose first feature and pin current successful and defective behaviour | Done | Ingest won on both persistent damage and zero prior handler hits in offline checks |
+| Normal, late, duplicate, incomplete, blank, missing fields, order, cross-card levels, Singapore and New York day changes and interrupted write | Done | [Case index](#run-just-the-new-tests) below. Recording driver only, no database rollback claim |
+| Real defects remain executable expected failures, findings first | Done | Four separate TODO assertions alongside passing characterizations, listed first in [summary.md](summary.md). No fix applied |
+| At least 15 deliberate changes, one per isolated copy, old vs new | Done | [All twenty trials](#deliberate-changes). Six caught before and twenty by the new tests |
+| Offline, existing runner, exact command under two minutes | Done | `node --test tests/c53_ingest.test.mjs` in the tests checkout. 22 ran in under eight seconds across the recorded time-zone runs |
+
+## 3. Speed
+
+| Brief item | Result | Evidence |
+|---|---|---|
+| Local site with invented RPCs and pinned public files | Done | Loopback HTTP/2 and 19 public branches pinned in [snapshot.py](snapshot.py). 17 served the timed default walks |
+| First load and each tab × five runs × two devices × cold/warm, medians and ranges for all six measures | Done | 640 validated observations in [four tables](speed.md#measurements-by-tab). Cold and warm at 390 px with 4× CPU slowdown, 10 Mbit/s and 150 ms, plus a 1280 px unthrottled desktop. One incomplete navigation excluded and repeated |
+| Fourteen days of public scheduled workflows and responsible steps | Done | 2,549 unique receipts, 630 completed scheduled runs across 20 workflows. Kept missing, pending, cancelled and deliberate waits distinct |
+| One slowest wait and exactly three small changes, each with ready diff, measured effect, risk and undo | Done | Seasonality at 5.54 s cold on mobile. [Three changes](speed.md#three-measured-changes), all applied and reversed in scratch. Report diffs reproduced the timed variants byte for byte. Recovery checks passed |
+| Independent repetition of the three savings | Done | 30 separate arms in a second harness, five pairs per change. Treatment order, wins and disagreements in [speed.md](speed.md) |
+
+## 4. Documentation
+
+| Brief item | Result | Evidence |
+|---|---|---|
+| Return guide, picture, locations, daily sequence, local use and tests, safe changes, recovery and pointers | Done | 120 lines in the [new README](https://github.com/mayank201181/Claudemacrotrades/blob/644791486ec557dedef04e347526511f9c51ea78/README.md) |
+| Move and map every paragraph, correct stale claims against code | Done | 102 entries, 299 nonblank source lines exactly once. Evidence and external-only claims are identified in the map |
+| STATUS proposal within 200 lines, list of moves, no edit | Done | [Line-by-line plan](#bringing-status-back-under-200-lines) below. 4,300 to 182 with 18 spare |
+| Execute every README command and check its links and paths | Done | Ten command lines run. All 52 local links, the loopback URL and 74 command path matches checked |
+| Live availability of the inherited web references in companion pages | Partial | All six carried forward and compared. Two 503 responses, three proxy refusals and one signed-in view left alone. None appear as web links in README |
+
+## 5. Interface
+
+| Brief item | Result | Evidence |
+|---|---|---|
+| All tabs at both widths, code search and control rows | Partial | All 31 entries walked on each width. Additional keyboard and call checks in progress |
+| Login, name, code and expired session | Partial | Local signed-out and share scenarios complete. Independent confirmation and proposed-fix verification in progress |
+| Internal and public destinations | Partial | Internal targets checked locally. Public HEAD results being reconciled, including access and proxy restrictions |
+| Failure, timeout, 401, 403, empty, bad JSON, messages, repeats, Loading, keyboard and labels | Partial | Initial passes complete. Secondary checks still under way |
+| Faults, reproduction, screenshot names, messages and ready diffs | Partial | [Nine proposals](buttons.md) apply separately and in order. Second browser and recovery sweeps in progress |
+
+## What can overwrite a good number?
 
 **Test the message and book writer first.** A single accepted copy can change the stored header, cards and marks, or the tested ideas and odds. It changed most often among these five paths. The existing offline tests never entered the handler. New ideas are paused. Corrections and incoming editions still use this code.
 
@@ -91,7 +154,7 @@ In two earlier broad trial runs the unrelated one-second timing check at `_share
 
 For reproduction from the tests checkout, copy both scripts from the report into a scratch folder. Put `istanbul-lib-instrument@6.0.3` and `istanbul-lib-coverage@3.2.2` beside the coverage script. Run `npm ci --ignore-scripts` in the two scratch folders containing copies of the lockfiles and package manifests under `<deps>/site` and `<deps>/tests`. Run `node <scratch>/risk_coverage.mjs <scratch> <deps>` and `python3 <scratch>/risk_mutations.py <scratch>`. Pass the directory printed by the latter to `python3 <scratch>/risk_mutations.py <run-directory> <deps>`. This audit setup is separate from the single offline test command above.
 
-## 4. Operating guide and verification
+## Operating guide and verification
 
 [README proposal #1187](https://github.com/mayank201181/Claudemacrotrades/pull/1187) has 120 lines. All 299 nonblank lines of the old file occur exactly once in the 102 entries of the [paragraph map](https://github.com/mayank201181/Claudemacrotrades/blob/644791486ec557dedef04e347526511f9c51ea78/docs/readme_map.md). Its evidence column identifies corrections, including News vs Themes, the public data branches and private routes, and where an archive omits an instrument. Historical measurements, installed private copies and third-party terms cannot be proved by the source tree alone. The map flags those boundaries.
 
