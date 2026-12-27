@@ -208,6 +208,42 @@ def check_wire_history():
                 sum(yes(r['quote_hit']) for r in cohort)) == counts
 
 
+def check_heating():
+    tape = read('oil/heating_tape')
+    assert len(tape)==9
+    reports = {r['session'] for r in read('oil/attacks')}
+    for r in tape:
+        assert yes(r['attack']) == (r['session'] in reports)
+        assert r['contract']=='HOK26' and float(r['scheduled_roll'])==0
+        ny = datetime.fromisoformat(r['first_ny'])
+        assert ny.hour==18 and ny.weekday()==6 and ny.date()+timedelta(days=1)==date.fromisoformat(r['session'])
+        assert int(r['first_bar_volume'])>0
+        if r['fine_open']:
+            close(r['fine_open'], r['open'])
+        if r['status']=='missing settlement window':
+            assert not r['friday_mark']
+            continue
+        op = float(r['open'])
+        f,t = (float(r[k+'_mark']) for k in ('friday','tuesday'))
+        close(100*(op/f-1), r['gap_pct'])
+        for k in ('adverse','favourable'):
+            close(r[k], float(r[k+'_adr'])*float(r['range20']))
+        if r['status']=='below 1%':
+            assert op < 1.01*f
+            continue
+        assert op >= 1.01*f and r['status']=='eligible'
+        close((t-f)/(op-f),r['kept'])
+        assert yes(r['hit'])==(t>=(op+f)/2)
+        bounds = [(float(r['tuesday_'+x])-float(r['friday_'+y]))/(op-float(r['friday_'+y]))
+                  for x in ('low','high') for y in ('low','high')]
+        close(min(bounds),r['kept_min'])
+        close(max(bounds),r['kept_max'])
+    elig = [r for r in tape if r['status']=='eligible']
+    assert len(elig)==5 and sum(yes(r['attack']) for r in elig)==1
+    assert all(yes(r['attack'])==yes(r['hit']) for r in elig)
+    assert sum(bool(r['fine_open']) for r in tape)==6
+
+
 def check_gas():
     s, a = obj('gas/stats'),obj('gas/audit')
     assert s['shuffles']>=10000
@@ -347,7 +383,7 @@ if __name__=='__main__':
     args.add_argument('--ledgers',action='store_true',help='Skip final document validation')
     if not __debug__:
         raise RuntimeError('Run without -O to keep assertions active')
-    for test in (check_protocol,check_wti,check_oil,check_wire_history,check_gas,check_equity):
+    for test in (check_protocol,check_wti,check_oil,check_wire_history,check_heating,check_gas,check_equity):
         test()
         print(test.__name__, 'passed')
     if not args.parse_args().ledgers:
