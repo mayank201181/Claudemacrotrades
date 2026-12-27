@@ -42,7 +42,7 @@ with the python helper below.
    If it came back inline, write the fileContent string EXACTLY to /tmp/tb_<model>.txt with a
    quoted heredoc (cat > file <<'EOF_TB' … EOF_TB) and post that file the same way.
 
-2. DIGESTS. Gmail search_threads, query:
+2. DIGESTS. Gmail search_threads, includeTrash true (deleted mail counts too, owner, 27 Dec 2026), query:
      subject:"MACRO TAKEAWAYS" (subject:"[Fable 5.1]" OR subject:"[Opus 5.5]") newer_than:2d
    For every thread whose subject date is in DATES: get_thread with messageFormat FULL_CONTENT.
    These results exceed the inline limit and are saved to a file; run:

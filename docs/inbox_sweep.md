@@ -28,6 +28,8 @@ digest emails.
 
 ## Gotchas found
 
+- Deleted mail counts (owner's words, 27 Dec 2026): every search passes `includeTrash: true`; without it the connector
+  leaves the Trash out.
 - `after:<epoch seconds>` returns nothing through the Gmail connector; use `newer_than:<d>d` and cut by message id
   (`int(id, 16) >> 20` = arrival milliseconds).
 - search_threads returns at most 50 threads and never a page token here; the first test (one search) saw 22 of about

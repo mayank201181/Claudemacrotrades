@@ -5,13 +5,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const code = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'apps_script', 'Code.gs'), 'utf8');
+const ALL = 'in:anywhere -in:spam '; // deleted mail counts too (owner, 27 Dec 2026)
 test('looks back 3 days, then 3 hours before the last clean run, and never moves on past a failure', () => {
   const props = { backfilled_a: '1', backfilled_b: '1' }, queries = [], posts = []; let status = 200, config = true;
   const mail = { getId: () => 'm1', getSubject: () => 'Digest A', getDate: () => new Date(), getBody: () => '<p>x</p>', getAttachments: () => [] };
   const ctx = { console: { log() {} }, DriveApp: { getFolderById: () => ({ getFilesByName: () => ({ hasNext: () => false }) }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => props[k] ?? null, setProperty: (k, v) => { props[k] = v; },
       getProperties: () => ({ ...props }), deleteProperty: (k) => { delete props[k]; } }) },
-    GmailApp: { search: (q) => { queries.push(q); return q.startsWith('A') ? [{ getMessages: () => [mail] }] : []; } },
+    GmailApp: { search: (q) => { assert.ok(q.startsWith(ALL)); q = q.slice(ALL.length); queries.push(q); return q.startsWith('A') ? [{ getMessages: () => [mail] }] : []; } },
     UrlFetchApp: { fetch: (url, o) => { const b = JSON.parse(o.payload); let c = 200, t = '{}';
       if (b.kind === 'config') t = config ? JSON.stringify({ backfill_since: '2026/09/23', feeds: ['A', 'B', ...(props.newfeed ? ['C'] : [])].map((k) => ({ key: k.toLowerCase(), match: 'Digest ' + k, query: k })) }) : 'oops';
       if (b.kind === 'gmail_thread') { posts.push(b.data.messages[0].id); c = status; }
