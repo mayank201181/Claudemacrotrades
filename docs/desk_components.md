@@ -1,10 +1,10 @@
-# Macro Desk components
+# Claudemacrotrades — Macro Desk components
 
 Use this page to follow a record from the original message or job to its screen.
 The [README](../README.md) covers the morning routine. [STATUS](../STATUS.md) records
 the deployed copies, the jobs that are paused and the open decisions. [The work log](history.md)
 puts dated events newest first, including work that never reached main as a separate pull request.
-
+For the checks on the old instructions, see the [README map](readme_map.md).
 
 ## What the reader sees
 
@@ -27,7 +27,7 @@ puts dated events newest first, including work that never reached main as a sepa
 The Vercel project `macro-desk` serves the static [site](../site/) and [server routes](../site/api/).
 The main login uses Supabase email and password. It calls approved `dash_*` functions, reads published
 data branches and uses authenticated routes for private files. Share links have their own checks.
-For example, the Historical data view requires desk membership even on a device
+For example, [the Historical data view](historical_data.md) requires desk membership even on a device
 approved for a whole-dashboard share.
 
 The code is public. Keep trade, theme, digest and position content, personal details and credentials
@@ -44,8 +44,8 @@ For example, [Voices](../supabase/migrations/020_audit_a14.sql) reads stance ent
    [dash-ingest](../supabase/functions/dash-ingest/index.ts). It reads a Google Doc or UTF-8 text.
    Gmail searches come from the `feeds` entry in `dash.config`. A search for an existing format
    can be a configuration change. A new family or tab can also need parser, database and site work.
-   The Google copy is pasted by hand. Initial setup uses the private `TOKEN` setting and `setup`
-   once. [Grok.gs](../scripts/apps_script/Grok.gs) has a separate five-minute trigger and shares
+   The Google copy is pasted by hand. Set the private `TOKEN` and run `setup` once
+   after each paste to reinstall the trigger. [Grok.gs](../scripts/apps_script/Grok.gs) has a separate five-minute trigger and shares
    the message markers.
 2. [parse.ts](../supabase/functions/_shared/parse.ts) parses the digest HTML and book ledger.
    It defines the HTML allow-list and personal-admin scrub for parsed content.
@@ -97,7 +97,7 @@ the two can reflect their different rules and clocks.
 
 **TM1 inputs.** [dash-trend](../supabase/functions/dash-trend/index.ts) implements monitor-v2
 with [TM1 parameters and 38 assets](../supabase/functions/_shared/trend.ts).
-The `dash-trend-daily` job runs at 00:30 UTC Tuesday to Saturday (08:30 Singapore).
+The pg_cron job `dash-trend-daily` runs at 00:30 UTC Tuesday to Saturday (08:30 Singapore).
 It requests eight years of history, subject to provider limits. Yahoo symbols run one at a time,
 one second apart, with up to three retries within budget. FRED, ECB and Japan's Ministry of Finance
 supply yields. The Ministry's intermittent 404s are retried. Stored closes can cover a failed
@@ -117,7 +117,7 @@ also computes realised volatility and its three-year percentile, distance from t
 average, 52-week breaks, events and the FX one-touch board. [Migration 010](../supabase/migrations/010_trend.sql)
 defines `dash.trend_run`, `trend_state`, `trend_event`, `trend_barrier` and `trend_px` for closes.
 A successful stored rerun replaces that Singapore day's run rows together.
-The two configuration entries are `trend_params` (hit rates by class and state, touch volatility
+The two entries in `dash.config` are `trend_params` (hit rates by class and state, touch volatility
 multipliers) and `trend_symbols` (alternatives). The site reads `public.dash_trend(p_run_date)`.
 
 **Replay.** The function checks its own private POST token. The old setup reported gateway JWT
@@ -128,7 +128,7 @@ mode and permits `symbols` overrides. An empty list offers no such protection.
 The TM1.1 comparison ran from 7 Oct to 10 Nov 2026 and was then taken off the schedule.
 [Migration 013](../supabase/migrations/013_trend_shadow.sql) records the original schedule
 and `dash.trend_shadow`. The `shadow` value `TM1.1` selects that replay (D6 in the monitor).
-The shadow handler uses its own explicit dry flag.
+The shadow handler uses its own explicit dry flag. It keeps the runs separate from TM1.
 
 **Forecasts.** [forecast.ts](../supabase/functions/_shared/forecast.ts) computes four-speed
 Carver EWMAC trend and FX carry from BIS policy rates on a −20 to +20 scale. The main report
@@ -137,22 +137,23 @@ See [forecasts and option pricing](carver_and_fxopt.md).
 
 ## Companion inputs and research
 
-These tasks often execute copies in same-named private project folders. Keep corresponding scripts
-byte-identical, and verify the deployed copy separately. A commit alone cannot establish parity.
+The [scheduled feeders](feeders.md) often execute copies in same-named private project folders.
+Keep corresponding scripts byte-identical, and verify the deployed copy separately. A commit alone cannot establish parity.
 
 - [Market pack](../scripts/marketpack/) covers price action, futures open interest, positioning
   build-up, DTCC FX options, headlines and the [weekly fundamentals block](fundpack.md).
   [Fundpack](../scripts/fundpack/) supplies the weekly inputs. [Prediction markets](../scripts/predmkt/)
   collect odds daily.
 - [Media attention](../scripts/gdelt/attention.py) uses the Python standard library without credentials.
-  Its private project folder holds the topics, caches and results. The morning task uses `refresh`.
+  The private `gdelt/` project folder holds the topics, caches and results. Each morning the
+  task uses `refresh` for the coverage counts by topic.
   English GKG files are sampled hourly on Singapore days. GDELT DOC 2.0 and English Wikipedia
   pageviews use UTC days, with a default history start in 2024. The baseline uses up to 90 valid
   weekdays or 26 weekend observations. Outputs include z90, the ratio (x90, stored as `ratio90`),
   trend and flags such as SPIKE, ELEVATED and QUIET. This is separate from Watch's market scanner.
 - [FX option pricing](../scripts/fxopt/) covers vanillas, digitals, touches, barriers, delta conventions
   and a vanna-volga smile in standard-library Python. [Pricing tests](../scripts/fxopt/test_fxopt.py)
-  compare with QuantLib-Python. The Drive copy titled `fxopt.py` is the
+  compare with QuantLib-Python. The digest task’s Drive copy titled `fxopt.py` is the
   [loader](../scripts/fxopt/fxopt_loader.py). It fetches a pinned revision and verifies its hash.
   The [loader test](../scripts/fxopt/test_loader.py) checks the pin against the local pricer.
 - The [press-conference study](../scripts/fomc_presser/) underlies R11.
