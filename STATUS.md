@@ -4102,6 +4102,10 @@ a compliance view). Details in `docs/history.md`.
     in the Hybrid kit from Mon 28 Dec, never yet in a real mail. Gmail's tools take linked pictures out, attached ones stay.
     Carbon: post links go back into the Grok finds by code from Mon 28 Dec; attached charts in its email from Tue 29 Dec, tried
     with a draft (task text live 17:25 SGT, `c28ab4256389e4ff`; `make_desks.py` writes the list of charts from that day).
+    DELETED EMAILS COUNT (owner's words 17:49 SGT: "always whenever checking emails, do check deleted folder too.. in
+    future too"): Carbon done about 18:00 SGT. Its own Gmail searches use `in:anywhere` (text now `b7d772269741f4fb`), and
+    the daily mail list is searched with Trash (`includeTrash`, project files `themes_new/tools/gemini_reads/DAILY_JOB.md`).
+    Tested: 0 deleted mails found before, 9 after. The other pages' threads do their own searches.
     NEXT EVENT OR CHART LEVEL in the market line only where it obviously helps (his words 16:52): `news_like_grok/tools/
     next_and_levels.py`; Hybrid and Carbon from Mon 28 Dec.
     OPEN: compare Monday's two pages with Grok's morning mail; look at the first real mail with charts; one sentence in Carbon on how to read Grok's mails, to be put to him with Monday's
