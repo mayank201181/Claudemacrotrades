@@ -4088,11 +4088,13 @@ a compliance view). Details in `docs/history.md`.
      Bars (his ask 27 Dec 10:33 SGT, PR #1141): one per side, as long as the number of people, one scale for all themes; the same
      beside each reason. First daily update 27 Dec 10:40 SGT: 54 views, checked against the digests. From 28 Dec it also reads
      `themes_tab/x_voices/DATE.txt`, people who write on X (his ask 10:50 SGT; made by the thread "Bring X voices into Themes").
-     WHY (his asks 27 Dec 20:43 and 20:45 SGT, all themes; PR #1197): a line under each view with the person's own reason, or what
-     changed the mind; only what was said, else the page says so. 67 views done from the kept transcripts on 27 Dec. The rest: Gemini
-     app, Mon 28 Dec 10:15 to 14:45 SGT (project files `themes_tab/why_gemini/`, set up by the thread "Improve Gemini Carbon
-     coverage"), then a small daily slot. The sources also showed 3 people of about 70 on the wrong side, corrected; the Gemini
-     look-up checks the side of all others. Open: load its results after a check by code of the quoted words.
+     WHY (his asks 27 Dec 20:43 and 20:45 SGT, all themes; PR #1197): a line under a view with the person's own reason, or what
+     changed the mind. His words 21:07 SGT: "don't make up any reason or don't put any generic reason", so a view whose reason
+     we do not have shows no such line. On 27 Dec 106 of 486 views had one, from the kept transcripts and posts on X.
+     The rest: Gemini app, Mon 28 Dec 10:00 to 14:45 and 18:00 to 22:25 SGT (project files `themes_tab/why_gemini/`, set up by
+     the thread "Improve Gemini Carbon coverage"), then a small daily slot. Reading the sources also showed several people on
+     the wrong side, corrected; the Gemini look-up checks the side of the others. Open: load its results after a check by code
+     of the quoted words.
      Daily update: scheduled task `trig_01Crj1WXoCgdckJ8yrg3T3k2`, 10:37 SGT, fresh thread, silent on a normal day.
      Open: the "+2 since" counts beside a reason start once a week of copies
      exists (3 Jan); tell him the usage cost after the first week; the old speaker record (Supabase schema `stance`) has

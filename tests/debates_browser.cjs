@@ -67,8 +67,8 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
       assert.deepEqual(why, ['Fewer zebras <b>now</b> 3 people, +2 since 1 Dec', 'Rain 1 person, 1 old', 'Other reasons 1 person', 'No reason found 3 people', 'More zebras 1 person'], 'most people first, then other reasons, none last, unused reasons gone');
       assert.deepEqual((await p.$$eval('.db-why .db-bar', (x) => x.map((y) => y.style.width))), ['100%', '33.3%', '33.3%'], 'reasons on one scale for both sides, no bar where no reason was given');
       await p.click('.db-why summary');
-      const said = Object.fromEntries(await p.$$eval('.db-two >> nth=1 >> li', (x) => x.map((y) => [y.querySelector('b').textContent, y.querySelector('.db-because').textContent])));
-      assert.deepEqual([said.Bob, said.Ann, said.Gx, said.Fx, said.Ex], ['Why: Saw <i>none</i> at the zoo.', 'Why: Fewer zebras <b>now</b>; Rain', 'Why: Price.', 'Why: not known, the source could not be read in full', 'Why: gave no reason'], 'the own reason, else the filed ones, else said so');
+      const said = Object.fromEntries(await p.$$eval('.db-two >> nth=1 >> li', (x) => x.map((y) => [y.querySelector('b').textContent, y.querySelector('.db-because')?.textContent ?? ''])));
+      assert.deepEqual([said.Bob, said.Ann, said.Gx, said.Fx, said.Ex], ['Why: Saw <i>none</i> at the zoo.', '', 'Why: Price.', '', ''], 'a Why line only where the person gave the reason, else no line');
       assert.deepEqual(await p.$$eval('.db-why[open] li > div:first-child > b', (x) => x.map((y) => y.textContent)), ['Bob', 'Ann', 'Cid']);
       const names = (i) => p.$$eval('.db-two', (x, i) => [...x[i].querySelectorAll('section:first-child li > div:first-child > b')].map((y) => y.textContent), i);
       assert.deepEqual(await names(1), ['Cid', 'Bob', 'Ann', 'Gx', 'Fx', 'Ex'], 'a changed mind first, then the newest, six at a time');
