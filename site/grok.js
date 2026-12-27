@@ -35,9 +35,9 @@
     const have = new Map([...list.children].map((x) => [x.dataset.id, x]));
     const today = d.sgtTime(Date.now()).slice(0, 10);
     let day = '', at = null;
-    const place = (id, make) => {
+    const place = (id, make, all) => {
       let x = have.get(id);
-      if (!x) { x = document.createElement('div'); x.dataset.id = id; x.innerHTML = make(); }
+      if (!x) { x = document.createElement('div'); x.dataset.id = id; x.innerHTML = make(); window.MacroDeskPosts?.wire(x, all); }
       const next = at ? at.nextSibling : list.firstChild;
       if (x !== next) list.insertBefore(x, next);
       at = x; have.delete(id);
@@ -45,7 +45,7 @@
     for (const r of rows) {
       const on = d.sgtTime(r.sent_at).slice(0, 10);
       if (on !== day) { day = on; place('day ' + on + (on === today ? ' today' : ''), () => `<h2 class="sec">${on === today ? 'Today, ' : ''}${d.esc(d.dayLabel(on))}</h2>`); }
-      place(`${r.gmail_id} ${r.parsed_at}`, () => card(r, d));
+      place(`${r.gmail_id} ${r.parsed_at}`, () => card(r, d), r.source === 'viral');
     }
     have.forEach((x) => x.remove());
     if (!rows.length) list.innerHTML = '<div class="card empty">No Grok emails yet.</div>';

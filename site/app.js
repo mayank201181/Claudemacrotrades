@@ -1028,6 +1028,7 @@
       ${(r.sections || []).filter(included).map((s, i) => `<div class="card" style="margin-bottom:10px"><details ${openRe.test(s.title) || (i === 0 && !r.sections.some((x) => openRe.test(x.title))) ? 'open' : ''}>
         <summary><b>${esc(s.title || 'Digest')}</b></summary><div class="rich">${s.html}</div></details></div>`).join('')}
     `).join('') || '<div class="card empty">Nothing for this date.</div>';
+    if (family === 'grok') window.MacroDeskPosts?.wire($('#feedBody'));
   }
 
   // Deep dives tab (17 Dec 2026, his ask): no date picker; every edition newest first, the newest open. On top, the
