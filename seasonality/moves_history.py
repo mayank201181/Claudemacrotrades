@@ -6,6 +6,8 @@ import gzip
 import json
 import math
 import time
+from collections import Counter
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from sys import float_info
@@ -24,9 +26,9 @@ PRECISION = .001  # moves.json and event moves are published to three decimal pl
 def _adjust(series, unit, calendar, rolls, excluded):
     """Remove the return *ending* on a verified switch and remove its session from the clock.
 
-    Scale older closes onto the new basis, leaving the next genuine return intact. Never
-    bridge a missing or invalid roll quote. Retain positions of doubtful closes so they
-    cannot be replaced by an earlier quote or silently shorten a window.
+    Chain new contracts onto the earlier basis. Even a common multiplier from a
+    FUTURE roll can otherwise round a past 2σ event below the threshold. Never
+    bridge an invalid roll quote or silently shorten a window at a doubtful close.
     """
     d, c = series.d, series.c
     if not len(d) or np.any(d[1:] <= d[:-1]):
@@ -37,7 +39,7 @@ def _adjust(series, unit, calendar, rolls, excluded):
     clock = moves.session_clock(d, calendar)
     barrier = np.zeros(len(d), dtype=int)
     if rolls:
-        c = c.copy()
+        adjustment = np.ones(len(d)) if unit == "%" else np.zeros(len(d))
         keep = np.ones(len(d), dtype=bool)
         for day in sorted(rolls):
             i = int(d.searchsorted(np.datetime64(day)))
@@ -47,12 +49,13 @@ def _adjust(series, unit, calendar, rolls, excluded):
             if d[i] != np.datetime64(day) or not (good[i - 1] and good[i]):
                 barrier[i] = 1
             elif unit == "%":
-                c[:i] *= c[i] / c[i - 1]
+                adjustment[i] = c[i - 1] / c[i]
             else:
-                c[:i] += c[i] - c[i - 1]
+                adjustment[i] = c[i - 1] - c[i]
             if d[i] == np.datetime64(day):
                 keep[i] = False
                 clock[i] = max(0, clock[i] - 1)
+        c = c * adjustment.cumprod() if unit == "%" else c + adjustment.cumsum()
         d, c, good = d[keep], c[keep], good[keep]
         clock, barrier = np.cumsum(clock)[keep], np.cumsum(barrier)[keep]
     else:
@@ -60,7 +63,18 @@ def _adjust(series, unit, calendar, rolls, excluded):
     return d, c, good, clock, barrier
 
 
-def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=(), targets=None):
+@dataclass
+class Tape:
+    """Private arrays, including the exact close at which each outcome is observable."""
+    days: np.ndarray
+    windows: dict
+    forward: dict
+    targets: dict
+    clock: np.ndarray
+    unit: str
+
+
+def measurements(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=()):
     """Vector equivalent of moves.measure on every prefix, plus exact forward sessions.
 
     The winning row sets the move unit. One nonpositive old oil close must not turn
@@ -70,22 +84,32 @@ def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rol
     d, c, good, clock, barrier = _adjust(series, unit, calendar, rolls, excluded)
     end = np.arange(len(d))
     factor = 100.0 if unit == "bp" and series.meta.get("unit") == "%" else 1.0
+    switches = moves.switch_blocks(d, rolls) if rolls else None
 
     def change(a, b, valid):
         ok = valid & good[a] & good[b] & (barrier[a] == barrier[b])
         with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
             v = (c[b] / c[a] - 1) * 100 if unit == "%" else (c[b] - c[a]) * factor
+        if switches is not None:
+            # At a seam the same quote on two bases can differ by round-off alone.
+            flat = (switches[a] != switches[b]) & np.isclose(c[a], c[b], rtol=1e-14, atol=0)
+            v[flat] = 0
         return np.where(ok & np.isfinite(v), v, np.nan)
 
-    switches = moves.switch_blocks(d, rolls) if rolls else None
     result, trade_clock = moves.rolling(clock, loose, change, ~good, switches)
-    forward = {}
+    forward, targets = {}, {}
     for h in NEXT:
         j = np.minimum(np.searchsorted(trade_clock, trade_clock + h), len(d) - 1)
         forward[h] = change(end, j, trade_clock[j] - trade_clock == h)
-        if targets is not None:
-            targets[h] = j
-    return d, result, forward
+        targets[h] = j
+    return Tape(d, result, forward, targets, trade_clock, unit)
+
+
+def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=(), targets=None):
+    tape = measurements(series, calendar, loose, unit=unit, rolls=rolls, excluded=excluded)
+    if targets is not None:
+        targets.update(tape.targets)
+    return tape.days, tape.windows, tape.forward
 
 
 def bands(sigma):
@@ -526,6 +550,7 @@ def publish(out: Path, rows, captured, history, older, *, read=None):
                                      for h, old in zip(doc["h"], fixed or [None] * len(moves.HORIZONS)))]
         except Exception as exc:  # noqa: BLE001 - safely isolate a missing or malformed market
             failed += 1
+            lines.pop(sid, None)  # No card can point at a sheet that failed to build.
             print(f"Movers history: {key} unavailable ({type(exc).__name__})")
             doc, rank = unavailable(row)
             body = _json(doc)
@@ -542,3 +567,445 @@ def publish(out: Path, rows, captured, history, older, *, read=None):
     (out / "moves_rank.json").write_bytes(index)
     print(f"Movers history: {len(files)} files, {failed} unavailable, {total} bytes, "
           f"largest {max(map(len, files.values()), default=0)}, ranks {len(index)} in {time.monotonic() - start:.1f}s")
+    return lines
+
+
+# ---- Follow-through scanner. The same iteration issues the last card and scores historical dates. ----
+@dataclass(frozen=True)
+class Rule:
+    floor: float = 2
+    minimum: int = 30
+    share: int = 70
+    simple: bool = False  # rules 1–3 only, for the replay control
+
+
+@dataclass
+class Outcomes:
+    """By start date: move and σ. By finish date: cumulative counts for normal."""
+    move: np.ndarray
+    sigma: np.ndarray
+    total: np.ndarray
+    up: np.ndarray
+    down: np.ndarray
+
+    @classmethod
+    def at_close(cls, tape, k, *, shifted=None):
+        move = tape.forward[k]
+        sigma = move / (moves.TO_SD * tape.windows[k].base)
+        if shifted is not None:  # Replay only. Move and its contemporaneous scale travel together.
+            available = (shifted >= 0) & np.isfinite(move)
+            move = np.where(available, move[shifted], np.nan)
+            sigma = np.where(available, sigma[shifted], np.nan)
+
+        def completed(mask):
+            return np.bincount(tape.targets[k][mask], minlength=len(move)).cumsum()
+
+        return cls(move, sigma, completed(np.isfinite(move)), completed(move > 0), completed(move < 0))
+
+
+@dataclass
+class Card:
+    """Unrounded and prior-only. Actual subsequent returns are looked up separately."""
+    i: int
+    h: int
+    k: int
+    tier: str
+    direction: int
+    floor: float
+    n: int
+    hits: int
+    normal: float
+    older: int
+    recent: int
+    median: float
+    mean: float
+    gain: float | None
+    loss: float | None
+    worst: float
+    worst_i: int
+    age: int = 1
+
+
+def separate_cases(start, events, target, valid):
+    """An oldest-first selection is prefix-stable. The next start may share the boundary close."""
+    eligible = events[valid[events]]
+    keep = []
+    last = -1
+    for i, a, b in zip(eligible.tolist(), start[eligible].tolist(), target[eligible].tolist()):
+        if a >= last:
+            keep.append(i)
+            last = b
+    return np.asarray(keep, dtype=int)
+
+
+def _passes(n, wins, normal_wins, total, older, rule):
+    """All rate gates use integer counts, including exact ties at the cut-offs."""
+    if n < 10 or 100 * wins < rule.share * n:
+        return False
+    if rule.simple:
+        return True
+    if 10 * (wins * total - normal_wins * n) < n * total:
+        return False
+    if n < rule.minimum:
+        return True
+    for hits, size in ((older, n // 2), (wins - older, n - n // 2)):
+        if 5 * hits < 3 * size or hits * total <= normal_wins * size:
+            return False
+    # P[Binomial(n,p) >= wins], inclusive. Imported only by the optional scanner.
+    from scipy.special import betainc
+    return betainc(wins, n - wins + 1, normal_wins / total) <= .05
+
+
+def _sizes(outcomes, cases, direction):
+    values = direction * outcomes.sigma[cases]
+    valid = np.isfinite(values)
+    z = values[valid]
+    if not len(z):
+        return math.nan, math.nan, None, None, math.nan, -1
+    gains, losses = z[z > 0], z[z < 0]
+    worst = int(z.argmin())
+    return (float(np.median(z)), float(z.mean()), float(gains.mean()) if len(gains) else None,
+            float(losses.mean()) if len(losses) else None, float(z[worst]), int(cases[valid][worst]))
+
+
+def _thin_chance(outcomes, complete, n, t):
+    """Expected thin rows for one look under random draws from this market's prior outcomes.
+
+    Preserve flats and the empirical size distribution. Apply the size tests as well as both
+    directional share tests. Summing expectations across looks needs no independence assumption.
+    """
+    pool = np.flatnonzero(complete)
+    rng = np.random.default_rng(20261227)
+    draw = rng.choice(pool, (4096, n))
+    raw, z = outcomes.move[draw], outcomes.sigma[draw]
+    usable = np.isfinite(z).any(axis=1)
+    if not usable.any():
+        return 0.
+    raw, z = raw[usable], z[usable]
+    med, avg = np.nanmedian(z, axis=1), np.nanmean(z, axis=1)
+    count = 0
+    for sign, normal in ((1, outcomes.up[t]), (-1, outcomes.down[t])):
+        hits = np.sum(sign * raw > 0, axis=1)
+        count += np.count_nonzero((10 * hits >= 7 * n) & (10 * (hits * len(pool) - normal * n) >= n * len(pool))
+                                  & (sign * med * moves.TO_SD >= .25) & (sign * avg > 0))
+    return count / len(draw)
+
+
+def _candidates(tape, h, k, events, outcomes, rule, chance, starts):
+    """One sign at a time. Search completed endpoints, never merely past event dates."""
+    w, target = tape.windows[h], tape.targets[k]
+    valid = np.isfinite(outcomes.move)
+    large = events[np.abs(w.sigma[events]) >= 3]
+    high = separate_cases(w.start, large, target, valid)
+    enough = np.searchsorted(target[high], events, side="right") >= rule.minimum
+    use_high = (np.abs(w.sigma[events]) >= 3) & enough
+    low = high if rule.floor == 3 else separate_cases(w.start, events, target, valid)
+    for floor, cases, dates in ((3, high, events[use_high]), (rule.floor, low, events[~use_high])):
+        if len(cases) < 10 or not len(dates):
+            continue
+        n = np.searchsorted(target[cases], dates, side="right")
+        if starts is not None:
+            # Count exposure from the first look with enough cases, even if it failed the rate tests.
+            for tier, mask in (("thin", (n >= 10) & (n < rule.minimum)), ("main", n >= rule.minimum)):
+                if mask.any():
+                    day = str(tape.days[dates[mask.argmax()]])
+                    starts[tier] = min(day, starts.get(tier, day))
+        if chance is not None and dates[-1] == len(tape.days) - 1 and 10 <= n[-1] < rule.minimum:
+            chance.append(_thin_chance(outcomes, valid & (target <= dates[-1]), int(n[-1]), dates[-1]))
+        changes = outcomes.move[cases]
+        for direction, overall in ((1, outcomes.up), (-1, outcomes.down)):
+            wins = np.r_[0, np.cumsum(direction * changes > 0)]
+            ok = (n >= 10) & (100 * wins[n] >= rule.share * n)
+            # Several consecutive closes often have exactly the same completed cases.
+            sizes = {}
+            for t, count in zip(dates[ok].tolist(), n[ok].tolist()):
+                hits, older = int(wins[count]), int(wins[count // 2])
+                usual, total = int(overall[t]), int(outcomes.total[t])
+                if not _passes(count, hits, usual, total, older, rule):
+                    continue
+                if count not in sizes:
+                    sizes[count] = _sizes(outcomes, cases[:count], direction)
+                med, avg, *rest = sizes[count]
+                if rule.simple or (med * moves.TO_SD >= .25 and avg > 0):
+                    tier = "main" if count >= rule.minimum else "thin"
+                    yield Card(t, h, k, tier, direction, floor, count, hits, usual / total,
+                               older, hits - older, med, avg, *rest)
+
+
+def scan(tape, k, *, rule=Rule(), outcomes=None, chance=None, starts=None):
+    """Issue every daily card, including open ones. Repeats are determined BEFORE scoring."""
+    outcomes = outcomes or Outcomes.at_close(tape, k)
+    for h, w in tape.windows.items():
+        for sign in (1, -1):
+            events = np.flatnonzero(sign * w.sigma >= rule.floor)
+            if not len(events):
+                continue
+            previous = None
+            cards = _candidates(tape, h, k, events, outcomes, rule, chance, starts)
+            for card in sorted(cards, key=lambda c: c.i):
+                if (previous and previous.direction == card.direction and previous.tier == card.tier
+                        and tape.clock[card.i] - tape.clock[previous.i] == 1):
+                    card.age = previous.age + 1
+                yield card
+                previous = card
+
+
+@dataclass(frozen=True)
+class Result:
+    """Private scoring row. No event log is included in the public record."""
+    date: str
+    sid: str
+    group: str
+    tier: str
+    h: int
+    k: int
+    first: bool
+    continued: bool
+    hit: bool
+    normal: float
+    sigma: float
+    undone: bool
+
+
+def giveback(move, next_move, unit):
+    """Post-event diagnostic only. Rebase the next percentage change to the original start."""
+    back = next_move * (1 + move / 100 if unit == "%" else 1.)
+    return -np.sign(move) * back - .8 * abs(move) > 1e-12
+
+
+def score(sid, group, tape, card, outcomes, *, favorite=False):
+    """Score AFTER issuance. A missing endpoint cannot promote the second day to first."""
+    i = card.i
+    if not np.isfinite(outcomes.move[i]):
+        return None
+    direction, normal = card.direction, card.normal
+    if favorite:
+        direction = 1 if outcomes.up[i] >= outcomes.down[i] else -1
+        normal = max(outcomes.up[i], outcomes.down[i]) / outcomes.total[i]
+    move = tape.windows[card.h].move[i]
+    return Result(str(tape.days[i]), sid, group, card.tier, card.h, card.k, card.age == 1,
+                  bool(direction * move > 0), bool(direction * outcomes.move[i] > 0), float(normal),
+                  float(direction * outcomes.sigma[i]), bool(giveback(move, tape.forward[1][i], tape.unit)))
+
+
+def _week(day):
+    # 1 Jan of year 1 was a Monday. No split at the calendar-year boundary.
+    return (date.fromisoformat(day).toordinal() - 1) // 7
+
+
+def _intervals(weeks, draws):
+    """Sample whole active Monday–Sunday weeks, keeping every card and its own baseline together."""
+    if len(weeks) < 2 or not draws:
+        return dict(hit95=None, edge95=None, mean95=None)
+    rng = np.random.default_rng(20261227)
+    results = []
+    for offset in range(0, draws, 128):
+        indices = rng.integers(len(weeks), size=(min(128, draws - offset), len(weeks)))
+        n, hits, expected, total, scaled = weeks[indices].sum(axis=1).T
+        results.append(np.array([hits / n, (hits - expected) / n,
+                                 np.divide(total, scaled, out=np.full_like(total, np.nan), where=scaled > 0)]))
+    return {key: np.nanpercentile(samples, [2.5, 97.5]).tolist() if np.isfinite(samples).any() else None
+            for key, samples in zip(("hit95", "edge95", "mean95"), np.hstack(results))}
+
+
+def summary(rows, start, end, *, draws=2000):
+    """Matched normal is card weighted. Frequency includes idle weeks. No missing scale becomes a zero."""
+    n = len(rows)
+    by_week = {}
+    sizes = []
+    for row in rows:
+        block = by_week.setdefault(_week(row.date), [0., 0., 0., 0., 0.])
+        block[0] += 1
+        block[1] += row.hit
+        block[2] += row.normal
+        if math.isfinite(row.sigma):
+            block[3] += row.sigma
+            block[4] += 1
+            sizes.append(row.sigma)
+    weeks = np.asarray(list(by_week.values()))
+    z = np.array(sizes)
+    hits = int(weeks[:, 1].sum()) if n else 0
+    normal = float(weeks[:, 2].sum() / n) if n else None
+    span = _week(end) - _week(start) + 1
+    return dict(n=n, hits=hits, rate=hits / n if n else None, normal=normal,
+                since=min((r.date for r in rows), default=None), weeks=len(weeks), perWeek=n / span if span > 0 else 0,
+                scaled=len(z), median=float(np.median(z)) if len(z) else None, mean=float(z.mean()) if len(z) else None,
+                gain=float(z[z > 0].mean()) if (z > 0).any() else None,
+                loss=float(z[z < 0].mean()) if (z < 0).any() else None, worst=float(z.min()) if len(z) else None,
+                **_intervals(weeks, draws))
+
+
+def breakdown(rows, start, end, *, draws=2000):
+    """One tier, first issues only. Each dimension partitions the same sample."""
+    groups = sorted({r.group for r in rows})
+    for label, values, attr in (("next", (2, 5), "k"), ("move", moves.HORIZONS, "h"),
+                                ("group", groups, "group"), ("continued", (True, False), "continued")):
+        for key in values:
+            yield label, key, summary([r for r in rows if getattr(r, attr) == key], start, end, draws=draws)
+    for year in range(int(start[:4]), int(end[:4]) + 1):
+        part = [r for r in rows if r.date.startswith(str(year))]
+        yield "year", year, summary(part, max(start, f"{year}-01-01"), min(end, f"{year}-12-31"), draws=draws)
+
+
+# ---- Optional scanner output. Only aggregates and today's cards leave here. ----
+MAX_SCAN = 40_000
+SCAN_SECONDS = 240
+
+
+def _rounded(stats):
+    """Keep counts and dates exact, ratios to five places and no non-finite JSON values."""
+    return {key: [_number(x, 5) for x in value] if isinstance(value, list) else
+            _number(value, 5) if isinstance(value, float) else value for key, value in stats.items()}
+
+
+def scan_record(results, starts, asof):
+    """Rescore the actual input universe. Headlines stay readable even when the long tables are compressed."""
+    fields = ("n", "weeks", "perWeek", "hits", "normal", "scaled", "median", "mean", "gain", "loss", "worst",
+              "hit95", "edge95", "mean95")
+
+    def values(stats):
+        rounded = _rounded(stats)
+        return [rounded[f] for f in fields]
+
+    def frequent(sample):
+        return sorted(Counter(r.sid for r in sample).items(), key=lambda pair: (-pair[1], pair[0]))[:10]
+
+    table = {"fields": fields}
+    record = dict(allDays={}, tradable={}, since2010={}, tradable2010={}, kinds={}, start=starts)
+    for tier in ("main", "thin"):
+        first_day = starts.get(tier, asof)
+        daily = [r for r in results if r.tier == tier]
+        first = [r for r in daily if r.first]
+        record["allDays"][tier] = _rounded(summary(daily, first_day, asof))
+        detail = table[tier] = dict(withoutGivebacks={}, top={}, tradable2010={})
+        for key, cutoff, exclude_vol in (("all", first_day, False), ("tradable", first_day, True),
+                                         ("since2010", "2010-01-01", False),
+                                         ("tradable2010", "2010-01-01", True)):
+            subset = [r for r in first if r.date >= cutoff and (not exclude_vol or r.group != "Vol")]
+            start = max(first_day, cutoff)
+            section = record if key == "all" else record[key]
+            section[tier] = _rounded(summary(subset, start, asof))
+            # Reporting only. Never feed this next-day test back into the comparison set or today's list.
+            kept = [r for r in subset if not r.undone]
+            detail["withoutGivebacks"][key] = values(summary(kept, start, asof))
+            detail["top"][key] = dict(all=frequent(subset), withoutGivebacks=frequent(kept))
+            if key == "tradable2010":
+                for group in sorted({r.group for r in subset}):
+                    sample = [r for r in subset if r.group == group]
+                    detail[key][group] = values(summary(sample, start, asof))
+        # What the page prints above each kind of market. Volatility indices keep their own line here.
+        recent = [r for r in first if r.date >= "2010-01-01"]
+        record["kinds"][tier] = {}
+        for group in sorted({r.group for r in recent}):
+            stats = summary([r for r in recent if r.group == group], max(first_day, "2010-01-01"), asof, draws=0)
+            record["kinds"][tier][group] = {f: _rounded(stats)[f] for f in ("n", "hits", "normal", "weeks", "since")}
+        for group, key, stats in breakdown(first, first_day, asof):
+            if stats["n"]:
+                detail.setdefault(group, {})[str(key)] = values(stats)
+    # A century of year rows would otherwise crowd out the cards. Only the labelled aggregates are encoded.
+    record["breakdownGzip"] = base64.b64encode(gzip.compress(_json(table), mtime=0)).decode("ascii")
+    return record
+
+
+def _public_card(row, tape, card):
+    from scipy.special import betainc
+
+    j = moves.HORIZONS.index(card.h)
+    return dict(id=row["id"], h=card.h, k=card.k, move=row["move"][j], sigma=row["sigma"][j],
+                direction=card.direction, floor=card.floor, fallback=bool(card.floor == 2 and
+                    abs(tape.windows[card.h].sigma[card.i]) >= 3),
+                n=card.n, hits=card.hits, normal=_number(card.normal, 6), older=card.older, recent=card.recent,
+                median=_number(card.median), gain=_number(card.gain), loss=_number(card.loss),
+                worst=_number(card.worst), worstDate=str(tape.days[card.worst_i]), age=card.age,
+                p=float(betainc(card.hits, card.n - card.hits + 1, card.normal)))
+
+
+def _scan_market(row, line, captured, asof, results, starts, cards):
+    s = line.series
+    if str(s.d[-1]) > asof:  # A daytime rerun can already have a later Asian close.
+        through = int(s.d.searchsorted(np.datetime64(asof), side="right"))
+        if not through:
+            return
+        s = core.Series(s.meta, s.d[:through], s.c[:through])
+    excluded = line.doubt | line.quarantine
+    tape = measurements(s, line.calendar, line.loose, unit=row["unit"], rolls=line.rolls, excluded=excluded)
+    live = row["last"] == asof == str(tape.days[-1]) and not row.get("behind")
+    checked, chance = 0, []
+    if live:
+        # The sheet's joined history is for comparisons. The actual signal is always the
+        # edition's unrounded reading, even for a commodity with a longer front archive.
+        today = _today(row, captured, excluded)
+        for h, w in tape.windows.items():
+            move, sigma, _ = today.get(h, (None, None, None))
+            w.move[-1], w.sigma[-1] = move, sigma
+            checked += sigma is not None
+    group = {"Bonds": "Rates", "FX crosses": "FX"}.get(row["group"], row["group"])
+    for k in (2, 5):
+        outcomes = Outcomes.at_close(tape, k)
+        for card in scan(tape, k, outcomes=outcomes, chance=chance if live else None, starts=starts):
+            if live and card.i == len(tape.days) - 1:
+                cards[card.tier].append(_public_card(row, tape, card))
+            elif result := score(row["id"], group, tape, card, outcomes):
+                results.append(result)
+    if checked:
+        cards["coverage"][row["id"]] = [checked, _number(sum(chance), 6)]
+
+
+def scan_bytes(edition, lines, captured):
+    """Pure in-memory build. No raw data, histories, input metadata or source notes in the payload."""
+    asof = edition["asof"]
+    cards = dict(version=1, asof=asof, built_at=edition["built_at"], main=[], thin=[], coverage={})
+    results, starts = [], {}
+    for row in edition["rows"]:
+        if row["id"] in lines:
+            _scan_market(row, lines[row["id"]], captured[id(row)], asof, results, starts, cards)
+    cards["record"] = scan_record(results, starts, asof)
+    moves.scan_totals(cards)
+    body = _json(cards)
+    if len(body) >= MAX_SCAN and (cards["main"] or cards["thin"]):
+        # On clustered days spend the bytes on cards, not repeated field names. No rows are dropped.
+        fields = cards["cardFields"] = list((cards["main"] or cards["thin"])[0])
+        for tier in ("main", "thin"):
+            cards[tier] = [[row[field] for field in fields] for row in cards[tier]]
+        body = _json(cards)
+    if len(body) >= MAX_SCAN:
+        raise ValueError("Movers scan exceeds budget")
+    return body
+
+
+def _scan_worker(buffer, edition, lines, captured):
+    try:
+        data = scan_bytes(edition, lines, captured)
+        buffer[:len(data)] = data
+    except Exception as exc:  # noqa: BLE001 - never let an input exception echo prices to Actions
+        print(f"Movers scan unavailable ({type(exc).__name__})", flush=True)
+
+
+def publish_scan(out, edition, lines, captured):
+    """A hung or failed scanner must not touch the edition, ranks or sheets.
+
+    History runs on Linux. Fork after the input threads have joined so the private
+    arrays and object identities stay in memory. The child has no output path.
+    """
+    import multiprocessing
+
+    path = out / "moves_scan.json"
+    path.unlink(missing_ok=True)
+    start = time.monotonic()
+    ctx = multiprocessing.get_context("fork")
+    buffer = ctx.RawArray("c", MAX_SCAN)
+    worker = ctx.Process(target=_scan_worker, args=(buffer, edition, lines, captured), daemon=True)
+    worker.start()
+    try:
+        worker.join(max(0, SCAN_SECONDS - (time.monotonic() - start)))
+        if worker.is_alive() or time.monotonic() - start >= SCAN_SECONDS:
+            raise TimeoutError("Movers scan exceeded build time")
+        if worker.exitcode or not buffer.value:
+            raise ValueError("Movers scan failed")
+        path.write_bytes(buffer.value)
+        print(f"Movers scan: {len(buffer.value)} bytes in {time.monotonic() - start:.1f}s")
+    finally:
+        if worker.is_alive():
+            worker.kill()
+            worker.join()
+        worker.close()

@@ -709,6 +709,21 @@ def save(out: Path, doc, kept):
         (out / name).write_text(json.dumps(body, separators=(",", ":"), allow_nan=False))
 
 
+def scan_totals(scan):
+    """Per-market contributions let a late edition remove both the look and its chance estimate."""
+    scan["checked"] = sum(n for n, _ in scan["coverage"].values())
+    scan["looks"] = 2 * scan["checked"]
+    scan["chance"] = round(sum(expected for _, expected in scan["coverage"].values()), 4)
+
+
+def _drop_scan(out):
+    try:
+        (out / "moves_scan.json").unlink(missing_ok=True)
+    except OSError:
+        # The reader also rejects a mismatch in either edition stamp.
+        print("Movers scan could not be removed")
+
+
 def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, rolls=None):
     archive = {}
     doc, kept = build(index, rows, extra, swaps, archive=archive)
@@ -721,14 +736,24 @@ def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, roll
             if sid in archive["history"]:
                 m, d, c = archive["history"][sid]
                 archive["history"][sid] = dict(m, _rolls=dates), d, c
-        moves_history.publish(out, doc["rows"], **archive, read=feeds.fetch if extra is None else None)
+        lines = moves_history.publish(out, doc["rows"], **archive, read=feeds.fetch if extra is None else None)
     except Exception as exc:  # noqa: BLE001 - no upstream text or observations in public logs
         print(f"Movers history unavailable ({type(exc).__name__})")
+        lines = None
+    try:
+        if lines:
+            moves_history.publish_scan(out, doc, lines, archive["captured"])
+        else:
+            _drop_scan(out)
+    except Exception as exc:  # noqa: BLE001 - independently optional, even after a successful history build
+        _drop_scan(out)
+        print(f"Movers scan unavailable ({type(exc).__name__})")
     return doc
 
 
 def keep_last(out: Path):
     """After a failed build, publish the previous edition again: the table then calls itself stale."""
     out.mkdir(parents=True, exist_ok=True)
+    _drop_scan(out)
     for name in ("moves.json", "moves_kept.json"):
         (out / name).write_bytes(feeds.fetch(feeds.PUBLISHED + name))

@@ -301,3 +301,233 @@ def test_no_level_leaks_or_chain_across_horizons_even_on_a_sustained_trend(lengt
             pending.extend(links[j] - component)
         seen.update(component)
         assert len(component) < history.MIN_RANK
+
+
+def scanner_edition():
+    from seasonality import moves_sources
+    from tests.test_moves_history import _spikes
+
+    s = _spikes()
+    s.c += 874321.123456
+    s.meta["source_note"] = "private text"
+    cap = {}
+    row = moves.row("Q", "Rates", "Market Q", s, "", s.d[-1].astype(object), captured=cap)
+    edition = dict(asof=row["last"], built_at=row["last"] + "T23:45:00Z", rows=[row])
+    return edition, moves_sources.prepare([row], cap, {}, {}), cap
+
+
+def test_scan_has_only_today_and_labelled_aggregates(tmp_path):
+    edition, lines, cap = scanner_edition()
+    history.publish_scan(tmp_path, edition, lines, cap)
+    path = tmp_path / "moves_scan.json"
+    assert list(tmp_path.iterdir()) == [path]
+    assert path.stat().st_size < history.MAX_SCAN == 40_000
+    scan = json.loads(path.read_bytes())
+    assert set(scan) == {"version", "asof", "built_at", "main", "thin", "looks", "checked", "coverage", "chance", "record"}
+    assert scan["version"] == 1 and all(scan[k] == edition[k] for k in ("asof", "built_at"))
+    assert scan["checked"] == 5 and scan["looks"] == 10 and 0 < scan["chance"] < 1
+    assert len(scan["main"]) == 8 and len(scan["thin"]) == 2
+    for c in scan["main"] + scan["thin"]:
+        assert set(c) == {"id", "h", "k", "move", "sigma", "direction", "floor", "fallback", "n", "hits", "normal",
+                          "older", "recent", "median", "gain", "loss", "worst", "worstDate", "age", "p"}
+        j = moves.HORIZONS.index(c["h"])
+        assert c["move"] == edition["rows"][0]["move"][j] and c["sigma"] == edition["rows"][0]["sigma"][j]
+        assert c["worstDate"] < edition["asof"] and c["age"] == 1
+        assert c["hits"] == c["n"] == c["older"] + c["recent"] and c["direction"] == -1
+        assert c["fallback"] == (c["floor"] == 2) == (c["n"] < 30)
+        assert c["p"] == pytest.approx(c["normal"]**c["n"], rel=1e-4, abs=0)
+    record = scan["record"]
+    assert record["main"]["n"] == 0 and record["main"]["normal"] is None  # today's cards are open
+    assert record["thin"]["n"] > 0 and record["tradable2010"]["thin"]["n"] == 0
+    tables = json.loads(gzip.decompress(base64.b64decode(record["breakdownGzip"])))
+    assert set(tables) == {"fields", "main", "thin"}
+    assert tables["fields"] == ["n", "weeks", "perWeek", "hits", "normal", "scaled", "median", "mean", "gain", "loss",
+                                 "worst", "hit95", "edge95", "mean95"]
+    for group in ("next", "move", "group", "year", "continued"):
+        values = tables["thin"][group].values()
+        assert sum(v[0] for v in values) == record["thin"]["n"]
+        assert all(len(v) == len(tables["fields"]) for v in values)
+    # No underlying level, venue notes, raw cases, quote arrays or dates of a daily path, even when decoded.
+    for text in (str(scan), str(tables)):
+        assert all(k not in text for k in ("874321", "private text", "closes", "values", "events", "prices", "source"))
+    assert all(len(k) == 4 for k in tables["thin"]["year"])
+
+
+def test_scan_needs_current_unrounded_winning_reading():
+    edition, lines, cap = scanner_edition()
+    row = edition["rows"][0]
+    raw = json.loads(history.scan_bytes(edition, lines, cap))
+    # The longer tape would still trigger. A last reading that no longer matches the edition cannot issue.
+    row["sigma"][0] = 2
+    unmatched = json.loads(history.scan_bytes(edition, lines, cap))
+    assert unmatched["looks"] == 8 and not any(c["h"] == 1 for c in unmatched["main"])
+    assert unmatched["record"] == raw["record"]
+    row["behind"] = 1
+    stale = json.loads(history.scan_bytes(edition, lines, cap))
+    assert not stale["looks"] and not stale["main"] and not stale["thin"]
+    row["behind"] = 0
+    edition["asof"] = str(lines["Q"].series.d[-2])
+    early = json.loads(history.scan_bytes(edition, lines, cap))
+    assert not early["checked"] and not early["main"] and not early["thin"]
+
+
+def test_busy_edition_shares_fields_losslessly_and_can_still_drop_late_rows(tmp_path, monkeypatch):
+    ed, lines, cap = scanner_edition()
+    row = ed["rows"][0]
+    for i in range(17):
+        extra = dict(row, id=f"M{i}", name=f"Market {i}")
+        ed["rows"].append(extra)
+        lines[extra["id"]] = lines["Q"]
+        cap[id(extra)] = cap[id(row)]
+    path = tmp_path / "moves_scan.json"
+    path.write_bytes(history.scan_bytes(ed, lines, cap))
+    assert path.stat().st_size < 40_000
+    dense = json.loads(path.read_bytes())
+    fields = dense["cardFields"]
+    with monkeypatch.context() as context:
+        context.setattr(history, "MAX_SCAN", 200_000)
+        plain = history.scan_bytes(ed, lines, cap)
+        assert len(plain) > 40_000
+        full = json.loads(plain)
+    for tier in ("main", "thin"):
+        assert [dict(zip(fields, r, strict=True)) for r in dense[tier]] == full[tier]
+    assert full["record"] == dense["record"]
+    after = dict(ed, rows=ed["rows"][1:], built_at=ed["asof"] + "T23:55:00Z")
+    moves_late.drop_cards(tmp_path, ed, after)
+    late = json.loads(path.read_bytes())
+    assert late["built_at"] == after["built_at"] and late["looks"] == 170
+    for key in ("main", "thin"):
+        assert [dict(zip(fields, r, strict=True)) for r in late[key]] == [c for c in full[key] if c["id"] != "Q"]
+
+
+def test_scan_publication_is_optional_even_on_oversize_or_timeout(tmp_path, monkeypatch, capfd):
+    import time
+
+    ed, lines, captured = scanner_edition()
+    assert history.SCAN_SECONDS == 240
+    for file in ("moves.json", "moves_kept.json", "moves_rank.json", "meta.json"):
+        (tmp_path / file).write_bytes(b"unchanged")
+    path = tmp_path / "moves_scan.json"
+
+    def hang(*args):
+        time.sleep(30)
+
+    def broken(*args):
+        raise RuntimeError("private text 874321.123456")
+
+    for build, limit, seconds, exception in ((hang, 40_000, .15, TimeoutError),
+                                               (broken, 40_000, 240, ValueError),
+                                               (history.scan_bytes, 100, 240, ValueError)):
+        path.write_bytes(b"yesterday")
+        monkeypatch.setattr(history, "SCAN_SECONDS", seconds)
+        monkeypatch.setattr(history, "MAX_SCAN", limit)
+        monkeypatch.setattr(history, "scan_bytes", build)
+        start = time.monotonic()
+        with pytest.raises(exception):
+            history.publish_scan(tmp_path, ed, lines, captured)
+        assert time.monotonic() - start < 10
+        assert not path.exists() and all(f.read_bytes() == b"unchanged" for f in tmp_path.iterdir())
+    log = capfd.readouterr()
+    assert "private text" not in str(log) and "874321" not in str(log)
+
+
+def test_write_scanner_fails_after_sheet_and_edition_are_safe(tmp_path, monkeypatch, capsys):
+    index, rows = inventory()
+    options = dict(extra=lambda _: ([], [], {}), swaps=lambda *_: None)
+    seen = []
+
+    def failed(out, edition, lines, captured):
+        assert len(lines) == len(edition["rows"]) == len(captured)
+        assert json.loads((out / "moves.json").read_text()) == edition
+        assert len(json.loads((out / "moves_rank.json").read_text())["rows"]) == len(lines)
+        assert len(list((out / "moves_history").glob("*.json"))) == len(lines)
+        seen.append(True)
+        raise RuntimeError("private text 874321.123456")
+
+    monkeypatch.setattr(history, "publish_scan", failed)
+    (tmp_path / "moves_scan.json").write_bytes(b"previous edition")
+    edition = moves.write(index, rows, tmp_path, **options)
+    assert seen and json.loads((tmp_path / "moves.json").read_text()) == edition
+    assert not (tmp_path / "moves_scan.json").exists()
+    log = capsys.readouterr()
+    assert "scan unavailable" in log.out and "private text" not in str(log)
+
+
+def test_late_cards_drop_on_changed_sigma_contract_date_or_id(tmp_path):
+    ed, lines, cap = scanner_edition()
+    row = ed["rows"][0]
+    scan = json.loads(history.scan_bytes(ed, lines, cap))
+    scan["coverage"].update(keep=[2, .25])
+    for tier in ("main", "thin"):
+        scan[tier].append(dict(scan[tier][0], id="keep"))
+    keep = dict(row, id="keep", name="Kept market")
+    ed["rows"].append(keep)
+    path = tmp_path / "moves_scan.json"
+    for changed in (dict(row, sigma=[-3]*5), dict(row, id="other"), dict(row, contract="new contract"),
+                    dict(row, last="1998-01-01"), dict(row, move=[0]*5)):
+        path.write_bytes(history._json(scan))
+        after = dict(ed, rows=[changed, keep], built_at=ed["asof"] + "T23:55:00Z")
+        moves_late.drop_cards(tmp_path, ed, after)
+        got = json.loads(path.read_bytes())
+        assert got["built_at"] == after["built_at"] and got["record"] == scan["record"]
+        assert got["coverage"] == {"keep": [2, .25]} and got["looks"] == 4 and got["chance"] == .25
+        assert all([c["id"] for c in got[key]] == ["keep"] for key in ("main", "thin"))
+    for broken in (b"not json", history._json(dict(scan, built_at="wrong")), history._json(dict(scan, version=2))):
+        path.write_bytes(broken)
+        moves_late.drop_cards(tmp_path, ed, after)
+        assert not path.exists()
+
+
+def test_weekly_resampling_preserves_cross_market_clusters_and_matched_normals():
+    # Two weeks. One contains an identical pair of hits across New Year,
+    # and the other a miss. Resampling single cards would allow 1/3 and
+    # the wrong width. The weighted baseline differs in the two weeks.
+    rows = [history.Result(day, sid, "FX", "main", 1, 2, True, False, hit, normal, z, False)
+            for day, sid, hit, normal, z in [("2020-12-31", "A", True, .4, 1.),
+                                              ("2021-01-01", "B", True, .5, 3.),
+                                              ("2021-01-05", "C", False, .6, -2.)]]
+    got = history.summary(rows, "2020-12-28", "2021-01-24")
+    assert (got["weeks"], got["n"], got["hits"], got["perWeek"]) == (2, 3, 2, .75)
+    assert got["rate"] == 2/3 and got["normal"] == .5
+    assert got["hit95"] == [0, 1] and got["edge95"] == pytest.approx([-.6, .55])
+    assert got["mean95"] == [-2, 2]
+    assert (got["median"], got["mean"], got["gain"], got["loss"], got["worst"]) == (1, 2/3, 2, -2, -2)
+    one = history.summary(rows[:2], "2020-12-31", "2021-01-01")
+    assert one["weeks"] == 1 and one["loss"] is one["hit95"] is None
+
+
+def test_record_first_days_tiers_2010_and_vol_are_separate():
+    def scored(day, group="FX", tier="main", first=True):
+        return history.Result(day, "A", group, tier, 5, 5, first, True, True, .4, 1, False)
+
+    rows = [scored("2009-12-31"), scored("2010-01-01"), scored("2010-01-04", first=False),
+            scored("2010-01-05", group="Vol"), scored("2010-01-06", tier="thin")]
+    got = history.scan_record(rows, {"main": "2009-12-28", "thin": "2010-01-01"}, "2010-01-15")
+    assert got["main"]["n"] == 3 and got["allDays"]["main"]["n"] == 4
+    assert got["since2010"]["main"]["n"] == got["tradable"]["main"]["n"] == 2
+    assert got["tradable2010"]["main"]["n"] == got["tradable2010"]["thin"]["n"] == 1
+    assert got["tradable2010"]["main"]["since"] == "2010-01-01"
+    assert got["kinds"] == dict(main=dict(FX=dict(n=1, hits=1, normal=.4, weeks=1, since="2010-01-01"),
+                                          Vol=dict(n=1, hits=1, normal=.4, weeks=1, since="2010-01-05")),
+                                thin=dict(FX=dict(n=1, hits=1, normal=.4, weeks=1, since="2010-01-06")))
+
+
+def test_bad_print_reporting_never_changes_headlines_and_ranks_after_filtering():
+    rows = [history.Result("2020-02-03", sid, group, "main", 1, 2, True, False, True, .51, .5, undone)
+            for sid, group, undone in (("Z", "FX", True), ("Z", "FX", True), ("A", "Equities", False),
+                                       ("V", "Vol", False), ("B", "Rates", False))]
+    got = history.scan_record(rows, {"main": "2020-01-01"}, "2020-03-01")
+    assert got["main"]["n"] == 5 and got["tradable2010"]["main"]["n"] == 4
+    detail = json.loads(gzip.decompress(base64.b64decode(got["breakdownGzip"])))["main"]
+    assert detail["tradable2010"]["FX"][0] == 2 and "Vol" not in detail["tradable2010"]
+    assert detail["withoutGivebacks"]["all"][0] == 3 and detail["withoutGivebacks"]["tradable2010"][0] == 2
+    assert detail["top"]["tradable2010"] == dict(all=[["Z", 2], ["A", 1], ["B", 1]],
+                                                   withoutGivebacks=[["A", 1], ["B", 1]])
+
+
+@pytest.mark.parametrize("move,after,unit,undone", [
+    (10, -8 / 1.1, "%", False), (10, -8.1 / 1.1, "%", True),
+    (-10, 8 / .9, "%", False), (-10, 8.01 / .9, "%", True),
+    (20, -16.01, "bp", True), (-20, 16, "bp", False), (10, 15, "pts", False), (10, np.nan, "%", False)])
+def test_giveback_uses_the_full_event_and_original_base(move, after, unit, undone):
+    assert bool(history.giveback(move, after, unit)) is undone
