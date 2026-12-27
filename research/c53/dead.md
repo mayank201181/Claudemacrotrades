@@ -91,6 +91,8 @@ I also repeated browser scripts that had timed out on both sides. I kept their i
 | `c11_attention_browser` | Failed | Failed |
 | `analogs_render` | Stopped at diagnostic limit | Passed |
 
+The original checkout also passed the Analogs script in a later isolated run under the same 250-second limit. Its first replay hit that outside limit before it reported a result.
+
 The Flow Calendar replay in the smaller tree passed the first three views and timed out again at the fourth, the dark 1280 px layout. I then repeated that script with its original limits on the smaller tree. All four layouts passed. This remains a timing-sensitive test.
 
 The C11 replay reached Trend and waited for a hidden strip. [The test](../../tests/c11_attention_browser.cjs#L161-L171) exempts Trend from selecting the Attention pane. [Trend now supplies a label](../../site/trend.js#L806), so the [pane switcher](../../site/attention-strip.js#L416-L437) starts on the main view. For a diagnostic in memory I changed only `const tabsEnabled = tab !== 'trend';` to `const tabsEnabled = true;` in the test and passed `trend` as its only tab argument. The Trend checks passed at all three widths on both trees. That result does not certify the other tabs.
