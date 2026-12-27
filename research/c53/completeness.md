@@ -2,7 +2,11 @@
 
 Review of `42c10620dbe162e5213399573bf5bfed21ea9dc8`, fetched from `origin/main` on 27 December 2026. The [task file](../../astra_tasks/C53_repo_cleanup_tests_speed_readme_buttons_2026-12-27.md) matched the supplied SHA-256 `702bf919df71eb287aed8a4ca0d3d92fb99782d3e386474ce15fa9684b27eb45`.
 
-A later fetch at 11:51 UTC found `736ca99` on main, eight commits and 24 changed paths later. The task digest was unchanged. None of those paths overlaps a proposed PR file or the 20 targets of the Markdown patches. All three timing diffs and nine interface diffs passed `git apply --check` separately on that version. This is a compatibility check only. Browser observations, STATUS line numbers, links to source and inventory sizes still refer to the starting tree. Changes to branch names and later edits to Movers, History, input scripts, styling or STATUS are outside the snapshot.
+**All three PRs were opened as drafts.** The audit made no ready or merge request. GitHub subsequently recorded merges of [the tests](https://github.com/mayank201181/Claudemacrotrades/pull/1185) at 12:38:05 UTC and [the README](https://github.com/mayank201181/Claudemacrotrades/pull/1187) at 12:38:12 UTC on 27 December, outside this audit. The report stays a draft. No attempt was made to undo or duplicate either merge. [A separate STATUS update](https://github.com/mayank201181/Claudemacrotrades/pull/1194) is outside all three diffs.
+
+A 12:40 UTC fetch found `cdd6cb9` on main, 12 commits and 30 changed paths later. The task digest was unchanged. All six test and documentation files matched the two proposal heads exactly. On a fresh detached checkout of that version the guarded ingest test again gave 18 passes, four executable TODOs and no unexpected failures. The paragraph map, 483 local links, 74 paths and local HTML check passed again. None of the 20 targets of the Markdown patches changed. All three timing diffs and nine interface diffs passed `git apply --check` separately there.
+
+The inventory, browser observations, STATUS line numbers and links to source refer to the starting tree. Later edits to Movers, History, input scripts, styling and STATUS are outside those counts. [The weekly review was deliberately switched off](https://github.com/mayank201181/Claudemacrotrades/pull/1192) after the snapshot. Retain its scripts and record the pause in the handover.
 
 Start with [the four ingest faults](summary.md). Supporting detail is in [the cleanup review](dead.md), [speed measurements](speed.md), [the control ledger](buttons.csv) and [the proposed interface repairs](buttons.md). “Partial” means an observable limit remains, even where the proposed file is complete.
 
@@ -12,12 +16,13 @@ Start with [the four ingest faults](summary.md). Supporting detail is in [the cl
 |---|---|---|
 | Fetch main, verify checksum and read the operating instructions before work | Done | Pinned tree above. STATUS, README, AGENTS, verification and permissions reviewed, including dated pauses |
 | Report draft, new files under `research/c53/` only | Done | [#1186](https://github.com/mayank201181/Claudemacrotrades/pull/1186), `astra/c53-report` |
-| Tests draft, only new tests and synthetic fixtures | Done | [#1185](https://github.com/mayank201181/Claudemacrotrades/pull/1185), `astra/c53-tests`, one new file |
-| README draft, README and new docs only | Done | [#1187](https://github.com/mayank201181/Claudemacrotrades/pull/1187), `astra/c53-readme`, README and four new documents |
-| No deletion, move, rename, live edit or STATUS edit | Done | Explicit path staging and scope checks against the pinned tree. Four paths withheld at checkout in an isolated comparison. No existing files removed |
-| No SQL, dispatch, re-run, deployment, credential request, main or data push, ready or merge | Done | Read-only public metadata. Browser failures and incoming records use local substitutes. Only the three proposal branches were pushed |
+| Open tests draft with only new tests and synthetic fixtures | Done | [#1185](https://github.com/mayank201181/Claudemacrotrades/pull/1185), `astra/c53-tests`, one new file. Later merged outside this audit |
+| Open README draft with README and new docs only | Done | [#1187](https://github.com/mayank201181/Claudemacrotrades/pull/1187), `astra/c53-readme`, README and four new documents. Later merged outside this audit |
+| All three PRs still drafts at handover | Partial | Only #1186 remains open. GitHub records the other two as merged after the initial draft checks |
+| No deletion, move, rename, live edit or STATUS edit by the audit | Done | Explicit path staging and scope checks against the pinned tree. Four paths withheld at checkout in an isolated comparison. No existing files removed |
+| No SQL, dispatch, re-run, deployment, credential request, main or data push, ready or merge by the audit | Done | Read-only public metadata. Browser failures and incoming records use local substitutes. Only the three proposal branches were pushed |
 | Public content and scratch separation | Done | No private content, installed packages, downloaded editions, screenshots or traces in the three PRs. Names and messages in fixtures are artificial |
-| Pilot, widening, early drafts, ≤20 agents, three-hour limit | Done | Four workers including coordinator. Duplicate and stylesheet checks, one forward parser case, one page, a command and link check and the login probe preceded the larger passes. All three drafts were open before the final measurements |
+| Pilot, widening, early drafts, ≤20 agents, three-hour limit | Done | Four workers including coordinator. Duplicate and stylesheet checks, one forward parser case, one page, a command and link check and the login probe preceded the larger passes. All three drafts were opened before the final measurements |
 | Independent checks and differences | Done | Separate reviewer for the cache files, fresh browser harness for the controls, and separately implemented timed tests. See the comparisons below and in [speed.md](speed.md) |
 
 ## 1. Repository cleanup
@@ -28,7 +33,7 @@ Start with [the four ingest faults](summary.md). Supporting detail is in [the cl
 | Functions, CSS, RPC, SQL, workflows and npm or pip uses | Done | 54,721 rows in total. 46,384 function definitions, 2,770 CSS rules, 79 RPC definitions, 29 workflows and 1,762 dependency occurrences. Includes callbacks, dynamic styles and test-only routines. These are static definition counts, not deployed-object counts |
 | Size, date, suspicion, searched places, consequences, verdict, confidence | Done | [CSV](dead.csv) also includes source locations, extraction route and a search result. Limits of token matches and surviving-line dates are explained in [dead.md](dead.md) |
 | Pinned imports, private copies, manual triggers, dynamic web paths, grants, cron, shares, pauses and records | Done | Outside checks retained. No attempt to infer a running private version or remove an old migration |
-| Omission test with matched Python, Node, TypeScript and every tab | Partial | All 128 paired browser checks agreed. Full-size Python and supplementary suites are still running. The SQL exclusions apply to both copies. |
+| Omission test with matched Python, Node, TypeScript and every tab | Partial | 3,701 passes, 24 failures, 22 skips before. 3,700 passes, 29 failures, 22 skips with four caches withheld. All five extra failures and one extra browser-script timeout passed isolated repeats. 38 of 49 additional scripts passed per tree, with different failures. All 128 paired tab checks matched. SQL checks excluded by instruction. [Details and reruns](dead.md#matched-suites) |
 | Tracked mistakes, copies, nearly identical files, repeated code | Done | Investigated the root install, 36 identical blob groups, 49 near pairs and 27,235 source overlaps. No deletion proposal based solely on similarity |
 | Branches, list only | Done | 582 non-main heads. 453 linked to merged PRs, 45 closed, 52 open, 32 without a matching PR. No ref was pruned |
 | Blind review of all potential SAFE paths | Done | Four caches independently withheld. Every other path matched byte for byte. Module and cookie checks and 30 Attention tests passed on both trees |
@@ -69,16 +74,26 @@ Start with [the four ingest faults](summary.md). Supporting detail is in [the cl
 | Brief item | Result | Evidence |
 |---|---|---|
 | Walk tabs, subviews, gates and share views at 390 and 1280 px, then match to code | Done | All 31 primary entries, 12 share routes and two signed-in shortcuts. First walks had 237 and 244 checkpoints. See [route counts](#counting-controls) below |
-| Catalogue all kinds of control, one row per distinct choice | Partial | [CSV](buttons.csv) covers 584 source sites and 1,538 choices. 63 choices were found only in code. Conditional runtime values can add destinations |
-| Verify activation, a real destination, and repeat behaviour for each | Partial | 1,106 direct actions, 320 activated twice in the walks. 128 visible without activation, 50 disabled, 35 with effect unconfirmed. Additional gate checks below |
-| Internal, external and robot-blocked targets | Partial | No missing known internal target. Single HEAD per 104 unique public links. 15 responded, 89 inconclusive, 4 other destinations unseen. No confirmed 404 or 410, no explicit robots block |
-| Failure, timeout, 401, 403, 503, empty, malformed JSON and held read | Partial | Eight conditions on all 31 primary entries, 22 access rows and 14 view URLs at both widths. 35 of 275 rows with recorded requests still have a gap for a mode or width. [Counts below](#how-to-read-the-failure-columns) |
-| Clear messages, recovery and remaining Loading states | Partial | 26 initial views per width still showed Loading at 31 seconds. Trades hid it. Retry and secondary results vary by control. 135 rows marked message not checked |
-| Keyboard access and names | Partial | All 37 shortcut variants tested. 816 direct key trials by control, 804 with an event or change. 20 arrow-only and 18 unnamed rows. Remaining reachability includes focus and code checks |
+| Catalogue all kinds of control, one row per distinct choice | Partial | [CSV](buttons.csv) covers 584 source sites and 1,538 choices. 54 choices were found only in code. Conditional runtime values can add destinations |
+| Verify activation, destination and repeat behaviour for each | Partial | 1,167 direct actions, 329 activated twice in the walks. 76 visible without activation, 50 disabled, 43 with effect unconfirmed. Additional gate checks below |
+| Internal, external and robot-blocked targets | Partial | No missing known internal target. One HEAD for each of 104 distinct public links. 15 responded, 89 inconclusive, 4 other destinations unseen. No confirmed 404 or 410, no explicit robots block |
+| Failure, timeout, 401, 403, 503, empty, malformed JSON and held read | Partial | Eight conditions on all 31 primary entries, 22 access rows and 14 view URLs at both widths. All 277 rows with recorded requests have a result for every mode and width. Some results use the same handler, request family or parent view. [Counts below](#how-to-read-the-failure-columns) |
+| Clear messages, recovery and remaining Loading states | Partial | 26 initial views per width still showed Loading at 31 seconds. Trades hid it. Retry and secondary results vary by control. 89 rows marked message not checked |
+| Keyboard access and names | Partial | All 37 shortcut variants tested. 878 direct key trials by control, 866 with an event or change. 20 arrow-only and 18 unnamed rows. Remaining reachability includes focus and code checks |
 | Login, creation, name, code, incorrect credentials, no network, expiry and sign-out | Done | 246 primary gate cases, 123 per width. Six missing-key prompts per width. Extra state checks and native double clicks. Synthetic accounts only |
 | Worst first, steps, screenshots, messages and ready diffs | Done | [B1 through B9](buttons.md), 19 named screenshots held outside Git. All nine reproduced independently. Trial results and limits below |
 
-This snapshot adds targeted second visits and groups duplicate menu contexts. It supersedes the first inventory. Secondary control checks continue. No repeated link probes.
+
+### What was not done
+
+| Item | Result | Reason |
+|---|---|---|
+| Database-backed cases and proof of commit or rollback | Not done | The brief rules out SQL, including local SQLite. [The exclusions](dead.md#replay-the-omission-test) apply on both copies. The ingest tests record requested operations |
+| Confirmation of private users of a file or stored function | Not done | A Git checkout cannot observe deployed pins, copied jobs, pasted code, grants or cron. Candidates remain CHECK OUTSIDE where that matters |
+| Live authentication, real shares, private captures or external writes | Not done | All access observations are local. No credentials or production data were requested |
+| Physical-device gestures or screen-reader announcements | Not done | Both widths used Chromium. Keyboard dispatch and accessible names were inspected. A real device or assistive technology could give a different result |
+
+No requested draft or report file was omitted. The partial rows above identify checks that could not be established for every case. The nine interface diffs and three speed diffs were tried only on throwaway copies. They are proposals in Markdown.
 
 ### Counting controls
 
@@ -87,28 +102,28 @@ The [CSV](buttons.csv) uses the source location, area and choice together as the
 | Unit | Count | Interpretation |
 |---|---:|---|
 | Source locations | 584 | Creation sites, handlers for shortcuts, gate checks and routes |
-| Source locations seen in the browser | 530 | 54 conditional sites remained unseen |
-| Choices at 390 px | 1,466 | 19 seen only on the phone |
-| Choices at 1280 px | 1,456 | 9 seen only on desktop |
-| Both widths | 1,447 | Same logical choice |
-| Either width | 1,475 | Union of the two browser sets |
-| Additional code-only choices | 63 | 54 unseen sites and 9 additional variants |
-| **Total choices** | **1,538** | 296 reference one or more fault groups, including affected families |
+| Source locations seen in the browser | 534 | 50 conditional sites remained unseen |
+| Choices at 390 px | 1,466 | 2 seen only on the phone |
+| Choices at 1280 px | 1,482 | 18 seen only on desktop |
+| Both widths | 1,464 | Same logical choice |
+| Either width | 1,484 | Union of the two browser sets |
+| Additional code-only choices | 54 | 50 unseen sites and 4 additional variants |
+| **Total choices** | **1,538** | 305 reference one or more fault groups, including affected families |
 
 The inventory includes 1,033 buttons, 130 disclosures, 127 links, 72 select choices, 47 inputs, 5 forms and 30 clickable column headings. Chips and toggles are counted by their HTML element. Other rows include shortcuts, gates, rows, cells, charts, text targets and URL views.
 
 | Browser evidence | Phone | Desktop | Either | Both |
 |---|---:|---:|---:|---:|
-| Clicked, pressed or submitted | 1,074 | 999 | 1,106 | 967 |
-| Actual second activation in the walk | 306 | 263 | 320 | 249 |
-| Key sent directly | 784 | 713 | 816 | 681 |
-| Key produced an event or a visible change | 772 | 703 | 804 | 671 |
+| Clicked, pressed or submitted | 1,111 | 1,164 | 1,167 | 1,108 |
+| Actual second activation in the walk | 310 | 325 | 329 | 306 |
+| Key sent directly | 824 | 871 | 878 | 817 |
+| Key produced an event or a visible change | 812 | 859 | 866 | 805 |
 | Keyboard shortcut | 37 | 37 | 37 | 37 |
 | Gate or owner list | 22 | 22 | 22 | 22 |
 | View URL | 14 | 14 | 14 | 14 |
-| Link address inspected | 118 | 109 | 118 | 109 |
+| Link address inspected | 118 | 118 | 118 | 118 |
 
-These rows overlap. A keypress may also trigger a click. The direct keyboard line excludes checks copied from a representative row, shortcut-only entries and filling a field before submitting. Programmatic focus or a tab stop alone does not prove that Enter or Space activates the right action. The repetition check distinguishes a second activation, redraw, disabling, hiding or a still-available control. `second_press` records 167 unexercised entries. An observed change to the page does not establish that a number or external write is correct.
+These rows overlap. A keypress may also trigger a click. The direct keyboard line excludes checks copied from a representative row, shortcut-only entries and filling a field before submitting. Focus or a tab stop alone does not prove that Enter or Space activates the right action. The repetition check distinguishes a second activation, redraw, disabling, hiding or a still-available control. `second_press` records 107 unexercised entries. An observed change to the page does not establish that a number or external write is correct.
 
 **Destinations.** The external log uses one request per distinct actual public address. 106 link rows shared the 104 public URLs. 15 returned 200. Of the other 89, the proxy rejected 85 CONNECT attempts, one 403 had a transport error, two returned 503 and one 405. None explicitly identified robots or returned 404 or 410. Inconclusive checks remain unverified. The sheet uses the host and a short address hash. 4 conditional link addresses never appeared. No request was made to a fictional link, an object URL or a private share. Internal page and route matches were checked locally.
 
@@ -118,14 +133,28 @@ A gap means a mode or width says `not exercised`, `no sample` or `not run`. A co
 
 | Scope | Rows | Any gap | All eight absent | Offline | Timeout | 401 | 403 | 503 | Empty | Bad JSON | Held |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| All rows | 1,538 | 170 | 135 | 136 | 146 | 163 | 163 | 163 | 163 | 167 | 169 |
+| All rows | 1,538 | 90 | 89 | 89 | 89 | 90 | 90 | 90 | 90 | 90 | 89 |
 | Initial views | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Gates and access lists | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | View URLs | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Recorded a request | 275 | 35 | 1 | 2 | 12 | 28 | 28 | 28 | 28 | 32 | 35 |
-| Secondary reads | 169 | 35 | 1 | 2 | 12 | 28 | 28 | 28 | 28 | 32 | 35 |
+| Recorded a request | 277 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Secondary reads | 172 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-Of the secondary reads, 63 rows have direct injections for at least one scenario, 5 rely on a same-handler sample, 100 use the same request family in the same tab and one has no direct injection. The flags in `failure_scope` and individual cells identify these limits. 863 actions showed no request, 92 were judged local from code and 129 controls were not activated. Other rows cover links, gates, shortcuts, navigation and retries. Tests do not establish server-side effects, private access rights or the usability of every response.
+**How much was tried on the control itself?** The secondary group includes controls with a mix of direct and parent observations, and templates that use a sample from the same handler. 91 rows have at least one direct observation and 69 have direct observations for both widths in all eight conditions. The remaining entries use other evidence. Expand each of the 172 rows into two widths and eight conditions to see the difference.
+
+| Secondary measurement | Width and condition pairs |
+|---|---:|
+| Direct on this control | 1,176 |
+| Sample of the same handler or the same request family in the same tab | 1,573 |
+| Parent view with the relevant calls | 3 |
+| Missing | 0 |
+| **Total** | **2,752** |
+
+A single sample can give a whole row a sample label. Read the individual cells for the split. Another 2 rows are marked `parent sample, same calls` throughout and sit outside this secondary group. Across the whole inventory 922 actions showed no request, 76 were judged local from code and 84 controls were not activated. The trials do not establish server-side effects, private access rights or the usability of every response.
+
+**What is still untested?** In 89 rows there is no transport evidence in any mode. Of those, 33 were visible without activation, 50 were disabled in the fixture and six appeared only in code. Another code-only control, [Show post](../../site/posts.js#L87), has a [15-second fallback](../../site/posts.js#L9-L46) but lacks the five HTTP and content outcomes. None of these 90 rows recorded a request. Some of the other choices seen only in source have local actions or handlers with sample evidence. A conditional link could resolve differently with a real record.
+
+To check the secondary reads, the fresh-page pass attempted 33 actions in each of 16 width and fault combinations. Of 528 attempts, 491 sent the intended call. A targeted pass sent 70 of 72. The final 17 focused checks all recorded calls, including the 16 Trend refresh conditions. These numbers count attempts. The table above counts the chosen evidence per control, after repeat checks and matching. All 26 distinct missing public fixture paths were eventually served from the pinned cache.
 
 Run `python3 research/c53/control_counts.py` on the report checkout to reproduce these counts without a browser or network. The per-row diagnostics are in [buttons.csv](buttons.csv). All 496 primary tab openings reached the intended view across both widths and eight failure modes. Four Trades opens had not logged a call when first sampled. In those cells the sheet uses the follow-up pass that did record a call. That pass covered all 18 Retry-bearing views per width and condition, with reactivation where a Retry button was visible. Two empty-body dashboard checks raised an uncaught error in Countries, one per width. The empty visitor and access lists also produced errors in the separate state checks, covered by B1.
 
@@ -170,21 +199,30 @@ node "$B/button_routes.cjs" >"$C53_OUT/definitions.json"
 RUN=walk ONLY='^ok-' node "$B/button_walk.cjs"
 RUN=network ONLY='^(?!ok-)' node "$B/button_walk.cjs"
 RUN=realgates node "$B/button_gates.cjs"
+RUN=gate-extra REUSE=1 ONLY='^(allow-|logout-|revoke-403-1280|session-(ok|offline|timeout|503|bad|empty)-)' node "$B/button_gates.cjs"
 RUN=states-extra REUSE=1 BUNDLE=1 node "$B/button_states.cjs"
 RUN=keys HISTORY_FULL=1 node "$B/button_keys.cjs"
+RUN=keys-check HISTORY_FULL=1 ONLY='^attention-(390|1280)' node "$B/button_keys.cjs"
 RUN=press KBD=1 PRESS=1 HISTORY_FULL=1 ONLY='^ok-' node "$B/button_walk.cjs"
 RUN=revisit MORE=1 HISTORY_FULL=1 ONLY='^ok-' TABS='themes|attention|deepdive|questions|comparison|positioning|history|technicals|cftc|seasonality' node "$B/button_walk.cjs"
 RUN=recovery RETRY=1 REUSE=1 BUNDLE=1 ONLY='^(?!ok-)' TABS='themes|grok|youtube|podcast|substack|voices|review|questions|olderpages|comparison|deepdive|history|hybrid|vol|analogs|technicals|seasonality|trades' node "$B/button_walk.cjs"
 RUN=view-content REUSE=1 CONTENT=reselect node "$B/button_gates.cjs"
+RUN=gate-check REUSE=1 CONTENT=1 ONLY='^(content-grok-hold-390|content-history-bare-401-1280)$' node "$B/button_gates.cjs"
 RUN=reads SAMPLE=1 HISTORY_FULL=1 ONLY='^offline-390' node "$B/button_reads.cjs"
 RUN=reads-extra BATCH=1 SAMPLE=2 WIDE=1 HISTORY_FULL=1 node "$B/button_reads.cjs"
+RUN=follow MORE=1 REMAIN=1 PRESS=1 KBD=1 HISTORY_FULL=1 ONLY='^ok-' TABS='themes|movers|attention|asiaflows|countries|history|trend|hybrid|analogs|technicals|trades' node "$B/button_walk.cjs"
+RUN=focus FOCUSED=1 PRESS=1 KBD=1 ONLY='^ok-' TABS='vol|technicals|movers|podcast|substack' node "$B/button_walk.cjs"
+RUN=local FOCUSED=local PRESS=1 KBD=1 ONLY='^ok-' TABS='asiaflows|hybrid|analogs|technicals|seasonality' node "$B/button_walk.cjs"
+DETAIL=1 REUSE=1 HISTORY_FULL=1 node "$B/button_reads.cjs"
+TARGETED=1 DETAIL=1 REUSE=1 HISTORY_FULL=1 node "$B/button_reads.cjs"
+RUN=reads-more BATCH=1 WIDE=1 REFRESH=1 HISTORY_FULL=1 node "$B/button_reads.cjs"
 python3 "$B/button_links.py" >"$C53_OUT/candidates.txt"
 python3 "$B/button_sheet.py" >"$C53_OUT/buttons.csv"
 ```
 
-Populate additional public JSON files seen in `miss` arrays with `python3 "$B/snapshot.py" "$W" branch/file.json` and rerun the affected walk. The cache records pinned branch versions. Our initial phone walk had four fixture misses on three files. The expanded phone pass had 28 on 18 files, and each alternate walk missed the same one additional Technicals file. The 22 distinct files were subsequently cached. The CSV flags affected rows as fixture misses and distinguishes an observed second successful cache route from a file only added later. An issued request proves dispatch only. Fixture 404s are not site defects. Date-sensitive controls, asynchronous navigation, cached data and the time a public file first became available can change observed row counts.
+Populate additional public JSON files seen in `miss` arrays with `python3 "$B/snapshot.py" "$W" branch/file.json` and rerun the affected walk. The cache records pinned branch versions. Our initial phone walk had four fixture misses on three files. The expanded phone pass had 28 on 18 files, and each alternate walk missed the same one additional Technicals file. All 22 distinct files were later served from the cache, including the Technicals file on a second phone walk. That phone walk found another seven misses on three files. The final desktop pass served all three but found one more missing Technicals file, which was then cached. A separate desktop picker check served that last file. In total, the browser loaded all 26 distinct files from the cache on subsequent passes. The CSV flags earlier fixture failures on the affected actions. A later response for the same file does not verify each action or both layouts. An issued request proves dispatch only. Fixture 404s are not site defects. Date-sensitive controls, asynchronous navigation, cached data and the time a public file first became available can change observed row counts.
 
-The commands consolidate focused repeats for the gates and keyboard. The original passes included extra checks of restore and sign-out, and unfolding Watch before Escape. In the batched run, a visible control is exercised again for the next fault until the expected request is absent. Reselected share pages undergo the same gate only once. Fresh navigation covers index-gated routes. The sheet separates hand-picked and batched injections from same-handler, same-request-family and parent samples. A sample is never proof of another control's wording. The hold column advances browser page timers 31 seconds. Timeout is a rejected transport request. Other failure columns mean offline, 401, 403, 503, HTTP 200 with no bytes and malformed HTTP 200. A prompt response can still have progress text at an early sample. Focusability, actual key dispatch, and a witnessed event or DOM change are separate. A DOM change alone cannot prove the result correct.
+The commands consolidate focused repeats of restore, sign-out and pressing Escape on Watch. One repeat skipped dates already sampled through the same chart handler. The focused pass isolates Movers bands, Vol sorting, Technicals asset groups and in-page jumps on two feeds. A second pass isolates the multi-asset inputs, scenario filters and additional choices in Technicals. Actions from both are matched by control identifier without replacing the initial navigation. The two passes added first activations for 24 previously visible choices and updated the evidence in 40 rows. No new request type or public link was needed. The detail pass attempts 33 actions on a fresh page per width and mode, starting with search scoped to one tab. The shorter targeted pass enters selected tabs before other tabs can populate their caches. Refresh rechecks Trend, retries layout switches that failed to dispatch on the first pass and selects the last missing Technicals asset through the picker. In the batched run, a visible control is exercised again for the next fault until the expected request is absent. Reselected share pages undergo the same gate only once. Fresh navigation covers index-gated routes. The sheet separates hand-picked and batched injections from same-handler, same-request-family and parent samples. A sample cannot prove another control's wording. The secondary warning check looks for newly visible error words. An unchanged message can go undetected, and a common word can match other copy. The hold column advances browser page timers 31 seconds. Timeout is a rejected transport request. Other failure columns mean offline, 401, 403, 503, HTTP 200 with no bytes and malformed HTTP 200. A prompt response can still have progress text at an early sample. Focusability, actual key dispatch, and a witnessed event or DOM change are separate. A DOM change alone cannot prove the result correct.
 
 The address list is offline. On a new audit only, review it for public destinations and run `python3 "$B/button_links.py" --check "$C53_OUT/approved.txt"` before the last command. The local ledger skips previously checked addresses. One HEAD per unique public address, no retries or redirects. The sheet identifies an address by host and a short SHA-256 prefix. A block, timeout, service error or unsupported method does not establish a dead link.
 
@@ -272,7 +310,7 @@ For reproduction from the tests checkout, copy both scripts from the report into
 
 ## Operating guide and verification
 
-[README proposal #1187](https://github.com/mayank201181/Claudemacrotrades/pull/1187) has 120 lines. All 299 nonblank lines of the old file occur exactly once in the 102 entries of the [paragraph map](https://github.com/mayank201181/Claudemacrotrades/blob/644791486ec557dedef04e347526511f9c51ea78/docs/readme_map.md). Its evidence column identifies corrections, including News vs Themes, the public data branches and private routes, and where an archive omits an instrument. Historical measurements, installed private copies and third-party terms cannot be proved by the source tree alone. The map flags those boundaries.
+[The README in #1187](https://github.com/mayank201181/Claudemacrotrades/pull/1187) has 120 lines. All 299 nonblank lines of the old file occur exactly once in the 102 entries of the [paragraph map](https://github.com/mayank201181/Claudemacrotrades/blob/644791486ec557dedef04e347526511f9c51ea78/docs/readme_map.md). Its evidence column identifies corrections, including News vs Themes, the public data branches and private routes, and where an archive omits an instrument. Historical measurements, installed private copies and third-party terms cannot be proved by the source tree alone. The map flags those boundaries.
 
 All ten shell lines ran in an isolated setup, using the README's commands. The local server returned the exact checked-in index, setup created a working Python environment and both locked Node installs, and the four checks gave the following results.
 

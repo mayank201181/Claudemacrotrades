@@ -2,7 +2,7 @@
 
 Evidence from `42c10620dbe162e5213399573bf5bfed21ea9dc8` on 27 December 2026. This is an inventory for review only.
 
-**Four generated compiler caches are the only candidates.** They remain CHECK OUTSIDE while the broader omission comparison is under way. No live code, SQL, data or dependency is a candidate.
+**Only four generated compiler caches met the omission test.** They total 155,329 bytes. No live code, SQL, data or dependency is in that set. The result is specific to the comparison below.
 
 - The root `node_modules/` arrived in one commit, `9b93d23` (#721, 18 Dec). It accounts for 1,534 of 3,697 tracked paths and 20,156,863 bytes. There is no root package manifest. This looks like an accidental install, but it changes how tests resolve modules. On a bare checkout Node resolves jsdom 31.3.0 here. The lock under `tests/` instead specifies 26.1.0. Investigate that difference before any cleanup.
 - `site/style.css.append` looks redundant. Keep it. The layout harness in `tests/technicals/technicals_layout.py:198` reads it and appends it to a stylesheet missing its suffix.
@@ -13,13 +13,13 @@ The [inventory](dead.csv) contains **54,721 rows**. The file rows cover exactly 
 
 | Kind | Total | KEEP | CHECK OUTSIDE | SAFE | No name match |
 |---|---:|---:|---:|---:|---:|
-| Tracked file | 3,697 | 1,730 | 1,967 | 0 | 568 |
+| Tracked file | 3,697 | 1,730 | 1,963 | 4 | 568 |
 | Function, including non-RPC SQL | 46,384 | 14,813 | 31,571 | 0 | 2,831 |
 | CSS rule | 2,770 | 60 | 2,710 | 0 | 21 |
 | RPC definition | 79 | 0 | 79 | 0 | 0 |
 | Workflow | 29 | 0 | 29 | 0 | 0 |
 | Dependency occurrence | 1,762 | 1,376 | 386 | 0 | 84 |
-| **All** | **54,721** | **17,979** | **36,742** | **0** | **3,504** |
+| **All** | **54,721** | **17,979** | **36,738** | **4** | **3,504** |
 
 The [raw CSV](https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/astra/c53-report/research/c53/dead.csv) is too large for a normal GitHub preview. Filter on `kind`, `verdict` and `evidence`. A path-token count can include the other package’s same-named file. It is not a caller or a second content reference.
 
@@ -41,7 +41,68 @@ A second reviewer got the four paths without the first review's results. They re
 
 P/F/S/E means passed, failed, skipped, errors. All counts below come from the base and omission trees. The new ingest tests are a separate comparison in [completeness.md](completeness.md#run-just-the-new-tests). A failure reproduced on the reference tree remains a failure. It cannot establish a regression caused by omitting the files.
 
-The broad suite comparison is in progress. The initial Node top-level and nested checks together passed 209/209 in each tree. All 140 additional Node cases and 147 shared TypeScript checks also passed on each side. Legacy research tests have failures on the unmodified tree. Final counts and the limits of the comparison will follow.
+| Group | Before P/F/S/E | Omit four P/F/S/E | Same failures |
+|---|---:|---:|---|
+| python | 2562/5/0/0 | 2562/9/0/0 | No |
+| scripts | 185/0/0/0 | 184/1/0/0 | No |
+| prompt | 1/0/0/0 | 1/0/0/0 | Yes |
+| research.c06 | 135/1/14/0 | 135/1/14/0 | Yes |
+| research.c07 | 87/2/2/0 | 87/2/2/0 | Yes |
+| research.c15 | 132/0/0/0 | 132/0/0/0 | Yes |
+| node | 209/0/0/0 | 209/0/0/0 | Yes |
+| other | 140/0/0/0 | 140/0/0/0 | Yes |
+| archive | 99/16/6/0 | 99/16/6/0 | Yes |
+| timing | 2/0/0/0 | 2/0/0/0 | Yes |
+| ts | 147/0/0/0 | 147/0/0/0 | Yes |
+| mts | 2/0/0/0 | 2/0/0/0 | Yes |
+| **Runner totals** | **3701/24/22/0** | **3700/29/22/0** | |
+
+Separate executable checks count one script per exit, regardless of internal assertions.
+
+| Group | Before passed / ran | Omit four passed / ran | Same exits |
+|---|---:|---:|---|
+| standalone | 15 / 16 | 15 / 16 | Yes |
+| browser | 21 / 26 | 20 / 26 | No |
+| probe | 2 / 7 | 3 / 7 | No |
+
+### Reading the comparison
+
+These are the **first full runs** of each group after package setup. I kept the original outcomes even where a separate repeat passed. A browser timeout counts as a failure. As in pytest, a failing subtest contributes to the failure count while passing subtests appear separately. The summary above does not double-count passing subtests. The tests compare the checked-out files, not any installed service.
+
+**Six additional timeouts, all passing on repeat.** All 24 failures in the original runner totals recur at the same locations. The omission tree added four six-second timeouts in `tests/test_asiaflows_history_browser.py` at the two widths in both themes. Three timed out on navigation and one on a locator. Pytest counted 341 passing subtests before and 337 after. Repeating that file on the omission tree gave one pass and four passing subtests. The fifth runner difference was `test_live_path_with_no_route_fails_every_feed_fast`. It took 9.366 s against a 9 s limit. The isolated test passed on both trees. The sixth difference, in the separate browser list, was an eight-second navigation timeout in `c16_vol_browser.cjs`. All seven widths passed on the unchanged omission checkout on repeat.
+
+**Equal counts can hide different outcomes.** The 49 extra scripts gave 38 passes per tree. Vol failed only after omission on the first run. The Technicals layout probe failed only before. These are separate observations, not a matching pair of successes.
+
+**Executable checks.** The 16 stand-alone Python checks under `scripts/`, 26 JS scripts outside the TAP totals and seven extra Python probes each count by exit. These are separate from the [controlled, paired tab visits](#local-tab-test).
+
+- `test_fxopt_financepy.py` failed to import `discount_curve_flat` with FinancePy 1.1.3 on each side. In isolated directories with 1.1.2 and matching compiler dependencies, the same checks passed on both sides. No version changed in Git.
+- Both browser runs hit navigation timeouts in `analogs_render` and `nextdays_browser`. `c11_attention_browser` timed out at a click before and on navigation after. `flowcal_browser` exceeded its six-second wait for all row details at [line 113](../../tests/flowcal_browser.cjs#L113). `hybrid_render` still expects Countries immediately before Hybrid. They are now in different groups at [lines 88 and 109](../../site/index.html#L83-L109).
+- Both trees passed the A54 print check and the disposable A52 publication guard. Both failed `c05_driver_parity` at [the exact equality check](../../tests/c05_driver_parity.py#L48) against the pre-C05 parent `e800393f`. The test dates from #526. The driver has since changed, including #992. The difference remains unresolved.
+- Both `a53_mobile` runs reported no pan on a one-finger drag after a pinch. The extra Technicals layout probe passed in the omission tree. The first baseline run lacked a public indicator asset. After filling the three required asset paths from the pinned snapshot, three separate runs failed once at the five-second card check and twice at the same one-finger gesture. There is no isolated evidence here of a regression from the omission.
+- `history_mobile` initially declined an output directory with a Git ancestor. On an isolated memory filesystem outside Git, both runs then timed out at the [old selector](../../tests/history_mobile.py#L153). Historical data now lives under [Analytics](../../site/index.html#L83-L86). The local [test server](../../tests/history_mobile.py#L127) also has no SVG MIME entry.
+- `history_export` generated the workbooks on both sides. Both exceeded the test's [120-second limit](../../tests/history_export.py#L37-L39) for LibreOffice. In a separate check I omitted only conversion and the second reader from a temporary copy in memory. The original CSV and OpenPyXL assertions passed on each side, including all 96,541 XLSX cells and 69,325 CSV cells across the two cases. For a diagnostic, I allowed 420 seconds for conversion with a clean, writable headless profile. Both converted the shorter workbook but timed out before finishing the larger case.
+
+I also repeated browser scripts that had timed out on both sides. I kept their internal time limits and local inputs unchanged. The first three scripts had a five-minute ceiling each. The two Analogs repeats each had 250 seconds. A stop at the outer limit is inconclusive.
+
+| Browser replay | Before | Omit four |
+|---|---|---|
+| `nextdays_browser` | Passed | Passed |
+| `flowcal_browser` | Passed | Failed |
+| `c11_attention_browser` | Failed | Failed |
+| `analogs_render` | Stopped at diagnostic limit | Passed |
+
+The Flow Calendar replay in the smaller tree passed the first three views and timed out again at the fourth, the dark 1280 px layout. I then repeated that script with its original limits on the smaller tree. All four layouts passed. This remains a timing-sensitive test.
+
+The C11 replay reached Trend and waited for a hidden strip. [The test](../../tests/c11_attention_browser.cjs#L161-L171) exempts Trend from selecting the Attention pane. [Trend now supplies a label](../../site/trend.js#L806), so the [pane switcher](../../site/attention-strip.js#L416-L437) starts on the main view. For a diagnostic in memory I changed only `const tabsEnabled = tab !== 'trend';` to `const tabsEnabled = true;` in the test and passed `trend` as its only tab argument. The Trend checks passed at all three widths on both trees. That result does not certify the other tabs.
+
+**Decision.** The four SAFE rows passed a paired removal check. No other tracked text refers to them, the direct module tests passed, all tab comparisons matched and every new failure in the smaller tree passed a targeted repeat without restoring a file. Contention is a plausible cause for the timeouts. The trials do not prove it. Neither full run was green. The verdict is limited to local use of those four generated files on this commit. It is not a recommendation to change a dependency, the root install or a deployed copy.
+
+### What explains the failures?
+
+- **Two different calendar pins.** The main comparison used [holidays 0.110](../../.github/workflows/flowcal.yml#L32). It lacks the XPHS and XSTC calendars. A second pass put [Asia flows’ 0.111](../../.github/workflows/asiaflows.yml#L37) first on the Python path in both worktrees. The four C06 first-day checks, one C07 PSE check, two PSE cases in `tests/test_asiaflows.py`, one context build and the C17 interbank weekend check then passed on each side. These nine include passing controls. They are repeat observations, excluded from the totals.
+- **Two health tests miss the reader.** [The Flows case](../../tests/test_a68_flows_job.py#L73-L91) substitutes `get`, as does [the C07 receipt case](../../research/c07/g9/test_health.py#L146-L161). [The current checks](../../scripts/desk_health.py#L582-L610) call [`published`](../../scripts/desk_health.py#L86-L87), which uses `download`. Both tests still failed with the newer calendar. To isolate the cause, a separate process routed the published-data lookup through each test’s existing fake with `h.published = lambda url: h.get(url)`. Both cases then passed on each side. That diagnostic changes the test environment. It does not convert either original result into a pass.
+- **Older dashboard assertions.** The sixteen Node failures have identical locations in both trees. Six are in `research/c06/feeds.test.cjs`, three in `research/c06/g9_health.test.cjs`, four in `research/c06/seasonality.test.cjs` and three in `research/c07/g2/seasonality.test.cjs`. They include missing elements, edition-selection assertions and recovery cases. Treat them as unresolved. Matching a red baseline is not a clean suite.
+- **Environment.** An initial Python dependency check without Numba produced 17 collection errors. The main comparison included Numba 0.68.1 and llvmlite 0.50.0. Counts exclude the setup attempt. The suite labels follow [suites.py](suites.py). `node` covers ordinary `tests/*.test.cjs` and nested cases. The 209 passes include four nested chart checks and the contract replay with the public input file. The README command uses a top-level glob and has no contract file, hence 204 passes and one skip there. `other` covers other Node test modules and `archive` covers the remaining CJS test files. `ts` and `mts` are the shared and standalone TypeScript groups. The timing group contains the two non-database cases. Browser and standalone checks use process exits, separate from the test case totals.
 
 ### Local tab test
 
@@ -77,9 +138,9 @@ for state in full omit; do
 done
 ```
 
-The broader run used Linux, Python 3.12.14 and Node 24.22.3. Python packages included pytest 9.2.0, pandas 2.2.3, NumPy 2.3.5, SciPy 1.17.0, exchange-calendars 4.13.4, holidays 0.110, OpenPyXL 3.1.5, pypdf 6.21.4, xlrd 2.0.1, requests 2.32.3, QuantLib 1.44 and Playwright 1.62.0. The optional FinancePy 1.1.3 check uses a separate dependency directory at `$W/finance` with its own compatible SciPy, NumPy, pandas, Numba and llvmlite. Node resolves Playwright 1.66.1, the two scoped installs below, then the tracked root install. Use the same Chromium 156 browser on both sides. Set `CHROMIUM` to its executable. Both Playwright installations must be able to launch it.
+The broader run used Linux, Python 3.12.14 and Node 24.22.3. Python packages included pytest 9.2.0, pandas 2.2.3, NumPy 2.3.5, SciPy 1.17.0, exchange-calendars 4.13.4, holidays 0.110, OpenPyXL 3.1.5, pypdf 6.21.4, xlrd 2.0.1, requests 2.32.3, QuantLib 1.44 and Playwright 1.62.0. The optional FinancePy 1.1.3 check uses a separate dependency directory at `$W/finance` with SciPy 1.16.3, NumPy 2.3.5, pandas 2.3.3, Numba 0.67.0 and llvmlite 0.49.0. Node resolves Playwright 1.66.1, the two scoped installs below, then the tracked root install. Use the same Chromium 156 browser on both sides. Set `CHROMIUM` to its executable. Both Playwright installations must be able to launch it.
 
-Run the public setup in [speed.md](speed.md#replay) with the existing `$W` and `before` tree. The two render scripts that explore beyond the default view also need all JSON files from the pinned Vol and Hybrid branches. The comparison used the GitHub archives of those exact commits. Put their JSON trees under `$W/data/vol-data` and `$W/data/hybrid-data`. For the optional technicals layout probe supply the matching indicator studies and assets under `$W/data/technicals-data`. All trial output stays outside Git.
+Run the public setup in [speed.md](speed.md#replay) with the existing `$W` and `before` tree. The two render scripts that explore beyond the default view also need all JSON files from the pinned Vol and Hybrid branches. The comparison used the GitHub archives of those exact commits. Put their JSON trees under `$W/data/vol-data` and `$W/data/hybrid-data`. For the optional technicals layout probe supply the matching indicator studies and assets under `$W/data/technicals-data`. Use a scratch directory whose ancestors have no Git metadata. The mobile History test refuses to write screenshots under a Git root. All saved trial output stays outside the project.
 
 ```sh
 mkdir -p "$W/guards" "$W/public"
@@ -105,6 +166,8 @@ python3 "$R/speed_table.py" "$W" omission
 ```
 
 [suites.py](suites.py) accepts one or more group names after the scratch directory. It records each group's exit and continues even if another group fails. For reproduction, inspect nonzero exits before interpreting totals. [compare_suites.py](compare_suites.py) compares failure locations, with TAP numbers as a fallback. [speed_table.py](speed_table.py) compares the omission smoke walks with the first sweep on each unmodified browser profile. The smoke walks have the same screen sizes and inputs with no artificial network or CPU delay. Durations from them are excluded from all speed claims.
+
+For an isolated repeat, use the same command for the single affected pytest identifier or Node script from [suites.py](suites.py). Keep its local arguments and offline guard. Keep a separate log directory for repeats. The layout probe needs the three indicator assets `EURUSD.json`, `SPX.json` and `US10Y.json` as well as the study files. For the FinancePy diagnostic, put 1.1.2, Numba 0.62.1 and llvmlite 0.45.1 ahead of the original directory on `PYTHONPATH`. For the A52 publication probe, [the wrapper](publication_guard.py) expands the generated file names before staging in a disposable repository with no remotes. It leaves both source trees alone.
 
 **Boundary.** The no-SQL rule took precedence. No PostgreSQL, Deno database or SQLite test was run. The exclusions include `tests/a59_shared_fields.py`, `tests/test_a59_review_windows.py`, the third case in `tests/a59_order_timing.mjs`, the two `dash-ingest/*_db.test.ts` files, the weekly review database cases and the shell database harnesses. The weekly review prompt-only check used an inert command. The other Python and Node guards reject SQLite connections and fence normal test requests to loopback. This does not certify a deployment, a private task, a real share or a database migration. Manual comparisons requiring private charts, signed-in pages, external publishers, old captures or a release job are outside the automated test counts.
 

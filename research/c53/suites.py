@@ -81,6 +81,7 @@ if not groups or any(g.split('.')[0]=='probe' for g in groups):
         src=subprocess.check_output(['git','show','e800393f1f45baf3b0698c1cf398a48026c4781d:'+file])
         (old/file).write_bytes(src)
     for file,params in [
+            ('publication_guard',[]),
             ('c05_driver_parity',[old]),
             ('history_export',[]),
             ('history_mobile',['--output',dest/'history']),
@@ -89,7 +90,8 @@ if not groups or any(g.split('.')[0]=='probe' for g in groups):
             ('technicals/technicals_layout',['--sample',public/'technicals'])]:
         output=dest/'history'
         output.mkdir(exist_ok=True)
-        run('probe.'+Path(file).name,[sys.executable,'tests/'+file+'.py',*params],
+        script = Path(__file__).with_name(file+'.py') if file=='publication_guard' else Path('tests',file+'.py')
+        run('probe.'+Path(file).name,[sys.executable,script,*params],
             PYTHONPATH=env.get('PYTHONPATH','')+os.pathsep+str(Path.cwd()))
 if failures:
     print('Nonzero exit in',', '.join(failures))
