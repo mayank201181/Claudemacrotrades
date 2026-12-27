@@ -1,12 +1,18 @@
 """Joining a Movers row to its older private history and public daily supplements."""
-from datetime import date
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime
+from io import BytesIO
 import json
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
+from xml.etree.ElementTree import iterparse
+from zipfile import ZipFile
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pytest
 
-from seasonality import build, core, moves, moves_history, moves_sources as sources
+from scripts.freshness import VENUE
+from seasonality import build, core, moves, moves_feeds, moves_history, moves_sources as sources
 
 
 def weekdays(n=500):
@@ -280,3 +286,142 @@ def test_westmetall_earlier_years_take_three_month_prices_and_stop_at_a_missing_
     assert called == [2023, 2022, 2021]
     assert line.series.n == 502 and line.series.c[:2].tolist() == [1508.5, 1508.5]
     assert line.series.c[2:] == pytest.approx(p) and "did not load" in line.source[-1]
+
+
+# C52 public replay only. No network calls at import or under pytest, no downloaded files in the checkout.
+# Use the original Fed releases for both the H.10 noon fix and H.15 Treasury constant maturities.
+_USD = dict(EURUSD="EU", GBPUSD="UK", AUDUSD="AL", NZDUSD="NZ", USDJPY="JA", USDCAD="CA", USDCHF="SZ",
+            USDSEK="SD", USDNOK="NO", USDCNY="CH", USDHKD="HK", USDKRW="KO", USDTWD="TA", USDSGD="SI",
+            USDINR="IN", USDMYR="MA", USDTHB="TH", USDMXN="MX", USDBRL="BZ", USDZAR="SF")
+_CROSSES = {k: moves.dollar_legs(k) for k in "EURJPY EURGBP AUDJPY AUDNZD GBPJPY SGDJPY".split()}
+_INDICES = dict(SPX="GSPC", NDX="NDX", DJI="DJI", RTY="RUT", SOX="SOX", DAX="GDAXI", SX5E="STOXX50E",
+                FTSE="FTSE", N225="N225", KOSPI="KS11", TAIEX="TWII", HSI="HSI", NIFTY="NSEI", STI="STI",
+                ASX200="AXJO")
+PUBLIC_MARKETS = {
+    **{k: ("FX", "XFED", ("RXI$US" if k.endswith("USD") else "RXI") + "_N.B." + v) for k, v in _USD.items()},
+    **{k: ("FX", "XFED", " ".join(f"{leg}^{power}" for leg, power in legs.items())) for k, legs in _CROSSES.items()},
+    **{k: ("Equities", VENUE[k], "^" + v) for k, v in _INDICES.items()},
+    **{k: ("Equities", "XNYS", k) for k in ("EEM", "XLK", "XLF", "XLE")},
+    **{f"US{n}{unit}": ("Rates", "XSIF", f"RIFLGFC{unit}{n:02d}_N.B")
+       for unit, terms in (("M", (1, 3, 6)), ("Y", (1, 2, 3, 5, 7, 10, 20, 30))) for n in terms},
+    **{k: ("Commodities", "XCME", k + "=F") for k in "CL BZ NG RB HO GC SI HG PL ZW ZC ZS".split()},
+    **{k: ("Vol", "XNYS", "^" + k) for k in ("VIX", "VXN", "OVX", "VVIX")},
+}
+
+
+def _observations(rows):
+    dates, values = zip(*rows)
+    d, c = np.asarray(dates, dtype="datetime64[D]"), np.asarray(values, dtype=float)
+    if np.any(np.isnat(d)) or np.any(d[1:] <= d[:-1]) or not np.all(np.isfinite(c)):
+        raise ValueError("Invalid or duplicate public observations")
+    return d, c
+
+
+def _fed_release(release, wanted, through, fetch):
+    raw = fetch(f"https://www.federalreserve.gov/datadownload/Output.aspx?rel={release}&filetype=zip")
+    out = {}
+    with ZipFile(BytesIO(raw)) as archive, archive.open(release + "_data.xml") as xml:
+        for _, node in iterparse(xml):
+            if not node.tag.endswith("}Series"):
+                continue
+            sid = wanted.get(node.get("SERIES_NAME"))
+            if sid:
+                if sid in out:
+                    raise ValueError("Duplicate Fed series")
+                out[sid] = _observations((o.attrib["TIME_PERIOD"], o.attrib["OBS_VALUE"]) for o in node
+                                         if o.get("OBS_STATUS") == "A" and o.attrib["TIME_PERIOD"] <= through)
+            node.clear()
+    if set(out) != set(wanted.values()):
+        raise ValueError("Missing Fed series")
+    return out
+
+
+def _daily_yahoo(sid, fetch):
+    # Explicit 1900..26 Dec UTC bounds retain daily pre-1970 data. Cut on the local exchange date.
+    group, _, symbol = PUBLIC_MARKETS[sid]
+    raw = fetch(f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol)}"
+                "?period1=-2208988800&period2=1798243200&interval=1d&includeAdjustedClose=true")
+    result, = json.loads(raw)["chart"]["result"]
+    meta, fields = result["meta"], result["indicators"]
+    if meta["symbol"] != symbol or meta["dataGranularity"] != "1d":
+        raise ValueError("Wrong Yahoo symbol or frequency")
+    zone = ZoneInfo(meta["exchangeTimezoneName"])
+    values = fields["adjclose"][0]["adjclose"] if sid in moves.FUNDS else fields["quote"][0]["close"]
+    dates = (datetime.fromtimestamp(stamp, zone) for stamp in result["timestamp"])
+    # Yahoo can append the latest close twice with different timestamps. A conflicting value still fails.
+    return _observations(dict.fromkeys((d.date(), v) for d, v in zip(dates, values, strict=True)
+                                      if v is not None and d.date() <= date(2026, 12, 24) and d.weekday() < 5
+                                      and not (group == "Commodities" and d.hour >= 18)))
+
+
+def public_closes(sids=None, fetch=moves_feeds.fetch):
+    """Opt-in replay inputs, in memory. Numbers are native units, before any futures roll adjustment."""
+    ids = list(PUBLIC_MARKETS if sids is None else sids)
+    crosses = {sid: _CROSSES[sid] for sid in ids if sid in _CROSSES}
+    needed = set(ids).difference(crosses).union(*crosses.values())
+    data = {}
+    for group, release, through in (("FX", "H10", "2026-12-18"), ("Rates", "H15", "2026-12-22")):
+        wanted = {PUBLIC_MARKETS[k][2]: k for k in needed if PUBLIC_MARKETS[k][0] == group}
+        if wanted:
+            data.update(_fed_release(release, wanted, through, fetch))
+    for sid, legs in crosses.items():
+        history = {k: (dict(calendar="XFED"), *data[k]) for k in legs}
+        _, days, prices, _ = moves.basket(history, legs)
+        data[sid] = _observations(zip(days, prices, strict=True))
+    symbols = sorted(needed - data.keys())
+    with ThreadPoolExecutor(4) as pool:
+        data.update(zip(symbols, pool.map(lambda sid: _daily_yahoo(sid, fetch), symbols), strict=True))
+    return {sid + "_" + key: a for sid in ids for key, a in zip("dc", data[sid])}
+
+
+def test_public_replay_has_the_fixed_universe_and_checked_front_rules():
+    from collections import Counter
+    from seasonality import moves_rolls
+
+    assert Counter(group for group, _, _ in PUBLIC_MARKETS.values()) == dict(
+        FX=26, Equities=19, Rates=11, Commodities=12, Vol=4)
+    for sid, (group, calendar, symbol) in PUBLIC_MARKETS.items():
+        if group == "Commodities":
+            assert sid in moves_rolls.RULES and symbol == sid + "=F"
+        if group == "FX":
+            assert calendar == "XFED" and (symbol.startswith("RXI") or sid in _CROSSES)
+            assert set(_CROSSES.get(sid, {})) <= _USD.keys()
+    assert "USDCNY" in PUBLIC_MARKETS and "USDCNH" not in PUBLIC_MARKETS
+
+
+def test_public_replay_shared_noon_dates_and_fed_publication_cutoffs():
+    def fetch(url):
+        release = "H10" if "rel=H10" in url else "H15"
+        series = {"RXI$US_N.B.EU": (2, 1), "RXI_N.B.JA": (10, None)} if release == "H10" else {"RIFLGFCY10_N.B": (1, 0)}
+        rows = []
+        for name, values in series.items():
+            rows.append(f'<Series SERIES_NAME="{name}">')
+            for day, value in zip((17, 18, 21, 23), (*values, 30, 50)):
+                status = "A" if value is not None else "ND"
+                rows.append(f'<Obs TIME_PERIOD="2026-12-{day}" OBS_VALUE="{value}" OBS_STATUS="{status}"/>')
+            rows.append('</Series>')
+        raw = BytesIO()
+        with ZipFile(raw, "w") as archive:
+            archive.writestr(release + "_data.xml", '<Data xmlns="urn:fed">' + "".join(rows) + '</Data>')
+        return raw.getvalue()
+
+    data = public_closes(["EURJPY", "US10Y"], fetch)
+    assert set(data) == {"EURJPY_d", "EURJPY_c", "US10Y_d", "US10Y_c"}
+    assert data["EURJPY_d"].astype(str).tolist() == ["2026-12-17"] and data["EURJPY_c"].tolist() == [20.]
+    assert data["US10Y_c"].tolist() == [1., 0., 30.]
+
+
+def test_public_replay_adjusts_only_funds_and_rejects_monthly_or_conflicting_rows():
+    days = np.array(["2026-12-23", "2026-12-24", "2026-12-25"], dtype="datetime64[D]")
+
+    def fetch(url):
+        assert "period1=-" in url and "interval=1d" in url
+        symbol = unquote(url.split("chart/")[1].split("?")[0])
+        return yahoo(symbol, days, [3, 4, 5], plain=[-1, 2, 3])
+    data = public_closes(["EEM", "CL"], fetch)
+    assert data["EEM_c"].tolist() == [3., 4.] and data["CL_c"].tolist() == [-1., 2.]
+    repeated = public_closes(["EEM"], lambda url: yahoo("EEM", days[[0, 0]], [1, 1]))
+    assert repeated["EEM_c"].tolist() == [1.]
+    for bad in (yahoo("EEM", days, [1, 2, 3], "1mo"), yahoo("EEM", days[[0, 0]], [1, 2]), yahoo("X", days, [1, 2, 3])):
+        with pytest.raises(ValueError):
+            public_closes(["EEM"], lambda url: bad)
