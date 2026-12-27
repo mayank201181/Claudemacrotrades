@@ -37,6 +37,12 @@ def chart(merged, out):
         for r,u,v in [(a,310,474),(b,667,835)]:
             text(u,y,f'{r.gap_pct:+.2f}%' if r.gap_pct==r.gap_pct else 'n/a',17,navy,'end')
             if r.qualified:
+                # Bars share a 0–500% scale. The fixed 50% reference is
+                # the vertical marker. Negative retentions point left.
+                extent = max(-1.,min(5.,float(r.kept_tue)))*12
+                line(v-128,y-6,v-56,y-6,ice,3)
+                line(v-116,y-6,v-116+extent,y-6,green if r.hit else red,7)
+                line(v-110,y-13,v-110,y+1,navy,1.5)
                 text(v,y,f'{r.kept_tue:.0%}'+(' *' if r.linked else ''),17,
                      green if r.hit else red,'end',True)
                 lines.append(f'<circle cx="{v+18}" cy="{y-6}" r="5" fill="{green if r.hit else red}"/>')
@@ -44,7 +50,7 @@ def chart(merged, out):
                 text(v,y,'outside',15,soft,'end')
         text(875,y,{'daily':'Daily only','hour':'18:00 NY bar','EIA ICE':'ICE via EIA'}[b.measure],16,soft)
     line(30,height-72,1105,height-72)
-    text(30,height-46,'Green = retained at least 50%. Red = below 50%.  * Later linked weekend, shown but counted only once.',15,soft)
+    text(30,height-46,'Tick = 50% retained. Red = below 50%.  * Later linked weekend, excluded from the count.',15,soft)
     text(30,height-20,'D13, EIA and Yahoo Finance. The hourly bar is a proxy. ICE and NYMEX BZ can give different opens.',15,soft)
     lines.append('</g></svg>')
     out.write_text('\n'.join(lines)+'\n')
