@@ -72,7 +72,7 @@ Tuesday’s 8/9 falls to 4/8 by Wednesday as both marks and eligibility change. 
 
 ### 6. How much could move against a holder?
 
-Revised opening to Tuesday, USD/bbl with multiples of the preceding 20-session average high–low range in parentheses. Daily highs and lows include the rest of Tuesday’s session, so these are envelopes. [Paths for all report weekends and products](paths.csv) also give excursions from the prior settlement, and separate observed hourly extrema through 14:00 NY plus settlement where covered. Weekday hourly paths start at the measurement bar and avoid including pre-warning extremes from the daily bar.
+Revised opening to Tuesday, USD/bbl with multiples of the preceding 20-session average high–low range in parentheses. The daily high and low can include trades after Tuesday’s settlement. Exact intraday losses can differ in either direction. [Paths for all report weekends and products](paths.csv) also give excursions from the prior settlement, and separate observed hourly extrema through 14:00 NY plus settlement where covered. Weekday hourly paths start at the measurement bar and avoid including pre-warning extremes from the daily bar.
 
 | Monday | Gap | Tuesday kept | Adverse $ (ranges) | Favourable $ (ranges) |
 |---|---:|---:|---:|---:|
@@ -88,6 +88,8 @@ Revised opening to Tuesday, USD/bbl with multiples of the preceding 20-session a
 | 2026-08-10 | 1.47% | 436% | −1.44 (−0.30) | +5.25 (1.11) |
 | 2026-09-14 | 3.19% | 124% | −3.13 (−0.87) | +1.83 (0.51) |
 
+**Two discrepancies matter for a holder.** The 29 Jun hourly path spans −$0.61 to +$1.65, or −0.15 to +0.40 ranges. It fails the delivery compatibility check. Even the 14 Sep path that passes has an hourly low of $100.50 on Tuesday at 08:00 NY, implying −$7.45 or −2.06 ranges. The BZ daily low that Tuesday was $105.11 and LSEG ICE showed $105.10. The hourly series may have changed delivery within the day. The larger adverse move is unverified.
+
 **Rolls.** Scored paths have zero scheduled roll contribution. The [C33 calendar](https://github.com/mayank201181/Claudemacrotrades/blob/b10de2c4b4a95db5ecc7ab7349a35f8b288a5fba/research/c33/roll_days.csv) excludes switches. Heating oil also excludes month changes and the final five quoted days of each month. A hidden provider change is still possible. For the excluded 30 Nov Brent weekend the raw −$0.65 includes a −$5.22 roll, leaving +$4.57 excluding the switch. The excluded 21 Dec WTI move of +$3.09 includes −$0.27 of roll. [Seven direct pairs](excluded_rolls.csv) and [three additional ICE rank estimates](roll_checks.csv) cover 10 of 16 exclusions. The 2 Mar 2026 Brent move of +$8.92 includes an estimated +$0.39 switch, leaving +$8.53. The ICE second less first spread is a proxy for the BZ roll only when CO1 agrees with the front close on both sides of the switch. Two 2016 comparisons fail that check and four pairs are missing. No scored event crosses year-end. The prior week for 5 Jan 2009 was +24.53% through 31 Dec and +2.90% thereafter. The paths ledger splits year-crossing lead-ins.
 
 ### 7. Christmas weekend, as checked 27 Dec 2026 at 01:48 UTC
@@ -102,6 +104,8 @@ Revised opening to Tuesday, USD/bbl with multiples of the preceding 20-session a
 | Heating oil HOF27 / HOG27 | $3.1600 / $3.1708 per gal | — | — |
 
 **Verify the delivery.** The [last hour bar and the provider’s implied reference](christmas_check.csv) agree with each daily close. The February Brent quote of $90.52 at 13:39:22 NY minus the reported change of −$0.28 implies $90.80. These fields share a provider. The generic daily series still showed February while the hourly close matched March. Mixing them would start with a $2.58 discrepancy. [Verification code and replay order](price_checks.py)
+
+Two separately dated records reproduce $90.80 and $80.93. [Straits.live’s hourly record](https://raw.githubusercontent.com/jasonhjohnson/strait-of-hormuz-data/096896663dc634664acb95a917c4a22ffb64184b/data/oil.csv) names BZG27 and CLG27 at 18:52:54 UTC on 24 Dec, possibly using the same upstream feed. A [TradingView snapshot](https://raw.githubusercontent.com/rajagull/market-data/e4772b53dd960326ae54d5a995786c4d6ba92dd5/oil.json) at 20:42:51 UTC on 24 Dec confirms the prices for the [NYMEX continuous front symbols](https://raw.githubusercontent.com/rajagull/market-data/e4772b53dd960326ae54d5a995786c4d6ba92dd5/scripts/fetch_oil.py). Neither substitutes for an official exchange settlement bulletin.
 
 **Christmas Friday had no settlement.** Thursday’s benchmark is a holiday comparison outside the frozen rule. Sunday 18:00 New York is 23:00 UTC on 27 Dec, 07:00 Singapore on 28 Dec. No opening or retention outcome exists yet.
 
