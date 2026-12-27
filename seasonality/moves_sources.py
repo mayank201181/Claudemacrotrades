@@ -69,7 +69,7 @@ def _description(meta, start, stop):
 
 def _issues(line, meta, through=None):
     bad = moves.doubts(meta)
-    held = {q["date"] for q in meta.get("quarantine") or () if q.get("action") == "quarantine"}
+    held = moves.quarantined(meta)
     line.doubt.update(d for d in bad if through is None or d <= through)
     line.quarantine.update(d for d in held if through is None or d <= through)
 

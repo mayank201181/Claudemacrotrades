@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 from attention import stays_feed
 from attention.feeds import last_close
+from seasonality import moves
 
 from .calendar import get, workday
 
@@ -216,12 +217,13 @@ def _stay(v, high):
 
 
 def pace(v, h):
-    """(move over h sessions, that move in standard deviations of the ordinary day before it), as on Movers."""
-    base, end = 21 if h <= 5 else 63, len(v) - h
-    steps = [abs(v[i] - v[i - 1]) for i in range(max(1, end - base), end)]
-    usual = sum(steps) / len(steps) if len(steps) >= 15 else 0
+    """(move over h sessions, its sigma), as on Movers: against the mean absolute h-session move of the sessions up to
+    the close it starts from, one month of them for 1 and 2, three months for 5 and 10, six months for 20."""
+    base, end = moves.BASE[h], len(v) - h
+    sizes = [abs(v[i] - v[i - h]) for i in range(max(h, end - base), end)]
+    usual = sum(sizes) / len(sizes) if len(sizes) >= moves.MIN_BASE[base] else 0
     move = v[-1] - v[-1 - h]
-    return move, move / (math.sqrt(math.pi / 2) * usual * math.sqrt(h)) if usual else 0
+    return move, move / (moves.TO_SD * usual) if usual else 0
 
 
 def missed(last, now, trades=workday):
@@ -255,7 +257,7 @@ def describe(market, days, values, now, listed=(), trades=workday):
     big = max(((abs(s), h, m) for h in WINDOWS for m, s in [pace(v, h)]), default=(0, 0, 0))
     if big[0] >= 1.8:
         move = f"{big[2]:+.1f}bp" if y else f"{100 * (math.exp(big[2] / 100) - 1):+.1f}%"
-        facts.append(f"It moved {move} over {big[1]} session{'s' if big[1] > 1 else ''}, {big[0]:.1f} times its usual pace")
+        facts.append(f"It moved {move} over {big[1]} session{'s' if big[1] > 1 else ''}, a {big[0]:.1f}σ move")
         score += 2 if big[0] >= 2.5 else 1
     if listed:
         rare = next((r["plain"] for r in listed if r.get("plain")), None)

@@ -6,50 +6,19 @@ import gzip
 import json
 import math
 import time
-from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from functools import lru_cache
+from sys import float_info
 
 import numpy as np
 
-from . import core, moves
+from . import core, moves, moves_feeds as feeds
 
 LOOKBACKS = (1, 2, 5, 10, 20, None)
 NEXT = (1, 2, 5)
 MIN_RANK = 120
-
-
-@dataclass
-class Windows:
-    """Positions in the tape after removing switches. Invalid readings are NaN, never zero."""
-    start: np.ndarray
-    move: np.ndarray
-    sigma: np.ndarray
-
-
-@lru_cache(maxsize=262144)
-def _sessions(calendar, a, b):
-    return moves.sessions_between(calendar, a, b)
-
-
-def _usual(step, need):
-    """At close i include the change ending at i. The tested window has yet to begin."""
-    def rolling(values):
-        sums = np.cumsum(values)
-        sums[need:] -= sums[:-need].copy()
-        return sums
-
-    count = rolling(np.isfinite(step))
-    live = rolling(step > 1e-9)
-    # Sum each base oldest first, in the same order as measure(). Subtracting a
-    # large cumulative prefix can lose small changes, especially after a peg.
-    clean = np.nan_to_num(step)
-    total = np.zeros_like(clean)
-    for lag in range(min(need, len(step)) - 1, -1, -1):
-        total[lag:] += clean[:len(step) - lag]
-    ok = (count >= moves.MIN_BASE[need]) & (2 * live > count) & (total > 0)
-    return np.divide(total, count, out=np.full(len(step), np.nan), where=ok)
+VERSION = 2  # The unchanged v1 ranks get an optional cache of this year's round steps.
+PRECISION = .001  # moves.json and event moves are published to three decimal places
 
 
 def _adjust(series, unit, calendar, rolls, excluded):
@@ -62,12 +31,10 @@ def _adjust(series, unit, calendar, rolls, excluded):
     d, c = series.d, series.c
     if not len(d) or np.any(d[1:] <= d[:-1]):
         raise ValueError("Need ordered, unique closes")
-    days = d.astype(object)
-    gaps = np.fromiter((_sessions(calendar, a, b) for a, b in zip(days, days[1:])), int)
     good = ~np.isin(d, np.array(list(excluded), dtype="datetime64[D]"))
     if unit == "%":
         good &= c > 0
-    clock = np.r_[0, gaps]
+    clock = moves.session_clock(d, calendar)
     barrier = np.zeros(len(d), dtype=int)
     if rolls:
         c = c.copy()
@@ -102,8 +69,6 @@ def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rol
     unit = unit or series.label
     d, c, good, clock, barrier = _adjust(series, unit, calendar, rolls, excluded)
     end = np.arange(len(d))
-    sessions = np.r_[0, np.maximum(1, np.diff(clock))]
-    trade_clock = np.cumsum(sessions)
     factor = 100.0 if unit == "bp" and series.meta.get("unit") == "%" else 1.0
 
     def change(a, b, valid):
@@ -112,25 +77,9 @@ def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rol
             v = (c[b] / c[a] - 1) * 100 if unit == "%" else (c[b] - c[a]) * factor
         return np.where(ok & np.isfinite(v), v, np.nan)
 
-    step = np.abs(change(np.maximum(0, end - 1), end, end > 0))
-    if loose:
-        step /= np.sqrt(np.maximum(1, sessions))
-    usual = {n: _usual(step, n) for n in moves.MIN_BASE}
-    result = {}
-    for h in moves.HORIZONS:
-        if loose:
-            # Last print at or before the requested start, with the same grace as windows().
-            start = np.searchsorted(trade_clock, trade_clock - h, side="right") - 1
-            i = np.maximum(start, 0)
-            length = trade_clock - trade_clock[i]
-            valid = (start >= 0) & (length <= h + (2 if h >= 5 else 0))
-        else:
-            i = np.maximum(end - h, 0)
-            length = h
-            valid = (end >= h) & (clock - clock[i] <= h + int(h >= 5))
-        move = change(i, end, valid)
-        scale = moves.TO_SD * usual[moves.BASE[h]][i] * np.sqrt(length)
-        result[h] = Windows(i, move, move / scale)
+    blocked = moves.base_blocks(d, excluded) + barrier + np.cumsum(~good)
+    switches = moves.base_blocks(d, rolls) if rolls else None
+    result, trade_clock = moves.rolling(clock, loose, change, blocked, switches)
     forward = {}
     for h in NEXT:
         j = np.minimum(np.searchsorted(trade_clock, trade_clock + h), len(d) - 1)
@@ -145,6 +94,80 @@ def bands(sigma):
     z = np.asarray(sigma)
     size = np.minimum(np.abs(np.nan_to_num(z)), 5).astype(int)
     return np.where(np.isfinite(z), np.where(z < 0, 5 - size, 6 + size), -1)
+
+
+def round_step(target, tick=PRECISION):
+    """Closest round step in linear distance. On a tie prefer the smaller legal step."""
+    floor = max(PRECISION, tick)
+    power = 10.0 ** math.floor(math.log10(max(target, floor)))
+    choices = (k * power for k in (1, 2, 2.5, 5, 10))
+    return min((x for x in choices if x >= floor - 1e-12), key=lambda x: round(abs(x - target) / power, 12))
+
+
+def _valid_step(x):
+    return (type(x) in (int, float) and PRECISION <= x <= float_info.max
+            and math.isclose(x, round_step(x), rel_tol=1e-12))
+
+
+def _tick(series, unit, last):
+    """Infer the observed quote grid through year-end, converted to the move unit.
+
+    A fund's adjusted or an unrounded series need not have a coarser grid
+    than the publication precision. Never publish the underlying quote.
+    """
+    start, end = _year_bounds(last)
+    c = series.c[(series.d >= start) & (series.d < end)]
+    if len(c) < 2:
+        c = series.c[:-1]
+    if unit == "%":
+        c = c[c > 0]
+    if not len(c):
+        return PRECISION
+    tick = series.meta.get("tick_size")
+    if not isinstance(tick, (int, float)) or not math.isfinite(tick) or tick <= 0:
+        # Observe the grid on single changes, not on h-day sums. Avoid treating
+        # one isolated large change in a young issue as its minimum tick.
+        diffs = np.abs(np.diff(c))
+        diffs = diffs[diffs > 1e-9]
+        if len(diffs) < 3:
+            return PRECISION
+        tick = np.gcd.reduce(np.rint(diffs * 1e6).astype(np.int64)) / 1e6
+    if unit == "%":
+        tick *= 100 / c[-1]
+    elif unit == "bp" and series.meta.get("unit") == "%":
+        tick *= 100
+    return max(PRECISION, float(tick))
+
+
+def _year_bounds(last):
+    return np.datetime64(date(last.year - 10, 1, 1)), np.datetime64(date(last.year, 1, 1))
+
+
+def size_step(days, move, last, tick=PRECISION):
+    """Use the ten complete years to last December, even for the 1Y view.
+
+    A new listing with no prior-year windows starts from its available past.
+    The ranks file freezes that first estimate until the next January.
+    """
+    start, end = _year_bounds(last)
+    sample = np.abs(move[(days >= start) & (days < end) & np.isfinite(move)])
+    if not len(sample):
+        sample = np.abs(move[(days < np.datetime64(last)) & np.isfinite(move)])
+    target = float(np.percentile(sample, 99)) / 5 if len(sample) else 0
+    return round_step(target, tick)
+
+
+def size_bands(move, step):
+    """Mirror edges away from zero. Absorb only floating error at exact decimal ticks."""
+    x = np.asarray(move)
+    quotient = x / step
+    nearest = np.rint(quotient)
+    on_edge = (nearest != 0) & (np.abs(x - nearest * step) <= 1e-12)
+    return bands(np.where(on_edge, nearest, quotient))
+
+
+def _tails(b):
+    return ((b >= 0) & (b <= 2)) | (b >= 9)
 
 
 def percentile(past, today):
@@ -179,8 +202,17 @@ def _number(x, places=3):
     return int(y) if y.is_integer() else y
 
 
-def _summary(window, ends, forward):
-    """Days, separate times, then (median, completed, continued) for 1, 2 and 5 days."""
+def _median(values):
+    """Partition a private copy to find the central order statistics."""
+    if not len(values):
+        return None
+    lo, hi = (len(values) - 1) // 2, len(values) // 2
+    values.partition((lo, hi))
+    return _number((values[lo] + values[hi]) * .5)
+
+
+def _summary(window, ends, forward, normalized):
+    """Days, times, then median, cases, continued, median σ and σ cases per next horizon."""
     if not len(ends):
         return []
     out = [len(ends), separate(window.start, ends)]
@@ -190,42 +222,50 @@ def _summary(window, ends, forward):
         complete = np.isfinite(values)
         v = values[complete]
         same = np.count_nonzero(signs[complete] * v > 0)
-        median = None
-        if len(v):
-            # v is a private copy. Partition it in place for the two central order statistics.
-            lo, hi = (len(v) - 1) // 2, len(v) // 2
-            v.partition((lo, hi))
-            median = _number((v[lo] + v[hi]) * .5)
-        out.extend((median, len(v), int(same)))
+        z = normalized[n][ends]
+        z = z[np.isfinite(z)]
+        out.extend((_median(v), len(v), int(same), _median(z), len(z)))
     return out
 
 
-def _table(window, band, ends, forward):
+EMPTY = [0, 0, *([None, 0, 0, None, 0] * len(NEXT))]
+
+
+def _table(window, band, size, ends, forward, normalized, days):
+    def rows(groups):
+        bins = groups[ends]
+        return [_summary(window, ends[bins == k], forward, normalized) for k in range(12)]
+
     samples = np.abs(window.move[ends])
     q = [] if len(ends) < MIN_RANK else [_number(x, 4) for x in np.percentile(samples, GRID)]
-    bins = band[ends]
-    return dict(b=[_summary(window, ends[bins == k], forward) for k in range(12)], u=int(np.count_nonzero(bins < 0)),
-                a=_summary(window, ends, forward) or [0, 0, *([None, 0, 0] * 3)], q=q)
+    # Use the denominator that was known just before each historical move.
+    usual = window.base[window.start[ends]]
+    span = []
+    if np.any(np.isfinite(usual)):
+        peak = np.nanargmax(usual)
+        span = [_number(np.nanmin(usual), 6), _number(usual[peak], 6), str(days[ends[peak]])[:7]]
+    return dict(b=rows(band), s=rows(size), u=int(np.count_nonzero(band[ends] < 0)),
+                a=_summary(window, ends, forward, normalized) or EMPTY, q=q, span=span)
 
 
 def _today(row, captured, excluded):
     """The actual contract/print used by this edition, before display rounding."""
-    s, calendar, loose, _ = captured
-    raw = moves.measure(s, calendar, loose)
-    starts = moves.windows(s, calendar, loose)
+    s, calendar, loose, doubt = captured
+    bases, starts = {}, {}
+    raw = moves.measure(s, calendar, loose, excluded=doubt | moves.quarantined(s.meta), starts=starts, bases=bases)
     if row["last"] != str(s.d[-1]) or row["unit"] != s.label:
         raise ValueError("Row and captured closes disagree")
     out = {}
     for k, h in enumerate(moves.HORIZONS):
         pair = raw[h]
-        if pair and not excluded.intersection((str(s.d[starts[h][0]]), row["last"])):
+        if pair and not excluded.intersection((str(s.d[starts[h]]), row["last"])):
             move, sigma = pair
             if _number(move) == row["move"][k] and _number(sigma, 2) == row["sigma"][k]:
-                out[h] = pair
+                out[h] = move, sigma, bases[h]
     return out
 
 
-def _privacy_blocks(windows, forward, targets, stop):
+def _privacy_blocks(windows, forward, targets, tails):
     """A persistent trend can put *every* day in a tail, disclosing a daily path.
 
     Count all endpoints across all five horizons, including next moves and today's
@@ -236,8 +276,8 @@ def _privacy_blocks(windows, forward, targets, stop):
     used = np.zeros(len(forward[1]), dtype=bool)
     events = np.zeros_like(used)
     reserved = {len(used) - 1}
-    for w in windows.values():
-        tail = np.flatnonzero(np.abs(w.sigma[:stop]) >= 3)
+    for h, w in windows.items():
+        tail = tails[h]  # union of the two tails, including moves without a usual day
         events[tail] = True
         used[w.start[tail]] = True
         reserved.add(int(w.start[-1]))
@@ -260,7 +300,7 @@ def _privacy_blocks(windows, forward, targets, stop):
     return np.cumsum(split)
 
 
-def detail(row, line, captured):
+def detail(row, line, captured, *, fixed=()):
     """Build one public sheet and its small table entry, using eligible past ends only."""
     s = line.series
     if str(s.d[-1]) != row["last"]:
@@ -278,14 +318,26 @@ def detail(row, line, captured):
     price = row["unit"] == "%"
     left = dict(doubt=len(line.doubt), quarantine=len(line.quarantine), roll=s.n - len(d),
                 price=int(np.count_nonzero(s.c <= 0)) if price else 0)
-    doc = dict(version=1, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"], asof=row["last"],
+    doc = dict(version=VERSION, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"], asof=row["last"],
                first=str(days[0]), source=list(line.source), left=left, chart=line.chart,
                move=row["move"], sigma=row["sigma"], band=[], h=[])
     if line.chart and line.chart_first and line.chart_first > doc["first"]:
         doc["chartFirst"] = line.chart_first
     if line.chart and line.chart_last and line.chart_last < doc["asof"]:
         doc["chartLast"] = line.chart_last
-    block = _privacy_blocks(windows, forward, targets, stop)
+    # Today and the previous calendar year may have different vol regimes.
+    # One step per market and horizon is shared by all six lookbacks.
+    tick = _tick(s, row["unit"], last)
+    steps, groups, tails = {}, {}, {}
+    for k, (h, w) in enumerate(windows.items()):
+        cached = fixed[k] if k < len(fixed) else None
+        step = cached if _valid_step(cached) else None
+        steps[h] = step or size_step(d, w.move, last, tick)
+        band, size = bands(w.sigma), size_bands(w.move, steps[h])
+        groups[h] = band, size
+        tails[h] = np.flatnonzero(_tails(band[:stop]) | _tails(size[:stop]))
+    normalized = {h: forward[h] / (moves.TO_SD * windows[h].base) for h in NEXT}
+    block = _privacy_blocks(windows, forward, targets, tails)
     if block[-1]:
         doc["source"].append("A few event values are hidden to keep the daily series private.")
     rank = dict(first=doc["first"], last=row["last"], move=row["move"], p=[])
@@ -296,75 +348,120 @@ def detail(row, line, captured):
     # Exactly 80% must stay unflagged, even after converting two percentage changes.
     check = (np.abs(one.sigma) >= 5) & (giveback - .8 * np.abs(one.move) > 1e-12)
     for h in moves.HORIZONS:
-        current, z = today.get(h, (None, None))
+        current, z, usual = today.get(h, (None, None, None))
         doc["band"].append(int(bands(z)) if z is not None else None)
         w, tables, ranks, events = windows[h], [], [], []
-        band = bands(w.sigma)
+        band, size = groups[h]
+        current_size = int(size_bands(current, steps[h])) if current is not None else None
         eligible = np.flatnonzero(np.isfinite(w.move[:stop]))
         for start in starts:
             ends = eligible[eligible.searchsorted(start):]
             # Reuse identical tables on young contracts. Max still means all dates held.
             if not tables or tables[-1]["a"][0] != len(ends):
-                table = _table(w, band, ends, forward)
+                table = _table(w, band, size, ends, forward, normalized, days)
                 p = percentile(w.move[ends], current)
             tables.append(table)
             # A displayed 90th or 99th must actually have reached that threshold.
             ranks.append(None if p is None else math.floor(p))
-        for j in np.flatnonzero(np.abs(w.sigma[:stop]) >= 3):
+        for j in tails[h]:
             mask = block[j] != block[w.start[j]]
             after = [None if block[j] != block[targets[n][j]] else _number(forward[n][j]) for n in NEXT]
             events.append([str(days[j]), str(days[w.start[j]]), int(band[j]), None if mask else _number(w.move[j]),
-                           None if mask else _number(w.sigma[j], 2), *after, int(check[j])])
-        doc["h"].append(dict(tables=tables, events=events))
+                           None if mask else _number(w.sigma[j], 2), *after, int(check[j]), int(size[j])])
+        doc["h"].append(dict(step=steps[h], sizeBand=current_size, usual=_number(usual, 6),
+                             tables=tables, events=events))
         rank["p"].append(ranks)
     return doc, rank
 
 
 # Limits apply to the actual bytes the artifact will publish, including any base64 wrapper.
-MAX_DETAIL = 100_000
-MAX_INDEX = 150_000
-MAX_TOTAL = 12_000_000
-EPOCH = date(1970, 1, 1)
+MAX_DETAIL = 180_000
+MAX_INDEX = 200_000
+MAX_TOTAL = 25_000_000
+MAX_SECONDS = 300
 
 
 def _json(obj):
     return json.dumps(obj, separators=(",", ":"), allow_nan=False, ensure_ascii=False).encode()
 
 
-def _packed(doc, scale):
-    """Store identical next moves once per event date, even if all five horizons qualify.
+def _columns(doc):
+    """One copy of each date and its next moves. No non-event dates or quote fields.
 
-    A row starts with calendar days since the previous event (initially 1970-01-01),
-    next 1/2/5 and the print flag. Each following quartet holds horizon*12+band,
-    calendar days back to the start, move and hundredths of sigma.
+    Date columns are days since the preceding event (initially first), a bit
+    per horizon plus the check flag, and the three next moves. Event columns
+    are the pair of unrounded bands, days back, move and sigma, in date order.
     """
-    def tick(x):
-        return None if x is None else round(x * scale)
-
     by_day = {}
-    for i, h in enumerate(doc["h"]):
-        for end, start, band, move, sigma, a, b, c, check in h["events"]:
+    for i, horizon in enumerate(doc["h"]):
+        for end, start, band, move, z, a, b, c, check, size in horizon["events"]:
             day = date.fromisoformat(end)
-            if day not in by_day:
-                by_day[day] = [tick(a), tick(b), tick(c), check]
-            age = (day - date.fromisoformat(start)).days
-            by_day[day].extend((i * 12 + band, age, tick(move), None if sigma is None else round(sigma * 100)))
-    previous, packed = EPOCH, []
-    for day, values in sorted(by_day.items()):
-        packed.append([(day - previous).days, *values])
-        previous = day
-    return dict(doc, h=[dict(tables=h["tables"]) for h in doc["h"]], packed=packed, scale=scale)
+            row = by_day.setdefault(day, [check << 5, a, b, c, []])
+            row[0] |= 1 << i
+            row[4].append(((band + 1) * 12 + size, (day - date.fromisoformat(start)).days, move, z))
+    prior = date.fromisoformat(doc["first"])
+    dates, events = [], []
+    for day, (mask, a, b, c, values) in sorted(by_day.items()):
+        dates.append(((day - prior).days, mask, a, b, c))
+        events.extend(values)
+        prior = day
+    return dates, events
+
+
+def _integers(values, scale=None):
+    """Unsigned variable-length integers. Signed columns reserve zero for missing."""
+    data = bytearray()
+    for value in values:
+        n = value
+        if scale:
+            if value is None:
+                n = 0
+            else:
+                tick = round(value * scale)
+                n = 2 * tick + 1 if tick >= 0 else -2 * tick
+        while n >= 128:
+            data.append(128 | (n & 127))
+            n >>= 7
+        data.append(n)
+    return data
+
+
+def _packed(doc, dates, events, scale, zscale):
+    headers = [{k: v for k, v in h.items() if k != "events"} for h in doc["h"]]
+    header = dict(doc, h=headers, count=len(dates), scale=scale, zscale=zscale)
+    data = bytearray(_json(header) + b"\n")
+    if dates:
+        delta, mask, a, b, c = zip(*dates)
+        band, age, move, z = zip(*events)
+        data.extend(_integers(delta))
+        data.extend(mask)
+        for column in (a, b, c):
+            data.extend(_integers(column, scale))
+        data.extend(band)
+        data.extend(_integers(age))
+        data.extend(_integers(move, scale))
+        data.extend(_integers(z, zscale))
+    return data
 
 
 def encode(doc):
-    """JSON for short histories. Compress only derived data, never the private tape."""
+    """Short sheets are plain JSON. Long ones store only the same derived fields.
+
+    For exceptionally large sheets only the event readings are rounded, at
+    most to tenths and never past a band step. Band membership and all
+    summaries are unchanged. The reader displays the stored precision.
+    """
     raw = _json(doc)
     if len(raw) <= 26_000:
         return raw
-    for scale in (1000, 100):
-        packed = _json(_packed(doc, scale))
+    dates, events = _columns(doc)
+    step = min(h["step"] for h in doc["h"])
+    for scale, zscale in ((1000, 100), (100, 100), (100, 10), (10, 100), (10, 10), (1000, 10)):
+        if step * scale < 1:
+            continue
+        packed = _packed(doc, dates, events, scale, zscale)
         zipped = gzip.compress(packed, compresslevel=6, mtime=0)
-        body = _json(dict(version=1, id=doc["id"], asof=doc["asof"], gzip=base64.b64encode(zipped).decode("ascii")))
+        body = _json(dict(version=VERSION, id=doc["id"], asof=doc["asof"], gzip=base64.b64encode(zipped).decode("ascii")))
         if len(body) <= MAX_DETAIL:
             return body
     raise ValueError("History detail exceeds publication budget")
@@ -373,34 +470,61 @@ def encode(doc):
 def unavailable(row):
     """A failed history never removes a row or leaves a stale percentile behind."""
     first = row["last"]
-    empty = dict(b=[[] for _ in range(12)], u=0, a=[0, 0, *([None, 0, 0] * 3)], q=[])
-    doc = dict(version=1, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"],
+    empty = dict(b=[[] for _ in range(12)], s=[[] for _ in range(12)], u=0, a=EMPTY, q=[], span=[])
+    doc = dict(version=VERSION, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"],
                first=first, asof=first, unavailable=True, source=["History is unavailable for this close."],
                left=dict(doubt=0, quarantine=0, roll=0, price=0), chart=None,
                move=row["move"], sigma=row["sigma"], band=[None] * len(moves.HORIZONS),
-               h=[dict(tables=[empty] * len(LOOKBACKS), events=[]) for _ in moves.HORIZONS])
+               h=[dict(step=None, sizeBand=None, usual=None, tables=[empty] * len(LOOKBACKS), events=[]) for _ in moves.HORIZONS])
     return doc, dict(first=first, last=first, move=row["move"], p=[[None] * len(LOOKBACKS) for _ in moves.HORIZONS])
 
 
-def publish(out: Path, rows, captured, history, older):
+def _previous_steps(out, read):
+    """Recover annual steps separately from ranks. Late rows can lose a rank but keep their step."""
+    def local():
+        return (out / "moves_rank.json").read_bytes()
+
+    def published():
+        return read(feeds.PUBLISHED + "moves_rank.json", timeout=8, waits=(0, 1))
+
+    for load in (published, local) if read else (local,):
+        try:
+            index = json.loads(load())
+            if index.get("version") == 1 and isinstance(index.get("steps"), dict):
+                return index["steps"]
+        except (*feeds.FAILED, AttributeError):
+            continue
+    return {}
+
+
+def publish(out: Path, rows, captured, history, older, *, read=None):
     """Build and size-check the entire supplement in memory. Publish the index last."""
     from . import moves_sources
     from .build import slug
 
     start = time.monotonic()
     lines = moves_sources.prepare(rows, captured, history, older)
-    files, ranks = {}, {}
+    prior = _previous_steps(out, read)
+    files, ranks, steps = {}, {}, {}
     failed = 0
     for row in rows:
         sid = row["id"]
         key = slug(sid)
         if key in files or not key or sid in ranks:
             raise ValueError("Ambiguous Movers id")
+        if time.monotonic() - start > MAX_SECONDS - 5:
+            raise TimeoutError("Movers supplement exceeded build time")
+        anchor = [row["last"][:4], row["unit"]]
+        previous = prior.get(sid)
+        fixed = []
+        if isinstance(previous, list) and previous[:2] == anchor and len(previous) == 2 + len(moves.HORIZONS):
+            fixed = [x if _valid_step(x) else None for x in previous[2:]]
+            steps[sid] = [*anchor, *fixed]
         try:
-            if time.monotonic() - start > 175:
-                raise TimeoutError
-            doc, rank = detail(row, lines[sid], captured[id(row)])
+            doc, rank = detail(row, lines[sid], captured[id(row)], fixed=fixed)
             body = encode(doc)
+            steps[sid] = [*anchor, *(h["step"] if h["tables"][-1]["a"][0] else old
+                                     for h, old in zip(doc["h"], fixed or [None] * len(moves.HORIZONS)))]
         except Exception as exc:  # noqa: BLE001 - safely isolate a missing or malformed market
             failed += 1
             print(f"Movers history: {key} unavailable ({type(exc).__name__})")
@@ -408,7 +532,7 @@ def publish(out: Path, rows, captured, history, older):
             body = _json(doc)
         files[key] = body
         ranks[sid] = dict(rank, slug=key)
-    index = _json(dict(version=1, rows=ranks))
+    index = _json(dict(version=1, rows=ranks, steps=steps))
     total = len(index) + sum(map(len, files.values()))
     if len(index) >= MAX_INDEX or total > MAX_TOTAL or any(len(b) > MAX_DETAIL for b in files.values()):
         raise ValueError("Movers publication exceeds budget")
@@ -417,4 +541,5 @@ def publish(out: Path, rows, captured, history, older):
     for key, data in files.items():
         (directory / f"{key}.json").write_bytes(data)
     (out / "moves_rank.json").write_bytes(index)
-    print(f"Movers history: {len(files)} files, {failed} unavailable, {total} bytes in {time.monotonic() - start:.1f}s")
+    print(f"Movers history: {len(files)} files, {failed} unavailable, {total} bytes, "
+          f"largest {max(map(len, files.values()), default=0)}, ranks {len(index)} in {time.monotonic() - start:.1f}s")

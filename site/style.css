@@ -1370,6 +1370,9 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .mv-sheet { width: min(790px,calc(100% - 2rem)); padding-top: 0; overflow-wrap: anywhere; }
 .mv-sheet .tc-heading { position: sticky; top: 0; z-index: 1; background: var(--panel); padding: 1rem 0 .55rem; margin: 0; }
 .mv-sheet h2 { font: 650 1.25rem/1.25 var(--sans); }
+.mv-sheet h3 { margin: 1rem 0 .45rem; font: 650 1rem/1.35 var(--sans); }
+.mv-usual { margin: 1rem 0 .6rem; padding: .65rem .8rem; border-left: 3px solid var(--accent);
+  background: var(--panel-2); font-size: .95rem; line-height: 1.5; }
 .mv-summary { margin: 0 0 .2rem; font-size: 1.05rem; }
 .mv-info { color: var(--muted); }
 .mv-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: .85rem 0 .55rem; gap: .4rem .75rem; }
@@ -1386,6 +1389,7 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .mv-bands .mv-fraction { background: linear-gradient(var(--muted),var(--muted)) right .5rem bottom 2px / var(--fraction,0) 2px no-repeat; }
 .mv-sheet .mv-inset { padding: 0; }
 .mv-bands .mv-current { background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); font-weight: 650; }
+.mv-bands .mv-current > th { padding-left: .5rem; }
 .mv-bands .mv-current small { display: block; color: var(--accent); font-weight: 650; }
 .mv-more { cursor: pointer; }
 .mv-more:hover { background: var(--panel-2); }
@@ -1397,6 +1401,10 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .mv-events { background: var(--panel-2); padding: .45rem; }
 .mv-events p { text-align: left; margin: .12rem 0; }
 .mv-events .mv-dates th:first-child { width: 26%; }
+.mv-events .mv-show-more { margin: .5rem auto .15rem; min-height: 36px; width: 100%; font-size: .85rem; }
+.mv-bands.mv-size > thead th:first-child { width: 24%; }
+.mv-size > tbody > tr > th { line-height: 1.3; }
+.mv-size > tbody > tr > th, .mv-size > tbody > tr > th button { text-wrap: balance; }
 .mv-dates tbody { background: var(--panel); }
 .mv-dates small { display: block; font-size: .9em; }
 .mv-dates button { text-decoration: underline; text-underline-offset: 2px; }
@@ -1407,6 +1415,12 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
   .mv-controls { flex-direction: column; align-items: stretch; }
   .mv-controls .mv-look > span { min-width: 4.5rem; }
   .mv-controls .seg { flex: 1; }
+  .mv-controls [aria-label="Next move"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mv-controls [aria-label="Next move"]:has(button:last-child:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+  .mv-sheet h3, .mv-usual { font-size: .9rem; }
+  .mv-bands.mv-size > thead th:first-child { width: 21%; }
+  .mv-bands > thead th:nth-child(2), .mv-bands > thead th:nth-child(4) { width: 11.5%; }
+  .mv-bands > thead th:nth-child(3) { width: 12.5%; }
   .mv-look .seg button { padding-inline: .45rem; }
   .mv-sheet table { font-size: clamp(10.5px, 3.03vw, 13px); line-height: 1.35; }
   .mv-sheet th, .mv-sheet td { padding-inline: .2rem; }

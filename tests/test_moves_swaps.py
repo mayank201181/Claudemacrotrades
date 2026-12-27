@@ -74,6 +74,25 @@ def test_a_recent_day_that_cannot_be_read_stops_the_read_and_an_old_one_does_not
     assert moves_swaps.rates(["USD5YSOFR"], now, full, report)["USD5YSOFR"][1]["2026-12-22"] == 397
 
 
+def test_extra_months_keep_report_order_and_an_older_failure_cannot_erase_the_close(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import timedelta
+
+    assert moves_swaps.REPORTS * 5 // 7 > moves.WARMUP
+    days = [MONDAY + timedelta(days=i) for i in range(moves_swaps.REPORTS)]
+    monkeypatch.setattr(moves_swaps, "ProcessPoolExecutor", lambda n, **kwargs: ThreadPoolExecutor(n))
+
+    def read(day):
+        if day == days[0]:
+            raise OSError("older report offline")
+        return day
+
+    monkeypatch.setattr(moves_swaps, "full_day", read)
+    assert moves_swaps.full_days(days) == [None, *days[1:]]
+    with pytest.raises(OSError):
+        moves_swaps.full_days(days[:moves_swaps.REQUIRED])
+
+
 def test_a_block_reported_many_times_has_one_vote():
     block = [(SOFR, "2026-12-21", "21T20:15", 385, "TWEM")] * 5
     found, _ = read(2026, 12, 22, 23, 26, trades=TRADES | {MONDAY: TRADES[MONDAY] + block})
@@ -84,9 +103,11 @@ def test_a_block_reported_many_times_has_one_vote():
 def test_the_rates_replace_historys_and_the_spread_follows():
     days = ["2026-12-17", "2026-12-18"]
     disputed = dict(verdicts=dict(groups=[1]))
+    withheld = [dict(date="2026-12-16", action="quarantine")]
     history = {"USD5YSOFR": (dict(unit="bp", accuracy=disputed), days, [310.0, 389.0]),
                "EURUSD": (dict(unit="price"), days, [1.1, 1.2]),
-               "CRV_US_GOV_5Y": (dict(unit="%", calendar="UST", accuracy=disputed), [*days, "2026-12-21"], [4.1, 4.1, 4.2]),
+               "CRV_US_GOV_5Y": (dict(unit="%", calendar="UST", accuracy=disputed, quarantine=withheld),
+                                 [*days, "2026-12-21"], [4.1, 4.1, 4.2]),
                "USD5YSPREAD": (dict(unit="bp"), days, [-100.0, -21.0])}
     asked = []
 
@@ -104,6 +125,7 @@ def test_the_rates_replace_historys_and_the_spread_follows():
     meta, *closes = history["USD5YSPREAD"]
     assert closes == [["2026-12-18", "2026-12-21"], [pytest.approx(-20.5), pytest.approx(-29)]]     # no par yield later
     assert meta["accuracy"] is disputed and meta["calendar"] == "UST" and history["EURUSD"][1] == days
+    assert moves.quarantined(meta) == {"2026-12-16"}
 
 
 def test_every_swap_on_the_page_has_a_contract_and_nothing_else_does():

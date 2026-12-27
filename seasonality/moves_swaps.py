@@ -19,7 +19,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 
-REPORTS = 140           # full reports: the 84 sessions of the 20-day move and its usual day, with room for holidays
+REPORTS = 300           # calendar days for 166 sessions, holidays and less frequent prints
+REQUIRED = 140          # an outage in the extra history must not lose the existing report window
 RECENT = timedelta(days=3)              # a report missing from these days is read from the small files instead
 CLOSE = time(17)        # local. A session counts as over from here
 TAPE = dict(US="USDSOFR", EU="EURESTR", UK="GBPSONIA", JP="JPYTONA", KR="KRWCD91D", IN="INRMIBOR", AU="AUDBBSW6M",
@@ -68,9 +69,17 @@ def full_day(day):
     return parse(day, lambda path: path.write_bytes(raw))
 
 
+def _earlier(day):
+    try:
+        return full_day(day)
+    except Exception:  # noqa: BLE001 - an older missing report consumes its session, never invent a print
+        return None
+
+
 def full_days(days):
     with ProcessPoolExecutor(4, mp_context=get_context("spawn")) as pool:
-        return list(pool.map(full_day, days))
+        recent = list(pool.map(full_day, days[-REQUIRED:]))
+        return [*pool.map(_earlier, days[:-REQUIRED]), *recent]
 
 
 def part_day(day):
@@ -134,6 +143,6 @@ def replace(history, ids, read=rates):
         meta, days, closes = history["CRV_US_GOV_5Y"]
         par = {str(d): c * (1 if meta.get("unit") == "bp" else 100) for d, c in zip(days, closes)}
         swap = dict(zip(*history["USD5YSOFR"][1:]))
-        # The par yield's own disputed days travel with the spread.
+        # A gap where the par yield was withheld must also block the spread's base.
         rate("USD5YSPREAD", meta.get("calendar", ""), {d: swap[d] - par[d] for d in swap if d in par},
-             accuracy=meta.get("accuracy"))
+             accuracy=meta.get("accuracy"), quarantine=meta.get("quarantine"))

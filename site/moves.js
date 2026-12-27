@@ -1,4 +1,4 @@
-/* Macro Desk — Movers tab (22 Dec 2026, owner's ask; a view of Attention until 25 Dec). Which markets moved most against their own usual day,
+/* Macro Desk — Movers tab (22 Dec 2026, owner's ask; a view of Attention until 25 Dec). Which markets moved most against their own usual move,
    over 1, 2, 5, 10 and 20 sessions. seasonality/moves.py builds moves.json inside the History job (seasonality-data
    branch, moves and dates only); this file reads, sorts and draws it. A market whose last close is older than the
    edition's says so on its row. app.js calls MacroDeskMoves.tab(el, deps). */
@@ -29,8 +29,12 @@
   const signed = (v, d) => (Number(v.toFixed(d)) > 0 ? '+' : '') + (Number(v.toFixed(d)) === 0 ? (0).toFixed(d) : v.toFixed(d));
   const sigma = v => fin(v) ? signed(v, 1) + 'σ' : '—';
   const big = v => fin(v) && Number(Math.abs(v).toFixed(1)) >= 2;      // whatever the table prints as 2.0
-  const move = (v, unit) => !fin(v) ? '' : unit === '%' ? signed(v, Math.abs(v) >= 9.995 ? 1 : 2) + '%'
-    : signed(v, 1) + (unit === 'bp' ? 'bp' : ' pts');
+  function move(v, unit, minimum = 0) {
+    if (!fin(v)) return '';
+    const a = Math.abs(v);
+    const places = a && a < .01 ? 3 : unit === '%' ? (a >= 9.995 ? 1 : 2) : a && a < .1 ? 2 : 1;
+    return signed(v, Math.max(places, minimum)) + (unit === 'pts' ? ' pts' : unit);
+  }
 
   // The latest New York close the edition should hold: 17:00 New York in winter plus three hours for the build.
   function expected(now) {
@@ -162,7 +166,7 @@
     HORIZONS.forEach((n, i) => {
       const th = node('th', 'num'), b = node('button', '', `${n}d${i === ui.h ? ' ↓' : ''}`);
       b.type = 'button';
-      b.title = `Sort by the biggest ${n}-day move against its usual day`;
+      b.title = `Sort by the biggest ${n}-day move against its usual move`;
       if (i === ui.h) th.setAttribute('aria-sort', 'descending');
       b.onclick = () => again({h: i});
       th.append(b);
@@ -239,6 +243,7 @@
       box.append(more);
     }
     const notes = node('details', 'mv-notes small');
+    const legacy = d.base?.[4] === 63;
     notes.append(node('summary', '', 'How it is measured, and what is missing'),
       node('p', '', 'The percentile compares the size of the move in either direction with earlier moves over the same number ' +
         'of sessions. Ties count half. It needs 120 past moves. The lookback counts calendar years from each market’s close. ' +
@@ -246,9 +251,11 @@
       node('p', '', 'Bands use σ before rounding. A move of exactly +3σ goes in +3 to +4, and −3σ in −4 to −3. ' +
         'Windows overlap, so one shock can count on several days. For separate times, start with the oldest move in the ' +
         'band and count another only when it starts at or after the previous one ended.'),
-      node('p', '', 'σ = the move divided by the market’s usual day, scaled by the square root of the number of days so the ' +
-        'five columns compare. The usual day is the average daily move over the month (1, 2, 5 days) or three months (10, ' +
-        '20 days) before the move began, times 1.25 to turn an average move into a standard deviation.'),
+      node('p', '', legacy ? 'This edition uses average daily moves over one month (1d, 2d and 5d) or three months (10d and 20d). ' +
+        'It scales them by 1.2533 and the square root of the number of sessions.' :
+        'σ divides the move by 1.2533 times the average size of moves of the same length over the preceding ' +
+        'month (1d and 2d), three months (5d and 10d) or six months (20d). The 10d and 20d estimates are rougher ' +
+        'because few separate moves fit in that time.'),
       node('p', '', 'Yields, swaps, curves, spreads, fed funds and bank bills are in basis points: up means a higher yield or a ' +
         'wider spread. Volatility indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses ' +
         'are built from the dollar pairs at that close. Each current commodity move stays on one futures contract at the ' +

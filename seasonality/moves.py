@@ -1,18 +1,21 @@
-"""Attention > Moves: how far each market moved over 1, 2, 5, 10 and 20 sessions, against its own usual day.
+"""Attention > Moves: how far each market moved over 1, 2, 5, 10 and 20 sessions, against its own recent moves.
 
 Owner's ask of 22 Dec 2026. Built inside the History job from the closes seasonality.build has already loaded, and
 published with the Seasonality files (seasonality-data/moves.json). Moves, dates and counts only, never a level.
 
-    usual day = average absolute one-session move over the 21 sessions (1, 2, 5) or 63 sessions (10, 20)
-                that ended just BEFORE the move being measured, so a shock does not hide itself
-    sigma     = move / (1.2533 x usual day x sqrt(sessions))
+    base(h) = mean absolute h-session change over overlapping windows ending at or before the starting close
+              (21 sessions for 1d/2d, 63 for 5d/10d, 126 for 20d, with 15/45/90 valid windows respectively)
+    sigma   = move / (1.2533 x base(h))
+
+Only a window spanning extra sessions is scaled by sqrt(h / elapsed), in both the base and the numerator.
+The published move is always the actual change between closes.
 
 1.2533 turns an average absolute move into a standard deviation, so 2 means a two-standard-deviation move on every
 horizon. Yields, swaps and spreads move in bp, volatility indices in points, everything else in percent.
 
 Futures are never read from a front-month series: a move across two delivery months is not a market move (audit of
 22 Dec 2026). Each future uses the one contract with the most volume over the last five sessions, for every horizon
-and for its usual day, and ends on the exchange's settlement. No usable contract means no row, never a fallback.
+and for its base, and ends on the exchange's settlement. No usable contract means no row, never a fallback.
 
 The dollar index and the crosses are products of the dollar pairs at one 17:00 New York close. Yahoo's own index close
 can be struck hours early (18 Dec 2026: 14bp from where the index stood at 17:00).
@@ -25,8 +28,9 @@ import json
 import math
 import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
-from functools import partial
+from functools import lru_cache, partial
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
@@ -39,8 +43,10 @@ from . import core, moves_extremes as extremes, moves_feeds as feeds, moves_swap
 from .moves_feeds import sessions_between
 
 HORIZONS = (1, 2, 5, 10, 20)
-BASE = {1: 21, 2: 21, 5: 21, 10: 63, 20: 63}
-MIN_BASE = {21: 15, 63: 45}
+BASE = {1: 21, 2: 21, 5: 63, 10: 63, 20: 126}
+MIN_BASE = {21: 15, 63: 45, 126: 90}
+# Two loose windows can each need two extra sessions. N ends span N-1 intervals.
+WARMUP = max(n + 2 * (h + 2) for h, n in BASE.items())
 TO_SD = math.sqrt(math.pi / 2)
 MAX_BEHIND = 5          # sessions; an older close is listed as late, not ranked
 MONTHS = "FGHJKMNQUVXZ"
@@ -148,54 +154,149 @@ def universe():
 
 
 # ---- arithmetic -----------------------------------------------------------------------------------------------
-def windows(series: core.Series, calendar="", loose=False):
-    """{horizon: (place of the close the move starts from, sessions it spans)}; a horizon that cannot be measured is absent.
+@dataclass
+class Windows:
+    """Each array is indexed by close. base[i] is known at i, before the next move starts."""
+    start: np.ndarray
+    length: np.ndarray
+    move: np.ndarray
+    base: np.ndarray
+    sigma: np.ndarray
 
-    One and two sessions are exact. The long windows allow one missing close, for closures no holiday table knew about.
-    loose: a swap has a rate only on days it trades. Its windows count sessions, not rates, so a day without trades inside
-    one does no harm, and a long one may start up to two sessions early.
+
+@lru_cache(maxsize=262144)
+def _sessions(calendar, a, b):
+    return sessions_between(calendar, a, b)
+
+
+def session_clock(dates, calendar):
+    days = dates.astype(object)
+    return np.r_[0, np.fromiter((_sessions(calendar, a, b) for a, b in zip(days, days[1:])), int)]
+
+
+def _usual(values, one, clock, need):
+    """Mean of valid magnitudes in the last N session slots, including this close.
+
+    A missing end consumes a slot. A peg is judged on one-session changes even for
+    the longer horizons. Invalid readings never turn into zero observations.
     """
-    last, out = series.n - 1, {}
-    day = series.d.astype(object)  # one conversion for the whole tape
-    if loose:
-        back, i, n = {}, last, 0            # sessions back from the last rate -> its place
-        while i > 0 and n < HORIZONS[-1] + 2:
-            n += max(1, sessions_between(calendar, day[i - 1], day[i]))
-            i -= 1
-            back[n] = i
-        for h in HORIZONS:
-            n = next((n for n in range(h, h + (3 if h >= 5 else 1)) if n in back), None)
-            if n:
-                out[h] = back[n], n
-        return out
+    left = np.searchsorted(clock, clock - need, side="right")
+
+    def count(mask):
+        prefix = np.r_[0, np.cumsum(mask)]
+        return prefix[1:] - prefix[left]
+
+    n = count(np.isfinite(values))
+    live = 2 * count(one > 1e-9) > count(np.isfinite(one))
+    # Sum each window independently. Subtracting large cumulative floats loses
+    # small changes after a shock and can make the full tape disagree with a prefix.
+    padded = np.pad(np.nan_to_num(values), (need - 1, 0))
+    recent = np.lib.stride_tricks.sliding_window_view(padded, need)
+    if np.any(np.diff(clock) > 1):
+        # A gap can put even the last N observations outside the N sessions.
+        width = np.arange(1, len(values) + 1) - left
+        recent = np.where(np.arange(need, 0, -1) <= width[:, None], recent, 0)
+    total = recent.sum(axis=1)
+    ok = (n >= MIN_BASE[need]) & live & (total > 0)
+    return np.divide(total, n, out=np.full_like(total, np.nan), where=ok)
+
+
+def rolling(clock, loose, change, blocked, switches=None):
+    """Shared live and historical measurements. Only the denominator uses past windows.
+
+    clock counts venue sessions. The print clock also counts a real observation
+    when a calendar marked it closed. blocked marks unusable steps for the base,
+    including withdrawn observations already removed by History.
+    """
+    end = np.arange(len(clock))
+    traded = np.cumsum(np.r_[0, np.maximum(1, np.diff(clock))])
+    result = {}
     for h in HORIZONS:
-        if h <= last and sessions_between(calendar, day[last - h], day[last]) <= h + int(h >= 5):
-            out[h] = last - h, h
+        if loose:
+            start = np.searchsorted(traded, traded - h, side="right") - 1
+            i = np.maximum(start, 0)
+            length = traded - traded[i]
+            valid = (start >= 0) & (length <= h + (2 if h >= 5 else 0))
+        else:
+            i = np.maximum(end - h, 0)
+            length = np.maximum(h, clock - clock[i])
+            valid = (end >= h) & (length <= h + int(h >= 5))
+        move = change(i, end, valid)
+        normalized = move * np.sqrt(h / np.maximum(length, h))
+        usable = blocked[i] == blocked[end]
+        if switches is not None:
+            # At a verified roll the preceding adjusted close doubles as the
+            # new contract's first close. Keep that first genuine step.
+            usable &= switches[np.minimum(i + 1, end)] == switches[end]
+        sample = np.where(usable, np.abs(normalized), np.nan)
+        if h == 1:
+            one = sample
+        base = _usual(sample, one, traded, BASE[h])
+        result[h] = Windows(i, length, move, base, normalized / (TO_SD * base[i]))
+    return result, traded
+
+
+def base_blocks(days, excluded):
+    """Cumulative breaks on both sides of a rejected close, even one absent from the tape."""
+    breaks = np.zeros(len(days), dtype=int)
+    if excluded:
+        bad = np.asarray(list(excluded), dtype="datetime64[D]")
+        at = days.searchsorted(bad)
+        at = at[at < len(days)]
+        breaks[at] = 1
+        held = np.flatnonzero(np.isin(days[:-1], bad))
+        breaks[held + 1] = 1
+    return np.cumsum(breaks)
+
+
+def _latest(series, calendar, loose, excluded):
+    # Preserve the unit of the whole tape, including historical nonpositive prices.
+    offset = max(0, series.n - WARMUP)
+    days = series.d[offset:]
+    clock = np.cumsum(session_clock(days, calendar))
+
+    def change(a, b, valid):
+        return np.where(valid, series.move(a + offset, b + offset), np.nan)
+
+    return rolling(clock, loose, change, base_blocks(days, excluded))[0], offset
+
+
+def windows(series: core.Series, calendar="", loose=False):
+    """Starting close and actual sessions spanned by each available move."""
+    if not series.n:
+        return {}
+    readings, offset = _latest(series, calendar, loose, ())
+    return {h: (int(w.start[-1]) + offset, int(w.length[-1]))
+            for h, w in readings.items() if np.isfinite(w.move[-1])}
+
+
+def measure(series: core.Series, calendar="", loose=False, *, excluded=(), bases=None, starts=None):
+    """Raw move and sigma for the final close. A missing scale never erases the move."""
+    out = dict.fromkeys(HORIZONS)
+    if not series.n:
+        return out
+    readings, offset = _latest(series, calendar, loose, excluded)
+    for h, w in readings.items():
+        if np.isfinite(w.move[-1]):
+            i = w.start[-1]
+            out[h] = float(w.move[-1]), float(w.sigma[-1]) if np.isfinite(w.sigma[-1]) else None
+            if bases is not None:
+                bases[h] = float(w.base[i]) if np.isfinite(w.base[i]) else None
+            if starts is not None:
+                starts[h] = int(i) + offset
     return out
 
 
-def measure(series: core.Series, calendar="", loose=False):
-    """{horizon: (move, sigma)}. A window with sessions missing inside is None, never a longer move in disguise."""
-    out, last = dict.fromkeys(HORIZONS), series.n - 1
-    for h, (i, n) in windows(series, calendar, loose).items():
-        need = BASE[h]
-        steps = []
-        for j in range(max(1, i - need + 1), i + 1):
-            days = sessions_between(calendar, *(series.d[k].astype(object) for k in (j - 1, j))) if loose else 1
-            steps.append(abs(float(series.move(j - 1, j))) / math.sqrt(max(1, days)))
-        usual = sum(steps) / len(steps) if len(steps) >= MIN_BASE[need] else 0
-        move = float(series.move(i, last))
-        # A fixing that did not move on most days (a peg, an administered rate) has no usual day to measure against.
-        live = sum(x > 1e-9 for x in steps) > len(steps) / 2 if steps else False
-        out[h] = (move, move / (TO_SD * usual * math.sqrt(n)) if usual > 0 and live else None)
-    return out
+def quarantined(meta):
+    return {q["date"] for q in meta.get("quarantine") or () if q.get("action") == "quarantine"}
 
 
 def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, doubt=(), older=None, other=None, basis="",
         captured=None):
     """One table row. doubt holds the dates on which another source disputes this market's close. older, other and basis
     are for its highs and lows: {name: a longer history}, the closes to look at instead, and what they are."""
-    got = measure(series, calendar, loose)
+    starts = {}
+    got = measure(series, calendar, loose, excluded=set(doubt) | quarantined(series.meta), starts=starts)
     last = series.d[-1].astype(object)
     item = dict(id=sid, name=name, group=group, unit=series.label, last=str(last),
                 behind=sessions_between(calendar, last, asof) if last < asof else 0,
@@ -203,7 +304,7 @@ def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, d
                 sigma=[None if got.get(h) is None or got[h][1] is None else round(got[h][1], 2) for h in HORIZONS])
     if contract:
         item["contract"] = contract
-    used = {str(last), *(str(series.d[i]) for i, _ in windows(series, calendar, loose).values())}
+    used = {str(last), *(str(series.d[i]) for i in starts.values())}
     if used & set(doubt):
         item["disputed"] = sorted(used & set(doubt))
     if found := extremes.mark(series, (older or {}).get(name), other, basis):
@@ -248,7 +349,8 @@ def basket(history, powers):
     # A nonpositive FX leg cannot be inverted or raised to a fractional basket weight.
     days = [d for d in days if all(x[d] > 0 for x, _ in legs)]
     calendar = "+".join(sorted({c for k in powers for c in (history[k][0].get("calendar") or "FX").split("+")}))
-    return (dict(asset_class="FX", unit="price", calendar=calendar), days,
+    held = [q for k in powers for q in history[k][0].get("quarantine") or () if q.get("action") == "quarantine"]
+    return (dict(asset_class="FX", unit="price", calendar=calendar, quarantine=held), days,
             [math.prod(x[d] ** p for x, p in legs) for d in days], set().union(*(doubts(history[k][0]) for k in powers)))
 
 
@@ -265,6 +367,8 @@ def slopes(history):
             y = dict(zip(long[1], long[2]))
             closes = [y[d] * factor[1] - x[d] * factor[0] for d in days]
             meta = dict(id=f"{c}{a}s{b}s", asset_class="Rates", unit="bp", calendar=long[0].get("calendar", ""))
+            meta["quarantine"] = [q for leg in (short, long) for q in leg[0].get("quarantine") or ()
+                                  if q.get("action") == "quarantine"]
             yield meta, f"{COUNTRY[c]} {a}s{b}s curve", days, closes, doubts(short[0]) | doubts(long[0])
 
 
@@ -317,6 +421,18 @@ def filled(mp, symbol, adjusted, now):
                 book[gap] = price[gap] * after, 0
             else:       # a dividend in between: which side of it the close is on is not known here
                 left.append(gap)
+    if adjusted and 10 <= len(book) < WARMUP:
+        # A truncated one-year fund response can lack the 20d base. Only
+        # prepend adjusted closes on the same basis, never replace a recent fill.
+        try:
+            past, prices, volumes = bars(mp, *chart(mp, symbol, True, "2y"), now, "US", False)
+            earlier = dict(zip(past, zip(prices, volumes)))
+            shared = sorted(book.keys() & earlier.keys())[-20:]
+            if len(shared) >= 10 and all(math.isclose(book[d][0], earlier[d][0], rel_tol=1e-5) for d in shared):
+                first = min(book)
+                book.update({d: pair for d, pair in earlier.items() if d < first})
+        except Exception:  # noqa: BLE001 - a failed extension must leave the current fund intact
+            pass
     dates = sorted(book)
     return dates, [book[d][0] for d in dates], [book[d][1] for d in dates], bool(left)
 
@@ -416,7 +532,7 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
     official = feeds.OFFICIAL if official is None else official
     now = now or datetime.now(timezone.utc).timestamp()
     today = datetime.fromtimestamp(now, timezone.utc).date()
-    start = today - timedelta(days=250)
+    start = today - timedelta(days=365)    # 166 sessions plus closures and missing days
     older = older or {}
     kept, made = {}, partial(single, asof, older=older, captured=captured)
     december = [f"{root}Z{(today.year + 1) % 100:02d}.NYM" for root in FAR]
@@ -515,7 +631,8 @@ def edition(items, missing, asof):
         if key not in best or rank >= best[key][0]:
             best[key] = rank, x
     items = [x for _, x in best.values()]
-    short = [x for x in items if all(v is None for v in x["sigma"])]
+    # A thin history or a peg still has a move, even if no horizon has a usable scale.
+    short = [x for x in items if all(v is None for v in x["move"])]
     late = [x for x in items if x not in short and x["behind"] > MAX_BEHIND]
     ranked = [x for x in items if x not in short and x not in late]
     if len(ranked) < 100:
@@ -599,7 +716,7 @@ def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, roll
             if sid in archive["history"]:
                 m, d, c = archive["history"][sid]
                 archive["history"][sid] = dict(m, _rolls=dates), d, c
-        moves_history.publish(out, doc["rows"], **archive)
+        moves_history.publish(out, doc["rows"], **archive, read=feeds.fetch if extra is None else None)
     except Exception as exc:  # noqa: BLE001 - no upstream text or observations in public logs
         print(f"Movers history unavailable ({type(exc).__name__})")
     return doc

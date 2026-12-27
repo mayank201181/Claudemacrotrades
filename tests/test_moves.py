@@ -35,18 +35,44 @@ def test_usual_day_excludes_the_move_being_measured():
     got = moves.measure(s)
     assert got[1][0] == 20
     assert got[1][1] == pytest.approx(20 / math.sqrt(math.pi / 2))
-    # Two sessions from 401: 19bp against the same 1bp day, scaled by root two.
-    assert got[2][1] == pytest.approx(19 / (math.sqrt(math.pi / 2) * math.sqrt(2)))
+    # The preceding two-day net changes all cancel, despite an active one-day tape.
+    assert got[2] == (19, None)
 
 
-def test_long_windows_use_three_months():
-    calm, busy = zigzag(70, 1.0, 400), zigzag(35, 4.0, 400)
-    s = series(calm + busy, asset_class="Rates", unit="bp")
-    i = s.n - 1 - 10
-    usual = np.mean([abs(s.c[j] - s.c[j - 1]) for j in range(i - 62, i + 1)])
-    move, sigma = moves.measure(s)[10]
-    assert sigma == pytest.approx(move / (math.sqrt(math.pi / 2) * usual * math.sqrt(10)) if move else 0)
-    assert 1 < usual < 4
+@pytest.mark.parametrize("h,n,minimum", [(1, 21, 15), (2, 21, 15), (5, 63, 45), (10, 63, 45), (20, 126, 90)])
+def test_same_length_absolute_windows_with_a_hand_calculated_first_and_last(h, n, minimum):
+    assert moves.BASE[h] == n and moves.MIN_BASE[n] == minimum
+    # A ramp normally moves h bp. Only the first of the N windows moves
+    # twice that far. The jump before it and the final -3h are outside.
+    c = np.arange(n + 2*h, dtype=float)
+    c[0] = -h
+    c[-1] = c[-1-h] - 3*h
+    s = series(np.r_[-10000, c], asset_class="Rates", unit="bp")
+    bases = {}
+    move, sigma = moves.measure(s, bases=bases)[h]
+    assert move == -3*h
+    assert bases[h] == pytest.approx(h * (n + 1) / n)
+    assert sigma == pytest.approx(-3*n / ((n + 1) * math.sqrt(math.pi / 2)))
+    for count in (minimum - 1, minimum):
+        cut = series(c[-(count + 2*h):], asset_class="Rates", unit="bp")
+        move, sigma = moves.measure(cut)[h]
+        assert move == -3*h
+        assert sigma == (None if count < minimum else pytest.approx(-3 / moves.TO_SD))
+
+
+def test_trend_and_reversion_have_different_scales_despite_identical_daily_magnitudes():
+    trend = np.arange(201, dtype=float)
+    alternating = np.cumsum(np.resize([1, -1, 1], len(trend)))
+    for c in (trend, alternating):
+        c[-1] = c[-11] + 10
+    def read(c):
+        return moves.measure(series(c, asset_class="Rates", unit="bp"))
+    steady, reverting = read(trend), read(alternating)
+    assert steady[10][1] == pytest.approx(1 / moves.TO_SD)
+    assert reverting[10][1] == pytest.approx(3 / moves.TO_SD)
+    doubled = read(2 * alternating)
+    for h in moves.HORIZONS:
+        assert doubled[h] == (2 * reverting[h][0], reverting[h][1])
 
 
 def test_percent_yields_are_reported_in_basis_points():
@@ -73,14 +99,13 @@ def test_a_swap_window_counts_sessions_not_the_days_it_traded():
     assert got[1] is None and got[2][0] == pytest.approx(full(-3)) and got[5][0] == pytest.approx(full(-6))
     assert moves.measure(s, loose=True) == moves.measure(s)                 # nothing changes when it traded every day
 
-    # No rate five sessions ago: the move starts a session earlier and is measured as one of six. The day before it is
-    # missing as well, so the step across that gap counts as a two-day one in the usual day.
+    # The move starts a session early. There are 62 actual five-session
+    # windows in the preceding 63 slots, including one ending at the start.
     thin = without(s, -6, -8)
-    steps = [abs(b - a) for a, b in zip(s.c, s.c[1:])]
-    usual = np.mean([*steps[-28:-8], abs(s.c[-7] - s.c[-9]) / math.sqrt(2)])
+    usual = np.mean([abs(s.c[j] - s.c[j-5]) for j in range(-69, -6) if j != -8])
     move, sigma = moves.measure(thin, loose=True)[5]
     assert move == pytest.approx(full(-7))
-    assert sigma == pytest.approx(move / (math.sqrt(math.pi / 2) * usual * math.sqrt(6)))
+    assert sigma == pytest.approx(move * math.sqrt(5/6) / (math.sqrt(math.pi / 2) * usual))
     assert moves.windows(thin, loose=True)[5] == (thin.n - 6, 6)
     assert moves.measure(without(s, -6, -7, -8), loose=True)[5] is None     # more than two sessions early is another window
 
@@ -96,6 +121,15 @@ def test_holidays_the_settlement_tables_miss_are_not_gaps():
 def test_no_sigma_when_the_market_does_not_move():
     s = series([7.8] * 100 + [7.9])
     assert moves.measure(s)[1][1] is None and moves.measure(s)[1][0] > 0
+
+
+def test_edition_keeps_the_raw_move_even_when_every_scale_is_missing():
+    s = series([7.8] * 200 + [7.9])
+    item = moves.row("PEG", "FX", "Peg", s, "", date(2026, 12, 21))
+    assert item["sigma"] == [None] * 5 and all(item["move"])
+    others = [dict(item, id=str(i), name=str(i), sigma=[1.0] * 5) for i in range(100)]
+    doc = moves.edition(others + [item], [], item["last"])
+    assert item in doc["rows"] and doc["base"] == [21, 21, 63, 63, 126]
 
 
 def test_older_close_carries_its_date():
@@ -247,6 +281,32 @@ def test_a_close_yahoo_left_blank_is_filled_and_never_stretches_a_window(monkeyp
     ex[0] = days[-1]
     got, loose = read(True, bars)
     assert loose and got[0] is None and got[1] == pytest.approx(100 * (price[days[-1]] / (0.99 * price[days[-3]]) - 1), abs=0.001)
+
+
+def test_short_fund_read_extends_only_on_matching_adjusted_closes(monkeypatch):
+    days = list(series(np.arange(190)).d.astype(object))
+    calls = []
+
+    def chart(mp, symbol, adjusted, span="1y"):
+        assert adjusted and symbol == "HYG"
+        calls.append(span)
+        if span == "2y" and shift is None:
+            raise OSError("unavailable")
+        return {}, span
+
+    def session_bars(meta, span, now, **opts):
+        days_used = days if span == "2y" else days[-105:]
+        prices = {d: i + 100.0 + (shift if span == "2y" else 0) for i, d in enumerate(days)}
+        return days_used, [(None, None, None, None, prices[d], 1) for d in days_used], {"gaps": []}
+
+    monkeypatch.setattr(moves, "chart", chart)
+    for shift in (0, 2, None):
+        d, c, _, loose = moves.filled(SimpleNamespace(session_bars=session_bars), "HYG", True, 0)
+        assert not loose and d == (days if shift == 0 else days[-105:])
+        assert c[-105:] == list(range(185, 290))
+        s = core.Series(dict(id="HYG", asset_class="Credit", unit="price"), d, c)
+        assert (moves.measure(s)[20][1] is not None) == (shift == 0)
+    assert calls == ["1y", "2y"] * 3
 
 
 def ny(day, hour=0, minute=0):
@@ -425,7 +485,8 @@ def test_korea_adds_two_weeks_to_what_is_kept(monkeypatch):
     closes = {"2Y": (3.60, 3.62, 3.57), "10Y": (3.65, 3.67, 3.66)}
 
     def fetch(url, **k):
-        assert "/20261209/20261222/" in url
+        if "/20261209/20261222/" not in url:
+            raise OSError("No earlier page")
         tenor = next((t for t, item in feeds.KTB.items() if url.endswith(item)))
         if tenor not in closes:
             raise OSError
@@ -440,6 +501,36 @@ def test_korea_adds_two_weeks_to_what_is_kept(monkeypatch):
     assert rows["Korea 10Y yield"][5] == pytest.approx([5, 4, 6, 5])
     curve = rows["Korea 2s10s curve"]
     assert curve[4] == ["2026-12-21", "2026-12-22"] and curve[5][1] - curve[5][0] == pytest.approx(4)
+
+
+def test_korea_backfills_in_overlapping_ten_row_pages_without_losing_latest(monkeypatch):
+    monkeypatch.setattr(feeds, "date", today(2026, 12, 22))
+    monkeypatch.setattr(feeds, "KTB", {"2Y": "x"})
+    calls = []
+
+    def fetch(url, **options):
+        start, end = url.split("/")[-3:-1]
+        calls.append((start, end))
+        days = np.arange(np.datetime64(date.fromisoformat(start)), np.datetime64(date.fromisoformat(end)) + 1)
+        rows = [dict(TIME=str(d).replace("-", ""), DATA_VALUE=str(int(d.astype(int)) / 100)) for d in days[np.is_busday(days)]]
+        assert len(rows) <= 10
+        return json.dumps(dict(StatisticSearch=dict(row=rows))).encode()
+
+    monkeypatch.setattr(feeds, "fetch", fetch)
+    recent = {str(d): 1 for d in weekdays(103, "2026-12-22")}
+    kept = dict(moves=dict(KTB={"2Y": recent}))
+    feeds.korea(kept)
+    assert len(recent) >= moves.WARMUP and max(recent) == "2026-12-22"
+    assert 1 < len(calls) <= 12
+    assert all(recent[str(d)] == pytest.approx(float((d - np.busday_offset(d, -1)).astype(int)))
+               for d in weekdays(170, "2026-12-22")[:-103])
+    feeds.korea(kept)
+    assert calls.count(calls[0]) == 2 and len(calls) == len(set(calls)) + 1
+    # A long store with a hole must restart from its last unbroken stretch.
+    hole = str(weekdays(48, "2026-12-22")[0])
+    del recent[hole]
+    feeds.korea(kept)
+    assert hole in recent and len(feeds.path(recent, "KRW")) >= 170
 
 
 def test_switzerland_joins_the_monthly_file_and_the_last_five_days(monkeypatch):
@@ -763,9 +854,30 @@ def test_a_late_settlement_joins_the_edition_that_was_built_without_it(monkeypat
     assert moves_late.missing(dict(asof="2026-12-25"), dict(moves={}))[0] == "2026-12-23"
 
 
+def test_late_settlement_uses_all_six_months_and_same_20d_denominator(monkeypatch):
+    assert feeds.KEEP >= moves.WARMUP
+    monkeypatch.setattr(feeds, "EUREX", {"FGBL": (1, "Germany 10Y")})
+    monkeypatch.setattr(feeds, "EUREX_GAPS", ())
+    d = series(np.arange(moves.WARMUP), end="2026-12-22").d.astype(str).tolist()
+    changes = {day: 3. if j < 80 else 1. for j, day in enumerate(d)}
+    kept = dict(front={"FGBL": "20270308"}, moves={"FGBL": {"front": dict(list(changes.items())[:-1])}})
+
+    def refresh(store):
+        store["moves"]["FGBL"]["front"].update(changes)
+
+    (late,), waiting = moves_late.euro(dict(asof=d[-1]), kept, lambda _: (d, {}), refresh, 0)
+    assert not waiting
+    s = series(np.cumsum(list(changes.values())), end=d[-1], asset_class="Rates", unit="bp")
+    normal = moves.row("FGBL", "Bonds", "Germany 10Y yield", s, "XETR", date.fromisoformat(d[-1]))
+    assert late["move"] == normal["move"] and late["sigma"] == normal["sigma"]
+    end = len(d) - 20
+    base = np.mean(s.c[end-126:end] - s.c[end-146:end-20])
+    assert late["sigma"][-1] == round(20 / (moves.TO_SD * base), 2)
+
+
 def test_japans_yields_join_once_the_ministry_has_posted_the_day(monkeypatch, tmp_path):
-    days = [d.astype(object) for d in series(zigzag(100, 1.0), end="2026-12-22").d]
-    curve = {t: [1 + t / 10 + 0.01 * ((-1) ** i) * (1 + t / 10) for i in range(len(days))] for t in (2, 5, 10, 30)}
+    days = [d.astype(object) for d in series(zigzag(180, 1.0), end="2026-12-22").d]
+    curve = {t: [1 + t / 10 + .001 * i + 0.01 * ((-1) ** i) * (1 + t / 10) for i in range(len(days))] for t in (2, 5, 10, 30)}
 
     def page(rows):
         lines = [f"{d.year}/{d.month}/{d.day},-," + ",".join(f"{curve[t][days.index(d)]:.3f}" for t in curve) for d in rows]
@@ -798,6 +910,7 @@ def test_japans_yields_join_once_the_ministry_has_posted_the_day(monkeypatch, tm
     after = {r["name"]: r for r in new["rows"] if r["name"] in names}
     assert {(r["last"], r["behind"]) for r in after.values()} == {("2026-12-22", 0)} and new["count"] == built["count"]
     assert after["Japan 10Y yield"]["move"][0] == pytest.approx(100 * (curve[10][-1] - curve[10][-2]), abs=0.11)
+    assert after["Japan 10Y yield"]["sigma"][-1] == round(1 / moves.TO_SD, 2)
     assert after["Japan 2s10s curve"]["move"][0] == pytest.approx(
         after["Japan 10Y yield"]["move"][0] - after["Japan 2Y yield"]["move"][0], abs=0.002)
     assert after["Japan 5Y yield"]["disputed"] == [str(days[-2])] and "disputed" not in after["Japan 2Y yield"]

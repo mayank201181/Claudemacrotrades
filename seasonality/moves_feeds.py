@@ -144,23 +144,42 @@ KTB = {"2Y": "010195000", "5Y": "010200001", "10Y": "010210000", "30Y": "0102300
 
 
 def korea(kept):
-    """Bank of Korea's market rates: the last two weeks, added to the days already kept."""
+    """Refresh the latest ten rows first, then fill older pages until 20d has a full base.
+
+    BOK's public reader allows ten observations. Overlap pages by one close so
+    the join is a genuine one-day change. An unavailable page leaves today's
+    data and all previously collected changes intact.
+    """
     today = date.today()
     for tenor, item in KTB.items():
-        try:
-            rows = json.loads(fetch("https://ecos.bok.or.kr/api/StatisticSearch/sample/json/en/1/10/817Y002/D/"
-                                    f"{today - timedelta(days=13):%Y%m%d}/{today:%Y%m%d}/{item}"))["StatisticSearch"]["row"]
-            closes = sorted((str(date.fromisoformat(r["TIME"])), 100 * float(r["DATA_VALUE"])) for r in rows)
-        except FAILED:
-            continue                # the row keeps its last close and says how old it is
-        kept["moves"].setdefault("KTB", {}).setdefault(tenor, {}).update(
-            {day: round(b - a, 2) for (_, a), (day, b) in zip(closes, closes[1:])})
+        end = today
+        for page in range(12):
+            try:
+                raw = fetch("https://ecos.bok.or.kr/api/StatisticSearch/sample/json/en/1/10/817Y002/D/"
+                            f"{end - timedelta(days=13):%Y%m%d}/{end:%Y%m%d}/{item}",
+                            **({"waits": (0,), "timeout": 8} if page else {}))
+                rows = json.loads(raw)["StatisticSearch"]["row"]
+                closes = sorted((str(date.fromisoformat(r["TIME"])), 100 * float(r["DATA_VALUE"])) for r in rows)
+            except FAILED:
+                break
+            if len(closes) < 2 or (page and closes[-1][0] != str(end)):
+                break
+            line = kept["moves"].setdefault("KTB", {}).setdefault(tenor, {})
+            line.update({day: round(b - a, 2) for (_, a), (day, b) in zip(closes, closes[1:])})
+            # A missing report can leave a large store but only a short usable tail.
+            linked = path(line, "KRW")
+            if len(linked) >= 170:
+                break
+            earliest = date.fromisoformat(min(linked))
+            if earliest >= end:
+                break
+            end = earliest
 
 
 def switzerland(kept):
     """The Swiss National Bank's 10Y Confederation yield: a file that ends with the last full month and a feed of the
     last five days."""
-    start, closes = date.today() - timedelta(days=190), {}
+    start, closes = date.today() - timedelta(days=365), {}
     for url, line in (
             (f"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate={start}&dimSel=D0(CHF),D1(10J)",
              r'"(?P<day>[-0-9]{10})";"CHF";"10J";"(?P<rate>[-0-9.]+)"'),
@@ -208,7 +227,7 @@ def asx(kept, read=asx_report, today=None, reports=12):
     today = today or date.today()
     ends = [f"{policy_year(today) + i}12" for i in (0, 1)]
     # There is a settlement, and a report, on every day that Sydney or Auckland is open: Australia Day too.
-    days = [d for d in (today - timedelta(days=i) for i in range(170)) if is_session("XASX", d) or is_session("XNZE", d)]
+    days = [d for d in (today - timedelta(days=i) for i in range(365)) if is_session("XASX", d) or is_session("XNZE", d)][:KEEP]
     for market, (bonds, bill) in ASX_REPORTS.items():
         follow = {p: kept["moves"].setdefault(p, {}).setdefault("front", {}) for p in bonds}
         bills = {k: kept["moves"].setdefault(bill, {}).setdefault(k, {}) for k in ends}
@@ -295,7 +314,7 @@ def japan(day):
     return out
 
 
-SET_HOURS = "https://query1.finance.yahoo.com/v8/finance/chart/%5ESET.BK?range=6mo&interval=1h"
+SET_HOURS = "https://query1.finance.yahoo.com/v8/finance/chart/%5ESET.BK?range=1y&interval=1h"
 
 
 def bangkok(history, read=fetch):
@@ -303,7 +322,7 @@ def bangkok(history, read=fetch):
     hourly bars: the last price of continuous trading, at 16:30, ahead of the closing auction."""
     meta, days, closes = history["SET"]
     own = {str(d)[:10]: float(c) for d, c in zip(days, closes) if c == c}
-    if len(own) > 90:           # enough of its own by now
+    if len(own) >= 170:           # enough of its own by now
         return
     bars, hourly = json.loads(read(SET_HOURS))["chart"]["result"][0], {}
     for t, c in zip(bars["timestamp"], bars["indicators"]["quote"][0]["close"]):
@@ -332,7 +351,7 @@ EUREX_GAPS = (("Germany 2s10s curve", "FGBL", "FGBS"), ("Germany 5s30s curve", "
               ("Italy-Germany 10Y spread", "FBTP", "FGBL"), ("Spain-Germany 10Y spread", "FBON", "FGBL"))
 PAUSE = 30              # seconds between calls, Eurex's own crawl delay
 CALLS = 24              # per run; after a longer outage the next runs fill the rest, newest days first
-KEEP = 130              # trading days kept per market; the 20 day column needs 83
+KEEP = 200              # 126 overlapping 20d windows plus the current 20d need 166 sessions
 
 
 def bond_yield(price, years, coupon):
