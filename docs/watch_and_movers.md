@@ -129,8 +129,9 @@ Vercel Blob storage. The [candle endpoint](../site/api/technicals/candles.mjs) a
 desk members with a valid Supabase session, approved whole-dashboard devices and approved
 Technicals scan devices. A display name alone is insufficient.
 
-Open a chart beside an asset in a study ranking or **Newly flagged** with a study selected.
-It carries the study and daily or weekly frame. Confluence and asset cards start with price only.
+Open a chart beside an asset in a study ranking or **Newly flagged**. With a study selected,
+the chart inherits the study and daily or weekly frame. Without one, it opens with price only,
+as it does on Confluence and the asset cards.
 The [Studies picker](../site/technical-charts.js) adds overlays, event markers or a lower oscillator
 pane sharing the time axis. The crosshair shows the A51 reading when available. Older releases
 can have candles without saved readings.
