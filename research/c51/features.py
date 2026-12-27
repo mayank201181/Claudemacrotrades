@@ -146,7 +146,7 @@ def programme_sizes(terms, engine, survey, refs=None):
     return frame("programmes", programmes)
 
 
-def augment(programmes, engine, policy, cot):
+def augment(programmes, engine, policy, cot, output="features"):
     features = []
     for r in programmes.to_dict(orient="records"):
         tag, c, k = r["id"], r["currency"], int(r["sign"])
@@ -246,4 +246,4 @@ def augment(programmes, engine, policy, cot):
             )
         )
     # Keep the original strings 100% unchanged, including IDs and blank hour fields.
-    return frame("features", features)
+    return frame(output, features)

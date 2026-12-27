@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from . import inference
+from . import archive, inference
 from .design import (
     DAYS,
     END,
@@ -241,6 +241,41 @@ def test_announced_horizon_and_public_information():
     assert float(rows["COP_20200327"]["daily_m"]) == 1000
     assert all(r["sign"] in {"-1", "0", "1"} for r in rows.values())
     assert all(not r["start"] or not r["plan_end"] or r["start"] <= r["plan_end"] for r in rows.values())
+
+
+def test_later_issuer_evidence_is_separate():
+    original = read_terms()
+    late = archive.read_notices(original)
+    by_id = {row["id"]: row for row in late}
+    assert len(original) == 579
+    assert len(late) == 84 and sum(bool(r["frozen_id"]) for r in late) == 39
+    assert len(set(by_id) | {x["id"] for x in original}) == 624
+    assert by_id["TR201106"]["news"] == by_id["TR201106"]["start"] == "2011-06-29"
+    assert ranges(by_id["TR201306"])["first20"] == (None, None)
+    assert by_id["TR200903"]["end"] == "2009-04-02"
+    assert by_id["RU201707"]["daily_m"] == "3.5"
+    assert by_id["CLP_202608"]["plan_end"] == "2027-02-05"
+    assert by_id["CLP_state_200903"]["original"] == "no"
+
+
+@pytest.mark.skipif(not (OUT / "archive_stages.csv").exists(), reason="needs archive replay")
+def test_archive_replay_does_not_enter_tests():
+    def get(name):
+        return pd.read_csv(OUT / f"{name}.csv", low_memory=False)
+
+    archive_list = get("archive_programmes")
+    paths = get("archive_stages")
+    assert len(paths) == 10 * len(archive_list)
+    assert set(paths.id) == set(archive_list.id) == set(get("archive_features").id)
+    assert paths["sample"].eq(archive.ARCHIVE).all()
+    assert not set(archive_list.loc[archive_list.frozen_id.isna(), "id"]) & set(get("events").id)
+    assert set(paths.loc[paths.frozen_id.notna(), "id"]) == set(
+        get("programmes").dropna(subset=["archive_source"]).id
+    )
+    assert not get("events")["sample"].eq(archive.ARCHIVE).any()
+    assert set(get("thin").query("group.str.endswith('_archive_only')", engine="python").id) <= set(
+        paths.id
+    )
 
 
 def test_reported_vs_available_coverage():

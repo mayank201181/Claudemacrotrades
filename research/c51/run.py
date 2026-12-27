@@ -8,7 +8,7 @@ import subprocess
 import numpy as np
 import pandas as pd
 
-from . import acquire, inference, release_hours, sweden
+from . import acquire, archive, inference, release_hours, sweden
 from .design import (
     OUT,
     REPO,
@@ -142,6 +142,7 @@ def run(offline=False):
         stdout=subprocess.DEVNULL,
     )
     terms = read_terms()
+    late = archive.read_notices(terms)
     budgets({r["currency"] for r in terms})
     fx, cot = acquire.loaders()
     rx = fx.Receipts(offline)
@@ -190,10 +191,18 @@ def run(offline=False):
     inference.robustness(engine, events, extra, shifted, complete, spreads, eligible(observed, norway))
     print("6 · Same-session comparisons, current moves and calendar")
     elapsed, comparisons = sweden.analogous(engine)
-    inference.detail(
-        engine, stages + [r for r in nordics if r["book"] != "basket"], events, norway, elapsed, features
-    )
     sweden.live(engine, comparisons, programmes)
+    print("Appendix · Later issuer evidence, descriptive windows only")
+    other_paths = archive.report(late, programmes, usd, survey, refs, policy, positions)
+    read_terms()
+    inference.detail(
+        engine,
+        stages + [r for r in nordics if r["book"] != "basket"] + other_paths,
+        events,
+        norway,
+        elapsed,
+        features,
+    )
     frame("rolls", [], ["market", "date", "jump_removed_bp", "source"])
     from .charts import figures
 
