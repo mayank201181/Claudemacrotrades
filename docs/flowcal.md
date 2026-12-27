@@ -327,9 +327,15 @@ A separate search by Gemini (ten helpers, 87 finds, not shown this calendar) loo
 same day and total for SK hynix, Taiwan Semiconductor, Hyundai Motor, Bank Rakyat Indonesia, Bank Mandiri, MediaTek,
 the 31 December Treasury notes, the Kakaku.com offer, Argentina and the 7 January Eurosystem dollar loan.
 
-Nine payments it found were missing here and are now in `dates.csv` (107 hand records), each read at its source again:
+Nine payments it found were missing here and are now in `dates.csv` (109 hand records with the two below), each read at its source again:
 Ashtead Technology takeover, Ambev (press only), Riksbank currency sales from 1 February, China Merchants Bank,
 British American Tobacco, Experian, APL Apollo Tubes open offer, Petrobras and Compass Group.
+
+A third search the same evening (Gemini, 95 finds: offerings, lock-ups, index changes, central bank swaps, large closings)
+added two payments, Rotork (ABB, pounds, by 15 February) and Meier Tobler (Ahlsell, francs, 7 January). Not in the
+calendar because no day is set yet: Intertek (EQT and partners, about 9.3 billion pounds, first quarter), Allfunds
+(Deutsche Boerse) and Arc Infrastructure (Western Australia). Add them when the court or closing day is announced.
+Central bank swap and forward books are published by maturity bucket only, never by day.
 
 - A dividend set in dollars and paid in pounds has `fixed_usd` and no local total; it may carry an overseas share.
 - `official_fx_sale` rows have no one-day size and stay in view on the page.

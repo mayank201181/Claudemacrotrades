@@ -4077,7 +4077,10 @@ a compliance view). Details in `docs/history.md`.
      "Money due" to `flowcal-data`; guide `docs/flowcal.md`. Built by Codex (#1157), checked by a separate Gemini search that
      added nine payments. 107 rows are kept by hand in `flowcal/dates.csv`, each with a review day. Not in the health check
      yet. Partial: share offerings, index flows, central bank swaps.
-     OPEN: C51 (what a currency does around an announced official programme, for the Riksbank sales from 1 Feb); check on
+     C51 DONE 27 Dec (draft PR #1178, `research/c51`, key counts recomputed and equal): no timing passes the 10% cut. The news
+     day and the wait paid nothing. After the start, outside Norway, 12 of 17 moved with the programme against peers, mean +70 bp
+     net; without the two Swedish starts +33 bp. The krona buying is USD 8bn plus EUR 2bn, half of the 210bn plan.
+     OPEN: C54 (Asian currency rule changes, `astra_tasks/C54_asia_fx_rules_2026-12-27.md`, Codex); check on
      Mon 28 Dec that Carbon's page used the new searches; add `flowcal-data` to the health check.
 
 153. **News page in the manner of Grok's mails (27 Dec 2026 SGT; owner's words 16:08, 16:16, 16:24 and 16:27 SGT, card yes
