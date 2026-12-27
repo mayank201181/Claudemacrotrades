@@ -20,6 +20,7 @@ from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 from statistics import median
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -499,7 +500,10 @@ def _release_sheet(k, kind, by_day, sources, recent):
         if k in _POLICY and row["actual"] is not None:
             if (k, str(day)) in _REGIME:
                 row.update(prev=None, note="New target. No comparable prior rate.")
-            elif row["prev"] is None and events and (row["t"] - events[-1]["t"]).days < 140:
+            # Some archives put the new rate in the previous column on
+            # unscheduled decisions, or miss an intervening emergency cut.
+            # Use the last comparable decision, never a previous value as a poll.
+            elif events and events[-1]["actual"] is not None and (row["t"] - events[-1]["t"]).days < 140:
                 row["prev"] = events[-1]["actual"]
         events.append(row)
     measure = _MEASURE.get(k, kind["ff"][0][1] if kind["ff"] else kind["name"])
@@ -623,7 +627,9 @@ def market_info(key):
 
 def yahoo(key, hourly, start, now):
     """Bar ends in UTC. Never call the daily currency route, including on a failed fixing."""
-    if key in _INDEX:
+    if key == "RTY_FUT":   # original study diagnostic only. The public history uses the cash index.
+        ticker = "RTY=F"
+    elif key in _INDEX:
         ticker = _INDEX[key]
     elif hourly and key in _LEG.values():
         ticker = (key[3:] if key.startswith("USD") else key) + "=X"
@@ -695,18 +701,39 @@ def ecb_fx(start, now):
     return {"USD"+key: quoted((rates[key] / rates.USD).dropna(), 12.7, now) for key in ("IDR", "PHP")}
 
 
+def _nominal_archive(url, start):
+    """The monthly BoE file alone has too few sessions for any size.
+    The newest multi-year workbook sits at the end of a growing zip.
+    Read its suffix first, then the complete zip if an older member is needed."""
+    for headers in ({"Range": "bytes=-4000000"}, {}):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0", **headers}), timeout=15) as response:
+                data = response.read(80_000_000)
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                if all(info.header_offset >= 0 for info in z.infolist() if _nominal_file(info.filename, start)):
+                    return data
+        except (OSError, zipfile.BadZipFile):
+            if not headers:
+                raise
+    raise ValueError("Incomplete BoE history")
+
+
+def _nominal_file(path, start):
+    years = [int(y) for y in re.findall(r"\d{4}", path)]
+    return (path.lower().endswith(".xlsx") and "nominal" in path.lower()
+            and (not years or max(years) >= start.year or "present" in path.lower()))
+
+
 def uk_spot(start, recent):
     """BoE 4. spot curve, same two tenors and compounding as yields.py."""
     import openpyxl
     out = {"UK2Y": {}, "UK10Y": {}}
-    for file in (["latest-yield-curve-data"] if recent else ["glcnominalddata", "latest-yield-curve-data"]):
+    for file in ("glcnominalddata", "latest-yield-curve-data"):
         url = "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/"+file+".zip"
-        with zipfile.ZipFile(io.BytesIO(calendar.get(url, 40, 2))) as archive:
+        data = _nominal_archive(url, start) if file == "glcnominalddata" else calendar.get(url, 15 if recent else 40, 2)
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
             for path in archive.namelist():
-                years = [int(y) for y in re.findall(r"\d{4}", path)]
-                if not path.endswith(".xlsx") or "nominal" not in path.lower():
-                    continue
-                if years and max(years) < start.year and "present" not in path.lower():
+                if not _nominal_file(path, start):
                     continue
                 book = openpyxl.load_workbook(io.BytesIO(archive.read(path)), read_only=True, data_only=True)
                 try:
@@ -1000,17 +1027,20 @@ class Tape:
         before, after = self.daily_ends(times)
         stamp, v, n = self.stamps, self.values, len(self.values)
         all_times = np.union1d(times, np.asarray(history, dtype="int64"))
-        past, following = self.daily_ends(all_times)
+        _, following = self.daily_ends(all_times)
         end_days = all_times // _DAY
         result = [[None]*18 + [0, None, None, None] for _ in events]
         # Same-kind sessions are excluded from the ordinary-day frequency,
         # including the earlier occurrences outside a weekly display cut.
         controls = {}
-        for slot, length in ((BEFORE, 1), (FIVE, 5), (DAY, 1), (TWO, 2)):
+        for length in (1, 2, 5):
             ends, sample = self.samples[length]
-            targets = past if slot in (BEFORE, FIVE) else following + length-1
-            excluded = np.isin(ends, stamp[targets[(targets >= 0) & (targets < n)]])
-            controls[slot] = (ends, sample, excluded)
+            # A five-session control can contain the release on any one
+            # of those sessions. Exclude the embargoed event close as well.
+            starts = stamp[stamp.searchsorted(ends)-length]
+            excluded = all_times.searchsorted(starts, "right") != all_times.searchsorted(ends, "right")
+            excluded |= np.isin(ends, stamp[following[following < n]])
+            controls[length] = (ends, sample, excluded)
 
         for k, (t, i, j) in enumerate(zip(times, before, after)):
             row = result[k]
@@ -1030,7 +1060,8 @@ class Tape:
                     continue
                 row[18] |= int(self.jump[a:b+1].any())
                 move = float(v[b]-v[a])
-                ends, sample, excluded = controls[slot]
+                length = 5 if slot == FIVE else 2 if slot == TWO else 1
+                ends, sample, excluded = controls[length]
                 idx = ends.searchsorted(stamp[a], side="right")
                 row[slot] = move
                 row[slot+6], row[slot+12] = _ordinary(idx, sample, excluded, move)
@@ -1153,8 +1184,9 @@ def _compress(blob):
     return base64.b64encode(gzip.compress(blob, compresslevel=9, mtime=0)).decode("ascii")
 
 
-def _inflate(value, limit):
-    with gzip.GzipFile(fileobj=io.BytesIO(base64.b64decode(value, validate=True))) as f:
+def _inflate(value, limit, *, compact=False):
+    packed = base64.b85decode(value) if compact else base64.b64decode(value, validate=True)
+    with gzip.GzipFile(fileobj=io.BytesIO(packed)) as f:
         data = f.read(limit+1)
     if len(data) > limit:
         raise ValueError("Oversized history")
@@ -1164,6 +1196,43 @@ def _inflate(value, limit):
 def _scales(meta, compact):
     step = 100 if meta["unit"] == "bp" else 1000
     return [step//10 if compact and j != DAY else step for j in range(6)] + [100, 100, 100, 100, 1000, 100]
+
+
+def _dense(tape, width):
+    """Leave room for 260 weeks of full hourly coverage. Group high bytes,
+    zigzag signed moves and encode each frequency as a lossless residual.
+    The integer predictor is just compression. No estimate replaces a share."""
+    count = tape.shape[1]
+    packed = np.empty_like(tape)
+    packed[24:] = tape[24:]
+    for j in range(12):
+        value = tape[2*j].astype(int) + 256*tape[2*j+1].astype(int) - 32767
+        q = np.where(value < 0, -2*value-1, 2*value) if j < 6 else value
+        q[value == 32768] = 65535
+        packed[j], packed[12+j] = q % 256, q // 256
+        if j >= 6:
+            scale = 1000 if j == DAY+6 else 100
+            estimate = 100*scale**2 // (scale**2 + q*q)
+            share = tape[18+j].astype(int)
+            packed[18+j] = np.where(share == 255, 255, 100+share-estimate)
+    data = packed.reshape(34, count//width, width).transpose(0, 2, 1).tobytes()
+    return base64.b85encode(gzip.compress(data, compresslevel=9, mtime=0)).decode("ascii")
+
+
+def _expand(tape, width):
+    packed = tape.reshape(34, width, -1).transpose(0, 2, 1).reshape(tape.shape)
+    result = packed.copy()
+    for j in range(12):
+        q = packed[j] + 256*packed[12+j]
+        value = np.where(q % 2, -(q+1)//2, q//2) if j < 6 else q
+        value = np.where(q == 65535, 65535, value+32767)
+        result[2*j], result[2*j+1] = value % 256, value // 256
+        if j >= 6:
+            scale = 1000 if j == DAY+6 else 100
+            estimate = 100*scale**2 // (scale**2 + q*q)
+            share = packed[18+j]
+            result[18+j] = np.where(share == 255, 255, share-100+estimate)
+    return result
 
 
 def _encode_markets(rows, meta, compact):
@@ -1202,9 +1271,8 @@ def _encode_markets(rows, meta, compact):
                 if x[j]:
                     tape[j+12, i] = 127 + (date.fromisoformat(x[j])-base).days
         header.append([*r[:6], overlaps, r[7]])
-    if compact:
-        tape = tape.reshape(34, len(rows), width).transpose(0, 2, 1)
-    return dict(data=_compress(_json([header, extra])), tape=_compress(tape.tobytes()), compact=compact)
+    data = _dense(tape, width) if compact else _compress(tape.tobytes())
+    return dict(data=_compress(_json([header, extra])), tape=data, compact=compact)
 
 
 def unpack(doc):
@@ -1212,9 +1280,10 @@ def unpack(doc):
     width = len(doc["markets"])
     scales = [_scales(m, doc["compact"]) for m in doc["markets"]]
     count = width * len(rows)
-    tape = np.frombuffer(_inflate(doc["tape"], 34*count), dtype="u1").reshape(34, count).astype(int)
+    blob = _inflate(doc["tape"], 34*count, compact=doc["compact"])
+    tape = np.frombuffer(blob, dtype="u1").reshape(34, count).astype(int)
     if doc["compact"]:
-        tape = tape.reshape(34, width, len(rows)).transpose(0, 2, 1).reshape(34, count)
+        tape = _expand(tape, width)
     for n, r in enumerate(rows):
         base = date.fromisoformat(r[0][:10])
         labels, r[6] = r[6], []
@@ -1300,22 +1369,40 @@ def freeze(kinds, now):
     return docs
 
 
-def _long_check(daily, events):
+def _study_inputs(prices):
+    """Raw contracts from the original scripts, exclusively for the reproduction.
+    The production tape uses Russell cash and removes commodity switch returns."""
+    def read(key):
+        source = "RTY_FUT" if key == "RTY" else key
+        start = date(2009, 1, 1)
+        daily = yahoo(source, False, start, _FREEZE)
+        hourly, _ = clean_bars(yahoo(source, True, start, _FREEZE), False)
+        return key, (100*np.log(daily), 100*np.log(hourly), set(), set(), ())
+    with ThreadPoolExecutor(5) as pool:
+        return {**prices, **dict(pool.map(read, ["RTY", *_FUTURES]))}
+
+
+def _long_check(daily, events, switches=()):
     """long.py's historical comparison, including its clip and 30-session warm-up.
     This is a diagnostic only. The live sheet does not use the study's next-minus-one shortcut."""
     change = daily.diff().abs()
+    if switches:
+        change = change[~change.index.strftime("%Y-%m-%d").isin(switches)]
     x = change.clip(upper=change.quantile(.998))
     x = (x / x.shift().rolling(42, min_periods=30).mean()).replace(np.inf, np.nan).clip(upper=5).dropna()
-    pos = x.index.searchsorted(events + pd.Timedelta(minutes=20))
-    valid = pos < len(x)
-    lag = x.index[pos[valid]] - events[valid]
-    hit = x.index[np.unique(pos[valid][lag < pd.Timedelta(days=4)])]
+    # Select the first post-release close even when it is a switch. That
+    # return is missing, so neither a zero nor the following day enters.
+    dates = daily.index if switches else x.index
+    pos = dates.searchsorted(events + pd.Timedelta(minutes=20))
+    valid = pos < len(dates)
+    lag = dates[pos[valid]] - events[valid]
+    hit = dates[np.unique(pos[valid][lag < pd.Timedelta(days=4)])]
     sample = x[(x.index >= "2010") & (x.index < "2024-12-20")]
     is_event = sample.index.isin(hit)
     return float(sample[is_event].mean()/sample[~is_event].mean()), int(is_event.sum())
 
 
-def _short_check(key, daily, hourly, events):
+def _short_check(key, daily, hourly, events, crossings=()):
     """run2y.py's original hourly bucket, winsorisation and non-event control."""
     events = events[(events >= "2024-12-20") & (events <= "2026-12-24 20:00")]
     index = pd.date_range("2024-09-10", "2026-12-24", tz="UTC")
@@ -1330,7 +1417,7 @@ def _short_check(key, daily, hourly, events):
             raw = np.full(len(days), np.nan)
             raw[ok] = np.where(s[b[ok]]-s[a[ok]] <= 5*_DAY, v[b[ok]]-v[a[ok]], np.nan)
         else:
-            raw = _hour_moves(_seconds(hourly.index), hourly.to_numpy(), times, 24)
+            raw = _hour_moves(_seconds(hourly.index), hourly.to_numpy(), times, 24, _seconds(crossings))
         moves = pd.Series(np.abs(raw), index=days).dropna()
         moves = moves.clip(upper=moves.quantile(.995))
         sizes = (moves / moves.shift().rolling(42, min_periods=20).mean()).clip(upper=5).dropna()
@@ -1348,15 +1435,16 @@ def study_check(prices, sheets):
         events = pd.DatetimeIndex([r["t"] for r in sheets[kind]["events"]])
         for m in spec["markets"]:
             key = m["m"]
-            daily, hourly = prices[key][:2]
+            daily, hourly, _, switches, crossings = prices[key]
             start = "2024-09-01" if key.startswith("KR") and markets.is_yield(key) else (
                 "2015" if key == "SG2Y" else "2010")
-            if key not in {"USDIDR", "USDPHP"}:
+            if key not in {"USDIDR", "USDPHP", "UK2Y", "UK10Y"}:
                 daily = daily.loc[start:]
             for label in ("24", "L"):
                 if m["r"+label] is None:
                     continue
-                ratio, n = (_short_check(key, daily, hourly, events) if label == "24" else _long_check(daily, events))
+                ratio, n = (_short_check(key, daily, hourly, events, crossings) if label == "24" else
+                            _long_check(daily, events, switches))
                 pairs.append((kind, key, label, m["r"+label], ratio, m["n"+label], n))
     return pd.DataFrame(pairs, columns=["kind", "market", "window", "study", "ratio", "n_study", "n"])
 
@@ -1623,6 +1711,12 @@ def add_rows(kind, doc, recent, held, work, tapes, other, now):
                 continue
             tape = tapes.get(key)
             x = row[6][i]
+            if x:
+                # The study permits up to two hours of missing bars at
+                # the end of an archive. A live window must still elapse.
+                for slot, length in ((FOUR, 4), (HOURS, 24)):
+                    if trading_end(int(event["t"].timestamp()), length) > now.timestamp():
+                        x[slot] = x[slot+6] = x[slot+12] = None
             old = existing[6][i] if existing else None
             if old:
                 if not x or old[20] != x[20] or (old[21] and old[21] != x[21]):
@@ -1728,11 +1822,13 @@ def main():
         with _ARCHIVE.open(newline="") as f:
             for row in csv.DictReader(f):
                 original[row["type"]]["events"].append(dict(t=datetime.fromisoformat(row["utc"])))
-        print("Study dates")
+        print("Study dates and original futures")
+        report_check(study_check(_study_inputs(prices), original))
+        print("Study dates, cash Russell and switch returns removed")
         report_check(study_check(prices, original))
         sheets = releases(_FREEZE, _TYPES)
         release_audit(sheets)
-        print("Checked dates")
+        print("Checked dates, cash Russell and switch returns removed")
         report_check(study_check(prices, sheets))
     else:
         publish(args.out, datetime.now(UTC))

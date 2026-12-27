@@ -45,8 +45,27 @@ function cutoff(years) {
   return d.toISOString().slice(0, 10);
 }
 
-function unpack(text) {
-  const bytes = Uint8Array.from(atob(text), c => c.charCodeAt(0));
+// Python's b85 alphabet saves another 6% on the two widest market tables.
+function base85(text) {
+  const alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_\x60{|}~';
+  if (text.length % 5 === 1) throw Error('Incomplete data');
+  const result = new Uint8Array(Math.floor(text.length * 4 / 5));
+  let pos = 0;
+  for (let i = 0; i < text.length; i += 5) {
+    let word = 0;
+    for (let k = 0; k < 5; k++) {
+      const digit = i+k < text.length ? alphabet.indexOf(text[i+k]) : 84;
+      if (digit < 0) throw Error('Invalid data');
+      word = 85*word + digit;
+    }
+    if (word > 0xffffffff) throw Error('Invalid word');
+    for (let shift = 24; shift >= 0 && pos < result.length; shift -= 8) result[pos++] = word >>> shift;
+  }
+  return result;
+}
+
+function unpack(text, compact = false) {
+  const bytes = compact ? base85(text) : Uint8Array.from(atob(text), c => c.charCodeAt(0));
   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));
 }
 
@@ -62,14 +81,20 @@ function decode(rows, {markets, compact}, tape, extra) {
       const i = compact ? m * rows.length + r : r * width + m;
       const byte = col => tape[col * n + i];
       if (byte(30) === 255) return null;
-      const v = [];
+      const v = [], shares = [];
       for (let j = 0; j < 12; j++) {
-        const u = byte(2 * j) + 256 * byte(2 * j + 1);
+        const u = compact ? byte(j) + 256 * byte(j + 12) : byte(2 * j) + 256 * byte(2 * j + 1);
         const moveScale = (unit === 'bp' ? 100 : 1000) / (compact && j !== DAILY ? 10 : 1);
         const scale = j < 6 ? moveScale : (j === 10 ? 1000 : 100);
-        v.push(u === 65535 ? null : (u - 32767) / scale);
+        const value = !compact ? u - 32767 : j >= 6 ? u : (u & 1) ? -(u + 1) / 2 : u / 2;
+        v.push(u === 65535 ? null : value / scale);
+        if (j >= 6) {
+          const share = byte(18 + j);
+          const correction = compact ? Math.floor(100 * scale ** 2 / (scale ** 2 + u ** 2)) - 100 : 0;
+          shares.push(share === 255 ? null : share + correction);
+        }
       }
-      for (let col = 24; col < 30; col++) v.push(byte(col) === 255 ? null : byte(col));
+      v.push(...shares);
       v.push(byte(30), byte(31) === 255 ? null : overlaps[byte(31)], session(byte(32)), session(byte(33)));
       return v;
     });
@@ -91,7 +116,7 @@ async function load(base, id, request) {
   const d = await res.json();
   if (d?.v !== 1 || d.kind !== id || !d.markets?.length || !Array.isArray(d.sources) || !Array.isArray(d.gaps) ||
       !d.markets.every(m => m.id && m.name && ['%', 'bp'].includes(m.unit))) throw Error('Different release');
-  const [[rows, extra], tape] = await Promise.all([unpack(d.data).json(), unpack(d.tape).arrayBuffer()]);
+  const [[rows, extra], tape] = await Promise.all([unpack(d.data).json(), unpack(d.tape, d.compact).arrayBuffer()]);
   decode(rows, d, new Uint8Array(tape), extra);
   d.rows = rows.map(([utc, actual, cons, prev, surprise, unit, markets, note]) => {
     // The calendar puts a date-only OPEC meeting at 23:59 Vienna, after

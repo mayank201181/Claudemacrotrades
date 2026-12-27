@@ -373,6 +373,9 @@ def test_first_print_and_policy_regimes_are_kept_separate():
     assert event("KR_CPI", "2025-03-05")[2] == 1.95
     assert event("JP_BOJ", "2013-04-04")[1:5] == [None]*4
     assert event("ID_BI", "2016-08-19")[3] is None
+    assert event("IN_RBI", "2022-05-04")[1:4] == [4.4, None, 4]
+    assert event("PH_BSP", "2020-04-16")[1:4] == [2.75, None, 3.25]
+    assert event("TH_BOT", "2020-03-25")[1:4] == [.75, .5, .75]
     assert "Slope" in event("SG_MAS", "2026-07-27")[7]
     assert event("TW_CBC", "2026-12-17")[1:3] == [2.125, 2.125]
     assert event("US_CLAIMS", "2026-12-23")[5] == "K"
@@ -468,6 +471,19 @@ def test_yahoo_rejects_daily_fx_and_converts_exchange_dates_and_bar_ends(monkeyp
     assert H.yahoo("USDJPY", True, start, NOW).index[0] == pd.Timestamp("2026-06-03T00:30Z")
     with pytest.raises(ValueError):
         H.yahoo("USDJPY", True, start, datetime.fromisoformat("2026-06-03T00:29Z"))
+
+
+def test_all_control_windows_containing_this_kind_are_excluded():
+    index = pd.bdate_range("2024-01-01", periods=220, tz="UTC")
+    # Only the two releases ever jump by 9. The other two-day and five-day
+    # controls overlapping those jumps must not raise the ordinary-day share.
+    changes = np.ones(len(index))
+    changes[[60, 165]] = 9
+    tape = daily_tape("USDJPY", index, changes.cumsum())
+    events = [dict(t=(index[i]-pd.Timedelta(hours=1)).to_pydatetime()) for i in (60, 165)]
+    a, b = tape.measure(events, lambda *_: None)
+    assert a[H.DAY+12] == b[H.DAY+12] == a[H.TWO+12] == b[H.TWO+12] == 0
+    assert a[H.BEFORE+12] == b[H.FIVE+12] == 100
 
 
 def test_dense_public_windows_cannot_join_into_one_daily_path():
@@ -670,6 +686,21 @@ def test_weekly_rolloff_and_publish_size_guards(tmp_path):
     with pytest.raises(ValueError, match="limit"):
         H.save(tmp_path, {k: {"data": "a"*60_000} for k in TYPES})
     assert not list(tmp_path.iterdir())
+
+
+def test_claims_with_hourly_windows_for_all_260_weeks_still_fits():
+    doc = history_doc("US_CLAIMS")
+    sample, rows = H.unpack(doc), H.unpack(doc)
+    rng = np.random.default_rng(20261227)
+    for r in rows:
+        for i, cell in enumerate(r[6]):
+            newer = sample[rng.integers(100)][6][i]
+            if cell and newer:
+                for j in (2, 3, 8, 9, 14, 15):
+                    cell[j] = newer[j]
+    full = H.pack("US_CLAIMS", doc, [dict(m) for m in doc["markets"]], rows)
+    assert H.unpack(full) == rows
+    assert len(H._json(full)) < 100_000
 
 
 def test_release_job_keeps_the_edition_and_two_minute_budget():
