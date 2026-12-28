@@ -30,7 +30,8 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
       if (fail === k) return { data: null, error: new Error('down') };
       const data = { dash_index: { digests: [], book: {} }, dash_theme_pages: PAGES.map(({ d, model, effort, built_at }) => ({ d, model, effort, built_at })),
         dash_theme_page: PAGES.find((x) => x.model === a?.p_model && x.d === a?.p_d) ?? null, dash_feed_index: a?.p_family === 'takeaways' ? index : [],
-        dash_feed: a?.p_family === 'takeaways' ? feeds.filter((x) => x.d === a?.p_d) : [] };
+        dash_feed: a?.p_family === 'takeaways' ? feeds.filter((x) => x.d === a?.p_d) : [],
+        dash_feed_of: feeds.filter((x) => x.d === a?.p_d && a.p_sources?.includes(x.source)).map((x) => (a.p_text ? x : { ...x, intro: undefined, sections: undefined, has_text: true })) };
       return { data: k in data ? data[k] : [], error: null }; },
     auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session: { user: { email: 'owner@example.test' } } } }) },
   }) };

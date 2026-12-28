@@ -562,7 +562,7 @@
     const newest = (index) => [...index, ...(SHARE ? [] : sourceLists || []).filter((x) => x.family === family)].map((x) => x.d).sort().pop();
     const before = print(fs.rows[was] || []), first = newest(fs.index);
     try {
-      const [next, got] = await Promise.all([rpc('dash_feed_index', { p_family: family }), rpc('dash_feed', { p_family: family, p_d: was }), LISTED.includes(family) ? readLists(true) : null]);
+      const [next, got] = await Promise.all([rpc('dash_feed_index', { p_family: family }), readFeed(family, was), LISTED.includes(family) ? readLists(true) : null]);
       if (!active()) return;
       if (!Array.isArray(next) || !Array.isArray(got)) throw new Error();
       const index = next.filter((x) => markDay(x?.d) && x.d <= sgtToday() && (view === family || (Array.isArray(x.sources) && x.sources.some(mine))));
@@ -934,6 +934,9 @@
     const m = state.model;
     return DAILY.includes(m) ? (src) => onButton(m, src) : (src) => !DAILY.includes(src) && src !== SAME.carbon;
   };
+  // A button of News asks for its own pages only: the whole day of all writers was 3.5 MB on 28 Dec 2026.
+  const feedOf = (m, d, text = true) => rpc('dash_feed_of', { p_family: 'takeaways', p_d: d, p_sources: [m, SAME[m]].filter(Boolean), p_text: text });
+  const readFeed = (family, d, text) => feedView(family) !== family && DAILY.includes(state.model) ? feedOf(state.model, d, text) : rpc('dash_feed', { p_family: family, p_d: d });
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon', antigravity: 'Antigravity', grok: 'Grok', codex: 'Codex',
     antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', grok_writer: 'Grok', codex_writer: 'Codex', neon_writer: 'Neon', antigravity_writer: 'Antigravity', opus_writer: 'Opus 5.6', carbon_writer: 'Carbon, same notes as the others', gemini_opus_writer: 'Gemini + Opus' };
@@ -967,7 +970,7 @@
       const invalid = !!((x.sent_at && sent == null) || (x.parsed_at && parsed == null) || (sent && parsed && sent > parsed));
       const readable = s => typeof s === 'string' && !!s.replace(/<[^>]*>|&nbsp;|&#160;/gi, '').trim();
       const content = !!((Array.isArray(x.sections) && x.sections.some(s => readable(s?.html)))
-        || readable(x.intro) || x.themes?.length || x.sixty?.length);
+        || readable(x.intro) || x.themes?.length || x.sixty?.length || x.has_text === true);
       const prior = by.get(src);
       // A replay of an older message can parse after a newer email. Keep
       // one message intact. Ties with conflicting evidence are unreadable.
@@ -1067,7 +1070,7 @@
       try {
         const page = digest && !editionOn(model, d) && pageOn(model, d);
         const detail = page ? [pageReceipt(page)] : digest ? [await rpc('dash_digest', { p_model: model, p_d: d })]
-          : await rpc('dash_feed', { p_family: family, p_d: d });
+          : await readFeed(family, d, false);
         if (active()) history.set(entry(d), receipts(family, d, detail));
       } catch { if (active()) history.set(entry(d), null); }
     }
@@ -1141,7 +1144,7 @@
     $('#feedMeta').textContent = '';
     $('#sourceSeg').innerHTML = '';
     try {
-      const next = fs.rows[key] || await rpc('dash_feed', { p_family: family, p_d: key });
+      const next = fs.rows[key] || await readFeed(family, key);
       if (!active()) return;
       if (!Array.isArray(next)) throw new Error();
       fs.rows[key] = next.filter(x => x?.source && (!x.d || x.d === key) && (!x.family || x.family === family) && mine(x.source));
@@ -3167,7 +3170,7 @@
         pageCache.set(key, p);
         return { name: 'Opus 5.6', at: page.built_at, html: window.MacroDeskThemePages.peek(p) };
       }
-      const rows = (await rpc('dash_feed', { p_family: 'takeaways', p_d: d })).filter((r) => r?.source === m).sort((a, b) => String(b.sent_at).localeCompare(String(a.sent_at)));
+      const rows = (await feedOf(m, d)).filter((r) => r?.source === m).sort((a, b) => String(b.sent_at).localeCompare(String(a.sent_at)));
       return { name: SOURCE_NAME[m], at: rows[0]?.sent_at, html: rows[0] ? geminiThemes(rows[0], false, 0) : '' };
     },
     goPage: ({ m, d }) => {

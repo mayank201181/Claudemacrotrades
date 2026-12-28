@@ -47,6 +47,7 @@ request. The device is a named row the owner can revoke (Countries tab, "Trades 
 | `dash_trades` | `{"p_model": "fable"\|"opus"\|"gemini"}` | the trade book (open, pending, closed, marks) |
 | `dash_feed_index` | `{"p_family": "takeaways"\|"youtube"\|"podcast"\|"grok"\|"substack"}` | dates and sources available |
 | `dash_feed` | `{"p_family": ..., "p_d": "YYYY-MM-DD"}` | that day's digest copies from every source |
+| `dash_feed_of` | `{"p_family": "takeaways", "p_d": ..., "p_sources": ["carbon"], "p_text": true}` | the same for the named sources only; `p_text` false leaves the text out |
 | `dash_questions` | `{}` | open questions and prediction-market odds |
 | `dash_voices` / `dash_voice` | `{"p_scope": "all"\|"live"}` / `{"p_voice": name, "p_scope": ...}` | voices scorecard |
 | `dash_positioning` / `dash_positioning_series` | `{}` / `{"p_series": id}` | positioning tab |

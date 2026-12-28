@@ -34,6 +34,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     const stub = `window.__calls=[];(()=>{const F=${JSON.stringify(FEEDS)},G=${JSON.stringify(GROK)},T=${JSON.stringify(TRADES)};
       const read=(fn,a)=>fn==='dash_grok_live'?G.filter(r=>!a.p_before||r.sent_at<a.p_before).slice(0,a.p_limit)
         :fn==='dash_feed_index'||fn==='dash_share_feed_index'?[...new Set(F.filter(r=>r.family===a.p_family).map(r=>r.d))].map(d=>({d,sources:F.filter(r=>r.family===a.p_family&&r.d===d).map(r=>r.source)}))
+        :fn==='dash_feed_of'?F.filter(r=>r.family===a.p_family&&r.d===a.p_d&&a.p_sources.includes(r.source))
         :fn==='dash_feed'||fn==='dash_share_feed'?F.filter(r=>r.family===a.p_family&&r.d===a.p_d)
         :fn==='dash_index'?{digests:[],book:{}}:fn==='dash_trades'?(a.p_model==='opus'?T:{trades:[],book:{}}):fn==='dash_research'?{runs:[],scans:[]}:fn==='dash_debates'?${JSON.stringify(DEBATES)}:/access$/.test(fn)?'approved':[];
       window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:${session ? "{user:{email:'o@example.test'}}" : 'null'}}}),onAuthStateChange(){},signOut:async()=>({})},

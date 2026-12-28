@@ -34,7 +34,8 @@ function load(page) {
   w.supabase = { createClient: () => ({
     rpc: async (k, a) => { const data = { dash_index: { digests: [], book: {} }, dash_theme_pages: PAGES.map(({ d, model, effort, built_at }) => ({ d, model, effort, built_at })),
       dash_theme_page: PAGES.find((x) => x.model === a?.p_model && x.d === a?.p_d) ?? null,
-      dash_feed_index: a?.p_family === 'takeaways' ? [{ d: '2026-12-25', sources: ['antigravity_opus_writer', 'carbon'] }] : [], dash_feed: a?.p_family === 'takeaways' ? FEEDS : [] };
+      dash_feed_index: a?.p_family === 'takeaways' ? [{ d: '2026-12-25', sources: ['antigravity_opus_writer', 'carbon'] }] : [], dash_feed: a?.p_family === 'takeaways' ? FEEDS : [],
+      dash_feed_of: FEEDS.filter((x) => a?.p_sources?.includes(x.source)) };
     return { data: k in data ? data[k] : [], error: null }; },
     auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session: { user: { email: 'owner@example.test' } } } }) } }) };
   for (const k of ['Vol', 'Positioning', 'AttentionTab']) w['MacroDesk' + k] = { render() {}, unmount() {} };
