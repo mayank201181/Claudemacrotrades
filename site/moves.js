@@ -9,7 +9,8 @@
   const SHOWN = 30, HORIZONS = [1, 2, 5, 10, 20], DAY = 86400e3;
   const YEARS = [1, 2, 5, 10, 20, 0];
   const lookbacks = YEARS.map((y, i) => [i, y ? y + 'Y' : 'Max']);
-  const ui = {h: 0, group: '', way: 0, all: false, look: 3};
+  // null means latest, '' means waiting for the newest date. Never persist a past date across visits.
+  const ui = {h: 0, group: '', way: 0, all: false, look: 3, date: null};
   try {
     const saved = sessionStorage.getItem('moves-lookback');
     if (saved && /^[0-5]$/.test(saved)) ui.look = Number(saved);
@@ -67,6 +68,57 @@
     if (!valid(d)) throw new Error('Unexpected file');
     cache = {data: d, at: Date.now()};
     return d;
+  }
+
+  // The files can reach the CDN separately, including on a same-day settlement update.
+  const sameEdition = (file, d) => file?.version === 1 && file.asof === d.asof && file.built_at === d.built_at;
+  function dateIndex(file, d) {
+    if (!sameEdition(file, d) || !Array.isArray(file.dates) || !file.dates.length ||
+        !file.dates.every(({date, count}, i, all) => iso(date) && (!i || date < all[i - 1].date) &&
+          Number.isInteger(count) && count > 0 && count <= d.rows.filter(r => r.last >= date).length)) throw Error('Invalid dates');
+    return file.dates;
+  }
+
+  function snapshot(file, d, {date, count}) {
+    const markets = new Map(d.rows.map(r => [r.id, r]));
+    if (!sameEdition(file, d) || file.date !== date || !Array.isArray(file.rows) || file.rows.length !== count ||
+        markets.size !== d.rows.length) throw Error('Wrong edition');
+    const vector = a => Array.isArray(a) && a.length === HORIZONS.length;
+    const rank = p => p === null || (Number.isInteger(p) && p >= 0 && p <= 100);
+    const rows = file.rows.map(r => {
+      const market = markets.get(r.id);
+      if (!market || typeof r.id !== 'string' || date > market.last || !iso(r.first) || r.first > date ||
+          ![r.move, r.sigma].every(a => vector(a) && a.every(v => v === null || fin(v))) ||
+          (market.last === date && ['move', 'sigma'].some(k => r[k].some((v, i) => market[k][i] !== v))) ||
+          !vector(r.p) || !r.p.every(a => Array.isArray(a) && a.length === YEARS.length && a.every(rank)) ||
+          r.move.some((v, i) => v === null && (r.sigma[i] !== null || r.p[i].some(fin))) ||
+          [r.private, r.late].some(v => v !== undefined && typeof v !== 'boolean') ||
+          (r.disputed !== undefined && !(Array.isArray(r.disputed) && r.disputed.every(s => iso(s) && s <= date))) ||
+          (r.from !== undefined && !(iso(r.from) && r.from < date)) ||
+          (r.contract !== undefined && typeof r.contract !== 'string')) throw Error('Invalid reading');
+      markets.delete(r.id); // catches duplicates and leaves exactly the omitted markets
+      const {name, group, unit} = market;
+      return {...r, name, group, unit, last:date, behind:0};
+    });
+    const left = [...markets.values()];
+    if (left.some(r => r.last === date)) throw Error('Missing reading');
+    return {date, rows, asof:d.asof, left};
+  }
+
+  function coverage({rows, date, left}) {
+    const text = `${rows.length} of ${rows.length + left.length} markets have a close for ${day(date)}. `;
+    if (!left.length) return node('p', 'mv-coverage', text + '0 left out.');
+    const list = node('details', 'mv-coverage'), summary = node('summary', '', text);
+    summary.append(node('strong', '', left.length + ' left out.'));
+    list.append(summary);
+    for (const group of GROUPS) {
+      const names = left.filter(r => r.group === group).map(r => r.name);
+      if (!names.length) continue;
+      const line = node('p');
+      line.append(node('strong', '', group), ' · ' + names.join(', '));
+      list.append(line);
+    }
+    return list;
   }
 
   // A late settlement or a failed history build can leave two editions in flight.
@@ -130,10 +182,10 @@
     const notice = button.closest('.att-tab').querySelector('.mv-notice');
     notice.textContent = '';
     try {
-      const {open} = await import('./moves-history.js');
+      const {open} = await import('./moves-history.js?c56');
       if (!context.live() || !button.isConnected || document.querySelector('.mv-sheet')) return;
       sheet = open({button, row: r, i, asof: d.asof, look: card ? YEARS.indexOf(0) : ui.look,
-        choose: context.choose, ranks: context.reading, card},
+        choose: context.choose, ranks: context.reading, selected: !!d.date, card},
         {node, seg, get, move, sigma, date, iso, cutoff, percentile, lookbacks, HORIZONS, YEARS, expected});
     } catch {
       notice.textContent = 'Move history did not load. Select the move to retry.';
@@ -142,9 +194,10 @@
 
   function draw(box, d, context) {
     const again = change => { Object.assign(ui, change); draw(box, d, context); };
+    const reading = r => d.date ? r : context.rows?.[r.id];
     const count = g => d.rows.filter(r => g ? r.group === g : r.group !== 'FX crosses').length;
     const rows = pick(d.rows, ui), h = HORIZONS[ui.h];
-    const scope = pick(d.rows, {...ui, way: 0}).filter(r => fin(r.sigma[ui.h]));
+    const scope = (d.date ? rows : pick(d.rows, {...ui, way: 0})).filter(r => fin(r.sigma[ui.h]));
     const many = scope.filter(r => big(r.sigma[ui.h])).length;
 
     const filters = node('div', 'att-filters mv-filters'), paints = [];
@@ -152,7 +205,7 @@
     const years = node('div', 'mv-look');
     years.append(node('span', 'small muted', 'Lookback'), look);
     filters.append(
-      seg('Asset class', [['', `All ${count('')}`], ...GROUPS.filter(count).map(g => [g, `${g} ${count(g)}`])], ui.group,
+      seg('Asset class', [['', `All ${count('')}`], ...GROUPS.filter(g => count(g) || ui.group === g).map(g => [g, `${g} ${count(g)}`])], ui.group,
         group => again({group, all: false})),
       seg('Direction', [[0, 'Absolute'], [1, 'Up'], [-1, 'Down']], ui.way, way => again({way, all: false})), years);
 
@@ -176,15 +229,19 @@
       name.append(node('span', '', r.name));
       const small = [ui.group ? '' : r.group, r.contract].filter(Boolean).join(' · ');
       if (small) name.append(node('small', 'muted', small));
-      if (r.last < d.asof) name.append(node('small', 'warn', `${day(r.last)} close` +
+      if (d.date) {
+        if (r.from) name.append(node('small', 'muted', '1d from ' + day(r.from)));
+        if (r.late) name.append(node('small', 'warn', 'Before late settlement'));
+        if (r.private) name.append(node('small', 'muted', 'Some moves withheld'));
+      } else if (r.last < d.asof) name.append(node('small', 'warn', `${day(r.last)} close` +
         (r.behind ? `, stale by ${r.behind} session${r.behind === 1 ? '' : 's'}` : ' (market closed since)')));
-      if (r.last > d.asof) name.append(node('small', 'muted', `${day(r.last)} close`)); // an Asian close, on a daytime rebuild
+      else if (r.last > d.asof) name.append(node('small', 'muted', `${day(r.last)} close`)); // an Asian close, on a daytime rebuild
       if (r.disputed?.length) name.append(node('small', 'warn', `second source differs on ${r.disputed.map(day).join(', ')}`));
       const short = node('small', 'muted');
       name.append(short);
       tr.append(name);
       paints.push(() => {
-        const rank = context.rows?.[r.id], from = cutoff(r.last, ui.look);
+        const rank = reading(r), from = cutoff(r.last, ui.look);
         short.hidden = !(from && rank?.last === r.last && iso(rank.first) && rank.first > from && rank.first < r.last);
         short.textContent = short.hidden ? '' : '* Since ' + date(rank.first);
       });
@@ -199,7 +256,7 @@
         b.append(value, node('small', '', change), badge);
         td.append(b);
         paints.push(() => {
-          const p = percentile(r, context.rows?.[r.id], i, ui.look);
+          const p = percentile(r, reading(r), i, ui.look);
           badge.textContent = ordinal(p);
           badge.classList.toggle('mv-rare', p >= 90);
           badge.classList.toggle('mv-rarest', p >= 99);
@@ -228,9 +285,9 @@
       ' or higher · * shorter history');
     wrap.append(table);
     box.replaceChildren(filters,
-      node('p', 'small', `${many} of ${scope.length} moved 2σ or more over ${h} day${h > 1 ? 's' : ''}.` +
+      node('p', 'small mv-count', `${many} of ${scope.length} moved 2σ or more over ${h} day${h > 1 ? 's' : ''}.` +
         (ui.group ? '' : ' FX crosses have their own list, so one currency does not fill the top.')), legend, notice, wrap);
-    box.prepend(context.scan);
+    if (!d.date) box.prepend(context.scan);
     if (!rows.length) box.append(node('p', 'muted', 'No markets match.'));
     if (rows.length > SHOWN) {
       const more = node('button', 'ghost', ui.all ? `Top ${SHOWN} ▴` : `Show all ${rows.length} ▾`);
@@ -244,7 +301,8 @@
     notes.append(node('summary', '', 'How it is measured, and what is missing'),
       node('p', '', 'The percentile compares the size of the move in either direction with earlier moves over the same number ' +
         'of sessions. Ties count half. It needs 120 past moves. The lookback counts calendar years from each market’s close. ' +
-        'Max uses all available history. Select any move to see the dates and what followed.'),
+        'Max uses all available history. ' + (d.date ? 'Some moves are withheld to keep daily prices private.' :
+          'Select any move to see the dates and what followed.')),
       node('p', '', 'Bands use σ before rounding. A move of exactly +3σ goes in +3 to +4, and −3σ in −4 to −3. ' +
         'Windows overlap, so one shock can count on several days. For separate times, start with the oldest move in the ' +
         'band and count another only when it starts at or after the previous one ended.'),
@@ -254,8 +312,8 @@
         'month (1d and 2d), three months (5d and 10d) or six months (20d). The 10d and 20d estimates are rougher ' +
         'because few separate moves fit in that time.'),
       node('p', '', 'Yields, swaps, curves, spreads, fed funds and bank bills are in basis points: up means a higher yield or a ' +
-        'wider spread. Volatility indices are in points. FX is the 17:00 New York close, and the dollar index and the crosses ' +
-        'are built from the dollar pairs at that close. Each current commodity move stays on one futures contract at the ' +
+        'wider spread. Volatility indices are in points. FX uses a 17:00 New York cut. The quote can be earlier, especially ' +
+        'for onshore markets. The dollar index and the crosses use those dollar pairs. Each current commodity move stays on one futures contract at the ' +
         'exchange’s settlement, except the London Metal Exchange metals, which are the official 3-month price set at ' +
         'midday. A row that says “settlement window” was built before the settlement was out: it has the average price of the ' +
         'minutes in which the exchange sets it, 0.02% away on average. Older moves can use the front month. See each market ' +
@@ -304,14 +362,21 @@
   }
   function aim(name) {
     const r = cache?.data.rows.find(x => x.name === name);
-    if (r) { Object.assign(ui, {group: r.group, way: 0, all: true}); wanted = name; }
+    if (r) { Object.assign(ui, {group: r.group, way: 0, all: true, date: null}); wanted = name; }
   }
 
   let stop = () => {};
-  async function render(box, meta, live) {
+  async function render(host, meta, live) {
     stop();
     let shown = null, busy = false;
-    const scan = node('div');
+    const picker = node('div', 'mv-date'), info = node('div'), box = node('div'), scan = node('div');
+    const mode = seg('View', [[false, 'Last market update'], [true, 'Selected date']], ui.date !== null,
+      selected => { if (selected !== (ui.date !== null)) show(selected ? '' : null); });
+    const select = node('select');
+    select.setAttribute('aria-label', 'Market date');
+    select.onchange = () => show(select.value);
+    picker.append(mode, select);
+    info.setAttribute('role', 'status');
     const context = {live, scan, choose(value) {
       ui.look = value;
       try { sessionStorage.setItem('moves-lookback', String(value)); } catch { /* private browsing */ }
@@ -326,9 +391,11 @@
     }
     function stamp(d) {
       const due = expected(Date.now()), late = d.asof < due;
-      meta.textContent = `Closes to ${day(d.asof)} · built ` +
+      const title = ui.date === null ? 'Closes to ' + day(d.asof) :
+        ui.date ? 'Selected ' + day(ui.date) + ' ' + ui.date.slice(0, 4) : 'Selected date';
+      meta.textContent = title + ' · built ' +
         new Date(Date.parse(d.built_at) + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' SGT' +
-        (late ? ` · STALE by ${Math.round((Date.parse(due) - Date.parse(d.asof)) / DAY)}d, ${day(due)} close is out` : '');
+        (late ? ` · ${ui.date === null ? '' : 'Edition '}STALE by ${Math.round((Date.parse(due) - Date.parse(d.asof)) / DAY)}d, ${day(due)} close is out` : '');
       meta.className = late ? 'small warn' : 'small muted';
       if (late) clearScan(); // A request can straddle the next edition's deadline.
     }
@@ -345,6 +412,63 @@
         lastScan = text;
       } catch { if (token === request) clearScan(); }
     }
+    // Only an explicit date request needs the index. A new edition, another pick or
+    // switching to latest invalidates every pending response, even on the same day.
+    let dates, revision = 0, failed = false;
+    function show(value) {
+      revision++;
+      const selected = value !== null;
+      ui.date = value;
+      failed = false;
+      [...mode.children].forEach((b, i) => {
+        b.classList.toggle('active', Boolean(i) === selected);
+        b.setAttribute('aria-pressed', String(Boolean(i) === selected));
+      });
+      select.hidden = !selected || !dates;
+      info.replaceChildren();
+      stamp(shown);
+      if (!selected) {
+        draw(box, shown, context);
+        if (shown.asof >= expected(Date.now())) refreshScan(shown);
+        return;
+      }
+      clearScan();
+      box.replaceChildren();
+      info.textContent = 'Loading selected date…';
+      loadDate(value, revision);
+    }
+    async function loadDate(value, token) {
+      const current = () => token === revision && live();
+      try {
+        if (!dates) {
+          const index = await get('moves_dates.json');
+          if (!current()) return;
+          dates = dateIndex(index, shown);
+          select.replaceChildren(...dates.map(({date, count}) =>
+            new Option(`${day(date)}, ${count} market${count === 1 ? '' : 's'}`, date)));
+          select.hidden = false;
+        }
+        const entry = dates.find(d => d.date === value) || dates[0];
+        ui.date = select.value = entry.date;
+        stamp(shown);
+        const file = await get('moves_dates/' + entry.date + '.json');
+        if (!current()) return;
+        const data = snapshot(file, shown, entry);
+        info.replaceChildren(coverage(data), node('div', 'small muted', 'Includes later corrections to past closes.'));
+        if (value && value !== entry.date) {
+          info.prepend(node('p', 'small warn', `${day(value)} is no longer available. Showing ${day(entry.date)}.`));
+        }
+        draw(box, data, context);
+      } catch {
+        if (!current()) return;
+        failed = true;
+        box.replaceChildren();
+        const retry = node('button', 'ghost mv-retry', 'Retry');
+        retry.type = 'button';
+        retry.onclick = () => { dates = null; show(ui.date); };
+        info.replaceChildren(node('p', 'warn', 'Selected date is not available in this edition.'), retry);
+      }
+    }
     // While the view stays open: a new edition replaces the table, and an old one starts calling itself stale.
     async function refresh() {
       if (!live()) return stop();
@@ -355,16 +479,16 @@
         context.reading = loadRanks();
         const d = await load();
         if (!live()) return;
-        if (d.built_at !== shown?.built_at || d.asof !== shown?.asof) {
+        if (d.built_at !== shown?.built_at || d.asof !== shown?.asof || failed) {
           clearScan();
           if (shown) sheet?.superseded();
-          draw(box, d, context);
-        }
-        shown = d;
-        stamp(shown);
-        if (d.asof >= expected(Date.now())) refreshScan(d);
+          else host.replaceChildren(picker, info, box);
+          dates = null;
+          shown = d;
+          show(ui.date);
+        } else if (ui.date === null && d.asof >= expected(Date.now())) refreshScan(d);
         context.rows = await context.reading;
-        if (live()) context.paint();
+        if (live() && ui.date === null) context.paint();
       } catch {
         clearScan();
         if (live() && !shown) {
@@ -377,6 +501,7 @@
     const timer = setInterval(refresh, 5 * 60e3);
     document.addEventListener('visibilitychange', refresh);
     stop = () => {
+      revision++;
       clearScan();
       clearInterval(timer);
       document.removeEventListener('visibilitychange', refresh);
@@ -393,5 +518,5 @@
     el.replaceChildren(toolbar, box);
     return render(box, meta, () => deps.active() && box.isConnected);
   }
-  window.MacroDeskMoves = {tab, list, aim, unmount: () => stop(), _test: {pick, expected, move, sigma, valid}};
+  window.MacroDeskMoves = {tab, list, aim, unmount: () => { stop(); ui.date = null; }, _test: {pick, expected, move, sigma, valid}};
 })();

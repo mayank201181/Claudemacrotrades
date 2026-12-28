@@ -1335,6 +1335,20 @@ table.cmp-tally thead tr:first-child th { text-align: center; }
 .cmp-tally { margin: 0; } .cmp-cols + .card, .tablewrap:has(.cmp-tally) { margin-top: 12px; }
 
 /* Movers (site/moves.js) */
+.mv-date { display: flex; gap: .5rem .85rem; flex-wrap: wrap; align-items: center; margin-bottom: .75rem; }
+.mv-date button, .mv-date select, .mv-coverage summary, .mv-retry { min-height: 44px; }
+.mv-date select { font-size: 16px; min-width: 0; max-width: 100%; padding-inline: .75rem; }
+.mv-coverage { font-size: .95rem; margin: 0; overflow-wrap: anywhere; }
+.mv-coverage summary { cursor: pointer; padding: .6rem 0; }
+.mv-coverage summary strong { white-space: nowrap; }
+.mv-coverage summary strong, .mv-coverage summary::marker { color: var(--accent); }
+.mv-coverage p { margin: 0 0 .6rem; max-width: 64rem; }
+@media (max-width: 560px) {
+  .mv-date { margin-bottom: .35rem; }
+  .mv-date .seg, .mv-date select { width: 100%; }
+  .mv-date button { flex: 1 0 auto; padding-inline: .3rem; }
+  .mv-coverage summary { font-size: 12px; }
+}
 .mv-scan, .mv-scan-empty { margin: 0 0 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-wrap: pretty; }
 .mv-scan-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; }
 .mv-scan h2 { margin: 0; font-size: 1.15rem; font-weight: 650; }

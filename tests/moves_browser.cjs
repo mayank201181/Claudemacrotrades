@@ -807,6 +807,7 @@ async function scanCheck(browser, width, dark) {
   for (const [w, dark] of [[1280, false], [390, false], [320, true]]) await run(browser, w, dark);
   for (const width of [390, 1280]) for (const dark of [false, true]) await historyCheck(browser, width, dark);
   for (const width of [390, 1280]) for (const dark of [false, true]) await scanCheck(browser, width, dark);
+  await require('./moves_dates_browser.cjs')(browser, out);
   await browser.close();
   console.log('ok');
 })().catch(e => { console.error(e); process.exit(1); });
