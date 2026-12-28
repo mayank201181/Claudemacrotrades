@@ -3446,8 +3446,8 @@ a compliance view). Details in `docs/history.md`.
     for signed acts was live 12:04 to 12:09 SGT and is TAKEN OUT: the owner wants no such rule ("I don't want you to make a rule ... the model's
     intelligence should know when something is important", 12:06 SGT). What stays: `official.py` also reads three White House lists as a
     source. Cause on the Opus page: its instructions rank by what already moved a price and hold US domestic politics low, and 27 lines of older
-    bank forecasts stand first in "Also seen" by a rule of 24 Dec. OPEN: the proposal to drop such lines and end with a free reading of the day
-    waits for the owner's answer in the project chat.
+    bank forecasts stood first in "Also seen" by a rule of 24 Dec. DONE: neither live page's text holds that
+    rule any more, checked 28 Dec (owner's yes on dropping such lines: 28 Dec, 08:50 SGT).
     LATEST AFTER WEEKENDS AND HOLIDAYS (owner 25 Dec, 09:29 SGT: "For Monday it should be the last 72 hours ... from the last official close of
     that particular market"; he left the exact rule to us and may change it). Per market a story is new since 07:00 SGT on the last day that market
     traded, never less than 24 hours; news of no single market follows the US; a story already shown comes back as a short line "Thursday,
@@ -3889,9 +3889,12 @@ a compliance view). Details in `docs/history.md`.
     task "Mark macro book and tape" leaves both trade books as they stood on 27 Dec and goes on with the tape, the check of
     the closes, Asia rates, policy rates and questions; "GAID red team on live cards" is paused; the 23:00 sweep and its mail
     lost the line on open cards; "Update structural macro book" was paused at 20:50 already. The open Gemini trades stay open
-    and unmarked. Undo: docs/gemini_aids.md, "Trade upkeep stopped". OPEN: Carbon's
-    mail of Mon 28 Dec still copies the trade list with the figures of 27 Dec; the block goes from Tue 29 Dec, after the audit
-    thread says what its program needs.
+    and unmarked. Undo: docs/gemini_aids.md, "Trade upkeep stopped". Carbon's mail prints no trade list from Tue 29 Dec (28 Dec,
+    10:50 SGT, read back); a mail without cards leaves the Gemini book on the Trades tab as held.
+    28 Dec 2026, 10:18 SGT, HIS TAP "Yes, twice from tonight": the Gemini app reads the shows twice at night (tasks 01:00 twice, check
+    03:00, late shows 05:00) and everything else twice too (mails 06:00, late items 07:00), all daily, read back 10:33 SGT. The files for
+    these tasks are put up by hand at 00:15, 02:40, 04:46, 05:46, 07:03 and 07:52 SGT: project files
+    `themes_new/tools/gemini_reads/DAILY_JOB.md`. OPEN: a permanent runner for that job; the reader comparison again on Tue 29 Dec.
 
 137. **Attention list: which side of the range (23 Dec 2026 SGT; owner's ask 19:49 SGT, thread "Add Moves subtab to
     Attention").** He could not tell whether a "Weekly Extreme count" row is extreme on the low or the high side: its percentile
