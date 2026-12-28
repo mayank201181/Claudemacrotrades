@@ -37,7 +37,7 @@ async function check(browser, width, theme) {
     return window.MacroDeskAttentionTab.render(document.querySelector('main'),{active:() => true});
   },[doc,clock]);
   const tab = page.getByRole('button',{name:'Money due',exact:true});
-  const next = page.getByRole('button',{name:'Next 2 days',exact:true});
+  const next = page.getByRole('button',{name:'Upcoming',exact:true});
   const mode = k => page.locator('[data-period="' + k + '"]');
   const row = id => page.locator('.fc-row[data-id="' + id + '"]');
   const refresh = async () => {
@@ -50,7 +50,7 @@ async function check(browser, width, theme) {
       .filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => [e.className,e.scrollWidth,e.clientWidth]));
     assert.deepEqual(wide,[],where + ' ' + width + ' ' + JSON.stringify(wide.slice(0,3)));
   };
-  assert.deepEqual(await page.locator('.att-views button').allTextContents(), ['Next 2 days','Attention','Money due']);
+  assert.deepEqual(await page.locator('.att-views button').allTextContents(), ['Upcoming','Attention','Money due']);
   assert.equal(await next.getAttribute('aria-pressed'),'true');
   await refresh();
   const [[url,...opts]] = await page.evaluate(() => window.requests);

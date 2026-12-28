@@ -81,7 +81,7 @@ test('Watch opens on Next 2 days and lists only releases with a record',async t=
   const {w,watch,query,all,el,hits}=setup(t,files);
   await watch();
   assert.deepEqual(hits,['nextdays.json']);
-  assert.deepEqual(all('.att-views button').map(b=>[b.textContent,b.getAttribute('aria-pressed')]),[['Next 2 days','true'],['Attention','false']]);
+  assert.deepEqual(all('.att-views button').map(b=>[b.textContent,b.getAttribute('aria-pressed')]),[['Upcoming','true'],['Attention','false']]);
   assert.deepEqual(all('.nd-event h3').map(h=>h.textContent),['Jobs']);
   assert.match(query('.nd-lead').textContent,/^1 release has a clear record of moving markets: Jobs\.$/);
   const card=query('.nd-event').textContent;
@@ -139,7 +139,7 @@ test('Next 2 days calls itself stale, names lost sources, refuses a bad file and
     files['nextdays.json']=bad;
     advance(hour);
     await settled('next_days'); await settle();
-    assert.match(el.textContent,/Next 2 days unavailable right now/);
+    assert.match(el.textContent,/Upcoming unavailable right now/);
   }
   await settled('desk_attention');
 });

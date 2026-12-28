@@ -50,7 +50,7 @@ async function checkWatch(p,width,reads,errors) {
   }).map(e=>e.className||e.tagName)),[],name+' '+width+'px');
   await box.locator('.nd-event').waitFor();
   assert.deepEqual([...reads],['nextdays.json']);
-  assert.deepEqual(await views.allTextContents(),['Next 2 days','Attention']);
+  assert.deepEqual(await views.allTextContents(),['Upcoming','Attention']);
   assert.match(await box.locator('.nd-event').textContent(),/Fri 18 Dec 21:30 SGT.*US jobs.*EURUSD.*1\.6x an ordinary day/);
   await width_ok('Next 2 days');
   await p.screenshot({fullPage:true,path:path.join(out,'nextdays-'+width+'.png')});

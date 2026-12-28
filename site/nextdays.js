@@ -287,7 +287,7 @@
   async function list(go) {
     const d = await load(), old = (Date.now() - Date.parse(d.built_at)) / HOUR > MAX_HOURS ? ` · STALE, built ${when(d.built_at)}` : '';
     const hit = (e, more) => ({d: meetingDay(e.utc, e.id) ? e.utc.slice(0, 10) : new Date(at(e) + 8 * HOUR).toISOString().slice(0, 10),
-      from: 'Next 2 days', words: `${e.name} ${e.country}`,
+      from: 'Upcoming', words: `${e.name} ${e.country}`,
       text: `${e.allday ? date(e.allday) : when(e.utc, e.id)} · ${e.country === 'Global' || e.name.startsWith(e.country) ? '' : e.country + ', '}${e.name}${e.cons ? ', consensus ' + e.cons : ''}${more}${old}`,
       go: () => { ui.who.clear(); if (at(e) > reach(2).end) ui.span = 5; if (!RANK[e.tier]) ui.folds.add('rest'); go(); }});
     return [...d.events.filter(e => at(e) > Date.now() - OUT).map(e => hit(e, ` · ${TIER[e.tier]}` +
