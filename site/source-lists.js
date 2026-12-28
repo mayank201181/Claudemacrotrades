@@ -1,6 +1,7 @@
 // The Antigravity button on YouTube, Podcast and Substack (owner's ask, 25 Dec 2026): one or two sentences for each show or
 // newsletter that Antigravity's readers read, grouped by theme, the most useful for markets first. Code only builds the list.
-// Payload: { read, note, groups: [{ t, items: [[takeaway, [[show, title, when, url], ...]], ...] }], other: [...same items], none: [[show, title, when, url], ...] }
+// Grok's and Codex's lists (28 Dec 2026) carry a third part per line: the facts and views they noted on that show.
+// Payload: { read, note, groups: [{ t, items: [[takeaway, [[show, title, when, url], ...], [note, ...]?], ...] }], other: [...same items], none: [[show, title, when, url], ...] }
 (function () {
   const TOP = 6; // lines a theme shows before "more"
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -11,10 +12,11 @@
     return `${web(url) ? `<a href="${esc(web(url))}" target="_blank" rel="noopener noreferrer">${name}</a>` : name}${when ? ` · ${esc(when)}` : ''}`;
   };
   const SHOWS = 3; // shows named under a line before "more shows"
-  const line = ([text, shows]) => {
+  const line = ([text, shows, notes]) => {
     const all = arr(shows).map(show), rest = all.slice(SHOWS);
     return `<div class="sl-item"><p>${esc(text)}</p><p class="muted small">${all.slice(0, SHOWS).join('<br>')}</p>${
-      rest.length ? `<details class="muted small"><summary>${rest.length} more on this</summary>${rest.join('<br>')}</details>` : ''}</div>`;
+      rest.length ? `<details class="muted small"><summary>${rest.length} more on this</summary>${rest.join('<br>')}</details>` : ''}${
+      arr(notes).length ? `<details class="small"><summary>${arr(notes).length} noted</summary><ul>${arr(notes).map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}</div>`;
   };
   const short = (t) => String(t || '').split(/, | and /)[0];
   const count = (items) => arr(items).reduce((a, x) => a + arr(x[1]).length, 0);
