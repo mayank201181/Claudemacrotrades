@@ -1,0 +1,19 @@
+[
+  {
+    "topic": 1,
+    "headline": "Two-year yields rose at 11 of 13 modern post-Christmas sales but only 1 of 5 earlier ones.",
+    "n": 13,
+    "base_rate": "121/287 all D14 sales, 21/65 matched non-December sales. Earlier holiday sales 1/5 vs 131/271 other sales.",
+    "caveat": "Only one holiday sale shared today's 11:30 cutoff and same-day 5y supply. Its two-year yield was flat. No exact 11:00 Singapore TU history for these cases.",
+    "assets": [
+      "US Treasury 2y",
+      "TU",
+      "US Treasury 3y",
+      "US Treasury 5y",
+      "US Treasury 10y"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "Fresh excess reversed to −28.3 percentage points. Modern matched excess survived, but the search-adjusted p was 94.5%. TU fell after just 1/9 verified deadlines through 15:00.",
+    "grade": "D"
+  }
+]
