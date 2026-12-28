@@ -1,5 +1,5 @@
-// The whole-dashboard link after an approval ends (15 days, migration 068), on the two pieces of site/app.js that deal with it,
-// taken from the source and run with stand-ins: the read that brings the code page back, and the owner's list with its buttons.
+// The whole-dashboard link after an approval ends (15 days, migration 068), on the piece of site/app.js that deals with it,
+// taken from the source and run with stand-ins: the read that brings the code page back. The owner's list is in admin.test.cjs.
 // Run: node tests/share_expiry.test.cjs   (no browser and no package needed; every name and id is made up)
 'use strict';
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
@@ -38,13 +38,5 @@ const no = () => ({ data: null, error: { message: 'not authorised' } }), yes = (
   await assert.rejects(r.allRpc('dash_index'), { message: 'not authorised' }); assert.equal(r.seen.gates, 1);
   for (const o of [{ hidden: true }, { opened: false }]) { r = reader({ answers: [no()], gate: () => assert.fail(), ...o }); await assert.rejects(r.allRpc('dash_index')); }
   r = reader({ answers: [{ data: null, error: { message: 'timeout' } }], gate: () => assert.fail() }); await assert.rejects(r.allRpc('dash_index'), { message: 'timeout' });
-
-  const list = new Function('esc', cut("    const day = (t) =>", '    const waiting = list') + cut('    const status = (v) =>', '    box.innerHTML = `<details') + '; return (v) => [status(v), act(v)];')((s) => String(s));
-  const row = (v) => { const [s, a] = list({ id: 'x', tries: 0, ends: null, over: false, ...v }); return [s, [...a.matchAll(/data-to="(\w+)">(\w+)</g)].map((m) => m[2]).join(' ')]; };
-  assert.deepEqual(row({ state: 'approved', ends: '2027-01-12T04:00:00Z' }), ['approved until 12 Jan', 'Revoke']);
-  assert.deepEqual(row({ state: 'approved', ends: '2026-12-17T04:00:00Z', over: true }), ['ended 17 Dec, needs a new code', 'Allow Revoke']);
-  assert.deepEqual(row({ state: 'approved' }), ['approved', 'Revoke']);
-  assert.deepEqual(row({ state: 'revoked' }), ['revoked', 'Allow']); assert.deepEqual(row({ state: 'locked' }), ['locked', 'Allow']);
-  assert.match(row({ state: 'pending', code: 'ABCDEFGH' })[0], /waiting · code <b class="mono">ABCDEFGH<\/b>/); assert.equal(row({ state: 'pending', code: 'A' })[1], '');
   console.log('share expiry: passed');
 })().catch((e) => { console.error(e); process.exit(1); });

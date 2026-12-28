@@ -147,7 +147,7 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   const mine = load('https://desk.test/', { feeds: [feed('2026-12-26', 'grok_writer'), ...FEEDS] }), seen = load('https://desk.test/?view=all&k=abcdefgh', { feeds: [feed('2026-12-26', 'grok_writer'), ...FEEDS], storage: { visitorName: 'Desk Reader', tradesDevice: 'd'.repeat(32) }, approved: true });
   for (const x of [mine, seen]) await until(() => /Made-up opus_writer 2026-12-26/.test(x.feedText()), 'Opus 5.6 first');
   const tabs = (x) => [...x.d.querySelectorAll('#mainTabs button, .subtabs button')].filter((b) => !b.hidden).map((b) => b.dataset.tab || b.dataset.group || b.id);
-  assert.deepEqual(tabs(seen), tabs(mine).filter((t) => t !== 'history')); assert.ok(tabs(mine).includes('history'));
+  assert.deepEqual(tabs(seen), tabs(mine).filter((t) => !['history', 'admin'].includes(t))); assert.ok(tabs(mine).includes('history')); assert.equal(tabs(mine).filter((t) => t !== 'admin').length, tabs(mine).length - 1, 'Admin is his alone');
   assert.deepEqual(seen.seg(), mine.seg()); assert.deepEqual(seen.seg(), ['Opus 5.6', 'Carbon', 'Grok']);
   assert.ok(seen.$('#signout').hidden); assert.ok(seen.calls.every((k) => /^dash_(share_all|all_access)$/.test(k)), 'every read goes through the link\'s own door');
   console.log('three pages view: all checks passed');

@@ -52,7 +52,7 @@ ok('Access.gs: no 4-letter or 4-digit wording left');
     assert.ok(m.body.includes('Code: ' + x.code), m.body);                       // the whole 8 characters, unbroken
     assert.match(m.body, /The code is 8 characters, letters and digits, with no 0, O, 1, I or L/);
     assert.match(m.body, /five wrong tries lock the request/);
-    assert.match(m.body, /Countries tab, bottom, Code link access, Revoke/);
+    assert.match(m.body, /Admin \(the last tab\), Revoke/);
     assert.ok(!/4-letter|4-digit|4 letters|4 digits/.test(m.subject + m.body));
     assert.ok(m.body.startsWith(x.name + ' opened a Macro Desk share link'));
   });

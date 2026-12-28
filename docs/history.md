@@ -12,6 +12,10 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+- **28 Dec 2026, the Admin tab** (asked 20:49 SGT). A friend typed the new code at 20:10 and he could not find the name: the list under
+  Countries put four requests from 6 Dec that never got a code on top, and its last column, with Revoke, ran off his phone. The two
+  lists are now one tab of his own at the end of the menu, whole-dashboard people first, each with the end date and a button in view.
+  Lesson: a list that is there to act on puts what is live on top and old rows away. Migration 069 adds the start date.
 - **28 Dec 2026, a code on the whole-dashboard link lasts 15 days** (asked 20:00 SGT). An approval used to last until it was revoked. The
   days now run from the moment the code is entered; then the device gets the code page and a fresh code goes to his mail. The
   server checks it on every read, so a page left open ends too. The Astra reader, approved 14 Dec, would have stopped on 29 Dec
