@@ -3255,12 +3255,17 @@ a compliance view). Details in `docs/history.md`.
     KNOWN FAULTS, not fixed yet, so do not lean on these reads:
     - Every FX vol percentile compares against history priced at spot instead of the forward (the open point of item 132). Hybrid's
       implied gaps use the same history.
+      STILL OPEN 28 Dec (vol-data 00:52 UTC): 278 of 342 FX marks have forwards behind half or fewer of their prints. Tagged and not ranked, but
+      each still carries a percentile.
     - Equity and FX correlations for Korea, Hong Kong and Taiwan pair closes hours apart; aligned closes change the number a lot.
+      STILL OPEN 28 Dec: `corr_shift.py` tests leads and lags but nothing aligns the closes; EURKRW/KOSPI is in the live shift list.
     - Three-month book: a stop books -1.0R whatever the close, R is counted from the fill instead of the plan, and no test refuses a
       fill with negative expected value (R27).
     - FX cards quote reward to risk from spot and add the forward points again (R07); yield-card stops sit at about half the R65 floor (R99).
     - `dash.event_cal`: 24 of the 46 high-impact releases due 23 Dec to 31 Jan are missing (China CPI, trade and GDP, Bank Indonesia and
       BSP among them) and no row carries a consensus.
+      PARTLY OPEN 28 Dec: the table has no future row for China CPI, trade and GDP, Bank Indonesia or BSP. Watch > Next 2 days has its
+      own sources, with consensus where published, so it does not depend on this table alone.
     Also in the document: length (about 50,000 words can be about 30,000 with every decision's support kept), evidence weights by
     family instead of by tab, eight controls (tests before anything goes live comes first), and what to fold or retire.
     CHECKED Wed 23 Dec about 09:10 SGT on the morning's files: closes, scanner labels (LEAST SHORT), core PCE lead (42%), futures on one
