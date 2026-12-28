@@ -1,0 +1,1065 @@
+date,state,type,id,evidence
+2016-10-13,NC,storm,DR-4285-NC,"FEMA Hurricane Matthew (DR-4285), declared 2016-10-10, 50 designated areas"
+2016-10-20,NC,storm,DR-4285-NC,"FEMA Hurricane Matthew (DR-4285), declared 2016-10-10, 50 designated areas"
+2016-10-27,NC,storm,DR-4285-NC,"FEMA Hurricane Matthew (DR-4285), declared 2016-10-10, 50 designated areas"
+2016-11-03,NC,storm,DR-4285-NC,"FEMA Hurricane Matthew (DR-4285), declared 2016-10-10, 50 designated areas"
+2016-11-10,NC,storm,DR-4285-NC,"FEMA Hurricane Matthew (DR-4285), declared 2016-10-10, 50 designated areas"
+2017-08-31,TX,storm,DR-4332-TX,"FEMA Hurricane Harvey (DR-4332), declared 2017-08-25, 53 designated areas"
+2017-09-07,TX,storm,DR-4332-TX,"FEMA Hurricane Harvey (DR-4332), declared 2017-08-25, 53 designated areas"
+2017-09-14,TX,storm,DR-4332-TX,"FEMA Hurricane Harvey (DR-4332), declared 2017-08-25, 53 designated areas"
+2017-09-21,TX,storm,DR-4332-TX,"FEMA Hurricane Harvey (DR-4332), declared 2017-08-25, 53 designated areas"
+2017-09-28,TX,storm,DR-4332-TX,"FEMA Hurricane Harvey (DR-4332), declared 2017-08-25, 53 designated areas"
+2017-09-14,FL,storm,DR-4337-FL,"FEMA Hurricane Irma (DR-4337), declared 2017-09-10, 67 designated areas"
+2017-09-21,FL,storm,DR-4337-FL,"FEMA Hurricane Irma (DR-4337), declared 2017-09-10, 67 designated areas"
+2017-09-28,FL,storm,DR-4337-FL,"FEMA Hurricane Irma (DR-4337), declared 2017-09-10, 67 designated areas"
+2017-10-05,FL,storm,DR-4337-FL,"FEMA Hurricane Irma (DR-4337), declared 2017-09-10, 67 designated areas"
+2017-10-12,FL,storm,DR-4337-FL,"FEMA Hurricane Irma (DR-4337), declared 2017-09-10, 67 designated areas"
+2017-09-14,PR,storm,DR-4336-PR,"FEMA Hurricane Irma (DR-4336), declared 2017-09-10, 32 designated areas"
+2017-09-21,PR,storm,DR-4336-PR,"FEMA Hurricane Irma (DR-4336), declared 2017-09-10, 32 designated areas"
+2017-09-28,PR,storm,DR-4336-PR,"FEMA Hurricane Irma (DR-4336), declared 2017-09-10, 32 designated areas"
+2017-10-05,PR,storm,DR-4336-PR,"FEMA Hurricane Irma (DR-4336), declared 2017-09-10, 32 designated areas"
+2017-10-12,PR,storm,DR-4336-PR,"FEMA Hurricane Irma (DR-4336), declared 2017-09-10, 32 designated areas"
+2017-09-14,GA,storm,DR-4338-GA,"FEMA Hurricane Irma (DR-4338), declared 2017-09-15, 159 designated areas"
+2017-09-21,GA,storm,DR-4338-GA,"FEMA Hurricane Irma (DR-4338), declared 2017-09-15, 159 designated areas"
+2017-09-28,GA,storm,DR-4338-GA,"FEMA Hurricane Irma (DR-4338), declared 2017-09-15, 159 designated areas"
+2017-10-05,GA,storm,DR-4338-GA,"FEMA Hurricane Irma (DR-4338), declared 2017-09-15, 159 designated areas"
+2017-10-12,GA,storm,DR-4338-GA,"FEMA Hurricane Irma (DR-4338), declared 2017-09-15, 159 designated areas"
+2017-09-28,PR,storm,DR-4339-PR,"FEMA Hurricane Maria (DR-4339), declared 2017-09-20, 78 designated areas"
+2017-10-05,PR,storm,DR-4339-PR,"FEMA Hurricane Maria (DR-4339), declared 2017-09-20, 78 designated areas"
+2017-10-12,PR,storm,DR-4339-PR,"FEMA Hurricane Maria (DR-4339), declared 2017-09-20, 78 designated areas"
+2017-10-19,PR,storm,DR-4339-PR,"FEMA Hurricane Maria (DR-4339), declared 2017-09-20, 78 designated areas"
+2017-10-26,PR,storm,DR-4339-PR,"FEMA Hurricane Maria (DR-4339), declared 2017-09-20, 78 designated areas"
+2018-09-13,NC,storm,DR-4393-NC,"FEMA Hurricane Florence (DR-4393), declared 2018-09-14, 52 designated areas"
+2018-09-20,NC,storm,DR-4393-NC,"FEMA Hurricane Florence (DR-4393), declared 2018-09-14, 52 designated areas"
+2018-09-27,NC,storm,DR-4393-NC,"FEMA Hurricane Florence (DR-4393), declared 2018-09-14, 52 designated areas"
+2018-10-04,NC,storm,DR-4393-NC,"FEMA Hurricane Florence (DR-4393), declared 2018-09-14, 52 designated areas"
+2018-10-11,NC,storm,DR-4393-NC,"FEMA Hurricane Florence (DR-4393), declared 2018-09-14, 52 designated areas"
+2018-10-18,GA,storm,DR-4400-GA,"FEMA Hurricane Michael (DR-4400), declared 2018-10-14, 69 designated areas"
+2018-10-25,GA,storm,DR-4400-GA,"FEMA Hurricane Michael (DR-4400), declared 2018-10-14, 69 designated areas"
+2018-11-01,GA,storm,DR-4400-GA,"FEMA Hurricane Michael (DR-4400), declared 2018-10-14, 69 designated areas"
+2018-11-08,GA,storm,DR-4400-GA,"FEMA Hurricane Michael (DR-4400), declared 2018-10-14, 69 designated areas"
+2018-11-15,GA,storm,DR-4400-GA,"FEMA Hurricane Michael (DR-4400), declared 2018-10-14, 69 designated areas"
+2022-09-22,PR,storm,DR-4671-PR,"FEMA Hurricane Fiona (DR-4671), declared 2022-09-21, 78 designated areas"
+2022-09-29,PR,storm,DR-4671-PR,"FEMA Hurricane Fiona (DR-4671), declared 2022-09-21, 78 designated areas"
+2022-10-06,PR,storm,DR-4671-PR,"FEMA Hurricane Fiona (DR-4671), declared 2022-09-21, 78 designated areas"
+2022-10-13,PR,storm,DR-4671-PR,"FEMA Hurricane Fiona (DR-4671), declared 2022-09-21, 78 designated areas"
+2022-10-20,PR,storm,DR-4671-PR,"FEMA Hurricane Fiona (DR-4671), declared 2022-09-21, 78 designated areas"
+2022-09-29,FL,storm,DR-4673-FL,"FEMA Hurricane Ian (DR-4673), declared 2022-09-29, 69 designated areas"
+2022-10-06,FL,storm,DR-4673-FL,"FEMA Hurricane Ian (DR-4673), declared 2022-09-29, 69 designated areas"
+2022-10-13,FL,storm,DR-4673-FL,"FEMA Hurricane Ian (DR-4673), declared 2022-09-29, 69 designated areas"
+2022-10-20,FL,storm,DR-4673-FL,"FEMA Hurricane Ian (DR-4673), declared 2022-09-29, 69 designated areas"
+2022-10-27,FL,storm,DR-4673-FL,"FEMA Hurricane Ian (DR-4673), declared 2022-09-29, 69 designated areas"
+2022-10-06,SC,storm,DR-4677-SC,"FEMA Hurricane Ian (DR-4677), declared 2022-11-21, 46 designated areas"
+2022-10-13,SC,storm,DR-4677-SC,"FEMA Hurricane Ian (DR-4677), declared 2022-11-21, 46 designated areas"
+2022-10-20,SC,storm,DR-4677-SC,"FEMA Hurricane Ian (DR-4677), declared 2022-11-21, 46 designated areas"
+2022-10-27,SC,storm,DR-4677-SC,"FEMA Hurricane Ian (DR-4677), declared 2022-11-21, 46 designated areas"
+2022-11-03,SC,storm,DR-4677-SC,"FEMA Hurricane Ian (DR-4677), declared 2022-11-21, 46 designated areas"
+2022-11-17,FL,storm,DR-4680-FL,"FEMA Hurricane Nicole (DR-4680), declared 2022-12-13, 63 designated areas"
+2022-11-23,FL,storm,DR-4680-FL,"FEMA Hurricane Nicole (DR-4680), declared 2022-12-13, 63 designated areas"
+2022-12-01,FL,storm,DR-4680-FL,"FEMA Hurricane Nicole (DR-4680), declared 2022-12-13, 63 designated areas"
+2022-12-08,FL,storm,DR-4680-FL,"FEMA Hurricane Nicole (DR-4680), declared 2022-12-13, 63 designated areas"
+2022-12-15,FL,storm,DR-4680-FL,"FEMA Hurricane Nicole (DR-4680), declared 2022-12-13, 63 designated areas"
+2023-09-07,FL,storm,DR-4734-FL,"FEMA Hurricane Idalia (DR-4734), declared 2023-08-31, 49 designated areas"
+2023-09-14,FL,storm,DR-4734-FL,"FEMA Hurricane Idalia (DR-4734), declared 2023-08-31, 49 designated areas"
+2023-09-21,FL,storm,DR-4734-FL,"FEMA Hurricane Idalia (DR-4734), declared 2023-08-31, 49 designated areas"
+2023-09-28,FL,storm,DR-4734-FL,"FEMA Hurricane Idalia (DR-4734), declared 2023-08-31, 49 designated areas"
+2023-10-05,FL,storm,DR-4734-FL,"FEMA Hurricane Idalia (DR-4734), declared 2023-08-31, 49 designated areas"
+2023-09-07,GA,storm,DR-4738-GA,"FEMA Hurricane Idalia (DR-4738), declared 2023-09-07, 32 designated areas"
+2023-09-14,GA,storm,DR-4738-GA,"FEMA Hurricane Idalia (DR-4738), declared 2023-09-07, 32 designated areas"
+2023-09-21,GA,storm,DR-4738-GA,"FEMA Hurricane Idalia (DR-4738), declared 2023-09-07, 32 designated areas"
+2023-09-28,GA,storm,DR-4738-GA,"FEMA Hurricane Idalia (DR-4738), declared 2023-09-07, 32 designated areas"
+2023-10-05,GA,storm,DR-4738-GA,"FEMA Hurricane Idalia (DR-4738), declared 2023-09-07, 32 designated areas"
+2023-10-12,MT,cutover,MT-2023-ui-cutover,Official DLI release; launch date only
+2023-10-19,MT,return1,MT-2023-ui-cutover,Official DLI release; launch date only
+2023-10-26,MT,return2,MT-2023-ui-cutover,Official DLI release; launch date only
+2024-03-07,OR,cutover,OR-2024-frances-cutover,Official OED/Paid Leave Oregon notice of system downtime
+2024-03-14,OR,cutover,OR-2024-frances-cutover,Official OED/Paid Leave Oregon notice of system downtime
+2024-03-21,OR,return1,OR-2024-frances-cutover,Official OED/Paid Leave Oregon notice of system downtime
+2024-03-28,OR,return2,OR-2024-frances-cutover,Official OED/Paid Leave Oregon notice of system downtime
+2024-07-11,TX,storm,DR-4798-TX,"FEMA Hurricane Beryl (DR-4798), declared 2024-07-09, 67 designated areas"
+2024-07-18,TX,storm,DR-4798-TX,"FEMA Hurricane Beryl (DR-4798), declared 2024-07-09, 67 designated areas"
+2024-07-25,TX,storm,DR-4798-TX,"FEMA Hurricane Beryl (DR-4798), declared 2024-07-09, 67 designated areas"
+2024-08-01,TX,storm,DR-4798-TX,"FEMA Hurricane Beryl (DR-4798), declared 2024-07-09, 67 designated areas"
+2024-08-08,TX,storm,DR-4798-TX,"FEMA Hurricane Beryl (DR-4798), declared 2024-07-09, 67 designated areas"
+2024-08-08,FL,storm,DR-4806-FL,"FEMA Hurricane Debby (DR-4806), declared 2024-08-10, 61 designated areas"
+2024-08-15,FL,storm,DR-4806-FL,"FEMA Hurricane Debby (DR-4806), declared 2024-08-10, 61 designated areas"
+2024-08-22,FL,storm,DR-4806-FL,"FEMA Hurricane Debby (DR-4806), declared 2024-08-10, 61 designated areas"
+2024-08-29,FL,storm,DR-4806-FL,"FEMA Hurricane Debby (DR-4806), declared 2024-08-10, 61 designated areas"
+2024-09-05,FL,storm,DR-4806-FL,"FEMA Hurricane Debby (DR-4806), declared 2024-08-10, 61 designated areas"
+2024-08-15,GA,storm,DR-4821-GA,"FEMA Tropical Storm Debby (DR-4821), declared 2024-09-24, 35 designated areas"
+2024-08-22,GA,storm,DR-4821-GA,"FEMA Tropical Storm Debby (DR-4821), declared 2024-09-24, 35 designated areas"
+2024-08-29,GA,storm,DR-4821-GA,"FEMA Tropical Storm Debby (DR-4821), declared 2024-09-24, 35 designated areas"
+2024-09-05,GA,storm,DR-4821-GA,"FEMA Tropical Storm Debby (DR-4821), declared 2024-09-24, 35 designated areas"
+2024-09-12,GA,storm,DR-4821-GA,"FEMA Tropical Storm Debby (DR-4821), declared 2024-09-24, 35 designated areas"
+2024-10-03,FL,storm,DR-4828-FL,"FEMA Hurricane Helene (DR-4828), declared 2024-09-28, 47 designated areas"
+2024-10-10,FL,storm,DR-4828-FL,"FEMA Hurricane Helene (DR-4828), declared 2024-09-28, 47 designated areas"
+2024-10-17,FL,storm,DR-4828-FL,"FEMA Hurricane Helene (DR-4828), declared 2024-09-28, 47 designated areas"
+2024-10-24,FL,storm,DR-4828-FL,"FEMA Hurricane Helene (DR-4828), declared 2024-09-28, 47 designated areas"
+2024-10-31,FL,storm,DR-4828-FL,"FEMA Hurricane Helene (DR-4828), declared 2024-09-28, 47 designated areas"
+2024-10-03,GA,storm,DR-4830-GA,"FEMA Hurricane Helene (DR-4830), declared 2024-09-30, 94 designated areas"
+2024-10-10,GA,storm,DR-4830-GA,"FEMA Hurricane Helene (DR-4830), declared 2024-09-30, 94 designated areas"
+2024-10-17,GA,storm,DR-4830-GA,"FEMA Hurricane Helene (DR-4830), declared 2024-09-30, 94 designated areas"
+2024-10-24,GA,storm,DR-4830-GA,"FEMA Hurricane Helene (DR-4830), declared 2024-09-30, 94 designated areas"
+2024-10-31,GA,storm,DR-4830-GA,"FEMA Hurricane Helene (DR-4830), declared 2024-09-30, 94 designated areas"
+2024-10-03,NC,storm,DR-4827-NC,"FEMA Tropical Storm Helene (DR-4827), declared 2024-09-28, 40 designated areas"
+2024-10-10,NC,storm,DR-4827-NC,"FEMA Tropical Storm Helene (DR-4827), declared 2024-09-28, 40 designated areas"
+2024-10-17,NC,storm,DR-4827-NC,"FEMA Tropical Storm Helene (DR-4827), declared 2024-09-28, 40 designated areas"
+2024-10-24,NC,storm,DR-4827-NC,"FEMA Tropical Storm Helene (DR-4827), declared 2024-09-28, 40 designated areas"
+2024-10-31,NC,storm,DR-4827-NC,"FEMA Tropical Storm Helene (DR-4827), declared 2024-09-28, 40 designated areas"
+2024-10-03,SC,storm,DR-4829-SC,"FEMA Hurricane Helene (DR-4829), declared 2024-09-29, 34 designated areas"
+2024-10-10,SC,storm,DR-4829-SC,"FEMA Hurricane Helene (DR-4829), declared 2024-09-29, 34 designated areas"
+2024-10-17,SC,storm,DR-4829-SC,"FEMA Hurricane Helene (DR-4829), declared 2024-09-29, 34 designated areas"
+2024-10-24,SC,storm,DR-4829-SC,"FEMA Hurricane Helene (DR-4829), declared 2024-09-29, 34 designated areas"
+2024-10-31,SC,storm,DR-4829-SC,"FEMA Hurricane Helene (DR-4829), declared 2024-09-29, 34 designated areas"
+2024-10-03,VA,storm,DR-4831-VA,"FEMA Tropical Storm Helene (DR-4831), declared 2024-10-01, 37 designated areas"
+2024-10-10,VA,storm,DR-4831-VA,"FEMA Tropical Storm Helene (DR-4831), declared 2024-10-01, 37 designated areas"
+2024-10-17,VA,storm,DR-4831-VA,"FEMA Tropical Storm Helene (DR-4831), declared 2024-10-01, 37 designated areas"
+2024-10-24,VA,storm,DR-4831-VA,"FEMA Tropical Storm Helene (DR-4831), declared 2024-10-01, 37 designated areas"
+2024-10-31,VA,storm,DR-4831-VA,"FEMA Tropical Storm Helene (DR-4831), declared 2024-10-01, 37 designated areas"
+2024-10-10,FL,storm,DR-4834-FL,"FEMA Hurricane Milton (DR-4834), declared 2024-10-11, 52 designated areas"
+2024-10-17,FL,storm,DR-4834-FL,"FEMA Hurricane Milton (DR-4834), declared 2024-10-11, 52 designated areas"
+2024-10-24,FL,storm,DR-4834-FL,"FEMA Hurricane Milton (DR-4834), declared 2024-10-11, 52 designated areas"
+2024-10-31,FL,storm,DR-4834-FL,"FEMA Hurricane Milton (DR-4834), declared 2024-10-11, 52 designated areas"
+2024-11-07,FL,storm,DR-4834-FL,"FEMA Hurricane Milton (DR-4834), declared 2024-10-11, 52 designated areas"
+2025-06-05,IA,cutover,IA-2025-ui-cutover,News report; shutdown week not exact
+2025-06-12,IA,cutover,IA-2025-ui-cutover,News report; shutdown week not exact
+2025-06-18,IA,return1,IA-2025-ui-cutover,News report; shutdown week not exact
+2025-06-26,IA,return2,IA-2025-ui-cutover,News report; shutdown week not exact
+2025-07-10,NV,cutover,NV-2025-nui-cutover,Official DETR claimant notice of system downtime
+2025-07-17,NV,cutover,NV-2025-nui-cutover,Official DETR claimant notice of system downtime
+2025-07-24,NV,return1,NV-2025-nui-cutover,Official DETR claimant notice of system downtime
+2025-07-31,NV,return2,NV-2025-nui-cutover,Official DETR claimant notice of system downtime
+2015-07-23,PR,estimated,https://oui.doleta.gov/press/2015/072315.pdf,state estimate
+2015-07-30,PR,estimated,https://oui.doleta.gov/press/2015/073015.pdf,state estimate
+2015-09-10,HI,estimated,https://oui.doleta.gov/press/2015/091015.pdf,estimate by ETA staff
+2015-10-01,NV,estimated,https://oui.doleta.gov/press/2015/100115.pdf,state estimate
+2015-10-08,NV,estimated,https://oui.doleta.gov/press/2015/100815.pdf,estimate
+2015-10-08,SC,estimated,https://oui.doleta.gov/press/2015/100815.pdf,estimate
+2015-11-19,LA,estimated,https://oui.doleta.gov/press/2015/111915.pdf,estimate
+2015-11-25,LA,estimated,https://oui.doleta.gov/press/2015/112515.pdf,state estimate
+2015-12-03,LA,estimated,https://oui.doleta.gov/press/2015/120315.pdf,state estimate
+2015-12-10,LA,estimated,https://oui.doleta.gov/press/2015/121015.pdf,state estimate
+2015-12-17,LA,estimated,https://oui.doleta.gov/press/2015/121715.pdf,state estimate
+2016-01-14,PR,estimated,https://oui.doleta.gov/press/2016/011416.pdf,state estimate
+2016-01-21,PR,estimated,https://oui.doleta.gov/press/2016/012116.pdf,State estimate
+2016-01-21,WY,estimated,https://oui.doleta.gov/press/2016/012116.pdf,State estimate
+2016-01-28,LA,estimated,https://oui.doleta.gov/press/2016/012816.pdf,State estimate
+2016-02-04,OK,estimated,https://oui.doleta.gov/press/2016/020416.pdf,OUI staff estimate
+2016-02-18,PA,estimated,https://oui.doleta.gov/press/2016/021816.pdf,state staff estimate
+2016-02-18,PR,estimated,https://oui.doleta.gov/press/2016/021816.pdf,state staff estimate
+2016-02-18,VA,estimated,https://oui.doleta.gov/press/2016/021816.pdf,state staff estimate
+2016-03-03,OK,estimated,https://oui.doleta.gov/press/2016/030316.pdf,OUI staff estimate
+2016-04-07,LA,estimated,https://oui.doleta.gov/press/2016/040716.pdf,estimate
+2016-04-21,DC,estimated,https://oui.doleta.gov/press/2016/042116.pdf,estimate
+2016-05-05,DC,estimated,https://oui.doleta.gov/press/2016/050516.pdf,OUI staff estimate
+2016-05-26,WY,estimated,https://oui.doleta.gov/press/2016/052616.pdf,state estimate
+2016-06-02,HI,estimated,https://oui.doleta.gov/press/2016/060216.pdf,OUI staff estimate
+2016-06-02,PR,estimated,https://oui.doleta.gov/press/2016/060216.pdf,state staff estimate
+2016-06-02,TN,estimated,https://oui.doleta.gov/press/2016/060216.pdf,state staff estimate
+2016-06-02,VA,estimated,https://oui.doleta.gov/press/2016/060216.pdf,state staff estimate
+2016-06-02,WY,estimated,https://oui.doleta.gov/press/2016/060216.pdf,state staff estimate
+2016-06-09,MD,estimated,https://oui.doleta.gov/press/2016/060916.pdf,state staff estimate
+2016-06-30,GA,estimated,https://oui.doleta.gov/press/2016/063016.pdf,state staff estimate
+2016-07-07,HI,estimated,https://oui.doleta.gov/press/2016/070716.pdf,OUI staff estimate
+2016-07-07,KS,estimated,https://oui.doleta.gov/press/2016/070716.pdf,state staff estimate
+2016-07-07,NE,estimated,https://oui.doleta.gov/press/2016/070716.pdf,OUI staff estimate
+2016-07-07,PR,estimated,https://oui.doleta.gov/press/2016/070716.pdf,state staff estimate
+2016-07-07,VA,estimated,https://oui.doleta.gov/press/2016/070716.pdf,state staff estimate
+2016-07-07,WY,estimated,https://oui.doleta.gov/press/2016/070716.pdf,state staff estimate
+2016-07-28,HI,estimated,https://oui.doleta.gov/press/2016/072816.pdf,OUI staff estimate
+2016-07-28,PR,estimated,https://oui.doleta.gov/press/2016/072816.pdf,state staff estimate
+2016-08-18,VT,estimated,https://oui.doleta.gov/press/2016/081816.pdf,OUI staff estimate
+2016-09-08,AL,estimated,https://oui.doleta.gov/press/2016/090816.pdf,OUI staff estimate
+2016-09-08,HI,estimated,https://oui.doleta.gov/press/2016/090816.pdf,OUI staff estimate
+2016-09-08,MN,estimated,https://oui.doleta.gov/press/2016/090816.pdf,OUI staff estimate
+2016-09-08,NM,estimated,https://oui.doleta.gov/press/2016/090816.pdf,state staff estimate
+2016-09-08,PR,estimated,https://oui.doleta.gov/press/2016/090816.pdf,state staff estimate
+2016-09-08,VA,estimated,https://oui.doleta.gov/press/2016/090816.pdf,state staff estimate
+2016-09-22,SC,estimated,https://oui.doleta.gov/press/2016/092216.pdf,OUI staff estimate
+2016-10-13,LA,estimated,https://oui.doleta.gov/press/2016/101316.pdf,state staff estimate
+2016-10-13,VA,estimated,https://oui.doleta.gov/press/2016/101316.pdf,state staff estimate
+2016-11-10,VA,estimated,https://oui.doleta.gov/press/2016/111016.pdf,state staff estimate
+2016-12-29,GA,estimated,https://oui.doleta.gov/press/2016/122916.pdf,state staff estimate
+2016-12-29,HI,estimated,https://oui.doleta.gov/press/2016/122916.pdf,OUI staff estimate
+2016-12-29,KS,estimated,https://oui.doleta.gov/press/2016/122916.pdf,state staff estimate
+2016-12-29,MA,estimated,https://oui.doleta.gov/press/2016/122916.pdf,state staff estimate
+2016-12-29,NC,estimated,https://oui.doleta.gov/press/2016/122916.pdf,state staff estimate
+2016-12-29,OH,estimated,https://oui.doleta.gov/press/2016/122916.pdf,OUI staff estimate
+2016-12-29,OK,estimated,https://oui.doleta.gov/press/2016/122916.pdf,state staff estimate
+2016-12-29,PR,estimated,https://oui.doleta.gov/press/2016/122916.pdf,state staff estimate
+2016-12-29,TN,estimated,https://oui.doleta.gov/press/2016/122916.pdf,state staff estimate
+2017-01-05,HI,estimated,https://oui.doleta.gov/press/2017/010517.pdf,OUI staff estimate
+2017-01-05,KS,estimated,https://oui.doleta.gov/press/2017/010517.pdf,state staff estimate
+2017-01-05,PR,estimated,https://oui.doleta.gov/press/2017/010517.pdf,state staff estimate
+2017-01-05,UT,estimated,https://oui.doleta.gov/press/2017/010517.pdf,OUI staff estimate
+2017-01-05,VA,estimated,https://oui.doleta.gov/press/2017/010517.pdf,state staff estimate
+2017-01-05,WI,estimated,https://oui.doleta.gov/press/2017/010517.pdf,OUI staff estimate
+2017-01-05,WY,estimated,https://oui.doleta.gov/press/2017/010517.pdf,state staff estimate
+2017-01-12,VA,estimated,https://oui.doleta.gov/press/2017/011217.pdf,state staff estimate
+2017-01-19,GA,estimated,https://oui.doleta.gov/press/2017/011917.pdf,OUI staff estimate
+2017-01-19,HI,estimated,https://oui.doleta.gov/press/2017/011917.pdf,OUI staff estimate
+2017-01-19,OH,estimated,https://oui.doleta.gov/press/2017/011917.pdf,OUI staff estimate
+2017-01-19,VA,estimated,https://oui.doleta.gov/press/2017/011917.pdf,state staff estimate
+2017-01-19,WI,estimated,https://oui.doleta.gov/press/2017/011917.pdf,OUI staff estimate
+2017-02-23,HI,estimated,https://oui.doleta.gov/press/2017/022317.pdf,state staff estimate
+2017-02-23,VA,estimated,https://oui.doleta.gov/press/2017/022317.pdf,state staff estimate
+2017-02-23,WY,estimated,https://oui.doleta.gov/press/2017/022317.pdf,state staff estimate
+2017-03-02,OK,estimated,https://oui.doleta.gov/press/2017/030217.pdf,OUI staff estimate
+2017-03-30,HI,estimated,https://oui.doleta.gov/press/2017/033017.pdf,OUI staff estimate
+2017-03-30,LA,estimated,https://oui.doleta.gov/press/2017/033017.pdf,state staff estimate
+2017-04-06,LA,estimated,https://oui.doleta.gov/press/2017/040617.pdf,state staff estimate
+2017-04-13,LA,estimated,https://oui.doleta.gov/press/2017/041317.pdf,state staff estimate
+2017-04-20,LA,estimated,https://oui.doleta.gov/press/2017/042017.pdf,state estimate
+2017-04-20,PR,estimated,https://oui.doleta.gov/press/2017/042017.pdf,state estimate
+2017-04-27,LA,estimated,https://oui.doleta.gov/press/2017/042717.pdf,state estimate
+2017-05-04,LA,estimated,https://oui.doleta.gov/press/2017/050417.pdf,state estimate
+2017-05-11,LA,estimated,https://oui.doleta.gov/press/2017/051117.pdf,state estimate
+2017-05-18,LA,estimated,https://oui.doleta.gov/press/2017/051817.pdf,state estimate
+2017-05-25,LA,estimated,https://oui.doleta.gov/press/2017/052517.pdf,state estimate
+2017-05-25,ND,estimated,https://oui.doleta.gov/press/2017/052517.pdf,OUI staff estimate
+2017-06-01,CA,estimated,https://oui.doleta.gov/press/2017/060117.pdf,state estimate
+2017-06-01,HI,estimated,https://oui.doleta.gov/press/2017/060117.pdf,OUI staff estimate
+2017-06-01,KS,estimated,https://oui.doleta.gov/press/2017/060117.pdf,state estimate
+2017-06-01,KY,estimated,https://oui.doleta.gov/press/2017/060117.pdf,OUI staff estimate
+2017-06-01,LA,estimated,https://oui.doleta.gov/press/2017/060117.pdf,state estimate
+2017-06-01,ND,estimated,https://oui.doleta.gov/press/2017/060117.pdf,OUI staff estimate
+2017-06-01,TX,estimated,https://oui.doleta.gov/press/2017/060117.pdf,state estimate
+2017-06-01,VA,estimated,https://oui.doleta.gov/press/2017/060117.pdf,state estimate
+2017-06-08,LA,estimated,https://oui.doleta.gov/press/2017/060817.pdf,state estimate
+2017-06-15,HI,estimated,https://oui.doleta.gov/press/2017/061517.pdf,OUI staff estimate
+2017-06-15,LA,estimated,https://oui.doleta.gov/press/2017/061517.pdf,state staff estimate
+2017-06-22,LA,estimated,https://oui.doleta.gov/press/2017/062217.pdf,state staff estimate
+2017-06-29,LA,estimated,https://oui.doleta.gov/press/2017/062917.pdf,state staff estimate
+2017-07-06,AL,estimated,https://oui.doleta.gov/press/2017/070617.pdf,state staff estimate
+2017-07-06,AK,estimated,https://oui.doleta.gov/press/2017/070617.pdf,state staff estimate
+2017-07-06,CA,estimated,https://oui.doleta.gov/press/2017/070617.pdf,state staff estimate
+2017-07-06,CO,estimated,https://oui.doleta.gov/press/2017/070617.pdf,state staff estimate
+2017-07-06,LA,estimated,https://oui.doleta.gov/press/2017/070617.pdf,state staff estimate
+2017-07-06,PR,estimated,https://oui.doleta.gov/press/2017/070617.pdf,state staff estimate
+2017-07-06,SD,estimated,https://oui.doleta.gov/press/2017/070617.pdf,state staff estimate
+2017-09-07,CA,estimated,https://oui.doleta.gov/press/2017/090717.pdf,state estimate
+2017-09-07,HI,estimated,https://oui.doleta.gov/press/2017/090717.pdf,OUI staff estimate
+2017-09-07,KS,estimated,https://oui.doleta.gov/press/2017/090717.pdf,state estimate
+2017-09-07,LA,footnote,https://oui.doleta.gov/press/2017/090717.pdf,Affected by Hurricane Harvey
+2017-09-07,PR,estimated,https://oui.doleta.gov/press/2017/090717.pdf,state estimate
+2017-09-07,TX,footnote,https://oui.doleta.gov/press/2017/090717.pdf,Affected by Hurricane Harvey
+2017-09-07,VA,estimated,https://oui.doleta.gov/press/2017/090717.pdf,state estimate
+2017-09-07,WY,estimated,https://oui.doleta.gov/press/2017/090717.pdf,state estimate
+2017-09-14,SC,estimated,https://oui.doleta.gov/press/2017/091417.pdf,OUI staff estimate
+2017-09-14,VI,estimated,https://oui.doleta.gov/press/2017/091417.pdf,OUI staff estimate
+2017-09-21,PR,footnote,https://oui.doleta.gov/press/2017/092117.pdf,Affected by Hurricane Irma
+2017-09-21,SC,estimated,https://oui.doleta.gov/press/2017/092117.pdf,OUI staff estimate
+2017-09-21,VI,estimated,https://oui.doleta.gov/press/2017/092117.pdf,OUI staff estimate
+2017-09-28,FL,footnote,https://oui.doleta.gov/press/2017/092817.pdf,Affected by Hurricane Irma
+2017-09-28,GA,footnote,https://oui.doleta.gov/press/2017/092817.pdf,Affected by Hurricane Irma
+2017-09-28,PR,estimated,https://oui.doleta.gov/press/2017/092817.pdf,OUI staff estimate
+2017-09-28,PR,footnote,https://oui.doleta.gov/press/2017/092817.pdf,Affected by Hurricane Irma
+2017-09-28,TX,footnote,https://oui.doleta.gov/press/2017/092817.pdf,Affected by Hurricane Harvey
+2017-09-28,VI,footnote,https://oui.doleta.gov/press/2017/092817.pdf,Affected by Hurricane Irma
+2017-10-05,FL,footnote,https://oui.doleta.gov/press/2017/100517.pdf,Affected by Hurricane Irma
+2017-10-05,PR,estimated,https://oui.doleta.gov/press/2017/100517.pdf,OUI staff estimate
+2017-10-12,VI,estimated,https://oui.doleta.gov/press/2017/101217.pdf,state estimate
+2017-10-12,VA,estimated,https://oui.doleta.gov/press/2017/101217.pdf,state estimate
+2017-10-19,VI,estimated,https://oui.doleta.gov/press/2017/101917.pdf,state estimate
+2017-10-26,PR,footnote,https://oui.doleta.gov/press/2017/102617.pdf,Affected by Hurricane Irma
+2018-01-11,ME,estimated,https://oui.doleta.gov/press/2018/011118.pdf,state estimate
+2018-01-18,AR,estimated,https://oui.doleta.gov/press/2018/011818.pdf,state estimate
+2018-02-22,CA,estimated,https://oui.doleta.gov/press/2018/022218.pdf,state estimate
+2018-03-29,CO,estimated,https://oui.doleta.gov/press/2018/032918.pdf,state estimate
+2018-03-29,HI,estimated,https://oui.doleta.gov/press/2018/032918.pdf,OUI estimate
+2018-03-29,ME,estimated,https://oui.doleta.gov/press/2018/032918.pdf,state estimate
+2018-03-29,PR,footnote,https://oui.doleta.gov/press/2018/032918.pdf,Affected by Hurricane Irma; Affected by Hurricane Maria
+2018-03-29,VI,footnote,https://oui.doleta.gov/press/2018/032918.pdf,Affected by Hurricane Irma; Affected by Hurricane Maria
+2018-04-05,CO,estimated,https://oui.doleta.gov/press/2018/040518.pdf,state estimate
+2018-04-05,ME,estimated,https://oui.doleta.gov/press/2018/040518.pdf,state estimate
+2018-05-17,VI,footnote,https://oui.doleta.gov/press/2018/051718.pdf,Affected by Hurricane Irma; Affected by Hurricane Maria
+2018-05-31,CA,estimated,https://oui.doleta.gov/press/2018/053118.pdf,state estimate
+2018-05-31,HI,estimated,https://oui.doleta.gov/press/2018/053118.pdf,OUI estimate
+2018-05-31,KS,estimated,https://oui.doleta.gov/press/2018/053118.pdf,state estimate
+2018-05-31,ME,estimated,https://oui.doleta.gov/press/2018/053118.pdf,state estimate
+2018-05-31,PR,estimated,https://oui.doleta.gov/press/2018/053118.pdf,state estimate
+2018-05-31,PR,footnote,https://oui.doleta.gov/press/2018/053118.pdf,Affected by Hurricane Irma; Affected by Hurricane Maria
+2018-05-31,VA,estimated,https://oui.doleta.gov/press/2018/053118.pdf,state estimate
+2018-06-14,HI,estimated,https://oui.doleta.gov/press/2018/061418.pdf,OUI estimate
+2018-06-14,ME,estimated,https://oui.doleta.gov/press/2018/061418.pdf,state estimate
+2018-07-05,ME,estimated,https://oui.doleta.gov/press/2018/070518.pdf,state estimate
+2018-08-02,ME,estimated,https://oui.doleta.gov/press/2018/080218.pdf,state estimate
+2018-08-09,ME,estimated,https://oui.doleta.gov/press/2018/080918.pdf,state estimate
+2018-08-23,ME,estimated,https://oui.doleta.gov/press/2018/082318.pdf,state estimate
+2018-08-30,ME,estimated,https://oui.doleta.gov/press/2018/083018.pdf,state estimate
+2018-09-06,CA,estimated,https://oui.doleta.gov/press/2018/090618.pdf,state estimate
+2018-09-06,HI,estimated,https://oui.doleta.gov/press/2018/090618.pdf,OUI estimate
+2018-09-06,KS,estimated,https://oui.doleta.gov/press/2018/090618.pdf,state estimate
+2018-09-06,ME,estimated,https://oui.doleta.gov/press/2018/090618.pdf,state estimate
+2018-09-06,PR,estimated,https://oui.doleta.gov/press/2018/090618.pdf,state estimate
+2018-09-06,VA,estimated,https://oui.doleta.gov/press/2018/090618.pdf,state estimate
+2018-09-13,ME,estimated,https://oui.doleta.gov/press/2018/091318.pdf,state estimate
+2018-09-20,HI,estimated,https://oui.doleta.gov/press/2018/092018.pdf,OUI estimate
+2018-10-04,NC,footnote,https://oui.doleta.gov/press/2018/100418.pdf,Affected by Hurricane Florence
+2018-10-04,SC,footnote,https://oui.doleta.gov/press/2018/100418.pdf,Affected by Hurricane Florence
+2018-10-11,NC,footnote,https://oui.doleta.gov/press/2018/101118.pdf,Affected by Hurricane Florence
+2018-10-11,PR,estimated,https://oui.doleta.gov/press/2018/101118.pdf,state estimate
+2018-10-11,SC,footnote,https://oui.doleta.gov/press/2018/101118.pdf,Affected by Hurricane Florence
+2018-10-11,VA,estimated,https://oui.doleta.gov/press/2018/101118.pdf,state estimate
+2018-10-18,FL,footnote,https://oui.doleta.gov/press/2018/101818.pdf,Affected by Hurricane Michael
+2018-10-18,NC,footnote,https://oui.doleta.gov/press/2018/101818.pdf,Affected by Hurricane Florence
+2018-10-18,SC,footnote,https://oui.doleta.gov/press/2018/101818.pdf,Affected by Hurricane Florence
+2018-10-25,FL,footnote,https://oui.doleta.gov/press/2018/102518.pdf,Affected by Hurricane Michael
+2018-10-25,GA,footnote,https://oui.doleta.gov/press/2018/102518.pdf,Affected by Hurricane Michael
+2018-10-25,NC,footnote,https://oui.doleta.gov/press/2018/102518.pdf,Affected by Hurricane Florence
+2018-10-25,SC,footnote,https://oui.doleta.gov/press/2018/102518.pdf,Affected by Hurricane Florence
+2018-11-01,FL,footnote,https://oui.doleta.gov/press/2018/110118.pdf,Affected by Hurricane Michael
+2018-11-01,GA,footnote,https://oui.doleta.gov/press/2018/110118.pdf,Affected by Hurricane Michael
+2018-11-01,NC,footnote,https://oui.doleta.gov/press/2018/110118.pdf,Affected by Hurricane Florence
+2018-11-08,FL,footnote,https://oui.doleta.gov/press/2018/110818.pdf,Affected by Hurricane Michael
+2018-11-08,GA,footnote,https://oui.doleta.gov/press/2018/110818.pdf,Affected by Hurricane Michael
+2018-11-08,MA,estimated,https://oui.doleta.gov/press/2018/110818.pdf,state estimate
+2018-11-08,NC,footnote,https://oui.doleta.gov/press/2018/110818.pdf,Affected by Hurricane Florence
+2018-11-15,CA,estimated,https://oui.doleta.gov/press/2018/111518.pdf,state estimate
+2018-11-15,FL,footnote,https://oui.doleta.gov/press/2018/111518.pdf,Affected by Hurricane Michael
+2018-11-15,GA,footnote,https://oui.doleta.gov/press/2018/111518.pdf,Affected by Hurricane Michael
+2018-11-15,HI,estimated,https://oui.doleta.gov/press/2018/111518.pdf,OUI estimate
+2018-11-15,NC,footnote,https://oui.doleta.gov/press/2018/111518.pdf,Affected by Hurricane Florence
+2018-11-15,PR,estimated,https://oui.doleta.gov/press/2018/111518.pdf,state estimate
+2018-11-15,TX,estimated,https://oui.doleta.gov/press/2018/111518.pdf,OUI estimate
+2018-11-15,VA,estimated,https://oui.doleta.gov/press/2018/111518.pdf,state estimate
+2018-11-21,FL,footnote,https://oui.doleta.gov/press/2018/112118.pdf,Affected by Hurricane Michael
+2018-11-21,NC,footnote,https://oui.doleta.gov/press/2018/112118.pdf,Affected by Hurricane Florence
+2018-12-13,VA,estimated,https://oui.doleta.gov/press/2018/121318.pdf,state estimate
+2018-12-27,CA,estimated,https://oui.doleta.gov/press/2018/122718.pdf,state estimates
+2018-12-27,KS,estimated,https://oui.doleta.gov/press/2018/122718.pdf,state estimates
+2018-12-27,TX,estimated,https://oui.doleta.gov/press/2018/122718.pdf,OUI estimates
+2018-12-27,VA,estimated,https://oui.doleta.gov/press/2018/122718.pdf,state estimates
+2019-01-10,PR,estimated,https://oui.doleta.gov/press/2019/011019.pdf,state estimate
+2019-01-17,WV,estimated,https://oui.doleta.gov/press/2019/011719.pdf,OUI estimate
+2019-01-24,CA,estimated,https://oui.doleta.gov/press/2019/012419.pdf,state estimate
+2019-01-24,HI,estimated,https://oui.doleta.gov/press/2019/012419.pdf,OUI estimate
+2019-01-24,KS,estimated,https://oui.doleta.gov/press/2019/012419.pdf,state estimate
+2019-01-24,ND,estimated,https://oui.doleta.gov/press/2019/012419.pdf,OUI estimate
+2019-01-24,VA,estimated,https://oui.doleta.gov/press/2019/012419.pdf,state estimate
+2019-01-24,WV,estimated,https://oui.doleta.gov/press/2019/012419.pdf,OUI estimate
+2019-02-21,CA,estimated,https://oui.doleta.gov/press/2019/022119.pdf,state estimate
+2019-02-21,HI,estimated,https://oui.doleta.gov/press/2019/022119.pdf,OUI estimate
+2019-02-21,PR,estimated,https://oui.doleta.gov/press/2019/022119.pdf,state estimate
+2019-02-21,VA,estimated,https://oui.doleta.gov/press/2019/022119.pdf,state estimate
+2019-04-04,CA,estimated,https://oui.doleta.gov/press/2019/040419.pdf,state estimates
+2019-05-09,IN,estimated,https://oui.doleta.gov/press/2019/050919.pdf,OUI estimate
+2019-05-30,CA,estimated,https://oui.doleta.gov/press/2019/053019.pdf,state estimate
+2019-05-30,DE,estimated,https://oui.doleta.gov/press/2019/053019.pdf,state estimate
+2019-05-30,KS,estimated,https://oui.doleta.gov/press/2019/053019.pdf,state estimate
+2019-05-30,PR,estimated,https://oui.doleta.gov/press/2019/053019.pdf,state estimate
+2019-05-30,VA,estimated,https://oui.doleta.gov/press/2019/053019.pdf,state estimate
+2019-06-27,CA,estimated,https://oui.doleta.gov/press/2019/062719.pdf,state estimate
+2019-06-27,MS,estimated,https://oui.doleta.gov/press/2019/062719.pdf,OUI estimate
+2019-07-03,VA,estimated,https://oui.doleta.gov/press/2019/070319.pdf,state estimate
+2019-08-08,ID,estimated,https://oui.doleta.gov/press/2019/080819.pdf,OUI estimate
+2019-08-22,KY,estimated,https://oui.doleta.gov/press/2019/082219.pdf,OUI estimate
+2019-08-29,VI,estimated,https://oui.doleta.gov/press/2019/082919.pdf,OUI estimate
+2019-09-05,CA,estimated,https://oui.doleta.gov/press/2019/090519.pdf,state estimate
+2019-09-05,HI,estimated,https://oui.doleta.gov/press/2019/090519.pdf,OUI estimate
+2019-09-05,KS,estimated,https://oui.doleta.gov/press/2019/090519.pdf,state estimate
+2019-09-05,PR,estimated,https://oui.doleta.gov/press/2019/090519.pdf,state estimate
+2019-09-05,VA,estimated,https://oui.doleta.gov/press/2019/090519.pdf,state estimate
+2019-09-26,PR,estimated,https://oui.doleta.gov/press/2019/092619.pdf,state estimate
+2019-10-10,NE,estimated,https://oui.doleta.gov/press/2019/101019.pdf,estimate by OUI
+2019-11-07,KY,estimated,https://oui.doleta.gov/press/2019/110719.pdf,state estimate
+2019-11-14,CA,estimated,https://oui.doleta.gov/press/2019/111419.pdf,state estimate
+2019-11-14,HI,estimated,https://oui.doleta.gov/press/2019/111419.pdf,OUI estimate
+2019-11-14,KS,estimated,https://oui.doleta.gov/press/2019/111419.pdf,state estimate
+2019-11-14,PA,estimated,https://oui.doleta.gov/press/2019/111419.pdf,state estimate
+2019-11-14,PR,estimated,https://oui.doleta.gov/press/2019/111419.pdf,state estimate
+2019-11-14,VA,estimated,https://oui.doleta.gov/press/2019/111419.pdf,state estimate
+2019-11-21,PA,estimated,https://oui.doleta.gov/press/2019/112119.pdf,state estimate
+2019-12-12,VI,estimated,https://oui.doleta.gov/press/2019/121219.pdf,OUI estimate
+2019-12-26,CA,estimated,https://oui.doleta.gov/press/2019/122619.pdf,state estimate
+2019-12-26,HI,estimated,https://oui.doleta.gov/press/2019/122619.pdf,OUI estimate
+2019-12-26,KS,estimated,https://oui.doleta.gov/press/2019/122619.pdf,state estimate
+2019-12-26,PA,estimated,https://oui.doleta.gov/press/2019/122619.pdf,state estimate
+2019-12-26,PR,estimated,https://oui.doleta.gov/press/2019/122619.pdf,state estimate
+2019-12-26,SD,estimated,https://oui.doleta.gov/press/2019/122619.pdf,state estimate
+2019-12-26,VA,estimated,https://oui.doleta.gov/press/2019/122619.pdf,state estimate
+2020-01-02,NM,estimated,https://oui.doleta.gov/press/2020/010220.pdf,state estimate
+2020-01-02,PR,estimated,https://oui.doleta.gov/press/2020/010220.pdf,state estimate
+2020-01-09,PR,estimated,https://oui.doleta.gov/press/2020/010920.pdf,state estimate
+2020-01-16,AL,estimated,https://oui.doleta.gov/press/2020/011620.pdf,state estimate
+2020-01-23,AL,estimated,https://oui.doleta.gov/press/2020/012320.pdf,state estimate
+2020-01-23,CA,estimated,https://oui.doleta.gov/press/2020/012320.pdf,state estimate
+2020-01-23,DE,estimated,https://oui.doleta.gov/press/2020/012320.pdf,state estimate
+2020-01-23,HI,estimated,https://oui.doleta.gov/press/2020/012320.pdf,OUI estimate
+2020-01-23,KS,estimated,https://oui.doleta.gov/press/2020/012320.pdf,state estimate
+2020-01-23,PR,estimated,https://oui.doleta.gov/press/2020/012320.pdf,state estimate
+2020-01-23,VA,estimated,https://oui.doleta.gov/press/2020/012320.pdf,state estimate
+2020-01-30,AL,estimated,https://oui.doleta.gov/press/2020/013020.pdf,state estimate
+2020-02-06,AL,estimated,https://oui.doleta.gov/press/2020/020620.pdf,state estimate
+2020-02-06,PA,estimated,https://oui.doleta.gov/press/2020/020620.pdf,state estimate
+2020-02-13,AL,estimated,https://oui.doleta.gov/press/2020/021320.pdf,state estimate
+2020-02-20,AL,estimated,https://oui.doleta.gov/press/2020/022020.pdf,state estimate
+2020-02-20,CA,estimated,https://oui.doleta.gov/press/2020/022020.pdf,state estimate
+2020-02-20,HI,estimated,https://oui.doleta.gov/press/2020/022020.pdf,OUI estimate
+2020-02-20,PR,estimated,https://oui.doleta.gov/press/2020/022020.pdf,state estimate
+2020-02-20,VA,estimated,https://oui.doleta.gov/press/2020/022020.pdf,state estimate
+2020-02-27,AL,estimated,https://oui.doleta.gov/press/2020/022720.pdf,state estimate
+2020-03-05,AL,estimated,https://oui.doleta.gov/press/2020/030520.pdf,state estimate
+2020-03-05,MI,estimated,https://oui.doleta.gov/press/2020/030520.pdf,state estimate
+2020-03-05,PR,estimated,https://oui.doleta.gov/press/2020/030520.pdf,state estimate
+2020-03-12,AL,estimated,https://oui.doleta.gov/press/2020/031220.pdf,state estimate
+2020-03-26,OH,estimated,https://oui.doleta.gov/press/2020/032620.pdf,state estimate
+2020-03-26,PA,estimated,https://oui.doleta.gov/press/2020/032620.pdf,state estimate
+2020-03-26,PR,estimated,https://oui.doleta.gov/press/2020/032620.pdf,state estimate
+2020-04-02,CA,estimated,https://oui.doleta.gov/press/2020/040220.pdf,state estimate
+2020-04-02,PA,estimated,https://oui.doleta.gov/press/2020/040220.pdf,state estimate
+2020-04-16,AL,estimated,https://oui.doleta.gov/press/2020/041620.pdf,OUI estimate
+2020-04-16,PA,estimated,https://oui.doleta.gov/press/2020/041620.pdf,state estimate
+2020-04-23,FL,estimated,https://oui.doleta.gov/press/2020/042320.pdf,state estimate
+2020-04-23,PA,estimated,https://oui.doleta.gov/press/2020/042320.pdf,state estimate
+2020-04-30,AL,estimated,https://oui.doleta.gov/press/2020/043020.pdf,state estimate
+2020-04-30,FL,estimated,https://oui.doleta.gov/press/2020/043020.pdf,state estimate
+2020-04-30,MI,estimated,https://oui.doleta.gov/press/2020/043020.pdf,state estimate
+2020-04-30,MS,estimated,https://oui.doleta.gov/press/2020/043020.pdf,state estimate
+2020-04-30,PA,estimated,https://oui.doleta.gov/press/2020/043020.pdf,state estimate
+2020-05-07,PA,estimated,https://oui.doleta.gov/press/2020/050720.pdf,state estimate
+2020-05-21,MI,estimated,https://oui.doleta.gov/press/2020/052120.pdf,estimate
+2020-05-28,CA,estimated,https://oui.doleta.gov/press/2020/052820.pdf,state estimate
+2020-05-28,DE,estimated,https://oui.doleta.gov/press/2020/052820.pdf,state estimate
+2020-05-28,HI,estimated,https://oui.doleta.gov/press/2020/052820.pdf,DOL estimate
+2020-05-28,KS,estimated,https://oui.doleta.gov/press/2020/052820.pdf,state estimate
+2020-05-28,ME,estimated,https://oui.doleta.gov/press/2020/052820.pdf,DOL estimate
+2020-05-28,PA,estimated,https://oui.doleta.gov/press/2020/052820.pdf,state estimate
+2020-05-28,PR,estimated,https://oui.doleta.gov/press/2020/052820.pdf,DOL estimate
+2020-05-28,VA,estimated,https://oui.doleta.gov/press/2020/052820.pdf,state estimate
+2020-05-28,WY,estimated,https://oui.doleta.gov/press/2020/052820.pdf,state estimate
+2020-06-04,MI,estimated,https://oui.doleta.gov/press/2020/060420.pdf,State estimate
+2020-06-04,PA,estimated,https://oui.doleta.gov/press/2020/060420.pdf,State estimate
+2020-06-11,MI,estimated,https://oui.doleta.gov/press/2020/061120.pdf,State Estimate
+2020-06-18,MI,estimated,https://oui.doleta.gov/press/2020/061820.pdf,state estimate
+2020-06-25,MI,estimated,https://oui.doleta.gov/press/2020/062520.pdf,state estimate
+2020-07-02,MI,estimated,https://oui.doleta.gov/press/2020/070220.pdf,state estimate
+2020-07-23,MI,estimated,https://oui.doleta.gov/press/2020/072320.pdf,state estimate
+2020-09-24,OK,estimated,https://oui.doleta.gov/press/2020/092420.pdf,estimate
+2020-10-01,CA,estimated,https://oui.doleta.gov/press/2020/100120.pdf,state estimate
+2020-10-01,OR,estimated,https://oui.doleta.gov/press/2020/100120.pdf,state estimate
+2020-10-08,CA,estimated,https://oui.doleta.gov/press/2020/100820.pdf,state estimate
+2020-10-15,CA,estimated,https://oui.doleta.gov/press/2020/101520.pdf,state estimate
+2020-10-15,MI,estimated,https://oui.doleta.gov/press/2020/101520.pdf,state estimate
+2020-11-05,DE,estimated,https://oui.doleta.gov/press/2020/110520.pdf,OUI estimate
+2020-11-25,DE,estimated,https://oui.doleta.gov/press/2020/112520.pdf,state estimate
+2021-01-21,CA,estimated,https://oui.doleta.gov/press/2021/012121.pdf,state estimate
+2021-01-21,FL,estimated,https://oui.doleta.gov/press/2021/012121.pdf,OUI estimate
+2021-01-21,VA,estimated,https://oui.doleta.gov/press/2021/012121.pdf,state estimate
+2021-01-28,AZ,estimated,https://oui.doleta.gov/press/2021/012821.pdf,state estimate
+2021-02-04,MI,estimated,https://oui.doleta.gov/press/2021/020421.pdf,state estimate
+2021-02-18,CA,estimated,https://oui.doleta.gov/press/2021/021821.pdf,state estimate
+2021-02-25,CO,estimated,https://oui.doleta.gov/press/2021/022521.pdf,state estimate
+2021-03-18,LA,estimated,https://oui.doleta.gov/press/2021/031821.pdf,state estimate
+2021-04-01,AL,estimated,https://oui.doleta.gov/press/2021/040121.pdf,state estimate
+2021-04-29,AL,estimated,https://oui.doleta.gov/press/2021/042921.pdf,state estimate
+2022-01-13,PR,estimated,https://oui.doleta.gov/press/2022/011322.pdf,OUI estimate
+2022-01-20,CA,estimated,https://oui.doleta.gov/press/2022/012022.pdf,state estimate
+2022-01-20,WV,estimated,https://oui.doleta.gov/press/2022/012022.pdf,OUI estimate
+2022-02-24,VA,estimated,https://oui.doleta.gov/press/2022/022422.pdf,state estimate
+2022-05-19,PR,estimated,https://oui.doleta.gov/press/2022/051922.pdf,OUI estimate
+2022-06-02,KS,estimated,https://oui.doleta.gov/press/2022/060222.pdf,state estimate
+2022-06-02,VA,estimated,https://oui.doleta.gov/press/2022/060222.pdf,state estimate
+2022-06-02,WA,estimated,https://oui.doleta.gov/press/2022/060222.pdf,state estimate
+2022-06-23,VA,estimated,https://oui.doleta.gov/press/2022/062322.pdf,estimate
+2022-07-07,CA,estimated,https://oui.doleta.gov/press/2022/070722.pdf,state estimate
+2022-07-07,CT,estimated,https://oui.doleta.gov/press/2022/070722.pdf,state estimate
+2022-07-07,KS,estimated,https://oui.doleta.gov/press/2022/070722.pdf,state estimate
+2022-07-07,LA,estimated,https://oui.doleta.gov/press/2022/070722.pdf,state estimate
+2022-07-07,NE,estimated,https://oui.doleta.gov/press/2022/070722.pdf,state estimate
+2022-07-07,TN,estimated,https://oui.doleta.gov/press/2022/070722.pdf,state estimate
+2022-07-07,VA,estimated,https://oui.doleta.gov/press/2022/070722.pdf,state estimate
+2022-07-21,CT,estimated,https://oui.doleta.gov/press/2022/072122.pdf,OUI staff estimate
+2022-09-08,CA,estimated,https://oui.doleta.gov/press/2022/090822.pdf,State estimate
+2022-09-08,HI,estimated,https://oui.doleta.gov/press/2022/090822.pdf,OUI estimate
+2022-09-08,KS,estimated,https://oui.doleta.gov/press/2022/090822.pdf,State estimate
+2022-09-08,VA,estimated,https://oui.doleta.gov/press/2022/090822.pdf,State estimate
+2022-10-06,WA,estimated,https://oui.doleta.gov/press/2022/100622.pdf,OUI estimate
+2023-01-05,MA,estimated,https://oui.doleta.gov/press/2023/010523.pdf,OUI estimate
+2023-09-07,CA,estimated,https://oui.doleta.gov/press/2023/090723.pdf,state estimate
+2023-09-07,KS,estimated,https://oui.doleta.gov/press/2023/090723.pdf,state estimate
+2023-09-07,NE,estimated,https://oui.doleta.gov/press/2023/090723.pdf,OUI estimate
+2023-09-07,VA,estimated,https://oui.doleta.gov/press/2023/090723.pdf,state estimate
+2023-10-05,KY,estimated,https://oui.doleta.gov/press/2023/100523.pdf,OUI estimate
+2023-10-05,WA,estimated,https://oui.doleta.gov/press/2023/100523.pdf,OUI estimate
+2024-04-04,CA,estimated,https://oui.doleta.gov/press/2024/040424.pdf,state estimate
+2024-05-30,CA,estimated,https://oui.doleta.gov/press/2024/053024.pdf,state estimate
+2024-05-30,HI,estimated,https://oui.doleta.gov/press/2024/053024.pdf,OUI estimate
+2024-05-30,KS,estimated,https://oui.doleta.gov/press/2024/053024.pdf,state estimate
+2024-08-15,PR,estimated,https://oui.doleta.gov/press/2024/081524.pdf,OUI estimate
+2025-09-18,AZ,estimated,https://oui.doleta.gov/press/2025/091825.pdf,OUI estimate
+2026-05-28,CA,estimated,https://oui.doleta.gov/press/2026/052826.pdf,state estimate
+2026-08-27,PR,estimated,https://oui.doleta.gov/press/2026/082726.pdf,OUI estimate
+2026-09-03,PR,estimated,https://oui.doleta.gov/press/2026/090326.pdf,OUI estimate
+2026-09-10,HI,estimated,https://oui.doleta.gov/press/2026/091026.pdf,OUI estimate
+2026-09-10,KY,estimated,https://oui.doleta.gov/press/2026/091026.pdf,OUI estimate
+2026-09-10,PR,estimated,https://oui.doleta.gov/press/2026/091026.pdf,OUI estimate
+2026-09-17,PR,estimated,https://oui.doleta.gov/press/2026/091726.pdf,OUI estimate
+2026-09-24,PR,estimated,https://oui.doleta.gov/press/2026/092426.pdf,OUI estimate
+2026-10-15,PR,estimated,https://oui.doleta.gov/press/2026/101526.pdf,OUI estimates
+2026-10-15,SC,estimated,https://oui.doleta.gov/press/2026/101526.pdf,OUI estimates
+2026-10-22,MA,estimated,https://oui.doleta.gov/press/2026/102226.pdf,OUI estimate
+2026-10-29,VI,estimated,https://oui.doleta.gov/press/2026/102926.pdf,OUI estimate
+2026-11-05,AK,estimated,https://oui.doleta.gov/press/2026/110526.pdf,OUI estimate
+2026-11-05,IN,estimated,https://oui.doleta.gov/press/2026/110526.pdf,OUI estimate
+2026-11-05,PR,estimated,https://oui.doleta.gov/press/2026/110526.pdf,OUI estimate
+2026-11-05,VI,estimated,https://oui.doleta.gov/press/2026/110526.pdf,OUI estimate
+2026-11-12,NY,estimated,https://oui.doleta.gov/press/2026/111226.pdf,state estimate
+2026-11-12,OR,estimated,https://oui.doleta.gov/press/2026/111226.pdf,OUI estimate
+2026-11-12,VI,estimated,https://oui.doleta.gov/press/2026/111226.pdf,OUI estimate
+2026-11-19,MS,estimated,https://oui.doleta.gov/press/2026/111926.pdf,OUI estimate
+2026-11-19,NY,estimated,https://oui.doleta.gov/press/2026/111926.pdf,state estimate
+2026-11-19,NC,estimated,https://oui.doleta.gov/press/2026/111926.pdf,OUI estimate
+2026-11-25,AR,estimated,https://oui.doleta.gov/press/2026/112526.pdf,state estimate
+2026-11-25,NY,estimated,https://oui.doleta.gov/press/2026/112526.pdf,state estimate
+2026-12-10,WY,estimated,https://oui.doleta.gov/press/2026/121026.pdf,OUI estimate
+2017-07-13,AK,postEstimate1,AK,advance after estimates
+2026-11-12,AK,postEstimate1,AK,advance after estimates
+2017-07-20,AK,postEstimate2,AK,advance after estimates
+2026-11-19,AK,postEstimate2,AK,advance after estimates
+2016-09-15,AL,postEstimate1,AL,advance after estimates
+2017-07-13,AL,postEstimate1,AL,advance after estimates
+2020-03-19,AL,postEstimate1,AL,advance after estimates
+2020-04-23,AL,postEstimate1,AL,advance after estimates
+2020-05-07,AL,postEstimate1,AL,advance after estimates
+2021-04-08,AL,postEstimate1,AL,advance after estimates
+2021-05-06,AL,postEstimate1,AL,advance after estimates
+2016-09-22,AL,postEstimate2,AL,advance after estimates
+2017-07-20,AL,postEstimate2,AL,advance after estimates
+2020-03-26,AL,postEstimate2,AL,advance after estimates
+2020-05-14,AL,postEstimate2,AL,advance after estimates
+2021-04-15,AL,postEstimate2,AL,advance after estimates
+2021-05-13,AL,postEstimate2,AL,advance after estimates
+2018-01-25,AR,postEstimate1,AR,advance after estimates
+2026-12-03,AR,postEstimate1,AR,advance after estimates
+2018-02-01,AR,postEstimate2,AR,advance after estimates
+2026-12-10,AR,postEstimate2,AR,advance after estimates
+2021-02-04,AZ,postEstimate1,AZ,advance after estimates
+2025-09-25,AZ,postEstimate1,AZ,advance after estimates
+2021-02-11,AZ,postEstimate2,AZ,advance after estimates
+2017-06-08,CA,postEstimate1,CA,advance after estimates
+2017-07-13,CA,postEstimate1,CA,advance after estimates
+2017-09-14,CA,postEstimate1,CA,advance after estimates
+2018-03-01,CA,postEstimate1,CA,advance after estimates
+2018-06-07,CA,postEstimate1,CA,advance after estimates
+2018-09-13,CA,postEstimate1,CA,advance after estimates
+2018-11-21,CA,postEstimate1,CA,advance after estimates
+2019-01-31,CA,postEstimate1,CA,advance after estimates
+2019-02-28,CA,postEstimate1,CA,advance after estimates
+2019-04-11,CA,postEstimate1,CA,advance after estimates
+2019-06-06,CA,postEstimate1,CA,advance after estimates
+2019-07-03,CA,postEstimate1,CA,advance after estimates
+2019-09-12,CA,postEstimate1,CA,advance after estimates
+2019-11-21,CA,postEstimate1,CA,advance after estimates
+2020-01-02,CA,postEstimate1,CA,advance after estimates
+2020-01-30,CA,postEstimate1,CA,advance after estimates
+2020-02-27,CA,postEstimate1,CA,advance after estimates
+2020-04-09,CA,postEstimate1,CA,advance after estimates
+2020-06-04,CA,postEstimate1,CA,advance after estimates
+2020-10-22,CA,postEstimate1,CA,advance after estimates
+2021-01-28,CA,postEstimate1,CA,advance after estimates
+2021-02-25,CA,postEstimate1,CA,advance after estimates
+2022-01-27,CA,postEstimate1,CA,advance after estimates
+2022-07-14,CA,postEstimate1,CA,advance after estimates
+2022-09-15,CA,postEstimate1,CA,advance after estimates
+2023-09-14,CA,postEstimate1,CA,advance after estimates
+2024-04-11,CA,postEstimate1,CA,advance after estimates
+2024-06-06,CA,postEstimate1,CA,advance after estimates
+2026-06-04,CA,postEstimate1,CA,advance after estimates
+2017-06-15,CA,postEstimate2,CA,advance after estimates
+2017-07-20,CA,postEstimate2,CA,advance after estimates
+2017-09-21,CA,postEstimate2,CA,advance after estimates
+2018-03-08,CA,postEstimate2,CA,advance after estimates
+2018-06-14,CA,postEstimate2,CA,advance after estimates
+2018-09-20,CA,postEstimate2,CA,advance after estimates
+2018-11-29,CA,postEstimate2,CA,advance after estimates
+2019-02-07,CA,postEstimate2,CA,advance after estimates
+2019-03-07,CA,postEstimate2,CA,advance after estimates
+2019-04-18,CA,postEstimate2,CA,advance after estimates
+2019-06-13,CA,postEstimate2,CA,advance after estimates
+2019-07-11,CA,postEstimate2,CA,advance after estimates
+2019-09-19,CA,postEstimate2,CA,advance after estimates
+2019-11-27,CA,postEstimate2,CA,advance after estimates
+2020-01-09,CA,postEstimate2,CA,advance after estimates
+2020-02-06,CA,postEstimate2,CA,advance after estimates
+2020-03-05,CA,postEstimate2,CA,advance after estimates
+2020-04-16,CA,postEstimate2,CA,advance after estimates
+2020-06-11,CA,postEstimate2,CA,advance after estimates
+2020-10-29,CA,postEstimate2,CA,advance after estimates
+2021-02-04,CA,postEstimate2,CA,advance after estimates
+2021-03-04,CA,postEstimate2,CA,advance after estimates
+2022-02-03,CA,postEstimate2,CA,advance after estimates
+2022-07-21,CA,postEstimate2,CA,advance after estimates
+2022-09-22,CA,postEstimate2,CA,advance after estimates
+2023-09-21,CA,postEstimate2,CA,advance after estimates
+2024-04-18,CA,postEstimate2,CA,advance after estimates
+2024-06-13,CA,postEstimate2,CA,advance after estimates
+2026-06-11,CA,postEstimate2,CA,advance after estimates
+2017-07-13,CO,postEstimate1,CO,advance after estimates
+2018-04-12,CO,postEstimate1,CO,advance after estimates
+2021-03-04,CO,postEstimate1,CO,advance after estimates
+2017-07-20,CO,postEstimate2,CO,advance after estimates
+2018-04-19,CO,postEstimate2,CO,advance after estimates
+2021-03-11,CO,postEstimate2,CO,advance after estimates
+2022-07-14,CT,postEstimate1,CT,advance after estimates
+2022-07-28,CT,postEstimate1,CT,advance after estimates
+2022-08-04,CT,postEstimate2,CT,advance after estimates
+2016-04-28,DC,postEstimate1,DC,advance after estimates
+2016-05-12,DC,postEstimate1,DC,advance after estimates
+2016-05-19,DC,postEstimate2,DC,advance after estimates
+2019-06-06,DE,postEstimate1,DE,advance after estimates
+2020-01-30,DE,postEstimate1,DE,advance after estimates
+2020-06-04,DE,postEstimate1,DE,advance after estimates
+2020-11-12,DE,postEstimate1,DE,advance after estimates
+2020-12-03,DE,postEstimate1,DE,advance after estimates
+2019-06-13,DE,postEstimate2,DE,advance after estimates
+2020-02-06,DE,postEstimate2,DE,advance after estimates
+2020-06-11,DE,postEstimate2,DE,advance after estimates
+2020-11-19,DE,postEstimate2,DE,advance after estimates
+2020-12-10,DE,postEstimate2,DE,advance after estimates
+2020-05-07,FL,postEstimate1,FL,advance after estimates
+2021-01-28,FL,postEstimate1,FL,advance after estimates
+2020-05-14,FL,postEstimate2,FL,advance after estimates
+2021-02-04,FL,postEstimate2,FL,advance after estimates
+2016-07-07,GA,postEstimate1,GA,advance after estimates
+2017-01-05,GA,postEstimate1,GA,advance after estimates
+2017-01-26,GA,postEstimate1,GA,advance after estimates
+2016-07-14,GA,postEstimate2,GA,advance after estimates
+2017-01-12,GA,postEstimate2,GA,advance after estimates
+2017-02-02,GA,postEstimate2,GA,advance after estimates
+2015-09-17,HI,postEstimate1,HI,advance after estimates
+2016-06-09,HI,postEstimate1,HI,advance after estimates
+2016-07-14,HI,postEstimate1,HI,advance after estimates
+2016-08-04,HI,postEstimate1,HI,advance after estimates
+2016-09-15,HI,postEstimate1,HI,advance after estimates
+2017-01-12,HI,postEstimate1,HI,advance after estimates
+2017-01-26,HI,postEstimate1,HI,advance after estimates
+2017-03-02,HI,postEstimate1,HI,advance after estimates
+2017-04-06,HI,postEstimate1,HI,advance after estimates
+2017-06-08,HI,postEstimate1,HI,advance after estimates
+2017-06-22,HI,postEstimate1,HI,advance after estimates
+2017-09-14,HI,postEstimate1,HI,advance after estimates
+2018-04-05,HI,postEstimate1,HI,advance after estimates
+2018-06-07,HI,postEstimate1,HI,advance after estimates
+2018-06-21,HI,postEstimate1,HI,advance after estimates
+2018-09-13,HI,postEstimate1,HI,advance after estimates
+2018-09-27,HI,postEstimate1,HI,advance after estimates
+2018-11-21,HI,postEstimate1,HI,advance after estimates
+2019-01-31,HI,postEstimate1,HI,advance after estimates
+2019-02-28,HI,postEstimate1,HI,advance after estimates
+2019-09-12,HI,postEstimate1,HI,advance after estimates
+2019-11-21,HI,postEstimate1,HI,advance after estimates
+2020-01-02,HI,postEstimate1,HI,advance after estimates
+2020-01-30,HI,postEstimate1,HI,advance after estimates
+2020-02-27,HI,postEstimate1,HI,advance after estimates
+2020-06-04,HI,postEstimate1,HI,advance after estimates
+2022-09-15,HI,postEstimate1,HI,advance after estimates
+2024-06-06,HI,postEstimate1,HI,advance after estimates
+2026-09-17,HI,postEstimate1,HI,advance after estimates
+2015-09-24,HI,postEstimate2,HI,advance after estimates
+2016-06-16,HI,postEstimate2,HI,advance after estimates
+2016-07-21,HI,postEstimate2,HI,advance after estimates
+2016-08-11,HI,postEstimate2,HI,advance after estimates
+2016-09-22,HI,postEstimate2,HI,advance after estimates
+2017-02-02,HI,postEstimate2,HI,advance after estimates
+2017-03-09,HI,postEstimate2,HI,advance after estimates
+2017-04-13,HI,postEstimate2,HI,advance after estimates
+2017-06-29,HI,postEstimate2,HI,advance after estimates
+2017-09-21,HI,postEstimate2,HI,advance after estimates
+2018-04-12,HI,postEstimate2,HI,advance after estimates
+2018-06-28,HI,postEstimate2,HI,advance after estimates
+2018-10-04,HI,postEstimate2,HI,advance after estimates
+2018-11-29,HI,postEstimate2,HI,advance after estimates
+2019-02-07,HI,postEstimate2,HI,advance after estimates
+2019-03-07,HI,postEstimate2,HI,advance after estimates
+2019-09-19,HI,postEstimate2,HI,advance after estimates
+2019-11-27,HI,postEstimate2,HI,advance after estimates
+2020-01-09,HI,postEstimate2,HI,advance after estimates
+2020-02-06,HI,postEstimate2,HI,advance after estimates
+2020-03-05,HI,postEstimate2,HI,advance after estimates
+2020-06-11,HI,postEstimate2,HI,advance after estimates
+2022-09-22,HI,postEstimate2,HI,advance after estimates
+2024-06-13,HI,postEstimate2,HI,advance after estimates
+2026-09-24,HI,postEstimate2,HI,advance after estimates
+2019-08-15,ID,postEstimate1,ID,advance after estimates
+2019-08-22,ID,postEstimate2,ID,advance after estimates
+2019-05-16,IN,postEstimate1,IN,advance after estimates
+2026-11-12,IN,postEstimate1,IN,advance after estimates
+2019-05-23,IN,postEstimate2,IN,advance after estimates
+2026-11-19,IN,postEstimate2,IN,advance after estimates
+2016-07-14,KS,postEstimate1,KS,advance after estimates
+2017-01-12,KS,postEstimate1,KS,advance after estimates
+2017-06-08,KS,postEstimate1,KS,advance after estimates
+2017-09-14,KS,postEstimate1,KS,advance after estimates
+2018-06-07,KS,postEstimate1,KS,advance after estimates
+2018-09-13,KS,postEstimate1,KS,advance after estimates
+2019-01-31,KS,postEstimate1,KS,advance after estimates
+2019-06-06,KS,postEstimate1,KS,advance after estimates
+2019-09-12,KS,postEstimate1,KS,advance after estimates
+2019-11-21,KS,postEstimate1,KS,advance after estimates
+2020-01-02,KS,postEstimate1,KS,advance after estimates
+2020-01-30,KS,postEstimate1,KS,advance after estimates
+2020-06-04,KS,postEstimate1,KS,advance after estimates
+2022-06-09,KS,postEstimate1,KS,advance after estimates
+2022-07-14,KS,postEstimate1,KS,advance after estimates
+2022-09-15,KS,postEstimate1,KS,advance after estimates
+2023-09-14,KS,postEstimate1,KS,advance after estimates
+2024-06-06,KS,postEstimate1,KS,advance after estimates
+2016-07-21,KS,postEstimate2,KS,advance after estimates
+2017-01-19,KS,postEstimate2,KS,advance after estimates
+2017-06-15,KS,postEstimate2,KS,advance after estimates
+2017-09-21,KS,postEstimate2,KS,advance after estimates
+2018-06-14,KS,postEstimate2,KS,advance after estimates
+2018-09-20,KS,postEstimate2,KS,advance after estimates
+2019-02-07,KS,postEstimate2,KS,advance after estimates
+2019-06-13,KS,postEstimate2,KS,advance after estimates
+2019-09-19,KS,postEstimate2,KS,advance after estimates
+2019-11-27,KS,postEstimate2,KS,advance after estimates
+2020-01-09,KS,postEstimate2,KS,advance after estimates
+2020-02-06,KS,postEstimate2,KS,advance after estimates
+2020-06-11,KS,postEstimate2,KS,advance after estimates
+2022-06-16,KS,postEstimate2,KS,advance after estimates
+2022-07-21,KS,postEstimate2,KS,advance after estimates
+2022-09-22,KS,postEstimate2,KS,advance after estimates
+2023-09-21,KS,postEstimate2,KS,advance after estimates
+2024-06-13,KS,postEstimate2,KS,advance after estimates
+2017-06-08,KY,postEstimate1,KY,advance after estimates
+2019-08-29,KY,postEstimate1,KY,advance after estimates
+2019-11-14,KY,postEstimate1,KY,advance after estimates
+2023-10-12,KY,postEstimate1,KY,advance after estimates
+2026-09-17,KY,postEstimate1,KY,advance after estimates
+2017-06-15,KY,postEstimate2,KY,advance after estimates
+2019-09-05,KY,postEstimate2,KY,advance after estimates
+2019-11-21,KY,postEstimate2,KY,advance after estimates
+2023-10-19,KY,postEstimate2,KY,advance after estimates
+2026-09-24,KY,postEstimate2,KY,advance after estimates
+2015-12-24,LA,postEstimate1,LA,advance after estimates
+2016-02-04,LA,postEstimate1,LA,advance after estimates
+2016-04-14,LA,postEstimate1,LA,advance after estimates
+2016-10-20,LA,postEstimate1,LA,advance after estimates
+2017-07-13,LA,postEstimate1,LA,advance after estimates
+2021-03-25,LA,postEstimate1,LA,advance after estimates
+2022-07-14,LA,postEstimate1,LA,advance after estimates
+2015-12-31,LA,postEstimate2,LA,advance after estimates
+2016-02-11,LA,postEstimate2,LA,advance after estimates
+2016-04-21,LA,postEstimate2,LA,advance after estimates
+2016-10-27,LA,postEstimate2,LA,advance after estimates
+2017-07-20,LA,postEstimate2,LA,advance after estimates
+2021-04-01,LA,postEstimate2,LA,advance after estimates
+2022-07-21,LA,postEstimate2,LA,advance after estimates
+2017-01-05,MA,postEstimate1,MA,advance after estimates
+2018-11-15,MA,postEstimate1,MA,advance after estimates
+2023-01-12,MA,postEstimate1,MA,advance after estimates
+2026-10-29,MA,postEstimate1,MA,advance after estimates
+2017-01-12,MA,postEstimate2,MA,advance after estimates
+2018-11-21,MA,postEstimate2,MA,advance after estimates
+2023-01-19,MA,postEstimate2,MA,advance after estimates
+2026-11-05,MA,postEstimate2,MA,advance after estimates
+2016-06-16,MD,postEstimate1,MD,advance after estimates
+2016-06-23,MD,postEstimate2,MD,advance after estimates
+2018-01-18,ME,postEstimate1,ME,advance after estimates
+2018-04-12,ME,postEstimate1,ME,advance after estimates
+2018-06-07,ME,postEstimate1,ME,advance after estimates
+2018-06-21,ME,postEstimate1,ME,advance after estimates
+2018-07-12,ME,postEstimate1,ME,advance after estimates
+2018-08-16,ME,postEstimate1,ME,advance after estimates
+2018-09-20,ME,postEstimate1,ME,advance after estimates
+2020-06-04,ME,postEstimate1,ME,advance after estimates
+2018-01-25,ME,postEstimate2,ME,advance after estimates
+2018-04-19,ME,postEstimate2,ME,advance after estimates
+2018-06-28,ME,postEstimate2,ME,advance after estimates
+2018-07-19,ME,postEstimate2,ME,advance after estimates
+2018-09-27,ME,postEstimate2,ME,advance after estimates
+2020-06-11,ME,postEstimate2,ME,advance after estimates
+2020-03-12,MI,postEstimate1,MI,advance after estimates
+2020-05-07,MI,postEstimate1,MI,advance after estimates
+2020-05-28,MI,postEstimate1,MI,advance after estimates
+2020-07-09,MI,postEstimate1,MI,advance after estimates
+2020-07-30,MI,postEstimate1,MI,advance after estimates
+2020-10-22,MI,postEstimate1,MI,advance after estimates
+2021-02-11,MI,postEstimate1,MI,advance after estimates
+2020-03-19,MI,postEstimate2,MI,advance after estimates
+2020-05-14,MI,postEstimate2,MI,advance after estimates
+2020-07-16,MI,postEstimate2,MI,advance after estimates
+2020-08-06,MI,postEstimate2,MI,advance after estimates
+2020-10-29,MI,postEstimate2,MI,advance after estimates
+2021-02-18,MI,postEstimate2,MI,advance after estimates
+2016-09-15,MN,postEstimate1,MN,advance after estimates
+2016-09-22,MN,postEstimate2,MN,advance after estimates
+2019-07-03,MS,postEstimate1,MS,advance after estimates
+2020-05-07,MS,postEstimate1,MS,advance after estimates
+2026-11-25,MS,postEstimate1,MS,advance after estimates
+2019-07-11,MS,postEstimate2,MS,advance after estimates
+2020-05-14,MS,postEstimate2,MS,advance after estimates
+2026-12-03,MS,postEstimate2,MS,advance after estimates
+2017-01-05,NC,postEstimate1,NC,advance after estimates
+2026-11-25,NC,postEstimate1,NC,advance after estimates
+2017-01-12,NC,postEstimate2,NC,advance after estimates
+2026-12-03,NC,postEstimate2,NC,advance after estimates
+2017-06-08,ND,postEstimate1,ND,advance after estimates
+2019-01-31,ND,postEstimate1,ND,advance after estimates
+2017-06-15,ND,postEstimate2,ND,advance after estimates
+2019-02-07,ND,postEstimate2,ND,advance after estimates
+2016-07-14,NE,postEstimate1,NE,advance after estimates
+2022-07-14,NE,postEstimate1,NE,advance after estimates
+2023-09-14,NE,postEstimate1,NE,advance after estimates
+2016-07-21,NE,postEstimate2,NE,advance after estimates
+2022-07-21,NE,postEstimate2,NE,advance after estimates
+2023-09-21,NE,postEstimate2,NE,advance after estimates
+2016-09-15,NM,postEstimate1,NM,advance after estimates
+2020-01-09,NM,postEstimate1,NM,advance after estimates
+2016-09-22,NM,postEstimate2,NM,advance after estimates
+2020-01-16,NM,postEstimate2,NM,advance after estimates
+2015-10-15,NV,postEstimate1,NV,advance after estimates
+2015-10-22,NV,postEstimate2,NV,advance after estimates
+2026-12-03,NY,postEstimate1,NY,advance after estimates
+2026-12-10,NY,postEstimate2,NY,advance after estimates
+2017-01-05,OH,postEstimate1,OH,advance after estimates
+2017-01-26,OH,postEstimate1,OH,advance after estimates
+2020-04-02,OH,postEstimate1,OH,advance after estimates
+2017-01-12,OH,postEstimate2,OH,advance after estimates
+2017-02-02,OH,postEstimate2,OH,advance after estimates
+2020-04-09,OH,postEstimate2,OH,advance after estimates
+2016-02-11,OK,postEstimate1,OK,advance after estimates
+2016-03-10,OK,postEstimate1,OK,advance after estimates
+2017-01-05,OK,postEstimate1,OK,advance after estimates
+2017-03-09,OK,postEstimate1,OK,advance after estimates
+2020-10-01,OK,postEstimate1,OK,advance after estimates
+2016-02-18,OK,postEstimate2,OK,advance after estimates
+2016-03-17,OK,postEstimate2,OK,advance after estimates
+2017-01-12,OK,postEstimate2,OK,advance after estimates
+2017-03-16,OK,postEstimate2,OK,advance after estimates
+2020-10-08,OK,postEstimate2,OK,advance after estimates
+2020-10-08,OR,postEstimate1,OR,advance after estimates
+2026-11-19,OR,postEstimate1,OR,advance after estimates
+2020-10-15,OR,postEstimate2,OR,advance after estimates
+2026-11-25,OR,postEstimate2,OR,advance after estimates
+2016-02-25,PA,postEstimate1,PA,advance after estimates
+2019-11-27,PA,postEstimate1,PA,advance after estimates
+2020-01-02,PA,postEstimate1,PA,advance after estimates
+2020-02-13,PA,postEstimate1,PA,advance after estimates
+2020-04-09,PA,postEstimate1,PA,advance after estimates
+2020-05-14,PA,postEstimate1,PA,advance after estimates
+2020-06-11,PA,postEstimate1,PA,advance after estimates
+2016-03-03,PA,postEstimate2,PA,advance after estimates
+2019-12-05,PA,postEstimate2,PA,advance after estimates
+2020-01-09,PA,postEstimate2,PA,advance after estimates
+2020-02-20,PA,postEstimate2,PA,advance after estimates
+2020-05-21,PA,postEstimate2,PA,advance after estimates
+2020-06-18,PA,postEstimate2,PA,advance after estimates
+2015-08-06,PR,postEstimate1,PR,advance after estimates
+2016-01-28,PR,postEstimate1,PR,advance after estimates
+2016-02-25,PR,postEstimate1,PR,advance after estimates
+2016-06-09,PR,postEstimate1,PR,advance after estimates
+2016-07-14,PR,postEstimate1,PR,advance after estimates
+2016-08-04,PR,postEstimate1,PR,advance after estimates
+2016-09-15,PR,postEstimate1,PR,advance after estimates
+2017-01-12,PR,postEstimate1,PR,advance after estimates
+2017-04-27,PR,postEstimate1,PR,advance after estimates
+2017-07-13,PR,postEstimate1,PR,advance after estimates
+2017-09-14,PR,postEstimate1,PR,advance after estimates
+2017-10-12,PR,postEstimate1,PR,advance after estimates
+2018-06-07,PR,postEstimate1,PR,advance after estimates
+2018-09-13,PR,postEstimate1,PR,advance after estimates
+2018-10-18,PR,postEstimate1,PR,advance after estimates
+2018-11-21,PR,postEstimate1,PR,advance after estimates
+2019-01-17,PR,postEstimate1,PR,advance after estimates
+2019-02-28,PR,postEstimate1,PR,advance after estimates
+2019-06-06,PR,postEstimate1,PR,advance after estimates
+2019-09-12,PR,postEstimate1,PR,advance after estimates
+2019-10-03,PR,postEstimate1,PR,advance after estimates
+2019-11-21,PR,postEstimate1,PR,advance after estimates
+2020-01-16,PR,postEstimate1,PR,advance after estimates
+2020-01-30,PR,postEstimate1,PR,advance after estimates
+2020-02-27,PR,postEstimate1,PR,advance after estimates
+2020-03-12,PR,postEstimate1,PR,advance after estimates
+2020-04-02,PR,postEstimate1,PR,advance after estimates
+2020-06-04,PR,postEstimate1,PR,advance after estimates
+2022-01-20,PR,postEstimate1,PR,advance after estimates
+2022-05-26,PR,postEstimate1,PR,advance after estimates
+2024-08-22,PR,postEstimate1,PR,advance after estimates
+2026-10-01,PR,postEstimate1,PR,advance after estimates
+2026-10-22,PR,postEstimate1,PR,advance after estimates
+2026-11-12,PR,postEstimate1,PR,advance after estimates
+2015-08-13,PR,postEstimate2,PR,advance after estimates
+2016-02-04,PR,postEstimate2,PR,advance after estimates
+2016-03-03,PR,postEstimate2,PR,advance after estimates
+2016-06-16,PR,postEstimate2,PR,advance after estimates
+2016-07-21,PR,postEstimate2,PR,advance after estimates
+2016-08-11,PR,postEstimate2,PR,advance after estimates
+2016-09-22,PR,postEstimate2,PR,advance after estimates
+2017-01-19,PR,postEstimate2,PR,advance after estimates
+2017-05-04,PR,postEstimate2,PR,advance after estimates
+2017-07-20,PR,postEstimate2,PR,advance after estimates
+2017-09-21,PR,postEstimate2,PR,advance after estimates
+2017-10-19,PR,postEstimate2,PR,advance after estimates
+2018-06-14,PR,postEstimate2,PR,advance after estimates
+2018-09-20,PR,postEstimate2,PR,advance after estimates
+2018-10-25,PR,postEstimate2,PR,advance after estimates
+2018-11-29,PR,postEstimate2,PR,advance after estimates
+2019-01-24,PR,postEstimate2,PR,advance after estimates
+2019-03-07,PR,postEstimate2,PR,advance after estimates
+2019-06-13,PR,postEstimate2,PR,advance after estimates
+2019-09-19,PR,postEstimate2,PR,advance after estimates
+2019-10-10,PR,postEstimate2,PR,advance after estimates
+2019-11-27,PR,postEstimate2,PR,advance after estimates
+2020-02-06,PR,postEstimate2,PR,advance after estimates
+2020-03-19,PR,postEstimate2,PR,advance after estimates
+2020-04-09,PR,postEstimate2,PR,advance after estimates
+2020-06-11,PR,postEstimate2,PR,advance after estimates
+2022-01-27,PR,postEstimate2,PR,advance after estimates
+2022-06-02,PR,postEstimate2,PR,advance after estimates
+2024-08-29,PR,postEstimate2,PR,advance after estimates
+2026-10-08,PR,postEstimate2,PR,advance after estimates
+2026-10-29,PR,postEstimate2,PR,advance after estimates
+2026-11-19,PR,postEstimate2,PR,advance after estimates
+2015-10-15,SC,postEstimate1,SC,advance after estimates
+2016-09-29,SC,postEstimate1,SC,advance after estimates
+2017-09-28,SC,postEstimate1,SC,advance after estimates
+2026-10-22,SC,postEstimate1,SC,advance after estimates
+2015-10-22,SC,postEstimate2,SC,advance after estimates
+2016-10-06,SC,postEstimate2,SC,advance after estimates
+2017-10-05,SC,postEstimate2,SC,advance after estimates
+2026-10-29,SC,postEstimate2,SC,advance after estimates
+2017-07-13,SD,postEstimate1,SD,advance after estimates
+2020-01-02,SD,postEstimate1,SD,advance after estimates
+2017-07-20,SD,postEstimate2,SD,advance after estimates
+2020-01-09,SD,postEstimate2,SD,advance after estimates
+2016-06-09,TN,postEstimate1,TN,advance after estimates
+2017-01-05,TN,postEstimate1,TN,advance after estimates
+2022-07-14,TN,postEstimate1,TN,advance after estimates
+2016-06-16,TN,postEstimate2,TN,advance after estimates
+2017-01-12,TN,postEstimate2,TN,advance after estimates
+2022-07-21,TN,postEstimate2,TN,advance after estimates
+2017-06-08,TX,postEstimate1,TX,advance after estimates
+2018-11-21,TX,postEstimate1,TX,advance after estimates
+2017-06-15,TX,postEstimate2,TX,advance after estimates
+2018-11-29,TX,postEstimate2,TX,advance after estimates
+2017-01-12,UT,postEstimate1,UT,advance after estimates
+2017-01-19,UT,postEstimate2,UT,advance after estimates
+2016-02-25,VA,postEstimate1,VA,advance after estimates
+2016-06-09,VA,postEstimate1,VA,advance after estimates
+2016-07-14,VA,postEstimate1,VA,advance after estimates
+2016-09-15,VA,postEstimate1,VA,advance after estimates
+2016-10-20,VA,postEstimate1,VA,advance after estimates
+2016-11-17,VA,postEstimate1,VA,advance after estimates
+2017-01-26,VA,postEstimate1,VA,advance after estimates
+2017-03-02,VA,postEstimate1,VA,advance after estimates
+2017-06-08,VA,postEstimate1,VA,advance after estimates
+2017-09-14,VA,postEstimate1,VA,advance after estimates
+2017-10-19,VA,postEstimate1,VA,advance after estimates
+2018-06-07,VA,postEstimate1,VA,advance after estimates
+2018-09-13,VA,postEstimate1,VA,advance after estimates
+2018-10-18,VA,postEstimate1,VA,advance after estimates
+2018-11-21,VA,postEstimate1,VA,advance after estimates
+2018-12-20,VA,postEstimate1,VA,advance after estimates
+2019-01-31,VA,postEstimate1,VA,advance after estimates
+2019-02-28,VA,postEstimate1,VA,advance after estimates
+2019-06-06,VA,postEstimate1,VA,advance after estimates
+2019-07-11,VA,postEstimate1,VA,advance after estimates
+2019-09-12,VA,postEstimate1,VA,advance after estimates
+2019-11-21,VA,postEstimate1,VA,advance after estimates
+2020-01-02,VA,postEstimate1,VA,advance after estimates
+2020-01-30,VA,postEstimate1,VA,advance after estimates
+2020-02-27,VA,postEstimate1,VA,advance after estimates
+2020-06-04,VA,postEstimate1,VA,advance after estimates
+2021-01-28,VA,postEstimate1,VA,advance after estimates
+2022-03-03,VA,postEstimate1,VA,advance after estimates
+2022-06-09,VA,postEstimate1,VA,advance after estimates
+2022-06-30,VA,postEstimate1,VA,advance after estimates
+2022-07-14,VA,postEstimate1,VA,advance after estimates
+2022-09-15,VA,postEstimate1,VA,advance after estimates
+2023-09-14,VA,postEstimate1,VA,advance after estimates
+2016-03-03,VA,postEstimate2,VA,advance after estimates
+2016-06-16,VA,postEstimate2,VA,advance after estimates
+2016-07-21,VA,postEstimate2,VA,advance after estimates
+2016-09-22,VA,postEstimate2,VA,advance after estimates
+2016-10-27,VA,postEstimate2,VA,advance after estimates
+2016-11-23,VA,postEstimate2,VA,advance after estimates
+2017-02-02,VA,postEstimate2,VA,advance after estimates
+2017-03-09,VA,postEstimate2,VA,advance after estimates
+2017-06-15,VA,postEstimate2,VA,advance after estimates
+2017-09-21,VA,postEstimate2,VA,advance after estimates
+2017-10-26,VA,postEstimate2,VA,advance after estimates
+2018-06-14,VA,postEstimate2,VA,advance after estimates
+2018-09-20,VA,postEstimate2,VA,advance after estimates
+2018-10-25,VA,postEstimate2,VA,advance after estimates
+2018-11-29,VA,postEstimate2,VA,advance after estimates
+2019-02-07,VA,postEstimate2,VA,advance after estimates
+2019-03-07,VA,postEstimate2,VA,advance after estimates
+2019-06-13,VA,postEstimate2,VA,advance after estimates
+2019-07-18,VA,postEstimate2,VA,advance after estimates
+2019-09-19,VA,postEstimate2,VA,advance after estimates
+2019-11-27,VA,postEstimate2,VA,advance after estimates
+2020-01-09,VA,postEstimate2,VA,advance after estimates
+2020-02-06,VA,postEstimate2,VA,advance after estimates
+2020-03-05,VA,postEstimate2,VA,advance after estimates
+2020-06-11,VA,postEstimate2,VA,advance after estimates
+2021-02-04,VA,postEstimate2,VA,advance after estimates
+2022-03-10,VA,postEstimate2,VA,advance after estimates
+2022-06-16,VA,postEstimate2,VA,advance after estimates
+2022-07-21,VA,postEstimate2,VA,advance after estimates
+2022-09-22,VA,postEstimate2,VA,advance after estimates
+2023-09-21,VA,postEstimate2,VA,advance after estimates
+2017-09-28,VI,postEstimate1,VI,advance after estimates
+2017-10-26,VI,postEstimate1,VI,advance after estimates
+2019-09-05,VI,postEstimate1,VI,advance after estimates
+2019-12-19,VI,postEstimate1,VI,advance after estimates
+2026-11-19,VI,postEstimate1,VI,advance after estimates
+2017-10-05,VI,postEstimate2,VI,advance after estimates
+2017-11-02,VI,postEstimate2,VI,advance after estimates
+2019-09-12,VI,postEstimate2,VI,advance after estimates
+2019-12-26,VI,postEstimate2,VI,advance after estimates
+2026-11-25,VI,postEstimate2,VI,advance after estimates
+2016-08-25,VT,postEstimate1,VT,advance after estimates
+2016-09-01,VT,postEstimate2,VT,advance after estimates
+2022-06-09,WA,postEstimate1,WA,advance after estimates
+2022-10-13,WA,postEstimate1,WA,advance after estimates
+2023-10-12,WA,postEstimate1,WA,advance after estimates
+2022-06-16,WA,postEstimate2,WA,advance after estimates
+2022-10-20,WA,postEstimate2,WA,advance after estimates
+2023-10-19,WA,postEstimate2,WA,advance after estimates
+2017-01-12,WI,postEstimate1,WI,advance after estimates
+2017-01-26,WI,postEstimate1,WI,advance after estimates
+2017-02-02,WI,postEstimate2,WI,advance after estimates
+2019-01-31,WV,postEstimate1,WV,advance after estimates
+2022-01-27,WV,postEstimate1,WV,advance after estimates
+2019-02-07,WV,postEstimate2,WV,advance after estimates
+2022-02-03,WV,postEstimate2,WV,advance after estimates
+2016-01-28,WY,postEstimate1,WY,advance after estimates
+2016-06-09,WY,postEstimate1,WY,advance after estimates
+2016-07-14,WY,postEstimate1,WY,advance after estimates
+2017-01-12,WY,postEstimate1,WY,advance after estimates
+2017-03-02,WY,postEstimate1,WY,advance after estimates
+2017-09-14,WY,postEstimate1,WY,advance after estimates
+2020-06-04,WY,postEstimate1,WY,advance after estimates
+2016-02-04,WY,postEstimate2,WY,advance after estimates
+2016-06-16,WY,postEstimate2,WY,advance after estimates
+2016-07-21,WY,postEstimate2,WY,advance after estimates
+2017-01-19,WY,postEstimate2,WY,advance after estimates
+2017-03-09,WY,postEstimate2,WY,advance after estimates
+2017-09-21,WY,postEstimate2,WY,advance after estimates
+2020-06-11,WY,postEstimate2,WY,advance after estimates
+2013-09-05,CA/NV,upgrade proxy,2013-09,"whole September release month, unverified timing"
+2013-09-12,CA/NV,upgrade proxy,2013-09,"whole September release month, unverified timing"
+2013-09-19,CA/NV,upgrade proxy,2013-09,"whole September release month, unverified timing"
+2013-09-26,CA/NV,upgrade proxy,2013-09,"whole September release month, unverified timing"
+2013-10-03,CA/NV,postUpgrade proxy,2013-10,"first two October releases, shutdown overlaps"
+2013-10-10,CA/NV,postUpgrade proxy,2013-10,"first two October releases, shutdown overlaps"
+2013-10-03,US,shutdown,2013-10-01,release date during shutdown
+2013-10-10,US,shutdown,2013-10-01,release date during shutdown
+2013-10-17,US,shutdown,2013-10-01,release date during shutdown
+2013-10-24,US,postShutdown,2013-10-01,15 calendar days from end
+2013-10-31,US,postShutdown,2013-10-01,15 calendar days from end
+2018-12-27,US,shutdown,2018-12-22,release date during shutdown
+2019-01-03,US,shutdown,2018-12-22,release date during shutdown
+2019-01-10,US,shutdown,2018-12-22,release date during shutdown
+2019-01-17,US,shutdown,2018-12-22,release date during shutdown
+2019-01-24,US,shutdown,2018-12-22,release date during shutdown
+2019-01-31,US,postShutdown,2018-12-22,15 calendar days from end
+2019-02-07,US,postShutdown,2018-12-22,15 calendar days from end
+2025-11-18,US,postShutdown,2025-10-02,15 calendar days from end
+2025-11-20,US,postShutdown,2025-10-02,15 calendar days from end
+2025-11-26,US,postShutdown,2025-10-02,15 calendar days from end
+2026-12-17,MD,MD current,BEACON,"possibly affected, no restoration date"
+2026-12-23,MD,MD current,BEACON,"possibly affected, no restoration date"

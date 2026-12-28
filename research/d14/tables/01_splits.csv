@@ -1,0 +1,1291 @@
+group,reference,asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme
+combined,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,383,186,-0.0205579778,1036,513,-0.00388872938,,,
+combined,all releases crossing year-end,EURUSD=X,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,3,0,0,3,0,0,THIN,2014-01-02 2020-01-02 2025-01-02,1
+combined,all releases crossing year-end,EURUSD=X,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,3,0,-0.833550655,3,0,-0.833550655,THIN,2014-01-02 2020-01-02 2025-01-02,1
+combined,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,380,194,0.0118294272,1033,519,0.00314569276,,,
+combined,all releases crossing year-end,EURUSD=X,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,7,0,-0.017875383,7,0,-0.017875383,THIN,2008-12-31 2009-12-31 2014-01-02 2014-12-31 2020-01-02 2025-01-02 2025-12-31,1
+combined,all releases crossing year-end,EURUSD=X,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,7,1,-0.427882897,7,1,-0.427882897,THIN,2008-12-31 2009-12-31 2014-01-02 2014-12-31 2020-01-02 2025-01-02 2025-12-31,0.660083323
+combined,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,183,86,-0.0439415577,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,182,87,-0.023438863,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,197,97,-0.0111555426,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,195,104,0.0276924831,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,184,86,-0.055153865,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,181,83,-0.0474633477,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,190,93,-0.0183645158,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,190,103,0.023495071,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,179,87,-0.0193128149,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,176,82,-0.0442888176,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,191,90,-0.0274223035,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,191,100,0.0148532009,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,151,71,-0.0365506396,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,150,72,-0.0236367436,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,191,93,-0.0193128149,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,189,94,-0.00369562807,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,187,93,-0.017875383,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,186,91,-0.0143600187,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,196,93,-0.0223185651,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,194,103,0.0158731171,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,197,96,-0.0333801827,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,195,105,0.0276924831,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,186,90,-0.0170232184,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,185,89,-0.0106695411,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,131,68,0.0530126071,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,129,68,0.018558823,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,197,87,-0.056,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,196,91,-0.0285836042,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,94,45,-0.0274174557,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,93,45,-0.0221798341,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,276,136,-0.0136632982,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,274,144,0.0189777064,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,185,91,-0.0205579778,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,184,100,0.0275282567,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,183,89,-0.0161710538,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,181,88,-0.0115186957,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,194,92,-0.0206896418,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,192,96,-0.000375074446,1033,519,0.00314569276,,,
+combined,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,176,89,0.00999702692,1036,513,-0.00388872938,,,
+combined,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,175,93,0.0148532009,1033,519,0.00314569276,,,
+MD current,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,2,1,0.166776335,1036,513,-0.00388872938,THIN,2026-12-17 2026-12-23,0.745150452
+MD current,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,2,1,0.00537415117,1033,519,0.00314569276,THIN,2026-12-17 2026-12-23,0.747574007
+MD current,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,0,0,,1036,513,-0.00388872938,,,
+MD current,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1033,519,0.00314569276,,,
+MD current,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,2,1,0.166776335,1036,513,-0.00388872938,THIN,2026-12-17 2026-12-23,0.745150452
+MD current,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.00537415117,1033,519,0.00314569276,THIN,2026-12-17 2026-12-23,0.747574007
+MD current,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,0,0,,1036,513,-0.00388872938,,,
+MD current,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1033,519,0.00314569276,,,
+MD current,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,2,1,0.166776335,1036,513,-0.00388872938,THIN,2026-12-17 2026-12-23,0.745150452
+MD current,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.00537415117,1033,519,0.00314569276,THIN,2026-12-17 2026-12-23,0.747574007
+MD current,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,0,0,,1036,513,-0.00388872938,,,
+MD current,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1033,519,0.00314569276,,,
+MD current,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,2,1,0.166776335,1036,513,-0.00388872938,THIN,2026-12-17 2026-12-23,0.745150452
+MD current,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.00537415117,1033,519,0.00314569276,THIN,2026-12-17 2026-12-23,0.747574007
+MD current,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,0,0,,1036,513,-0.00388872938,,,
+MD current,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1033,519,0.00314569276,,,
+MD current,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,2,1,0.166776335,1036,513,-0.00388872938,THIN,2026-12-17 2026-12-23,0.745150452
+MD current,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.00537415117,1033,519,0.00314569276,THIN,2026-12-17 2026-12-23,0.747574007
+MD current,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,1,0,-0.213599272,1036,513,-0.00388872938,THIN,2026-12-23,0.504826255
+MD current,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,1,1,0.0214178434,1033,519,0.00314569276,THIN,2026-12-23,0.502420136
+MD current,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,1,1,0.547151942,1036,513,-0.00388872938,THIN,2026-12-17,0.495173745
+MD current,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0106695411,1033,519,0.00314569276,THIN,2026-12-17,0.497579864
+MD current,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,1,0,-0.213599272,1036,513,-0.00388872938,THIN,2026-12-23,0.504826255
+MD current,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,1,1,0.0214178434,1033,519,0.00314569276,THIN,2026-12-23,0.502420136
+MD current,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,1,1,0.547151942,1036,513,-0.00388872938,THIN,2026-12-17,0.495173745
+MD current,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0106695411,1033,519,0.00314569276,THIN,2026-12-17,0.497579864
+MD current,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,2,1,0.166776335,1036,513,-0.00388872938,THIN,2026-12-17 2026-12-23,0.745150452
+MD current,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,2,1,0.00537415117,1033,519,0.00314569276,THIN,2026-12-17 2026-12-23,0.747574007
+MD current,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,0,0,,1036,513,-0.00388872938,,,
+MD current,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,0,0,,1033,519,0.00314569276,,,
+MD current,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,0,0,,1036,513,-0.00388872938,,,
+MD current,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1033,519,0.00314569276,,,
+MD current,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,2,1,0.166776335,1036,513,-0.00388872938,THIN,2026-12-17 2026-12-23,0.745150452
+MD current,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.00537415117,1033,519,0.00314569276,THIN,2026-12-17 2026-12-23,0.747574007
+MD current,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,0,0,,1036,513,-0.00388872938,,,
+MD current,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,0,0,,1033,519,0.00314569276,,,
+MD current,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,2,1,0.166776335,1036,513,-0.00388872938,THIN,2026-12-17 2026-12-23,0.745150452
+MD current,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,2,1,0.00537415117,1033,519,0.00314569276,THIN,2026-12-17 2026-12-23,0.747574007
+MD current,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,2,1,0.166776335,1036,513,-0.00388872938,THIN,2026-12-17 2026-12-23,0.745150452
+MD current,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.00537415117,1033,519,0.00314569276,THIN,2026-12-17 2026-12-23,0.747574007
+MD current,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,0,0,,1036,513,-0.00388872938,,,
+MD current,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,119,66,0.0530126071,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,118,58,-0.01680573,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,58,32,0.0465811279,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,58,32,0.0167060119,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,61,34,0.0629847577,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,60,26,-0.083342184,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,56,33,0.0586830074,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,55,27,-0.0320735554,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,60,31,0.019059094,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,60,29,-0.01680573,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,53,30,0.0530126071,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,52,25,-0.0659746905,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,61,33,0.0401496487,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,61,29,-0.0320735554,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,49,25,0.00261308108,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,49,24,-0.0250936531,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,62,36,0.0528298283,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,61,27,-0.0458622095,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,61,33,0.042674899,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,61,26,-0.0866458118,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,58,33,0.0536969321,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,57,32,0.018558823,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,64,36,0.091088489,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,63,32,0.0267134151,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,55,30,0.0284431803,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,55,26,-0.0320735554,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,46,28,0.111304908,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,45,25,0.0470448412,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,62,31,-0.0231624962,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,62,25,-0.122914813,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,26,14,0.0420763446,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,26,13,0.0024866866,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,93,52,0.0530126071,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,92,45,-0.0285836042,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,61,33,0.0530126071,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,61,37,0.0624097288,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,58,33,0.0472654529,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,57,21,-0.11341366,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,63,32,0.00261308108,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,62,29,-0.0317336617,1033,519,0.00314569276,,,
+after,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,56,34,0.0965286433,1036,513,-0.00388872938,,,
+after,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,56,29,0.0118294272,1033,519,0.00314569276,,,
+cutover,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,7,3,-0.180859595,1036,513,-0.00388872938,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.510556449
+cutover,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.187423367,1033,519,0.00314569276,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.222611214
+cutover,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,5,3,0.231213873,1036,513,-0.00388872938,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12,0.490951334
+cutover,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.187423367,1033,519,0.00314569276,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12,0.495462317
+cutover,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,2,0,-0.279835125,1036,513,-0.00388872938,THIN,2025-07-10 2025-07-17,0.254849548
+cutover,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.200959542,1033,519,0.00314569276,THIN,2025-07-10 2025-07-17,0.247585722
+cutover,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,6,3,0.0251771389,1036,513,-0.00388872938,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.647157664
+cutover,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,6,2,-0.163718641,1033,519,0.00314569276,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.339223298
+cutover,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,1,0,-0.847593306,1036,513,-0.00388872938,THIN,2023-10-12,0.504826255
+cutover,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-1.02935498,1033,519,0.00314569276,THIN,2023-10-12,0.497579864
+cutover,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,6,3,0.0251771389,1036,513,-0.00388872938,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.647157664
+cutover,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,6,2,-0.163718641,1033,519,0.00314569276,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.339223298
+cutover,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,1,0,-0.847593306,1036,513,-0.00388872938,THIN,2023-10-12,0.504826255
+cutover,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-1.02935498,1033,519,0.00314569276,THIN,2023-10-12,0.497579864
+cutover,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,6,3,0.0251771389,1036,513,-0.00388872938,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.647157664
+cutover,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,6,2,-0.163718641,1033,519,0.00314569276,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.339223298
+cutover,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,1,0,-0.847593306,1036,513,-0.00388872938,THIN,2023-10-12,0.504826255
+cutover,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-1.02935498,1033,519,0.00314569276,THIN,2023-10-12,0.497579864
+cutover,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,4,1,-0.279835125,1036,513,-0.00388872938,THIN,2024-03-14 2025-06-12 2025-07-10 2025-07-17,0.319774095
+cutover,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.200959542,1033,519,0.00314569276,THIN,2024-03-14 2025-06-12 2025-07-10 2025-07-17,0.308878611
+cutover,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,3,2,0.231213873,1036,513,-0.00388872938,THIN,2023-10-12 2024-03-07 2025-06-05,0.492760843
+cutover,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.187423367,1033,519,0.00314569276,THIN,2023-10-12 2024-03-07 2025-06-05,0.496369825
+cutover,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,4,2,-0.179421425,1036,513,-0.00388872938,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05,0.680225905
+cutover,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.367275133,1033,519,0.00314569276,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05,0.308878611
+cutover,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,3,1,-0.180859595,1036,513,-0.00388872938,THIN,2025-06-12 2025-07-10 2025-07-17,0.507239157
+cutover,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.140013915,1033,519,0.00314569276,THIN,2025-06-12 2025-07-10 2025-07-17,0.496369825
+cutover,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,1,1,0.231213873,1036,513,-0.00388872938,THIN,2025-06-05,0.495173745
+cutover,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.187423367,1033,519,0.00314569276,THIN,2025-06-05,0.497579864
+cutover,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,5,2,-0.180859595,1036,513,-0.00388872938,THIN,2024-03-07 2024-03-14 2025-06-12 2025-07-10 2025-07-17,0.509048666
+cutover,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.140013915,1033,519,0.00314569276,THIN,2024-03-07 2024-03-14 2025-06-12 2025-07-10 2025-07-17,0.495462317
+cutover,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,5,1,-0.378810655,1036,513,-0.00388872938,THIN,2023-10-12 2024-03-07 2024-03-14 2025-07-10 2025-07-17,0.193591048
+cutover,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,5,1,-0.261905168,1033,519,0.00314569276,THIN,2023-10-12 2024-03-07 2024-03-14 2025-07-10 2025-07-17,0.184489473
+cutover,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,2,2,0.537786602,1036,513,-0.00388872938,THIN,2025-06-05 2025-06-12,0.245197038
+cutover,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.180487481,1033,519,0.00314569276,THIN,2025-06-05 2025-06-12,0.747574007
+cutover,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,5,1,-0.378810655,1036,513,-0.00388872938,THIN,2023-10-12 2024-03-07 2024-03-14 2025-07-10 2025-07-17,0.193591048
+cutover,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,5,1,-0.261905168,1033,519,0.00314569276,THIN,2023-10-12 2024-03-07 2024-03-14 2025-07-10 2025-07-17,0.184489473
+cutover,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,2,2,0.537786602,1036,513,-0.00388872938,THIN,2025-06-05 2025-06-12,0.245197038
+cutover,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,2,1,0.180487481,1033,519,0.00314569276,THIN,2025-06-05 2025-06-12,0.747574007
+cutover,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,3,0,-0.590056722,1036,513,-0.00388872938,THIN,2023-10-12 2024-03-14 2025-07-17,0.128654743
+cutover,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,3,0,-0.547126899,1033,519,0.00314569276,THIN,2023-10-12 2024-03-14 2025-07-17,0.12319367
+cutover,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,4,3,0.342233232,1036,513,-0.00388872938,THIN,2024-03-07 2025-06-05 2025-06-12 2025-07-10,0.30529578
+cutover,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,4,2,0.088873875,1033,519,0.00314569276,THIN,2024-03-07 2025-06-05 2025-06-12 2025-07-10,0.68386104
+estimated,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,159,73,-0.0442058731,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,159,84,0.0193965897,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,79,34,-0.0897770866,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,79,37,-0.03110724,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,80,39,-0.00648399524,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,80,47,0.0535098587,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,70,29,-0.0768642166,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,70,31,-0.0241542908,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,87,42,-0.0161710538,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,87,51,0.0446514812,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,71,34,-0.0486565835,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,71,36,0.0138426187,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,84,36,-0.0550086312,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,84,44,0.00809751878,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,50,24,-0.0238530911,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,50,26,0.0207675509,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,84,38,-0.0387930279,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,84,42,-0.000375074446,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,71,37,0.00808632602,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,71,38,0.0276924831,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,88,36,-0.084859764,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,88,46,0.00809751878,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,80,37,-0.055153865,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,80,45,0.0266323908,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,79,36,-0.0238158243,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,79,39,-0.00369562807,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,53,24,-0.0658222536,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,53,27,0.00294547918,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,76,34,-0.0285980035,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,76,38,-0.00207720744,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,31,17,0.0608908938,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,31,18,0.0922271613,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,128,56,-0.064723212,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,128,66,0.00809751878,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,73,37,0.030400631,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,73,41,0.131622779,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,86,36,-0.064723212,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,86,43,-0.00207720744,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,88,40,-0.0285980035,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,88,44,-0.000375074446,1033,519,0.00314569276,,,
+estimated,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,71,33,-0.0797448166,1036,513,-0.00388872938,,,
+estimated,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,71,40,0.0329092446,1033,519,0.00314569276,,,
+first Jan,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,20,7,-0.371194213,1036,513,-0.00388872938,,,
+first Jan,all releases crossing year-end,EURUSD=X,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,3,0,0,3,0,0,THIN,2014-01-02 2020-01-02 2025-01-02,1
+first Jan,all releases crossing year-end,EURUSD=X,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,3,0,-0.833550655,3,0,-0.833550655,THIN,2014-01-02 2020-01-02 2025-01-02,1
+first Jan,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,20,9,-0.17713363,1033,519,0.00314569276,,,
+first Jan,all releases crossing year-end,EURUSD=X,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,3,0,0,7,0,-0.017875383,THIN,2014-01-02 2020-01-02 2025-01-02,1
+first Jan,all releases crossing year-end,EURUSD=X,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,3,0,-0.47092401,7,1,-0.427882897,THIN,2014-01-02 2020-01-02 2025-01-02,0.629737609
+first Jan,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,8,2,-0.555706533,1036,513,-0.00388872938,THIN,2007-01-04 2008-01-03 2010-01-07 2012-01-05 2014-01-02 2018-01-04 2020-01-02 2021-01-07,0.150957614
+first Jan,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,8,2,-0.666216759,1033,519,0.00314569276,THIN,2007-01-04 2008-01-03 2010-01-07 2012-01-05 2014-01-02 2018-01-04 2020-01-02 2021-01-07,0.141377859
+first Jan,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,11,4,-0.145599054,1036,513,-0.00388872938,,,
+first Jan,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,11,6,0.0168930333,1033,519,0.00314569276,,,
+first Jan,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,10,4,-0.136885659,1036,513,-0.00388872938,THIN,2009-01-08 2013-01-03 2014-01-02 2018-01-04 2019-01-03 2020-01-02 2021-01-07 2022-01-06 2024-01-04 2026-01-08,0.388886072
+first Jan,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,10,4,-0.404613848,1033,519,0.00314569276,THIN,2009-01-08 2013-01-03 2014-01-02 2018-01-04 2019-01-03 2020-01-02 2021-01-07 2022-01-06 2024-01-04 2026-01-08,0.371011922
+first Jan,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,8,2,-0.667141618,1036,513,-0.00388872938,THIN,2007-01-04 2008-01-03 2010-01-07 2011-01-06 2012-01-05 2015-01-08 2016-01-07 2025-01-02,0.150957614
+first Jan,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,8,3,-0.221923236,1033,519,0.00314569276,THIN,2007-01-04 2008-01-03 2010-01-07 2011-01-06 2012-01-05 2015-01-08 2016-01-07 2025-01-02,0.358000139
+first Jan,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,10,4,-0.247612228,1036,513,-0.00388872938,THIN,2007-01-04 2008-01-03 2009-01-08 2013-01-03 2014-01-02 2018-01-04 2020-01-02 2021-01-07 2024-01-04 2026-01-08,0.388886072
+first Jan,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,10,3,-0.666216759,1033,519,0.00314569276,THIN,2007-01-04 2008-01-03 2009-01-08 2013-01-03 2014-01-02 2018-01-04 2020-01-02 2021-01-07 2024-01-04 2026-01-08,0.167933292
+first Jan,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,8,2,-0.543068723,1036,513,-0.00388872938,THIN,2010-01-07 2011-01-06 2012-01-05 2015-01-08 2016-01-07 2019-01-03 2022-01-06 2025-01-02,0.150957614
+first Jan,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,8,4,0.000464729014,1033,519,0.00314569276,THIN,2010-01-07 2011-01-06 2012-01-05 2015-01-08 2016-01-07 2019-01-03 2022-01-06 2025-01-02,0.631412016
+first Jan,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,11,3,-0.470504251,1036,513,-0.00388872938,,,
+first Jan,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,11,3,-0.47092401,1033,519,0.00314569276,,,
+first Jan,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,7,3,-0.128172264,1036,513,-0.00388872938,THIN,2009-01-08 2012-01-05 2015-01-08 2016-01-07 2019-01-03 2022-01-06 2025-01-02,0.510556449
+first Jan,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,7,4,0.0168930333,1033,519,0.00314569276,THIN,2009-01-08 2012-01-05 2015-01-08 2016-01-07 2019-01-03 2022-01-06 2025-01-02,0.505293922
+first Jan,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,10,3,-0.308051653,1036,513,-0.00388872938,THIN,2007-01-04 2009-01-08 2011-01-06 2013-01-03 2018-01-04 2021-01-07 2022-01-06 2023-01-05 2024-01-04 2026-01-08,0.179907704
+first Jan,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,10,4,-0.599906596,1033,519,0.00314569276,THIN,2007-01-04 2009-01-08 2011-01-06 2013-01-03 2018-01-04 2021-01-07 2022-01-06 2023-01-05 2024-01-04 2026-01-08,0.371011922
+first Jan,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,10,4,-0.371194213,1036,513,-0.00388872938,THIN,2008-01-03 2010-01-07 2012-01-05 2014-01-02 2015-01-08 2016-01-07 2017-01-05 2019-01-03 2020-01-02 2025-01-02,0.388886072
+first Jan,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,10,5,0.000464729014,1033,519,0.00314569276,THIN,2008-01-03 2010-01-07 2012-01-05 2014-01-02 2015-01-08 2016-01-07 2017-01-05 2019-01-03 2020-01-02 2025-01-02,0.617076846
+first Jan,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,11,3,-0.693374422,1036,513,-0.00388872938,,,
+first Jan,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,11,5,-0.0159635753,1033,519,0.00314569276,,,
+first Jan,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,9,4,-0.145599054,1036,513,-0.00388872938,THIN,2008-01-03 2009-01-08 2012-01-05 2015-01-08 2019-01-03 2020-01-02 2021-01-07 2024-01-04 2026-01-08,0.511875636
+first Jan,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,9,4,-0.338303685,1033,519,0.00314569276,THIN,2008-01-03 2009-01-08 2012-01-05 2015-01-08 2019-01-03 2020-01-02 2021-01-07 2024-01-04 2026-01-08,0.494044384
+first Jan,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,4,2,-0.0726948337,1036,513,-0.00388872938,THIN,2008-01-03 2009-01-08 2015-01-08 2025-01-02,0.680225905
+first Jan,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,4,2,-0.205494932,1033,519,0.00314569276,THIN,2008-01-03 2009-01-08 2015-01-08 2025-01-02,0.68386104
+first Jan,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,12,2,-0.555706533,1036,513,-0.00388872938,,,
+first Jan,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,12,3,-0.666216759,1033,519,0.00314569276,,,
+first Jan,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,5,1,-0.470504251,1036,513,-0.00388872938,THIN,2013-01-03 2014-01-02 2018-01-04 2021-01-07 2026-01-08,0.193591048
+first Jan,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,5,1,-0.861509507,1033,519,0.00314569276,THIN,2013-01-03 2014-01-02 2018-01-04 2021-01-07 2026-01-08,0.184489473
+first Jan,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,11,4,-0.349625401,1036,513,-0.00388872938,,,
+first Jan,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,11,7,0.203259476,1033,519,0.00314569276,,,
+first Jan,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,7,2,-0.470504251,1036,513,-0.00388872938,THIN,2013-01-03 2014-01-02 2018-01-04 2021-01-07 2023-01-05 2024-01-04 2026-01-08,0.234556751
+first Jan,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,7,3,-0.338303685,1033,519,0.00314569276,THIN,2013-01-03 2014-01-02 2018-01-04 2021-01-07 2023-01-05 2024-01-04 2026-01-08,0.494706078
+first Jan,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,8,3,-0.238898832,1036,513,-0.00388872938,THIN,2012-01-05 2015-01-08 2016-01-07 2017-01-05 2019-01-03 2020-01-02 2022-01-06 2025-01-02,0.373888645
+first Jan,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,8,5,0.213895931,1033,519,0.00314569276,THIN,2012-01-05 2015-01-08 2016-01-07 2017-01-05 2019-01-03 2020-01-02 2022-01-06 2025-01-02,0.368587984
+first Jan,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,7,3,-0.128172264,1036,513,-0.00388872938,THIN,2013-01-03 2014-01-02 2018-01-04 2019-01-03 2022-01-06 2023-01-05 2024-01-04,0.510556449
+first Jan,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,7,5,0.203259476,1033,519,0.00314569276,THIN,2013-01-03 2014-01-02 2018-01-04 2019-01-03 2022-01-06 2023-01-05 2024-01-04,0.230552222
+first Jan,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,9,2,-0.392763025,1036,513,-0.00388872938,THIN,2011-01-06 2012-01-05 2015-01-08 2016-01-07 2017-01-05 2020-01-02 2021-01-07 2025-01-02 2026-01-08,0.0946868956
+first Jan,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,9,3,-0.427882897,1033,519,0.00314569276,THIN,2011-01-06 2012-01-05 2015-01-08 2016-01-07 2017-01-05 2020-01-02 2021-01-07 2025-01-02 2026-01-08,0.249164744
+last Dec,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,19,11,0.0757562093,1036,513,-0.00388872938,,,
+last Dec,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,17,11,0.288555874,1033,519,0.00314569276,,,
+last Dec,all releases crossing year-end,EURUSD=X,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,4,0,-0.272708355,7,0,-0.017875383,THIN,2008-12-31 2009-12-31 2014-12-31 2025-12-31,1
+last Dec,all releases crossing year-end,EURUSD=X,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,4,1,-0.156749572,7,1,-0.427882897,THIN,2008-12-31 2009-12-31 2014-12-31 2025-12-31,0.460224906
+last Dec,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,8,3,-0.142416901,1036,513,-0.00388872938,THIN,2007-12-27 2008-12-31 2009-12-31 2010-12-30 2017-12-28 2020-12-31 2021-12-30 2023-12-28,0.373888645
+last Dec,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,7,4,0.227368866,1033,519,0.00314569276,THIN,2007-12-27 2008-12-31 2009-12-31 2010-12-30 2017-12-28 2021-12-30 2023-12-28,0.505293922
+last Dec,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,9,6,0.0757562093,1036,513,-0.00388872938,THIN,2011-12-29 2012-12-27 2013-12-26 2014-12-31 2015-12-31 2018-12-27 2019-12-26 2024-12-26 2025-12-31,0.244496853
+last Dec,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,8,5,0.225803036,1033,519,0.00314569276,THIN,2011-12-29 2012-12-27 2013-12-26 2014-12-31 2018-12-27 2019-12-26 2024-12-26 2025-12-31,0.368587984
+last Dec,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,11,5,-0.017875383,1036,513,-0.00388872938,,,
+last Dec,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,9,5,0.227368866,1033,519,0.00314569276,THIN,2008-12-31 2010-12-30 2012-12-27 2013-12-26 2018-12-27 2019-12-26 2021-12-30 2023-12-28 2025-12-31,0.505955616
+last Dec,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,6,4,0.205595956,1036,513,-0.00388872938,THIN,2007-12-27 2009-12-31 2011-12-29 2014-12-31 2017-12-28 2024-12-26,0.334745004
+last Dec,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,6,4,0.225803036,1033,519,0.00314569276,THIN,2007-12-27 2009-12-31 2011-12-29 2014-12-31 2017-12-28 2024-12-26,0.348298665
+last Dec,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,9,4,-0.017875383,1036,513,-0.00388872938,THIN,2008-12-31 2012-12-27 2013-12-26 2015-12-31 2017-12-28 2019-12-26 2020-12-31 2023-12-28 2025-12-31,0.511875636
+last Dec,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,7,3,-0.0574703952,1033,519,0.00314569276,THIN,2008-12-31 2012-12-27 2013-12-26 2017-12-28 2019-12-26 2023-12-28 2025-12-31,0.494706078
+last Dec,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,8,5,0.205595956,1036,513,-0.00388872938,THIN,2007-12-27 2009-12-31 2010-12-30 2011-12-29 2014-12-31 2018-12-27 2021-12-30 2024-12-26,0.352775747
+last Dec,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,8,6,0.25796237,1033,519,0.00314569276,THIN,2007-12-27 2009-12-31 2010-12-30 2011-12-29 2014-12-31 2018-12-27 2021-12-30 2024-12-26,0.147730764
+last Dec,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,9,5,0.0679735123,1036,513,-0.00388872938,THIN,2007-12-27 2009-12-31 2010-12-30 2012-12-27 2013-12-26 2017-12-28 2020-12-31 2023-12-28 2025-12-31,0.488124364
+last Dec,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,8,4,0.219404667,1033,519,0.00314569276,THIN,2007-12-27 2009-12-31 2010-12-30 2012-12-27 2013-12-26 2017-12-28 2023-12-28 2025-12-31,0.631412016
+last Dec,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,8,4,-0.0564182856,1036,513,-0.00388872938,THIN,2008-12-31 2011-12-29 2014-12-31 2015-12-31 2018-12-27 2019-12-26 2021-12-30 2024-12-26,0.626111355
+last Dec,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,7,5,0.227368866,1033,519,0.00314569276,THIN,2008-12-31 2011-12-29 2014-12-31 2018-12-27 2019-12-26 2021-12-30 2024-12-26,0.230552222
+last Dec,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,12,8,0.205595956,1036,513,-0.00388872938,,,
+last Dec,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,11,9,0.496279729,1033,519,0.00314569276,,,
+last Dec,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,7,3,-0.396160841,1036,513,-0.00388872938,THIN,2008-12-31 2012-12-27 2014-12-31 2018-12-27 2019-12-26 2020-12-31 2023-12-28,0.510556449
+last Dec,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,6,2,-0.0792395296,1033,519,0.00314569276,THIN,2008-12-31 2012-12-27 2014-12-31 2018-12-27 2019-12-26 2023-12-28,0.339223298
+last Dec,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,11,7,0.0757562093,1036,513,-0.00388872938,,,
+last Dec,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,10,8,0.643154385,1033,519,0.00314569276,THIN,2007-12-27 2009-12-31 2010-12-30 2011-12-29 2013-12-26 2014-12-31 2016-12-29 2017-12-28 2019-12-26 2021-12-30,0.0564098553
+last Dec,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,8,4,0.0379460519,1036,513,-0.00388872938,THIN,2008-12-31 2012-12-27 2018-12-27 2020-12-31 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.626111355
+last Dec,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,7,3,-0.0574703952,1033,519,0.00314569276,THIN,2008-12-31 2012-12-27 2018-12-27 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.494706078
+last Dec,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,5,2,-0.449175689,1036,513,-0.00388872938,THIN,2007-12-27 2008-12-31 2014-12-31 2015-12-31 2024-12-26,0.509048666
+last Dec,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,4,2,0.093773605,1033,519,0.00314569276,THIN,2007-12-27 2008-12-31 2014-12-31 2024-12-26,0.68386104
+last Dec,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,10,6,0.0718648608,1036,513,-0.00388872938,THIN,2009-12-31 2010-12-30 2011-12-29 2012-12-27 2013-12-26 2018-12-27 2019-12-26 2020-12-31 2021-12-30 2025-12-31,0.3651348
+last Dec,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,9,6,0.227368866,1033,519,0.00314569276,THIN,2009-12-31 2010-12-30 2011-12-29 2012-12-27 2013-12-26 2018-12-27 2019-12-26 2021-12-30 2025-12-31,0.258693879
+last Dec,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,3,1,-0.017875383,1036,513,-0.00388872938,THIN,2013-12-26 2020-12-31 2025-12-31,0.507239157
+last Dec,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.12854504,1033,519,0.00314569276,THIN,2013-12-26 2025-12-31,0.747574007
+last Dec,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,13,9,0.159186449,1036,513,-0.00388872938,,,
+last Dec,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,12,9,0.539292457,1033,519,0.00314569276,,,
+last Dec,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,5,3,0.0679735123,1036,513,-0.00388872938,THIN,2012-12-27 2013-12-26 2017-12-28 2020-12-31 2025-12-31,0.490951334
+last Dec,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,4,2,0.219404667,1033,519,0.00314569276,THIN,2012-12-27 2013-12-26 2017-12-28 2025-12-31,0.68386104
+last Dec,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,10,6,0.117471329,1036,513,-0.00388872938,THIN,2011-12-29 2014-12-31 2015-12-31 2016-12-29 2018-12-27 2019-12-26 2021-12-30 2022-12-29 2023-12-28 2024-12-26,0.3651348
+last Dec,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,9,7,0.288555874,1033,519,0.00314569276,THIN,2011-12-29 2014-12-31 2016-12-29 2018-12-27 2019-12-26 2021-12-30 2022-12-29 2023-12-28 2024-12-26,0.0922492072
+last Dec,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,8,5,0.0808704996,1036,513,-0.00388872938,THIN,2012-12-27 2013-12-26 2016-12-29 2018-12-27 2020-12-31 2021-12-30 2024-12-26 2025-12-31,0.352775747
+last Dec,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,7,5,0.288555874,1033,519,0.00314569276,THIN,2012-12-27 2013-12-26 2016-12-29 2018-12-27 2021-12-30 2024-12-26 2025-12-31,0.230552222
+last Dec,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,8,5,0.117471329,1036,513,-0.00388872938,THIN,2010-12-30 2011-12-29 2014-12-31 2015-12-31 2017-12-28 2019-12-26 2022-12-29 2023-12-28,0.352775747
+last Dec,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,7,5,0.79002904,1033,519,0.00314569276,THIN,2010-12-30 2011-12-29 2014-12-31 2017-12-28 2019-12-26 2022-12-29 2023-12-28,0.230552222
+ordinary,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,653,327,0.00147865561,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,653,325,-0.0016961802,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,321,162,0.00796910884,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,321,165,0.0108773242,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,332,165,-0.00133865224,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,332,160,-0.0186372575,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,322,159,-0.00218101288,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,322,156,-0.00967877662,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,331,168,0.00448947219,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,331,169,0.0275961986,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,317,164,0.00986520542,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,317,165,0.0374908148,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,328,161,-0.00918504291,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,328,158,-0.0227346516,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,309,158,0.00820217449,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,309,166,0.0601180346,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,304,152,0.000739327803,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,304,143,-0.0334696315,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,300,147,-0.0108115408,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,300,141,-0.026007197,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,352,179,0.00869450698,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,352,183,0.0460128199,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,312,151,-0.0188408184,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,312,140,-0.046966287,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,336,172,0.00963084915,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,336,183,0.0647003672,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,304,149,-0.00388872938,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,304,148,-0.01583494,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,293,151,0.00796910884,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,293,154,0.0374908148,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,181,92,0.00820217449,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,181,89,-0.00170864231,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,291,146,0.00147865561,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,291,141,-0.018604816,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,210,94,-0.0558689749,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,210,98,-0.0294543966,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,213,112,0.0167854363,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,213,104,-0.0177438673,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,250,117,-0.0346274034,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,250,116,-0.0315842115,1033,519,0.00314569276,,,
+ordinary,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,221,120,0.0479368708,1036,513,-0.00388872938,,,
+ordinary,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,221,113,0.0275961986,1033,519,0.00314569276,,,
+special,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,16,5,-0.0872244719,1036,513,-0.00388872938,,,
+special,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,16,6,-0.134791993,1033,519,0.00314569276,,,
+special,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,8,4,-0.0147415076,1036,513,-0.00388872938,THIN,2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-17 2013-10-24 2019-01-10 2019-01-31,0.626111355
+special,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,8,3,-0.0681855522,1033,519,0.00314569276,THIN,2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-17 2013-10-24 2019-01-10 2019-01-31,0.358000139
+special,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,8,1,-0.141476159,1036,513,-0.00388872938,THIN,2013-09-05 2013-10-10 2013-10-31 2019-01-17 2019-01-24 2019-02-07 2025-11-20 2025-11-26,0.0373192819
+special,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,8,3,-0.210771426,1033,519,0.00314569276,THIN,2013-09-05 2013-10-10 2013-10-31 2019-01-17 2019-01-24 2019-02-07 2025-11-20 2025-11-26,0.358000139
+special,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,12,4,-0.0613310458,1036,513,-0.00388872938,,,
+special,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,12,5,-0.0681855522,1033,519,0.00314569276,,,
+special,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,4,1,-0.141476159,1036,513,-0.00388872938,THIN,2013-09-05 2019-02-07 2025-11-20 2025-11-26,0.319774095
+special,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.210771426,1033,519,0.00314569276,THIN,2013-09-05 2019-02-07 2025-11-20 2025-11-26,0.308878611
+special,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,12,4,-0.0613310458,1036,513,-0.00388872938,,,
+special,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,12,4,-0.134791993,1033,519,0.00314569276,,,
+special,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,4,1,-0.141476159,1036,513,-0.00388872938,THIN,2019-01-24 2019-02-07 2025-11-20 2025-11-26,0.319774095
+special,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,4,2,-0.000232182036,1033,519,0.00314569276,THIN,2019-01-24 2019-02-07 2025-11-20 2025-11-26,0.68386104
+special,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,11,5,-0.0340136054,1036,513,-0.00388872938,,,
+special,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,11,5,-0.0221798341,1033,519,0.00314569276,,,
+special,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,5,0,-0.283972125,1036,513,-0.00388872938,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.032787603
+special,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,5,1,-0.258089436,1033,519,0.00314569276,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.184489473
+special,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,8,0,-0.321921757,1036,513,-0.00388872938,THIN,2013-09-05 2013-09-12 2013-09-26 2013-10-10 2013-10-31 2019-01-10 2019-01-24 2025-11-20,0.00421828062
+special,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,8,2,-0.157799807,1033,519,0.00314569276,THIN,2013-09-05 2013-09-12 2013-09-26 2013-10-10 2013-10-31 2019-01-10 2019-01-24 2025-11-20,0.141377859
+special,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,8,5,0.121774727,1036,513,-0.00388872938,THIN,2013-09-19 2013-10-03 2013-10-17 2013-10-24 2019-01-17 2019-01-31 2019-02-07 2025-11-26,0.352775747
+special,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,8,4,-0.064014343,1033,519,0.00314569276,THIN,2013-09-19 2013-10-03 2013-10-17 2013-10-24 2019-01-17 2019-01-31 2019-02-07 2025-11-26,0.631412016
+special,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,3,0,-0.0886484862,1036,513,-0.00388872938,THIN,2013-09-05 2013-09-12 2025-11-20,0.128654743
+special,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,3,0,-0.201408344,1033,519,0.00314569276,THIN,2013-09-05 2013-09-12 2025-11-20,0.12319367
+special,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,13,5,-0.0340136054,1036,513,-0.00388872938,,,
+special,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,13,6,-0.0221798341,1033,519,0.00314569276,,,
+special,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,3,0,-0.367334916,1036,513,-0.00388872938,THIN,2019-01-10 2019-01-17 2019-01-24,0.128654743
+special,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.258089436,1033,519,0.00314569276,THIN,2019-01-10 2019-01-17 2019-01-24,0.496369825
+special,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,13,5,-0.0858004576,1036,513,-0.00388872938,,,
+special,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,13,5,-0.11419127,1033,519,0.00314569276,,,
+special,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,9,3,-0.0858004576,1036,513,-0.00388872938,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31 2025-11-20 2025-11-26,0.263499051
+special,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,9,3,-0.11419127,1033,519,0.00314569276,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31 2025-11-20 2025-11-26,0.249164744
+special,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,1,0,-0.19715186,1036,513,-0.00388872938,THIN,2019-02-07,0.504826255
+special,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.346776039,1033,519,0.00314569276,THIN,2019-02-07,0.497579864
+special,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,9,3,-0.0858004576,1036,513,-0.00388872938,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31 2025-11-20 2025-11-26,0.263499051
+special,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,9,3,-0.11419127,1033,519,0.00314569276,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31 2025-11-20 2025-11-26,0.249164744
+special,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,1,0,-0.19715186,1036,513,-0.00388872938,THIN,2019-02-07,0.504826255
+special,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.346776039,1033,519,0.00314569276,THIN,2019-02-07,0.497579864
+special,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,7,2,-0.0858004576,1036,513,-0.00388872938,THIN,2013-09-05 2013-09-26 2013-10-03 2013-10-10 2019-02-07 2025-11-20 2025-11-26,0.234556751
+special,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.155392716,1033,519,0.00314569276,THIN,2013-09-05 2013-09-26 2013-10-03 2013-10-10 2019-02-07 2025-11-20 2025-11-26,0.222611214
+special,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,3,1,-0.0886484862,1036,513,-0.00388872938,THIN,2013-09-12 2013-09-19 2013-10-31,0.507239157
+special,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.11419127,1033,519,0.00314569276,THIN,2013-09-12 2013-09-19 2013-10-31,0.496369825
+storm,all releases,EURUSD=X,all,d0,previous close to D0 close (pct),0,41,20,-0.0274223035,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,all,d1,previous close to D0 +1 local closes (pct),0,41,23,0.104464772,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,week > 0,d0,previous close to D0 close (pct),0,17,8,-0.0439415577,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,17,7,-0.205314619,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,week <= 0,d0,previous close to D0 close (pct),0,24,12,-0.00855162866,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,24,16,0.126660946,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,month > 0,d0,previous close to D0 close (pct),0,19,8,-0.139427081,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,19,9,-0.0732359295,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,month <= 0,d0,previous close to D0 close (pct),0,22,12,0.0412027028,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,22,14,0.126660946,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,ma50 > 0,d0,previous close to D0 close (pct),0,18,8,-0.0916843196,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,18,9,-0.0257907669,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,ma50 <= 0,d0,previous close to D0 close (pct),0,23,12,0.0103190461,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,23,14,0.123478261,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,ma200 > 0,d0,previous close to D0 close (pct),0,15,6,-0.0439415577,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,15,8,0.0216543958,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,ma200 <= 0,d0,previous close to D0 close (pct),0,22,11,0.01774715,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,22,14,0.126660946,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,y2w > 0,d0,previous close to D0 close (pct),0,20,11,0.0870210543,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,20,10,0.0480279787,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,y2w <= 0,d0,previous close to D0 close (pct),0,21,9,-0.145723967,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,21,13,0.104464772,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,y2m > 0,d0,previous close to D0 close (pct),0,23,11,-0.0274223035,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,23,13,0.104464772,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,y2m <= 0,d0,previous close to D0 close (pct),0,18,9,0.00201446099,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,18,10,0.0837054267,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,rv > 1,d0,previous close to D0 close (pct),0,17,10,0.163723062,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,17,10,0.205074301,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,rv <= 1,d0,previous close to D0 close (pct),0,19,7,-0.117716802,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,19,12,0.123478261,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,net > 0,d0,previous close to D0 close (pct),0,15,8,0.0103190461,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,net > 0,d1,previous close to D0 +1 local closes (pct),0,15,8,0.0216543958,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,net <= 0,d0,previous close to D0 close (pct),0,26,12,-0.0320071815,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,net <= 0,d1,previous close to D0 +1 local closes (pct),0,26,15,0.164276281,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,pctile > 50,d0,previous close to D0 close (pct),0,25,12,-0.0274223035,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,25,13,0.0216543958,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,pctile <= 50,d0,previous close to D0 close (pct),0,16,8,0.01774715,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,16,10,0.197177326,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,change > 0,d0,previous close to D0 close (pct),0,16,9,0.0886261967,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,change > 0,d1,previous close to D0 +1 local closes (pct),0,16,10,0.0986566449,1033,519,0.00314569276,,,
+storm,all releases,EURUSD=X,change <= 0,d0,previous close to D0 close (pct),0,25,11,-0.0365920595,1036,513,-0.00388872938,,,
+storm,all releases,EURUSD=X,change <= 0,d1,previous close to D0 +1 local closes (pct),0,25,13,0.104464772,1033,519,0.00314569276,,,
+combined,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,383,209,0.0354861604,1034,521,0.0117889773,,,
+combined,all releases crossing year-end,ZN=F,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,3,0,0,3,0,0,THIN,2014-01-02 2020-01-02 2025-01-02,1
+combined,all releases crossing year-end,ZN=F,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,3,3,0.13968254,3,3,0.13968254,THIN,2014-01-02 2020-01-02 2025-01-02,1
+combined,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,370,190,0.0126041051,997,495,0,,,
+combined,all releases crossing year-end,ZN=F,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,6,1,0,6,1,0,THIN,2008-12-31 2014-01-02 2014-12-31 2020-01-02 2025-01-02 2025-12-31,0.665102023
+combined,all releases crossing year-end,ZN=F,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,6,3,0.000506294472,6,3,0.000506294472,THIN,2008-12-31 2014-01-02 2014-12-31 2020-01-02 2025-01-02 2025-12-31,0.65625
+combined,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,184,104,0.0472670236,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,179,99,0.0538938292,997,495,0,,,
+combined,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,194,101,0.0125642536,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,186,87,-0.0508033295,997,495,0,,,
+combined,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,175,89,0.0116890707,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,170,91,0.0242128774,997,495,0,,,
+combined,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,189,107,0.048709206,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,182,91,0.00616827042,997,495,0,,,
+combined,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,166,87,0.0183900382,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,161,86,0.025974026,997,495,0,,,
+combined,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,186,102,0.0247854556,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,179,88,0,997,495,0,,,
+combined,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,114,63,0.0466397043,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,110,65,0.0787049995,997,495,0,,,
+combined,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,162,93,0.0793464012,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,156,80,0.0194628581,997,495,0,,,
+combined,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,188,96,0.0118680603,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,181,88,-0.0127909951,997,495,0,,,
+combined,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,195,113,0.0526315789,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,189,102,0.0456308465,997,495,0,,,
+combined,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,211,115,0.0293298138,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,203,105,0.0281452294,997,495,0,,,
+combined,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,172,94,0.0378290587,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,167,85,0.0112132765,997,495,0,,,
+combined,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,143,80,0.0497512438,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,137,68,0,997,495,0,,,
+combined,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,121,69,0.0560035842,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,117,70,0.0538938292,997,495,0,,,
+combined,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,57,31,0.012396182,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,56,21,-0.0840133914,997,495,0,,,
+combined,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,312,171,0.0466397043,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,301,160,0.0294681008,997,495,0,,,
+combined,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,124,69,0.0234895292,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,119,53,-0.0671892497,997,495,0,,,
+combined,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,243,132,0.0484966052,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,236,126,0.0377943263,997,495,0,,,
+combined,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,184,114,0.0625352311,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,175,86,-0.0237755587,997,495,0,,,
+combined,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,185,88,-0.0112346927,1034,521,0.0117889773,,,
+combined,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,182,95,0.0242128774,997,495,0,,,
+MD current,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,2,0,-0.263590604,1034,521,0.0117889773,THIN,2026-12-17 2026-12-23,0.246146493
+MD current,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.285526843,997,495,0,THIN,2026-12-17 2026-12-23,0.253522855
+MD current,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,1,0,-0.438724773,1034,521,0.0117889773,THIN,2026-12-17,0.496131528
+MD current,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.482597251,997,495,0,THIN,2026-12-17,0.503510532
+MD current,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,1,0,-0.0884564352,1034,521,0.0117889773,THIN,2026-12-23,0.496131528
+MD current,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0884564352,997,495,0,THIN,2026-12-23,0.503510532
+MD current,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,1,0,-0.438724773,1034,521,0.0117889773,THIN,2026-12-17,0.496131528
+MD current,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.482597251,997,495,0,THIN,2026-12-17,0.503510532
+MD current,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,1,0,-0.0884564352,1034,521,0.0117889773,THIN,2026-12-23,0.496131528
+MD current,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0884564352,997,495,0,THIN,2026-12-23,0.503510532
+MD current,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,1,0,-0.438724773,1034,521,0.0117889773,THIN,2026-12-17,0.496131528
+MD current,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.482597251,997,495,0,THIN,2026-12-17,0.503510532
+MD current,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,1,0,-0.0884564352,1034,521,0.0117889773,THIN,2026-12-23,0.496131528
+MD current,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0884564352,997,495,0,THIN,2026-12-23,0.503510532
+MD current,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+MD current,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+MD current,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,2,0,-0.263590604,1034,521,0.0117889773,THIN,2026-12-17 2026-12-23,0.246146493
+MD current,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.285526843,997,495,0,THIN,2026-12-17 2026-12-23,0.253522855
+MD current,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,1,0,-0.0884564352,1034,521,0.0117889773,THIN,2026-12-23,0.496131528
+MD current,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0884564352,997,495,0,THIN,2026-12-23,0.503510532
+MD current,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,1,0,-0.438724773,1034,521,0.0117889773,THIN,2026-12-17,0.496131528
+MD current,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.482597251,997,495,0,THIN,2026-12-17,0.503510532
+MD current,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,1,0,-0.0884564352,1034,521,0.0117889773,THIN,2026-12-23,0.496131528
+MD current,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0884564352,997,495,0,THIN,2026-12-23,0.503510532
+MD current,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,1,0,-0.438724773,1034,521,0.0117889773,THIN,2026-12-17,0.496131528
+MD current,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.482597251,997,495,0,THIN,2026-12-17,0.503510532
+MD current,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,2,0,-0.263590604,1034,521,0.0117889773,THIN,2026-12-17 2026-12-23,0.246146493
+MD current,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.285526843,997,495,0,THIN,2026-12-17 2026-12-23,0.253522855
+MD current,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+MD current,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+MD current,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+MD current,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+MD current,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,2,0,-0.263590604,1034,521,0.0117889773,THIN,2026-12-17 2026-12-23,0.246146493
+MD current,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.285526843,997,495,0,THIN,2026-12-17 2026-12-23,0.253522855
+MD current,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+MD current,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+MD current,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,2,0,-0.263590604,1034,521,0.0117889773,THIN,2026-12-17 2026-12-23,0.246146493
+MD current,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.285526843,997,495,0,THIN,2026-12-17 2026-12-23,0.253522855
+MD current,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,1,0,-0.0884564352,1034,521,0.0117889773,THIN,2026-12-23,0.496131528
+MD current,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0884564352,997,495,0,THIN,2026-12-23,0.503510532
+MD current,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,1,0,-0.438724773,1034,521,0.0117889773,THIN,2026-12-17,0.496131528
+MD current,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.482597251,997,495,0,THIN,2026-12-17,0.503510532
+after,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,119,70,0.0710328172,1034,521,0.0117889773,,,
+after,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,114,55,-0.0232230775,997,495,0,,,
+after,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,57,34,0.0832144555,1034,521,0.0117889773,,,
+after,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,55,27,0,997,495,0,,,
+after,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,61,35,0.0563063063,1034,521,0.0117889773,,,
+after,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,58,27,-0.0423273264,997,495,0,,,
+after,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,53,28,0.0377026518,1034,521,0.0117889773,,,
+after,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,50,25,-0.0132446876,997,495,0,,,
+after,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,61,38,0.0849102377,1034,521,0.0117889773,,,
+after,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,60,29,-0.0113352981,997,495,0,,,
+after,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,50,28,0.0634026328,1034,521,0.0117889773,,,
+after,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,47,22,-0.0892359175,997,495,0,,,
+after,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,58,34,0.0766867413,1034,521,0.0117889773,,,
+after,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,57,28,0,997,495,0,,,
+after,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,35,21,0.0849102377,1034,521,0.0117889773,,,
+after,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,32,16,-0.0248329088,997,495,0,,,
+after,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,52,32,0.119152883,1034,521,0.0117889773,,,
+after,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,51,27,0.090956341,997,495,0,,,
+after,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,67,35,0.0118877794,1034,521,0.0117889773,,,
+after,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,64,29,-0.0444229173,997,495,0,,,
+after,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,52,35,0.113287349,1034,521,0.0117889773,,,
+after,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,50,26,0.0120824834,997,495,0,,,
+after,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,69,37,0.012396182,1034,521,0.0117889773,,,
+after,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,67,30,-0.0608790941,997,495,0,,,
+after,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,50,33,0.108606792,1034,521,0.0117889773,,,
+after,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,47,25,0.0119617225,997,495,0,,,
+after,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,56,33,0.116190362,1034,521,0.0117889773,,,
+after,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,53,27,0.0129516902,997,495,0,,,
+after,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,28,17,0.0634026328,1034,521,0.0117889773,,,
+after,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,27,14,0.0112132765,997,495,0,,,
+after,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,23,14,0.012396182,1034,521,0.0117889773,,,
+after,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,23,11,-0.0237755587,997,495,0,,,
+after,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,96,56,0.0929148632,1034,521,0.0117889773,,,
+after,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,91,44,-0.0226705962,997,495,0,,,
+after,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,45,29,0.0832144555,1034,521,0.0117889773,,,
+after,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,44,21,-0.0232230775,997,495,0,,,
+after,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,74,41,0.0636695617,1034,521,0.0117889773,,,
+after,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,70,34,-0.0140745954,997,495,0,,,
+after,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,60,38,0.0771236364,1034,521,0.0117889773,,,
+after,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,56,29,0.0294786841,997,495,0,,,
+after,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,59,32,0.0557724484,1034,521,0.0117889773,,,
+after,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,58,26,-0.0797440028,997,495,0,,,
+cutover,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,7,2,-0.0988700565,1034,521,0.0117889773,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.220265016
+cutover,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.202663578,997,495,0,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.232362307
+cutover,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,3,1,-0.281293952,1034,521,0.0117889773,THIN,2023-10-12 2024-03-07 2025-06-05,0.494197408
+cutover,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.202663578,997,495,0,THIN,2023-10-12 2024-03-07 2025-06-05,0.505265711
+cutover,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,4,1,-0.0704994855,1034,521,0.0117889773,THIN,2024-03-14 2025-06-12 2025-07-10 2025-07-17,0.306719855
+cutover,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.273984638,997,495,0,THIN,2024-03-14 2025-06-12 2025-07-10 2025-07-17,0.317784196
+cutover,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,1,1,0.140864911,1034,521,0.0117889773,THIN,2024-03-07,0.503868472
+cutover,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,1,1,0.197210875,997,495,0,THIN,2024-03-07,0.496489468
+cutover,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,2,0,-0.629983311,1034,521,0.0117889773,THIN,2023-10-12 2024-03-14,0.246146493
+cutover,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.462214891,997,495,0,THIN,2023-10-12 2024-03-14,0.253522855
+cutover,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+cutover,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+cutover,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,3,1,-0.608547976,1034,521,0.0117889773,THIN,2023-10-12 2024-03-07 2024-03-14,0.494197408
+cutover,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.202663578,997,495,0,THIN,2023-10-12 2024-03-07 2024-03-14,0.505265711
+cutover,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,2,1,-0.233841533,1034,521,0.0117889773,THIN,2024-03-07 2024-03-14,0.746116563
+cutover,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,2,1,-0.262277665,997,495,0,THIN,2024-03-07 2024-03-14,0.746477145
+cutover,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,1,0,-0.651418645,1034,521,0.0117889773,THIN,2023-10-12,0.496131528
+cutover,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.202663578,997,495,0,THIN,2023-10-12,0.503510532
+cutover,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,5,1,-0.0988700565,1034,521,0.0117889773,THIN,2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.182701822
+cutover,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,5,1,-0.491504002,997,495,0,THIN,2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.191918973
+cutover,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,2,1,-0.255276867,1034,521,0.0117889773,THIN,2023-10-12 2024-03-07,0.746116563
+cutover,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,-0.00272635184,997,495,0,THIN,2023-10-12 2024-03-07,0.746477145
+cutover,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,5,2,-0.0988700565,1034,521,0.0117889773,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-17,0.492746905
+cutover,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.0564652739,997,495,0,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-17,0.50658203
+cutover,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,2,0,-0.34677378,1034,521,0.0117889773,THIN,2023-10-12 2025-07-10,0.246146493
+cutover,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.34708379,997,495,0,THIN,2023-10-12 2025-07-10,0.253522855
+cutover,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+cutover,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+cutover,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,3,1,-0.608547976,1034,521,0.0117889773,THIN,2023-10-12 2024-03-07 2024-03-14,0.494197408
+cutover,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.202663578,997,495,0,THIN,2023-10-12 2024-03-07 2024-03-14,0.505265711
+cutover,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+cutover,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+cutover,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,7,2,-0.0988700565,1034,521,0.0117889773,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.220265016
+cutover,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.202663578,997,495,0,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.232362307
+cutover,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+cutover,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+cutover,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,7,2,-0.0988700565,1034,521,0.0117889773,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.220265016
+cutover,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.202663578,997,495,0,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.232362307
+cutover,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,4,1,-0.444920964,1034,521,0.0117889773,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05,0.306719855
+cutover,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.462214891,997,495,0,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05,0.317784196
+cutover,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,3,1,-0.0421289145,1034,521,0.0117889773,THIN,2025-06-12 2025-07-10 2025-07-17,0.494197408
+cutover,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.0564652739,997,495,0,THIN,2025-06-12 2025-07-10 2025-07-17,0.505265711
+estimated,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,159,92,0.0497512438,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,154,83,0.0405293222,997,495,0,,,
+estimated,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,81,50,0.0561419268,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,78,49,0.135178521,997,495,0,,,
+estimated,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,76,41,0.0234895292,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,74,33,-0.059137109,997,495,0,,,
+estimated,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,81,45,0.0246426811,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,79,47,0.0991571641,997,495,0,,,
+estimated,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,71,42,0.0615611918,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,68,33,-0.0186443401,997,495,0,,,
+estimated,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,74,40,0.0120531381,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,72,42,0.0738922169,997,495,0,,,
+estimated,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,74,45,0.0874131327,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,71,36,0.0123365408,997,495,0,,,
+estimated,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,51,28,0.0121373953,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,50,31,0.0931278352,997,495,0,,,
+estimated,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,64,42,0.100756821,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,62,34,0.0375494736,997,495,0,,,
+estimated,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,70,43,0.0869786684,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,68,35,0.0277210634,997,495,0,,,
+estimated,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,89,49,0.0121373953,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,86,48,0.0509021551,997,495,0,,,
+estimated,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,84,51,0.0869786684,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,80,43,0.0327889372,997,495,0,,,
+estimated,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,75,41,0.0119688809,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,74,40,0.0505611672,997,495,0,,,
+estimated,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,56,33,0.0336426397,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,54,28,0.0941668203,997,495,0,,,
+estimated,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,54,33,0.0606706007,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,53,35,0.0788465871,997,495,0,,,
+estimated,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,18,9,0.0122384041,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,17,3,-0.218692449,997,495,0,,,
+estimated,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,141,83,0.0526315789,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,137,80,0.0759109312,997,495,0,,,
+estimated,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,60,30,0.00559910414,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,57,24,-0.0674612098,997,495,0,,,
+estimated,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,99,62,0.0625938908,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,97,59,0.12444002,997,495,0,,,
+estimated,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,84,54,0.059309249,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,81,41,0.0111957009,997,495,0,,,
+estimated,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,75,38,0.0117882824,1034,521,0.0117889773,,,
+estimated,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,73,42,0.100806452,997,495,0,,,
+first Jan,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,20,10,0.00824662795,1034,521,0.0117889773,,,
+first Jan,all releases crossing year-end,ZN=F,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,3,0,0,3,0,0,THIN,2014-01-02 2020-01-02 2025-01-02,1
+first Jan,all releases crossing year-end,ZN=F,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,3,3,0.13968254,3,3,0.13968254,THIN,2014-01-02 2020-01-02 2025-01-02,1
+first Jan,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,20,13,0.095550684,997,495,0,,,
+first Jan,all releases crossing year-end,ZN=F,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,3,0,0,6,1,0,THIN,2014-01-02 2020-01-02 2025-01-02,0.578703704
+first Jan,all releases crossing year-end,ZN=F,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,3,2,0.101587302,6,3,0.000506294472,THIN,2014-01-02 2020-01-02 2025-01-02,0.5
+first Jan,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,11,6,0.0574712644,1034,521,0.0117889773,,,
+first Jan,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,11,9,0.239204331,997,495,0,,,
+first Jan,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,8,3,-0.212376716,1034,521,0.0117889773,THIN,2009-01-08 2011-01-06 2013-01-03 2014-01-02 2021-01-07 2022-01-06 2024-01-04 2026-01-08,0.354852207
+first Jan,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,8,3,-0.358905311,997,495,0,THIN,2009-01-08 2011-01-06 2013-01-03 2014-01-02 2021-01-07 2022-01-06 2024-01-04 2026-01-08,0.370987116
+first Jan,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,5,2,-0.0409780085,1034,521,0.0117889773,THIN,2008-01-03 2015-01-08 2016-01-07 2019-01-03 2024-01-04,0.492746905
+first Jan,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,5,4,0.0895140665,997,495,0,THIN,2008-01-03 2015-01-08 2016-01-07 2019-01-03 2024-01-04,0.183142644
+first Jan,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,13,6,-0.0883615249,1034,521,0.0117889773,,,
+first Jan,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,13,7,0.0538938292,997,495,0,,,
+first Jan,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,7,4,0.0838825644,1034,521,0.0117889773,THIN,2009-01-08 2012-01-05 2015-01-08 2016-01-07 2019-01-03 2023-01-05 2024-01-04,0.508461776
+first Jan,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,7,6,0.27561414,997,495,0,THIN,2009-01-08 2012-01-05 2015-01-08 2016-01-07 2019-01-03 2023-01-05 2024-01-04,0.0602283744
+first Jan,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,10,4,-0.0980745916,1034,521,0.0117889773,THIN,2010-01-07 2011-01-06 2013-01-03 2014-01-02 2018-01-04 2020-01-02 2021-01-07 2022-01-06 2025-01-02 2026-01-08,0.367470641
+first Jan,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,10,4,-0.157583494,997,495,0,THIN,2010-01-07 2011-01-06 2013-01-03 2014-01-02 2018-01-04 2020-01-02 2021-01-07 2022-01-06 2025-01-02 2026-01-08,0.385622081
+first Jan,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,5,3,0.0838825644,1034,521,0.0117889773,THIN,2012-01-05 2015-01-08 2019-01-03 2020-01-02 2024-01-04,0.507253095
+first Jan,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,5,4,0.0895140665,997,495,0,THIN,2012-01-05 2015-01-08 2019-01-03 2020-01-02 2024-01-04,0.183142644
+first Jan,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,9,3,-0.107787658,1034,521,0.0117889773,THIN,2010-01-07 2011-01-06 2013-01-03 2016-01-07 2018-01-04 2021-01-07 2022-01-06 2023-01-05 2025-01-02,0.246349419
+first Jan,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,9,4,-0.100574713,997,495,0,THIN,2010-01-07 2011-01-06 2013-01-03 2016-01-07 2018-01-04 2021-01-07 2022-01-06 2023-01-05 2025-01-02,0.508638631
+first Jan,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,8,3,-0.120105666,1034,521,0.0117889773,THIN,2007-01-04 2009-01-08 2014-01-02 2018-01-04 2022-01-06 2023-01-05 2024-01-04 2026-01-08,0.354852207
+first Jan,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,8,4,-0.0565024865,997,495,0,THIN,2007-01-04 2009-01-08 2014-01-02 2018-01-04 2022-01-06 2023-01-05 2024-01-04 2026-01-08,0.629012884
+first Jan,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,12,7,0.0706769144,1034,521,0.0117889773,,,
+first Jan,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,12,9,0.164359199,997,495,0,,,
+first Jan,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,11,6,0.0574712644,1034,521,0.0117889773,,,
+first Jan,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,11,8,0.101587302,997,495,0,,,
+first Jan,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,9,4,-0.0409780085,1034,521,0.0117889773,THIN,2008-01-03 2009-01-08 2012-01-05 2013-01-03 2019-01-03 2020-01-02 2021-01-07 2024-01-04 2026-01-08,0.490480692
+first Jan,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,9,5,0.0895140665,997,495,0,THIN,2008-01-03 2009-01-08 2012-01-05 2013-01-03 2019-01-03 2020-01-02 2021-01-07 2024-01-04 2026-01-08,0.491361369
+first Jan,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,4,3,0.177619349,1034,521,0.0117889773,THIN,2011-01-06 2016-01-07 2020-01-02 2022-01-06,0.318325039
+first Jan,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,4,3,0.592718625,997,495,0,THIN,2011-01-06 2016-01-07 2020-01-02 2022-01-06,0.307252774
+first Jan,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,8,3,-0.129818733,1034,521,0.0117889773,THIN,2010-01-07 2012-01-05 2013-01-03 2019-01-03 2021-01-07 2023-01-05 2024-01-04 2025-01-02,0.354852207
+first Jan,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,8,4,-0.0233404417,997,495,0,THIN,2010-01-07 2012-01-05 2013-01-03 2019-01-03 2021-01-07 2023-01-05 2024-01-04 2025-01-02,0.629012884
+first Jan,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,4,2,-0.079329637,1034,521,0.0117889773,THIN,2012-01-05 2013-01-03 2014-01-02 2022-01-06,0.681674961
+first Jan,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,4,2,-0.161430458,997,495,0,THIN,2012-01-05 2013-01-03 2014-01-02 2022-01-06,0.682215804
+first Jan,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,12,6,-0.0154451302,1034,521,0.0117889773,,,
+first Jan,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,12,7,0.0873257513,997,495,0,,,
+first Jan,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,5,2,-0.182211593,1034,521,0.0117889773,THIN,2012-01-05 2013-01-03 2014-01-02 2021-01-07 2022-01-06,0.492746905
+first Jan,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.39858786,997,495,0,THIN,2012-01-05 2013-01-03 2014-01-02 2021-01-07 2022-01-06,0.50658203
+first Jan,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,10,5,-0.0154451302,1034,521,0.0117889773,THIN,2015-01-08 2016-01-07 2017-01-05 2018-01-04 2019-01-03 2020-01-02 2023-01-05 2024-01-04 2025-01-02 2026-01-08,0.613490743
+first Jan,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,10,6,0.0873257513,997,495,0,THIN,2015-01-08 2016-01-07 2017-01-05 2018-01-04 2019-01-03 2020-01-02 2023-01-05 2024-01-04 2025-01-02 2026-01-08,0.368344819
+first Jan,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,5,4,0.13968254,1034,521,0.0117889773,THIN,2011-01-06 2013-01-03 2014-01-02 2020-01-02 2025-01-02,0.192373002
+first Jan,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.101587302,997,495,0,THIN,2011-01-06 2013-01-03 2014-01-02 2020-01-02 2025-01-02,0.49341797
+first Jan,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,11,4,-0.151849807,1034,521,0.0117889773,,,
+first Jan,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,11,6,0.0851374361,997,495,0,,,
+last Dec,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,19,12,0.0863557858,1034,521,0.0117889773,,,
+last Dec,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,16,11,0.173954899,997,495,0,,,
+last Dec,all releases crossing year-end,ZN=F,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,3,1,-0.180330143,6,1,0,THIN,2008-12-31 2014-12-31 2025-12-31,0.421296296
+last Dec,all releases crossing year-end,ZN=F,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,3,1,-0.208449138,6,3,0.000506294472,THIN,2008-12-31 2014-12-31 2025-12-31,0.5
+last Dec,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,5,1,-0.180330143,1034,521,0.0117889773,THIN,2008-12-31 2017-12-28 2018-12-27 2023-12-28 2025-12-31,0.182701822
+last Dec,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.386047153,997,495,0,THIN,2008-12-31 2017-12-28 2018-12-27 2023-12-28 2025-12-31,0.50658203
+last Dec,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,13,10,0.107591154,1034,521,0.0117889773,,,
+last Dec,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,10,8,0.229942637,997,495,0,THIN,2007-12-27 2010-12-30 2011-12-29 2012-12-27 2013-12-26 2014-12-31 2019-12-26 2021-12-30 2022-12-29 2024-12-26,0.052262159
+last Dec,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,3,1,-0.386047153,1034,521,0.0117889773,THIN,2008-12-31 2018-12-27 2023-12-28,0.494197408
+last Dec,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.386047153,997,495,0,THIN,2008-12-31 2018-12-27 2023-12-28,0.505265711
+last Dec,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,15,10,0.0863557858,1034,521,0.0117889773,,,
+last Dec,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,12,9,0.173954899,997,495,0,,,
+last Dec,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,4,2,-0.139228,1034,521,0.0117889773,THIN,2008-12-31 2011-12-29 2018-12-27 2023-12-28,0.681674961
+last Dec,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,4,2,-0.031636846,997,495,0,THIN,2008-12-31 2011-12-29 2018-12-27 2023-12-28,0.682215804
+last Dec,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,13,8,0.0792751982,1034,521,0.0117889773,,,
+last Dec,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,10,7,0.126709096,997,495,0,THIN,2010-12-30 2012-12-27 2013-12-26 2014-12-31 2017-12-28 2019-12-26 2021-12-30 2022-12-29 2024-12-26 2025-12-31,0.166176186
+last Dec,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,4,3,0.0781501798,1034,521,0.0117889773,THIN,2011-12-29 2018-12-27 2019-12-26 2023-12-28,0.318325039
+last Dec,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,4,3,0.295337047,997,495,0,THIN,2011-12-29 2018-12-27 2019-12-26 2023-12-28,0.307252774
+last Dec,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,9,6,0.0863557858,1034,521,0.0117889773,THIN,2009-12-31 2010-12-30 2012-12-27 2015-12-31 2017-12-28 2020-12-31 2021-12-30 2022-12-29 2024-12-26,0.26158092
+last Dec,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,6,5,0.126709096,997,495,0,THIN,2010-12-30 2012-12-27 2017-12-28 2021-12-30 2022-12-29 2024-12-26,0.106118429
+last Dec,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,13,8,0.107591154,1034,521,0.0117889773,,,
+last Dec,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,11,8,0.155925156,997,495,0,,,
+last Dec,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,6,4,0.0639922021,1034,521,0.0117889773,THIN,2007-12-27 2018-12-27 2019-12-26 2020-12-31 2023-12-28 2025-12-31,0.351031153
+last Dec,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.267900633,997,495,0,THIN,2007-12-27 2018-12-27 2019-12-26 2023-12-28 2025-12-31,0.49341797
+last Dec,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,11,7,0.107591154,1034,521,0.0117889773,,,
+last Dec,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,9,8,0.267900633,997,495,0,THIN,2007-12-27 2010-12-30 2011-12-29 2013-12-26 2014-12-31 2016-12-29 2017-12-28 2019-12-26 2021-12-30,0.0185644835
+last Dec,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,8,5,0.082815492,1034,521,0.0117889773,THIN,2008-12-31 2012-12-27 2018-12-27 2020-12-31 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.371775759
+last Dec,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,7,3,-0.115141048,997,495,0,THIN,2008-12-31 2012-12-27 2018-12-27 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.507678909
+last Dec,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,4,3,0.0963488435,1034,521,0.0117889773,THIN,2010-12-30 2015-12-31 2019-12-26 2021-12-30,0.318325039
+last Dec,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,3,3,0.191984641,997,495,0,THIN,2010-12-30 2019-12-26 2021-12-30,0.122385544
+last Dec,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,8,6,0.0969734697,1034,521,0.0117889773,THIN,2009-12-31 2011-12-29 2012-12-27 2018-12-27 2020-12-31 2022-12-29 2023-12-28 2024-12-26,0.149667643
+last Dec,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,6,4,0.210133249,997,495,0,THIN,2011-12-29 2012-12-27 2018-12-27 2022-12-29 2023-12-28 2024-12-26,0.337191076
+last Dec,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,4,3,0.125789817,1034,521,0.0117889773,THIN,2011-12-29 2012-12-27 2013-12-26 2021-12-30,0.318325039
+last Dec,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,4,3,0.257379051,997,495,0,THIN,2011-12-29 2012-12-27 2013-12-26 2021-12-30,0.307252774
+last Dec,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,12,8,0.082815492,1034,521,0.0117889773,,,
+last Dec,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,10,7,0.126709096,997,495,0,THIN,2010-12-30 2014-12-31 2016-12-29 2017-12-28 2018-12-27 2019-12-26 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.166176186
+last Dec,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,6,5,0.125789817,1034,521,0.0117889773,THIN,2011-12-29 2012-12-27 2013-12-26 2016-12-29 2020-12-31 2021-12-30,0.113043926
+last Dec,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,5,4,0.322773461,997,495,0,THIN,2011-12-29 2012-12-27 2013-12-26 2016-12-29 2021-12-30,0.183142644
+last Dec,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,9,6,0.0863557858,1034,521,0.0117889773,THIN,2014-12-31 2015-12-31 2017-12-28 2018-12-27 2019-12-26 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.26158092
+last Dec,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,8,5,0.073951307,997,495,0,THIN,2014-12-31 2017-12-28 2018-12-27 2019-12-26 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.355629297
+last Dec,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,9,8,0.172818171,1034,521,0.0117889773,THIN,2012-12-27 2014-12-31 2015-12-31 2016-12-29 2019-12-26 2020-12-31 2022-12-29 2024-12-26 2025-12-31,0.020644817
+last Dec,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,7,5,0.267900633,997,495,0,THIN,2012-12-27 2014-12-31 2016-12-29 2019-12-26 2022-12-29 2024-12-26 2025-12-31,0.220843564
+last Dec,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,7,3,-0.0507936508,1034,521,0.0117889773,THIN,2010-12-30 2011-12-29 2013-12-26 2017-12-28 2018-12-27 2021-12-30 2023-12-28,0.491538224
+last Dec,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,7,5,0.155925156,997,495,0,THIN,2010-12-30 2011-12-29 2013-12-26 2017-12-28 2018-12-27 2021-12-30 2023-12-28,0.220843564
+ordinary,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,651,312,-0.0137589433,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,627,305,-0.0138331719,997,495,0,,,
+ordinary,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,329,160,0,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,316,159,0.0127489945,997,495,0,,,
+ordinary,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,315,147,-0.0234109797,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,305,142,-0.0418643595,997,495,0,,,
+ordinary,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,301,147,-0.0116563702,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,294,156,0.0406031451,997,495,0,,,
+ordinary,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,320,147,-0.0330457954,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,305,135,-0.0449034576,997,495,0,,,
+ordinary,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,281,141,0.0122129946,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,274,141,0.0240440473,997,495,0,,,
+ordinary,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,304,135,-0.0381490541,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,290,133,-0.04333267,997,495,0,,,
+ordinary,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,185,86,-0.0268060582,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,182,84,-0.0409546758,997,495,0,,,
+ordinary,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,247,120,-0.011820331,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,235,118,0.0122774708,997,495,0,,,
+ordinary,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,306,155,0.0176498315,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,297,154,0.0132205182,997,495,0,,,
+ordinary,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,344,157,-0.0363835172,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,329,151,-0.0348270258,997,495,0,,,
+ordinary,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,308,152,0,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,292,142,-0.018631286,997,495,0,,,
+ordinary,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,338,157,-0.0254805556,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,330,161,-0.0129773688,997,495,0,,,
+ordinary,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,157,75,-0.0233863424,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,149,74,0,997,495,0,,,
+ordinary,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,215,108,0.0118623962,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,212,104,-0.0111894372,997,495,0,,,
+ordinary,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,188,95,0.0118260342,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,181,95,0.0605766901,997,495,0,,,
+ordinary,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,283,137,-0.0137589433,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,274,132,-0.0228675874,997,495,0,,,
+ordinary,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,186,90,-0.0058281851,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,180,89,0,997,495,0,,,
+ordinary,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,236,119,0.0130230833,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,228,116,0.0125287097,997,495,0,,,
+ordinary,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,239,115,-0.0349121378,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,229,115,0.0118511496,997,495,0,,,
+ordinary,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,231,116,0.0117896722,1034,521,0.0117889773,,,
+ordinary,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,225,111,-0.0116482236,997,495,0,,,
+special,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,16,7,-0.0068747422,1034,521,0.0117889773,,,
+special,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,16,7,-0.0439746072,997,495,0,,,
+special,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,6,3,0.00567230925,1034,521,0.0117889773,THIN,2013-09-12 2013-09-19 2013-10-03 2013-10-24 2019-01-31 2025-11-26,0.648968847
+special,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,6,1,-0.105970793,997,495,0,THIN,2013-09-12 2013-09-19 2013-10-03 2013-10-24 2019-01-31 2025-11-26,0.112700892
+special,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,10,4,-0.0612670016,1034,521,0.0117889773,THIN,2013-09-05 2013-09-26 2013-10-10 2013-10-17 2013-10-31 2019-01-10 2019-01-17 2019-01-24 2019-02-07 2025-11-20,0.367470641
+special,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,10,6,0.0311821846,997,495,0,THIN,2013-09-05 2013-09-26 2013-10-10 2013-10-17 2013-10-31 2019-01-10 2019-01-17 2019-01-24 2019-02-07 2025-11-20,0.368344819
+special,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,12,4,-0.0681417438,1034,521,0.0117889773,,,
+special,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,12,4,-0.0874882846,997,495,0,,,
+special,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,4,3,0.095741727,1034,521,0.0117889773,THIN,2013-09-05 2013-09-12 2019-02-07 2025-11-20,0.318325039
+special,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,4,3,0.255154207,997,495,0,THIN,2013-09-05 2013-09-12 2019-02-07 2025-11-20,0.307252774
+special,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,13,5,-0.0137494844,1034,521,0.0117889773,,,
+special,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,13,5,-0.0512295082,997,495,0,,,
+special,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,3,2,0.0250941029,1034,521,0.0117889773,THIN,2013-09-05 2013-09-12 2025-11-20,0.505802592
+special,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,3,2,0.112923463,997,495,0,THIN,2013-09-05 2013-09-12 2025-11-20,0.494734289
+special,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,5,3,0.296048397,1034,521,0.0117889773,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.507253095
+special,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0128716695,997,495,0,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.49341797
+special,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+special,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+special,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,5,2,0,1034,521,0.0117889773,THIN,2013-09-05 2013-09-12 2013-10-10 2019-01-10 2019-01-24,0.492746905
+special,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0128716695,997,495,0,THIN,2013-09-05 2013-09-12 2013-10-10 2019-01-10 2019-01-24,0.49341797
+special,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,11,5,-0.0137494844,1034,521,0.0117889773,,,
+special,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,11,4,-0.0512295082,997,495,0,,,
+special,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,5,3,0.0250941029,1034,521,0.0117889773,THIN,2013-09-05 2013-09-12 2013-09-19 2019-02-07 2025-11-20,0.507253095
+special,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.112923463,997,495,0,THIN,2013-09-05 2013-09-12 2013-09-19 2019-02-07 2025-11-20,0.49341797
+special,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,11,4,-0.0137494844,1034,521,0.0117889773,,,
+special,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,11,4,-0.0512295082,997,495,0,,,
+special,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,5,3,0.296048397,1034,521,0.0117889773,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.507253095
+special,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0128716695,997,495,0,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.49341797
+special,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,0,0,,1034,521,0.0117889773,,,
+special,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,0,0,,997,495,0,,,
+special,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,7,2,-0.148478099,1034,521,0.0117889773,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31,0.220265016
+special,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.123747061,997,495,0,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31,0.232362307
+special,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,2,1,0.153361125,1034,521,0.0117889773,THIN,2019-02-07 2025-11-26,0.746116563
+special,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.102446085,997,495,0,THIN,2019-02-07 2025-11-26,0.746477145
+special,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,7,2,-0.148478099,1034,521,0.0117889773,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31,0.220265016
+special,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.123747061,997,495,0,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31,0.232362307
+special,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,2,1,0.153361125,1034,521,0.0117889773,THIN,2019-02-07 2025-11-26,0.746116563
+special,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,2,1,0.102446085,997,495,0,THIN,2019-02-07 2025-11-26,0.746477145
+special,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,3,2,0.148349611,1034,521,0.0117889773,THIN,2013-10-03 2013-10-10 2019-02-07,0.505802592
+special,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.123747061,997,495,0,THIN,2013-10-03 2013-10-10 2019-02-07,0.505265711
+special,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,6,1,-0.135506051,1034,521,0.0117889773,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-31 2025-11-26,0.105790251
+special,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,6,2,-0.140282626,997,495,0,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-31 2025-11-26,0.350355136
+storm,all releases,ZN=F,all,d0,previous close to D0 close (pct),0,41,16,-0.0816771032,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,all,d1,previous close to D0 +1 local closes (pct),0,41,19,-0.0794176042,997,495,0,,,
+storm,all releases,ZN=F,week > 0,d0,previous close to D0 close (pct),0,20,9,-0.0395152792,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,20,10,0.00149679575,997,495,0,,,
+storm,all releases,ZN=F,week <= 0,d0,previous close to D0 close (pct),0,21,7,-0.192678227,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,21,9,-0.300625301,997,495,0,,,
+storm,all releases,ZN=F,month > 0,d0,previous close to D0 close (pct),0,19,8,-0.0816771032,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,19,9,-0.0523697303,997,495,0,,,
+storm,all releases,ZN=F,month <= 0,d0,previous close to D0 close (pct),0,22,8,-0.0870898679,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,22,10,-0.132038348,997,495,0,,,
+storm,all releases,ZN=F,ma50 > 0,d0,previous close to D0 close (pct),0,17,8,-0.0816771032,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,17,9,0.0553633218,997,495,0,,,
+storm,all releases,ZN=F,ma50 <= 0,d0,previous close to D0 close (pct),0,24,8,-0.0952178276,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,24,10,-0.134523638,997,495,0,,,
+storm,all releases,ZN=F,ma200 > 0,d0,previous close to D0 close (pct),0,12,4,-0.152041662,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,12,7,0.0485701165,997,495,0,,,
+storm,all releases,ZN=F,ma200 <= 0,d0,previous close to D0 close (pct),0,25,10,-0.0790305585,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,25,10,-0.0843881857,997,495,0,,,
+storm,all releases,ZN=F,y2w > 0,d0,previous close to D0 close (pct),0,19,4,-0.25651988,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,19,8,-0.184659091,997,495,0,,,
+storm,all releases,ZN=F,y2w <= 0,d0,previous close to D0 close (pct),0,22,12,0.0457061633,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,22,11,0.00149679575,997,495,0,,,
+storm,all releases,ZN=F,y2m > 0,d0,previous close to D0 close (pct),0,25,9,-0.0790305585,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,25,11,-0.0843881857,997,495,0,,,
+storm,all releases,ZN=F,y2m <= 0,d0,previous close to D0 close (pct),0,16,7,-0.0866620656,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,16,8,0.00149679575,997,495,0,,,
+storm,all releases,ZN=F,rv > 1,d0,previous close to D0 close (pct),0,16,5,-0.200145342,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,16,4,-0.174645364,997,495,0,,,
+storm,all releases,ZN=F,rv <= 1,d0,previous close to D0 close (pct),0,20,9,-0.0540189918,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,20,12,0.040627895,997,495,0,,,
+storm,all releases,ZN=F,net > 0,d0,previous close to D0 close (pct),0,1,1,0.135251445,1034,521,0.0117889773,THIN,2017-08-31,0.503868472
+storm,all releases,ZN=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0983646871,997,495,0,THIN,2017-08-31,0.503510532
+storm,all releases,ZN=F,net <= 0,d0,previous close to D0 close (pct),0,40,15,-0.0866620656,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,40,19,-0.0658936673,997,495,0,,,
+storm,all releases,ZN=F,pctile > 50,d0,previous close to D0 close (pct),0,1,1,0.135251445,1034,521,0.0117889773,THIN,2017-08-31,0.503868472
+storm,all releases,ZN=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0983646871,997,495,0,THIN,2017-08-31,0.503510532
+storm,all releases,ZN=F,pctile <= 50,d0,previous close to D0 close (pct),0,40,15,-0.0866620656,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,40,19,-0.0658936673,997,495,0,,,
+storm,all releases,ZN=F,change > 0,d0,previous close to D0 close (pct),0,18,7,-0.151680959,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,18,6,-0.188032663,997,495,0,,,
+storm,all releases,ZN=F,change <= 0,d0,previous close to D0 close (pct),0,23,9,-0.0790305585,1034,521,0.0117889773,,,
+storm,all releases,ZN=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,23,13,0.0417769113,997,495,0,,,
+combined,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,383,201,0.00382936356,1036,502,0,,,
+combined,all releases crossing year-end,ZT=F,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,3,0,0,3,0,0,THIN,2014-01-02 2020-01-02 2025-01-02,1
+combined,all releases crossing year-end,ZT=F,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,3,1,-0.16311976,3,1,-0.16311976,THIN,2014-01-02 2020-01-02 2025-01-02,0.703703704
+combined,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,370,192,0.00709048097,1000,512,0.0070861678,,,
+combined,all releases crossing year-end,ZT=F,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,6,2,0,6,2,0,THIN,2008-12-31 2014-01-02 2014-12-31 2020-01-02 2025-01-02 2025-12-31,0.648834019
+combined,all releases crossing year-end,ZT=F,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,6,1,-0.24120737,6,1,-0.24120737,THIN,2008-12-31 2014-01-02 2014-12-31 2020-01-02 2025-01-02 2025-12-31,0.665102023
+combined,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,166,88,0.00368660041,1036,502,0,,,
+combined,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,162,83,0.00530335193,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,213,110,0.00379895909,1036,502,0,,,
+combined,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,204,107,0.00713583133,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,168,84,0.00176753394,1036,502,0,,,
+combined,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,160,78,0,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,200,108,0.00715925865,1036,502,0,,,
+combined,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,196,110,0.00739181486,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,157,76,0,1036,502,0,,,
+combined,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,153,71,-0.00354258183,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,205,114,0.00717772036,1036,502,0,,,
+combined,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,197,113,0.0109170306,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,135,73,0.00363226908,1036,502,0,,,
+combined,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,128,72,0.0141480244,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,177,92,0.00712402935,1036,502,0,,,
+combined,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,173,89,0.00716383695,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,188,89,0,1036,502,0,,,
+combined,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,181,96,0.00721396624,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,195,112,0.00721604849,1036,502,0,,,
+combined,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,189,96,0.00353656811,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,211,108,0.00707864373,1036,502,0,,,
+combined,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,203,109,0.00721761097,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,172,93,0.00367139818,1036,502,0,,,
+combined,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,167,83,0,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,147,74,0.0035389461,1036,502,0,,,
+combined,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,143,73,0.00369194418,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,152,83,0.00371561408,1036,502,0,,,
+combined,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,145,80,0.00722804481,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,126,67,0.00712911177,1036,502,0,,,
+combined,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,122,62,0.00539988495,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,243,127,0.00354346054,1036,502,0,,,
+combined,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,235,120,0.00353669319,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,111,65,0.00713419419,1036,502,0,,,
+combined,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,108,63,0.00734480886,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,256,128,0.00176759642,1036,502,0,,,
+combined,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,247,117,0,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,167,92,0.00720720721,1036,502,0,,,
+combined,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,163,85,0.00369194418,1000,512,0.0070861678,,,
+combined,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,202,102,0.00353563037,1036,502,0,,,
+combined,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,194,97,0.00176759642,1000,512,0.0070861678,,,
+MD current,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,2,1,-0.0611974393,1036,502,0,THIN,2026-12-17 2026-12-23,0.734317467
+MD current,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,2,1,-0.0745727268,1000,512,0.0070861678,THIN,2026-12-17 2026-12-23,0.737856
+MD current,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,1,0,-0.130063884,1036,502,0,THIN,2026-12-17,0.515444015
+MD current,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.168317968,1000,512,0.0070861678,THIN,2026-12-17,0.488
+MD current,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,1,1,0.00766900571,1036,502,0,THIN,2026-12-23,0.484555985
+MD current,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,1,1,0.0191725143,1000,512,0.0070861678,THIN,2026-12-23,0.512
+MD current,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,1,0,-0.130063884,1036,502,0,THIN,2026-12-17,0.515444015
+MD current,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.168317968,1000,512,0.0070861678,THIN,2026-12-17,0.488
+MD current,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,1,1,0.00766900571,1036,502,0,THIN,2026-12-23,0.484555985
+MD current,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,1,1,0.0191725143,1000,512,0.0070861678,THIN,2026-12-23,0.512
+MD current,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,1,0,-0.130063884,1036,502,0,THIN,2026-12-17,0.515444015
+MD current,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.168317968,1000,512,0.0070861678,THIN,2026-12-17,0.488
+MD current,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,1,1,0.00766900571,1036,502,0,THIN,2026-12-23,0.484555985
+MD current,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,1,1,0.0191725143,1000,512,0.0070861678,THIN,2026-12-23,0.512
+MD current,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,0,0,,1036,502,0,,,
+MD current,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1000,512,0.0070861678,,,
+MD current,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,2,1,-0.0611974393,1036,502,0,THIN,2026-12-17 2026-12-23,0.734317467
+MD current,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,-0.0745727268,1000,512,0.0070861678,THIN,2026-12-17 2026-12-23,0.737856
+MD current,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,1,1,0.00766900571,1036,502,0,THIN,2026-12-23,0.484555985
+MD current,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,1,1,0.0191725143,1000,512,0.0070861678,THIN,2026-12-23,0.512
+MD current,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,1,0,-0.130063884,1036,502,0,THIN,2026-12-17,0.515444015
+MD current,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.168317968,1000,512,0.0070861678,THIN,2026-12-17,0.488
+MD current,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,1,1,0.00766900571,1036,502,0,THIN,2026-12-23,0.484555985
+MD current,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,1,1,0.0191725143,1000,512,0.0070861678,THIN,2026-12-23,0.512
+MD current,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,1,0,-0.130063884,1036,502,0,THIN,2026-12-17,0.515444015
+MD current,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.168317968,1000,512,0.0070861678,THIN,2026-12-17,0.488
+MD current,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,1,0,-0.130063884,1036,502,0,THIN,2026-12-17,0.515444015
+MD current,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.168317968,1000,512,0.0070861678,THIN,2026-12-17,0.488
+MD current,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,1,1,0.00766900571,1036,502,0,THIN,2026-12-23,0.484555985
+MD current,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,1,1,0.0191725143,1000,512,0.0070861678,THIN,2026-12-23,0.512
+MD current,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,0,0,,1036,502,0,,,
+MD current,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1000,512,0.0070861678,,,
+MD current,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,2,1,-0.0611974393,1036,502,0,THIN,2026-12-17 2026-12-23,0.734317467
+MD current,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,-0.0745727268,1000,512,0.0070861678,THIN,2026-12-17 2026-12-23,0.737856
+MD current,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,2,1,-0.0611974393,1036,502,0,THIN,2026-12-17 2026-12-23,0.734317467
+MD current,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,2,1,-0.0745727268,1000,512,0.0070861678,THIN,2026-12-17 2026-12-23,0.737856
+MD current,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,0,0,,1036,502,0,,,
+MD current,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,0,0,,1000,512,0.0070861678,,,
+MD current,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,1,0,-0.130063884,1036,502,0,THIN,2026-12-17,0.515444015
+MD current,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.168317968,1000,512,0.0070861678,THIN,2026-12-17,0.488
+MD current,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,1,1,0.00766900571,1036,502,0,THIN,2026-12-23,0.484555985
+MD current,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,1,1,0.0191725143,1000,512,0.0070861678,THIN,2026-12-23,0.512
+after,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,119,65,0.00707864373,1036,502,0,,,
+after,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,114,52,0,1000,512,0.0070861678,,,
+after,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,44,24,0.00353725655,1036,502,0,,,
+after,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,43,19,0,1000,512,0.0070861678,,,
+after,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,74,40,0.0111965066,1036,502,0,,,
+after,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,70,32,-0.00181600262,1000,512,0.0070861678,,,
+after,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,46,25,0.00353725655,1036,502,0,,,
+after,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,43,21,0,1000,512,0.0070861678,,,
+after,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,68,37,0.00719143368,1036,502,0,,,
+after,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,67,30,0,1000,512,0.0070861678,,,
+after,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,42,23,0.00530610358,1036,502,0,,,
+after,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,40,15,-0.0161264097,1000,512,0.0070861678,,,
+after,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,68,38,0.00719143368,1036,502,0,,,
+after,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,66,33,0.0017683466,1000,512,0.0070861678,,,
+after,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,39,24,0.0106097043,1036,502,0,,,
+after,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,36,21,0.0089950834,1000,512,0.0070861678,,,
+after,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,54,30,0.00719143368,1036,502,0,,,
+after,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,53,23,-0.0070778922,1000,512,0.0070861678,,,
+after,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,67,33,-0.00707338638,1036,502,0,,,
+after,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,64,32,0.0017683466,1000,512,0.0070861678,,,
+after,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,52,32,0.00890845578,1036,502,0,,,
+after,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,50,20,-0.00181600262,1000,512,0.0070861678,,,
+after,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,69,32,-0.00707338638,1036,502,0,,,
+after,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,67,29,-0.00363200523,1000,512,0.0070861678,,,
+after,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,50,33,0.014154282,1036,502,0,,,
+after,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,47,23,0,1000,512,0.0070861678,,,
+after,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,49,26,0.0115017444,1036,502,0,,,
+after,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,47,24,0.00353669319,1000,512,0.0070861678,,,
+after,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,38,24,0.00712715195,1036,502,0,,,
+after,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,36,17,0,1000,512,0.0070861678,,,
+after,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,43,21,0,1036,502,0,,,
+after,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,42,15,-0.0213964785,1000,512,0.0070861678,,,
+after,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,76,44,0.00884417404,1036,502,0,,,
+after,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,72,37,0.00353594302,1000,512,0.0070861678,,,
+after,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,34,22,0.0182850299,1036,502,0,,,
+after,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,34,20,0.00729457832,1000,512,0.0070861678,,,
+after,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,85,43,0.00353519284,1036,502,0,,,
+after,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,80,32,-0.0107377978,1000,512,0.0070861678,,,
+after,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,63,36,0.0141522785,1036,502,0,,,
+after,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,61,28,0,1000,512,0.0070861678,,,
+after,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,56,29,0.00353563037,1036,502,0,,,
+after,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,53,24,-0.0070778922,1000,512,0.0070861678,,,
+cutover,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,7,2,-0.0602931756,1036,502,0,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.252674165
+cutover,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.0885841935,1000,512,0.0070861678,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.207351009
+cutover,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,3,1,-0.0679347826,1036,502,0,THIN,2023-10-12 2024-03-07 2025-06-05,0.523158656
+cutover,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.0885841935,1000,512,0.0070861678,THIN,2023-10-12 2024-03-07 2025-06-05,0.482003456
+cutover,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,4,1,-0.0395613652,1036,502,0,THIN,2024-03-14 2025-06-12 2025-07-10 2025-07-17,0.336016262
+cutover,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.0659350143,1000,512,0.0070861678,THIN,2024-03-14 2025-06-12 2025-07-10 2025-07-17,0.294719394
+cutover,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,1,0,-0.119396087,1036,502,0,THIN,2023-10-12,0.515444015
+cutover,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0885841935,1000,512,0.0070861678,THIN,2023-10-12,0.488
+cutover,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,2,1,0.0286816312,1036,502,0,THIN,2024-03-07 2024-03-14,0.734317467
+cutover,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.0248483171,1000,512,0.0070861678,THIN,2024-03-07 2024-03-14,0.737856
+cutover,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,1,0,-0.119396087,1036,502,0,THIN,2023-10-12,0.515444015
+cutover,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0885841935,1000,512,0.0070861678,THIN,2023-10-12,0.488
+cutover,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,2,1,0.0286816312,1036,502,0,THIN,2024-03-07 2024-03-14,0.734317467
+cutover,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.0248483171,1000,512,0.0070861678,THIN,2024-03-07 2024-03-14,0.737856
+cutover,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,2,1,0.0286816312,1036,502,0,THIN,2024-03-07 2024-03-14,0.734317467
+cutover,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.0248483171,1000,512,0.0070861678,THIN,2024-03-07 2024-03-14,0.737856
+cutover,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,1,0,-0.119396087,1036,502,0,THIN,2023-10-12,0.515444015
+cutover,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,1,0,-0.0885841935,1000,512,0.0070861678,THIN,2023-10-12,0.488
+cutover,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,5,1,-0.0602931756,1036,502,0,THIN,2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.207401025
+cutover,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,5,1,-0.109211418,1000,512,0.0070861678,THIN,2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.172859897
+cutover,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,2,1,0.00533887457,1036,502,0,THIN,2023-10-12 2024-03-07,0.734317467
+cutover,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.0417861771,1000,512,0.0070861678,THIN,2023-10-12 2024-03-07,0.737856
+cutover,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,5,2,-0.0602931756,1036,502,0,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-17,0.528939116
+cutover,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.0226586103,1000,512,0.0070861678,THIN,2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-17,0.477508639
+cutover,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,2,0,-0.0691128209,1036,502,0,THIN,2023-10-12 2025-07-10,0.265682533
+cutover,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.0988978059,1000,512,0.0070861678,THIN,2023-10-12 2025-07-10,0.238144
+cutover,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,0,0,,1036,502,0,,,
+cutover,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,0,0,,1000,512,0.0070861678,,,
+cutover,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,3,1,-0.0727105736,1036,502,0,THIN,2023-10-12 2024-03-07 2024-03-14,0.523158656
+cutover,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.0885841935,1000,512,0.0070861678,THIN,2023-10-12 2024-03-07 2024-03-14,0.482003456
+cutover,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,0,0,,1036,502,0,,,
+cutover,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1000,512,0.0070861678,,,
+cutover,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,7,2,-0.0602931756,1036,502,0,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.252674165
+cutover,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.0885841935,1000,512,0.0070861678,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.207351009
+cutover,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,0,0,,1036,502,0,,,
+cutover,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,0,0,,1000,512,0.0070861678,,,
+cutover,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,7,2,-0.0602931756,1036,502,0,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.252674165
+cutover,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,7,2,-0.0885841935,1000,512,0.0070861678,THIN,2023-10-12 2024-03-07 2024-03-14 2025-06-05 2025-06-12 2025-07-10 2025-07-17,0.207351009
+cutover,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,4,2,0.00572954515,1036,502,0,THIN,2024-03-07 2025-06-05 2025-06-12 2025-07-17,0.663983738
+cutover,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,4,2,-0.00756098166,1000,512,0.0070861678,THIN,2024-03-07 2025-06-05 2025-06-12 2025-07-17,0.669287518
+cutover,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,3,0,-0.0727105736,1036,502,0,THIN,2023-10-12 2024-03-14 2025-07-10,0.136944472
+cutover,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,3,0,-0.109211418,1000,512,0.0070861678,THIN,2023-10-12 2024-03-14 2025-07-10,0.116214272
+estimated,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,159,86,0.00713419419,1036,502,0,,,
+estimated,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,154,85,0.00722100553,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,75,44,0.00731609174,1036,502,0,,,
+estimated,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,72,39,0.0106772885,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,82,41,0.00177173027,1036,502,0,,,
+estimated,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,80,46,0.00723170564,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,74,36,0,1036,502,0,,,
+estimated,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,70,34,-0.00176765891,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,80,46,0.0089632722,1036,502,0,,,
+estimated,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,79,50,0.0216122758,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,68,32,0,1036,502,0,,,
+estimated,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,67,33,0,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,84,49,0.0106341499,1036,502,0,,,
+estimated,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,80,50,0.0238159435,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,56,29,0.00353926421,1036,502,0,,,
+estimated,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,54,29,0.00530410269,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,83,44,0.00721656924,1036,502,0,,,
+estimated,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,81,47,0.00723536647,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,70,37,0.00719645576,1036,502,0,,,
+estimated,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,68,39,0.00722100553,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,89,49,0.00707689041,1036,502,0,,,
+estimated,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,86,46,0.0106772885,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,84,48,0.00901156307,1036,502,0,,,
+estimated,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,80,48,0.0238159435,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,75,38,0.00353506787,1036,502,0,,,
+estimated,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,74,37,0.00176828406,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,58,32,0.00728307306,1036,502,0,,,
+estimated,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,56,32,0.0244541244,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,76,39,0.00353926421,1036,502,0,,,
+estimated,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,74,41,0.00718890159,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,58,31,0.00717971319,1036,502,0,,,
+estimated,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,56,31,0.00721188579,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,101,55,0.00707538826,1036,502,0,,,
+estimated,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,98,54,0.0176831549,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,55,33,0.00713419419,1036,502,0,,,
+estimated,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,53,31,0.00722804481,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,104,53,0.0053433472,1036,502,0,,,
+estimated,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,101,54,0.00721396624,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,73,44,0.00731609174,1036,502,0,,,
+estimated,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,72,42,0.00721396624,1000,512,0.0070861678,,,
+estimated,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,86,42,0,1036,502,0,,,
+estimated,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,82,43,0.0107610506,1000,512,0.0070861678,,,
+first Jan,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,20,10,-0.00708893039,1036,502,0,,,
+first Jan,all releases crossing year-end,ZT=F,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,3,0,0,3,0,0,THIN,2014-01-02 2020-01-02 2025-01-02,1
+first Jan,all releases crossing year-end,ZT=F,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,3,1,-0.16311976,3,1,-0.16311976,THIN,2014-01-02 2020-01-02 2025-01-02,0.703703704
+first Jan,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,20,13,0.0268863348,1000,512,0.0070861678,,,
+first Jan,all releases crossing year-end,ZT=F,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,3,0,0,6,2,0,THIN,2014-01-02 2020-01-02 2025-01-02,0.296296296
+first Jan,all releases crossing year-end,ZT=F,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,3,1,-0.220022002,6,1,-0.24120737,THIN,2014-01-02 2020-01-02 2025-01-02,0.421296296
+first Jan,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,7,4,0.00708666997,1036,502,0,THIN,2008-01-03 2012-01-05 2019-01-03 2020-01-02 2023-01-05 2025-01-02 2026-01-08,0.46624843
+first Jan,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,7,5,0.0368080094,1000,512,0.0070861678,THIN,2008-01-03 2012-01-05 2019-01-03 2020-01-02 2023-01-05 2025-01-02 2026-01-08,0.246718447
+first Jan,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,12,5,-0.0358465871,1036,502,0,,,
+first Jan,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,12,7,0.0268863348,1000,512,0.0070861678,,,
+first Jan,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,9,5,0.00708666997,1036,502,0,THIN,2008-01-03 2012-01-05 2019-01-03 2020-01-02 2021-01-07 2023-01-05 2024-01-04 2025-01-02 2026-01-08,0.46204155
+first Jan,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,9,6,0.0176872192,1000,512,0.0070861678,THIN,2008-01-03 2012-01-05 2019-01-03 2020-01-02 2021-01-07 2023-01-05 2024-01-04 2025-01-02 2026-01-08,0.278088688
+first Jan,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,10,4,-0.0358465871,1036,502,0,THIN,2009-01-08 2010-01-07 2011-01-06 2013-01-03 2014-01-02 2015-01-08 2016-01-07 2017-01-05 2018-01-04 2022-01-06,0.415497433
+first Jan,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,10,6,0.0540631848,1000,512,0.0070861678,THIN,2009-01-08 2010-01-07 2011-01-06 2013-01-03 2014-01-02 2015-01-08 2016-01-07 2017-01-05 2018-01-04 2022-01-06,0.406815674
+first Jan,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,11,5,-0.0212645308,1036,502,0,,,
+first Jan,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,11,7,0.0176872192,1000,512,0.0070861678,,,
+first Jan,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,8,4,-0.018076563,1036,502,0,THIN,2010-01-07 2011-01-06 2014-01-02 2015-01-08 2016-01-07 2017-01-05 2018-01-04 2022-01-06,0.602446169
+first Jan,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,8,5,0.0540631848,1000,512,0.0070861678,THIN,2010-01-07 2011-01-06 2014-01-02 2015-01-08 2016-01-07 2017-01-05 2018-01-04 2022-01-06,0.389830863
+first Jan,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,8,4,-0.00708893039,1036,502,0,THIN,2009-01-08 2012-01-05 2013-01-03 2019-01-03 2020-01-02 2021-01-07 2024-01-04 2025-01-02,0.602446169
+first Jan,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,8,5,0.0159302796,1000,512,0.0070861678,THIN,2009-01-08 2012-01-05 2013-01-03 2019-01-03 2020-01-02 2021-01-07 2024-01-04 2025-01-02,0.389830863
+first Jan,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,8,4,-0.018076563,1036,502,0,THIN,2010-01-07 2011-01-06 2015-01-08 2016-01-07 2017-01-05 2018-01-04 2022-01-06 2023-01-05,0.602446169
+first Jan,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,8,6,0.0752781327,1000,512,0.0070861678,THIN,2010-01-07 2011-01-06 2015-01-08 2016-01-07 2017-01-05 2018-01-04 2022-01-06 2023-01-05,0.160850997
+first Jan,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,8,1,-0.0842644438,1036,502,0,THIN,2007-01-04 2009-01-08 2014-01-02 2018-01-04 2022-01-06 2023-01-05 2024-01-04 2026-01-08,0.0424543458
+first Jan,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,8,3,-0.0668823011,1000,512,0.0070861678,THIN,2007-01-04 2009-01-08 2014-01-02 2018-01-04 2022-01-06 2023-01-05 2024-01-04 2026-01-08,0.337361093
+first Jan,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,12,9,0.0339836757,1036,502,0,,,
+first Jan,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,12,10,0.0544244643,1000,512,0.0070861678,,,
+first Jan,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,11,5,-0.0504286435,1036,502,0,,,
+first Jan,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,11,7,0.0360854503,1000,512,0.0070861678,,,
+first Jan,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,9,5,0.00708666997,1036,502,0,THIN,2008-01-03 2009-01-08 2012-01-05 2013-01-03 2019-01-03 2020-01-02 2021-01-07 2024-01-04 2026-01-08,0.46204155
+first Jan,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,9,6,0.0176872192,1000,512,0.0070861678,THIN,2008-01-03 2009-01-08 2012-01-05 2013-01-03 2019-01-03 2020-01-02 2021-01-07 2024-01-04 2026-01-08,0.278088688
+first Jan,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,8,3,-0.0507766939,1036,502,0,THIN,2009-01-08 2010-01-07 2011-01-06 2015-01-08 2018-01-04 2019-01-03 2022-01-06 2024-01-04,0.397553831
+first Jan,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,8,5,0.0544244643,1000,512,0.0070861678,THIN,2009-01-08 2010-01-07 2011-01-06 2015-01-08 2018-01-04 2019-01-03 2022-01-06 2024-01-04,0.389830863
+first Jan,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,7,4,0.00708666997,1036,502,0,THIN,2012-01-05 2013-01-03 2016-01-07 2020-01-02 2021-01-07 2023-01-05 2025-01-02,0.46624843
+first Jan,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,7,5,0.0176872192,1000,512,0.0070861678,THIN,2012-01-05 2013-01-03 2016-01-07 2020-01-02 2021-01-07 2023-01-05 2025-01-02,0.246718447
+first Jan,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,6,4,0.0106810937,1036,502,0,THIN,2012-01-05 2015-01-08 2016-01-07 2017-01-05 2018-01-04 2022-01-06,0.315257678
+first Jan,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,6,4,0.0251293951,1000,512,0.0070861678,THIN,2012-01-05 2015-01-08 2016-01-07 2017-01-05 2018-01-04 2022-01-06,0.366511206
+first Jan,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,10,4,-0.0293441399,1036,502,0,THIN,2011-01-06 2013-01-03 2014-01-02 2019-01-03 2020-01-02 2021-01-07 2023-01-05 2024-01-04 2025-01-02 2026-01-08,0.415497433
+first Jan,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,10,5,-0.00887683269,1000,512,0.0070861678,THIN,2011-01-06 2013-01-03 2014-01-02 2019-01-03 2020-01-02 2021-01-07 2023-01-05 2024-01-04 2025-01-02 2026-01-08,0.593184326
+first Jan,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,3,2,0.0142755175,1036,502,0,THIN,2015-01-08 2021-01-07 2022-01-06,0.476841344
+first Jan,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,3,2,0.0176872192,1000,512,0.0070861678,THIN,2015-01-08 2021-01-07 2022-01-06,0.517996544
+first Jan,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,12,5,-0.0293441399,1036,502,0,,,
+first Jan,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,12,6,-0.0106337723,1000,512,0.0070861678,,,
+first Jan,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,6,4,0.0398304386,1036,502,0,THIN,2012-01-05 2017-01-05 2019-01-03 2020-01-02 2022-01-06 2025-01-02,0.315257678
+first Jan,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,6,4,0.0251293951,1000,512,0.0070861678,THIN,2012-01-05 2017-01-05 2019-01-03 2020-01-02 2022-01-06 2025-01-02,0.366511206
+first Jan,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,10,4,-0.0293441399,1036,502,0,THIN,2011-01-06 2013-01-03 2014-01-02 2015-01-08 2016-01-07 2018-01-04 2021-01-07 2023-01-05 2024-01-04 2026-01-08,0.415497433
+first Jan,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,10,5,-0.00887683269,1000,512,0.0070861678,THIN,2011-01-06 2013-01-03 2014-01-02 2015-01-08 2016-01-07 2018-01-04 2021-01-07 2023-01-05 2024-01-04 2026-01-08,0.593184326
+last Dec,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,19,13,0.00712402935,1036,502,0,,,
+last Dec,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,16,11,0.0248659627,1000,512,0.0070861678,,,
+last Dec,all releases crossing year-end,ZT=F,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,3,2,0.00712402935,6,2,0,THIN,2008-12-31 2014-12-31 2025-12-31,0.259259259
+last Dec,all releases crossing year-end,ZT=F,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,3,0,-0.320558484,6,1,-0.24120737,THIN,2008-12-31 2014-12-31 2025-12-31,0.578703704
+last Dec,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,7,4,0.0212630236,1036,502,0,THIN,2008-12-31 2010-12-30 2012-12-27 2016-12-29 2018-12-27 2023-12-28 2025-12-31,0.46624843
+last Dec,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,7,5,0.0213812273,1000,512,0.0070861678,THIN,2008-12-31 2010-12-30 2012-12-27 2016-12-29 2018-12-27 2023-12-28 2025-12-31,0.246718447
+last Dec,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,12,9,0.00710786249,1036,502,0,,,
+last Dec,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,9,6,0.0283667825,1000,512,0.0070861678,THIN,2007-12-27 2011-12-29 2013-12-26 2014-12-31 2017-12-28 2019-12-26 2021-12-30 2022-12-29 2024-12-26,0.278088688
+last Dec,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,8,6,0.0159352386,1036,502,0,THIN,2008-12-31 2012-12-27 2018-12-27 2020-12-31 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.125192968
+last Dec,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,7,4,0.0112292259,1000,512,0.0070861678,THIN,2008-12-31 2012-12-27 2018-12-27 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.526234885
+last Dec,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,11,7,0.00709169562,1036,502,0,,,
+last Dec,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,9,7,0.0291375291,1000,512,0.0070861678,THIN,2007-12-27 2010-12-30 2011-12-29 2013-12-26 2014-12-31 2016-12-29 2017-12-28 2019-12-26 2021-12-30,0.102232151
+last Dec,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,8,6,0.0237322754,1036,502,0,THIN,2007-12-27 2008-12-31 2012-12-27 2018-12-27 2020-12-31 2022-12-29 2023-12-28 2025-12-31,0.125192968
+last Dec,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,7,4,0.0112292259,1000,512,0.0070861678,THIN,2007-12-27 2008-12-31 2012-12-27 2018-12-27 2022-12-29 2023-12-28 2025-12-31,0.526234885
+last Dec,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,11,7,0.00379895909,1036,502,0,,,
+last Dec,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,9,7,0.0283667825,1000,512,0.0070861678,THIN,2010-12-30 2011-12-29 2013-12-26 2014-12-31 2016-12-29 2017-12-28 2019-12-26 2021-12-30 2024-12-26,0.102232151
+last Dec,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,10,6,0.00371561408,1036,502,0,THIN,2008-12-31 2009-12-31 2010-12-30 2011-12-29 2012-12-27 2018-12-27 2019-12-26 2020-12-31 2023-12-28 2024-12-26,0.339580533
+last Dec,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,8,6,0.0248659627,1000,512,0.0070861678,THIN,2008-12-31 2010-12-30 2011-12-29 2012-12-27 2018-12-27 2019-12-26 2023-12-28 2024-12-26,0.160850997
+last Dec,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,6,5,0.0196568456,1036,502,0,THIN,2014-12-31 2015-12-31 2016-12-29 2017-12-28 2021-12-30 2022-12-29,0.0955576516
+last Dec,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0291375291,1000,512,0.0070861678,THIN,2014-12-31 2016-12-29 2017-12-28 2021-12-30 2022-12-29,0.522491361
+last Dec,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,13,8,0.00709169562,1036,502,0,,,
+last Dec,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,11,7,0.0213812273,1000,512,0.0070861678,,,
+last Dec,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,6,5,0.0184044903,1036,502,0,THIN,2007-12-27 2018-12-27 2019-12-26 2020-12-31 2023-12-28 2025-12-31,0.0955576516
+last Dec,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,5,4,0.0726453816,1000,512,0.0070861678,THIN,2007-12-27 2018-12-27 2019-12-26 2023-12-28 2025-12-31,0.202859895
+last Dec,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,11,7,0.00709169562,1036,502,0,,,
+last Dec,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,9,7,0.0291375291,1000,512,0.0070861678,THIN,2007-12-27 2010-12-30 2011-12-29 2013-12-26 2014-12-31 2016-12-29 2017-12-28 2019-12-26 2021-12-30,0.102232151
+last Dec,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,8,6,0.0159352386,1036,502,0,THIN,2008-12-31 2012-12-27 2018-12-27 2020-12-31 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.125192968
+last Dec,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,7,4,0.0112292259,1000,512,0.0070861678,THIN,2008-12-31 2012-12-27 2018-12-27 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.526234885
+last Dec,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,5,3,0.00712402935,1036,502,0,THIN,2010-12-30 2014-12-31 2018-12-27 2021-12-30 2023-12-28,0.471060884
+last Dec,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0213812273,1000,512,0.0070861678,THIN,2010-12-30 2014-12-31 2018-12-27 2021-12-30 2023-12-28,0.522491361
+last Dec,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,10,7,0.00544532735,1036,502,0,THIN,2008-12-31 2009-12-31 2011-12-29 2012-12-27 2015-12-31 2017-12-28 2019-12-26 2020-12-31 2022-12-29 2024-12-26,0.147709651
+last Dec,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,7,5,0.0283506981,1000,512,0.0070861678,THIN,2008-12-31 2011-12-29 2012-12-27 2017-12-28 2019-12-26 2022-12-29 2024-12-26,0.246718447
+last Dec,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,7,5,0.00712402935,1036,502,0,THIN,2010-12-30 2011-12-29 2014-12-31 2015-12-31 2016-12-29 2017-12-28 2021-12-30,0.202014614
+last Dec,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,6,5,0.0287521558,1000,512,0.0070861678,THIN,2010-12-30 2011-12-29 2014-12-31 2016-12-29 2017-12-28 2021-12-30,0.12103424
+last Dec,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,9,7,0.0106074535,1036,502,0,THIN,2012-12-27 2013-12-26 2018-12-27 2019-12-26 2020-12-31 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.0755604505
+last Dec,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,8,5,0.0151120107,1000,512,0.0070861678,THIN,2012-12-27 2013-12-26 2018-12-27 2019-12-26 2022-12-29 2023-12-28 2024-12-26 2025-12-31,0.389830863
+last Dec,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,3,3,0.0106074535,1036,502,0,THIN,2014-12-31 2020-12-31 2021-12-30,0.113771081
+last Dec,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,2,1,-0.12994867,1000,512,0.0070861678,THIN,2014-12-31 2021-12-30,0.737856
+last Dec,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,12,9,0.00713470799,1036,502,0,,,
+last Dec,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,11,8,0.0283506981,1000,512,0.0070861678,,,
+last Dec,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,6,3,-0.0017427116,1036,502,0,THIN,2013-12-26 2017-12-28 2018-12-27 2020-12-31 2023-12-28 2024-12-26,0.62686409
+last Dec,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0189947954,1000,512,0.0070861678,THIN,2013-12-26 2017-12-28 2018-12-27 2023-12-28 2024-12-26,0.522491361
+last Dec,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,10,9,0.014220372,1036,502,0,THIN,2010-12-30 2011-12-29 2012-12-27 2014-12-31 2015-12-31 2016-12-29 2019-12-26 2021-12-30 2022-12-29 2025-12-31,0.00830419336
+last Dec,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,9,7,0.0283506981,1000,512,0.0070861678,THIN,2010-12-30 2011-12-29 2012-12-27 2014-12-31 2016-12-29 2019-12-26 2021-12-30 2022-12-29 2025-12-31,0.102232151
+ordinary,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,653,301,0,1036,502,0,,,
+ordinary,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,630,320,0.0070861678,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,323,155,0,1036,502,0,,,
+ordinary,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,310,164,0.00709295337,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,326,144,0,1036,502,0,,,
+ordinary,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,316,155,0,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,309,141,0,1036,502,0,,,
+ordinary,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,304,155,0.00708102835,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,329,155,0,1036,502,0,,,
+ordinary,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,311,160,0.00709169562,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,301,135,0,1036,502,0,,,
+ordinary,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,295,144,0,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,313,152,0,1036,502,0,,,
+ordinary,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,297,163,0.00733352889,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,256,115,0,1036,502,0,,,
+ordinary,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,249,119,0,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,262,132,0.00531318352,1036,502,0,,,
+ordinary,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,251,140,0.00722386766,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,307,139,0,1036,502,0,,,
+ordinary,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,299,150,0.00354107649,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,345,162,0,1036,502,0,,,
+ordinary,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,330,170,0.00708667001,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,310,145,0,1036,502,0,,,
+ordinary,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,295,153,0.00708842814,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,338,154,0,1036,502,0,,,
+ordinary,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,330,166,0.00541623146,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,200,97,0,1036,502,0,,,
+ordinary,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,189,103,0.00722230247,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,271,126,0,1036,502,0,,,
+ordinary,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,267,130,0,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,216,103,0,1036,502,0,,,
+ordinary,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,206,108,0.00709823964,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,256,116,0,1036,502,0,,,
+ordinary,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,250,120,0,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,156,77,0,1036,502,0,,,
+ordinary,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,148,77,0.00708102835,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,267,118,0,1036,502,0,,,
+ordinary,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,261,125,0,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,239,111,0,1036,502,0,,,
+ordinary,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,228,114,0.00177053824,1000,512,0.0070861678,,,
+ordinary,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,232,107,0,1036,502,0,,,
+ordinary,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,227,113,0,1000,512,0.0070861678,,,
+special,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,16,9,0.0106383005,1036,502,0,,,
+special,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,16,10,0.0141823858,1000,512,0.0070861678,,,
+special,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,8,4,0.00354459092,1036,502,0,THIN,2013-09-12 2013-09-19 2013-10-17 2013-10-24 2013-10-31 2019-01-17 2019-01-31 2025-11-26,0.602446169
+special,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,8,4,0.00709219858,1000,512,0.0070861678,THIN,2013-09-12 2013-09-19 2013-10-17 2013-10-24 2013-10-31 2019-01-17 2019-01-31 2025-11-26,0.610169137
+special,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,8,5,0.0106423239,1036,502,0,THIN,2013-09-05 2013-09-26 2013-10-03 2013-10-10 2019-01-10 2019-01-24 2019-02-07 2025-11-20,0.330050691
+special,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,8,6,0.0212846513,1000,512,0.0070861678,THIN,2013-09-05 2013-09-26 2013-10-03 2013-10-10 2019-01-10 2019-01-24 2019-02-07 2025-11-20,0.160850997
+special,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,10,6,0.0106383005,1036,502,0,THIN,2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-17 2013-10-31 2019-01-10 2019-01-17 2019-01-24 2019-01-31,0.339580533
+special,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,10,5,0.00709018718,1000,512,0.0070861678,THIN,2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-17 2013-10-31 2019-01-10 2019-01-17 2019-01-24 2019-01-31,0.593184326
+special,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,6,3,0.00711109431,1036,502,0,THIN,2013-09-05 2013-09-12 2013-10-24 2019-02-07 2025-11-20 2025-11-26,0.62686409
+special,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,6,5,0.0141969943,1000,512,0.0070861678,THIN,2013-09-05 2013-09-12 2013-10-24 2019-02-07 2025-11-20 2025-11-26,0.12103424
+special,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,12,6,0.00708968451,1036,502,0,,,
+special,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,12,6,0.00709018718,1000,512,0.0070861678,,,
+special,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,4,3,0.0142058096,1036,502,0,THIN,2013-09-05 2013-09-12 2013-10-10 2025-11-20,0.28969895
+special,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,4,4,0.0212992599,1000,512,0.0070861678,THIN,2013-09-05 2013-09-12 2013-10-10 2025-11-20,0.0687194767
+special,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,5,3,0.05162813,1036,502,0,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.471060884
+special,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0221018897,1000,512,0.0070861678,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.522491361
+special,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,0,0,,1036,502,0,,,
+special,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,1000,512,0.0070861678,,,
+special,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,5,3,0.00709723208,1036,502,0,THIN,2013-09-05 2013-09-12 2013-10-10 2019-01-10 2019-01-24,0.471060884
+special,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,5,4,0.0142095915,1000,512,0.0070861678,THIN,2013-09-05 2013-09-12 2013-10-10 2019-01-10 2019-01-24,0.202859895
+special,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,11,6,0.014179369,1036,502,0,,,
+special,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,11,6,0.0141803744,1000,512,0.0070861678,,,
+special,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,5,3,0.0213143872,1036,502,0,THIN,2013-09-05 2013-09-12 2013-09-19 2019-02-07 2025-11-20,0.471060884
+special,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,5,4,0.0142095915,1000,512,0.0070861678,THIN,2013-09-05 2013-09-12 2013-09-19 2019-02-07 2025-11-20,0.202859895
+special,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,11,6,0.00709723208,1036,502,0,,,
+special,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,11,6,0.0141803744,1000,512,0.0070861678,,,
+special,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,5,3,0.05162813,1036,502,0,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.471060884
+special,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0221018897,1000,512,0.0070861678,THIN,2019-01-10 2019-01-17 2019-01-24 2019-01-31 2019-02-07,0.522491361
+special,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,0,0,,1036,502,0,,,
+special,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,0,0,,1000,512,0.0070861678,,,
+special,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,7,4,0.00709723208,1036,502,0,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31,0.46624843
+special,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,7,4,0.00710782572,1000,512,0.0070861678,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10 2013-10-31,0.526234885
+special,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,2,1,0.0236452712,1036,502,0,THIN,2019-02-07 2025-11-26,0.734317467
+special,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.0272084566,1000,512,0.0070861678,THIN,2019-02-07 2025-11-26,0.737856
+special,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,6,3,0.00354861604,1036,502,0,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10,0.62686409
+special,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,6,4,0.0106441,1000,512,0.0070861678,THIN,2013-09-05 2013-09-12 2013-09-19 2013-09-26 2013-10-03 2013-10-10,0.366511206
+special,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,3,2,0.014179369,1036,502,0,THIN,2013-10-31 2019-02-07 2025-11-26,0.476841344
+special,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,3,1,0,1000,512,0.0070861678,THIN,2013-10-31 2019-02-07 2025-11-26,0.482003456
+special,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,4,1,-0.00354509359,1036,502,0,THIN,2013-09-05 2013-09-19 2013-09-26 2019-02-07,0.336016262
+special,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,4,3,0.0106441,1000,512,0.0070861678,THIN,2013-09-05 2013-09-19 2013-09-26 2019-02-07,0.330712482
+special,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,5,4,0.014179369,1036,502,0,THIN,2013-09-12 2013-10-03 2013-10-10 2013-10-31 2025-11-26,0.168790994
+special,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,5,2,0,1000,512,0.0070861678,THIN,2013-09-12 2013-10-03 2013-10-10 2013-10-31 2025-11-26,0.477508639
+storm,all releases,ZT=F,all,d0,previous close to D0 close (pct),0,41,15,-0.0217691024,1036,502,0,,,
+storm,all releases,ZT=F,all,d1,previous close to D0 +1 local closes (pct),0,41,18,-0.0151486461,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,week > 0,d0,previous close to D0 close (pct),0,21,7,-0.0150449468,1036,502,0,,,
+storm,all releases,ZT=F,week > 0,d1,previous close to D0 +1 local closes (pct),0,21,10,-0.0151131598,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,week <= 0,d0,previous close to D0 close (pct),0,20,8,-0.0275923482,1036,502,0,,,
+storm,all releases,ZT=F,week <= 0,d1,previous close to D0 +1 local closes (pct),0,20,8,-0.02200642,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,month > 0,d0,previous close to D0 close (pct),0,19,6,-0.0370260664,1036,502,0,,,
+storm,all releases,ZT=F,month > 0,d1,previous close to D0 +1 local closes (pct),0,19,8,-0.0151131598,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,month <= 0,d0,previous close to D0 close (pct),0,22,9,-0.0216241517,1036,502,0,,,
+storm,all releases,ZT=F,month <= 0,d1,previous close to D0 +1 local closes (pct),0,22,10,-0.0183139235,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,ma50 > 0,d0,previous close to D0 close (pct),0,14,4,-0.044964061,1036,502,0,,,
+storm,all releases,ZT=F,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,14,6,-0.0219886769,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,ma50 <= 0,d0,previous close to D0 close (pct),0,27,11,-0.021479201,1036,502,0,,,
+storm,all releases,ZT=F,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,27,12,-0.0151486461,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,ma200 > 0,d0,previous close to D0 close (pct),0,15,6,-0.0341296928,1036,502,0,,,
+storm,all releases,ZT=F,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,15,7,-0.0151131598,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,ma200 <= 0,d0,previous close to D0 close (pct),0,23,8,-0.0217691024,1036,502,0,,,
+storm,all releases,ZT=F,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,23,9,-0.028864194,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,y2w > 0,d0,previous close to D0 close (pct),0,19,5,-0.0265231888,1036,502,0,,,
+storm,all releases,ZT=F,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,19,9,-0.011566934,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,y2w <= 0,d0,previous close to D0 close (pct),0,22,10,-0.013221345,1036,502,0,,,
+storm,all releases,ZT=F,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,22,9,-0.0292425235,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,y2m > 0,d0,previous close to D0 close (pct),0,25,10,-0.021479201,1036,502,0,,,
+storm,all releases,ZT=F,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,25,11,-0.0151486461,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,y2m <= 0,d0,previous close to D0 close (pct),0,16,5,-0.044964061,1036,502,0,,,
+storm,all releases,ZT=F,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,16,7,-0.0219886769,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,rv > 1,d0,previous close to D0 close (pct),0,21,7,-0.0370260664,1036,502,0,,,
+storm,all releases,ZT=F,rv > 1,d1,previous close to D0 +1 local closes (pct),0,21,6,-0.0445335115,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,rv <= 1,d0,previous close to D0 close (pct),0,17,7,-0.00385119002,1036,502,0,,,
+storm,all releases,ZT=F,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,17,10,0.0228110862,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,net > 0,d0,previous close to D0 close (pct),0,5,2,-0.021479201,1036,502,0,THIN,2016-10-20 2016-10-27 2016-11-03 2017-08-31 2017-10-26,0.528939116
+storm,all releases,ZT=F,net > 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0143307538,1000,512,0.0070861678,THIN,2016-10-20 2016-10-27 2016-11-03 2017-08-31 2017-10-26,0.522491361
+storm,all releases,ZT=F,net <= 0,d0,previous close to D0 close (pct),0,36,13,-0.0243842401,1036,502,0,,,
+storm,all releases,ZT=F,net <= 0,d1,previous close to D0 +1 local closes (pct),0,36,15,-0.0172022981,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,pctile > 50,d0,previous close to D0 close (pct),0,8,1,-0.0275923482,1036,502,0,THIN,2016-10-20 2016-10-27 2016-11-03 2017-10-26 2022-09-22 2022-09-29 2022-10-13 2022-10-20,0.0424543458
+storm,all releases,ZT=F,pctile > 50,d1,previous close to D0 +1 local closes (pct),0,8,4,-0.00357422359,1000,512,0.0070861678,THIN,2016-10-20 2016-10-27 2016-11-03 2017-10-26 2022-09-22 2022-09-29 2022-10-13 2022-10-20,0.610169137
+storm,all releases,ZT=F,pctile <= 50,d0,previous close to D0 close (pct),0,33,14,-0.0113977432,1036,502,0,,,
+storm,all releases,ZT=F,pctile <= 50,d1,previous close to D0 +1 local closes (pct),0,33,14,-0.0151486461,1000,512,0.0070861678,,,
+storm,all releases,ZT=F,change > 0,d0,previous close to D0 close (pct),0,10,2,-0.0240011949,1036,502,0,THIN,2016-10-20 2016-10-27 2017-08-31 2018-09-27 2022-09-29 2022-11-17 2022-12-08 2023-09-14 2024-08-08 2024-09-05,0.066412711
+storm,all releases,ZT=F,change > 0,d1,previous close to D0 +1 local closes (pct),0,10,3,-0.0251716975,1000,512,0.0070861678,THIN,2016-10-20 2016-10-27 2017-08-31 2018-09-27 2022-09-29 2022-11-17 2022-12-08 2023-09-14 2024-08-08 2024-09-05,0.152895714
+storm,all releases,ZT=F,change <= 0,d0,previous close to D0 close (pct),0,31,13,-0.0217691024,1036,502,0,,,
+storm,all releases,ZT=F,change <= 0,d1,previous close to D0 +1 local closes (pct),0,31,15,-0.011566934,1000,512,0.0070861678,,,

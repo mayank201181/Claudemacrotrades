@@ -1,0 +1,13 @@
+id,date,asia_date,action,beijing,time_basis,D11_keys
+B01,2018-06-16,2018-06-16,US goods counterlist 1,12:00,"Day only, late approximate",R05
+B02,2018-08-08,2018-08-09,US goods counterlist 2,18:00,"Day only, late approximate",R08
+B03,2018-09-18,2018-09-19,"US counterlist 3, Beijing news date, same start as US",18:00,"Day only, late approximate",R10
+B04,2019-05-13,2019-05-14,List 3 counter-increase,18:00,"Day only, late approximate",R12
+B06,2019-08-23,2019-08-24,US counterlist 4A,18:00,"Day only, late approximate",R14
+B08,2022-12-12,2022-12-12,WTO case on US chip controls,12:00,Day only,06ae1e3c337d
+B12,2023-10-20,2023-10-20,Graphite licences,12:00,Day only,202312710002a a9a6d2cdc831
+B16,2024-12-03,2024-12-04,US minerals ban,17:19,Snapshot 17:19,202411710002 USCN 00f3f5e90b70 time2024-12-03
+B18,2025-02-04,2025-02-04,"Google probe, metals and list",14:24,Snapshot 14:24,202502710002a 182aa2912710 UEL time2025-02-04
+B19,2025-03-04,2025-03-04,US listings and fibre probe,13:00,Snapshot 13h,202503710002a UEL time2025-03-04
+B20,2025-04-04,2025-04-05,"Rare earths, DuPont and list",18:00,Snapshot 18h,USCN UEL time2025-04-04
+B23,2025-09-13,2025-09-14,US analogue-chip dumping case,20:33,Weekend,time2025-09-13
