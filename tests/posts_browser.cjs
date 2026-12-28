@@ -69,6 +69,20 @@ const card = `<div class="rich">
     await page.locator('.px-btn').click();
     await page.waitForFunction(() => document.querySelectorAll('iframe').length === 2);
 
+    // A market named by the writer: two years of closes drawn here, beside the post; an unknown one says so in a line.
+    const n = 900, gaps = Buffer.alloc(n >> 1, 0x11), hist = Buffer.alloc(n * 4);
+    for (let i = 0; i < n; i++) hist.writeInt32LE(Math.round(Math.log((100 + (n - 1 - i) / 30) / 100) * 1e8), i * 4);
+    const file = { data: { units: ['%'], legs: ['USDJPY'], dates: { start: '2024-06-01', count: n, gaps: gaps.toString('base64'), breaks: [] }, history: { codec: 'log', step: 1e-8, data: hist.toString('base64') } } };
+    await page.route('https://raw.githubusercontent.com/**', (r) => (r.request().url().endsWith('/USDJPY.json') ? r.fulfill({ json: file, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, body: '' })));
+    const price = (id) => `<a href="https://macro-desk-lake.vercel.app/?view=analogs&amp;chart=${id}">Price chart: ${id}</a>`;
+    await page.evaluate((h) => { const m = document.querySelector('main'); m.innerHTML = h; window.scrollTo(0, 0); MacroDeskPosts.items(m); },
+      `<article class="tt-item"><p class="tt-text">Yen. ${post(7000005, 'a post')}<br>${price('USDJPY')}</p></article><article class="tt-item"><p class="tt-text">Other. ${price('NOPE')}</p></article>`);
+    await page.waitForFunction(() => document.querySelector('[data-market="USDJPY"] svg') && /could not/.test(document.querySelector('[data-market="NOPE"]').textContent));
+    assert.match(await page.locator('[data-market="USDJPY"]').textContent(), /distance from the close of 17 Nov 2026 in %/);
+    assert.equal(await page.locator('[data-market="USDJPY"] path').count(), 3);
+    assert.equal(await page.locator('.px-btn').count(), 1, 'the words "Price chart" do not open the post');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
+
     // X stays silent: a frame off the screen keeps waiting, one he can see gives way to a line of text.
     await page.unroute('**/*');
     await page.route('**/*', (r) => r.fulfill({ contentType: 'text/html', body: '' }));
