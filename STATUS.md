@@ -4137,7 +4137,7 @@ a compliance view). Details in `docs/history.md`.
      it runs three helpers at once. On 27 Dec Astra (High, one writer, 31 minutes, no paid credits) wrote a page from the same
      notes as Opus in Duet: about 52 of 72 checked stories against 61, a top ten too heavy on one subject, one wrong fact;
      better than Opus on dating old news. CLOSED on his yes (28 Dec 08:50 SGT): Opus stays the writer. The test's
-     four unsent Gmail drafts are gone; they were no longer in the mailbox when we came to delete them. Pages and builder are in the project files, `gemini_race/codex/`.
+     unsent Gmail drafts had already been deleted on his card yes of 27 Dec 15:01 SGT; mailbox checked 28 Dec. Pages and builder are in the project files, `gemini_race/codex/`.
 152. **Backtest of what flagged the large moves, and wider night searches (26 to 27 Dec 2026 SGT, his ask 26 Dec 17:06, card yes
      27 Dec 08:45 SGT "Yes, sites and desks", thread "Backtest what flagged big market moves").** 183 of 205 causes of large
      moves (Sep to Dec 2026) had a public page before the move, 159 of them on sites the desk already sees, 24 only on new
