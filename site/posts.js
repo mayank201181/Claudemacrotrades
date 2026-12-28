@@ -88,13 +88,24 @@
       return window.MacroDeskAnalogs.age(list, { ...meta, last: new Date(last).toISOString().slice(0, 10) }, Date.now());
     } catch { index = null; return 'age of the last close not checked'; }
   }
+  async function stamp(box) {
+    const old = await stale(box.dataset.market, +box.dataset.last), line = box.lastElementChild;
+    const tag = line.querySelector('.px-old') || line.appendChild(Object.assign(document.createElement('b'), { className: 'px-old' }));
+    tag.textContent = old && ' ' + old;
+  }
+  // A page left open past the next close: the age is worked out again every minute and when he comes back to it.
+  const restamp = () => { if (!document.hidden) document.querySelectorAll('.px-market[data-last]').forEach(stamp); };
+  setInterval(restamp, 60000);
+  document.addEventListener('visibilitychange', restamp);
+
   async function market(box) {
     const id = box.dataset.market;
     box.textContent = 'Loading the chart…';
     try {
-      const c = closes(await read('assets/' + id), id), old = await stale(id, c.rows.at(-1)[0]);
+      const c = closes(await read('assets/' + id), id);
       box.innerHTML = draw(c, id);
-      if (old) { const tag = document.createElement('b'); tag.className = 'px-old'; tag.textContent = ' ' + old; box.lastElementChild.append(tag); }
+      box.dataset.last = c.rows.at(-1)[0];
+      await stamp(box);
     } catch { box.textContent = 'This price chart could not be loaded.'; box.classList.add('muted', 'small'); }
   }
 

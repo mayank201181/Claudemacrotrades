@@ -80,7 +80,12 @@ const card = `<div class="rich">
     await page.evaluate((h) => { const m = document.querySelector('main'); m.innerHTML = h; window.scrollTo(0, 0); MacroDeskPosts.items(m); },
       `<article class="tt-item"><p class="tt-text">Yen. ${post(7000005, 'a post')}<br>${price('USDJPY')}</p></article><article class="tt-item"><p class="tt-text">Other. ${price('NOPE')}</p></article>`);
     await page.waitForFunction(() => document.querySelector('[data-market="USDJPY"] svg') && /could not/.test(document.querySelector('[data-market="NOPE"]').textContent));
+    await page.waitForFunction(() => document.querySelector('.px-old')?.textContent);
     assert.match(await page.locator('[data-market="USDJPY"]').textContent(), /distance from the close of 17 Nov 2026 in %.* stale by 3 days$/, 'the last close drawn, not the one the index promises, sets the age');
+    await page.evaluate(() => { document.querySelector('[data-last]').dataset.last = Date.parse('2026-11-20'); document.dispatchEvent(new Event('visibilitychange')); });
+    await page.waitForFunction(() => !document.querySelector('.px-old').textContent);
+    await page.evaluate(() => { document.querySelector('[data-last]').dataset.last = Date.parse('2026-11-18'); document.dispatchEvent(new Event('visibilitychange')); });
+    await page.waitForFunction(() => document.querySelector('.px-old').textContent === ' stale by 2 days');
     assert.equal(await page.locator('[data-market="USDJPY"] path').count(), 3);
     assert.equal(await page.locator('.px-btn').count(), 1, 'the words "Price chart" do not open the post');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
