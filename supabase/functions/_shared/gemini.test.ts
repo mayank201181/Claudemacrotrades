@@ -42,6 +42,13 @@ test('a page one model writes from another one\'s notes is an edition of its own
     assert.equal(feedFamily(`TEST ${s}`), null);
   }
   assert.equal(feedFamily('ANTIGRAVITY THEMES [Other] — Fri 25 Dec 2026'), null);
+  for (const who of ['Grok', 'Codex', 'Neon', 'Carbon', 'Antigravity', 'Opus']) {
+    const s = `SIX WRITERS [${who}] — Mon 28 Dec 2026`;
+    assert.equal(feedFamily(s), 'takeaways');
+    assert.equal(feedSource(s), `${who.toLowerCase()}_writer`);
+    assert.equal(feedFamily(`Re: ${s}`), null);
+  }
+  assert.equal(feedFamily('SIX WRITERS [Fable] — Mon 28 Dec 2026'), null);
 });
 
 test('Carbon layout: table cells glued, forward shifted to spot by its spot ref, prose mention skipped', () => {

@@ -63,12 +63,12 @@
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
     : (['history', 'themestest'].includes(lastTab) ? null : lastTab === 'next48' ? 'attention' : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
-  // The pages on News: Hybrid (Antigravity + Opus) and Carbon since 26 Dec 2026, and from 28 Dec Grok in the place of Opus
-  // 5.6 alone (his words that day), with Codex beside it for the comparison; both write from Hybrid's notes, and each
-  // button waits for its first page. The older pages, Opus alone among them, and the Comparison are sub-tabs of Sources.
+  // The pages on News: Hybrid (Antigravity + Opus) and Carbon since 26 Dec 2026, and from 28 Dec (his words that day) six
+  // writers on one set of notes: Grok, Codex, Neon, Antigravity, Opus 5.6 and Carbon, whose page of that kind stands beside
+  // its own under the one Carbon button. Each button waits for its first page. The older pages, Opus alone among them, and the Comparison are sub-tabs of Sources.
   // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. Share links keep
   // their one switch.
-  const TRIAL = ['grok_writer', 'codex_writer'], DAILY = ['antigravity_opus_writer', 'carbon', ...TRIAL], OLDER = ['fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
+  const TRIAL = ['grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer', 'opus_writer'], DAILY = ['antigravity_opus_writer', 'carbon', ...TRIAL], OLDER = ['fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
   // A new visit opens Hybrid; a reload of the same visit stays on the page he was reading.
@@ -921,15 +921,17 @@
   }
   // On the signed-in News tab every daily page has a button of its own, so each shows its own days only and the
   // older pages (Neon, Gemini + Opus and the rest) show without them. Everywhere else a feed shows all its sources.
+  const SAME = { carbon: 'carbon_writer' };
+  const onButton = (m, src) => src === m || src === SAME[m];
   const feedView = (family) => family === 'takeaways' && ownThemes() ? `${family}/${state.model}` : family;
   const inView = (family) => {
     if (feedView(family) === family) return () => true;
     const m = state.model;
-    return DAILY.includes(m) ? (src) => src === m : (src) => !DAILY.includes(src);
+    return DAILY.includes(m) ? (src) => onButton(m, src) : (src) => !DAILY.includes(src) && src !== SAME.carbon;
   };
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon', antigravity: 'Antigravity', grok: 'Grok', codex: 'Codex',
-    antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', grok_writer: 'Grok', codex_writer: 'Codex', gemini_opus_writer: 'Gemini + Opus' };
+    antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', grok_writer: 'Grok', codex_writer: 'Codex', neon_writer: 'Neon', antigravity_writer: 'Antigravity', opus_writer: 'Opus 5.6', carbon_writer: 'Carbon, same notes as the others', gemini_opus_writer: 'Gemini + Opus' };
   const feedState = {};
 
   // Active editions only. STATUS.md schedule, items 32/50/72, docs/input_map.md
@@ -942,7 +944,7 @@
     substack: { gemini: {}, chatgpt: {} },
     // Carbon alone since 25 Dec 2026 (owner's words, 09:22 SGT): Neon and Pipeline Neon are paused, item 136. It starts at 08:00 since 24 Dec.
     // Antigravity + Opus is due with the Opus page's clock: by 09:30, at the latest 10:00 (item 140).
-    takeaways: { carbon: { start: '08:00' }, antigravity_opus_writer: { target: '09:30', limit: '10:00' }, grok_writer: {}, codex_writer: {} },
+    takeaways: { carbon: { start: '08:00' }, antigravity_opus_writer: { target: '09:30', limit: '10:00' }, grok_writer: {}, codex_writer: {}, neon_writer: {}, antigravity_writer: {}, opus_writer: {}, carbon_writer: {} },
     deepdive: { opus: {} },
   };
   const scheduled = (d, plan) => !plan.weekdays || ![0, 6].includes(new Date(d).getUTCDay());
@@ -1075,9 +1077,9 @@
   }
 
   // What each reader wrote about the shows: a button for Antigravity on YouTube, Podcast and Substack (his ask, 25 Dec 2026),
-  // for Grok and Codex on YouTube and Podcast (28 Dec). Owner sign-in only.
+  // for Grok, Codex, Carbon and Neon too (28 Dec). Owner sign-in only.
   // A failed read leaves the tab as it was, with the Gemini and Opus digests.
-  const LISTED = ['youtube', 'podcast', 'substack'], READERS = ['antigravity', 'grok', 'codex'];
+  const LISTED = ['youtube', 'podcast', 'substack'], READERS = ['antigravity', 'grok', 'codex', 'carbon', 'neon'];
   const listKey = (family, reader) => (reader === 'antigravity' ? family : `${family}_${reader}`);
   let sourceLists = null, sourceListsAt = 0;
   async function readLists(force) {
@@ -1153,7 +1155,8 @@
     }
     const sources = [...new Set(rows.map((r) => r.source))];
     const pref = [fs.source, state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
-    const src = pref.find((s) => s && sources.includes(s)) || sources[0];
+    // A reader's list opens only when it is pressed; the tab itself opens on a digest.
+    const src = pref.find((s) => s && sources.includes(s) && (s === fs.source || !lists.some((x) => x.reader === s))) || sources[0];
     // Only a click pins a source. An automatic choice should advance when a preferred edition arrives.
     $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${esc(s)}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
     $('#sourceSeg').hidden = sources.length < 2;
@@ -1331,7 +1334,7 @@
   // The newest day a daily button has. When that is not today, the button says so.
   function newestPage(m) {
     if (!DAILY.includes(m)) return datesFor(m)[0];
-    return (feedIndex || []).filter((x) => markDay(x?.d) && x.d <= sgtToday() && Array.isArray(x.sources) && x.sources.includes(m)).map((x) => x.d).sort().pop();
+    return (feedIndex || []).filter((x) => markDay(x?.d) && x.d <= sgtToday() && Array.isArray(x.sources) && x.sources.some((s) => onButton(m, s))).map((x) => x.d).sort().pop();
   }
   const shortDay = (d) => dayLabel(d).replace(',', '');
   function lastPage(m) {

@@ -102,6 +102,17 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   g.press('codex_writer');
   await until(() => /Made-up codex_writer 2026-12-25/.test(g.feedText()), 'Codex');
 
+  // The other writers on the same notes: a button each; Carbon's page of that kind stands beside its own, never under Others.
+  const six = load('https://desk.test/', { feeds: [...['neon_writer', 'antigravity_writer', 'opus_writer', 'carbon_writer'].map((x) => feed('2026-12-26', x)), ...FEEDS] });
+  await until(() => /Made-up antigravity_opus_writer 2026-12-26/.test(six.feedText()), 'Hybrid first');
+  assert.deepEqual(six.seg(), ['Hybrid (antigravity + opus)', 'Carbon', 'Neon', 'Antigravity', 'Opus 5.6']);
+  six.press('opus_writer'); await until(() => /Made-up opus_writer 2026-12-26/.test(six.feedText()), 'Opus on the same notes');
+  six.press('carbon'); await until(() => /Made-up carbon 2026-12-26/.test(six.feedText()), "Carbon's own page first");
+  assert.deepEqual([...six.d.querySelectorAll('#sourceSeg button')].map((b) => b.textContent).sort(), ['Carbon', 'Carbon, same notes as the others']);
+  six.$('#sourceSeg [data-src="carbon_writer"]').click(); await until(() => /Made-up carbon_writer 2026-12-26/.test(six.feedText()), 'Carbon on the same notes');
+  six.$('#sourceTabs [data-tab="olderpages"]').click(); six.press('gemini'); await until(() => /2026-12-25/.test(six.feedText()), 'Others');
+  assert.equal(six.days('#feedDate').includes('2026-12-26'), false);
+
   // From 10:00 a missing Antigravity + Opus page is said; before that, or with an unreadable list, nothing is.
   const gone = FEEDS.filter((x) => x.d < '2026-12-26');
   const late = load('https://desk.test/', { feeds: gone });
@@ -120,7 +131,7 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=all&k=abc', 'https://desk.test/?view=trades&k=abc']) {
     const s = load(u, { storage: { page: 'carbon', model: 'carbon', tab: 'olderpages', visitorName: 'Desk Reader' } });
     await new Promise((r) => setTimeout(r, 60));
-    for (const m of ['antigravity_opus_writer', 'carbon', 'grok_writer', 'codex_writer']) assert.ok(s.$(`#modelSeg [data-model="${m}"]`).hidden, `${u} ${m}`);
+    for (const m of ['antigravity_opus_writer', 'carbon', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer', 'opus_writer']) assert.ok(s.$(`#modelSeg [data-model="${m}"]`).hidden, `${u} ${m}`);
     assert.ok([...s.d.querySelectorAll('.tt-about')].every((x) => x.hidden), u); assert.ok(!s.$('#app').classList.contains('notes-shut'), u);
     for (const x of ['olderpages', 'comparison']) assert.ok(s.$(`#sourceTabs [data-tab="${x}"]`).hidden, u);
   }

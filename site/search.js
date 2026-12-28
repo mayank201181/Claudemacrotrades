@@ -87,7 +87,7 @@
       return more ? [...got, ...await more()] : got;
     } });
     // The readers' lists on YouTube, Podcast and Substack (owner only).
-    const listed = (family) => (d.share ? null : async () => (await Promise.all([['antigravity', family], ['grok', `${family}_grok`], ['codex', `${family}_codex`]].map(async ([reader, key]) => {
+    const listed = (family) => (d.share ? null : async () => (await Promise.all([['antigravity', family], ...['grok', 'codex', 'carbon', 'neon'].map((r) => [r, `${family}_${r}`])].map(async ([reader, key]) => {
       const days = recent((await list('dash_source_lists')).filter((x) => x.family === key).map((x) => x.d));
       return all(days, async (day) => fromHtml(window.MacroDeskSourceLists.html(await d.rpc('dash_source_list', { p_family: key, p_d: day })),
         { d: day, from: d.sourceName(reader), go: () => d.goFeed(family, day, reader) }));
