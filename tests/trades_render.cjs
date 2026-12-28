@@ -148,8 +148,8 @@ async function render(browser, { now, fixture, index, appPath, stopped = '', per
     const T1005 = sgt('2026-12-09T10:05:00');
     const shown = await render(browser, { now: T1005, fixture: book(T1005), index: { digests: [d('fable', '2026-12-09')], book: {} } });
     assert.strictEqual(shown.alert, 'No Opus Macro Takeaways for Wed 9 Dec in the dashboard (checked 10:05 SGT). Latest: none.'); await shown.close();
-    // Share views stay quiet: the call site is `SHARE ? '' : digestAlert(...)`.
-    assert.match(fs.readFileSync(path.join(site, 'app.js'), 'utf8'), /const al = SHARE \? '' : digestAlert\(\{ digests: editionList\(\), feeds: feedIndex \}, Date\.now\(\)\);/);
+    // Links with one tab stay quiet: the call site is `ONE ? '' : digestAlert(...)`.
+    assert.match(fs.readFileSync(path.join(site, 'app.js'), 'utf8'), /const al = ONE \? '' : digestAlert\(\{ digests: editionList\(\), feeds: feedIndex \}, Date\.now\(\)\);/);
     ok('digestAlert: Fable from 10:00, Opus from 10:00, names Fable, Opus or both, shown in the bar');
     // ---- trade upkeep stopped (27 Dec 2026): dates of the last price, no age, no lag alarm, totals kept ----
     const old = { age1: 31, age2: 55, ageM: 200 }, stopped = '2026-12-08';

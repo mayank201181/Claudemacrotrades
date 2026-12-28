@@ -2,7 +2,7 @@
    YouTube, podcasts, X and in print. The daily page that was called Themes is now News.
    A theme opens in two readings of the same views: reason by reason (tap one to see who gives it), then speaker by speaker,
    the latest views first and after them the views held the longest. No headline, no lean, no "wrong if" level: his words.
-   Data: rpc dash_debates (migration 062, signed-in owner only, never on a share link and never in this public repo):
+   Data: rpc dash_debates (migration 062, the owner's sign-in and the whole-dashboard link, never a one-tab link and never in this public repo):
      { d, built_at, since?, before?: { 'theme|reason': people then }, themes: [{ k, name, q,
        sides: [{ t, why: [[code, reason]] } x2], voices: [{ n, a, d, s: 'a'|'b', r: [codes], t, u, since, was, c: day of the change, y: why }] }] }
    y is the reason in the person's own case (his ask, 27 Dec 2026, 20:43); 'none' = the source was read and gives none, 'unread' = it could

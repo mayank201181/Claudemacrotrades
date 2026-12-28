@@ -75,11 +75,10 @@ function load(url, storage = {}, fail = false) {
   await until(() => x.d.querySelector('#retry-themes'), 'retry');
   x.fail = false; x.d.querySelector('#retry-themes').click();
   await until(() => x.d.querySelector('.cmp-cols'), 'retry works');
-  // Share links never show it or ask for it, even with it saved as the last model.
-  for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=all&k=abc']) {
+  // A link with one tab never shows it or asks for it, even with it saved as the last model.
+  for (const u of ['https://desk.test/?view=themes&k=abc']) {
     const s = load(u, { model: 'compare', tab: 'comparison' });
     await new Promise((r) => setTimeout(r, 60));
-    if (/all/.test(u)) assert.ok(s.d.querySelector('#sourceTabs [data-tab="comparison"]').hidden, u);
     assert.ok(s.d.querySelector('#sourceTabs').hidden, u);
     assert.ok(!s.calls.includes('dash_edition_compare'), u);
   }

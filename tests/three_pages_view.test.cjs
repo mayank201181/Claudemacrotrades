@@ -15,7 +15,7 @@ const feed = (d, source) => ({ d, source, family: 'takeaways', subject: 'S', sen
 const FEEDS = [feed('2026-12-26', 'opus_writer'), feed('2026-12-26', 'carbon'),
   ...['antigravity_neon', 'antigravity_opus_writer', 'opus_writer', 'carbon', 'gemini_opus_writer', 'neon'].map((s) => feed('2026-12-25', s)), feed('2026-12-24', 'carbon'), feed('2026-12-24', 'neon')];
 async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 5)); } throw new Error('timed out: ' + label); }
-function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', fail = null } = {}) {
+function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', fail = null, approved = false } = {}) {
   const w = new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() }).window;
   const RealDate = w.Date, at = Date.parse(now), calls = [];
   w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(at); } static now() { return at; } };
@@ -27,6 +27,8 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   const index = [...new Set(feeds.map((x) => x.d))].map((d) => ({ d, sources: feeds.filter((x) => x.d === d).map((x) => x.source) }));
   w.supabase = { createClient: () => ({
     rpc: async (k, a) => { calls.push(k);
+      if (approved && k === 'dash_all_access') return { data: 'approved', error: null };
+      if (k === 'dash_share_all') { k = a.p_fn; a = a.p_args; }
       if (fail === k) return { data: null, error: new Error('down') };
       const data = { dash_index: { digests: [], book: {} }, dash_theme_pages: PAGES.map(({ d, model, effort, built_at }) => ({ d, model, effort, built_at })),
         dash_theme_page: PAGES.find((x) => x.model === a?.p_model && x.d === a?.p_d) ?? null, dash_feed_index: a?.p_family === 'takeaways' ? index : [],
@@ -133,14 +135,21 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   const back = load('https://desk.test/', { now: '2026-12-31T02:30:00Z', feeds: [feed('2026-12-31', 'opus_writer'), ...FEEDS] });
   await until(() => /2026-12-31/.test(back.feedText()), 'Thu 31 Dec'); assert.equal(back.$('#alertBar').hidden, true);
 
-  // Share links keep their switch and never show the new buttons, whatever is saved.
-  for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=all&k=abc', 'https://desk.test/?view=trades&k=abc']) {
+  // Links with one tab keep their switch and never show the new buttons, whatever is saved.
+  for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=trades&k=abc']) {
     const s = load(u, { storage: { page: 'carbon', model: 'carbon', tab: 'olderpages', visitorName: 'Desk Reader' } });
     await new Promise((r) => setTimeout(r, 60));
     for (const m of ['antigravity_opus_writer', 'carbon', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer', 'opus_writer']) assert.ok(s.$(`#modelSeg [data-model="${m}"]`).hidden, `${u} ${m}`);
     assert.ok([...s.d.querySelectorAll('.tt-about')].every((x) => x.hidden), u); assert.ok(!s.$('#app').classList.contains('notes-shut'), u);
     for (const x of ['olderpages', 'comparison']) assert.ok(s.$(`#sourceTabs [data-tab="${x}"]`).hidden, u);
   }
+  // The whole-dashboard link (28 Dec 2026): the same tabs in the same order and the same writers as the signed-in view, on the same page.
+  const mine = load('https://desk.test/', { feeds: [feed('2026-12-26', 'grok_writer'), ...FEEDS] }), seen = load('https://desk.test/?view=all&k=abcdefgh', { feeds: [feed('2026-12-26', 'grok_writer'), ...FEEDS], storage: { visitorName: 'Desk Reader', tradesDevice: 'd'.repeat(32) }, approved: true });
+  for (const x of [mine, seen]) await until(() => /Made-up opus_writer 2026-12-26/.test(x.feedText()), 'Opus 5.6 first');
+  const tabs = (x) => [...x.d.querySelectorAll('#mainTabs button, .subtabs button')].filter((b) => !b.hidden).map((b) => b.dataset.tab || b.dataset.group || b.id);
+  assert.deepEqual(tabs(seen), tabs(mine).filter((t) => t !== 'history')); assert.ok(tabs(mine).includes('history'));
+  assert.deepEqual(seen.seg(), mine.seg()); assert.deepEqual(seen.seg(), ['Opus 5.6', 'Carbon', 'Grok']);
+  assert.ok(seen.$('#signout').hidden); assert.ok(seen.calls.every((k) => /^dash_(share_all|all_access)$/.test(k)), 'every read goes through the link\'s own door');
   console.log('three pages view: all checks passed');
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });

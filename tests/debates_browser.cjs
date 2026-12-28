@@ -1,4 +1,4 @@
-// Themes tab (lasting debates, 27 Dec 2026): reasons with who gives them, latest views, longest held, owner only. Made-up rows.
+// Themes tab (lasting debates, 27 Dec 2026): reasons with who gives them, latest views, longest held. Made-up rows.
 // node tests/debates_browser.cjs [SCREENSHOT_DIR] [DATA_JSON]
 'use strict';
 const { chromium } = require('playwright');
@@ -84,11 +84,11 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
     }
     assert.deepEqual(errors, []);
   }
-  // The whole-dashboard link shows no such tab and never asks for the data, even when the tab is remembered.
+  // The whole-dashboard link shows the same tab (28 Dec 2026) and asks for it through its own door.
   const { p } = await page(1280, 900, 'https://desk.test/?view=all&k=' + 'k'.repeat(32), false);
-  await p.waitForSelector('#mainTabs [data-tab="grok"]', { state: 'visible' });
-  assert.equal(await p.isVisible('#mainTabs [data-tab="debates"]'), false);
-  assert.equal((await p.evaluate(() => window.__calls)).some((c) => /debates/.test(c)), false);
+  await p.waitForSelector('.db-theme');
+  assert.equal(await p.isVisible('#mainTabs [data-tab="debates"].active'), true);
+  assert.deepEqual((await p.evaluate(() => window.__calls)).filter((c) => /debates/.test(c)), ['dash_share_all:dash_debates']);
   await browser.close();
   console.log('debates tab ok');
 })().catch((e) => { console.error(e); process.exit(1); });

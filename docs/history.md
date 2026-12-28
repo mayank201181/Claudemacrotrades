@@ -12,6 +12,13 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+- **28 Dec 2026, the whole-dashboard link shows today's MacroDesk** (asked 19:26 SGT, a link for a friend's feedback; 19:29: "this is
+  opening an older version of MacroDesk, not the new version"). Each new page since 22 Dec was switched on for his sign-in only, one
+  exception at a time, so the link had stood still. Turned round: the link now follows the signed-in view by default (`ONE` in
+  `site/app.js`), and what stays his alone is a short named list. Migration 067, tested on a scratch Postgres as anon. The newest
+  pages of each writer, Themes and the Grok mails were searched for his own positions, mail and family: none; only his address and
+  links into his Gmail and Drive, which `dash.share_clean` takes out.
+
 - **27 Dec 2026, Movers scanner and today's chart** (asked 13:54 and 18:17 SGT; card tap 16:55 "Show it, with its record on
   top"). Codex built the scanner (C52, #1164, carried in #1174). The first record on our own closes read 61.8% against 50.7%,
   far above the 55.7% on public data. Counting the same cards from the next close cut it to 51.7% (3,126 of 6,047): many
