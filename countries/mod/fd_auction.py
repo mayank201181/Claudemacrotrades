@@ -35,7 +35,7 @@ def discover(body,row):
   if now not in links_:raise ValueError('Current JGB auction calendar missing')
   p['_next']=urljoin(row['url'],links_.get(then,links_[now]));return urljoin(row['url'],links_[now])
  if p['mode']=='tw':
-  return urljoin(row['url'],next(v for v,t in links(body) if re.search(r'Announcement of Government Bond and Treasury Bill Issuance in the',t,re.I)))
+  return urljoin(row['url'],next(v for v,t in links(body) if re.search(r'Announcement of Government Bonds? and Treasury Bills? Issuance in the',t,re.I)))
  raise ValueError('unknown calendar catalogue')
 def discover_second(body,row):
  p=row['params'];p['_current']=events(body,p['mode']);return p['_next']
@@ -58,12 +58,12 @@ def events(body,mode):
   return sorted(set(out))
  if mode=='tw':
   title=clean(body.decode(errors='replace'))
-  y=re.search(r'Quarter of FY(\d{4})',title,re.I)[1]
+  y=re.search(r'Quarter of FY\s*(\d{4})',title,re.I)[1]
   for r in rr:
    if not r or not re.search('auction date',r[0],re.I):continue
    for t in r[1:]:
-    m=re.search(r'(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d+)',t,re.I)
-    if m:out.append(dt.datetime.strptime(m[1]+' '+m[2]+' '+y,'%B %d %Y').date().isoformat())
+    m=re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d+)',t,re.I)
+    if m:out.append(dt.datetime.strptime(m[1]+' '+m[2]+' '+y,'%b %d %Y').date().isoformat())
   return sorted(set(out))
  for r in rr:
   if not r:continue
