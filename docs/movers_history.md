@@ -26,6 +26,24 @@ and horizon and counts only rows with a measurable σ, including rows below the 
 The [latest](movers/latest-390.png) and [selected](movers/selected-390.png) phone examples use
 synthetic observations. Reproduce them with `node tests/moves_browser.cjs - ../screens`.
 
+### FX quote times
+
+The cut stays at 17:00 New York. “Price from 14:00 New York” means the last active hourly bar
+ended at 14:00. It gives no execution time. “1d starts from” flags an old starting quote when
+that leg’s end is unflagged. Crosses and the dollar index name each affected leg, using the
+actual shared dates in the calculation. A direct cross used without those legs has no leg labels.
+
+History checks the original primary hours before any gaps are filled. Count the first observation
+of the FX session, a change from the preceding observed close, or a range within an hour.
+Identical flat bars, even after a gap, keep the earlier time. Flag a gap of two hours or more,
+including a prior evening in that session. The raw bar must agree with the retained close.
+Older dates without this evidence stay unlabelled.
+
+History passes the hour ends and a separate flag for a carried final hour to Seasonality in the
+same runner’s temporary directory. The run, build timestamp and series digest must match.
+Only affected rows gain `oldQuote` or `oldStart`, each mapping a dollar pair to a New York
+hour such as `14:00`. Files without these fields remain valid. No extra feed calls are made.
+
 ### Date files
 
 `seasonality/moves_dates.py` runs after the latest table, ranks, sheets and scanner. History uploads

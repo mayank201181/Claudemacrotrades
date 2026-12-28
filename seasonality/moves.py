@@ -1,7 +1,7 @@
 """Attention > Moves: how far each market moved over 1, 2, 5, 10 and 20 sessions, against its own recent moves.
 
 Owner's ask of 22 Dec 2026. Built inside the History job from the closes seasonality.build has already loaded, and
-published with the Seasonality files (seasonality-data/moves.json). Moves, dates and counts only, never a level.
+published with the Seasonality files (seasonality-data/moves.json). Moves, dates, quote times and counts only, never a level.
 
     base(h) = mean absolute h-session change over overlapping windows ending at or before the starting close
               (21 sessions for 1d/2d, 63 for 5d/10d, 126 for 20d, with 15/45/90 valid windows respectively)
@@ -37,6 +37,7 @@ from urllib.parse import quote
 
 import numpy as np
 
+from history.fx_quotes import old_hours
 from scripts.settlement import at_settlement
 
 from . import core, moves_extremes as extremes, moves_feeds as feeds, moves_swaps
@@ -299,6 +300,20 @@ def quarantined(meta):
     return {q["date"] for q in meta.get("quarantine") or () if q.get("action") == "quarantine"}
 
 
+def quote_notes(item, series, j):
+    """Use this tape's two actual endpoints, including a cross's shared start."""
+    hours = series.meta.get("_quote_hours")
+    if not hours:
+        return
+    end = str(series.d[j])
+    start = str(series.d[j-1]) if j and item["move"][0] is not None else None
+    for pair, times in hours.items():
+        if end in times:
+            item.setdefault("oldQuote", {})[pair] = times[end]
+        elif start in times:
+            item.setdefault("oldStart", {})[pair] = times[start]
+
+
 def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, doubt=(), older=None, other=None, basis="",
         captured=None):
     """One table row. doubt holds the dates on which another source disputes this market's close. older, other and basis
@@ -310,6 +325,7 @@ def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, d
                 behind=sessions_between(calendar, last, asof) if last < asof else 0,
                 move=[None if got.get(h) is None else round(got[h][0], 3) for h in HORIZONS],
                 sigma=[None if got.get(h) is None or got[h][1] is None else round(got[h][1], 2) for h in HORIZONS])
+    quote_notes(item, series, series.n - 1)
     if contract:
         item["contract"] = contract
     used = {str(last), *(str(series.d[i]) for i in starts.values())}
@@ -669,6 +685,7 @@ def long_histories(history):
 def build(index, rows, extra=None, swaps=moves_swaps.replace, *, archive=None):
     """(moves.json, what the next run needs from this one)."""
     asof = date.fromisoformat(index["asof"])
+    hours = old_hours(index)
     history = {m["id"]: (m, d, c) for m, d, c in rows}
     older = long_histories(history)
     captured = {} if archive is not None else None
@@ -686,8 +703,9 @@ def build(index, rows, extra=None, swaps=moves_swaps.replace, *, archive=None):
             print(f"Moves: the SET's earlier days did not load ({type(exc).__name__})")
     items = []
 
-    def add(meta, group, name, d, c, doubt):
-        s = core.Series(meta, d, c)
+    def add(meta, group, name, d, c, doubt, legs=()):
+        quotes = {pair: hours[pair] for pair in legs if hours.get(pair)}
+        s = core.Series(dict(meta, _quote_hours=quotes) if quotes else meta, d, c)
         if s.n >= 2:
             items.append(row(meta["id"], group, name, s, meta.get("calendar", ""), asof,
                              contract=meta.get("struck") or struck(name), loose=meta.get("cadence") == "print", doubt=doubt,
@@ -698,10 +716,10 @@ def build(index, rows, extra=None, swaps=moves_swaps.replace, *, archive=None):
         built = basket(history, powers) if powers else None
         if built:
             meta, d, c, doubt = built
-            add(dict(meta, id=sid), group, name, d, c, doubt)
+            add(dict(meta, id=sid), group, name, d, c, doubt, powers)
         elif sid in history:
             m, d, c = history[sid]
-            add(m, group, name, d, c, doubts(m))
+            add(m, group, name, d, c, doubts(m), (sid,) if sid in USD_PAIRS else ())
     for meta, name, d, c, doubt in slopes(history):
         add(meta, "Rates", name, d, c, doubt)
     more, missing, kept = extra(asof) if extra else outside_rows(asof, older=older, captured=captured)

@@ -26,6 +26,7 @@ from scripts.settlement import at_settlement
 from technicals import data, feeds, swap_feed, yield_feed
 from technicals.chart_archive import native_rows, private_dir
 from vol import cboe, source_bars
+from . import fx_quotes
 from .investing import WindowQueue
 from .replacements import local_comparisons
 
@@ -40,6 +41,7 @@ class Context:
     def __init__(self, specs, start, end, full):
         self.specs = {row["id"]: row for row in specs}
         self.fx_cuts = {}
+        self.quote_hours = {}
         self.fx_evidence = {}
         self.start, self.end, self.full = start, end, full
         self.now = pd.Timestamp.now(tz="UTC")
@@ -314,6 +316,7 @@ def _ny(ctx, sym, feed, start, end):
                     break
                 cut = earliest - 1
             hourly = feeds.duka_frame(sym, root)
+            fx_quotes.capture(ctx, sym, feed, start, end, hourly, stop)
         else:
             days = (ctx.now.date() - start).days
             if days <= 720:
@@ -342,6 +345,7 @@ def _ny(ctx, sym, feed, start, end):
                 except Exception:
                     pass  # No relaxation without an independent active quote.
             observed_for_cut = observed
+            fx_quotes.capture(ctx, sym, feed, start, end, observed, stop)
             if days <= 720 and lookback < start:
                 observed = observed.loc[pd.Timestamp(start - 4*DAY, tz="UTC"):]
             hourly = feeds.fill_quiet_hours(observed)
