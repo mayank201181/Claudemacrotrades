@@ -1,5 +1,5 @@
 """python -m pytest -q tests/test_desk_health.py (desk health watchdog, 13 Dec 2026)."""
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -244,3 +244,16 @@ def test_a_period_stamped_by_its_first_day_is_not_called_overdue(monkeypatch):
     assert late("2026-12-26T02:00:00+00:00", [row("end", "monthly", "2026-10-31")]) == ["US/end"]
     assert late("2027-01-25T02:00:00+00:00") == ["US/jobs"]
     assert late("2027-02-20T02:00:00+00:00") == ["US/jobs", "US/gdp"]
+
+
+def test_money_due_is_rerun_after_two_missed_editions():
+    now = datetime(2026, 12, 28, 2, 30, tzinfo=UTC)
+    doc = dict(built_at="2026-12-27T23:05:00Z", rows=[{}], sources=dict(tw=dict(state="ok"), jp=dict(state="carried")))
+    tab = h.flowcal_tab(doc, now)
+    assert (tab["status"], tab["repair"], tab["stale"]) == ("warn", None, ["jp carried"])
+    tab = h.flowcal_tab(doc, now + timedelta(hours=11))
+    assert (tab["status"], tab["repair"]) == ("fail", "flowcal.yml")
+    with pytest.raises(ValueError):
+        h.flowcal_tab(doc, now - timedelta(hours=4))
+    with pytest.raises(ValueError):
+        h.flowcal_tab({**doc, "rows": []}, now)
