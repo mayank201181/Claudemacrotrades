@@ -78,7 +78,7 @@ function load(page) {
   await until(() => /carbon again/.test(o.body()), 'back to the newest');
 
   // A page made once has no note.
-  o.press('antigravity_opus_writer');
+  $('#sourceTabs [data-tab="olderpages"]').click(); o.press('antigravity_opus_writer');
   await until(() => /antigravity morning/.test(o.body()), 'Antigravity + Opus');
   assert.equal($('#feedBody .rest-note'), null);
 
