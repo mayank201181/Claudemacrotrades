@@ -1,0 +1,21 @@
+{
+  "study": "C03",
+  "registered_utc": "2026-12-15T00:01:53Z",
+  "cutoff_utc": "2026-12-14T23:51:24Z",
+  "base": "eed500e1b9c5bb4d12012614fe01866e47274f96",
+  "c01": "c6cfd84df28b3c2a50497035727c343dff599985",
+  "c02": "bf10242f71adf091f915c10e1e787cf5e51f063e",
+  "event_types": 47,
+  "markets": 17,
+  "event_asset_pairs": 514,
+  "candidates": 82240,
+  "drift_family": 16448,
+  "seed": 20261127,
+  "draws": 1999,
+  "holdout_first_utc": "2022-01-01T00:00:00Z",
+  "sha256": {
+    "definitions.md": "5b2e25dc7ceca68899d4ae8fb46fa77940de01aa1940d78d15e020fdb74e5069",
+    "candidates.csv": "e8235fa264182a49d88035fff73ea22f3eb80af7bea54938a11f0cd87c814d70",
+    "code/design.py": "0d11cf6514cdebea30e4fb5af05ec4ed62d2b902950e9fe9141298e6495fafeb"
+  }
+}

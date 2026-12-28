@@ -1,0 +1,7 @@
+event,release_date,target,change_bp,market_priced_share,provider,published_utc,reviewed_utc,basis,url
+GB_BOE,2026-12-17,Bank_Rate,25,0.74,Reuters_LSEG,2026-12-14T05:11:22Z,2026-12-15T00:37:28Z,approximate,https://live.euronext.com/en/financial-news/goldman-sachs-expects-boe-hike-rates-week-hold-likely-2027
+GB_BOE,2026-12-17,Bank_Rate,25,0.80,Bloomberg,2026-12-14T05:00:00Z,2026-12-15T00:37:28Z,approximate,https://finance.yahoo.com/economy/policy/articles/bank-england-rhetoric-fuels-expectation-050000947.html
+GB_BOE,2026-12-17,Bank_Rate,25,0.81,Reuters,2026-12-14T12:19:25Z,2026-12-15T00:31:41Z,approximate,https://www.globalbankingandfinance.com/sterling-dips-bank-england-comes-focus/
+EA_ECB,2026-12-17,deposit_facility,25,0.96,Renta_4,2026-12-14T08:16:00Z,2026-12-15T00:37:28Z,reported,https://consejeros.es/en/markets/international/c/great-week-for-central-banks-the-market-expects-the-ecb-to-raise-rates-by-25-bps-to-2-75-with-a-96-probability/
+JP_BOJ,2026-12-18,short_rate,25,0.97,Deutsche_Bank,2026-12-14T12:28:44Z,2026-12-15T00:37:28Z,futures,https://www.fxstreet.com/news/japanese-yen-boj-hike-expectations-supported-by-data-deutsche-bank-202612141228
+GB_BOE,2026-12-17,Bank_Rate,25,0.86,Morningstar,2026-12-14T09:31:54Z,2026-12-15T01:30:37Z,approximate,https://global.morningstar.com/en-gb/economy/will-bank-england-raise-interest-rates-425-this-week

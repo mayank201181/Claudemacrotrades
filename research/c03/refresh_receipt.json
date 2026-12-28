@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-15T01:36:55Z",
+  "as_of": "2026-12-15T01:36:55Z",
+  "finished_utc": "2026-12-15T01:37:04Z",
+  "live_seconds": 6.35,
+  "offline_seconds": 2.516,
+  "live_event_count": 18,
+  "offline_event_count": 18,
+  "equal_events_excluding_feed_names": 18,
+  "differing_events": [],
+  "sha256": "2d2a8b5802227f7cb5f1346ed9d67f437811548a28aa0404d05668f9ddf5fc0f",
+  "input_hashes": {
+    "events.csv": "ab7f365eaf3c551650914ae726ff15ad7c2db65b84331ce91845bbb19c18ee1b",
+    "reaction_table.csv": "131ea952eb50ac3f23a42012ec290987d1fa81b3897a766601c4b36db5957a22",
+    "regime_snapshot.json": "71e6a19d6acc4e875bc787364a70ce89cfac49537564d2789c16fdd5e46897d4",
+    "series.csv": "4d39c65bf2d9ff34b977ba84b38d7b38b96af88c215eafc9a32b70828131fcf2"
+  },
+  "schema_sha256": "45f264b80712efcecba6995da01c71f6e6c9d466b8334328c9f22d36aea263b2"
+}

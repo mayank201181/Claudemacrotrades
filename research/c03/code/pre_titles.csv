@@ -1,0 +1,48 @@
+event,ccy,ff,investing,tradingeconomics,wallstreetcn,fx678
+US_CPI,USD,CPI m/m,CPI (MoM),inflation rate mom,美国CPI环比,美国CPI月率季调后(%)
+US_CORE_CPI,USD,Core CPI m/m,Core CPI (MoM),core inflation rate mom,美国核心CPI环比,美国核心CPI月率季调后(%)
+US_NFP,USD,Non-Farm Employment Change,Nonfarm Payrolls,non farm payrolls,美国非农就业人口变动(万人),美国非农就业人口变动季调后(万)
+US_CORE_PCE,USD,Core PCE Price Index m/m,Core PCE Price Index (MoM),core pce price index mom,美国核心PCE物价指数环比,美国核心PCE物价指数月率(%)
+US_RETAIL,USD,Retail Sales m/m,Retail Sales (MoM),retail sales mom,美国零售销售环比,美国零售销售月率(%)
+US_ISM,USD,ISM Manufacturing PMI,ISM Manufacturing PMI,ism manufacturing pmi,美国ISM制造业指数,美国ISM制造业PMI
+EA_HICP,EUR,CPI Flash Estimate y/y,CPI (YoY),inflation rate yoy flash,欧元区调和CPI同比初值,欧元区调和CPI年率-未季调初值(%)
+GB_CPI,GBP,CPI y/y,CPI (YoY),inflation rate yoy,英国CPI同比,
+GB_SERVICES,GBP,,,services inflation yoy,,
+GB_PAY,GBP,,Average Earnings ex Bonus,average earnings excl. bonus (3mo/yr),英国三个月不包括红利的平均工资同比,
+GB_UNEMP,GBP,Unemployment Rate,Unemployment Rate,unemployment rate,英国三个月ILO失业率,
+JP_TOKYO_CPI,JPY,Tokyo Core CPI y/y,Tokyo Core CPI (YoY),tokyo core cpi yoy,日本东京CPI(除生鲜食品)同比,日本东京核心CPI年率(%)
+JP_CPI,JPY,National Core CPI y/y,National Core CPI (YoY),core inflation rate yoy,日本CPI(除生鲜食品)同比,日本全国核心CPI年率(%)
+AU_CPI_M,AUD,CPI y/y,Monthly CPI Indicator|Monthly CPI Indicator (YoY),monthly cpi indicator|inflation rate yoy,澳大利亚CPI同比,
+AU_CPI_Q,AUD,CPI q/q,CPI (QoQ),inflation rate qoq|quarterly inflation rate qoq,澳大利亚季度CPI季环比,
+AU_EMP,AUD,Employment Change,Employment Change,employment change,澳大利亚就业人口变动(万人),
+AU_UNEMP,AUD,Unemployment Rate,Unemployment Rate,unemployment rate,澳大利亚失业率,
+NZ_CPI,NZD,CPI q/q,CPI (QoQ),inflation rate qoq,新西兰季度CPI季环比,
+NZ_UNEMP,NZD,Unemployment Rate,Unemployment Rate,unemployment rate,新西兰季度失业率,
+CA_CPI,CAD,CPI m/m,CPI (MoM),inflation rate mom,加拿大CPI环比,
+CA_EMP,CAD,Employment Change,Employment Change,employment change,加拿大就业人数变动(万人),
+KR_CPI,KRW,,CPI (YoY),inflation rate yoy,,
+KR_EXPORTS,KRW,,Exports (YoY),exports yoy,韩国出口同比,
+CN_CPI,CNY,CPI y/y,CPI (YoY),inflation rate yoy,中国CPI同比,中国CPI年率(%)
+CN_PPI,CNY,PPI y/y,PPI (YoY),ppi yoy,中国PPI同比,中国PPI年率(%)
+CN_PMI,CNY,Manufacturing PMI,Manufacturing PMI,nbs manufacturing pmi,中国官方制造业PMI,中国官方制造业PMI
+CN_TRADE,CNY,USD-Denominated Trade Balance,Trade Balance (USD),balance of trade,中国贸易帐(按美元计)(亿美元),
+IN_CPI,INR,,CPI (YoY),inflation rate yoy,,
+ID_CPI,IDR,,Inflation (YoY),inflation rate yoy,,
+PH_CPI,PHP,,CPI (YoY),inflation rate yoy,,
+TH_CPI,THB,,CPI (YoY),inflation rate yoy,,
+TW_EXPORTS,TWD,,Exports (YoY),exports yoy,,
+US_FED,USD,Federal Funds Rate,Fed Interest Rate Decision,fed interest rate decision,美国FOMC利率决策(上限)|美国美联储FOMC利率决策(上限),美国联邦基金利率目标上限(%)
+EA_ECB,EUR,Main Refinancing Rate,ECB Interest Rate Decision,ecb interest rate decision,欧元区欧洲央行主要再融资利率,欧元区欧洲央行主要再融资利率(%)
+GB_BOE,GBP,Official Bank Rate,BoE Interest Rate Decision,boe interest rate decision,英国央行政策利率,
+JP_BOJ,JPY,BOJ Policy Rate,BoJ Interest Rate Decision,boj interest rate decision,日本央行目标利率（上限）,
+AU_RBA,AUD,Cash Rate,RBA Interest Rate Decision,rba interest rate decision,澳大利亚政策利率,
+NZ_RBNZ,NZD,Official Cash Rate,RBNZ Interest Rate Decision,rbnz interest rate decision,新西兰官方现金利率,
+CA_BOC,CAD,Overnight Rate,BoC Interest Rate Decision,boc interest rate decision,加拿大央行政策利率,
+CH_SNB,CHF,SNB Policy Rate,SNB Interest Rate Decision,snb interest rate decision,,
+NO_NORGES,NOK,,Interest Rate Decision,interest rate decision,,
+SE_RIKS,SEK,,Interest Rate Decision,interest rate decision,,
+KR_BOK,KRW,,Interest Rate Decision,interest rate decision,韩国央行7天回购利率,
+IN_RBI,INR,,Interest Rate Decision,rbi interest rate decision,印度央行回购利率,
+ID_BI,IDR,,Interest Rate Decision,interest rate decision,,
+PH_BSP,PHP,,Interest Rate Decision,interest rate decision,,
+TH_BOT,THB,,Interest Rate Decision,interest rate decision,,
