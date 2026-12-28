@@ -63,15 +63,17 @@
   const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
     : (['history', 'themestest'].includes(lastTab) ? null : lastTab === 'next48' ? 'attention' : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
-  // Three pages on Themes since 26 Dec 2026 (his words, 25 Dec): Hybrid (Antigravity + Opus), Carbon, Opus 5.6 alone. The
-  // older pages and the Comparison are sub-tabs of Sources (17:45 the same day). Trades and Questions keep Fable, Opus and
-  // Gemini, so the signed-in view keeps the choices apart. Share links keep their one switch.
-  const DAILY = ['antigravity_opus_writer', 'carbon'], BOOKS = ['fable', 'opus', 'gemini'];
+  // The pages on News: Hybrid (Antigravity + Opus) and Carbon since 26 Dec 2026, and from 28 Dec Grok in the place of Opus
+  // 5.6 alone (his words that day), with Codex beside it for the comparison; both write from Hybrid's notes, and each
+  // button waits for its first page. The older pages, Opus alone among them, and the Comparison are sub-tabs of Sources.
+  // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. Share links keep
+  // their one switch.
+  const TRIAL = ['grok_writer', 'codex_writer'], DAILY = ['antigravity_opus_writer', 'carbon', ...TRIAL], OLDER = ['fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
   // A new visit opens Hybrid; a reload of the same visit stays on the page he was reading.
   const visit = (v) => { try { return v ? sessionStorage.setItem('page', v) : sessionStorage.getItem('page'); } catch { return null; } };
-  if (!SHARE) { state.page = [...DAILY, 'opus'].includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', ['fable', 'gemini'], 'fable'); state.book = picked('model', BOOKS, 'fable'); }
+  if (!SHARE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
   else if (PAGE_TABS.includes(state.tab) || state.tab === 'debates') state.tab = 'themes';
   const onThemes = () => PAGE_TABS.includes(state.tab), ownThemes = () => !SHARE && onThemes();
   const pageModel = () => state.tab === 'olderpages' ? state.old : state.tab === 'comparison' ? 'compare' : state.page;
@@ -488,11 +490,9 @@
   // model has neither page nor edition at 10:00, every tab says which: a scheduled task can die without sending anything
   // (8 to 10 Nov 2026).
   const NOT_DUE = new Set(['fable 2026-12-23']); // a run left out on purpose is no alarm (owner's choice, 23 Dec: Opus only)
-  // His words: nothing on Fable any more (24 Dec 2026, 09:12); Opus on its own rests from Sat 26 to Wed 30 Dec and runs
-  // again on Thu 31 Dec (25 Dec, 11:03).
-  const ENDED = { fable: '2026-12-24' }, PAUSED = { opus: { from: '2026-12-26', to: '2026-12-30', next: '2026-12-31' } };
-  const resting = (m, d) => (PAUSED[m] && d >= PAUSED[m].from && d <= PAUSED[m].to ? PAUSED[m] : null);
-  const notDue = (m, d) => NOT_DUE.has(`${m} ${d}`) || !!(ENDED[m] && d > ENDED[m]) || !!resting(m, d);
+  // His words: nothing on Fable any more (24 Dec 2026, 09:12); the page of Opus on its own "we can let go" (28 Dec, 09:55).
+  const ENDED = { fable: '2026-12-24', opus: '2026-12-25' };
+  const notDue = (m, d) => NOT_DUE.has(`${m} ${d}`) || !!(ENDED[m] && d > ENDED[m]);
   function digestAlert(index, nowMs) {
     const sgt = new Date(nowMs + 8 * 3600000);
     const today = sgt.toISOString().slice(0, 10);
@@ -659,12 +659,12 @@
     document.querySelectorAll('#modelSeg button').forEach((b) => {
       const m = b.dataset.model;
       if (SHARE) { if (DAILY.includes(m)) b.hidden = true; return; }
-      b.hidden = older ? !['fable', 'gemini'].includes(m) : own ? !(m === 'opus' || DAILY.includes(m)) : DAILY.includes(m);
+      b.hidden = older ? !OLDER.includes(m) : own ? !DAILY.includes(m) || (TRIAL.includes(m) && !newestPage(m)) : DAILY.includes(m);
       const name = b.querySelector('span'), last = own && !older ? lastPage(m) : '';
       if (m === 'opus') name.textContent = own ? 'Opus 5.6 high' : 'Opus 5.6';
       if (m === 'gemini') name.textContent = older ? 'Others' : 'Gemini';
       b.querySelector('small').textContent = m === DAILY[0] ? `(antigravity + opus)${last && ` ${last}`}`
-        : older ? { fable: 'to 24 Dec', gemini: 'Neon, Gemini + Opus and more, to 25 Dec' }[m] || '' : last;
+        : older ? { fable: 'to 24 Dec', opus: 'to 25 Dec', gemini: 'Neon, Gemini + Opus and more, to 25 Dec' }[m] || '' : last;
     });
     if (dayPages.model !== state.model) dayPages = { model: state.model, shown: '' };
     // What is not a theme waits behind one button (his ask, 25 Dec 2026, 17:45). It carries ⚠ when a page is late.
@@ -919,7 +919,7 @@
     if (ownThemes() && DAILY.includes(state.model)) return 'takeaways';
     return null;
   }
-  // On the signed-in Themes tab Antigravity + Opus and Carbon have a button each, so each shows its own days only and the
+  // On the signed-in News tab every daily page has a button of its own, so each shows its own days only and the
   // older pages (Neon, Gemini + Opus and the rest) show without them. Everywhere else a feed shows all its sources.
   const feedView = (family) => family === 'takeaways' && ownThemes() ? `${family}/${state.model}` : family;
   const inView = (family) => {
@@ -929,7 +929,7 @@
   };
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon', antigravity: 'Antigravity',
-    antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', gemini_opus_writer: 'Gemini + Opus' };
+    antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', grok_writer: 'Grok', codex_writer: 'Codex', gemini_opus_writer: 'Gemini + Opus' };
   const feedState = {};
 
   // Active editions only. STATUS.md schedule, items 32/50/72, docs/input_map.md
@@ -942,7 +942,7 @@
     substack: { gemini: {}, chatgpt: {} },
     // Carbon alone since 25 Dec 2026 (owner's words, 09:22 SGT): Neon and Pipeline Neon are paused, item 136. It starts at 08:00 since 24 Dec.
     // Antigravity + Opus is due with the Opus page's clock: by 09:30, at the latest 10:00 (item 140).
-    takeaways: { carbon: { start: '08:00' }, antigravity_opus_writer: { target: '09:30', limit: '10:00' } },
+    takeaways: { carbon: { start: '08:00' }, antigravity_opus_writer: { target: '09:30', limit: '10:00' }, grok_writer: {}, codex_writer: {} },
     deepdive: { opus: {} },
   };
   const scheduled = (d, plan) => !plan.weekdays || ![0, 6].includes(new Date(d).getUTCDay());
@@ -977,7 +977,7 @@
     const plan = editions[family][src], today = d10(sgtTime(asAt)), now = mins(sgtTime(asAt).slice(11, 16));
     let due = today;
     while (!scheduled(due, plan)) due = shiftDay(due, 1);
-    const rest = family === 'digest' && resting(src, today), over = family === 'digest' && ENDED[src] && today > ENDED[src];
+    const over = family === 'digest' && ENDED[src] && today > ENDED[src];
     let prev = shiftDay(due, -1);
     while (!scheduled(prev, plan)) prev = shiftDay(prev, -1);
     const days = indexed?.filter(d => scheduled(d, plan));
@@ -1003,7 +1003,6 @@
       status = !history.has(latest) ? 'indexed' : missing ? 'unreadable'
         : last.content ? 'accepted' : ['substack', 'takeaways'].includes(family) ? 'filtered' : 'unreadable';
     } else if (over) status = `stopped, last run ${ENDED[src]}`;
-    else if (rest) status = `paused to ${rest.to}`;
     else if (today < due || (deadline != null && now < deadline) || (plan.start && now < mins(plan.start))) status = 'not due';
     else if (deadline != null && now > deadline) status = 'delayed';
     else if (deadline != null) status = 'due';
@@ -1016,7 +1015,7 @@
       : `usual ${field === 'parsed' ? 'parse' : 'send'} ${clockOf(usual)} · ${delta == null ? 'delay unknown'
         : (received ? '' : 'now ') + (delta > 0 ? '+' : '') + delta + ' min'} · median n=${n} (${prior.at(-1).d} to ${prior[0].d})`;
     return `<span class="edition" data-edition="${src}"><b class="${/delayed|unreadable/.test(status) ? 'ti-lag' : ''}">${esc(SOURCE_NAME[src])} · ${status}</b>
-      <br>${over ? 'No further run planned' : `Expected ${rest ? rest.next : due} · ${clock}`}${gap}
+      <br>${over ? 'No further run planned' : `Expected ${due} · ${clock}`}${gap}
       <br>Last accepted (parse) ${last?.parsed ? sgtTime(last.parsed) : 'unknown'}${last?.sent ? ' · sent ' + sgtTime(last.sent) : ''}
       ${latest ? ' · edition ' + latest + (missing && !received ? ' unreadable' : '') : ' · no verified edition'}
       <br>${timing}</span>`;
@@ -1336,12 +1335,6 @@
     const d = newestPage(m);
     return d && d < sgtToday() ? `last ${shortDay(d)}` : '';
   }
-  // Above an Opus page that is not today's: which day it is, and while his pause lasts, when the next one comes.
-  function restNote() {
-    const d = newestPage('opus'), today = sgtToday(), rest = resting('opus', today);
-    if (!ownThemes() || state.model !== 'opus' || !d || d >= today) return '';
-    return `<p class="note rest-note">Last page of Opus 5.6 on its own: <b>${esc(dayLabel(d))}</b>.${rest ? ` It is paused from ${esc(shortDay(rest.from))} to ${esc(shortDay(rest.to))}; the next one is due on ${esc(shortDay(rest.next))}.` : ' There is none for today yet.'}</p>`;
-  }
   // Max first, as the database sends them; the effort he chose last when that day has it.
   const pagesOn = (m, d) => pageList.filter((x) => x.model === m && x.d === d);
   const pageOn = (m, d) => { const all = pagesOn(m, d); return all.find((x) => x.effort === effort) || all[0]; };
@@ -1386,7 +1379,7 @@
     const showPage = page && (!both || (layout || (state.date < PAGES_FROM ? 'old' : 'new')) === 'new');
     const views = [...pagesOn(state.model, state.date).map((x) => [x.effort || 'new', EFFORTS[x.effort] || 'New layout', showPage && x === page]),
       ...(both ? [['old', 'As emailed', !showPage]] : [])];
-    const layouts = restNote() + (views.length > 1 ? `<div class="seg tt-layout" role="group" aria-label="Version">${views.map(([x, nm, on]) =>
+    const layouts = (views.length > 1 ? `<div class="seg tt-layout" role="group" aria-label="Version">${views.map(([x, nm, on]) =>
       `<button type="button" data-layout="${x}" class="${on ? 'active' : ''}" aria-pressed="${on}">${nm}</button>`).join('')}</div>` : '');
     const bindLayouts = () => document.querySelectorAll('#themesBody [data-layout]').forEach((b) => { b.onclick = () => {
       const x = b.dataset.layout;
@@ -3152,7 +3145,7 @@
     tab: () => state.tab, sourceName: (s) => SOURCE_NAME[s] || s,
     tabs: () => [...document.querySelectorAll(TAB_BUTTONS)].filter((b) => b.dataset.tab && !b.hidden).map((b) => ({ id: b.dataset.tab, name: buttonName(b) })),
     tabName: (id) => { const b = tabButton(id); return b ? buttonName(b) : 'This page'; },
-    // The three pages on Themes: each day once, as its button opens it.
+    // The daily pages and the old ones of Opus alone: each day once, as its button opens it.
     pages: () => [...DAILY.flatMap((m) => (feedIndex || []).filter((x) => markDay(x?.d) && Array.isArray(x.sources) && x.sources.includes(m)).map((x) => ({ m, d: x.d }))),
       ...[...new Set(pageList.filter((x) => x.model === 'opus').map((x) => x.d))].map((d) => ({ m: 'opus', d }))],
     pageHtml: async ({ m, d }) => {
@@ -3167,10 +3160,10 @@
       return { name: SOURCE_NAME[m], at: rows[0]?.sent_at, html: rows[0] ? geminiThemes(rows[0], false, 0) : '' };
     },
     goPage: ({ m, d }) => {
-      state.page = m; visit(m); state.date = d; shownModel = m;
-      if (m === 'opus') layout = 'new';
-      else { const fs = (feedState[`takeaways/${m}`] ||= { index: null, date: null, source: null, rows: {} }); fs.date = d; dayPages = { model: m, shown: '' }; }
-      goTab('themes');
+      if (m === 'opus') { state.old = m; store('older', m); layout = 'new'; } else { state.page = m; visit(m); }
+      state.date = d; shownModel = m;
+      if (m !== 'opus') { const fs = (feedState[`takeaways/${m}`] ||= { index: null, date: null, source: null, rows: {} }); fs.date = d; dayPages = { model: m, shown: '' }; }
+      goTab(m === 'opus' ? 'olderpages' : 'themes');
     },
     goFeed: (family, d, source) => {
       const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });

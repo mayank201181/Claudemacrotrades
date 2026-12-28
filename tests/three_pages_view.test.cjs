@@ -1,4 +1,5 @@
-// Themes shows three daily pages since 26 Dec 2026 (owner's words, 25 Dec): Hybrid (Antigravity + Opus), Carbon, Opus 5.6.
+// News shows a button per daily page: Hybrid (Antigravity + Opus), Carbon and, from their first page, Grok and Codex (owner's
+// words, 28 Dec 2026). Opus alone moved to the older pages that day.
 // The older pages and the Comparison are sub-tabs of Sources. Made-up rows only; no page text here.
 // Run: cd tests && npm ci && node three_pages_view.test.cjs
 const assert = require('node:assert/strict');
@@ -43,7 +44,7 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   // Saturday 26 Dec, 10:30: today's Antigravity + Opus page opens by itself; Opus alone names the day of its last page.
   const o = load('https://desk.test/', { storage: { model: 'fable' } }), { $ } = o;
   await until(() => /Made-up antigravity_opus_writer 2026-12-26/.test(o.feedText()), 'Antigravity + Opus');
-  assert.deepEqual(o.seg(), ['Hybrid (antigravity + opus)', 'Carbon', 'Opus 5.6 high last Fri 25 Dec']);
+  assert.deepEqual(o.seg(), ['Hybrid (antigravity + opus)', 'Carbon'], 'Grok and Codex wait for their first page');
   assert.equal($('#freshness').textContent, '', 'no book line on Themes');
   // Delivery times and the rest of the small text wait behind one button.
   const about = $('#view-feed .tt-about');
@@ -59,21 +60,18 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   await until(() => /Made-up carbon 2026-12-26/.test(o.feedText()), 'Carbon');
   assert.deepEqual(o.days('#feedDate'), ['2026-12-26', '2026-12-25', '2026-12-24']);
 
-  // Opus alone: its last page, with the day, the pause and the next run said above it.
-  o.press('opus');
-  await until(() => /Page of opus, 2026-12-25/.test($('#themesBody').textContent), 'last Opus page');
-  assert.match($('#themesBody .rest-note').textContent, /Last page of Opus 5\.6 on its own: Fri,? 25 Dec\. It is paused from Sat 26 Dec to Wed 30 Dec; the next one is due on Thu 31 Dec\./);
-  assert.match($('#digestMeta').textContent, /paused to 2026-12-30[\s\S]*Expected 2026-12-31/);
-
-  // The other pages of 25 Dec, and Fable's, under Sources.
+  // Opus alone, the other pages of 25 Dec, and Fable's, under Sources.
   const older = (m) => { $('#sourceTabs [data-tab="olderpages"]').click(); o.press(m); };
+  older('opus');
+  await until(() => /Page of opus, 2026-12-25/.test($('#themesBody').textContent), 'last Opus page');
+  assert.match($('#digestMeta').textContent, /stopped, last run 2026-12-25[\s\S]*No further run planned/);
   older('gemini');
   await until(() => /Made-up antigravity_neon 2026-12-25|Made-up neon 2026-12-25|Made-up gemini_opus_writer 2026-12-25/.test(o.feedText()), 'other pages');
   assert.deepEqual([...o.d.querySelectorAll('#sourceSeg button')].map((b) => b.dataset.src).sort(), ['antigravity_neon', 'gemini_opus_writer', 'neon']);
   assert.deepEqual(o.days('#feedDate'), ['2026-12-25', '2026-12-24'], 'no day that only has the daily pages');
   o.d.querySelector('#sourceSeg [data-src="gemini_opus_writer"]').click();
   await until(() => /Made-up gemini_opus_writer 2026-12-25/.test(o.feedText()), 'Gemini + Opus');
-  assert.deepEqual(o.seg(), ['Fable 5.2 to 24 Dec', 'Others Neon, Gemini + Opus and more, to 25 Dec']);
+  assert.deepEqual(o.seg(), ['Fable 5.2 to 24 Dec', 'Opus 5.6 high to 25 Dec', 'Others Neon, Gemini + Opus and more, to 25 Dec']);
   older('fable');
   await until(() => /Page of fable, 2026-12-24/.test($('#themesBody').textContent), 'Fable page');
   assert.ok($('#mainTabs [data-group="sources"]').classList.contains('active'));
@@ -94,10 +92,15 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   $('#mainTabs [data-group="sources"]').click(); $('#sourceTabs [data-tab="questions"]').click(); o.press('gemini');
   await until(() => o.d.querySelectorAll('#sourceSeg button').length === 2, 'both sources of the day on Questions');
 
-  // 25 Dec itself: Opus has its page of the day, so no date on the button and no note.
-  const t = load('https://desk.test/', { storage: { page: 'opus' }, now: '2026-12-25T06:00:00Z', feeds: FEEDS.filter((x) => x.d < '2026-12-26') });
-  await until(() => /Page of opus, 2026-12-25/.test(t.$('#themesBody').textContent), 'page of the day');
-  assert.equal(t.seg()[2], 'Opus 5.6 high'); assert.equal(t.$('.rest-note'), null); assert.equal(t.$('#alertBar').hidden, true);
+  // Grok and Codex: a button each from the first page on, with the day once it is not today's.
+  const g = load('https://desk.test/', { feeds: [feed('2026-12-26', 'grok_writer'), feed('2026-12-25', 'codex_writer'), ...FEEDS] });
+  await until(() => /Made-up antigravity_opus_writer 2026-12-26/.test(g.feedText()), 'Hybrid still opens first');
+  assert.deepEqual(g.seg(), ['Hybrid (antigravity + opus)', 'Carbon', 'Grok', 'Codex last Fri 25 Dec']);
+  g.press('grok_writer');
+  await until(() => /Made-up grok_writer 2026-12-26/.test(g.feedText()), 'Grok');
+  assert.deepEqual(g.days('#feedDate'), ['2026-12-26']); assert.match(g.$('#feedMeta').textContent, /Grok · (indexed|accepted)/);
+  g.press('codex_writer');
+  await until(() => /Made-up codex_writer 2026-12-25/.test(g.feedText()), 'Codex');
 
   // From 10:00 a missing Antigravity + Opus page is said; before that, or with an unreadable list, nothing is.
   const gone = FEEDS.filter((x) => x.d < '2026-12-26');
@@ -109,15 +112,15 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   await until(() => /Made-up antigravity/.test(early.feedText()), 'early'); assert.equal(early.$('#alertBar').hidden, true);
   const down = load('https://desk.test/', { fail: 'dash_feed_index' });
   await until(() => down.$('#retry-feed'), 'a retry'); assert.equal(down.$('#alertBar').hidden, true);
-  // The day the pause is over, a missing Opus page counts again.
+  // Opus alone has ended, so no later day misses it.
   const back = load('https://desk.test/', { now: '2026-12-31T02:30:00Z', feeds: [feed('2026-12-31', 'antigravity_opus_writer'), ...FEEDS] });
-  await until(() => /2026-12-31/.test(back.feedText()), 'Thu 31 Dec'); assert.match(back.$('#alertBar').textContent, /^No Opus Macro Takeaways for Thu,? 31 Dec/);
+  await until(() => /2026-12-31/.test(back.feedText()), 'Thu 31 Dec'); assert.equal(back.$('#alertBar').hidden, true);
 
   // Share links keep their switch and never show the new buttons, whatever is saved.
   for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=all&k=abc', 'https://desk.test/?view=trades&k=abc']) {
     const s = load(u, { storage: { page: 'carbon', model: 'carbon', tab: 'olderpages', visitorName: 'Desk Reader' } });
     await new Promise((r) => setTimeout(r, 60));
-    for (const m of ['antigravity_opus_writer', 'carbon']) assert.ok(s.$(`#modelSeg [data-model="${m}"]`).hidden, `${u} ${m}`);
+    for (const m of ['antigravity_opus_writer', 'carbon', 'grok_writer', 'codex_writer']) assert.ok(s.$(`#modelSeg [data-model="${m}"]`).hidden, `${u} ${m}`);
     assert.ok([...s.d.querySelectorAll('.tt-about')].every((x) => x.hidden), u); assert.ok(!s.$('#app').classList.contains('notes-shut'), u);
     for (const x of ['olderpages', 'comparison']) assert.ok(s.$(`#sourceTabs [data-tab="${x}"]`).hidden, u);
   }
