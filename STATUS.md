@@ -465,6 +465,11 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    56 ours, 3 Podwise). Not decided: when to drop Podwise (after a clean week, his call). Drive gains about
    18 files (about 45 MB) a day under fixed titles; threads cannot trash files, so old copies pile up until a
    clean-up he approves.
+   **28 Dec 2026 (PR #1226): busy channels no longer lose videos.** YouTube's feed holds a channel's newest 15, so on 23
+   and 24 Dec about 70 Shorts and 40 regular videos a day were never listed (Al Jazeera, Reuters, CNA, NDTV Profit,
+   Arirang). A full feed is now followed by the channel's regular videos and Shorts apart, and by Supadata's list where
+   those are full too; before, only market channels got that list. About 16,000 of the plan's 30,000 credits a month.
+   Live streams beyond the newest 15 are left out on purpose (parliament and court feeds). First run: 29 Dec 04:20 SGT.
 1a. **Scheduled-task prompt audit (13 Nov).** All 27 recurring tasks and 2 one-shots read; `dash.rules` matches the
    table above. Owner said yes to fixes 2 to 5 and 7 the same day. Done 13 Nov: the Opus Podcast digest gets the
    Podwise key with `get_trigger trig_0194QEVwffX6ozu7t2WvhJmz`, no longer by a name search of the full task list
