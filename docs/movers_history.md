@@ -1,8 +1,75 @@
 # Movers · How rare was the move, and what followed?
 
-Select 1Y, 2Y, 5Y, 10Y, 20Y or Max above Movers. The visit starts at 10Y.
+In Last market update, select 1Y, 2Y, 5Y, 10Y, 20Y or Max above Movers. The visit starts at 10Y.
 Open a cell for both tables. Bands from ±3σ or ±3 size steps open dates, newest first, 60 at a time.
 Each date pairs move and σ. Signed-in readers can open History charts. The current move opens its own chart from the “Today” label in any band, and leads the opened list (not counted, no next moves yet). Share links never request private bars.
+
+## Comparing the same day
+
+**Last market update** opens on each visit. It uses each market’s latest close. The scanner,
+search and health checks always use this edition. **Selected date** opens on the newest listed date.
+Pick another day to compare only markets that actually closed that day. Expand the number left out to
+see their names by group. Coverage counts every row of this edition’s table, including FX crosses.
+The All button still excludes crosses. The moved count in this view uses the selected group, direction
+and horizon and counts only rows with a measurable σ, including rows below the top 30.
+
+- A refresh keeps the date and filters. If the date has left the list, the page announces the switch
+  to the newest date. Staleness refers to the edition, independently of the day selected.
+- A local holiday can put the preceding close further back than the previous weekday.
+  “1d from Tue 22 Dec” gives the actual start. A missing scheduled close still leaves a gap.
+- Corrections to earlier closes are included. This is a calculation through a given date using
+  the edition’s market list and corrected observations. It does not reconstruct the original release.
+- The selected sheet shows that date’s move, σ and percentile. Its horizon and lookback controls
+  work without downloading the latest sheet. Bands, follow-through tables and charts are omitted
+  because they could include observations made after that date.
+
+The [latest](movers/latest-390.png) and [selected](movers/selected-390.png) phone examples use
+synthetic observations. Reproduce them with `node tests/moves_browser.cjs - ../screens`.
+
+### Date files
+
+`seasonality/moves_dates.py` runs after the latest table, ranks, sheets and scanner. History uploads
+the entire Seasonality directory and the publisher replaces the data branch from that artifact.
+Every build regenerates up to 60 dates, newest first. Keep weekdays with any closes, even a thin
+holiday. Saturday or Sunday needs at least 10% of the edition and at least two markets. This keeps
+the 13 weekday closes for 25 Dec 2026 selectable and excludes the single Sunday print on 27 Dec.
+
+The page fetches `moves_dates.json` only on request, then `moves_dates/YYYY-MM-DD.json` for the
+chosen day. Both v1 files must match `asof` and `built_at` in `moves.json`. A day contains market IDs,
+five moves, five sigmas, five sets of six ranks, history starts and applicable row notes. The ID maps
+to the edition’s name, group and unit. A change from percentage to points can require a different
+unit at an earlier cut. No prices, volumes or private source fields are serialized. A missing,
+damaged or mismatched file leaves Last market update usable. Limits are 180 KB per date,
+9 MB for the supplement and 90 seconds for calculations. The index is written last.
+
+Use the captured winning series for the measured move and its base. Replay the earlier source overlap
+and any front-month join through the chosen close. Rank against eligible ends strictly before it,
+using calendar anniversaries and the same unrounded tie rule as the latest sheet. Only disputes
+on the selected endpoints appear on that row. Disputed endpoints are excluded from the historical
+sample and base, and an affected move has no percentile. The edition’s final reading and ranks
+are copied exactly whenever that market’s last close is selected.
+
+Commodity futures repeat the five-session volume comparison on the listed deliveries available
+to this build. One named delivery supplies every move and base on the row. Prefer contracts with
+at least 22 observations and flag a shorter history if none qualify. Expired deliveries may have
+disappeared from the feed, so the winner can differ from a past edition. The roll-adjusted front
+is used only for historical comparisons. A long archive for one delivery cannot extend another.
+Eurex and Australian bond futures use stored settlement changes. The latest delivery name is
+not projected backwards.
+
+`_privacy_blocks` reserves the most recent 90 close dates across the history and available deliveries
+before encoding events. All five horizons, including forward moves on the sheet, respect the same
+cuts. A window crossing a cut loses its move, σ and ranks. Its close still counts. Short tapes can
+therefore have gaps even in a full set of dates. The latest public windows stay intact. Reserve
+space for a late close on eligible rows. On 24 Dec 2026 the published histories for Hong Kong 2Y,
+Indonesia 2Y/5Y/10Y/30Y, and Philippines and Thailand 2Y/5Y/10Y started on 10 Dec and ended
+on 23 Dec, at most ten weekdays each. Actual coverage depends on the private inputs.
+
+`moves_late.py` reissues the index and date files after Eurex or Japan posts. Replace the affected
+day, including a settlement that displaces a fixing under a different ID. Keep only matching ranks.
+Earlier rows for a changed market keep their original source and say “Before late settlement”.
+A late date can add a file, so the settlement script stages new dated files too. A failed update
+invalidates the optional index.
 
 ## Reading the table
 
