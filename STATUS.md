@@ -4241,6 +4241,12 @@ a compliance view). Details in `docs/history.md`.
       edition of 9 Dec is stored without themes for another reason (its layout), not looked into.
     - KEEP: `site/style.css.append` (a test reads it) and the 453 merged branches (live stubs load code from fixed commits).
     - Proposed, not started: this file back to about 200 lines (plan in `research/c53/completeness.md`, PR #1186).
+156. **YouTube videos without captions (28 Dec 2026 SGT, his ask, thread "Test Gemini for YouTube transcripts").** Test only,
+     nothing live changed. The Gemini app (Carbon) really listens: right words on three videos without captions and "no
+     speech" on two silent ones. 28 of 75 videos listed without captions at 04:20 on 24 to 27 Dec had them by 28 Dec.
+     Supadata's own listening (`mode=generate`, 2 credits a minute) works, but garbled one mixed Chinese and English video.
+     OPEN, his card of 28 Dec: from Wed 30 Dec 22:00, ask a second time for late captions, then let Gemini listen to the
+     rest.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
