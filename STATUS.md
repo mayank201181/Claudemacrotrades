@@ -4231,7 +4231,11 @@ a compliance view). Details in `docs/history.md`.
     next_and_levels.py`; Hybrid and Carbon from Mon 28 Dec.
     OPEN: compare Monday's two pages with Grok's morning mail; look at the first real mail with charts; one sentence in Carbon on how to read Grok's mails, to be put to him with Monday's
     page; from Tue 29 Dec the single Grok mails read from `dash.feeds` (audit thread's `build_inputs.py`).
-
+    MONDAY 28 DEC CHECKED (10:41 page, 11:10 SGT): order, joined-up items and the seven post charts work on the page (desktop
+    and 390 px) and as attached pictures in the Hybrid mail. Gaps: Hybrid printed no option strike (the strikes sit in pack
+    section D, the text sends the writer only to K2; repair asked of the Antigravity thread); Carbon printed the day's
+    totals beside single strikes (its thread told); about 25 of Sunday's 56 main stories are on neither page, readable
+    only under the earlier date, no change proposed. Next check Tue 29 Dec 09:55 SGT: strikes, Carbon's first mail charts.
 154. **People who write on X, in the Themes tab (27 Dec 2026 SGT, his ask 10:50 SGT, thread "Bring X voices into Themes").** No
      repo code. (1) Andy Constan (@dampedspring) and Victor Haghani (@ElmWealth) are now in Interesting Finds (own heading) and
      in Network Pulse B at grok.com. (2) Grok read three months of posts for all 16 themes: 110 views of 72 people and houses,
