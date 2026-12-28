@@ -157,9 +157,22 @@
   const SHARE_RPC = SHARE === 'trades' ? { dash_trades: 'dash_share_trades' }
     : { dash_index: 'dash_share_index', dash_digest: 'dash_share_digest', dash_feed_index: 'dash_share_feed_index', dash_feed: 'dash_share_feed' };
   let tradesDevice = '';
+  // An approval of the whole-dashboard link lasts 15 days (migration 068) and can be revoked. On a page still open then, a read that
+  // is refused brings back the code page and waits for it. Not on a tab nobody looks at: each request mails the owner a code.
+  let opened = false, asking = null;
+  const allRpc = async (fn, args) => {
+    const read = () => sb.rpc('dash_share_all', { p_k: shareKey, p_device: tradesDevice, p_fn: fn, p_args: args || {} });
+    let r = await read();
+    if (r.error?.message === 'not authorised' && opened && !document.hidden) {
+      asking = asking || tradesGate().catch(() => false).then((ok) => { opened = ok; if (ok) $('#app').hidden = false; asking = null; return ok; });
+      if (await asking) r = await read();
+    }
+    if (r.error) throw r.error;
+    return r.data;
+  };
   const rpc = async (fn, args) => {
     if (ANALOGS) throw new Error('No dashboard reads on this view');
-    if (ALL) { const { data, error } = await sb.rpc('dash_share_all', { p_k: shareKey, p_device: tradesDevice, p_fn: fn, p_args: args || {} }); if (error) throw error; return data; }
+    if (ALL) return allRpc(fn, args);
     if (SHARE) { if (!SHARE_RPC[fn]) throw new Error('not shared'); fn = SHARE_RPC[fn]; args = { p_k: TH ? `${shareKey}.${tradesDevice}` : shareKey, ...(SHARE === 'trades' ? { p_device: tradesDevice } : {}), ...(args || {}) }; }
     const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data;
   };
@@ -357,6 +370,8 @@
     }
     if (st === 'pending') {
       $('#app').hidden = true; $('#codeGate').hidden = false;
+      $('#visitorCode').value = ''; $('#codeMsg').textContent = '';
+      if (ALL || ANALOGS) $('#codeLasts').textContent = 'It opens the page on this device for 15 days.';
       setTimeout(() => $('#visitorCode')?.focus(), 50);
       st = await new Promise((resolve) => {
         $('#codeForm').onsubmit = async (e) => {
@@ -436,7 +451,7 @@
       status.hidden = true;
     }
     $('#app').hidden = false;
-    if (ALL) { document.addEventListener('click', deskLink); syncChrome(); samePlace(); render(); return; }
+    if (ALL) { opened = true; document.addEventListener('click', deskLink); syncChrome(); samePlace(); render(); return; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
     // A link with one tab shows its name on the top row, Search after it, and no sub-tab row.
     const only = tabButton(SCAN ? 'technicals' : SHARE);
@@ -825,12 +840,14 @@
     }
     if (!current()) return;
     const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const day = (t) => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
     const waiting = list.filter((v) => v.state === 'pending').length;
-    const status = (v) => v.state === 'pending' ? `waiting · code <b class="mono">${esc(v.code)}</b>${v.tries ? ` · ${v.tries} wrong` : ''}` : esc(v.state);
-    const act = (v) => v.state === 'approved' ? `<button class="link" data-acc="${esc(v.id)}" data-to="revoked">Revoke</button>` : v.state === 'revoked' || v.state === 'locked' ? `<button class="link" data-acc="${esc(v.id)}" data-to="approved">Allow</button>` : '';
+    const status = (v) => v.state === 'pending' ? `waiting · code <b class="mono">${esc(v.code)}</b>${v.tries ? ` · ${v.tries} wrong` : ''}` : v.over ? `ended ${day(v.ends)}, needs a new code` : v.ends ? `approved until ${day(v.ends)}` : esc(v.state);
+    const button = (v, to, label) => `<button class="link" data-acc="${esc(v.id)}" data-to="${to}">${label}</button>`;
+    const act = (v) => [v.over || v.state === 'revoked' || v.state === 'locked' ? button(v, 'approved', 'Allow') : '', v.state === 'approved' ? button(v, 'revoked', 'Revoke') : ''].filter(Boolean).join(' ');
     box.innerHTML = `<details class="card visitors" ${waiting ? 'open' : ''}><summary>Code link access <span class="muted small">(${list.length} ${list.length === 1 ? 'person' : 'people'}${waiting ? `, ${waiting} waiting for a code` : ''})</span></summary>
       ${list.length ? `<div class="tablewrap"><table class="visitors-t"><thead><tr><th>Name</th><th>Status</th><th>Asked</th><th>Last opened</th><th>Visits</th><th></th></tr></thead><tbody>${list.map((v) => `<tr><td>${esc(v.name)}</td><td>${status(v)}</td><td>${when(v.requested)}</td><td>${v.visits ? when(v.last) : '—'}</td><td>${v.visits}</td><td>${act(v)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">Nobody has asked yet.</p>'}
-      <p class="muted small">Give the code only to the person you expect. A device opens a Trades, whole-dashboard, Themes or Technicals scan link only after its code is typed in; Revoke cuts it off.</p></details>`;
+      <p class="muted small">Give the code only to the person you expect. A device opens a Trades, whole-dashboard, Themes or Technicals scan link only after its code is typed in; Revoke cuts it off. On the whole-dashboard link a code lasts 15 days, then the person has to ask you for a new one; Allow gives 15 days more without a code.</p></details>`;
     if (change) {
       note.textContent = change.p_state === 'revoked' ? 'Access revoked.' : 'Access granted.';
       box.prepend(note);

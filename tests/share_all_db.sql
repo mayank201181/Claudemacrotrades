@@ -1,4 +1,4 @@
--- The whole-dashboard link after 067, as the anon role on a scratch Postgres. Run: bash tests/share_all_db.sh
+-- The whole-dashboard link after 067 and 068 (an approval ends after 15 days), as the anon role on a scratch Postgres. Run: bash tests/share_all_db.sh
 -- Every name, key, address and page below is made up.
 \set ON_ERROR_STOP 1
 \set QUIET 1
@@ -150,5 +150,104 @@ reset role; set role anon;
 select t_ok(public.dash_share_feed_index(:'kth', 'grok') = '[{"d": "2026-12-28", "sources": ["grokbot"]}]', 'the Grok link: the morning report only');
 select t_ok(t_err(format('select public.dash_share_feed_index(%L, ''groklive'')', :'kth')) = 'not authorised', 'the Grok link: no live list');
 select t_ok(t_err(format('select public.dash_share_feed_index(%L, ''takeaways'')', :'kth')) = 'not authorised', 'the Themes link: no writers without its code');
+reset role;
+
+-- ---------- 068: an approval ends 15 days after the code ----------
+\set old   'device-all-old-approval-000000006'
+\set astra 'device-all-reader-no-end-00000007'
+\set fresh 'device-all-new-after-068-00000008'
+\set trd   'device-trades-only-00000000000009'
+\set lock  'device-all-locked-000000000000010'
+update dash.trade_access set approved_at = now() - interval '14 days 23 hours' where id = md5('all:' || :'dev');
+update dash.trade_access set approved_at = now() - interval '40 days' where id in (md5('all:' || :'gone'), md5('scan:' || :'scan'));
+insert into dash.trade_access (id, name, code, state, requested_at, approved_at, mailed_at, last_seen) values
+ (md5('all:' || :'old'), 'Eve · whole dashboard', 'EEEEEEEE', 'approved', '2026-12-02', now() - interval '15 days 1 minute', '2026-12-02', '2026-12-02'),
+ (md5('all:' || :'astra'), 'Astra (ChatGPT) read only · whole dashboard', 'FFFFFFFF', 'approved', '2026-12-14', now() - interval '400 days', '2026-12-14', '2026-12-14'),
+ (md5('all:' || :'lock'), 'Gil · whole dashboard', 'GGGGGGGG', 'locked', '2026-12-02', now() - interval '40 days', '2026-12-02', '2026-12-02'),
+ (md5(:'trd'), 'Hal', 'HHHHHHHH', 'approved', '2026-11-30', now() - interval '40 days', '2026-11-30', '2026-11-30');
+insert into dash.config (key, value) values ('ingest_token', '"made-up-token-for-this-test"') on conflict (key) do update set value = excluded.value;
+create schema a52_private;
+create table a52_private.chart_readers (user_id uuid, expires_at timestamptz);
+create function public.a52_chart_access(p_link_key text default null, p_device text default null) returns boolean
+language sql stable security definer set search_path to 'pg_catalog' as $$
+  select
+    (auth.uid() is not null and (
+       dash.allowed() or exists (
+         select 1 from a52_private.chart_readers r
+         where r.user_id = auth.uid() and r.expires_at > now()
+       )
+    ))
+    or (
+      length(coalesce(p_device,'')) between 24 and 64
+      and length(coalesce(p_link_key,'')) between 24 and 256
+      and dash.all_key_ok(p_link_key)
+      and exists (
+        select 1 from dash.trade_access t
+        where t.id = md5('all:' || p_device) and t.state = 'approved'
+      )
+    );
+$$;
+select t_ok(public.a52_chart_access(:'ka', :'old'), 'before 068: an old approval still opens');
+create table public.t_acl2 as select oid::regprocedure::text f, proacl::text a from pg_proc where proname ~ '^(dash_|a52_)';
+create table public.t_same as select oid::regprocedure::text f, md5(pg_get_functiondef(oid)) h from pg_proc where proname ~ '^dash_(share_(?!all)|trades_|th_|scan_|all_unlock|country_|debates|feed|grok)' or proname in ('allowed', 'owner_source', 'all_key_ok', 'share_code', 'share_clean', 'share_ok', 'th_pair_ok');
+\o /dev/null
+\ir ../supabase/migrations/068_share_all_15_days.sql
+\o
+\ir ../supabase/migrations/068_share_all_15_days.sql
+select t_ok((select bool_and(p.proacl::text is not distinct from t.a) from t_acl2 t join pg_proc p on p.oid::regprocedure::text = t.f), '068: who may call each function is unchanged');
+select t_ok((select bool_and(md5(pg_get_functiondef(p.oid)) = t.h) and count(*) > 14 from t_same t join pg_proc p on p.oid::regprocedure::text = t.f), '068: the other links'' functions, the unlock and the code mail are unchanged');
+select t_ok((select days is null from dash.trade_access where id = md5('all:' || :'astra')) and (select bool_and(days = 15) from dash.trade_access where name like '% · whole dashboard' and name not like 'Astra%')
+  and (select bool_and(days is null) from dash.trade_access where name not like '% · whole dashboard'), '068: 15 days on this link, no end for the reader and the one-tab links');
+
+set role anon;
+select t_ok(t_err(format('select dash.all_device_ok(%L)', :'dev')) like 'permission denied%', 'anon cannot ask the device test directly');
+select t_ok(t_err(format('select public.dash_share_all(%L, %L, ''dash_index'')', :'ka', d)) = r, w) from (values
+  (:'dev', 'served', 'one hour before the end: served'), (:'old', 'not authorised', 'one minute after the end: refused on the read itself'), (:'astra', 'served', 'the reader has no end'),
+  (:'gone', 'not authorised', 'a revoked device: refused'), (:'lock', 'not authorised', 'a locked device: refused')) x(d, r, w);
+select t_ok(public.a52_chart_access(:'ka', :'dev') and public.a52_chart_access(:'ka', :'astra') and not public.a52_chart_access(:'ka', :'old') and not public.a52_chart_access(:'ka', :'gone'), 'the chart test ends with it');
+select t_ok(public.dash_all_access(:'ka', :'dev', '') = 'approved' and public.dash_all_access(:'ka', :'astra', '') = 'approved', 'within the days, and with no end: opens with no code');
+select t_ok(public.dash_all_access(:'ka', :'gone', 'Cy') = 'revoked' and public.dash_all_access(:'ka', :'lock', 'Gil') = 'locked', 'revoked and locked stay so after 40 days, no new code');
+select t_ok(public.dash_all_access(:'ka', :'old', 'Someone else') = 'pending', 'after the end: the code page');
+select t_ok(public.dash_all_access(:'ka', :'old', '') = 'pending', 'and again on a second opening');
+select t_ok(public.dash_all_unlock(:'ka', :'old', 'EEEEEEEE') = 'pending', 'the old code no longer works');
+select t_ok(jsonb_path_query_array(public.dash_trades_mail('made-up-token-for-this-test'), '$[*].name') @> '["Eve · whole dashboard"]', 'the new code is mailed under the name of the first time');
+select t_ok(not jsonb_path_query_array(public.dash_trades_mail('made-up-token-for-this-test'), '$[*].name') @> '["Eve · whole dashboard"]', 'once');
+reset role;
+select code as c_old, tries as t_old from dash.trade_access where id = md5('all:' || :'old') \gset
+select t_ok(:'c_old' ~ '^[A-Z2-9]{8}$' and :'c_old' <> 'EEEEEEEE' and :t_old = 1, 'a new 8-character code, wrong tries counted from zero');
+set role anon;
+select t_ok(public.dash_all_unlock(:'ka', :'old', :'c_old') = 'approved' and t_err(format('select public.dash_share_all(%L, %L, ''dash_index'')', :'ka', :'old')) = 'served', 'the new code opens it');
+select t_ok(public.dash_all_access(:'ka', :'fresh', 'Ida') = 'pending', 'a new device asks');
+reset role;
+select t_ok((select approved_at > now() - interval '1 minute' and days = 15 from dash.trade_access where id = md5('all:' || :'old')), 'and starts 15 days');
+select t_ok((select days = 15 and state = 'pending' and approved_at is null from dash.trade_access where id = md5('all:' || :'fresh')), 'a new device gets 15 days too');
+-- visiting does not add time
+update dash.trade_access set approved_at = now() - interval '10 days' where id = md5('all:' || :'old');
+set role anon;
+select public.dash_all_access(:'ka', :'old', '') \g /dev/null
+reset role;
+select t_ok((select approved_at < now() - interval '9 days' from dash.trade_access where id = md5('all:' || :'old')), 'the days run from the code, not from the last visit');
+update dash.trade_access set approved_at = now() - interval '16 days' where id = md5('all:' || :'old');
+-- the owner's list and Allow
+create temp table before_allow as select id, approved_at from dash.trade_access;
+set role authenticated;
+select t_ok(t_err('select public.dash_trade_access_list()') = 'not authorised' and t_err(format('select public.dash_trade_access_set(%L, ''approved'')', md5('all:' || :'old'))) = 'not authorised', 'another account: no list, no Allow');
+set t.uid = '00000000-0000-0000-0000-000000000001';
+create temp table l as select x->>'name' as name, x from jsonb_array_elements(public.dash_trade_access_list()) x;
+select t_ok((select x->>'over' = 'true' and x->>'state' = 'approved' and x->>'ends' is not null from l where name like 'Eve%') and (select x->>'over' = 'false' and (x->>'ends')::timestamptz between now() and now() + interval '2 hours' from l where name like 'Ann%')
+  and (select x->>'over' = 'false' and x->'ends' = 'null' from l where name like 'Astra%') and (select x->>'over' = 'false' and x->'ends' = 'null' from l where name = 'Hal') and (select x->>'over' = 'false' and x->'ends' = 'null' from l where name like 'Cy%'), 'the list: ended, ends in an hour, no end, another link, revoked');
+select public.dash_trade_access_set(md5('all:' || d), 'approved') from (values (:'old'), (:'gone'), (:'lock')) x(d) \g /dev/null
+select public.dash_trade_access_set(md5(:'trd'), 'approved') \g /dev/null
+reset t.uid;
+reset role;
+select t_ok((select bool_and(approved_at > now() - interval '1 minute' and state = 'approved') and count(*) = 3 from dash.trade_access where id in (md5('all:' || :'old'), md5('all:' || :'gone'), md5('all:' || :'lock'))), 'Allow starts 15 fresh days: ended, revoked and locked');
+select t_ok((select t.approved_at = b.approved_at from dash.trade_access t join before_allow b using (id) where id = md5(:'trd')), 'Allow on a one-tab link is as before');
+set role anon;
+select t_ok(bool_and(public.dash_all_access(:'ka', d, '') = 'approved' and t_err(format('select public.dash_share_all(%L, %L, ''dash_index'')', :'ka', d)) = 'served'), 'and they open again with no code') from (values (:'old'), (:'gone'), (:'lock')) x(d);
+reset role;
+select value #>> '{}' as ks from dash.config where key = 'share_scan_key' \gset
+select value #>> '{}' as kt from dash.config where key = 'share_trades_key' \gset
+set role anon;
+select t_ok(public.dash_scan_ok(:'ks', :'scan') and public.dash_scan_access(:'ks', :'scan', '') = 'approved' and public.dash_trades_access(:'kt', :'trd', '') = 'approved', 'the one-tab links open after 40 days as before');
 reset role;
 \echo all passed

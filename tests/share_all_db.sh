@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs tests/share_all_db.sql on a throwaway Postgres 16 (never a real database): what the whole-dashboard link serves since 067.
+# Runs tests/share_all_db.sql on a throwaway Postgres 16 (never a real database): what the whole-dashboard link serves since 067, and to whom since 068 (15 days).
 # Run: bash tests/share_all_db.sh        PGBIN=/path/to/postgres/bin overrides the default.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
