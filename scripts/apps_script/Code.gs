@@ -1,5 +1,5 @@
 // Macro Desk feeder — Google Apps Script that runs inside your own Google account.
-// Every 10 minutes it asks the dashboard which emails to collect (MACRO TAKEAWAYS, YouTube,
+// Every 15 minutes it asks the dashboard which emails to collect (MACRO TAKEAWAYS, YouTube,
 // Podcast, Grok and Email digests), sends any new ones, sends updated trade_book_current docs,
 // then refreshes marks. New tabs only change the server-side list, never this script.
 // Setup: paste into a project at script.google.com, set TOKEN, run `setup` once.
@@ -12,7 +12,7 @@ const BOOK_FOLDERS = { fable: '13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ', opus: '1LLeuE
 // Only these emails carry trades. Refreshing marks holds the run for over two minutes of the 90 a day, so other emails
 // leave it to the database's own hourly refresh (measured 26 Dec 2026: 9 such waits took 21 minutes).
 const TRADE_FEEDS = /^(macro|gemini_macro)$/;
-const TIME_BUDGET_MS = 4.5 * 60 * 1000; // stop early; the next 10-minute run carries on
+const TIME_BUDGET_MS = 4.5 * 60 * 1000; // stop early; the next 15-minute run carries on
 
 function post_(url, body) {
   const r = UrlFetchApp.fetch(url, {
@@ -74,7 +74,7 @@ function syncMacroDesk() {
   try { cfg = JSON.parse(cr.text); } catch (e) { console.log('config → ' + cr.code + ' ' + cr.text.slice(0, 200)); }
   const since = cfg.backfill_since || '2026/09/23';
   // From 3 hours before the last run that went through cleanly, not always 3 days, so that the same old digests
-  // are not opened every 10 minutes (Google allows 90 minutes of run time a day for all scripts; 25 Dec 2026).
+  // are not opened every 15 minutes (Google allows 90 minutes of run time a day for all scripts; 25 Dec 2026).
   const mailOk = Number(props.getProperty('mail_ok'));
   const recent = mailOk ? 'after:' + Math.floor((mailOk - 3 * 3600000) / 1000) : 'newer_than:3d';
   let outOfTime = false, clean = !!cfg.feeds;
@@ -122,11 +122,11 @@ function syncMacroDesk() {
   if (outOfTime) console.log('Time budget reached — the next run continues where this one stopped.');
 }
 
-// Run once (again after pasting a new version): re-installs the 10-minute trigger and syncs.
+// Run once (again after pasting a new version): re-installs the 15-minute trigger and syncs.
 function setup() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'syncMacroDesk') ScriptApp.deleteTrigger(t);
   });
-  ScriptApp.newTrigger('syncMacroDesk').timeBased().everyMinutes(10).create();
+  ScriptApp.newTrigger('syncMacroDesk').timeBased().everyMinutes(15).create();
   syncMacroDesk();
 }
