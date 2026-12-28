@@ -87,6 +87,14 @@ on a missing or expired comparison or unavailable Japanese calendar. Offline che
 and XML in `tests/test_c17_customs.py`, the embedded pack in `scripts/bundle/test_c17_idea9.py`
 and the expiry tests in `tests/c17_customs.test.cjs`.
 
+## When a publisher does not answer
+
+The line keeps its last published value with its own date and says "kept: publisher did not answer this run"; it goes
+STALE by its own lag like any other. The id is still listed under "failed". Flash releases are never kept. Taiwan
+export orders also hold a saved copy of the official file (`altdata/sources/moea_orders_seed.csv`), because MOEA
+refuses GitHub's addresses. After each release (about the 20th; the file updates a day or two later) save the file again
+from a machine that MOEA answers: `curl -o altdata/sources/moea_orders_seed.csv https://service.moea.gov.tw/EE520/opendata/b.csv`.
+
 ## Candidates (free unless marked; each to be checked before it is added)
 
 | Series | Why | Source and access |

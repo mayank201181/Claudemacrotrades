@@ -3,7 +3,8 @@ derived numbers to the alt-data branch, which site/altdata.js and the Takeaways 
 
 Run: python -m altdata.build --out out
 Writes out/alt.json (every panel) and out/alt_summary.txt (one line per series for the digests). A series that
-fails to fetch keeps the panel with an error line; the job fails only when every series failed.
+fails to fetch keeps its last published value, dated and marked "kept", when the last publication is readable (or
+the registry holds a seed file); otherwise the panel carries an error line. The job fails only when every series failed.
 """
 import argparse
 import datetime as dt
@@ -14,9 +15,12 @@ import traceback
 
 from . import core
 from .sources import customs
+from .sources.http import get
 from .registry import SERIES
 
 SGT = dt.timezone(dt.timedelta(hours=8))
+PUBLISHED = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/alt-data/alt.json"
+KEPT = " [kept: "
 TRADE_VALUES = {"kr_exp10", "kr_imp10", "kr_exp20", "kr_imp20", "tw_orders"}
 
 
@@ -115,6 +119,42 @@ def one(spec, today, now=None):
     return dict(res, state=st, age_days=age, read=read(spec, res))
 
 
+def published():
+    """The last publication by series id, for series whose publisher does not answer. Best effort: {} if unreadable."""
+    try:
+        return {p["id"]: p for p in get(PUBLISHED, timeout=30, tries=2).json()["series"]}
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
+        return {}
+
+
+def keep(spec, prior, today, error):
+    """The newest value still held for a series that failed: last publication or the registry's seed file. None if
+    neither fits. The state is worked out again for today, so a kept value goes STALE like any other. Flash releases
+    are never kept: their validity ends with the next release."""
+    if spec["kind"] == "flash":
+        return None
+    held = []
+    if prior and not prior.get("error") and all(prior.get(k) == spec[k] for k in ("kind", "unit", "url")):
+        try:
+            res = {k: prior[k] for k in ("latest", "hist", "overlay", "level") if k in prior}
+            read_ = prior["read"].split(KEPT)[0]
+            st, age = state(prior["latest"]["date"], spec["max_lag"], today)
+            held.append(dict(res, state=st, age_days=age, read=read_))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            traceback.print_exc()
+    if spec.get("seed"):
+        try:
+            held.append(one(dict(spec, fetch=spec["seed"]), today))
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+    held = [h for h in held if h["age_days"] >= 0]
+    if not held:
+        return None
+    best = max(held, key=lambda h: h["latest"]["date"])
+    return dict(best, kept=error, read=f"{best['read']}{KEPT}publisher did not answer this run]")
+
+
 def summary_line(p):
     head = f"{p['id']} | {p['name']} ({p['country']}) | as of {p.get('as_of', 'n/a')} | max lag {p['max_lag']}d | "
     if p.get("error"):
@@ -155,7 +195,7 @@ def alerts(panels):
     return out
 
 
-def build(today=None):
+def build(today=None, prior=None):
     now = dt.datetime.now(dt.timezone.utc)
     today = today or now.astimezone(SGT).date()
     panels, errors = [], []
@@ -173,7 +213,9 @@ def build(today=None):
                 traceback.print_exc()
                 message = str(e)[:160]
             errors.append(spec["id"])
-            panels.append(dict(meta, error=f"{type(e).__name__}: {message}"))
+            message = f"{type(e).__name__}: {message}"
+            res = keep(spec, (prior or {}).get(spec["id"]), today, message)
+            panels.append(dict(meta, as_of=res["latest"]["date"], **res) if res else dict(meta, error=message))
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels, errors=errors)
     lines = [f"ALT DATA {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | one line per series: id | name | as of | "
              "max lag | state at build | comparison read. Descriptive context, no tested edge; recompute STALE from "
@@ -194,7 +236,7 @@ def main():
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    doc, txt = build()
+    doc, txt = build(prior=published())
     (out / "alt.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
     (out / "alt_summary.txt").write_text(txt)
     print(txt)

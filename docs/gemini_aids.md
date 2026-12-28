@@ -45,8 +45,16 @@ not run.
 - REDTEAM: for every OPEN/PENDING card in the Fable and Opus `trade_book_current` and the macro sleeve: best case
   against, what changed, crowd and pain, kill list, verdict STRONGER/UNCHANGED/WEAKER/BROKEN, better expression.
 - INTRADAY (from 22 Dec): NEW (every item of real information in the window, newest first, no quota, source on each), CHANGED
-  THEIR MIND, DATA OUT (actual against forecast and prior), MOVES (each market against its own normal day), OPEN CARDS (one
-  line: did an open card touch its stop or target), NEXT. It uses its own shared text, `common_intraday.txt`.
+  THEIR MIND, DATA OUT (actual against forecast and prior), MOVES (each market against its own normal day), NEXT.
+  (The line on open cards went on 27 Dec, see Trade upkeep.) It uses its own shared text, `common_intraday.txt`.
+
+## Trade upkeep stopped (owner's tap, 27 Dec 2026, 21:18 SGT)
+REDTEAM is PAUSED in the Gemini app (it served only open trades; undo: Resume in its row menu), and the intraday sweeps no
+longer look at open cards (undo: revert the commit that added this section, paste `built/intraday_ny.txt` into the task). The
+Asia and London sweeps are paused and still carry the old line; paste their built text before resuming them. The 06:10 task
+"Mark macro book and tape" no longer marks or closes trades but goes on writing the tape, Asia rates, policy rates and
+questions (undo: delete the first paragraph of its text, "TRADE UPKEEP STOPPED"). The bundle therefore shows
+`gaid_redteam_current` with the date 27 Dec: expected, not a fault.
 
 ## File schema
 Line 1 `GAID <CODE> | run_key <CODE>-<yyyymmdd>[-ASIA|-LONDON|-NY] | written <ISO+08:00> | items <n> | unverified <u>`

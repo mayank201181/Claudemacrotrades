@@ -7,6 +7,7 @@ import csv
 import datetime as dt
 import io
 import math
+import pathlib
 import re
 
 import pandas as pd
@@ -14,6 +15,7 @@ import pandas as pd
 from .http import get
 
 URL = "https://service.moea.gov.tw/EE520/opendata/b.csv"
+SEED = pathlib.Path(__file__).with_name("moea_orders_seed.csv")  # the same official file, saved 28 Dec 2026
 ZONE = dt.timezone(dt.timedelta(hours=8))
 
 
@@ -47,3 +49,8 @@ def validate(data, today):
 def fetch():
     data = parse(get(URL, timeout=15, tries=2).content)
     return validate(data, dt.datetime.now(ZONE).date())
+
+
+def seed():
+    """The saved copy of the official file: MOEA has refused GitHub's addresses (403) since late December 2026."""
+    return validate(parse(SEED.read_bytes()), dt.datetime.now(ZONE).date())

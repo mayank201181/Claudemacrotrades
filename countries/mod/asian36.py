@@ -4,7 +4,7 @@ import io
 import json
 import re
 import zipfile
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 from xml.etree import ElementTree as ET
@@ -60,6 +60,12 @@ def india_accounts(body,params,base):
             out[d]=float(value)
     return change_yoy(out) if params['field']=='constant_price' else out
 
+def survey_quarter(today):
+    """Year and number of the last quarter that ended at least 45 days before today."""
+    ref=today-timedelta(days=44)  # a quarter that ended 45 days ago is over on this day
+    q=(ref.month-1)//3
+    return (ref.year,q) if q else (ref.year-1,4)
+
 def discover(body,row):
     p=row['params'];kind=p['kind']
     if kind=='mospi':
@@ -76,7 +82,12 @@ def discover(body,row):
             if found:
                 y=int(found[3]);q=('I','II','III','IV').index(found[2].upper())+1
                 dated.append((y,q,urljoin(row['url'],href)))
-        if not dated:raise ValueError('BI catalogue has no quarterly business-survey release')
+        if not dated:
+            # The list shows about ten reports, so the quarter's survey drops off it weeks before the next one. Its page
+            # keeps the same address. By 45 days after a quarter's end that quarter's survey (mid-month after) is out.
+            y,q=survey_quarter(datetime.now(timezone.utc).date())
+            name=('I','II','III','IV')[q-1]
+            dated.append((y,q,urljoin(row['url'],f'/en/publikasi/laporan/Pages/SKDU-Triwulan-{name}-{y}.aspx')))
         _,_,current=max(dated)
         prefix='PMI' if kind=='bi_survey_pmi' else 'SKDU'
         return re.sub(r'/(?:PMI|SKDU)-Triwulan-', '/'+prefix+'-Triwulan-',current,flags=re.I)
