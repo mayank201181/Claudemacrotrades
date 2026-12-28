@@ -180,8 +180,8 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
   const off = load('https://desk.test/', { pages: PAGES.slice(2), editions: EDITIONS, now: '2026-12-23T09:00:00Z' });
   await until(() => /Old fable/.test(off.d.querySelector('#themesBody').textContent), 'a day left out on purpose'); assert.equal(off.d.querySelector('#alertBar').hidden, true);
 
-  // Share links never ask for a page and never show one, whatever the address or the last tab says.
-  for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=all&k=abc', 'https://desk.test/?view=grok&k=abc', 'https://desk.test/?view=vol']) {
+  // Links with one tab never ask for a page and never show one, whatever the address or the last tab says.
+  for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=grok&k=abc', 'https://desk.test/?view=vol']) {
     const s = load(u, { storage: { tab: 'themestest', visitorName: 'Desk Reader' }, pages: PAGES, editions: EDITIONS });
     await new Promise((r) => setTimeout(r, 60));
     assert.ok(!s.calls.some((x) => /theme_page/.test(x)), u);

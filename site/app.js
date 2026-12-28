@@ -40,8 +40,10 @@
   // Share links: ?view=countries (public data, no sign-in) and ?view=themes&k=<key> (themes only, key-gated RPCs).
   // Both run this same file, so every change to those tabs shows on the share links too.
   // ?view=trades&k=<key> (own key) also needs an 8-character code from the owner once per device (tradesGate).
-  // ?view=all&k=<key> (own key, 2 Dec 2026): every tab except History, read only, behind the same name + code gate; each read goes
-  // through dash_share_all, which only calls the read functions it names (no owner list, no writes).
+  // ?view=all&k=<key> (own key, 2 Dec 2026): the dashboard as the owner sees it signed in (his ask, 28 Dec 2026), read only, behind the
+  // same name + code gate; each read goes through dash_share_all, which only calls the read functions it names (067). What it does
+  // not have: History, the visitor and code lists, anything that writes. So a new view needs no line for this link: test ONE for the
+  // links that show one tab, and SHARE only for what stays with his sign-in.
   // ?view=cftc (12 Dec 2026): the CFTC tab alone, name-gated like Vol and Hybrid (public CFTC data, no key needed).
   // ?view=scan&k=<key> (own key, 6 Dec 2026): "Technicals scan", the Technicals tab alone behind the same name + code gate.
   // ?view=th&k=<key> (own key, 16 Dec 2026): the Themes tab alone behind the same name + code gate; reads send
@@ -55,6 +57,7 @@
   const shareKey = qs.get('k') || '';
   qs.delete('k');
   const ALL = SHARE === 'all';
+  const ONE = !!SHARE && !ALL; // a link that shows one tab
   const SCAN = SHARE === 'scan';
   const ANALOGS = SHARE === 'analogs';
   let analogApproved = false;
@@ -62,7 +65,7 @@
   const lastTab = store('tab');
   // ?tab=<id> opens one tab for the signed-in reader, and &study=<id> one study, by Codex unless &by= says so (owner's ask, 28 Dec 2026: every source of a
   // News entry is a link, so a desk study or a desk figure links to its place here). It has no key and shares nothing.
-  const askedTab = !SHARE && !qs.has('view') && /^[a-z0-9]{1,20}$/.test(qs.get('tab') || '') &&
+  const askedTab = (ALL ? qs.get('tab') !== 'history' : !SHARE && !qs.has('view')) && /^[a-z0-9]{1,20}$/.test(qs.get('tab') || '') &&
     document.querySelector(`#mainTabs [data-tab="${qs.get('tab')}"], .subtabs [data-tab="${qs.get('tab')}"]`) ? qs.get('tab') : null;
   if (askedTab === 'research' && /^[\w .-]{1,40}$/.test(qs.get('study') || '')) window.MacroDeskStudies.aim(['gemini', 'opus'].includes(qs.get('by')) ? qs.get('by') : 'codex', qs.get('study'));
   const initialTab = askedTab ? askedTab : analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
@@ -72,17 +75,17 @@
   // Neon and Antigravity. Carbon's page of that kind stands beside its own under the one Carbon button. Each button waits for
   // its first page. Hybrid (Antigravity + Opus, 24 to 28 Dec) left News on 28 Dec, 17:29 SGT ("just remove that hybrid for now
   // and keep only the remaining 6 models"); its pages stay under Sources, Older pages, with Opus alone, Fable and the others.
-  // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. Share links keep
-  // their one switch.
+  // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. A link with one tab keeps
+  // its one switch.
   const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer'], DAILY = ['opus_writer', 'carbon', ...TRIAL.slice(1)];
   const MAILED = [...DAILY, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
   // A new visit opens Opus 5.6; a reload of the same visit stays on the page he was reading.
   const visit = (v) => { try { return v ? sessionStorage.setItem('page', v) : sessionStorage.getItem('page'); } catch { return null; } };
-  if (!SHARE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
+  if (!ONE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
   else if (PAGE_TABS.includes(state.tab) || state.tab === 'debates') state.tab = 'themes';
-  const onThemes = () => PAGE_TABS.includes(state.tab), ownThemes = () => !SHARE && onThemes();
+  const onThemes = () => PAGE_TABS.includes(state.tab), ownThemes = () => !ONE && onThemes();
   const pageModel = () => state.tab === 'olderpages' ? state.old : state.tab === 'comparison' ? 'compare' : state.page;
 
   // Top-level tab buttons plus the sub-tab rows; every tab keeps its own data-tab and share link. Search stands among them
@@ -383,6 +386,22 @@
     const t = $('#visitorTag'); t.textContent = name || 'Guest'; t.hidden = false;
     return true;
   }
+  // The pages link to places on this dashboard (?tab=cftc, ?view=analogs&chart=USDJPY). Those addresses ask for the owner's
+  // sign-in, so a visitor of the whole-dashboard link gets the same place in a new tab with this link's key, which start() takes
+  // out of the address again.
+  function deskLink(e) {
+    const a = e.target.closest?.('a[href]');
+    if (!a || e.defaultPrevented) return;
+    let to;
+    try { to = new URL(a.href, location.href); } catch { return; }
+    if (![location.origin, 'https://macro-desk-lake.vercel.app'].includes(to.origin) || to.pathname !== '/') return;
+    const chart = to.searchParams.get('view') === 'analogs';
+    if (to.searchParams.has('k') || !(chart || (to.searchParams.has('tab') && !to.searchParams.has('view')))) return;
+    e.preventDefault();
+    if (!chart) to.searchParams.set('view', 'all');
+    to.searchParams.set('k', shareKey);
+    window.open(location.origin + '/' + to.search, '_blank', 'noopener,noreferrer');
+  }
   async function bootShare() {
     if (['themes', 'grok', 'trades', 'all', 'scan', 'analogs'].includes(SHARE) && !shareKey) {
       $('#login').hidden = true; $('#app').hidden = true;
@@ -405,7 +424,7 @@
       const status = $('#shareStatus');
       status.hidden = false;
       try {
-        const index = await rpc('dash_index');
+        const [index] = await Promise.all([rpc('dash_index'), loadPages()]);
         if (!Array.isArray(index?.digests)) throw new Error();
         state.index = index;
         indexAt = Date.now();
@@ -417,7 +436,7 @@
       status.hidden = true;
     }
     $('#app').hidden = false;
-    if (ALL) { syncChrome(); samePlace(); render(); return; }
+    if (ALL) { document.addEventListener('click', deskLink); syncChrome(); samePlace(); render(); return; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
     // A link with one tab shows its name on the top row, Search after it, and no sub-tab row.
     const only = tabButton(SCAN ? 'technicals' : SHARE);
@@ -561,7 +580,7 @@
     const was = fs?.date || fs?.index?.[0]?.d;
     if (!was || (!fs.rows[was] && !listOf(family, was))) return renderFeed(family, true);
     const print = (rows) => JSON.stringify([...rows.map((x) => JSON.stringify([x.source, x.subject, x.intro, x.sections])), listOf(family, was)?.built_at || ''].sort());
-    const newest = (index) => [...index, ...(SHARE ? [] : sourceLists || []).filter((x) => x.family === family)].map((x) => x.d).sort().pop();
+    const newest = (index) => [...index, ...(ONE ? [] : sourceLists || []).filter((x) => x.family === family)].map((x) => x.d).sort().pop();
     const before = print(fs.rows[was] || []), first = newest(fs.index);
     try {
       const [next, got] = await Promise.all([rpc('dash_feed_index', { p_family: family }), readFeed(family, was), LISTED.includes(family) ? readLists(true) : null]);
@@ -600,7 +619,7 @@
         try {
           clearDeskCache();
           const pageKey = () => { const p = state.date && pageOn(state.model, state.date); return p ? `${p.effort}/${p.built_at}` : ''; }, oldPage = pageKey();
-          const latest = datesFor(SHARE ? state.model : pageModel())[0], [next] = await Promise.all([rpc('dash_index'), loadPages()]);
+          const latest = datesFor(ONE ? state.model : pageModel())[0], [next] = await Promise.all([rpc('dash_index'), loadPages()]);
           if (!Array.isArray(next?.digests)) throw new Error();
           const onLatest = state.date === latest, keep = still() && onThemes() && !feedTab();
           if (onLatest && !keep) state.date = null;
@@ -650,7 +669,7 @@
   const bookHeading = bk => bk ? `book ${bk.updated || ''}${bk.ingested_at ? ' · synced ' + ago(bk.ingested_at) : ''}` : '';
 
   // ---------- chrome ----------
-  const canOpenAnalogs = () => ANALOGS ? analogApproved : (!SHARE || ALL) && !!state.index;
+  const canOpenAnalogs = () => ANALOGS ? analogApproved : !ONE && !!state.index;
   // A page made again on the same day (his ask, 25 Dec 2026): its button shows the newest mail; the earlier ones of the
   // day on screen open from "Notes & data".
   let dayPages = { model: '', shown: '' }, shownModel = '', notesOpen = false;
@@ -658,14 +677,14 @@
   function syncChrome() {
     if (placeNote && placeNote.key !== viewKey()) clearOffer();
     // A browser may still have a button saved that is gone or that this tab does not have.
-    if (!SHARE) state.model = ownThemes() ? pageModel() : state.book;
+    if (!ONE) state.model = ownThemes() ? pageModel() : state.book;
     else if (!BOOKS.includes(state.model)) state.model = 'fable';
     const own = ownThemes(), older = own && state.tab === 'olderpages';
     // Another page starts on its newest day.
     if (own && shownModel !== state.model) { if (shownModel) state.date = null; shownModel = state.model; }
     document.querySelectorAll('#modelSeg button').forEach((b) => {
       const m = b.dataset.model;
-      if (SHARE) { if (MAILED.includes(m)) b.hidden = true; return; }
+      if (ONE) { if (MAILED.includes(m)) b.hidden = true; return; }
       b.hidden = older ? !OLDER.includes(m) : own ? !DAILY.includes(m) || (TRIAL.includes(m) && !newestPage(m)) : MAILED.includes(m);
       const name = b.querySelector('span'), last = own && !older ? lastPage(m) : '';
       if (m === 'opus') name.textContent = own ? 'Opus 5.6 high' : 'Opus 5.6';
@@ -679,11 +698,11 @@
     document.querySelectorAll('.tt-about').forEach((b) => { b.hidden = !notes; b.setAttribute('aria-expanded', String(notesOpen)); });
     // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
     const grp = groupOf(state.tab);
-    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp || (!!SHARE && !ALL); }
+    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp || ONE; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
-      if (['olderpages', 'comparison', 'debates'].includes(b.dataset.tab)) b.hidden = !!SHARE;
+      if (['olderpages', 'comparison', 'debates'].includes(b.dataset.tab)) b.hidden = ONE;
       b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
     groupWarnings();
@@ -696,12 +715,12 @@
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
     $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
-    $('#grokBar').hidden = !!SHARE || state.tab !== 'grok';
+    $('#grokBar').hidden = ONE || state.tab !== 'grok';
     $('#grokNote').hidden = !grokLive();
     document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
     $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' || own ? '' : bookHeading(state.index?.book?.[state.model]);
-    const al = SHARE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
+    const al = ONE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
     // This view has its own approval and exchange-specific freshness checks.
     if (state.tab === 'analogs') {
@@ -728,7 +747,7 @@
   }
   document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
-    if (['history', 'olderpages', 'comparison', 'debates'].includes(b.dataset.tab) && SHARE) return;
+    if ((b.dataset.tab === 'history' && SHARE) || (['olderpages', 'comparison', 'debates'].includes(b.dataset.tab) && ONE)) return;
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group;
     if (g) {
@@ -743,7 +762,7 @@
     syncChrome(); render();
   }));
   function pickModel(m) {
-    if (SHARE) state.model = m;
+    if (ONE) state.model = m;
     else if (state.tab === 'olderpages') { state.old = m; store('older', m); }
     else if (ownThemes()) { state.page = m; visit(m); }
     else { state.book = m; store('model', m); }
@@ -883,8 +902,8 @@
     if (state.tab === 'altdata') return window.MacroDeskAlt.render($('#scoresBody'), { esc, store, active: () => state.tab === 'altdata' });
     // Asia flows live in asiaflows.js (public flows from the asiaflows-data branch, no database call).
     if (state.tab === 'asiaflows') return window.MacroDeskAsiaFlows.render($('#scoresBody'), { esc, store, active: () => state.tab === 'asiaflows' });
-    // Themes, the lasting debates (27 Dec 2026, debates.js, rpc dash_debates, owner only). The tab id `themes` is the News page.
-    if (state.tab === 'debates' && !SHARE) return window.MacroDeskDebates.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'debates' });
+    // Themes, the lasting debates (27 Dec 2026, debates.js, rpc dash_debates). The tab id `themes` is the News page.
+    if (state.tab === 'debates' && !ONE) return window.MacroDeskDebates.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'debates' });
     // Seasonality lives in seasonality.js (derived statistics from the seasonality-data branch, no database call).
     if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
     // Studies (27 Dec 2026, was Research): every study by Codex, Gemini and Opus (studies.js, rpc dash_research). The tab id stays 'research' so a remembered tab still opens.
@@ -915,9 +934,9 @@
     deepdive: { name: 'Deep dive', open: /answer|call log/i },
   };
   // The feed a tab shows: its own, or the Gemini editions on Themes and Questions (the Gemini book is on Trades).
-  // The signed-in Grok tab opens on its live list (grok.js); the morning report is one button away. Share links have the report only.
+  // The Grok tab opens on its live list (grok.js); the morning report is one button away. The Grok link has the report only.
   let grokView = 'live';
-  const grokLive = () => !SHARE && state.tab === 'grok' && grokView === 'live';
+  const grokLive = () => !ONE && state.tab === 'grok' && grokView === 'live';
   function feedTab() {
     if (grokLive()) return null;
     if (FEEDS[state.tab] && state.tab !== 'takeaways') return state.tab;
@@ -1066,7 +1085,7 @@
         editionStatus(family, src, days[src], records, at)).join('')}</span>SGT · checked ${sgtTime(checked)} · last parse may include replays.`;
     };
     paint();
-    if (digest && SHARE && !ALL) return; // stripped digest RPC omits both clocks
+    if (digest && ONE) return; // stripped digest RPC omits both clocks
     async function load(d) {
       try {
         const page = digest && !editionOn(model, d) && pageOn(model, d);
@@ -1086,19 +1105,19 @@
   }
 
   // What each reader wrote about the shows: a button for Antigravity on YouTube, Podcast and Substack (his ask, 25 Dec 2026),
-  // for Grok, Codex, Carbon and Neon too (28 Dec). Owner sign-in only.
+  // for Grok, Codex, Carbon and Neon too (28 Dec). Not on a link with one tab.
   // A failed read leaves the tab as it was, with the Gemini and Opus digests.
   const LISTED = ['youtube', 'podcast', 'substack'], READERS = ['antigravity', 'grok', 'codex', 'carbon', 'neon'];
   const listKey = (family, reader) => (reader === 'antigravity' ? family : `${family}_${reader}`);
   let sourceLists = null, sourceListsAt = 0;
   async function readLists(force) {
-    if (SHARE || (!force && sourceLists && Date.now() - sourceListsAt < refreshAfter)) return;
+    if (ONE || (!force && sourceLists && Date.now() - sourceListsAt < refreshAfter)) return;
     try {
       const rows = await rpc('dash_source_lists');
       if (Array.isArray(rows)) { sourceLists = rows.filter((x) => LISTED.some((f) => READERS.some((r) => listKey(f, r) === x?.family)) && markDay(x.d) && x.d <= sgtToday()); sourceListsAt = Date.now(); }
     } catch { /* the digests stay */ }
   }
-  const listsFor = (family) => (SHARE || !LISTED.includes(family) ? [] : READERS.flatMap((r) => (sourceLists || []).filter((x) => x.family === listKey(family, r)).map((x) => ({ reader: r, list: x }))));
+  const listsFor = (family) => (ONE || !LISTED.includes(family) ? [] : READERS.flatMap((r) => (sourceLists || []).filter((x) => x.family === listKey(family, r)).map((x) => ({ reader: r, list: x }))));
 
   async function renderFeed(family, force = false) {
     if (feedTab() !== family) return; // a previous family's date control may still be settling
@@ -1292,7 +1311,7 @@
     // From 23 Dec 2026 an edition groups its themes by the age of the news; older ones return null here (gemini-themes.js).
     // If its layout ever breaks that reader, the older view below still shows every section.
     try {
-      const byAge = window.MacroDeskGeminiThemes?.html(r, { many, uid: i, canGo: !SHARE || ALL });
+      const byAge = window.MacroDeskGeminiThemes?.html(r, { many, uid: i, canGo: !ONE });
       if (byAge) return byAge;
     } catch (e) { console.error('Gemini themes by age', e); }
     const secs = r.sections || [];
@@ -1328,9 +1347,9 @@
   let feedIndex = null; // the days of the Gemini and Antigravity pages, as last read
   let pageList = [], pagesFailed = false, merged = null, layout = null, effort = '', pageShown = '', pageBack = 0;
   const pageCache = new Map(), EFFORTS = { max: 'Max effort', high: 'High effort' };
-  // Owner sign-in only: a share link never asks for the pages.
+  // A link with one tab never asks for the pages.
   async function loadPages() {
-    if (SHARE) return;
+    if (ONE) return;
     const feeds = rpc('dash_feed_index', { p_family: 'takeaways' }).then((x) => { if (Array.isArray(x)) feedIndex = x; }).catch(() => {});
     try {
       const rows = await rpc('dash_theme_pages');
@@ -1437,7 +1456,7 @@
       ${sub ? `<div class="subject">Odds moved: ${esc(sub)}</div>` : ''}
       <div class="card sixty"><h2 class="sec">The last 24h in 60 seconds</h2>${(g.sections || []).filter((s) => s.key === 'sixty_intro').map((s) => `<div class="rich small">${s.html}</div>`).join('')}${sixtyList(g.sixty || [])}</div>
       <h2 class="sec">Themes <button type="button" id="themesExpand" class="linkbtn">Open all</button></h2>
-      ${!SHARE ? (g.sections || []).filter(s => s.key === 'themes_intro').map(s => `<div class="card rich">${s.html}</div>`).join('') : ''}
+      ${!ONE ? (g.sections || []).filter(s => s.key === 'themes_intro').map(s => `<div class="card rich">${s.html}</div>`).join('') : ''}
       ${(g.themes || []).map((t) => `
         <article class="card theme">
           <h3>${t.n}. ${esc(t.title)}</h3>
@@ -3156,7 +3175,7 @@
   const goTab = (id) => tabButton(id)?.click();
   const buttonName = (b) => b.textContent.replace(/\s*⚠.*$/, '').trim();
   window.MacroDeskSearch?.start({
-    share: !!SHARE, oneTab: !!SHARE && !ALL, rpc, esc, dayLabel, sgtTime, today: sgtToday, goTab,
+    share: ONE, oneTab: ONE, rpc, esc, dayLabel, sgtTime, today: sgtToday, goTab,
     tab: () => state.tab, sourceName: (s) => SOURCE_NAME[s] || s,
     tabs: () => [...document.querySelectorAll(TAB_BUTTONS)].filter((b) => b.dataset.tab && !b.hidden).map((b) => ({ id: b.dataset.tab, name: buttonName(b) })),
     tabName: (id) => { const b = tabButton(id); return b ? buttonName(b) : 'This page'; },
@@ -3183,10 +3202,10 @@
     goFeed: (family, d, source) => {
       const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
       fs.date = d; fs.source = source; goTab(family);
-      if (family === 'grok' && !SHARE) showGrok('morning');
+      if (family === 'grok' && !ONE) showGrok('morning');
     },
     goTrade: (model) => {
-      if (SHARE) state.model = model; else state.book = model;
+      if (ONE) state.model = model; else state.book = model;
       Object.assign(state, { asof: null, tview: 'list', tfilter: 'all', tcol: {} });
       syncTradeView(); goTab('trades');
     },

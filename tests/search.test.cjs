@@ -39,7 +39,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
         :fn==='dash_feed'||fn==='dash_share_feed'?F.filter(r=>r.family===a.p_family&&r.d===a.p_d)
         :fn==='dash_index'?{digests:[],book:{}}:fn==='dash_trades'?(a.p_model==='opus'?T:{trades:[],book:{}}):fn==='dash_research'?{runs:[],scans:[]}:fn==='dash_debates'?${JSON.stringify(DEBATES)}:/access$/.test(fn)?'approved':[];
       window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:${session ? "{user:{email:'o@example.test'}}" : 'null'}}}),onAuthStateChange(){},signOut:async()=>({})},
-        rpc:async(fn,a)=>{if(fn==='dash_share_all'){fn=a.p_fn;a=a.p_args;window.__calls.push('all:'+fn);if(!/^dash_(index|digest|trades|feed_index|feed|questions|voices?|review|drivers)$/.test(fn))return{data:null,error:{message:'no'}};}else window.__calls.push(fn);return{data:read(fn,a||{}),error:null};}})};})();`;
+        rpc:async(fn,a)=>{if(fn==='dash_share_all'){fn=a.p_fn;a=a.p_args;window.__calls.push('all:'+fn);if(!/^dash_(index|digest|trades|feed_index|feed|feed_of|questions|voices?|review|drivers|debates|grok_live|source_lists?|theme_pages?|edition_compare|research)$/.test(fn))return{data:null,error:{message:'no'}};}else window.__calls.push(fn);return{data:read(fn,a||{}),error:null};}})};})();`;
     await p.route('**/*', (route) => {
       const u = new URL(route.request().url());
       const json = (x) => route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(x) });
@@ -110,11 +110,13 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     await ask(p, 'far down'); await p.click('#searchOut [data-in="all"]'); await settled(p); await p.waitForTimeout(300); assert.ok((await groups(p)).some(([k]) => /Grok/.test(k)));
     await p.keyboard.press('Escape');
     assert.deepEqual(errors, []);
-    // The whole-dashboard link never asks for an owner-only read.
+    // The whole-dashboard link searches what the signed-in view searches (28 Dec 2026), every read through its own door.
     const a = await open('https://desk.test/?view=all&k=' + 'k'.repeat(32), { session: false, width: 1280 });
     await a.p.waitForSelector('#app:not([hidden])'); await ask(a.p, 'zebra');
-    assert.deepEqual((await a.p.evaluate(() => window.__calls)).filter((c) => /grok_live|theme_page|source_list|research|takeaways/.test(c)), []);
-    assert.ok((await groups(a.p)).some(([k]) => /YouTube/.test(k))); assert.deepEqual(a.errors, []);
+    const asked = await a.p.evaluate(() => window.__calls);
+    for (const c of ['grok_live', 'theme_pages', 'feed_of', 'debates', 'research']) assert.ok(asked.includes('all:dash_' + c), c);
+    assert.deepEqual(asked.filter((c) => !/^all:|access$/.test(c)), []);
+    for (const k of [/^News/, /^Themes/, /^Grok/, /YouTube/]) assert.ok((await groups(a.p)).some(([g]) => k.test(g)), String(k)); assert.deepEqual(a.errors, []);
     // A one-tab link searches its page and reads nothing more.
     const s = await open('https://desk.test/?view=grok&k=' + 'k'.repeat(32), { session: false });
     await s.p.waitForFunction(() => /Morning zebra/.test(document.querySelector('#feedBody').textContent));

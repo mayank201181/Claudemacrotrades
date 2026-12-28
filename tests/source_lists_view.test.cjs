@@ -61,8 +61,8 @@ function load(url, { lists = [{ d: '2026-12-25', family: 'youtube', built_at: LI
   // The lists cannot be read: the tab works as before.
   const f = load('https://desk.test/', { fail: 'dash_source_lists' });
   await until(() => /digest of 2026-12-25/.test(f.body()), 'without lists'); assert.deepEqual(f.names(), ['Gemini', 'Opus 5.6']);
-  // A share link never asks for them.
-  const s = load('https://desk.test/?view=all&k=abc', { session: null });
+  // A link with one tab never asks for them.
+  const s = load('https://desk.test/?view=grok&k=abc', { session: null });
   await new Promise((r) => setTimeout(r, 300));
   assert.equal(s.calls.some((k) => /source_list/.test(k)), false);
   console.log('source lists view: all checks passed');
