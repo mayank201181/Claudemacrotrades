@@ -417,6 +417,7 @@ export function open({button, row, i, asof, look, choose, ranks, card, selected}
     if (selected) {
       if (row.contract) info.append(' · ' + row.contract);
       if (h === 1 && row.from) info.append(' · from ' + date(row.from));
+      if (row.private && !finite(row.move[i])) info.append(node('div', 'muted', 'Some moves are withheld to keep daily prices private.'));
       if (row.late) info.append(node('div', 'warn', 'Before late settlement'));
       content.replaceChildren(summary(null, false), info, controls,
         node('p', 'small muted', 'Bands and charts are only available in Last market update.'));

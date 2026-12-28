@@ -95,10 +95,11 @@
           [r.private, r.late].some(v => v !== undefined && typeof v !== 'boolean') ||
           (r.disputed !== undefined && !(Array.isArray(r.disputed) && r.disputed.every(s => iso(s) && s <= date))) ||
           (r.from !== undefined && !(iso(r.from) && r.from < date)) ||
+          (r.unit !== undefined && (market.last === date || !['%', 'pts'].includes(r.unit) || market.unit === 'bp')) ||
           (r.contract !== undefined && typeof r.contract !== 'string')) throw Error('Invalid reading');
       markets.delete(r.id); // catches duplicates and leaves exactly the omitted markets
       const {name, group, unit} = market;
-      return {...r, name, group, unit, last:date, behind:0};
+      return {...r, name, group, unit:r.unit || unit, last:date, behind:0};
     });
     const left = [...markets.values()];
     if (left.some(r => r.last === date)) throw Error('Missing reading');
@@ -316,8 +317,10 @@
         'for onshore markets. The dollar index and the crosses use those dollar pairs. Each current commodity move stays on one futures contract at the ' +
         'exchange’s settlement, except the London Metal Exchange metals, which are the official 3-month price set at ' +
         'midday. A row that says “settlement window” was built before the settlement was out: it has the average price of the ' +
-        'minutes in which the exchange sets it, 0.02% away on average. Older moves can use the front month. See each market ' +
-        'for which roll days are left out. Bond and equity funds are adjusted for dividends.'),
+        'minutes in which the exchange sets it, 0.02% away on average. ' +
+        (d.date ? 'Past commodity moves use the busiest available contract over the five sessions to that date. Expired contracts may be missing. ' :
+          'Older moves can use the front month. See each market for which roll days are left out. ') +
+        'Bond and equity funds are adjusted for dividends.'),
       node('p', '', 'Swap rates come from the trades reported to DTCC: the median of those done on trading venues from 15:00 to ' +
         '17:00 where the swap trades, or of the last three before 17:00. Large private trades at old prices are left out; they ' +
         'can pull a whole-day median 30 to 80bp off the market. Against official yields over the past year the daily change ' +

@@ -201,7 +201,7 @@ def _usual(values, one, clock, need):
     return np.divide(total, n, out=np.full_like(total, np.nan), where=ok)
 
 
-def rolling(clock, loose, change, bad, switches=None):
+def rolling(clock, loose, change, bad, switches=None, *, raw_only=False):
     """Shared live and historical measurements. Only the denominator uses past windows.
 
     clock counts venue sessions. The print clock also counts a real observation
@@ -222,6 +222,9 @@ def rolling(clock, loose, change, bad, switches=None):
             length = np.maximum(h, clock - clock[i])
             valid = (end >= h) & (length <= h + int(h >= 5))
         move = change(i, end, valid)
+        if raw_only:  # Historical percentile samples need neither bases nor forward moves.
+            result[h] = move
+            continue
         normalized = move * np.sqrt(h / np.maximum(length, h))
         usable = ~(bad[i] | bad[end])
         if switches is not None:
@@ -254,9 +257,9 @@ def switch_blocks(days, excluded):
     return np.cumsum(breaks)
 
 
-def _latest(series, calendar, loose, excluded):
+def _latest(series, calendar, loose, excluded, *, extra=0):
     # Preserve the unit of the whole tape, including historical nonpositive prices.
-    offset = max(0, series.n - WARMUP)
+    offset = max(0, series.n - WARMUP - extra)
     days = series.d[offset:]
     clock = np.cumsum(session_clock(days, calendar))
 
@@ -562,7 +565,10 @@ def outside_rows(asof, now=None, mp=None, official=None, renew=feeds.renew, sgx=
         best = pick(books)
         got = best and (books[best] if root in SGX else windowed(mp, best, books[best], now))
         front = older.get(extremes.FRONTS.get(root))
-        return got and made(root, "Commodities", FUTURES[root][2], dict(asset_class="Commodities", unit="price"),
+        # The private books let Selected date repeat the volume decision at each cut.
+        if got:
+            books[best] = got
+        return got and made(root, "Commodities", FUTURES[root][2], dict(asset_class="Commodities", unit="price", _books=books),
                             *got[:2], SGX.get(root, "XCME"), best.split(".")[0] + "".join(got[3:]),
                             other=front, basis="front month" if front else ONE)
 
@@ -748,6 +754,12 @@ def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, roll
     except Exception as exc:  # noqa: BLE001 - independently optional, even after a successful history build
         _drop_scan(out)
         print(f"Movers scan unavailable ({type(exc).__name__})")
+    try:
+        from . import moves_dates
+
+        moves_dates.publish(out, doc, lines, archive["captured"])
+    except Exception as exc:  # noqa: BLE001 - even a malformed tape cannot cost the other publications
+        print(f"Movers dates unavailable ({type(exc).__name__})")
     return doc
 
 
