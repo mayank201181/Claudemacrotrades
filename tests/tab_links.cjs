@@ -1,0 +1,10 @@
+// Links that open one tab or one study for the signed-in reader (?tab=vol, ?tab=research&study=C28). node tests/tab_links.cjs
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const assert=require('node:assert/strict');const site=path.join(__dirname,'..','site');
+(async()=>{const srv=http.createServer((q,r)=>{const f=path.join(site,new URL(q.url,'http://x').pathname.replace(/\/$/,'/index.html'));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':'text/html'});r.end(b||'')})}).listen(8123);
+const b=await chromium.launch();
+for(const [u,tab,cards] of [['?tab=research&study=C28','research',['barriers']],['?tab=research&study=Euro%20shorts&by=opus','research',['es']],['?tab=vol','vol',[]],['?tab=bogus','themes',[]],['','themes',[]],['?view=history','history',[]]]){const p=await b.newPage();const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.route(/jsdelivr.*supabase/,r=>r.fulfill({contentType:'text/javascript',body:`window.__rpc=[];window.supabase={createClient:()=>{const s={user:{email:'a@b.c'},access_token:'x'};return{auth:{getSession:async()=>({data:{session:s}}),onAuthStateChange:(f)=>{return{data:{subscription:{unsubscribe(){}}}}},getUser:async()=>({data:{user:s.user}})},rpc:async(n)=>{window.__rpc.push(n);return{data:n==='dash_research'?{runs:[],studies:[{id:'C28',by:'codex',title:'barriers',d:'2026-12-27'},{id:'C29',by:'codex',title:'other',d:'2026-12-27'},{id:'Euro shorts',by:'opus',title:'es',d:'2026-12-22'}]}:n==='dash_index'?{digests:[],book:{}}:[],error:null}},from:()=>({select:()=>({})})}}};`}));
+await p.goto('http://localhost:8123/'+u);await p.waitForTimeout(1500);
+const got=await p.evaluate(()=>({active:[...document.querySelectorAll('[data-tab].active')].map(x=>x.dataset.tab),cards:[...document.querySelectorAll('.st-card h3')].map(x=>x.textContent)}));assert.deepEqual(got,{active:[tab],cards},u);assert.deepEqual(err,[],u);await p.close();}
+await b.close();srv.close();console.log('tab links ok');})();

@@ -108,7 +108,7 @@
     draw(el, deps);
   }
 
-  // Search opens one study: its maker's tab, every filter off, so the line is there.
-  const aim = (by) => { Object.assign(ui, { by, q: '', tag: '' }); };
+  // Search opens one study: its maker's tab, every filter off, so the line is there. A link (?tab=research&study=C28) also names the study.
+  const aim = (by, q = '') => { Object.assign(ui, { by, q, tag: '' }); };
   window.MacroDeskStudies = { render, aim, entries };
 })();
