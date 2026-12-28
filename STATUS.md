@@ -2386,7 +2386,11 @@ a compliance view). Details in `docs/history.md`.
     D14b strict test (prompt #1221, output #1224): two-year yields after the Christmas auction D, currencies near one-year lows
     at year-end B but smaller than dealing costs, Fed minutes after a hike C (no follow-through after the first half hour).
     Nothing flagged as a trade. Logged (latest.json, Studies tab). 92% of the weekly Codex limit left at 10:20 SGT.
-    Open: rerun C45 after Spain (30 Dec) and Germany (5 Jan); Chicago (30 Dec) and Dallas (28 Dec) into the ISM lean.
+    29 Dec 01:30 SGT (his ask 28 Dec 23:37: the same research for first-tier numbers): Dallas Fed call scored right. C58 (prompt PR
+    #1265, output draft PR #1268) second pass on ISM, US jobs and euro CPI of 5 to 8 Jan: no lean passes the strict test; unemployment
+    below consensus is the nearest, unproven. Logged (latest.json, leans_log.csv, Studies tab).
+    Open: rerun C58's update script with Chicago and Spain (30 Dec), claims (31 Dec), Germany, ISM, JOLTS (5 Jan), ADP (6 Jan);
+    result into the week-ahead brief of Sun 3 Jan.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
