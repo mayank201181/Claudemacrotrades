@@ -1537,7 +1537,7 @@
     $('#tradeDate').innerHTML = days.map((d, i) => `<option value="${i ? d : ''}" ${(i ? d : null) === state.asof ? 'selected' : ''}>${dayLabel(d)}${i ? '' : ' · latest'}</option>`).join('');
     const book = state.asof ? bookAsOf(full, state.asof) : full;
     // YTD (owner's ask, 14 Dec 2026): the year alone, a trade carried over from 31 Dec counting from its year-end mark.
-    const data = state.period === 'ytd' ? window.MacroDeskYTD?.ytdView?.(book, state.asof || sgtToday(), null, annualValue) : book;
+    const data = state.period === 'ytd' ? window.MacroDeskYTD?.ytdView?.(book, state.asof || sgtToday(), null, annualValue, !!UPKEEP_STOPPED) : book;
     if (!data) {
       syncPeriod({});
       $('#analytics').textContent = '';
@@ -1893,7 +1893,15 @@
   }
   // The hourly mark of an open trade in the latest book; a frozen convexity mark (touched or settled) does not age.
   const liveAsOf = (t) => (t.status === 'open' && hasLiveR(t) && t.live.touched_at == null && t.live.settled_px == null ? Date.parse(t.live.as_of) : NaN);
+  // Upkeep of every open trade stopped on the owner's decision (27 Dec 2026): dash-mark and dash-ingest leave the trades
+  // as they are while dash.config has `trade_upkeep_stopped`. The day here makes the page say so and print the date of
+  // the last price in place of its age and the lag alarm. To switch upkeep back on: delete that row and set this to ''.
+  // The tests of the running desk set window.MD_UPKEEP_STOPPED to ''.
+  const UPKEEP_STOPPED = typeof window.MD_UPKEEP_STOPPED === 'string' ? window.MD_UPKEEP_STOPPED : '2026-12-27';
+  const priceDay = (ts) => { const d = d10(sgtTime(ts)); return markDay(d) ? dayLabel(d) : ''; };
+  const markWhen = (ts) => (UPKEEP_STOPPED && ts ? `last price ${esc(priceDay(ts))}` : ago(ts));
   function staleTxt(t) {
+    if (UPKEEP_STOPPED && !t.carryMark) return '';
     if (!t.carryMark?.stale) return markAgeLabel(liveAsOf(t), Date.now(), t);
     const age = (Date.parse(viewDay()) - Date.parse(t.carryMark.d)) / 86400000;
     return age > 0 ? `stale by ${age} day${age === 1 ? '' : 's'}` : 'stale · no hourly mark';
@@ -1905,8 +1913,17 @@
       : `Hourly mark of ${sgtTime(t.live?.as_of)}; expected within the last 2 market hours`;
     return ` <b class="ti-lag" title="${esc(title)}">${label}</b>`;
   }
+  // The note above the list while upkeep is stopped: what no longer happens, and how old the prices are.
+  function upkeepNote(data) {
+    if (!UPKEEP_STOPPED || data.asof || !(data.trades || []).some((t) => t.status === 'open')) return '';
+    const days = data.trades.filter((t) => Number.isFinite(liveAsOf(t))).map((t) => d10(sgtTime(t.live.as_of))).sort();
+    const a = days[0], b = days.at(-1);
+    const span = !days.length ? '' : a === b ? ` The last prices are from ${esc(dayLabel(a))}.`
+      : ` The last prices are from ${esc(dayLabel(a))} to ${esc(dayLabel(b))}; each row shows its own.`;
+    return `<div class="card asof-note" role="note"><b>Not live.</b> Pricing and closing of trades stopped on ${esc(dayLabel(UPKEEP_STOPPED))}.${span} No trade closes at its stop, target or time limit any more.</div>`;
+  }
   function staleBanner(data) {
-    if (data.asof) return '';
+    if (data.asof || UPKEEP_STOPPED) return '';
     const rows = (data.trades || []).filter((t) => Number.isFinite(liveAsOf(t)));
     if (!rows.length || !rows.every(staleTxt)) return '';
     const at = rows.map(liveAsOf);
@@ -2201,7 +2218,7 @@
         const inner = [dOpen ? `${dOpen} durable` : '', cOpen ? `${cOpen} convexity` : ''].filter(Boolean).join(', ');
         const v = `${open.length + dOpen + cOpen}${inner ? ` <span class="small">(${inner})</span>` : ''}${pending.length ? ` +${pending.length}p` : ''}`;
         const what = inner ? `the other ${open.length}` : '';
-        return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}${note}${sizedSum(fresh, curR)}`, cls(openR), openCoverage(trades, data));
+        return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : UPKEEP_STOPPED ? 'at the last prices' : 'now'}${note}${sizedSum(fresh, curR)}`, cls(openR), openCoverage(trades, data));
       })(),
       cx ? stat('Convexity', fmtR(cx.cum), `${cx.html} · 1R = premium, never summed with linear R`, cls(cx.cum), openCoverage(all.filter(isConvex), data)) : '',
       tw ? stat('FX option twins', tw.n ? `${fmtR(tw.twin)} vs ${fmtR(tw.card)}` : '—', `average R since inception of the option against its card, ${tw.n} finished pair${tw.n === 1 ? '' : 's'} · ${tw.running} running · R18 trial, outside the book`) : '',
@@ -2390,12 +2407,12 @@
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
           <td class="num">${t.carryMark ? carryCell(t) : `
             ${weekly ? lvlT(weekly.mark, t) : t.status === 'open' && lv ? lvlT(lv.price, t) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvlT(t.marks[t.marks.length - 1].mark, t) : '—'}
-            <div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div>`}</td>
+            <div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? markWhen(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div>`}</td>
           <td class="num ${cls(r)}">${rCell(t, r)}</td>
         </tr>${whyRow(t, id, sub)}${isOpen ? `<tr class="detail"><td colspan="12">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
     const asofNote = data.asof ? `<div class="card asof-note"><b>Book as it stood on ${dayLabel(data.asof)}</b> <span class="muted small">· rebuilt from each card's opened, filled and closed dates and the daily marks up to that day; open R is the last daily mark on or before it. Twin valuations are unavailable here. Rolled levels and card text may reflect later edits. Pick "latest" above to return.</span></div>` : '';
-    $('#tradesBody').innerHTML = `${asofNote}${chips}${colBar}${trades.length ? '' : `<div class="card empty">No trades in this group${active.length ? ' with these column filters' : ''}.</div>`}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
+    $('#tradesBody').innerHTML = `${asofNote}${upkeepNote(data)}${chips}${colBar}${trades.length ? '' : `<div class="card empty">No trades in this group${active.length ? ' with these column filters' : ''}.</div>`}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
       ${[['pid', 'P'], ['title', 'Trade', '', 'mkt'], ['status', 'Status'], ['opened', 'In', '', 'in'], ['closed', 'Out', '', 'out'], ['entry', 'Entry'], ['stop', 'Stop'], ['target', 'Target'], ['rr', 'R:R', 'hide-sm'], ['p', 'p / EV', 'hide-sm'], ['mark', 'Mark'], ['r', 'R']].map(([k, label, c, fk]) =>
         `<th class="sortable${c ? ' ' + c : ''}${srt?.k === k ? ' sorted' : ''}" data-sort="${k}" title="${esc(TSORT[k].tip)}">${label}${srt?.k === k ? (srt.dir === 'asc' ? ' ▲' : ' ▼') : ''}${fk ? `<button class="thf${(fk === 'mkt' ? cc.mkt : rangeOf(cc[fk])) ? ' on' : ''}" data-flt="${fk}" aria-label="Filter ${label}">▾</button>` : ''}</th>`).join('')}
       </tr></thead><tbody>${rows}</tbody></table></div>
@@ -2446,7 +2463,7 @@
         <td class="num hide-sm">${pTxt} / ${fmtR(t.ev)}${thinTag(t)}</td>
         <td class="num">${t.carryMark ? carryCell(t) : `
           ${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}
-          <div class="muted small">${live ? `${ago(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div>`}</td>
+          <div class="muted small">${live ? `${markWhen(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div>`}</td>
         <td class="num ${cls(r)}">${rCell(t, r)}</td>
       </tr>${whyRow(t, id, sub)}${isOpen ? `<tr class="detail"><td colspan="12">${tradeDetail(t)}</td></tr>` : ''}`;
   }
@@ -2502,11 +2519,11 @@
         <div>Review</div><div>${esc(t.review || '—')}</div><div>Linked</div><div>${esc(meta.linked || '—')}</div>
         ${isClosed(t) ? `<div>Exit</div><div>${esc(t.exit_reason || '—')} · ${noResult(t) ? 'no result' : fmtR(t.result_r) + sizedTag(t, t.result_r)}${t.carry && !t.carry.missing && n(t.itd?.result_r) != null ? ` this year · ${fmtR(t.itd.result_r)} since inception` : ''}</div>` : ''}
         ${Object.keys(meta).filter((k) => /^ye\d{4}$/.test(k) && meta[k] && typeof meta[k] === 'object').sort().map((k) => `<div>Year-end ${esc(k.slice(2))}</div><div class="mono">${lvl(meta[k].mark)} on ${esc(d10(meta[k].d))} = ${fmtR(meta[k].r)} <span class="muted">(${esc(meta[k].basis || '')})</span></div>`).join('')}
-        ${lv && isConvex(t) ? `<div>${t.status === 'open' ? 'Live' : 'Final mark'}</div><div class="mono">${px(lv.price)} (${ago(lv.as_of)}) · V ${lv.v != null ? (n(lv.v) * 100).toFixed(1) + '%' : '—'} = ${fmtR(lv.r)} · daily ${px(lv.daily_close)} on ${esc(lv.daily_close_d || '')} · V ${lv.daily_v != null ? (n(lv.daily_v) * 100).toFixed(1) + '%' : '—'} = ${fmtR(lv.daily_r)}</div>
+        ${lv && isConvex(t) ? `<div>${t.status !== 'open' ? 'Final mark' : UPKEEP_STOPPED ? 'Last price' : 'Live'}</div><div class="mono">${px(lv.price)} (${t.status === 'open' ? markWhen(lv.as_of) : ago(lv.as_of)}) · V ${lv.v != null ? (n(lv.v) * 100).toFixed(1) + '%' : '—'} = ${fmtR(lv.r)} · daily ${px(lv.daily_close)} on ${esc(lv.daily_close_d || '')} · V ${lv.daily_v != null ? (n(lv.daily_v) * 100).toFixed(1) + '%' : '—'} = ${fmtR(lv.daily_r)}</div>
         ${lv.touched_at ? `<div>Touched</div><div class="mono">${esc(sgtTime(lv.touched_at))} at ${px(lv.touched_px)} · frozen at ${fmtR(lv.r)}</div>` : ''}
         ${lv.settled_px != null ? `<div>Settled</div><div class="mono">${px(lv.settled_px)} · paid ${(n(lv.paid) * 100).toFixed(1)}% = ${fmtR(lv.r)}</div>` : ''}
         <div>Since fill</div><div class="mono">hi ${px(lv.hi_since_fill)} · lo ${px(lv.lo_since_fill)} (live bars)</div>` : ''}
-        ${lv && !isConvex(t) ? `<div>Live</div><div class="mono">${px(lv.price)} (${ago(lv.as_of)}) · daily ${px(lv.daily_close)} on ${esc(lv.daily_close_d || '')} = ${fmtR(lv.daily_r)}</div>
+        ${lv && !isConvex(t) ? `<div>${UPKEEP_STOPPED ? 'Last price' : 'Live'}</div><div class="mono">${px(lv.price)} (${markWhen(lv.as_of)}) · daily ${px(lv.daily_close)} on ${esc(lv.daily_close_d || '')} = ${fmtR(lv.daily_r)}</div>
         <div>Since fill</div><div class="mono">hi ${px(lv.hi_since_fill)} · lo ${px(lv.lo_since_fill)}</div>` : ''}
       </div></div>
       <div><h4>Marks (book)</h4>${marks ? `<table class="grid"><tbody>${marks}</tbody></table>` : '<div class="muted">—</div>'}

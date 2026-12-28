@@ -62,7 +62,7 @@ function driver(parts) {
 }
 
 driver.begin = async work => {
-  const {txs, winner, ledger, held, fail} = context.getStore();
+  const {txs, winner, ledger, held, fail, stopped} = context.getStore();
   const trace = {calls: [], completed: false};
   txs.push(trace);
   function tag(parts, ...values) {
@@ -71,6 +71,7 @@ driver.begin = async work => {
     trace.calls.push({text, values});
     if (fail?.(text, txs.length)) throw new Error('injected child failure');
     if (text === lock) return [];
+    if (text.startsWith('select exists (select 1 from dash.config where key = \'trade_upkeep_stopped\')')) return [{off: !!stopped}];
     if (text.startsWith('select gmail_id from dash.digests')) return [{gmail_id: winner}];
     if (text.startsWith('select count(*)::int n from dash.tested')) return [{n: ledger}];
     if (text.startsWith('select updated from dash.book_state')) return held ? [{updated: held}] : [];
@@ -275,6 +276,11 @@ test('the wrong levels in both parser examples reach the actual write boundary',
   const [feed] = await thread([edition]);
   const b = row(feed, 'trades');
   assert.deepEqual([b.meta.gemini_forward, b.meta.spot_ref, b.entry, b.stop, b.target], [true,99,100,98,104]);
+});
+
+test('with trade upkeep stopped an edition is stored but no trade or book row is written', async () => {
+  const [tx] = await thread([edition], {stopped: true});
+  assert.deepEqual(operations(tx), ['insert into dash.raw', 'insert into dash.feeds']);
 });
 
 async function replayFeed(date) {

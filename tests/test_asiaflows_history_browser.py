@@ -96,7 +96,7 @@ def bars():
     return dict(version=1, series=meta), data
 
 
-def desk(browser, width, dark, shared, live, rank, details):
+def desk(browser, width, dark, shared, live, rank, details, *, scan=None):
     """Exercise app.js from a cold start, with only the test server and generated data."""
     page = browser.new_page(viewport=dict(width=width, height=844), color_scheme="dark" if dark else "light")
     page.set_default_timeout(6000)
@@ -132,12 +132,15 @@ def desk(browser, width, dark, shared, live, rank, details):
                 k = parse_qs(url.query).get("id", [None])[0]
                 return r.fulfill(json=dict(data, id=k) if k else index)
             if path in ("/app.js", "/style.css", "/asiaflows.js", "/asiaflows-history.js",
+                        "/asiaflows-scan.js", "/asiaflows-scan.css",
                         "/chart-data.js", "/history-chart.js") or path.endswith("/lightweight-charts.standalone.production.js"):
                 return r.fulfill(path=SITE / path.lstrip("/"))
         if url.hostname == "raw.githubusercontent.com":
             assert not {"authorization", "referer", "cookie"}.intersection(r.request.headers)
             if path.endswith("/asiaflows.json"):
                 return r.fulfill(json=live)
+            if path.endswith("/flows_scan.json") and scan is not None:
+                return r.fulfill(json=scan)
             if path.endswith("/flows_rank.json"):
                 return r.fulfill(json=rank)
             if "/flows_history/" in path:
@@ -149,7 +152,8 @@ def desk(browser, width, dark, shared, live, rank, details):
         return r.fulfill(status=404)
 
     page.route("**/*", route)
-    page.goto("https://desk.invalid/" + ("?view=all&k=fixture" if shared else ""))
+    args = ["view=all", "k=fixture"] if shared else []
+    page.goto("https://desk.invalid/" + ("?" + "&".join(args) if args else ""))
     page.locator(".asf-cell").first.wait_for()
     return page, requests, errors
 

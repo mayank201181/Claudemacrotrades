@@ -254,7 +254,7 @@ from .sources import moea_orders  # noqa: E402
 
 SERIES.append(dict(
     id="tw_orders", name="Taiwan monthly export orders", country="TWN", group="Taiwan",
-    kind="level", fetch=moea_orders.fetch, unit="US$ million", better="up", max_lag=54,
+    kind="level", fetch=moea_orders.fetch, seed=moea_orders.seed, unit="US$ million", better="up", max_lag=54,
     params=dict(pct_start=dt.date(1984, 1, 1)), source="Taiwan MOEA, adapted from open data 6845 (OGDL-Taiwan 1.0)",
     url="https://data.gov.tw/dataset/6845", touches="TWD, TAIEX, semis",
     why="Monthly USD orders received by Taiwan firms, released around the 20th of the next month. "

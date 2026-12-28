@@ -6,7 +6,8 @@
      { d, built_at, since?, before?: { 'theme|reason': people then }, themes: [{ k, name, q,
        sides: [{ t, why: [[code, reason]] } x2], voices: [{ n, a, d, s: 'a'|'b', r: [codes], t, u, since, was, c: day of the change, y: why }] }] }
    y is the reason in the person's own case (his ask, 27 Dec 2026, 20:43); 'none' = the source was read and gives none, 'unread' = it could
-   not be read in full, empty = not looked up yet. An empty r with no y: the person is listed as such and no reason is made up.
+   not be read in full, empty = nobody has looked. The "Why" line stands only where the person gave the reason (his words, 27 Dec 2026, 21:07: "don't
+   make up any reason or don't put any generic reason"); for everyone else there is no line at all.
    app.js calls MacroDeskDebates.render(el, deps). */
 (() => {
   const FEW = 6; // speakers shown on each side before "Show all"
@@ -38,17 +39,12 @@
     return [...rows, ...rest('+', 'Other reasons', free.filter(own)), ...rest('-', 'No reason found', free.filter((v) => !own(v)))];
   }
   const own = (v) => (v.y && v.y !== 'none' && v.y !== 'unread' ? v.y : '');
-  // Why the person thinks so: the own words where they were looked up, else the reasons the view is filed under.
-  function because(t, v) {
-    const filed = v.r.map((c) => t.sides['ab'.indexOf(v.s)].why.find((w) => w[0] === c)?.[1]).filter(Boolean).join('; ');
-    return own(v) || filed || (v.y === 'none' ? 'gave no reason' : v.y === 'unread' ? 'not known, the source could not be read in full' : 'not looked up yet');
-  }
 
   function voice(t, v, esc) {
     const date = safe(v.u) ? `<a href="${esc(v.u)}" target="_blank" rel="noopener">${day(v.d)}</a>` : day(v.d);
     const held = v.since ? ` · same view since ${month(v.since)}` : '';
     return `<li><div><b>${esc(v.n)}</b> <span class="db-meta">${v.a ? `${esc(v.a)} · ` : ''}${date}${held}</span>${old(v) ? ' <span class="db-old">old view</span>' : ''}</div>
-      <div>${esc(v.t)}</div><div class="db-because"><b>Why:</b> ${esc(because(t, v))}</div>${v.was ? `<div class="db-was">Changed. Was: ${esc(v.was)}</div>` : ''}</li>`;
+      <div>${esc(v.t)}</div>${own(v) ? `<div class="db-because"><b>Why:</b> ${esc(own(v))}</div>` : ''}${v.was ? `<div class="db-was">Changed. Was: ${esc(v.was)}</div>` : ''}</li>`;
   }
   // A bar as long as the number of people (his ask, 27 Dec 2026, 10:33): teal for the first side, orange for the second.
   // `most` is the longest bar of the page: one scale for all themes on the list, one for both sides inside a theme.

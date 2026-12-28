@@ -17,6 +17,9 @@
 //     A pending sleeve card with no numeric entry is a market entry (13 Dec 2026): it fills at the close of the
 //     proxy's first complete hourly bar on or after its open date, or is written void if that close had used more
 //     than half the stop distance.
+//   - UPKEEP SWITCH (owner's decision, 27 Dec 2026): while dash.config has a row `trade_upkeep_stopped`, nothing above
+//     that belongs to a trade runs: no live marks, twins, sleeve fills or year-end marks, and no trade row or stored
+//     mark is touched. Only the tested ideas' outcomes and their price bars go on. Undo: delete that row.
 // Invoked by pg_cron with the ingest token; read-only towards trades, except (1) the twin_* keys it adds to a
 // card's meta (the book never writes those keys, and ingest merges meta, so neither side overwrites the other) and
 // (2) a sleeve fill: status pending -> open (void for a market entry that fails the half-stop test), filled, entry and the meta keys filled_by and fill_basis, written
@@ -126,11 +129,13 @@ Deno.serve(async (req) => {
     // replays the capture as if that day were the year-end (a simulation; it never writes).
     const yeSim = dry && typeof body?.ye_day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.ye_day) ? body.ye_day as string : null;
 
+    // Upkeep switch: with the row present, the three trade queries return nothing, so no loop below reaches a trade.
+    const [{ off }] = await sql`select exists (select 1 from dash.config where key = 'trade_upkeep_stopped') as off`;
     const trades = await sql`select model, pid, status, tclass, proxy, direction, ref, entry, stop, target, filled, meta from dash.trades
-      where proxy is not null and status = 'open'`;
+      where not ${off}::boolean and proxy is not null and status = 'open'`;
     // Live marks only ever describe open trades, except a convexity card's touch or settlement (paid set),
     // which is kept once the card closes so the scorecard's paid uses the settlement share.
-    if (!dry) await sql`delete from dash.live_marks v where not exists (select 1 from dash.trades t where t.model = v.model and t.pid = v.pid
+    if (!dry && !off) await sql`delete from dash.live_marks v where not exists (select 1 from dash.trades t where t.model = v.model and t.pid = v.pid
       and (t.status = 'open' or (t.tclass = 'convexity' and v.paid is not null)))`;
     // References computed by the current method (ref_v = 4) are frozen; older ones are recomputed once.
     const known = new Map((await sql`select model, d::text d, idea, proxy, ref, ref_d::text ref_d from dash.idea_outcomes where ref_v = 4`).map((r) => [`${r.model}|${r.d}|${r.idea}`, r]));
@@ -138,12 +143,12 @@ Deno.serve(async (req) => {
       where proxy is not null and direction is not null and d >= current_date - 120`;
     // Twins still running: the card is open, or closed with its twin not yet touched, settled or closed with it.
     const twins = await sql`select model, pid, status, proxy, direction, filled, closed, structure, meta from dash.trades
-      where jsonb_exists(meta, 'twin') and filled is not null and proxy is not null and (status = 'open' or status like 'closed-%')
+      where not ${off}::boolean and jsonb_exists(meta, 'twin') and filled is not null and proxy is not null and (status = 'open' or status like 'closed-%')
         and coalesce(meta->>'twin_state', 'open') not in ('touch', 'expiry', 'view') and first_seen >= current_date - 200`;
     // Sleeve cards still pending (the weekly file is their only other writer). One without a proxy is fetched too,
     // so that the response can say it is not priced.
     const resting = await sql`select model, pid, status, tclass, proxy, direction, ref, entry, stop, target, opened, filled, meta from dash.trades
-      where tclass = 'macro' and status = 'pending' and filled is null and pid ~ '^M[0-9]+$'`;
+      where not ${off}::boolean and tclass = 'macro' and status = 'pending' and filled is null and pid ~ '^M[0-9]+$'`;
     const proxies = new Set<string>([...trades.map((t) => t.proxy), ...ideas.map((i) => i.proxy), ...twins.map((t) => t.proxy),
       ...resting.filter((t) => t.proxy).map((t) => t.proxy)]);
     const symbols = new Set<string>();
@@ -447,7 +452,7 @@ Deno.serve(async (req) => {
         last_d = excluded.last_d, ret_last = excluded.ret_last, updated_at = excluded.updated_at, ref_v = excluded.ref_v`;
     }
     const ok = !symbols.size || [...symbols].some(s => daily.get(s)?.length || hourly.get(s)?.length);
-    return new Response(JSON.stringify({ ok, ...(!ok ? { error: 'no usable Yahoo bars' } : {}), symbols: symbols.size, live: nLive, convexity: nConvex, convexity_skipped: convexSkipped,
+    return new Response(JSON.stringify({ ok, ...(!ok ? { error: 'no usable Yahoo bars' } : {}), symbols: symbols.size, ...(off ? { trade_upkeep: 'stopped' } : {}), live: nLive, convexity: nConvex, convexity_skipped: convexSkipped,
       twins: nTwin, twins_skipped: twinSkipped, twins_notes: twinNotes,
       sleeve_filled: sleeveFilled, sleeve_pending_unpriced: sleeveUnpriced, sleeve_pending_waiting: sleeveWaiting,
       outcomes: nOut, stale, stale_count: stale.length,
