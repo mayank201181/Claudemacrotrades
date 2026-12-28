@@ -15,5 +15,56 @@
     "as_of": "2026-12-28",
     "why_rejected": "Fresh excess reversed to −28.3 percentage points. Modern matched excess survived, but the search-adjusted p was 94.5%. TU fell after just 1/9 verified deadlines through 15:00.",
     "grade": "D"
+  },
+  {
+    "topic": 2,
+    "headline": "FX baskets fell in 13/17 year-ends versus 25/51 matched months. A calendar repair reverses the earlier comparison.",
+    "n": 17,
+    "base_rate": "94/180 fell at qualifying non-December month-ends, including one flat miss. The prior DXY clock reproduces 4/15 versus 88/179 rises.",
+    "caveat": "The final DXY close follows local FX fixes. The frozen pre-1990 result rests on 1988 alone. Removing 33 universally blank H.10 dates gives 3/6 versus 45/74. Funding uses historical proxies.",
+    "assets": [
+      "AUD",
+      "CAD",
+      "CHF",
+      "EUR",
+      "GBP",
+      "JPY",
+      "NOK",
+      "NZD",
+      "SEK",
+      "CNY",
+      "HKD",
+      "IDR",
+      "INR",
+      "KRW",
+      "MYR",
+      "PHP",
+      "SGD",
+      "THB",
+      "TWD",
+      "BRL",
+      "MXN",
+      "ZAR",
+      "DXY"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The matched excess survives, but the raw p of 4.42% becomes 100% after the search. Excluding 1997 leaves a mean loss of 0.014% relative to inverse DXY and 0.036% after proxy funding, below the 5 bp cost.",
+    "grade": "B"
+  },
+  {
+    "topic": 3,
+    "headline": "Hike minutes retained the first TU sign in 26/27 overlapping windows. Only 14/27 continued in the next half-hour, or 15/28 with all exact endpoints.",
+    "n": 28,
+    "base_rate": "65/151 signed TU minutes windows, 50/123 after holds or cuts. Matched 14:00 quiet dates 8/15 vs 6/15 hike dates.",
+    "caveat": "One nominal 2005 clock adds a case to D14. Independent dealer prices confirm 12/20 paired hits on the same dates. No prior December hike in the 2005–26 panel had minutes released before year-end.",
+    "assets": [
+      "TU",
+      "TY",
+      "German Bund CFD",
+      "UK gilt CFD"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "Only 11/28 positive net of 1/128 point, 11/26 gross next-session hits. Same-day hours support continuation, but matched weekdays beat the rule. Raw p 15.19%, search-adjusted p 100%.",
+    "grade": "C"
   }
 ]

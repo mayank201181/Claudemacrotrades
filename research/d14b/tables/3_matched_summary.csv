@@ -1,0 +1,5 @@
+asset,kind,anchors,hits,rate,matched_rate,mean_gap
+TU,same clock,15,6,0.4,0.5333333333,-0.1333333333
+TU,same day,25,13,0.52,0.3333333333,0.1866666667
+TY,same clock,16,5,0.3125,0.4375,-0.125
+TY,same day,31,12,0.3870967742,0.4086021505,-0.02150537634

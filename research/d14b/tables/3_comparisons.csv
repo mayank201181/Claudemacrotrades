@@ -1,0 +1,107 @@
+asset,sample,outcome,n,hits,fraction,flat_second,median_gross_points,mean_net_price_bp,median_net_price_bp,net_positive,paths,median_worst_price_bp,median_best_price_bp
+TU,all minutes,hit,151,65,0.4304635762,23,0,-0.8572476869,-0.7120478496,36,151,-1.531980084,0
+TU,all minutes,next_hit,144,71,0.4930555556,,,,,,,,
+TU,all minutes,overlap_hit,151,127,0.8410596026,,,,,,,,
+TU,hikes,hit,28,15,0.5357142857,4,0.00781245,-0.1378052624,0,11,28,-2.041559406,0.7604245175
+TU,hikes,next_hit,26,11,0.4230769231,,,,,,,,
+TU,hikes,overlap_hit,28,27,0.9642857143,,,,,,,,
+TU,holds,hit,107,45,0.4205607477,17,0,-0.7611371641,-0.7106815436,22,107,-1.473459314,0
+TU,holds,next_hit,104,52,0.5,,,,,,,,
+TU,holds,overlap_hit,107,88,0.8224299065,,,,,,,,
+TU,cuts,hit,16,5,0.3125,2,-0.015625,-2.759011051,-2.24660485,3,16,-2.24660485,0
+TU,cuts,next_hit,14,8,0.5714285714,,,,,,,,
+TU,cuts,overlap_hit,16,12,0.75,,,,,,,,
+TU,non-hikes,hit,123,50,0.406504065,19,0,-1.021023198,-0.7123521869,25,123,-1.519179643,0
+TU,non-hikes,next_hit,118,60,0.5084745763,,,,,,,,
+TU,non-hikes,overlap_hit,123,100,0.8130081301,,,,,,,,
+TU,official clock hikes,hit,22,12,0.5454545455,2,0.00781245,-0.4185139326,0,8,22,-2.185423594,0.7679731641
+TU,official clock hikes,next_hit,21,8,0.380952381,,,,,,,,
+TU,official clock hikes,overlap_hit,22,22,1,,,,,,,,
+TU,complete grid hikes,hit,27,14,0.5185185185,4,0.0078124,-0.1709081306,0,10,27,-2.165127021,0.7648768548
+TU,complete grid hikes,next_hit,25,10,0.4,,,,,,,,
+TU,complete grid hikes,overlap_hit,27,26,0.962962963,,,,,,,,
+TU,available in D14 hikes,hit,27,14,0.5185185185,4,0.0078124,-0.1709081306,0,10,27,-2.165127021,0.7648768548
+TU,available in D14 hikes,next_hit,25,10,0.4,,,,,,,,
+TU,available in D14 hikes,overlap_hit,27,26,0.962962963,,,,,,,,
+TU,outside roll watch hikes,hit,18,9,0.5,4,0.0039062,-0.3656805341,-0.3608545035,6,18,-2.185423594,0.3690309248
+TU,outside roll watch hikes,next_hit,18,9,0.5,,,,,,,,
+TU,outside roll watch hikes,overlap_hit,18,18,1,,,,,,,,
+TU,dealer hikes,hit,22,14,0.6363636364,2,0.008,-0.2400804049,0.01812654062,13,22,-1.854522125,0.7916391414
+TU,dealer hikes,next_hit,19,7,0.3684210526,,,,,,,,
+TU,dealer hikes,overlap_hit,22,21,0.9545454545,,,,,,,,
+TU,dealer paired hikes,hit,20,12,0.6,2,0.008,-0.3600953738,0.0180760889,11,20,-1.854522125,0.7916391414
+TU,dealer paired hikes,next_hit,17,6,0.3529411765,,,,,,,,
+TU,dealer paired hikes,overlap_hit,20,19,0.95,,,,,,,,
+TU,dealer-only coverage hikes,hit,2,2,1,0,0.018,0.9600692839,0.9600692839,2,2,-1.777681611,1.339655156
+TU,dealer-only coverage hikes,next_hit,2,1,0.5,,,,,,,,
+TU,dealer-only coverage hikes,overlap_hit,2,2,1,,,,,,,,
+TU,Beige Book,hit,110,34,0.3090909091,23,0,-0.9357465255,-0.7606449809,14,110,-1.490550125,0
+TU,same clock,hit,15,8,0.5333333333,1,0.0039062,-0.9734741884,-0.3830634746,2,15,-2.279721874,0
+TU,same day,hit,57,21,0.3684210526,16,0,-0.7163569826,-0.7543184733,16,57,-1.52172259,0
+TY,all minutes,hit,158,61,0.3860759494,15,-0.015625,-2.48553049,-2.495332245,48,158,-5.588700269,2.686765579
+TY,all minutes,next_hit,150,73,0.4866666667,,,,,,,,
+TY,all minutes,overlap_hit,158,132,0.835443038,,,,,,,,
+TY,hikes,hit,31,12,0.3870967742,2,-0.015625,-2.306520082,-2.767017156,9,31,-5.920663114,2.805442559
+TY,hikes,next_hit,29,10,0.3448275862,,,,,,,,
+TY,hikes,overlap_hit,31,26,0.8387096774,,,,,,,,
+TY,holds,hit,113,46,0.407079646,13,0,-1.967531817,-1.446340758,36,113,-5.049867441,2.506579772
+TY,holds,next_hit,109,58,0.5321100917,,,,,,,,
+TY,holds,overlap_hit,113,95,0.8407079646,,,,,,,,
+TY,cuts,hit,14,3,0.2142857143,0,-0.0625,-7.062899968,-7.090100814,3,14,-9.92614114,2.024842741
+TY,cuts,next_hit,12,5,0.4166666667,,,,,,,,
+TY,cuts,overlap_hit,14,11,0.7857142857,,,,,,,,
+TY,non-hikes,hit,127,49,0.3858267717,13,-0.015625,-2.529225944,-2.381519409,39,127,-5.55247085,2.506579772
+TY,non-hikes,next_hit,121,63,0.520661157,,,,,,,,
+TY,non-hikes,overlap_hit,127,106,0.8346456693,,,,,,,,
+TY,official clock hikes,hit,23,7,0.3043478261,2,-0.015625,-4.197263834,-2.978406552,5,23,-8.405715887,2.598414967
+TY,official clock hikes,next_hit,22,8,0.3636363636,,,,,,,,
+TY,official clock hikes,overlap_hit,23,18,0.7826086957,,,,,,,,
+TY,complete grid hikes,hit,31,12,0.3870967742,2,-0.015625,-2.306520082,-2.767017156,9,31,-5.920663114,2.805442559
+TY,complete grid hikes,next_hit,29,10,0.3448275862,,,,,,,,
+TY,complete grid hikes,overlap_hit,31,26,0.8387096774,,,,,,,,
+TY,available in D14 hikes,hit,31,12,0.3870967742,2,-0.015625,-2.306520082,-2.767017156,9,31,-5.920663114,2.805442559
+TY,available in D14 hikes,next_hit,29,10,0.3448275862,,,,,,,,
+TY,available in D14 hikes,overlap_hit,31,26,0.8387096774,,,,,,,,
+TY,outside roll watch hikes,hit,19,6,0.3157894737,1,-0.046875,-4.883631675,-5.603810591,3,19,-8.405715887,2.598414967
+TY,outside roll watch hikes,next_hit,19,8,0.4210526316,,,,,,,,
+TY,outside roll watch hikes,overlap_hit,19,14,0.7368421053,,,,,,,,
+TY,dealer hikes,hit,31,13,0.4193548387,2,-0.009,-1.780300388,-2.179454274,11,31,-5.194078129,2.849035187
+TY,dealer hikes,next_hit,29,14,0.4827586207,,,,,,,,
+TY,dealer hikes,overlap_hit,31,27,0.8709677419,,,,,,,,
+TY,dealer paired hikes,hit,29,11,0.3793103448,2,-0.015,-2.327680153,-2.738801098,10,29,-5.927198387,2.81090137
+TY,dealer paired hikes,next_hit,27,12,0.4444444444,,,,,,,,
+TY,dealer paired hikes,overlap_hit,29,25,0.8620689655,,,,,,,,
+TY,dealer-only coverage hikes,hit,2,2,1,0,0.094,6.156706203,6.156706203,1,2,-2.714598371,8.834278166
+TY,dealer-only coverage hikes,next_hit,2,2,1,,,,,,,,
+TY,dealer-only coverage hikes,overlap_hit,2,2,1,,,,,,,,
+TY,Beige Book,hit,129,48,0.3720930233,11,-0.015625,-1.849620187,-2.489110143,41,129,-5.270092227,1.406271973
+TY,same clock,hit,16,7,0.4375,1,-0.0078125,-1.875163583,-1.990579259,4,16,-5.922929417,1.378600143
+TY,same day,hit,83,32,0.3855421687,13,0,-0.7949022434,-1.446968601,28,83,-4.301075269,1.47601476
+TU,BoE US2 CFD all,hit,20,8,0.4,6,0,-0.5670811958,-0.7109903478,7,20,-1.461555518,0.01727908162
+TU,BoE US2 CFD hikes,hit,1,0,0,0,-0.008,-1.55316871,-1.55316871,0,1,-1.55316871,-0.7673758447
+TU,BoE archive all,hit,0,0,,0,,,,0,0,,
+TU,BoE archive hikes,hit,0,0,,0,,,,0,0,,
+TY,BoE US10 CFD all,hit,79,41,0.5189873418,11,0.015,-0.6620622584,-0.05240738567,37,79,-3.969166071,2.489861996
+TY,BoE US10 CFD hikes,hit,3,1,0.3333333333,0,-0.015,-0.9753484125,-2.86831507,1,3,-4.456140351,-1.463426056
+TY,BoE archive all,hit,0,0,,0,,,,0,0,,
+TY,BoE archive hikes,hit,0,0,,0,,,,0,0,,
+UK,BoE UK local 10y CFD all,hit,93,45,0.4838709677,2,0,-1.039168999,-1.863635153,39,93,-7.459797358,4.560656735
+UK,BoE UK local 10y CFD hikes,hit,3,2,0.6666666667,0,0.01,-4.056326185,-0.9623805445,1,3,-2.887141634,2.805127774
+DE,ECB DE local 10y CFD all,hit,94,39,0.414893617,5,-0.01,-2.340131344,-2.041279569,32,94,-5.617177626,2.128505767
+DE,ECB DE local 10y CFD hikes,hit,12,2,0.1666666667,0,-0.07,-4.942376178,-6.864124518,2,12,-11.41859803,2.128505767
+TU,ECB US2 CFD all,hit,44,23,0.5227272727,3,0.003,-0.9186945635,-0.4673337442,19,44,-1.551011236,0.3979323949
+TU,ECB US2 CFD hikes,hit,11,7,0.6363636364,0,0.008,-1.00886208,0.01791874922,6,11,-2.152110425,1.301132664
+TU,ECB Yahoo all,hit,0,0,,0,,,,0,0,,
+TU,ECB Yahoo hikes,hit,0,0,,0,,,,0,0,,
+TU,ECB archive all,hit,0,0,,0,,,,0,0,,
+TU,ECB archive hikes,hit,0,0,,0,,,,0,0,,
+TU,ECB gap all,hit,0,0,,0,,,,0,0,,
+TU,ECB gap hikes,hit,0,0,,0,,,,0,0,,
+TY,ECB US10 CFD all,hit,72,40,0.5555555556,12,0.0115,-0.9059779278,-0.3533506728,34,72,-4.536287365,2.780550215
+TY,ECB US10 CFD hikes,hit,12,7,0.5833333333,1,0.012,-2.023290813,-0.3236636604,6,12,-5.747015145,4.326943634
+TY,ECB Yahoo all,hit,0,0,,0,,,,0,0,,
+TY,ECB Yahoo hikes,hit,0,0,,0,,,,0,0,,
+TY,ECB archive all,hit,0,0,,0,,,,0,0,,
+TY,ECB archive hikes,hit,0,0,,0,,,,0,0,,
+TY,ECB gap all,hit,0,0,,0,,,,0,0,,
+TY,ECB gap hikes,hit,0,0,,0,,,,0,0,,

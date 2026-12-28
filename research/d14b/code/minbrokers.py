@@ -43,8 +43,13 @@ def broker_bars(key):
     start,end=('08:05','16:00') if tz!=NY else ('08:35','15:00')
     span=local.between_time(start,end)
     byday=span.groupby(span.index.normalize())
-    ranges=(byday.high.max()-byday.low.min()).where(byday.close.count()>=30)
+    observed=byday.high.max()-byday.low.min()
+    ranges=observed.where(byday.close.count()>=30)
     adr=ranges.shift().rolling(20).mean()
+    # Sparse sessions are flagged. Keep the actual observed high-low instead
+    # of dropping a day or filling the gap with a different asset.
+    sparse=observed.shift().rolling(20).mean()
+    adr.attrs['proxy']=sparse.loc[adr.isna()&sparse.gt(0)].to_dict()
     bars=x.tz_convert(NY).tz_localize(None)
     return bars.loc[~bars.index.duplicated(keep=False)],adr
 

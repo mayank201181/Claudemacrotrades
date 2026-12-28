@@ -178,7 +178,14 @@ def tu_paths(events,curves):
 def latest():
     rows=[]
     for ticker in ('ZT=F','ZTH27.CBT'):
+        if not (C/ticker).exists():
+            print('Dated quote unavailable. Leaving the original 28 December snapshot in place.')
+            return
         m=json.loads((C/ticker).read_text())['chart']['result'][0]['meta']
+        seen=pd.Timestamp(m['regularMarketTime'],unit='s',tz='UTC').tz_convert('Asia/Singapore')
+        if seen.strftime('%Y-%m-%d')!='2026-12-28' or 'Mar-2027' not in m['shortName']:
+            print('Quote belongs to another session or contract. Leaving the dated snapshot in place.')
+            return
         rows.append(dict(symbol=ticker,contract=m['shortName'],price=m['regularMarketPrice'],previous_close=m['previousClose'],
                          asof_sgt=pd.to_datetime(m['regularMarketTime'],unit='s',utc=True).tz_convert('Asia/Singapore')))
     pd.DataFrame(rows).to_csv('tables/1_quote.csv',index=False)

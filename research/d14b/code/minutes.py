@@ -9,6 +9,7 @@ import urllib.request
 
 import numpy as np
 import pandas as pd
+from pandas.tseries.holiday import USFederalHolidayCalendar
 
 D = Path('.cache/d14/tables')
 C = Path('.cache/min')
@@ -77,10 +78,23 @@ def tape(asset):
     daily = pd.DataFrame(day['indicators']['quote'][0],index=ix).loc[:CUT]
     closed = pd.read_csv(D/'12_closures.csv',parse_dates=['date'])
     skip = closed.loc[closed.ticker.eq(SYMBOL[asset]),'date']
-    daily = daily.loc[~(daily.index.isin(skip)&daily.close.isna())]
+    # Equity-proxy closures omit past bond-market days off. A federal
+    # holiday is excluded only when both futures feeds have no print.
+    no_trade = USFederalHolidayCalendar().holidays(daily.index.min(),CUT)
+    m5dates = both.dropna(subset=['close']).index.normalize().unique()
+    holidays = no_trade.difference(m5dates)
+    is_closed = daily.index.isin(skip)|daily.index.isin(holidays)
+    daily = daily.loc[~(is_closed&daily.close.isna())]
     assert daily.index.is_unique
     ranges = (daily.high-daily.low).where((daily.low>0)&(daily.high>=daily.low))
     adr = ranges.shift().rolling(20).mean()
+    # The daily denominator stays missing when the tape proves the market
+    # traded. Provide a separate, flagged regular-hours proxy for those dates.
+    daytime = both.between_time('08:35','15:00')
+    byday = daytime.groupby(daytime.index.normalize())
+    observed = (byday.high.max()-byday.low.min()).where(byday.close.count()>=30)
+    supplemental = ranges.fillna(observed).shift().rolling(20).mean()
+    adr.attrs['proxy'] = supplemental.loc[adr.isna()&supplemental.notna()].to_dict()
     return both, adr, x.index.max().normalize()
 
 
@@ -115,6 +129,8 @@ def excursion(block, entry, first, adr, fee, prefix):
         for tag, px in [('worst',lo if first>0 else hi),('best',hi if first>0 else lo),
                         ('end',block.close.iloc[-1])]:
             net = (px-entry)*np.sign(first)-fee
+            if abs(net)<1e-6:  # source precision is below a millionth of a point
+                net = 0.
             out[prefix+tag+'_price_bp'] = net*1e4/entry
             out[prefix+tag+'_adr'] = net/adr if adr>0 else NAN
     return out
@@ -125,6 +141,10 @@ def measure(asset, bars, stamp, adr, archive_end, ndate=pd.NaT, enabled=True):
     output = {'asset':asset,'date':d,'clock_et':stamp.strftime('%H:%M'),
               'adr20_points':adr.get(d,NAN),'cost_points':COST[asset],
               'source':'archive' if d<=archive_end else 'Yahoo' if d>=pd.Timestamp('2026-11-01') else 'gap'}
+    if pd.isna(output['adr20_points']) and d in adr.attrs.get('proxy',{}):
+        output.update(adr20_points=adr.attrs['proxy'][d],adr20_proxy=True)
+    else:
+        output['adr20_proxy']=False
     first_hour = bars.reindex(pd.date_range(stamp, periods=13, freq='5min'))
     if not enabled:
         first_hour.loc[:,:] = NAN
@@ -166,7 +186,7 @@ def measure(asset, bars, stamp, adr, archive_end, ndate=pd.NaT, enabled=True):
 def rolls(x, asset):
     prices = pd.read_csv(C/('US2.csv' if asset=='TU' else 'US10.csv'),
                          parse_dates=['DATETIME']).set_index('DATETIME')
-    prices = prices.loc[prices.index.hour==23]
+    prices = prices.loc[prices.index==prices.index.normalize()+pd.Timedelta(hours=23)]
     prices.index = prices.index.normalize()
     p = prices.reindex(x.date).reset_index(drop=True)
     q = prices.reindex(x.next_date).reset_index(drop=True)
