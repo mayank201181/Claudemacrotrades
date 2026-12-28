@@ -118,7 +118,7 @@ needed to collect data. This draft does not activate the job.
 by a stable key before filtering its day. [model.py](../flowcal/model.py) applies units, time zones,
 ownership and historical comparisons. [feeds.py](../flowcal/feeds.py) supplies public downloads,
 payment calendars and dollar translations. [flowcal.js](../site/flowcal.js) reads the data branch only
-when selected. The [sample](../flowcal/sample/) includes the four offline browser captures.
+when selected. Offline browser captures come from `tests/flowcal_browser.cjs`.
 
 ### Reachability
 
