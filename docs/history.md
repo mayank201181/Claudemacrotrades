@@ -12,6 +12,10 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+- **28 Dec 2026, a code on the whole-dashboard link lasts 15 days** (asked 20:00 SGT). An approval used to last until it was revoked. The
+  days now run from the moment the code is entered; then the device gets the code page and a fresh code goes to his mail. The
+  server checks it on every read, so a page left open ends too. The Astra reader, approved 14 Dec, would have stopped on 29 Dec
+  and is exempt. Allow used to keep the first approval date and now starts the days again. Migration 068.
 - **28 Dec 2026, the whole-dashboard link shows today's MacroDesk** (asked 19:26 SGT, a link for a friend's feedback; 19:29: "this is
   opening an older version of MacroDesk, not the new version"). Each new page since 22 Dec was switched on for his sign-in only, one
   exception at a time, so the link had stood still. Turned round: the link now follows the signed-in view by default (`ONE` in
