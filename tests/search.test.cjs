@@ -12,7 +12,8 @@ const FEEDS = [
   feedRow('youtube', 'opus', '2026-12-25', `${filler}<ul><li>Zebra strategist sees gold higher.</li></ul>`), feedRow('youtube', 'opus', '2026-12-24', '<ul><li>Old zebra call on copper.</li></ul>'),
   feedRow('podcast', 'opus', '2026-12-25', '<p>USDJPY talk &lt;img src=x onerror=boom()&gt; zebra</p>'), feedRow('substack', 'claude', '2026-12-20', '<p>zebra from Substack</p>'),
   feedRow('deepdive', 'opus', '2026-12-24', '<p>Deep zebra dive</p>'), feedRow('grok', 'grokbot', '2026-12-25', '<p>Morning zebra report</p>'),
-  { ...feedRow('takeaways', 'antigravity_opus_writer', '2026-12-25', page('giraffe')), sections: [{ title: '', html: page('giraffe') }] },
+  { ...feedRow('takeaways', 'opus_writer', '2026-12-25', page('giraffe')), sections: [{ title: '', html: page('giraffe') }] },
+  { ...feedRow('takeaways', 'antigravity_opus_writer', '2026-12-24', ''), sections: [{ title: '', html: '<h2>Themes of the day</h2><h3>New (1)</h3><p><b>1. Okapi headline</b> from Hybrid<br>small line</p>' }] },
 ];
 const GROK = Array.from({ length: 60 }, (_, i) => ({ gmail_id: 'g' + i, family: 'groklive', source: 'finds', d: '2026-12-25', subject: `GROK FINDS · Fri 25 Dec · ${i} items`,
   sent_at: new Date(Date.parse('2026-12-25T09:58:00Z') - i * 600000).toISOString(), parsed_at: '2026-12-25T10:00:00Z', sections: [{ title: '', html: `<p>Mail ${i}${i === 40 ? ' zebra far down' : ''}</p>` }] }));
@@ -84,6 +85,8 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
       await tapped(p, hit, seen).catch((e) => { throw new Error(`${hit}: ${e.message}`); });
       assert.equal(await p.evaluate(() => localStorage.getItem('tab')), tab, hit);
     }
+    // A page of Hybrid, which left News on 28 Dec 2026, opens under Sources, Older pages.
+    await ask(p, 'okapi'); await tapped(p, 'Okapi', 'Okapi headline'); assert.equal(await p.evaluate(() => localStorage.getItem('tab')), 'olderpages');
     await ask(p, 'japan cpi'); assert.match(await p.textContent('#searchOut'), /2\.9.*old|2\.9.*stale/i, 'a late line says so');
     await tapped(p, 'CPI', 'CPI');
     await ask(p, 'vol'); await p.click('[data-tab-go="vol"]'); assert.equal(await p.evaluate(() => localStorage.getItem('tab')), 'vol');

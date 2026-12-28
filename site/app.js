@@ -68,15 +68,17 @@
   const initialTab = askedTab ? askedTab : analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
     : (['history', 'themestest'].includes(lastTab) ? null : lastTab === 'next48' ? 'attention' : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
-  // The pages on News: Hybrid (Antigravity + Opus) and Carbon since 26 Dec 2026, and from 28 Dec (his words that day) six
-  // writers on one set of notes: Grok, Codex, Neon, Antigravity, Opus 5.6 and Carbon, whose page of that kind stands beside
-  // its own under the one Carbon button. Each button waits for its first page. The older pages, Opus alone among them, and the Comparison are sub-tabs of Sources.
+  // The pages on News, from 28 Dec 2026 (his words that day): six writers on one set of notes, Opus 5.6, Carbon, Grok, Codex,
+  // Neon and Antigravity. Carbon's page of that kind stands beside its own under the one Carbon button. Each button waits for
+  // its first page. Hybrid (Antigravity + Opus, 24 to 28 Dec) left News on 28 Dec, 17:29 SGT ("just remove that hybrid for now
+  // and keep only the remaining 6 models"); its pages stay under Sources, Older pages, with Opus alone, Fable and the others.
   // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. Share links keep
   // their one switch.
-  const TRIAL = ['grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer', 'opus_writer'], DAILY = ['antigravity_opus_writer', 'carbon', ...TRIAL], OLDER = ['fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
+  const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer'], DAILY = ['opus_writer', 'carbon', ...TRIAL.slice(1)];
+  const MAILED = [...DAILY, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
-  // A new visit opens Hybrid; a reload of the same visit stays on the page he was reading.
+  // A new visit opens Opus 5.6; a reload of the same visit stays on the page he was reading.
   const visit = (v) => { try { return v ? sessionStorage.setItem('page', v) : sessionStorage.getItem('page'); } catch { return null; } };
   if (!SHARE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
   else if (PAGE_TABS.includes(state.tab) || state.tab === 'debates') state.tab = 'themes';
@@ -496,7 +498,7 @@
   // (8 to 10 Nov 2026).
   const NOT_DUE = new Set(['fable 2026-12-23']); // a run left out on purpose is no alarm (owner's choice, 23 Dec: Opus only)
   // His words: nothing on Fable any more (24 Dec 2026, 09:12); the page of Opus on its own "we can let go" (28 Dec, 09:55).
-  const ENDED = { fable: '2026-12-24', opus: '2026-12-25' };
+  const ENDED = { fable: '2026-12-24', opus: '2026-12-25', [HYBRID]: '2026-12-28' };
   const notDue = (m, d) => NOT_DUE.has(`${m} ${d}`) || !!(ENDED[m] && d > ENDED[m]);
   function digestAlert(index, nowMs) {
     const sgt = new Date(nowMs + 8 * 3600000);
@@ -506,7 +508,7 @@
     const missing = [['fable', 'Fable', 10 * 60], ['opus', 'Opus', 10 * 60]].filter(([m, , due]) => mins >= due && !days(m).includes(today) && !notDue(m, today));
     // The page he reads daily from 26 Dec 2026. A list that could not be read raises no alarm.
     const main = DAILY[0], got = (index?.feeds || []).filter((x) => x?.sources?.includes(main)).map((x) => x.d).sort();
-    if (got.length && mins >= 10 * 60 && !got.includes(today)) missing.push([main, SOURCE_NAME[main]]);
+    if (got.length && mins >= 10 * 60 + 30 && !got.includes(today)) missing.push([main, SOURCE_NAME[main]]);
     if (!missing.length) return '';
     const latest = missing.map(([m, name]) => { const ds = m === main ? got : days(m); return `${missing.length > 1 ? name + ' ' : ''}${ds.length ? dayLabel(ds[ds.length - 1]) : 'none'}`; }).join(', ');
     return `No ${missing.map(([, name]) => name).join(' or ')} Macro Takeaways for ${dayLabel(today)} in the dashboard (checked ${sgt.toISOString().slice(11, 16)} SGT). Latest: ${latest}.`;
@@ -663,13 +665,12 @@
     if (own && shownModel !== state.model) { if (shownModel) state.date = null; shownModel = state.model; }
     document.querySelectorAll('#modelSeg button').forEach((b) => {
       const m = b.dataset.model;
-      if (SHARE) { if (DAILY.includes(m)) b.hidden = true; return; }
-      b.hidden = older ? !OLDER.includes(m) : own ? !DAILY.includes(m) || (TRIAL.includes(m) && !newestPage(m)) : DAILY.includes(m);
+      if (SHARE) { if (MAILED.includes(m)) b.hidden = true; return; }
+      b.hidden = older ? !OLDER.includes(m) : own ? !DAILY.includes(m) || (TRIAL.includes(m) && !newestPage(m)) : MAILED.includes(m);
       const name = b.querySelector('span'), last = own && !older ? lastPage(m) : '';
       if (m === 'opus') name.textContent = own ? 'Opus 5.6 high' : 'Opus 5.6';
       if (m === 'gemini') name.textContent = older ? 'Others' : 'Gemini';
-      b.querySelector('small').textContent = m === DAILY[0] ? `(antigravity + opus)${last && ` ${last}`}`
-        : older ? { fable: 'to 24 Dec', opus: 'to 25 Dec', gemini: 'Neon, Gemini + Opus and more, to 25 Dec' }[m] || '' : last;
+      b.querySelector('small').textContent = older ? { [HYBRID]: '(antigravity + opus) to 28 Dec', fable: 'to 24 Dec', opus: 'to 25 Dec', gemini: 'Neon, Gemini + Opus and more, to 25 Dec' }[m] || '' : last;
     });
     if (dayPages.model !== state.model) dayPages = { model: state.model, shown: '' };
     // What is not a theme waits behind one button (his ask, 25 Dec 2026, 17:45). It carries ⚠ when a page is late.
@@ -921,7 +922,7 @@
     if (grokLive()) return null;
     if (FEEDS[state.tab] && state.tab !== 'takeaways') return state.tab;
     if (state.model === 'gemini' && (onThemes() || state.tab === 'questions')) return 'takeaways';
-    if (ownThemes() && DAILY.includes(state.model)) return 'takeaways';
+    if (ownThemes() && MAILED.includes(state.model)) return 'takeaways';
     return null;
   }
   // On the signed-in News tab every daily page has a button of its own, so each shows its own days only and the
@@ -932,11 +933,11 @@
   const inView = (family) => {
     if (feedView(family) === family) return () => true;
     const m = state.model;
-    return DAILY.includes(m) ? (src) => onButton(m, src) : (src) => !DAILY.includes(src) && src !== SAME.carbon;
+    return MAILED.includes(m) ? (src) => onButton(m, src) : (src) => !MAILED.includes(src) && src !== SAME.carbon;
   };
   // A button of News asks for its own pages only: the whole day of all writers was 3.5 MB on 28 Dec 2026.
   const feedOf = (m, d, text = true) => rpc('dash_feed_of', { p_family: 'takeaways', p_d: d, p_sources: [m, SAME[m]].filter(Boolean), p_text: text });
-  const readFeed = (family, d, text) => feedView(family) !== family && DAILY.includes(state.model) ? feedOf(state.model, d, text) : rpc('dash_feed', { p_family: family, p_d: d });
+  const readFeed = (family, d, text) => feedView(family) !== family && MAILED.includes(state.model) ? feedOf(state.model, d, text) : rpc('dash_feed', { p_family: family, p_d: d });
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon', antigravity: 'Antigravity', grok: 'Grok', codex: 'Codex',
     antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', grok_writer: 'Grok', codex_writer: 'Codex', neon_writer: 'Neon', antigravity_writer: 'Antigravity', opus_writer: 'Opus 5.6', carbon_writer: 'Carbon, same notes as the others', gemini_opus_writer: 'Gemini + Opus' };
@@ -951,8 +952,8 @@
     grok: { chatgpt: {}, grokbot: { start: '06:50' }, crowding: { start: '06:20' } },
     substack: { gemini: {}, chatgpt: {} },
     // Carbon alone since 25 Dec 2026 (owner's words, 09:22 SGT): Neon and Pipeline Neon are paused, item 136. It starts at 08:00 since 24 Dec.
-    // Antigravity + Opus is due with the Opus page's clock: by 09:30, at the latest 10:00 (item 140).
-    takeaways: { carbon: { start: '08:00' }, antigravity_opus_writer: { target: '09:30', limit: '10:00' }, grok_writer: {}, codex_writer: {}, neon_writer: {}, antigravity_writer: {}, opus_writer: {}, carbon_writer: {} },
+    // The six writers start from one package at 09:20; the page of Opus is due about 10:15.
+    takeaways: { carbon: { start: '08:00' }, antigravity_opus_writer: {}, grok_writer: {}, codex_writer: {}, neon_writer: {}, antigravity_writer: {}, opus_writer: { target: '10:15', limit: '10:30' }, carbon_writer: {} },
     deepdive: { opus: {} },
   };
   const scheduled = (d, plan) => !plan.weekdays || ![0, 6].includes(new Date(d).getUTCDay());
@@ -987,7 +988,7 @@
     const plan = editions[family][src], today = d10(sgtTime(asAt)), now = mins(sgtTime(asAt).slice(11, 16));
     let due = today;
     while (!scheduled(due, plan)) due = shiftDay(due, 1);
-    const over = family === 'digest' && ENDED[src] && today > ENDED[src];
+    const over = (family === 'digest' || src === HYBRID) && ENDED[src] && today > ENDED[src];
     let prev = shiftDay(due, -1);
     while (!scheduled(prev, plan)) prev = shiftDay(prev, -1);
     const days = indexed?.filter(d => scheduled(d, plan));
@@ -1133,7 +1134,7 @@
     }
     const ds = [...new Set([...fs.index.map((x) => x.d), ...listsFor(family).map((x) => x.list.d)])].sort().reverse();
     if (family === 'deepdive' && ds.length) return renderDeepDives(ds, fs, active);
-    if (!ds.length) { delivery(family, fs.index, null, [], active); $('#feedBody').innerHTML = `<div class="card empty">No ${esc(DAILY.includes(state.model) && view !== family ? SOURCE_NAME[state.model] + ' page' : FEEDS[family].name + ' emails')} ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
+    if (!ds.length) { delivery(family, fs.index, null, [], active); $('#feedBody').innerHTML = `<div class="card empty">No ${esc(MAILED.includes(state.model) && view !== family ? SOURCE_NAME[state.model] + ' page' : FEEDS[family].name + ' emails')} ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
     if (!fs.date || !ds.includes(fs.date)) fs.date = ds[0];
     $('#feedDate').innerHTML = ds.map((d) => `<option value="${d}" ${d === fs.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
     $('#feedDate').onchange = (e) => { fs.date = e.target.value; renderFeed(family); };
@@ -1341,7 +1342,7 @@
   }
   // The newest day a daily button has. When that is not today, the button says so.
   function newestPage(m) {
-    if (!DAILY.includes(m)) return datesFor(m)[0];
+    if (!MAILED.includes(m)) return datesFor(m)[0];
     return (feedIndex || []).filter((x) => markDay(x?.d) && x.d <= sgtToday() && Array.isArray(x.sources) && x.sources.some((s) => onButton(m, s))).map((x) => x.d).sort().pop();
   }
   const shortDay = (d) => dayLabel(d).replace(',', '');
@@ -3160,7 +3161,7 @@
     tabs: () => [...document.querySelectorAll(TAB_BUTTONS)].filter((b) => b.dataset.tab && !b.hidden).map((b) => ({ id: b.dataset.tab, name: buttonName(b) })),
     tabName: (id) => { const b = tabButton(id); return b ? buttonName(b) : 'This page'; },
     // The daily pages and the old ones of Opus alone: each day once, as its button opens it.
-    pages: () => [...DAILY.flatMap((m) => (feedIndex || []).filter((x) => markDay(x?.d) && Array.isArray(x.sources) && x.sources.includes(m)).map((x) => ({ m, d: x.d }))),
+    pages: () => [...MAILED.flatMap((m) => (feedIndex || []).filter((x) => markDay(x?.d) && Array.isArray(x.sources) && x.sources.includes(m)).map((x) => ({ m, d: x.d }))),
       ...[...new Set(pageList.filter((x) => x.model === 'opus').map((x) => x.d))].map((d) => ({ m: 'opus', d }))],
     pageHtml: async ({ m, d }) => {
       if (m === 'opus') {
@@ -3174,10 +3175,10 @@
       return { name: SOURCE_NAME[m], at: rows[0]?.sent_at, html: rows[0] ? geminiThemes(rows[0], false, 0) : '' };
     },
     goPage: ({ m, d }) => {
-      if (m === 'opus') { state.old = m; store('older', m); layout = 'new'; } else { state.page = m; visit(m); }
+      if (OLDER.includes(m)) { state.old = m; store('older', m); layout = 'new'; } else { state.page = m; visit(m); }
       state.date = d; shownModel = m;
       if (m !== 'opus') { const fs = (feedState[`takeaways/${m}`] ||= { index: null, date: null, source: null, rows: {} }); fs.date = d; dayPages = { model: m, shown: '' }; }
-      goTab(m === 'opus' ? 'olderpages' : 'themes');
+      goTab(OLDER.includes(m) ? 'olderpages' : 'themes');
     },
     goFeed: (family, d, source) => {
       const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
