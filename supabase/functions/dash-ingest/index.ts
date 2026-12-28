@@ -121,6 +121,21 @@ async function writeThread(sql: Db, data: Json): Promise<string[]> {
     await sql`insert into dash.raw (kind, model, d, source_id, payload)
       values ('gmail_thread', ${dg.model}, ${dg.d}, ${msg.id}, ${sql.json(rawCopy(m as Json))})
       on conflict (kind, source_id) do update set payload = excluded.payload, received_at = now()`;
+    // A shorter mail without themes (a pointer to Drive, a note on a re-run, a delivery test, an empty body) never
+    // replaces a full edition of the same day. Its raw copy is kept above. Such mails emptied the pages of 24 Nov and
+    // 14 Dec 2026. A longer one still wins: the complete edition of 20 Dec printed its themes in another layout.
+    if (!dg.themes.length) {
+      const size = JSON.stringify([dg.sixty, dg.sections]).length;
+      const blank = !dg.sixty.length && !dg.sections.length && !dg.trade_block;
+      const [held] = await sql`select jsonb_array_length(themes) > 0 as full,
+          length(sixty::text) + length(themes::text) + length(sections::text) as size,
+          jsonb_array_length(sixty) + jsonb_array_length(sections) > 0 or trade_block is not null as filled
+        from dash.digests where model = ${dg.model} and d = ${dg.d}`;
+      if ((held?.full && size < held.size) || (blank && held?.filled)) {
+        out.push(`digest ${dg.model} ${dg.d}: mail without themes kept as raw only, the full edition stays`);
+        continue;
+      }
+    }
     await sql`insert into dash.digests (model, d, subject, gmail_id, sent_at, built, header, sixty, themes, sections, trade_block, parsed_at)
       values (${dg.model}, ${dg.d}, ${dg.subject}, ${dg.gmail_id}, ${dg.sent_at}, ${dg.built}, ${dg.header},
         ${sql.json(dg.sixty)}, ${sql.json(dg.themes as unknown as Json)}, ${sql.json(dg.sections as unknown as Json)}, ${dg.trade_block}, now())
