@@ -22,6 +22,8 @@ export function feedFamily(subject: string): Family | null {
   // Neon run wholly on Google Antigravity (owner's ask, 24 Dec 2026): a fourth Gemini edition beside the three, never the book.
   // The hybrids (25 Dec 2026): Antigravity or Gemini reads everything, then Neon or Opus writes the page from the notes.
   if (/^ANTIGRAVITY THEMES \[(?:Neon|Neon writes|Opus writes|Opus max writes|Grok writes|Codex writes)\]/i.test(subject)) return 'takeaways';
+  // Six writers on one set of notes (owner's ask, 28 Dec 2026, 10:22 SGT), a source each.
+  if (SIX_WRITERS.test(subject)) return 'takeaways';
   if (/^GEMINI THEMES \[Opus writes\]/i.test(subject)) return 'takeaways';
   // The intraday top lists (16 Dec 2026, his ask): Pre-London 13:00 and Pre-New York 19:00 SGT, Themes > Pre-London / Pre-NY.
   // Own family 'intraday' (migration 045) so the share RPCs, which serve only grok and takeaways, never return them.
@@ -39,9 +41,12 @@ export function feedFamily(subject: string): Family | null {
   return null;
 }
 
+const SIX_WRITERS = /^SIX WRITERS \[(Grok|Codex|Neon|Carbon|Antigravity|Opus)\]/i;
 const NOT_A_DIGEST = /^\s*(?:(?:re|fwd?)\s*:|(?:watchdog|alert|status|health|sample|missed|missing|failed|failure|test)\b)/i;
 
 export function feedSource(subject: string): string {
+  const six = subject.match(SIX_WRITERS);
+  if (six) return `${six[1].toLowerCase()}_writer`;
   if (/^MACRO TAKEAWAYS/i.test(subject)) {
     if (/\[Pipeline/i.test(subject)) return 'pipeline_neon';
     if (/\[Neon\]/i.test(subject)) return 'neon';
