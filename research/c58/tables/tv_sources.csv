@@ -1,0 +1,3 @@
+file,url,bytes,sha256,prior_sha256,status
+tv_live.json,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/9e365453584bfade99bc40d0ce903eaee9402d4d/data.json,7537850,f6bae4042ebc1455a64230073c43b2f4afcd0d6e36efb94b092d6b4b342457ba,,new
+proof/tv_source.txt,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/9e365453584bfade99bc40d0ce903eaee9402d4d/fetch.py,998,b08c22f4a811eeeccd5f76c7b5d47312a4d0cc9cc62a2ca4a506f7278dfd109f,,new

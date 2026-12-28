@@ -1,0 +1,25 @@
+release,period,time_utc,actual,consensus,source,market_ok,origin,label,state,previous_first
+state_Baden Wuerttemberg,2023-05,2023-05-31 08:00:00+00:00,6.6,7.3,XAU,1,xau/2023.csv,Baden Wuerttemberg CPI (YoY) (May),Baden Wuerttemberg,7.3
+state_Baden Wuerttemberg,2023-07,2023-07-28 08:00:00+00:00,6.8,6.9,XAU,1,xau/2023.csv,Baden Wuerttemberg CPI (YoY) (Jul),Baden Wuerttemberg,6.9
+state_Baden Wuerttemberg,2023-09,2023-09-28 08:00:00+00:00,5.1,7,XAU,1,xau/2023.csv,Baden Wuerttemberg CPI (YoY) (Sep),Baden Wuerttemberg,7
+state_Baden Wuerttemberg,2023-11,2023-11-29 09:00:00+00:00,3.4,4.4,XAU,1,xau/2023.csv,Baden Wuerttemberg CPI (YoY) (Nov),Baden Wuerttemberg,4.4
+state_Bavaria,2023-05,2023-05-31 08:00:00+00:00,6.1,7.2,XAU,1,xau/2023.csv,Bavaria CPI (YoY) (May),Bavaria,7.2
+state_Bavaria,2023-07,2023-07-28 08:00:00+00:00,6.1,6.2,XAU,1,xau/2023.csv,Bavaria CPI (YoY) (Jul),Bavaria,6.2
+state_Bavaria,2023-09,2023-09-28 08:00:00+00:00,4.1,5.9,XAU,1,xau/2023.csv,Bavaria CPI (YoY) (Sep),Bavaria,5.9
+state_Bavaria,2023-11,2023-11-29 09:00:00+00:00,2.8,3.7,XAU,1,xau/2023.csv,Bavaria CPI (YoY) (Nov),Bavaria,3.7
+state_Brandenburg,2023-05,2023-05-31 08:00:00+00:00,6.3,7.6,XAU,1,xau/2023.csv,Brandenburg CPI (YoY) (May),Brandenburg,7.6
+state_Brandenburg,2023-07,2023-07-28 08:00:00+00:00,6.7,6.7,XAU,1,xau/2023.csv,Brandenburg CPI (YoY) (Jul),Brandenburg,6.7
+state_Brandenburg,2023-09,2023-09-28 08:00:00+00:00,5.6,6.8,XAU,1,xau/2023.csv,Brandenburg CPI (YoY) (Sep),Brandenburg,6.8
+state_Brandenburg,2023-11,2023-11-29 09:00:00+00:00,4.1,4.6,XAU,1,xau/2023.csv,Brandenburg CPI (YoY) (Nov),Brandenburg,4.6
+state_Hesse,2023-05,2023-05-31 08:00:00+00:00,5.9,6.9,XAU,1,xau/2023.csv,Hesse CPI (YoY) (May),Hesse,6.9
+state_Hesse,2023-07,2023-07-28 08:00:00+00:00,6.1,6.1,XAU,1,xau/2023.csv,Hesse CPI (YoY) (Jul),Hesse,6.1
+state_Hesse,2023-09,2023-09-28 08:00:00+00:00,4.7,6,XAU,1,xau/2023.csv,Hesse CPI (YoY) (Sep),Hesse,6
+state_Hesse,2023-11,2023-11-29 09:00:00+00:00,2.9,3.6,XAU,1,xau/2023.csv,Hesse CPI (YoY) (Nov),Hesse,3.6
+state_North Rhine Westphalia,2023-05,2023-05-31 05:30:00+00:00,5.7,6.8,XAU,1,xau/2023.csv,North Rhine Westphalia CPI (YoY) (May),North Rhine Westphalia,6.8
+state_North Rhine Westphalia,2023-07,2023-07-28 05:30:00+00:00,5.8,6.2,XAU,1,xau/2023.csv,North Rhine Westphalia CPI (YoY) (Jul),North Rhine Westphalia,6.2
+state_North Rhine Westphalia,2023-09,2023-09-28 05:30:00+00:00,4.2,5.9,XAU,1,xau/2023.csv,North Rhine Westphalia CPI (YoY) (Sep),North Rhine Westphalia,5.9
+state_North Rhine Westphalia,2023-11,2023-11-29 06:30:00+00:00,3,3.1,XAU,1,xau/2023.csv,North Rhine Westphalia CPI (YoY) (Nov),North Rhine Westphalia,3.1
+state_Saxony,2023-05,2023-05-31 09:00:00+00:00,6.5,7.6,XAU,1,xau/2023.csv,Saxony CPI (YoY) (May),Saxony,7.6
+state_Saxony,2023-07,2023-07-28 09:00:00+00:00,6.7,6.8,XAU,1,xau/2023.csv,Saxony CPI (YoY) (Jul),Saxony,6.8
+state_Saxony,2023-09,2023-09-28 09:00:00+00:00,5.4,6.8,XAU,1,xau/2023.csv,Saxony CPI (YoY) (Sep),Saxony,6.8
+state_Saxony,2023-11,2023-11-29 09:00:00+00:00,3.9,4.5,XAU,1,xau/2023.csv,Saxony CPI (YoY) (Nov),Saxony,4.5

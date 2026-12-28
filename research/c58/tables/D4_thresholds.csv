@@ -1,0 +1,5 @@
+series,week,released,first_k,condition,threshold_k,addition_to_break_k
+initial,2026-12-12,2026-12-17 13:30:00+00:00,181,below_poll,195,14
+initial,2026-12-12,2026-12-17 13:30:00+00:00,181,below_previous_survey_week,203,22
+continuing,2026-12-12,2026-12-23 13:30:00+00:00,1652,below_poll,1680,28
+continuing,2026-12-12,2026-12-23 13:30:00+00:00,1652,below_previous_survey_week,1697,45

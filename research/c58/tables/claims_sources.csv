@@ -1,0 +1,3 @@
+file,url,bytes,sha256,prior_sha256,status
+claims/2026-12-17.json,https://raw.githubusercontent.com/448776129/news-aggregator/55db39372964ca02da1e4af91f8e8fb916b96576/data/2026-12-17/finance.json,2673244,566f0699a9a56b6e058abe0da449836037a9697dd26d0c073be043151d132f8c,,new
+claims/2026-12-23.json,https://raw.githubusercontent.com/448776129/news-aggregator/55db39372964ca02da1e4af91f8e8fb916b96576/data/2026-12-23/finance.json,2177609,9333779497a833146a27c8bf7dfd46b83366450d168ffe5f845c79011b7c64d5,,new

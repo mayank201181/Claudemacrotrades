@@ -1,0 +1,4 @@
+file,source,id,reported_sgt,captured_sgt,type,claim
+claims/2026-12-17.json,jin10,jin10:20261217214127606800,2026-12-17T21:41:27+08:00,2026-12-17T21:44:24.193000+08:00,secondary report,At least 17 states affected. Some online portals closed.
+claims/2026-12-17.json,jin10,jin10:20261217224104655800,2026-12-17T22:41:04+08:00,2026-12-17T22:44:22.010013+08:00,secondary report,Estimates used for six states in the initial claims figure.
+claims/2026-12-23.json,jin10,jin10:20261223215237070800,2026-12-23T21:52:37+08:00,2026-12-23T21:57:37.598929+08:00,secondary report,"Maryland, New Jersey, Pennsylvania and Texas among at least 17 affected states."

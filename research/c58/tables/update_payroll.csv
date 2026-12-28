@@ -1,0 +1,4 @@
+span,variable,bucket,n,negative,p_negative,polled,large,p_large,median_abs
+all,trend,0_100,21,2,0.095238095238,21,10,0.47619047619,74
+all,joint,0_100_narrow,11,1,0.090909090909,11,4,0.36363636364,66
+all,joint,0_100_wide,10,1,0.1,10,6,0.6,96

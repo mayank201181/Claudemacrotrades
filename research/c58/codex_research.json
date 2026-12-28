@@ -1,0 +1,188 @@
+[
+  {
+    "topic": "Manufacturing input prices",
+    "headline": "Provisional vote below (-1.17). Requires own survey and month-end.",
+    "n": 169,
+    "base_rate": "109/169 right. 66/98 early, 43/71 late. Pooled MAE gain 0.14 index points.",
+    "caveat": "TY signed one-hour mean after cost −0.20 ticks on 168 windows. Headline and internals arrive together.",
+    "assets": [
+      "M_prices",
+      "TY",
+      "TU"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "A",
+    "why_rejected": "No verified survey"
+  },
+  {
+    "topic": "Dallas divergence",
+    "headline": "Headline missed in 14 of 20 completed divergences.",
+    "n": 20,
+    "base_rate": "Orders fell in 12/20. Production rose in 6/12 observed cases.",
+    "caveat": "First district interiors only from 2016 with a subsequent gap. Six and a half was a vendor forecast.",
+    "assets": [
+      "M",
+      "M_orders",
+      "M_production"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "C",
+    "why_rejected": "Incomplete coverage and no pooled adjusted pass."
+  },
+  {
+    "topic": "Chicago after Dallas",
+    "headline": "Late rule below at 55.09. Primary stays separate.",
+    "n": 39,
+    "base_rate": "Late branch 25/39 on the indicated side.",
+    "caveat": "C20 primary stays separate from this secondary diagnostic. December downside calls were right 1/3 across all available input counts.",
+    "assets": [
+      "Chicago",
+      "M"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "C",
+    "why_rejected": "Secondary signal only. No promoted primary call."
+  },
+  {
+    "topic": "Which early quote",
+    "headline": "Later quote closer 47 times, earlier 21, one tie.",
+    "n": 69,
+    "base_rate": "40 of 68 last-week changes carried past the last quote.",
+    "caveat": "No paired vintages before 2025 releases. Last observed may predate the final survey.",
+    "assets": [
+      "NFP",
+      "AHE",
+      "ADP",
+      "JOLTS",
+      "M"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "C",
+    "why_rejected": "No adjusted pass. Never treat a cross-vendor gap as a revision."
+  },
+  {
+    "topic": "Wages and the calendar",
+    "headline": "20 days, 15th outside. 29/47 at 0.2 vs 16/30 at 0.3.",
+    "n": 88,
+    "base_rate": "Same-poll ordinary dates missed in 16/46 and 16/56 respectively.",
+    "caveat": "Only four later short-calendar observations at 0.2. Cents are still rounded.",
+    "assets": [
+      "AHE",
+      "TU"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "C",
+    "why_rejected": "Neither same-poll comparison clears the family cut."
+  },
+  {
+    "topic": "Unemployment rate distribution",
+    "headline": "Falling initial claims imply 71.8% below 4.1 on first-to-first resampling.",
+    "n": 110,
+    "base_rate": "75/110 better three-way scores. Both claims below forecast gave weaker scores.",
+    "caveat": "Distributional diagnostic. State processing interruptions could affect both claims series.",
+    "assets": [
+      "U3",
+      "TU"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "A",
+    "why_rejected": "Distribution grade only. No independent direction rule."
+  },
+  {
+    "topic": "Payroll tails",
+    "headline": "A 62.7k three-month pace puts 10/21 historical absolute errors above 75k.",
+    "n": 21,
+    "base_rate": "2/21 negative against 14/203 overall. 74/203 unconditional tail.",
+    "caveat": "Only cross-calendar spread recovered. No current panel dispersion.",
+    "assets": [
+      "NFP",
+      "TY"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "C",
+    "why_rejected": "The larger-error flag has no stable trend-only score gain."
+  },
+  {
+    "topic": "First national core prints",
+    "headline": "Two right in five nonzero votes.",
+    "n": 5,
+    "base_rate": "One euro core print exact, two wrong. One other vote flat.",
+    "caveat": "Only Spanish same-day core changes covered. No services poll chain.",
+    "assets": [
+      "ec",
+      "e_services"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "C",
+    "why_rejected": "Insufficient independent history."
+  },
+  {
+    "topic": "Euro after three beats",
+    "headline": "EURUSD fell 12/15 in the first hour. Eleven cleared a pip.",
+    "n": 15,
+    "base_rate": "Only seven still below the starting level at the same close.",
+    "caveat": "Small selected sample. German futures do not confirm.",
+    "assets": [
+      "EURUSD",
+      "EURGBP",
+      "FGBL",
+      "FGBS"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "C",
+    "why_rejected": "No family pass versus ordinary euro releases."
+  },
+  {
+    "topic": "After the euro flash",
+    "headline": "EURGBP followed the first 15 minutes into the close in 68/96 after one pip since 2019.",
+    "n": 96,
+    "base_rate": "49/108 early, 45/96 on later ordinary clocks. Direct cross checks 65/96.",
+    "caveat": "Headline and core share the same tape. The late split is selected from many tests.",
+    "assets": [
+      "EURGBP"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "C",
+    "why_rejected": "Paired comparison misses the cut and early performance reverses."
+  },
+  {
+    "topic": "Euro HICP update",
+    "headline": "none. Germany ≤2.5 or ≥3.2, pending leaders at poll.",
+    "n": 70,
+    "base_rate": "43/70 archived reference calls right.",
+    "caveat": "Reference direction and response are separate quantities.",
+    "assets": [
+      "ea",
+      "EURUSD"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "A",
+    "why_rejected": "No verified survey"
+  },
+  {
+    "topic": "Euro core update",
+    "headline": "none. Germany ≤2.4 or ≥3.3, pending leaders at poll.",
+    "n": 63,
+    "base_rate": "33/63 archived reference calls right.",
+    "caveat": "Reference direction and response are separate quantities.",
+    "assets": [
+      "ec",
+      "EURUSD"
+    ],
+    "as_of": "2026-12-28T15:40:00Z",
+    "scenario": false,
+    "grade": "A",
+    "why_rejected": "No verified survey"
+  }
+]
