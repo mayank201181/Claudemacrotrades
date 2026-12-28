@@ -4157,11 +4157,11 @@ a compliance view). Details in `docs/history.md`.
      WHY (his asks 27 Dec 20:43 and 20:45 SGT, all themes; PR #1197): a line under a view with the person's own reason, or what
      changed the mind. His words 21:07 SGT: "don't make up any reason or don't put any generic reason", so a view whose reason
      we do not have shows no such line. The Gemini app reads past shows for it (project files `themes_tab/why_gemini/`, set up
-     by the thread "Improve Gemini Carbon coverage"). Part 1 (podcasts and videos) loaded 28 Dec: 402 of 590 views have a
-     reason. It also flagged 20 views: 6 taken off (the person does not speak on that market), 6 put on the other side, one
-     given to its real author; five "same view since" dates started before an opposite view and were corrected
-     (`themes_tab/live/edits/fix_2026-12-28.py`). Open: part 2 (70 articles and newsletters, running 28 Dec), 57 videos
-     without a transcript, then a small daily slot.
+     by the thread "Improve Gemini Carbon coverage"). All three parts loaded 28 Dec: 536 of 578 views have a reason. The
+     look-up also showed 18 entries where the person had not said that or not spoken on that market (taken off, among them eight
+     under the rupee), 6 on the wrong side, one given to its real author, and five "same view since" dates that ignored an
+     opposite view in between; records in `themes_tab/live/edits/fix*_2026-12-28.py`. From 29 Dec a small daily look-up for new
+     views (`todo.py`, `why_gemini/daily/`), loaded by the next daily update.
      Daily update: scheduled task `trig_01Crj1WXoCgdckJ8yrg3T3k2`, 10:37 SGT, fresh thread, silent on a normal day.
      Open: the "+2 since" counts beside a reason start once a week of copies
      exists (3 Jan); tell him the usage cost after the first week; the old speaker record (Supabase schema `stance`) has
