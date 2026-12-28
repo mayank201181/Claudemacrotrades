@@ -8,7 +8,7 @@
   const POST = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/\w+\/status\/(\d{5,25})(?:[/?#]|$)/i;
   const PIC = /^https:\/\/pbs\.twimg\.com\/media\/[\w-]+(?:\.(?:jpe?g|png|webp))?(?:\?[\w=&]*)?$/i;
   const MARKET = /^https:\/\/macro-desk-lake\.vercel\.app\/\?view=analogs&chart=([A-Z0-9_]{1,32})$/;
-  const DATA = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/analogs-data/assets/';
+  const DATA = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/analogs-data/';
   const X = 'https://platform.twitter.com';
   const WAIT = 15000;
 
@@ -75,13 +75,26 @@
     }${line('px-slow', 3)}${line('px-mid', 2)}${line('px-line', 1)}<text x="${L}" y="${H - 5}">${day(a)}</text><text x="${x(mid)}" y="${H - 5}" text-anchor="middle">${day(mid)}</text><text x="${W - R}" y="${H - 5}" text-anchor="end">${day(z)}</text></svg>
       <p class="muted small"><b>${id}</b>, distance from the close of ${day(z, { day: 'numeric' })} in ${unit === 'bp' ? 'bp' : '%'}. <span class="px-key px-line"></span> close <span class="px-key px-mid"></span> 50-day <span class="px-key px-slow"></span> 200-day average</p>`;
   }
+  // How old the last close is, by the rule of the Analogs tab; without its index the chart says that the age is unknown.
+  let index;
+  const read = async (part) => {
+    const r = await fetch(`${DATA}${part}.json`, { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (!r.ok) throw new Error();
+    return r.json();
+  };
+  async function stale(id, last) {
+    try {
+      const list = await (index ||= read('index')), meta = list.universe.find((x) => x.symbol === id);
+      return window.MacroDeskAnalogs.age(list, { ...meta, last: new Date(last).toISOString().slice(0, 10) }, Date.now());
+    } catch { index = null; return 'age of the last close not checked'; }
+  }
   async function market(box) {
     const id = box.dataset.market;
     box.textContent = 'Loading the chart…';
     try {
-      const r = await fetch(`${DATA}${id}.json`, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-      if (!r.ok) throw new Error();
-      box.innerHTML = draw(closes(await r.json(), id), id);
+      const c = closes(await read('assets/' + id), id), old = await stale(id, c.rows.at(-1)[0]);
+      box.innerHTML = draw(c, id);
+      if (old) { const tag = document.createElement('b'); tag.className = 'px-old'; tag.textContent = ' ' + old; box.lastElementChild.append(tag); }
     } catch { box.textContent = 'This price chart could not be loaded.'; box.classList.add('muted', 'small'); }
   }
 

@@ -1156,5 +1156,5 @@
     return ()=>{ watch.disconnect(); box.removeEventListener('click',click); };
   }
   if (typeof module !== 'undefined' && module.exports) module.exports={dailyEpisodes,episodeGroups,pastStates,pathResult,pathDrawer,dailyPage};
-  else window.MacroDeskAnalogs={render,unmount};
+  else window.MacroDeskAnalogs={render,unmount,age};
 })();

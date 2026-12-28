@@ -31,6 +31,7 @@ const card = `<div class="rich">
     });
     await page.goto('https://desk.invalid/');
     await page.addStyleTag({ path: path.join(site, 'style.css') });
+    await page.addScriptTag({ path: path.join(site, 'analogs.js') });
     await page.addScriptTag({ path: path.join(site, 'posts.js') });
     await page.evaluate((h) => {
       const m = document.querySelector('main'); m.innerHTML = h;
@@ -73,12 +74,13 @@ const card = `<div class="rich">
     const n = 900, gaps = Buffer.alloc(n >> 1, 0x11), hist = Buffer.alloc(n * 4);
     for (let i = 0; i < n; i++) hist.writeInt32LE(Math.round(Math.log((100 + (n - 1 - i) / 30) / 100) * 1e8), i * 4);
     const file = { data: { units: ['%'], legs: ['USDJPY'], dates: { start: '2024-06-01', count: n, gaps: gaps.toString('base64'), breaks: [] }, history: { codec: 'log', step: 1e-8, data: hist.toString('base64') } } };
-    await page.route('https://raw.githubusercontent.com/**', (r) => (r.request().url().endsWith('/USDJPY.json') ? r.fulfill({ json: file, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, body: '' })));
+    await page.route('https://raw.githubusercontent.com/**', (r) => (r.request().url().endsWith('/index.json') ? r.fulfill({ json: list, headers: { 'access-control-allow-origin': '*' } }) : r.request().url().endsWith('/USDJPY.json') ? r.fulfill({ json: file, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, body: '' })));
+    const list = { cutoff: new Date().toISOString().slice(0, 10), clocks: { FX: [] }, universe: [{ symbol: 'USDJPY', clock: 'FX', expected: '2026-11-20', last: '2026-11-20' }] };
     const price = (id) => `<a href="https://macro-desk-lake.vercel.app/?view=analogs&amp;chart=${id}">Price chart: ${id}</a>`;
     await page.evaluate((h) => { const m = document.querySelector('main'); m.innerHTML = h; window.scrollTo(0, 0); MacroDeskPosts.items(m); },
       `<article class="tt-item"><p class="tt-text">Yen. ${post(7000005, 'a post')}<br>${price('USDJPY')}</p></article><article class="tt-item"><p class="tt-text">Other. ${price('NOPE')}</p></article>`);
     await page.waitForFunction(() => document.querySelector('[data-market="USDJPY"] svg') && /could not/.test(document.querySelector('[data-market="NOPE"]').textContent));
-    assert.match(await page.locator('[data-market="USDJPY"]').textContent(), /distance from the close of 17 Nov 2026 in %/);
+    assert.match(await page.locator('[data-market="USDJPY"]').textContent(), /distance from the close of 17 Nov 2026 in %.* stale by 3 days$/, 'the last close drawn, not the one the index promises, sets the age');
     assert.equal(await page.locator('[data-market="USDJPY"] path').count(), 3);
     assert.equal(await page.locator('.px-btn').count(), 1, 'the words "Price chart" do not open the post');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
