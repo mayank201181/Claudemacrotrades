@@ -1,0 +1,86 @@
+[
+  {
+    "topic": 1,
+    "headline": "THIN · At the 190k survey scale for 31 Dec, missing an entire New Jersey week could subtract 9.1–15.0k versus 2.7–3.2k for Maine plus Maryland.",
+    "n": 5,
+    "base_rate": "Five corresponding weeks in 2021–25. Median absolute miss 9k in 19 final-December releases and 9k in 1,036 surveyed prints.",
+    "caveat": "Gross absence scenario. Estimation could offset the loss. Maine and continuing outages are unconfirmed. DOL state-level archive ends 10 Dec.",
+    "assets": [
+      "US initial claims",
+      "US continuing claims",
+      "TU",
+      "TY",
+      "EURUSD"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The 23 Dec initial miss was 9k, larger than the 2.6–2.8k gross sensitivity to Maine and Maryland for that week."
+  },
+  {
+    "topic": 2,
+    "headline": "THIN · In 6/8 known US-closure starts the absolute SOX move on reopening was smaller than the first response to notice.",
+    "n": 8,
+    "base_rate": "50.8% on same-lag comparison dates, preceding close to first responsive close on each leg. All starts 26/55 versus 49.7%.",
+    "caveat": "Seven tariffs and one sanction. No export control. Conditional unsigned enactment on 2 Jan does not establish a shipment cutoff.",
+    "assets": [
+      "SOX",
+      "Nasdaq 100",
+      "KOSPI",
+      "TAIEX",
+      "HSCEI",
+      "USDCNH",
+      "USDKRW",
+      "USDTWD"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A known start did not reliably exhaust the move. Only 26/55 starts were smaller than their notices against 49.7% normally."
+  },
+  {
+    "topic": 3,
+    "headline": "THIN · Soybeans opened higher after 7/7 closed-market pledges with Monday as the first session. Only 3/7 rose from that open to settlement.",
+    "n": 7,
+    "base_rate": "On 423 Mondays in 2018–24 Dec 2026, 214 higher opens versus last settlement and 188 gains from open to close.",
+    "caveat": "Timing inferred in places. Seven observations include repeated rounds of the same negotiation. A continuous front price can change contract.",
+    "assets": [
+      "Soybeans",
+      "Soybean meal",
+      "Corn",
+      "USDBRL"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Six of 14 threats, suspensions or cancellations saw soybeans close lower at D0 against 1,080/2,255 normally. Three of those six had fully recovered by +2."
+  },
+  {
+    "topic": 8,
+    "headline": "THIN · TU retained the 14:00–14:30 New York sign through the next 15:00 in 6/6 measurable December-hike minutes releases.",
+    "n": 6,
+    "base_rate": "93/142 all nonzero first moves, 64/93 ordinary minutes. Both returns start at 14:00, next close within two calendar days.",
+    "caveat": "All six were published in January. The only previous 26–31 December release followed a cut. The scheduled 30 Dec 2026 release is pending.",
+    "assets": [
+      "TU",
+      "TY",
+      "S&P 500",
+      "DXY"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Hike minutes scored more hawkish in 19/21 versus the Chair’s full remarks. Against the opening alone 10/21 were hawkish versus 45/94 for all paired texts."
+  },
+  {
+    "topic": 11,
+    "headline": "The target currency beat peers through one fix after announcement in 24/36 Japanese outbound deals. JPY lagged in 17/36.",
+    "n": 36,
+    "base_rate": "Last prior ECB fix to A+1, same currency mix and horizon. Target stronger 48.6%, JPY weaker 54.3%. Both at completion 22.8% over one fix.",
+    "caveat": "USD in 27 cases. No proven top-40 ranking. Two Asian control bids and eleven usable completion dates. Hedge execution largely unknown.",
+    "assets": [
+      "JPY",
+      "USD",
+      "INR",
+      "PHP",
+      "AUD",
+      "GBP",
+      "CHF",
+      "EUR"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A cheque did not reliably produce both signs at completion. Only 2/11 had a stronger target and weaker yen, versus 22.8% matched."
+  }
+]

@@ -110,8 +110,103 @@ def restrictions():
     finish(fig,2)
 
 
+def comparison(k,label,title,sub,notes,rows,unit='%',limits=(0,100),precision=1,
+               labels=('Window','Frequency','Sample','All dates')):
+    """Paired measured and base observations, with exact magnitudes beside each row."""
+    fig=page(k,label,title,sub,notes,max(0,len(rows)-6)*.32)
+    ax=fig.add_axes([.3,.222,.355,.47])
+    ax.set_xlim(*limits)
+    ax.set_ylim(-.54,len(rows)-.46)
+    ax.grid(axis='x',color=GRID)
+    ax.set_yticks([])
+    if limits[0]<0:
+        ax.axvline(0,color='#9AAAB4',lw=1.05)
+    ax.xaxis.set_major_locator(mt.MaxNLocator(5))
+    ax.xaxis.set_major_formatter(mt.FuncFormatter(lambda x,pos:f'{x:g}{unit}'))
+    ax.tick_params(length=0,pad=6,labelsize=9.5)
+    for xp,c,heading in zip([.04,.3,.751,.902],[NAVY,NAVY,TEAL,GREY],labels):
+        fig.text(xp,.716,heading,color=c,size=10.3,weight='bold',ha='left' if xp<.4 else 'center')
+    for i,(name,value,note_value,base,note_base) in enumerate(reversed(rows)):
+        pos=.222+.47*(i+.54)/len(rows)
+        fig.text(.04,pos,name,size=10.6,va='center',color=NAVY)
+        ax.plot([base,value],[i,i],color='#AFC0C7',lw=2.4)
+        ax.scatter([value],[i],s=74,c=TEAL,zorder=3)
+        ax.scatter([base],[i],s=42,edgecolors=GREY,facecolors=BG,zorder=4,lw=1.7,marker='D')
+        for j,x,txt,xp,col in [(0,value,note_value,.751,TEAL),(1,base,note_base,.902,GREY)]:
+            out=f'{x:.{precision}f}{unit}'
+            if txt: out+=f'  {txt}'
+            fig.text(xp,pos,out,color=col,ha='center',va='center',size=10.0,weight='bold' if not j else 'normal')
+    finish(fig,k)
+
+
+def deals():
+    q=pd.read_csv(D/'11_peer_stats.csv')
+    rows=[]
+    for phase,group,clock in [('A','announcement','+1'),('C','close + reported','D0')]:
+        r=q[(q.group==group)&(q.window==clock)&(q.condition=='all')].iloc[0]
+        for name,key in [('Target stronger','target_up'),('Yen weaker','buyer_down'),('Both','both')]:
+            rows.append((f'{phase}{clock if phase=="A" else ""}   /   {name}',r[key+'_pct'],
+                        f'({int(r["n_"+key])}/{int(r.n)})',r['base_'+key+'_pct'],''))
+    comparison(11,'Cross-border deals','The target currency gained more often than the yen fell',
+               'Prior ECB fix to one fix after announcement (A+1) or to completion (C)   •   Relative to regional peers',
+               ['2003–24 Dec 2026   •   Fill = sample, diamond = same currency mix on all dates. Only 11 completion dates were usable.',
+                'Sources   Public filings, C29 deal records and ECB reference rates. Twenty-seven of 36 target currencies were USD.'],
+               rows,limits=(0,80))
+
+
+def minutes():
+    q = pd.read_csv(D/'08_retention.csv')
+    mark = q[(q.asset=='TU') & q.metric.eq('keep_m30_release_next')].set_index('sample')
+    rows = []
+    for key, name in [('December hike','December hike   /   THIN'),('December','December meeting'),
+                      ('hike','All hikes'),('two or more dissents','At least two dissents'),
+                      ('ordinary','Ordinary minutes')]:
+        r = mark.loc[key]
+        rows.append((name,100*r.held/r.n,f'({int(r.held)}/{int(r.n)})',100*r.base_held/r.base_n,
+                     f'({int(r.base_held)}/{int(r.base_n)})'))
+    comparison(8,'Federal Reserve minutes','The two-year move held after six December hikes',
+               'TU futures   •   Did the 14:00–14:30 New York sign hold from 14:00 to the next session at 15:00?',
+               ['2005–18 Nov 2026   •   Nonzero first moves only. Next session within two days. All six December-hike releases were in January.',
+                'Sources   Federal Reserve minutes and intraday futures. The groups overlap. The only 26–31 Dec release followed a cut.'],
+               rows,limits=(30,103),labels=('Meeting','Share keeping sign','Group','All minutes'))
+
+
+def farms():
+    df=pd.read_csv(D/'03_state_paths.csv')
+    s=pd.read_csv(D/'03_splits.csv')
+    data=df[df.asset.eq('ZS=F') & df.group.isin(['casualty','pledge'])]
+    s=s[s.asset.eq('ZS=F') & s.split.eq('all')].set_index(['group','metric'])
+    fig=page(3,'Chinese farm purchases','Soybeans rose more consistently on pledges than on threats',
+             'Price return from the preceding close to D0, +1 or +2 settlements   •   One dot per dated event, 2018–24 Dec 2026',
+             ['D0 is the first eligible US futures session. Missing marks stay blank. All-session controls use the same length (2,245–2,255).',
+              'Sources   Public purchase reports and Yahoo front soybean futures. Dots are outcomes, short bars are sample medians.'])
+    axes=[fig.add_axes([.08+.458*i,.29,.403,.397]) for i in range(2)]
+    for j,(k,name,col) in enumerate([('casualty','Threat, suspension or cancellation',AMBER),('pledge','Purchase pledge',TEAL)]):
+        ax=axes[j]
+        ax.set_ylim(-9,9)
+        ax.set_yticks([-8,-4,0,4,8],[f'{i}%' for i in [-8,-4,0,4,8]])
+        ax.set_xlim(-.5,2.5)
+        ax.set_xticks([0,1,2],['D0','+1','+2'])
+        ax.grid(axis='y',color=GRID)
+        ax.axhline(0,color='#8497A3',lw=.9)
+        ax.tick_params(length=0,pad=5,labelsize=9.5)
+        ax.set_title(name,fontsize=11,color=col,weight='bold',pad=8)
+        for h in [0,1,2]:
+            values=data[data.group.eq(k)][f'd{h}'].dropna().sort_values().to_numpy()
+            r=s.loc[(k,'d'+str(h))]
+            assert len(values)==r.n and np.isclose(np.median(values),r['median'],atol=1e-6)
+            assert min(values)>-9 and max(values)<9
+            x=(np.arange(len(values))%4-1.5)*.069
+            ax.scatter(x+h,values,c=col,s=24,alpha=.7,zorder=3)
+            ax.plot([h-.22,h+.22],[r['median']]*2,color=NAVY,linewidth=2.3,zorder=4)
+            xp=.08+.458*j+.403*(h+.5)/3
+            fig.text(xp,.194,f'{int(r.above)}/{int(r.n)} up',ha='center',color=col,size=10.4,weight='bold')
+            fig.text(xp,.151,f'vs {100*r.base_above/r.base_n:.1f}%',ha='center',color=GREY,size=9.6)
+    finish(fig,3)
+
+
 if __name__=='__main__':
-    dispatch={1:claims,2:restrictions}
+    dispatch={1:claims,2:restrictions,3:farms,8:minutes,11:deals}
     parser=argparse.ArgumentParser()
     parser.add_argument('topics',type=int,nargs='*')
     for k in (parser.parse_args().topics or dispatch):

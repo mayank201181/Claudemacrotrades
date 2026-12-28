@@ -16,7 +16,7 @@ def collect():
             assert pd.isna(last) or last<=CUT
             r['calendar_days_before_dec24'] = max(0,(pd.Timestamp('2026-12-24')-last).days) if pd.notna(last) else None
             audits.append(dict(key=path.stem,**r))
-        elif path.suffix=='.err':
+        elif path.suffix=='.err' and not (path.with_suffix('').is_file() and path.with_suffix('.json').is_file()):
             errors.append(dict(key=path.stem,**json.loads(path.read_bytes())))
         elif path.suffix=='.json' and path.with_suffix('').is_file() and path.stat().st_size<5000:
             entry = json.loads(path.read_bytes())

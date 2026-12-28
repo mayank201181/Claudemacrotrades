@@ -27,17 +27,20 @@ TFF = {'ZT=F':'042601','ZF=F':'044601','ZN=F':'043602','ZB=F':'020601',
        'CHF=X':'092741','GBP=X':'096742','NZD=X':'112741','AUD=X':'232741',
        'BRL=X':'102741','MXN=X':'095741','ZAR=X':'122741','DX-Y.NYB':'098662',
        'BTC-USD':'133741','AUDUSD=X':'232741','NZDUSD=X':'112741','GBPUSD=X':'096742'}
+TFF.update({'HOME_'+k[:-2]:v for k,v in TFF.items() if k.endswith('=X') and len(k)==5})
+TFF['HOME_EUR']='099741'
+TFF['CADREF']=TFF['CAD=X']
 DEFAULT = {
     1:'ZT=F ZN=F EURUSD=X', 2:'^SOX ^NDX ^KS11 ^TWII ^HSCE CNH=X KRW=X TWD=X',
     3:'ZS=F ZM=F ZC=F BRL=X', 4:'^SOX ^GSPC SMH ^KS11 ^TWII KRW=X TWD=X ^N225 RSP',
-    5:'^GSPC ^VIX', 6:'KRW=X TWD=X THB=X SGD=X MYR=X IDR=X PHP=X INR=X',
-    7:'CNH=X', 8:'ZT=F ZN=F ^GSPC DX-Y.NYB',9:'2y 5y 7y',10:'AUD=X',11:'JPY=X',12:'GC=F'}
+    5:'^GSPC ^VIX', 6:'KRW=X TWDREF THB=X SGD=X MYR=X IDR=X PHP=X INR=X',
+    7:'CNH=X EURCNH CNHJPY SGDCNH', 8:'ZT=F ZN=F ^GSPC DX-Y.NYB',9:'2y 5y 7y',10:'AUD=X',11:'JPY=X',12:'GC=F'}
 FIRST = {1:'2007',2:'2017',3:'2018',4:'1995',5:'1990',6:'2005',7:'2015',
          8:'2005',9:'2003',10:'2005',11:'2003',12:'1990'}
 HORIZONS = {1:(0,1),4:(5,20),5:(5,10),6:(5,20),7:(5,20),8:(0,1),9:(0,1),12:(5,20)}
 EPISODES = {4,5,6,7,12}
 ASIA = set('^KS11 ^TWII ^HSCE ^N225 ^AXJO ^HSI ^STI ^JKSE ^KLSE ^NSEI ^SET.BK KRW=X TWD=X'.split())
-US_CLOSE = set('^GSPC ^NDX ^SOX ^DJI ^RUT ^VIX RSP SMH CNH=X EURUSD=X BTC-USD'.split())
+US_CLOSE = set('^GSPC ^NDX ^SOX ^DJI ^RUT ^VIX RSP SMH CNH=X EURUSD=X BTC-USD EURCNH CNHJPY SGDCNH'.split())
 YIELDS = {'2y','3y','5y','7y','10y'}
 
 
@@ -65,6 +68,10 @@ def groups(topic, pool, event):
     if topic in (1,8,9):
         pool = unique
         label = 'all releases' if topic!=9 else 'all sales'
+    elif topic==10:
+        pool = unique
+        label = 'paired statements after a hike, by bank'
+        event = event[event.group.ne('baseline')]
     elif topic in (6,12):
         pool = pool.groupby(pool.index.to_period('M'),sort=True).tail(1)
         pool = pool[pool.index.to_period('M') < CUT.to_period('M')]
@@ -127,6 +134,8 @@ def book(topic, events, asset):
     base['asset'] = asset
     base['unit'] = unit
     first = events.date
+    if topic == 3 and asset == 'BRL=X':
+        first = pd.to_datetime(events.brl_date)
     if asset in ASIA and 'asia_date' in events:
         first = pd.to_datetime(events.asia_date).fillna(first)
     # An Asian close earlier on the day of a US close signal is the last available Asian mark.
@@ -166,11 +175,21 @@ def book(topic, events, asset):
                         rows.append(dict(group=group,reference=label+' crossing year-end',**rec))
         eligible = subset[subset[list(windows)].notna().all(axis=1) & (subset.index<target_date)]
         if not eligible.empty:
-            close = nearest(eligible,target).copy()
+            # Scale rare guidance changes against the same bank's entire paired statement book.
+            scale = control if topic==10 else None
+            close = nearest(eligible,target,scale=scale).copy()
             close['comparison'] = group
             close['rank'] = np.arange(1,len(close)+1)
             close['as_of'] = target_date
             neighbours.append(close.reset_index())
+    if topic==10:
+        all_paired = ev[ev[list(windows)].notna().all(axis=1) & (ev.index<target_date)]
+        close = nearest(all_paired,target,scale=ev).copy()
+        close['comparison'] = 'all paired decisions including unchanged guidance'
+        close['rank'] = np.arange(1,len(close)+1)
+        close['as_of'] = target_date
+        neighbours.append(close.reset_index())
+        ev = ev[ev.group.ne('baseline')]
     legs = []
     for dt, r in ev[~ev.index.duplicated()].iterrows():
         record = dict(asset=asset,anchor=dt)
@@ -194,6 +213,11 @@ def run(topic):
         rows['group'] = np.where(rows.phase.eq('start'),'start_'+rows.group,
                                   rows.phase.replace({'notice':'announce'}))
         inputs = rows[['to_close','asset','group']].rename(columns={'to_close':'date'}).drop_duplicates()
+    if topic==10:
+        screen = pd.read_csv(OUT/'10_screen.csv',parse_dates=['date'])
+        extra = screen.loc[screen.paired & screen.group.eq('ordinary'),['date','bank']]
+        extra = extra.merge(inputs[['bank','asset']].drop_duplicates(),on='bank')
+        inputs = pd.concat([inputs,extra.assign(group='baseline')],ignore_index=True)
     if topic==1:
         inputs = inputs[inputs.group.ne('no survey')]
     if 'asset' not in inputs:

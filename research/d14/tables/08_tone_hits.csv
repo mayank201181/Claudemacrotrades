@@ -1,0 +1,283 @@
+date,section,words,hawk,dove,net,hawk_hits,dove_hits
+2011-05-18,minutes,1753,3,1,1.140901,upside risks to the inflation | upside risk to the inflation | raise the federal funds rate,inflation remained subdued
+2011-05-18,chair,7031,2,3,-0.1422273,removing policy accommodation | higher rates,exceptionally low levels | maintain a highly accommodative | easing of policy
+2011-05-18,opening,1630,1,2,-0.6134969,removing policy accommodation,exceptionally low levels | maintain a highly accommodative
+2011-07-12,minutes,1751,1,0,0.5711022,upside risk to inflation,
+2011-07-12,chair,5517,0,4,-0.7250317,,exceptionally low levels | exceptionally low levels | inflation was too low | lower interest rates
+2011-07-12,opening,1185,0,2,-1.687764,,exceptionally low levels | exceptionally low levels
+2011-11-22,minutes,1815,1,0,0.5509642,upside risks to inflation,
+2011-11-22,chair,5855,0,4,-0.6831768,,exceptionally low levels | more accommodative | further accommodation | lowering interest rates
+2011-11-22,opening,1324,0,2,-1.510574,,exceptionally low levels | more accommodative
+2012-02-15,minutes,1907,0,1,-0.5243838,,additional monetary accommodation
+2012-02-15,chair,7377,1,8,-0.9488952,higher rates,maintain a highly accommodative | exceptionally low levels | exceptionally low levels | further monetary accommodation | lower rates | lower interest rates | maintain accommodative | lower the federal funds rate
+2012-02-15,opening,2014,1,4,-1.489573,higher rates,maintain a highly accommodative | exceptionally low levels | exceptionally low levels | further monetary accommodation
+2012-05-16,minutes,2189,2,0,0.9136592,upside risks to the inflation | continued increases,
+2012-05-16,chair,5806,1,6,-0.8611781,risk of higher inflation,exceptionally low levels | exceptionally low levels | maintain a highly accommodative | additional accommodation | additional accommodation | additional accommodation
+2012-05-16,opening,640,0,2,-3.125,,exceptionally low levels | exceptionally low levels
+2012-07-11,minutes,2271,1,0,0.4403347,inflation is elevated,
+2012-07-11,chair,4534,0,8,-1.764446,,maintaining a highly accommodative | exceptionally low levels | more accommodative | exceptionally low levels | additional accommodation | lower interest rates | lower interest rates | lower interest rates
+2012-07-11,opening,768,0,4,-5.208333,,maintaining a highly accommodative | exceptionally low levels | more accommodative | exceptionally low levels
+2012-10-04,minutes,2314,2,6,-1.728608,upside risks to inflation | higher interest rates,additional policy accommodation | inflation remained subdued | maintaining a highly accommodative | more accommodative | additional policy accommodation | exceptionally low levels
+2012-10-04,chair,6404,2,2,0,removing policy accommodation | remove accommodation,further policy accommodation | exceptionally low levels
+2012-10-04,opening,1443,0,2,-1.386001,,further policy accommodation | exceptionally low levels
+2013-01-03,minutes,2242,0,1,-0.4460303,,maintain a highly accommodative
+2013-01-03,chair,8237,6,5,0.1214034,removing policy accommodation | tighter policy | removing accommodation | removal of accommodation | removing accommodation | removal of accommodation,exceptionally low levels | exceptionally low levels | additional accommodation | additional accommodation | additional accommodation
+2013-01-03,opening,1924,3,2,0.5197505,removing policy accommodation | tighter policy | removing accommodation,exceptionally low levels | exceptionally low levels
+2013-04-10,minutes,2608,3,2,0.3834356,more restrictive | inflationary pressure | inflationary pressures,lower rates | lower interest rates
+2013-04-10,chair,6751,6,1,0.740631,removal of policy accommodation | removing accommodation | more restrictive | raise the federal funds rate | higher interest rates | raising interest rates,further accommodation
+2013-04-10,opening,1306,3,0,2.29709,removal of policy accommodation | removing accommodation | more restrictive,
+2013-07-10,minutes,2408,1,0,0.4152824,higher rates,
+2013-07-10,chair,6356,0,2,-0.3146633,,easing of policy | maintaining a highly accommodative
+2013-07-10,opening,1816,0,0,0,,
+2013-10-09,minutes,2841,3,1,0.7039775,higher rates | ongoing tightening | less accommodative,more accommodative
+2013-10-09,chair,7261,5,3,0.2754442,inflation persistently | removing policy accommodation | inflation remains persistently | higher interest rates | raise interest rates,downside risks to growth | maintain a highly accommodative | lowering interest rates
+2013-10-09,opening,2064,2,1,0.4844961,inflation persistently | removing policy accommodation,downside risks to growth
+2014-01-08,minutes,2458,1,1,0,inflation persistently,further easing
+2014-01-08,chair,7642,2,2,0,inflation persistently | raising interest rates,more accommodative | maintain a highly accommodative
+2014-01-08,opening,1654,1,1,0,inflation persistently,more accommodative
+2014-04-09,minutes,1887,6,0,3.17965,raising the federal funds rate | less accommodative | inflation remained persistently | inflation persistently | less accommodative | less accommodative,
+2014-04-09,chair,6507,4,1,0.461042,removing accommodation | raising the federal funds rate | inflationary pressures | inflation is persistently,more accommodative
+2014-04-09,opening,1682,1,1,0,removing accommodation,more accommodative
+2014-07-09,minutes,2045,3,0,1.466993,upside risks to inflation | removal of policy accommodation | raising the federal funds rate,
+2014-07-09,chair,5298,2,1,0.1887505,remove policy accommodation | inflation persistently,more accommodative
+2014-07-09,opening,1460,1,1,0,remove policy accommodation,more accommodative
+2014-10-08,minutes,2655,2,0,0.7532957,further increases | remove accommodation,
+2014-10-08,chair,5723,2,3,-0.1747335,remove policy accommodation | raise the federal funds rate,additional policy accommodation | maintain accommodative | more accommodative
+2014-10-08,opening,2244,1,2,-0.4456328,remove policy accommodation,additional policy accommodation | maintain accommodative
+2015-01-07,minutes,2127,0,1,-0.4701457,,continued reductions
+2015-01-07,chair,5834,2,1,0.171409,remove policy accommodation | raising the target range,maintain accommodative
+2015-01-07,opening,1592,2,1,0.6281407,remove policy accommodation | raising the target range,maintain accommodative
+2015-04-08,minutes,1932,2,1,0.5175983,higher rates | removing policy accommodation,further reduction
+2015-04-08,chair,5069,4,2,0.3945551,raise the target range | raise the target range | remove policy accommodation | raise the federal funds rate,maintain accommodative | lower rates
+2015-04-08,opening,1528,3,1,1.308901,raise the target range | raise the target range | remove policy accommodation,maintain accommodative
+2015-07-08,minutes,2630,1,1,0,increasing the target range,further reduction
+2015-07-08,chair,5154,4,1,0.5820722,raise the target range | raise the target range | remove policy accommodation | raising the federal funds rate,maintain accommodative
+2015-07-08,opening,1526,3,1,1.310616,raise the target range | raise the target range | remove policy accommodation,maintain accommodative
+2015-10-08,minutes,2086,2,2,0,increasing the target range | inflationary pressures,downside risks to economic activity | further reduction
+2015-10-08,chair,6026,3,3,0,remove policy accommodation | raise the target range | raise the federal funds rate,maintain accommodative | additional accommodation | additional accommodation
+2015-10-08,opening,1851,2,1,0.5402485,remove policy accommodation | raise the target range,maintain accommodative
+2016-01-06,minutes,2386,1,1,0,removal of policy accommodation,further reductions
+2016-01-06,chair,6169,6,3,0.4863025,raise the target range | raise the target range | raising the federal funds rate | raise the federal funds rate | raise the federal funds rate | reduce the amount of accommodation,maintain accommodative | more accommodative | lowering the federal funds rate
+2016-01-06,opening,2152,5,1,1.858736,raise the target range | raise the target range | raising the federal funds rate | raise the federal funds rate | raise the federal funds rate,maintain accommodative
+2016-04-06,minutes,2486,3,1,0.8045052,continued increases | increasing the target range | raising the target range,disinflationary pressures
+2016-04-06,chair,5488,4,4,0,removing policy accommodation | further increases | continued tightening | further increases,further reductions | maintain accommodative | more accommodative | additional accommodation
+2016-04-06,opening,1799,1,2,-0.5558644,removing policy accommodation,further reductions | maintain accommodative
+2016-07-06,minutes,2581,6,3,1.16234,further increases | ongoing tightening | increase the target range | raising the target range | removal of policy accommodation | inflationary pressures,lower rate | disinflationary pressures | maintaining an accommodative
+2016-07-06,chair,5303,1,1,0,further increases,maintain accommodative
+2016-07-06,opening,1553,0,1,-0.643915,,maintain accommodative
+2016-10-12,minutes,2366,3,0,1.267963,increasing the target range | raising the target range | raise the target range,
+2016-10-12,chair,6023,3,1,0.3320604,raise the federal funds rate | raise the federal funds rate | remove accommodation,maintain accommodative
+2016-10-12,opening,1440,1,1,0,raise the federal funds rate,maintain accommodative
+2017-01-04,minutes,2468,3,0,1.215559,further increases | inflationary pressures | raise the federal funds rate,
+2017-01-04,chair,4720,2,2,0,raise the target range | raise interest rates,downside risk to the economy | downside risks to the economy
+2017-01-04,opening,1087,1,0,0.9199632,raise the target range,
+2017-04-05,minutes,2454,5,1,1.629992,upside risk to inflation | removal of policy accommodation | removal of accommodation | inflationary pressures | remove accommodation,further reduction
+2017-04-05,chair,5384,4,1,0.5572065,raise the target range | raise the federal funds rate | remove accommodation | removing policy accommodation,maintain accommodative
+2017-04-05,opening,1126,1,1,0,raise the target range,maintain accommodative
+2017-07-05,minutes,2547,7,0,2.748331,upside risk to inflation | raise the target range | raise the federal funds rate | additional policy firming | raising the federal funds rate | further increases | additional policy tightening,
+2017-07-05,chair,5820,4,1,0.5154639,raise the target range | further increases | remove accommodation | remove accommodation,more accommodative
+2017-07-05,opening,1838,1,1,0,raise the target range,more accommodative
+2017-10-11,minutes,2728,8,0,2.932551,further increases | inflationary pressures | upside risks to inflation | increasing the federal funds rate | removing policy accommodation | upside risks to inflation | removing policy accommodation | additional increases,
+2017-10-11,chair,5998,1,1,0,further increases,more accommodative
+2017-10-11,opening,1472,0,0,0,,
+2018-01-03,minutes,2367,7,0,2.95733,further tightening | inflationary pressures | raise the target range | raise the target range | raising the target range | additional policy tightening | additional policy tightening,
+2018-01-03,chair,6447,2,0,0.3102218,raise the target range | tighter monetary,
+2018-01-03,opening,1309,1,0,0.7639419,raise the target range,
+2018-04-11,minutes,2170,6,0,2.764977,further increases | inflationary pressures | further increase | raise the target range | further firming | raising the target range,
+2018-04-11,chair,5207,3,1,0.3840983,raise the federal funds rate | raise the federal funds rate | raise the federal funds rate,more accommodative
+2018-04-11,opening,964,1,1,0,raise the federal funds rate,more accommodative
+2018-07-05,minutes,2145,5,0,2.331002,inflationary pressures | inflationary pressures | raising the target range | raising the target range | additional policy firming,
+2018-07-05,chair,6808,8,0,1.175088,raising interest rates | raising the target range | increasing the federal funds rate | raise interest rates | continued tightening | inflation was too high | higher rates | raising the federal funds rate,
+2018-07-05,opening,1623,4,0,2.464572,raising interest rates | raising the target range | increasing the federal funds rate | raise interest rates,
+2018-10-17,minutes,2087,7,0,3.354097,higher interest rates | inflationary pressures | further increases | raising the target range | inflation persistently | additional policy firming | raise the federal funds rate,
+2018-10-17,chair,6514,4,1,0.4605465,inflationary pressures | higher interest rates | raising interest rates | raising interest rates,lower interest rates
+2018-10-17,opening,1075,1,1,0,inflationary pressures,lower interest rates
+2019-01-09,minutes,2173,5,0,2.300966,inflationary pressure | further tightening | raise the target range | further policy firming | remove policy accommodation,
+2019-01-09,chair,5242,5,3,0.3815338,more rate increases | additional tightening | further rate increases | further rate increases | further rate increases,ongoing reduction | more accommodative | lower rate
+2019-01-09,opening,1456,3,1,1.373626,more rate increases | additional tightening | further rate increases,ongoing reduction
+2019-02-20,minutes,2263,2,0,0.8837826,further tightening | raise the target range,
+2019-02-20,chair,5982,1,1,0,further rate increases,lower interest rates
+2019-02-20,opening,1483,0,0,0,,
+2019-04-10,minutes,2376,4,1,1.262626,inflationary pressures | further increase | raise the target range | inflationary pressures,lower interest rates
+2019-04-10,chair,5611,1,1,0,inflation persistently,more accommodative
+2019-04-10,opening,1243,0,0,0,,
+2019-05-22,minutes,1748,0,0,0,,
+2019-05-22,chair,4532,0,2,-0.4413063,,lower interest rates | more accommodative
+2019-05-22,opening,1017,0,0,0,,
+2019-07-10,minutes,2051,0,5,-2.437835,,downside risks to growth | more accommodative | more accommodative | additional accommodation | easing of policy
+2019-07-10,chair,5418,0,6,-1.10742,,inflation remains muted | more accommodative | additional accommodation | more accommodation | disinflationary pressures | more accommodation
+2019-07-10,opening,1142,0,3,-2.62697,,inflation remains muted | more accommodative | additional accommodation
+2019-08-21,minutes,2718,0,7,-2.575423,,more accommodative | more accommodative | disinflationary pressures | lower the federal funds rate | more accommodative | further monetary accommodation | lowering the target range
+2019-08-21,chair,6026,0,8,-1.32758,,lowering the federal funds rate | disinflationary pressures | more accommodative | more accommodative | more accommodation | more accommodative | more accommodation | more accommodative
+2019-08-21,opening,863,0,2,-2.317497,,lowering the federal funds rate | disinflationary pressures
+2019-10-09,minutes,3016,1,7,-1.98939,inflationary pressures,more accommodative | downside risks to growth | more accommodative | additional policy accommodation | further policy accommodation | more policy accommodation | easing of monetary policy
+2019-10-09,chair,6502,1,9,-1.230391,further rate increases,lower interest rates | lower the federal funds rate | lower the federal funds rate | more accommodative | more accommodative | lower interest rates | more accommodative | more accommodative | more accommodative
+2019-10-09,opening,1274,0,2,-1.569859,,lower interest rates | lower the federal funds rate
+2019-11-20,minutes,2177,2,8,-2.756086,inflationary pressures | persistent inflation,downside risks to growth | reduce the federal funds rate | easing of policy | further accommodation | more accommodative | reduce the federal funds rate | further easing | further easing
+2019-11-20,chair,5628,3,4,-0.177683,further rate increases | higher rates | raise interest rates,lower the interest rates | more accommodative | more accommodative | disinflationary pressures
+2019-11-20,opening,1050,0,1,-0.952381,,lower the interest rates
+2020-01-03,minutes,1562,0,0,0,,
+2020-01-03,chair,7236,1,1,0,less accommodative,more accommodative
+2020-01-03,opening,1112,0,0,0,,
+2020-02-19,minutes,2054,0,1,-0.4868549,,more accommodative
+2020-02-19,chair,7194,0,2,-0.2780095,,reduce interest rates | lower interest rates
+2020-02-19,opening,1012,0,1,-0.9881423,,reduce interest rates
+2020-04-08,minutes,3008,0,7,-2.327128,,more accommodative | more accommodative | lower the target range | lower the target range | lowering the target range | further accommodation | lowering the target range
+2020-04-08,chair,5474,0,2,-0.3653635,,more accommodative | lower interest rates
+2020-04-08,opening,1349,0,1,-0.7412898,,more accommodative
+2020-05-20,minutes,2699,1,0,0.3705076,raising the target range,
+2020-05-20,chair,6423,0,3,-0.4670715,,lowering interest rates | more accommodative | lower interest rates
+2020-05-20,opening,1208,0,2,-1.655629,,lowering interest rates | more accommodative
+2020-07-01,minutes,2233,0,1,-0.447828,,lowering the federal funds rate
+2020-07-01,chair,8575,0,1,-0.1166181,,more accommodative
+2020-07-01,opening,1837,0,1,-0.5443658,,more accommodative
+2020-08-19,minutes,2358,0,2,-0.8481764,,substantial accommodation | additional accommodation
+2020-08-19,chair,8249,0,3,-0.3636804,,more accommodative | more accommodative | disinflationary pressures
+2020-08-19,opening,1607,0,1,-0.6222775,,more accommodative
+2020-10-07,minutes,2666,0,2,-0.7501875,,inflation remained subdued | maintain an accommodative
+2020-10-07,chair,8641,0,3,-0.347182,,maintain an accommodative | more accommodative | lower the federal funds rate
+2020-10-07,opening,1699,0,1,-0.5885815,,maintain an accommodative
+2020-11-25,minutes,2357,0,2,-0.8485363,,maintaining an accommodative | substantial accommodation
+2020-11-25,chair,6562,0,3,-0.4571777,,maintain an accommodative | more accommodation | more accommodation
+2020-11-25,opening,1524,0,1,-0.656168,,maintain an accommodative
+2021-01-06,minutes,2526,2,1,0.3958828,upside risk to inflation | tapering of purchases,maintaining an accommodative
+2021-01-06,chair,8291,0,3,-0.3618381,,maintain an accommodative | more accommodation | disinflationary pressures
+2021-01-06,opening,1727,0,1,-0.5790388,,maintain an accommodative
+2021-02-17,minutes,2245,2,1,0.4454343,continued increase | upside risk to inflation,maintaining a highly accommodative
+2021-02-17,chair,7077,1,2,-0.1413028,raise interest rates,maintain an accommodative | disinflationary pressure
+2021-02-17,opening,1257,0,1,-0.7955449,,maintain an accommodative
+2021-04-07,minutes,2032,0,0,0,,
+2021-04-07,chair,7756,0,2,-0.2578649,,maintain an accommodative | lower rate
+2021-04-07,opening,1390,0,1,-0.7194245,,maintain an accommodative
+2021-05-19,minutes,1748,0,1,-0.5720824,,ongoing reduction
+2021-05-19,chair,7879,4,1,0.380759,raising interest rates | raise interest rates | tapering asset purchases | tapering asset purchases,maintain an accommodative
+2021-05-19,opening,991,0,1,-1.009082,,maintain an accommodative
+2021-07-07,minutes,2170,0,1,-0.4608295,,ongoing reduction
+2021-07-07,chair,7511,3,1,0.2662761,inflationary pressure | raise interest rates | raise interest rates,maintain an accommodative
+2021-07-07,opening,1426,0,1,-0.7012623,,maintain an accommodative
+2021-08-18,minutes,2403,4,2,0.832293,upside risks to inflation | raise the federal funds rate | tapering of asset purchases | raising the federal funds rate,maintaining highly accommodative | additional monetary accommodation
+2021-08-18,chair,6740,4,1,0.4451039,tapering asset purchases | raising interest rates | raise interest rates | raising interest rates,maintain an accommodative
+2021-08-18,opening,1198,0,1,-0.8347245,,maintain an accommodative
+2021-10-13,minutes,2996,7,0,2.336449,inflation was elevated | tapering of asset purchases | tapering of asset purchases | tapering purchases | less accommodative | raising the target range | increase the target range,
+2021-10-13,chair,6616,3,0,0.4534462,inflation is elevated | upside risks to inflation | tapering asset purchases,
+2021-10-13,opening,1279,3,0,2.345582,inflation is elevated | upside risks to inflation | tapering asset purchases,
+2021-11-24,minutes,2214,5,0,2.258356,inflation was elevated | inflationary pressures | upside risks to inflation | raising the target range | raise the target range,
+2021-11-24,chair,5388,2,4,-0.3711952,raising the federal funds rate | raise interest rates,lower rates | lower rates | lower rates | more accommodative
+2021-11-24,opening,1179,1,0,0.8481764,raising the federal funds rate,
+2022-01-05,minutes,2181,6,2,1.834021,inflationary pressures | upside risks to inflation | raise the target range | increase the federal funds rate | raise the federal funds rate | less accommodative,downside risks to economic activity | ongoing reduction
+2022-01-05,chair,6963,4,1,0.4308488,persistent inflation | risk of higher inflation | raise interest rates | raising interest rates,further accommodation
+2022-01-05,opening,1197,0,0,0,,
+2022-02-16,minutes,2223,7,0,3.148898,inflation was elevated | raise the target range | remove policy accommodation | removing policy accommodation | removal of policy accommodation | remove policy accommodation | removal of policy accommodation,
+2022-02-16,chair,7706,11,0,1.427459,raise the target range | raising interest rates | raise the target range | less accommodative | raise interest rates | raise the federal funds rate | raise the federal funds rate | less accommodative | less accommodative | less accommodative | additional rate increases,
+2022-02-16,opening,1239,2,0,1.614205,raise the target range | raising interest rates,
+2022-04-06,minutes,2015,9,2,3.473945,inflation remained elevated | upside risks to the inflation | upside risk to inflation | inflation was elevated | removing policy accommodation | ongoing increases | ongoing increases | tighter policy | removal of policy accommodation,downside risks to growth | downside risk to growth
+2022-04-06,chair,6313,17,0,2.692856,ongoing increases | ongoing increases | tighter monetary | less accommodative | tighter monetary | remove accommodation | raise interest rates | raise interest rates | raise interest rates | removal of accommodation | higher interest rates | remove accommodation | raise interest rates | tighter monetary | raise interest rates | raising interest rates | tighter monetary,
+2022-04-06,opening,1146,3,0,2.617801,ongoing increases | ongoing increases | tighter monetary,
+2022-05-25,minutes,2127,5,0,2.350729,inflation remained elevated | further tightening | raise the target range | ongoing increases | removal of policy accommodation,
+2022-05-25,chair,6084,9,0,1.47929,ongoing increases | ongoing increases | tighter monetary | higher rates | tighter monetary | higher rates | higher rates | higher rates | raise interest rates,
+2022-05-25,opening,1218,3,0,2.463054,ongoing increases | ongoing increases | tighter monetary,
+2022-07-06,minutes,2525,8,0,3.168317,inflation remained elevated | further tightening | raise the target range | ongoing increases | more restrictive | further policy firming | ongoing policy firming | more restrictive,
+2022-07-06,chair,7926,8,0,1.009336,ongoing increases | ongoing increases | ongoing rate increases | tighter monetary | inflationary pressures | more tightening | raising interest rates | higher interest rates,
+2022-07-06,opening,1421,4,0,2.814919,ongoing increases | ongoing increases | ongoing rate increases | tighter monetary,
+2022-08-17,minutes,3189,12,0,3.762935,inflation remained elevated | ongoing firming | inflationary pressures | inflationary pressures | additional increases | ongoing policy firming | raise the target range | inflation elevated | ongoing increases | raising the policy rate | removal of policy accommodation | raise the policy rate,
+2022-08-17,chair,6862,10,0,1.457301,ongoing increases | ongoing increases | ongoing increases | ongoing rate hikes | inflationary pressures | additional tightening | further rate increases | persistent inflation | inflationary pressures | inflationary pressures,
+2022-08-17,opening,1053,2,0,1.899335,ongoing increases | ongoing increases,
+2022-10-12,minutes,2690,10,1,3.345725,inflation remained elevated | inflationary pressures | tighter monetary | raise the target range | ongoing increases | more restrictive | further policy tightening | tighter policy | upside risks to the inflation | maintain a restrictive,lower rate
+2022-10-12,chair,5701,8,0,1.403263,ongoing increases | higher interest rates | ongoing increases | maintaining a restrictive | more restrictive | raise the federal funds rate | ongoing rate increases | higher interest rates,
+2022-10-12,opening,1232,4,0,3.246753,ongoing increases | higher interest rates | ongoing increases | maintaining a restrictive,
+2022-11-23,minutes,2854,8,1,2.452698,inflation remained elevated | inflationary pressures | inflation elevated | raise the target range | ongoing increases | ongoing increases | further increases | upside risks to the inflation,lower rate
+2022-11-23,chair,6484,11,0,1.696484,ongoing increases | maintaining a restrictive | higher interest rates | ongoing increases | ongoing rate increases | ongoing rate increases | raise the federal funds rate | ongoing rate hikes | ongoing rate hikes | higher rates | more restrictive,
+2022-11-23,opening,1088,4,0,3.676471,ongoing increases | maintaining a restrictive | higher interest rates | ongoing increases,
+2023-01-04,minutes,2500,11,2,3.6,inflation remained elevated | inflationary pressures | higher interest rates | persistent inflation | raise the target range | ongoing increases | more restrictive | insufficiently restrictive | more restrictive | upside risks to the inflation | maintaining a restrictive,continued easing | reducing the federal funds rate
+2023-01-04,chair,6300,11,0,1.746032,ongoing increases | maintaining a restrictive | higher interest rates | ongoing increases | raise interest rates | ongoing hikes | tighter policy | maintain a restrictive | raising interest rates | higher rates | higher rate,
+2023-01-04,opening,1376,5,0,3.633721,ongoing increases | maintaining a restrictive | higher interest rates | ongoing increases | raise interest rates,
+2023-02-22,minutes,2574,11,0,4.273504,inflationary pressures | inflation remained elevated | upside risks to inflation | higher interest rates | inflationary pressures | raise the target range | raising the target range | ongoing increases | further tightening | upside risks to the inflation | insufficiently restrictive,
+2023-02-22,chair,6021,11,0,1.826939,ongoing increases | maintaining a restrictive | higher interest rates | ongoing increases | raise interest rates | ongoing hikes | ongoing rate hikes | persistent inflation | more rate hikes | raise the federal funds rate | ongoing increases,
+2023-02-22,opening,1046,5,0,4.780115,ongoing increases | maintaining a restrictive | higher interest rates | ongoing increases | raise interest rates,
+2023-04-12,minutes,2467,11,2,3.648156,inflation remained elevated | inflationary pressures | inflationary pressures | upside risk to inflation | raise the target range | increase the target range | increase the target range | additional policy firming | further tightening | upside risks to the inflation | inflation remained elevated,more easing | downside risks to growth
+2023-04-12,chair,5463,10,0,1.830496,inflation remains too high | higher interest rates | ongoing rate increases | ongoing rate hikes | ongoing hikes | further hikes | more rate hikes | higher rates | further rate hikes | more tightening,
+2023-04-12,opening,1320,3,0,2.272727,inflation remains too high | higher interest rates | ongoing rate increases,
+2023-05-24,minutes,2519,16,5,4.366812,inflation remained elevated | more restrictive | inflationary pressures | higher interest rates | higher interest rates | further tightening | raise the target range | further tightening | additional policy firming | further tightening | upside risks to the inflation | further policy firming | more policy tightening | additional policy firming | further policy firming | further increases,ongoing reduction | further reductions | further easing | downside risk to economic activity | downside risks to growth
+2023-05-24,chair,6655,8,0,1.202104,additional policy firming | higher interest rates | additional policy firming | raise the federal funds rate | additional policy firming | additional policy firming | raising interest rates | additional policy firming,
+2023-05-24,opening,1110,3,0,2.702703,additional policy firming | higher interest rates | additional policy firming,
+2023-07-05,minutes,2238,12,2,4.468275,inflation remained elevated | more restrictive | inflationary pressures | additional tightening | inflationary pressures | higher interest rates | raising the target range | maintaining a restrictive | additional increases | inflation remained elevated | upside risks to the inflation | further tightening,further reductions | downside risks to economic activity
+2023-07-05,chair,6169,8,1,1.134706,further rate increases | higher interest rates | raise interest rates | additional policy firming | additional policy firming | additional hikes | further rate hikes | higher rates,lower interest rates
+2023-07-05,opening,1317,4,0,3.037206,further rate increases | higher interest rates | raise interest rates | additional policy firming,
+2023-08-16,minutes,1896,6,4,1.054852,inflation remained elevated | ongoing tightening | upside risks to inflation | raise the target range | additional policy firming | upside risks to inflation,disinflationary pressures | downside risks to economic activity | reduce the target range | downside risks to economic activity
+2023-08-16,chair,6448,8,0,1.240695,additional policy firming | higher interest rates | additional policy firming | further tightening | more restrictive | inflationary pressures | inflationary pressures | higher rates,
+2023-08-16,opening,900,3,0,3.333333,additional policy firming | higher interest rates | additional policy firming,
+2023-10-11,minutes,2237,9,3,2.682164,higher interest rates | higher interest rates | upside risk to inflation | upside risks to inflation | more increase | additional policy firming | raise the policy rate | additional policy firming | upside risks to inflation,downside risks to economic activity | reduce the target range | downside risks to economic activity
+2023-10-11,chair,7437,4,0,0.5378513,additional policy firming | higher interest rates | additional policy firming | higher rates,
+2023-10-11,opening,1264,3,0,2.373418,additional policy firming | higher interest rates | additional policy firming,
+2023-11-21,minutes,2279,8,3,2.193945,further increases | higher interest rates | higher interest rates | upside risks to inflation | upside risk to inflation | tighter policy | further tightening | upside risks to inflation,downside risk to economic activity | reduce the target range | downside risks to economic activity
+2023-11-21,chair,6744,9,0,1.33452,additional policy firming | higher interest rates | further tightening | additional policy firming | further policy tightening | raise interest rates | additional policy firming | additional rate hike | additional hikes,
+2023-11-21,opening,1100,4,0,3.636364,additional policy firming | higher interest rates | further tightening | additional policy firming,
+2024-01-03,minutes,2211,6,5,0.452284,higher interest rates | higher interest rates | upside risks to inflation | further tightening | further increases | upside risks to inflation,further reduction | downside risks to economic activity | further reductions | lower target range | downside risks to the economy
+2024-01-03,chair,5368,7,0,1.304024,additional policy firming | higher interest rates | raise interest rates | additional policy firming | additional policy firming | additional hikes | further hikes,
+2024-01-03,opening,1354,4,0,2.95421,additional policy firming | higher interest rates | raise interest rates | additional policy firming,
+2024-02-21,minutes,2238,3,6,-1.340483,further increases | upside risks to inflation | upside risks to inflation,disinflationary pressures | less restrictive | reduce the target range | downside risks to the economy | ongoing reductions | reduce the target range
+2024-02-21,chair,6344,2,2,0,tighter policy | tighter policy,reduce the target range | lower rate
+2024-02-21,opening,1024,1,1,0,tighter policy,reduce the target range
+2024-04-10,minutes,1723,2,5,-1.741149,upside risk to inflation | maintaining a restrictive,disinflationary pressure | less restrictive | downside risks to economic activity | less restrictive | reduce the target range
+2024-04-10,chair,5933,2,1,0.1685488,tighter policy | inflationary pressures,reduce the target range
+2024-04-10,opening,1264,1,1,0,tighter policy,reduce the target range
+2024-05-22,minutes,2383,3,2,0.4196391,ongoing increases | upside risk to inflation | insufficiently restrictive,further reduction | downside risks to economic activity
+2024-05-22,chair,6116,2,2,0,higher interest rates | inflationary pressures,reduce the target range | less restrictive
+2024-05-22,opening,1169,0,1,-0.855432,,reduce the target range
+2024-07-03,minutes,2011,4,6,-0.9945301,inflation remained elevated | higher rates | insufficiently restrictive | maintain a restrictive,continued easing | lower rate | downside risks to economic activity | downside risks to economic activity | lower the target range | less restrictive
+2024-07-03,chair,7540,3,1,0.265252,inflationary pressures | inflationary pressures | inflationary pressures,reduce the target range
+2024-07-03,opening,1259,1,1,0,inflationary pressures,reduce the target range
+2024-08-21,minutes,2146,2,5,-1.39795,upside risks to the inflation | upside risks to inflation,downside risks to employment | continued easing | reducing the target range | lower the target range | ongoing reduction
+2024-08-21,chair,6349,3,3,0,inflationary pressures | inflationary pressures | upside risks to inflation,labor market has cooled | reduce the target range | labor market has cooled
+2024-08-21,opening,977,1,2,-1.023541,inflationary pressures,labor market has cooled | reduce the target range
+2024-10-09,minutes,2072,2,6,-1.930502,upside risks to the inflation | upside risks to inflation,lower rates | continued easing | downside risks to employment | lowering the target range | ongoing reduction | downside risks to employment
+2024-10-09,chair,6615,4,6,-0.3023432,inflationary pressures | inflationary pressures | upside risks to inflation | raise interest rates,labor market has cooled | labor market has cooled | lower the target range | more cuts | reducing the policy rate | downside risks to employment
+2024-10-09,opening,1186,3,3,0,inflationary pressures | inflationary pressures | upside risks to inflation,labor market has cooled | labor market has cooled | lower the target range
+2024-11-26,minutes,1933,5,4,0.5173306,inflationary pressure | less accommodative | upside risks to the inflation | upside risks to inflation | inflation remained elevated,downside risks to employment | downside risks to economic activity | lower the target range | downside risks to economic activity
+2024-11-26,chair,4998,3,5,-0.4001601,inflationary pressures | inflationary pressures | inflationary pressures,labor market has cooled | lower the target range | downside risks to economic activity | labor market has cooled | less restrictive
+2024-11-26,opening,867,1,2,-1.153403,inflationary pressures,labor market has cooled | lower the target range
+2025-01-08,minutes,1985,4,2,1.007557,inflationary pressure | continued increases | upside risks to the inflation | inflation remained elevated,lower the target range | less restrictive
+2025-01-08,chair,8000,3,10,-0.875,inflationary pressures | inflationary pressures | upside risk to inflation,labor market has cooled | lower the target range | less restrictive | further cut | downside risks to the labor market | additional cuts | further cuts | further cuts | additional cut | further cuts
+2025-01-08,opening,1058,1,3,-1.890359,inflationary pressures,labor market has cooled | lower the target range | less restrictive
+2025-02-19,minutes,1978,4,1,1.516684,inflationary pressure | continued increases | upside risks to the inflation | inflation remained elevated,less restrictive
+2025-02-19,chair,6280,4,1,0.477707,inflationary pressures | higher rates | higher rates | inflation persistently,less restrictive
+2025-02-19,opening,922,1,1,0,inflationary pressures,less restrictive
+2025-04-09,minutes,1835,2,1,0.5449591,upside risks to inflation | inflationary pressure,downside risks to employment
+2025-04-09,chair,7254,1,0,0.137855,inflationary pressures,
+2025-04-09,opening,1237,1,0,0.8084074,inflationary pressures,
+2025-05-28,minutes,1843,6,3,1.627781,upside risks to inflation | inflationary pressure | higher interest rates | further increase | risks of higher inflation | inflationary pressures,downside risks to employment | less restrictive | downside risks to economic activity
+2025-05-28,chair,6522,1,4,-0.4599816,inflationary pressures,less restrictive | less restrictive | downside risks to the labor market | downside risk to the labor market
+2025-05-28,opening,1037,1,0,0.9643202,inflationary pressures,
+2025-07-09,minutes,2027,5,2,1.48002,upside risks to inflation | inflationary pressures | upside risks to inflation | upside risks to inflation | risks of higher inflation,downside risks to employment | less restrictive
+2025-07-09,chair,6972,1,0,0.1434309,inflationary pressures,
+2025-07-09,opening,1275,1,0,0.7843137,inflationary pressures,
+2025-08-20,minutes,2180,6,6,0,inflation persistence | upside risk to inflation | upside risk to inflation | upside risks to inflation | upside risk to inflation | more restrictive,downside risk to employment | downside risk to employment | downside risks to employment | downside risk to employment | less restrictive | labor market weakened
+2025-08-20,chair,5923,2,2,0,more restrictive | inflationary pressures,downside risks to the labor market | less restrictive
+2025-08-20,opening,874,0,0,0,,
+2025-10-08,minutes,1736,3,7,-2.304147,inflationary pressure | upside risks to inflation | upside risks to inflation,downside risks to employment | downside risk to economic activity | downside risks to employment | reducing the target range | downside risks to employment | downside risks to employment | ongoing reduction
+2025-10-08,chair,6797,2,9,-1.029866,persistent inflation | persistent inflation,downside risks to employment | downside risks to employment | lower the target range | downside risks to employment | labor market has softened | labor market has softened | more cuts | more cuts | lower rates
+2025-10-08,opening,1037,0,4,-3.857281,,downside risks to employment | downside risks to employment | lower the target range | downside risks to employment
+2025-11-19,minutes,2234,4,7,-1.342883,inflationary pressures | upside risks to inflation | upside risks to inflation | risk of higher inflation,downside risks to the labor market | downside risks to employment | downside risks to employment | lowering the target range | downside risks to employment | downside risks to employment | downside risks to employment
+2025-11-19,chair,6970,2,9,-1.004304,upside risks to inflation | persistent inflation,downside risks to employment | lower the target range | downside risks to employment | further reduction | further reduction | downside risks to the labor market | downside risks to the labor market | lower rates | downside risks to employment
+2025-11-19,opening,1204,0,4,-3.322259,,downside risks to employment | lower the target range | downside risks to employment | further reduction
+2025-12-30,minutes,1998,5,11,-3.003003,inflationary pressures | upside risks to inflation | upside risks to inflation | persistent inflation | risk of higher inflation,downside risks to employment | lowering the target range | lowering the policy rate | lowering the target range | lowering the target range | reducing the policy rate | lowering the federal funds rate | lowering the target range | downside risks to employment | downside risks to employment | lowering the policy rate
+2025-12-30,chair,7179,2,5,-0.4178855,continued tightening | inflation is too high,downside risks to employment | lower the target range | downside risks to employment | labor market has softened | lower interest rates
+2025-12-30,opening,1416,1,3,-1.412429,continued tightening,downside risks to employment | lower the target range | downside risks to employment
+2026-04-08,minutes,1822,2,5,-1.646542,upside risks to inflation | upside risks to inflation,lower the target range | lower the target range | downside risks to employment | additional rate cuts | downside risks to employment
+2026-04-08,chair,6192,5,2,0.4844961,higher rates | inflationary pressures | ongoing increases | further increases | inflationary pressures,lower rates | lower rates
+2026-04-08,opening,825,0,0,0,,
+2026-05-20,minutes,1840,2,4,-1.086957,inflation was elevated | upside risks to inflation,disinflationary pressure | lower the target range | lower the target range | downside risks to employment
+2026-05-20,chair,7664,0,0,0,,
+2026-05-20,opening,1110,0,0,0,,
+2026-07-08,minutes,1604,5,2,1.870324,inflationary pressures | inflationary pressures | inflation was elevated | raising the target range | inflationary pressures,disinflationary pressure | lower the target range
+2026-07-08,chair,5400,1,0,0.1851852,inflation remains elevated,
+2026-07-08,opening,1035,0,0,0,,
+2026-08-19,minutes,1963,5,1,2.037697,inflation remained elevated | inflation remained elevated | more restrictive | more restrictive | raising the target range,less restrictive
+2026-08-19,chair,5454,1,0,0.1833517,inflation remains elevated,
+2026-08-19,opening,975,1,0,1.025641,inflation remains elevated,
+2026-10-07,minutes,1615,7,2,3.095975,inflation remained elevated | upside risk to inflation | inflationary pressures | raising the target range | inflation remained elevated | higher policy rate | higher policy rate,downside risks to the labor market | less restrictive
+2026-10-07,chair,3077,4,0,1.299968,raise the target range | inflation remains elevated | inflation is too high | inflation remained too high,
+2026-10-07,opening,954,4,0,4.192872,raise the target range | inflation remains elevated | inflation is too high | inflation remained too high,
+2026-11-18,minutes,1669,5,1,2.396645,inflation remained elevated | higher interest rates | further tightening | raise the target range | more restrictive,downside risks to the labor market
+2026-11-18,chair,4304,2,0,0.464684,inflation remains elevated | inflation is too high,
+2026-11-18,opening,913,2,0,2.190581,inflation remains elevated | inflation is too high,

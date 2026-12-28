@@ -51,14 +51,14 @@ def panel(series, code=None, early=True):
     return s
 
 
-def nearest(hist, target, n=5):
+def nearest(hist, target, n=5, scale=None):
     """C12 block-balanced z distance, missing penalty of 1, at least 3 matched blocks."""
     loss = {}
     present = pd.Series(0, index=hist.index)
     for block in BLOCKS:
         parts = {}
         for k in block:
-            sd = hist[k].std()
+            sd = (hist if scale is None else scale)[k].std()
             if pd.notna(target[k]) and np.isfinite(sd) and sd>1e-10:
                 parts[k] = ((hist[k]-target[k])/sd)**2
         if parts:

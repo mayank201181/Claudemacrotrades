@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from common import yahoo, get, audit, CUT
 from clocks import nyclose, usd_cross
-from references import ecb_cross
+from references import ecb_cross, noon, home
 
 TREASURY = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/'
 ECB_CODES = 'GBP JPY AUD NZD NOK SEK CHF CAD CNY INR IDR SGD KRW MYR PHP THB HKD'.split()
@@ -57,6 +57,18 @@ def twd():
 
 @lru_cache(None)
 def price(ticker):
+    if ticker in ('TWDREF','CADREF'):
+        return noon(ticker[:3])
+    if ticker.startswith('HOME_'):
+        return home(ticker[5:])
+    if ticker in ('EURCNH','CNHJPY','SGDCNH'):
+        cnh = nyclose('USDCNH')
+        pair = {'EURCNH':'EURUSD','CNHJPY':'USDJPY','SGDCNH':'USDSGD'}[ticker]
+        other = nyclose(pair).reindex(cnh.index)
+        x = cnh*other if ticker=='EURCNH' else (other/cnh if ticker=='CNHJPY' else cnh/other)
+        audit(ticker,x,'USDCNH and '+pair+' from clocks.nyclose','17:00 New York',
+              'cross_'+ticker,'Matching dates only. USDCNH grid.')
+        return x
     if ticker in ['BRL=X','ZAR=X','MXN=X']:
         return ecb_cross(ticker[:-2])
     if ticker == '^TWII':

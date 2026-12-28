@@ -46,3 +46,67 @@ if __name__=='__main__':
     print(fed().columns.tolist())
     for sym in ['BRL','MXN','ZAR']:
         print(sym,ecb_cross(sym).tail())
+
+# FX histories for monthly scans. Start before ECB EXR with H.10 if available.
+FEDMAP = dict(AUD='AL',NZD='NZ',GBP='UK',JPY='JA',CAD='CA',CHF='SZ',SEK='SD',NOK='NO',
+              INR='IN',KRW='KO',SGD='SI',MYR='MA',THB='TH',TWD='TA',MXN='MX',
+              ZAR='SF',BRL='BZ',CNY='CH',HKD='HK')
+
+
+@lru_cache(None)
+def fed_grid():
+    from pandas.tseries.holiday import USFederalHolidayCalendar
+    a = fed()
+    holidays = USFederalHolidayCalendar().holidays(a.index[0],CUT)
+    core = a[['RXI_N.B.JA','RXI_N.B.CA','RXI$US_N.B.UK']]
+    return a.loc[~a.index.isin(holidays) | core.notna().any(axis=1)]
+
+
+@lru_cache(None)
+def noon(cc):
+    x = fed_grid()['RXI_N.B.'+FEDMAP[cc]]
+    end = x.last_valid_index()
+    x = x.loc[x.first_valid_index():end]
+    h = yahoo(cc+'=X','1h').close.tz_convert('America/New_York')
+    h = h.loc[(h.index.hour==11)&(h.index.minute==0)]
+    h.index = h.index.tz_localize(None).normalize()
+    last = pd.bdate_range(end + pd.Timedelta(days=1),'2026-12-24')
+    y = pd.concat([x,h.reindex(last)],verify_integrity=True)
+    audit('USD'+cc+' NY noon',y,H10+' then Yahoo '+cc+'=X','Fed H.10 noon, 11:00–12:00 NY hourly close after '+str(end.date()),
+          cc+'_noon','US federal closure removed only if JPY, CAD and GBP missing. No daily label shift.')
+    return y
+
+
+def twdref():
+    return noon('TWD')
+
+
+@lru_cache(None)
+def home(cc):
+    """USD value of one home unit for comparing local assets in their own directions."""
+    from clocks import usd_cross, EXR as ECB
+    if cc=='TWD':
+        return 1/noon('TWD')
+    if cc=='EUR':
+        from clocks import ecb
+        from common import ROOT
+        closed = pd.read_csv(ROOT/'tables'/'ecb_closures.csv',parse_dates=['date']).date
+        x = ecb().USD
+        x = x.loc[~x.index.isin(closed)]
+    else:
+        x = 1/(ecb_cross(cc) if cc in ('ZAR','MXN','BRL') else usd_cross(cc))
+    x = x.loc[x.first_valid_index():]
+    note = 'ECB EXR from '+str(x.index[0].date())
+    source = EXR if cc in ('ZAR','MXN','BRL') else ECB
+    if cc in FEDMAP:
+        direct = cc in ('NZD','AUD','GBP')
+        key = ('RXI$US' if direct else 'RXI')+'_N.B.'+FEDMAP[cc]
+        old = fed_grid()[key]
+        old = old.loc[old.index<x.index[0]]
+        if old.notna().any():
+            old = old.loc[old.first_valid_index():]
+            x = pd.concat([old if direct else 1/old,x],verify_integrity=True)
+            note = key+' Fed H.10 NY noon to '+str(old.index[-1].date())+', '+note
+            source = H10+' then '+source
+    audit(cc+'USD long',x,source,'Official reference dates','home_'+cc,note)
+    return x

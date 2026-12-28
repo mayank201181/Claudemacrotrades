@@ -1,15 +1,15 @@
 key,url,error
-01_news7.json,https://raw.githubusercontent.com/Giles-de-Streel/it-news-digest/e870e608da01173bd69b23cd1b14a007e8ce8fc0/data/days/2026-12-07.json,"IncompleteRead(457709 bytes read, 287886 more expected)"
-01_news9.json,https://raw.githubusercontent.com/Giles-de-Streel/it-news-digest/e870e608da01173bd69b23cd1b14a007e8ce8fc0/data/days/2026-12-09.json,"IncompleteRead(440843 bytes read, 568622 more expected)"
 cboe_SKEW.csv,https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv,<urlopen error Tunnel connection failed: 403 Forbidden>
 cboe_VIX.csv,https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv,<urlopen error Tunnel connection failed: 403 Forbidden>
 cboe_VVIX.csv,https://cdn.cboe.com/api/global/us_indices/daily_prices/VVIX_History.csv,<urlopen error Tunnel connection failed: 403 Forbidden>
+f_DEXCAUS,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCAUS,HTTP Error 503: Service Unavailable
 f_DEXCHUS,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCHUS,HTTP Error 503: Service Unavailable
 f_DEXJPUS,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS,HTTP Error 503: Service Unavailable
 f_DEXKOUS,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS,HTTP Error 503: Service Unavailable
 f_DEXTAUS,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS,HTTP Error 503: Service Unavailable
 f_DGS10,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10,HTTP Error 503: Service Unavailable
 f_DGS2,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2,HTTP Error 503: Service Unavailable
+t10_bis_kr,https://stats.bis.org/api/v1/data/WS_CBPOL/D.KR/all?startPeriod=2004-01-01&endPeriod=2026-12-25&detail=dataonly&format=csv,HTTP Error 503: Service Unavailable
 y_DX=F_1d,https://query1.finance.yahoo.com/v8/finance/chart/DX=F?period1=473385600&period2=1798243200&interval=1d,HTTP Error 404: Not Found
 y_DX=F_1h,https://query1.finance.yahoo.com/v8/finance/chart/DX=F?period1=1735430400&period2=1798243200&interval=1h,HTTP Error 404: Not Found
 y_DX=F_5m,https://query1.finance.yahoo.com/v8/finance/chart/DX=F?period1=1793491200&period2=1798243200&interval=5m,HTTP Error 404: Not Found
