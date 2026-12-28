@@ -6,7 +6,7 @@ A high rank tells you how unusual the observation is. Check its date and the dir
 
 ## Next 2 days
 
-[Watch](../site/attention.js) opens on **Next 2 days** as of 26 Dec 2026. The [calendar job](../nextdays/)
+[Watch](../site/attention.js) opens on **Upcoming** (called Next 2 days until 28 Dec 2026). The [calendar job](../nextdays/)
 lists releases that have moved markets in the past, up to three markets each release tends to move
 most over the following day, and what is unusual in them now. Two and five days are business days
 through the final New York close. See [calendar conventions](next2days.md) and

@@ -57,7 +57,7 @@ async function run(browser, width, dark) {
     if (out) { mkdirSync(out, {recursive: true}); await page.screenshot({fullPage: true, path: path.join(out, `${name}_${width}.png`)}); }
   };
   await start(built + 6e4);
-  assert.deepEqual(await page.$$eval('.att-views button', b => b.map(x => x.textContent)), ['Next 2 days', 'Attention']);
+  assert.deepEqual(await page.$$eval('.att-views button', b => b.map(x => x.textContent)), ['Upcoming', 'Attention']);
   await fits('two');
   await page.click('button:text-is("5 days")');
   const until = nyClose(built + 6e4, 5), due = doc.events.filter(e => Date.parse(e.utc) < until && e.tier !== 'none').map(e => e.id + '/' + e.utc);

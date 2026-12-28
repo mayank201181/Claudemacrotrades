@@ -6,7 +6,7 @@ out of this repository, including tests, screenshots and logs.
 
 Start with [STATUS](STATUS.md) for what is running, paused or awaiting a decision.
 On the dashboard, open **News** for today's pages, **Movers** for unusual changes and
-**Watch → Next 2 days** for the calendar. **Themes** follows longer debates.
+**Watch → Upcoming** for the calendar. **Themes** follows longer debates.
 Check **Health** and the date on a reading before relying on it.
 
 ## How a record reaches the screen
