@@ -1,4 +1,4 @@
-// The Antigravity button on YouTube, Podcast and Substack (owner's ask, 25 Dec 2026). Made-up rows only.
+// The Antigravity, Grok and Codex buttons on YouTube, Podcast and Substack (owner's asks, 25 and 28 Dec 2026). Made-up rows only.
 // Run: cd tests && npm ci && node source_lists_view.test.cjs
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -12,6 +12,7 @@ const src = (n, url = `https://youtu.be/${n}`) => [`Show ${n}`, `Title ${n}`, '2
 const LIST = { d: '2026-12-25', family: 'youtube', built_at: '2026-12-25T01:20:00Z', read: 12, note: '12 videos read',
   groups: [{ t: 'Rates', items: [['Alpha says <b>x</b> & y.', [src('a'), src('b', ''), src('c'), src('d')]], ...[1, 2, 3, 4, 5, 6].map((n) => [`Line ${n}.`, [src('r' + n)]])] }, { t: 'Oil', items: [['Bad link.', [src('z', 'javascript:alert(1)')]]] }],
   other: [['A film review.', [src('f')]]], none: [src('q')] };
+const GROK = { read: 1, note: '1 video read by Grok', groups: [{ t: 'Rates', items: [['Grok line.', [src('g')], ['Fact <i>one</i>', 'View two']]] }], other: [], none: [] };
 async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 5)); } throw new Error('timed out: ' + label); }
 function load(url, { lists = [{ d: '2026-12-25', family: 'youtube', built_at: LIST.built_at }], fail = '', session = { user: { email: 'owner@example.test' } } } = {}) {
   const w = new JSDOM(shell, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() }).window, calls = [];
@@ -24,7 +25,7 @@ function load(url, { lists = [{ d: '2026-12-25', family: 'youtube', built_at: LI
   w.supabase = { createClient: () => ({
     rpc: async (k, a) => { calls.push(k); if (k === fail) return { data: null, error: { message: 'no' } };
       const data = { dash_index: { digests: [], book: {} }, dash_feed_index: a?.p_family === 'youtube' ? [{ d: '2026-12-25', sources: ['gemini', 'opus'] }, { d: '2026-12-24', sources: ['gemini', 'opus'] }] : [],
-        dash_feed: a?.p_family === 'youtube' ? [row('gemini', a.p_d), row('opus', a.p_d)] : [], dash_source_lists: lists, dash_source_list: LIST };
+        dash_feed: a?.p_family === 'youtube' ? [row('gemini', a.p_d), row('opus', a.p_d)] : [], dash_source_lists: lists, dash_source_list: a?.p_family === 'youtube_grok' ? GROK : LIST };
       return { data: k in data ? structuredClone(data[k]) : [], error: null }; },
     auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session } }) } }) };
   for (const k of ['Vol', 'Positioning', 'AttentionTab', 'Trend']) w['MacroDesk' + k] = { render() {}, unmount() {} };
@@ -50,6 +51,13 @@ function load(url, { lists = [{ d: '2026-12-25', family: 'youtube', built_at: LI
   // A day without a list has the two digests, and going back finds the list again.
   $('#feedDate').value = '2026-12-24'; $('#feedDate').dispatchEvent(new o.w.Event('change'));
   await until(() => /digest of 2026-12-24/.test(o.body()), 'the day before'); assert.deepEqual(o.names(), ['Gemini', 'Opus 5.6']);
+  // Grok's and Codex's lists have a button each, with what they noted under every show; a podcast list stays off YouTube.
+  const g = load('https://desk.test/', { lists: ['youtube', 'youtube_grok', 'youtube_codex', 'podcast_grok', 'youtube_other'].map((family) => ({ d: '2026-12-25', family, built_at: LIST.built_at })) });
+  await until(() => /digest of 2026-12-25/.test(g.body()), 'with three lists');
+  assert.deepEqual(g.names(), ['Gemini', 'Opus 5.6', 'Antigravity', 'Grok', 'Codex']);
+  g.$('#sourceSeg [data-src="grok"]').click();
+  await until(() => /Grok line/.test(g.body()), "Grok's list");
+  assert.match(g.body(), /2 noted[\s\S]*Fact <i>one<\/i>[\s\S]*View two/); assert.match(g.$('#feedMeta').textContent, /Viewing Grok · 2026-12-25 · on the dashboard since/);
   // The lists cannot be read: the tab works as before.
   const f = load('https://desk.test/', { fail: 'dash_source_lists' });
   await until(() => /digest of 2026-12-25/.test(f.body()), 'without lists'); assert.deepEqual(f.names(), ['Gemini', 'Opus 5.6']);

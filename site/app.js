@@ -758,7 +758,7 @@
     return DAILY.includes(m) ? (src) => src === m : (src) => !DAILY.includes(src);
   };
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
-    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon', antigravity: 'Antigravity',
+    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon', antigravity: 'Antigravity', grok: 'Grok', codex: 'Codex',
     antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', grok_writer: 'Grok', codex_writer: 'Codex', gemini_opus_writer: 'Gemini + Opus' };
   const feedState = {};
 
@@ -904,18 +904,20 @@
     if (work.length) gather();
   }
 
-  // Antigravity's own summaries: a third button on YouTube, Podcast and Substack (his ask, 25 Dec 2026). Owner sign-in only.
+  // What each reader wrote about the shows: a button for Antigravity on YouTube, Podcast and Substack (his ask, 25 Dec 2026),
+  // for Grok and Codex on YouTube and Podcast (28 Dec). Owner sign-in only.
   // A failed read leaves the tab as it was, with the Gemini and Opus digests.
-  const LISTED = ['youtube', 'podcast', 'substack'];
+  const LISTED = ['youtube', 'podcast', 'substack'], READERS = ['antigravity', 'grok', 'codex'];
+  const listKey = (family, reader) => (reader === 'antigravity' ? family : `${family}_${reader}`);
   let sourceLists = null, sourceListsAt = 0;
   async function readLists(force) {
     if (SHARE || (!force && sourceLists && Date.now() - sourceListsAt < refreshAfter)) return;
     try {
       const rows = await rpc('dash_source_lists');
-      if (Array.isArray(rows)) { sourceLists = rows.filter((x) => LISTED.includes(x?.family) && markDay(x.d) && x.d <= sgtToday()); sourceListsAt = Date.now(); }
+      if (Array.isArray(rows)) { sourceLists = rows.filter((x) => LISTED.some((f) => READERS.some((r) => listKey(f, r) === x?.family)) && markDay(x.d) && x.d <= sgtToday()); sourceListsAt = Date.now(); }
     } catch { /* the digests stay */ }
   }
-  const listOf = (family, d) => (SHARE ? null : (sourceLists || []).find((x) => x.family === family && x.d === d));
+  const listsFor = (family) => (SHARE || !LISTED.includes(family) ? [] : READERS.flatMap((r) => (sourceLists || []).filter((x) => x.family === listKey(family, r)).map((x) => ({ reader: r, list: x }))));
 
   async function renderFeed(family, force = false) {
     if (feedTab() !== family) return; // a previous family's date control may still be settling
@@ -949,7 +951,7 @@
         return;
       }
     }
-    const ds = [...new Set([...fs.index.map((x) => x.d), ...(SHARE ? [] : sourceLists || []).filter((x) => x.family === family).map((x) => x.d)])].sort().reverse();
+    const ds = [...new Set([...fs.index.map((x) => x.d), ...listsFor(family).map((x) => x.list.d)])].sort().reverse();
     if (family === 'deepdive' && ds.length) return renderDeepDives(ds, fs, active);
     if (!ds.length) { delivery(family, fs.index, null, [], active); $('#feedBody').innerHTML = `<div class="card empty">No ${esc(DAILY.includes(state.model) && view !== family ? SOURCE_NAME[state.model] + ' page' : FEEDS[family].name + ' emails')} ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
     if (!fs.date || !ds.includes(fs.date)) fs.date = ds[0];
@@ -973,7 +975,7 @@
       }
       return;
     }
-    const list = listOf(family, key), rows = [...(fs.rows[key] || []), ...(list ? [{ source: 'antigravity', d: key, family }] : [])];
+    const lists = listsFor(family).filter((x) => x.list.d === key), rows = [...(fs.rows[key] || []), ...lists.map((x) => ({ source: x.reader, d: key, family }))];
     if (!rows.length) {
       delivery(family, fs.index, key, [], active, 'Selected edition unreadable');
       $('#feedBody').innerHTML = '<div class="card empty">Nothing for this date.</div>';
@@ -996,12 +998,13 @@
       else if (parts.length > 1) which = `<p class="note rest-note" data-about>Made again, mailed ${esc(mailTime(parts[0]))}. ${parts.slice(1).map((r) => `<button type="button" class="linkbtn" data-mail="${esc(r.gmail_id)}">Show the page of ${esc(mailTime(r))}</button>`).join(' ')}</p>`;
       parts = [old || parts[0]];
     }
-    const listed = src === 'antigravity' ? ` · on the dashboard since ${sgtTime(list.built_at)}` : Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
+    const list = lists.find((x) => x.reader === src)?.list;
+    const listed = list ? ` · on the dashboard since ${sgtTime(list.built_at)}` : Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
     fs.title = `Viewing ${SOURCE_NAME[src] || src} · ${key}${listed}`;
     delivery(family, fs.index, key, rows, active, fs.title);
-    if (src === 'antigravity') {
+    if (list) {
       try {
-        const kept = list.payload || (list.payload = await rpc('dash_source_list', { p_family: family, p_d: key }));
+        const kept = list.payload || (list.payload = await rpc('dash_source_list', { p_family: list.family, p_d: key }));
         if (!active()) return;
         $('#feedBody').innerHTML = window.MacroDeskSourceLists.html(kept, `sl-${family}`);
       } catch { if (active()) failedRead('feed', () => renderFeed(family, true)); }

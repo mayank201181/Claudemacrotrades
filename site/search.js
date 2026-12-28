@@ -86,12 +86,12 @@
         fromHtml(feedHtml(r), { d: day, at: r.sent_at, from: d.sourceName(r.source), go: () => d.goFeed(family, day, r.source) })));
       return more ? [...got, ...await more()] : got;
     } });
-    // The Antigravity list on YouTube, Podcast and Substack (owner only).
-    const listed = (family) => (d.share ? null : async () => {
-      const days = recent((await list('dash_source_lists')).filter((x) => x.family === family).map((x) => x.d));
-      return all(days, async (day) => fromHtml(window.MacroDeskSourceLists.html(await d.rpc('dash_source_list', { p_family: family, p_d: day })),
-        { d: day, from: 'Antigravity', go: () => d.goFeed(family, day, 'antigravity') }));
-    });
+    // The readers' lists on YouTube, Podcast and Substack (owner only).
+    const listed = (family) => (d.share ? null : async () => (await Promise.all([['antigravity', family], ['grok', `${family}_grok`], ['codex', `${family}_codex`]].map(async ([reader, key]) => {
+      const days = recent((await list('dash_source_lists')).filter((x) => x.family === key).map((x) => x.d));
+      return all(days, async (day) => fromHtml(window.MacroDeskSourceLists.html(await d.rpc('dash_source_list', { p_family: key, p_d: day })),
+        { d: day, from: d.sourceName(reader), go: () => d.goFeed(family, day, reader) }));
+    }))).flat());
     const out = [];
     if (!d.share) out.push({ tab: 'themes', name: 'News', says: `the last ${DAYS} days of News`, load: async () => {
       const pages = d.pages(), days = recent(pages.map((p) => p.d));
