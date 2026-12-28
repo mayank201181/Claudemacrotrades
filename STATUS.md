@@ -4177,6 +4177,13 @@ a compliance view). Details in `docs/history.md`.
      notes as Opus in Duet: about 52 of 72 checked stories against 61, a top ten too heavy on one subject, one wrong fact;
      better than Opus on dating old news. CLOSED on his yes (28 Dec 08:50 SGT): Opus stays the writer. The test's
      unsent Gmail drafts had already been deleted on his card yes of 27 Dec 15:01 SGT; mailbox checked 28 Dec. Pages and builder are in the project files, `gemini_race/codex/`.
+     REOPENED 28 Dec 2026 on his words (09:55, 10:08, 10:22, 10:40 and 11:26 SGT), now as reader and writer beside the others (item 157).
+     Done 28 Dec: first page 10:07 to 10:30 SGT (63 entries); all 257 shows and 106 other sources read twice, 10:26 to 11:56;
+     second page 12:00 to 12:26 from the shared package plus its own notes on the other sources (89 entries, both tests passed).
+     Usage: 8 points of the ChatGPT week in all (93% to 85%), 7 of them for the reading; no paid credits. Material goes in and out
+     as unsent Gmail drafts, never through this repo.
+     Open: Tue 29 Dec the same again, SGT: shows 05:00, other sources about 08:05, notes by 09:15, page from the shared package 09:20;
+     needs the Mac awake with the Claude app open. The drafts of 28 Dec (subjects `codex_...`) stay until he says delete.
 152. **Backtest of what flagged the large moves, and wider night searches (26 to 27 Dec 2026 SGT, his ask 26 Dec 17:06, card yes
      27 Dec 08:45 SGT "Yes, sites and desks", thread "Backtest what flagged big market moves").** 183 of 205 causes of large
      moves (Sep to Dec 2026) had a public page before the move, 159 of them on sites the desk already sees, 24 only on new
@@ -4297,7 +4304,7 @@ a compliance view). Details in `docs/history.md`.
     Route: a mail to himself, subject `ANTIGRAVITY THEMES [Grok writes]` or `[Codex writes]` (first round) and `SIX WRITERS [name]`
     (second round), the page attached as `*_full.html`; none of these sources goes on a share link. Reader lists are put up by code
     from the notes (`put_reader_lists.py` in the project files).
-    Open: the first page of Codex; the frozen package when all five readers are done; six pages from it; a blind comparison with
+    Open: the frozen package when all five readers are done; six pages from it; a blind comparison with
     the usage of each. Tuesday's timing and who writes for good are his to decide after the result. Trades are a separate job.
     READING RESULT of 28 Dec (thread "Test Grok bot as show reader", told him 12:00 SGT; facts noted / top facts missed that another
     reader had / quotes exact). 240 shows: Codex 2,213 / 1 / 100%, Grok 753 / 11 / 100%, Carbon 742 / 16 / 94%, Neon 689 / 16 / 98%,
