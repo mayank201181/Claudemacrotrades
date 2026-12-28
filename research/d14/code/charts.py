@@ -178,8 +178,8 @@ def farms():
     s=s[s.asset.eq('ZS=F') & s.split.eq('all')].set_index(['group','metric'])
     fig=page(3,'Chinese farm purchases','Soybeans rose more consistently on pledges than on threats',
              'Price return from the preceding close to D0, +1 or +2 settlements   •   One dot per dated event, 2018–24 Dec 2026',
-             ['D0 is the first eligible US futures session. Missing marks stay blank. All-session controls use the same length (2,245–2,255).',
-              'Sources   Public purchase reports and Yahoo front soybean futures. Dots are outcomes, short bars are sample medians.'])
+             ['D0 = first eligible US futures close. Below each horizon, positive count and median versus all same-length windows (n=2,245–2,255).',
+              'Public purchase reports and Yahoo front soybean futures. Dots are outcomes, short bars are sample medians. Blank returns excluded.'])
     axes=[fig.add_axes([.08+.458*i,.29,.403,.397]) for i in range(2)]
     for j,(k,name,col) in enumerate([('casualty','Threat, suspension or cancellation',AMBER),('pledge','Purchase pledge',TEAL)]):
         ax=axes[j]
@@ -200,8 +200,8 @@ def farms():
             ax.scatter(x+h,values,c=col,s=24,alpha=.7,zorder=3)
             ax.plot([h-.22,h+.22],[r['median']]*2,color=NAVY,linewidth=2.3,zorder=4)
             xp=.08+.458*j+.403*(h+.5)/3
-            fig.text(xp,.194,f'{int(r.above)}/{int(r.n)} up',ha='center',color=col,size=10.4,weight='bold')
-            fig.text(xp,.151,f'vs {100*r.base_above/r.base_n:.1f}%',ha='center',color=GREY,size=9.6)
+            fig.text(xp,.194,f'{int(r.above)}/{int(r.n)}  {r["median"]:+.2f}%',ha='center',color=col,size=9.8,weight='bold')
+            fig.text(xp,.151,f'vs {100*r.base_above/r.base_n:.1f}%  {r.base_median:+.2f}%',ha='center',color=GREY,size=9.0)
     finish(fig,3)
 
 

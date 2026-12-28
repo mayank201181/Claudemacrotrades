@@ -238,9 +238,28 @@ def documents():
                 int.from_bytes(raw[20:24],'big')>=800 and raw[-8:-4]==b'IEND',i,'encoded chart')
     require(len(list((ROOT/'charts').glob('*.png')))==12,'chart count')
     require(len(re.findall(r'^## [0-9]',(ROOT/'confirm_candidates.md').read_text(),re.M))<=3,'candidates')
-    require('## Sources wanted' in (ROOT/'completeness.md').read_text(),'sources')
+    coverage=(ROOT/'completeness.md').read_text()
+    require('## Sources wanted' in coverage,'sources')
+    statuses=Counter(re.findall(r'^\| [^|]+ \| (done|partial|not done) \| ',coverage,re.M))
+    require(str(sum(statuses.values()))+' checks' in coverage,'coverage total',statuses)
+    for state in ('done','partial','not done'):
+        require(f"{statuses[state]} {state}" in coverage,'coverage',state)
+    examples=(ROOT/'nearest.md').read_text()
+    for i in range(1,13):
+        require(f'## {i:02} ·' in examples,'nearest section',i)
+    for panel in examples.split('\n## ')[1:]:
+        if not panel[0].isdigit():
+            continue
+        expected_n=4 if panel.startswith('12 · Gold') else 5
+        ranks=list(map(int,re.findall(r'^\| (\d+) \| ',panel,re.M)))
+        require(ranks==list(range(1,expected_n+1)),'displayed ranks',panel[:22])
     checks=0
     for p in [*ROOT.glob('*.md'),*ROOT.glob('topics/*.md'),*ROOT.glob('code/*.md')]:
+        previous=0
+        for j,line in enumerate(p.read_text().splitlines(),1):
+            n=line.replace(r'\|','').count('|') if line.startswith('|') else 0
+            require(not n or not previous or n==previous,'table width',p.name,j)
+            previous=n
         for path in re.findall(r'\]\(([^)\n]+)\)',p.read_text()):
             if path.startswith(('https://','http://','#')):
                 continue
