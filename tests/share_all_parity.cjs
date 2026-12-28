@@ -22,7 +22,7 @@ assert.deepEqual(OWNER.filter((f) => served.includes(f)), []);
 
 // In app.js only what stays with his sign-in, and the gate itself, may test SHARE; everything else tests ONE (a link with one tab).
 const app = read('site/app.js'), allowed = [/const (SHARE|ALL|ONE|SCAN|ANALOGS|DESK_OK|SHARE_RPC|tag|log|only) /, /askedTab =/, /const state = /, /return bootShare/, /includes\(SHARE\) && !shareKey/, /SHARE === '(trades|themes|grok)'/, /SHARE !== 'trades'/,
-  /b\.dataset\.tab !== \(SCAN/, /if \(SHARE\) \{ if \(!SHARE_RPC\[fn\]\)/, /'history'/, /if \(SHARE\) \{ box\.innerHTML = ''/, /if \(SHARE \|\| !box/, /if \(SHARE \|\| !state\.index\) return;/, /shared:!!SHARE/, /^\s*\/\//];
+  /b\.dataset\.tab !== \(SCAN/, /if \(SHARE\) \{ if \(!SHARE_RPC\[fn\]\)/, /'history'/, /const renderAdmin = \(\) => \(SHARE \|\|/, /#visitorsBox'\)\.innerHTML = SHARE \? ''/, /\['history', 'admin'\]\.includes/, /if \(SHARE \|\| !state\.index\) return;/, /shared:!!SHARE/, /^\s*\/\//];
 const odd = app.split('\n').filter((l) => /\bSHARE\b/.test(l) && !allowed.some((r) => r.test(l)));
 assert.deepEqual(odd, [], 'a new test of SHARE: use ONE unless the thing is his alone');
 console.log(`share all parity: ${served.length} reads served, ${asked.size} asked, ${OWNER.length} his alone`);

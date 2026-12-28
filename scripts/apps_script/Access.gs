@@ -1,7 +1,7 @@
 // Macro Desk: emails you the 8-character code when someone asks to open a code-gated share link (Trades,
 // whole dashboard, Technicals scan; the name in the mail says which).
 // Every minute it asks the dashboard for new requests (each is returned once) and mails you one line per
-// request: who asked and the code to give them. The same code is also listed under your Countries tab.
+// request: who asked and the code to give them. The same code is also listed on your Admin tab.
 // It uses only what Code.gs already uses (Gmail, UrlFetch, triggers) and the TOKEN constant in Code.gs,
 // so it asks for no new permission. The key below is the site's public key (site/config.js).
 // Setup: add this file to the same Apps Script project as Code.gs, then run `setupTradeCodes` once.
@@ -30,14 +30,14 @@ function mailTradeCodes() {
   const list = JSON.parse(r.getContentText() || '[]');
   if (!list.length) return;
   const to = accOwner_();
-  if (!to) return; // the code is still listed under the Countries tab
+  if (!to) return; // the code is still listed on the Admin tab
   list.forEach(function (x) {
     GmailApp.sendEmail(to, 'Share link: ' + x.name + ' is asking for access, code ' + x.code, [
       x.name + ' opened a Macro Desk share link and typed that name.',
       'Code: ' + x.code,
       'The code is 8 characters, letters and digits, with no 0, O, 1, I or L; capitals, spaces and hyphens do not matter when it is typed.',
       'Give the code only if you expect this person. Their device opens the link after they type it; five wrong tries lock the request.',
-      'To cut someone off later: Macro Desk, Countries tab, bottom, Code link access, Revoke.',
+      'To cut someone off later: Macro Desk, Admin (the last tab), Revoke.',
     ].join('\n\n'));
   });
 }

@@ -42,7 +42,7 @@
   // ?view=trades&k=<key> (own key) also needs an 8-character code from the owner once per device (tradesGate).
   // ?view=all&k=<key> (own key, 2 Dec 2026): the dashboard as the owner sees it signed in (his ask, 28 Dec 2026), read only, behind the
   // same name + code gate; each read goes through dash_share_all, which only calls the read functions it names (067). What it does
-  // not have: History, the visitor and code lists, anything that writes. So a new view needs no line for this link: test ONE for the
+  // not have: History, Admin (who has access, the codes, Revoke), anything that writes. So a new view needs no line for this link: test ONE for the
   // links that show one tab, and SHARE only for what stays with his sign-in.
   // ?view=cftc (12 Dec 2026): the CFTC tab alone, name-gated like Vol and Hybrid (public CFTC data, no key needed).
   // ?view=scan&k=<key> (own key, 6 Dec 2026): "Technicals scan", the Technicals tab alone behind the same name + code gate.
@@ -65,11 +65,11 @@
   const lastTab = store('tab');
   // ?tab=<id> opens one tab for the signed-in reader, and &study=<id> one study, by Codex unless &by= says so (owner's ask, 28 Dec 2026: every source of a
   // News entry is a link, so a desk study or a desk figure links to its place here). It has no key and shares nothing.
-  const askedTab = (ALL ? qs.get('tab') !== 'history' : !SHARE && !qs.has('view')) && /^[a-z0-9]{1,20}$/.test(qs.get('tab') || '') &&
+  const askedTab = (ALL ? !['history', 'admin'].includes(qs.get('tab')) : !SHARE && !qs.has('view')) && /^[a-z0-9]{1,20}$/.test(qs.get('tab') || '') &&
     document.querySelector(`#mainTabs [data-tab="${qs.get('tab')}"], .subtabs [data-tab="${qs.get('tab')}"]`) ? qs.get('tab') : null;
   if (askedTab === 'research' && /^[\w .-]{1,40}$/.test(qs.get('study') || '')) window.MacroDeskStudies.aim(['gemini', 'opus'].includes(qs.get('by')) ? qs.get('by') : 'codex', qs.get('study'));
   const initialTab = askedTab ? askedTab : analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
-    : (['history', 'themestest'].includes(lastTab) ? null : lastTab === 'next48' ? 'attention' : lastTab);
+    : (['history', 'admin', 'themestest'].includes(lastTab) ? null : lastTab === 'next48' ? 'attention' : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
   // The pages on News, from 28 Dec 2026 (his words that day): six writers on one set of notes, Opus 5.6, Carbon, Grok, Codex,
   // Neon and Antigravity. Carbon's page of that kind stands beside its own under the one Carbon button. Each button waits for
@@ -430,7 +430,7 @@
       if (!(await tradesGate())) return;
       analogApproved = ANALOGS;
     } else await nameGate();
-    // The scan link also logs each open in the visitor list under the Countries tab, like the name-gated links.
+    // The scan link also logs each open in the visitor list on the Admin tab, like the name-gated links.
     if (SCAN) sb.rpc('dash_country_visit', { p_name: (store('visitorName') || 'Guest').slice(0, 42) + ' · Technicals scan', p_device: 'ts-' + tradesDevice.slice(0, 40) }).then(() => {}, () => {});
     if (TH) sb.rpc('dash_country_visit', { p_name: (store('visitorName') || 'Guest').slice(0, 50) + ' · Themes', p_device: 'th-' + tradesDevice.slice(0, 40) }).then(() => {}, () => {});
     document.body.classList.add('share');
@@ -666,6 +666,7 @@
       else if (state.tab === 'trades') await renderTrades();
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
       else if (state.tab === 'cftc') await scannerBox('cftc');
+      else if (state.tab === 'admin') await renderAdmin();
       else if (grokLive()) await renderGrok();
     } finally {
       refreshing = false; calm = null;
@@ -715,7 +716,7 @@
     const grp = groupOf(state.tab);
     for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp || ONE; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
-      if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
+      if (['history', 'admin'].includes(b.dataset.tab)) b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
       if (['olderpages', 'comparison', 'debates'].includes(b.dataset.tab)) b.hidden = ONE;
       b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
@@ -728,13 +729,13 @@
     $('#view-themes').hidden = !onThemes() || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
     $('#grokBar').hidden = ONE || state.tab !== 'grok';
     $('#grokNote').hidden = !grokLive();
     document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'technicals'].includes(state.tab);
-    if (state.tab !== 'trades') $('#freshness').textContent = state.tab === 'health' || own ? '' : bookHeading(state.index?.book?.[state.model]);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab);
+    if (state.tab !== 'trades') $('#freshness').textContent = ['health', 'admin'].includes(state.tab) || own ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = ONE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
     // This view has its own approval and exchange-specific freshness checks.
@@ -762,7 +763,7 @@
   }
   document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
-    if ((b.dataset.tab === 'history' && SHARE) || (['olderpages', 'comparison', 'debates'].includes(b.dataset.tab) && ONE)) return;
+    if ((['history', 'admin'].includes(b.dataset.tab) && SHARE) || (['olderpages', 'comparison', 'debates'].includes(b.dataset.tab) && ONE)) return;
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group;
     if (g) {
@@ -773,7 +774,7 @@
     } else { state.tab = b.dataset.tab; if (state.tab === 'grok') grokView = 'live'; }
     const ng = groupOf(state.tab);
     if (ng) store(ng === 'sources' ? 'sourceTab' : ng + 'Tab', state.tab);
-    if (state.tab !== 'history') store('tab', state.tab);
+    if (!['history', 'admin'].includes(state.tab)) store('tab', state.tab);
     syncChrome(); render();
   }));
   function pickModel(m) {
@@ -788,76 +789,13 @@
   if (!DESK_OK()) document.querySelectorAll('#tradeSeg button').forEach((b) => { if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = true; });
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
 
-  // Owner view only: who opened the Countries share link (names typed at the name box, newest first).
-  async function visitors() {
-    const box = $('#visitorsBox');
-    if (SHARE) { box.innerHTML = ''; return; }
-    let list;
-    try {
-      const result = await sb.rpc('dash_country_visitors');
-      if (!result.error) list = result.data;
-    } catch { /* Show the access panel independently. */ }
-    if (state.tab !== 'countries') return;
-    if (!Array.isArray(list)) {
-      box.innerHTML = '<p role="alert">Could not load visits. Open Countries again to retry.</p><div id="tradeAccessBox"></div>';
-      return tradeAccess();
-    }
-    const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    const split = (nm) => { const m = String(nm).match(/^(.*) · (Themes|Grok|Hybrid|Vol|CFTC|Technicals scan|Technicals)$/); return m ? [m[1], m[2]] : [nm, 'Countries']; };
-    box.innerHTML = `<details class="card visitors"><summary>Who opened the share links <span class="muted small">(${list.length} ${list.length === 1 ? 'entry' : 'entries'})</span></summary>
-      ${list.length ? `<table class="visitors-t"><thead><tr><th>Name</th><th>Link</th><th>Last opened</th><th>First</th><th>Visits</th></tr></thead><tbody>${list.map((v) => { const [nm, ln] = split(v.name); return `<tr><td>${esc(nm)}</td><td>${ln}</td><td>${when(v.last)}</td><td>${when(v.first)}</td><td>${v.visits}</td></tr>`; }).join('')}</tbody></table>` : '<p class="muted small">Nobody yet.</p>'}
-      <p class="muted small">Names are typed by visitors, not checked. Includes visits to name-gated share links.</p></details><div id="tradeAccessBox"></div>`;
-    tradeAccess();
-  }
-  // Owner view only: who asked for the Trades share link, the code to give them, and a Revoke button.
-  async function tradeAccess(change) {
-    const box = $('#tradeAccessBox');
-    if (SHARE || !box || state.tab !== 'countries') return;
-    const current = () => box.isConnected && state.tab === 'countries';
-    const note = document.createElement('p');
-    note.setAttribute('role', 'status');
-    note.textContent = change ? 'Saving and checking access…' : 'Checking access…';
-    box.prepend(note);
-    let list;
-    try {
-      if (change) {
-        box.querySelectorAll('button[data-acc]').forEach(b => { b.disabled = true; });
-        const saved = await sb.rpc('dash_trade_access_set', change);
-        if (saved.error) throw saved.error;
-      }
-      const result = await sb.rpc('dash_trade_access_list');
-      list = result.data;
-      if (result.error || !Array.isArray(list)) throw new Error();
-      if (change && !list.some(v => String(v.id) === change.p_id && v.state === change.p_state)) throw new Error();
-    } catch {
-      if (current()) {
-        note.setAttribute('role', 'alert');
-        note.textContent = change ? 'Could not confirm the change. Reopen Countries to check access before trying again.'
-          : 'Could not load access settings. Open Countries again to retry.';
-        box.replaceChildren(note);
-      }
-      return;
-    }
-    if (!current()) return;
-    const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    const day = (t) => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
-    const waiting = list.filter((v) => v.state === 'pending').length;
-    const status = (v) => v.state === 'pending' ? `waiting · code <b class="mono">${esc(v.code)}</b>${v.tries ? ` · ${v.tries} wrong` : ''}` : v.over ? `ended ${day(v.ends)}, needs a new code` : v.ends ? `approved until ${day(v.ends)}` : esc(v.state);
-    const button = (v, to, label) => `<button class="link" data-acc="${esc(v.id)}" data-to="${to}">${label}</button>`;
-    const act = (v) => [v.over || v.state === 'revoked' || v.state === 'locked' ? button(v, 'approved', 'Allow') : '', v.state === 'approved' ? button(v, 'revoked', 'Revoke') : ''].filter(Boolean).join(' ');
-    box.innerHTML = `<details class="card visitors" ${waiting ? 'open' : ''}><summary>Code link access <span class="muted small">(${list.length} ${list.length === 1 ? 'person' : 'people'}${waiting ? `, ${waiting} waiting for a code` : ''})</span></summary>
-      ${list.length ? `<div class="tablewrap"><table class="visitors-t"><thead><tr><th>Name</th><th>Status</th><th>Asked</th><th>Last opened</th><th>Visits</th><th></th></tr></thead><tbody>${list.map((v) => `<tr><td>${esc(v.name)}</td><td>${status(v)}</td><td>${when(v.requested)}</td><td>${v.visits ? when(v.last) : '—'}</td><td>${v.visits}</td><td>${act(v)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">Nobody has asked yet.</p>'}
-      <p class="muted small">Give the code only to the person you expect. A device opens a Trades, whole-dashboard, Themes or Technicals scan link only after its code is typed in; Revoke cuts it off. On the whole-dashboard link a code lasts 15 days, then the person has to ask you for a new one; Allow gives 15 days more without a code.</p></details>`;
-    if (change) {
-      note.textContent = change.p_state === 'revoked' ? 'Access revoked.' : 'Access granted.';
-      box.prepend(note);
-      box.querySelector('details').open = true;
-    }
-    box.querySelectorAll('button[data-acc]').forEach(b => {
-      b.onclick = () => {
-        if (!b.disabled && current()) tradeAccess({ p_id: b.dataset.acc, p_state: b.dataset.to });
-      };
-    });
+  // Who has access, with Revoke, lives in admin.js. It stood at the foot of Countries until 28 Dec 2026, and the code mails still say
+  // so, hence the line there. His sign-in only.
+  const renderAdmin = () => (SHARE || !state.index ? null : window.MacroDeskAdmin.render($('#scoresBody'), { rpc, esc, active: () => state.tab === 'admin' }));
+  function adminLine() {
+    $('#visitorsBox').innerHTML = SHARE ? '' : '<p class="muted small">Who has access, and Revoke, moved to <button type="button" class="link">Admin</button>, the last tab in the menu.</p>';
+    const b = $('#visitorsBox button');
+    if (b) b.onclick = () => tabButton('admin').click();
   }
   async function renderHistory() {
     if (SHARE || !state.index) return;
@@ -908,6 +846,7 @@
       return window.MacroDeskTechnicals.render($('#scoresBody'), { esc, store, active: () => state.tab === 'technicals' });
     }
     if (state.tab === 'history') return renderHistory();
+    if (state.tab === 'admin') return renderAdmin();
     if (state.tab === 'health') return window.MacroDeskCloseHealth.render($('#scoresBody'), { active: () => state.tab === 'health' });
     // CFTC lives in cftc.js (public CFTC data from the cftc-data branch, no database call).
     if (state.tab === 'cftc') { scannerBox('cftc'); return window.MacroDeskCftc.render($('#scoresBody'), { esc, store, active: () => state.tab === 'cftc' }); }
@@ -932,7 +871,7 @@
     if (state.tab === 'hybrid') return window.MacroDeskHybrid.render($('#scoresBody'), { esc, store, active: () => state.tab === 'hybrid' });
     // Countries lives in countries.js (public official data from the countries-data branch, no database call).
     if (state.tab === 'countries') {
-      visitors();
+      adminLine();
       window.MacroDeskChartData?.configure(sb, cfg, {shareKey: ALL ? shareKey : '', device: ALL ? tradesDevice : ''});
       return window.MacroDeskCountries.render($('#scoresBody'), { esc, store, active: () => state.tab === 'countries' });
     }

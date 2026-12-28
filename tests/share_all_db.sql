@@ -250,4 +250,25 @@ select value #>> '{}' as kt from dash.config where key = 'share_trades_key' \gse
 set role anon;
 select t_ok(public.dash_scan_ok(:'ks', :'scan') and public.dash_scan_access(:'ks', :'scan', '') = 'approved' and public.dash_trades_access(:'kt', :'trd', '') = 'approved', 'the one-tab links open after 40 days as before');
 reset role;
+
+-- ---------- 069: the Admin tab reads the same list, with since when; it is his alone ----------
+create table public.t_acl3 as select oid::regprocedure::text f, proacl::text a from pg_proc where proname ~ '^dash_(trade_access|country_visitors)';
+create table public.t_rows as select md5(jsonb_agg(to_jsonb(t) order by id)::text) h from dash.trade_access t;
+\ir ../supabase/migrations/069_access_since.sql
+\ir ../supabase/migrations/069_access_since.sql
+select t_ok((select bool_and(p.proacl::text is not distinct from t.a) from t_acl3 t join pg_proc p on p.oid::regprocedure::text = t.f), '069: who may call the list is unchanged');
+select t_ok((select h from t_rows) = (select md5(jsonb_agg(to_jsonb(t) order by id)::text) from dash.trade_access t), '069: no row changed');
+-- A visitor, approved or not, and the reader: no way to the list, the codes, Revoke or the visits, neither directly nor through the link's door.
+set role anon;
+select t_ok(t_err(q) like 'permission denied%', 'no sign-in: ' || q) from (values ('select public.dash_trade_access_list()'), ('select public.dash_trade_access_set(''x'', ''approved'')'), ('select public.dash_country_visitors()')) x(q);
+select t_ok(t_err(format('select public.dash_share_all(%L, %L, %L)', :'ka', d, f)) = 'not shared', 'approved device or reader asks ' || f)
+  from (values (:'dev'), (:'astra')) x(d), (values ('dash_trade_access_list'), ('dash_trade_access_set'), ('dash_country_visitors')) y(f);
+set role authenticated;
+select t_ok(t_err(q) = 'not authorised', 'another signed-in account: ' || q) from (values ('select public.dash_trade_access_list()'), ('select public.dash_trade_access_set(''x'', ''revoked'')'), ('select public.dash_country_visitors()')) x(q);
+set t.uid = '00000000-0000-0000-0000-000000000001';
+create temp table l3 as select x->>'name' as name, x from jsonb_array_elements(public.dash_trade_access_list()) x;
+reset t.uid;
+reset role;
+select t_ok((select bool_and((x->>'since')::timestamptz is not distinct from t.approved_at) and count(*) > 6 from l3 join dash.trade_access t on t.id = x->>'id'), 'the owner: since when, on every row');
+select t_ok((select (x->>'ends')::timestamptz - (x->>'since')::timestamptz = interval '15 days' from l3 where name like 'Eve%'), 'and the end is 15 days later');
 \echo all passed

@@ -294,13 +294,26 @@ tr.detail td { background: var(--panel-2); }
   .hide-sm { display: none; }
 }
 
-/* Countries share link: visitor name top left, owner's visitor list */
+/* Share links: the visitor's name, top left */
 .visitor-tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.visitors { margin-top: 16px; }
-.visitors summary { cursor: pointer; font-weight: 600; }
-.visitors-t { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
-.visitors-t th, .visitors-t td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
 button.link { background: none; border: 0; padding: 0; color: var(--accent, #2563eb); cursor: pointer; font: inherit; text-decoration: underline; }
+/* Admin: one line per device, its button always in view on a phone */
+.adm { max-width: 46rem; display: grid; gap: 12px; }
+.adm-lists { display: grid; gap: 12px; min-width: 0; }
+.adm .card { min-width: 0; }
+.adm h2 { margin: 0; font-size: 16px; }
+.adm p { margin: 2px 0 0; }
+.adm .card > p, .adm details > p { margin-top: 12px; }
+.adm summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.adm ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.adm li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.adm li > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.adm-act { flex: none; display: flex; }
+.adm-act button { min-height: 40px; }
+.adm-act button + button { margin-left: 8px; }
+.adm-act .revoked { color: var(--neg); }
+.adm-note { position: sticky; top: calc(var(--topbar-h, 0px) + 8px); z-index: 2; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.adm-note button { margin-left: 6px; }
 .filterseg { flex-wrap: wrap; margin: 0 0 10px; }
 .asof-note { margin: 0 0 10px; padding: 10px 12px; }
 .nowrap { white-space: nowrap; }
@@ -1300,6 +1313,8 @@ b:is(.att-low,.att-mid,.att-high) { font-weight: 600; }
   #app:not(.share) .topbar .brand { display: none; }
   .bar-tool { padding: 5px 4px; font-size: 13px; }
   .topbar { gap: 2px; }
+  /* Admin (28 Dec 2026) is his alone; a little less padding keeps Sign out in Health's row on his phone. */
+  body:not(.share) #mainTabs button, body:not(.share) .bar-tool { padding-inline: 3px; }
   #modelSeg { margin-top: 4px; }
   #freshness { font-size: 11px; }
 }
