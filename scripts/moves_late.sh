@@ -15,6 +15,10 @@ for try in $(seq 31); do
   python -m seasonality.moves_late "$data" || left=$?
   if [ "$left" != 0 ] && [ "$left" != 75 ]; then exit "$left"; fi
   if [ -n "$(git -C "$data" status --porcelain)" ]; then
+    # A late settlement can be the first close for a newly listed date.
+    if [ -f "$data/moves_dates.json" ]; then
+      git -C "$data" add -- 'moves_dates/????-??-??.json'
+    fi
     git -C "$data" -c user.name='seasonality bot' -c user.email='actions@users.noreply.github.com' \
       commit -q -a -m "Moves settlements $(date -u +%FT%TZ)"
     # Never forced: when a newer edition is out this fails, and that edition has its own wait.

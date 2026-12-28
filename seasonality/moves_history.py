@@ -23,7 +23,7 @@ VERSION = 2  # The unchanged v1 ranks get an optional cache of this year's round
 PRECISION = .001  # moves.json and event moves are published to three decimal places
 
 
-def _adjust(series, unit, calendar, rolls, excluded):
+def _adjust(series, unit, calendar, rolls, excluded, sessions=None):
     """Remove the return *ending* on a verified switch and remove its session from the clock.
 
     Chain new contracts onto the earlier basis. Even a common multiplier from a
@@ -36,7 +36,7 @@ def _adjust(series, unit, calendar, rolls, excluded):
     good = ~moves.rejected(d, excluded)
     if unit == "%":
         good &= c > 0
-    clock = moves.session_clock(d, calendar)
+    clock = moves.session_clock(d, calendar) if sessions is None else sessions.copy()
     barrier = np.zeros(len(d), dtype=int)
     if rolls:
         adjustment = np.ones(len(d)) if unit == "%" else np.zeros(len(d))
@@ -74,14 +74,14 @@ class Tape:
     unit: str
 
 
-def measurements(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=()):
+def measurements(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=(), raw_only=False, sessions=None):
     """Vector equivalent of moves.measure on every prefix, plus exact forward sessions.
 
     The winning row sets the move unit. One nonpositive old oil close must not turn
     a whole percentage history into points. Signed rates and points remain valid.
     """
     unit = unit or series.label
-    d, c, good, clock, barrier = _adjust(series, unit, calendar, rolls, excluded)
+    d, c, good, clock, barrier = _adjust(series, unit, calendar, rolls, excluded, sessions)
     end = np.arange(len(d))
     factor = 100.0 if unit == "bp" and series.meta.get("unit") == "%" else 1.0
     switches = moves.switch_blocks(d, rolls) if rolls else None
@@ -96,7 +96,9 @@ def measurements(series: core.Series, calendar="", loose=False, *, unit=None, ro
             v[flat] = 0
         return np.where(ok & np.isfinite(v), v, np.nan)
 
-    result, trade_clock = moves.rolling(clock, loose, change, ~good, switches)
+    result, trade_clock = moves.rolling(clock, loose, change, ~good, switches, raw_only=raw_only)
+    if raw_only:
+        return d, result
     forward, targets = {}, {}
     for h in NEXT:
         j = np.minimum(np.searchsorted(trade_clock, trade_clock + h), len(d) - 1)
@@ -271,10 +273,12 @@ def _table(window, band, size, ends, forward, normalized, days):
                 a=_summary(window, ends, forward, normalized) or EMPTY, q=q, span=span)
 
 
-def _today(row, captured, excluded):
+def _today(row, captured, excluded, *, starts=None):
     """The actual contract/print used by this edition, before display rounding."""
     s, calendar, loose, doubt = captured
-    bases, starts = {}, {}
+    bases = {}
+    if starts is None:
+        starts = {}
     raw = moves.measure(s, calendar, loose, excluded=doubt | moves.quarantined(s.meta), starts=starts, bases=bases)
     if row["last"] != str(s.d[-1]) or row["unit"] != s.label:
         raise ValueError("Row and captured closes disagree")
@@ -288,7 +292,10 @@ def _today(row, captured, excluded):
     return out
 
 
-def _privacy_blocks(windows, forward, targets, tails):
+RECENT = 90  # 60 selected dates, their 20-session starts and room for gaps.
+
+
+def _privacy_blocks(windows, forward, targets, tails, days, own, line, starts, late):
     """A persistent trend can put *every* day in a tail, disclosing a daily path.
 
     Count all endpoints across all five horizons, including next moves and today's
@@ -308,7 +315,24 @@ def _privacy_blocks(windows, forward, targets, tails):
     used[list(reserved)] = True
     for h in NEXT:
         used[targets[h][events & np.isfinite(forward[h])]] = True
-    limit = min(MIN_RANK, max(21, len(used) // 2))
+    # Leave space for a late settlement added to the current publication.
+    limit = min(MIN_RANK, max(21, len(used) // 2)) - int(late)
+    # Reserve the whole recent interval before encoding any history event.
+    # A delivery can print on a date removed from the roll-adjusted history.
+    # Count that date too, without raising the limit of the original tape.
+    books = own.meta.get("_books", {})
+    recent = [own.d[-RECENT:], *(np.asarray(b[0][-RECENT:], "datetime64[D]") for b in books.values())]
+    timeline = np.unique(np.concatenate([days, *recent]))
+    timeline = timeline[timeline <= own.d[-1]]
+    positions = timeline.searchsorted(days)
+    reserved = set(positions[list(reserved)])
+    # A current single-delivery move can start elsewhere than the front-month window.
+    for start in starts.values():
+        reserved.add(int(timeline.searchsorted(own.d[start])))
+    dense = np.zeros(len(timeline), dtype=bool)
+    dense[positions] = used
+    dense[-RECENT:] = True
+    used = dense
     gaps = np.r_[-1, np.flatnonzero(~used), len(used)]
     split = np.zeros_like(used)
     for k in np.flatnonzero(np.diff(gaps) > limit):
@@ -320,7 +344,27 @@ def _privacy_blocks(windows, forward, targets, tails):
                 break
             split[i] = True
             right = i
-    return np.cumsum(split)
+    # Even below the month minimum, avoid exposing the entire life of a
+    # new series. Isolate a close outside the already public latest windows.
+    if len(used) < limit:
+        for i in range(len(used)):
+            if i not in reserved:
+                split[i:i+2] = True
+                break
+    # Very short tapes can have a public 20d link wider than the permitted
+    # dense run. Isolate its old endpoint so no other release can extend it.
+    if len(used) - min(reserved) >= limit:
+        left = len(used) - limit + 1
+        while left < len(used) and len(used) - left + sum(i < left for i in reserved) >= limit:
+            left += 1
+        split[left] = True
+        for i in reserved:
+            if i < left:
+                split[i:i+2] = True
+    # No new links outside the reserved interval, or across *any* sheet cut.
+    line.cuts = tuple(str(d) for d in timeline[split])
+    line.floor = str(timeline[-min(RECENT, len(timeline))])
+    return np.cumsum(split)[positions]
 
 
 def detail(row, line, captured, *, fixed=()):
@@ -329,7 +373,8 @@ def detail(row, line, captured, *, fixed=()):
     if str(s.d[-1]) != row["last"]:
         raise ValueError("History does not end on this close")
     excluded = line.doubt | line.quarantine
-    today = _today(row, captured, excluded)
+    raw_starts = {}
+    today = _today(row, captured, excluded, starts=raw_starts)
     targets = {}
     d, windows, forward = measure_all(s, line.calendar, line.loose, unit=row["unit"], rolls=line.rolls,
                                       excluded=excluded, targets=targets)
@@ -360,7 +405,8 @@ def detail(row, line, captured, *, fixed=()):
         groups[h] = band, size
         tails[h] = np.flatnonzero(_tails(band[:stop]) | _tails(size[:stop]))
     normalized = {h: forward[h] / (moves.TO_SD * windows[h].base) for h in NEXT}
-    block = _privacy_blocks(windows, forward, targets, tails)
+    late = row["group"] in ("Bonds", "Rates") and row["name"].startswith(("Japan ", "Germany ", "France", "Spain", "Italy"))
+    block = _privacy_blocks(windows, forward, targets, tails, d, captured[0], line, raw_starts, late)
     if block[-1]:
         doc["source"].append("A few event values are hidden to keep the daily series private.")
     rank = dict(first=doc["first"], last=row["last"], move=row["move"], p=[])

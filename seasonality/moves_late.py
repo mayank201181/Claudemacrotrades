@@ -38,7 +38,7 @@ def missing(doc, kept):
     return day, {p for p in feeds.EUREX if day not in kept["moves"].get(p, {}).get("front", {})}
 
 
-def euro(doc, kept, read, refresh, pause):
+def euro(doc, kept, read, refresh, pause, captured=None):
     """(rows of the markets that Eurex settles, when it has added a settlement to kept; whether some are missing)"""
     day, before = missing(doc, kept)
     if not before:
@@ -55,11 +55,11 @@ def euro(doc, kept, read, refresh, pause):
     print(f"Moves: {len(before - left)} of {len(before)} settlements of {day} added")
     asof = date.fromisoformat(doc["asof"])
     older = {name: extremes.climbed(rungs) for name, rungs in kept.get("older", {}).items()}
-    return [r for x in feeds.kept_rows(kept, asof) if x[6] == "XETR" for r in moves.single(asof, *x, older=older)
+    return [r for x in feeds.kept_rows(kept, asof) if x[6] == "XETR" for r in moves.single(asof, *x, older=older, captured=captured)
             if left != before], bool(left)
 
 
-def japan(doc, read):
+def japan(doc, read, captured=None):
     """(Japan's yields and curves, when the finance ministry has the day; whether it is still to come)"""
     day, old = session("JPY", doc), {r["id"]: r for r in doc["rows"]}
     if all(r["last"] >= str(day) for sid, r in old.items() if sid.startswith("CRV_JP_GOV_")):
@@ -74,7 +74,7 @@ def japan(doc, read):
     found += [(meta["id"], "Rates", name, meta, d, c) for meta, name, d, c, _ in moves.slopes(history)]
     print(f"Moves: {len(found)} rows of Japan for {day}")
     return [r for sid, *x in found for r in moves.single(date.fromisoformat(doc["asof"]), sid, *x, "JPY",
-                                                         doubt=old.get(sid, {}).get("disputed", ()))], not found
+                                                         captured=captured, doubt=old.get(sid, {}).get("disputed", ()))], not found
 
 
 def add(doc, rows):
@@ -132,13 +132,24 @@ def drop_cards(folder, before, after):
 
 def main(folder, read=feeds.settlements, refresh=feeds.refresh, pause=feeds.PAUSE, tokyo=feeds.japan):
     doc, kept = (json.loads((folder / name).read_text()) for name in ("moves.json", "moves_kept.json"))
-    got = [japan(doc, tokyo), euro(doc, kept, read, refresh, pause)]
+    captured = {}
+    got = [japan(doc, tokyo, captured), euro(doc, kept, read, refresh, pause, captured)]
     rows, left = [r for x, _ in got for r in x], any(x for _, x in got)
     if rows:
         updated = add(doc, rows)
         moves.save(folder, updated, kept)
         drop_ranks(folder, updated)
         drop_cards(folder, doc, updated)
+        try:
+            from . import moves_dates
+
+            moves_dates.late(folder, doc, updated, captured)
+        except Exception as exc:  # noqa: BLE001 - stale dates must never block a settlement
+            print(f"Movers dates unavailable for late closes ({type(exc).__name__})")
+            try:
+                (folder / "moves_dates.json").unlink(missing_ok=True)
+            except OSError:
+                pass  # The reader also checks both edition stamps.
     if not left:
         print(f"Moves: the edition of {doc['asof']} is complete")
     return WAIT if left else 0

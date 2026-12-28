@@ -5,7 +5,7 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
@@ -27,6 +27,11 @@ class Line:
     chart: str | None
     chart_first: str | None = None
     chart_last: str | None = None
+    # Private inputs for replaying joins before later overlap or volume was known.
+    extensions: list = field(default_factory=list)
+    front: tuple | None = None
+    cuts: tuple = ()
+    floor: str | None = None
 
 
 # Never echo an upstream source note, URL, finding or exception in a public file.
@@ -175,6 +180,7 @@ def _extend(line, earlier, unit):
     s = line.series
     if earlier is None or not len(earlier[0]) or earlier[0][0] >= s.d[0]:
         return False
+    line.extensions.append(earlier)
     scale = 100.0 if unit == "bp" and s.meta.get("unit") == "%" else 1.0
     own = s.d, s.c * scale
     joined = extremes.continued(own, earlier, unit == "%")
@@ -187,7 +193,7 @@ def _extend(line, earlier, unit):
     return True
 
 
-def _future(line, front, key, meta, root):
+def _future(line, front, key, meta, root, *, known=None):
     """Join on one shared date: a commodity's calendar spread can change even within the overlap.
 
     history.sources._switch marks the FIRST day on the new delivery after two differing and at least
@@ -198,6 +204,9 @@ def _future(line, front, key, meta, root):
     if front is None or not len(front[0]) or front[0][0] >= own.d[0]:
         return
     days, prices = front
+    if known is None:
+        known = moves_rolls.switches(root, days)
+        line.front = front, key, meta, known
     _, i, j = np.intersect1d(days, own.d[:-1], return_indices=True)
     excluded = line.doubt | line.quarantine
     ok = (prices[i] > 0) & (own.c[j] > 0) & ~np.isin(days[i], np.array(sorted(excluded), "datetime64[D]"))
@@ -216,7 +225,6 @@ def _future(line, front, key, meta, root):
     line.series = core.Series(own.meta, np.r_[days[:a], own.d[b:]],
                               np.r_[prices[:a] * (own.c[b] / prices[a]), own.c[b:]])
     line.chart = key
-    known = moves_rolls.switches(root, days)
     line.rolls = {d for d in known | set(meta.get("_rolls", ())) if str(days[0]) < d <= seam}
     line.source = [f"Front month through {_day(seam)}, then one contract. The chart uses the front month.",
                    "Each day the front month changed contract is left out." if known else

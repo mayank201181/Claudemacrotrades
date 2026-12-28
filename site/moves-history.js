@@ -103,7 +103,7 @@ function sizeLabels(step, unit) {
   });
 }
 
-export function open({button, row, i, asof, look, choose, ranks, card}, helpers) {
+export function open({button, row, i, asof, look, choose, ranks, card, selected}, helpers) {
   const {node, seg, get, move, sigma, date, iso, cutoff, percentile, lookbacks, HORIZONS, YEARS, expected} = helpers;
   const sheet = node('dialog', 'tc-sheet mv-sheet'), heading = node('header', 'tc-heading');
   const title = node('h2', '', row.name + ', ' + HORIZONS[i] + '-day moves');
@@ -192,6 +192,7 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
 
   // Keep small size bands distinguishable up to the precision of published moves.
   function digits() {
+    if (selected) return 0;
     const step = detail.h[i].step;
     return !step ? 0 : Math.min(3, String(Number(step.toFixed(6))).split('.')[1]?.length || 0);
   }
@@ -390,19 +391,13 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
 
   function render(focus) {
     pending?.abort();
-    const h = HORIZONS[i], start = cutoff(detail.asof, look);
-    const from = start > detail.first ? start : detail.first;
-    const data = detail.h[i].tables[look];
-    const matches = detail.asof === row.last && detail.move[i] === row.move[i] && detail.sigma[i] === row.sigma[i];
+    const h = HORIZONS[i], start = cutoff(selected ? row.last : detail.asof, look);
     title.textContent = row.name + ', ' + h + '-day moves';
     const info = node('div', 'small mv-info');
     const lag = row.behind ? ' · stale by ' + row.behind + (row.behind === 1 ? ' session' : ' sessions') : '';
-    info.append(node('span', lag ? 'warn' : 'muted', 'Close ' + date(row.last) + lag));
+    info.append(node('span', lag ? 'warn' : 'muted', (selected ? 'Selected date ' : 'Close ') + date(row.last) + lag));
     if (asof !== row.last) info.append(' · Edition ' + date(asof));
     if (asof < expected(Date.now())) info.append(node('span', 'warn', ' · Stale edition'));
-    if (start && start < detail.first) info.append(node('div', 'warn', '* Only available since ' + date(detail.first) + '.'));
-    if (!matches) info.append(node('div', 'warn', 'These counts are from the ' + date(detail.asof) + ' edition. This move is not marked.'));
-    else if (finite(row.move[i]) && !finite(row.sigma[i])) info.append(node('div', 'muted', 'No usual day for this move.'));
     if (row.disputed?.length) info.append(node('div', 'warn', 'Second source differs on ' + row.disputed.map(date).join(', ') + '.'));
     const controls = node('div', 'mv-controls');
     function select(label, choices, current, apply) {
@@ -416,6 +411,25 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
     }
     select('Lookback', lookbacks, look, n => { look = n; expanded = ''; visible = PAGE; choose(n); });
     select('Horizon', HORIZONS.map((h, k) => [k, h + 'd']), i, n => { i = n; expanded = ''; visible = PAGE; });
+    const restore = () => {
+      if (focus) controls.querySelector('[aria-label="' + focus + '"] [aria-pressed=true]').focus({preventScroll:true});
+    };
+    if (selected) {
+      if (row.contract) info.append(' · ' + row.contract);
+      if (h === 1 && row.from) info.append(' · from ' + date(row.from));
+      if (row.private && !finite(row.move[i])) info.append(node('div', 'muted', 'Some moves are withheld to keep daily prices private.'));
+      if (row.late) info.append(node('div', 'warn', 'Before late settlement'));
+      content.replaceChildren(summary(null, false), info, controls,
+        node('p', 'small muted', 'Bands and charts are only available in Last market update.'));
+      restore();
+      return;
+    }
+    const from = start > detail.first ? start : detail.first;
+    const data = detail.h[i].tables[look];
+    const matches = detail.asof === row.last && detail.move[i] === row.move[i] && detail.sigma[i] === row.sigma[i];
+    if (start && start < detail.first) info.append(node('div', 'warn', '* Only available since ' + date(detail.first) + '.'));
+    if (!matches) info.append(node('div', 'warn', 'These counts are from the ' + date(detail.asof) + ' edition. This move is not marked.'));
+    else if (finite(row.move[i]) && !finite(row.sigma[i])) info.append(node('div', 'muted', 'No usual day for this move.'));
     const choices = [[0, 'Median (' + row.unit + ')'], [1, 'Same way'], [2, 'Cases']];
     if (detail.version === 2) choices.push([3, 'Median (σ)']);
     select('Next move', choices, metric, n => { metric = n; });
@@ -444,11 +458,18 @@ export function open({button, row, i, asof, look, choose, ranks, card}, helpers)
         distribution('size', data, matches ? detail.h[i].sizeBand : null, from));
     }
     content.append(notes);
-    if (focus) controls.querySelector('[aria-label="' + focus + '"] [aria-pressed=true]').focus({preventScroll:true});
+    restore();
   }
 
   async function load() {
     try {
+      // The selected file already has its own as-of ranks. Never consult the latest history here.
+      if (selected) {
+        rank = row;
+        render();
+        status.hidden = true;
+        return;
+      }
       rank = (await ranks)[row.id];
       if (!sheet.open) return;
       const slug = rank?.slug || row.id.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
