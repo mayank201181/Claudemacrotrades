@@ -53,7 +53,7 @@ def claims():
     df=pd.read_csv(D/'01_stress.csv')
     q=df.query("series=='initial_claims' and target_release=='2026-12-31'").set_index('state')
     r=pd.read_csv(D/'01_surprise_stats.csv').query("measure=='surprise'").set_index('sample')
-    fig=page(1,'US jobless claims','New Jersey alone could matter more than Maine and Maryland',
+    fig=page(1,'US jobless claims','Connecticut alone could outweigh Maine and Maryland',
         '31 Dec 2026  •  Initial claims, thousands  •  Full omission at a 190k national baseline, with no federal estimate',
         ['THIN   Ranges use state shares in the five final December reference weeks, 2021–25. Actual disruption is unknown.',
          'Sources   ETA 539 via Claims Radar, ForexFactoryScraper and TradingView. Release history runs 4 Jan 2007–23 Dec 2026.'])
@@ -63,13 +63,13 @@ def claims():
     ax.set_xticks(range(0,19,3))
     ax.grid(axis='x',color=GRID)
     ax.tick_params(length=0,pad=8)
-    ax.set_yticks([5,4,3,2,1,0],['Maryland','Maine + Maryland','ME + MD + KS','Texas','New Jersey','Last Dec |miss|'])
-    for j,group in enumerate(['MD','MD+ME','MD+ME+KS','TX','NJ']):
+    ax.set_yticks([5,4,3,2,1,0],['Maryland','Maine + Maryland','Connecticut','MD + CT','MD + CT + KS + ME','Last Dec |miss|'])
+    for j,group in enumerate(['MD','MD+ME','CT','MD+CT','MD+ME+KS+CT']):
         a,b=q.loc[group,['min_pressure_k','max_pressure_k']]
         y=5-j
         ax.plot([0,a],[y,y],color='#B7D7D0',lw=3,solid_capstyle='round')
         ax.plot([a,b],[y,y],color=TEAL,lw=11,solid_capstyle='round')
-        ax.text(max(9.36,b+.36) if group=='TX' else b+.36,y,f'{a:.1f}–{b:.1f}k   (n=5)',va='center',weight='bold',color=TEAL,size=10.1)
+        ax.text(max(9.36,b+.36) if b>5 else b+.36,y,f'{a:.1f}–{b:.1f}k   (n=5)',va='center',weight='bold',color=TEAL,size=10.1)
     med=r.loc['last Dec','abs_median']
     base=r.loc['all','abs_median']
     ax.axvline(base,lw=1.25,ls='--',color=AMBER)

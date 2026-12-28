@@ -1,7 +1,7 @@
 # D14 · 28 December 2026
 
 - **[Treasury](topics/09.md) · THIN.** All 13 post-Christmas two-year sales stopped above the prior close versus 160/287. Only 8/12 cleared above the estimated pre-bid yield versus 161/274. No verified when-issued marks.
-- **[Claims](topics/01.md) · THIN.** Losing one New Jersey week at the 31 Dec survey scale would remove 9.1–15.0k versus 2.7–3.2k for Maine and Maryland combined over five turns. Median absolute miss 9k across 1,036 prints. No verified ongoing loss.
+- **[Claims](topics/01.md) · THIN.** A full week of Connecticut intake at risk is 2.4–6.1k versus 2.7–3.2k for Maine and Maryland together over five turns. The median absolute miss was 9k in 1,036 reports. Federal estimates could erase the effect.
 - **[Fed minutes](topics/08.md) · THIN.** TU kept the first half-hour sign to the next 15:00 in 6/6 December hikes versus 93/142 overall. All six were January releases. Independent-draw chance 7.9%.
 - **[The chip bill](topics/02.md) · THIN.** SOX moved less on the first reopening than on the notice in 6/8 pairs against 50.8% on matched dates. None was an export control.
 - **[Chinese farm pledges](topics/03.md) · THIN.** Monday soybean gaps were positive 7/7 against 214/423, then open-to-close gains fell to 3/7 against 188/423. Some news clocks are inferred.
@@ -13,12 +13,13 @@
 
 ## 1 · Which states could change Thursday’s claims print?
 
-**New Jersey’s reporting status matters more than the combined Maine and Maryland headlines.** New Jersey’s share of the final December reference week averaged 6.47% over 2021–25 against 1.59% for MD + ME. Full estimation could make the net effect zero. The accessible DOL state archive ends on 10 Dec. Maine’s outage and the status of the 17 and 23 Dec state submissions remain unverified.
+**Connecticut alone could matter more than Maryland and Maine combined.** The dated notices point to blocked new intake in Maryland, a phone channel in Maine and unresolved new intake in Connecticut and Kansas. New Jersey reported full restoration. These are indirect checks. The available state submissions stop on 10 Dec. Federal estimates could leave zero net loss.
 
 | Initial claims window | Stress or observed figure | Reference |
 |---|---|---|
-| 31 Dec 2026 at 21:30 SGT, week to 26 Dec | MD + ME −3.24k full omission to +5.06k clearing both prior weeks | Five matched turns, fixed 190k survey scale |
-| 7 Jan 2027, week to 2 Jan | −3.10k week omitted to +7.08k December backlog cleared | Same five turns, no January backlog yet |
+| 31 Dec 2026, 21:30 SGT, week to 26 Dec | MD + CT −4.79 to −8.49k if omitted, up to +7.67k if backlogs clear | MD alone −2.15 to −2.40k or up to +3.78k |
+| 31 Dec, add Kansas and Maine | −6.65 to −10.66k omitted or up to +10.60k cleared | Five matched turns at the 190k survey pace |
+| 7 Jan 2027, week to 2 Jan, four states | −6.00 to −9.59k omitted or up to +18.48k December clearance | Same five turns, constant scale, no January backlog yet |
 | Final Dec release, 2007–25 | 11/19 below survey, median miss −4k | 553/1,036 and −1.5k across all surveyed releases |
 | First Jan release, 2007–26 | 10/20 below, median miss −1.5k | 553/1,036 and −1.5k across all surveyed releases |
 

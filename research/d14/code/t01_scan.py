@@ -108,6 +108,11 @@ def scenarios():
     # Mechanical state-size sensitivity for the current news inventory only.
     scenarios.update({code:[code] for code in ['MO','NJ','TX','VA']})
     scenarios['MD+MO+NJ+TX+KS']=['MD','MO','NJ','TX','KS']
+    # Updated live exposure arithmetic only. This leaves the dated disruption study frozen.
+    for code in ['CT','GA','MS','WI','PA','MI','LA','CO','SC','NY','UT','SD','TN']:
+        scenarios[code]=[code]
+    for k in ['MD+CT','MD+KS+CT','MD+ME+KS+CT','MD+ME+KS+CT+MS']:
+        scenarios[k]=k.split('+')
     out=[]
     for metric,pivot in zip(METRICS,[ic,cc]):
         wide=eta.pivot(index='week_ending',columns='state',values=metric)

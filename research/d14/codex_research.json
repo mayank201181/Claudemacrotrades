@@ -1,10 +1,10 @@
 [
   {
     "topic": 1,
-    "headline": "THIN · At the 190k survey scale for 31 Dec, missing an entire New Jersey week could subtract 9.1–15.0k versus 2.7–3.2k for Maine plus Maryland.",
+    "headline": "THIN · At the 190k survey scale for 31 Dec, a full Connecticut week is 2.4–6.1k versus 2.7–3.2k for Maine and Maryland combined.",
     "n": 5,
     "base_rate": "Five corresponding weeks in 2021–25. Median absolute miss 9k in 19 final-December releases and 9k in 1,036 surveyed prints.",
-    "caveat": "Gross absence scenario. Estimation could offset the loss. Maine and continuing outages are unconfirmed. DOL state-level archive ends 10 Dec.",
+    "caveat": "The four-state gross omission scenario reaches 10.66k. Alternative intake and federal estimates could erase it. Agency notices checked indirectly. The latest two DOL state tables are missing.",
     "assets": [
       "US initial claims",
       "US continuing claims",
