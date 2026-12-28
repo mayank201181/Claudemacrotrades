@@ -34,6 +34,7 @@ test('Neon on Antigravity is its own takeaways edition; its test mails and repli
 
 test('a page one model writes from another one\'s notes is an edition of its own', () => {
   for (const [who, source] of [['ANTIGRAVITY THEMES [Neon', 'antigravity_neon_writer'], ['ANTIGRAVITY THEMES [Opus', 'antigravity_opus_writer'], ['ANTIGRAVITY THEMES [Opus max', 'antigravity_opus_max_writer'],
+    ['ANTIGRAVITY THEMES [Grok', 'grok_writer'], ['ANTIGRAVITY THEMES [Codex', 'codex_writer'],
     ['GEMINI THEMES [Opus', 'gemini_opus_writer']]) {
     const s = `${who} writes] — Fri 25 Dec 2026`;
     assert.equal(feedFamily(s), 'takeaways');
