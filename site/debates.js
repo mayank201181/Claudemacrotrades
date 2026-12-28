@@ -1,5 +1,5 @@
 /* Macro Desk — Themes tab (27 Dec 2026, owner's ask): the lasting market debates, built up from what speakers say on
-   YouTube, podcasts and in print. The daily page that was called Themes is now News.
+   YouTube, podcasts, X and in print. The daily page that was called Themes is now News.
    A theme opens in two readings of the same views: reason by reason (tap one to see who gives it), then speaker by speaker,
    the latest views first and after them the views held the longest. No headline, no lean, no "wrong if" level: his words.
    Data: rpc dash_debates (migration 062, signed-in owner only, never on a share link and never in this public repo):
@@ -77,7 +77,7 @@
   }
   function list(esc) {
     const most = Math.max(1, ...data.themes.flatMap((t) => [0, 1].map((i) => now(side(t, i)).length)));
-    return `<p class="small muted">Lasting market themes, for and against, from what people say on YouTube, podcasts and in print. The ones most people spoke about in the last two weeks stand first; a quiet one moves down and is never removed. The longer a bar, the more people, on one scale for all themes. Tap a theme. Updated ${esc(day(data.d))}.</p>
+    return `<p class="small muted">Lasting market themes, for and against, from what people say on YouTube, podcasts, X and in print. The ones most people spoke about in the last two weeks stand first; a quiet one moves down and is never removed. The longer a bar, the more people, on one scale for all themes. Tap a theme. Updated ${esc(day(data.d))}.</p>
       <div class="db-list">${[...data.themes].sort((a, b) => talked(b) - talked(a)).map((t) => `<button type="button" class="card db-theme" data-theme-key="${esc(t.k)}"><b>${esc(t.name)}</b><span class="muted">${esc(t.q)}</span>
         ${[0, 1].map((i) => { const top = reasons(t, i).find((r) => !r.none); return `<span><b>${now(side(t, i)).length}</b> ${esc(t.sides[i].t)}${bar(now(side(t, i)).length, most, i)}${top ? `<small>${esc(top.text)}</small>` : ''}</span>`; }).join('')}</button>`).join('')}</div>`;
   }
