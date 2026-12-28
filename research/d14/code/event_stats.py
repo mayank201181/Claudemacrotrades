@@ -24,3 +24,25 @@ def summarize(rows, base, field, window, split='all', asset=None, threshold=0):
             out['iid_chance_same_or_more_extreme'] = sum(
                 math.comb(n,i)*p**i*(1-p)**(n-i) for i in tail)
     return out
+
+
+def release_bases(table,all_label,ordinary_label):
+    """Put ordinary and all-release control counts on the same row as each split."""
+    keys=['asset','metric']
+    values=['n','above','median','abs_median']
+    original=len(table)
+    for label,same,prefix in [(ordinary_label,False,'ordinary_'),
+                              (all_label,True,'matched_'),
+                              (ordinary_label,True,'matched_ordinary_')]:
+        x=table.loc[table['sample']==label]
+        if not same:
+            x=x[x.split=='all']
+        index=keys+(['split'] if same else [])
+        block=x[index+values].rename(columns={k:prefix+k for k in values})
+        table=table.merge(block,on=index,how='left',validate='many_to_one',sort=False)
+        assert len(table)==original
+        for k in ['n','above']:
+            table[prefix+k]=table[prefix+k].fillna(0).astype(int)
+        assert (table[prefix+'n']<=table['base_n']).all()
+        assert table[prefix+'median'].notna().equals(table[prefix+'n']>0)
+    return table

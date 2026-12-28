@@ -11,7 +11,7 @@
 
 **Window ahead · 28 December 2026 through 29 January 2027.** Markets through the last available close on 24 or 25 December. Later notices inform the calendar only. [Series clocks and gaps](tables/market_dates.csv) distinguish blank, absent and stale marks. All counts are descriptive. THIN probabilities assume independent draws at the stated reference rate. Clustering can make those probabilities misleading.
 
-[Coverage and sources wanted](completeness.md) · [Machine-readable digest](codex_research.json) · [Frozen questions for later study](confirm_candidates.md) · [Methods and checks](code/README.md)
+[Singapore calendar](window.md) · [Nearest setups and positioning](nearest.md) · [Coverage and sources wanted](completeness.md) · [Machine-readable digest](codex_research.json) · [Frozen questions for later study](confirm_candidates.md) · [Methods and checks](code/README.md)
 
 ## 1 · Which states could change Thursday’s claims print?
 
@@ -25,7 +25,7 @@
 | Final Dec release, 2007–25 | 11/19 below survey, median miss −4k | 553/1,036 and −1.5k across all surveyed releases |
 | First Jan release, 2007–26 | 10/20 below, median miss −1.5k | 553/1,036 and −1.5k across all surveyed releases |
 
-**Before the print.** TY rose from 08:30 to 09:30 New York on 9/13 final December releases after a flat or falling five-session week and 1/5 after a rising week (THIN), against 463/1,005 overall and 299/635 ordinary releases. The absolute median was 0.049% across 19 final Decembers versus 0.084% overall and 0.095% on ordinary releases. Missing weeks and simultaneous releases limit attribution. Seasonal story unknown.
+**Before the print.** TY rose from 08:30 to 09:30 New York on 9/13 final December releases after a flat or falling five-session week versus 147/305 ordinary releases in that state. After a rising week it was 1/5 versus 147/321 (THIN). Across all weeks TY rose in 463/1,005 surveyed releases and 299/635 ordinary releases. The absolute median was 0.049% across 19 final Decembers versus 0.084% overall and 0.095% on ordinary releases. Missing weeks and simultaneous releases limit attribution. Seasonal story unknown.
 
 [Outages, January scenarios and release clocks](topics/01.md) · [Splits and thin dates](tables/01_intraday_splits.csv) · [Nearest five](tables/01_intraday_nearest.csv) · [Daily paths](tables/01_state_paths.csv)
 
@@ -161,7 +161,7 @@ TU futures, 2005–18 Nov 2026. For nonzero 14:00–14:30 moves, share keeping t
 | Ordinary | 77/96 | 64/93 |
 | All minutes | 126/150 | 93/142 |
 
-**Before release.** For all hikes TU rose from 14:00 to 15:00 after 5/7 rising weeks (THIN) and 12/20 other weeks against 85/169 overall. The text comparison is fragile. Minutes scored more hawkish than the Chair’s full remarks in 19/21 hike pairs versus 52/94 across all pairs. Against prepared remarks alone it was 10/21 versus 45/94.
+**Before release.** For all hikes TU rose from 14:00 to 15:00 after 5/7 rising weeks versus 32/53 ordinary releases (THIN), and 12/20 other weeks versus 19/50. Overall 85/169 rose. The text comparison is fragile. Minutes scored more hawkish than the Chair’s full remarks in 19/21 hike pairs versus 52/94 across all pairs. Against prepared remarks alone it was 10/21 versus 45/94.
 
 [Meeting dates, release clocks, text and prices](topics/08.md) · [Retention](tables/08_retention.csv) · [State splits](tables/08_intraday_splits.csv) · [Five nearest](tables/08_intraday_nearest.csv)
 
@@ -181,7 +181,7 @@ Two-year sales, 26–31 December versus all sales from 2003 to Nov 2026. Higher 
 | Stop → sale-day par close | 3/13 · −0.60 bp | 85/287 · −0.50 bp |
 | Sale-day par close → next close | 4/13 · −1 bp | 132/287 · 0 bp |
 
-**Before the sale.** The two-year rose 22 bp over 21 marks to 24 Dec. After rising months, prior close to sale close was positive in 9/9 holiday sales versus 69/148 in the same state (THIN, 0.10% independent chance). With leveraged funds net short it was 1/3 versus 31/110. Only one historical holiday two-year shared the day with the five-year. Seasonal story unknown.
+**Before the sale.** The two-year rose 22 bp over 21 marks to 24 Dec. After rising months, prior close to sale close was positive in 9/9 holiday sales versus 69/148 in the same state (THIN, 0.10% independent chance). With leveraged funds net short it was 1/3 versus 31/110. The [21 Dec CFTC positions](nearest.md), published 23 Dec, put TU at the 96.5th percentile and TY at the 1st of 157 reports each. Funds were short both. Only one historical holiday two-year shared the day with the five-year. Seasonal story unknown.
 
 [Clocks, supply and five- and seven-year results](topics/09.md) · [State splits](tables/09_auction_splits.csv) · [Five nearest](tables/09_auction_nearest.csv) · [Dated marks](tables/09_marks.csv)
 

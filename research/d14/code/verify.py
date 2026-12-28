@@ -8,7 +8,8 @@ from __future__ import annotations
 import argparse
 import csv
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date,datetime
+from zoneinfo import ZoneInfo
 import hashlib
 import json
 import math
@@ -183,6 +184,42 @@ def headlines():
     print('Dated-row checks passed for all twelve topics.')
 
 
+
+def context_checks():
+    clocks=read('window_clocks')
+    for x in clocks:
+        ny=datetime.fromisoformat(x['ny']).replace(tzinfo=ZoneInfo('America/New_York'))
+        require(ny.astimezone(ZoneInfo('Asia/Singapore')).strftime('%Y-%m-%d %H:%M')==x['sgt'],'clock',x)
+    for row in read('window_us_closes'):
+        require(int(row['dec_sessions'])+int(row['jan_or_later_sessions'])==int(row['us_sessions']),row)
+        require((row['end']<='2027-01-29')==(row['through_jan29']=='True'),row)
+    require(sum(x['event']=='Initial Jobless Claims' for x in clocks)==4,'release calendar')
+    reports={r['cftc_code']:r for r in read('tff_snapshot')}
+    current=[r for r in reports.values() if r['current']=='True']
+    require(len(current)==22,'TFF coverage')
+    for r in current:
+        require(r['last_position']=='2026-12-21' and r['published']=='2026-12-23',r['contract'])
+        require(int(r['longs'])-int(r['shorts'])==int(r['net']) and 0<=float(r['rank_3y'])<=100,r['contract'])
+    refs={r['asset']:r for r in read('01_targets')}
+    for ticker,code in [('ZT=F','042601'),('ZN=F','043602'),('EURUSD=X','099741')]:
+        require(close(refs[ticker]['net'],reports[code]['net']) and
+                close(refs[ticker]['pctile'],reports[code]['rank_3y']),ticker)
+    for k,all_dates,ordinary in [('01','all surveyed','unflagged'),('08','all','ordinary')]:
+        panel=read(k+'_intraday_splits')
+        by_cell={(z['asset'],z['sample'],z['split'],z['metric']):z for z in panel}
+        require(len(panel)==len(by_cell),'duplicate cell',k)
+        for r in panel:
+            for label,split,prefix in [(ordinary,'all','ordinary_'),(all_dates,r['split'],'matched_'),
+                                       (ordinary,r['split'],'matched_ordinary_')]:
+                a=by_cell.get((r['asset'],label,split,r['metric']))
+                if not a:
+                    require(r[prefix+'n']=='0',k,label,split)
+                    continue
+                for col in ('n','above','median','abs_median'):
+                    require(r[prefix+col]==a[col],k,label,split,col)
+    print('Publication times, TFF positions and same-state intraday bases verified.')
+
+
 def documents():
     scan=(ROOT/'stands_out.md').read_text()
     d=json.loads((ROOT/'codex_research.json').read_text())
@@ -223,6 +260,7 @@ def verify():
     print('Priced horizons',sum(t['priced_horizons'] for t in totals),'crossing year-end',
           sum(t['crossing_horizons'] for t in totals))
     headlines()
+    context_checks()
     if args.write:
         with (D/'validation.csv').open('w',newline='') as f:
             out=csv.DictWriter(f,fieldnames=list(totals[0]),lineterminator='\n')

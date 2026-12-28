@@ -1,14 +1,15 @@
 # D14 · Audit and reproduction
 
-[Scan](../stands_out.md) · [Coverage and sources wanted](../completeness.md) · [Dated checks](../tables/validation.csv) · [Receipt index](../tables/source_receipts.csv)
+[Scan](../stands_out.md) · [Forward windows](../window.md) · [Nearest examples](../nearest.md) · [Coverage and sources wanted](../completeness.md) · [Dated checks](../tables/validation.csv) · [Receipt index](../tables/source_receipts.csv)
 
 ## Verify the published results
 
-Run from `research/d14` in the repository. The offline check uses the Python 3.12 standard library. Redrawing needs pandas, NumPy and Matplotlib. No network access is used by these three commands.
+Run from `research/d14` in the repository. The offline check uses the Python 3.12 standard library. Redrawing needs pandas, NumPy and Matplotlib. No network access is used by these four commands.
 
 ```sh
 python3 -B code/verify.py
 python3 -B code/charts.py
+python3 -B code/matches.py
 python3 -B code/coverage.py
 ```
 
@@ -30,13 +31,15 @@ The [C12 implementation](https://github.com/mayank201181/Claudemacrotrades/tree/
 
 - Historical state ends one completed mark before the event or qualifying close. Common controls include 5- and 21-mark changes, signs against trailing 50 and 200 means, US two-year yield changes over 5 and 21 observations, and 20-return volatility divided by the median over the preceding 252 volatilities. Rate moves use differences in bp. All source legs must be present. Topic 10 also provides domestic front-end states. Current or prospective targets carry their own dates. Some historical-only series have no current target.
 - The latest usable CFTC Traders in Financial Futures report uses futures-only leveraged fund longs less shorts. Weekly change requires observations 5–9 days apart. Three-year midrank requires at least 52 observations. The 21 December position was published on 23 December. Earlier local fixes use information available by the previous US date. A missing mapping stays blank. Check contract direction before comparing to USD/local or a cross.
-- Each `NN_splits.csv` reports n, positive count and median for the selected group, the full comparable-date base and the same-state base. Absolute medians are separate. Zero is never positive. The reference column specifies the pool. Specialized panels match more closely on instrument, length, calendar or event type. Those are the headline comparisons. Thin-case chance is a binomial tail at the stated frequency, purely descriptive. Shared days, recurring policy cycles and simultaneous markets invalidate literal independence.
+- Each `NN_splits.csv` reports n, positive count and median for the selected group, the full comparable-date base and the same-state base. Absolute medians are separate. Zero is never positive. The reference column specifies the pool. For 01 and 08, intraday splits also show ordinary releases, all releases with the same state and ordinary releases with the same state on each row. Specialized panels match more closely on instrument, length, calendar or event type. Those are the headline comparisons. Thin-case chance is a binomial tail at the stated frequency, purely descriptive. Shared days, recurring policy cycles and simultaneous markets invalidate literal independence.
 - For each asset, `NN_targets.csv` gives the comparison state. `NN_state_paths.csv` gives dated reactions and December legs. `NN_formation_turns.csv` covers cross-year 5- and 21-observation lookbacks. `NN_prior_nearest.csv` ranks **before** requiring forward prices. `NN_nearest.csv` shows the closest cases with all indicated horizons observed. Five matches are returned when available. C12 averages squared standardized distances within momentum, trend, yield, volatility and positioning, then across available blocks. Missing entries incur a unit penalty. Require at least three matched blocks. No return direction or magnitude enters the ranking.
 - Topic-specific tables include intraday results for claims and minutes, direct ratio recovery for chips, option marks for volatility, intervention and macro states for FX, auction comparisons, local yields, relative currency legs and a same-instrument pool for year-end lows. Use the links in [coverage](../completeness.md).
 
 ## Rebuilding the research panels
 
 The committed tables are the reproducible snapshot. The large raw downloads are excluded. Full regeneration additionally needs the original public bytes listed in receipt files, relevant git objects and Python packages. Live calendars, vendor corrections and archive availability can change. The manually reviewed news and policy ledgers are inputs. Do not regenerate a selection by searching on the outcome.
+
+[window.py](window.py) checks the Treasury and Fed timestamps, calendars and US cash endpoints against the published source records. [positions.py](positions.py) recomputes the public TFF snapshot from existing contract mappings. [matches.py](matches.py) composes the selected dated paths and prior moves from the published files.
 
 This run used Python 3.12, pandas 2.2.3, NumPy 2.3.5, SciPy 1.17, Matplotlib 3.10.8, PyArrow 27, lxml 6.1, requests 2.32, xlrd, openpyxl, exchange_calendars 4.13.4 and pdftotext. Cache paths are inside the ignored `.work/` directory. [common.py](common.py) checks URL and checksum on cached reads. [receipts.py](receipts.py) rechecks the shared cache. Source-specific checks are separate.
 

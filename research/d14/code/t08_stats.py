@@ -5,7 +5,7 @@ import numpy as np
 from t08_inputs import D, save
 from t08_quotes import LABEL, CLOSE
 from states import nearest, conditions
-from event_stats import summarize
+from event_stats import summarize, release_bases
 
 def groups(q):
     return {'all':q,'ordinary':q[~q.selected],'selected':q[q.selected],
@@ -93,7 +93,7 @@ def run():
     save(pd.DataFrame(rows,columns=['asset','sample','metric','window']+[a+b for a in ['','ordinary_','base_'] for b in names]+['thin','dates','iid_chance']),'summary')
     save(pd.DataFrame(keep,columns=['asset','sample','metric']+[a+b for a in ['','ordinary_','base_'] for b in short]+['thin','dates','iid_chance']),'retention')
     save(pd.DataFrame(tone),'tone_summary')
-    save(pd.DataFrame(split),'intraday_splits')
+    save(release_bases(pd.DataFrame(split),'all','ordinary'),'intraday_splits')
     save(pd.concat(near,ignore_index=True),'intraday_nearest')
 
 if __name__=='__main__':run()

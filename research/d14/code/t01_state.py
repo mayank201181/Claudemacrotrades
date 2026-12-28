@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 from t01_calendar import D, save
 from states import nearest, conditions
-from event_stats import summarize
+from event_stats import summarize, release_bases
 
 def run():
     state=pd.read_csv(D/'01_state_paths.csv',parse_dates=['anchor']).rename(columns={'anchor':'date'})
@@ -39,7 +39,7 @@ def run():
             near['sample']=label
             near['as_of']=targets.loc[sym,'as_of']
             matched.append(near.reset_index())
-    save(pd.DataFrame(rows),'intraday_splits')
+    save(release_bases(pd.DataFrame(rows),'all surveyed','unflagged'),'intraday_splits')
     save(pd.concat(matched,ignore_index=True),'intraday_nearest')
 
 if __name__=='__main__':run()
