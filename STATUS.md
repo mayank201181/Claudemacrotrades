@@ -4323,6 +4323,9 @@ a compliance view). Details in `docs/history.md`.
     shared order and its layout check from Tue 29 Dec; today's six pages rebuilt (814 of 842 names linked) by `source_links.py`
     in the project files; passed to the Hybrid, Carbon and Neon threads for their usual pages. New addresses, signed in only
     (PR #1246): `?tab=<id>` opens a tab, `?tab=research&study=C28` one study (`&by=opus` or `&by=gemini` for those makers).
+    NEWS LOADS PER WRITER since 28 Dec 14:39 SGT (PR #1250, migration 066 `dash_feed_of`): each button fetches its own pages only
+    (all writers were 3.5 MB a day, 7 to 30 seconds on a slow line; now about 1 second or less a button).
+    `tests/place_browser.cjs` fails at "Could not check for updates", before this change too: not looked into yet.
     READING RESULT of 28 Dec (thread "Test Grok bot as show reader", told him 12:00 SGT; facts noted / top facts missed that another
     reader had / quotes exact). 240 shows: Codex 2,213 / 1 / 100%, Grok 753 / 11 / 100%, Carbon 742 / 16 / 94%, Neon 689 / 16 / 98%,
     Antigravity 644 / 8 / 97%. The 103 other sources: Codex 6,069 / 2 / 100%, Grok 2,020 / 53 / 99.9%, Antigravity 1,970 / 61 /
