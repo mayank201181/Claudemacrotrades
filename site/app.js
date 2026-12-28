@@ -60,7 +60,12 @@
   let analogApproved = false;
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
-  const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
+  // ?tab=<id> opens one tab for the signed-in reader, and &study=<id> one study (owner's ask, 28 Dec 2026: every source of a
+  // News entry is a link, so a desk study or a desk figure links to its place here). It has no key and shares nothing.
+  const askedTab = !SHARE && !qs.has('view') && /^[a-z0-9]{1,20}$/.test(qs.get('tab') || '') &&
+    document.querySelector(`#mainTabs [data-tab="${qs.get('tab')}"], .subtabs [data-tab="${qs.get('tab')}"]`) ? qs.get('tab') : null;
+  if (askedTab === 'research' && /^[A-Za-z0-9]{1,12}$/.test(qs.get('study') || '')) window.MacroDeskStudies.aim('codex', qs.get('study'));
+  const initialTab = askedTab ? askedTab : analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
     : (['history', 'themestest'].includes(lastTab) ? null : lastTab === 'next48' ? 'attention' : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
   // The pages on News: Hybrid (Antigravity + Opus) and Carbon since 26 Dec 2026, and from 28 Dec (his words that day) six
