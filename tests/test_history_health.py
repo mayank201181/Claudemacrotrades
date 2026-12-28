@@ -137,6 +137,8 @@ def test_missed_history_reaches_health_output_without_leaking_details(monkeypatc
                 dict(id="fixture_row", as_of=EXPECTED.isoformat(), max_lag=7)]}
         if url.endswith("/nextdays-data/nextdays.json"):
             return dict(built_at=NOW.isoformat(), markets=["USDJPY"], sources={"calendar": "ok"}, events=[])
+        if url.endswith("/flowcal-data/flowcal.json"):
+            return dict(built_at=NOW.isoformat(), sources={"tw": {"state": "ok"}}, rows=[{}])
         if url.endswith("/seasonality-data/meta.json"):
             return dict(generated=NOW.isoformat(), asof=EXPECTED.isoformat(), series=[{}])
         if url.endswith("/seasonality-data/moves.json"):

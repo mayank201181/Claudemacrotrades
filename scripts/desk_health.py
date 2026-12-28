@@ -37,10 +37,12 @@ WORKFLOW = dict(technicals="technicals.yml", hybrid="hybrid.yml", vol="vol.yml",
                 countries="countries.yml", cftc="cftc.yml", trend="trendlabels.yml", history="history.yml",
                 alt="alt.yml", flows="flows.yml", asiaflows="asiaflows.yml",
                 seasonality="seasonality.yml", analogs="analogs.yml", nextdays="nextdays.yml",
+                flowcal="flowcal.yml",
                 **{"technicals-h4": "technicals_h4.yml"})
 TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers", countries="Countries",
            cftc="CFTC", trend="Trend", history="History", alt="Alt data", flows="Flows", asiaflows="Asia flows",
            seasonality="Seasonality", moves="Moves", analogs="Analogs", nextdays="Next 2 days",
+           flowcal="Money due",
            **{"technicals-h4": "Technicals 4H"})
 # The 06:07 SGT push starts the jobs after the 17:00 New York close; give them until 07:15 SGT before the new
 # session counts as due. Before that the previous session is the bar.
@@ -285,6 +287,19 @@ def nextdays_tab(doc, now):
     return dict(tab=TAB["nextdays"], branch="nextdays", status="fail" if behind else ("warn" if gaps else "ok"),
                 as_of=built.astimezone(SGT).date().isoformat(), expected=None, generated_utc=doc["built_at"],
                 rows=len(doc["events"]), stale=gaps[:20], repair=WORKFLOW["nextdays"] if behind else None)
+
+
+def flowcal_tab(doc, now):
+    """Watch > Money due: built at 07:03 and 19:03 SGT. Behind after 14 h without an edition; a source it could not
+    read, or whose earlier rows it carries, is a warning."""
+    built = datetime.fromisoformat(doc["built_at"].replace("Z", "+00:00"))
+    if built > now + timedelta(minutes=5) or not doc["rows"]:
+        raise ValueError("Empty or future edition")
+    gaps = [f"{key} {source['state']}" for key, source in doc["sources"].items() if source["state"] != "ok"]
+    behind = now - built > timedelta(hours=14)
+    return dict(tab=TAB["flowcal"], branch="flowcal", status="fail" if behind else ("warn" if gaps else "ok"),
+                as_of=built.astimezone(SGT).date().isoformat(), expected=None, generated_utc=doc["built_at"],
+                rows=len(doc["rows"]), stale=gaps[:20], repair=WORKFLOW["flowcal"] if behind else None)
 
 
 def publish_waiting_seasonality(tabs):
@@ -583,7 +598,8 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                              ("trend", "labels.json", lambda d: trend_tab(d, expected)),
                              ("alt", "alt.json", lambda d: alt_tab(d, now)),
                              ("asiaflows", "asiaflows.json", lambda d: asiaflows_tab(d, now)),
-                             ("nextdays", "nextdays.json", lambda d: nextdays_tab(d, now))):
+                             ("nextdays", "nextdays.json", lambda d: nextdays_tab(d, now)),
+                             ("flowcal", "flowcal.json", lambda d: flowcal_tab(d, now))):
         try:
             doc = published(f"{RAW}/{branch}-data/{name}")
             if branch == "cftc" and not any(r.get("d") == doc["meta"]["report_date"] for r in doc["rows"]):

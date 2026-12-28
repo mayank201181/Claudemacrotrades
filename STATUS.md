@@ -4167,14 +4167,17 @@ a compliance view). Details in `docs/history.md`.
      MONEY DUE, LIVE 27 Dec 13:09 SGT (his yes 27 Dec 10:33 SGT; PR #1158, Codex clear): third view of Watch, payments with a
      known day that may cross a currency border, 327 rows to 1 March, twice daily at 07:03 and 19:03 SGT by the workflow
      "Money due" to `flowcal-data`; guide `docs/flowcal.md`. Built by Codex (#1157), checked by a separate Gemini search that
-     added nine payments. 107 rows are kept by hand in `flowcal/dates.csv`, each with a review day. Not in the health check
-     yet. Partial: share offerings, index flows, central bank swaps.
+     added nine payments. 107 rows are kept by hand in `flowcal/dates.csv`, each with a review day.
+     Partial: share offerings, index flows, central bank swaps.
      C51 DONE 27 Dec (draft PR #1178, `research/c51`, key counts recomputed and equal): no timing passes the 10% cut. The news
      day and the wait paid nothing. After the start, outside Norway, 12 of 17 moved with the programme against peers, mean +70 bp
      net; without the two Swedish starts +33 bp. The krona buying is USD 8bn plus EUR 2bn, half of the 210bn plan.
      C54 DONE 27 Dec (Asian currency rule changes, public data, draft PR #1193, `research/c54`, main counts recomputed and
      equal): none of 342 tests passes the 10% cut.
-     OPEN: check on Mon 28 Dec that Carbon's page used the new searches; add `flowcal-data` to the health check.
+     FIRST MORNING, Mon 28 Dec: both files were complete before midnight (126 finds by subject, 642 from the local press), and
+     Carbon's page carries 11 links that stand in the first and 20 that stand in the second, of 148.
+     HEALTH CHECK, 28 Dec: Money due is in Desk health like Next 2 days, behind and re-run after 14 hours without an edition.
+     OPEN: nothing here. By hand when dated: the court day of the Intertek takeover in `flowcal/dates.csv`.
 
 153. **News page in the manner of Grok's mails (27 Dec 2026 SGT; owner's words 16:08, 16:16, 16:24 and 16:27 SGT, card yes
     16:27 "Yes, both from tomorrow", thread "Make News read like Grok's mornings").** Inside each day group the order is
