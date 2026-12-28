@@ -9,7 +9,7 @@
 The first production run scored 6,183 tradable main cards since 2010 at 61.8% right, against 50.7% normally. The public replay above had 55.7% against 52.6%. The gap is mostly not tradable:
 
 - 1,756 of the 3,352 rates cards were one spread, France against Germany in futures. Its 2σ days reversed 83% of the time the next day and 45% of the time over days two to five. EUR/HUF (666 of 1,366 currency cards) went from 73% to 50%, and SGD/TWD from 70% to 46%. A move that vanishes in one session and then does nothing looks like a pricing quirk, most likely two sides recorded at different times (inferred from the pattern, not traced to the source). Nobody could deal at that close.
-- So the page leads with the same calls counted **from the next close** (`record.nextClose`), and prints the figure from the flagged close beneath it. Each card also shows its own cases counted from the next close (`later` of `laterN`). None of this changes which cards appear.
+- So the record counts the same calls **from the next close** (`record.nextClose`). The page printed it as a paragraph until the owner had that removed on 27 December (21:29 SGT: "I think that para is not even needed"). It stays in the file and here: 3,126 of 6,047 main cards (51.7%, against 50.7% normally). Each card also shows its own cases counted from the next close (`later` of `laterN`). None of this changes which cards appear.
 - On the public histories the same count gives 422 of 794 (53.1%, against 52.6% normally), so no edge is left there.
 
 ## Decisions fixed before looking at results
@@ -326,9 +326,9 @@ Every combination uses the same complete-case rule, with that cell’s minimum, 
 
 - Work separately within main and thin lists. A group needs the same market family, initial sign, forecast sign and next length. Move lengths can differ. Express dollar pairs as USD moves by reversing both signs when USD is the quote currency. DXY is dollar-positive. Other crosses stand alone.
 - Families, when those IDs exist, are KOSPI and EWY, SPX with SPY/IVV/VOO, NDX with QQQ, DJI with DIA, and RTY with IWM. Other IDs stand alone. No new symbols are required in the edition.
-- Cards sit under their kind of market: currencies, rates, commodities, equities, credit, volatility indices. Each heading prints how past cards of that kind and list did since 2010, counted from the next close (`record.nextClose`), against normal. Volatility indices have their own heading and never enter the tradable total.
+- Cards sit under their kind of market: currencies, rates, commodities, equities, credit, volatility indices. The hit rate of past cards under each heading was removed on 27 December with the paragraph above; both stay in `record.nextClose`. Volatility indices have their own heading and never enter the tradable total.
 - Rank by smallest one-sided binomial tail, then more cases, larger excess over normal, alphabetical ID, shorter move and shorter follow-through. On thin rows the tail only orders the display. The strongest card leads each group. Open “Also” to see the others. Show eight groups first, with “Show more” for the rest and the thin list folded separately.
-- The record uses the relevant list’s first cards, leading with the tradable result from 2010 counted from the next close, then the figure from the flagged close. Tap opens the market and move length at Max in [Same way](../site/moves-history.js). That sheet counts overlapping continuations in individual bands. The card can call for a reversal and pools separate cases above its floor. The sheet explains the difference. Back returns to the originating card.
+- The total record is not shown on the page. A day without main cards folds into one line that opens the thin list. Tap opens the market and move length at Max in [Same way](../site/moves-history.js). That sheet counts overlapping continuations in individual bands. The card can call for a reversal and pools separate cases above its floor. The sheet explains the difference. Back returns to the originating card.
 
 ### Publication rehearsal
 

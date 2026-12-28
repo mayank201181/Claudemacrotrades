@@ -536,7 +536,7 @@ class Study:
                     band=int(self.band[-1]) if self.band[-1] >= 0 else None, looks=looks, events=events, during=during)
 
 
-def detail(spec, flow, index, fx, price_notes=()):
+def detail(spec, flow, index, fx, price_notes=(), *, studies=None):
     key, ccy = spec["id"], spec["ccy"]
     ref = REFERENCE[key]
     weekly = spec["freq"] == "weekly"
@@ -552,7 +552,10 @@ def detail(spec, flow, index, fx, price_notes=()):
         if split < len(fx.days):
             doc["ny_first"] = iso(fx.days[split])
     for n in reversed(WINDOWS[spec["freq"]]):
-        doc["windows"][str(n)] = Study(flow, n, weekly, index, fx, COST[ref]).payload()
+        study = Study(flow, n, weekly, index, fx, COST[ref])
+        doc["windows"][str(n)] = study.payload()
+        if studies is not None:
+            studies.append(study)
     return doc
 
 
@@ -905,11 +908,11 @@ def market_notes(spec, markets):
     return notes
 
 
-def history_for(spec, panel, state, markets):
+def history_for(spec, panel, state, markets, *, studies=None):
     flow = live_flows(spec, panel, state, markets.conversions)
     index = markets.indices.get(REFERENCE[spec["id"]])
     fx = markets.currencies.get(spec["ccy"])
-    return detail(spec, flow, index, fx, market_notes(spec, markets))
+    return detail(spec, flow, index, fx, market_notes(spec, markets), studies=studies)
 
 
 def filenames():
@@ -955,8 +958,19 @@ def restore(out, git):
         list(pool.map(one, filenames()))
 
 
+def clear_scan(out):
+    """The scanner has no carry. Leave the dated history independent of it."""
+    for name in ("flows_scan.json", "flows_scan.txt"):
+        try:
+            (out / name).unlink(missing_ok=True)
+        except OSError as exc:
+            print(f"Could not clear {name} ({type(exc).__name__})")
+
+
 def publish(out, edition, state, markets):
     """Errors are local. An old detail keeps its date, even when today's rank is usable."""
+    clear_scan(out)
+    studies = {}
     path = out / "flows_rank.json"
     ranks = json.loads(path.read_bytes())["lines"] if path.exists() else {}
     panels = {r["id"]: r for r in edition["series"]}
@@ -967,7 +981,8 @@ def publish(out, edition, state, markets):
             continue
         try:
             target = out / "flows_history" / (key + ".json")
-            doc = history_for(spec, panel, state, markets)
+            windows = []
+            doc = history_for(spec, panel, state, markets, studies=windows)
             complete = REFERENCE[key] in markets.indices and ccy in markets.currencies
             if complete or not target.exists():
                 replace(target, encode(doc))
@@ -976,8 +991,23 @@ def publish(out, edition, state, markets):
             ranks[key] = rank(doc)
             # Checkpoint the small index as we go in case the runner times out.
             replace(path, json_bytes(dict(version=1, lines=ranks)))
+            studies[key] = windows
         except Exception as exc:
             print(f"Keeping prior history for {key} ({type(exc).__name__})")
+
+    # Optional, current-edition only. All history checkpoints are complete
+    # before importing the scanner. Never carry either file from a prior run.
+    try:
+        if not any(s.moves for windows in studies.values() for s in windows):
+            return
+        from . import scan
+        doc = scan.make_scan(edition, studies)
+        blob = scan.encode(doc)
+        replace(out / "flows_scan.txt", scan.writer_text(doc).encode())
+        replace(out / "flows_scan.json", blob)
+    except Exception as exc:
+        clear_scan(out)
+        print(f"Asia flows scanner unavailable ({type(exc).__name__})")
 
 
 def main():
@@ -986,6 +1016,8 @@ def main():
     parser.add_argument("--carry", choices=("git", "public"), help="restore the last public supplement first")
     args = parser.parse_args()
     started = time.monotonic()
+    # Clear even if validation, carry recovery or market loading stops early.
+    clear_scan(args.out)
     if args.carry:
         restore(args.out, args.carry == "git")
     edition = json.loads((args.out / "asiaflows.json").read_bytes())

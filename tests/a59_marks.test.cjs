@@ -12,7 +12,7 @@ function screen(at) {
     hidden:false, body:node('body'), documentElement:node('root'), querySelector:node, querySelectorAll:()=>[],
     createElement:()=>({getContext:()=>({})}), addEventListener() {},
   };
-  const window = {DASH_CONFIG:{}, supabase:{createClient:()=>({auth:{onAuthStateChange(){}}})}};
+  const window = {DASH_CONFIG:{}, MD_UPKEEP_STOPPED: '', supabase:{createClient:()=>({auth:{onAuthStateChange(){}}})}};
   const now = Date.parse(at);
   const ctx = {
     window, document, URLSearchParams, location:{search:''}, matchMedia:()=>({}),

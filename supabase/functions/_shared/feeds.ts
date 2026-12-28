@@ -21,7 +21,7 @@ export function feedFamily(subject: string): Family | null {
   if (/^MACRO TAKEAWAYS/i.test(subject)) return /^MACRO TAKEAWAYS \[(Gemini|Pipeline)/i.test(subject) ? 'takeaways' : null;
   // Neon run wholly on Google Antigravity (owner's ask, 24 Dec 2026): a fourth Gemini edition beside the three, never the book.
   // The hybrids (25 Dec 2026): Antigravity or Gemini reads everything, then Neon or Opus writes the page from the notes.
-  if (/^ANTIGRAVITY THEMES \[(?:Neon|Neon writes|Opus writes)\]/i.test(subject)) return 'takeaways';
+  if (/^ANTIGRAVITY THEMES \[(?:Neon|Neon writes|Opus writes|Opus max writes)\]/i.test(subject)) return 'takeaways';
   if (/^GEMINI THEMES \[Opus writes\]/i.test(subject)) return 'takeaways';
   // The intraday top lists (16 Dec 2026, his ask): Pre-London 13:00 and Pre-New York 19:00 SGT, Themes > Pre-London / Pre-NY.
   // Own family 'intraday' (migration 045) so the share RPCs, which serve only grok and takeaways, never return them.
@@ -50,6 +50,8 @@ export function feedSource(subject: string): string {
   if (/^ANTIGRAVITY THEMES \[Neon\]/i.test(subject)) return 'antigravity_neon';
   if (/^ANTIGRAVITY THEMES \[Neon writes\]/i.test(subject)) return 'antigravity_neon_writer';
   if (/^ANTIGRAVITY THEMES \[Opus writes\]/i.test(subject)) return 'antigravity_opus_writer';
+  // From Thu 31 Dec 2026 the same notes are written twice, by Opus high (above) and by Opus max.
+  if (/^ANTIGRAVITY THEMES \[Opus max writes\]/i.test(subject)) return 'antigravity_opus_max_writer';
   if (/^GEMINI THEMES \[Opus writes\]/i.test(subject)) return 'gemini_opus_writer';
   if (/^MACRO TOP LIST \[PRE-LONDON/i.test(subject)) return 'prelondon';
   if (/^MACRO TOP LIST \[PRE-NEW YORK/i.test(subject)) return 'preny';

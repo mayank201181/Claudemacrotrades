@@ -75,27 +75,8 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
   const checked = label(data.checked, 'move') + ' checked';
   if (!data.main.length && !data.thin.length) return node('p', 'mv-scan-empty', 'Nothing passed today · ' + checked);
 
-  const box = node('section', 'mv-scan');
+  const box = node('section', 'mv-scan'), background = 'Background, not a signal';
   box.setAttribute('aria-label', 'Movers scanner');
-  const heading = node('div', 'mv-scan-heading');
-  heading.append(node('h2', '', 'After similar moves'), node('span', 'muted small', 'Background, not a signal · ' + checked));
-  box.append(heading);
-
-  // The flagged close itself flatters the record: a print that is off "reverses" the next day.
-  function record(key) {
-    const later = data.record.nextClose[key].tradable2010, first = data.record.tradable2010[key];
-    const line = node('div', 'mv-scan-record');
-    if (!later.n) {
-      line.append('No past ' + key + ' cards outside volatility have a result since 2010.');
-      return line;
-    }
-    line.append('Since 2010, excluding volatility indices, past ' + key + ' cards went the flagged way ',
-      node('strong', '', percent(later.hits / later.n)), ' against ' + percent(later.normal) + ' normally, counted from the next close (' +
-        label(later.n, 'card') + ' in ' + label(later.weeks, 'week') + ').');
-    if (first.n) line.append(node('br'), 'From the flagged close itself it was ' + percent(first.hits / first.n) +
-      '. Some spreads and crosses jump at one close and snap back at the next, which nobody could trade.');
-    return line;
-  }
 
   function card(c) {
     const row = rows.get(c.id), button = node('button', 'mv-scan-open');
@@ -127,20 +108,15 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
     return button;
   }
 
-  // Each kind of market carries its own past record. A strong total can hide a weak kind.
-  function section(name, tier) {
-    const part = node('section', 'mv-scan-kind'), r = data.record.nextClose[tier].kinds[name], line = node('p');
-    if (r) line.append('Past ' + tier + ' cards here: ', node('strong', '', percent(r.hits / r.n) + ' right'),
-      ' against ' + percent(r.normal) + ' normally (' + number.format(r.hits) + ' of ' + number.format(r.n) +
-        ' since ' + r.since.slice(0,4) + ').');
-    else line.append('No past ' + tier + ' cards here since 2010.');
-    if (name === 'Vol') line.append(' An index is not directly tradable.');
-    const grid = node('div', 'mv-scan-grid');
-    part.append(node('h3', '', KINDS[name] || name), line, grid);
+  function section(name) {
+    const part = node('section', 'mv-scan-kind'), grid = node('div', 'mv-scan-grid');
+    part.append(node('h3', '', KINDS[name] || name));
+    if (name === 'Vol') part.append(node('p', '', 'An index is not directly tradable.'));
+    part.append(grid);
     return {part, grid};
   }
 
-  function list(cards, tier) {
+  function list(cards) {
     const box = node('div', 'mv-scan-list'), sections = new Map();
     const ordered = groups(cards);
     function add([first, ...others]) {
@@ -154,7 +130,7 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
       }
       const name = kind(rows.get(first.id));
       if (!sections.has(name)) {
-        sections.set(name, section(name, tier));
+        sections.set(name, section(name));
         box.append(sections.get(name).part);
       }
       sections.get(name).grid.append(group);
@@ -174,17 +150,29 @@ export function panel(data, edition, {node, move, sigma, date, iso, open}) {
     return box;
   }
 
-  box.append(record('main'));
-  if (data.main.length) box.append(list(data.main, 'main'));
-  else box.append(node('p', '', 'No main cards today.'));
+  const chance = data.chance < .1 ? 'fewer than 0.1 rows' : 'about ' + label(Math.round(data.chance * 10) / 10, 'row');
+  const luck = node('p', 'small muted', (data.thin.length ? '' : 'No thin rows. ') +
+    'Chance alone would give ' + chance + ' on the thin list today.');
+  const rowsText = label(data.thin.length, 'row') + ' with 10–29 cases';
+  const thin = node('details', 'mv-scan-thin'), summary = node('summary');
+
+  // Without a main card the whole section folds into one line, so the table comes up sooner.
+  if (!data.main.length) {
+    box.classList.add('mv-scan-quiet');
+    summary.append('After similar moves · no main cards, thin list ' + rowsText + ' ', node('span', 'muted small', background));
+    thin.append(summary, node('p', 'small muted', checked + '.'), list(data.thin), luck);
+    box.append(thin);
+    return box;
+  }
+
+  const heading = node('div', 'mv-scan-heading');
+  heading.append(node('h2', '', 'After similar moves'), node('span', 'muted small', background + ' · ' + checked));
+  box.append(heading, list(data.main));
   if (data.thin.length) {
-    const thin = node('details', 'mv-scan-thin');
-    thin.append(node('summary', '', 'Thin list · ' + label(data.thin.length, 'row') + ' with 10–29 cases'),
-      record('thin'), list(data.thin, 'thin'));
+    summary.textContent = 'Thin list · ' + rowsText;
+    thin.append(summary, list(data.thin));
     box.append(thin);
   }
-  const chance = data.chance < .1 ? 'fewer than 0.1 rows' : 'about ' + label(Math.round(data.chance * 10) / 10, 'row');
-  box.append(node('p', 'small muted', (data.thin.length ? '' : 'No thin rows. ') +
-    'Chance alone would give ' + chance + ' on the thin list today.'));
+  box.append(luck);
   return box;
 }

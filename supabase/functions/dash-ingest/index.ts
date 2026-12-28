@@ -151,6 +151,10 @@ async function writeThread(sql: Db, data: Json): Promise<string[]> {
 // A closed trade is never reopened or re-levelled; an older email only adds trades not yet known and exits; a trade
 // closes at the exit price an edition prints for it, else, once the book has not listed it for three days, as dropped.
 async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { title: string; html: string }[]): Promise<string> {
+  // Owner's decision, 27 Dec 2026: while dash.config has `trade_upkeep_stopped` the open trades stay exactly as they
+  // are, so an edition adds, re-levels, closes and drops nothing. Undo: delete that row (dash-mark reads it too).
+  const [{ off }] = await sql`select exists (select 1 from dash.config where key = 'trade_upkeep_stopped') as off`;
+  if (off) return 'gemini book: trade upkeep stopped, book left as held';
   const book = sections.filter((s) => isBookSection(s.title));
   // `d` is the edition's digest date in Singapore time: the opened/filled fallback for a card that prints no open date.
   const warnings: string[] = [];

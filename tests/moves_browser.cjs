@@ -645,9 +645,9 @@ async function scanCheck(browser, width, dark) {
   assert.match(await card.innerText(), /next 5 days it went down in 24 of 31 separate cases, 77.4%. Normally 52%/);
   assert.match(await card.innerText(), /\+0.73σ[\s\S]*\+1.24σ[\s\S]*-0.56σ[\s\S]*-2.34σ on 12 Aug 2020/);
   assert.match(await card.innerText(), /Older half 11 of 15 · Recent half 13 of 16[\s\S]*next close 16 of 31[\s\S]*Day 3 of this episode/);
-  assert.match(await panel.innerText(), /48% against 49% normally, counted from the next close \(25 cards in 13 weeks\)[\s\S]*flagged close itself it was 52%/);
-  assert.match(await panel.locator('.mv-scan-kind').innerText(),
-    /^Currencies\s+Past main cards here: 46.5% right against 47.9% normally \(59 of 127 since 2010\)\./);
+  assert.doesNotMatch(await panel.innerText(), /excluding volatility indices|flagged close itself/, 'the owner had the record paragraph removed');
+  assert.match(await panel.locator('.mv-scan-kind').innerText(), /^Currencies\s+USD\/CNH rose/);
+  assert.doesNotMatch(await panel.innerText(), /Past main cards|% right/);
   assert.match(await panel.innerText(), /Background, not a signal/);
   assert.match(await panel.innerText(), /No thin rows.*Chance alone.*1.3 rows/);
   await fits();
@@ -674,7 +674,6 @@ async function scanCheck(browser, width, dark) {
   assert.match(await also.innerText(),/Also.*EUR\/USD.*USD\/CNH \(1d\).*USD\/JPY/);
   const kinds = panel.locator(':scope > .mv-scan-list .mv-scan-kind');
   assert.deepEqual((await kinds.locator('h3').allTextContents()).slice(0,2),['Currencies','Equities']);
-  assert.match(await kinds.nth(1).innerText(),/No past main cards here since 2010\./);
   assert.match(await cards.filter({hasText:'Korea fund'}).innerText(), /Korea fund \(EWY\).*\nAlso.*KOSPI/s);
   await fits();
   await photo('many');
@@ -691,12 +690,12 @@ async function scanCheck(browser, width, dark) {
   assert.equal(await cards.count(),12);
   assert.match(await panel.innerText(),/Market 0 fell 1.5bp in 1 day/);
   assert.match(await kinds.filter({hasText:'VIX'}).innerText(),
-    /Volatility indices[\s\S]*80% right[\s\S]*not directly tradable[\s\S]*VIX rose 0.3 pts in 1 day/);
+    /Volatility indices[\s\S]*not directly tradable[\s\S]*VIX rose 0.3 pts in 1 day/);
   const folded = panel.locator('.mv-scan-thin'), short = folded.locator('.mv-scan-open');
   assert(!await short.isVisible());
   assert.match(await panel.innerText(),/Thin list.*10–29 cases[\s\S]*Chance alone.*1.3 rows/);
   await folded.locator('summary').click();
-  assert.match(await folded.innerText(),/55% against 51% normally[\s\S]*itself it was 75%/);
+  assert.doesNotMatch(await folded.innerText(), /excluding volatility indices|flagged close itself|Past thin cards/);
   assert.match(await short.innerText(),/fell 1.22% in 5 days, -3.3σ[\s\S]*up in 15 of 19[\s\S]*—[\s\S]*Fewer than 30 cases at 3σ.*2σ or more/);
   assert.doesNotMatch(await short.innerText(),/episode/);
   await fits();
@@ -709,10 +708,17 @@ async function scanCheck(browser, width, dark) {
   const none = {n:0,hits:0,normal:null,weeks:0,since:null};
   await refresh({...one, main:[], thin:[thin], chance:.02, record:{...one.record, main:none,
     tradable2010:{...recent,main:none}, nextClose:{...one.record.nextClose,main:{tradable2010:none,kinds:{}}}}});
-  await panel.getByText('No main cards today.').waitFor();
+  await panel.getByText('no main cards').waitFor();
   assert.equal(await cards.count(),0);
-  assert.match(await panel.innerText(), /No past main cards.*[\s\S]*Thin list.*[\s\S]*fewer than 0.1 rows/);
+  // One folded line, so the table comes up sooner. Everything else opens on a tap.
+  assert.match(await panel.innerText(), /^After similar moves · no main cards, thin list 1 row with 10–29 cases\s+Background, not a signal$/);
+  assert(await panel.evaluate(e => e.offsetHeight) < 60);
   assert(!await short.isVisible());
+  await fits();
+  await photo('quiet');
+  await folded.locator('summary').first().click();
+  assert.match(await folded.innerText(), /180 moves checked\.[\s\S]*15 of 19[\s\S]*fewer than 0.1 rows/);
+  assert.doesNotMatch(await folded.innerText(), /excluding volatility indices|flagged close itself/);
   // Busy editions share column names without losing a single card or changing the group order.
   const cardFields = Object.keys(first).reverse();
   const compact = rows => rows.map(c => cardFields.map(k => c[k]));
@@ -786,7 +792,7 @@ async function scanCheck(browser, width, dark) {
     await card.waitFor();
     assert.equal(await cards.count(),2,'one group for each of the next 2 and 5 days');
     assert.equal(await panel.locator('.mv-scan-open').count(),10);
-    assert.match(await panel.innerText(),/No past main cards.*[\s\S]*Market Q rose.*bp.*[\s\S]*down in 30 of 30/);
+    assert.match(await panel.innerText(),/Market Q rose.*bp.*[\s\S]*down in 30 of 30/);
     await folded.locator('summary').first().click();
     assert.match(await folded.innerText(),/29 of 29.*[\s\S]*Fewer than 30 cases at 3σ/);
   }

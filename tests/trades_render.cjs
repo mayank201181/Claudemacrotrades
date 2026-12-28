@@ -27,12 +27,13 @@ function book(now, o = {}) {
   ], tested: [], book: null };
 }
 
-async function render(browser, { now, fixture, index, appPath }) {
+async function render(browser, { now, fixture, index, appPath, stopped = '', period = 'itd' }) {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.clock.install({ time: new Date(now) });
+  await page.addInitScript(([v, p]) => { window.MD_UPKEEP_STOPPED = v; try { localStorage.setItem('period', p); } catch { /* opaque origin */ } }, [stopped, period]);
   await page.addInitScript(() => { try { localStorage.setItem('tab', 'trades'); localStorage.setItem('model', 'fable'); localStorage.setItem('sub', 'entered'); localStorage.setItem('tview', 'list'); localStorage.setItem('tfilter', 'all'); } catch { /* opaque origin */ } });
   const stub = `window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{email:'t@example.com'}}}}),onAuthStateChange(){},signOut:async()=>({})},
     rpc:async(fn)=>{const d=${JSON.stringify({ dash_index: index || { digests: [], book: {} }, dash_trades: fixture })};return {data:fn in d?d[fn]:null,error:null};}})};`;
@@ -150,6 +151,23 @@ async function render(browser, { now, fixture, index, appPath }) {
     // Share views stay quiet: the call site is `SHARE ? '' : digestAlert(...)`.
     assert.match(fs.readFileSync(path.join(site, 'app.js'), 'utf8'), /const al = SHARE \? '' : digestAlert\(\{ digests: editionList\(\), feeds: feedIndex \}, Date\.now\(\)\);/);
     ok('digestAlert: Fable from 10:00, Opus from 10:00, names Fable, Opus or both, shown in the bar');
+    // ---- trade upkeep stopped (27 Dec 2026): dates of the last price, no age, no lag alarm, totals kept ----
+    const old = { age1: 31, age2: 55, ageM: 200 }, stopped = '2026-12-08';
+    const off = await render(browser, { now: WED, fixture: book(WED, old), stopped });
+    assert.deepStrictEqual(off.errors, []);
+    assert.match(off.rows.T01.mark, /last price Tue 8 Dec$/); assert.match(off.rows.T02.mark, /last price Mon 7 Dec$/);
+    assert.strictEqual(off.rows.T01.lag + off.rows.T02.lag + off.rows.M01.lag, '');
+    assert.strictEqual(off.stats.Open.s, 'the other 2 marked +0.20R at the last prices');
+    assert.strictEqual(off.banner, ''); assert.ok(!/stale by|h ago|d ago/.test(off.text), off.text);
+    assert.match(off.text, /Not live\. Pricing and closing of trades stopped on Tue 8 Dec\. The last prices are from Tue 1 Dec to Tue 8 Dec; each row shows its own\./);
+    if (process.env.SHOT) await off.page.screenshot({ path: process.env.SHOT, fullPage: true });
+    await off.close();
+    const JAN = sgt('2027-01-06T10:00:00'); // the next year: the trade starts it at its last price, so the year's R is nil
+    const jan = await render(browser, { now: JAN, fixture: book(WED, old), stopped, period: 'ytd' });
+    assert.deepStrictEqual(jan.errors, []); assert.strictEqual(jan.rows.T01.r, '+0.00R'); assert.ok(!/full R/.test(jan.text), jan.text);
+    if (process.env.SHOT) await jan.page.screenshot({ path: process.env.SHOT + '.jan.png', fullPage: true });
+    await jan.close();
+    ok('upkeep stopped: every row names the day of its last price, one plain note, no lag alarm, the new year starts at the last price');
     console.log('trades_render: all ' + n + ' checks passed');
   } finally { await browser.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });
