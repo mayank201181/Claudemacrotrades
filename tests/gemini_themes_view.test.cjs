@@ -134,9 +134,17 @@ async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) retu
   for (const word of ['Closes of Thursday', 'Delta prices', 'Epsilon 3.1%', '800 of 801']) assert.match(v.querySelector('[data-about]').textContent, new RegExp(word));
   assert.match(v.querySelector('.gt-item').textContent, /First sentence with a link\.Second line\./);
   assert.match(v.querySelector('.gt-item .gt-meta').textContent, /^new today · Wednesday 21:30 · Move: ALPHA \+1% · Attention ALPHA, two-year high$/);
-  assert.equal(v.querySelector('.gt-item .tt-src .rich').textContent.trim(), 'News A, News B');
-  assert.equal(v.querySelector('.gt-item .tt-btn').textContent, 'Sources (1)');
-  for (const word of ['Closes of Thursday', 'Delta prices', 'Epsilon 3.1%', '800 of 801', 'Book text', 'Tape', 'News C']) assert.equal(v.textContent.split(word).length, 2, word);
+  assert.equal(v.querySelector('.gt-item .tt-src .rich').textContent.trim(), 'News A, News B, news.test');
+  assert.equal(v.querySelector('.gt-item .tt-btn').textContent, 'Sources (2)');
+  assert.equal(v.querySelector('.gt-item').querySelectorAll('.tt-src .rich a').length, 2, 'a link of the text stands in the box too');
+  const own = [...v.querySelectorAll('.gt-item')].find((x) => /House C/.test(x.textContent));
+  assert.equal(own.querySelector('.tt-src').textContent.trim(), 'Sources (1)News C', 'an entry without a small line gets its box');
+  const links = d.createElement('div');
+  links.innerHTML = G.html({ ...e, sections: [{ title: '', html: PAGE.replace('Body two.', 'Said by <a href="https://x.com/someone/status/1234567">a post</a>, <a href="https://news.test/r">Reuters</a>, <a href="https://news.test/r">Reuters</a> and <a href="https://macro-desk-lake.vercel.app/?view=analogs&amp;chart=EURUSD">Price chart: EURUSD</a>.') }] });
+  assert.equal(links.querySelectorAll('.gt-item')[1].querySelector('.tt-src .rich').textContent, '@someone on X, Reuters', 'once each, no price chart');
+  links.innerHTML = G.html({ ...e, sections: [{ title: '', html: PAGE.replace('Body two.', 'Said by <a href="https://news.test/r">Reuters</a>, <a href="https://news.test/p">AP</a>.<br>new today · Sources: Reuters News, Reuters (no public link), AP') }] });
+  assert.equal(links.querySelectorAll('.gt-item')[1].querySelector('.tt-src .rich').innerHTML, 'Reuters News, <a href="https://news.test/r">Reuters</a>, <a href="https://news.test/p">AP</a>', 'a bare name takes the link');
+  for (const word of ['Closes of Thursday', 'Delta prices', 'Epsilon 3.1%', '800 of 801', 'Book text', 'Tape']) assert.equal(v.textContent.split(word).length, 2, word);
   assert.ok(G.html({ ...e, intro: PAGE, sections: e.sections.slice(1) }), 'a short page stands in the intro');
   assert.equal(G.pageOf('<p>Themes of the day</p><h3>Group</h3><p>no item</p>'), null);
   // A hybrid page is stored as one section: untitled, or under its own title.

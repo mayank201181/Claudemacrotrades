@@ -214,10 +214,45 @@
     for (const g of groups.filter((x) => !x.items.length)) if (flat(g.rest)) parts.push({ label: g.label, body: tidy(g.rest) });
     return { lead: tidy(lead), groups: groups.filter((g) => g.items.length).map((g) => ({ ...g, rest: tidy(g.rest) })), parts };
   }
+  // Every link in an entry also stands in its Sources box (Mayank, 28 Dec 2026, 14:12 SGT), whoever wrote the page.
+  function linkSources(body, text) {
+    let box = body.querySelector('details.tt-src');
+    const has = new Set([...(box?.querySelectorAll('a[href]') || [])].map((a) => a.href));
+    const more = [];
+    for (const a of text.querySelectorAll('a[href]')) {
+      if (has.has(a.href) || /^\s*(?:Price )?Chart\s*:/i.test(a.textContent) || !/^https?:$/.test(a.protocol)) continue;
+      has.add(a.href);
+      const c = a.cloneNode(false), own = a.textContent.trim(), host = a.hostname.replace(/^www\./, '');
+      // The name used in the text, or the address where the text only says "chart" or "a survey".
+      c.textContent = /^[^a-z]/.test(own) && own.length <= 60 && !/^chart$/i.test(own) ? own : /^(?:x|twitter)\.com$/.test(host) ? `@${a.pathname.split('/')[1]} on X` : host;
+      more.push(c);
+    }
+    if (!more.length) return;
+    if (!box) {
+      box = document.createElement('details'); box.className = 'tt-src';
+      box.innerHTML = '<summary><span class="tt-btn"></span></summary><div class="rich"></div>';
+      body.appendChild(box);
+    }
+    const rich = box.querySelector('.rich'), end = rich.lastElementChild && /^(P|DIV)$/.test(rich.lastElementChild.nodeName) ? rich.lastElementChild : rich;
+    for (const c of more) {
+      // A name that already stands in the box without a link takes the link.
+      const w = document.createTreeWalker(rich, 4), name = c.textContent; let put = false;
+      for (let t = w.nextNode(); t && !put; t = w.nextNode()) {
+        const i = t.parentElement.closest('a') ? -1 : `, ${t.nodeValue},`.search(new RegExp(`[,·] *${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} *(?:\\(no public link(?: found)?\\) *)?[,·]`));
+        if (i < 0) continue;
+        const at = t.nodeValue.indexOf(name, Math.max(0, i - 2)), rest = t.splitText(at);
+        rest.nodeValue = rest.nodeValue.slice(name.length).replace(/^ *\(no public link(?: found)?\)/, '');
+        rest.before(c); put = true;
+      }
+      if (!put) { if (flat(end)) end.append(', '); end.append(c); }
+    }
+    box.querySelector('.tt-btn').textContent = `Sources (${rich.querySelectorAll('a[href]').length})`;
+  }
   function pageItem(t, canGo) {
     const body = document.createElement('div');
     if (flat(t.small)) { t.small.className = 'gt-meta'; body.appendChild(t.small); }
     foldSources(body);
+    linkSources(body, t.text);
     const line = body.querySelector('.gt-meta'), w = line && document.createTreeWalker(line, 4);
     for (let x = w?.nextNode(); x; x = w.nextNode()) {
       const m = x.nodeValue.match(/(^|·\s*)Attention\s*:\s*/);
