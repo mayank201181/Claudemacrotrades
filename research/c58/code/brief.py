@@ -70,7 +70,20 @@ def notes(res):
         r[k]='Use first three state changes in Germany. No reliable own survey.'
     for d in p['components']:
         if d['release']=='M_prices' and d['rule']=='commodities':
-            r['M_prices']=('Final' if d['final'] else 'Provisional')+f" vote {d['mechanical']} ({fmt(d['effect'],2,True)}). Requires own survey and month-end."
+            if not d['final']:
+                message='Requires month-end and an own survey.' if x['M_prices']['kind']!='survey' else 'Await the month-end closes.'
+            elif d['n']<3:
+                message='Fewer than three valid closing changes.'
+            elif d['mechanical']=='none':
+                message='Tied closing changes.'
+            elif x['M_prices']['kind']!='survey':
+                message='Still needs a verified component survey.'
+            else:
+                message=f"Estimate {fmt(d['estimate'])} against {fmt(x['M_prices']['consensus'])}."
+            label=('Final' if d['final'] else 'Provisional')+f" vote {d['mechanical']}"
+            if d['effect'] is not None and d['mechanical']!='none':
+                label+=f" ({fmt(d['effect'],2,True)})"
+            r['M_prices']=label+'. '+message
     return r
 
 
@@ -232,7 +245,7 @@ def findings(r,res):
                     as_of=res['as_of'],scenario=res['scenario'],grade=grade,why_rejected=why)
     yield one('Manufacturing input prices',de['M_prices']['change'],169,
           '109/169 right. 66/98 early, 43/71 late. Pooled MAE gain 0.14 index points.',
-          'TY signed one-hour mean after cost −0.20 ticks on 168 windows. Headline and internals arrive together.',
+          'TY signed one-hour mean after cost −0.20 ticks on 168 windows. On the 45 disagreements, 17 positive and −1.73 ticks on average. Joint release.',
           ['M_prices','TY','TU'],'A',de['M_prices']['why'])
     yield one('Dallas divergence','Headline missed in 14 of 20 completed divergences.',20,
           'Orders fell in 12/20. Production rose in 6/12 observed cases.',
@@ -290,48 +303,81 @@ def render(res,baseline=True):
     d={z['release']:z for z in data}
     post=res['factory']['ISM']['M']
     direction=d['M_prices']['mechanical']
-    overlap={'below':'Districts point up. When the two votes disagreed commodities won only 22/45.',
-             'above':'Districts also point up. When the two votes agreed they won 45/60.',
+    overlap={'below':'Districts point up. On the 45 disagreements, commodities were right 22 times and TY cleared costs just 17 times (mean −1.73 ticks).',
+             'above':'Districts also point up. On 60 agreements the vote was right 45 times. TY averaged +0.97 ticks net, −0.48 without the best two.',
              'none':'The district vote alone was right 77/130 times.'}[direction]
     val=fmt(d['M_prices']['raw'],2,True)
     flag='pending' if m['three_beats'] is None else 'yes' if m['three_beats'] else 'no'
+    def closed_summary(keys):
+        parts=[]
+        for k in keys:
+            z=d[k]
+            label=z['name']
+            if z['actual'] is None:
+                parts.append(label+' unavailable')
+            else:
+                error=' (no verified survey)' if z['surprise'] is None else ' (error '+fmt(z['surprise'],3,True)+')'
+                parts.append(label+' '+fmt(z['actual'],3)+error)
+        return ', '.join(parts)+'.'
+    if d['M_prices']['status']!='pending':
+        price_text=closed_summary(['M_prices','M_orders','M_employment'])
+    elif direction=='none':
+        price_text='Manufacturing prices paid has no commodity call. '+d['M_prices']['change']+' '+overlap
+    else:
+        price_text=(f"Manufacturing prices paid is the one component worth tracking. The commodity vote is **{direction}** ({val} points), "
+            "109/169 right. Even that gave **−0.20 TY ticks** on average after one tick over the first hour. "+
+            overlap+" "+d['M_prices']['why']+'.')
+    factory_text=(f"At {fmt(post['consensus'])}, C19 gives {pc(post['p_up'])} above and {pc(post['p_down'])} below. "
+            "Dallas internals rose against falling activity. The national headline missed 14/20 times in that pattern.")
+    if d['M']['status']!='pending':
+        factory_text=closed_summary(['M'])
+    jobs_text=(f"At a {quote:.1f}% unemployment reference, the share below is {pc(u['base']['p_below'])} unconditionally, "
+            f"{pc(u['initial_down']['p_below'])} with falling initial claims and {pc(u['both_below']['p_below'])} with both series below poll. "
+            "The 0–100k trend bucket had 10/21 payroll errors larger than 75k either way, 2/21 negative first prints and a 74k median absolute error.")
+    if d['NFP']['status']!='pending':
+        jobs_text=closed_summary(['NFP','U3','AHE'])
+    euro_text=(f"Three national beats on the entered references · {flag}. The 12/15 EURUSD fall loses support at the close (7/15). "
+            "EURGBP continuation after 15 minutes was 68/96 after costs since 2019, only 49/108 earlier.")
+    if d['ea']['status']!='pending':
+        euro_text=closed_summary(['ea','ec'])
     lines=['# C58 | '+('Scenario · ' if res['scenario'] else '')+title,'',
-       f"**{timestamp(res['as_of']).tz_convert('Asia/Singapore'):%d %b %Y, %H:%M} Singapore.** "
-       f"Manufacturing prices paid is the one component worth tracking. The commodity vote is **{direction}** ({val} points), "
-       "109/169 right. Even that gave **−0.20 TY ticks** on average after one tick over the first hour. "+
-       overlap+" "+d['M_prices']['why']+'.','',
-       f"- **ISM M** at {fmt(post['consensus'])} implies {pc(post['p_up'])} above and {pc(post['p_down'])} below in the C19 calibration. "
-       "Dallas internals rose against falling activity. The national headline missed 14/20 times in that pattern.",
-       f"- **Jobs** at a {fmt(quote)} unemployment reference. The share below is {pc(u['base']['p_below'])} unconditionally, "
-       f"{pc(u['initial_down']['p_below'])} with falling initial claims and {pc(u['both_below']['p_below'])} with both series below poll. "
-       "The 0–100k payroll trend bucket had 10/21 misses larger than 75k either way and 2/21 negative first prints.",
-       f"- **Euro** three national beats on the entered references · {flag}. The 12/15 EURUSD fall loses support at the close (7/15). "
-       "EURGBP continuation after 15 minutes was 68/96 after costs since 2019, only 49/108 earlier.",
+       f"**{timestamp(res['as_of']).tz_convert('Asia/Singapore'):%d %b %Y, %H:%M} Singapore.** "+price_text,'',
+       '- **ISM M** · '+factory_text,
+       '- **Jobs** · '+jobs_text,
+       '- **Euro** · '+euro_text,
        '- **Sources** · TV26 and FF28 are dated calendar indications. All five disputed Myfxbook values match a separate vendor forecast field with a blank consensus. '
        'Only a row labelled survey can support an active call. A repeated number alone cannot verify a poll.','',
        '| Singapore | Indicator (Dec except Nov JOLTS) | Survey or indication | Lean · reference hits | Typical error | 1h right / wrong | What changes the read |',
        '|---|---|---|---|---:|---|---|']
-    for z in data:
+    grouped_states=(len({d[k]['time_utc'] for k in STATES})==1 and
+                    all(d[k]['actual'] is None and d[k]['consensus'] is None for k in STATES))
+    for z in sorted(data,key=lambda item:item['time_utc']):
         k=z['release']
-        if k in STATES[1:]:
+        if grouped_states and k in STATES[1:]:
             continue
         asset=z['market']
         def show(side):
             n=asset[side+'_n']
             return f"{fmt(asset[side+'_med'],2,True)} ({int(n)})" if n else '—'
-        label='German states ×7' if k in STATES else z['name']
+        label='German states ×7' if grouped_states and k in STATES else z['name']
         date=timestamp(z['time_utc']).tz_convert('Asia/Singapore').strftime('%d %b %H:%M')
         unit={'index':'','m':'m','k':'k','percent':'%','percent m/m':'%','% y/y':'%'}.get(z['unit'],'')
         src=(f"{fmt(z['consensus'],3)}{unit} {z['source']}"+(' · survey' if z['consensus_type']=='survey' else '')
               if z['consensus'] is not None else '—')
-        src=src.replace('|','/')
+        src=' '.join(src.replace('|','/').splitlines())
         size=fmt(z['expected_abs'],3)+(unit if unit!='%' else 'pp') if z['size_n'] else '—'
         ref=f"{z['hits']}/{z['n']}" if z['n'] else '0 calls'
         status=z['lean'] if z['status']=='pending' else z['status']
         if z['actual'] is not None:
             status+=' '+fmt(z['actual'],3)
         prices=f"{'€' if asset['asset']=='EURUSD' else 'TY'} {show('right')} / {show('wrong')}" if z['n'] else '—'
-        lines.append(f"| {date} | {label} | {src} | {status} · {ref} | {size} | {prices} | {z['change']} |")
+        note=z['change']
+        if z['status']=='elapsed':
+            note='No first observation entered. This clock is closed.'
+        elif z['status']=='printed' and k!='Dallas':
+            note=('No verified own poll. First print recorded.' if z['surprise'] is None else
+                  f"First error {fmt(z['surprise'],3,True)} against the dated survey.")
+        lines.append(f"| {date} | {label} | {src} | {status} · {ref} | {size} | {prices} | {note} |")
     links='' if baseline else '../'
     lines+=['','**How to read the rows**','',
         '- Hits include exact releases in the denominator. They describe earlier mechanical calls even where today’s lean is none. '

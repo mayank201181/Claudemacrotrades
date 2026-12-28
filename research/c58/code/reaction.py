@@ -81,11 +81,15 @@ def readout():
                 f'**{focus} · {unit}**. Raw means with window counts. {len(count)} dated packets with own polls, '
                 f'{count["size"].eq("unscaled").sum()} without scale and {count["size"].eq("exact").sum()} exact.','',
                 '| Error | +5 | +15 | +30 | +60 | Close | Next |','|---|---:|---:|---:|---:|---:|---:|']
-        for size in BINS:
-            for side in ['miss','beat']:
-                cell=w[(w['size']==size)&(w.side==side)]
-                nums=' | '.join(value(cell[cell.horizon.eq(h)]) for h in HORIZONS)
-                pieces.append(f'| {size.title()} {side} | {nums} |')
+        cells=[(size,side) for size in BINS for side in ['miss','beat']]
+        cells+=[('exact','flat'),('unscaled','miss'),('unscaled','beat')]
+        for size,side in cells:
+            cell=w[(w['size']==size)&(w.side==side)]
+            if size not in BINS and cell.empty:
+                continue
+            nums=' | '.join(value(cell[cell.horizon.eq(h)]) for h in HORIZONS)
+            label='Exact' if size=='exact' else f'{size.title()} {side}'
+            pieces.append(f'| {label} | {nums} |')
         first=a[(a.release==k)&a['size'].eq('all')&a.horizon.eq('m60')]
         assets=['FGBS','FGBL','BundCFD','EURUSD','EURGBP'] if ea else ['TU','TY','EURUSD','USDJPY','DX','DXY','ES','SPX','SPCFD']
         if k=='ADP':
@@ -124,6 +128,19 @@ def readout():
         else:
             pieces.append('- Prior two sessions · no aligned window on this tape.')
         sections.extend(pieces)
+    # Services has no own forecast. Report the shared clock once per date
+    # without assigning the joint move to an individual component.
+    sections+=['','## Euro services','',
+        'Zero credible own survey pairs. These are raw changes at the shared euro flash clock, one observation per date and asset. '
+        'The rows use the headline calendar. They cannot distinguish a services beat from a miss. '
+        'FX in pips, German futures and CFD in 0.01 points.','',
+        '| Shared clock | +5 | +15 | +30 | +60 | Close | Next |',
+        '|---|---:|---:|---:|---:|---:|---:|']
+    for asset in ['EURUSD','EURGBP','FGBS','FGBL','BundCFD']:
+        d=m[m.release.eq('ea')&m.asset.eq(asset)]
+        assert d.day.is_unique
+        vals=[f'{number(d[h].mean())} ({d[h].count()})' if d[h].count() else '—' for h in HORIZONS]
+        sections.append('| '+asset+' | '+' | '.join(vals)+' |')
     return '\n'.join(sections)
 
 

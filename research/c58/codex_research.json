@@ -1,10 +1,10 @@
 [
   {
     "topic": "Manufacturing input prices",
-    "headline": "Provisional vote below (-1.17). Requires own survey and month-end.",
+    "headline": "Provisional vote below (-1.17). Requires month-end and an own survey.",
     "n": 169,
     "base_rate": "109/169 right. 66/98 early, 43/71 late. Pooled MAE gain 0.14 index points.",
-    "caveat": "TY signed one-hour mean after cost −0.20 ticks on 168 windows. Headline and internals arrive together.",
+    "caveat": "TY signed one-hour mean after cost −0.20 ticks on 168 windows. On the 45 disagreements, 17 positive and −1.73 ticks on average. Joint release.",
     "assets": [
       "M_prices",
       "TY",

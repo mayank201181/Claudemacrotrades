@@ -93,6 +93,28 @@ def robustness():
             rows.append(dict(span=span,coverage=k,n=len(v),right=v.support.sum(),gain=v.gain.mean(),
                  gain_drop1=y.iloc[1:].gain.mean(),gain_drop2=y.iloc[2:].gain.mean(),mean_signed=(v.vote*v.surprise).mean()))
     save('C_support',rows)
+    # Descriptive attribution of the same 169 archived commodity calls.
+    # No new signal, altered direction, selection criterion or significance test.
+    prices=read('market_events').query("release=='M_prices' and asset in ('TY','TU','EURUSD')")
+    z=c[['period','vote','other','aligned','right']].merge(prices,on='period',validate='1:m')
+    z['net']=z.vote*z.polarity*z.m60-z.cost
+    z['ordinary']=z.vote*z.polarity*z.c_m60-z.cost
+    save('C_price_windows',z[['period','day','year','aligned','vote','other','right','surprise','asset',
+                               'unit','cost','polarity','m60','net','control','c_m60','ordinary']])
+    out=[]
+    for span,a in slices(z):
+        for (group,asset),g in a.groupby(['aligned','asset']):
+            v=g.dropna(subset=['net']).sort_values(['net','day'])
+            w=v.dropna(subset=['ordinary'])
+            won=v[v.right>0]
+            lost=v[v.right<0]
+            out.append(dict(span=span,coverage=group,asset=asset,unit=UNITS[asset][0],
+                n=len(v),positive=(v.net>0).sum(),mean=v.net.mean(),median=v.net.median(),
+                correct=len(won),mean_correct=won.net.mean(),incorrect=len(lost),mean_incorrect=lost.net.mean(),
+                paired=len(w),common_mean=w.net.mean(),ordinary_mean=w.ordinary.mean(),
+                worst_two='|'.join(v.day.iloc[:2]),mean_without_worst_two=v.net.iloc[2:].mean(),
+                best_two='|'.join(v.day.iloc[-2:]),mean_without_best_two=v.net.iloc[:-2].mean()))
+    save('C_price_response',out)
     z=read('D1_calendar').dropna(subset=['fisher_id'])
     out=[]
     for r in z.itertuples():

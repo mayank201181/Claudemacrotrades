@@ -1,10 +1,10 @@
 # C58 | No active above/below call
 
-**28 Dec 2026, 23:40 Singapore.** Manufacturing prices paid is the one component worth tracking. The commodity vote is **below** (-1.17 points), 109/169 right. Even that gave **−0.20 TY ticks** on average after one tick over the first hour. Districts point up. When the two votes disagreed commodities won only 22/45. No verified survey.
+**28 Dec 2026, 23:40 Singapore.** Manufacturing prices paid is the one component worth tracking. The commodity vote is **below** (-1.17 points), 109/169 right. Even that gave **−0.20 TY ticks** on average after one tick over the first hour. Districts point up. On the 45 disagreements, commodities were right 22 times and TY cleared costs just 17 times (mean −1.73 ticks). No verified survey.
 
-- **ISM M** at 55 implies 52.1% above and 47.9% below in the C19 calibration. Dallas internals rose against falling activity. The national headline missed 14/20 times in that pattern.
-- **Jobs** at a 4.1 unemployment reference. The share below is 66.8% unconditionally, 71.8% with falling initial claims and 56.4% with both series below poll. The 0–100k payroll trend bucket had 10/21 misses larger than 75k either way and 2/21 negative first prints.
-- **Euro** three national beats on the entered references · pending. The 12/15 EURUSD fall loses support at the close (7/15). EURGBP continuation after 15 minutes was 68/96 after costs since 2019, only 49/108 earlier.
+- **ISM M** · At 55, C19 gives 52.1% above and 47.9% below. Dallas internals rose against falling activity. The national headline missed 14/20 times in that pattern.
+- **Jobs** · At a 4.1% unemployment reference, the share below is 66.8% unconditionally, 71.8% with falling initial claims and 56.4% with both series below poll. The 0–100k trend bucket had 10/21 payroll errors larger than 75k either way, 2/21 negative first prints and a 74k median absolute error.
+- **Euro** · Three national beats on the entered references · pending. The 12/15 EURUSD fall loses support at the close (7/15). EURGBP continuation after 15 minutes was 68/96 after costs since 2019, only 49/108 earlier.
 - **Sources** · TV26 and FF28 are dated calendar indications. All five disputed Myfxbook values match a separate vendor forecast field with a blank consensus. Only a row labelled survey can support an active call. A repeated number alone cannot verify a poll.
 
 | Singapore | Indicator (Dec except Nov JOLTS) | Survey or indication | Lean · reference hits | Typical error | 1h right / wrong | What changes the read |
@@ -16,7 +16,7 @@
 | 05 Jan 17:00 | German states ×7 | — | none · 0 calls | — | — | Use first three state changes in Germany. No reliable own survey. |
 | 05 Jan 21:00 | Germany CPI | 2.9% TV26 | none · 13/14 | 0.1pp | € +9.9 (13) / — | State mean Δ below +0.186 or above +0.414. Diagnostic. |
 | 05 Jan 23:00 | ISM manufacturing | 55 TV26 | none · 12/22 | 1 | TY +3 (12) / -7.5 (8) | Chicago ≤40.4 or ≥79.4 clears the raw gate. |
-| 05 Jan 23:00 | M prices paid | — | none · 109/169 | 3 | TY +2 (108) / -1.5 (60) | Provisional vote below (-1.17). Requires own survey and month-end. |
+| 05 Jan 23:00 | M prices paid | — | none · 109/169 | 3 | TY +2 (108) / -1.5 (60) | Provisional vote below (-1.17). Requires month-end and an own survey. |
 | 05 Jan 23:00 | M new orders | — | none · 13/24 | 1.75 | TY +7 (13) / -2 (11) | All three districts up. Only 12 scaled calls. |
 | 05 Jan 23:00 | M employment | — | none · 43/93 | 2 | TY +2 (43) / -1 (47) | Two districts down. The vote lost to the poll. |
 | 05 Jan 23:00 | JOLTS openings | 7.75m TV 4290 | none · 45/76 | 0.19m | TY +1 (43) / -1 (29) | Hiring rule lacks adjusted support. Same minute as M. |

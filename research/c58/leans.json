@@ -1304,7 +1304,7 @@
     "mechanical_same_state": null,
     "threshold": null,
     "why_rejected": "No verified survey. Survey month incomplete.",
-    "what_changes": "Provisional vote below (-1.17). Requires own survey and month-end.",
+    "what_changes": "Provisional vote below (-1.17). Requires month-end and an own survey.",
     "rules": [
       {
         "release": "M_prices",
@@ -1422,7 +1422,7 @@
     "size_n": 204,
     "upper_quartile": 5.0,
     "why": "No verified survey",
-    "change": "Provisional vote below (-1.17). Requires own survey and month-end."
+    "change": "Provisional vote below (-1.17). Requires month-end and an own survey."
   },
   {
     "release": "M_orders",

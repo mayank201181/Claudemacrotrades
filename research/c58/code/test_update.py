@@ -81,6 +81,10 @@ class Packet(unittest.TestCase):
         x.loc['NFP_peer1',['consensus','kind','poll_utc','poll_source']]=[73,'survey','2026-12-29T08:00Z','Second payroll survey']
         cutoff='2027-01-05T13:10Z'
         first,rows=self.run_cut(x,cutoff)
+        rendered=render(first)[2]
+        self.assertNotIn('German states ×7',rendered)
+        self.assertIn('Bavaria',rendered)
+        self.assertIn('Estimate 67.83 against 69.',rendered)
         self.assertEqual(rows['Chicago']['status'],'printed')
         self.assertEqual(rows['M']['mechanical'],'below')
         self.assertEqual(rows['M']['lean'],'none')
@@ -98,6 +102,8 @@ class Packet(unittest.TestCase):
         for k,v in {'M':51.,'M_employment':48.,'M_prices':61.,'M_orders':49.,'JOLTS':7.50}.items():
             x.at[k,'actual']=v
         second,after=self.run_cut(x,'2027-01-05T15:01Z')
+        self.assertNotIn('component worth tracking',render(second)[2])
+        self.assertIn('M prices paid 61 (error -8)',render(second)[2])
         self.assertEqual(after['M_prices']['surprise'],-8.)
         self.assertEqual(after['M_prices']['lean'],'none')
         self.assertEqual(rows['M']['raw'],after['M']['raw'])
@@ -123,6 +129,17 @@ class Packet(unittest.TestCase):
         self.assertEqual(fourth['us']['updates']['JOLTS'],'no later eligible target')
         self.assertEqual(end['NFP']['surprise'],-5.)
         self.assertTrue(all(r['lean']=='none' for r in end.values()))
+        self.assertNotIn('share below is',render(fourth)[2])
+        self.assertIn('Payrolls 60 (error -5)',render(fourth)[2])
+
+    def test_final_legs(self):
+        x=example()
+        for key in ('copper','steel'):
+            x.at[key,'actual']=np.nan
+        res,rows=self.run_cut(x,'2027-01-05T13:10Z')
+        self.assertEqual(rows['M_prices']['lean'],'none')
+        self.assertIn('Fewer than three valid closing changes',render(res)[2])
+        self.assertNotIn('— points',render(res)[2])
 
 
 if __name__=='__main__':

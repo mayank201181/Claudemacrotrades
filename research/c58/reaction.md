@@ -8,6 +8,7 @@
 - Over **all** euro flash dates the same continuation was 117/204, +4.72 pips. Early 49/108, later 68/96 (+8.79, q = 0.010), later without the pandemic 52/72. On the later matched clocks it was 45/96 (+1.77). The paired difference was positive 62/96, q = 0.31. Next close was 67/96. The direct EURGBP feed gave 65/96 at the same close. Core and headline are one tape. **No stable continuation rule.**
 - Large euro headline errors gave 35/49 net EURUSD continuations into the close, 18/25 early and 17/24 late. Removing the pandemic makes 31/39 and +24.42 pips, q = 0.038. Only that exclusion clears and the paired test fails. Chicago’s early large-error USDJPY fade (25/31) and the pandemic JOLTS DX fade versus ordinary clocks (17/19) both lose the cutoff after one deletion. No broad fade survives.
 - Manufacturing prices paid offers a useful warning. The commodity vote anticipated the sign 109/169 times. The one-hour TY move signed by that forecast averaged +0.80 ticks before a one-tick charge, −0.20 after, positive net 80/168. Early −0.69, later +0.46. On 68 later matched clocks, +0.07 versus ordinary +0.09. TU was −0.61 ticks net and EURUSD −2.45 pips on 168 dates each. [Forecast-conditional returns](tables/reference_market.csv) include wins and losses. A correctly forecast subindex can share a packet with a more important surprise in the opposite direction.
+- On the [45 dates when districts and commodities disagreed](tables/C_price_response.csv), TY averaged −1.73 ticks net, just 17 positive. Even when the commodity sign was correct, the mean was +0.36 ticks. Wrong calls averaged −3.74. The later mean of −1.10 becomes +1.00 on deleting 1 May 2025 and 3 Apr 2023. The thin split does not support reversing the rule.
 
 ## Equal surprises in today’s states
 
@@ -37,7 +38,7 @@ For small Dallas misses USDJPY weakened relative to control 27/32 times. For lar
 ## Reading the release tables
 
 - Each compact table gives one liquid reference where available. [All assets in wide format](tables/reactions.csv) gives every size, side and horizon including exacts, unscaled prints, medians, controls and counts. [F1/F5](tables/F1_F5.csv.gz) includes test IDs. [F3](tables/F3.csv.gz) has every net follow and fade, matched day, bin and split. [Coverage by tape](tables/coverage.csv) and [event-level windows](tables/market_events.csv.gz) show missing observations. The [per-clock source ledger](tables/windows.csv.gz) records each feed. Dashes mean no usable window.
-- Tables are raw price changes in native units. Small below 0.5 prior SD, medium 0.5 to below 1, large at least 1. The scale uses 12–60 earlier own errors. Two-year TU and its CFD use 1/128, ten-year TY and its CFD 1/64, Bund and Schatz 0.01, FX pips, DX and stock indices points. Cash curve changes in the file are bp from the previous mark, never intraday futures moves. Cash equity closed at an 08:30 print stays blank. SPCFD combines separately tagged same-feed windows. DX is a future, DXY the index.
+- Tables are raw price changes in native units. Small below 0.5 prior SD, medium 0.5 to below 1, large at least 1. The scale uses 12–60 earlier own errors. An unscaled miss or beat has fewer than 12 usable prior errors or no positive scale. Exact prints and unscaled errors appear separately where the reference tape has observations. Two-year TU and its CFD use 1/128, ten-year TY and its CFD 1/64, Bund and Schatz 0.01, FX pips, DX and stock indices points. Cash curve changes in the file are bp from the previous mark, never intraday futures moves. Cash equity closed at an 08:30 print stays blank. SPCFD combines separately tagged same-feed windows. DX is a future, DXY the index.
 - **Aligned hour** multiplies by the frozen news direction. Positive means higher yields and a stronger domestic currency on a beat, inverted for U3. Equities follow activity and oppose inflation or wages. **Miss less beat** is the absolute move gap. State order throughout is last hike, high 10y, high DXY, SPX near mean, joint. Figures in parentheses are usable window counts.
 - **Net follow/fade** starts after the initial 15 minutes and uses the sign of the observed move, independent of the news sign. The arrow changes the endpoint from same to next close. One charge of 1/128 TU, 1/64 TY, one pip FX, 0.005 DX, 0.25 ES or 0.01 German futures. Equivalent proxy costs are assumptions. All-size lines include exact and unscaled releases. Zero initial moves abstain. The nearest preceding weekday within ten calendar days without relevant medium/high FF events from −60 to +59 minutes is fixed before checking price availability.
 - New York closes are 15:00 for Treasury and DX futures, 16:00 equities and 17:00 spot. German futures use 22:00 Berlin where available, otherwise separately labelled settlements. The Bund CFD is marked at 17:15. Holiday gaps stay empty. The next business-day endpoint is the limit. No later recovery, rollover splice or interpolation.
@@ -50,7 +51,7 @@ All 24 apparent own forecasts equal the prior first reading, so the survey compa
 |---|---:|---:|---:|---:|---:|---:|
 | Third state, 45 windows | −1.08 | −1.69 | −1.99 | −1.99 | −2.13 | −3.86 |
 
-Euro services has no recovered own survey. Its release shares the euro flash clock. The headline and core tables below show the packet without inventing a services error.
+The [euro services table](#euro-services) shows the common release clock. It has no own survey split.
 
 ## Dallas activity
 
@@ -66,6 +67,9 @@ The national signal matters more than the regional reaction. The first-hour doll
 | Medium beat | -0.5 (13) | -0.65 (13) | -0.46 (13) | -0.19 (13) | -1.38 (13) | -3.81 (13) |
 | Large miss | +0.32 (19) | +0.75 (18) | +1.36 (18) | +1.58 (18) | +2.68 (19) | +5.78 (18) |
 | Large beat | -0.25 (12) | -0.25 (12) | +0.42 (12) | +0.79 (12) | +1.67 (12) | +4.21 (12) |
+| Exact | +1 (1) | 0 (1) | -1 (1) | 0 (1) | +2 (1) | +9 (1) |
+| Unscaled miss | -0.14 (7) | -0.43 (7) | +0.14 (7) | 0 (7) | -0.43 (7) | +0.14 (7) |
+| Unscaled beat | +0.2 (5) | +0.6 (5) | +0.6 (5) | +0.4 (5) | +1.5 (4) | +0.6 (5) |
 
 - Aligned hour · TU +0.15 (122), TY +0.34 (123), EURUSD -0.86 (128), USDJPY -0.36 (128), DX -0.004 (122), DXY -0.021 (9), ES -2.68 (18), SPX -1.21 (127), SPCFD -1.3 (127).
 - Miss less beat, absolute hour · +1.86 (7) / -0.067 (15) / -0.33 (15) / -0.3 (5) / — in state order.
@@ -87,6 +91,9 @@ An early national lead does not guarantee a sustained euro response. The one-hou
 | Medium beat | +0.28 (19) | +0.34 (19) | -0.29 (19) | -3.32 (19) | +12.06 (19) | -15.95 (19) |
 | Large miss | +0.029 (34) | -1.35 (34) | -0.7 (34) | +1.13 (34) | -15.28 (34) | -23.3 (32) |
 | Large beat | -0.27 (22) | +0.36 (22) | +0.64 (22) | +2.77 (22) | +9.94 (22) | -0.12 (21) |
+| Exact | +1.73 (30) | +1.64 (30) | +2.15 (30) | +0.93 (30) | -7.49 (30) | +4.14 (30) |
+| Unscaled miss | +6.95 (4) | +8.38 (4) | +5.68 (4) | +1.4 (4) | -11.05 (4) | +35.8 (4) |
+| Unscaled beat | -1.6 (6) | -0.53 (6) | -1.02 (6) | +7.02 (6) | +15.27 (6) | -85.67 (6) |
 
 - Aligned hour · FGBS +0.6 (43), FGBL +5.65 (71), BundCFD +3.97 (156), EURUSD +0.98 (157), EURGBP -0.57 (157).
 - Miss less beat, absolute hour · +5.48 (9) / -3.72 (26) / +0.25 (33) / -6.35 (11) / +7.75 (2) in state order.
@@ -108,6 +115,7 @@ An unusually weak dollar often preceded a large miss. The outcome label arrives 
 | Medium beat | +0.47 (32) | +0.7 (32) | +0.69 (32) | +0.77 (32) | +3.72 (32) | +0.33 (30) |
 | Large miss | +0.34 (32) | +0.42 (32) | +0.16 (32) | +0.34 (32) | +2.59 (32) | +7.04 (28) |
 | Large beat | -0.32 (36) | -0.6 (36) | -0.29 (36) | -0.37 (35) | +1 (36) | -2.26 (33) |
+| Exact | -1 (1) | -1 (1) | +1 (1) | -1 (1) | 0 (1) | -3 (1) |
 
 - Aligned hour · TU +0.21 (190), TY +1.09 (192), EURUSD -1.15 (199), USDJPY +1.55 (199), DX -0.003 (191), DXY +0.022 (13), ES +7.95 (25), SPX +1.39 (201), SPCFD +1.46 (199).
 - Miss less beat, absolute hour · +0.5 (10) / -0.38 (29) / -0.4 (35) / -1.27 (13) / — in state order.
@@ -129,6 +137,9 @@ Only national CPI with its own y/y poll. The French monthly fallback belongs onl
 | Medium beat | +2.58 (9) | +2.59 (9) | +3.61 (9) | +0.71 (9) | -16.2 (9) | -39.49 (9) |
 | Large miss | -4.13 (9) | -5.28 (9) | -3.46 (9) | -6.56 (9) | +2.83 (9) | -28.45 (9) |
 | Large beat | +3.8 (6) | +3.88 (6) | -2.18 (6) | -1.95 (6) | +14.02 (6) | -27.63 (6) |
+| Exact | +1.43 (9) | +0.59 (9) | +1.88 (9) | -2.8 (9) | -22.27 (9) | +12.4 (9) |
+| Unscaled miss | -0.68 (4) | +2 (4) | +2.9 (4) | +5.03 (4) | +7.75 (4) | +5.75 (4) |
+| Unscaled beat | +2.52 (5) | +4.46 (5) | +4.54 (5) | +3.6 (5) | -28.16 (5) | -46.2 (5) |
 
 - Aligned hour · FGBS +0.042 (12), FGBL +3 (1), BundCFD +0.33 (57), EURUSD +2.84 (58), EURGBP -1.08 (58).
 - Miss less beat, absolute hour · +3.72 (4) / +0.91 (14) / +0.008 (12) / +4.25 (4) / +15.2 (1) in state order.
@@ -150,6 +161,9 @@ The national number arrives after the states. The residual euro response to the 
 | Medium beat | +1.05 (20) | +1.2 (20) | +1.12 (20) | +3.68 (20) | +0.14 (20) | -5.65 (20) |
 | Large miss | +0.86 (21) | +2.45 (21) | +1.77 (21) | +0.9 (21) | -1.79 (21) | -7.41 (21) |
 | Large beat | +0.65 (25) | -2.19 (25) | -3.64 (25) | -2.55 (25) | +10.38 (25) | +18.8 (24) |
+| Exact | +0.27 (45) | -0.064 (45) | -0.25 (45) | -2.9 (45) | +6.14 (45) | +18.63 (45) |
+| Unscaled miss | +0.3 (5) | -1.1 (5) | -2.5 (5) | -4.18 (5) | -18.84 (5) | -32.04 (5) |
+| Unscaled beat | +1.35 (2) | -2.45 (2) | -0.65 (2) | -5.4 (2) | -47.8 (2) | -128.1 (2) |
 
 - Aligned hour · FGBS +0.52 (46), FGBL +2.44 (63), BundCFD +1.89 (128), EURUSD +0.97 (130), EURGBP -0.39 (130).
 - Miss less beat, absolute hour · +1.88 (10) / -1.57 (26) / -5.09 (26) / -0.24 (10) / — in state order.
@@ -171,6 +185,7 @@ The headline carries more of the first-hour Treasury response than the prices se
 | Medium beat | -1.59 (29) | -2.12 (29) | -2.79 (29) | -2.25 (30) | -2.3 (30) | -1.92 (30) |
 | Large miss | +4.61 (22) | +5.36 (22) | +5.27 (22) | +6.5 (22) | +6.98 (22) | +8.93 (22) |
 | Large beat | -2.15 (31) | -2.42 (31) | -2.55 (31) | -2.14 (32) | -2.09 (32) | -3.4 (26) |
+| Exact | +0.5 (2) | +2 (2) | +2.5 (2) | +4.5 (2) | +7 (2) | +3.5 (2) |
 
 - Aligned hour · TU +2.33 (201), TY +5.62 (201), EURUSD +2.51 (201), USDJPY +9.6 (201), DX +0.032 (193), DXY +0.04 (33), ES +8.3 (27), SPX +2.07 (200), SPCFD +2.11 (201).
 - Miss less beat, absolute hour · -4.67 (9) / +0.073 (41) / +0.31 (52) / -1.29 (17) / -9.75 (2) in state order.
@@ -213,6 +228,8 @@ Only 24 own polls. The first 12 lack a scale. Distinguish a sharp response from 
 | Medium beat | -3.5 (1) | -6 (1) | -5 (1) | -3.75 (2) | -1.25 (2) | -3.25 (2) |
 | Large miss | — | — | — | — | — | — |
 | Large beat | +2.25 (2) | +5.5 (2) | +3 (2) | +3.25 (2) | -1.75 (2) | +9.5 (2) |
+| Unscaled miss | +6.58 (6) | +4.17 (6) | +5 (6) | +5.33 (6) | +10.83 (6) | +12.25 (6) |
+| Unscaled beat | -2.5 (6) | -4.25 (6) | -3 (6) | -2.67 (6) | -6.92 (6) | -5.75 (4) |
 
 - Aligned hour · TU +3.25 (24), TY +6.62 (24), EURUSD +1.55 (24), USDJPY +9.8 (24), DX +0.027 (22), DXY +0.021 (15), ES +6.19 (12), SPX +2.47 (24), SPCFD +2.63 (24).
 - Miss less beat, absolute hour · — / -4.5 (1) / — / — / — in state order.
@@ -234,6 +251,9 @@ The two-year response is weaker than for the headline. The district sign itself 
 | Medium beat | -1.65 (17) | -1.62 (17) | -2.09 (17) | -2.44 (17) | -2.76 (17) | -4.87 (16) |
 | Large miss | +1.56 (16) | +1.31 (16) | +1.13 (16) | +1.59 (16) | -0.75 (16) | +4.16 (16) |
 | Large beat | -2.19 (16) | -1.56 (16) | -2.03 (16) | -1.78 (16) | +0.031 (16) | +3.25 (12) |
+| Exact | -1.25 (2) | -0.75 (2) | -0.5 (2) | +1.75 (2) | +0.75 (2) | 0 (2) |
+| Unscaled miss | +0.5 (6) | +1 (6) | +0.17 (6) | -1 (6) | -0.67 (6) | -3.5 (6) |
+| Unscaled beat | +0.2 (5) | +0.8 (5) | +0.8 (5) | -0.6 (5) | +0.6 (5) | -1 (5) |
 
 - Aligned hour · TU +1 (110), TY +1.81 (110), EURUSD +2.83 (110), USDJPY +4.85 (110), DX +0.026 (105), DXY -0.038 (20), ES +13.25 (16), SPX +1.56 (110), SPCFD +1.54 (110).
 - Miss less beat, absolute hour · +0.95 (10) / +2.67 (23) / +3.07 (23) / +2 (6) / — in state order.
@@ -255,6 +275,9 @@ The first-hour dollar tracked the print. Continuation into the close has been we
 | Medium beat | -2.5 (25) | -3.18 (25) | -3.66 (25) | -3.69 (26) | -5.15 (26) | -1.02 (26) |
 | Large miss | +3.34 (22) | +3.39 (22) | +4.07 (22) | +3.64 (22) | +3.45 (22) | +2.48 (21) |
 | Large beat | -1.55 (40) | -1.88 (40) | -1.61 (40) | -1.52 (41) | -1.99 (41) | -2.2 (41) |
+| Exact | +0.25 (4) | 0 (4) | +1.25 (4) | +1.63 (4) | +1.12 (4) | +2.5 (4) |
+| Unscaled miss | +0.2 (5) | +0.6 (5) | +0.2 (5) | +0.2 (5) | -1 (5) | -0.8 (5) |
+| Unscaled beat | +0.17 (6) | 0 (6) | -0.5 (6) | 0 (6) | -0.17 (6) | -1.5 (6) |
 
 - Aligned hour · TU +1.68 (167), TY +2.98 (167), EURUSD +5.49 (167), USDJPY +5 (167), DX +0.047 (159), DXY +0.032 (31), ES -5.75 (24), SPX -2.2 (170), SPCFD -2.22 (167).
 - Miss less beat, absolute hour · +1.45 (10) / +0.88 (29) / +0.11 (27) / +1.69 (8) / — in state order.
@@ -276,6 +299,7 @@ The first-hour euro response was flat on average. Late EURGBP continuation is a 
 | Medium beat | +1.8 (28) | +1.34 (28) | +3.09 (28) | +2.62 (28) | +1.65 (28) | -4.51 (28) |
 | Large miss | -0.77 (23) | +0.27 (23) | -1.55 (23) | -2.8 (23) | +3.12 (23) | +0.45 (23) |
 | Large beat | -0.63 (26) | -0.77 (26) | -1.22 (26) | -4.63 (26) | -9.83 (26) | -16.24 (26) |
+| Exact | +0.64 (73) | +0.53 (73) | +0.24 (73) | +0.51 (73) | -5.21 (73) | -4.64 (73) |
 
 - Aligned hour · FGBS -0.53 (36), FGBL -4.03 (72), BundCFD -1.71 (131), EURUSD -0.27 (131), EURGBP +0.94 (131).
 - Miss less beat, absolute hour · -0.94 (5) / +0.91 (21) / +4.5 (28) / +1.89 (8) / — in state order.
@@ -297,6 +321,9 @@ Same timestamp as headline, fewer usable own polls. The strongest recent EURGBP 
 | Medium beat | -0.59 (34) | +0.79 (34) | +0.062 (34) | -0.88 (34) | +12.61 (34) | +15.17 (34) |
 | Large miss | -6.38 (15) | -7.97 (15) | -7.91 (15) | -7.08 (15) | -15.67 (15) | -10.23 (15) |
 | Large beat | +3.56 (20) | +0.84 (20) | +0.82 (20) | +2.16 (20) | +5.4 (20) | +8.02 (20) |
+| Exact | +0.049 (53) | +1.58 (53) | +0.62 (53) | +0.28 (53) | +1.79 (53) | +17.65 (53) |
+| Unscaled miss | +2.14 (5) | -1.56 (5) | -2.06 (5) | -2.8 (5) | -15.68 (5) | -54.4 (5) |
+| Unscaled beat | +18.53 (3) | +23.07 (3) | +22.87 (3) | +17.87 (3) | +28.87 (3) | -14.47 (3) |
 
 - Aligned hour · FGBS +0.61 (42), FGBL +3.33 (45), BundCFD +3.13 (107), EURUSD +1.75 (107), EURGBP +2.21 (107).
 - Miss less beat, absolute hour · +2.81 (7) / +1.08 (21) / +0.39 (26) / +4.56 (5) / — in state order.
@@ -318,6 +345,7 @@ The 08:15 New York clock precedes much of the futures archive. The price table u
 | Medium beat | -0.87 (10) | -0.96 (10) | -0.88 (10) | -0.64 (6) | -4.71 (9) | -7.46 (7) |
 | Large miss | +4.68 (5) | +5.76 (5) | +5.84 (5) | +7.98 (3) | +1.38 (4) | -3.58 (3) |
 | Large beat | -2.62 (22) | -3.23 (17) | -3.15 (14) | -4.18 (9) | -3.03 (17) | -2.94 (17) |
+| Exact | +1.09 (2) | -0.58 (2) | -1.09 (2) | -0.83 (2) | +4.54 (2) | +21.76 (2) |
 
 - Aligned hour · TU +2.94 (9), TY +5.09 (70), EURUSD +5.81 (199), USDJPY +10.27 (199), DX —, DXY +0.094 (16), ES +4.48 (27), SPX —, SPCFD +1.04 (199), US2CFD +2.91 (101), US10CFD +4.18 (191), DollarCFD +0.062 (98).
 - Miss less beat, absolute hour · +1.99 (7) / -3.14 (16) / -2.18 (17) / -0.42 (7) / +4.48 (2) in state order.
@@ -339,6 +367,7 @@ The rates move was substantial before minute 15. By the close the average contin
 | Medium beat | -2.69 (36) | -2.71 (36) | -2.96 (36) | -3.35 (37) | -3.77 (37) | -2.99 (37) |
 | Large miss | +4.3 (22) | +4.27 (22) | +4.32 (22) | +5.18 (22) | +3.75 (22) | +3.47 (20) |
 | Large beat | -3.2 (32) | -3.92 (32) | -3.87 (31) | -2.82 (31) | -2.42 (32) | -3.77 (32) |
+| Exact | 0 (4) | 0 (4) | +0.5 (4) | +0.12 (4) | 0 (4) | +0.17 (3) |
 
 - Aligned hour · TU +2.61 (197), TY +5.93 (199), EURUSD +6.48 (199), USDJPY +12.24 (199), DX +0.064 (191), DXY +0.09 (31), ES +6.63 (26), SPX +1.12 (198), SPCFD +1.19 (199).
 - Miss less beat, absolute hour · +1.86 (11) / +0.31 (36) / +0.041 (49) / -3.88 (13) / -8 (1) in state order.
@@ -360,6 +389,8 @@ A price surprise here came with more rates response than in manufacturing, on fa
 | Medium beat | -2.6 (5) | -1.9 (5) | -0.8 (5) | -2.2 (5) | -3.3 (5) | -8.2 (5) |
 | Large miss | +3 (2) | 0 (2) | -1 (2) | +1.5 (2) | +3.25 (2) | -0.25 (2) |
 | Large beat | -2.42 (6) | -2.25 (6) | -2 (6) | -1.75 (6) | -0.75 (6) | +0.42 (6) |
+| Unscaled miss | +9.5 (5) | +10.4 (5) | +8.7 (5) | +8.5 (5) | +4 (5) | +7.3 (5) |
+| Unscaled beat | +3.57 (7) | +2.36 (7) | +2.64 (7) | +3.29 (7) | +5.21 (7) | +9.57 (7) |
 
 - Aligned hour · TU +2.41 (39), TY +4.85 (39), EURUSD +3.43 (39), USDJPY +4.24 (39), DX +0.032 (36), DXY +0.025 (26), ES +4.34 (24), SPX +2.01 (39), SPCFD +2.02 (39).
 - Miss less beat, absolute hour · — / -2.25 (2) / +3.5 (4) / — / — in state order.
@@ -381,6 +412,9 @@ Large co-moves on a short survey history. No two-reporter signal for orders.
 | Medium beat | -7.37 (4) | -6.12 (4) | -7.25 (4) | -7.87 (4) | -8.25 (4) | -14.33 (3) |
 | Large miss | +8.25 (2) | +10.25 (2) | +10 (2) | +11.25 (2) | +9.75 (2) | -1 (1) |
 | Large beat | -4.25 (4) | -4.5 (4) | -4.63 (4) | -3.6 (5) | -6.6 (5) | -16.9 (5) |
+| Exact | -10.5 (1) | -8.5 (1) | -6.5 (1) | -8 (1) | -6.5 (1) | -4.5 (1) |
+| Unscaled miss | +9.19 (8) | +8.94 (8) | +7.56 (8) | +8.37 (8) | +6.62 (8) | +16.62 (8) |
+| Unscaled beat | +2.37 (4) | -0.25 (4) | -0.25 (4) | +0.37 (4) | +4.75 (4) | -0.38 (4) |
 
 - Aligned hour · TU +5.31 (32), TY +7.47 (32), EURUSD +9.07 (32), USDJPY +18.86 (32), DX +0.092 (29), DXY +0.093 (21), ES +4.61 (19), SPX +2 (32), SPCFD +2.1 (32).
 - Miss less beat, absolute hour · — / 0 (2) / +8.5 (1) / -9 (1) / — in state order.
@@ -402,6 +436,9 @@ A comparatively large rates response on few prints. These minutes also contain t
 | Medium beat | -1.75 (2) | -1 (2) | -2 (2) | -1 (2) | +0.75 (2) | +1.25 (2) |
 | Large miss | +3.5 (4) | +3.37 (4) | +2.87 (4) | +4.75 (4) | +2 (4) | +4.5 (3) |
 | Large beat | -10.5 (3) | -10.33 (3) | -12.17 (3) | -9.62 (4) | -8.25 (4) | -22.25 (4) |
+| Exact | -10.5 (1) | -8.5 (1) | -6.5 (1) | -8 (1) | -6.5 (1) | -4.5 (1) |
+| Unscaled miss | +9.3 (10) | +8.3 (10) | +7.45 (10) | +8.55 (10) | +7.1 (10) | +9.7 (10) |
+| Unscaled beat | -5.25 (2) | -4.25 (2) | -4.5 (2) | -6.5 (2) | +1.75 (2) | +18.25 (2) |
 
 - Aligned hour · TU +4.67 (33), TY +7.12 (33), EURUSD +3.94 (33), USDJPY +6.48 (33), DX +0.038 (30), DXY -0.021 (21), ES +5.53 (19), SPX +2.44 (33), SPCFD +2.5 (33).
 - Miss less beat, absolute hour · — / -6.17 (3) / +1.5 (3) / — / — in state order.
@@ -423,6 +460,7 @@ The cleanest immediate rates and dollar response. On the last-hike conflicts, th
 | Medium beat | -4.93 (22) | -4.34 (22) | -4.5 (22) | -4.95 (22) | -4.79 (21) | -3.74 (21) |
 | Large miss | +8.73 (22) | +8.48 (22) | +9.14 (22) | +8.23 (22) | +7.58 (20) | +7.64 (21) |
 | Large beat | -6.12 (21) | -6.12 (21) | -5.5 (21) | -4.36 (21) | -5.14 (21) | -5.11 (19) |
+| Exact | +1.75 (2) | -1.25 (2) | -3.25 (2) | -1.25 (2) | -1.5 (2) | +17 (2) |
 
 - Aligned hour · TU +5.28 (195), TY +14.5 (195), EURUSD +19.47 (201), USDJPY +26.16 (201), DX +0.15 (193), DXY +0.23 (12), ES +4.69 (26), SPX —, SPCFD +1.9 (195).
 - Miss less beat, absolute hour · +4.75 (6) / +0.41 (39) / +1.51 (44) / +3.43 (15) / — in state order.
@@ -444,6 +482,7 @@ Positive means more unemployment in the raw table. In the aligned counts, a lowe
 | Medium beat | +0.87 (31) | -0.016 (31) | -0.63 (31) | -0.52 (31) | -0.89 (31) | +1.98 (29) |
 | Large miss | -0.34 (28) | +0.11 (28) | +0.62 (28) | +1.14 (28) | +2.82 (28) | +3.29 (24) |
 | Large beat | +3.75 (6) | +3.75 (6) | +5.67 (6) | +5.42 (6) | +5.75 (6) | +2.92 (6) |
+| Exact | -0.76 (46) | -0.34 (46) | -0.21 (46) | -0.23 (46) | -0.98 (43) | -1.85 (43) |
 
 - Aligned hour · TU +2.24 (151), TY +2.09 (151), EURUSD +2.5 (154), USDJPY +5.85 (154), DX +0.031 (149), DXY +0.13 (9), ES +1.9 (20), SPX —, SPCFD +0.041 (151).
 - Miss less beat, absolute hour · +6 (9) / -3.35 (26) / -1.44 (32) / -6.78 (9) / — in state order.
@@ -465,9 +504,22 @@ Immediate sensitivity is clear. A 15-minute continuation rule sees exactly the s
 | Medium beat | -1.63 (23) | -1.54 (23) | -2.33 (23) | -2.63 (23) | -2.16 (22) | -0.38 (21) |
 | Large miss | +3.59 (34) | +3.72 (34) | +4.51 (34) | +4.71 (34) | +6.52 (33) | +5.55 (31) |
 | Large beat | -6.19 (16) | -7.81 (16) | -8.06 (16) | -7.59 (16) | -8.44 (16) | -7.17 (15) |
+| Exact | -1.14 (50) | -0.58 (50) | -0.17 (50) | +0.22 (50) | -1.99 (48) | -2.87 (48) |
 
 - Aligned hour · TU +4.49 (147), TY +8.14 (147), EURUSD +11.47 (150), USDJPY +11.57 (150), DX +0.09 (145), DXY +0.21 (8), ES +0.92 (18), SPX —, SPCFD +2.12 (146).
 - Miss less beat, absolute hour · -5.92 (6) / +0.55 (21) / -0.55 (30) / -0.12 (12) / — in state order.
 - Net follow/fade, close → next · small +1.09/-3.09 (37) → +7.19/-9.19 (35), medium -1.27/-0.73 (54) → -3.24/+1.24 (51), large -0.083/-1.92 (48) → -0.78/-1.22 (45), all -0.11/-1.89 (183) → +0.82/-2.82 (175).
 - Follow positive 79/183 by the close. On 125 matched dates the mean was -0.61 against -1.67 at the ordinary clock.
 - Prior two sessions · 58/144 aligned, 10 flat. Mean -0.26. Matched +0.85 against +1.85 on 121 dates.
+
+## Euro services
+
+Zero credible own survey pairs. These are raw changes at the shared euro flash clock, one observation per date and asset. The rows use the headline calendar. They cannot distinguish a services beat from a miss. FX in pips, German futures and CFD in 0.01 points.
+
+| Shared clock | +5 | +15 | +30 | +60 | Close | Next |
+|---|---:|---:|---:|---:|---:|---:|
+| EURUSD | +0.34 (204) | +0.41 (204) | +0.46 (204) | +0.29 (204) | +2.1 (204) | +4.86 (204) |
+| EURGBP | -0.33 (204) | +0.26 (204) | +0.18 (204) | +0.96 (204) | -4.59 (204) | -1.59 (204) |
+| FGBS | -0.19 (13) | -0.058 (26) | -0.23 (26) | 0 (53) | +2.11 (53) | +3.21 (48) |
+| FGBL | — | -0.13 (76) | -0.25 (76) | +1.29 (103) | +15.52 (98) | +24.51 (78) |
+| BundCFD | -0.13 (204) | +0.12 (204) | +0.5 (204) | +0.8 (204) | +8.57 (204) | +4.69 (195) |

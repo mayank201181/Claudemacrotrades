@@ -109,6 +109,15 @@ def returns():
     assert dates.gap.max()<=.25000001 and dates.miss_z.lt(0).all() and dates.beat_z.gt(0).all()
     for _,q in dates.groupby(['release','span','state']):
         assert pd.concat([q.miss,q.beat]).is_unique
+    v=read('C_price_windows')
+    assert not v.duplicated(['period','asset']).any()
+    assert np.allclose(v.net,v.vote*v.polarity*v.m60-v.cost,equal_nan=True)
+    assert np.allclose(v.ordinary,v.vote*v.polarity*v.c_m60-v.cost,equal_nan=True)
+    a=v[(v.asset=='TY')&(v.aligned=='disagree')]
+    assert (len(a),a.net.gt(0).sum(),a.right.gt(0).sum())==(45,17,22)
+    assert np.isclose(a.net.mean(),-78/45)
+    assert np.isclose(v[v.asset.eq('TY')].net.mean(),
+        read('reference_market').query("asset=='TY' and release=='M_prices' and reference=='commodities' and span=='all'").after_cost.item())
     assert read('clock_check').absdiff.max()<1e-6
     assert read('chart_sources').same_as_C21.all()
     print('Packet clocks, price reconciliation, matching and costs OK')
