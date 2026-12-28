@@ -1,0 +1,10 @@
+field,sessions,comparable,missing,max_abs_error,mismatches,n_episodes,inference
+yen bought,366,366,0,0.0,0,12,"deterministic comparison, episode unit"
+yen sold,366,366,0,0.0,0,12,"deterministic comparison, episode unit"
+episode starts,366,366,0,0.0,0,12,"deterministic comparison, episode unit"
+prior close,366,366,0,0.0,0,12,"deterministic comparison, episode unit"
+close,9086,9086,0,0.0,0,12,"deterministic comparison, episode unit"
+regime,9086,9086,0,0.0,0,12,"deterministic comparison, episode unit"
+line,9086,2554,6532,0.0,0,12,"deterministic comparison, episode unit"
+distance %,9086,2554,6532,0.0,0,12,"deterministic comparison, episode unit"
+distance sd,9086,2554,6532,1.5631940186722204e-13,0,12,"deterministic comparison, episode unit"

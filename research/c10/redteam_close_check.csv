@@ -1,0 +1,2 @@
+close_utc,last_tick_utc,bid,ask,minute_bid,yahoo_hourly,tick_url,minute_url,yahoo_url,use
+2026-12-16 22:00:00+00:00,2026-12-16 21:59:59.389000+00:00,162.171000,162.224000,162.171000,162.151001,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/16/21h_ticks.bi5,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/16/BID_candles_min_1.bi5,https://query1.finance.yahoo.com/v8/finance/chart/JPY=X?period1=1794906000&period2=1797465600&interval=1h,"last close cross-check, no episode inference"
