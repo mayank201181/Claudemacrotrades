@@ -18,11 +18,13 @@ first and send only what they lack to Podwise, which stays as the backup.
   then B, then firehose, markets channels first within a tier (a Saturday had 336 new videos). Sixteen at a time; the
   `--cap-minutes` clock applies, and a rerun continues. A transcript under 150 words is marked SHORT CLIP.
   A feed lists 15 uploads, which at 04:20 SGT is about five hours of Bloomberg Television. So a channel whose 15 all
-  fall inside the window is also asked for its regular videos alone (feed `UULF<id>`, no Shorts, no key), and a market
-  channel (MKT, VOL, ENERGY) past those too for Supadata's list of its videos, one credit, read down to the first one
-  an earlier day's run transcribed. That list has no times, so those items print `before <time>`: the public feed's
-  oldest. On Tuesday 22 Dec 2026 this turned 415 uploads into about 485, 38 of them Bloomberg's and CNBC's: Daybreak
-  Europe, The Pulse, The China Show and Daybreak Asia, which the 04:20 run had missed.
+  fall inside the window is also asked for its regular videos and for its Shorts apart (feeds `UULF<id>` and
+  `UUSH<id>`, no key), and where one of those is full too, for Supadata's list of that kind, one credit, read down to
+  the first one an earlier day's run transcribed. That list has no times, so those items print `before <time>`: the
+  public feed's oldest. Until 28 Dec 2026 the Shorts were not asked for and Supadata's list only for market channels:
+  on 23 and 24 Dec that lost about 70 Shorts and 40 regular videos a day (Al Jazeera, Reuters, CNA, NDTV Profit,
+  Arirang and others), so expect about 110 more a day, some 16,000 credits a month in all. Live streams come from the
+  first feed alone, so a busy channel can still lose some.
 - **Output:** `transcripts/<SGT date>/<show>__<slug>.md` per item (header, then text; podcasts carry `[h:mm:ss]`
   offsets). Each run rebuilds the SGT day's files from `state.json`: `podcast_transcripts_<date>.md` (Drive title
   `podcast_transcripts_latest`), `youtube_transcripts_<date>_pNN.md` (about 2.4 MB each, A-tier first; Drive title

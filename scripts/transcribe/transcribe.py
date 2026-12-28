@@ -20,7 +20,7 @@ YouTube: cloud addresses cannot fetch YouTube audio or captions (yt-dlp and capt
 bot check from this container, 15 Nov 2026), so YouTube goes through a transcript provider. New uploads of the
 400 channels in youtube_channels.tsv (tier|uploads_playlist|name|category, the YouTube digest's universe) come from
 YouTube's public Atom feeds (no key), which list 15 uploads: a channel that puts up more in the window is asked for its
-regular videos alone, and a market channel past even that for the provider's list (see uploads()). With env
+regular videos and its Shorts apart, and one past even that for the provider's list (see uploads()). With env
 SUPADATA_API_KEY each one is transcribed through Supadata (one credit a video). Without the key the YouTube step
 prints what it skipped.
 
@@ -453,15 +453,16 @@ def read_channels():
     return rows
 
 
-MARKET_CATS = {"MKT", "VOL", "ENERGY"}
 FEED_SIZE = 15          # entries in a YouTube feed
+# a channel's own lists of one kind: prefix of its uploads playlist, the provider's type and field, what a note calls it
+KINDS = [("UULF", "video", "videoIds", "videos"), ("UUSH", "short", "shortIds", "Shorts")]
 
 
-def channel_feed(ch, regular=False):
+def channel_feed(ch, prefix=None):
     """The newest 15 uploads of one channel from YouTube's public Atom feed (no key; reachable from the cloud, 15 Nov
-    2026). The uploads playlist UU<id> is the channel UC<id>; UULF<id> is its regular videos, without Shorts or live."""
+    2026). The uploads playlist UU<id> is the channel UC<id>; UULF<id> is its regular videos, UUSH<id> its Shorts."""
     cid = ch["playlist"][2:]
-    src = f"playlist_id=UULF{cid}" if regular else f"channel_id=UC{cid}"
+    src = f"playlist_id={prefix}{cid}" if prefix else f"channel_id=UC{cid}"
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
     root = ET.fromstring(http_get(f"https://www.youtube.com/feeds/videos.xml?{src}", timeout=30))
     out = []
@@ -478,12 +479,12 @@ def video_title(vid):
     return json.loads(http_get("https://www.youtube.com/oembed?" + q, timeout=30))["title"]
 
 
-def older_videos(ch, listed, done, api_key):
-    """Ids below the last of `listed` in the provider's list of the channel's regular videos (newest first, ids only,
+def older_videos(ch, kind, field, listed, done, api_key):
+    """Ids below the last of `listed` in the provider's list of the channel's videos of one kind (newest first, ids only,
     one credit), down to the first one that an earlier day's run transcribed: older ones were its to take."""
-    q = urllib.parse.urlencode({"id": "UC" + ch["playlist"][2:], "limit": 200, "type": "video"})
+    q = urllib.parse.urlencode({"id": "UC" + ch["playlist"][2:], "limit": 200, "type": kind})
     ids = json.loads(http_get("https://api.supadata.ai/v1/youtube/channel/videos?" + q, timeout=90,
-                              headers={"x-api-key": api_key})).get("videoIds") or []
+                              headers={"x-api-key": api_key})).get(field) or []
     known = [i for i, vid in enumerate(ids) if vid in listed]
     if not known:
         raise RuntimeError("the provider's list does not reach the public feed")
@@ -498,28 +499,29 @@ def older_videos(ch, listed, done, api_key):
 
 
 def uploads(ch, since, done, api_key):
-    """([(id, title, published, before)], problem) for one channel. The feed's 15 uploads are a few hours of a news
-    channel at the 04:20 run, so a full feed is followed by the regular videos alone (Shorts crowd the first list) and,
-    for a market channel past those too (Bloomberg puts up 30 to 70 on a weekday), by the provider's list. That one
-    gives no times: `before` marks a video known only to be older than the feed's last."""
+    """([(id, title, published, before)], problems) for one channel. The feed's 15 uploads are a few hours of a news
+    channel at the 04:20 run, so a full feed is followed by the regular videos and the Shorts each on their own, and one
+    of those that is full too (Bloomberg puts up 30 to 70 videos on a weekday, Al Jazeera 30 Shorts) by the provider's
+    list. That one gives no times: `before` marks a video known only to be older than the feed's last. Live streams come
+    from the first feed alone."""
     def full(feed):
         return len(feed) >= FEED_SIZE and min(when for *_, when in feed) > since
 
     feed = channel_feed(ch)
     rows = {vid: (vid, title, when, False) for vid, title, when in feed}
-    problem = None
-    try:
-        if full(feed):
-            regular = channel_feed(ch, regular=True)
-            rows.update({vid: (vid, title, when, False) for vid, title, when in regular})
-            if full(regular) and ch["cat"] in MARKET_CATS and api_key:
-                last = min(when for *_, when in regular)
-                for vid in older_videos(ch, {vid for vid, *_ in regular}, done, api_key):
+    problems = []
+    for prefix, kind, field, label in KINDS if full(feed) else []:
+        try:
+            own = channel_feed(ch, prefix)
+            rows.update({vid: (vid, title, when, False) for vid, title, when in own})
+            if full(own) and api_key:
+                last = min(when for *_, when in own)
+                for vid in older_videos(ch, kind, field, {vid for vid, *_ in own}, done, api_key):
                     title = _safe(video_title, vid)
                     rows.setdefault(vid, (vid, "untitled" if isinstance(title, Exception) else title, last, True))
-    except Exception as e:  # noqa: BLE001
-        problem = f"{ch['name']}: older uploads not listed ({str(e)[:90]})"
-    return list(rows.values()), problem
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"{ch['name']}: older {label} not listed ({str(e)[:90]})")
+    return list(rows.values()), problems
 
 
 def discover_youtube(hours, state):
@@ -534,9 +536,8 @@ def discover_youtube(hours, state):
         if isinstance(res, Exception):
             problems.append(f"{ch['name']}: {str(res)[:60]}")
             continue
-        rows, problem = res
-        if problem:
-            problems.append(problem)
+        rows, missed = res
+        problems += missed
         for vid, title, when, before in rows:
             if not since <= when <= now or f"yt:{vid}" in state["done"]:
                 continue
