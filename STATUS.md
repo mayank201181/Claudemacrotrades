@@ -2343,6 +2343,11 @@ a compliance view). Details in `docs/history.md`.
     cuts D, share winners after a strong-dollar December C, nothing flagged as a trade. C45 (output #1129) leans for the
     European and Asian data of 30 Dec to 8 Jan: none today; rerun after Spain (30 Dec) and Germany (5 Jan). Logged (latest.json,
     leans_log.csv, Studies tab). 77% of the weekly Codex limit left at 10:37 SGT.
+    28 Dec, scope checked, one item recounted from Treasury data: D14 (twelve topics, prompt PR #1215, output draft PR #1216) and
+    D14b strict test (prompt #1221, output #1224): two-year yields after the Christmas auction D, currencies near one-year lows
+    at year-end B but smaller than dealing costs, Fed minutes after a hike C (no follow-through after the first half hour).
+    Nothing flagged as a trade. Logged (latest.json, Studies tab). 92% of the weekly Codex limit left at 10:20 SGT.
+    Open: rerun C45 after Spain (30 Dec) and Germany (5 Jan); Chicago (30 Dec) and Dallas (28 Dec) into the ISM lean.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
