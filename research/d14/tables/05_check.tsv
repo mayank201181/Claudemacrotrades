@@ -1,0 +1,14 @@
+Current VIX, VVIX and SKEW tests	done	05_current verifies 22–24 Dec closes and thresholds. 23 Dec alone hit all three, 24 Dec met two. Christmas closed.
+Coverage, missing stretches and date freeze	done	NYSE calendar and releases checked before outcomes. Two unfilled index dates invalidate 252 sessions each, neither can hide a triple. Event, signal and release digests checked.
+Three conditions singly and jointly	done	Inclusive and exclusive singles, all pairs, triple and wider versions in 05_summary. One strict observation, no mature strict path.
+S&P 500 drawdown over 5 and 10 sessions	done	05_paths includes worst peak-to-trough and worst close from entry. Daily closes only.
+VIX over 5 and 10 sessions	done	Starting, end, highest close, percentage and point change on each complete path.
+Realised versus implied, both horizons	done	Trading-day RV against VIX and calendar-day RV against VIX9D–VIX total variance interpolation from 2011. Matched sample counts.
+Holiday weeks apart	done	Weeks with a full XNYS closure, other weeks, and holiday by calendar interaction at both horizons. Two Christmas episodes account for all five large holiday drawdowns after A.
+Scheduled shocks within ten days apart	done	CPI, payrolls, scheduled FOMC and minutes within 1–10 calendar days. Separate definition excluding minutes. Actual release dates approximate prior schedules.
+One-month 95 put, call spread and nothing	done	Model marks at +5, +10 and synthetic expiry. 100/105 call spread, flat alternative, model sensitivity and a 23–24 Dec SPY proxy check. No executable historical chain.
+Year-turn splits and forward windows	done	05_clock, 05_turns, 05_expiry_paths, 05_formation_legs and shared 05_formation_turns. Options keep original strikes.
+C12 pre-event split	done	Prior SPX and VIX state, yield and TFF slices in 05_splits and matched risk metrics in 05_risk_states. Missing disclosures excluded.
+Five nearest past states	done	05_nearest and 05_risk_nearest with both 22 and 23 Dec states, including all-day context matches. No prior triple, thinner groups show all available.
+Comparable bases, counts and THIN cases	done	05_summary pairs each statistic with comparable dates and gives thin dates and nominal independent binomial counts. Clustered paths limit inference.
+Chart	done	t05.png compares peak-to-trough losses through +5 and +10 closes versus each group's eligible base.

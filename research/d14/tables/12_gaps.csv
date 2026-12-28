@@ -1,0 +1,419 @@
+asset,start,end,months,reason
+EXTRA_BTP,1990-01,2010-02,242,no monthly row
+EXTRA_BTP,2010-03,2011-01,11,short history
+EXTRA_BTP,2011-06,2011-06,1,endpoint stale
+EXTRA_BTP,2011-07,2011-10,4,no monthly row
+EXTRA_BTP,2011-11,2011-11,1,endpoint stale
+EXTRA_BTP,2011-12,2012-01,2,no monthly row
+EXTRA_BTP,2012-02,2012-03,2,endpoint stale
+EXTRA_BTP,2012-04,2012-04,1,no monthly row
+EXTRA_BTP,2012-05,2012-05,1,blank in year
+EXTRA_BTP,2012-06,2012-07,2,no monthly row
+EXTRA_BTP,2012-08,2012-09,2,endpoint stale
+EXTRA_BTP,2012-10,2013-07,10,no monthly row
+EXTRA_BTP,2013-08,2013-08,1,blank close
+EXTRA_BTP,2013-09,2015-01,17,blank in year
+EXTRA_BTP,2015-02,2015-02,1,blank close
+EXTRA_BTP,2015-03,2016-02,12,blank in year
+EXTRA_BTP,2017-05,2018-11,19,blank in year
+EXTRA_BTP,2018-12,2018-12,1,blank close
+EXTRA_BTP,2019-01,2019-03,3,blank in year
+EXTRA_BTP,2019-04,2019-04,1,blank close
+EXTRA_BTP,2019-05,2020-05,13,blank in year
+EXTRA_BTP,2020-06,2020-07,2,blank close
+EXTRA_BTP,2020-08,2020-08,1,endpoint stale
+EXTRA_BTP,2020-09,2020-09,1,no monthly row
+EXTRA_BTP,2020-10,2020-10,1,blank close
+EXTRA_BTP,2020-11,2020-11,1,no monthly row
+EXTRA_BTP,2020-12,2020-12,1,blank in year
+EXTRA_BTP,2021-01,2021-01,1,blank close
+EXTRA_BTP,2021-02,2021-02,1,endpoint stale
+EXTRA_BTP,2021-03,2021-03,1,blank close
+EXTRA_BTP,2021-04,2021-05,2,endpoint stale
+EXTRA_BTP,2021-06,2021-06,1,blank close
+EXTRA_BTP,2021-07,2021-09,3,endpoint stale
+EXTRA_BTP,2021-10,2021-11,2,no monthly row
+EXTRA_BTP,2021-12,2021-12,1,blank in year
+EXTRA_BTP,2022-01,2022-01,1,endpoint stale
+EXTRA_BTP,2022-02,2022-02,1,no monthly row
+EXTRA_BTP,2022-03,2022-04,2,blank close
+EXTRA_BTP,2022-05,2022-05,1,no monthly row
+EXTRA_BTP,2022-06,2022-06,1,blank close
+EXTRA_BTP,2022-07,2022-07,1,endpoint stale
+EXTRA_BTP,2022-08,2023-07,12,blank in year
+EXTRA_BUND,1990-01,2011-10,262,no monthly row
+EXTRA_BUND,2011-11,2011-11,1,endpoint stale
+EXTRA_BUND,2011-12,2012-01,2,no monthly row
+EXTRA_BUND,2012-02,2012-03,2,endpoint stale
+EXTRA_BUND,2012-04,2012-04,1,no monthly row
+EXTRA_BUND,2012-05,2012-05,1,short history
+EXTRA_BUND,2012-06,2013-05,12,no monthly row
+EXTRA_BUND,2013-06,2013-08,3,blank close
+EXTRA_BUND,2013-09,2014-04,8,short history
+EXTRA_BUND,2014-05,2014-06,2,blank in year
+EXTRA_BUND,2014-07,2014-07,1,blank close
+EXTRA_BUND,2014-08,2015-09,14,blank in year
+EXTRA_BUND,2015-10,2015-10,1,blank close
+EXTRA_BUND,2015-11,2016-09,11,blank in year
+EXTRA_BUND,2016-11,2019-09,35,blank in year
+EXTRA_BUND,2019-10,2020-05,8,year span outside 320–400d
+EXTRA_BUND,2020-06,2020-06,1,blank close
+EXTRA_BUND,2020-07,2020-07,1,endpoint stale
+EXTRA_BUND,2020-08,2020-08,1,no monthly row
+EXTRA_BUND,2020-09,2020-09,1,blank close
+EXTRA_BUND,2020-10,2020-10,1,endpoint stale
+EXTRA_BUND,2020-11,2020-11,1,no monthly row
+EXTRA_BUND,2020-12,2020-12,1,blank in year
+EXTRA_BUND,2021-01,2021-01,1,no monthly row
+EXTRA_BUND,2021-02,2021-04,3,endpoint stale
+EXTRA_BUND,2021-05,2021-05,1,no monthly row
+EXTRA_BUND,2021-06,2021-06,1,blank close
+EXTRA_BUND,2021-07,2021-08,2,endpoint stale
+EXTRA_BUND,2021-09,2021-11,3,no monthly row
+EXTRA_BUND,2021-12,2021-12,1,blank in year
+EXTRA_BUND,2022-01,2022-02,2,no monthly row
+EXTRA_BUND,2022-03,2022-03,1,blank close
+EXTRA_BUND,2022-04,2022-04,1,endpoint stale
+EXTRA_BUND,2022-05,2022-05,1,no monthly row
+EXTRA_BUND,2022-06,2022-06,1,blank close
+EXTRA_BUND,2022-07,2022-07,1,endpoint stale
+EXTRA_BUND,2022-08,2023-07,12,blank in year
+EXTRA_CAD10,1990-01,1993-04,40,no monthly row
+EXTRA_CAD10,1993-05,1994-04,12,short history
+EXTRA_CAD10,2000-07,2000-07,1,blank close
+EXTRA_CAD10,2000-08,2001-07,12,blank in year
+EXTRA_CAD10,2015-03,2015-03,1,endpoint stale
+EXTRA_CAD10,2015-04,2018-09,42,no monthly row
+EXTRA_CAD10,2018-10,2018-10,1,gap over 14d
+EXTRA_CAD10,2018-11,2019-01,3,endpoint stale
+EXTRA_CAD10,2019-02,2019-07,6,gap over 14d
+EXTRA_CAD10,2019-08,2019-10,3,blank in year
+EXTRA_CAD10,2019-11,2019-12,2,endpoint stale
+EXTRA_CAD10,2020-01,2020-01,1,blank in year
+EXTRA_CAD10,2020-02,2020-02,1,blank close
+EXTRA_CAD10,2020-03,2020-04,2,blank in year
+EXTRA_CAD10,2020-05,2020-05,1,blank close
+EXTRA_CAD10,2020-06,2020-07,2,blank in year
+EXTRA_CAD10,2020-08,2020-08,1,blank close
+EXTRA_CAD10,2020-09,2020-10,2,blank in year
+EXTRA_CAD10,2020-11,2020-11,1,blank close
+EXTRA_CAD10,2020-12,2021-01,2,blank in year
+EXTRA_CAD10,2021-02,2021-02,1,blank close
+EXTRA_CAD10,2021-03,2021-04,2,blank in year
+EXTRA_CAD10,2021-05,2021-05,1,blank close
+EXTRA_CAD10,2021-06,2021-07,2,blank in year
+EXTRA_CAD10,2021-08,2021-08,1,blank close
+EXTRA_CAD10,2021-09,2021-10,2,blank in year
+EXTRA_CAD10,2021-11,2021-11,1,blank close
+EXTRA_CAD10,2021-12,2023-01,14,blank in year
+EXTRA_CAD10,2023-02,2023-02,1,blank close
+EXTRA_CAD10,2023-03,2023-04,2,blank in year
+EXTRA_CAD10,2023-05,2023-06,2,blank close
+EXTRA_CAD10,2023-07,2023-12,6,blank in year
+EXTRA_GILT,2012-12,2012-12,1,endpoint stale
+EXTRA_GILT,2013-01,2014-07,19,no monthly row
+EXTRA_GILT,2014-08,2014-08,1,gap over 14d
+EXTRA_GILT,2014-09,2023-05,105,no monthly row
+EXTRA_GILT,2023-06,2023-12,7,gap over 14d
+EXTRA_JGB,1990-01,2001-11,143,no monthly row
+EXTRA_JGB,2001-12,2002-11,12,short history
+EXTRA_JGB,2021-09,2021-09,1,endpoint stale
+EXTRA_JGB,2021-10,2021-10,1,no monthly row
+EXTRA_JGB,2021-11,2022-04,6,gap over 14d
+EXTRA_JGB,2022-05,2022-05,1,endpoint stale
+EXTRA_JGB,2022-06,2023-05,12,gap over 14d
+EXTRA_JGB,2023-06,2023-09,4,year span outside 320–400d
+EXTRA_KR3,1990-01,2014-02,290,no monthly row
+EXTRA_KR3,2014-03,2014-09,7,short history
+EXTRA_KR3,2014-10,2014-10,1,endpoint stale
+EXTRA_KR3,2014-11,2014-11,1,no monthly row
+EXTRA_KR3,2014-12,2015-06,7,short history
+EXTRA_KR3,2015-07,2016-01,7,gap over 14d
+EXTRA_KR3,2017-05,2017-07,3,gap over 14d
+EXTRA_KR3,2017-08,2017-08,1,endpoint stale
+EXTRA_KR3,2017-09,2018-09,13,gap over 14d
+EXTRA_KR3,2019-05,2019-06,2,year span outside 320–400d
+EXTRA_KR3,2019-07,2019-07,1,endpoint stale
+EXTRA_KR3,2019-08,2020-05,10,gap over 14d
+EXTRA_KR3,2020-06,2020-06,1,endpoint stale
+EXTRA_KR3,2020-07,2020-07,1,no monthly row
+EXTRA_KR3,2020-08,2020-08,1,endpoint stale
+EXTRA_KR3,2020-09,2021-03,7,gap over 14d
+EXTRA_KR3,2021-04,2021-04,1,endpoint stale
+EXTRA_KR3,2021-05,2021-06,2,gap over 14d
+EXTRA_KR3,2021-07,2021-07,1,no monthly row
+EXTRA_KR3,2021-08,2021-08,1,gap over 14d
+EXTRA_KR3,2021-09,2021-09,1,endpoint stale
+EXTRA_KR3,2021-10,2023-06,21,gap over 14d
+HOME_BRL,1990-01,1994-12,60,no monthly row
+HOME_BRL,1995-01,1995-11,11,short history
+HOME_BRL,1995-12,1995-12,1,blank close
+HOME_BRL,1996-01,1997-02,14,blank in year
+HOME_CNY,1990-11,1991-03,5,blank in year
+HOME_CNY,1991-04,1991-04,1,blank close
+HOME_CNY,1991-05,1991-08,4,blank in year
+HOME_CNY,1991-09,1991-09,1,blank close
+HOME_CNY,1991-10,1992-09,12,blank in year
+HOME_CNY,1992-10,1992-10,1,blank close
+HOME_CNY,1992-11,1993-03,5,blank in year
+HOME_CNY,1993-04,1993-04,1,blank close
+HOME_CNY,1993-05,1995-03,23,blank in year
+HOME_CNY,1997-09,1998-08,12,blank in year
+HOME_EUR,1990-01,1998-12,108,no monthly row
+HOME_EUR,1999-01,1999-11,11,short history
+HOME_HKD,1992-04,1993-03,12,blank in year
+HOME_IDR,1990-01,1998-12,108,no monthly row
+HOME_IDR,1999-01,1999-11,11,short history
+HOME_INR,1990-12,1992-07,20,blank in year
+HOME_INR,1992-08,1992-08,1,blank close
+HOME_INR,1992-09,1994-03,19,blank in year
+HOME_KRW,1990-01,1994-04,52,blank in year
+HOME_KRW,1997-11,1999-02,16,blank in year
+HOME_MXN,1990-01,1993-10,46,no monthly row
+HOME_MXN,1993-11,1993-11,1,short history
+HOME_MXN,1993-12,1993-12,1,blank close
+HOME_MXN,1994-01,1994-10,10,short history
+HOME_MXN,1994-11,1995-04,6,blank in year
+HOME_MYR,1992-04,1993-03,12,blank in year
+HOME_PHP,1990-01,1998-12,108,no monthly row
+HOME_PHP,1999-01,1999-11,11,short history
+HOME_SGD,1992-04,1993-03,12,blank in year
+HOME_THB,1990-01,1991-02,14,blank in year
+HOME_THB,1991-03,1991-03,1,blank close
+HOME_THB,1991-04,1991-11,8,blank in year
+HOME_THB,1991-12,1991-12,1,blank close
+HOME_THB,1992-01,1994-07,31,blank in year
+HOME_THB,1994-09,1995-08,12,blank in year
+HOME_TWD,1990-01,1990-08,8,blank in year
+HOME_TWD,1990-09,1990-10,2,blank close
+HOME_TWD,1990-11,1990-11,1,blank in year
+HOME_TWD,1990-12,1991-03,4,blank close
+HOME_TWD,1991-04,1991-09,6,blank in year
+HOME_TWD,1991-10,1991-10,1,blank close
+HOME_TWD,1991-11,1993-08,22,blank in year
+HOME_TWD,1993-09,1993-09,1,blank close
+HOME_TWD,1993-10,1995-01,16,blank in year
+HOME_TWD,2001-09,2002-08,12,blank in year
+HOME_TWD,2007-09,2008-10,14,blank in year
+HOME_TWD,2014-12,2015-11,12,blank in year
+HOME_TWD,2017-01,2017-12,12,blank in year
+HOME_TWD,2018-12,2020-01,14,blank in year
+HOME_TWD,2020-11,2021-12,14,blank in year
+HOME_ZAR,1990-04,1991-03,12,blank in year
+HOME_ZAR,1991-12,1994-03,28,blank in year
+LEGACY_BZ=F,1990-01,1990-07,7,short history
+LEGACY_CC=F,1993-06,1994-05,12,blank in year
+LEGACY_CL=F,1990-01,1990-09,9,no monthly row
+LEGACY_CL=F,1990-10,1991-09,12,short history
+LEGACY_CL=F,2006-11,2008-06,20,blank in year
+LEGACY_CT=F,1990-01,2007-01,205,no monthly row
+LEGACY_CT=F,2007-02,2008-01,12,short history
+LEGACY_HG=F,1990-01,1995-08,68,no monthly row
+LEGACY_HG=F,1995-09,1996-08,12,short history
+LEGACY_KC=F,1990-01,2007-01,205,no monthly row
+LEGACY_KC=F,2007-02,2008-01,12,short history
+LEGACY_NG=F,1990-01,1990-06,6,no monthly row
+LEGACY_NG=F,1990-07,1991-06,12,short history
+LEGACY_PL=F,2002-08,2003-07,12,blank in year
+LEGACY_SB=F,1993-06,1993-11,6,blank in year
+LEGACY_SB=F,1993-12,1993-12,1,blank close
+LEGACY_SB=F,1994-01,1995-03,15,blank in year
+LEGACY_SI=F,1993-07,1994-07,13,blank in year
+LEGACY_SI=F,2009-04,2010-01,10,blank in year
+LEGACY_SI=F,2010-02,2010-12,11,year span outside 320–400d
+LEGACY_ZB=F,1999-12,2000-12,13,blank in year
+LEGACY_ZF=F,1990-01,1990-04,4,short history
+LEGACY_ZF=F,2000-10,2001-09,12,blank in year
+LEGACY_ZM=F,1993-02,1994-01,12,blank in year
+LEGACY_ZM=F,2008-09,2008-10,2,blank close
+LEGACY_ZM=F,2008-11,2010-12,26,blank in year
+LEGACY_ZN=F,2000-08,2001-07,12,blank in year
+LEGACY_ZT=F,1990-01,2000-02,122,no monthly row
+LEGACY_ZT=F,2000-03,2001-02,12,short history
+LIVE_000001.SS,1990-01,1997-06,90,no monthly row
+LIVE_000001.SS,1997-07,1997-12,6,short history
+LIVE_000001.SS,1998-01,1998-01,1,endpoint stale
+LIVE_000001.SS,1998-02,1998-06,5,short history
+LIVE_000001.SS,1998-07,1999-01,7,gap over 14d
+LIVE_000001.SS,1999-02,1999-02,1,endpoint stale
+LIVE_000001.SS,1999-03,1999-03,1,gap over 14d
+LIVE_000001.SS,1999-04,2000-03,12,blank in year
+LIVE_000001.SS,2000-04,2000-11,8,gap over 14d
+LIVE_000001.SS,2000-12,2000-12,1,blank in year
+LIVE_000001.SS,2001-01,2001-01,1,endpoint stale
+LIVE_000001.SS,2001-02,2001-12,11,blank in year
+LIVE_000001.SS,2002-01,2003-02,14,gap over 14d
+LIVE_000001.SS,2003-03,2004-02,12,blank in year
+LIVE_000001.SS,2009-01,2009-01,1,endpoint stale
+LIVE_000001.SS,2010-12,2011-11,12,blank in year
+LIVE_000001.SS,2014-12,2015-12,13,blank in year
+LIVE_000001.SS,2020-01,2020-01,1,endpoint stale
+LIVE_BTC-USD,1990-01,2014-08,296,no monthly row
+LIVE_BTC-USD,2014-09,2015-08,12,short history
+LIVE_BZ=F,2011-01,2011-10,10,blank in year
+LIVE_BZ=F,2011-11,2011-11,1,blank close
+LIVE_BZ=F,2011-12,2015-01,38,blank in year
+LIVE_CT=F,2015-05,2016-04,12,blank in year
+LIVE_GC=F,2018-01,2018-12,12,blank in year
+LIVE_HG=F,2018-01,2018-12,12,blank in year
+LIVE_HO=F,2013-03,2013-03,1,blank close
+LIVE_HO=F,2013-04,2014-02,11,blank in year
+LIVE_KC=F,2011-01,2011-12,12,blank in year
+LIVE_KC=F,2014-09,2015-08,12,blank in year
+LIVE_PL=F,2016-05,2017-05,13,blank in year
+LIVE_PL=F,2018-01,2018-12,12,blank in year
+LIVE_SB=F,2011-01,2011-12,12,blank in year
+LIVE_SI=F,2018-01,2018-12,12,blank in year
+LIVE_ZB=F,2014-03,2015-02,12,blank in year
+LIVE_ZB=F,2016-12,2017-11,12,blank in year
+LIVE_ZC=F,2018-12,2019-11,12,blank in year
+LIVE_ZN=F,2014-03,2015-02,12,blank in year
+LIVE_ZN=F,2016-12,2017-11,12,blank in year
+LIVE_^AXJO,1990-01,1992-10,34,no monthly row
+LIVE_^AXJO,1992-11,1993-10,12,short history
+LIVE_^AXJO,2000-04,2001-03,12,blank in year
+LIVE_^AXJO,2001-10,2002-09,12,blank in year
+LIVE_^AXJO,2006-11,2007-10,12,blank in year
+LIVE_^AXJO,2010-06,2011-05,12,blank in year
+LIVE_^AXJO,2011-10,2013-03,18,blank in year
+LIVE_^AXJO,2014-02,2015-01,12,blank in year
+LIVE_^AXJO,2017-09,2018-08,12,blank in year
+LIVE_^AXJO,2019-10,2020-08,11,blank in year
+LIVE_^BVSP,1990-01,1993-03,39,no monthly row
+LIVE_^BVSP,1993-04,1994-02,11,short history
+LIVE_^BVSP,1994-03,1994-03,1,blank close
+LIVE_^BVSP,1994-04,2000-03,72,blank in year
+LIVE_^BVSP,2001-09,2002-08,12,blank in year
+LIVE_^BVSP,2012-01,2012-12,12,blank in year
+LIVE_^DJI,1990-01,1991-12,24,no monthly row
+LIVE_^DJI,1992-01,1992-11,11,short history
+LIVE_^FCHI,1990-01,1990-02,2,no monthly row
+LIVE_^FCHI,1990-03,1991-01,11,short history
+LIVE_^FCHI,1991-02,1994-09,44,blank in year
+LIVE_^FCHI,1994-10,1994-10,1,blank close
+LIVE_^FCHI,1994-11,2000-09,71,blank in year
+LIVE_^FCHI,2012-01,2012-11,11,blank in year
+LIVE_^FTSE,1991-07,1992-06,12,blank in year
+LIVE_^FTSE,1992-11,1993-10,12,blank in year
+LIVE_^FTSE,1998-12,1998-12,1,blank close
+LIVE_^FTSE,1999-01,1999-11,11,blank in year
+LIVE_^FTSE,2020-12,2021-11,12,blank in year
+LIVE_^GDAXI,1990-01,1993-04,40,blank in year
+LIVE_^GDAXI,1993-05,1993-05,1,blank close
+LIVE_^GDAXI,1993-06,2000-04,83,blank in year
+LIVE_^GDAXI,2000-10,2001-08,11,blank in year
+LIVE_^GSPTSE,1993-12,1994-11,12,blank in year
+LIVE_^HSI,1991-02,1992-01,12,blank in year
+LIVE_^HSI,1993-10,1994-09,12,blank in year
+LIVE_^HSI,1997-02,1998-01,12,blank in year
+LIVE_^HSI,2011-12,2011-12,1,blank close
+LIVE_^HSI,2012-01,2012-12,12,blank in year
+LIVE_^JKSE,1990-01,1990-03,3,no monthly row
+LIVE_^JKSE,1990-04,1990-04,1,blank close
+LIVE_^JKSE,1990-05,1991-03,11,short history
+LIVE_^JKSE,1991-04,1991-11,8,blank in year
+LIVE_^JKSE,1991-12,1991-12,1,blank close
+LIVE_^JKSE,1992-01,1994-02,26,blank in year
+LIVE_^JKSE,1994-03,1994-03,1,blank close
+LIVE_^JKSE,1994-04,1994-11,8,blank in year
+LIVE_^JKSE,1994-12,1994-12,1,blank close
+LIVE_^JKSE,1995-01,1995-02,2,blank in year
+LIVE_^JKSE,1995-03,1995-03,1,blank close
+LIVE_^JKSE,1995-04,1995-04,1,blank in year
+LIVE_^JKSE,1995-05,1995-05,1,blank close
+LIVE_^JKSE,1995-06,1995-11,6,blank in year
+LIVE_^JKSE,1995-12,1995-12,1,blank close
+LIVE_^JKSE,1996-01,1996-02,2,blank in year
+LIVE_^JKSE,1996-03,1996-03,1,blank close
+LIVE_^JKSE,1996-04,1996-11,8,blank in year
+LIVE_^JKSE,1996-12,1996-12,1,blank close
+LIVE_^JKSE,1997-01,1997-02,2,blank in year
+LIVE_^JKSE,1997-03,1997-03,1,blank close
+LIVE_^JKSE,1997-04,1997-10,7,blank in year
+LIVE_^JKSE,1997-11,1997-11,1,blank close
+LIVE_^JKSE,1997-12,1997-12,1,blank in year
+LIVE_^JKSE,1998-01,1998-01,1,blank close
+LIVE_^JKSE,1998-02,1998-02,1,blank in year
+LIVE_^JKSE,1998-03,1998-03,1,blank close
+LIVE_^JKSE,1998-04,1999-02,11,blank in year
+LIVE_^JKSE,1999-03,1999-03,1,blank close
+LIVE_^JKSE,1999-04,2000-01,10,blank in year
+LIVE_^JKSE,2000-02,2000-03,2,blank close
+LIVE_^JKSE,2000-04,2000-11,8,blank in year
+LIVE_^JKSE,2000-12,2000-12,1,blank close
+LIVE_^JKSE,2001-01,2002-12,24,blank in year
+LIVE_^JKSE,2003-11,2003-11,1,endpoint stale
+LIVE_^JKSE,2017-06,2017-06,1,endpoint stale
+LIVE_^KS11,1990-01,1996-11,83,no monthly row
+LIVE_^KS11,1996-12,1997-11,12,short history
+LIVE_^KS11,1998-06,1999-05,12,blank in year
+LIVE_^KS11,2011-10,2012-09,12,blank in year
+LIVE_^N225,1990-01,1990-03,3,blank in year
+LIVE_^N225,1990-04,1990-04,1,blank close
+LIVE_^N225,1990-05,1990-11,7,blank in year
+LIVE_^N225,1990-12,1990-12,1,blank close
+LIVE_^N225,1991-01,1991-11,11,blank in year
+LIVE_^N225,1991-12,1991-12,1,blank close
+LIVE_^N225,1992-01,1992-11,11,blank in year
+LIVE_^N225,1992-12,1992-12,1,blank close
+LIVE_^N225,1993-01,1993-11,11,blank in year
+LIVE_^N225,1993-12,1993-12,1,blank close
+LIVE_^N225,1994-01,1994-03,3,blank in year
+LIVE_^N225,1994-04,1994-04,1,blank close
+LIVE_^N225,1994-05,1996-11,31,blank in year
+LIVE_^N225,1996-12,1996-12,1,blank close
+LIVE_^N225,1997-01,1997-12,12,blank in year
+LIVE_^NSEI,1990-01,2007-08,212,no monthly row
+LIVE_^NSEI,2007-09,2008-08,12,short history
+LIVE_^NSEI,2010-02,2011-01,12,blank in year
+LIVE_^NSEI,2011-05,2011-05,1,blank close
+LIVE_^NSEI,2011-06,2015-01,44,blank in year
+LIVE_^NSEI,2015-02,2015-02,1,blank close
+LIVE_^NSEI,2015-03,2017-07,29,blank in year
+LIVE_^NSEI,2018-01,2020-09,33,blank in year
+LIVE_^NSEI,2020-11,2021-10,12,blank in year
+LIVE_^SSMI,1990-01,1990-10,10,no monthly row
+LIVE_^SSMI,1990-11,1991-10,12,short history
+LIVE_^SSMI,1992-09,1993-11,15,blank in year
+LIVE_^SSMI,1994-12,1994-12,1,blank close
+LIVE_^SSMI,1995-01,1995-11,11,blank in year
+LIVE_^SSMI,1995-12,1995-12,1,blank close
+LIVE_^SSMI,1996-01,1996-11,11,blank in year
+LIVE_^SSMI,1999-11,2000-12,14,blank in year
+LIVE_^SSMI,2001-09,2002-08,12,blank in year
+LIVE_^SSMI,2021-01,2021-04,4,blank in year
+LIVE_^SSMI,2021-05,2021-05,1,blank close
+LIVE_^SSMI,2021-06,2022-05,12,blank in year
+LIVE_^SSMI,2024-02,2025-01,12,blank in year
+LIVE_^STI,1990-01,1990-11,11,blank in year
+LIVE_^STI,1990-12,1990-12,1,blank close
+LIVE_^STI,1991-01,1993-11,35,blank in year
+LIVE_^STI,1994-02,1995-01,12,blank in year
+LIVE_^STI,1996-04,1998-11,32,blank in year
+LIVE_^STI,2005-12,2005-12,1,blank close
+LIVE_^STI,2006-01,2006-11,11,blank in year
+LIVE_^STI,2008-02,2013-06,65,blank in year
+LIVE_^STI,2014-12,2015-12,13,blank in year
+LIVE_^STOXX50E,1990-01,2007-02,206,no monthly row
+LIVE_^STOXX50E,2007-03,2008-03,13,short history
+LIVE_^STOXX50E,2008-04,2010-08,29,blank in year
+LIVE_^STOXX50E,2011-05,2011-05,1,blank close
+LIVE_^STOXX50E,2011-06,2013-01,20,blank in year
+LIVE_^STOXX50E,2013-09,2015-12,28,blank in year
+LIVE_^TWII,1990-01,1997-06,90,no monthly row
+LIVE_^TWII,1997-07,1997-07,1,short history
+LIVE_^TWII,1997-08,1997-08,1,blank close
+LIVE_^TWII,1997-09,1997-09,1,short history
+LIVE_^TWII,1997-10,1997-10,1,blank close
+LIVE_^TWII,1997-11,1997-12,2,short history
+LIVE_^TWII,1998-01,1998-01,1,endpoint stale
+LIVE_^TWII,1998-02,1998-06,5,short history
+LIVE_^TWII,1998-07,1999-11,17,blank in year
+LIVE_^TWII,1999-12,1999-12,1,blank close
+LIVE_^TWII,2000-01,2002-08,32,blank in year
+LIVE_^TWII,2005-05,2006-04,12,blank in year
+LIVE_^TWII,2009-01,2009-01,1,endpoint stale
+LIVE_^TWII,2012-01,2012-12,12,blank in year
+LIVE_^TWII,2016-01,2016-01,1,blank close
+LIVE_^TWII,2016-02,2018-05,28,blank in year
+LIVE_^TWII,2025-01,2025-01,1,endpoint stale

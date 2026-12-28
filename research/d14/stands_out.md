@@ -1,15 +1,17 @@
 # D14 · 28 December 2026
 
-- **[Treasury](topics/09.md) · THIN.** All 13 post-Christmas two-year sales stopped above the prior close versus 160/287. Only 8/12 cleared above the estimated pre-bid yield versus 161/274. No verified when-issued marks.
-- **[Claims](topics/01.md) · THIN.** A full week of Connecticut intake at risk is 2.4–6.1k versus 2.7–3.2k for Maine and Maryland together over five turns. The median absolute miss was 9k in 1,036 reports. Federal estimates could erase the effect.
-- **[Fed minutes](topics/08.md) · THIN.** TU kept the first half-hour sign to the next 15:00 in 6/6 December hikes versus 93/142 overall. All six were January releases. Independent-draw chance 7.9%.
-- **[The chip bill](topics/02.md) · THIN.** SOX moved less on the first reopening than on the notice in 6/8 pairs against 50.8% on matched dates. None was an export control.
-- **[Chinese farm pledges](topics/03.md) · THIN.** Monday soybean gaps were positive 7/7 against 214/423, then open-to-close gains fell to 3/7 against 188/423. Some news clocks are inferred.
+- **[Treasury](topics/09.md) · THIN.** The $69bn two-year closes at 11:30 NY today. All 13 post-Christmas stops exceeded the prior close versus 160/287. Only 8/12 exceeded estimated pre-bid yield versus 161/274. No verified WI.
+- **[Claims](topics/01.md) · THIN.** A full week of Connecticut intake is 2.4–6.1k versus 2.7–3.2k for Maine and Maryland combined over five turns. The median absolute miss was 9k in 1,036 reports. Federal estimates could erase the effect.
 - **[Korea](topics/10.md).** Domestic yields fell on 11/12 holds dropping tightening guidance versus 149/249. The reported Korean change compares an annual plan with a meeting statement, a different comparison.
-- **[Yuan](topics/07.md).** The next three fixings averaged above estimate after 15/15 highs in 2026 and 35/35 comparable dates. Overlapping windows and missing forecasts limit inference.
-- **[Japanese acquisitions](topics/11.md).** Targets beat peers in 24/36 through one fix after notice versus 48.6%. The yen lagged in just 17/36 versus 54.3%. Twenty-seven deals had dollar targets.
+- **[The chip bill](topics/02.md) · THIN.** Day ten falls on 1 Jan, with conditional unsigned enactment on 2 Jan. SOX moved less on reopening than on notice in 6/8 pairs versus 50.8% on matched dates. None was an export control.
+- **[Fed minutes](topics/08.md) · THIN.** TU kept the first half-hour sign to the next 15:00 in 6/6 December hikes versus 93/142 overall. All six were January releases. Independent-draw chance 7.9%.
+- **[Volatility](topics/05.md).** The S&P was below its 200-day mean before both VIX collapses on 23–24 Dec. No completed collapse shared this state (0/48 versus 1,104/4,766 dates). The sole three-way hit has one day of history.
+- **[Chip divergence](topics/04.md).** Within five sessions 19/25 gaps narrowed versus 624/1,128. Just 3/25 closed versus 68/589 large lags. Only one completed fixed case after 2015.
+- **[January FX](topics/12.md).** After a down December near the range low with DXY above trend, 24/75 currencies rose in five sessions versus 425/871 at other low month-ends. That represents only 15 year-ends.
 
-**Window ahead · 28 December 2026 through 29 January 2027.** Prices through the last available close on 24 or 25 December. [Dated inputs and gaps](tables/market_dates.csv) distinguish blank, absent and stale marks. Future returns remain unknown. The comparisons are descriptive.
+**Window ahead · 28 December 2026 through 29 January 2027.** Markets through the last available close on 24 or 25 December. Later notices inform the calendar only. [Series clocks and gaps](tables/market_dates.csv) distinguish blank, absent and stale marks. All counts are descriptive. THIN probabilities assume independent draws at the stated reference rate. Clustering can make those probabilities misleading.
+
+[Coverage and sources wanted](completeness.md) · [Machine-readable digest](codex_research.json) · [Frozen questions for later study](confirm_candidates.md) · [Methods and checks](code/README.md)
 
 ## 1 · Which states could change Thursday’s claims print?
 
@@ -69,6 +71,44 @@ US soybean front contract, 2018–24 Dec 2026. Prior close to first eligible clo
 [Shipments, calendar, first open and other markets](topics/03.md) · [State splits and dates](tables/03_splits.csv) · [Five nearest](tables/03_nearest.csv) · [Paths](tables/03_state_paths.csv)
 
 ![Soybean returns following negative purchase headlines and pledges](charts/t03.png)
+
+## 4 · How much of the chip gap closed?
+
+**The SOX needs 7.89% relative appreciation to restore the 17 Dec ratio.** Through 24 Dec the S&P rose 3.26%, SOX fell 4.29% and SMH fell 4.19% in price or 3.94% adjusted for the $1.242 distribution on 21 Dec. No split. Both gaps exceeded their prior 90th percentile but missed the 95th.
+
+First qualifying five-session week after five clear closes, 1995–2026. SOX or adjusted SMH down ≥3%, S&P up ≥2%. Compare with all chip-down, S&P-up weeks. Check the ratio at each US close after the signal.
+
+| Horizon | Narrower at end · base | Recovered pre-week ratio at least once · base | Chip-led among recoveries · base |
+|---|---:|---:|---:|
+| +5 | 19/25 · 624/1,128 | 3/25 · 358/1,128 | THIN 3/3 · 332/358 |
+| +20 | 16/25 · 625/1,127 | 12/25 · 704/1,127 | 12/12 · 649/704 |
+
+**Size matters.** Among all lags of at least five points, 68/589 recovered by +5. Only 10 Mar 2021 supplied a completed fixed case after 2015. The wider 90th-percentile test since 2016 saw 32/56 recover by +20 versus 232/339 opposite weeks, with 17/56 still recovered versus 140/339.
+
+**Before the signal.** SOX rose into 23 Dec. After up weeks, 0/7 fixed cases recovered by +5 versus 129/369 comparable weeks (THIN, 4.9% independent chance). All seven predate 2010.
+
+[Asia, equal weight and six regime layers](topics/04.md) · [Splits and dates](tables/04_gap_splits.csv) · [Nearest five](tables/04_gap_nearest.csv) · [December and January legs](tables/04_turns.csv)
+
+![Narrowing, first recovery and sustained recovery of the chip ratio at five and twenty closes](charts/t04.png)
+
+## 5 · The triple volatility signal lasted one close
+
+**23 Dec is the only strict hit since 2008.** On 24 Dec VIX was 14.82, down 27.28% in five closes. VVIX set another one-year low at 79.12. SKEW at 152.37 missed the trailing 252-close decile threshold of 152.512. One session after the triple the S&P was up 0.71% versus a median +0.07% across 4,271 comparable dates. Neither requested horizon is complete.
+
+For VIX falling ≥25% in five sessions to below 16, medians from the signal through the tenth subsequent US close. Drawdown uses closing peaks and troughs. Option changes are model marks on the original 30-day strikes in bp of spot.
+
+| Outcome | VIX collapse | All eligible |
+|---|---:|---:|
+| Drawdown | −0.87% (48) | −1.83% (4,766) |
+| Holiday-week drawdown, THIN | −2.98% (8) | −1.63% (702) |
+| VIX change / realised minus entry VIX | −0.16 / −5.93 pts (48) | −0.22 / −5.02 pts (4,766) |
+| 95 put / 100–105 calls / no position | −8.81 / +11.38 / 0 (48) | −13.54 / +9.17 / 0 (4,755) |
+
+**Before the close.** On both 22 and 23 Dec the S&P was below its 200-day mean. None of the 48 completed collapses shared that state versus 1,104/4,766 comparable dates. Five holiday drawdowns of at least 2% came from just two clusters in 2014 and 2024. Seasonal story unknown.
+
+[Calendar, scheduled shocks and option marks](topics/05.md) · [Prior states](tables/05_risk_states.csv) · [Nearest five](tables/05_risk_nearest.csv) · [Paths](tables/05_paths.csv) · [Year turns](tables/05_turns.csv)
+
+![Median S&P drawdowns after the three volatility conditions separately and in pairs](charts/t05.png)
 
 ## 6 · The Asian FX dispersion screen is inactive
 
@@ -184,3 +224,20 @@ Holds following a hike in seven central banks’ statement histories, 2005–26.
 [Deals, hedging, BIS scale and payment timing](topics/11.md) · [State splits](tables/11_peer_splits.csv) · [Five nearest](tables/11_peer_nearest.csv) · [Year turns](tables/11_peer_turns.csv)
 
 ![Target and buyer returns against regional peers at announcement and completion](charts/t11.png)
+
+## 12 · The bottom of the range is a weak January filter
+
+**On 24 Dec, gold sat 7.28% and silver 3.16% up their one-year ranges. Copper at 14.71% and AUD at 13.53% missed the bottom tenth.** FX accounts for 14 of 19 provisional lows across 62 assets. None is a final December observation. Screen the last local December close from 1990, then take the next 5 or 20 sessions. Some +20 windows reach February. Entries show positive counts and median returns.
+
+| Window | December lows | Other low month-ends | All Decembers |
+|---|---:|---:|---:|
+| All +5 | 102/236 · −0.13% | 1,252/2,580 · −0.01% | 977/1,924 · +0.01% |
+| All +20 | 117/236 · −0.04% | 1,267/2,556 · 0.00% | 1,007/1,918 · +0.13% |
+| Equities +20 | 14/21 · +4.02% | 172/279 · +1.85% | 297/518 · +0.97% |
+| Metals +20 | 14/20 · +3.24% | 87/167 · +0.48% | 81/125 · +2.29% |
+
+**Before year-end.** After a weekly US two-year yield rise, 63/145 lows rose over 20 sessions versus 622/1,224 other lows. With a down month and DXY above its prior 50-day mean, 56/120 rose versus 793/1,577. For FX alone in this state, just 4/15 equal-weight December baskets rose over five sessions versus 88/179 at other month-ends. Equity strength agrees directionally with D13. D07’s gold comparison rests here on four years. No Russell 2000 December low in 36 eligible years. US stock evidence links the turn to [tax rules](https://www.nber.org/papers/w6616). The wider mechanism is unknown.
+
+[Coverage and D07/D13 comparison](topics/12.md) · [Live distances](tables/12_current.csv) · [One vote per month](tables/12_by_month.csv) · [Pre-event splits](tables/12_pre_matches.csv) · [Nearest by instrument](tables/12_closest.csv) · [Dated legs](tables/12_paths.csv)
+
+![Twenty-session median returns after December lows compared with the same screen in other months](charts/t12.png)

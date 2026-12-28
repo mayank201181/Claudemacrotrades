@@ -133,7 +133,7 @@ def comparison(k,label,title,sub,notes,rows,unit='%',limits=(0,100),precision=1,
         ax.scatter([value],[i],s=74,c=TEAL,zorder=3)
         ax.scatter([base],[i],s=42,edgecolors=GREY,facecolors=BG,zorder=4,lw=1.7,marker='D')
         for j,x,txt,xp,col in [(0,value,note_value,.751,TEAL),(1,base,note_base,.902,GREY)]:
-            out=f'{x:.{precision}f}{unit}'
+            out=f'{x if round(x,precision) else 0:.{precision}f}{unit}'
             if txt: out+=f'  {txt}'
             fig.text(xp,pos,out,color=col,ha='center',va='center',size=10.0,weight='bold' if not j else 'normal')
     finish(fig,k)
@@ -289,8 +289,57 @@ def renminbi():
                rows,limits=(0,65),labels=('Sessions   /   Print','USDCNH positive','High','All prints'))
 
 
+
+def chips():
+    p=pd.read_csv(D/'04_closure.csv').query("group=='fixed' and era=='all'").set_index('h')
+    rows=[]
+    for h in [5,20]:
+        for key,label in [('narrower','Narrower at end'),('closed','Recovered by end'),('retained','Recovered at end')]:
+            s=p.loc[h]
+            v=int(s[key])
+            w=int(s['opposite_'+key])
+            n=int(s.n)
+            m=int(s.opposite_n)
+            rows.append((f'{h:2}   /   {label}',100*v/n,f'({v}/{n})',100*w/m,f'({w}/{m})'))
+    comparison(4,'Chips versus the S&P 500','Most gaps narrowed within a week. Only three fully closed.',
+               'Qualifying US close to +5 or +20 US closes   •   A recovery restores the chip / S&P ratio from five closes before the signal.',
+               ['Fixed   SOX or adjusted SMH down ≥3%, S&P up ≥2% in five sessions. First hit after five clear closes. One completed after 2015.',
+                'Yahoo   1995–24 Dec 2026. Base is every chip-down, S&P-up week. Among all lags ≥5 points, 68/589 recovered by +5.'],
+               rows,limits=(0,82),labels=('Closes   /   Outcome','Share of cases','Fixed','Opposite weeks'))
+
+
+def volatility():
+    p=pd.read_csv(D/'05_summary.csv').query("split=='all' and leg=='full'").set_index(['group','h'])
+    rows=[]
+    for h in [5,10]:
+        for key,label in [('A','VIX collapse'),('B','VVIX low'),('C','SKEW high'),('two_plus','Two or more')]:
+            s=p.loc[(key,h)]
+            rows.append((f'{h:2}   /   {label}',s.dd_med,f'({int(s.n)})',s.base_dd_med,f'({int(s.base_n):,})'))
+        assert p.loc[('ABC',h),'n']==0
+    comparison(5,'S&P 500 drawdown','The triple signal has no completed five-day precedent',
+               'Median worst peak-to-trough loss using closes from the signal through +5 or +10 US sessions   •   2008–24 Dec 2026',
+               ['VIX down ≥25% in five closes to below 16, VVIX at a one-year low, rising SKEW in the top decile. Conditions can overlap.',
+                'The only triple was 23 Dec 2026. Rows compare with all dates eligible for that screen. US holiday weeks included.'],
+               rows,precision=2,limits=(-2.1,0),labels=('Closes   /   Condition','S&P drawdown','Signal (n)','Eligible (n)'))
+
+
+def january():
+    p=pd.read_csv(D/'12_summary.csv').query("split=='all' and h==20").set_index('class')
+    rows=[]
+    for key,label in [('all','All assets'),('equity','Equity indices'),('non-equity','Excluding equities'),
+                      ('FX','Currencies'),('bonds combined','Bond futures'),('commodity','Commodity futures'),
+                      ('metals','Of which metals')]:
+        s=p.loc[key]
+        rows.append((label,s['median'],f'({int(s.n)})',s.other_median,f'({int(s.other_n):,})'))
+    comparison(12,'Year-end lows','The rebound was concentrated in equities and metals',
+               'Last local month-end close to the 20th subsequent session   •   Bottom tenth of own one-year range   •   1990–2026',
+               ['Both columns start at lows. Currency gains mean appreciation against USD. Groups overlap. Months and markets cluster.',
+                'Only completed windows. Some extend into February. Bitcoin enters All assets and Excluding equities twice each.'],
+               rows,precision=2,limits=(-.65,4.5),labels=('Asset set','Median return','December (n)','Other ends (n)'))
+
+
 if __name__=='__main__':
-    dispatch={1:claims,2:restrictions,3:farms,6:asian,7:renminbi,8:minutes,9:auctions,10:guidance,11:deals}
+    dispatch={1:claims,2:restrictions,3:farms,4:chips,5:volatility,6:asian,7:renminbi,8:minutes,9:auctions,10:guidance,11:deals,12:january}
     parser=argparse.ArgumentParser()
     parser.add_argument('topics',type=int,nargs='*')
     for k in (parser.parse_args().topics or dispatch):

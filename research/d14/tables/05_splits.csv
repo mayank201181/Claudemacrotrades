@@ -1,0 +1,989 @@
+group,reference,asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme,matched_n,matched_above,matched_median,matched_abs_median,abs_median,base_abs_median
+combined,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,672,382,0.295526797,4771,2822,0.380895464,,,,4771,2822,0.380895464,1.24659969,1.06444901,1.24659969
+combined,all sessions crossing year-end,^GSPC,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,17,4,-0.985613219,90,26,-0.0260147631,,,,90,26,-0.0260147631,0.455822478,1.010227,0.455822478
+combined,all sessions crossing year-end,^GSPC,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,17,9,0.189470672,90,61,0.834108208,,,,90,61,0.834108208,1.37303909,1.3763663,1.37303909
+combined,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,672,403,0.512341975,4766,2962,0.706437016,,,,4766,2962,0.706437016,1.81307374,1.56654089,1.81307374
+combined,all sessions crossing year-end,^GSPC,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,42,22,0.219782392,180,82,0,,,,180,82,0,0.656948885,1.11596174,0.656948885
+combined,all sessions crossing year-end,^GSPC,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,42,22,0.141671501,180,122,1.10584825,,,,180,122,1.10584825,1.57204915,0.92366707,1.57204915
+combined,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,469,265,0.271610296,4771,2822,0.380895464,,,,2816,1646,0.299369831,1.10320048,0.955603267,1.24659969
+combined,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,469,287,0.500936326,4766,2962,0.706437016,,,,2816,1777,0.656094392,1.55374232,1.39065327,1.81307374
+combined,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,203,117,0.495275009,4771,2822,0.380895464,,,,1955,1176,0.538613664,1.57884172,1.42157873,1.24659969
+combined,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,203,116,0.620562117,4766,2962,0.706437016,,,,1950,1185,0.891940315,2.24559585,2.13671216,1.81307374
+combined,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,534,313,0.322496346,4771,2822,0.380895464,,,,3124,1862,0.326538554,1.06186467,0.962237227,1.24659969
+combined,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,534,333,0.555878177,4766,2962,0.706437016,,,,3124,1975,0.654651102,1.5217959,1.38475523,1.81307374
+combined,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,138,69,-0.0143585458,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,1.77454164,1.24659969
+combined,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,138,70,0.12798498,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,2.45489028,1.81307374
+combined,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,547,325,0.330289733,4771,2822,0.380895464,,,,3269,1951,0.331506677,1.04402708,0.942878462,1.24659969
+combined,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,547,347,0.602161105,4766,2962,0.706437016,,,,3269,2057,0.654254602,1.47175266,1.34956665,1.81307374
+combined,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,125,57,-0.181516722,4771,2822,0.380895464,,,,1502,871,0.59449593,2.08867445,2.1695849,1.24659969
+combined,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,125,56,-0.753723285,4766,2962,0.706437016,,,,1497,905,1.11385177,2.91567171,2.99824704,1.81307374
+combined,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,567,328,0.305161644,4771,2822,0.380895464,,,,3662,2194,0.366046368,1.09819506,0.969436988,1.24659969
+combined,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,567,351,0.535853894,4766,2962,0.706437016,,,,3662,2299,0.664887047,1.53870101,1.36973641,1.81307374
+combined,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,105,54,0.0840051264,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,2.1695849,1.24659969
+combined,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,105,52,-0.0904359068,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,3.45736023,1.81307374
+combined,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,319,175,0.183565221,4771,2822,0.380895464,,,,2261,1320,0.322558928,1.20718127,1.03422094,1.24659969
+combined,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,319,194,0.502102171,4766,2962,0.706437016,,,,2261,1382,0.635772257,1.67397367,1.53495516,1.81307374
+combined,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,353,207,0.354528742,4771,2822,0.380895464,,,,2504,1497,0.433770636,1.31635425,1.0916494,1.24659969
+combined,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,353,209,0.522841885,4766,2962,0.706437016,,,,2499,1575,0.839880998,1.94168926,1.59211977,1.81307374
+combined,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,321,175,0.209987547,4771,2822,0.380895464,,,,2364,1324,0.238369189,1.17600199,1.01210342,1.24659969
+combined,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,321,182,0.310158864,4766,2962,0.706437016,,,,2362,1378,0.491900437,1.69948329,1.47363862,1.81307374
+combined,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,351,207,0.382717671,4771,2822,0.380895464,,,,2385,1483,0.55344028,1.35713816,1.1279322,1.24659969
+combined,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,351,221,0.732926376,4766,2962,0.706437016,,,,2382,1570,0.962885021,1.93350457,1.68669901,1.81307374
+combined,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,253,144,0.32029991,4771,2822,0.380895464,,,,2246,1365,0.531627915,1.59305263,1.3034952,1.24659969
+combined,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,253,137,0.317459074,4766,2962,0.706437016,,,,2241,1397,0.942867771,2.22302853,1.93830284,1.81307374
+combined,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,419,238,0.283925392,4771,2822,0.380895464,,,,2525,1457,0.28335281,1.04785075,0.942878462,1.24659969
+combined,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,419,266,0.570596928,4766,2962,0.706437016,,,,2525,1565,0.602161105,1.51706567,1.35595673,1.81307374
+combined,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,2,1,1.21608207,4771,2822,0.380895464,THIN,2019-01-02 2019-02-04,0.65013928,97,59,0.326712197,1.74388592,1.76913846,1.24659969
+combined,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,2,2,3.12012629,4766,2962,0.706437016,THIN,2019-01-02 2019-02-04,0.386244255,97,58,1.23961384,2.49206037,3.12012629,1.81307374
+combined,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,565,329,0.36074712,4771,2822,0.380895464,,,,3967,2380,0.400676228,1.18843898,1.01369601,1.24659969
+combined,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,565,357,0.570596928,4766,2962,0.706437016,,,,3962,2517,0.719278769,1.68077131,1.42157801,1.81307374
+combined,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,201,112,0.271610296,4771,2822,0.380895464,,,,1836,1102,0.367564998,1.12835703,0.790677308,1.24659969
+combined,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,201,129,0.453823562,4766,2962,0.706437016,,,,1831,1200,0.688556089,1.5239984,1.12877631,1.81307374
+combined,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,340,201,0.49496596,4771,2822,0.380895464,,,,1981,1182,0.434161892,1.23916377,1.12323193,1.24659969
+combined,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,340,215,0.781761169,4766,2962,0.706437016,,,,1981,1221,0.72680181,1.79409847,1.67255876,1.81307374
+combined,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,242,142,0.433715858,4771,2822,0.380895464,,,,2000,1180,0.391681512,1.21551095,1.034644,1.24659969
+combined,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,242,161,0.758733016,4766,2962,0.706437016,,,,1996,1214,0.631003002,1.79922973,1.66713809,1.81307374
+combined,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,325,188,0.299543767,4771,2822,0.380895464,,,,2059,1254,0.397804863,1.15235654,1.01210342,1.24659969
+combined,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,325,198,0.50167487,4766,2962,0.706437016,,,,2058,1359,0.840141597,1.61842905,1.33489306,1.81307374
+A,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,48,34,0.438025216,4771,2822,0.380895464,,,,4771,2822,0.380895464,1.24659969,1.01399046,1.24659969
+A,all sessions crossing year-end,^GSPC,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,3,0,-1.49409402,90,26,-0.0260147631,THIN,2014-12-24 2024-12-26 2024-12-27,0.359593964,90,26,-0.0260147631,0.455822478,1.49409402,0.455822478
+A,all sessions crossing year-end,^GSPC,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,3,2,1.03441279,90,61,0.834108208,THIN,2014-12-24 2024-12-26 2024-12-27,0.688640604,90,61,0.834108208,1.37303909,1.03441279,1.37303909
+A,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,48,32,0.660247575,4766,2962,0.706437016,,,,4766,2962,0.706437016,1.81307374,1.27658793,1.81307374
+A,all sessions crossing year-end,^GSPC,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,5,0,-1.11758504,180,82,0,THIN,2014-12-22 2014-12-23 2014-12-24 2024-12-26 2024-12-27,0.0478374315,180,82,0,0.656948885,1.11758504,0.656948885
+A,all sessions crossing year-end,^GSPC,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,5,1,-0.684338453,180,122,1.10584825,THIN,2014-12-22 2014-12-23 2014-12-24 2024-12-26 2024-12-27,0.0400060719,180,122,1.10584825,1.57204915,0.684338453,1.57204915
+A,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,44,32,0.438025216,4771,2822,0.380895464,,,,2816,1646,0.299369831,1.10320048,0.964657424,1.24659969
+A,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,44,29,0.569585373,4766,2962,0.706437016,,,,2816,1777,0.656094392,1.55374232,1.19966024,1.81307374
+A,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,4,2,-0.0900634026,4771,2822,0.380895464,THIN,2016-07-01 2017-05-24 2019-08-21 2024-12-26,0.539450746,1955,1176,0.538613664,1.57884172,1.41161058,1.24659969
+A,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,4,3,1.49309623,4766,2962,0.706437016,THIN,2016-07-01 2017-05-24 2019-08-21 2024-12-26,0.512626977,1950,1185,0.891940315,2.24559585,2.40195548,1.81307374
+A,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,33,23,0.32029991,4771,2822,0.380895464,,,,3124,1862,0.326538554,1.06186467,0.944519599,1.24659969
+A,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,33,21,0.473019232,4766,2962,0.706437016,,,,3124,1975,0.654651102,1.5217959,1.07210463,1.81307374
+A,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,15,11,0.496040674,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,1.24776422,1.24659969
+A,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,15,11,1.76342294,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,1.90622363,1.81307374
+A,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,38,28,0.437583907,4771,2822,0.380895464,,,,3269,1951,0.331506677,1.04402708,0.964657424,1.24659969
+A,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,38,26,0.569585373,4766,2962,0.706437016,,,,3269,2057,0.654254602,1.47175266,1.19966024,1.81307374
+A,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,10,6,0.48933367,4771,2822,0.380895464,THIN,2014-02-10 2014-08-14 2016-09-21 2016-09-22 2016-11-09 2017-04-24 2018-03-09 2018-04-17 2019-08-21 2023-11-03,0.611616884,1502,871,0.59449593,2.08867445,1.24400035,1.24659969
+A,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,10,6,1.41305914,4766,2962,0.706437016,THIN,2014-02-10 2014-08-14 2016-09-21 2016-09-22 2016-11-09 2017-04-24 2018-03-09 2018-04-17 2019-08-21 2023-11-03,0.562508738,1497,905,1.11385177,2.91567171,1.91138685,1.81307374
+A,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,48,34,0.438025216,4771,2822,0.380895464,,,,3662,2194,0.366046368,1.09819506,1.01399046,1.24659969
+A,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,48,32,0.660247575,4766,2962,0.706437016,,,,3662,2299,0.664887047,1.53870101,1.27658793,1.81307374
+A,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,,1.24659969
+A,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,,1.81307374
+A,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,35,22,0.10716753,4771,2822,0.380895464,,,,2261,1320,0.322558928,1.20718127,0.993759987,1.24659969
+A,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,35,21,0.347893297,4766,2962,0.706437016,,,,2261,1382,0.635772257,1.67397367,1.1870102,1.81307374
+A,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,13,12,0.984795249,4771,2822,0.380895464,,,,2504,1497,0.433770636,1.31635425,1.24776422,1.24659969
+A,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,13,11,1.76342294,4766,2962,0.706437016,,,,2499,1575,0.839880998,1.94168926,1.76370478,1.81307374
+A,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,24,15,0.0815600153,4771,2822,0.380895464,,,,2364,1324,0.238369189,1.17600199,0.889896188,1.24659969
+A,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,24,13,0.369516124,4766,2962,0.706437016,,,,2362,1378,0.491900437,1.69948329,1.20488986,1.81307374
+A,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,24,19,0.61509711,4771,2822,0.380895464,,,,2385,1483,0.55344028,1.35713816,1.0850846,1.24659969
+A,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,24,19,1.13750281,4766,2962,0.706437016,,,,2382,1570,0.962885021,1.93350457,1.39499407,1.81307374
+A,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,36,22,0.236732167,4771,2822,0.380895464,,,,2246,1365,0.531627915,1.59305263,1.13268123,1.24659969
+A,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,36,21,0.565340358,4766,2962,0.706437016,,,,2241,1397,0.942867771,2.22302853,1.44618659,1.81307374
+A,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,12,12,0.632648074,4771,2822,0.380895464,,,,2525,1457,0.28335281,1.04785075,0.632648074,1.24659969
+A,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,12,11,0.953752997,4766,2962,0.706437016,,,,2525,1565,0.602161105,1.51706567,0.953752997,1.81307374
+A,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,97,59,0.326712197,1.74388592,,1.24659969
+A,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,97,58,1.23961384,2.49206037,,1.81307374
+A,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,47,33,0.381393522,4771,2822,0.380895464,,,,3967,2380,0.400676228,1.18843898,1.03422094,1.24659969
+A,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,47,31,0.691489303,4766,2962,0.706437016,,,,3962,2517,0.719278769,1.68077131,1.33040636,1.81307374
+A,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,29,21,0.381393522,4771,2822,0.380895464,,,,1836,1102,0.367564998,1.12835703,0.90612771,1.24659969
+A,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,29,20,0.629005847,4766,2962,0.706437016,,,,1831,1200,0.688556089,1.5239984,1.22276951,1.81307374
+A,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,18,12,0.407478411,4771,2822,0.380895464,,,,1981,1182,0.434161892,1.23916377,1.27665808,1.24659969
+A,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,18,11,1.03313896,4766,2962,0.706437016,,,,1981,1221,0.72680181,1.79409847,1.5547192,1.81307374
+A,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,23,14,0.0870831718,4771,2822,0.380895464,,,,2000,1180,0.391681512,1.21551095,1.11758504,1.24659969
+A,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,23,13,0.84481065,4766,2962,0.706437016,,,,1996,1214,0.631003002,1.79922973,1.76370478,1.81307374
+A,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,24,19,0.48933367,4771,2822,0.380895464,,,,2059,1254,0.397804863,1.15235654,0.969139793,1.24659969
+A,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,24,18,0.600827101,4766,2962,0.706437016,,,,2058,1359,0.840141597,1.61842905,1.12955742,1.81307374
+AB,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,3,3,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2017-04-25,0.206939206,4771,2822,0.380895464,1.24659969,0.380510903,1.24659969
+AB,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,3,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2017-04-25,0.240045212,4766,2962,0.706437016,1.81307374,1.33040636,1.81307374
+AB,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,3,3,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2017-04-25,0.206939206,2816,1646,0.299369831,1.10320048,0.380510903,1.24659969
+AB,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,3,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2017-04-25,0.240045212,2816,1777,0.656094392,1.55374232,1.33040636,1.81307374
+AB,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1955,1176,0.538613664,1.57884172,,1.24659969
+AB,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1950,1185,0.891940315,2.24559585,,1.81307374
+AB,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,3,3,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2017-04-25,0.206939206,3124,1862,0.326538554,1.06186467,0.380510903,1.24659969
+AB,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,3,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2017-04-25,0.240045212,3124,1975,0.654651102,1.5217959,1.33040636,1.81307374
+AB,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,,1.24659969
+AB,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,,1.81307374
+AB,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,3,3,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2017-04-25,0.206939206,3269,1951,0.331506677,1.04402708,0.380510903,1.24659969
+AB,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,3,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2017-04-25,0.240045212,3269,2057,0.654254602,1.47175266,1.33040636,1.81307374
+AB,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1502,871,0.59449593,2.08867445,,1.24659969
+AB,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1497,905,1.11385177,2.91567171,,1.81307374
+AB,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,3,3,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2017-04-25,0.206939206,3662,2194,0.366046368,1.09819506,0.380510903,1.24659969
+AB,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,3,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2017-04-25,0.240045212,3662,2299,0.664887047,1.53870101,1.33040636,1.81307374
+AB,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,,1.24659969
+AB,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,,1.81307374
+AB,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,3,3,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2017-04-25,0.206939206,2261,1320,0.322558928,1.20718127,0.380510903,1.24659969
+AB,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,3,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2017-04-25,0.240045212,2261,1382,0.635772257,1.67397367,1.33040636,1.81307374
+AB,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2504,1497,0.433770636,1.31635425,,1.24659969
+AB,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2499,1575,0.839880998,1.94168926,,1.81307374
+AB,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,2,2,0.627087785,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04,0.34986072,2364,1324,0.238369189,1.17600199,0.627087785,1.24659969
+AB,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,2,2,1.40421886,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04,0.386244255,2362,1378,0.491900437,1.69948329,1.40421886,1.81307374
+AB,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,2385,1483,0.55344028,1.35713816,0.10716753,1.24659969
+AB,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,2382,1570,0.962885021,1.93350457,0.347893297,1.81307374
+AB,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,2,2,0.627087785,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04,0.34986072,2246,1365,0.531627915,1.59305263,0.627087785,1.24659969
+AB,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,2,2,1.40421886,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04,0.386244255,2241,1397,0.942867771,2.22302853,1.40421886,1.81307374
+AB,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,2525,1457,0.28335281,1.04785075,0.10716753,1.24659969
+AB,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,2525,1565,0.602161105,1.51706567,0.347893297,1.81307374
+AB,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,97,59,0.326712197,1.74388592,,1.24659969
+AB,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,97,58,1.23961384,2.49206037,,1.81307374
+AB,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,3,3,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2017-04-25,0.206939206,3967,2380,0.400676228,1.18843898,0.380510903,1.24659969
+AB,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,3,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2017-04-25,0.240045212,3962,2517,0.719278769,1.68077131,1.33040636,1.81307374
+AB,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,3,3,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2017-04-25,0.206939206,1836,1102,0.367564998,1.12835703,0.380510903,1.24659969
+AB,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,3,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2017-04-25,0.240045212,1831,1200,0.688556089,1.5239984,1.33040636,1.81307374
+AB,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1981,1182,0.434161892,1.23916377,,1.24659969
+AB,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1981,1221,0.72680181,1.79409847,,1.81307374
+AB,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2000,1180,0.391681512,1.21551095,,1.24659969
+AB,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1996,1214,0.631003002,1.79922973,,1.81307374
+AB,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,3,3,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2017-04-25,0.206939206,2059,1254,0.397804863,1.15235654,0.380510903,1.24659969
+AB,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,3,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2017-04-25,0.240045212,2058,1359,0.840141597,1.61842905,1.33040636,1.81307374
+ABC,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,4771,2822,0.380895464,1.24659969,,1.24659969
+ABC,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,4766,2962,0.706437016,1.81307374,,1.81307374
+ABC,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2816,1646,0.299369831,1.10320048,,1.24659969
+ABC,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2816,1777,0.656094392,1.55374232,,1.81307374
+ABC,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1955,1176,0.538613664,1.57884172,,1.24659969
+ABC,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1950,1185,0.891940315,2.24559585,,1.81307374
+ABC,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,3124,1862,0.326538554,1.06186467,,1.24659969
+ABC,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,3124,1975,0.654651102,1.5217959,,1.81307374
+ABC,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,,1.24659969
+ABC,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,,1.81307374
+ABC,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,3269,1951,0.331506677,1.04402708,,1.24659969
+ABC,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,3269,2057,0.654254602,1.47175266,,1.81307374
+ABC,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1502,871,0.59449593,2.08867445,,1.24659969
+ABC,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1497,905,1.11385177,2.91567171,,1.81307374
+ABC,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,3662,2194,0.366046368,1.09819506,,1.24659969
+ABC,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,3662,2299,0.664887047,1.53870101,,1.81307374
+ABC,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,,1.24659969
+ABC,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,,1.81307374
+ABC,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2261,1320,0.322558928,1.20718127,,1.24659969
+ABC,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2261,1382,0.635772257,1.67397367,,1.81307374
+ABC,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2504,1497,0.433770636,1.31635425,,1.24659969
+ABC,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2499,1575,0.839880998,1.94168926,,1.81307374
+ABC,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2364,1324,0.238369189,1.17600199,,1.24659969
+ABC,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2362,1378,0.491900437,1.69948329,,1.81307374
+ABC,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2385,1483,0.55344028,1.35713816,,1.24659969
+ABC,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2382,1570,0.962885021,1.93350457,,1.81307374
+ABC,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2246,1365,0.531627915,1.59305263,,1.24659969
+ABC,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2241,1397,0.942867771,2.22302853,,1.81307374
+ABC,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2525,1457,0.28335281,1.04785075,,1.24659969
+ABC,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2525,1565,0.602161105,1.51706567,,1.81307374
+ABC,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,97,59,0.326712197,1.74388592,,1.24659969
+ABC,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,97,58,1.23961384,2.49206037,,1.81307374
+ABC,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,3967,2380,0.400676228,1.18843898,,1.24659969
+ABC,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,3962,2517,0.719278769,1.68077131,,1.81307374
+ABC,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1836,1102,0.367564998,1.12835703,,1.24659969
+ABC,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1831,1200,0.688556089,1.5239984,,1.81307374
+ABC,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1981,1182,0.434161892,1.23916377,,1.24659969
+ABC,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1981,1221,0.72680181,1.79409847,,1.81307374
+ABC,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2000,1180,0.391681512,1.21551095,,1.24659969
+ABC,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1996,1214,0.631003002,1.79922973,,1.81307374
+ABC,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2059,1254,0.397804863,1.15235654,,1.24659969
+ABC,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2058,1359,0.840141597,1.61842905,,1.81307374
+AC,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,5,4,0.0760368588,4771,2822,0.380895464,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.322413019,4771,2822,0.380895464,1.24659969,0.597273819,1.24659969
+AC,all sessions crossing year-end,^GSPC,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,2,0,-2.03862167,90,26,-0.0260147631,THIN,2024-12-26 2024-12-27,0.505679012,90,26,-0.0260147631,0.455822478,2.03862167,0.455822478
+AC,all sessions crossing year-end,^GSPC,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,2,2,1.31417936,90,61,0.834108208,THIN,2024-12-26 2024-12-27,0.459382716,90,61,0.834108208,1.37303909,1.31417936,1.37303909
+AC,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,5,3,0.510164899,4766,2962,0.706437016,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.624941215,4766,2962,0.706437016,1.81307374,1.76370478,1.81307374
+AC,all sessions crossing year-end,^GSPC,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,2,0,-2.03862167,180,82,0,THIN,2024-12-26 2024-12-27,0.296419753,180,82,0,0.656948885,2.03862167,0.656948885
+AC,all sessions crossing year-end,^GSPC,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,2,0,-0.715187764,180,122,1.10584825,THIN,2024-12-26 2024-12-27,0.10382716,180,122,1.10584825,1.57204915,0.715187764,1.57204915
+AC,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,4,4,0.336655339,4771,2822,0.380895464,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-27,0.122402523,2816,1646,0.299369831,1.10320048,0.336655339,1.24659969
+AC,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,4,3,0.786430122,4766,2962,0.706437016,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-27,0.512626977,2816,1777,0.656094392,1.55374232,1.41320006,1.81307374
+AC,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57545695,4771,2822,0.380895464,THIN,2024-12-26,0.408509746,1955,1176,0.538613664,1.57884172,1.57545695,1.24659969
+AC,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,1,0,-3.33526513,4766,2962,0.706437016,THIN,2024-12-26,0.378514478,1950,1185,0.891940315,2.24559585,3.33526513,1.81307374
+AC,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,5,4,0.0760368588,4771,2822,0.380895464,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.322413019,3124,1862,0.326538554,1.06186467,0.597273819,1.24659969
+AC,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,5,3,0.510164899,4766,2962,0.706437016,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.624941215,3124,1975,0.654651102,1.5217959,1.76370478,1.81307374
+AC,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,,1.24659969
+AC,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,,1.81307374
+AC,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,4,3,0.052258134,4771,2822,0.380895464,THIN,2013-03-04 2017-04-26 2024-12-26 2024-12-27,0.460549254,3269,1951,0.331506677,1.04402708,0.825746905,1.24659969
+AC,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,4,2,-0.816204763,4766,2962,0.706437016,THIN,2013-03-04 2017-04-26 2024-12-26 2024-12-27,0.487373023,3269,2057,0.654254602,1.47175266,1.9531396,1.81307374
+AC,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.597273819,4771,2822,0.380895464,THIN,2017-04-24,0.591490254,1502,871,0.59449593,2.08867445,0.597273819,1.24659969
+AC,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,1.06269534,4766,2962,0.706437016,THIN,2017-04-24,0.621485522,1497,905,1.11385177,2.91567171,1.06269534,1.81307374
+AC,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,5,4,0.0760368588,4771,2822,0.380895464,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.322413019,3662,2194,0.366046368,1.09819506,0.597273819,1.24659969
+AC,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,5,3,0.510164899,4766,2962,0.706437016,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.624941215,3662,2299,0.664887047,1.53870101,1.76370478,1.81307374
+AC,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,,1.24659969
+AC,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,,1.81307374
+AC,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,2,1,-0.773488771,4771,2822,0.380895464,THIN,2017-04-26 2024-12-26,0.65013928,2261,1320,0.322558928,1.20718127,0.80196818,1.24659969
+AC,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,2,1,-1.41255012,4766,2962,0.706437016,THIN,2017-04-26 2024-12-26,0.613755745,2261,1382,0.635772257,1.67397367,1.92271502,1.81307374
+AC,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,3,3,0.597273819,4771,2822,0.380895464,THIN,2013-03-04 2017-04-24 2024-12-27,0.206939206,2504,1497,0.433770636,1.31635425,0.597273819,1.24659969
+AC,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,3,2,1.06269534,4766,2962,0.706437016,THIN,2013-03-04 2017-04-24 2024-12-27,0.678642339,2499,1575,0.839880998,1.94168926,1.76370478,1.81307374
+AC,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,2,2,0.052258134,4771,2822,0.380895464,THIN,2017-04-26 2024-12-27,0.34986072,2364,1324,0.238369189,1.17600199,0.052258134,1.24659969
+AC,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,2,1,-0.816204763,4766,2962,0.706437016,THIN,2017-04-26 2024-12-27,0.613755745,2362,1378,0.491900437,1.69948329,1.32636966,1.81307374
+AC,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,3,2,0.597273819,4771,2822,0.380895464,THIN,2013-03-04 2017-04-24 2024-12-26,0.635703748,2385,1483,0.55344028,1.35713816,1.57545695,1.24659969
+AC,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,3,2,1.06269534,4766,2962,0.706437016,THIN,2013-03-04 2017-04-24 2024-12-26,0.678642339,2382,1570,0.962885021,1.93350457,1.76370478,1.81307374
+AC,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,3,2,0.0760368588,4771,2822,0.380895464,THIN,2013-03-04 2024-12-26 2024-12-27,0.635703748,2246,1365,0.531627915,1.59305263,1.57545695,1.24659969
+AC,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,3,1,-2.14257443,4766,2962,0.706437016,THIN,2013-03-04 2024-12-26 2024-12-27,0.321357661,2241,1397,0.942867771,2.22302853,2.14257443,1.81307374
+AC,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,2,2,0.312876614,4771,2822,0.380895464,THIN,2017-04-24 2017-04-26,0.34986072,2525,1457,0.28335281,1.04785075,0.312876614,1.24659969
+AC,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,2,2,0.786430122,4766,2962,0.706437016,THIN,2017-04-24 2017-04-26,0.386244255,2525,1565,0.602161105,1.51706567,0.786430122,1.81307374
+AC,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,97,59,0.326712197,1.74388592,,1.24659969
+AC,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,97,58,1.23961384,2.49206037,,1.81307374
+AC,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,5,4,0.0760368588,4771,2822,0.380895464,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.322413019,3967,2380,0.400676228,1.18843898,0.597273819,1.24659969
+AC,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,5,3,0.510164899,4766,2962,0.706437016,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.624941215,3962,2517,0.719278769,1.68077131,1.76370478,1.81307374
+AC,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,2,2,0.312876614,4771,2822,0.380895464,THIN,2017-04-24 2017-04-26,0.34986072,1836,1102,0.367564998,1.12835703,0.312876614,1.24659969
+AC,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,2,2,0.786430122,4766,2962,0.706437016,THIN,2017-04-24 2017-04-26,0.386244255,1831,1200,0.688556089,1.5239984,0.786430122,1.81307374
+AC,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,3,2,0.0760368588,4771,2822,0.380895464,THIN,2013-03-04 2024-12-26 2024-12-27,0.635703748,1981,1182,0.434161892,1.23916377,1.57545695,1.24659969
+AC,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,3,1,-2.14257443,4766,2962,0.706437016,THIN,2013-03-04 2024-12-26 2024-12-27,0.321357661,1981,1221,0.72680181,1.79409847,2.14257443,1.81307374
+AC,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,3,2,0.0760368588,4771,2822,0.380895464,THIN,2013-03-04 2024-12-26 2024-12-27,0.635703748,2000,1180,0.391681512,1.21551095,1.57545695,1.24659969
+AC,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,3,1,-2.14257443,4766,2962,0.706437016,THIN,2013-03-04 2024-12-26 2024-12-27,0.321357661,1996,1214,0.631003002,1.79922973,2.14257443,1.81307374
+AC,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,2,2,0.312876614,4771,2822,0.380895464,THIN,2017-04-24 2017-04-26,0.34986072,2059,1254,0.397804863,1.15235654,0.312876614,1.24659969
+AC,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,2,2,0.786430122,4766,2962,0.706437016,THIN,2017-04-24 2017-04-26,0.386244255,2058,1359,0.840141597,1.61842905,0.786430122,1.81307374
+B,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,67,39,0.28335281,4771,2822,0.380895464,,,,4771,2822,0.380895464,1.24659969,0.885231649,1.24659969
+B,all sessions crossing year-end,^GSPC,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,3,2,0.3441855,90,26,-0.0260147631,THIN,2013-12-24 2013-12-26 2022-12-30,0.202150892,90,26,-0.0260147631,0.455822478,0.3441855,0.455822478
+B,all sessions crossing year-end,^GSPC,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,3,1,-0.886191273,90,61,0.834108208,THIN,2013-12-24 2013-12-26 2022-12-30,0.244570645,90,61,0.834108208,1.37303909,0.91919271,1.37303909
+B,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,67,48,0.649823629,4766,2962,0.706437016,,,,4766,2962,0.706437016,1.81307374,1.53950968,1.81307374
+B,all sessions crossing year-end,^GSPC,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,4,3,0.582278629,180,82,0,THIN,2013-12-23 2013-12-24 2013-12-26 2022-12-30,0.248960174,180,82,0,0.656948885,0.582278629,0.656948885
+B,all sessions crossing year-end,^GSPC,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,4,1,-0.438766551,180,122,1.10584825,THIN,2013-12-23 2013-12-24 2013-12-26 2022-12-30,0.101481436,180,122,1.10584825,1.57204915,0.5707756,1.57204915
+B,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,52,30,0.279571542,4771,2822,0.380895464,,,,2816,1646,0.299369831,1.10320048,0.90704827,1.24659969
+B,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,52,36,0.548889558,4766,2962,0.706437016,,,,2816,1777,0.656094392,1.55374232,1.5836247,1.81307374
+B,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,15,9,0.549462977,4771,2822,0.380895464,,,,1955,1176,0.538613664,1.57884172,0.760714838,1.24659969
+B,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,15,12,0.84482035,4766,2962,0.706437016,,,,1950,1185,0.891940315,2.24559585,0.982476521,1.81307374
+B,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,43,25,0.223988553,4771,2822,0.380895464,,,,3124,1862,0.326538554,1.06186467,0.554616652,1.24659969
+B,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,43,33,0.654785434,4766,2962,0.706437016,,,,3124,1975,0.654651102,1.5217959,1.173824,1.81307374
+B,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,24,14,0.591758548,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,1.56585947,1.24659969
+B,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,24,15,0.294201298,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,2.95633035,1.81307374
+B,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,42,26,0.279571542,4771,2822,0.380895464,,,,3269,1951,0.331506677,1.04402708,0.551259684,1.24659969
+B,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,42,33,0.652304531,4766,2962,0.706437016,,,,3269,2057,0.654254602,1.47175266,0.934394046,1.81307374
+B,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,25,13,0.354528742,4771,2822,0.380895464,,,,1502,871,0.59449593,2.08867445,1.85050745,1.24659969
+B,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,25,15,0.302771746,4766,2962,0.706437016,,,,1497,905,1.11385177,2.91567171,3.42213662,1.81307374
+B,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,36,19,0.165578041,4771,2822,0.380895464,,,,3662,2194,0.366046368,1.09819506,0.566393795,1.24659969
+B,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,36,27,0.517107775,4766,2962,0.706437016,,,,3662,2299,0.664887047,1.53870101,0.851737091,1.81307374
+B,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,31,20,0.410159348,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,1.76200704,1.24659969
+B,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,31,21,1.19077302,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,3.31104746,1.81307374
+B,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,25,15,0.223988553,4771,2822,0.380895464,,,,2261,1320,0.322558928,1.20718127,0.955603267,1.24659969
+B,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,25,17,0.5196965,4766,2962,0.706437016,,,,2261,1382,0.635772257,1.67397367,1.33040636,1.81307374
+B,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,42,24,0.357637931,4771,2822,0.380895464,,,,2504,1497,0.433770636,1.31635425,0.835220797,1.24659969
+B,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,42,31,0.824698672,4766,2962,0.706437016,,,,2499,1575,0.839880998,1.94168926,1.5836247,1.81307374
+B,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,32,17,0.253670681,4771,2822,0.380895464,,,,2364,1324,0.238369189,1.17600199,0.942234079,1.24659969
+B,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,32,25,0.613953122,4766,2962,0.706437016,,,,2362,1378,0.491900437,1.69948329,1.26058969,1.81307374
+B,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,35,22,0.354528742,4771,2822,0.380895464,,,,2385,1483,0.55344028,1.35713816,0.690446235,1.24659969
+B,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,35,23,0.84482035,4766,2962,0.706437016,,,,2382,1570,0.962885021,1.93350457,1.77607289,1.81307374
+B,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,41,25,0.36074712,4771,2822,0.380895464,,,,2246,1365,0.531627915,1.59305263,0.873664666,1.24659969
+B,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,41,30,1.15800241,4766,2962,0.706437016,,,,2241,1397,0.942867771,2.22302853,1.69528595,1.81307374
+B,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,26,14,0.191478902,4771,2822,0.380895464,,,,2525,1457,0.28335281,1.04785075,1.01693663,1.24659969
+B,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,26,18,0.2739998,4766,2962,0.706437016,,,,2525,1565,0.602161105,1.51706567,0.727200312,1.81307374
+B,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,2,1,1.21608207,4771,2822,0.380895464,THIN,2019-01-02 2019-02-04,0.65013928,97,59,0.326712197,1.74388592,1.76913846,1.24659969
+B,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,2,2,3.12012629,4766,2962,0.706437016,THIN,2019-01-02 2019-02-04,0.386244255,97,58,1.23961384,2.49206037,3.12012629,1.81307374
+B,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,60,33,0.249889414,4771,2822,0.380895464,,,,3967,2380,0.400676228,1.18843898,0.942234079,1.24659969
+B,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,60,42,0.521269192,4766,2962,0.706437016,,,,3962,2517,0.719278769,1.68077131,1.33264971,1.81307374
+B,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,37,18,-0.033005149,4771,2822,0.380895464,,,,1836,1102,0.367564998,1.12835703,0.554616652,1.24659969
+B,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,37,23,0.247183878,4766,2962,0.706437016,,,,1831,1200,0.688556089,1.5239984,0.982476521,1.81307374
+B,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,25,16,0.785209944,4771,2822,0.380895464,,,,1981,1182,0.434161892,1.23916377,1.93682366,1.24659969
+B,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,25,21,1.59640768,4766,2962,0.706437016,,,,1981,1221,0.72680181,1.79409847,2.35499766,1.81307374
+B,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,24,11,-0.0341573841,4771,2822,0.380895464,,,,2000,1180,0.391681512,1.21551095,0.612512336,1.24659969
+B,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,24,19,0.517107775,4766,2962,0.706437016,,,,1996,1214,0.631003002,1.79922973,0.702076269,1.81307374
+B,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,38,23,0.357637931,4771,2822,0.380895464,,,,2059,1254,0.397804863,1.15235654,1.1584447,1.24659969
+B,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,38,25,0.652304531,4766,2962,0.706437016,,,,2058,1359,0.840141597,1.61842905,2.21990605,1.81307374
+BC,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,6,1,-0.396024489,4771,2822,0.380895464,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0450223011,4771,2822,0.380895464,1.24659969,0.846254688,1.24659969
+BC,all sessions crossing year-end,^GSPC,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,2,2,0.582278629,90,26,-0.0260147631,THIN,2013-12-24 2013-12-26,0.0834567901,90,26,-0.0260147631,0.455822478,0.582278629,0.455822478
+BC,all sessions crossing year-end,^GSPC,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,2,0,-0.902691991,90,61,0.834108208,THIN,2013-12-24 2013-12-26,0.10382716,90,61,0.834108208,1.37303909,0.902691991,1.37303909
+BC,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,6,5,0.231197266,4766,2962,0.706437016,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.268187985,4766,2962,0.706437016,1.81307374,0.391032624,1.81307374
+BC,all sessions crossing year-end,^GSPC,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,3,3,0.820371757,180,82,0,THIN,2013-12-23 2013-12-24 2013-12-26,0.0945418381,180,82,0,0.656948885,0.820371757,0.656948885
+BC,all sessions crossing year-end,^GSPC,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,3,0,-0.553462559,180,122,1.10584825,THIN,2013-12-23 2013-12-24 2013-12-26,0.0334554184,180,122,1.10584825,1.57204915,0.553462559,1.57204915
+BC,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,6,1,-0.396024489,4771,2822,0.380895464,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0450223011,2816,1646,0.299369831,1.10320048,0.846254688,1.24659969
+BC,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,6,5,0.231197266,4766,2962,0.706437016,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.268187985,2816,1777,0.656094392,1.55374232,0.391032624,1.81307374
+BC,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1955,1176,0.538613664,1.57884172,,1.24659969
+BC,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1950,1185,0.891940315,2.24559585,,1.81307374
+BC,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,6,1,-0.396024489,4771,2822,0.380895464,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0450223011,3124,1862,0.326538554,1.06186467,0.846254688,1.24659969
+BC,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,6,5,0.231197266,4766,2962,0.706437016,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.268187985,3124,1975,0.654651102,1.5217959,0.391032624,1.81307374
+BC,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,,1.24659969
+BC,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,,1.81307374
+BC,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,6,1,-0.396024489,4771,2822,0.380895464,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0450223011,3269,1951,0.331506677,1.04402708,0.846254688,1.24659969
+BC,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,6,5,0.231197266,4766,2962,0.706437016,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.268187985,3269,2057,0.654254602,1.47175266,0.391032624,1.81307374
+BC,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1502,871,0.59449593,2.08867445,,1.24659969
+BC,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1497,905,1.11385177,2.91567171,,1.81307374
+BC,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,6,1,-0.396024489,4771,2822,0.380895464,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0450223011,3662,2194,0.366046368,1.09819506,0.846254688,1.24659969
+BC,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,6,5,0.231197266,4766,2962,0.706437016,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.268187985,3662,2299,0.664887047,1.53870101,0.391032624,1.81307374
+BC,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,,1.24659969
+BC,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,,1.81307374
+BC,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,4,1,-0.325630258,4771,2822,0.380895464,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26,0.189141757,2261,1320,0.322558928,1.20718127,0.846254688,1.24659969
+BC,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,4,4,0.391032624,4766,2962,0.706437016,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26,0.149184624,2261,1382,0.635772257,1.67397367,0.391032624,1.81307374
+BC,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,2,0,-0.850623851,4771,2822,0.380895464,THIN,2013-11-22 2017-03-16,0.166880213,2504,1497,0.433770636,1.31635425,0.850623851,1.24659969
+BC,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,2,1,-0.179653203,4766,2962,0.706437016,THIN,2013-11-22 2017-03-16,0.613755745,2499,1575,0.839880998,1.94168926,0.379678986,1.81307374
+BC,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,5,1,-0.578170937,4771,2822,0.380895464,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0937386667,2364,1324,0.238369189,1.17600199,1.11433844,1.24659969
+BC,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,5,4,0.262368748,4766,2962,0.706437016,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.375058785,2362,1378,0.491900437,1.69948329,0.5196965,1.81307374
+BC,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-0.213878041,4771,2822,0.380895464,THIN,2013-11-22,0.408509746,2385,1483,0.55344028,1.35713816,0.213878041,1.24659969
+BC,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.200025784,4766,2962,0.706437016,THIN,2013-11-22,0.621485522,2382,1570,0.962885021,1.93350457,0.200025784,1.81307374
+BC,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2246,1365,0.531627915,1.59305263,,1.24659969
+BC,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2241,1397,0.942867771,2.22302853,,1.81307374
+BC,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,6,1,-0.396024489,4771,2822,0.380895464,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0450223011,2525,1457,0.28335281,1.04785075,0.846254688,1.24659969
+BC,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,6,5,0.231197266,4766,2962,0.706437016,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.268187985,2525,1565,0.602161105,1.51706567,0.391032624,1.81307374
+BC,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,97,59,0.326712197,1.74388592,,1.24659969
+BC,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,97,58,1.23961384,2.49206037,,1.81307374
+BC,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,6,1,-0.396024489,4771,2822,0.380895464,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0450223011,3967,2380,0.400676228,1.18843898,0.846254688,1.24659969
+BC,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,6,5,0.231197266,4766,2962,0.706437016,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.268187985,3962,2517,0.719278769,1.68077131,0.391032624,1.81307374
+BC,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,5,1,-0.213878041,4771,2822,0.380895464,THIN,2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0937386667,1836,1102,0.367564998,1.12835703,0.578170937,1.24659969
+BC,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,5,4,0.200025784,4766,2962,0.706437016,THIN,2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.375058785,1831,1200,0.688556089,1.5239984,0.262368748,1.81307374
+BC,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,1,0,-2.22085786,4771,2822,0.380895464,THIN,2013-02-19,0.408509746,1981,1182,0.434161892,1.23916377,2.22085786,1.24659969
+BC,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,1,1,0.578082616,4766,2962,0.706437016,THIN,2013-02-19,0.621485522,1981,1221,0.72680181,1.79409847,0.578082616,1.81307374
+BC,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,5,1,-0.213878041,4771,2822,0.380895464,THIN,2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0937386667,2000,1180,0.391681512,1.21551095,0.578170937,1.24659969
+BC,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,5,4,0.200025784,4766,2962,0.706437016,THIN,2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.375058785,1996,1214,0.631003002,1.79922973,0.262368748,1.81307374
+BC,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-2.22085786,4771,2822,0.380895464,THIN,2013-02-19,0.408509746,2059,1254,0.397804863,1.15235654,2.22085786,1.24659969
+BC,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.578082616,4766,2962,0.706437016,THIN,2013-02-19,0.621485522,2058,1359,0.840141597,1.61842905,0.578082616,1.81307374
+C,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,570,317,0.27057155,4771,2822,0.380895464,,,,4771,2822,0.380895464,1.24659969,1.07741285,1.24659969
+C,all sessions crossing year-end,^GSPC,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,14,4,-0.963402264,90,26,-0.0260147631,,,,90,26,-0.0260147631,0.455822478,0.997920108,0.455822478
+C,all sessions crossing year-end,^GSPC,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,14,7,0.307745802,90,61,0.834108208,,,,90,61,0.834108208,1.37303909,1.53471434,1.37303909
+C,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,570,333,0.48832618,4766,2962,0.706437016,,,,4766,2962,0.706437016,1.81307374,1.59663503,1.81307374
+C,all sessions crossing year-end,^GSPC,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,37,22,0.3441855,180,82,0,,,,180,82,0,0.656948885,1.12433749,0.656948885
+C,all sessions crossing year-end,^GSPC,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,37,19,0.125977885,180,122,1.10584825,,,,180,122,1.10584825,1.57204915,0.91919271,1.57204915
+C,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,385,211,0.244738134,4771,2822,0.380895464,,,,2816,1646,0.299369831,1.10320048,0.948587259,1.24659969
+C,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,385,232,0.495463243,4766,2962,0.706437016,,,,2816,1777,0.656094392,1.55374232,1.35595673,1.81307374
+C,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,185,106,0.429496947,4771,2822,0.380895464,,,,1955,1176,0.538613664,1.57884172,1.45454511,1.24659969
+C,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,185,101,0.418077161,4766,2962,0.706437016,,,,1950,1185,0.891940315,2.24559585,2.18540514,1.81307374
+C,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,471,273,0.325196884,4771,2822,0.380895464,,,,3124,1862,0.326538554,1.06186467,0.969436988,1.24659969
+C,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,471,289,0.555018096,4766,2962,0.706437016,,,,3124,1975,0.654651102,1.5217959,1.41582382,1.81307374
+C,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,99,44,-0.217286957,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,2.03087048,1.24659969
+C,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,99,44,-0.408948786,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,2.82717322,1.81307374
+C,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,479,278,0.324692782,4771,2822,0.380895464,,,,3269,1951,0.331506677,1.04402708,0.959656683,1.24659969
+C,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,479,297,0.560543005,4766,2962,0.706437016,,,,3269,2057,0.654254602,1.47175266,1.39065327,1.81307374
+C,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,91,39,-0.777376976,4771,2822,0.380895464,,,,1502,871,0.59449593,2.08867445,2.26404849,1.24659969
+C,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,91,36,-1.08740804,4766,2962,0.706437016,,,,1497,905,1.11385177,2.91567171,3.14040888,1.81307374
+C,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,496,283,0.30074686,4771,2822,0.380895464,,,,3662,2194,0.366046368,1.09819506,0.970764367,1.24659969
+C,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,496,302,0.532055113,4766,2962,0.706437016,,,,3662,2299,0.664887047,1.53870101,1.39539479,1.81307374
+C,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,74,34,-0.278094084,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,2.24015579,1.24659969
+C,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,74,31,-1.05124407,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,3.45930405,1.81307374
+C,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,268,143,0.176158138,4771,2822,0.380895464,,,,2261,1320,0.322558928,1.20718127,1.03527016,1.24659969
+C,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,268,164,0.5149307,4766,2962,0.706437016,,,,2261,1382,0.635772257,1.67397367,1.62463468,1.81307374
+C,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,302,174,0.303555798,4771,2822,0.380895464,,,,2504,1497,0.433770636,1.31635425,1.13753863,1.24659969
+C,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,302,169,0.449580114,4766,2962,0.706437016,,,,2499,1575,0.839880998,1.94168926,1.55556391,1.81307374
+C,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,274,148,0.207710003,4771,2822,0.380895464,,,,2364,1324,0.238369189,1.17600199,1.0274398,1.24659969
+C,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,274,151,0.308019154,4766,2962,0.706437016,,,,2362,1378,0.491900437,1.69948329,1.48417482,1.81307374
+C,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,296,169,0.367322123,4771,2822,0.380895464,,,,2385,1483,0.55344028,1.35713816,1.15933809,1.24659969
+C,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,296,182,0.63010868,4766,2962,0.706437016,,,,2382,1570,0.962885021,1.93350457,1.68757208,1.81307374
+C,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,181,101,0.305161644,4771,2822,0.380895464,,,,2246,1365,0.531627915,1.59305263,1.5224311,1.24659969
+C,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,181,89,-0.0904359068,4766,2962,0.706437016,,,,2241,1397,0.942867771,2.22302853,2.26812794,1.81307374
+C,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,389,216,0.269532805,4771,2822,0.380895464,,,,2525,1457,0.28335281,1.04785075,0.948587259,1.24659969
+C,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,389,244,0.572586347,4766,2962,0.706437016,,,,2525,1565,0.602161105,1.51706567,1.38377902,1.81307374
+C,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,97,59,0.326712197,1.74388592,,1.24659969
+C,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,97,58,1.23961384,2.49206037,,1.81307374
+C,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,471,271,0.353166075,4771,2822,0.380895464,,,,3967,2380,0.400676228,1.18843898,1.01210342,1.24659969
+C,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,471,294,0.559222583,4766,2962,0.706437016,,,,3962,2517,0.719278769,1.68077131,1.42963573,1.81307374
+C,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,145,79,0.271610296,4771,2822,0.380895464,,,,1836,1102,0.367564998,1.12835703,0.777376976,1.24659969
+C,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,145,95,0.5196965,4766,2962,0.706437016,,,,1831,1200,0.688556089,1.5239984,1.0757215,1.81307374
+C,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,300,175,0.405627537,4771,2822,0.380895464,,,,1981,1182,0.434161892,1.23916377,1.0632253,1.24659969
+C,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,300,184,0.647437893,4766,2962,0.706437016,,,,1981,1221,0.72680181,1.79409847,1.66576023,1.81307374
+C,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,202,120,0.508027192,4771,2822,0.380895464,,,,2000,1180,0.391681512,1.21551095,1.05709767,1.24659969
+C,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,202,133,0.73007622,4766,2962,0.706437016,,,,1996,1214,0.631003002,1.79922973,1.72605766,1.81307374
+C,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,269,151,0.259711727,4771,2822,0.380895464,,,,2059,1254,0.397804863,1.15235654,0.984977848,1.24659969
+C,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,269,161,0.500158993,4766,2962,0.706437016,,,,2058,1359,0.840141597,1.61842905,1.31525593,1.81307374
+cluster,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,4771,2822,0.380895464,1.24659969,0.10716753,1.24659969
+cluster,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,4766,2962,0.706437016,1.81307374,0.347893297,1.81307374
+cluster,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,2816,1646,0.299369831,1.10320048,0.10716753,1.24659969
+cluster,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,2816,1777,0.656094392,1.55374232,0.347893297,1.81307374
+cluster,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1955,1176,0.538613664,1.57884172,,1.24659969
+cluster,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1950,1185,0.891940315,2.24559585,,1.81307374
+cluster,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,3124,1862,0.326538554,1.06186467,0.10716753,1.24659969
+cluster,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,3124,1975,0.654651102,1.5217959,0.347893297,1.81307374
+cluster,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,,1.24659969
+cluster,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,,1.81307374
+cluster,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,3269,1951,0.331506677,1.04402708,0.10716753,1.24659969
+cluster,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,3269,2057,0.654254602,1.47175266,0.347893297,1.81307374
+cluster,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1502,871,0.59449593,2.08867445,,1.24659969
+cluster,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1497,905,1.11385177,2.91567171,,1.81307374
+cluster,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,3662,2194,0.366046368,1.09819506,0.10716753,1.24659969
+cluster,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,3662,2299,0.664887047,1.53870101,0.347893297,1.81307374
+cluster,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,,1.24659969
+cluster,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,,1.81307374
+cluster,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,2261,1320,0.322558928,1.20718127,0.10716753,1.24659969
+cluster,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,2261,1382,0.635772257,1.67397367,0.347893297,1.81307374
+cluster,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2504,1497,0.433770636,1.31635425,,1.24659969
+cluster,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2499,1575,0.839880998,1.94168926,,1.81307374
+cluster,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2364,1324,0.238369189,1.17600199,,1.24659969
+cluster,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2362,1378,0.491900437,1.69948329,,1.81307374
+cluster,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,2385,1483,0.55344028,1.35713816,0.10716753,1.24659969
+cluster,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,2382,1570,0.962885021,1.93350457,0.347893297,1.81307374
+cluster,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2246,1365,0.531627915,1.59305263,,1.24659969
+cluster,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2241,1397,0.942867771,2.22302853,,1.81307374
+cluster,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,2525,1457,0.28335281,1.04785075,0.10716753,1.24659969
+cluster,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,2525,1565,0.602161105,1.51706567,0.347893297,1.81307374
+cluster,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,97,59,0.326712197,1.74388592,,1.24659969
+cluster,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,97,58,1.23961384,2.49206037,,1.81307374
+cluster,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,3967,2380,0.400676228,1.18843898,0.10716753,1.24659969
+cluster,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,3962,2517,0.719278769,1.68077131,0.347893297,1.81307374
+cluster,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,1836,1102,0.367564998,1.12835703,0.10716753,1.24659969
+cluster,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,1831,1200,0.688556089,1.5239984,0.347893297,1.81307374
+cluster,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1981,1182,0.434161892,1.23916377,,1.24659969
+cluster,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1981,1221,0.72680181,1.79409847,,1.81307374
+cluster,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2000,1180,0.391681512,1.21551095,,1.24659969
+cluster,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1996,1214,0.631003002,1.79922973,,1.81307374
+cluster,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.10716753,4771,2822,0.380895464,THIN,2017-04-25,0.591490254,2059,1254,0.397804863,1.15235654,0.10716753,1.24659969
+cluster,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,0.347893297,4766,2962,0.706437016,THIN,2017-04-25,0.621485522,2058,1359,0.840141597,1.61842905,0.347893297,1.81307374
+relaxed,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,5,3,0.0284794092,4771,2822,0.380895464,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.667753606,4771,2822,0.380895464,1.24659969,0.10716753,1.24659969
+relaxed,all sessions crossing year-end,^GSPC,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,2,1,-0.214086935,90,26,-0.0260147631,THIN,2013-12-24 2025-12-24,0.494320988,90,26,-0.0260147631,0.455822478,1.03445869,0.455822478
+relaxed,all sessions crossing year-end,^GSPC,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,2,1,-0.348360301,90,61,0.834108208,THIN,2013-12-24 2025-12-24,0.540617284,90,61,0.834108208,1.37303909,0.537830972,1.37303909
+relaxed,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,5,5,0.493793054,4766,2962,0.706437016,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.0927160841,4766,2962,0.706437016,1.81307374,0.493793054,1.81307374
+relaxed,all sessions crossing year-end,^GSPC,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,2,1,-0.214086935,180,82,0,THIN,2013-12-24 2025-12-24,0.703580247,180,82,0,0.656948885,1.03445869,0.656948885
+relaxed,all sessions crossing year-end,^GSPC,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,2,1,0.605452529,180,122,1.10584825,THIN,2013-12-24 2025-12-24,0.540617284,180,122,1.10584825,1.57204915,1.15891509,1.57204915
+relaxed,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,5,3,0.0284794092,4771,2822,0.380895464,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.667753606,2816,1646,0.299369831,1.10320048,0.10716753,1.24659969
+relaxed,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,5,5,0.493793054,4766,2962,0.706437016,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.0927160841,2816,1777,0.656094392,1.55374232,0.493793054,1.81307374
+relaxed,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1955,1176,0.538613664,1.57884172,,1.24659969
+relaxed,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1950,1185,0.891940315,2.24559585,,1.81307374
+relaxed,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,5,3,0.0284794092,4771,2822,0.380895464,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.667753606,3124,1862,0.326538554,1.06186467,0.10716753,1.24659969
+relaxed,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,5,5,0.493793054,4766,2962,0.706437016,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.0927160841,3124,1975,0.654651102,1.5217959,0.493793054,1.81307374
+relaxed,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,,1.24659969
+relaxed,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,,1.81307374
+relaxed,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,4,2,-0.0223050846,4771,2822,0.380895464,THIN,2013-12-24 2017-04-25 2017-04-26 2025-12-24,0.539450746,3269,1951,0.331506677,1.04402708,0.0901285542,1.24659969
+relaxed,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,4,4,0.420843176,4766,2962,0.706437016,THIN,2013-12-24 2017-04-25 2017-04-26 2025-12-24,0.149184624,3269,2057,0.654254602,1.47175266,0.420843176,1.81307374
+relaxed,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.597273819,4771,2822,0.380895464,THIN,2017-04-24,0.591490254,1502,871,0.59449593,2.08867445,0.597273819,1.24659969
+relaxed,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,1.06269534,4766,2962,0.706437016,THIN,2017-04-24,0.621485522,1497,905,1.11385177,2.91567171,1.06269534,1.81307374
+relaxed,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,5,3,0.0284794092,4771,2822,0.380895464,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.667753606,3662,2194,0.366046368,1.09819506,0.10716753,1.24659969
+relaxed,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,5,5,0.493793054,4766,2962,0.706437016,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.0927160841,3662,2299,0.664887047,1.53870101,0.493793054,1.81307374
+relaxed,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,,1.24659969
+relaxed,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,,1.81307374
+relaxed,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,3,2,0.0284794092,4771,2822,0.380895464,THIN,2013-12-24 2017-04-25 2017-04-26,0.635703748,2261,1320,0.322558928,1.20718127,0.0730895784,1.24659969
+relaxed,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,3,3,0.347893297,4766,2962,0.706437016,THIN,2013-12-24 2017-04-25 2017-04-26,0.240045212,2261,1382,0.635772257,1.67397367,0.347893297,1.81307374
+relaxed,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,2,1,-0.232083382,4771,2822,0.380895464,THIN,2017-04-24 2025-12-24,0.65013928,2504,1497,0.433770636,1.31635425,0.829357201,1.24659969
+relaxed,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,2,2,0.778244199,4766,2962,0.706437016,THIN,2017-04-24 2025-12-24,0.386244255,2499,1575,0.839880998,1.94168926,0.778244199,1.81307374
+relaxed,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,2,1,-0.0223050846,4771,2822,0.380895464,THIN,2013-12-24 2017-04-26,0.65013928,2364,1324,0.238369189,1.17600199,0.0507844938,1.24659969
+relaxed,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,2,2,0.386266824,4766,2962,0.706437016,THIN,2013-12-24 2017-04-26,0.386244255,2362,1378,0.491900437,1.69948329,0.386266824,1.81307374
+relaxed,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,3,2,0.10716753,4771,2822,0.380895464,THIN,2017-04-24 2017-04-25 2025-12-24,0.635703748,2385,1483,0.55344028,1.35713816,0.597273819,1.24659969
+relaxed,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,3,3,0.493793054,4766,2962,0.706437016,THIN,2017-04-24 2017-04-25 2025-12-24,0.240045212,2382,1570,0.962885021,1.93350457,0.493793054,1.81307374
+relaxed,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,2246,1365,0.531627915,1.59305263,,1.24659969
+relaxed,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,2241,1397,0.942867771,2.22302853,,1.81307374
+relaxed,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,5,3,0.0284794092,4771,2822,0.380895464,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.667753606,2525,1457,0.28335281,1.04785075,0.10716753,1.24659969
+relaxed,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,5,5,0.493793054,4766,2962,0.706437016,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.0927160841,2525,1565,0.602161105,1.51706567,0.493793054,1.81307374
+relaxed,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,97,59,0.326712197,1.74388592,,1.24659969
+relaxed,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,97,58,1.23961384,2.49206037,,1.81307374
+relaxed,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,5,3,0.0284794092,4771,2822,0.380895464,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.667753606,3967,2380,0.400676228,1.18843898,0.10716753,1.24659969
+relaxed,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,5,5,0.493793054,4766,2962,0.706437016,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.0927160841,3962,2517,0.719278769,1.68077131,0.493793054,1.81307374
+relaxed,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,4,3,0.0678234696,4771,2822,0.380895464,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26,0.460549254,1836,1102,0.367564998,1.12835703,0.0901285542,1.24659969
+relaxed,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,4,4,0.429029098,4766,2962,0.706437016,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26,0.149184624,1831,1200,0.688556089,1.5239984,0.429029098,1.81307374
+relaxed,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,1,0,-1.06144058,4771,2822,0.380895464,THIN,2025-12-24,0.408509746,1981,1182,0.434161892,1.23916377,1.06144058,1.24659969
+relaxed,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,1,1,0.493793054,4766,2962,0.706437016,THIN,2025-12-24,0.621485522,1981,1221,0.72680181,1.79409847,0.493793054,1.81307374
+relaxed,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,2,0,-0.567265081,4771,2822,0.380895464,THIN,2013-12-24 2025-12-24,0.166880213,2000,1180,0.391681512,1.21551095,0.567265081,1.24659969
+relaxed,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,2,2,0.378080901,4766,2962,0.706437016,THIN,2013-12-24 2025-12-24,0.386244255,1996,1214,0.631003002,1.79922973,0.378080901,1.81307374
+relaxed,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,3,3,0.10716753,4771,2822,0.380895464,THIN,2017-04-24 2017-04-25 2017-04-26,0.206939206,2059,1254,0.397804863,1.15235654,0.10716753,1.24659969
+relaxed,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,3,3,0.510164899,4766,2962,0.706437016,THIN,2017-04-24 2017-04-25 2017-04-26,0.240045212,2058,1359,0.840141597,1.61842905,0.510164899,1.81307374
+two_plus,all sessions,^GSPC,all,d5,qualifying close to +5 local closes (pct),0,14,8,0.052258134,4771,2822,0.380895464,,,,4771,2822,0.380895464,1.24659969,0.587722378,1.24659969
+two_plus,all sessions crossing year-end,^GSPC,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,4,2,-0.574954259,90,26,-0.0260147631,THIN,2013-12-24 2013-12-26 2024-12-26 2024-12-27,0.328757933,90,26,-0.0260147631,0.455822478,1.15723289,0.455822478
+two_plus,all sessions crossing year-end,^GSPC,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,4,2,0.0741107608,90,61,0.834108208,THIN,2013-12-24 2013-12-26 2024-12-26 2024-12-27,0.387659854,90,61,0.834108208,1.37303909,0.976802752,1.37303909
+two_plus,all sessions,^GSPC,all,d10,qualifying close to +10 local closes (pct),0,14,11,0.429029098,4766,2962,0.706437016,,,,4766,2962,0.706437016,1.81307374,0.568707402,1.81307374
+two_plus,all sessions crossing year-end,^GSPC,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,5,3,0.3441855,180,82,0,THIN,2013-12-23 2013-12-24 2013-12-26 2024-12-26 2024-12-27,0.417104584,180,82,0,0.656948885,1.11433844,0.656948885
+two_plus,all sessions crossing year-end,^GSPC,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,5,0,-0.588088641,180,122,1.10584825,THIN,2013-12-23 2013-12-24 2013-12-26 2024-12-26 2024-12-27,0.00347358109,180,122,1.10584825,1.57204915,0.588088641,1.57204915
+two_plus,all sessions,^GSPC,week > 0,d5,qualifying close to +5 local closes (pct),0,13,8,0.0760368588,4771,2822,0.380895464,,,,2816,1646,0.299369831,1.10320048,0.578170937,1.24659969
+two_plus,all sessions,^GSPC,week > 0,d10,qualifying close to +10 local closes (pct),0,13,11,0.510164899,4766,2962,0.706437016,,,,2816,1777,0.656094392,1.55374232,0.559332189,1.81307374
+two_plus,all sessions,^GSPC,week <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57545695,4771,2822,0.380895464,THIN,2024-12-26,0.408509746,1955,1176,0.538613664,1.57884172,1.57545695,1.24659969
+two_plus,all sessions,^GSPC,week <= 0,d10,qualifying close to +10 local closes (pct),0,1,0,-3.33526513,4766,2962,0.706437016,THIN,2024-12-26,0.378514478,1950,1185,0.891940315,2.24559585,3.33526513,1.81307374
+two_plus,all sessions,^GSPC,month > 0,d5,qualifying close to +5 local closes (pct),0,14,8,0.052258134,4771,2822,0.380895464,,,,3124,1862,0.326538554,1.06186467,0.587722378,1.24659969
+two_plus,all sessions,^GSPC,month > 0,d10,qualifying close to +10 local closes (pct),0,14,11,0.429029098,4766,2962,0.706437016,,,,3124,1975,0.654651102,1.5217959,0.568707402,1.81307374
+two_plus,all sessions,^GSPC,month <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1647,960,0.536312575,1.85086,,1.24659969
+two_plus,all sessions,^GSPC,month <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1642,987,0.963581331,2.55057768,,1.81307374
+two_plus,all sessions,^GSPC,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,13,7,0.0284794092,4771,2822,0.380895464,,,,3269,1951,0.331506677,1.04402708,0.578170937,1.24659969
+two_plus,all sessions,^GSPC,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,13,10,0.347893297,4766,2962,0.706437016,,,,3269,2057,0.654254602,1.47175266,0.559332189,1.81307374
+two_plus,all sessions,^GSPC,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,1,1,0.597273819,4771,2822,0.380895464,THIN,2017-04-24,0.591490254,1502,871,0.59449593,2.08867445,0.597273819,1.24659969
+two_plus,all sessions,^GSPC,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,1.06269534,4766,2962,0.706437016,THIN,2017-04-24,0.621485522,1497,905,1.11385177,2.91567171,1.06269534,1.81307374
+two_plus,all sessions,^GSPC,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,14,8,0.052258134,4771,2822,0.380895464,,,,3662,2194,0.366046368,1.09819506,0.587722378,1.24659969
+two_plus,all sessions,^GSPC,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,14,11,0.429029098,4766,2962,0.706437016,,,,3662,2299,0.664887047,1.53870101,0.568707402,1.81307374
+two_plus,all sessions,^GSPC,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,1109,628,0.508425575,2.33571748,,1.24659969
+two_plus,all sessions,^GSPC,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,1104,663,1.16761589,3.1832261,,1.81307374
+two_plus,all sessions,^GSPC,y2w > 0,d5,qualifying close to +5 local closes (pct),0,9,5,0.0284794092,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-04-25 2017-04-26 2024-12-26,0.53865087,2261,1320,0.322558928,1.20718127,0.578170937,1.24659969
+two_plus,all sessions,^GSPC,y2w > 0,d10,qualifying close to +10 local closes (pct),0,9,8,0.510164899,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-04-25 2017-04-26 2024-12-26,0.0896499556,2261,1382,0.635772257,1.67397367,0.5196965,1.81307374
+two_plus,all sessions,^GSPC,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,5,3,0.0760368588,4771,2822,0.380895464,THIN,2013-03-04 2013-11-22 2017-03-16 2017-04-24 2024-12-27,0.667753606,2504,1497,0.433770636,1.31635425,0.597273819,1.24659969
+two_plus,all sessions,^GSPC,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,5,3,0.200025784,4766,2962,0.706437016,THIN,2013-03-04 2013-11-22 2017-03-16 2017-04-24 2024-12-27,0.624941215,2499,1575,0.839880998,1.94168926,1.06269534,1.81307374
+two_plus,all sessions,^GSPC,y2m > 0,d5,qualifying close to +5 local closes (pct),0,9,5,0.0284794092,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-26 2024-12-27,0.53865087,2364,1324,0.238369189,1.17600199,0.578170937,1.24659969
+two_plus,all sessions,^GSPC,y2m > 0,d10,qualifying close to +10 local closes (pct),0,9,7,0.510164899,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-26 2024-12-27,0.274357487,2362,1378,0.491900437,1.69948329,0.559332189,1.81307374
+two_plus,all sessions,^GSPC,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,5,3,0.10716753,4771,2822,0.380895464,THIN,2013-03-04 2013-11-22 2017-04-24 2017-04-25 2024-12-26,0.667753606,2385,1483,0.55344028,1.35713816,0.597273819,1.24659969
+two_plus,all sessions,^GSPC,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,5,4,0.347893297,4766,2962,0.706437016,THIN,2013-03-04 2013-11-22 2017-04-24 2017-04-25 2024-12-26,0.375058785,2382,1570,0.962885021,1.93350457,1.06269534,1.81307374
+two_plus,all sessions,^GSPC,rv > 1,d5,qualifying close to +5 local closes (pct),0,5,4,0.380510903,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2013-03-04 2024-12-26 2024-12-27,0.322413019,2246,1365,0.531627915,1.59305263,0.873664666,1.24659969
+two_plus,all sessions,^GSPC,rv > 1,d10,qualifying close to +10 local closes (pct),0,5,3,1.33040636,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2013-03-04 2024-12-26 2024-12-27,0.624941215,2241,1397,0.942867771,2.22302853,1.76370478,1.81307374
+two_plus,all sessions,^GSPC,rv <= 1,d5,qualifying close to +5 local closes (pct),0,9,4,-0.0730895784,4771,2822,0.380895464,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-24 2017-04-25 2017-04-26,0.284601454,2525,1457,0.28335281,1.04785075,0.578170937,1.24659969
+two_plus,all sessions,^GSPC,rv <= 1,d10,qualifying close to +10 local closes (pct),0,9,8,0.347893297,4766,2962,0.706437016,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-24 2017-04-25 2017-04-26,0.0896499556,2525,1565,0.602161105,1.51706567,0.510164899,1.81307374
+two_plus,all sessions,^GSPC,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2822,0.380895464,,,,97,59,0.326712197,1.74388592,,1.24659969
+two_plus,all sessions,^GSPC,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2962,0.706437016,,,,97,58,1.23961384,2.49206037,,1.81307374
+two_plus,all sessions,^GSPC,net <= 0,d5,qualifying close to +5 local closes (pct),0,14,8,0.052258134,4771,2822,0.380895464,,,,3967,2380,0.400676228,1.18843898,0.587722378,1.24659969
+two_plus,all sessions,^GSPC,net <= 0,d10,qualifying close to +10 local closes (pct),0,14,11,0.429029098,4766,2962,0.706437016,,,,3962,2517,0.719278769,1.68077131,0.568707402,1.81307374
+two_plus,all sessions,^GSPC,pctile > 50,d5,qualifying close to +5 local closes (pct),0,10,6,0.0678234696,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-24 2017-04-25 2017-04-26,0.611616884,1836,1102,0.367564998,1.12835703,0.47934092,1.24659969
+two_plus,all sessions,^GSPC,pctile > 50,d10,qualifying close to +10 local closes (pct),0,10,9,0.429029098,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-24 2017-04-25 2017-04-26,0.0609516914,1831,1200,0.688556089,1.5239984,0.5149307,1.81307374
+two_plus,all sessions,^GSPC,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,4,2,-0.749710046,4771,2822,0.380895464,THIN,2013-02-19 2013-03-04 2024-12-26 2024-12-27,0.539450746,1981,1182,0.434161892,1.23916377,1.80464496,1.24659969
+two_plus,all sessions,^GSPC,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,4,2,-0.782245905,4766,2962,0.706437016,THIN,2013-02-19 2013-03-04 2024-12-26 2024-12-27,0.487373023,1981,1221,0.72680181,1.79409847,1.9531396,1.81307374
+two_plus,all sessions,^GSPC,change > 0,d5,qualifying close to +5 local closes (pct),0,8,3,-0.14348381,4771,2822,0.380895464,THIN,2013-03-04 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2024-12-26 2024-12-27,0.18712482,2000,1180,0.391681512,1.21551095,0.846254688,1.24659969
+two_plus,all sessions,^GSPC,change > 0,d10,qualifying close to +10 local closes (pct),0,8,5,0.109512669,4766,2962,0.706437016,THIN,2013-03-04 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2024-12-26 2024-12-27,0.643426906,1996,1214,0.631003002,1.79922973,0.539514344,1.81307374
+two_plus,all sessions,^GSPC,change <= 0,d5,qualifying close to +5 local closes (pct),0,6,5,0.243839216,4771,2822,0.380895464,THIN,2013-01-03 2013-01-04 2013-02-19 2017-04-24 2017-04-25 2017-04-26,0.220280223,2059,1254,0.397804863,1.15235654,0.488892361,1.24659969
+two_plus,all sessions,^GSPC,change <= 0,d10,qualifying close to +10 local closes (pct),0,6,6,0.82038898,4766,2962,0.706437016,THIN,2013-01-03 2013-01-04 2013-02-19 2017-04-24 2017-04-25 2017-04-26,0.057621704,2058,1359,0.840141597,1.61842905,0.82038898,1.81307374
+combined,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,672,360,0.701239577,4771,2204,-1.04610057,,,,4771,2204,-1.04610057,8.12407965,7.55160841,8.12407965
+combined,all sessions crossing year-end,^VIX,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,17,15,8.78073243,90,49,1.04086467,,,,90,49,1.04086467,4.92496288,8.78073243,4.92496288
+combined,all sessions crossing year-end,^VIX,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,17,8,-2.94314104,90,36,-2.0547576,,,,90,36,-2.0547576,7.28633464,7.55042903,7.28633464
+combined,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,672,353,1.14034752,4766,2193,-1.39245128,,,,4766,2193,-1.39245128,10.4349797,9.73522261,10.4349797
+combined,all sessions crossing year-end,^VIX,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,42,32,8.7691414,180,98,1.04086467,,,,180,98,1.04086467,7.53164977,9.0295419,7.53164977
+combined,all sessions crossing year-end,^VIX,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,42,20,-1.45469678,180,71,-3.14196214,,,,180,71,-3.14196214,9.25253732,7.41381036,9.25253732
+combined,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,267,110,-2.70134574,4771,2204,-1.04610057,,,,2210,892,-3.11969711,9.52449483,8.5002797,8.12407965
+combined,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,267,106,-2.82392154,4766,2193,-1.39245128,,,,2205,876,-3.76835856,11.9515877,9.92148694,10.4349797
+combined,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,405,250,2.18923984,4771,2204,-1.04610057,,,,2561,1312,0.340594251,7.32728679,6.79468301,8.12407965
+combined,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,405,247,3.52112801,4766,2193,-1.39245128,,,,2561,1317,0.532860603,9.27223388,9.50446046,10.4349797
+combined,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,269,115,-1.87828694,4771,2204,-1.04610057,,,,2184,875,-3.42151573,10.3266444,8.86178972,8.12407965
+combined,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,269,124,-1.57088062,4766,2193,-1.39245128,,,,2179,860,-4.33526282,13.2961709,10.4877298,10.4349797
+combined,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,403,245,2.1473916,4771,2204,-1.04610057,,,,2587,1329,0.411855318,6.84253847,6.76417197,8.12407965
+combined,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,403,229,2.07308563,4766,2193,-1.39245128,,,,2587,1333,0.532860603,8.76494182,8.99007054,10.4349797
+combined,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,177,68,-4.81245789,4771,2204,-1.04610057,,,,1858,698,-4.66703119,11.1628177,10.2918595,8.12407965
+combined,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,177,74,-2.85142422,4766,2193,-1.39245128,,,,1853,684,-6.30891869,14.6462109,11.102297,10.4349797
+combined,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,495,292,1.58103163,4771,2204,-1.04610057,,,,2913,1506,0.478182462,6.84050258,6.81431181,8.12407965
+combined,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,495,279,2.00803346,4766,2193,-1.39245128,,,,2913,1509,0.643317756,8.67767937,9.46969688,10.4349797
+combined,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,188,75,-2.82275236,4771,2204,-1.04610057,,,,1720,636,-5.3421458,11.3805753,9.91169319,8.12407965
+combined,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,188,78,-4.17543276,4766,2193,-1.39245128,,,,1715,566,-8.01232764,15.0736678,13.7493201,10.4349797
+combined,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,484,285,1.60292448,4771,2204,-1.04610057,,,,3051,1568,0.429802432,6.95006582,6.82820791,8.12407965
+combined,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,484,275,2.16563826,4766,2193,-1.39245128,,,,3051,1627,1.11111111,8.63422607,8.44992196,10.4349797
+combined,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,319,183,2.1473916,4771,2204,-1.04610057,,,,2261,1108,-0.295566996,7.92349604,7.91505523,8.12407965
+combined,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,319,176,1.46460786,4766,2193,-1.39245128,,,,2261,1095,-0.5417933,9.88676197,8.62944537,10.4349797
+combined,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,353,177,0.0370241718,4771,2204,-1.04610057,,,,2504,1093,-1.79914582,8.31393354,7.31372459,8.12407965
+combined,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,353,177,0.2371014,4766,2193,-1.39245128,,,,2499,1092,-2.33312121,11.1111166,10.0849236,10.4349797
+combined,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,321,179,1.1126554,4771,2204,-1.04610057,,,,2364,1142,-0.518044571,8.26078943,7.36568791,8.12407965
+combined,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,321,190,3.28526295,4766,2193,-1.39245128,,,,2362,1146,-0.436256131,10.6027489,9.66458098,10.4349797
+combined,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,351,181,0.445079041,4771,2204,-1.04610057,,,,2385,1049,-1.52505469,8.08556762,7.80392067,8.12407965
+combined,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,351,163,-0.735888817,4766,2193,-1.39245128,,,,2382,1035,-2.20911795,10.3544833,9.85282068,10.4349797
+combined,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,341,169,-0.156989459,4771,2204,-1.04610057,,,,2337,969,-2.52721476,9.10878324,7.80392067,8.12407965
+combined,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,341,170,-0.0779974684,4766,2193,-1.39245128,,,,2332,930,-3.90220312,11.7442286,10.1199356,10.4349797
+combined,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,331,191,1.38211442,4771,2204,-1.04610057,,,,2434,1235,0.227660873,7.49521714,7.37659386,8.12407965
+combined,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,331,183,1.88013917,4766,2193,-1.39245128,,,,2434,1263,0.710610463,9.44196264,9.39119073,10.4349797
+combined,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,48,29,1.94919984,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,10.0253781,8.12407965
+combined,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,48,30,7.13367369,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,15.1530574,10.4349797
+combined,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,519,275,0.623052358,4771,2204,-1.04610057,,,,3753,1751,-0.902645656,8.12407965,7.39458883,8.12407965
+combined,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,519,275,1.18109717,4766,2193,-1.39245128,,,,3748,1783,-0.81432279,10.376502,9.1074685,10.4349797
+combined,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,318,165,0.544980462,4771,2204,-1.04610057,,,,2154,985,-1.168529,8.6288748,7.44696643,8.12407965
+combined,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,318,170,1.27163525,4766,2193,-1.39245128,,,,2150,1001,-1.11181689,11.2323653,9.86183322,10.4349797
+combined,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,223,120,0.904034168,4771,2204,-1.04610057,,,,1663,788,-0.749322943,8.10611943,8.03212746,8.12407965
+combined,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,223,117,1.02214555,4766,2193,-1.39245128,,,,1662,784,-1.05837952,9.96371457,8.82352995,10.4349797
+combined,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,260,145,1.29761282,4771,2204,-1.04610057,,,,1935,907,-0.845069628,8.20939444,7.85877765,8.12407965
+combined,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,260,136,0.979372897,4766,2193,-1.39245128,,,,1930,870,-1.80425511,10.7954194,9.48707867,10.4349797
+combined,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,307,159,0.408443985,4771,2204,-1.04610057,,,,2124,981,-1.02419747,8.31800378,7.39458883,8.12407965
+combined,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,307,169,1.62122529,4766,2193,-1.39245128,,,,2124,1029,-0.552900599,10.3347267,9.66312215,10.4349797
+A,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,48,24,0.0841170883,4771,2204,-1.04610057,,,,4771,2204,-1.04610057,8.12407965,6.81839351,8.12407965
+A,all sessions crossing year-end,^VIX,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,3,3,17.7868358,90,49,1.04086467,THIN,2014-12-24 2024-12-26 2024-12-27,0.161384088,90,49,1.04086467,4.92496288,17.7868358,4.92496288
+A,all sessions crossing year-end,^VIX,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,3,0,-7.34374891,90,36,-2.0547576,THIN,2014-12-24 2024-12-26 2024-12-27,0.216,90,36,-2.0547576,7.28633464,7.34374891,7.28633464
+A,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,48,22,-1.13414596,4766,2193,-1.39245128,,,,4766,2193,-1.39245128,10.4349797,6.81070796,10.4349797
+A,all sessions crossing year-end,^VIX,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,5,5,25.9016443,180,98,1.04086467,THIN,2014-12-22 2014-12-23 2014-12-24 2024-12-26 2024-12-27,0.0478374315,180,98,1.04086467,7.53164977,25.9016443,7.53164977
+A,all sessions crossing year-end,^VIX,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,5,3,0.572909889,180,71,-3.14196214,THIN,2014-12-22 2014-12-23 2014-12-24 2024-12-26 2024-12-27,0.307885196,180,71,-3.14196214,9.25253732,8.59375761,9.25253732
+A,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,3,0,-4.58970683,4771,2204,-1.04610057,THIN,2013-03-04 2016-11-09 2017-05-24,0.155757639,2210,892,-3.11969711,9.52449483,4.58970683,8.12407965
+A,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,3,1,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04 2016-11-09 2017-05-24,0.559671858,2205,876,-3.76835856,11.9515877,4.63954719,10.4349797
+A,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,45,24,0.600149469,4771,2204,-1.04610057,,,,2561,1312,0.340594251,7.32728679,6.84210402,8.12407965
+A,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,45,21,-0.450108524,4766,2193,-1.39245128,,,,2561,1317,0.532860603,9.27223388,6.8219606,10.4349797
+A,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,21,12,0.600149469,4771,2204,-1.04610057,,,,2184,875,-3.42151573,10.3266444,7.16215846,8.12407965
+A,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,21,9,-1.81818339,4766,2193,-1.39245128,,,,2179,860,-4.33526282,13.2961709,6.8219606,10.4349797
+A,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,27,12,-1.29740627,4771,2204,-1.04610057,,,,2587,1329,0.411855318,6.84253847,5.2702684,8.12407965
+A,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,27,13,-0.29917698,4766,2193,-1.39245128,,,,2587,1333,0.532860603,8.76494182,6.79945533,10.4349797
+A,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,12,6,-0.0981318534,4771,2204,-1.04610057,,,,1858,698,-4.66703119,11.1628177,8.51613964,8.12407965
+A,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,12,6,0.213442715,4766,2193,-1.39245128,,,,1853,684,-6.30891869,14.6462109,8.34640317,10.4349797
+A,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,36,18,0.0841170883,4771,2204,-1.04610057,,,,2913,1506,0.478182462,6.84050258,5.56276381,8.12407965
+A,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,36,16,-1.13414596,4766,2193,-1.39245128,,,,2913,1509,0.643317756,8.67767937,6.46903253,10.4349797
+A,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,14,10,9.08120208,4771,2204,-1.04610057,,,,1720,636,-5.3421458,11.3805753,9.67384568,8.12407965
+A,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,14,11,6.98076711,4766,2193,-1.39245128,,,,1715,566,-8.01232764,15.0736678,12.2736741,10.4349797
+A,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,34,14,-1.4321136,4771,2204,-1.04610057,,,,3051,1568,0.429802432,6.95006582,5.11668946,8.12407965
+A,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,34,11,-2.74507225,4766,2193,-1.39245128,,,,3051,1627,1.11111111,8.63422607,5.70818993,10.4349797
+A,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,35,20,3.42657178,4771,2204,-1.04610057,,,,2261,1108,-0.295566996,7.92349604,6.79468301,8.12407965
+A,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,35,19,1.35135005,4766,2193,-1.39245128,,,,2261,1095,-0.5417933,9.88676197,6.8219606,10.4349797
+A,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,13,4,-5.3140084,4771,2204,-1.04610057,,,,2504,1093,-1.79914582,8.31393354,6.84210402,8.12407965
+A,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,13,3,-4.63954719,4766,2193,-1.39245128,,,,2499,1092,-2.33312121,11.1111166,6.13860974,10.4349797
+A,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,24,12,0.0402017949,4771,2204,-1.04610057,,,,2364,1142,-0.518044571,8.26078943,6.34868162,8.12407965
+A,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,24,13,1.48548421,4766,2193,-1.39245128,,,,2362,1146,-0.436256131,10.6027489,7.01013503,10.4349797
+A,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,24,12,0.10205669,4771,2204,-1.04610057,,,,2385,1049,-1.52505469,8.08556762,6.97842073,8.12407965
+A,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,24,9,-2.74507225,4766,2193,-1.39245128,,,,2382,1035,-2.20911795,10.3544833,5.82818456,10.4349797
+A,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,45,23,0.564270265,4771,2204,-1.04610057,,,,2337,969,-2.52721476,9.10878324,7.16215846,8.12407965
+A,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,45,21,-0.450108524,4766,2193,-1.39245128,,,,2332,930,-3.90220312,11.7442286,6.8219606,10.4349797
+A,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,3,1,-0.396036089,4771,2204,-1.04610057,THIN,2012-03-13 2016-11-09 2025-08-08,0.556953397,2434,1235,0.227660873,7.49521714,4.58970683,8.12407965
+A,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,3,1,-6.13860974,4766,2193,-1.39245128,THIN,2012-03-13 2016-11-09 2025-08-08,0.559671858,2434,1263,0.710610463,9.44196264,6.13860974,10.4349797
+A,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,2,2,21.6786173,4771,2204,-1.04610057,THIN,2015-01-26 2018-04-17,0.21340488,311,137,-2.03174409,9.79270842,21.6786173,8.12407965
+A,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,2,2,10.5484782,4766,2193,-1.39245128,THIN,2015-01-26 2018-04-17,0.21172356,311,119,-4.47856561,12.4999929,10.5484782,10.4349797
+A,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,45,21,-0.483866676,4771,2204,-1.04610057,,,,3753,1751,-0.902645656,8.12407965,6.79468301,8.12407965
+A,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,45,20,-2.33083019,4766,2193,-1.39245128,,,,3748,1783,-0.81432279,10.376502,6.8219606,10.4349797
+A,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,21,12,0.965254679,4771,2204,-1.04610057,,,,2154,985,-1.168529,8.6288748,5.3140084,8.12407965
+A,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,21,12,1.4225948,4766,2193,-1.39245128,,,,2150,1001,-1.11181689,11.2323653,7.44466578,10.4349797
+A,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,26,11,-1.62767161,4771,2204,-1.04610057,,,,1663,788,-0.749322943,8.10611943,7.17120655,8.12407965
+A,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,26,10,-2.49134425,4766,2193,-1.39245128,,,,1662,784,-1.05837952,9.96371457,6.46903253,10.4349797
+A,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,25,9,-1.95793695,4771,2204,-1.04610057,,,,1935,907,-0.845069628,8.20939444,6.79468301,8.12407965
+A,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,25,6,-5.51775939,4766,2193,-1.39245128,,,,1930,870,-1.80425511,10.7954194,6.8219606,10.4349797
+A,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,22,14,4.83185576,4771,2204,-1.04610057,,,,2124,981,-1.02419747,8.31800378,7.2555319,8.12407965
+A,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,22,16,2.86620041,4766,2193,-1.39245128,,,,2124,1029,-0.552900599,10.3347267,6.95328149,10.4349797
+AB,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,3,0,-3.3984112,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2017-04-25,0.155757639,4771,2204,-1.04610057,8.12407965,3.3984112,8.12407965
+AB,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,3,0,-7.43494585,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2017-04-25,0.157346557,4766,2193,-1.39245128,10.4349797,7.43494585,10.4349797
+AB,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2210,892,-3.11969711,9.52449483,,8.12407965
+AB,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2205,876,-3.76835856,11.9515877,,10.4349797
+AB,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,3,0,-3.3984112,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2017-04-25,0.155757639,2561,1312,0.340594251,7.32728679,3.3984112,8.12407965
+AB,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,3,0,-7.43494585,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2017-04-25,0.157346557,2561,1317,0.532860603,9.27223388,7.43494585,10.4349797
+AB,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2184,875,-3.42151573,10.3266444,,8.12407965
+AB,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2179,860,-4.33526282,13.2961709,,10.4349797
+AB,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,3,0,-3.3984112,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2017-04-25,0.155757639,2587,1329,0.411855318,6.84253847,3.3984112,8.12407965
+AB,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,3,0,-7.43494585,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2017-04-25,0.157346557,2587,1333,0.532860603,8.76494182,7.43494585,10.4349797
+AB,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1858,698,-4.66703119,11.1628177,,8.12407965
+AB,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1853,684,-6.30891869,14.6462109,,10.4349797
+AB,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,3,0,-3.3984112,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2017-04-25,0.155757639,2913,1506,0.478182462,6.84050258,3.3984112,8.12407965
+AB,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,3,0,-7.43494585,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2017-04-25,0.157346557,2913,1509,0.643317756,8.67767937,7.43494585,10.4349797
+AB,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1720,636,-5.3421458,11.3805753,,8.12407965
+AB,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1715,566,-8.01232764,15.0736678,,10.4349797
+AB,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,3,0,-3.3984112,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2017-04-25,0.155757639,3051,1568,0.429802432,6.95006582,3.3984112,8.12407965
+AB,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,3,0,-7.43494585,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2017-04-25,0.157346557,3051,1627,1.11111111,8.63422607,7.43494585,10.4349797
+AB,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,3,0,-3.3984112,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2017-04-25,0.155757639,2261,1108,-0.295566996,7.92349604,3.3984112,8.12407965
+AB,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,3,0,-7.43494585,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2017-04-25,0.157346557,2261,1095,-0.5417933,9.88676197,7.43494585,10.4349797
+AB,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2504,1093,-1.79914582,8.31393354,,8.12407965
+AB,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2499,1092,-2.33312121,11.1111166,,10.4349797
+AB,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,2,0,-5.37365827,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04,0.289489559,2364,1142,-0.518044571,8.26078943,5.37365827,8.12407965
+AB,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,2,0,-8.352728,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04,0.291454991,2362,1146,-0.436256131,10.6027489,8.352728,10.4349797
+AB,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,2385,1049,-1.52505469,8.08556762,1.57992633,8.12407965
+AB,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,2382,1035,-2.20911795,10.3544833,7.43494585,10.4349797
+AB,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,3,0,-3.3984112,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2017-04-25,0.155757639,2337,969,-2.52721476,9.10878324,3.3984112,8.12407965
+AB,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,3,0,-7.43494585,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2017-04-25,0.157346557,2332,930,-3.90220312,11.7442286,7.43494585,10.4349797
+AB,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2434,1235,0.227660873,7.49521714,,8.12407965
+AB,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2434,1263,0.710610463,9.44196264,,10.4349797
+AB,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,,8.12407965
+AB,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,,10.4349797
+AB,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,3,0,-3.3984112,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2017-04-25,0.155757639,3753,1751,-0.902645656,8.12407965,3.3984112,8.12407965
+AB,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,3,0,-7.43494585,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2017-04-25,0.157346557,3748,1783,-0.81432279,10.376502,7.43494585,10.4349797
+AB,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,2154,985,-1.168529,8.6288748,1.57992633,8.12407965
+AB,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,2150,1001,-1.11181689,11.2323653,7.43494585,10.4349797
+AB,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,2,0,-5.37365827,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04,0.289489559,1663,788,-0.749322943,8.10611943,5.37365827,8.12407965
+AB,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,2,0,-8.352728,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04,0.291454991,1662,784,-1.05837952,9.96371457,8.352728,10.4349797
+AB,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,1935,907,-0.845069628,8.20939444,1.57992633,8.12407965
+AB,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,1930,870,-1.80425511,10.7954194,7.43494585,10.4349797
+AB,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,2,0,-5.37365827,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04,0.289489559,2124,981,-1.02419747,8.31800378,5.37365827,8.12407965
+AB,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,2,0,-8.352728,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04,0.291454991,2124,1029,-0.552900599,10.3347267,8.352728,10.4349797
+ABC,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,4771,2204,-1.04610057,8.12407965,,8.12407965
+ABC,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,4766,2193,-1.39245128,10.4349797,,10.4349797
+ABC,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2210,892,-3.11969711,9.52449483,,8.12407965
+ABC,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2205,876,-3.76835856,11.9515877,,10.4349797
+ABC,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2561,1312,0.340594251,7.32728679,,8.12407965
+ABC,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2561,1317,0.532860603,9.27223388,,10.4349797
+ABC,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2184,875,-3.42151573,10.3266444,,8.12407965
+ABC,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2179,860,-4.33526282,13.2961709,,10.4349797
+ABC,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2587,1329,0.411855318,6.84253847,,8.12407965
+ABC,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2587,1333,0.532860603,8.76494182,,10.4349797
+ABC,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1858,698,-4.66703119,11.1628177,,8.12407965
+ABC,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1853,684,-6.30891869,14.6462109,,10.4349797
+ABC,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2913,1506,0.478182462,6.84050258,,8.12407965
+ABC,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2913,1509,0.643317756,8.67767937,,10.4349797
+ABC,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1720,636,-5.3421458,11.3805753,,8.12407965
+ABC,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1715,566,-8.01232764,15.0736678,,10.4349797
+ABC,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,3051,1568,0.429802432,6.95006582,,8.12407965
+ABC,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,3051,1627,1.11111111,8.63422607,,10.4349797
+ABC,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2261,1108,-0.295566996,7.92349604,,8.12407965
+ABC,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2261,1095,-0.5417933,9.88676197,,10.4349797
+ABC,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2504,1093,-1.79914582,8.31393354,,8.12407965
+ABC,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2499,1092,-2.33312121,11.1111166,,10.4349797
+ABC,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2364,1142,-0.518044571,8.26078943,,8.12407965
+ABC,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2362,1146,-0.436256131,10.6027489,,10.4349797
+ABC,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2385,1049,-1.52505469,8.08556762,,8.12407965
+ABC,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2382,1035,-2.20911795,10.3544833,,10.4349797
+ABC,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2337,969,-2.52721476,9.10878324,,8.12407965
+ABC,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2332,930,-3.90220312,11.7442286,,10.4349797
+ABC,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2434,1235,0.227660873,7.49521714,,8.12407965
+ABC,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2434,1263,0.710610463,9.44196264,,10.4349797
+ABC,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,,8.12407965
+ABC,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,,10.4349797
+ABC,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,3753,1751,-0.902645656,8.12407965,,8.12407965
+ABC,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,3748,1783,-0.81432279,10.376502,,10.4349797
+ABC,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2154,985,-1.168529,8.6288748,,8.12407965
+ABC,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2150,1001,-1.11181689,11.2323653,,10.4349797
+ABC,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1663,788,-0.749322943,8.10611943,,8.12407965
+ABC,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1662,784,-1.05837952,9.96371457,,10.4349797
+ABC,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1935,907,-0.845069628,8.20939444,,8.12407965
+ABC,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1930,870,-1.80425511,10.7954194,,10.4349797
+ABC,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2124,981,-1.02419747,8.31800378,,8.12407965
+ABC,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2124,1029,-0.552900599,10.3347267,,10.4349797
+AC,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,5,2,-1.56682092,4771,2204,-1.04610057,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.571054586,4771,2204,-1.04610057,8.12407965,6.73432182,8.12407965
+AC,all sessions crossing year-end,^VIX,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,2,2,13.2821345,90,49,1.04086467,THIN,2024-12-26 2024-12-27,0.296419753,90,49,1.04086467,4.92496288,13.2821345,4.92496288
+AC,all sessions crossing year-end,^VIX,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,2,0,-7.2910681,90,36,-2.0547576,THIN,2024-12-26 2024-12-27,0.36,90,36,-2.0547576,7.28633464,7.2910681,7.28633464
+AC,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,5,2,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.574432033,4766,2193,-1.39245128,10.4349797,9.87084575,10.4349797
+AC,all sessions crossing year-end,^VIX,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,2,2,13.2821345,180,98,1.04086467,THIN,2024-12-26 2024-12-27,0.296419753,180,98,1.04086467,7.53164977,13.2821345,7.53164977
+AC,all sessions crossing year-end,^VIX,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,2,2,9.22189852,180,71,-3.14196214,THIN,2024-12-26 2024-12-27,0.15558642,180,71,-3.14196214,9.25253732,9.22189852,9.25253732
+AC,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,1,0,-17.4875073,4771,2204,-1.04610057,THIN,2013-03-04,0.538042339,2210,892,-3.11969711,9.52449483,17.4875073,8.12407965
+AC,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,1,0,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04,0.539865715,2205,876,-3.76835856,11.9515877,4.63954719,10.4349797
+AC,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,4,2,-0.50127533,4771,2204,-1.04610057,THIN,2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.628382057,2561,1312,0.340594251,7.32728679,4.15057137,8.12407965
+AC,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,4,2,5.70272521,4766,2193,-1.39245128,THIN,2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.625451806,2561,1317,0.532860603,9.27223388,13.5874583,10.4349797
+AC,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,3,1,-6.73432182,4771,2204,-1.04610057,THIN,2013-03-04 2017-04-24 2024-12-27,0.556953397,2184,875,-3.42151573,10.3266444,6.73432182,8.12407965
+AC,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,3,1,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04 2017-04-24 2024-12-27,0.559671858,2179,860,-4.33526282,13.2961709,9.87084575,10.4349797
+AC,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,2,1,3.96879477,4771,2204,-1.04610057,THIN,2017-04-26 2024-12-26,0.710510441,2587,1329,0.411855318,6.84253847,5.5356157,8.12407965
+AC,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,2,1,12.1898654,4766,2193,-1.39245128,THIN,2017-04-26 2024-12-26,0.708545009,2587,1333,0.532860603,8.76494182,18.0884858,10.4349797
+AC,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,2,0,-12.1109145,4771,2204,-1.04610057,THIN,2013-03-04 2017-04-24,0.289489559,1858,698,-4.66703119,11.1628177,12.1109145,8.12407965
+AC,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,2,0,-7.25519647,4766,2193,-1.39245128,THIN,2013-03-04 2017-04-24,0.291454991,1853,684,-6.30891869,14.6462109,7.25519647,10.4349797
+AC,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,3,2,0.564270265,4771,2204,-1.04610057,THIN,2017-04-26 2024-12-26 2024-12-27,0.443046603,2913,1506,0.478182462,6.84050258,1.56682092,8.12407965
+AC,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,3,2,17.3040709,4766,2193,-1.39245128,THIN,2017-04-26 2024-12-26 2024-12-27,0.440328142,2913,1509,0.643317756,8.67767937,17.3040709,10.4349797
+AC,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,1,0,-6.73432182,4771,2204,-1.04610057,THIN,2017-04-24,0.538042339,1720,636,-5.3421458,11.3805753,6.73432182,8.12407965
+AC,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,1,0,-9.87084575,4766,2193,-1.39245128,THIN,2017-04-24,0.539865715,1715,566,-8.01232764,15.0736678,9.87084575,10.4349797
+AC,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,4,2,-0.50127533,4771,2204,-1.04610057,THIN,2013-03-04 2017-04-26 2024-12-26 2024-12-27,0.628382057,3051,1568,0.429802432,6.95006582,5.5356157,8.12407965
+AC,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,4,2,6.33226185,4766,2193,-1.39245128,THIN,2013-03-04 2017-04-26 2024-12-26 2024-12-27,0.625451806,3051,1627,1.11111111,8.63422607,11.6013457,10.4349797
+AC,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,2,1,3.96879477,4771,2204,-1.04610057,THIN,2017-04-26 2024-12-26,0.710510441,2261,1108,-0.295566996,7.92349604,5.5356157,8.12407965
+AC,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,2,1,12.1898654,4766,2193,-1.39245128,THIN,2017-04-26 2024-12-26,0.708545009,2261,1095,-0.5417933,9.88676197,18.0884858,10.4349797
+AC,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,3,1,-6.73432182,4771,2204,-1.04610057,THIN,2013-03-04 2017-04-24 2024-12-27,0.556953397,2504,1093,-1.79914582,8.31393354,6.73432182,8.12407965
+AC,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,3,1,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04 2017-04-24 2024-12-27,0.559671858,2499,1092,-2.33312121,11.1111166,9.87084575,10.4349797
+AC,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,2,1,-0.50127533,4771,2204,-1.04610057,THIN,2017-04-26 2024-12-27,0.710510441,2364,1142,-0.518044571,8.26078943,1.0655456,8.12407965
+AC,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,2,1,5.70272521,4766,2193,-1.39245128,THIN,2017-04-26 2024-12-27,0.708545009,2362,1146,-0.436256131,10.6027489,11.6013457,10.4349797
+AC,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,3,1,-6.73432182,4771,2204,-1.04610057,THIN,2013-03-04 2017-04-24 2024-12-26,0.556953397,2385,1049,-1.52505469,8.08556762,9.50441047,8.12407965
+AC,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,3,1,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04 2017-04-24 2024-12-26,0.559671858,2382,1035,-2.20911795,10.3544833,9.87084575,10.4349797
+AC,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,5,2,-1.56682092,4771,2204,-1.04610057,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.571054586,2337,969,-2.52721476,9.10878324,6.73432182,8.12407965
+AC,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,5,2,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.574432033,2332,930,-3.90220312,11.7442286,9.87084575,10.4349797
+AC,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2434,1235,0.227660873,7.49521714,,8.12407965
+AC,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2434,1263,0.710610463,9.44196264,,10.4349797
+AC,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,,8.12407965
+AC,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,,10.4349797
+AC,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,5,2,-1.56682092,4771,2204,-1.04610057,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.571054586,3753,1751,-0.902645656,8.12407965,6.73432182,8.12407965
+AC,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,5,2,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04 2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.574432033,3748,1783,-0.81432279,10.376502,9.87084575,10.4349797
+AC,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,4,2,-0.50127533,4771,2204,-1.04610057,THIN,2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.628382057,2154,985,-1.168529,8.6288748,4.15057137,8.12407965
+AC,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,4,2,5.70272521,4766,2193,-1.39245128,THIN,2017-04-24 2017-04-26 2024-12-26 2024-12-27,0.625451806,2150,1001,-1.11181689,11.2323653,13.5874583,10.4349797
+AC,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,1,0,-17.4875073,4771,2204,-1.04610057,THIN,2013-03-04,0.538042339,1663,788,-0.749322943,8.10611943,17.4875073,8.12407965
+AC,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,1,0,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04,0.539865715,1662,784,-1.05837952,9.96371457,4.63954719,10.4349797
+AC,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,2,0,-4.15057137,4771,2204,-1.04610057,THIN,2017-04-24 2017-04-26,0.289489559,1935,907,-0.845069628,8.20939444,4.15057137,8.12407965
+AC,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,2,0,-7.88473311,4766,2193,-1.39245128,THIN,2017-04-24 2017-04-26,0.291454991,1930,870,-1.80425511,10.7954194,7.88473311,10.4349797
+AC,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,3,2,0.564270265,4771,2204,-1.04610057,THIN,2013-03-04 2024-12-26 2024-12-27,0.443046603,2124,981,-1.02419747,8.31800378,9.50441047,8.12407965
+AC,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,3,2,17.3040709,4766,2193,-1.39245128,THIN,2013-03-04 2024-12-26 2024-12-27,0.440328142,2124,1029,-0.552900599,10.3347267,17.3040709,10.4349797
+B,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,67,35,0.297840364,4771,2204,-1.04610057,,,,4771,2204,-1.04610057,8.12407965,5.54207475,8.12407965
+B,all sessions crossing year-end,^VIX,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,3,2,9.93590361,90,49,1.04086467,THIN,2013-12-24 2013-12-26 2022-12-30,0.566491084,90,49,1.04086467,4.92496288,9.93590361,4.92496288
+B,all sessions crossing year-end,^VIX,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,3,3,1.38439887,90,36,-2.0547576,THIN,2013-12-24 2013-12-26 2022-12-30,0.064,90,36,-2.0547576,7.28633464,1.38439887,7.28633464
+B,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,67,29,-2.1122534,4766,2193,-1.39245128,,,,4766,2193,-1.39245128,10.4349797,9.5387334,10.4349797
+B,all sessions crossing year-end,^VIX,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,4,3,7.57531494,180,98,1.04086467,THIN,2013-12-23 2013-12-24 2013-12-26 2022-12-30,0.381942341,180,98,1.04086467,7.53164977,7.57531494,7.53164977
+B,all sessions crossing year-end,^VIX,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,4,0,-8.42761696,180,71,-3.14196214,THIN,2013-12-23 2013-12-24 2013-12-26 2022-12-30,0.134467079,180,71,-3.14196214,9.25253732,8.42761696,9.25253732
+B,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,20,8,-2.59777919,4771,2204,-1.04610057,,,,2210,892,-3.11969711,9.52449483,7.16996142,8.12407965
+B,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,20,7,-6.06709912,4766,2193,-1.39245128,,,,2205,876,-3.76835856,11.9515877,9.36672394,10.4349797
+B,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,47,27,0.815423367,4771,2204,-1.04610057,,,,2561,1312,0.340594251,7.32728679,4.94623687,8.12407965
+B,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,47,22,-1.54095362,4766,2193,-1.39245128,,,,2561,1317,0.532860603,9.27223388,9.5387334,10.4349797
+B,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,16,7,-1.82449085,4771,2204,-1.04610057,,,,2184,875,-3.42151573,10.3266444,11.1913139,8.12407965
+B,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,16,4,-5.74524609,4766,2193,-1.39245128,,,,2179,860,-4.33526282,13.2961709,6.65186743,10.4349797
+B,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,51,28,0.444111509,4771,2204,-1.04610057,,,,2587,1329,0.411855318,6.84253847,4.46215467,8.12407965
+B,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,51,25,-0.849734029,4766,2193,-1.39245128,,,,2587,1333,0.532860603,8.76494182,9.96015275,10.4349797
+B,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,10,3,-4.63067903,4771,2204,-1.04610057,THIN,2012-09-06 2012-11-01 2017-03-16 2019-01-02 2022-05-17 2022-05-25 2022-05-26 2022-05-27 2022-06-01 2022-07-01,0.24135393,1858,698,-4.66703119,11.1628177,10.3603973,8.12407965
+B,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,10,5,-0.330894855,4766,2193,-1.39245128,THIN,2012-09-06 2012-11-01 2017-03-16 2019-01-02 2022-05-17 2022-05-25 2022-05-26 2022-05-27 2022-06-01 2022-07-01,0.52190497,1853,684,-6.30891869,14.6462109,7.91287554,10.4349797
+B,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,57,32,0.815423367,4771,2204,-1.04610057,,,,2913,1506,0.478182462,6.84050258,4.8502092,8.12407965
+B,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,57,24,-2.61599546,4766,2193,-1.39245128,,,,2913,1509,0.643317756,8.67767937,9.687029,10.4349797
+B,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,19,8,-1.66396046,4771,2204,-1.04610057,,,,1720,636,-5.3421458,11.3805753,6.7341433,8.12407965
+B,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,19,10,0.909090909,4766,2193,-1.39245128,,,,1715,566,-8.01232764,15.0736678,12.5436875,10.4349797
+B,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,48,27,0.629767438,4771,2204,-1.04610057,,,,3051,1568,0.429802432,6.95006582,4.65618193,8.12407965
+B,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,48,19,-3.24572695,4766,2193,-1.39245128,,,,3051,1627,1.11111111,8.63422607,9.52159693,10.4349797
+B,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,25,16,4.8502092,4771,2204,-1.04610057,,,,2261,1108,-0.295566996,7.92349604,6.12507312,8.12407965
+B,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,25,13,1.31477241,4766,2193,-1.39245128,,,,2261,1095,-0.5417933,9.88676197,9.50446046,10.4349797
+B,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,42,19,-1.1254931,4771,2204,-1.04610057,,,,2504,1093,-1.79914582,8.31393354,4.803217,8.12407965
+B,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,42,16,-4.66997048,4766,2193,-1.39245128,,,,2499,1092,-2.33312121,11.1111166,9.67321493,10.4349797
+B,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,32,21,1.87140054,4771,2204,-1.04610057,,,,2364,1142,-0.518044571,8.26078943,6.90533,8.12407965
+B,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,32,14,-1.55591712,4766,2193,-1.39245128,,,,2362,1146,-0.436256131,10.6027489,7.29427289,10.4349797
+B,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,35,14,-1.57992633,4771,2204,-1.04610057,,,,2385,1049,-1.52505469,8.08556762,4.94623687,8.12407965
+B,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,35,15,-2.78164513,4766,2193,-1.39245128,,,,2382,1035,-2.20911795,10.3544833,10.0326225,10.4349797
+B,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,19,6,-3.09358517,4771,2204,-1.04610057,,,,2337,969,-2.52721476,9.10878324,6.7341433,8.12407965
+B,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,19,8,-4.3997029,4766,2193,-1.39245128,,,,2332,930,-3.90220312,11.7442286,8.03666062,10.4349797
+B,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,48,29,1.45507525,4771,2204,-1.04610057,,,,2434,1235,0.227660873,7.49521714,5.03246774,8.12407965
+B,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,48,21,-1.82660351,4766,2193,-1.39245128,,,,2434,1263,0.710610463,9.44196264,9.6128812,10.4349797
+B,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,,8.12407965
+B,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,,10.4349797
+B,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,62,32,0.370975937,4771,2204,-1.04610057,,,,3753,1751,-0.902645656,8.12407965,6.42960821,8.12407965
+B,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,62,28,-1.55591712,4766,2193,-1.39245128,,,,3748,1783,-0.81432279,10.376502,9.67321493,10.4349797
+B,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,34,10,-3.40437963,4771,2204,-1.04610057,,,,2154,985,-1.168529,8.6288748,4.75520317,8.12407965
+B,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,34,11,-7.10229745,4766,2193,-1.39245128,,,,2150,1001,-1.11181689,11.2323653,10.5421615,10.4349797
+B,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,28,22,7.51755409,4771,2204,-1.04610057,,,,1663,788,-0.749322943,8.10611943,8.20370972,8.12407965
+B,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,28,17,3.11453122,4766,2193,-1.39245128,,,,1662,784,-1.05837952,9.96371457,7.70674348,10.4349797
+B,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,23,9,-1.57992633,4771,2204,-1.04610057,,,,1935,907,-0.845069628,8.20939444,6.96812154,8.12407965
+B,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,23,10,-4.3997029,4766,2193,-1.39245128,,,,1930,870,-1.80425511,10.7954194,9.50446046,10.4349797
+B,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,39,23,0.904034168,4771,2204,-1.04610057,,,,2124,981,-1.02419747,8.31800378,5.54207475,8.12407965
+B,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,39,18,-1.30368157,4766,2193,-1.39245128,,,,2124,1029,-0.552900599,10.3347267,9.90600067,10.4349797
+BC,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,6,6,15.045473,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.00971880888,4771,2204,-1.04610057,8.12407965,15.045473,8.12407965
+BC,all sessions crossing year-end,^VIX,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,2,2,10.6046118,90,49,1.04086467,THIN,2013-12-24 2013-12-26,0.296419753,90,49,1.04086467,4.92496288,10.6046118,4.92496288
+BC,all sessions crossing year-end,^VIX,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,2,2,2.00437036,90,36,-2.0547576,THIN,2013-12-24 2013-12-26,0.16,90,36,-2.0547576,7.28633464,2.00437036,7.28633464
+BC,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,6,4,3.11453122,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.272278955,4766,2193,-1.39245128,10.4349797,3.11453122,10.4349797
+BC,all sessions crossing year-end,^VIX,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,3,3,9.93590361,180,98,1.04086467,THIN,2013-12-23 2013-12-24 2013-12-26,0.161384088,180,98,1.04086467,7.53164977,9.93590361,7.53164977
+BC,all sessions crossing year-end,^VIX,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,3,0,-6.19533794,180,71,-3.14196214,THIN,2013-12-23 2013-12-24 2013-12-26,0.222055727,180,71,-3.14196214,9.25253732,6.19533794,9.25253732
+BC,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,1,1,16.0685096,4771,2204,-1.04610057,THIN,2013-11-22,0.461957661,2210,892,-3.11969711,9.52449483,16.0685096,8.12407965
+BC,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,1,1,10.0326225,4766,2193,-1.39245128,THIN,2013-11-22,0.460134285,2205,876,-3.76835856,11.9515877,10.0326225,10.4349797
+BC,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,5,5,14.0224364,4771,2204,-1.04610057,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0210383109,2561,1312,0.340594251,7.32728679,14.0224364,8.12407965
+BC,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,5,3,2.94379949,4766,2193,-1.39245128,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.425567967,2561,1317,0.532860603,9.27223388,2.94379949,10.4349797
+BC,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,4,4,12.810084,4771,2204,-1.04610057,THIN,2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.045541643,2184,875,-3.42151573,10.3266444,12.810084,8.12407965
+BC,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,4,2,0.820058959,4766,2193,-1.39245128,THIN,2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.625451806,2179,860,-4.33526282,13.2961709,2.24237655,10.4349797
+BC,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,2,2,26.5557831,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22,0.21340488,2587,1329,0.411855318,6.84253847,26.5557831,8.12407965
+BC,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,2,2,9.76854148,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22,0.21172356,2587,1333,0.532860603,8.76494182,9.76854148,10.4349797
+BC,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,1,1,17.0383572,4771,2204,-1.04610057,THIN,2017-03-16,0.461957661,1858,698,-4.66703119,11.1628177,17.0383572,8.12407965
+BC,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,1,1,2.94379949,4766,2193,-1.39245128,THIN,2017-03-16,0.460134285,1853,684,-6.30891869,14.6462109,2.94379949,10.4349797
+BC,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,5,5,14.0224364,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26,0.0210383109,2913,1506,0.478182462,6.84050258,14.0224364,8.12407965
+BC,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,5,3,3.28526295,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26,0.425567967,2913,1509,0.643317756,8.67767937,3.28526295,10.4349797
+BC,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1720,636,-5.3421458,11.3805753,,8.12407965
+BC,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1715,566,-8.01232764,15.0736678,,10.4349797
+BC,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,6,6,15.045473,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.00971880888,3051,1568,0.429802432,6.95006582,15.045473,8.12407965
+BC,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,6,4,3.11453122,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.272278955,3051,1627,1.11111111,8.63422607,3.11453122,10.4349797
+BC,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,4,4,12.810084,4771,2204,-1.04610057,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26,0.045541643,2261,1108,-0.295566996,7.92349604,12.810084,8.12407965
+BC,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,4,2,0.99079069,4766,2193,-1.39245128,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26,0.625451806,2261,1095,-0.5417933,9.88676197,2.41310829,10.4349797
+BC,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,2,2,16.5534334,4771,2204,-1.04610057,THIN,2013-11-22 2017-03-16,0.21340488,2504,1093,-1.79914582,8.31393354,16.5534334,8.12407965
+BC,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,2,2,6.488211,4766,2193,-1.39245128,THIN,2013-11-22 2017-03-16,0.21172356,2499,1092,-2.33312121,11.1111166,6.488211,10.4349797
+BC,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,5,5,14.0224364,4771,2204,-1.04610057,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.0210383109,2364,1142,-0.518044571,8.26078943,14.0224364,8.12407965
+BC,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,5,3,2.94379949,4766,2193,-1.39245128,THIN,2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.425567967,2362,1146,-0.436256131,10.6027489,2.94379949,10.4349797
+BC,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,1,1,16.0685096,4771,2204,-1.04610057,THIN,2013-11-22,0.461957661,2385,1049,-1.52505469,8.08556762,16.0685096,8.12407965
+BC,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,10.0326225,4766,2193,-1.39245128,THIN,2013-11-22,0.460134285,2382,1035,-2.20911795,10.3544833,10.0326225,10.4349797
+BC,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2337,969,-2.52721476,9.10878324,,8.12407965
+BC,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2332,930,-3.90220312,11.7442286,,10.4349797
+BC,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,6,6,15.045473,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.00971880888,2434,1235,0.227660873,7.49521714,15.045473,8.12407965
+BC,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,6,4,3.11453122,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.272278955,2434,1263,0.710610463,9.44196264,3.11453122,10.4349797
+BC,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,,8.12407965
+BC,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,,10.4349797
+BC,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,6,6,15.045473,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.00971880888,3753,1751,-0.902645656,8.12407965,15.045473,8.12407965
+BC,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,6,4,3.11453122,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.272278955,3748,1783,-0.81432279,10.376502,3.11453122,10.4349797
+BC,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2154,985,-1.168529,8.6288748,,8.12407965
+BC,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2150,1001,-1.11181689,11.2323653,,10.4349797
+BC,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,6,6,15.045473,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.00971880888,1663,788,-0.749322943,8.10611943,15.045473,8.12407965
+BC,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,6,4,3.11453122,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.272278955,1662,784,-1.05837952,9.96371457,3.11453122,10.4349797
+BC,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,2,2,26.5557831,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22,0.21340488,1935,907,-0.845069628,8.20939444,26.5557831,8.12407965
+BC,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,2,2,9.76854148,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22,0.21172356,1930,870,-1.80425511,10.7954194,9.76854148,10.4349797
+BC,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,4,4,12.810084,4771,2204,-1.04610057,THIN,2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.045541643,2124,981,-1.02419747,8.31800378,12.810084,8.12407965
+BC,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,4,2,0.820058959,4766,2193,-1.39245128,THIN,2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.625451806,2124,1029,-0.552900599,10.3347267,2.24237655,10.4349797
+C,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,570,308,0.894275353,4771,2204,-1.04610057,,,,4771,2204,-1.04610057,8.12407965,7.89784052,8.12407965
+C,all sessions crossing year-end,^VIX,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,14,13,8.77908279,90,49,1.04086467,,,,90,49,1.04086467,4.92496288,8.77908279,4.92496288
+C,all sessions crossing year-end,^VIX,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,14,7,-2.46961334,90,36,-2.0547576,,,,90,36,-2.0547576,7.28633464,8.53555012,7.28633464
+C,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,570,307,1.40249372,4766,2193,-1.39245128,,,,4766,2193,-1.39245128,10.4349797,9.91879162,10.4349797
+C,all sessions crossing year-end,^VIX,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,37,28,8.34582737,180,98,1.04086467,,,,180,98,1.04086467,7.53164977,8.77743316,7.53164977
+C,all sessions crossing year-end,^VIX,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,37,19,0.0725706029,180,71,-3.14196214,,,,180,71,-3.14196214,9.25253732,6.98901166,9.25253732
+C,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,246,103,-2.69453712,4771,2204,-1.04610057,,,,2210,892,-3.11969711,9.52449483,9.37509358,8.12407965
+C,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,246,99,-2.38037072,4766,2193,-1.39245128,,,,2205,876,-3.76835856,11.9515877,10.0371189,10.4349797
+C,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,324,205,2.38539012,4771,2204,-1.04610057,,,,2561,1312,0.340594251,7.32728679,6.94294622,8.12407965
+C,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,324,208,4.43052262,4766,2193,-1.39245128,,,,2561,1317,0.532860603,9.27223388,9.8660858,10.4349797
+C,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,239,101,-1.93928793,4771,2204,-1.04610057,,,,2184,875,-3.42151573,10.3266444,8.86178972,8.12407965
+C,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,239,114,-1.02409682,4766,2193,-1.39245128,,,,2179,860,-4.33526282,13.2961709,10.8000031,10.4349797
+C,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,331,207,2.41879351,4771,2204,-1.04610057,,,,2587,1329,0.411855318,6.84253847,7.37659386,8.12407965
+C,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,331,193,3.03687692,4766,2193,-1.39245128,,,,2587,1333,0.532860603,8.76494182,9.1074685,10.4349797
+C,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,158,60,-5.05173033,4771,2204,-1.04610057,,,,1858,698,-4.66703119,11.1628177,10.3501794,8.12407965
+C,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,158,64,-3.32859085,4766,2193,-1.39245128,,,,1853,684,-6.30891869,14.6462109,11.3677787,10.4349797
+C,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,412,248,1.96935686,4771,2204,-1.04610057,,,,2913,1506,0.478182462,6.84050258,7.35954006,8.12407965
+C,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,412,243,3.53976264,4766,2193,-1.39245128,,,,2913,1509,0.643317756,8.67767937,9.66385156,10.4349797
+C,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,156,57,-5.24271761,4771,2204,-1.04610057,,,,1720,636,-5.3421458,11.3805753,10.1799488,8.12407965
+C,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,156,57,-5.91491988,4766,2193,-1.39245128,,,,1715,566,-8.01232764,15.0736678,14.0546315,10.4349797
+C,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,414,251,2.19140732,4771,2204,-1.04610057,,,,3051,1568,0.429802432,6.95006582,7.39463607,8.12407965
+C,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,414,250,3.58341486,4766,2193,-1.39245128,,,,3051,1627,1.11111111,8.63422607,8.79502554,10.4349797
+C,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,268,152,1.87978007,4771,2204,-1.04610057,,,,2261,1108,-0.295566996,7.92349604,8.44196136,8.12407965
+C,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,268,147,2.0295283,4766,2193,-1.39245128,,,,2261,1095,-0.5417933,9.88676197,8.86591552,10.4349797
+C,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,302,156,0.479891332,4771,2204,-1.04610057,,,,2504,1093,-1.79914582,8.31393354,7.67390831,8.12407965
+C,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,302,160,1.19904101,4766,2193,-1.39245128,,,,2499,1092,-2.33312121,11.1111166,10.5382014,10.4349797
+C,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,274,152,1.11812639,4771,2204,-1.04610057,,,,2364,1142,-0.518044571,8.26078943,7.55160841,8.12407965
+C,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,274,167,4.06570997,4766,2193,-1.39245128,,,,2362,1146,-0.436256131,10.6027489,9.83463022,10.4349797
+C,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,296,156,0.612873119,4771,2204,-1.04610057,,,,2385,1049,-1.52505469,8.08556762,8.0743745,8.12407965
+C,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,296,140,-0.456653515,4766,2193,-1.39245128,,,,2382,1035,-2.20911795,10.3544833,10.058773,10.4349797
+C,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,285,142,-0.125552149,4771,2204,-1.04610057,,,,2337,969,-2.52721476,9.10878324,8.07195561,8.12407965
+C,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,285,143,0.335005396,4766,2193,-1.39245128,,,,2332,930,-3.90220312,11.7442286,10.7196497,10.4349797
+C,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,285,166,1.62481734,4771,2204,-1.04610057,,,,2434,1235,0.227660873,7.49521714,7.86452832,8.12407965
+C,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,285,164,2.42646996,4766,2193,-1.39245128,,,,2434,1263,0.710610463,9.44196264,9.1074685,10.4349797
+C,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,46,27,1.84004563,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,9.92993479,8.12407965
+C,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,46,28,7.13367369,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,15.1530574,10.4349797
+C,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,425,229,0.696595604,4771,2204,-1.04610057,,,,3753,1751,-0.902645656,8.12407965,7.85302697,8.12407965
+C,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,425,232,1.62122529,4766,2193,-1.39245128,,,,3748,1783,-0.81432279,10.376502,9.39119073,10.4349797
+C,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,267,144,0.966543615,4771,2204,-1.04610057,,,,2154,985,-1.168529,8.6288748,7.86452832,8.12407965
+C,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,267,148,2.22057872,4766,2193,-1.39245128,,,,2150,1001,-1.11181689,11.2323653,9.85282068,10.4349797
+C,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,178,93,0.588470201,4771,2204,-1.04610057,,,,1663,788,-0.749322943,8.10611943,8.23456572,8.12407965
+C,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,178,94,0.95591434,4766,2193,-1.39245128,,,,1662,784,-1.05837952,9.96371457,9.2703746,10.4349797
+C,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,216,128,2.34333591,4771,2204,-1.04610057,,,,1935,907,-0.845069628,8.20939444,8.1730641,8.12407965
+C,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,216,121,2.3617202,4766,2193,-1.39245128,,,,1930,870,-1.80425511,10.7954194,9.83037763,10.4349797
+C,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,255,128,0.0370241718,4771,2204,-1.04610057,,,,2124,981,-1.02419747,8.31800378,7.80392067,8.12407965
+C,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,255,139,1.62122529,4766,2193,-1.39245128,,,,2124,1029,-0.552900599,10.3347267,9.66312215,10.4349797
+cluster,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,4771,2204,-1.04610057,8.12407965,1.57992633,8.12407965
+cluster,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,4766,2193,-1.39245128,10.4349797,7.43494585,10.4349797
+cluster,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2210,892,-3.11969711,9.52449483,,8.12407965
+cluster,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2205,876,-3.76835856,11.9515877,,10.4349797
+cluster,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,2561,1312,0.340594251,7.32728679,1.57992633,8.12407965
+cluster,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,2561,1317,0.532860603,9.27223388,7.43494585,10.4349797
+cluster,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2184,875,-3.42151573,10.3266444,,8.12407965
+cluster,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2179,860,-4.33526282,13.2961709,,10.4349797
+cluster,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,2587,1329,0.411855318,6.84253847,1.57992633,8.12407965
+cluster,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,2587,1333,0.532860603,8.76494182,7.43494585,10.4349797
+cluster,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1858,698,-4.66703119,11.1628177,,8.12407965
+cluster,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1853,684,-6.30891869,14.6462109,,10.4349797
+cluster,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,2913,1506,0.478182462,6.84050258,1.57992633,8.12407965
+cluster,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,2913,1509,0.643317756,8.67767937,7.43494585,10.4349797
+cluster,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1720,636,-5.3421458,11.3805753,,8.12407965
+cluster,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1715,566,-8.01232764,15.0736678,,10.4349797
+cluster,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,3051,1568,0.429802432,6.95006582,1.57992633,8.12407965
+cluster,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,3051,1627,1.11111111,8.63422607,7.43494585,10.4349797
+cluster,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,2261,1108,-0.295566996,7.92349604,1.57992633,8.12407965
+cluster,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,2261,1095,-0.5417933,9.88676197,7.43494585,10.4349797
+cluster,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2504,1093,-1.79914582,8.31393354,,8.12407965
+cluster,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2499,1092,-2.33312121,11.1111166,,10.4349797
+cluster,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2364,1142,-0.518044571,8.26078943,,8.12407965
+cluster,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2362,1146,-0.436256131,10.6027489,,10.4349797
+cluster,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,2385,1049,-1.52505469,8.08556762,1.57992633,8.12407965
+cluster,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,2382,1035,-2.20911795,10.3544833,7.43494585,10.4349797
+cluster,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,2337,969,-2.52721476,9.10878324,1.57992633,8.12407965
+cluster,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,2332,930,-3.90220312,11.7442286,7.43494585,10.4349797
+cluster,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2434,1235,0.227660873,7.49521714,,8.12407965
+cluster,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2434,1263,0.710610463,9.44196264,,10.4349797
+cluster,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,,8.12407965
+cluster,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,,10.4349797
+cluster,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,3753,1751,-0.902645656,8.12407965,1.57992633,8.12407965
+cluster,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,3748,1783,-0.81432279,10.376502,7.43494585,10.4349797
+cluster,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,2154,985,-1.168529,8.6288748,1.57992633,8.12407965
+cluster,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,2150,1001,-1.11181689,11.2323653,7.43494585,10.4349797
+cluster,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,1663,788,-0.749322943,8.10611943,,8.12407965
+cluster,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,1662,784,-1.05837952,9.96371457,,10.4349797
+cluster,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,1,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-25,0.538042339,1935,907,-0.845069628,8.20939444,1.57992633,8.12407965
+cluster,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,1,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-25,0.539865715,1930,870,-1.80425511,10.7954194,7.43494585,10.4349797
+cluster,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2124,981,-1.02419747,8.31800378,,8.12407965
+cluster,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2124,1029,-0.552900599,10.3347267,,10.4349797
+relaxed,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,5,2,-1.56682092,4771,2204,-1.04610057,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.571054586,4771,2204,-1.04610057,8.12407965,6.73432182,8.12407965
+relaxed,all sessions crossing year-end,^VIX,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,2,2,10.4616397,90,49,1.04086467,THIN,2013-12-24 2025-12-24,0.296419753,90,49,1.04086467,4.92496288,10.4616397,4.92496288
+relaxed,all sessions crossing year-end,^VIX,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,2,1,0.387027384,90,36,-2.0547576,THIN,2013-12-24 2025-12-24,0.64,90,36,-2.0547576,7.28633464,3.33016843,7.28633464
+relaxed,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,5,2,-5.89862047,4766,2193,-1.39245128,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.574432033,4766,2193,-1.39245128,10.4349797,7.43494585,10.4349797
+relaxed,all sessions crossing year-end,^VIX,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,2,2,10.4616397,180,98,1.04086467,THIN,2013-12-24 2025-12-24,0.296419753,180,98,1.04086467,7.53164977,10.4616397,7.53164977
+relaxed,all sessions crossing year-end,^VIX,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,2,0,-4.56324269,180,71,-3.14196214,THIN,2013-12-24 2025-12-24,0.366697531,180,71,-3.14196214,9.25253732,4.56324269,9.25253732
+relaxed,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,2210,892,-3.11969711,9.52449483,,8.12407965
+relaxed,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,2205,876,-3.76835856,11.9515877,,10.4349797
+relaxed,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,5,2,-1.56682092,4771,2204,-1.04610057,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.571054586,2561,1312,0.340594251,7.32728679,6.73432182,8.12407965
+relaxed,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,5,2,-5.89862047,4766,2193,-1.39245128,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.574432033,2561,1317,0.532860603,9.27223388,7.43494585,10.4349797
+relaxed,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,2,1,3.64405729,4771,2204,-1.04610057,THIN,2013-12-24 2017-04-24,0.710510441,2184,875,-3.42151573,10.3266444,10.3783791,8.12407965
+relaxed,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,2,1,-3.2927914,4766,2193,-1.39245128,THIN,2013-12-24 2017-04-24,0.708545009,2179,860,-4.33526282,13.2961709,6.57805435,10.4349797
+relaxed,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,3,1,-1.56682092,4771,2204,-1.04610057,THIN,2017-04-25 2017-04-26 2025-12-24,0.556953397,2587,1329,0.411855318,6.84253847,1.57992633,8.12407965
+relaxed,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,3,1,-5.89862047,4766,2193,-1.39245128,THIN,2017-04-25 2017-04-26 2025-12-24,0.559671858,2587,1333,0.532860603,8.76494182,7.43494585,10.4349797
+relaxed,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,1,0,-6.73432182,4771,2204,-1.04610057,THIN,2017-04-24,0.538042339,1858,698,-4.66703119,11.1628177,6.73432182,8.12407965
+relaxed,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,1,0,-9.87084575,4766,2193,-1.39245128,THIN,2017-04-24,0.539865715,1853,684,-6.30891869,14.6462109,9.87084575,10.4349797
+relaxed,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,4,2,3.07701991,4771,2204,-1.04610057,THIN,2013-12-24 2017-04-25 2017-04-26 2025-12-24,0.628382057,2913,1506,0.478182462,6.84050258,4.65039353,8.12407965
+relaxed,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,4,2,-1.30667876,4766,2193,-1.39245128,THIN,2013-12-24 2017-04-25 2017-04-26 2025-12-24,0.625451806,2913,1509,0.643317756,8.67767937,6.66678316,10.4349797
+relaxed,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,1,0,-6.73432182,4771,2204,-1.04610057,THIN,2017-04-24,0.538042339,1720,636,-5.3421458,11.3805753,6.73432182,8.12407965
+relaxed,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,1,0,-9.87084575,4766,2193,-1.39245128,THIN,2017-04-24,0.539865715,1715,566,-8.01232764,15.0736678,9.87084575,10.4349797
+relaxed,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,4,2,3.07701991,4771,2204,-1.04610057,THIN,2013-12-24 2017-04-25 2017-04-26 2025-12-24,0.628382057,3051,1568,0.429802432,6.95006582,4.65039353,8.12407965
+relaxed,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,4,2,-1.30667876,4766,2193,-1.39245128,THIN,2013-12-24 2017-04-25 2017-04-26 2025-12-24,0.625451806,3051,1627,1.11111111,8.63422607,6.66678316,10.4349797
+relaxed,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,3,1,-1.56682092,4771,2204,-1.04610057,THIN,2013-12-24 2017-04-25 2017-04-26,0.556953397,2261,1108,-0.295566996,7.92349604,1.57992633,8.12407965
+relaxed,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,3,1,-5.89862047,4766,2193,-1.39245128,THIN,2013-12-24 2017-04-25 2017-04-26,0.559671858,2261,1095,-0.5417933,9.88676197,5.89862047,10.4349797
+relaxed,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,2,1,0.493269457,4771,2204,-1.04610057,THIN,2017-04-24 2025-12-24,0.710510441,2504,1093,-1.79914582,8.31393354,7.22759128,8.12407965
+relaxed,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,2,1,-1.14923326,4766,2193,-1.39245128,THIN,2017-04-24 2025-12-24,0.708545009,2499,1092,-2.33312121,11.1111166,8.7216125,10.4349797
+relaxed,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,2,1,6.22780774,4771,2204,-1.04610057,THIN,2013-12-24 2017-04-26,0.710510441,2364,1142,-0.518044571,8.26078943,7.79462867,8.12407965
+relaxed,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,2,1,-1.30667876,4766,2193,-1.39245128,THIN,2013-12-24 2017-04-26,0.708545009,2362,1146,-0.436256131,10.6027489,4.59194171,10.4349797
+relaxed,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,3,1,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-24 2017-04-25 2025-12-24,0.556953397,2385,1049,-1.52505469,8.08556762,6.73432182,8.12407965
+relaxed,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,3,1,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-24 2017-04-25 2025-12-24,0.559671858,2382,1035,-2.20911795,10.3544833,7.57237924,10.4349797
+relaxed,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,3,0,-1.57992633,4771,2204,-1.04610057,THIN,2017-04-24 2017-04-25 2017-04-26,0.155757639,2337,969,-2.52721476,9.10878324,1.57992633,8.12407965
+relaxed,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,3,0,-7.43494585,4766,2193,-1.39245128,THIN,2017-04-24 2017-04-25 2017-04-26,0.157346557,2332,930,-3.90220312,11.7442286,7.43494585,10.4349797
+relaxed,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,2,2,10.8716486,4771,2204,-1.04610057,THIN,2013-12-24 2025-12-24,0.21340488,2434,1235,0.227660873,7.49521714,10.8716486,8.12407965
+relaxed,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,2,2,5.4288211,4766,2193,-1.39245128,THIN,2013-12-24 2025-12-24,0.21172356,2434,1263,0.710610463,9.44196264,5.4288211,10.4349797
+relaxed,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,,8.12407965
+relaxed,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,,10.4349797
+relaxed,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,5,2,-1.56682092,4771,2204,-1.04610057,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.571054586,3753,1751,-0.902645656,8.12407965,6.73432182,8.12407965
+relaxed,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,5,2,-5.89862047,4766,2193,-1.39245128,THIN,2013-12-24 2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.574432033,3748,1783,-0.81432279,10.376502,7.43494585,10.4349797
+relaxed,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,4,1,-1.57337363,4771,2204,-1.04610057,THIN,2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.371617943,2154,985,-1.168529,8.6288748,4.15712407,8.12407965
+relaxed,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,4,1,-6.66678316,4766,2193,-1.39245128,THIN,2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.374548194,2150,1001,-1.11181689,11.2323653,7.50366255,10.4349797
+relaxed,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,1,1,14.0224364,4771,2204,-1.04610057,THIN,2013-12-24,0.461957661,1663,788,-0.749322943,8.10611943,14.0224364,8.12407965
+relaxed,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,1,1,3.28526295,4766,2193,-1.39245128,THIN,2013-12-24,0.460134285,1662,784,-1.05837952,9.96371457,3.28526295,10.4349797
+relaxed,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,4,1,-1.57337363,4771,2204,-1.04610057,THIN,2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.371617943,1935,907,-0.845069628,8.20939444,4.15712407,8.12407965
+relaxed,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,4,1,-6.66678316,4766,2193,-1.39245128,THIN,2017-04-24 2017-04-25 2017-04-26 2025-12-24,0.374548194,1930,870,-1.80425511,10.7954194,7.50366255,10.4349797
+relaxed,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,1,1,14.0224364,4771,2204,-1.04610057,THIN,2013-12-24,0.461957661,2124,981,-1.02419747,8.31800378,14.0224364,8.12407965
+relaxed,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,1,1,3.28526295,4766,2193,-1.39245128,THIN,2013-12-24,0.460134285,2124,1029,-0.552900599,10.3347267,3.28526295,10.4349797
+two_plus,all sessions,^VIX,all,d5,qualifying close to +5 local closes (pct),0,14,8,2.88949827,4771,2204,-1.04610057,,,,4771,2204,-1.04610057,8.12407965,8.4266579,8.12407965
+two_plus,all sessions crossing year-end,^VIX,all,d5_dec,qualifying close to +5 local closes (pct) / start to last December close,0,4,4,10.6046118,90,49,1.04086467,THIN,2013-12-24 2013-12-26 2024-12-26 2024-12-27,0.08786467,90,49,1.04086467,4.92496288,10.6046118,4.92496288
+two_plus,all sessions crossing year-end,^VIX,all,d5_jan,qualifying close to +5 local closes (pct) / last December close to end,0,4,2,-3.37008113,90,36,-2.0547576,THIN,2013-12-24 2013-12-26 2024-12-26 2024-12-27,0.5248,90,36,-2.0547576,7.28633464,5.37445149,7.28633464
+two_plus,all sessions,^VIX,all,d10,qualifying close to +10 local closes (pct),0,14,6,-1.4223176,4766,2193,-1.39245128,,,,4766,2193,-1.39245128,10.4349797,7.11720059,10.4349797
+two_plus,all sessions crossing year-end,^VIX,all,d10_dec,qualifying close to +10 local closes (pct) / start to last December close,0,5,5,9.93590361,180,98,1.04086467,THIN,2013-12-23 2013-12-24 2013-12-26 2024-12-26 2024-12-27,0.0478374315,180,98,1.04086467,7.53164977,9.93590361,7.53164977
+two_plus,all sessions crossing year-end,^VIX,all,d10_jan,qualifying close to +10 local closes (pct) / last December close to end,0,5,2,-6.04956201,180,71,-3.14196214,THIN,2013-12-23 2013-12-24 2013-12-26 2024-12-26 2024-12-27,0.653373752,180,71,-3.14196214,9.25253732,7.83860907,9.25253732
+two_plus,all sessions,^VIX,week > 0,d5,qualifying close to +5 local closes (pct),0,2,1,-0.709498839,4771,2204,-1.04610057,THIN,2013-03-04 2013-11-22,0.710510441,2210,892,-3.11969711,9.52449483,16.7780084,8.12407965
+two_plus,all sessions,^VIX,week > 0,d10,qualifying close to +10 local closes (pct),0,2,1,2.69653766,4766,2193,-1.39245128,THIN,2013-03-04 2013-11-22,0.708545009,2205,876,-3.76835856,11.9515877,7.33608485,10.4349797
+two_plus,all sessions,^VIX,week <= 0,d5,qualifying close to +5 local closes (pct),0,12,7,2.88949827,4771,2204,-1.04610057,,,,2561,1312,0.340594251,7.32728679,7.04161358,8.12407965
+two_plus,all sessions,^VIX,week <= 0,d10,qualifying close to +10 local closes (pct),0,12,5,-1.4223176,4766,2193,-1.39245128,,,,2561,1317,0.532860603,9.27223388,7.11720059,10.4349797
+two_plus,all sessions,^VIX,month > 0,d5,qualifying close to +5 local closes (pct),0,7,5,5.21472628,4771,2204,-1.04610057,THIN,2013-03-04 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-24 2024-12-27,0.168991391,2184,875,-3.42151573,10.3266444,11.5977317,8.12407965
+two_plus,all sessions,^VIX,month > 0,d10,qualifying close to +10 local closes (pct),0,7,3,-1.30368157,4766,2193,-1.39245128,THIN,2013-03-04 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-24 2024-12-27,0.586653985,2179,860,-4.33526282,13.2961709,3.28526295,10.4349797
+two_plus,all sessions,^VIX,month <= 0,d5,qualifying close to +5 local closes (pct),0,7,3,-1.56682092,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2013-02-19 2013-11-22 2017-04-25 2017-04-26 2024-12-26,0.582737551,2587,1329,0.411855318,6.84253847,7.34890534,8.12407965
+two_plus,all sessions,^VIX,month <= 0,d10,qualifying close to +10 local closes (pct),0,7,3,-5.89862047,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2013-02-19 2013-11-22 2017-04-25 2017-04-26 2024-12-26,0.586653985,2587,1333,0.532860603,8.76494182,9.50446046,10.4349797
+two_plus,all sessions,^VIX,ma50 > 0,d5,qualifying close to +5 local closes (pct),0,3,1,-6.73432182,4771,2204,-1.04610057,THIN,2013-03-04 2017-03-16 2017-04-24,0.556953397,1858,698,-4.66703119,11.1628177,17.0383572,8.12407965
+two_plus,all sessions,^VIX,ma50 > 0,d10,qualifying close to +10 local closes (pct),0,3,1,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04 2017-03-16 2017-04-24,0.559671858,1853,684,-6.30891869,14.6462109,4.63954719,10.4349797
+two_plus,all sessions,^VIX,ma50 <= 0,d5,qualifying close to +5 local closes (pct),0,11,7,5.21472628,4771,2204,-1.04610057,,,,2913,1506,0.478182462,6.84050258,7.34890534,8.12407965
+two_plus,all sessions,^VIX,ma50 <= 0,d10,qualifying close to +10 local closes (pct),0,11,5,-1.30368157,4766,2193,-1.39245128,,,,2913,1509,0.643317756,8.67767937,7.43494585,10.4349797
+two_plus,all sessions,^VIX,ma200 > 0,d5,qualifying close to +5 local closes (pct),0,1,0,-6.73432182,4771,2204,-1.04610057,THIN,2017-04-24,0.538042339,1720,636,-5.3421458,11.3805753,6.73432182,8.12407965
+two_plus,all sessions,^VIX,ma200 > 0,d10,qualifying close to +10 local closes (pct),0,1,0,-9.87084575,4766,2193,-1.39245128,THIN,2017-04-24,0.539865715,1715,566,-8.01232764,15.0736678,9.87084575,10.4349797
+two_plus,all sessions,^VIX,ma200 <= 0,d5,qualifying close to +5 local closes (pct),0,13,8,5.21472628,4771,2204,-1.04610057,,,,3051,1568,0.429802432,6.95006582,9.50441047,8.12407965
+two_plus,all sessions,^VIX,ma200 <= 0,d10,qualifying close to +10 local closes (pct),0,13,6,-1.30368157,4766,2193,-1.39245128,,,,3051,1627,1.11111111,8.63422607,6.79945533,10.4349797
+two_plus,all sessions,^VIX,y2w > 0,d5,qualifying close to +5 local closes (pct),0,9,5,5.21472628,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-04-25 2017-04-26 2024-12-26,0.407099032,2261,1108,-0.295566996,7.92349604,7.34890534,8.12407965
+two_plus,all sessions,^VIX,y2w > 0,d10,qualifying close to +10 local closes (pct),0,9,3,-1.54095362,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-04-25 2017-04-26 2024-12-26,0.338257608,2261,1095,-0.5417933,9.88676197,6.79945533,10.4349797
+two_plus,all sessions,^VIX,y2w <= 0,d5,qualifying close to +5 local closes (pct),0,5,3,0.564270265,4771,2204,-1.04610057,THIN,2013-03-04 2013-11-22 2017-03-16 2017-04-24 2024-12-27,0.428945414,2504,1093,-1.79914582,8.31393354,16.0685096,8.12407965
+two_plus,all sessions,^VIX,y2w <= 0,d10,qualifying close to +10 local closes (pct),0,5,3,2.94379949,4766,2193,-1.39245128,THIN,2013-03-04 2013-11-22 2017-03-16 2017-04-24 2024-12-27,0.425567967,2499,1092,-2.33312121,11.1111166,9.87084575,10.4349797
+two_plus,all sessions,^VIX,y2m > 0,d5,qualifying close to +5 local closes (pct),0,9,6,5.21472628,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-26 2024-12-27,0.184948569,2364,1142,-0.518044571,8.26078943,7.34890534,8.12407965
+two_plus,all sessions,^VIX,y2m > 0,d10,qualifying close to +10 local closes (pct),0,9,4,-1.30368157,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2013-02-19 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2017-04-26 2024-12-27,0.597280209,2362,1146,-0.436256131,10.6027489,5.89862047,10.4349797
+two_plus,all sessions,^VIX,y2m <= 0,d5,qualifying close to +5 local closes (pct),0,5,2,-1.57992633,4771,2204,-1.04610057,THIN,2013-03-04 2013-11-22 2017-04-24 2017-04-25 2024-12-26,0.571054586,2385,1049,-1.52505469,8.08556762,9.50441047,8.12407965
+two_plus,all sessions,^VIX,y2m <= 0,d10,qualifying close to +10 local closes (pct),0,5,2,-4.63954719,4766,2193,-1.39245128,THIN,2013-03-04 2013-11-22 2017-04-24 2017-04-25 2024-12-26,0.574432033,2382,1035,-2.20911795,10.3544833,9.87084575,10.4349797
+two_plus,all sessions,^VIX,rv > 1,d5,qualifying close to +5 local closes (pct),0,8,2,-2.48916877,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2013-03-04 2017-04-24 2017-04-25 2017-04-26 2024-12-26 2024-12-27,0.200227457,2337,969,-2.52721476,9.10878324,5.06636651,8.12407965
+two_plus,all sessions,^VIX,rv > 1,d10,qualifying close to +10 local closes (pct),0,8,2,-6.3490379,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2013-03-04 2017-04-24 2017-04-25 2017-04-26 2024-12-26 2024-12-27,0.203188417,2332,930,-3.90220312,11.7442286,8.6528958,10.4349797
+two_plus,all sessions,^VIX,rv <= 1,d5,qualifying close to +5 local closes (pct),0,6,6,15.045473,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.00971880888,2434,1235,0.227660873,7.49521714,15.045473,8.12407965
+two_plus,all sessions,^VIX,rv <= 1,d10,qualifying close to +10 local closes (pct),0,6,4,3.11453122,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.272278955,2434,1263,0.710610463,9.44196264,3.11453122,10.4349797
+two_plus,all sessions,^VIX,net > 0,d5,qualifying close to +5 local closes (pct),0,0,0,,4771,2204,-1.04610057,,,,311,137,-2.03174409,9.79270842,,8.12407965
+two_plus,all sessions,^VIX,net > 0,d10,qualifying close to +10 local closes (pct),0,0,0,,4766,2193,-1.39245128,,,,311,119,-4.47856561,12.4999929,,10.4349797
+two_plus,all sessions,^VIX,net <= 0,d5,qualifying close to +5 local closes (pct),0,14,8,2.88949827,4771,2204,-1.04610057,,,,3753,1751,-0.902645656,8.12407965,8.4266579,8.12407965
+two_plus,all sessions,^VIX,net <= 0,d10,qualifying close to +10 local closes (pct),0,14,6,-1.4223176,4766,2193,-1.39245128,,,,3748,1783,-0.81432279,10.376502,7.11720059,10.4349797
+two_plus,all sessions,^VIX,pctile > 50,d5,qualifying close to +5 local closes (pct),0,5,2,-1.56682092,4771,2204,-1.04610057,THIN,2017-04-24 2017-04-25 2017-04-26 2024-12-26 2024-12-27,0.571054586,2154,985,-1.168529,8.6288748,1.57992633,8.12407965
+two_plus,all sessions,^VIX,pctile > 50,d10,qualifying close to +10 local closes (pct),0,5,2,-5.89862047,4766,2193,-1.39245128,THIN,2017-04-24 2017-04-25 2017-04-26 2024-12-26 2024-12-27,0.574432033,2150,1001,-1.11181689,11.2323653,9.87084575,10.4349797
+two_plus,all sessions,^VIX,pctile <= 50,d5,qualifying close to +5 local closes (pct),0,9,6,11.5977317,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2013-02-19 2013-03-04 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.184948569,1663,788,-0.749322943,8.10611943,14.0224364,8.12407965
+two_plus,all sessions,^VIX,pctile <= 50,d10,qualifying close to +10 local closes (pct),0,9,4,-1.30368157,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2013-02-19 2013-03-04 2013-11-22 2013-12-23 2013-12-24 2013-12-26 2017-03-16,0.597280209,1662,784,-1.05837952,9.96371457,4.63954719,10.4349797
+two_plus,all sessions,^VIX,change > 0,d5,qualifying close to +5 local closes (pct),0,5,2,-1.56682092,4771,2204,-1.04610057,THIN,2013-02-19 2013-11-22 2017-04-24 2017-04-25 2017-04-26,0.571054586,1935,907,-0.845069628,8.20939444,6.73432182,8.12407965
+two_plus,all sessions,^VIX,change > 0,d10,qualifying close to +10 local closes (pct),0,5,2,-5.89862047,4766,2193,-1.39245128,THIN,2013-02-19 2013-11-22 2017-04-24 2017-04-25 2017-04-26,0.574432033,1930,870,-1.80425511,10.7954194,9.50446046,10.4349797
+two_plus,all sessions,^VIX,change <= 0,d5,qualifying close to +5 local closes (pct),0,9,6,5.21472628,4771,2204,-1.04610057,THIN,2013-01-03 2013-01-04 2013-03-04 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2024-12-26 2024-12-27,0.184948569,2124,981,-1.02419747,8.31800378,9.50441047,8.12407965
+two_plus,all sessions,^VIX,change <= 0,d10,qualifying close to +10 local closes (pct),0,9,4,-1.30368157,4766,2193,-1.39245128,THIN,2013-01-03 2013-01-04 2013-03-04 2013-12-23 2013-12-24 2013-12-26 2017-03-16 2024-12-26 2024-12-27,0.597280209,2124,1029,-0.552900599,10.3347267,4.63954719,10.4349797

@@ -87,6 +87,9 @@ def move_matched():
 
 @lru_cache(None)
 def price(ticker):
+    if ticker.startswith('EXTRA_'):
+        from t12_freeze import extra
+        return extra(ticker[6:])
     if ticker.startswith(('LIVE_','LEGACY_')):
         from long_panel import live, early
         prefix, code = ticker.split('_',1)

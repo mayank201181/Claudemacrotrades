@@ -1,0 +1,865 @@
+group,h,asset,split,metric,window,threshold,n,above,base_n,base_above,thin,dates,iid_chance_same_or_more_extreme,same_state_n,same_state_positive,median,base_median
+fixed,5,^SOX,all,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,25,3,1128,358,,,,1128,358,,
+fixed,5,^SOX,all,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,25,19,1128,624,,,,1128,624,,
+fixed,5,^SOX,all,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,25,3,1128,252,,,,1128,252,,
+fixed,5,^SOX,all,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,25,19,1128,624,,,,1128,624,2.311380696,0.3209764687
+fixed,5,^SOX,week > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,7,0,1128,358,THIN,1996-02-12 1997-10-06 1999-04-12 1999-08-18 2000-08-04 2001-03-29 2009-09-17,0.06906712505,369,129,,
+fixed,5,^SOX,week > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,7,6,1128,624,THIN,1996-02-12 1997-10-06 1999-04-12 1999-08-18 2000-08-04 2001-03-29 2009-09-17,0.1054875451,369,183,,
+fixed,5,^SOX,week > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,7,0,1128,252,THIN,1996-02-12 1997-10-06 1999-04-12 1999-08-18 2000-08-04 2001-03-29 2009-09-17,0.1703589857,369,89,,
+fixed,5,^SOX,week > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,7,6,1128,624,THIN,1996-02-12 1997-10-06 1999-04-12 1999-08-18 2000-08-04 2001-03-29 2009-09-17,0.1054875451,369,183,2.136541992,0.3209764687
+fixed,5,^SOX,week <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,18,3,1128,358,,,,759,229,,
+fixed,5,^SOX,week <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,18,13,1128,624,,,,759,441,,
+fixed,5,^SOX,week <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,18,3,1128,252,,,,759,163,,
+fixed,5,^SOX,week <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,18,13,1128,624,,,,759,441,2.679652343,0.3209764687
+fixed,5,^SOX,month > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,10,1,1128,358,THIN,1996-02-12 1998-03-03 1998-12-29 1999-04-12 1999-08-18 2000-03-16 2001-03-29 2003-06-17 2009-05-08 2009-09-17,0.1241122895,638,195,,
+fixed,5,^SOX,month > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,10,7,1128,624,THIN,1996-02-12 1998-03-03 1998-12-29 1999-04-12 1999-08-18 2000-03-16 2001-03-29 2003-06-17 2009-05-08 2009-09-17,0.2728457037,638,340,,
+fixed,5,^SOX,month > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,10,1,1128,252,THIN,1996-02-12 1998-03-03 1998-12-29 1999-04-12 1999-08-18 2000-03-16 2001-03-29 2003-06-17 2009-05-08 2009-09-17,0.3093240164,638,139,,
+fixed,5,^SOX,month > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,10,7,1128,624,THIN,1996-02-12 1998-03-03 1998-12-29 1999-04-12 1999-08-18 2000-03-16 2001-03-29 2003-06-17 2009-05-08 2009-09-17,0.2728457037,638,340,1.240791239,0.3209764687
+fixed,5,^SOX,month <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,15,2,1128,358,,,,490,163,,
+fixed,5,^SOX,month <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,15,12,1128,624,,,,490,284,,
+fixed,5,^SOX,month <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,15,2,1128,252,,,,490,113,,
+fixed,5,^SOX,month <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,15,12,1128,624,,,,490,284,3.432221369,0.3209764687
+fixed,5,^SOX,ma50 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,11,1,1128,358,,,,666,204,,
+fixed,5,^SOX,ma50 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,11,8,1128,624,,,,666,357,,
+fixed,5,^SOX,ma50 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,11,1,1128,252,,,,666,149,,
+fixed,5,^SOX,ma50 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,11,8,1128,624,,,,666,357,1.920503059,0.3209764687
+fixed,5,^SOX,ma50 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,14,2,1128,358,,,,462,154,,
+fixed,5,^SOX,ma50 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,14,11,1128,624,,,,462,267,,
+fixed,5,^SOX,ma50 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,14,2,1128,252,,,,462,103,,
+fixed,5,^SOX,ma50 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,14,11,1128,624,,,,462,267,3.24007268,0.3209764687
+fixed,5,^SOX,ma200 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,12,2,1128,358,,,,730,233,,
+fixed,5,^SOX,ma200 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,12,11,1128,624,,,,730,400,,
+fixed,5,^SOX,ma200 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,12,2,1128,252,,,,730,161,,
+fixed,5,^SOX,ma200 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,12,11,1128,624,,,,730,400,2.518434202,0.3209764687
+fixed,5,^SOX,ma200 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,13,1,1128,358,,,,392,123,,
+fixed,5,^SOX,ma200 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,13,8,1128,624,,,,392,219,,
+fixed,5,^SOX,ma200 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,13,1,1128,252,,,,392,89,,
+fixed,5,^SOX,ma200 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,13,8,1128,624,,,,392,219,0.5610794197,0.3209764687
+fixed,5,^SOX,y2w > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,9,3,1128,358,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.5826964374,535,169,,
+fixed,5,^SOX,y2w > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,9,7,1128,624,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.1540578524,535,286,,
+fixed,5,^SOX,y2w > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,9,3,1128,252,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.3251578523,535,116,,
+fixed,5,^SOX,y2w > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,9,7,1128,624,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.1540578524,535,286,4.638108175,0.3209764687
+fixed,5,^SOX,y2w <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,16,0,1128,358,,,,592,189,,
+fixed,5,^SOX,y2w <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,16,12,1128,624,,,,592,337,,
+fixed,5,^SOX,y2w <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,16,0,1128,252,,,,592,136,,
+fixed,5,^SOX,y2w <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,16,12,1128,624,,,,592,337,1.348810706,0.3209764687
+fixed,5,^SOX,y2m > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,9,2,1128,358,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.4173035626,555,178,,
+fixed,5,^SOX,y2m > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,9,7,1128,624,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.1540578524,555,313,,
+fixed,5,^SOX,y2m > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,9,2,1128,252,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.6748421477,555,125,,
+fixed,5,^SOX,y2m > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,9,7,1128,624,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.1540578524,555,313,2.725487708,0.3209764687
+fixed,5,^SOX,y2m <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,16,1,1128,358,,,,569,177,,
+fixed,5,^SOX,y2m <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,16,12,1128,624,,,,569,307,,
+fixed,5,^SOX,y2m <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,16,1,1128,252,,,,569,124,,
+fixed,5,^SOX,y2m <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,16,12,1128,624,,,,569,307,2.028522525,0.3209764687
+fixed,5,^SOX,rv > 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,17,3,1128,358,,,,530,156,,
+fixed,5,^SOX,rv > 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,17,12,1128,624,,,,530,277,,
+fixed,5,^SOX,rv > 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,17,3,1128,252,,,,530,107,,
+fixed,5,^SOX,rv > 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,17,12,1128,624,,,,530,277,0.5610794197,0.3209764687
+fixed,5,^SOX,rv <= 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,8,0,1128,358,THIN,1996-03-07 1997-10-06 1999-04-12 1999-08-18 2001-09-27 2003-06-17 2009-05-08 2009-09-17,0.04714688501,583,195,,
+fixed,5,^SOX,rv <= 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,8,7,1128,624,THIN,1996-03-07 1997-10-06 1999-04-12 1999-08-18 2001-09-27 2003-06-17 2009-05-08 2009-09-17,0.06543834427,583,334,,
+fixed,5,^SOX,rv <= 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,8,0,1128,252,THIN,1996-03-07 1997-10-06 1999-04-12 1999-08-18 2001-09-27 2003-06-17 2009-05-08 2009-09-17,0.1323000634,583,139,,
+fixed,5,^SOX,rv <= 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,8,7,1128,624,THIN,1996-03-07 1997-10-06 1999-04-12 1999-08-18 2001-09-27 2003-06-17 2009-05-08 2009-09-17,0.06543834427,583,334,2.518434202,0.3209764687
+p90,5,^SOX,all,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,161,15,1112,350,,,,1112,350,,
+p90,5,^SOX,all,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,161,93,1112,611,,,,1112,611,,
+p90,5,^SOX,all,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,161,11,1112,245,,,,1112,245,,
+p90,5,^SOX,all,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,161,93,1112,611,,,,1112,611,0.862555074,0.2893522849
+p90,5,^SOX,week > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,52,4,1112,350,,,,365,126,,
+p90,5,^SOX,week > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,52,29,1112,611,,,,365,180,,
+p90,5,^SOX,week > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,52,3,1112,245,,,,365,87,,
+p90,5,^SOX,week > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,52,29,1112,611,,,,365,180,0.9266549711,0.2893522849
+p90,5,^SOX,week <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,109,11,1112,350,,,,747,224,,
+p90,5,^SOX,week <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,109,64,1112,611,,,,747,431,,
+p90,5,^SOX,week <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,109,8,1112,245,,,,747,158,,
+p90,5,^SOX,week <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,109,64,1112,611,,,,747,431,0.8428095538,0.2893522849
+p90,5,^SOX,month > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,83,5,1112,350,,,,627,190,,
+p90,5,^SOX,month > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,83,48,1112,611,,,,627,332,,
+p90,5,^SOX,month > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,83,4,1112,245,,,,627,135,,
+p90,5,^SOX,month > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,83,48,1112,611,,,,627,332,0.742912555,0.2893522849
+p90,5,^SOX,month <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,78,10,1112,350,,,,485,160,,
+p90,5,^SOX,month <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,78,45,1112,611,,,,485,279,,
+p90,5,^SOX,month <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,78,7,1112,245,,,,485,110,,
+p90,5,^SOX,month <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,78,45,1112,611,,,,485,279,0.9177990856,0.2893522849
+p90,5,^SOX,ma50 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,88,6,1112,350,,,,655,199,,
+p90,5,^SOX,ma50 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,88,50,1112,611,,,,655,349,,
+p90,5,^SOX,ma50 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,88,5,1112,245,,,,655,145,,
+p90,5,^SOX,ma50 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,88,50,1112,611,,,,655,349,0.6328842142,0.2893522849
+p90,5,^SOX,ma50 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,73,9,1112,350,,,,457,151,,
+p90,5,^SOX,ma50 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,73,43,1112,611,,,,457,262,,
+p90,5,^SOX,ma50 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,73,6,1112,245,,,,457,100,,
+p90,5,^SOX,ma50 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,73,43,1112,611,,,,457,262,0.9305094391,0.2893522849
+p90,5,^SOX,ma200 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,109,8,1112,350,,,,722,228,,
+p90,5,^SOX,ma200 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,109,61,1112,611,,,,722,393,,
+p90,5,^SOX,ma200 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,109,8,1112,245,,,,722,157,,
+p90,5,^SOX,ma200 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,109,61,1112,611,,,,722,393,0.742912555,0.2893522849
+p90,5,^SOX,ma200 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,52,7,1112,350,,,,390,122,,
+p90,5,^SOX,ma200 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,52,32,1112,611,,,,390,218,,
+p90,5,^SOX,ma200 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,52,3,1112,245,,,,390,88,,
+p90,5,^SOX,ma200 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,52,32,1112,611,,,,390,218,1.217179214,0.2893522849
+p90,5,^SOX,y2w > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,84,11,1112,350,,,,532,169,,
+p90,5,^SOX,y2w > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,84,47,1112,611,,,,532,284,,
+p90,5,^SOX,y2w > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,84,8,1112,245,,,,532,116,,
+p90,5,^SOX,y2w > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,84,47,1112,611,,,,532,284,0.8744865453,0.2893522849
+p90,5,^SOX,y2w <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,77,4,1112,350,,,,579,181,,
+p90,5,^SOX,y2w <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,77,46,1112,611,,,,579,326,,
+p90,5,^SOX,y2w <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,77,3,1112,245,,,,579,129,,
+p90,5,^SOX,y2w <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,77,46,1112,611,,,,579,326,0.862555074,0.2893522849
+p90,5,^SOX,y2m > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,86,9,1112,350,,,,554,177,,
+p90,5,^SOX,y2m > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,86,49,1112,611,,,,554,312,,
+p90,5,^SOX,y2m > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,86,7,1112,245,,,,554,124,,
+p90,5,^SOX,y2m > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,86,49,1112,611,,,,554,312,0.8744865453,0.2893522849
+p90,5,^SOX,y2m <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,75,6,1112,350,,,,554,170,,
+p90,5,^SOX,y2m <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,75,44,1112,611,,,,554,295,,
+p90,5,^SOX,y2m <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,75,4,1112,245,,,,554,118,,
+p90,5,^SOX,y2m <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,75,44,1112,611,,,,554,295,0.862555074,0.2893522849
+p90,5,^SOX,rv > 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,91,10,1112,350,,,,527,155,,
+p90,5,^SOX,rv > 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,91,49,1112,611,,,,527,275,,
+p90,5,^SOX,rv > 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,91,6,1112,245,,,,527,106,,
+p90,5,^SOX,rv > 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,91,49,1112,611,,,,527,275,0.8428095538,0.2893522849
+p90,5,^SOX,rv <= 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,69,5,1112,350,,,,583,195,,
+p90,5,^SOX,rv <= 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,69,43,1112,611,,,,583,334,,
+p90,5,^SOX,rv <= 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,69,5,1112,245,,,,583,139,,
+p90,5,^SOX,rv <= 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,69,43,1112,611,,,,583,334,0.9305094391,0.2893522849
+p95,5,^SOX,all,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,104,9,1112,350,,,,1112,350,,
+p95,5,^SOX,all,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,104,58,1112,611,,,,1112,611,,
+p95,5,^SOX,all,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,104,7,1112,245,,,,1112,245,,
+p95,5,^SOX,all,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,104,58,1112,611,,,,1112,611,0.7694774019,0.2893522849
+p95,5,^SOX,week > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,25,4,1112,350,,,,365,126,,
+p95,5,^SOX,week > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,25,13,1112,611,,,,365,180,,
+p95,5,^SOX,week > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,25,3,1112,245,,,,365,87,,
+p95,5,^SOX,week > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,25,13,1112,611,,,,365,180,1.077798232,0.2893522849
+p95,5,^SOX,week <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,79,5,1112,350,,,,747,224,,
+p95,5,^SOX,week <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,79,45,1112,611,,,,747,431,,
+p95,5,^SOX,week <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,79,4,1112,245,,,,747,158,,
+p95,5,^SOX,week <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,79,45,1112,611,,,,747,431,0.742912555,0.2893522849
+p95,5,^SOX,month > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,50,2,1112,350,,,,627,190,,
+p95,5,^SOX,month > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,50,27,1112,611,,,,627,332,,
+p95,5,^SOX,month > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,50,2,1112,245,,,,627,135,,
+p95,5,^SOX,month > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,50,27,1112,611,,,,627,332,0.2928308838,0.2893522849
+p95,5,^SOX,month <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,54,7,1112,350,,,,485,160,,
+p95,5,^SOX,month <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,54,31,1112,611,,,,485,279,,
+p95,5,^SOX,month <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,54,5,1112,245,,,,485,110,,
+p95,5,^SOX,month <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,54,31,1112,611,,,,485,279,1.242453809,0.2893522849
+p95,5,^SOX,ma50 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,52,3,1112,350,,,,655,199,,
+p95,5,^SOX,ma50 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,52,27,1112,611,,,,655,349,,
+p95,5,^SOX,ma50 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,52,3,1112,245,,,,655,145,,
+p95,5,^SOX,ma50 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,52,27,1112,611,,,,655,349,0.09548513515,0.2893522849
+p95,5,^SOX,ma50 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,52,6,1112,350,,,,457,151,,
+p95,5,^SOX,ma50 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,52,31,1112,611,,,,457,262,,
+p95,5,^SOX,ma50 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,52,4,1112,245,,,,457,100,,
+p95,5,^SOX,ma50 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,52,31,1112,611,,,,457,262,1.188097723,0.2893522849
+p95,5,^SOX,ma200 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,68,3,1112,350,,,,722,228,,
+p95,5,^SOX,ma200 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,68,37,1112,611,,,,722,393,,
+p95,5,^SOX,ma200 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,68,3,1112,245,,,,722,157,,
+p95,5,^SOX,ma200 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,68,37,1112,611,,,,722,393,0.5151484431,0.2893522849
+p95,5,^SOX,ma200 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,36,6,1112,350,,,,390,122,,
+p95,5,^SOX,ma200 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,36,21,1112,611,,,,390,218,,
+p95,5,^SOX,ma200 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,36,4,1112,245,,,,390,88,,
+p95,5,^SOX,ma200 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,36,21,1112,611,,,,390,218,1.242453809,0.2893522849
+p95,5,^SOX,y2w > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,51,6,1112,350,,,,532,169,,
+p95,5,^SOX,y2w > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,51,28,1112,611,,,,532,284,,
+p95,5,^SOX,y2w > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,51,4,1112,245,,,,532,116,,
+p95,5,^SOX,y2w > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,51,28,1112,611,,,,532,284,0.8428095538,0.2893522849
+p95,5,^SOX,y2w <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,53,3,1112,350,,,,579,181,,
+p95,5,^SOX,y2w <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,53,30,1112,611,,,,579,326,,
+p95,5,^SOX,y2w <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,53,3,1112,245,,,,579,129,,
+p95,5,^SOX,y2w <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,53,30,1112,611,,,,579,326,0.742912555,0.2893522849
+p95,5,^SOX,y2m > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,56,5,1112,350,,,,554,177,,
+p95,5,^SOX,y2m > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,56,35,1112,611,,,,554,312,,
+p95,5,^SOX,y2m > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,56,4,1112,245,,,,554,124,,
+p95,5,^SOX,y2m > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,56,35,1112,611,,,,554,312,0.8744865453,0.2893522849
+p95,5,^SOX,y2m <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,48,4,1112,350,,,,554,170,,
+p95,5,^SOX,y2m <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,48,23,1112,611,,,,554,295,,
+p95,5,^SOX,y2m <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,48,3,1112,245,,,,554,118,,
+p95,5,^SOX,y2m <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,48,23,1112,611,,,,554,295,-0.06039415008,0.2893522849
+p95,5,^SOX,rv > 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,64,4,1112,350,,,,527,155,,
+p95,5,^SOX,rv > 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,64,36,1112,611,,,,527,275,,
+p95,5,^SOX,rv > 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,64,2,1112,245,,,,527,106,,
+p95,5,^SOX,rv > 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,64,36,1112,611,,,,527,275,0.8194259013,0.2893522849
+p95,5,^SOX,rv <= 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,39,5,1112,350,,,,583,195,,
+p95,5,^SOX,rv <= 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,39,21,1112,611,,,,583,334,,
+p95,5,^SOX,rv <= 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,39,5,1112,245,,,,583,139,,
+p95,5,^SOX,rv <= 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,39,21,1112,611,,,,583,334,0.4688081183,0.2893522849
+fixed,20,^SOX,all,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,25,12,1127,704,,,,1127,704,,
+fixed,20,^SOX,all,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,25,16,1127,625,,,,1127,625,,
+fixed,20,^SOX,all,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,25,10,1127,430,,,,1127,430,,
+fixed,20,^SOX,all,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,25,16,1127,625,,,,1127,625,3.936900486,0.7027560285
+fixed,20,^SOX,week > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,7,2,1127,704,THIN,1996-02-12 1997-10-06 1999-04-12 1999-08-18 2000-08-04 2001-03-29 2009-09-17,0.07431206566,369,249,,
+fixed,20,^SOX,week > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,7,5,1127,625,THIN,1996-02-12 1997-10-06 1999-04-12 1999-08-18 2000-08-04 2001-03-29 2009-09-17,0.3253879868,369,204,,
+fixed,20,^SOX,week > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,7,2,1127,430,THIN,1996-02-12 1997-10-06 1999-04-12 1999-08-18 2000-08-04 2001-03-29 2009-09-17,0.4606571132,369,142,,
+fixed,20,^SOX,week > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,7,5,1127,625,THIN,1996-02-12 1997-10-06 1999-04-12 1999-08-18 2000-08-04 2001-03-29 2009-09-17,0.3253879868,369,204,1.477417687,0.7027560285
+fixed,20,^SOX,week <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,18,10,1127,704,,,,758,455,,
+fixed,20,^SOX,week <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,18,11,1127,625,,,,758,421,,
+fixed,20,^SOX,week <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,18,8,1127,430,,,,758,288,,
+fixed,20,^SOX,week <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,18,11,1127,625,,,,758,421,6.916601878,0.7027560285
+fixed,20,^SOX,month > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,10,4,1127,704,THIN,1996-02-12 1998-03-03 1998-12-29 1999-04-12 1999-08-18 2000-03-16 2001-03-29 2003-06-17 2009-05-08 2009-09-17,0.127982866,638,391,,
+fixed,20,^SOX,month > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,10,7,1127,625,THIN,1996-02-12 1998-03-03 1998-12-29 1999-04-12 1999-08-18 2000-03-16 2001-03-29 2003-06-17 2009-05-08 2009-09-17,0.2758134718,638,347,,
+fixed,20,^SOX,month > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,10,3,1127,430,THIN,1996-02-12 1998-03-03 1998-12-29 1999-04-12 1999-08-18 2000-03-16 2001-03-29 2003-06-17 2009-05-08 2009-09-17,0.4295604969,638,235,,
+fixed,20,^SOX,month > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,10,7,1127,625,THIN,1996-02-12 1998-03-03 1998-12-29 1999-04-12 1999-08-18 2000-03-16 2001-03-29 2003-06-17 2009-05-08 2009-09-17,0.2758134718,638,347,2.37920301,0.7027560285
+fixed,20,^SOX,month <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,15,8,1127,704,,,,489,313,,
+fixed,20,^SOX,month <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,15,9,1127,625,,,,489,278,,
+fixed,20,^SOX,month <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,15,7,1127,430,,,,489,195,,
+fixed,20,^SOX,month <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,15,9,1127,625,,,,489,278,6.589193608,0.7027560285
+fixed,20,^SOX,ma50 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,11,5,1127,704,,,,666,412,,
+fixed,20,^SOX,ma50 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,11,7,1127,625,,,,666,360,,
+fixed,20,^SOX,ma50 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,11,4,1127,430,,,,666,245,,
+fixed,20,^SOX,ma50 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,11,7,1127,625,,,,666,360,1.477417687,0.7027560285
+fixed,20,^SOX,ma50 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,14,7,1127,704,,,,461,292,,
+fixed,20,^SOX,ma50 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,14,9,1127,625,,,,461,265,,
+fixed,20,^SOX,ma50 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,14,6,1127,430,,,,461,185,,
+fixed,20,^SOX,ma50 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,14,9,1127,625,,,,461,265,5.762327199,0.7027560285
+fixed,20,^SOX,ma200 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,12,8,1127,704,,,,730,465,,
+fixed,20,^SOX,ma200 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,12,10,1127,625,,,,730,418,,
+fixed,20,^SOX,ma200 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,12,6,1127,430,,,,730,286,,
+fixed,20,^SOX,ma200 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,12,10,1127,625,,,,730,418,8.345527226,0.7027560285
+fixed,20,^SOX,ma200 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,13,4,1127,704,,,,391,233,,
+fixed,20,^SOX,ma200 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,13,6,1127,625,,,,391,201,,
+fixed,20,^SOX,ma200 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,13,4,1127,430,,,,391,138,,
+fixed,20,^SOX,ma200 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,13,6,1127,625,,,,391,201,-2.868866124,0.7027560285
+fixed,20,^SOX,y2w > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,9,6,1127,704,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.5449116328,535,325,,
+fixed,20,^SOX,y2w > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,9,8,1127,625,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.04082643124,535,283,,
+fixed,20,^SOX,y2w > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,9,5,1127,430,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.2292299211,535,194,,
+fixed,20,^SOX,y2w > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,9,8,1127,625,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.04082643124,535,283,7.244010148,0.7027560285
+fixed,20,^SOX,y2w <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,16,6,1127,704,,,,591,378,,
+fixed,20,^SOX,y2w <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,16,8,1127,625,,,,591,341,,
+fixed,20,^SOX,y2w <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,16,5,1127,430,,,,591,235,,
+fixed,20,^SOX,y2w <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,16,8,1127,625,,,,591,341,-0.6957242187,0.7027560285
+fixed,20,^SOX,y2m > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,9,6,1127,704,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.5449116328,555,356,,
+fixed,20,^SOX,y2m > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,9,7,1127,625,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.1560535791,555,318,,
+fixed,20,^SOX,y2m > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,9,4,1127,430,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.4708277424,555,213,,
+fixed,20,^SOX,y2m > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,9,7,1127,625,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.1560535791,555,318,7.244010148,0.7027560285
+fixed,20,^SOX,y2m <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,16,6,1127,704,,,,568,344,,
+fixed,20,^SOX,y2m <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,16,9,1127,625,,,,568,303,,
+fixed,20,^SOX,y2m <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,16,6,1127,430,,,,568,213,,
+fixed,20,^SOX,y2m <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,16,9,1127,625,,,,568,303,0.9529432843,0.7027560285
+fixed,20,^SOX,rv > 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,17,8,1127,704,,,,529,317,,
+fixed,20,^SOX,rv > 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,17,9,1127,625,,,,529,281,,
+fixed,20,^SOX,rv > 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,17,7,1127,430,,,,529,176,,
+fixed,20,^SOX,rv > 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,17,9,1127,625,,,,529,281,3.280988333,0.7027560285
+fixed,20,^SOX,rv <= 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,8,4,1127,704,THIN,1996-03-07 1997-10-06 1999-04-12 1999-08-18 2001-09-27 2003-06-17 2009-05-08 2009-09-17,0.3493828762,583,372,,
+fixed,20,^SOX,rv <= 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,8,7,1127,625,THIN,1996-03-07 1997-10-06 1999-04-12 1999-08-18 2001-09-27 2003-06-17 2009-05-08 2009-09-17,0.06643246409,583,329,,
+fixed,20,^SOX,rv <= 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,8,3,1127,430,THIN,1996-03-07 1997-10-06 1999-04-12 1999-08-18 2001-09-27 2003-06-17 2009-05-08 2009-09-17,0.6365490671,583,240,,
+fixed,20,^SOX,rv <= 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,8,7,1127,625,THIN,1996-03-07 1997-10-06 1999-04-12 1999-08-18 2001-09-27 2003-06-17 2009-05-08 2009-09-17,0.06643246409,583,329,5.590455317,0.7027560285
+p90,20,^SOX,all,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,161,78,1111,689,,,,1111,689,,
+p90,20,^SOX,all,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,161,96,1111,610,,,,1111,610,,
+p90,20,^SOX,all,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,161,43,1111,415,,,,1111,415,,
+p90,20,^SOX,all,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,161,96,1111,610,,,,1111,610,1.201320475,0.6490075899
+p90,20,^SOX,week > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,52,25,1111,689,,,,365,245,,
+p90,20,^SOX,week > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,52,32,1111,610,,,,365,200,,
+p90,20,^SOX,week > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,52,10,1111,415,,,,365,138,,
+p90,20,^SOX,week > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,52,32,1111,610,,,,365,200,1.22550567,0.6490075899
+p90,20,^SOX,week <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,109,53,1111,689,,,,746,444,,
+p90,20,^SOX,week <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,109,64,1111,610,,,,746,410,,
+p90,20,^SOX,week <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,109,33,1111,415,,,,746,277,,
+p90,20,^SOX,week <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,109,64,1111,610,,,,746,410,1.201320475,0.6490075899
+p90,20,^SOX,month > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,83,32,1111,689,,,,627,381,,
+p90,20,^SOX,month > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,83,45,1111,610,,,,627,337,,
+p90,20,^SOX,month > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,83,12,1111,415,,,,627,225,,
+p90,20,^SOX,month > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,83,45,1111,610,,,,627,337,0.1120485568,0.6490075899
+p90,20,^SOX,month <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,78,46,1111,689,,,,484,308,,
+p90,20,^SOX,month <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,78,51,1111,610,,,,484,273,,
+p90,20,^SOX,month <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,78,31,1111,415,,,,484,190,,
+p90,20,^SOX,month <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,78,51,1111,610,,,,484,273,1.968061364,0.6490075899
+p90,20,^SOX,ma50 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,88,38,1111,689,,,,655,402,,
+p90,20,^SOX,ma50 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,88,50,1111,610,,,,655,350,,
+p90,20,^SOX,ma50 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,88,16,1111,415,,,,655,235,,
+p90,20,^SOX,ma50 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,88,50,1111,610,,,,655,350,0.4322837696,0.6490075899
+p90,20,^SOX,ma50 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,73,40,1111,689,,,,456,287,,
+p90,20,^SOX,ma50 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,73,46,1111,610,,,,456,260,,
+p90,20,^SOX,ma50 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,73,27,1111,415,,,,456,180,,
+p90,20,^SOX,ma50 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,73,46,1111,610,,,,456,260,1.860083947,0.6490075899
+p90,20,^SOX,ma200 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,109,53,1111,689,,,,722,457,,
+p90,20,^SOX,ma200 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,109,70,1111,610,,,,722,410,,
+p90,20,^SOX,ma200 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,109,29,1111,415,,,,722,278,,
+p90,20,^SOX,ma200 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,109,70,1111,610,,,,722,410,1.201971575,0.6490075899
+p90,20,^SOX,ma200 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,52,25,1111,689,,,,389,232,,
+p90,20,^SOX,ma200 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,52,26,1111,610,,,,389,200,,
+p90,20,^SOX,ma200 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,52,14,1111,415,,,,389,137,,
+p90,20,^SOX,ma200 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,52,26,1111,610,,,,389,200,0.4520513974,0.6490075899
+p90,20,^SOX,y2w > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,84,42,1111,689,,,,532,323,,
+p90,20,^SOX,y2w > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,84,50,1111,610,,,,532,281,,
+p90,20,^SOX,y2w > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,84,24,1111,415,,,,532,192,,
+p90,20,^SOX,y2w > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,84,50,1111,610,,,,532,281,1.160279137,0.6490075899
+p90,20,^SOX,y2w <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,77,36,1111,689,,,,578,365,,
+p90,20,^SOX,y2w <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,77,46,1111,610,,,,578,328,,
+p90,20,^SOX,y2w <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,77,19,1111,415,,,,578,222,,
+p90,20,^SOX,y2w <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,77,46,1111,610,,,,578,328,1.201320475,0.6490075899
+p90,20,^SOX,y2m > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,86,47,1111,689,,,,554,355,,
+p90,20,^SOX,y2m > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,86,53,1111,610,,,,554,317,,
+p90,20,^SOX,y2m > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,86,24,1111,415,,,,554,212,,
+p90,20,^SOX,y2m > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,86,53,1111,610,,,,554,317,1.201646025,0.6490075899
+p90,20,^SOX,y2m <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,75,31,1111,689,,,,553,330,,
+p90,20,^SOX,y2m <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,75,43,1111,610,,,,553,289,,
+p90,20,^SOX,y2m <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,75,19,1111,415,,,,553,199,,
+p90,20,^SOX,y2m <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,75,43,1111,610,,,,553,289,0.8025295156,0.6490075899
+p90,20,^SOX,rv > 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,91,48,1111,689,,,,526,315,,
+p90,20,^SOX,rv > 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,91,55,1111,610,,,,526,279,,
+p90,20,^SOX,rv > 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,91,26,1111,415,,,,526,174,,
+p90,20,^SOX,rv > 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,91,55,1111,610,,,,526,279,1.201971575,0.6490075899
+p90,20,^SOX,rv <= 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,69,29,1111,689,,,,583,372,,
+p90,20,^SOX,rv <= 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,69,40,1111,610,,,,583,329,,
+p90,20,^SOX,rv <= 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,69,17,1111,415,,,,583,240,,
+p90,20,^SOX,rv <= 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,69,40,1111,610,,,,583,329,0.7909214665,0.6490075899
+p95,20,^SOX,all,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,104,43,1111,689,,,,1111,689,,
+p95,20,^SOX,all,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,104,62,1111,610,,,,1111,610,,
+p95,20,^SOX,all,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,104,24,1111,415,,,,1111,415,,
+p95,20,^SOX,all,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,104,62,1111,610,,,,1111,610,1.478536311,0.6490075899
+p95,20,^SOX,week > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,25,12,1111,689,,,,365,245,,
+p95,20,^SOX,week > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,25,16,1111,610,,,,365,200,,
+p95,20,^SOX,week > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,25,4,1111,415,,,,365,138,,
+p95,20,^SOX,week > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,25,16,1111,610,,,,365,200,1.699018708,0.6490075899
+p95,20,^SOX,week <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,79,31,1111,689,,,,746,444,,
+p95,20,^SOX,week <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,79,46,1111,610,,,,746,410,,
+p95,20,^SOX,week <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,79,20,1111,415,,,,746,277,,
+p95,20,^SOX,week <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,79,46,1111,610,,,,746,410,1.375143426,0.6490075899
+p95,20,^SOX,month > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,50,16,1111,689,,,,627,381,,
+p95,20,^SOX,month > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,50,26,1111,610,,,,627,337,,
+p95,20,^SOX,month > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,50,7,1111,415,,,,627,225,,
+p95,20,^SOX,month > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,50,26,1111,610,,,,627,337,0.09983959082,0.6490075899
+p95,20,^SOX,month <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,54,27,1111,689,,,,484,308,,
+p95,20,^SOX,month <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,54,36,1111,610,,,,484,273,,
+p95,20,^SOX,month <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,54,17,1111,415,,,,484,190,,
+p95,20,^SOX,month <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,54,36,1111,610,,,,484,273,1.968061364,0.6490075899
+p95,20,^SOX,ma50 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,52,20,1111,689,,,,655,402,,
+p95,20,^SOX,ma50 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,52,30,1111,610,,,,655,350,,
+p95,20,^SOX,ma50 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,52,8,1111,415,,,,655,235,,
+p95,20,^SOX,ma50 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,52,30,1111,610,,,,655,350,0.7244494773,0.6490075899
+p95,20,^SOX,ma50 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,52,23,1111,689,,,,456,287,,
+p95,20,^SOX,ma50 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,52,32,1111,610,,,,456,260,,
+p95,20,^SOX,ma50 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,52,16,1111,415,,,,456,180,,
+p95,20,^SOX,ma50 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,52,32,1111,610,,,,456,260,1.688526398,0.6490075899
+p95,20,^SOX,ma200 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,68,26,1111,689,,,,722,457,,
+p95,20,^SOX,ma200 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,68,42,1111,610,,,,722,410,,
+p95,20,^SOX,ma200 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,68,13,1111,415,,,,722,278,,
+p95,20,^SOX,ma200 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,68,42,1111,610,,,,722,410,1.168528374,0.6490075899
+p95,20,^SOX,ma200 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,36,17,1111,689,,,,389,232,,
+p95,20,^SOX,ma200 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,36,20,1111,610,,,,389,200,,
+p95,20,^SOX,ma200 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,36,11,1111,415,,,,389,137,,
+p95,20,^SOX,ma200 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,36,20,1111,610,,,,389,200,1.775045429,0.6490075899
+p95,20,^SOX,y2w > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,51,19,1111,689,,,,532,323,,
+p95,20,^SOX,y2w > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,51,30,1111,610,,,,532,281,,
+p95,20,^SOX,y2w > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,51,11,1111,415,,,,532,192,,
+p95,20,^SOX,y2w > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,51,30,1111,610,,,,532,281,1.651356613,0.6490075899
+p95,20,^SOX,y2w <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,53,24,1111,689,,,,578,365,,
+p95,20,^SOX,y2w <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,53,32,1111,610,,,,578,328,,
+p95,20,^SOX,y2w <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,53,13,1111,415,,,,578,222,,
+p95,20,^SOX,y2w <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,53,32,1111,610,,,,578,328,1.201971575,0.6490075899
+p95,20,^SOX,y2m > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,56,29,1111,689,,,,554,355,,
+p95,20,^SOX,y2m > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,56,37,1111,610,,,,554,317,,
+p95,20,^SOX,y2m > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,56,15,1111,415,,,,554,212,,
+p95,20,^SOX,y2m > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,56,37,1111,610,,,,554,317,1.859125247,0.6490075899
+p95,20,^SOX,y2m <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,48,14,1111,689,,,,553,330,,
+p95,20,^SOX,y2m <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,48,25,1111,610,,,,553,289,,
+p95,20,^SOX,y2m <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,48,9,1111,415,,,,553,199,,
+p95,20,^SOX,y2m <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,48,25,1111,610,,,,553,289,0.2641220608,0.6490075899
+p95,20,^SOX,rv > 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,64,30,1111,689,,,,526,315,,
+p95,20,^SOX,rv > 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,64,41,1111,610,,,,526,279,,
+p95,20,^SOX,rv > 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,64,16,1111,415,,,,526,174,,
+p95,20,^SOX,rv > 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,64,41,1111,610,,,,526,279,1.51325002,0.6490075899
+p95,20,^SOX,rv <= 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,39,12,1111,689,,,,583,372,,
+p95,20,^SOX,rv <= 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,39,20,1111,610,,,,583,329,,
+p95,20,^SOX,rv <= 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,39,8,1111,415,,,,583,240,,
+p95,20,^SOX,rv <= 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,39,20,1111,610,,,,583,329,0.3672816855,0.6490075899
+fixed,5,^GSPC,all,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,25,3,1128,358,,,,1128,358,,
+fixed,5,^GSPC,all,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,25,19,1128,624,,,,1128,624,,
+fixed,5,^GSPC,all,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,25,3,1128,252,,,,1128,252,,
+fixed,5,^GSPC,all,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,25,19,1128,624,,,,1128,624,2.311380696,0.3209764687
+fixed,5,^GSPC,week > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,23,3,1128,358,,,,843,243,,
+fixed,5,^GSPC,week > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,23,17,1128,624,,,,843,452,,
+fixed,5,^GSPC,week > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,23,3,1128,252,,,,843,174,,
+fixed,5,^GSPC,week > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,23,17,1128,624,,,,843,452,2.136541992,0.3209764687
+fixed,5,^GSPC,week <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,2,0,1128,358,THIN,2001-09-27 2007-10-26,0.4659756803,285,115,,
+fixed,5,^GSPC,week <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,2,2,1128,624,THIN,2001-09-27 2007-10-26,0.3060208239,285,172,,
+fixed,5,^GSPC,week <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,2,0,1128,252,THIN,2001-09-27 2007-10-26,0.6031009507,285,78,,
+fixed,5,^GSPC,week <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,2,2,1128,624,THIN,2001-09-27 2007-10-26,0.3060208239,285,172,4.865986172,0.3209764687
+fixed,5,^GSPC,month > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,16,2,1128,358,,,,848,256,,
+fixed,5,^GSPC,month > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,16,12,1128,624,,,,848,467,,
+fixed,5,^GSPC,month > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,16,2,1128,252,,,,848,181,,
+fixed,5,^GSPC,month > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,16,12,1128,624,,,,848,467,2.223961344,0.3209764687
+fixed,5,^GSPC,month <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,9,1,1128,358,THIN,1997-04-18 1999-08-18 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2007-10-26 2008-10-17 2021-03-10,0.1668531604,280,102,,
+fixed,5,^GSPC,month <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,9,7,1128,624,THIN,1997-04-18 1999-08-18 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2007-10-26 2008-10-17 2021-03-10,0.1540578524,280,157,,
+fixed,5,^GSPC,month <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,9,1,1128,252,THIN,1997-04-18 1999-08-18 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2007-10-26 2008-10-17 2021-03-10,0.3687512404,280,71,,
+fixed,5,^GSPC,month <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,9,7,1128,624,THIN,1997-04-18 1999-08-18 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2007-10-26 2008-10-17 2021-03-10,0.1540578524,280,157,2.725487708,0.3209764687
+fixed,5,^GSPC,ma50 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,16,3,1128,358,,,,885,275,,
+fixed,5,^GSPC,ma50 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,16,12,1128,624,,,,885,490,,
+fixed,5,^GSPC,ma50 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,16,3,1128,252,,,,885,198,,
+fixed,5,^GSPC,ma50 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,16,12,1128,624,,,,885,490,2.679652343,0.3209764687
+fixed,5,^GSPC,ma50 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,9,0,1128,358,THIN,1997-04-18 1999-08-18 2000-03-16 2000-08-04 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17,0.03218360058,243,83,,
+fixed,5,^GSPC,ma50 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,9,7,1128,624,THIN,1997-04-18 1999-08-18 2000-03-16 2000-08-04 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17,0.1540578524,243,134,,
+fixed,5,^GSPC,ma50 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,9,0,1128,252,THIN,1997-04-18 1999-08-18 2000-03-16 2000-08-04 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17,0.1027436662,243,54,,
+fixed,5,^GSPC,ma50 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,9,7,1128,624,THIN,1997-04-18 1999-08-18 2000-03-16 2000-08-04 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17,0.1540578524,243,134,0.1774054724,0.3209764687
+fixed,5,^GSPC,ma200 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,19,3,1128,358,,,,937,290,,
+fixed,5,^GSPC,ma200 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,19,15,1128,624,,,,937,519,,
+fixed,5,^GSPC,ma200 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,19,3,1128,252,,,,937,201,,
+fixed,5,^GSPC,ma200 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,19,15,1128,624,,,,937,519,2.725487708,0.3209764687
+fixed,5,^GSPC,ma200 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,6,0,1128,358,THIN,2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17 2009-05-08,0.1011788533,191,68,,
+fixed,5,^GSPC,ma200 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,6,4,1128,624,THIN,2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17 2009-05-08,0.447979305,191,105,,
+fixed,5,^GSPC,ma200 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,6,0,1128,252,THIN,2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17 2009-05-08,0.2193663651,191,51,,
+fixed,5,^GSPC,ma200 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,6,4,1128,624,THIN,2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17 2009-05-08,0.447979305,191,105,1.244393084,0.3209764687
+fixed,5,^GSPC,y2w > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,9,3,1128,358,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.5826964374,535,169,,
+fixed,5,^GSPC,y2w > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,9,7,1128,624,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.1540578524,535,286,,
+fixed,5,^GSPC,y2w > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,9,3,1128,252,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.3251578523,535,116,,
+fixed,5,^GSPC,y2w > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,9,7,1128,624,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.1540578524,535,286,4.638108175,0.3209764687
+fixed,5,^GSPC,y2w <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,16,0,1128,358,,,,592,189,,
+fixed,5,^GSPC,y2w <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,16,12,1128,624,,,,592,337,,
+fixed,5,^GSPC,y2w <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,16,0,1128,252,,,,592,136,,
+fixed,5,^GSPC,y2w <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,16,12,1128,624,,,,592,337,1.348810706,0.3209764687
+fixed,5,^GSPC,y2m > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,9,2,1128,358,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.4173035626,555,178,,
+fixed,5,^GSPC,y2m > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,9,7,1128,624,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.1540578524,555,313,,
+fixed,5,^GSPC,y2m > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,9,2,1128,252,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.6748421477,555,125,,
+fixed,5,^GSPC,y2m > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,9,7,1128,624,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.1540578524,555,313,2.725487708,0.3209764687
+fixed,5,^GSPC,y2m <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,16,1,1128,358,,,,569,177,,
+fixed,5,^GSPC,y2m <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,16,12,1128,624,,,,569,307,,
+fixed,5,^GSPC,y2m <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,16,1,1128,252,,,,569,124,,
+fixed,5,^GSPC,y2m <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,16,12,1128,624,,,,569,307,2.028522525,0.3209764687
+fixed,5,^GSPC,rv > 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,14,1,1128,358,,,,505,151,,
+fixed,5,^GSPC,rv > 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,14,11,1128,624,,,,505,261,,
+fixed,5,^GSPC,rv > 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,14,1,1128,252,,,,505,107,,
+fixed,5,^GSPC,rv > 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,14,11,1128,624,,,,505,261,1.348810706,0.3209764687
+fixed,5,^GSPC,rv <= 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,11,2,1128,358,,,,623,207,,
+fixed,5,^GSPC,rv <= 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,11,8,1128,624,,,,623,363,,
+fixed,5,^GSPC,rv <= 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,11,2,1128,252,,,,623,145,,
+fixed,5,^GSPC,rv <= 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,11,8,1128,624,,,,623,363,2.725487708,0.3209764687
+fixed,5,^GSPC,net > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,0,0,1128,358,,,,9,3,,
+fixed,5,^GSPC,net > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,0,0,1128,624,,,,9,4,,
+fixed,5,^GSPC,net > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,0,0,1128,252,,,,9,2,,
+fixed,5,^GSPC,net > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,0,0,1128,624,,,,9,4,,0.3209764687
+fixed,5,^GSPC,net <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,1,1,1128,358,THIN,2021-03-10,0.3173758865,488,163,,
+fixed,5,^GSPC,net <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,1,1,1128,624,THIN,2021-03-10,0.5531914894,488,279,,
+fixed,5,^GSPC,net <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,1,1,1128,252,THIN,2021-03-10,0.2234042553,488,116,,
+fixed,5,^GSPC,net <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,1,1,1128,624,THIN,2021-03-10,0.5531914894,488,279,5.893905149,0.3209764687
+fixed,5,^GSPC,pctile > 50,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,1,1,1128,358,THIN,2021-03-10,0.3173758865,224,86,,
+fixed,5,^GSPC,pctile > 50,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,1,1,1128,624,THIN,2021-03-10,0.5531914894,224,140,,
+fixed,5,^GSPC,pctile > 50,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,1,1,1128,252,THIN,2021-03-10,0.2234042553,224,63,,
+fixed,5,^GSPC,pctile > 50,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,1,1,1128,624,THIN,2021-03-10,0.5531914894,224,140,5.893905149,0.3209764687
+fixed,5,^GSPC,pctile <= 50,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,0,0,1128,358,,,,231,71,,
+fixed,5,^GSPC,pctile <= 50,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,0,0,1128,624,,,,231,122,,
+fixed,5,^GSPC,pctile <= 50,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,0,0,1128,252,,,,231,48,,
+fixed,5,^GSPC,pctile <= 50,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,0,0,1128,624,,,,231,122,,0.3209764687
+fixed,5,^GSPC,change > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,1,1,1128,358,THIN,2021-03-10,0.3173758865,232,77,,
+fixed,5,^GSPC,change > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,1,1,1128,624,THIN,2021-03-10,0.5531914894,232,124,,
+fixed,5,^GSPC,change > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,1,1,1128,252,THIN,2021-03-10,0.2234042553,232,53,,
+fixed,5,^GSPC,change > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,1,1,1128,624,THIN,2021-03-10,0.5531914894,232,124,5.893905149,0.3209764687
+fixed,5,^GSPC,change <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,0,0,1128,358,,,,264,89,,
+fixed,5,^GSPC,change <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,0,0,1128,624,,,,264,159,,
+fixed,5,^GSPC,change <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,0,0,1128,252,,,,264,65,,
+fixed,5,^GSPC,change <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,0,0,1128,624,,,,264,159,,0.3209764687
+p90,5,^GSPC,all,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,161,15,1112,350,,,,1112,350,,
+p90,5,^GSPC,all,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,161,93,1112,611,,,,1112,611,,
+p90,5,^GSPC,all,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,161,11,1112,245,,,,1112,245,,
+p90,5,^GSPC,all,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,161,93,1112,611,,,,1112,611,0.862555074,0.2893522849
+p90,5,^GSPC,week > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,98,9,1112,350,,,,832,237,,
+p90,5,^GSPC,week > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,98,55,1112,611,,,,832,444,,
+p90,5,^GSPC,week > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,98,7,1112,245,,,,832,168,,
+p90,5,^GSPC,week > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,98,55,1112,611,,,,832,444,0.8027338145,0.2893522849
+p90,5,^GSPC,week <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,63,6,1112,350,,,,280,113,,
+p90,5,^GSPC,week <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,63,38,1112,611,,,,280,167,,
+p90,5,^GSPC,week <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,63,4,1112,245,,,,280,77,,
+p90,5,^GSPC,week <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,63,38,1112,611,,,,280,167,0.9050887321,0.2893522849
+p90,5,^GSPC,month > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,109,9,1112,350,,,,834,249,,
+p90,5,^GSPC,month > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,109,64,1112,611,,,,834,456,,
+p90,5,^GSPC,month > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,109,8,1112,245,,,,834,175,,
+p90,5,^GSPC,month > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,109,64,1112,611,,,,834,456,0.9061635369,0.2893522849
+p90,5,^GSPC,month <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,52,6,1112,350,,,,278,101,,
+p90,5,^GSPC,month <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,52,29,1112,611,,,,278,155,,
+p90,5,^GSPC,month <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,52,3,1112,245,,,,278,70,,
+p90,5,^GSPC,month <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,52,29,1112,611,,,,278,155,0.8526823139,0.2893522849
+p90,5,^GSPC,ma50 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,116,11,1112,350,,,,871,268,,
+p90,5,^GSPC,ma50 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,116,67,1112,611,,,,871,479,,
+p90,5,^GSPC,ma50 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,116,10,1112,245,,,,871,192,,
+p90,5,^GSPC,ma50 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,116,67,1112,611,,,,871,479,0.8511028928,0.2893522849
+p90,5,^GSPC,ma50 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,45,4,1112,350,,,,241,82,,
+p90,5,^GSPC,ma50 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,45,26,1112,611,,,,241,132,,
+p90,5,^GSPC,ma50 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,45,1,1112,245,,,,241,53,,
+p90,5,^GSPC,ma50 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,45,26,1112,611,,,,241,132,0.862555074,0.2893522849
+p90,5,^GSPC,ma200 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,128,11,1112,350,,,,923,283,,
+p90,5,^GSPC,ma200 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,128,71,1112,611,,,,923,507,,
+p90,5,^GSPC,ma200 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,128,10,1112,245,,,,923,195,,
+p90,5,^GSPC,ma200 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,128,71,1112,611,,,,923,507,0.5476263659,0.2893522849
+p90,5,^GSPC,ma200 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,33,4,1112,350,,,,189,67,,
+p90,5,^GSPC,ma200 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,33,22,1112,611,,,,189,104,,
+p90,5,^GSPC,ma200 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,33,1,1112,245,,,,189,50,,
+p90,5,^GSPC,ma200 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,33,22,1112,611,,,,189,104,1.648399502,0.2893522849
+p90,5,^GSPC,y2w > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,84,11,1112,350,,,,532,169,,
+p90,5,^GSPC,y2w > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,84,47,1112,611,,,,532,284,,
+p90,5,^GSPC,y2w > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,84,8,1112,245,,,,532,116,,
+p90,5,^GSPC,y2w > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,84,47,1112,611,,,,532,284,0.8744865453,0.2893522849
+p90,5,^GSPC,y2w <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,77,4,1112,350,,,,579,181,,
+p90,5,^GSPC,y2w <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,77,46,1112,611,,,,579,326,,
+p90,5,^GSPC,y2w <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,77,3,1112,245,,,,579,129,,
+p90,5,^GSPC,y2w <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,77,46,1112,611,,,,579,326,0.862555074,0.2893522849
+p90,5,^GSPC,y2m > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,86,9,1112,350,,,,554,177,,
+p90,5,^GSPC,y2m > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,86,49,1112,611,,,,554,312,,
+p90,5,^GSPC,y2m > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,86,7,1112,245,,,,554,124,,
+p90,5,^GSPC,y2m > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,86,49,1112,611,,,,554,312,0.8744865453,0.2893522849
+p90,5,^GSPC,y2m <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,75,6,1112,350,,,,554,170,,
+p90,5,^GSPC,y2m <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,75,44,1112,611,,,,554,295,,
+p90,5,^GSPC,y2m <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,75,4,1112,245,,,,554,118,,
+p90,5,^GSPC,y2m <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,75,44,1112,611,,,,554,295,0.862555074,0.2893522849
+p90,5,^GSPC,rv > 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,82,9,1112,350,,,,503,150,,
+p90,5,^GSPC,rv > 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,82,50,1112,611,,,,503,260,,
+p90,5,^GSPC,rv > 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,82,5,1112,245,,,,503,106,,
+p90,5,^GSPC,rv > 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,82,50,1112,611,,,,503,260,1.217179214,0.2893522849
+p90,5,^GSPC,rv <= 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,79,6,1112,350,,,,609,200,,
+p90,5,^GSPC,rv <= 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,79,43,1112,611,,,,609,351,,
+p90,5,^GSPC,rv <= 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,79,6,1112,245,,,,609,139,,
+p90,5,^GSPC,rv <= 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,79,43,1112,611,,,,609,351,0.4688081183,0.2893522849
+p90,5,^GSPC,net > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,2,0,1112,350,THIN,2018-04-04 2022-03-03,0.4695700274,9,3,,
+p90,5,^GSPC,net > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,2,0,1112,611,THIN,2018-04-04 2022-03-03,0.2029859026,9,4,,
+p90,5,^GSPC,net > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,2,0,1112,245,THIN,2018-04-04 2022-03-03,0.6078950688,9,2,,
+p90,5,^GSPC,net > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,2,0,1112,611,THIN,2018-04-04 2022-03-03,0.2029859026,9,4,-0.9040512753,0.2893522849
+p90,5,^GSPC,net <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,86,9,1112,350,,,,488,163,,
+p90,5,^GSPC,net <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,86,53,1112,611,,,,488,279,,
+p90,5,^GSPC,net <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,86,8,1112,245,,,,488,116,,
+p90,5,^GSPC,net <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,86,53,1112,611,,,,488,279,1.101681497,0.2893522849
+p90,5,^GSPC,pctile > 50,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,34,6,1112,350,,,,224,86,,
+p90,5,^GSPC,pctile > 50,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,34,21,1112,611,,,,224,140,,
+p90,5,^GSPC,pctile > 50,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,34,5,1112,245,,,,224,63,,
+p90,5,^GSPC,pctile > 50,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,34,21,1112,611,,,,224,140,1.245874691,0.2893522849
+p90,5,^GSPC,pctile <= 50,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,46,2,1112,350,,,,231,71,,
+p90,5,^GSPC,pctile <= 50,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,46,29,1112,611,,,,231,122,,
+p90,5,^GSPC,pctile <= 50,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,46,2,1112,245,,,,231,48,,
+p90,5,^GSPC,pctile <= 50,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,46,29,1112,611,,,,231,122,0.9919808847,0.2893522849
+p90,5,^GSPC,change > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,35,3,1112,350,,,,232,77,,
+p90,5,^GSPC,change > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,35,18,1112,611,,,,232,124,,
+p90,5,^GSPC,change > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,35,2,1112,245,,,,232,53,,
+p90,5,^GSPC,change > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,35,18,1112,611,,,,232,124,0.9061635369,0.2893522849
+p90,5,^GSPC,change <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,52,6,1112,350,,,,264,89,,
+p90,5,^GSPC,change <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,52,35,1112,611,,,,264,159,,
+p90,5,^GSPC,change <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,52,6,1112,245,,,,264,65,,
+p90,5,^GSPC,change <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,52,35,1112,611,,,,264,159,1.182519409,0.2893522849
+p95,5,^GSPC,all,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,104,9,1112,350,,,,1112,350,,
+p95,5,^GSPC,all,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,104,58,1112,611,,,,1112,611,,
+p95,5,^GSPC,all,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,104,7,1112,245,,,,1112,245,,
+p95,5,^GSPC,all,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,104,58,1112,611,,,,1112,611,0.7694774019,0.2893522849
+p95,5,^GSPC,week > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,69,7,1112,350,,,,832,237,,
+p95,5,^GSPC,week > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,69,37,1112,611,,,,832,444,,
+p95,5,^GSPC,week > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,69,6,1112,245,,,,832,168,,
+p95,5,^GSPC,week > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,69,37,1112,611,,,,832,444,0.561488768,0.2893522849
+p95,5,^GSPC,week <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,35,2,1112,350,,,,280,113,,
+p95,5,^GSPC,week <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,35,21,1112,611,,,,280,167,,
+p95,5,^GSPC,week <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,35,1,1112,245,,,,280,77,,
+p95,5,^GSPC,week <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,35,21,1112,611,,,,280,167,0.8428095538,0.2893522849
+p95,5,^GSPC,month > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,71,5,1112,350,,,,834,249,,
+p95,5,^GSPC,month > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,71,39,1112,611,,,,834,456,,
+p95,5,^GSPC,month > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,71,5,1112,245,,,,834,175,,
+p95,5,^GSPC,month > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,71,39,1112,611,,,,834,456,0.5337639639,0.2893522849
+p95,5,^GSPC,month <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,33,4,1112,350,,,,278,101,,
+p95,5,^GSPC,month <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,33,19,1112,611,,,,278,155,,
+p95,5,^GSPC,month <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,33,2,1112,245,,,,278,70,,
+p95,5,^GSPC,month <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,33,19,1112,611,,,,278,155,0.9962356661,0.2893522849
+p95,5,^GSPC,ma50 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,76,6,1112,350,,,,871,268,,
+p95,5,^GSPC,ma50 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,76,42,1112,611,,,,871,479,,
+p95,5,^GSPC,ma50 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,76,6,1112,245,,,,871,192,,
+p95,5,^GSPC,ma50 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,76,42,1112,611,,,,871,479,0.5476263659,0.2893522849
+p95,5,^GSPC,ma50 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,28,3,1112,350,,,,241,82,,
+p95,5,^GSPC,ma50 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,28,16,1112,611,,,,241,132,,
+p95,5,^GSPC,ma50 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,28,1,1112,245,,,,241,53,,
+p95,5,^GSPC,ma50 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,28,16,1112,611,,,,241,132,0.9195226099,0.2893522849
+p95,5,^GSPC,ma200 > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,83,5,1112,350,,,,923,283,,
+p95,5,^GSPC,ma200 > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,83,46,1112,611,,,,923,507,,
+p95,5,^GSPC,ma200 > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,83,5,1112,245,,,,923,195,,
+p95,5,^GSPC,ma200 > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,83,46,1112,611,,,,923,507,0.561488768,0.2893522849
+p95,5,^GSPC,ma200 <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,21,4,1112,350,,,,189,67,,
+p95,5,^GSPC,ma200 <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,21,12,1112,611,,,,189,104,,
+p95,5,^GSPC,ma200 <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,21,2,1112,245,,,,189,50,,
+p95,5,^GSPC,ma200 <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,21,12,1112,611,,,,189,104,0.8428095538,0.2893522849
+p95,5,^GSPC,y2w > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,51,6,1112,350,,,,532,169,,
+p95,5,^GSPC,y2w > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,51,28,1112,611,,,,532,284,,
+p95,5,^GSPC,y2w > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,51,4,1112,245,,,,532,116,,
+p95,5,^GSPC,y2w > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,51,28,1112,611,,,,532,284,0.8428095538,0.2893522849
+p95,5,^GSPC,y2w <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,53,3,1112,350,,,,579,181,,
+p95,5,^GSPC,y2w <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,53,30,1112,611,,,,579,326,,
+p95,5,^GSPC,y2w <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,53,3,1112,245,,,,579,129,,
+p95,5,^GSPC,y2w <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,53,30,1112,611,,,,579,326,0.742912555,0.2893522849
+p95,5,^GSPC,y2m > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,56,5,1112,350,,,,554,177,,
+p95,5,^GSPC,y2m > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,56,35,1112,611,,,,554,312,,
+p95,5,^GSPC,y2m > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,56,4,1112,245,,,,554,124,,
+p95,5,^GSPC,y2m > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,56,35,1112,611,,,,554,312,0.8744865453,0.2893522849
+p95,5,^GSPC,y2m <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,48,4,1112,350,,,,554,170,,
+p95,5,^GSPC,y2m <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,48,23,1112,611,,,,554,295,,
+p95,5,^GSPC,y2m <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,48,3,1112,245,,,,554,118,,
+p95,5,^GSPC,y2m <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,48,23,1112,611,,,,554,295,-0.06039415008,0.2893522849
+p95,5,^GSPC,rv > 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,56,6,1112,350,,,,503,150,,
+p95,5,^GSPC,rv > 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,56,33,1112,611,,,,503,260,,
+p95,5,^GSPC,rv > 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,56,4,1112,245,,,,503,106,,
+p95,5,^GSPC,rv > 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,56,33,1112,611,,,,503,260,1.242453809,0.2893522849
+p95,5,^GSPC,rv <= 1,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,48,3,1112,350,,,,609,200,,
+p95,5,^GSPC,rv <= 1,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,48,25,1112,611,,,,609,351,,
+p95,5,^GSPC,rv <= 1,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,48,3,1112,245,,,,609,139,,
+p95,5,^GSPC,rv <= 1,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,48,25,1112,611,,,,609,351,0.09548513515,0.2893522849
+p95,5,^GSPC,net > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,0,0,1112,350,,,,9,3,,
+p95,5,^GSPC,net > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,0,0,1112,611,,,,9,4,,
+p95,5,^GSPC,net > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,0,0,1112,245,,,,9,2,,
+p95,5,^GSPC,net > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,0,0,1112,611,,,,9,4,,0.2893522849
+p95,5,^GSPC,net <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,54,5,1112,350,,,,488,163,,
+p95,5,^GSPC,net <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,54,33,1112,611,,,,488,279,,
+p95,5,^GSPC,net <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,54,4,1112,245,,,,488,116,,
+p95,5,^GSPC,net <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,54,33,1112,611,,,,488,279,1.131143075,0.2893522849
+p95,5,^GSPC,pctile > 50,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,18,3,1112,350,,,,224,86,,
+p95,5,^GSPC,pctile > 50,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,18,10,1112,611,,,,224,140,,
+p95,5,^GSPC,pctile > 50,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,18,2,1112,245,,,,224,63,,
+p95,5,^GSPC,pctile > 50,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,18,10,1112,611,,,,224,140,1.017758153,0.2893522849
+p95,5,^GSPC,pctile <= 50,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,30,1,1112,350,,,,231,71,,
+p95,5,^GSPC,pctile <= 50,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,30,20,1112,611,,,,231,122,,
+p95,5,^GSPC,pctile <= 50,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,30,1,1112,245,,,,231,48,,
+p95,5,^GSPC,pctile <= 50,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,30,20,1112,611,,,,231,122,1.131143075,0.2893522849
+p95,5,^GSPC,change > 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,21,3,1112,350,,,,232,77,,
+p95,5,^GSPC,change > 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,21,12,1112,611,,,,232,124,,
+p95,5,^GSPC,change > 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,21,2,1112,245,,,,232,53,,
+p95,5,^GSPC,change > 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,21,12,1112,611,,,,232,124,1.136721389,0.2893522849
+p95,5,^GSPC,change <= 0,closed,From divergence close through +5 US closes. Ratio reached pre-week level by deadline.,0,32,2,1112,350,,,,264,89,,
+p95,5,^GSPC,change <= 0,narrower,From divergence close through +5 US closes. Ratio higher at deadline.,0,32,21,1112,611,,,,264,159,,
+p95,5,^GSPC,change <= 0,retained,From divergence close through +5 US closes. Ratio at or above pre-week level at deadline.,0,32,2,1112,245,,,,264,65,,
+p95,5,^GSPC,change <= 0,fwd_rel,From divergence close through +5 US closes. Chip / SPX ratio return at deadline (%).,0,32,21,1112,611,,,,264,159,1.182519409,0.2893522849
+fixed,20,^GSPC,all,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,25,12,1127,704,,,,1127,704,,
+fixed,20,^GSPC,all,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,25,16,1127,625,,,,1127,625,,
+fixed,20,^GSPC,all,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,25,10,1127,430,,,,1127,430,,
+fixed,20,^GSPC,all,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,25,16,1127,625,,,,1127,625,3.936900486,0.7027560285
+fixed,20,^GSPC,week > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,23,11,1127,704,,,,843,515,,
+fixed,20,^GSPC,week > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,23,15,1127,625,,,,843,453,,
+fixed,20,^GSPC,week > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,23,9,1127,430,,,,843,307,,
+fixed,20,^GSPC,week > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,23,15,1127,625,,,,843,453,3.936900486,0.7027560285
+fixed,20,^GSPC,week <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,2,1,1127,704,THIN,2001-09-27 2007-10-26,0.6097908165,284,189,,
+fixed,20,^GSPC,week <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,2,1,1127,625,THIN,2001-09-27 2007-10-26,0.6924524989,284,172,,
+fixed,20,^GSPC,week <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,2,1,1127,430,THIN,2001-09-27 2007-10-26,0.6175120795,284,123,,
+fixed,20,^GSPC,week <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,2,1,1127,625,THIN,2001-09-27 2007-10-26,0.6924524989,284,172,10.60565987,0.7027560285
+fixed,20,^GSPC,month > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,16,7,1127,704,,,,848,518,,
+fixed,20,^GSPC,month > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,16,10,1127,625,,,,848,458,,
+fixed,20,^GSPC,month > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,16,6,1127,430,,,,848,313,,
+fixed,20,^GSPC,month > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,16,10,1127,625,,,,848,458,2.707159087,0.7027560285
+fixed,20,^GSPC,month <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,9,5,1127,704,THIN,1997-04-18 1999-08-18 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2007-10-26 2008-10-17 2021-03-10,0.4550883672,279,186,,
+fixed,20,^GSPC,month <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,9,6,1127,625,THIN,1997-04-18 1999-08-18 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2007-10-26 2008-10-17 2021-03-10,0.3720046177,279,167,,
+fixed,20,^GSPC,month <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,9,4,1127,430,THIN,1997-04-18 1999-08-18 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2007-10-26 2008-10-17 2021-03-10,0.4708277424,279,117,,
+fixed,20,^GSPC,month <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,9,6,1127,625,THIN,1997-04-18 1999-08-18 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2007-10-26 2008-10-17 2021-03-10,0.3720046177,279,167,7.587753911,0.7027560285
+fixed,20,^GSPC,ma50 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,16,7,1127,704,,,,885,541,,
+fixed,20,^GSPC,ma50 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,16,10,1127,625,,,,885,476,,
+fixed,20,^GSPC,ma50 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,16,6,1127,430,,,,885,325,,
+fixed,20,^GSPC,ma50 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,16,10,1127,625,,,,885,476,2.707159087,0.7027560285
+fixed,20,^GSPC,ma50 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,9,5,1127,704,THIN,1997-04-18 1999-08-18 2000-03-16 2000-08-04 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17,0.4550883672,242,163,,
+fixed,20,^GSPC,ma50 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,9,6,1127,625,THIN,1997-04-18 1999-08-18 2000-03-16 2000-08-04 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17,0.3720046177,242,149,,
+fixed,20,^GSPC,ma50 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,9,4,1127,430,THIN,1997-04-18 1999-08-18 2000-03-16 2000-08-04 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17,0.4708277424,242,105,,
+fixed,20,^GSPC,ma50 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,9,6,1127,625,THIN,1997-04-18 1999-08-18 2000-03-16 2000-08-04 2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17,0.3720046177,242,149,7.587753911,0.7027560285
+fixed,20,^GSPC,ma200 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,19,9,1127,704,,,,937,564,,
+fixed,20,^GSPC,ma200 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,19,12,1127,625,,,,937,499,,
+fixed,20,^GSPC,ma200 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,19,8,1127,430,,,,937,348,,
+fixed,20,^GSPC,ma200 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,19,12,1127,625,,,,937,499,3.936900486,0.7027560285
+fixed,20,^GSPC,ma200 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,6,3,1127,704,THIN,2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17 2009-05-08,0.4046390398,190,140,,
+fixed,20,^GSPC,ma200 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,6,4,1127,625,THIN,2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17 2009-05-08,0.4507757248,190,126,,
+fixed,20,^GSPC,ma200 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,6,2,1127,430,THIN,2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17 2009-05-08,0.5825449378,190,82,,
+fixed,20,^GSPC,ma200 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,6,4,1127,625,THIN,2001-03-29 2001-09-27 2002-07-29 2006-07-24 2008-10-17 2009-05-08,0.4507757248,190,126,5.26249924,0.7027560285
+fixed,20,^GSPC,y2w > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,9,6,1127,704,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.5449116328,535,325,,
+fixed,20,^GSPC,y2w > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,9,8,1127,625,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.04082643124,535,283,,
+fixed,20,^GSPC,y2w > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,9,5,1127,430,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.2292299211,535,194,,
+fixed,20,^GSPC,y2w > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,9,8,1127,625,THIN,1998-03-03 1998-03-20 1998-12-29 2001-03-29 2001-09-27 2004-09-07 2009-05-08 2009-09-17 2021-03-10,0.04082643124,535,283,7.244010148,0.7027560285
+fixed,20,^GSPC,y2w <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,16,6,1127,704,,,,591,378,,
+fixed,20,^GSPC,y2w <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,16,8,1127,625,,,,591,341,,
+fixed,20,^GSPC,y2w <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,16,5,1127,430,,,,591,235,,
+fixed,20,^GSPC,y2w <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,16,8,1127,625,,,,591,341,-0.6957242187,0.7027560285
+fixed,20,^GSPC,y2m > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,9,6,1127,704,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.5449116328,555,356,,
+fixed,20,^GSPC,y2m > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,9,7,1127,625,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.1560535791,555,318,,
+fixed,20,^GSPC,y2m > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,9,4,1127,430,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.4708277424,555,213,,
+fixed,20,^GSPC,y2m > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,9,7,1127,625,THIN,1996-03-07 1997-04-18 1998-03-03 1998-03-11 1998-03-20 1998-12-29 1999-08-18 2009-05-08 2021-03-10,0.1560535791,555,318,7.244010148,0.7027560285
+fixed,20,^GSPC,y2m <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,16,6,1127,704,,,,568,344,,
+fixed,20,^GSPC,y2m <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,16,9,1127,625,,,,568,303,,
+fixed,20,^GSPC,y2m <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,16,6,1127,430,,,,568,213,,
+fixed,20,^GSPC,y2m <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,16,9,1127,625,,,,568,303,0.9529432843,0.7027560285
+fixed,20,^GSPC,rv > 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,14,4,1127,704,,,,504,283,,
+fixed,20,^GSPC,rv > 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,14,7,1127,625,,,,504,262,,
+fixed,20,^GSPC,rv > 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,14,3,1127,430,,,,504,174,,
+fixed,20,^GSPC,rv > 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,14,7,1127,625,,,,504,262,-0.6957242187,0.7027560285
+fixed,20,^GSPC,rv <= 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,11,8,1127,704,,,,623,421,,
+fixed,20,^GSPC,rv <= 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,11,9,1127,625,,,,623,363,,
+fixed,20,^GSPC,rv <= 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,11,7,1127,430,,,,623,256,,
+fixed,20,^GSPC,rv <= 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,11,9,1127,625,,,,623,363,9.10330054,0.7027560285
+fixed,20,^GSPC,net > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,0,0,1127,704,,,,9,5,,
+fixed,20,^GSPC,net > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,0,0,1127,625,,,,9,5,,
+fixed,20,^GSPC,net > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,0,0,1127,430,,,,9,2,,
+fixed,20,^GSPC,net > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,0,0,1127,625,,,,9,5,,0.7027560285
+fixed,20,^GSPC,net <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,1,1,1127,704,THIN,2021-03-10,0.6246672582,487,317,,
+fixed,20,^GSPC,net <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,1,1,1127,625,THIN,2021-03-10,0.5545696539,487,295,,
+fixed,20,^GSPC,net <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,1,1,1127,430,THIN,2021-03-10,0.3815439219,487,198,,
+fixed,20,^GSPC,net <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,1,1,1127,625,THIN,2021-03-10,0.5545696539,487,295,9.10330054,0.7027560285
+fixed,20,^GSPC,pctile > 50,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,1,1,1127,704,THIN,2021-03-10,0.6246672582,223,153,,
+fixed,20,^GSPC,pctile > 50,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,1,1,1127,625,THIN,2021-03-10,0.5545696539,223,148,,
+fixed,20,^GSPC,pctile > 50,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,1,1,1127,430,THIN,2021-03-10,0.3815439219,223,95,,
+fixed,20,^GSPC,pctile > 50,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,1,1,1127,625,THIN,2021-03-10,0.5545696539,223,148,9.10330054,0.7027560285
+fixed,20,^GSPC,pctile <= 50,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,0,0,1127,704,,,,231,145,,
+fixed,20,^GSPC,pctile <= 50,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,0,0,1127,625,,,,231,129,,
+fixed,20,^GSPC,pctile <= 50,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,0,0,1127,430,,,,231,87,,
+fixed,20,^GSPC,pctile <= 50,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,0,0,1127,625,,,,231,129,,0.7027560285
+fixed,20,^GSPC,change > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,1,1,1127,704,THIN,2021-03-10,0.6246672582,231,149,,
+fixed,20,^GSPC,change > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,1,1,1127,625,THIN,2021-03-10,0.5545696539,231,141,,
+fixed,20,^GSPC,change > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,1,1,1127,430,THIN,2021-03-10,0.3815439219,231,98,,
+fixed,20,^GSPC,change > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,1,1,1127,625,THIN,2021-03-10,0.5545696539,231,141,9.10330054,0.7027560285
+fixed,20,^GSPC,change <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,0,0,1127,704,,,,264,173,,
+fixed,20,^GSPC,change <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,0,0,1127,625,,,,264,159,,
+fixed,20,^GSPC,change <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,0,0,1127,430,,,,264,102,,
+fixed,20,^GSPC,change <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,0,0,1127,625,,,,264,159,,0.7027560285
+p90,20,^GSPC,all,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,161,78,1111,689,,,,1111,689,,
+p90,20,^GSPC,all,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,161,96,1111,610,,,,1111,610,,
+p90,20,^GSPC,all,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,161,43,1111,415,,,,1111,415,,
+p90,20,^GSPC,all,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,161,96,1111,610,,,,1111,610,1.201320475,0.6490075899
+p90,20,^GSPC,week > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,98,48,1111,689,,,,832,505,,
+p90,20,^GSPC,week > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,98,59,1111,610,,,,832,443,,
+p90,20,^GSPC,week > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,98,22,1111,415,,,,832,297,,
+p90,20,^GSPC,week > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,98,59,1111,610,,,,832,443,1.013516058,0.6490075899
+p90,20,^GSPC,week <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,63,30,1111,689,,,,279,184,,
+p90,20,^GSPC,week <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,63,37,1111,610,,,,279,167,,
+p90,20,^GSPC,week <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,63,21,1111,415,,,,279,118,,
+p90,20,^GSPC,week <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,63,37,1111,610,,,,279,167,1.201971575,0.6490075899
+p90,20,^GSPC,month > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,109,49,1111,689,,,,834,505,,
+p90,20,^GSPC,month > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,109,64,1111,610,,,,834,445,,
+p90,20,^GSPC,month > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,109,23,1111,415,,,,834,300,,
+p90,20,^GSPC,month > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,109,64,1111,610,,,,834,445,0.7081414017,0.6490075899
+p90,20,^GSPC,month <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,52,29,1111,689,,,,277,184,,
+p90,20,^GSPC,month <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,52,32,1111,610,,,,277,165,,
+p90,20,^GSPC,month <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,52,20,1111,415,,,,277,115,,
+p90,20,^GSPC,month <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,52,32,1111,610,,,,277,165,3.345135108,0.6490075899
+p90,20,^GSPC,ma50 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,116,53,1111,689,,,,871,528,,
+p90,20,^GSPC,ma50 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,116,67,1111,610,,,,871,463,,
+p90,20,^GSPC,ma50 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,116,25,1111,415,,,,871,312,,
+p90,20,^GSPC,ma50 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,116,67,1111,610,,,,871,463,0.7052719953,0.6490075899
+p90,20,^GSPC,ma50 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,45,25,1111,689,,,,240,161,,
+p90,20,^GSPC,ma50 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,45,29,1111,610,,,,240,147,,
+p90,20,^GSPC,ma50 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,45,18,1111,415,,,,240,103,,
+p90,20,^GSPC,ma50 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,45,29,1111,610,,,,240,147,3.409281884,0.6490075899
+p90,20,^GSPC,ma200 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,128,58,1111,689,,,,923,550,,
+p90,20,^GSPC,ma200 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,128,74,1111,610,,,,923,485,,
+p90,20,^GSPC,ma200 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,128,32,1111,415,,,,923,334,,
+p90,20,^GSPC,ma200 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,128,74,1111,610,,,,923,485,0.7495314341,0.6490075899
+p90,20,^GSPC,ma200 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,33,20,1111,689,,,,188,139,,
+p90,20,^GSPC,ma200 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,33,22,1111,610,,,,188,125,,
+p90,20,^GSPC,ma200 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,33,11,1111,415,,,,188,81,,
+p90,20,^GSPC,ma200 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,33,22,1111,610,,,,188,125,2.814723744,0.6490075899
+p90,20,^GSPC,y2w > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,84,42,1111,689,,,,532,323,,
+p90,20,^GSPC,y2w > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,84,50,1111,610,,,,532,281,,
+p90,20,^GSPC,y2w > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,84,24,1111,415,,,,532,192,,
+p90,20,^GSPC,y2w > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,84,50,1111,610,,,,532,281,1.160279137,0.6490075899
+p90,20,^GSPC,y2w <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,77,36,1111,689,,,,578,365,,
+p90,20,^GSPC,y2w <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,77,46,1111,610,,,,578,328,,
+p90,20,^GSPC,y2w <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,77,19,1111,415,,,,578,222,,
+p90,20,^GSPC,y2w <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,77,46,1111,610,,,,578,328,1.201320475,0.6490075899
+p90,20,^GSPC,y2m > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,86,47,1111,689,,,,554,355,,
+p90,20,^GSPC,y2m > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,86,53,1111,610,,,,554,317,,
+p90,20,^GSPC,y2m > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,86,24,1111,415,,,,554,212,,
+p90,20,^GSPC,y2m > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,86,53,1111,610,,,,554,317,1.201646025,0.6490075899
+p90,20,^GSPC,y2m <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,75,31,1111,689,,,,553,330,,
+p90,20,^GSPC,y2m <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,75,43,1111,610,,,,553,289,,
+p90,20,^GSPC,y2m <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,75,19,1111,415,,,,553,199,,
+p90,20,^GSPC,y2m <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,75,43,1111,610,,,,553,289,0.8025295156,0.6490075899
+p90,20,^GSPC,rv > 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,82,38,1111,689,,,,502,282,,
+p90,20,^GSPC,rv > 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,82,47,1111,610,,,,502,261,,
+p90,20,^GSPC,rv > 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,82,22,1111,415,,,,502,173,,
+p90,20,^GSPC,rv > 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,82,47,1111,610,,,,502,261,1.388114306,0.6490075899
+p90,20,^GSPC,rv <= 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,79,40,1111,689,,,,609,407,,
+p90,20,^GSPC,rv <= 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,79,49,1111,610,,,,609,349,,
+p90,20,^GSPC,rv <= 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,79,21,1111,415,,,,609,242,,
+p90,20,^GSPC,rv <= 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,79,49,1111,610,,,,609,349,1.081617269,0.6490075899
+p90,20,^GSPC,net > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,2,0,1111,689,THIN,2018-04-04 2022-03-03,0.1442768939,9,5,,
+p90,20,^GSPC,net > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,2,0,1111,610,THIN,2018-04-04 2022-03-03,0.2033514783,9,5,,
+p90,20,^GSPC,net > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,2,0,1111,415,THIN,2018-04-04 2022-03-03,0.3924554472,9,2,,
+p90,20,^GSPC,net > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,2,0,1111,610,THIN,2018-04-04 2022-03-03,0.2033514783,9,5,-3.073077248,0.6490075899
+p90,20,^GSPC,net <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,86,49,1111,689,,,,487,317,,
+p90,20,^GSPC,net <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,86,58,1111,610,,,,487,295,,
+p90,20,^GSPC,net <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,86,28,1111,415,,,,487,198,,
+p90,20,^GSPC,net <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,86,58,1111,610,,,,487,295,1.389055219,0.6490075899
+p90,20,^GSPC,pctile > 50,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,34,19,1111,689,,,,223,153,,
+p90,20,^GSPC,pctile > 50,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,34,23,1111,610,,,,223,148,,
+p90,20,^GSPC,pctile > 50,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,34,9,1111,415,,,,223,95,,
+p90,20,^GSPC,pctile > 50,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,34,23,1111,610,,,,223,148,1.285357273,0.6490075899
+p90,20,^GSPC,pctile <= 50,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,46,27,1111,689,,,,231,145,,
+p90,20,^GSPC,pctile <= 50,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,46,30,1111,610,,,,231,129,,
+p90,20,^GSPC,pctile <= 50,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,46,16,1111,415,,,,231,87,,
+p90,20,^GSPC,pctile <= 50,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,46,30,1111,610,,,,231,129,1.864742162,0.6490075899
+p90,20,^GSPC,change > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,35,17,1111,689,,,,231,149,,
+p90,20,^GSPC,change > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,35,24,1111,610,,,,231,141,,
+p90,20,^GSPC,change > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,35,13,1111,415,,,,231,98,,
+p90,20,^GSPC,change > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,35,24,1111,610,,,,231,141,1.135085173,0.6490075899
+p90,20,^GSPC,change <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,52,32,1111,689,,,,264,173,,
+p90,20,^GSPC,change <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,52,34,1111,610,,,,264,159,,
+p90,20,^GSPC,change <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,52,15,1111,415,,,,264,102,,
+p90,20,^GSPC,change <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,52,34,1111,610,,,,264,159,1.389055219,0.6490075899
+p95,20,^GSPC,all,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,104,43,1111,689,,,,1111,689,,
+p95,20,^GSPC,all,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,104,62,1111,610,,,,1111,610,,
+p95,20,^GSPC,all,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,104,24,1111,415,,,,1111,415,,
+p95,20,^GSPC,all,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,104,62,1111,610,,,,1111,610,1.478536311,0.6490075899
+p95,20,^GSPC,week > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,69,28,1111,689,,,,832,505,,
+p95,20,^GSPC,week > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,69,40,1111,610,,,,832,443,,
+p95,20,^GSPC,week > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,69,14,1111,415,,,,832,297,,
+p95,20,^GSPC,week > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,69,40,1111,610,,,,832,443,1.375143426,0.6490075899
+p95,20,^GSPC,week <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,35,15,1111,689,,,,279,184,,
+p95,20,^GSPC,week <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,35,22,1111,610,,,,279,167,,
+p95,20,^GSPC,week <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,35,10,1111,415,,,,279,118,,
+p95,20,^GSPC,week <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,35,22,1111,610,,,,279,167,1.725696182,0.6490075899
+p95,20,^GSPC,month > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,71,26,1111,689,,,,834,505,,
+p95,20,^GSPC,month > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,71,41,1111,610,,,,834,445,,
+p95,20,^GSPC,month > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,71,14,1111,415,,,,834,300,,
+p95,20,^GSPC,month > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,71,41,1111,610,,,,834,445,0.7081414017,0.6490075899
+p95,20,^GSPC,month <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,33,17,1111,689,,,,277,184,,
+p95,20,^GSPC,month <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,33,21,1111,610,,,,277,165,,
+p95,20,^GSPC,month <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,33,10,1111,415,,,,277,115,,
+p95,20,^GSPC,month <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,33,21,1111,610,,,,277,165,3.280988333,0.6490075899
+p95,20,^GSPC,ma50 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,76,29,1111,689,,,,871,528,,
+p95,20,^GSPC,ma50 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,76,43,1111,610,,,,871,463,,
+p95,20,^GSPC,ma50 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,76,15,1111,415,,,,871,312,,
+p95,20,^GSPC,ma50 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,76,43,1111,610,,,,871,463,0.5377115436,0.6490075899
+p95,20,^GSPC,ma50 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,28,14,1111,689,,,,240,161,,
+p95,20,^GSPC,ma50 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,28,19,1111,610,,,,240,147,,
+p95,20,^GSPC,ma50 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,28,9,1111,415,,,,240,103,,
+p95,20,^GSPC,ma50 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,28,19,1111,610,,,,240,147,3.345135108,0.6490075899
+p95,20,^GSPC,ma200 > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,83,29,1111,689,,,,923,550,,
+p95,20,^GSPC,ma200 > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,83,46,1111,610,,,,923,485,,
+p95,20,^GSPC,ma200 > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,83,16,1111,415,,,,923,334,,
+p95,20,^GSPC,ma200 > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,83,46,1111,610,,,,923,485,0.3672816855,0.6490075899
+p95,20,^GSPC,ma200 <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,21,14,1111,689,,,,188,139,,
+p95,20,^GSPC,ma200 <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,21,16,1111,610,,,,188,125,,
+p95,20,^GSPC,ma200 <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,21,8,1111,415,,,,188,81,,
+p95,20,^GSPC,ma200 <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,21,16,1111,610,,,,188,125,3.409281884,0.6490075899
+p95,20,^GSPC,y2w > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,51,19,1111,689,,,,532,323,,
+p95,20,^GSPC,y2w > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,51,30,1111,610,,,,532,281,,
+p95,20,^GSPC,y2w > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,51,11,1111,415,,,,532,192,,
+p95,20,^GSPC,y2w > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,51,30,1111,610,,,,532,281,1.651356613,0.6490075899
+p95,20,^GSPC,y2w <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,53,24,1111,689,,,,578,365,,
+p95,20,^GSPC,y2w <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,53,32,1111,610,,,,578,328,,
+p95,20,^GSPC,y2w <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,53,13,1111,415,,,,578,222,,
+p95,20,^GSPC,y2w <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,53,32,1111,610,,,,578,328,1.201971575,0.6490075899
+p95,20,^GSPC,y2m > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,56,29,1111,689,,,,554,355,,
+p95,20,^GSPC,y2m > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,56,37,1111,610,,,,554,317,,
+p95,20,^GSPC,y2m > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,56,15,1111,415,,,,554,212,,
+p95,20,^GSPC,y2m > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,56,37,1111,610,,,,554,317,1.859125247,0.6490075899
+p95,20,^GSPC,y2m <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,48,14,1111,689,,,,553,330,,
+p95,20,^GSPC,y2m <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,48,25,1111,610,,,,553,289,,
+p95,20,^GSPC,y2m <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,48,9,1111,415,,,,553,199,,
+p95,20,^GSPC,y2m <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,48,25,1111,610,,,,553,289,0.2641220608,0.6490075899
+p95,20,^GSPC,rv > 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,56,22,1111,689,,,,502,282,,
+p95,20,^GSPC,rv > 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,56,33,1111,610,,,,502,261,,
+p95,20,^GSPC,rv > 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,56,13,1111,415,,,,502,173,,
+p95,20,^GSPC,rv > 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,56,33,1111,610,,,,502,261,1.67518766,0.6490075899
+p95,20,^GSPC,rv <= 1,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,48,21,1111,689,,,,609,407,,
+p95,20,^GSPC,rv <= 1,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,48,29,1111,610,,,,609,349,,
+p95,20,^GSPC,rv <= 1,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,48,11,1111,415,,,,609,242,,
+p95,20,^GSPC,rv <= 1,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,48,29,1111,610,,,,609,349,1.168528374,0.6490075899
+p95,20,^GSPC,net > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,0,0,1111,689,,,,9,5,,
+p95,20,^GSPC,net > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,0,0,1111,610,,,,9,5,,
+p95,20,^GSPC,net > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,0,0,1111,415,,,,9,2,,
+p95,20,^GSPC,net > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,0,0,1111,610,,,,9,5,,0.6490075899
+p95,20,^GSPC,net <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,54,27,1111,689,,,,487,317,,
+p95,20,^GSPC,net <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,54,38,1111,610,,,,487,295,,
+p95,20,^GSPC,net <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,54,17,1111,415,,,,487,198,,
+p95,20,^GSPC,net <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,54,38,1111,610,,,,487,295,1.965090302,0.6490075899
+p95,20,^GSPC,pctile > 50,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,18,8,1111,689,,,,223,153,,
+p95,20,^GSPC,pctile > 50,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,18,14,1111,610,,,,223,148,,
+p95,20,^GSPC,pctile > 50,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,18,4,1111,415,,,,223,95,,
+p95,20,^GSPC,pctile > 50,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,18,14,1111,610,,,,223,148,2.158159136,0.6490075899
+p95,20,^GSPC,pctile <= 50,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,30,16,1111,689,,,,231,145,,
+p95,20,^GSPC,pctile <= 50,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,30,20,1111,610,,,,231,129,,
+p95,20,^GSPC,pctile <= 50,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,30,10,1111,415,,,,231,87,,
+p95,20,^GSPC,pctile <= 50,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,30,20,1111,610,,,,231,129,1.798876476,0.6490075899
+p95,20,^GSPC,change > 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,21,9,1111,689,,,,231,149,,
+p95,20,^GSPC,change > 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,21,16,1111,610,,,,231,141,,
+p95,20,^GSPC,change > 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,21,7,1111,415,,,,231,98,,
+p95,20,^GSPC,change > 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,21,16,1111,610,,,,231,141,2.037388484,0.6490075899
+p95,20,^GSPC,change <= 0,closed,From divergence close through +20 US closes. Ratio reached pre-week level by deadline.,0,32,18,1111,689,,,,264,173,,
+p95,20,^GSPC,change <= 0,narrower,From divergence close through +20 US closes. Ratio higher at deadline.,0,32,22,1111,610,,,,264,159,,
+p95,20,^GSPC,change <= 0,retained,From divergence close through +20 US closes. Ratio at or above pre-week level at deadline.,0,32,10,1111,415,,,,264,102,,
+p95,20,^GSPC,change <= 0,fwd_rel,From divergence close through +20 US closes. Chip / SPX ratio return at deadline (%).,0,32,22,1111,610,,,,264,159,1.965090302,0.6490075899

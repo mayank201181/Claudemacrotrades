@@ -50,6 +50,42 @@
     "why_rejected": "Six of 14 threats, suspensions or cancellations saw soybeans close lower at D0 against 1,080/2,255 normally. Three of those six had fully recovered by +2."
   },
   {
+    "topic": 4,
+    "headline": "Five sessions after chips fell ≥3% and the S&P rose ≥2%, 19/25 gaps narrowed but only 3/25 fully recovered.",
+    "n": 25,
+    "base_rate": "624/1,128 opposite weeks narrowed and 358/1,128 recovered. Among all chip lags of ≥5 points, 68/589 recovered.",
+    "caveat": "Only one completed fixed case after 2015. SMH fell 3.94% after the 21 Dec distribution.",
+    "assets": [
+      "SOX",
+      "SMH",
+      "SPX",
+      "KOSPI",
+      "TAIEX",
+      "USDKRW",
+      "USDTWD",
+      "Nikkei",
+      "RSP"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A partial rebound looked common. Only 3/25 regained the starting chip/S&P ratio by day five, almost exactly the rate for other large lags."
+  },
+  {
+    "topic": 5,
+    "headline": "23 Dec was the only strict volatility triple. On 24 Dec SKEW missed the top decile by 0.142 points.",
+    "n": 1,
+    "base_rate": "Zero completed five-session triples versus 4,267 eligible dates. For VIX collapses alone, ten-session median drawdown −0.87% (48) versus −1.83% (4,766).",
+    "caveat": "The prior S&P close was below its 200-day mean on both occasions, unlike all 48 completed VIX collapses. Options modelled.",
+    "assets": [
+      "VIX",
+      "VVIX",
+      "SKEW",
+      "SPX",
+      "SPY"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The −2.98% ten-session drawdown after eight holiday-week VIX collapses looks striking. The five losses of at least 2% came from two overlapping clusters."
+  },
+  {
     "topic": 6,
     "headline": "Weak Asian currencies beat the leading third in 12/25 wide months over the next 20 reference fixes. The median relative return was −0.62 percentage points.",
     "n": 25,
@@ -151,5 +187,24 @@
     ],
     "as_of": "2026-12-24",
     "why_rejected": "A cheque did not reliably produce both signs at completion. Only 2/11 had a stronger target and weaker yen, versus 22.8% matched."
+  },
+  {
+    "topic": 12,
+    "headline": "At +20, 117/236 December range lows rose. Median return −0.04% overall, +4.02% across 21 equity index observations.",
+    "n": 236,
+    "base_rate": "Other low month-ends 1,267/2,556 and 0.00%. All eligible December closes 1,007/1,918 and +0.13%.",
+    "caveat": "34 years contribute. Contracts roll, countries cluster and 2026 has not ended. Gold and silver qualify provisionally, copper and AUD do not.",
+    "assets": [
+      "GC",
+      "SI",
+      "HG",
+      "AUDUSD",
+      "FX",
+      "bonds",
+      "equities",
+      "BTC"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The equity median looked strong. Outside equities, 103/215 rose with a −0.08% median against −0.03% at other lows. No Russell 2000 year-end qualified."
   }
 ]

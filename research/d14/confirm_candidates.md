@@ -1,0 +1,24 @@
+# D14 · Three questions for a later study
+
+These rules freeze what to measure next. The evidence below comes from the 28 December descriptive scan. No independent confirmation has been run. Never count a missing price, statement or timestamp as a negative observation.
+
+## 1 · Does a two-year auction after Christmas extend the prior month’s rise in yields?
+
+- **Reason to revisit.** The two-year yield rose on 9/9 eligible holiday sale days against 69/148 across all two-year sales with a rising prior month. Only 1/3 holiday cases with a leveraged-fund short rose, against 31/110 similarly positioned sales. The two conditions overlap and the position history is shorter. [Dated windows](tables/09_marks.csv) · [Conditioning](tables/09_auction_splits.csv)
+- **Population.** One observation per Treasury competitive auction date for a nominal two-year note, including same-tenor reopenings. Exclude floating-rate notes, inflation-linked issues and resales of longer original tenors. Require the prior US Treasury two-year par mark to exceed its level 21 observations earlier, with every intervening mark present.
+- **Rule.** Select auction dates from 26 through 31 December inclusive, New York dates. Compare with all other eligible two-year auctions outside those dates under the identical prior-month condition. Do not condition on positioning, the Fed, auction size or a simultaneous five-year sale.
+- **Primary outcome.** Did the two-year par yield rise from the prior Treasury close to the sale-day Treasury close? Flat counts in the denominator. Compare the positive fraction. An equal or lower fraction in the Christmas group contradicts the pattern. A stop above the prior close cannot answer a question about the tail to a when-issued bid.
+
+## 2 · Does deleting the tightening bias at a hold move the domestic front end?
+
+- **Reason to revisit.** Yields fell on 11/12 deletion days, median −5.58 bp, against 149/249 and −1.26 bp on all comparable holds. The median difference narrowed to 1 bp by +2. [Statement pairs](tables/10_screen.csv) · [Responses](tables/10_responses.csv)
+- **Population.** Fed, ECB, BoE, BoC, RBA, RBI and BoK. Take consecutive scheduled policy statements on a hold when the last nonzero rate move was a hike. Require both full statements. One observation per bank and decision. Keep simultaneous hikes, annual plans, speeches, minutes and individual dissenters outside the sample. The current BoK plan is outside this rule.
+- **Rule.** The prior collective statement must explicitly discuss a possible further rate increase, firming or withdrawal of monetary accommodation. The new statement must remove all such forward language. A reference to keeping rates restrictive, past action or asset runoff alone does not qualify. Tag the text before joining market data. Compare against same-bank eligible holds retaining that prior tightening language, weighted to the deletion group’s bank mix.
+- **Primary outcome.** Fraction with a lower domestic sovereign yield from the last pre-statement mark to the first responsive close, using the [fixed yield sources](tables/10_rates.csv), three years in Korea and two elsewhere. Schedule the next local mark if the announcement follows the fixing. An equal or lower decline frequency than matched retained-language holds contradicts the result. If a bank has no valid pair, show the gap and remove it from both sides.
+
+## 3 · Does a Chinese purchase pledge reach US soybeans before Monday’s first trade?
+
+- **Reason to revisit.** All seven Monday openings gapped higher against 214/423 ordinary-calendar Monday comparisons. Only 3/7 gained from that open to settlement versus 188/423. Some archived timestamps are inferred. [News evidence](tables/03_evidence.csv) · [Dated prices](tables/03_windows.csv)
+- **Population.** A first public, time-stamped official announcement or attributed wire report of new or increased Chinese purchases of US farm goods after the preceding CBOT soybean settlement and before the first trade for a Monday trade date, including Sunday night Chicago time. Exclude repeats, generic negotiation optimism, reports with no identifiable timestamp, net-sales revisions and old commitments. Count each reopening once.
+- **Rule.** Use the most active CBOT soybean delivery month by volume at the preceding settlement. Require the same contract for that settlement and Monday’s first trade. Compare with other Monday trade dates with a valid same-contract pair and no qualifying pledge.
+- **Primary outcome.** Fraction of opening gaps strictly above zero. No increase versus ordinary Mondays contradicts the opening pattern. Open to Monday settlement is a separate timing diagnostic and cannot rescue a failed opening comparison. Preserve the two legs at the last December settlement if the window spans year-end.
