@@ -119,7 +119,7 @@ async function load(base, id, request) {
   if (!/^[A-Z0-9_]+$/.test(id)) throw Error('Unknown release');
   const url = new URL('events_history/' + id + '.json', base);
   url.searchParams.set('t', Math.floor(Date.now() / 300e3));
-  const res = await fetch(url, {signal: request.signal, cache: 'no-cache',
+  const res = await (window.MacroDeskRead || fetch)(url, {signal: request.signal, cache: 'no-cache',
     credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer'});
   if (!res.ok) throw Error('Missing file');
   const d = await res.json();

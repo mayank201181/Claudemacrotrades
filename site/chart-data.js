@@ -8,7 +8,7 @@
     const headers = {'Content-Type': 'application/json'};
     if (token) headers.Authorization = 'Bearer ' + token;
     if (shareKey && device) body.share = {key: shareKey, device};
-    const response = await fetch(path, {
+    const response = await (window.MacroDeskRead || fetch)(path, {
       method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store',
       credentials: 'same-origin', referrerPolicy: 'no-referrer', signal,
     });
@@ -35,7 +35,7 @@
       if (shared() || !user || !session?.access_token || session.user?.id !== user)
         throw Object.assign(Error('Desk session changed'), {status:401});
       const query = meta ? '?' + new URLSearchParams({id:meta.id, sha:meta.sha256}) : '';
-      const response = await fetch('/api/history/read' + query, {
+      const response = await (window.MacroDeskRead || fetch)('/api/history/read' + query, {
         headers:{Authorization:'Bearer ' + session.access_token}, cache:'no-store',
         credentials:'omit', redirect:'error', referrerPolicy:'no-referrer', signal,
       });

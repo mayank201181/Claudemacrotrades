@@ -431,7 +431,7 @@
       const bind = (sel, key) => el.querySelectorAll(`${sel} button`).forEach((b) => (b.onclick = () => { store(key, b.dataset.v); draw(); }));
       bind('#cfA', 'cftcAsset'); bind('#cfS', 'cftcSlot'); bind('#cfO', 'cftcSort');
       el.querySelector('#cfRefresh').onclick = () => { data = null; hist = null; render(el, deps); };
-      el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => {
+      el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.tabIndex = 0, tr.onclick = () => {
         const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw();
       }));
       const market = row => data.rows.find(r => r.key === row.id && r.d === row.obs_date);
@@ -455,7 +455,7 @@
       if (focused) show(focused); // a chart can arrive after the jump
       if (!pending && !hist && !historyError && rows.some(r => open.has(r.key))) {
         pending = true;
-        fetch(BASE + 'hist.json?v=' + encodeURIComponent(data.meta.generated), { credentials: 'omit' })
+        (window.MacroDeskRead || fetch)(BASE + 'hist.json?v=' + encodeURIComponent(data.meta.generated), { credentials: 'omit' })
           .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then((h) => { if (live()) { hist = h; historyError = !h; draw(); } })
           .catch(() => { if (live()) { historyError = true; draw(); } });
@@ -470,10 +470,10 @@
     }
     if (data && Date.now() - dataAt < cacheMs) return display();
     el.innerHTML = '<div class="muted">Loading CFTC positioning…</div>';
-    fetch(BASE + 'cftc.json?t=' + Math.floor(Date.now() / 600000), { credentials: 'omit', cache: 'no-cache' })
+    (window.MacroDeskRead || fetch)(BASE + 'cftc.json?t=' + Math.floor(Date.now() / 600000), { credentials: 'omit', cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then((d) => { if (!live()) return; data = d; hist = null; dataAt = Date.now(); display(); })
-      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the CFTC data: ${esc(e.message || e)}</div>`; });
+      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty" role="alert">Could not load the CFTC data. Select the tab again to retry.</div>`; });
   }
 
   window.MacroDeskCftc = { render, freshness, watch, releaseOf };

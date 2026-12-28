@@ -94,10 +94,12 @@ for (const tab of ['themes','trades']) {
     const good = a.sources[name];
     a.sources[name] = new Error('offline');
     await read();
-    const body = a.node('#'+tab+'Body');
+    // The Trades page opens on Statistics, where the list is hidden: the message must be in the visible panel.
+    const body = a.node(tab==='trades'?'#analytics':'#'+tab+'Body');
     assert.match(body.innerHTML,/Could not load.*Retry/s);
     assert.doesNotMatch(body.innerHTML,/Loading|offline/);
-    assert.equal(a.node('#analytics').innerHTML,'');
+    if(tab==='trades') assert.equal(a.node('#tradesBody').textContent,'');
+    else assert.equal(a.node('#analytics').innerHTML,'');
     a.sources[name]=good;
     await a.node('#retry-'+tab).onclick();
     assert.doesNotMatch(body.innerHTML,/Could not load|Loading/);

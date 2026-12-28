@@ -25,7 +25,7 @@
     return (name, meta) => {
       if (!cache.has(name)) {
         const hash = meta?.sha256?.[name];
-        const req = fetch(BASE + name + '?t=' + (hash || build), { credentials: 'omit', cache: 'no-cache' })
+        const req = (window.MacroDeskRead || fetch)(BASE + name + '?t=' + (hash || build), { credentials: 'omit', cache: 'no-cache' })
           .then(async r => {
             if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
             if (!meta?.sha256) return r.json(); // transition from editions before file hashes
@@ -679,7 +679,7 @@
       if (!live()) return;
       const read = name => get(name, meta);
       const calP = g => read('calendar_' + slug(g) + '.json');
-      const ups = await read('upcoming.json');
+      let ups;
       if (!live()) return;
       if (!meta.groups.some((g) => g.name === st.group) && st.group !== 'All') st.group = meta.groups.some((g) => g.name === 'FX') ? 'FX' : 'All';
       const draw = () => {
@@ -688,6 +688,19 @@
         const body = el.querySelector('#ssBody');
         el.querySelector('[data-ss-refresh]').onclick = refresh;
         el.querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => { st.view = b.dataset.view; draw(); }));
+        if (!ups && (st.view === 'briefing' || st.view === 'upcoming')) {
+          body.textContent = 'Loading upcoming dates…';
+          read('upcoming.json').then(data => {
+            if (!live() || !body.isConnected) return;
+            ups = data;
+            draw();
+          }).catch(() => {
+            if (!live() || !body.isConnected) return;
+            body.innerHTML = 'Could not load upcoming dates. <button type="button">Try again</button>';
+            body.querySelector('button').onclick = draw;
+          });
+          return;
+        }
         if (st.view === 'briefing') {
           briefing(body, meta, ups, null, esc);
           const complete = bt => {
@@ -720,7 +733,7 @@
         }
         else if (st.view === 'stories' || st.view === 'attention') {
           body.innerHTML = '<div class="muted">Loading…</div>';
-          const sp = fetch(STORIES + '?t=' + Date.now(), { credentials: 'omit', cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+          const sp = (window.MacroDeskRead || fetch)(STORIES + '?t=' + Date.now(), { credentials: 'omit', cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
           Promise.all([read('screen.json'), sp]).then(([sc, stories]) => {
             if (live() && body.isConnected) (st.view === 'attention' ? attentionView : storiesView)(body, meta, sc, stories, esc);
           }).catch(e => { if (live() && body.isConnected) body.textContent = 'Stories unavailable · ' + e.message + ' (the screen arrives with the next History run)'; });
@@ -735,14 +748,14 @@
           const k = b.parentElement.dataset.k; const v = b.dataset.v; st[k] = isNaN(+v) ? v : +v; draw();
         }));
         body.querySelectorAll('[data-sel]').forEach((x) => (x.onchange = () => { const k = x.dataset.sel; st[k] = k === 'sid' ? x.value.trim() : +x.value; draw(); }));
-        body.querySelectorAll('.ss-id[data-sid]').forEach((x) => (x.onclick = () => { st.sid = x.dataset.sid; st.view = 'deep'; st.dh = st.h; draw(); }));
+        body.querySelectorAll('.ss-id[data-sid]').forEach((x) => (x.tabIndex = 0, x.setAttribute('role', 'button'), x.onclick = () => { st.sid = x.dataset.sid; st.view = 'deep'; st.dh = st.h; draw(); }));
         body.querySelectorAll('[data-compare]').forEach(b => b.onclick = () => toggleComparison(b,meta,ups,esc,read));
-        body.querySelectorAll('.ss-id[data-pick]').forEach((x) => (x.onclick = () => { st.sort = st.sort === x.dataset.pick ? null : x.dataset.pick; draw(); }));
+        body.querySelectorAll('.ss-id[data-pick]').forEach((x) => (x.tabIndex = 0, x.setAttribute('role', 'button'), x.onclick = () => { st.sort = st.sort === x.dataset.pick ? null : x.dataset.pick; draw(); }));
       };
       draw();
     }).catch(e => {
       if (!live()) return;
-      el.innerHTML = `<div class="card empty">Seasonality unavailable · ${esc(e.message || e)} <button data-ss-refresh>Retry</button></div>`;
+      el.innerHTML = `<div class="card empty" role="alert">Could not load Seasonality. <button data-ss-refresh>Retry</button></div>`;
       el.querySelector('[data-ss-refresh]').onclick = refresh;
     });
   }

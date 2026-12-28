@@ -89,7 +89,7 @@
 
   async function fetchFile(path, build, signal) {
     const url = BASE + path + (build ? '?v=' + encodeURIComponent(build) : '');
-    const response = await fetch(url, {cache: 'no-cache', credentials: 'omit', signal});
+    const response = await (window.MacroDeskRead || fetch)(url, {cache: 'no-cache', credentials: 'omit', signal});
     if (!response.ok) throw Error('HTTP ' + response.status);
     return response.json();
   }
@@ -189,7 +189,7 @@
     function loadH4() {
       if (h4doc || h4doc === null || h4err) return;
       h4doc = null;
-      h4Ready = fetch(H4_URL, {cache:'no-cache', credentials:'omit'}).then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); })
+      h4Ready = (window.MacroDeskRead || fetch)(H4_URL, {cache:'no-cache', credentials:'omit'}).then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); })
         .then(d => {
           if (!d?.assets) throw Error('Missing 4-hour snapshot');
           h4doc = h4Expire(d);

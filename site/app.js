@@ -13,7 +13,19 @@
     return;
   }
   const cfg = window.DASH_CONFIG;
-  const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { persistSession: true } });
+  function readWithLimit(input, options = {}) {
+    const stop = new AbortController(), signal = options.signal || input.signal;
+    const cancel = () => stop.abort();
+    if (signal?.aborted) cancel();
+    else signal?.addEventListener('abort', cancel, { once: true });
+    // Keep the limit active while the caller consumes the response body.
+    setTimeout(() => { signal?.removeEventListener('abort', cancel); cancel(); }, 30000);
+    return fetch(input, { ...options, signal: stop.signal });
+  }
+  window.MacroDeskRead = readWithLimit;
+  const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, {
+    auth: { persistSession: true }, global: { fetch: readWithLimit }
+  });
   const $ = (s) => document.querySelector(s);
   // --topbar-h: height of the sticky top bar, so frozen table headers (Trades) size their scroll box below it.
   (() => {
@@ -62,7 +74,7 @@
   // A new visit opens Hybrid; a reload of the same visit stays on the page he was reading.
   const visit = (v) => { try { return v ? sessionStorage.setItem('page', v) : sessionStorage.getItem('page'); } catch { return null; } };
   if (!SHARE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
-  else if (PAGE_TABS.includes(state.tab)) state.tab = 'themes';
+  else if (PAGE_TABS.includes(state.tab) || state.tab === 'debates') state.tab = 'themes';
   const onThemes = () => PAGE_TABS.includes(state.tab), ownThemes = () => !SHARE && onThemes();
   const pageModel = () => state.tab === 'olderpages' ? state.old : state.tab === 'comparison' ? 'compare' : state.page;
 
@@ -79,6 +91,22 @@
   };
   const SOURCE_TABS = GROUPS.sources.tabs;
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
+
+  document.addEventListener('keydown', event => {
+    const el = event.target;
+    if (event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey ||
+        (event.key !== 'Enter' && event.key !== ' ') || el.tabIndex !== 0 ||
+        !el.matches('tr.click, th.sortable, th.tl-th, b.tl-name, .cty-row, .ss-id, .history-curves tbody tr')) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    const root = el.closest('section, dialog') || document;
+    const key = ['sort','id','gk','k','sid','pick','jump'].find(k => Object.hasOwn(el.dataset,k));
+    el.click();
+    if (key && !el.isConnected) {
+      const peers = root.querySelectorAll(el.localName + '[data-' + key + ']');
+      Array.from(peers).find(x => x.dataset[key] === el.dataset[key] && x.tabIndex === 0)?.focus({preventScroll:true});
+    }
+  });
 
   // ---------- helpers ----------
   // The trade-block sub-tabs need dash_digest, which the standalone Trades share link does not carry.
@@ -205,15 +233,45 @@
   // ---------- auth ----------
   async function boot() {
     if (SHARE) return bootShare();
-    const { data } = await sb.auth.getSession();
-    if (!data.session) { $('#login').hidden = false; $('#app').hidden = true; return; }
-    $('#login').hidden = true; $('#app').hidden = false;
+    const status = $('#sessionStatus');
+    $('#login').hidden = true;
+    status.hidden = false;
+    const showLogin = message => {
+      status.hidden = true;
+      $('#app').hidden = true;
+      $('#login').hidden = false;
+      $('#loginMsg').textContent = message;
+    };
+    let session, timer;
     try {
-      [state.index] = await Promise.all([rpc('dash_index'), loadPages()]); indexAt = Date.now();
+      const limit = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error()), 20000); });
+      const result = await Promise.race([sb.auth.getSession(), limit]);
+      if (result.error) throw result.error;
+      session = result.data.session;
+    } catch { return showLogin('Could not check your session. Please sign in again.'); }
+    finally { clearTimeout(timer); }
+    if (!session) return showLogin('Sign in to continue. An earlier session may have expired.');
+    status.textContent = 'Opening the dashboard…';
+    try {
+      const [index] = await Promise.all([rpc('dash_index'), loadPages()]);
+      if (!Array.isArray(index?.digests)) throw new Error();
+      state.index = index;
+      indexAt = Date.now();
     } catch (e) {
-      $('#themesBody').innerHTML = `<div class="card empty">Signed in as ${esc(data.session.user.email)}, but this account is not on the allow-list.</div>`;
+      if (e?.code === 'PGRST301' || /JWT expired/i.test(e?.message))
+        return showLogin('Your session expired. Please sign in again.');
+      showLogin(e?.message === 'not authorised'
+        ? 'This account does not have access. Sign in with another account or sign out.'
+        : 'Could not load your dashboard. Reload the page to try again, or sign out.');
+      const exit = document.createElement('button');
+      exit.type = 'button';
+      exit.textContent = 'Sign out';
+      exit.onclick = signOut;
+      $('#loginMsg').append(' ', exit);
       return;
     }
+    status.hidden = true;
+    $('#app').hidden = false;
     syncChrome(); samePlace(); render();
   }
   // Countries share link: a visitor types a name once per device (no password); the name shows top left
@@ -232,14 +290,14 @@
     const saved = (store('visitorName') || '').trim();
     if (saved) { show(saved); log(saved); return Promise.resolve(); }
     $('#app').hidden = true; $('#nameGate').hidden = false;
-    setTimeout(() => $('#visitorName').focus(), 50);
+    setTimeout(() => $('#visitorName')?.focus(), 50);
     return new Promise((resolve) => {
       $('#nameForm').onsubmit = (e) => {
         e.preventDefault();
         const name = $('#visitorName').value.replace(/\s+/g, ' ').trim().slice(0, 60);
-        if (!name) return;
+        if (!name) { $('#nameMsg').textContent = 'Enter your name to continue.'; return; }
         store('visitorName', name);
-        $('#nameGate').hidden = true; $('#app').hidden = false;
+        $('#nameGate').hidden = true;
         show(name); log(name); resolve();
       };
     });
@@ -253,44 +311,68 @@
       tradesDevice = (window.crypto?.randomUUID ? crypto.randomUUID() + crypto.randomUUID() : `${Math.random()}${Math.random()}${Math.random()}`).replace(/[^0-9a-z]/gi, '').slice(0, 48);
       store('tradesDevice', tradesDevice);
     }
-    const call = (fn, extra) => sb.rpc(fn, { p_k: shareKey, p_device: tradesDevice, ...extra }).then((r) => { if (r.error) throw r.error; return r.data; });
+    const call = async (fn, extra) => {
+      const r = await sb.rpc(fn, { p_k: shareKey, p_device: tradesDevice, ...extra });
+      if (r.error?.message === 'not authorised') return 'denied';
+      if (r.error) throw r.error;
+      return r.data;
+    };
     const stop = (msg) => { $('#app').hidden = true; $('#nameGate').hidden = true; $('#codeGate').hidden = false; $('#codeForm').innerHTML = `<h1>Macro Desk</h1><p class="muted">${msg}</p>`; return false; };
     const DEAD = { locked: 'Too many wrong codes. Ask Mayank for a new link.', revoked: 'This link is no longer active for you.', busy: 'Too many requests right now. Try again in an hour.' };
     let name = (store('visitorName') || '').trim(), st;
-    try { st = await call(ACC, { p_name: name }); } catch { return stop('This link is not active.'); }
+    $('#shareStatus').hidden = false;
+    try { st = await call(ACC, { p_name: name }); }
+    catch { st = 'unknown'; }
+    finally { $('#shareStatus').hidden = true; }
     if (st === 'name') {
       $('#app').hidden = true; $('#nameGate').hidden = false;
-      setTimeout(() => $('#visitorName').focus(), 50);
+      setTimeout(() => $('#visitorName')?.focus(), 50);
       st = await new Promise((resolve) => {
         $('#nameForm').onsubmit = async (e) => {
           e.preventDefault();
+          const button = $('#nameForm button');
+          if (button.disabled) return;
           name = $('#visitorName').value.replace(/\s+/g, ' ').trim().slice(0, 60);
-          if (!name) return;
-          try { const r = await call(ACC, { p_name: name }); store('visitorName', name); $('#nameGate').hidden = true; resolve(r); } catch { resolve('error'); }
+          if (!name) { $('#nameMsg').textContent = 'Enter your name to continue.'; return; }
+          button.disabled = true;
+          $('#nameMsg').textContent = 'Checking access…';
+          try {
+            const r = await call(ACC, { p_name: name });
+            if (r === 'pending' || r === 'approved') store('visitorName', name);
+            $('#nameGate').hidden = true;
+            resolve(r);
+          } catch { resolve('unknown'); }
         };
       });
     }
     if (st === 'pending') {
       $('#app').hidden = true; $('#codeGate').hidden = false;
-      setTimeout(() => $('#visitorCode').focus(), 50);
+      setTimeout(() => $('#visitorCode')?.focus(), 50);
       st = await new Promise((resolve) => {
         $('#codeForm').onsubmit = async (e) => {
           e.preventDefault();
           // Codes are 8 characters from A-Z and 2-9 without I, L, O (migration 035), the same on all three links.
           // Spaces and hyphens are dropped; a code that cannot be right is stopped here and does not use up a try.
+          const button = $('#codeForm button');
+          if (button.disabled) return;
           const code = $('#visitorCode').value.replace(/[^a-z0-9]/gi, '').toUpperCase();
           if (code.length !== 8) { $('#codeMsg').textContent = 'The code is 8 characters.'; return; }
           if (/[01ILO]/.test(code)) { $('#codeMsg').textContent = 'The code has no 0, O, 1, I or L. Check it and try again.'; return; }
+          button.disabled = true;
+          $('#codeMsg').textContent = 'Checking the code…';
           try {
             const r = await call(UNL, { p_code: code });
             if (r === 'pending') { $('#codeMsg').textContent = 'That code did not match. Check with Mayank and try again.'; $('#visitorCode').value = ''; return; }
             resolve(r);
-          } catch { resolve('error'); }
+          } catch { resolve('unknown'); }
+          finally { button.disabled = false; }
         };
       });
     }
-    if (st !== 'approved') return stop(DEAD[st] || 'This link is not active.');
-    $('#codeGate').hidden = true; $('#app').hidden = false;
+    if (st === 'denied') return stop('This link is not active. Ask for a new link.');
+    if (st !== 'approved') return stop(Object.hasOwn(DEAD, st) ? DEAD[st]
+      : 'Could not check access. Check your connection and reopen the original link.');
+    $('#codeGate').hidden = true;
     const t = $('#visitorTag'); t.textContent = name || 'Guest'; t.hidden = false;
     return true;
   }
@@ -301,7 +383,7 @@
       $('#codeGate').hidden = false;
       return;
     }
-    $('#login').hidden = true; $('#app').hidden = ANALOGS;
+    $('#login').hidden = true; $('#app').hidden = true;
     if (SCAN) { document.title = 'Technicals scan'; document.querySelectorAll('.login-card h1, .brand').forEach((h) => (h.textContent = 'Technicals scan')); }
     if (SHARE === 'trades' || ALL || SCAN || ANALOGS || TH) {
       if (!(await tradesGate())) return;
@@ -312,12 +394,23 @@
     if (TH) sb.rpc('dash_country_visit', { p_name: (store('visitorName') || 'Guest').slice(0, 50) + ' · Themes', p_device: 'th-' + tradesDevice.slice(0, 40) }).then(() => {}, () => {});
     document.body.classList.add('share');
     $('#signout').hidden = true;
-    if (ALL) {
-      try { state.index = await rpc('dash_index'); indexAt = Date.now(); } catch (e) {
-        $('#themesBody').innerHTML = '<div class="card empty">This link is not active.</div>'; return;
+    if (ALL || SHARE === 'themes') {
+      const status = $('#shareStatus');
+      status.hidden = false;
+      try {
+        const index = await rpc('dash_index');
+        if (!Array.isArray(index?.digests)) throw new Error();
+        state.index = index;
+        indexAt = Date.now();
+      } catch (e) {
+        status.textContent = e?.message === 'not authorised' ? 'This link is not active. Ask for a new link.'
+          : 'Could not load this page. Check your connection and reopen the original link.';
+        return;
       }
-      syncChrome(); samePlace(); render(); return;
+      status.hidden = true;
     }
+    $('#app').hidden = false;
+    if (ALL) { syncChrome(); samePlace(); render(); return; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
     // A link with one tab shows its name on the top row, Search after it, and no sub-tab row.
     const only = tabButton(SCAN ? 'technicals' : SHARE);
@@ -328,33 +421,69 @@
     if (SHARE !== 'trades' && !TH) document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
     $('#signout').hidden = true;
     if (state.model === 'gemini' && SHARE !== 'trades' && !TH) state.model = 'fable';
-    if (SHARE === 'themes') {
-      try { state.index = await rpc('dash_index'); indexAt = Date.now(); } catch (e) {
-        $('#themesBody').innerHTML = '<div class="card empty">This link is not active.</div>'; return;
-      }
-    }
     shareReady = SHARE === 'trades' || SHARE === 'grok';
     indexAt = Date.now();
     syncChrome(); samePlace(); render();
   }
-  $('#loginForm').onsubmit = async (e) => {
-    e.preventDefault();
-    $('#loginMsg').textContent = 'Signing in…';
-    const { error } = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#password').value });
-    $('#loginMsg').textContent = error ? error.message : '';
-    if (!error) boot();
+  let authBusy = false;
+  const credentials = async create => {
+    if (authBusy || !$('#loginForm').reportValidity()) return;
+    const account = { email: $('#email').value.trim(), password: $('#password').value };
+    const buttons = $('#loginForm').querySelectorAll('button');
+    const msg = $('#loginMsg');
+    authBusy = true;
+    buttons.forEach(b => { b.disabled = true; });
+    msg.textContent = create ? 'Creating your account…' : 'Signing in…';
+    try {
+      const result = create
+        ? await sb.auth.signUp({ ...account, options: { emailRedirectTo: location.origin } })
+        : await sb.auth.signInWithPassword(account);
+      if (result.error) throw result.error;
+      if (create) {
+        if (!result.data?.user?.id) throw new Error();
+        msg.textContent = 'Check your inbox for a confirmation link. Then sign in here.';
+      } else {
+        if (!result.data?.session?.user) throw new Error();
+        await boot();
+      }
+    } catch (e) {
+      msg.textContent = /invalid login credentials/i.test(e?.message) ? 'Email or password did not match. Try again.'
+        : /email not confirmed/i.test(e?.message) ? 'Open the confirmation link in your email, then sign in.'
+        : create ? 'Could not confirm account creation. Check your inbox before trying again.'
+        : 'Could not sign in. Check your connection and try again.';
+    } finally {
+      authBusy = false;
+      buttons.forEach(b => { b.disabled = false; });
+    }
   };
-  $('#signupBtn').onclick = async () => {
-    const email = $('#email').value.trim(), password = $('#password').value;
-    if (!email || password.length < 8) { $('#loginMsg').textContent = 'Enter your email and a password of 8+ characters first.'; return; }
-    const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin } });
-    $('#loginMsg').textContent = error ? error.message : 'Account created. If a confirmation email arrives, open its link once, then sign in here.';
-  };
-  $('#signout').onclick = async () => {
-    await sb.auth.signOut();
-    window.MacroDeskAnalogs?.unmount();
-    location.reload();
-  };
+  $('#loginForm').onsubmit = e => { e.preventDefault(); credentials(false); };
+  $('#signupBtn').onclick = () => credentials(true);
+  async function signOut() {
+    if (authBusy) return;
+    authBusy = true;
+    $('#app').hidden = true;
+    $('#login').hidden = false;
+    const msg = $('#loginMsg');
+    $('#loginForm').querySelectorAll('input,button').forEach(x => { x.disabled = true; });
+    $('#password').value = '';
+    msg.textContent = 'Signing out…';
+    try {
+      const result = await sb.auth.signOut();
+      if (result.error) throw result.error;
+      window.MacroDeskAnalogs?.unmount();
+      location.reload();
+    } catch {
+      authBusy = false;
+      msg.textContent = 'You may still be signed in. Reconnect and try again before leaving this device.';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Try signing out again';
+      retry.onclick = signOut;
+      msg.append(' ', retry);
+      retry.focus();
+    }
+  }
+  $('#signout').onclick = signOut;
 
   // ---------- missing-digest banner ----------
   // The new-format pages read every source to the end and arrive by 09:30 Singapore time (owner's ask, 23 Dec 2026). If a
@@ -507,7 +636,7 @@
 
   function failedRead(tab, retry) {
     if (still()) { keepPage(); return; }
-    const body = $('#'+tab+'Body');
+    const body = tab === 'trades' && state.tview === 'stats' ? $('#analytics') : $('#'+tab+'Body');
     body.innerHTML = `<div class="card empty" role="alert">Could not load ${tab} at ${sgtTime(Date.now())}. <button id="retry-${tab}">Retry</button></div>`;
     $('#retry-'+tab).onclick = retry;
   }
@@ -624,8 +753,15 @@
     const box = $('#visitorsBox');
     if (SHARE) { box.innerHTML = ''; return; }
     let list;
-    try { list = await sb.rpc('dash_country_visitors').then((r) => { if (r.error) throw r.error; return r.data; }); } catch { box.innerHTML = ''; return; }
+    try {
+      const result = await sb.rpc('dash_country_visitors');
+      if (!result.error) list = result.data;
+    } catch { /* Show the access panel independently. */ }
     if (state.tab !== 'countries') return;
+    if (!Array.isArray(list)) {
+      box.innerHTML = '<p role="alert">Could not load visits. Open Countries again to retry.</p><div id="tradeAccessBox"></div>';
+      return tradeAccess();
+    }
     const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     const split = (nm) => { const m = String(nm).match(/^(.*) · (Themes|Grok|Hybrid|Vol|CFTC|Technicals scan|Technicals)$/); return m ? [m[1], m[2]] : [nm, 'Countries']; };
     box.innerHTML = `<details class="card visitors"><summary>Who opened the share links <span class="muted small">(${list.length} ${list.length === 1 ? 'entry' : 'entries'})</span></summary>
@@ -634,10 +770,35 @@
     tradeAccess();
   }
   // Owner view only: who asked for the Trades share link, the code to give them, and a Revoke button.
-  async function tradeAccess() {
+  async function tradeAccess(change) {
+    const box = $('#tradeAccessBox');
+    if (SHARE || !box || state.tab !== 'countries') return;
+    const current = () => box.isConnected && state.tab === 'countries';
+    const note = document.createElement('p');
+    note.setAttribute('role', 'status');
+    note.textContent = change ? 'Saving and checking access…' : 'Checking access…';
+    box.prepend(note);
     let list;
-    try { list = await sb.rpc('dash_trade_access_list').then((r) => { if (r.error) throw r.error; return r.data; }); } catch { return; }
-    const box = $('#tradeAccessBox'); if (!box || state.tab !== 'countries') return;
+    try {
+      if (change) {
+        box.querySelectorAll('button[data-acc]').forEach(b => { b.disabled = true; });
+        const saved = await sb.rpc('dash_trade_access_set', change);
+        if (saved.error) throw saved.error;
+      }
+      const result = await sb.rpc('dash_trade_access_list');
+      list = result.data;
+      if (result.error || !Array.isArray(list)) throw new Error();
+      if (change && !list.some(v => String(v.id) === change.p_id && v.state === change.p_state)) throw new Error();
+    } catch {
+      if (current()) {
+        note.setAttribute('role', 'alert');
+        note.textContent = change ? 'Could not confirm the change. Reopen Countries to check access before trying again.'
+          : 'Could not load access settings. Open Countries again to retry.';
+        box.replaceChildren(note);
+      }
+      return;
+    }
+    if (!current()) return;
     const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     const waiting = list.filter((v) => v.state === 'pending').length;
     const status = (v) => v.state === 'pending' ? `waiting · code <b class="mono">${esc(v.code)}</b>${v.tries ? ` · ${v.tries} wrong` : ''}` : esc(v.state);
@@ -645,7 +806,16 @@
     box.innerHTML = `<details class="card visitors" ${waiting ? 'open' : ''}><summary>Code link access <span class="muted small">(${list.length} ${list.length === 1 ? 'person' : 'people'}${waiting ? `, ${waiting} waiting for a code` : ''})</span></summary>
       ${list.length ? `<div class="tablewrap"><table class="visitors-t"><thead><tr><th>Name</th><th>Status</th><th>Asked</th><th>Last opened</th><th>Visits</th><th></th></tr></thead><tbody>${list.map((v) => `<tr><td>${esc(v.name)}</td><td>${status(v)}</td><td>${when(v.requested)}</td><td>${v.visits ? when(v.last) : '—'}</td><td>${v.visits}</td><td>${act(v)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">Nobody has asked yet.</p>'}
       <p class="muted small">Give the code only to the person you expect. A device opens a Trades, whole-dashboard, Themes or Technicals scan link only after its code is typed in; Revoke cuts it off.</p></details>`;
-    box.querySelectorAll('button[data-acc]').forEach((b) => (b.onclick = async () => { b.disabled = true; await sb.rpc('dash_trade_access_set', { p_id: b.dataset.acc, p_state: b.dataset.to }); tradeAccess(); }));
+    if (change) {
+      note.textContent = change.p_state === 'revoked' ? 'Access revoked.' : 'Access granted.';
+      box.prepend(note);
+      box.querySelector('details').open = true;
+    }
+    box.querySelectorAll('button[data-acc]').forEach(b => {
+      b.onclick = () => {
+        if (!b.disabled && current()) tradeAccess({ p_id: b.dataset.acc, p_state: b.dataset.to });
+      };
+    });
   }
   async function renderHistory() {
     if (SHARE || !state.index) return;
@@ -1337,7 +1507,10 @@
       if ($('#scorecard')) $('#scorecard').innerHTML = '';
       if ($('#annualBridge')) $('#annualBridge').textContent = '';
       if ($('#periodNote')) $('#periodNote').textContent = '';
-      $('#tradesBody').innerHTML = '<div class="muted">Loading…</div>';
+      syncTradeView();
+      $('#tradesBody').textContent = '';
+      $(state.tview === 'stats' ? '#analytics' : '#tradesBody').innerHTML =
+        '<div class="muted" role="status">Loading trades…</div>';
     }
     let full;
     try {
@@ -1360,6 +1533,7 @@
     const data = state.period === 'ytd' ? window.MacroDeskYTD?.ytdView?.(book, state.asof || sgtToday(), null, annualValue, !!UPKEEP_STOPPED) : book;
     if (!data) {
       syncPeriod({});
+      $('#analytics').textContent = '';
       $('#periodNote').textContent = 'YTD unavailable';
       $('#tradesBody').textContent = 'Reload the page or choose ITD.';
       return;
@@ -1443,7 +1617,7 @@
       <div class="ss-f"><span>Show</span><div class="seg">${btn('mode', 'day', 'One day', cm.mode === 'day')}${btn('mode', 'hist', 'Last 7 editions', cm.mode === 'hist')}</div></div>
       <div class="ss-f"><span>Lines</span><div class="seg">${btn('whole', '0', 'Seasonal only', !cm.whole)}${btn('whole', '1', 'Whole setups section', cm.whole)}</div></div>
       <div class="ss-f"><span>Day</span><div class="seg">${btn('step', '1', '‹ older', false)}${btn('step', '-1', 'newer ›', false)}</div>
-        <select data-cmday>${days.map((d) => `<option value="${d}" ${d === cm.day ? 'selected' : ''}>${esc(dayLabel(d))} ${d.slice(0, 4)}</option>`).join('')}</select></div></div>
+        <select data-cmday aria-label="Commentary date">${days.map((d) => `<option value="${d}" ${d === cm.day ? 'selected' : ''}>${esc(dayLabel(d))} ${d.slice(0, 4)}</option>`).join('')}</select></div></div>
       <p class="note">The seasonal windows each ${esc(cap(cm.model))} Takeaways edition wrote in its CONDITIONAL SETUPS section (extremes scanner, built 06:10 SGT), as sent that morning. A window clears placebo when its hit rate beats the same test on shifted calendars. The Attention and Stories views hold the full whole-year screen.</p>`;
     const wire = () => {
       el.querySelectorAll('[data-cm]').forEach((b) => (b.onclick = (ev) => {
@@ -2242,7 +2416,7 @@
     bindRows(data);
     deskTrades = all;
     if (DESK_OK()) fillCardExtras();
-    document.querySelectorAll('#tradesBody th[data-sort]').forEach((th) => (th.onclick = () => {
+    document.querySelectorAll('#tradesBody th[data-sort]').forEach((th) => (th.tabIndex = 0, th.onclick = () => {
       const k = th.dataset.sort, cur = state.tsort;
       // First click: dates and R newest/highest first; second flips; third returns to the book's own order.
       state.tsort = cur?.k !== k ? { k, dir: TSORT[k].first } : cur.dir === TSORT[k].first ? { k, dir: TSORT[k].first === 'asc' ? 'desc' : 'asc' } : null;
@@ -2466,7 +2640,7 @@
   }
 
   function bindRows(data) {
-    document.querySelectorAll('#tradesBody tr.click').forEach((tr) => (tr.onclick = (e) => {
+    document.querySelectorAll('#tradesBody tr.click').forEach((tr) => (tr.tabIndex = 0, tr.onclick = (e) => {
       if (e.target.closest('a')) return;
       const id = tr.dataset.id; state.open.has(id) ? state.open.delete(id) : state.open.add(id);
       state.sub === 'entered' ? renderEntered(data) : renderTested(data);
@@ -2955,7 +3129,7 @@
   }
 
   function bindScoreRows(d) {
-    document.querySelectorAll('#scoresBody tr.click').forEach((tr) => (tr.onclick = (e) => {
+    document.querySelectorAll('#scoresBody tr.click').forEach((tr) => (tr.tabIndex = 0, tr.onclick = (e) => {
       if (e.target.closest('a')) return;
       const id = tr.dataset.id; state.open.has(id) ? state.open.delete(id) : state.open.add(id);
       if (state.tab === 'questions') renderQuestions(d); else if (state.tab === 'voices') renderVoices(d);

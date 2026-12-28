@@ -694,7 +694,7 @@
       const s = await session();
       if (!alive() || !s?.access_token || s.user?.id !== user) throw new Error('No active session');
       const query = meta ? '?' + new URLSearchParams({id: meta.id, sha: meta.sha256}) : '';
-      const r = await fetch('/api/history/read' + query, {
+      const r = await (window.MacroDeskRead || fetch)('/api/history/read' + query, {
         headers: {Authorization: 'Bearer ' + s.access_token}, cache: 'no-store',
         credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
       });
