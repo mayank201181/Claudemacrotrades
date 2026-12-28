@@ -652,6 +652,13 @@ async function scanCheck(browser, width, dark) {
   assert.match(await panel.innerText(), /No thin rows.*Chance alone.*1.3 rows/);
   await fits();
   await photo('one');
+  // The same nonempty scanner must survive an optional quote-time label on its own market.
+  const unmarked = await panel.innerText();
+  edition.rows[0] = {...cn,oldQuote:{USDCNH:'14:00'}};
+  await visit('');
+  await card.waitFor();
+  assert.equal(await page.locator('tr[data-name="USD/CNH"] .mv-quote').textContent(),'price from 14:00 New York');
+  assert.equal(await panel.innerText(),unmarked);
   await page.locator('.mv-filters .mv-look button:text-is("1Y")').click();
   await card.click();
   await sheet.locator('.mv-size').waitFor();

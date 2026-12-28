@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 import os
 
+from . import fx_quotes
 from .diagnostics import failure_code, issue_marker, write_summary
 from .engine import blank, freshness, observation, restate, schedule
 from .store import Store, digest, pack, unpack
@@ -102,6 +103,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     selected, secondary, starts = {}, {}, {}
     ranges, revalidated, thin = {}, {}, {}
     forward_evidence = {}
+    quote_times = {}
 
     # Consult only the previous immutable peer, never a parallel worker's
     # provisional correction. Reuse these two loads in the workers below.
@@ -190,6 +192,11 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                 phase = "stage"
                 store.transfer(payload, id=key, sha=item["sha256"])
             selected[key] = data
+            if (key, lower, expected) in getattr(ctx, "quote_hours", {}):
+                try:
+                    quote_times[key] = fx_quotes.matched(ctx, key, lower, expected, data)
+                except Exception:
+                    pass  # The optional label never changes the selected shard.
             if not prior or (recover_ks200 and item["first"] < prior["first"]):
                 starts[key] = data["d"][0]
             try:
@@ -336,6 +343,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     if health:
         from .coverage import stage
         stage(index, latest)
+        fx_quotes.stage(latest, quote_times)
         if os.environ.get("NY17_CHECK") == "history":
             try:
                 from scripts.close_inputs import history

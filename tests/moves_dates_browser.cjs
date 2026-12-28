@@ -61,6 +61,34 @@ function fixture() {
   };
 }
 
+// Same prices and rankings in both passes. Only the optional timing fields differ.
+function onshore(marked) {
+  const files = fixture(), ranks = files['moves_rank.json'].rows;
+  const latest = files['moves.json'], end = files[file(thu)], past = files[file(wed)];
+  const find = (doc, id) => doc.rows.find(r => r.id === id);
+  for (const [key,id] of [['EURUSD','USDCNY'],['USDJPY','USDINR'],['EURJPY','EURINR'],['AUDUSD','USDMYR']]) {
+    ranks[id] = ranks[key];
+    delete ranks[key];
+    find(latest,key).name = id.slice(0,3) + '/' + id.slice(3);
+    for (const doc of [latest,end,past]) {
+      const r = find(doc,key);
+      if (r) r.id = id;
+    }
+  }
+  if (marked) {
+    for (const doc of [latest,end]) {
+      find(doc,'USDCNY').oldQuote = {USDCNY:'14:00'};
+      for (const id of ['USDINR','EURINR']) find(doc,id).oldStart = {USDINR:'12:00'};
+      // Corrupt and too-recent times must not create a label or lose a row.
+      Object.assign(find(doc,'USDCNH'), {oldQuote:{USDCNH:'29:00'},oldStart:{USDCNH:'16:00'}});
+    }
+    for (const doc of [latest,past]) find(doc,'USDMYR').oldQuote = {USDMYR:'22:00'};
+    for (const id of ['USDINR','EURINR']) find(past,id).oldQuote = {USDINR:'12:00'};
+    // USD/CNY has no timing evidence on Wednesday.
+  }
+  return files;
+}
+
 async function check(browser, width, dark, out) {
   const page = await browser.newPage({viewport:{width,height:844}, colorScheme:dark ? 'dark' : 'light'});
   page.setDefaultTimeout(8000);
@@ -103,7 +131,7 @@ async function check(browser, width, dark, out) {
   };
   const fits = async () => {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    const clipped = await page.$$eval('.mv-date *, .mv-coverage, .mv-coverage *, .mv-table td, .mv-cell, .mv-sheet', els => els
+    const clipped = await page.$$eval('.mv-date *, .mv-coverage, .mv-coverage *, .mv-table td, .mv-table th, .mv-quote, .mv-cell, .mv-sheet', els => els
       .filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.slice(0,40)));
     assert.deepEqual(clipped, [], 'clipped at ' + width);
     assert(await page.locator('.mv-date button, .mv-date select, .mv-coverage summary').evaluateAll(nodes =>
@@ -288,6 +316,43 @@ async function check(browser, width, dark, out) {
     await latest.click();
     await table.waitFor();
     assert.match(await yen.innerText(), /\+1\.60%/);
+  }
+  // Compare every visible reading, in sort order, and every count with the old format.
+  const readings = () => page.evaluate(() => ({
+    counts: [...document.querySelectorAll('.mv-count,.mv-filters button,.mv-coverage summary')].map(el => el.textContent),
+    rows: [...document.querySelectorAll('.mv-table tbody tr')].map(tr =>
+      [tr.dataset.name, ...[...tr.querySelectorAll('.mv-cell')].map(b => b.innerText)])
+  }));
+  const labels = name => row(name).locator('.mv-quote').allTextContents();
+  const baseline = [];
+  for (const marked of [false,true]) {
+    files = onshore(marked);
+    await visit();
+    const snapshots = [await page.evaluate(async () => (await MacroDeskMoves.list()).map(r => [r.name,r.words,r.d]))];
+    for (const day of [null,thu,wed]) {
+      if (day === thu) { await selected.click(); await coverage.waitFor(); }
+      if (day === wed) await choose(wed,36);
+      snapshots.push(await readings());
+      if (marked) {
+        assert.deepEqual(await labels('USD/CNY'),day === wed ? [] : ['price from 14:00 New York']);
+        assert.deepEqual(await labels('USD/INR'),[day === wed ? 'price from 12:00 New York' : '1d starts from a 12:00 price']);
+        if (day !== thu) assert.deepEqual(await labels('USD/MYR'),['price from 22:00 New York the night before']);
+        if (day !== wed) assert.deepEqual(await labels('USD/CNH'),[]);
+        assert.doesNotMatch(await table.innerText(),/last trade/i);
+        assert.match(await page.locator('.mv-notes').textContent(),/at least two hours before the 17:00 New York cut/);
+        assert.match(await page.locator('.mv-notes').textContent(),/older dates without hourly data are not checked/i);
+        await fits();
+        if (day !== wed) await photo(day ? 'quote_selected' : 'quote_latest');
+      } else assert.equal(await table.locator('.mv-quote').count(),0);
+      await filter('FX crosses 1');
+      snapshots.push(await readings());
+      assert.deepEqual(await labels('EUR/INR'),marked ?
+        [day === wed ? 'USD/INR price from 12:00 New York' : 'USD/INR 1d starts from a 12:00 price'] : []);
+      await fits();
+      await filter(day === wed ? 'All 35' : day === thu ? 'All 34' : 'All 36');
+    }
+    if (!marked) baseline.push(...snapshots);
+    else assert.deepEqual(snapshots,baseline);
   }
   assert.deepEqual(errors,[]);
   await page.close();

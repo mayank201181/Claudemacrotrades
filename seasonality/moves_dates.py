@@ -101,7 +101,7 @@ def _previous(item, series, j):
 
 def _latest(row, rank, captured):
     # Copy the published rounding and rank even on an unresolved close or a contract switch.
-    item = {key: row[key] for key in ("id", "move", "sigma", "contract", "disputed") if key in row}
+    item = {key: row[key] for key in ("id", "move", "sigma", "contract", "disputed", "oldQuote", "oldStart") if key in row}
     item.update(first=rank.get("first") or row["last"], p=rank.get("p", EMPTY))
     if captured:
         _previous(item, captured[0], captured[0].n - 1)
@@ -148,6 +148,7 @@ def _market(row, line, captured, rank, books, dates):
             raw.append(None if day in disputed or start in disputed or not np.isfinite(value) else value)
         if used & doubt:
             item["disputed"] = sorted(used & doubt)
+        moves.quote_notes(item, s, j)
         _previous(item, s, j)
         # Ordinary tapes need one vector pass. Only overlaps depend on the cut.
         if s not in samples or line.front or line.extensions:
@@ -211,7 +212,10 @@ def publish(out, doc, lines, captured):
                     by_date[day].append(_latest(row, ranks[sid], captured.get(id(row))))
                 elif day in books.get(sid, {}):
                     hidden = [None] * len(moves.HORIZONS)
-                    by_date[day].append(dict(id=sid, first=day, move=hidden, sigma=hidden, p=EMPTY, private=True))
+                    item = dict(id=sid, first=day, move=hidden, sigma=hidden, p=EMPTY, private=True)
+                    _, s, j, _ = books[sid][day]
+                    moves.quote_notes(item, s, j)
+                    by_date[day].append(item)
         if time.monotonic() - start > MAX_SECONDS:
             raise TimeoutError("Movers dates exceeded build time")
     _write(out, doc, by_date)

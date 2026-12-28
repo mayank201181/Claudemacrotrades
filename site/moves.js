@@ -1,6 +1,6 @@
 /* Macro Desk — Movers tab (22 Dec 2026, owner's ask; a view of Attention until 25 Dec). Which markets moved most against their own usual move,
    over 1, 2, 5, 10 and 20 sessions. seasonality/moves.py builds moves.json inside the History job (seasonality-data
-   branch, moves and dates only); this file reads, sorts and draws it. A market whose last close is older than the
+   branch, no price levels); this file reads, sorts and draws it. A market whose last close is older than the
    edition's says so on its row. app.js calls MacroDeskMoves.tab(el, deps). */
 (() => {
   'use strict';
@@ -154,6 +154,24 @@
   const fullDate = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
   const date = d => fullDate.format(new Date(d));
 
+  // The two endpoints belong to this row's date. Never look up another day's dollar leg.
+  function quoteNotes(r) {
+    if (r.group !== 'FX' && r.group !== 'FX crosses') return [];
+    const notes = new Map();
+    for (const [start, times] of [[false, r.oldQuote], [true, r.oldStart]]) {
+      if (!times || typeof times !== 'object' || (start && !fin(r.move[0]))) continue;
+      for (const [pair, time] of Object.entries(times)) {
+        if (notes.has(pair) || !/^(USD[A-Z]{3}|[A-Z]{3}USD)$/.test(pair) ||
+            (r.group === 'FX' && r.id !== 'DXY' && r.id !== pair) ||
+            typeof time !== 'string' || !/^(?:[01]\d|2[0-3]):00$/.test(time) || time === '16:00' || time === '17:00') continue;
+        const leg = pair === r.id ? '' : pair.slice(0, 3) + '/' + pair.slice(3) + ' ';
+        const text = start ? `1d starts from a ${time} price` : `price from ${time} New York`;
+        notes.set(pair, leg + text + (time > '17:00' ? ' the night before' : ''));
+      }
+    }
+    return [...notes.values()];
+  }
+
   // Biggest first in the chosen direction. "All" leaves the crosses to their own list.
   function pick(rows, {h, group, way}) {
     return rows.filter(r => (group ? r.group === group : r.group !== 'FX crosses') &&
@@ -237,6 +255,7 @@
       } else if (r.last < d.asof) name.append(node('small', 'warn', `${day(r.last)} close` +
         (r.behind ? `, stale by ${r.behind} session${r.behind === 1 ? '' : 's'}` : ' (market closed since)')));
       else if (r.last > d.asof) name.append(node('small', 'muted', `${day(r.last)} close`)); // an Asian close, on a daytime rebuild
+      for (const note of quoteNotes(r)) name.append(node('small', 'warn mv-quote', note));
       if (r.disputed?.length) name.append(node('small', 'warn', `second source differs on ${r.disputed.map(day).join(', ')}`));
       const short = node('small', 'muted');
       name.append(short);
@@ -312,9 +331,11 @@
         'σ divides the move by 1.2533 times the average size of moves of the same length over the preceding ' +
         'month (1d and 2d), three months (5d and 10d) or six months (20d). The 10d and 20d estimates are rougher ' +
         'because few separate moves fit in that time.'),
+      node('p', '', 'When the last FX update is at least two hours before the 17:00 New York cut, “price from” shows the ' +
+        'end of its hourly bar because same-day moves can cover different hours. Older dates without hourly data are not checked. ' +
+        'The dollar index and crosses use the dollar pairs at that cut.'),
       node('p', '', 'Yields, swaps, curves, spreads, fed funds and bank bills are in basis points: up means a higher yield or a ' +
-        'wider spread. Volatility indices are in points. FX uses a 17:00 New York cut. The quote can be earlier, especially ' +
-        'for onshore markets. The dollar index and the crosses use those dollar pairs. Each current commodity move stays on one futures contract at the ' +
+        'wider spread. Volatility indices are in points. Each current commodity move stays on one futures contract at the ' +
         'exchange’s settlement, except the London Metal Exchange metals, which are the official 3-month price set at ' +
         'midday. A row that says “settlement window” was built before the settlement was out: it has the average price of the ' +
         'minutes in which the exchange sets it, 0.02% away on average. ' +
@@ -361,6 +382,7 @@
     const old = d.asof < due ? ` · STALE by ${Math.round((Date.parse(due) - Date.parse(d.asof)) / DAY)}d, ${day(due)} close is out` : '';
     return d.rows.map(r => ({name: r.name, group: r.group, d: r.last, from: r.group, words: `${r.name} ${r.group}`,
       text: `${r.name}: ` + [0, 2, 4].filter(i => fin(r.move[i])).map(i => `${HORIZONS[i]}d ${move(r.move[i], r.unit)} (${sigma(r.sigma[i])})`).join(', ') +
+        quoteNotes(r).map(note => ' · ' + note).join('') +
         (r.behind ? ` · stale by ${r.behind} session${r.behind === 1 ? '' : 's'}` : '') + (r.disputed?.length ? ` · second source differs on ${r.disputed.map(day).join(', ')}` : '') + old}));
   }
   function aim(name) {
