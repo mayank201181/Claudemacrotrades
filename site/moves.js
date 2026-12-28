@@ -451,7 +451,9 @@
             new Option(`${day(date)}, ${count} market${count === 1 ? '' : 's'}`, date)));
           select.hidden = false;
         }
-        const entry = dates.find(d => d.date === value) || dates[0];
+        // Open on the newest full day: a holiday with a handful of closes stays in the list only.
+        const full = Math.max(...dates.map(d => d.count)) / 2;
+        const entry = dates.find(d => d.date === value) || dates.find(d => d.count >= full);
         ui.date = select.value = entry.date;
         stamp(shown);
         const file = await get('moves_dates/' + entry.date + '.json');

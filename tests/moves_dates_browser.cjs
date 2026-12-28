@@ -126,6 +126,20 @@ async function check(browser, width, dark, out) {
     assert.equal(await dates.inputValue(),day);
   };
 
+  // A newer holiday with one close stays in the list, but the picker opens on the full day.
+  const fri = '2026-12-25', eur = files['moves.json'].rows[0];
+  files = fixture();
+  files['moves.json'].rows.find(r => r.id === 'EURUSD').last = fri;
+  files['moves_dates.json'].dates.unshift({date:fri,count:1});
+  files[file(fri)] = {...files[file(thu)], date:fri, rows:[{id:eur.id,move:eur.move,sigma:eur.sigma,first:'2001-01-03',p:horizons.map(() => Array(6).fill(50))}]};
+  await visit();
+  await selected.click();
+  await coverage.getByText(/35 of 37 markets/).waitFor();
+  assert.equal(await dates.inputValue(),thu);
+  await choose(fri,1);
+  files = fixture();
+  requests.length = 0;
+
   await visit();
   assert.equal(await latest.getAttribute('aria-pressed'),'true');
   assert(!await dates.isVisible());
